@@ -3,6 +3,15 @@ name: TikTok via Buffer - Idiom Zoo
 # Idiom Zoo ONLY. Pins the Idiom Zoo Buffer TikTok channel and reads the
 # Idiom Zoo schedule/state/config. REQUIRE_CHANNEL_ID=1 forbids auto-picking a
 # channel, so this can never post to the Beyond Obvious or What If Lab TikTok.
+#
+# NOTE: no daily `schedule:` cron on purpose. The Idiom Zoo TikTok channel's
+# Buffer queue already carries a dense daily schedule from another source
+# (21:00Z Nov 25-Dec 7, plus 12:00Z and 00:00Z streams). buffer_tiktok.py's
+# post mode dedups only against its own state (state_buffer_idiomzoo.json), not
+# against existing Buffer posts, so an unattended daily `post` run would stack
+# this schedule's 18:00Z items on top of those days and double-post. Keep this
+# manual (MODE=check by default, which posts nothing) until it's resolved which
+# schedule owns the Idiom Zoo TikTok channel.
 
 on:
   workflow_dispatch:
@@ -13,10 +22,6 @@ on:
         default: "check"
         type: choice
         options: [check, post]
-  schedule:
-    # Idiom Zoo TikTok via Buffer: daily at 19:50 UTC. Cron runs supply no
-    # inputs, so MODE falls back to 'post' below (hands due items to Buffer).
-    - cron: "50 19 * * *"
 
 permissions:
   contents: write
@@ -31,7 +36,7 @@ jobs:
           python-version: "3.11"
       - name: TikTok via Buffer (Idiom Zoo)
         env:
-          MODE: ${{ inputs.mode || 'post' }}
+          MODE: ${{ inputs.mode }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_TIKTOK_CHANNEL_ID: "6b0780a98541f09ecba75af2"
           REQUIRE_CHANNEL_ID: "1"
