@@ -117,10 +117,10 @@ def covered_dates(key, channel_id):
     if ch is None:
         log("top-up: channel", channel_id, "not found while reading existing posts;"
             " treating all days as empty."); return set()
-    days = set()
-    for due, _status, _pid in queued_posts(key, ch["org"], channel_id, direction="desc"):
-        if due:
-            days.add(due[:10])
+    posts = queued_posts(key, ch["org"], channel_id, direction="desc")
+    days = set(due[:10] for due, _status, _pid in posts if due)
+    log("top-up: channel %s (%s) returned %d post(s) in view; covered day(s): %s"
+        % (ch.get("name"), channel_id, len(posts), ", ".join(sorted(days)) or "none"))
     return days
 
 
@@ -218,7 +218,8 @@ def main():
         ours = {v.get("buffer_post_id"): v.get("episode") for v in state["posted"].values()}
         for c in tt:
             for due, status, pid in queued_posts(key, c["org"], c["id"]):
-                log("  in Buffer:", due, "|", status, "|", ours.get(pid, "(not from this job)"))
+                log("  in Buffer [%s]:" % (c.get("name") or c.get("id")), due, "|", status,
+                    "|", ours.get(pid, "(not from this job)"))
         return
 
     if mode == "validate":
