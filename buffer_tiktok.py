@@ -19,7 +19,8 @@ Env:      MODE = post (default) | check | validate   (the last two post nothing)
             any schedule item whose UTC date already has a Buffer post (any
             status). Use it when another source already fills most days and this
             schedule is only meant to top up the gaps - exactly one post a day,
-            no double-posting.
+            no double-posting. The covered-days read is windowed + paged, and if
+            it cannot be read post mode hands over nothing (fail-safe).
 
 tiktok_auto.json holds {"start_publishAt": ISO}: items scheduled before it are
 treated as already posted by hand and are never sent (prevents duplicates).
@@ -52,6 +53,9 @@ DUE_WINDOW = datetime.timedelta(hours=18)
 MAX_QUEUE = 9          # Buffer Free keeps at most 10 scheduled posts per channel
 # Opt-in: only hand over an item if its UTC date has no Buffer post yet (top-up).
 TOPUP_ONLY_EMPTY = os.environ.get("BUFFER_TOPUP_ONLY_EMPTY", "").strip() in ("1", "true", "yes")
+# How far around "now" the top-up looks for already-filled days.
+COVER_BACK = datetime.timedelta(days=1)
+COVER_FWD = datetime.timedelta(days=40)
 
 
 def log(*a):
@@ -95,9 +99,8 @@ def channels(key):
 
 def queued_posts(key, org_id, channel_id, direction="asc"):
     """Posts Buffer currently holds for the channel: [(dueAt, status, id)].
-    direction is the dueAt sort order ("asc" or "desc"). Pass "desc" to get the
-    newest (upcoming) posts first, so upcoming scheduled days are still seen when
-    the channel has more than 50 posts (first:50 asc returns only the oldest)."""
+    first:50 sorted by dueAt; used by the check listing (cosmetic). The top-up's
+    day detection uses covered_dates(), which is windowed + paged instead."""
     q = ("query { posts(first: 50, input: { organizationId: %s, filter: { channelIds: [%s] }, "
          "sort: [{ field: dueAt, direction: %s }] }) { edges { node { id status dueAt } } } }"
          % (gstr(org_id), gstr(channel_id), direction))
@@ -109,18 +112,45 @@ def queued_posts(key, org_id, channel_id, direction="asc"):
 
 
 def covered_dates(key, channel_id):
-    """UTC dates (YYYY-MM-DD) that already have a Buffer post on this channel,
-    any status. Used by top-up mode so a day that is already filled (by this or
-    any other source) is never given a second post. Reads newest-first so the
-    upcoming scheduled days are seen even on a channel with many old posts."""
+    """UTC dates (YYYY-MM-DD) that already have a Buffer post on this channel in
+    a window around now (any status). Reads with a dueAt window and cursor
+    pagination so the 50-post API cap cannot hide upcoming scheduled days,
+    whatever order the API returns. Returns a set on success, or None if the
+    channel/posts could not be read (so the caller can refuse to post rather
+    than risk a double-post)."""
     ch = next((c for c in channels(key) if c.get("id") == channel_id), None)
     if ch is None:
-        log("top-up: channel", channel_id, "not found while reading existing posts;"
-            " treating all days as empty."); return set()
-    posts = queued_posts(key, ch["org"], channel_id, direction="desc")
-    days = set(due[:10] for due, _status, _pid in posts if due)
-    log("top-up: channel %s (%s) returned %d post(s) in view; covered day(s): %s"
-        % (ch.get("name"), channel_id, len(posts), ", ".join(sorted(days)) or "none"))
+        log("top-up: channel", channel_id, "not found while reading existing posts."); return None
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start_iso = (now - COVER_BACK).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end_iso = (now + COVER_FWD).strftime("%Y-%m-%dT%H:%M:%SZ")
+    days, cursor, pages = set(), None, 0
+    while pages < 12:
+        pages += 1
+        after = (", after: %s" % gstr(cursor)) if cursor else ""
+        q = ("query { posts(first: 50%s, input: { organizationId: %s, filter: { "
+             "channelIds: [%s], dueAt: { start: %s, end: %s } } }) { "
+             "pageInfo { hasNextPage endCursor } edges { node { dueAt } } } }"
+             % (after, gstr(ch["org"]), gstr(channel_id), gstr(start_iso), gstr(end_iso)))
+        st, j = gql(key, q)
+        posts = ((j.get("data") or {}).get("posts")) or {}
+        edges = posts.get("edges")
+        if edges is None:
+            log("top-up: covered-days query failed (HTTP %s): %s" % (st, str(j)[:300]))
+            return None
+        for e in edges:
+            due = (e.get("node") or {}).get("dueAt")
+            if due:
+                days.add(due[:10])
+        pi = posts.get("pageInfo") or {}
+        if not pi.get("hasNextPage"):
+            break
+        cursor = pi.get("endCursor")
+        if not cursor:
+            break
+    log("top-up: channel %s (%s) covered day(s) in [%s..%s]: %s"
+        % (ch.get("name"), channel_id, start_iso[:10], end_iso[:10],
+           ", ".join(sorted(days)) or "none"))
     return days
 
 
@@ -209,8 +239,12 @@ def main():
         if TOPUP_ONLY_EMPTY:
             cid = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
             if cid:
-                skip = covered_dates(key, cid)
-                log("top-up mode ON: %d day(s) already have a Buffer post" % len(skip))
+                got = covered_dates(key, cid)
+                if got is None:
+                    log("top-up mode ON: could NOT read existing posts (post mode would refuse)")
+                else:
+                    skip = got
+                    log("top-up mode ON: %d day(s) already have a Buffer post" % len(skip))
         todo = plan(sched, state, start, skip_dates=skip)
         log("already handed to Buffer:", len(state["posted"]), "| still to hand over:", len(todo))
         for pub, it, due in todo:
@@ -237,6 +271,10 @@ def main():
     if TOPUP_ONLY_EMPTY:
         cid = tiktok_channel(key)
         skip = covered_dates(key, cid)
+        if skip is None:
+            log("top-up: could not read existing Buffer posts for the channel; refusing to "
+                "hand over anything to avoid double-posting. Re-run once Buffer is reachable.")
+            return
         log("top-up mode ON: %d day(s) already have a Buffer post - filling only gaps" % len(skip))
         todo = plan(sched, state, start, skip_dates=skip)
     else:
