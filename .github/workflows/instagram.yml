@@ -20,6 +20,10 @@ jobs:
       - name: Publish today's Instagram Reel
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
+          # IG fetches the Reel from GitHub Pages (docs/) as video/mp4 instead of
+          # the resumable byte upload, which hit ProcessingFailedError. BO videos
+          # are published to docs/ alongside the repo videos/ copy.
+          VIDEO_BASE_URL: "https://moazgamalmohamed.github.io/beyond-obvious"
           CATCHUP: "1"
         run: python post_instagram.py
       - name: Save state
