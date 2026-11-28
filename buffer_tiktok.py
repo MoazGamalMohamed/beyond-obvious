@@ -15,6 +15,11 @@ state_buffer.json.
 Secrets:  BUFFER_API_KEY            (Buffer -> Settings -> API)
 Optional: BUFFER_TIKTOK_CHANNEL_ID  (auto-discovered when unset)
 Env:      MODE = post (default) | check | validate   (the last two post nothing)
+          BUFFER_TOPUP_ONLY_EMPTY = 1  (off by default). When on, post mode skips
+            any schedule item whose UTC date already has a Buffer post (any
+            status). Use it when another source already fills most days and this
+            schedule is only meant to top up the gaps - exactly one post a day,
+            no double-posting.
 
 tiktok_auto.json holds {"start_publishAt": ISO}: items scheduled before it are
 treated as already posted by hand and are never sent (prevents duplicates).
@@ -45,6 +50,8 @@ DEFAULT_BOOST = ("\n\nNew science short every day - follow Beyond Obvious."
                  " #fyp #foryou #sciencetok #learnontiktok #stem")
 DUE_WINDOW = datetime.timedelta(hours=18)
 MAX_QUEUE = 9          # Buffer Free keeps at most 10 scheduled posts per channel
+# Opt-in: only hand over an item if its UTC date has no Buffer post yet (top-up).
+TOPUP_ONLY_EMPTY = os.environ.get("BUFFER_TOPUP_ONLY_EMPTY", "").strip() in ("1", "true", "yes")
 
 
 def log(*a):
@@ -98,6 +105,21 @@ def queued_posts(key, org_id, channel_id):
     return [(e["node"].get("dueAt"), e["node"].get("status"), e["node"].get("id")) for e in edges]
 
 
+def covered_dates(key, channel_id):
+    """UTC dates (YYYY-MM-DD) that already have a Buffer post on this channel,
+    any status. Used by top-up mode so a day that is already filled (by this or
+    any other source) is never given a second post."""
+    ch = next((c for c in channels(key) if c.get("id") == channel_id), None)
+    if ch is None:
+        log("top-up: channel", channel_id, "not found while reading existing posts;"
+            " treating all days as empty."); return set()
+    days = set()
+    for due, _status, _pid in queued_posts(key, ch["org"], channel_id):
+        if due:
+            days.add(due[:10])
+    return days
+
+
 def tiktok_channel(key):
     cid = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
     if cid:
@@ -137,15 +159,20 @@ def iso(s):
     return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def plan(sched, state, start):
+def plan(sched, state, start, skip_dates=None):
     """Items still to hand to Buffer: [(publish_time, item, due_at_or_None)].
     Future slots are pre-scheduled inside Buffer (it publishes them on time even
-    if this job never runs again); a slot that just passed is published now."""
+    if this job never runs again); a slot that just passed is published now.
+    skip_dates: UTC YYYY-MM-DD dates that already have a post (top-up mode)."""
+    skip_dates = skip_dates or set()
     now = datetime.datetime.now(datetime.timezone.utc)
     out = []
     for it in sorted(sched["items"], key=lambda i: i["publishAt"]):
         pub = iso(it["publishAt"])
         if it["video_file"] in state["posted"] or pub < start:
+            continue
+        if it["publishAt"][:10] in skip_dates:
+            log("top-up: skip (day already has a Buffer post):", it["episode"], it["publishAt"])
             continue
         if pub > now + datetime.timedelta(minutes=10):
             out.append((pub, it, pub.strftime("%Y-%m-%dT%H:%M:%S.000Z")))
@@ -174,7 +201,13 @@ def main():
         tt = [c for c in chs if "tiktok" in (c.get("service") or "").lower()]
         log("TikTok connected:", "YES" if tt else "NO - connect TikTok in Buffer")
         log("auto-posting starts with items scheduled at/after", start.isoformat())
-        todo = plan(sched, state, start)
+        skip = set()
+        if TOPUP_ONLY_EMPTY:
+            cid = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
+            if cid:
+                skip = covered_dates(key, cid)
+                log("top-up mode ON: %d day(s) already have a Buffer post" % len(skip))
+        todo = plan(sched, state, start, skip_dates=skip)
         log("already handed to Buffer:", len(state["posted"]), "| still to hand over:", len(todo))
         for pub, it, due in todo:
             log("  pending:", it["episode"], it["publishAt"])
@@ -195,10 +228,19 @@ def main():
                 "UNEXPECTED post %s" % pid if pid else err)
         return
 
-    todo = plan(sched, state, start)
+    # ---- post mode ----
+    if TOPUP_ONLY_EMPTY:
+        cid = tiktok_channel(key)
+        skip = covered_dates(key, cid)
+        log("top-up mode ON: %d day(s) already have a Buffer post - filling only gaps" % len(skip))
+        todo = plan(sched, state, start, skip_dates=skip)
+    else:
+        cid = None
+        todo = plan(sched, state, start)
     if not todo:
         log("Nothing new to hand to Buffer."); return
-    cid = tiktok_channel(key)
+    if cid is None:
+        cid = tiktok_channel(key)
     failed = []
     for pub, it, due in todo:
         text = it["caption"] + boost
