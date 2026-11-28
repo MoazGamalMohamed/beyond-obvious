@@ -93,11 +93,14 @@ def channels(key):
     return out
 
 
-def queued_posts(key, org_id, channel_id):
-    """Posts Buffer currently holds for the channel: [(dueAt, status, id)]."""
+def queued_posts(key, org_id, channel_id, direction="asc"):
+    """Posts Buffer currently holds for the channel: [(dueAt, status, id)].
+    direction is the dueAt sort order ("asc" or "desc"). Pass "desc" to get the
+    newest (upcoming) posts first, so upcoming scheduled days are still seen when
+    the channel has more than 50 posts (first:50 asc returns only the oldest)."""
     q = ("query { posts(first: 50, input: { organizationId: %s, filter: { channelIds: [%s] }, "
-         "sort: [{ field: dueAt, direction: asc }] }) { edges { node { id status dueAt } } } }"
-         % (gstr(org_id), gstr(channel_id)))
+         "sort: [{ field: dueAt, direction: %s }] }) { edges { node { id status dueAt } } } }"
+         % (gstr(org_id), gstr(channel_id), direction))
     st, j = gql(key, q)
     edges = (((j.get("data") or {}).get("posts")) or {}).get("edges")
     if edges is None:
@@ -108,13 +111,14 @@ def queued_posts(key, org_id, channel_id):
 def covered_dates(key, channel_id):
     """UTC dates (YYYY-MM-DD) that already have a Buffer post on this channel,
     any status. Used by top-up mode so a day that is already filled (by this or
-    any other source) is never given a second post."""
+    any other source) is never given a second post. Reads newest-first so the
+    upcoming scheduled days are seen even on a channel with many old posts."""
     ch = next((c for c in channels(key) if c.get("id") == channel_id), None)
     if ch is None:
         log("top-up: channel", channel_id, "not found while reading existing posts;"
             " treating all days as empty."); return set()
     days = set()
-    for due, _status, _pid in queued_posts(key, ch["org"], channel_id):
+    for due, _status, _pid in queued_posts(key, ch["org"], channel_id, direction="desc"):
         if due:
             days.add(due[:10])
     return days
