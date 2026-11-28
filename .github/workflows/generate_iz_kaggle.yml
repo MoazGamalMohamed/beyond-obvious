@@ -3,7 +3,7 @@ name: Generate songs on Kaggle GPU - Idiom Zoo
 # Idiom Zoo ONLY. Generates the sung tracks for IZ-003..007 on Kaggle's FREE GPU
 # by running the ACE-Step v1.5 XL-Turbo code of the victor/ace-step-jam Space
 # (the same model behind Break the Ice / IZ-001 / IZ-002). No ZeroGPU quota is
-# used. Output WAVs are committed to songs_idiomzoo/, which the render container
+# used. Output WAVs are committed to songs_idiomzoo_v2/ (style v2), which the render container
 # then aligns + masters + renders. The ZeroGPU path (gen_all.py) stays as fallback.
 #
 # Requires repo secrets: KAGGLE_USERNAME, KAGGLE_KEY (HF_TOKEN optional).
@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "idiomzoo-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add songs_idiomzoo/*.wav 2>/dev/null || true
+          git add songs_idiomzoo_v2/*.wav 2>/dev/null || true
           git commit -m "idiomzoo: Kaggle-generated songs" || echo "no changes"
           pushed=0
           for __i in 1 2 3 4 5 6; do
