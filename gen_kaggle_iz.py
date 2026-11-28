@@ -27,7 +27,7 @@ import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "songsrc_idiomzoo")
-OUT = os.path.join(HERE, "songs_idiomzoo")
+OUT = os.path.join(HERE, "songs_idiomzoo_v2")  # style v2 (see kaggle_assets template)
 TPL = os.path.join(HERE, "kaggle_assets", "iz_kaggle_batch_template.py")
 PUSH = os.path.join(HERE, "_kaggle_push")
 DL = os.path.join(HERE, "_kaggle_out")
@@ -137,7 +137,7 @@ def harvest(kid, eps):
 def main():
     eps = pending()
     if not eps:
-        log("Nothing pending - all songs already in songs_idiomzoo/.")
+        log("Nothing pending - all songs already in songs_idiomzoo_v2/.")
         return 0
     user = setup_auth()
     log("pending:", [e["slug"] for e in eps])

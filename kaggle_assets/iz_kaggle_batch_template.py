@@ -28,10 +28,10 @@ os.environ.setdefault("HF_HOME", os.path.join(SCRATCH, "hf_home"))
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 SPACE_REPO = "https://huggingface.co/spaces/victor/ace-step-jam"
 
-# Same base style tags the ZeroGPU path uses (gen_all.py); BPM appended per episode.
-BASE_TAGS = ("playful indie pop, upbeat, cheerful, bright female lead vocal, clear enunciation, "
-             "ukulele, acoustic guitar, hand claps, light bouncy drums, glockenspiel, "
-             "kids educational singalong, catchy chorus hook, sunny, warm, wholesome")
+# Style v2 (Nov 28, after moaz asked for a more exciting, natural sound): genre, mood, 2-3 concrete
+# instruments, vocal type, production style (ACE-Step 1.5 tag order, 5-12 keywords; no "kids" tags:
+# Idiom Zoo is for a general audience). BPM appended per episode.
+BASE_TAGS = ("upbeat pop, energetic, feel-good, punchy drums, groovy bass guitar, bright synth, hand claps, expressive natural female vocals, catchy chorus, polished, wide stereo")
 
 # ---- episodes injected by the orchestrator (base64 JSON, quote-safe) ----
 EPISODES = json.loads(base64.b64decode("__EPISODES_B64__").decode("utf-8"))
