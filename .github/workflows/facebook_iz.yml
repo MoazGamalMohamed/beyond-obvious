@@ -6,6 +6,11 @@ name: Facebook Reel - Idiom Zoo
 
 on:
   workflow_dispatch: {}
+  schedule:
+    # Idiom Zoo Facebook: daily at 19:20 UTC. One run natively schedules the
+    # upcoming reels at their publishAt (one idiom per day); idempotent via
+    # state so re-runs never double-post.
+    - cron: "20 19 * * *"
 
 permissions:
   contents: write
