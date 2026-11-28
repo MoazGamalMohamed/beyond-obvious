@@ -4,13 +4,16 @@ name: TikTok via Buffer - Idiom Zoo
 # Idiom Zoo schedule/state/config. REQUIRE_CHANNEL_ID=1 forbids auto-picking a
 # channel, so this can never post to the Beyond Obvious or What If Lab TikTok.
 #
-# TOP-UP MODE: the canonical Idiom Zoo TikTok queue is the existing 21:00Z
-# Buffer stream (owned by the Idiom Zoo production thread). This workflow runs
-# daily only to FILL GAPS: BUFFER_TOPUP_ONLY_EMPTY=1 makes buffer_tiktok.py read
-# the channel's existing Buffer posts and skip any day that already has one, so
-# there is exactly one post per day and it can never double-post. Its own
-# 18:00Z schedule (schedule_idiomzoo_launch.json) is used only for the days the
-# 21:00Z stream has not filled.
+# TOP-UP MODE (held): the canonical Idiom Zoo TikTok queue is the existing
+# 21:00Z Buffer stream (owned by the Idiom Zoo production thread). This workflow
+# is meant to run daily only to FILL GAPS (BUFFER_TOPUP_ONLY_EMPTY=1: skip any
+# day that already has a Buffer post). The daily `schedule:` cron is REMOVED for
+# now because buffer_tiktok.py's covered-days reader only gets a 50-post API
+# window and misses the IZ channel's upcoming 21:00Z posts, so an unattended
+# `post` run would double-post those days. Re-add the cron once covered_dates
+# reads the full IZ queue (pagination) and a check run shows it skipping every
+# covered day and offering only true gaps. Manual dispatch stays (defaults to
+# check, which posts nothing).
 
 on:
   workflow_dispatch:
@@ -21,10 +24,6 @@ on:
         default: "check"
         type: choice
         options: [check, post]
-  schedule:
-    # Idiom Zoo TikTok top-up: daily at 19:50 UTC. Cron runs supply no inputs,
-    # so MODE falls back to 'post' below (tops up only empty days).
-    - cron: "50 19 * * *"
 
 permissions:
   contents: write
