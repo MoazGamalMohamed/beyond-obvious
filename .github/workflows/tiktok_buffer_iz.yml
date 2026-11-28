@@ -13,6 +13,10 @@ on:
         default: "check"
         type: choice
         options: [check, post]
+  schedule:
+    # Idiom Zoo TikTok via Buffer: daily at 19:50 UTC. Cron runs supply no
+    # inputs, so MODE falls back to 'post' below (hands due items to Buffer).
+    - cron: "50 19 * * *"
 
 permissions:
   contents: write
@@ -27,7 +31,7 @@ jobs:
           python-version: "3.11"
       - name: TikTok via Buffer (Idiom Zoo)
         env:
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'post' }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_TIKTOK_CHANNEL_ID: "6b0780a98541f09ecba75af2"
           REQUIRE_CHANNEL_ID: "1"
