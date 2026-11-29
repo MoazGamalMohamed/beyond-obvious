@@ -172,15 +172,17 @@ def tiktok_channel(key):
     return tt[0]["id"]
 
 
-def create_post(key, channel_id, text, video_url, due_at=None):
-    """due_at=None publishes now; otherwise Buffer holds it until due_at (UTC ISO)."""
+def create_post(key, channel_id, text, video_url, due_at=None, cover_ms=1000):
+    """due_at=None publishes now; otherwise Buffer holds it until due_at (UTC ISO).
+    cover_ms: the video frame TikTok shows as the cover (a schedule item can set
+    "tiktok_cover_ms"; What If Lab puts its designed cover on the first frames)."""
     when = ("mode: customScheduled, dueAt: %s" % gstr(due_at)) if due_at else "mode: shareNow"
     q = ("mutation { createPost(input: { text: %s, channelId: %s, "
          "schedulingType: automatic, %s, "
-         "assets: [{ video: { url: %s, metadata: { thumbnailOffset: 1000 } } }] }) { "
+         "assets: [{ video: { url: %s, metadata: { thumbnailOffset: %d } } }] }) { "
          "... on PostActionSuccess { post { id } } "
          "... on MutationError { message } } }"
-         % (gstr(text), gstr(channel_id), when, gstr(video_url)))
+         % (gstr(text), gstr(channel_id), when, gstr(video_url), int(cover_ms)))
     st, j = gql(key, q)
     res = (j.get("data") or {}).get("createPost") or {}
     pid = (res.get("post") or {}).get("id")
@@ -333,7 +335,7 @@ def main():
             url = base + it["video_file"]
             log(("scheduling %s for %s" % (it["episode"], due)) if due else
                 ("publishing %s now" % it["episode"]), "|", url)
-            pid, err = create_post(key, cid, text, url, due)
+            pid, err = create_post(key, cid, text, url, due, cover_ms=it.get("tiktok_cover_ms", 1000))
             if pid or "limit" in (err or "").lower():
                 break
             log("  Buffer said:", err)

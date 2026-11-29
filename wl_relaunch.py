@@ -10,13 +10,18 @@ Safety:
   * a Buffer post is deleted only if its dueAt is still in the future;
   * MODE=dryrun (default for manual runs) lists what would happen and changes nothing.
 Env: MODE, META_TOKEN, META_PAGE_ID, BUFFER_API_KEY, BUFFER_TIKTOK_CHANNEL_ID.
+Re-queue: EPISODES (regex on the video file name, default = the old quiz episodes)
+and STEPS ("facebook,buffer" by default) let the same safe path pull future posts
+of other episodes, e.g. EPISODES='^WL-10[1-7]_' STEPS=buffer to re-hand them to
+Buffer with a new TikTok cover (the next tiktok_buffer_wl run re-creates them).
 """
 import os, re, json, datetime
 import meta_common as M
 import buffer_tiktok as B
 
 MODE = os.environ.get("MODE", "dryrun")
-OLD = re.compile(r"^WL-0(0[5-9]|[1-3]\d)_")
+OLD = re.compile(os.environ.get("EPISODES") or r"^WL-0(0[5-9]|[1-3]\d)_")
+STEPS = [s.strip() for s in (os.environ.get("STEPS") or "facebook,buffer").split(",") if s.strip()]
 NOW = datetime.datetime.now(datetime.timezone.utc)
 
 
@@ -84,7 +89,8 @@ def buffer():
 
 if __name__ == "__main__":
     print("MODE =", MODE)
-    for step in (facebook, buffer):
+    print("EPISODES =", OLD.pattern, "| STEPS =", STEPS)
+    for step in [f for f in (facebook, buffer) if f.__name__ in STEPS]:
         try:
             step()
         except Exception as e:
