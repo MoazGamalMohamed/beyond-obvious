@@ -1,0 +1,41 @@
+name: What If Lab — relaunch cleanup (pull old quiz posts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dryrun (list only) or apply (delete old scheduled WL posts)"
+        default: "dryrun"
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pull old What If Lab posts from Facebook + Buffer
+        env:
+          MODE: ${{ inputs.mode }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_PAGE_ID: "1484071088120232"
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: "6b061b9c8541f09ecb92ed0c"
+        run: python wl_relaunch.py
+      - name: Save state
+        if: ${{ inputs.mode == 'apply' }}
+        run: |
+          git config user.name "whatiflab-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state_fb_wl.json state_buffer_wl.json || true
+          git commit -m "WL relaunch: drop old quiz posts from FB + Buffer state" || echo "no changes"
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then echo "pushed"; break; fi
+            sleep $(( (RANDOM % 4) + 2 ))
+          done
