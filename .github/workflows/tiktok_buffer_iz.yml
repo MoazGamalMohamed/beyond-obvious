@@ -11,7 +11,9 @@ name: TikTok via Buffer - Idiom Zoo
 # read the idiomzoo channel's live queue (windowed dueAt + cursor pagination,
 # fail-safe) and skip any day that already has a Buffer post, so there is
 # exactly one Idiom Zoo post per day and never a double-post. Manual dispatch
-# defaults to check (posts nothing).
+# defaults to check (posts nothing); mode=post tops up today's gap on the
+# schedule; mode=now publishes the single earliest un-posted episode IMMEDIATELY
+# (catch-up for a day whose scheduled post was skipped).
 
 on:
   schedule:
@@ -19,11 +21,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = verify (posts nothing) | post = top up today's gap"
+        description: "check = verify (posts nothing) | post = top up today's gap | now = publish the earliest missing episode immediately"
         required: true
         default: "check"
         type: choice
-        options: [check, post]
+        options: [check, post, now]
 
 permissions:
   contents: write
