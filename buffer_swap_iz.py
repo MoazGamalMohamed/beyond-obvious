@@ -13,7 +13,14 @@ Safety:
     date is in SWAP_DATES, and whose text names that day's idiom.
   * MODE=check (default) lists what it would do and changes nothing.
 
-Env:  BUFFER_API_KEY (secret), MODE = check | swap,
+MODE=remove-misfiled deletes, from the Idiom Zoo channel only, queued posts that
+belong to another brand: the post id is recorded in Beyond Obvious's or What If
+Lab's own Buffer state (state_buffer.json / state_buffer_wl.json), or its video is
+a BO-/WL- file from those brands' videos/ folder; and its video never comes from
+videos_idiomzoo/. Those brands' jobs then re-create them on
+their own channels. Nothing of Idiom Zoo's is touched.
+
+Env:  BUFFER_API_KEY (secret), MODE = check | swap | remove-misfiled,
       SWAP_DATES = comma list of UTC dates, e.g. 2026-12-02,2026-12-03
       VIDEO_BASE_URL = public base URL of videos_idiomzoo/
 """
@@ -70,6 +77,25 @@ def edit_video(key, post_id, url):
     return post, (res.get("message") or (None if post else "HTTP %s: %s" % (st, j)))
 
 
+def other_brand_ids():
+    ids = {}
+    for f, brand in (("state_buffer.json", "Beyond Obvious"), ("state_buffer_wl.json", "What If Lab")):
+        path = os.path.join(HERE, f)
+        if os.path.exists(path):
+            for k, v in json.load(open(path)).get("posted", {}).items():
+                if isinstance(v, dict) and v.get("buffer_post_id"):
+                    ids[v["buffer_post_id"]] = (brand, v.get("episode") or k)
+    return ids
+
+
+def delete_post(key, post_id):
+    q = ("mutation { deletePost(input: { id: %s }) { ... on DeletePostSuccess { id } "
+         "... on MutationError { message } } }" % B.gstr(post_id))
+    st, j = B.gql(key, q)
+    res = (j.get("data") or {}).get("deletePost") or {}
+    return res.get("id"), (res.get("message") or (None if res.get("id") else "HTTP %s: %s" % (st, j)))
+
+
 def main():
     key = os.environ.get("BUFFER_API_KEY", "").strip()
     if not key:
@@ -77,8 +103,9 @@ def main():
     mode = os.environ.get("MODE", "check").strip()
     base = os.environ.get("VIDEO_BASE_URL", "").strip()
     dates = [d.strip() for d in os.environ.get("SWAP_DATES", "").split(",") if d.strip()]
-    if mode not in ("check", "swap") or not base or not dates:
-        sys.exit("need MODE check|swap, VIDEO_BASE_URL and SWAP_DATES")
+    if mode not in ("check", "swap", "remove-misfiled") or not base or not dates:
+        sys.exit("need MODE check|swap|remove-misfiled, VIDEO_BASE_URL and SWAP_DATES")
+    foreign = other_brand_ids()
 
     ch = next((c for c in B.channels(key) if c.get("id") == IZ_CHANNEL), None)
     if ch is None:
@@ -99,6 +126,25 @@ def main():
         src = ",".join(a.get("source", "") for a in (p.get("assets") or []))
         B.log("post", p["id"], p.get("dueAt"), p.get("status"), "|", (p.get("text") or "")[:60].replace("\n", " "),
               "| video:", src[-60:])
+        m = re.search(r"/main/videos/[^/]*?((?:BO|WL)-\d{3})[^/]*\.mp4$", src)
+        if p["id"] not in foreign and m and "videos_idiomzoo" not in src:
+            foreign[p["id"]] = ("Beyond Obvious" if m.group(1).startswith("BO") else "What If Lab", m.group(1))
+        if p["id"] in foreign:
+            brand, ep = foreign[p["id"]]
+            B.log("  NOT Idiom Zoo: this is %s %s (matched by its Buffer state id or video path)" % (brand, ep))
+            if mode != "remove-misfiled":
+                continue
+            if p.get("status") != "scheduled" or "videos_idiomzoo" in src:
+                B.log("  keep: not a queued other-brand video"); continue
+            gone, err = delete_post(key, p["id"])
+            if err:
+                B.log("  DELETE FAILED:", err)
+            else:
+                done += 1
+                B.log("  removed from the Idiom Zoo channel:", gone)
+            continue
+        if mode == "remove-misfiled":
+            continue
         it = by_date.get(day)
         if not it:
             B.log("  skip: no Idiom Zoo schedule item on", day); continue
@@ -117,7 +163,7 @@ def main():
         else:
             done += 1
             B.log("  swapped ->", it["video_file"], "| dueAt kept:", post.get("dueAt"), post.get("status"))
-    B.log("done: %d post(s) %s" % (done, "swapped" if mode == "swap" else "(check only)"))
+    B.log("done: %d post(s) %s" % (done, {"swap": "swapped", "remove-misfiled": "removed"}.get(mode, "(check only)")))
 
 
 if __name__ == "__main__":
