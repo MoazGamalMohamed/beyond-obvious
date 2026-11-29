@@ -14,7 +14,9 @@ state_buffer.json.
 
 Secrets:  BUFFER_API_KEY            (Buffer -> Settings -> API)
 Optional: BUFFER_TIKTOK_CHANNEL_ID  (auto-discovered when unset)
-Env:      MODE = post (default) | check | validate   (the last two post nothing)
+Env:      MODE = post (default) | check | validate | now
+            check/validate post nothing; now publishes the single earliest
+            un-handed schedule item immediately (manual catch-up for a gap).
           BUFFER_TOPUP_ONLY_EMPTY = 1  (off by default). When on, post mode skips
             any schedule item whose UTC date already has a Buffer post (any
             status). Use it when another source already fills most days and this
@@ -217,6 +219,17 @@ def plan(sched, state, start, skip_dates=None):
     return out[:MAX_QUEUE]
 
 
+def earliest_unhanded(sched, state, start):
+    """The single earliest schedule item (by publishAt) at/after `start` that has
+    not yet been handed to Buffer (not in state["posted"]). Used by `now` mode to
+    publish exactly the one real gap. Returns the item dict or None."""
+    for it in sorted(sched["items"], key=lambda i: i["publishAt"]):
+        if it["video_file"] in state["posted"] or iso(it["publishAt"]) < start:
+            continue
+        return it
+    return None
+
+
 def main():
     key = os.environ.get("BUFFER_API_KEY", "").strip()
     if not key:
@@ -254,6 +267,34 @@ def main():
             for due, status, pid in queued_posts(key, c["org"], c["id"]):
                 log("  in Buffer [%s]:" % (c.get("name") or c.get("id")), due, "|", status,
                     "|", ours.get(pid, "(not from this job)"))
+        return
+
+    if mode == "now":
+        # Manual catch-up: publish the SINGLE earliest schedule item not yet
+        # handed to Buffer, immediately (mode shareNow), ignoring the top-up/date
+        # and future-slot gating that post mode applies. It only ever touches an
+        # item that is NOT already in Buffer (not in state["posted"]), so it can
+        # never double-post one Buffer still holds. Use it to fill a real gap on
+        # the spot - e.g. a day whose scheduled post was skipped.
+        gap = earliest_unhanded(sched, state, start)
+        if gap is None:
+            log("now: no un-handed episode at/after start - nothing to publish."); return
+        cid = tiktok_channel(key)
+        text = gap["caption"] + boost
+        pid, err = None, None
+        for base in BASES:
+            url = base + gap["video_file"]
+            log("publishing NOW (catch-up):", gap["episode"], "|", url)
+            pid, err = create_post(key, cid, text, url, None)
+            if pid:
+                break
+            log("  Buffer said:", err)
+        if not pid:
+            sys.exit("Buffer refused (now): %s: %s" % (gap["episode"], err))
+        state["posted"][gap["video_file"]] = {"buffer_post_id": pid,
+                                              "episode": gap["episode"], "dueAt": "now"}
+        json.dump(state, open(STATE, "w"), indent=1)
+        log("  ok - published now, Buffer post", pid)
         return
 
     if mode == "validate":
