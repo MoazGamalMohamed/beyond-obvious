@@ -1,5 +1,11 @@
 name: TikTok via Buffer (daily, hands-free)
 
+# Beyond Obvious ONLY. Pins the Beyond Obvious Buffer TikTok channel and sets
+# REQUIRE_CHANNEL_ID=1 so buffer_tiktok.py can never auto-pick another brand's
+# channel. (Earlier, BUFFER_TIKTOK_CHANNEL_ID came from a secret; an empty
+# secret made it auto-pick the first TikTok channel — Idiom Zoo's — and
+# BO-029..036 were scheduled onto the Idiom Zoo channel, breaking never-mix.)
+
 on:
   schedule:
     - cron: "0 0 * * *"      # 00:00 UTC daily = 6:00 PM America/Chicago (CST)
@@ -27,7 +33,11 @@ jobs:
         env:
           MODE: ${{ inputs.mode || 'post' }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          BUFFER_TIKTOK_CHANNEL_ID: ${{ secrets.BUFFER_TIKTOK_CHANNEL_ID }}
+          # Beyond Obvious channel, pinned. REQUIRE_CHANNEL_ID=1 forbids auto-pick,
+          # so an empty/missing secret can never again send BO posts to another
+          # brand's TikTok channel.
+          BUFFER_TIKTOK_CHANNEL_ID: "6b05ee8a8541f09ecb8ffb9b"
+          REQUIRE_CHANNEL_ID: "1"
           GH_REPO: ${{ github.repository }}
         run: python buffer_tiktok.py
       - name: Save state
