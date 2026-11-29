@@ -2,7 +2,7 @@ name: What If Lab — Facebook Reels (weekly schedule)
 
 on:
   schedule:
-    - cron: "47 20 * * 1"   # Mondays ~20:47 UTC (offset from Beyond Obvious)
+    - cron: "47 20 * * 1,4"   # Mon + Thu ~20:47 UTC (offset from Beyond Obvious); 2 posts/day needs the extra run
   workflow_dispatch: {}      # allow manual run (used to schedule the first batch)
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
           STATE_FILE: state_fb_wl.json
         run: python post_facebook.py
       - name: Save state
+        if: always()   # keep reels scheduled before a failure, or the next run uploads them again
         run: |
           git config user.name "whatiflab-bot"
           git config user.email "actions@users.noreply.github.com"
