@@ -6,6 +6,12 @@ on:
       mode:
         description: "dryrun (list only) or apply (delete old scheduled WL posts)"
         default: "dryrun"
+      episodes:
+        description: "regex on the video file name (empty = old quiz episodes WL-005..037)"
+        default: ""
+      steps:
+        description: "facebook,buffer (default) or just one of them"
+        default: "facebook,buffer"
 
 permissions:
   contents: write
@@ -21,6 +27,8 @@ jobs:
       - name: Pull old What If Lab posts from Facebook + Buffer
         env:
           MODE: ${{ inputs.mode }}
+          EPISODES: ${{ inputs.episodes }}
+          STEPS: ${{ inputs.steps }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
           META_PAGE_ID: "1484071088120232"
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
