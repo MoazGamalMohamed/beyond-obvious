@@ -31,6 +31,7 @@ jobs:
           # Self-heal: post the oldest not-yet-posted WL slot (catches up a day
           # whose run failed, e.g. WL-003 on Nov 27).
           CATCHUP: "1"
+          RESPECT_PUBLISH_TIME: "1"   # 2 posts/day: never post a slot before its time
         run: python post_instagram.py
       - name: Save state
         run: |
