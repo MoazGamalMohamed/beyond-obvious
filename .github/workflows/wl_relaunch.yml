@@ -12,6 +12,9 @@ on:
       steps:
         description: "facebook,buffer (default) or just one of them"
         default: "facebook,buffer"
+      fb_ids:
+        description: "comma-separated Facebook reel ids to remove instead (unpublished only)"
+        default: ""
 
 permissions:
   contents: write
@@ -29,6 +32,7 @@ jobs:
           MODE: ${{ inputs.mode }}
           EPISODES: ${{ inputs.episodes }}
           STEPS: ${{ inputs.steps }}
+          FB_IDS: ${{ inputs.fb_ids }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
           META_PAGE_ID: "1484071088120232"
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

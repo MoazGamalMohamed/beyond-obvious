@@ -78,6 +78,12 @@ def main():
             # window aren't an error - a later weekly run schedules them once
             # their date comes within range. Skip and keep going.
             msg = str(e)
+            if '"code":368' in msg.replace(" ", "") or "We limit how often" in msg:
+                # Page-level posting rate limit: stop cleanly so the reels already
+                # scheduled in this run are saved to state (a crash here used to lose
+                # them, and the next run uploaded them a second time).
+                M.log("  Facebook rate limit hit - stopping; a later run continues from", key)
+                break
             if "scheduled publish time is invalid" in msg or "2325005" in msg:
                 M.log("  skip (beyond FB's ~29-day scheduling window; a later run will catch it):", key)
                 continue

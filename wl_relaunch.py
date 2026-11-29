@@ -37,8 +37,12 @@ def facebook():
     st = load("state_fb_wl.json")
     pid, name, tok, _ = M.resolve()
     print("Facebook page:", name, pid)
-    for key, vid in sorted(st["posted"].items()):
-        if not OLD.match(key):
+    # FB_IDS: reel ids that are NOT in the state file (e.g. duplicates left by a run
+    # that crashed before saving state). Same safety: only unpublished ones go.
+    extra = [("(not in state)", v.strip()) for v in (os.environ.get("FB_IDS") or "").split(",") if v.strip()]
+    items = extra if extra else sorted(st["posted"].items())
+    for key, vid in items:
+        if not extra and not OLD.match(key):
             continue
         try:
             info = M.get(vid, tok=tok, fields="id,published,scheduled_publish_time")
@@ -51,7 +55,7 @@ def facebook():
             try:
                 r = M._req("%s/%s?access_token=%s" % (M.GRAPH, vid, tok), method="DELETE")
                 print("      deleted:", r)
-                del st["posted"][key]
+                st["posted"].pop(key, None)
             except Exception as e:
                 print("      delete error:", str(e)[:200])
     if MODE == "apply":
