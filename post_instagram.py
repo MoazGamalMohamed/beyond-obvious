@@ -91,12 +91,19 @@ def main():
     # Beyond Obvious / Idiom Zoo keep their exact today-only behavior.
     catchup = os.environ.get("CATCHUP", "") == "1"
     max_back = int(os.environ.get("MAX_CATCHUP_DAYS", "7"))
+    # RESPECT_PUBLISH_TIME=1: never post an item before its publishAt (minus a small
+    # margin). Needed when a brand posts more than once a day: without it the early
+    # catch-up pass would post the day's later slots hours ahead of time.
+    respect = os.environ.get("RESPECT_PUBLISH_TIME", "") == "1"
+    now_utc = datetime.datetime.utcnow()
     due = None
     if catchup:
         cands = []
         for it in sched["items"]:
             d = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
             local_date = (d - datetime.timedelta(hours=6)).date()  # UTC->Chicago
+            if respect and d > now_utc + datetime.timedelta(minutes=30):
+                continue
             if it["video_file"] in state["posted"]:
                 continue
             if (today - datetime.timedelta(days=max_back)) <= local_date <= today:
