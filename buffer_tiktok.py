@@ -100,17 +100,18 @@ def channels(key):
 
 
 def queued_posts(key, org_id, channel_id, direction="asc"):
-    """Posts Buffer currently holds for the channel: [(dueAt, status, id)].
+    """Posts Buffer currently holds for the channel: [(dueAt, status, id, text)].
     first:50 sorted by dueAt; used by the check listing (cosmetic). The top-up's
     day detection uses covered_dates(), which is windowed + paged instead."""
     q = ("query { posts(first: 50, input: { organizationId: %s, filter: { channelIds: [%s] }, "
-         "sort: [{ field: dueAt, direction: %s }] }) { edges { node { id status dueAt } } } }"
+         "sort: [{ field: dueAt, direction: %s }] }) { edges { node { id status dueAt text } } } }"
          % (gstr(org_id), gstr(channel_id), direction))
     st, j = gql(key, q)
     edges = (((j.get("data") or {}).get("posts")) or {}).get("edges")
     if edges is None:
         log("could not list posts (HTTP %s): %s" % (st, str(j)[:400])); return []
-    return [(e["node"].get("dueAt"), e["node"].get("status"), e["node"].get("id")) for e in edges]
+    return [(e["node"].get("dueAt"), e["node"].get("status"), e["node"].get("id"),
+             e["node"].get("text")) for e in edges]
 
 
 def covered_dates(key, channel_id):
@@ -154,6 +155,68 @@ def covered_dates(key, channel_id):
         % (ch.get("name"), channel_id, start_iso[:10], end_iso[:10],
            ", ".join(sorted(days)) or "none"))
     return days
+
+
+def posted_fingerprints(key, channel_id):
+    """Caption fingerprints of every post THIS CHANNEL already holds in Buffer
+    (any status: draft/scheduled/sent), windowed + paged like covered_dates.
+
+    Returns a list of (text, post_id, dueAt) on success, or None if the posts
+    could not be read. This is the live-account dedup guard: before handing a
+    schedule item to Buffer, post/now mode checks the item's caption against
+    these so a lost or behind state_buffer.json can never cause the same video
+    to be posted twice (the duplicate class fixed here). On a read failure the
+    caller refuses to post rather than risk a double-post."""
+    ch = next((c for c in channels(key) if c.get("id") == channel_id), None)
+    if ch is None:
+        log("guard: channel", channel_id, "not found while reading existing posts."); return None
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start_iso = (now - datetime.timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end_iso = (now + COVER_FWD).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out, cursor, pages = [], None, 0
+    while pages < 12:
+        pages += 1
+        after = (", after: %s" % gstr(cursor)) if cursor else ""
+        q = ("query { posts(first: 50%s, input: { organizationId: %s, filter: { "
+             "channelIds: [%s], dueAt: { start: %s, end: %s } } }) { "
+             "pageInfo { hasNextPage endCursor } edges { node { id dueAt text } } } }"
+             % (after, gstr(ch["org"]), gstr(channel_id), gstr(start_iso), gstr(end_iso)))
+        st, j = gql(key, q)
+        posts = ((j.get("data") or {}).get("posts")) or {}
+        edges = posts.get("edges")
+        if edges is None:
+            log("guard: fingerprint query failed (HTTP %s): %s" % (st, str(j)[:300]))
+            return None
+        for e in edges:
+            n = e.get("node") or {}
+            out.append((n.get("text") or "", n.get("id"), n.get("dueAt")))
+        pi = posts.get("pageInfo") or {}
+        if not pi.get("hasNextPage"):
+            break
+        cursor = pi.get("endCursor")
+        if not cursor:
+            break
+    return out
+
+
+def caption_key(caption):
+    """A stable, distinctive fingerprint of a schedule item's caption: the first
+    line, stripped, capped. Each episode's hook is unique, so this identifies the
+    video regardless of the hashtag/boost suffix Buffer stores with it."""
+    first = (caption or "").strip().splitlines()
+    return (first[0].strip() if first else "")[:80]
+
+
+def already_in_buffer(item, live):
+    """If `item`'s caption already matches a live Buffer post, return that post's
+    (id, dueAt); else None. `live` is posted_fingerprints() output."""
+    k = caption_key(item.get("caption", ""))
+    if not k:
+        return None
+    for text, pid, due in live:
+        if k in (text or ""):
+            return (pid, due)
+    return None
 
 
 def tiktok_channel(key):
@@ -266,9 +329,11 @@ def main():
             log("  pending:", it["episode"], it["publishAt"])
         ours = {v.get("buffer_post_id"): v.get("episode") for v in state["posted"].values()}
         for c in tt:
-            for due, status, pid in queued_posts(key, c["org"], c["id"]):
+            for due, status, pid, text in queued_posts(key, c["org"], c["id"]):
+                snippet = (text or "").strip().splitlines()
+                snippet = (snippet[0] if snippet else "")[:55]
                 log("  in Buffer [%s]:" % (c.get("name") or c.get("id")), due, "|", status,
-                    "|", ours.get(pid, "(not from this job)"))
+                    "|", ours.get(pid, "(not from this job)"), "|", snippet)
         return
 
     if mode == "now":
@@ -282,6 +347,20 @@ def main():
         if gap is None:
             log("now: no un-handed episode at/after start - nothing to publish."); return
         cid = tiktok_channel(key)
+        # Dedup guard: never re-post a video whose caption is already in Buffer,
+        # even if state_buffer.json lost the record. Reconcile state and stop.
+        live = posted_fingerprints(key, cid)
+        if live is None:
+            log("now: could not read the live Buffer posts for the channel; refusing to "
+                "publish to avoid a duplicate. Re-run once Buffer is reachable."); return
+        dup = already_in_buffer(gap, live)
+        if dup:
+            log("now: dedup guard - %s is ALREADY in Buffer (post %s, %s); recording in state, "
+                "not re-posting." % (gap["episode"], dup[0], dup[1]))
+            state["posted"][gap["video_file"]] = {"buffer_post_id": dup[0],
+                                                  "episode": gap["episode"], "dueAt": dup[1] or "unknown"}
+            json.dump(state, open(STATE, "w"), indent=1)
+            return
         text = gap["caption"] + boost
         pid, err = None, None
         for base in BASES:
@@ -327,8 +406,25 @@ def main():
         log("Nothing new to hand to Buffer."); return
     if cid is None:
         cid = tiktok_channel(key)
+    # Dedup guard (always on): read every post the channel already holds in
+    # Buffer and never hand over a video whose caption is already there, even if
+    # state_buffer.json was reset, lost, or a previous run's state-save failed.
+    # This is the live-account reconcile that makes a double-post impossible. If
+    # the read fails we refuse to post rather than risk a duplicate.
+    live = posted_fingerprints(key, cid)
+    if live is None:
+        log("guard: could not read the channel's existing Buffer posts; refusing to hand over "
+            "anything to avoid a duplicate. Re-run once Buffer is reachable."); return
     failed = []
     for pub, it, due in todo:
+        dup = already_in_buffer(it, live)
+        if dup:
+            log("guard: %s is ALREADY in Buffer (post %s, %s) - reconciling state, not re-posting."
+                % (it["episode"], dup[0], dup[1]))
+            state["posted"][it["video_file"]] = {"buffer_post_id": dup[0], "episode": it["episode"],
+                                                 "dueAt": dup[1] or "unknown"}
+            json.dump(state, open(STATE, "w"), indent=1)
+            continue
         text = it["caption"] + boost
         pid, err = None, None
         for base in BASES:
@@ -347,6 +443,8 @@ def main():
         state["posted"][it["video_file"]] = {"buffer_post_id": pid, "episode": it["episode"],
                                              "dueAt": due or "now"}
         json.dump(state, open(STATE, "w"), indent=1)
+        # keep the in-memory guard current so two items in one run can't collide
+        live.append((text, pid, due or "now"))
         log("  ok - Buffer post", pid)
     if failed:
         sys.exit("Buffer refused: " + " | ".join(failed))
