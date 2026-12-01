@@ -10,6 +10,12 @@ on:
 permissions:
   contents: write
 
+# Serialize all What If Lab IG posting runs (scheduled crons, manual dispatches,
+# ig_guard catch-up) so two runs can never publish the same reel at once.
+concurrency:
+  group: ig-post-wl
+  cancel-in-progress: false
+
 jobs:
   post:
     runs-on: ubuntu-latest
