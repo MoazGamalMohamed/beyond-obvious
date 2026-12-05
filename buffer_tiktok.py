@@ -260,6 +260,15 @@ def iso(s):
     return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+def is_extra(it):
+    """One-off extras (episode ids like IZ-E01, IZ-E02) are deliberate EXTRA posts on
+    a day that already has the regular post. The empty-days top-up must not skip
+    them, or every extra silently misses TikTok (happened with IZ-E01 on Dec 2).
+    Real duplicates are still blocked by the posted-fingerprint guard."""
+    ep = str(it.get("episode", ""))
+    return "-E" in ep and ep.rsplit("-E", 1)[-1].isdigit()
+
+
 def plan(sched, state, start, skip_dates=None):
     """Items still to hand to Buffer: [(publish_time, item, due_at_or_None)].
     Future slots are pre-scheduled inside Buffer (it publishes them on time even
@@ -273,8 +282,11 @@ def plan(sched, state, start, skip_dates=None):
         if it["video_file"] in state["posted"] or pub < start:
             continue
         if it["publishAt"][:10] in skip_dates:
-            log("top-up: skip (day already has a Buffer post):", it["episode"], it["publishAt"])
-            continue
+            if is_extra(it):
+                log("top-up: keep extra despite day already having a post:", it["episode"], it["publishAt"])
+            else:
+                log("top-up: skip (day already has a Buffer post):", it["episode"], it["publishAt"])
+                continue
         if pub > now + datetime.timedelta(minutes=10):
             out.append((pub, it, pub.strftime("%Y-%m-%dT%H:%M:%S.000Z")))
         elif (now - pub) <= DUE_WINDOW:
