@@ -24,6 +24,7 @@ BRANDS = {  # brand key -> Facebook Page id (the IG account is the one linked to
     "BO": "1413650968505167",   # Beyond Obvious
     "WL": "1484071088120232",   # What If Lab
     "IZ": "1494526067076336",   # Idiom Zoo
+    "FS": "1508906655640704",   # Fi Sabil Al-Ilm (Arabic, Egyptian dialect replies)
 }
 NEEDED = ["pages_read_engagement", "pages_read_user_content", "pages_manage_engagement",
           "instagram_basic", "instagram_manage_comments"]

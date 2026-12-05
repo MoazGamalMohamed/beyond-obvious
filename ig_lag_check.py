@@ -37,6 +37,7 @@ BRANDS = [
     ("bo", "Beyond Obvious", "schedule.json", "state_ig.json", "instagram.yml", False),
     ("wl", "What If Lab", "schedule_whatiflab.json", "state_ig_wl.json", "instagram_wl.yml", True),
     ("iz", "Idiom Zoo", "schedule_idiomzoo_meta.json", "state_idiomzoo_ig.json", "instagram_iz.yml", False),
+    ("fs", "Fi Sabil Al-Ilm", "schedule_fisabil.json", "state_fisabil_ig.json", "instagram_fs.yml", True),
 ]
 
 
