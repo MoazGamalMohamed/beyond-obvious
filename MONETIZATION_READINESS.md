@@ -1,6 +1,6 @@
 # Monetization Readiness — all 12 accounts
 
-_As of 2026-11-28. 3 brands (Beyond Obvious, What If Lab, Idiom Zoo) × 4 platforms (YouTube, Facebook, Instagram, TikTok)._
+_As of 2026-12-05. 3 brands (Beyond Obvious, What If Lab, Idiom Zoo) × 4 platforms (YouTube, Facebook, Instagram, TikTok). The newer 4th brand, Fi Sabil Al-Ilm (فى سبيل العلم), is set up by its own thread and is held to the same gates, account types and profile checklist (VIRAL_PLAYBOOK §5)._
 
 ## The one-line truth
 Every monetization program on every platform is **follower/view-gated**. None can be

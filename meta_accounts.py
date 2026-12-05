@@ -8,7 +8,7 @@ import meta_common as M
 def main():
     data = M.get("me/accounts",
                  fields="id,name,username,link,"
-                        "instagram_business_account{username,name}").get("data", [])
+                        "fan_count,instagram_business_account{id,username,name,followers_count,media_count}").get("data", [])
     if not data:
         me = M.get("me", fields="id,name,username,link,"
                                  "instagram_business_account{username,name}")
@@ -17,7 +17,9 @@ def main():
         ig = p.get("instagram_business_account") or {}
         print("PAGE name=%r id=%s username=%r link=%s"
               % (p.get("name"), p.get("id"), p.get("username"), p.get("link")))
-        print("   IG username=%r name=%r" % (ig.get("username"), ig.get("name")))
+        print("   fans=%s | IG id=%s username=%r name=%r followers=%s media=%s"
+              % (p.get("fan_count"), ig.get("id"), ig.get("username"), ig.get("name"),
+                 ig.get("followers_count"), ig.get("media_count")))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Viral Playbook — titles & first frames
 
-Standing content rule for **all three brands** (Beyond Obvious, What If Lab, Idiom Zoo).
+Standing content rule for **every brand** (Beyond Obvious, What If Lab, Idiom Zoo, Fi Sabil Al-Ilm / فى سبيل العلم).
 Every new episode must follow this for both the **on-platform title** (the first line of
 its `caption`, and the YouTube title) and the **first frame / thumbnail** (the rendered
 `cover_overlay`). Keep each brand's voice and characters separate — same *technique*, not
@@ -97,7 +97,7 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 **F. Packaging and drop**
 - [ ] F1. Title = curiosity gap, never the answer, ≤ 1 emoji, short and concrete (IZ: hook question + the idiom in quotes).
 - [ ] F2. Caption: the hook on line 1, 1-2 specific hashtags, AI-voice disclosure, music credit where needed.
-- [ ] F3. A first/pinned comment written per episode in the schedule entry (item-level `first_comment`, which overrides the schedule-wide `_first_comment` on Instagram): a question that invites replies. Daily ops posts it at drop time; pin where the platform allows (YouTube pinning is a manual click).
+- [ ] F3. A first/pinned comment written per episode in the schedule entry (item-level `first_comment`, which overrides the schedule-wide `_first_comment` on Instagram): a question that invites replies. It is posted from the brand account automatically: Instagram at publish, Facebook + Instagram backfill every 6 h (`meta_comments.yml` mode `first`), YouTube in the daily routine (`yt_comments.py first`). Without an item-level line, a generic brand line from `engage.py` is used (weaker). No platform API can pin; pinning is a manual click.
 - [ ] F4. Scheduled only on this brand's own accounts (channel ids verified).
 
 **Indirect follow nudge, per brand (D2):** a reason to come back, never a plea.
@@ -105,29 +105,36 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 - Self-experiment: "Try it on a friend. Tomorrow: another one your body can't refuse."
 - What If Lab: Watt flicks on, e.g. "Next experiment drops tomorrow." + the + button.
 - Idiom Zoo: built into `iz_engine.follow_nudge` ("Tomorrow: Bruno gets a NEW one wrong" + winking + button, last 3 s; per-episode text via config `nudge`).
+- Fi Sabil Al-Ilm: fun Egyptian Arabic (masri), never formal MSA, e.g. "بكرة معلومة أغرب، متفوتهاش 😉". All on-screen text, captions and the `first_comment` in masri too.
 
-## 5. Profiles, monetization & comment rules (2026)
+## 5. Profiles & monetization readiness (2026)
 
-Full per-account status lives in `MONETIZATION_READINESS.md`. The short version:
+Section 4 governs the *video*. This governs the *account it lands on* — the profile is what turns a
+viral view into a follow, and the follow count is what unlocks money. Per-account status lives in
+`MONETIZATION_READINESS.md`.
 
 **Every program is follower/view-gated** — there is nothing to "switch on" while the accounts are
-new. Keep every profile complete, correctly categorised and in good standing so monetization
-unlocks the moment reach arrives. Current gates: YouTube 1,000 subs + (4,000 watch-hrs/12 mo or
-10 M Shorts views/90 d); TikTok 10,000 followers + 100 K views/30 d + videos **> 1 min**; Facebook
-Stars 500 followers/30 d, Subscriptions 5,000; Instagram Creator account + followers. (YouTube's
-bar rises on Feb 1 2027 — current members are grandfathered, so crossing 1,000 subs before then
-locks in the easier terms.)
+new. Keep every profile complete, correctly categorised and in good standing so monetization unlocks
+the moment reach arrives. Current gates: YouTube 1,000 subs + (4,000 watch-hrs/12 mo or 10 M Shorts
+views/90 d); TikTok 10,000 followers + 100 K views/30 d + videos **> 1 min**; Facebook Stars 500
+followers/30 d, Subscriptions 5,000; Instagram Creator account + followers. (YouTube's bar rises on
+Feb 1 2027 — current members are grandfathered, so crossing 1,000 subs before then locks in the
+easier terms.)
 
-**Account types:** YouTube channels and Facebook Pages are already "professional"; Instagram must be a
-**Creator (Professional)** account; **TikTok must stay a PERSONAL public account** — Business
-accounts are *ineligible* for Creator Rewards, so do **not** switch TikTok to Business.
+**Account type matters, and one of them is a trap:**
+- YouTube channels and Facebook Pages: already "professional" — keep them that way.
+- Instagram: must be a **Creator (Professional)** account.
+- TikTok: must stay a **PERSONAL public** account. Business accounts are **ineligible** for Creator
+  Rewards, so do **not** switch TikTok to Business. (This corrects older setup notes that said to.)
+- Never mark any channel or video "made for kids" — it disables the features monetization needs.
 
-**First-comment brand safety** (F3 above owns the per-episode comment and who posts it; these are the
-two standing rules on top of it):
-- Never let one brand's CTA or hashtags appear on another — keep `_boost` / `_first_comment` set in
-  each brand's own schedule file.
-- If an episode has no item-level `first_comment`, these are the per-brand fallbacks:
-  - Beyond Obvious — `Which one surprised you? 👇 New science short every day.`
-  - What If Lab — `Did this one surprise you? 👀 One myth busted every day.`
-  - Idiom Zoo — `Which idiom should Kiki & Bruno sing next? 🎵`
-- YouTube can be commented on via API but **cannot be pinned** by API — pinning stays a manual click.
+**Profile checklist, per account:** display name = the brand name (not the handle), filled bio that
+says what the channel gives you and how often, link out to the brand's other accounts, brand avatar
+and banner, correct category/country/language, search keywords (YouTube), a non-subscriber channel
+trailer set to the current top performer, and series playlists. Keep the owner's personal or
+off-brand playlists off a brand channel by setting them **unlisted** — never delete them.
+
+**Brand separation (the one rule that outranks convenience):** never let one brand's CTA, hashtags
+or comment text appear on another. Keep `_boost` / `_first_comment` in each brand's own schedule
+file, and keep brand-generic lines in `engage.py` keyed per brand. F3 above owns the per-episode
+comment itself and who posts it.
