@@ -41,6 +41,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Check out main as it is NOW, not as it was when the run was queued.
+          # A queued run otherwise misses the state another run just saved and
+          # re-posts the same reel (BO-008 was posted twice on 2026-12-05).
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
