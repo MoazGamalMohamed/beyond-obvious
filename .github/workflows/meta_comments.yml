@@ -1,15 +1,19 @@
-name: Meta comments (FB + IG, all 3 brands)
+name: Meta comments (FB + IG, all brands)
 # sweep = read-only list of unanswered comments; reply = post the given replies.
 # Each reply is checked against a fresh sweep of the SAME brand first, so it can
 # never land on another brand's account or answer the same comment twice.
 on:
+  # every 6 h: post each brand's engagement comment on its newest posts
+  # (idempotent: skips any post that already has a comment from the brand)
+  schedule:
+    - cron: "35 */6 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "sweep (read-only) or reply"
+        description: "sweep (read-only), reply, first (engagement comment on new posts), audit (read-only profiles)"
         default: "sweep"
         type: choice
-        options: [sweep, reply]
+        options: [sweep, reply, first, audit]
       replies:
         description: 'JSON list: [{"brand":"BO","platform":"ig","comment_id":"...","message":"..."}]'
         default: "[]"
@@ -33,6 +37,6 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           REPLIES: ${{ inputs.replies }}
-          DAYS: ${{ inputs.days }}
-          MODE: ${{ inputs.mode }}
+          DAYS: ${{ inputs.days || '3' }}
+          MODE: ${{ inputs.mode || 'first' }}
         run: python meta_comments.py "$MODE" "$DAYS"

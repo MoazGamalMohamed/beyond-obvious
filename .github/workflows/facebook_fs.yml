@@ -1,0 +1,56 @@
+name: Facebook Reel - Fi Sabil Al-Ilm (Arabic)
+
+# Fi Sabil Al-Ilm (فى سبيل العلم) ONLY. META_PAGE_ID pins its Page (1508906655640704),
+# so resolve() uses that Page token. Cannot post to Beyond Obvious, What If Lab
+# or Idiom Zoo. Posts nothing while schedule_fisabil.json is empty.
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Daily at 19:40 UTC. One run natively schedules the upcoming reels at
+    # their publishAt on Meta (up to ~29 days ahead); idempotent via
+    # state so re-runs never double-post.
+    - cron: "40 19 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Check out main as it is NOW, not as it was when the run was queued.
+          # A queued run otherwise misses the state another run just saved and
+          # re-posts the same reel (BO-008 was posted twice on 2026-12-05).
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Schedule Fi Sabil Facebook Reel
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_PAGE_ID: "1508906655640704"
+          SCHEDULE_FILE: "schedule_fisabil.json"
+          STATE_FILE: "state_fisabil_fb.json"
+          VIDEOS_DIR: "videos_fisabil"
+          # Schedule each reel natively at its publishAt (one dispatch queues the
+          # upcoming reels). Launch-day immediate publish is done
+          # with fb_publish_one.yml, not here.
+          FB_PUBLISH_NOW: "0"
+        run: python post_facebook.py
+      - name: Save state
+        run: |
+          git config user.name "fisabil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state_fisabil_fb.json || true
+          git commit -m "fisabil facebook state" || echo "no changes"
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "state pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: state push failed after retries"; exit 1; }

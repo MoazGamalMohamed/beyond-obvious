@@ -1,6 +1,6 @@
 # Viral Playbook — titles & first frames
 
-Standing content rule for **all three brands** (Beyond Obvious, What If Lab, Idiom Zoo).
+Standing content rule for **every brand** (Beyond Obvious, What If Lab, Idiom Zoo, Fi Sabil Al-Ilm / فى سبيل العلم).
 Every new episode must follow this for both the **on-platform title** (the first line of
 its `caption`, and the YouTube title) and the **first frame / thumbnail** (the rendered
 `cover_overlay`). Keep each brand's voice and characters separate — same *technique*, not
@@ -97,7 +97,7 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 **F. Packaging and drop**
 - [ ] F1. Title = curiosity gap, never the answer, ≤ 1 emoji, short and concrete (IZ: hook question + the idiom in quotes).
 - [ ] F2. Caption: the hook on line 1, 1-2 specific hashtags, AI-voice disclosure, music credit where needed.
-- [ ] F3. A first/pinned comment written per episode in the schedule entry (item-level `first_comment`, which overrides the schedule-wide `_first_comment` on Instagram): a question that invites replies. Daily ops posts it at drop time; pin where the platform allows (YouTube pinning is a manual click).
+- [ ] F3. A first/pinned comment written per episode in the schedule entry (item-level `first_comment`, which overrides the schedule-wide `_first_comment` on Instagram): a question that invites replies. It is posted from the brand account automatically: Instagram at publish, Facebook + Instagram backfill every 6 h (`meta_comments.yml` mode `first`), YouTube in the daily routine (`yt_comments.py first`). Without an item-level line, a generic brand line from `engage.py` is used (weaker). No platform API can pin; pinning is a manual click.
 - [ ] F4. Scheduled only on this brand's own accounts (channel ids verified).
 
 **Indirect follow nudge, per brand (D2):** a reason to come back, never a plea.
@@ -105,3 +105,4 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 - Self-experiment: "Try it on a friend. Tomorrow: another one your body can't refuse."
 - What If Lab: Watt flicks on, e.g. "Next experiment drops tomorrow." + the + button.
 - Idiom Zoo: built into `iz_engine.follow_nudge` ("Tomorrow: Bruno gets a NEW one wrong" + winking + button, last 3 s; per-episode text via config `nudge`).
+- Fi Sabil Al-Ilm: fun Egyptian Arabic (masri), never formal MSA, e.g. "بكرة معلومة أغرب، متفوتهاش 😉". All on-screen text, captions and the `first_comment` in masri too.
