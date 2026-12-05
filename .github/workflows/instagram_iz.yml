@@ -5,16 +5,30 @@ name: Instagram Reel - Idiom Zoo
 # post to Beyond Obvious or What If Lab.
 
 on:
-  workflow_dispatch: {}
+  schedule:
+    - cron: "0 18 * * *"     # 18:00 UTC daily = 12:00 PM America/Chicago (CST) — Idiom Zoo daily slot
+    - cron: "0 23 * * *"     # 2nd daily pass (23:00 UTC, same day) re-posts today's slot if the 18:00 run failed; CATCHUP also recovers a missed prior day
+  workflow_dispatch: {}       # allow manual run
 
 permissions:
   contents: write
+
+# Serialize all Idiom Zoo IG posting runs (scheduled crons, manual dispatches,
+# and the ig_guard catch-up) so two runs can never publish the same reel at once.
+concurrency:
+  group: ig-post-iz
+  cancel-in-progress: false
 
 jobs:
   post:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Check out main as it is NOW, not as it was when the run was queued.
+          # A queued run otherwise misses the state another run just saved and
+          # re-posts the same reel (BO-008 was posted twice on 2026-12-05).
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -26,6 +40,7 @@ jobs:
           STATE_FILE: "state_idiomzoo_ig.json"
           VIDEOS_DIR: "videos_idiomzoo"
           VIDEO_BASE_URL: "https://moazgamalmohamed.github.io/beyond-obvious"
+          CATCHUP: "1"
         run: python post_instagram.py
       - name: Save state
         run: |
@@ -33,4 +48,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add state_idiomzoo_ig.json || true
           git commit -m "idiomzoo instagram state" || echo "no changes"
-          git push || echo "nothing to push"
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "state pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: state push failed after retries"; exit 1; }

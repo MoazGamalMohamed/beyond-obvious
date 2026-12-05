@@ -1,0 +1,40 @@
+name: TikTok via Buffer - Idiom Zoo video swap
+
+# Idiom Zoo ONLY. Replaces the video on Idiom Zoo TikTok posts that are already
+# queued in Buffer (same day, time and text; only the video changes), for the
+# dates given. Manual runs only. check = list what would change (changes nothing).
+# remove-misfiled = delete Beyond Obvious / What If Lab posts that were queued on
+# the Idiom Zoo channel by mistake (ids from their own Buffer state files only).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = list only | swap = replace the queued videos | remove-misfiled = delete other brands' posts from the Idiom Zoo channel"
+        required: true
+        default: "check"
+        type: choice
+        options: [check, swap, remove-misfiled]
+      dates:
+        description: "UTC dates, comma separated (YYYY-MM-DD)"
+        required: true
+        default: "2026-12-24,2026-12-25,2026-12-26,2026-12-27,2026-12-28,2026-12-29,2026-12-30,2026-12-31"
+
+permissions:
+  contents: read
+
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Swap queued Idiom Zoo TikTok videos
+        env:
+          MODE: ${{ inputs.mode }}
+          SWAP_DATES: ${{ inputs.dates }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          VIDEO_BASE_URL: "https://raw.githubusercontent.com/MoazGamalMohamed/beyond-obvious/main/videos_idiomzoo/"
+        run: python buffer_swap_iz.py

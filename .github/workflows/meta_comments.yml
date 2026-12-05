@@ -1,0 +1,38 @@
+name: Meta comments (FB + IG, all 3 brands)
+# sweep = read-only list of unanswered comments; reply = post the given replies.
+# Each reply is checked against a fresh sweep of the SAME brand first, so it can
+# never land on another brand's account or answer the same comment twice.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sweep (read-only) or reply"
+        default: "sweep"
+        type: choice
+        options: [sweep, reply]
+      replies:
+        description: 'JSON list: [{"brand":"BO","platform":"ig","comment_id":"...","message":"..."}]'
+        default: "[]"
+      days:
+        description: "How many days back to look"
+        default: "14"
+concurrency:
+  group: meta-comments
+  cancel-in-progress: false
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Sweep or reply
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          REPLIES: ${{ inputs.replies }}
+          DAYS: ${{ inputs.days }}
+          MODE: ${{ inputs.mode }}
+        run: python meta_comments.py "$MODE" "$DAYS"

@@ -1,0 +1,42 @@
+name: Instagram lag guard
+
+# WHY: Instagram posting relies on GitHub's SCHEDULED crons (instagram*.yml), and
+# GitHub silently skips/drops scheduled runs under load. On 2026-11-30 the Idiom
+# Zoo IG cron stopped firing for ~a day and its daily reel fell behind unnoticed.
+# This guard runs the lag check OFTEN (every 3h) so a missed reel is detected and
+# auto-caught-up within hours. It only dispatches a brand's own catch-up workflow
+# when that brand is behind; those posters are idempotent and serialized by a
+# concurrency group (ig-post-*), so this can never double-post.
+#
+# This is the GitHub-side backstop. The primary guard is the daily content-ops
+# routine (a reliable trigger, not a GitHub cron) which also runs ig_lag_check.py.
+
+on:
+  schedule:
+    - cron: "40 */3 * * *"   # every 3 hours at :40 (offset from the posters' slots)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write             # to dispatch the instagram_*.yml catch-up workflows
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Check out main as it is NOW, not as it was when the run was queued.
+          # A queued run otherwise misses the state another run just saved and
+          # re-posts the same reel (BO-008 was posted twice on 2026-12-05).
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Detect IG lag and auto-dispatch catch-up
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_GUARD_REPO: ${{ github.repository }}
+        # exit 1 just means "a brand was behind" (catch-up was dispatched) — not a
+        # failure, so don't fail the run on it.
+        run: python ig_lag_check.py --dispatch || true

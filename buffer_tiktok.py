@@ -14,7 +14,15 @@ state_buffer.json.
 
 Secrets:  BUFFER_API_KEY            (Buffer -> Settings -> API)
 Optional: BUFFER_TIKTOK_CHANNEL_ID  (auto-discovered when unset)
-Env:      MODE = post (default) | check | validate   (the last two post nothing)
+Env:      MODE = post (default) | check | validate | now
+            check/validate post nothing; now publishes the single earliest
+            un-handed schedule item immediately (manual catch-up for a gap).
+          BUFFER_TOPUP_ONLY_EMPTY = 1  (off by default). When on, post mode skips
+            any schedule item whose UTC date already has a Buffer post (any
+            status). Use it when another source already fills most days and this
+            schedule is only meant to top up the gaps - exactly one post a day,
+            no double-posting. The covered-days read is windowed + paged, and if
+            it cannot be read post mode hands over nothing (fail-safe).
 
 tiktok_auto.json holds {"start_publishAt": ISO}: items scheduled before it are
 treated as already posted by hand and are never sent (prevents duplicates).
@@ -45,6 +53,11 @@ DEFAULT_BOOST = ("\n\nNew science short every day - follow Beyond Obvious."
                  " #fyp #foryou #sciencetok #learnontiktok #stem")
 DUE_WINDOW = datetime.timedelta(hours=18)
 MAX_QUEUE = 9          # Buffer Free keeps at most 10 scheduled posts per channel
+# Opt-in: only hand over an item if its UTC date has no Buffer post yet (top-up).
+TOPUP_ONLY_EMPTY = os.environ.get("BUFFER_TOPUP_ONLY_EMPTY", "").strip() in ("1", "true", "yes")
+# How far around "now" the top-up looks for already-filled days.
+COVER_BACK = datetime.timedelta(days=1)
+COVER_FWD = datetime.timedelta(days=40)
 
 
 def log(*a):
@@ -86,16 +99,124 @@ def channels(key):
     return out
 
 
-def queued_posts(key, org_id, channel_id):
-    """Posts Buffer currently holds for the channel: [(dueAt, status, id)]."""
+def queued_posts(key, org_id, channel_id, direction="asc"):
+    """Posts Buffer currently holds for the channel: [(dueAt, status, id, text)].
+    first:50 sorted by dueAt; used by the check listing (cosmetic). The top-up's
+    day detection uses covered_dates(), which is windowed + paged instead."""
     q = ("query { posts(first: 50, input: { organizationId: %s, filter: { channelIds: [%s] }, "
-         "sort: [{ field: dueAt, direction: asc }] }) { edges { node { id status dueAt } } } }"
-         % (gstr(org_id), gstr(channel_id)))
+         "sort: [{ field: dueAt, direction: %s }] }) { edges { node { id status dueAt text } } } }"
+         % (gstr(org_id), gstr(channel_id), direction))
     st, j = gql(key, q)
     edges = (((j.get("data") or {}).get("posts")) or {}).get("edges")
     if edges is None:
         log("could not list posts (HTTP %s): %s" % (st, str(j)[:400])); return []
-    return [(e["node"].get("dueAt"), e["node"].get("status"), e["node"].get("id")) for e in edges]
+    return [(e["node"].get("dueAt"), e["node"].get("status"), e["node"].get("id"),
+             e["node"].get("text")) for e in edges]
+
+
+def covered_dates(key, channel_id):
+    """UTC dates (YYYY-MM-DD) that already have a Buffer post on this channel in
+    a window around now (any status). Reads with a dueAt window and cursor
+    pagination so the 50-post API cap cannot hide upcoming scheduled days,
+    whatever order the API returns. Returns a set on success, or None if the
+    channel/posts could not be read (so the caller can refuse to post rather
+    than risk a double-post)."""
+    ch = next((c for c in channels(key) if c.get("id") == channel_id), None)
+    if ch is None:
+        log("top-up: channel", channel_id, "not found while reading existing posts."); return None
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start_iso = (now - COVER_BACK).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end_iso = (now + COVER_FWD).strftime("%Y-%m-%dT%H:%M:%SZ")
+    days, cursor, pages = set(), None, 0
+    while pages < 12:
+        pages += 1
+        after = (", after: %s" % gstr(cursor)) if cursor else ""
+        q = ("query { posts(first: 50%s, input: { organizationId: %s, filter: { "
+             "channelIds: [%s], dueAt: { start: %s, end: %s } } }) { "
+             "pageInfo { hasNextPage endCursor } edges { node { dueAt } } } }"
+             % (after, gstr(ch["org"]), gstr(channel_id), gstr(start_iso), gstr(end_iso)))
+        st, j = gql(key, q)
+        posts = ((j.get("data") or {}).get("posts")) or {}
+        edges = posts.get("edges")
+        if edges is None:
+            log("top-up: covered-days query failed (HTTP %s): %s" % (st, str(j)[:300]))
+            return None
+        for e in edges:
+            due = (e.get("node") or {}).get("dueAt")
+            if due:
+                days.add(due[:10])
+        pi = posts.get("pageInfo") or {}
+        if not pi.get("hasNextPage"):
+            break
+        cursor = pi.get("endCursor")
+        if not cursor:
+            break
+    log("top-up: channel %s (%s) covered day(s) in [%s..%s]: %s"
+        % (ch.get("name"), channel_id, start_iso[:10], end_iso[:10],
+           ", ".join(sorted(days)) or "none"))
+    return days
+
+
+def posted_fingerprints(key, channel_id):
+    """Caption fingerprints of every post THIS CHANNEL already holds in Buffer
+    (any status: draft/scheduled/sent), windowed + paged like covered_dates.
+
+    Returns a list of (text, post_id, dueAt) on success, or None if the posts
+    could not be read. This is the live-account dedup guard: before handing a
+    schedule item to Buffer, post/now mode checks the item's caption against
+    these so a lost or behind state_buffer.json can never cause the same video
+    to be posted twice (the duplicate class fixed here). On a read failure the
+    caller refuses to post rather than risk a double-post."""
+    ch = next((c for c in channels(key) if c.get("id") == channel_id), None)
+    if ch is None:
+        log("guard: channel", channel_id, "not found while reading existing posts."); return None
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start_iso = (now - datetime.timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end_iso = (now + COVER_FWD).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out, cursor, pages = [], None, 0
+    while pages < 12:
+        pages += 1
+        after = (", after: %s" % gstr(cursor)) if cursor else ""
+        q = ("query { posts(first: 50%s, input: { organizationId: %s, filter: { "
+             "channelIds: [%s], dueAt: { start: %s, end: %s } } }) { "
+             "pageInfo { hasNextPage endCursor } edges { node { id dueAt text } } } }"
+             % (after, gstr(ch["org"]), gstr(channel_id), gstr(start_iso), gstr(end_iso)))
+        st, j = gql(key, q)
+        posts = ((j.get("data") or {}).get("posts")) or {}
+        edges = posts.get("edges")
+        if edges is None:
+            log("guard: fingerprint query failed (HTTP %s): %s" % (st, str(j)[:300]))
+            return None
+        for e in edges:
+            n = e.get("node") or {}
+            out.append((n.get("text") or "", n.get("id"), n.get("dueAt")))
+        pi = posts.get("pageInfo") or {}
+        if not pi.get("hasNextPage"):
+            break
+        cursor = pi.get("endCursor")
+        if not cursor:
+            break
+    return out
+
+
+def caption_key(caption):
+    """A stable, distinctive fingerprint of a schedule item's caption: the first
+    line, stripped, capped. Each episode's hook is unique, so this identifies the
+    video regardless of the hashtag/boost suffix Buffer stores with it."""
+    first = (caption or "").strip().splitlines()
+    return (first[0].strip() if first else "")[:80]
+
+
+def already_in_buffer(item, live):
+    """If `item`'s caption already matches a live Buffer post, return that post's
+    (id, dueAt); else None. `live` is posted_fingerprints() output."""
+    k = caption_key(item.get("caption", ""))
+    if not k:
+        return None
+    for text, pid, due in live:
+        if k in (text or ""):
+            return (pid, due)
+    return None
 
 
 def tiktok_channel(key):
@@ -114,15 +235,17 @@ def tiktok_channel(key):
     return tt[0]["id"]
 
 
-def create_post(key, channel_id, text, video_url, due_at=None):
-    """due_at=None publishes now; otherwise Buffer holds it until due_at (UTC ISO)."""
+def create_post(key, channel_id, text, video_url, due_at=None, cover_ms=1000):
+    """due_at=None publishes now; otherwise Buffer holds it until due_at (UTC ISO).
+    cover_ms: the video frame TikTok shows as the cover (a schedule item can set
+    "tiktok_cover_ms"; What If Lab puts its designed cover on the first frames)."""
     when = ("mode: customScheduled, dueAt: %s" % gstr(due_at)) if due_at else "mode: shareNow"
     q = ("mutation { createPost(input: { text: %s, channelId: %s, "
          "schedulingType: automatic, %s, "
-         "assets: [{ video: { url: %s, metadata: { thumbnailOffset: 1000 } } }] }) { "
+         "assets: [{ video: { url: %s, metadata: { thumbnailOffset: %d } } }] }) { "
          "... on PostActionSuccess { post { id } } "
          "... on MutationError { message } } }"
-         % (gstr(text), gstr(channel_id), when, gstr(video_url)))
+         % (gstr(text), gstr(channel_id), when, gstr(video_url), int(cover_ms)))
     st, j = gql(key, q)
     res = (j.get("data") or {}).get("createPost") or {}
     pid = (res.get("post") or {}).get("id")
@@ -137,16 +260,33 @@ def iso(s):
     return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def plan(sched, state, start):
+def is_extra(it):
+    """One-off extras (episode ids like IZ-E01, IZ-E02) are deliberate EXTRA posts on
+    a day that already has the regular post. The empty-days top-up must not skip
+    them, or every extra silently misses TikTok (happened with IZ-E01 on Dec 2).
+    Real duplicates are still blocked by the posted-fingerprint guard."""
+    ep = str(it.get("episode", ""))
+    return "-E" in ep and ep.rsplit("-E", 1)[-1].isdigit()
+
+
+def plan(sched, state, start, skip_dates=None):
     """Items still to hand to Buffer: [(publish_time, item, due_at_or_None)].
     Future slots are pre-scheduled inside Buffer (it publishes them on time even
-    if this job never runs again); a slot that just passed is published now."""
+    if this job never runs again); a slot that just passed is published now.
+    skip_dates: UTC YYYY-MM-DD dates that already have a post (top-up mode)."""
+    skip_dates = skip_dates or set()
     now = datetime.datetime.now(datetime.timezone.utc)
     out = []
     for it in sorted(sched["items"], key=lambda i: i["publishAt"]):
         pub = iso(it["publishAt"])
         if it["video_file"] in state["posted"] or pub < start:
             continue
+        if it["publishAt"][:10] in skip_dates:
+            if is_extra(it):
+                log("top-up: keep extra despite day already having a post:", it["episode"], it["publishAt"])
+            else:
+                log("top-up: skip (day already has a Buffer post):", it["episode"], it["publishAt"])
+                continue
         if pub > now + datetime.timedelta(minutes=10):
             out.append((pub, it, pub.strftime("%Y-%m-%dT%H:%M:%S.000Z")))
         elif (now - pub) <= DUE_WINDOW:
@@ -154,6 +294,17 @@ def plan(sched, state, start):
         else:
             log("missed slot, not posting late:", it["episode"], it["publishAt"])
     return out[:MAX_QUEUE]
+
+
+def earliest_unhanded(sched, state, start):
+    """The single earliest schedule item (by publishAt) at/after `start` that has
+    not yet been handed to Buffer (not in state["posted"]). Used by `now` mode to
+    publish exactly the one real gap. Returns the item dict or None."""
+    for it in sorted(sched["items"], key=lambda i: i["publishAt"]):
+        if it["video_file"] in state["posted"] or iso(it["publishAt"]) < start:
+            continue
+        return it
+    return None
 
 
 def main():
@@ -174,14 +325,69 @@ def main():
         tt = [c for c in chs if "tiktok" in (c.get("service") or "").lower()]
         log("TikTok connected:", "YES" if tt else "NO - connect TikTok in Buffer")
         log("auto-posting starts with items scheduled at/after", start.isoformat())
-        todo = plan(sched, state, start)
+        skip = set()
+        if TOPUP_ONLY_EMPTY:
+            cid = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
+            if cid:
+                got = covered_dates(key, cid)
+                if got is None:
+                    log("top-up mode ON: could NOT read existing posts (post mode would refuse)")
+                else:
+                    skip = got
+                    log("top-up mode ON: %d day(s) already have a Buffer post" % len(skip))
+        todo = plan(sched, state, start, skip_dates=skip)
         log("already handed to Buffer:", len(state["posted"]), "| still to hand over:", len(todo))
         for pub, it, due in todo:
             log("  pending:", it["episode"], it["publishAt"])
         ours = {v.get("buffer_post_id"): v.get("episode") for v in state["posted"].values()}
         for c in tt:
-            for due, status, pid in queued_posts(key, c["org"], c["id"]):
-                log("  in Buffer:", due, "|", status, "|", ours.get(pid, "(not from this job)"))
+            for due, status, pid, text in queued_posts(key, c["org"], c["id"]):
+                snippet = (text or "").strip().splitlines()
+                snippet = (snippet[0] if snippet else "")[:55]
+                log("  in Buffer [%s]:" % (c.get("name") or c.get("id")), due, "|", status,
+                    "|", ours.get(pid, "(not from this job)"), "|", snippet)
+        return
+
+    if mode == "now":
+        # Manual catch-up: publish the SINGLE earliest schedule item not yet
+        # handed to Buffer, immediately (mode shareNow), ignoring the top-up/date
+        # and future-slot gating that post mode applies. It only ever touches an
+        # item that is NOT already in Buffer (not in state["posted"]), so it can
+        # never double-post one Buffer still holds. Use it to fill a real gap on
+        # the spot - e.g. a day whose scheduled post was skipped.
+        gap = earliest_unhanded(sched, state, start)
+        if gap is None:
+            log("now: no un-handed episode at/after start - nothing to publish."); return
+        cid = tiktok_channel(key)
+        # Dedup guard: never re-post a video whose caption is already in Buffer,
+        # even if state_buffer.json lost the record. Reconcile state and stop.
+        live = posted_fingerprints(key, cid)
+        if live is None:
+            log("now: could not read the live Buffer posts for the channel; refusing to "
+                "publish to avoid a duplicate. Re-run once Buffer is reachable."); return
+        dup = already_in_buffer(gap, live)
+        if dup:
+            log("now: dedup guard - %s is ALREADY in Buffer (post %s, %s); recording in state, "
+                "not re-posting." % (gap["episode"], dup[0], dup[1]))
+            state["posted"][gap["video_file"]] = {"buffer_post_id": dup[0],
+                                                  "episode": gap["episode"], "dueAt": dup[1] or "unknown"}
+            json.dump(state, open(STATE, "w"), indent=1)
+            return
+        text = gap["caption"] + boost
+        pid, err = None, None
+        for base in BASES:
+            url = base + gap["video_file"]
+            log("publishing NOW (catch-up):", gap["episode"], "|", url)
+            pid, err = create_post(key, cid, text, url, None)
+            if pid:
+                break
+            log("  Buffer said:", err)
+        if not pid:
+            sys.exit("Buffer refused (now): %s: %s" % (gap["episode"], err))
+        state["posted"][gap["video_file"]] = {"buffer_post_id": pid,
+                                              "episode": gap["episode"], "dueAt": "now"}
+        json.dump(state, open(STATE, "w"), indent=1)
+        log("  ok - published now, Buffer post", pid)
         return
 
     if mode == "validate":
@@ -195,19 +401,49 @@ def main():
                 "UNEXPECTED post %s" % pid if pid else err)
         return
 
-    todo = plan(sched, state, start)
+    # ---- post mode ----
+    if TOPUP_ONLY_EMPTY:
+        cid = tiktok_channel(key)
+        skip = covered_dates(key, cid)
+        if skip is None:
+            log("top-up: could not read existing Buffer posts for the channel; refusing to "
+                "hand over anything to avoid double-posting. Re-run once Buffer is reachable.")
+            return
+        log("top-up mode ON: %d day(s) already have a Buffer post - filling only gaps" % len(skip))
+        todo = plan(sched, state, start, skip_dates=skip)
+    else:
+        cid = None
+        todo = plan(sched, state, start)
     if not todo:
         log("Nothing new to hand to Buffer."); return
-    cid = tiktok_channel(key)
+    if cid is None:
+        cid = tiktok_channel(key)
+    # Dedup guard (always on): read every post the channel already holds in
+    # Buffer and never hand over a video whose caption is already there, even if
+    # state_buffer.json was reset, lost, or a previous run's state-save failed.
+    # This is the live-account reconcile that makes a double-post impossible. If
+    # the read fails we refuse to post rather than risk a duplicate.
+    live = posted_fingerprints(key, cid)
+    if live is None:
+        log("guard: could not read the channel's existing Buffer posts; refusing to hand over "
+            "anything to avoid a duplicate. Re-run once Buffer is reachable."); return
     failed = []
     for pub, it, due in todo:
+        dup = already_in_buffer(it, live)
+        if dup:
+            log("guard: %s is ALREADY in Buffer (post %s, %s) - reconciling state, not re-posting."
+                % (it["episode"], dup[0], dup[1]))
+            state["posted"][it["video_file"]] = {"buffer_post_id": dup[0], "episode": it["episode"],
+                                                 "dueAt": dup[1] or "unknown"}
+            json.dump(state, open(STATE, "w"), indent=1)
+            continue
         text = it["caption"] + boost
         pid, err = None, None
         for base in BASES:
             url = base + it["video_file"]
             log(("scheduling %s for %s" % (it["episode"], due)) if due else
                 ("publishing %s now" % it["episode"]), "|", url)
-            pid, err = create_post(key, cid, text, url, due)
+            pid, err = create_post(key, cid, text, url, due, cover_ms=it.get("tiktok_cover_ms", 1000))
             if pid or "limit" in (err or "").lower():
                 break
             log("  Buffer said:", err)
@@ -219,6 +455,8 @@ def main():
         state["posted"][it["video_file"]] = {"buffer_post_id": pid, "episode": it["episode"],
                                              "dueAt": due or "now"}
         json.dump(state, open(STATE, "w"), indent=1)
+        # keep the in-memory guard current so two items in one run can't collide
+        live.append((text, pid, due or "now"))
         log("  ok - Buffer post", pid)
     if failed:
         sys.exit("Buffer refused: " + " | ".join(failed))

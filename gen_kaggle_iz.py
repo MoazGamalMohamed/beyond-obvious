@@ -27,7 +27,7 @@ import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "songsrc_idiomzoo")
-OUT = os.path.join(HERE, "songs_idiomzoo")
+OUT = os.path.join(HERE, "songs_idiomzoo_v2")  # style v2 (see kaggle_assets template)
 TPL = os.path.join(HERE, "kaggle_assets", "iz_kaggle_batch_template.py")
 PUSH = os.path.join(HERE, "_kaggle_push")
 DL = os.path.join(HERE, "_kaggle_out")
@@ -116,10 +116,28 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
+def harvest(kid, eps):
+    """Download the kernel's current output and copy any pending song it holds into OUT."""
+    if os.path.isdir(DL):
+        shutil.rmtree(DL)
+    os.makedirs(DL)
+    r = run(["kaggle", "kernels", "output", kid, "-p", DL])
+    if r.stderr.strip():
+        log("stderr:", r.stderr.strip()[:2000])
+    os.makedirs(OUT, exist_ok=True)
+    got = []
+    for e in eps:
+        src = os.path.join(DL, e["slug"] + ".wav")
+        if os.path.exists(src) and os.path.getsize(src) > MINBYTES:
+            shutil.copy(src, os.path.join(OUT, e["slug"] + ".wav"))
+            got.append(e["slug"])
+    return got
+
+
 def main():
     eps = pending()
     if not eps:
-        log("Nothing pending - all songs already in songs_idiomzoo/.")
+        log("Nothing pending - all songs already in songs_idiomzoo_v2/.")
         return 0
     user = setup_auth()
     log("pending:", [e["slug"] for e in eps])
@@ -129,10 +147,24 @@ def main():
     # Resume instead of re-queueing: if the last pushed version is still queued or
     # running (a previous dispatch timed out in Kaggle's GPU queue), keep waiting on
     # it; pushing again would drop it to the back of the queue.
+    r = run(["kaggle", "kernels", "list", "--mine", "--page-size", "20"])
+    log("my kernels:\n" + (r.stdout + r.stderr).strip()[:3000])
     r = run(["kaggle", "kernels", "status", kid])
     m = re.search(r'status\s+"(?:kernelworkerstatus\.)?([a-z_]+)"', (r.stdout + r.stderr).lower())
     prev = m.group(1) if m else ""
     log("previous kernel status:", prev or "(none)")
+    if prev == "complete":
+        # A version that finished after an earlier dispatch timed out still holds its
+        # songs: harvest them before pushing, so finished GPU work is never thrown away.
+        got = harvest(kid, eps)
+        if got:
+            log("harvested from the previous run:", got)
+        eps = [e for e in eps if e["slug"] not in got]
+        if not eps:
+            log("All pending songs came from the previous run - nothing to push.")
+            return 0
+        build_push_dir(user, eps)
+        log("still pending:", [e["slug"] for e in eps])
     if prev in ("queued", "running"):
         log("Previous version still", prev, "- waiting on it instead of pushing.")
     else:

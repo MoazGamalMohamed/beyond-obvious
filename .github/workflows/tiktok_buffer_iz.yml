@@ -3,16 +3,29 @@ name: TikTok via Buffer - Idiom Zoo
 # Idiom Zoo ONLY. Pins the Idiom Zoo Buffer TikTok channel and reads the
 # Idiom Zoo schedule/state/config. REQUIRE_CHANNEL_ID=1 forbids auto-picking a
 # channel, so this can never post to the Beyond Obvious or What If Lab TikTok.
+#
+# DAILY TOP-UP. The Idiom Zoo TikTok channel has no competing daily stream: the
+# dense 21:00Z Nov-Dec stream seen in diagnostics lives on the What If Lab
+# channel (whatiflabmoaz, 6b061b9c...), not this one. This workflow runs daily
+# (19:50 UTC) to fill gaps. BUFFER_TOPUP_ONLY_EMPTY=1 makes buffer_tiktok.py
+# read the idiomzoo channel's live queue (windowed dueAt + cursor pagination,
+# fail-safe) and skip any day that already has a Buffer post, so there is
+# exactly one Idiom Zoo post per day and never a double-post. Manual dispatch
+# defaults to check (posts nothing); mode=post tops up today's gap on the
+# schedule; mode=now publishes the single earliest un-posted episode IMMEDIATELY
+# (catch-up for a day whose scheduled post was skipped).
 
 on:
+  schedule:
+    - cron: "50 19 * * *"   # 19:50 UTC daily — top up any IZ day with no Buffer post
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = verify (posts nothing) | post = hand today's video to Buffer"
+        description: "check = verify (posts nothing) | post = top up today's gap | now = publish the earliest missing episode immediately"
         required: true
         default: "check"
         type: choice
-        options: [check, post]
+        options: [check, post, now]
 
 permissions:
   contents: write
@@ -27,10 +40,12 @@ jobs:
           python-version: "3.11"
       - name: TikTok via Buffer (Idiom Zoo)
         env:
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'post' }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_TIKTOK_CHANNEL_ID: "6b0780a98541f09ecba75af2"
           REQUIRE_CHANNEL_ID: "1"
+          # Top-up only: never add a second post to a day that already has one.
+          BUFFER_TOPUP_ONLY_EMPTY: "1"
           SCHEDULE_FILE: "schedule_idiomzoo_launch.json"
           STATE_FILE: "state_buffer_idiomzoo.json"
           CONFIG_FILE: "tiktok_auto_idiomzoo.json"
@@ -43,4 +58,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add state_buffer_idiomzoo.json || true
           git commit -m "idiomzoo buffer tiktok state" || echo "no changes"
-          git push || echo "nothing to push"
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "state pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: state push failed after retries"; exit 1; }

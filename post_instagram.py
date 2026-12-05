@@ -28,21 +28,29 @@ DEFAULT_BOOST = ("\n\nNew science short every day — follow @beyondobvious for 
 DEFAULT_FIRST_COMMENT = "Which one surprised you? \U0001f447 Follow for a new science short every day!"
 
 
-def publish_reel(ig_id, tok, video_path, caption, video_url=None):
+def _with_thumb(data, thumb_offset):
+    """Reel cover = the frame at thumb_offset ms (schedule item `thumb_offset_ms`).
+    Without it Instagram uses frame 0, which for older renders is a blank intro card."""
+    if thumb_offset:
+        data["thumb_offset"] = str(int(thumb_offset))
+    return data
+
+
+def publish_reel(ig_id, tok, video_path, caption, video_url=None, thumb_offset=None):
     # 1) create the Reels container
     if video_url:
         # Preferred: Instagram fetches the file from a public URL (served as
         # video/mp4). Far more reliable than the resumable byte upload, which
         # returns ProcessingFailedError for some files.
         j = M._req("%s/%s/media" % (M.GRAPH, ig_id),
-                   data={"media_type": "REELS", "video_url": video_url,
-                         "caption": caption, "access_token": tok}, method="POST")
+                   data=_with_thumb({"media_type": "REELS", "video_url": video_url,
+                         "caption": caption, "access_token": tok}, thumb_offset), method="POST")
         cid = j["id"]
     else:
         # Fallback: resumable binary upload of the local file.
         j = M._req("%s/%s/media" % (M.GRAPH, ig_id),
-                   data={"media_type": "REELS", "upload_type": "resumable",
-                         "caption": caption, "access_token": tok}, method="POST")
+                   data=_with_thumb({"media_type": "REELS", "upload_type": "resumable",
+                         "caption": caption, "access_token": tok}, thumb_offset), method="POST")
         cid = j["id"]
         size = os.path.getsize(video_path)
         with open(video_path, "rb") as f:
@@ -77,28 +85,74 @@ def main():
     first_comment = sched.get("_first_comment", DEFAULT_FIRST_COMMENT)
     state = M.load_json(STATE, {"posted": {}})
     today = M.today_chicago()
+    # CATCHUP=1: self-heal a slot whose run failed by posting the OLDEST not-yet-
+    # posted item whose local date is today or within the last MAX_CATCHUP_DAYS
+    # days (so a wiped state file can't dump very old content). Default off, so
+    # Beyond Obvious / Idiom Zoo keep their exact today-only behavior.
+    catchup = os.environ.get("CATCHUP", "") == "1"
+    max_back = int(os.environ.get("MAX_CATCHUP_DAYS", "7"))
+    # RESPECT_PUBLISH_TIME=1: never post an item before its publishAt (minus a small
+    # margin). Needed when a brand posts more than once a day: without it the early
+    # catch-up pass would post the day's later slots hours ahead of time.
+    respect = os.environ.get("RESPECT_PUBLISH_TIME", "") == "1"
+    now_utc = datetime.datetime.utcnow()
     due = None
-    for it in sched["items"]:
-        d = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
-        local_date = (d - datetime.timedelta(hours=6)).date()  # UTC->Chicago
-        if local_date == today and it["video_file"] not in state["posted"]:
-            due = it; break
+    if catchup:
+        cands = []
+        for it in sched["items"]:
+            d = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
+            local_date = (d - datetime.timedelta(hours=6)).date()  # UTC->Chicago
+            if respect and d > now_utc + datetime.timedelta(minutes=30):
+                continue
+            if it["video_file"] in state["posted"]:
+                continue
+            if (today - datetime.timedelta(days=max_back)) <= local_date <= today:
+                cands.append((local_date, it))
+        if cands:
+            cands.sort(key=lambda x: x[0])
+            due = cands[0][1]
+    else:
+        for it in sched["items"]:
+            d = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
+            local_date = (d - datetime.timedelta(hours=6)).date()  # UTC->Chicago
+            if local_date == today and it["video_file"] not in state["posted"]:
+                due = it; break
     if not due:
         M.log("Nothing due today (", today, ") or already posted."); return
+    # Live duplicate guard: if this reel's caption is already on the account
+    # (e.g. another run posted it but its state save was lost), record it and
+    # stop instead of posting it again. Fail-safe: if the account can't be read,
+    # refuse to post rather than risk a duplicate.
+    try:
+        recent = M.get("%s/media" % ig_id, tok=tok, fields="id,caption",
+                       limit=25).get("data", [])
+    except Exception as e:
+        sys.exit("Could not read recent Instagram posts (%s); not posting to avoid a duplicate." % e)
+    key = " ".join((due["caption"] or "").split())[:80]
+    if key:
+        for m in recent:
+            if " ".join((m.get("caption") or "").split()).startswith(key):
+                state["posted"][due["video_file"]] = m["id"]
+                M.save_json(STATE, state)
+                M.log("already on Instagram (id %s): %s - recorded, not re-posting"
+                      % (m["id"], due["episode"]))
+                return
     vpath = os.path.join(VIDEOS, due["video_file"])
     if not os.path.exists(vpath):
         sys.exit("MISSING video: %s" % vpath)
     vurl = (VIDEO_BASE_URL + "/" + due["video_file"]) if VIDEO_BASE_URL else None
     M.log("publishing IG reel:", due["episode"], due.get("local_time_note", ""),
           "(via hosted URL)" if vurl else "(via upload)")
-    mid = publish_reel(ig_id, tok, vpath, due["caption"] + boost, video_url=vurl)
+    mid = publish_reel(ig_id, tok, vpath, due["caption"] + boost, video_url=vurl,
+                       thumb_offset=due.get("thumb_offset_ms"))
     state["posted"][due["video_file"]] = mid
     M.save_json(STATE, state)
     M.log("  published id=", mid)
     # reach booster: author's first comment (best-effort)
     try:
         M._req("%s/%s/comments" % (M.GRAPH, mid),
-               data={"message": first_comment, "access_token": tok}, method="POST")
+               data={"message": due.get("first_comment") or first_comment,
+                     "access_token": tok}, method="POST")
         M.log("  first comment posted")
     except Exception as e:
         M.log("  first comment skipped:", e)

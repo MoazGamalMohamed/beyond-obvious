@@ -2,18 +2,30 @@ name: What If Lab — Instagram Reel (daily)
 
 on:
   schedule:
-    - cron: "0 21 * * *"     # 21:00 UTC daily = 3:00 PM America/Chicago
+    - cron: "0 15 * * *"     # 15:00 UTC daily = 9:00 AM America/Chicago (series A, "Why/How")
+    - cron: "0 21 * * *"     # 21:00 UTC daily = 3:00 PM America/Chicago (series B, "What if")
     - cron: "0 9 * * *"      # 2nd daily pass (09:00 UTC) to catch the prior day's slot if the 21:00 run fired late
   workflow_dispatch: {}       # allow manual run
 
 permissions:
   contents: write
 
+# Serialize all What If Lab IG posting runs (scheduled crons, manual dispatches,
+# ig_guard catch-up) so two runs can never publish the same reel at once.
+concurrency:
+  group: ig-post-wl
+  cancel-in-progress: false
+
 jobs:
   post:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Check out main as it is NOW, not as it was when the run was queued.
+          # A queued run otherwise misses the state another run just saved and
+          # re-posts the same reel (BO-008 was posted twice on 2026-12-05).
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -23,6 +35,14 @@ jobs:
           META_PAGE_ID: "1484071088120232"
           SCHEDULE_FILE: schedule_whatiflab.json
           STATE_FILE: state_ig_wl.json
+          # IG fetches the Reel from GitHub Pages (docs/) as video/mp4 instead of
+          # the resumable byte upload, which hit ProcessingFailedError. WL videos
+          # are published to docs/ alongside the repo videos/ copy.
+          VIDEO_BASE_URL: "https://moazgamalmohamed.github.io/beyond-obvious"
+          # Self-heal: post the oldest not-yet-posted WL slot (catches up a day
+          # whose run failed, e.g. WL-003 on Nov 27).
+          CATCHUP: "1"
+          RESPECT_PUBLISH_TIME: "1"   # 2 posts/day: never post a slot before its time
         run: python post_instagram.py
       - name: Save state
         run: |
@@ -30,4 +50,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add state_ig_wl.json || true
           git commit -m "update what if lab instagram state" || echo "no changes"
-          git push || echo "nothing to push"
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "state pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: state push failed after retries"; exit 1; }
