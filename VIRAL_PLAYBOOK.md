@@ -73,6 +73,7 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 - [ ] A1. Frame 0 is a designed curiosity cover: a character mid-action + a teasing line (≤ 5 words). No logo card, no intro.
 - [ ] A2. The hook (question, claim or gag) is on screen by 1.0 s; first spoken word by 1.0 s (Idiom Zoo: first sung word by 2.5 s, gag moving from frame 0).
 - [ ] A3. The answer is withheld: not in the title, the cover, or the first 3 s.
+- [ ] A4. Front-load the hottest moment (moaz, Dec 5, from MrBeast): the single most engaging, payoff-adjacent beat plays in the first ~2 s, with no slow build-up or ramp; only the final twist is held back for the loop ending. Extends A1-A3 (cold open, no intro). Pair it with best-in-class graphics in every beat to hold >70% viewed.
 
 **B. Pace and dynamism (never monotonic)**
 - [ ] B1. No dead air: no silent gap over 0.8 s, no instrumental intro/outro tail (Idiom Zoo: `trim_dead_air.py` ran).
@@ -107,3 +108,15 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 - What If Lab: Watt flicks on, e.g. "Next experiment drops tomorrow." + the + button.
 - Idiom Zoo: built into `iz_engine.follow_nudge` ("Tomorrow: Bruno gets a NEW one wrong" + winking + button, last 3 s; per-episode text via config `nudge`).
 - Fi Sabil Al-Ilm: fun Egyptian Arabic (masri), never formal MSA, e.g. "بكرة معلومة أغرب، متفوتهاش 😉". All on-screen text, captions and the `first_comment` in masri too.
+
+## Format in rotation: Explain the familiar-but-never-explained (moaz, Dec 5 2026)
+Source: a reel moaz shared (FB reel 29884676694472966). Take an everyday, instantly recognizable thing
+(object, shape, body feature, material) that everyone has seen but no one has had explained, and reveal WHY it
+looks or works that way. High relatability plus genuine surprise ("I've seen this a thousand times and never knew").
+- **Fit:** Beyond Obvious (everyday science, the duo) and What If Lab (Watt's experiment angle); Fi Sabil may
+  adapt it in masri in its own identity. Same technique, never the same episode across brands. Idiom Zoo stays sung idioms.
+- **Shape:** open ON the familiar thing with the odd detail pointed out (A4: hottest moment first), ask "why
+  is it like that?", reveal the real reason with one clear visual, end on a loopable kicker.
+- **Accuracy:** a checkable source for the reason (engineering, history or science reference); no folk explanations.
+- **Seed ideas (verify each):** why pencils are hexagonal, why jeans have a tiny front pocket, why airplane windows
+  are round, why bottle caps have 21 ridges, why the F and J keys have little bumps, why pizza boxes are square.
