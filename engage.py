@@ -50,7 +50,7 @@ def pick(brand, media_id, caption="", items=None):
     k = _key(caption)
     if k and items:
         for it in items:
-            ik = _key(it.get("caption"))
+            ik = _key(it.get("caption") or it.get("title"))
             if ik and (k.startswith(ik) or ik.startswith(k)) and it.get("first_comment"):
                 return it["first_comment"]
     pool = POOLS[brand]

@@ -1,6 +1,7 @@
 # Viral Playbook — titles & first frames
 
-Standing content rule for **all three brands** (Beyond Obvious, What If Lab, Idiom Zoo).
+Standing content rule for **every brand** (Beyond Obvious, What If Lab, Idiom Zoo, Fi Sabil Al-Ilm / فى سبيل العلم).
+**Every video must pass section 5 before it is scheduled** (moaz, 2026-12-05: "each and every video we produce needs to satisfy [this] and I don't have to mention it every time").
 Every new episode must follow this for both the **on-platform title** (the first line of
 its `caption`, and the YouTube title) and the **first frame / thumbnail** (the rendered
 `cover_overlay`). Keep each brand's voice and characters separate — same *technique*, not
@@ -69,3 +70,36 @@ walked in on, not a title card.
 - [ ] ≤ 1 emoji in the title; concrete and short.
 - [ ] First frame shows a character mid-action, cover line teases only.
 - [ ] Brand voice/characters not mixed with another brand.
+- [ ] Passes every item in section 5.
+
+## 5. Viral criteria: every video, every brand (moaz, 2026-12-05)
+
+A video that misses any of these is fixed before scheduling, not after.
+
+1. **Hook in the first second.** Frame 0 is a designed curiosity cover (character mid-action
+   + a short teaser line). Something moves or changes by 0.5 s. Readable with the sound off.
+2. **One concrete, almost-unbelievable fact or question**, named plainly; the surprise is
+   held for the payoff (our winners: "Your GPS needs Einstein", "One sheet of paper could
+   reach the Moon", "Raining cats and dogs"). No vague or clever-only titles.
+3. **Constant change.** A new shot, angle or visual beat every 1 to 2 seconds; cuts on the beat;
+   bold colour; captions on screen for sound-off viewers.
+4. **Payoff and a loop.** The reveal lands with energy (SFX, motion) in the last third, and
+   the last frame flows back into the first so replays feel natural.
+5. **Clear, catchy audio.** Narration ~180 wpm and always on top; music catchy and clean
+   (no droning or noisy tracks), ducked under the voice.
+6. **Teaches something true.** One real, checkable fact per video; sources kept in the episode file.
+7. **Indirect follow nudge, never a hard sell.** One light line near the end, in the brand's
+   voice, that gives a reason to come back. It is not a "please subscribe" plea. Examples:
+   BO "Tomorrow: why your fridge hums at night", WL Watt: "I've got a weirder one tomorrow 💡",
+   IZ Bruno: "Same time tomorrow, new idiom!", FS "بكرة معلومة أغرب، متفوتهاش 😉".
+   Pair it with a "series" feel (numbered or recurring) so following feels worth it.
+8. **Engagement comment written for the video.** Each schedule item gets a `first_comment`:
+   a question or "tag someone who…" line tied to *that* video's topic, in the brand voice
+   (FS in fun Egyptian Arabic). The posters comment it from the brand account the moment the
+   video goes live on YouTube, Instagram and Facebook. If an item has none, a generic brand
+   line from `engage.py` is used, which is weaker.
+9. **Brand separation.** Characters, voice, music and language stay within their brand.
+   Fi Sabil Al-Ilm is always fun Egyptian Arabic (masri), never formal MSA.
+10. **Quality check before scheduling.** Contact sheet of key frames reviewed; equations (if any)
+    typeset as real LaTeX and checked by eye; no garbled text, no cut-off captions.
+
