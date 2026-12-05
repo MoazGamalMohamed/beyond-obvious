@@ -151,7 +151,8 @@ def main():
     # reach booster: author's first comment (best-effort)
     try:
         M._req("%s/%s/comments" % (M.GRAPH, mid),
-               data={"message": first_comment, "access_token": tok}, method="POST")
+               data={"message": due.get("first_comment") or first_comment,
+                     "access_token": tok}, method="POST")
         M.log("  first comment posted")
     except Exception as e:
         M.log("  first comment skipped:", e)
