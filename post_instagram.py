@@ -119,6 +119,24 @@ def main():
                 due = it; break
     if not due:
         M.log("Nothing due today (", today, ") or already posted."); return
+    # Live duplicate guard: if this reel's caption is already on the account
+    # (e.g. another run posted it but its state save was lost), record it and
+    # stop instead of posting it again. Fail-safe: if the account can't be read,
+    # refuse to post rather than risk a duplicate.
+    try:
+        recent = M.get("%s/media" % ig_id, tok=tok, fields="id,caption",
+                       limit=25).get("data", [])
+    except Exception as e:
+        sys.exit("Could not read recent Instagram posts (%s); not posting to avoid a duplicate." % e)
+    key = " ".join((due["caption"] or "").split())[:80]
+    if key:
+        for m in recent:
+            if " ".join((m.get("caption") or "").split()).startswith(key):
+                state["posted"][due["video_file"]] = m["id"]
+                M.save_json(STATE, state)
+                M.log("already on Instagram (id %s): %s - recorded, not re-posting"
+                      % (m["id"], due["episode"]))
+                return
     vpath = os.path.join(VIDEOS, due["video_file"])
     if not os.path.exists(vpath):
         sys.exit("MISSING video: %s" % vpath)
