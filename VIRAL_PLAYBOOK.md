@@ -64,6 +64,7 @@ walked in on, not a title card.
   retitling their captions (unposted items only) is safe and reversible.
 
 ## 4. ✅ VIRAL CRITERIA: hard pass/fail gate for every episode, every brand
+> The canonical, always-current list lives in `/mnt/project-files/studio/VIRAL_PLAYBOOK.md` (it has since gained A1 red-arrow covers, B5 tension and C3 creative-angle items). Production checks that copy; this one is a snapshot.
 Standing rule from moaz (Dec 5 2026), so he never has to repeat it. Every episode of every brand must pass
 ALL items before it is scheduled. Production ticks them at QA and saves the sheet next to the episode
 (`viral_check.md`). Any FAIL means fix and re-render; never ship a fail. North star: **>70% average viewed**.
