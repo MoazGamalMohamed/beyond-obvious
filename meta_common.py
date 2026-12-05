@@ -18,8 +18,19 @@ RUPLOAD_FB = "https://rupload.facebook.com/video-upload/" + GV
 RUPLOAD_IG = "https://rupload.facebook.com/ig-api-upload/" + GV
 
 
+def clean_token(t):
+    """Undo common paste mistakes in the stored secret: surrounding whitespace or
+    quotes, a 'Bearer ' / 'META_TOKEN=' / 'access_token=' prefix, or line breaks.
+    A real Meta access token never contains whitespace, so removing it is safe."""
+    t = (t or "").strip().strip('"').strip("'").strip()
+    for p in ("Bearer ", "bearer ", "META_TOKEN=", "META_TOKEN:", "access_token="):
+        if t.startswith(p):
+            t = t[len(p):].strip().strip('"').strip("'").strip()
+    return "".join(t.split())
+
+
 def token():
-    t = os.environ.get("META_TOKEN")
+    t = clean_token(os.environ.get("META_TOKEN"))
     if not t:
         sys.exit("META_TOKEN secret is not set.")
     return t
