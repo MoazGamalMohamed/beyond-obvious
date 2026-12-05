@@ -25,7 +25,3 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python meta_comments.py sweep 30
-      - name: Buffer API capabilities (read-only)
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: python buffer_schema.py
