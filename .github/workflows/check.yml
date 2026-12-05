@@ -25,3 +25,12 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python meta_comments.py sweep 30
+      - name: Profile audit, all brands (read-only)
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python meta_comments.py audit
+      - name: Engagement first comments that WOULD be posted (dry run)
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          DRY_RUN: "1"
+        run: python meta_comments.py first 3

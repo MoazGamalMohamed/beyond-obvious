@@ -3,6 +3,12 @@
   python meta_comments.py sweep [DAYS]   read-only. Lists every comment from the
                                          last DAYS (default 14) that the brand has
                                          not answered yet, on FB and IG.
+  python meta_comments.py first [DAYS]   posts the brand's engagement comment
+                                         (engage.py) on every FB reel / IG post of
+                                         the last DAYS (default 3) that has no
+                                         comment from the brand yet.
+  python meta_comments.py audit          read-only profile check (bio, links,
+                                         category, picture) for all brands.
   python meta_comments.py reply          posts the replies given in the REPLIES
                                          env var (JSON list of
                                          {"brand","platform","comment_id","message"}).
@@ -19,6 +25,7 @@ import sys
 import json
 import datetime
 import meta_common as M
+import engage
 
 BRANDS = {  # brand key -> Facebook Page id (the IG account is the one linked to it)
     "BO": "1413650968505167",   # Beyond Obvious
@@ -165,6 +172,85 @@ def reply():
         sys.exit(1)
 
 
+def _items(brand):
+    try:
+        return json.load(open(engage.SCHEDULES[brand])).get("items", [])
+    except Exception:
+        return []
+
+
+def first(days):
+    """Brand's engagement comment on each recent post that has none from the brand."""
+    cutoff = _since(days)
+    done = bad = 0
+    for b, (pid, name, ptok, ig_id, ig_user) in pages().items():
+        items = _items(b)
+        todo = []
+        try:
+            reels = M.get("%s/video_reels" % pid, tok=ptok, limit=25,
+                          fields="id,description,created_time,comments.limit(100){from{id}}").get("data", [])
+        except Exception as e:
+            reels = []
+            print("  %s FB read failed: %s" % (b, e))
+        for r in reels:
+            if _ts(r["created_time"]) < cutoff:
+                continue
+            if any((c.get("from") or {}).get("id") == pid for c in (r.get("comments") or {}).get("data", [])):
+                continue
+            todo.append(("fb", r["id"], r.get("description", ""), "%s/%s/comments"))
+        if ig_id:
+            try:
+                media = M.get("%s/media" % ig_id, tok=ptok, limit=25,
+                              fields="id,caption,timestamp,comments.limit(100){username}").get("data", [])
+            except Exception as e:
+                media = []
+                print("  %s IG read failed: %s" % (b, e))
+            for m in media:
+                if _ts(m["timestamp"]) < cutoff:
+                    continue
+                if any(c.get("username") == ig_user for c in (m.get("comments") or {}).get("data", [])):
+                    continue
+                todo.append(("ig", m["id"], m.get("caption", ""), "%s/%s/comments"))
+        for plat, mid, cap, path in todo:
+            msg = engage.pick(b, mid, cap, items)
+            if os.environ.get("DRY_RUN") == "1":
+                print("WOULD POST %s %s %s | %s | on: %s" % (b, plat, mid, msg, (cap or "").split("\n")[0][:60]))
+                continue
+            try:
+                j = M._req(path % (M.GRAPH, mid), data={"message": msg, "access_token": ptok}, method="POST")
+                done += 1
+                print("FIRST %s %s %s -> %s | %s" % (b, plat, mid, j.get("id"), msg))
+            except Exception as e:
+                bad += 1
+                print("FAILED %s %s %s: %s" % (b, plat, mid, e))
+        if not todo:
+            print("%s: every post from the last %d days already has the brand's comment" % (b, days))
+    print("RESULT: %d first comments posted, %d failed" % (done, bad))
+    if bad:
+        sys.exit(1)
+
+
+def audit():
+    """Read-only: what each brand profile shows, and what is missing."""
+    for b, (pid, name, ptok, ig_id, ig_user) in pages().items():
+        p = M.get(pid, tok=ptok, fields="name,about,description,website,category,"
+                  "fan_count,followers_count,picture{is_silhouette},cover{source},link")
+        miss = [f for f in ("about", "website", "cover") if not p.get(f)]
+        if (p.get("picture") or {}).get("data", {}).get("is_silhouette", True):
+            miss.append("profile picture")
+        print("%s FB %s | category=%r | followers=%s | about=%r | website=%r | MISSING: %s"
+              % (b, p.get("name"), p.get("category"), p.get("followers_count"),
+                 (p.get("about") or "")[:120], p.get("website"), ", ".join(miss) or "none"))
+        if ig_id:
+            g = M.get(ig_id, tok=ptok, fields="name,username,biography,website,"
+                      "profile_picture_url,followers_count,media_count")
+            miss = [f for f in ("name", "biography", "website", "profile_picture_url") if not g.get(f)]
+            print("%s IG @%s | name=%r | followers=%s | media=%s | bio=%r | website=%r | MISSING: %s"
+                  % (b, g.get("username"), g.get("name"), g.get("followers_count"), g.get("media_count"),
+                     (g.get("biography") or "").replace("\n", " / ")[:160], g.get("website"),
+                     ", ".join(miss) or "none"))
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "sweep"
     scopes()
@@ -172,5 +258,9 @@ if __name__ == "__main__":
         sweep(int(sys.argv[2]) if len(sys.argv) > 2 else 14)
     elif mode == "reply":
         reply()
+    elif mode == "first":
+        first(int(sys.argv[2]) if len(sys.argv) > 2 else 3)
+    elif mode == "audit":
+        audit()
     else:
         sys.exit(__doc__)

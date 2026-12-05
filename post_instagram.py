@@ -82,7 +82,7 @@ def main():
     M.log("Instagram account:", ig_id, "(Page:", name + ")")
     sched = M.load_json(SCHEDULE, {"items": []})
     boost = sched.get("_boost", DEFAULT_BOOST)
-    first_comment = sched.get("_first_comment", DEFAULT_FIRST_COMMENT)
+    brand_first_comment = sched.get("_first_comment", DEFAULT_FIRST_COMMENT)
     state = M.load_json(STATE, {"posted": {}})
     today = M.today_chicago()
     # CATCHUP=1: self-heal a slot whose run failed by posting the OLDEST not-yet-
@@ -148,7 +148,9 @@ def main():
     state["posted"][due["video_file"]] = mid
     M.save_json(STATE, state)
     M.log("  published id=", mid)
-    # reach booster: author's first comment (best-effort)
+    # reach booster: author's first comment (best-effort). The video's own
+    # "first_comment" (written by production) wins over the brand default.
+    first_comment = due.get("first_comment") or brand_first_comment
     try:
         M._req("%s/%s/comments" % (M.GRAPH, mid),
                data={"message": first_comment, "access_token": tok}, method="POST")
