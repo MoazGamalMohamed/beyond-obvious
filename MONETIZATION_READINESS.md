@@ -43,12 +43,12 @@ Page in good standing. Nothing to flip — the gate is followers (Stars at 500 /
 Subscriptions at 5,000). Content Monetization (reels/in-stream ads) is invite-only and not
 surfaced for a Page this size yet.
 
-### Instagram — done, except one name field
+### Instagram — complete
 - **Beyond Obvious** — Professional account, name and bio already in place; **YouTube link added** (live on the profile).
 - **What If Lab** — already complete: name "What If Lab", bio, and the `youtube.com/@WhatIfLab_Moaz` link.
-- **Idiom Zoo** — bio and links are set, but its **display name still reads `idiomzoo`** and should be **Idiom Zoo**.
+- **Idiom Zoo** — display name now reads **Idiom Zoo** (verified on the live profile 2026-12-05); bio and links are set.
 
-Gate after that = followers + Creator tools. Note: Instagram's Website field *is* editable on desktop
+Remaining gate = followers + Creator tools. Note: Instagram's Website field *is* editable on desktop
 web, despite the "editing your links is only available on mobile" hint it shows.
 
 ### TikTok — signed in; already correct
@@ -62,8 +62,7 @@ This corrects the old setup note that said "switch to a Business/Creator account
 - **YouTube:** the API can post the channel's own first comment on a live video but **cannot pin it** (no pin API) — pinning stays a 1-tap manual step.
 
 ## What still needs you
-1. **Idiom Zoo Instagram display name** — change `idiomzoo` to **Idiom Zoo** (Edit profile → Name).
-   Blocked because the brand Instagram passwords don't work anywhere; those accounts are reachable
-   only through already-saved sessions.
-2. **Reset the Instagram passwords** ("Forgot password?" → email). Worth doing on its own merits: an
-   account held only by a saved session can be lost the moment that session logs out.
+**Reset the brand Instagram passwords** ("Forgot password?" → email). The real passwords don't work
+anywhere, so these accounts are reachable only through already-saved browser sessions — an account
+held only by a saved session can be lost the moment that session logs out. This is an account-safety
+item, not a monetization blocker.
