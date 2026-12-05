@@ -43,9 +43,13 @@ Page in good standing. Nothing to flip — the gate is followers (Stars at 500 /
 Subscriptions at 5,000). Content Monetization (reels/in-stream ads) is invite-only and not
 surfaced for a Page this size yet.
 
-### Instagram — **needs a one-time sign-in** (the Claude browser is logged out)
-Once signed in I'll set each account to a **Creator (Professional)** account, write the bio,
-add the link (YouTube), and set the Education category. Gate after that = followers + Creator tools.
+### Instagram — done, except one name field
+- **Beyond Obvious** — Professional account, name and bio already in place; **YouTube link added** (live on the profile).
+- **What If Lab** — already complete: name "What If Lab", bio, and the `youtube.com/@WhatIfLab_Moaz` link.
+- **Idiom Zoo** — bio and links are set, but its **display name still reads `idiomzoo`** and should be **Idiom Zoo**.
+
+Gate after that = followers + Creator tools. Note: Instagram's Website field *is* editable on desktop
+web, despite the "editing your links is only available on mobile" hint it shows.
 
 ### TikTok — signed in; already correct
 The account is a **public personal** account with comments on — which is exactly right:
@@ -54,10 +58,12 @@ This corrects the old setup note that said "switch to a Business/Creator account
 
 ## Engagement / comments (algorithm fuel — rule #7)
 - **Instagram:** author first-comment + CTA/hashtags are **already auto-posted on every reel**, with per-brand text.
-- **Facebook / TikTok:** CTA + discovery hashtags are auto-appended to every caption; an author first-comment needs a **go-live pass** (FB and YouTube schedule ahead, so the comment has to be posted once the video is public). Recommend the daily content-ops job own this pass.
+- **Facebook / TikTok:** CTA + discovery hashtags are auto-appended to every caption. Because FB and YouTube schedule ahead, the author's first comment goes up at drop time — specified per episode as `first_comment` in the schedule entry and posted by daily ops (playbook F3). Replying to *incoming* comments is a separate job (`meta_comments.yml`).
 - **YouTube:** the API can post the channel's own first comment on a live video but **cannot pin it** (no pin API) — pinning stays a 1-tap manual step.
 
 ## What still needs you
-1. **Instagram** — sign into the 3 IG accounts once in the Claude browser pane (password / 2FA).
-   Then I finish Creator account + bio + link for each, no further input needed.
-2. _(Optional)_ TikTok / IG bio-copy polish per brand — low near-term value (all follower-gated), say the word if you want it.
+1. **Idiom Zoo Instagram display name** — change `idiomzoo` to **Idiom Zoo** (Edit profile → Name).
+   Blocked because the brand Instagram passwords don't work anywhere; those accounts are reachable
+   only through already-saved sessions.
+2. **Reset the Instagram passwords** ("Forgot password?" → email). Worth doing on its own merits: an
+   account held only by a saved session can be lost the moment that session logs out.
