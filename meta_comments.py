@@ -187,13 +187,25 @@ def first(days):
         items = _items(b)
         todo = []
         try:
-            reels = M.get("%s/video_reels" % pid, tok=ptok, limit=25,
-                          fields="id,description,created_time,comments.limit(100){from{id}}").get("data", [])
+            reels = M.get("%s/video_reels" % pid, tok=ptok, limit=100,
+                          fields="id,description,created_time,published,"
+                                 "comments.limit(100){from{id}}").get("data", [])
         except Exception as e:
             reels = []
             print("  %s FB read failed: %s" % (b, e))
         for r in reels:
-            if _ts(r["created_time"]) < cutoff:
+            # FB reels are booked weeks ahead, so created_time is the booking
+            # time. Use the schedule's publishAt for the go-live time instead.
+            if r.get("published") is False:
+                continue
+            went_live = _ts(r["created_time"])
+            rk = engage._key(r.get("description"))
+            for it in items:
+                ik = engage._key(it.get("caption"))
+                if rk and ik and (rk.startswith(ik) or ik.startswith(rk)):
+                    went_live = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
+                    break
+            if went_live < cutoff or went_live > datetime.datetime.utcnow():
                 continue
             if any((c.get("from") or {}).get("id") == pid for c in (r.get("comments") or {}).get("data", [])):
                 continue
