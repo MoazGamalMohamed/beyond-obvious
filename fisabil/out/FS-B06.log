@@ -1,0 +1,124 @@
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:   4%|▎         | 1/27 [00:00<00:02,  9.97it/s]Fetching 27 files:  19%|█▊        | 5/27 [00:00<00:02,  9.63it/s]Fetching 27 files:  44%|████▍     | 12/27 [00:00<00:00, 21.71it/s]Fetching 27 files:  56%|█████▌    | 15/27 [00:01<00:01,  8.72it/s]Fetching 27 files:  67%|██████▋   | 18/27 [00:01<00:00, 10.62it/s]Fetching 27 files:  78%|███████▊  | 21/27 [00:01<00:00, 10.86it/s]Fetching 27 files:  89%|████████▉ | 24/27 [00:02<00:00, 12.92it/s]Fetching 27 files:  96%|█████████▋| 26/27 [00:02<00:00,  7.59it/s]Fetching 27 files: 100%|██████████| 27/27 [00:13<00:00,  1.95it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13640.08it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.84it/s]Fetching 5 files: 100%|██████████| 5/5 [00:03<00:00,  1.20it/s]Fetching 5 files: 100%|██████████| 5/5 [00:03<00:00,  1.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12545.68it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2552.75it/s]
+[0] E/Mariam: بطني عملت صوت… في نص الاجتماع!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00, 16.32it/s]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.17s/it]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.06s/it]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44600.11it/s]
+     take 1: bad=0 [] whisper=0.000 lively=29.7
+     take 2: bad=1 [('الاِجْتِمَاع', ['extra vowel e'])] whisper=0.314 lively=29.4
+     take 3: bad=1 [('الاِجْتِمَاع', ['dropped I*'])] whisper=0.000 lively=28.5
+     take 4: bad=0 [] whisper=0.000 lively=24.8
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: بَطْنِي عَمَلِت صُوت. فِي نُصّ الاِجْتِمَاع!
+      heard: بطني عملت صوت في نص الاجتماع
+      phones: b ɔ t n j a m ɛ l i s uː t f iː n u s o l i k t e m ɛ
+[1] P/Mohammed: دي مصارينك بتنضّف نَفْسَها.
+     take 1: bad=0 [] whisper=0.091 lively=13.5
+     take 2: bad=1 [('بِتْنَضَّف', ['I->U (unclear)'])] whisper=0.136 lively=15.5
+     take 3: bad=1 [('بِتْنَضَّف', ['I->A (unclear)'])] whisper=0.045 lively=13.9
+     take 4: bad=1 [('بِتْنَضَّف', ['I->A (unclear)'])] whisper=0.664 lively=13.1
+     take 5: bad=0 [] whisper=0.091 lively=14.1
+   => BEST bad=0 [] whisper=0.091 (5 takes)
+      say: دِي مَصَارِينَك بتنضف نَفْسَهَا.
+      heard: دي مصرينك بتنضف نفسه
+      phones: d iː m oː s a r iː n ə k b ə t n oː d a f n e f ɛ s e
+[2] P/Mohammed: العضلات بتعصر الأكل والغاز… وبتزقّهم لقدام طول الوقت.
+     take 1: bad=4 [('بِتُعْصُر', ['I->U (unclear)', 'U->W (vowel heard as consonant)', 'extra vowel A']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.000 lively=14.3
+     take 2: bad=4 [('بِتُعْصُر', ['U->A (unclear)']), ('وِالغَاز', ['extra vowel A']), ('وِبِتْزُقُّهُم', ['I->A (unclear)', 'dropped U']), ('لِقُدَّام', ['dropped U'])] whisper=0.000 lively=16.9
+     take 3: bad=4 [('العَضَلَات', ['interdental th/dh (not Egyptian)']), ('بِتُعْصُر', ['I->O (unclear)']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['dropped U'])] whisper=0.040 lively=17.2
+     take 4: bad=3 [('بِتُعْصُر', ['U->A (unclear)']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['dropped U'])] whisper=0.000 lively=17.5
+     take 5: bad=3 [('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['I->U (unclear)'])] whisper=0.020 lively=19.2
+     take 6: bad=2 [('بِتُعْصُر', ['I->U (unclear)']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.040 lively=16.2
+     take 7: bad=3 [('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('وِبِتْزُقُّهُم', ['dropped U', 'dropped U']), ('لِقُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=15.6
+     take 8: bad=4 [('العَضَلَات', ['extra vowel O']), ('بِتُعْصُر', ['U->A (unclear)']), ('وِبِتْزُقُّهُم', ['dropped U', 'U->E (unclear)']), ('لِقُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=12.8
+   => BEST bad=2 [(1, 'بِتُعْصُر', ['I->U (unclear)']), (4, 'وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.04 (8 takes)  <-- CHECK
+      say: العضلات بِتُعْصُر الأكل والغاز. وِبِتْزُقُّهُم لقدام طُول الوقت.
+      heard: العضلات بطعصر الأكل والغاز وبتزقهم لقدم طول الوقت
+      phones: e n a d a l a d b u t oː q s u r a l ɛ k l i v a l ʁ e z w u b i d z u q u h u m l u d[ e m t u l l w a d
+[3] E/Mariam: طب ليه الصوت بيعلى وأنا جعانة؟
+     take 1: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.357 lively=18.3
+     take 2: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.426 lively=16.9
+     take 3: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.466 lively=14.1
+     take 4: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.391 lively=13.9
+     take 5: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.535 lively=22.0
+     take 6: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.426 lively=17.1
+     take 7: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.495 lively=11.2
+     take 8: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.316 lively=18.6
+   => BEST bad=2 [(3, 'بِيِعْلَى', ['I->A (unclear)']), (5, 'جَعَانَة', ['dropped A'])] whisper=0.316 (8 takes)  <-- CHECK
+      say: طَب لِيه الصُّوت بيعلى وِأَنَا جعانة؟
+      heard: طبلي السود بيعلو أنا جعينة
+      phones: t ɔ b l i s uː d b i j aː l aʊ a n a ɡ a n
+[4] P/Mohammed: عشان البطن فاضية… مفيش أكل يكتم الصوت، فيطلع زي الطبلة.
+     take 1: bad=0 [] whisper=0.038 lively=15.8
+     take 2: bad=2 [('عَشَان', ['extra vowel I']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.077 lively=14.6
+     take 3: bad=0 [] whisper=0.019 lively=15.3
+   => BEST bad=0 [] whisper=0.038 (3 takes)
+      say: عَشَان البَطْن فَاضْيَة. مَفِيش أَكْل يِكْتِم الصُّوت، فَيِطْلَع زَيّ الطَّبْلَة.
+      heard: عشان البطن فضية مافيش أكل يكتم الصوت فيطلع زي الطبلة
+      phones: a ʃ a n ʊ l b ɔ t n ʊ m f ɔ d iː a m ɛ f iː ʃ ɛ k l i ɪ k t ɪ m ʊ s uː t f ɔ j y t l a z aɪ j t ɔ b l e
+[5] E/Mariam: يعني بطني فرقة موسيقى… وأنا آخر واحدة تعرف؟!
+     take 1: bad=3 [('فِرْقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِعْرَف', ['I->A (unclear)'])] whisper=0.049 lively=16.0
+     take 2: bad=3 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped I']), ('تِعْرَف', ['I->A (unclear)', 'dropped A*'])] whisper=0.073 lively=30.2
+     take 3: bad=3 [('فِرْقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِعْرَف', ['I->A (unclear)', 'dropped A*'])] whisper=0.049 lively=12.6
+     take 4: bad=3 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped A*', 'interdental th/dh (not Egyptian)', 'dropped I']), ('تِعْرَف', ['I->A (unclear)'])] whisper=0.172 lively=20.0
+     take 5: bad=1 [('تِعْرَف', ['I->A (unclear)'])] whisper=0.271 lively=20.8
+     take 6: bad=2 [('آخِر', ['dropped A*']), ('تِعْرَف', ['I->A (unclear)', 'dropped A*'])] whisper=0.024 lively=15.5
+     take 7: bad=3 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped I']), ('تِعْرَف', ['I->A (unclear)', 'dropped A*'])] whisper=0.024 lively=20.5
+     take 8: bad=3 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped A*', 'interdental th/dh (not Egyptian)']), ('تِعْرَف', ['I->A (unclear)', 'dropped A*'])] whisper=0.073 lively=18.2
+   => BEST bad=1 [(7, 'تِعْرَف', ['I->A (unclear)'])] whisper=0.271 (8 takes)  <-- CHECK
+      say: يَعْنِي بطني فرقة موسيقى. وأنا آخِر واحدة تِعْرَف؟
+      heard: يعني بطني فرق مسيق ونقفر واحدة تعرف
+      phones: j aː n iː b ɔ t n iː f ə r m u s iː k w a n ɛ ɛ ɬ ə r w a h d a t aː r ɔ f f
+TOTAL dur 18.18 s | lines with vowel issues: 3 | worst whisper 0.316
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 2779.87it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12205.21it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1930.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12557.73it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2697.39it/s]
+[2] P/Mohammed: العضلات بتعصر الأكل والغاز… وبتزقّهم لقدام طول الوقت.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 2109.81it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48218.23it/s]
+     take 1: bad=5 [('بِتُعْصُر', ['I->U (unclear)']), ('الأَكْل', ['extra vowel I']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=14.2
+     take 2: bad=6 [('العَضَلَات', ['dropped A*']), ('بِتُعْصُر', ['U->A (unclear)']), ('الأَكْل', ['extra vowel A']), ('وِبِتْزُقُّهُم', ['I->A (unclear)', 'dropped U', 'dropped U']), ('لِقُدَّام', ['dropped U']), ('الوَقْت', ['dropped A*'])] whisper=0.123 lively=14.4
+     take 3: bad=5 [('العَضَلَات', ['dropped A*']), ('بِتُعْصُر', ['I->U (unclear)']), ('وِبِتْزُقُّهُم', ['dropped U', 'dropped U']), ('لِقُدَّام', ['dropped U']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=14.4
+     take 4: bad=4 [('العَضَلَات', ['extra vowel A']), ('بِتُعْصُر', ['I->U (unclear)']), ('الأَكْل', ['extra vowel I']), ('وِبِتْزُقُّهُم', ['U->E (unclear)', 'dropped U'])] whisper=0.020 lively=13.1
+     take 5: bad=4 [('العَضَلَات', ['extra vowel A']), ('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('وِبِتْزُقُّهُم', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=15.1
+     take 6: bad=3 [('بِتُعْصُر', ['I->U (unclear)', 'extra vowel A']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.040 lively=14.2
+     take 7: bad=3 [('بِتُعْصُر', ['I->U (unclear)']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.166 lively=15.7
+     take 8: bad=3 [('بِتُعْصُر', ['U->A (unclear)']), ('وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِقُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=16.2
+   => BEST bad=3 [(1, 'بِتُعْصُر', ['U->A (unclear)']), (4, 'وِبِتْزُقُّهُم', ['MSA q (Egyptian says a glottal stop)']), (5, 'لِقُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: العَضَلَات بتعصر الأكل وِالغَاز. وِبِتْزُقُّهُم لِقُدَّام طول الوقت.
+      heard: العضلات بتعصر الأكل والغز وبتزققهم لقدام طول الوقت
+      phones: ɛ l a b a l ɔ d b ə t a s ʊ r ə n ɛ k l ɪ w i l ʁ ɛ z w y b i d z u q uː h u m l ə q u d ɛ m t u l u l w a t
+[3] E/Mariam: طب ليه الصوت بيعلى وأنا جعانة؟
+     take 1: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.495 lively=18.6
+     take 2: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.604 lively=17.2
+     take 3: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.604 lively=18.5
+     take 4: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.316 lively=17.0
+     take 5: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.322 lively=14.2
+     take 6: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.282 lively=17.7
+     take 7: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.391 lively=15.2
+     take 8: bad=2 [('بِيِعْلَى', ['I->A (unclear)']), ('جَعَانَة', ['dropped A'])] whisper=0.316 lively=14.4
+   => BEST bad=2 [(3, 'بِيِعْلَى', ['I->A (unclear)']), (5, 'جَعَانَة', ['dropped A'])] whisper=0.282 (8 takes)  <-- CHECK
+      say: طَب لِيه الصُّوت بيعلى وِأَنَا جعانة؟
+      heard: طب لي السود بيعلو أنا جعينة؟
+      phones: t ɔ b l i h ə s s uː d b i a l aʊ ə n a ɡ aɪ n a
+[5] E/Mariam: يعني بطني فرقة موسيقى… وأنا آخر واحدة تعرف؟!
+     take 1: bad=4 [('فِرْقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped I']), ('تِعْرَف', ['I->A (unclear)'])] whisper=0.073 lively=15.2
+     take 2: bad=3 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped I']), ('تِعْرَف', ['I->A (unclear)'])] whisper=0.073 lively=22.3
+     take 3: bad=3 [('فِرْقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِعْرَف', ['I->A (unclear)', 'dropped A*'])] whisper=0.049 lively=16.6
+     take 4: bad=4 [('فِرْقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِأَنَا', ['dropped A']), ('آخِر', ['dropped A*', 'dropped I'])] whisper=0.222 lively=24.3
+     take 5: bad=3 [('مُوسِيقَى', ['I->J (vowel heard as consonant)', 'MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped A*']), ('تِعْرَف', ['I->A (unclear)'])] whisper=0.123 lively=21.0
+     take 6: bad=1 [('تِعْرَف', ['I->A (unclear)'])] whisper=0.148 lively=26.7
+     take 7: bad=3 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped A*', 'interdental th/dh (not Egyptian)']), ('تِعْرَف', ['I->A (unclear)'])] whisper=0.024 lively=18.8
+     take 8: bad=4 [('فِرْقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('آخِر', ['dropped A*']), ('تِعْرَف', ['I->A (unclear)'])] whisper=0.000 lively=24.4
+   => BEST bad=1 [(7, 'تِعْرَف', ['I->A (unclear)'])] whisper=0.148 (8 takes)  <-- CHECK
+      say: يَعْنِي بَطْنِي فرقة مُوسِيقَى. وِأَنَا آخر وَاحْدَة تِعْرَف؟
+      heard: يعني بطني فرق مسيقه وأنا آخر وحدة تعرف
+      phones: j aː n iː b ɔ t n iː f i r i t m u s iː j k w uː ʔ a n ɛ ʔ ɛ s ə r w ɛ ħ d a t j a r a f
+TOTAL dur 17.98 s | lines with vowel issues: 3 | worst whisper 0.282

@@ -1,0 +1,73 @@
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:   7%|▋         | 2/27 [00:00<00:01, 16.41it/s]Fetching 27 files:  19%|█▊        | 5/27 [00:00<00:02,  8.90it/s]Fetching 27 files:  41%|████      | 11/27 [00:00<00:00, 19.03it/s]Fetching 27 files:  52%|█████▏    | 14/27 [00:01<00:01,  6.61it/s]Fetching 27 files:  70%|███████   | 19/27 [00:02<00:01,  6.45it/s]Fetching 27 files:  93%|█████████▎| 25/27 [00:02<00:00,  9.98it/s]Fetching 27 files: 100%|██████████| 27/27 [00:14<00:00,  1.85it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14371.29it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.56it/s]Fetching 5 files: 100%|██████████| 5/5 [00:03<00:00,  1.20it/s]Fetching 5 files: 100%|██████████| 5/5 [00:03<00:00,  1.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12285.11it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2741.73it/s]
+[0] E/Mariam: لو وقعت في ثقب أسود… هتوه جواه؟
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/httpx2/_models.py", line 827, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://huggingface.co/api/models/facebook/wav2vec2-lv-60-espeak-cv-ft/revision/main'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/_snapshot_download.py", line 281, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 3706, in repo_info
+    return method(
+        repo_id,
+    ...<4 lines>...
+        files_metadata=files_metadata,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 3386, in model_info
+    hf_raise_for_status(r)
+    ~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 1007, in hf_raise_for_status
+    raise _format(HfHubHTTPError, message, response) from e
+huggingface_hub.errors.HfHubHTTPError: (Request ID: Root=1-6b14f563-3e43fe7a1ed80c533c0aab88;f8885e1f-102f-419e-8644-faa80cf9f2fa)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 117 seconds (0/500 requests remaining in current 300s window).
+Url: https://huggingface.co/api/models/facebook/wav2vec2-lv-60-espeak-cv-ft/revision/main.
+We had to rate limit your IP (3.42.157.94). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_vo.py", line 51, in <module>
+    r = FT.synth_best(tts, wm, text, spk, params, out, n=N, log=lambda s: print(s, flush=True), ref=ref,
+                      min_pass=int(os.environ.get(f"FS_MINPASS_{who}", os.environ.get("FS_MINPASS", "2"))))
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_tts.py", line 182, in synth_best
+    ph = phones(p)
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/phonemes.py", line 20, in phones
+    m, inv, blank = _load()
+                    ~~~~~^^
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/phonemes.py", line 11, in _load
+    p = snapshot_download("facebook/wav2vec2-lv-60-espeak-cv-ft",
+                          allow_patterns=["*.json", "*.bin"])
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/_snapshot_download.py", line 406, in snapshot_download
+    raise LocalEntryNotFoundError(
+    ...<4 lines>...
+    ) from api_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: Got: HfHubHTTPError: (Request ID: Root=1-6b14f563-3e43fe7a1ed80c533c0aab88;f8885e1f-102f-419e-8644-faa80cf9f2fa)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 117 seconds (0/500 requests remaining in current 300s window).
+Url: https://huggingface.co/api/models/facebook/wav2vec2-lv-60-espeak-cv-ft/revision/main.
+We had to rate limit your IP (3.42.157.94). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.

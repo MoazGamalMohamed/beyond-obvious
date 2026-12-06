@@ -1,0 +1,21 @@
+[FS-A04] check OK (7 lines)
+[FS-A04] re-voicing only lines [0, 1, 2, 3, 4, 5, 6]
+  $ fisabil_vo.py FS-A04 8 0,1,2,3,4,5,6
+   line 0 E: vowels [[3, 'هَيْقُولُوا', ['dropped U']], [4, 'عَلَيَّا', ['dropped A']]] | words 0.029 | lively 24.3 | 2.36s
+   line 1 P: vowels [[1, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)']]] | words 0.059 | lively 17.0 | 2.9s
+   line 2 P: vowels [[1, 'هَتِبْقَى', ['dropped I']], [3, 'كُحْل', ['U->A (unclear)', 'extra vowel e']], [4, 'وِمِحْوَر', ['I->A (unclear)']]] | words 0.139 | lively 15.1 | 4.21s
+   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.88s
+   line 4 P: vowels OK | words 0.453 | lively 14.5 | 3.69s
+   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.44s
+   line 6 E: vowels [[6, 'يِبْعِد', ['I->A (unclear)']]] | words 0.287 | lively 13.0 | 2.28s
+[FS-A04] lines [0, 1, 2, 4, 6] not clean yet -> second round
+  $ fisabil_vo.py FS-A04 8 0,1,2,4,6
+   line 0 E: vowels [[0, 'لَو', ['dropped A']], [1, 'القَمَر', ['MSA q (Egyptian says a glottal stop)']]] | words 0.029 | lively 28.0 | 2.36s
+   line 1 P: vowels [[1, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)']], [6, 'جَامِد', ['dropped I']]] | words 0.089 | lively 15.5 | 3.2s
+   line 2 P: vowels [[3, 'كُحْل', ['U->W (vowel heard as consonant)', 'extra vowel A']]] | words 0.206 | lively 15.4 | 4.05s
+   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.88s
+   line 4 P: vowels [[2, 'بِيِبْعِد', ['I->O (unclear)']]] | words 0.131 | lively 16.6 | 3.67s
+   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.44s
+   line 6 E: vowels OK | words 0.302 | lively 21.6 | 2.28s
+[FS-A04] lines [0, 1, 2, 4, 6] not clean yet -> stop
+[FS-A04] lines [0, 1, 2, 4, 6] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A04 fix

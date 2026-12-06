@@ -1,0 +1,164 @@
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files:   4%|▎         | 1/27 [00:00<00:02,  9.76it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:  19%|█▊        | 5/27 [00:00<00:03,  6.62it/s]Fetching 27 files:  44%|████▍     | 12/27 [00:00<00:00, 15.87it/s]Fetching 27 files:  56%|█████▌    | 15/27 [00:02<00:02,  5.44it/s]Fetching 27 files:  63%|██████▎   | 17/27 [00:02<00:01,  6.26it/s]Fetching 27 files:  74%|███████▍  | 20/27 [00:02<00:00,  7.64it/s]Fetching 27 files:  81%|████████▏ | 22/27 [00:03<00:01,  4.27it/s]Fetching 27 files:  96%|█████████▋| 26/27 [00:04<00:00,  5.87it/s]Fetching 27 files: 100%|██████████| 27/27 [00:08<00:00,  3.10it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 25136.75it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.50it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  1.69it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  1.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 440/527 [00:00<00:00, 4397.66it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5081.19it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1756.89it/s]
+[0] E/Mariam: لو القمر اختفى… هيقولوا عليّا زي إيه؟!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  8.91it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.26it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.32it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13757.14it/s]
+     take 1: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.281 lively=19.6
+     take 2: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.281 lively=21.9
+     take 3: bad=2 [('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.029 lively=24.3
+     take 4: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.163 lively=12.3
+     take 5: bad=2 [('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.029 lively=18.3
+     take 6: bad=4 [('لَو', ['dropped A']), ('القَمَر', ['dropped A*']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.163 lively=17.5
+     take 7: bad=2 [('القَمَر', ['dropped A*']), ('هَيْقُولُوا', ['dropped U'])] whisper=0.163 lively=13.5
+     take 8: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.163 lively=14.9
+   => BEST bad=2 [(3, 'هَيْقُولُوا', ['dropped U']), (4, 'عَلَيَّا', ['dropped A'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: لو القَمَر اِخْتَفَى. هيقولوا عليا زي إِيه؟
+      heard: لو القمر اختفى هيقولوا عليه زي ايه
+      phones: l a w u l k ɔ m ɔ r e s t a f a h aɪ u l a l aɪ z aɪ i
+[1] P/Mohammed: دي أقل مشكلة… المد والجزر هيضعف جامد.
+     take 1: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('وِالجَزْر', ['extra vowel A']), ('هَيِضْعَف', ['I->U (unclear)'])] whisper=0.088 lively=11.9
+     take 2: bad=3 [('أَقَلّ', ['dropped A*']), ('وِالجَزْر', ['A->U']), ('هَيِضْعَف', ['I->O (unclear)'])] whisper=0.088 lively=13.6
+     take 3: bad=4 [('أَقَلّ', ['dropped A*']), ('المَدّ', ['A->U']), ('وِالجَزْر', ['extra vowel Y']), ('هَيِضْعَف', ['I->U (unclear)'])] whisper=0.118 lively=11.2
+     take 4: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('وِالجَزْر', ['extra vowel A']), ('هَيِضْعَف', ['I->U (unclear)'])] whisper=0.088 lively=16.6
+     take 5: bad=1 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.059 lively=17.0
+     take 6: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.000 lively=12.7
+     take 7: bad=4 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('المَدّ', ['A->U']), ('وِالجَزْر', ['extra vowel A']), ('هَيِضْعَف', ['I->O (unclear)'])] whisper=0.118 lively=15.1
+     take 8: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel Y']), ('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel A'])] whisper=0.059 lively=14.9
+   => BEST bad=1 [(1, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.059 (8 takes)  <-- CHECK
+      say: دي أَقَلّ مُشْكِلَة. المَدّ وِالجَزْر هيضعف جامد.
+      heard: دي أقل مشكلة المد والجزر هيضع في جامد
+      phones: d i a q a n d m u ʃ k i l i l m ɛ d d w i l ɡ a z r h a j b a v ɡ e m i d
+[2] P/Mohammed: والليالي هتبقى ضلمة كحل… ومحور الأرض ممكن يتلخبط.
+     take 1: bad=5 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('كُحْل', ['extra vowel A']), ('وِمِحْوَر', ['dropped A*']), ('مُمْكِن', ['dropped I']), ('يِتْلَخْبَط', ['dropped A*', 'A->U'])] whisper=0.183 lively=16.3
+     take 2: bad=3 [('هَتِبْقَى', ['dropped I']), ('كُحْل', ['U->A (unclear)', 'extra vowel e']), ('وِمِحْوَر', ['I->A (unclear)'])] whisper=0.139 lively=15.1
+     take 3: bad=4 [('وِاللَّيَالِي', ['dropped A']), ('كُحْل', ['U->A (unclear)', 'extra vowel e']), ('وِمِحْوَر', ['dropped I*']), ('يِتْلَخْبَط', ['dropped A*'])] whisper=0.000 lively=15.1
+     take 4: bad=3 [('هَتِبْقَى', ['dropped A*', 'dropped I']), ('كُحْل', ['U->A (unclear)', 'extra vowel A']), ('وِمِحْوَر', ['I->A (unclear)'])] whisper=0.044 lively=13.0
+     take 5: bad=5 [('وِاللَّيَالِي', ['A->I', 'dropped A']), ('هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('كُحْل', ['U->A (unclear)', 'extra vowel A']), ('وِمِحْوَر', ['I->A (unclear)']), ('يِتْلَخْبَط', ['A->U'])] whisper=0.161 lively=14.3
+     take 6: bad=3 [('وِاللَّيَالِي', ['A->I']), ('كُحْل', ['U->A (unclear)', 'extra vowel A']), ('وِمِحْوَر', ['I->A (unclear)'])] whisper=0.089 lively=13.2
+     take 7: bad=3 [('هَتِبْقَى', ['I->U (unclear)']), ('كُحْل', ['U->A (unclear)', 'extra vowel A']), ('وِمِحْوَر', ['dropped I*'])] whisper=0.206 lively=16.5
+     take 8: bad=4 [('وِاللَّيَالِي', ['A->I']), ('كُحْل', ['U->A (unclear)', 'extra vowel A']), ('وِمِحْوَر', ['I->A (unclear)', 'dropped A*']), ('مُمْكِن', ['dropped I'])] whisper=0.183 lively=13.3
+   => BEST bad=3 [(1, 'هَتِبْقَى', ['dropped I']), (3, 'كُحْل', ['U->A (unclear)', 'extra vowel e']), (4, 'وِمِحْوَر', ['I->A (unclear)'])] whisper=0.139 (8 takes)  <-- CHECK
+      say: وِاللَّيَالِي هتبقى ضَلْمَة كحل. ومحور الأَرْض ممكن يتلخبط.
+      heard: والليالها تبقى ضلمة كحل ومحور الأرض ممكن يطلخبط
+      phones: w i l l a j e l i h a t y b a d ɔ l m a k a h e l u m h aʊ w a r ə n a r d u m u ŋ k i n j i t l a x b ɔ t
+[3] E/Mariam: طب هو ممكن يختفي بجد؟
+     take 1: bad=0 [] whisper=0.000 lively=20.1
+     take 2: bad=0 [] whisper=0.158 lively=19.2
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: طَب هُوَّ مُمْكِن يِخْتِفِي بِجَدّ؟
+      heard: طب هو ممكن يختفي بجد
+      phones: d ɔ b h uː a m ʊ m k ɪ n iː x t i f iː b ə ɡ a d
+[4] P/Mohammed: هو أصلًا بيبعد عننا… حوالي أربعة سانتي كل سنة.
+     take 1: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.358 lively=13.3
+     take 2: bad=2 [('أَصْلًا', ['A->U']), ('كُلّ', ['extra vowel U'])] whisper=0.155 lively=17.7
+     take 3: bad=2 [('أَصْلًا', ['dropped A*', 'A->U']), ('بِيِبْعِد', ['I->O (unclear)'])] whisper=0.155 lively=13.2
+     take 4: bad=1 [('بِيِبْعِد', ['I->O (unclear)'])] whisper=0.347 lively=15.8
+     take 5: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.155 lively=11.9
+     take 6: bad=3 [('أَصْلًا', ['A->U']), ('بِيِبْعِد', ['I->A (unclear)']), ('كُلّ', ['extra vowel I'])] whisper=0.155 lively=14.7
+     take 7: bad=0 [] whisper=0.453 lively=14.5
+     take 8: bad=1 [('بِيِبْعِد', ['I->O (unclear)'])] whisper=0.108 lively=16.1
+   => BEST bad=0 [] whisper=0.453 (8 takes)  <-- CHECK
+      say: هُوَّ أَصْلًا بيبعد عننا. حَوَالِي أَرْبَعَة سَانْتِي كُلّ سَنَة.
+      heard: هو أصلا بيبعد عن نينة حوالي 4 سنت كل سن
+      phones: h oː w a ɔ s t l ə m b e b ɛ d a n n i n h aʊ w eː l i a r b a s e n t i k u l l u s e n
+[5] P/Mohammed: بنَفْس سرعة ضوافرك وهي بتطول!
+     take 1: bad=0 [] whisper=0.077 lively=13.3
+     take 2: bad=1 [('ضَوَافْرَك', ['dropped A*'])] whisper=0.229 lively=13.1
+     take 3: bad=0 [] whisper=0.190 lively=14.0
+   => BEST bad=0 [] whisper=0.19 (3 takes)
+      say: بِنَفْس سُرْعَة ضوافرك وِهِيَّ بِتْطُول!
+      heard: بنفس سرعة ضوفرك وهيبطول
+      phones: b e n a f s ə s oː r a d a ɔ f r a k u h i j a b t uː l l
+[6] E/Mariam: يعني كل ما أطوّل ضوافري… القمر يبعد؟!
+     take 1: bad=1 [('كُلّ', ['extra vowel U'])] whisper=0.392 lively=16.4
+     take 2: bad=3 [('ضَوَافْرِي', ['dropped A*']), ('القَمَر', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.166 lively=23.6
+     take 3: bad=3 [('أَطَوَّل', ['dropped A*']), ('ضَوَافْرِي', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.166 lively=27.7
+     take 4: bad=4 [('كُلّ', ['extra vowel A']), ('أَطَوَّل', ['dropped A*', 'dropped A*']), ('ضَوَافْرِي', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.030 lively=22.4
+     take 5: bad=2 [('أَطَوَّل', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.091 lively=24.6
+     take 6: bad=2 [('القَمَر', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.121 lively=27.0
+     take 7: bad=1 [('يِبْعِد', ['I->A (unclear)'])] whisper=0.287 lively=13.0
+     take 8: bad=2 [('أَطَوَّل', ['dropped A*']), ('ضَوَافْرِي', ['dropped A*'])] whisper=0.136 lively=21.1
+   => BEST bad=1 [(6, 'يِبْعِد', ['I->A (unclear)'])] whisper=0.287 (8 takes)  <-- CHECK
+      say: يعني كُلّ مَا أَطَوَّل ضَوَافْرِي. القَمَر يبعد؟
+      heard: يعني كل مأطول دوافري كاميري بعد
+      phones: j a n i k u l ə m a t ɔ w ɔ l d ɔ w ɔ f r i k ɔ m ɔ r a b ɛ d
+TOTAL dur 19.76 s | lines with vowel issues: 4 | worst whisper 0.453
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1778.08it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5086.45it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1508.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 384/527 [00:00<00:00, 3831.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4887.40it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1767.14it/s]
+[0] E/Mariam: لو القمر اختفى… هيقولوا عليّا زي إيه؟!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1590.36it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19576.25it/s]
+     take 1: bad=2 [('لَو', ['dropped A']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 lively=28.0
+     take 2: bad=2 [('القَمَر', ['dropped A*']), ('اِخْتَفَى', ['interdental th/dh (not Egyptian)'])] whisper=0.163 lively=16.9
+     take 3: bad=2 [('لَو', ['dropped A']), ('هَيْقُولُوا', ['dropped U'])] whisper=0.163 lively=19.1
+     take 4: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('هَيْقُولُوا', ['dropped U'])] whisper=0.029 lively=22.6
+     take 5: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('هَيْقُولُوا', ['dropped U'])] whisper=0.163 lively=25.3
+     take 6: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.163 lively=18.1
+     take 7: bad=3 [('القَمَر', ['dropped A*']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.147 lively=20.9
+     take 8: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'extra vowel A']), ('هَيْقُولُوا', ['dropped U']), ('عَلَيَّا', ['dropped A'])] whisper=0.163 lively=20.7
+   => BEST bad=2 [(0, 'لَو', ['dropped A']), (1, 'القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: لَو القَمَر اِخْتَفَى. هَيْقُولُوا عَلَيَّا زَيّ إِيه؟
+      heard: لو القمر اختفى هيقولوا عليه زي ايه
+      phones: l ɔ q a m a r i χ t a f h a u l u ʕ a l a j a z a j ʔ iː
+[1] P/Mohammed: دي أقل مشكلة… المد والجزر هيضعف جامد.
+     take 1: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel e']), ('وِالجَزْر', ['extra vowel A']), ('هَيِضْعَف', ['I->U (unclear)'])] whisper=0.088 lively=17.2
+     take 2: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('وِالجَزْر', ['A->I']), ('هَيِضْعَف', ['I->O (unclear)'])] whisper=0.059 lively=13.9
+     take 3: bad=3 [('المَدّ', ['A->O']), ('وِالجَزْر', ['dropped A*', 'extra vowel Y']), ('هَيِضْعَف', ['I->O (unclear)'])] whisper=0.178 lively=15.3
+     take 4: bad=4 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel O']), ('هَيِضْعَف', ['I->O (unclear)'])] whisper=0.148 lively=14.7
+     take 5: bad=2 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('وِالجَزْر', ['dropped A*', 'extra vowel Y'])] whisper=0.326 lively=14.9
+     take 6: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('وِالجَزْر', ['extra vowel A']), ('هَيِضْعَف', ['I->O (unclear)'])] whisper=0.059 lively=11.4
+     take 7: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('وِالجَزْر', ['extra vowel Y']), ('هَيِضْعَف', ['I->U (unclear)'])] whisper=0.088 lively=15.4
+     take 8: bad=2 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('جَامِد', ['dropped I'])] whisper=0.089 lively=15.5
+   => BEST bad=2 [(1, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), (6, 'جَامِد', ['dropped I'])] whisper=0.089 (8 takes)  <-- CHECK
+      say: دي أَقَلّ مشكلة. المَدّ وِالجَزْر هَيِضْعَف جامد.
+      heard: دي أقل مشكلة المد والجزر هي ضعف جامد
+      phones: d i a q a l l ə m u ʃ k ɪ l ɛ l m ɛ d d uː l ɡ a z ə r h a j d a v ɡ eː m t
+[2] P/Mohammed: والليالي هتبقى ضلمة كحل… ومحور الأرض ممكن يتلخبط.
+     take 1: bad=2 [('هَتِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('كُحْل', ['extra vowel e'])] whisper=0.117 lively=14.9
+     take 2: bad=3 [('هَتِبْقَى', ['dropped A*', 'dropped I']), ('كُحْل', ['U->A (unclear)', 'extra vowel A']), ('الأَرْض', ['extra vowel A'])] whisper=0.117 lively=13.6
+     take 3: bad=5 [('وِاللَّيَالِي', ['dropped A']), ('هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('كُحْل', ['extra vowel e']), ('الأَرْض', ['extra vowel A']), ('مُمْكِن', ['dropped I'])] whisper=0.161 lively=14.5
+     take 4: bad=2 [('وِاللَّيَالِي', ['A->I']), ('كُحْل', ['U->A (unclear)'])] whisper=0.161 lively=14.1
+     take 5: bad=2 [('كُحْل', ['extra vowel e']), ('وِمِحْوَر', ['I->A (unclear)'])] whisper=0.022 lively=17.7
+     take 6: bad=4 [('هَتِبْقَى', ['dropped I']), ('كُحْل', ['extra vowel e']), ('وِمِحْوَر', ['I->A (unclear)', 'extra vowel A']), ('يِتْلَخْبَط', ['A->U'])] whisper=0.044 lively=34.5
+     take 7: bad=4 [('وِاللَّيَالِي', ['A->I']), ('كُحْل', ['extra vowel e']), ('وِمِحْوَر', ['I->A (unclear)']), ('الأَرْض', ['extra vowel A'])] whisper=0.117 lively=15.0
+     take 8: bad=1 [('كُحْل', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.206 lively=15.4
+   => BEST bad=1 [(3, 'كُحْل', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.206 (8 takes)  <-- CHECK
+      say: وِاللَّيَالِي هتبقى ضلمة كُحْل. وِمِحْوَر الأرض ممكن يِتْلَخْبَط.
+      heard: والليلها تبقى ضلمة كوحل ويمحور الأرض ممكن يطلخبط
+      phones: w u l l e j e l i h a t e b a d a l m a k w a l w i m ɛ ħ w a r l ɔ r d u m u m k i ɲ iː t l a x b o t
+[4] P/Mohammed: هو أصلًا بيبعد عننا… حوالي أربعة سانتي كل سنة.
+     take 1: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.131 lively=14.6
+     take 2: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.131 lively=15.6
+     take 3: bad=1 [('بِيِبْعِد', ['I->O (unclear)'])] whisper=0.131 lively=16.6
+     take 4: bad=2 [('أَصْلًا', ['A->U']), ('عَنَّا', ['extra vowel I'])] whisper=0.131 lively=15.0
+     take 5: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.298 lively=13.1
+     take 6: bad=2 [('أَصْلًا', ['A->U']), ('بِيِبْعِد', ['I->A (unclear)'])] whisper=0.263 lively=14.2
+     take 7: bad=1 [('بِيِبْعِد', ['I->A (unclear)'])] whisper=0.071 lively=15.0
+     take 8: bad=2 [('أَصْلًا', ['A->U']), ('أَرْبَعَة', ['dropped A*'])] whisper=0.131 lively=12.6
+   => BEST bad=1 [(2, 'بِيِبْعِد', ['I->O (unclear)'])] whisper=0.131 (8 takes)  <-- CHECK
+      say: هو أَصْلًا بيبعد عَنَّا. حَوَالِي أَرْبَعَة سَانْتِي كُلّ سَنَة.
+      heard: هو أصلا بيبعد عنه حوالي أربعة سنت كل سنة
+      phones: h o w a o s t l o m b i b o d a n n e h a w e l i a r b a h a s e n t i k u l l i s e n e
+[6] E/Mariam: يعني كل ما أطوّل ضوافري… القمر يبعد؟!
+     take 1: bad=3 [('أَطَوَّل', ['dropped A*', 'dropped A*']), ('ضَوَافْرِي', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.121 lively=23.5
+     take 2: bad=1 [('أَطَوَّل', ['dropped A*'])] whisper=0.302 lively=17.5
+     take 3: bad=1 [('أَطَوَّل', ['dropped A*'])] whisper=0.227 lively=17.2
+     take 4: bad=4 [('كُلّ', ['extra vowel U']), ('أَطَوَّل', ['dropped A*', 'dropped A*']), ('ضَوَافْرِي', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.694 lively=28.2
+     take 5: bad=2 [('أَطَوَّل', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.467 lively=25.1
+     take 6: bad=0 [] whisper=0.302 lively=21.6
+     take 7: bad=2 [('أَطَوَّل', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.121 lively=18.4
+     take 8: bad=3 [('أَطَوَّل', ['dropped A*']), ('ضَوَافْرِي', ['dropped A*']), ('يِبْعِد', ['I->A (unclear)'])] whisper=0.030 lively=17.6
+   => BEST bad=0 [] whisper=0.302 (8 takes)  <-- CHECK
+      say: يعني كل ما أَطَوَّل ضَوَافْرِي. القمر يبعد؟
+      heard: يعني كل مطاول دوافري أمر يبعد
+      phones: j a n i k u l ə m a q ɔ ɔ l d ɔ ɔ f r i a m a r j e b ɛ d
+TOTAL dur 19.88 s | lines with vowel issues: 4 | worst whisper 0.302

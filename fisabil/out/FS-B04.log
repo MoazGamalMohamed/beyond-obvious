@@ -1,0 +1,129 @@
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:  11%|█         | 3/27 [00:00<00:00, 29.18it/s]Fetching 27 files:  22%|██▏       | 6/27 [00:00<00:03,  6.03it/s]Fetching 27 files:  37%|███▋      | 10/27 [00:00<00:01, 10.60it/s]Fetching 27 files:  48%|████▊     | 13/27 [00:03<00:04,  3.29it/s]Fetching 27 files:  59%|█████▉    | 16/27 [00:03<00:02,  4.49it/s]Fetching 27 files:  67%|██████▋   | 18/27 [00:03<00:01,  5.36it/s]Fetching 27 files:  74%|███████▍  | 20/27 [00:03<00:01,  6.56it/s]Fetching 27 files:  81%|████████▏ | 22/27 [00:04<00:01,  4.33it/s]Fetching 27 files:  96%|█████████▋| 26/27 [00:04<00:00,  5.93it/s]Fetching 27 files: 100%|██████████| 27/27 [00:18<00:00,  1.43it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 23738.62it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00, 39.17it/s]Fetching 5 files: 100%|██████████| 5/5 [00:05<00:00,  1.18s/it]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7288.21it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2357.21it/s]
+[0] E/Mariam: مين قال إن السما زرقا؟ المفروض تبقى بنفسجي!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00, 46.46it/s]Fetching 6 files: 100%|██████████| 6/6 [00:08<00:00,  1.35s/it]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29880.28it/s]
+     take 1: bad=1 [('قَال', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.229 lively=21.1
+     take 2: bad=0 [] whisper=0.507 lively=20.2
+     take 3: bad=2 [('زَرْقَا', ['MSA q (Egyptian says a glottal stop)']), ('تِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.229 lively=20.9
+     take 4: bad=0 [] whisper=0.203 lively=18.6
+     take 5: bad=0 [] whisper=0.329 lively=21.3
+     take 6: bad=0 [] whisper=0.584 lively=21.4
+     take 7: bad=1 [('تِبْقَى', ['dropped I'])] whisper=0.254 lively=23.6
+     take 8: bad=0 [] whisper=0.280 lively=20.7
+   => BEST bad=0 [] whisper=0.203 (8 takes)
+      say: مِين قال إِنّ السَّمَا زرقا؟ المَفْرُوض تبقى بَنَفْسِجِي!
+      heard: من أل إن السما زرأة مفروض تبقى بنفسيجي
+      phones: m i n ʔ a l ʔ i n d a s a m a z a r ʔ a m ɔ f r uː t i b b a n a f s i ɡ i
+[1] P/Mohammed: عندها حق… تقريبًا.
+     take 1: bad=3 [('عَنْدَهَا', ['dropped A']), ('حَقّ', ['MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=13.2
+     take 2: bad=2 [('حَقّ', ['dropped A*']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=35.0
+     take 3: bad=1 [('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=14.4
+     take 4: bad=2 [('حَقّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.000 lively=16.7
+     take 5: bad=1 [('حَقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.283 lively=35.4
+     take 6: bad=1 [('تَقْرِيبًا', ['dropped A*'])] whisper=0.000 lively=34.9
+     take 7: bad=2 [('حَقّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['A->U'])] whisper=0.000 lively=14.6
+     take 8: bad=1 [('حَقّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.283 lively=37.2
+   => BEST bad=1 [(2, 'تَقْرِيبًا', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَنْدَهَا حق. تقريبا.
+      heard: عندها حق تقريبا
+      phones: a ʕ n d aː ħ a t a ʔ ɹ iː b
+[2] P/Mohammed: نور الشمس بيخبط في الهوا… والأزرق والبنفسجي بيتبعتروا في كل حتة.
+     take 1: bad=1 [('بِيُخْبُط', ['dropped I', 'dropped U'])] whisper=0.131 lively=14.2
+     take 2: bad=3 [('بِيُخْبُط', ['dropped U', 'U->A (unclear)']), ('وِالأَزْرَق', ['MSA q (Egyptian says a glottal stop)']), ('كُلّ', ['extra vowel U'])] whisper=0.147 lively=18.1
+     take 3: bad=0 [] whisper=0.195 lively=14.8
+     take 4: bad=1 [('بِيُخْبُط', ['dropped I', 'dropped U'])] whisper=0.195 lively=14.9
+     take 5: bad=1 [('بِيُخْبُط', ['dropped U', 'dropped U'])] whisper=0.163 lively=14.9
+     take 6: bad=0 [] whisper=0.195 lively=13.7
+   => BEST bad=0 [] whisper=0.195 (6 takes)
+      say: نُور الشمس بِيُخْبُط في الهوا. والأزرق والبنفسجي بِيِتْبَعْتَرُوا في كل حتة.
+      heard: نور الشمس بيخبط في الهوة والأزرق والبنفسجي بيضبع طرف كل حتى
+      phones: n uː r u ʃ ʃ a m s i b j u x b u t f i l h aʊ w u a l a z r a u a l b e n a f s i ɡ iː b iː d b aː t ɔ r u f k u l h e t a
+[3] E/Mariam: طب فين البنفسجي؟
+     take 1: bad=0 [] whisper=0.067 lively=27.1
+     take 2: bad=0 [] whisper=0.400 lively=20.4
+     take 3: bad=0 [] whisper=0.200 lively=24.8
+   => BEST bad=0 [] whisper=0.067 (3 takes)
+      say: طَب فِين البَنَفْسِجِي؟
+      heard: طب فين البنفسيجي
+      phones: t ɔ p f iː n ə l b ɛ n ɛ f s e ɡ i
+[4] P/Mohammed: الشمس بتبعت بنفسجي أقل… وعين البني آدم أشطر في الأزرق.
+     take 1: bad=2 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.059 lively=16.8
+     take 2: bad=1 [('أَقَلّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.102 lively=14.5
+     take 3: bad=1 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.102 lively=16.1
+     take 4: bad=2 [('الشَّمْس', ['dropped A']), ('بِتِبْعَت', ['dropped I*'])] whisper=0.039 lively=18.7
+     take 5: bad=2 [('بِتِبْعَت', ['dropped A']), ('بَنَفْسِجِي', ['A->I'])] whisper=0.039 lively=16.0
+     take 6: bad=3 [('بَنَفْسِجِي', ['A->I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.102 lively=17.6
+     take 7: bad=1 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.102 lively=17.3
+     take 8: bad=2 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.102 lively=16.3
+   => BEST bad=1 [(3, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.102 (8 takes)  <-- CHECK
+      say: الشمس بتبعت بنفسجي أَقَلّ. وعين البَنِي آدَم أَشْطَر في الأَزْرَق.
+      heard: الشمس بتبعد بنفسيق أقل وعين البني أدم أشطر في الأزرق
+      phones: ʃ a m s i p t e b aː d b e n a f s i ɡ o q a l l w a j iː m i l b e n iː ɛ d a m ɑ ʃ t o r f a l o z r a
+[5] E/Mariam: يعني السما فيها بنفسجي… وعينينا اللي مش واخدة بالها!
+     take 1: bad=3 [('يَعْنِي', ['dropped A']), ('وِعِينِينَا', ['dropped I*']), ('مِش', ['dropped I'])] whisper=0.152 lively=19.6
+     take 2: bad=2 [('وِعِينِينَا', ['dropped I*']), ('مِش', ['dropped I'])] whisper=0.293 lively=15.0
+     take 3: bad=3 [('بَنَفْسِجِي', ['A->I']), ('وِعِينِينَا', ['dropped I*']), ('مِش', ['dropped I'])] whisper=0.172 lively=15.8
+     take 4: bad=3 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.222 lively=24.8
+     take 5: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['I->A (unclear)'])] whisper=0.222 lively=17.6
+     take 6: bad=3 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.132 lively=18.1
+     take 7: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.354 lively=21.4
+     take 8: bad=1 [('وِعِينِينَا', ['I->A (unclear)'])] whisper=0.172 lively=21.0
+   => BEST bad=1 [(4, 'وِعِينِينَا', ['I->A (unclear)'])] whisper=0.172 (8 takes)  <-- CHECK
+      say: يعني السَّمَا فيها بَنَفْسِجِي. وعينينا اللِّي مِش واخدة بَالْهَا!
+      heard: يعني السمة فيها بنفسيجي وعينينا اللي مش وقت بلها
+      phones: j a n i s s a m a f iː h a b a n a f s i ɡ i w a ʕ a n i n a l l iː m i ʃ w a z d a v a l h a
+TOTAL dur 19.28 s | lines with vowel issues: 3 | worst whisper 0.203
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 2488.71it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9569.48it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1895.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7186.91it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2428.38it/s]
+[1] P/Mohammed: عندها حق… تقريبًا.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 2043.18it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26016.90it/s]
+     take 1: bad=2 [('حَقّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=33.9
+     take 2: bad=2 [('عَنْدَهَا', ['dropped A']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=11.2
+     take 3: bad=2 [('حَقّ', ['dropped A*']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=13.5
+     take 4: bad=2 [('حَقّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=14.2
+     take 5: bad=1 [('حَقّ', ['dropped A*'])] whisper=0.000 lively=11.8
+     take 6: bad=2 [('حَقّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=11.9
+     take 7: bad=2 [('حَقّ', ['dropped A*']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=15.6
+     take 8: bad=2 [('حَقّ', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=18.1
+   => BEST bad=1 [(1, 'حَقّ', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عندها حق. تَقْرِيبًا.
+      heard: عندها حق تقريبا
+      phones: a n d aː ħ a t a q r iː b ə n
+[4] P/Mohammed: الشمس بتبعت بنفسجي أقل… وعين البني آدم أشطر في الأزرق.
+     take 1: bad=2 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.102 lively=13.9
+     take 2: bad=2 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('آدَم', ['A->O'])] whisper=0.082 lively=15.8
+     take 3: bad=4 [('بِتِبْعَت', ['dropped A']), ('بَنَفْسِجِي', ['A->I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('وِعِين', ['I->A (unclear)'])] whisper=0.102 lively=14.8
+     take 4: bad=4 [('بَنَفْسِجِي', ['dropped A']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('البَنِي', ['extra vowel A']), ('آدَم', ['A->U'])] whisper=0.121 lively=16.2
+     take 5: bad=3 [('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('وِعِين', ['I->A (unclear)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.059 lively=15.9
+     take 6: bad=3 [('بَنَفْسِجِي', ['A->I']), ('أَقَلّ', ['dropped A*']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.059 lively=14.2
+     take 7: bad=2 [('بَنَفْسِجِي', ['A->I']), ('أَقَلّ', ['dropped A*'])] whisper=0.121 lively=18.4
+     take 8: bad=3 [('بَنَفْسِجِي', ['A->I']), ('وِعِين', ['I->A (unclear)']), ('البَنِي', ['extra vowel A'])] whisper=0.039 lively=13.5
+   => BEST bad=2 [(2, 'بَنَفْسِجِي', ['A->I']), (3, 'أَقَلّ', ['dropped A*'])] whisper=0.121 (8 takes)  <-- CHECK
+      say: الشمس بِتِبْعَت بنفسجي أقل. وِعِين البني آدم أَشْطَر فِي الأزرق.
+      heard: الشمس يتبعت بنفس جقال وعين البني آدم أشطر في الأزرق
+      phones: ʃ a m s i b i t e b aː t b i n a f i z ɡ i e l w j a iː n e l b e n i ɛ d a m a ʃ t a r f i l a z r e
+[5] E/Mariam: يعني السما فيها بنفسجي… وعينينا اللي مش واخدة بالها!
+     take 1: bad=1 [('وِعِينِينَا', ['I->A (unclear)'])] whisper=0.082 lively=20.7
+     take 2: bad=2 [('وِعِينِينَا', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.082 lively=12.8
+     take 3: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['dropped I*'])] whisper=0.111 lively=20.4
+     take 4: bad=3 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['dropped I*']), ('مِش', ['dropped I'])] whisper=0.213 lively=17.8
+     take 5: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['I->A (unclear)'])] whisper=0.202 lively=23.1
+     take 6: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['I->A (unclear)'])] whisper=0.111 lively=15.0
+     take 7: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['dropped I*'])] whisper=0.132 lively=22.8
+     take 8: bad=3 [('فِيهَا', ['I->J (vowel heard as consonant)']), ('بَنَفْسِجِي', ['dropped A']), ('وِعِينِينَا', ['I->A (unclear)'])] whisper=0.234 lively=23.8
+   => BEST bad=1 [(4, 'وِعِينِينَا', ['I->A (unclear)'])] whisper=0.082 (8 takes)  <-- CHECK
+      say: يَعْنِي السَّمَا فِيهَا بَنَفْسِجِي. وِعِينِينَا اللِّي مِش وَاخْدَة بَالْهَا!
+      heard: يعني السما فيها بنفسيجي وعنينا اللي مش واخد بلها
+      phones: j a ħ n i s a m a f iː b a n a f s i dʒ i w ʕ a n i n a l i m i ʃ w a χ d a b a l h a
+TOTAL dur 19.47 s | lines with vowel issues: 3 | worst whisper 0.203
