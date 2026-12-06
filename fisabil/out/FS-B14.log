@@ -374,3 +374,90 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني القطط رشوت و أنا مش عارفة أنزل من على الكنبة
       phones: j a n i l ɔ tː a p r o s uː t w ɛ n ɛ m ɪ ʃ h aː r f ə ɛ n z ɪ l m i n aː l ɛ l k a n ɛ b ɛ
 TOTAL dur 19.6 s | lines with vowel issues: 1 | worst whisper 0.13
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16077.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12627.53it/s]
+[5] E/Mariam: يعني القطة زي البراشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50283.74it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.191 lively=19.1
+     take 2: bad=2 [('القُطَّة', ['U->A (unclear)']), ('وِأَنَا', ['dropped A'])] whisper=0.141 lively=18.8
+     take 3: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.105 lively=16.2
+     take 4: bad=2 [('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.123 lively=15.6
+     take 5: bad=4 [('وِأَنَا', ['dropped A']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.141 lively=19.9
+     take 6: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.018 lively=17.9
+     take 7: bad=2 [('وِأَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.018 lively=17.0
+     take 8: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.018 lively=22.5
+   => BEST bad=1 [(1, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.191 (8 takes)  <-- CHECK
+      say: يَعْنِي القُطَّة زَيّ البَرَاشُوت. وِأَنَا مِش عَارْفَة أَنْزِل مِن عَلَى الكَنَبَة؟
+      heard: يعني قطة زي البرشوت وأنا مش عارفة أنزل من على كنبة
+      phones: j aː n j u q u tː ɑ z a j i l b ɔ r ɑ ʃ uː t w ɛ n e m i ʃ h a r f ɛ ʔ ɛ n z ɪ m i n aː l ɛ k ɛ n ɛ b ɛ
+TOTAL dur 19.95 s | lines with vowel issues: 1 | worst whisper 0.191
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13974.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12931.67it/s]
+[5] E/Mariam: يعني القطة زي البراشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37654.51it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.209 lively=20.5
+     take 2: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِأَنَا', ['dropped A'])] whisper=0.105 lively=9.8
+     take 3: bad=1 [('البَرَاشُوت', ['dropped A*'])] whisper=0.018 lively=20.1
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.105 lively=14.7
+     take 5: bad=1 [('البَرَاشُوت', ['dropped A*'])] whisper=0.123 lively=15.0
+     take 6: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.123 lively=21.6
+     take 7: bad=1 [('مِش', ['dropped I'])] whisper=0.123 lively=19.5
+     take 8: bad=2 [('البَرَاشُوت', ['extra vowel A']), ('الكَنَبَة', ['dropped A'])] whisper=0.141 lively=17.9
+   => BEST bad=1 [(3, 'البَرَاشُوت', ['dropped A*'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: يعني الءُطَّة زي البراشوت. وأنا مش عَارْفَة أَنْزِل مِن عَلَى الكَنَبَة؟
+      heard: يعني القطة زي البرشوت وانا مش عارفة أنزل من على الكنبه
+      phones: j a n j i l u t a z ɛ l b r a ʃ uː t w ɛ n ə m ɪ ʃ a r f ɛ ɛ n z ɪ l m i n aː l ɛ l k ɛ n ɛ b ɛ
+TOTAL dur 19.9 s | lines with vowel issues: 1 | worst whisper 0.118
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13043.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12550.88it/s]
+[5] E/Mariam: يعني القطة زي البراشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40996.45it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.123 lively=15.1
+     take 2: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.105 lively=19.0
+     take 3: bad=3 [('القُطَّة', ['U->A (unclear)']), ('البَرَاشُوت', ['dropped A*']), ('أَنْزِل', ['dropped A', 'extra vowel A'])] whisper=0.123 lively=20.8
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.018 lively=18.5
+     take 5: bad=2 [('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.036 lively=18.9
+     take 6: bad=1 [('مِش', ['dropped I'])] whisper=0.277 lively=19.4
+     take 7: bad=0 [] whisper=0.036 lively=19.4
+     take 8: bad=1 [('أَنْزِل', ['dropped A'])] whisper=0.036 lively=21.2
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: يعني الءُطَّة زي البَرَاشُوت. وِأَنَا مِش عَارْفَة أَنْزِل مِن عَلَى الكَنَبَة؟
+      heard: يعني القطة زي البرشوت وانا مش عرفة أنزل من على الكنبه
+      phones: j aː n j i l o t a z e l b o r o ʃ uː t u e n a m i ʃ h a r s a ʔ e n z i l m i n a l a l k a n a b a
+TOTAL dur 19.77 s | lines with vowel issues: 0 | worst whisper 0.118
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38520.69it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | من@0.00 | البلكونة@0.16 | للأرض@0.72 | والقطة@1.10 | نزلت@1.68 | على@1.96 | رجليها!@2.08
+l1 cut 0.11s flow=tight nbad=0 pauses=0 | القطة@0.00 | بتلف@0.51 | جسمها@0.91 | في@1.31 | الهوا@1.43 | في@1.81 | لحظة.@2.10
+l2 cut 0.31s flow=tight nbad=0 pauses=0 | ضهرها@0.00 | زي@0.42 | الأستيك@0.60 | بتلف@1.22 | راسها،@2.18 | وبعدين@2.18 | باقي@2.67 | جسمها.@2.87
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مبتتعورش@0.36 | أبدًا؟@0.96
+l4 cut 0.22s flow=protect nbad=0 pauses=1 | مش@0.00 | دايمًا@0.17 | بس@0.49 | من@1.37 | الأدوار@1.55 | العالية،@1.99 | بتفرد@2.43 | جسمها@2.93 | زي@3.31 | البراشوت!@3.53
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | القطة@0.24 | زي@0.62 | البراشوت@0.74 | وأنا@1.16 | مش@1.42 | عارفة@1.58 | أنزل@1.94 | من@2.30 | على@2.40 | الكنبة؟!@2.60
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12579.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12545.11it/s]
+[4] P/Mohammed: مش دايمًا… بس من الأدوار العالية، بتفرد جسمها زي البراشوت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43487.67it/s]
+     take 1: bad=1 [('مِش', ['dropped I'])] whisper=0.019 lively=14.8
+     take 2: bad=1 [('مِش', ['dropped I'])] whisper=0.235 lively=13.1
+     take 3: bad=1 [('مِش', ['dropped I'])] whisper=0.019 lively=13.3
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.019 lively=15.5
+     take 5: bad=1 [('العَالْيَة', ['extra vowel I'])] whisper=0.019 lively=11.9
+     take 6: bad=0 [] whisper=0.019 lively=14.0
+     take 7: bad=0 [] whisper=0.000 lively=17.7
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: مِش دايما. بَسّ مِن الأدوار العالية، بتفرد جِسْمَهَا زَيّ البَرَاشُوت!
+      heard: مش دايماً بس من الأضوار العالية بتفرد جسمها زي البراشوت
+      phones: m i ʒ d aɪ m ə n b ɛ s s e m ɪ n ɪ l a d w oː r l aː l i a t ɪ f r ɪ d ɡ ɪ s m ɛ h ɛ z aɪ l b a r oː ʃ uː t
+TOTAL dur 18.19 s | lines with vowel issues: 0 | worst whisper 0.118
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31529.97it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | من@0.00 | البلكونة@0.16 | للأرض@0.72 | والقطة@1.10 | نزلت@1.68 | على@1.96 | رجليها!@2.08
+l1 cut 0.11s flow=tight nbad=0 pauses=0 | القطة@0.00 | بتلف@0.51 | جسمها@0.91 | في@1.31 | الهوا@1.43 | في@1.81 | لحظة.@2.10
+l2 cut 0.31s flow=tight nbad=0 pauses=0 | ضهرها@0.00 | زي@0.42 | الأستيك@0.60 | بتلف@1.22 | راسها،@2.18 | وبعدين@2.18 | باقي@2.67 | جسمها.@2.87
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مبتتعورش@0.36 | أبدًا؟@0.96
+l4 cut 0.28s flow=live nbad=0 pauses=0 | مش@0.00 | دايمًا@0.16 | بس@0.50 | من@0.90 | الأدوار@1.12 | العالية،@1.60 | بتفرد@2.06 | جسمها@2.54 | زي@3.00 | البراشوت!@3.32
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | القطة@0.24 | زي@0.62 | البراشوت@0.74 | وأنا@1.16 | مش@1.42 | عارفة@1.58 | أنزل@1.94 | من@2.30 | على@2.40 | الكنبة؟!@2.60
+[FS/FS-B14] 19.83s 1189 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B14/FS-B14.mp4
