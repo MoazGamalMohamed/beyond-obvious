@@ -223,3 +223,57 @@ loading VoiceTut + Whisper + phoneme model...
       heard: سبع مرات واضح أنه حفظ عنوانه
       phones: s a b a m ɔ r ɔ t w ɔ d ɛ ɬ ɪ n ɔ x ɔ f ə z aɪ n w əɪ n ʊ
 TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10423.24it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7596.24it/s]
+[5] E/Mariam: سبع مرات؟! ده السما عارفة بيته!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23710.85it/s]
+     take 1: bad=2 [('عَارْفَة', ['dropped A*']), ('بِيتُه', ['dropped U'])] whisper=0.218 lively=23.4
+     take 2: bad=1 [('عَارْفَة', ['dropped A*'])] whisper=0.525 lively=17.1
+     take 3: bad=1 [('عَارْفَة', ['dropped A*'])] whisper=0.654 lively=12.5
+     take 4: bad=1 [('عَارْفَة', ['dropped A*'])] whisper=0.289 lively=21.7
+     take 5: bad=0 [] whisper=0.483 lively=19.1
+     take 6: bad=1 [('عَارْفَة', ['dropped A*'])] whisper=0.400 lively=19.1
+     take 7: bad=2 [('مَرَّات', ['dropped A*', 'A->U']), ('عَارْفَة', ['dropped A*'])] whisper=0.400 lively=23.2
+     take 8: bad=0 [] whisper=0.436 lively=27.5
+   => BEST bad=0 [] whisper=0.436 (8 takes)  <-- CHECK
+      say: سبع مرات؟ ده السَّمَا عَارْفَة بيته!
+      heard: سبع مرور دست ما عارف بيته
+      phones: s a b a m ə r r o d e s e m a a r s a b iː t uː
+TOTAL dur 17.24 s | lines with vowel issues: 0 | worst whisper 0.436
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8046.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7472.81it/s]
+[5] E/Mariam: سبع مرات؟! ده السما عارفة بيته!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23714.33it/s]
+     take 1: bad=4 [('مَرَّات', ['dropped A*', 'dropped A*']), ('السَّمَا', ['dropped A']), ('عَارْفَة', ['dropped A*']), ('بِيتُه', ['dropped U'])] whisper=0.507 lively=25.4
+     take 2: bad=1 [('بِيتُه', ['dropped U'])] whisper=0.325 lively=21.3
+     take 3: bad=0 [] whisper=0.442 lively=16.8
+     take 4: bad=0 [] whisper=0.546 lively=21.7
+     take 5: bad=0 [] whisper=0.600 lively=16.7
+     take 6: bad=1 [('مَرَّات', ['dropped A*'])] whisper=0.325 lively=17.7
+     take 7: bad=0 [] whisper=0.483 lively=20.9
+     take 8: bad=1 [('عَارْفَة', ['dropped A*'])] whisper=0.400 lively=19.7
+   => BEST bad=0 [] whisper=0.442 (8 takes)  <-- CHECK
+      say: سَبَع مرات؟ دَه السما عَارْفَة بِيتُه!
+      heard: 7 مرات داست معرفة بيتو
+      phones: s a v a m a r r o t d e s s e m a a r f a b iː t u
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.442
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7269.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7141.03it/s]
+[5] E/Mariam: سبع مرات؟! ده السما عارفة بيته!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29699.15it/s]
+     take 1: bad=3 [('مَرَّات', ['dropped A*']), ('عَارْفَة', ['dropped A*']), ('بِيتُه', ['dropped U'])] whisper=0.582 lively=23.8
+     take 2: bad=2 [('مَرَّات', ['dropped A*', 'dropped A*']), ('دَه', ['dropped A'])] whisper=0.400 lively=20.6
+     take 3: bad=2 [('عَارْفَة', ['dropped A*']), ('بِيتُه', ['dropped U'])] whisper=0.582 lively=19.2
+     take 4: bad=1 [('بِيتُه', ['dropped U'])] whisper=0.325 lively=15.0
+     take 5: bad=1 [('مَرَّات', ['A->U'])] whisper=0.400 lively=25.1
+     take 6: bad=2 [('مَرَّات', ['dropped A*']), ('عَارْفَة', ['dropped A*'])] whisper=0.289 lively=15.8
+     take 7: bad=1 [('مَرَّات', ['dropped A*', 'A->U'])] whisper=0.361 lively=19.4
+     take 8: bad=1 [('عَارْفَة', ['dropped A*'])] whisper=0.525 lively=16.6
+   => BEST bad=1 [(5, 'بِيتُه', ['dropped U'])] whisper=0.325 (8 takes)  <-- CHECK
+      say: سبع مرات؟ دَه السَّمَا عارفة بيته!
+      heard: سبع مروت دست ما عارف بيته
+      phones: s a v a m ɔ r r oː t d e s s a m a a r f a b iː t
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.325
