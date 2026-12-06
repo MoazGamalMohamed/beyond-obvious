@@ -5,7 +5,7 @@ to the SCRIPT words, so captions always show the script spelling while timing co
 Words whisper missed are interpolated by letter count between their aligned neighbours.
 Usage: python -I fs_words.py A|B   ->  vo/<code>_words.json  [[ [word, t0, t1], ... ] per line]
 """
-import os, sys, json, re
+import os, shutil, sys, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fisabil_eps import EPS
 import fs_prosody as P
@@ -133,6 +133,12 @@ def run(key):
             tried.append((nb, tag, tw, wv, cut, rep))
             if nb == 0:
                 break
+        if tried[-1][0]:
+            # last resort: the untouched take (the one the listener passed while recording), re-checked as shipped.
+            # Edge trimming alone can flip the phoneme recognizer on one vowel (FS-A02 «أبيض», 2026-12-06).
+            tw = raw.replace(".wav", "_raw.wav"); shutil.copyfile(raw, tw)
+            nb, rep = check_line(tg, phones(tw), st, hd)
+            tried.append((nb, "raw", tw, [list(x) for x in words], 0.0, rep))
         nb, tag, final, words, cut, rep = min(tried, key=lambda x: x[0]) if tried[-1][0] else tried[-1]
         m["raw_wav"] = raw; m["wav"] = final; m["dur"] = round(sf.info(final).duration, 3)
         m["lively_post"] = tag == "live"; m["flow"] = tag
