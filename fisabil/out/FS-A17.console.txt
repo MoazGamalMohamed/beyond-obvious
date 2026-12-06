@@ -4,7 +4,6 @@
   [FS-A17] line 3: slip-prone word 'بمرتين' (failed 62% of 13 takes) - consider rewording
   [FS-A17] line 4: slip-prone word 'أربعين' (failed 65% of 54 takes) - consider rewording
   [FS-A17] line 4: slip-prone word 'دقيقة' (failed 76% of 102 takes) - consider rewording
-  [FS-A17] line 5: slip-prone word 'أقل' (failed 85% of 176 takes) - consider rewording
   [FS-A17] line 5: slip-prone word 'صفقة' (failed 62% of 24 takes) - consider rewording
 [FS-A17] check OK (6 lines)
 [FS-A17] re-voicing only lines [5]
@@ -14,7 +13,7 @@
    line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
    line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
    line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
-   line 5 E: vowels [[3, 'وِعِيد', ['I->A (unclear)']], [5, 'أَقَلّ', ['dropped A*']]] | words 0.141 | lively 21.5 | 2.6s
+   line 5 E: vowels [[7, 'صَفْقَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.047 | lively 23.2 | 2.85s
 [FS-A17] lines [5] not clean yet -> another round
   $ fisabil_vo.py FS-A17 8 5
    line 0 E: vowels OK | words 0.168 | lively 13.0 | 2.56s
@@ -22,7 +21,7 @@
    line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
    line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
    line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
-   line 5 E: vowels [[3, 'وِعِيد', ['I->A (unclear)']], [6, 'صَفْقَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.309 | lively 16.4 | 2.6s
+   line 5 E: vowels [[5, 'كُلّ', ['extra vowel A', 'extra vowel I']]] | words 0.166 | lively 22.0 | 2.91s
 [FS-A17] lines [5] not clean yet -> another round
   $ fisabil_vo.py FS-A17 8 5
    line 0 E: vowels OK | words 0.168 | lively 13.0 | 2.56s
@@ -30,6 +29,6 @@
    line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
    line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
    line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
-   line 5 E: vowels [[5, 'أَقَلّ', ['dropped A*']]] | words 0.249 | lively 26.2 | 2.6s
+   line 5 E: vowels [[6, 'سَنْتِين', ['extra vowel A']]] | words 0.19 | lively 15.4 | 2.92s
 [FS-A17] lines [5] not clean yet -> stop
 [FS-A17] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A17 fix

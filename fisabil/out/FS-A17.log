@@ -214,3 +214,57 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني نوم أكثر وعيد ملاد أصف أحلوة
       phones: j aː n i n u m ʔ a k t a r w a ʕ iː d m i l a d ʔ a s a f a ħ e l uː a
 TOTAL dur 19.36 s | lines with vowel issues: 1 | worst whisper 0.249
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13620.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7282.47it/s]
+[5] E/Mariam: يعني نوم أكتر… وعيد ميلاد كل سنتين؟ صفقة حلوة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45627.69it/s]
+     take 1: bad=2 [('وِعِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel I'])] whisper=0.263 lively=21.5
+     take 2: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.236 lively=22.4
+     take 3: bad=3 [('وِعِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel I']), ('سَنْتِين', ['extra vowel A'])] whisper=0.166 lively=22.8
+     take 4: bad=2 [('سَنْتِين', ['extra vowel A']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.190 lively=16.3
+     take 5: bad=1 [('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.047 lively=23.2
+     take 6: bad=1 [('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.120 lively=19.6
+     take 7: bad=2 [('وِعِيد', ['I->A (unclear)']), ('سَنْتِين', ['extra vowel A'])] whisper=0.383 lively=16.0
+     take 8: bad=3 [('وِعِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel A']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.190 lively=24.5
+   => BEST bad=1 [(7, 'صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.047 (8 takes)  <-- CHECK
+      say: يَعْنِي نُوم أكتر. وِعِيد ميلاد كل سنتين؟ صَفْقَة حلوة!
+      heard: يعني نوم أكثر وعيد ملاد كل سنتين صفقة حلوة
+      phones: j aː n i n uː m ʔ a k t a r w ʔ iː d m i l a t k u l s a n t iː n s a f q a ħ e l w a
+TOTAL dur 19.61 s | lines with vowel issues: 1 | worst whisper 0.168
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9150.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7741.06it/s]
+[5] E/Mariam: يعني نوم أكتر… وعيد ميلاد كل سنتين؟ صفقة حلوة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35973.48it/s]
+     take 1: bad=2 [('كُلّ', ['extra vowel A']), ('حِلْوَة', ['dropped I*'])] whisper=0.190 lively=27.3
+     take 2: bad=1 [('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.166 lively=22.0
+     take 3: bad=3 [('وِعِيد', ['I->A (unclear)']), ('سَنْتِين', ['extra vowel A']), ('حِلْوَة', ['extra vowel U'])] whisper=0.313 lively=22.8
+     take 4: bad=2 [('وِعِيد', ['I->A (unclear)']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.047 lively=17.1
+     take 5: bad=2 [('كُلّ', ['extra vowel I']), ('سَنْتِين', ['extra vowel A'])] whisper=0.240 lively=15.9
+     take 6: bad=2 [('سَنْتِين', ['dropped I']), ('صَفْقَة', ['dropped A*'])] whisper=0.236 lively=26.5
+     take 7: bad=2 [('وِعِيد', ['I->A (unclear)']), ('سَنْتِين', ['extra vowel E'])] whisper=0.093 lively=27.8
+     take 8: bad=1 [('وِعِيد', ['I->A (unclear)'])] whisper=0.286 lively=24.9
+   => BEST bad=1 [(5, 'كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.166 (8 takes)  <-- CHECK
+      say: يَعْنِي نُوم أَكْتَر. وِعِيد مِيلَاد كل سَنْتِين؟ صَفْقَة حلوة!
+      heard: يعني نوم أكثر وعيد منت كل سنتين صفقة حلوة
+      phones: j aː n i n u m ʔ a k t a r w a iː d m i l ɛ t k u a l i s a n t iː n s a f a ħ e l
+TOTAL dur 19.67 s | lines with vowel issues: 1 | worst whisper 0.168
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8021.17it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7414.28it/s]
+[5] E/Mariam: يعني نوم أكتر… وعيد ميلاد كل سنتين؟ صفقة حلوة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39191.33it/s]
+     take 1: bad=2 [('وِعِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel I'])] whisper=0.263 lively=19.7
+     take 2: bad=2 [('كُلّ', ['extra vowel I']), ('سَنْتِين', ['dropped A'])] whisper=0.406 lively=22.2
+     take 3: bad=2 [('وِعِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel I'])] whisper=0.190 lively=22.5
+     take 4: bad=3 [('أَكْتَر', ['dropped A*']), ('وِعِيد', ['I->A (unclear)']), ('سَنْتِين', ['extra vowel A'])] whisper=0.047 lively=26.1
+     take 5: bad=2 [('وِعِيد', ['extra vowel A']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.093 lively=29.3
+     take 6: bad=1 [('سَنْتِين', ['extra vowel A'])] whisper=0.190 lively=15.4
+     take 7: bad=3 [('وِعِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel I']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.070 lively=21.2
+     take 8: bad=2 [('وِعِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel I'])] whisper=0.286 lively=22.8
+   => BEST bad=1 [(6, 'سَنْتِين', ['extra vowel A'])] whisper=0.19 (8 takes)  <-- CHECK
+      say: يَعْنِي نوم أَكْتَر. وعيد ميلاد كل سنتين؟ صفقة حلوة!
+      heard: يعني نوم أكثر وعد ملاد كل سنتين صف أحلوة
+      phones: j aː n i n u m ʔ a k t a r w a ʔ iː d m i l ɛ d k u l l i s a n a t iː n s a f ʔ a ħ ɛ l a
+TOTAL dur 19.68 s | lines with vowel issues: 1 | worst whisper 0.19
