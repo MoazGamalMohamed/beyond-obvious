@@ -191,3 +191,40 @@ loading VoiceTut + Whisper + phoneme model...
       heard: خلاص هل بس الميو في البيسين بس
       phones: x a l ɔ s h e l b i s i l m a j uː f i a l b i s i n b a s
 TOTAL dur 19.29 s | lines with vowel issues: 2 | worst whisper 0.247
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10081.84it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7170.31it/s]
+[2] E/Mariam: خمسين طيارة؟! وعمقها كام؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38941.60it/s]
+     take 1: bad=2 [('وِعُمْقَهَا', ['MSA q (Egyptian says a glottal stop)']), ('كَام', ['A->I'])] whisper=0.045 lively=19.9
+     take 2: bad=1 [('وِعُمْقَهَا', ['dropped U', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.045 lively=29.4
+     take 3: bad=0 [] whisper=0.400 lively=15.9
+     take 4: bad=0 [] whisper=0.045 lively=14.2
+     take 5: bad=0 [] whisper=0.000 lively=13.9
+   => BEST bad=0 [] whisper=0.045 (5 takes)
+      say: خَمْسِين طيارة؟ وِعُمْءَهَا كَام؟
+      heard: خمسين طيورة وعمقها كام
+      phones: x a m s i n t a j ɔ r a w ɔ r ɔ m ə h a k e m
+[4] P/Mohammed: لو حطيت الجبل ده جواها… هيختفي، وفوقه اتنين كيلو مَيَّة!
+     take 1: bad=3 [('لَو', ['dropped A']), ('حَطِّيت', ['dropped A*']), ('وِفُوقُه', ['dropped U'])] whisper=0.351 lively=17.5
+     take 2: bad=0 [] whisper=0.060 lively=16.1
+     take 3: bad=0 [] whisper=0.206 lively=19.5
+     take 4: bad=2 [('لَو', ['dropped A']), ('وِفُوقُه', ['dropped U'])] whisper=0.206 lively=15.2
+     take 5: bad=1 [('هَيِخْتِفِي', ['dropped A*'])] whisper=0.246 lively=15.4
+     take 6: bad=4 [('لَو', ['dropped A']), ('حَطِّيت', ['extra vowel U']), ('هَيِخْتِفِي', ['I->A (unclear)']), ('وِفُوقُه', ['dropped U'])] whisper=0.269 lively=17.8
+     take 7: bad=2 [('حَطِّيت', ['extra vowel U']), ('هَيِخْتِفِي', ['I->A (unclear)'])] whisper=0.226 lively=17.2
+     take 8: bad=0 [] whisper=0.206 lively=19.1
+   => BEST bad=0 [] whisper=0.06 (8 takes)
+      say: لو حطيت الجَبَل دَه جُوَّاهَا. هَيِخْتِفِي، وفوقه اِتْنِين كِيلُو مَيَّة!
+      heard: لو حطيت الجبل دا قواها هيختفي وفقوا اتنين كيلو مية
+      phones: n aʊ χ a t̪ i t i l ɡ a b a l d a ɡ uː w e h h a j i ħ t i f i w u f u uː ʔ i t n iː n k iː l u m a j
+TOTAL dur 18.45 s | lines with vowel issues: 0 | worst whisper 0.196
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32168.75it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | هنزل@0.00 | لأعمق@0.58 | حتة@0.96 | في@1.16 | المحيط@1.24 | بالمايوه!@1.62
+l1 cut 0.10s flow=tight nbad=0 pauses=0 | الضغط@0.00 | هناك@0.38 | زي@0.78 | ما@1.34 | يكون@1.46 | خمسين@1.66 | طيارة@2.20 | واقفة@2.62 | فوقك.@2.94
+l2 cut 0.00s flow=live nbad=0 pauses=0 | خمسين@0.00 | طيارة؟!@0.31 | وعمقها@0.91 | كام؟@1.23
+l3 cut 0.22s flow=live nbad=0 pauses=0 | حوالي@0.00 | حداشر@0.44 | كيلو@0.76 | أعمق@1.32 | من@1.72 | أعلى@1.84 | جبل@2.18 | في@2.44 | الدنيا.@2.66
+l4 cut 0.26s flow=tight nbad=0 pauses=0 | لو@0.00 | حطيت@0.15 | الجبل@0.51 | ده@0.79 | جواها@1.05 | هيختفي،@1.49 | وفوقه@2.25 | اتنين@2.71 | كيلو@3.11 | مَيَّة!@3.47
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هلبس@0.48 | المايوه@0.86 | في@1.18 | البيسين@1.28 | بس!@1.64
+[FS/FS-A15] 19.21s 1152 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/FS-A15.mp4
