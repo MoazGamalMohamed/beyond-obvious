@@ -1,0 +1,187 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5083.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 437/527 [00:00<00:00, 4368.17it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5086.67it/s]
+[0] E/Mariam: بصحى قبل المنبه بدقيقة… كل يوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19180.99it/s]
+     take 1: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('بِدِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'dropped I'])] whisper=0.541 lively=29.3
+     take 2: bad=2 [('قَبْل', ['dropped A*']), ('بِدِقِيقَة', ['dropped I'])] whisper=0.441 lively=33.3
+     take 3: bad=0 [] whisper=0.238 lively=21.4
+     take 4: bad=1 [('المُنَبِّه', ['extra vowel A'])] whisper=0.610 lively=13.7
+     take 5: bad=3 [('بَصْحَى', ['dropped A*']), ('المُنَبِّه', ['dropped U', 'dropped I', 'extra vowel A']), ('بِدِقِيقَة', ['dropped I'])] whisper=0.407 lively=25.4
+     take 6: bad=4 [('قَبْل', ['dropped A*']), ('المُنَبِّه', ['dropped U', 'dropped I']), ('بِدِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('يُوم', ['dropped U'])] whisper=0.034 lively=14.0
+     take 7: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['dropped I']), ('بِدِقِيقَة', ['dropped I'])] whisper=0.541 lively=31.3
+     take 8: bad=5 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['U->A (unclear)']), ('بِدِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('كُلّ', ['dropped U']), ('يُوم', ['dropped U'])] whisper=0.276 lively=17.3
+   => BEST bad=0 [] whisper=0.238 (8 takes)  <-- CHECK
+      say: بصحى ءَبْل المُنَبِّه بِدِءِيءَة. كل يُوم!
+      heard: بصحة قبل المنابب دقيقة كل يوم
+      phones: b a s ħ a ʔ a b l i l m u n a b i b d i ʔ iː ʔ a k u l j uː m
+[1] P/Mohammed: جسمك فيه ساعة جوّاه… بتتظبط على مواعيدك.
+     take 1: bad=1 [('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.231 lively=13.9
+     take 2: bad=4 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A'])] whisper=0.259 lively=12.0
+     take 3: bad=2 [('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.259 lively=14.0
+     take 4: bad=4 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A', 'dropped I*'])] whisper=0.287 lively=14.2
+     take 5: bad=1 [('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.287 lively=13.9
+     take 6: bad=4 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A'])] whisper=0.171 lively=13.9
+     take 7: bad=3 [('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A', 'dropped I*'])] whisper=0.231 lively=11.8
+     take 8: bad=2 [('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped I*'])] whisper=0.259 lively=13.9
+   => BEST bad=1 [(4, 'بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.231 (8 takes)  <-- CHECK
+      say: جِسْمَك فِيه سَاعَة جُوَّاه. بِتِتْظَبَط عَلَى مَوَاعِيدَك.
+      heard: جسمك فيه ساعة قوة بتتضبط على موعدك
+      phones: ɡ ɪ s m ɛ k f iː s ɛ a ɡ uː ɛ b ə t ʊ d z ɔ b ɔ t a l ɛ m aʊ a iː d ə k
+[2] P/Mohammed: وقبل ما تصحى، بيطلع هرمون اسمه الكورتيزول… يجهزك للصحيان.
+     take 1: bad=3 [('وِقَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِصْحَى', ['I->U (unclear)']), ('لِلصَّحَيَان', ['I->O (unclear)'])] whisper=0.094 lively=13.7
+     take 2: bad=4 [('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->U (unclear)']), ('اِسْمُه', ['extra vowel I', 'extra vowel U']), ('لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.075 lively=13.2
+     take 3: bad=4 [('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->O (unclear)']), ('يِجَهِّزَك', ['dropped A']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.019 lively=14.4
+     take 4: bad=4 [('تِصْحَى', ['I->A (unclear)']), ('اِسْمُه', ['dropped U']), ('يِجَهِّزَك', ['dropped A']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.019 lively=18.8
+     take 5: bad=2 [('تِصْحَى', ['I->O (unclear)']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.207 lively=16.2
+     take 6: bad=2 [('تِصْحَى', ['I->O (unclear)']), ('لِلصَّحَيَان', ['I->U (unclear)', 'dropped A*'])] whisper=0.019 lively=16.9
+     take 7: bad=4 [('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('يِجَهِّزَك', ['dropped A']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.038 lively=16.1
+     take 8: bad=4 [('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('يِجَهِّزَك', ['dropped A']), ('لِلصَّحَيَان', ['I->A (unclear)'])] whisper=0.057 lively=14.6
+   => BEST bad=2 [(2, 'تِصْحَى', ['I->O (unclear)']), (8, 'لِلصَّحَيَان', ['I->U (unclear)', 'dropped A*'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: وقبل مَا تصحى، بِيِطْلَع هُرْمُون اِسْمُه الكُورْتِيزُول. يِجَهِّزَك للصحيان.
+      heard: و قبل ما تصحى بيطلع هرمون اسمه الكورتيزول يجهزك للصحيان
+      phones: w a b l e m e t o s h a b i t l a h o r m uː m i s m uː i l k u r t iː z uː l iː ʒ a h i z a k l u s s a h j eː
+[3] E/Mariam: طب إزاي عارف الميعاد؟
+     take 1: bad=1 [('المِيعَاد', ['I->A (unclear)', 'extra vowel A'])] whisper=0.050 lively=17.3
+     take 2: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.200 lively=21.2
+     take 3: bad=3 [('طَب', ['dropped A*']), ('عَارِف', ['extra vowel A']), ('المِيعَاد', ['dropped I*'])] whisper=0.350 lively=18.1
+     take 4: bad=1 [('المِيعَاد', ['I->A (unclear)'])] whisper=0.050 lively=16.6
+     take 5: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.200 lively=25.8
+     take 6: bad=1 [('المِيعَاد', ['I->A (unclear)'])] whisper=0.050 lively=19.7
+     take 7: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.250 lively=22.7
+     take 8: bad=2 [('عَارِف', ['dropped I*']), ('المِيعَاد', ['dropped A'])] whisper=0.250 lively=22.8
+   => BEST bad=1 [(3, 'المِيعَاد', ['dropped I*'])] whisper=0.2 (8 takes)  <-- CHECK
+      say: طب إِزَّاي عَارِف الميعاد؟
+      heard: طب إزاي عارف المعيد
+      phones: d ɔ b ɪ z aɪ a r iː f ə l m a d
+[4] P/Mohammed: فيه تجربة… اللي قالولهم هيصحوا بدري، جسمهم بدأ يجهّز قبلها لوحده.
+     take 1: bad=2 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.122 lively=12.5
+     take 2: bad=3 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.105 lively=16.9
+     take 3: bad=5 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('بَدَأ', ['dropped A']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.316 lively=14.0
+     take 4: bad=3 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('لِوَحْدُه', ['dropped I*', 'dropped U'])] whisper=0.177 lively=13.1
+     take 5: bad=3 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.194 lively=15.5
+     take 6: bad=4 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->O (unclear)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.265 lively=13.4
+     take 7: bad=4 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.228 lively=14.0
+     take 8: bad=4 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('بَدَأ', ['dropped A']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.177 lively=13.0
+   => BEST bad=2 [(3, 'قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), (9, 'قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.122 (8 takes)  <-- CHECK
+      say: فِيه تَجْرُبَة. اللِّي قَالُولْهُم هَيِصْحُوا بَدْرِي، جِسْمُهُم بَدَأ يِجَهِّز قَبْلَهَا لِوَحْدُه.
+      heard: في تجربة اللي قلونهم هيصح بضري جسمهم بدأ يجاهز قبلها لوحده
+      phones: f iː t̪ a ɡ r u b a i l l i q a l u n h u m h a j s h o b a d r i ɡ i s m u h u m b a d a i ɡ a h h i z q a b l a h e l i w a ħ d u
+[5] E/Mariam: يعني جسمي عنده منبه… وأنا دافعة فلوس في المنبه ده؟!
+     take 1: bad=1 [('يَعْنِي', ['extra vowel A'])] whisper=0.254 lively=21.2
+     take 2: bad=1 [('المُنَبِّه', ['I->U (unclear)'])] whisper=0.254 lively=16.6
+     take 3: bad=2 [('عَنْدُه', ['extra vowel A']), ('مُنَبِّه', ['dropped U', 'I->U (unclear)'])] whisper=0.085 lively=14.4
+     take 4: bad=1 [('المُنَبِّه', ['U->I (unclear)'])] whisper=0.190 lively=15.3
+     take 5: bad=1 [('المُنَبِّه', ['A->U'])] whisper=0.359 lively=15.3
+     take 6: bad=0 [] whisper=0.254 lively=20.5
+     take 7: bad=1 [('مُنَبِّه', ['dropped I', 'A->U'])] whisper=0.295 lively=14.3
+     take 8: bad=2 [('يَعْنِي', ['extra vowel A']), ('دَافْعَة', ['interdental th/dh (not Egyptian)'])] whisper=0.190 lively=13.8
+   => BEST bad=0 [] whisper=0.254 (8 takes)  <-- CHECK
+      say: يعني جسمي عَنْدُه مُنَبِّه. وأنا دَافْعَة فِلُوس في المنبه ده؟
+      heard: يعني جسمي عنده منابي وانا دفع فلوس في المنابيه ده
+      phones: j a n i ɡ i s m i a n d u m u n a b i w a n a d a f aː f i l uː s f i a l m u n a b e h d a
+TOTAL dur 20.53 s | lines with vowel issues: 4 | worst whisper 0.254
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5113.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4188.64it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5048.47it/s]
+[1] P/Mohammed: جسمك فيه ساعة جوّاه… بتتظبط على مواعيدك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13946.80it/s]
+     take 1: bad=1 [('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.199 lively=13.0
+     take 2: bad=3 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.287 lively=14.6
+     take 3: bad=1 [('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.287 lively=13.5
+     take 4: bad=2 [('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A', 'dropped I*'])] whisper=0.259 lively=17.3
+     take 5: bad=2 [('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A'])] whisper=0.374 lively=13.3
+     take 6: bad=3 [('سَاعَة', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A'])] whisper=0.171 lively=13.3
+     take 7: bad=4 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A', 'dropped I*'])] whisper=0.287 lively=12.9
+     take 8: bad=2 [('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.287 lively=14.1
+   => BEST bad=1 [(4, 'بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.199 (8 takes)  <-- CHECK
+      say: جِسْمَك فِيه سَاعَة جُوَّاه. بِتِتْظَبَط عَلَى مَوَاعِيدَك.
+      heard: جسمك في ساعة قواه بتتزبط على ما عيدك
+      phones: ɡ ɪ s m ɛ k f iː s eː h a ɡ uː w ɛ h b ə t ʊ d z ɔ b ɜ t a n ɛ m aʊ aɪ iː d ə k
+[2] P/Mohammed: وقبل ما تصحى، بيطلع هرمون اسمه الكورتيزول… يجهزك للصحيان.
+     take 1: bad=3 [('وِقَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِصْحَى', ['I->U (unclear)']), ('لِلصَّحَيَان', ['I->A (unclear)'])] whisper=0.019 lively=16.3
+     take 2: bad=3 [('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.094 lively=15.4
+     take 3: bad=3 [('مَا', ['A->O']), ('تِصْحَى', ['I->A (unclear)']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.075 lively=13.7
+     take 4: bad=4 [('وِقَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.094 lively=15.0
+     take 5: bad=2 [('تِصْحَى', ['I->U (unclear)']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.075 lively=13.0
+     take 6: bad=2 [('تِصْحَى', ['I->U (unclear)']), ('لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.057 lively=13.0
+     take 7: bad=4 [('مَا', ['A->O']), ('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.132 lively=19.0
+     take 8: bad=3 [('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('لِلصَّحَيَان', ['I->U (unclear)', 'dropped A*'])] whisper=0.264 lively=15.8
+   => BEST bad=2 [(2, 'تِصْحَى', ['I->U (unclear)']), (8, 'لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.057 (8 takes)  <-- CHECK
+      say: وقبل مَا تِصْحَى، بِيِطْلَع هُرْمُون اِسْمُه الكُورْتِيزُول. يِجَهِّزَك للصحيان.
+      heard: و قبل ما تصحى بيطلع حرمون اسمه الكرتيزول يجهزك للصحيان
+      phones: w a b l e m a t u s h a b i t l a h o r m uː n i s m u h l k u r t iː z u l j i ɡ e h e z e k l a s a h j o n
+[3] E/Mariam: طب إزاي عارف الميعاد؟
+     take 1: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.050 lively=14.5
+     take 2: bad=2 [('عَارِف', ['extra vowel A']), ('المِيعَاد', ['dropped I*'])] whisper=0.200 lively=20.9
+     take 3: bad=1 [('المِيعَاد', ['I->A (unclear)', 'extra vowel A'])] whisper=0.400 lively=18.8
+     take 4: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.200 lively=28.5
+     take 5: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.200 lively=24.1
+     take 6: bad=3 [('طَب', ['dropped A*']), ('إِزَّاي', ['dropped I']), ('المِيعَاد', ['I->A (unclear)', 'dropped A', 'extra vowel A'])] whisper=0.600 lively=19.6
+     take 7: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.450 lively=13.8
+     take 8: bad=1 [('طَب', ['dropped A*'])] whisper=0.250 lively=19.3
+   => BEST bad=1 [(3, 'المِيعَاد', ['dropped I*'])] whisper=0.2 (8 takes)  <-- CHECK
+      say: طَب إزاي عارف المِيعَاد؟
+      heard: طب ازاي عارف المعد
+      phones: d ɔ b ə z z ɛ j a r ə f ə l m a d
+[4] P/Mohammed: فيه تجربة… اللي قالولهم هيصحوا بدري، جسمهم بدأ يجهّز قبلها لوحده.
+     take 1: bad=5 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('بَدَأ', ['dropped A']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.177 lively=17.0
+     take 2: bad=2 [('هَيِصْحُوا', ['extra vowel A']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.211 lively=14.8
+     take 3: bad=5 [('تَجْرُبَة', ['dropped A*']), ('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.105 lively=15.4
+     take 4: bad=3 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.139 lively=13.2
+     take 5: bad=2 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.265 lively=16.4
+     take 6: bad=3 [('هَيِصْحُوا', ['extra vowel A']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.105 lively=15.7
+     take 7: bad=3 [('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('هَيِصْحُوا', ['I->U (unclear)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.139 lively=12.9
+     take 8: bad=3 [('تَجْرُبَة', ['U->I (unclear)']), ('قَالُولْهُم', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.177 lively=15.8
+   => BEST bad=2 [(4, 'هَيِصْحُوا', ['extra vowel A']), (10, 'لِوَحْدُه', ['dropped I*'])] whisper=0.211 (8 takes)  <-- CHECK
+      say: فِيه تَجْرُبَة. اللِّي قالولهم هيصحوا بَدْرِي، جِسْمُهُم بدأ يِجَهِّز قبلها لوحده.
+      heard: في تجربة اللي قلولهم هي صح بدري جسمهم بدأ يجاهز أبلها الواحد
+      phones: f iː t a ɡ r u b e r l l iː ʔ e l u l h u m h a j iː s a χ u b a d r i ɡ i s m u h u m b a d a i ɡ a h i z ʔ a b l a h l w a ħ d u
+[5] E/Mariam: يعني جسمي عنده منبه… وأنا دافعة فلوس في المنبه ده؟!
+     take 1: bad=1 [('جِسْمِي', ['I->A (unclear)'])] whisper=0.085 lively=20.7
+     take 2: bad=2 [('يَعْنِي', ['extra vowel A']), ('المُنَبِّه', ['I->U (unclear)'])] whisper=0.085 lively=13.0
+     take 3: bad=1 [('المُنَبِّه', ['U->I (unclear)'])] whisper=0.105 lively=22.5
+     take 4: bad=1 [('عَنْدُه', ['dropped A'])] whisper=0.254 lively=18.7
+     take 5: bad=0 [] whisper=0.105 lively=16.7
+     take 6: bad=2 [('مُنَبِّه', ['dropped U', 'dropped I']), ('وِأَنَا', ['dropped A'])] whisper=0.105 lively=10.9
+     take 7: bad=0 [] whisper=0.359 lively=14.8
+     take 8: bad=1 [('المُنَبِّه', ['I->U (unclear)'])] whisper=0.126 lively=18.2
+   => BEST bad=0 [] whisper=0.105 (8 takes)
+      say: يعني جسمي عنده منبه. وِأَنَا دَافْعَة فِلُوس فِي المُنَبِّه دَه؟
+      heard: يعني جسمي عنده منبه وانا دفع فلوس في المنب ده
+      phones: j a n i ɡ i s m i a n d u m u n a b e w ʔ a n a d a f aː f i l uː s f i a l m u n a b i d a
+TOTAL dur 20.56 s | lines with vowel issues: 4 | worst whisper 0.238
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5097.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 436/527 [00:00<00:00, 4358.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5064.62it/s]
+[1] P/Mohammed: جسمك فيه ساعة جوّاه… بتتظبط على مواعيدك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14093.25it/s]
+     take 1: bad=3 [('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A'])] whisper=0.347 lively=14.8
+     take 2: bad=2 [('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.231 lively=13.1
+     take 3: bad=3 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('مَوَاعِيدَك', ['dropped I*'])] whisper=0.287 lively=13.0
+     take 4: bad=4 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A', 'dropped A'])] whisper=0.259 lively=13.9
+     take 5: bad=4 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A'])] whisper=0.259 lively=16.8
+     take 6: bad=3 [('سَاعَة', ['dropped A']), ('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.287 lively=14.6
+     take 7: bad=3 [('سَاعَة', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A'])] whisper=0.342 lively=14.9
+     take 8: bad=3 [('جُوَّاه', ['dropped A']), ('بِتِتْظَبَط', ['I->U (unclear)']), ('مَوَاعِيدَك', ['dropped A', 'dropped A', 'dropped I*'])] whisper=0.347 lively=12.0
+   => BEST bad=2 [(3, 'جُوَّاه', ['dropped A']), (4, 'بِتِتْظَبَط', ['I->U (unclear)'])] whisper=0.231 (8 takes)  <-- CHECK
+      say: جِسْمَك فِيه سَاعَة جواه. بتتظبط عَلَى مواعيدك.
+      heard: جسمك فيه ساعة قوة بتتضبط على موعدك
+      phones: ɡ ɪ s m ɛ k f iː ç s ɛ h a ɡ uː ø b ə t ʊ d z ɔ b ɔ t a l ɛ m a a iː d ə k
+[2] P/Mohammed: وقبل ما تصحى، بيطلع هرمون اسمه الكورتيزول… يجهزك للصحيان.
+     take 1: bad=3 [('وِقَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِصْحَى', ['I->O (unclear)']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.094 lively=13.9
+     take 2: bad=2 [('تِصْحَى', ['I->U (unclear)']), ('لِلصَّحَيَان', ['I->U (unclear)', 'dropped A*'])] whisper=0.132 lively=14.6
+     take 3: bad=3 [('تِصْحَى', ['I->O (unclear)']), ('بِيِطْلَع', ['dropped I*']), ('لِلصَّحَيَان', ['I->A (unclear)'])] whisper=0.057 lively=14.7
+     take 4: bad=2 [('تِصْحَى', ['I->O (unclear)']), ('لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.094 lively=16.8
+     take 5: bad=4 [('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('يِجَهِّزَك', ['dropped A']), ('لِلصَّحَيَان', ['I->A (unclear)'])] whisper=0.207 lively=15.6
+     take 6: bad=3 [('تِصْحَى', ['I->A (unclear)']), ('يِجَهِّزَك', ['dropped A']), ('لِلصَّحَيَان', ['I->U (unclear)'])] whisper=0.019 lively=14.2
+     take 7: bad=3 [('تِصْحَى', ['I->A (unclear)']), ('بِيِطْلَع', ['extra vowel A']), ('لِلصَّحَيَان', ['I->A (unclear)'])] whisper=0.264 lively=14.6
+     take 8: bad=4 [('وِقَبْل', ['extra vowel e']), ('تِصْحَى', ['I->U (unclear)']), ('بِيِطْلَع', ['I->A (unclear)']), ('لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.019 lively=13.5
+   => BEST bad=2 [(2, 'تِصْحَى', ['I->O (unclear)']), (8, 'لِلصَّحَيَان', ['I->A (unclear)', 'dropped A*'])] whisper=0.094 (8 takes)  <-- CHECK
+      say: وقبل مَا تِصْحَى، بيطلع هرمون اِسْمُه الكُورْتِيزُول. يِجَهِّزَك للصحيان.
+      heard: و قبل ما تصحى بيطلع هرمون اسمه كورتيزول يجهزك للصحيان
+      phones: w u a b l e m e t o s h a b i t l a h o r m u n i s m u k u r t iː z u l i ɡ e h e z e k l a s s a h j o n
+[3] E/Mariam: طب إزاي عارف الميعاد؟
+     take 1: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.200 lively=23.0
+     take 2: bad=1 [('المِيعَاد', ['dropped I*'])] whisper=0.200 lively=23.3
+     take 3: bad=1 [('المِيعَاد', ['dropped I*', 'extra vowel A'])] whisper=0.200 lively=21.8
