@@ -178,3 +178,59 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني أنا مش مشهورة أنا بس محتاجة أنام
       phones: j aː n a n a m i ʃ m a ʃ h uː r a a n b a s i m ħ t a ɡ ʔ a n iː m
 TOTAL dur 19.18 s | lines with vowel issues: 2 | worst whisper 0.143
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7510.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6099.00it/s]
+[4] P/Mohammed: وغالبًا بتختفي بعد كام يوم… أول ما ترتاح.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34993.11it/s]
+     take 1: bad=2 [('أَوِّل', ['dropped I']), ('تِرْتَاح', ['extra vowel I'])] whisper=0.000 lively=12.0
+     take 2: bad=1 [('أَوِّل', ['dropped I'])] whisper=0.026 lively=15.0
+     take 3: bad=1 [('أَوِّل', ['dropped I'])] whisper=0.026 lively=12.6
+     take 4: bad=1 [('أَوِّل', ['dropped I'])] whisper=0.053 lively=11.8
+     take 5: bad=4 [('وِغَالِبًا', ['dropped I']), ('بِتِخْتِفِي', ['dropped I']), ('أَوِّل', ['dropped I']), ('تِرْتَاح', ['dropped A*'])] whisper=0.026 lively=12.8
+     take 6: bad=3 [('وِغَالِبًا', ['dropped I']), ('أَوِّل', ['dropped I']), ('تِرْتَاح', ['dropped I*'])] whisper=0.026 lively=15.1
+     take 7: bad=4 [('وِغَالِبًا', ['dropped I']), ('بِتِخْتِفِي', ['I->E', 'I->A (unclear)']), ('أَوِّل', ['dropped I']), ('تِرْتَاح', ['dropped I*'])] whisper=0.053 lively=14.6
+     take 8: bad=2 [('وِغَالِبًا', ['dropped I']), ('أَوِّل', ['dropped I'])] whisper=0.026 lively=16.0
+   => BEST bad=1 [(5, 'أَوِّل', ['dropped I'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: وِغَالِبًا بِتِخْتِفِي بَعْد كَام يُوم. أول مَا ترتاح.
+      heard: وغالبا بتختفي بعد كم يوم أول ما ترتاح
+      phones: w u r e l ɪ b ɛ m b i t e s t i f iː b aː d i k ɛ m j uː m aʊ u l m ɛ t e r t eː
+[5] E/Mariam: يعني أنا مش مشهورة… أنا بس عايزة نوم؟!
+     take 1: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 lively=21.5
+     take 2: bad=1 [('أَنَا', ['dropped A'])] whisper=0.029 lively=22.0
+     take 3: bad=1 [('أَنَا', ['dropped A'])] whisper=0.029 lively=14.4
+     take 4: bad=0 [] whisper=0.000 lively=13.1
+     take 5: bad=1 [('أَنَا', ['dropped A'])] whisper=0.029 lively=18.8
+     take 6: bad=0 [] whisper=0.000 lively=19.4
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: يَعْنِي أنا مِش مَشْهُورَة. أنا بَسّ عَايْزَة نُوم؟
+      heard: يعني أنا مش مشهورة أنا بس عايزة نوم
+      phones: j a h ɲ a n a m i ʃ m o ʃ h uː r ɑ a n v a s aɪ z a n uː m
+TOTAL dur 18.59 s | lines with vowel issues: 1 | worst whisper 0.143
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6339.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5739.82it/s]
+[4] P/Mohammed: وغالبًا بتختفي بعد كام يوم… أول ما ترتاح.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27404.46it/s]
+     take 1: bad=1 [('تِرْتَاح', ['dropped I*'])] whisper=0.026 lively=17.9
+     take 2: bad=0 [] whisper=0.026 lively=11.3
+     take 3: bad=3 [('بِتِخْتِفِي', ['dropped I']), ('أَوِّل', ['dropped I']), ('تِرْتَاح', ['I->A (unclear)', 'dropped A*'])] whisper=0.026 lively=15.4
+     take 4: bad=4 [('وِغَالِبًا', ['dropped I']), ('بِتِخْتِفِي', ['I->A (unclear)', 'I->E']), ('أَوِّل', ['dropped I']), ('تِرْتَاح', ['dropped I*'])] whisper=0.000 lively=14.2
+     take 5: bad=1 [('بِتِخْتِفِي', ['I->E', 'I->A (unclear)'])] whisper=0.026 lively=14.7
+     take 6: bad=1 [('تِرْتَاح', ['extra vowel I'])] whisper=0.053 lively=34.6
+     take 7: bad=1 [('أَوِّل', ['dropped I'])] whisper=0.026 lively=15.2
+     take 8: bad=1 [('تِرْتَاح', ['extra vowel e'])] whisper=0.179 lively=13.7
+   => BEST bad=0 [] whisper=0.026 (8 takes)
+      say: وِغَالِبًا بِتِخْتِفِي بَعْد كَام يُوم. أَوِّل مَا ترتاح.
+      heard: وغالباً بتختفي بعد كم يوم أول ما ترتاح
+      phones: w u r ɛ l ɪ b ə m b eː t ɪ x t ɪ f iː b aː d ə k ɛ m j uː aʊ i l m ɛ t ɛ r t eː h
+TOTAL dur 18.49 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20239.74it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | عيني@0.00 | الشمال@0.44 | بترف@0.72 | حد@1.16 | بيجيب@1.36 | في@1.66 | سيرتي!@1.74
+l1 cut 0.00s flow=edges nbad=0 pauses=0 | محدش@0.00 | جاب@0.44 | سيرتك@0.44 | دي@1.00 | عضلة@1.54 | صغيرة@1.82 | في@2.32 | جفنك@2.48 | تعبانة.@2.84
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | تعبانة@0.00 | من@0.43 | إيه؟@0.59
+l3 cut 0.24s flow=live nbad=0 pauses=0 | من@0.00 | قلة@0.16 | النوم،@0.46 | أو@0.90 | القهوة@1.11 | الكتير،@1.53 | أو@2.01 | التوتر@2.19 | أو@2.79 | قعدتك@3.16 | قدام@3.66 | الموبايل.@3.94
+l4 cut 0.46s flow=live nbad=0 pauses=0 | وغالبًا@0.00 | بتختفي@0.48 | بعد@0.92 | كام@1.08 | يوم@1.40 | أول@1.52 | ما@1.88 | ترتاح.@2.04
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.35 | مش@0.45 | مشهورة@0.61 | أنا@1.09 | بس@1.23 | عايزة@1.39 | نوم؟!@1.69
+[FS/FS-B13] 18.57s 1114 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/FS-B13.mp4
