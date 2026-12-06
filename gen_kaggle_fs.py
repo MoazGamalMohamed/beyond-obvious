@@ -22,7 +22,16 @@ DL = os.path.join(HERE, "_fs_out")
 KAGGLE_VO = "/kaggle/temp_fs/fisabil/vo"   # where the kernel unpacks the takes
 DS_SLUG, K_SLUG, K_TITLE = "fisabil-voice-src", "fisabil-voice-gpu", "fisabil voice gpu"
 POLL = 30
-TIMEOUT_MIN = int(os.environ.get("KAGGLE_TIMEOUT_MIN", "320"))
+CFG = json.load(open(os.path.join(FS, "gpu.json")))
+# GPU type: name it explicitly (an empty machine_shape lands on Kaggle's default pool; CLI 2.x says the old P100
+# default is retired and runs "on a replacement"). T4 x2 is the documented free GPU shape.
+ACC = CFG.get("accelerator", "NvidiaTeslaT4")
+# How long this GitHub job waits for Kaggle. Kaggle's GPU queue can hold a kernel for hours at busy times (the
+# Idiom Zoo kernel sat QUEUED 11:39-17:27Z on Dec 5, then started within 30 s on Dec 6 morning), and a GitHub runner
+# polling that queue is a wasted runner. So wait briefly, record the pushed version in gpu_state.json, and let a
+# later "harvest" run collect it (the kernel keeps its place in Kaggle's queue meanwhile).
+TIMEOUT_MIN = int(CFG.get("wait_min", os.environ.get("KAGGLE_TIMEOUT_MIN", "30")))
+STATE = os.path.join(FS, "gpu_state.json")
 
 
 def log(*a):
@@ -107,18 +116,25 @@ def push_kernel(user, ds, codes, nonce):
     open(os.path.join(K_DIR, "fs_voice_kernel.py"), "w").write(body)
     json.dump({"id": f"{user}/{K_SLUG}", "title": K_TITLE, "code_file": "fs_voice_kernel.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "dataset_sources": [ds]}, open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
-    r, out = run(["kaggle", "kernels", "push", "-p", K_DIR])
+               "machine_shape": ACC, "dataset_sources": [ds]},
+              open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
+    r, out = run(["kaggle", "kernels", "push", "-p", K_DIR, "--accelerator", ACC])
     if r.returncode != 0:
         log("ERROR: kernel push failed"); sys.exit(7)
 
 
+def status(kid):
+    r = subprocess.run(["kaggle", "kernels", "status", kid], capture_output=True, text=True)
+    return status_word(r.stdout + r.stderr)
+
+
 def wait(kid, minutes):
-    t = time.time(); word = ""
+    t = time.time(); word = last = ""
     while time.time() - t < minutes * 60:
         time.sleep(POLL)
-        r, out = run(["kaggle", "kernels", "status", kid])
-        word = status_word(out)
+        word = status(kid)
+        if word != last:
+            log(time.strftime("%H:%M:%SZ", time.gmtime()), "kernel status ->", word); last = word
         if word == "complete" or word in ("error",) or word.startswith("cancel"):
             return word
     return word or "timeout"
@@ -136,19 +152,35 @@ def fix_paths(obj, to=VO):
 
 
 def main():
-    codes = json.load(open(os.path.join(FS, "gpu.json")))["episodes"]
     user = setup_auth(); kid = f"{user}/{K_SLUG}"
-    log("episodes:", codes)
-    r, out = run(["kaggle", "kernels", "status", kid])
-    if status_word(out) in ("queued", "running"):
-        log("an earlier version is still", status_word(out), "- waiting for it before pushing a new one")
-        wait(kid, 120)
-    nonce = uuid.uuid4().hex[:12]
-    pack_dataset(user, codes, nonce)
-    ds = upload_dataset(user)
-    push_kernel(user, ds, codes, nonce)
-    st = wait(kid, TIMEOUT_MIN)
+    mode = CFG.get("mode", "push")
+    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    st0 = status(kid)
+    log("mode:", mode, "| accelerator:", ACC, "| kernel now:", st0 or "(none)", "| last pushed:", state)
+    if mode == "harvest":
+        if not state.get("nonce") or state.get("harvested"):
+            log("nothing pushed to harvest"); return 0
+        codes, nonce = state["codes"], state["nonce"]
+        st = st0 if st0 not in ("queued", "running") else wait(kid, TIMEOUT_MIN)
+    else:
+        codes = CFG["episodes"]
+        log("episodes:", codes)
+        if st0 == "running":
+            log("an earlier version is RUNNING - harvest it first (mode harvest); not pushing over it"); return 0
+        if st0 == "queued":
+            log("an earlier version is still QUEUED: the new version replaces it")
+        nonce = uuid.uuid4().hex[:12]
+        pack_dataset(user, codes, nonce)
+        ds = upload_dataset(user)
+        push_kernel(user, ds, codes, nonce)
+        state = {"nonce": nonce, "codes": codes, "accelerator": ACC,
+                 "pushed": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        json.dump(state, open(STATE, "w"), indent=1)
+        st = wait(kid, TIMEOUT_MIN)
     log("kernel status:", st)
+    if st != "complete":
+        log("not finished yet: the takes stay on Kaggle; push gpu.json with mode harvest later to collect them")
+        return 0 if st in ("queued", "running", "timeout") else 2
     shutil.rmtree(DL, ignore_errors=True); os.makedirs(DL)
     run(["kaggle", "kernels", "output", kid, "-p", DL])
     summ = {}
@@ -176,9 +208,13 @@ def main():
     for f in glob.glob(os.path.join(DL, "logs", "*.txt")):
         shutil.copy(f, os.path.join(FS, "out", os.path.basename(f).replace(".txt", ".gpu.txt")))
     log("voice verified on GPU:", done)
+    state["harvested"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    state["minutes"] = {c: v.get("min") for c, v in summ.get("codes", {}).items()}
+    state["gpu"] = summ.get("gpu")
+    json.dump(state, open(STATE, "w"), indent=1)
     if os.environ.get("GITHUB_OUTPUT"):
         open(os.environ["GITHUB_OUTPUT"], "a").write(f"render={json.dumps(done)}\n")
-    return 0 if st == "complete" else 2
+    return 0
 
 
 if __name__ == "__main__":

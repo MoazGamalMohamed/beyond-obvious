@@ -1,5 +1,8 @@
 {
- "_comment": "Fi Sabil GPU voice batch: push this file to run .github/workflows/fisabil_gpu.yml (voice on Kaggle's free GPU, render on GitHub). One batch at a time.",
+ "_comment": "Fi Sabil GPU voice batch: push this file to run .github/workflows/fisabil_gpu.yml (voice on Kaggle's free GPU, render on GitHub). mode push = send a batch, harvest = collect the batch in gpu_state.json.",
+ "mode": "push",
+ "accelerator": "NvidiaTeslaT4",
+ "wait_min": 30,
  "episodes": [
   "FS-A11",
   "FS-A12",
@@ -7,5 +10,5 @@
   "FS-A14"
  ],
  "parallel": 1,
- "_note": "first GPU test: week-2 episodes reworded after the CPU pass (retry: kaggle CLI needs six)"
+ "_note": "retry 2: name the GPU explicitly (T4 x2) instead of the default pool; wait 30 min max, harvest later if queued"
 }
