@@ -147,3 +147,90 @@ loading VoiceTut + Whisper + phoneme model...
 [0] E/Mariam: هحفر نفق من هنا… للناحية التانية من الأرض!
 Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37155.73it/s]
      take 1: bad=0 [] whisper=0.178 lively=23.3
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12169.12it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6064.76it/s]
+[0] E/Mariam: هحفر نفق من هنا… للناحية التانية من الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29386.53it/s]
+     take 1: bad=1 [('نَفَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.152 lively=25.2
+     take 2: bad=1 [('نَفَق', ['interdental th/dh (not Egyptian)', 'dropped A*'])] whisper=0.152 lively=19.4
+     take 3: bad=1 [('هَحْفُر', ['U->A (unclear)'])] whisper=0.178 lively=20.5
+     take 4: bad=1 [('نَفَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.152 lively=19.1
+     take 5: bad=1 [('مِن', ['dropped I'])] whisper=0.077 lively=14.2
+     take 6: bad=2 [('نَفَق', ['A->I']), ('مِن', ['dropped I'])] whisper=0.254 lively=22.9
+     take 7: bad=0 [] whisper=0.051 lively=14.7
+     take 8: bad=0 [] whisper=0.178 lively=15.6
+   => BEST bad=0 [] whisper=0.178 (8 takes)
+      say: هَحْفُر نَفَء من هِنَا. لِلنَّاحْيَة التَّانْيَة مِن الأَرْض!
+      heard: حفر نفأ من هنا للنحية تانية من الأرض
+      phones: h a x f u r n a s a m i n h i n a l i n n a ħ j a d a n j a m i n ə l ɔ r d
+[2] E/Mariam: طب والوقعة دي هتطول؟
+     take 1: bad=1 [('وِالوَقْعَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.563 lively=20.9
+     take 2: bad=0 [] whisper=0.563 lively=25.7
+     take 3: bad=0 [] whisper=0.413 lively=24.5
+     take 4: bad=1 [('هَتْطُول', ['dropped A*'])] whisper=0.518 lively=18.4
+     take 5: bad=0 [] whisper=0.518 lively=27.2
+     take 6: bad=0 [] whisper=0.308 lively=23.0
+     take 7: bad=0 [] whisper=0.308 lively=26.8
+     take 8: bad=0 [] whisper=0.511 lively=17.7
+   => BEST bad=0 [] whisper=0.308 (8 takes)  <-- CHECK
+      say: طَب والوقعة دِي هتطول؟
+      heard: طب الوقع دي هطول
+      phones: t a b uː l w a ʔ a d i ħ a t uː l
+[3] P/Mohammed: حوالي ساعة إلا تلت… وهتعدّي من قلب الأرض بسرعة الصاروخ!
+     take 1: bad=3 [('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعَة', ['I->U (unclear)']), ('الصَّارُوخ', ['A->U'])] whisper=0.108 lively=14.2
+     take 2: bad=1 [('الصَّارُوخ', ['dropped A*'])] whisper=0.019 lively=12.9
+     take 3: bad=1 [('وِهَتْعَدِّي', ['dropped A'])] whisper=0.038 lively=14.5
+     take 4: bad=1 [('تُلْت', ['U->I (unclear)'])] whisper=0.038 lively=13.9
+     take 5: bad=1 [('بِسُرْعَة', ['I->A (unclear)'])] whisper=0.038 lively=14.0
+     take 6: bad=0 [] whisper=0.038 lively=12.2
+     take 7: bad=0 [] whisper=0.038 lively=15.3
+   => BEST bad=0 [] whisper=0.038 (7 takes)
+      say: حَوَالِي سَاعَة إلا تُلْت. وِهَتْعَدِّي من قلب الأرض بسرعة الصاروخ!
+      heard: حوالي ساعة إلا تلت وهتعد من قلب الأرض بسرعة الصروخ
+      phones: ħ a w e l i s e aː ʔ i l l a t u l t w h a t a d d i m i n ʔ a l b i l ʔ a r d u b s u r aː s s a r uː x
+[4] P/Mohammed: ولو مفيش هوا، هترجع تاني… وتروح وتيجي زي البندول.
+     take 1: bad=0 [] whisper=0.000 lively=13.8
+     take 2: bad=1 [('وِلَو', ['dropped A'])] whisper=0.087 lively=13.0
+     take 3: bad=0 [] whisper=0.087 lively=16.2
+   => BEST bad=0 [] whisper=0.087 (3 takes)
+      say: ولو مَفِيش هَوَا، هَتِرْجَع تَانِي. وِتْرُوح وِتِيجِي زَيّ البَنْدُول.
+      heard: ولو ما فيش هوا هترجع تاني وتروحو يتيجي زي البندول
+      phones: w a l aʊ m a f iː ʃ h aʊ e h a t e r ɡ a t e ɲ i w u t r uː x u t iː dʒ i z a j i l b e n d uː l
+TOTAL dur 18.15 s | lines with vowel issues: 0 | worst whisper 0.308
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6420.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5996.50it/s]
+[2] E/Mariam: طب والوقعة دي هتطول؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31850.15it/s]
+     take 1: bad=1 [('وِالوَقْعَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.616 lively=22.3
+     take 2: bad=0 [] whisper=0.413 lively=19.6
+     take 3: bad=0 [] whisper=0.616 lively=15.4
+     take 4: bad=0 [] whisper=0.616 lively=27.2
+     take 5: bad=0 [] whisper=0.616 lively=18.9
+     take 6: bad=1 [('هَتْطُول', ['dropped A*'])] whisper=0.774 lively=16.4
+     take 7: bad=1 [('هَتْطُول', ['extra vowel A'])] whisper=0.308 lively=17.2
+     take 8: bad=1 [('هَتْطُول', ['dropped A*'])] whisper=0.668 lively=15.0
+   => BEST bad=0 [] whisper=0.413 (8 takes)  <-- CHECK
+      say: طَب والوقعة دِي هَتْطُول؟
+      heard: طب والوقع ديها الطول
+      phones: t a b w l w a ʔ d i ħ a t uː l
+TOTAL dur 18.13 s | lines with vowel issues: 0 | worst whisper 0.413
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6127.93it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6101.57it/s]
+[2] E/Mariam: طب والوقعة دي هتطول؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32172.24it/s]
+     take 1: bad=0 [] whisper=0.511 lively=26.6
+     take 2: bad=1 [('وِالوَقْعَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.616 lively=15.8
+     take 3: bad=0 [] whisper=0.308 lively=20.8
+     take 4: bad=0 [] whisper=0.616 lively=12.4
+     take 5: bad=0 [] whisper=0.413 lively=18.9
+     take 6: bad=0 [] whisper=0.361 lively=26.8
+     take 7: bad=0 [] whisper=0.616 lively=17.6
+     take 8: bad=0 [] whisper=0.616 lively=12.9
+   => BEST bad=0 [] whisper=0.308 (8 takes)  <-- CHECK
+      say: طَب والوقعة دِي هَتْطُول؟
+      heard: طب والوقع دي هالطول
+      phones: t a b w l w a ʔ a d i h a t uː l
+TOTAL dur 18.14 s | lines with vowel issues: 0 | worst whisper 0.308

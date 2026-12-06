@@ -144,8 +144,10 @@ jobs:
           git config user.name "fisabil-bot"
           git config user.email "actions@users.noreply.github.com"
           rm -f fisabil/vo/${{ matrix.code }}_*.wav.c*.wav   # candidate takes left behind by a cancelled job
-          git add -A fisabil/vo/${{ matrix.code }}* fisabil/out/${{ matrix.code }} fisabil/out/${{ matrix.code }}.log \
-                     fisabil/out/${{ matrix.code }}.console.txt 2>/dev/null || true
+          # one path at a time: a single missing path (no out/<code>/ when the gate stops the render) makes
+          # `git add` stage NOTHING, which silently lost the takes of every failed episode before 2026-12-06 14:30Z
+          for p in fisabil/vo/${{ matrix.code }}* fisabil/out/${{ matrix.code }} fisabil/out/${{ matrix.code }}.log \
+                   fisabil/out/${{ matrix.code }}.console.txt; do [ -e "$p" ] && git add -A "$p" || true; done
           git commit -q -m "fisabil ${{ matrix.code }} results (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do
             git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0

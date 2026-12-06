@@ -58,7 +58,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           rm -f fisabil/vo/*.wav.c*.wav
           for c in $(jq -r '.episodes[]' fisabil/gpu.json); do
-            git add -A fisabil/vo/${c}* fisabil/out/${c}.log fisabil/out/${c}.gpu.txt 2>/dev/null || true
+            for p in fisabil/vo/${c}* fisabil/out/${c}.log fisabil/out/${c}.gpu.txt; do [ -e "$p" ] && git add -A "$p" || true; done
           done
           git commit -q -m "fisabil GPU voice pass (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do
@@ -132,7 +132,7 @@ jobs:
         run: |
           git config user.name "fisabil-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A fisabil/out/${{ matrix.code }} fisabil/out/${{ matrix.code }}.console.txt 2>/dev/null || true
+          for p in fisabil/out/${{ matrix.code }} fisabil/out/${{ matrix.code }}.console.txt; do [ -e "$p" ] && git add -A "$p" || true; done
           git commit -q -m "fisabil ${{ matrix.code }} render (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do
             git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
