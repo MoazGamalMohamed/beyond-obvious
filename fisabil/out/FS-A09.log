@@ -346,3 +346,49 @@ loading VoiceTut + Whisper + phoneme model...
       heard: غاب عن الوعي وتفاق أول ملهو دخل البدلة
       phones: v ɛ b a n e l w a h w y t f ɔ q a w u n m a l h aʊ w a d a x a l ə l b a d l
 TOTAL dur 19.8 s | lines with vowel issues: 1 | worst whisper 0.136
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10461.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5476.53it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، فتح عينه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37135.56it/s]
+     take 1: bad=1 [('عِينُه', ['I->A (unclear)'])] whisper=0.239 lively=12.6
+     take 2: bad=4 [('غَاب', ['extra vowel E']), ('الوَعْي', ['extra vowel A']), ('البَدْلَة', ['extra vowel A']), ('عِينُه', ['I->A (unclear)'])] whisper=0.108 lively=12.4
+     take 3: bad=4 [('عَن', ['dropped A']), ('الوَعْي', ['extra vowel A']), ('وِلَمَّا', ['extra vowel A']), ('البَدْلَة', ['extra vowel A'])] whisper=0.131 lively=11.4
+     take 4: bad=1 [('وِلَمَّا', ['extra vowel A'])] whisper=0.108 lively=13.7
+     take 5: bad=2 [('دَخَل', ['dropped A*']), ('عِينُه', ['I->A (unclear)'])] whisper=0.131 lively=11.9
+     take 6: bad=2 [('عَن', ['dropped A']), ('عِينُه', ['I->A (unclear)'])] whisper=0.108 lively=14.3
+     take 7: bad=2 [('دَخَل', ['dropped A*']), ('عِينُه', ['I->A (unclear)'])] whisper=0.131 lively=13.1
+     take 8: bad=2 [('غَاب', ['dropped A*']), ('عِينُه', ['I->A (unclear)'])] whisper=0.131 lively=13.4
+   => BEST bad=1 [(3, 'وِلَمَّا', ['extra vowel A'])] whisper=0.108 (8 takes)  <-- CHECK
+      say: غَاب عَن الوَعْي. ولما الهوا دَخَل البَدْلَة، فتح عِينُه!
+      heard: غاب عن الوعي ولما الهو دخل البدلة فتحينه
+      phones: ɣ a b aː ʕ n i l w aː w u a l a m m e l h a w a d a x a l i l b a d l a f a t a ħ a iː n u
+TOTAL dur 20.2 s | lines with vowel issues: 1 | worst whisper 0.136
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6849.22it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5773.66it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، فتح عينه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29144.30it/s]
+     take 1: bad=1 [('فَتَح', ['dropped A'])] whisper=0.215 lively=17.0
+     take 2: bad=2 [('وِلَمَّا', ['extra vowel e']), ('الهَوَا', ['A->O'])] whisper=0.108 lively=13.1
+     take 3: bad=2 [('عَن', ['extra vowel A']), ('عِينُه', ['I->A (unclear)'])] whisper=0.108 lively=12.1
+     take 4: bad=1 [('دَخَل', ['dropped A*'])] whisper=0.108 lively=14.1
+     take 5: bad=0 [] whisper=0.108 lively=13.5
+     take 6: bad=3 [('الهَوَا', ['dropped A']), ('دَخَل', ['dropped A*']), ('عِينُه', ['I->A (unclear)'])] whisper=0.108 lively=13.4
+     take 7: bad=1 [('دَخَل', ['dropped A*'])] whisper=0.131 lively=10.8
+     take 8: bad=0 [] whisper=0.131 lively=12.9
+   => BEST bad=0 [] whisper=0.108 (8 takes)
+      say: غاب عن الوَعْي. وِلَمَّا الهوا دَخَل البدلة، فَتَح عينه!
+      heard: غاب عن الوعي ولما الهو دخل البدلة فتحينه
+      phones: x ɛ b a n i l w aː w u l a m m a a l h aʊ w a d a x a l i l b a d l a f a t a ħ iː n uː
+TOTAL dur 20.35 s | lines with vowel issues: 0 | worst whisper 0.136
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22599.60it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هخرج@0.00 | من@0.38 | السفينة@0.48 | كده@0.84 | من@1.14 | غير@1.26 | بدلة!@1.52
+l1 cut 0.33s flow=live nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.18 | زي@0.78 | ما@0.79 | بيقولوا@1.23 | في@1.71 | الأفلام.@1.79
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.38 | هموت؟!@0.86
+l3 cut 0.51s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.29 | كام@0.57 | لحظة@0.75 | بس@1.07 | وريقك@1.24 | هيغلي@1.88 | على@2.20 | لسانك.@2.36
+l4 cut 0.11s flow=live nbad=0 pauses=0 | ده@0.00 | حصل@0.26 | في@0.54 | تجربة@0.66 | بجد@1.06 | بدلة@1.40 | واحد@1.99 | خرج@2.25 | منها@2.51 | الهوا.@2.85
+l5 cut 0.27s flow=tight nbad=0 pauses=0 | غاب@0.00 | عن@0.31 | الوعي@0.47 | ولما@0.93 | الهوا@1.45 | دخل@1.71 | البدلة،@2.01 | فتح@2.39 | عينه!@3.14
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | آخر@0.31 | حاجة@0.55 | في@0.85 | حياتي@0.93 | ريقي@1.31 | بيفور؟!@1.49
+[FS/FS-A09] 20.03s 1201 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/FS-A09.mp4
