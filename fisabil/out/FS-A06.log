@@ -135,3 +135,72 @@ loading VoiceTut + Whisper + phoneme model...
      take 4: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=15.9
      take 5: bad=2 [('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيِسْمَع', ['dropped A'])] whisper=0.000 lively=14.3
      take 6: bad=1 [('مَحَدِّش', ['dropped A'])] whisper=0.000 lively=12.4
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8669.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7220.57it/s]
+[1] P/Mohammed: محدش هيسمع صوتك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40461.98it/s]
+     take 1: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=32.0
+     take 2: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.333 lively=12.5
+     take 3: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.5
+     take 4: bad=1 [('هَيِسْمَع', ['dropped A'])] whisper=0.000 lively=13.5
+     take 5: bad=0 [] whisper=0.333 lively=21.9
+     take 6: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.1
+     take 7: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.367 lively=13.0
+     take 8: bad=1 [('مَحَدِّش', ['dropped A'])] whisper=0.000 lively=10.7
+   => BEST bad=0 [] whisper=0.333 (8 takes)  <-- CHECK
+      say: مَحَدِّش هَيِسْمَع صُوتَك.
+      heard: ما حددش هيا يسمع صوتك
+      phones: m a x a d i d ʃ h ə j e s m a s uː t a k
+[2] E/Mariam: إزاي؟ ده صوتي عالي!
+     take 1: bad=1 [('إِزَّاي', ['dropped A'])] whisper=0.335 lively=25.2
+     take 2: bad=0 [] whisper=0.335 lively=22.2
+     take 3: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.335 lively=27.1
+     take 4: bad=1 [('إِزَّاي', ['A->I'])] whisper=0.335 lively=11.8
+     take 5: bad=1 [('دَه', ['A->O'])] whisper=0.335 lively=21.9
+     take 6: bad=1 [('إِزَّاي', ['dropped A'])] whisper=0.335 lively=23.0
+     take 7: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.335 lively=23.5
+     take 8: bad=0 [] whisper=0.118 lively=19.5
+   => BEST bad=0 [] whisper=0.118 (8 takes)
+      say: إِزَّاي؟ دَه صوتي عَالِي!
+      heard: إزاي ده سوتي عايلي
+      phones: ɪ z z aɪ d a s oː t ə aɪ l
+[4] P/Mohammed: بس لو لزقت خوذتك في خوذة حد… هيسمع صوتك من خلالها.
+     take 1: bad=2 [('لَو', ['dropped A']), ('خُوذِتَك', ['extra vowel I'])] whisper=0.112 lively=14.6
+     take 2: bad=1 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.083 lively=13.2
+     take 3: bad=1 [('بَسّ', ['dropped A', 'extra vowel e'])] whisper=0.112 lively=11.8
+     take 4: bad=1 [('لَزَقْت', ['dropped A*'])] whisper=0.092 lively=14.4
+     take 5: bad=0 [] whisper=0.092 lively=15.2
+     take 6: bad=0 [] whisper=0.062 lively=14.7
+   => BEST bad=0 [] whisper=0.092 (6 takes)
+      say: بس لَو لَزَءْت خوذتك فِي خُوذَة حَدّ. هَيِسْمَع صُوتَك مِن خِلَالْهَا.
+      heard: بس لو لزأت خزيتك في خوزة حد هيسمع صوتك من خلالها
+      phones: v a s s i l a w l a z a ʔ t x u z i t a k f iː x uː z a t ħ a d h a j iː s m aː s uː t a k m i n x i l a l h ə
+TOTAL dur 16.62 s | lines with vowel issues: 0 | worst whisper 0.333
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8106.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7431.11it/s]
+[1] P/Mohammed: محدش هيسمع صوتك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44279.18it/s]
+     take 1: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.9
+     take 2: bad=0 [] whisper=0.000 lively=11.6
+     take 3: bad=1 [('هَيِسْمَع', ['dropped A'])] whisper=0.000 lively=11.8
+     take 4: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.8
+     take 5: bad=1 [('هَيِسْمَع', ['dropped A', 'extra vowel A'])] whisper=0.200 lively=29.0
+     take 6: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=12.2
+     take 7: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=15.8
+     take 8: bad=0 [] whisper=0.000 lively=14.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: مَحَدِّش هيسمع صوتك.
+      heard: محدش هيسمع صوتك
+      phones: m a x a d d ɪ ʃ h aɪ s m a s uː t ə k
+TOTAL dur 16.47 s | lines with vowel issues: 0 | worst whisper 0.126
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37764.06it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | صرّخت@0.16 | في@0.60 | الفضاء@0.70 | بأعلى@1.02 | صوتي@1.34
+l1 cut 0.00s flow=live nbad=0 pauses=0 | محدش@0.00 | هيسمع@0.46 | صوتك.@0.84
+l2 cut 0.00s flow=live nbad=0 pauses=0 | إزاي؟@0.00 | ده@0.48 | صوتي@0.90 | عالي!@1.18
+l3 cut 0.21s flow=live nbad=0 pauses=0 | الصوت@0.00 | محتاج@0.31 | هوا@0.63 | يمشي@0.79 | فيه@1.13 | والفضاء@1.39 | مفيهوش@2.30 | هوا.@2.98
+l4 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | لو@0.22 | لزقت@0.40 | خوذتك@0.80 | في@1.34 | خوذة@1.44 | حد@1.78 | هيسمع@2.18 | صوتك@2.82 | من@3.12 | خلالها.@3.26
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | عشان@0.31 | أتخانق@0.61 | في@0.99 | الفضاء@1.07 | لازم@1.43 | ألزق@1.79 | راسي@2.09 | في@2.35 | راسك؟!@2.43
+[FS/FS-A06] 17.45s 1047 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/FS-A06.mp4
