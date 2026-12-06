@@ -1,27 +1,19 @@
+  [FS-A15] line 0: slip-prone word 'هنزل' (failed 67% of 27 takes) - consider rewording
+  [FS-A15] line 0: slip-prone word 'لأعمق' (failed 79% of 24 takes) - consider rewording
+  [FS-A15] line 3: slip-prone word 'أعمق' (failed 62% of 16 takes) - consider rewording
 [FS-A15] check OK (6 lines)
-[FS-A15] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-A15 8 0,1,2,3,4,5
-   line 0 E: vowels [[5, 'بِالمَايُوه', ['U->W (vowel heard as consonant)']]] | words 0.061 | lively 20.0 | 2.32s
-   line 1 P: vowels OK | words 0.136 | lively 15.6 | 3.84s
-   line 2 E: vowels OK | words 0.259 | lively 22.1 | 2.08s
-   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.73s
-   line 4 P: vowels [[5, 'قِمِّتُه', ['MSA q (Egyptian says a glottal stop)']], [6, 'هَتِفْضَل', ['I->U (unclear)']]] | words 0.0 | lively 20.2 | 5.25s
-   line 5 E: vowels OK | words 0.311 | lively 19.3 | 2.13s
-[FS-A15] lines [0, 2, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A15 8 0,2,4,5
-   line 0 E: vowels [[5, 'بِالمَايُوه', ['U->W (vowel heard as consonant)']]] | words 0.03 | lively 27.1 | 2.3s
-   line 1 P: vowels OK | words 0.136 | lively 15.6 | 3.84s
-   line 2 E: vowels OK | words 0.396 | lively 21.9 | 2.08s
-   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.73s
-   line 4 P: vowels [[6, 'هَتِفْضَل', ['I->U (unclear)', 'extra vowel A']]] | words 0.099 | lively 12.2 | 5.11s
-   line 5 E: vowels OK | words 0.279 | lively 13.5 | 2.2s
-[FS-A15] lines [0, 2, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A15 8 0,2,4,5
+   rescore line 5 words: 0.247 -> 0.172
+[FS-A15] re-voicing only lines [2, 4]
+  $ fisabil_vo.py FS-A15 8 2,4
    line 0 E: vowels OK | words 0.196 | lively 26.2 | 2.32s
    line 1 P: vowels OK | words 0.136 | lively 15.6 | 3.84s
-   line 2 E: vowels [[4, 'قَدّ', ['MSA q (Egyptian says a glottal stop)']]] | words 0.148 | lively 16.1 | 2.06s
+   line 2 E: vowels OK | words 0.045 | lively 14.2 | 2.0s
    line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.73s
-   line 4 P: vowels [[5, 'قِمِّتُه', ['MSA q (Egyptian says a glottal stop)']], [6, 'هَتِفْضَل', ['I->U (unclear)']]] | words 0.099 | lively 18.1 | 5.14s
-   line 5 E: vowels OK | words 0.247 | lively 22.1 | 2.2s
-[FS-A15] lines [2, 4] not clean yet -> stop
-[FS-A15] lines [2, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A15 fix
+   line 4 P: vowels OK | words 0.06 | lively 16.1 | 4.36s
+   line 5 E: vowels OK | words 0.172 | lively 22.1 | 2.2s
+  $ fs_words.py FS-A15
+  $ fs_story.py FS-A15 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/FS-A15.mp4
+  $ fs_story.py FS-A15 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/cover.png
+  $ fs_story.py FS-A15 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/qa_sheet.png
+[FS-A15] QA: 19.2s, -14.5 LUFS
+[FS-A15] done in 36.6 min
