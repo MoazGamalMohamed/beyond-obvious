@@ -26,6 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}   # branch head when the job starts (a queued run sees the latest takes)
           filter: blob:none
           sparse-checkout: fisabil/build.json
           sparse-checkout-cone-mode: false
@@ -83,6 +84,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Branch head when the job starts, not the commit that queued the run: a run queued behind another
+          # then picks up the takes that run saved, so the fix path re-voices only the lines still rejected.
+          ref: ${{ github.ref_name }}
           filter: blob:none
           sparse-checkout: fisabil
       - name: System packages
