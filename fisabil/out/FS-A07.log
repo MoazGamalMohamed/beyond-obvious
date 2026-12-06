@@ -294,3 +294,94 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني هفضل وقفة على الباب زي الضفل لي مش عايز يمشي
       phones: j aː n i h ɑ v d a l w a ʔ f a l a l b e b z a j d f i a l l iː m i ʃ a z iː m ʃ iː
 TOTAL dur 19.33 s | lines with vowel issues: 4 | worst whisper 0.466
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13444.93it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 399/527 [00:00<00:00, 3989.07it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4999.55it/s]
+[0] E/Mariam: لو وقعت في الحفرة السودا دي… هتوه جواها؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13907.21it/s]
+     take 1: bad=0 [] whisper=0.304 lively=23.8
+     take 2: bad=2 [('وِقِعْت', ['I->A (unclear)']), ('جُوَّاهَا', ['dropped U'])] whisper=0.391 lively=27.7
+     take 3: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.338 lively=24.4
+     take 4: bad=2 [('وِقِعْت', ['dropped I*']), ('الحُفْرَة', ['U->A (unclear)'])] whisper=0.364 lively=21.8
+     take 5: bad=3 [('وِقِعْت', ['I->A (unclear)']), ('الحُفْرَة', ['U->A (unclear)']), ('جُوَّاهَا', ['dropped U'])] whisper=0.304 lively=22.1
+     take 6: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.417 lively=20.9
+     take 7: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.391 lively=21.2
+     take 8: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.252 lively=17.3
+   => BEST bad=0 [] whisper=0.304 (8 takes)  <-- CHECK
+      say: لَو وِقِعْت فِي الحُفْرَة السُّودَا دِي. هَتُوه جُوَّاهَا؟
+      heard: لو قاعت في الحفلة السودة دي هتوقوها؟
+      phones: l aʊ w ɛ ɾ t ə f a n x ɔ s l a s uː d a d iː h a t uː ɡ ʊ w ɛ h a
+[1] P/Mohammed: قبل ما تدخل… هتتشد زي المكرونة.
+     take 1: bad=0 [] whisper=0.036 lively=15.0
+     take 2: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I']), ('تِدْخُل', ['dropped I'])] whisper=0.000 lively=13.0
+     take 3: bad=0 [] whisper=0.207 lively=14.4
+     take 4: bad=1 [('هَتِتْشَدّ', ['extra vowel I'])] whisper=0.000 lively=17.3
+     take 5: bad=1 [('تِدْخُل', ['dropped I'])] whisper=0.036 lively=15.2
+     take 6: bad=0 [] whisper=0.000 lively=13.9
+   => BEST bad=0 [] whisper=0.036 (6 takes)
+      say: قَبْل مَا تِدْخُل. هَتِتْشَدّ زَيّ المَكَرُونَة.
+      heard: قبل ما تدخل هتتشد زي المكرون
+      phones: a b l i m a t i t x u l h a d i tʃ a d d a z a i l m a k a r uː n
+[2] P/Mohammed: رجليك بتتشد أكتر من راسك بكتير… وتطول وتطول!
+     take 1: bad=2 [('أَكْتَر', ['extra vowel A']), ('مِن', ['dropped I'])] whisper=0.189 lively=15.6
+     take 2: bad=2 [('أَكْتَر', ['extra vowel A']), ('مِن', ['I->A (unclear)'])] whisper=0.165 lively=20.0
+     take 3: bad=4 [('بِتِتْشَدّ', ['A->I']), ('أَكْتَر', ['extra vowel A']), ('مِن', ['dropped I']), ('رَاسَك', ['dropped A*'])] whisper=0.324 lively=18.2
+     take 4: bad=0 [] whisper=0.098 lively=22.4
+     take 5: bad=2 [('رَاسَك', ['A->I']), ('وِتْطُول', ['extra vowel O', 'extra vowel U', 'extra vowel e'])] whisper=0.195 lively=21.2
+     take 6: bad=1 [('مِن', ['dropped I'])] whisper=0.098 lively=16.7
+     take 7: bad=3 [('بِتِتْشَدّ', ['A->I']), ('مِن', ['I->U (unclear)']), ('وِتْطُول', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.098 lively=16.4
+     take 8: bad=1 [('أَكْتَر', ['extra vowel A'])] whisper=0.189 lively=12.9
+   => BEST bad=0 [] whisper=0.098 (8 takes)
+      say: رجليك بتتشد أَكْتَر مِن راسك بكتير. وِتْطُول وِتْطُول!
+      heard: رجليك بتتشد أكثر من رسك بكتير وطول وطول
+      phones: r e ɡ l ɪ ɡ b i t i tʃ e d a k t[ a r m ɪ n r oː s e k b i t iː r o t[ u l u a t uː l
+[4] P/Mohammed: هيشوف اللي وقع بيهدّي ويبهت عند الحافة… ومش هيعدّيها أبدًا.
+     take 1: bad=2 [('اللِّي', ['extra vowel A']), ('وِقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.019 lively=13.9
+     take 2: bad=2 [('وِقِع', ['I->A (unclear)']), ('أَبَدًا', ['dropped A'])] whisper=0.019 lively=16.0
+     take 3: bad=3 [('وِقِع', ['I->A (unclear)']), ('بِيْهَدِّي', ['A->I']), ('وِمِش', ['dropped I'])] whisper=0.038 lively=14.5
+     take 4: bad=2 [('بِيْهَدِّي', ['dropped A']), ('وِمِش', ['dropped I'])] whisper=0.182 lively=12.1
+     take 5: bad=3 [('وِقِع', ['I->A (unclear)']), ('وِيِبْهَت', ['I->J (vowel heard as consonant)']), ('أَبَدًا', ['dropped A', 'dropped A'])] whisper=0.057 lively=12.6
+     take 6: bad=2 [('وِقِع', ['extra vowel A']), ('وِيِبْهَت', ['I->J (vowel heard as consonant)'])] whisper=0.038 lively=14.6
+     take 7: bad=0 [] whisper=0.075 lively=18.7
+     take 8: bad=1 [('وِقِع', ['I->A (unclear)'])] whisper=0.057 lively=14.4
+   => BEST bad=0 [] whisper=0.075 (8 takes)
+      say: هَيْشُوف اللي وِأِع بِيْهَدِّي وِيِبْهَت عَنْد الحَافَّة. وِمِش هَيْعَدِّيهَا أَبَدًا.
+      heard: هيشوف اللوقع بيهدي ويبهت عند الحفة ومش هيعدها أبداً
+      phones: h aɪ ʃ uː f l l uː ɛ b iː h a d d i w iː b h a t a n d ə l ħ a f ə w u m i ʃ h aɪ a d i h ɛ ʔ ɛ b ɛ d ə n
+TOTAL dur 18.59 s | lines with vowel issues: 0 | worst whisper 0.304
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5793.85it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 495/527 [00:00<00:00, 4949.26it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5185.58it/s]
+[0] E/Mariam: لو وقعت في الحفرة السودا دي… هتوه جواها؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12764.57it/s]
+     take 1: bad=1 [('وِقِعْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.364 lively=23.7
+     take 2: bad=0 [] whisper=0.469 lively=23.1
+     take 3: bad=0 [] whisper=0.391 lively=21.2
+     take 4: bad=0 [] whisper=0.364 lively=20.0
+     take 5: bad=3 [('لَو', ['dropped A']), ('وِقِعْت', ['I->A (unclear)']), ('جُوَّاهَا', ['dropped U'])] whisper=0.563 lively=23.2
+     take 6: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.338 lively=26.1
+     take 7: bad=3 [('وِقِعْت', ['I->A (unclear)']), ('الحُفْرَة', ['U->A (unclear)']), ('جُوَّاهَا', ['dropped U'])] whisper=0.364 lively=25.0
+     take 8: bad=2 [('وِقِعْت', ['I->A (unclear)']), ('هَتُوه', ['A->U'])] whisper=0.443 lively=25.7
+   => BEST bad=0 [] whisper=0.364 (8 takes)  <-- CHECK
+      say: لَو وقعت فِي الحُفْرَة السُّودَا دِي. هَتُوه جُوَّاهَا؟
+      heard: لو قاعد في الحفرة السودة دي هتوغوها
+      phones: l aʊ ɛ t s a l h ɔ f r a s s uː d ə d iː h a t uː ɡ uː w ɛ h ə
+TOTAL dur 18.52 s | lines with vowel issues: 0 | worst whisper 0.364
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5266.08it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 434/527 [00:00<00:00, 4338.21it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5073.26it/s]
+[0] E/Mariam: لو وقعت في الحفرة السودا دي… هتوه جواها؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26440.85it/s]
+     take 1: bad=2 [('لَو', ['dropped A']), ('وِقِعْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.417 lively=16.1
+     take 2: bad=0 [] whisper=0.417 lively=28.1
+     take 3: bad=2 [('الحُفْرَة', ['U->A (unclear)']), ('جُوَّاهَا', ['dropped U'])] whisper=0.331 lively=26.0
+     take 4: bad=1 [('الحُفْرَة', ['U->E (unclear)'])] whisper=0.477 lively=22.0
+     take 5: bad=2 [('وِقِعْت', ['I->A (unclear)']), ('جُوَّاهَا', ['dropped U'])] whisper=0.304 lively=23.7
+     take 6: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.391 lively=23.8
+     take 7: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.364 lively=24.3
+     take 8: bad=2 [('وِقِعْت', ['MSA q (Egyptian says a glottal stop)']), ('هَتُوه', ['A->I'])] whisper=0.503 lively=21.6
+   => BEST bad=0 [] whisper=0.417 (8 takes)  <-- CHECK
+      say: لو وقعت فِي الحُفْرَة السُّودَا دِي. هَتُوه جُوَّاهَا؟
+      heard: لو اعتف الحفرة السودة دي هتبوها؟
+      phones: l aʊ u ɛ t a s a l h ɔ f r a t i s s uː d a d i h a t u ɡ u w a h a
+TOTAL dur 18.59 s | lines with vowel issues: 0 | worst whisper 0.417
