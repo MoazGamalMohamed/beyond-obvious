@@ -77,6 +77,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 16   # leave runners free for the daily posting crons of the other brands
       matrix:
         code: ${{ fromJson(needs.plan.outputs.codes) }}
     steps:
