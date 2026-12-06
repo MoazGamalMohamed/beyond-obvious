@@ -248,3 +248,48 @@ loading VoiceTut + Whisper + phoneme model...
       heard: الهوة بيمسكو والجني بيتقلب ويهدي
       phones: ʔ e l h a w a b i j m s i k u w u dʒ i n iː b i t̪ q l i b uː iː h a d i
 TOTAL dur 14.9 s | lines with vowel issues: 1 | worst whisper 0.19
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5603.84it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 385/527 [00:00<00:00, 3846.81it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4974.36it/s]
+[3] P/Mohammed: الهوا بيمسكه… والجنيه بيلف ويهدّي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26205.52it/s]
+     take 1: bad=2 [('الهَوَا', ['extra vowel A']), ('بِيْلِفّ', ['dropped I'])] whisper=0.260 lively=15.2
+     take 2: bad=1 [('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.420 lively=13.3
+     take 3: bad=4 [('الهَوَا', ['dropped A']), ('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['dropped I']), ('وِيْهَدِّي', ['A->I'])] whisper=0.253 lively=12.4
+     take 4: bad=3 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِيْهَدِّي', ['A->I'])] whisper=0.160 lively=12.2
+     take 5: bad=3 [('بِيِمْسِكُه', ['dropped U']), ('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['dropped I'])] whisper=0.413 lively=15.4
+     take 6: bad=3 [('بِيِمْسِكُه', ['dropped U']), ('وِالجِنِيه', ['dropped I']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.420 lively=12.7
+     take 7: bad=3 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['dropped I']), ('وِيْهَدِّي', ['dropped A', 'extra vowel I'])] whisper=0.100 lively=13.2
+     take 8: bad=3 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِيْهَدِّي', ['dropped A', 'extra vowel I'])] whisper=0.127 lively=13.3
+   => BEST bad=1 [(3, 'بِيْلِفّ', ['I->A (unclear)'])] whisper=0.42 (8 takes)  <-- CHECK
+      say: الهوا بِيِمْسِكُه. وِالجِنِيه بيلف وِيْهَدِّي.
+      heard: الهوابي يمسكوا والجنيبي لفوا يهدي
+      phones: e l h a w b i j m s i k u w i a l ɡ i n iː b i l a f uː i h a d i
+TOTAL dur 14.63 s | lines with vowel issues: 1 | worst whisper 0.42
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5223.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 433/527 [00:00<00:00, 4322.36it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4620.31it/s]
+[3] P/Mohammed: الهوا بيمسكه… والجنيه بيلف ويهدّي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15134.29it/s]
+     take 1: bad=0 [] whisper=0.193 lively=15.9
+     take 2: bad=2 [('بِيِمْسِكُه', ['dropped U']), ('وِالجِنِيه', ['dropped I'])] whisper=0.227 lively=13.5
+     take 3: bad=2 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['dropped I'])] whisper=0.227 lively=13.4
+     take 4: bad=2 [('وِالجِنِيه', ['I->A (unclear)']), ('وِيْهَدِّي', ['A->I'])] whisper=0.033 lively=13.8
+     take 5: bad=0 [] whisper=0.320 lively=12.4
+     take 6: bad=1 [('بِيْلِفّ', ['dropped I'])] whisper=0.193 lively=12.1
+     take 7: bad=2 [('بِيِمْسِكُه', ['dropped I']), ('بِيْلِفّ', ['dropped I', 'extra vowel A'])] whisper=0.380 lively=13.5
+     take 8: bad=1 [('وِيْهَدِّي', ['dropped A'])] whisper=0.540 lively=14.5
+   => BEST bad=0 [] whisper=0.193 (8 takes)
+      say: الهَوَا بِيِمْسِكُه. وِالجِنِيه بِيْلِفّ وِيْهَدِّي.
+      heard: الهوى بيمسكه والجني بإلف ويهدي
+      phones: ʔ e l h a w a b iː j m s i k u w i a l dʒ i n iː b i ʔ l e f f w iː h a d i
+TOTAL dur 14.7 s | lines with vowel issues: 0 | worst whisper 0.193
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13415.90it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | رميت@0.16 | جنيه@0.46 | من@0.68 | فوق@0.80 | أطول@1.02 | برج@1.28 | في@1.56 | الدنيا@1.64 | هيقتل@2.04 | حد؟@2.46
+l1 cut 0.00s flow=live nbad=0 pauses=0 | لأ@0.00 | هيخبط@0.41 | زي@0.99 | القرصة.@1.15
+l2 cut 0.00s flow=live nbad=0 pauses=0 | إزاي؟!@0.00 | ده@0.36 | نازل@0.36 | من@0.86 | فوق@0.94 | خالص!@1.20
+l3 cut 0.00s flow=live nbad=0 pauses=0 | الهوا@0.00 | بيمسكه@0.49 | والجنيه@1.03 | بيلف@1.45 | ويهدّي.@1.95
+l4 cut 0.00s flow=live nbad=0 pauses=0 | بعد@0.00 | كام@0.16 | متر@0.50 | بس@0.70 | بيبطّل@0.94 | يسرّع.@1.62
+l5 cut 0.18s flow=live nbad=0 pauses=0 | يعني@0.00 | الخطر@0.21 | الحقيقي@0.51 | إني@0.99 | أضيّع@1.23 | الجنيه!@1.47
+[FS/FS-A21] 15.79s 947 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/FS-A21.mp4
