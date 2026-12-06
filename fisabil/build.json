@@ -2,8 +2,19 @@
  "_comment": "Edit + push to a claude/* branch to build Fi Sabil episodes on GitHub Actions (one parallel job per episode). mode 'fix' = voice only the lines the pronunciation gate rejects (all lines for a new episode), then time + render. Results are committed back to fisabil/out/<code>/ and fisabil/vo/.",
  "mode": "fix",
  "episodes": [
-  "FS-A05"
+  "FS-B02",
+  "FS-A03",
+  "FS-B03",
+  "FS-A04",
+  "FS-B04",
+  "FS-A05",
+  "FS-B05",
+  "FS-A06",
+  "FS-B06",
+  "FS-B07",
+  "FS-A08",
+  "FS-B08"
  ],
- "_note": "week-1 A05 re-voice after rewording lines 1,3,4 (priority run 47652700766 still running the other week-1 eps)",
- "parallel": 1
+ "_note": "week-1 priority run in posting-date order (replaces cancelled runs 47652700766 + 47654490467 so we stay at 19 runners while the big run holds 16)",
+ "parallel": 3
 }

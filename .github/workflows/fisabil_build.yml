@@ -143,6 +143,7 @@ jobs:
         run: |
           git config user.name "fisabil-bot"
           git config user.email "actions@users.noreply.github.com"
+          rm -f fisabil/vo/${{ matrix.code }}_*.wav.c*.wav   # candidate takes left behind by a cancelled job
           git add -A fisabil/vo/${{ matrix.code }}* fisabil/out/${{ matrix.code }} fisabil/out/${{ matrix.code }}.log \
                      fisabil/out/${{ matrix.code }}.console.txt 2>/dev/null || true
           git commit -q -m "fisabil ${{ matrix.code }} results (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
