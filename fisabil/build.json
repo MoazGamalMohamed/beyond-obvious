@@ -2,9 +2,8 @@
  "_comment": "Edit + push to a claude/* branch to build Fi Sabil episodes on GitHub Actions (one parallel job per episode). mode 'fix' = voice only the lines the pronunciation gate rejects (all lines for a new episode), then time + render. Results are committed back to fisabil/out/<code>/ and fisabil/vo/.",
  "mode": "fix",
  "episodes": [
-  "FS-B02",
-  "FS-A03"
+  "FS-B02"
  ],
- "_note": "urgent week-1 fixes: B02 (Dec 8) line 2 reworded, A03 (Dec 9) line 2 reworded; priority run 47654895448 still running the rest",
+ "_note": "B02 (Dec 8) again: two takes passed the vowel check but the word scorer counted Whisper's «تلمسوا»/«بيلسعينك» as misheard; scorer fixed (Egyptian -u suffix, glued words)",
  "parallel": 1
 }

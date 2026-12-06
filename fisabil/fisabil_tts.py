@@ -118,13 +118,20 @@ def _wcer(a, b):
     cer = _lev(a, b) / max(len(a), 1) if a else 1.0
     ci = [w for w in a.split() if len(w) >= 4 and w not in _STOP]
     if ci:
-        hv = b.split()
-        cer += 0.30 * sum(1 for w in ci if not any(_lev(w, h) <= 1 for h in hv)) / len(ci)
+        hv = b.split(); bj = b.replace(" ", "")
+        # a content word is heard if Whisper wrote it (±1 letter) or glued it to its neighbour («بيلسعينك»)
+        cer += 0.30 * sum(1 for w in ci if not (any(_lev(w, h) <= 1 for h in hv) or w in bj)) / len(ci)
     return cer
 
 
+def _suffix(s):
+    """Egyptian -u pronoun ending: the script writes ـه (تلمسه), Whisper writes ـو / ـوا (تلمسوا). Same sound,
+    folded alike on BOTH sides so only real mishearings count."""
+    return re.sub(r"(?<=\S)(?:وا|و)(?=\s|$)", "ه", s)
+
+
 def wscore(intended, heard):
-    a, b = fold(intended), fold(heard)
+    a, b = _suffix(fold(intended)), _suffix(fold(heard))
     cer = _wcer(a, b)
     if re.search(r"[0-9\u0660-\u0669]", heard or ""):      # Whisper wrote a number as digits: compare once more
         cer = min(cer, _wcer(_drop_numbers(a), _drop_numbers(b)))   # without the number words on both sides
