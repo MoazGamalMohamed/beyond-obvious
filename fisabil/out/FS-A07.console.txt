@@ -1,0 +1,43 @@
+[FS-A07] check OK (6 lines)
+[FS-A07] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A07 8 0,1,2,3,4,5
+e/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 1007, in hf_raise_for_status
+    raise _format(HfHubHTTPError, message, response) from e
+huggingface_hub.errors.HfHubHTTPError: (Request ID: Root=1-6b14f563-3e43fe7a1ed80c533c0aab88;f8885e1f-102f-419e-8644-faa80cf9f2fa)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 117 seconds (0/500 requests remaining in current 300s window).
+Url: https://huggingface.co/api/models/facebook/wav2vec2-lv-60-espeak-cv-ft/revision/main.
+We had to rate limit your IP (3.42.157.94). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_vo.py", line 51, in <module>
+    r = FT.synth_best(tts, wm, text, spk, params, out, n=N, log=lambda s: print(s, flush=True), ref=ref,
+                      min_pass=int(os.environ.get(f"FS_MINPASS_{who}", os.environ.get("FS_MINPASS", "2"))))
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_tts.py", line 182, in synth_best
+    ph = phones(p)
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/phonemes.py", line 20, in phones
+    m, inv, blank = _load()
+                    ~~~~~^^
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/phonemes.py", line 11, in _load
+    p = snapshot_download("facebook/wav2vec2-lv-60-espeak-cv-ft",
+                          allow_patterns=["*.json", "*.bin"])
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/_snapshot_download.py", line 406, in snapshot_download
+    raise LocalEntryNotFoundError(
+    ...<4 lines>...
+    ) from api_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: Got: HfHubHTTPError: (Request ID: Root=1-6b14f563-3e43fe7a1ed80c533c0aab88;f8885e1f-102f-419e-8644-faa80cf9f2fa)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 117 seconds (0/500 requests remaining in current 300s window).
+Url: https://huggingface.co/api/models/facebook/wav2vec2-lv-60-espeak-cv-ft/revision/main.
+We had to rate limit your IP (3.42.157.94). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+
+step failed (fisabil_vo.py FS-A07), see /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07.log
