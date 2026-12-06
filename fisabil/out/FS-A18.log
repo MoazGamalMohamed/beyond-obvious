@@ -184,3 +184,96 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني رحلة للمشتري والمزن كما نضي؟
       phones: j aː n i r e ħ l a l i l m u ʃ t a r iː w a l m i z a n k a m a n d d i
 TOTAL dur 16.83 s | lines with vowel issues: 3 | worst whisper 0.5
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6021.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4182.56it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4749.09it/s]
+[2] E/Mariam: طب هوصل لفين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26573.20it/s]
+     take 1: bad=0 [] whisper=0.567 lively=20.2
+     take 2: bad=0 [] whisper=0.400 lively=21.4
+     take 3: bad=0 [] whisper=0.717 lively=22.5
+     take 4: bad=0 [] whisper=0.567 lively=21.3
+     take 5: bad=0 [] whisper=0.250 lively=20.1
+     take 6: bad=0 [] whisper=0.083 lively=19.5
+     take 7: bad=0 [] whisper=0.567 lively=19.5
+     take 8: bad=0 [] whisper=0.717 lively=20.3
+   => BEST bad=0 [] whisper=0.083 (8 takes)
+      say: طَب هَوْصَل لِفِين؟
+      heard: طب هوسل لفين
+      phones: d a b h aʊ s a l l ɪ f iː n
+[3] P/Mohammed: هتنزل في السحاب… والضغط والحرارة هيزيدوا ويكبسوك!
+     take 1: bad=0 [] whisper=0.087 lively=19.4
+     take 2: bad=0 [] whisper=0.022 lively=14.3
+   => BEST bad=0 [] whisper=0.087 (2 takes)
+      say: هَتِنْزِل فِي السَّحَاب. وِالضَّغْط وِالحَرَارَة هَيْزِيدُوا وِيِكْبِسُوك!
+      heard: ها تنزل في السحاب والضغط والحرارة هايزيدوا يكبسوك؟
+      phones: h ɛ t i n z i l f e s s e h ɛ b w u d a x t u l h a r ɑ r a h a iː z iː d uː i ɡ b i s u k
+[4] P/Mohammed: ولو فيه أرض تقف عليها… هتوزن مرتين ونص!
+     take 1: bad=1 [('مَرِّتِين', ['I->A (unclear)'])] whisper=0.181 lively=13.6
+     take 2: bad=3 [('وِلَو', ['dropped A']), ('هَتُوزِن', ['dropped I']), ('مَرِّتِين', ['dropped I'])] whisper=0.208 lively=12.3
+     take 3: bad=2 [('أَرْض', ['dropped A*']), ('مَرِّتِين', ['dropped A*', 'I->U (unclear)'])] whisper=0.262 lively=34.2
+     take 4: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)', 'extra vowel I'])] whisper=0.027 lively=13.8
+     take 5: bad=2 [('أَرْض', ['dropped A*']), ('مَرِّتِين', ['dropped I'])] whisper=0.027 lively=32.4
+     take 6: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)'])] whisper=0.054 lively=13.6
+     take 7: bad=3 [('وِلَو', ['dropped A']), ('هَتُوزِن', ['dropped I']), ('مَرِّتِين', ['dropped I'])] whisper=0.054 lively=19.3
+     take 8: bad=2 [('أَرْض', ['dropped A*']), ('مَرِّتِين', ['dropped I'])] whisper=0.027 lively=13.7
+   => BEST bad=1 [(6, 'مَرِّتِين', ['I->A (unclear)'])] whisper=0.181 (8 takes)  <-- CHECK
+      say: وِلَو فِيه أَرْض تُقَف عَلِيهَا. هَتُوزِن مَرِّتِين وِنُصّ!
+      heard: ولو فيه أرض تقف عليها هتزمرتين ونص
+      phones: w i l aʊ f iː h ɔ r d u t u a f a n iː h ə h a t uː z ə m m a r l a t i n u n u s
+[5] E/Mariam: يعني رحلة للمشتري… والميزان كمان بيكرهني؟!
+     take 1: bad=2 [('يَعْنِي', ['extra vowel A']), ('لِلْمُشْتَرِي', ['extra vowel A'])] whisper=0.233 lively=30.2
+     take 2: bad=1 [('لِلْمُشْتَرِي', ['U->A (unclear)'])] whisper=0.180 lively=19.9
+     take 3: bad=0 [] whisper=0.128 lively=24.7
+     take 4: bad=1 [('رِحْلَة', ['dropped I*'])] whisper=0.026 lively=15.8
+     take 5: bad=0 [] whisper=0.053 lively=17.3
+   => BEST bad=0 [] whisper=0.128 (5 takes)
+      say: يعني رحلة لِلْمُشْتَرِي. والميزان كَمَان بِيِكْرَهْنِي؟
+      heard: يعني رحلة للمشتري والمزن كمان بيكرهني
+      phones: j a n i r e h l i t l i l m u ʃ t a r iː u l m i z e n k a m ɛ n b i k r ɔ h n iː
+TOTAL dur 16.71 s | lines with vowel issues: 1 | worst whisper 0.181
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5070.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 461/527 [00:00<00:00, 4609.00it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5065.72it/s]
+[4] P/Mohammed: ولو فيه أرض تقف عليها… هتوزن مرتين ونص!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14670.12it/s]
+     take 1: bad=2 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*'])] whisper=0.027 lively=12.4
+     take 2: bad=4 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('تُقَف', ['dropped A*']), ('هَتُوزِن', ['I->A (unclear)'])] whisper=0.208 lively=16.5
+     take 3: bad=3 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('مَرِّتِين', ['dropped I'])] whisper=0.389 lively=11.0
+     take 4: bad=4 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('هَتُوزِن', ['dropped U']), ('مَرِّتِين', ['I->U (unclear)'])] whisper=0.181 lively=14.7
+     take 5: bad=3 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)']), ('مَرِّتِين', ['I->U (unclear)'])] whisper=0.335 lively=29.9
+     take 6: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->I (unclear)'])] whisper=0.027 lively=13.3
+     take 7: bad=1 [('أَرْض', ['dropped A*'])] whisper=0.027 lively=15.5
+     take 8: bad=2 [('هَتُوزِن', ['I->A (unclear)']), ('مَرِّتِين', ['A->U', 'dropped I'])] whisper=0.181 lively=12.4
+   => BEST bad=1 [(2, 'أَرْض', ['dropped A*'])] whisper=0.027 (8 takes)  <-- CHECK
+      say: ولو فيه أرض تُقَف عَلِيهَا. هَتُوزِن مَرِّتِين ونص!
+      heard: ولو في أرض تقف عليها هتوزن مرتين ونص
+      phones: w a n oː f iː a r d u t u a f aː l iː h e h a t uː z ə n m a r d e t i n w u n u s
+TOTAL dur 16.61 s | lines with vowel issues: 1 | worst whisper 0.128
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5350.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5312.51it/s]
+[4] P/Mohammed: ولو فيه أرض تقف عليها… هتوزن مرتين ونص!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17520.17it/s]
+     take 1: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['dropped I'])] whisper=0.027 lively=16.5
+     take 2: bad=5 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('تُقَف', ['dropped U']), ('هَتُوزِن', ['dropped I']), ('مَرِّتِين', ['dropped I'])] whisper=0.054 lively=12.4
+     take 3: bad=4 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)']), ('مَرِّتِين', ['dropped I'])] whisper=0.027 lively=15.2
+     take 4: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['dropped A'])] whisper=0.081 lively=14.0
+     take 5: bad=3 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('مَرِّتِين', ['I->A (unclear)'])] whisper=0.308 lively=11.5
+     take 6: bad=3 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('مَرِّتِين', ['I->A (unclear)'])] whisper=0.054 lively=15.7
+     take 7: bad=1 [('أَرْض', ['dropped A*'])] whisper=0.027 lively=15.2
+     take 8: bad=0 [] whisper=0.027 lively=16.5
+   => BEST bad=0 [] whisper=0.027 (8 takes)
+      say: ولو فيه أَرْض تقف عليها. هتوزن مَرِّتِين وِنُصّ!
+      heard: ولو في أرض تقف عليها هتوزن مرتين ونص
+      phones: u n aʊ f iː ɔ r d ʊ t oː ɔ f a l i h h ɛ t w ɵ z ə n m ɔ r r i t iː n w u n ʊ s
+TOTAL dur 16.78 s | lines with vowel issues: 0 | worst whisper 0.128
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26121.22it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هنزل@0.00 | على@0.40 | المشتري@0.50 | وأقف@0.96 | على@1.30 | سطحه!@1.44
+l1 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | سطح@0.30 | تقف@0.54 | عليه@0.84 | المشتري@1.06 | كله@1.72 | غاز.@2.02
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هوصل@0.24 | لفين؟@0.64
+l3 cut 0.21s flow=tight nbad=0 pauses=0 | هتنزل@0.00 | في@0.56 | السحاب@0.64 | والضغط@1.45 | والحرارة@1.99 | هيزيدوا@2.71 | ويكبسوك!@3.25
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولو@0.00 | فيه@0.40 | أرض@0.48 | تقف@0.74 | عليها@1.06 | هتوزن@1.42 | مرتين@2.02 | ونص!@2.48
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | رحلة@0.25 | للمشتري@0.51 | والميزان@1.05 | كمان@1.55 | بيكرهني؟!@1.83
+[FS/FS-A18] 17.86s 1071 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A18/FS-A18.mp4
