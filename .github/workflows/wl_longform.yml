@@ -13,6 +13,11 @@ on:
       crf:
         description: "x264 CRF (lower = higher quality)"
         default: "19"
+  push:
+    branches: ["claude/project-thread-10eaga"]
+    paths:
+      - "studio_longform/**"
+      - ".github/workflows/wl_longform.yml"
 
 jobs:
   render:
@@ -56,8 +61,8 @@ jobs:
         env:
           LF_MODELS: ${{ github.workspace }}/studio_longform/models
           LF_CACHE: ${{ github.workspace }}/studio_longform/build/tts
-          LF_SPEED: ${{ github.event.inputs.speed }}
-          LF_CRF: ${{ github.event.inputs.crf }}
+          LF_SPEED: ${{ github.event.inputs.speed || '0.90' }}
+          LF_CRF: ${{ github.event.inputs.crf || '19' }}
         run: |
           python build.py
           echo "--- outputs ---"; ls -la out
