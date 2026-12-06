@@ -208,3 +208,57 @@ loading VoiceTut + Whisper + phoneme model...
       heard: درسوتي أنا لا درسوتي حتى تاني
       phones: d a s uː t i ɛ n l a d a s uː t ħ a f t a t eː n iː
 TOTAL dur 17.94 s | lines with vowel issues: 1 | worst whisper 0.46
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9488.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7364.34it/s]
+[0] E/Mariam: ده صوتي أنا؟! لأ لأ… ده مش أنا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29625.43it/s]
+     take 1: bad=4 [('دَه', ['dropped A']), ('صُوتِي', ['dropped U']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.407 lively=23.3
+     take 2: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.707 lively=22.3
+     take 3: bad=1 [('دَه', ['dropped A'])] whisper=0.074 lively=22.5
+     take 4: bad=3 [('دَه', ['interdental th/dh (not Egyptian)']), ('أَنَا', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.185 lively=17.4
+     take 5: bad=2 [('دَه', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.485 lively=23.9
+     take 6: bad=3 [('صُوتِي', ['dropped U']), ('لَأ', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.522 lively=22.8
+     take 7: bad=3 [('لَأ', ['dropped A']), ('لَأ', ['dropped A']), ('دَه', ['dropped A'])] whisper=0.074 lively=20.4
+     take 8: bad=3 [('لَأ', ['dropped A']), ('دَه', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.222 lively=24.4
+   => BEST bad=1 [(0, 'دَه', ['dropped A'])] whisper=0.074 (8 takes)  <-- CHECK
+      say: ده صوتي أنا؟ لأ لأ. ده مِش أَنَا!
+      heard: دا صوتي أنا لا لا دا مش أنا
+      phones: d s uː t i ʔ a n l a ʔ l a d a m i ʃ ʔ a n a
+TOTAL dur 17.78 s | lines with vowel issues: 1 | worst whisper 0.2
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7546.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7278.66it/s]
+[0] E/Mariam: ده صوتي أنا؟! لأ لأ… ده مش أنا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41160.60it/s]
+     take 1: bad=1 [('لَأ', ['dropped A'])] whisper=0.074 lively=20.7
+     take 2: bad=3 [('أَنَا', ['dropped A']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.074 lively=21.9
+     take 3: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.074 lively=25.5
+     take 4: bad=3 [('دَه', ['dropped A']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.074 lively=23.6
+     take 5: bad=0 [] whisper=0.522 lively=22.5
+     take 6: bad=1 [('لَأ', ['dropped A'])] whisper=0.222 lively=30.1
+     take 7: bad=2 [('دَه', ['interdental th/dh (not Egyptian)']), ('لَأ', ['dropped A'])] whisper=0.074 lively=24.1
+     take 8: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.111 lively=21.7
+   => BEST bad=0 [] whisper=0.522 (8 takes)  <-- CHECK
+      say: ده صُوتِي أَنَا؟ لأ لأ. ده مِش أَنَا!
+      heard: دسوتي أنا لا لا دميش أنا
+      phones: d a s uː t i ʔ a n a l a ʔ l a d a m i ʃ ʔ a n a
+TOTAL dur 17.9 s | lines with vowel issues: 0 | worst whisper 0.522
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7467.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7313.44it/s]
+[0] E/Mariam: ده صوتي أنا؟! لأ لأ… ده مش أنا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44632.57it/s]
+     take 1: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.407 lively=22.5
+     take 2: bad=2 [('دَه', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.148 lively=20.4
+     take 3: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.407 lively=26.8
+     take 4: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.333 lively=17.5
+     take 5: bad=1 [('دَه', ['dropped A'])] whisper=0.485 lively=31.6
+     take 6: bad=3 [('لَأ', ['dropped A']), ('لَأ', ['dropped A']), ('دَه', ['dropped A'])] whisper=0.407 lively=18.1
+     take 7: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.296 lively=19.8
+     take 8: bad=3 [('دَه', ['dropped A']), ('صُوتِي', ['dropped U']), ('لَأ', ['dropped A'])] whisper=0.522 lively=18.9
+   => BEST bad=1 [(0, 'دَه', ['dropped A'])] whisper=0.485 (8 takes)  <-- CHECK
+      say: ده صوتي أَنَا؟ لَأ لَأ. ده مِش أَنَا!
+      heard: قصوصتي أنا؟ لا لا دا مش أنا
+      phones: b s uː s t iː ʔ a n a l a ʔ l a ʔ d a m i ʃ ʔ a n a
+TOTAL dur 17.9 s | lines with vowel issues: 1 | worst whisper 0.485
