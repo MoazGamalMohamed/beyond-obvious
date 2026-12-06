@@ -1,0 +1,178 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 24664.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10934.55it/s]
+[0] E/Mariam: الأسانسير بيقع! هنط في آخر لحظة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41489.01it/s]
+     take 1: bad=3 [('بِيُقَع', ['dropped I*', 'dropped U', 'dropped A*']), ('هَنُطّ', ['extra vowel A']), ('آخِر', ['I->A (unclear)'])] whisper=0.367 lively=29.7
+     take 2: bad=3 [('بِيُقَع', ['dropped U']), ('هَنُطّ', ['U->A (unclear)', 'extra vowel I']), ('آخِر', ['I->A (unclear)'])] whisper=0.067 lively=21.1
+     take 3: bad=1 [('آخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.300 lively=26.8
+     take 4: bad=3 [('بِيُقَع', ['dropped I*']), ('هَنُطّ', ['dropped U']), ('آخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.233 lively=21.5
+     take 5: bad=2 [('بِيُقَع', ['dropped I*']), ('هَنُطّ', ['dropped U'])] whisper=0.100 lively=19.3
+     take 6: bad=4 [('الأَسَانْسِير', ['I->A (unclear)']), ('بِيُقَع', ['dropped I*']), ('هَنُطّ', ['U->A (unclear)']), ('آخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.200 lively=26.4
+     take 7: bad=2 [('بِيُقَع', ['dropped I*', 'dropped A*']), ('آخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.167 lively=25.3
+     take 8: bad=2 [('هَنُطّ', ['extra vowel U']), ('آخِر', ['dropped A*'])] whisper=0.300 lively=23.8
+   => BEST bad=1 [(4, 'آخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.3 (8 takes)  <-- CHECK
+      say: الأسانسير بِيُقَع! هنط فِي آخِر لحظة!
+      heard: أسنسر بيوقع هنط في أخر لفظة
+      phones: ɛ s a n s ɪ b iː oː a h a n ɔ t ə θ ɛ x ə d l a f z a
+[1] P/Mohammed: النطة مش هتفرق… هتقلل سرعتك حاجة بسيطة أوي.
+     take 1: bad=5 [('النَّطَّة', ['A->U']), ('مِش', ['dropped I']), ('هَتِفْرِق', ['MSA q (Egyptian says a glottal stop)']), ('هَتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.050 lively=13.2
+     take 2: bad=2 [('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.025 lively=16.1
+     take 3: bad=3 [('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O'])] whisper=0.050 lively=15.8
+     take 4: bad=4 [('النَّطَّة', ['extra vowel U']), ('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)']), ('أَوِي', ['dropped A'])] whisper=0.175 lively=13.7
+     take 5: bad=5 [('النَّطَّة', ['A->U']), ('مِش', ['dropped I']), ('هَتِفْرِق', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)']), ('أَوِي', ['dropped A'])] whisper=0.025 lively=15.4
+     take 6: bad=3 [('النَّطَّة', ['A->U']), ('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O'])] whisper=0.050 lively=34.7
+     take 7: bad=3 [('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O'])] whisper=0.050 lively=13.9
+     take 8: bad=4 [('النَّطَّة', ['A->U']), ('هَتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O'])] whisper=0.125 lively=15.7
+   => BEST bad=2 [(1, 'مِش', ['dropped I']), (4, 'سُرْعِتَك', ['I->A (unclear)'])] whisper=0.025 (8 takes)  <-- CHECK
+      say: النطة مش هتفرق. هتقلل سرعتك حَاجَة بَسِيطَة أَوِي.
+      heard: النطم مش هتفرق هتقلل سرعتك حاجة بسيطة قوي
+      phones: ə n o t o m ʃ a t i f r i h ɛ t ɛ l l i l s u r ʕ aː t a k h a ɡ a b ɔ s iː t o œ i
+[2] E/Mariam: يعني هموت؟!
+     take 1: bad=0 [] whisper=0.000 lively=22.9
+     take 2: bad=0 [] whisper=0.000 lively=22.7
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: يَعْنِي هَمُوت؟
+      heard: يعني هموت
+      phones: j aː n i h a m uː t
+[3] P/Mohammed: أصلًا الأسانسيرات عندها فرامل أمان… من أكتر من مية وسبعين سنة.
+     take 1: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.296 lively=14.6
+     take 2: bad=1 [('وِسَبْعِين', ['extra vowel e'])] whisper=0.225 lively=12.4
+     take 3: bad=1 [('وِسَبْعِين', ['dropped I*'])] whisper=0.238 lively=12.0
+     take 4: bad=2 [('أَمَان', ['dropped A']), ('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.187 lively=16.0
+     take 5: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.296 lively=15.0
+     take 6: bad=2 [('الأَسَانْسِيرَات', ['dropped I']), ('وِسَبْعِين', ['extra vowel I'])] whisper=0.246 lively=14.0
+     take 7: bad=1 [('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.246 lively=14.1
+     take 8: bad=1 [('وِسَبْعِين', ['extra vowel E'])] whisper=0.154 lively=15.4
+   => BEST bad=1 [(9, 'وِسَبْعِين', ['extra vowel E'])] whisper=0.154 (8 takes)  <-- CHECK
+      say: أصلا الأَسَانْسِيرَات عندها فرامل أمان. من أَكْتَر مِن مَيَّة وسبعين سَنَة.
+      heard: أصلاً الأسنسيرات عندها فرام الأمان من أكثر من 170 سنة
+      phones: a s t ɔ n i l e s e n s iː r ɔ t a n d a f ɔ r oː m i l e m e n m ɪ n a k t ɔ r m ɪ n m aɪ a oː s ɛ v a iː n s ɛ n a
+[4] P/Mohammed: لو الحبل اتقطع، الفرامل بتمسك في القضبان… والأسانسير يقف.
+     take 1: bad=4 [('الحَبْل', ['extra vowel A']), ('اِتْقَطَع', ['MSA q (Egyptian says a glottal stop)']), ('الفَرَامِل', ['A->U']), ('القُضْبَان', ['MSA q (Egyptian says a glottal stop)', 'A->U'])] whisper=0.335 lively=16.1
+     take 2: bad=2 [('اِتْقَطَع', ['I->U']), ('القُضْبَان', ['MSA q (Egyptian says a glottal stop)', 'U->A (unclear)'])] whisper=0.285 lively=14.9
+     take 3: bad=1 [('يُقَف', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.198 lively=16.4
+     take 4: bad=1 [('اِتْقَطَع', ['I->O'])] whisper=0.304 lively=21.8
+     take 5: bad=0 [] whisper=0.248 lively=17.0
+     take 6: bad=0 [] whisper=0.354 lively=15.8
+     take 7: bad=3 [('الحَبْل', ['extra vowel A']), ('اِتْقَطَع', ['I->U']), ('يُقَف', ['dropped A*'])] whisper=0.248 lively=16.8
+     take 8: bad=2 [('اِتْقَطَع', ['MSA q (Egyptian says a glottal stop)']), ('الفَرَامِل', ['dropped A*'])] whisper=0.267 lively=34.4
+   => BEST bad=0 [] whisper=0.248 (8 takes)  <-- CHECK
+      say: لَو الحبل اِتْأَطَع، الفرامل بِتِمْسِك في الءُضْبَان. وِالأَسَانْسِير يقف.
+      heard: لو الحبل اتقاطع الفرم اللي بتمسك في الأطبون والأسنسير يوقف
+      phones: l aʊ w ɛ l h a b ə l ə t ɔ t ɑː aɪ l f ɔ r ɔ m ə l b ɪ t ɪ m s ɪ k f ʊ l ʊ b oː n w uː l ɛ s ɛ n s iː r j oː ɔ f
+[5] E/Mariam: يعني أنا نطيت على الفاضي… والناس كلها بتبصلي!
+     take 1: bad=2 [('الفَاضِي', ['A->U']), ('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.023 lively=15.3
+     take 2: bad=2 [('كُلَّهَا', ['dropped A']), ('بِتْبُصِّلِّي', ['I->U (unclear)', 'dropped I'])] whisper=0.000 lively=19.0
+     take 3: bad=3 [('أَنَا', ['dropped A']), ('الفَاضِي', ['A->U']), ('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.047 lively=17.2
+     take 4: bad=2 [('أَنَا', ['dropped A']), ('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.023 lively=25.6
+     take 5: bad=1 [('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.047 lively=27.6
+     take 6: bad=1 [('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.283 lively=21.2
+     take 7: bad=2 [('يَعْنِي', ['extra vowel A']), ('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.047 lively=19.0
+     take 8: bad=1 [('بِتْبُصِّلِّي', ['I->O (unclear)'])] whisper=0.176 lively=21.2
+   => BEST bad=1 [(7, 'بِتْبُصِّلِّي', ['dropped I'])] whisper=0.047 (8 takes)  <-- CHECK
+      say: يَعْنِي أَنَا نَطِّيت على الفَاضِي. وِالنَّاس كُلَّهَا بتبصلي!
+      heard: يعني أنا نطيط على الفاضي والنس كلها بتبصلي
+      phones: j a n a n ə n ɔ t iː t a l f ɔ d i u n ɛ s k u l a b ə d b ɔ s y l i
+TOTAL dur 19.52 s | lines with vowel issues: 4 | worst whisper 0.3
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11408.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10821.02it/s]
+[0] E/Mariam: الأسانسير بيقع! هنط في آخر لحظة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47034.78it/s]
+     take 1: bad=3 [('هَنُطّ', ['extra vowel U']), ('فِي', ['interdental th/dh (not Egyptian)']), ('آخِر', ['dropped I'])] whisper=0.267 lively=24.9
+     take 2: bad=0 [] whisper=0.500 lively=30.9
+     take 3: bad=2 [('بِيُقَع', ['dropped I*']), ('هَنُطّ', ['U->A (unclear)'])] whisper=0.267 lively=21.4
+     take 4: bad=2 [('بِيُقَع', ['dropped I*']), ('هَنُطّ', ['extra vowel U'])] whisper=0.267 lively=22.0
+     take 5: bad=4 [('الأَسَانْسِير', ['extra vowel A']), ('بِيُقَع', ['dropped U']), ('هَنُطّ', ['dropped A*', 'extra vowel U']), ('آخِر', ['I->A (unclear)'])] whisper=0.467 lively=18.8
+     take 6: bad=4 [('بِيُقَع', ['dropped U']), ('هَنُطّ', ['dropped A*']), ('فِي', ['interdental th/dh (not Egyptian)']), ('آخِر', ['interdental th/dh (not Egyptian)', 'dropped I'])] whisper=0.333 lively=27.9
+     take 7: bad=3 [('بِيُقَع', ['dropped I*']), ('هَنُطّ', ['U->A (unclear)']), ('آخِر', ['interdental th/dh (not Egyptian)', 'dropped I'])] whisper=0.167 lively=19.7
+     take 8: bad=2 [('بِيُقَع', ['dropped I*']), ('آخِر', ['dropped I'])] whisper=0.100 lively=23.4
+   => BEST bad=0 [] whisper=0.5 (8 takes)  <-- CHECK
+      say: الأَسَانْسِير بِيُقَع! هنط في آخر لَحْظَة!
+      heard: أسنسير بيوقى هانوت في أخير لحظة
+      phones: e s e n s iː r b iː uː a h a n ʊ t v a x ə d l a h z a
+[1] P/Mohammed: النطة مش هتفرق… هتقلل سرعتك حاجة بسيطة أوي.
+     take 1: bad=2 [('هَتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.050 lively=15.7
+     take 2: bad=3 [('النَّطَّة', ['A->U']), ('هَتِفْرِق', ['MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.025 lively=13.9
+     take 3: bad=3 [('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O'])] whisper=0.125 lively=17.0
+     take 4: bad=2 [('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.050 lively=15.2
+     take 5: bad=3 [('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O'])] whisper=0.175 lively=13.9
+     take 6: bad=3 [('هَتِفْرِق', ['MSA q (Egyptian says a glottal stop)']), ('هَتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.125 lively=12.7
+     take 7: bad=3 [('النَّطَّة', ['A->U']), ('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.075 lively=13.5
+     take 8: bad=2 [('هَتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.025 lively=14.3
+   => BEST bad=2 [(3, 'هَتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), (4, 'سُرْعِتَك', ['I->A (unclear)'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: النَّطَّة مِش هَتِفْرِق. هَتْقَلِّل سُرْعِتَك حَاجَة بَسِيطَة أَوِي.
+      heard: النطم مش هتفرق هتقلل سرعيتك حاجة بسيطة قوي
+      phones: ə n m ɔ p a m i ʃ h a t i f r i k h a t̪ q a l l i l s u r a t a k a ɡ a b ɔ s iː t ʔ a i
+[3] P/Mohammed: أصلًا الأسانسيرات عندها فرامل أمان… من أكتر من مية وسبعين سنة.
+     take 1: bad=2 [('مَيَّة', ['A->U']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.246 lively=13.2
+     take 2: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=0.204 lively=15.8
+     take 3: bad=2 [('أَمَان', ['dropped A']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.317 lively=14.2
+     take 4: bad=2 [('الأَسَانْسِيرَات', ['I->U (unclear)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.247 lively=13.8
+     take 5: bad=2 [('الأَسَانْسِيرَات', ['A->U']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.225 lively=16.1
+     take 6: bad=0 [] whisper=0.225 lively=14.5
+     take 7: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.154 lively=13.6
+     take 8: bad=1 [('وِسَبْعِين', ['extra vowel E'])] whisper=0.154 lively=14.4
+   => BEST bad=0 [] whisper=0.225 (8 takes)  <-- CHECK
+      say: أَصْلًا الأَسَانْسِيرَات عَنْدَهَا فرامل أمان. من أَكْتَر مِن مية وسبعين سَنَة.
+      heard: أصلاً الأسنسيرات عندها فروم الأمان من أكثر من 170 سنة
+      phones: ɔ s t l ə n l ɛ s a n s iː r oː t a n d ɛ h ɛ f ɔ r oː m ɪ l e m eː n m ɪ n a k t ɔ r m ɪ n m eː oː s ɛ b eː n s a n
+[5] E/Mariam: يعني أنا نطيت على الفاضي… والناس كلها بتبصلي!
+     take 1: bad=1 [('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.047 lively=18.5
+     take 2: bad=1 [('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.070 lively=25.7
+     take 3: bad=2 [('أَنَا', ['dropped A']), ('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.047 lively=22.5
+     take 4: bad=1 [('بِتْبُصِّلِّي', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.116 lively=22.9
+     take 5: bad=1 [('بِتْبُصِّلِّي', ['I->O (unclear)'])] whisper=0.000 lively=23.6
+     take 6: bad=1 [('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.023 lively=20.4
+     take 7: bad=2 [('أَنَا', ['A->O']), ('بِتْبُصِّلِّي', ['I->O (unclear)'])] whisper=0.200 lively=17.9
+     take 8: bad=3 [('أَنَا', ['dropped A']), ('كُلَّهَا', ['dropped A']), ('بِتْبُصِّلِّي', ['I->U (unclear)', 'I->A (unclear)'])] whisper=0.047 lively=19.2
+   => BEST bad=1 [(7, 'بِتْبُصِّلِّي', ['dropped I'])] whisper=0.07 (8 takes)  <-- CHECK
+      say: يَعْنِي أَنَا نَطِّيت عَلَى الفَاضِي. وِالنَّاس كُلَّهَا بتبصلي!
+      heard: يعني أنا نطيط على الفاضي والناس بكلها بتبوصلي
+      phones: j a n i a n a n ɔ t ɪ t a l a l f ɔ d i w y n n ɛ s b ʊ k ɔ l a b ə d b ʊ s l i
+TOTAL dur 19.72 s | lines with vowel issues: 2 | worst whisper 0.5
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12507.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11372.00it/s]
+[0] E/Mariam: الأسانسير بيقع! هنط في آخر لحظة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27949.28it/s]
+     take 1: bad=1 [('بِيُقَع', ['dropped I*', 'dropped U'])] whisper=0.367 lively=28.5
+     take 2: bad=2 [('بِيُقَع', ['dropped I*', 'dropped U']), ('هَنُطّ', ['extra vowel U'])] whisper=0.200 lively=18.0
+     take 3: bad=3 [('بِيُقَع', ['dropped I*']), ('آخِر', ['dropped I']), ('لَحْظَة', ['dropped A*'])] whisper=0.500 lively=21.9
+     take 4: bad=2 [('بِيُقَع', ['dropped I*', 'dropped U']), ('هَنُطّ', ['U->A (unclear)'])] whisper=0.200 lively=20.0
+     take 5: bad=0 [] whisper=0.167 lively=15.9
+     take 6: bad=1 [('بِيُقَع', ['dropped I*'])] whisper=0.400 lively=20.9
+     take 7: bad=4 [('بِيُقَع', ['dropped I*', 'dropped U']), ('هَنُطّ', ['U->A (unclear)']), ('فِي', ['interdental th/dh (not Egyptian)']), ('آخِر', ['dropped I'])] whisper=0.133 lively=15.3
+     take 8: bad=3 [('بِيُقَع', ['dropped I*', 'dropped U']), ('هَنُطّ', ['extra vowel U']), ('آخِر', ['dropped I'])] whisper=0.400 lively=23.8
+   => BEST bad=0 [] whisper=0.167 (8 takes)
+      say: الأسانسير بِيُقَع! هنط في آخِر لَحْظَة!
+      heard: الأسنسير بيوقع هنطف أخير لحظة
+      phones: e l a s a n s iː r b i j oː a h a n ɔ t f ɛ f ə r l a x z a
+[1] P/Mohammed: النطة مش هتفرق… هتقلل سرعتك حاجة بسيطة أوي.
+     take 1: bad=3 [('هَتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O'])] whisper=0.250 lively=27.3
+     take 2: bad=3 [('سُرْعِتَك', ['I->A (unclear)']), ('حَاجَة', ['A->O']), ('أَوِي', ['dropped A'])] whisper=0.050 lively=15.2
+     take 3: bad=1 [('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.100 lively=15.7
+     take 4: bad=3 [('مِش', ['dropped I']), ('هَتِفْرِق', ['MSA q (Egyptian says a glottal stop)']), ('حَاجَة', ['A->O'])] whisper=0.050 lively=35.7
+     take 5: bad=2 [('النَّطَّة', ['A->U']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.025 lively=14.0
+     take 6: bad=2 [('سُرْعِتَك', ['I->A (unclear)']), ('أَوِي', ['dropped A'])] whisper=0.025 lively=29.5
+     take 7: bad=2 [('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)'])] whisper=0.125 lively=14.9
+     take 8: bad=4 [('النَّطَّة', ['A->U']), ('مِش', ['dropped I']), ('سُرْعِتَك', ['I->A (unclear)', 'extra vowel U']), ('حَاجَة', ['A->O'])] whisper=0.125 lively=38.8
+   => BEST bad=1 [(4, 'سُرْعِتَك', ['I->A (unclear)'])] whisper=0.1 (8 takes)  <-- CHECK
+      say: النَّطَّة مِش هَتِفْرِق. هَتْقَلِّل سرعتك حاجة بَسِيطَة أوي.
+      heard: النطة مش هتفرق هتقلل صرعيتك حاجة بسيطة قوي
+      phones: ɛ n n ɔ t ɔ m ɪ ʃ h ɛ t ɪ f r i h a t a l l ɪ l s u r aɪ t a k a ɡ a b ɔ s iː t ɔ aʊ
+[5] E/Mariam: يعني أنا نطيت على الفاضي… والناس كلها بتبصلي!
+     take 1: bad=1 [('كُلَّهَا', ['dropped A'])] whisper=0.047 lively=20.7
+     take 2: bad=1 [('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.153 lively=27.6
+     take 3: bad=1 [('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.023 lively=17.0
+     take 4: bad=1 [('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.023 lively=21.5
+     take 5: bad=1 [('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.130 lively=18.9
+     take 6: bad=3 [('أَنَا', ['dropped A']), ('الفَاضِي', ['A->U']), ('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.200 lively=17.1
+     take 7: bad=1 [('بِتْبُصِّلِّي', ['dropped I'])] whisper=0.140 lively=21.7
+     take 8: bad=1 [('بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.023 lively=20.4
+   => BEST bad=1 [(7, 'بِتْبُصِّلِّي', ['I->A (unclear)'])] whisper=0.153 (8 takes)  <-- CHECK
+      say: يَعْنِي أَنَا نَطِّيت عَلَى الفَاضِي. وِالنَّاس كلها بِتْبُصِّلِّي!
+      heard: يعني أنا نطيط على الفوضي والناس كلها بس بصلي
+      phones: j aː n i a n a m a t i t a l a f ɔ z i w i n a s k u l a r t b u s s a l l i
+TOTAL dur 19.75 s | lines with vowel issues: 2 | worst whisper 0.248

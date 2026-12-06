@@ -157,3 +157,113 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني فطفضت بدري فمفرأتش
       phones: j a n iː f ɔ t f ɔ d ə d b a d r iː f a m f ɛ r a t
 TOTAL dur 21.0 s | lines with vowel issues: 4 | worst whisper 0.231
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13218.85it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10551.38it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48196.02it/s]
+     take 1: bad=1 [('الفِشَار', ['dropped I'])] whisper=0.676 lively=25.1
+     take 2: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.143 lively=24.0
+     take 3: bad=1 [('الفِشَار', ['dropped I'])] whisper=0.533 lively=28.4
+     take 4: bad=1 [('الفِشَار', ['dropped I', 'extra vowel O'])] whisper=0.681 lively=30.4
+     take 5: bad=0 [] whisper=0.776 lively=21.9
+     take 6: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.338 lively=29.1
+     take 7: bad=1 [('الفِشَار', ['I->A (unclear)', 'extra vowel A'])] whisper=0.338 lively=22.6
+     take 8: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.486 lively=28.7
+   => BEST bad=0 [] whisper=0.776 (8 takes)  <-- CHECK
+      say: يَا لهوي! الفِشَار بيفرقع!
+      heard: يلاهوي في شرب فرق
+      phones: j a l a h iː t ə s ɔ r b iː f a r a
+[2] P/Mohammed: لما تسخن تعمل بخار… والحباية مقفولة، فالضغط يوصل تسع مرات ضغط الجو.
+     take 1: bad=1 [('يِوْصَل', ['I->J (vowel heard as consonant)', 'extra vowel A'])] whisper=0.000 lively=15.1
+     take 2: bad=2 [('مَقْفُولَة', ['MSA q (Egyptian says a glottal stop)']), ('يِوْصَل', ['I->J (vowel heard as consonant)'])] whisper=0.000 lively=14.1
+     take 3: bad=2 [('مَقْفُولَة', ['dropped A*']), ('يِوْصَل', ['I->A (unclear)'])] whisper=0.083 lively=14.4
+     take 4: bad=1 [('تِعْمِل', ['I->A (unclear)'])] whisper=0.000 lively=14.1
+     take 5: bad=2 [('تِسْخَن', ['I->A (unclear)']), ('تِعْمِل', ['I->A (unclear)'])] whisper=0.033 lively=14.4
+     take 6: bad=2 [('تِسْخَن', ['I->U (unclear)']), ('بُخَار', ['A->U'])] whisper=0.000 lively=16.9
+     take 7: bad=1 [('بُخَار', ['dropped U'])] whisper=0.016 lively=14.3
+     take 8: bad=2 [('تِعْمِل', ['I->A (unclear)']), ('يِوْصَل', ['I->J (vowel heard as consonant)'])] whisper=0.000 lively=14.3
+   => BEST bad=1 [(7, 'يِوْصَل', ['I->J (vowel heard as consonant)', 'extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَمَّا تِسْخَن تِعْمِل بُخَار. وِالحَبَّايَة مَقْفُولَة، فَالضَّغْط يِوْصَل تِسَع مَرَّات ضَغْط الجَوّ.
+      heard: لما تسخن تعمل بخار والحباية مقفولة فالضغط يوصل 9 مرات ضغط الجو
+      phones: l ɛ m m ɛ t i s x a n t ɛ m i l b ʊ x oː r w a l h a b ɛ m a x f uː l a f ɔ d ɔ x t i j aʊ s ɔ l t i s a m a r r oː d ɔ x t ə ɡ aʊ
+[5] P/Mohammed: فيها شرخ… البخار هرب منها بدري.
+     take 1: bad=0 [] whisper=0.000 lively=15.4
+     take 2: bad=0 [] whisper=0.034 lively=14.0
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: فِيهَا شَرْخ. البُخَار هِرِب مِنْهَا بَدْرِي.
+      heard: فيها شرخ البخار هرب منها بدري
+      phones: f iː h a ʃ ɑ r x ʔ e l b u x ɔ r h i r i b m i n h a b a d
+[6] E/Mariam: يعني فضفضت بدري… وارتاحت!
+     take 1: bad=0 [] whisper=0.230 lively=15.1
+     take 2: bad=0 [] whisper=0.374 lively=14.4
+     take 3: bad=0 [] whisper=0.230 lively=27.4
+     take 4: bad=1 [('وِارْتَاحِت', ['dropped A*'])] whisper=0.230 lively=27.4
+     take 5: bad=0 [] whisper=0.374 lively=26.7
+     take 6: bad=0 [] whisper=0.374 lively=18.2
+     take 7: bad=0 [] whisper=0.417 lively=18.6
+     take 8: bad=0 [] whisper=0.417 lively=25.0
+   => BEST bad=0 [] whisper=0.23 (8 takes)  <-- CHECK
+      say: يَعْنِي فَضْفَضِت بَدْرِي. وِارْتَاحِت!
+      heard: يعني فتفضل بدري ورتاحت
+      phones: j a n i f ɔ t f ɔ d ə d b a d r iː w u r t e h e t
+TOTAL dur 19.97 s | lines with vowel issues: 1 | worst whisper 0.776
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11687.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11388.05it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34592.20it/s]
+     take 1: bad=1 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'I->A (unclear)'])] whisper=0.629 lively=23.0
+     take 2: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.338 lively=23.2
+     take 3: bad=0 [] whisper=0.629 lively=28.3
+     take 4: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.390 lively=34.1
+     take 5: bad=1 [('الفِشَار', ['dropped I', 'extra vowel O'])] whisper=0.633 lively=21.7
+     take 6: bad=0 [] whisper=0.190 lively=28.6
+     take 7: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.290 lively=29.0
+     take 8: bad=2 [('لَهْوِي', ['extra vowel I']), ('الفِشَار', ['I->A (unclear)'])] whisper=0.338 lively=14.8
+   => BEST bad=0 [] whisper=0.19 (8 takes)
+      say: يَا لَهْوِي! الفِشَار بِيْفَرْقَع!
+      heard: يلا هوي الفشور بيفرأة
+      phones: j a l a h uː ø f ə ʃ ɔ r b ɨ f ɔ r a
+[2] P/Mohammed: لما تسخن تعمل بخار… والحباية مقفولة، فالضغط يوصل تسع مرات ضغط الجو.
+     take 1: bad=3 [('وِالحَبَّايَة', ['dropped A']), ('مَقْفُولَة', ['MSA q (Egyptian says a glottal stop)']), ('مَرَّات', ['dropped A*'])] whisper=0.000 lively=15.1
+     take 2: bad=3 [('تِعْمِل', ['I->A (unclear)']), ('يِوْصَل', ['I->A (unclear)']), ('مَرَّات', ['dropped A*'])] whisper=0.000 lively=18.2
+     take 3: bad=2 [('تِسْخَن', ['I->A (unclear)', 'extra vowel A']), ('تِعْمِل', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.000 lively=13.9
+     take 4: bad=2 [('تِسْخَن', ['I->A (unclear)']), ('مَقْفُولَة', ['dropped A*'])] whisper=0.017 lively=13.6
+     take 5: bad=2 [('تِعْمِل', ['I->A (unclear)']), ('يِوْصَل', ['I->J (vowel heard as consonant)'])] whisper=0.017 lively=14.7
+     take 6: bad=3 [('تِسْخَن', ['I->A (unclear)']), ('تِعْمِل', ['I->A (unclear)']), ('يِوْصَل', ['I->J (vowel heard as consonant)'])] whisper=0.017 lively=14.9
+     take 7: bad=2 [('تِسْخَن', ['I->U (unclear)']), ('مَقْفُولَة', ['dropped A*'])] whisper=0.000 lively=16.5
+     take 8: bad=3 [('تِعْمِل', ['I->A (unclear)']), ('يِوْصَل', ['I->J (vowel heard as consonant)']), ('مَرَّات', ['A->U'])] whisper=0.100 lively=14.4
+   => BEST bad=2 [(1, 'تِسْخَن', ['I->U (unclear)']), (5, 'مَقْفُولَة', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لما تسخن تعمل بُخَار. وِالحَبَّايَة مَءْفُولَة، فَالضَّغْط يوصل تِسَع مَرَّات ضغط الجَوّ.
+      heard: لما تسخن تعمل بخار والحباية مقفولة فالضغط يوصل 9 مرات ضغط الجو
+      phones: l a m a t u s x a n t ɛ m i l b u x o r w u l h a b eː j e m f uː l e f a d a x t i u s o l t i s aː m ɔ r r o d ɔ x t ɡ aʊ
+TOTAL dur 20.11 s | lines with vowel issues: 1 | worst whisper 0.231
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12950.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10072.22it/s]
+[2] P/Mohammed: لما تسخن تعمل بخار… والحباية مقفولة، فالضغط يوصل تسع مرات ضغط الجو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23653.45it/s]
+     take 1: bad=4 [('تِعْمِل', ['extra vowel A']), ('وِالحَبَّايَة', ['A->O']), ('مَقْفُولَة', ['MSA q (Egyptian says a glottal stop)']), ('يِوْصَل', ['extra vowel A'])] whisper=0.033 lively=15.1
+     take 2: bad=1 [('مَقْفُولَة', ['dropped A*'])] whisper=0.000 lively=13.1
+     take 3: bad=1 [('يِوْصَل', ['I->J (vowel heard as consonant)'])] whisper=0.000 lively=15.9
+     take 4: bad=3 [('تِعْمِل', ['I->A (unclear)']), ('بُخَار', ['A->U']), ('يِوْصَل', ['I->A (unclear)'])] whisper=0.000 lively=15.1
+     take 5: bad=2 [('تِسْخَن', ['I->E']), ('مَقْفُولَة', ['dropped A*'])] whisper=0.067 lively=15.0
+     take 6: bad=1 [('مَرَّات', ['dropped A*'])] whisper=0.100 lively=17.5
+     take 7: bad=0 [] whisper=0.033 lively=15.3
+     take 8: bad=1 [('يِوْصَل', ['I->J (vowel heard as consonant)'])] whisper=0.017 lively=13.7
+   => BEST bad=0 [] whisper=0.033 (8 takes)
+      say: لما تِسْخَن تِعْمِل بُخَار. وِالحَبَّايَة مَأْفُولَة، فَالضَّغْط يوصل تسع مرات ضغط الجَوّ.
+      heard: لما تسخن تعمل بخور والحبيه مقفولة فالضغط يوصل 9 مرات ضغط الجو
+      phones: l a m a t i s x a n t ɛ m i l b u x oː r w a l ħ a b eː m ɛ f uː l f ɔ d ɔ x t j uː s ɔ l t i s aː m a r oː d ɔ x d ə ɡ aʊ
+TOTAL dur 19.92 s | lines with vowel issues: 0 | worst whisper 0.231
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31446.90it/s]
+l0 cut 0.00s flow=live nbad=0 | يا@0.00 | لهوي!@0.22 | الفشار@0.54 | بيفرقع!@0.98
+l1 cut 0.00s flow=live nbad=0 | جوّه@0.00 | كل@0.32 | حباية@0.42 | فشار@0.86 | نقطة@1.12 | مية@1.72 | صغيرة.@1.86
+l2 cut 0.46s flow=live nbad=0 | لما@0.00 | تسخن@0.22 | تعمل@0.62 | بخار@0.94 | والحباية@1.32 | مقفولة،@2.03 | فالضغط@2.34 | يوصل@3.02 | تسع@3.28 | مرات@3.46 | ضغط@3.94 | الجو.@4.24
+l3 cut 0.00s flow=edges nbad=0 | وبعدين@0.00 | تفرقع،@0.43 | والنشا@0.85 | ينفش@1.87 | زي@2.27 | الإسفنج.@2.53
+l4 cut 0.00s flow=live nbad=0 | طب@0.00 | والحباية@0.30 | اللي@0.82 | مبتفرقعش؟@1.06
+l5 cut 0.00s flow=tight nbad=0 | فيها@0.00 | شرخ@0.31 | البخار@0.83 | هرب@1.49 | منها@1.71 | بدري.@2.01
+l6 cut 0.00s flow=tight nbad=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.66 | وارتاحت!@1.00
+[FS/FS-B07] 20.45s 1227 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4
