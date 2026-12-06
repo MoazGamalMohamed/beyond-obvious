@@ -182,3 +182,70 @@ loading VoiceTut + Whisper + phoneme model...
       heard: بتغرس في قلدكم الطلاش فلما نحل تطير الإبرا بتطأطع من جسمها
       phones: b i t ɪ r r i s f i ɡ ɪ l d ɛ k ʊ m a tː a l l a ʃ f a l a m ɛ n a x l a t ʊ t iː r e l e b r a b i t u t ɵ t ɛ ɛ m ɪ n ɡ ɪ s m ɛ
 TOTAL dur 19.62 s | lines with vowel issues: 2 | worst whisper 0.3
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 55227.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12837.49it/s]
+[1] P/Mohammed: إبرة النحلة فيها سنان زي المنشار.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28888.17it/s]
+     take 1: bad=1 [('المُنْشَار', ['A->U'])] whisper=0.031 lively=10.6
+     take 2: bad=1 [('المُنْشَار', ['U->A (unclear)'])] whisper=0.062 lively=16.0
+     take 3: bad=1 [('إِبْرَة', ['A->U'])] whisper=0.094 lively=13.3
+     take 4: bad=1 [('إِبْرَة', ['dropped I'])] whisper=0.094 lively=8.9
+     take 5: bad=1 [('المُنْشَار', ['A->U'])] whisper=0.062 lively=15.5
+     take 6: bad=0 [] whisper=0.185 lively=13.4
+     take 7: bad=0 [] whisper=0.216 lively=13.5
+     take 8: bad=0 [] whisper=0.094 lively=16.9
+   => BEST bad=0 [] whisper=0.094 (8 takes)
+      say: إِبْرَة النَّحْلَة فِيهَا سِنَان زَيّ المنشار.
+      heard: إبر النحلة فيها سنين زي المنشور
+      phones: ɪ b r o n a h l e f iː h e s i n eː n z a j i l m o n ʃ oː r
+[2] P/Mohammed: بتشبك في جلدك… ولما تهرب، بتسيب الإبرة وحتة من بطنها!
+     take 1: bad=2 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I'])] whisper=0.040 lively=15.2
+     take 2: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I'])] whisper=0.080 lively=14.6
+     take 3: bad=3 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel E'])] whisper=0.198 lively=13.1
+     take 4: bad=1 [('تِهْرَب', ['I->A (unclear)'])] whisper=0.080 lively=15.0
+     take 5: bad=2 [('تِهْرَب', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.060 lively=17.2
+     take 6: bad=1 [('تِهْرَب', ['I->A (unclear)'])] whisper=0.100 lively=13.4
+     take 7: bad=2 [('وِحِتَّة', ['extra vowel e']), ('مِن', ['dropped I'])] whisper=0.178 lively=14.6
+     take 8: bad=1 [('تِهْرَب', ['dropped I'])] whisper=0.080 lively=14.5
+   => BEST bad=1 [(4, 'تِهْرَب', ['I->A (unclear)'])] whisper=0.08 (8 takes)  <-- CHECK
+      say: بِتِشْبِك فِي جِلْدَك. وِلَمَّا تهرب، بِتْسِيب الإِبْرَة وحتة من بَطْنَهَا!
+      heard: بتجبك في قلدك ولما تهرب بتسيب الإبرى وحتى من بطنها
+      phones: b i t i ʒ b i k f i ɡ i l d e k w u l a m m a t a h r o b i t s iː b i l e b r o w a ħ e t e m e m b a q n a h a
+TOTAL dur 18.55 s | lines with vowel issues: 1 | worst whisper 0.16
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 18170.73it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13047.70it/s]
+[2] P/Mohammed: بتشبك في جلدك… ولما تهرب، بتسيب الإبرة وحتة من بطنها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38872.65it/s]
+     take 1: bad=2 [('تِهْرَب', ['I->U (unclear)']), ('مِن', ['dropped I'])] whisper=0.100 lively=15.6
+     take 2: bad=4 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel e']), ('مِن', ['dropped I'])] whisper=0.158 lively=17.4
+     take 3: bad=3 [('تِهْرَب', ['dropped I']), ('وِحِتَّة', ['A->O']), ('مِن', ['I->U (unclear)'])] whisper=0.195 lively=16.8
+     take 4: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('مِن', ['I->U (unclear)'])] whisper=0.100 lively=15.2
+     take 5: bad=3 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('بَطْنَهَا', ['dropped A*', 'extra vowel O'])] whisper=0.080 lively=15.8
+     take 6: bad=3 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.158 lively=14.7
+     take 7: bad=3 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel E'])] whisper=0.198 lively=13.9
+     take 8: bad=3 [('تِهْرَب', ['I->A (unclear)']), ('مِن', ['I->U (unclear)']), ('بَطْنَهَا', ['dropped A*', 'extra vowel O'])] whisper=0.178 lively=14.5
+   => BEST bad=2 [(4, 'تِهْرَب', ['I->U (unclear)']), (8, 'مِن', ['dropped I'])] whisper=0.1 (8 takes)  <-- CHECK
+      say: بِتِشْبِك فِي جِلْدَك. وِلَمَّا تِهْرَب، بِتْسِيب الإِبْرَة وِحِتَّة مِن بَطْنَهَا!
+      heard: بيتشبك في قلدك ولما تهرب بيتسيب الأبر وحتى من بطنها
+      phones: b i t e ʃ b i k f iː ɡ e l d a k w i l ɛ m m a t ɵ h r o b i ts iː b i l e b r aʊ h e t a m y m b o t n o h a
+TOTAL dur 18.33 s | lines with vowel issues: 1 | worst whisper 0.16
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13509.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12393.11it/s]
+[2] P/Mohammed: بتشبك في جلدك… ولما تهرب، بتسيب الإبرة وحتة من بطنها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46017.31it/s]
+     take 1: bad=3 [('وِلَمَّا', ['A->O']), ('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I'])] whisper=0.100 lively=14.4
+     take 2: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I'])] whisper=0.100 lively=13.0
+     take 3: bad=4 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel E']), ('مِن', ['dropped I'])] whisper=0.140 lively=12.9
+     take 4: bad=1 [('تِهْرَب', ['I->A (unclear)'])] whisper=0.158 lively=16.1
+     take 5: bad=1 [('الإِبْرَة', ['dropped I'])] whisper=0.158 lively=14.1
+     take 6: bad=2 [('تِهْرَب', ['I->U (unclear)']), ('الإِبْرَة', ['I->U (unclear)'])] whisper=0.100 lively=15.2
+     take 7: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('بَطْنَهَا', ['dropped A*', 'extra vowel O'])] whisper=0.158 lively=12.9
+     take 8: bad=2 [('تِهْرَب', ['I->Y (unclear)']), ('مِن', ['dropped I'])] whisper=0.198 lively=15.5
+   => BEST bad=1 [(4, 'تِهْرَب', ['I->A (unclear)'])] whisper=0.158 (8 takes)  <-- CHECK
+      say: بِتِشْبِك فِي جِلْدَك. ولما تهرب، بِتْسِيب الإِبْرَة وِحِتَّة مِن بطنها!
+      heard: بتجبك في قلدك و لما تهرب بتسيب الإبرى و حتى من بطنها
+      phones: b i t e ʒ b i k f i ɡ e l d a k uː l a m a t a h r o p b i s iː b i l e b r aʊ h e t e m i n b a t a n
+TOTAL dur 18.21 s | lines with vowel issues: 1 | worst whisper 0.16
