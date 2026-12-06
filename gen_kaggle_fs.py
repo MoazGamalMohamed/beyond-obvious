@@ -140,6 +140,16 @@ def wait(kid, minutes):
     return word or "timeout"
 
 
+def account_kernels(kid):
+    """diagnostic for a long QUEUE: show the account's other recent kernels + status (a GPU session already
+    running/queued on the same account, e.g. another brand's kernel, holds ours back)."""
+    r = subprocess.run(["kaggle", "kernels", "list", "--mine", "--sort-by", "dateRun", "--page-size", "8", "--csv"],
+                       capture_output=True, text=True)
+    refs = [ln.split(",")[0] for ln in r.stdout.splitlines()[1:] if "/" in ln.split(",")[0]]
+    for ref in refs:
+        log("  account kernel", ref, "->", status(ref) or "?", "(this batch)" if ref == kid else "")
+
+
 def fix_paths(obj, to=VO):
     """take paths are absolute (machine that recorded them): re-root every .../vo/<file>.wav under `to`."""
     if isinstance(obj, dict):
@@ -179,6 +189,8 @@ def main():
         st = wait(kid, TIMEOUT_MIN)
     log("kernel status:", st)
     if st != "complete":
+        if st == "queued":
+            account_kernels(kid)
         log("not finished yet: the takes stay on Kaggle; push gpu.json with mode harvest later to collect them")
         return 0 if st in ("queued", "running", "timeout") else 2
     shutil.rmtree(DL, ignore_errors=True); os.makedirs(DL)
