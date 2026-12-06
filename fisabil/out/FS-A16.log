@@ -166,3 +166,80 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني لو الشمس في الأهرة أقرب نجمي بأفيرومة تقريباً
       phones: j aː n iː l a w ʃ ʃ a m s i f e a l ɑ h i r a q o r r o b n e ɡ m iː b a f iː r uː m a t a q r iː b e n
 TOTAL dur 17.32 s | lines with vowel issues: 0 | worst whisper 0.391
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11238.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7482.63it/s]
+[1] P/Mohammed: حباية رمل صغيرة… بعيدة عنها حوالي عشرة متر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33738.40it/s]
+     take 1: bad=0 [] whisper=0.049 lively=14.2
+     take 2: bad=1 [('رَمْل', ['A->U'])] whisper=0.024 lively=15.8
+     take 3: bad=2 [('عَنْهَا', ['dropped A']), ('حَوَالِي', ['dropped A'])] whisper=0.073 lively=11.2
+     take 4: bad=1 [('عَشَرَة', ['dropped A*'])] whisper=0.049 lively=13.4
+     take 5: bad=1 [('عَنْهَا', ['dropped A'])] whisper=0.049 lively=11.9
+     take 6: bad=0 [] whisper=0.024 lively=14.8
+   => BEST bad=0 [] whisper=0.024 (6 takes)
+      say: حَبَّايَة رمل صُغَيَّرَة. بِعِيدَة عنها حَوَالِي عَشَرَة متر.
+      heard: حبيه رمل صغيرة بعيدة عنها حوالي عشرة متر
+      phones: h a b b eː j a r ɔ m l u s u q a j o r b e iː d a a n h ɛ h a w e l a ʃ ɔ r a t m i t r
+TOTAL dur 18.54 s | lines with vowel issues: 0 | worst whisper 0.246
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24630.35it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الشمس@0.16 | بقت@0.56 | قد@0.86 | برتقانة@0.86 | الأرض@1.56 | هتبقى@1.80 | قد@2.30 | إيه؟@2.30
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | حباية@0.00 | رمل@0.64 | صغيرة@0.86 | بعيدة@1.42 | عنها@2.20 | حوالي@2.50 | عشرة@2.90 | متر.@3.18
+l2 cut 0.08s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل؟!@0.44 | طب@0.74 | وأقرب@0.96 | نجم؟@1.20
+l3 cut 0.00s flow=live nbad=0 pauses=0 | برتقانة@0.00 | تانية@0.85 | على@1.19 | بعد@1.61 | أكتر@1.83 | من@2.29 | ألفين@2.43 | كيلو.@2.77
+l4 cut 0.00s flow=raw nbad=0 pauses=1 | يعني@0.00 | لو@0.58 | الشمس@0.78 | في@1.22 | القاهرة@1.34 | أقرب@1.80 | نجم@2.66 | يبقى@3.14 | في@3.14 | روما@3.14 | تقريبًا.@3.76
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.30 | ده@0.66 | فاضي@0.84 | بالشكل@1.24 | ده؟!@1.56
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8308.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6983.62it/s]
+[4] P/Mohammed: يعني لو الشمس في القاهرة… أقرب نجم يبقى في روما تقريبًا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39112.03it/s]
+     take 1: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=14.3
+     take 2: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=14.8
+     take 3: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.197 lively=15.0
+     take 4: bad=3 [('الشَّمْس', ['A->O']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=16.9
+     take 5: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=14.4
+     take 6: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.059 lively=16.2
+     take 7: bad=3 [('الشَّمْس', ['dropped A']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.178 lively=15.1
+     take 8: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.039 lively=15.8
+   => BEST bad=2 [(4, 'القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), (5, 'أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.197 (8 takes)  <-- CHECK
+      say: يَعْنِي لَو الشَّمْس في القَاهِرَة. أَقْرَب نجم يبقى فِي رُومَا تَقْرِيبًا.
+      heard: يعني لو الشمسة في القاهرة أقرب نجمي بأثيروما تقريباً
+      phones: j aː l iː l a u ʃ a m s a f a l q a h e r o a q r o b n e ɡ m iː b e f iː r uː m a t a q r iː b e n
+TOTAL dur 17.57 s | lines with vowel issues: 1 | worst whisper 0.246
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8370.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7323.86it/s]
+[4] P/Mohammed: يعني لو الشمس في القاهرة… أقرب نجم يبقى في روما تقريبًا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42637.92it/s]
+     take 1: bad=4 [('الشَّمْس', ['dropped A']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=11.5
+     take 2: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.039 lively=14.0
+     take 3: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.178 lively=13.5
+     take 4: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.039 lively=13.8
+     take 5: bad=3 [('لَو', ['dropped A']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)', 'dropped I']), ('أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.236 lively=12.1
+     take 6: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.039 lively=15.5
+     take 7: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.039 lively=16.5
+     take 8: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.020 lively=15.2
+   => BEST bad=2 [(4, 'القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), (5, 'أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.039 (8 takes)  <-- CHECK
+      say: يعني لو الشَّمْس فِي القَاهِرَة. أَقْرَب نَجْم يبقى فِي روما تقريبا.
+      heard: يعني لو الشمسة في القاهرة أقرب نجم يبقى في رومة تأريبا
+      phones: j aː n i l a u ʃ ʃ a m s e f u l q a h i r a q r a b n ɛ ɡ m j iː b e f iː r uː m a t e r iː b a n
+TOTAL dur 17.58 s | lines with vowel issues: 1 | worst whisper 0.246
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7595.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7199.55it/s]
+[4] P/Mohammed: يعني لو الشمس في القاهرة… أقرب نجم يبقى في روما تقريبًا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38295.07it/s]
+     take 1: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.039 lively=12.3
+     take 2: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['dropped A*']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.277 lively=13.7
+     take 3: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.078 lively=13.4
+     take 4: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.059 lively=16.6
+     take 5: bad=3 [('يَعْنِي', ['extra vowel A']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.178 lively=14.6
+     take 6: bad=2 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('أَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.039 lively=15.3
+     take 7: bad=1 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)', 'dropped I'])] whisper=0.020 lively=14.1
+     take 8: bad=3 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('نَجْم', ['A->I']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.257 lively=17.9
+   => BEST bad=1 [(4, 'القَاهِرَة', ['MSA q (Egyptian says a glottal stop)', 'dropped I'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: يعني لو الشَّمْس في القَاهِرَة. أَقْرَب نجم يبقى فِي روما تقريبا.
+      heard: يعني لو الشمس في القاهرة أقرب نجم يبقى فيه روما تقريبا
+      phones: j aː n i l aʊ ʃ ɛ m s f ʊ l q ɔ h ø r ɔ a k r ɔ b n ɛ ɡ j iː b ɛ f iː r uː m a t ɛ r iː b ə n
+TOTAL dur 17.84 s | lines with vowel issues: 1 | worst whisper 0.246
