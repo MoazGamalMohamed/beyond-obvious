@@ -7,7 +7,8 @@ name: Instagram Reel - Fi Sabil Al-Ilm (Arabic)
 on:
   schedule:
     - cron: "7 17 * * *"     # 17:07 UTC = 7 PM Cairo; slot publishAt 17:00Z (RESPECT_PUBLISH_TIME)
-    - cron: "7 20 * * *"     # 2nd pass re-posts today's slot if the first run failed
+    - cron: "7 20 * * *"     # 20:07 UTC = 10 PM Cairo; 2nd daily slot publishAt 20:00Z
+    - cron: "37 22 * * *"    # backstop: catches a slot whose run failed or was skipped by GitHub
   workflow_dispatch: {}       # allow manual run
 
 permissions:
@@ -43,11 +44,16 @@ jobs:
           CATCHUP: "1"
           RESPECT_PUBLISH_TIME: "1"
         run: python post_instagram.py
-      - name: Save state
+      - name: Save state + roll the Pages hosting window
+        if: always()
         run: |
           git config user.name "fisabil-bot"
           git config user.email "actions@users.noreply.github.com"
+          # docs/ (GitHub Pages, 1 GB limit) serves only the next ~3 days of Fi Sabil reels;
+          # posted ones are removed (the full batch stays in videos_fisabil/).
+          python fs_docs_window.py || echo "WARNING: hosting window not rolled"
           git add state_fisabil_ig.json || true
+          git add -A docs || true
           git commit -m "fisabil instagram state" || echo "no changes"
           pushed=0
           for __i in 1 2 3 4 5 6; do
