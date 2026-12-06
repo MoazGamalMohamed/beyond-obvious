@@ -168,3 +168,78 @@ loading VoiceTut + Whisper + phoneme model...
       heard: عروق الوشش بتتوسع مع الأدرينالين وعروق باقي الجسم بالديق
       phones: r uː ʔ i l w i ʃ ʃ b i t i t w a s s aː m aː l ʔ a d r iː n e l iː n w a r uː b e ʔ i ɡ i s m i b i d iː
 TOTAL dur 20.59 s | lines with vowel issues: 2 | worst whisper 0.594
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 52027.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11494.47it/s]
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري لوشك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45183.69it/s]
+     take 1: bad=1 [('لِوِشَّك', ['dropped I'])] whisper=0.320 lively=16.8
+     take 2: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.086 lively=14.1
+     take 3: bad=3 [('الأَدْرِينَالِين', ['dropped I']), ('يِجْرِي', ['I->J (vowel heard as consonant)']), ('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.231 lively=13.6
+     take 4: bad=2 [('يِجْرِي', ['extra vowel e']), ('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.231 lively=14.2
+     take 5: bad=1 [('لِوِشَّك', ['dropped I'])] whisper=0.203 lively=13.9
+     take 6: bad=2 [('الأَدْرِينَالِين', ['dropped A*']), ('لِوِشَّك', ['dropped I', 'dropped I', 'A->U'])] whisper=0.466 lively=13.2
+     take 7: bad=1 [('لِوِشَّك', ['dropped I'])] whisper=0.203 lively=15.1
+     take 8: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I', 'dropped A'])] whisper=0.349 lively=13.8
+   => BEST bad=1 [(5, 'لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.086 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيخَلِّي الدَّمّ يِجْرِي لوشك.
+      heard: ذا الأدرينالين بيخلي الدم يجري لشك
+      phones: b ɛ l a d r iː n a l iː n b iː x a n l i d a m m j e ɡ r i l u ʃ a k
+[2] E/Mariam: طب اشمعنى وشي؟!
+     take 1: bad=1 [('إِشْمِعْنَى', ['I->A (unclear)'])] whisper=0.154 lively=14.7
+     take 2: bad=1 [('إِشْمِعْنَى', ['I->A (unclear)'])] whisper=0.154 lively=24.7
+     take 3: bad=0 [] whisper=0.231 lively=24.4
+     take 4: bad=1 [('إِشْمِعْنَى', ['I->A (unclear)'])] whisper=0.231 lively=18.0
+     take 5: bad=1 [('إِشْمِعْنَى', ['dropped I*', 'I->A (unclear)'])] whisper=0.838 lively=16.9
+     take 6: bad=1 [('إِشْمِعْنَى', ['I->A (unclear)'])] whisper=0.608 lively=18.0
+     take 7: bad=1 [('إِشْمِعْنَى', ['dropped I*', 'I->A (unclear)'])] whisper=0.685 lively=13.1
+     take 8: bad=0 [] whisper=0.154 lively=18.3
+   => BEST bad=0 [] whisper=0.154 (8 takes)
+      say: طَب إِشْمِعْنَى وِشِّي؟
+      heard: طب إشمعنا وإشي
+      phones: t ɔ b i ʃ m ɛ n a w i ʃ iː
+[3] P/Mohammed: الأدرينالين بيفتح سكة الدم في وشك… وفي باقي جسمك العكس.
+     take 1: bad=2 [('بِيِفْتَح', ['dropped I*']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=14.4
+     take 2: bad=0 [] whisper=0.118 lively=12.5
+     take 3: bad=0 [] whisper=0.019 lively=17.1
+   => BEST bad=0 [] whisper=0.019 (3 takes)
+      say: الأَدْرِينَالِين بيفتح سِكَّة الدَّمّ فِي وِشَّك. وِفِي باقي جِسْمَك العَكْس.
+      heard: الأدرينالين بيفتح سك الدم في وشك وفي بقى جسمك العكس
+      phones: ɪ l ɛ d r iː n ɛ l iː n b eː f t a h a s ɪ k a t d ɛ m f iː w ɪ ʃ a k w uɨ f iː b ɛ ɪ ɡ ɪ s m a k ɛ l a k s
+TOTAL dur 19.63 s | lines with vowel issues: 1 | worst whisper 0.154
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15006.88it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12242.79it/s]
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري لوشك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42041.20it/s]
+     take 1: bad=1 [('لِوِشَّك', ['dropped I'])] whisper=0.377 lively=17.0
+     take 2: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.377 lively=13.8
+     take 3: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.320 lively=13.1
+     take 4: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.203 lively=14.8
+     take 5: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.291 lively=14.4
+     take 6: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.349 lively=14.6
+     take 7: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.349 lively=14.1
+     take 8: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I', 'dropped A'])] whisper=0.349 lively=14.4
+   => BEST bad=1 [(5, 'لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.203 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيخَلِّي الدَّمّ يِجْرِي لوشك.
+      heard: دل أدرينالين بيخلي الدمة يجري لشك
+      phones: d a l a d r i n a l iː n b i ħ a l l i d a m m a j e ɡ r i l u ʃ a k
+TOTAL dur 19.57 s | lines with vowel issues: 1 | worst whisper 0.203
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12550.71it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11723.02it/s]
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري لوشك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 54516.57it/s]
+     take 1: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I', 'dropped A'])] whisper=0.406 lively=11.2
+     take 2: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I', 'dropped A'])] whisper=0.320 lively=14.3
+     take 3: bad=1 [('لِوِشَّك', ['dropped I', 'I->U (unclear)'])] whisper=0.231 lively=15.2
+     take 4: bad=2 [('يِجْرِي', ['I->J (vowel heard as consonant)']), ('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.349 lively=13.5
+     take 5: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I', 'dropped A'])] whisper=0.349 lively=13.8
+     take 6: bad=1 [('لِوِشَّك', ['dropped I'])] whisper=0.349 lively=12.9
+     take 7: bad=1 [('لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.203 lively=13.1
+     take 8: bad=2 [('يِجْرِي', ['I->J (vowel heard as consonant)', 'extra vowel A']), ('لِوِشَّك', ['dropped I', 'dropped I', 'dropped A'])] whisper=0.349 lively=13.4
+   => BEST bad=1 [(5, 'لِوِشَّك', ['dropped I', 'dropped I'])] whisper=0.203 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيخَلِّي الدم يِجْرِي لوشك.
+      heard: دل أدرنلين بيخلي الدم يجري لوشك
+      phones: d a l ʔ a d ɹ i n a l iː n b iː χ a l l i d a m m iː ɡ ɹ iː l uː ʃ a k
+TOTAL dur 19.41 s | lines with vowel issues: 1 | worst whisper 0.203
