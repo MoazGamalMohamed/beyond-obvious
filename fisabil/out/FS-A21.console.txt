@@ -1,27 +1,31 @@
+  [FS-A21] line 2: slip-prone word 'خالص' (failed 100% of 32 takes) - consider rewording
 [FS-A21] check OK (6 lines)
-[FS-A21] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-A21 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.188 | lively 20.5 | 3.04s
+   rescore line 0 words: 0.188 -> 0.19
+   rescore line 2 words: 0.183 -> 0.087
+   rescore line 3 words: 0.261 -> 0.32
+[FS-A21] re-voicing only lines [3, 4]
+  $ fisabil_vo.py FS-A21 8 3,4
+   line 0 E: vowels OK | words 0.19 | lively 20.5 | 3.04s
    line 1 P: vowels OK | words 0.0 | lively 13.6 | 2.02s
-   line 2 E: vowels OK | words 0.183 | lively 21.0 | 2.0s
-   line 3 P: vowels [[5, 'فَمَبِيِوْصَلْش', ['dropped I']]] | words 0.149 | lively 13.6 | 4.99s
-   line 4 P: vowels [[4, 'بِيِوْصَل', ['dropped I']]] | words 0.085 | lively 13.9 | 4.15s
-   line 5 E: vowels [[1, 'الخَطَر', ['dropped A*']], [4, 'أَضَيَّع', ['dropped A*']]] | words 0.059 | lively 23.7 | 2.4s
-[FS-A21] lines [3, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A21 8 3,4,5
-   line 0 E: vowels OK | words 0.188 | lively 20.5 | 3.04s
-   line 1 P: vowels OK | words 0.0 | lively 13.6 | 2.02s
-   line 2 E: vowels OK | words 0.183 | lively 21.0 | 2.0s
-   line 3 P: vowels [[3, 'بِيِتْقِلِب', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']], [5, 'فَمَبِيِوْصَلْش', ['dropped I']]] | words 0.261 | lively 14.0 | 4.89s
-   line 4 P: vowels [[5, 'لِآخِر', ['dropped I']]] | words 0.064 | lively 16.1 | 3.93s
-   line 5 E: vowels [[3, 'إِنِّي', ['dropped I']]] | words 0.163 | lively 25.2 | 2.36s
-[FS-A21] lines [3, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A21 8 3,4,5
-   line 0 E: vowels OK | words 0.188 | lively 20.5 | 3.04s
-   line 1 P: vowels OK | words 0.0 | lively 13.6 | 2.02s
-   line 2 E: vowels OK | words 0.183 | lively 21.0 | 2.0s
-   line 3 P: vowels OK | words 0.261 | lively 13.6 | 4.68s
-   line 4 P: vowels [[5, 'لِآخِر', ['dropped A*']]] | words 0.106 | lively 13.7 | 4.15s
+   line 2 E: vowels OK | words 0.087 | lively 21.0 | 2.0s
+   line 3 P: vowels [[3, 'بِيِتْقِلِب', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'dropped I']]] | words 0.154 | lively 14.1 | 3.13s
+   line 4 P: vowels OK | words 0.35 | lively 12.4 | 2.24s
    line 5 E: vowels OK | words 0.134 | lively 15.7 | 2.4s
-[FS-A21] lines [3, 4] not clean yet -> stop
-[FS-A21] lines [3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A21 fix
+[FS-A21] lines [3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A21 8 3,4
+   line 0 E: vowels OK | words 0.19 | lively 20.5 | 3.04s
+   line 1 P: vowels OK | words 0.0 | lively 13.6 | 2.02s
+   line 2 E: vowels OK | words 0.087 | lively 21.0 | 2.0s
+   line 3 P: vowels [[2, 'وِالجِنِيه', ['I->A (unclear)']]] | words 0.062 | lively 13.9 | 3.16s
+   line 4 P: vowels OK | words 0.08 | lively 15.6 | 2.28s
+   line 5 E: vowels OK | words 0.134 | lively 15.7 | 2.4s
+[FS-A21] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A21 8 3
+   line 0 E: vowels OK | words 0.19 | lively 20.5 | 3.04s
+   line 1 P: vowels OK | words 0.0 | lively 13.6 | 2.02s
+   line 2 E: vowels OK | words 0.087 | lively 21.0 | 2.0s
+   line 3 P: vowels [[3, 'بِيِتْقِلِب', ['MSA q (Egyptian says a glottal stop)', 'dropped I']]] | words 0.062 | lively 13.4 | 3.16s
+   line 4 P: vowels OK | words 0.08 | lively 15.6 | 2.28s
+   line 5 E: vowels OK | words 0.134 | lively 15.7 | 2.4s
+[FS-A21] lines [3] not clean yet -> stop
+[FS-A21] lines [3] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A21 fix
