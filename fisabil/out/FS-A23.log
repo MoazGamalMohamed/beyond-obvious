@@ -1,0 +1,188 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6169.49it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 407/527 [00:00<00:00, 4068.96it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4954.39it/s]
+[0] E/Mariam: هعيش في محطة الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18810.13it/s]
+     take 1: bad=1 [('هَعِيش', ['I->A (unclear)'])] whisper=0.267 lively=22.2
+     take 2: bad=2 [('هَعِيش', ['dropped I*']), ('أَطْوَل', ['dropped A*'])] whisper=0.198 lively=23.0
+     take 3: bad=1 [('هَعِيش', ['dropped I*'])] whisper=0.103 lively=19.9
+     take 4: bad=0 [] whisper=0.198 lively=15.9
+     take 5: bad=2 [('هَعِيش', ['I->A (unclear)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.361 lively=24.0
+     take 6: bad=1 [('وِأَرْجَع', ['dropped A*'])] whisper=0.069 lively=25.9
+     take 7: bad=2 [('هَعِيش', ['dropped I*']), ('مَحَطَّة', ['extra vowel O'])] whisper=0.069 lively=20.7
+     take 8: bad=1 [('هَعِيش', ['dropped I*'])] whisper=0.103 lively=24.9
+   => BEST bad=0 [] whisper=0.198 (8 takes)
+      say: هعيش فِي مَحَطَّة الفَضَا. وأرجع أطول!
+      heard: سأعيش في محطة الفضى ورجع أطول
+      phones: h aː iː ʃ f iː m a χ a t a t e l f a d a w a r ɡ a ʔ a t w a l
+[1] P/Mohammed: ده بيحصل فعلًا… رواد الفضاء بيطولوا كام سانتي هناك.
+     take 1: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.320 lively=14.3
+     take 2: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.298 lively=14.1
+     take 3: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['dropped A'])] whisper=0.298 lively=16.1
+     take 4: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)'])] whisper=0.234 lively=13.4
+     take 5: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)', 'dropped A'])] whisper=0.362 lively=14.3
+     take 6: bad=2 [('بِيِحْصَل', ['I->A (unclear)']), ('فِعْلًا', ['dropped A'])] whisper=0.064 lively=13.8
+     take 7: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['A->I'])] whisper=0.277 lively=17.2
+     take 8: bad=4 [('دَه', ['A->O']), ('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.192 lively=26.5
+   => BEST bad=2 [(1, 'بِيِحْصَل', ['I->A (unclear)']), (2, 'فِعْلًا', ['dropped A'])] whisper=0.064 (8 takes)  <-- CHECK
+      say: دَه بِيِحْصَل فعلا. رواد الفَضَا بِيْطُولُوا كَام سانتي هِنَاك.
+      heard: ده بيحصل فعلا رواض الفضى بيطولوا كم سنتي هناك
+      phones: d a b i j a ħ s a l f ɛ l r uː w a d l f ɔ d ɔ b i t uː l u k a m s a n t i h i n eː k
+[2] E/Mariam: إزاي؟!
+     take 1: bad=1 [('إِزَّاي', ['A->I'])] whisper=0.000 lively=13.2
+     take 2: bad=0 [] whisper=0.000 lively=22.8
+     take 3: bad=1 [('إِزَّاي', ['A->I'])] whisper=0.250 lively=20.8
+     take 4: bad=0 [] whisper=0.250 lively=12.7
+     take 5: bad=0 [] whisper=0.000 lively=13.2
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: إزاي؟
+      heard: إزاي؟
+      phones: i z e
+[3] P/Mohammed: مفيش جاذبية تضغط على ضهرهم… فالفقرات بتتمدد.
+     take 1: bad=3 [('تِضْغَط', ['I->O (unclear)']), ('عَلَى', ['A->O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.125 lively=16.2
+     take 2: bad=3 [('تِضْغَط', ['I->U (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)']), ('بِتِتْمَدِّد', ['dropped A'])] whisper=0.050 lively=17.4
+     take 3: bad=3 [('جَاذْبِيَّة', ['extra vowel e']), ('تِضْغَط', ['I->O (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.050 lively=13.5
+     take 4: bad=4 [('تِضْغَط', ['I->U (unclear)']), ('ضَهْرُهُم', ['dropped U']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)']), ('بِتِتْمَدِّد', ['extra vowel e'])] whisper=0.075 lively=18.7
+     take 5: bad=2 [('تِضْغَط', ['I->U (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.125 lively=17.4
+     take 6: bad=3 [('جَاذْبِيَّة', ['extra vowel e']), ('تِضْغَط', ['I->U (unclear)']), ('ضَهْرُهُم', ['extra vowel O'])] whisper=0.000 lively=17.7
+     take 7: bad=3 [('جَاذْبِيَّة', ['extra vowel I']), ('تِضْغَط', ['I->U (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)', 'A->U'])] whisper=0.025 lively=13.1
+     take 8: bad=3 [('جَاذْبِيَّة', ['extra vowel I']), ('تِضْغَط', ['I->O (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.025 lively=15.0
+   => BEST bad=2 [(2, 'تِضْغَط', ['I->U (unclear)']), (5, 'فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.125 (8 takes)  <-- CHECK
+      say: مفيش جَاذْبِيَّة تضغط على ضَهْرُهُم. فالفقرات بتتمدد.
+      heard: مفيش جزبي يتدغط على ظهرهم فالفقرات بتتمدد
+      phones: m ɛ f iː dʒ ɡ e z b eː j a t u d ʁ a t a l a d a h r uː h ʊ m f a l f a q a r ɔ d b t i t m ɛ d i t
+[4] P/Mohammed: وبيشوفوا الشمس بتطلع ستاشر مرة كل يوم!
+     take 1: bad=2 [('بِتِطْلَع', ['I->A (unclear)', 'I->O (unclear)']), ('سِتَّاشَر', ['I->A (unclear)'])] whisper=0.229 lively=15.9
+     take 2: bad=2 [('بِتِطْلَع', ['I->A (unclear)']), ('سِتَّاشَر', ['dropped I', 'A->U'])] whisper=0.183 lively=14.4
+     take 3: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->A (unclear)']), ('سِتَّاشَر', ['dropped I'])] whisper=0.054 lively=15.7
+     take 4: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('سِتَّاشَر', ['dropped I'])] whisper=0.129 lively=16.5
+     take 5: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('سِتَّاشَر', ['dropped I', 'A->U'])] whisper=0.156 lively=16.5
+     take 6: bad=2 [('بِتِطْلَع', ['I->A (unclear)', 'I->U (unclear)']), ('سِتَّاشَر', ['dropped I', 'A->U'])] whisper=0.027 lively=17.2
+     take 7: bad=3 [('بِتِطْلَع', ['I->O (unclear)']), ('سِتَّاشَر', ['dropped I']), ('كُلّ', ['extra vowel I'])] whisper=0.000 lively=14.7
+     take 8: bad=2 [('بِتِطْلَع', ['I->A (unclear)', 'I->A (unclear)']), ('سِتَّاشَر', ['dropped I', 'A->U'])] whisper=0.054 lively=15.7
+   => BEST bad=2 [(2, 'بِتِطْلَع', ['I->A (unclear)', 'I->U (unclear)']), (3, 'سِتَّاشَر', ['dropped I', 'A->U'])] whisper=0.027 (8 takes)  <-- CHECK
+      say: وِبِيْشُوفُوا الشَّمْس بتطلع ستاشر مَرَّة كُلّ يُوم!
+      heard: و بيشوفوا الشمس بتطلع ستاشر مرة كل يوم
+      phones: u b iː ʃ uː f u ʃ e m s p a t u t l a s t oː ʃ u r m o r r a k u l l i j uː m
+[5] P/Mohammed: بس لما بيرجعوا… طولهم بيرجع زي ما كان بعد كام يوم.
+     take 1: bad=2 [('بَسّ', ['extra vowel e']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)'])] whisper=0.062 lively=9.3
+     take 2: bad=3 [('بَسّ', ['dropped A']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U'])] whisper=0.042 lively=14.8
+     take 3: bad=3 [('بَسّ', ['extra vowel E']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('بِيِرْجَع', ['dropped I*'])] whisper=0.062 lively=11.6
+     take 4: bad=2 [('بَسّ', ['extra vowel I']), ('بِيِرْجَعُوا', ['dropped U'])] whisper=0.062 lively=10.4
+     take 5: bad=2 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)']), ('طُولُهُم', ['dropped U'])] whisper=0.083 lively=14.8
+     take 6: bad=3 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U']), ('بِيِرْجَع', ['dropped I*'])] whisper=0.083 lively=12.7
+     take 7: bad=3 [('بَسّ', ['extra vowel e']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('زَيّ', ['extra vowel A'])] whisper=0.021 lively=10.7
+     take 8: bad=3 [('بَسّ', ['extra vowel I']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)']), ('طُولُهُم', ['dropped U'])] whisper=0.062 lively=13.7
+   => BEST bad=2 [(2, 'بِيِرْجَعُوا', ['U->W (vowel heard as consonant)']), (3, 'طُولُهُم', ['dropped U'])] whisper=0.083 (8 takes)  <-- CHECK
+      say: بَسّ لَمَّا بيرجعوا. طولهم بِيِرْجَع زي مَا كَان بَعْد كَام يُوم.
+      heard: بس لما بيرجعوا طلهم بيرجع زي مكان بعد كم يوم
+      phones: b a s s e l ɛ m ə b i r ɡ aʊ t u l h u m b i j e r ɡ aː z a j iː m e k ɛ n b aː d i k e m j uː m
+[6] E/Mariam: يعني الطول ده… سلفة!
+     take 1: bad=0 [] whisper=0.000 lively=20.9
+     take 2: bad=0 [] whisper=0.000 lively=21.9
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: يَعْنِي الطُّول دَه. سِلْفَة!
+      heard: يعني الطول ده سلفة
+      phones: j a n i t u l d a s e l f a
+TOTAL dur 20.16 s | lines with vowel issues: 4 | worst whisper 0.198
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4687.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 453/527 [00:00<00:00, 4496.88it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4800.14it/s]
+[1] P/Mohammed: ده بيحصل فعلًا… رواد الفضاء بيطولوا كام سانتي هناك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22142.62it/s]
+     take 1: bad=2 [('بِيِحْصَل', ['I->A (unclear)']), ('هِنَاك', ['A->I'])] whisper=0.256 lively=15.0
+     take 2: bad=3 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)', 'dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.298 lively=14.5
+     take 3: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.149 lively=14.7
+     take 4: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('رُوَّاد', ['dropped U'])] whisper=0.341 lively=13.3
+     take 5: bad=3 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)', 'dropped A']), ('رُوَّاد', ['dropped U'])] whisper=0.150 lively=14.0
+     take 6: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.234 lively=16.1
+     take 7: bad=0 [] whisper=0.213 lively=15.2
+     take 8: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped A'])] whisper=0.256 lively=15.0
+   => BEST bad=0 [] whisper=0.213 (8 takes)
+      say: ده بِيِحْصَل فعلا. رُوَّاد الفَضَا بِيْطُولُوا كَام سانتي هِنَاك.
+      heard: دب يحصل فعلاً رواد الفضى بيتولو كامسانتي هناك
+      phones: d a b i j œ h s a l f ɛ l ə n r uː w ɛ d ə l f ɔ d ɔ b i t uː l u k ɛ m s æ n t i h i n eː k
+[3] P/Mohammed: مفيش جاذبية تضغط على ضهرهم… فالفقرات بتتمدد.
+     take 1: bad=2 [('تِضْغَط', ['I->O (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.050 lively=17.5
+     take 2: bad=3 [('تِضْغَط', ['I->U (unclear)']), ('عَلَى', ['A->O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.150 lively=15.6
+     take 3: bad=2 [('جَاذْبِيَّة', ['extra vowel I']), ('تِضْغَط', ['I->O (unclear)'])] whisper=0.000 lively=14.9
+     take 4: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.100 lively=15.5
+     take 5: bad=3 [('تِضْغَط', ['I->O (unclear)']), ('ضَهْرُهُم', ['dropped A*']), ('بِتِتْمَدِّد', ['extra vowel A'])] whisper=0.150 lively=14.8
+     take 6: bad=5 [('مَفِيش', ['dropped A']), ('جَاذْبِيَّة', ['extra vowel e']), ('تِضْغَط', ['I->U (unclear)']), ('ضَهْرُهُم', ['dropped U']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.050 lively=14.8
+     take 7: bad=3 [('تِضْغَط', ['I->O (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)']), ('بِتِتْمَدِّد', ['extra vowel e'])] whisper=0.225 lively=15.4
+     take 8: bad=4 [('جَاذْبِيَّة', ['extra vowel I']), ('تِضْغَط', ['I->U (unclear)']), ('ضَهْرُهُم', ['extra vowel O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=15.4
+   => BEST bad=1 [(2, 'تِضْغَط', ['I->U (unclear)'])] whisper=0.1 (8 takes)  <-- CHECK
+      say: مفيش جاذبية تضغط على ضَهْرُهُم. فَالفَءَرَات بتتمدد.
+      heard: مفيش جزبي تدغط على ضهرهم فالفقرات بتتمدد
+      phones: m ɛ f iː dʒ ɡ a z b eː t u d ʁ a t a l a d a h r uː h ʊ m f a l f ɔ a r ɔ d b ə t i t m ɛ d i t
+[4] P/Mohammed: وبيشوفوا الشمس بتطلع ستاشر مرة كل يوم!
+     take 1: bad=1 [('بِتِطْلَع', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.032 lively=15.0
+     take 2: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 lively=13.7
+     take 3: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('سِتَّاشَر', ['dropped I'])] whisper=0.000 lively=14.2
+     take 4: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('سِتَّاشَر', ['dropped I', 'A->U'])] whisper=0.000 lively=17.9
+     take 5: bad=2 [('بِتِطْلَع', ['I->A (unclear)', 'I->O (unclear)']), ('سِتَّاشَر', ['dropped I'])] whisper=0.032 lively=16.3
+     take 6: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('سِتَّاشَر', ['dropped I', 'A->U'])] whisper=0.156 lively=15.2
+     take 7: bad=1 [('سِتَّاشَر', ['dropped I'])] whisper=0.000 lively=15.4
+     take 8: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->A (unclear)'])] whisper=0.165 lively=14.6
+   => BEST bad=1 [(3, 'سِتَّاشَر', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِبِيْشُوفُوا الشمس بِتِطْلَع ستاشر مَرَّة كُلّ يُوم!
+      heard: وبيشوفوا الشمس بتطلع 16 مرة كل يوم
+      phones: w y b iː ʃ uː f uː ʃ ɛ m s ə b ə t ɯ t l a s t a ʃ o r m a r r a k ʊ l l y j uː n
+[5] P/Mohammed: بس لما بيرجعوا… طولهم بيرجع زي ما كان بعد كام يوم.
+     take 1: bad=2 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)']), ('طُولُهُم', ['dropped U'])] whisper=0.042 lively=13.2
+     take 2: bad=2 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U'])] whisper=0.062 lively=11.3
+     take 3: bad=2 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U'])] whisper=0.083 lively=14.4
+     take 4: bad=3 [('بَسّ', ['extra vowel I']), ('بِيِرْجَعُوا', ['dropped I*', 'U->W (vowel heard as consonant)']), ('طُولُهُم', ['dropped U'])] whisper=0.083 lively=13.4
+     take 5: bad=3 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U']), ('زَيّ', ['extra vowel A'])] whisper=0.083 lively=15.2
+     take 6: bad=4 [('بَسّ', ['extra vowel I']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U']), ('بِيِرْجَع', ['dropped I*'])] whisper=0.083 lively=13.0
+     take 7: bad=3 [('بِيِرْجَعُوا', ['dropped I*', 'U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U']), ('كَان', ['dropped A'])] whisper=0.083 lively=19.9
+     take 8: bad=3 [('بَسّ', ['extra vowel E']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U'])] whisper=0.042 lively=16.2
+   => BEST bad=2 [(2, 'بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), (3, 'طُولُهُم', ['dropped U'])] whisper=0.083 (8 takes)  <-- CHECK
+      say: بَسّ لما بيرجعوا. طولهم بيرجع زَيّ مَا كَان بَعْد كَام يُوم.
+      heard: بس لما بيرجعوا طلهم بيرجع زي مكان بعد كم يوم
+      phones: m a s t e l ə m ə b iː r a ɡ aʊ t ʊ l h ʊ m b i r ɡ a z aɪ j iː m eː k ɛ n b a d i k a m uː m
+TOTAL dur 19.86 s | lines with vowel issues: 3 | worst whisper 0.213
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4825.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 465/527 [00:00<00:00, 4635.56it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4690.57it/s]
+[3] P/Mohammed: مفيش جاذبية تضغط على ضهرهم… فالفقرات بتتمدد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27380.83it/s]
+     take 1: bad=2 [('تِضْغَط', ['I->O (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.025 lively=16.3
+     take 2: bad=3 [('مَفِيش', ['dropped A']), ('تِضْغَط', ['I->U (unclear)']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.150 lively=13.5
+     take 3: bad=1 [('تِضْغَط', ['I->O (unclear)'])] whisper=0.050 lively=14.6
+     take 4: bad=4 [('جَاذْبِيَّة', ['extra vowel I']), ('تِضْغَط', ['I->O (unclear)']), ('ضَهْرُهُم', ['extra vowel O']), ('بِتِتْمَدِّد', ['extra vowel E'])] whisper=0.050 lively=14.1
+     take 5: bad=5 [('جَاذْبِيَّة', ['extra vowel e']), ('تِضْغَط', ['I->O (unclear)']), ('ضَهْرُهُم', ['extra vowel O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)']), ('بِتِتْمَدِّد', ['dropped I'])] whisper=0.025 lively=14.1
+     take 6: bad=4 [('تِضْغَط', ['I->U (unclear)']), ('عَلَى', ['A->O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِتِتْمَدِّد', ['dropped I'])] whisper=0.125 lively=14.1
+     take 7: bad=4 [('تِضْغَط', ['I->O (unclear)']), ('عَلَى', ['A->O']), ('ضَهْرُهُم', ['extra vowel O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.125 lively=15.6
+     take 8: bad=5 [('جَاذْبِيَّة', ['extra vowel I']), ('تِضْغَط', ['I->O (unclear)']), ('ضَهْرُهُم', ['dropped U']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)']), ('بِتِتْمَدِّد', ['extra vowel I'])] whisper=0.100 lively=15.4
+   => BEST bad=1 [(2, 'تِضْغَط', ['I->O (unclear)'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: مفيش جَاذْبِيَّة تِضْغَط على ضهرهم. فَالفَءَرَات بتتمدد.
+      heard: مفيش جزبية تضغط على ظهروهم فالفقارات بتمدد
+      phones: m a f i dʒ ɡ a z b e j a t o d ʁ a t a l a d ɑ h r uː h u f a l f ɔ ʔ ɑ r ɔ d b i t e m a d d i t
+[4] P/Mohammed: وبيشوفوا الشمس بتطلع ستاشر مرة كل يوم!
+     take 1: bad=1 [('بِتِطْلَع', ['I->O (unclear)'])] whisper=0.032 lively=13.4
+     take 2: bad=0 [] whisper=0.000 lively=15.9
+     take 3: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('سِتَّاشَر', ['I->U (unclear)'])] whisper=0.197 lively=15.1
+     take 4: bad=3 [('بِتِطْلَع', ['I->U (unclear)']), ('سِتَّاشَر', ['dropped I', 'A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.000 lively=16.9
+     take 5: bad=3 [('بِتِطْلَع', ['I->A (unclear)', 'extra vowel A']), ('سِتَّاشَر', ['dropped I']), ('كُلّ', ['extra vowel I'])] whisper=0.197 lively=14.7
+     take 6: bad=2 [('بِتِطْلَع', ['I->A (unclear)', 'extra vowel A']), ('سِتَّاشَر', ['dropped I'])] whisper=0.339 lively=14.2
+     take 7: bad=2 [('بِتِطْلَع', ['I->A (unclear)', 'I->U (unclear)']), ('سِتَّاشَر', ['dropped I'])] whisper=0.000 lively=14.2
+     take 8: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('سِتَّاشَر', ['dropped I'])] whisper=0.258 lively=17.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِبِيْشُوفُوا الشَّمْس بتطلع سِتَّاشَر مَرَّة كُلّ يُوم!
+      heard: وبيشوفوا الشمس بتطلع 16 مرة كل يوم
+      phones: w u b i ʃ uː f u ʃ ɛ m s e b t ɯ t l a s e t a ʃ a r m o r r a k u l l i uː m
+[5] P/Mohammed: بس لما بيرجعوا… طولهم بيرجع زي ما كان بعد كام يوم.
+     take 1: bad=3 [('بَسّ', ['extra vowel E']), ('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)']), ('طُولُهُم', ['dropped U'])] whisper=0.083 lively=11.8
+     take 2: bad=3 [('بَسّ', ['extra vowel I']), ('بِيِرْجَعُوا', ['dropped U']), ('طُولُهُم', ['dropped U'])] whisper=0.021 lively=13.4
+     take 3: bad=2 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U'])] whisper=0.042 lively=13.9
+     take 4: bad=2 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U'])] whisper=0.042 lively=13.8
+     take 5: bad=4 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('طُولُهُم', ['dropped U']), ('بِيِرْجَع', ['dropped I*']), ('زَيّ', ['extra vowel A'])] whisper=0.146 lively=10.9
+     take 6: bad=1 [('بِيِرْجَعُوا', ['dropped I*', 'U->W (vowel heard as consonant)'])] whisper=0.083 lively=11.5
+     take 7: bad=3 [('بِيِرْجَعُوا', ['dropped I*', 'U->W (vowel heard as consonant)']), ('طُولُهُم', ['dropped U']), ('زَيّ', ['extra vowel e'])] whisper=0.062 lively=13.8
+     take 8: bad=1 [('بِيِرْجَعُوا', ['U->W (vowel heard as consonant)'])] whisper=0.204 lively=14.7
+   => BEST bad=1 [(2, 'بِيِرْجَعُوا', ['dropped I*', 'U->W (vowel heard as consonant)'])] whisper=0.083 (8 takes)  <-- CHECK
+      say: بَسّ لما بيرجعوا. طُولُهُم بِيِرْجَع زَيّ ما كَان بَعْد كَام يُوم.
+      heard: بس لما بيرجعوا طلهم بيرجع زي مكان بعد كم يوم
+      phones: b a s s i l a m a b i r ɡ aʊ t uː l uː h ʊ m b iː r ɡ a z aɪ j i m e k eː n b aː d i k a m iː uː n
+TOTAL dur 20.03 s | lines with vowel issues: 2 | worst whisper 0.213
