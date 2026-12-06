@@ -1,0 +1,162 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5621.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 399/527 [00:00<00:00, 3975.23it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4816.58it/s]
+[0] E/Mariam: هعيش على المريخ… وأعمل عيد ميلادي هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20817.11it/s]
+     take 1: bad=3 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.081 lively=17.6
+     take 2: bad=3 [('المِرِّيخ', ['I->A (unclear)', 'interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.027 lively=16.1
+     take 3: bad=3 [('هَعِيش', ['dropped I*']), ('وِأَعْمِل', ['dropped I*']), ('عِيد', ['I->A (unclear)'])] whisper=0.054 lively=14.1
+     take 4: bad=2 [('هَعِيش', ['dropped A', 'dropped I*']), ('المِرِّيخ', ['I->A (unclear)'])] whisper=0.054 lively=19.4
+     take 5: bad=2 [('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.027 lively=18.1
+     take 6: bad=3 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['interdental th/dh (not Egyptian)']), ('هِنَاك', ['dropped I'])] whisper=0.054 lively=15.9
+     take 7: bad=3 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['I->A (unclear)']), ('عِيد', ['I->A (unclear)'])] whisper=0.054 lively=19.2
+     take 8: bad=3 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)'])] whisper=0.081 lively=15.0
+   => BEST bad=2 [(0, 'هَعِيش', ['dropped A', 'dropped I*']), (2, 'المِرِّيخ', ['I->A (unclear)'])] whisper=0.054 (8 takes)  <-- CHECK
+      say: هَعِيش عَلَى المريخ. وِأَعْمِل عيد ميلادي هِنَاك!
+      heard: هايش على المريخ وأعمل عيد ملادي هناك
+      phones: h ʃ a l a a l m a r iː χ w u ʔ aː m i l a iː d m i l eː d i h i n eː k
+[1] P/Mohammed: هتستنى كتير… سنة المريخ تقريبًا سنتين من سنينا.
+     take 1: bad=1 [('سِنِينَّا', ['I->A (unclear)'])] whisper=0.023 lively=13.9
+     take 2: bad=1 [('سِنِينَّا', ['I->A (unclear)'])] whisper=0.023 lively=12.8
+     take 3: bad=0 [] whisper=0.000 lively=15.6
+     take 4: bad=0 [] whisper=0.045 lively=14.3
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: هَتِسْتَنَّى كِتِير. سَنَة المِرِّيخ تَقْرِيبًا سَنْتِين من سِنِينَّا.
+      heard: هتستنى كتير سنة المريخ تقريباً سنتين من سنيننا
+      phones: h a t e s t a n n e k i t iː r s ɛ n a t i l m e r r iː x t a q r iː b ə n s e n t iː n m i n s i n iː n e
+[2] E/Mariam: يعني عيد ميلادي كل سنتين؟!
+     take 1: bad=0 [] whisper=0.000 lively=20.7
+     take 2: bad=2 [('عِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel A'])] whisper=0.042 lively=18.3
+     take 3: bad=1 [('عِيد', ['dropped I*'])] whisper=0.000 lively=11.4
+     take 4: bad=1 [('عِيد', ['dropped I*'])] whisper=0.042 lively=20.2
+     take 5: bad=2 [('عِيد', ['dropped I*']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.042 lively=14.9
+     take 6: bad=1 [('سَنْتِين', ['extra vowel A'])] whisper=0.000 lively=17.8
+     take 7: bad=2 [('عِيد', ['I->A (unclear)']), ('كُلّ', ['extra vowel A'])] whisper=0.042 lively=21.1
+     take 8: bad=1 [('سَنْتِين', ['extra vowel A'])] whisper=0.083 lively=17.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يَعْنِي عِيد مِيلَادِي كُلّ سَنْتِين؟
+      heard: يعني عيد ميلادي كل سنتين
+      phones: j aː n j a ʕ i d m i l eː d i k u l l s a n t iː n
+[3] P/Mohammed: آه… بس هتنط أعلى بمرتين ونص، عشان الجاذبية هناك أضعف.
+     take 1: bad=2 [('بَسّ', ['extra vowel A']), ('هَتْنُطّ', ['extra vowel U'])] whisper=0.120 lively=13.6
+     take 2: bad=2 [('هَتْنُطّ', ['extra vowel e']), ('بِمَرَّتِين', ['I->U (unclear)'])] whisper=0.100 lively=15.9
+     take 3: bad=1 [('بِمَرَّتِين', ['A->U', 'dropped A*'])] whisper=0.120 lively=13.5
+     take 4: bad=1 [('هَتْنُطّ', ['extra vowel U'])] whisper=0.223 lively=14.4
+     take 5: bad=2 [('آه', ['dropped A']), ('بِمَرَّتِين', ['extra vowel U'])] whisper=0.120 lively=16.5
+     take 6: bad=1 [('بِمَرَّتِين', ['dropped A*'])] whisper=0.203 lively=13.0
+     take 7: bad=1 [('بِمَرَّتِين', ['I->U (unclear)'])] whisper=0.100 lively=15.2
+     take 8: bad=3 [('أَعْلَى', ['A->O']), ('بِمَرَّتِين', ['A->U', 'dropped A*']), ('الجَاذْبِيَّة', ['extra vowel e'])] whisper=0.120 lively=14.2
+   => BEST bad=1 [(4, 'بِمَرَّتِين', ['I->U (unclear)'])] whisper=0.1 (8 takes)  <-- CHECK
+      say: آه. بَسّ هتنط أَعْلَى بِمَرَّتِين وِنُصّ، عَشَان الجَاذْبِيَّة هِنَاك أَضْعَف.
+      heard: بس هتنط أعلى بمرطين ونص عشان الجزبية هناك أضعف
+      phones: a b e s s a h a t n u t aː l e b u m a r r a t iː n u n u s a ʃ e n i ɡ e z b iː e h i n e k a d a f
+[4] P/Mohammed: واليوم هناك أطول من يومنا بحوالي أربعين دقيقة.
+     take 1: bad=2 [('أَرْبِعِين', ['I->A (unclear)']), ('دِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.026 lively=10.5
+     take 2: bad=2 [('أَرْبِعِين', ['I->A (unclear)', 'dropped I*']), ('دِقِيقَة', ['dropped I'])] whisper=0.026 lively=13.2
+     take 3: bad=3 [('بِحَوَالِي', ['dropped A']), ('أَرْبِعِين', ['I->A (unclear)', 'dropped I*']), ('دِقِيقَة', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.026 lively=17.6
+     take 4: bad=2 [('أَطْوَل', ['dropped A*']), ('دِقِيقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=18.1
+     take 5: bad=3 [('بِحَوَالِي', ['I->A (unclear)']), ('أَرْبِعِين', ['I->A (unclear)', 'dropped I*']), ('دِقِيقَة', ['dropped I'])] whisper=0.026 lively=16.3
+     take 6: bad=3 [('أَطْوَل', ['extra vowel A']), ('مِن', ['I->A (unclear)']), ('دِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=14.9
+     take 7: bad=1 [('أَرْبِعِين', ['I->A (unclear)', 'dropped I*'])] whisper=0.000 lively=15.9
+     take 8: bad=1 [('دِقِيقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=15.3
+   => BEST bad=1 [(6, 'أَرْبِعِين', ['I->A (unclear)', 'dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِاليُوم هِنَاك أطول من يومنا بحوالي أربعين دقيقة.
+      heard: واليوم هناك أطول من يومنا بحوالي 40 دقيقة
+      phones: w i l iː uː m h i n e k a t uː a l m e n j u m n aː b a ħ a l a r b a n d i iː a
+[5] E/Mariam: يعني نوم زيادة كل يوم… وعيد ميلاد أقل؟ صفقة حلوة!
+     take 1: bad=3 [('زِيَادَة', ['dropped A']), ('وِعِيد', ['I->A (unclear)']), ('أَقَلّ', ['dropped A*'])] whisper=0.149 lively=19.3
+     take 2: bad=5 [('زِيَادَة', ['dropped I']), ('وِعِيد', ['dropped I*']), ('مِيلَاد', ['dropped I', 'dropped A']), ('أَقَلّ', ['dropped A*', 'dropped A*']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.624 lively=19.8
+     take 3: bad=5 [('كُلّ', ['extra vowel A']), ('وِعِيد', ['I->A (unclear)']), ('أَقَلّ', ['dropped A*']), ('صَفْقَة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('حِلْوَة', ['extra vowel U'])] whisper=0.276 lively=21.9
+     take 4: bad=4 [('زِيَادَة', ['dropped A']), ('كُلّ', ['extra vowel A']), ('أَقَلّ', ['dropped A*']), ('حِلْوَة', ['dropped I*'])] whisper=0.127 lively=24.1
+     take 5: bad=3 [('زِيَادَة', ['dropped I']), ('كُلّ', ['extra vowel A']), ('أَقَلّ', ['dropped A*'])] whisper=0.127 lively=23.9
+     take 6: bad=4 [('زِيَادَة', ['dropped A']), ('يُوم', ['dropped U']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)']), ('حِلْوَة', ['dropped I*'])] whisper=0.193 lively=21.7
+     take 7: bad=3 [('زِيَادَة', ['dropped A']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.298 lively=23.3
+     take 8: bad=6 [('كُلّ', ['extra vowel A']), ('وِعِيد', ['dropped I*']), ('مِيلَاد', ['dropped I', 'dropped A']), ('أَقَلّ', ['dropped A*', 'dropped A*']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)']), ('حِلْوَة', ['I->A (unclear)'])] whisper=0.536 lively=22.4
+   => BEST bad=3 [(2, 'زِيَادَة', ['dropped I']), (3, 'كُلّ', ['extra vowel A']), (7, 'أَقَلّ', ['dropped A*'])] whisper=0.127 (8 takes)  <-- CHECK
+      say: يَعْنِي نُوم زيادة كُلّ يُوم. وِعِيد مِيلَاد أقل؟ صفقة حِلْوَة!
+      heard: يعني نوم زيادة كل يوم وعيد ملادقة صفقة حلوة
+      phones: j aː n i n u m z j a d k u a l iː uː m w a i d m i l a d a l s a f ʔ a ħ e l w a
+TOTAL dur 19.97 s | lines with vowel issues: 4 | worst whisper 0.127
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5038.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 401/527 [00:00<00:00, 4007.72it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5004.08it/s]
+[0] E/Mariam: هعيش على المريخ… وأعمل عيد ميلادي هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11785.66it/s]
+     take 1: bad=3 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)'])] whisper=0.054 lively=16.4
+     take 2: bad=3 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)'])] whisper=0.135 lively=13.7
+     take 3: bad=0 [] whisper=0.168 lively=13.0
+     take 4: bad=3 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.054 lively=21.0
+     take 5: bad=3 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.054 lively=26.4
+     take 6: bad=5 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['interdental th/dh (not Egyptian)']), ('وِأَعْمِل', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.054 lively=20.1
+     take 7: bad=4 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['interdental th/dh (not Egyptian)']), ('وِأَعْمِل', ['dropped I*']), ('هِنَاك', ['dropped I'])] whisper=0.216 lively=14.9
+     take 8: bad=2 [('هَعِيش', ['dropped I*']), ('المِرِّيخ', ['dropped I'])] whisper=0.222 lively=16.2
+   => BEST bad=0 [] whisper=0.168 (8 takes)
+      say: هَعِيش عَلَى المِرِّيخ. وِأَعْمِل عِيد ميلادي هِنَاك!
+      heard: ها عيش على المريخ وأعمل عيد ملدي هناك
+      phones: h aː iː ʃ a l a l m i r iː x w i ʔ a m i l a iː d m i l a d i h i n eː k
+[3] P/Mohammed: آه… بس هتنط أعلى بمرتين ونص، عشان الجاذبية هناك أضعف.
+     take 1: bad=0 [] whisper=0.100 lively=14.5
+     take 2: bad=1 [('هَتْنُطّ', ['extra vowel U'])] whisper=0.080 lively=15.4
+     take 3: bad=1 [('بِمَرَّتِين', ['I->U (unclear)'])] whisper=0.120 lively=11.8
+     take 4: bad=1 [('بِمَرَّتِين', ['dropped A*'])] whisper=0.100 lively=12.0
+     take 5: bad=0 [] whisper=0.120 lively=14.6
+   => BEST bad=0 [] whisper=0.12 (5 takes)
+      say: آه. بَسّ هتنط أَعْلَى بِمَرَّتِين وِنُصّ، عَشَان الجَاذْبِيَّة هِنَاك أَضْعَف.
+      heard: بس هتنط على بمرطين ونص عشان الجزبية هناك أضعف
+      phones: a b a s s a h o t m u t aː l a b i m a r o t iː n uː n u s aː ʃ e n i ɡ a z b iː j e h i n e k a b aː f
+[4] P/Mohammed: واليوم هناك أطول من يومنا بحوالي أربعين دقيقة.
+     take 1: bad=1 [('دِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=14.5
+     take 2: bad=1 [('أَطْوَل', ['dropped A*'])] whisper=0.026 lively=18.6
+     take 3: bad=3 [('أَطْوَل', ['dropped A*']), ('مِن', ['I->A (unclear)']), ('دِقِيقَة', ['dropped I'])] whisper=0.000 lively=19.6
+     take 4: bad=2 [('أَطْوَل', ['extra vowel A']), ('أَرْبِعِين', ['I->A (unclear)', 'dropped I*'])] whisper=0.000 lively=29.2
+     take 5: bad=2 [('أَطْوَل', ['extra vowel A']), ('دِقِيقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=13.0
+     take 6: bad=2 [('بِحَوَالِي', ['dropped A']), ('أَرْبِعِين', ['I->A (unclear)', 'dropped I*'])] whisper=0.026 lively=18.6
+     take 7: bad=3 [('مِن', ['I->A (unclear)']), ('أَرْبِعِين', ['I->A (unclear)', 'dropped I*']), ('دِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=16.8
+     take 8: bad=2 [('أَرْبِعِين', ['I->A (unclear)']), ('دِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=13.0
+   => BEST bad=1 [(2, 'أَطْوَل', ['dropped A*'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: وِاليُوم هِنَاك أَطْوَل مِن يُومْنَا بِحَوَالِي أَرْبِعِين دقيقة.
+      heard: واليوم هناك أطول من يومنا بحوال 40 دقيقة
+      phones: w i l j uː m h i n ɛ q a t uː l m i n iː j oː m n a b ħ a ɛ l a r b ɛ iː n d iː ʔ iː
+[5] E/Mariam: يعني نوم زيادة كل يوم… وعيد ميلاد أقل؟ صفقة حلوة!
+     take 1: bad=3 [('كُلّ', ['extra vowel A']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.209 lively=26.5
+     take 2: bad=4 [('كُلّ', ['extra vowel A']), ('وِعِيد', ['dropped I*']), ('مِيلَاد', ['dropped I', 'dropped A']), ('أَقَلّ', ['dropped A*', 'dropped A*'])] whisper=0.431 lively=23.0
+     take 3: bad=5 [('وِعِيد', ['dropped I*']), ('مِيلَاد', ['dropped I']), ('أَقَلّ', ['dropped A*', 'dropped A*']), ('صَفْقَة', ['A->U', 'MSA q (Egyptian says a glottal stop)']), ('حِلْوَة', ['extra vowel U'])] whisper=0.387 lively=21.0
+     take 4: bad=4 [('كُلّ', ['extra vowel A']), ('وِعِيد', ['I->A (unclear)']), ('أَقَلّ', ['dropped A*', 'dropped A*']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.193 lively=23.8
+     take 5: bad=5 [('زِيَادَة', ['dropped A']), ('كُلّ', ['extra vowel A']), ('أَقَلّ', ['dropped A*']), ('صَفْقَة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('حِلْوَة', ['dropped I*'])] whisper=0.387 lively=22.7
+     take 6: bad=3 [('كُلّ', ['extra vowel A', 'extra vowel I']), ('وِعِيد', ['I->A (unclear)']), ('حِلْوَة', ['dropped I*'])] whisper=0.298 lively=20.8
+     take 7: bad=4 [('زِيَادَة', ['dropped I']), ('مِيلَاد', ['dropped A']), ('أَقَلّ', ['dropped A*']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.127 lively=31.9
+     take 8: bad=5 [('كُلّ', ['extra vowel A']), ('وِعِيد', ['I->A (unclear)']), ('مِيلَاد', ['I->A (unclear)', 'dropped A']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)']), ('حِلْوَة', ['extra vowel U'])] whisper=0.253 lively=21.2
+   => BEST bad=3 [(3, 'كُلّ', ['extra vowel A']), (7, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), (8, 'صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.209 (8 takes)  <-- CHECK
+      say: يَعْنِي نُوم زِيَادَة كُلّ يُوم. وِعِيد مِيلَاد أَقَلّ؟ صَفْقَة حِلْوَة!
+      heard: يعني نمزياده كل يوم وعيد ملد أقل صفقة حلوة
+      phones: j aː n i n u m z i a d a k u a l l i j u m w a ʕ i d m i l a d ʔ a q a l s a f q a ħ e l w a
+TOTAL dur 19.5 s | lines with vowel issues: 2 | worst whisper 0.209
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4889.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4059.42it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4723.05it/s]
+[4] P/Mohammed: واليوم هناك أطول من يومنا بحوالي أربعين دقيقة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19117.48it/s]
+     take 1: bad=1 [('دِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=18.3
+     take 2: bad=1 [('أَطْوَل', ['extra vowel U'])] whisper=0.026 lively=16.4
+     take 3: bad=1 [('مِن', ['I->E'])] whisper=0.000 lively=13.0
+     take 4: bad=0 [] whisper=0.026 lively=17.2
+     take 5: bad=2 [('هِنَاك', ['dropped I']), ('دِقِيقَة', ['dropped I'])] whisper=0.000 lively=14.9
+     take 6: bad=0 [] whisper=0.000 lively=13.6
+   => BEST bad=0 [] whisper=0.026 (6 takes)
+      say: وِاليُوم هناك أَطْوَل مِن يومنا بِحَوَالِي أَرْبِعِين دقيقة.
+      heard: واليوم هناك أطول من يومنا بحوال 40 دقيقة
+      phones: w i l j uː m h i n e k a t w a l m i n j u m n a b e ħ a eː l i ɔ r b ɛ iː n d i ʔ iː a
+[5] E/Mariam: يعني نوم زيادة كل يوم… وعيد ميلاد أقل؟ صفقة حلوة!
+     take 1: bad=4 [('زِيَادَة', ['dropped I']), ('كُلّ', ['extra vowel A']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.231 lively=13.5
+     take 2: bad=3 [('كُلّ', ['extra vowel A']), ('وِعِيد', ['dropped I*']), ('حِلْوَة', ['dropped I*'])] whisper=0.193 lively=24.5
+     take 3: bad=3 [('كُلّ', ['extra vowel A']), ('وِعِيد', ['I->A (unclear)']), ('أَقَلّ', ['dropped A*'])] whisper=0.171 lively=21.1
+     take 4: bad=4 [('زِيَادَة', ['dropped I']), ('كُلّ', ['extra vowel A', 'extra vowel I']), ('أَقَلّ', ['dropped A*']), ('حِلْوَة', ['I->A (unclear)'])] whisper=0.424 lively=21.1
+     take 5: bad=4 [('زِيَادَة', ['dropped I']), ('كُلّ', ['extra vowel A']), ('أَقَلّ', ['dropped A*']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.149 lively=25.3
+     take 6: bad=3 [('زِيَادَة', ['dropped I', 'dropped A']), ('كُلّ', ['extra vowel A', 'extra vowel I']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.104 lively=17.4
+     take 7: bad=1 [('كُلّ', ['extra vowel A'])] whisper=0.276 lively=22.0
+     take 8: bad=7 [('زِيَادَة', ['dropped I']), ('كُلّ', ['extra vowel A']), ('وِعِيد', ['dropped I*']), ('مِيلَاد', ['dropped I', 'dropped A']), ('أَقَلّ', ['dropped A*', 'dropped A*']), ('صَفْقَة', ['MSA q (Egyptian says a glottal stop)']), ('حِلْوَة', ['extra vowel U'])] whisper=0.536 lively=25.6
+   => BEST bad=1 [(3, 'كُلّ', ['extra vowel A'])] whisper=0.276 (8 takes)  <-- CHECK
+      say: يَعْنِي نوم زيادة كل يوم. وِعِيد ميلاد أَقَلّ؟ صفقة حِلْوَة!
+      heard: يعني نمزياد كل يوم وعيد ملاد أقل صفق أهلوة
+      phones: j aː ʕ n i n u m z iː j a d a k u a l l i j uː m w ʕ iː d m i l a t ʔ a ʔ a l s a f a ħ e l w
+TOTAL dur 19.81 s | lines with vowel issues: 1 | worst whisper 0.276

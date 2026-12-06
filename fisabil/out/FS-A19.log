@@ -1,0 +1,158 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14348.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4186.01it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4785.68it/s]
+[0] E/Mariam: البرق لو ضربني… خلاص كده؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19185.34it/s]
+     take 1: bad=0 [] whisper=0.000 lively=23.2
+     take 2: bad=2 [('البَرْق', ['extra vowel e']), ('ضَرَبْنِي', ['dropped A*'])] whisper=0.130 lively=28.7
+     take 3: bad=2 [('ضَرَبْنِي', ['dropped A*']), ('كِدَه', ['dropped A'])] whisper=0.130 lively=20.6
+     take 4: bad=1 [('البَرْق', ['extra vowel I'])] whisper=0.043 lively=20.3
+     take 5: bad=2 [('البَرْق', ['extra vowel e']), ('خَلَاص', ['dropped A*'])] whisper=0.187 lively=27.1
+     take 6: bad=1 [('البَرْق', ['extra vowel A'])] whisper=0.087 lively=17.8
+     take 7: bad=2 [('البَرْق', ['extra vowel I']), ('لَو', ['dropped A'])] whisper=0.130 lively=13.9
+     take 8: bad=1 [('البَرْق', ['extra vowel e'])] whisper=0.174 lively=12.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: البَرْق لَو ضَرَبْنِي. خَلَاص كِدَه؟
+      heard: البرق لو ضربني خلاص كده
+      phones: e l b a r ʔ e l aʊ d a r a b n iː x a l a s k i d a
+[1] P/Mohammed: مش شرط… تقريبًا تسعة من كل عشرة بيعيشوا.
+     take 1: bad=0 [] whisper=0.183 lively=14.1
+     take 2: bad=1 [('مِش', ['dropped I'])] whisper=0.318 lively=16.2
+     take 3: bad=4 [('مِش', ['dropped I']), ('مِن', ['dropped I']), ('عَشَرَة', ['extra vowel A']), ('بِيْعِيشُوا', ['dropped U'])] whisper=0.318 lively=14.0
+     take 4: bad=3 [('مِش', ['dropped I']), ('شَرْط', ['A->U']), ('بِيْعِيشُوا', ['dropped U'])] whisper=0.237 lively=14.8
+     take 5: bad=3 [('مِش', ['dropped I']), ('عَشَرَة', ['dropped A*']), ('بِيْعِيشُوا', ['extra vowel A'])] whisper=0.237 lively=14.4
+     take 6: bad=2 [('مِن', ['I->U (unclear)']), ('بِيْعِيشُوا', ['extra vowel A'])] whisper=0.335 lively=16.7
+     take 7: bad=0 [] whisper=0.237 lively=15.4
+     take 8: bad=1 [('بِيْعِيشُوا', ['dropped I*'])] whisper=0.237 lively=14.4
+   => BEST bad=0 [] whisper=0.183 (8 takes)
+      say: مِش شَرْط. تَقْرِيبًا تِسْعَة مِن كُلّ عَشَرَة بِيْعِيشُوا.
+      heard: من شرط تقريبا تسعة من كل عشر بيعيشه
+      phones: m i ʃ o r t d a q r iː b a n t e s aː m i n k u l l a ʔ a ʃ ɑ r a b i iː ʃ uː
+[2] E/Mariam: بجد؟! طب وبيبقى فيه أثر؟
+     take 1: bad=1 [('بِجَدّ', ['dropped I'])] whisper=0.238 lively=21.2
+     take 2: bad=3 [('وِبِيِبْقَى', ['dropped I', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('فِيه', ['interdental th/dh (not Egyptian)']), ('أَثَر', ['dropped A*'])] whisper=0.490 lively=24.8
+     take 3: bad=1 [('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.238 lively=19.9
+     take 4: bad=1 [('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.190 lively=24.9
+     take 5: bad=3 [('بِجَدّ', ['dropped I']), ('وِبِيِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('أَثَر', ['dropped A*'])] whisper=0.429 lively=25.1
+     take 6: bad=1 [('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.238 lively=27.5
+     take 7: bad=3 [('بِجَدّ', ['dropped I']), ('وِبِيِبْقَى', ['dropped I']), ('أَثَر', ['dropped A*'])] whisper=0.586 lively=21.9
+     take 8: bad=2 [('بِجَدّ', ['dropped I']), ('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.586 lively=26.3
+   => BEST bad=1 [(3, 'فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.19 (8 takes)  <-- CHECK
+      say: بجد؟ طب وبيبقى فِيه أثر؟
+      heard: بجد طبوا بيبقى فيه أصر
+      phones: b e ɡ a d d t a b u b iː b a θ iː ʔ a s a r
+[3] P/Mohammed: ساعات بيسيب رسمة على الجلد… شبه ورق الشجر.
+     take 1: bad=2 [('شِبْه', ['dropped I']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 lively=13.8
+     take 2: bad=2 [('شِبْه', ['extra vowel A']), ('وَرَق', ['dropped A*'])] whisper=0.160 lively=13.0
+     take 3: bad=4 [('عَلَى', ['dropped A']), ('شِبْه', ['extra vowel A']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)']), ('الشَّجَر', ['dropped A*'])] whisper=0.210 lively=12.3
+     take 4: bad=2 [('عَلَى', ['dropped A']), ('شِبْه', ['extra vowel A'])] whisper=0.160 lively=13.3
+     take 5: bad=1 [('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.160 lively=12.5
+     take 6: bad=4 [('سَاعَات', ['dropped A']), ('شِبْه', ['I->A (unclear)']), ('وَرَق', ['dropped A*']), ('الشَّجَر', ['dropped A*'])] whisper=0.185 lively=14.6
+     take 7: bad=3 [('سَاعَات', ['dropped A']), ('عَلَى', ['dropped A']), ('شِبْه', ['dropped I', 'extra vowel E'])] whisper=0.210 lively=12.3
+     take 8: bad=2 [('عَلَى', ['dropped A']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.505 lively=12.9
+   => BEST bad=1 [(6, 'وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.16 (8 takes)  <-- CHECK
+      say: سَاعَات بِيْسِيب رَسْمَة عَلَى الجلد. شِبْه وَرَق الشجر.
+      heard: ساعد بيصيب رسم على الجلد شبه ورق الشجر
+      phones: s a a d b iː s iː b r ɔ s m aː l e ɡ ɪ l d ʃ ɪ b w ɔ r o q ʃ ɔ ɡ ɔ r
+[4] P/Mohammed: وفيه حارس غابات أمريكاني اتضرب بالبرق سبع مرات… وعاش.
+     take 1: bad=3 [('اِتْضَرَب', ['I->O']), ('بِالبَرْق', ['MSA q (Egyptian says a glottal stop)']), ('مَرَّات', ['dropped A*'])] whisper=0.043 lively=13.9
+     take 2: bad=1 [('أَمْرِيكَانِي', ['dropped A*'])] whisper=0.224 lively=14.4
+     take 3: bad=1 [('اِتْضَرَب', ['I->U'])] whisper=0.245 lively=14.5
+     take 4: bad=3 [('اِتْضَرَب', ['I->A']), ('بِالبَرْق', ['extra vowel e']), ('وِعَاش', ['extra vowel e'])] whisper=0.098 lively=15.3
+     take 5: bad=0 [] whisper=0.208 lively=13.3
+     take 6: bad=1 [('اِتْضَرَب', ['dropped A*', 'extra vowel O'])] whisper=0.144 lively=15.4
+     take 7: bad=2 [('اِتْضَرَب', ['I->U']), ('مَرَّات', ['dropped A*'])] whisper=0.085 lively=14.3
+     take 8: bad=2 [('اِتْضَرَب', ['I->O']), ('بِالبَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.144 lively=20.0
+   => BEST bad=0 [] whisper=0.208 (8 takes)
+      say: وِفِيه حَارِس غابات أمريكاني اتضرب بِالبَرْق سبع مَرَّات. وعاش.
+      heard: وفي حار السغبات أمريكاني الضرب بالبرق 7 مرات وعيش
+      phones: w u f iː h ɛ r i s t ʁ e b e t e m b r i k e n iː d o r o b i l b o r s a b aː m o r r o t w a ʃ
+[5] E/Mariam: سبع مرات؟! ده البرق بقى حافظ عنوانه!
+     take 1: bad=2 [('مَرَّات', ['A->U']), ('حَافِظ', ['interdental th/dh (not Egyptian)', 'I->A (unclear)'])] whisper=0.247 lively=14.9
+     take 2: bad=2 [('حَافِظ', ['dropped A*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.348 lively=16.8
+     take 3: bad=3 [('مَرَّات', ['A->U']), ('حَافِظ', ['dropped A*', 'dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.257 lively=23.1
+     take 4: bad=4 [('مَرَّات', ['dropped A*', 'A->U']), ('بَقَى', ['dropped A*']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.257 lively=22.4
+     take 5: bad=4 [('سَبَع', ['A->O']), ('مَرَّات', ['A->U']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.558 lively=22.1
+     take 6: bad=3 [('مَرَّات', ['dropped A*']), ('حَافِظ', ['dropped A*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.316 lively=15.3
+     take 7: bad=2 [('البَرْق', ['extra vowel e']), ('حَافِظ', ['dropped A*'])] whisper=0.257 lively=19.1
+     take 8: bad=4 [('مَرَّات', ['dropped A*', 'A->U']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['U->A (unclear)'])] whisper=0.544 lively=23.2
+   => BEST bad=2 [(1, 'مَرَّات', ['A->U']), (5, 'حَافِظ', ['interdental th/dh (not Egyptian)', 'I->A (unclear)'])] whisper=0.247 (8 takes)  <-- CHECK
+      say: سَبَع مَرَّات؟ دَه البَرْق بَقَى حَافِظ عِنْوَانُه!
+      heard: 7 مرات. دلبرق بأحافظ عنوانه
+      phones: s a v a m a r r u d a l b a b a ʔ a ħ a θ a s e n w e n u
+TOTAL dur 17.22 s | lines with vowel issues: 3 | worst whisper 0.247
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5307.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 487/527 [00:00<00:00, 4869.25it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5180.74it/s]
+[2] E/Mariam: بجد؟! طب وبيبقى فيه أثر؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15547.09it/s]
+     take 1: bad=2 [('وِبِيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.490 lively=23.0
+     take 2: bad=0 [] whisper=0.190 lively=26.2
+     take 3: bad=0 [] whisper=0.586 lively=17.8
+     take 4: bad=0 [] whisper=0.681 lively=21.9
+     take 5: bad=1 [('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.190 lively=23.5
+     take 6: bad=2 [('وِبِيِبْقَى', ['dropped I']), ('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.238 lively=24.1
+     take 7: bad=1 [('وِبِيِبْقَى', ['dropped I', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.490 lively=27.2
+     take 8: bad=2 [('فِيه', ['interdental th/dh (not Egyptian)']), ('أَثَر', ['dropped A*'])] whisper=0.538 lively=16.3
+   => BEST bad=0 [] whisper=0.19 (8 takes)
+      say: بِجَدّ؟ طَب وبيبقى فيه أَثَر؟
+      heard: بجد طبوا بيبقى في أسر
+      phones: b i ɡ a d t a b b iː b ʔ a f iː ʔ a s a r
+[3] P/Mohammed: ساعات بيسيب رسمة على الجلد… شبه ورق الشجر.
+     take 1: bad=2 [('عَلَى', ['dropped A']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.245 lively=12.7
+     take 2: bad=3 [('شِبْه', ['dropped I']), ('وَرَق', ['dropped A*']), ('الشَّجَر', ['dropped A*'])] whisper=0.210 lively=12.2
+     take 3: bad=1 [('الشَّجَر', ['dropped A*'])] whisper=0.295 lively=14.4
+     take 4: bad=2 [('شِبْه', ['dropped I']), ('وَرَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.295 lively=13.4
+     take 5: bad=1 [('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.430 lively=16.5
+     take 6: bad=3 [('سَاعَات', ['dropped A']), ('عَلَى', ['dropped A']), ('شِبْه', ['I->A (unclear)'])] whisper=0.160 lively=12.6
+     take 7: bad=3 [('عَلَى', ['dropped A']), ('الجِلْد', ['extra vowel I']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.185 lively=15.4
+     take 8: bad=2 [('وَرَق', ['dropped A*']), ('الشَّجَر', ['dropped A*'])] whisper=0.160 lively=11.2
+   => BEST bad=1 [(7, 'الشَّجَر', ['dropped A*'])] whisper=0.295 (8 takes)  <-- CHECK
+      say: سَاعَات بِيْسِيب رَسْمَة على الجلد. شِبْه ورق الشَّجَر.
+      heard: ساعد بيسي برسمة على الجلد شبهورق شجر
+      phones: s a a d b iː s iː b r o s m aː l ɡ i l d ʃ e b h uː a r ɛ ʃ o ɡ r
+[5] E/Mariam: سبع مرات؟! ده البرق بقى حافظ عنوانه!
+     take 1: bad=3 [('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.247 lively=14.9
+     take 2: bad=2 [('حَافِظ', ['dropped A*', 'dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.172 lively=13.2
+     take 3: bad=1 [('البَرْق', ['extra vowel I'])] whisper=0.392 lively=24.5
+     take 4: bad=2 [('حَافِظ', ['dropped A*', 'dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.257 lively=23.0
+     take 5: bad=2 [('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('حَافِظ', ['dropped I*'])] whisper=0.138 lively=17.9
+     take 6: bad=2 [('البَرْق', ['extra vowel I']), ('حَافِظ', ['I->A (unclear)'])] whisper=0.034 lively=15.6
+     take 7: bad=2 [('بَقَى', ['dropped A*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.392 lively=21.1
+     take 8: bad=1 [('مَرَّات', ['dropped A*', 'A->U'])] whisper=0.755 lively=20.3
+   => BEST bad=1 [(3, 'البَرْق', ['extra vowel I'])] whisper=0.392 (8 takes)  <-- CHECK
+      say: سَبَع مَرَّات؟ دَه البَرْق بَقَى حافظ عنوانه!
+      heard: سبع مروت دبريق بأحافظ عنوانه
+      phones: s a b a m ɔ r oː t d a b a r i b ɔ a x a f ə z ɛ n w eː n ʊ
+TOTAL dur 17.41 s | lines with vowel issues: 2 | worst whisper 0.392
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6265.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 425/527 [00:00<00:00, 4249.21it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5050.17it/s]
+[3] P/Mohammed: ساعات بيسيب رسمة على الجلد… شبه ورق الشجر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14029.32it/s]
+     take 1: bad=3 [('سَاعَات', ['dropped A']), ('عَلَى', ['dropped A']), ('شِبْه', ['dropped I'])] whisper=0.185 lively=15.1
+     take 2: bad=4 [('سَاعَات', ['dropped A']), ('عَلَى', ['dropped A']), ('شِبْه', ['I->A (unclear)']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 lively=13.2
+     take 3: bad=3 [('شِبْه', ['I->E']), ('وَرَق', ['dropped A*']), ('الشَّجَر', ['A->U'])] whisper=0.245 lively=14.2
+     take 4: bad=2 [('الجِلْد', ['extra vowel I']), ('شِبْه', ['I->A (unclear)'])] whisper=0.245 lively=13.1
+     take 5: bad=2 [('شِبْه', ['I->A (unclear)']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.160 lively=13.0
+     take 6: bad=5 [('سَاعَات', ['dropped A']), ('عَلَى', ['dropped A']), ('شِبْه', ['I->A (unclear)']), ('وَرَق', ['MSA q (Egyptian says a glottal stop)']), ('الشَّجَر', ['dropped A*'])] whisper=0.135 lively=12.5
+     take 7: bad=2 [('سَاعَات', ['dropped A']), ('شِبْه', ['extra vowel A'])] whisper=0.210 lively=13.9
+     take 8: bad=1 [('وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.235 lively=12.6
+   => BEST bad=1 [(6, 'وَرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.235 (8 takes)  <-- CHECK
+      say: سَاعَات بيسيب رَسْمَة عَلَى الجلد. شِبْه وَرَق الشَّجَر.
+      heard: ساعد بيصيب رسم على الجلد شب هو رق الشجر
+      phones: s a a d b i s iː b r o s t m aː l e ɡ i l d ʃ e b h u ɑ r o q a ʃ o ɡ ɔ r
+[5] E/Mariam: سبع مرات؟! ده البرق بقى حافظ عنوانه!
+     take 1: bad=3 [('بَقَى', ['dropped A*']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.282 lively=22.2
+     take 2: bad=3 [('البَرْق', ['extra vowel I']), ('حَافِظ', ['dropped A*']), ('عِنْوَانُه', ['I->A (unclear)', 'extra vowel I'])] whisper=0.282 lively=20.9
+     take 3: bad=1 [('البَرْق', ['extra vowel I'])] whisper=0.247 lively=20.3
+     take 4: bad=3 [('دَه', ['interdental th/dh (not Egyptian)']), ('البَرْق', ['extra vowel I']), ('حَافِظ', ['dropped A*'])] whisper=0.227 lively=14.6
+     take 5: bad=4 [('مَرَّات', ['dropped A*', 'A->U']), ('بَقَى', ['dropped A*']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.227 lively=19.7
+     take 6: bad=4 [('مَرَّات', ['A->U']), ('البَرْق', ['extra vowel I']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.282 lively=20.1
+     take 7: bad=4 [('البَرْق', ['extra vowel e']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.257 lively=22.6
+     take 8: bad=3 [('مَرَّات', ['dropped A*']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.257 lively=20.1
+   => BEST bad=1 [(3, 'البَرْق', ['extra vowel I'])] whisper=0.247 (8 takes)  <-- CHECK
+      say: سَبَع مَرَّات؟ ده البرق بقى حافظ عنوانه!
+      heard: 7 مرات دلبرق بقى حفز عنوانه
+      phones: s a b a m a r r oː d d e l b a r i b a a f ə z e n w eː n u
+TOTAL dur 17.42 s | lines with vowel issues: 2 | worst whisper 0.247
