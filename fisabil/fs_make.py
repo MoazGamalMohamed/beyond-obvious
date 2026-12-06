@@ -55,6 +55,13 @@ def check(code):
     for k in ("CAPTION", "PIN"):
         if not getattr(mod, k, ""):
             probs.append(f"publish: {k} missing")
+    try:                                   # warning only: the gate decides, this just saves wasted builds
+        import fs_slips
+        for i, (_, t, _o) in enumerate(ep["lines"]):
+            for w, share, n in fs_slips.risky(t):
+                print(f"  [{code}] line {i}: slip-prone word '{w}' (failed {share:.0%} of {n} takes) - consider rewording")
+    except Exception as e:
+        print("  (slip stats unavailable:", e, ")")
     if probs:
         try:
             import eg_propose
