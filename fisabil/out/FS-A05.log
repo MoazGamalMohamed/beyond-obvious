@@ -1,0 +1,168 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 18931.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5604.50it/s]
+[0] E/Mariam: تايهة في البحر وعطشانة… هشرب من البحر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24586.42it/s]
+     take 1: bad=0 [] whisper=0.057 lively=22.0
+     take 2: bad=3 [('تَايْهَة', ['extra vowel I']), ('فِي', ['interdental th/dh (not Egyptian)']), ('وِعَطْشَانَة', ['A->U'])] whisper=0.203 lively=35.1
+     take 3: bad=0 [] whisper=0.291 lively=18.1
+     take 4: bad=2 [('فِي', ['interdental th/dh (not Egyptian)']), ('وِعَطْشَانَة', ['extra vowel A'])] whisper=0.234 lively=21.9
+     take 5: bad=0 [] whisper=0.117 lively=22.4
+   => BEST bad=0 [] whisper=0.117 (5 takes)
+      say: تايهة فِي البَحْر وِعَطْشَانَة. هَشْرَب مِن البَحْر!
+      heard: تيها في البحر وعطشانة هشرب من البحر
+      phones: d eː h a f ə a l b a x r w aː tʃ oː n h a s r ɔ b m i n l b a r
+[1] P/Mohammed: لو شربت مية البحر… هتعطش أكتر.
+     take 1: bad=1 [('هَتِعْطَش', ['I->A (unclear)'])] whisper=0.107 lively=13.4
+     take 2: bad=2 [('شِرِبْت', ['extra vowel I']), ('هَتِعْطَش', ['I->O (unclear)', 'dropped A*'])] whisper=0.182 lively=10.6
+     take 3: bad=4 [('شِرِبْت', ['I->A (unclear)', 'I->A (unclear)']), ('مَيَّة', ['A->U', 'extra vowel e']), ('هَتِعْطَش', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.107 lively=15.2
+     take 4: bad=4 [('شِرِبْت', ['I->O (unclear)', 'I->O (unclear)']), ('البَحْر', ['extra vowel A']), ('هَتِعْطَش', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.071 lively=14.9
+     take 5: bad=3 [('مَيَّة', ['A->O']), ('هَتِعْطَش', ['I->O (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.071 lively=35.5
+     take 6: bad=2 [('شِرِبْت', ['I->A (unclear)', 'I->O (unclear)']), ('هَتِعْطَش', ['dropped I*'])] whisper=0.071 lively=14.8
+     take 7: bad=2 [('شِرِبْت', ['dropped I', 'extra vowel I']), ('هَتِعْطَش', ['I->A (unclear)'])] whisper=0.214 lively=33.7
+     take 8: bad=2 [('شِرِبْت', ['I->A (unclear)', 'extra vowel A']), ('هَتِعْطَش', ['I->O (unclear)', 'A->U'])] whisper=0.146 lively=15.3
+   => BEST bad=1 [(4, 'هَتِعْطَش', ['I->A (unclear)'])] whisper=0.107 (8 takes)  <-- CHECK
+      say: لَو شِرِبْت مَيَّة البَحْر. هَتِعْطَش أَكْتَر.
+      heard: لو شرب كمية البحر هتعطش أكثر
+      phones: n l aʊ ʃ i r ɪ p k e m a j i t e l b a x r h a t a t a ʃ a k t a r
+[2] E/Mariam: إزاي؟ دي مية!
+     take 1: bad=0 [] whisper=0.755 lively=15.8
+     take 2: bad=1 [('إِزَّاي', ['I->E'])] whisper=0.273 lively=31.9
+     take 3: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.755 lively=15.0
+     take 4: bad=0 [] whisper=0.273 lively=19.3
+     take 5: bad=0 [] whisper=0.182 lively=25.4
+     take 6: bad=0 [] whisper=0.936 lively=21.4
+     take 7: bad=0 [] whisper=0.273 lively=21.4
+     take 8: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.636 lively=30.1
+   => BEST bad=0 [] whisper=0.182 (8 takes)
+      say: إِزَّاي؟ دي مَيَّة!
+      heard: إزاي ديماية
+      phones: e z ɛ d i m ɐ a
+[3] P/Mohammed: فيها ملح كتير… وكليتك عشان تطلّعه، بتصرف مية أكتر من اللي شربتها.
+     take 1: bad=3 [('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)'])] whisper=0.104 lively=15.1
+     take 2: bad=3 [('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->O (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.104 lively=13.6
+     take 3: bad=4 [('وِكِلْيِتَك', ['I->A (unclear)']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)', 'A->U', 'extra vowel U']), ('مَيَّة', ['A->O'])] whisper=0.154 lively=18.0
+     take 4: bad=4 [('عَشَان', ['A->O']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)']), ('مَيَّة', ['dropped A', 'A->O'])] whisper=0.104 lively=14.9
+     take 5: bad=6 [('وِكِلْيِتَك', ['I->E']), ('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)', 'A->U']), ('مَيَّة', ['A->O']), ('شِرِبْتَهَا', ['dropped I'])] whisper=0.067 lively=14.8
+     take 6: bad=6 [('وِكِلْيِتَك', ['I->A (unclear)']), ('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['dropped I']), ('مَيَّة', ['dropped A', 'A->O']), ('شِرِبْتَهَا', ['I->O (unclear)', 'I->O (unclear)'])] whisper=0.121 lively=16.4
+     take 7: bad=5 [('وِكِلْيِتَك', ['I->E']), ('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->A (unclear)']), ('بِتِصْرَف', ['I->U (unclear)', 'dropped A*', 'extra vowel U']), ('مَيَّة', ['A->O'])] whisper=0.067 lively=14.5
+     take 8: bad=5 [('وِكِلْيِتَك', ['I->E']), ('عَشَان', ['A->O']), ('تِطَلَّعُه', ['I->O (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)']), ('شِرِبْتَهَا', ['dropped I', 'dropped I'])] whisper=0.033 lively=14.4
+   => BEST bad=3 [(4, 'عَشَان', ['A->U']), (5, 'تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), (6, 'بِتِصْرَف', ['I->U (unclear)'])] whisper=0.104 (8 takes)  <-- CHECK
+      say: فِيهَا مَلْح كِتِير. وِكِلْيِتَك عَشَان تِطَلَّعُه، بِتِصْرَف مَيَّة أَكْتَر مِن اللِّي شِرِبْتَهَا.
+      heard: فيها ملح كتير وكليتك عشان تطلعوا بتصرف مية أكثر من اللي شربته
+      phones: f iː h a m ɛ l h ɛ k i t iː r w y k i l iː t a k a ʃ ʊ n t ʊ t a l l aʊ b ə t u s r oː f m aɪ a a k t oː r m i n i l iː ʃ ə r ɪ p t ɛ h
+[4] P/Mohammed: يعني كل بُق بيسحب منك مية… لحد ما جسمك ينشف.
+     take 1: bad=3 [('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['I->A (unclear)'])] whisper=0.049 lively=11.5
+     take 2: bad=3 [('بُقّ', ['extra vowel E']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['I->A (unclear)'])] whisper=0.098 lively=12.6
+     take 3: bad=1 [('بُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 lively=11.7
+     take 4: bad=1 [('بُقّ', ['U->E (unclear)'])] whisper=0.098 lively=10.4
+     take 5: bad=4 [('بُقّ', ['extra vowel O']), ('بِيِسْحَب', ['dropped I*']), ('مَيَّة', ['A->O']), ('لِحَدّ', ['extra vowel e'])] whisper=0.073 lively=12.1
+     take 6: bad=3 [('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِسْحَب', ['dropped I*']), ('مَيَّة', ['dropped A'])] whisper=0.000 lively=13.2
+     take 7: bad=3 [('يَعْنِي', ['extra vowel A']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('لِحَدّ', ['dropped I*'])] whisper=0.122 lively=18.6
+     take 8: bad=2 [('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A', 'extra vowel A']), ('مَيَّة', ['A->O'])] whisper=0.198 lively=15.3
+   => BEST bad=1 [(2, 'بُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: يَعْنِي كل بُقّ بيسحب منك مية. لِحَدّ ما جِسْمَك يِنْشَف.
+      heard: يعني كل بق بيسحب منك مي لحد ما جسمك ينشف
+      phones: j a n i k u l ə b ʊ q b iː s h ɛ b m ɪ n d a k m aɪ j l ɛ h a d ə m ɛ ɡ ɪ s m a k j ɪ n ʃ a f
+[5] E/Mariam: بحر كامل قدامي… وهموت من العطش؟!
+     take 1: bad=3 [('بَحْر', ['extra vowel A']), ('قُدَّامِي', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('وِهَمُوت', ['dropped A'])] whisper=0.702 lively=31.2
+     take 2: bad=2 [('قُدَّامِي', ['dropped A*']), ('العَطَش', ['dropped A*'])] whisper=0.000 lively=19.1
+     take 3: bad=4 [('بَحْر', ['extra vowel A']), ('كَامِل', ['dropped I']), ('قُدَّامِي', ['A->I']), ('العَطَش', ['dropped A*'])] whisper=0.069 lively=26.5
+     take 4: bad=2 [('قُدَّامِي', ['MSA q (Egyptian says a glottal stop)']), ('وِهَمُوت', ['dropped A'])] whisper=0.000 lively=13.1
+     take 5: bad=3 [('بَحْر', ['extra vowel e']), ('وِهَمُوت', ['dropped A']), ('العَطَش', ['dropped A*'])] whisper=0.144 lively=15.4
+     take 6: bad=1 [('العَطَش', ['dropped A*'])] whisper=0.034 lively=28.1
+     take 7: bad=1 [('بَحْر', ['extra vowel A'])] whisper=0.247 lively=34.5
+     take 8: bad=0 [] whisper=0.178 lively=12.3
+   => BEST bad=0 [] whisper=0.178 (8 takes)
+      say: بحر كامل قدامي. وِهَمُوت مِن العَطَش؟
+      heard: بحر كامل قدامي وها مت من العطش
+      phones: b a ħ r i k e m i l u d e m u h a m u t m e n l aː t a s
+TOTAL dur 17.64 s | lines with vowel issues: 3 | worst whisper 0.182
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7465.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6886.62it/s]
+[1] P/Mohammed: لو شربت مية البحر… هتعطش أكتر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38395.94it/s]
+     take 1: bad=1 [('هَتِعْطَش', ['extra vowel A'])] whisper=0.182 lively=14.2
+     take 2: bad=1 [('هَتِعْطَش', ['I->O (unclear)', 'A->U'])] whisper=0.254 lively=14.9
+     take 3: bad=1 [('هَتِعْطَش', ['I->A (unclear)'])] whisper=0.071 lively=13.2
+     take 4: bad=2 [('هَتِعْطَش', ['I->O (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.218 lively=28.7
+     take 5: bad=2 [('هَتِعْطَش', ['dropped I*']), ('أَكْتَر', ['dropped A*'])] whisper=0.071 lively=14.1
+     take 6: bad=2 [('هَتِعْطَش', ['I->O (unclear)', 'dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.436 lively=17.3
+     take 7: bad=2 [('هَتِعْطَش', ['I->A (unclear)', 'A->U']), ('أَكْتَر', ['dropped A*'])] whisper=0.289 lively=13.0
+     take 8: bad=3 [('لَو', ['dropped A']), ('شِرِبْت', ['dropped I']), ('هَتِعْطَش', ['dropped I*'])] whisper=0.218 lively=14.1
+   => BEST bad=1 [(4, 'هَتِعْطَش', ['extra vowel A'])] whisper=0.182 (8 takes)  <-- CHECK
+      say: لَو شِرِبْت مَيَّة البَحْر. هَتِعْطَش أَكْتَر.
+      heard: لو شربت ميت البحر هطعتش أكتر
+      phones: l aʊ ʃ e r ɪ p t u m e iː t e l b a x r h a t e a t o ʃ a k t o r
+[3] P/Mohammed: فيها ملح كتير… وكليتك عشان تطلّعه، بتصرف مية أكتر من اللي شربتها.
+     take 1: bad=4 [('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)', 'I->U (unclear)']), ('شِرِبْتَهَا', ['dropped I'])] whisper=0.033 lively=14.9
+     take 2: bad=4 [('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)', 'dropped A*']), ('شِرِبْتَهَا', ['I->O (unclear)', 'I->O (unclear)'])] whisper=0.121 lively=14.7
+     take 3: bad=5 [('وِكِلْيِتَك', ['I->E']), ('تِطَلَّعُه', ['I->O (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->A (unclear)', 'I->U (unclear)', 'dropped A*']), ('مَيَّة', ['A->O']), ('شِرِبْتَهَا', ['dropped I', 'dropped I'])] whisper=0.050 lively=15.1
+     take 4: bad=5 [('عَشَان', ['A->U']), ('تِطَلَّعُه', ['dropped I*', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)']), ('مَيَّة', ['A->O']), ('شِرِبْتَهَا', ['I->O (unclear)', 'I->O (unclear)'])] whisper=0.121 lively=18.1
+     take 5: bad=4 [('وِكِلْيِتَك', ['I->E']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)', 'A->U']), ('مَيَّة', ['A->O'])] whisper=0.067 lively=19.8
+     take 6: bad=4 [('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->O (unclear)']), ('بِتِصْرَف', ['I->U (unclear)']), ('مَيَّة', ['dropped A', 'A->O'])] whisper=0.138 lively=20.8
+     take 7: bad=7 [('وِكِلْيِتَك', ['I->A (unclear)']), ('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->O (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)', 'A->U']), ('مَيَّة', ['A->O']), ('أَكْتَر', ['dropped A*']), ('شِرِبْتَهَا', ['dropped I'])] whisper=0.050 lively=14.0
+     take 8: bad=5 [('وِكِلْيِتَك', ['I->E']), ('عَشَان', ['A->O']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)']), ('شِرِبْتَهَا', ['I->O (unclear)', 'I->O (unclear)'])] whisper=0.158 lively=14.6
+   => BEST bad=4 [(4, 'عَشَان', ['A->U']), (5, 'تِطَلَّعُه', ['I->O (unclear)']), (6, 'بِتِصْرَف', ['I->U (unclear)']), (7, 'مَيَّة', ['dropped A', 'A->O'])] whisper=0.138 (8 takes)  <-- CHECK
+      say: فِيهَا مَلْح كِتِير. وِكِلْيِتَك عشان تطلعه، بِتِصْرَف مية أكتر مِن اللي شِرِبْتَهَا.
+      heard: فيها مالحة كتير وكليتك عشان تطلعوا بتصرف مياه أكثر من اللي شربتها
+      phones: f iː h ɛ m ɛ l h ɛ k i t iː r w y k i l j eː t a k a ʃ ʊ n t ɔ t ɔ l aʊ d ʊ t ʊ s r ɔ f m ɔɨ j ɔ a k t ɔ r m ɪ n ɪ l i ʃ e r ɪ p d ɛ
+[4] P/Mohammed: يعني كل بُق بيسحب منك مية… لحد ما جسمك ينشف.
+     take 1: bad=3 [('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['I->A (unclear)', 'extra vowel A'])] whisper=0.073 lively=12.8
+     take 2: bad=3 [('بُقّ', ['U->E (unclear)']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['dropped I*'])] whisper=0.000 lively=13.7
+     take 3: bad=2 [('بِيِسْحَب', ['extra vowel A']), ('لِحَدّ', ['dropped I*', 'extra vowel U'])] whisper=0.098 lively=10.4
+     take 4: bad=4 [('يَعْنِي', ['extra vowel A']), ('بُقّ', ['extra vowel E']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['dropped I*'])] whisper=0.098 lively=13.0
+     take 5: bad=3 [('يَعْنِي', ['extra vowel I']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِسْحَب', ['dropped I*'])] whisper=0.198 lively=11.3
+     take 6: bad=2 [('لِحَدّ', ['I->A (unclear)']), ('جِسْمَك', ['I->A (unclear)'])] whisper=0.122 lively=12.0
+     take 7: bad=3 [('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['dropped I*'])] whisper=0.146 lively=13.6
+     take 8: bad=1 [('بُقّ', ['extra vowel O'])] whisper=0.098 lively=12.8
+   => BEST bad=1 [(2, 'بُقّ', ['extra vowel O'])] whisper=0.098 (8 takes)  <-- CHECK
+      say: يَعْنِي كُلّ بُقّ بِيِسْحَب منك مية. لِحَدّ مَا جسمك ينشف.
+      heard: يعني كل بقوة بيسحب منك ماء لحد ما جسمك ينشف
+      phones: j a n i k u l l o b o o b i s h a b m ə n n a k m a j l e h a d d e m ɛ ɡ e s m a k i e n tʃ e f
+TOTAL dur 17.54 s | lines with vowel issues: 3 | worst whisper 0.182
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8187.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7412.44it/s]
+[1] P/Mohammed: لو شربت مية البحر… هتعطش أكتر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40639.51it/s]
+     take 1: bad=2 [('البَحْر', ['extra vowel A']), ('هَتِعْطَش', ['I->A (unclear)'])] whisper=0.289 lively=24.7
+     take 2: bad=2 [('هَتِعْطَش', ['dropped I*']), ('أَكْتَر', ['dropped A*'])] whisper=0.325 lively=13.3
+     take 3: bad=3 [('لَو', ['dropped A']), ('شِرِبْت', ['extra vowel I']), ('هَتِعْطَش', ['I->A (unclear)', 'A->U'])] whisper=0.436 lively=12.3
+     take 4: bad=2 [('هَتِعْطَش', ['extra vowel A']), ('أَكْتَر', ['dropped A*'])] whisper=0.107 lively=14.5
+     take 5: bad=2 [('هَتِعْطَش', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.071 lively=14.1
+     take 6: bad=3 [('مَيَّة', ['A->U']), ('هَتِعْطَش', ['dropped I*', 'dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.179 lively=27.1
+     take 7: bad=2 [('شِرِبْت', ['I->A (unclear)', 'I->O (unclear)']), ('هَتِعْطَش', ['I->A (unclear)'])] whisper=0.071 lively=14.7
+     take 8: bad=3 [('مَيَّة', ['A->O']), ('البَحْر', ['extra vowel A']), ('هَتِعْطَش', ['dropped I*'])] whisper=0.218 lively=15.1
+   => BEST bad=2 [(1, 'شِرِبْت', ['I->A (unclear)', 'I->O (unclear)']), (4, 'هَتِعْطَش', ['I->A (unclear)'])] whisper=0.071 (8 takes)  <-- CHECK
+      say: لَو شربت مَيَّة البحر. هَتِعْطَش أكتر.
+      heard: لو شربت ميا البحر هتعطش أكثر
+      phones: l aʊ ʃ a r ɔ p t u m a iː e l b a x r h a t a t o ʃ a k t a r
+[3] P/Mohammed: فيها ملح كتير… وكليتك عشان تطلّعه، بتصرف مية أكتر من اللي شربتها.
+     take 1: bad=4 [('عَشَان', ['A->O']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)']), ('شِرِبْتَهَا', ['dropped I'])] whisper=0.083 lively=14.3
+     take 2: bad=5 [('عَشَان', ['A->U']), ('تِطَلَّعُه', ['dropped I*']), ('بِتِصْرَف', ['I->U (unclear)']), ('أَكْتَر', ['dropped A*']), ('شِرِبْتَهَا', ['I->O (unclear)', 'I->O (unclear)'])] whisper=0.104 lively=14.3
+     take 3: bad=5 [('مَلْح', ['extra vowel E']), ('وِكِلْيِتَك', ['I->E']), ('عَشَان', ['A->O']), ('تِطَلَّعُه', ['I->O (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)', 'dropped A*'])] whisper=0.083 lively=19.5
+     take 4: bad=5 [('وِكِلْيِتَك', ['I->A (unclear)']), ('عَشَان', ['A->O']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->A (unclear)', 'I->U (unclear)', 'dropped A*']), ('مَيَّة', ['A->O'])] whisper=0.104 lively=15.9
+     take 5: bad=5 [('وِكِلْيِتَك', ['I->A (unclear)']), ('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)']), ('مَيَّة', ['A->O'])] whisper=0.242 lively=15.6
+     take 6: bad=5 [('وِكِلْيِتَك', ['I->A (unclear)']), ('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->A (unclear)', 'I->U (unclear)', 'A->U', 'extra vowel U']), ('مَيَّة', ['A->O'])] whisper=0.158 lively=16.6
+     take 7: bad=6 [('وِكِلْيِتَك', ['I->E']), ('عَشَان', ['A->U']), ('تِطَلَّعُه', ['I->O (unclear)', 'U->W (vowel heard as consonant)']), ('بِتِصْرَف', ['I->U (unclear)']), ('مَيَّة', ['A->O']), ('مِن', ['dropped I'])] whisper=0.067 lively=18.2
+     take 8: bad=6 [('وِكِلْيِتَك', ['I->E']), ('عَشَان', ['A->O']), ('تِطَلَّعُه', ['I->O (unclear)']), ('بِتِصْرَف', ['I->U (unclear)', 'A->U', 'extra vowel U']), ('مَيَّة', ['A->O']), ('شِرِبْتَهَا', ['dropped I'])] whisper=0.083 lively=15.0
+   => BEST bad=4 [(4, 'عَشَان', ['A->O']), (5, 'تِطَلَّعُه', ['I->U (unclear)', 'U->W (vowel heard as consonant)']), (6, 'بِتِصْرَف', ['I->U (unclear)']), (11, 'شِرِبْتَهَا', ['dropped I'])] whisper=0.083 (8 takes)  <-- CHECK
+      say: فِيهَا مَلْح كِتِير. وِكِلْيِتَك عَشَان تِطَلَّعُه، بِتِصْرَف مَيَّة أَكْتَر مِن اللِّي شِرِبْتَهَا.
+      heard: فيها ملح كثير وكليتك عشان تطلع وتصرف مية أكثر من اللي شربته
+      phones: f iː h ɛ m ɛ l h ɛ k d iː r w y k i l j eː t ɛ k ɑː ʃ ɔ n t ʊ t a l l aʊ y t ʊ s s r ɔ f m aɪ a ɔ k t ɔ r m i n ɪ l iː ʃ r ɪ p d ɛ
+[4] P/Mohammed: يعني كل بُق بيسحب منك مية… لحد ما جسمك ينشف.
+     take 1: bad=3 [('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['extra vowel A'])] whisper=0.049 lively=10.9
+     take 2: bad=2 [('بُقّ', ['U->E (unclear)']), ('لِحَدّ', ['dropped I*'])] whisper=0.222 lively=11.5
+     take 3: bad=3 [('بُقّ', ['extra vowel O']), ('بِيِسْحَب', ['I->A (unclear)']), ('لِحَدّ', ['I->A (unclear)', 'extra vowel A'])] whisper=0.049 lively=12.1
+     take 4: bad=3 [('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِسْحَب', ['dropped I*']), ('لِحَدّ', ['dropped I*'])] whisper=0.098 lively=11.8
+     take 5: bad=2 [('كُلّ', ['extra vowel U']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.098 lively=14.3
+     take 6: bad=2 [('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('بِيِسْحَب', ['dropped I*'])] whisper=0.000 lively=12.5
+     take 7: bad=3 [('بُقّ', ['extra vowel O']), ('بِيِسْحَب', ['dropped I*']), ('جِسْمَك', ['dropped I'])] whisper=0.098 lively=13.6
+     take 8: bad=5 [('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِسْحَب', ['dropped I*']), ('مِنَّك', ['I->E']), ('مَيَّة', ['A->O']), ('لِحَدّ', ['I->A (unclear)', 'extra vowel U'])] whisper=0.024 lively=15.1
+   => BEST bad=2 [(1, 'كُلّ', ['extra vowel U']), (2, 'بُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.098 (8 takes)  <-- CHECK
+      say: يَعْنِي كل بُقّ بِيِسْحَب مِنَّك مية. لِحَدّ ما جِسْمَك يِنْشَف.
+      heard: يعني كله بقب يسحب منك ماية لحد ما جسمك ينشف
+      phones: j aː n i k u l u b u q b i s h a p m e n a k m a j l e h a d d e m a ɡ i s m a k i n tʃ a f
+TOTAL dur 17.58 s | lines with vowel issues: 3 | worst whisper 0.182
