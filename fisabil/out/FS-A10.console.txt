@@ -1,28 +1,3 @@
 [FS-A10] check OK (6 lines)
-   rescore line 0 words: 0.331 -> 0.271
-[FS-A10] re-voicing only lines [0, 1, 2, 3, 4]
-  $ fisabil_vo.py FS-A10 8 0,1,2,3,4
-   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
-   line 1 P: vowels OK | words 0.353 | lively 35.0 | 2.77s
-   line 2 E: vowels OK | words 0.338 | lively 21.9 | 1.8s
-   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
-   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-[FS-A10] lines [1, 2] not clean yet -> another round
-  $ fisabil_vo.py FS-A10 8 1,2
-   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
-   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.84s
-   line 2 E: vowels OK | words 0.338 | lively 30.0 | 1.8s
-   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
-   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-[FS-A10] lines [2] not clean yet -> another round
+[FS-A10] re-voicing only lines [2]
   $ fisabil_vo.py FS-A10 8 2
-   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
-   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.84s
-   line 2 E: vowels OK | words 0.4 | lively 27.1 | 1.8s
-   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
-   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-[FS-A10] lines [2] not clean yet -> stop
-[FS-A10] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A10 fix
