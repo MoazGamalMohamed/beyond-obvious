@@ -9,7 +9,7 @@ EP = dict(code="FS-B22", kind="ليه", title="ليه ودانك بتتسد في
           hook="ليه ودانك بتتسد في الطيارة؟", music=_m, credit=_c, lines=lines(
     ("E", "ودني اتسدت في الطيارة!"),
     ("P", "الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو."),
-    ("P", "فالطبلة بتتشد لبرّه… وده اللي بيضايقك."),
+    ("P", "فالطبلة بتتنفخ لبرّه زي البالونة."),
     ("E", "طب أعمل إيه؟"),
     ("P", "ابلع ريقك وامضغ لبانة… فالأنبوبة اللي بين ودنك وزورك تتفتح، والضغط يتساوى."),
     ("E", "يعني اللبانة في الطيارة… مش رفاهية!"),
@@ -23,7 +23,8 @@ BEATS = [
          props=[P("2708_fe0f", w="الطيارة", x=820, y=520, size=220, anim="fly"), P("1f442", w="ودني", x=280, y=580, size=200, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("2708_fe0f", w="الضغط", x=380, y=560, size=220, anim="fly"),
          P("1f442", w="ودنك", x=760, y=680, size=280, anim="pulse")], labels=[("الضغط نزل", "نزل", 540, 360)]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1f941", w="فالطبلة", x=560, y=680, size=320, anim="squash")]),
+    dict(shot="scene", bg="sky", who="P", props=[P("1f941", w="فالطبلة", x=380, y=680, size=300, anim="squash"), P("1f388", w="البالونة", x=780, y=620, size=240, anim="pop")],
+         labels=[("بتتنفخ لبرّه", "بتتنفخ", 540, 360)]),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("أعمل إيه؟", "أعمل"),
          props=[P("1f914", w=0, x=820, y=560, size=200, anim="bob")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f62e", w="ابلع", x=320, y=640, size=210, anim="pop"), P("1f36c", w="لبانة", x=760, y=640, size=210, anim="pop")],
