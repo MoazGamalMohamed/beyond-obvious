@@ -1,27 +1,15 @@
 [FS-B24] check OK (6 lines)
-[FS-B24] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B24 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.0 | lively 23.4 | 1.84s
-   line 1 P: vowels [[2, 'بِتْطَلَّعْهَا', ['I->A (unclear)']]] | words 0.193 | lively 14.3 | 5.1s
-   line 2 E: vowels OK | words 0.146 | lively 25.0 | 2.12s
-   line 3 P: vowels [[4, 'تِشِمَّهَا', ['dropped I', 'dropped I']]] | words 0.086 | lively 15.0 | 6.14s
-   line 4 P: vowels [[11, 'الدَّمّ', ['extra vowel e']]] | words 0.0 | lively 18.2 | 4.53s
-   line 5 E: vowels [[2, 'أَحْسَن', ['dropped A']]] | words 0.056 | lively 24.9 | 2.44s
-[FS-B24] lines [1, 3, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B24 8 1,3,4,5
-   line 0 E: vowels OK | words 0.0 | lively 23.4 | 1.84s
-   line 1 P: vowels OK | words 0.282 | lively 14.3 | 4.87s
-   line 2 E: vowels OK | words 0.146 | lively 25.0 | 2.12s
-   line 3 P: vowels OK | words 0.115 | lively 15.3 | 6.16s
-   line 4 P: vowels OK | words 0.018 | lively 15.7 | 4.54s
-   line 5 E: vowels OK | words 0.111 | lively 22.6 | 2.44s
-[FS-B24] lines [1] not clean yet -> another round
+[FS-B24] re-voicing only lines [1]
   $ fisabil_vo.py FS-B24 8 1
    line 0 E: vowels OK | words 0.0 | lively 23.4 | 1.84s
-   line 1 P: vowels [[3, 'بَكْتِيرْيَا', ['A->I']]] | words 0.168 | lively 14.2 | 4.67s
+   line 1 P: vowels OK | words 0.161 | lively 13.7 | 4.38s
    line 2 E: vowels OK | words 0.146 | lively 25.0 | 2.12s
    line 3 P: vowels OK | words 0.115 | lively 15.3 | 6.16s
    line 4 P: vowels OK | words 0.018 | lively 15.7 | 4.54s
    line 5 E: vowels OK | words 0.111 | lively 22.6 | 2.44s
-[FS-B24] lines [1] not clean yet -> stop
-[FS-B24] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B24 fix
+  $ fs_words.py FS-B24
+  $ fs_story.py FS-B24 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B24/FS-B24.mp4
+  $ fs_story.py FS-B24 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B24/cover.png
+  $ fs_story.py FS-B24 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B24/qa_sheet.png
+[FS-B24] QA: 21.8s, -14.3 LUFS
+[FS-B24] done in 22.2 min
