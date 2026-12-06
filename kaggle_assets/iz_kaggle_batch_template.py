@@ -132,6 +132,8 @@ def main():
             del result
             out = os.path.join(WORK, f"{slug}.wav")
             sf.write(out, data, sr)
+            with open(os.path.join(WORK, f"{slug}.seed"), "w") as fh:   # lets harvest() tell a re-take from a stale take
+                fh.write(str(seed))
             print(slug, "OK", out, os.path.getsize(out), "bytes", "sr=", sr, flush=True)
             done.append(slug)
         except Exception as e:

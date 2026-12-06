@@ -116,6 +116,20 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
+def seed_ok(e):
+    """A downloaded take counts only if it was made with the songsrc seed. Takes from before Dec 6 carry no
+    .seed file; accept those only for the default seed 1337, so a re-take (new seed) is never answered with
+    the old song still sitting in the kernel's output."""
+    p = os.path.join(DL, e["slug"] + ".seed")
+    want = int(e.get("seed", 1337))
+    if os.path.exists(p):
+        try:
+            return int(open(p).read().strip()) == want
+        except ValueError:
+            return False
+    return want == 1337
+
+
 def harvest(kid, eps):
     """Download the kernel's current output and copy any pending song it holds into OUT."""
     if os.path.isdir(DL):
@@ -129,6 +143,9 @@ def harvest(kid, eps):
     for e in eps:
         src = os.path.join(DL, e["slug"] + ".wav")
         if os.path.exists(src) and os.path.getsize(src) > MINBYTES:
+            if not seed_ok(e):
+                log("skip stale take (seed differs from songsrc):", e["slug"])
+                continue
             shutil.copy(src, os.path.join(OUT, e["slug"] + ".wav"))
             got.append(e["slug"])
     return got
