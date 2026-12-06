@@ -176,8 +176,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A fisabil/vo fisabil/out
           git commit -q -m "fisabil build results (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
+          # Backstop only: each build job already pushed its own results. On a clash keep the branch's (newer)
+          # version (-X ours = upstream during a rebase), so a later re-run of the same episode is never overwritten.
           for i in 1 2 3 4 5; do
-            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull -q --rebase -X ours origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep $((i * 5))
           done
-          echo "push failed"; exit 1
+          echo "backstop push skipped (build jobs already pushed; results stay in the run's artifacts)"; exit 0
