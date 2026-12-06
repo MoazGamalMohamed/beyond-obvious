@@ -166,3 +166,97 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني كله بقب يسحب منك ماية لحد ما جسمك ينشف
       phones: j aː n i k u l u b u q b i s h a p m e n a k m a j l e h a d d e m a ɡ i s m a k i n tʃ a f
 TOTAL dur 17.58 s | lines with vowel issues: 3 | worst whisper 0.182
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10280.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7244.97it/s]
+[1] P/Mohammed: لأ! مَيَّة البحر هتخليكي عطشانة أكتر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22077.20it/s]
+     take 1: bad=2 [('عَطْشَانَة', ['dropped A*', 'A->U']), ('أَكْتَر', ['dropped A*'])] whisper=0.094 lively=13.7
+     take 2: bad=3 [('البَحْر', ['extra vowel A']), ('عَطْشَانَة', ['A->U']), ('أَكْتَر', ['dropped A*'])] whisper=0.094 lively=17.0
+     take 3: bad=2 [('البَحْر', ['extra vowel A']), ('أَكْتَر', ['dropped A*', 'dropped A*'])] whisper=0.231 lively=12.2
+     take 4: bad=2 [('هَتْخَلِّيكِي', ['A->I']), ('أَكْتَر', ['dropped A*'])] whisper=0.219 lively=16.6
+     take 5: bad=2 [('عَطْشَانَة', ['A->U']), ('أَكْتَر', ['dropped A*'])] whisper=0.188 lively=16.6
+     take 6: bad=2 [('عَطْشَانَة', ['dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.263 lively=15.3
+     take 7: bad=2 [('عَطْشَانَة', ['dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.062 lively=14.1
+     take 8: bad=2 [('عَطْشَانَة', ['A->U']), ('أَكْتَر', ['A->U'])] whisper=0.094 lively=13.3
+   => BEST bad=2 [(4, 'عَطْشَانَة', ['A->U']), (5, 'أَكْتَر', ['dropped A*'])] whisper=0.188 (8 takes)  <-- CHECK
+      say: لَأ! مَيَّة البحر هَتْخَلِّيكِي عَطْشَانَة أكتر.
+      heard: لا ما يلبحر هتخليك عطشانا اقتر
+      phones: l a m a j a a l b a ħ r h a t χ a l i k ʔ a tʃ uː n a ʔ a q t r
+[2] E/Mariam: إزاي؟ دي مَيَّة!
+     take 1: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.182 lively=17.4
+     take 2: bad=0 [] whisper=0.182 lively=24.3
+     take 3: bad=0 [] whisper=0.364 lively=19.2
+     take 4: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.755 lively=27.3
+     take 5: bad=0 [] whisper=0.664 lively=24.4
+     take 6: bad=0 [] whisper=0.182 lively=17.0
+   => BEST bad=0 [] whisper=0.182 (6 takes)
+      say: إزاي؟ دِي مَيَّة!
+      heard: ازاي ديمايه
+      phones: i z e d i m a
+[3] P/Mohammed: فيها ملح كتير… والكلية بتشيله بمية من جسمك.
+     take 1: bad=0 [] whisper=0.000 lively=14.3
+     take 2: bad=0 [] whisper=0.000 lively=15.1
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: فِيهَا مَلْح كِتِير. وِالكِلْيَة بِتْشِيلُه بِمَيَّة مِن جِسْمَك.
+      heard: فيها ملح كتير والكلية بتشيله بمية من جسمك
+      phones: f iː h ɛ m ɛ l h e k i t iː r w i l k e l i a b i tʃ iː l uː b i m aɪ j a m i n ɡ ɪ s m a k
+[4] P/Mohammed: يعني تشربي كباية… تخسري أكتر منها!
+     take 1: bad=2 [('يَعْنِي', ['extra vowel A']), ('تِشْرَبِي', ['dropped I'])] whisper=0.216 lively=15.6
+     take 2: bad=1 [('تِشْرَبِي', ['I->U (unclear)'])] whisper=0.062 lively=16.7
+     take 3: bad=1 [('كُبَّايَة', ['dropped U'])] whisper=0.094 lively=16.0
+     take 4: bad=2 [('تِشْرَبِي', ['I->U (unclear)']), ('تِخْسَرِي', ['dropped I'])] whisper=0.125 lively=13.3
+     take 5: bad=1 [('تِشْرَبِي', ['I->U (unclear)'])] whisper=0.094 lively=17.3
+     take 6: bad=1 [('تِشْرَبِي', ['I->U (unclear)'])] whisper=0.094 lively=16.2
+     take 7: bad=0 [] whisper=0.062 lively=16.1
+     take 8: bad=0 [] whisper=0.062 lively=16.0
+   => BEST bad=0 [] whisper=0.062 (8 takes)
+      say: يعني تِشْرَبِي كُبَّايَة. تِخْسَرِي أكتر مِنْهَا!
+      heard: يعني تشرب كباية تخسري أكثر منها
+      phones: j a n iː t ə ʃ r ɔ b iː k ʊ b eː j d ɪ x s ɛ r iː a k t ɔ r m ɪ n h ə
+TOTAL dur 15.75 s | lines with vowel issues: 1 | worst whisper 0.188
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7122.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7277.97it/s]
+[1] P/Mohammed: لأ! مَيَّة البحر هتخليكي عطشانة أكتر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22955.20it/s]
+     take 1: bad=2 [('عَطْشَانَة', ['A->U']), ('أَكْتَر', ['dropped A*'])] whisper=0.125 lively=15.0
+     take 2: bad=3 [('البَحْر', ['extra vowel A']), ('عَطْشَانَة', ['A->U']), ('أَكْتَر', ['dropped A*'])] whisper=0.200 lively=13.0
+     take 3: bad=2 [('عَطْشَانَة', ['dropped A*', 'A->U']), ('أَكْتَر', ['A->U'])] whisper=0.094 lively=13.4
+     take 4: bad=2 [('هَتْخَلِّيكِي', ['dropped A*']), ('عَطْشَانَة', ['dropped A*'])] whisper=0.231 lively=14.3
+     take 5: bad=3 [('البَحْر', ['extra vowel A']), ('هَتْخَلِّيكِي', ['dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.263 lively=16.7
+     take 6: bad=1 [('أَكْتَر', ['dropped A*', 'dropped A*'])] whisper=0.537 lively=14.2
+     take 7: bad=1 [('البَحْر', ['extra vowel A'])] whisper=0.369 lively=14.0
+     take 8: bad=1 [('أَكْتَر', ['dropped A*', 'dropped A*'])] whisper=0.169 lively=16.0
+   => BEST bad=1 [(5, 'أَكْتَر', ['dropped A*', 'dropped A*'])] whisper=0.169 (8 takes)  <-- CHECK
+      say: لَأ! مَيَّة البحر هَتْخَلِّيكِي عَطْشَانَة أَكْتَر.
+      heard: لا ميا البحر هتخليكي عطشنا أكتر
+      phones: l a m a iː a l b a χ r a h t χ e l i k i a tʃ o n a k t r
+TOTAL dur 15.61 s | lines with vowel issues: 1 | worst whisper 0.182
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8073.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7228.37it/s]
+[1] P/Mohammed: لأ! مَيَّة البحر هتخليكي عطشانة أكتر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41922.28it/s]
+     take 1: bad=3 [('مَيَّة', ['extra vowel I']), ('البَحْر', ['extra vowel A']), ('أَكْتَر', ['dropped A*', 'dropped A*'])] whisper=0.062 lively=14.0
+     take 2: bad=2 [('عَطْشَانَة', ['dropped A*', 'A->U']), ('أَكْتَر', ['dropped A*'])] whisper=0.094 lively=15.5
+     take 3: bad=2 [('عَطْشَانَة', ['dropped A*', 'A->U']), ('أَكْتَر', ['dropped A*', 'dropped A*'])] whisper=0.094 lively=13.4
+     take 4: bad=3 [('لَأ', ['dropped A']), ('عَطْشَانَة', ['A->U']), ('أَكْتَر', ['A->U'])] whisper=0.231 lively=12.0
+     take 5: bad=0 [] whisper=0.125 lively=13.8
+     take 6: bad=1 [('أَكْتَر', ['dropped A*'])] whisper=0.094 lively=13.8
+     take 7: bad=2 [('البَحْر', ['extra vowel A']), ('هَتْخَلِّيكِي', ['dropped A*'])] whisper=0.400 lively=11.6
+     take 8: bad=2 [('هَتْخَلِّيكِي', ['dropped A*']), ('أَكْتَر', ['dropped A*', 'dropped A*'])] whisper=0.156 lively=13.0
+   => BEST bad=0 [] whisper=0.125 (8 takes)
+      say: لأ! مَيَّة البحر هتخليكي عَطْشَانَة أكتر.
+      heard: لا! ميت البحر هتخليك عطشانا أكثر
+      phones: l ɛ m aɪ j d l b a ħ r h ɛ t x e l iː k aː tʃ oː n a ʔ a k t ɔ r
+TOTAL dur 15.75 s | lines with vowel issues: 0 | worst whisper 0.182
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30868.84it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | تايهة@0.00 | في@0.36 | البحر@0.44 | وعطشانة@0.72 | هشرب@1.32 | من@1.70 | البحر!@1.84
+l1 cut 0.24s flow=live nbad=0 pauses=0 | لأ!@0.00 | مَيَّة@0.14 | البحر@0.56 | هتخليكي@0.92 | عطشانة@1.32 | أكتر.@1.76
+l2 cut 0.26s flow=live nbad=0 pauses=0 | إزاي؟@0.00 | دي@0.46 | مَيَّة!@0.82
+l3 cut 0.21s flow=live nbad=0 pauses=0 | فيها@0.00 | ملح@0.25 | كتير@0.55 | والكلية@0.99 | بتشيله@1.76 | بمية@2.22 | من@2.54 | جسمك.@2.68
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | تشربي@0.38 | كباية@0.74 | تخسري@1.24 | أكتر@1.92 | منها!@2.28
+l5 cut 0.00s flow=live nbad=0 pauses=0 | بحر@0.00 | كامل@0.34 | قدامي@0.66 | وهموت@1.02 | من@1.24 | العطش؟!@1.40
+[FS/FS-A05] 16.65s 999 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/FS-A05.mp4
