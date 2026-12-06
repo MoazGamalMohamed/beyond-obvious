@@ -249,3 +249,28 @@ loading VoiceTut + Whisper + phoneme model...
       heard: بتجبك في قلدك و لما تهرب بتسيب الإبرى و حتى من بطنها
       phones: b i t e ʒ b i k f i ɡ e l d a k uː l a m a t a h r o p b i s iː b i l e b r aʊ h e t e m i n b a t a n
 TOTAL dur 18.21 s | lines with vowel issues: 1 | worst whisper 0.16
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5932.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4039.51it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4706.52it/s]
+[2] P/Mohammed: بتشبك في جلدك… فالنحلة بتسيب الإبرة وحتة من بطنها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16849.86it/s]
+     take 1: bad=1 [('الإِبْرَة', ['dropped I'])] whisper=0.104 lively=13.0
+     take 2: bad=2 [('الإِبْرَة', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.083 lively=14.3
+     take 3: bad=1 [('مِن', ['dropped I'])] whisper=0.083 lively=14.8
+     take 4: bad=0 [] whisper=0.147 lively=14.0
+     take 5: bad=1 [('وِحِتَّة', ['extra vowel E'])] whisper=0.168 lively=14.3
+     take 6: bad=0 [] whisper=0.083 lively=13.9
+   => BEST bad=0 [] whisper=0.147 (6 takes)
+      say: بِتِشْبِك فِي جِلْدَك. فَالنَّحْلَة بتسيب الإِبْرَة وحتة مِن بَطْنَهَا!
+      heard: بتجبك في قلبك فالنحلة بتسيب الإبرى وحتى من بطنها
+      phones: b i t i ʒ b i k f iː ɡ ɪ n d e k f ɛ n n a x l e d e ts iː b i l e b r o w a h e t e m i n b o t n a h a
+TOTAL dur 18.44 s | lines with vowel issues: 0 | worst whisper 0.16
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25586.80it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | النحلة@0.00 | قرصتني@0.38 | وماتت!@0.88
+l1 cut 0.09s flow=live nbad=0 pauses=0 | إبرة@0.00 | النحلة@0.26 | فيها@0.72 | سنان@1.08 | زي@1.52 | المنشار.@1.95
+l2 cut 0.54s flow=live nbad=0 pauses=0 | بتشبك@0.00 | في@0.47 | جلدك@0.59 | فالنحلة@1.07 | بتسيب@1.75 | الإبرة@2.03 | وحتة@2.29 | من@2.77 | بطنها!@2.89
+l3 cut 0.17s flow=live nbad=0 pauses=0 | طب@0.00 | والدبور؟@0.57
+l4 cut 0.55s flow=live nbad=0 pauses=0 | إبرة@0.00 | الدبور@0.35 | ناعمة@0.71 | فيقرصك@1.47 | ويطلعها،@1.91 | ويرجع@2.35 | يقرصك@2.86 | تاني.@3.28
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | النحلة@0.28 | قرصة@0.62 | واحدة@0.96 | وخلاص@1.24 | والدبور@1.70 | عامل@2.24 | اشتراك؟!@2.48
+[FS/FS-B21] 18.13s 1087 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/FS-B21.mp4

@@ -1,27 +1,15 @@
 [FS-B21] check OK (6 lines)
-[FS-B21] re-voicing only lines [1, 2]
-  $ fisabil_vo.py FS-B21 8 1,2
-   line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.92s
-   line 1 P: vowels OK | words 0.094 | lively 16.9 | 2.95s
-   line 2 P: vowels [[4, 'تِهْرَب', ['I->A (unclear)']]] | words 0.08 | lively 15.0 | 4.35s
-   line 3 E: vowels OK | words 0.1 | lively 22.0 | 1.58s
-   line 4 P: vowels OK | words 0.16 | lively 15.0 | 4.48s
-   line 5 E: vowels OK | words 0.062 | lively 10.6 | 3.27s
-[FS-B21] lines [2] not clean yet -> another round
+[FS-B21] re-voicing only lines [2]
   $ fisabil_vo.py FS-B21 8 2
    line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.92s
    line 1 P: vowels OK | words 0.094 | lively 16.9 | 2.95s
-   line 2 P: vowels [[4, 'تِهْرَب', ['I->U (unclear)']], [8, 'مِن', ['dropped I']]] | words 0.1 | lively 15.6 | 4.13s
+   line 2 P: vowels OK | words 0.147 | lively 14.0 | 4.24s
    line 3 E: vowels OK | words 0.1 | lively 22.0 | 1.58s
    line 4 P: vowels OK | words 0.16 | lively 15.0 | 4.48s
    line 5 E: vowels OK | words 0.062 | lively 10.6 | 3.27s
-[FS-B21] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B21 8 2
-   line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.92s
-   line 1 P: vowels OK | words 0.094 | lively 16.9 | 2.95s
-   line 2 P: vowels [[4, 'تِهْرَب', ['I->A (unclear)']]] | words 0.158 | lively 16.1 | 4.01s
-   line 3 E: vowels OK | words 0.1 | lively 22.0 | 1.58s
-   line 4 P: vowels OK | words 0.16 | lively 15.0 | 4.48s
-   line 5 E: vowels OK | words 0.062 | lively 10.6 | 3.27s
-[FS-B21] lines [2] not clean yet -> stop
-[FS-B21] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B21 fix
+  $ fs_words.py FS-B21
+  $ fs_story.py FS-B21 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/FS-B21.mp4
+  $ fs_story.py FS-B21 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/cover.png
+  $ fs_story.py FS-B21 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/qa_sheet.png
+[FS-B21] QA: 18.1s, -14.6 LUFS
+[FS-B21] done in 25.4 min
