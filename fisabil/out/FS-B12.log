@@ -189,3 +189,71 @@ loading VoiceTut + Whisper + phoneme model...
       heard: ولما تلمس معدم الشحن كلها بتنط مرة واحدة
       phones: w i l ɛ m m a t i l m i s m aː d e m e ʃ ʃ o ħ n a k u l l ɛ h ɛ b ə t m uː tː u m a r r n a w a ħ d a
 TOTAL dur 21.6 s | lines with vowel issues: 2 | worst whisper 0.618
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6417.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▊ | 467/527 [00:00<00:00, 4669.30it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5096.14it/s]
+[3] E/Mariam: طب اشمعنى الشتا؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16732.86it/s]
+     take 1: bad=0 [] whisper=0.200 lively=18.6
+     take 2: bad=0 [] whisper=0.133 lively=22.5
+   => BEST bad=0 [] whisper=0.133 (2 takes)
+      say: طَب إِشْمِعْنَى الشِّتَا؟
+      heard: طب اشمعنا الشتة
+      phones: t o b i s m ɛ n a ʃ i d a
+[4] P/Mohammed: الهوا في الشتا ناشف… فالشحنة متهربش منك.
+     take 1: bad=2 [('الهَوَا', ['A->O']), ('مِنَّك', ['A->I'])] whisper=0.336 lively=15.3
+     take 2: bad=4 [('الشِّتَا', ['dropped I']), ('فَالشُّحْنَة', ['A->U']), ('مَتِهْرَبْش', ['I->O (unclear)']), ('مِنَّك', ['dropped A'])] whisper=0.450 lively=15.9
+     take 3: bad=1 [('مَتِهْرَبْش', ['dropped I', 'extra vowel O'])] whisper=0.195 lively=15.2
+     take 4: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)', 'A->O']), ('مَتِهْرَبْش', ['dropped I'])] whisper=0.423 lively=17.2
+     take 5: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['extra vowel O'])] whisper=0.195 lively=17.2
+     take 6: bad=1 [('فَالشُّحْنَة', ['U->A (unclear)', 'A->O'])] whisper=0.363 lively=14.7
+     take 7: bad=1 [('مَتِهْرَبْش', ['I->A (unclear)'])] whisper=0.054 lively=13.9
+     take 8: bad=2 [('فَالشُّحْنَة', ['A->O']), ('مَتِهْرَبْش', ['dropped I'])] whisper=0.222 lively=15.0
+   => BEST bad=1 [(5, 'مَتِهْرَبْش', ['dropped I', 'extra vowel O'])] whisper=0.195 (8 takes)  <-- CHECK
+      say: الهوا في الشتا نَاشِف. فَالشُّحْنَة متهربش منك.
+      heard: الهوة في الشيطة ناشف فالشحنة متخربش منك
+      phones: ɪ l h aʊ a f ɪ ʃ ɪ t ɛ n ɛ ʃ ɪ f f ɛ ʃ oː x ə n a m ɔ t h ɔ r r ɔ p ʃ ə m ɪ n n ɛ k
+[5] P/Mohammed: ولما تلمس معدن… الشحنة كلها بتجري مرة واحدة.
+     take 1: bad=0 [] whisper=0.024 lively=12.4
+     take 2: bad=0 [] whisper=0.024 lively=14.5
+   => BEST bad=0 [] whisper=0.024 (2 takes)
+      say: وِلَمَّا تِلْمِس مَعْدَن. الشُّحْنَة كُلَّهَا بِتِجْرِي مَرَّة وَاحْدَة.
+      heard: ولما تلمس معداً الشحنة كلها بتجري مرة واحدة
+      phones: w i l a m m e t i l m i s m aː d a n ʃ u x n a k u l l a h ɛ b i t i ɡ r i m o r r oː w a ħ d a
+TOTAL dur 20.24 s | lines with vowel issues: 1 | worst whisper 0.195
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4753.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 407/527 [00:00<00:00, 4067.67it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4994.91it/s]
+[4] P/Mohammed: الهوا في الشتا ناشف… فالشحنة متهربش منك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28041.83it/s]
+     take 1: bad=2 [('الشِّتَا', ['dropped I']), ('مَتِهْرَبْش', ['dropped I', 'extra vowel O'])] whisper=0.168 lively=17.2
+     take 2: bad=2 [('الهَوَا', ['A->O']), ('مَتِهْرَبْش', ['dropped I', 'extra vowel A'])] whisper=0.108 lively=14.2
+     take 3: bad=4 [('الشِّتَا', ['dropped I']), ('فَالشُّحْنَة', ['U->A (unclear)', 'A->U']), ('مَتِهْرَبْش', ['I->A (unclear)', 'extra vowel O']), ('مِنَّك', ['dropped A'])] whisper=0.222 lively=14.9
+     take 4: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['dropped I', 'extra vowel A'])] whisper=0.249 lively=15.3
+     take 5: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['dropped I', 'extra vowel A'])] whisper=0.195 lively=15.0
+     take 6: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['I->A (unclear)', 'extra vowel A'])] whisper=0.195 lively=14.4
+     take 7: bad=1 [('مَتِهْرَبْش', ['dropped I', 'extra vowel A'])] whisper=0.336 lively=14.7
+     take 8: bad=3 [('الشِّتَا', ['dropped I']), ('فَالشُّحْنَة', ['A->U']), ('مَتِهْرَبْش', ['dropped I'])] whisper=0.222 lively=15.8
+   => BEST bad=1 [(5, 'مَتِهْرَبْش', ['dropped I', 'extra vowel A'])] whisper=0.336 (8 takes)  <-- CHECK
+      say: الهوا فِي الشِّتَا ناشف. فالشحنة متهربش مِنَّك.
+      heard: الهوة في الشيطة نيشف فالشحن مطربش منك
+      phones: i l h aʊ a f iː ʃ ʃ ɪ t ɛ n eː ʃ ɪ f f ɛ ɛ ʃ ʃ oː x n a m o t h a r oː p ʃ y m ɪ n l ɛ k
+TOTAL dur 20.45 s | lines with vowel issues: 1 | worst whisper 0.336
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5821.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 421/527 [00:00<00:00, 4199.00it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5031.37it/s]
+[4] P/Mohammed: الهوا في الشتا ناشف… فالشحنة متهربش منك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11839.88it/s]
+     take 1: bad=2 [('الشِّتَا', ['dropped I']), ('مَتِهْرَبْش', ['dropped I'])] whisper=0.450 lively=15.3
+     take 2: bad=2 [('الشِّتَا', ['dropped I']), ('مَتِهْرَبْش', ['I->A (unclear)'])] whisper=0.309 lively=19.5
+     take 3: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['I->U (unclear)'])] whisper=0.168 lively=15.5
+     take 4: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['I->O (unclear)'])] whisper=0.249 lively=15.1
+     take 5: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مِنَّك', ['dropped A'])] whisper=0.363 lively=16.0
+     take 6: bad=2 [('نَاشِف', ['dropped I']), ('مِنَّك', ['dropped A'])] whisper=0.336 lively=16.4
+     take 7: bad=3 [('الشِّتَا', ['extra vowel I']), ('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['A->U', 'dropped I', 'extra vowel A'])] whisper=0.309 lively=15.1
+     take 8: bad=2 [('فَالشُّحْنَة', ['U->A (unclear)']), ('مَتِهْرَبْش', ['dropped I', 'extra vowel A'])] whisper=0.168 lively=15.8
+   => BEST bad=2 [(4, 'فَالشُّحْنَة', ['U->A (unclear)']), (5, 'مَتِهْرَبْش', ['dropped I', 'extra vowel A'])] whisper=0.168 (8 takes)  <-- CHECK
+      say: الهَوَا فِي الشِّتَا ناشف. فالشحنة متهربش مِنَّك.
+      heard: الهوة في الشيطة ناشف فالشحنة متهربش منك
+      phones: ɡ ɪ l h aʊ f ɪ ʃ ɪ t ɛ n eː ʃ ɪ f f a ʃ a x n a m ɔ t h a r oː p ʃ ə m ɪ n l ɛ k
+TOTAL dur 20.46 s | lines with vowel issues: 1 | worst whisper 0.193

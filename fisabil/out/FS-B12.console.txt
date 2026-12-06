@@ -1,30 +1,31 @@
 [FS-B12] check OK (7 lines)
-[FS-B12] re-voicing only lines [0, 1, 2, 3, 4, 5, 6]
-  $ fisabil_vo.py FS-B12 8 0,1,2,3,4,5,6
-   line 0 E: vowels OK | words 0.056 | lively 30.6 | 1.81s
-   line 1 P: vowels OK | words 0.185 | lively 16.1 | 2.45s
-   line 2 P: vowels OK | words 0.112 | lively 14.9 | 4.2s
-   line 3 E: vowels OK | words 0.514 | lively 20.9 | 1.96s
-   line 4 P: vowels [[5, 'مَتِتْسَرَّبْش', ['I->U (unclear)']], [6, 'وِتِفْضَل', ['I->U (unclear)']]] | words 0.262 | lively 14.6 | 4.71s
-   line 5 P: vowels [[5, 'بِتْنُطّ', ['I->U (unclear)', 'extra vowel U']]] | words 0.049 | lively 13.8 | 3.42s
-   line 6 E: vowels OK | words 0.336 | lively 13.6 | 2.92s
-[FS-B12] lines [3, 4, 5, 6] not clean yet -> another round
-  $ fisabil_vo.py FS-B12 8 3,4,5,6
-   line 0 E: vowels OK | words 0.056 | lively 30.6 | 1.81s
-   line 1 P: vowels OK | words 0.185 | lively 16.1 | 2.45s
-   line 2 P: vowels OK | words 0.112 | lively 14.9 | 4.2s
-   line 3 E: vowels OK | words 0.377 | lively 22.5 | 1.96s
-   line 4 P: vowels [[6, 'وِتِفْضَل', ['I->U (unclear)']], [7, 'مِتْخَزِّنَة', ['I->U (unclear)']]] | words 0.325 | lively 15.0 | 4.6s
-   line 5 P: vowels [[5, 'بِتْنُطّ', ['I->U (unclear)', 'extra vowel U']]] | words 0.14 | lively 15.8 | 3.63s
-   line 6 E: vowels OK | words 0.193 | lively 14.0 | 3.05s
-[FS-B12] lines [3, 4, 5] not clean yet -> another round
+   rescore line 4 words: 0.407 -> 0.369
+[FS-B12] re-voicing only lines [3, 4, 5]
   $ fisabil_vo.py FS-B12 8 3,4,5
    line 0 E: vowels OK | words 0.056 | lively 30.6 | 1.81s
    line 1 P: vowels OK | words 0.185 | lively 16.1 | 2.45s
    line 2 P: vowels OK | words 0.112 | lively 14.9 | 4.2s
-   line 3 E: vowels OK | words 0.618 | lively 19.6 | 1.78s
-   line 4 P: vowels [[6, 'وِتِفْضَل', ['I->U (unclear)']]] | words 0.407 | lively 13.6 | 4.65s
-   line 5 P: vowels [[5, 'بِتْنُطّ', ['extra vowel U']]] | words 0.049 | lively 14.3 | 3.66s
+   line 3 E: vowels OK | words 0.133 | lively 22.5 | 1.75s
+   line 4 P: vowels [[5, 'مَتِهْرَبْش', ['dropped I', 'extra vowel O']]] | words 0.195 | lively 15.2 | 3.26s
+   line 5 P: vowels OK | words 0.024 | lively 14.5 | 3.72s
    line 6 E: vowels OK | words 0.193 | lively 14.0 | 3.05s
-[FS-B12] lines [3, 4, 5] not clean yet -> stop
-[FS-B12] lines [3, 4, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B12 fix
+[FS-B12] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-B12 8 4
+   line 0 E: vowels OK | words 0.056 | lively 30.6 | 1.81s
+   line 1 P: vowels OK | words 0.185 | lively 16.1 | 2.45s
+   line 2 P: vowels OK | words 0.112 | lively 14.9 | 4.2s
+   line 3 E: vowels OK | words 0.133 | lively 22.5 | 1.75s
+   line 4 P: vowels [[5, 'مَتِهْرَبْش', ['dropped I', 'extra vowel A']]] | words 0.336 | lively 14.7 | 3.47s
+   line 5 P: vowels OK | words 0.024 | lively 14.5 | 3.72s
+   line 6 E: vowels OK | words 0.193 | lively 14.0 | 3.05s
+[FS-B12] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-B12 8 4
+   line 0 E: vowels OK | words 0.056 | lively 30.6 | 1.81s
+   line 1 P: vowels OK | words 0.185 | lively 16.1 | 2.45s
+   line 2 P: vowels OK | words 0.112 | lively 14.9 | 4.2s
+   line 3 E: vowels OK | words 0.133 | lively 22.5 | 1.75s
+   line 4 P: vowels [[4, 'فَالشُّحْنَة', ['U->A (unclear)']], [5, 'مَتِهْرَبْش', ['dropped I', 'extra vowel A']]] | words 0.168 | lively 15.8 | 3.48s
+   line 5 P: vowels OK | words 0.024 | lively 14.5 | 3.72s
+   line 6 E: vowels OK | words 0.193 | lively 14.0 | 3.05s
+[FS-B12] lines [4] not clean yet -> stop
+[FS-B12] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B12 fix
