@@ -194,3 +194,68 @@ loading VoiceTut + Whisper + phoneme model...
       heard: فيبعط أمر سرية لعضلوتك تتشد عشان ينقزك
       phones: f a j e b aː t[ o m b r s i r i a l ɑ d o l o t a k t e tʃ e d aː ʃ e n i ɪ ŋ q y z a k
 TOTAL dur 18.94 s | lines with vowel issues: 3 | worst whisper 0.148
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8636.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7221.56it/s]
+[1] P/Mohammed: دي اسمها النفضة… وأغلب الناس جربوها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45020.12it/s]
+     take 1: bad=0 [] whisper=0.029 lively=13.4
+     take 2: bad=0 [] whisper=0.059 lively=12.3
+   => BEST bad=0 [] whisper=0.029 (2 takes)
+      say: دِي اِسْمَهَا النَّفْضَة. وِأَغْلَب النَّاس جَرَّبُوهَا.
+      heard: دي اسمها النفضة وأغلب الناس قربوها
+      phones: d iː i s m a h a n n o v d o w a ʔ a ʒ l e b i n e z ɡ a r r o b uː h
+[3] P/Mohammed: وإنت بتنام، عضلاتك بترتخي مرة واحدة… فالمخ يفتكر إنك بتقع.
+     take 1: bad=1 [('بِتْنَام', ['A->I'])] whisper=0.073 lively=17.8
+     take 2: bad=2 [('يِفْتِكِر', ['dropped I']), ('بِتُقَع', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.184 lively=35.7
+     take 3: bad=1 [('عَضَلَاتَك', ['interdental th/dh (not Egyptian)'])] whisper=0.165 lively=30.7
+     take 4: bad=1 [('بِتِرْتِخِي', ['dropped I', 'dropped I'])] whisper=0.110 lively=19.4
+     take 5: bad=3 [('بِتْنَام', ['dropped A']), ('بِتِرْتِخِي', ['I->E']), ('يِفْتِكِر', ['dropped I'])] whisper=0.091 lively=34.7
+     take 6: bad=3 [('وِإِنْتَ', ['dropped I']), ('بِتِرْتِخِي', ['dropped I']), ('بِتُقَع', ['I->U (unclear)'])] whisper=0.091 lively=15.9
+     take 7: bad=0 [] whisper=0.128 lively=16.9
+     take 8: bad=0 [] whisper=0.073 lively=35.2
+   => BEST bad=0 [] whisper=0.073 (8 takes)
+      say: وِإِنْتَ بِتْنَام، عضلاتك بِتِرْتِخِي مرة وَاحْدَة. فَالمُخّ يِفْتِكِر إِنَّك بِتُءَع.
+      heard: وانت بكنام عضلاطك بترتخي مرة واحدة فالمخيف تكر إنك بتقع
+      phones: w ɛ ɪ n t ɛ b ɪ k n eː m a d ɔ l ɔ t a ɡ b y t ə r t ɪ x iː m ɔ r v a h d ə f a l m ʊ x x iː f t ɪ k ə r ɪ n n ɛ ɡ b y t uː a
+[4] P/Mohammed: فيبعت أمر لعضلاتك… تتشد فجأة!
+     take 1: bad=3 [('فَيِبْعَت', ['extra vowel A']), ('أَمْر', ['extra vowel U']), ('لِعَضَلَاتَك', ['I->A (unclear)'])] whisper=0.077 lively=14.4
+     take 2: bad=3 [('فَيِبْعَت', ['A->O']), ('أَمْر', ['A->U']), ('لِعَضَلَاتَك', ['dropped A*'])] whisper=0.215 lively=14.7
+     take 3: bad=2 [('أَمْر', ['extra vowel U']), ('تِتْشَدّ', ['A->I', 'extra vowel I'])] whisper=0.292 lively=15.0
+     take 4: bad=2 [('فَيِبْعَت', ['extra vowel A']), ('لِعَضَلَاتَك', ['dropped A*'])] whisper=0.154 lively=17.5
+     take 5: bad=2 [('فَيِبْعَت', ['dropped A']), ('لِعَضَلَاتَك', ['A->U'])] whisper=0.392 lively=12.8
+     take 6: bad=1 [('أَمْر', ['A->U'])] whisper=0.077 lively=13.7
+     take 7: bad=3 [('أَمْر', ['extra vowel U']), ('لِعَضَلَاتَك', ['A->U']), ('تِتْشَدّ', ['extra vowel e'])] whisper=0.292 lively=16.0
+     take 8: bad=1 [('أَمْر', ['A->U'])] whisper=0.292 lively=15.7
+   => BEST bad=1 [(1, 'أَمْر', ['A->U'])] whisper=0.077 (8 takes)  <-- CHECK
+      say: فَيِبْعَت أمر لعضلاتك. تِتْشَدّ فجأة!
+      heard: فيبعط أمر العضلاتك تتشد فجأة
+      phones: f aɪ j b a t ʊ m r l ɔ d ɔ l ɔ t ə k d ə tʃ ɛ d d ə f ɛ ɡ ɛ
+TOTAL dur 15.83 s | lines with vowel issues: 1 | worst whisper 0.107
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7958.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7311.07it/s]
+[4] P/Mohammed: فيبعت أمر لعضلاتك… تتشد فجأة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30063.65it/s]
+     take 1: bad=0 [] whisper=0.077 lively=15.4
+     take 2: bad=2 [('أَمْر', ['extra vowel U']), ('تِتْشَدّ', ['extra vowel I'])] whisper=0.077 lively=15.7
+     take 3: bad=3 [('أَمْر', ['A->U']), ('لِعَضَلَاتَك', ['A->U', 'dropped A*']), ('تِتْشَدّ', ['dropped A'])] whisper=0.254 lively=13.1
+     take 4: bad=1 [('لِعَضَلَاتَك', ['dropped A*'])] whisper=0.254 lively=15.0
+     take 5: bad=3 [('فَيِبْعَت', ['A->O']), ('أَمْر', ['extra vowel U']), ('لِعَضَلَاتَك', ['A->U', 'dropped A*'])] whisper=0.292 lively=15.2
+     take 6: bad=2 [('أَمْر', ['A->U']), ('تِتْشَدّ', ['dropped I'])] whisper=0.254 lively=11.8
+     take 7: bad=2 [('أَمْر', ['extra vowel U']), ('تِتْشَدّ', ['extra vowel I'])] whisper=0.292 lively=13.5
+     take 8: bad=1 [('تِتْشَدّ', ['extra vowel I'])] whisper=0.254 lively=16.1
+   => BEST bad=0 [] whisper=0.077 (8 takes)
+      say: فَيِبْعَت أَمْر لِعَضَلَاتَك. تِتْشَدّ فَجْأَة!
+      heard: فيبعط أمر العضلاتك تتشد فجأة
+      phones: f a j e b a t a m y r l a d ɔ l oː d ə k d ɪ t ʃ ɛ d ə f ɛ ɡ ɛ
+TOTAL dur 15.84 s | lines with vowel issues: 0 | worst whisper 0.107
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20387.31it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بحلم@0.00 | إني@0.35 | بقع@0.59 | وأتنفض@0.81 | من@1.25 | النوم!@1.37
+l1 cut 0.24s flow=live nbad=0 pauses=0 | دي@0.00 | اسمها@0.20 | النفضة@0.52 | وأغلب@1.00 | الناس@1.58 | جربوها.@1.92
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.30 | بتحصل؟@0.42
+l3 cut 0.11s flow=live nbad=0 pauses=0 | وإنت@0.00 | بتنام،@0.34 | عضلاتك@0.72 | بترتخي@1.28 | مرة@1.76 | واحدة@1.90 | فالمخ@2.26 | يفتكر@3.07 | إنك@3.37 | بتقع.@3.67
+l4 cut 0.00s flow=live nbad=0 pauses=0 | فيبعت@0.00 | أمر@0.50 | لعضلاتك@0.74 | تتشد@1.42 | فجأة!@1.90
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مخي@0.33 | بينقذني@0.61 | من@1.01 | سريري؟!@1.13
+[FS/FS-B25] 16.60s 996 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/FS-B25.mp4
