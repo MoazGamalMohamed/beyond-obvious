@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Monkeys_Spinning_Monkeys")
 EP = dict(code="FS-B15", kind="ليه", title="السكر بيخلّي العيال تتنطط؟ العِلْم بيقول حاجة تانية 🍬",
           hook="السكر بيخلّي العيال تتنطط؟", music=_m, credit=_c, lines=lines(
-    ("E", "اوعى تدّي العيال سكر… هيتنططوا!"),
+    ("E", "بلاش سكر للولاد… هيتنططوا!"),
     ("P", "دي من أشهر الخرافات."),
     ("P", "تجارب كتير ادّت العيال سكر مرة، ومن غير سكر مرة… ومحدش عارف مين خد إيه."),
     ("P", "والنتيجة؟ مفيش فرق في النشاط."),
@@ -22,7 +22,7 @@ PIN = "كنت مصدّق الخرافة دي؟ 🍬👇"
 BEATS = [
     dict(shot="hook", who="E", mood="panic", arms="up", sticker=("هيتنططوا!", "هيتنططوا"),
          props=[P("1f36c", w="سكر", x=280, y=580, size=200, anim="pop"),
-                P("1f9d2", w="العيال", x=820, y=560, size=220, anim="swing")]),
+                P("1f9d2", w="للولاد", x=820, y=560, size=220, anim="swing")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f36c", w=0, x=560, y=680, size=320, anim="fade")],
          labels=[("خرافة!", "الخرافات", 540, 360)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f36c", w="سكر", x=320, y=640, size=200, anim="pop"),
