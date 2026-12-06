@@ -1,43 +1,27 @@
 [FS-A07] check OK (6 lines)
 [FS-A07] re-voicing only lines [0, 1, 2, 3, 4, 5]
   $ fisabil_vo.py FS-A07 8 0,1,2,3,4,5
-e/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 1007, in hf_raise_for_status
-    raise _format(HfHubHTTPError, message, response) from e
-huggingface_hub.errors.HfHubHTTPError: (Request ID: Root=1-6b14f563-3e43fe7a1ed80c533c0aab88;f8885e1f-102f-419e-8644-faa80cf9f2fa)
-
-429 Too Many Requests: you have reached your 'api' rate limit.
-Retry after 117 seconds (0/500 requests remaining in current 300s window).
-Url: https://huggingface.co/api/models/facebook/wav2vec2-lv-60-espeak-cv-ft/revision/main.
-We had to rate limit your IP (3.42.157.94). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_vo.py", line 51, in <module>
-    r = FT.synth_best(tts, wm, text, spk, params, out, n=N, log=lambda s: print(s, flush=True), ref=ref,
-                      min_pass=int(os.environ.get(f"FS_MINPASS_{who}", os.environ.get("FS_MINPASS", "2"))))
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_tts.py", line 182, in synth_best
-    ph = phones(p)
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/phonemes.py", line 20, in phones
-    m, inv, blank = _load()
-                    ~~~~~^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/phonemes.py", line 11, in _load
-    p = snapshot_download("facebook/wav2vec2-lv-60-espeak-cv-ft",
-                          allow_patterns=["*.json", "*.bin"])
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
-    return fn(*args, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
-    return fn(*args, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/huggingface_hub/_snapshot_download.py", line 406, in snapshot_download
-    raise LocalEntryNotFoundError(
-    ...<4 lines>...
-    ) from api_call_error
-huggingface_hub.errors.LocalEntryNotFoundError: Got: HfHubHTTPError: (Request ID: Root=1-6b14f563-3e43fe7a1ed80c533c0aab88;f8885e1f-102f-419e-8644-faa80cf9f2fa)
-
-429 Too Many Requests: you have reached your 'api' rate limit.
-Retry after 117 seconds (0/500 requests remaining in current 300s window).
-Url: https://huggingface.co/api/models/facebook/wav2vec2-lv-60-espeak-cv-ft/revision/main.
-We had to rate limit your IP (3.42.157.94). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.
-An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
-
-step failed (fisabil_vo.py FS-A07), see /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07.log
+   line 0 E: vowels [[1, 'وِقِعْت', ['I->A (unclear)']]] | words 0.46 | lively 24.7 | 2.12s
+   line 1 P: vowels [[2, 'تِوْصَل', ['dropped I']], [3, 'هَتِتْمَطّ', ['I->U (unclear)']]] | words 0.036 | lively 18.3 | 2.51s
+   line 2 P: vowels [[3, 'مِن', ['dropped I']], [5, 'بِمَرَاحِل', ['I->U (unclear)', 'dropped A*']], [6, 'لِحَدّ', ['I->A (unclear)']]] | words 0.13 | lively 32.6 | 4.43s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.06s
+   line 4 P: vowels [[7, 'وِمِش', ['dropped I']], [9, 'بِيُدْخُل', ['dropped I']]] | words 0.086 | lively 18.6 | 5.06s
+   line 5 E: vowels [[3, 'عَلَى', ['dropped A']]] | words 0.11 | lively 18.3 | 3.35s
+[FS-A07] lines [0, 1, 2, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A07 8 0,1,2,4,5
+   line 0 E: vowels [[4, 'إِسْوِد', ['I->A (unclear)', 'dropped I']]] | words 0.385 | lively 20.6 | 2.09s
+   line 1 P: vowels [[2, 'تِوْصَل', ['dropped I']], [3, 'هَتِتْمَطّ', ['I->U (unclear)']]] | words 0.036 | lively 15.5 | 2.53s
+   line 2 P: vowels [[2, 'أَقْوَى', ['MSA q (Egyptian says a glottal stop)']], [5, 'بِمَرَاحِل', ['I->U (unclear)']]] | words 0.11 | lively 13.4 | 4.45s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.06s
+   line 4 P: vowels [[9, 'بِيُدْخُل', ['dropped I']]] | words 0.069 | lively 13.8 | 5.08s
+   line 5 E: vowels [[8, 'مِش', ['dropped I']]] | words 0.17 | lively 20.8 | 3.29s
+[FS-A07] lines [0, 1, 2, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A07 8 0,1,2,4,5
+   line 0 E: vowels [[3, 'ثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']]] | words 0.466 | lively 13.7 | 2.12s
+   line 1 P: vowels [[2, 'تِوْصَل', ['dropped I']], [3, 'هَتِتْمَطّ', ['I->U (unclear)', 'extra vowel A']]] | words 0.071 | lively 17.4 | 2.56s
+   line 2 P: vowels [[2, 'أَقْوَى', ['MSA q (Egyptian says a glottal stop)']], [3, 'مِن', ['dropped I']], [5, 'بِمَرَاحِل', ['I->U (unclear)']], [6, 'لِحَدّ', ['dropped I*', 'extra vowel e']]] | words 0.13 | lively 31.9 | 4.32s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.06s
+   line 4 P: vowels [[8, 'هَيْشُوفُه', ['extra vowel I']], [9, 'بِيُدْخُل', ['dropped I']]] | words 0.052 | lively 11.6 | 4.99s
+   line 5 E: vowels OK | words 0.11 | lively 16.5 | 3.28s
+[FS-A07] lines [0, 1, 2, 4] not clean yet -> stop
+[FS-A07] lines [0, 1, 2, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A07 fix
