@@ -148,6 +148,11 @@ def rescore(code):
         if nb != m["nbad"]:
             print(f"   rescore line {m['i']}: {m['nbad']} -> {nb} {[(w, y) for _i, w, y in rep]}")
         m["nbad"], m["bad"] = nb, rep
+        if m.get("heard") is not None:                 # word check: re-score what Whisper heard with the current scorer
+            ws = round(FT.wscore(m["text"], m["heard"]), 3)
+            if ws != m.get("score"):
+                print(f"   rescore line {m['i']} words: {m.get('score')} -> {ws}")
+            m["score"] = ws
     json.dump(meta, open(js, "w"), ensure_ascii=False, indent=1)
 
 

@@ -100,8 +100,24 @@ _STOP = {fold(w) for w in ("لو في من على ما مش ده دي اللي �
                            "انا احنا كل عن مع ان ايه اه بس دلوقتي وبعدها وبعد").split()}
 
 
+# Egyptian number words. Whisper writes spoken numbers as digits ("1400"), which fold() drops, so a line with a
+# number scored as badly misheard. When Whisper used digits, the number words are left out of this comparison only;
+# their pronunciation is still checked vowel by vowel (eg_vowels).
+_NUMW = {fold(w) for w in (
+    "واحد واحدة اتنين تلات تلاتة أربع أربعة خمس خمسة ست ستة سبع سبعة تمن تمانية تسع تسعة عشر عشرة "
+    "حداشر اتناشر تلاتاشر أربعتاشر خمستاشر ستاشر سبعتاشر تمنتاشر تسعتاشر عشرين تلاتين أربعين خمسين ستين "
+    "سبعين تمانين تسعين مية ميت ميتين تلتمية ربعمية أربعمية خمسمية ستمية سبعمية تمنمية تسعمية ألف آلاف تلاف "
+    "ألفين مليون ملايين مليار مليارات").split()}
+
+
+def _drop_numbers(folded):
+    return " ".join(w for w in folded.split() if w not in _NUMW and not (w[:1] == "و" and w[1:] in _NUMW))
+
+
 def wscore(intended, heard):
     a, b = fold(intended), fold(heard)
+    if re.search(r"[0-9\u0660-\u0669]", heard or ""):
+        a = _drop_numbers(a)
     cer = _lev(a, b) / max(len(a), 1) if a else 1.0
     ci = [w for w in a.split() if len(w) >= 4 and w not in _STOP]
     if ci:
