@@ -399,3 +399,27 @@ loading VoiceTut + Whisper + phoneme model...
       heard: لما السكينة المسو بيطلع من نغاز بيلس عينك
       phones: l a m a s i k i n a t i l m i s uː b iː t l aː m i n n uː r ɛ z b iː l a s aː iː n a k
 TOTAL dur 15.64 s | lines with vowel issues: 1 | worst whisper 0.179
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10464.70it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7426.02it/s]
+[2] P/Mohammed: لما السكينة تلمسه… بيطلع منه غاز بيلسع عينك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33109.02it/s]
+     take 1: bad=2 [('بِيِلْسَع', ['I->A (unclear)']), ('عِينَك', ['dropped A'])] whisper=0.203 lively=12.1
+     take 2: bad=3 [('تِلْمِسُه', ['extra vowel A']), ('بِيِطْلَع', ['I->U (unclear)']), ('بِيِلْسَع', ['extra vowel A'])] whisper=0.119 lively=13.1
+     take 3: bad=1 [('بِيِطْلَع', ['dropped I*'])] whisper=0.155 lively=13.2
+     take 4: bad=0 [] whisper=0.071 lively=13.0
+     take 5: bad=0 [] whisper=0.119 lively=12.9
+   => BEST bad=0 [] whisper=0.071 (5 takes)
+      say: لَمَّا السكينة تلمسه. بيطلع مِنُّه غاز بِيِلْسَع عِينَك!
+      heard: لما السكينة المسو بيطلع منه غاز بيلسعينك
+      phones: l a m m a s s i k iː n a t i l m i s uː b iː t l a m i n n u r ɛ z b iː l s a iː n a k
+TOTAL dur 15.66 s | lines with vowel issues: 0 | worst whisper 0.171
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27345.04it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | مش@0.02 | زعلانة@0.34 | والله@0.70 | ده@0.94 | البصل!@1.42
+l1 cut 0.00s flow=live nbad=0 pauses=0 | البصل@0.00 | بيدافع@0.37 | عن@0.95 | نَفْسُه.@1.09
+l2 cut 0.09s flow=live nbad=0 pauses=0 | لما@0.00 | السكينة@0.31 | تلمسه@0.99 | بيطلع@1.41 | منه@1.97 | غاز@2.21 | بيلسع@2.55 | عينك!@3.40
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.26 | مضروبة@0.40 | بسلاح@0.78 | كيماوي؟!@1.14
+l4 cut 0.03s flow=live nbad=0 pauses=0 | تقريبًا@0.00 | بس@0.59 | لو@1.09 | حطيته@1.25 | في@1.69 | التلاجة@1.77 | قبلها،@2.19 | الغاز@2.57 | هيخف.@3.10
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يبقى@0.00 | دموعي@0.32 | للمسلسل@0.72 | وبس!@1.22
+[FS/FS-B02] 16.75s 1005 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/FS-B02.mp4

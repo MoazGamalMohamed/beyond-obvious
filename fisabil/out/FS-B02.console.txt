@@ -1,27 +1,17 @@
 [FS-B02] check OK (6 lines)
+   rescore line 2 words: 0.179 -> 0.095
+   rescore line 4 words: 0.072 -> 0.022
 [FS-B02] re-voicing only lines [2]
   $ fisabil_vo.py FS-B02 8 2
    line 0 E: vowels OK | words 0.043 | lively 14.0 | 2.01s
    line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.79s
-   line 2 P: vowels OK | words 0.275 | lively 11.5 | 3.8s
+   line 2 P: vowels OK | words 0.071 | lively 13.0 | 3.8s
    line 3 E: vowels OK | words 0.171 | lively 14.8 | 2.02s
-   line 4 P: vowels OK | words 0.072 | lively 17.7 | 4.08s
+   line 4 P: vowels OK | words 0.022 | lively 17.7 | 4.08s
    line 5 E: vowels OK | words 0.048 | lively 15.9 | 1.96s
-[FS-B02] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B02 8 2
-   line 0 E: vowels OK | words 0.043 | lively 14.0 | 2.01s
-   line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.79s
-   line 2 P: vowels OK | words 0.299 | lively 12.5 | 3.73s
-   line 3 E: vowels OK | words 0.171 | lively 14.8 | 2.02s
-   line 4 P: vowels OK | words 0.072 | lively 17.7 | 4.08s
-   line 5 E: vowels OK | words 0.048 | lively 15.9 | 1.96s
-[FS-B02] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B02 8 2
-   line 0 E: vowels OK | words 0.043 | lively 14.0 | 2.01s
-   line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.79s
-   line 2 P: vowels [[6, 'بِيِلْسَع', ['extra vowel A']]] | words 0.179 | lively 11.8 | 3.78s
-   line 3 E: vowels OK | words 0.171 | lively 14.8 | 2.02s
-   line 4 P: vowels OK | words 0.072 | lively 17.7 | 4.08s
-   line 5 E: vowels OK | words 0.048 | lively 15.9 | 1.96s
-[FS-B02] lines [2] not clean yet -> stop
-[FS-B02] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B02 fix
+  $ fs_words.py FS-B02
+  $ fs_story.py FS-B02 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/FS-B02.mp4
+  $ fs_story.py FS-B02 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/cover.png
+  $ fs_story.py FS-B02 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/qa_sheet.png
+[FS-B02] QA: 16.8s, -14.5 LUFS
+[FS-B02] done in 17.5 min
