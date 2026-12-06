@@ -150,3 +150,54 @@ loading VoiceTut + Whisper + phoneme model...
       heard: تبلي شايفهم بتنططه؟
       phones: t a b l iː ʃ e s e h u m b i t n o t a t u
 TOTAL dur 21.18 s | lines with vowel issues: 1 | worst whisper 0.468
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8701.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7122.67it/s]
+[0] E/Mariam: بلاش سكر للولاد… هيتنططوا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44567.70it/s]
+     take 1: bad=2 [('لِلْوِلَاد', ['dropped I']), ('هَيِتْنَطَّطُوا', ['dropped U'])] whisper=0.338 lively=15.2
+     take 2: bad=1 [('لِلْوِلَاد', ['dropped I'])] whisper=0.533 lively=19.6
+     take 3: bad=1 [('هَيِتْنَطَّطُوا', ['dropped U'])] whisper=0.195 lively=25.7
+     take 4: bad=1 [('لِلْوِلَاد', ['dropped I'])] whisper=0.438 lively=24.3
+     take 5: bad=2 [('بَلَاش', ['dropped A']), ('لِلْوِلَاد', ['dropped I'])] whisper=0.581 lively=34.1
+     take 6: bad=1 [('لِلْوِلَاد', ['dropped I'])] whisper=0.290 lively=19.4
+     take 7: bad=0 [] whisper=0.095 lively=20.7
+     take 8: bad=0 [] whisper=0.095 lively=24.3
+   => BEST bad=0 [] whisper=0.095 (8 takes)
+      say: بلاش سكر لِلْوِلَاد. هَيِتْنَطَّطُوا!
+      heard: بلش سكر للولد هيتنططه
+      phones: b e l e s s u k a r l e l w i l e d h a i t n ɔ t[ ɔ t u
+TOTAL dur 21.1 s | lines with vowel issues: 0 | worst whisper 0.238
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39983.47it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.00 | للولاد@0.48 | هيتنططوا!@1.06
+l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.29 | أشهر@0.41 | الخرافات.@0.89
+l2 cut 0.00s flow=raw nbad=0 pauses=1 | تجارب@0.00 | كتير@0.46 | ادّت@0.84 | العيال@1.18 | سكر@1.42 | مرة،@1.68 | ومن@2.08 | غير@2.80 | سكر@2.80 | مرة@3.08 | ومحدش@3.54 | عارف@4.26 | مين@4.64 | خد@4.84 | إيه.@5.08
+l3 cut 0.22s flow=live nbad=0 pauses=0 | والنتيجة؟@0.13 | مفيش@0.89 | فرق@1.13 | في@1.37 | النشاط.@1.45
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.33 | شايفاهم@0.73 | بيتنططوا؟@0.85
+l5 cut 0.24s flow=live nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.73 | إن@1.19 | العيال@1.41 | خدت@1.79 | سكر@2.13 | فبيشوفوهم@2.51 | أشقى.@3.51
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | المتهم@0.38 | مش@0.86 | السكر@1.10 | المتهم@1.46 | عيد@1.96 | الميلاد!@2.14
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7571.56it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7093.34it/s]
+[2] P/Mohammed: تجارب كتير ادّت العيال سكر مرة، ومن غير سكر مرة… ومحدش عارف مين خد إيه.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25532.80it/s]
+     take 1: bad=0 [] whisper=0.075 lively=13.8
+     take 2: bad=2 [('العِيَال', ['I->A (unclear)']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.090 lively=16.5
+     take 3: bad=1 [('وِمَحَدِّش', ['dropped A'])] whisper=0.060 lively=17.7
+     take 4: bad=1 [('وِمَحَدِّش', ['dropped A'])] whisper=0.030 lively=14.6
+     take 5: bad=2 [('العِيَال', ['I->A (unclear)']), ('وِمَحَدِّش', ['dropped A', 'dropped I*'])] whisper=0.090 lively=13.5
+     take 6: bad=3 [('اِدِّت', ['I->E']), ('مَرَّة', ['A->U']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.045 lively=13.3
+     take 7: bad=0 [] whisper=0.060 lively=16.4
+   => BEST bad=0 [] whisper=0.06 (7 takes)
+      say: تَجَارِب كتير اِدِّت العيال سكر مَرَّة، وِمِن غِير سكر مرة. وِمَحَدِّش عَارِف مِين خُد إِيه.
+      heard: تجارب كتير ايدة العيال سقر مرة ومن غير سقر مرة ومحدش عارف مين خد ايه
+      phones: t a ɡ eː r ɪ p k i t iː r i d i t i l ɛ j e l s oː q a m a r r aʊ u m i n r i r s ʊ k o r m o r o w y m ɛ h a d d i ʃ a r ɪ f m iː n x u d iː
+TOTAL dur 19.84 s | lines with vowel issues: 0 | worst whisper 0.238
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19273.08it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.00 | للولاد@0.48 | هيتنططوا!@1.06
+l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.29 | أشهر@0.41 | الخرافات.@0.89
+l2 cut 0.00s flow=raw nbad=0 pauses=1 | تجارب@0.00 | كتير@0.54 | ادّت@0.86 | العيال@1.14 | سكر@1.46 | مرة،@1.82 | ومن@2.14 | غير@2.38 | سكر@2.54 | مرة@2.88 | ومحدش@3.58 | عارف@4.26 | مين@4.74 | خد@5.04 | إيه.@5.30
+l3 cut 0.22s flow=live nbad=0 pauses=0 | والنتيجة؟@0.13 | مفيش@0.89 | فرق@1.13 | في@1.37 | النشاط.@1.45
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.33 | شايفاهم@0.73 | بيتنططوا؟@0.85
+l5 cut 0.24s flow=live nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.73 | إن@1.19 | العيال@1.41 | خدت@1.79 | سكر@2.13 | فبيشوفوهم@2.51 | أشقى.@3.51
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | المتهم@0.38 | مش@0.86 | السكر@1.10 | المتهم@1.46 | عيد@1.96 | الميلاد!@2.14
