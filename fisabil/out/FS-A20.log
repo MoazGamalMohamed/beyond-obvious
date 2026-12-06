@@ -206,3 +206,57 @@ loading VoiceTut + Whisper + phoneme model...
       heard: عددهم اتنين وجنبهم 16 صفر
       phones: a d a d h u m i t n iː n u ɡ a m b o h u m s e t a ʃ a r s ɯ f r
 TOTAL dur 18.31 s | lines with vowel issues: 1 | worst whisper 0.116
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13869.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13030.86it/s]
+[1] P/Mohammed: عددهم… اتنين وجنبهم ستاشر صفر، تخيّل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47549.13it/s]
+     take 1: bad=2 [('سِتَّاشَر', ['I->U (unclear)']), ('صِفْر', ['I->U (unclear)'])] whisper=0.050 lively=17.8
+     take 2: bad=2 [('سِتَّاشَر', ['dropped I', 'A->U']), ('صِفْر', ['I->U (unclear)'])] whisper=0.031 lively=16.3
+     take 3: bad=3 [('وِجَنْبُهُم', ['dropped U']), ('سِتَّاشَر', ['dropped I', 'dropped A*']), ('صِفْر', ['dropped I'])] whisper=0.200 lively=15.3
+     take 4: bad=3 [('وِجَنْبُهُم', ['dropped U']), ('سِتَّاشَر', ['I->A (unclear)', 'A->U']), ('صِفْر', ['I->U (unclear)'])] whisper=0.250 lively=19.9
+     take 5: bad=3 [('وِجَنْبُهُم', ['dropped U']), ('سِتَّاشَر', ['dropped I', 'dropped A*']), ('صِفْر', ['dropped I'])] whisper=0.154 lively=20.0
+     take 6: bad=3 [('سِتَّاشَر', ['dropped I']), ('صِفْر', ['I->U (unclear)']), ('تَخَيَّل', ['dropped A*'])] whisper=0.050 lively=21.6
+     take 7: bad=2 [('صِفْر', ['I->U (unclear)']), ('تَخَيَّل', ['dropped A*'])] whisper=0.050 lively=20.1
+     take 8: bad=2 [('سِتَّاشَر', ['dropped I', 'A->U']), ('صِفْر', ['I->U (unclear)'])] whisper=0.200 lively=15.6
+   => BEST bad=2 [(4, 'صِفْر', ['I->U (unclear)']), (5, 'تَخَيَّل', ['dropped A*'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: عَدَدْهُم. اتنين وِجَنْبُهُم سِتَّاشَر صِفْر، تَخَيَّل!
+      heard: عددهم اتنين و جنبهم 16 صفر تخيل
+      phones: a d a d h u m i t n iː n w u ɡ a m b u h u m s i t ɔ ʃ a r s u f r t x a a l
+TOTAL dur 18.83 s | lines with vowel issues: 1 | worst whisper 0.116
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12891.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13201.85it/s]
+[1] P/Mohammed: عددهم… اتنين وجنبهم ستاشر صفر، تخيّل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40254.08it/s]
+     take 1: bad=3 [('عَدَدْهُم', ['dropped U']), ('سِتَّاشَر', ['dropped A*']), ('صِفْر', ['I->O (unclear)'])] whisper=0.400 lively=13.4
+     take 2: bad=3 [('عَدَدْهُم', ['dropped U']), ('سِتَّاشَر', ['dropped I', 'A->U']), ('صِفْر', ['I->U (unclear)'])] whisper=0.050 lively=17.1
+     take 3: bad=3 [('سِتَّاشَر', ['dropped I']), ('صِفْر', ['dropped I']), ('تَخَيَّل', ['dropped A*', 'dropped A*'])] whisper=0.062 lively=16.8
+     take 4: bad=3 [('سِتَّاشَر', ['dropped I']), ('صِفْر', ['dropped I']), ('تَخَيَّل', ['dropped A*', 'dropped A*'])] whisper=0.050 lively=17.3
+     take 5: bad=3 [('وِجَنْبُهُم', ['dropped U']), ('سِتَّاشَر', ['dropped I', 'A->U']), ('صِفْر', ['I->O (unclear)'])] whisper=0.050 lively=17.0
+     take 6: bad=3 [('سِتَّاشَر', ['I->A (unclear)', 'A->U']), ('صِفْر', ['I->U (unclear)']), ('تَخَيَّل', ['dropped A*'])] whisper=0.050 lively=16.7
+     take 7: bad=2 [('سِتَّاشَر', ['I->U (unclear)']), ('صِفْر', ['I->O (unclear)'])] whisper=0.050 lively=19.5
+     take 8: bad=4 [('وِجَنْبُهُم', ['dropped U']), ('سِتَّاشَر', ['A->U']), ('صِفْر', ['I->A (unclear)']), ('تَخَيَّل', ['dropped A*'])] whisper=0.050 lively=17.3
+   => BEST bad=2 [(3, 'سِتَّاشَر', ['I->U (unclear)']), (4, 'صِفْر', ['I->O (unclear)'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: عَدَدْهُم. اِتْنِين وِجَنْبُهُم سِتَّاشَر صِفْر، تَخَيَّل!
+      heard: عددهم اتنين و جنبهم 16 صفر تخيل
+      phones: a d a d h u i t ɲ iː n uː ɡ a m b o h u m s u t o ʃ o r s o f r t a x aɪ j e l
+TOTAL dur 18.83 s | lines with vowel issues: 1 | worst whisper 0.116
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15265.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13098.11it/s]
+[1] P/Mohammed: عددهم… اتنين وجنبهم ستاشر صفر، تخيّل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41796.16it/s]
+     take 1: bad=1 [('صِفْر', ['I->O (unclear)'])] whisper=0.050 lively=14.6
+     take 2: bad=2 [('سِتَّاشَر', ['I->A (unclear)']), ('صِفْر', ['I->U (unclear)'])] whisper=0.050 lively=18.7
+     take 3: bad=3 [('وِجَنْبُهُم', ['dropped U']), ('سِتَّاشَر', ['I->U (unclear)']), ('صِفْر', ['I->U (unclear)'])] whisper=0.050 lively=16.2
+     take 4: bad=2 [('سِتَّاشَر', ['dropped I', 'dropped A*']), ('صِفْر', ['dropped I'])] whisper=0.050 lively=21.1
+     take 5: bad=2 [('سِتَّاشَر', ['dropped I', 'A->U']), ('صِفْر', ['I->U (unclear)'])] whisper=0.050 lively=14.8
+     take 6: bad=2 [('سِتَّاشَر', ['dropped I', 'A->U']), ('صِفْر', ['I->O (unclear)'])] whisper=0.200 lively=20.7
+     take 7: bad=2 [('سِتَّاشَر', ['dropped I']), ('صِفْر', ['I->A (unclear)'])] whisper=0.062 lively=14.2
+     take 8: bad=2 [('سِتَّاشَر', ['dropped I', 'dropped A*']), ('صِفْر', ['dropped I'])] whisper=0.200 lively=15.0
+   => BEST bad=1 [(4, 'صِفْر', ['I->O (unclear)'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: عَدَدْهُم. اِتْنِين وِجَنْبُهُم سِتَّاشَر صِفْر، تَخَيَّل!
+      heard: عددهم اتنين وقنبهم 16 صفر تخيل
+      phones: a d a d h u i t ɲ iː n u ɡ e m b o h u m s e t o ʃ o s o f r t e x a j e l
+TOTAL dur 18.83 s | lines with vowel issues: 1 | worst whisper 0.116
