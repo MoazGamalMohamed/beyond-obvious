@@ -2,18 +2,19 @@
 """FS-B14 — ليه القطة بتقع على رجليها؟ (Set B). Facts: the cat 'righting reflex': a very flexible spine and no
 fixed collarbone let it turn its front half, then its back half, in a fraction of a second. A 1987 study of 132
 cats that fell from high-rises found fewer injuries above ~7 storeys than from mid-heights (possibly because they
-reach terminal speed and relax; the sample has known biases)."""
+reach terminal speed and relax; the sample has known biases). The script only states the robust part: from
+high floors cats spread their legs out, parachute-style (Whitney & Mehlhaff 1987; Vnuk et al. 2004)."""
 from fs_auto import P, build, lines, music
 
 _m, _c = music("Life_of_Riley")
 EP = dict(code="FS-B14", kind="ليه", title="ليه القطة بتنزل دايمًا على رجليها؟ 🐱",
           hook="ليه القطة بتنزل على رجليها؟", music=_m, credit=_c, lines=lines(
-    ("E", "القطة وقعت من البلكونة… ونزلت على رجليها!"),
+    ("E", "من البلكونة للأرض… والقطة نزلت على رجليها!"),
     ("P", "القطة بتلف جسمها في الهوا… في لحظة."),
-    ("P", "ضهرها مرن أوي… فبتلف راسها الأول، وبعدين باقي جسمها."),
+    ("P", "ضهرها زي الأستيك… بتلف راسها، وبعدين باقي جسمها."),
     ("E", "يعني مبتتعورش أبدًا؟"),
-    ("P", "بتتعور… بس دراسة لقت إن القطط اللي وقعت من أدوار عالية أوي… إصاباتها كانت أقل!"),
-    ("E", "يعني القطة وهي بتقع… بتعمل حركات أحسن مني في الجيم؟!"),
+    ("P", "مش للدرجة دي… بس من الأدوار العالية، بتفرد جسمها زي البراشوت!"),
+    ("E", "يعني القطة براشوت… وأنا بوقع من على الكنبة؟!"),
 ))
 HEADER = "ليه القطة بتنزل على رجليها؟"
 TAIL = 1.4
@@ -21,16 +22,16 @@ CAPTION = "القطة بتنزل دايمًا على رجليها… إزاي ب
 PIN = "عندك قطة؟ ورّينا اسمها في الكومنتات 🐱👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", sticker=("على رجليها!", "رجليها"),
-         props=[P("1f408", w="القطة", x=820, y=560, size=240, anim="spin")]),
+         props=[P("1f408", w="والقطة", x=820, y=560, size=240, anim="spin")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f408", w="بتلف", x=560, y=640, size=320, anim="spin")],
          labels=[("في لحظة", "لحظة", 540, 360)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f408", w="ضهرها", x=420, y=660, size=280, anim="squash"),
          P("1f300", w="راسها", x=780, y=640, size=200, anim="spin")]),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("أبدًا؟", "أبدًا"),
          props=[P("1f63a", w=0, x=820, y=560, size=200, anim="bob")]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1f3e2", w="أدوار", x=420, y=660, size=320, anim="pop"),
-         P("1f408", w="إصاباتها", x=780, y=760, size=200, anim="bob")], labels=[("إصابات أقل!", "أقل", 540, 330)]),
-    dict(shot="react", who="E", mood="angry", arms="hips", bg="burst3", sticker=("أحسن مني!", "أحسن"),
-         props=[P("1f3cb_fe0f", w="الجيم", x=820, y=560, size=200, anim="bob")], end_sfx="boing"),
+    dict(shot="scene", bg="sky", who="P", props=[P("1f3e2", w="الأدوار", x=420, y=660, size=320, anim="pop"),
+         P("1f408", w="بتفرد", x=780, y=760, size=200, anim="bob")], labels=[("زي البراشوت!", "البراشوت", 540, 330)]),
+    dict(shot="react", who="E", mood="angry", arms="hips", bg="burst3", sticker=("وأنا بوقع!", "بوقع"),
+         props=[P("1f635_200d_1f4ab", w="الكنبة", x=820, y=560, size=200, anim="shake")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

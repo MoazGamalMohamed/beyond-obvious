@@ -1,0 +1,27 @@
+[FS-B14] check OK (6 lines)
+[FS-B14] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B14 8 0,1,2,3,4,5
+   line 0 E: vowels [[1, 'وِقِعْت', ['I->A (unclear)']]] | words 0.0 | lively 20.1 | 2.45s
+   line 1 P: vowels OK | words 0.061 | lively 15.6 | 2.94s
+   line 2 P: vowels [[7, 'بَاقِي', ['MSA q (Egyptian says a glottal stop)']]] | words 0.154 | lively 14.7 | 4.44s
+   line 3 E: vowels [[1, 'مَبِتِتْعَوَرْش', ['dropped A*']]] | words 0.118 | lively 13.8 | 1.83s
+   line 4 P: vowels [[0, 'بِتِتْعَوَر', ['dropped A*']], [2, 'دِرَاسَة', ['dropped I']], [12, 'إِصَابَاتْهَا', ['dropped I']]] | words 0.108 | lively 29.5 | 6.48s
+   line 5 E: vowels [[5, 'حَرَكَات', ['dropped A*']]] | words 0.02 | lively 12.7 | 3.22s
+[FS-B14] lines [0, 2, 3, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B14 8 0,2,3,4,5
+   line 0 E: vowels [[0, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 19.3 | 2.71s
+   line 1 P: vowels OK | words 0.061 | lively 15.6 | 2.94s
+   line 2 P: vowels [[3, 'فَبِتْلِفّ', ['I->E']], [7, 'بَاقِي', ['MSA q (Egyptian says a glottal stop)']]] | words 0.042 | lively 17.9 | 4.3s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.74s
+   line 4 P: vowels [[10, 'عَالْيَة', ['extra vowel I']], [12, 'إِصَابَاتْهَا', ['dropped I']]] | words 0.188 | lively 17.6 | 6.45s
+   line 5 E: vowels [[1, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)']], [4, 'بِتِعْمِل', ['I->A (unclear)']]] | words 0.041 | lively 23.3 | 3.22s
+[FS-B14] lines [0, 2, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B14 8 0,2,4,5
+   line 0 E: vowels [[1, 'وِقِعْت', ['I->A (unclear)']]] | words 0.223 | lively 21.7 | 2.72s
+   line 1 P: vowels OK | words 0.061 | lively 15.6 | 2.94s
+   line 2 P: vowels [[1, 'مَرِن', ['I->O (unclear)']], [5, 'الأَوِّل', ['dropped I']]] | words 0.021 | lively 18.2 | 4.44s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.74s
+   line 4 P: vowels [[0, 'بِتِتْعَوَر', ['dropped I*', 'dropped A*']]] | words 0.267 | lively 20.3 | 6.4s
+   line 5 E: vowels [[4, 'بِتِعْمِل', ['I->A (unclear)']], [5, 'حَرَكَات', ['dropped A*']]] | words 0.132 | lively 24.6 | 3.23s
+[FS-B14] lines [0, 2, 4, 5] not clean yet -> stop
+[FS-B14] lines [0, 2, 4, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B14 fix
