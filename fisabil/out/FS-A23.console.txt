@@ -1,30 +1,29 @@
+  [FS-A23] line 0: slip-prone word 'هعيش' (failed 81% of 16 takes) - consider rewording
 [FS-A23] check OK (7 lines)
-[FS-A23] re-voicing only lines [0, 1, 2, 3, 4, 5, 6]
-  $ fisabil_vo.py FS-A23 8 0,1,2,3,4,5,6
+   rescore line 1 words: 0.213 -> 0.109
+   rescore line 5 words: 0.083 -> 0.085
+[FS-A23] re-voicing only lines [3, 5]
+  $ fisabil_vo.py FS-A23 8 3,5
    line 0 E: vowels OK | words 0.198 | lively 15.9 | 2.06s
-   line 1 P: vowels [[1, 'بِيِحْصَل', ['I->A (unclear)']], [2, 'فِعْلًا', ['dropped A']]] | words 0.064 | lively 13.8 | 4.18s
+   line 1 P: vowels OK | words 0.109 | lively 15.2 | 4.1s
    line 2 E: vowels OK | words 0.0 | lively 22.8 | 1.16s
-   line 3 P: vowels [[2, 'تِضْغَط', ['I->U (unclear)']], [5, 'فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)']]] | words 0.125 | lively 17.4 | 3.74s
-   line 4 P: vowels [[2, 'بِتِطْلَع', ['I->A (unclear)', 'I->U (unclear)']], [3, 'سِتَّاشَر', ['dropped I', 'A->U']]] | words 0.027 | lively 17.2 | 3.24s
-   line 5 P: vowels [[2, 'بِيِرْجَعُوا', ['U->W (vowel heard as consonant)']], [3, 'طُولُهُم', ['dropped U']]] | words 0.083 | lively 14.8 | 4.12s
-   line 6 E: vowels OK | words 0.0 | lively 21.9 | 1.66s
-[FS-A23] lines [1, 3, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A23 8 1,3,4,5
-   line 0 E: vowels OK | words 0.198 | lively 15.9 | 2.06s
-   line 1 P: vowels OK | words 0.213 | lively 15.2 | 4.1s
-   line 2 E: vowels OK | words 0.0 | lively 22.8 | 1.16s
-   line 3 P: vowels [[2, 'تِضْغَط', ['I->U (unclear)']]] | words 0.1 | lively 15.5 | 3.55s
-   line 4 P: vowels [[3, 'سِتَّاشَر', ['dropped I']]] | words 0.0 | lively 15.4 | 3.25s
-   line 5 P: vowels [[2, 'بِيِرْجَعُوا', ['U->W (vowel heard as consonant)', 'extra vowel A']], [3, 'طُولُهُم', ['dropped U']]] | words 0.083 | lively 14.4 | 4.08s
-   line 6 E: vowels OK | words 0.0 | lively 21.9 | 1.66s
-[FS-A23] lines [3, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A23 8 3,4,5
-   line 0 E: vowels OK | words 0.198 | lively 15.9 | 2.06s
-   line 1 P: vowels OK | words 0.213 | lively 15.2 | 4.1s
-   line 2 E: vowels OK | words 0.0 | lively 22.8 | 1.16s
-   line 3 P: vowels [[2, 'تِضْغَط', ['I->O (unclear)']]] | words 0.05 | lively 14.6 | 3.77s
+   line 3 P: vowels OK | words 0.049 | lively 17.0 | 3.81s
    line 4 P: vowels OK | words 0.0 | lively 15.9 | 3.25s
-   line 5 P: vowels [[2, 'بِيِرْجَعُوا', ['dropped I*', 'U->W (vowel heard as consonant)']]] | words 0.083 | lively 11.5 | 4.03s
+   line 5 P: vowels OK | words 0.167 | lively 10.7 | 3.81s
    line 6 E: vowels OK | words 0.0 | lively 21.9 | 1.66s
-[FS-A23] lines [3, 5] not clean yet -> stop
-[FS-A23] lines [3, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A23 fix
+  $ fs_words.py FS-A23
+[FS-A23] lines [4] keep an audible pause inside a sentence after trimming -> new takes
+  $ fisabil_vo.py FS-A23 8 4
+   line 0 E: vowels OK | words 0.198 | lively 15.9 | 1.92s
+   line 1 P: vowels OK | words 0.109 | lively 15.2 | 3.9s
+   line 2 E: vowels OK | words 0.0 | lively 22.8 | 1.01s
+   line 3 P: vowels OK | words 0.049 | lively 17.0 | 3.4s
+   line 4 P: vowels OK | words 0.067 | lively 15.1 | 3.28s
+   line 5 P: vowels OK | words 0.167 | lively 10.7 | 3.58s
+   line 6 E: vowels OK | words 0.0 | lively 21.9 | 1.46s
+  $ fs_words.py FS-A23
+  $ fs_story.py FS-A23 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A23/FS-A23.mp4
+  $ fs_story.py FS-A23 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A23/cover.png
+  $ fs_story.py FS-A23 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A23/qa_sheet.png
+[FS-A23] QA: 20.6s, -14.5 LUFS
+[FS-A23] done in 37.5 min
