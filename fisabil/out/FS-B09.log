@@ -243,3 +243,48 @@ loading VoiceTut + Whisper + phoneme model...
       heard: دل أدرنلين بيخلي الدم يجري لوشك
       phones: d a l ʔ a d ɹ i n a l iː n b iː χ a l l i d a m m iː ɡ ɹ iː l uː ʃ a k
 TOTAL dur 19.41 s | lines with vowel issues: 1 | worst whisper 0.203
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 36367.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11343.81it/s]
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري في وشك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 55583.21it/s]
+     take 1: bad=0 [] whisper=0.264 lively=15.2
+     take 2: bad=1 [('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.210 lively=15.1
+     take 3: bad=1 [('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.366 lively=12.0
+     take 4: bad=0 [] whisper=0.393 lively=14.0
+     take 5: bad=0 [] whisper=0.291 lively=16.6
+     take 6: bad=1 [('فِي', ['extra vowel U'])] whisper=0.210 lively=14.8
+     take 7: bad=1 [('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.366 lively=12.4
+     take 8: bad=1 [('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.420 lively=13.6
+   => BEST bad=0 [] whisper=0.264 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيخَلِّي الدَّمّ يِجْرِي فِي وِشَّك.
+      heard: دل أدرنالين بيخلي الدم يجري فيو الشك
+      phones: d a l ɛ d r i n a l iː n b iː x a n l i d a m iː ɡ ɹ i f iː w a ʃ a k
+TOTAL dur 19.65 s | lines with vowel issues: 0 | worst whisper 0.264
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 20782.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12427.60it/s]
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري في وشك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31621.35it/s]
+     take 1: bad=0 [] whisper=0.210 lively=14.0
+     take 2: bad=0 [] whisper=0.339 lively=12.5
+     take 3: bad=1 [('دَه', ['interdental th/dh (not Egyptian)'])] whisper=0.420 lively=10.4
+     take 4: bad=1 [('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.339 lively=12.5
+     take 5: bad=0 [] whisper=0.291 lively=14.4
+     take 6: bad=2 [('الأَدْرِينَالِين', ['dropped A*']), ('وِشَّك', ['dropped A'])] whisper=0.549 lively=15.7
+     take 7: bad=0 [] whisper=0.318 lively=14.7
+     take 8: bad=0 [] whisper=0.318 lively=15.4
+   => BEST bad=0 [] whisper=0.21 (8 takes)
+      say: دَه الأَدْرِينَالِين. بِيخَلِّي الدَّمّ يِجْرِي فِي وِشَّك.
+      heard: دل أدري نلين بيخلي الدم يجري في وشك
+      phones: d a l a d r iː n a l iː n b iː x ɛ l l iː d a m e ɡ r i f iː w ʃ a k
+TOTAL dur 19.75 s | lines with vowel issues: 0 | worst whisper 0.21
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38855.66it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ليه@0.00 | وشي@0.18 | بيحمر@0.52 | كده@0.94 | لما@1.12 | حد@1.24 | يمدحني؟@1.42
+l1 cut 0.17s flow=live nbad=0 pauses=0 | ده@0.00 | الأدرينالين@0.00 | بيخلّي@0.94 | الدم@1.77 | يجري@2.19 | في@2.47 | وشك.@2.57
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | اشمعنى@0.22 | وشي؟!@0.78
+l3 cut 0.26s flow=live nbad=0 pauses=0 | الأدرينالين@0.00 | بيفتح@0.78 | سكة@1.22 | الدم@1.52 | في@1.98 | وشك@2.16 | وفي@2.64 | باقي@3.08 | جسمك@3.32 | العكس.@3.66
+l4 cut 0.34s flow=live nbad=0 pauses=0 | والغريبة@0.00 | إن@0.60 | الإنسان@0.82 | هو@1.40 | الكائن@1.66 | الوحيد@2.16 | اللي@2.58 | بيحمر@2.96 | من@3.42 | الكسوف.@3.72
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | القطة@0.28 | اللي@0.64 | كسرت@0.78 | الكوباية@1.08 | مش@1.60 | مكسوفة@1.74 | خالص؟!@2.10
+[FS/FS-B09] 20.01s 1200 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/FS-B09.mp4
