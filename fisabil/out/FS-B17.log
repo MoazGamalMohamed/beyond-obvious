@@ -1,0 +1,165 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5307.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 461/527 [00:00<00:00, 4609.19it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5128.51it/s]
+[0] E/Mariam: زغزغ نَفْسَك كده… مش هتضحك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15481.31it/s]
+     take 1: bad=2 [('كِدَه', ['dropped A']), ('هَتِضْحَك', ['I->A (unclear)'])] whisper=0.000 lively=25.9
+     take 2: bad=1 [('كِدَه', ['I->E'])] whisper=0.000 lively=30.1
+     take 3: bad=2 [('كِدَه', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.000 lively=22.1
+     take 4: bad=2 [('مِش', ['dropped I']), ('هَتِضْحَك', ['I->O (unclear)'])] whisper=0.473 lively=23.8
+     take 5: bad=2 [('كِدَه', ['dropped A']), ('هَتِضْحَك', ['I->O (unclear)'])] whisper=0.236 lively=23.9
+     take 6: bad=1 [('مِش', ['dropped I'])] whisper=0.045 lively=19.9
+     take 7: bad=1 [('كِدَه', ['I->E', 'dropped A'])] whisper=0.282 lively=29.0
+     take 8: bad=0 [] whisper=0.236 lively=26.3
+   => BEST bad=0 [] whisper=0.236 (8 takes)  <-- CHECK
+      say: زَغْزَغ نَفْسَك كِدَه. مش هَتِضْحَك!
+      heard: زغزغ نفسك كده مش هاتتحق
+      phones: z ɛ r z ɛ r n ɛ f s ɛ k ɪ d a m ə ʃ ɔ t ə t x a k
+[1] P/Mohammed: عشان مخك عارف إنك إنت اللي بتزغزغ.
+     take 1: bad=0 [] whisper=0.162 lively=14.6
+     take 2: bad=0 [] whisper=0.162 lively=12.7
+   => BEST bad=0 [] whisper=0.162 (2 takes)
+      say: عَشَان مُخَّك عَارِف إِنَّك إِنْتَ اللِّي بِتْزَغْزَغ.
+      heard: عشان مخك عارف انك انت اللي بتزخزخ
+      phones: a ʃ ə n m ʊ x ə k a d ɪ f ɪ n l ɛ k ɪ n t ə l iː b ɪ d z a r z a x
+[2] P/Mohammed: المخ بيتوقع حركة إيدك قبل ما تحصل… فبيهدّي الإحساس.
+     take 1: bad=4 [('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('قَبْل', ['extra vowel I']), ('تِحْصَل', ['I->A (unclear)', 'A->U'])] whisper=0.274 lively=14.5
+     take 2: bad=3 [('بِيِتْوَقَّع', ['dropped I*', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِحْصَل', ['I->A (unclear)', 'A->U']), ('الإِحْسَاس', ['I->A (unclear)', 'dropped A'])] whisper=0.042 lively=15.2
+     take 3: bad=3 [('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.042 lively=13.3
+     take 4: bad=4 [('المُخّ', ['extra vowel U']), ('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)', 'dropped A*'])] whisper=0.233 lively=15.6
+     take 5: bad=4 [('بِيِتْوَقَّع', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)']), ('فَبِيْهَدِّي', ['A->I'])] whisper=0.126 lively=15.6
+     take 6: bad=4 [('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('تِحْصَل', ['I->A (unclear)']), ('فَبِيْهَدِّي', ['A->I']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.021 lively=32.9
+     take 7: bad=3 [('بِيِتْوَقَّع', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('مَا', ['A->O']), ('تِحْصَل', ['I->A (unclear)'])] whisper=0.105 lively=14.5
+     take 8: bad=3 [('حَرَكَة', ['dropped A*']), ('مَا', ['A->O']), ('تِحْصَل', ['I->A (unclear)'])] whisper=0.169 lively=13.8
+   => BEST bad=3 [(1, 'بِيِتْوَقَّع', ['dropped I*', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), (6, 'تِحْصَل', ['I->A (unclear)', 'A->U']), (8, 'الإِحْسَاس', ['I->A (unclear)', 'dropped A'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: المُخّ بيتوقع حركة إِيدَك قبل مَا تحصل. فَبِيْهَدِّي الإِحْسَاس.
+      heard: المخب يتوقع حركة ايدك قبل ما تحصل فبيهدي الاحساس
+      phones: ʔ i l m u x y b j a t a q a ħ a r a k a t iː d a k a b l m a t a s u l f a b i h a d i l a s s
+[3] E/Mariam: طب والزغزغة من حد تاني؟
+     take 1: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.423 lively=13.8
+     take 2: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.241 lively=22.1
+     take 3: bad=2 [('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.241 lively=19.6
+     take 4: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.286 lively=17.7
+     take 5: bad=3 [('طَب', ['dropped A*']), ('وِالزَّغْزَغَة', ['dropped A*', 'dropped A*']), ('تَانِي', ['A->I'])] whisper=0.286 lively=23.9
+     take 6: bad=2 [('وِالزَّغْزَغَة', ['dropped A*']), ('حَدّ', ['extra vowel I'])] whisper=0.286 lively=17.4
+     take 7: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.332 lively=22.5
+     take 8: bad=3 [('طَب', ['dropped A*']), ('وِالزَّغْزَغَة', ['dropped A*']), ('حَدّ', ['extra vowel I'])] whisper=0.241 lively=21.6
+   => BEST bad=1 [(3, 'حَدّ', ['extra vowel I'])] whisper=0.241 (8 takes)  <-- CHECK
+      say: طَب وِالزَّغْزَغَة مِن حد تَانِي؟
+      heard: طب الزغزغ من حد تاني
+      phones: t a b u z z a r z a r m i n ħ a d i t eː n i
+[4] P/Mohammed: مخك مش عارف هيحصل إيه… والمفاجأة هي اللي بتضحّكك.
+     take 1: bad=2 [('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.143 lively=14.4
+     take 2: bad=2 [('مِش', ['dropped I']), ('هَيِحْصَل', ['I->A (unclear)'])] whisper=0.023 lively=14.6
+     take 3: bad=3 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)'])] whisper=0.068 lively=15.7
+     take 4: bad=4 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.045 lively=19.3
+     take 5: bad=2 [('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['I->A (unclear)', 'dropped A*'])] whisper=0.166 lively=16.6
+     take 6: bad=4 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*', 'dropped A*'])] whisper=0.120 lively=16.3
+     take 7: bad=3 [('هَيِحْصَل', ['I->A (unclear)', 'A->U']), ('اللِّي', ['I->U']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.023 lively=17.7
+     take 8: bad=4 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.143 lively=14.9
+   => BEST bad=2 [(3, 'هَيِحْصَل', ['I->A (unclear)']), (8, 'بِتْضَحَّكَك', ['I->A (unclear)', 'dropped A*'])] whisper=0.166 (8 takes)  <-- CHECK
+      say: مخك مش عَارِف هَيِحْصَل إيه. وِالمُفَاجْأَة هِيَّ اللي بِتْضَحَّكَك.
+      heard: مخك مش عارف خي حصل إيه والمفجأة هي اللي بضحكك
+      phones: m ʊ x a k m i ʃ a r ə f a j a x s ɔ n iː w u l m u f ɛ ɡ ɛ h eː a l l a b a d a a k k
+[5] E/Mariam: جرّب كده دلوقتي… وقولنا ضحكت ولا لأ!
+     take 1: bad=3 [('جَرَّب', ['dropped A*', 'dropped A*']), ('كِدَه', ['dropped I', 'dropped A']), ('دِلْوَقْتِي', ['dropped I', 'dropped A*'])] whisper=0.605 lively=22.8
+     take 2: bad=0 [] whisper=0.030 lively=14.9
+     take 3: bad=1 [('ضِحِكْت', ['dropped I*'])] whisper=0.061 lively=10.3
+     take 4: bad=4 [('جَرَّب', ['dropped A*']), ('كِدَه', ['I->A (unclear)']), ('دِلْوَقْتِي', ['dropped I', 'dropped A*']), ('ضِحِكْت', ['I->A (unclear)'])] whisper=0.091 lively=27.1
+     take 5: bad=4 [('كِدَه', ['A->U']), ('دِلْوَقْتِي', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('وِقُولِّنَا', ['MSA q (Egyptian says a glottal stop)']), ('لَأ', ['dropped A'])] whisper=0.182 lively=31.3
+     take 6: bad=2 [('دِلْوَقْتِي', ['dropped I', 'dropped A*']), ('وِقُولِّنَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.121 lively=15.9
+     take 7: bad=5 [('جَرَّب', ['dropped A*']), ('كِدَه', ['dropped I']), ('دِلْوَقْتِي', ['dropped A*']), ('وِقُولِّنَا', ['dropped U', 'dropped I']), ('ضِحِكْت', ['dropped I*', 'dropped I*'])] whisper=0.694 lively=25.5
+     take 8: bad=1 [('وِقُولِّنَا', ['dropped I'])] whisper=0.000 lively=23.5
+   => BEST bad=0 [] whisper=0.03 (8 takes)
+      say: جرب كده دلوقتي. وِقُولِّنَا ضِحِكْت وَلَّا لَأ!
+      heard: جرب كده دلوقتي وقلنا ضحكت ولا لا
+      phones: ɡ ɔ r a p k e d a d i l w a t uː l i n ɔ d ə h e k t w a n d e l a
+TOTAL dur 16.4 s | lines with vowel issues: 3 | worst whisper 0.241
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5367.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 421/527 [00:00<00:00, 4208.78it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5058.17it/s]
+[2] P/Mohammed: المخ بيتوقع حركة إيدك قبل ما تحصل… فبيهدّي الإحساس.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11167.32it/s]
+     take 1: bad=3 [('بِيِتْوَقَّع', ['dropped I*', 'MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)', 'dropped A*'])] whisper=0.169 lively=12.2
+     take 2: bad=5 [('بِيِتْوَقَّع', ['dropped I*', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('قَبْل', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I']), ('تِحْصَل', ['I->A (unclear)', 'dropped A*']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.062 lively=12.5
+     take 3: bad=4 [('المُخّ', ['extra vowel U']), ('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)', 'dropped A*'])] whisper=0.126 lively=12.4
+     take 4: bad=5 [('المُخّ', ['extra vowel U']), ('بِيِتْوَقَّع', ['dropped I*', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*', 'A->U']), ('تِحْصَل', ['I->A (unclear)']), ('فَبِيْهَدِّي', ['extra vowel e', 'extra vowel I'])] whisper=0.126 lively=14.2
+     take 5: bad=4 [('بِيِتْوَقَّع', ['dropped I*', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)', 'A->U']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.042 lively=12.4
+     take 6: bad=3 [('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('تِحْصَل', ['I->A (unclear)']), ('الإِحْسَاس', ['dropped I*'])] whisper=0.042 lively=13.8
+     take 7: bad=4 [('المُخّ', ['extra vowel U']), ('بِيِتْوَقَّع', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('إِيدَك', ['dropped A']), ('تِحْصَل', ['I->A (unclear)', 'A->U'])] whisper=0.021 lively=14.7
+     take 8: bad=4 [('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.147 lively=14.5
+   => BEST bad=3 [(1, 'بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), (6, 'تِحْصَل', ['I->A (unclear)']), (8, 'الإِحْسَاس', ['dropped I*'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: المُخّ بِيِتْوَقَّع حركة إيدك قبل ما تِحْصَل. فبيهدي الإحساس.
+      heard: المخب بتوقع حركة ايدك قبل ما تحصل فبيهدي الاحساس
+      phones: i l m u x e b i t w a q a ħ a r a k i t i d a k a b l u m a t a h s a l f ɛ b iː h e d i l ħ s e s
+[3] E/Mariam: طب والزغزغة من حد تاني؟
+     take 1: bad=2 [('وِالزَّغْزَغَة', ['dropped A*', 'dropped A*']), ('مِن', ['dropped I'])] whisper=0.286 lively=22.2
+     take 2: bad=2 [('وِالزَّغْزَغَة', ['dropped A*']), ('تَانِي', ['A->I'])] whisper=0.091 lively=14.7
+     take 3: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.332 lively=18.6
+     take 4: bad=2 [('وِالزَّغْزَغَة', ['dropped A*', 'dropped A*']), ('تَانِي', ['dropped A'])] whisper=0.286 lively=21.8
+     take 5: bad=2 [('وِالزَّغْزَغَة', ['dropped A*']), ('حَدّ', ['dropped A', 'extra vowel I'])] whisper=0.241 lively=26.1
+     take 6: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.332 lively=22.1
+     take 7: bad=0 [] whisper=0.286 lively=22.4
+     take 8: bad=1 [('تَانِي', ['A->I'])] whisper=0.286 lively=18.6
+   => BEST bad=0 [] whisper=0.286 (8 takes)  <-- CHECK
+      say: طب وِالزَّغْزَغَة من حد تاني؟
+      heard: طبو الزغزغ من حد تاني
+      phones: d ɔ b u z a x z ɛ r a m ə n h a d d ə t eː n iː
+[4] P/Mohammed: مخك مش عارف هيحصل إيه… والمفاجأة هي اللي بتضحّكك.
+     take 1: bad=2 [('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*', 'dropped A*'])] whisper=0.045 lively=12.8
+     take 2: bad=1 [('هَيِحْصَل', ['I->A (unclear)', 'A->U'])] whisper=0.045 lively=13.5
+     take 3: bad=3 [('مِش', ['dropped I']), ('هَيِحْصَل', ['I->A (unclear)', 'A->U']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.045 lively=14.6
+     take 4: bad=3 [('مِش', ['dropped I']), ('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['I->O (unclear)'])] whisper=0.143 lively=15.6
+     take 5: bad=3 [('مِش', ['dropped I']), ('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['I->A (unclear)', 'dropped A*'])] whisper=0.045 lively=15.4
+     take 6: bad=2 [('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.143 lively=17.1
+     take 7: bad=2 [('هَيِحْصَل', ['I->O (unclear)']), ('بِتْضَحَّكَك', ['dropped A*', 'dropped A*'])] whisper=0.045 lively=16.0
+     take 8: bad=4 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['I->A (unclear)', 'dropped A*'])] whisper=0.068 lively=11.8
+   => BEST bad=1 [(3, 'هَيِحْصَل', ['I->A (unclear)', 'A->U'])] whisper=0.045 (8 takes)  <-- CHECK
+      say: مُخَّك مِش عَارِف هيحصل إِيه. وِالمُفَاجْأَة هِيَّ اللِّي بتضحكك.
+      heard: مخك مش عارف هيحصل إيه والمفاجئة هي اللي بتتحكك
+      phones: m ʊ x a k m ɪ ʃ aɪ d ə f ɔ j a s ʊ n l iː w uɨ l m ʊ f ɛ ɡ ɛ h eː ə l iː p t ɛ t h a k a k
+TOTAL dur 17.06 s | lines with vowel issues: 2 | worst whisper 0.286
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4966.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 392/527 [00:00<00:00, 3908.50it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4846.44it/s]
+[2] P/Mohammed: المخ بيتوقع حركة إيدك قبل ما تحصل… فبيهدّي الإحساس.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24339.76it/s]
+     take 1: bad=5 [('بِيِتْوَقَّع', ['dropped I*', 'MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِحْصَل', ['I->A (unclear)', 'A->U']), ('الإِحْسَاس', ['dropped I*'])] whisper=0.295 lively=12.0
+     take 2: bad=3 [('بِيِتْوَقَّع', ['dropped I*', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِحْصَل', ['A->U']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.062 lively=11.5
+     take 3: bad=3 [('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)', 'dropped A*']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.211 lively=14.0
+     take 4: bad=3 [('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)', 'A->U'])] whisper=0.169 lively=15.1
+     take 5: bad=3 [('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('تِحْصَل', ['I->A (unclear)']), ('فَبِيْهَدِّي', ['dropped A'])] whisper=0.148 lively=15.0
+     take 6: bad=3 [('المُخّ', ['extra vowel U']), ('بِيِتْوَقَّع', ['dropped I*', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِحْصَل', ['dropped I*', 'A->U'])] whisper=0.042 lively=14.5
+     take 7: bad=6 [('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('إِيدَك', ['dropped A']), ('مَا', ['A->U']), ('تِحْصَل', ['I->A (unclear)', 'dropped A*']), ('الإِحْسَاس', ['dropped A'])] whisper=0.212 lively=13.4
+     take 8: bad=5 [('المُخّ', ['extra vowel U']), ('بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), ('حَرَكَة', ['dropped A*']), ('تِحْصَل', ['I->A (unclear)', 'dropped A*']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.147 lively=15.6
+   => BEST bad=3 [(1, 'بِيِتْوَقَّع', ['MSA q (Egyptian says a glottal stop)']), (2, 'حَرَكَة', ['dropped A*']), (6, 'تِحْصَل', ['I->A (unclear)', 'A->U'])] whisper=0.169 (8 takes)  <-- CHECK
+      say: المخ بِيِتْوَقَّع حركة إيدك قبل مَا تحصل. فَبِيْهَدِّي الإحساس.
+      heard: المخبط واقع حركت ايدك قبل ما تحصل فبيهدي الاحساس
+      phones: e l m u x b i t w a q a ħ a r k t iː d a k a b l a m a t a s u l f e b iː h a d d i l e s e s
+[3] E/Mariam: طب والزغزغة من حد تاني؟
+     take 1: bad=2 [('وِالزَّغْزَغَة', ['dropped A*', 'dropped A*']), ('حَدّ', ['extra vowel I'])] whisper=0.241 lively=12.2
+     take 2: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.286 lively=27.2
+     take 3: bad=2 [('وِالزَّغْزَغَة', ['dropped A*']), ('حَدّ', ['extra vowel I'])] whisper=0.286 lively=22.8
+     take 4: bad=0 [] whisper=0.286 lively=22.3
+     take 5: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.286 lively=15.4
+     take 6: bad=3 [('وِالزَّغْزَغَة', ['dropped A*']), ('مِن', ['dropped I']), ('حَدّ', ['extra vowel I'])] whisper=0.286 lively=16.7
+     take 7: bad=1 [('حَدّ', ['extra vowel I'])] whisper=0.241 lively=20.5
+     take 8: bad=3 [('وِالزَّغْزَغَة', ['dropped A*', 'dropped A*']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.091 lively=22.5
+   => BEST bad=0 [] whisper=0.286 (8 takes)  <-- CHECK
+      say: طب وِالزَّغْزَغَة من حد تَانِي؟
+      heard: طبو الزغزغ من حد تاني
+      phones: t a b u z z a r z ɛ r ə m ə n ħ a d d i t eː n iː
+[4] P/Mohammed: مخك مش عارف هيحصل إيه… والمفاجأة هي اللي بتضحّكك.
+     take 1: bad=2 [('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.045 lively=13.1
+     take 2: bad=2 [('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['dropped A*'])] whisper=0.023 lively=37.3
+     take 3: bad=3 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)'])] whisper=0.091 lively=15.2
+     take 4: bad=4 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)', 'A->U']), ('بِتْضَحَّكَك', ['I->A (unclear)', 'dropped A*'])] whisper=0.045 lively=14.6
+     take 5: bad=4 [('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)']), ('وِالمُفَاجْأَة', ['dropped U']), ('بِتْضَحَّكَك', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=20.9
+     take 6: bad=3 [('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)']), ('بِتْضَحَّكَك', ['I->A (unclear)'])] whisper=0.068 lively=13.4
+     take 7: bad=3 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('هَيِحْصَل', ['I->A (unclear)'])] whisper=0.189 lively=14.6
+     take 8: bad=2 [('مِش', ['dropped I']), ('هَيِحْصَل', ['I->A (unclear)'])] whisper=0.091 lively=17.9
+   => BEST bad=2 [(3, 'هَيِحْصَل', ['I->A (unclear)']), (8, 'بِتْضَحَّكَك', ['dropped A*'])] whisper=0.023 (8 takes)  <-- CHECK
+      say: مُخَّك مِش عَارِف هيحصل إِيه. وِالمُفَاجْأَة هِيَّ اللِّي بتضحكك.
+      heard: مخك مش عارف هيحصل إيه والمفاجأة هي اللي بدحكك
+      phones: m ʊ x x ə k m i ʃ aː d ə f a j a s ɔ l iː w u l m u f a ɡ a h eː a l iː b d a ħ a k k
+TOTAL dur 17.26 s | lines with vowel issues: 2 | worst whisper 0.286
