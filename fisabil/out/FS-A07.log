@@ -385,3 +385,42 @@ loading VoiceTut + Whisper + phoneme model...
       heard: لو اعتف الحفرة السودة دي هتبوها؟
       phones: l aʊ u ɛ t a s a l h ɔ f r a t i s s uː d a d i h a t u ɡ u w a h a
 TOTAL dur 18.59 s | lines with vowel issues: 0 | worst whisper 0.417
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10415.63it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7540.16it/s]
+[0] E/Mariam: لو نطيت في الحفرة السودا دي… هيجرالي إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43565.44it/s]
+     take 1: bad=1 [('نَطِّيت', ['dropped I'])] whisper=0.077 lively=18.3
+     take 2: bad=0 [] whisper=0.278 lively=20.7
+     take 3: bad=1 [('الحُفْرَة', ['U->A (unclear)'])] whisper=0.229 lively=14.8
+     take 4: bad=1 [('الحُفْرَة', ['U->e (unclear)'])] whisper=0.278 lively=16.9
+     take 5: bad=0 [] whisper=0.278 lively=25.6
+     take 6: bad=1 [('نَطِّيت', ['dropped I'])] whisper=0.278 lively=21.7
+     take 7: bad=1 [('نَطِّيت', ['dropped I'])] whisper=0.178 lively=18.7
+     take 8: bad=0 [] whisper=0.278 lively=18.4
+   => BEST bad=0 [] whisper=0.278 (8 takes)  <-- CHECK
+      say: لَو نطيت فِي الحُفْرَة السُّودَا دِي. هَيِجْرَالِي إِيه؟
+      heard: لو نقطت في الحفرة الصودة دي هايجرالي ايه؟
+      phones: l a u n ɔ t i t f e l ħ ɔ f r a s s uː d a d iː h a ɡ r ɔ l i i
+TOTAL dur 18.56 s | lines with vowel issues: 0 | worst whisper 0.278
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7325.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7303.05it/s]
+[0] E/Mariam: لو نطيت في الحفرة السودا دي… هيجرالي إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45340.36it/s]
+     take 1: bad=0 [] whisper=0.077 lively=15.1
+     take 2: bad=0 [] whisper=0.051 lively=20.3
+   => BEST bad=0 [] whisper=0.051 (2 takes)
+      say: لَو نَطِّيت فِي الحُفْرَة السُّودَا دِي. هَيِجْرَالِي إِيه؟
+      heard: لو نطيت في الحفرة السودة دي هايجرالي ايه؟
+      phones: l aʊ n ɔ t i t f e l x ɔ f r a s s uː d a d iː h a j ɡ r ɔ l i i
+TOTAL dur 18.67 s | lines with vowel issues: 0 | worst whisper 0.11
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22900.21it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | نطيت@0.18 | في@0.58 | الحفرة@0.68 | السودا@1.02 | دي@1.42 | هيجرالي@1.60 | إيه؟@2.20
+l1 cut 0.00s flow=live nbad=0 pauses=0 | قبل@0.00 | ما@0.20 | تدخل@0.34 | هتتشد@0.80 | زي@1.40 | المكرونة.@1.66
+l2 cut 0.02s flow=live nbad=0 pauses=0 | رجليك@0.00 | بتتشد@0.32 | أكتر@0.76 | من@1.14 | راسك@1.34 | بكتير@1.70 | وتطول@2.10 | وتطول!@2.72
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | واللي@0.29 | واقف@0.55 | برّه@0.83 | هيشوف@1.07 | إيه؟@1.51
+l4 cut 0.09s flow=live nbad=0 pauses=0 | هيشوف@0.00 | اللي@0.40 | وقع@0.88 | بيهدّي@0.88 | ويبهت@1.42 | عند@1.88 | الحافة@2.02 | ومش@2.60 | هيعدّيها@3.09 | أبدًا.@3.59
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هفضل@0.34 | واقفة@0.72 | على@1.02 | الباب@1.14 | زي@1.40 | الضيف@1.66 | اللي@2.02 | مش@2.12 | عايز@2.28 | يمشي!@2.52
+[FS/FS-A07] 19.60s 1175 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/FS-A07.mp4
