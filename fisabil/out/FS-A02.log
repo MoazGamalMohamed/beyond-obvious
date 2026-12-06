@@ -147,3 +147,29 @@ loading VoiceTut + Whisper + phoneme model...
       heard: واليوم هي بقطول سنة ست شهور نهار و ست شهور ليل
       phones: w y l j uː m h aɪ b a t uː l ʊ s ɛ n ɛ s ɪ t ʊ ʃ uː r ə n ə h ɔ r u s e t ʊ ʃ h oː r l iː l
 TOTAL dur 17.54 s | lines with vowel issues: 1 | worst whisper 0.406
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14767.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12385.26it/s]
+[0] E/Mariam: الأرض وقفت فجأة… طب وإحنا؟ هيحصلنا إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49556.51it/s]
+     take 1: bad=1 [('هَيِحْصَلْنَا', ['I->A (unclear)'])] whisper=0.370 lively=22.6
+     take 2: bad=0 [] whisper=0.083 lively=25.5
+     take 3: bad=1 [('هَيِحْصَلْنَا', ['dropped A*'])] whisper=0.083 lively=31.9
+     take 4: bad=1 [('هَيِحْصَلْنَا', ['I->A (unclear)'])] whisper=0.370 lively=22.5
+     take 5: bad=2 [('وِقْفِت', ['extra vowel I']), ('وِإِحْنَا', ['I->A (unclear)'])] whisper=0.259 lively=18.6
+     take 6: bad=0 [] whisper=0.287 lively=21.7
+     take 7: bad=0 [] whisper=0.056 lively=21.3
+   => BEST bad=0 [] whisper=0.083 (7 takes)
+      say: الأَرْض وِقْفِت فَجْأَة. طَب وِإِحْنَا؟ هيحصلنا إِيه؟
+      heard: الأرض واقفت فجأة طبعا إحنا هيحصلنا إيه
+      phones: i l a r d uː f i t f a ɡ a t a b u e ħ n a h a ħ s a l n a ʔ i
+TOTAL dur 17.67 s | lines with vowel issues: 0 | worst whisper 0.206
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47721.38it/s]
+l0 cut 0.00s flow=live nbad=0 | الأرض@0.00 | وقفت@0.30 | فجأة@0.62 | طب@0.96 | وإحنا؟@1.22 | هيحصلنا@1.56 | إيه؟@2.08
+l1 cut 0.13s flow=tight nbad=0 | لأ،@0.00 | إحنا@0.16 | هنكمّل@0.59 | طيران@1.13 | ناحية@1.59 | الشرق.@1.91
+l2 cut 0.20s flow=live nbad=0 | بسرعة@0.00 | ألف@0.54 | وأربعمية@0.74 | كيلو@1.20 | في@1.96 | الساعة@2.04 | أسرع@2.54 | من@3.20 | الطيارة!@3.34
+l3 cut 0.00s flow=raw nbad=0 | يا@0.00 | نهار@0.30 | أبيض!@0.60 | وبعدين؟@1.20
+l4 cut 0.29s flow=live nbad=0 | واليوم@0.10 | هيبقى@0.38 | طوله@0.50 | سنة@0.94 | ست@1.36 | شهور@1.66 | نهار،@1.94 | وست@2.47 | شهور@2.65 | ليل.@2.97
+l5 cut 0.00s flow=live nbad=0 | ست@0.00 | شهور@0.00 | ليل؟@0.51 | أخيرًا@0.73 | هنام@1.27 | كفاية!@1.49
+[FS/FS-A02] 18.45s 1107 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4
