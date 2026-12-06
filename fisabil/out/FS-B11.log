@@ -141,3 +141,70 @@ loading VoiceTut + Whisper + phoneme model...
       heard: أمّا للأنا بس معه دقيه
       phones: ʔ u m m a l l ʔ a n a b a s m aː h u d a ʔ iː
 TOTAL dur 18.58 s | lines with vowel issues: 1 | worst whisper 0.433
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 19288.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12992.48it/s]
+[0] E/Mariam: ده صوتي أنا؟! لأ… ده صوت حد تاني!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36113.74it/s]
+     take 1: bad=3 [('لَأ', ['dropped A']), ('دَه', ['A->O']), ('حَدّ', ['extra vowel I'])] whisper=0.426 lively=27.8
+     take 2: bad=3 [('صُوت', ['dropped U']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.322 lively=21.5
+     take 3: bad=3 [('لَأ', ['dropped A']), ('صُوت', ['dropped U']), ('تَانِي', ['A->I'])] whisper=0.138 lively=14.5
+     take 4: bad=2 [('أَنَا', ['dropped A']), ('حَدّ', ['extra vowel I'])] whisper=0.172 lively=29.8
+     take 5: bad=2 [('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.322 lively=24.7
+     take 6: bad=3 [('لَأ', ['dropped A']), ('صُوت', ['dropped U']), ('تَانِي', ['A->I'])] whisper=0.322 lively=27.7
+     take 7: bad=1 [('صُوت', ['dropped U'])] whisper=0.138 lively=28.3
+     take 8: bad=2 [('دَه', ['interdental th/dh (not Egyptian)']), ('تَانِي', ['A->I'])] whisper=0.172 lively=31.9
+   => BEST bad=1 [(5, 'صُوت', ['dropped U'])] whisper=0.138 (8 takes)  <-- CHECK
+      say: دَه صوتي أنا؟ لَأ. دَه صُوت حد تاني!
+      heard: دصوتي أنا لا دصوت حد تاني
+      phones: d a s uː t i ʔ a n a l a ʔ d a s t ħ a d t aː n iː
+[2] E/Mariam: طب أنا بسمع إيه؟!
+     take 1: bad=1 [('طَب', ['dropped A*'])] whisper=0.000 lively=15.0
+     take 2: bad=1 [('طَب', ['dropped A*'])] whisper=0.267 lively=19.4
+     take 3: bad=0 [] whisper=0.400 lively=14.1
+     take 4: bad=1 [('بَسْمَع', ['dropped A'])] whisper=0.267 lively=23.3
+     take 5: bad=1 [('طَب', ['dropped A*'])] whisper=0.200 lively=16.1
+     take 6: bad=1 [('بَسْمَع', ['dropped A'])] whisper=0.267 lively=19.0
+     take 7: bad=0 [] whisper=0.200 lively=13.5
+     take 8: bad=1 [('طَب', ['dropped A*'])] whisper=0.200 lively=16.3
+   => BEST bad=0 [] whisper=0.2 (8 takes)
+      say: طب أنا بَسْمَع إيه؟
+      heard: طب أنا بسمعي
+      phones: t ɔ b ʔ a n b a s m aː ʔ iː
+TOTAL dur 17.82 s | lines with vowel issues: 1 | worst whisper 0.2
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14440.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11352.84it/s]
+[0] E/Mariam: ده صوتي أنا؟! لأ… ده صوت حد تاني!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40647.87it/s]
+     take 1: bad=3 [('دَه', ['A->O']), ('دَه', ['A->O']), ('حَدّ', ['extra vowel I'])] whisper=0.322 lively=21.7
+     take 2: bad=1 [('تَانِي', ['A->I'])] whisper=0.391 lively=32.1
+     take 3: bad=2 [('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.138 lively=26.4
+     take 4: bad=3 [('لَأ', ['dropped A']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.207 lively=25.4
+     take 5: bad=4 [('لَأ', ['dropped A']), ('صُوت', ['dropped U']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.391 lively=29.5
+     take 6: bad=4 [('لَأ', ['dropped A']), ('دَه', ['dropped A']), ('صُوت', ['dropped U']), ('تَانِي', ['A->I'])] whisper=0.172 lively=27.0
+     take 7: bad=4 [('لَأ', ['dropped A']), ('صُوت', ['dropped U']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.276 lively=26.7
+     take 8: bad=3 [('لَأ', ['dropped A']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.357 lively=22.4
+   => BEST bad=1 [(7, 'تَانِي', ['A->I'])] whisper=0.391 (8 takes)  <-- CHECK
+      say: ده صُوتِي أَنَا؟ لَأ. ده صُوت حد تَانِي!
+      heard: دسوتي أنا. لا. دسوتي حد تاني
+      phones: d a s u t i ʔ a n l a d a s u t a d t iː n i
+TOTAL dur 17.94 s | lines with vowel issues: 1 | worst whisper 0.391
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13179.97it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12505.01it/s]
+[0] E/Mariam: ده صوتي أنا؟! لأ… ده صوت حد تاني!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52572.94it/s]
+     take 1: bad=1 [('حَدّ', ['extra vowel A'])] whisper=0.460 lively=35.5
+     take 2: bad=3 [('لَأ', ['dropped A']), ('صُوت', ['dropped U']), ('تَانِي', ['A->I'])] whisper=0.322 lively=22.7
+     take 3: bad=3 [('دَه', ['A->O']), ('صُوت', ['dropped U']), ('حَدّ', ['extra vowel I'])] whisper=0.138 lively=25.8
+     take 4: bad=3 [('صُوت', ['dropped U']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['A->I'])] whisper=0.138 lively=14.2
+     take 5: bad=4 [('دَه', ['interdental th/dh (not Egyptian)']), ('دَه', ['dropped A']), ('صُوت', ['dropped U']), ('تَانِي', ['A->I'])] whisper=0.357 lively=23.9
+     take 6: bad=3 [('لَأ', ['dropped A']), ('حَدّ', ['extra vowel I']), ('تَانِي', ['dropped A'])] whisper=0.357 lively=28.4
+     take 7: bad=4 [('لَأ', ['dropped A']), ('دَه', ['A->O']), ('صُوت', ['dropped U']), ('حَدّ', ['extra vowel I'])] whisper=0.241 lively=16.0
+     take 8: bad=2 [('لَأ', ['dropped A']), ('حَدّ', ['extra vowel I'])] whisper=0.172 lively=23.0
+   => BEST bad=1 [(6, 'حَدّ', ['extra vowel A'])] whisper=0.46 (8 takes)  <-- CHECK
+      say: دَه صُوتِي أَنَا؟ لَأ. دَه صُوت حَدّ تَانِي!
+      heard: درسوتي أنا لا درسوتي حتى تاني
+      phones: d a s uː t i ɛ n l a d a s uː t ħ a f t a t eː n iː
+TOTAL dur 17.94 s | lines with vowel issues: 1 | worst whisper 0.46
