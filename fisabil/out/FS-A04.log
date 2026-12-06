@@ -322,3 +322,145 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني كل مضافري تطول قمر يحرب
       phones: a n i k u l ə m a d ɔ f ɪ t ə t uː l k a m a r iː x r a p
 TOTAL dur 19.65 s | lines with vowel issues: 2 | worst whisper 0.332
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 33646.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10626.30it/s]
+[1] P/Mohammed: مش دي المشكلة… المد والجزر هيخف أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38782.79it/s]
+     take 1: bad=2 [('مِش', ['dropped I']), ('وِالجَزْر', ['extra vowel A'])] whisper=0.118 lively=13.4
+     take 2: bad=3 [('مِش', ['dropped I']), ('وِالجَزْر', ['extra vowel U']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.163 lively=14.1
+     take 3: bad=2 [('المَدّ', ['A->O']), ('وِالجَزْر', ['A->U'])] whisper=0.222 lively=12.5
+     take 4: bad=1 [('وِالجَزْر', ['A->U'])] whisper=0.251 lively=14.7
+     take 5: bad=2 [('وِالجَزْر', ['extra vowel A']), ('أَوِي', ['extra vowel A'])] whisper=0.193 lively=15.4
+     take 6: bad=4 [('مِش', ['dropped I']), ('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel A']), ('هَيْخِفّ', ['extra vowel I'])] whisper=0.059 lively=14.0
+     take 7: bad=3 [('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel O']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.147 lively=13.8
+     take 8: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.297 lively=12.9
+   => BEST bad=1 [(4, 'وِالجَزْر', ['A->U'])] whisper=0.251 (8 takes)  <-- CHECK
+      say: مِش دي المشكلة. المد والجزر هيخف أوي.
+      heard: مشديم مشكلة المد والجزر هايخف عوي
+      phones: m iː ʒ d iː l m u ʃ k e l a e l m ɛ d d u l ɡ u z ə r h aɪ f ə f aʊ i
+[6] E/Mariam: يعني كل ما تطول… القمر يهرب؟!
+     take 1: bad=2 [('كُلّ', ['extra vowel U']), ('تِطُول', ['dropped I'])] whisper=0.254 lively=23.8
+     take 2: bad=1 [('تِطُول', ['I->A (unclear)'])] whisper=0.077 lively=27.1
+     take 3: bad=2 [('يَعْنِي', ['extra vowel A']), ('يِهْرَب', ['I->A (unclear)'])] whisper=0.038 lively=17.8
+     take 4: bad=2 [('مَا', ['A->O']), ('يِهْرَب', ['I->O (unclear)'])] whisper=0.431 lively=27.6
+     take 5: bad=2 [('كُلّ', ['extra vowel I']), ('تِطُول', ['I->A (unclear)', 'extra vowel A'])] whisper=0.000 lively=23.3
+     take 6: bad=2 [('تِطُول', ['I->U (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=23.2
+     take 7: bad=2 [('كُلّ', ['extra vowel U']), ('مَا', ['A->O'])] whisper=0.177 lively=17.2
+     take 8: bad=3 [('تِطُول', ['I->A (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('يِهْرَب', ['extra vowel A'])] whisper=0.392 lively=28.5
+   => BEST bad=1 [(3, 'تِطُول', ['I->A (unclear)'])] whisper=0.077 (8 takes)  <-- CHECK
+      say: يَعْنِي كل مَا تطول. القَمَر يِهْرَب؟
+      heard: يعني كل ما طول، الكمر يهرب
+      phones: j a n i k u l ə m a t aʊ w u l ə k ɔ m a r j e h r ɔ b
+TOTAL dur 19.18 s | lines with vowel issues: 2 | worst whisper 0.251
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13215.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11445.19it/s]
+[1] P/Mohammed: مش دي المشكلة… المد والجزر هيخف أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48303.36it/s]
+     take 1: bad=2 [('المَدّ', ['extra vowel U']), ('وِالجَزْر', ['extra vowel A'])] whisper=0.059 lively=14.0
+     take 2: bad=2 [('المَدّ', ['A->U']), ('وِالجَزْر', ['extra vowel A'])] whisper=0.134 lively=13.2
+     take 3: bad=2 [('وِالجَزْر', ['dropped A*']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.431 lively=14.1
+     take 4: bad=1 [('هَيْخِفّ', ['extra vowel E'])] whisper=0.415 lively=14.3
+     take 5: bad=2 [('وِالجَزْر', ['extra vowel A']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.193 lively=13.7
+     take 6: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.356 lively=10.7
+     take 7: bad=0 [] whisper=0.163 lively=13.4
+     take 8: bad=0 [] whisper=0.251 lively=13.3
+   => BEST bad=0 [] whisper=0.163 (8 takes)
+      say: مِش دِي المشكلة. المَدّ والجزر هيخف أوي.
+      heard: مش دي المشكلة المد والجزر هاي خف عوي
+      phones: m ɪ ʃ d iː l m u ʃ k ɪ l a e l m ɛ d uː l ɡ e z ə r h aɪ x ɪ f aʊ iː
+[6] E/Mariam: يعني كل ما تطول… القمر يهرب؟!
+     take 1: bad=3 [('يَعْنِي', ['extra vowel A']), ('كُلّ', ['extra vowel U']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.177 lively=22.1
+     take 2: bad=2 [('مَا', ['A->O']), ('تِطُول', ['I->O (unclear)'])] whisper=0.038 lively=15.2
+     take 3: bad=2 [('تِطُول', ['I->O (unclear)']), ('يِهْرَب', ['I->A (unclear)'])] whisper=0.177 lively=24.9
+     take 4: bad=3 [('تِطُول', ['I->O (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('يِهْرَب', ['I->A (unclear)'])] whisper=0.431 lively=27.3
+     take 5: bad=1 [('تِطُول', ['I->A (unclear)'])] whisper=0.177 lively=28.7
+     take 6: bad=2 [('مَا', ['A->O']), ('يِهْرَب', ['I->A (unclear)'])] whisper=0.292 lively=21.9
+     take 7: bad=2 [('كُلّ', ['extra vowel I']), ('تِطُول', ['I->O (unclear)', 'extra vowel A'])] whisper=0.000 lively=14.9
+     take 8: bad=2 [('كُلّ', ['extra vowel U']), ('تِطُول', ['I->O (unclear)'])] whisper=0.038 lively=29.6
+   => BEST bad=1 [(3, 'تِطُول', ['I->A (unclear)'])] whisper=0.177 (8 takes)  <-- CHECK
+      say: يعني كُلّ مَا تطول. القمر يهرب؟
+      heard: يعني كل ما الطول الأمر يهرب
+      phones: j a n i k u l ə m a t a u l e l a m a r j e h r a b
+TOTAL dur 19.41 s | lines with vowel issues: 1 | worst whisper 0.19
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13667.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11636.80it/s]
+[6] E/Mariam: يعني كل ما تطول… القمر يهرب؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33821.17it/s]
+     take 1: bad=1 [('تِطُول', ['I->U (unclear)'])] whisper=0.038 lively=14.7
+     take 2: bad=2 [('كُلّ', ['extra vowel U']), ('تِطُول', ['I->A (unclear)'])] whisper=0.292 lively=21.9
+     take 3: bad=1 [('تِطُول', ['I->A (unclear)'])] whisper=0.177 lively=22.3
+     take 4: bad=3 [('كُلّ', ['extra vowel I']), ('مَا', ['A->O']), ('تِطُول', ['I->A (unclear)', 'U->W (vowel heard as consonant)'])] whisper=0.115 lively=26.0
+     take 5: bad=1 [('تِطُول', ['dropped I', 'extra vowel A'])] whisper=0.000 lively=27.2
+     take 6: bad=1 [('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.177 lively=27.2
+     take 7: bad=2 [('كُلّ', ['extra vowel A']), ('تِطُول', ['dropped I'])] whisper=0.115 lively=26.8
+     take 8: bad=0 [] whisper=0.000 lively=29.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يعني كُلّ ما تِطُول. القَمَر يهرب؟
+      heard: يعني كل ما تطول القمر يهرب
+      phones: j a n i k u l ə m a t ə t uː l ə k a m a r e h r a
+TOTAL dur 19.37 s | lines with vowel issues: 0 | worst whisper 0.19
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34671.10it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | لو@0.00 | القمر@0.32 | اختفى@0.62 | هيقولوا@1.08 | عليّا@1.52 | زي@1.66 | إيه؟!@2.00
+l1 cut 0.00s flow=raw nbad=0 pauses=1 | مش@0.00 | دي@0.34 | المشكلة@0.52 | المد@1.06 | والجزر@1.50 | هيخف@2.18 | أوي.@2.42
+l2 cut 0.00s flow=live nbad=0 pauses=0 | والليل@0.00 | هيبقى@0.49 | كله@0.89 | ضلمة@1.21 | ومحور@1.57 | الأرض@2.31 | ممكن@2.65 | يتلخبط.@3.03
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هو@0.20 | ممكن@0.32 | يختفي@0.70 | بجد؟@1.10
+l4 cut 0.08s flow=live nbad=0 pauses=0 | هو@0.00 | أصلًا@0.16 | بيهرب@0.48 | مننا@0.94 | حوالي@1.26 | أربعة@2.00 | سانتي@2.40 | كل@2.64 | سنة.@2.82
+l5 cut 0.00s flow=live nbad=0 pauses=0 | بنَفْس@0.00 | سرعة@0.40 | ضوافرك@0.82 | وهي@1.32 | بتطول!@2.02
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كل@0.23 | ما@0.35 | تطول@0.49 | القمر@0.83 | يهرب؟!@1.35
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13538.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11335.14it/s]
+[1] P/Mohammed: مش دي المشكلة… المد والجزر هيخف أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 55475.71it/s]
+     take 1: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.193 lively=13.6
+     take 2: bad=3 [('مِش', ['dropped I']), ('وِالجَزْر', ['extra vowel U']), ('هَيْخِفّ', ['extra vowel e'])] whisper=0.163 lively=12.6
+     take 3: bad=4 [('مِش', ['dropped I']), ('المَدّ', ['A->O']), ('وِالجَزْر', ['A->U']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.118 lively=13.3
+     take 4: bad=3 [('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel O']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.222 lively=14.3
+     take 5: bad=2 [('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel A'])] whisper=0.193 lively=13.2
+     take 6: bad=2 [('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel A'])] whisper=0.176 lively=16.2
+     take 7: bad=2 [('المَدّ', ['A->O']), ('وِالجَزْر', ['A->U'])] whisper=0.222 lively=11.9
+     take 8: bad=1 [('المَدّ', ['A->O'])] whisper=0.147 lively=14.6
+   => BEST bad=1 [(3, 'المَدّ', ['A->O'])] whisper=0.147 (8 takes)  <-- CHECK
+      say: مِش دِي المشكلة. المد والجزر هيخف أوي.
+      heard: يجدي المشكلة المدو والجزر هيخف عوي
+      phones: m i ʒ d iː l m u ʃ k e l a e l m o d d uː u l dʒ e z ə r h aɪ x i f aʊ iː
+TOTAL dur 18.51 s | lines with vowel issues: 1 | worst whisper 0.19
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13939.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11541.59it/s]
+[1] P/Mohammed: مش دي المشكلة… المد والجزر هيخف أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51198.64it/s]
+     take 1: bad=1 [('وِالجَزْر', ['extra vowel O'])] whisper=0.088 lively=14.6
+     take 2: bad=2 [('وِالجَزْر', ['extra vowel O']), ('هَيْخِفّ', ['I->E', 'extra vowel E'])] whisper=0.281 lively=12.8
+     take 3: bad=3 [('المَدّ', ['A->O']), ('وِالجَزْر', ['A->U']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.326 lively=12.7
+     take 4: bad=3 [('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel A']), ('هَيْخِفّ', ['extra vowel e'])] whisper=0.206 lively=14.2
+     take 5: bad=2 [('المَدّ', ['A->O']), ('وِالجَزْر', ['A->U'])] whisper=0.088 lively=11.5
+     take 6: bad=4 [('مِش', ['I->E']), ('المُشْكِلَة', ['I->E']), ('المَدّ', ['A->O']), ('وِالجَزْر', ['A->I'])] whisper=0.326 lively=15.4
+     take 7: bad=2 [('مِش', ['dropped I']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.326 lively=15.0
+     take 8: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.000 lively=14.4
+   => BEST bad=1 [(4, 'وِالجَزْر', ['extra vowel O'])] whisper=0.088 (8 takes)  <-- CHECK
+      say: مِش دِي المُشْكِلَة. المَدّ وِالجَزْر هَيْخِفّ أَوِي.
+      heard: مشدي المشكلة المد والجزر هي خفة قوي
+      phones: m i ʃ d i l m u ʃ k e l i l m a d d u a l ɡ a z ɔ r h a x e f f e aʊ i
+TOTAL dur 18.43 s | lines with vowel issues: 1 | worst whisper 0.19
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15696.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12228.83it/s]
+[1] P/Mohammed: مش دي المشكلة… المد والجزر هيخف أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50282.31it/s]
+     take 1: bad=1 [('هَيْخِفّ', ['extra vowel A'])] whisper=0.193 lively=15.9
+     take 2: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.088 lively=16.0
+     take 3: bad=1 [('هَيْخِفّ', ['extra vowel E'])] whisper=0.163 lively=12.9
+     take 4: bad=2 [('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel A'])] whisper=0.297 lively=14.4
+     take 5: bad=2 [('المُشْكِلَة', ['dropped U']), ('المَدّ', ['A->O'])] whisper=0.310 lively=12.1
+     take 6: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.163 lively=12.8
+     take 7: bad=1 [('وِالجَزْر', ['extra vowel A'])] whisper=0.029 lively=15.9
+     take 8: bad=4 [('مِش', ['dropped I']), ('المَدّ', ['A->O']), ('وِالجَزْر', ['extra vowel A']), ('هَيْخِفّ', ['extra vowel E'])] whisper=0.193 lively=12.7
+   => BEST bad=1 [(4, 'وِالجَزْر', ['extra vowel A'])] whisper=0.088 (8 takes)  <-- CHECK
+      say: مِش دِي المُشْكِلَة. المَدّ وِالجَزْر هيخف أَوِي.
+      heard: يجدي المشكلة المد والجزر هيخف قوي
+      phones: i ʒ d iː l m u ʃ k i l a e l m a d d uː i l ɡ a z a r h aɪ x ɪ f aʊ iː
+TOTAL dur 18.51 s | lines with vowel issues: 1 | worst whisper 0.19

@@ -1,30 +1,64 @@
+  [FS-A04] line 0: slip-prone word 'هيقولوا' (failed 92% of 24 takes) - consider rewording
+  [FS-A04] line 0: slip-prone word 'عليا' (failed 71% of 24 takes) - consider rewording
+  [FS-A04] line 1: slip-prone word 'والجزر' (failed 88% of 16 takes) - consider rewording
+  [FS-A04] line 2: slip-prone word 'هيبقى' (failed 65% of 104 takes) - consider rewording
+  [FS-A04] line 2: slip-prone word 'ومحور' (failed 69% of 16 takes) - consider rewording
 [FS-A04] check OK (7 lines)
-[FS-A04] re-voicing only lines [0, 1, 2, 4, 6]
-  $ fisabil_vo.py FS-A04 8 0,1,2,4,6
-   line 0 E: vowels [[3, 'هَيْقُولُوا', ['dropped U']], [4, 'عَلَيَّا', ['dropped A']]] | words 0.163 | lively 18.2 | 2.36s
-   line 1 P: vowels [[4, 'وِالجَزْر', ['extra vowel O']]] | words 0.03 | lively 13.4 | 3.03s
+   rescore line 0 words: 0.163 -> 0.03
+[FS-A04] re-voicing only lines [1, 6]
+  $ fisabil_vo.py FS-A04 8 1,6
+   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
+   line 1 P: vowels [[4, 'وِالجَزْر', ['A->U']]] | words 0.251 | lively 14.7 | 2.85s
    line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.99s
    line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.88s
    line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.62s
    line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.44s
-   line 6 E: vowels [[1, 'كُلّ', ['dropped U']]] | words 0.332 | lively 26.2 | 2.28s
-[FS-A04] lines [0, 1, 6] not clean yet -> another round
-  $ fisabil_vo.py FS-A04 8 0,1,6
-   line 0 E: vowels OK | words 0.163 | lively 22.5 | 2.36s
-   line 1 P: vowels [[4, 'وِالجَزْر', ['extra vowel A']]] | words 0.061 | lively 13.8 | 3.05s
-   line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.99s
-   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.88s
-   line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.62s
-   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.44s
-   line 6 E: vowels [[4, 'تِطُول', ['I->U (unclear)']]] | words 0.302 | lively 19.1 | 2.28s
+   line 6 E: vowels [[3, 'تِطُول', ['I->A (unclear)']]] | words 0.077 | lively 27.1 | 2.04s
 [FS-A04] lines [1, 6] not clean yet -> another round
   $ fisabil_vo.py FS-A04 8 1,6
-   line 0 E: vowels OK | words 0.163 | lively 22.5 | 2.36s
-   line 1 P: vowels [[5, 'هَيِضْعَف', ['I->A (unclear)']]] | words 0.061 | lively 18.3 | 3.08s
+   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
+   line 1 P: vowels OK | words 0.163 | lively 13.4 | 3.08s
    line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.99s
    line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.88s
    line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.62s
    line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.44s
-   line 6 E: vowels [[3, 'ضَوَافْرِي', ['dropped A*']]] | words 0.332 | lively 34.6 | 2.28s
-[FS-A04] lines [1, 6] not clean yet -> stop
-[FS-A04] lines [1, 6] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A04 fix
+   line 6 E: vowels [[3, 'تِطُول', ['I->A (unclear)']]] | words 0.177 | lively 28.7 | 2.04s
+[FS-A04] lines [6] not clean yet -> another round
+  $ fisabil_vo.py FS-A04 8 6
+   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
+   line 1 P: vowels OK | words 0.163 | lively 13.4 | 3.08s
+   line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.99s
+   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.88s
+   line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.62s
+   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.44s
+   line 6 E: vowels OK | words 0.0 | lively 29.9 | 2.0s
+  $ fs_words.py FS-A04
+[FS-A04] lines [1] keep an audible pause inside a sentence after trimming -> new takes
+  $ fisabil_vo.py FS-A04 8 1
+   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
+   line 1 P: vowels [[3, 'المَدّ', ['A->O']]] | words 0.147 | lively 14.6 | 3.08s
+   line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.82s
+   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.76s
+   line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.34s
+   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.3s
+   line 6 E: vowels OK | words 0.0 | lively 29.9 | 1.85s
+[FS-A04] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-A04 8 1
+   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
+   line 1 P: vowels [[4, 'وِالجَزْر', ['extra vowel O']]] | words 0.088 | lively 14.6 | 3.0s
+   line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.82s
+   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.76s
+   line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.34s
+   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.3s
+   line 6 E: vowels OK | words 0.0 | lively 29.9 | 1.85s
+[FS-A04] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-A04 8 1
+   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
+   line 1 P: vowels [[4, 'وِالجَزْر', ['extra vowel A']]] | words 0.088 | lively 16.0 | 3.08s
+   line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.82s
+   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.76s
+   line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.34s
+   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.3s
+   line 6 E: vowels OK | words 0.0 | lively 29.9 | 1.85s
+[FS-A04] lines [1] not clean yet -> stop
+[FS-A04] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A04 fix
