@@ -1,0 +1,115 @@
+name: Fi Sabil - build episodes (voice, pronunciation gate, render)
+
+# Fi Sabil Al-Ilm (Arabic) ONLY. Builds the episodes listed in fisabil/build.json, one parallel job each:
+# Egyptian voice (VoiceTut) -> word-by-word pronunciation gate -> timing -> cartoon render -> cover + publish.json.
+# Posts nothing. Results are committed back to the same branch under fisabil/out/ and fisabil/vo/.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["fisabil/build.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fisabil-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      codes: ${{ steps.p.outputs.codes }}
+      mode: ${{ steps.p.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: fisabil/build.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: |
+          echo "codes=$(jq -c .episodes fisabil/build.json)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(jq -r '.mode // "fix"' fisabil/build.json)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        code: ${{ fromJson(needs.plan.outputs.codes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: fisabil
+      - name: System packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: fisabil/constraints.txt
+      - name: Python packages
+        run: |
+          pip install -q -r fisabil/requirements.txt -c fisabil/constraints.txt \
+            --extra-index-url https://download.pytorch.org/whl/cpu
+          python -c "import PIL.features as f; assert f.check('raqm'), 'Pillow without raqm: Arabic would not shape'"
+      - name: Model cache (VoiceTut, Whisper small, wav2vec2 phonemes)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: fs-hf-v1
+      - name: Build ${{ matrix.code }}
+        working-directory: fisabil
+        env:
+          FS_STAGE: ""
+          FS_MUSIC: ${{ github.workspace }}/fisabil/music
+          WK: "4"
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          mkdir -p out
+          python -I fs_make.py "${{ matrix.code }}" "${{ needs.plan.outputs.mode }}" 2>&1 | tee "out/${{ matrix.code }}.console.txt"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fs-${{ matrix.code }}
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            fisabil/vo/${{ matrix.code }}*
+            fisabil/out/${{ matrix.code }}/
+            fisabil/out/${{ matrix.code }}.log
+            fisabil/out/${{ matrix.code }}.console.txt
+
+  save:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: fisabil
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fs-*
+          merge-multiple: true
+          path: fisabil
+      - name: Commit results to the branch
+        run: |
+          git config user.name "fisabil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A fisabil/vo fisabil/out
+          git commit -q -m "fisabil build results (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "push failed"; exit 1

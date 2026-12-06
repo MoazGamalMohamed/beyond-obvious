@@ -1,0 +1,192 @@
+# -*- coding: utf-8 -*-
+"""فى سبيل العلم — ONE command per episode, script to upload-ready files.
+
+  python -I fs_make.py FS-A01            # check -> voice -> timing -> render -> cover -> publish pack -> QA
+  python -I fs_make.py FS-A01 check      # only the pre-flight check (no audio): masri lint + lexicon coverage
+  python -I fs_make.py FS-A01 render     # re-render from the existing voice (after a storyboard tweak)
+  python -I fs_make.py FS-A01 fix        # FAST: after a lexicon/script/voice change, re-voice ONLY the lines the
+                                         # gate rejects (stale or not clean), then re-time and render
+  FS_VOICE_E=Mariam FS_VOICE_P=Mostafa   # env: pick the built-in voices without touching code
+  python -I fs_make.py FS-C03,FS-D03     # several episodes in a row
+
+Steps
+ 1 check   every spoken word must be masri (fisabil_masri.lint) and in the verified Egyptian lexicon (eg_lexicon);
+           unknown words are listed with CALIMA-EGY proposals and the run stops (nothing is guessed).
+ 2 voice   fisabil_vo: up to N takes per line, word-by-word pronunciation listener,
+           keeps the liveliest passing take. Any line still failing is reported and the run stops.
+ 3 timing  fs_words: word times for captions/beats + pause tightening (no mid-phrase gaps, short beats at punctuation).
+ 4 render  fs_story: cartoon, 60 fps, captions, SFX, ducked music, finish.
+ 5 pack    out/<code>/: <code>.mp4, cover.png (frame 0 = hook header + character mid-action), publish.json
+           (title, description with the music credit, pinned comment), qa_sheet.png; copied to the project folder.
+ 6 QA      duration, loudness (-14 LUFS target), every line's pronunciation result, contact sheet.
+HARD GATE (fisabil_tts.vo_gate, also enforced inside fs_story): nothing renders unless EVERY line was recorded
+against the CURRENT lexicon vocalization of each of its words (fingerprint), with the current voice and text, and
+every vowel of every word passed the listener on the audio that actually ships (after tightening/livening).
+"""
+import os, sys, json, subprocess, shutil, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+PY = [sys.executable, "-I"]
+STAGE = os.environ.get("FS_STAGE", "/mnt/project-files/studio/fisabil/episodes")
+
+
+def sh(args, log):
+    print("  $", " ".join(args[2:]) if args[:2] == PY else " ".join(args), flush=True)
+    with open(log, "a") as f:
+        r = subprocess.run(args, cwd=HERE, stdout=f, stderr=subprocess.STDOUT)
+    if r.returncode:
+        print(open(log).read()[-3000:])
+        raise SystemExit(f"step failed ({' '.join(args[2:4])}), see {log}")
+
+
+def check(code):
+    from fisabil_eps import EPS, MODS
+    import fisabil_masri as MS, fisabil_tts as FT
+    ep, mod = EPS[code], MODS[code]
+    probs = [f"{f}: {p}" for f in ("title", "hook") for p in MS.lint(ep[f])]
+    for i, (_, t, o) in enumerate(ep["lines"]):
+        probs += [f"line {i}: {p}" for p in MS.lint(t) + MS.lint(o.get("cap", ""))]
+        probs += [f"line {i}: no verified Egyptian entry for '{w}'" for w in FT.missing_words(t)]
+    for x in [mod.HEADER] + list(mod.SCREEN_TEXT):
+        probs += [f"screen '{x}': {p}" for p in MS.lint(x)]
+    if len(mod.SHOTS) != len(ep["lines"]) or len(mod.TRANS) != len(ep["lines"]):
+        probs.append("storyboard: SHOTS/TRANS must have one entry per line")
+    for k in ("CAPTION", "PIN"):
+        if not getattr(mod, k, ""):
+            probs.append(f"publish: {k} missing")
+    if probs:
+        try:
+            import eg_propose
+            for i, (_, t, _o) in enumerate(ep["lines"]):
+                for w in FT.missing_words(t):
+                    print("  proposal", w, "->", eg_propose.propose(w.split()[0], t))
+        except Exception as e:
+            print("  (analyzer proposals unavailable:", e, ")")
+        raise SystemExit(f"[{code}] NOT READY:\n  " + "\n  ".join(probs))
+    print(f"[{code}] check OK ({len(ep['lines'])} lines)")
+
+
+WGOOD = 0.25          # Whisper word-error bar for a usable take (clean Egyptian sits ~0.0-0.2 under Whisper's MSA bias)
+
+
+def vo_report(code):
+    meta = json.load(open(os.path.join(HERE, "vo", code + ".json")))
+    bad = [m["i"] for m in meta if m["nbad"] or m["score"] > WGOOD]
+    for m in meta:
+        print(f"   line {m['i']} {m['who']}: vowels {'OK' if not m['nbad'] else m['bad']} | words {m['score']} | "
+              f"lively {m.get('live')} | {m['dur']}s")
+    return bad
+
+
+def pack(code):
+    from fisabil_eps import EPS, MODS
+    ep, mod = EPS[code], MODS[code]
+    out = os.path.join(HERE, "out", code); os.makedirs(out, exist_ok=True)
+    mp4 = os.path.join(out, code + ".mp4")
+    sh(PY + ["fs_story.py", code, "frame", "0", os.path.join(out, "cover.png")], os.path.join(out, "log.txt"))
+    sh(PY + ["fs_story.py", code, "sheet", os.path.join(out, "qa_sheet.png")], os.path.join(out, "log.txt"))
+    desc = mod.CAPTION.strip() + "\n\n🎵 " + ep["credit"]
+    if hasattr(mod, "BEATS"):                               # data-driven episodes use Noto emoji props
+        import fs_auto
+        desc += "\n" + fs_auto.EMOJI_CREDIT
+    pub = dict(code=code, title=ep["title"], description=desc, pinned_comment=mod.PIN, made_for_kids=False,
+               language="ar-EG", file=code + ".mp4", cover="cover.png")
+    json.dump(pub, open(os.path.join(out, "publish.json"), "w"), ensure_ascii=False, indent=1)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    lufs = [l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1]
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
+                               capture_output=True, text=True).stdout)
+    print(f"[{code}] QA: {dur:.1f}s, {lufs} LUFS")
+    if STAGE:
+        dst = os.path.join(STAGE, code); os.makedirs(dst, exist_ok=True)
+        for f in (code + ".mp4", "cover.png", "publish.json", "qa_sheet.png"):
+            shutil.copy(os.path.join(out, f), os.path.join(dst, f))
+        print(f"[{code}] staged -> {dst}")
+
+
+def gate(code):
+    import importlib, fisabil_tts as FT, eg_lexicon, fisabil_eps
+    importlib.reload(eg_lexicon); importlib.reload(FT); importlib.reload(fisabil_eps)   # always the current files
+    EPS, VOICE = fisabil_eps.EPS, fisabil_eps.VOICE
+    js = os.path.join(HERE, "vo", code + ".json")
+    meta = json.load(open(js)) if os.path.exists(js) else []
+    return FT.vo_gate(EPS[code], meta, VOICE, WGOOD)
+
+
+def voice_lines(code, lines, takes, log):
+    """record (only) the given lines, with one automatic second round on lines that still fail."""
+    for rnd in (1, 2):
+        sh(PY + ["fisabil_vo.py", code, str(takes)] + ([",".join(map(str, lines))] if lines is not None else []), log)
+        vo_report(code)
+        bad = [i for i, r in gate_pre_words(code).items()]
+        if not bad:
+            return
+        print(f"[{code}] lines {bad} not clean yet -> {'second round' if rnd == 1 else 'stop'}")
+        lines = bad
+    raise SystemExit(f"[{code}] lines {lines} still fail the pronunciation/word check: reword them or add an "
+                     f"ALTS spelling in eg_lexicon, then: python -I fs_make.py {code} fix")
+
+
+def rescore(code):
+    """re-check every stored take (its phonemes are saved) with the current listener; updates nbad/bad."""
+    import fisabil_tts as FT
+    from eg_vowels import check_line
+    js = os.path.join(HERE, "vo", code + ".json")
+    if not os.path.exists(js):
+        return
+    meta = json.load(open(js))
+    for m in meta:
+        toks = FT.TOK.findall(m["text"])
+        if FT.missing_words(m["text"]) or not m.get("phones"):
+            continue
+        tg = [FT.LEX[FT.lex_key(t)][0] for t in toks]
+        st = FT.strict_set(toks) | FT.hard_set(toks)
+        nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks))
+        if nb != m["nbad"]:
+            print(f"   rescore line {m['i']}: {m['nbad']} -> {nb} {[(w, y) for _i, w, y in rep]}")
+        m["nbad"], m["bad"] = nb, rep
+    json.dump(meta, open(js, "w"), ensure_ascii=False, indent=1)
+
+
+def gate_pre_words(code):
+    """gate before fs_words (tightening not run yet): ignore only the 'final audio not verified' reason."""
+    return {i: r for i, r in gate(code).items()
+            if not r.startswith("final (tightened") and not r.startswith("pronunciation after tightening")}
+
+
+def make(code, what="all", takes=8):
+    log = os.path.join(HERE, "out", f"{code}.log"); os.makedirs(os.path.dirname(log), exist_ok=True)
+    t0 = time.time()
+    check(code)
+    if what == "check":
+        g = gate(code)
+        print(f"[{code}] voice gate: " + ("all lines verified" if not g else
+              "; ".join(f"line {i}: {r}" for i, r in sorted(g.items()))))
+        return
+    if what in ("all", "voice"):
+        voice_lines(code, None, takes, log)
+        sh(PY + ["fs_words.py", code], log)
+    if what == "fix":                               # FAST PATH: re-voice only the lines the gate rejects
+        rescore(code)                               # a listener refinement never needs new takes
+        todo = sorted(gate_pre_words(code))
+        if todo:
+            print(f"[{code}] re-voicing only lines {todo}")
+            voice_lines(code, todo, takes, log)
+        sh(PY + ["fs_words.py", code], log)
+    g = gate(code)
+    if g:
+        raise SystemExit(f"[{code}] REFUSING TO RENDER: " + "; ".join(f"line {i}: {r}" for i, r in sorted(g.items())))
+    if what in ("all", "voice", "render", "fix"):
+        out = os.path.join(HERE, "out", code); os.makedirs(out, exist_ok=True)
+        sh(PY + ["fs_story.py", code, "render", os.path.join(out, code + ".mp4")], log)
+        pack(code)
+    print(f"[{code}] done in {(time.time() - t0) / 60:.1f} min")
+
+
+if __name__ == "__main__":
+    codes = sys.argv[1].split(",")
+    what = sys.argv[2] if len(sys.argv) > 2 else "all"
+    for c in codes:
+        make(c, what)

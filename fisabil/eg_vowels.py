@@ -1,0 +1,302 @@
+# -*- coding: utf-8 -*-
+"""Word-by-word VOWEL check of a take against its verified Egyptian target.
+
+target  : the verified Egyptian vocalization of every word (eg_lexicon) -> broad phoneme classes
+heard   : wav2vec2 IPA phonemes of the take                             -> same broad classes
+align   : global alignment (DP) with phonetic costs; then, per word, every interior vowel must
+          come out in the right class (fatha=A, kasra=I, damma=U) and must not be dropped.
+This is what catches تُضلم for تِضلم, مِستعمل for مُستعمل, لَفّات for لَفِّت, نَفْس for نَفَس.
+"""
+import re, unicodedata
+
+FATHA, KASRA, DAMMA, SUKUN, SHADDA, TANWIN_F = "َ", "ِ", "ُ", "ْ", "ّ", "ً"
+HARAKA = {FATHA: "A", KASRA: "I", DAMMA: "U"}
+CONS = {"ب": "B", "ت": "T", "ث": "T", "ج": "K", "ح": "H", "خ": "K", "د": "T", "ذ": "S", "ر": "R", "ز": "S",
+        "س": "S", "ش": "SH", "ص": "S", "ض": "T", "ط": "T", "ظ": "S", "ع": "H", "غ": "K", "ف": "F", "ق": "QQ",
+        "ك": "K", "ل": "L", "م": "M", "ن": "N", "ه": "H", "و": "W", "ي": "J", "ء": "H", "أ": "H", "إ": "H",
+        "ؤ": "H", "ئ": "H"}
+SUN = set("تثدذرزسشصضطظلن")
+
+
+EMPH = set("ضطصظقخغر")
+
+
+# words where ق may stay a real /q/ (moaz: مستقيم, عميق are fine as written) -- any other ق must be the
+# Egyptian glottal stop: a heard MSA /q/ there is an error (e.g. دقايق = da'aayi', never daqaayiq)
+QFREE = {"مستقيم", "عميق", "قرآن", "القرآن", "قانون", "دقيق", "حقيقي", "الحقيقة", "تقريبا", "قارة"}
+HARAKAT_RE = re.compile("[\u064B-\u0652\u0670]")
+
+
+def g2p(word):
+    toks = _g2p(word)
+    if "ق" in word:
+        free = HARAKAT_RE.sub("", word) in QFREE
+        toks = [("C", "Q" if free else "QH") if t == ("C", "QQ") else t for t in toks]
+    letters = [c for c in word if c in CONS or c in "اآىة"]
+    # crude: if the word contains an emphatic/uvular, its fatha vowels may be backed ([ɑ]/[ɔ])
+    if any(c in EMPH for c in word):
+        toks = [("V", "A*") if t == ("V", "A") else t for t in toks]
+    if "ع" in word or "ح" in word:
+        toks = [("V", "I*") if t == ("V", "I") else t for t in toks]
+    return toks
+
+
+def _g2p(word):
+    """fully diacritized Egyptian word -> list of tokens ('C',cls) / ('V',cls) ; '?' = any vowel."""
+    w = word
+    toks = []
+    m = re.match(r"^([وفبكل]?)" + "([ً-ْ]?)" + r"(ال)(.*)$", w)
+    if m and len(m.group(4)) > 1:                                   # (prefix +) definite article il-
+        pre, pv, _, rest = m.groups()
+        if pre:
+            toks.append(("C", CONS[pre])); toks.append(("V", "?"))
+        nxt = rest[0]
+        if nxt in SUN:                                              # sun letter: il-sh-shams -> ish-shams
+            toks.append(("V", "?"))
+        else:
+            toks += [("V", "?"), ("C", "L")]
+        w = rest
+    elif w[:1] == "و" and len(w) > 2 and w[1:2] in (KASRA, FATHA):  # conjunction wi-/wa-
+        toks += [("C", "W"), ("V", "?")]; w = w[2:]
+    i = 0
+    chars = list(w)
+    while i < len(chars):
+        ch = chars[i]
+        nx = chars[i + 1] if i + 1 < len(chars) else ""
+        last_v = toks[-1][1] if toks and toks[-1][0] == "V" else None
+        if ch in HARAKA:
+            toks.append(("V", HARAKA[ch]))
+        elif ch == SHADDA:
+            for k in range(len(toks) - 1, -1, -1):                  # double the last consonant
+                if toks[k][0] == "C":
+                    toks.insert(k + 1, ("C2", toks[k][1])); break
+        elif ch in (SUKUN,):
+            pass
+        elif ch == TANWIN_F:
+            toks += [("V", "A"), ("C", "N")]
+        elif ch == "ا":
+            if i == 0:
+                toks += [("C", "H")] if nx not in HARAKA else []
+                if nx not in HARAKA:
+                    toks.append(("V", "?"))
+            elif last_v != "A":                                     # long a: fatha + alif = ONE vowel token
+                toks.append(("V", "A"))
+        elif ch == "آ":
+            toks += [("C", "H"), ("V", "A")]
+        elif ch in ("ى",):
+            if last_v != "A":
+                toks.append(("V", "A"))
+        elif ch == "ة":
+            if last_v is None:                                      # taa marbuta = -a only if no vowel already
+                toks.append(("V", "A"))
+        elif ch == "و" and last_v == "U" and nx not in HARAKA and nx != SHADDA:
+            pass                                                    # long u (damma already there)
+        elif ch == "ي" and last_v == "I" and nx not in HARAKA and nx != SHADDA:
+            pass                                                    # long i (kasra already there)
+        elif ch == "ي" and i == len(chars) - 1 and last_v is None:
+            toks.append(("V", "I"))
+        elif ch == "ه" and i == len(chars) - 1:
+            prev = chars[i - 1] if i else ""
+            if prev == SHADDA or (prev not in HARAKA and prev != SUKUN):
+                toks.append(("V", "A"))                             # لِسَّه -> lissa
+            else:
+                toks.append(("C?", "H"))                            # دَه / عُمْرُه : final h silent
+        elif ch in CONS:
+            toks.append(("C", CONS[ch]))
+        i += 1
+    return toks
+
+
+# ---------------------------------------------------------------- heard phonemes -> classes
+VA = {"a", "æ", "ɑ", "ɐ", "ʌ"}
+VI = {"i", "ɪ", "ɨ"}
+VEe = {"e"}
+VU = {"u", "ʊ", "ɵ"}
+VO = {"o", "ɔ", "ɒ"}
+VY = {"ɯ", "ɘ", "ʉ"}            # central/unrounded high vowel: between kasra and damma (kasra next to ض/ص)
+CMAP = {"t": "T", "d": "T", "ts": "T", "dz": "T", "s": "S", "z": "S", "θ": "DH", "ð": "DH", "ʃ": "SH", "ʒ": "SH",
+        "tʃ": "SH", "k": "K", "ɡ": "K", "g": "K", "q": "Q", "x": "K", "χ": "K", "ɣ": "K", "ʁ": "K", "c": "K",
+        "ɟ": "K", "dʒ": "K", "h": "H", "ħ": "H", "ʕ": "H", "ʔ": "H", "ɦ": "H", "b": "B", "p": "B", "m": "M",
+        "n": "N", "ŋ": "N", "f": "F", "v": "F", "l": "L", "ɫ": "L", "r": "R", "ɹ": "R", "ɾ": "R", "ʀ": "R",
+        "w": "W", "ʋ": "W", "j": "J"}
+
+
+def heard_classes(phones):
+    out = []
+    for tok in phones.split():
+        t = "".join(c for c in unicodedata.normalize("NFD", tok) if not unicodedata.combining(c))
+        t = t.replace("ː", "").replace("[", "").replace("ˤ", "").strip()
+        if not t:
+            continue
+        if t in ("aɪ", "ai"):
+            out += [("V", "A"), ("C", "J")]; continue
+        if t in ("aʊ", "au"):
+            out += [("V", "A"), ("C", "W")]; continue
+        if t in ("eɪ", "ei"):
+            out += [("V", "I"), ("C", "J")]; continue
+        if t in ("oʊ", "ou"):
+            out += [("V", "U"), ("C", "W")]; continue
+        if t in VA:
+            out.append(("V", "A"))
+        elif t in VI:
+            out.append(("V", "I"))
+        elif t in VEe:
+            out.append(("V", "e"))
+        elif t in VU:
+            out.append(("V", "U"))
+        elif t in VO:
+            out.append(("V", "O"))
+        elif t in VY:
+            out.append(("V", "Y"))
+        elif t in ("ɛ", "œ"):
+            out.append(("V", "E"))
+        elif t in ("ə", "ɚ", "ɜ"):
+            out.append(("V", "?"))
+        elif t in CMAP:
+            out.append(("C", CMAP[t]))
+        elif len(t) > 1 and t[0] in CMAP:
+            out.append(("C", CMAP[t[0]]))
+    return out
+
+
+VCOST = {  # (target, heard) -> cost ; target A* = fatha next to an emphatic/uvular (backed in Egyptian)
+    ("A", "A"): 0, ("A", "E"): .2, ("A", "e"): .5, ("A", "O"): .9, ("A", "U"): .9, ("A", "I"): .9,
+    ("A*", "A"): 0, ("A*", "E"): .2, ("A*", "e"): .5, ("A*", "O"): .3, ("A*", "U"): .9, ("A*", "I"): .9,
+    ("I", "I"): 0, ("I", "E"): .8, ("I", "e"): 0, ("I", "A"): .9, ("I", "U"): .9, ("I", "O"): .9,
+    ("I*", "I"): 0, ("I*", "e"): 0, ("I*", "E"): .5, ("I*", "A"): .5, ("I*", "U"): .9, ("I*", "O"): .9,
+    ("I", "Y"): .4, ("I*", "Y"): .3, ("U", "Y"): .4, ("A", "Y"): .7, ("A*", "Y"): .5,
+    ("U", "U"): 0, ("U", "O"): 0, ("U", "e"): .9, ("U", "E"): .9, ("U", "A"): .9, ("U", "I"): .9,
+}
+
+
+def _sub(t, h):
+    tk, tc = t; hk, hc = h
+    tv, hv = tk == "V", hk == "V"
+    if tv and hv:
+        if tc == "?" or hc == "?":
+            return 0.2
+        return VCOST.get((tc, hc), 0.9)
+    if not tv and not hv:
+        if tc == hc:
+            return 0.0
+        if tc == "QH":                       # Egyptian glottal ق
+            return {"H": 0.0, "Q": 0.2, "K": 0.5}.get(hc, 0.7)   # Q aligns cheaply, flagged explicitly
+        if tc == "Q":                        # whitelisted ق: q or glottal both fine
+            return {"Q": 0.0, "H": 0.0, "K": 0.2}.get(hc, 0.7)
+        if hc == "Q":
+            return 0.3 if tc == "K" else 0.7
+        if hc == "DH":                       # interdental: never Egyptian
+            return 0.4 if tc in ("S", "T") else 0.7
+        if {tc, hc} <= {"T", "S"} or "H" in (tc, hc):
+            return 0.4
+        return 0.7
+    pair = {tc, hc}
+    if pair in ({"J", "I"}, {"W", "U"}, {"W", "O"}):
+        return 0.3
+    return 1.2
+
+
+def _del(t):
+    k, c = t
+    if k == "V":
+        return 0.1 if c == "?" else 0.6
+    if k in ("C2", "C?"):
+        return 0.1
+    return 0.15 if c in ("H", "QH", "Q") else 0.5
+
+
+def _ins(h):
+    k, c = h
+    if k == "V":
+        return 0.1 if c == "?" else 0.5
+    return 0.6 if c in ("Q", "DH") else 0.4
+
+
+def align(target, heard):
+    n, m = len(target), len(heard)
+    INF = 1e9
+    D = [[INF] * (m + 1) for _ in range(n + 1)]; B = [[None] * (m + 1) for _ in range(n + 1)]
+    D[0][0] = 0
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if i and D[i - 1][j] + _del(target[i - 1][:2]) < D[i][j]:
+                D[i][j] = D[i - 1][j] + _del(target[i - 1][:2]); B[i][j] = "d"
+            if j and D[i][j - 1] + _ins(heard[j - 1]) < D[i][j]:
+                D[i][j] = D[i][j - 1] + _ins(heard[j - 1]); B[i][j] = "i"
+            if i and j:
+                c = D[i - 1][j - 1] + _sub(target[i - 1][:2], heard[j - 1])
+                if c < D[i][j]:
+                    D[i][j] = c; B[i][j] = "s"
+    path, i, j = [], n, m
+    while i or j:
+        b = B[i][j]
+        if b == "s":
+            path.append((i - 1, j - 1)); i -= 1; j -= 1
+        elif b == "d":
+            path.append((i - 1, None)); i -= 1
+        else:
+            path.append((None, j - 1)); j -= 1
+    return D[n][m], path[::-1]
+
+
+def _proclitic(w):
+    """word starts with a one-letter proclitic (wi-/bi-/li-/fi-/ki-) on a stem of 3+ letters: its short vowel
+    elides in natural Egyptian speech (b-surʕa, w-baʕdaha), so ONLY its dropping is not an error. A wrong or
+    extra vowel there is still flagged."""
+    letters = re.sub(r"[\u064b-\u0652\u0670]", "", w)
+    return len(w) > 2 and w[0] in "وبلفك" and w[1] == "\u0650" and w[2] not in "اويى" and len(letters) >= 4
+
+
+def check_line(words_diac, phones, strict=(), hard=None):
+    """words_diac: fully diacritized targets. strict: indexes of words where a DROPPED vowel is an error too
+    (minimal pairs like نَفَس/نَفْس). Returns (n_bad, [(word, reasons)])."""
+    target = []
+    for wi, w in enumerate(words_diac):
+        tk = g2p(w)
+        for p, t in enumerate(tk):
+            target.append((t[0], t[1], wi, p, len(tk)))
+    heard = heard_classes(phones)
+    _, path = align([(t[0], t[1]) for t in target], heard)
+    bad = {}
+    for ti, hj in path:
+        if ti is None:
+            continue
+        kind, cls, wi, pos, L = target[ti]
+        if kind != "V" and hj is not None:
+            hc = heard[hj][1]
+            if cls == "QH" and hc == "Q":
+                bad.setdefault(wi, []).append("MSA q (Egyptian says a glottal stop)")
+            elif hc == "DH":
+                bad.setdefault(wi, []).append("interdental th/dh (not Egyptian)")
+            continue
+        if kind != "V" or cls == "?":
+            continue
+        edge = pos == 0 or pos == L - 1
+        if hj is None:
+            glide = ti > 0 and target[ti - 1][2] == wi and \
+                ((cls.startswith("I") and target[ti - 1][1] == "J") or (cls.startswith("U") and target[ti - 1][1] == "W"))
+            # [i] right after the glide [j] (or [u] after [w]) is spectrally continuous with it: the phoneme model
+            # cannot hear it as a separate segment, so its "absence" is not evidence of a slip (دقايق = daʔaa-yeʔ)
+            if wi in strict and not edge and not glide and not (pos == 1 and _proclitic(words_diac[wi])):
+                bad.setdefault(wi, []).append(f"dropped {cls}")
+        elif wi in strict and not edge and heard[hj][0] != "V":
+            bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]} (vowel heard as consonant)")
+        elif wi in strict and not edge and cls in ("I", "I*", "U") and heard[hj][0] == "V" \
+                and _sub(("V", cls), heard[hj]) >= 0.35 \
+                and not (hard is not None and wi not in hard and cls in ("I", "I*") and heard[hj][1] in ("E", "e")):
+            # kasra/damma must be CLEAR; on ordinary words a kasra heard as [e] is the normal Cairene allophone
+            # (ḥiss ~ ḥess), on moaz's words and minimal pairs ("hard") it must be a clear [i]
+            bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]} (unclear)")
+        elif heard[hj][0] == "V" and _sub(("V", cls), heard[hj]) >= 0.8 and not (pos == L - 1 and cls.startswith("A") and heard[hj][1] in ("I", "e", "E")) \
+                and not (pos == L - 1 and cls.startswith("I") and heard[hj][1] in ("E", "e", "A")):
+            bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]}")
+    last = None                                                      # stray vowels INSIDE a strict word
+    for k, (ti, hj) in enumerate(path):
+        if ti is not None:
+            last = target[ti][2]; continue
+        if last is None or last not in strict or heard[hj][0] != "V" or heard[hj][1] == "?":
+            continue
+        nxt = next((target[p][2] for p, _ in path[k + 1:] if p is not None), None)
+        if nxt == last:
+            bad.setdefault(last, []).append(f"extra vowel {heard[hj][1]}")
+    return len(bad), [(wi, words_diac[wi], why) for wi, why in sorted(bad.items())]
