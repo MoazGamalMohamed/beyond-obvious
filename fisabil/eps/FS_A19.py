@@ -12,7 +12,7 @@ EP = dict(code="FS-A19", kind="لو", title="واحد اتضرب بالبرق س
     ("E", "بجد؟! طب وبيبقى فيه أثر؟"),
     ("P", "ساعات بيسيب رسمة على الجلد… شبه فروع الشجر."),
     ("P", "وفيه حارس غابات أمريكاني اتضرب بالبرق سبع مرات… وعاش."),
-    ("E", "سبع مرات؟! واضح إنه حافظ عنوانه!"),
+    ("E", "سبع مرات؟! ده السما عارفة بيته!"),
 ))
 HEADER = "لو البرق ضربك؟"
 TAIL = 1.4
@@ -30,7 +30,7 @@ BEATS = [
     dict(shot="scene", bg="night", who="P", props=[P("1f332", w="غابات", x=320, y=700, size=260, anim="pop"),
          P("26a1", w="اتضرب", x=700, y=520, size=220, anim="shake"), P("1f9d1", w="وعاش", x=720, y=780, size=200, anim="bob")],
          number=("×٧", "سبع", 820, 330, 130)),
-    dict(shot="react", who="E", mood="shock", arms="up", bg="burst3", sticker=("حافظ عنوانه!", "عنوانه"),
-         props=[P("1f3e0", w="عنوانه", x=820, y=560, size=200, anim="bob")], end_sfx="boing"),
+    dict(shot="react", who="E", mood="shock", arms="up", bg="burst3", sticker=("عارفة بيته!", "بيته"),
+         props=[P("1f3e0", w="بيته", x=820, y=560, size=200, anim="bob")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

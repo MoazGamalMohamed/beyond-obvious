@@ -2,8 +2,9 @@
  "_comment": "Edit + push to a claude/* branch to build Fi Sabil episodes on GitHub Actions (one parallel job per episode). mode 'fix' = voice only the lines the pronunciation gate rejects (all lines for a new episode), then time + render. Results are committed back to fisabil/out/<code>/ and fisabil/vo/.",
  "mode": "fix",
  "episodes": [
-  "FS-A16"
+  "FS-A19",
+  "FS-A20"
  ],
- "_note": "week 3: A16 (Dec 22, L4 reworded: مصر -> ألمانيا, no القاهرة/أقرب/يبقى); 1 runner (FS total 19)",
- "parallel": 1
+ "_note": "week 4: A19 (Dec 25, L5 reworded) + A20 (Dec 26, L1 reworded); 2 runners (FS total 19)",
+ "parallel": 2
 }
