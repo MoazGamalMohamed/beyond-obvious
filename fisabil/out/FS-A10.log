@@ -221,3 +221,112 @@ loading VoiceTut + Whisper + phoneme model...
       heard: والأرض لو بأتأدبلي صغيرة حتى النور مش هيقدر يخرب منها
       phones: w u l a r d e l aʊ b e e t d i b i l i a s u q a j o r ɑ h a t a m n uː r m i ʃ h e j i d ɑ r i h r o b m i n
 TOTAL dur 17.34 s | lines with vowel issues: 5 | worst whisper 0.331
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 40000.52it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7515.24it/s]
+[0] E/Mariam: لو كبسنا الأرض كلها… في حجم بلية؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25216.38it/s]
+     take 1: bad=1 [('لَو', ['dropped A'])] whisper=0.032 lively=27.5
+     take 2: bad=2 [('لَو', ['dropped A']), ('كُلَّهَا', ['dropped A'])] whisper=0.129 lively=30.1
+     take 3: bad=2 [('كَبَسْنَا', ['A->I']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.301 lively=32.8
+     take 4: bad=0 [] whisper=0.204 lively=23.2
+     take 5: bad=1 [('بِلْيَة', ['extra vowel I'])] whisper=0.032 lively=14.4
+     take 6: bad=1 [('لَو', ['dropped A'])] whisper=0.129 lively=30.6
+     take 7: bad=2 [('لَو', ['dropped A']), ('كَبَسْنَا', ['A->I'])] whisper=0.097 lively=22.4
+     take 8: bad=3 [('لَو', ['dropped A']), ('كَبَسْنَا', ['A->I']), ('حَجْم', ['extra vowel A'])] whisper=0.129 lively=31.3
+   => BEST bad=0 [] whisper=0.204 (8 takes)
+      say: لو كَبَسْنَا الأرض كُلَّهَا. فِي حَجْم بِلْيَة؟
+      heard: لو كبسنا الأرض كلها في حد مبيلية
+      phones: l aʊ k a v ɛ s n a l ɔ r d u k u l a t i ħ a ɡ m i b i l j a
+[1] P/Mohammed: هتتحول لحفرة سودا… بتشفط كل حاجة!
+     take 1: bad=1 [('كُلّ', ['extra vowel U'])] whisper=0.160 lively=14.2
+     take 2: bad=0 [] whisper=0.353 lively=35.0
+     take 3: bad=1 [('هَتِتْحَوِّل', ['dropped I*'])] whisper=0.160 lively=35.6
+     take 4: bad=1 [('هَتِتْحَوِّل', ['dropped I*'])] whisper=0.253 lively=17.1
+     take 5: bad=1 [('لِحُفْرَة', ['I->A (unclear)', 'A->U'])] whisper=0.253 lively=16.4
+     take 6: bad=2 [('هَتِتْحَوِّل', ['dropped I*']), ('بِتِشْفُط', ['I->E'])] whisper=0.253 lively=15.6
+     take 7: bad=2 [('لِحُفْرَة', ['dropped U']), ('بِتِشْفُط', ['dropped I', 'extra vowel O'])] whisper=0.160 lively=17.2
+     take 8: bad=2 [('هَتِتْحَوِّل', ['I->A (unclear)']), ('كُلّ', ['extra vowel E'])] whisper=0.387 lively=17.1
+   => BEST bad=0 [] whisper=0.353 (8 takes)  <-- CHECK
+      say: هَتِتْحَوِّل لِحُفْرَة سُودَا. بِتِشْفُط كل حَاجَة!
+      heard: هتتحول لحفرة صودة بتشفو تقل لحاج
+      phones: h a d ɛ t aʊ ɪ l h oː f r ɔ s uː d ə b ɪ t ə ʃ f ʊ t k ʊ l l ɛ h ɛ ɡ
+[2] E/Mariam: بلية؟! وبتشفط كمان؟!
+     take 1: bad=0 [] whisper=0.338 lively=21.9
+     take 2: bad=2 [('وِبْتِشْفُط', ['U->Y (unclear)']), ('كَمَان', ['A->I'])] whisper=0.738 lively=27.1
+     take 3: bad=1 [('وِبْتِشْفُط', ['I->U (unclear)', 'U->A (unclear)'])] whisper=0.338 lively=29.9
+     take 4: bad=0 [] whisper=0.338 lively=28.1
+     take 5: bad=2 [('بِلْيَة', ['I->E']), ('وِبْتِشْفُط', ['I->A (unclear)'])] whisper=0.125 lively=24.8
+     take 6: bad=1 [('وِبْتِشْفُط', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.738 lively=20.8
+     take 7: bad=1 [('بِلْيَة', ['extra vowel e'])] whisper=0.250 lively=24.6
+     take 8: bad=1 [('وِبْتِشْفُط', ['U->A (unclear)'])] whisper=0.125 lively=33.6
+   => BEST bad=0 [] whisper=0.338 (8 takes)  <-- CHECK
+      say: بِلْيَة؟ وِبْتِشْفُط كَمَان؟
+      heard: بليا وتشفد كمان
+      phones: b e l i uː t ə ʃ f u k k a m eː n
+[3] P/Mohammed: كل ما تكبس حاجة أكتر… جاذبيتها عند سطحها بتزيد.
+     take 1: bad=0 [] whisper=0.044 lively=17.7
+     take 2: bad=0 [] whisper=0.139 lively=15.3
+   => BEST bad=0 [] whisper=0.044 (2 takes)
+      say: كُلّ مَا تِكْبِس حَاجَة أَكْتَر. جَاذْبِيِّتْهَا عَنْد سَطْحَهَا بِتْزِيد.
+      heard: كل ما تكبس حاجة أكتر جزبيتها عند صطحها بتزيد
+      phones: k u n l y m ɛ t ɪ k b ɪ s h a ɡ ə a k t ɔ r ɡ ɛ z b iː t h ɛ a n d ə s ɔ t h a h a b i d z iː d
+[4] P/Mohammed: والأرض في حجم البلية… حتى النور مش هيقدر يهرب منها.
+     take 1: bad=1 [('هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=15.8
+     take 2: bad=0 [] whisper=0.041 lively=17.0
+     take 3: bad=1 [('هَيِقْدَر', ['dropped A*', 'dropped A*'])] whisper=0.041 lively=16.7
+     take 4: bad=0 [] whisper=0.000 lively=15.3
+   => BEST bad=0 [] whisper=0.041 (4 takes)
+      say: وِالأَرْض فِي حَجْم البِلْيَة. حَتَّى النُّور مِش هيقدر يِهْرَب مِنْهَا.
+      heard: والأرض في حجم البلية حتى النور مش يقدر يغرب منها
+      phones: w a l a r d f i ħ a ɡ m i l b i l j a ħ a tː a n uː r m i ʃ a j d a r iː h r a b m i n h e
+TOTAL dur 17.66 s | lines with vowel issues: 0 | worst whisper 0.353
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8026.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7463.20it/s]
+[1] P/Mohammed: هتتحول لحفرة سودا… بتشفط كل حاجة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40374.71it/s]
+     take 1: bad=1 [('حَاجَة', ['A->O'])] whisper=0.193 lively=15.2
+     take 2: bad=0 [] whisper=0.227 lively=13.2
+     take 3: bad=0 [] whisper=0.320 lively=15.0
+     take 4: bad=1 [('هَتِتْحَوِّل', ['dropped I*'])] whisper=0.160 lively=16.8
+     take 5: bad=1 [('هَتِتْحَوِّل', ['I->A (unclear)', 'dropped I*'])] whisper=0.227 lively=17.9
+     take 6: bad=1 [('لِحُفْرَة', ['dropped U'])] whisper=0.320 lively=15.1
+     take 7: bad=0 [] whisper=0.193 lively=33.3
+     take 8: bad=1 [('هَتِتْحَوِّل', ['dropped I*'])] whisper=0.227 lively=36.5
+   => BEST bad=0 [] whisper=0.193 (8 takes)
+      say: هتتحول لِحُفْرَة سودا. بِتِشْفُط كُلّ حاجة!
+      heard: هتتحول لحفرة صودة بتشفوط كل حاج
+      phones: h a t ə t aʊ ə n x ɔ f r ɔ ts uː d ə b ɪ t ə ʃ f ʊ t k ʊ n l a h aɪ ɡ
+[2] E/Mariam: بلية؟! وبتشفط كمان؟!
+     take 1: bad=1 [('وِبْتِشْفُط', ['I->A (unclear)'])] whisper=0.400 lively=29.3
+     take 2: bad=1 [('وِبْتِشْفُط', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.550 lively=29.3
+     take 3: bad=0 [] whisper=0.338 lively=30.0
+     take 4: bad=2 [('بِلْيَة', ['extra vowel e']), ('وِبْتِشْفُط', ['I->A (unclear)'])] whisper=0.738 lively=29.8
+     take 5: bad=1 [('وِبْتِشْفُط', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.675 lively=26.5
+     take 6: bad=0 [] whisper=0.525 lively=23.1
+     take 7: bad=1 [('بِلْيَة', ['extra vowel e'])] whisper=0.738 lively=18.9
+     take 8: bad=1 [('كَمَان', ['A->I'])] whisper=0.675 lively=28.0
+   => BEST bad=0 [] whisper=0.338 (8 takes)  <-- CHECK
+      say: بلية؟ وِبْتِشْفُط كمان؟
+      heard: بلي وابتشفت كمان
+      phones: b ɪ l i w ɪ p d ɪ s f u t[ k ʌ m eː n
+TOTAL dur 17.73 s | lines with vowel issues: 0 | worst whisper 0.338
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9531.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7524.32it/s]
+[2] E/Mariam: بلية؟! وبتشفط كمان؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25497.29it/s]
+     take 1: bad=1 [('وِبْتِشْفُط', ['I->Y (unclear)'])] whisper=0.613 lively=23.7
+     take 2: bad=1 [('وِبْتِشْفُط', ['I->U (unclear)', 'U->A (unclear)'])] whisper=0.338 lively=28.8
+     take 3: bad=1 [('وِبْتِشْفُط', ['I->A (unclear)'])] whisper=0.463 lively=25.6
+     take 4: bad=1 [('وِبْتِشْفُط', ['I->Y (unclear)', 'U->A (unclear)'])] whisper=0.338 lively=25.9
+     take 5: bad=1 [('بِلْيَة', ['extra vowel e'])] whisper=0.463 lively=19.0
+     take 6: bad=1 [('وِبْتِشْفُط', ['I->U (unclear)', 'U->A (unclear)'])] whisper=0.613 lively=23.6
+     take 7: bad=0 [] whisper=0.400 lively=27.1
+     take 8: bad=2 [('بِلْيَة', ['I->E', 'extra vowel I']), ('وِبْتِشْفُط', ['I->U (unclear)'])] whisper=0.400 lively=23.3
+   => BEST bad=0 [] whisper=0.4 (8 takes)  <-- CHECK
+      say: بلية؟ وِبْتِشْفُط كَمَان؟
+      heard: بليا وابتشفلت كمان
+      phones: b ɪ l eː w uɨ p d ɪ ʃ f ʊ t k a m eː n
+TOTAL dur 17.73 s | lines with vowel issues: 0 | worst whisper 0.4

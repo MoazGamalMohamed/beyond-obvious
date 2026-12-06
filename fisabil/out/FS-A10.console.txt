@@ -1,27 +1,28 @@
 [FS-A10] check OK (6 lines)
-[FS-A10] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-A10 8 0,1,2,3,4,5
-   line 0 E: vowels [[1, 'عَصَرْت', ['dropped A*']], [4, 'لِحَدّ', ['dropped I*', 'dropped A']], [7, 'قَدّ', ['dropped A*', 'extra vowel I']]] | words 0.139 | lively 23.3 | 2.49s
-   line 1 P: vowels [[1, 'ثُقْب', ['MSA q (Egyptian says a glottal stop)']]] | words 0.507 | lively 33.6 | 1.71s
-   line 2 E: vowels [[1, 'وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A', 'extra vowel A']]] | words 0.071 | lively 20.6 | 1.76s
-   line 3 P: vowels [[2, 'تِضْغَط', ['I->U (unclear)']]] | words 0.067 | lively 17.2 | 3.86s
-   line 4 P: vowels [[9, 'هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)']]] | words 0.132 | lively 14.5 | 4.77s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-[FS-A10] lines [0, 1, 2, 3, 4] not clean yet -> another round
+   rescore line 0 words: 0.331 -> 0.271
+[FS-A10] re-voicing only lines [0, 1, 2, 3, 4]
   $ fisabil_vo.py FS-A10 8 0,1,2,3,4
-   line 0 E: vowels [[4, 'لِحَدّ', ['dropped I*']]] | words 0.192 | lively 30.5 | 2.47s
-   line 1 P: vowels [[2, 'إِسْوِد', ['dropped I', 'extra vowel A']]] | words 0.436 | lively 19.6 | 1.77s
-   line 2 E: vowels [[1, 'وِثُقْب', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel A']], [2, 'إِسْوِد', ['I->A (unclear)']]] | words 0.0 | lively 25.5 | 1.76s
-   line 3 P: vowels [[2, 'تِضْغَط', ['I->O (unclear)']]] | words 0.067 | lively 17.8 | 3.72s
-   line 4 P: vowels [[4, 'بِلْيَة', ['extra vowel I']]] | words 0.229 | lively 15.4 | 4.35s
+   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
+   line 1 P: vowels OK | words 0.353 | lively 35.0 | 2.77s
+   line 2 E: vowels OK | words 0.338 | lively 21.9 | 1.8s
+   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
+   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
    line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-[FS-A10] lines [0, 1, 2, 3, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-A10 8 0,1,2,3,4
-   line 0 E: vowels [[1, 'عَصَرْت', ['dropped A*']], [4, 'لِحَدّ', ['dropped I*', 'dropped A']], [8, 'بِلْيَة', ['I->A (unclear)']]] | words 0.331 | lively 34.3 | 2.52s
-   line 1 P: vowels [[0, 'هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']], [1, 'ثُقْب', ['interdental th/dh (not Egyptian)', 'dropped U', 'MSA q (Egyptian says a glottal stop)']], [2, 'إِسْوِد', ['I->A (unclear)', 'dropped I']]] | words 0.0 | lively 36.7 | 1.6s
-   line 2 E: vowels [[1, 'وِثُقْب', ['MSA q (Egyptian says a glottal stop)']]] | words 0.243 | lively 26.6 | 1.76s
-   line 3 P: vowels [[2, 'تِضْغَط', ['I->U (unclear)']]] | words 0.067 | lively 16.1 | 3.99s
-   line 4 P: vowels [[3, 'قَدّ', ['dropped A*', 'extra vowel I']]] | words 0.114 | lively 17.0 | 4.75s
+[FS-A10] lines [1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-A10 8 1,2
+   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
+   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.84s
+   line 2 E: vowels OK | words 0.338 | lively 30.0 | 1.8s
+   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
+   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
    line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-[FS-A10] lines [0, 1, 2, 3, 4] not clean yet -> stop
-[FS-A10] lines [0, 1, 2, 3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A10 fix
+[FS-A10] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-A10 8 2
+   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
+   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.84s
+   line 2 E: vowels OK | words 0.4 | lively 27.1 | 1.8s
+   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
+   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
+   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
+[FS-A10] lines [2] not clean yet -> stop
+[FS-A10] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A10 fix
