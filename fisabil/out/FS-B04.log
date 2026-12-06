@@ -127,3 +127,60 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني السما فيها بنفسيجي وعنينا اللي مش واخد بلها
       phones: j a ħ n i s a m a f iː b a n a f s i dʒ i w ʕ a n i n a l i m i ʃ w a χ d a b a l h a
 TOTAL dur 19.47 s | lines with vowel issues: 3 | worst whisper 0.203
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15990.08it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5578.12it/s]
+[1] P/Mohammed: كلامها صح… تقريبًا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30381.05it/s]
+     take 1: bad=0 [] whisper=0.062 lively=15.7
+     take 2: bad=0 [] whisper=0.062 lively=17.8
+   => BEST bad=0 [] whisper=0.062 (2 takes)
+      say: كَلَامْهَا صَحّ. تَقْرِيبًا.
+      heard: كلمها صح تقريباً
+      phones: k a l a m h a s a ħ t a q r iː b ə n
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+     take 1: bad=1 [('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 lively=16.4
+     take 2: bad=1 [('الأَزْرَق', ['dropped A*'])] whisper=0.036 lively=14.3
+     take 3: bad=2 [('بِتِبْعَت', ['dropped A']), ('الأَزْرَق', ['dropped A*'])] whisper=0.127 lively=16.4
+     take 4: bad=1 [('شُوَيَّة', ['dropped U'])] whisper=0.036 lively=13.0
+     take 5: bad=2 [('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.036 lively=14.6
+     take 6: bad=1 [('بَنَفْسِجِي', ['dropped A'])] whisper=0.127 lively=12.0
+     take 7: bad=2 [('الشَّمْس', ['dropped A']), ('شُوَيَّة', ['dropped U'])] whisper=0.054 lively=11.4
+     take 8: bad=2 [('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.036 lively=12.7
+   => BEST bad=1 [(10, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 (8 takes)  <-- CHECK
+      say: الشَّمْس بِتِبْعَت شُوَيَّة بَنَفْسِجِي بَسّ. وِعِين البَنِي آدَم أَشْطَر فِي الأَزْرَق.
+      heard: الشمس بتبعد شوية بنفسي جي بس وعين البني آدم أشطر في الأزرق
+      phones: ʃ e m s i b t e b aː t tʃ ʃ uː w a j e b e n e f s i ɡ i b a s w e h iː n i l b e n iː e d a m o ʃ t o r f e l o z r o q
+[5] E/Mariam: يعني السما فيها بنفسجي… وإحنا اللي مش واخدين بالنا!
+     take 1: bad=0 [] whisper=0.154 lively=21.5
+     take 2: bad=2 [('فِيهَا', ['I->J (vowel heard as consonant)']), ('وِإِحْنَا', ['dropped I*'])] whisper=0.042 lively=12.6
+     take 3: bad=1 [('يَعْنِي', ['extra vowel A'])] whisper=0.183 lively=20.5
+     take 4: bad=0 [] whisper=0.083 lively=15.9
+   => BEST bad=0 [] whisper=0.154 (4 takes)
+      say: يَعْنِي السَّمَا فِيهَا بَنَفْسِجِي. وِإِحْنَا اللِّي مِش وَاخْدِين بَالْنَا!
+      heard: يعني السمة فيها بنفسجي وإحنا اللي مش وغديم بلنا
+      phones: j a n i s s a m a f iː h a b a n a f s i ɡ iː w i ʔ ɛ ħ n a l iː m i s w a x d iː m b a l n a
+TOTAL dur 19.57 s | lines with vowel issues: 1 | worst whisper 0.203
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6724.91it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5268.42it/s]
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18351.65it/s]
+     take 1: bad=1 [('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.071 lively=13.1
+     take 2: bad=1 [('آدَم', ['A->O'])] whisper=0.036 lively=13.4
+     take 3: bad=0 [] whisper=0.036 lively=13.6
+     take 4: bad=0 [] whisper=0.054 lively=11.1
+   => BEST bad=0 [] whisper=0.036 (4 takes)
+      say: الشَّمْس بِتِبْعَت شُوَيَّة بَنَفْسِجِي بَسّ. وِعِين البني آدم أشطر فِي الأزرق.
+      heard: الشمس بتبعت شوية بنفسي جي بس وعين البني آدم أشطر في الأزراء
+      phones: ʃ a m s i b i t e b aː tʃ uː a iː a b e n e f s i ɡ iː b a s w a iː n ɪ l b e n i ɛ d a m o ʃ t o r f l a z r a
+TOTAL dur 19.65 s | lines with vowel issues: 0 | worst whisper 0.203
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28010.03it/s]
+l0 cut 0.05s flow=live nbad=0 pauses=0 | مين@0.00 | قال@0.17 | إن@0.37 | السما@0.51 | زرقا؟@0.77 | المفروض@1.21 | تبقى@1.72 | بنفسجي!@1.96
+l1 cut 0.00s flow=live nbad=0 pauses=0 | كلامها@0.00 | صح@0.36 | تقريبًا.@0.68
+l2 cut 0.49s flow=tight nbad=0 pauses=0 | نور@0.00 | الشمس@0.30 | بيخبط@0.74 | في@1.28 | الهوا@1.40 | والأزرق@1.67 | والبنفسجي@2.31 | بيتبعتروا@3.03 | في@3.45 | كل@3.69 | حتة.@3.89
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | فين@0.19 | البنفسجي؟@0.37
+l4 cut 0.03s flow=live nbad=0 pauses=0 | الشمس@0.00 | بتبعت@0.47 | شوية@0.91 | بنفسجي@1.35 | بس@1.95 | وعين@2.19 | البني@2.80 | آدم@3.06 | أشطر@3.34 | في@3.68 | الأزرق.@3.78
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | السما@0.32 | فيها@0.64 | بنفسجي@0.80 | وإحنا@1.36 | اللي@1.92 | مش@2.08 | واخدين@2.20 | بالنا!@2.60
+[FS/FS-B04] 19.56s 1173 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B04/FS-B04.mp4
