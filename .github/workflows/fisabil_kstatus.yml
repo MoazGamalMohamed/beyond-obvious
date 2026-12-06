@@ -26,6 +26,7 @@ jobs:
           else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
           K="$KAGGLE_USERNAME/fisabil-voice-gpu"
           kaggle kernels status "$K" || true
+          kaggle kernels status "$KAGGLE_USERNAME/iz-ace-step-gen" || true
           kaggle datasets status "$KAGGLE_USERNAME/fisabil-voice-src" || true
           kaggle kernels list --mine --page-size 10 || true
           mkdir -p out && kaggle kernels output "$K" -p out || true
