@@ -277,3 +277,30 @@ loading VoiceTut + Whisper + phoneme model...
       heard: سبع مروت دست ما عارف بيته
       phones: s a v a m ɔ r r oː t d e s s a m a a r f a b iː t
 TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.325
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 19620.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12797.51it/s]
+[5] E/Mariam: سبع مرات؟! ده الراجل ده محبوب السما!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35871.17it/s]
+     take 1: bad=1 [('مَرَّات', ['A->U'])] whisper=0.453 lively=15.0
+     take 2: bad=0 [] whisper=0.317 lively=25.3
+     take 3: bad=2 [('مَرَّات', ['dropped A*', 'A->U']), ('الرَّاجِل', ['extra vowel A'])] whisper=0.408 lively=13.7
+     take 4: bad=2 [('مَرَّات', ['A->U']), ('الرَّاجِل', ['dropped I'])] whisper=0.385 lively=17.8
+     take 5: bad=2 [('مَرَّات', ['A->U']), ('الرَّاجِل', ['dropped A*'])] whisper=0.423 lively=27.5
+     take 6: bad=1 [('مَرَّات', ['A->U'])] whisper=0.453 lively=27.9
+     take 7: bad=1 [('مَرَّات', ['A->U'])] whisper=0.317 lively=26.3
+     take 8: bad=0 [] whisper=0.061 lively=18.6
+   => BEST bad=0 [] whisper=0.061 (8 takes)
+      say: سَبَع مَرَّات؟ دَه الراجل دَه مَحْبُوب السَّمَا!
+      heard: سبع مرات ده الرجل ده محبوب السمة
+      phones: s a v aː m a r r oː d a r a ɡ i l d a m a ħ b u b i s s a m a
+TOTAL dur 17.37 s | lines with vowel issues: 0 | worst whisper 0.208
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30525.50it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | البرق@0.00 | لو@0.54 | ضربني@0.66 | خلاص@1.12 | كده؟@1.48
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | مش@0.00 | شرط@0.10 | تقريبًا@0.54 | تسعة@1.16 | من@1.46 | كل@1.60 | عشرة@1.84 | بيعيشوا.@2.20
+l2 cut 0.02s flow=live nbad=0 pauses=0 | بجد؟!@0.00 | طب@0.45 | وبيبقى@0.75 | فيه@1.13 | أثر؟@1.21
+l3 cut 0.08s flow=live nbad=0 pauses=0 | ساعات@0.00 | بيسيب@0.42 | رسمة@0.86 | على@1.10 | الجلد@1.34 | شبه@1.82 | فروع@2.44 | الشجر.@2.78
+l4 cut 0.07s flow=tight nbad=0 pauses=0 | وفيه@0.00 | حارس@0.30 | غابات@0.66 | أمريكاني@1.18 | اتضرب@1.85 | بالبرق@2.33 | سبع@2.89 | مرات@3.13 | وعاش.@3.67
+l5 cut 0.00s flow=live nbad=0 pauses=0 | سبع@0.00 | مرات؟!@0.30 | ده@0.68 | الراجل@0.88 | ده@1.08 | محبوب@1.22 | السما!@1.44
+[FS/FS-A19] 18.50s 1110 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A19/FS-A19.mp4
