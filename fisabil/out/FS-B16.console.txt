@@ -1,0 +1,30 @@
+[FS-B16] check OK (7 lines)
+[FS-B16] re-voicing only lines [0, 1, 2, 3, 4, 5, 6]
+  $ fisabil_vo.py FS-B16 8 0,1,2,3,4,5,6
+   line 0 E: vowels [[3, 'بِيَاكُلْنِي', ['dropped I', 'dropped A']]] | words 0.19 | lively 27.8 | 2.08s
+   line 1 P: vowels OK | words 0.191 | lively 15.8 | 2.09s
+   line 2 P: vowels [[3, 'تِصَلَّح', ['I->U (unclear)']], [7, 'وِدَه', ['dropped A']]] | words 0.118 | lively 15.4 | 5.22s
+   line 3 P: vowels OK | words 0.074 | lively 16.5 | 4.84s
+   line 4 E: vowels OK | words 0.0 | lively 19.6 | 1.31s
+   line 5 P: vowels OK | words 0.065 | lively 16.5 | 2.9s
+   line 6 E: vowels OK | words 0.1 | lively 18.4 | 2.16s
+[FS-B16] lines [0, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-B16 8 0,2
+   line 0 E: vowels [[3, 'بِيَاكُلْنِي', ['dropped I']]] | words 0.229 | lively 17.6 | 2.08s
+   line 1 P: vowels OK | words 0.191 | lively 15.8 | 2.09s
+   line 2 P: vowels [[8, 'بِيِعْمِل', ['I->A (unclear)']]] | words 0.034 | lively 14.3 | 5.32s
+   line 3 P: vowels OK | words 0.074 | lively 16.5 | 4.84s
+   line 4 E: vowels OK | words 0.0 | lively 19.6 | 1.31s
+   line 5 P: vowels OK | words 0.065 | lively 16.5 | 2.9s
+   line 6 E: vowels OK | words 0.1 | lively 18.4 | 2.16s
+[FS-B16] lines [0, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-B16 8 0,2
+   line 0 E: vowels [[3, 'بِيَاكُلْنِي', ['U->e (unclear)']]] | words 0.19 | lively 27.8 | 2.08s
+   line 1 P: vowels OK | words 0.191 | lively 15.8 | 2.09s
+   line 2 P: vowels [[3, 'تِصَلَّح', ['dropped I*']]] | words 0.084 | lively 12.8 | 5.15s
+   line 3 P: vowels OK | words 0.074 | lively 16.5 | 4.84s
+   line 4 E: vowels OK | words 0.0 | lively 19.6 | 1.31s
+   line 5 P: vowels OK | words 0.065 | lively 16.5 | 2.9s
+   line 6 E: vowels OK | words 0.1 | lively 18.4 | 2.16s
+[FS-B16] lines [0, 2] not clean yet -> stop
+[FS-B16] lines [0, 2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B16 fix
