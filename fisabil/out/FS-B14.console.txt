@@ -1,28 +1,27 @@
 [FS-B14] check OK (6 lines)
-   rescore line 1 words: 0.061 -> 0.062
-[FS-B14] re-voicing only lines [0, 2, 4, 5]
-  $ fisabil_vo.py FS-B14 8 0,2,4,5
-   line 0 E: vowels OK | words 0.0 | lively 24.6 | 2.8s
-   line 1 P: vowels OK | words 0.062 | lively 15.6 | 2.94s
-   line 2 P: vowels OK | words 0.118 | lively 14.8 | 4.03s
-   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.74s
-   line 4 P: vowels [[1, 'لِلدَّرَجَة', ['I->U (unclear)']]] | words 0.018 | lively 17.1 | 5.12s
-   line 5 E: vowels OK | words 0.34 | lively 15.0 | 2.8s
-[FS-B14] lines [4, 5] not clean yet -> another round
+[FS-B14] re-voicing only lines [4, 5]
   $ fisabil_vo.py FS-B14 8 4,5
    line 0 E: vowels OK | words 0.0 | lively 24.6 | 2.8s
    line 1 P: vowels OK | words 0.062 | lively 15.6 | 2.94s
    line 2 P: vowels OK | words 0.118 | lively 14.8 | 4.03s
    line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.74s
-   line 4 P: vowels [[6, 'العَالْيَة', ['extra vowel I']]] | words 0.018 | lively 16.2 | 4.96s
-   line 5 E: vowels [[1, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.024 | lively 13.1 | 2.8s
-[FS-B14] lines [4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B14 8 4,5
+   line 4 P: vowels OK | words 0.019 | lively 15.7 | 4.84s
+   line 5 E: vowels [[2, 'بَرَاشُوت', ['dropped A*']]] | words 0.02 | lively 22.0 | 3.31s
+[FS-B14] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-B14 8 5
    line 0 E: vowels OK | words 0.0 | lively 24.6 | 2.8s
    line 1 P: vowels OK | words 0.062 | lively 15.6 | 2.94s
    line 2 P: vowels OK | words 0.118 | lively 14.8 | 4.03s
    line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.74s
-   line 4 P: vowels [[1, 'لِلدَّرَجَة', ['extra vowel U']]] | words 0.053 | lively 16.5 | 5.06s
-   line 5 E: vowels OK | words 0.448 | lively 20.1 | 2.72s
-[FS-B14] lines [4, 5] not clean yet -> stop
-[FS-B14] lines [4, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B14 fix
+   line 4 P: vowels OK | words 0.019 | lively 15.7 | 4.84s
+   line 5 E: vowels [[2, 'بَرَاشُوت', ['dropped A*']]] | words 0.02 | lively 20.5 | 3.22s
+[FS-B14] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-B14 8 5
+   line 0 E: vowels OK | words 0.0 | lively 24.6 | 2.8s
+   line 1 P: vowels OK | words 0.062 | lively 15.6 | 2.94s
+   line 2 P: vowels OK | words 0.118 | lively 14.8 | 4.03s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.74s
+   line 4 P: vowels OK | words 0.019 | lively 15.7 | 4.84s
+   line 5 E: vowels [[2, 'بَرَاشُوت', ['dropped A*']]] | words 0.13 | lively 16.9 | 3.25s
+[FS-B14] lines [5] not clean yet -> stop
+[FS-B14] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B14 fix
