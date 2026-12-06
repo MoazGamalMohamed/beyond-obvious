@@ -2,10 +2,12 @@
  "_comment": "Edit + push to a claude/* branch to build Fi Sabil episodes on GitHub Actions (one parallel job per episode). mode 'fix' = voice only the lines the pronunciation gate rejects (all lines for a new episode), then time + render. Results are committed back to fisabil/out/<code>/ and fisabil/vo/.",
  "mode": "fix",
  "episodes": [
-  "FS-B03",
-  "FS-A04",
-  "FS-A07"
+  "FS-B09",
+  "FS-A09",
+  "FS-B10",
+  "FS-A10",
+  "FS-B11"
  ],
- "_note": "week 1 rest, posting-date order (B03 Dec 9, A04 Dec 10, A07 Dec 13): reworded lines; 1 runner so FS stays at 19 while the big + priority runs finish",
- "parallel": 1
+ "_note": "week 2 start (Dec 15-17), posting-date order, reworded lines; 3 runners (FS total 19) while the big run drains; A11-A14 are on the Kaggle GPU",
+ "parallel": 3
 }
