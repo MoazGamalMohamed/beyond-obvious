@@ -1,9 +1,9 @@
 [FS-B02] check OK (6 lines)
-[FS-B02] re-voicing only lines [2, 4]
-  $ fisabil_vo.py FS-B02 8 2,4
+[FS-B02] re-voicing only lines [2]
+  $ fisabil_vo.py FS-B02 8 2
    line 0 E: vowels OK | words 0.043 | lively 14.0 | 2.01s
    line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.79s
-   line 2 P: vowels [[3, 'يِنُطّ', ['I->U (unclear)', 'extra vowel U']]] | words 0.123 | lively 15.9 | 4.7s
+   line 2 P: vowels OK | words 0.275 | lively 11.5 | 3.8s
    line 3 E: vowels OK | words 0.171 | lively 14.8 | 2.02s
    line 4 P: vowels OK | words 0.072 | lively 17.7 | 4.08s
    line 5 E: vowels OK | words 0.048 | lively 15.9 | 1.96s
@@ -11,7 +11,7 @@
   $ fisabil_vo.py FS-B02 8 2
    line 0 E: vowels OK | words 0.043 | lively 14.0 | 2.01s
    line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.79s
-   line 2 P: vowels [[3, 'يِنُطّ', ['I->A (unclear)']], [9, 'دُمُوع', ['U->A (unclear)']]] | words 0.086 | lively 15.5 | 4.82s
+   line 2 P: vowels OK | words 0.299 | lively 12.5 | 3.73s
    line 3 E: vowels OK | words 0.171 | lively 14.8 | 2.02s
    line 4 P: vowels OK | words 0.072 | lively 17.7 | 4.08s
    line 5 E: vowels OK | words 0.048 | lively 15.9 | 1.96s
@@ -19,7 +19,7 @@
   $ fisabil_vo.py FS-B02 8 2
    line 0 E: vowels OK | words 0.043 | lively 14.0 | 2.01s
    line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.79s
-   line 2 P: vowels [[9, 'دُمُوع', ['extra vowel A']]] | words 0.105 | lively 15.4 | 4.76s
+   line 2 P: vowels [[6, 'بِيِلْسَع', ['extra vowel A']]] | words 0.179 | lively 11.8 | 3.78s
    line 3 E: vowels OK | words 0.171 | lively 14.8 | 2.02s
    line 4 P: vowels OK | words 0.072 | lively 17.7 | 4.08s
    line 5 E: vowels OK | words 0.048 | lively 15.9 | 1.96s
