@@ -15,6 +15,21 @@ import os, re, shutil
 import numpy as np, torchaudio
 import fisabil_masri as MS
 from eg_lexicon import LEX, AMBIG, ALTS
+from eg_vowels import QFREE
+
+
+def alts(k):
+    """spoken-only alternates of a lexicon word: the hand-made ALTS first, then, for a word with ق that Egyptian
+    says as a glottal stop (not in QFREE), the same vocalization written with a hamza (ق -> ء / أ): the voice
+    otherwise drifts to the MSA /q/ (fixed «دقايق» in round 8). Captions and the checked target never change."""
+    a = list(ALTS.get(k, []))
+    d = LEX[k][0] if k in LEX else k
+    if "ق" in d and re.sub(r"[\u064B-\u0652\u0670]", "", k) not in QFREE:
+        for h in ("ء", "أ"):
+            v = d.replace("ق", h)
+            if v not in a:
+                a.append(v)
+    return a
 from eg_vowels import check_line
 from phonemes import phones
 
@@ -53,8 +68,8 @@ def build_input(text, modes):
         i = idx[0]; idx[0] += 1
         t = m.group(0); k = lex_key(t); diac = LEX[k][0]
         mode = modes.get(i, "diac")
-        if mode.startswith("alt") and ALTS.get(k):
-            return ALTS[k][int(mode[3:]) % len(ALTS[k])]
+        if mode.startswith("alt") and alts(k):
+            return alts(k)[int(mode[3:]) % len(alts(k))]
         if bare(t) in AMBIG or mode == "diac":
             return diac
         return bare(t)
@@ -155,7 +170,7 @@ def vo_gate(ep, meta, voices, wgood=0.25):
 
 def next_mode(m, k):
     """cycle the spoken form of a failing word: diacritized -> bare (native prior) -> spoken alternates (ALTS)."""
-    seq = ["diac", "bare"] + [f"alt{j}" for j in range(len(ALTS.get(k, [])))]
+    seq = ["diac", "bare"] + [f"alt{j}" for j in range(len(alts(k)))]
     return seq[(seq.index(m) + 1) % len(seq)] if m in seq else "diac"
 
 

@@ -109,6 +109,7 @@ jobs:
           FS_STAGE: ""
           FS_MUSIC: ${{ github.workspace }}/fisabil/music
           WK: "4"
+          FS_ROUNDS: "3"     # runner time is free: one more voicing round (with the hamza alternates) before giving up
           PYTHONUNBUFFERED: "1"
           HF_HUB_OFFLINE: "1"
         run: |

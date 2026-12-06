@@ -116,14 +116,15 @@ def gate(code):
 
 
 def voice_lines(code, lines, takes, log):
-    """record (only) the given lines, with one automatic second round on lines that still fail."""
-    for rnd in (1, 2):
+    """record (only) the given lines, with automatic extra rounds (FS_ROUNDS, default 2) on lines that still fail."""
+    rounds = int(os.environ.get("FS_ROUNDS", "2"))
+    for rnd in range(1, rounds + 1):
         sh(PY + ["fisabil_vo.py", code, str(takes)] + ([",".join(map(str, lines))] if lines is not None else []), log)
         vo_report(code)
         bad = [i for i, r in gate_pre_words(code).items()]
         if not bad:
             return
-        print(f"[{code}] lines {bad} not clean yet -> {'second round' if rnd == 1 else 'stop'}")
+        print(f"[{code}] lines {bad} not clean yet -> {'another round' if rnd < rounds else 'stop'}")
         lines = bad
     raise SystemExit(f"[{code}] lines {lines} still fail the pronunciation/word check: reword them or add an "
                      f"ALTS spelling in eg_lexicon, then: python -I fs_make.py {code} fix")
