@@ -114,15 +114,20 @@ def _drop_numbers(folded):
     return " ".join(w for w in folded.split() if w not in _NUMW and not (w[:1] == "و" and w[1:] in _NUMW))
 
 
-def wscore(intended, heard):
-    a, b = fold(intended), fold(heard)
-    if re.search(r"[0-9\u0660-\u0669]", heard or ""):
-        a = _drop_numbers(a)
+def _wcer(a, b):
     cer = _lev(a, b) / max(len(a), 1) if a else 1.0
     ci = [w for w in a.split() if len(w) >= 4 and w not in _STOP]
     if ci:
         hv = b.split()
         cer += 0.30 * sum(1 for w in ci if not any(_lev(w, h) <= 1 for h in hv)) / len(ci)
+    return cer
+
+
+def wscore(intended, heard):
+    a, b = fold(intended), fold(heard)
+    cer = _wcer(a, b)
+    if re.search(r"[0-9\u0660-\u0669]", heard or ""):      # Whisper wrote a number as digits: compare once more
+        cer = min(cer, _wcer(_drop_numbers(a), _drop_numbers(b)))   # without the number words on both sides
     return cer
 
 
