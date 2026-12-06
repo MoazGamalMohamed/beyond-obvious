@@ -1,0 +1,223 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 39854.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7452.46it/s]
+[0] E/Mariam: لو عصرت الأرض كلها… لحد ما تبقى قد بلية؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30770.03it/s]
+     take 1: bad=4 [('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A'])] whisper=0.338 lively=15.9
+     take 2: bad=3 [('عَصَرْت', ['dropped A*']), ('لِحَدّ', ['dropped I*', 'dropped A']), ('قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.139 lively=23.3
+     take 3: bad=5 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['I->A (unclear)']), ('تِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('بِلْيَة', ['extra vowel A'])] whisper=0.000 lively=25.4
+     take 4: bad=5 [('كُلَّهَا', ['extra vowel A']), ('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['dropped I']), ('قَدّ', ['dropped A*']), ('بِلْيَة', ['extra vowel I'])] whisper=0.132 lively=15.2
+     take 5: bad=4 [('عَصَرْت', ['dropped A*']), ('الأَرْض', ['dropped A*']), ('لِحَدّ', ['dropped I*', 'dropped A']), ('تِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.192 lively=29.8
+     take 6: bad=5 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['I->A (unclear)']), ('تِبْقَى', ['dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A'])] whisper=0.079 lively=17.5
+     take 7: bad=4 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['dropped I*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I'])] whisper=0.053 lively=23.6
+     take 8: bad=3 [('الأَرْض', ['dropped A*']), ('لِحَدّ', ['dropped I*']), ('قَدّ', ['dropped A*'])] whisper=0.225 lively=18.9
+   => BEST bad=3 [(1, 'عَصَرْت', ['dropped A*']), (4, 'لِحَدّ', ['dropped I*', 'dropped A']), (7, 'قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.139 (8 takes)  <-- CHECK
+      say: لَو عَصَرْت الأَرْض كلها. لحد مَا تبقى قد بِلْيَة؟
+      heard: لو عصرت الأرض كلها حد ما تبقى الدبلية
+      phones: l a ʕ s a r t l ʔ a r d k u l a ħ a d m a t i b ʔ a d i b i l a
+[1] P/Mohammed: هتبقى ثقب أسود.
+     take 1: bad=3 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['dropped I'])] whisper=0.071 lively=19.8
+     take 2: bad=2 [('ثُقْب', ['interdental th/dh (not Egyptian)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=26.5
+     take 3: bad=2 [('هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.286 lively=21.0
+     take 4: bad=1 [('ثُقْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.507 lively=33.6
+     take 5: bad=3 [('هَتِبْقَى', ['dropped A*']), ('ثُقْب', ['interdental th/dh (not Egyptian)']), ('إِسْوِد', ['dropped I', 'extra vowel E'])] whisper=0.214 lively=35.1
+     take 6: bad=3 [('هَتِبْقَى', ['dropped A*', 'dropped I', 'MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.071 lively=39.4
+     take 7: bad=3 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['dropped U', 'MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=16.8
+     take 8: bad=3 [('هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['interdental th/dh (not Egyptian)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=36.0
+   => BEST bad=1 [(1, 'ثُقْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.507 (8 takes)  <-- CHECK
+      say: هتبقى ثُقْب إِسْوِد.
+      heard: هاتب أصقب إسود
+      phones: h a d ə p a s ʊ q b i s w iː d
+[2] E/Mariam: بلية؟! وثقب أسود؟!
+     take 1: bad=1 [('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A'])] whisper=0.243 lively=25.7
+     take 2: bad=1 [('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A', 'extra vowel A'])] whisper=0.071 lively=20.6
+     take 3: bad=3 [('بِلْيَة', ['extra vowel A']), ('وِثُقْب', ['dropped U']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.386 lively=18.9
+     take 4: bad=3 [('بِلْيَة', ['extra vowel I']), ('وِثُقْب', ['dropped U', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.343 lively=22.5
+     take 5: bad=3 [('بِلْيَة', ['extra vowel I']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.314 lively=18.7
+     take 6: bad=3 [('بِلْيَة', ['extra vowel A']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.000 lively=21.7
+     take 7: bad=2 [('بِلْيَة', ['extra vowel e']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.143 lively=24.6
+     take 8: bad=1 [('وِثُقْب', ['extra vowel A'])] whisper=0.243 lively=28.6
+   => BEST bad=1 [(1, 'وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A', 'extra vowel A'])] whisper=0.071 (8 takes)  <-- CHECK
+      say: بِلْيَة؟ وثقب إِسْوِد؟
+      heard: بليا وسقب إسود
+      phones: b i l j w u s a q a b ʔ i s w i d
+[3] P/Mohammed: كل ما تضغط حاجة أكتر… جاذبيتها عند سطحها بتزيد.
+     take 1: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.044 lively=16.0
+     take 2: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.067 lively=15.6
+     take 3: bad=1 [('تِضْغَط', ['dropped I'])] whisper=0.089 lively=12.9
+     take 4: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.044 lively=12.5
+     take 5: bad=1 [('تِضْغَط', ['I->O (unclear)'])] whisper=0.067 lively=13.3
+     take 6: bad=2 [('كُلّ', ['extra vowel U']), ('تِضْغَط', ['I->U (unclear)'])] whisper=0.139 lively=12.6
+     take 7: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.067 lively=17.2
+     take 8: bad=2 [('مَا', ['A->O']), ('تِضْغَط', ['I->U (unclear)'])] whisper=0.089 lively=18.5
+   => BEST bad=1 [(2, 'تِضْغَط', ['I->U (unclear)'])] whisper=0.067 (8 takes)  <-- CHECK
+      say: كل مَا تِضْغَط حاجة أَكْتَر. جَاذْبِيِّتْهَا عَنْد سَطْحَهَا بِتْزِيد.
+      heard: كل ما تضغط حاجة أكثر جزبيتها عند صطحها بتزيد
+      phones: k u l l ə m a t u b r ɑ t h a ɡ a o k t ɔ r ɡ a z b iː j e t a a n d o s ɔ t h a h a b i d z iː d
+[4] P/Mohammed: والأرض لو بقت قد بلية صغيرة… حتى النور مش هيقدر يهرب منها.
+     take 1: bad=3 [('بَقِت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('هَيِقْدَر', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.018 lively=15.0
+     take 2: bad=2 [('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I']), ('مِش', ['dropped I'])] whisper=0.211 lively=15.7
+     take 3: bad=2 [('لَو', ['dropped A']), ('هَيِقْدَر', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.114 lively=14.7
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.211 lively=12.1
+     take 5: bad=1 [('هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.132 lively=14.5
+     take 6: bad=3 [('لَو', ['dropped A']), ('بَقِت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.089 lively=14.9
+     take 7: bad=2 [('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.150 lively=15.8
+     take 8: bad=3 [('بِلْيَة', ['extra vowel I']), ('مِش', ['dropped I']), ('هَيِقْدَر', ['dropped A*'])] whisper=0.114 lively=13.8
+   => BEST bad=1 [(9, 'هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.132 (8 takes)  <-- CHECK
+      say: والأرض لو بقت ءَدّ بلية صُغَيَّرَة. حَتَّى النُّور مش هَيِقْدَر يهرب مِنْهَا.
+      heard: والأرض لو بعد أد بليت صغيرة حتى النور مش هيقدر يا رب منها
+      phones: w u l ɑ r d e l aʊ b a i t ɛ d i b l eː ts u q a j o r a ħ a t a n n uː r m i ʃ h ɑ j e q d ɑ r j h r o b m i n h e
+[5] E/Mariam: يعني أحط الأرض في جيبي… تبلعني أنا والجيب!
+     take 1: bad=1 [('الأَرْض', ['extra vowel A'])] whisper=0.000 lively=18.6
+     take 2: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 lively=18.2
+     take 3: bad=1 [('أَنَا', ['dropped A'])] whisper=0.025 lively=14.2
+     take 4: bad=0 [] whisper=0.050 lively=24.0
+     take 5: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 lively=17.6
+     take 6: bad=1 [('الأَرْض', ['extra vowel A'])] whisper=0.125 lively=18.7
+     take 7: bad=1 [('أَحُطّ', ['dropped A*'])] whisper=0.025 lively=14.6
+     take 8: bad=0 [] whisper=0.025 lively=25.5
+   => BEST bad=0 [] whisper=0.025 (8 takes)
+      say: يعني أَحُطّ الأرض في جِيبِي. تِبْلَعْنِي أنا وِالجِيب!
+      heard: يعني أحطه الأرض في جيبي تبلعني أنا والجيب
+      phones: j a n i a x o t u a l ɔ r d e f ɡ i b i t e b l aː n i j a n e w u l dʒ iː b
+TOTAL dur 17.31 s | lines with vowel issues: 5 | worst whisper 0.507
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7516.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7646.24it/s]
+[0] E/Mariam: لو عصرت الأرض كلها… لحد ما تبقى قد بلية؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45138.96it/s]
+     take 1: bad=4 [('كُلَّهَا', ['dropped A', 'extra vowel A']), ('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.026 lively=13.8
+     take 2: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.192 lively=30.5
+     take 3: bad=2 [('لِحَدّ', ['I->A (unclear)']), ('قَدّ', ['dropped A*'])] whisper=0.139 lively=22.6
+     take 4: bad=5 [('عَصَرْت', ['dropped A*', 'dropped A*']), ('لِحَدّ', ['I->A (unclear)']), ('تِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['dropped A*']), ('بِلْيَة', ['extra vowel A'])] whisper=0.086 lively=27.5
+     take 5: bad=7 [('لَو', ['dropped A']), ('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('بِلْيَة', ['I->A (unclear)'])] whisper=0.139 lively=31.1
+     take 6: bad=3 [('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('بِلْيَة', ['extra vowel A'])] whisper=0.244 lively=18.5
+     take 7: bad=3 [('كُلَّهَا', ['extra vowel A']), ('لِحَدّ', ['dropped I*']), ('قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.079 lively=18.0
+     take 8: bad=3 [('لِحَدّ', ['dropped I*']), ('قَدّ', ['dropped A*']), ('بِلْيَة', ['extra vowel A'])] whisper=0.026 lively=15.5
+   => BEST bad=1 [(4, 'لِحَدّ', ['dropped I*'])] whisper=0.192 (8 takes)  <-- CHECK
+      say: لَو عَصَرْت الأَرْض كلها. لحد مَا تبقى قد بِلْيَة؟
+      heard: لو عصرت الأرض كلها حتى ما تبقى الدبلية
+      phones: l a w a s a r t a l ʔ a r d u k u l l a h ħ a t m a t i b a ʔ a d b i l j a
+[1] P/Mohammed: هتبقى ثقب أسود.
+     take 1: bad=3 [('هَتِبْقَى', ['I->E', 'MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['dropped I'])] whisper=0.214 lively=18.2
+     take 2: bad=3 [('هَتِبْقَى', ['dropped I']), ('ثُقْب', ['interdental th/dh (not Egyptian)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.436 lively=29.1
+     take 3: bad=2 [('ثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=12.7
+     take 4: bad=1 [('إِسْوِد', ['dropped I', 'extra vowel A'])] whisper=0.436 lively=19.6
+     take 5: bad=3 [('هَتِبْقَى', ['dropped I']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['dropped I'])] whisper=0.000 lively=32.7
+     take 6: bad=3 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['dropped I'])] whisper=0.071 lively=17.4
+     take 7: bad=2 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A'])] whisper=0.000 lively=20.5
+     take 8: bad=3 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.214 lively=17.2
+   => BEST bad=1 [(2, 'إِسْوِد', ['dropped I', 'extra vowel A'])] whisper=0.436 (8 takes)  <-- CHECK
+      say: هتبقى ثُقْب أسود.
+      heard: هتبأثق بأسود
+      phones: h a t i b a f uː b ə a s u d
+[2] E/Mariam: بلية؟! وثقب أسود؟!
+     take 1: bad=3 [('بِلْيَة', ['extra vowel I']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['dropped I'])] whisper=0.214 lively=24.4
+     take 2: bad=3 [('بِلْيَة', ['extra vowel A']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.143 lively=20.6
+     take 3: bad=3 [('بِلْيَة', ['extra vowel A']), ('وِثُقْب', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.000 lively=20.4
+     take 4: bad=3 [('بِلْيَة', ['extra vowel e']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.071 lively=27.1
+     take 5: bad=3 [('بِلْيَة', ['extra vowel I']), ('وِثُقْب', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.000 lively=31.0
+     take 6: bad=3 [('بِلْيَة', ['extra vowel A']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.071 lively=27.3
+     take 7: bad=3 [('بِلْيَة', ['extra vowel I']), ('وِثُقْب', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.000 lively=20.3
+     take 8: bad=2 [('وِثُقْب', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.000 lively=25.5
+   => BEST bad=2 [(1, 'وِثُقْب', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel A']), (2, 'إِسْوِد', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: بلية؟ وثقب أسود؟
+      heard: بليه وثقب أسود
+      phones: b l i j w s a q a b ʔ a s w i
+[3] P/Mohammed: كل ما تضغط حاجة أكتر… جاذبيتها عند سطحها بتزيد.
+     take 1: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.067 lively=15.7
+     take 2: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.067 lively=12.3
+     take 3: bad=2 [('تِضْغَط', ['I->U (unclear)']), ('جَاذْبِيِّتْهَا', ['interdental th/dh (not Egyptian)'])] whisper=0.256 lively=12.1
+     take 4: bad=1 [('تِضْغَط', ['I->O (unclear)'])] whisper=0.067 lively=17.8
+     take 5: bad=2 [('تِضْغَط', ['I->U (unclear)']), ('عَنْد', ['dropped A'])] whisper=0.139 lively=18.2
+     take 6: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.111 lively=13.8
+     take 7: bad=1 [('تِضْغَط', ['I->O (unclear)'])] whisper=0.139 lively=15.9
+     take 8: bad=2 [('كُلّ', ['extra vowel U']), ('تِضْغَط', ['I->U (unclear)'])] whisper=0.139 lively=13.7
+   => BEST bad=1 [(2, 'تِضْغَط', ['I->O (unclear)'])] whisper=0.067 (8 takes)  <-- CHECK
+      say: كُلّ مَا تضغط حَاجَة أكتر. جاذبيتها عند سَطْحَهَا بِتْزِيد.
+      heard: كل ما تضغط حاجة أكثر جزبيتها عند صطحها بتزيد
+      phones: k u l l ʊ m a t o d r ɔ t h a ɡ a a k t a r ɡ a z i b eː t a a n d o s ɔ t h a h a b i d z iː d
+[4] P/Mohammed: والأرض لو بقت قد بلية صغيرة… حتى النور مش هيقدر يهرب منها.
+     take 1: bad=3 [('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('مِش', ['dropped I']), ('يِهْرَب', ['dropped A*'])] whisper=0.096 lively=13.2
+     take 2: bad=3 [('قَدّ', ['extra vowel I']), ('بِلْيَة', ['extra vowel I']), ('هَيِقْدَر', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.114 lively=16.2
+     take 3: bad=2 [('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.054 lively=17.0
+     take 4: bad=1 [('بِلْيَة', ['extra vowel I'])] whisper=0.229 lively=15.4
+     take 5: bad=7 [('لَو', ['dropped A']), ('بَقِت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I']), ('بِلْيَة', ['extra vowel I']), ('صُغَيَّرَة', ['dropped A*']), ('مِش', ['dropped I']), ('هَيِقْدَر', ['dropped A*'])] whisper=0.018 lively=13.1
+     take 6: bad=2 [('هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)']), ('يِهْرَب', ['I->O (unclear)'])] whisper=0.114 lively=17.5
+     take 7: bad=3 [('قَدّ', ['extra vowel I']), ('بِلْيَة', ['extra vowel I']), ('هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.114 lively=15.6
+     take 8: bad=2 [('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('هَيِقْدَر', ['dropped A*'])] whisper=0.018 lively=14.7
+   => BEST bad=1 [(4, 'بِلْيَة', ['extra vowel I'])] whisper=0.229 (8 takes)  <-- CHECK
+      say: وِالأَرْض لَو بَقِت قد بِلْيَة صُغَيَّرَة. حتى النُّور مِش هيقدر يِهْرَب مِنْهَا.
+      heard: والأرض لو بايت أدبل يا صغير حتى أنور مش هيقدر يا رب منها
+      phones: w u l a r d l a u b a ʔ i t a d d i b i l i j a s u q a j a r ħ a t a n uː r m i ʃ a d a r j h o b m i n h e
+TOTAL dur 16.79 s | lines with vowel issues: 5 | worst whisper 0.436
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7883.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7397.19it/s]
+[0] E/Mariam: لو عصرت الأرض كلها… لحد ما تبقى قد بلية؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45798.07it/s]
+     take 1: bad=5 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['dropped A', 'extra vowel A']), ('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.026 lively=16.6
+     take 2: bad=4 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['extra vowel A']), ('لِحَدّ', ['dropped I*']), ('قَدّ', ['dropped A*'])] whisper=0.218 lively=24.4
+     take 3: bad=5 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['extra vowel A']), ('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['dropped I']), ('بِلْيَة', ['I->A (unclear)'])] whisper=0.218 lively=25.2
+     take 4: bad=5 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['I->A (unclear)']), ('تِبْقَى', ['dropped I']), ('قَدّ', ['dropped A*'])] whisper=0.252 lively=26.2
+     take 5: bad=5 [('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['dropped I*', 'extra vowel I']), ('تِبْقَى', ['dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('بِلْيَة', ['extra vowel A'])] whisper=0.000 lively=14.0
+     take 6: bad=3 [('عَصَرْت', ['dropped A*']), ('لِحَدّ', ['dropped I*', 'dropped A']), ('بِلْيَة', ['I->A (unclear)'])] whisper=0.331 lively=34.3
+     take 7: bad=4 [('عَصَرْت', ['dropped A*']), ('كُلَّهَا', ['dropped A']), ('لِحَدّ', ['dropped I*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.079 lively=23.5
+     take 8: bad=5 [('لَو', ['dropped A']), ('لِحَدّ', ['dropped I*']), ('تِبْقَى', ['dropped I']), ('قَدّ', ['dropped A*']), ('بِلْيَة', ['I->A (unclear)'])] whisper=0.139 lively=14.1
+   => BEST bad=3 [(1, 'عَصَرْت', ['dropped A*']), (4, 'لِحَدّ', ['dropped I*', 'dropped A']), (8, 'بِلْيَة', ['I->A (unclear)'])] whisper=0.331 (8 takes)  <-- CHECK
+      say: لو عَصَرْت الأرض كلها. لحد ما تِبْقَى قد بلية؟
+      heard: لو عصرت الأرض كلام حتى ما تبقى أتبليها
+      phones: l a s a r t a l a r d u k u n l a l ħ t m a t i b ʔ a ʔ a d b a l iː
+[1] P/Mohammed: هتبقى ثقب أسود.
+     take 1: bad=3 [('هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['interdental th/dh (not Egyptian)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['dropped I'])] whisper=0.000 lively=26.3
+     take 2: bad=3 [('هَتِبْقَى', ['dropped I']), ('ثُقْب', ['dropped U', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.436 lively=32.8
+     take 3: bad=3 [('هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['interdental th/dh (not Egyptian)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=15.1
+     take 4: bad=3 [('هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['interdental th/dh (not Egyptian)', 'dropped U', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=36.7
+     take 5: bad=3 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.000 lively=18.7
+     take 6: bad=3 [('هَتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['interdental th/dh (not Egyptian)', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=15.2
+     take 7: bad=3 [('هَتِبْقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('ثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=19.4
+     take 8: bad=3 [('هَتِبْقَى', ['dropped A*', 'dropped I']), ('ثُقْب', ['dropped U', 'MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.000 lively=18.5
+   => BEST bad=3 [(0, 'هَتِبْقَى', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), (1, 'ثُقْب', ['interdental th/dh (not Egyptian)', 'dropped U', 'MSA q (Egyptian says a glottal stop)']), (2, 'إِسْوِد', ['I->A (unclear)', 'dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَتِبْقَى ثقب أسود.
+      heard: هتبقى ثقب أسود
+      phones: h a t b q a θ q b ʔ a s u d
+[2] E/Mariam: بلية؟! وثقب أسود؟!
+     take 1: bad=1 [('وِثُقْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.243 lively=26.6
+     take 2: bad=2 [('بِلْيَة', ['extra vowel U']), ('وِثُقْب', ['dropped U'])] whisper=0.071 lively=31.3
+     take 3: bad=2 [('بِلْيَة', ['extra vowel I']), ('إِسْوِد', ['dropped I'])] whisper=0.557 lively=20.2
+     take 4: bad=2 [('بِلْيَة', ['I->E', 'extra vowel e']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.143 lively=28.3
+     take 5: bad=3 [('بِلْيَة', ['extra vowel I']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.314 lively=19.8
+     take 6: bad=3 [('بِلْيَة', ['extra vowel A']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)']), ('إِسْوِد', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.071 lively=17.1
+     take 7: bad=3 [('بِلْيَة', ['extra vowel A']), ('وِثُقْب', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('إِسْوِد', ['I->A (unclear)'])] whisper=0.000 lively=22.9
+     take 8: bad=3 [('بِلْيَة', ['I->E']), ('وِثُقْب', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A', 'extra vowel A']), ('إِسْوِد', ['I->E', 'dropped I'])] whisper=0.071 lively=29.1
+   => BEST bad=1 [(1, 'وِثُقْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.243 (8 takes)  <-- CHECK
+      say: بِلْيَة؟ وِثُقْب إِسْوِد؟
+      heard: باليا وسقب اسود
+      phones: b e l j a w u s u q b e s u i d
+[3] P/Mohammed: كل ما تضغط حاجة أكتر… جاذبيتها عند سطحها بتزيد.
+     take 1: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.067 lively=15.5
+     take 2: bad=1 [('تِضْغَط', ['I->O (unclear)'])] whisper=0.067 lively=14.2
+     take 3: bad=2 [('كُلّ', ['extra vowel U']), ('تِضْغَط', ['I->O (unclear)'])] whisper=0.067 lively=18.3
+     take 4: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.089 lively=14.6
+     take 5: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.067 lively=14.1
+     take 6: bad=1 [('تِضْغَط', ['I->O (unclear)'])] whisper=0.067 lively=12.1
+     take 7: bad=1 [('تِضْغَط', ['I->U (unclear)'])] whisper=0.067 lively=16.1
+     take 8: bad=2 [('كُلّ', ['extra vowel U']), ('تِضْغَط', ['I->O (unclear)'])] whisper=0.183 lively=19.9
+   => BEST bad=1 [(2, 'تِضْغَط', ['I->U (unclear)'])] whisper=0.067 (8 takes)  <-- CHECK
+      say: كل مَا تِضْغَط حاجة أَكْتَر. جَاذْبِيِّتْهَا عَنْد سَطْحَهَا بِتْزِيد.
+      heard: كل ما تضغط حاجة أكثر جزبيتها عند صطحها بتزيد
+      phones: k u l l i m a t u d ʁ a t ħ a ɡ a a k t ɔ r ɡ a z b iː j t a a n d u s ɔ t ħ a h a b i d z iː d
+[4] P/Mohammed: والأرض لو بقت قد بلية صغيرة… حتى النور مش هيقدر يهرب منها.
+     take 1: bad=4 [('بَقِت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel e']), ('صُغَيَّرَة', ['dropped A*']), ('هَيِقْدَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 lively=16.3
+     take 2: bad=2 [('بَقِت', ['dropped A*']), ('قَدّ', ['dropped A*'])] whisper=0.150 lively=11.7
+     take 3: bad=4 [('بَقِت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel e']), ('هَيِقْدَر', ['dropped A*']), ('يِهْرَب', ['I->J (vowel heard as consonant)'])] whisper=0.150 lively=13.8
+     take 4: bad=3 [('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('مِش', ['I->U (unclear)']), ('هَيِقْدَر', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.096 lively=14.7
+     take 5: bad=3 [('قَدّ', ['extra vowel I']), ('بِلْيَة', ['I->E']), ('مِش', ['dropped I'])] whisper=0.096 lively=14.7
+     take 6: bad=2 [('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I']), ('هَيِقْدَر', ['dropped A*'])] whisper=0.054 lively=15.5
+     take 7: bad=1 [('قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.114 lively=17.0
+     take 8: bad=2 [('لَو', ['dropped A']), ('بَقِت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.096 lively=15.3
+   => BEST bad=1 [(3, 'قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.114 (8 takes)  <-- CHECK
+      say: وِالأَرْض لَو بقت قد بِلْيَة صُغَيَّرَة. حَتَّى النُّور مش هَيِءْدَر يِهْرَب منها.
+      heard: والأرض لو بأتأدبلي صغيرة حتى النور مش هيقدر يخرب منها
+      phones: w u l a r d e l aʊ b e e t d i b i l i a s u q a j o r ɑ h a t a m n uː r m i ʃ h e j i d ɑ r i h r o b m i n
+TOTAL dur 17.34 s | lines with vowel issues: 5 | worst whisper 0.331

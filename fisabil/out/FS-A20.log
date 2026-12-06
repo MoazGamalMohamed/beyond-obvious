@@ -1,0 +1,141 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 41996.71it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7156.59it/s]
+[0] E/Mariam: لو كل النمل اللي في الدنيا اتلم في حتة واحدة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38404.23it/s]
+     take 1: bad=2 [('اللِّي', ['extra vowel A']), ('اِتْلَمّ', ['extra vowel A'])] whisper=0.070 lively=18.2
+     take 2: bad=0 [] whisper=0.191 lively=22.2
+     take 3: bad=0 [] whisper=0.093 lively=19.0
+   => BEST bad=0 [] whisper=0.191 (3 takes)
+      say: لَو كُلّ النَّمْل اللي فِي الدُّنْيَا اتلم فِي حِتَّة وَاحْدَة؟
+      heard: لو كل النمل اللي في الدنيا تلمف حتى وحدة
+      phones: l aʊ k u l e n n a m j i l i f e d u ɲ a t l a m f e ħ e t a w a ħ d a
+[1] P/Mohammed: هيبقوا حوالي عشرين مليون مليار نملة.
+     take 1: bad=2 [('هَيِبْقُوا', ['dropped A*', 'I->U (unclear)']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=13.3
+     take 2: bad=3 [('هَيِبْقُوا', ['dropped U']), ('حَوَالِي', ['dropped A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.059 lively=13.0
+     take 3: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=12.5
+     take 4: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=12.2
+     take 5: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=11.3
+     take 6: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=12.3
+     take 7: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=13.4
+     take 8: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=11.0
+   => BEST bad=1 [(2, 'عِشْرِين', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَيِبْقُوا حوالي عشرين مليون مِلْيَار نَمْلَة.
+      heard: هيبقوا حوالي 20 مليون مليار نملة
+      phones: h a j i b ʔ u ħ a w e l i a ʃ r iː m i l j uː n m i l j o r n a m l
+[2] E/Mariam: ده رقم ولا شتيمة؟!
+     take 1: bad=2 [('رَقَم', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('شَتِيمَة', ['dropped A'])] whisper=0.000 lively=19.1
+     take 2: bad=1 [('شَتِيمَة', ['dropped A'])] whisper=0.062 lively=22.2
+     take 3: bad=1 [('رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=24.6
+     take 4: bad=1 [('رَقَم', ['dropped A*'])] whisper=0.125 lively=11.2
+     take 5: bad=2 [('رَقَم', ['dropped A*']), ('شَتِيمَة', ['dropped A'])] whisper=0.550 lively=24.9
+     take 6: bad=2 [('رَقَم', ['dropped A*', 'dropped A*']), ('شَتِيمَة', ['dropped A'])] whisper=0.550 lively=22.0
+     take 7: bad=1 [('رَقَم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.425 lively=19.1
+     take 8: bad=3 [('دَه', ['dropped A']), ('رَقَم', ['dropped A*', 'dropped A*']), ('شَتِيمَة', ['dropped A'])] whisper=0.550 lively=14.1
+   => BEST bad=1 [(1, 'رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دَه رقم ولا شَتِيمَة؟
+      heard: ده رقم ولا شتيمة
+      phones: d a r k m w a l l a ʃ a t iː m a
+[3] P/Mohammed: يعني لكل واحد فينا… حوالي اتنين مليون ونص نملة.
+     take 1: bad=2 [('مِلْيُون', ['extra vowel I']), ('وِنُصّ', ['extra vowel U'])] whisper=0.022 lively=13.0
+     take 2: bad=1 [('مِلْيُون', ['extra vowel I'])] whisper=0.000 lively=16.4
+     take 3: bad=1 [('وِنُصّ', ['extra vowel U'])] whisper=0.071 lively=12.1
+     take 4: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.036 lively=14.3
+     take 5: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.179 lively=14.3
+     take 6: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.143 lively=11.5
+     take 7: bad=1 [('لِكُلّ', ['I->U (unclear)'])] whisper=0.000 lively=15.1
+     take 8: bad=0 [] whisper=0.421 lively=12.7
+   => BEST bad=0 [] whisper=0.421 (8 takes)  <-- CHECK
+      say: يَعْنِي لِكُلّ وَاحِد فِينَا. حَوَالِي اتنين مليون ونص نملة.
+      heard: يعني لكل واحد فينا حوالي 2.5 مليون
+      phones: j aː n iː l i k u l l w ɛ ħ e t f iː n ħ h aʊ w ɛ l i t n i n m i l j uː n w u n u s n a m l
+[4] P/Mohammed: ووزنهم كلهم مع بعض… حوالي خُمس وزن البشر.
+     take 1: bad=1 [('كُلُّهُم', ['dropped U'])] whisper=0.000 lively=17.1
+     take 2: bad=0 [] whisper=0.000 lively=14.1
+     take 3: bad=0 [] whisper=0.000 lively=12.3
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: وِوَزْنُهُم كلهم مَعَ بَعْض. حَوَالِي خَمَس وَزْن البَشَر.
+      heard: ووزنهم كلهم مع بعض حوالي خمس وزن البشر
+      phones: uː a z n u h u m k u l u h u m aː b aː d h aʊ e l i x e m a s w a z n e l b a ʃ a r
+[5] E/Mariam: اتنين مليون ونص نملة بتاعتي… وأنا بصرّخ من نملة واحدة في المطبخ؟!
+     take 1: bad=0 [] whisper=0.083 lively=17.7
+     take 2: bad=1 [('بَصَرَّخ', ['dropped A*', 'A->U'])] whisper=0.016 lively=20.3
+     take 3: bad=1 [('بَصَرَّخ', ['dropped A*'])] whisper=0.132 lively=15.5
+     take 4: bad=0 [] whisper=0.016 lively=12.1
+   => BEST bad=0 [] whisper=0.083 (4 takes)
+      say: اِتْنِين مِلْيُون وِنُصّ نَمْلَة بِتَاعْتِي. وِأَنَا بَصَرَّخ مِن نَمْلَة وَاحْدَة فِي المَطْبَخ؟
+      heard: اتنين مليون ونصة نملة بتاعة وانا بصرخ من نملة واحدة في المطبخ
+      phones: i t n iː n m i l j uː n u n u s s u n a m l a b e t aː t w u ʔ a n a b a s a r r a x m i n n a m l a w e ħ d a f a l m o d b a x
+TOTAL dur 18.72 s | lines with vowel issues: 2 | worst whisper 0.421
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7501.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7070.83it/s]
+[1] P/Mohammed: هيبقوا حوالي عشرين مليون مليار نملة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42458.75it/s]
+     take 1: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.250 lively=18.4
+     take 2: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=10.6
+     take 3: bad=2 [('حَوَالِي', ['dropped A']), ('عِشْرِين', ['dropped I*'])] whisper=0.000 lively=11.8
+     take 4: bad=2 [('عِشْرِين', ['I->A (unclear)']), ('مِلْيَار', ['extra vowel I'])] whisper=0.394 lively=12.5
+     take 5: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.394 lively=16.0
+     take 6: bad=3 [('هَيِبْقُوا', ['dropped U']), ('حَوَالِي', ['dropped A', 'dropped A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.250 lively=12.7
+     take 7: bad=1 [('عِشْرِين', ['dropped I*'])] whisper=0.329 lively=11.4
+     take 8: bad=2 [('عِشْرِين', ['dropped I*']), ('مِلْيَار', ['extra vowel I'])] whisper=0.000 lively=12.4
+   => BEST bad=1 [(2, 'عِشْرِين', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَيِبْقُوا حَوَالِي عشرين مِلْيُون مِلْيَار نَمْلَة.
+      heard: هيبقوا حوالي 20 مليون مليار نملة
+      phones: h a j i b uː ħ a w e l i a ʃ r iː n m i l j uː n m i l j ɔ r n a m l
+[2] E/Mariam: ده رقم ولا شتيمة؟!
+     take 1: bad=1 [('رَقَم', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.125 lively=22.1
+     take 2: bad=1 [('رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.000 lively=20.0
+     take 3: bad=1 [('رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.125 lively=33.7
+     take 4: bad=1 [('رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.425 lively=18.3
+     take 5: bad=2 [('دَه', ['dropped A']), ('رَقَم', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.125 lively=21.5
+     take 6: bad=2 [('دَه', ['dropped A']), ('رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.312 lively=22.2
+     take 7: bad=1 [('رَقَم', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.125 lively=21.6
+     take 8: bad=1 [('رَقَم', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.125 lively=15.6
+   => BEST bad=1 [(1, 'رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.125 (8 takes)  <-- CHECK
+      say: ده رَءَم ولا شَتِيمَة؟
+      heard: درأم ولا شتيمة
+      phones: d a r ʔ m w a l ʃ a t iː m a
+[3] P/Mohammed: يعني لكل واحد فينا… حوالي اتنين مليون ونص نملة.
+     take 1: bad=1 [('وِنُصّ', ['extra vowel O'])] whisper=0.022 lively=15.6
+     take 2: bad=1 [('لِكُلّ', ['extra vowel A'])] whisper=0.022 lively=12.7
+     take 3: bad=3 [('لِكُلّ', ['dropped I']), ('مِلْيُون', ['extra vowel I']), ('وِنُصّ', ['extra vowel U'])] whisper=0.044 lively=17.6
+     take 4: bad=0 [] whisper=0.036 lively=14.0
+     take 5: bad=0 [] whisper=0.036 lively=13.6
+   => BEST bad=0 [] whisper=0.036 (5 takes)
+      say: يَعْنِي لِكُلّ وَاحِد فِينَا. حَوَالِي اتنين مِلْيُون ونص نملة.
+      heard: يعني لكل واحد فينا حوالي 2 مليون ونصة نملة
+      phones: j aː n i l i k u l l u aː ħ e d f iː n ħ a w e l i t n iː n m i l j uː n uː n u s s n a m l a
+TOTAL dur 18.86 s | lines with vowel issues: 2 | worst whisper 0.191
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8150.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7392.34it/s]
+[1] P/Mohammed: هيبقوا حوالي عشرين مليون مليار نملة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28323.64it/s]
+     take 1: bad=2 [('عِشْرِين', ['I->A (unclear)']), ('مِلْيُون', ['extra vowel I'])] whisper=0.000 lively=11.8
+     take 2: bad=1 [('عِشْرِين', ['dropped I*'])] whisper=0.059 lively=16.5
+     take 3: bad=2 [('هَيِبْقُوا', ['MSA q (Egyptian says a glottal stop)']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.250 lively=12.3
+     take 4: bad=2 [('عِشْرِين', ['I->A (unclear)']), ('مِلْيَار', ['extra vowel I'])] whisper=0.000 lively=12.1
+     take 5: bad=2 [('عِشْرِين', ['I->A (unclear)']), ('مِلْيَار', ['interdental th/dh (not Egyptian)'])] whisper=0.000 lively=11.9
+     take 6: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.000 lively=12.6
+     take 7: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.335 lively=12.1
+     take 8: bad=3 [('هَيِبْقُوا', ['dropped U']), ('حَوَالِي', ['dropped A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.107 lively=11.3
+   => BEST bad=1 [(2, 'عِشْرِين', ['dropped I*'])] whisper=0.059 (8 takes)  <-- CHECK
+      say: هَيِبْقُوا حَوَالِي عشرين مليون مِلْيَار نَمْلَة.
+      heard: هيبقوا حوال 20 مليون مليار نملة
+      phones: ħ a j b ʔ o ħ a w a l aː ʃ iː n m i l j u n m i l j a r n a m l
+[2] E/Mariam: ده رقم ولا شتيمة؟!
+     take 1: bad=2 [('رَقَم', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('شَتِيمَة', ['dropped A'])] whisper=0.550 lively=17.7
+     take 2: bad=2 [('رَقَم', ['dropped A*', 'dropped A*']), ('شَتِيمَة', ['dropped A'])] whisper=0.550 lively=25.4
+     take 3: bad=1 [('رَقَم', ['dropped A*'])] whisper=0.125 lively=18.8
+     take 4: bad=1 [('رَقَم', ['dropped A*'])] whisper=0.188 lively=20.3
+     take 5: bad=1 [('رَقَم', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.550 lively=17.1
+     take 6: bad=1 [('رَقَم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.188 lively=16.3
+     take 7: bad=1 [('رَقَم', ['dropped A*'])] whisper=0.675 lively=16.4
+     take 8: bad=1 [('رَقَم', ['dropped A*', 'dropped A*'])] whisper=0.613 lively=19.9
+   => BEST bad=1 [(1, 'رَقَم', ['dropped A*'])] whisper=0.188 (8 takes)  <-- CHECK
+      say: دَه رَأَم ولا شَتِيمَة؟
+      heard: دار أم ولا شتيمة
+      phones: d a r ʔ a m w a l a ʃ a t iː m a
+TOTAL dur 18.19 s | lines with vowel issues: 2 | worst whisper 0.191
