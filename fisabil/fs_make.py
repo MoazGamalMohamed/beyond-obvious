@@ -195,6 +195,9 @@ def make(code, what="all", takes=8):
     g = gate(code)
     if g:
         raise SystemExit(f"[{code}] REFUSING TO RENDER: " + "; ".join(f"line {i}: {r}" for i, r in sorted(g.items())))
+    if os.environ.get("FS_NO_RENDER"):              # GPU voice pass (Kaggle): the render runs later on a CPU runner
+        print(f"[{code}] voice verified (all lines pass the gate) in {(time.time() - t0) / 60:.1f} min")
+        return
     if what in ("all", "voice", "render", "fix"):
         out = os.path.join(HERE, "out", code); os.makedirs(out, exist_ok=True)
         sh(PY + ["fs_story.py", code, "render", os.path.join(out, code + ".mp4")], log)

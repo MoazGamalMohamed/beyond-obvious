@@ -33,7 +33,8 @@ from voicetut_tts import VoiceTutTTS, GenerationParams
 import fs_prosody as PR
 from faster_whisper import WhisperModel
 print("loading VoiceTut + Whisper + phoneme model...", flush=True)
-tts = VoiceTutTTS.from_pretrained(device="cpu", dtype="float32", language="arz")
+DEVICE = os.environ.get("FS_DEVICE", "cpu")             # "cuda" on the free Kaggle GPU: same model, same float32 math
+tts = VoiceTutTTS.from_pretrained(device=DEVICE, dtype="float32", language="arz")
 wm = WhisperModel("small", device="cpu", compute_type="int8")
 params = GenerationParams(num_step=32, guidance_scale=2.2, speed=1.0)
 

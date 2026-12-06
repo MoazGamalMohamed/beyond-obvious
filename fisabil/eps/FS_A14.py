@@ -8,8 +8,8 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Investigations")
 EP = dict(code="FS-A14", kind="لو", title="واحد دخّل راسه في شعاع بروتونات… وعاش 😳",
           hook="راس في شعاع بروتونات؟", music=_m, credit=_c, lines=lines(
-    ("E", "حد حط راسه قدام شعاع بروتونات بجد؟!"),
-    ("P", "آه… عالم روسي سنة تمانية وسبعين، كان بيصلّح جهاز وماخدش باله."),
+    ("E", "واحد حط دماغه في شعاع بروتونات… بجد؟!"),
+    ("P", "آه… عالم روسي كان بيصلّح جهاز وماخدش باله."),
     ("P", "الشعاع عدّى من راسه… وشاف نور أقوى من ألف شمس."),
     ("E", "ومات؟"),
     ("P", "لأ! عاش وكمّل الدكتوراه… بس نص وشه وقف."),
@@ -23,7 +23,7 @@ BEATS = [
     dict(shot="hook", who="E", mood="shock", sticker=("بجد؟!", "بجد"),
          props=[P("26a1", w="شعاع", x=820, y=520, size=220, anim="shake")]),
     dict(shot="scene", bg="night", who="P", props=[P("1f9d1_200d_1f52c", w="عالم", x=420, y=680, size=300, anim="bob"),
-         P("1f527", w="بيصلّح", x=780, y=640, size=200, anim="shake")], number=("١٩٧٨", "تمانية", 540, 330, 130)),
+         P("1f527", w="بيصلّح", x=780, y=640, size=200, anim="shake")], number=("١٩٧٨", "روسي", 540, 330, 130)),
     dict(shot="scene", bg="burst", who="P", props=[P("26a1", w="الشعاع", x=540, y=640, size=320, anim="pulse"),
          P("2600_fe0f", w="ألف", x=820, y=440, size=200, anim="spin")], labels=[("أقوى من ألف شمس", "ألف", 540, 300)]),
     dict(shot="react", who="E", mood="panic", bg="burst2", sticker=("ومات؟", "ومات"),

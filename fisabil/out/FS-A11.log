@@ -1,0 +1,148 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7935.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6205.97it/s]
+[0] E/Mariam: هطلع القمر بالعربية… مية في الساعة على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15674.11it/s]
+     take 1: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.270 lively=18.5
+     take 2: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.000 lively=22.3
+     take 3: bad=2 [('بِالعَرَبِيَّة', ['I->A (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.073 lively=18.3
+     take 4: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.073 lively=24.7
+     take 5: bad=2 [('بِالعَرَبِيَّة', ['dropped A*']), ('عَلَى', ['dropped A'])] whisper=0.024 lively=13.1
+     take 6: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.000 lively=15.4
+     take 7: bad=1 [('عَلَى', ['dropped A'])] whisper=0.295 lively=23.4
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 lively=24.1
+   => BEST bad=1 [(6, 'عَلَى', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هطلع القمر بالعربية. مَيَّة فِي السَّاعَة على طُول!
+      heard: هطلع الأمر بالعربية مية في الساعة على طول
+      phones: ħ a t l a l a m a r b i l aː r a b i j m a j a f i s aː a l a t uː l
+[1] P/Mohammed: من غير ما تقف ولا مرة… هتوصل بعد أكتر من خمس شهور.
+     take 1: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.091 lively=15.9
+     take 2: bad=2 [('تُقَف', ['MSA q (Egyptian says a glottal stop)']), ('هَتِوْصَل', ['dropped I'])] whisper=0.021 lively=15.6
+     take 3: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.091 lively=17.2
+     take 4: bad=2 [('تُقَف', ['dropped A*']), ('هَتِوْصَل', ['dropped I'])] whisper=0.188 lively=14.6
+     take 5: bad=3 [('هَتِوْصَل', ['dropped I']), ('أَكْتَر', ['extra vowel A']), ('خَمَس', ['dropped A*'])] whisper=0.091 lively=15.0
+     take 6: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.091 lively=16.7
+     take 7: bad=1 [('هَتِوْصَل', ['dropped I', 'extra vowel O'])] whisper=0.045 lively=17.0
+     take 8: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.045 lively=12.5
+   => BEST bad=1 [(6, 'هَتِوْصَل', ['dropped I'])] whisper=0.091 (8 takes)  <-- CHECK
+      say: مِن غِير ما تقف ولا مرة. هَتِوْصَل بعد أَكْتَر مِن خَمَس شُهُور.
+      heard: من غير متوقف ولا مرة هتوصل بعد أكثر من 5 شهور
+      phones: m i n v j iː r m a t oː a f oː l a m o r r h a t oː s a l b a d a k t a r m i n x a m a s ʃ u h uː r
+[2] E/Mariam: خمس شهور؟! طب والشمس؟
+     take 1: bad=0 [] whisper=0.167 lively=16.1
+     take 2: bad=0 [] whisper=0.111 lively=20.2
+   => BEST bad=0 [] whisper=0.111 (2 takes)
+      say: خَمَس شُهُور؟ طَب وِالشَّمْس؟
+      heard: خمس شهور طبو الشمس
+      phones: a m a s tʃ u ʁ uː r t[ a b u ʃ a m s
+[3] P/Mohammed: الشمس؟ حوالي مية وسبعين سنة.
+     take 1: bad=1 [('الشَّمْس', ['A->O'])] whisper=0.000 lively=13.7
+     take 2: bad=1 [('وِسَبْعِين', ['extra vowel I'])] whisper=0.283 lively=14.6
+     take 3: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=0.331 lively=17.0
+     take 4: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=1.185 lively=16.1
+     take 5: bad=0 [] whisper=0.469 lively=13.2
+     take 6: bad=1 [('وِسَبْعِين', ['extra vowel E'])] whisper=0.617 lively=12.1
+     take 7: bad=2 [('مَيَّة', ['A->O']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.038 lively=15.6
+     take 8: bad=1 [('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.254 lively=13.2
+   => BEST bad=0 [] whisper=0.469 (8 takes)  <-- CHECK
+      say: الشمس؟ حَوَالِي مية وسبعين سنة.
+      heard: شمس حوالي ميو سبينسن
+      phones: ʃ a m s h aʊ ɛ l iː m əɪ aʊ s a b eː n s ə n
+[4] P/Mohammed: يعني أحفاد أحفادك هما اللي هيوصلوا.
+     take 1: bad=0 [] whisper=0.030 lively=11.8
+     take 2: bad=1 [('هَيِوْصَلُوا', ['dropped U'])] whisper=0.061 lively=17.9
+     take 3: bad=2 [('أَحْفَادَك', ['dropped A']), ('هَيِوْصَلُوا', ['dropped U'])] whisper=0.221 lively=32.4
+     take 4: bad=0 [] whisper=0.091 lively=29.7
+   => BEST bad=0 [] whisper=0.091 (4 takes)
+      say: يَعْنِي أحفاد أحفادك هما اللي هَيِوْصَلُوا.
+      heard: يعني أحفاد أحفادكم اللي هيوصلوا
+      phones: j aː n i ʔ a x f eː d a ħ f eː d a k u m m a l l a h a j uː s ɔ l uː
+[5] E/Mariam: خلاص… هاخد سندوتشات كتير!
+     take 1: bad=1 [('سَنْدَوِتْشَات', ['dropped A', 'dropped I'])] whisper=0.367 lively=20.3
+     take 2: bad=1 [('سَنْدَوِتْشَات', ['dropped I'])] whisper=1.257 lively=23.9
+     take 3: bad=0 [] whisper=0.205 lively=19.5
+     take 4: bad=1 [('سَنْدَوِتْشَات', ['dropped I'])] whisper=0.367 lively=25.6
+     take 5: bad=1 [('سَنْدَوِتْشَات', ['dropped I'])] whisper=0.367 lively=18.0
+     take 6: bad=0 [] whisper=1.051 lively=23.7
+     take 7: bad=1 [('سَنْدَوِتْشَات', ['dropped I'])] whisper=1.051 lively=26.7
+     take 8: bad=1 [('سَنْدَوِتْشَات', ['dropped A', 'dropped I'])] whisper=0.367 lively=21.5
+   => BEST bad=0 [] whisper=0.205 (8 takes)
+      say: خَلَاص. هاخد سَنْدَوِتْشَات كتير!
+      heard: خلص هاخد سندوجات كتير
+      phones: x a l ɔ s h ɛ x u s e n d a i tʃ e t ɡ i d iː r
+TOTAL dur 15.52 s | lines with vowel issues: 2 | worst whisper 0.469
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6846.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6051.82it/s]
+[0] E/Mariam: هطلع القمر بالعربية… مية في الساعة على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18042.95it/s]
+     take 1: bad=2 [('بِالعَرَبِيَّة', ['dropped A*']), ('عَلَى', ['dropped A'])] whisper=0.270 lively=14.5
+     take 2: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.000 lively=25.2
+     take 3: bad=2 [('بِالعَرَبِيَّة', ['dropped A*']), ('السَّاعَة', ['dropped A'])] whisper=0.000 lively=17.2
+     take 4: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A', 'A->O'])] whisper=0.124 lively=22.1
+     take 5: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 lively=23.3
+     take 6: bad=1 [('السَّاعَة', ['dropped A'])] whisper=0.000 lively=16.2
+     take 7: bad=1 [('عَلَى', ['dropped A'])] whisper=0.270 lively=24.3
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.073 lively=22.2
+   => BEST bad=1 [(6, 'عَلَى', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَطْلَع القمر بِالعَرَبِيَّة. مية في الساعة عَلَى طُول!
+      heard: هطلع الأمر بالعربية مية في الساعة على طول
+      phones: h a t l aː l a m a r b e l aː r a b iː m a j a f i s aː a l a t uː l
+[1] P/Mohammed: من غير ما تقف ولا مرة… هتوصل بعد أكتر من خمس شهور.
+     take 1: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.023 lively=14.2
+     take 2: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.083 lively=34.9
+     take 3: bad=3 [('غِير', ['extra vowel O']), ('هَتِوْصَل', ['I->U (unclear)']), ('أَكْتَر', ['extra vowel A'])] whisper=0.091 lively=36.1
+     take 4: bad=3 [('تُقَف', ['dropped U']), ('هَتِوْصَل', ['dropped I']), ('أَكْتَر', ['extra vowel A'])] whisper=0.091 lively=20.8
+     take 5: bad=2 [('مَا', ['A->O']), ('هَتِوْصَل', ['dropped I'])] whisper=0.114 lively=15.8
+     take 6: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.083 lively=15.4
+     take 7: bad=1 [('هَتِوْصَل', ['I->Y (unclear)'])] whisper=0.045 lively=13.9
+     take 8: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.083 lively=16.9
+   => BEST bad=1 [(6, 'هَتِوْصَل', ['dropped I'])] whisper=0.083 (8 takes)  <-- CHECK
+      say: مِن غِير مَا تُقَف وَلَّا مَرَّة. هتوصل بَعْد أَكْتَر مِن خَمَس شُهُور.
+      heard: من غير متوقف ولا مرة هتوصل بعد أكثر من خمس شهور
+      phones: m i n ɣ iː r m a t uː ʔ a f w a l l a m o r h a t uː s a l b aː d ʔ a k t a r m i n x a m a s ʃ u h uː r
+[3] P/Mohammed: الشمس؟ حوالي مية وسبعين سنة.
+     take 1: bad=1 [('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.254 lively=14.2
+     take 2: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=0.283 lively=13.7
+     take 3: bad=1 [('وِسَبْعِين', ['extra vowel E'])] whisper=0.283 lively=13.4
+     take 4: bad=0 [] whisper=0.177 lively=13.1
+     take 5: bad=0 [] whisper=0.215 lively=20.4
+     take 6: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=1.185 lively=15.1
+     take 7: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=0.392 lively=15.2
+     take 8: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=0.177 lively=12.1
+   => BEST bad=0 [] whisper=0.177 (8 takes)
+      say: الشَّمْس؟ حَوَالِي مَيَّة وسبعين سَنَة.
+      heard: شمس حوالي ميّة وسبعين سنة
+      phones: ʃ a m s h aʊ w ɛ l iː m aɪ j a uː s a b eɪ ŋ s a n ə
+TOTAL dur 15.48 s | lines with vowel issues: 2 | worst whisper 0.205
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7431.19it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5992.79it/s]
+[0] E/Mariam: هطلع القمر بالعربية… مية في الساعة على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47453.97it/s]
+     take 1: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.124 lively=26.5
+     take 2: bad=2 [('بِالعَرَبِيَّة', ['dropped A*']), ('عَلَى', ['dropped A'])] whisper=0.173 lively=21.4
+     take 3: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِالعَرَبِيَّة', ['dropped A*']), ('عَلَى', ['dropped A', 'A->O'])] whisper=0.124 lively=21.5
+     take 4: bad=1 [('السَّاعَة', ['dropped A'])] whisper=0.124 lively=19.1
+     take 5: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِالعَرَبِيَّة', ['I->A (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.124 lively=30.4
+     take 6: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['A->U']), ('عَلَى', ['dropped A'])] whisper=0.000 lively=26.0
+     take 7: bad=2 [('بِالعَرَبِيَّة', ['dropped A*', 'I->A (unclear)']), ('عَلَى', ['dropped A', 'A->O'])] whisper=0.073 lively=26.8
+     take 8: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.124 lively=21.2
+   => BEST bad=1 [(5, 'السَّاعَة', ['dropped A'])] whisper=0.124 (8 takes)  <-- CHECK
+      say: هطلع القَمَر بالعربية. مَيَّة فِي السَّاعَة على طُول!
+      heard: هطلع قمر بالعربية مية في الساعة على طول
+      phones: h a t l a k ɔ m a r b e l aː r ɔ b i j a m aɪ j e f i s t aː a l a t uː l
+[1] P/Mohammed: من غير ما تقف ولا مرة… هتوصل بعد أكتر من خمس شهور.
+     take 1: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.091 lively=14.2
+     take 2: bad=2 [('تُقَف', ['dropped U']), ('هَتِوْصَل', ['dropped I'])] whisper=0.042 lively=13.7
+     take 3: bad=4 [('مَا', ['A->O']), ('مَرَّة', ['A->U']), ('هَتِوْصَل', ['dropped I']), ('أَكْتَر', ['extra vowel A'])] whisper=0.091 lively=14.2
+     take 4: bad=1 [('هَتِوْصَل', ['dropped I'])] whisper=0.042 lively=14.0
+     take 5: bad=2 [('هَتِوْصَل', ['dropped I', 'extra vowel A']), ('أَكْتَر', ['extra vowel A'])] whisper=0.045 lively=16.5
+     take 6: bad=2 [('هَتِوْصَل', ['dropped I']), ('أَكْتَر', ['extra vowel A'])] whisper=0.083 lively=16.0
+     take 7: bad=1 [('هَتِوْصَل', ['dropped I', 'extra vowel A'])] whisper=0.083 lively=12.9
+     take 8: bad=2 [('هَتِوْصَل', ['I->U (unclear)']), ('أَكْتَر', ['extra vowel A'])] whisper=0.045 lively=15.7
+   => BEST bad=1 [(6, 'هَتِوْصَل', ['dropped I'])] whisper=0.091 (8 takes)  <-- CHECK
+      say: مِن غِير مَا تُقَف وَلَّا مَرَّة. هَتِوْصَل بَعْد أَكْتَر مِن خَمَس شُهُور.
+      heard: من غير متوقف ولا مرة هتوصل بعد أكثر من 5 شهور
+      phones: m i n v iː r m e t uː a f w e l l a m o r r o h a t oː s o l b aː d a k t a r m i n x e m e s ʃ u h uː r
+TOTAL dur 15.54 s | lines with vowel issues: 2 | worst whisper 0.205

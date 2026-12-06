@@ -6,8 +6,8 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Carefree")
 EP = dict(code="FS-A11", kind="لو", title="لو سُقت عربية للقمر من غير ما تقف… توصل إمتى؟ 🚗",
           hook="لو سُقت عربية للقمر؟", music=_m, credit=_c, lines=lines(
-    ("E", "هطلع القمر بالعربية… مية في الساعة على طول!"),
-    ("P", "من غير ما تقف ولا مرة… هتوصل بعد أكتر من خمس شهور."),
+    ("E", "هروح القمر بالعربية… بسرعة مية على طول!"),
+    ("P", "من غير ما تقف ولا مرة… هتاخد أكتر من خمس شهور."),
     ("E", "خمس شهور؟! طب والشمس؟"),
     ("P", "الشمس؟ حوالي مية وسبعين سنة."),
     ("P", "يعني أحفاد أحفادك هما اللي هيوصلوا."),
@@ -22,7 +22,7 @@ BEATS = [
          props=[P("1f697", w=0, x=280, y=600, size=240, anim="shake"),
                 P("1f315", w="القمر", x=820, y=500, size=220, anim="pulse")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f697", w=0, x=540, y=720, size=260, anim="fly"),
-         P("1f315", w="هتوصل", x=830, y=430, size=220, anim="pop")], number=("+٥ شهور", "خمس", 540, 330, 120)),
+         P("1f315", w="هتاخد", x=830, y=430, size=220, anim="pop")], number=("+٥ شهور", "خمس", 540, 330, 120)),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("والشمس؟", "والشمس"),
          props=[P("2600_fe0f", w="والشمس", x=820, y=560, size=220, anim="spin")]),
     dict(shot="scene", bg="sky", who="P", props=[P("2600_fe0f", w=0, x=760, y=520, size=300, anim="pulse"),
