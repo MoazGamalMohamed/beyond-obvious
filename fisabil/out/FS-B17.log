@@ -163,3 +163,59 @@ loading VoiceTut + Whisper + phoneme model...
       heard: مخك مش عارف هيحصل إيه والمفاجأة هي اللي بدحكك
       phones: m ʊ x x ə k m i ʃ aː d ə f a j a s ɔ l iː w u l m u f a ɡ a h eː a l iː b d a ħ a k k
 TOTAL dur 17.26 s | lines with vowel issues: 2 | worst whisper 0.286
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5487.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 386/527 [00:00<00:00, 3858.72it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4966.41it/s]
+[2] P/Mohammed: المخ شايف إيدك جاية من بدري… فبيهدّي الإحساس.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22132.43it/s]
+     take 1: bad=0 [] whisper=0.138 lively=13.3
+     take 2: bad=0 [] whisper=0.024 lively=12.5
+   => BEST bad=0 [] whisper=0.138 (2 takes)
+      say: المُخّ شَايِف إِيدَك جَايَّة مِن بَدْرِي. فَبِيْهَدِّي الإِحْسَاس.
+      heard: المخشيف إيدا جاية من ضدري فبيهدي الإحساس
+      phones: i l m u x ʃ aɪ f iː d a ɡ aɪ j a m i n b a d r i f a b iː h ɛ d d i l e ħ s eː s
+[3] E/Mariam: طب ولو حد تاني زغزغني؟
+     take 1: bad=0 [] whisper=0.586 lively=19.6
+     take 2: bad=2 [('وِلَو', ['dropped A']), ('حَدّ', ['extra vowel I'])] whisper=0.095 lively=19.6
+     take 3: bad=2 [('تَانِي', ['dropped A']), ('زَغْزَغْنِي', ['interdental th/dh (not Egyptian)'])] whisper=0.538 lively=16.9
+     take 4: bad=0 [] whisper=0.000 lively=17.3
+     take 5: bad=0 [] whisper=0.048 lively=17.0
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: طَب ولو حَدّ تَانِي زَغْزَغْنِي؟
+      heard: طب ولو حد تاني زغزغني
+      phones: t ɑ b w l ɑ ħ a d i t e n i z a r z a ɡ n iː
+[4] P/Mohammed: مخك مش عارف الإيد جاية منين… والمفاجأة دي هي السر!
+     take 1: bad=1 [('مِش', ['dropped I'])] whisper=0.042 lively=13.1
+     take 2: bad=2 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*'])] whisper=0.021 lively=16.9
+     take 3: bad=1 [('مِش', ['dropped I'])] whisper=0.062 lively=13.6
+     take 4: bad=2 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*'])] whisper=0.225 lively=15.0
+     take 5: bad=2 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*'])] whisper=0.021 lively=12.6
+     take 6: bad=1 [('عَارِف', ['dropped I*'])] whisper=0.083 lively=13.1
+     take 7: bad=1 [('مِش', ['dropped I'])] whisper=0.183 lively=14.6
+     take 8: bad=1 [('مِش', ['dropped I'])] whisper=0.217 lively=15.2
+   => BEST bad=1 [(1, 'مِش', ['dropped I'])] whisper=0.183 (8 takes)  <-- CHECK
+      say: مُخَّك مش عَارِف الإِيد جَايَّة مِنِين. وِالمُفَاجْأَة دِي هِيَّ السِّرّ!
+      heard: مخك مش عرف الإيد جايمين والمفاجأة دي هي السر
+      phones: m o x a k m ʃ aː r f i a l iː d ɡ a j a m i ɲ iː w u l m u f a ɡ a d iː h i a s s i r r
+TOTAL dur 16.43 s | lines with vowel issues: 1 | worst whisper 0.236
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5208.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 449/527 [00:00<00:00, 4486.08it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4525.45it/s]
+[4] P/Mohammed: مخك مش عارف الإيد جاية منين… والمفاجأة دي هي السر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24605.47it/s]
+     take 1: bad=0 [] whisper=0.021 lively=12.4
+     take 2: bad=0 [] whisper=0.062 lively=17.7
+   => BEST bad=0 [] whisper=0.062 (2 takes)
+      say: مُخَّك مِش عَارِف الإِيد جَايَّة مِنِين. وِالمُفَاجْأَة دِي هِيَّ السِّرّ!
+      heard: مخك مش عارف اليد جاية منين والمفاجأ دي هي الصر
+      phones: m o x a k m i ʃ aː ʕ r f i a l iː d ɡ aɪ j a m i n iː n w i l m u f a ɡ a d iː h i j a s i r
+TOTAL dur 16.58 s | lines with vowel issues: 0 | worst whisper 0.236
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19072.79it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | زغزغ@0.00 | نَفْسَك@0.32 | كده@0.64 | مش@0.98 | هتضحك!@1.16
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عشان@0.00 | مخك@0.29 | عارف@0.61 | إنك@0.97 | إنت@1.39 | اللي@1.79 | بتزغزغ.@1.97
+l2 cut 0.11s flow=live nbad=0 pauses=0 | المخ@0.00 | شايف@0.58 | إيدك@0.68 | جاية@0.78 | من@1.06 | بدري@1.20 | فبيهدّي@1.56 | الإحساس.@2.31
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ولو@0.30 | حد@0.36 | تاني@0.62 | زغزغني؟@0.98
+l4 cut 0.11s flow=tight nbad=0 pauses=0 | مخك@0.00 | مش@0.38 | عارف@0.54 | الإيد@0.90 | جاية@1.16 | منين@1.54 | والمفاجأة@1.90 | دي@2.87 | هي@3.13 | السر!@3.21
+l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّب@0.00 | كده@0.32 | دلوقتي@0.60 | وقولنا@0.96 | ضحكت@1.32 | ولا@1.66 | لأ!@1.80
+[FS/FS-B17] 17.48s 1048 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/FS-B17.mp4
