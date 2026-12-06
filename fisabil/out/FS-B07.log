@@ -267,3 +267,57 @@ l5 cut 0.00s flow=tight nbad=0 | فيها@0.00 | شرخ@0.31 | البخار@0.83
 l6 cut 0.00s flow=tight nbad=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.66 | وارتاحت!@1.00
 [FS/FS-B07] 20.45s 1227 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8251.37it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7385.28it/s]
+[1] P/Mohammed: جوّه كل حباية فشار… نقطة مَيَّة صغيرة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28131.88it/s]
+     take 1: bad=1 [('نُقْطَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.400 lively=12.7
+     take 2: bad=1 [('صُغَيَّرَة', ['dropped A*'])] whisper=0.338 lively=16.3
+     take 3: bad=3 [('حَبَّايَة', ['dropped A']), ('نُقْطَة', ['A->U']), ('صُغَيَّرَة', ['A->U'])] whisper=0.338 lively=12.3
+     take 4: bad=1 [('مَيَّة', ['A->O'])] whisper=0.231 lively=17.1
+     take 5: bad=2 [('نُقْطَة', ['MSA q (Egyptian says a glottal stop)']), ('صُغَيَّرَة', ['dropped U', 'dropped A*'])] whisper=0.306 lively=13.8
+     take 6: bad=0 [] whisper=0.369 lively=14.1
+     take 7: bad=0 [] whisper=0.231 lively=11.1
+     take 8: bad=1 [('مَيَّة', ['A->O'])] whisper=0.369 lively=14.4
+   => BEST bad=0 [] whisper=0.231 (8 takes)  <-- CHECK
+      say: جُوَّه كل حباية فشار. نقطة مَيَّة صُغَيَّرَة.
+      heard: قوة كل حباة في شهر نقطة مية صغيرة
+      phones: ɡ uː a k ʊ n h a b eː f ə ʃ ɔ l r n oː t a m aɪ j a s uː q a j a r ə
+TOTAL dur 18.63 s | lines with vowel issues: 0 | worst whisper 0.231
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28199.68it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | لهوي!@0.22 | الفشار@0.54 | بيفرقع!@0.98
+l1 cut 0.00s flow=live nbad=0 pauses=0 | جوّه@0.00 | كل@0.37 | حباية@0.47 | فشار@0.95 | نقطة@1.27 | مَيَّة@1.85 | صغيرة.@1.99
+l2 cut 0.46s flow=live nbad=0 pauses=0 | لما@0.00 | تسخن@0.22 | تعمل@0.62 | بخار@0.94 | والحباية@1.32 | مقفولة،@2.03 | فالضغط@2.34 | يوصل@3.02 | تسع@3.28 | مرات@3.46 | ضغط@3.94 | الجو.@4.24
+l3 cut 0.00s flow=protect nbad=0 pauses=1 | وبعدين@0.00 | تفرقع،@0.43 | والنشا@0.85 | ينفش@1.87 | زي@2.27 | الإسفنج.@2.53
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والحباية@0.30 | اللي@0.82 | مبتفرقعش؟@1.06
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | فيها@0.00 | شرخ@0.31 | البخار@0.83 | هرب@1.49 | منها@1.71 | بدري.@2.01
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.66 | وارتاحت!@1.00
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8237.70it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7476.43it/s]
+[3] P/Mohammed: وبعدين… تفرقع، والنشا ينفش زي الإسفنج.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21051.95it/s]
+     take 1: bad=0 [] whisper=0.349 lively=13.9
+     take 2: bad=0 [] whisper=0.377 lively=14.1
+     take 3: bad=0 [] whisper=0.320 lively=13.9
+     take 4: bad=0 [] whisper=0.029 lively=37.2
+     take 5: bad=1 [('تِفَرْقَع', ['I->A (unclear)'])] whisper=0.289 lively=14.7
+     take 6: bad=1 [('تِفَرْقَع', ['I->O (unclear)'])] whisper=0.203 lively=18.1
+     take 7: bad=1 [('وِالنَّشَا', ['A->I'])] whisper=0.231 lively=14.1
+     take 8: bad=0 [] whisper=0.463 lively=16.7
+   => BEST bad=0 [] whisper=0.029 (8 takes)
+      say: وِبَعْدِين. تِفَرْقَع، وِالنَّشَا يِنْفِش زَيّ الإِسْفِنْج.
+      heard: وبعدين تفرقع والنش ينفش زي الإسفنج
+      phones: w ɔ b ɑː d iː ŋ d ə f a r ɑː w uɨ n n ɛ ʃ aɪ j iː n f ɪ ʃ ə z aɪ j iː l ɪ s f ɪ ŋ k
+TOTAL dur 18.61 s | lines with vowel issues: 0 | worst whisper 0.231
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29373.91it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | لهوي!@0.22 | الفشار@0.54 | بيفرقع!@0.98
+l1 cut 0.00s flow=live nbad=0 pauses=0 | جوّه@0.00 | كل@0.37 | حباية@0.47 | فشار@0.95 | نقطة@1.27 | مَيَّة@1.85 | صغيرة.@1.99
+l2 cut 0.46s flow=live nbad=0 pauses=0 | لما@0.00 | تسخن@0.22 | تعمل@0.62 | بخار@0.94 | والحباية@1.32 | مقفولة،@2.03 | فالضغط@2.34 | يوصل@3.02 | تسع@3.28 | مرات@3.46 | ضغط@3.94 | الجو.@4.24
+l3 cut 0.09s flow=live nbad=0 pauses=0 | وبعدين@0.00 | تفرقع،@0.53 | والنشا@1.19 | ينفش@1.62 | زي@2.02 | الإسفنج.@2.32
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والحباية@0.30 | اللي@0.82 | مبتفرقعش؟@1.06
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | فيها@0.00 | شرخ@0.31 | البخار@0.83 | هرب@1.49 | منها@1.71 | بدري.@2.01
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.66 | وارتاحت!@1.00
+[FS/FS-B07] 20.58s 1234 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4
