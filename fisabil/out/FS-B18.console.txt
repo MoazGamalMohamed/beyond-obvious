@@ -1,83 +1,23 @@
 [FS-B18] check OK (6 lines)
-   rescore line 1 words: 0.349 -> 0.328
-[FS-B18] re-voicing only lines [1, 5]
-  $ fisabil_vo.py FS-B18 8 1,5
-   line 0 E: vowels OK | words 0.144 | lively 25.9 | 2.16s
-   line 1 P: vowels OK | words 0.244 | lively 13.4 | 3.57s
-   line 2 E: vowels OK | words 0.091 | lively 23.4 | 1.6s
-   line 3 P: vowels OK | words 0.197 | lively 13.4 | 3.68s
-   line 4 P: vowels OK | words 0.094 | lively 14.7 | 3.19s
-   line 5 E: vowels OK | words 0.824 | lively 25.7 | 2.01s
-[FS-B18] lines [5] not clean yet -> another round
-  $ fisabil_vo.py FS-B18 8 5
-   line 0 E: vowels OK | words 0.144 | lively 25.9 | 2.16s
-   line 1 P: vowels OK | words 0.244 | lively 13.4 | 3.57s
-   line 2 E: vowels OK | words 0.091 | lively 23.4 | 1.6s
-   line 3 P: vowels OK | words 0.197 | lively 13.4 | 3.68s
-   line 4 P: vowels OK | words 0.094 | lively 14.7 | 3.19s
-   line 5 E: vowels OK | words 0.245 | lively 28.4 | 2.04s
-  $ fs_words.py FS-B18
-[FS-B18] lines [1] keep an audible pause inside a sentence after trimming -> new takes
+[FS-B18] re-voicing only lines [1]
   $ fisabil_vo.py FS-B18 8 1
    line 0 E: vowels OK | words 0.144 | lively 25.9 | 2.04s
-   line 1 P: vowels OK | words 0.192 | lively 14.6 | 3.44s
+   line 1 P: vowels [[2, 'فُقَاعَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.214 | lively 14.2 | 3.68s
+   line 2 E: vowels OK | words 0.091 | lively 23.4 | 1.12s
+   line 3 P: vowels OK | words 0.197 | lively 13.4 | 3.52s
+   line 4 P: vowels OK | words 0.094 | lively 14.7 | 3.19s
+   line 5 E: vowels OK | words 0.245 | lively 28.4 | 2.04s
+[FS-B18] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B18 8 1
+   line 0 E: vowels OK | words 0.144 | lively 25.9 | 2.04s
+   line 1 P: vowels OK | words 0.214 | lively 16.1 | 3.66s
    line 2 E: vowels OK | words 0.091 | lively 23.4 | 1.12s
    line 3 P: vowels OK | words 0.197 | lively 13.4 | 3.52s
    line 4 P: vowels OK | words 0.094 | lively 14.7 | 3.19s
    line 5 E: vowels OK | words 0.245 | lively 28.4 | 2.04s
   $ fs_words.py FS-B18
   $ fs_story.py FS-B18 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/FS-B18.mp4
-.31s 1038 frames @60
-multiprocessing.pool.RemoteTraceback: 
-"""
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 125, in worker
-    result = (True, func(*args, **kwds))
-                    ~~~~^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
-    return list(map(*args))
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_story.py", line 228, in _frame
-    a = _world(tt).astype(np.float32); acc = a if acc is None else acc + a
-        ~~~~~~^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_story.py", line 220, in _world
-    draw_world(ctx, t); surf.flush()
-    ~~~~~~~~~~^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_story.py", line 96, in draw_world
-    _MOD.SHOTS[i](ctx, sh)
-    ~~~~~~~~~~~~~^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_auto.py", line 219, in paint
-    _prop(ctx, s, p)
-    ~~~~~^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_auto.py", line 141, in _prop
-    emoji(ctx, p["code"], x, y, p["size"], s.t, rot, a, sx, sy)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_auto.py", line 95, in emoji
-    fr, du, tot = _frames(code)
-                  ~~~~~~~^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_auto.py", line 68, in _frames
-    im = Image.open(fetch(code))
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/PIL/Image.py", line 3715, in open
-    raise UnidentifiedImageError(msg)
-PIL.UnidentifiedImageError: cannot identify image file '/home/runner/work/beyond-obvious/beyond-obvious/fisabil/assets/emoji/1f91e.webp'
-"""
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_story.py", line 317, in <module>
-    render(key, sys.argv[3])
-    ~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_story.py", line 290, in render
-    encode(pool.imap(_frame, range(n), chunksize=2), wav, out_mp4, _CFG["fps"])
-    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_story.py", line 244, in encode
-    for fr in frames:
-              ^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 423, in <genexpr>
-    return (item for chunk in result for item in chunk)
-                              ^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 873, in next
-    raise value
-PIL.UnidentifiedImageError: cannot identify image file '/home/runner/work/beyond-obvious/beyond-obvious/fisabil/assets/emoji/1f91e.webp'
-
-step failed (fs_story.py FS-B18), see /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18.log
+  $ fs_story.py FS-B18 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/cover.png
+  $ fs_story.py FS-B18 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/qa_sheet.png
+[FS-B18] QA: 17.2s, -14.6 LUFS
+[FS-B18] done in 26.5 min

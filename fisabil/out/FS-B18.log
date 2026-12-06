@@ -319,3 +319,48 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 873, in next
     raise value
 PIL.UnidentifiedImageError: cannot identify image file '/home/runner/work/beyond-obvious/beyond-obvious/fisabil/assets/emoji/1f91e.webp'
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9023.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7593.29it/s]
+[1] P/Mohammed: الصوت ده فقاعة غاز صغيرة… بتتكون في المفصل.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45542.39it/s]
+     take 1: bad=1 [('صُغَيَّرَة', ['dropped A*', 'dropped A*'])] whisper=0.351 lively=12.5
+     take 2: bad=2 [('فُقَاعَة', ['MSA q (Egyptian says a glottal stop)']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.026 lively=15.3
+     take 3: bad=4 [('فُقَاعَة', ['dropped U']), ('صُغَيَّرَة', ['dropped A*']), ('بِتِتْكَوِّن', ['dropped I']), ('المَفْصَل', ['dropped A*'])] whisper=0.368 lively=14.8
+     take 4: bad=2 [('فُقَاعَة', ['dropped U']), ('بِتِتْكَوِّن', ['I->E'])] whisper=0.103 lively=15.4
+     take 5: bad=1 [('بِتِتْكَوِّن', ['dropped I'])] whisper=0.299 lively=16.7
+     take 6: bad=1 [('بِتِتْكَوِّن', ['dropped I'])] whisper=0.325 lively=19.8
+     take 7: bad=2 [('فُقَاعَة', ['dropped A*']), ('المَفْصَل', ['A->U'])] whisper=0.376 lively=16.2
+     take 8: bad=1 [('فُقَاعَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.214 lively=14.2
+   => BEST bad=1 [(2, 'فُقَاعَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.214 (8 takes)  <-- CHECK
+      say: الصُّوت دَه فُقَاعَة غاز صغيرة. بِتِتْكَوِّن في المَفْصَل.
+      heard: الصودة فقعها الصغيرة بتتكون في المفصل
+      phones: s uː d ɛ f oː q l a a r eː s uː r ɔ j ɔ r b iː t ɪ t k aʊ ɪ n f ɔ l m ɔ f s ɔ l
+TOTAL dur 15.59 s | lines with vowel issues: 1 | worst whisper 0.245
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7903.44it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7129.07it/s]
+[1] P/Mohammed: الصوت ده فقاعة غاز صغيرة… بتتكون في المفصل.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29874.26it/s]
+     take 1: bad=0 [] whisper=0.214 lively=16.1
+     take 2: bad=0 [] whisper=0.351 lively=16.0
+     take 3: bad=1 [('فُقَاعَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.428 lively=14.0
+     take 4: bad=2 [('فُقَاعَة', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.325 lively=13.5
+     take 5: bad=2 [('فُقَاعَة', ['dropped U']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.325 lively=15.7
+     take 6: bad=0 [] whisper=0.214 lively=15.7
+     take 7: bad=0 [] whisper=0.351 lively=13.2
+     take 8: bad=1 [('بِتِتْكَوِّن', ['I->E', 'dropped I'])] whisper=0.111 lively=15.1
+   => BEST bad=0 [] whisper=0.214 (8 takes)
+      say: الصُّوت دَه فُقَاعَة غَاز صُغَيَّرَة. بِتِتْكَوِّن فِي المَفْصَل.
+      heard: الصدا فقاع غز صغيرة بتتكون في المفصل
+      phones: s uː d ɛ f oː a a r a z ʊ s uː r a j ɔ r v ɪ t ɪ t k aʊ ə n f ə l m ɔ f s a l
+TOTAL dur 15.57 s | lines with vowel issues: 0 | worst whisper 0.245
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24872.52it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | طقطقت@0.00 | صوابعي@0.38 | كده@0.88 | هيجيلي@1.14 | خشونة؟@1.52
+l1 cut 0.23s flow=live nbad=0 pauses=0 | الصوت@0.00 | ده@0.44 | فقاعة@0.44 | غاز@0.99 | صغيرة@1.27 | بتتكون@1.83 | في@2.39 | المفصل.@2.59
+l2 cut 0.32s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.26
+l3 cut 0.00s flow=live nbad=0 pauses=0 | فيه@0.00 | دكتور@0.19 | طقطق@0.67 | صوابع@0.91 | إيد@1.65 | واحدة@1.83 | بس@2.11 | ستين@2.35 | سنة.@2.93
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.50 | الإيدين@0.84 | ببعض@1.22 | ملقاش@2.04 | أي@2.40 | فرق.@2.60
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | ستين@0.00 | سنة@0.50 | طقطقة؟!@0.76 | ده@1.10 | نَفَس@1.10 | طويل!@1.44
+[FS/FS-B18] 17.25s 1035 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/FS-B18.mp4
