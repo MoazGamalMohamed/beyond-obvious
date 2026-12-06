@@ -441,3 +441,39 @@ loading VoiceTut + Whisper + phoneme model...
       heard: الأعصاب بتقلل الدم فالجلدي يتكرمش ولو العصب عطلان الجلدي يفضل زي ما هو
       phones: ɛ l a s oː b ɪ t ɛ l l ɪ l ɪ d ɛ m f ɛ ɡ ɪ l d iː t k ɔ r m ʃ w a n aʊ l a s a b a t l oː n ɪ l ɡ ɪ l d i v d ɔ l z aɪ ɪ m ə h oː
 TOTAL dur 19.28 s | lines with vowel issues: 1 | worst whisper 0.25
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9770.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5910.28it/s]
+[3] P/Mohammed: الأعصاب بتقلّل الدم… فالجلد يتكرمش على طول.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29662.49it/s]
+     take 1: bad=1 [('بِتْقَلِّل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.077 lively=15.0
+     take 2: bad=0 [] whisper=0.051 lively=20.9
+     take 3: bad=0 [] whisper=0.026 lively=16.7
+   => BEST bad=0 [] whisper=0.051 (3 takes)
+      say: الأَعْصَاب بتقلل الدَّمّ. فَالجِلْد يِتْكَرْمِش عَلَى طُول.
+      heard: الأعصب تقلل الدم فالجلد يتكرمش على طول
+      phones: l aː s ɔ b i t ɛ n l i l d ɛ m f ɛ l ɡ i n d iː d k a r m ə ʃ a n a t uː l
+[4] P/Mohammed: ولو العصب عطلان… الجلد يفضل زي ما هو!
+     take 1: bad=2 [('عَطْلَان', ['A->U']), ('يِفْضَل', ['extra vowel U'])] whisper=0.057 lively=11.8
+     take 2: bad=2 [('وِلَو', ['dropped A']), ('عَطْلَان', ['A->U'])] whisper=0.029 lively=12.5
+     take 3: bad=0 [] whisper=0.029 lively=15.8
+     take 4: bad=1 [('عَطْلَان', ['A->U'])] whisper=0.000 lively=12.4
+     take 5: bad=1 [('يِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.189 lively=12.4
+     take 6: bad=2 [('عَطْلَان', ['A->U']), ('الجِلْد', ['extra vowel I'])] whisper=0.057 lively=16.5
+     take 7: bad=2 [('عَطْلَان', ['A->U']), ('يِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.218 lively=16.4
+     take 8: bad=3 [('عَطْلَان', ['A->U']), ('يِفْضَل', ['I->Y (unclear)']), ('زَيّ', ['extra vowel e'])] whisper=0.086 lively=12.2
+   => BEST bad=0 [] whisper=0.029 (8 takes)
+      say: ولو العَصَب عَطْلَان. الجلد يفضل زَيّ مَا هُوَّ!
+      heard: ونو العصب عطلان، الجلد يفضل زي ما هو
+      phones: u n aʊ l a s a b a t l ɔ n i l ɡ ɪ l d i v d a l z a m ə h oː
+TOTAL dur 19.76 s | lines with vowel issues: 0 | worst whisper 0.25
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28336.73it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | صوابعي@0.00 | بقت@0.45 | زي@0.65 | البلحة@0.83 | الناشفة!@1.25
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | المَيَّة@0.54 | دخلت@0.88 | فيها؟@1.30
+l2 cut 0.00s flow=live nbad=0 pauses=0 | لأ@0.00 | دي@0.16 | أوامر@0.54 | من@0.94 | أعصابك.@1.08
+l3 cut 0.07s flow=live nbad=0 pauses=0 | الأعصاب@0.00 | بتقلّل@0.54 | الدم@0.92 | فالجلد@1.28 | يتكرمش@2.19 | على@2.73 | طول.@2.87
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ولو@0.00 | العصب@0.18 | عطلان@0.52 | الجلد@1.08 | يفضل@1.44 | زي@1.76 | ما@1.98 | هو!@2.06
+l5 cut 0.30s flow=live nbad=0 pauses=0 | وفيه@0.00 | تجارب@0.22 | لقت@0.72 | إنها@1.08 | بتخليك@1.52 | تمسك@2.11 | الحاجات@2.50 | المبلولة@3.00 | أحسن@3.58 | زي@3.98 | نعل@4.26 | الجزمة!@4.44
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | أعصابي@0.27 | بتركّب@0.59 | كاوتش@0.99 | من@1.39 | غير@1.55 | ما@1.75 | تستأذن؟!@1.83
+[FS/FS-B03] 21.49s 1289 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B03/FS-B03.mp4
