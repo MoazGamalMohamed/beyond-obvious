@@ -387,3 +387,57 @@ loading VoiceTut + Whisper + phoneme model...
       heard: أعصب يتألل الدم فالجلدي يكرمش ونو العصب عطلان جلدي يفضل ناعم
       phones: a s oː b ɪ t ɛ l l ɪ l ɪ d ə m f ɛ l ɡ ɪ l d ɪ k ɛ r ɪ m ʃ w ʊ n aʊ l a s a b a t l oː n ɡ ɪ l d iː v d a l n eː aɪ m
 TOTAL dur 18.7 s | lines with vowel issues: 1 | worst whisper 0.25
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 37539.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12453.23it/s]
+[3] P/Mohammed: الأعصاب بتقلّل الدم… فالجلد يتكرمش. ولو العصب عطلان، الجلد يفضل زي ما هو!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31568.59it/s]
+     take 1: bad=4 [('بِتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('وِلَو', ['dropped A']), ('عَطْلَان', ['A->U']), ('يِفْضَل', ['I->Y (unclear)'])] whisper=0.090 lively=14.7
+     take 2: bad=1 [('زَيّ', ['extra vowel e'])] whisper=0.030 lively=15.4
+     take 3: bad=2 [('وِلَو', ['dropped A']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.093 lively=15.0
+     take 4: bad=4 [('يِتْكَرْمِش', ['dropped I', 'extra vowel O']), ('وِلَو', ['dropped A']), ('عَطْلَان', ['A->U']), ('يِفْضَل', ['I->Y (unclear)'])] whisper=0.060 lively=12.8
+     take 5: bad=2 [('يِتْكَرْمِش', ['dropped I', 'extra vowel O']), ('وِلَو', ['dropped A'])] whisper=0.045 lively=15.4
+     take 6: bad=3 [('بِتْقَلِّل', ['extra vowel E']), ('يِتْكَرْمِش', ['dropped I', 'extra vowel O']), ('وِلَو', ['dropped A'])] whisper=0.045 lively=14.3
+     take 7: bad=2 [('يِتْكَرْمِش', ['dropped I', 'extra vowel O']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.045 lively=14.6
+     take 8: bad=1 [('وِلَو', ['dropped A'])] whisper=0.075 lively=15.8
+   => BEST bad=1 [(5, 'وِلَو', ['dropped A'])] whisper=0.075 (8 takes)  <-- CHECK
+      say: الأعصاب بِتْءَلِّل الدم. فَالجِلْد يِتْكَرْمِش. ولو العصب عَطْلَان، الجِلْد يفضل زَيّ ما هُوَّ!
+      heard: الأعصاب بتقلل الدم فالجلدي يتكرمش والعصب عطلان الجلدي يفضل زي ما هو
+      phones: e l a s oː b i t e l l i l i d e m f ɛ l ɡ i l d iː t k o r m i ʃ u l o l aː s a b aː t l o n e l ɡ i l d i v d a l z a j i m h uː
+TOTAL dur 19.28 s | lines with vowel issues: 1 | worst whisper 0.25
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16854.98it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12995.31it/s]
+[3] P/Mohammed: الأعصاب بتقلّل الدم… فالجلد يتكرمش. ولو العصب عطلان، الجلد يفضل زي ما هو!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34782.99it/s]
+     take 1: bad=2 [('بِتْقَلِّل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('يِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.104 lively=14.9
+     take 2: bad=1 [('وِلَو', ['dropped A'])] whisper=0.108 lively=15.2
+     take 3: bad=3 [('يِتْكَرْمِش', ['dropped I', 'extra vowel O']), ('عَطْلَان', ['A->U']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel O'])] whisper=0.045 lively=15.6
+     take 4: bad=2 [('وِلَو', ['dropped A']), ('يِفْضَل', ['extra vowel O'])] whisper=0.075 lively=14.7
+     take 5: bad=2 [('فَالجِلْد', ['I->E']), ('يِتْكَرْمِش', ['dropped I'])] whisper=0.075 lively=13.5
+     take 6: bad=1 [('يِتْكَرْمِش', ['dropped I', 'extra vowel A'])] whisper=0.060 lively=14.9
+     take 7: bad=1 [('يِفْضَل', ['extra vowel U'])] whisper=0.108 lively=12.7
+     take 8: bad=1 [('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.075 lively=17.0
+   => BEST bad=1 [(9, 'يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.075 (8 takes)  <-- CHECK
+      say: الأَعْصَاب بتقلل الدم. فَالجِلْد يِتْكَرْمِش. ولو العصب عطلان، الجِلْد يِفْضَل زي مَا هُوَّ!
+      heard: الأعصب تقلل الدم فالجلدي يتكرمش ولو العصب عطلون الجلدي يفضل زي ما هو
+      phones: e l a s oː b ɪ t ɛ l ɪ l ɪ d e m f ɛ l ɡ ɪ l d iː t k ɛ r m ɪ ʃ w a l aʊ l a s a b oː t l oː n ɪ ɡ ɪ l d i j ɵ v d a l z ɛ j ɪ m ə h oː a
+TOTAL dur 19.24 s | lines with vowel issues: 1 | worst whisper 0.25
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13968.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12798.03it/s]
+[3] P/Mohammed: الأعصاب بتقلّل الدم… فالجلد يتكرمش. ولو العصب عطلان، الجلد يفضل زي ما هو!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35742.12it/s]
+     take 1: bad=3 [('بِتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('وِلَو', ['dropped A']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.108 lively=13.1
+     take 2: bad=1 [('يِتْكَرْمِش', ['dropped I'])] whisper=0.030 lively=15.4
+     take 3: bad=3 [('وِلَو', ['dropped A']), ('عَطْلَان', ['A->U']), ('زَيّ', ['extra vowel e'])] whisper=0.045 lively=14.2
+     take 4: bad=2 [('يِتْكَرْمِش', ['dropped I']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel O'])] whisper=0.015 lively=14.8
+     take 5: bad=4 [('يِتْكَرْمِش', ['dropped I', 'extra vowel O']), ('وِلَو', ['dropped A']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U']), ('زَيّ', ['extra vowel e'])] whisper=0.234 lively=15.2
+     take 6: bad=3 [('فَالجِلْد', ['I->E']), ('العَصَب', ['dropped A*']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.138 lively=14.1
+     take 7: bad=2 [('وِلَو', ['dropped A']), ('يِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.030 lively=15.1
+     take 8: bad=2 [('يِتْكَرْمِش', ['dropped I', 'extra vowel A']), ('يِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.060 lively=15.5
+   => BEST bad=1 [(4, 'يِتْكَرْمِش', ['dropped I'])] whisper=0.03 (8 takes)  <-- CHECK
+      say: الأَعْصَاب بتقلل الدَّمّ. فَالجِلْد يِتْكَرْمِش. ولو العَصَب عَطْلَان، الجِلْد يفضل زَيّ مَا هُوَّ!
+      heard: الأعصاب بتقلل الدم فالجلدي يتكرمش ولو العصب عطلان الجلدي يفضل زي ما هو
+      phones: ɛ l a s oː b ɪ t ɛ l l ɪ l ɪ d ɛ m f ɛ ɡ ɪ l d iː t k ɔ r m ʃ w a n aʊ l a s a b a t l oː n ɪ l ɡ ɪ l d i v d ɔ l z aɪ ɪ m ə h oː
+TOTAL dur 19.28 s | lines with vowel issues: 1 | worst whisper 0.25
