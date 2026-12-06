@@ -1,27 +1,16 @@
 [FS-B10] check OK (6 lines)
-[FS-B10] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B10 8 0,1,2,3,4,5
+   rescore line 2 words: 0.19 -> 0.115
+[FS-B10] re-voicing only lines [1, 4]
+  $ fisabil_vo.py FS-B10 8 1,4
    line 0 E: vowels OK | words 0.138 | lively 27.2 | 2.28s
-   line 1 P: vowels [[2, 'لِوَحْدَك', ['dropped I*']], [8, 'عَنْدُه', ['dropped A']]] | words 0.13 | lively 14.5 | 4.31s
-   line 2 E: vowels OK | words 0.342 | lively 16.6 | 2.06s
+   line 1 P: vowels OK | words 0.025 | lively 15.3 | 3.48s
+   line 2 E: vowels OK | words 0.115 | lively 20.0 | 2.06s
    line 3 P: vowels OK | words 0.069 | lively 14.5 | 5.32s
-   line 4 P: vowels [[8, 'فَتِعْطَس', ['dropped I*', 'extra vowel U']]] | words 0.102 | lively 14.9 | 4.22s
+   line 4 P: vowels OK | words 0.07 | lively 15.9 | 3.88s
    line 5 E: vowels OK | words 0.057 | lively 22.3 | 2.49s
-[FS-B10] lines [1, 2, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B10 8 1,2,4
-   line 0 E: vowels OK | words 0.138 | lively 27.2 | 2.28s
-   line 1 P: vowels [[2, 'لِوَحْدَك', ['dropped I*']], [8, 'عَنْدُه', ['dropped A']]] | words 0.15 | lively 15.5 | 4.25s
-   line 2 E: vowels [[0, 'طَب', ['dropped A*']]] | words 0.229 | lively 12.3 | 2.07s
-   line 3 P: vowels OK | words 0.069 | lively 14.5 | 5.32s
-   line 4 P: vowels [[8, 'فَتِعْطَس', ['I->A (unclear)']]] | words 0.061 | lively 15.7 | 4.41s
-   line 5 E: vowels OK | words 0.057 | lively 22.3 | 2.49s
-[FS-B10] lines [1, 2, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B10 8 1,2,4
-   line 0 E: vowels OK | words 0.138 | lively 27.2 | 2.28s
-   line 1 P: vowels [[2, 'لِوَحْدَك', ['I->U (unclear)']], [8, 'عَنْدُه', ['dropped A']]] | words 0.02 | lively 34.7 | 4.03s
-   line 2 E: vowels OK | words 0.19 | lively 20.0 | 2.06s
-   line 3 P: vowels OK | words 0.069 | lively 14.5 | 5.32s
-   line 4 P: vowels [[8, 'فَتِعْطَس', ['I->A (unclear)']]] | words 0.172 | lively 14.6 | 4.44s
-   line 5 E: vowels OK | words 0.057 | lively 22.3 | 2.49s
-[FS-B10] lines [1, 4] not clean yet -> stop
-[FS-B10] lines [1, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B10 fix
+  $ fs_words.py FS-B10
+  $ fs_story.py FS-B10 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
+  $ fs_story.py FS-B10 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/cover.png
+  $ fs_story.py FS-B10 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/qa_sheet.png
+[FS-B10] QA: 20.6s, -14.3 LUFS
+[FS-B10] done in 21.6 min

@@ -158,3 +158,38 @@ loading VoiceTut + Whisper + phoneme model...
       heard: فالمخ يتلخبط ويفتكر إنه فيه حاجة في منخيرك فطعتص
       phones: f ɛ l m ʊ x x ə b iː t l ɔ x b ɔ t w iː f t ɪ k ə r ɪ n n ɛ f iː h ɛ ɡ a f iː m ə n ə x iː r ɛ k f ɔ t uɨ a t ɔ s
 TOTAL dur 20.62 s | lines with vowel issues: 2 | worst whisper 0.19
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16762.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12765.43it/s]
+[1] P/Mohammed: إنت مش الوحيد… حوالي واحد من كل أربعة زيك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48836.60it/s]
+     take 1: bad=0 [] whisper=0.025 lively=15.3
+     take 2: bad=2 [('أَرْبَعَة', ['dropped A*']), ('زَيَّك', ['dropped A'])] whisper=0.000 lively=14.9
+     take 3: bad=2 [('مِن', ['I->U (unclear)']), ('زَيَّك', ['dropped A'])] whisper=0.025 lively=15.3
+     take 4: bad=1 [('زَيَّك', ['dropped A'])] whisper=0.025 lively=13.7
+     take 5: bad=0 [] whisper=0.000 lively=11.8
+   => BEST bad=0 [] whisper=0.025 (5 takes)
+      say: إِنْتَ مِش الوَحِيد. حَوَالِي وَاحِد مِن كُلّ أَرْبَعَة زَيَّك.
+      heard: أنت مش الوحيد حوالي واحد من كله أربعة زيك
+      phones: i n t a m i ʃ e l w a h iː d h a w eː l i w eː ħ e d m i n k u l l ʔ a r b aː z a j e k
+[4] P/Mohammed: فالمخ بيتلخبط… ويفتكر إن فيه حاجة في مناخيرك!
+     take 1: bad=0 [] whisper=0.246 lively=14.7
+     take 2: bad=1 [('مَنَاخِيرَك', ['dropped A*'])] whisper=0.200 lively=17.9
+     take 3: bad=1 [('إِنّ', ['extra vowel E'])] whisper=0.200 lively=13.0
+     take 4: bad=2 [('إِنّ', ['extra vowel I']), ('مَنَاخِيرَك', ['A->U'])] whisper=0.070 lively=13.5
+     take 5: bad=0 [] whisper=0.070 lively=15.9
+     take 6: bad=0 [] whisper=0.070 lively=15.5
+   => BEST bad=0 [] whisper=0.07 (6 takes)
+      say: فَالمُخّ بِيِتْلَخْبَط. وِيِفْتِكِر إِنّ فِيه حَاجَة في مَنَاخِيرَك!
+      heard: فالمخ بيتلغبط ويفتكر إنه فيه حاجة في منخيرك
+      phones: f a l m ʊ x x b iː t l ɔ x b ɔ t uɨ f t ɪ k ə r ɪ n n ɛ f iː h aɪ ɡ a f iː m ɛ n ɛ x iː r a k
+TOTAL dur 19.51 s | lines with vowel issues: 0 | worst whisper 0.138
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41710.88it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أطلع@0.00 | من@0.28 | الضلمة@0.42 | للشمس@0.80 | أعطس@1.22 | على@1.54 | طول!@1.68
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | إنت@0.00 | مش@0.46 | الوحيد@0.58 | حوالي@1.04 | واحد@1.76 | من@2.06 | كل@2.22 | أربعة@2.56 | زيك.@2.82
+l2 cut 0.13s flow=live nbad=0 pauses=0 | طب@0.00 | النور@0.16 | ماله@0.40 | ومال@0.78 | مناخيري؟@1.01
+l3 cut 0.21s flow=live nbad=0 pauses=0 | العصب@0.00 | اللي@0.51 | بيحس@0.77 | بالنور@1.21 | قريب@1.55 | أوي@2.38 | من@2.72 | العصب@2.94 | اللي@3.56 | بيحس@3.76 | بالمناخير.@4.16
+l4 cut 0.00s flow=live nbad=0 pauses=0 | فالمخ@0.00 | بيتلخبط@0.73 | ويفتكر@1.25 | إن@1.79 | فيه@2.15 | حاجة@2.43 | في@2.85 | مناخيرك!@2.95
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مخي@0.27 | هو@0.55 | اللي@0.69 | غلطان@0.95 | وأنا@1.27 | اللي@1.53 | بعطس؟!@1.71
+[FS/FS-B10] 20.57s 1234 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
