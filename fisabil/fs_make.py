@@ -162,6 +162,17 @@ def gate_pre_words(code):
             if not r.startswith("final (tightened") and not r.startswith("pronunciation after tightening")}
 
 
+def words_and_pauses(code, takes, log):
+    """word times + trimming; a line whose shipped audio still has an audible gap inside a sentence gets new takes
+    right away (the pause audit is part of the gate, so it would refuse the render anyway)."""
+    sh(PY + ["fs_words.py", code], log)
+    pz = sorted(i for i, r in gate(code).items() if r.startswith("audible pause"))
+    if pz:
+        print(f"[{code}] lines {pz} keep an audible pause inside a sentence after trimming -> new takes")
+        voice_lines(code, pz, takes, log)
+        sh(PY + ["fs_words.py", code], log)
+
+
 def make(code, what="all", takes=8):
     log = os.path.join(HERE, "out", f"{code}.log"); os.makedirs(os.path.dirname(log), exist_ok=True)
     t0 = time.time()
@@ -173,14 +184,14 @@ def make(code, what="all", takes=8):
         return
     if what in ("all", "voice"):
         voice_lines(code, None, takes, log)
-        sh(PY + ["fs_words.py", code], log)
+        words_and_pauses(code, takes, log)
     if what == "fix":                               # FAST PATH: re-voice only the lines the gate rejects
         rescore(code)                               # a listener refinement never needs new takes
         todo = sorted(gate_pre_words(code))
         if todo:
             print(f"[{code}] re-voicing only lines {todo}")
             voice_lines(code, todo, takes, log)
-        sh(PY + ["fs_words.py", code], log)
+        words_and_pauses(code, takes, log)
     g = gate(code)
     if g:
         raise SystemExit(f"[{code}] REFUSING TO RENDER: " + "; ".join(f"line {i}: {r}" for i, r in sorted(g.items())))

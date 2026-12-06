@@ -9,6 +9,7 @@ import os, shutil, sys, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fisabil_eps import EPS
 import fs_prosody as P
+import fs_pause_audit as PA
 import fisabil_tts as FT
 from eg_lexicon import LEX, AMBIG
 from eg_vowels import check_line
@@ -123,29 +124,42 @@ def run(key):
         toks = FT.TOK.findall(text); tg = [LEX[FT.lex_key(t)][0] for t in toks]
         st = FT.strict_set(toks) | {j for j, t in enumerate(toks) if FT.bare(t) in AMBIG}
         hd = FT.hard_set(toks)
+        # every variant is checked twice on the audio that ships: the pronunciation listener AND the pause audit
+        # (no audible gap inside a phrase, fs_pause_audit). The first variant that passes both is shipped.
         tried = []
-        for tag, gap, lv in (("live", 0.12, True), ("tight", 0.12, False), ("gentle", 0.30, False), ("edges", 99.0, False)):
+        def attempt(tag, gap, lv, protect=()):
             tw = raw.replace(".wav", f"_{tag}.wav")
-            wv, cut = P.tighten(raw, tw, [list(x) for x in words], text, beats=script_beats(text), min_gap=gap)
+            wv, cut = P.tighten(raw, tw, [list(x) for x in words], text, beats=script_beats(text), min_gap=gap,
+                                protect=protect)
             if lv:
                 lw = raw.replace(".wav", "_livetmp.wav"); P.liven(tw, lw, who); os.replace(lw, tw)
             nb, rep = check_line(tg, phones(tw), st, hd)
-            tried.append((nb, tag, tw, wv, cut, rep))
-            if nb == 0:
-                break
-        if tried[-1][0]:
+            pz = PA.audit_line(tw, wv, text, beats=script_beats(text))
+            tried.append((nb, tag, tw, wv, cut, rep, pz))
+            return nb == 0 and not pz
+        ok = attempt("live", 0.12, True) or attempt("tight", 0.12, False)
+        if not ok:
+            # a cut right next to a word can flip the listener on that word (FS-A02 «أبيض»): keep the gaps around the
+            # words that flipped and close every other in-phrase gap, before falling back to gentler trimming.
+            flip = {i for t in tried for i, _w, _y in t[5]}
+            prot = {k for k, w in enumerate(script_words(text)) if k in flip}
+            ok = (prot and (attempt("protect_live", 0.12, True, prot) or attempt("protect", 0.12, False, prot))) \
+                or attempt("gentle", 0.30, False) or attempt("edges", 99.0, False)
+        if not ok:
             # last resort: the untouched take (the one the listener passed while recording), re-checked as shipped.
-            # Edge trimming alone can flip the phoneme recognizer on one vowel (FS-A02 «أبيض», 2026-12-06).
             tw = raw.replace(".wav", "_raw.wav"); shutil.copyfile(raw, tw)
             nb, rep = check_line(tg, phones(tw), st, hd)
-            tried.append((nb, "raw", tw, [list(x) for x in words], 0.0, rep))
-        nb, tag, final, words, cut, rep = min(tried, key=lambda x: x[0]) if tried[-1][0] else tried[-1]
+            tried.append((nb, "raw", tw, [list(x) for x in words], 0.0, rep, PA.audit_line(tw, words, text, beats=script_beats(text))))
+        good = [t for t in tried if t[0] == 0 and not t[6]]
+        nb, tag, final, words, cut, rep, pz = good[0] if good else min(tried, key=lambda x: (x[0], len(x[6])))
         m["raw_wav"] = raw; m["wav"] = final; m["dur"] = round(sf.info(final).duration, 3)
-        m["lively_post"] = tag == "live"; m["flow"] = tag
+        m["lively_post"] = tag.endswith("live"); m["flow"] = tag
         m["nbad_final"] = nb                                         # the gate re-checks what is actually shipped
         m["bad_final"] = [(w, y) for _i, w, y in rep]
+        m["pauses_final"] = pz                                       # audible in-phrase gaps left in the shipped audio
         res.append(words)
-        print(o["id"], f"cut {cut:.2f}s flow={tag} nbad={nb} |", " | ".join(f"{w}@{a:.2f}" for w, a, b in words), flush=True)
+        print(o["id"], f"cut {cut:.2f}s flow={tag} nbad={nb} pauses={len(pz)} |",
+              " | ".join(f"{w}@{a:.2f}" for w, a, b in words), flush=True)
     json.dump(res, open(os.path.join(HERE, "vo", code + "_words.json"), "w"), ensure_ascii=False, indent=1)
     json.dump(meta, open(os.path.join(HERE, "vo", code + ".json"), "w"), ensure_ascii=False, indent=1)
 

@@ -110,8 +110,10 @@ def silences(a, sr, min_len=0.07):   # tighten uses 0.12 s: a stop closure (glot
     return out
 
 
-def tighten(wav_in, wav_out, words, text, beats=None, min_gap=0.12):
-    """words: [[word, t0, t1], ...] (script words, times in this wav). Returns new word times."""
+def tighten(wav_in, wav_out, words, text, beats=None, min_gap=0.12, protect=()):
+    """words: [[word, t0, t1], ...] (script words, times in this wav). Returns new word times.
+    protect: indices of words whose neighbouring silences are left untouched (a cut right next to them flipped
+    the pronunciation listener), every other in-phrase gap is still closed."""
     a, sr = sf.read(wav_in); a = a.mean(1) if a.ndim > 1 else a
     a = a.astype(np.float32)
     # which word ends right before each silence -> allowed pause length
@@ -120,6 +122,8 @@ def tighten(wav_in, wav_out, words, text, beats=None, min_gap=0.12):
         prev = [k for k, w in enumerate(words) if w[2] <= s0 + 0.12]
         if prev:
             k = prev[-1]
+            if k in protect or k + 1 in protect:
+                continue
             allow = _beat_after(beats[k] if beats and k < len(beats) else words[k][0])
         else:
             allow = 0.05

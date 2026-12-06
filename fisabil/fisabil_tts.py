@@ -186,6 +186,11 @@ def vo_gate(ep, meta, voices, wgood=0.25):
         elif m.get("nbad_final", 1):
             bad[i] = "final (tightened/livened) audio not verified" if "nbad_final" not in m else \
                      f"pronunciation after tightening: {m.get('bad_final')}"
+        elif "pauses_final" not in m:
+            bad[i] = "final (tightened/livened) audio not verified (pause audit not run)"
+        elif m["pauses_final"]:
+            bad[i] = "audible pause inside a sentence: " + "; ".join(
+                f"{p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
     return bad
 
 
