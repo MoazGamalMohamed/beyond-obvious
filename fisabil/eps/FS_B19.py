@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 """FS-B19 — ليه بتصحى قبل المنبه بدقيقة؟ (Set B). Facts: the body clock times waking; the stress-hormone axis
 (ACTH -> cortisol) rises before habitual wake time. Born et al. (Nature, 1999): sleepers told they would be woken
-early showed an ACTH rise about an hour before the expected time, i.e. the body prepared on its own."""
+early showed an ACTH rise (the hormone that drives cortisol) about an hour before the expected time, i.e. the body prepared
+on its own; hence L4 says "their body beat it by an hour", not "cortisol"."""
 from fs_auto import P, build, lines, music
 
 _m, _c = music("Fluffing_a_Duck")
 EP = dict(code="FS-B19", kind="ليه", title="ليه بتصحى قبل المنبه بدقيقة؟ ⏰",
           hook="ليه بتصحى قبل المنبه؟", music=_m, credit=_c, lines=lines(
     ("E", "بصحى قبل المنبه بدقيقة… كل يوم!"),
-    ("P", "جسمك فيه ساعة… ماشية على مواعيدك."),
-    ("P", "وقبل المنبه بشوية، بيطلع هرمون اسمه الكورتيزول… يجهز جسمك."),
+    ("P", "جسمك فيه ساعة… حافظة ميعادك كل يوم."),
+    ("P", "وإنت لسه نايم، بيطلع هرمون اسمه الكورتيزول… يجهز جسمك."),
     ("E", "طب جسمي عرف الساعة كام؟!"),
-    ("P", "في تجربة، ناس عرفوا إن المنبه هيرن بدري… فالكورتيزول سبقه بساعة!"),
+    ("P", "في تجربة، ناس عرفوا إن المنبه هيرن بدري… فجسمهم سبقه بساعة!"),
     ("E", "يعني جسمي عنده منبه… وأنا دافعة فلوس في المنبه ده؟!"),
 ))
 HEADER = "ليه بتصحى قبل المنبه؟"
