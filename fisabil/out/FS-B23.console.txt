@@ -1,28 +1,27 @@
-  [FS-B23] line 3: slip-prone word 'بق' (failed 92% of 48 takes) - consider rewording
   [FS-B23] line 5: slip-prone word 'دلوقتي' (failed 61% of 72 takes) - consider rewording
 [FS-B23] check OK (6 lines)
-[FS-B23] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B23 8 0,1,2,3,4,5
-   line 0 E: vowels [[4, 'سَاقِع', ['dropped A*', 'dropped I*']]] | words 0.236 | lively 25.2 | 2.0s
-   line 1 E: vowels [[0, 'وِلَو', ['dropped A']]] | words 0.316 | lively 21.6 | 2.52s
-   line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.37s
-   line 3 P: vowels [[10, 'هَوَا', ['dropped A']], [12, 'السَّاقِع', ['I->A (unclear)']]] | words 0.212 | lively 12.6 | 5.63s
-   line 4 P: vowels [[4, 'بِيِطْلَع', ['dropped I*']]] | words 0.126 | lively 17.8 | 4.28s
-   line 5 E: vowels OK | words 0.245 | lively 18.9 | 2.79s
-[FS-B23] lines [0, 1, 3, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B23 8 0,1,3,4
-   line 0 E: vowels [[4, 'سَاقِع', ['dropped A*']]] | words 0.182 | lively 23.6 | 2.01s
+[FS-B23] re-voicing only lines [0, 3]
+  $ fisabil_vo.py FS-B23 8 0,3
+   line 0 E: vowels [[4, 'طَالِع', ['dropped I*']]] | words 0.334 | lively 30.4 | 2.06s
    line 1 E: vowels OK | words 0.235 | lively 24.2 | 2.37s
    line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.37s
-   line 3 P: vowels [[1, 'تُنْفُخ', ['U->I (unclear)']], [7, 'سِرِيع', ['extra vowel A']], [10, 'هَوَا', ['dropped A']], [12, 'السَّاقِع', ['I->A (unclear)']]] | words 0.18 | lively 14.0 | 5.45s
-   line 4 P: vowels [[4, 'بِيِطْلَع', ['I->A (unclear)']]] | words 0.147 | lively 15.2 | 4.41s
+   line 3 P: vowels [[6, 'هَوَا', ['dropped A']]] | words 0.282 | lively 33.1 | 4.53s
+   line 4 P: vowels OK | words 0.085 | lively 16.1 | 4.34s
    line 5 E: vowels OK | words 0.245 | lively 18.9 | 2.79s
-[FS-B23] lines [0, 3, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B23 8 0,3,4
-   line 0 E: vowels [[4, 'سَاقِع', ['dropped I*']]] | words 0.091 | lively 28.3 | 2.04s
+[FS-B23] lines [0, 3] not clean yet -> another round
+  $ fisabil_vo.py FS-B23 8 0,3
+   line 0 E: vowels [[4, 'طَالِع', ['I->A (unclear)']]] | words 0.186 | lively 25.3 | 2.07s
    line 1 E: vowels OK | words 0.235 | lively 24.2 | 2.37s
    line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.37s
-   line 3 P: vowels [[3, 'بُقّ', ['extra vowel A']], [7, 'سِرِيع', ['extra vowel A']], [10, 'هَوَا', ['dropped A']], [12, 'السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']]] | words 0.146 | lively 12.5 | 5.62s
+   line 3 P: vowels [[8, 'وِدَه', ['A->O']]] | words 0.161 | lively 14.6 | 4.62s
+   line 4 P: vowels OK | words 0.085 | lively 16.1 | 4.34s
+   line 5 E: vowels OK | words 0.245 | lively 18.9 | 2.79s
+[FS-B23] lines [0, 3] not clean yet -> another round
+  $ fisabil_vo.py FS-B23 8 0,3
+   line 0 E: vowels [[4, 'طَالِع', ['I->A (unclear)']]] | words 0.074 | lively 28.4 | 2.12s
+   line 1 E: vowels OK | words 0.235 | lively 24.2 | 2.37s
+   line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.37s
+   line 3 P: vowels [[8, 'وِدَه', ['dropped A']], [9, 'أَبْرَد', ['A->U', 'extra vowel U']]] | words 0.161 | lively 14.2 | 4.57s
    line 4 P: vowels OK | words 0.085 | lively 16.1 | 4.34s
    line 5 E: vowels OK | words 0.245 | lively 18.9 | 2.79s
 [FS-B23] lines [0, 3] not clean yet -> stop
