@@ -156,3 +156,70 @@ loading VoiceTut + Whisper + phoneme model...
       heard: 7 مرات دلبرق بقى حفز عنوانه
       phones: s a b a m a r r oː d d e l b a r i b a a f ə z e n w eː n u
 TOTAL dur 17.42 s | lines with vowel issues: 2 | worst whisper 0.247
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8081.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5812.48it/s]
+[3] P/Mohammed: ساعات بيسيب رسمة على الجلد… شبه فروع الشجر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18020.09it/s]
+     take 1: bad=1 [('شِبْه', ['dropped I'])] whisper=0.246 lively=14.1
+     take 2: bad=1 [('شِبْه', ['I->A (unclear)'])] whisper=0.123 lively=14.0
+     take 3: bad=1 [('عَلَى', ['dropped A'])] whisper=0.198 lively=13.3
+     take 4: bad=1 [('عَلَى', ['dropped A'])] whisper=0.172 lively=13.5
+     take 5: bad=1 [('الشَّجَر', ['dropped A*'])] whisper=0.196 lively=12.8
+     take 6: bad=0 [] whisper=0.123 lively=15.5
+     take 7: bad=1 [('شِبْه', ['extra vowel U'])] whisper=0.198 lively=15.2
+     take 8: bad=2 [('شِبْه', ['I->A (unclear)']), ('الشَّجَر', ['dropped A*'])] whisper=0.148 lively=14.2
+   => BEST bad=0 [] whisper=0.123 (8 takes)
+      say: سَاعَات بِيْسِيب رَسْمَة عَلَى الجلد. شِبْه فُرُوع الشجر.
+      heard: ساعد بيسيب رسم على الجلد شبه فروع الشجر
+      phones: s e a d b iː s iː b r o s m a a l e ɡ i l t ʃ e b h u f u r uː a ʃ ʃ ɔ ɡ ɔ r
+[5] E/Mariam: سبع مرات؟! واضح إنه حافظ عنوانه!
+     take 1: bad=1 [('عِنْوَانُه', ['dropped A', 'dropped U'])] whisper=0.178 lively=13.8
+     take 2: bad=1 [('عِنْوَانُه', ['dropped A', 'dropped U'])] whisper=0.195 lively=13.9
+     take 3: bad=1 [('عِنْوَانُه', ['dropped A', 'dropped U'])] whisper=0.034 lively=11.3
+     take 4: bad=3 [('مَرَّات', ['A->U']), ('إِنُّه', ['I->E']), ('عِنْوَانُه', ['dropped A', 'dropped U'])] whisper=0.195 lively=21.6
+     take 5: bad=4 [('مَرَّات', ['dropped A*', 'A->U']), ('وَاضِح', ['I->A (unclear)']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.529 lively=19.7
+     take 6: bad=3 [('مَرَّات', ['dropped A*']), ('إِنُّه', ['I->E']), ('عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.155 lively=21.6
+     take 7: bad=1 [('عِنْوَانُه', ['dropped A', 'dropped U'])] whisper=0.195 lively=14.1
+     take 8: bad=4 [('سَبَع', ['A->O']), ('إِنُّه', ['I->E']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['dropped A'])] whisper=0.069 lively=17.5
+   => BEST bad=1 [(5, 'عِنْوَانُه', ['dropped A', 'dropped U'])] whisper=0.195 (8 takes)  <-- CHECK
+      say: سبع مَرَّات؟ وَاضِح إِنُّه حَافِظ عنوانه!
+      heard: 7 مرات واضح أنه حفز عنوان
+      phones: s a b a m ɔ r r oː d w ɔ l d ɛ h ɪ n ɔ x ɔ v ə z ɛ n w ø n
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6861.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5892.97it/s]
+[5] E/Mariam: سبع مرات؟! واضح إنه حافظ عنوانه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18088.27it/s]
+     take 1: bad=2 [('إِنُّه', ['dropped I']), ('عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.155 lively=12.6
+     take 2: bad=3 [('مَرَّات', ['A->U']), ('إِنُّه', ['I->E']), ('عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.144 lively=19.5
+     take 3: bad=1 [('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.155 lively=18.9
+     take 4: bad=5 [('سَبَع', ['A->O']), ('مَرَّات', ['dropped A*']), ('وَاضِح', ['dropped I*']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.529 lively=17.1
+     take 5: bad=1 [('عِنْوَانُه', ['dropped A'])] whisper=0.069 lively=12.9
+     take 6: bad=1 [('عِنْوَانُه', ['I->A (unclear)'])] whisper=0.529 lively=17.7
+     take 7: bad=2 [('سَبَع', ['A->O']), ('عِنْوَانُه', ['dropped A', 'dropped U'])] whisper=0.598 lively=19.3
+     take 8: bad=2 [('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.155 lively=14.9
+   => BEST bad=1 [(5, 'عِنْوَانُه', ['I->A (unclear)'])] whisper=0.155 (8 takes)  <-- CHECK
+      say: سبع مرات؟ وَاضِح إِنُّه حَافِظ عِنْوَانُه!
+      heard: 7 مرات واضح أنه حفز عنوانه
+      phones: s a b a m ɔ r r oː t d w ɔ d ə h e n ʊ x ɔ f ə z aɪ n eː n ʊ
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6036.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  95%|█████████▌| 502/527 [00:00<00:00, 5012.54it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5086.40it/s]
+[5] E/Mariam: سبع مرات؟! واضح إنه حافظ عنوانه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31441.89it/s]
+     take 1: bad=1 [('عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.034 lively=17.9
+     take 2: bad=1 [('عِنْوَانُه', ['I->A (unclear)', 'A->I'])] whisper=0.322 lively=17.4
+     take 3: bad=3 [('إِنُّه', ['dropped I']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['dropped A'])] whisper=0.034 lively=13.2
+     take 4: bad=1 [('عِنْوَانُه', ['dropped A'])] whisper=0.155 lively=12.7
+     take 5: bad=2 [('إِنُّه', ['I->E']), ('عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.155 lively=18.1
+     take 6: bad=2 [('إِنُّه', ['I->E']), ('عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.080 lively=11.9
+     take 7: bad=1 [('عِنْوَانُه', ['dropped A'])] whisper=0.155 lively=14.6
+     take 8: bad=3 [('إِنُّه', ['I->E']), ('حَافِظ', ['dropped I*']), ('عِنْوَانُه', ['dropped A'])] whisper=0.310 lively=16.3
+   => BEST bad=1 [(5, 'عِنْوَانُه', ['I->A (unclear)', 'dropped A'])] whisper=0.034 (8 takes)  <-- CHECK
+      say: سَبَع مَرَّات؟ وَاضِح إِنُّه حَافِظ عِنْوَانُه!
+      heard: سبع مرات واضح أنه حفظ عنوانه
+      phones: s a b a m ɔ r ɔ t w ɔ d ɛ ɬ ɪ n ɔ x ɔ f ə z aɪ n w əɪ n ʊ
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.208
