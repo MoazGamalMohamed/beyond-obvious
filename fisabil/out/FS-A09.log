@@ -285,3 +285,64 @@ loading VoiceTut + Whisper + phoneme model...
       heard: ده حصل بجد واحد بدلته وخرته أغم عليه ولما الهوى رجع فق
       phones: d a x ɔ s ɔ l b ə ɡ a d w a ħ ɛ d b a d l i t u x ɔ r t aʊ u r m aː l iː w a l a m a l h aʊ a r ɡ a f ɛ
 TOTAL dur 17.91 s | lines with vowel issues: 1 | worst whisper 0.159
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13151.84it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6373.64it/s]
+[4] P/Mohammed: ده حصل في تجربة بجد… بدلة واحد خرج منها الهوا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35100.16it/s]
+     take 1: bad=0 [] whisper=0.070 lively=13.8
+     take 2: bad=0 [] whisper=0.047 lively=13.5
+   => BEST bad=0 [] whisper=0.07 (2 takes)
+      say: دَه حَصَل فِي تَجْرُبَة بِجَدّ. بَدْلَة وَاحِد خَرَج مِنْهَا الهَوَا.
+      heard: دا حصل في تجربة بجد بدل واحد خرج منها الهوة
+      phones: d a ħ a s ɔ l f iː t a ɡ r u b a b i ɡ a d b a d l a w a ħ e d x ɔ r ɔ ɡ m i n h ɛ l h aʊ w a
+[5] P/Mohammed: غاب عن الوعي… وفاق أول ما الهوا دخل البدلة.
+     take 1: bad=1 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.203 lively=14.1
+     take 2: bad=3 [('الوَعْي', ['extra vowel A']), ('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('الهَوَا', ['dropped A'])] whisper=0.203 lively=14.3
+     take 3: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['dropped I'])] whisper=0.000 lively=13.0
+     take 4: bad=2 [('أَوِّل', ['I->A (unclear)', 'extra vowel A']), ('الهَوَا', ['dropped A'])] whisper=0.228 lively=12.6
+     take 5: bad=1 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.203 lively=13.4
+     take 6: bad=2 [('أَوِّل', ['I->A (unclear)', 'extra vowel A']), ('البَدْلَة', ['extra vowel A'])] whisper=0.228 lively=13.8
+     take 7: bad=5 [('الوَعْي', ['extra vowel A']), ('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)']), ('دَخَل', ['dropped A*']), ('البَدْلَة', ['extra vowel A'])] whisper=0.203 lively=14.2
+     take 8: bad=3 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['extra vowel A']), ('دَخَل', ['dropped A*'])] whisper=0.228 lively=13.6
+   => BEST bad=1 [(3, 'وِفَاق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.203 (8 takes)  <-- CHECK
+      say: غَاب عَن الوَعْي. وِفَاق أَوِّل مَا الهَوَا دَخَل البَدْلَة.
+      heard: غاب عن الوعي وفق أول ملها دخل البدلة
+      phones: r ɛ b a n d ə l w a w uː f ɔ q aʊ i l m a l h aʊ a d a x a l i l b a d l a
+TOTAL dur 20.15 s | lines with vowel issues: 1 | worst whisper 0.203
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7761.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5990.14it/s]
+[5] P/Mohammed: غاب عن الوعي… وفاق أول ما الهوا دخل البدلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43592.14it/s]
+     take 1: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['dropped A', 'dropped I'])] whisper=0.077 lively=12.7
+     take 2: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)'])] whisper=0.203 lively=16.5
+     take 3: bad=4 [('الوَعْي', ['extra vowel A']), ('وِفَاق', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('أَوِّل', ['dropped I']), ('البَدْلَة', ['extra vowel A'])] whisper=0.228 lively=15.5
+     take 4: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->U (unclear)', 'extra vowel A'])] whisper=0.203 lively=13.0
+     take 5: bad=2 [('أَوِّل', ['I->A (unclear)']), ('البَدْلَة', ['extra vowel A'])] whisper=0.103 lively=14.7
+     take 6: bad=4 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)', 'extra vowel A']), ('دَخَل', ['dropped A*']), ('البَدْلَة', ['extra vowel A'])] whisper=0.077 lively=14.1
+     take 7: bad=2 [('الوَعْي', ['extra vowel A']), ('أَوِّل', ['I->A (unclear)'])] whisper=0.026 lively=13.3
+     take 8: bad=3 [('عَن', ['extra vowel A']), ('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)'])] whisper=0.254 lively=14.8
+   => BEST bad=2 [(4, 'أَوِّل', ['I->A (unclear)']), (8, 'البَدْلَة', ['extra vowel A'])] whisper=0.103 (8 takes)  <-- CHECK
+      say: غَاب عن الوَعْي. وِفَاق أول ما الهَوَا دخل البدلة.
+      heard: غاب عن الواعي وفق أول ملهو دخل البدلة
+      phones: v ɛ b a n l w aː w u f ɔ ʔ aʊ uː a l m a l h aʊ w a d a χ a l i a l b a d l a
+TOTAL dur 20.11 s | lines with vowel issues: 1 | worst whisper 0.136
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8789.44it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6288.22it/s]
+[5] P/Mohammed: غاب عن الوعي… وفاق أول ما الهوا دخل البدلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45181.40it/s]
+     take 1: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)'])] whisper=0.077 lively=16.9
+     take 2: bad=3 [('الوَعْي', ['extra vowel A']), ('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)'])] whisper=0.203 lively=11.4
+     take 3: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->U (unclear)'])] whisper=0.203 lively=14.4
+     take 4: bad=3 [('غَاب', ['interdental th/dh (not Egyptian)']), ('وِفَاق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)'])] whisper=0.228 lively=12.9
+     take 5: bad=2 [('غَاب', ['dropped A*']), ('وِفَاق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.077 lively=13.9
+     take 6: bad=3 [('الوَعْي', ['extra vowel A']), ('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('دَخَل', ['dropped A*'])] whisper=0.203 lively=14.0
+     take 7: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['dropped I'])] whisper=0.103 lively=17.4
+     take 8: bad=2 [('وِفَاق', ['MSA q (Egyptian says a glottal stop)']), ('أَوِّل', ['I->A (unclear)', 'extra vowel A'])] whisper=0.151 lively=13.4
+   => BEST bad=2 [(3, 'وِفَاق', ['MSA q (Egyptian says a glottal stop)']), (4, 'أَوِّل', ['dropped I'])] whisper=0.103 (8 takes)  <-- CHECK
+      say: غَاب عَن الوعي. وِفَاق أول ما الهوا دخل البدلة.
+      heard: غاب عن الوعي وتفاق أول ملهو دخل البدلة
+      phones: v ɛ b a n e l w a h w y t f ɔ q a w u n m a l h aʊ w a d a x a l ə l b a d l
+TOTAL dur 19.8 s | lines with vowel issues: 1 | worst whisper 0.136
