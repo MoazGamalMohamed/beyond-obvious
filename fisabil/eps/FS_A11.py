@@ -7,11 +7,11 @@ _m, _c = music("Carefree")
 EP = dict(code="FS-A11", kind="لو", title="لو سُقت عربية للقمر من غير ما تقف… توصل إمتى؟ 🚗",
           hook="لو سُقت عربية للقمر؟", music=_m, credit=_c, lines=lines(
     ("E", "هروح القمر بالعربية… بسرعة مِيَّة على طول!"),
-    ("P", "من غير ما تقف ولا مرة… هتاخد أكتر من خمس شهور."),
+    ("P", "من غير ما تقف أبدًا… هتاخد أكتر من خمس شهور."),
     ("E", "خمس شهور؟! طب والشمس؟"),
     ("P", "الشمس؟ حوالي مِيَّة وسبعين سنة."),
     ("P", "يعني أحفاد أحفادك هما اللي هيوصلوا."),
-    ("E", "خلاص… هاخد سندوتشات كتير!"),
+    ("E", "خلاص… هاخد أكل كتير معايا!"),
 ))
 HEADER = "لو سُقت عربية للقمر؟"
 TAIL = 1.4
@@ -29,7 +29,7 @@ BEATS = [
          P("1f697", w="حوالي", x=320, y=760, size=220, anim="fly")], number=("١٧٠ سنة", "مية", 540, 330, 120)),
     dict(shot="scene", bg="sky", who="P", props=[P("1f474", w="أحفاد", x=360, y=700, size=260, anim="bob"),
          P("1f476", w="أحفادك", x=740, y=720, size=220, anim="bob")]),
-    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("سندوتشات!", "سندوتشات"),
-         props=[P("1f96a", w="سندوتشات", x=820, y=560, size=220, anim="bob")], end_sfx="boing"),
+    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("أكل كتير!", "أكل"),
+         props=[P("1f96a", w="معايا", x=820, y=560, size=220, anim="bob")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
