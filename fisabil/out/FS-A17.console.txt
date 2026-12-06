@@ -13,22 +13,10 @@
    line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
    line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
    line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
-   line 5 E: vowels [[7, 'صَفْقَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.047 | lively 23.2 | 2.85s
-[FS-A17] lines [5] not clean yet -> another round
-  $ fisabil_vo.py FS-A17 8 5
-   line 0 E: vowels OK | words 0.168 | lively 13.0 | 2.56s
-   line 1 P: vowels OK | words 0.0 | lively 15.6 | 3.95s
-   line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
-   line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
-   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
-   line 5 E: vowels [[5, 'كُلّ', ['extra vowel A', 'extra vowel I']]] | words 0.166 | lively 22.0 | 2.91s
-[FS-A17] lines [5] not clean yet -> another round
-  $ fisabil_vo.py FS-A17 8 5
-   line 0 E: vowels OK | words 0.168 | lively 13.0 | 2.56s
-   line 1 P: vowels OK | words 0.0 | lively 15.6 | 3.95s
-   line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
-   line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
-   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
-   line 5 E: vowels [[6, 'سَنْتِين', ['extra vowel A']]] | words 0.19 | lively 15.4 | 2.92s
-[FS-A17] lines [5] not clean yet -> stop
-[FS-A17] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A17 fix
+   line 5 E: vowels OK | words 0.13 | lively 23.2 | 3.08s
+  $ fs_words.py FS-A17
+  $ fs_story.py FS-A17 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4
+  $ fs_story.py FS-A17 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/cover.png
+  $ fs_story.py FS-A17 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/qa_sheet.png
+[FS-A17] QA: 20.7s, -14.2 LUFS
+[FS-A17] done in 14.2 min
