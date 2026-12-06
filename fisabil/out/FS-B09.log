@@ -1,0 +1,170 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 24180.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11826.07it/s]
+[0] E/Mariam: ليه وشي بيحمر كده… لما حد يمدحني؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34344.35it/s]
+     take 1: bad=2 [('بِيِحْمَرّ', ['dropped I*', 'dropped A*']), ('كِدَه', ['dropped I', 'dropped A'])] whisper=0.537 lively=16.8
+     take 2: bad=2 [('بِيِحْمَرّ', ['dropped I*', 'I->O (unclear)']), ('كِدَه', ['dropped I', 'dropped A'])] whisper=0.290 lively=26.3
+     take 3: bad=2 [('بِيِحْمَرّ', ['dropped I*', 'extra vowel A']), ('لَمَّا', ['dropped A'])] whisper=0.161 lively=21.0
+     take 4: bad=2 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)', 'extra vowel I']), ('كِدَه', ['dropped A'])] whisper=0.408 lively=21.1
+     take 5: bad=1 [('حَدّ', ['dropped A'])] whisper=0.194 lively=16.9
+     take 6: bad=1 [('كِدَه', ['dropped A'])] whisper=0.129 lively=16.1
+     take 7: bad=2 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)']), ('لَمَّا', ['dropped A'])] whisper=0.161 lively=12.2
+     take 8: bad=0 [] whisper=0.097 lively=27.1
+   => BEST bad=0 [] whisper=0.097 (8 takes)
+      say: لِيه وِشِّي بِيِحْمَرّ كِدَه. لَمَّا حد يمدحني؟
+      heard: ليو الشي بيحمر كده لما حد يمدحني
+      phones: l i w s s iː b i ħ m a r k i d a l a m a ħ a d iː m d a χ m iː
+[1] P/Mohammed: ده الأدرينالين… بيوسّع عروق وشك، فالدم يجري فيها.
+     take 1: bad=1 [('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.228 lively=14.6
+     take 2: bad=1 [('عُرُوق', ['U->W (vowel heard as consonant)'])] whisper=0.606 lively=17.0
+     take 3: bad=3 [('بِيْوَسَّع', ['dropped I*', 'dropped A']), ('عُرُوق', ['dropped U']), ('فِيهَا', ['interdental th/dh (not Egyptian)'])] whisper=0.417 lively=15.3
+     take 4: bad=2 [('بِيْوَسَّع', ['dropped A']), ('عُرُوق', ['dropped U'])] whisper=0.344 lively=12.2
+     take 5: bad=3 [('بِيْوَسَّع', ['dropped A']), ('عُرُوق', ['dropped U']), ('فَالدَّمّ', ['extra vowel I'])] whisper=0.322 lively=14.1
+     take 6: bad=2 [('بِيْوَسَّع', ['dropped A']), ('عُرُوق', ['dropped U'])] whisper=0.300 lively=10.8
+     take 7: bad=2 [('بِيْوَسَّع', ['dropped I*']), ('عُرُوق', ['U->W (vowel heard as consonant)'])] whisper=0.394 lively=14.7
+     take 8: bad=1 [('عُرُوق', ['U->W (vowel heard as consonant)'])] whisper=0.417 lively=14.3
+   => BEST bad=1 [(6, 'يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.228 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيْوَسَّع عُرُوق وِشَّك، فَالدَّمّ يِجْرِي فِيهَا.
+      heard: دل أدرنلين بوسع عروق والشك فالدم يجري فيها
+      phones: d a l a d r iː n a l iː m b iː w a s s aː o r uː w i ʃ a k f a d a m m i j ɡ ɹ i f iː h a
+[2] E/Mariam: طب ليه وشي بالذات؟
+     take 1: bad=0 [] whisper=0.594 lively=15.8
+     take 2: bad=0 [] whisper=0.594 lively=26.4
+     take 3: bad=0 [] whisper=0.712 lively=14.7
+     take 4: bad=0 [] whisper=0.653 lively=21.5
+     take 5: bad=0 [] whisper=0.829 lively=16.9
+     take 6: bad=0 [] whisper=0.829 lively=22.4
+     take 7: bad=0 [] whisper=0.829 lively=12.3
+     take 8: bad=0 [] whisper=0.594 lively=16.8
+   => BEST bad=0 [] whisper=0.594 (8 takes)  <-- CHECK
+      say: طَب لِيه وِشِّي بِالذَّات؟
+      heard: طبلي وشي بزيت
+      phones: t a b l i w i ʃ i b i z e
+[3] P/Mohammed: عروق الوش بتتوسع مع الأدرينالين… وعروق باقي الجسم بتضيق.
+     take 1: bad=3 [('عُرُوق', ['U->A (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.101 lively=17.1
+     take 2: bad=4 [('عُرُوق', ['dropped U', 'MSA q (Egyptian says a glottal stop)']), ('بِتِتْوَسَّع', ['extra vowel U']), ('وِعُرُوق', ['dropped U']), ('بِتْضِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.139 lively=17.3
+     take 3: bad=5 [('عُرُوق', ['dropped U']), ('الوِشّ', ['dropped I']), ('وِعُرُوق', ['dropped U']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['extra vowel U'])] whisper=0.244 lively=18.1
+     take 4: bad=3 [('عُرُوق', ['U->A (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['I->J (vowel heard as consonant)', 'extra vowel U'])] whisper=0.139 lively=15.4
+     take 5: bad=1 [('وِعُرُوق', ['dropped U'])] whisper=0.120 lively=14.6
+     take 6: bad=2 [('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.302 lively=18.4
+     take 7: bad=2 [('عُرُوق', ['U->A (unclear)']), ('الوِشّ', ['extra vowel e'])] whisper=0.182 lively=17.5
+     take 8: bad=4 [('عُرُوق', ['dropped U']), ('الوِشّ', ['I->U (unclear)']), ('بِتِتْوَسَّع', ['extra vowel A']), ('بِتْضِيق', ['extra vowel A'])] whisper=0.220 lively=17.6
+   => BEST bad=1 [(5, 'وِعُرُوق', ['dropped U'])] whisper=0.12 (8 takes)  <-- CHECK
+      say: عروق الوش بِتِتْوَسَّع مع الأَدْرِينَالِين. وعروق باقي الجسم بِتْضِيق.
+      heard: عروق الوشب تتوسع مع الأدرينالين وعروق بقى الجسم بالضيق
+      phones: o r uː i l w i ʃ ʃ y b i t i t w a s s aː m aː l e d r iː n a l iː n w a r uː b e i ɡ e s m i b i d iː
+[4] P/Mohammed: والغريبة إن الإنسان هو الكائن الوحيد اللي بيحمر من الكسوف.
+     take 1: bad=0 [] whisper=0.036 lively=15.0
+     take 2: bad=1 [('بِيِحْمَرّ', ['extra vowel A'])] whisper=0.000 lively=13.8
+     take 3: bad=1 [('بِيِحْمَرّ', ['I->A (unclear)'])] whisper=0.018 lively=13.9
+     take 4: bad=3 [('وِالغَرِيبَة', ['dropped A*']), ('الكَائِن', ['dropped A', 'dropped I']), ('بِيِحْمَرّ', ['dropped I*'])] whisper=0.175 lively=15.8
+     take 5: bad=1 [('بِيِحْمَرّ', ['dropped I*'])] whisper=0.018 lively=16.4
+     take 6: bad=2 [('الإِنْسَان', ['A->U']), ('الوَحِيد', ['extra vowel U'])] whisper=0.086 lively=16.6
+     take 7: bad=0 [] whisper=0.000 lively=15.7
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: والغريبة إِنّ الإنسان هُوَّ الكَائِن الوَحِيد اللِّي بِيِحْمَرّ من الكُسُوف.
+      heard: والغريبة إن الإنسان هو الكائن الوحيد اللي بيحمر من الكسوف
+      phones: w u a l ɣ a r iː b a i n n a l ʔ i n s e n h uː w a l k ɛ ʔ i n i l w a ħ iː d i l l iː b i m a r r m i n a l k u s uː f
+[5] E/Mariam: يعني القطة اللي كسرت الكوباية… مش مكسوفة خالص؟!
+     take 1: bad=2 [('كَسَرِت', ['dropped I']), ('خَالِص', ['I->Y (unclear)'])] whisper=0.023 lively=21.7
+     take 2: bad=0 [] whisper=0.023 lively=24.1
+     take 3: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('كَسَرِت', ['dropped I'])] whisper=0.320 lively=27.4
+     take 4: bad=1 [('خَالِص', ['dropped I'])] whisper=0.153 lively=21.4
+     take 5: bad=1 [('القُطَّة', ['dropped U'])] whisper=0.459 lively=26.6
+     take 6: bad=1 [('خَالِص', ['I->A (unclear)'])] whisper=0.519 lively=21.4
+     take 7: bad=1 [('خَالِص', ['I->A (unclear)'])] whisper=0.436 lively=23.6
+     take 8: bad=1 [('الكُبَّايَة', ['dropped A'])] whisper=0.107 lively=21.7
+   => BEST bad=0 [] whisper=0.023 (8 takes)
+      say: يَعْنِي القُطَّة اللِّي كسرت الكُبَّايَة. مِش مَكْسُوفَة خالص؟
+      heard: يعني القطة اللي كسرت الكباية مش مكسوفة خالص
+      phones: j a n i k o t a l iː k a s a r i t e k u b eː j e m i ʃ m a k s u f a x a l i s
+TOTAL dur 20.42 s | lines with vowel issues: 2 | worst whisper 0.594
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14724.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10782.69it/s]
+[1] P/Mohammed: ده الأدرينالين… بيوسّع عروق وشك، فالدم يجري فيها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45048.63it/s]
+     take 1: bad=1 [('عُرُوق', ['dropped U'])] whisper=0.272 lively=14.0
+     take 2: bad=1 [('عُرُوق', ['dropped U'])] whisper=0.250 lively=12.7
+     take 3: bad=3 [('بِيْوَسَّع', ['dropped I*', 'dropped A']), ('عُرُوق', ['dropped U']), ('وِشَّك', ['dropped A'])] whisper=0.372 lively=14.4
+     take 4: bad=2 [('عُرُوق', ['dropped U']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.322 lively=13.9
+     take 5: bad=1 [('فَالدَّمّ', ['extra vowel I'])] whisper=0.417 lively=17.7
+     take 6: bad=2 [('عُرُوق', ['dropped U']), ('وِشَّك', ['dropped A'])] whisper=0.161 lively=11.5
+     take 7: bad=1 [('عُرُوق', ['dropped U'])] whisper=0.511 lively=13.5
+     take 8: bad=1 [('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.300 lively=13.5
+   => BEST bad=1 [(3, 'عُرُوق', ['dropped U'])] whisper=0.25 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيْوَسَّع عروق وِشَّك، فَالدَّمّ يِجْرِي فِيهَا.
+      heard: دل أدر نلين بوسع عروق و الشك فالدم يجري فيها
+      phones: d ɛ l e d r iː n a l iː n b iː w a s s aː r uː w i ʃ a k f a d a m j eː ɡ r i f iː h a
+[2] E/Mariam: طب ليه وشي بالذات؟
+     take 1: bad=0 [] whisper=0.594 lively=18.7
+     take 2: bad=0 [] whisper=0.653 lively=23.3
+     take 3: bad=0 [] whisper=0.653 lively=17.2
+     take 4: bad=0 [] whisper=0.653 lively=18.9
+     take 5: bad=0 [] whisper=0.594 lively=17.4
+     take 6: bad=0 [] whisper=0.712 lively=23.3
+     take 7: bad=0 [] whisper=0.594 lively=22.2
+     take 8: bad=0 [] whisper=0.771 lively=19.9
+   => BEST bad=0 [] whisper=0.594 (8 takes)  <-- CHECK
+      say: طَب لِيه وِشِّي بِالذَّات؟
+      heard: طبلي وشي بزيت؟
+      phones: t ɔ b l e w y ʃ i b i z ɛ t
+[3] P/Mohammed: عروق الوش بتتوسع مع الأدرينالين… وعروق باقي الجسم بتضيق.
+     take 1: bad=3 [('عُرُوق', ['U->A (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['I->A (unclear)', 'I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.120 lively=15.8
+     take 2: bad=3 [('عُرُوق', ['dropped U']), ('الوِشّ', ['I->A (unclear)', 'extra vowel A']), ('وِعُرُوق', ['dropped U'])] whisper=0.163 lively=15.7
+     take 3: bad=5 [('الوِشّ', ['I->A (unclear)']), ('بِتِتْوَسَّع', ['dropped I*', 'extra vowel A']), ('وِعُرُوق', ['dropped U']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.163 lively=15.3
+     take 4: bad=5 [('عُرُوق', ['dropped U']), ('بِتِتْوَسَّع', ['extra vowel A']), ('الأَدْرِينَالِين', ['extra vowel I']), ('وِعُرُوق', ['extra vowel A']), ('بِتْضِيق', ['extra vowel U'])] whisper=0.220 lively=27.9
+     take 5: bad=3 [('عُرُوق', ['U->A (unclear)']), ('وِعُرُوق', ['dropped U']), ('بِتْضِيق', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.240 lively=14.1
+     take 6: bad=5 [('عُرُوق', ['U->A (unclear)']), ('الوِشّ', ['I->A (unclear)']), ('وِعُرُوق', ['dropped U']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['I->U (unclear)'])] whisper=0.139 lively=17.7
+     take 7: bad=4 [('عُرُوق', ['U->A (unclear)']), ('بِتِتْوَسَّع', ['I->A (unclear)', 'extra vowel A']), ('وِعُرُوق', ['dropped U']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.302 lively=14.6
+     take 8: bad=5 [('عُرُوق', ['U->W (vowel heard as consonant)']), ('الوِشّ', ['extra vowel e']), ('وِعُرُوق', ['dropped U']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.182 lively=16.4
+   => BEST bad=3 [(0, 'عُرُوق', ['U->A (unclear)']), (6, 'بَاقِي', ['MSA q (Egyptian says a glottal stop)']), (8, 'بِتْضِيق', ['I->A (unclear)', 'I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.12 (8 takes)  <-- CHECK
+      say: عُرُوق الوِشّ بِتِتْوَسَّع مَعَ الأَدْرِينَالِين. وِعُرُوق بَاقِي الجِسْم بِتْضِيق.
+      heard: عروق الوشب تتوسع مع الأدرينالين وعروق باقي الجسم بالضيق
+      phones: ɑ r uː ʔ l w e ʃ ʃ y b i t i t w a s s aː m aː l ʔ e d r i n a l iː n w u r uː b ɑ q i l ɡ i s m a d u d uː q
+TOTAL dur 20.55 s | lines with vowel issues: 2 | worst whisper 0.594
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12655.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11913.58it/s]
+[1] P/Mohammed: ده الأدرينالين… بيوسّع عروق وشك، فالدم يجري فيها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30653.35it/s]
+     take 1: bad=1 [('عُرُوق', ['dropped U'])] whisper=0.467 lively=12.0
+     take 2: bad=1 [('عُرُوق', ['dropped U'])] whisper=0.272 lively=12.7
+     take 3: bad=2 [('بِيْوَسَّع', ['dropped I*', 'dropped A']), ('عُرُوق', ['dropped U'])] whisper=0.233 lively=14.5
+     take 4: bad=2 [('بِيْوَسَّع', ['A->O']), ('عُرُوق', ['dropped U'])] whisper=0.417 lively=16.8
+     take 5: bad=1 [('عُرُوق', ['dropped U'])] whisper=0.183 lively=12.2
+     take 6: bad=2 [('بِيْوَسَّع', ['dropped A']), ('عُرُوق', ['dropped U'])] whisper=0.344 lively=12.6
+     take 7: bad=1 [('عُرُوق', ['U->W (vowel heard as consonant)', 'dropped U'])] whisper=0.350 lively=12.0
+     take 8: bad=1 [('عُرُوق', ['dropped U', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.322 lively=16.0
+   => BEST bad=1 [(3, 'عُرُوق', ['dropped U'])] whisper=0.183 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بيوسع عُرُوق وشك، فَالدَّمّ يِجْرِي فِيهَا.
+      heard: دلأدرينلين بوسع عرق وشك فالدم يجري فيها
+      phones: d a l ʔ a d ɹ iː n a l iː n b iː w a s s aː r uː w i ʃ a k f a d a m iː ɡ ɹ i f iː h a
+[2] E/Mariam: طب ليه وشي بالذات؟
+     take 1: bad=0 [] whisper=0.653 lively=16.0
+     take 2: bad=0 [] whisper=0.888 lively=20.2
+     take 3: bad=0 [] whisper=0.594 lively=12.3
+     take 4: bad=1 [('بِالذَّات', ['A->I'])] whisper=0.594 lively=18.8
+     take 5: bad=0 [] whisper=0.653 lively=12.3
+     take 6: bad=0 [] whisper=0.771 lively=25.7
+     take 7: bad=0 [] whisper=0.653 lively=8.7
+     take 8: bad=0 [] whisper=0.888 lively=29.2
+   => BEST bad=0 [] whisper=0.594 (8 takes)  <-- CHECK
+      say: طَب لِيه وِشِّي بِالذَّات؟
+      heard: طبلي وشي بزيت
+      phones: t ɔ b l e w i ʃ ʃ i b e z e t
+[3] P/Mohammed: عروق الوش بتتوسع مع الأدرينالين… وعروق باقي الجسم بتضيق.
+     take 1: bad=4 [('عُرُوق', ['dropped U']), ('وِعُرُوق', ['dropped U']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.101 lively=13.5
+     take 2: bad=2 [('عُرُوق', ['dropped U']), ('وِعُرُوق', ['dropped U'])] whisper=0.081 lively=15.7
+     take 3: bad=4 [('عُرُوق', ['U->A (unclear)']), ('الوِشّ', ['I->U (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.182 lively=15.1
+     take 4: bad=4 [('عُرُوق', ['U->A (unclear)']), ('الأَدْرِينَالِين', ['dropped A*']), ('وِعُرُوق', ['dropped U']), ('بِتْضِيق', ['extra vowel U'])] whisper=0.244 lively=14.9
+     take 5: bad=3 [('عُرُوق', ['U->A (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('بِتْضِيق', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.220 lively=15.4
+     take 6: bad=4 [('عُرُوق', ['U->A (unclear)']), ('بِتِتْوَسَّع', ['extra vowel A']), ('وِعُرُوق', ['dropped U']), ('بِتْضِيق', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.182 lively=18.6
+     take 7: bad=2 [('الوِشّ', ['I->U (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.201 lively=15.0
+     take 8: bad=4 [('عُرُوق', ['dropped U']), ('بِتِتْوَسَّع', ['extra vowel A']), ('وِعُرُوق', ['dropped U']), ('بِتْضِيق', ['I->A (unclear)'])] whisper=0.081 lively=27.0
+   => BEST bad=2 [(0, 'عُرُوق', ['dropped U']), (5, 'وِعُرُوق', ['dropped U'])] whisper=0.081 (8 takes)  <-- CHECK
+      say: عروق الوِشّ بِتِتْوَسَّع مَعَ الأَدْرِينَالِين. وعروق باقي الجِسْم بتضيق.
+      heard: عروق الوشش بتتوسع مع الأدرينالين وعروق باقي الجسم بالديق
+      phones: r uː ʔ i l w i ʃ ʃ b i t i t w a s s aː m aː l ʔ a d r iː n e l iː n w a r uː b e ʔ i ɡ i s m i b i d iː
+TOTAL dur 20.59 s | lines with vowel issues: 2 | worst whisper 0.594

@@ -1,0 +1,27 @@
+[FS-A24] check OK (6 lines)
+[FS-A24] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A24 8 0,1,2,3,4,5
+   line 0 E: vowels [[3, 'اِتْحَوِّل', ['dropped I*']]] | words 0.097 | lively 18.9 | 2.2s
+   line 1 P: vowels OK | words 0.04 | lively 15.6 | 2.59s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.64s
+   line 3 P: vowels [[0, 'أَيْنِشْتَايْن', ['I->O (unclear)', 'dropped A']], [4, 'نَفْسَهَا', ['A->O']]] | words 0.143 | lively 14.8 | 4.38s
+   line 4 P: vowels [[8, 'بِتِطْلَع', ['I->U (unclear)']], [9, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.056 | lively 14.0 | 4.45s
+   line 5 E: vowels OK | words 0.147 | lively 24.1 | 3.1s
+[FS-A24] lines [0, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A24 8 0,3,4
+   line 0 E: vowels OK | words 0.065 | lively 15.9 | 2.2s
+   line 1 P: vowels OK | words 0.04 | lively 15.6 | 2.59s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.64s
+   line 3 P: vowels [[1, 'قَال', ['MSA q (Egyptian says a glottal stop)']], [7, 'وِكِتِير', ['dropped I']]] | words 0.185 | lively 14.6 | 4.29s
+   line 4 P: vowels [[9, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.21 | lively 14.4 | 4.59s
+   line 5 E: vowels OK | words 0.147 | lively 24.1 | 3.1s
+[FS-A24] lines [3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A24 8 3,4
+   line 0 E: vowels OK | words 0.065 | lively 15.9 | 2.2s
+   line 1 P: vowels OK | words 0.04 | lively 15.6 | 2.59s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.64s
+   line 3 P: vowels [[0, 'أَيْنِشْتَايْن', ['extra vowel O']], [1, 'قَال', ['MSA q (Egyptian says a glottal stop)']], [7, 'وِكِتِير', ['dropped I']]] | words 0.224 | lively 14.1 | 4.41s
+   line 4 P: vowels [[8, 'بِتِطْلَع', ['I->U (unclear)', 'I->A (unclear)']], [9, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.037 | lively 14.6 | 4.72s
+   line 5 E: vowels OK | words 0.147 | lively 24.1 | 3.1s
+[FS-A24] lines [3, 4] not clean yet -> stop
+[FS-A24] lines [3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A24 fix
