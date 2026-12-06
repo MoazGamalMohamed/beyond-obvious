@@ -8,7 +8,7 @@ _m, _c = music("Monkeys_Spinning_Monkeys")
 EP = dict(code="FS-B09", kind="ليه", title="ليه وشك بيحمر لما تتكسف؟ 😳",
           hook="ليه وشك بيحمر؟", music=_m, credit=_c, lines=lines(
     ("E", "ليه وشي بيحمر كده… لما حد يمدحني؟"),
-    ("P", "ده الأدرينالين… بيخلّي الدم يجري لوشك."),
+    ("P", "ده الأدرينالين… بيخلّي الدم يجري في وشك."),
     ("E", "طب اشمعنى وشي؟!"),
     ("P", "الأدرينالين بيفتح سكة الدم في وشك… وفي باقي جسمك العكس."),
     ("P", "والغريبة إن الإنسان هو الكائن الوحيد اللي بيحمر من الكسوف."),
@@ -21,7 +21,7 @@ PIN = "آخر مرة وشك احمر كانت إمتى؟ 😳👇"
 BEATS = [
     dict(shot="hook", who="E", mood="happy", sticker=("وشي احمر!", "وشي", 540, 560), char={"blush": 1.0},
          props=[P("1f633", w="بيحمر", x=820, y=560, size=220, anim="pulse")]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1f633", w="لوشك", x=420, y=680, size=300, anim="pulse"),
+    dict(shot="scene", bg="sky", who="P", props=[P("1f633", w="وشك", x=420, y=680, size=300, anim="pulse"),
          P("2764_fe0f", w="الدم", x=780, y=640, size=200, anim="pulse")], labels=[("أدرينالين", "الأدرينالين", 540, 360)]),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("اشمعنى وشي؟", "اشمعنى"),
          props=[P("1f914", w=0, x=820, y=560, size=200, anim="bob")]),
