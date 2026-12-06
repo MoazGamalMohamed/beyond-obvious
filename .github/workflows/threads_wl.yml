@@ -1,0 +1,52 @@
+name: Threads — What If Lab (teaser cross-post)
+
+# What If Lab ONLY (@whatiflab_moaz). Two teasers/day mirror WL's two daily reels.
+# Posts only reels already live on Instagram. No-ops until THREADS_TOKEN_WL is set.
+
+on:
+  schedule:
+    - cron: "35 15 * * *"     # 15:35 UTC — ~35 min after WL IG slot A (15:00)
+    - cron: "35 21 * * *"     # 21:35 UTC — ~35 min after WL IG slot B (21:00)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-post-wl
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Post What If Lab Threads teaser
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_WL }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_PAGE_ID: "1484071088120232"
+          SCHEDULE_FILE: "schedule_whatiflab.json"
+          IG_STATE_FILE: "state_ig_wl.json"
+          STATE_FILE: "state_threads_wl.json"
+          BRAND: "What If Lab"
+        run: python post_threads.py
+      - name: Save state
+        run: |
+          git config user.name "whatiflab-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state_threads_wl.json || true
+          git commit -m "update what if lab threads state" || echo "no changes"
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "state pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: state push failed after retries"; exit 1; }

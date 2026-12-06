@@ -1,0 +1,32 @@
+name: Threads cross-post guard (backstop)
+
+# WHY: the per-brand threads_*.yml posters rely on GitHub SCHEDULED crons, which
+# GitHub silently skips/drops under load (same failure that made IG fall behind
+# on 2026-11-30). This backstop re-dispatches all four brand posters every 6h.
+# Each poster is idempotent (Threads state + live duplicate guard) and serialized
+# by its own concurrency group (threads-post-*), so re-dispatching can never
+# double-post — a run with nothing new simply no-ops.
+
+on:
+  schedule:
+    - cron: "50 */6 * * *"    # every 6h at :50 (offset from the posters' slots)
+  workflow_dispatch: {}
+
+permissions:
+  actions: write              # to dispatch the threads_*.yml posters
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Re-dispatch all brand Threads posters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in threads_bo.yml threads_wl.yml threads_iz.yml threads_fs.yml; do
+            echo "dispatch $wf"
+            gh workflow run "$wf" --ref main || echo "  (dispatch failed for $wf; continuing)"
+          done

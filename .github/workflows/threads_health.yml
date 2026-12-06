@@ -1,0 +1,59 @@
+name: Threads token health (weekly)
+
+# Threads long-lived tokens last ~60 days. This weekly check verifies each
+# brand's token still works (and, if THREADS_APP_SECRET is set, how many days
+# until it expires) and raises a GitHub Actions warning when one is missing,
+# broken, or nearing expiry — so moaz gets an early heads-up to refresh it
+# (python threads_token.py refresh ...; see THREADS_SETUP.md). It never handles
+# or prints token values and always exits 0, so it can't fail or leak anything.
+#
+# One job with a step per brand (secrets are NOT available in strategy.matrix,
+# but step-level env resolves them fine). continue-on-error so one brand's check
+# never stops the others.
+
+on:
+  schedule:
+    - cron: "15 6 * * 1"      # Mondays 06:15 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Beyond Obvious
+        continue-on-error: true
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_BO }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          BRAND: "Beyond Obvious"
+        run: python threads_health.py
+      - name: What If Lab
+        continue-on-error: true
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_WL }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          BRAND: "What If Lab"
+        run: python threads_health.py
+      - name: Idiom Zoo
+        continue-on-error: true
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_IZ }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          BRAND: "Idiom Zoo"
+        run: python threads_health.py
+      - name: Fi Sabil Al-Ilm
+        continue-on-error: true
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_FS }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          BRAND: "Fi Sabil Al-Ilm"
+        run: python threads_health.py
