@@ -262,3 +262,30 @@ loading VoiceTut + Whisper + phoneme model...
       heard: قصوصتي أنا؟ لا لا دا مش أنا
       phones: b s uː s t iː ʔ a n a l a ʔ l a ʔ d a m i ʃ ʔ a n a
 TOTAL dur 17.9 s | lines with vowel issues: 1 | worst whisper 0.485
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5600.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 391/527 [00:00<00:00, 3906.06it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4644.88it/s]
+[0] E/Mariam: إيه الصوت ده؟! لأ لأ… ده مش أنا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27220.73it/s]
+     take 1: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.357 lively=23.6
+     take 2: bad=1 [('لَأ', ['dropped A'])] whisper=0.657 lively=15.4
+     take 3: bad=0 [] whisper=0.143 lively=27.9
+     take 4: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.764 lively=21.9
+     take 5: bad=1 [('لَأ', ['dropped A'])] whisper=0.143 lively=24.0
+     take 6: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.729 lively=27.7
+     take 7: bad=3 [('الصُّوت', ['dropped U']), ('لَأ', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.550 lively=25.0
+     take 8: bad=1 [('لَأ', ['dropped A'])] whisper=0.693 lively=29.9
+   => BEST bad=0 [] whisper=0.143 (8 takes)
+      say: إِيه الصُّوت ده؟ لَأ لَأ. دَه مِش أَنَا!
+      heard: الصوت ده لا لا ده مش أنا
+      phones: ʔ i s s uː d a l a l a d a m i ʃ ʔ a n a
+TOTAL dur 17.94 s | lines with vowel issues: 0 | worst whisper 0.2
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23343.29it/s]
+l0 cut 0.07s flow=live nbad=0 pauses=0 | إيه@0.00 | الصوت@0.52 | ده؟!@0.52 | لأ@0.52 | لأ@0.68 | ده@0.99 | مش@1.35 | أنا!@1.43
+l1 cut 0.48s flow=live nbad=0 pauses=0 | ده@0.00 | صوتك@0.00 | الحقيقي@0.46 | اللي@0.88 | الناس@1.20 | بتسمعه@1.54 | كل@2.20 | يوم.@2.34
+l2 cut 0.08s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.20 | بسمع@0.36 | إيه؟!@0.92
+l3 cut 0.28s flow=tight nbad=0 pauses=0 | إنت@0.00 | بتسمع@0.22 | صوتك@0.62 | من@0.90 | جوه@1.04 | من@1.22 | خلال@1.44 | عضم@1.76 | راسك.@2.08
+l4 cut 0.23s flow=live nbad=0 pauses=0 | والعضم@0.00 | بيوصّل@0.63 | الصوت@1.03 | التخين@1.47 | أحسن@1.87 | فبتسمع@2.27 | نَفْسَك@2.92 | أتقل@3.30 | وأحلى.@3.72
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الناس@0.32 | طول@0.58 | عمرها@0.72 | بتسمع@1.02 | الصوت@1.42 | ده@1.84 | ومحدش@1.84 | قالي؟!@2.40
+[FS/FS-B11] 17.76s 1065 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/FS-B11.mp4
