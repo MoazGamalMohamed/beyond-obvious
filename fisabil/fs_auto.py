@@ -214,6 +214,8 @@ def _shot(b):
                     arms=b.get("arms", "up"), sticker=b.get("sticker"), size=b.get("size", 2.0),
                     shake=b.get("shake", 0.3), **b.get("char", {}))
             for p in b.get("props", []):
+                if b.get("sticker"):          # keep the burst sticker (centre, ±330 px) readable: props go to the edges
+                    p = dict(p, x=max(p["x"], 925) if p["x"] >= 540 else min(p["x"], 155), size=min(p["size"], 170))
                 _prop(ctx, s, p)
         else:
             z = 1.0 + 0.05 * ease(prog(lt, 0, s.span)) + kick(lt, s.w(b["kick"]), 0.05) if "kick" in b else \

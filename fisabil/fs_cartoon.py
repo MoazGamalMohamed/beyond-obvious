@@ -639,14 +639,17 @@ def impact_star(ctx, x, y, r, t, t0, col=GOLD, text=None, rot=-0.08, dur=1.2):
     s = max(1e-3, back(d / 0.22) * (1 - 0.15 * prog(d, dur - 0.25, dur)))
     a = 1 - prog(d, dur - 0.2, dur)
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot + 0.05 * math.sin(d * 18)); ctx.scale(s, s)
+    # long text: widen the star (up to 1.75x) and, past that, shrink the text, so it always sits inside the burst
+    tw = ar_surf(text, int(r * 0.42), INK)[1] if text else 0
+    sx = clamp(tw / (1.3 * r), 1.0, 1.75) if text else 1.0
     n = 12
-    ctx.move_to(r, 0)
+    ctx.move_to(r * sx, 0)
     for k in range(1, 2 * n + 1):
         ang = k * math.pi / n; rr = r if k % 2 == 0 else r * 0.72
-        ctx.line_to(rr * math.cos(ang), rr * math.sin(ang) * 0.62)
+        ctx.line_to(rr * math.cos(ang) * sx, rr * math.sin(ang) * 0.62)
     ctx.close_path(); fill_ink(ctx, col, lw=8, a=a)
     if text:
-        ar_draw(ctx, text, 0, 0, int(r * 0.42), INK, alpha=a)
+        ar_draw(ctx, text, 0, 0, int(r * 0.42), INK, alpha=a, scale=min(1.0, 1.3 * r * sx / max(tw, 1)))
     ctx.restore()
 
 
