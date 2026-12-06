@@ -260,3 +260,48 @@ loading VoiceTut + Whisper + phoneme model...
       heard: عددهم اتنين وقنبهم 16 صفر تخيل
       phones: a d a d h u i t ɲ iː n u ɡ e m b o h u m s e t o ʃ o s o f r t e x a j e l
 TOTAL dur 18.83 s | lines with vowel issues: 1 | worst whisper 0.116
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8800.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7348.23it/s]
+[1] P/Mohammed: عددهم كلهم… سبعتاشر خانة، تخيّل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26466.03it/s]
+     take 1: bad=1 [('تَخَيَّل', ['dropped A*'])] whisper=0.105 lively=15.4
+     take 2: bad=2 [('كُلُّهُم', ['extra vowel A']), ('تَخَيَّل', ['dropped A*', 'dropped A*'])] whisper=0.053 lively=23.0
+     take 3: bad=3 [('عَدَدْهُم', ['A->I']), ('كُلُّهُم', ['dropped U']), ('تَخَيَّل', ['dropped A*'])] whisper=0.000 lively=13.7
+     take 4: bad=1 [('عَدَدْهُم', ['dropped A'])] whisper=0.105 lively=17.3
+     take 5: bad=1 [('تَخَيَّل', ['dropped A*'])] whisper=0.361 lively=16.9
+     take 6: bad=0 [] whisper=0.286 lively=15.2
+     take 7: bad=4 [('عَدَدْهُم', ['dropped A']), ('كُلُّهُم', ['dropped U']), ('سَبَعْتَاشَر', ['dropped A*']), ('تَخَيَّل', ['dropped A*', 'dropped A*'])] whisper=0.233 lively=14.9
+     take 8: bad=1 [('عَدَدْهُم', ['A->I'])] whisper=0.000 lively=15.5
+   => BEST bad=0 [] whisper=0.286 (8 takes)  <-- CHECK
+      say: عَدَدْهُم كُلُّهُم. سَبَعْتَاشَر خانة، تَخَيَّل!
+      heard: عددهم كلهم 17 الخين تخيل
+      phones: a d a d h u m k u l u h u m s a b a t a ʃ o r χ e n t a x a j a l
+TOTAL dur 18.43 s | lines with vowel issues: 0 | worst whisper 0.286
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7964.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7238.54it/s]
+[1] P/Mohammed: عددهم كلهم… سبعتاشر خانة، تخيّل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46281.98it/s]
+     take 1: bad=0 [] whisper=0.286 lively=25.3
+     take 2: bad=1 [('كُلُّهُم', ['extra vowel A'])] whisper=0.286 lively=14.8
+     take 3: bad=4 [('عَدَدْهُم', ['dropped A', 'dropped U']), ('كُلُّهُم', ['dropped U', 'dropped U', 'dropped U']), ('سَبَعْتَاشَر', ['dropped A*', 'dropped A*']), ('تَخَيَّل', ['dropped A*'])] whisper=0.646 lively=19.4
+     take 4: bad=2 [('سَبَعْتَاشَر', ['dropped A*']), ('تَخَيَّل', ['dropped A*', 'dropped A*'])] whisper=0.286 lively=21.6
+     take 5: bad=0 [] whisper=0.286 lively=16.6
+     take 6: bad=2 [('عَدَدْهُم', ['A->O']), ('كُلُّهُم', ['dropped U'])] whisper=0.105 lively=18.3
+     take 7: bad=1 [('سَبَعْتَاشَر', ['A->U'])] whisper=0.105 lively=13.1
+     take 8: bad=0 [] whisper=0.000 lively=15.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: عددهم كلهم. سَبَعْتَاشَر خانة، تَخَيَّل!
+      heard: عددهم كلهم 17 خانة تخيل
+      phones: a d ə d h u m k u l u h ʊ m s a b aː t a ʃ ɔ r x e n d a x aɪ j a l
+TOTAL dur 18.43 s | lines with vowel issues: 0 | worst whisper 0.116
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25080.17it/s]
+l0 cut 0.07s flow=live nbad=0 pauses=0 | لو@0.00 | كل@0.15 | النمل@0.39 | اللي@0.69 | في@0.85 | الدنيا@0.93 | اتلم@1.33 | في@1.63 | حتة@1.63 | واحدة؟@1.90
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | عددهم@0.00 | كلهم@0.50 | سبعتاشر@0.92 | خانة،@1.42 | تخيّل!@2.04
+l2 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | عدد@0.36 | ولا@0.70 | شتيمة؟!@0.90
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لكل@0.30 | واحد@0.60 | فينا@1.00 | حوالي@1.48 | اتنين@2.20 | مليون@2.62 | ونص@2.92 | نملة.@2.92
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ووزنهم@0.00 | كلهم@0.50 | مع@1.02 | بعض@1.16 | حوالي@1.56 | خُمس@2.08 | وزن@2.38 | البشر.@2.66
+l5 cut 0.00s flow=live nbad=0 pauses=0 | اتنين@0.00 | مليون@0.32 | ونص@0.66 | نملة@1.08 | بتاعتي@1.28 | وأنا@1.72 | بصرّخ@2.10 | من@2.48 | نملة@2.60 | واحدة@2.90 | في@3.18 | المطبخ؟!@3.24
+[FS/FS-A20] 19.66s 1179 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/FS-A20.mp4

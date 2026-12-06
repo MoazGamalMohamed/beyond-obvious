@@ -2,7 +2,7 @@
 [FS-A20] re-voicing only lines [1]
   $ fisabil_vo.py FS-A20 8 1
    line 0 E: vowels OK | words 0.116 | lively 22.2 | 2.79s
-   line 1 P: vowels [[4, 'صِفْر', ['I->U (unclear)']], [5, 'تَخَيَّل', ['dropped A*']]] | words 0.05 | lively 20.1 | 3.12s
+   line 1 P: vowels OK | words 0.286 | lively 15.2 | 2.72s
    line 2 E: vowels OK | words 0.067 | lively 20.2 | 1.72s
    line 3 P: vowels OK | words 0.036 | lively 14.0 | 3.8s
    line 4 P: vowels OK | words 0.0 | lively 14.1 | 3.4s
@@ -10,18 +10,14 @@
 [FS-A20] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A20 8 1
    line 0 E: vowels OK | words 0.116 | lively 22.2 | 2.79s
-   line 1 P: vowels [[3, 'سِتَّاشَر', ['I->U (unclear)']], [4, 'صِفْر', ['I->O (unclear)']]] | words 0.05 | lively 19.5 | 3.12s
+   line 1 P: vowels OK | words 0.0 | lively 15.9 | 2.72s
    line 2 E: vowels OK | words 0.067 | lively 20.2 | 1.72s
    line 3 P: vowels OK | words 0.036 | lively 14.0 | 3.8s
    line 4 P: vowels OK | words 0.0 | lively 14.1 | 3.4s
    line 5 E: vowels OK | words 0.083 | lively 17.7 | 4.0s
-[FS-A20] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A20 8 1
-   line 0 E: vowels OK | words 0.116 | lively 22.2 | 2.79s
-   line 1 P: vowels [[4, 'صِفْر', ['I->O (unclear)']]] | words 0.05 | lively 14.6 | 3.12s
-   line 2 E: vowels OK | words 0.067 | lively 20.2 | 1.72s
-   line 3 P: vowels OK | words 0.036 | lively 14.0 | 3.8s
-   line 4 P: vowels OK | words 0.0 | lively 14.1 | 3.4s
-   line 5 E: vowels OK | words 0.083 | lively 17.7 | 4.0s
-[FS-A20] lines [1] not clean yet -> stop
-[FS-A20] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A20 fix
+  $ fs_words.py FS-A20
+  $ fs_story.py FS-A20 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/FS-A20.mp4
+  $ fs_story.py FS-A20 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/cover.png
+  $ fs_story.py FS-A20 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/qa_sheet.png
+[FS-A20] QA: 19.6s, -14.3 LUFS
+[FS-A20] done in 42.7 min
