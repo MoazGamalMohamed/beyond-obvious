@@ -2,9 +2,10 @@
  "_comment": "Edit + push to a claude/* branch to build Fi Sabil episodes on GitHub Actions (one parallel job per episode). mode 'fix' = voice only the lines the pronunciation gate rejects (all lines for a new episode), then time + render. Results are committed back to fisabil/out/<code>/ and fisabil/vo/.",
  "mode": "fix",
  "episodes": [
+  "FS-B03",
   "FS-A10",
   "FS-B15"
  ],
- "_note": "week 2-3: A10 (Dec 16, L2 reworded) then B15 (Dec 21, L2 shortened); 1 runner in the slot A10 freed (FS total 19)",
+ "_note": "week 1 first: B03 (Dec 9, L3 split into 2 lines, old L4/L5 takes shifted to 5/6) then A10, B15; 1 runner (replaces the A10+B15 run)",
  "parallel": 1
 }
