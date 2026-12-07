@@ -364,3 +364,48 @@ loading VoiceTut + Whisper + phoneme model...
       heard: أيوه ممكن والمعادلة دي بتشرح إزاي
       phones: a j w a m u m k i n w u a l m u aː d l a d iː b t a ʃ ɹ a ħ i z z e
 TOTAL dur 16.07 s | lines with vowel issues: 1 | worst whisper 0.147
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16033.62it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13097.65it/s]
+[3] P/Mohammed: أيوه ممكن… والمعادلة دي بتفسر إزاي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49704.71it/s]
+     take 1: bad=1 [('وِالمُعَادْلَة', ['dropped U'])] whisper=0.200 lively=14.3
+     take 2: bad=1 [('وِالمُعَادْلَة', ['dropped U'])] whisper=0.062 lively=15.4
+     take 3: bad=1 [('وِالمُعَادْلَة', ['dropped U'])] whisper=0.169 lively=13.1
+     take 4: bad=2 [('أَيْوَه', ['dropped A']), ('وِالمُعَادْلَة', ['dropped U', 'dropped A'])] whisper=0.062 lively=12.2
+     take 5: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.294 lively=15.7
+     take 6: bad=1 [('وِالمُعَادْلَة', ['U->W (vowel heard as consonant)'])] whisper=0.031 lively=17.4
+     take 7: bad=1 [('وِالمُعَادْلَة', ['dropped U'])] whisper=0.200 lively=15.6
+     take 8: bad=1 [('وِالمُعَادْلَة', ['dropped U'])] whisper=0.169 lively=15.3
+   => BEST bad=1 [(2, 'وِالمُعَادْلَة', ['U->W (vowel heard as consonant)'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: أَيْوَه ممكن. وِالمُعَادْلَة دي بِتْفَسَّر إِزَّاي!
+      heard: أيوة ممكن والمعادلة دي بتفصر إزاي
+      phones: a j w a m ʊ m k ə n w u l m w a d l a d iː b ə t f ɔ s a r i z z eː ç
+TOTAL dur 16.2 s | lines with vowel issues: 1 | worst whisper 0.147
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13798.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12294.06it/s]
+[3] P/Mohammed: أيوه ممكن… والمعادلة دي بتفسر إزاي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43372.07it/s]
+     take 1: bad=1 [('وِالمُعَادْلَة', ['dropped U'])] whisper=0.306 lively=11.4
+     take 2: bad=1 [('وِالمُعَادْلَة', ['dropped U'])] whisper=0.169 lively=17.6
+     take 3: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.431 lively=12.5
+     take 4: bad=2 [('أَيْوَه', ['A->O']), ('وِالمُعَادْلَة', ['dropped U'])] whisper=0.431 lively=16.8
+     take 5: bad=1 [('مُمْكِن', ['U->A (unclear)', 'dropped I'])] whisper=0.444 lively=15.8
+     take 6: bad=0 [] whisper=0.200 lively=14.9
+     take 7: bad=0 [] whisper=0.400 lively=12.1
+     take 8: bad=2 [('أَيْوَه', ['extra vowel I']), ('بِتْفَسَّر', ['extra vowel U'])] whisper=0.338 lively=16.2
+   => BEST bad=0 [] whisper=0.2 (8 takes)
+      say: أَيْوَه مُمْكِن. وِالمُعَادْلَة دِي بتفسر إزاي!
+      heard: أيوة ممكن والمعدلة دي بتفصر الزي
+      phones: aɪ j w a m u m k e n w i l m u h a d l a d iː b ə t f ɔ s ɔ r i z e ç
+TOTAL dur 16.2 s | lines with vowel issues: 0 | worst whisper 0.2
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33987.94it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | جسمي@0.14 | كله@0.48 | اتحول@0.70 | لطاقة@0.96 | هعمل@1.34 | إيه؟@1.74
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | هتنوّر@0.00 | مصر@0.46 | كلها@0.80 | حوالي@1.18 | تمن@1.66 | سنين.@1.76
+l2 cut 0.22s flow=live nbad=0 pauses=0 | أنا؟!@0.00 | تمن@0.26 | سنين؟!@0.62
+l3 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | ممكن@0.29 | والمعادلة@0.61 | دي@1.57 | بتفسر@1.85 | إزاي!@2.31
+l4 cut 0.09s flow=tight nbad=0 pauses=0 | عشان@0.00 | سرعة@0.34 | النور@0.62 | ضخمة@0.88 | أوي@1.28 | حتة@1.40 | صغيرة@1.88 | تنوّر@2.46 | بلد!@2.87
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فاتورة@0.28 | الكهربا@0.66 | في@1.08 | بيتنا@1.18 | كان@1.48 | ممكن@1.68 | تبقى@1.96 | عليّا!@2.34
+[FS/FS-A24] 16.94s 1016 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A24/FS-A24.mp4
