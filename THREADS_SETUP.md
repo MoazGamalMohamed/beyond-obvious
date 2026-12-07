@@ -1,10 +1,23 @@
 # Threads cross-posting — setup
 
-When a brand's daily short goes live on Instagram, a short **text teaser that
-links back to the Instagram reel** is posted to that brand's **Threads** profile.
-Threads is treated as a **secondary reach channel**: every part is built so it
-can never fail a run or hold up the main IG / FB / YouTube / TikTok cadence, and
-it stays dormant (no-op) until each brand's token is added.
+When a brand's daily short goes live on Instagram, the **actual video** is
+cross-posted to that brand's **Threads** profile — full parity with the other
+channels. If the video genuinely can't be posted (no public URL, unreachable, or
+a Threads processing error), it **falls back to a short text teaser that links
+back to the Instagram reel** instead of skipping. Every part is built so it can
+never fail a run or hold up the main IG / FB / YouTube / TikTok cadence, and it
+stays dormant (no-op) until each brand's token is added.
+
+**Video hosting (Threads fetches the video from a public URL):** BO and WL use
+the GitHub Pages site (`docs/`, the same host Instagram uses). IZ videos aren't
+on Pages (that site is near its 1 GB cap and feeds BO/WL Instagram), so the IZ
+workflow hosts each due video as a public **GitHub Release** asset
+(`threads-media` tag) — this repo is public and Release assets don't count
+against the Pages limit. Threads video limits are 5 min / 1 GB / 9:16, so the
+~60 s shorts fit; a long-form video (>5 min) would use the teaser fallback.
+
+**Fi Sabil is on hold:** `threads_fs.yml` sets `THREADS_HOLD: "1"`, so FS never
+posts to Threads until that line is removed (and its IG posting is live).
 
 ## The one thing that is different from IG/FB
 
