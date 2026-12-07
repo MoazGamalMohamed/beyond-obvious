@@ -204,3 +204,74 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | لو@0.22 | لزقت@0.40 |
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | عشان@0.31 | أتخانق@0.61 | في@0.99 | الفضاء@1.07 | لازم@1.43 | ألزق@1.79 | راسي@2.09 | في@2.35 | راسك؟!@2.43
 [FS/FS-A06] 17.45s 1047 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/FS-A06.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13471.70it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12245.57it/s]
+[3] P/Mohammed: الصوت محتاج هوا يمشي فيه… والفضاء مفيهوش هوا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27787.70it/s]
+     take 1: bad=1 [('الصُّوت', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.175 unheard=[] lively=16.2
+     take 2: bad=2 [('الصُّوت', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِحْتَاج', ['extra vowel E'])] whisper=0.075 unheard=[] lively=13.2
+     take 3: bad=1 [('الصُّوت', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.075 unheard=[] lively=12.7
+     take 4: bad=0 [] whisper=0.075 unheard=[] lively=15.8
+     take 5: bad=0 [] whisper=0.075 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.075 (5 takes)
+      say: الصُّوت محتاج هوا يِمْشِي فِيه. وِالفَضَا مَفِيهُوش هَوَا.
+      heard: الصوت محتاج هوا يمشي فيه والفضى ما فيهوش هوا
+      phones: ʊ s uː t m ɛ h t ɛ d h aʊ ɛ ɪ m ʃ iː f iː w ɔ l f ɔ d ɔ m ə f iː h uː ʃ h aʊ
+[4] P/Mohammed: بس لو لزقت خوذتك في خوذة حد… هيسمع صوتك من خلالها.
+     take 1: bad=3 [('لَو', ['dropped A']), ('لَزَقْت', ['MSA q (Egyptian says a glottal stop)']), ('خُوذِتَك', ['-ak heard as -ek (gender)'])] whisper=0.210 unheard=['خوزه'] lively=16.1
+     take 2: bad=2 [('لَو', ['dropped A']), ('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.021 unheard=[] lively=12.1
+     take 3: bad=1 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['صوتك'] lively=15.9
+     take 4: bad=1 [('هَيِسْمَع', ['dropped A'])] whisper=0.210 unheard=['خوزه'] lively=14.5
+     take 5: bad=2 [('خُوذِت', ['interdental th/dh (not Egyptian)']), ('مِن', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.4
+     take 6: bad=1 [('خُوذِت', ['dropped I'])] whisper=0.021 unheard=[] lively=15.9
+     take 7: bad=1 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.021 unheard=[] lively=13.1
+     take 8: bad=1 [('لَو', ['dropped A'])] whisper=0.210 unheard=['خوزتك', 'خوزه'] lively=19.8
+   => BEST bad=1 [(5, 'خُوذِت', ['dropped I'])] whisper=0.021 (8 takes)  <-- CHECK
+      say: بس لَو لزقت خوذتك فِي خوذت حد. هَيِسْمَع صوتك مِن خلالها.
+      heard: بس لو لزقت خزتك في خوزة حد هيسمع صوتك من خلالها
+      phones: b a s s e l aʊ w l a z ɛ t x u z ɪ t ɛ k f iː x w o z d a h a d h ɛ j ɪ s m a s uː t a k m ɪ n x i l e l
+TOTAL dur 15.42 s | lines with vowel issues: 1 | worst whisper 0.075
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14222.91it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12273.51it/s]
+[4] P/Mohammed: بس لو لزقت خوذتك في خوذة حد… هيسمع صوتك من خلالها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44612.42it/s]
+     take 1: bad=1 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.133 unheard=[] lively=16.2
+     take 2: bad=1 [('خُوذِت', ['dropped I'])] whisper=0.210 unheard=['خوزتك', 'خوزه'] lively=12.2
+     take 3: bad=2 [('لَو', ['A->O']), ('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['خوزه'] lively=17.3
+     take 4: bad=1 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['خوزه'] lively=13.4
+     take 5: bad=0 [] whisper=0.210 unheard=['خوزه'] lively=12.3
+     take 6: bad=0 [] whisper=0.210 unheard=['خوزه'] lively=15.2
+     take 7: bad=3 [('بَسّ', ['extra vowel I']), ('خُوذِتَك', ['interdental th/dh (not Egyptian)']), ('خُوذِت', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=13.7
+     take 8: bad=1 [('لَو', ['dropped A'])] whisper=0.210 unheard=['خوزه'] lively=14.0
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: بس لو لزقت خوذتك فِي خوذت حد. هَيِسْمَع صُوتَك مِن خِلَالْهَا.
+      heard: بس لو لزقت خزتك في خزت حد هيسمع صوتك من خلالها
+      phones: v a s t e l a u l a z e t u x o z i t ɛ k f iː x u z i t h a d h a i s m aː s uː t a k m i m f i l a l
+TOTAL dur 15.63 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13625.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12319.14it/s]
+[4] P/Mohammed: بس لو لزقت خوذتك في خوذة حد… هيسمع صوتك من خلالها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38809.03it/s]
+     take 1: bad=1 [('خُوذِتَك', ['-ak heard as -ek (gender)'])] whisper=0.210 unheard=['خوزه'] lively=12.4
+     take 2: bad=0 [] whisper=0.210 unheard=['خوزه'] lively=13.3
+     take 3: bad=1 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['خوزه'] lively=13.6
+     take 4: bad=3 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)']), ('خُوذِتَك', ['-ak heard as -ek (gender)']), ('هَيِسْمَع', ['A->O'])] whisper=0.210 unheard=['خوزه'] lively=12.4
+     take 5: bad=2 [('هَيِسْمَع', ['dropped A']), ('مِن', ['I->U (unclear)'])] whisper=0.210 unheard=['خوزه'] lively=12.4
+     take 6: bad=2 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)']), ('خِلَالْهَا', ['I->E'])] whisper=0.021 unheard=[] lively=14.2
+     take 7: bad=1 [('خِلَالْهَا', ['I->E'])] whisper=0.210 unheard=['خوزه'] lively=16.3
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: بَسّ لَو لزقت خُوذِتَك فِي خُوذِت حد. هَيِسْمَع صوتك من خلالها.
+      heard: بس لو لزقت خوزتك في خوزة حد هيسمع صوتك من خلالها
+      phones: b ɛ s s i l a l a z a t x u z i t a k f iː x uː z e t h a d h a j i s m a s uː t a k m i n f i l ɛ l
+TOTAL dur 15.56 s | lines with vowel issues: 0 | worst whisper 0.075
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41255.13it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | صرّخت@0.16 | في@0.60 | الفضاء@0.70 | بأعلى@1.02 | صوتي@1.36
+l1 cut 0.00s flow=live nbad=0 pauses=0 | محدش@0.00 | هيسمع@0.46 | صوتك.@0.86
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | إزاي؟@0.00 | ده@0.72 | صوتي@0.98 | عالي!@1.26
+l3 cut 0.13s flow=tight nbad=0 pauses=0 | الصوت@0.00 | محتاج@0.44 | هوا@0.84 | يمشي@1.12 | فيه@1.48 | والفضاء@1.76 | مفيهوش@2.49 | هوا.@2.79
+l4 cut 0.07s flow=live nbad=0 pauses=1 | بس@0.00 | لو@0.32 | لزقت@0.60 | خوذتك@0.96 | في@1.46 | خوذة@1.56 | حد@1.86 | هيسمع@2.27 | صوتك@3.00 | من@3.28 | خلالها.@3.38
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | عشان@0.31 | أتخانق@0.61 | في@0.99 | الفضاء@1.07 | لازم@1.53 | ألزق@1.91 | راسي@2.21 | في@2.47 | راسك؟!@2.55
