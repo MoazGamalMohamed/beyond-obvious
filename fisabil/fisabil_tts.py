@@ -106,12 +106,15 @@ def build_input(text, modes):
         mode = modes.get(i, "diac")
         if mode.startswith("alt") and alts(k):
             a = alts(k)[int(mode[3:]) % len(alts(k))]
-            if i in cons and not HAR.search(a):              # plain-spelling alternate of a construct head
-                return bare(fix(diac))                       # (مية البحر -> «ميت البحر», said mayyit)
-            return fix(a)
+            if not HAR.search(a):                            # plain spelling, as Egyptians write it: the voice's
+                return a                                     # native prior adds the construct -it itself (Dec 7
+            return fix(a)                                    # test: «مية البحر» -> mɔyyit il-baḥr, heavy)
         if bare(t) in AMBIG or mode == "diac":
             return fix(diac)
-        return bare(fix(diac)) if i in cons else bare(t)
+        if i in cons:
+            return bare(fix(diac))
+        return bare(diac) if bare(diac).replace("أ", "ا") != bare(t).replace("أ", "ا") else bare(t)
+        # (a respelled entry -- تخسري -> تِخْصَرِي, أربعمية -> رُبْعُمِيَّة -- is fed bare in ITS spelling, not the script's)
     return re.sub(r"\s+", " ", TOK.sub(one, text)).strip()
 
 

@@ -1,0 +1,60 @@
+# -*- coding: utf-8 -*-
+"""Bank of every Egyptian pronunciation mistake found so far and how it is fixed for good (moaz, Dec 7: "keep track
+of every error you fix ... so new videos don't start from scratch").
+
+ERRORS below is the hand-kept log (one entry per mistake class moaz or the gate found). Everything else in the
+document is read live from the files the gate itself uses (eg_lexicon, eg_context, eg_ref, eg_emph), so the
+document can never drift from what is enforced. `python fs_corrections_doc.py` (also run by every
+`fs_make <code> check`) rewrites EGYPTIAN_CORRECTIONS.md.
+
+To add a fix: put the word in eg_lexicon (source "moaz" for moaz's own corrections: never overridden), add a gate
+rule if it is a new KIND of mistake, and append one line to ERRORS.
+"""
+
+# (date, what was heard, the fix, where it is enforced)
+ERRORS = [
+    ("2026-12-05", "Harakat stripped by the voice: VoiceTut ignored all incoming tashkeel",
+     "the voice is fed our own vocalized string (normalize=False)", "fisabil_tts.build_input"),
+    ("2026-12-05", "نَفَس said نَفْس; تِضلم said تُضلم; مُستعمل said مِستعمل; لَفِّت said لفّات",
+     "moaz's vocalizations locked in the lexicon; every vowel of every take is checked by ear (phoneme model)",
+     "eg_lexicon (source moaz) + eg_vowels.check_line"),
+    ("2026-12-05", "Blanket MSA-to-Egyptian letter swaps (ق→ء, ذ→ز on every word) made new errors",
+     "removed; only per-word spellings, ق kept where moaz said so (مستقيم, عميق)", "eg_lexicon, eg_vowels.QFREE"),
+    ("2026-12-05", "آخرك said ʕal-oxrak (dropped / wrong vowel on an ordinary word)",
+     "every vowel of every word is strict: dropped, extra or unclear = new take", "FS_STRICT=all, eg_vowels"),
+    ("2026-12-05", "Pauses inside a sentence (after بعد, inside لسه في السكة)",
+     "mid-phrase silences cut; the shipped audio is audited for gaps", "fs_prosody.tighten, fs_pause_audit"),
+    ("2026-12-06", "Words the voice cannot say in any spelling (هتضلم, عيّط, اتاوب, لحد...)",
+     "slip statistics from every take; check warns before voicing; line reworded", "fs_slips, fs_make check"),
+    ("2026-12-06", "مية read as hundred instead of water (and the reverse); ولا read as walla 'or'",
+     "مية/المية must carry tashkeel (AMBIG); never write ولا for 'not even'", "eg_lexicon.AMBIG, fs_make check"),
+    ("2026-12-07", "هيحصلنا without the shadda on lam", "هَيِحْصَلِّنَا (moaz)", "eg_lexicon"),
+    ("2026-12-07", "ناحية الشرق said naḥya šarʔ: the ال and the construct t dropped",
+     "construct state decided per word pair (naḥyit iš-šarʔ); the article vowel and l must be heard",
+     "eg_context.CONSTRUCT/PLAIN, eg_vowels._context_rules"),
+    ("2026-12-07", "أربعمية said in MSA", "Egyptian hundreds: رُبْعُمِيَّة (moaz), construct -mīt", "eg_lexicon, eg_context"),
+    ("2026-12-07", "No pause after a question or a full sentence",
+     "minimum pause after ؟ . ! … inside a line, longer gaps between lines after them",
+     "fs_prosody.ensure_beats, fs_pause_audit, fs_story.turn_gap"),
+    ("2026-12-07", "تلت with damma", "تِلْت with kasra (moaz); also التِّلْت", "eg_lexicon"),
+    ("2026-12-07", "بسرعة الصاروخ: the ال of الصاروخ never said", "article must be heard after a consonant / at a phrase start",
+     "eg_vowels._context_rules"),
+    ("2026-12-07", "البلحة الناشفة said il-balaḥat", "a plain taa marbuta said as -at fails", "eg_vowels._context_rules"),
+    ("2026-12-07", "مية (water) said with a light meem",
+     "heavy-letter check on the audio (vowel F2); the voice is fed the plain spelling «مية», which it says heavy",
+     "eg_emph, eg_lexicon.ALTS/FIRST_MODE"),
+    ("2026-12-07", "قمر with a heavy MSA ق at the end of the video", "ق heard as k/q in an Egyptian-ʔ word fails",
+     "eg_vowels._context_rules"),
+    ("2026-12-07", "سانتي should sound like ص", "صَانْتِي (moaz) + heavy-letter check", "eg_lexicon, eg_emph"),
+    ("2026-12-07", "سرعة ضوافرك: the final t of سرعة not heard", "construct head must end in -it with a heard t",
+     "eg_context, eg_vowels._context_rules"),
+    ("2026-12-07", "بيخبط with damma on ب", "بِيِخْبَط (moaz)", "eg_lexicon"),
+    ("2026-12-07", "تخسري: س should be close to ص", "تِخْصَرِي (moaz) + heavy-letter check", "eg_lexicon, eg_emph"),
+    ("2026-12-07", "«شوفتك بتتاوب وعديتني» said «شوفت توبك وعداني» (meaning changed)",
+     "line rewritten with moaz's harakat; whole-word listener (Whisper large-v3-turbo) must hear every content word",
+     "eg_lexicon, fisabil_tts.unheard"),
+    ("2026-12-07", "Lexicon vowels never checked against real Egyptian speech",
+     "every word compared with ~81k native Egyptian utterances; 20 entries corrected (المَرِّيخ, مِسَاحة, جِناح, "
+     "سُلفة, اِرْسِم, بِيِرْسِم, رَهِيب, سَرِيع, الأُكْسِجِين...); a script with an unreviewed disagreement is refused",
+     "eg_ref + egref_index.json.gz, fs_make check"),
+]

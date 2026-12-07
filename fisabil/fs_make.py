@@ -56,6 +56,12 @@ def check(code):
         for h, n in EC.undecided(t):
             probs.append(f"line {i}: decide «{h} {n}»: construct (taa said, -it) -> eg_context.CONSTRUCT, "
                          f"or plain (-a) -> eg_context.PLAIN")
+        import eg_ref                   # every word's vowels against native Egyptian speech (moaz: compare with
+        from eg_lexicon import LEX      # the known Egyptian Arabic): a clear disagreement must be fixed or reviewed
+        for k, mine, ex, d in eg_ref.check_words([FT.lex_key(x) for x in FT.TOK.findall(t)], LEX):
+            probs.append(f"line {i}: «{mine}» differs from native Egyptian speech {ex} at "
+                         + ", ".join(f"{l}: ours {a}, natives {b} ({n}/{m})" for l, a, b, n, m in d)
+                         + " -> fix eg_lexicon, or add the word to eg_ref.REVIEWED with the reason")
     for x in [mod.HEADER] + list(mod.SCREEN_TEXT):
         probs += [f"screen '{x}': {p}" for p in MS.lint(x)]
     if len(mod.SHOTS) != len(ep["lines"]) or len(mod.TRANS) != len(ep["lines"]):
@@ -79,6 +85,10 @@ def check(code):
         except Exception as e:
             print("  (analyzer proposals unavailable:", e, ")")
         raise SystemExit(f"[{code}] NOT READY:\n  " + "\n  ".join(probs))
+    try:                                       # keep the corrections document in step with the rules
+        import fs_corrections_doc; fs_corrections_doc.write()
+    except Exception as e:
+        print("  (corrections document not rebuilt:", e, ")")
     print(f"[{code}] check OK ({len(ep['lines'])} lines)")
 
 
