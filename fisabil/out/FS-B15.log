@@ -1,381 +1,29 @@
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 37392.61it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7491.22it/s]
-[0] E/Mariam: اوعى تدّي العيال سكر… هيتنططوا!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45198.62it/s]
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped U'])] whisper=0.496 lively=13.4
-     take 2: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.533 lively=19.4
-     take 3: bad=2 [('العِيَال', ['I->A (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped A*'])] whisper=0.285 lively=18.5
-     take 4: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.385 lively=16.0
-     take 5: bad=3 [('تِدِّي', ['extra vowel I']), ('العِيَال', ['I->A (unclear)']), ('سُكَّر', ['dropped A*'])] whisper=0.781 lively=20.5
-     take 6: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.681 lively=18.7
-     take 7: bad=2 [('العِيَال', ['I->A (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped U'])] whisper=0.496 lively=19.7
-     take 8: bad=2 [('العِيَال', ['I->A (unclear)']), ('سُكَّر', ['dropped A*'])] whisper=0.285 lively=22.4
-   => BEST bad=1 [(2, 'العِيَال', ['I->A (unclear)'])] whisper=0.385 (8 takes)  <-- CHECK
-      say: اُوعَى تِدِّي العيال سكر. هَيِتْنَطَّطُوا!
-      heard: وعتدي العيال سكر هيتنططه
-      phones: ɔ a t i d i l a j a l s ɔ k ə r h aɪ t n ɔ t ɔ t u
-[1] P/Mohammed: دي من أشهر الخرافات.
-     take 1: bad=0 [] whisper=0.255 lively=15.2
-     take 2: bad=0 [] whisper=0.000 lively=13.9
-     take 3: bad=0 [] whisper=0.053 lively=17.5
-   => BEST bad=0 [] whisper=0.053 (3 takes)
-      say: دِي مِن أَشْهَر الخُرَافَات.
-      heard: دي من أشهر الخرفات
-      phones: d iː m i n a ʃ h a d a l x u r ɔ f eː j t
-[2] P/Mohammed: تجارب كتير ادّت العيال سكر مرة، ومن غير سكر مرة… ومحدش عارف مين خد إيه.
-     take 1: bad=0 [] whisper=0.060 lively=13.8
-     take 2: bad=1 [('وِمَحَدِّش', ['dropped A'])] whisper=0.030 lively=11.4
-     take 3: bad=1 [('وِمَحَدِّش', ['dropped A'])] whisper=0.015 lively=15.5
-     take 4: bad=0 [] whisper=0.075 lively=17.7
-   => BEST bad=0 [] whisper=0.075 (4 takes)
-      say: تَجَارِب كِتِير اِدِّت العِيَال سُكَّر مَرَّة، وِمِن غِير سُكَّر مرة. وِمَحَدِّش عارف مِين خُد إِيه.
-      heard: تجرب كتير ادت العيل سكر مرة ومنظير سكر مرة ومحدش عارف مين خد اي
-      phones: t a ɡ e r i p t i t iː r i d d i t e l ɛ j e l s ʊ k ɔ r m o r r o w ɵ m i n r iː r s ʊ k a r m o r r o w ɵ m e h a d i ʃ a r i f m iː l x u d i
-[3] P/Mohammed: والنتيجة؟ مفيش فرق في النشاط.
-     take 1: bad=0 [] whisper=0.074 lively=14.5
-     take 2: bad=1 [('فَرْق', ['extra vowel I'])] whisper=0.074 lively=17.0
-     take 3: bad=0 [] whisper=0.111 lively=14.8
-   => BEST bad=0 [] whisper=0.111 (3 takes)
-      say: وِالنَّتِيجَة؟ مَفِيش فرق فِي النَّشَاط.
-      heard: والنتيجة ما فيش فرق في النشط
-      phones: w ɪ n n ɛ t iː ɡ ə m ɛ f iː ʃ f ɛ r ə f ə n ɔ ʃ ɔ t
-[4] E/Mariam: طب ليه شايفاهم بيتنططوا؟
-     take 1: bad=1 [('بِيِتْنَطَّطُوا', ['dropped U', 'extra vowel A'])] whisper=0.755 lively=18.6
-     take 2: bad=0 [] whisper=0.664 lively=21.0
-     take 3: bad=0 [] whisper=0.332 lively=19.2
-     take 4: bad=0 [] whisper=0.800 lively=19.7
-     take 5: bad=1 [('بِيِتْنَطَّطُوا', ['dropped I'])] whisper=0.136 lively=16.1
-     take 6: bad=0 [] whisper=0.573 lively=20.7
-     take 7: bad=1 [('بِيِتْنَطَّطُوا', ['dropped I'])] whisper=0.664 lively=20.6
-     take 8: bad=0 [] whisper=0.618 lively=17.9
-   => BEST bad=0 [] whisper=0.332 (8 takes)  <-- CHECK
-      say: طَب لِيه شَايْفَاهُم بيتنططوا؟
-      heard: طب لي شيفهم بيتنططو
-      phones: t ɔ b l i ʃ aɪ f a h u m b i t n o t a t u
-[5] P/Mohammed: عشان الأهالي فاكرين إن العيال خدت سكر… فبيشوفوهم أشقى.
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=15.0
-     take 2: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=14.3
-     take 3: bad=2 [('العِيَال', ['I->A (unclear)']), ('فَبِيْشُوفُوهُم', ['dropped U'])] whisper=0.058 lively=20.3
-     take 4: bad=1 [('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.058 lively=22.9
-     take 5: bad=3 [('العِيَال', ['extra vowel e']), ('خَدِت', ['dropped I']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=15.9
-     take 6: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.177 lively=16.9
-     take 7: bad=2 [('الأَهَالِي', ['dropped A']), ('العِيَال', ['I->A (unclear)'])] whisper=0.038 lively=13.8
-     take 8: bad=3 [('عَشَان', ['A->O']), ('الأَهَالِي', ['dropped A']), ('العِيَال', ['I->A (unclear)'])] whisper=0.108 lively=16.9
-   => BEST bad=1 [(8, 'أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.058 (8 takes)  <-- CHECK
-      say: عَشَان الأَهَالِي فَاكْرِين إِنّ العيال خَدِت سكر. فَبِيْشُوفُوهُم أَشْقَى.
-      heard: عشان الأهالي فكرين إن العيل خدت سكر فبيشوفوهم أشقا
-      phones: a ʃ ɛ n ə l ɛ h eː l i f ɛ k r iː n ɪ n n ə l ɛ ɛ l x a d ə ts u k ɔ r f a b iː ʃ uː f uː h ʊ m a ʃ q ɔ
-[6] E/Mariam: يعني المتهم مش السكر… المتهم عيد الميلاد!
-     take 1: bad=2 [('المُتَّهَم', ['dropped A']), ('عِيد', ['I->A (unclear)'])] whisper=0.026 lively=18.2
-     take 2: bad=0 [] whisper=0.152 lively=22.4
-     take 3: bad=0 [] whisper=0.026 lively=19.4
-   => BEST bad=0 [] whisper=0.152 (3 takes)
-      say: يَعْنِي المُتَّهَم مِش السُّكَّر. المتهم عيد المِيلَاد!
-      heard: يعني المتهم مش السك المتهم عيد الملات
-      phones: j aː n i l m u t a h a m m e ʃ e s s u k e m u t a n aː d i l m i l ɛ
-TOTAL dur 21.25 s | lines with vowel issues: 2 | worst whisper 0.385
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8355.98it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6195.58it/s]
-[0] E/Mariam: اوعى تدّي العيال سكر… هيتنططوا!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21083.40it/s]
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped A*'])] whisper=0.322 lively=21.3
-     take 2: bad=1 [('العِيَال', ['dropped I*'])] whisper=0.496 lively=20.7
-     take 3: bad=2 [('العِيَال', ['I->A (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped A*'])] whisper=0.496 lively=24.9
-     take 4: bad=1 [('العِيَال', ['dropped I*'])] whisper=0.322 lively=19.6
-     take 5: bad=1 [('العِيَال', ['dropped A'])] whisper=0.633 lively=20.6
-     take 6: bad=4 [('اُوعَى', ['U->e']), ('العِيَال', ['I->A (unclear)', 'dropped A']), ('سُكَّر', ['U->e (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped A*', 'dropped U'])] whisper=0.856 lively=25.5
-     take 7: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.422 lively=20.9
-     take 8: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.285 lively=21.1
-   => BEST bad=1 [(2, 'العِيَال', ['I->A (unclear)'])] whisper=0.285 (8 takes)  <-- CHECK
-      say: اوعى تدي العِيَال سكر. هَيِتْنَطَّطُوا!
-      heard: او عادي العيال سكر هيتنططو
-      phones: e w a t i d i l aɪ j a l s u k ɔ r h a i t n ɔ t ɔ t uː
-[4] E/Mariam: طب ليه شايفاهم بيتنططوا؟
-     take 1: bad=0 [] whisper=0.618 lively=22.9
-     take 2: bad=1 [('بِيِتْنَطَّطُوا', ['dropped I'])] whisper=0.573 lively=22.6
-     take 3: bad=2 [('شَايْفَاهُم', ['interdental th/dh (not Egyptian)']), ('بِيِتْنَطَّطُوا', ['extra vowel A'])] whisper=0.468 lively=16.6
-     take 4: bad=1 [('بِيِتْنَطَّطُوا', ['dropped I'])] whisper=0.514 lively=18.7
-     take 5: bad=0 [] whisper=0.709 lively=17.8
-     take 6: bad=0 [] whisper=0.845 lively=24.9
-     take 7: bad=1 [('بِيِتْنَطَّطُوا', ['dropped I'])] whisper=0.755 lively=20.2
-     take 8: bad=0 [] whisper=0.664 lively=11.6
-   => BEST bad=0 [] whisper=0.618 (8 takes)  <-- CHECK
-      say: طَب لِيه شَايْفَاهُم بِيِتْنَطَّطُوا؟
-      heard: تبلي شيفهم بتنططو
-      phones: t a b l i ʃ e f e h o m b i t n a t[ a t u
-[5] P/Mohammed: عشان الأهالي فاكرين إن العيال خدت سكر… فبيشوفوهم أشقى.
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=13.9
-     take 2: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=17.2
-     take 3: bad=0 [] whisper=0.038 lively=16.1
-     take 4: bad=2 [('الأَهَالِي', ['dropped A']), ('العِيَال', ['I->A (unclear)'])] whisper=0.058 lively=14.4
-     take 5: bad=3 [('عَشَان', ['A->O']), ('الأَهَالِي', ['dropped A']), ('العِيَال', ['I->A (unclear)'])] whisper=0.038 lively=14.9
-     take 6: bad=3 [('العِيَال', ['I->A (unclear)']), ('خَدِت', ['dropped I']), ('فَبِيْشُوفُوهُم', ['dropped U'])] whisper=0.038 lively=23.5
-     take 7: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=17.1
-     take 8: bad=3 [('الأَهَالِي', ['dropped A']), ('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.077 lively=15.7
-   => BEST bad=0 [] whisper=0.038 (8 takes)
-      say: عَشَان الأَهَالِي فَاكْرِين إن العِيَال خدت سُكَّر. فبيشوفوهم أَشْءَى.
-      heard: عشان الأهالي فكرين إن العيال خدت سكر فبيشوفوهم أشأة
-      phones: a ʃ ɛ n d ə l ɛ h ɛ l i f ɛ k r iː n ɪ n d ə l ɛ j ɛ l x a d ə t ts ʊ k ɔ r f a b iː ʃ uː f uː h ʊ m a ʃ ɛ
-TOTAL dur 21.33 s | lines with vowel issues: 1 | worst whisper 0.618
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7783.67it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6824.96it/s]
-[0] E/Mariam: اوعى تدّي العيال سكر… هيتنططوا!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40619.09it/s]
-     take 1: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.396 lively=15.3
-     take 2: bad=1 [('العِيَال', ['dropped I*'])] whisper=0.496 lively=19.7
-     take 3: bad=3 [('العِيَال', ['I->A (unclear)']), ('سُكَّر', ['dropped U']), ('هَيِتْنَطَّطُوا', ['dropped U'])] whisper=0.496 lively=18.0
-     take 4: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.459 lively=22.8
-     take 5: bad=2 [('العِيَال', ['I->A (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped A*', 'dropped U'])] whisper=0.533 lively=22.7
-     take 6: bad=2 [('العِيَال', ['I->A (unclear)']), ('هَيِتْنَطَّطُوا', ['dropped A*'])] whisper=0.285 lively=19.1
-     take 7: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.322 lively=23.5
-     take 8: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.559 lively=23.3
-   => BEST bad=1 [(2, 'العِيَال', ['I->A (unclear)'])] whisper=0.322 (8 takes)  <-- CHECK
-      say: اُوعَى تدي العيال سكر. هَيِتْنَطَّطُوا!
-      heard: وأعطيدي العيال سكر هيتنططو
-      phones: ɔ a t i d i l a j a l s ɔ k ə r h a i t n ɔ t a t u
-[4] E/Mariam: طب ليه شايفاهم بيتنططوا؟
-     take 1: bad=0 [] whisper=0.755 lively=17.4
-     take 2: bad=0 [] whisper=0.755 lively=21.7
-     take 3: bad=1 [('بِيِتْنَطَّطُوا', ['dropped A*'])] whisper=0.332 lively=13.2
-     take 4: bad=1 [('شَايْفَاهُم', ['A->O', 'extra vowel I'])] whisper=0.755 lively=20.4
-     take 5: bad=0 [] whisper=0.664 lively=18.0
-     take 6: bad=0 [] whisper=0.468 lively=19.9
-     take 7: bad=0 [] whisper=0.755 lively=20.1
-     take 8: bad=0 [] whisper=0.709 lively=19.9
-   => BEST bad=0 [] whisper=0.468 (8 takes)  <-- CHECK
-      say: طَب ليه شايفاهم بِيِتْنَطَّطُوا؟
-      heard: تبلي شايفهم بتنططه؟
-      phones: t a b l iː ʃ e s e h u m b i t n o t a t u
-TOTAL dur 21.18 s | lines with vowel issues: 1 | worst whisper 0.468
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8701.64it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7122.67it/s]
-[0] E/Mariam: بلاش سكر للولاد… هيتنططوا!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44567.70it/s]
-     take 1: bad=2 [('لِلْوِلَاد', ['dropped I']), ('هَيِتْنَطَّطُوا', ['dropped U'])] whisper=0.338 lively=15.2
-     take 2: bad=1 [('لِلْوِلَاد', ['dropped I'])] whisper=0.533 lively=19.6
-     take 3: bad=1 [('هَيِتْنَطَّطُوا', ['dropped U'])] whisper=0.195 lively=25.7
-     take 4: bad=1 [('لِلْوِلَاد', ['dropped I'])] whisper=0.438 lively=24.3
-     take 5: bad=2 [('بَلَاش', ['dropped A']), ('لِلْوِلَاد', ['dropped I'])] whisper=0.581 lively=34.1
-     take 6: bad=1 [('لِلْوِلَاد', ['dropped I'])] whisper=0.290 lively=19.4
-     take 7: bad=0 [] whisper=0.095 lively=20.7
-     take 8: bad=0 [] whisper=0.095 lively=24.3
-   => BEST bad=0 [] whisper=0.095 (8 takes)
-      say: بلاش سكر لِلْوِلَاد. هَيِتْنَطَّطُوا!
-      heard: بلش سكر للولد هيتنططه
-      phones: b e l e s s u k a r l e l w i l e d h a i t n ɔ t[ ɔ t u
-TOTAL dur 21.1 s | lines with vowel issues: 0 | worst whisper 0.238
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39983.47it/s]
-l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.00 | للولاد@0.48 | هيتنططوا!@1.06
-l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.29 | أشهر@0.41 | الخرافات.@0.89
-l2 cut 0.00s flow=raw nbad=0 pauses=1 | تجارب@0.00 | كتير@0.46 | ادّت@0.84 | العيال@1.18 | سكر@1.42 | مرة،@1.68 | ومن@2.08 | غير@2.80 | سكر@2.80 | مرة@3.08 | ومحدش@3.54 | عارف@4.26 | مين@4.64 | خد@4.84 | إيه.@5.08
-l3 cut 0.22s flow=live nbad=0 pauses=0 | والنتيجة؟@0.13 | مفيش@0.89 | فرق@1.13 | في@1.37 | النشاط.@1.45
-l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.33 | شايفاهم@0.73 | بيتنططوا؟@0.85
-l5 cut 0.24s flow=live nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.73 | إن@1.19 | العيال@1.41 | خدت@1.79 | سكر@2.13 | فبيشوفوهم@2.51 | أشقى.@3.51
-l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | المتهم@0.38 | مش@0.86 | السكر@1.10 | المتهم@1.46 | عيد@1.96 | الميلاد!@2.14
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7571.56it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7093.34it/s]
-[2] P/Mohammed: تجارب كتير ادّت العيال سكر مرة، ومن غير سكر مرة… ومحدش عارف مين خد إيه.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25532.80it/s]
-     take 1: bad=0 [] whisper=0.075 lively=13.8
-     take 2: bad=2 [('العِيَال', ['I->A (unclear)']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.090 lively=16.5
-     take 3: bad=1 [('وِمَحَدِّش', ['dropped A'])] whisper=0.060 lively=17.7
-     take 4: bad=1 [('وِمَحَدِّش', ['dropped A'])] whisper=0.030 lively=14.6
-     take 5: bad=2 [('العِيَال', ['I->A (unclear)']), ('وِمَحَدِّش', ['dropped A', 'dropped I*'])] whisper=0.090 lively=13.5
-     take 6: bad=3 [('اِدِّت', ['I->E']), ('مَرَّة', ['A->U']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.045 lively=13.3
-     take 7: bad=0 [] whisper=0.060 lively=16.4
-   => BEST bad=0 [] whisper=0.06 (7 takes)
-      say: تَجَارِب كتير اِدِّت العيال سكر مَرَّة، وِمِن غِير سكر مرة. وِمَحَدِّش عَارِف مِين خُد إِيه.
-      heard: تجارب كتير ايدة العيال سقر مرة ومن غير سقر مرة ومحدش عارف مين خد ايه
-      phones: t a ɡ eː r ɪ p k i t iː r i d i t i l ɛ j e l s oː q a m a r r aʊ u m i n r i r s ʊ k o r m o r o w y m ɛ h a d d i ʃ a r ɪ f m iː n x u d iː
-TOTAL dur 19.84 s | lines with vowel issues: 0 | worst whisper 0.238
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19273.08it/s]
-l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.00 | للولاد@0.48 | هيتنططوا!@1.06
-l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.29 | أشهر@0.41 | الخرافات.@0.89
-l2 cut 0.00s flow=raw nbad=0 pauses=1 | تجارب@0.00 | كتير@0.54 | ادّت@0.86 | العيال@1.14 | سكر@1.46 | مرة،@1.82 | ومن@2.14 | غير@2.38 | سكر@2.54 | مرة@2.88 | ومحدش@3.58 | عارف@4.26 | مين@4.74 | خد@5.04 | إيه.@5.30
-l3 cut 0.22s flow=live nbad=0 pauses=0 | والنتيجة؟@0.13 | مفيش@0.89 | فرق@1.13 | في@1.37 | النشاط.@1.45
-l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.33 | شايفاهم@0.73 | بيتنططوا؟@0.85
-l5 cut 0.24s flow=live nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.73 | إن@1.19 | العيال@1.41 | خدت@1.79 | سكر@2.13 | فبيشوفوهم@2.51 | أشقى.@3.51
-l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | المتهم@0.38 | مش@0.86 | السكر@1.10 | المتهم@1.46 | عيد@1.96 | الميلاد!@2.14
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8225.36it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5959.15it/s]
-[2] P/Mohammed: في التجارب… العيال والأهالي مش عارفين مين خد سكر.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33919.22it/s]
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.000 lively=16.8
-     take 2: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.021 lively=17.6
-     take 3: bad=3 [('التَّجَارِب', ['dropped I']), ('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.021 lively=15.2
-     take 4: bad=2 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['dropped I*'])] whisper=0.000 lively=13.8
-     take 5: bad=2 [('التَّجَارِب', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.021 lively=19.8
-     take 6: bad=1 [('مِش', ['dropped I'])] whisper=0.000 lively=17.9
-     take 7: bad=1 [('مِش', ['dropped I'])] whisper=0.000 lively=16.3
-     take 8: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.043 lively=15.1
-   => BEST bad=1 [(4, 'مِش', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: في التَّجَارِب. العيال والأهالي مش عَارْفِين مِين خُد سُكَّر.
-      heard: في التجارب العيال والأهالي مش عارفين مين خد سكر؟
-      phones: f ɪ t a ɡ eː r ɪ p ɛ l ɛ j ɛ l uː l ɛ h ɛ l iː m ʃ a r f iː n m iː n x u ts ʊ k a r
-TOTAL dur 18.37 s | lines with vowel issues: 1 | worst whisper 0.238
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6537.22it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5551.66it/s]
-[2] P/Mohammed: في التجارب… العيال والأهالي مش عارفين مين خد سكر.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19636.34it/s]
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.000 lively=15.0
-     take 2: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.021 lively=19.2
-     take 3: bad=4 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I']), ('سُكَّر', ['dropped A*'])] whisper=0.000 lively=17.1
-     take 4: bad=4 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['I->A (unclear)']), ('خُد', ['U->e (unclear)']), ('سُكَّر', ['dropped A*'])] whisper=0.043 lively=14.1
-     take 5: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.043 lively=15.4
-     take 6: bad=1 [('مِش', ['dropped I'])] whisper=0.064 lively=16.7
-     take 7: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.043 lively=16.9
-     take 8: bad=2 [('التَّجَارِب', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.021 lively=18.4
-   => BEST bad=1 [(4, 'مِش', ['dropped I'])] whisper=0.064 (8 takes)  <-- CHECK
-      say: فِي التَّجَارِب. العيال وِالأَهَالِي مش عَارْفِين مين خد سكر.
-      heard: في التجارب العيال والأهالي مش عارفين نينخد صكر
-      phones: f i t a ɡ eː r i b e l ɛ j ɛ l w u l e h e l i m ʃ a r f iː n ɲ iː n x u t s oː k a r
-TOTAL dur 18.07 s | lines with vowel issues: 1 | worst whisper 0.238
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7238.98it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5792.62it/s]
-[2] P/Mohammed: في التجارب… العيال والأهالي مش عارفين مين خد سكر.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34964.90it/s]
-     take 1: bad=2 [('العِيَال', ['extra vowel E']), ('مِش', ['dropped I'])] whisper=0.043 lively=16.7
-     take 2: bad=0 [] whisper=0.000 lively=16.9
-     take 3: bad=3 [('التَّجَارِب', ['dropped A*']), ('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.139 lively=19.7
-     take 4: bad=3 [('التَّجَارِب', ['A->U']), ('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.021 lively=15.8
-     take 5: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.021 lively=15.6
-     take 6: bad=0 [] whisper=0.043 lively=14.0
-   => BEST bad=0 [] whisper=0.0 (6 takes)
-      say: فِي التَّجَارِب. العيال وِالأَهَالِي مش عَارْفِين مِين خُد سُكَّر.
-      heard: في التجارب العيال والأهالي مش عارفين مين خد سكر
-      phones: f i t a ɡ e r ɪ b i l ɛ j ɛ l u l e h eː l iː m i ʃ aː r f iː n m iː n x u t ts uː k ɔ r
-TOTAL dur 18.21 s | lines with vowel issues: 0 | worst whisper 0.238
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19286.25it/s]
-l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.30 | للولاد@0.50 | هيتنططوا!@1.06
-l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.29 | أشهر@0.41 | الخرافات.@0.89
-l2 cut 0.00s flow=protect_live nbad=0 pauses=1 | في@0.00 | التجارب@0.12 | العيال@0.74 | والأهالي@1.38 | مش@2.06 | عارفين@2.20 | مين@2.68 | خد@2.96 | سكر.@3.20
-l3 cut 0.37s flow=live nbad=0 pauses=0 | والنتيجة؟@0.13 | مفيش@0.74 | فرق@0.98 | في@1.22 | النشاط.@1.30
-l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.33 | شايفاهم@0.73 | بيتنططوا؟@0.85
-l5 cut 0.24s flow=live nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.73 | إن@1.19 | العيال@1.41 | خدت@1.79 | سكر@2.13 | فبيشوفوهم@2.51 | أشقى.@3.51
-l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | المتهم@0.38 | مش@0.86 | السكر@1.10 | المتهم@1.46 | عيد@1.96 | الميلاد!@2.14
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7002.70it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5836.82it/s]
-[2] P/Mohammed: في التجارب… العيال والأهالي مش عارفين مين خد سكر.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20371.19it/s]
-     take 1: bad=3 [('التَّجَارِب', ['dropped I']), ('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.021 lively=14.6
-     take 2: bad=1 [('التَّجَارِب', ['dropped I'])] whisper=0.021 lively=15.6
-     take 3: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.000 lively=17.1
-     take 4: bad=4 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['I->A (unclear)']), ('وِالأَهَالِي', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.021 lively=14.0
-     take 5: bad=3 [('التَّجَارِب', ['dropped I']), ('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.021 lively=18.2
-     take 6: bad=2 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['I->A (unclear)'])] whisper=0.021 lively=14.8
-     take 7: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.139 lively=16.1
-     take 8: bad=3 [('العِيَال', ['I->A (unclear)']), ('وِالأَهَالِي', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.021 lively=15.7
-   => BEST bad=1 [(2, 'العِيَال', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: في التَّجَارِب. العِيَال وِالأَهَالِي مش عَارْفِين مِين خُد سُكَّر.
-      heard: في التجارب العيال والأهالي مش عارفين مين خد سكر
-      phones: f ɪ t a ɡ eː r ɪ b i l a j ɛ l w i l e h eː l iː m ɪ ʃ a r f iː n m iː n x ʊ ts ʊ k a r
-TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.238
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7098.04it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5670.70it/s]
-[2] P/Mohammed: في التجارب… العيال والأهالي مش عارفين مين خد سكر.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35023.43it/s]
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('سُكَّر', ['dropped A*'])] whisper=0.021 lively=14.9
-     take 2: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.043 lively=16.5
-     take 3: bad=3 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['I->A (unclear)']), ('سُكَّر', ['dropped A*'])] whisper=0.021 lively=17.0
-     take 4: bad=4 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['extra vowel A']), ('مِش', ['dropped I']), ('سُكَّر', ['dropped A*'])] whisper=0.021 lively=18.1
-     take 5: bad=2 [('التَّجَارِب', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.000 lively=15.1
-     take 6: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.021 lively=18.3
-     take 7: bad=2 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['I->A (unclear)', 'extra vowel E'])] whisper=0.021 lively=17.6
-     take 8: bad=2 [('التَّجَارِب', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.021 lively=19.2
-   => BEST bad=1 [(2, 'العِيَال', ['I->A (unclear)'])] whisper=0.021 (8 takes)  <-- CHECK
-      say: في التَّجَارِب. العيال والأهالي مِش عَارْفِين مِين خُد سكر.
-      heard: في التجارب العيال والأهالي مش عارفين من خد سكر
-      phones: f ɪ t a ɡ eː r ɪ b ɪ l aɪ j ɛ l w y l ɛ h eː l iː m ɪ ʃ ɑː r f iː n m iː n x ʊ t ts ʊ k ɔ r
-TOTAL dur 18.16 s | lines with vowel issues: 1 | worst whisper 0.238
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6039.97it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5724.73it/s]
-[2] P/Mohammed: في التجارب… العيال والأهالي مش عارفين مين خد سكر.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33112.10it/s]
-     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.000 lively=16.1
-     take 2: bad=0 [] whisper=0.021 lively=16.9
-     take 3: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.021 lively=15.4
-     take 4: bad=3 [('العِيَال', ['dropped I*']), ('وِالأَهَالِي', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.021 lively=16.0
-     take 5: bad=3 [('التَّجَارِب', ['A->I', 'dropped I']), ('العِيَال', ['extra vowel A']), ('مِش', ['dropped I'])] whisper=0.021 lively=15.3
-     take 6: bad=3 [('التَّجَارِب', ['I->U (unclear)']), ('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.000 lively=14.0
-     take 7: bad=3 [('التَّجَارِب', ['I->U (unclear)']), ('مِش', ['dropped I']), ('سُكَّر', ['dropped A*'])] whisper=0.000 lively=16.1
-     take 8: bad=3 [('العِيَال', ['I->A (unclear)']), ('مِش', ['dropped I']), ('خُد', ['U->A (unclear)'])] whisper=0.043 lively=14.1
-   => BEST bad=0 [] whisper=0.021 (8 takes)
-      say: فِي التَّجَارِب. العيال وِالأَهَالِي مش عَارْفِين مِين خُد سُكَّر.
-      heard: في التجارب العيال والأهالي مش عارفين من خد سكر
-      phones: f i t a ɡ e r ɪ b e l ɛ j e l u l e h eː l i m e ʃ aː r f iː n m iː n x u t ts u k a r
-TOTAL dur 18.21 s | lines with vowel issues: 0 | worst whisper 0.238
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27330.33it/s]
-l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.30 | للولاد@0.50 | هيتنططوا!@1.06
-l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.29 | أشهر@0.41 | الخرافات.@0.89
-l2 cut 0.52s flow=live nbad=0 pauses=0 | في@0.00 | التجارب@0.16 | العيال@0.28 | والأهالي@1.12 | مش@1.76 | عارفين@1.96 | مين@2.40 | خد@2.56 | سكر.@2.86
-l3 cut 0.37s flow=live nbad=0 pauses=0 | والنتيجة؟@0.13 | مفيش@0.74 | فرق@0.98 | في@1.22 | النشاط.@1.30
-l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.33 | شايفاهم@0.73 | بيتنططوا؟@0.85
-l5 cut 0.24s flow=live nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.73 | إن@1.19 | العيال@1.41 | خدت@1.79 | سكر@2.13 | فبيشوفوهم@2.51 | أشقى.@3.51
-l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | المتهم@0.38 | مش@0.86 | السكر@1.10 | المتهم@1.46 | عيد@1.96 | الميلاد!@2.14
-[FS/FS-B15] 19.77s 1186 frames @60
-OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/FS-B15.mp4
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7142.64it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5350.60it/s]
-[6] E/Mariam: يعني المتهم مش السكر… المتهم عيد الميلاد!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34807.50it/s]
-     take 1: bad=2 [('المُتَّهَم', ['article l not said (ال dropped)']), ('المُتَّهَم', ['dropped A'])] whisper=0.000 unheard=[] lively=15.3
-     take 2: bad=3 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('المُتَّهَم', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('المِيلَاد', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.6
-     take 3: bad=4 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('المُتَّهَم', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عِيد', ['dropped I*']), ('المِيلَاد', ['article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=20.3
-     take 4: bad=3 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('مِش', ['dropped I']), ('عِيد', ['dropped I*'])] whisper=0.000 unheard=[] lively=24.8
-     take 5: bad=3 [('السُّكَّر', ['dropped A*', 'article il- not said (ال dropped)']), ('المُتَّهَم', ['dropped A']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.0
-     take 6: bad=4 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('السُّكَّر', ['article il- not said (ال dropped)']), ('المُتَّهَم', ['dropped A']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=19.4
-     take 7: bad=4 [('المُتَّهَم', ['article l not said (ال dropped)']), ('السُّكَّر', ['article il- not said (ال dropped)']), ('المُتَّهَم', ['dropped A']), ('المِيلَاد', ['extra vowel A'])] whisper=0.000 unheard=[] lively=19.8
-     take 8: bad=1 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.9
-   => BEST bad=1 [(4, 'المُتَّهَم', ['dropped A', 'article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: يعني المتهم مش السكر. المتهم عِيد الميلاد!
-      heard: يعني المتهم مش السكر المتهم عيد الميلاد
-      phones: j a n i l m u t a h a m m e ʃ e s t u k a r i n m u t a m i d i l m i l e d
-TOTAL dur 17.65 s | lines with vowel issues: 1 | worst whisper 0.095
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6834.24it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5490.29it/s]
-[6] E/Mariam: يعني المتهم مش السكر… المتهم عيد الميلاد!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30020.51it/s]
-     take 1: bad=2 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('المُتَّهَم', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.8
-     take 2: bad=4 [('المُتَّهَم', ['article l not said (ال dropped)']), ('السُّكَّر', ['article il- not said (ال dropped)']), ('المُتَّهَم', ['dropped A']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=24.9
-     take 3: bad=3 [('المُتَّهَم', ['article l not said (ال dropped)']), ('المُتَّهَم', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('المِيلَاد', ['extra vowel A'])] whisper=0.253 unheard=[] lively=15.0
-     take 4: bad=5 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('مِش', ['dropped I']), ('السُّكَّر', ['dropped A*']), ('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('المِيلَاد', ['A->I'])] whisper=0.000 unheard=[] lively=19.0
-     take 5: bad=3 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('المُتَّهَم', ['dropped A']), ('المِيلَاد', ['article l not said (ال dropped)'])] whisper=0.051 unheard=[] lively=23.7
-     take 6: bad=3 [('المُتَّهَم', ['article l not said (ال dropped)']), ('المُتَّهَم', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.6
-     take 7: bad=2 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('المِيلَاد', ['article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=23.5
-     take 8: bad=2 [('المُتَّهَم', ['dropped A']), ('السُّكَّر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.9
-   => BEST bad=2 [(1, 'المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), (6, 'المِيلَاد', ['article il- not said (ال dropped)'])] whisper=0.051 (8 takes)  <-- CHECK
-      say: يعني المتهم مِش السُّكَّر. المُتَّهَم عِيد الميلاد!
-      heard: يعني المتاهم مش السكر المتاهم عيد الميلاد
-      phones: j a n m u t aː m i ʃ e s u k a r e l m u t aː m a i d l m i l e d
-TOTAL dur 17.65 s | lines with vowel issues: 1 | worst whisper 0.095
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7228.73it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5713.06it/s]
-[6] E/Mariam: يعني المتهم مش السكر… المتهم عيد الميلاد!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21278.91it/s]
-     take 1: bad=2 [('المُتَّهَم', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=19.8
-     take 2: bad=2 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('عِيد', ['dropped I*'])] whisper=0.000 unheard=[] lively=19.4
-     take 3: bad=4 [('السُّكَّر', ['dropped A*', 'article il- not said (ال dropped)']), ('المُتَّهَم', ['dropped A']), ('عِيد', ['I->A (unclear)']), ('المِيلَاد', ['extra vowel A'])] whisper=0.026 unheard=[] lively=13.6
-     take 4: bad=3 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('عِيد', ['I->A (unclear)']), ('المِيلَاد', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.3
-     take 5: bad=4 [('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('السُّكَّر', ['article il- not said (ال dropped)']), ('المُتَّهَم', ['dropped U', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('المِيلَاد', ['extra vowel A'])] whisper=0.051 unheard=[] lively=23.9
-     take 6: bad=3 [('السُّكَّر', ['article il- not said (ال dropped)']), ('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.1
-     take 7: bad=3 [('المُتَّهَم', ['article l not said (ال dropped)']), ('المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=20.2
-     take 8: bad=3 [('المُتَّهَم', ['dropped A']), ('المُتَّهَم', ['dropped A']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.9
-   => BEST bad=2 [(4, 'المُتَّهَم', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), (5, 'عِيد', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: يَعْنِي المُتَّهَم مِش السُّكَّر. المُتَّهَم عِيد المِيلَاد!
-      heard: يعني المتهم مش السكر المتهم عيد الميلاد
-      phones: j aː n i l m u t a h a m i ʃ e s s u k a r m u t aː m a d i l m i l e d
-TOTAL dur 17.63 s | lines with vowel issues: 1 | worst whisper 0.095
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1321.47it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:32,  9.64it/s]Loading weights:  20%|█▉        | 62/313 [00:00<00:00, 351.73it/s]Loading weights:  41%|████      | 127/313 [00:00<00:00, 484.00it/s]Loading weights:  60%|██████    | 188/313 [00:00<00:00, 530.59it/s]Loading weights:  80%|███████▉  | 249/313 [00:00<00:00, 557.84it/s]Loading weights: 100%|█████████▉| 312/313 [00:00<00:00, 581.74it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 513.37it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1257.93it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1265.90it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1223.23it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 754.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 203/527 [00:00<00:00, 1903.70it/s]Loading weights:  75%|███████▍  | 394/527 [00:00<00:00, 1637.25it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1640.90it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 772.73it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 788.27it/s]
+[6] E/Mariam: يعني السكر بريء… والحفلة هي السبب!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 928.11it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7928.85it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=22.5
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: يَعْنِي السُّكَّر بَرِيء. وِالحَفْلَة هِيَّ السَّبَب!
+      heard: يعني السكر بريء والحفلة هي السبب
+      phones: j aː n i s u k a r b a r iː w ħ a f l a h iː a s t a b a b
+TOTAL dur 17.21 s | lines with vowel issues: 0 | worst whisper 0.095
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 750.48it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9955.63it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.26 | للولاد@0.54 | هيتنططوا!@1.21
+l1 cut 0.07s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.27 | أشهر@0.37 | الخرافات.@0.89
+l2 cut 0.00s flow=protect_live nbad=0 pauses=0 | في@0.00 | التجارب@0.16 | العيال@0.78 | والأهالي@1.64 | مش@2.26 | عارفين@2.50 | مين@2.92 | خد@3.12 | سكر.@3.36
+l3 cut 0.04s flow=live nbad=0 pauses=0 | والنتيجة؟@0.00 | مفيش@0.79 | فرق@1.41 | في@1.67 | النشاط.@1.75
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.21 | شايفاهم@0.41 | بيتنططوا؟@0.81
+l5 cut 0.22s flow=tight nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.71 | إن@1.17 | العيال@1.41 | خدت@1.79 | سكر@2.11 | فبيشوفوهم@2.63 | أشقى.@3.65
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | السكر@0.35 | بريء@0.71 | والحفلة@1.29 | هي@1.67 | السبب!@1.83

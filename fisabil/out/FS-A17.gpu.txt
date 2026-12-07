@@ -1,0 +1,44 @@
+  [FS-A17] line 0: slip-prone word 'عيد' (failed 62% of 24 takes) - consider rewording
+  [FS-A17] line 2: slip-prone word 'عيد' (failed 62% of 24 takes) - consider rewording
+  [FS-A17] line 3: slip-prone word 'بمرتين' (failed 62% of 13 takes) - consider rewording
+  [FS-A17] line 4: slip-prone word 'أربعين' (failed 65% of 54 takes) - consider rewording
+  [FS-A17] line 4: slip-prone word 'دقيقة' (failed 76% of 102 takes) - consider rewording
+  [FS-A17] line 5: slip-prone word 'صفقة' (failed 62% of 24 takes) - consider rewording
+[FS-A17] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 939.86it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19935.49it/s]
+[FS-A17] re-voicing only lines [0]
+  $ fisabil_vo.py FS-A17 12 0
+   line 0 E: vowels [[6, 'هِنَاك', ['dropped I']]] | words 0.0 | lively 19.5 | 2.56s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.81s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.01s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.96s
+[FS-A17] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-A17 12 0
+   line 0 E: vowels [[6, 'هِنَاك', ['dropped A']]] | words 0.0 | lively 18.4 | 2.55s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.81s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.01s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.96s
+[FS-A17] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-A17 12 0
+   line 0 E: vowels OK | words 0.0 | lively 17.2 | 2.56s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.81s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.01s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.96s
+  $ fs_words.py FS-A17
+[FS-A17] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A17 12 5
+   line 0 E: vowels OK | words 0.0 | lively 17.2 | 2.6s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.74s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.26s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 22.8 | 3.07s
+  $ fs_words.py FS-A17
+[FS-A17] voice verified (all lines pass the gate) in 35.1 min

@@ -1,0 +1,14 @@
+[FS-B15] check OK (7 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 811.77it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9454.62it/s]
+[FS-B15] re-voicing only lines [6]
+  $ fisabil_vo.py FS-B15 12 6
+   line 0 E: vowels OK | words 0.0 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.0 | lively 17.5 | 1.85s
+   line 2 P: vowels OK | words 0.0 | lively 16.9 | 3.52s
+   line 3 P: vowels OK | words 0.0 | lively 14.8 | 1.9s
+   line 4 E: vowels OK | words 0.095 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.019 | lively 16.1 | 4.13s
+   line 6 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+  $ fs_words.py FS-B15
+[FS-B15] voice verified (all lines pass the gate) in 6.8 min

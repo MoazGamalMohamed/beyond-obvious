@@ -1,0 +1,14 @@
+[FS-A20] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 732.39it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12604.97it/s]
+  $ fs_words.py FS-A20
+[FS-A20] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A20 12 4
+   line 0 E: vowels OK | words 0.023 | lively 22.2 | 2.54s
+   line 1 P: vowels OK | words 0.0 | lively 15.9 | 2.69s
+   line 2 E: vowels OK | words 0.067 | lively 17.1 | 1.6s
+   line 3 P: vowels OK | words 0.0 | lively 14.0 | 3.73s
+   line 4 P: vowels OK | words 0.0 | lively 13.6 | 3.24s
+   line 5 E: vowels OK | words 0.128 | lively 17.7 | 3.99s
+  $ fs_words.py FS-A20
+[FS-A20] voice verified (all lines pass the gate) in 13.7 min
