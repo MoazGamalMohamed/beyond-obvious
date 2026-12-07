@@ -1,323 +1,40 @@
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5963.64it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 400/527 [00:00<00:00, 3999.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4691.49it/s]
-[0] E/Mariam: النحلة قرصتني… وماتت!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27027.13it/s]
-     take 1: bad=1 [('قَرَصِتْنِي', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.056 lively=17.0
-     take 2: bad=1 [('قَرَصِتْنِي', ['dropped A*'])] whisper=0.322 lively=28.5
-     take 3: bad=0 [] whisper=0.267 lively=20.8
-     take 4: bad=1 [('قَرَصِتْنِي', ['dropped A*', 'dropped A*', 'dropped I'])] whisper=0.378 lively=20.8
-     take 5: bad=2 [('قَرَصِتْنِي', ['dropped A*']), ('وِمَاتِت', ['dropped A'])] whisper=0.322 lively=25.5
-     take 6: bad=1 [('قَرَصِتْنِي', ['dropped A*'])] whisper=0.744 lively=23.7
-     take 7: bad=0 [] whisper=0.322 lively=21.9
-     take 8: bad=1 [('قَرَصِتْنِي', ['dropped A*'])] whisper=0.322 lively=19.8
-   => BEST bad=0 [] whisper=0.267 (8 takes)  <-- CHECK
-      say: النحلة ءَرَصِتْنِي. وماتت!
-      heard: إن نحل قرصتني وماتت
-      phones: ʔ i n n a ħ l a a r a s i t n iː u m e d i t
-[1] P/Mohammed: الإبرة بتاعتها فيها سنان زي المنشار.
-     take 1: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.114 lively=13.2
-     take 2: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.320 lively=15.5
-     take 3: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.203 lively=14.8
-     take 4: bad=2 [('الإِبْرَة', ['dropped I']), ('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.320 lively=15.4
-     take 5: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.086 lively=16.1
-     take 6: bad=2 [('الإِبْرَة', ['I->U (unclear)']), ('بِتَاعِتْهَا', ['I->A (unclear)'])] whisper=0.057 lively=13.5
-     take 7: bad=1 [('بِتَاعِتْهَا', ['dropped A', 'dropped I*'])] whisper=0.057 lively=11.4
-     take 8: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.320 lively=13.1
-   => BEST bad=1 [(1, 'بِتَاعِتْهَا', ['dropped I*'])] whisper=0.086 (8 takes)  <-- CHECK
-      say: الإِبْرَة بتاعتها فيها سِنَان زَيّ المُنْشَار.
-      heard: الإبرا بتاعتها فيها سنين زي المنشور
-      phones: e l i b r o t a t a f iː h a s i n e n z a i l m u n ʃ ɔ r
-[2] P/Mohammed: بتغرز في جلدك ومتطلعش… فلما النحلة تطير، الإبرة بتتقطع من جسمها.
-     take 1: bad=3 [('وِمَتِطْلَعْش', ['I->A (unclear)']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'I->U (unclear)'])] whisper=0.167 lively=14.0
-     take 2: bad=3 [('وِمَتِطْلَعْش', ['I->A (unclear)']), ('تِطِير', ['I->O (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->O (unclear)', 'I->A (unclear)', 'extra vowel O'])] whisper=0.133 lively=16.0
-     take 3: bad=4 [('وِمَتِطْلَعْش', ['I->U (unclear)']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->U (unclear)']), ('جِسْمَهَا', ['dropped A'])] whisper=0.250 lively=14.4
-     take 4: bad=3 [('وِمَتِطْلَعْش', ['I->A (unclear)']), ('تِطِير', ['I->A (unclear)', 'extra vowel O']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.250 lively=14.9
-     take 5: bad=3 [('وِمَتِطْلَعْش', ['I->U (unclear)']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.267 lively=14.7
-     take 6: bad=3 [('وِمَتِطْلَعْش', ['I->A (unclear)', 'extra vowel U']), ('تِطِير', ['I->O (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->A (unclear)', 'I->A (unclear)'])] whisper=0.217 lively=16.2
-     take 7: bad=5 [('جِلْدَك', ['I->E']), ('وِمَتِطْلَعْش', ['I->U (unclear)']), ('تِطِير', ['I->U (unclear)']), ('الإِبْرَة', ['dropped I']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.183 lively=15.7
-     take 8: bad=4 [('وِمَتِطْلَعْش', ['I->O (unclear)']), ('تِطِير', ['I->U (unclear)']), ('الإِبْرَة', ['dropped I']), ('بِتِتْقِطِع', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'I->O (unclear)'])] whisper=0.200 lively=16.3
-   => BEST bad=3 [(3, 'وِمَتِطْلَعْش', ['I->A (unclear)']), (6, 'تِطِير', ['I->O (unclear)']), (8, 'بِتِتْقِطِع', ['I->U (unclear)', 'I->O (unclear)', 'I->A (unclear)', 'extra vowel O'])] whisper=0.133 (8 takes)  <-- CHECK
-      say: بِتِغْرِز فِي جِلْدَك ومتطلعش. فَلَمَّا النَّحْلَة تطير، الإِبْرَة بتتقطع مِن جِسْمَهَا.
-      heard: بتغرز في جلدك ومتطلعش فلما نحل تطير الإبرب تتقطع من جسمه
-      phones: b i t ɪ v r ɪ s f iː ɡ ɪ l d ɛ k uː n ʊ t ɔ t a l l a ʃ f ɛ l ɛ m m ɛ n n a h l a t ɔ t iː r ɪ b r oː t u o t ɔ t a m ɪ ŋ ɡ ɪ s m ɛ
-[3] E/Mariam: طب والدبور؟
-     take 1: bad=0 [] whisper=0.700 lively=24.7
-     take 2: bad=0 [] whisper=0.700 lively=21.3
-     take 3: bad=0 [] whisper=0.700 lively=24.3
-     take 4: bad=0 [] whisper=0.700 lively=21.6
-     take 5: bad=1 [('وِالدَّبُّور', ['U->Y (unclear)'])] whisper=1.100 lively=26.3
-     take 6: bad=0 [] whisper=0.600 lively=14.7
-     take 7: bad=0 [] whisper=0.100 lively=22.0
-     take 8: bad=0 [] whisper=0.600 lively=27.4
-   => BEST bad=0 [] whisper=0.1 (8 takes)
-      say: طَب والدبور؟
-      heard: طب و الدبور
-      phones: t[ o b ʉ t[ d[ ɑ b u r
-[4] P/Mohammed: إبرة الدبور ناعمة… فيقرصك ويطلعها، ويرجع يقرصك تاني.
-     take 1: bad=1 [('الدَّبُّور', ['extra vowel U'])] whisper=0.255 lively=20.8
-     take 2: bad=2 [('فَيُقْرُصَك', ['MSA q (Egyptian says a glottal stop)']), ('يُقْرُصَك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.276 lively=16.3
-     take 3: bad=3 [('فَيُقْرُصَك', ['dropped U']), ('يُقْرُصَك', ['dropped U']), ('تَانِي', ['A->I'])] whisper=0.238 lively=14.8
-     take 4: bad=3 [('الدَّبُّور', ['extra vowel U']), ('يُقْرُصَك', ['MSA q (Egyptian says a glottal stop)']), ('تَانِي', ['dropped A'])] whisper=0.354 lively=15.7
-     take 5: bad=1 [('إِبْرَة', ['extra vowel I'])] whisper=0.160 lively=17.7
-     take 6: bad=1 [('يُقْرُصَك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.374 lively=15.5
-     take 7: bad=2 [('الدَّبُّور', ['extra vowel U']), ('يُقْرُصَك', ['dropped U'])] whisper=0.061 lively=16.0
-     take 8: bad=1 [('الدَّبُّور', ['extra vowel U'])] whisper=0.276 lively=18.8
-   => BEST bad=1 [(0, 'إِبْرَة', ['extra vowel I'])] whisper=0.16 (8 takes)  <-- CHECK
-      say: إبرة الدَّبُّور ناعمة. فَيُءْرُصَك وِيْطَلَّعْهَا، ويرجع يُقْرُصَك تاني.
-      heard: إبرة الضبور نعمة فيقرسك وتلاها ويرجع يقرسك تاني
-      phones: i b r i t a d a b uː r n aː m f aɪ j u r oː s a k uː t a l a h e w u j e r ɡ a j o k r u s a k t e n i
-[5] E/Mariam: يعني النحلة قرصة واحدة وخلاص… والدبور عامل اشتراك؟!
-     take 1: bad=1 [('اِشْتِرَاك', ['dropped I'])] whisper=0.062 lively=21.1
-     take 2: bad=2 [('قَرْصَة', ['MSA q (Egyptian says a glottal stop)']), ('اِشْتِرَاك', ['dropped I'])] whisper=0.021 lively=17.6
-     take 3: bad=1 [('قَرْصَة', ['A->U'])] whisper=0.147 lively=24.2
-     take 4: bad=1 [('اِشْتِرَاك', ['dropped I'])] whisper=0.062 lively=26.0
-     take 5: bad=1 [('اِشْتِرَاك', ['dropped I'])] whisper=0.126 lively=16.3
-     take 6: bad=1 [('اِشْتِرَاك', ['dropped I'])] whisper=0.168 lively=13.6
-     take 7: bad=2 [('عَامِل', ['extra vowel A']), ('اِشْتِرَاك', ['dropped I'])] whisper=0.168 lively=21.0
-     take 8: bad=1 [('اِشْتِرَاك', ['dropped I'])] whisper=0.083 lively=19.9
-   => BEST bad=1 [(7, 'اِشْتِرَاك', ['dropped I'])] whisper=0.062 (8 takes)  <-- CHECK
-      say: يَعْنِي النَّحْلَة ءَرْصَة وَاحْدَة وِخَلَاص. وِالدَّبُّور عامل اِشْتِرَاك؟
-      heard: يعني النحلة أرسة وحدة وخلاص والدبور عمل إشتراك
-      phones: j aː n i n n a x l a a r s aʊ w a ħ d aʊ x ɑ l ɔ s w u d a b u r aː m i l i ʃ t r a
-TOTAL dur 19.68 s | lines with vowel issues: 4 | worst whisper 0.267
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5359.93it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 416/527 [00:00<00:00, 4157.28it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5030.22it/s]
-[0] E/Mariam: النحلة قرصتني… وماتت!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15127.21it/s]
-     take 1: bad=1 [('قَرَصِتْنِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.533 lively=23.9
-     take 2: bad=1 [('قَرَصِتْنِي', ['dropped A*', 'A->U'])] whisper=0.167 lively=24.5
-     take 3: bad=0 [] whisper=0.056 lively=25.8
-     take 4: bad=1 [('وِمَاتِت', ['dropped A'])] whisper=0.322 lively=23.3
-     take 5: bad=0 [] whisper=0.644 lively=29.4
-     take 6: bad=1 [('وِمَاتِت', ['dropped A'])] whisper=0.378 lively=21.7
-     take 7: bad=2 [('النَّحْلَة', ['dropped A']), ('قَرَصِتْنِي', ['dropped A*', 'dropped A*'])] whisper=0.533 lively=26.5
-     take 8: bad=1 [('قَرَصِتْنِي', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.000 lively=30.2
-   => BEST bad=0 [] whisper=0.056 (8 takes)
-      say: النحلة ءَرَصِتْنِي. وماتت!
-      heard: النحلة أرستني وماتت
-      phones: e n d a ħ l a a r a s e d n iː w u m e t i t
-[1] P/Mohammed: الإبرة بتاعتها فيها سنان زي المنشار.
-     take 1: bad=1 [('بِتَاعِتْهَا', ['I->A (unclear)'])] whisper=0.203 lively=17.3
-     take 2: bad=2 [('الإِبْرَة', ['dropped I']), ('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.377 lively=11.6
-     take 3: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.669 lively=14.1
-     take 4: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.349 lively=17.3
-     take 5: bad=2 [('بِتَاعِتْهَا', ['dropped I*']), ('سِنَان', ['A->I'])] whisper=0.320 lively=15.2
-     take 6: bad=3 [('الإِبْرَة', ['dropped I']), ('بِتَاعِتْهَا', ['dropped I*']), ('سِنَان', ['dropped I'])] whisper=0.086 lively=15.5
-     take 7: bad=2 [('الإِبْرَة', ['dropped I']), ('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.203 lively=15.8
-     take 8: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.086 lively=14.3
-   => BEST bad=1 [(1, 'بِتَاعِتْهَا', ['dropped I*'])] whisper=0.086 (8 takes)  <-- CHECK
-      say: الإبرة بِتَاعِتْهَا فِيهَا سِنَان زَيّ المُنْشَار.
-      heard: الإبرا بتاعتها فيها سنين زي المنشور
-      phones: e l ʔ i b r o b i t aː t aː f iː h a s iː n e n z a j i a l m u n ʃ oː r
-[2] P/Mohammed: بتغرز في جلدك ومتطلعش… فلما النحلة تطير، الإبرة بتتقطع من جسمها.
-     take 1: bad=4 [('وِمَتِطْلَعْش', ['I->U (unclear)']), ('تِطِير', ['I->U (unclear)']), ('الإِبْرَة', ['I->A (unclear)']), ('بِتِتْقِطِع', ['I->A (unclear)', 'I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'I->O (unclear)', 'I->A (unclear)'])] whisper=0.183 lively=14.5
-     take 2: bad=4 [('وِمَتِطْلَعْش', ['dropped A*', 'I->A (unclear)']), ('تِطِير', ['I->O (unclear)']), ('الإِبْرَة', ['dropped I']), ('بِتِتْقِطِع', ['I->A (unclear)', 'I->O (unclear)', 'I->A (unclear)'])] whisper=0.250 lively=17.9
-     take 3: bad=3 [('وِمَتِطْلَعْش', ['I->O (unclear)']), ('تِطِير', ['I->O (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.250 lively=17.2
-     take 4: bad=4 [('وِمَتِطْلَعْش', ['I->A (unclear)', 'extra vowel U']), ('تِطِير', ['I->U (unclear)']), ('الإِبْرَة', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->A (unclear)', 'I->A (unclear)'])] whisper=0.217 lively=15.7
-     take 5: bad=5 [('وِمَتِطْلَعْش', ['I->U (unclear)']), ('تِطِير', ['I->U (unclear)']), ('الإِبْرَة', ['dropped I']), ('بِتِتْقِطِع', ['I->A (unclear)', 'I->O (unclear)']), ('مِن', ['dropped I'])] whisper=0.200 lively=15.3
-     take 6: bad=3 [('وِمَتِطْلَعْش', ['A->U', 'I->O (unclear)']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->A (unclear)', 'I->U (unclear)', 'I->O (unclear)', 'I->A (unclear)'])] whisper=0.233 lively=15.8
-     take 7: bad=3 [('وِمَتِطْلَعْش', ['I->O (unclear)']), ('تِطِير', ['I->O (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'dropped I*'])] whisper=0.183 lively=17.2
-     take 8: bad=3 [('وِمَتِطْلَعْش', ['A->U', 'I->O (unclear)']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->O (unclear)', 'I->A (unclear)'])] whisper=0.283 lively=16.2
-   => BEST bad=3 [(3, 'وِمَتِطْلَعْش', ['I->O (unclear)']), (6, 'تِطِير', ['I->O (unclear)']), (8, 'بِتِتْقِطِع', ['I->U (unclear)', 'dropped I*'])] whisper=0.183 (8 takes)  <-- CHECK
-      say: بِتِغْرِز فِي جلدك وِمَتِطْلَعْش. فلما النحلة تطير، الإِبْرَة بِتِتْءِطِع مِن جسمها.
-      heard: بتغرز في جلدك وما تطلعش فلما نحل تطير الإبرا بتتقطع من جسمه
-      phones: b i t ɪ v r ɪ z f iː ɡ ɪ l d e k uː m oː t o t l a ʃ f ɛ l ɛ m ɛ n n a x l a t oː t iː r i l ɪ b r ɔ b i t u t t ɛ m ɪ ŋ ɡ e s m ɛ
-[4] P/Mohammed: إبرة الدبور ناعمة… فيقرصك ويطلعها، ويرجع يقرصك تاني.
-     take 1: bad=1 [('الدَّبُّور', ['extra vowel U'])] whisper=0.140 lively=14.8
-     take 2: bad=0 [] whisper=0.160 lively=15.0
-     take 3: bad=3 [('الدَّبُّور', ['extra vowel U']), ('فَيُقْرُصَك', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('يُقْرُصَك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.099 lively=15.0
-     take 4: bad=3 [('الدَّبُّور', ['extra vowel U']), ('فَيُقْرُصَك', ['dropped A*', 'U->e (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('يُقْرُصَك', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.061 lively=14.8
-     take 5: bad=3 [('الدَّبُّور', ['extra vowel U']), ('فَيُقْرُصَك', ['extra vowel O']), ('وِيْطَلَّعْهَا', ['extra vowel I'])] whisper=0.102 lively=13.4
-     take 6: bad=1 [('الدَّبُّور', ['extra vowel U'])] whisper=0.061 lively=16.0
-     take 7: bad=2 [('فَيُقْرُصَك', ['extra vowel U']), ('تَانِي', ['dropped A'])] whisper=0.218 lively=16.9
-     take 8: bad=3 [('الدَّبُّور', ['extra vowel U']), ('فَيُقْرُصَك', ['U->e (unclear)']), ('يُقْرُصَك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.082 lively=16.2
-   => BEST bad=0 [] whisper=0.16 (8 takes)
-      say: إِبْرَة الدبور نَاعْمَة. فَيُقْرُصَك وِيْطَلَّعْهَا، وِيِرْجَع يُقْرُصَك تَانِي.
-      heard: إبرة الضبور نعمة فيقرسك وطلع ويرجع يقرسك تاني
-      phones: i b r o t u d d o b uː r n aː m f aɪ j u x r u s a k u t a l l a h w y j e r ɡ a j o x r u s o k t e n i
-[5] E/Mariam: يعني النحلة قرصة واحدة وخلاص… والدبور عامل اشتراك؟!
-     take 1: bad=2 [('قَرْصَة', ['MSA q (Egyptian says a glottal stop)']), ('اِشْتِرَاك', ['dropped I'])] whisper=0.042 lively=18.0
-     take 2: bad=2 [('قَرْصَة', ['MSA q (Egyptian says a glottal stop)', 'A->U']), ('اِشْتِرَاك', ['dropped I'])] whisper=0.147 lively=11.0
-     take 3: bad=1 [('اِشْتِرَاك', ['dropped I'])] whisper=0.168 lively=22.7
-     take 4: bad=2 [('عَامِل', ['extra vowel A']), ('اِشْتِرَاك', ['dropped I'])] whisper=0.083 lively=17.1
-     take 5: bad=1 [('وِالدَّبُّور', ['A->U'])] whisper=0.147 lively=21.1
-     take 6: bad=3 [('وِالدَّبُّور', ['interdental th/dh (not Egyptian)']), ('عَامِل', ['dropped I*']), ('اِشْتِرَاك', ['dropped I'])] whisper=0.232 lively=21.2
-     take 7: bad=2 [('يَعْنِي', ['extra vowel A']), ('اِشْتِرَاك', ['dropped I'])] whisper=0.021 lively=15.8
-     take 8: bad=0 [] whisper=0.062 lively=10.6
-   => BEST bad=0 [] whisper=0.062 (8 takes)
-      say: يعني النَّحْلَة ءَرْصَة واحدة وِخَلَاص. وِالدَّبُّور عامل اِشْتِرَاك؟
-      heard: يعني النحلة أرسة وحدة وخلاص والدبور عمل اشتراك
-      phones: j a n i n n a ħ l a ʔ ɑ r s a w a ħ d a x a l ɔ s u d d ɔ b uː r a m e l i ʃ t i r oː k
-TOTAL dur 19.51 s | lines with vowel issues: 2 | worst whisper 0.183
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4659.03it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 392/527 [00:00<00:00, 3918.82it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4985.21it/s]
-[1] P/Mohammed: الإبرة بتاعتها فيها سنان زي المنشار.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10534.21it/s]
-     take 1: bad=2 [('بِتَاعِتْهَا', ['dropped I*']), ('سِنَان', ['A->I'])] whisper=0.203 lively=17.3
-     take 2: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.086 lively=13.7
-     take 3: bad=3 [('الإِبْرَة', ['dropped I']), ('بِتَاعِتْهَا', ['dropped I*']), ('سِنَان', ['dropped I'])] whisper=0.114 lively=14.6
-     take 4: bad=3 [('الإِبْرَة', ['dropped I']), ('بِتَاعِتْهَا', ['dropped I*']), ('سِنَان', ['A->I'])] whisper=0.086 lively=15.9
-     take 5: bad=1 [('بِتَاعِتْهَا', ['I->A (unclear)'])] whisper=0.114 lively=14.5
-     take 6: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.320 lively=16.2
-     take 7: bad=3 [('الإِبْرَة', ['dropped I']), ('بِتَاعِتْهَا', ['dropped I*']), ('سِنَان', ['dropped A'])] whisper=0.114 lively=16.4
-     take 8: bad=1 [('بِتَاعِتْهَا', ['dropped I*'])] whisper=0.086 lively=16.3
-   => BEST bad=1 [(1, 'بِتَاعِتْهَا', ['dropped I*'])] whisper=0.086 (8 takes)  <-- CHECK
-      say: الإبرة بِتَاعِتْهَا فيها سِنَان زي المُنْشَار.
-      heard: الإبرا بتاعتها فيها سنين زي المنشور
-      phones: e l e b r o b i t aː t a f iː h a s i n e n z eː i l m u n ʃ o r
-[2] P/Mohammed: بتغرز في جلدك ومتطلعش… فلما النحلة تطير، الإبرة بتتقطع من جسمها.
-     take 1: bad=4 [('بِتِغْرِز', ['dropped I']), ('وِمَتِطْلَعْش', ['I->U (unclear)']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)', 'I->O (unclear)'])] whisper=0.400 lively=13.8
-     take 2: bad=4 [('بِتِغْرِز', ['I->E', 'I->A (unclear)']), ('وِمَتِطْلَعْش', ['A->U', 'I->O (unclear)']), ('تِطِير', ['I->O (unclear)']), ('بِتِتْقِطِع', ['I->A (unclear)', 'I->O (unclear)', 'I->A (unclear)'])] whisper=0.200 lively=15.9
-     take 3: bad=4 [('وِمَتِطْلَعْش', ['I->U (unclear)']), ('النَّحْلَة', ['A->O']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.217 lively=14.0
-     take 4: bad=3 [('وِمَتِطْلَعْش', ['I->A (unclear)']), ('تِطِير', ['I->U (unclear)']), ('بِتِتْقِطِع', ['I->U (unclear)', 'I->U (unclear)', 'extra vowel E'])] whisper=0.300 lively=18.2
-     take 5: bad=4 [('وِمَتِطْلَعْش', ['I->U (unclear)']), ('تِطِير', ['I->O (unclear)']), ('الإِبْرَة', ['dropped I']), ('بِتِتْقِطِع', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.167 lively=15.1
-     take 6: bad=4 [('وِمَتِطْلَعْش', ['A->U', 'I->A (unclear)']), ('تِطِير', ['I->O (unclear)']), ('الإِبْرَة', ['I->E']), ('بِتِتْقِطِع', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'I->O (unclear)'])] whisper=0.183 lively=17.3
-     take 7: bad=4 [('وِمَتِطْلَعْش', ['I->U (unclear)']), ('النَّحْلَة', ['A->O']), ('تِطِير', ['I->O (unclear)']), ('بِتِتْقِطِع', ['I->O (unclear)', 'I->O (unclear)', 'I->A (unclear)'])] whisper=0.233 lively=15.6
-     take 8: bad=5 [('وِمَتِطْلَعْش', ['A->U', 'I->O (unclear)']), ('النَّحْلَة', ['A->O']), ('تِطِير', ['I->O (unclear)']), ('الإِبْرَة', ['dropped I']), ('بِتِتْقِطِع', ['dropped I*', 'I->O (unclear)', 'I->A (unclear)'])] whisper=0.267 lively=15.7
-   => BEST bad=3 [(3, 'وِمَتِطْلَعْش', ['I->A (unclear)']), (6, 'تِطِير', ['I->U (unclear)']), (8, 'بِتِتْقِطِع', ['I->U (unclear)', 'I->U (unclear)', 'extra vowel E'])] whisper=0.3 (8 takes)  <-- CHECK
-      say: بِتِغْرِز في جِلْدَك ومتطلعش. فلما النحلة تِطِير، الإِبْرَة بِتِتْأِطِع مِن جِسْمَهَا.
-      heard: بتغرس في قلدكم الطلاش فلما نحل تطير الإبرا بتطأطع من جسمها
-      phones: b i t ɪ r r i s f i ɡ ɪ l d ɛ k ʊ m a tː a l l a ʃ f a l a m ɛ n a x l a t ʊ t iː r e l e b r a b i t u t ɵ t ɛ ɛ m ɪ n ɡ ɪ s m ɛ
-TOTAL dur 19.62 s | lines with vowel issues: 2 | worst whisper 0.3
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 55227.68it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12837.49it/s]
-[1] P/Mohammed: إبرة النحلة فيها سنان زي المنشار.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28888.17it/s]
-     take 1: bad=1 [('المُنْشَار', ['A->U'])] whisper=0.031 lively=10.6
-     take 2: bad=1 [('المُنْشَار', ['U->A (unclear)'])] whisper=0.062 lively=16.0
-     take 3: bad=1 [('إِبْرَة', ['A->U'])] whisper=0.094 lively=13.3
-     take 4: bad=1 [('إِبْرَة', ['dropped I'])] whisper=0.094 lively=8.9
-     take 5: bad=1 [('المُنْشَار', ['A->U'])] whisper=0.062 lively=15.5
-     take 6: bad=0 [] whisper=0.185 lively=13.4
-     take 7: bad=0 [] whisper=0.216 lively=13.5
-     take 8: bad=0 [] whisper=0.094 lively=16.9
-   => BEST bad=0 [] whisper=0.094 (8 takes)
-      say: إِبْرَة النَّحْلَة فِيهَا سِنَان زَيّ المنشار.
-      heard: إبر النحلة فيها سنين زي المنشور
-      phones: ɪ b r o n a h l e f iː h e s i n eː n z a j i l m o n ʃ oː r
-[2] P/Mohammed: بتشبك في جلدك… ولما تهرب، بتسيب الإبرة وحتة من بطنها!
-     take 1: bad=2 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I'])] whisper=0.040 lively=15.2
-     take 2: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I'])] whisper=0.080 lively=14.6
-     take 3: bad=3 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel E'])] whisper=0.198 lively=13.1
-     take 4: bad=1 [('تِهْرَب', ['I->A (unclear)'])] whisper=0.080 lively=15.0
-     take 5: bad=2 [('تِهْرَب', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.060 lively=17.2
-     take 6: bad=1 [('تِهْرَب', ['I->A (unclear)'])] whisper=0.100 lively=13.4
-     take 7: bad=2 [('وِحِتَّة', ['extra vowel e']), ('مِن', ['dropped I'])] whisper=0.178 lively=14.6
-     take 8: bad=1 [('تِهْرَب', ['dropped I'])] whisper=0.080 lively=14.5
-   => BEST bad=1 [(4, 'تِهْرَب', ['I->A (unclear)'])] whisper=0.08 (8 takes)  <-- CHECK
-      say: بِتِشْبِك فِي جِلْدَك. وِلَمَّا تهرب، بِتْسِيب الإِبْرَة وحتة من بَطْنَهَا!
-      heard: بتجبك في قلدك ولما تهرب بتسيب الإبرى وحتى من بطنها
-      phones: b i t i ʒ b i k f i ɡ i l d e k w u l a m m a t a h r o b i t s iː b i l e b r o w a ħ e t e m e m b a q n a h a
-TOTAL dur 18.55 s | lines with vowel issues: 1 | worst whisper 0.16
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 18170.73it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13047.70it/s]
-[2] P/Mohammed: بتشبك في جلدك… ولما تهرب، بتسيب الإبرة وحتة من بطنها!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38872.65it/s]
-     take 1: bad=2 [('تِهْرَب', ['I->U (unclear)']), ('مِن', ['dropped I'])] whisper=0.100 lively=15.6
-     take 2: bad=4 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel e']), ('مِن', ['dropped I'])] whisper=0.158 lively=17.4
-     take 3: bad=3 [('تِهْرَب', ['dropped I']), ('وِحِتَّة', ['A->O']), ('مِن', ['I->U (unclear)'])] whisper=0.195 lively=16.8
-     take 4: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('مِن', ['I->U (unclear)'])] whisper=0.100 lively=15.2
-     take 5: bad=3 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('بَطْنَهَا', ['dropped A*', 'extra vowel O'])] whisper=0.080 lively=15.8
-     take 6: bad=3 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.158 lively=14.7
-     take 7: bad=3 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel E'])] whisper=0.198 lively=13.9
-     take 8: bad=3 [('تِهْرَب', ['I->A (unclear)']), ('مِن', ['I->U (unclear)']), ('بَطْنَهَا', ['dropped A*', 'extra vowel O'])] whisper=0.178 lively=14.5
-   => BEST bad=2 [(4, 'تِهْرَب', ['I->U (unclear)']), (8, 'مِن', ['dropped I'])] whisper=0.1 (8 takes)  <-- CHECK
-      say: بِتِشْبِك فِي جِلْدَك. وِلَمَّا تِهْرَب، بِتْسِيب الإِبْرَة وِحِتَّة مِن بَطْنَهَا!
-      heard: بيتشبك في قلدك ولما تهرب بيتسيب الأبر وحتى من بطنها
-      phones: b i t e ʃ b i k f iː ɡ e l d a k w i l ɛ m m a t ɵ h r o b i ts iː b i l e b r aʊ h e t a m y m b o t n o h a
-TOTAL dur 18.33 s | lines with vowel issues: 1 | worst whisper 0.16
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13509.41it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12393.11it/s]
-[2] P/Mohammed: بتشبك في جلدك… ولما تهرب، بتسيب الإبرة وحتة من بطنها!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46017.31it/s]
-     take 1: bad=3 [('وِلَمَّا', ['A->O']), ('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I'])] whisper=0.100 lively=14.4
-     take 2: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('الإِبْرَة', ['dropped I'])] whisper=0.100 lively=13.0
-     take 3: bad=4 [('تِهْرَب', ['dropped I']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel E']), ('مِن', ['dropped I'])] whisper=0.140 lively=12.9
-     take 4: bad=1 [('تِهْرَب', ['I->A (unclear)'])] whisper=0.158 lively=16.1
-     take 5: bad=1 [('الإِبْرَة', ['dropped I'])] whisper=0.158 lively=14.1
-     take 6: bad=2 [('تِهْرَب', ['I->U (unclear)']), ('الإِبْرَة', ['I->U (unclear)'])] whisper=0.100 lively=15.2
-     take 7: bad=2 [('تِهْرَب', ['I->A (unclear)']), ('بَطْنَهَا', ['dropped A*', 'extra vowel O'])] whisper=0.158 lively=12.9
-     take 8: bad=2 [('تِهْرَب', ['I->Y (unclear)']), ('مِن', ['dropped I'])] whisper=0.198 lively=15.5
-   => BEST bad=1 [(4, 'تِهْرَب', ['I->A (unclear)'])] whisper=0.158 (8 takes)  <-- CHECK
-      say: بِتِشْبِك فِي جِلْدَك. ولما تهرب، بِتْسِيب الإِبْرَة وِحِتَّة مِن بطنها!
-      heard: بتجبك في قلدك و لما تهرب بتسيب الإبرى و حتى من بطنها
-      phones: b i t e ʒ b i k f i ɡ e l d a k uː l a m a t a h r o p b i s iː b i l e b r aʊ h e t e m i n b a t a n
-TOTAL dur 18.21 s | lines with vowel issues: 1 | worst whisper 0.16
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5932.67it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4039.51it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4706.52it/s]
-[2] P/Mohammed: بتشبك في جلدك… فالنحلة بتسيب الإبرة وحتة من بطنها!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16849.86it/s]
-     take 1: bad=1 [('الإِبْرَة', ['dropped I'])] whisper=0.104 lively=13.0
-     take 2: bad=2 [('الإِبْرَة', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.083 lively=14.3
-     take 3: bad=1 [('مِن', ['dropped I'])] whisper=0.083 lively=14.8
-     take 4: bad=0 [] whisper=0.147 lively=14.0
-     take 5: bad=1 [('وِحِتَّة', ['extra vowel E'])] whisper=0.168 lively=14.3
-     take 6: bad=0 [] whisper=0.083 lively=13.9
-   => BEST bad=0 [] whisper=0.147 (6 takes)
-      say: بِتِشْبِك فِي جِلْدَك. فَالنَّحْلَة بتسيب الإِبْرَة وحتة مِن بَطْنَهَا!
-      heard: بتجبك في قلبك فالنحلة بتسيب الإبرى وحتى من بطنها
-      phones: b i t i ʒ b i k f iː ɡ ɪ n d e k f ɛ n n a x l e d e ts iː b i l e b r o w a h e t e m i n b o t n a h a
-TOTAL dur 18.44 s | lines with vowel issues: 0 | worst whisper 0.16
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25586.80it/s]
-l0 cut 0.00s flow=live nbad=0 pauses=0 | النحلة@0.00 | قرصتني@0.38 | وماتت!@0.88
-l1 cut 0.09s flow=live nbad=0 pauses=0 | إبرة@0.00 | النحلة@0.26 | فيها@0.72 | سنان@1.08 | زي@1.52 | المنشار.@1.95
-l2 cut 0.54s flow=live nbad=0 pauses=0 | بتشبك@0.00 | في@0.47 | جلدك@0.59 | فالنحلة@1.07 | بتسيب@1.75 | الإبرة@2.03 | وحتة@2.29 | من@2.77 | بطنها!@2.89
-l3 cut 0.17s flow=live nbad=0 pauses=0 | طب@0.00 | والدبور؟@0.57
-l4 cut 0.55s flow=live nbad=0 pauses=0 | إبرة@0.00 | الدبور@0.35 | ناعمة@0.71 | فيقرصك@1.47 | ويطلعها،@1.91 | ويرجع@2.35 | يقرصك@2.86 | تاني.@3.28
-l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | النحلة@0.28 | قرصة@0.62 | واحدة@0.96 | وخلاص@1.24 | والدبور@1.70 | عامل@2.24 | اشتراك؟!@2.48
-[FS/FS-B21] 18.13s 1087 frames @60
-OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/FS-B21.mp4
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5130.90it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 468/527 [00:00<00:00, 4661.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4754.46it/s]
-[1] P/Mohammed: إبرة النحلة فيها سنان زي المنشار.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15385.28it/s]
-     take 1: bad=0 [] whisper=0.031 unheard=[] lively=14.0
-     take 2: bad=1 [('إِبْرِت', ['extra vowel e'])] whisper=0.210 unheard=['ابره'] lively=18.4
-     take 3: bad=2 [('إِبْرِت', ['extra vowel O']), ('سِنَان', ['dropped A'])] whisper=0.062 unheard=[] lively=13.1
-     take 4: bad=0 [] whisper=0.062 unheard=[] lively=12.5
-   => BEST bad=0 [] whisper=0.031 (4 takes)
-      say: إِبْرِت النَّحْلَة فِيهَا سِنَان زَيّ المُنْشَار.
-      heard: قبرت النحلة فيها سنان زي المنشار
-      phones: e b r i t i n n a ħ l a f iː h e s i n e n z a j i a l m u n ʃ o r
-[2] P/Mohammed: بتشبك في جلدك… فالنحلة بتسيب الإبرة وحتة من بطنها!
-     take 1: bad=2 [('جِلْدَك', ['-ak heard as -ek (gender)']), ('الإِبْرَة', ['dropped I'])] whisper=0.000 unheard=[] lively=12.2
-     take 2: bad=3 [('جِلْدَك', ['dropped I', '-ak heard as -ek (gender)']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.021 unheard=[] lively=17.9
-     take 3: bad=1 [('الإِبْرَة', ['I->E'])] whisper=0.000 unheard=[] lively=30.7
-     take 4: bad=1 [('جِلْدَك', ['-ak heard as -ek (gender)'])] whisper=0.021 unheard=[] lively=15.7
-     take 5: bad=2 [('جِلْدَك', ['-ak heard as -ek (gender)']), ('مِن', ['dropped I'])] whisper=0.021 unheard=[] lively=14.2
-     take 6: bad=2 [('مِن', ['dropped I']), ('بَطْنَهَا', ['dropped A*', 'extra vowel O'])] whisper=0.021 unheard=[] lively=14.6
-     take 7: bad=4 [('فَالنَّحْلَة', ['extra vowel E']), ('الإِبْرَة', ['dropped I']), ('وِحِتَّة', ['extra vowel E']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=13.5
-     take 8: bad=0 [] whisper=0.000 unheard=[] lively=16.7
-   => BEST bad=0 [] whisper=0.0 (8 takes)
-      say: بِتِشْبِك في جلدك. فَالنَّحْلَة بِتْسِيب الإِبْرَة وِحِتَّة مِن بَطْنَهَا!
-      heard: بتشبك في جلدك فالنحلة بتسيب الإبرة وحتة من بطنها
-      phones: b i t i ʒ b i k f i ɡ e l d a k f ɛ n n a ħ l ɛ b i t ts iː b i l e b r aʊ h e t e m ɪ n b a t n ɔ h a
-[4] P/Mohammed: إبرة الدبور ناعمة… فيقرصك ويطلعها، ويرجع يقرصك تاني.
-     take 1: bad=0 [] whisper=0.020 unheard=[] lively=15.5
-     take 2: bad=2 [('فَيُقْرُصَك', ['MSA q (Egyptian says a glottal stop)']), ('يُقْرُصَك', ['said light (1.35 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.020 unheard=[] lively=14.2
-     take 3: bad=2 [('الدَّبُّور', ['article il- not said (no vowel between the construct t and the sun letter)', 'extra vowel U']), ('فَيُقْرُصَك', ['dropped A*', 'dropped U'])] whisper=0.061 unheard=[] lively=14.5
-     take 4: bad=3 [('إِبْرِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('فَيُقْرُصَك', ['extra vowel O']), ('يُقْرُصَك', ['dropped U'])] whisper=0.061 unheard=[] lively=16.1
-     take 5: bad=3 [('الدَّبُّور', ['extra vowel I']), ('فَيُقْرُصَك', ['dropped U']), ('يُقْرُصَك', ['dropped U'])] whisper=0.119 unheard=[] lively=14.2
-     take 6: bad=3 [('إِبْرِت', ['I->O (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('فَيُقْرُصَك', ['MSA q (Egyptian says a glottal stop)']), ('يُقْرُصَك', ['dropped U'])] whisper=0.020 unheard=[] lively=17.3
-     take 7: bad=1 [('فَيُقْرُصَك', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.020 unheard=[] lively=17.5
-     take 8: bad=1 [('نَاعْمَة', ['extra vowel e'])] whisper=0.000 unheard=[] lively=16.3
-   => BEST bad=0 [] whisper=0.02 (8 takes)
-      say: إِبْرِت الدَّبُّور نَاعْمَة. فَيُقْرُصَك وِيْطَلَّعْهَا، وِيِرْجَع يُقْرُصَك تَانِي.
-      heard: إبرة الضبور نعمة فيقرصك ويطلعها ويرجع يقرصك تاني
-      phones: e b rʲ i t u d o b u r n aː m e f a j o k r u s a k u iː t a l a h u j e r ɡ aː j o k r u s a k t e n iː
-TOTAL dur 17.21 s | lines with vowel issues: 0 | worst whisper 0.2
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12094.07it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1012.42it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11362.76it/s]
 l0 cut 0.00s flow=tight nbad=0 pauses=0 | النحلة@0.00 | قرصتني@0.36 | وماتت!@0.96
-l1 cut 0.00s flow=live nbad=0 pauses=0 | إبرة@0.00 | النحلة@0.46 | فيها@1.00 | سنان@1.24 | زي@1.54 | المنشار.@1.78
+l1 cut 0.00s flow=live nbad=0 pauses=0 | إبرة@0.00 | النحلة@0.46 | فيها@1.00 | سنان@1.26 | زي@1.54 | المنشار.@1.78
 l2 cut 0.15s flow=live nbad=1 pauses=0 | بتشبك@0.00 | في@0.52 | جلدك@0.64 | فالنحلة@1.13 | بتسيب@1.83 | الإبرة@2.25 | وحتة@2.61 | من@3.02 | بطنها!@3.16
 l3 cut 0.17s flow=live nbad=0 pauses=0 | طب@0.00 | والدبور؟@0.38
 l4 cut 0.05s flow=live nbad=0 pauses=0 | إبرة@0.00 | الدبور@0.32 | ناعمة@0.74 | فيقرصك@1.19 | ويطلعها،@2.02 | ويرجع@2.60 | يقرصك@3.14 | تاني.@3.68
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | النحلة@0.26 | قرصة@0.62 | واحدة@0.96 | وخلاص@1.22 | والدبور@1.90 | عامل@2.48 | اشتراك؟!@2.70
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 713.39it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 2/313 [00:00<00:17, 17.59it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 365.77it/s]Loading weights:  42%|████▏     | 131/313 [00:00<00:00, 482.22it/s]Loading weights:  62%|██████▏   | 195/313 [00:00<00:00, 534.78it/s]Loading weights:  83%|████████▎ | 260/313 [00:00<00:00, 575.02it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 516.99it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 584.15it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 814.33it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1112.36it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1051.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 195/527 [00:00<00:00, 1729.23it/s]Loading weights:  70%|██████▉   | 368/527 [00:00<00:00, 1402.66it/s]Loading weights:  97%|█████████▋| 512/527 [00:00<00:00, 1379.55it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1425.92it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1027.70it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1280.64it/s]
+[2] P/Mohammed: بتشبك في جلدك… فالنحلة بتسيب الإبرة وحتة من بطنها!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 831.08it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9453.61it/s]
+     take 1: bad=2 [('جِلْدَك', ['-ak heard as -ek (gender)']), ('بِتْسِيب', ['extra vowel I'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=16.8
+     take 3: bad=1 [('جِلْدَك', ['-ak heard as -ek (gender)'])] whisper=0.000 unheard=[] lively=17.4
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: بِتِشْبِك فِي جلدك. فَالنَّحْلَة بتسيب الإِبْرَة وِحِتَّة مِن بَطْنَهَا!
+      heard: بتشبك في جلدك فالنحلة بتسيب الإبرة وحتة من بطنها
+      phones: v i t i ʒ b i k f iː ɡ i l d a k f a l n æ h l ɛ b i ts iː b i l i b r a w i h e t e m e n b o t n a h a
+TOTAL dur 17.35 s | lines with vowel issues: 0 | worst whisper 0.2
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 746.85it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10346.42it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | النحلة@0.00 | قرصتني@0.36 | وماتت!@0.96
+l1 cut 0.00s flow=live nbad=0 pauses=0 | إبرة@0.00 | النحلة@0.46 | فيها@1.00 | سنان@1.26 | زي@1.54 | المنشار.@1.78
+l2 cut 0.17s flow=live nbad=0 pauses=0 | بتشبك@0.00 | في@0.46 | جلدك@0.58 | فالنحلة@1.15 | بتسيب@1.92 | الإبرة@2.30 | وحتة@2.66 | من@3.20 | بطنها!@3.34
+l3 cut 0.17s flow=live nbad=0 pauses=0 | طب@0.00 | والدبور؟@0.38
+l4 cut 0.05s flow=live nbad=0 pauses=0 | إبرة@0.00 | الدبور@0.32 | ناعمة@0.74 | فيقرصك@1.19 | ويطلعها،@2.02 | ويرجع@2.60 | يقرصك@3.14 | تاني.@3.68
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | النحلة@0.26 | قرصة@0.62 | واحدة@0.96 | وخلاص@1.22 | والدبور@1.90 | عامل@2.48 | اشتراك؟!@2.70
+[FS/FS-B21] 19.76s 1185 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/FS-B21.mp4

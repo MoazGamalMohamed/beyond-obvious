@@ -139,3 +139,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: كل حباية فشار فيها مية محبوسة
       phones: k u l l a ħ a b eː t f i ʃ oː r f iː h e m o j e m a ħ b uː s
 TOTAL dur 19.41 s | lines with vowel issues: 0 | worst whisper 0.392
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6329.39it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6198.28it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع في الحلة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32553.27it/s]
+     take 1: bad=2 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'dropped I', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.21-0.67 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.308 unheard=[] lively=16.7
+     take 2: bad=1 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=27.4
+     take 3: bad=2 [('الفِشَار', ['I->A (unclear)', 'article l not said (ال dropped)']), ('بِيْفَرْقَع', ['extra vowel A'])] whisper=0.000 unheard=[] lively=22.6
+     take 4: bad=1 [('الفِشَار', ['extra vowel A'])] whisper=0.000 unheard=[] lively=26.9
+     take 5: bad=3 [('الفِشَار', ['I->U (unclear)', 'article il- not said (ال dropped)']), ('بِيْفَرْقَع', ['MSA q (Egyptian says a glottal stop)']), ('الحَلَّة', ['article l not said (ال dropped)'])] whisper=0.067 unheard=[] lively=28.3
+     take 6: bad=4 [('الفِشَار', ['article l not said (ال dropped)']), ('بِيْفَرْقَع', ['interdental th/dh (not Egyptian)']), ('الحَلَّة', ['article l not said (ال dropped)']), ('voice', ["voice drift 0.21-1.93 s at 137 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.067 unheard=[] lively=30.3
+     take 7: bad=1 [('الحَلَّة', ['article l not said (ال dropped)'])] whisper=0.067 unheard=[] lively=29.4
+     take 8: bad=1 [('الفِشَار', ['dropped I', 'article l not said (ال dropped)'])] whisper=0.208 unheard=[] lively=24.8
+   => BEST bad=1 [(5, 'الحَلَّة', ['article l not said (ال dropped)'])] whisper=0.067 (8 takes)  <-- CHECK
+      say: يا لهوي! الفشار بِيْفَرْقَع في الحَلَّة!
+      heard: يا لاوي الفشر بيفرقع في الحلة
+      phones: j a n ɛ h ɛ l z ə r ɔ r b iː f ɔ r a s ə n x a l l a
+TOTAL dur 19.53 s | lines with vowel issues: 1 | worst whisper 0.083
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6478.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6278.95it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع في الحلة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26608.59it/s]
+     take 1: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.992 unheard=['بيفراع', 'الحله'] lively=31.0
+     take 2: bad=2 [('لَهْوِي', ['dropped A']), ('الفِشَار', ['I->A (unclear)'])] whisper=0.067 unheard=[] lively=29.2
+     take 3: bad=1 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.067 unheard=[] lively=23.1
+     take 4: bad=1 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'dropped I'])] whisper=0.000 unheard=[] lively=22.5
+     take 5: bad=2 [('الفِشَار', ['dropped I', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.21-0.59 s at 99 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.992 unheard=['بيفراع', 'الحله'] lively=25.3
+     take 6: bad=2 [('الفِشَار', ['dropped I', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.17-0.56 s at 99 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.342 unheard=['لهوي'] lively=25.6
+     take 7: bad=1 [('الفِشَار', ['article l not said (ال dropped)'])] whisper=0.067 unheard=[] lively=22.0
+     take 8: bad=3 [('الفِشَار', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بِيْفَرْقَع', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.16-0.64 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.417 unheard=[] lively=30.5
+   => BEST bad=1 [(2, 'الفِشَار', ['interdental th/dh (not Egyptian)', 'I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.067 (8 takes)  <-- CHECK
+      say: يا لَهْوِي! الفشار بِيْفَرْقَع فِي الحلة!
+      heard: يا لهوي الفشار بفرقع في الحل
+      phones: j a l ɛ h iː l θ a ʃ ɔ r b i f a ʔ a f e l ħ a n l a
+TOTAL dur 19.53 s | lines with vowel issues: 1 | worst whisper 0.083
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6797.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6059.84it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع في الحلة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31962.92it/s]
+     take 1: bad=2 [('الفِشَار', ['I->A (unclear)', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.19-1.94 s at 142 Hz = 0.70x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.133 unheard=[] lively=23.5
+     take 2: bad=2 [('الفِشَار', ['dropped I', 'article l not said (ال dropped)']), ('فِي', ['interdental th/dh (not Egyptian)'])] whisper=0.342 unheard=['لهوي'] lively=25.2
+     take 3: bad=2 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.21-0.60 s at 103 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.033 unheard=[] lively=27.5
+     take 4: bad=2 [('الفِشَار', ['I->A (unclear)', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.18-0.60 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.033 unheard=[] lively=23.1
+     take 5: bad=2 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'article il- not said (ال dropped)']), ('بِيْفَرْقَع', ['interdental th/dh (not Egyptian)'])] whisper=0.375 unheard=['لهوي'] lively=26.4
+     take 6: bad=2 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'article l not said (ال dropped)']), ('بِيْفَرْقَع', ['interdental th/dh (not Egyptian)'])] whisper=0.308 unheard=[] lively=29.7
+     take 7: bad=2 [('الفِشَار', ['interdental th/dh (not Egyptian)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الحَلَّة', ['article l not said (ال dropped)'])] whisper=0.100 unheard=[] lively=24.2
+     take 8: bad=2 [('الفِشَار', ['article l not said (ال dropped)', 'extra vowel O']), ('بِيْفَرْقَع', ['interdental th/dh (not Egyptian)'])] whisper=0.033 unheard=[] lively=28.7
+   => BEST bad=2 [(2, 'الفِشَار', ['article l not said (ال dropped)', 'extra vowel O']), (3, 'بِيْفَرْقَع', ['interdental th/dh (not Egyptian)'])] whisper=0.033 (8 takes)  <-- CHECK
+      say: يَا لَهْوِي! الفشار بيفرقع فِي الحَلَّة!
+      heard: يا لهوي الفشر بيفرقع في الحلة
+      phones: j a l a h uː ʔ i s a s ɔ r b iː θ a r ʔ a s a l ħ a l l a
+TOTAL dur 19.53 s | lines with vowel issues: 1 | worst whisper 0.083

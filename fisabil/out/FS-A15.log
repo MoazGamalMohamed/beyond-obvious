@@ -215,3 +215,67 @@ l2 cut 0.00s flow=live nbad=0 pauses=0 | خمسين@0.00 | طيارة؟!@0.39 | 
 l3 cut 0.22s flow=live nbad=0 pauses=0 | حوالي@0.00 | حداشر@0.42 | كيلو@0.66 | أعمق@1.45 | من@1.85 | أعلى@1.99 | جبل@2.33 | في@2.59 | الدنيا.@2.81
 l4 cut 0.19s flow=tight nbad=0 pauses=0 | لو@0.00 | حطيت@0.18 | الجبل@0.58 | ده@0.94 | جواها@1.14 | هيختفي،@1.70 | وفوقه@2.60 | اتنين@3.07 | كيلو@3.27 | مَيَّة!@3.59
 l5 cut 0.00s flow=live nbad=1 pauses=0 | خلاص@0.00 | هلبس@0.55 | المايوه@1.01 | في@1.37 | البيسين@1.37 | بس!@1.75
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13340.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13033.78it/s]
+[0] E/Mariam: هنزل لأعمق حتة في البحر… هعوم هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47252.23it/s]
+     take 1: bad=3 [('هَنْزِل', ['extra vowel A']), ('هَعُوم', ['dropped U']), ('هِنَاك', ['A->I'])] whisper=0.030 unheard=[] lively=23.5
+     take 2: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['U->W (vowel heard as consonant)'])] whisper=0.210 unheard=['هعوم'] lively=25.2
+     take 3: bad=3 [('هَنْزِل', ['I->A (unclear)']), ('لِأَعْمَق', ['A->U', 'MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped U'])] whisper=0.091 unheard=[] lively=27.6
+     take 4: bad=3 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('فِي', ['interdental th/dh (not Egyptian)']), ('هَعُوم', ['dropped A'])] whisper=0.210 unheard=['هعوم'] lively=23.6
+     take 5: bad=3 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped U']), ('هِنَاك', ['A->I'])] whisper=0.061 unheard=[] lively=22.2
+     take 6: bad=2 [('لِأَعْمَق', ['dropped A*']), ('هَعُوم', ['U->W (vowel heard as consonant)'])] whisper=0.030 unheard=[] lively=26.9
+     take 7: bad=1 [('هَعُوم', ['dropped A'])] whisper=0.000 unheard=[] lively=20.8
+     take 8: bad=2 [('هَنْزِل', ['dropped I']), ('هَعُوم', ['dropped U'])] whisper=0.121 unheard=[] lively=25.5
+   => BEST bad=1 [(5, 'هَعُوم', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هنزل لِأَعْمَأ حِتَّة في البَحْر. هعوم هناك!
+      heard: هنزل لأعمق حتة في البحر هعوم هناك
+      phones: h a n z i l ʔ a m a ħ i t a f a l b a χ h ɔ ɡ i n a k
+[5] E/Mariam: خلاص… هعوم في البيسين بس!
+     take 1: bad=1 [('هَعُوم', ['dropped U'])] whisper=0.187 unheard=[] lively=31.7
+     take 2: bad=2 [('هَعُوم', ['dropped U']), ('البِيسِين', ['article l not said (ال dropped)'])] whisper=0.230 unheard=['هعوم'] lively=28.0
+     take 3: bad=1 [('هَعُوم', ['dropped U'])] whisper=0.087 unheard=[] lively=22.0
+     take 4: bad=0 [] whisper=0.087 unheard=[] lively=23.8
+     take 5: bad=0 [] whisper=0.087 unheard=[] lively=21.6
+   => BEST bad=0 [] whisper=0.087 (5 takes)
+      say: خَلَاص. هعوم في البيسين بس!
+      heard: خلاص هعون في البسين بس
+      phones: a l ɔ s h a uː m s i a l b i s iː m b a s
+TOTAL dur 17.21 s | lines with vowel issues: 1 | worst whisper 0.114
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12322.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12916.26it/s]
+[0] E/Mariam: هنزل لأعمق حتة في البحر… هعوم هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49603.51it/s]
+     take 1: bad=2 [('هَنْزِل', ['dropped I']), ('هَعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=28.3
+     take 2: bad=3 [('البَحْر', ['extra vowel O']), ('هَعُوم', ['dropped A']), ('هِنَاك', ['A->I'])] whisper=0.242 unheard=['هعوم'] lively=21.1
+     take 3: bad=2 [('هَنْزِل', ['extra vowel A']), ('هَعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=25.5
+     take 4: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped A'])] whisper=0.030 unheard=[] lively=21.5
+     take 5: bad=4 [('هَنْزِل', ['extra vowel A', 'extra vowel A']), ('حِتَّة', ['dropped I*']), ('هَعُوم', ['dropped U']), ('هِنَاك', ['A->I'])] whisper=0.091 unheard=[] lively=23.3
+     take 6: bad=3 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped U'])] whisper=0.061 unheard=[] lively=21.6
+     take 7: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped A'])] whisper=0.061 unheard=[] lively=15.7
+     take 8: bad=1 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.061 unheard=[] lively=25.1
+   => BEST bad=1 [(1, 'لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.061 (8 takes)  <-- CHECK
+      say: هنزل لأعمق حِتَّة فِي البحر. هَعُوم هِنَاك!
+      heard: هنزل لعمق حتة في البحر هعم هناك
+      phones: h a n z ə l a m a q ɛ t a f ə l b a x h a uː m h iː n eː
+TOTAL dur 17.21 s | lines with vowel issues: 1 | worst whisper 0.114
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15887.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12239.40it/s]
+[0] E/Mariam: هنزل لأعمق حتة في البحر… هعوم هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39230.23it/s]
+     take 1: bad=4 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped U']), ('هِنَاك', ['A->I'])] whisper=0.061 unheard=[] lively=23.0
+     take 2: bad=4 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('حِتَّة', ['I->A (unclear)']), ('هَعُوم', ['dropped A'])] whisper=0.000 unheard=[] lively=22.4
+     take 3: bad=4 [('هَنْزِل', ['I->A (unclear)']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped U']), ('هِنَاك', ['A->I'])] whisper=0.061 unheard=[] lively=24.9
+     take 4: bad=2 [('هَعُوم', ['dropped U']), ('هِنَاك', ['A->I'])] whisper=0.000 unheard=[] lively=23.8
+     take 5: bad=2 [('هَنْزِل', ['I->A (unclear)']), ('هِنَاك', ['A->I'])] whisper=0.030 unheard=[] lively=23.5
+     take 6: bad=3 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('هَعُوم', ['dropped A']), ('هِنَاك', ['dropped A'])] whisper=0.210 unheard=['هعوم'] lively=22.2
+     take 7: bad=2 [('لِأَعْمَق', ['dropped A*']), ('هَعُوم', ['dropped U'])] whisper=0.272 unheard=['هعوم', 'هناك'] lively=24.8
+     take 8: bad=1 [('هَعُوم', ['dropped A'])] whisper=0.210 unheard=['هعوم'] lively=24.6
+   => BEST bad=1 [(5, 'هَعُوم', ['dropped A'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: هَنْزِل لِأَعْمَأ حتة في البحر. هعوم هناك!
+      heard: هنزل لأعمى حتة في البحر هون هناك
+      phones: h a n z iː l l ʔ a m a ħ ɛ t a f a l b a ħ q uː m i n aː k
+TOTAL dur 17.21 s | lines with vowel issues: 1 | worst whisper 0.21

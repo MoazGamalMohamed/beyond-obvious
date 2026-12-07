@@ -1,0 +1,31 @@
+[FS-B18] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1114.32it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11441.86it/s]
+   rescore line 0 words: 0.21 -> 0.178
+   line 0: not heard ['طاطات']
+[FS-B18] re-voicing only lines [0, 1]
+  $ fisabil_vo.py FS-B18 12 0,1
+   line 0 E: vowels [[0, 'بَطَقْطَق', ['dropped A*']]] | words 0.0 | lively 17.2 | 2.4s
+   line 1 P: vowels OK | words 0.0 | lively 15.3 | 3.54s
+   line 2 E: vowels OK | words 0.0 | lively 20.9 | 1.62s
+   line 3 P: vowels OK | words 0.131 | lively 13.4 | 3.52s
+   line 4 P: vowels OK | words 0.062 | lively 14.7 | 3.19s
+   line 5 E: vowels OK | words 0.245 | lively 28.4 | 2.04s
+[FS-B18] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B18 12 0
+   line 0 E: vowels [[5, 'خُشُونَة', ['dropped U']]] | words 0.207 | lively 14.0 | 2.26s
+   line 1 P: vowels OK | words 0.0 | lively 15.3 | 3.54s
+   line 2 E: vowels OK | words 0.0 | lively 20.9 | 1.62s
+   line 3 P: vowels OK | words 0.131 | lively 13.4 | 3.52s
+   line 4 P: vowels OK | words 0.062 | lively 14.7 | 3.19s
+   line 5 E: vowels OK | words 0.245 | lively 28.4 | 2.04s
+[FS-B18] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B18 12 0
+   line 0 E: vowels [[0, 'بَطَقْطَق', ['dropped A*', 'A->U', 'dropped A*']]] | words 0.088 | lively 29.1 | 2.4s
+   line 1 P: vowels OK | words 0.0 | lively 15.3 | 3.54s
+   line 2 E: vowels OK | words 0.0 | lively 20.9 | 1.62s
+   line 3 P: vowels OK | words 0.131 | lively 13.4 | 3.52s
+   line 4 P: vowels OK | words 0.062 | lively 14.7 | 3.19s
+   line 5 E: vowels OK | words 0.245 | lively 28.4 | 2.04s
+[FS-B18] lines [0] not clean yet -> stop
+[FS-B18] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B18 fix

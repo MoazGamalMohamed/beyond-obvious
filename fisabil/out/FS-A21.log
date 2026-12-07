@@ -88,3 +88,48 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني الخطر الحقيقي إني أضيع الجنية
       phones: j a n a s ɔ t a r i l ħ a iː i ʔ i n i ɔ d ɔ j a ɡ n i j a
 TOTAL dur 14.31 s | lines with vowel issues: 1 | worst whisper 0.16
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6710.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5648.90it/s]
+[5] E/Mariam: خلاص… المشكلة الوحيدة إني هخسر جنيه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37041.97it/s]
+     take 1: bad=1 [('المُشْكِلَة', ['article il- not said (ال dropped)'])] whisper=0.119 unheard=[] lively=15.9
+     take 2: bad=2 [('المُشْكِلَة', ['article l not said (ال dropped)']), ('voice', ["voice drift 0.19-0.40 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.326 unheard=['خلاص'] lively=22.0
+     take 3: bad=1 [('المُشْكِلَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.6
+     take 4: bad=2 [('المُشْكِلَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.22-0.38 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['خلاص'] lively=23.8
+     take 5: bad=1 [('خَلَاص', ['dropped A*'])] whisper=0.119 unheard=[] lively=15.7
+     take 6: bad=1 [('voice', ["voice drift 0.21-0.39 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.326 unheard=['خلاص'] lively=19.3
+     take 7: bad=1 [('المُشْكِلَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.119 unheard=[] lively=13.5
+     take 8: bad=1 [('المُشْكِلَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.1
+   => BEST bad=1 [(1, 'المُشْكِلَة', ['article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خلاص. المشكلة الوَحِيدَة إِنِّي هَخْسَر جِنِيه!
+      heard: خلاص المشكلة الوحيدة إني هخسر جنيه
+      phones: x a l ɔ s i n m u ʃ k i n a l w a ħ i d ʔ i n h a x s a r ɡ i n iː
+TOTAL dur 14.29 s | lines with vowel issues: 1 | worst whisper 0.16
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6288.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5799.74it/s]
+[5] E/Mariam: خلاص… المشكلة الوحيدة إني هخسر جنيه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15331.57it/s]
+     take 1: bad=2 [('المُشْكِلَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.22-0.40 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.326 unheard=['خلاص'] lively=20.3
+     take 2: bad=4 [('خَلَاص', ['dropped A*']), ('المُشْكِلَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('voice', ["voice drift 0.22-0.65 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['خلاص'] lively=23.6
+     take 3: bad=2 [('المُشْكِلَة', ['article l not said (ال dropped)']), ('إِنِّي', ['dropped I', 'I->A'])] whisper=0.385 unheard=['خلاص', 'هخسر'] lively=22.7
+     take 4: bad=2 [('المُشْكِلَة', ['dropped I']), ('إِنِّي', ['dropped I'])] whisper=0.000 unheard=[] lively=21.5
+     take 5: bad=2 [('خَلَاص', ['A->U']), ('voice', ["voice drift 0.23-0.44 s at 101 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['خلاص'] lively=26.6
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=13.1
+     take 7: bad=2 [('المُشْكِلَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الوَحِيدَة', ['dropped A'])] whisper=0.119 unheard=[] lively=22.2
+     take 8: bad=4 [('خَلَاص', ['dropped A*']), ('المُشْكِلَة', ['extra vowel A']), ('الوَحِيدَة', ['dropped A']), ('voice', ["voice drift 0.22-0.38 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['خلاص'] lively=25.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: خلاص. المشكلة الوَحِيدَة إِنِّي هَخْسَر جنيه!
+      heard: خلاص المشكلة الوحيدة إني هخسر جنيه
+      phones: x a l a s i l m u ʃ k i l a l w a ħ iː d a ʔ i n ɲ h a x s a r ɡ i n iː
+TOTAL dur 14.31 s | lines with vowel issues: 0 | worst whisper 0.16
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36550.92it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | رميت@0.16 | جنيه@0.42 | من@0.66 | فوق@0.74 | أطول@0.98 | برج@1.24 | في@1.46 | الدنيا@1.56 | هيقتل@2.07 | حد؟@2.53
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | لأ@0.00 | هيخبط@0.38 | زي@1.14 | القرصة.@1.36
+l2 cut 0.00s flow=live nbad=0 pauses=0 | إزاي؟!@0.00 | ده@0.74 | نازل@0.88 | من@1.14 | فوق@1.24 | خالص!@1.48
+l3 cut 0.00s flow=live nbad=0 pauses=0 | الهوا@0.00 | بيمسكه@0.44 | والجنيه@1.05 | بيلف@1.65 | ويهدّي.@2.13
+l4 cut 0.00s flow=live nbad=0 pauses=0 | بعد@0.00 | كام@0.22 | متر@0.50 | بس@0.70 | بيبطّل@1.10 | يسرّع.@1.70
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | المشكلة@0.49 | الوحيدة@1.07 | إني@1.41 | هخسر@1.63 | جنيه!@1.97
+[FS/FS-A21] 17.18s 1030 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/FS-A21.mp4
