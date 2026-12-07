@@ -1,0 +1,32 @@
+  [FS-B20] line 1: slip-prone word 'القشرة' (failed 100% of 32 takes) - consider rewording
+  [FS-B20] line 1: slip-prone word 'جوه' (failed 72% of 40 takes) - consider rewording
+[FS-B20] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1207.23it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12510.27it/s]
+   line 5: not heard ['كوبايه', 'شاي']
+[FS-B20] re-voicing only lines [5]
+  $ fisabil_vo.py FS-B20 12 5
+   line 0 E: vowels OK | words 0.038 | lively 26.1 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 P: vowels OK | words 0.029 | lively 20.2 | 3.21s
+   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.34s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.68s
+   line 5 E: vowels [[4, 'كُبَّايِت', ['dropped A']]] | words 0.261 | lively 15.7 | 2.11s
+[FS-B20] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-B20 12 5
+   line 0 E: vowels OK | words 0.038 | lively 26.1 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 P: vowels OK | words 0.029 | lively 20.2 | 3.21s
+   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.34s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.68s
+   line 5 E: vowels OK | words 0.261 | lively 15.1 | 2.16s
+[FS-B20] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-B20 12 5
+   line 0 E: vowels OK | words 0.038 | lively 26.1 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 P: vowels OK | words 0.029 | lively 20.2 | 3.21s
+   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.34s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.68s
+   line 5 E: vowels OK | words 0.294 | lively 21.9 | 2.16s
+[FS-B20] lines [5] not clean yet -> stop
+[FS-B20] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B20 fix

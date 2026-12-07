@@ -1,0 +1,40 @@
+  [FS-B23] line 5: slip-prone word 'دلوقتي' (failed 61% of 72 takes) - consider rewording
+[FS-B23] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 684.13it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14407.46it/s]
+  $ fs_words.py FS-B23
+[FS-B23] lines [1, 4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B23 12 1,4
+   line 0 E: vowels OK | words 0.236 | lively 24.4 | 1.94s
+   line 1 E: vowels OK | words 0.181 | lively 18.4 | 2.49s
+   line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.29s
+   line 3 P: vowels OK | words 0.048 | lively 15.5 | 3.59s
+   line 4 P: vowels [[4, 'بِيِطْلَع', ['dropped I*']]] | words 0.105 | lively 15.3 | 4.44s
+   line 5 E: vowels OK | words 0.05 | lively 18.9 | 2.76s
+[FS-B23] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-B23 12 4
+   line 0 E: vowels OK | words 0.236 | lively 24.4 | 1.94s
+   line 1 E: vowels OK | words 0.181 | lively 18.4 | 2.49s
+   line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.29s
+   line 3 P: vowels OK | words 0.048 | lively 15.5 | 3.59s
+   line 4 P: vowels OK | words 0.126 | lively 16.5 | 4.34s
+   line 5 E: vowels OK | words 0.05 | lively 18.9 | 2.76s
+  $ fs_words.py FS-B23
+[FS-B23] lines [1, 4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B23 12 1,4
+   line 0 E: vowels OK | words 0.236 | lively 24.4 | 1.94s
+   line 1 E: vowels [[3, 'الهَوَا', ['article il- not said (ال dropped)']], [8, 'البُقّ', ['MSA q (Egyptian says a glottal stop)']]] | words 0.235 | lively 22.4 | 2.52s
+   line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.29s
+   line 3 P: vowels OK | words 0.048 | lively 15.5 | 3.59s
+   line 4 P: vowels OK | words 0.105 | lively 14.0 | 4.28s
+   line 5 E: vowels OK | words 0.05 | lively 18.9 | 2.76s
+[FS-B23] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B23 12 1
+   line 0 E: vowels OK | words 0.236 | lively 24.4 | 1.94s
+   line 1 E: vowels OK | words 0.208 | lively 14.9 | 2.52s
+   line 2 P: vowels OK | words 0.179 | lively 12.9 | 3.29s
+   line 3 P: vowels OK | words 0.048 | lively 15.5 | 3.59s
+   line 4 P: vowels OK | words 0.105 | lively 14.0 | 4.28s
+   line 5 E: vowels OK | words 0.05 | lively 18.9 | 2.76s
+  $ fs_words.py FS-B23
+[FS-B23] voice verified (all lines pass the gate) in 38.9 min

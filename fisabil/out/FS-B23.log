@@ -1,379 +1,174 @@
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 25642.96it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 414/527 [00:00<00:00, 4137.44it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5034.59it/s]
-[0] E/Mariam: انفخ على إيدك… الهوا ساقع!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15460.32it/s]
-     take 1: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.282 lively=30.3
-     take 2: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.564 lively=21.3
-     take 3: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.327 lively=27.2
-     take 4: bad=2 [('الهَوَا', ['extra vowel A']), ('سَاقِع', ['I->A (unclear)'])] whisper=0.236 lively=27.9
-     take 5: bad=1 [('سَاقِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.327 lively=23.7
-     take 6: bad=1 [('سَاقِع', ['dropped A*'])] whisper=0.609 lively=28.7
-     take 7: bad=2 [('الهَوَا', ['extra vowel A']), ('سَاقِع', ['I->A (unclear)'])] whisper=0.236 lively=26.0
-     take 8: bad=1 [('سَاقِع', ['dropped A*', 'dropped I*'])] whisper=0.236 lively=25.2
-   => BEST bad=1 [(4, 'سَاقِع', ['dropped A*', 'dropped I*'])] whisper=0.236 (8 takes)  <-- CHECK
-      say: اُنْفُخ عَلَى إِيدَك. الهَوَا ساقع!
-      heard: انفخ على إيدك الهوساء
-      phones: u n f u χ a l a ʔ iː d a k ʔ a l h a w a s ʔ
-[1] E/Mariam: ولو قلت هاه… الهوا سخن؟! إزاي من نَفْس البق؟
-     take 1: bad=5 [('وِلَو', ['dropped A']), ('قُلْت', ['dropped U']), ('هَاه', ['dropped A']), ('الهَوَا', ['dropped A']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.370 lively=29.0
-     take 2: bad=3 [('وِلَو', ['dropped A']), ('هَاه', ['A->O']), ('البُقّ', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.108 lively=22.5
-     take 3: bad=3 [('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U']), ('إِزَّاي', ['dropped A'])] whisper=0.451 lively=24.2
-     take 4: bad=2 [('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U'])] whisper=0.351 lively=22.2
-     take 5: bad=1 [('وِلَو', ['dropped A'])] whisper=0.316 lively=21.6
-     take 6: bad=2 [('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U'])] whisper=0.397 lively=19.9
-     take 7: bad=3 [('هَاه', ['dropped A']), ('الهَوَا', ['A->I']), ('سُخْن', ['dropped U'])] whisper=0.424 lively=23.6
-     take 8: bad=2 [('سُخْن', ['dropped U']), ('البُقّ', ['extra vowel A', 'extra vowel A'])] whisper=0.397 lively=22.2
-   => BEST bad=1 [(0, 'وِلَو', ['dropped A'])] whisper=0.316 (8 takes)  <-- CHECK
-      say: وِلَو قلت هَاه. الهَوَا سخن؟ إزاي من نَفْس البُءّ؟
-      heard: ولا قلت هوا سخل، إزاي من نفس البق
-      phones: w i l ʔ u l t a h aʊ w a s u x ʔ i z z aɪ m i n n a f s e l b u
-[2] P/Mohammed: الهوا اللي طالع من بقك هو هو… سخن زي جسمك.
-     take 1: bad=0 [] whisper=0.205 lively=13.3
-     take 2: bad=0 [] whisper=0.179 lively=12.9
-     take 3: bad=0 [] whisper=0.332 lively=13.0
-     take 4: bad=0 [] whisper=0.232 lively=11.9
-     take 5: bad=1 [('بُقَّك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.153 lively=17.2
-     take 6: bad=1 [('طَالِع', ['I->A (unclear)'])] whisper=0.305 lively=12.5
-     take 7: bad=2 [('اللِّي', ['I->O']), ('طَالِع', ['I->A (unclear)'])] whisper=0.232 lively=33.3
-     take 8: bad=1 [('طَالِع', ['I->A (unclear)'])] whisper=0.232 lively=16.6
-   => BEST bad=0 [] whisper=0.179 (8 takes)
-      say: الهَوَا اللِّي طَالِع مِن بُقَّك هُوَّ هُوَّ. سُخْن زَيّ جِسْمَك.
-      heard: الهوى اللي طلع من بقك هو هو سخن زي جسمك
-      phones: ɛ l h aʊ a l iː t ɔ l ɛ m ə n b ʊ a k h uː h uː s u x n i z aɪ iː ɡ ɪ s m a k
-[3] P/Mohammed: لما تنفخ من بق صغير… الهوا بيطلع سريع ويسحب معاه هوا الأوضة الساقع.
-     take 1: bad=6 [('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('صُغَيَّر', ['dropped A*']), ('بِيِطْلَع', ['dropped I*']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.212 lively=15.3
-     take 2: bad=5 [('بُقّ', ['extra vowel A']), ('صُغَيَّر', ['A->U']), ('بِيِطْلَع', ['dropped I*']), ('مَعَاه', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.245 lively=14.1
-     take 3: bad=5 [('صُغَيَّر', ['dropped A*']), ('الهَوَا', ['A->O']), ('سِرِيع', ['extra vowel A']), ('مَعَاه', ['dropped A']), ('السَّاقِع', ['dropped A*'])] whisper=0.146 lively=12.1
-     take 4: bad=6 [('مِن', ['I->U (unclear)']), ('بُقّ', ['U->A (unclear)']), ('صُغَيَّر', ['dropped U']), ('سِرِيع', ['I->A (unclear)', 'extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['I->A (unclear)'])] whisper=0.146 lively=12.9
-     take 5: bad=8 [('تُنْفُخ', ['U->I (unclear)', 'U->E (unclear)']), ('مِن', ['dropped I']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('صُغَيَّر', ['dropped A*']), ('الهَوَا', ['A->O']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.130 lively=12.3
-     take 6: bad=6 [('تُنْفُخ', ['U->I (unclear)']), ('بُقّ', ['U->A (unclear)']), ('الهَوَا', ['A->O']), ('سِرِيع', ['I->A (unclear)', 'extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.098 lively=14.1
-     take 7: bad=2 [('هَوَا', ['dropped A']), ('السَّاقِع', ['I->A (unclear)'])] whisper=0.212 lively=12.6
-     take 8: bad=4 [('صُغَيَّر', ['dropped A*']), ('بِيِطْلَع', ['dropped I*']), ('سِرِيع', ['extra vowel A']), ('السَّاقِع', ['I->A (unclear)'])] whisper=0.196 lively=11.2
-   => BEST bad=2 [(10, 'هَوَا', ['dropped A']), (12, 'السَّاقِع', ['I->A (unclear)'])] whisper=0.212 (8 takes)  <-- CHECK
-      say: لَمَّا تُنْفُخ مِن بُءّ صُغَيَّر. الهَوَا بيطلع سِرِيع وِيِسْحَب معاه هَوَا الأُوضَة السَّاءِع.
-      heard: لما تنفخ من بؤس غسطر الهوة بيطلع سريع ويسحب معه هو الأوضة السائعة
-      phones: l a m e t u n f u x m i n b u s u r o s t o r i l h œ e b i t l a s i r iː a eː s h a b m a h aʊ w a l uː d ɔ s s eː a
-[4] P/Mohammed: ولما تفتح بقك… الهوا بيطلع بالراحة، ويوصل لإيدك سخن.
-     take 1: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.168 lively=14.7
-     take 2: bad=2 [('تِفْتَح', ['dropped A']), ('بِيِطْلَع', ['I->A (unclear)'])] whisper=0.105 lively=16.1
-     take 3: bad=2 [('بِيِطْلَع', ['dropped I*']), ('وِيِوْصَل', ['A->U'])] whisper=0.021 lively=14.6
-     take 4: bad=3 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*']), ('وِيِوْصَل', ['A->U'])] whisper=0.126 lively=17.2
-     take 5: bad=1 [('بِيِطْلَع', ['dropped I*'])] whisper=0.126 lively=17.8
-     take 6: bad=1 [('الهَوَا', ['A->O'])] whisper=0.168 lively=16.0
-     take 7: bad=3 [('بُقَّك', ['dropped A*']), ('بِيِطْلَع', ['I->A (unclear)']), ('وِيِوْصَل', ['A->U'])] whisper=0.021 lively=13.3
-     take 8: bad=1 [('الهَوَا', ['dropped A'])] whisper=0.085 lively=13.6
-   => BEST bad=1 [(4, 'بِيِطْلَع', ['dropped I*'])] whisper=0.126 (8 takes)  <-- CHECK
-      say: ولما تفتح بُقَّك. الهوا بيطلع بالراحة، وِيِوْصَل لِإِيدَك سُخْن.
-      heard: ولما تفتح بقك الهوى بيطلع بالروحة وسيوصل لإيدك سخن
-      phones: ʊ n ɛ m ɛ t ɪ f t a x b ʊ a k ɪ l h a ɔ b j iː t l a b ə r r m ɔ x a u s iː uː s ɔ l l i iː d a k s uː x
-[5] E/Mariam: جرّبها دلوقتي على إيدك… واكتبلنا حسيت بإيه!
-     take 1: bad=1 [('دِلْوَقْتِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.160 lively=18.2
-     take 2: bad=1 [('دِلْوَقْتِي', ['dropped I'])] whisper=0.245 lively=21.6
-     take 3: bad=0 [] whisper=0.405 lively=17.2
-     take 4: bad=1 [('دِلْوَقْتِي', ['extra vowel A', 'extra vowel U'])] whisper=0.270 lively=20.8
-     take 5: bad=1 [('وِاكْتِبْلِنَا', ['dropped I'])] whisper=0.295 lively=15.6
-     take 6: bad=2 [('جَرَّبْهَا', ['dropped A*']), ('وِاكْتِبْلِنَا', ['dropped I', 'dropped I', 'extra vowel A'])] whisper=0.355 lively=19.4
-     take 7: bad=1 [('دِلْوَقْتِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.320 lively=17.2
-     take 8: bad=0 [] whisper=0.245 lively=18.9
-   => BEST bad=0 [] whisper=0.245 (8 takes)  <-- CHECK
-      say: جربها دلوقتي عَلَى إِيدَك. وِاكْتِبْلِنَا حَسِّيت بِإِيه!
-      heard: قربها دلوقتي على إيدك وكتب لنا حصيد بإيه
-      phones: ɡ ɔ r ɔ b a d i l w a t a l a iː d a k w i k t i b l i n a ħ a s i d b i ʔ iː
-TOTAL dur 20.59 s | lines with vowel issues: 4 | worst whisper 0.316
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4944.10it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 431/527 [00:00<00:00, 4308.06it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4807.72it/s]
-[0] E/Mariam: انفخ على إيدك… الهوا ساقع!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27489.60it/s]
-     take 1: bad=2 [('الهَوَا', ['extra vowel A']), ('سَاقِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.327 lively=25.3
-     take 2: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.327 lively=22.3
-     take 3: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.327 lively=27.2
-     take 4: bad=1 [('سَاقِع', ['dropped A*'])] whisper=0.182 lively=23.6
-     take 5: bad=1 [('سَاقِع', ['dropped I*'])] whisper=0.327 lively=24.5
-     take 6: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.327 lively=26.2
-     take 7: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.327 lively=22.2
-     take 8: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.282 lively=26.0
-   => BEST bad=1 [(4, 'سَاقِع', ['dropped A*'])] whisper=0.182 (8 takes)  <-- CHECK
-      say: اُنْفُخ عَلَى إِيدَك. الهوا سَاأِع!
-      heard: ونفخ على ايدك الهوة سائعة
-      phones: u n f u χ a l a ʔ i d a k i l h a w a s e j a
-[1] E/Mariam: ولو قلت هاه… الهوا سخن؟! إزاي من نَفْس البق؟
-     take 1: bad=3 [('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.451 lively=26.1
-     take 2: bad=3 [('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U']), ('البُقّ', ['U->A (unclear)'])] whisper=0.451 lively=21.9
-     take 3: bad=3 [('وِلَو', ['dropped A']), ('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U'])] whisper=0.397 lively=25.3
-     take 4: bad=0 [] whisper=0.235 lively=24.2
-     take 5: bad=3 [('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U']), ('البُقّ', ['dropped U'])] whisper=0.424 lively=24.6
-     take 6: bad=3 [('الهَوَا', ['dropped A']), ('سُخْن', ['dropped U']), ('البُقّ', ['extra vowel A'])] whisper=0.424 lively=27.5
-     take 7: bad=2 [('إِزَّاي', ['interdental th/dh (not Egyptian)']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A'])] whisper=0.262 lively=21.2
-     take 8: bad=4 [('هَاه', ['A->O']), ('سُخْن', ['extra vowel A']), ('مِن', ['dropped I']), ('البُقّ', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.189 lively=13.6
-   => BEST bad=0 [] whisper=0.235 (8 takes)  <-- CHECK
-      say: ولو قلت هَاه. الهوا سخن؟ إِزَّاي مِن نَفْس البُءّ؟
-      heard: ولو قلتها الهوسخ إزاي من نفس البق
-      phones: w a l a ʔ u l t a h aː ʔ a l h a w a s u χ ʔ i z z a j m i n n a f s a l b u
-[3] P/Mohammed: لما تنفخ من بق صغير… الهوا بيطلع سريع ويسحب معاه هوا الأوضة الساقع.
-     take 1: bad=6 [('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('صُغَيَّر', ['dropped A*']), ('بِيِطْلَع', ['dropped I*']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.245 lively=11.6
-     take 2: bad=5 [('بُقّ', ['extra vowel A']), ('صُغَيَّر', ['dropped U', 'dropped A*']), ('بِيِطْلَع', ['dropped I*']), ('سِرِيع', ['I->A (unclear)', 'extra vowel A', 'extra vowel A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.114 lively=12.9
-     take 3: bad=6 [('مِن', ['I->U (unclear)']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِطْلَع', ['I->A (unclear)']), ('سِرِيع', ['I->A (unclear)', 'extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['dropped A*'])] whisper=0.146 lively=12.1
-     take 4: bad=5 [('تُنْفُخ', ['U->A (unclear)', 'extra vowel A']), ('مِن', ['I->U (unclear)']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A'])] whisper=0.146 lively=12.6
-     take 5: bad=4 [('تُنْفُخ', ['U->I (unclear)']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['I->A (unclear)'])] whisper=0.180 lively=14.0
-     take 6: bad=4 [('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('سِرِيع', ['I->A (unclear)']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.130 lively=13.0
-     take 7: bad=6 [('بُقّ', ['U->A (unclear)']), ('بِيِطْلَع', ['I->U (unclear)']), ('سِرِيع', ['extra vowel A']), ('وِيِسْحَب', ['I->A (unclear)']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.196 lively=13.9
-     take 8: bad=4 [('صُغَيَّر', ['dropped A*']), ('سِرِيع', ['I->A (unclear)', 'extra vowel A', 'extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['dropped A*'])] whisper=0.244 lively=13.3
-   => BEST bad=4 [(1, 'تُنْفُخ', ['U->I (unclear)']), (7, 'سِرِيع', ['extra vowel A']), (10, 'هَوَا', ['dropped A']), (12, 'السَّاقِع', ['I->A (unclear)'])] whisper=0.18 (8 takes)  <-- CHECK
-      say: لما تنفخ مِن بُقّ صغير. الهوا بِيِطْلَع سِرِيع ويسحب مَعَاه هوا الأُوضَة السَّاأِع.
-      heard: لما تنفخ من بقق صغير الهوى بيطلع سرية ويسحب معها هو الأوضس السائع
-      phones: l ɛ m m ɛ t ɪ n f ʊ x m ɪ n b ʊ k ʊ z r œ j ɔ r e l h aʊ a b iː t l a s i r iː a w eː s h a b m a h aʊ w a l oː d ɔ s ɪ s s eː a
-[4] P/Mohammed: ولما تفتح بقك… الهوا بيطلع بالراحة، ويوصل لإيدك سخن.
-     take 1: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['I->O (unclear)'])] whisper=0.085 lively=12.3
-     take 2: bad=2 [('بِيِطْلَع', ['dropped I*']), ('لِإِيدَك', ['dropped I'])] whisper=0.147 lively=17.0
-     take 3: bad=3 [('بُقَّك', ['dropped A*']), ('بِيِطْلَع', ['dropped I*']), ('لِإِيدَك', ['dropped I'])] whisper=0.085 lively=14.8
-     take 4: bad=1 [('بِيِطْلَع', ['I->A (unclear)'])] whisper=0.147 lively=15.2
-     take 5: bad=4 [('تِفْتَح', ['dropped I*']), ('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*']), ('وِيِوْصَل', ['I->J (vowel heard as consonant)'])] whisper=0.085 lively=13.4
-     take 6: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 lively=14.6
-     take 7: bad=3 [('بُقَّك', ['dropped A*']), ('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 lively=12.8
-     take 8: bad=3 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['I->O (unclear)']), ('لِإِيدَك', ['dropped I'])] whisper=0.211 lively=17.1
-   => BEST bad=1 [(4, 'بِيِطْلَع', ['I->A (unclear)'])] whisper=0.147 (8 takes)  <-- CHECK
-      say: وِلَمَّا تفتح بقك. الهَوَا بيطلع بِالرَّاحَة، وِيِوْصَل لِإِيدَك سُخْن.
-      heard: و لما تفتح بقك الهوبي طلع بالراحة و يوصل لإيدك سخن
-      phones: w y l a m m ɛ t ɪ f t a h b oː ə k ə n h ɛ a b iː t a l l a b ə r r ɔ x a w uɨ j oː s ɔ l i iː d a k s uː x n
-TOTAL dur 20.4 s | lines with vowel issues: 3 | worst whisper 0.245
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5243.15it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 418/527 [00:00<00:00, 4179.71it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5058.36it/s]
-[0] E/Mariam: انفخ على إيدك… الهوا ساقع!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23089.61it/s]
-     take 1: bad=1 [('سَاقِع', ['dropped I*'])] whisper=0.091 lively=28.3
-     take 2: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.473 lively=27.1
-     take 3: bad=1 [('الهَوَا', ['A->O'])] whisper=0.327 lively=24.2
-     take 4: bad=1 [('سَاقِع', ['dropped I*'])] whisper=0.182 lively=26.1
-     take 5: bad=2 [('إِيدَك', ['dropped A']), ('سَاقِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.327 lively=21.7
-     take 6: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.282 lively=25.9
-     take 7: bad=2 [('الهَوَا', ['A->O']), ('سَاقِع', ['I->A (unclear)'])] whisper=0.327 lively=24.3
-     take 8: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.282 lively=29.8
-   => BEST bad=1 [(4, 'سَاقِع', ['dropped I*'])] whisper=0.091 (8 takes)  <-- CHECK
-      say: اُنْفُخ عَلَى إِيدَك. الهَوَا سَاقِع!
-      heard: انفخ على ايدك الهوة سوقع
-      phones: u n f u χ a l a iː d a k l h a w a s ɔ ʔ
-[3] P/Mohammed: لما تنفخ من بق صغير… الهوا بيطلع سريع ويسحب معاه هوا الأوضة الساقع.
-     take 1: bad=5 [('بُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('بِيِطْلَع', ['dropped I*', 'I->U (unclear)']), ('سِرِيع', ['I->A (unclear)']), ('مَعَاه', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.212 lively=13.3
-     take 2: bad=4 [('بُقّ', ['extra vowel A']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.146 lively=12.5
-     take 3: bad=4 [('بُقّ', ['extra vowel U']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['dropped A*'])] whisper=0.178 lively=12.4
-     take 4: bad=5 [('صُغَيَّر', ['dropped A*']), ('بِيِطْلَع', ['dropped I*']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['dropped A*'])] whisper=0.212 lively=15.1
-     take 5: bad=7 [('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('صُغَيَّر', ['dropped U']), ('الهَوَا', ['dropped A']), ('بِيِطْلَع', ['I->A (unclear)']), ('سِرِيع', ['I->A (unclear)', 'extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.146 lively=11.3
-     take 6: bad=6 [('مِن', ['I->U (unclear)']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِطْلَع', ['I->U (unclear)']), ('سِرِيع', ['extra vowel A']), ('مَعَاه', ['dropped A']), ('السَّاقِع', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.114 lively=14.6
-     take 7: bad=4 [('تُنْفُخ', ['U->A (unclear)', 'U->A (unclear)']), ('بُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِيِطْلَع', ['I->U (unclear)']), ('سِرِيع', ['I->A (unclear)'])] whisper=0.245 lively=12.7
-     take 8: bad=6 [('بُقّ', ['dropped U']), ('صُغَيَّر', ['dropped U']), ('بِيِطْلَع', ['I->U (unclear)']), ('سِرِيع', ['extra vowel A']), ('هَوَا', ['dropped A']), ('السَّاقِع', ['dropped A*'])] whisper=0.196 lively=18.4
-   => BEST bad=4 [(3, 'بُقّ', ['extra vowel A']), (7, 'سِرِيع', ['extra vowel A']), (10, 'هَوَا', ['dropped A']), (12, 'السَّاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.146 (8 takes)  <-- CHECK
-      say: لَمَّا تُنْفُخ مِن بق صُغَيَّر. الهَوَا بيطلع سريع وِيِسْحَب معاه هَوَا الأُوضَة الساقع.
-      heard: لما تنفخ من بق صغير الهوى بيطلع سريع ويسحب معه هوى الأوضى الصقع
-      phones: l a m m a t u n f u x m i n b a q u s u q a j o r e l h a w a b iː t l aː s e r iː a w j s ħ a b m aː h a w a l uː d o s s o q a
-[4] P/Mohammed: ولما تفتح بقك… الهوا بيطلع بالراحة، ويوصل لإيدك سخن.
-     take 1: bad=1 [('بِيِطْلَع', ['dropped I*'])] whisper=0.126 lively=12.9
-     take 2: bad=2 [('الهَوَا', ['A->O']), ('وِيِوْصَل', ['I->A (unclear)'])] whisper=0.126 lively=13.6
-     take 3: bad=1 [('بِيِطْلَع', ['I->A (unclear)'])] whisper=0.105 lively=19.1
-     take 4: bad=2 [('بُقَّك', ['dropped A*']), ('الهَوَا', ['A->O'])] whisper=0.105 lively=16.4
-     take 5: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['I->U (unclear)'])] whisper=0.105 lively=15.0
-     take 6: bad=2 [('بُقَّك', ['dropped U']), ('الهَوَا', ['A->O'])] whisper=0.062 lively=20.1
-     take 7: bad=0 [] whisper=0.085 lively=16.1
-     take 8: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 lively=14.8
-   => BEST bad=0 [] whisper=0.085 (8 takes)
-      say: وِلَمَّا تِفْتَح بُقَّك. الهَوَا بيطلع بالراحة، ويوصل لإيدك سُخْن.
-      heard: ولما تفتح بقك الهوى بيطلع بالراحة ويوصل لإيدك سخن
-      phones: w i l ɛ m m ɛ d i f t a x b uː a k e l h a w a b iː t l a b r r oː x a w y j oː s ɔ l i i d ɛ k s u x
-TOTAL dur 20.53 s | lines with vowel issues: 2 | worst whisper 0.245
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6248.53it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 413/527 [00:00<00:00, 4116.83it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4850.14it/s]
-[0] E/Mariam: انفخ على إيدك… الهوا طالع تلج!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13456.71it/s]
-     take 1: bad=3 [('الهَوَا', ['A->O']), ('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.186 lively=23.3
-     take 2: bad=1 [('طَالِع', ['dropped I*'])] whisper=0.334 lively=30.4
-     take 3: bad=2 [('طَالِع', ['dropped A*', 'I->A (unclear)']), ('تَلْج', ['extra vowel I'])] whisper=0.037 lively=28.1
-     take 4: bad=2 [('الهَوَا', ['A->O']), ('طَالِع', ['I->A (unclear)'])] whisper=0.074 lively=22.8
-     take 5: bad=2 [('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.074 lively=22.0
-     take 6: bad=3 [('إِيدَك', ['dropped A']), ('الهَوَا', ['extra vowel A']), ('طَالِع', ['I->A (unclear)'])] whisper=0.260 lively=23.2
-     take 7: bad=2 [('الهَوَا', ['extra vowel A']), ('طَالِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.223 lively=26.0
-     take 8: bad=2 [('الهَوَا', ['A->O']), ('طَالِع', ['I->A (unclear)'])] whisper=0.074 lively=27.1
-   => BEST bad=1 [(4, 'طَالِع', ['dropped I*'])] whisper=0.334 (8 takes)  <-- CHECK
-      say: اُنْفُخ عَلَى إِيدَك. الهوا طالع تلج!
-      heard: انفخ على ايدك الهوط العطيب
-      phones: u n f u χ a l a ʔ iː d a k e l h a w t ɹ a t a l
-[3] P/Mohammed: لما تنفخ بسرعة… النفخة بتشد معاها هوا الأوضة، وده أبرد.
-     take 1: bad=2 [('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A'])] whisper=0.039 lively=16.1
-     take 2: bad=3 [('بِتْشِدّ', ['extra vowel U']), ('مَعَاهَا', ['dropped A']), ('وِدَه', ['A->O'])] whisper=0.141 lively=13.3
-     take 3: bad=3 [('بِتْشِدّ', ['extra vowel e']), ('هَوَا', ['dropped A']), ('أَبْرَد', ['A->U'])] whisper=0.121 lively=14.8
-     take 4: bad=2 [('هَوَا', ['dropped A']), ('أَبْرَد', ['extra vowel O'])] whisper=0.219 lively=14.7
-     take 5: bad=2 [('بِتْشِدّ', ['I->A (unclear)']), ('أَبْرَد', ['A->U'])] whisper=0.059 lively=12.9
-     take 6: bad=1 [('هَوَا', ['dropped A'])] whisper=0.282 lively=33.1
-     take 7: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('هَوَا', ['dropped A']), ('وِدَه', ['A->U'])] whisper=0.039 lively=13.3
-     take 8: bad=5 [('تُنْفُخ', ['U->I (unclear)']), ('بِسُرْعَة', ['I->U (unclear)']), ('بِتْشِدّ', ['extra vowel e']), ('هَوَا', ['dropped A']), ('أَبْرَد', ['A->U'])] whisper=0.059 lively=14.4
-   => BEST bad=1 [(6, 'هَوَا', ['dropped A'])] whisper=0.282 (8 takes)  <-- CHECK
-      say: لَمَّا تُنْفُخ بِسُرْعَة. النفخة بِتْشِدّ معاها هَوَا الأوضة، وِدَه أَبْرَد.
-      heard: لما تنفخ بسورعة نفخ بتشده معها والأوضى وده أبرد
-      phones: l a m m ɛ t u n f u x b ə s oː r a e n l ɛ f e v e tʃ i d d u m a h a l uː d ɔ w i d ə ɔ b r o d
-TOTAL dur 19.46 s | lines with vowel issues: 2 | worst whisper 0.334
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4957.68it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 408/527 [00:00<00:00, 4077.47it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4851.19it/s]
-[0] E/Mariam: انفخ على إيدك… الهوا طالع تلج!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11147.30it/s]
-     take 1: bad=1 [('طَالِع', ['I->A (unclear)'])] whisper=0.186 lively=23.0
-     take 2: bad=1 [('طَالِع', ['I->A (unclear)'])] whisper=0.186 lively=25.3
-     take 3: bad=3 [('الهَوَا', ['A->O']), ('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.483 lively=26.3
-     take 4: bad=3 [('الهَوَا', ['extra vowel A']), ('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.260 lively=22.8
-     take 5: bad=3 [('الهَوَا', ['extra vowel A']), ('طَالِع', ['I->A (unclear)']), ('تَلْج', ['extra vowel I'])] whisper=0.223 lively=22.9
-     take 6: bad=1 [('طَالِع', ['A->U', 'dropped I*'])] whisper=0.260 lively=25.2
-     take 7: bad=3 [('الهَوَا', ['A->O']), ('طَالِع', ['I->A (unclear)']), ('تَلْج', ['extra vowel I'])] whisper=0.260 lively=24.8
-     take 8: bad=1 [('طَالِع', ['I->A (unclear)'])] whisper=0.223 lively=20.4
-   => BEST bad=1 [(4, 'طَالِع', ['I->A (unclear)'])] whisper=0.186 (8 takes)  <-- CHECK
-      say: اُنْفُخ عَلَى إِيدَك. الهَوَا طالع تَلْج!
-      heard: أنفخ على إيدك الهوة طلعتلج
-      phones: u n f u χ a l a ʔ i d a k i l h a w a t ɔ l a t a l ɡ
-[3] P/Mohammed: لما تنفخ بسرعة… النفخة بتشد معاها هوا الأوضة، وده أبرد.
-     take 1: bad=2 [('وِدَه', ['dropped A']), ('أَبْرَد', ['extra vowel O'])] whisper=0.078 lively=12.4
-     take 2: bad=1 [('هَوَا', ['dropped A'])] whisper=0.161 lively=14.0
-     take 3: bad=4 [('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A']), ('وِدَه', ['dropped A']), ('أَبْرَد', ['A->I'])] whisper=0.059 lively=13.2
-     take 4: bad=2 [('هَوَا', ['dropped A']), ('أَبْرَد', ['dropped A*', 'A->U'])] whisper=0.161 lively=12.6
-     take 5: bad=1 [('وِدَه', ['A->O'])] whisper=0.161 lively=14.6
-     take 6: bad=2 [('بِتْشِدّ', ['extra vowel A', 'extra vowel I']), ('أَبْرَد', ['dropped A*', 'dropped A*'])] whisper=0.121 lively=13.3
-     take 7: bad=4 [('بِتْشِدّ', ['extra vowel e']), ('هَوَا', ['dropped A']), ('وِدَه', ['dropped A']), ('أَبْرَد', ['extra vowel O'])] whisper=0.078 lively=34.9
-     take 8: bad=3 [('بِتْشِدّ', ['extra vowel e']), ('هَوَا', ['dropped A']), ('وِدَه', ['dropped A'])] whisper=0.020 lively=13.9
-   => BEST bad=1 [(8, 'وِدَه', ['A->O'])] whisper=0.161 (8 takes)  <-- CHECK
-      say: لَمَّا تُنْفُخ بِسُرْعَة. النَّفْخَة بتشد مَعَاهَا هَوَا الأُوضَة، وِدَه أَبْرَد.
-      heard: لما تنفخ بسرعة النفخ بيتشد معاها هوالأوضى ودى أبرد
-      phones: l ɛ m m ɛ t u n f u x b s oː r a i n n a f x e b i tʃ i d d i m a a h e h ɛ o l uː d w i d ɔ a b r o d
-TOTAL dur 19.56 s | lines with vowel issues: 2 | worst whisper 0.245
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5636.54it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 397/527 [00:00<00:00, 3968.30it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4996.59it/s]
-[0] E/Mariam: انفخ على إيدك… الهوا طالع تلج!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26556.93it/s]
-     take 1: bad=2 [('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.111 lively=13.4
-     take 2: bad=3 [('الهَوَا', ['dropped A']), ('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.223 lively=26.3
-     take 3: bad=2 [('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.260 lively=21.8
-     take 4: bad=3 [('الهَوَا', ['dropped A']), ('طَالِع', ['A->U', 'I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.223 lively=26.0
-     take 5: bad=2 [('الهَوَا', ['A->O']), ('طَالِع', ['I->A (unclear)'])] whisper=0.297 lively=24.3
-     take 6: bad=1 [('طَالِع', ['I->A (unclear)'])] whisper=0.074 lively=28.4
-     take 7: bad=2 [('طَالِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.186 lively=20.7
-     take 8: bad=1 [('طَالِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.335 lively=27.8
-   => BEST bad=1 [(4, 'طَالِع', ['I->A (unclear)'])] whisper=0.074 (8 takes)  <-- CHECK
-      say: اُنْفُخ عَلَى إيدك. الهوا طالع تَلْج!
-      heard: انفخ على ايدك الهوة طالع تلك
-      phones: u n f u χ a n a ʔ i d a k ʔ i l h ɑ w t ɑ l aː t a l ɡ
-[3] P/Mohammed: لما تنفخ بسرعة… النفخة بتشد معاها هوا الأوضة، وده أبرد.
-     take 1: bad=2 [('وِدَه', ['dropped A']), ('أَبْرَد', ['A->U', 'extra vowel U'])] whisper=0.161 lively=14.2
-     take 2: bad=2 [('هَوَا', ['dropped A']), ('أَبْرَد', ['A->U'])] whisper=0.141 lively=14.0
-     take 3: bad=3 [('مَعَاهَا', ['dropped A']), ('وِدَه', ['dropped A']), ('أَبْرَد', ['extra vowel O'])] whisper=0.059 lively=12.4
-     take 4: bad=5 [('بِسُرْعَة', ['I->A (unclear)']), ('بِتْشِدّ', ['dropped I']), ('هَوَا', ['dropped A']), ('وِدَه', ['dropped A']), ('أَبْرَد', ['extra vowel O'])] whisper=0.141 lively=13.4
-     take 5: bad=3 [('تُنْفُخ', ['U->I (unclear)', 'U->E (unclear)']), ('بِتْشِدّ', ['dropped I']), ('وِدَه', ['A->O'])] whisper=0.000 lively=13.5
-     take 6: bad=3 [('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A']), ('أَبْرَد', ['dropped A*'])] whisper=0.121 lively=14.2
-     take 7: bad=3 [('بِتْشِدّ', ['extra vowel e']), ('هَوَا', ['dropped A']), ('أَبْرَد', ['extra vowel O'])] whisper=0.243 lively=13.2
-     take 8: bad=3 [('بِتْشِدّ', ['extra vowel e']), ('هَوَا', ['dropped A']), ('أَبْرَد', ['A->U'])] whisper=0.078 lively=14.7
-   => BEST bad=2 [(8, 'وِدَه', ['dropped A']), (9, 'أَبْرَد', ['A->U', 'extra vowel U'])] whisper=0.161 (8 takes)  <-- CHECK
-      say: لَمَّا تُنْفُخ بِسُرْعَة. النَّفْخَة بِتْشِدّ مَعَاهَا هَوَا الأُوضَة، وِدَه أَبْرَد.
-      heard: لما تنفغ بسرعة النفخة بتشدة معها ها والأوضى وده أبرد
-      phones: l ɛ m m a t u n f u r b s o r a i n n a f x a b i tʃ i d d a m aː h h ɛ l ɔ l uː d a w i d h u a b r u d
-TOTAL dur 19.56 s | lines with vowel issues: 2 | worst whisper 0.245
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15684.79it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12843.69it/s]
-[0] E/Mariam: انفخ على إيدك… الهوا تلج!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39972.69it/s]
-     take 1: bad=0 [] whisper=0.136 lively=22.8
-     take 2: bad=1 [('الهَوَا', ['extra vowel A'])] whisper=0.091 lively=22.2
-     take 3: bad=0 [] whisper=0.473 lively=28.0
-     take 4: bad=0 [] whisper=0.136 lively=24.4
-   => BEST bad=0 [] whisper=0.136 (4 takes)
-      say: اُنْفُخ عَلَى إِيدَك. الهوا تَلْج!
-      heard: ونفخ على إيدك. الهوة ألج
-      phones: w u n f u x a n a ʔ i d a k i l h a w a t a l ɡ
-[3] P/Mohammed: لما تنفخ بسرعة… النفخة بتشد معاها هوا الأوضة.
-     take 1: bad=1 [('هَوَا', ['dropped A'])] whisper=0.071 lively=12.9
-     take 2: bad=2 [('بِتْشِدّ', ['extra vowel e']), ('مَعَاهَا', ['dropped A'])] whisper=0.119 lively=16.4
-     take 3: bad=3 [('بِسُرْعَة', ['I->A (unclear)']), ('النَّفْخَة', ['A->I']), ('بِتْشِدّ', ['extra vowel e'])] whisper=0.095 lively=14.5
-     take 4: bad=4 [('تُنْفُخ', ['U->I (unclear)', 'U->E (unclear)']), ('بِسُرْعَة', ['I->A (unclear)']), ('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A'])] whisper=0.193 lively=13.0
-     take 5: bad=5 [('تُنْفُخ', ['U->I (unclear)', 'U->I (unclear)']), ('النَّفْخَة', ['A->I']), ('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A']), ('الأُوضَة', ['A->U'])] whisper=0.071 lively=16.6
-     take 6: bad=1 [('هَوَا', ['dropped A'])] whisper=0.095 lively=13.9
-     take 7: bad=1 [('بِسُرْعَة', ['I->A (unclear)'])] whisper=0.048 lively=16.1
-     take 8: bad=2 [('تُنْفُخ', ['U->I (unclear)']), ('بِسُرْعَة', ['I->A (unclear)'])] whisper=0.217 lively=14.5
-   => BEST bad=1 [(2, 'بِسُرْعَة', ['I->A (unclear)'])] whisper=0.048 (8 takes)  <-- CHECK
-      say: لَمَّا تُنْفُخ بِسُرْعَة. النَّفْخَة بتشد مَعَاهَا هَوَا الأُوضَة.
-      heard: لما تنفخ بسرعة النفخة بتشد معها هوا الأوضى
-      phones: l a m m a t u n f u x b a s uː r a i n n a f x e b i tʃ i d d i m aː a h h a a n uː d
-TOTAL dur 18.63 s | lines with vowel issues: 1 | worst whisper 0.245
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12642.94it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12865.21it/s]
-[3] P/Mohammed: لما تنفخ بسرعة… النفخة بتشد معاها هوا الأوضة.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50729.83it/s]
-     take 1: bad=4 [('بِسُرْعَة', ['I->A (unclear)']), ('بِتْشِدّ', ['extra vowel I']), ('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A'])] whisper=0.048 lively=12.8
-     take 2: bad=2 [('بِتْشِدّ', ['extra vowel I']), ('هَوَا', ['dropped A'])] whisper=0.095 lively=13.2
-     take 3: bad=1 [('مَعَاهَا', ['dropped A'])] whisper=0.024 lively=12.4
-     take 4: bad=1 [('هَوَا', ['dropped A'])] whisper=0.071 lively=14.6
-     take 5: bad=2 [('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A'])] whisper=0.071 lively=15.5
-     take 6: bad=3 [('بِتْشِدّ', ['dropped I']), ('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A'])] whisper=0.048 lively=15.2
-     take 7: bad=1 [('هَوَا', ['dropped A'])] whisper=0.024 lively=13.0
-     take 8: bad=2 [('مَعَاهَا', ['dropped A']), ('هَوَا', ['dropped A'])] whisper=0.071 lively=13.9
-   => BEST bad=1 [(6, 'هَوَا', ['dropped A'])] whisper=0.071 (8 takes)  <-- CHECK
-      say: لَمَّا تُنْفُخ بسرعة. النفخة بتشد مَعَاهَا هوا الأوضة.
-      heard: لما تنفخ بسرعة النفخة تشد معها هو الأوضى
-      phones: l ɛ m m ɛ t ʊ n f ʊ x p s oː r a ɪ n n ɛ f x a d ɪ t ʃ ɪ d ə m a a h aʊ l uː d ə
-TOTAL dur 18.57 s | lines with vowel issues: 1 | worst whisper 0.245
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16691.25it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12971.29it/s]
-[3] P/Mohammed: لما تنفخ بسرعة… النفخة بتشد معاها هوا الأوضة.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51923.65it/s]
-     take 1: bad=0 [] whisper=0.048 lively=15.5
-     take 2: bad=1 [('هَوَا', ['dropped A'])] whisper=0.267 lively=12.6
-     take 3: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.071 lively=13.5
-     take 4: bad=3 [('تُنْفُخ', ['U->I (unclear)']), ('بِسُرْعَة', ['I->A (unclear)']), ('هَوَا', ['dropped A'])] whisper=0.024 lively=13.6
-     take 5: bad=2 [('تُنْفُخ', ['U->I (unclear)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.071 lively=14.6
-     take 6: bad=2 [('تُنْفُخ', ['U->I (unclear)']), ('هَوَا', ['dropped A'])] whisper=0.024 lively=15.6
-     take 7: bad=0 [] whisper=0.095 lively=13.6
-   => BEST bad=0 [] whisper=0.048 (7 takes)
-      say: لَمَّا تُنْفُخ بِسُرْعَة. النَّفْخَة بِتْشِدّ مَعَاهَا هَوَا الأُوضَة.
-      heard: لما تنفخ بسرعة النفخ بتشدّ معها هوا الأوضة
-      phones: l a m m a t u n f uː x b s oː r a ɪ n n ɛ f x ɛ b i tʃ i d d a m aː h ɛ h a w ɔ l uː d
-TOTAL dur 18.54 s | lines with vowel issues: 0 | worst whisper 0.245
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32320.75it/s]
-l0 cut 0.00s flow=live nbad=0 pauses=0 | انفخ@0.00 | على@0.37 | إيدك@0.53 | الهوا@1.05 | تلج!@1.43
-l1 cut 0.00s flow=live nbad=0 pauses=0 | ولو@0.00 | قلت@0.21 | هاه@0.53 | الهوا@0.53 | سخن؟!@1.07 | إزاي@1.07 | من@1.45 | نَفْس@1.57 | البق؟@1.83
-l2 cut 0.11s flow=live nbad=0 pauses=0 | الهوا@0.00 | اللي@0.37 | طالع@0.45 | من@0.69 | بقك@0.85 | هو@1.21 | هو@1.37 | سخن@1.63 | زي@2.29 | جسمك.@2.51
-l3 cut 0.00s flow=protect nbad=0 pauses=0 | لما@0.00 | تنفخ@0.33 | بسرعة@0.73 | النفخة@1.21 | بتشد@1.97 | معاها@2.47 | هوا@2.79 | الأوضة.@2.79
-l4 cut 0.10s flow=protect nbad=0 pauses=1 | ولما@0.00 | تفتح@0.32 | بقك@0.70 | الهوا@1.18 | بيطلع@1.80 | بالراحة،@2.10 | ويوصل@2.88 | لإيدك@3.28 | سخن.@3.60
-l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّبها@0.00 | دلوقتي@0.42 | على@0.70 | إيدك@0.82 | واكتبلنا@1.18 | حسيت@1.78 | بإيه!@2.14
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16206.02it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12903.82it/s]
-[4] P/Mohammed: ولما تفتح بقك… الهوا بيطلع بالراحة، ويوصل لإيدك سخن.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50364.91it/s]
-     take 1: bad=4 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*']), ('وِيِوْصَل', ['I->A (unclear)']), ('لِإِيدَك', ['dropped I'])] whisper=0.147 lively=13.5
-     take 2: bad=0 [] whisper=0.126 lively=14.7
-     take 3: bad=3 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*']), ('لِإِيدَك', ['dropped I'])] whisper=0.105 lively=16.0
-     take 4: bad=3 [('بُقَّك', ['MSA q (Egyptian says a glottal stop)']), ('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 lively=13.7
-     take 5: bad=2 [('الهَوَا', ['dropped A']), ('بِيِطْلَع', ['I->U (unclear)'])] whisper=0.126 lively=13.5
-     take 6: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*', 'I->O (unclear)'])] whisper=0.126 lively=15.5
-     take 7: bad=0 [] whisper=0.126 lively=12.6
-   => BEST bad=0 [] whisper=0.126 (7 takes)
-      say: وِلَمَّا تِفْتَح بُقَّك. الهوا بيطلع بِالرَّاحَة، ويوصل لإيدك سُخْن.
-      heard: ولم تفتح بؤك الهوى بيطلع بالراحة ويوصل لإيدك سخن
-      phones: w i l ɛ m m a t i f t a x b uː a k e l h a b i t l a b r ɔ x a w j oː s ɔ n l i iː d a k s uː x n
-TOTAL dur 17.38 s | lines with vowel issues: 0 | worst whisper 0.245
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38474.86it/s]
-l0 cut 0.00s flow=live nbad=0 pauses=0 | انفخ@0.00 | على@0.37 | إيدك@0.53 | الهوا@1.05 | تلج!@1.43
-l1 cut 0.00s flow=live nbad=0 pauses=0 | ولو@0.00 | قلت@0.21 | هاه@0.53 | الهوا@0.53 | سخن؟!@1.07 | إزاي@1.07 | من@1.45 | نَفْس@1.57 | البق؟@1.83
-l2 cut 0.11s flow=live nbad=0 pauses=0 | الهوا@0.00 | اللي@0.37 | طالع@0.45 | من@0.69 | بقك@0.85 | هو@1.21 | هو@1.37 | سخن@1.63 | زي@2.29 | جسمك.@2.51
-l3 cut 0.00s flow=protect nbad=0 pauses=0 | لما@0.00 | تنفخ@0.33 | بسرعة@0.73 | النفخة@1.21 | بتشد@1.97 | معاها@2.47 | هوا@2.79 | الأوضة.@2.79
-l4 cut 0.25s flow=tight nbad=0 pauses=0 | ولما@0.00 | تفتح@0.30 | بقك@0.84 | الهوا@1.28 | بيطلع@1.62 | بالراحة،@1.94 | ويوصل@2.39 | لإيدك@2.79 | سخن.@3.15
-l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّبها@0.00 | دلوقتي@0.42 | على@0.70 | إيدك@0.82 | واكتبلنا@1.18 | حسيت@1.78 | بإيه!@2.14
-[FS/FS-B23] 19.05s 1143 frames @60
-OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B23/FS-B23.mp4
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47357.93it/s]
-l0 cut 0.00s flow=live nbad=0 pauses=0 | انفخ@0.00 | على@0.41 | إيدك@0.53 | الهوا@1.04 | تلج!@1.52
-l1 cut 0.00s flow=tight nbad=1 pauses=0 | ولو@0.00 | قلت@0.21 | هاه@0.39 | الهوا@0.83 | سخن؟!@1.09 | إزاي@1.50 | من@1.84 | نَفْس@1.98 | البق؟@2.24
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1087.36it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12407.02it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | انفخ@0.00 | على@0.39 | إيدك@0.53 | الهوا@1.04 | تلج!@1.52
+l1 cut 0.00s flow=tight nbad=1 pauses=0 | ولو@0.00 | قلت@0.21 | هاه@0.53 | الهوا@0.77 | سخن؟!@1.09 | إزاي@1.50 | من@1.84 | نَفْس@1.98 | البق؟@2.24
 l2 cut 0.11s flow=live nbad=0 pauses=0 | الهوا@0.00 | اللي@0.33 | طالع@0.45 | من@0.71 | بقك@0.81 | هو@1.19 | هو@1.39 | سخن@1.86 | زي@2.50 | جسمك.@2.72
-l3 cut 0.04s flow=tight nbad=0 pauses=0 | لما@0.00 | تنفخ@0.33 | بسرعة@0.73 | النفخة@1.29 | بتشد@2.11 | معاها@2.47 | هوا@2.85 | الأوضة.@3.09
-l4 cut 0.15s flow=live nbad=1 pauses=0 | ولما@0.00 | تفتح@0.40 | بقك@0.84 | الهوا@1.39 | بيطلع@1.79 | بالراحة،@2.09 | ويوصل@2.59 | لإيدك@3.04 | سخن.@3.40
+l3 cut 0.04s flow=tight nbad=0 pauses=0 | لما@0.00 | تنفخ@0.33 | بسرعة@0.73 | النفخة@1.29 | بتشد@2.11 | معاها@2.47 | هوا@2.85 | الأوضة.@3.11
+l4 cut 0.15s flow=live nbad=1 pauses=0 | ولما@0.00 | تفتح@0.42 | بقك@0.84 | الهوا@1.39 | بيطلع@1.79 | بالراحة،@2.09 | ويوصل@2.57 | لإيدك@3.04 | سخن.@3.40
+l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّبها@0.00 | دلوقتي@0.38 | على@0.70 | إيدك@0.82 | واكتبلنا@1.31 | حسيت@1.89 | بإيه!@2.27
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1334.02it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:10, 29.86it/s]Loading weights:  22%|██▏       | 69/313 [00:00<00:00, 347.06it/s]Loading weights:  42%|████▏     | 133/313 [00:00<00:00, 469.39it/s]Loading weights:  62%|██████▏   | 195/313 [00:00<00:00, 523.85it/s]Loading weights:  83%|████████▎ | 260/313 [00:00<00:00, 566.93it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 506.34it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1221.61it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1378.28it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1252.40it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1267.70it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 195/527 [00:00<00:00, 1788.69it/s]Loading weights:  71%|███████   | 374/527 [00:00<00:00, 1453.77it/s]Loading weights:  99%|█████████▉| 523/527 [00:00<00:00, 1422.94it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1470.78it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1275.01it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1432.80it/s]
+[1] E/Mariam: ولو قلت هاه… الهوا سخن؟! إزاي من نَفْس البق؟
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1112.70it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12334.48it/s]
+     take 1: bad=4 [('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('إِزَّاي', ['dropped I']), ('البُقّ', ['extra vowel A'])] whisper=0.370 unheard=['سخن'] lively=17.7
+     take 2: bad=6 [('وِلَو', ['dropped A']), ('هَاه', ['dropped A']), ('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U', 'extra vowel A']), ('مِن', ['dropped I']), ('البُقّ', ['U->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.343 unheard=['الهوا'] lively=22.7
+     take 3: bad=4 [('هَاه', ['dropped A']), ('الهَوَا', ['article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('إِزَّاي', ['interdental th/dh (not Egyptian)'])] whisper=0.370 unheard=['سخن'] lively=24.1
+     take 4: bad=3 [('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('مِن', ['dropped I']), ('البُقّ', ['extra vowel A'])] whisper=0.243 unheard=[] lively=23.5
+     take 5: bad=2 [('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U'])] whisper=0.370 unheard=['سخن'] lively=17.2
+     take 6: bad=4 [('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['extra vowel A']), ('مِن', ['dropped I']), ('البُقّ', ['article il- not said (ال dropped)', 'extra vowel A'])] whisper=0.416 unheard=[] lively=22.9
+     take 7: bad=2 [('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.297 unheard=['سخن'] lively=25.3
+     take 8: bad=2 [('قُلْت', ['extra vowel A']), ('البُقّ', ['U->A (unclear)'])] whisper=0.262 unheard=[] lively=22.3
+     take 9: bad=3 [('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.397 unheard=['الهوا', 'سخن'] lively=25.4
+     take 10: bad=3 [('وِلَو', ['dropped A']), ('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U'])] whisper=0.397 unheard=['الهوا', 'سخن'] lively=20.7
+     take 11: bad=2 [('هَاه', ['dropped A']), ('الهَوَا', ['article il- not said (ال dropped)'])] whisper=0.370 unheard=['الهوا'] lively=20.0
+     take 12: bad=0 [] whisper=0.181 unheard=[] lively=18.4
+   => BEST bad=0 [] whisper=0.181 (12 takes)
+      say: ولو قلت هاه. الهَوَا سُخْن؟ إِزَّاي مِن نَفْس البُأّ؟
+      heard: ولو قلت ها الهوى سخن إزاي من نفس البق
+      phones: w a l a ʔ u l t a h a ʔ i l h a w a s u χ n ʔ i z a m i n n a f s a l b uː
+[4] P/Mohammed: ولما تفتح بقك… الهوا بيطلع بالراحة، ويوصل لإيدك سخن.
+     take 1: bad=2 [('بِيِطْلَع', ['I->U (unclear)']), ('وِيِوْصَل', ['I->A (unclear)'])] whisper=0.105 unheard=[] lively=13.9
+     take 2: bad=1 [('بِيِطْلَع', ['dropped I*'])] whisper=0.105 unheard=[] lively=15.3
+     take 3: bad=2 [('بُقَّك', ['MSA q (Egyptian says a glottal stop)']), ('لِإِيدَك', ['dropped I'])] whisper=0.085 unheard=[] lively=15.7
+     take 4: bad=4 [('تِفْتَح', ['dropped A']), ('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*', 'I->O (unclear)']), ('لِإِيدَك', ['dropped A'])] whisper=0.126 unheard=[] lively=14.2
+     take 5: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 unheard=[] lively=14.0
+     take 6: bad=2 [('الهَوَا', ['article l not said (ال dropped)']), ('بِيِطْلَع', ['I->O (unclear)'])] whisper=0.085 unheard=[] lively=17.5
+     take 7: bad=1 [('بِيِطْلَع', ['dropped I*'])] whisper=0.126 unheard=[] lively=14.2
+     take 8: bad=2 [('الهَوَا', ['dropped A']), ('بِيِطْلَع', ['dropped I*', 'I->U (unclear)'])] whisper=0.105 unheard=[] lively=18.1
+     take 9: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.085 unheard=[] lively=13.8
+     take 10: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 unheard=[] lively=16.2
+     take 11: bad=3 [('بُقَّك', ['MSA q (Egyptian says a glottal stop)']), ('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*', 'I->U (unclear)'])] whisper=0.085 unheard=[] lively=13.6
+     take 12: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*', 'I->A (unclear)'])] whisper=0.126 unheard=[] lively=13.8
+   => BEST bad=1 [(4, 'بِيِطْلَع', ['dropped I*'])] whisper=0.105 (12 takes)  <-- CHECK
+      say: وِلَمَّا تِفْتَح بُقَّك. الهَوَا بيطلع بِالرَّاحَة، ويوصل لِإِيدَك سُخْن.
+      heard: ولما تفتح بقك الهوى بيطلع بالراحة ويوصل ليدك سخن
+      phones: w ɛ l a m m ɛ t ɪ f t a x b oː a k ə l h aʊ a b j t l a b ə r r oː x a w uɨ uː s ɔ n l i iː d ɛ k s ʊ x
+TOTAL dur 18.51 s | lines with vowel issues: 1 | worst whisper 0.236
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1417.42it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:08, 36.79it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 368.27it/s]Loading weights:  42%|████▏     | 133/313 [00:00<00:00, 496.24it/s]Loading weights:  60%|██████    | 188/313 [00:00<00:00, 515.14it/s]Loading weights:  80%|███████▉  | 250/313 [00:00<00:00, 551.03it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 516.25it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1321.22it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1380.85it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1273.56it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1181.63it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1684.54it/s]Loading weights:  69%|██████▉   | 365/527 [00:00<00:00, 1489.95it/s]Loading weights:  98%|█████████▊| 515/527 [00:00<00:00, 1459.01it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1492.54it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1247.10it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1464.31it/s]
+[4] P/Mohammed: ولما تفتح بقك… الهوا بيطلع بالراحة، ويوصل لإيدك سخن.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1253.78it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19810.68it/s]
+     take 1: bad=2 [('الهَوَا', ['article l not said (ال dropped)']), ('وِيِوْصَل', ['I->A (unclear)'])] whisper=0.126 unheard=[] lively=14.4
+     take 2: bad=1 [('لِإِيدَك', ['dropped I'])] whisper=0.105 unheard=[] lively=14.5
+     take 3: bad=1 [('الهَوَا', ['A->O'])] whisper=0.211 unheard=[] lively=12.3
+     take 4: bad=1 [('الهَوَا', ['article l not said (ال dropped)'])] whisper=0.126 unheard=[] lively=14.6
+     take 5: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.105 unheard=[] lively=13.6
+     take 6: bad=2 [('الهَوَا', ['dropped A', 'A->O']), ('بِيِطْلَع', ['dropped I*', 'I->O (unclear)'])] whisper=0.126 unheard=[] lively=14.8
+     take 7: bad=3 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*', 'I->O (unclear)']), ('وِيِوْصَل', ['I->A (unclear)'])] whisper=0.085 unheard=[] lively=15.1
+     take 8: bad=0 [] whisper=0.126 unheard=[] lively=16.5
+     take 9: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*', 'I->O (unclear)'])] whisper=0.126 unheard=[] lively=14.2
+     take 10: bad=2 [('بُقَّك', ['dropped A*']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 unheard=[] lively=13.4
+     take 11: bad=2 [('بِيِطْلَع', ['I->A (unclear)']), ('بِالرَّاحَة', ['dropped A*'])] whisper=0.105 unheard=[] lively=13.7
+     take 12: bad=2 [('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*', 'I->O (unclear)'])] whisper=0.147 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.126 (12 takes)
+      say: وِلَمَّا تِفْتَح بقك. الهوا بِيِطْلَع بِالرَّاحَة، ويوصل لِإِيدَك سخن.
+      heard: ولما تفتح بؤك الهوى بيطلع بالراحة ويوصل ليدك سخن
+      phones: w uɨ l ɛ m m ɛ t ɪ f t a b oː a k ə l h aʊ b ɪ t l ɑː b r r ɔ x a w uɨ j oː l s ɔ n l iː iː d ɛ k s uː x ə n
+TOTAL dur 18.41 s | lines with vowel issues: 0 | worst whisper 0.236
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1246.64it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15004.93it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | انفخ@0.00 | على@0.39 | إيدك@0.53 | الهوا@1.04 | تلج!@1.52
+l1 cut 0.00s flow=live nbad=1 pauses=0 | ولو@0.00 | قلت@0.23 | هاه@0.47 | الهوا@0.95 | سخن؟!@1.31 | إزاي@1.87 | من@2.11 | نَفْس@2.23 | البق؟@2.45
+l2 cut 0.11s flow=live nbad=0 pauses=0 | الهوا@0.00 | اللي@0.33 | طالع@0.45 | من@0.71 | بقك@0.81 | هو@1.19 | هو@1.39 | سخن@1.86 | زي@2.50 | جسمك.@2.72
+l3 cut 0.04s flow=tight nbad=0 pauses=0 | لما@0.00 | تنفخ@0.33 | بسرعة@0.73 | النفخة@1.29 | بتشد@2.11 | معاها@2.47 | هوا@2.85 | الأوضة.@3.11
+l4 cut 0.07s flow=protect_live nbad=2 pauses=0 | ولما@0.00 | تفتح@0.32 | بقك@0.64 | الهوا@1.15 | بيطلع@1.81 | بالراحة،@2.15 | ويوصل@2.59 | لإيدك@3.07 | سخن.@3.49
+l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّبها@0.00 | دلوقتي@0.38 | على@0.70 | إيدك@0.82 | واكتبلنا@1.31 | حسيت@1.89 | بإيه!@2.27
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1296.60it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:10, 29.73it/s]Loading weights:  22%|██▏       | 70/313 [00:00<00:00, 352.75it/s]Loading weights:  43%|████▎     | 136/313 [00:00<00:00, 481.01it/s]Loading weights:  64%|██████▍   | 200/313 [00:00<00:00, 539.48it/s]Loading weights:  85%|████████▍ | 266/313 [00:00<00:00, 577.37it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 515.48it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1173.75it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1305.71it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1244.65it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1347.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1824.65it/s]Loading weights:  72%|███████▏  | 379/527 [00:00<00:00, 1442.75it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1458.73it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1285.96it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1420.28it/s]
+[1] E/Mariam: ولو قلت هاه… الهوا سخن؟! إزاي من نَفْس البق؟
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1242.14it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12133.35it/s]
+     take 1: bad=4 [('وِلَو', ['dropped A']), ('هَاه', ['dropped A']), ('الهَوَا', ['article l not said (ال dropped)']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.443 unheard=[] lively=24.0
+     take 2: bad=4 [('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['U->A (unclear)']), ('voice', ["voice drift 0.17-0.97 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.397 unheard=['الهوا', 'سخن'] lively=27.0
+     take 3: bad=4 [('وِلَو', ['dropped A']), ('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.370 unheard=['سخن'] lively=24.6
+     take 4: bad=3 [('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['extra vowel A', 'extra vowel A'])] whisper=0.524 unheard=['سخن'] lively=20.8
+     take 5: bad=2 [('الهَوَا', ['article il- not said (ال dropped)']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.235 unheard=[] lively=22.4
+     take 6: bad=3 [('قُلْت', ['dropped U']), ('الهَوَا', ['article il- not said (ال dropped)']), ('البُقّ', ['U->A (unclear)'])] whisper=0.181 unheard=[] lively=20.4
+     take 7: bad=3 [('هَاه', ['dropped A']), ('الهَوَا', ['article l not said (ال dropped)']), ('سُخْن', ['dropped U'])] whisper=0.370 unheard=['سخن'] lively=17.1
+     take 8: bad=3 [('وِلَو', ['dropped A']), ('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U'])] whisper=0.370 unheard=['سخن'] lively=28.1
+     take 9: bad=2 [('قُلْت', ['dropped U']), ('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.262 unheard=[] lively=25.2
+     take 10: bad=5 [('وِلَو', ['dropped A']), ('قُلْت', ['dropped U']), ('الهَوَا', ['article il- not said (ال dropped)']), ('البُقّ', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.16-0.69 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.351 unheard=['ولو'] lively=28.1
+     take 11: bad=4 [('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('إِزَّاي', ['dropped I']), ('البُقّ', ['extra vowel A'])] whisper=0.397 unheard=['الهوا', 'سخن'] lively=22.6
+     take 12: bad=4 [('الهَوَا', ['dropped A', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('إِزَّاي', ['dropped I']), ('مِن', ['I->A (unclear)'])] whisper=0.524 unheard=['سخن'] lively=20.9
+   => BEST bad=2 [(3, 'الهَوَا', ['article il- not said (ال dropped)']), (8, 'البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.235 (12 takes)  <-- CHECK
+      say: ولو قلت هَاه. الهوا سُخْن؟ إزاي مِن نَفْس البُقّ؟
+      heard: ولو قلت ها لو سخ إزاي من نفس البك
+      phones: w l a u l t a h aː l a w s u x i z e m i n n a f s e l b u q
+[4] P/Mohammed: ولما تفتح بقك… الهوا بيطلع بالراحة، ويوصل لإيدك سخن.
+     take 1: bad=2 [('تِفْتَح', ['dropped A']), ('بِيِطْلَع', ['I->O (unclear)'])] whisper=0.105 unheard=[] lively=14.4
+     take 2: bad=4 [('تِفْتَح', ['dropped A']), ('بُقَّك', ['MSA q (Egyptian says a glottal stop)']), ('بِيِطْلَع', ['dropped I*']), ('وِيِوْصَل', ['extra vowel A'])] whisper=0.085 unheard=[] lively=13.6
+     take 3: bad=2 [('الهَوَا', ['A->O', 'article l not said (ال dropped)']), ('لِإِيدَك', ['dropped I'])] whisper=0.126 unheard=[] lively=14.8
+     take 4: bad=2 [('وِلَمَّا', ['dropped A']), ('الهَوَا', ['article l not said (ال dropped)'])] whisper=0.105 unheard=[] lively=16.1
+     take 5: bad=3 [('الهَوَا', ['A->O', 'article l not said (ال dropped)']), ('وِيِوْصَل', ['I->A (unclear)']), ('سُخْن', ['extra vowel E'])] whisper=0.085 unheard=[] lively=14.8
+     take 6: bad=3 [('بُقَّك', ['dropped A*']), ('الهَوَا', ['A->O']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.126 unheard=[] lively=33.3
+     take 7: bad=0 [] whisper=0.126 unheard=[] lively=11.9
+     take 8: bad=0 [] whisper=0.105 unheard=[] lively=14.0
+   => BEST bad=0 [] whisper=0.105 (8 takes)
+      say: وِلَمَّا تفتح بُقَّك. الهَوَا بيطلع بِالرَّاحَة، ويوصل لِإِيدَك سُخْن.
+      heard: ولما تفتح بقك الهوى بيطلع بالراحة ويوصل ليدك سخن
+      phones: w y l ɛ m m ɛ t ɪ f t a x b uː a k ɛ l h aʊ b iː t l a ɡ ə r r ɔ h a w uː j oː s ɔ n l i iː d a k s uː x n
+TOTAL dur 18.38 s | lines with vowel issues: 1 | worst whisper 0.236
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1434.06it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:44,  6.96it/s]Loading weights:  22%|██▏       | 69/313 [00:00<00:00, 337.28it/s]Loading weights:  42%|████▏     | 133/313 [00:00<00:00, 457.61it/s]Loading weights:  64%|██████▎   | 199/313 [00:00<00:00, 527.43it/s]Loading weights:  85%|████████▌ | 267/313 [00:00<00:00, 576.25it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 503.52it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1202.84it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1358.07it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1208.91it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1256.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 195/527 [00:00<00:00, 1759.44it/s]Loading weights:  70%|███████   | 371/527 [00:00<00:00, 1464.86it/s]Loading weights:  99%|█████████▊| 520/527 [00:00<00:00, 1410.99it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1464.13it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1243.91it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1380.11it/s]
+[1] E/Mariam: ولو قلت هاه… الهوا سخن؟! إزاي من نَفْس البق؟
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1147.29it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13398.82it/s]
+     take 1: bad=4 [('الهَوَا', ['dropped A', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('إِزَّاي', ['dropped I']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.397 unheard=['الهوا', 'سخن'] lively=26.3
+     take 2: bad=4 [('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('مِن', ['dropped I']), ('البُقّ', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.17-0.71 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.397 unheard=['الهوا', 'سخن'] lively=32.9
+     take 3: bad=3 [('الهَوَا', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['extra vowel A'])] whisper=0.370 unheard=['سخن'] lively=17.5
+     take 4: bad=3 [('هَاه', ['dropped A']), ('الهَوَا', ['article l not said (ال dropped)']), ('سُخْن', ['dropped U'])] whisper=0.370 unheard=['الهوا', 'سخن'] lively=20.2
+     take 5: bad=3 [('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['article l not said (ال dropped)'])] whisper=0.397 unheard=['الهوا', 'سخن'] lively=18.5
+     take 6: bad=4 [('الهَوَا', ['article il- not said (ال dropped)']), ('سُخْن', ['extra vowel A']), ('إِزَّاي', ['interdental th/dh (not Egyptian)']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.216 unheard=[] lively=16.5
+     take 7: bad=4 [('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 1.46-1.88 s at 525 Hz = 2.57x Mariam's normal pitch (squeal)"])] whisper=0.370 unheard=['سخن'] lively=27.5
+     take 8: bad=1 [('الهَوَا', ['article il- not said (ال dropped)'])] whisper=0.343 unheard=['ولو'] lively=22.5
+     take 9: bad=3 [('هَاه', ['dropped A']), ('الهَوَا', ['article l not said (ال dropped)']), ('سُخْن', ['dropped U'])] whisper=0.343 unheard=['الهوا', 'سخن'] lively=20.0
+     take 10: bad=3 [('الهَوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('سُخْن', ['dropped U']), ('البُقّ', ['article il- not said (ال dropped)'])] whisper=0.297 unheard=['سخن'] lively=22.4
+     take 11: bad=0 [] whisper=0.208 unheard=[] lively=14.9
+     take 12: bad=4 [('وِلَو', ['dropped A']), ('الهَوَا', ['article il- not said (ال dropped)']), ('سُخْن', ['extra vowel A']), ('البُقّ', ['extra vowel A'])] whisper=0.389 unheard=[] lively=23.5
+   => BEST bad=0 [] whisper=0.208 (12 takes)
+      say: ولو قلت هاه. الهَوَا سخن؟ إزاي مِن نَفْس البُأّ؟
+      heard: ولو قلت ها الهوى سخت ازاي من نفس البق
+      phones: w a l a ʔ u l d h a ʔ i l h a w s u χ i z a m i n n a f s e l b u
+TOTAL dur 18.38 s | lines with vowel issues: 0 | worst whisper 0.236
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1226.29it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14315.26it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | انفخ@0.00 | على@0.39 | إيدك@0.53 | الهوا@1.04 | تلج!@1.52
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ولو@0.00 | قلت@0.20 | هاه@0.42 | الهوا@0.79 | سخن؟!@1.21 | إزاي@1.66 | من@1.94 | نَفْس@2.04 | البق؟@2.28
+l2 cut 0.11s flow=live nbad=0 pauses=0 | الهوا@0.00 | اللي@0.33 | طالع@0.45 | من@0.71 | بقك@0.81 | هو@1.19 | هو@1.39 | سخن@1.86 | زي@2.50 | جسمك.@2.72
+l3 cut 0.04s flow=tight nbad=0 pauses=0 | لما@0.00 | تنفخ@0.33 | بسرعة@0.73 | النفخة@1.29 | بتشد@2.11 | معاها@2.47 | هوا@2.85 | الأوضة.@3.11
+l4 cut 0.17s flow=live nbad=0 pauses=0 | ولما@0.00 | تفتح@0.33 | بقك@0.71 | الهوا@1.19 | بيطلع@1.84 | بالراحة،@2.16 | ويوصل@2.66 | لإيدك@3.19 | سخن.@3.57
 l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّبها@0.00 | دلوقتي@0.38 | على@0.70 | إيدك@0.82 | واكتبلنا@1.31 | حسيت@1.89 | بإيه!@2.27
