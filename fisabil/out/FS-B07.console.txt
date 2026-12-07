@@ -1,11 +1,9 @@
-  [FS-B07] line 1: slip-prone word 'جوه' (failed 72% of 40 takes) - consider rewording
 [FS-B07] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36197.54it/s]
-   rescore line 1: 0 -> 1 [('مَيَّة', ['said light (0.86 x plain a, needs <= 0.85): heavy letter not heard'])]
-[FS-B07] re-voicing only lines [0, 1, 5]
-  $ fisabil_vo.py FS-B07 8 0,1,5
-   line 0 E: vowels [[2, 'الفِشَار', ['I->A (unclear)']]] | words 0.095 | lively 25.9 | 1.95s
-   line 1 P: vowels [[0, 'جُوَّه', ['dropped A']], [4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'extra vowel U']]] | words 0.062 | lively 17.1 | 2.88s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39711.16it/s]
+[FS-B07] re-voicing only lines [0, 1]
+  $ fisabil_vo.py FS-B07 8 0,1
+   line 0 E: vowels [[3, 'الفِشَار', ['I->A (unclear)']]] | words 0.225 | lively 27.5 | 1.96s
+   line 1 P: vowels [[4, 'مَيَّة', ['said light (0.98 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.069 | lively 19.8 | 2.38s
    line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.85s
    line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.21s
    line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
@@ -13,8 +11,8 @@
    line 6 E: vowels OK | words 0.043 | lively 15.1 | 2.04s
 [FS-B07] lines [0, 1] not clean yet -> another round
   $ fisabil_vo.py FS-B07 8 0,1
-   line 0 E: vowels [[2, 'الفِشَار', ['I->A (unclear)', 'article il- not said (ال dropped)']]] | words 0.095 | lively 30.1 | 1.96s
-   line 1 P: vowels [[4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']]] | words 0.031 | lively 18.7 | 2.88s
+   line 0 E: vowels [[3, 'الفِشَار', ['dropped I']]] | words 0.225 | lively 19.2 | 2.04s
+   line 1 P: vowels [[2, 'فِشَار', ['I->U (unclear)']], [4, 'مَيَّة', ['said light (0.92 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.034 | lively 15.7 | 2.5s
    line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.85s
    line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.21s
    line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
@@ -22,8 +20,8 @@
    line 6 E: vowels OK | words 0.043 | lively 15.1 | 2.04s
 [FS-B07] lines [0, 1] not clean yet -> another round
   $ fisabil_vo.py FS-B07 8 0,1
-   line 0 E: vowels [[2, 'الفِشَار', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.095 | lively 26.1 | 1.96s
-   line 1 P: vowels [[4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']], [6, 'صُغَيَّرَة', ['dropped A*']]] | words 0.0 | lively 18.5 | 2.88s
+   line 0 E: vowels OK | words 0.492 | lively 26.4 | 2.04s
+   line 1 P: vowels [[4, 'مَيَّة', ['said light (0.93 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 16.6 | 2.5s
    line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.85s
    line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.21s
    line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
