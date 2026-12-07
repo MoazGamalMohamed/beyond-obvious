@@ -188,6 +188,21 @@ def main():
         json.dump(state, open(STATE, "w"), indent=1)
         st = wait(kid, TIMEOUT_MIN)
     log("kernel status:", st)
+    if st == "error":
+        # the kernel ran and crashed: fetch its log so the cause is visible here (not only on kaggle.com)
+        shutil.rmtree(DL, ignore_errors=True); os.makedirs(DL)
+        run(["kaggle", "kernels", "output", kid, "-p", DL])
+        for f in sorted(glob.glob(os.path.join(DL, "**", "*"), recursive=True)):
+            if os.path.isfile(f):
+                log("  output file:", os.path.relpath(f, DL), os.path.getsize(f))
+        for f in glob.glob(os.path.join(DL, "*.log")) + glob.glob(os.path.join(DL, "fs_summary.json")):
+            txt = open(f, errors="replace").read()
+            log("----- tail of", os.path.basename(f), "-----"); log(txt[-6000:])
+        for f in glob.glob(os.path.join(DL, "logs", "*.txt")):
+            shutil.copy(f, os.path.join(FS, "out", os.path.basename(f).replace(".txt", ".gpu.txt")))
+        state["errored"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        json.dump(state, open(STATE, "w"), indent=1)
+        return 2
     if st != "complete":
         if st == "queued":
             account_kernels(kid)
