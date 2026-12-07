@@ -1,0 +1,119 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8226.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7534.64it/s]
+[0] E/Mariam: الأغنية دي لازقة في دماغي من الصبح!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19864.01it/s]
+     take 1: bad=0 [] whisper=0.210 unheard=['لازاه'] lively=18.1
+     take 2: bad=0 [] whisper=0.134 unheard=[] lively=13.4
+     take 3: bad=0 [] whisper=0.029 unheard=[] lively=20.5
+   => BEST bad=0 [] whisper=0.029 (3 takes)
+      say: الأُغْنِيَة دِي لازقة فِي دِمَاغِي مِن الصُّبْح!
+      heard: الأغنية دي لازق في دماغي من الصبح
+      phones: e l u ʁ n iː d iː l a z a f i d i m a r i m ə n a s s ɔ p
+[1] P/Mohammed: دي اسمها دودة الودن… المخ بيعيد الأغنية من غير ما نقصد.
+     take 1: bad=1 [('نُقْصُد', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.0
+     take 2: bad=1 [('الوِدْن', ['dropped I'])] whisper=0.000 unheard=[] lively=14.7
+     take 3: bad=3 [('الوِدْن', ['I->E']), ('بِيْعِيد', ['I->A (unclear)']), ('مِن', ['I->E'])] whisper=0.019 unheard=[] lively=15.2
+     take 4: bad=1 [('بِيْعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.5
+     take 5: bad=2 [('بِيْعِيد', ['I->A (unclear)']), ('نُقْصُد', ['dropped U'])] whisper=0.019 unheard=[] lively=13.7
+     take 6: bad=2 [('الوِدْن', ['I->E']), ('بِيْعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.8
+     take 7: bad=2 [('بِيْعِيد', ['I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.019 unheard=[] lively=12.6
+     take 8: bad=2 [('الوِدْن', ['dropped I']), ('بِيْعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.7
+   => BEST bad=1 [(3, 'الوِدْن', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دِي اِسْمَهَا دُودَة الوِدْن. المُخّ بِيْعِيد الأُغْنِيَة مِن غِير مَا نقصد.
+      heard: دي اسمها دودة الودن المخ بيعيد الأغنية من غير ما نقصد
+      phones: d iː ɪ s m ɛ h a d uː d a t i l w uɨ d ə n ɪ l m ʊ x x ə b iː eː d ə l ʊ r n eː m ə n r iː r m a n ʊ s ʊ t
+[2] E/Mariam: طب أطلعها من دماغي إزاي؟
+     take 1: bad=0 [] whisper=0.187 unheard=[] lively=18.0
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=21.7
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: طَب أَطَلَّعْهَا مِن دِمَاغِي إِزَّاي؟
+      heard: طب أطلعها من دماغي إزاي؟
+      phones: t a b ʔ a t a l l a ħ a m i n d i m a r i ʔ i z eː
+[3] P/Mohammed: امضغي لبانة… ده اتجرب في جامعة ونجح!
+     take 1: bad=1 [('وِنِجِح', ['dropped I*'])] whisper=0.059 unheard=[] lively=14.4
+     take 2: bad=1 [('وِنِجِح', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.059 unheard=[] lively=18.2
+     take 3: bad=0 [] whisper=0.059 unheard=[] lively=14.6
+     take 4: bad=2 [('لِبَانَة', ['dropped A']), ('وِنِجِح', ['dropped I*'])] whisper=0.029 unheard=[] lively=14.7
+     take 5: bad=2 [('دَه', ['A->O']), ('وِنِجِح', ['dropped I*', 'I->A (unclear)'])] whisper=0.088 unheard=[] lively=13.9
+     take 6: bad=0 [] whisper=0.059 unheard=[] lively=32.8
+   => BEST bad=0 [] whisper=0.059 (6 takes)
+      say: اِمْضَغِي لِبَانَة. ده اتجرب فِي جَامْعَة وِنِجِح!
+      heard: امضغي لبانا دا اتجرب في جامعة ونجح
+      phones: ə m d ɔ x iː l i b ɛ n d a ɡ ɔ r r ɔ b f i ɡ a m aʊ i n e ɡ ɛ
+[4] P/Mohammed: المخ بيستخدم عضلات البق وهو بيغني… واللبانة بتلخبط الأغنية!
+     take 1: bad=2 [('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('الأُغْنِيَة', ['dropped U'])] whisper=0.109 unheard=[] lively=14.1
+     take 2: bad=1 [('بِتْلَخْبَط', ['I->E'])] whisper=0.000 unheard=[] lively=18.2
+     take 3: bad=2 [('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('بِتْلَخْبَط', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.7
+     take 4: bad=1 [('البُقّ', ['extra vowel A'])] whisper=0.073 unheard=[] lively=13.8
+     take 5: bad=1 [('الأُغْنِيَة', ['I->J (vowel heard as consonant)', 'extra vowel A'])] whisper=0.127 unheard=[] lively=14.2
+     take 6: bad=1 [('بِتْلَخْبَط', ['I->A (unclear)', 'extra vowel A'])] whisper=0.000 unheard=[] lively=13.9
+     take 7: bad=0 [] whisper=0.073 unheard=[] lively=12.7
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: المُخّ بِيِسْتَخْدِم عَضَلَات البُأّ وِهُوَّ بِيْغَنِّي. واللبانة بِتْلَخْبَط الأغنية!
+      heard: المخ بيستخدم عضلات البقق وهو بيغني واللبانة بتلخبط الأغنية
+      phones: i l m u i b iː s t ɛ x d ə m a d a l ɔ t l b u uː h uː w a b iː r a n ɲ iː w u a l l i b ɛ n a b ə t l a x b a t ə l u r n eː j
+[5] E/Mariam: خلاص… هات اللبانة بسرعة، والأغنية دي ممنوعة!
+     take 1: bad=2 [('خَلَاص', ['A->U']), ('وِالأُغْنِيَة', ['dropped U'])] whisper=0.351 unheard=['خلاص'] lively=17.1
+     take 2: bad=2 [('اللِّبَانَة', ['dropped I']), ('وِالأُغْنِيَة', ['dropped U'])] whisper=0.163 unheard=[] lively=21.1
+     take 3: bad=1 [('اللِّبَانَة', ['dropped I'])] whisper=0.163 unheard=[] lively=17.4
+     take 4: bad=2 [('اللِّبَانَة', ['dropped I']), ('وِالأُغْنِيَة', ['dropped U'])] whisper=0.351 unheard=['خلاص'] lively=22.8
+     take 5: bad=1 [('اللِّبَانَة', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.5
+     take 6: bad=1 [('وِالأُغْنِيَة', ['dropped U'])] whisper=0.137 unheard=[] lively=21.6
+     take 7: bad=1 [('اللِّبَانَة', ['dropped I'])] whisper=0.163 unheard=[] lively=23.8
+     take 8: bad=1 [('اللِّبَانَة', ['I->A (unclear)'])] whisper=0.210 unheard=['خلاص'] lively=22.2
+   => BEST bad=1 [(2, 'اللِّبَانَة', ['dropped I'])] whisper=0.163 (8 takes)  <-- CHECK
+      say: خَلَاص. هات اللِّبَانَة بسرعة، وِالأُغْنِيَة دي مَمْنُوعَة!
+      heard: خلاص هات اللي بنا بسرعة والأغنية دي ممنوعة
+      phones: x a l ɔ s h a t i l b a n a p s u r a w u l u q n iː d i m a n uː aː
+TOTAL dur 19.39 s | lines with vowel issues: 2 | worst whisper 0.163
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8403.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7691.44it/s]
+[1] P/Mohammed: دي اسمها دودة الودن… المخ بيعيد الأغنية من غير ما نقصد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42501.37it/s]
+     take 1: bad=4 [('دُودَة', ['extra vowel I']), ('الوِدْن', ['dropped I']), ('المُخّ', ['extra vowel I']), ('بِيْعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.1
+     take 2: bad=2 [('الوِدْن', ['I->E']), ('بِيْعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.6
+     take 3: bad=1 [('بِيْعِيد', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=3 [('الوِدْن', ['dropped I']), ('بِيْعِيد', ['I->A (unclear)']), ('مَا', ['A->O'])] whisper=0.000 unheard=[] lively=14.0
+     take 5: bad=3 [('الوِدْن', ['I->E']), ('بِيْعِيد', ['I->A (unclear)']), ('مِن', ['I->E'])] whisper=0.118 unheard=[] lively=12.8
+     take 6: bad=2 [('دُودَة', ['extra vowel I']), ('بِيْعِيد', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.4
+     take 7: bad=1 [('بِيْعِيد', ['extra vowel A'])] whisper=0.057 unheard=[] lively=12.3
+     take 8: bad=4 [('دُودَة', ['extra vowel I']), ('الوِدْن', ['dropped I']), ('بِيْعِيد', ['extra vowel A']), ('الأُغْنِيَة', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.9
+   => BEST bad=1 [(5, 'بِيْعِيد', ['extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دِي اِسْمَهَا دُودَة الوِدْن. المخ بِيْعِيد الأغنية مِن غِير مَا نُقْصُد.
+      heard: دي اسمها دودة الودن المخ بيعيد الأغنية من غير ما نقصد
+      phones: d iː i s m ɛ h a d uː d e t e l w e d ə n e l m u x ə b i a iː d ə l u r n eː a m i n r iː r m a n o k s u t
+[5] E/Mariam: خلاص… هات اللبانة بسرعة، والأغنية دي ممنوعة!
+     take 1: bad=1 [('وِالأُغْنِيَة', ['dropped U'])] whisper=0.325 unheard=['خلاص'] lively=21.4
+     take 2: bad=3 [('خَلَاص', ['dropped A*']), ('اللِّبَانَة', ['dropped I', 'extra vowel A']), ('وِالأُغْنِيَة', ['dropped U'])] whisper=0.163 unheard=[] lively=20.8
+     take 3: bad=3 [('خَلَاص', ['A->U']), ('اللِّبَانَة', ['I->A (unclear)']), ('وِالأُغْنِيَة', ['dropped U'])] whisper=0.000 unheard=[] lively=17.0
+     take 4: bad=2 [('اللِّبَانَة', ['extra vowel A']), ('وِالأُغْنِيَة', ['dropped U'])] whisper=0.000 unheard=[] lively=13.5
+     take 5: bad=1 [('اللِّبَانَة', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.3
+     take 6: bad=0 [] whisper=0.163 unheard=[] lively=21.7
+     take 7: bad=2 [('خَلَاص', ['dropped A*', 'A->U']), ('اللِّبَانَة', ['dropped I'])] whisper=0.351 unheard=['خلاص'] lively=23.4
+     take 8: bad=1 [('اللِّبَانَة', ['I->A (unclear)'])] whisper=0.026 unheard=[] lively=25.0
+   => BEST bad=0 [] whisper=0.163 (8 takes)
+      say: خلاص. هَات اللِّبَانَة بسرعة، وِالأُغْنِيَة دي مَمْنُوعَة!
+      heard: خلاص هات اللي بنا بسرعة والأغنية دي ممنوعة
+      phones: x a l ɔ s h a t e l e b e n a f s u r aː w i l u q n iː a d i m a m n uː aː
+TOTAL dur 19.51 s | lines with vowel issues: 1 | worst whisper 0.163
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8643.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7626.74it/s]
+[1] P/Mohammed: دي اسمها دودة الودن… المخ بيعيد الأغنية من غير ما نقصد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29859.21it/s]
+     take 1: bad=4 [('الوِدْن', ['extra vowel I']), ('بِيْعِيد', ['I->A (unclear)']), ('مِن', ['I->E']), ('نُقْصُد', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=2 [('الوِدْن', ['I->E']), ('بِيْعِيد', ['I->A (unclear)', 'dropped I*'])] whisper=0.000 unheard=[] lively=12.8
+     take 3: bad=2 [('المُخّ', ['extra vowel I']), ('بِيْعِيد', ['extra vowel A'])] whisper=0.000 unheard=[] lively=11.7
+     take 4: bad=1 [('بِيْعِيد', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.0
+     take 5: bad=3 [('دُودَة', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('الوِدْن', ['dropped I']), ('بِيْعِيد', ['I->A (unclear)', 'dropped I*'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=2 [('اِسْمَهَا', ['dropped A']), ('بِيْعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.7
+     take 7: bad=2 [('الوِدْن', ['dropped I']), ('بِيْعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.7
+     take 8: bad=1 [('دُودَة', ['U->W (vowel heard as consonant)', 'extra vowel A', 'extra vowel I'])] whisper=0.019 unheard=[] lively=12.1
+   => BEST bad=1 [(5, 'بِيْعِيد', ['extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دِي اِسْمَهَا دودة الودن. المُخّ بِيْعِيد الأُغْنِيَة من غِير مَا نقصد.
+      heard: دي اسمها دودة الودن المخ بيعيد الأغنية من غير ما نقصد
+      phones: d iː ɪ s m ɛ h a d uː d ə t i l w ɪ d ə n ɪ l m u x x i b iː a iː d ə l ʊ x n eː ɛ m ə n r iː r m a n ʊ k s ʊ t
+TOTAL dur 19.32 s | lines with vowel issues: 1 | worst whisper 0.163

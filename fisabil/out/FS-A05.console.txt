@@ -1,31 +1,17 @@
 [FS-A05] check OK (6 lines)
-[FS-A05] re-voicing only lines [1, 2, 3, 4]
-  $ fisabil_vo.py FS-A05 8 1,2,3,4
-   line 0 E: vowels OK | words 0.117 | lively 22.4 | 2.48s
-   line 1 P: vowels [[4, 'عَطْشَانَة', ['A->U']], [5, 'أَكْتَر', ['dropped A*']]] | words 0.188 | lively 16.6 | 2.95s
-   line 2 E: vowels OK | words 0.182 | lively 24.3 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 15.1 | 3.68s
-   line 4 P: vowels OK | words 0.062 | lively 16.1 | 2.92s
-   line 5 E: vowels OK | words 0.178 | lively 12.3 | 2.12s
-[FS-A05] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A05 8 1
-   line 0 E: vowels OK | words 0.117 | lively 22.4 | 2.48s
-   line 1 P: vowels [[5, 'أَكْتَر', ['dropped A*', 'dropped A*']]] | words 0.169 | lively 16.0 | 2.81s
-   line 2 E: vowels OK | words 0.182 | lively 24.3 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 15.1 | 3.68s
-   line 4 P: vowels OK | words 0.062 | lively 16.1 | 2.92s
-   line 5 E: vowels OK | words 0.178 | lively 12.3 | 2.12s
-[FS-A05] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A05 8 1
-   line 0 E: vowels OK | words 0.117 | lively 22.4 | 2.48s
-   line 1 P: vowels OK | words 0.125 | lively 13.8 | 2.95s
-   line 2 E: vowels OK | words 0.182 | lively 24.3 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 15.1 | 3.68s
-   line 4 P: vowels OK | words 0.062 | lively 16.1 | 2.92s
-   line 5 E: vowels OK | words 0.178 | lively 12.3 | 2.12s
-  $ fs_words.py FS-A05
-  $ fs_story.py FS-A05 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/FS-A05.mp4
-  $ fs_story.py FS-A05 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/cover.png
-  $ fs_story.py FS-A05 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/qa_sheet.png
-[FS-A05] QA: 16.6s, -14.8 LUFS
-[FS-A05] done in 96.1 min
+   re-listen line 0 (large-v3-turbo): بيها في البحر وعطشانة هشرب من البحر
+   rescore line 0 words: 0.117 -> 0.146
+   line 0: not heard ['تايه']
+   re-listen line 1 (large-v3-turbo): لا مية البحر هتخليك عطشانة أكتر
+   rescore line 1 words: 0.125 -> 0.031
+   re-listen line 2 (large-v3-turbo): إزي دمئي
+   rescore line 2 words: 0.182 -> 0.364
+   line 2: not heard ['ميه']
+   re-listen line 3 (large-v3-turbo): فيها ملح كتير والكليا بتشيله بمية من جسمك
+   rescore line 3 words: 0.0 -> 0.024
+   re-listen line 4 (large-v3-turbo): يعني تشربي كباية تخسري أكتر منها
+   rescore line 4 words: 0.062 -> 0.0
+   re-listen line 5 (large-v3-turbo): بحر كامل قدامي وهموت من العطش
+   rescore line 5 words: 0.178 -> 0.0
+[FS-A05] re-voicing only lines [0, 2]
+  $ fisabil_vo.py FS-A05 8 0,2

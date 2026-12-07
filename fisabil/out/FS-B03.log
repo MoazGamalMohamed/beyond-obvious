@@ -477,3 +477,13 @@ l5 cut 0.30s flow=live nbad=0 pauses=0 | وفيه@0.00 | تجارب@0.22 | لق�
 l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | أعصابي@0.27 | بتركّب@0.59 | كاوتش@0.99 | من@1.39 | غير@1.55 | ما@1.75 | تستأذن؟!@1.83
 [FS/FS-B03] 21.49s 1289 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B03/FS-B03.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7385.42it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7510.57it/s]
+[6] E/Mariam: يعني أعصابي بتركّب كاوتش… من غير ما تستأذن؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25251.11it/s]
+     take 1: bad=1 [('كَاوِتْش', ['dropped I'])] whisper=0.050 unheard=[] lively=14.9
+     take 2: bad=1 [('كَاوِتْش', ['dropped A', 'dropped I'])] whisper=0.210 unheard=['كاوتش'] lively=22.9
+     take 3: bad=1 [('بِتْرَكِّب', ['I->A (unclear)'])] whisper=0.210 unheard=['كاوتش'] lively=16.2
+     take 4: bad=3 [('بِتْرَكِّب', ['dropped I']), ('كَاوِتْش', ['dropped A']), ('تِسْتَأْذِن', ['dropped I'])] whisper=0.210 unheard=['كاوتش'] lively=21.5
+     take 5: bad=2 [('بِتْرَكِّب', ['A->I', 'I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.210 unheard=['كاوتش'] lively=14.2

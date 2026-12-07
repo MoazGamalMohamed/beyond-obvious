@@ -1,16 +1,23 @@
+  [FS-A02] line 1: slip-prone word 'إحنا' (failed 72% of 88 takes) - consider rewording
+  [FS-A02] line 1: slip-prone word 'طيران' (failed 62% of 32 takes) - consider rewording
+  [FS-A02] line 1: slip-prone word 'الشرق' (failed 62% of 32 takes) - consider rewording
+  [FS-A02] line 2: slip-prone word 'أسرع' (failed 62% of 32 takes) - consider rewording
+  [FS-A02] line 4: slip-prone word 'هيبقى' (failed 65% of 104 takes) - consider rewording
+  [FS-A02] line 4: slip-prone word 'وست' (failed 62% of 32 takes) - consider rewording
 [FS-A02] check OK (6 lines)
-   rescore line 2 words: 0.406 -> 0.171
-[FS-A02] re-voicing only lines [0]
-  $ fisabil_vo.py FS-A02 8 0
-   line 0 E: vowels OK | words 0.083 | lively 25.5 | 2.52s
-   line 1 P: vowels OK | words 0.172 | lively 14.9 | 2.86s
-   line 2 P: vowels OK | words 0.171 | lively 15.3 | 4.4s
-   line 3 E: vowels OK | words 0.053 | lively 30.6 | 1.88s
-   line 4 P: vowels OK | words 0.206 | lively 17.6 | 3.89s
-   line 5 E: vowels OK | words 0.146 | lively 24.4 | 2.12s
-  $ fs_words.py FS-A02
-  $ fs_story.py FS-A02 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4
-  $ fs_story.py FS-A02 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/cover.png
-  $ fs_story.py FS-A02 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/qa_sheet.png
-[FS-A02] QA: 18.4s, -14.6 LUFS
-[FS-A02] done in 12.5 min
+   re-listen line 0 (large-v3-turbo): الأرض وقفت فجأة طب وإحنا هيحصلنا إيه
+   rescore line 0 words: 0.083 -> 0.0
+   re-listen line 1 (large-v3-turbo): لا احنا هنكمل طيران نحي الشرق
+   rescore line 1 words: 0.172 -> 0.14
+   re-listen line 2 (large-v3-turbo): بسرعة 1400 كيلو في الساعة أسرع من الطيارة
+   rescore line 2 words: 0.171 -> 0.0
+   re-listen line 3 (large-v3-turbo): ينهر أبيض وبعدين
+   rescore line 3 words: 0.053 -> 0.258
+   line 3: not heard ['نهار']
+   re-listen line 4 (large-v3-turbo): واليوم هيبقى طوله سنة ست شهور نهار وست شهور ليل
+   rescore line 4 words: 0.206 -> 0.0
+   re-listen line 5 (large-v3-turbo): سيدي شهور ليل أخيراً هنمكي فيها
+   rescore line 5 words: 0.146 -> 0.471
+   line 5: not heard ['هنام', 'كفايه']
+[FS-A02] re-voicing only lines [3, 5]
+  $ fisabil_vo.py FS-A02 8 3,5

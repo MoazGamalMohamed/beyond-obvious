@@ -3,18 +3,20 @@
   [FS-A04] line 2: slip-prone word 'هيبقى' (failed 65% of 104 takes) - consider rewording
   [FS-A04] line 2: slip-prone word 'ومحور' (failed 69% of 16 takes) - consider rewording
 [FS-A04] check OK (7 lines)
-[FS-A04] re-voicing only lines [1]
-  $ fisabil_vo.py FS-A04 8 1
-   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
-   line 1 P: vowels OK | words 0.185 | lively 15.1 | 2.29s
-   line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.82s
-   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.76s
-   line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.34s
-   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.3s
-   line 6 E: vowels OK | words 0.0 | lively 29.9 | 1.85s
+   re-listen line 0 (large-v3-turbo): لو الأمر اختفى هيقولوا علي زي إيه
+   re-listen line 1 (large-v3-turbo): مش دي المشكلة المادة هيخفة قوي
+   rescore line 1 words: 0.185 -> 0.211
+   re-listen line 2 (large-v3-turbo): والليل هيبقى كله ضلمة ومحور الأرض ممكن يطلغبط
+   rescore line 2 words: 0.0 -> 0.097
+   re-listen line 3 (large-v3-turbo): طب هو ممكن يختفي بجد
+   re-listen line 4 (large-v3-turbo): هو أصلا بيهرب منه حوالي أربعة سنتي كل سنة
+   rescore line 4 words: 0.155 -> 0.048
+   re-listen line 5 (large-v3-turbo): بنفس سرعة دوافرك وهي بالطول
+   rescore line 5 words: 0.19 -> 0.152
+   re-listen line 6 (large-v3-turbo): يعني كل ما تطول القمر يهرب
   $ fs_words.py FS-A04
   $ fs_story.py FS-A04 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/FS-A04.mp4
   $ fs_story.py FS-A04 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/cover.png
   $ fs_story.py FS-A04 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/qa_sheet.png
-[FS-A04] QA: 19.5s, -14.4 LUFS
-[FS-A04] done in 27.9 min
+[FS-A04] QA: 19.8s, -14.5 LUFS
+[FS-A04] done in 5.9 min
