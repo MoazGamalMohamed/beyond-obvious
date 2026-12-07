@@ -161,13 +161,27 @@ def post_video(uid, tok, video_url, caption):
 
 
 def post_teaser(uid, tok, text, link):
+    def _publish(data):
+        cont = T._req("%s/threads" % uid, data=data, method="POST")
+        pub = T._req("%s/threads_publish" % uid,
+                     data={"creation_id": cont["id"], "access_token": tok}, method="POST")
+        return pub.get("id")
+
     data = {"media_type": "TEXT", "text": text, "access_token": tok}
     if link:
         data["link_attachment"] = link
-    cont = T._req("%s/threads" % uid, data=data, method="POST")
-    pub = T._req("%s/threads_publish" % uid,
-                 data={"creation_id": cont["id"], "access_token": tok}, method="POST")
-    return pub.get("id")
+    try:
+        return _publish(data)
+    except Exception as e:
+        # Threads rejects some link attachments (notably instagram.com reel URLs,
+        # OAuth subcode 4279047 "invalid link attachment"). Degrade gracefully to a
+        # text-only teaser so the post still lands and the pipeline advances to the
+        # next reel, instead of hard-failing and retrying the same one forever.
+        if link and ("4279047" in str(e) or "invalid link attachment" in str(e).lower()):
+            T.log("[%s] Threads rejected the link attachment; posting the teaser text-only." % BRAND)
+            data.pop("link_attachment", None)
+            return _publish(data)
+        raise
 
 
 def ig_permalink(media_id):
