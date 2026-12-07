@@ -1,0 +1,84 @@
+name: Generate songs on CPU - Idiom Zoo (free fallback)
+
+# Idiom Zoo ONLY. Free fallback for when Kaggle's GPU queue and ZeroGPU are both stuck:
+# the same ACE-Step v1.5 XL-Turbo call as the Kaggle kernel (gen_cpu_iz.py), one song per
+# runner on CPU in bfloat16. Songs are committed to songs_idiomzoo_v2/ like the Kaggle path.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Comma-separated episode ids, e.g. IZ048,IZ049"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      eps: ${{ steps.m.outputs.eps }}
+    steps:
+      - id: m
+        env:
+          EPS: ${{ inputs.episodes }}
+        run: python3 -c "import json,os,re; e=[x for x in re.split(r'[ ,]+', os.environ['EPS']) if re.fullmatch(r'IZ-?\d{3}', x)]; print('eps=' + json.dumps(e))" >> "$GITHUB_OUTPUT"
+
+  song:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        ep: ${{ fromJson(needs.plan.outputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space and add swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/.ghcup
+          sudo mkdir -p /mnt/iz_acestep && sudo chown "$USER" /mnt/iz_acestep
+          sudo fallocate -l 12G /mnt/iz_swap && sudo chmod 600 /mnt/iz_swap && sudo mkswap /mnt/iz_swap && sudo swapon /mnt/iz_swap || true
+          df -h / /mnt; free -g
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate the song on CPU
+        env:
+          EP: ${{ matrix.ep }}
+        run: python gen_cpu_iz.py "$EP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: song-${{ matrix.ep }}
+          path: _cpu_out/*.wav
+          retention-days: 7
+
+  commit:
+    needs: song
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: song-*
+          path: _cpu_dl
+          merge-multiple: true
+      - name: Commit generated songs
+        run: |
+          mkdir -p songs_idiomzoo_v2
+          cp _cpu_dl/*.wav songs_idiomzoo_v2/ 2>/dev/null || true
+          git config user.name "idiomzoo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add songs_idiomzoo_v2/*.wav 2>/dev/null || true
+          git commit -m "idiomzoo: CPU-generated songs" || { echo "no changes"; exit 0; }
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "songs pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: push failed after retries"; exit 1; }
