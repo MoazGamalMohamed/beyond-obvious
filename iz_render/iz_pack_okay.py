@@ -20,6 +20,7 @@ BUBBLES = ((150, 560, -1), (900, 520, 1), (330, 430, -1), (720, 400, 1))
 
 
 def ok_bubble(ctx, x, y, s, tail, a=1.0):
+    x, y = C.keep_in(ctx, x, y, 95 * s, 70 * s)
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
     P.speech(ctx, 0, 0, "OK!", 56, bg=WHITE, tail=tail, a=a)
     ctx.restore()

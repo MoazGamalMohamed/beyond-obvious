@@ -36,7 +36,30 @@ def draw_fixed(ctx, t):
         E.signboard(ctx, W / 2, min(y, 390), [(txt, 50, col)], a=pop(t), w=min(w, 960))   # above the props at every zoom
 
 
+def keep_in(ctx, x, y, rx, ry, m=22):
+    """Move a pop-up (centre x, y; half-size rx, ry in user units) just far enough that the current
+    camera shows all of it, m px clear of the frame edge. Stops close-ups cutting its text in half."""
+    try:
+        tg = ctx.get_target(); Wd, Hd = tg.get_width(), tg.get_height()
+    except Exception:
+        return x, y
+    if Wd <= 0 or Hd <= 0:
+        return x, y
+    k = Wd / W                                   # supersample factor of the surface
+    cx, cy = ctx.user_to_device(x, y)
+    ex = max(abs(v) for v in (ctx.user_to_device_distance(rx, ry)[0], ctx.user_to_device_distance(rx, -ry)[0]))
+    ey = max(abs(v) for v in (ctx.user_to_device_distance(rx, ry)[1], ctx.user_to_device_distance(rx, -ry)[1]))
+    mm = m * k
+    sx = max(0.0, mm + ex - cx) - max(0.0, cx + ex + mm - Wd)
+    sy = max(0.0, mm + ey - cy) - max(0.0, cy + ey + mm - Hd)
+    if sx == 0 and sy == 0:
+        return x, y
+    ux, uy = ctx.device_to_user_distance(sx, sy)
+    return x + ux, y + uy
+
+
 def burst(ctx, cx, cy, r, label, size=40, fill=(1.0, 0.93, 0.45), col=(0.86, 0.22, 0.24), n=11):
+    cx, cy = keep_in(ctx, cx, cy, r, r)
     ctx.new_path()
     for i in range(2 * n):
         a = math.pi * i / n

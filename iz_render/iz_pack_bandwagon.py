@@ -70,7 +70,7 @@ def crowd(ctx, t, x0, n, y=GROUND_Y - 30, hop=True, s=1.0):
 
 
 def wagon_x(t):
-    return 700 + 40 * math.sin(t * 0.8)
+    return 580 + 30 * math.sin(t * 0.8)      # Dec 7: nearer centre so close-ups keep "BAND" whole
 
 
 def paint_back(ctx, t, act, P):

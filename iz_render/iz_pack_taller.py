@@ -27,9 +27,10 @@ def door_frame(ctx, x, t):
         y = 420 + i * 60
         ctx.move_to(x - 30, y); ctx.line_to(x - 30 + (26 if i % 2 else 14), y)
     ctx.set_source_rgba(*INK, 0.6); ctx.set_line_width(4); ctx.stroke()
-    for y, txt, col in ((890, "MORNING", (0.92, 0.52, 0.18)), (950, "NIGHT", (0.36, 0.40, 0.80))):
+    for y, txt, col in ((890, "DAY", (0.92, 0.52, 0.18)), (950, "NIGHT", (0.36, 0.40, 0.80))):
         ctx.move_to(x - 40, y); ctx.line_to(x + 110, y); ctx.set_source_rgb(*col); ctx.set_line_width(9); ctx.stroke()
-        D.label(ctx, txt, x - 150, y + 14, 32, fg=WHITE, bg=col, pad=12)
+        D.font(ctx, 30); w = D.text_w(ctx, txt) + 20      # right-aligned to the ruler: stays in every close-up
+        D.label(ctx, txt, x - 36 - w / 2, y + 14, 30, fg=WHITE, bg=col, pad=10)
 
 
 def spine(ctx, cx, top, n, squish, s=1.0):
