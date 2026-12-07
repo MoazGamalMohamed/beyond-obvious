@@ -116,9 +116,10 @@ def push_kernel(user, ds, codes, nonce):
     open(os.path.join(K_DIR, "fs_voice_kernel.py"), "w").write(body)
     json.dump({"id": f"{user}/{K_SLUG}", "title": K_TITLE, "code_file": "fs_voice_kernel.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "machine_shape": ACC, "dataset_sources": [ds]},
+               "dataset_sources": [ds], **({"machine_shape": ACC} if ACC else {})},
               open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
-    r, out = run(["kaggle", "kernels", "push", "-p", K_DIR, "--accelerator", ACC])
+    # accelerator "" = Idiom Zoo's working config (enable_gpu only, Kaggle picks the GPU)
+    r, out = run(["kaggle", "kernels", "push", "-p", K_DIR] + (["--accelerator", ACC] if ACC else []))
     if r.returncode != 0:
         log("ERROR: kernel push failed"); sys.exit(7)
 

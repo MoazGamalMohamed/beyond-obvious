@@ -23,12 +23,24 @@ def sh(cmd):
     return subprocess.run(cmd, shell=True).returncode
 
 
+# Kaggle may hand the dataset over as the archive itself or already unpacked (it auto-extracts uploaded archives),
+# and the mount point has moved between /kaggle/input/<slug>/ and deeper paths: accept both layouts, anywhere.
+summary["input"] = sorted(glob.glob("/kaggle/input/*")) + sorted(glob.glob("/kaggle/input/*/*"))[:30]
 src = glob.glob("/kaggle/input/**/fs_src.tar.gz", recursive=True)
-if not src:
-    summary["error"] = "dataset fs_src.tar.gz not mounted"; save(); sys.exit(2)
+unpacked = glob.glob("/kaggle/input/**/fisabil/NONCE", recursive=True)
 os.makedirs(T, exist_ok=True)
-with tarfile.open(src[0]) as tf:
-    tf.extractall(T)
+if src:
+    with tarfile.open(src[0]) as tf:
+        tf.extractall(T)
+elif unpacked:
+    import shutil
+    shutil.copytree(os.path.dirname(unpacked[0]), os.path.join(T, "fisabil"), dirs_exist_ok=True,
+                    copy_function=shutil.copyfile)
+    subprocess.run(["chmod", "-R", "u+w", T])          # /kaggle/input is read-only: the copy must be writable
+else:
+    summary["error"] = "dataset not mounted (no fs_src.tar.gz and no unpacked fisabil/NONCE under /kaggle/input)"
+    save(); sys.exit(2)
+summary["source"] = src[0] if src else unpacked[0]
 got = open(os.path.join(T, "fisabil", "NONCE")).read().strip()
 if got != NONCE:
     summary["error"] = f"dataset version {got} is not the one pushed ({NONCE}): still processing"; save(); sys.exit(3)
