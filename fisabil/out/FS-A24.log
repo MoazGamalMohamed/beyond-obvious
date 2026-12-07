@@ -152,3 +152,96 @@ loading VoiceTut + Whisper + phoneme model...
       heard: عشان سرعة النور رأم ضخم حتى مدة صغيرة بتطلع طاقة مرعبة
       phones: a ʃ a n s uː r a t u n uː r r o a m d o x h e t[ e m a d a s uː a j e r a t[ u t[ a l l a t[ oː q a m u r ɛ b
 TOTAL dur 18.66 s | lines with vowel issues: 2 | worst whisper 0.224
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5456.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 417/527 [00:00<00:00, 4169.53it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4963.24it/s]
+[3] P/Mohammed: المادة نَفْسَها طاقة متخزنة… وكمية رهيبة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14553.90it/s]
+     take 1: bad=4 [('نَفْسَهَا', ['dropped A']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['extra vowel A']), ('رَهِيبَة', ['dropped A*'])] whisper=0.291 lively=13.8
+     take 2: bad=4 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)']), ('وِكَمِّيَّة', ['A->O']), ('رَهِيبَة', ['dropped A*'])] whisper=0.146 lively=14.3
+     take 3: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('وِكَمِّيَّة', ['A->I'])] whisper=0.146 lively=15.1
+     take 4: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('رَهِيبَة', ['dropped A*'])] whisper=0.117 lively=12.7
+     take 5: bad=2 [('مِتْخَزِّنَة', ['dropped I']), ('وِكَمِّيَّة', ['dropped A'])] whisper=0.057 lively=16.2
+     take 6: bad=4 [('نَفْسَهَا', ['dropped A']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)', 'extra vowel A']), ('وِكَمِّيَّة', ['A->I'])] whisper=0.117 lively=13.9
+     take 7: bad=1 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.117 lively=15.8
+     take 8: bad=3 [('مِتْخَزِّنَة', ['I->U (unclear)']), ('وِكَمِّيَّة', ['dropped A']), ('رَهِيبَة', ['dropped A*'])] whisper=0.117 lively=12.4
+   => BEST bad=1 [(2, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.117 (8 takes)  <-- CHECK
+      say: المادة نَفْسَهَا طاقة مِتْخَزِّنَة. وكمية رهيبة!
+      heard: المدى نفسها طاقة متخزنة وكمية رهيبة
+      phones: i m a d e n a f s a h a t a q o m i t x a z i n a w u k e m eː r a h iː b a
+[4] P/Mohammed: عشان سرعة النور ضخمة أوي… حتة صغيرة فيها طاقة مرعبة.
+     take 1: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.145 lively=13.6
+     take 2: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 lively=13.2
+     take 3: bad=1 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.082 lively=15.2
+     take 4: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.186 lively=14.5
+     take 5: bad=1 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.041 lively=13.0
+     take 6: bad=1 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.312 lively=13.8
+     take 7: bad=2 [('فِيهَا', ['I->J (vowel heard as consonant)', 'A->O']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.122 lively=14.6
+     take 8: bad=3 [('صُغَيَّرَة', ['dropped U', 'dropped A*']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 lively=12.8
+   => BEST bad=1 [(8, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.082 (8 takes)  <-- CHECK
+      say: عَشَان سُرْعَة النُّور ضَخْمَة أَوِي. حِتَّة صُغَيَّرَة فيها طَاقَة مرعبة.
+      heard: عشان سرع النور ضخم قوي حتى صغير فيها طاقة مرعبة
+      phones: a ʃ e n s u r aː n n uː r d o x m e a i h e tː a s uː x a j a r f iː h a t ɔ q a m u r eː b
+TOTAL dur 16.97 s | lines with vowel issues: 2 | worst whisper 0.147
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5902.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5307.37it/s]
+[3] P/Mohammed: المادة نَفْسَها طاقة متخزنة… وكمية رهيبة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23215.30it/s]
+     take 1: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('وِكَمِّيَّة', ['A->O'])] whisper=0.146 lively=14.3
+     take 2: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('وِكَمِّيَّة', ['A->I'])] whisper=0.263 lively=12.5
+     take 3: bad=2 [('طَاقَة', ['dropped A*']), ('رَهِيبَة', ['dropped A*'])] whisper=0.320 lively=14.0
+     take 4: bad=1 [('مِتْخَزِّنَة', ['I->U (unclear)'])] whisper=0.117 lively=12.6
+     take 5: bad=1 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.146 lively=13.7
+     take 6: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)'])] whisper=0.146 lively=11.6
+     take 7: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)'])] whisper=0.146 lively=13.0
+     take 8: bad=3 [('طَاقَة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)']), ('رَهِيبَة', ['dropped A*'])] whisper=0.117 lively=12.9
+   => BEST bad=1 [(2, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.146 (8 takes)  <-- CHECK
+      say: المَادَّة نَفْسَهَا طَاقَة مِتْخَزِّنَة. وِكَمِّيَّة رَهِيبَة!
+      heard: المد نفسها طق متخزنة وكمية رهيبة
+      phones: e l m a d a n a f s a h t a q a m i d χ a z z i n w u k a m i j a r ɑ h iː b
+[4] P/Mohammed: عشان سرعة النور ضخمة أوي… حتة صغيرة فيها طاقة مرعبة.
+     take 1: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 lively=14.2
+     take 2: bad=2 [('حِتَّة', ['A->O']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.082 lively=15.1
+     take 3: bad=1 [('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 lively=13.8
+     take 4: bad=2 [('صُغَيَّرَة', ['dropped U']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.061 lively=15.4
+     take 5: bad=3 [('صُغَيَّرَة', ['dropped A*']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 lively=14.2
+     take 6: bad=2 [('صُغَيَّرَة', ['dropped U']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.061 lively=15.3
+     take 7: bad=2 [('ضَخْمَة', ['A->U']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.061 lively=12.9
+     take 8: bad=1 [('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 lively=13.6
+   => BEST bad=1 [(9, 'مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 (8 takes)  <-- CHECK
+      say: عَشَان سُرْعَة النُّور ضَخْمَة أوي. حتة صغيرة فيها طَاءَة مُرْعِبَة.
+      heard: عشان سرع النور ضخم قوي حتى صغيرة فيها طاقة مرعبة
+      phones: a ʃ e n s u r a n n uː r d o x m e a h e t a s uː q o j o r ɑ f iː h ɑ t o ɑ m u r a b
+TOTAL dur 16.8 s | lines with vowel issues: 2 | worst whisper 0.147
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5566.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 434/527 [00:00<00:00, 4338.87it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5067.99it/s]
+[3] P/Mohammed: المادة نَفْسَها طاقة متخزنة… وكمية رهيبة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22801.85it/s]
+     take 1: bad=2 [('طَاقَة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('رَهِيبَة', ['dropped A*'])] whisper=0.117 lively=12.7
+     take 2: bad=3 [('نَفْسَهَا', ['dropped A']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('رَهِيبَة', ['dropped A*'])] whisper=0.086 lively=15.1
+     take 3: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)'])] whisper=0.174 lively=11.4
+     take 4: bad=3 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)']), ('رَهِيبَة', ['dropped A*'])] whisper=0.174 lively=15.4
+     take 5: bad=3 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)']), ('رَهِيبَة', ['dropped A*'])] whisper=0.320 lively=15.5
+     take 6: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)'])] whisper=0.117 lively=14.1
+     take 7: bad=3 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مِتْخَزِّنَة', ['I->U (unclear)']), ('وِكَمِّيَّة', ['A->I'])] whisper=0.117 lively=11.3
+     take 8: bad=3 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('وِكَمِّيَّة', ['dropped A']), ('رَهِيبَة', ['dropped A*'])] whisper=0.231 lively=13.5
+   => BEST bad=2 [(2, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)']), (3, 'مِتْخَزِّنَة', ['I->U (unclear)'])] whisper=0.117 (8 takes)  <-- CHECK
+      say: المادة نفسها طَاقَة متخزنة. وِكَمِّيَّة رَهِيبَة!
+      heard: المدى نفسها طاقة متخزنة وكمية رهيبة
+      phones: ʔ a l m a d a n a f s a h a t̪ a q a m u t ħ a z z i n w i k a m iː a r a h iː b
+[4] P/Mohammed: عشان سرعة النور ضخمة أوي… حتة صغيرة فيها طاقة مرعبة.
+     take 1: bad=3 [('أَوِي', ['dropped A']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.124 lively=13.8
+     take 2: bad=3 [('حِتَّة', ['A->U']), ('صُغَيَّرَة', ['dropped A*']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.269 lively=15.6
+     take 3: bad=1 [('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.206 lively=16.2
+     take 4: bad=1 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.061 lively=12.7
+     take 5: bad=2 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.041 lively=12.8
+     take 6: bad=3 [('حِتَّة', ['A->O']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.061 lively=13.3
+     take 7: bad=3 [('صُغَيَّرَة', ['dropped A*']), ('طَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('مُرْعِبَة', ['I->A (unclear)'])] whisper=0.041 lively=16.1
+     take 8: bad=1 [('طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.082 lively=13.3
+   => BEST bad=1 [(8, 'طَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.082 (8 takes)  <-- CHECK
+      say: عَشَان سُرْعَة النُّور ضَخْمَة أوي. حِتَّة صُغَيَّرَة فيها طَاقَة مُرْعِبَة.
+      heard: عشان سرع النور ضخم قوي حتى صغير فيها طاقة مرعبة
+      phones: a ʃ e n s u r a n n uː r d ɔ x m e ʔ aʊ h e t a s uː q ɑ j ɔ r ɑ f iː h ɑ t ɔ q ɔ m u r ɛ b
+TOTAL dur 17.0 s | lines with vowel issues: 2 | worst whisper 0.147
