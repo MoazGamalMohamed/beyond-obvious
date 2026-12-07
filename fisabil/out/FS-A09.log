@@ -436,3 +436,38 @@ l3 cut 0.24s flow=tight nbad=0 pauses=1 | هتكون@0.00 | صاحي@0.31 | كا
 l4 cut 0.09s flow=live nbad=0 pauses=1 | ده@0.00 | حصل@0.24 | في@0.52 | تجربة@0.66 | بجد@1.04 | بدلة@1.54 | واحد@2.17 | خرج@2.45 | منها@2.73 | الهوا.@3.01
 l5 cut 0.20s flow=protect nbad=0 pauses=0 | غاب@0.00 | عن@0.31 | الوعي@0.47 | ولما@0.95 | الهوا@1.51 | دخل@1.79 | البدلة،@2.05 | فتح@2.43 | عينه!@2.87
 l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.29 | بيفور؟!@1.63
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5224.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 409/527 [00:00<00:00, 4028.27it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4658.62it/s]
+[3] P/Mohammed: هتكون صاحي كام لحظة بس… وريقك هيغلي على لسانك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21175.79it/s]
+     take 1: bad=1 [('لِسَانَك', ['-ak heard as -ek (gender)'])] whisper=0.023 unheard=[] lively=16.2
+     take 2: bad=1 [('لِسَانَك', ['dropped A'])] whisper=0.045 unheard=[] lively=17.3
+     take 3: bad=0 [] whisper=0.045 unheard=[] lively=15.1
+     take 4: bad=3 [('لَحْظَة', ['extra vowel A']), ('عَلَى', ['dropped A']), ('لِسَانَك', ['dropped A'])] whisper=0.023 unheard=[] lively=14.3
+     take 5: bad=2 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'extra vowel A']), ('لِسَانَك', ['dropped A'])] whisper=0.023 unheard=[] lively=16.4
+     take 6: bad=2 [('صَاحِي', ['said light (1.16 x plain a, needs <= 0.92): heavy letter not heard']), ('بَسّ', ['extra vowel U'])] whisper=0.068 unheard=[] lively=14.6
+     take 7: bad=1 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'extra vowel A'])] whisper=0.023 unheard=[] lively=15.9
+     take 8: bad=1 [('لِسَانَك', ['dropped A'])] whisper=0.068 unheard=[] lively=19.0
+   => BEST bad=0 [] whisper=0.045 (8 takes)
+      say: هَتْكُون صَاحِي كَام لَحْظَة بَسّ. وِرِيقَك هَيِغْلِي على لِسَانَك.
+      heard: هتكون صحي كام لحظة بس وريئك هيغلي على لسانك
+      phones: h a t k u n s o ħ i k a m l a ħ z a b a s w r iː a k a j e r l i j a n a l i s eː n a k
+[4] P/Mohammed: ده حصل في تجربة بجد… بدلة واحد خرج منها الهوا.
+     take 1: bad=0 [] whisper=0.130 unheard=[] lively=11.0
+     take 2: bad=0 [] whisper=0.130 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.13 (2 takes)
+      say: دَه حَصَل فِي تَجْرُبَة بِجَدّ. بَدْلَة وَاحِد خَرَج مِنْهَا الهَوَا.
+      heard: ده حصل في تجربة بجد بدل واحد خرج منها الهوى
+      phones: d a ħ a s ɔ l f iː t a ɡ r u b a b i ɡ a d b a d l a w ɛ ħ e t x a r ɔ ɡ m i n h e l h aʊ
+TOTAL dur 19.42 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11164.52it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هخرج@0.00 | من@0.36 | السفينة@0.50 | كده@0.88 | من@1.28 | غير@1.46 | بدلة!@1.66
+l1 cut 0.33s flow=live nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.16 | زي@0.78 | ما@1.06 | بيقولوا@1.25 | في@1.73 | الأفلام.@1.81
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.36 | هموت؟!@1.02
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.40 | كام@0.76 | لحظة@0.92 | بس@1.30 | وريقك@1.69 | هيغلي@2.51 | على@2.89 | لسانك.@3.01
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.77 | واحد@2.29 | خرج@2.65 | منها@2.91 | الهوا.@3.19
+l5 cut 0.20s flow=protect nbad=0 pauses=0 | غاب@0.00 | عن@0.31 | الوعي@0.47 | ولما@0.95 | الهوا@1.51 | دخل@1.79 | البدلة،@2.05 | فتح@2.43 | عينه!@2.87
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.31 | بيفور؟!@1.63
+[FS/FS-A09] 22.25s 1334 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/FS-A09.mp4
