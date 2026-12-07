@@ -48,6 +48,10 @@ def check(code):
     for i, (_, t, o) in enumerate(ep["lines"]):
         probs += [f"line {i}: {p}" for p in MS.lint(t) + MS.lint(o.get("cap", ""))]
         probs += [f"line {i}: no verified Egyptian entry for '{w}'" for w in FT.missing_words(t)]
+        for tok in t.split():                # a feminine -ik written with kasra must have its own entry,
+            tok = "".join(ch for ch in tok if "\u0600" <= ch <= "\u06ff")   # never fall back to the masc -ak one
+            if tok.endswith("\u0650\u0643") and "\u0650\u0643" not in FT.lex_key(tok):
+                probs.append(f"line {i}: feminine '{tok}' would be voiced as masculine '{FT.lex_key(tok)}' (add a kasra entry)")
     for x in [mod.HEADER] + list(mod.SCREEN_TEXT):
         probs += [f"screen '{x}': {p}" for p in MS.lint(x)]
     if len(mod.SHOTS) != len(ep["lines"]) or len(mod.TRANS) != len(ep["lines"]):
