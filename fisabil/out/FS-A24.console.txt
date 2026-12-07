@@ -1,24 +1,43 @@
   [FS-A24] line 5: slip-prone word 'عليا' (failed 71% of 24 takes) - consider rewording
 [FS-A24] check OK (6 lines)
-[FS-A24] re-voicing only lines [3]
-  $ fisabil_vo.py FS-A24 8 3
-   line 0 E: vowels OK | words 0.065 | lively 15.9 | 2.2s
-   line 1 P: vowels OK | words 0.04 | lively 15.6 | 2.59s
-   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.64s
-   line 3 P: vowels [[2, 'وِالمُعَادْلَة', ['U->W (vowel heard as consonant)']]] | words 0.031 | lively 17.4 | 3.07s
-   line 4 P: vowels OK | words 0.116 | lively 19.3 | 3.6s
-   line 5 E: vowels OK | words 0.147 | lively 24.1 | 3.1s
-[FS-A24] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-A24 8 3
-   line 0 E: vowels OK | words 0.065 | lively 15.9 | 2.2s
-   line 1 P: vowels OK | words 0.04 | lively 15.6 | 2.59s
-   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.64s
-   line 3 P: vowels OK | words 0.2 | lively 14.9 | 3.07s
-   line 4 P: vowels OK | words 0.116 | lively 19.3 | 3.6s
-   line 5 E: vowels OK | words 0.147 | lively 24.1 | 3.1s
-  $ fs_words.py FS-A24
-  $ fs_story.py FS-A24 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A24/FS-A24.mp4
-  $ fs_story.py FS-A24 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A24/cover.png
-  $ fs_story.py FS-A24 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A24/qa_sheet.png
-[FS-A24] QA: 16.9s, -14.6 LUFS
-[FS-A24] done in 24.7 min
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25194.23it/s]
+   rescore line 0: 0 -> 1 [('لِطَاقَة', ['MSA q (Egyptian says a glottal stop)'])]
+   re-listen line 0 (large-v3-turbo): لو جسمي كله تحول لطاقة هعمل إيه؟
+   rescore line 0 words: 0.065 -> 0.032
+   re-listen line 1 (large-v3-turbo): هتنور مصر كلها حوالي 8 سنين
+   rescore line 1 words: 0.04 -> 0.0
+   re-listen line 2 (large-v3-turbo): أنا 8 سنين
+   re-listen line 3 (large-v3-turbo): أيوة ممكن والمعادلة دي بتفسر إزاي؟
+   rescore line 3 words: 0.2 -> 0.0
+   rescore line 4: 0 -> 1 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said'])]
+   re-listen line 4 (large-v3-turbo): عشان سرعا نور ضخمة قوي حتة صغيرة تنور بلد
+   rescore line 4 words: 0.116 -> 0.12
+   rescore line 5: 0 -> 1 [('فَاتُورِت', ['I->O (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])]
+   re-listen line 5 (large-v3-turbo): يعني فاتورة الكهرباء في بيتنا كان ممكن تبقى علي
+   rescore line 5 words: 0.147 -> 0.022
+[FS-A24] re-voicing only lines [0, 4, 5]
+  $ fisabil_vo.py FS-A24 8 0,4,5
+   line 0 E: vowels OK | words 0.032 | lively 20.5 | 2.2s
+   line 1 P: vowels OK | words 0.0 | lively 15.6 | 2.43s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.28s
+   line 3 P: vowels OK | words 0.0 | lively 14.9 | 2.86s
+   line 4 P: vowels [[1, 'سُرْعِت', ['extra vowel A']]] | words 0.0 | lively 15.0 | 3.8s
+   line 5 E: vowels [[8, 'عَلَيَّا', ['dropped A']]] | words 0.022 | lively 29.1 | 3.15s
+[FS-A24] lines [4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A24 8 4,5
+   line 0 E: vowels OK | words 0.032 | lively 20.5 | 2.2s
+   line 1 P: vowels OK | words 0.0 | lively 15.6 | 2.43s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.28s
+   line 3 P: vowels OK | words 0.0 | lively 14.9 | 2.86s
+   line 4 P: vowels [[1, 'سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']], [5, 'حِتَّة', ['A->U']]] | words 0.0 | lively 17.0 | 3.8s
+   line 5 E: vowels [[8, 'عَلَيَّا', ['dropped A']]] | words 0.125 | lively 21.9 | 3.13s
+[FS-A24] lines [4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A24 8 4,5
+   line 0 E: vowels OK | words 0.032 | lively 20.5 | 2.2s
+   line 1 P: vowels OK | words 0.0 | lively 15.6 | 2.43s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 1.28s
+   line 3 P: vowels OK | words 0.0 | lively 14.9 | 2.86s
+   line 4 P: vowels [[1, 'سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']]] | words 0.0 | lively 16.0 | 3.65s
+   line 5 E: vowels OK | words 0.125 | lively 19.5 | 3.12s
+[FS-A24] lines [4] not clean yet -> stop
+[FS-A24] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A24 fix
