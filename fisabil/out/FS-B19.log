@@ -104,3 +104,57 @@ l2 cut 0.16s flow=live nbad=0 pauses=0 | وإنت@0.00 | لسه@0.38 | نايم�
 l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | جسمي@0.30 | عرف@0.72 | الساعة@1.04 | كام؟!@1.48
 l4 cut 0.00s flow=edges nbad=0 pauses=0 | في@0.00 | تجربة،@0.10 | ناس@0.60 | عرفوا@0.60 | إن@1.22 | المنبه@1.34 | هيرن@1.82 | بدري@2.16 | فجسمهم@2.62 | سبقه@3.60 | بساعة!@4.04
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | جسمي@0.21 | عنده@0.53 | منبه@0.79 | وأنا@1.42 | دافعة@1.72 | فلوس@2.00 | في@2.32 | المنبه@2.44 | ده؟!@2.92
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9165.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7211.81it/s]
+[0] E/Mariam: بصحى قبل المنبه بشوية… كل يوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27523.21it/s]
+     take 1: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['extra vowel A']), ('voice', ["voice drift 0.56-1.96 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.7
+     take 2: bad=2 [('المُنَبِّه', ['U->A (unclear)', 'dropped I']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.071 unheard=[] lively=21.3
+     take 3: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['dropped U', 'dropped I']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.036 unheard=[] lively=24.7
+     take 4: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.071 unheard=[] lively=28.8
+     take 5: bad=3 [('المُنَبِّه', ['I->U (unclear)']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.243 unheard=[] lively=21.0
+     take 6: bad=5 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['I->U (unclear)']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['dropped U']), ('يُوم', ['dropped U'])] whisper=0.629 unheard=['يوم'] lively=25.7
+     take 7: bad=4 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['U->e (unclear)']), ('بِشُوَيَّة', ['dropped U']), ('voice', ["voice drift 1.38-1.91 s at 498 Hz = 2.44x Mariam's normal pitch (squeal)"])] whisper=0.036 unheard=[] lively=24.5
+     take 8: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.071 unheard=[] lively=14.6
+   => BEST bad=2 [(1, 'قَبْل', ['MSA q (Egyptian says a glottal stop)']), (3, 'بِشُوَيَّة', ['dropped U'])] whisper=0.071 (8 takes)  <-- CHECK
+      say: بصحى قَبْل المُنَبِّه بِشُوَيَّة. كُلّ يُوم!
+      heard: بصحى قبل المنبب شوية كل يوم
+      phones: b a s ħ a q q a b l i l m u n a b i b ʃ w a j a q u l i uː m
+TOTAL dur 18.7 s | lines with vowel issues: 1 | worst whisper 0.085
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8255.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7287.28it/s]
+[0] E/Mariam: بصحى قبل المنبه بشوية… كل يوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36994.96it/s]
+     take 1: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.207 unheard=[] lively=25.4
+     take 2: bad=2 [('المُنَبِّه', ['I->U (unclear)', 'article il- not said (ال dropped)']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.243 unheard=[] lively=24.8
+     take 3: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.071 unheard=[] lively=21.6
+     take 4: bad=3 [('المُنَبِّه', ['extra vowel A']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['dropped U'])] whisper=0.071 unheard=[] lively=26.0
+     take 5: bad=4 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['extra vowel A']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.107 unheard=[] lively=26.6
+     take 6: bad=4 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['U->I (unclear)']), ('بِشُوَيَّة', ['dropped U']), ('voice', ["voice drift 0.37-1.32 s at 139 Hz = 0.68x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.071 unheard=[] lively=25.4
+     take 7: bad=5 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['I->U (unclear)']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['dropped U']), ('يُوم', ['dropped U'])] whisper=0.286 unheard=['يوم'] lively=15.4
+     take 8: bad=4 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['U->e (unclear)']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.036 unheard=[] lively=24.9
+   => BEST bad=2 [(1, 'قَبْل', ['MSA q (Egyptian says a glottal stop)']), (3, 'بِشُوَيَّة', ['dropped U'])] whisper=0.071 (8 takes)  <-- CHECK
+      say: بَصْحَى قَبْل المُنَبِّه بشوية. كل يُوم!
+      heard: بصحى قبل المنبب شوية كل يوم
+      phones: b a s ħ a q a b l i l m u n a b i b ʃ w aː k u l l i uː m
+TOTAL dur 18.7 s | lines with vowel issues: 1 | worst whisper 0.085
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8935.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7076.38it/s]
+[0] E/Mariam: بصحى قبل المنبه بشوية… كل يوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21982.51it/s]
+     take 1: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.036 unheard=[] lively=25.4
+     take 2: bad=4 [('قَبْل', ['dropped A*']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.45-1.01 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.207 unheard=[] lively=31.4
+     take 3: bad=1 [('بِشُوَيَّة', ['dropped U'])] whisper=0.207 unheard=[] lively=23.0
+     take 4: bad=5 [('بَصْحَى', ['dropped A*']), ('المُنَبِّه', ['dropped U', 'dropped I']), ('بِشُوَيَّة', ['dropped U']), ('كُلّ', ['dropped U']), ('يُوم', ['dropped U'])] whisper=0.250 unheard=['يوم'] lively=26.7
+     take 5: bad=2 [('المُنَبِّه', ['U->A (unclear)', 'extra vowel A']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.071 unheard=[] lively=23.7
+     take 6: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('المُنَبِّه', ['U->e (unclear)']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.036 unheard=[] lively=22.9
+     take 7: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('بِشُوَيَّة', ['dropped U'])] whisper=0.071 unheard=[] lively=23.6
+     take 8: bad=1 [('voice', ["voice drift 0.50-1.33 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 unheard=[] lively=31.0
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.50-1.33 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 (8 takes)  <-- CHECK
+      say: بصحى قبل المُنَبِّه بِشُوَيَّة. كُلّ يوم!
+      heard: بصحى قبل المنبي بشوية كل يوم
+      phones: b a s ħ a ʔ a b l i l m u n a b i b i ʃ uː a j k u l l i j uː m
+TOTAL dur 18.67 s | lines with vowel issues: 1 | worst whisper 0.085
