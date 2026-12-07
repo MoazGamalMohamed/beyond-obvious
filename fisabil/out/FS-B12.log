@@ -285,3 +285,64 @@ l5 cut 0.20s flow=live nbad=0 pauses=0 | ولما@0.00 | تلمس@0.32 | معد�
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.28 | بطارية@0.38 | ماشية@0.80 | ومحدش@1.08 | بيشحن@1.60 | موبايله@2.02 | مني؟!@2.34
 [FS/FS-B12] 20.63s 1237 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B12/FS-B12.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5805.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 451/527 [00:00<00:00, 4501.46it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4746.63it/s]
+[0] E/Mariam: آه! الأوكرة كهربتني!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16882.49it/s]
+     take 1: bad=0 [] whisper=0.222 unheard=[] lively=29.7
+     take 2: bad=1 [('الأُوكْرَة', ['article il- not said (ال dropped)'])] whisper=0.056 unheard=[] lively=27.6
+     take 3: bad=0 [] whisper=0.056 unheard=[] lively=22.5
+     take 4: bad=0 [] whisper=0.222 unheard=[] lively=29.7
+     take 5: bad=0 [] whisper=0.222 unheard=[] lively=28.1
+     take 6: bad=1 [('آه', ['dropped A'])] whisper=0.222 unheard=[] lively=33.6
+     take 7: bad=1 [('آه', ['A->O'])] whisper=0.056 unheard=[] lively=26.9
+     take 8: bad=0 [] whisper=0.222 unheard=[] lively=31.2
+   => BEST bad=0 [] whisper=0.056 (8 takes)
+      say: آه! الأوكرة كَهْرَبِتْنِي!
+      heard: آه الأكرة كهربتني
+      phones: aː i l u k r a k a h r a b i t n iː
+[1] P/Mohammed: مش الأوكرة… ده إنت اللي متشحن.
+     take 1: bad=0 [] whisper=0.185 unheard=[] lively=15.9
+     take 2: bad=2 [('مِش', ['dropped I']), ('مِتْشِحِن', ['dropped I*'])] whisper=0.074 unheard=[] lively=15.7
+     take 3: bad=3 [('مِش', ['dropped I']), ('الأُوكْرَة', ['dropped U']), ('مِتْشِحِن', ['I->U (unclear)', 'I->A (unclear)', 'extra vowel A'])] whisper=0.037 unheard=[] lively=16.6
+     take 4: bad=0 [] whisper=0.037 unheard=[] lively=30.0
+   => BEST bad=0 [] whisper=0.037 (4 takes)
+      say: مش الأُوكْرَة. ده إِنْتَ اللي مِتْشِحِن.
+      heard: مش الأكرة ده انت اللي متشحن
+      phones: m i ʃ i l u k r d a i n t e l l i m i ʃ e h e n
+[3] E/Mariam: طب اشمعنى الشتا؟!
+     take 1: bad=0 [] whisper=0.067 unheard=[] lively=18.0
+     take 2: bad=2 [('إِشْمِعْنَى', ['I->A (unclear)']), ('الشِّتَا', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.067 unheard=[] lively=18.6
+     take 3: bad=1 [('إِشْمِعْنَى', ['I->A (unclear)'])] whisper=0.283 unheard=[] lively=29.4
+     take 4: bad=1 [('الشِّتَا', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.067 unheard=[] lively=29.1
+     take 5: bad=2 [('إِشْمِعْنَى', ['I->A (unclear)']), ('الشِّتَا', ['extra vowel A'])] whisper=0.483 unheard=[] lively=25.4
+     take 6: bad=3 [('طَب', ['dropped A*']), ('إِشْمِعْنَى', ['I->A (unclear)']), ('الشِّتَا', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.283 unheard=[] lively=15.9
+     take 7: bad=1 [('إِشْمِعْنَى', ['I->A (unclear)'])] whisper=0.067 unheard=[] lively=23.5
+     take 8: bad=3 [('طَب', ['dropped A*']), ('إِشْمِعْنَى', ['I->A (unclear)']), ('الشِّتَا', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.483 unheard=['اشمعني'] lively=21.5
+   => BEST bad=0 [] whisper=0.067 (8 takes)
+      say: طَب إِشْمِعْنَى الشِّتَا؟
+      heard: طب اش معنى الشتا؟
+      phones: t ɔ b i ʃ m eː n a ʃ ʃ i t a
+[5] P/Mohammed: ولما تلمس معدن… الشحنة كلها بتجري مرة واحدة.
+     take 1: bad=1 [('الشُّحْنَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.024 unheard=[] lively=13.5
+     take 2: bad=1 [('الشُّحْنَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=16.8
+     take 3: bad=1 [('الشُّحْنَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=11.8
+     take 4: bad=2 [('الشُّحْنَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('كُلَّهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=12.8
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=15.9
+     take 6: bad=1 [('الشُّحْنَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=13.0
+     take 7: bad=1 [('مَرَّة', ['A->U'])] whisper=0.000 unheard=[] lively=16.3
+     take 8: bad=1 [('كُلَّهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=14.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِلَمَّا تِلْمِس معدن. الشحنة كُلَّهَا بتجري مَرَّة وَاحْدَة.
+      heard: ولما تلمس معدن الشحنة كلها بتجري مرة واحدة
+      phones: w u n a m a t i l m i s m aː d e n i ʃ ʃ o x n a k u n l l a h ɛ b i t i ɡ r iː m o r r w a ħ d
+TOTAL dur 19.87 s | lines with vowel issues: 0 | worst whisper 0.093
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14712.96it/s]
+l0 cut 0.25s flow=live nbad=0 pauses=0 | آه!@0.00 | الأوكرة@0.48 | كهربتني!@0.94
+l1 cut 0.00s flow=gentle nbad=0 pauses=0 | مش@0.00 | الأوكرة@0.28 | ده@0.79 | إنت@1.33 | اللي@1.65 | متشحن.@1.85
+l2 cut 0.00s flow=raw nbad=0 pauses=2 | لما@0.00 | تمشي@0.36 | على@0.66 | السجادة،@0.76 | جسمك@1.30 | بيلم@2.08 | شحنات@2.40 | زي@2.94 | البطارية.@3.44
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | اشمعنى@0.24 | الشتا؟!@0.82
+l4 cut 0.00s flow=live nbad=0 pauses=0 | الهوا@0.00 | في@0.40 | الشتا@0.48 | ناشف@0.80 | فجسمك@1.28 | بيلم@2.06 | شحنات@2.40 | أكتر.@2.92
+l5 cut 0.00s flow=live nbad=0 pauses=0 | ولما@0.00 | تلمس@0.30 | معدن@0.64 | الشحنة@1.07 | كلها@1.95 | بتجري@2.29 | مرة@2.71 | واحدة.@3.03
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.28 | بطارية@0.38 | ماشية@0.76 | ومحدش@1.32 | بيشحن@1.86 | موبايله@2.24 | مني؟!@2.60
