@@ -22,6 +22,9 @@ FILM_DIR = os.environ.get("FILM_DIR", os.path.join(ROOT, "film"))
 GV = "https://graph-video.facebook.com/" + M.GV
 GRAPH = "https://graph.facebook.com/" + M.GV
 ONLY = os.environ.get("FILM", "").strip()
+MODE = os.environ.get("FB_MODE", "schedule").strip() or "schedule"     # schedule | list | delete
+DELETE_IDS = [x.strip() for x in os.environ.get("FB_DELETE", "").split(",") if x.strip()]
+CHECK_IDS = [x.strip() for x in os.environ.get("FB_CHECK", "").split(",") if x.strip()]
 
 
 def unix(iso):
@@ -67,6 +70,40 @@ def upload(pid, ptok, path, title, desc, when):
     return vid
 
 
+def page_videos(pid, ptok):
+    """Every video on the Page the token can see, scheduled (unpublished) ones included."""
+    out, url = [], "%s/%s/videos" % (GRAPH, pid)
+    params = {"access_token": ptok, "type": "uploaded", "limit": "100",
+              "fields": "id,title,published,scheduled_publish_time,created_time"}
+    for _ in range(5):
+        r = requests.get(url, params=params, timeout=60)
+        if r.status_code != 200:
+            M.log("  list failed:", r.status_code, r.text[:200]); break
+        d = r.json(); out += d.get("data", [])
+        url = (d.get("paging") or {}).get("next"); params = None
+        if not url: break
+    return out
+
+
+def video(vid, ptok):
+    r = requests.get("%s/%s" % (GRAPH, vid), params={"access_token": ptok,
+                     "fields": "id,title,published,scheduled_publish_time,created_time,status"}, timeout=60)
+    return r.json() if r.status_code == 200 else {"id": vid, "error": r.text[:200]}
+
+
+def live_match(pid, ptok, film):
+    """A video already on the Page with this film's title and slot (guards against a second upload
+    even when the state file is stale)."""
+    want = unix(film["publish_at"])
+    for v in page_videos(pid, ptok):
+        spt = v.get("scheduled_publish_time")
+        spt = int(spt) if isinstance(spt, (int, str)) and str(spt).isdigit() else (
+            unix(spt.replace("+0000", "Z")) if isinstance(spt, str) and spt.endswith("+0000") else None)
+        if v.get("title") == film["title"] and (spt is None or abs(spt - want) < 120):
+            return v
+    return None
+
+
 def extras(vid, ptok, srt, thumb):
     if srt and os.path.exists(srt):
         with open(srt, "rb") as f:
@@ -80,8 +117,48 @@ def extras(vid, ptok, srt, thumb):
         M.log("  thumbnail:", r.status_code, r.text[:200])
 
 
+def audit(sched):
+    """FB_MODE=list: show each film page's videos with this film's title (no changes)."""
+    for film in sched["films"]:
+        fb = film.get("fb")
+        if not fb or (ONLY and film["stem"] != ONLY): continue
+        os.environ["META_PAGE_ID"] = fb["page"]
+        pid, name, ptok, _ig = M.resolve()
+        hits = [v for v in page_videos(pid, ptok) if v.get("title") == film["title"]]
+        M.log("%s | %s | recorded %s | on the Page: %s" % (name, film["stem"], fb.get("facebook_video_id"),
+              json.dumps(hits)[:900]))
+        for vid in CHECK_IDS:
+            M.log("  check %s: %s" % (vid, json.dumps(video(vid, ptok))[:400]))
+
+
+def delete_dupes(sched):
+    """FB_MODE=delete with FB_DELETE=id,...: remove a scheduled DUPLICATE only. Each id must be an unpublished
+    video whose title equals a film's title, and must not be that film's recorded facebook_video_id."""
+    bad = 0
+    for vid in DELETE_IDS:
+        done = False
+        for film in sched["films"]:
+            fb = film.get("fb")
+            if not fb: continue
+            os.environ["META_PAGE_ID"] = fb["page"]
+            pid, name, ptok, _ig = M.resolve()
+            v = video(vid, ptok)
+            if v.get("title") != film["title"]: continue
+            if vid == fb.get("facebook_video_id") or v.get("published"):
+                M.log("REFUSE %s: it is the recorded copy or already public" % vid); bad += 1; done = True; break
+            r = requests.delete("%s/%s" % (GRAPH, vid), params={"access_token": ptok}, timeout=60)
+            M.log("delete %s (%s, duplicate of %s): %s %s" % (vid, film["stem"], fb.get("facebook_video_id"),
+                  r.status_code, r.text[:200]))
+            bad += r.status_code != 200; done = True; break
+        if not done:
+            M.log("REFUSE %s: not a duplicate of any film in the schedule" % vid); bad += 1
+    sys.exit(1 if bad else 0)
+
+
 def main():
     sched = json.load(open(SCHED, encoding="utf-8"))
+    if MODE == "list": return audit(sched)
+    if MODE == "delete": return delete_dupes(sched)
     bad = 0
     for film in sched["films"]:
         fb = film.get("fb")
@@ -95,6 +172,12 @@ def main():
         pid, name, ptok, _ig = M.resolve()
         if pid != fb["page"]:
             M.log("ABORT page mismatch:", pid, "!=", fb["page"]); bad += 1; continue
+        hit = live_match(pid, ptok, film)
+        if hit:
+            M.log("skip (already on the Page, recording it):", film["stem"], hit["id"])
+            fb["facebook_video_id"] = hit["id"]
+            fb["facebook_url"] = "https://www.facebook.com/%s/videos/%s" % (pid, hit["id"])
+            json.dump(sched, open(SCHED, "w", encoding="utf-8"), indent=1, ensure_ascii=False); continue
         mp4 = os.path.join(FILM_DIR, film["stem"] + ".mp4")
         if not os.path.exists(mp4):
             M.log("MISSING", mp4); bad += 1; continue

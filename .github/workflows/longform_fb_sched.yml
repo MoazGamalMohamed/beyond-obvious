@@ -14,6 +14,14 @@ on:
         description: "Only this film stem (blank = every pending film)"
         required: false
         default: ""
+      mode:
+        description: "schedule | list (audit the Pages, no changes) | delete (remove the duplicate ids in 'ids')"
+        required: false
+        default: "schedule"
+      ids:
+        description: "Video ids: to check (list) or to delete (delete; duplicates only, never the recorded copy)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,6 +38,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-10eaga    # the branch HEAD, not the triggering commit: a queued run must see ids recorded meanwhile
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -38,8 +48,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           FILM: ${{ github.event.inputs.film }}
+          MODE: ${{ github.event.inputs.mode }}
         run: |
           mkdir -p film
+          if [ -n "$MODE" ] && [ "$MODE" != "schedule" ]; then echo "mode $MODE: no download"; exit 0; fi
           python - <<'PY' > pending.txt
           import json, os
           only = os.environ.get("FILM", "").strip()
@@ -59,6 +71,9 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FILM_DIR: film
           FILM: ${{ github.event.inputs.film }}
+          FB_MODE: ${{ github.event.inputs.mode }}
+          FB_DELETE: ${{ github.event.inputs.mode == 'delete' && github.event.inputs.ids || '' }}
+          FB_CHECK: ${{ github.event.inputs.mode == 'list' && github.event.inputs.ids || '' }}
         run: python studio_longform/publish/fb_longform.py
       - name: Save state
         if: always()
