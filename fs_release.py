@@ -11,6 +11,7 @@ A short is VERIFIED when (1) fisabil's voice gate has no complaint about any lin
 (lexicon, construct, heavy letters, native-speech check, pauses) and (2) its render was committed after its voice
 data (the mp4 is from these takes, not an older build).
 """
+import hashlib
 import datetime, json, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -109,6 +110,9 @@ def release_youtube(ver, now):
     hp = os.path.join(YT_DIR, "fs_yt_held.json")
     ys, state = json.load(open(yp, encoding="utf-8")), json.load(open(st))
     held = json.load(open(hp)) if os.path.exists(hp) else {}
+    pp = os.path.join(YT_DIR, "fs_yt_voicedrift_hold.json")     # verified uploads pulled after release
+    pulled = json.load(open(pp)) if os.path.exists(pp) else {}
+    shas = {}
     import fs_schedule as S
     n = 0
     for c, r in sorted(ver.items(), key=lambda kv: kv[1]["when"]):
@@ -117,8 +121,16 @@ def release_youtube(ver, now):
             continue
         vf = c + ".mp4"
         h = held.get(c, {})
+        sha = hashlib.sha256(open(r["mp4"], "rb").read()).hexdigest()
+        shas[c] = sha
         if h.get("replaced_by"):
-            continue                                            # already replaced by a verified upload
+            pulled_now = pulled.get(c, {}).get("id") == h["replaced_by"]
+            if not pulled_now and h.get("sha", sha) == sha:  # already replaced by this verified render
+                h["sha"] = sha
+                held[c] = h
+                continue
+            # the verified upload was pulled (e.g. voice drift) or the render changed: upload the new one
+            h.setdefault("superseded", []).append(h.pop("replaced_by"))
         if vf in state["uploaded"]:
             h.setdefault("id", state["uploaded"][vf])
             h["replaced_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -145,6 +157,7 @@ def release_youtube(ver, now):
             vid = state["uploaded"].get(c + ".mp4")
             if vid and c in held and held[c].get("id") != vid:
                 held[c]["replaced_by"] = vid
+                held[c]["sha"] = shas.get(c)
         json.dump(held, open(hp, "w"), indent=1)
 
 
