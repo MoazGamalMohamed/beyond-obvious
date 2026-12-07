@@ -66,4 +66,11 @@ ERRORS = [
     ("2026-12-07", "Pause after a full sentence flagged as too long at 0.45 s; raw takes shipped with no pause after !",
      "up to 0.6 s allowed after ؟ . ! …; the minimum pause is inserted on every shipped variant",
      "fs_pause_audit.SENT_MAX, fs_words"),
+    ("2026-12-07", "Voice failed in every take: قلب/لزقت with MSA q, ضايع (i lost), هعيش, الشمس/القطة/المتهم at a "
+     "line start (article dropped), الدم after a vowel, ده after إزاي؟!", "lines reworded (حطيت خوذتك, للشمس؟, "
+     "هكسب وقت كتير, من الدور العاشر؟!, هسكن, دمك, دي بتلف, السكر بريء… والحفلة هي السبب); avoid تضييع (48/48 takes failed)",
+     "eps/*.py, slip_stats.json"),
+    ("2026-12-07", "A line that passed raw but failed after trimming was never re-recorded, so it failed every fix pass",
+     "lines failing only on the shipped audio (phonemes, unheard word, pauses) get new takes, up to two rounds",
+     "fs_make.words_and_pauses"),
 ]

@@ -207,15 +207,23 @@ def gate_pre_words(code):
             and not r.startswith("pause problem")}         # pauses are redone by fs_words first, takes only if still bad
 
 
+POST_FAIL = ("pause problem", "pronunciation after tightening", "final audio:")
+
+
 def words_and_pauses(code, takes, log):
-    """word times + trimming; a line whose shipped audio still has an audible gap inside a sentence gets new takes
-    right away (the pause audit is part of the gate, so it would refuse the render anyway)."""
+    """word times + trimming; a line whose SHIPPED audio fails (an audible gap inside a sentence, a vowel or word the
+    checks no longer hear after trimming) gets new takes right away, up to two rounds (Dec 7: such lines used to keep
+    the same take forever, because only lines failing on the raw take were re-recorded)."""
     sh(PY + ["fs_words.py", code], log)
-    pz = sorted(i for i, r in gate(code).items() if r.startswith("pause problem"))
-    if pz:
-        print(f"[{code}] lines {pz} keep an audible pause inside a sentence after trimming -> new takes")
-        voice_lines(code, pz, takes, log)
-        sh(PY + ["fs_words.py", code], log)
+    for _rnd in range(2):
+        pz = sorted(i for i, r in gate(code).items() if r.startswith(POST_FAIL))
+        if not pz:
+            return
+        print(f"[{code}] lines {pz} fail on the shipped (trimmed) audio -> new takes")
+        try:
+            voice_lines(code, pz, takes, log)
+        finally:
+            sh(PY + ["fs_words.py", code], log)
 
 
 def make(code, what="all", takes=8):

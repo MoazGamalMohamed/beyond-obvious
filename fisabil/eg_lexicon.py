@@ -16,6 +16,9 @@ Rules learnt the hard way:
 # utterances, HF Rabe3/egyptian-arabic-tts-diacritized), Dec 7 audit (fs_ref_audit.py)
 LEX = {
     "هنموت": ("هَنْمُوت", "we will die (of)", "author"),
+    "هكسب": ("هَكْسَب", "I will gain", "author"), "هسكن": ("هَسْكُن", "I will live (reside)", "author"),
+    "دمك": ("دَمَّك", "your blood", "author"), "بريء": ("بَرِيء", "innocent", "author"),
+    "والحفلة": ("وِالحَفْلَة", "and the party", "author"),
     # ---- moaz's corrections (2026-12-05) ----
     "نَفَس":   ("نَفَس", "breath", "moaz"),
     "النَّفَس": ("النَّفَس", "the breath", "moaz"),
