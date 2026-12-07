@@ -6,14 +6,7 @@ name: WL fetch images (coverage check)
 # Uploads the resolved JPGs + credits as artifact "wl-media" to commit back.
 
 on:
-  workflow_dispatch:
-  push:
-    branches: ["claude/project-thread-10eaga"]
-    paths:
-      - ".github/workflows/wl_fetch.yml"
-      - "studio_longform/fetch_media.py"
-      - "studio_longform/fetch_toon_media.py"
-      - "studio_longform/lf_script.py"
+  workflow_dispatch:     # manual only (the Long-form render workflow fetches per topic)
 
 jobs:
   fetch:

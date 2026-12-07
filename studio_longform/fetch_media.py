@@ -16,7 +16,7 @@ Idempotent: skips images already cached.
 import os, sys, json, time, hashlib, io
 import requests
 from PIL import Image
-from lf_script import SCRIPT
+from lf_topic import queries
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEDIA = os.path.join(HERE, "assets", "media")
@@ -290,9 +290,10 @@ def fetch_one(query, src):
 
 def main():
     want = {}
-    for d in SCRIPT:
-        q = d.get("img")
-        if q: want[(q, d.get("src", "auto"))] = slug(q)
+    for q, src in queries():
+        if q.startswith("clip:"):
+            continue                       # moving footage is fetched by fetch_clips.py
+        want[(q, src)] = slug(q)
     print(f"{len(want)} unique images to ensure", flush=True)
     credits = {}
     cfile = os.path.join(MEDIA, "credits.json")

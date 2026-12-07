@@ -118,8 +118,10 @@ def vignette(c, strength=0.5):
     c.set_source(rg); c.paint()
 
 # ---------------------------------------------------------------- overlays
+BRAND = "WHAT IF LAB"     # set per film by build.py (never mixes brands)
+
 def watermark(c):
-    text(c, "WHAT IF LAB", W - 56, 72, 30, HEAD, (*INK, 0.5), align="r", track=3)
+    text(c, BRAND, W - 56, 72, 30, HEAD, (*INK, 0.5), align="r", track=3)
 
 def progressbar(c, frac, chapters, active):
     y = H - 42; x0, x1 = 60, W - 60
@@ -182,6 +184,7 @@ def fmt(v, kind="comma"):
     if kind == "year": return f"{int(round(v)):,}"
     if kind == "plus": return f"{int(round(v)):,}+"
     if kind == "comma": return f"{int(round(v)):,}"
+    if kind == "dec1": return f"{v:.1f}"
     return str(v)
 
 def counter(c, value, cx, cy, size, lt, dur, kind="comma", suffix="", rgba=INK, font=DISP):

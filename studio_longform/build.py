@@ -14,17 +14,22 @@ import lf_toon as tn            # clear flat-design scenes (approved look) — e
 import lf_score as mus
 import lf_media as med
 from lf_core import W, H, FPS, SR, clamp, prog, ease, ease_out, ease_in, lerp
-from lf_script import SCRIPT, CHAPTERS, TITLE
+from lf_topic import T, shots as beat_shots, queries as topic_queries
+import lf_math
+SCRIPT, CHAPTERS, TITLE = T.SCRIPT, T.CHAPTERS, T.TITLE
+CINE = bool(getattr(T, "CINEMATIC", False))      # depth parallax + multi-shot + grain
+sc.BRAND = getattr(T, "BRAND", "WHAT IF LAB")
+sc.PAL.update({k: tuple(sc._rgb(x) for x in v) for k, v in getattr(T, "PAL", {}).items()})
 
-VOICE = os.environ.get("LF_VOICE", "bm_george")
-SPEED = float(os.environ.get("LF_SPEED", "0.90"))
+VOICE = os.environ.get("LF_VOICE") or getattr(T, "VOICE", "bm_george")
+SPEED = float(os.environ.get("LF_SPEED") or getattr(T, "SPEED", 0.90))
 GAP = 0.5
 CH_GAP = 1.4
 XFADE = 0.45                     # smooth cross-dissolve between beats (no sharp cuts)
 FADE_IN = 0.6                    # ease up from black at the very start
 FADE_OUT = 0.9                   # ease down to black at the very end
 OUT = os.path.join(core.ROOT, "out")
-SLUG = "WhatIfLab_If_Every_Human_Vanished"
+SLUG = getattr(T, "SLUG", "WhatIfLab_If_Every_Human_Vanished")
 CH_INDEX = {k: i for i, (k, _) in enumerate(CHAPTERS)}
 
 # ---------------------------------------------------------------- layout
@@ -78,6 +83,17 @@ def label_chip(c, s, key, lt):
     c.rectangle(x, y - 34, 6, 50); c.fill()
     sc.text(c, s, x + 24, y, 26, sc.HEAD, (*sc.INK, a), track=3)
 
+def doc_caption(c, s, key, lt):
+    """Documentary lower third: small caps fact tag with an accent bar (no slide-style title)."""
+    a = ease_out(prog(lt, 0.4, 1.1))
+    acc = sc.pal(key)[1]
+    x, y = 96, H - 128
+    g = cairo.LinearGradient(0, H - 260, 0, H)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55 * a)
+    c.set_source(g); c.rectangle(0, H - 260, W, 260); c.fill()
+    c.set_source_rgba(acc[0], acc[1], acc[2], 0.95 * a); c.rectangle(x, y - 40, 6, 52); c.fill()
+    sc.text(c, s.upper(), x + 24 + 14 * (1 - a), y, 38, sc.HEAD, (*sc.INK, a), track=3)
+
 def lower_text(c, d, key, lt, y=812):
     acc = sc.pal(key)[1]
     fy = math.sin(lt * 0.9) * 5           # gentle continuous float so held text breathes
@@ -97,10 +113,14 @@ def draw_scene(c, seg, lt):
     if scene == "chapter":
         draw_chapter_card(c, d, lt, key); return
 
-    photo = med.has(d.get("img", ""))
+    qs = [q for q in beat_shots(d) if med.has(q)]
+    photo = bool(qs)
     if photo:
-        # real free-licensed image carries the beat; vector scene is the fallback
-        med.draw_photo(c, d["img"], lt, dur, seed=seed)
+        # real free-licensed image(s) carry the beat; vector scene is the fallback
+        if CINE:
+            med.draw_shots(c, qs, lt, dur, seed=seed)
+        else:
+            med.draw_photo(c, qs[0], lt, dur, seed=seed)
         med.grade(c, key)
     else:
         space = scene in ("voyager", "radio", "earth", "moon")
@@ -160,6 +180,21 @@ def draw_scene(c, seg, lt):
             else:
                 sc.vignette(c, 0.22)
             lower_text(c, d, key, lt, y=H * 0.44)
+    elif scene == "shot":
+        # pure footage / photography: the picture carries the line, no slide text
+        if d.get("cap"):
+            doc_caption(c, d["cap"], key, lt)
+    elif scene == "equation":
+        # typeset equation (Computer Modern) on a dimmed frame, eases up into place
+        c.set_source_rgba(0, 0, 0, 0.58 if photo else 0.25); c.paint()
+        es = lf_math.surface(d["tex"])
+        ew, eh = es.get_width(), es.get_height()
+        k = min(1.0, d.get("eqw", 1300) / ew, 330 / eh)
+        a = ease_out(prog(lt, 0.15, 0.85))
+        c.save(); c.translate(W / 2 - ew * k / 2, H * 0.40 - eh * k / 2 + 24 * (1 - a)); c.scale(k, k)
+        c.set_source_surface(es, 0, 0); c.paint_with_alpha(a); c.restore()
+        if d.get("title") or d.get("sub"):
+            lower_text(c, d, key, lt, y=H * 0.40 + eh * k / 2 + 70)
     elif scene == "stat":
         # big animated number, centered
         if "num" in d and d["num"]:
@@ -240,6 +275,8 @@ def frames(segs, total, nframes):
             mc.set_source_surface(scn, 0, 0); mc.paint_with_alpha(ease(clamp(lt / XFADE, 0, 1)))
         else:
             mc.set_source_surface(scn, 0, 0); mc.paint()
+        if CINE:
+            med.grain(mc, f)
         # global overlays (not on branded cards)
         if seg["d"]["scene"] != "chapter":
             ci = CH_INDEX[seg["ch"]]
@@ -307,6 +344,12 @@ def write_upload(segs, total, path):
     chap_lines = []
     for k, title in CHAPTERS:
         if k in cs: chap_lines.append(f"{ts(cs[k])} {title}")
+    if hasattr(T, "DESC"):
+        desc = (f"{TITLE} | {getattr(T, 'BRAND_NAME', 'What If Lab')}\n\n{T.DESC.strip()}\n\nCHAPTERS\n"
+                + "\n".join(chap_lines)
+                + "\n\nMusic: original score, composed and synthesised for this film (royalty-free).\n"
+                + image_credits_block() + "\n" + getattr(T, "TAGS", "") + "\n")
+        open(path, "w").write(desc); return
     desc = f"""{TITLE} | What If Lab
 
 Every human being vanishes in an instant. No apocalypse, no bodies — just gone. This is what happens to Earth next, from the first hour to a billion years later, and the one thing we made that outlives the planet itself.
@@ -331,11 +374,21 @@ def image_credits_block(limit=60):
         cr = json.load(open(cfile))
     except Exception:
         return ""
+    used = {med.slug(q) for q, _ in topic_queries()}
     seen, lines = set(), []
-    for v in cr.values():
+    for k_, v in cr.items():
+        if k_ not in used: continue
         a = (v.get("attribution") or "").strip().replace("\n", " ")
         if a and a not in seen:
             seen.add(a); lines.append("• " + a)
+    ccf = os.path.join(med.CLIPS, "credits.json")
+    if os.path.exists(ccf):
+        cc = json.load(open(ccf))
+        for q, _ in topic_queries():
+            if med.is_clip(q):
+                a = cc.get(med.clip_spec(q)[0], "")
+                if a and a not in seen:
+                    seen.add(a); lines.append("• " + a)
     if not lines:
         return ""
     head = "\nIMAGE CREDITS (all free for commercial use + modification):"
@@ -348,7 +401,15 @@ def _thumb_photo(c, query, TW, TH):
         return False
     try:
         from PIL import Image
-        im = Image.open(med.path_for(query)).convert("RGB")
+        if med.is_clip(query):
+            import subprocess, tempfile
+            key, st, _r = med.clip_spec(query)
+            tmp = os.path.join(tempfile.gettempdir(), "lf_thumb.png")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-i", med.clip_path(key),
+                            "-frames:v", "1", tmp], check=True)
+            im = Image.open(tmp).convert("RGB")
+        else:
+            im = Image.open(med.path_for(query)).convert("RGB")
         iw, ih = im.size
         scale = max(TW / iw, TH / ih)
         nw, nh = int(iw * scale + 0.5), int(ih * scale + 0.5)
@@ -368,6 +429,20 @@ def make_thumb(path):
     TW, TH = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, TW, TH)
     c = cairo.Context(s)
+    th = getattr(T, "THUMB", None)
+    if th:
+        if not _thumb_photo(c, th.get("img", ""), TW, TH):
+            c.set_source_rgb(0.04, 0.06, 0.1); c.paint()
+        g = cairo.LinearGradient(0, 0, TW * 0.75, 0)          # left-side scrim keeps type readable
+        g.add_color_stop_rgba(0, 0, 0, 0, 0.78); g.add_color_stop_rgba(1, 0, 0, 0, 0.0)
+        c.set_source(g); c.paint()
+        lines = th.get("lines", [])
+        y0 = 360 - (len(lines) - 1) * 72
+        for i, (ln, col) in enumerate(lines):
+            sc.text(c, ln, 70, y0 + i * 150, th.get("size", 128), sc.DISP, sc._rgb(col), align="l")
+        if th.get("sub"):
+            sc.text(c, th["sub"], 74, 665, 40, sc.BODY, (0.75, 0.8, 0.88), align="l")
+        s.write_to_png(path); return
     if _thumb_photo(c, "earth at night city lights from space", TW, TH):
         c.set_source_rgba(0, 0, 0, 0.42); c.rectangle(0, 0, TW, TH); c.fill()   # grade for type
     else:
@@ -407,9 +482,9 @@ def main():
         write_srt(segs, os.path.join(OUT, SLUG + ".en.srt"))
         write_upload(segs, total, os.path.join(OUT, SLUG + "_upload.txt"))
         make_thumb(os.path.join(OUT, SLUG + "_thumb.png"))
-        cr = os.path.join(med.MEDIA, "CREDITS.txt")
-        if os.path.exists(cr):
-            open(os.path.join(OUT, SLUG + "_CREDITS.txt"), "w").write(open(cr).read())
+        blk = image_credits_block(limit=10 ** 6)
+        if blk:
+            open(os.path.join(OUT, SLUG + "_CREDITS.txt"), "w").write(blk.strip() + "\n")
     sz = os.path.getsize(out_mp4) / 1e6
     print(f"DONE {out_mp4} ({sz:.1f} MB)", flush=True)
 
