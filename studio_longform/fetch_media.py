@@ -277,6 +277,23 @@ PINNED = {
     "antarctica ice sheet": {"nasa": "GSFC_20171208_Archive_e000911", "title": "Mountain Peaks", "creator": "NASA"},
     "olivine crystals mantle mineral": {"nasa": "PIA16218", "title": "Olivine on Earth", "creator": "NASA"},
     "mantle model cutaway globe": {"file": "Mantle model at American Museum of Natural History.jpg", "creator": "Vicpeters", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    # ---- Beyond Obvious, "Einstein Is in Your Pocket" (picked from find_candidates contact sheets, Dec 7) ----
+    "gps satellite in orbit": {"file": "Navstar-2F.jpg", "creator": "USAF", "license": "Public domain", "license_url": ""},
+    "fiber optic light abstract": {"file": "Fiber Optical Cable.jpg", "creator": "Bquast", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "hands held apart measuring gesture": {"file": "Ruler - Wooden; Why no \"Inches\" label? (2606645766).jpg", "creator": "Biking Nikon Maui", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "albert einstein blackboard": {"file": "Einstein Blackboard Exploitable template.jpg", "creator": "Associated Press", "license": "Public domain", "license_url": ""},
+    "person standing up from chair": {"file": "Kondiaronk Belvedere, Montreal city, Canada.jpg", "creator": "Wilfredo Rodríguez (Wilfredor)", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "feet standing on floor shoes": {"file": "White sneakers on asphalt (Unsplash).jpg", "creator": "Nadine Shaabana", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "gps satellite launch rocket": {"file": "GPS III SV 2 Launch (190822-F-ZZ999-101).jpg", "creator": "Jeff Spotts, U.S. Air Force", "license": "Public domain", "license_url": ""},
+    "rocket launch night": {"file": "GENERAL VIEW OF ATLAS E-F LAUNCHER AT SLC-3W FROM ITS SOUTHWEST CORNER. SOUTH FACE OF ERECT UMBILICAL MAST IN BACKGROUND. - Vandenberg Air Force Base, Space Launch Complex 3, HAER CAL,42-LOMP,1C-59.tif", "creator": "Sgt. Louis Briscese (HAER)", "license": "Public domain", "license_url": ""},
+    "smartphone gps location screen": {"file": "Smartphone mounted on car dashboard during a drive in a modern vehicle with a focus on navigation use.jpg", "creator": "Shixart1985", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "gold ring jewelry closeup": {"file": "Antique Gold Lapis Lazuli Ring.jpg", "creator": "DSF Antique Jewelry", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "gold bars": {"file": "Gold bullion bars.jpg", "creator": "Stevebidmead", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "gold nugget": {"file": "Gold nugget (Australia) 4 (16848647509).jpg", "creator": "James St. John", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "liquid mercury metal droplets": {"file": "Mercury escaped.jpg", "creator": "Tavo Romann", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "car battery engine bay": {"file": "Auto mechanic checking old car battery voltage.jpg", "creator": "Shixart1985", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "power grid transmission lines sunset": {"file": "Transmission Lines at Sunset.jpg", "creator": "Kkiefuik", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "city street aerial view traffic": {"file": "Skyscrapers and traffic in city (Unsplash).jpg", "creator": "Alexander Pidgeon", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
 }
 
 def pinned(query):
@@ -296,15 +313,16 @@ def pinned(query):
         except Exception as e:
             print("  pinned NASA failed", p["nasa"], e)
         return None
-    url = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
-           + requests.utils.quote(p["file"]) + "?width=1920")
-    for _ in range(5):
+    base = "https://commons.wikimedia.org/wiki/Special:FilePath/" + requests.utils.quote(p["file"])
+    # standard thumbnail widths are usually already cached at the CDN; rotate through them when rate-limited
+    for k in range(8):
+        url = base + "?width=" + ("1920", "2560", "1600", "2048")[k % 4]
         try:
             r = SESS.get(url, timeout=40)
         except Exception:
             time.sleep(6); continue
         if r.status_code == 429:
-            time.sleep(15); continue
+            time.sleep(10 + 5 * k); continue
         if r.ok and _ok_image(r.content):
             title = "File:" + p["file"]
             lic = p["license"]
@@ -322,6 +340,9 @@ def fetch_one(query, src):
     got = pinned(query)
     if got:
         return got
+    if query in PINNED:          # never fall back to an unvetted search for a hand-picked beat
+        print("  pinned file unavailable right now:", query, flush=True)
+        return None
     for fn in ORDER.get(src, ORDER["auto"]):
         try:
             got = fn(query)

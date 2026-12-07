@@ -189,7 +189,7 @@ SCRIPT = [
       imgs=["gps satellite launch rocket"]),
     S("million", "shot",
       "Not everyone believed it would be needed. When the first atomic clock went into orbit in 1977, on a test satellite called NTS-2, the correction was left switched off for about three weeks, just to see.",
-      cap="NTS-2 · 1977", imgs=["rocket launch night"], src="nasa"),
+      cap="NTS-2 launched from this pad · 1977", imgs=["rocket launch night"]),
     S("million", "shot",
       "The clock ran fast, by almost exactly what Einstein predicted. They switched the correction on, and it has been on ever since.",
       cap="Measured vs predicted: within 1%", imgs=["clip:gnss_all@60"]),
