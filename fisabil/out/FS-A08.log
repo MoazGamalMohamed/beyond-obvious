@@ -407,3 +407,57 @@ l3 cut 0.00s flow=live nbad=0 pauses=0 | بس؟!@0.00 | ده@0.56 | إحنا@0.9
 l4 cut 0.16s flow=tight nbad=0 pauses=0 | الأرض@0.00 | أتقل@0.41 | مننا@0.73 | بكتير@0.99 | أوي@1.29 | المصيبة@1.68 | بقى@2.58 | بعد@3.00 | النطة.@3.22
 l5 cut 0.00s flow=raw nbad=0 pauses=0 | تمن@0.00 | مليار@0.40 | واحد@0.76 | في@1.14 | حتة@1.32 | واحدة@1.78 | هيروّحوا@2.22 | إزاي؟@3.06
 l6 cut 0.00s flow=live nbad=2 pauses=1 | يا@0.00 | خبر!@0.62 | ده@0.88 | إحنا@0.88 | هنموت@1.10 | من@1.44 | الزحمة!@1.58
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 22948.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13068.99it/s]
+[6] E/Mariam: يا لهوي! هنموت كلنا من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37038.11it/s]
+     take 1: bad=2 [('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.17-0.58 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.7
+     take 2: bad=1 [('voice', ["voice drift 0.16-0.53 s at 109 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.4
+     take 3: bad=2 [('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.19-0.58 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.7
+     take 4: bad=2 [('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.62 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=28.4
+     take 5: bad=4 [('كُلِّنَا', ['extra vowel A']), ('مِن', ['dropped I']), ('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.93 s at 107 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.2
+     take 6: bad=2 [('كُلِّنَا', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.036 unheard=[] lively=34.2
+     take 7: bad=3 [('كُلِّنَا', ['extra vowel A']), ('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.59 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=28.7
+     take 8: bad=4 [('هَنْمُوت', ['extra vowel A']), ('كُلِّنَا', ['I->A (unclear)']), ('مِن', ['dropped I']), ('voice', ["voice drift 0.18-0.52 s at 105 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=28.4
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.16-0.53 s at 109 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَا لَهْوِي! هَنْمُوت كُلِّنَا مِن الزحمة!
+      heard: يا لهوي هنموت كلنا من الزحمة
+      phones: j a r a h uː ħ a n m u t k u l i n a m i n i z z a ħ m a
+TOTAL dur 18.77 s | lines with vowel issues: 1 | worst whisper 0.043
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16632.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 14007.06it/s]
+[6] E/Mariam: يا لهوي! هنموت كلنا من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 62399.47it/s]
+     take 1: bad=1 [('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=25.0
+     take 2: bad=1 [('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=30.9
+     take 3: bad=3 [('كُلِّنَا', ['dropped I']), ('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.91 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.1
+     take 4: bad=2 [('مِن', ['dropped I']), ('voice', ["voice drift 0.22-0.65 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=30.6
+     take 5: bad=3 [('مِن', ['dropped I']), ('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.20-0.61 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=33.6
+     take 6: bad=4 [('لَهْوِي', ['extra vowel U']), ('كُلِّنَا', ['I->A (unclear)', 'extra vowel A']), ('مِن', ['dropped I']), ('voice', ["voice drift 0.18-0.62 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.4
+     take 7: bad=4 [('كُلِّنَا', ['dropped I']), ('مِن', ['dropped I']), ('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.58 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.0
+     take 8: bad=2 [('مِن', ['dropped I']), ('voice', ["voice drift 0.17-0.60 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=21.2
+   => BEST bad=1 [(5, 'الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَا لَهْوِي! هَنْمُوت كُلِّنَا من الزَّحْمَة!
+      heard: يا لهوي هنموت كلنا من الزحمة
+      phones: j a l a h u ħ a n m u t k u l i n a m i z a ħ m a
+TOTAL dur 18.77 s | lines with vowel issues: 1 | worst whisper 0.043
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 17009.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13153.53it/s]
+[6] E/Mariam: يا لهوي! هنموت كلنا من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44639.30it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.17-0.97 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.8
+     take 2: bad=3 [('كُلِّنَا', ['dropped U', 'dropped I']), ('مِن', ['dropped I']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=29.9
+     take 3: bad=3 [('هَنْمُوت', ['dropped A']), ('مِن', ['dropped I']), ('voice', ["voice drift 0.18-0.73 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['هنموت'] lively=28.8
+     take 4: bad=1 [('voice', ["voice drift 0.18-0.62 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.5
+     take 5: bad=2 [('كُلِّنَا', ['extra vowel A']), ('voice', ["voice drift 0.22-0.97 s at 135 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.1
+     take 6: bad=2 [('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.20-0.67 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.5
+     take 7: bad=2 [('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.19-0.58 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.218 unheard=[] lively=27.3
+     take 8: bad=5 [('هَنْمُوت', ['extra vowel A']), ('كُلِّنَا', ['dropped I']), ('مِن', ['dropped I']), ('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.19-0.61 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.2
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.17-0.97 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَا لَهْوِي! هَنْمُوت كُلِّنَا مِن الزَّحْمَة!
+      heard: يا لهوي هنموت كلنا من الزحمة
+      phones: j a l a h uː ħ a n m u d k u l i n a m i n i z z a χ m a
+TOTAL dur 18.77 s | lines with vowel issues: 1 | worst whisper 0.043
