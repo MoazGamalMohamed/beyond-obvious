@@ -42,11 +42,18 @@ def kokoro():
     return _kokoro
 
 
+try:
+    from speakable import speakable
+except ImportError:   # older copies of the pipeline
+    def speakable(t, engine="kokoro"):
+        return t.replace("\u2014", ", ").replace("\u2026", "...")
+
+
 def tts(who, text, speed=None):
     """Synthesize one line (cached). Returns float32 mono @ SR, trimmed."""
     c = CAST[who]
     sp = speed or c["speed"]
-    say = text.replace("—", ", ").replace("…", "...")
+    say = speakable(text)   # abbreviations, units, emphasis caps said the way a person says them
     key = hashlib.sha1(f"{c['voice']}|{sp}|{say}".encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, key + ".wav")
