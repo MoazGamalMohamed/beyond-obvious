@@ -518,7 +518,7 @@ def food(c, kind, x, y, s=1.0):
 def panel(c, x0, y0, w, h, a, tag=None, dark=False, tagcol=None):
     if a <= 0: return
     rrect(c, x0, y0, w, h, 30)
-    c.set_source_rgba(*((0.10, 0.12, 0.22) if dark else (0.99, 0.97, 0.91)), 0.96 * a); c.fill_preserve()
+    c.set_source_rgba(*((0.10, 0.12, 0.22) if dark else (0.99, 0.97, 0.91)), a); c.fill_preserve()
     c.set_source_rgba(*INK, a); c.set_line_width(8); c.stroke()
     if tag:
         c.select_font_face("Anton"); c.set_font_size(36); tw = c.text_extents(tag).x_advance

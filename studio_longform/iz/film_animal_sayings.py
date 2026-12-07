@@ -516,9 +516,10 @@ def prep():
 
 def load_timeline():
     d = pickle.load(open(os.path.join(BUILD, "timeline.pkl"), "rb"))
+    TIMING = ("t0", "t1", "dur", "talk1")             # timings come from prep; staging keys (set, chip, board...) from the code
     for seg, s2 in zip(SEGMENTS, d["segments"]):
-        seg.update({k: v for k, v in s2.items() if k != "beats"})
-        for b, b2 in zip(seg["beats"], s2["beats"]): b.update(b2)
+        seg.update({k: v for k, v in s2.items() if k != "beats" and (k in TIMING or k not in seg)})
+        for b, b2 in zip(seg["beats"], s2["beats"]): b.update({k: v for k, v in b2.items() if k in TIMING or k not in b})
     return d["env"], d["total"]
 
 # ================================================================== layers (pre-scaled once per set)
@@ -1444,15 +1445,15 @@ def chip(c, txt, p, fade):
     c.move_to(-ext.x_advance / 2, sz * 0.36); c.set_source_rgba(*INK, a); show(c, txt)
     c.restore()
 
-def idiom_card(c, phrase, meaning, p, fade):
+def idiom_card(c, phrase, meaning, p, fade, tag="IDIOM"):
     if p <= 0 or fade <= 0: return
     a = clamp(p * 4) * fade; dy = 40 * (1 - ease(prog(p, 0, 0.3)))
     c.save(); c.translate(0, dy)
     w, h = 1500, 230; x0, y0 = (W - w) / 2, 150
     rrect(c, x0, y0, w, h, 30); c.set_source_rgba(1, 1, 1, 0.95 * a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(8); c.stroke()
     rrect(c, x0 + 30, y0 - 26, 210, 56, 20); c.set_source_rgba(*IZ.TEAL, a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(6); c.stroke()
-    c.select_font_face("Anton"); c.set_font_size(40); ext = c.text_extents("IDIOM")
-    c.move_to(x0 + 135 - ext.x_advance / 2, y0 + 16); c.set_source_rgba(1, 1, 1, a); show(c, "IDIOM")
+    c.select_font_face("Anton"); c.set_font_size(40); ext = c.text_extents(tag)
+    c.move_to(x0 + 135 - ext.x_advance / 2, y0 + 16); c.set_source_rgba(1, 1, 1, a); show(c, tag)
     q = "“" + phrase + "”"
     sz = fit_size(c, q, 76, w - 120, "Anton"); c.set_font_size(sz); ext = c.text_extents(q)
     c.move_to(W / 2 - ext.x_advance / 2, y0 + 108); c.set_source_rgba(*IZ.TEAL, a); show(c, q)
@@ -1520,7 +1521,7 @@ def scoreboard(c, s):
         if ra <= 0: continue
         y = y0 + 150 + i * 70
         c.select_font_face("Montserrat", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(36)
-        c.move_to(x0 + 60, y + 12); c.set_source_rgba(*INK, ra); show(c, "%d. %s" % (seg["n"], seg["saying"].capitalize()))
+        c.move_to(x0 + 60, y + 12); c.set_source_rgba(*INK, ra); show(c, "%d. %s" % (seg["n"], seg.get("board", seg["saying"]).capitalize()))
         words, col = VERDICT[seg["verdict"]]; lab = VERDICT_SHORT[seg["verdict"]]
         c.select_font_face("Anton"); c.set_font_size(38); ext = c.text_extents(lab)
         bw = ext.x_advance + 40; bx1 = x0 + w - 50
@@ -1546,7 +1547,8 @@ def overlays(c, s):
     if b.get("chip"):
         chip(c, b["chip"], prog(t, b["t0"] + 0.15, b["t0"] + 1.0), 1 - ease(prog(t, b["t1"] - 0.25, b["t1"] + 0.05)))
     if b.get("idiom"):
-        idiom_card(c, b["idiom"][0], b["idiom"][1], prog(t, b["t0"] + 0.1, b["t0"] + 1.0), 1 - ease(prog(t, b["t1"] - 0.2, b["t1"] + 0.2)))
+        idiom_card(c, b["idiom"][0], b["idiom"][1], prog(t, b["t0"] + 0.1, b["t0"] + 1.0), 1 - ease(prog(t, b["t1"] - 0.2, b["t1"] + 0.2)),
+                   *b["idiom"][2:])
     if seg.get("verdict"):
         sb = B_(s, "stamp"); nb = seg["beats"][seg["beats"].index(sb) + 1]
         st0 = max(sb["t0"], sb["talk1"] - 1.4)
