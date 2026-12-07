@@ -181,3 +181,41 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: مش هنام تاني النوم ده وقت ضايع
       phones: m ə ʃ h a n ɛ m t eː n i ə n n u m d a w a t d ɔ j a
 TOTAL dur 18.77 s | lines with vowel issues: 1 | worst whisper 0.077
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8757.25it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7058.84it/s]
+[0] E/Mariam: مش هنام تاني… هكسب وقت كتير!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37799.37it/s]
+     take 1: bad=1 [('مِش', ['dropped I'])] whisper=0.210 unheard=['هنام'] lively=24.6
+     take 2: bad=3 [('مِش', ['dropped I']), ('هَكْسَب', ['dropped A']), ('voice', ["voice drift 0.29-0.91 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.267 unheard=['هكسب'] lively=26.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=19.3
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=19.9
+     take 5: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=24.1
+     take 6: bad=0 [] whisper=0.038 unheard=[] lively=25.7
+   => BEST bad=0 [] whisper=0.038 (6 takes)
+      say: مش هنام تاني. هكسب وقت كِتِير!
+      heard: مش هنم تاني هكسب وقت كتير
+      phones: m i ʃ a n a m t eː n i h a k s a b w a t i k i t iː r
+[5] E/Mariam: خلاص… هنام دلوقتي، وصحّوني بعد حداشر يوم!
+     take 1: bad=1 [('دِلْوَقْتِي', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.426 unheard=['خلاص', 'هنام'] lively=25.5
+     take 2: bad=0 [] whisper=0.294 unheard=['خلاص'] lively=27.0
+     take 3: bad=1 [('دِلْوَقْتِي', ['dropped A*'])] whisper=0.032 unheard=[] lively=29.3
+     take 4: bad=0 [] whisper=0.032 unheard=[] lively=24.0
+     take 5: bad=1 [('voice', ["voice drift 0.26-0.45 s at 94 Hz = 0.46x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.294 unheard=['خلاص'] lively=30.7
+     take 6: bad=2 [('حِدَاشَر', ['dropped I*', 'dropped A*']), ('voice', ["voice drift 2.23-2.48 s at 549 Hz = 2.69x Mariam's normal pitch (squeal)"])] whisper=0.032 unheard=[] lively=25.3
+     take 7: bad=3 [('دِلْوَقْتِي', ['dropped A*']), ('حِدَاشَر', ['I->A (unclear)']), ('voice', ["voice drift 0.21-0.37 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.032 unheard=[] lively=27.7
+     take 8: bad=3 [('خَلَاص', ['A->U']), ('وِصَحُّونِي', ['dropped A*']), ('حِدَاشَر', ['dropped I*'])] whisper=0.294 unheard=['خلاص'] lively=25.4
+   => BEST bad=0 [] whisper=0.032 (8 takes)
+      say: خَلَاص. هنام دِلْوَءْتِي، وِصَحُّونِي بَعْد حِدَاشَر يُوم!
+      heard: خلاص هنم دلوقتي وصحوني بعد 11 يوم
+      phones: χ a l oː s h a n a m d i l w a ʔ t iː s a h u m i b a t ħ e d ɔ ʃ a r j uː m
+TOTAL dur 18.69 s | lines with vowel issues: 0 | worst whisper 0.077
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27689.05it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | مش@0.00 | هنام@0.17 | تاني@0.35 | هكسب@0.81 | وقت@1.27 | كتير!@1.47
+l1 cut 0.00s flow=live nbad=0 pauses=0 | فيه@0.00 | طالب@0.17 | أمريكاني@0.59 | عمل@1.13 | كده@1.49 | حداشر@1.97 | يوم@2.31 | من@2.95 | غير@3.05 | نوم.@3.25
+l2 cut 0.00s flow=live nbad=0 pauses=0 | وبعد@0.00 | يومين@0.31 | بس،@0.55 | مخه@0.85 | بدأ@1.19 | ينام@1.47 | لوحده@1.79 | لحظات@2.29 | وهو@2.99 | صاحي.@3.61
+l3 cut 0.11s flow=live nbad=0 pauses=0 | ينام@0.00 | وهو@0.52 | صاحي؟!@0.64
+l4 cut 0.00s flow=live nbad=0 pauses=0 | وبعدها@0.00 | بدأ@0.52 | يتخيّل@0.80 | حاجات@1.22 | مش@1.66 | موجودة@1.88 | وينسى@2.45 | هو@3.11 | بيعمل@3.25 | إيه.@3.69
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هنام@0.57 | دلوقتي،@0.97 | وصحّوني@1.40 | بعد@1.76 | حداشر@1.86 | يوم!@2.10
+[FS/FS-A12] 20.61s 1236 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A12/FS-A12.mp4

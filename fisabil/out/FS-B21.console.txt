@@ -1,25 +1,1 @@
-[FS-B21] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24004.33it/s]
-   re-listen line 0 (large-v3-turbo): النحلة قرستني وماتت
-   rescore line 1: 0 -> 1 [('إِبْرِت', ['dropped I', 'construct: final t not said'])]
-   re-listen line 1 (large-v3-turbo): إبر النحلة فيها سنين زي المنشور
-   rescore line 2: 0 -> 1 [('جِلْدَك', ['-ak heard as -ek (gender)'])]
-   re-listen line 2 (large-v3-turbo): بتشبك في جلدك فالنحلة بتسيب الإبرة وحتة من بطنها
-   rescore line 2 words: 0.147 -> 0.0
-   re-listen line 3 (large-v3-turbo): الطب والدبور
-   rescore line 3 words: 0.1 -> 0.2
-   rescore line 4: 0 -> 1 [('إِبْرِت', ['I->O (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])]
-   re-listen line 4 (large-v3-turbo): إبرة الضبور نعمة فيقرصك ويطلع ويرجع يقرصك تاني
-   rescore line 4 words: 0.16 -> 0.099
-   re-listen line 5 (large-v3-turbo): يعني النحلة أرصى واحدة وخلاص والدبور عمل اشتراك
-   rescore line 5 words: 0.062 -> 0.042
-[FS-B21] re-voicing only lines [1, 2, 4]
-  $ fisabil_vo.py FS-B21 8 1,2,4
-   line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.8s
-   line 1 P: vowels OK | words 0.031 | lively 14.0 | 2.61s
-   line 2 P: vowels OK | words 0.0 | lively 16.7 | 4.05s
-   line 3 E: vowels OK | words 0.2 | lively 22.0 | 1.25s
-   line 4 P: vowels OK | words 0.02 | lively 15.5 | 4.43s
-   line 5 E: vowels OK | words 0.042 | lively 10.6 | 3.07s
-  $ fs_words.py FS-B21
-[FS-B21] REFUSING TO RENDER: line 2: pronunciation after tightening: [['جِلْدَك', ['-ak heard as -ek (gender)']]]
+[FS-B21] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone

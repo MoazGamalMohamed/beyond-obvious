@@ -3,41 +3,19 @@
   [FS-A12] line 4: slip-prone word 'بيعمل' (failed 88% of 32 takes) - consider rewording
   [FS-A12] line 5: slip-prone word 'دلوقتي' (failed 61% of 72 takes) - consider rewording
 [FS-A12] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31396.93it/s]
-   re-listen line 0 (large-v3-turbo): مش هنمتاني إنهم ده تضيع وقت
-   rescore line 0 words: 0.217 -> 0.283
-   line 0: not heard ['هنام', 'النوم']
-   re-listen line 1 (large-v3-turbo): في طالب أمريكاني عمل كده 11 يوم من غير نوم
-   re-listen line 2 (large-v3-turbo): وبعد يومين بس مخه بدأ ينام لوحده لحظات وهو صاحي
-   rescore line 2 words: 0.043 -> 0.0
-   re-listen line 3 (large-v3-turbo): ينام هو صاحي؟
-   re-listen line 4 (large-v3-turbo): وبعدها بدأ يتخيل حاجات مش موجودة وينسى هو بيعمل ايه
-   rescore line 4 words: 0.039 -> 0.0
-   re-listen line 5 (large-v3-turbo): خلاص هنام دلوقتي وصحوني بعد 11 يوم
-   rescore line 5 words: 0.032 -> 0.0
-[FS-A12] re-voicing only lines [0]
-  $ fisabil_vo.py FS-A12 8 0
-   line 0 E: vowels OK | words 0.21 | lively 26.4 | 2.12s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38535.72it/s]
+   rescore line 5: 0 -> 1 [('voice', ["voice drift 0.17-0.36 s at 97 Hz = 0.47x Mariam's normal pitch (sounds like another, deeper speaker)"])]
+[FS-A12] re-voicing only lines [0, 5]
+  $ fisabil_vo.py FS-A12 8 0,5
+   line 0 E: vowels OK | words 0.038 | lively 25.7 | 2.04s
    line 1 P: vowels OK | words 0.025 | lively 16.5 | 3.87s
    line 2 P: vowels OK | words 0.0 | lively 13.8 | 4.13s
    line 3 E: vowels OK | words 0.077 | lively 17.5 | 1.64s
    line 4 P: vowels OK | words 0.0 | lively 14.9 | 4.41s
-   line 5 E: vowels OK | words 0.0 | lively 23.6 | 2.6s
-[FS-A12] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-A12 8 0
-   line 0 E: vowels [[6, 'ضَايِع', ['I->A (unclear)']]] | words 0.21 | lively 22.7 | 2.11s
-   line 1 P: vowels OK | words 0.025 | lively 16.5 | 3.87s
-   line 2 P: vowels OK | words 0.0 | lively 13.8 | 4.13s
-   line 3 E: vowels OK | words 0.077 | lively 17.5 | 1.64s
-   line 4 P: vowels OK | words 0.0 | lively 14.9 | 4.41s
-   line 5 E: vowels OK | words 0.0 | lively 23.6 | 2.6s
-[FS-A12] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-A12 8 0
-   line 0 E: vowels [[6, 'ضَايِع', ['I->A (unclear)']]] | words 0.0 | lively 23.0 | 2.12s
-   line 1 P: vowels OK | words 0.025 | lively 16.5 | 3.87s
-   line 2 P: vowels OK | words 0.0 | lively 13.8 | 4.13s
-   line 3 E: vowels OK | words 0.077 | lively 17.5 | 1.64s
-   line 4 P: vowels OK | words 0.0 | lively 14.9 | 4.41s
-   line 5 E: vowels OK | words 0.0 | lively 23.6 | 2.6s
-[FS-A12] lines [0] not clean yet -> stop
-[FS-A12] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A12 fix
+   line 5 E: vowels OK | words 0.032 | lively 24.0 | 2.6s
+  $ fs_words.py FS-A12
+  $ fs_story.py FS-A12 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A12/FS-A12.mp4
+  $ fs_story.py FS-A12 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A12/cover.png
+  $ fs_story.py FS-A12 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A12/qa_sheet.png
+[FS-A12] QA: 20.6s, -14.4 LUFS
+[FS-A12] done in 34.5 min
