@@ -3,6 +3,9 @@
   atom  - an electron cloud with a tiny nucleus at its centre, called out with a label
   repel - two atoms' electron clouds pushing each other apart (what "touch" really is)
   foil  - particles fired at a thin gold foil: nearly all pass straight through, a rare one bounces back
+  slice   - one year as a share of the life lived so far, at ages 5, 10, 25 and 50 (Janet's ratio idea)
+  logline - ages 5, 10, 20, 40, 80 equally spaced: if felt time is logarithmic, each doubling feels the same
+  memdots - remembered events along a life: sparse early, a bump from ~10 to ~30, thin during routine
 
 All three are animated from the beat's local time lt and stay readable behind a caption.
 """
@@ -108,7 +111,103 @@ def foil(c, lt, dur, key="week", labels=True):
             c.set_source_rgba(*col, 0.85 - tr * 0.13); c.fill()
 
 
-VIZ = {"atom": atom, "repel": repel, "foil": foil}
+GOLD, BLUE, MUTE = (1.0, 0.86, 0.45), (0.45, 0.70, 1.0), (0.30, 0.38, 0.52)
+
+
+def year_slice(c, lt, dur, key="week", labels=True):
+    """Each row is a whole life so far; the bright end is the latest year."""
+    x0, x1 = 470, 1450
+    ages = (5, 10, 25, 50)
+    if labels:
+        sc.text(c, "ONE YEAR, AS A SHARE OF YOUR LIFE", W / 2, 175, 46, sc.HEAD, (*sc.INK, ease_out(prog(lt, 0.0, 0.6))), align="c", track=2)
+    for i, age in enumerate(ages):
+        y = 300 + i * 150
+        a = ease_out(prog(lt, 0.3 + 0.55 * i, 0.9 + 0.55 * i))
+        if a <= 0:
+            continue
+        g = x0 + (x1 - x0) * a
+        yr = (x1 - x0) / age
+        c.set_source_rgba(*MUTE, 0.9 * a); c.rectangle(x0, y - 28, max(0.0, g - x0 - yr), 56); c.fill()
+        c.set_source_rgba(*GOLD, a); c.rectangle(max(x0, g - yr), y - 28, min(yr, g - x0), 56); c.fill()
+        for k in range(1, age):                                   # thin year ticks
+            if age > 26:
+                break
+            xx = x0 + (x1 - x0) * k / age
+            if xx < g - yr:
+                c.set_source_rgba(0.06, 0.08, 0.16, 0.8 * a); c.rectangle(xx - 1.5, y - 28, 3, 56); c.fill()
+        if labels:
+            sc.text(c, f"AGE {age}", x0 - 40, y + 16, 44, sc.HEAD, (*sc.INK, a), align="r")
+            sc.text(c, f"{100 / age:.0f}%", x1 + 40, y + 18, 54, sc.DISP, (*GOLD, a))
+
+
+def logline(c, lt, dur, key="week", labels=True):
+    """Ages on a doubling scale: every arc is one 'equal-feeling' stretch."""
+    ages = (5, 10, 20, 40, 80)
+    xa, xb, y = 300, 1620, H * 0.50
+    xs = [xa + (xb - xa) * i / (len(ages) - 1) for i in range(len(ages))]
+    a0 = ease_out(prog(lt, 0.0, 0.6))
+    c.set_source_rgba(*sc.INK, 0.85 * a0); c.set_line_width(6); c.move_to(xa - 40, y); c.line_to(xb + 40, y); c.stroke()
+    for i, (x, age) in enumerate(zip(xs, ages)):
+        c.set_source_rgba(*sc.INK, a0); c.rectangle(x - 3, y - 22, 6, 44); c.fill()
+        if labels:
+            sc.text(c, f"AGE {age}", x, y + 80, 44, sc.HEAD, (*sc.INK, a0), align="c")
+    for i in range(len(ages) - 1):
+        f = ease_out(prog(lt, 0.6 + 0.6 * i, 1.3 + 0.6 * i))
+        if f <= 0:
+            continue
+        xm, r = (xs[i] + xs[i + 1]) / 2, (xs[i + 1] - xs[i]) / 2
+        c.set_source_rgba(*GOLD, f); c.set_line_width(8); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.new_sub_path(); c.arc(xm, y - 34, r - 14, math.pi, math.pi + math.pi * f); c.stroke()
+        if labels:
+            yrs = ages[i + 1] - ages[i]
+            sc.text(c, f"{yrs} YEARS", xm, y - 34 - r * 0.55, 40, sc.HEAD, (*GOLD, f), align="c")
+    if labels:
+        b = ease_out(prog(lt, 3.2, 3.9))
+        sc.text(c, "EACH STRETCH FEELS THE SAME", W / 2, 205, 48, sc.HEAD, (*sc.INK, b), align="c", track=2)
+
+
+def _mem_density(age):
+    if age < 3:
+        return 0.0                                                # almost nothing from infancy
+    bump = math.exp(-((age - 20) / 7.5) ** 2)
+    return 0.18 + 0.82 * bump if age < 32 else 0.12 + 0.6 * bump
+
+
+def memdots(c, lt, dur, key="year", labels=True):
+    """A life as a timeline; each dot is a remembered event."""
+    xa, xb, y = 220, 1700, H * 0.66
+    amax = 60
+    a0 = ease_out(prog(lt, 0.0, 0.5))
+    c.set_source_rgba(*sc.INK, 0.85 * a0); c.set_line_width(5); c.move_to(xa, y); c.line_to(xb, y); c.stroke()
+    if labels:
+        for age in (0, 10, 20, 30, 40, 50, 60):
+            x = xa + (xb - xa) * age / amax
+            c.set_source_rgba(*sc.INK, a0); c.rectangle(x - 2.5, y - 14, 5, 28); c.fill()
+            sc.text(c, f"{age}", x, y + 64, 40, sc.HEAD, (*sc.SUB, a0), align="c")
+        sc.text(c, "AGE", xb + 30, y + 64, 40, sc.HEAD, (*sc.SUB, a0))
+    rng = random.Random(4)
+    sweep = ease(prog(lt, 0.4, min(dur * 0.6, 3.6)))
+    for col in range(amax):
+        age = col + 0.5
+        x = xa + (xb - xa) * age / amax
+        n = int(round(9 * _mem_density(age) + rng.uniform(-1.2, 1.2)))   # draw rng first: same dots every frame
+        if age / amax > sweep:
+            continue
+        hot = 10 <= age <= 30
+        for k in range(max(0, n)):
+            yy = y - 30 - k * 28
+            c.new_sub_path(); c.arc(x, yy, 9, 0, 2 * math.pi)
+            c.set_source_rgba(*(GOLD if hot else BLUE), 0.95); c.fill()
+    b = ease_out(prog(lt, min(dur * 0.6, 3.6), min(dur * 0.6, 3.6) + 0.7)) if labels else 0
+    if b > 0:
+        x10, x30 = xa + (xb - xa) * 10 / amax, xa + (xb - xa) * 30 / amax
+        c.set_source_rgba(*GOLD, 0.9 * b); c.set_line_width(5)
+        c.move_to(x10, y - 330); c.line_to(x10, y - 350); c.line_to(x30, y - 350); c.line_to(x30, y - 330); c.stroke()
+        sc.text(c, "MOST MEMORIES", (x10 + x30) / 2, y - 375, 46, sc.HEAD, (*GOLD, b), align="c", track=2)
+        sc.text(c, "EACH DOT = A MEMORY", xb, 170, 36, sc.HEAD, (*sc.SUB, b), align="r", track=2)
+
+
+VIZ = {"atom": atom, "repel": repel, "foil": foil, "slice": year_slice, "logline": logline, "memdots": memdots}
 
 
 def draw(c, name, lt, dur, key, quiet=False):
