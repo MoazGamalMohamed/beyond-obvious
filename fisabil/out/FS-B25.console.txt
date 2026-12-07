@@ -1,23 +1,41 @@
 [FS-B25] check OK (6 lines)
-[FS-B25] re-voicing only lines [1, 3, 4]
-  $ fisabil_vo.py FS-B25 8 1,3,4
-   line 0 E: vowels OK | words 0.107 | lively 13.0 | 2.12s
-   line 1 P: vowels OK | words 0.029 | lively 13.4 | 3.05s
-   line 2 E: vowels OK | words 0.083 | lively 31.7 | 1.44s
-   line 3 P: vowels OK | words 0.073 | lively 35.2 | 4.68s
-   line 4 P: vowels [[1, 'أَمْر', ['A->U']]] | words 0.077 | lively 13.7 | 2.55s
-   line 5 E: vowels OK | words 0.04 | lively 19.6 | 1.99s
-[FS-B25] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-B25 8 4
-   line 0 E: vowels OK | words 0.107 | lively 13.0 | 2.12s
-   line 1 P: vowels OK | words 0.029 | lively 13.4 | 3.05s
-   line 2 E: vowels OK | words 0.083 | lively 31.7 | 1.44s
-   line 3 P: vowels OK | words 0.073 | lively 35.2 | 4.68s
-   line 4 P: vowels OK | words 0.077 | lively 15.4 | 2.56s
-   line 5 E: vowels OK | words 0.04 | lively 19.6 | 1.99s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40004.16it/s]
+   rescore line 0: 0 -> 1 [('وِأَتْنِفِض', ['said light (1.06 x plain a, needs <= 0.92): heavy letter not heard'])]
+   re-listen line 0 (large-v3-turbo): بحلم أني بقع وقت نفض من النوم
+   rescore line 0 words: 0.107 -> 0.036
+   re-listen line 1 (large-v3-turbo): دي اسمها النفضة وأغلب الناس جربوها
+   rescore line 1 words: 0.029 -> 0.0
+   re-listen line 2 (large-v3-turbo): طب ليه بتحصل؟
+   rescore line 2 words: 0.083 -> 0.0
+   re-listen line 3 (large-v3-turbo): وانت بتنام عضلاتك بترتخي مرة واحدة فالمخ يفتكر انك بتقع
+   rescore line 3 words: 0.073 -> 0.0
+   re-listen line 4 (large-v3-turbo): فيبعت أمر لعضلاتك تتشد فجأة
+   rescore line 4 words: 0.077 -> 0.0
+   re-listen line 5 (large-v3-turbo): يعني مخي بنئذني من سريري
+   rescore line 5 words: 0.04 -> 0.23
+[FS-B25] re-voicing only lines [0]
+  $ fisabil_vo.py FS-B25 8 0
+   line 0 E: vowels [[3, 'وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)', 'dropped I']]] | words 0.107 | lively 19.9 | 2.12s
+   line 1 P: vowels OK | words 0.0 | lively 13.4 | 2.63s
+   line 2 E: vowels OK | words 0.0 | lively 31.7 | 1.27s
+   line 3 P: vowels OK | words 0.0 | lively 35.2 | 4.38s
+   line 4 P: vowels OK | words 0.0 | lively 15.4 | 2.43s
+   line 5 E: vowels OK | words 0.23 | lively 19.6 | 1.8s
+[FS-B25] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B25 8 0
+   line 0 E: vowels [[3, 'وِأَتْنِفِض', ['dropped A*', 'dropped I', 'I->A (unclear)']]] | words 0.036 | lively 27.8 | 2.12s
+   line 1 P: vowels OK | words 0.0 | lively 13.4 | 2.63s
+   line 2 E: vowels OK | words 0.0 | lively 31.7 | 1.27s
+   line 3 P: vowels OK | words 0.0 | lively 35.2 | 4.38s
+   line 4 P: vowels OK | words 0.0 | lively 15.4 | 2.43s
+   line 5 E: vowels OK | words 0.23 | lively 19.6 | 1.8s
+[FS-B25] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B25 8 0
+   line 0 E: vowels OK | words 0.071 | lively 19.6 | 2.12s
+   line 1 P: vowels OK | words 0.0 | lively 13.4 | 2.63s
+   line 2 E: vowels OK | words 0.0 | lively 31.7 | 1.27s
+   line 3 P: vowels OK | words 0.0 | lively 35.2 | 4.38s
+   line 4 P: vowels OK | words 0.0 | lively 15.4 | 2.43s
+   line 5 E: vowels OK | words 0.23 | lively 19.6 | 1.8s
   $ fs_words.py FS-B25
-  $ fs_story.py FS-B25 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/FS-B25.mp4
-  $ fs_story.py FS-B25 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/cover.png
-  $ fs_story.py FS-B25 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/qa_sheet.png
-[FS-B25] QA: 16.6s, -14.5 LUFS
-[FS-B25] done in 70.2 min
+[FS-B25] REFUSING TO RENDER: line 5: pronunciation after tightening: [['بِيِنْقِذْنِي', ['dropped I']]]
