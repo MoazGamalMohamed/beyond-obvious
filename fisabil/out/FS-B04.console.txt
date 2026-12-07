@@ -1,12 +1,30 @@
 [FS-B04] check OK (6 lines)
-   re-listen line 0 (large-v3-turbo): مين قال إن السماء زرقه مفروض تبقى بنفسجي
-   rescore line 0 words: 0.203 -> 0.152
-   re-listen line 1 (large-v3-turbo): كلامها صح تقريبا
-   rescore line 1 words: 0.062 -> 0.0
-   re-listen line 2 (large-v3-turbo): نور الشمس بيخبط في الهوى والأزرق والبنفسجي بيتبعتروا في كل حتة
-   rescore line 2 words: 0.195 -> 0.083
-   re-listen line 3 (large-v3-turbo): طب فين البنفسيجي؟
-   re-listen line 4 (large-v3-turbo): الشمس بتبعد شوية بنفسيجي بس وعين البني آدم أشطر في الأزرق
-   re-listen line 5 (large-v3-turbo): يعني السمة فيها بنفسيجي وإحنا اللي مش وغدين بالنا
-   rescore line 5 words: 0.154 -> 0.133
-  $ fs_words.py FS-B04
+   rescore line 0: 0 -> 1 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])]
+   rescore line 2: 0 -> 1 [('بِيِخْبَط', ['I->U (unclear)', 'A->U'])]
+   rescore line 4: 0 -> 1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])]
+[FS-B04] re-voicing only lines [0, 2, 4]
+  $ fisabil_vo.py FS-B04 8 0,2,4
+   line 0 E: vowels [[5, 'المَفْرُوض', ['article il- not said (ال dropped)']]] | words 0.026 | lively 20.4 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 17.8 | 1.65s
+   line 2 P: vowels OK | words 0.1 | lively 14.4 | 5.37s
+   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.19s
+   line 4 P: vowels [[0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']]] | words 0.036 | lively 17.6 | 4.92s
+   line 5 E: vowels OK | words 0.133 | lively 21.5 | 3.14s
+[FS-B04] lines [0, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B04 8 0,4
+   line 0 E: vowels [[5, 'المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.152 | lively 20.4 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 17.8 | 1.65s
+   line 2 P: vowels OK | words 0.1 | lively 14.4 | 5.37s
+   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.19s
+   line 4 P: vowels [[0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']], [10, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.036 | lively 16.9 | 4.92s
+   line 5 E: vowels OK | words 0.133 | lively 21.5 | 3.14s
+[FS-B04] lines [0, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B04 8 0,4
+   line 0 E: vowels [[5, 'المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.152 | lively 22.8 | 2.63s
+   line 1 P: vowels OK | words 0.0 | lively 17.8 | 1.65s
+   line 2 P: vowels OK | words 0.1 | lively 14.4 | 5.37s
+   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.19s
+   line 4 P: vowels [[0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']]] | words 0.018 | lively 16.6 | 4.92s
+   line 5 E: vowels OK | words 0.133 | lively 21.5 | 3.14s
+[FS-B04] lines [0, 4] not clean yet -> stop
+[FS-B04] lines [0, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B04 fix

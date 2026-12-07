@@ -188,3 +188,106 @@ OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B04/FS-B04.
 l0 cut 0.05s flow=live nbad=0 pauses=0 | مين@0.00 | قال@0.19 | إن@0.35 | السما@0.51 | زرقا؟@0.85 | المفروض@1.19 | تبقى@1.70 | بنفسجي!@1.94
 l1 cut 0.00s flow=live nbad=0 pauses=0 | كلامها@0.00 | صح@0.36 | تقريبًا.@0.66
 l2 cut 0.24s flow=live nbad=0 pauses=0 | نور@0.00 | الشمس@0.28 | بيخبط@0.76 | في@1.28 | الهوا@1.40 | والأزرق@1.82 | والبنفسجي@2.54 | بيتبعتروا@3.30 | في@3.96 | كل@4.02 | حتة.@4.20
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5612.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 438/527 [00:00<00:00, 4374.50it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4856.39it/s]
+[0] E/Mariam: مين قال إن السما زرقا؟ المفروض تبقى بنفسجي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23718.76it/s]
+     take 1: bad=4 [('قَال', ['MSA q (Egyptian says a glottal stop)']), ('زَرْقَا', ['MSA q (Egyptian says a glottal stop)']), ('المَفْرُوض', ['article il- not said (ال dropped)']), ('تِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.051 unheard=[] lively=23.8
+     take 2: bad=2 [('المَفْرُوض', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('تِبْقَى', ['dropped I'])] whisper=0.152 unheard=[] lively=18.0
+     take 3: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.152 unheard=[] lively=20.7
+     take 4: bad=1 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.178 unheard=[] lively=20.2
+     take 5: bad=2 [('المَفْرُوض', ['A->U', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('تِبْقَى', ['dropped I'])] whisper=0.051 unheard=[] lively=18.9
+     take 6: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.304 unheard=[] lively=25.6
+     take 7: bad=1 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 unheard=[] lively=19.2
+     take 8: bad=1 [('المَفْرُوض', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=20.4
+   => BEST bad=1 [(5, 'المَفْرُوض', ['article il- not said (ال dropped)'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: مِين قال إِنّ السَّمَا زرقا؟ المفروض تبقى بَنَفْسِجِي!
+      heard: مين قال إن السماء زرقه المفروض تبقى بنفسجي
+      phones: m iː n ʔ a l ʔ i n n a s s a m a z a r ʔ a l m a f u t i b a b a n a f s i ɡ i
+[2] P/Mohammed: نور الشمس بيخبط في الهوا… والأزرق والبنفسجي بيتبعتروا في كل حتة.
+     take 1: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِالأَزْرَق', ['MSA q (Egyptian says a glottal stop)']), ('بِيِتْبَعْتَرُوا', ['dropped A*'])] whisper=0.033 unheard=[] lively=16.2
+     take 2: bad=1 [('كُلّ', ['extra vowel U'])] whisper=0.210 unheard=['بيتبعتروا'] lively=15.6
+     take 3: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بِيِخْبَط', ['dropped I']), ('كُلّ', ['extra vowel A']), ('حِتَّة', ['dropped I*'])] whisper=0.100 unheard=[] lively=13.6
+     take 4: bad=0 [] whisper=0.100 unheard=[] lively=14.4
+     take 5: bad=0 [] whisper=0.100 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.1 (5 takes)
+      say: نور الشمس بِيِخْبَط في الهَوَا. والأزرق والبنفسجي بِيِتْبَعْتَرُوا في كل حتة.
+      heard: نور الشمس بيخبط في الهوى والأزرق والبنفسيجي بيتبعتروا في كل حتة
+      phones: n uː r u ʃ ʃ a m s b iː x b ɔ t f i l h aʊ a w a l a z d r ɛ uː l b e n a f s i ɡ iː b iː d b a h t a r u f k u l l h e t
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=16.4
+     take 2: bad=2 [('الشَّمْس', ['A->O', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=11.9
+     take 3: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.036 unheard=[] lively=14.7
+     take 4: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.036 unheard=[] lively=17.6
+     take 5: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U'])] whisper=0.018 unheard=[] lively=13.3
+     take 6: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=16.5
+     take 7: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.036 unheard=[] lively=16.9
+     take 8: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['U->W (vowel heard as consonant)', 'dropped A'])] whisper=0.036 unheard=[] lively=14.2
+   => BEST bad=1 [(0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: الشمس بِتِبْعَت شُوَيَّة بَنَفْسِجِي بَسّ. وِعِين البَنِي آدَم أَشْطَر في الأَزْرَء.
+      heard: الشمس بتبعت شوية بنفسيجي بس وعين البني آدم أشتر في الأزرق
+      phones: ʃ a m s i b i t i b aː tʃ uː a iː a b ɛ n e f s i ɡ i b a s w e iː n i l b e n iː ɛ d a m o ʃ t a r f u l o z r a
+TOTAL dur 19.07 s | lines with vowel issues: 2 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5644.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▋ | 455/527 [00:00<00:00, 4548.85it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4780.10it/s]
+[0] E/Mariam: مين قال إن السما زرقا؟ المفروض تبقى بنفسجي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24978.02it/s]
+     take 1: bad=2 [('قَال', ['MSA q (Egyptian says a glottal stop)']), ('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 unheard=[] lively=13.0
+     take 2: bad=1 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 unheard=[] lively=19.8
+     take 3: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)']), ('تِبْقَى', ['dropped I'])] whisper=0.000 unheard=[] lively=15.9
+     take 4: bad=2 [('المَفْرُوض', ['interdental th/dh (not Egyptian)']), ('بَنَفْسِجِي', ['dropped A', 'dropped I'])] whisper=0.051 unheard=[] lively=18.8
+     take 5: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.178 unheard=[] lively=18.9
+     take 6: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.178 unheard=[] lively=19.1
+     take 7: bad=1 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 unheard=[] lively=20.4
+     take 8: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.026 unheard=[] lively=23.2
+   => BEST bad=1 [(5, 'المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 (8 takes)  <-- CHECK
+      say: مِين قال إِنّ السَّمَا زرقا؟ المفروض تِبْقَى بَنَفْسِجِي!
+      heard: مين قال إن السماء زرقى مفروض تبقى بنفسجي
+      phones: m iː n ɛ l ʔ i n n a s s a m a z a r ʔ a m ɔ f r u t i b a b ɛ n ɛ f s i ɡ i
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=16.9
+     take 2: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped A']), ('وِعِين', ['extra vowel A'])] whisper=0.018 unheard=[] lively=13.8
+     take 3: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('وِعِين', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=15.8
+     take 4: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.073 unheard=[] lively=15.1
+     take 5: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=14.3
+     take 6: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('بِتِبْعَت', ['dropped I*']), ('بَنَفْسِجِي', ['extra vowel I']), ('الأَزْرَق', ['dropped A*'])] whisper=0.091 unheard=[] lively=16.2
+     take 7: bad=2 [('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=12.7
+     take 8: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped A']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=17.6
+   => BEST bad=2 [(0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), (10, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: الشَّمْس بِتِبْعَت شُوَيَّة بَنَفْسِجِي بَسّ. وِعِين البَنِي آدَم أَشْطَر فِي الأَزْرَق.
+      heard: الشمس بتبعت شوية بنفسيجي بس وعين البني آدم أشتر في الأزرق
+      phones: ʃ ɛ m s i b i t e b aː tʃ uː a j e b ɛ n ɛ f s i ɡ i b e s w j iː n i l b ɛ n iː ɛ d a m a ʃ t ɔ r f i l o z r o k
+TOTAL dur 19.07 s | lines with vowel issues: 2 | worst whisper 0.152
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5841.78it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 443/527 [00:00<00:00, 4429.57it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4833.62it/s]
+[0] E/Mariam: مين قال إن السما زرقا؟ المفروض تبقى بنفسجي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16326.69it/s]
+     take 1: bad=1 [('المَفْرُوض', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.126 unheard=[] lively=17.2
+     take 2: bad=3 [('قَال', ['MSA q (Egyptian says a glottal stop)']), ('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.077 unheard=[] lively=22.3
+     take 3: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.152 unheard=[] lively=25.9
+     take 4: bad=1 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 unheard=[] lively=22.8
+     take 5: bad=3 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('تِبْقَى', ['dropped I']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.152 unheard=[] lively=17.9
+     take 6: bad=2 [('المَفْرُوض', ['article il- not said (ال dropped)']), ('تِبْقَى', ['dropped I'])] whisper=0.103 unheard=[] lively=20.7
+     take 7: bad=1 [('بَنَفْسِجِي', ['dropped A'])] whisper=0.026 unheard=[] lively=20.4
+     take 8: bad=2 [('السَّمَا', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('المَفْرُوض', ['interdental th/dh (not Egyptian)', 'article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=22.6
+   => BEST bad=1 [(5, 'المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 (8 takes)  <-- CHECK
+      say: مين قال إن السَّمَا زَرْقَا؟ المفروض تِبْقَى بَنَفْسِجِي!
+      heard: مين قال إن السمزرقة؟ المفروض تبقى بنفسجي
+      phones: m iː n a l i n i s a m a z a r ə n m ɔ f r u t i b a b ɛ n ɛ f s i ɡ
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=12.9
+     take 2: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U'])] whisper=0.036 unheard=[] lively=14.9
+     take 3: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=13.5
+     take 4: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 5: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=11.8
+     take 6: bad=2 [('الشَّمْس', ['A->O', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('شُوَيَّة', ['dropped U'])] whisper=0.000 unheard=[] lively=14.3
+     take 7: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('آدَم', ['A->U'])] whisper=0.036 unheard=[] lively=14.3
+     take 8: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.018 unheard=[] lively=16.6
+   => BEST bad=1 [(0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: الشمس بتبعت شُوَيَّة بَنَفْسِجِي بس. وِعِين البني آدم أشطر فِي الأزرق.
+      heard: الشمس بتبعت شوية بنفسيجي بس وعين البني آدم أشطر في الأزرق
+      phones: ʃ e m s i p t e b aː tʃ uː a e b e n e f s iː dʒ iː b a s w e iː n i l b e n i ɛ d a m o ʃ t o r f i l a z r a
+TOTAL dur 18.9 s | lines with vowel issues: 2 | worst whisper 0.152
