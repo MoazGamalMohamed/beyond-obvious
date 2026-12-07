@@ -1,22 +1,1 @@
-[FS-A20] check OK (6 lines)
-   re-listen line 0 (large-v3-turbo): لو كل النمل اللي في الدنيا تلم في حتة واحدة
-   rescore line 0 words: 0.116 -> 0.023
-   re-listen line 1 (large-v3-turbo): عددهم كلهم 17 خانة تخيل
-   rescore line 2: 0 -> 1 [('شِتِيمَة', ['I->A (unclear)'])]
-   re-listen line 2 (large-v3-turbo): دا عدد ولا شتيمة؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24420.98it/s]
-   re-listen line 3 (large-v3-turbo): يعني لكل واحد فينا حوالي 2 مليون ونص نملة
-   rescore line 3 words: 0.036 -> 0.0
-   re-listen line 4 (large-v3-turbo): ووزنهم كلهم مع بعض حوالي خمس وزن البشر
-   re-listen line 5 (large-v3-turbo): 2.5 مليون نملة بتاعتي وأنا بصرخ من نملة وحدة في المطبخ
-   rescore line 5 words: 0.083 -> 0.128
-[FS-A20] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A20 8 2
-   line 0 E: vowels OK | words 0.023 | lively 22.2 | 2.54s
-   line 1 P: vowels OK | words 0.0 | lively 15.9 | 2.72s
-   line 2 E: vowels OK | words 0.067 | lively 17.1 | 1.76s
-   line 3 P: vowels OK | words 0.0 | lively 14.0 | 3.63s
-   line 4 P: vowels OK | words 0.0 | lively 14.1 | 3.23s
-   line 5 E: vowels OK | words 0.128 | lively 17.7 | 3.84s
-  $ fs_words.py FS-A20
-[FS-A20] REFUSING TO RENDER: line 4: pronunciation after tightening: [['بَعْض', ['dropped A*']]]
+[FS-A20] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
