@@ -337,3 +337,73 @@ l5 cut 0.00s flow=raw nbad=0 pauses=0 | تمن@0.00 | مليار@0.40 | واحد
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | خبر!@0.14 | ده@0.64 | إحنا@0.94 | هنموت@1.14 | من@1.48 | الزحمة!@1.60
 [FS/FS-A08] 21.73s 1303 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/FS-A08.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12193.66it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | كل@0.15 | البشر@0.37 | اتلمّوا@0.69 | في@1.05 | حتة@1.13 | واحدة@1.39 | ونطّوا@1.87 | مع@2.23 | بعض؟@2.35
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | الأرض@0.00 | هتتزحزح@0.40 | من@1.06 | مكانها!@1.18
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | هتتحرك@0.00 | أقل@0.80 | من@1.30 | عرض@1.44 | ذرة@1.72 | واحدة.@1.98
+l3 cut 0.00s flow=live nbad=0 pauses=0 | بس؟!@0.00 | ده@0.56 | إحنا@0.98 | كتير@1.18 | أوي!@1.50
+l4 cut 0.16s flow=tight nbad=0 pauses=0 | الأرض@0.00 | أتقل@0.41 | مننا@0.73 | بكتير@0.99 | أوي@1.29 | المصيبة@1.68 | بقى@2.58 | بعد@3.00 | النطة.@3.22
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | تمن@0.00 | مليار@0.40 | واحد@0.76 | في@1.14 | حتة@1.32 | واحدة@1.78 | هيروّحوا@2.22 | إزاي؟@3.06
+l6 cut 0.00s flow=live nbad=1 pauses=0 | يا@0.00 | خبر!@0.14 | ده@0.64 | إحنا@0.94 | هنموت@1.14 | من@1.46 | الزحمة!@1.60
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5469.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 421/527 [00:00<00:00, 4208.53it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4780.52it/s]
+[6] E/Mariam: يا خبر! ده إحنا هنموت من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20547.25it/s]
+     take 1: bad=2 [('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*'])] whisper=0.033 unheard=[] lively=22.7
+     take 2: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=25.2
+     take 3: bad=3 [('يَا', ['A->U']), ('خَبَر', ['A->U']), ('هَنْمُوت', ['U->W (vowel heard as consonant)', 'extra vowel A', 'extra vowel I'])] whisper=0.233 unheard=['خبر'] lively=24.0
+     take 4: bad=3 [('يَا', ['A->O']), ('إِحْنَا', ['dropped I*']), ('voice', ["voice drift 0.18-0.66 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.167 unheard=[] lively=22.6
+     take 5: bad=0 [] whisper=0.233 unheard=['خبر'] lively=21.3
+     take 6: bad=2 [('مِن', ['dropped I']), ('voice', ["voice drift 0.18-0.59 s at 117 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.6
+     take 7: bad=4 [('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*']), ('هَنْمُوت', ['U->W (vowel heard as consonant)', 'extra vowel I']), ('voice', ["voice drift 0.18-0.53 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.267 unheard=['خبر'] lively=19.9
+     take 8: bad=2 [('إِحْنَا', ['dropped I*']), ('مِن', ['dropped I'])] whisper=0.100 unheard=[] lively=24.9
+   => BEST bad=0 [] whisper=0.233 (8 takes)  <-- CHECK
+      say: يَا خبر! دَه إِحْنَا هنموت من الزَّحْمَة!
+      heard: ده إحنا هنموت من الزحمة
+      phones: j a x o b o r d a ʔ e ħ n a h a n m uː t m i n i z z a ħ m a
+TOTAL dur 18.77 s | lines with vowel issues: 0 | worst whisper 0.233
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4979.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 377/527 [00:00<00:00, 3755.87it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4926.69it/s]
+[6] E/Mariam: يا خبر! ده إحنا هنموت من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11691.13it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.18-0.79 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.7
+     take 2: bad=4 [('خَبَر', ['dropped A*']), ('دَه', ['dropped A']), ('إِحْنَا', ['I->A (unclear)']), ('voice', ["voice drift 0.16-0.73 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.233 unheard=['خبر'] lively=22.5
+     take 3: bad=0 [] whisper=0.233 unheard=['خبر'] lively=26.6
+     take 4: bad=3 [('يَا', ['A->O']), ('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=29.8
+     take 5: bad=4 [('يَا', ['A->O']), ('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.17-0.55 s at 107 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.400 unheard=['خبر'] lively=19.7
+     take 6: bad=2 [('خَبَر', ['dropped A*']), ('voice', ["voice drift 0.86-1.97 s at 137 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.5
+     take 7: bad=3 [('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.233 unheard=['خبر'] lively=20.0
+     take 8: bad=1 [('يَا', ['A->O'])] whisper=0.400 unheard=['خبر'] lively=28.0
+   => BEST bad=0 [] whisper=0.233 (8 takes)  <-- CHECK
+      say: يَا خَبَر! ده إِحْنَا هنموت مِن الزَّحْمَة!
+      heard: ده إحنا هنموت من الزحمة
+      phones: j x ɑ b ɔ r d e ʔ e ħ n a h a n m uː t m i n i z z a ħ m a
+TOTAL dur 18.77 s | lines with vowel issues: 0 | worst whisper 0.233
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4673.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 398/527 [00:00<00:00, 3979.57it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4981.59it/s]
+[6] E/Mariam: يا خبر! ده إحنا هنموت من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10932.20it/s]
+     take 1: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.267 unheard=['خبر'] lively=19.7
+     take 2: bad=2 [('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*'])] whisper=0.400 unheard=['خبر'] lively=20.1
+     take 3: bad=2 [('الزَّحْمَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.52 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=22.9
+     take 4: bad=3 [('خَبَر', ['A->U']), ('هَنْمُوت', ['U->W (vowel heard as consonant)']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.483 unheard=['خبر', 'هنموت'] lively=26.1
+     take 5: bad=2 [('إِحْنَا', ['dropped I*']), ('voice', ["voice drift 0.20-0.59 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=20.6
+     take 6: bad=4 [('خَبَر', ['dropped A*']), ('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.233 unheard=['خبر'] lively=24.4
+     take 7: bad=3 [('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*']), ('voice', ["voice drift 0.20-0.73 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.233 unheard=['خبر'] lively=24.0
+     take 8: bad=2 [('يَا', ['A->O']), ('voice', ["voice drift 0.19-0.82 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=19.8
+   => BEST bad=1 [(3, 'إِحْنَا', ['dropped I*'])] whisper=0.267 (8 takes)  <-- CHECK
+      say: يَا خَبَر! دَه إِحْنَا هَنْمُوت مِن الزَّحْمَة!
+      heard: دا إحنا هنموت من الزحمة
+      phones: j a x ɑ b ɔ d aː ħ n a h a n m u t m i n i z z a ħ m a
+TOTAL dur 18.75 s | lines with vowel issues: 1 | worst whisper 0.267
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18076.69it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | كل@0.15 | البشر@0.37 | اتلمّوا@0.69 | في@1.05 | حتة@1.13 | واحدة@1.39 | ونطّوا@1.87 | مع@2.23 | بعض؟@2.35
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | الأرض@0.00 | هتتزحزح@0.40 | من@1.06 | مكانها!@1.18
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | هتتحرك@0.00 | أقل@0.80 | من@1.30 | عرض@1.44 | ذرة@1.72 | واحدة.@1.98
+l3 cut 0.00s flow=live nbad=0 pauses=0 | بس؟!@0.00 | ده@0.56 | إحنا@0.98 | كتير@1.18 | أوي!@1.50
+l4 cut 0.16s flow=tight nbad=0 pauses=0 | الأرض@0.00 | أتقل@0.41 | مننا@0.73 | بكتير@0.99 | أوي@1.29 | المصيبة@1.68 | بقى@2.58 | بعد@3.00 | النطة.@3.22
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | تمن@0.00 | مليار@0.40 | واحد@0.76 | في@1.14 | حتة@1.32 | واحدة@1.78 | هيروّحوا@2.22 | إزاي؟@3.06
+l6 cut 0.00s flow=live nbad=2 pauses=1 | يا@0.00 | خبر!@0.62 | ده@0.88 | إحنا@0.88 | هنموت@1.10 | من@1.44 | الزحمة!@1.58

@@ -1,41 +1,29 @@
   [FS-B11] line 3: slip-prone word 'جوه' (failed 72% of 40 takes) - consider rewording
 [FS-B11] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24721.77it/s]
-   re-listen line 0 (large-v3-turbo): الصوت ده لا لا ده مش أنا
-   rescore line 1: 0 -> 4 [('صُوتَك', ['said light (1.44 x plain a, needs <= 0.92): heavy letter not heard']), ('الحَقِيقِي', ['article il- not said (ال dropped)']), ('اللِّي', ['article il- not said (ال dropped)']), ('النَّاس', ['article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 1 (large-v3-turbo): ده صوتك الحقيقي اللي الناس بتسمعه كل يوم
-   rescore line 1 words: 0.026 -> 0.0
-   re-listen line 2 (large-v3-turbo): طب أنا بسمعي
-   rescore line 3: 0 -> 1 [('صُوتَك', ['said light (1.74 x plain a, needs <= 0.92): heavy letter not heard'])]
-   re-listen line 3 (large-v3-turbo): انت بتسمع صوتك من جوه من خلال عضم رأسك
-   rescore line 3 words: 0.053 -> 0.0
-   re-listen line 4 (large-v3-turbo): والعظم بيوصل الصوت التخين أحسن فبتسمع نفسك أتقل وأحلى
-   rescore line 5: 0 -> 1 [('الصُّوت', ['article il- not said (ال dropped)'])]
-   re-listen line 5 (large-v3-turbo): يعني الناس طول عمرها بتسمع الصود ده ومحدش قالي؟
-   rescore line 5 words: 0.171 -> 0.022
-[FS-B11] re-voicing only lines [1, 3, 5]
-  $ fisabil_vo.py FS-B11 8 1,3,5
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37234.31it/s]
+[FS-B11] re-voicing only lines [1, 5]
+  $ fisabil_vo.py FS-B11 8 1,5
    line 0 E: vowels OK | words 0.143 | lively 27.9 | 1.88s
-   line 1 P: vowels [[1, 'صُوتَك', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard']], [2, 'الحَقِيقِي', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']], [5, 'بِتِسْمَعُه', ['I->A (unclear)', 'dropped U']]] | words 0.0 | lively 12.9 | 3.37s
-   line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
-   line 3 P: vowels [[3, 'مِن', ['I->U (unclear)']]] | words 0.0 | lively 15.4 | 3.04s
-   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.26s
-   line 5 E: vowels [[5, 'الصُّوت', ['article il- not said (ال dropped)']]] | words 0.21 | lively 20.3 | 3.09s
-[FS-B11] lines [1, 3, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B11 8 1,3,5
-   line 0 E: vowels OK | words 0.143 | lively 27.9 | 1.88s
-   line 1 P: vowels [[2, 'الحَقِيقِي', ['dropped I*', 'article il- not said (ال dropped)']], [3, 'اللِّي', ['article il- not said (ال dropped)']], [5, 'بِتِسْمَعُه', ['dropped U']]] | words 0.0 | lively 22.0 | 3.31s
-   line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
-   line 3 P: vowels [[8, 'رَاسَك', ['dropped A*']]] | words 0.0 | lively 13.8 | 3.13s
-   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.26s
-   line 5 E: vowels [[5, 'الصُّوت', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']], [7, 'وِمَحَدِّش', ['dropped A']]] | words 0.044 | lively 13.6 | 3.01s
-[FS-B11] lines [1, 3, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B11 8 1,3,5
-   line 0 E: vowels OK | words 0.143 | lively 27.9 | 1.88s
-   line 1 P: vowels [[1, 'صُوتَك', ['said light (1.11 x plain a, needs <= 0.92): heavy letter not heard']], [2, 'الحَقِيقِي', ['MSA q (Egyptian says a glottal stop)']], [5, 'بِتِسْمَعُه', ['dropped U']]] | words 0.0 | lively 15.5 | 3.42s
+   line 1 P: vowels [[5, 'بِتِسْمَعُه', ['dropped U']]] | words 0.0 | lively 19.0 | 3.6s
    line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
    line 3 P: vowels OK | words 0.0 | lively 13.0 | 3.32s
    line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.26s
-   line 5 E: vowels [[5, 'الصُّوت', ['article il- not said (ال dropped)']]] | words 0.044 | lively 16.3 | 3.09s
+   line 5 E: vowels [[5, 'الصُّوت', ['article il- not said (ال dropped)']]] | words 0.067 | lively 10.8 | 3.12s
+[FS-B11] lines [1, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B11 8 1,5
+   line 0 E: vowels OK | words 0.143 | lively 27.9 | 1.88s
+   line 1 P: vowels [[3, 'اللِّي', ['article il- not said (ال dropped)']]] | words 0.0 | lively 15.3 | 3.57s
+   line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
+   line 3 P: vowels OK | words 0.0 | lively 13.0 | 3.32s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.26s
+   line 5 E: vowels [[5, 'الصُّوت', ['article il- not said (ال dropped)']]] | words 0.0 | lively 16.3 | 3.09s
+[FS-B11] lines [1, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B11 8 1,5
+   line 0 E: vowels OK | words 0.143 | lively 27.9 | 1.88s
+   line 1 P: vowels [[2, 'الحَقِيقِي', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 13.5 | 3.43s
+   line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
+   line 3 P: vowels OK | words 0.0 | lively 13.0 | 3.32s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.26s
+   line 5 E: vowels [[5, 'الصُّوت', ['article il- not said (ال dropped)']]] | words 0.104 | lively 22.3 | 3.12s
 [FS-B11] lines [1, 5] not clean yet -> stop
 [FS-B11] lines [1, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B11 fix

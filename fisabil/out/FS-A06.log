@@ -329,3 +329,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بس لو لزقط خوزتك في خوزة حد هيسمع صوتك من خلالها
       phones: b a s s e l ɛ uː l a z ɔ x t ə x u z ɪ t a k f x uː z i t h a d h aɪ j iː s m ɑː s uː t a k m ɪ n f i l ɛ l h ɛ
 TOTAL dur 15.46 s | lines with vowel issues: 1 | worst whisper 0.075
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4060.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7670.55it/s]
+[4] P/Mohammed: بس لو حطيت خوذتك على خوذة حد… هيسمع صوتك من خلالها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41557.85it/s]
+     take 1: bad=4 [('لَو', ['dropped A']), ('حَطِّيت', ['said light (1.76 x plain a, needs <= 0.92): heavy letter not heard']), ('هَيِسْمَع', ['dropped A']), ('مِن', ['dropped I'])] whisper=0.041 unheard=[] lively=13.8
+     take 2: bad=3 [('حَطِّيت', ['I->U (unclear)']), ('خُوذِتَك', ['interdental th/dh (not Egyptian)']), ('خُوذِت', ['interdental th/dh (not Egyptian)'])] whisper=0.210 unheard=['خوزه'] lively=12.2
+     take 3: bad=1 [('خُوذِت', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.020 unheard=[] lively=14.7
+     take 4: bad=4 [('حَطِّيت', ['dropped I*', 'said light (1.35 x plain a, needs <= 0.92): heavy letter not heard']), ('خُوذِتَك', ['interdental th/dh (not Egyptian)']), ('خُوذِت', ['interdental th/dh (not Egyptian)']), ('صُوتَك', ['said light (1.32 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['خوزه'] lively=12.0
+     take 5: bad=3 [('حَطِّيت', ['said light (1.56 x plain a, needs <= 0.92): heavy letter not heard']), ('خُوذِتَك', ['interdental th/dh (not Egyptian)']), ('خُوذِت', ['interdental th/dh (not Egyptian)'])] whisper=0.061 unheard=[] lively=12.4
+     take 6: bad=1 [('خُوذِتَك', ['dropped U'])] whisper=0.210 unheard=['خوزه'] lively=12.8
+     take 7: bad=1 [('حَطِّيت', ['said light (1.58 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.8
+     take 8: bad=1 [('حَطِّيت', ['said light (1.83 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.041 unheard=[] lively=14.2
+   => BEST bad=1 [(2, 'حَطِّيت', ['said light (1.58 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: بَسّ لَو حَطِّيت خوذتك على خوذت حد. هَيِسْمَع صوتك مِن خِلَالْهَا.
+      heard: بس لو حطيت خوزتك على خوزة حد هيسمع صوتك من خلالها
+      phones: b a s ə l aʊ x a t iː t x uː z ɪ t ɛ k a n ɛ x uː z ɪ t h a d h aɪ j ɪ s m ɑː s uː t a k m ɪ n f ɪ n ə l
+TOTAL dur 15.57 s | lines with vowel issues: 1 | worst whisper 0.075
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8530.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7182.42it/s]
+[4] P/Mohammed: بس لو حطيت خوذتك على خوذة حد… هيسمع صوتك من خلالها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24649.46it/s]
+     take 1: bad=2 [('حَطِّيت', ['said light (1.11 x plain a, needs <= 0.92): heavy letter not heard']), ('خُوذِتَك', ['dropped U'])] whisper=0.000 unheard=[] lively=11.3
+     take 2: bad=1 [('حَطِّيت', ['said light (1.18 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.041 unheard=[] lively=14.2
+     take 3: bad=0 [] whisper=0.041 unheard=[] lively=15.1
+     take 4: bad=2 [('خُوذِتَك', ['interdental th/dh (not Egyptian)']), ('خُوذِت', ['interdental th/dh (not Egyptian)'])] whisper=0.210 unheard=['خوزه'] lively=12.1
+     take 5: bad=1 [('صُوتَك', ['A->U'])] whisper=0.210 unheard=['خوزه'] lively=13.1
+     take 6: bad=2 [('حَطِّيت', ['said light (1.36 x plain a, needs <= 0.92): heavy letter not heard']), ('صُوتَك', ['said light (1.03 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['خوزه'] lively=13.7
+     take 7: bad=2 [('لَو', ['dropped A']), ('صُوتَك', ['said light (1.77 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.020 unheard=[] lively=13.5
+     take 8: bad=2 [('حَطِّيت', ['said light (1.46 x plain a, needs <= 0.92): heavy letter not heard']), ('مِن', ['dropped I'])] whisper=0.210 unheard=['خوزه'] lively=15.5
+   => BEST bad=0 [] whisper=0.041 (8 takes)
+      say: بَسّ لو حَطِّيت خُوذِتَك عَلَى خُوذِت حَدّ. هَيِسْمَع صُوتَك مِن خِلَالْهَا.
+      heard: بس لو حطيت خزتك على خزة حد هيسمع صوتك من خلالها
+      phones: b a s s a l aʊ h a t iː t x u z ɪ t a k a l a x x u z e t a b d h a j i s m a s uː t a k m i n f i l ɛ l h e
+TOTAL dur 15.57 s | lines with vowel issues: 0 | worst whisper 0.075
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31752.34it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | صرّخت@0.16 | في@0.60 | الفضاء@0.70 | بأعلى@1.02 | صوتي@1.36
+l1 cut 0.00s flow=live nbad=0 pauses=0 | محدش@0.00 | هيسمع@0.46 | صوتك.@0.86
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | إزاي؟@0.00 | ده@0.72 | صوتي@0.98 | عالي!@1.26
+l3 cut 0.13s flow=tight nbad=0 pauses=0 | الصوت@0.00 | محتاج@0.44 | هوا@0.84 | يمشي@1.12 | فيه@1.48 | والفضاء@1.76 | مفيهوش@2.49 | هوا.@2.79
+l4 cut 0.08s flow=live nbad=0 pauses=0 | بس@0.00 | لو@0.24 | حطيت@0.42 | خوذتك@0.76 | على@1.20 | خوذة@1.36 | حد@1.76 | هيسمع@2.20 | صوتك@2.90 | من@3.22 | خلالها.@3.36
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | عشان@0.31 | أتخانق@0.61 | في@0.99 | الفضاء@1.07 | لازم@1.53 | ألزق@1.91 | راسي@2.21 | في@2.47 | راسك؟!@2.55
+[FS/FS-A06] 17.95s 1077 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/FS-A06.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44290.21it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | صرّخت@0.16 | في@0.60 | الفضاء@0.70 | بأعلى@1.02 | صوتي@1.34
+l1 cut 0.00s flow=live nbad=0 pauses=0 | محدش@0.00 | هيسمع@0.46 | صوتك.@0.86
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | إزاي؟@0.00 | ده@0.72 | صوتي@0.98 | عالي!@1.26
+l3 cut 0.13s flow=tight nbad=0 pauses=0 | الصوت@0.00 | محتاج@0.44 | هوا@0.84 | يمشي@1.12 | فيه@1.48 | والفضاء@1.76 | مفيهوش@2.49 | هوا.@2.79
+l4 cut 0.08s flow=live nbad=0 pauses=0 | بس@0.00 | لو@0.24 | حطيت@0.42 | خوذتك@0.76 | على@1.20 | خوذة@1.36 | حد@1.76 | هيسمع@2.20 | صوتك@2.90 | من@3.22 | خلالها.@3.36
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | عشان@0.31 | أتخانق@0.61 | في@0.99 | الفضاء@1.07 | لازم@1.53 | ألزق@1.91 | راسي@2.21 | في@2.47 | راسك؟!@2.55
+[FS/FS-A06] 17.95s 1077 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/FS-A06.mp4

@@ -538,3 +538,76 @@ l2 cut 0.00s flow=live nbad=1 pauses=0 | مجرد@0.00 | إنك@0.48 | تشوف@
 l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
 l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.86 | بيعدّيه@1.26 | تاوب@1.84 | صاحبه!@2.06
 l5 cut 0.00s flow=live nbad=1 pauses=0 | وإنت@0.00 | بُقك@0.56 | اتفتح@0.88 | ولا@1.36 | لسه؟@1.54
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27112.42it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | شوفتك@0.00 | بتتاوب@0.32 | وعدّيتني@1.01 | على@1.59 | طول!@1.71
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عادي@0.00 | التاوب@0.39 | بيعدي.@1.21
+l2 cut 0.00s flow=live nbad=1 pauses=0 | مجرد@0.00 | إنك@0.48 | تشوف@0.80 | التاوب،@1.10 | أو@1.62 | تسمع@1.96 | صوته@2.38 | ممكن@2.75 | يخليك@3.15 | تعمل@3.57 | زيه.@3.89
+l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
+l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.86 | بيعدّيه@1.26 | تاوب@1.84 | صاحبه!@2.06
+l5 cut 0.00s flow=live nbad=1 pauses=0 | وإنت@0.00 | بُقك@0.56 | اتفتح@0.88 | ولا@1.36 | لسه؟@1.54
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7904.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7139.76it/s]
+[2] P/Mohammed: مجرد إنك تشوف التاوب، أو تسمع صوته… ممكن يخليك تعمل زيه.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39532.84it/s]
+     take 1: bad=1 [('تِشُوف', ['dropped I'])] whisper=0.000 unheard=[] lively=16.3
+     take 2: bad=1 [('تِشُوف', ['dropped I'])] whisper=0.000 unheard=[] lively=19.8
+     take 3: bad=0 [] whisper=0.019 unheard=[] lively=19.0
+     take 4: bad=1 [('تِشُوف', ['dropped I'])] whisper=0.019 unheard=[] lively=13.6
+     take 5: bad=1 [('تِشُوف', ['I->U (unclear)'])] whisper=0.019 unheard=[] lively=15.9
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=15.6
+   => BEST bad=0 [] whisper=0.019 (6 takes)
+      say: مُجَرَّد إنك تِشُوف التاوب، أَو تِسْمَع صُوتُه. مُمْكِن يِخَلِّيك تِعْمِل زَيُّه.
+      heard: مجرد أنك تشوف التوب أو تسمع صوته ممكن يخليك تعمل زيه
+      phones: m o ɡ o r a d i n e k t e ʃ uː f i t aː u b aʊ t i s m a s uː t u m o m k i n i x e l i k t e h m i l z a j u
+[5] E/Mariam: وإنت… بُقك اتفتح ولا لسه؟
+     take 1: bad=2 [('وِإِنْتَ', ['dropped I']), ('وَلَّا', ['extra vowel A'])] whisper=0.091 unheard=[] lively=25.3
+     take 2: bad=1 [('voice', ["voice drift 0.16-0.42 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.091 unheard=[] lively=27.4
+     take 3: bad=0 [] whisper=0.091 unheard=[] lively=22.6
+     take 4: bad=1 [('اِتْفَتَح', ['extra vowel A'])] whisper=0.091 unheard=[] lively=24.6
+     take 5: bad=1 [('بُقَّك', ['dropped A*'])] whisper=0.091 unheard=[] lively=22.0
+     take 6: bad=1 [('بُقَّك', ['dropped U'])] whisper=0.227 unheard=[] lively=21.7
+     take 7: bad=0 [] whisper=0.286 unheard=['اتفتح'] lively=26.4
+     take 8: bad=2 [('اِتْفَتَح', ['dropped A']), ('لِسَّه', ['dropped A'])] whisper=0.091 unheard=[] lively=17.2
+   => BEST bad=0 [] whisper=0.091 (8 takes)
+      say: وِإِنْتَ. بُقَّك اِتْفَتَح ولا لِسَّه؟
+      heard: وإنت بقى كتفتح ولا لسه؟
+      phones: w u ʔ i n t a b u ʔ a k i t f aː t a ħ w a l a l i s s a
+TOTAL dur 14.53 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32455.24it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | شوفتك@0.00 | بتتاوب@0.32 | وعدّيتني@1.01 | على@1.59 | طول!@1.71
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عادي@0.00 | التاوب@0.39 | بيعدي.@1.21
+l2 cut 0.12s flow=live nbad=0 pauses=0 | مجرد@0.00 | إنك@0.46 | تشوف@0.64 | التاوب،@0.92 | أو@1.34 | تسمع@1.54 | صوته@1.92 | ممكن@2.32 | يخليك@2.92 | تعمل@3.48 | زيه.@3.86
+l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
+l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.86 | بيعدّيه@1.26 | تاوب@1.84 | صاحبه!@2.06
+l5 cut 0.00s flow=live nbad=1 pauses=0 | وإنت@0.00 | بُقك@0.61 | اتفتح@0.89 | ولا@1.29 | لسه؟@1.47
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7615.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7095.98it/s]
+[5] E/Mariam: وإنت… بُقك اتفتح ولا لسه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40740.99it/s]
+     take 1: bad=0 [] whisper=0.045 unheard=[] lively=24.1
+     take 2: bad=0 [] whisper=0.091 unheard=[] lively=12.7
+   => BEST bad=0 [] whisper=0.045 (2 takes)
+      say: وِإِنْتَ. بُقَّك اِتْفَتَح وَلَّا لِسَّه؟
+      heard: وانت بقك تفتح ولا لسه
+      phones: w i ʔ i n t a b u ʔ a k i t f a t a ħ w a l l a l i s a
+TOTAL dur 14.29 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26221.36it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | شوفتك@0.00 | بتتاوب@0.32 | وعدّيتني@1.01 | على@1.59 | طول!@1.71
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عادي@0.00 | التاوب@0.39 | بيعدي.@1.21
+l2 cut 0.12s flow=live nbad=0 pauses=0 | مجرد@0.00 | إنك@0.46 | تشوف@0.64 | التاوب،@0.92 | أو@1.34 | تسمع@1.54 | صوته@1.92 | ممكن@2.32 | يخليك@2.92 | تعمل@3.48 | زيه.@3.86
+l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
+l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.86 | بيعدّيه@1.26 | تاوب@1.84 | صاحبه!@2.06
+l5 cut 0.00s flow=live nbad=0 pauses=0 | وإنت@0.00 | بُقك@0.58 | اتفتح@0.92 | ولا@1.28 | لسه؟@1.48
+[FS/FS-B05] 17.04s 1022 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/FS-B05.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37189.14it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | شوفتك@0.00 | بتتاوب@0.32 | وعدّيتني@1.01 | على@1.59 | طول!@1.71
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عادي@0.00 | التاوب@0.39 | بيعدي.@1.21
+l2 cut 0.12s flow=live nbad=0 pauses=0 | مجرد@0.00 | إنك@0.46 | تشوف@0.64 | التاوب،@0.92 | أو@1.34 | تسمع@1.54 | صوته@1.92 | ممكن@2.32 | يخليك@2.92 | تعمل@3.48 | زيه.@3.86
+l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
+l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.86 | بيعدّيه@1.26 | تاوب@1.84 | صاحبه!@2.06
+l5 cut 0.00s flow=live nbad=0 pauses=0 | وإنت@0.00 | بُقك@0.58 | اتفتح@0.92 | ولا@1.28 | لسه؟@1.48
+[FS/FS-B05] 17.04s 1022 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/FS-B05.mp4

@@ -1,30 +1,1 @@
-[FS-B12] check OK (7 lines)
-   re-listen line 0 (large-v3-turbo): الأخرى كهربتني
-   rescore line 0 words: 0.056 -> 0.483
-   rescore line 1: 0 -> 1 [('الأُوكْرَة', ['article il- not said (ال dropped)'])]
-   re-listen line 1 (large-v3-turbo): مش الأكرة ده أنت اللي متشحن
-   rescore line 1 words: 0.185 -> 0.037
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16031.74it/s]
-   re-listen line 2 (large-v3-turbo): لما تمشي على السجادة جسمك بيلم شحنات زي البطارية
-   rescore line 2 words: 0.112 -> 0.0
-   rescore line 3: 0 -> 1 [('الشِّتَا', ['article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 3 (large-v3-turbo): طب إيش معنا؟ الشتاء
-   rescore line 3 words: 0.133 -> 0.35
-   re-listen line 4 (large-v3-turbo): الهوى في الشتا ناشف فجسمك بيلم شحنات أكتر
-   rescore line 4 words: 0.143 -> 0.093
-   rescore line 5: 0 -> 1 [('الشُّحْنَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 5 (large-v3-turbo): ولما تلمس معدن الشحنة كلها بتجري مرة واحدة
-   rescore line 5 words: 0.024 -> 0.0
-   re-listen line 6 (large-v3-turbo): يعني أنا بطارية ماشية ومحدش بيشحم موبايله مني؟
-   rescore line 6 words: 0.193 -> 0.022
-[FS-B12] re-voicing only lines [0, 1, 3, 5]
-  $ fisabil_vo.py FS-B12 8 0,1,3,5
-   line 0 E: vowels OK | words 0.056 | lively 22.5 | 1.88s
-   line 1 P: vowels OK | words 0.037 | lively 30.0 | 2.6s
-   line 2 P: vowels OK | words 0.0 | lively 14.9 | 3.73s
-   line 3 E: vowels OK | words 0.067 | lively 18.0 | 1.6s
-   line 4 P: vowels OK | words 0.093 | lively 13.7 | 3.44s
-   line 5 P: vowels OK | words 0.0 | lively 15.9 | 3.75s
-   line 6 E: vowels OK | words 0.022 | lively 14.0 | 2.87s
-  $ fs_words.py FS-B12
-[FS-B12] REFUSING TO RENDER: line 2: pause problem: after punctuation 0.41 s after «السجادة،»; no pause after punctuation 0.14 s after «شحنات»
+[FS-B12] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone

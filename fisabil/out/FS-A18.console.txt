@@ -1,25 +1,1 @@
-  [FS-A18] line 0: slip-prone word 'هنزل' (failed 67% of 27 takes) - consider rewording
-  [FS-A18] line 1: slip-prone word 'عليه' (failed 84% of 50 takes) - consider rewording
-[FS-A18] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18825.66it/s]
-   re-listen line 0 (large-v3-turbo): هنزل على المشتري وقف على سطحه
-   rescore line 1: 0 -> 1 [('المُشْتَرِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])]
-   re-listen line 1 (large-v3-turbo): مفيش سطح تقف عليه المشتري كله غاز
-   rescore line 1 words: 0.091 -> 0.0
-   re-listen line 2 (large-v3-turbo): طب هاوصل لفين
-   re-listen line 3 (large-v3-turbo): هتنزل في السحاب والضغط والحرارة هيزيدوا ويجبسوك
-   rescore line 3 words: 0.087 -> 0.022
-   re-listen line 4 (large-v3-turbo): ولو في أرض تقف عليها هتوزن مرتين ونص
-   rescore line 5: 0 -> 1 [('رِحْلَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])]
-   re-listen line 5 (large-v3-turbo): يعني رحلة للمشتري والميزان كمان بيكرهني
-   rescore line 5 words: 0.128 -> 0.0
-[FS-A18] re-voicing only lines [1, 5]
-  $ fisabil_vo.py FS-A18 8 1,5
-   line 0 E: vowels OK | words 0.0 | lively 20.9 | 2.03s
-   line 1 P: vowels OK | words 0.0 | lively 24.7 | 2.94s
-   line 2 E: vowels OK | words 0.083 | lively 19.5 | 1.43s
-   line 3 P: vowels OK | words 0.022 | lively 19.4 | 3.9s
-   line 4 P: vowels OK | words 0.027 | lively 16.5 | 3.25s
-   line 5 E: vowels OK | words 0.128 | lively 23.4 | 2.73s
-  $ fs_words.py FS-A18
-[FS-A18] REFUSING TO RENDER: line 0: pause problem: in-phrase 0.26 s after «على»; line 5: pause problem: in-phrase 0.26 s after «رحلة»
+[FS-A18] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
