@@ -1551,7 +1551,8 @@ def overlays(c, s):
     if seg["key"] == "outro":
         scoreboard(c, s); end_card(c, s)
     if b["who"] and not (seg["key"] == "intro" and b["act"] is None and False):
-        caption(c, b["who"], caption_text(s), clamp((t - b["t0"]) * 6) * clamp((b["t1"] - t) * 6))
+        if not os.environ.get("IZ_NO_CAPS"):          # teasers burn their own, larger captions
+            caption(c, b["who"], caption_text(s), clamp((t - b["t0"]) * 6) * clamp((b["t1"] - t) * 6))
     if not (seg["key"] == "intro" and during(s, "montage")):
         c.save(); IZ.iz_tag(c); c.restore()
 

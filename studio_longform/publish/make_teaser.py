@@ -1,6 +1,11 @@
-"""60 s vertical (1080x1920) teaser from the film's cold open: blurred fill, centre-cropped
-film window, hook title on top, chunked burned-in captions, end card pointing to YouTube."""
-import re, subprocess, sys
+"""60 s vertical (1080x1920) teaser from the film's cold open: blurred fill, film window, hook title on top,
+chunked burned-in captions, end card pointing to YouTube.
+
+    python make_teaser.py <film.mp4> <film.en.srt> <out.mp4> <fonts_dir>
+Env (defaults = the WL week-1 teaser): TEASER_T1 / TEASER_T2 (title lines, T2 in the accent colour),
+TEASER_SUB (end-card line), TEASER_LAYOUT = crop (centre crop, big) | full (whole 16:9 frame, nothing cut),
+TEASER_ACCENT = ASS BGR colour."""
+import os, re, subprocess, sys
 SRC = sys.argv[1]; SRT = sys.argv[2]; OUT = sys.argv[3]; FONTS = sys.argv[4]
 END = 60.0; CARD = 56.0
 def ts(s):
@@ -26,7 +31,11 @@ for a, b, text in cues:
     for c in chunks:
         d = (b - a) * len(c) / tot
         ev.append("Dialogue: 0,%s,%s,Cap,,0,0,0,,%s" % (ass_t(t), ass_t(min(t + d, CARD)), c.upper())); t += d
-Y = "&H004AC2FF&"   # film accent (#FFC24A) in ASS BGR
+Y = os.environ.get("TEASER_ACCENT", "&H004AC2FF&")   # film accent (#FFC24A) in ASS BGR
+T1 = os.environ.get("TEASER_T1", "WHAT IF EVERY HUMAN"); T2 = os.environ.get("TEASER_T2", "VANISHED TONIGHT?")
+SUB = os.environ.get("TEASER_SUB", "What If Lab  ·  15 minutes  ·  link in bio")
+FULL = os.environ.get("TEASER_LAYOUT", "crop") == "full"
+CAP_V = 1290 if FULL else 1530
 head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -37,22 +46,22 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Title,Anton,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,0,6,8,50,50,175
-Style: Cap,Montserrat,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,5,0,8,70,70,1530
+Style: Cap,Montserrat,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,5,0,8,70,70,{CAP_V}
 Style: Card,Anton,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,0,6,5,60,60,0
 Style: Sub,Montserrat,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,0,4,5,60,60,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,{ass_t(0)},{ass_t(CARD)},Title,,0,0,0,,WHAT IF EVERY HUMAN\\N{{\\c{Y}}}VANISHED TONIGHT?
+Dialogue: 1,{ass_t(0)},{ass_t(CARD)},Title,,0,0,0,,{T1}\\N{{\\c{Y}}}{T2}
 Dialogue: 1,{ass_t(CARD)},{ass_t(END)},Card,,0,0,0,,{{\\fad(250,0)\\pos(540,1585)}}WATCH THE FULL FILM
 Dialogue: 1,{ass_t(CARD)},{ass_t(END)},Card,,0,0,0,,{{\\fad(250,0)\\pos(540,1705)\\c{Y}}}ON YOUTUBE
-Dialogue: 1,{ass_t(CARD+0.3)},{ass_t(END)},Sub,,0,0,0,,{{\\fad(300,0)\\pos(540,1815)}}What If Lab  ·  15 minutes  ·  link in bio
+Dialogue: 1,{ass_t(CARD+0.3)},{ass_t(END)},Sub,,0,0,0,,{{\\fad(300,0)\\pos(540,1815)}}{SUB}
 """
 open("teaser.ass", "w", encoding="utf-8").write(head + "\n".join(ev) + "\n")
 vf = ("[0:v]split[a][b];"
       "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=40,eq=brightness=-0.30:saturation=0.8[bg];"
-      "[b]scale=1778:1000,crop=1080:948:349:0[fg];"
-      "[bg][fg]overlay=0:486,"
+      + ("[b]scale=1080:608[fg];[bg][fg]overlay=0:600," if FULL else
+         "[b]scale=1778:1000,crop=1080:948:349:0[fg];[bg][fg]overlay=0:486,") +
       f"ass=teaser.ass:fontsdir={FONTS},fade=t=in:st=0:d=0.3,fade=t=out:st={END-0.6}:d=0.6,format=yuv420p[v]")
 af = f"afade=t=out:st={END-1.5}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(END), "-i", SRC, "-filter_complex", vf, "-map", "[v]",
