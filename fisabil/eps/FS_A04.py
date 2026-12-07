@@ -13,7 +13,7 @@ EP = dict(code="FS-A04", kind="لو", title="القمر بيبعد عننا كل
     ("E", "طب هو ممكن يختفي بجد؟"),
     ("P", "هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة."),
     ("P", "بنَفْس سرعة ضوافرك وهي بتطول!"),
-    ("E", "يعني كل ما تطول… القمر يهرب؟!"),
+    ("E", "طب القمر بيهرب من ضوافري؟!"),
 ))
 HEADER = "لو القمر اختفى؟"
 TAIL = 1.4
@@ -33,7 +33,7 @@ BEATS = [
          number=("٤ سم كل سنة", "أربعة", 540, 380, 110), arrow=("بيهرب", 700, 740, 460, 740)),
     dict(shot="scene", bg="sky", who="P", props=[P("1f485", w="ضوافرك", x=380, y=720, size=300, anim="grow"),
          P("1f4cf", w="بتطول", x=780, y=720, size=260, anim="pop")], labels=[("نَفْس السرعة!", "بنفس", 540, 380)]),
-    dict(shot="react", who="E", mood="shock", arms="up", bg="burst3", sticker=("القمر يهرب؟!", "القمر"),
+    dict(shot="react", who="E", mood="shock", arms="up", bg="burst3", sticker=("بيهرب من ضوافري؟!", "ضوافري"),
          props=[P("1f485", w=0, x=820, y=560, size=200, anim="shake")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
