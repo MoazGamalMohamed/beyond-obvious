@@ -1,28 +1,10 @@
   [FS-B05] line 0: slip-prone word 'بتتاوب' (failed 75% of 32 takes) - consider rewording
   [FS-B05] line 2: slip-prone word 'تشوف' (failed 64% of 72 takes) - consider rewording
 [FS-B05] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38933.93it/s]
-  $ fs_words.py FS-B05
-[FS-B05] lines [2, 5] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-B05 8 2,5
-   line 0 E: vowels OK | words 0.074 | lively 17.6 | 2.16s
-   line 1 P: vowels OK | words 0.118 | lively 15.7 | 1.85s
-   line 2 P: vowels OK | words 0.019 | lively 19.0 | 4.64s
-   line 3 E: vowels OK | words 0.1 | lively 24.2 | 1.23s
-   line 4 P: vowels OK | words 0.167 | lively 16.6 | 2.69s
-   line 5 E: vowels OK | words 0.091 | lively 22.6 | 1.96s
-  $ fs_words.py FS-B05
-[FS-B05] lines [5] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-B05 8 5
-   line 0 E: vowels OK | words 0.074 | lively 17.6 | 2.16s
-   line 1 P: vowels OK | words 0.118 | lively 15.7 | 1.85s
-   line 2 P: vowels OK | words 0.019 | lively 19.0 | 4.4s
-   line 3 E: vowels OK | words 0.1 | lively 24.2 | 1.23s
-   line 4 P: vowels OK | words 0.167 | lively 16.6 | 2.69s
-   line 5 E: vowels OK | words 0.045 | lively 24.1 | 1.96s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37878.27it/s]
   $ fs_words.py FS-B05
   $ fs_story.py FS-B05 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/FS-B05.mp4
   $ fs_story.py FS-B05 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/cover.png
   $ fs_story.py FS-B05 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/qa_sheet.png
 [FS-B05] QA: 17.0s, -14.8 LUFS
-[FS-B05] done in 47.6 min
+[FS-B05] done in 6.0 min
