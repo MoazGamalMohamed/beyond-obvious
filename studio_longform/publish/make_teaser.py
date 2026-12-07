@@ -57,12 +57,13 @@ Dialogue: 1,{ass_t(CARD)},{ass_t(END)},Card,,0,0,0,,{{\\fad(250,0)\\pos(540,1585
 Dialogue: 1,{ass_t(CARD)},{ass_t(END)},Card,,0,0,0,,{{\\fad(250,0)\\pos(540,1705)\\c{Y}}}ON YOUTUBE
 Dialogue: 1,{ass_t(CARD+0.3)},{ass_t(END)},Sub,,0,0,0,,{{\\fad(300,0)\\pos(540,1815)}}{SUB}
 """
-open("teaser.ass", "w", encoding="utf-8").write(head + "\n".join(ev) + "\n")
+ASS = os.path.splitext(OUT)[0] + ".ass"   # one per teaser: parallel runs must not share it
+open(ASS, "w", encoding="utf-8").write(head + "\n".join(ev) + "\n")
 vf = ("[0:v]split[a][b];"
       "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=40,eq=brightness=-0.30:saturation=0.8[bg];"
       + ("[b]scale=1080:608[fg];[bg][fg]overlay=0:600," if FULL else
          "[b]scale=1778:1000,crop=1080:948:349:0[fg];[bg][fg]overlay=0:486,") +
-      f"ass=teaser.ass:fontsdir={FONTS},fade=t=in:st=0:d=0.3,fade=t=out:st={END-0.6}:d=0.6,format=yuv420p[v]")
+      f"ass={ASS}:fontsdir={FONTS},fade=t=in:st=0:d=0.3,fade=t=out:st={END-0.6}:d=0.6,format=yuv420p[v]")
 af = f"afade=t=out:st={END-1.5}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(END), "-i", SRC, "-filter_complex", vf, "-map", "[v]",
                 "-map", "0:a", "-af", af, "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-r", "30",
