@@ -278,3 +278,48 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني الموز دي عايزة تضغطة
       phones: j a n i l m uː z d i a s a t d ʁ a t[ a
 TOTAL dur 16.92 s | lines with vowel issues: 1 | worst whisper 0.22
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9540.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5895.15it/s]
+[5] E/Mariam: يعني الموزة دي… عايزة كوباية شاي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17949.52it/s]
+     take 1: bad=0 [] whisper=0.687 lively=21.4
+     take 2: bad=0 [] whisper=0.394 lively=14.7
+     take 3: bad=0 [] whisper=0.394 lively=22.2
+     take 4: bad=0 [] whisper=0.394 lively=17.8
+     take 5: bad=0 [] whisper=0.394 lively=11.3
+     take 6: bad=1 [('يَعْنِي', ['extra vowel A'])] whisper=0.458 lively=12.0
+     take 7: bad=0 [] whisper=0.490 lively=12.6
+     take 8: bad=0 [] whisper=0.719 lively=13.4
+   => BEST bad=0 [] whisper=0.394 (8 takes)  <-- CHECK
+      say: يَعْنِي المُوزَة دِي. عَايْزَة كُبَّايَة شَاي!
+      heard: يعني المزدي عايزة كبية شي
+      phones: j a n i m u z a d i a z a k u b a j a ʃ e
+TOTAL dur 16.99 s | lines with vowel issues: 0 | worst whisper 0.394
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5521.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5717.81it/s]
+[5] E/Mariam: يعني الموزة دي… عايزة كوباية شاي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16478.89it/s]
+     take 1: bad=0 [] whisper=0.426 lively=20.1
+     take 2: bad=0 [] whisper=0.294 lively=13.6
+     take 3: bad=0 [] whisper=0.490 lively=18.1
+     take 4: bad=0 [] whisper=0.229 lively=14.8
+     take 5: bad=1 [('شَاي', ['A->I'])] whisper=0.523 lively=23.1
+     take 6: bad=1 [('شَاي', ['A->I'])] whisper=0.361 lively=14.3
+     take 7: bad=0 [] whisper=0.458 lively=20.5
+     take 8: bad=0 [] whisper=0.458 lively=12.0
+   => BEST bad=0 [] whisper=0.229 (8 takes)  <-- CHECK
+      say: يَعْنِي المُوزَة دِي. عَايْزَة كُبَّايَة شَاي!
+      heard: يعني الموزدي عايزة كباية شي
+      phones: j a n i l m u z a d i a i z a k u b e j a ʃ e
+TOTAL dur 16.97 s | lines with vowel issues: 0 | worst whisper 0.229
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26140.42it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حطيت@0.00 | الموز@0.33 | في@0.67 | التلاجة@0.67 | اسود!@1.27
+l1 cut 0.00s flow=live nbad=0 pauses=0 | القشرة@0.00 | بس@0.43 | اللي@0.63 | اسودت@0.91 | جوه@1.45 | لسه@1.83 | زي@2.11 | ما@2.27 | هو.@2.27
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | البرد@0.00 | بيبوّظ@0.68 | خلاياها@1.22 | وده@1.82 | اللي@2.22 | بيسوّدها.@2.44
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الموز@0.36 | بيبرد؟@0.76
+l4 cut 0.15s flow=live nbad=0 pauses=0 | الموز@0.00 | أصله@0.40 | من@0.80 | بلاد@0.92 | حر@1.30 | فالتلاجة@1.58 | بالنسباله@2.53 | زي@3.25 | القطب@3.55 | الشمالي.@3.91
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الموزة@0.31 | دي@0.75 | عايزة@0.75 | كوباية@1.13 | شاي!@1.51
+[FS/FS-B20] 18.09s 1085 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B20/FS-B20.mp4
