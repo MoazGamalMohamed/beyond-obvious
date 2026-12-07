@@ -314,7 +314,7 @@ PINNED = {
     "city street aerial view traffic": {"file": "Skyscrapers and traffic in city (Unsplash).jpg", "creator": "Alexander Pidgeon", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     # BO Dec 18 'Never Touched Anything' / BO Dec 25 'Time Speeds Up' / WL Dec 27 'Rings': hand-picked from the lf-candidates contact sheets
     "finger touching smartphone screen": {"file": "Smartphone-mobile-hand-technology-internet-finger.jpg", "creator": "Unknown authorUnknown author", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
-    "person sitting on chair": {"file": "Woman Sitting on Sun Chair Beside Seashore.jpg", "creator": "Andrea Piacquadio", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "person sitting on chair": {"file": "Man sitting in metal chair (5831086634).jpg", "creator": "Timothy Krause", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
     "salt grains macro": {"file": "Salt Crystals1.jpg", "creator": "Donald Olszewski", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
     "green peas closeup": {"file": "Pisum sativum seedling (8755683513).jpg", "creator": "Jun Seita from Palo Alto, CA, U.S.", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
     "sugar cube": {"file": "Sugarcubes.jpg", "creator": "Pallbo", "license": "Public domain", "license_url": ""},
@@ -323,11 +323,13 @@ PINNED = {
     "hand touching paper": {"file": "Man writing on paper (Unsplash).jpg", "creator": "Olu Eletu flenjoore", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "polished metal blocks": {"file": "GageBlocks 005.jpg", "creator": "National Institute of Standards and Technology", "license": "Public domain", "license_url": ""},
     "neutron star": {"nasa": "GSFC_20171208_Archive_e001098", "title": "Neutron Stars Rip Each Other Apart to Form Black Hole", "creator": "GSFC"},
-    "hands almost touching": {"file": "Michelangelo - Creation of Adam (cropped).jpg", "creator": "Michelangelo", "license": "Public domain", "license_url": ""},
+    "hands almost touching": {"file": "Michelangelo - Creation of Adam (cropped).jpg", "creator": "Michelangelo", "license": "Public domain", "license_url": "",
+                              "box": [0.20, 0.23, 0.56, 0.67]},       # just the two hands
     "billiard balls": {"file": "Break! (15955696631).jpg", "creator": "cogdogblog", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
     "empty wooden chair": {"file": "Table and chairs in Cologne (Unsplash).jpg", "creator": "Daniel von Appen daniel_von_appen", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "gecko on glass": {"file": "Madagascan Day Gecko (9369358744).jpg", "creator": "Bernard Spragg. NZ from Christchurch, New Zealand", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
-    "children playing in summer sprinkler": {"file": "Sprinkler Fun (13846184435).jpg", "creator": "Austin Kirk", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "child on swing summer": {"file": "Sisters playing on a swing.jpg", "creator": "Linda Bartlett", "license": "Public domain", "license_url": ""},
+    "kids running in grass": {"file": "NT-Annual Easter Egg Hunt (5669938478).jpg", "creator": "Virginia State Parks staff", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
     "old clock face closeup": {"file": "Antique clock face (38629353140).jpg", "creator": "Thomas Quine", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
     "birthday cake candles": {"file": "Birthday cake with seven candles.jpg", "creator": "Jeevan Singla", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "hourglass sand": {"file": "Hourglass 1.jpg", "creator": "Suohros", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
@@ -379,6 +381,14 @@ PINNED = {
     "clock face closeup": {"file": "Antique clock face (38629353140).jpg", "creator": "Thomas Quine", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
 }
 
+def _box(b, box):
+    """Crop a pinned picture to the fractional box (x0, y0, x1, y1) before the 16:9 cover crop, e.g. to frame
+    one detail of a large painting."""
+    im = Image.open(io.BytesIO(b)).convert("RGB"); w, h = im.size
+    x0, y0, x1, y1 = box
+    out = io.BytesIO(); im.crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))).save(out, "JPEG", quality=94)
+    return out.getvalue()
+
 def pinned(query):
     p = PINNED.get(query)
     if not p:
@@ -398,8 +408,9 @@ def pinned(query):
         return None
     base = "https://commons.wikimedia.org/wiki/Special:FilePath/" + requests.utils.quote(p["file"])
     # standard thumbnail widths are usually already cached at the CDN; rotate through them when rate-limited
+    widths = ("3840", "2560", "2048", "1920") if p.get("box") else ("1920", "2560", "1600", "2048")
     for k in range(8):
-        url = base + "?width=" + ("1920", "2560", "1600", "2048")[k % 4]
+        url = base + "?width=" + widths[k % 4]
         try:
             r = SESS.get(url, timeout=40)
         except Exception:
@@ -407,15 +418,16 @@ def pinned(query):
         if r.status_code == 429:
             time.sleep(10 + 5 * k); continue
         if r.ok and _ok_image(r.content):
+            content = _box(r.content, p["box"]) if p.get("box") else r.content
             title = "File:" + p["file"]
             lic = p["license"]
             if p.get("license_url"):
                 att = f'"{title}" by {p["creator"]} is licensed under {lic} ({p["license_url"]}).'
             else:
                 att = f'"{title}" by {p["creator"]} ({lic}).'
-            return r.content, {"source": "Wikimedia Commons", "title": title,
-                               "license": lic, "url": url,
-                               "creator": p["creator"], "attribution": att}
+            return content, {"source": "Wikimedia Commons", "title": title,
+                             "license": lic, "url": url, "box": p.get("box"),
+                             "creator": p["creator"], "attribution": att}
         break
     return None
 
@@ -492,7 +504,7 @@ def main():
         pin = PINNED.get(q)
         if pin and os.path.exists(path):              # a pinned file replaces whatever an older search cached
             want_title = pin.get("title", pin["nasa"]) if pin.get("nasa") else "File:" + pin["file"]
-            if (credits.get(sl) or {}).get("title") != want_title:
+            if (credits.get(sl) or {}).get("title") != want_title or (credits.get(sl) or {}).get("box") != pin.get("box"):
                 os.remove(path)
         if os.path.exists(path) and sl in credits and not lic_ok(credits[sl]):
             print("  LICENCE REFUSED, re-fetching:", q, "|", credits[sl].get("license"), flush=True)

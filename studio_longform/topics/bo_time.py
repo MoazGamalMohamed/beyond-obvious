@@ -63,7 +63,7 @@ SCRIPT = [
     # ==================== COLD OPEN ====================
     S("cold", "statement",
       "When you were a kid, one summer lasted forever. Now a whole year can vanish between one birthday and the next. You're not imagining it. Almost everyone feels it.",
-      title="WHERE DID THE YEAR GO?", imgs=["children playing in summer sprinkler"]),
+      title="WHERE DID THE YEAR GO?", imgs=["child on swing summer"]),
     S("cold", "shot",
       "But the clocks haven't changed. A year at forty is exactly as long as a year at eight. What changed is the way your brain measures time.",
       cap="Same clock. A different brain.", imgs=["old clock face closeup", "birthday cake candles"]),
@@ -189,7 +189,7 @@ SCRIPT = [
       cap="Ages 20 to 59: time feels like pressure", imgs=["busy office desk"]),
     S("million", "shot",
       "When you're rushing, you're not noticing time, and you're not making memories. Then you look up, and the year is gone.",
-      cap="Rushing: no attention, no memories", imgs=["calendar"]),
+      cap="Rushing: no attention, no memories", imgs=["calendar pages"]),
     S("million", "shot",
       "Millions of people felt this during the pandemic lockdowns. In one UK study of six hundred people, more than eight in ten said time had felt strange. For some it crawled, for others it raced, and the endless same-looking days later blurred into one.",
       cap="Lockdown: 8 in 10 felt time warp", imgs=["empty city street lockdown"]),
@@ -219,7 +219,7 @@ SCRIPT = [
       cap="5. Notice your days", imgs=["writing in a journal"]),
     S("payoff", "statement",
       "You can't add hours to the day. But you can make sure each one leaves something behind. Make this the year that feels long.",
-      title="MAKE THIS A LONG YEAR", imgs=["children playing in summer sprinkler"]),
+      title="MAKE THIS A LONG YEAR", imgs=["kids running in grass"]),
     S("payoff", "chapter", "", card="BEYOND OBVIOUS", sub=TITLE, hold=4.0),
 ]
 

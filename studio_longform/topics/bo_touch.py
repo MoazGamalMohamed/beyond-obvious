@@ -163,7 +163,7 @@ SCRIPT = [
     S("k1000", "chapter", "", idx=4, hold=2.4),
     S("k1000", "shot",
       "So when you touch something, your atoms come to within about a third of a billionth of a metre of its atoms. And there the push takes over.",
-      cap="Closest approach: about 0.3 billionths of a metre", imgs=["fingertip touching surface macro"]),
+      cap="Closest approach: about 0.3 billionths of a metre", viz="repel"),
     S("k1000", "equation",
       "That sounds close. But compare it with the size of a nucleus. The centres of your atoms stay hundreds of thousands of times farther apart than their own size.",
       tex=r"$\frac{3\times10^{-10}\,\mathrm{m}}{10^{-15}\,\mathrm{m}}\;\approx\;3\times10^{5}$", sub="the nuclei never come close", viz="repel"),
