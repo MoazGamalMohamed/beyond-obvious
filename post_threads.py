@@ -173,11 +173,17 @@ def post_teaser(uid, tok, text, link):
     try:
         return _publish(data)
     except Exception as e:
-        # Threads rejects some link attachments (notably instagram.com reel URLs,
-        # OAuth subcode 4279047 "invalid link attachment"). Degrade gracefully to a
-        # text-only teaser so the post still lands and the pipeline advances to the
-        # next reel, instead of hard-failing and retrying the same one forever.
-        if link and ("4279047" in str(e) or "invalid link attachment" in str(e).lower()):
+        # Threads rejects instagram.com reel URLs as link attachments, and signals
+        # it inconsistently: sometimes subcode 4279047 "invalid link attachment" at
+        # publish, sometimes it invalidates the container so publish reports 4279009
+        # "media not found". Either way, when a link was attached, drop it and post
+        # the teaser text-only so it still lands and the pipeline advances to the
+        # next reel, instead of hard-failing and re-picking the same one forever.
+        msg = str(e).lower()
+        link_rejected = ("4279047" in msg or "invalid link attachment" in msg
+                         or "4279009" in msg or "media not found" in msg
+                         or "cannot be found" in msg)
+        if link and link_rejected:
             T.log("[%s] Threads rejected the link attachment; posting the teaser text-only." % BRAND)
             data.pop("link_attachment", None)
             return _publish(data)
