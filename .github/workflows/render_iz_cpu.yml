@@ -48,7 +48,7 @@ jobs:
       - name: system packages
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
       - name: python packages
-        run: pip install -q pycairo numpy scipy soundfile
+        run: pip install -q "pycairo==1.29.0" "numpy==2.2.6" "scipy==1.15.3" "soundfile==0.13.1" "pillow==11.3.0" || pip install -q pycairo numpy scipy soundfile pillow
       - name: fonts
         run: mkdir -p ~/.fonts && cp iz_render/fonts/*.ttf ~/.fonts/ && fc-cache -f && fc-list | grep -i fredoka
       - name: render

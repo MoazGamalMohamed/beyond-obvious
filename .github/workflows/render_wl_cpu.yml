@@ -1,0 +1,74 @@
+name: Render What If Lab videos on CPU (free)
+
+# What If Lab ONLY. Renders finished-narration episodes on free GitHub runners, one episode per
+# job, with the same engine (wl_render/engine), music and fonts as the local pipeline. The
+# narration for each episode (Chatterbox wavs + word timings) lives in wl_render/jobs/<EPID>/vox/
+# on the ref you dispatch. Each video comes back as an artifact video-<EPID> (mp4 + cover jpg).
+# Nothing is committed, uploaded or posted anywhere.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Comma-separated episode ids, e.g. WL-197,WL-199"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          EPS: ${{ inputs.episodes }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, json
+          eps = [e.strip() for e in os.environ["EPS"].split(",") if re.fullmatch(r"WL-\d{3}", e.strip())]
+          print("matrix=" + json.dumps({"ep": eps}))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wl_render
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: system packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig fonts-noto-color-emoji
+      - name: python packages
+        run: pip install -q "pycairo==1.29.0" "numpy==2.2.6" "soundfile==0.13.1" "pillow==11.3.0" || pip install -q pycairo numpy soundfile pillow
+      - name: fonts
+        run: |
+          mkdir -p ~/.fonts && cp wl_render/fonts/*.ttf ~/.fonts/ && fc-cache -f
+          fc-list | grep -i -e lilita -e fredoka
+          test -s /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf
+      - name: render
+        env:
+          EP: ${{ matrix.ep }}
+        run: |
+          W="$RUNNER_TEMP/w"
+          mkdir -p "$W/wl" "$W/dl" "$W/vox" "$W/wl_series"
+          cp wl_render/engine/*.py "$W/wl/"
+          cp -r wl_render/music "$W/dl/music"
+          cp wl_render/jobs/$EP/vox/* "$W/vox/"
+          cd "$W" && python3 wl/wl_auto.py render "$EP"
+          ls -la "$W/wl_series"
+          test -n "$(ls "$W"/wl_series/*.mp4)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.ep }}
+          path: ${{ runner.temp }}/w/wl_series/
+          retention-days: 7
