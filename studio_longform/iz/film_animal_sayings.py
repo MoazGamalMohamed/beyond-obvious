@@ -949,11 +949,11 @@ def _w_bat(c, s):
     # magnifier on the fruit bat's big eyes ("Look at those huge eyes!")
     if eyes["t0"] + 0.5 <= t < ein["t0"] + 0.3:
         a = ease(prog(t, eyes["t0"] + 0.5, eyes["t0"] + 0.9)) * (1 - ease(prog(t, ein["t0"] - 0.1, ein["t0"] + 0.3)))
-        mx0, my0, r = 1210, 330, 165 * a
+        mx0, my0, r = 1423, 509, 120 * a              # left of the bat, under the top chip, above Bruno
         hx, hy = TRX + 80, TRY + 6 + 198
         if r > 2:
             c.new_path(); c.set_dash([16, 12]); c.set_source_rgba(*INK, 0.55 * a); c.set_line_width(5)
-            c.move_to(hx - 60, hy - 10); c.line_to(mx0 + r * 0.92, my0 + r * 0.35); c.stroke(); c.set_dash([])
+            c.move_to(hx - 45, hy - 5); c.line_to(mx0 + r * 0.97, my0 + r * 0.15); c.stroke(); c.set_dash([])
             c.save(); c.new_path(); c.arc(mx0, my0, r, 0, 2 * math.pi)
             c.set_source_rgb(0.93, 0.80, 0.84); c.fill_preserve(); c.clip(); c.new_path()
             c.translate(mx0, my0); c.scale(2.5 * a, 2.5 * a); c.translate(-hx, -hy + 12)
@@ -1266,8 +1266,9 @@ def slowmo_label(c, s):
     for y in (0, H - 70):                            # letterbox bars
         c.rectangle(0, y, W, 70); c.set_source_rgba(0, 0, 0, 0.85 * a); c.fill()
     c.select_font_face("Anton"); c.set_font_size(44)
-    c.move_to(60, 50); c.set_source_rgba(1, 1, 1, a); show(c, "SLOW MOTION")
-    c.arc(42, 35, 10, 0, 2 * math.pi); c.set_source_rgba(0.95, 0.2, 0.2, a * (0.5 + 0.5 * math.sin(s.T * 8))); c.fill()
+    tw = c.text_extents("SLOW MOTION").x_advance; x0 = W / 2 - tw / 2 + 14     # centred in the top bar, clear of the brand tag
+    c.move_to(x0, 52); c.set_source_rgba(1, 1, 1, a); show(c, "SLOW MOTION")
+    c.new_path(); c.arc(x0 - 22, 36, 10, 0, 2 * math.pi); c.set_source_rgba(0.95, 0.2, 0.2, a * (0.5 + 0.5 * math.sin(s.T * 8))); c.fill()
 
 # ---------- 8 dog vision (meadow set, framed further right)
 DV_M = np.array([[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]], np.float32)
