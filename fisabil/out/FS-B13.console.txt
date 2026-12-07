@@ -1,24 +1,1 @@
-  [FS-B13] line 3: slip-prone word 'قدام' (failed 62% of 48 takes) - consider rewording
-[FS-B13] check OK (6 lines)
-   re-listen line 0 (large-v3-turbo): عيني الشمال بترف حد بيجيب في سيرتي
-   rescore line 0 words: 0.059 -> 0.0
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17229.57it/s]
-   rescore line 1: 0 -> 1 [('صُغَيَّرَة', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard'])]
-   re-listen line 1 (large-v3-turbo): محدش جاب سيرتك دي عضلة صغيرة في جفنك تعبان
-   rescore line 1 words: 0.143 -> 0.023
-   re-listen line 2 (large-v3-turbo): تعبان من إيه؟
-   re-listen line 3 (large-v3-turbo): من قلة النوم أو القهوة الكتير أو التوتر أو قعدتك قدام الموبايل
-   rescore line 3 words: 0.091 -> 0.0
-   re-listen line 4 (large-v3-turbo): وغالباً بتختفي بعد كام يوم أول متر تاح
-   rescore line 4 words: 0.026 -> 0.079
-   re-listen line 5 (large-v3-turbo): يعني أنا مش مشهورة أنا بس عايزة نوم
-[FS-B13] re-voicing only lines [1, 3]
-  $ fisabil_vo.py FS-B13 8 1,3
-   line 0 E: vowels OK | words 0.0 | lively 25.9 | 2.36s
-   line 1 P: vowels OK | words 0.023 | lively 13.5 | 3.72s
-   line 2 E: vowels OK | words 0.077 | lively 19.9 | 1.03s
-   line 3 P: vowels OK | words 0.0 | lively 15.1 | 5.31s
-   line 4 P: vowels OK | words 0.079 | lively 11.3 | 2.66s
-   line 5 E: vowels OK | words 0.0 | lively 19.4 | 2.17s
-  $ fs_words.py FS-B13
-[FS-B13] REFUSING TO RENDER: line 0: pause problem: no pause after punctuation 0.0 s after «بترف»; line 1: pause problem: no pause after punctuation 0.13 s after «سيرتك»
+[FS-B13] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
