@@ -1,8 +1,8 @@
 {
  "_comment": "Fi Sabil GPU voice batch: push this file to run .github/workflows/fisabil_gpu.yml (voice on Kaggle's free GPU, render on GitHub). mode push = send a batch, harvest = collect the batch in gpu_state.json.",
- "mode": "push",
+ "mode": "harvest",
  "accelerator": "",
- "wait_min": 5,
+ "wait_min": 3,
  "episodes": [
   "FS-A11",
   "FS-A12",
@@ -10,5 +10,5 @@
   "FS-A14"
  ],
  "parallel": 1,
- "_note": "03:25Z Dec 7: the 16:20Z kernel finally ran but could not find the dataset (Kaggle unpacked the archive) -> kernel accepts both layouts; accelerator \"\" = IZ config"
+ "_note": "05:31Z Dec 7 harvest check"
 }
