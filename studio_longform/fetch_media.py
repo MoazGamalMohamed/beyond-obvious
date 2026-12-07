@@ -146,7 +146,109 @@ ORDER = {"nasa": [nasa, openverse, wikimedia],
          "stock": [openverse, wikimedia, nasa],
          "auto": [openverse, nasa, wikimedia]}
 
+# ----------------------------------------------------------------- pinned
+# A few beats need an exact, hand-verified image so they are always clear and
+# on-topic (free-text search can mis-rank). Each entry pins a specific
+# Wikimedia Commons file (all PD / CC-BY, no ShareAlike -> monetisation-safe),
+# downloaded from the stable Special:FilePath CDN path.
+BY = {"2.0": "https://creativecommons.org/licenses/by/2.0/",
+      "2.5": "https://creativecommons.org/licenses/by/2.5/",
+      "3.0": "https://creativecommons.org/licenses/by/3.0/",
+      "4.0": "https://creativecommons.org/licenses/by/4.0/"}
+PINNED = {
+    # ---- the "week" chapter (farms / pets / city reclaimed) ----
+    "empty city street no people deserted": {
+        "file": "Powell Street near turntable, San Francisco, California, May 19, 2020.jpg",
+        "creator": "Sharon Hahn Darlin", "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "empty refrigerator open": {
+        "file": "Food Safety - Cut Waste in Refrigerators (20200608-FSIS-LSC-0133).jpg",
+        "creator": "USDA", "license": "Public Domain", "license_url": ""},
+    "stray dog city street": {
+        "file": "Stray dog (6238879635).jpg",
+        "creator": "Francisco Anzola", "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "dairy cows barn": {
+        "file": "Cows grazing near Jakovica 01.jpg",
+        "creator": "Ajznponar", "license": "CC0", "license_url": ""},
+    "lion zoo enclosure": {
+        "file": "Male African Lion (4229657813).jpg",
+        "creator": "Rennett Stowe", "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "empty barn farm interior": {
+        "file": "Cheadle barn.jpg",
+        "creator": "Gentry George, U.S. Fish and Wildlife Service", "license": "Public Domain", "license_url": ""},
+    "oil refinery fire flames night": {
+        "file": "Anacortes Refinery 31911.JPG",
+        "creator": "Walter Siegmund", "license": "CC BY 2.5", "license_url": BY["2.5"]},
+    "cat on city street alley": {
+        "file": "Nieuwe jonkerstraat ampterdam outdoors cat.jpg",
+        "creator": "SpanishSnake", "license": "CC0", "license_url": ""},
+    # ---- century / millennium (collapse, meltdown, ruins) ----
+    "large concrete dam water reservoir": {
+        "file": "Hoover Dam Ohio.JPG",
+        "creator": "Analogue Kid", "license": "CC BY 2.5", "license_url": BY["2.5"]},
+    "abandoned mine tunnel underground": {
+        "file": "Abandoned Sunro Mine Tunnels - panoramio.jpg",
+        "creator": "Kiwibirdman", "license": "CC BY 3.0", "license_url": BY["3.0"]},
+    "great pyramid of giza egypt": {
+        "file": "Great Pyramid (Pyramid of Cheops Khufu), Giza, GG, EGY (40936203693).jpg",
+        "creator": "Warren LeMay", "license": "CC0", "license_url": ""},
+    "ancient stone ruins pillars": {
+        "file": "Circular stone enclosure with T-shaped pillars under a roof, Göbekli Tepe, Şanlıurfa Province, Turkey, 2024.jpg",
+        "creator": "Middle East Minorities", "license": "CC BY 4.0", "license_url": BY["4.0"]},
+    "mount rushmore monument": {
+        "file": "Mount Rushmore (52518385834).jpg",
+        "creator": "Bernard Spragg. NZ", "license": "Public Domain", "license_url": ""},
+    # ---- million years (Anthropocene / warning / wilderness) ----
+    "steel barrels industrial": {
+        "file": "WendlandAntiNuclearProtest7.jpg",
+        "creator": "Christian Fischer", "license": "Public Domain", "license_url": ""},
+    "mountain wilderness landscape": {
+        "file": "Greetings from the sun. - Flickr - simon berger.jpg",
+        "creator": "Simon Berger", "license": "CC0", "license_url": ""},
+    "fossil bone embedded in rock": {
+        "file": "Fried chicken bones.jpg",
+        "creator": "Shane Adams", "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "old glass bottle antique": {
+        "file": "Little Box Filled With Vintage Glass Medicine Bottles (27732574189).jpg",
+        "creator": "Cindy Shebley", "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    # ---- payoff (what outlasts us) ----
+    "whole earth from space": {
+        "file": "NASA-Apollo8-Dec24-Earthrise.jpg",
+        "creator": "NASA / Apollo 8", "license": "Public Domain", "license_url": ""},
+    "pioneer plaque spacecraft": {
+        "file": "Pioneer plaque.svg",
+        "creator": "NASA (design C. Sagan & F. Drake, art L. S. Sagan)", "license": "Public Domain", "license_url": ""},
+}
+
+def pinned(query):
+    p = PINNED.get(query)
+    if not p:
+        return None
+    url = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
+           + requests.utils.quote(p["file"]) + "?width=1920")
+    for _ in range(5):
+        try:
+            r = SESS.get(url, timeout=40)
+        except Exception:
+            time.sleep(6); continue
+        if r.status_code == 429:
+            time.sleep(15); continue
+        if r.ok and _ok_image(r.content):
+            title = "File:" + p["file"]
+            lic = p["license"]
+            if p.get("license_url"):
+                att = f'"{title}" by {p["creator"]} is licensed under {lic} ({p["license_url"]}).'
+            else:
+                att = f'"{title}" by {p["creator"]} ({lic}).'
+            return r.content, {"source": "Wikimedia Commons", "title": title,
+                               "license": lic, "url": url,
+                               "creator": p["creator"], "attribution": att}
+        break
+    return None
+
 def fetch_one(query, src):
+    got = pinned(query)
+    if got:
+        return got
     for fn in ORDER.get(src, ORDER["auto"]):
         try:
             got = fn(query)
