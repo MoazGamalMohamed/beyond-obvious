@@ -293,3 +293,122 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | بعد@0.00 | كام@0.16 | متر@0.50
 l5 cut 0.18s flow=live nbad=0 pauses=0 | يعني@0.00 | الخطر@0.21 | الحقيقي@0.51 | إني@0.99 | أضيّع@1.23 | الجنيه!@1.47
 [FS/FS-A21] 15.79s 947 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/FS-A21.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13687.15it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10794.96it/s]
+[0] E/Mariam: لو رميت جنيه من فوق أطول برج في الدنيا… هيقتل حد؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29335.15it/s]
+     take 1: bad=2 [('أَطْوَل', ['extra vowel A']), ('هَيِقْتِل', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.022 unheard=[] lively=20.5
+     take 2: bad=0 [] whisper=0.250 unheard=['هياتل'] lively=20.5
+     take 3: bad=0 [] whisper=0.210 unheard=['رميت'] lively=14.3
+     take 4: bad=1 [('رَمِيت', ['A->I'])] whisper=0.043 unheard=[] lively=22.1
+     take 5: bad=0 [] whisper=0.210 unheard=['برج'] lively=16.7
+     take 6: bad=1 [('هَيِقْتِل', ['extra vowel A'])] whisper=0.210 unheard=['هياتل'] lively=22.5
+     take 7: bad=2 [('لَو', ['dropped A']), ('حَدّ', ['extra vowel A'])] whisper=0.272 unheard=['هياتل'] lively=20.7
+     take 8: bad=1 [('الدُّنْيَا', ['U->e (unclear)'])] whisper=0.210 unheard=['هياتل'] lively=24.0
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: لَو رَمِيت جِنِيه مِن فُوق أطول بُرْج فِي الدُّنْيَا. هَيِءْتِل حَدّ؟
+      heard: لو رمجني من فوق أطول برج في الدنيا هيقتل حد
+      phones: l aʊ r a m i dʒ i n iː m i n f u ʔ a t w a l b u r ɡ i s e d o n j a h a j e t e l ħ a d
+[1] P/Mohammed: لأ… هيخبط زي القرصة.
+     take 1: bad=1 [('القَرْصَة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.056 unheard=[] lively=13.2
+     take 2: bad=2 [('هَيِخْبَط', ['dropped A*']), ('القَرْصَة', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=11.8
+     take 3: bad=1 [('هَيِخْبَط', ['dropped A*', 'said light (0.90 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=24.5
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=13.0
+     take 5: bad=2 [('هَيِخْبَط', ['dropped A*', 'said light (1.07 x plain a, needs <= 0.85): heavy letter not heard']), ('القَرْصَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.5
+     take 6: bad=1 [('القَرْصَة', ['article il- not said (ال dropped)'])] whisper=0.056 unheard=[] lively=11.0
+     take 7: bad=1 [('القَرْصَة', ['MSA q (Egyptian says a glottal stop)', 'said light (1.82 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.056 unheard=[] lively=11.7
+     take 8: bad=2 [('هَيِخْبَط', ['extra vowel O']), ('القَرْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لَأ. هَيِخْبَط زي الءَرْصَة.
+      heard: لا هيخبط زي الأرصة
+      phones: n aː ʔ h a j i χ b a z a i a l ʔ a r s
+[3] P/Mohammed: الهوا بيمسكه… والجنيه بيلف ويهدّي.
+     take 1: bad=3 [('الهَوَا', ['extra vowel A']), ('وِالجِنِيه', ['dropped I']), ('بِيْلِفّ', ['dropped I'])] whisper=0.160 unheard=[] lively=13.4
+     take 2: bad=2 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.160 unheard=[] lively=13.8
+     take 3: bad=2 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.160 unheard=[] lively=13.3
+     take 4: bad=3 [('بِيِمْسِكُه', ['dropped U']), ('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.127 unheard=[] lively=15.1
+     take 5: bad=2 [('بِيْلِفّ', ['I->A (unclear)']), ('وِيْهَدِّي', ['A->I'])] whisper=0.320 unheard=[] lively=13.3
+     take 6: bad=3 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِيْهَدِّي', ['dropped A'])] whisper=0.287 unheard=[] lively=11.1
+     take 7: bad=4 [('الهَوَا', ['extra vowel A']), ('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['dropped I', 'dropped I']), ('وِيْهَدِّي', ['dropped A'])] whisper=0.160 unheard=[] lively=12.9
+     take 8: bad=2 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.160 unheard=[] lively=12.7
+   => BEST bad=2 [(2, 'وِالجِنِيه', ['I->A (unclear)']), (3, 'بِيْلِفّ', ['I->A (unclear)'])] whisper=0.16 (8 takes)  <-- CHECK
+      say: الهوا بِيِمْسِكُه. والجنيه بيلف وِيْهَدِّي.
+      heard: الهوى بيمسكه والجنيه بيلفه ويهدي
+      phones: i l h a w a b iː m s i k u w u ɡ a n iː a b i l a f uː h a d i
+[5] E/Mariam: يعني الخطر الحقيقي… إني أضيّع الجنيه!
+     take 1: bad=4 [('الخَطَر', ['dropped A*']), ('إِنِّي', ['dropped I']), ('أَضَيَّع', ['dropped A*']), ('الجِنِيه', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=27.2
+     take 2: bad=5 [('الخَطَر', ['article l not said (ال dropped)']), ('الحَقِيقِي', ['article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('أَضَيَّع', ['dropped A*']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=26.0
+     take 3: bad=3 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.6
+     take 4: bad=4 [('الخَطَر', ['A->U', 'dropped A*']), ('الحَقِيقِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('أَضَيَّع', ['dropped A*']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.193 unheard=[] lively=22.2
+     take 5: bad=3 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('أَضَيَّع', ['dropped A*', 'said light (1.04 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.4
+     take 6: bad=4 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.9
+     take 7: bad=2 [('إِنِّي', ['dropped I']), ('الجِنِيه', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.2
+     take 8: bad=3 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['dropped I*']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.134 unheard=[] lively=17.3
+   => BEST bad=2 [(3, 'إِنِّي', ['dropped I']), (5, 'الجِنِيه', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يعني الخطر الحقيقي. إِنِّي أَضَيَّع الجنيه!
+      heard: يعني الخطر الحقيقي إني أضيع الجنيه
+      phones: j a n i a l x ɔ t ɔ ɹ e l ħ a iː ʔ i n ɔ d ɔ j a ɡ n iː
+TOTAL dur 14.22 s | lines with vowel issues: 2 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11529.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10824.73it/s]
+[0] E/Mariam: لو رميت جنيه من فوق أطول برج في الدنيا… هيقتل حد؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31805.72it/s]
+     take 1: bad=1 [('هَيِقْتِل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.022 unheard=[] lively=15.0
+     take 2: bad=0 [] whisper=0.210 unheard=['هياتل'] lively=26.8
+     take 3: bad=0 [] whisper=0.210 unheard=['هياتل'] lively=17.2
+     take 4: bad=0 [] whisper=0.022 unheard=[] lively=14.8
+     take 5: bad=1 [('هَيِقْتِل', ['I->A (unclear)'])] whisper=0.147 unheard=[] lively=21.3
+     take 6: bad=3 [('أَطْوَل', ['extra vowel U']), ('الدُّنْيَا', ['extra vowel I']), ('هَيِقْتِل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.0
+     take 7: bad=1 [('هَيِقْتِل', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.234 unheard=['اطول'] lively=19.7
+     take 8: bad=2 [('الدُّنْيَا', ['U->e (unclear)']), ('هَيِقْتِل', ['dropped A*'])] whisper=0.210 unheard=['هياتل'] lively=15.1
+   => BEST bad=0 [] whisper=0.022 (8 takes)
+      say: لَو رَمِيت جِنِيه مِن فُوق أَطْوَل بُرْج فِي الدُّنْيَا. هَيِأْتِل حَدّ؟
+      heard: لو رميت جنيه من فوق أطول برد في الدنيا هيقتل حد
+      phones: l a u r a m i d ɡ e n i m i m f uː a t u a l b u r ɡ i s e d o ɲ i a h a j e t e l ħ a d
+[3] P/Mohammed: الهوا بيمسكه… والجنيه بيلف ويهدّي.
+     take 1: bad=0 [] whisper=0.160 unheard=[] lively=13.4
+     take 2: bad=2 [('بِيِمْسِكُه', ['dropped U']), ('بِيْلِفّ', ['extra vowel U'])] whisper=0.193 unheard=[] lively=14.3
+     take 3: bad=1 [('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.227 unheard=[] lively=15.5
+     take 4: bad=4 [('الهَوَا', ['extra vowel A']), ('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['dropped I']), ('وِيْهَدِّي', ['A->I'])] whisper=0.127 unheard=[] lively=11.8
+     take 5: bad=4 [('بِيِمْسِكُه', ['dropped I']), ('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِيْهَدِّي', ['A->I'])] whisper=0.160 unheard=[] lively=14.2
+     take 6: bad=1 [('بِيِمْسِكُه', ['U->W (vowel heard as consonant)'])] whisper=0.253 unheard=[] lively=13.2
+     take 7: bad=3 [('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['dropped I']), ('وِيْهَدِّي', ['dropped A'])] whisper=0.193 unheard=[] lively=12.6
+     take 8: bad=4 [('بِيِمْسِكُه', ['dropped I']), ('وِالجِنِيه', ['I->A (unclear)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِيْهَدِّي', ['A->I'])] whisper=0.253 unheard=[] lively=14.3
+   => BEST bad=0 [] whisper=0.16 (8 takes)
+      say: الهَوَا بِيِمْسِكُه. وِالجِنِيه بِيْلِفّ وِيْهَدِّي.
+      heard: الهوى بيمسكه والجني بيلف ويهدي
+      phones: ʔ e l h a w a b iː m s i k u w u l ɡ i n iː b i l e f f i h a d i
+[5] E/Mariam: يعني الخطر الحقيقي… إني أضيّع الجنيه!
+     take 1: bad=3 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('أَضَيَّع', ['dropped A*', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=27.2
+     take 2: bad=4 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('أَضَيَّع', ['dropped A*']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=27.0
+     take 3: bad=4 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['article il- not said (ال dropped)']), ('أَضَيَّع', ['dropped A*', 'dropped A*', 'said light (1.10 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.2
+     take 4: bad=2 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('أَضَيَّع', ['dropped A*', 'dropped A*'])] whisper=0.029 unheard=[] lively=17.4
+     take 5: bad=4 [('الخَطَر', ['article l not said (ال dropped)']), ('الحَقِيقِي', ['extra vowel A']), ('أَضَيَّع', ['dropped A*', 'said light (0.93 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.1
+     take 6: bad=3 [('الخَطَر', ['A->U', 'dropped A*', 'article l not said (ال dropped)']), ('أَضَيَّع', ['dropped A*', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.163 unheard=[] lively=16.0
+     take 7: bad=4 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.134 unheard=[] lively=15.1
+     take 8: bad=3 [('الحَقِيقِي', ['extra vowel A']), ('إِنِّي', ['dropped I']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.7
+   => BEST bad=2 [(1, 'الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), (4, 'أَضَيَّع', ['dropped A*', 'dropped A*'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: يَعْنِي الخطر الحَقِيقِي. إِنِّي أضيع الجنيه!
+      heard: يعني الخطر الحقيقي إني أضايع الجنيه
+      phones: j a n i χ a t r a l ħ a ʔ iː ʔ ʔ i n i ʔ d ɔ j ʔ a ɡ i n iː
+TOTAL dur 14.31 s | lines with vowel issues: 1 | worst whisper 0.16
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12640.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11418.58it/s]
+[5] E/Mariam: يعني الخطر الحقيقي… إني أضيّع الجنيه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28357.52it/s]
+     take 1: bad=5 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('أَضَيَّع', ['dropped A*', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.163 unheard=[] lively=23.7
+     take 2: bad=4 [('الخَطَر', ['article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('أَضَيَّع', ['dropped A*', 'dropped A*', 'said light (1.25 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=23.3
+     take 3: bad=5 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['article il- not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('أَضَيَّع', ['dropped A*']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.4
+     take 4: bad=4 [('الخَطَر', ['article l not said (ال dropped)']), ('الحَقِيقِي', ['dropped I*']), ('أَضَيَّع', ['dropped A*']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.9
+     take 5: bad=5 [('الخَطَر', ['dropped A*', 'article l not said (ال dropped)']), ('الحَقِيقِي', ['article il- not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('أَضَيَّع', ['dropped A*', 'dropped A*', 'said light (1.30 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.8
+     take 6: bad=5 [('الخَطَر', ['dropped A*']), ('الحَقِيقِي', ['article l not said (ال dropped)']), ('إِنِّي', ['dropped I']), ('أَضَيَّع', ['dropped A*', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.2
+     take 7: bad=3 [('الخَطَر', ['article l not said (ال dropped)']), ('الحَقِيقِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.134 unheard=[] lively=22.0
+     take 8: bad=2 [('الخَطَر', ['article l not said (ال dropped)']), ('الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.6
+   => BEST bad=2 [(1, 'الخَطَر', ['article l not said (ال dropped)']), (5, 'الجِنِيه', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي الخَطَر الحَقِيقِي. إني أَضَيَّع الجِنِيه!
+      heard: يعني الخطر الحقيقي إني أضيع الجنيه
+      phones: j a n i x ɔ t a r e l ħ a iː iː ə n j a d ɔ j a ɡ i n iː
+TOTAL dur 14.28 s | lines with vowel issues: 1 | worst whisper 0.16
