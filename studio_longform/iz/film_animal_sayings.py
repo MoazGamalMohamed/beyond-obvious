@@ -464,6 +464,18 @@ def ts(t, sep=","):
     h, r = divmod(t, 3600); m, s = divmod(r, 60)
     return "%02d:%02d:%02d%s%03d" % (h, m, int(s), sep, int((s - int(s)) * 1000))
 
+TEXTS = dict(
+    title="Do Ostriches Really Bury Their Heads? Animal Sayings Put to the Test 🐦",
+    hook=("Do ostriches really bury their heads in the sand? Do goldfish forget everything in three seconds? "
+          "Kiki and Bruno put nine famous animal sayings to the test, and learn what each idiom really means. "
+          "Guess along and keep score: how many will you get right?"),
+    facts=("Every fact is checked: crocodile tears (Shaner & Vliet 2007), chameleon skin crystals (Teyssier et al. 2015), "
+           "elephant memory (McComb et al. 2000; Foley et al. 2008), the cat righting reflex and dog colour vision (dichromacy)."),
+    hashtags="#IdiomZoo #animals #idioms #learnenglish #mythbusting #funfacts",
+    tags=["idiom zoo", "animal myths", "animal facts", "idioms", "english idioms", "learn english",
+          "ostrich bury head in sand", "goldfish memory", "crocodile tears", "blind as a bat",
+          "chameleon colour change", "bulls hate red", "cats land on their feet", "dog colour vision", "elephants never forget", "is it true", "myth busting"])
+
 def write_texts(total):
     srt, i = [], 1
     for seg in SEGMENTS:
@@ -477,20 +489,10 @@ def write_texts(total):
         m, s = divmod(int(seg["t0"] + (0.6 if seg["t0"] > 0 else 0)), 60)
         ch.append("%d:%02d %s" % (m, s, seg["chapter"]))
     credits = sorted({seg["music"].replace("_", " ") for seg in SEGMENTS})
-    desc = ("Do ostriches really bury their heads in the sand? Do goldfish forget everything in three seconds? "
-            "Kiki and Bruno put nine famous animal sayings to the test, and learn what each idiom really means. "
-            "Guess along and keep score: how many will you get right?\n\n"
-            + "\n".join(ch) + "\n\n"
-            "Every fact is checked: crocodile tears (Shaner & Vliet 2007), chameleon skin crystals (Teyssier et al. 2015), "
-            "elephant memory (McComb et al. 2000; Foley et al. 2008), the cat righting reflex and dog colour vision (dichromacy).\n\n"
+    desc = (TEXTS["hook"] + "\n\n" + "\n".join(ch) + "\n\n" + TEXTS["facts"] + "\n\n"
             "Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 "
-            "(https://creativecommons.org/licenses/by/4.0/): " + ", ".join(credits) + ".\n\n"
-            "#IdiomZoo #animals #idioms #learnenglish #mythbusting #funfacts")
-    up = {"title": "Do Ostriches Really Bury Their Heads? Animal Sayings Put to the Test 🐦",
-          "description": desc, "chapters": ch,
-          "tags": ["idiom zoo", "animal myths", "animal facts", "idioms", "english idioms", "learn english",
-                   "ostrich bury head in sand", "goldfish memory", "crocodile tears", "blind as a bat",
-                   "chameleon colour change", "bulls hate red", "cats land on their feet", "dog colour vision", "elephants never forget", "is it true", "myth busting"],
+            "(https://creativecommons.org/licenses/by/4.0/): " + ", ".join(credits) + ".\n\n" + TEXTS["hashtags"])
+    up = {"title": TEXTS["title"], "description": desc, "chapters": ch, "tags": TEXTS["tags"],
           "made_for_kids": False, "duration_s": round(total, 2)}
     json.dump(up, open(os.path.join(BUILD, SLUG + "_upload.json"), "w"), indent=1, ensure_ascii=False)
     open(os.path.join(BUILD, SLUG + "_upload.txt"), "w").write(up["title"] + "\n\n" + desc + "\n\nTags: " + ", ".join(up["tags"]) + "\n")
@@ -715,10 +717,10 @@ def _w_intro(c, s):
 def montage_overlay(c, s):
     bt = B_(s, "montage")
     if not (bt["t0"] <= s.t < bt["t1"]): return
-    i = min(5, int((s.t - bt["t0"]) / 0.73)); lt = s.t - bt["t0"] - i * 0.73
+    i = min(len(MONTAGE) - 1, int((s.t - bt["t0"]) / 0.73)); lt = s.t - bt["t0"] - i * 0.73
     label, who = MONTAGE[i]
     cols = [(0.98, 0.42, 0.36), (0.30, 0.70, 0.55), (0.98, 0.70, 0.25), (0.45, 0.40, 0.75), (0.40, 0.75, 0.40), (0.55, 0.65, 0.90)]
-    col = cols[i]; dark = tuple(v * 0.75 for v in col)
+    col = cols[i % len(cols)]; dark = tuple(v * 0.75 for v in col)
     c.set_source_rgb(*col); c.paint()
     c.save(); c.translate(W / 2, H * 0.58); c.rotate(s.T * 0.4)
     for k in range(16):
@@ -728,6 +730,11 @@ def montage_overlay(c, s):
     c.restore()
     k = back(prog(lt, 0, 0.25)); T = s.T
     c.save(); c.translate(W / 2, 0); c.scale(k, k); c.translate(-W / 2, 0)
+    MONTAGE_ART(c, who, T)
+    c.restore()
+    big_text(c, label, W / 2, 190, 104, a=clamp(lt * 8), fill=(1, 1, 1))
+
+def montage_animals(c, who, T):
     y0 = 880
     if who == "bull": C.bull(c, W / 2 + 60, y0, 1.0, T, head_down=0.6, angry=1.0, snort=(T * 1.5) % 1); C.cape(c, W / 2 - 520, y0 - 330, 0.9, T, wave=1)
     elif who == "croc":
@@ -738,8 +745,6 @@ def montage_overlay(c, s):
     elif who == "bat": C.fruit_bat(c, W / 2, 560, 1.5, T, mode="fly", flap=T * 9)
     elif who == "chameleon": C.branch(c, W / 2 - 500, W / 2 + 500, 720, 1.4); C.chameleon(c, W / 2 + 60, 720, 1.6, T, roll=T * 3)
     else: C.elephant(c, W / 2 + 230, y0, 1.0, T, trunk=-1.0, smile=1, ear=1)
-    c.restore()
-    big_text(c, label, W / 2, 190, 104, a=clamp(lt * 8), fill=(1, 1, 1))
 
 def title_overlay(c, s):
     bt = B_(s, "title")
@@ -748,9 +753,9 @@ def title_overlay(c, s):
     c.set_source_rgba(*INK, 0.45 * a); c.paint()
     k = back(prog(s.t, bt["t0"], bt["t0"] + 0.45))
     c.save(); c.translate(W / 2, 300); c.scale(k, k); c.translate(-W / 2, -300)
-    big_text(c, "IS IT TRUE?", W / 2, 330, 190, a=a, fill=(1, 0.86, 0.3), sw=18)
+    big_text(c, TITLE_TEXT, W / 2, 330, 190, a=a, fill=(1, 0.86, 0.3), sw=18)
     c.restore()
-    sub_text(c, "Animal sayings put to the test", W / 2, 430, 58, a=ease(prog(s.t, bt["t0"] + 0.3, bt["t0"] + 0.7)))
+    sub_text(c, TITLE_SUB, W / 2, 430, 58, a=ease(prog(s.t, bt["t0"] + 0.3, bt["t0"] + 0.7)))
 
 # ---------- 1 ostrich (day set)
 NX = 1760
@@ -1491,19 +1496,20 @@ def progress_pill(c, s):
     seg = s.seg
     if not seg.get("n") or s.t < B_(s, "guess")["t1"]: return
     a = ease(prog(s.t, B_(s, "guess")["t1"], B_(s, "guess")["t1"] + 0.4)) * (1 - ease(prog(s.t, seg["dur"] - 1.0, seg["dur"] - 0.6)))
-    txt = "SAYING %d / 9" % seg["n"]
+    nq = len(QUIZ); txt = "SAYING %d / %d" % (seg["n"], nq)
     c.select_font_face("Anton"); c.set_font_size(34); ext = c.text_extents(txt)
     x1 = W - 40; w = ext.x_advance + 44
     rrect(c, x1 - w, 34, w, 58, 20); c.set_source_rgba(1, 1, 1, 0.85 * a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
     c.move_to(x1 - w + 22, 76); c.set_source_rgba(*INK, a); show(c, txt)
-    for i in range(9):                               # little progress dots
-        c.arc(x1 - w + 22 + i * (w - 44) / 8, 108, 6, 0, 2 * math.pi)
+    for i in range(nq):                              # little progress dots
+        c.arc(x1 - w + 22 + i * (w - 44) / max(1, nq - 1), 108, 6, 0, 2 * math.pi)
         c.set_source_rgba(*(IZ.CREST if i < seg["n"] else (1, 1, 1)), a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(2.5); c.stroke()
 
 def scoreboard(c, s):
     bt = B_(s, "board")
-    if s.t < bt["t0"] or s.t >= B_(s, "dive_again")["t0"] + 0.3: return
-    a = ease(prog(s.t, bt["t0"], bt["t0"] + 0.4)) * (1 - ease(prog(s.t, B_(s, "dive_again")["t0"] - 0.1, B_(s, "dive_again")["t0"] + 0.3)))
+    be = B_(s, BOARD_END)["t0"]
+    if s.t < bt["t0"] or s.t >= be + 0.3: return
+    a = ease(prog(s.t, bt["t0"], bt["t0"] + 0.4)) * (1 - ease(prog(s.t, be - 0.1, be + 0.3)))
     c.set_source_rgba(*INK, 0.35 * a); c.paint()
     x0, y0, w, h = 300, 70, 1320, 800
     rrect(c, x0, y0, w, h, 34); c.set_source_rgba(1, 1, 1, 0.96 * a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(9); c.stroke()
@@ -1533,10 +1539,7 @@ def overlays(c, s):
     seg, t = s.seg, s.t
     if seg["key"] == "intro":
         montage_overlay(c, s); title_overlay(c, s)
-    if seg["key"] == "cat":
-        slowmo_label(c, s); replay_inset(c, s)
-    if seg["key"] == "dogs":
-        dv_overlay(c, s, dv_amount(s))
+    EXTRA_OVERLAYS(c, s)
     if seg.get("n"):
         saying_card(c, s); progress_pill(c, s)
     b = s.cur
@@ -1568,8 +1571,7 @@ def render_frame(T, env, surf=None):
         paint_layer(c, seg["set"], nm, camx, zoom)
     c.save(); char_xform(c, camx, zoom); world(); c.restore()
     paint_layer(c, seg["set"], "front", camx, zoom)
-    k = dv_amount(s)
-    if k > 0: dog_vision(surf, k); c = cairo.Context(surf)
+    if FRAME_FILTER(surf, c, s): c = cairo.Context(surf)
     overlays(c, s)
     # iris transition between segments (closes on the old set, opens on the new one)
     total = SEGMENTS[-1]["t1"]
@@ -1639,11 +1641,45 @@ def stills(times):
         surf = render_frame(T, env)
         surf.write_to_png(os.path.join(BUILD, "stills", "s_%06.1f.png" % T))
 
+# ================================================================== per-film hooks (a new film overrides these)
+TITLE_TEXT = "IS IT TRUE?"
+BOARD_END = "dive_again"           # the act that clears the scoreboard
+TITLE_SUB = "Animal sayings put to the test"
+MONTAGE_ART = montage_animals
+
+def animal_overlays(c, s):
+    if s.seg["key"] == "cat":
+        slowmo_label(c, s); replay_inset(c, s)
+    if s.seg["key"] == "dogs":
+        dv_overlay(c, s, dv_amount(s))
+EXTRA_OVERLAYS = animal_overlays
+
+def animal_filter(surf, c, s):
+    """Full-frame effects after the world is drawn, before the overlays. Return True if the surface was edited directly."""
+    k = dv_amount(s)
+    if k > 0: dog_vision(surf, k); return True
+    return False
+FRAME_FILTER = animal_filter
+
+QA_ACTS = ("insand", "montage", "title", "card", "guess", "nest", "turn", "dash", "stamp", "idiom", "hi3", "ring",
+           "eat", "bump", "eyes", "echo", "flash", "crystals", "cape", "charge", "dig3", "give", "board_fill", "end")
+
+def qa_stills():
+    env, total = load_timeline()
+    ts = [round(seg["t0"] + (b["t0"] + b["t1"]) / 2, 1) for seg in SEGMENTS for b in seg["beats"] if b["act"] in QA_ACTS]
+    stills(ts); print(len(ts), "stills")
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "prep"
+    M = sys.modules[__name__]
+    if cmd == "prep": M.prep()
+    elif cmd == "render": M.render_chunk(int(argv[2]), int(argv[3]))
+    elif cmd == "assemble": M.assemble(int(argv[2]))
+    elif cmd == "stills": M.stills([float(x) for x in argv[2].split(",")])
+    elif cmd == "qa": M.qa_stills()
+    elif cmd == "thumb": M.thumbnail(M.load_timeline()[0])
+    elif cmd == "slug": print(M.SLUG)
+    elif cmd == "all": M.prep(); M.render_chunk(0, 1); M.assemble(1)
+
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "prep"
-    if cmd == "prep": prep()
-    elif cmd == "render": render_chunk(int(sys.argv[2]), int(sys.argv[3]))
-    elif cmd == "assemble": assemble(int(sys.argv[2]))
-    elif cmd == "stills": stills([float(x) for x in sys.argv[2].split(",")])
-    elif cmd == "thumb": thumbnail(load_timeline()[0])
-    elif cmd == "all": prep(); render_chunk(0, 1); assemble(1)
+    main(sys.argv)

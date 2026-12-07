@@ -1,16 +1,19 @@
 name: IZ long-form render
 
-# Renders the Idiom Zoo long-form film "Animal Sayings Put to the Test" from scratch with the free stack:
+# Renders an Idiom Zoo long-form film (film_animal_sayings.py, film_body_sayings.py, ...) from scratch with the free stack:
 #   1. prep     - Blender 5.3 cel-shaded sets (studio_longform/iz/sets.py, 5 sets x 5 parallax layers),
 #                 Kokoro voices, SFX + music mix (-14 LUFS), captions, upload text
 #   2. render   - frames in N parallel chunks (pycairo -> x264)
 #   3. assemble - concat the chunks, mux the audio, thumbnail -> artifact "iz-longform"
-# Start it by pushing studio_longform/iz/render_iz.json ({"chunks": 8, "preset": "medium"}) or by hand.
+# Start it by pushing studio_longform/iz/render_iz.json ({"film": "film_body_sayings.py", "chunks": 8, "preset": "medium"}) or by hand.
 # Music: Kevin MacLeod (incompetech.com, CC BY 4.0), read from wl_render/music on main.
 
 on:
   workflow_dispatch:
     inputs:
+      film:
+        description: "film script in studio_longform/iz (e.g. film_body_sayings.py)"
+        default: ""
       chunks:
         description: "parallel render jobs"
         default: ""
@@ -24,7 +27,7 @@ on:
 
 concurrency:
   group: iz-longform-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   IZ_SETS: ${{ github.workspace }}/izsets
@@ -41,6 +44,7 @@ jobs:
       matrix: ${{ steps.cfg.outputs.matrix }}
       chunks: ${{ steps.cfg.outputs.chunks }}
       preset: ${{ steps.cfg.outputs.preset }}
+      film: ${{ steps.cfg.outputs.film }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,6 +63,7 @@ jobs:
           print("chunks=%d" % n)
           print("matrix=%s" % json.dumps(list(range(n))))
           print("preset=%s" % ("${{ github.event.inputs.preset }}" or q.get("preset") or "medium"))
+          print("film=%s" % ("${{ github.event.inputs.film }}" or q.get("film") or "film_animal_sayings.py"))
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -131,22 +136,10 @@ jobs:
       - name: Voices, timeline, mix, captions, upload text
         run: |
           mkdir -p "$IZ_BUILD"
-          cd studio_longform/iz && python film_animal_sayings.py prep
+          cd studio_longform/iz && python ${{ steps.cfg.outputs.film }} prep
 
       - name: QA stills (one per scene)
-        run: |
-          cd studio_longform/iz && python - <<'PY'
-          import film_animal_sayings as F
-          env, total = F.load_timeline()
-          ts = []
-          for seg in F.SEGMENTS:
-              for b in seg["beats"]:
-                  if b["act"] in ("insand", "montage", "title", "card", "guess", "nest", "turn", "dash", "stamp", "idiom", "hi3", "ring",
-                                  "eat", "bump", "eyes", "echo", "flash", "crystals", "cape", "charge", "dig3", "give", "board_fill", "end"):
-                      ts.append(round(seg["t0"] + (b["t0"] + b["t1"]) / 2, 1))
-          F.stills(ts)
-          print(len(ts), "stills")
-          PY
+        run: cd studio_longform/iz && python ${{ steps.cfg.outputs.film }} qa
 
       - uses: actions/upload-artifact@v4
         with:
@@ -195,7 +188,7 @@ jobs:
       - name: Render chunk ${{ matrix.chunk }}
         env:
           IZ_PRESET: ${{ needs.prep.outputs.preset }}
-        run: cd studio_longform/iz && python film_animal_sayings.py render ${{ matrix.chunk }} ${{ needs.prep.outputs.chunks }}
+        run: cd studio_longform/iz && python ${{ needs.prep.outputs.film }} render ${{ matrix.chunk }} ${{ needs.prep.outputs.chunks }}
       - uses: actions/upload-artifact@v4
         with:
           name: iz-part-${{ matrix.chunk }}
@@ -234,15 +227,16 @@ jobs:
       - name: Concat + mux + thumbnail
         run: |
           ls -la izbuild
-          cd studio_longform/iz && python film_animal_sayings.py assemble ${{ needs.prep.outputs.chunks }}
-          cd "$IZ_BUILD" && ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of compact *.mp4 | head
-          ffmpeg -hide_banner -i IdiomZoo_Animal_Sayings_Put_to_the_Test.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -14
+          cd studio_longform/iz && python ${{ needs.prep.outputs.film }} assemble ${{ needs.prep.outputs.chunks }}
+          slug=$(python ${{ needs.prep.outputs.film }} slug | tail -1)
+          cd "$IZ_BUILD" && ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of compact "$slug.mp4" | head
+          ffmpeg -hide_banner -i "$slug.mp4" -af ebur128=peak=true -f null - 2>&1 | tail -14
       - uses: actions/upload-artifact@v4
         with:
           name: iz-longform
           retention-days: 14
           path: |
-            izbuild/IdiomZoo_Animal_Sayings_Put_to_the_Test.mp4
+            izbuild/IdiomZoo_*.mp4
             izbuild/*_thumb.png
             izbuild/*.srt
             izbuild/*_upload.*
