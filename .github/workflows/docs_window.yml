@@ -1,0 +1,45 @@
+name: Pages video window (Beyond Obvious, Idiom Zoo, What If Lab extras)
+# GitHub Pages (docs/) is capped at 1 GB. Instagram/Threads only need reels that go
+# out within the next few days, so docs_window.py keeps docs/ to that window: it
+# copies upcoming reels in from the videos folders and removes ones already posted
+# (after a few days) or far ahead (they come back when their date nears).
+# Runs twice a day so one skipped GitHub cron never leaves a due reel unserved.
+
+on:
+  schedule:
+    - cron: "20 6 * * *"    # 06:20 UTC
+    - cron: "20 18 * * *"   # 18:20 UTC (backup pass)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-window
+  cancel-in-progress: false
+
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Keep docs/ to the upcoming window
+        run: python docs_window.py
+      - name: Save
+        run: |
+          git config user.name "pages-window-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A docs
+          git commit -m "Pages: roll video window (Beyond Obvious, Idiom Zoo, What If Lab extras)" || { echo "no changes"; exit 0; }
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
+            sleep $(( (RANDOM % 4) + 2 ))
+          done
+          echo "push failed"; exit 1
