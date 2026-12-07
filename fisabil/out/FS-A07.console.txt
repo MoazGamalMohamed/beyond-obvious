@@ -1,41 +1,17 @@
   [FS-A07] line 4: slip-prone word 'وقع' (failed 67% of 46 takes) - consider rewording
 [FS-A07] check OK (6 lines)
-   re-listen line 0 (large-v3-turbo): لو نطيت في الحفرة السودة دي هيجرالي إيه؟
-   rescore line 0 words: 0.051 -> 0.026
-   re-listen line 1 (large-v3-turbo): قبل ما تدخل هتتشد زي المكارونة
-   rescore line 2: 0 -> 1 [('رَاسَك', ['-ak heard as -ek (gender)'])]
-   re-listen line 2 (large-v3-turbo): رجليك بتتشد أكتر من رأسك بكتير والطول والطول
-   rescore line 2 words: 0.098 -> 0.183
-   re-listen line 3 (large-v3-turbo): طب واللي واقف برا هيشوف ايه
-   rescore line 4: 0 -> 1 [('اللِّي', ['article il- not said (ال dropped)'])]
-   re-listen line 4 (large-v3-turbo): هيشوف اللي وقع بيهدي ويبهد عند الحفة ومش هيعديها أبدا
-   rescore line 4 words: 0.075 -> 0.038
-   rescore line 5: 0 -> 1 [('الضِّيف', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 5 (large-v3-turbo): يعني هفضل وقف على الباب زي الضيف اللي مش عايز يمشي
-   rescore line 5 words: 0.11 -> 0.02
-[FS-A07] re-voicing only lines [2, 4, 5]
-  $ fisabil_vo.py FS-A07 8 2,4,5
-   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.51s
-   line 1 P: vowels OK | words 0.036 | lively 15.0 | 2.4s
-   line 2 P: vowels [[3, 'مِن', ['I->U (unclear)']]] | words 0.183 | lively 15.4 | 3.73s
-   line 3 E: vowels OK | words 0.04 | lively 22.0 | 1.87s
-   line 4 P: vowels [[2, 'وِقِع', ['I->A (unclear)']]] | words 0.038 | lively 12.4 | 4.53s
-   line 5 E: vowels [[6, 'الضِّيف', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']], [8, 'مِش', ['dropped I']]] | words 0.0 | lively 26.3 | 3.4s
-[FS-A07] lines [2, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A07 8 2,4,5
-   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.51s
-   line 1 P: vowels OK | words 0.036 | lively 15.0 | 2.4s
-   line 2 P: vowels [[3, 'مِن', ['dropped I']]] | words 0.183 | lively 19.6 | 3.75s
-   line 3 E: vowels OK | words 0.04 | lively 22.0 | 1.87s
-   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.65s
-   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.4s
-[FS-A07] lines [2] not clean yet -> another round
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22780.82it/s]
+[FS-A07] re-voicing only lines [2]
   $ fisabil_vo.py FS-A07 8 2
    line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.51s
    line 1 P: vowels OK | words 0.036 | lively 15.0 | 2.4s
-   line 2 P: vowels [[3, 'مِن', ['I->A (unclear)']]] | words 0.183 | lively 32.8 | 3.68s
+   line 2 P: vowels OK | words 0.183 | lively 19.6 | 3.73s
    line 3 E: vowels OK | words 0.04 | lively 22.0 | 1.87s
    line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.65s
    line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.4s
-[FS-A07] lines [2] not clean yet -> stop
-[FS-A07] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A07 fix
+  $ fs_words.py FS-A07
+  $ fs_story.py FS-A07 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/FS-A07.mp4
+  $ fs_story.py FS-A07 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/cover.png
+  $ fs_story.py FS-A07 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/qa_sheet.png
+[FS-A07] QA: 21.1s, -14.5 LUFS
+[FS-A07] done in 34.7 min
