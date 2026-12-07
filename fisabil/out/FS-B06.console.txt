@@ -2,48 +2,10 @@
   [FS-B06] line 2: slip-prone word 'لقدام' (failed 88% of 56 takes) - consider rewording
   [FS-B06] line 5: slip-prone word 'موسيقى' (failed 78% of 40 takes) - consider rewording
 [FS-B06] check OK (6 lines)
-   re-listen line 0 (large-v3-turbo): بطني عملت صوت في نص الاجتماع
-   re-listen line 1 (large-v3-turbo): دي مصارينك بتنظف نفسه
-   rescore line 1 words: 0.091 -> 0.045
-   rescore line 2: 0 -> 2 [('الأَكْل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الوَقْت', ['article il- not said (ال dropped)'])]
-   re-listen line 2 (large-v3-turbo): العضلات بتعصر الأكل والغاز لقدام طول الوقت
-   rescore line 2 words: 0.243 -> 0.0
-   rescore line 3: 0 -> 1 [('الصُّوت', ['article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 3 (large-v3-turbo): طب ليه الصوت بيزيد لما أجوع؟
-   rescore line 3 words: 0.211 -> 0.0
-   rescore line 4: 0 -> 1 [('الطَّبْلَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 4 (large-v3-turbo): عشان البطن فاضية مفيش أكل يكتم الصوت فيطلع زي الطابلة
-   rescore line 4 words: 0.038 -> 0.019
-   rescore line 5: 0 -> 1 [('فِرْقِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said'])]
-   re-listen line 5 (large-v3-turbo): يعني بطني فرقة موسيقى وأنا الجمهور
-   rescore line 5 words: 0.088 -> 0.0
-[FS-B06] re-voicing only lines [2, 3, 4, 5]
-  $ fisabil_vo.py FS-B06 8 2,3,4,5
-   line 0 E: vowels OK | words 0.0 | lively 29.7 | 1.87s
-   line 1 P: vowels OK | words 0.045 | lively 14.1 | 1.99s
-   line 2 P: vowels [[2, 'الأَكْل', ['article l not said (ال dropped)']]] | words 0.0 | lively 19.3 | 3.77s
-   line 3 E: vowels OK | words 0.0 | lively 19.4 | 2.0s
-   line 4 P: vowels OK | words 0.019 | lively 17.1 | 4.55s
-   line 5 E: vowels [[3, 'مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 23.7 | 2.4s
-[FS-B06] lines [2, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B06 8 2,5
-   line 0 E: vowels OK | words 0.0 | lively 29.7 | 1.87s
-   line 1 P: vowels OK | words 0.045 | lively 14.1 | 1.99s
-   line 2 P: vowels [[4, 'لِقُدَّام', ['dropped U']]] | words 0.0 | lively 17.2 | 3.65s
-   line 3 E: vowels OK | words 0.0 | lively 19.4 | 2.0s
-   line 4 P: vowels OK | words 0.019 | lively 17.1 | 4.55s
-   line 5 E: vowels OK | words 0.0 | lively 19.6 | 2.28s
-[FS-B06] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B06 8 2
-   line 0 E: vowels OK | words 0.0 | lively 29.7 | 1.87s
-   line 1 P: vowels OK | words 0.045 | lively 14.1 | 1.99s
-   line 2 P: vowels OK | words 0.0 | lively 16.0 | 3.75s
-   line 3 E: vowels OK | words 0.0 | lively 19.4 | 2.0s
-   line 4 P: vowels OK | words 0.019 | lively 17.1 | 4.55s
-   line 5 E: vowels OK | words 0.0 | lively 19.6 | 2.28s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24188.80it/s]
   $ fs_words.py FS-B06
   $ fs_story.py FS-B06 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/FS-B06.mp4
   $ fs_story.py FS-B06 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/cover.png
   $ fs_story.py FS-B06 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/qa_sheet.png
-[FS-B06] QA: 18.3s, -14.4 LUFS
-[FS-B06] done in 111.2 min
+[FS-B06] QA: 18.4s, -14.4 LUFS
+[FS-B06] done in 7.7 min
