@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Post What If Lab Threads teaser
+      - name: Cross-post What If Lab short to Threads
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_WL }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
@@ -35,6 +35,8 @@ jobs:
           IG_STATE_FILE: "state_ig_wl.json"
           STATE_FILE: "state_threads_wl.json"
           BRAND: "What If Lab"
+          # Threads fetches the real video from GitHub Pages (same host IG uses).
+          VIDEO_BASE_URL: "https://moazgamalmohamed.github.io/beyond-obvious"
         run: python post_threads.py
       - name: Save state
         run: |

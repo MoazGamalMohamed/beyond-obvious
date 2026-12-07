@@ -26,7 +26,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Post Idiom Zoo Threads teaser
+      # Idiom Zoo videos are NOT on the GitHub Pages site (that host is near its
+      # 1 GB cap and feeds BO/WL Instagram). Threads needs a PUBLIC video URL, so
+      # we host the due IZ video as a public GitHub Release asset (this repo is
+      # public; Release assets don't count against the Pages limit). Idempotent
+      # via --clobber; if it fails the poster simply falls back to teaser+link.
+      - name: Host due Idiom Zoo video on a public Release (for Threads)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHEDULE_FILE: "schedule_idiomzoo_meta.json"
+          IG_STATE_FILE: "state_idiomzoo_ig.json"
+          STATE_FILE: "state_threads_iz.json"
+          BRAND: "Idiom Zoo"
+        run: |
+          DUE="$(python post_threads.py --print-due || true)"
+          echo "due Idiom Zoo video: ${DUE:-<none>}"
+          if [ -n "$DUE" ] && [ -f "videos_idiomzoo/$DUE" ]; then
+            gh release view threads-media >/dev/null 2>&1 \
+              || gh release create threads-media -t "Threads media (auto)" \
+                   -n "Public video hosting for Threads cross-posting. Managed automatically." --latest=false
+            gh release upload threads-media "videos_idiomzoo/$DUE" --clobber \
+              && echo "hosted $DUE on release threads-media" \
+              || echo "release upload failed; poster will fall back to teaser+link"
+          fi
+      - name: Cross-post Idiom Zoo short to Threads
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_IZ }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
@@ -35,6 +58,7 @@ jobs:
           IG_STATE_FILE: "state_idiomzoo_ig.json"
           STATE_FILE: "state_threads_iz.json"
           BRAND: "Idiom Zoo"
+          VIDEO_BASE_URL: "https://github.com/moazgamalmohamed/beyond-obvious/releases/download/threads-media"
         run: python post_threads.py
       - name: Save state
         run: |
