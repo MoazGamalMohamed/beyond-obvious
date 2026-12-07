@@ -184,7 +184,7 @@ def _arrow(ctx, s, spec):
     ctx.restore()
 
 
-RENDER_VERSION = "hud1"   # bump when the layout changes: fs_release only posts renders made with the current one
+RENDER_VERSION = "hud2"   # bump on any layout change (hud1: text below the header, hud2: long headers fit); fs_release posts only current renders
 HUD_FLOOR = 340   # the hook header (fs_story.draw_hud: y=245, px=74) ends at ~325 px; text and props stay below it
 
 

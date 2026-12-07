@@ -721,7 +721,8 @@ def header(ctx, text, t, y=250, px=78):
     k = 1.0 + 0.06 * math.sin(math.pi * prog(t, 0.0, 0.35))          # visible from frame 0 (it is the cover line)
     s, w, h = ar_surf(text, px, INK, 0, INK)
     bw = w + 90; bh = h + 40
-    ctx.save(); ctx.translate(W / 2, y); ctx.scale(k * (1 + 0.012 * math.sin(t * 3)), k); ctx.rotate(-0.02)
+    fit = min(1.0, (W - 80) / (bw * 1.075))          # Dec 7 QA: long hooks ran off both edges of the frame
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(fit * k * (1 + 0.012 * math.sin(t * 3)), fit * k); ctx.rotate(-0.02)
     rrect(ctx, -bw / 2 + 10, -bh / 2 + 12, bw, bh, 30); ctx.set_source_rgba(0, 0, 0, 0.35); ctx.fill()
     rrect(ctx, -bw / 2, -bh / 2, bw, bh, 30); fill_ink(ctx, GOLD, lw=8)
     ctx.set_source_surface(s, -w / 2, -h / 2); ctx.paint()
