@@ -1,25 +1,20 @@
   [FS-B17] line 5: slip-prone word 'دلوقتي' (failed 61% of 72 takes) - consider rewording
 [FS-B17] check OK (6 lines)
-   rescore line 2 words: 0.169 -> 0.126
-[FS-B17] re-voicing only lines [2, 3, 4]
-  $ fisabil_vo.py FS-B17 8 2,3,4
-   line 0 E: vowels OK | words 0.236 | lively 26.3 | 1.96s
-   line 1 P: vowels OK | words 0.162 | lively 14.6 | 2.89s
-   line 2 P: vowels OK | words 0.138 | lively 13.3 | 3.46s
-   line 3 E: vowels OK | words 0.0 | lively 17.3 | 1.88s
-   line 4 P: vowels [[1, 'مِش', ['dropped I']]] | words 0.183 | lively 14.6 | 3.96s
-   line 5 E: vowels OK | words 0.03 | lively 14.9 | 2.28s
-[FS-B17] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-B17 8 4
-   line 0 E: vowels OK | words 0.236 | lively 26.3 | 1.96s
-   line 1 P: vowels OK | words 0.162 | lively 14.6 | 2.89s
-   line 2 P: vowels OK | words 0.138 | lively 13.3 | 3.46s
-   line 3 E: vowels OK | words 0.0 | lively 17.3 | 1.88s
-   line 4 P: vowels OK | words 0.062 | lively 17.7 | 4.11s
-   line 5 E: vowels OK | words 0.03 | lively 14.9 | 2.28s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36946.54it/s]
+   re-listen line 0 (large-v3-turbo): زغزغ نفسك كده مش هتضحك
+   rescore line 0 words: 0.236 -> 0.0
+   re-listen line 1 (large-v3-turbo): عشان مخك عارف انك انت اللي بتزغزخ
+   rescore line 1 words: 0.162 -> 0.031
+   re-listen line 2 (large-v3-turbo): المخ شايف إيدك جاية من بدري فبيهدي الإحساس
+   rescore line 2 words: 0.138 -> 0.0
+   re-listen line 3 (large-v3-turbo): طب ولو حد تاني زغزغني؟
+   re-listen line 4 (large-v3-turbo): مخك مش عارف الإيد جاية منين والمفاجأة دي هي السر
+   rescore line 4 words: 0.062 -> 0.0
+   re-listen line 5 (large-v3-turbo): جرب كده دلوقتي وقل لنا ضحكت ولا لأ
+   rescore line 5 words: 0.03 -> 0.211
   $ fs_words.py FS-B17
   $ fs_story.py FS-B17 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/FS-B17.mp4
   $ fs_story.py FS-B17 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/cover.png
   $ fs_story.py FS-B17 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/qa_sheet.png
-[FS-B17] QA: 17.5s, -14.6 LUFS
-[FS-B17] done in 53.9 min
+[FS-B17] QA: 18.6s, -14.7 LUFS
+[FS-B17] done in 7.3 min
