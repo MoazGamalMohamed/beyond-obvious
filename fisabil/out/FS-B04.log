@@ -397,3 +397,69 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: الشمس بتبعت شوية بنفسجي بس وعين البني أدم أشتر في الأزرق
       phones: ʃ a m s y t e b aː tʃ uː aɪ j e b n e f s ɪ ɡ i b a s w eː iː n i l b e n iː ɛ d a m o ʃ t o r f i l a z r e
 TOTAL dur 18.89 s | lines with vowel issues: 1 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 2603.48it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6047.28it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2619.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 251/527 [00:00<00:00, 2505.58it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4892.83it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2944.92it/s]
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 2173.97it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26669.64it/s]
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=12.4
+     take 2: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('أَشْطَر', ['said light (1.04 x plain a, needs <= 0.92): heavy letter not heard']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=11.9
+     take 3: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=13.1
+     take 4: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.018 unheard=[] lively=12.9
+     take 5: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بِتِبْعَت', ['extra vowel e']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.107 unheard=[] lively=15.5
+     take 6: bad=1 [('بَنَفْسِجِي', ['dropped A'])] whisper=0.036 unheard=[] lively=16.8
+     take 7: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بِتِبْعَت', ['dropped I*']), ('شُوَيَّة', ['dropped U'])] whisper=0.091 unheard=[] lively=11.8
+     take 8: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped A']), ('بَنَفْسِجِي', ['dropped A']), ('آدَم', ['A->O'])] whisper=0.018 unheard=[] lively=14.8
+   => BEST bad=1 [(3, 'بَنَفْسِجِي', ['dropped A'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: الشَّمْس بتبعت شُوَيَّة بنفسجي بس. وِعِين البَنِي آدم أشطر فِي الأَزْرَء.
+      heard: الشمس بتبعت شوية بنفسي جي بس وعين البني آدم أشطر في الأزرق
+      phones: i ʃ a m s i p t e b aː tʃ u e j e b n e f s i ɡ i b e s w e iː n i l b e n iː ɛ d e m a ʃ t a r f e l a z r o t
+TOTAL dur 19.01 s | lines with vowel issues: 1 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 2339.85it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4567.37it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2197.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 231/527 [00:00<00:00, 2307.46it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4157.33it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2483.67it/s]
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1693.41it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20750.56it/s]
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.073 unheard=[] lively=17.5
+     take 2: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 unheard=[] lively=15.0
+     take 3: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('الأَزْرَق', ['dropped A*'])] whisper=0.018 unheard=[] lively=13.1
+     take 4: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)'])] whisper=0.036 unheard=[] lively=12.9
+     take 5: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.6
+     take 6: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)'])] whisper=0.018 unheard=[] lively=13.3
+     take 7: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بِتِبْعَت', ['dropped I*']), ('شُوَيَّة', ['dropped U'])] whisper=0.054 unheard=[] lively=15.1
+     take 8: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped A']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.071 unheard=[] lively=13.0
+   => BEST bad=1 [(0, 'الشَّمْس', ['article il- not said (ال dropped)'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: الشمس بِتِبْعَت شُوَيَّة بَنَفْسِجِي بَسّ. وِعِين البَنِي آدَم أَشْطَر فِي الأَزْرَأ.
+      heard: الشمس بتبعت شوية بنفسيجي بس وعين البني آدم أشطر في الأزرق
+      phones: ʃ a m s i b i t e b aː tʃ uː w a j e b e n e f s i ɡ i b e s w e h i n i l b e n iː eː d a m a ʃ t o r f i l a z r a
+TOTAL dur 19.16 s | lines with vowel issues: 1 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 2355.27it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4137.41it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1949.93it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 237/527 [00:00<00:00, 2365.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3598.60it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2428.66it/s]
+[4] P/Mohammed: الشمس بتبعت شوية بنفسجي بس… وعين البني آدم أشطر في الأزرق.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 2166.29it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17574.02it/s]
+     take 1: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 unheard=[] lively=11.6
+     take 2: bad=2 [('شُوَيَّة', ['dropped U']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 unheard=[] lively=13.1
+     take 3: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.036 unheard=[] lively=16.8
+     take 4: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped A'])] whisper=0.018 unheard=[] lively=16.2
+     take 5: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.036 unheard=[] lively=16.5
+     take 6: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U'])] whisper=0.018 unheard=[] lively=12.8
+     take 7: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.000 unheard=[] lively=11.9
+     take 8: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.018 unheard=[] lively=16.3
+   => BEST bad=2 [(0, 'الشَّمْس', ['article il- not said (ال dropped)']), (3, 'بَنَفْسِجِي', ['dropped A'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: الشمس بتبعت شُوَيَّة بنفسجي بَسّ. وِعِين البَنِي آدَم أَشْطَر في الأَزْرَء.
+      heard: الشمس بتبعت شوية بنفسي جبس وعين البني آدم أشطر في الأزرق
+      phones: ʃ ɛ m s e t e b a tʃ uː a iː a b n e f s ɪ ɡ i b a s w ɛ r iː n i l b e n iː ɛ d a m ɔ ʃ t ɔ r f y l ɔ z r a
+TOTAL dur 18.94 s | lines with vowel issues: 1 | worst whisper 0.133
