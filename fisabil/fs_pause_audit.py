@@ -37,10 +37,11 @@ def audit_line(wav, words, text, beats=None):
         mid = (s0 + s1) / 2
         if any(t0 + 0.03 < mid < t1 - 0.03 for _w, t0, t1 in words) and (s1 - s0) < 0.25:
             continue                                         # inside one word: a closure, not a pause
-        prev = [k for k, w in enumerate(words) if w[2] <= s0 + 0.12]
-        k = prev[-1] if prev else None
-        if k is None or k == len(words) - 1:
+        if mid < words[0][1] or mid > words[-1][2] or len(words) < 2:
             continue                                         # before the first / after the last word: edges
+        # the boundary this silence belongs to = the nearest gap between two words (word times are approximate:
+        # Dec 7, a pause inserted after «المشتري…» was charged to the word before it, «على»)
+        k = min(range(len(words) - 1), key=lambda j: abs((words[j][2] + words[j + 1][1]) / 2 - mid))
         beat = P._beat_after(beats[k]) if k < len(beats) else 0.05
         limit = MID_MAX if beat <= 0.05 else beat + PUNCT_SLACK
         if k < len(beats) and P._punct_after(beats[k]) in ("؟", ".", "!", "…"):

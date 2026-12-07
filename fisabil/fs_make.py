@@ -203,14 +203,15 @@ _WM = None
 def gate_pre_words(code):
     """gate before fs_words (tightening not run yet): ignore only the 'final audio not verified' reason."""
     return {i: r for i, r in gate(code).items()
-            if not r.startswith("final") and not r.startswith("pronunciation after tightening")}
+            if not r.startswith("final") and not r.startswith("pronunciation after tightening")
+            and not r.startswith("pause problem")}         # pauses are redone by fs_words first, takes only if still bad
 
 
 def words_and_pauses(code, takes, log):
     """word times + trimming; a line whose shipped audio still has an audible gap inside a sentence gets new takes
     right away (the pause audit is part of the gate, so it would refuse the render anyway)."""
     sh(PY + ["fs_words.py", code], log)
-    pz = sorted(i for i, r in gate(code).items() if r.startswith("audible pause"))
+    pz = sorted(i for i, r in gate(code).items() if r.startswith("pause problem"))
     if pz:
         print(f"[{code}] lines {pz} keep an audible pause inside a sentence after trimming -> new takes")
         voice_lines(code, pz, takes, log)
