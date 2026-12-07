@@ -1,0 +1,239 @@
+name: IZ long-form render
+
+# Renders the Idiom Zoo long-form film "Animal Sayings Put to the Test" from scratch with the free stack:
+#   1. prep     - Blender 5.3 cel-shaded sets (studio_longform/iz/sets.py, 5 sets x 5 parallax layers),
+#                 Kokoro voices, SFX + music mix (-14 LUFS), captions, upload text
+#   2. render   - frames in N parallel chunks (pycairo -> x264)
+#   3. assemble - concat the chunks, mux the audio, thumbnail -> artifact "iz-longform"
+# Start it by pushing studio_longform/iz/render_iz.json ({"chunks": 8, "preset": "medium"}) or by hand.
+# Music: Kevin MacLeod (incompetech.com, CC BY 4.0), read from wl_render/music on main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "parallel render jobs"
+        default: ""
+      preset:
+        description: "x264 preset (medium | slow)"
+        default: ""
+  push:
+    branches: ["claude/project-thread-10eaga"]
+    paths:
+      - "studio_longform/iz/render_iz.json"
+
+concurrency:
+  group: iz-longform-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IZ_SETS: ${{ github.workspace }}/izsets
+  IZ_BUILD: ${{ github.workspace }}/izbuild
+  IZ_MODELS: ${{ github.workspace }}/models
+  IZ_MUSIC_DIR: ${{ github.workspace }}/izmusic
+
+jobs:
+  prep:
+    if: github.ref == 'refs/heads/claude/project-thread-10eaga'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      matrix: ${{ steps.cfg.outputs.matrix }}
+      chunks: ${{ steps.cfg.outputs.chunks }}
+      preset: ${{ steps.cfg.outputs.preset }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Settings
+        id: cfg
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          q = {}
+          p = "studio_longform/iz/render_iz.json"
+          if os.path.exists(p): q = json.load(open(p))
+          n = int("${{ github.event.inputs.chunks }}" or q.get("chunks") or 8)
+          print("chunks=%d" % n)
+          print("matrix=%s" % json.dumps(list(range(n))))
+          print("preset=%s" % ("${{ github.event.inputs.preset }}" or q.get("preset") or "medium"))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+      - name: System deps
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo -E apt-get -o Acquire::Retries=3 update -qq && \
+            timeout 600 sudo -E apt-get -o Acquire::Retries=3 install -y -qq libcairo2-dev ffmpeg espeak-ng fontconfig \
+              xvfb libgl1-mesa-dri libegl1 libglu1-mesa libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxrender1 libxfixes3 && break
+            sleep 20
+          done
+
+      - name: Fonts
+        run: |
+          mkdir -p ~/.fonts && cp studio_longform/assets/fonts/*.ttf ~/.fonts/ && fc-cache -f ~/.fonts
+
+      - name: Python deps
+        run: pip install numpy soundfile scipy pycairo onnxruntime "kokoro-onnx==0.4.9"
+
+      - name: Cache Blender
+        id: bcache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-5.3.0-linux-x64
+
+      - name: Install Blender 5.3
+        if: steps.bcache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSL --retry 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          mkdir -p ~/blender && tar -xJf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+          ~/blender/blender --version | head -1
+
+      - name: Cache sets
+        id: scache
+        uses: actions/cache@v4
+        with:
+          path: izsets
+          key: iz-sets-${{ hashFiles('studio_longform/iz/sets.py') }}
+
+      - name: Render the 3D sets (Blender, cel-shaded multiplane plates)
+        if: steps.scache.outputs.cache-hit != 'true'
+        timeout-minutes: 60
+        run: |
+          for v in day room river dusk meadow; do
+            IZ_SET=$v IZ_OUT=$IZ_SETS/$v xvfb-run -a ~/blender/blender -b -noaudio -P studio_longform/iz/sets.py > /tmp/set_$v.log 2>&1 || { tail -40 /tmp/set_$v.log; exit 1; }
+            n=$(ls $IZ_SETS/$v/*.png | wc -l); echo "$v: $n layers"; [ "$n" -ge 5 ] || { tail -40 /tmp/set_$v.log; exit 1; }
+          done
+
+      - name: Kokoro TTS model
+        run: |
+          mkdir -p "$IZ_MODELS" && cd "$IZ_MODELS"
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -sSL --retry 3 -o kokoro-v1.0.onnx $base/kokoro-v1.0.onnx
+          curl -sSL --retry 3 -o voices-v1.0.bin $base/voices-v1.0.bin
+          ls -la
+
+      - name: Music (Kevin MacLeod, CC BY 4.0, from main)
+        run: |
+          git fetch -q --depth=1 origin main
+          mkdir -p "$IZ_MUSIC_DIR"
+          for m in Monkeys_Spinning_Monkeys Quirky_Dog Sneaky_Snitch Investigations Wallpaper Fluffing_a_Duck Life_of_Riley Carefree; do
+            git show FETCH_HEAD:wl_render/music/$m.mp3 > "$IZ_MUSIC_DIR/$m.mp3"
+          done
+          ls -la "$IZ_MUSIC_DIR"
+
+      - name: Voices, timeline, mix, captions, upload text
+        run: |
+          mkdir -p "$IZ_BUILD"
+          cd studio_longform/iz && python film_animal_sayings.py prep
+
+      - name: QA stills (one per scene)
+        run: |
+          cd studio_longform/iz && python - <<'PY'
+          import film_animal_sayings as F
+          env, total = F.load_timeline()
+          ts = []
+          for seg in F.SEGMENTS:
+              for b in seg["beats"]:
+                  if b["act"] in ("insand", "montage", "title", "card", "guess", "nest", "turn", "dash", "stamp", "idiom", "hi3", "ring",
+                                  "eat", "bump", "eyes", "echo", "flash", "crystals", "cape", "charge", "dig3", "give", "board_fill", "end"):
+                      ts.append(round(seg["t0"] + (b["t0"] + b["t1"]) / 2, 1))
+          F.stills(ts)
+          print(len(ts), "stills")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iz-prep
+          retention-days: 3
+          path: |
+            izbuild/timeline.pkl
+            izbuild/mix.wav
+            izbuild/*.srt
+            izbuild/*_upload.*
+            izsets/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iz-stills
+          retention-days: 7
+          path: izbuild/stills/
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: System deps
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo -E apt-get -o Acquire::Retries=3 update -qq && \
+            timeout 600 sudo -E apt-get -o Acquire::Retries=3 install -y -qq libcairo2-dev ffmpeg fontconfig && break
+            sleep 20
+          done
+          mkdir -p ~/.fonts && cp studio_longform/assets/fonts/*.ttf ~/.fonts/ && fc-cache -f ~/.fonts
+          pip install numpy soundfile scipy pycairo
+      - uses: actions/download-artifact@v4
+        with:
+          name: iz-prep
+          path: ${{ github.workspace }}
+      - name: Render chunk ${{ matrix.chunk }}
+        env:
+          IZ_PRESET: ${{ needs.prep.outputs.preset }}
+        run: cd studio_longform/iz && python film_animal_sayings.py render ${{ matrix.chunk }} ${{ needs.prep.outputs.chunks }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iz-part-${{ matrix.chunk }}
+          retention-days: 2
+          path: izbuild/part_*.mp4
+
+  assemble:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: System deps
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo -E apt-get -o Acquire::Retries=3 update -qq && \
+            timeout 600 sudo -E apt-get -o Acquire::Retries=3 install -y -qq libcairo2-dev ffmpeg fontconfig && break
+            sleep 20
+          done
+          mkdir -p ~/.fonts && cp studio_longform/assets/fonts/*.ttf ~/.fonts/ && fc-cache -f ~/.fonts
+          pip install numpy soundfile scipy pycairo
+      - uses: actions/download-artifact@v4
+        with:
+          name: iz-prep
+          path: ${{ github.workspace }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: iz-part-*
+          merge-multiple: true
+          path: izbuild
+      - name: Concat + mux + thumbnail
+        run: |
+          ls -la izbuild
+          cd studio_longform/iz && python film_animal_sayings.py assemble ${{ needs.prep.outputs.chunks }}
+          cd "$IZ_BUILD" && ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of compact *.mp4 | head
+          ffmpeg -hide_banner -i IdiomZoo_Animal_Sayings_Put_to_the_Test.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iz-longform
+          retention-days: 14
+          path: |
+            izbuild/IdiomZoo_Animal_Sayings_Put_to_the_Test.mp4
+            izbuild/*_thumb.png
+            izbuild/*.srt
+            izbuild/*_upload.*
