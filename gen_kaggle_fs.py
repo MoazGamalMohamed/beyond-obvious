@@ -43,6 +43,7 @@ STATE = os.path.join(FS, f"gpu_state_{WAVE}.json")
 CLAIMS = os.path.join(FS, "gpu_claims.json")
 N_SHARDS = int(CFG.get("shards", 2))
 TAKES = int(CFG.get("takes", 12))
+PER_GPU = int(CFG.get("per_gpu", 1))
 
 
 def log(*a):
@@ -125,7 +126,7 @@ def upload_dataset(user):
 def push_kernel(user, ds, codes, nonce, slug):
     shutil.rmtree(K_DIR, ignore_errors=True); os.makedirs(K_DIR)
     body = (open(TPL).read().replace("__NONCE__", nonce).replace("__CODES__", json.dumps(codes))
-            .replace("__TAKES__", str(TAKES)))
+            .replace("__TAKES__", str(TAKES)).replace("__PER_GPU__", str(PER_GPU)))
     open(os.path.join(K_DIR, "fs_voice_kernel.py"), "w").write(body)
     json.dump({"id": f"{user}/{slug}", "title": slug.replace("-", " "), "code_file": "fs_voice_kernel.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
@@ -204,7 +205,7 @@ def push(user):
     write_claims(add=codes)
     pack_dataset(user, codes, nonce)
     ds = upload_dataset(user)
-    state = {"wave": WAVE, "nonce": nonce, "dataset": ds, "takes": TAKES,
+    state = {"wave": WAVE, "nonce": nonce, "dataset": ds, "takes": TAKES, "per_gpu": PER_GPU,
              "pushed": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
              "shards": {f"fs-voice-{WAVE}-{i}": {"codes": part} for i, part in enumerate(shards, 1)}}
     json.dump(state, open(STATE, "w"), indent=1)
@@ -213,8 +214,9 @@ def push(user):
 
 def start_shard(user, state, slug):
     """push one waiting shard; False when Kaggle has no free GPU session (2 per account)"""
-    global TAKES
+    global TAKES, PER_GPU
     TAKES = state.get("takes", TAKES)
+    PER_GPU = state.get("per_gpu", 1)
     if not push_kernel(user, state["dataset"], state["shards"][slug]["codes"], state["nonce"], slug):
         return False
     state["shards"][slug]["started"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())

@@ -169,6 +169,16 @@ def rescore(code):
         toks = FT.TOK.findall(m["text"])
         if FT.missing_words(m["text"]) or not m.get("phones"):
             continue
+        if m.get("phones_dev") and FT.PH_DEVICE == "cpu":   # phonemes heard on the Kaggle GPU: hear the take again on CPU
+            raw = m.get("raw_wav", m["wav"])
+            raw = raw if os.path.exists(raw) else os.path.join(HERE, "vo", os.path.basename(raw))
+            if os.path.exists(raw):
+                import phonemes as PH
+                ph = PH.phones(raw)
+                if ph != m["phones"]:
+                    print(f"   line {m['i']}: CPU phonemes differ from the GPU pass")
+                m["phones"] = ph
+                m.pop("phones_dev")
         _t, tg, cons, brk = FT.line_targets(m["text"])
         st = FT.strict_set(toks) | FT.hard_set(toks)
         nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks), cons, brk)

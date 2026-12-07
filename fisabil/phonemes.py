@@ -6,11 +6,14 @@ from huggingface_hub import snapshot_download
 from transformers import Wav2Vec2ForCTC
 
 _M = {}
+DEVICE = os.environ.get("FS_PHONEME_DEVICE", "cpu")   # cuda on the Kaggle GPU; the CPU render re-derives them (fs_make.rescore)
+
+
 def _load():
     if "m" not in _M:
         p = snapshot_download("facebook/wav2vec2-lv-60-espeak-cv-ft",
                               allow_patterns=["*.json", "*.bin"])
-        _M["m"] = Wav2Vec2ForCTC.from_pretrained(p).eval()
+        _M["m"] = Wav2Vec2ForCTC.from_pretrained(p).eval().to(DEVICE)
         voc = json.load(open(os.path.join(p, "vocab.json")))
         _M["inv"] = {v: k for k, v in voc.items()}
         _M["blank"] = voc.get("<pad>", 0)
@@ -39,7 +42,7 @@ def phones_timed(wav_path):
         w = torchaudio.functional.resample(w, s, 16000)
     w = (w - w.mean()) / (w.std() + 1e-7)
     with torch.inference_mode():
-        ids = m(w[None]).logits[0].argmax(-1).tolist()
+        ids = m(w[None].to(DEVICE)).logits[0].argmax(-1).cpu().tolist()
     out, prev, start = [], None, 0
     for k, i in enumerate(ids + [blank]):
         if i != prev:

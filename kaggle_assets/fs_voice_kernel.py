@@ -10,6 +10,7 @@ import os, sys, json, glob, subprocess, tarfile, time, threading, queue
 NONCE = "__NONCE__"
 CODES = json.loads('__CODES__')
 TAKES = "__TAKES__"
+PER_GPU = int("__PER_GPU__")          # workers sharing one GPU (the listeners run on the GPU too, so the CPU is free)
 W = "/kaggle/working"
 T = "/kaggle/temp_fs"
 SUMMARY = os.path.join(W, "fs_summary.json")
@@ -67,11 +68,24 @@ os.makedirs(os.path.join(W, "logs"), exist_ok=True)
 sh(f"cd {fs} && FS_DEVICE=cuda python -c \"import sys; sys.path.insert(0, '.'); import fisabil_tts as FT; FT.load_listener(); "
    f"from voicetut_tts import VoiceTutTTS; VoiceTutTTS.from_pretrained(device='cuda', dtype='float32', language='arz'); "
    f"import phonemes; phonemes._load()\" || true")
+# the listeners (Whisper + the phoneme model) on the GPU too, if this image can run them there: a probe in its own
+# process (a missing cuDNN aborts faster-whisper outright); otherwise they stay on the CPU as before
+LISTEN_DEV = "cuda" if sh(
+    f"cd {fs} && FS_LISTENER_DEVICE=cuda FS_PHONEME_DEVICE=cuda python -c \"import sys; sys.path.insert(0, '.'); "
+    f"import numpy as np, soundfile as sf; sf.write('/tmp/fs_probe.wav', (np.random.randn(32000) * 0.01).astype('float32'), 16000); "
+    f"import fisabil_tts as FT; m = FT.load_listener(); print('probe heard', repr(FT.hear(m, '/tmp/fs_probe.wav'))); "
+    f"import phonemes; print('probe phones', repr(phonemes.phones('/tmp/fs_probe.wav')))\"") == 0 else "cpu"
+summary["listen_device"] = LISTEN_DEV
+if LISTEN_DEV == "cpu":
+    PER_GPU = 1                                    # the CPU listeners are the limit then: more workers only queue on 4 vCPU
+print("listeners on", LISTEN_DEV, "| workers per GPU", PER_GPU, flush=True)
 
 todo = queue.Queue()
 for c in CODES:
     todo.put(c)
-cpu_per_worker = str(max(1, (os.cpu_count() or 4) // n_gpu))
+n_workers = n_gpu * PER_GPU
+cpu_per_worker = str(max(1, (os.cpu_count() or 4) // n_workers))
+summary["workers"] = n_workers
 
 
 def pack():
@@ -83,8 +97,10 @@ def pack():
     os.replace(os.path.join(W, "fs_vo.tmp.tar.gz"), os.path.join(W, "fs_vo.tar.gz"))
 
 
-def worker(gpu):
+def worker(w):
+    gpu = w % n_gpu
     env = dict(os.environ, FS_DEVICE="cuda", CUDA_VISIBLE_DEVICES=str(gpu), FS_NO_RENDER="1", FS_ROUNDS="3",
+               FS_LISTENER_DEVICE=LISTEN_DEV, FS_PHONEME_DEVICE=LISTEN_DEV,
                FS_TAKES=TAKES, FS_STAGE="", PYTHONUNBUFFERED="1", WK="2", OMP_NUM_THREADS=cpu_per_worker,
                MKL_NUM_THREADS=cpu_per_worker)
     while True:
@@ -97,7 +113,18 @@ def worker(gpu):
         with open(log, "w") as f:
             r = subprocess.run([sys.executable, "-I", "fs_make.py", code, "fix"], cwd=fs, env=env,
                                stdout=f, stderr=subprocess.STDOUT)
-        tail = open(log, errors="replace").read().splitlines()[-25:]
+        text = open(log, errors="replace").read()
+        tail = text.splitlines()[-25:]
+        if r.returncode and "out of memory" in text.lower():
+            # two workers did not fit on one GPU: give the episode back (its saved takes are kept) and,
+            # if this is an extra worker, stop so the GPU's first worker carries on alone
+            todo.put(code)
+            os.replace(log, log.replace(".txt", f".oom{int(t0)}.txt"))
+            print(code, "gpu", gpu, "worker", w, "out of GPU memory: episode re-queued", flush=True)
+            if w >= n_gpu:
+                return
+            time.sleep(60)
+            continue
         with lock:
             summary["codes"][code] = {"rc": r.returncode, "min": round((time.time() - t0) / 60, 1), "gpu": gpu,
                                       "tail": tail}
@@ -107,7 +134,7 @@ def worker(gpu):
             save()
 
 
-threads = [threading.Thread(target=worker, args=(g,)) for g in range(n_gpu)]
+threads = [threading.Thread(target=worker, args=(w,)) for w in range(n_workers)]
 for t in threads:
     t.start()
 for t in threads:
