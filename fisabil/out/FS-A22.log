@@ -265,3 +265,30 @@ loading VoiceTut + Whisper + phoneme model...
       heard: أصلاً الأسنسرات عندها فرام الأمان من أكثر من 170 سنة
       phones: a s t l a n e s a n s i r o t aː n d a h a f ɔ r oː m i l a m e n m e n a k t ɔ r m i n m iː j aʊ s a b ɛ iː n s a n
 TOTAL dur 19.45 s | lines with vowel issues: 1 | worst whisper 0.248
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 47600.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12560.58it/s]
+[3] P/Mohammed: أصلًا الأسانسير فيه فرامل أمان… من أكتر من مِيَّة سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39283.96it/s]
+     take 1: bad=2 [('أَصْلًا', ['A->U']), ('مِن', ['dropped I'])] whisper=0.196 lively=16.7
+     take 2: bad=0 [] whisper=0.136 lively=14.0
+     take 3: bad=1 [('الأَسَانْسِير', ['dropped A*'])] whisper=0.159 lively=13.5
+     take 4: bad=1 [('أَصْلًا', ['dropped A*'])] whisper=0.310 lively=13.1
+     take 5: bad=0 [] whisper=0.219 lively=12.7
+     take 6: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.219 lively=14.1
+     take 7: bad=0 [] whisper=0.227 lively=15.7
+     take 8: bad=2 [('أَصْلًا', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.242 lively=14.0
+   => BEST bad=0 [] whisper=0.136 (8 takes)
+      say: أصلا الأَسَانْسِير فِيه فَرَامِل أَمَان. مِن أَكْتَر من مِيَّة سَنَة.
+      heard: أصلاً الأسنسير في فرام الأمان من أكثر من 100 سنة
+      phones: a s t l ɔ n e l e s e n s iː r f iː f ɔ r oː m ɪ l ɛ m eː n m ɪ n a k t ɔ r m ɪ n m eː a s a n
+TOTAL dur 18.47 s | lines with vowel issues: 0 | worst whisper 0.248
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37736.81it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | الأسانسير@0.00 | بيقع!@0.56 | هنط@0.96 | في@1.30 | آخر@1.36 | لحظة!@1.36
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | النطة@0.00 | مش@0.51 | هتفرق@0.61 | إنت@1.15 | نازل@1.66 | بسرعة@2.04 | كبيرة@2.50 | أوي.@2.78
+l2 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هموت؟!@0.60
+l3 cut 0.00s flow=live nbad=0 pauses=0 | أصلًا@0.00 | الأسانسير@0.38 | فيه@0.98 | فرامل@1.12 | أمان@1.56 | من@2.04 | أكتر@2.50 | من@2.88 | مِيَّة@3.06 | سنة.@3.32
+l4 cut 0.21s flow=live nbad=0 pauses=0 | لو@0.00 | الحبل@0.19 | اتقطع،@0.57 | الفرامل@1.11 | بتمسك@1.59 | في@1.95 | القضبان@2.05 | والأسانسير@2.51 | يقف.@3.38
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.21 | نطيت@0.35 | على@0.77 | الفاضي@0.85 | والناس@1.39 | كلها@1.71 | بتتفرج!@2.07
+[FS/FS-A22] 19.22s 1153 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/FS-A22.mp4

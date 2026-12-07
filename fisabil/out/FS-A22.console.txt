@@ -1,29 +1,16 @@
   [FS-A22] line 0: slip-prone word 'آخر' (failed 73% of 112 takes) - consider rewording
-  [FS-A22] line 3: slip-prone word 'وسبعين' (failed 90% of 80 takes) - consider rewording
 [FS-A22] check OK (6 lines)
-[FS-A22] re-voicing only lines [1, 3, 5]
-  $ fisabil_vo.py FS-A22 8 1,3,5
-   line 0 E: vowels OK | words 0.167 | lively 15.9 | 2.06s
-   line 1 P: vowels [[5, 'بِسُرْعَة', ['I->U (unclear)']]] | words 0.026 | lively 15.4 | 3.17s
-   line 2 E: vowels OK | words 0.0 | lively 22.9 | 1.51s
-   line 3 P: vowels [[9, 'وِسَبْعِين', ['I->A (unclear)']]] | words 0.175 | lively 14.8 | 5.12s
-   line 4 P: vowels OK | words 0.248 | lively 17.0 | 4.43s
-   line 5 E: vowels OK | words 0.048 | lively 24.9 | 2.95s
-[FS-A22] lines [1, 3] not clean yet -> another round
-  $ fisabil_vo.py FS-A22 8 1,3
-   line 0 E: vowels OK | words 0.167 | lively 15.9 | 2.06s
-   line 1 P: vowels OK | words 0.026 | lively 16.6 | 3.48s
-   line 2 E: vowels OK | words 0.0 | lively 22.9 | 1.51s
-   line 3 P: vowels [[9, 'وِسَبْعِين', ['extra vowel A']]] | words 0.246 | lively 17.3 | 5.04s
-   line 4 P: vowels OK | words 0.248 | lively 17.0 | 4.43s
-   line 5 E: vowels OK | words 0.048 | lively 24.9 | 2.95s
-[FS-A22] lines [3] not clean yet -> another round
+[FS-A22] re-voicing only lines [3]
   $ fisabil_vo.py FS-A22 8 3
    line 0 E: vowels OK | words 0.167 | lively 15.9 | 2.06s
    line 1 P: vowels OK | words 0.026 | lively 16.6 | 3.48s
    line 2 E: vowels OK | words 0.0 | lively 22.9 | 1.51s
-   line 3 P: vowels [[1, 'الأَسَانْسِيرَات', ['dropped A*']], [9, 'وِسَبْعِين', ['extra vowel E']]] | words 0.175 | lively 15.7 | 5.02s
+   line 3 P: vowels OK | words 0.136 | lively 14.0 | 4.04s
    line 4 P: vowels OK | words 0.248 | lively 17.0 | 4.43s
    line 5 E: vowels OK | words 0.048 | lively 24.9 | 2.95s
-[FS-A22] lines [3] not clean yet -> stop
-[FS-A22] lines [3] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A22 fix
+  $ fs_words.py FS-A22
+  $ fs_story.py FS-A22 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/FS-A22.mp4
+  $ fs_story.py FS-A22 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/cover.png
+  $ fs_story.py FS-A22 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/qa_sheet.png
+[FS-A22] QA: 19.2s, -14.6 LUFS
+[FS-A22] done in 16.9 min
