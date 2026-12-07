@@ -32,10 +32,30 @@ def _face(c, font, bold=True):
     c.select_font_face(font, cairo.FONT_SLANT_NORMAL,
                        cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
 
-def tw(c, s, size, font=BODY, bold=True, track=0.0):
+_HAS = {}
+def _glyph(c, font, bold, size, ch):
+    """Select a face that really has this character: the display fonts (Anton, Oswald) lack Greek mu and
+    Oswald lacks arrows, which cairo would draw as empty boxes. mu -> the micro sign (same shape, in Latin-1);
+    anything still missing is drawn in Montserrat. Returns the character to draw."""
+    if ch == "\u03bc" and font != BODY: ch = "\u00b5"
     _face(c, font, bold); c.set_font_size(size)
-    w = sum(c.text_extents(ch)[4] for ch in s) + track * max(0, len(s) - 1)
-    return w
+    key = (font, bold, ch)
+    if key not in _HAS:
+        try:
+            g = c.get_scaled_font().text_to_glyphs(0, 0, ch, False)
+            _HAS[key] = bool(g) and all(x.index != 0 for x in g)
+        except Exception:
+            _HAS[key] = True
+    if not _HAS[key]:
+        _face(c, BODY, True); c.set_font_size(size)
+    return ch
+
+def tw(c, s, size, font=BODY, bold=True, track=0.0):
+    w = 0.0
+    for ch in s:
+        w += c.text_extents(_glyph(c, font, bold, size, ch))[4]
+    _face(c, font, bold); c.set_font_size(size)
+    return w + track * max(0, len(s) - 1)
 
 def text(c, s, x, y, size, font=BODY, rgba=INK, align="l", bold=True, track=0.0, alpha=1.0):
     _face(c, font, bold); c.set_font_size(size)
@@ -46,8 +66,10 @@ def text(c, s, x, y, size, font=BODY, rgba=INK, align="l", bold=True, track=0.0,
     c.set_source_rgba(col[0], col[1], col[2], col[3] if len(col) == 4 else alpha)
     cx = x
     for ch in s:
-        c.move_to(cx, y); c.show_text(ch)
-        cx += c.text_extents(ch)[4] + track
+        g = _glyph(c, font, bold, size, ch)
+        c.move_to(cx, y); c.show_text(g)
+        cx += c.text_extents(g)[4] + track
+    _face(c, font, bold); c.set_font_size(size)
     return width
 
 def wrap(c, s, size, font, maxw, bold=True):

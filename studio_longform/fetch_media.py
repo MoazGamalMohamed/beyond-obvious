@@ -303,6 +303,7 @@ PINNED = {
     "feet standing on floor shoes": {"file": "White sneakers on asphalt (Unsplash).jpg", "creator": "Nadine Shaabana", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "gps satellite launch rocket": {"file": "GPS III SV 2 Launch (190822-F-ZZ999-101).jpg", "creator": "Jeff Spotts, U.S. Air Force", "license": "Public domain", "license_url": ""},
     "rocket launch night": {"file": "GENERAL VIEW OF ATLAS E-F LAUNCHER AT SLC-3W FROM ITS SOUTHWEST CORNER. SOUTH FACE OF ERECT UMBILICAL MAST IN BACKGROUND. - Vandenberg Air Force Base, Space Launch Complex 3, HAER CAL,42-LOMP,1C-59.tif", "creator": "Sgt. Louis Briscese (HAER)", "license": "Public domain", "license_url": ""},
+    "smartphone map navigation in hand": {"file": "Olkhon Island, GPS navigation, Smartphone, Lake Baikal, Russia.jpg", "creator": "Vyacheslav Argenberg", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
     "smartphone gps location screen": {"file": "Smartphone mounted on car dashboard during a drive in a modern vehicle with a focus on navigation use.jpg", "creator": "Shixart1985", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
     "gold ring jewelry closeup": {"file": "Antique Gold Lapis Lazuli Ring.jpg", "creator": "DSF Antique Jewelry", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
     "gold bars": {"file": "Gold bullion bars.jpg", "creator": "Stevebidmead", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
@@ -401,6 +402,14 @@ def fetch_one(query, src):
         time.sleep(0.4)
     return None
 
+_BAD_LIC = re.compile(r"(by-sa|by-nc|by-nd|sharealike|share-alike|noncommercial|noderiv|cc[\s-]?by[\s-](sa|nc|nd)\b|(^|[\s(-])(sa|nc|nd)[\s)\d.-])")
+
+def lic_ok(meta):
+    """PD / CC0 / CC BY only. ShareAlike, NonCommercial and NoDerivs are refused wherever an image came from
+    (Openverse's commercial+modification filter lets BY-SA through), so nothing SA can reach a film."""
+    txt = " ".join(str((meta or {}).get(k, "")) for k in ("license", "attribution")).lower()
+    return not _BAD_LIC.search(txt)
+
 def main():
     want = {}
     for q, src in queries():
@@ -420,9 +429,14 @@ def main():
             want_title = pin.get("title", pin["nasa"]) if pin.get("nasa") else "File:" + pin["file"]
             if (credits.get(sl) or {}).get("title") != want_title:
                 os.remove(path)
+        if os.path.exists(path) and sl in credits and not lic_ok(credits[sl]):
+            print("  LICENCE REFUSED, re-fetching:", q, "|", credits[sl].get("license"), flush=True)
+            os.remove(path); credits.pop(sl, None)
         if os.path.exists(path):
             ok += 1; continue
         got = fetch_one(q, src)
+        if got and not lic_ok(got[1]):
+            print("  LICENCE REFUSED:", q, "|", got[1].get("license"), flush=True); got = None
         if got and _save_cover(got[0], path):
             credits[sl] = {"query": q, **got[1]}
             ok += 1

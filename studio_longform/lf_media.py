@@ -239,11 +239,28 @@ def _affine(z, dx, dy):
 _READ = {}                           # (query, seed) -> live decoder for a moving-footage shot
 
 
+_DUR = {}
+def clip_duration(key):
+    """Length of a normalised clip in seconds (0 if unknown)."""
+    if key not in _DUR:
+        import subprocess
+        try:
+            out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                  clip_path(key)], capture_output=True, text=True, timeout=30).stdout.strip()
+            _DUR[key] = float(out or 0)
+        except Exception:
+            _DUR[key] = 0.0
+    return _DUR[key]
+
+
 class _Clip:
     """Streams one normalised 1920x1080/30 fps clip (made by fetch_clips.py) as BGRA frames.
     Frames are pulled in order as the film advances; past the clip's end the last frame holds."""
     def __init__(self, key, start):
         import subprocess
+        dur = clip_duration(key)
+        if dur and start >= dur - 0.5:                 # a start past the clip's end would give black: wrap it
+            start = start % max(dur - 0.5, 0.5)
         self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", "%.3f" % start, "-i", clip_path(key),
                                    "-f", "rawvideo", "-pix_fmt", "bgra", "-"],
                                   stdout=subprocess.PIPE, stdin=subprocess.DEVNULL,

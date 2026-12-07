@@ -26,7 +26,7 @@ on:
       - "studio_longform/iz/render_iz.json"
 
 concurrency:
-  group: iz-longform-${{ github.ref }}
+  group: iz-longform-${{ github.ref }}-${{ github.event.inputs.film || 'push' }}
   cancel-in-progress: false
 
 env:

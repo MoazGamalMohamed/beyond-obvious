@@ -19,6 +19,10 @@ Physics (checked; numbers rounded on screen):
   westward +273 ns, matching predictions within errors.
 - Chou et al. (NIST, Science 2010): optical clocks show time runs faster 33 cm higher.
   Bothwell et al. (JILA, Nature 2022): redshift measured across a millimetre-sized atom cloud.
+- ISS (v ~ 7.66 km/s, 400 km): net ~ -2.9e-10 -> about 4.5 ms younger after six months.
+- Galileo FOC-1/2 (sats 5 & 6) left in eccentric orbits by the 2014 launch anomaly; their clocks gave
+  the best gravitational-redshift test to date (Delva et al. and Herrmann et al., PRL 121, 2018).
+- Receivers solve for their own clock bias with the 4th satellite (position + time).
 - Head vs feet (1.7 m, ~80 years standing): g h t / c^2 ~ 0.5 microseconds.
 - Receivers also apply the small relativistic eccentricity correction themselves (IS-GPS-200).
 - Gold's yellow colour, mercury being liquid at room temperature, and most of a lead-acid
@@ -89,7 +93,7 @@ SCRIPT = [
     S("hour", "chapter", "", idx=1, hold=2.4),
     S("hour", "shot",
       "Twenty thousand kilometres above you, about thirty GPS satellites circle the Earth. Each one does just one job, over and over: it shouts the time.",
-      cap="~31 GPS satellites · 20,200 km up", imgs=["clip:gnss_usa@12"]),
+      cap="~31 GPS satellites · 20,200 km up", imgs=["clip:gnss_usa@12*0.6"]),
     S("hour", "shot",
       "Every message says: I am satellite number twelve, I am exactly here, and the time on my clock is exactly this.",
       imgs=["gps satellite in orbit"], src="nasa"),
@@ -98,7 +102,10 @@ SCRIPT = [
       tex=r"$d \;=\; c\,\Delta t$", sub="distance = speed of light × travel time", imgs=["clip:earth_spin@20"]),
     S("hour", "shot",
       "Hear four satellites at once, and there is only one spot on Earth that fits all four distances. That spot is you.",
-      cap="4 satellites → your position and the exact time", imgs=["clip:gnss_usa@30"]),
+      cap="4 satellites → your position and the exact time", imgs=["clip:gnss_usa@6"]),
+    S("hour", "shot",
+      "Why four, and not three? Because the clock inside your phone is cheap, and it's wrong. The fourth satellite lets your phone work out the exact time as well. So every time you open the map, your phone briefly knows the time almost as well as an atomic clock.",
+      cap="The 4th satellite fixes your phone's clock", imgs=["clip:gnss_all@0*0.7"]),
     S("hour", "statement",
       "But here is the catch. Light is fast. Insanely fast. So the timing has to be insanely precise.",
       title="LIGHT IS FAST", imgs=["fiber optic light abstract"]),
@@ -137,13 +144,16 @@ SCRIPT = [
       tex=r"$\frac{\Delta\tau}{\tau} \;\approx\; -\,\frac{v^{2}}{2c^{2}}$", sub="a moving clock runs slow", imgs=["clip:earth_spin@60"]),
     S("year", "stat",
       "But tiny adds up. Over one day, the satellite's clock falls about seven microseconds behind ours.",
-      num=7, suffix=" μs", title="slower per day, from speed", imgs=["clip:gnss_usa@50"]),
+      num=7, suffix=" μs", title="slower per day, from speed", imgs=["clip:iss_beryl@20"]),
     S("year", "shot",
       "Sound too strange to be real? In 1971, two physicists, Joseph Hafele and Richard Keating, bought round-the-world airline tickets for themselves and four atomic clocks.",
       cap="Hafele and Keating, 1971", imgs=["airliner in flight above clouds"]),
     S("year", "shot",
       "They flew east around the world, then west. When they came home and compared their clocks with the ones left behind, the clocks had drifted apart, by about the amount Einstein predicted.",
       cap="Eastward: −59 ns  ·  Westward: +273 ns", imgs=["airplane window view wing clouds"]),
+    S("year", "shot",
+      "Astronauts feel it too. The International Space Station moves so fast that, after six months on board, an astronaut comes home about five thousandths of a second younger than if they had stayed on the ground.",
+      cap="6 months on the ISS → ~0.005 s younger", imgs=["clip:iss_beryl@80"]),
 
     # ==================== 4. GRAVITY BENDS TIME ====================
     S("k1000", "chapter", "", idx=4, hold=2.4),
@@ -153,10 +163,10 @@ SCRIPT = [
     S("k1000", "equation",
       "The satellites sit twenty thousand kilometres up, where Earth's gravity is weaker. So their clocks run fast, much faster than the speed effect slows them down.",
       tex=r"$\frac{\Delta\tau}{\tau} \;\approx\; \frac{GM}{c^{2}}\left(\frac{1}{R_{\oplus}}-\frac{1}{r}\right)$",
-      sub="a higher clock runs fast", imgs=["clip:gnss_usa@70"]),
+      sub="a higher clock runs fast", imgs=["clip:earth_spin@85"]),
     S("k1000", "stat",
       "About forty-five microseconds a day, faster.",
-      num=45, suffix=" μs", title="faster per day, from weaker gravity", imgs=["clip:gnss_all@30"]),
+      num=45, suffix=" μs", title="faster per day, from weaker gravity", imgs=["clip:gnss_all@14"]),
     S("k1000", "statement",
       "And this works on Earth too. Try this: stand up. Right now, your head is ageing slightly faster than your feet.",
       title="STAND UP", sub="your head now ages faster than your feet", imgs=["person standing up from chair"]),
@@ -172,7 +182,7 @@ SCRIPT = [
     S("million", "equation",
       "Now put the two together. Gravity speeds the satellite's clock up by about forty-five microseconds a day. Speed slows it down by about seven. The net result: the satellite's clock runs fast by about thirty-eight microseconds every day.",
       tex=r"$+45\,\mu\mathrm{s}\;-\;7\,\mu\mathrm{s}\;\approx\;+38\,\mu\mathrm{s}\ \mathrm{per\ day}$",
-      imgs=["clip:gnss_usa@90"]),
+      imgs=["clip:gnss_usa@2*0.9"]),
     S("million", "equation",
       "And remember: every billionth of a second is thirty centimetres. Thirty-eight millionths of a second is about eleven kilometres of light travel. Every day.",
       tex=r"$38\,\mu\mathrm{s}\times c\;\approx\;11\,\mathrm{km}$", sub="of timing error, every day",
@@ -192,7 +202,16 @@ SCRIPT = [
       cap="NTS-2 launched from this pad · 1977", imgs=["rocket launch night"]),
     S("million", "shot",
       "The clock ran fast, by almost exactly what Einstein predicted. They switched the correction on, and it has been on ever since.",
-      cap="Measured vs predicted: within 1%", imgs=["clip:gnss_all@60"]),
+      cap="Measured vs predicted: within 1%", imgs=["clip:gnss_all@4"]),
+    S("million", "statement",
+      "And then, in 2014, a mistake turned into one of the best tests of Einstein ever made.",
+      title="A MISTAKE THAT TESTED EINSTEIN", imgs=["clip:gnss_all@12"]),
+    S("million", "shot",
+      "A rocket put two of Europe's Galileo navigation satellites into the wrong orbit: stretched ovals instead of circles. Useless for navigation. But as they swooped up and down, twice a day, their clocks sped up and slowed down, exactly in step with Einstein's prediction.",
+      cap="Galileo 5 & 6: launched into the wrong orbit, 2014", imgs=["clip:gnss_all@0*0.9"]),
+    S("million", "shot",
+      "In 2018, two teams of physicists used those wayward clocks to measure gravity bending time more precisely than ever before. Today, every satellite navigation system on Earth, American, European, Russian and Chinese, has Einstein built in.",
+      cap="GPS · Galileo · GLONASS · BeiDou", imgs=["clip:gnss_usa@1*0.9"]),
     S("million", "shot",
       "And your phone is part of the act. Satellite orbits are slightly oval, so their clocks speed up and slow down a little through each orbit. Your phone runs a small Einstein correction for that itself, every time it finds where you are.",
       imgs=["smartphone gps location screen"]),
@@ -213,7 +232,7 @@ SCRIPT = [
       imgs=["albert einstein portrait 1921"]),
     S("payoff", "shot",
       "Today they are quietly at work billions of times a second, in planes, ships, farms, stock exchanges and power grids that use GPS time to stay in step.",
-      imgs=["clip:gnss_all@80", "power grid transmission lines sunset"]),
+      imgs=["clip:gnss_all@8", "power grid transmission lines sunset"]),
     S("payoff", "statement",
       "So the next time someone tells you relativity is just a theory, hand them your phone. Open the map. And show them the blue dot.",
       title="SHOW THEM THE BLUE DOT", imgs=["smartphone map navigation in hand"]),
@@ -222,7 +241,7 @@ SCRIPT = [
 
 DESC = """Your phone's map only works because GPS corrects for Einstein's relativity, every single day. Clocks in orbit run faster than clocks on the ground, by about 38 microseconds a day. Left alone, that would push your blue dot about 11 km off by tomorrow.
 
-How GPS really measures where you are, why moving clocks run slow and high clocks run fast, the 1971 round-the-world clock flight, the satellite clocks that are built to tick wrong on purpose, and three more places relativity hides in everyday life.
+How GPS really measures where you are, why moving clocks run slow and high clocks run fast, the 1971 round-the-world clock flight, astronauts who come home younger, the satellite clocks that are built to tick wrong on purpose, the launch mistake that became a test of Einstein, and three more places relativity hides in everyday life.
 
 Satellite fleet visualisation and space footage: NASA (public domain). Equations are standard first-order formulas; figures are rounded."""
 

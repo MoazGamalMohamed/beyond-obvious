@@ -402,7 +402,7 @@ def butterfly(c, x, y, s=1.0, flap=0.0, col=(0.98, 0.55, 0.20)):
     c.save(); c.translate(x, y); c.scale(s, s)
     k = 0.35 + 0.65 * abs(math.cos(flap))
     for sgn in (-1, 1):
-        c.save(); c.scale(sgn * k, 1)
+        c.save(); c.scale(sgn * max(1e-3, k), 1)
         c.move_to(0, -4); c.curve_to(30, -60, 80, -50, 66, -6); c.curve_to(56, 10, 20, 6, 0, 0); c.close_path(); fill_stroke(c, col, lw=4)
         c.move_to(0, 2); c.curve_to(26, 10, 52, 26, 40, 46); c.curve_to(24, 56, 8, 30, 0, 6); c.close_path(); fill_stroke(c, YEL, lw=4)
         c.arc(42, -26, 8, 0, 2 * math.pi); c.set_source_rgb(1, 1, 1); c.fill()
@@ -856,7 +856,7 @@ def carrots_overlay(c, s):
                 label(c, "+ EXTRA", x0 + 420, y0 + 412, 34, a=pa, col=ORANGE)
     elif t < st_ra["t0"]:                                       # the war-time poster
         pa = ease(prog(t, st_po["t0"], st_po["t0"] + 0.4))
-        c.save(); c.translate(x0 + w / 2, y0 + h / 2 + 10); c.rotate(-0.03); c.scale(back(pa), back(pa))
+        c.save(); c.translate(x0 + w / 2, y0 + h / 2 + 10); c.rotate(-0.03); c.scale(max(1e-3, back(pa)), max(1e-3, back(pa)))
         rrect(c, -230, -240, 460, 480, 12); c.set_source_rgba(0.95, 0.90, 0.76, a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(8); c.stroke()
         rrect(c, -205, -215, 410, 120, 8); c.set_source_rgba(0.12, 0.20, 0.38, a); c.fill()
         label(c, "CARROTS HELP YOU", 0, -168, 44, a=a, col=(1.0, 0.85, 0.40)); label(c, "SEE IN THE BLACKOUT", 0, -116, 44, a=a, col=(1, 1, 1))
@@ -908,11 +908,11 @@ def _w_butterflies(c, s):
     cheer = t >= sing["talk1"] + 0.6
     if ca > 0:                                                  # the audience
         jump = -30 * abs(math.sin(T * 7)) if cheer else 0
-        c.save(); c.translate(1470, GY); c.scale(ca, ca); c.translate(-1470, -GY)
+        c.save(); c.translate(1470, GY); c.scale(max(1e-3, ca), max(1e-3, ca)); c.translate(-1470, -GY)
         LT.shadow(c, 1470, GY + 4, 110, 16)
         c.save(); c.translate(0, jump); LT.ostrich(c, 1470, s=0.55, t=T, look=(-1, 0.3), flip=True); c.restore()
         c.restore()
-        c.save(); c.translate(1790, GY); c.scale(ca, ca); c.translate(-1790, -GY)
+        c.save(); c.translate(1790, GY); c.scale(max(1e-3, ca), max(1e-3, ca)); c.translate(-1790, -GY)
         c.save(); c.translate(0, jump * 0.6); C.elephant(c, 1820, GY, 0.62, T, look=(-1, 0), smile=1 if cheer else 0, trunk=-1.0 if cheer else 0.0); c.restore()
         c.restore()
     stage(c, SX)
@@ -1176,7 +1176,7 @@ def _w_brain(c, s):
     worn = hm["talk1"] - 0.6 <= t < B_(s, "scan")["t0"] + 0.4
     if worn:
         k = back(prog(t, hm["talk1"] - 0.6, hm["talk1"] - 0.2))
-        c.save(); c.translate(BX, hb); c.scale(k, k); c.translate(-BX, -hb)
+        c.save(); c.translate(BX, hb); c.scale(max(1e-3, k), max(1e-3, k)); c.translate(-BX, -hb)
         on = ease(prog(t, fz["t0"], fz["t0"] + 0.3)); broken = t >= fz["t0"] + 0.6
         helmet(c, BX, hb, T, on, broken); c.restore()
         if fz["t0"] + 0.6 <= t < fz["t0"] + 1.0:
@@ -1386,7 +1386,7 @@ def _w_sleep(c, s):
         ball(c, BX + 180, GY - 498, (0.88, 0.22, 0.22), r=34)
         C.bone(c, BX + 310, GY - 530, 0.7)
         if q > 0:
-            c.save(); c.translate(BX + 180, GY - 600); c.scale(back(q), back(q))
+            c.save(); c.translate(BX + 180, GY - 600); c.scale(max(1e-3, back(q)), max(1e-3, back(q)))
             c.arc(0, 0, 28, 0, 2 * math.pi); c.set_source_rgba(0.10, 0.62, 0.30, a); c.fill()
             c.move_to(-13, 1); c.line_to(-3, 12); c.line_to(15, -10); c.set_source_rgba(1, 1, 1, a); c.set_line_width(7); c.stroke(); c.restore()
     kiki(c, s, KX, look=(1, 0), mood="sly" if lying else None)
@@ -1461,7 +1461,7 @@ def heart_overlay(c, s):
     beat = 1 + (0.08 * (1 - 0.7 * weak)) * max(0, math.sin(T * 7))
     balloon = ease(prog(t, oc["t0"] + 2.5, oc["t0"] + 3.5)) * (1 - ease(prog(t, rc["t0"] + 0.3, rc["t0"] + 1.5)))
     hx = x0 + (180 if t >= oc["t0"] else w / 2); hy = y0 + 230
-    c.save(); c.translate(hx, hy); c.scale(beat * (1 + 0.15 * balloon), beat * (1 + 0.1 * balloon))
+    c.save(); c.translate(hx, hy); c.scale(max(1e-3, beat * (1 + 0.15 * balloon)), max(1e-3, beat * (1 + 0.1 * balloon)))
     col = tuple(lerp(a_, b_, 0.45 * weak) for a_, b_ in zip(RED, (0.75, 0.6, 0.62)))
     heart_path(c, 0, 0, 110)
     if balloon > 0:
@@ -1471,7 +1471,7 @@ def heart_overlay(c, s):
     if weak > 0.2 and t < oc["t0"]: label(c, "WEAK FOR A WHILE", hx, y0 + 410, 34, a=a * weak)
     if t >= oc["t0"]:                                              # the octopus trap (takotsubo)
         p = back(prog(t, oc["t0"] + 0.3, oc["t0"] + 0.8))
-        c.save(); c.translate(x0 + 480, y0 + 250); c.scale(p, p)
+        c.save(); c.translate(x0 + 480, y0 + 250); c.scale(max(1e-3, p), max(1e-3, p))
         c.move_to(-40, -110); c.line_to(40, -110); c.curve_to(40, -60, 120, -40, 120, 40); c.curve_to(120, 130, -120, 130, -120, 40)
         c.curve_to(-120, -40, -40, -60, -40, -110); c.close_path(); fill_stroke(c, (0.78, 0.45, 0.30), lw=6)
         c.arc(0, -120, 44, math.pi, 2 * math.pi); fill_stroke(c, (0.95, 0.45, 0.55), lw=5)
@@ -1484,7 +1484,7 @@ def heart_overlay(c, s):
         label(c, "octopus trap", x0 + 480, y0 + 424, 26, a=a * clamp(p), font="M")
     if t >= rc["t0"]:
         p = ease(prog(t, rc["t0"] + 0.8, rc["t0"] + 1.4))
-        c.save(); c.translate(hx + 120, hy - 120); c.scale(p, p)
+        c.save(); c.translate(hx + 120, hy - 120); c.scale(max(1e-3, p), max(1e-3, p))
         c.arc(0, 0, 40, 0, 2 * math.pi); c.set_source_rgba(0.10, 0.62, 0.30, a); c.fill()
         c.move_to(-18, 2); c.line_to(-4, 16); c.line_to(20, -14); c.set_source_rgba(1, 1, 1, a); c.set_line_width(9); c.stroke(); c.restore()
 
