@@ -1,0 +1,27 @@
+[FS-B27] check OK (6 lines)
+[FS-B27] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B27 8 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.043 | lively 19.2 | 3.24s
+   line 1 E: vowels OK | words 0.029 | lively 14.6 | 2.48s
+   line 2 E: vowels OK | words 0.031 | lively 26.2 | 2.28s
+   line 3 P: vowels [[2, 'البِنْصِر', ['dropped I', 'I->U (unclear)']]] | words 0.019 | lively 13.7 | 4.78s
+   line 4 P: vowels [[2, 'يِتْطِوِي', ['extra vowel U']], [3, 'البِنْصِر', ['dropped I', 'I->U (unclear)']]] | words 0.026 | lively 14.1 | 3.54s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B27 8 3,4
+   line 0 E: vowels OK | words 0.043 | lively 19.2 | 3.24s
+   line 1 E: vowels OK | words 0.029 | lively 14.6 | 2.48s
+   line 2 E: vowels OK | words 0.031 | lively 26.2 | 2.28s
+   line 3 P: vowels [[2, 'البِنْصِر', ['I->O (unclear)', 'I->O (unclear)']]] | words 0.038 | lively 12.5 | 4.63s
+   line 4 P: vowels [[2, 'يِتْطِوِي', ['extra vowel U']], [3, 'البِنْصِر', ['I->U (unclear)', 'I->U (unclear)']]] | words 0.21 | lively 13.8 | 3.56s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B27 8 3,4
+   line 0 E: vowels OK | words 0.043 | lively 19.2 | 3.24s
+   line 1 E: vowels OK | words 0.029 | lively 14.6 | 2.48s
+   line 2 E: vowels OK | words 0.031 | lively 26.2 | 2.28s
+   line 3 P: vowels [[2, 'البِنْصِر', ['I->Y (unclear)', 'I->U (unclear)']], [8, 'الجِلْد', ['extra vowel I']]] | words 0.108 | lively 16.2 | 4.57s
+   line 4 P: vowels [[2, 'يِتْطِوِي', ['I->A (unclear)']], [3, 'البِنْصِر', ['I->O (unclear)', 'I->U (unclear)']]] | words 0.026 | lively 14.1 | 3.45s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [3, 4] not clean yet -> stop
+[FS-B27] lines [3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B27 fix
