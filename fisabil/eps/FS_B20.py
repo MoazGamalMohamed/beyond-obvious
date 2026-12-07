@@ -12,7 +12,7 @@ EP = dict(code="FS-B20", kind="ليه", title="ليه الموز بيسود في
     ("P", "البرد بيبوّظ خلاياها… وده اللي بيسوّدها."),
     ("E", "يعني الموز بيبرد؟"),
     ("P", "الموز أصله من بلاد حر… فالتلاجة بالنسباله زي القطب الشمالي."),
-    ("E", "يعني الموزة دي… عايزة تتغطى!"),
+    ("E", "يعني الموزة دي… عايزة كوباية شاي!"),
 ))
 HEADER = "ليه الموز بيسود في التلاجة؟"
 TAIL = 1.4
@@ -29,7 +29,7 @@ BEATS = [
          props=[P("1f976", w="بيبرد", x=820, y=560, size=200, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f334", w="حر", x=380, y=660, size=260, anim="bob"),
          P("1f9ca", w="القطب", x=780, y=660, size=240, anim="shake")], labels=[("القطب الشمالي", "القطب", 540, 360)]),
-    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("عايزة تتغطى!", "تتغطى"),
-         props=[P("1f34c", w="الموزة", x=820, y=560, size=200, anim="bob"), P("1f9e3", w="تتغطى", x=300, y=600, size=200, anim="pop")], end_sfx="boing"),
+    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("كوباية شاي!", "شاي"),
+         props=[P("1f34c", w="الموزة", x=820, y=560, size=200, anim="bob"), P("2615", w="كوباية", x=300, y=600, size=200, anim="pop")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
