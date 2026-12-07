@@ -1,31 +1,19 @@
   [FS-B11] line 1: slip-prone word 'بتسمعه' (failed 74% of 54 takes) - consider rewording
   [FS-B11] line 5: slip-prone word 'ومحدش' (failed 67% of 83 takes) - consider rewording
 [FS-B11] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44421.86it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42750.66it/s]
    line 0: not heard ['الصوت']
 [FS-B11] re-voicing only lines [0]
   $ fisabil_vo.py FS-B11 8 0
-   line 0 E: vowels OK | words 0.514 | lively 20.7 | 2.08s
+   line 0 E: vowels OK | words 0.0 | lively 19.8 | 1.88s
    line 1 P: vowels OK | words 0.0 | lively 11.5 | 3.13s
    line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
    line 3 P: vowels OK | words 0.0 | lively 13.0 | 3.39s
    line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.32s
    line 5 E: vowels OK | words 0.0 | lively 24.1 | 2.78s
-[FS-B11] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-B11 8 0
-   line 0 E: vowels OK | words 0.514 | lively 15.3 | 2.06s
-   line 1 P: vowels OK | words 0.0 | lively 11.5 | 3.13s
-   line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
-   line 3 P: vowels OK | words 0.0 | lively 13.0 | 3.39s
-   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.32s
-   line 5 E: vowels OK | words 0.0 | lively 24.1 | 2.78s
-[FS-B11] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-B11 8 0
-   line 0 E: vowels [[1, 'الصُّوت', ['dropped U']]] | words 0.371 | lively 21.4 | 1.96s
-   line 1 P: vowels OK | words 0.0 | lively 11.5 | 3.13s
-   line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.13s
-   line 3 P: vowels OK | words 0.0 | lively 13.0 | 3.39s
-   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.32s
-   line 5 E: vowels OK | words 0.0 | lively 24.1 | 2.78s
-[FS-B11] lines [0] not clean yet -> stop
-[FS-B11] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B11 fix
+  $ fs_words.py FS-B11
+  $ fs_story.py FS-B11 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/FS-B11.mp4
+  $ fs_story.py FS-B11 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/cover.png
+  $ fs_story.py FS-B11 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/qa_sheet.png
+[FS-B11] QA: 19.1s, -14.5 LUFS
+[FS-B11] done in 10.6 min
