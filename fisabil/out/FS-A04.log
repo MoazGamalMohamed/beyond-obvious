@@ -608,3 +608,122 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني كل ما تطول الأمر يهرب
       phones: j a n i k u l l u m a t[ a u l i l a m a r j e h r a
 TOTAL dur 18.12 s | lines with vowel issues: 2 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5074.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4037.47it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5013.56it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14172.88it/s]
+     take 1: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=13.6
+     take 2: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=27.8
+     take 3: bad=0 [] whisper=0.210 unheard=['سانتي'] lively=31.6
+     take 4: bad=2 [('أَصْلًا', ['dropped A*', 'said light (1.48 x plain a, needs <= 0.92): heavy letter not heard']), ('صَانْتِي', ['A->U'])] whisper=0.024 unheard=[] lively=17.0
+     take 5: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.214 unheard=['سانتي'] lively=11.2
+     take 6: bad=3 [('أَصْلًا', ['dropped A*']), ('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=11.2
+     take 7: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=12.6
+     take 8: bad=3 [('بِيِهْرَب', ['dropped I']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.210 unheard=['سانتي'] lively=16.3
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: هُوَّ أَصْلًا بِيِهْرَب مِنَّا. حَوَالِي أَرْبَعَة صَانْتِي كل سنة.
+      heard: هو أصلاً بيهرب منا حوالي أربعة سنطي كل سنة
+      phones: h uː w a ʔ a s l a m b i h r o b m e n d e ħ h a w eː l i ʔ a r b a h a s o n t iː k u l l i s e n
+[5] P/Mohammed: بنَفْس سرعة ضوافرك وهي بتطول!
+     take 1: bad=4 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('وِهِيَّ', ['A->O']), ('بِتْطُول', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=14.5
+     take 2: bad=1 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.152 unheard=[] lively=12.6
+     take 3: bad=1 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.152 unheard=[] lively=12.7
+     take 4: bad=1 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.038 unheard=[] lively=15.2
+     take 5: bad=4 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('وِهِيَّ', ['A->O']), ('بِتْطُول', ['extra vowel O'])] whisper=0.038 unheard=[] lively=13.7
+     take 6: bad=3 [('سُرْعِت', ['extra vowel A']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=14.9
+     take 7: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=12.2
+     take 8: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)', 'U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.152 unheard=[] lively=14.5
+   => BEST bad=1 [(1, 'سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.038 (8 takes)  <-- CHECK
+      say: بِنَفْس سرعت ضوافرك وهي بتطول!
+      heard: بنفس سرعة ضوافرك وهي بطول
+      phones: b i n ɛ f s u s oː r a d a oː f r a k w u h iː b t uː l
+[6] E/Mariam: يعني كل ما تطول… القمر يهرب؟!
+     take 1: bad=3 [('كُلّ', ['extra vowel U']), ('تِطُول', ['I->A (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=25.7
+     take 2: bad=3 [('يَعْنِي', ['extra vowel A']), ('تِطُول', ['I->A (unclear)', 'U->W (vowel heard as consonant)']), ('القَمَر', ['extra vowel A'])] whisper=0.038 unheard=[] lively=16.5
+     take 3: bad=3 [('مَا', ['extra vowel O']), ('تِطُول', ['dropped U']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=26.3
+     take 4: bad=3 [('تِطُول', ['dropped I']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('يِهْرَب', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.1
+     take 5: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=20.3
+     take 6: bad=2 [('كُلّ', ['extra vowel A']), ('تِطُول', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=22.3
+     take 7: bad=3 [('كُلّ', ['extra vowel U']), ('تِطُول', ['I->A (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.7
+     take 8: bad=2 [('تِطُول', ['I->A (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.0
+   => BEST bad=1 [(1, 'كُلّ', ['extra vowel I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يعني كل مَا تِطُول. القمر يِهْرَب؟
+      heard: يعني كل ما تطول الأمر يهرب
+      phones: j a n k u l i m a t i t uː l ʔ i l a m a r j e h r a b
+TOTAL dur 18.18 s | lines with vowel issues: 2 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5594.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 437/527 [00:00<00:00, 4368.49it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5082.08it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26973.83it/s]
+     take 1: bad=2 [('بِيِهْرَب', ['dropped A*']), ('كُلّ', ['extra vowel U'])] whisper=0.048 unheard=[] lively=14.1
+     take 2: bad=3 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.210 unheard=['سانتي'] lively=14.8
+     take 3: bad=3 [('أَصْلًا', ['A->U']), ('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=17.1
+     take 4: bad=0 [] whisper=0.024 unheard=[] lively=13.0
+     take 5: bad=3 [('أَصْلًا', ['A->U']), ('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=13.6
+     take 6: bad=3 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel U'])] whisper=0.210 unheard=['سانتي'] lively=19.7
+     take 7: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=12.3
+     take 8: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=19.2
+   => BEST bad=0 [] whisper=0.024 (8 takes)
+      say: هُوَّ أصلا بِيِهْرَب منا. حَوَالِي أَرْبَعَة صانتي كُلّ سنة.
+      heard: هو أصلاً بيهرب منه حوالي أربعة سانتي كل سنة
+      phones: h uː w a ʔ a s l a m b iː h r o b m i n n e ħ a w a l i ʔ a r b aː s o n t i k u l l i s e n
+[5] P/Mohammed: بنَفْس سرعة ضوافرك وهي بتطول!
+     take 1: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.304 unheard=[] lively=14.8
+     take 2: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['extra vowel U'])] whisper=0.000 unheard=[] lively=12.3
+     take 3: bad=2 [('سُرْعِت', ['extra vowel A']), ('بِتْطُول', ['extra vowel U'])] whisper=0.152 unheard=[] lively=15.2
+     take 4: bad=2 [('سُرْعِت', ['extra vowel A']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=14.8
+     take 5: bad=2 [('سُرْعِت', ['extra vowel e']), ('بِتْطُول', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=13.0
+     take 6: bad=2 [('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=12.1
+     take 7: bad=2 [('وِهِيَّ', ['dropped I']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.190 unheard=[] lively=15.3
+     take 8: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=14.0
+   => BEST bad=2 [(3, 'وِهِيَّ', ['dropped I']), (4, 'بِتْطُول', ['I->U (unclear)'])] whisper=0.19 (8 takes)  <-- CHECK
+      say: بِنَفْس سرعت ضوافرك وهي بِتْطُول!
+      heard: بنفس سرعة ضوفرك وهي بالطول
+      phones: b i n a f s u s u r eː t o d a w o f r a k w h a b u t uː l l
+[6] E/Mariam: يعني كل ما تطول… القمر يهرب؟!
+     take 1: bad=2 [('مَا', ['A->O']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.2
+     take 2: bad=2 [('تِطُول', ['I->U (unclear)']), ('القَمَر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.2
+     take 3: bad=3 [('تِطُول', ['I->O (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('يِهْرَب', ['extra vowel O'])] whisper=0.000 unheard=[] lively=24.1
+     take 4: bad=3 [('كُلّ', ['extra vowel U']), ('تِطُول', ['I->A (unclear)']), ('القَمَر', ['article il- not said (ال dropped)'])] whisper=0.038 unheard=[] lively=19.0
+     take 5: bad=1 [('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=24.1
+     take 6: bad=1 [('تِطُول', ['dropped U', 'extra vowel A'])] whisper=0.000 unheard=[] lively=21.0
+     take 7: bad=3 [('مَا', ['A->O']), ('تِطُول', ['I->O (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 unheard=[] lively=19.1
+     take 8: bad=3 [('مَا', ['A->O']), ('تِطُول', ['I->O (unclear)', 'extra vowel A']), ('القَمَر', ['article il- not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.177 unheard=[] lively=20.8
+   => BEST bad=1 [(4, 'القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يعني كل ما تِطُول. القَمَر يِهْرَب؟
+      heard: يعني كل ما تطول القمر يهرب
+      phones: j a n i k u l l a m a t ə t uː l ə l k a m a r iː h r a p
+TOTAL dur 18.12 s | lines with vowel issues: 2 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5036.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  71%|███████▏  | 376/527 [00:00<00:00, 3750.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4801.88it/s]
+[5] P/Mohammed: بنَفْس سرعة ضوافرك وهي بتطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13144.79it/s]
+     take 1: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=13.2
+     take 2: bad=0 [] whisper=0.077 unheard=[] lively=14.3
+     take 3: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=15.2
+     take 4: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'extra vowel U']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=15.2
+     take 5: bad=1 [('سُرْعِت', ['extra vowel A'])] whisper=0.304 unheard=[] lively=14.8
+     take 6: bad=3 [('سُرْعِت', ['extra vowel A']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=11.3
+     take 7: bad=2 [('سُرْعِت', ['extra vowel A']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.038 unheard=[] lively=13.7
+     take 8: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.077 (8 takes)
+      say: بِنَفْس سرعت ضوافرك وِهِيَّ بتطول!
+      heard: بنفس سرعة ضوفرك وهي بطول
+      phones: b eː n a f s ə s oː r ɛ t ʊ d ɔ oː f r a k w h iː j a p t oː l
+[6] E/Mariam: يعني كل ما تطول… القمر يهرب؟!
+     take 1: bad=3 [('كُلّ', ['extra vowel U']), ('تِطُول', ['I->A (unclear)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.5
+     take 2: bad=1 [('تِطُول', ['dropped I', 'extra vowel A'])] whisper=0.177 unheard=[] lively=12.6
+     take 3: bad=2 [('مَا', ['A->O']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=26.0
+     take 4: bad=2 [('تِطُول', ['dropped I']), ('يِهْرَب', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=20.4
+     take 5: bad=3 [('كُلّ', ['extra vowel U']), ('تِطُول', ['I->A (unclear)']), ('يِهْرَب', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=23.3
+     take 6: bad=2 [('مَا', ['A->O']), ('القَمَر', ['article il- not said (ال dropped)'])] whisper=0.177 unheard=[] lively=19.9
+     take 7: bad=2 [('كُلّ', ['extra vowel U']), ('يِهْرَب', ['extra vowel A'])] whisper=0.000 unheard=[] lively=20.9
+     take 8: bad=2 [('مَا', ['A->O']), ('القَمَر', ['article il- not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.177 unheard=[] lively=24.9
+   => BEST bad=1 [(3, 'تِطُول', ['dropped I', 'extra vowel A'])] whisper=0.177 (8 takes)  <-- CHECK
+      say: يَعْنِي كل مَا تطول. القمر يِهْرَب؟
+      heard: يعني كل ما تطول أمر يهرب
+      phones: j aː n i k u l l i m a t t̪ a w u a l a m a r iː h r a b
+TOTAL dur 18.14 s | lines with vowel issues: 1 | worst whisper 0.211
