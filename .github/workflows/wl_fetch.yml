@@ -7,6 +7,12 @@ name: WL fetch images (coverage check)
 
 on:
   workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-10eaga"]
+    paths:
+      - ".github/workflows/wl_fetch.yml"
+      - "studio_longform/fetch_media.py"
+      - "studio_longform/fetch_toon_media.py"
 
 jobs:
   fetch:
