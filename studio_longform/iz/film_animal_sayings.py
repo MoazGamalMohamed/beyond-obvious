@@ -1434,6 +1434,11 @@ def stamp(c, verdict, p, fade=1.0):
         ext = c.text_extents(wd); c.move_to(-ext.x_advance / 2, y); c.text_path(wd); c.set_source_rgba(*col, a); c.fill(); y += 112
     c.restore()
 
+def board_text(seg):
+    """Scoreboard line: an all-caps saying/board is sentence-cased; a board written in mixed case is kept as written."""
+    b = seg.get("board", seg["saying"])
+    return b.capitalize() if b == b.upper() else b
+
 def chip(c, txt, p, fade):
     if p <= 0 or fade <= 0: return
     a = clamp(p * 5) * fade; k = back(prog(p, 0, 0.3))
@@ -1478,7 +1483,7 @@ def saying_card(c, s):
     c.restore()
     if s.t >= guess["t0"] - 0.2:                     # TRUE / MYTH buttons + 3-2-1 countdown
         ga = ease(prog(s.t, guess["t0"] - 0.2, guess["t0"] + 0.2)) * (1 - ease(prog(s.t, guess["t1"] - 0.1, guess["t1"] + 0.3)))
-        for lab2, col, cx in (("TRUE", (0.10, 0.62, 0.30), W / 2 - 330), ("MYTH", (0.86, 0.12, 0.16), W / 2 + 330)):
+        for lab2, col, cx in ((CARD_LABELS[0], (0.10, 0.62, 0.30), W / 2 - 330), (CARD_LABELS[1], (0.86, 0.12, 0.16), W / 2 + 330)):
             pulse = 1 + 0.04 * math.sin(s.T * 8 + (0 if cx < W / 2 else math.pi))
             c.save(); c.translate(cx, 330); c.scale(pulse, pulse)
             rrect(c, -170, -55, 340, 110, 50); c.set_source_rgba(*col, ga); c.fill_preserve(); c.set_source_rgba(*INK, ga); c.set_line_width(8); c.stroke()
@@ -1521,7 +1526,7 @@ def scoreboard(c, s):
         if ra <= 0: continue
         y = y0 + 150 + i * 70
         c.select_font_face("Montserrat", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(36)
-        c.move_to(x0 + 60, y + 12); c.set_source_rgba(*INK, ra); show(c, "%d. %s" % (seg["n"], seg.get("board", seg["saying"]).capitalize()))
+        c.move_to(x0 + 60, y + 12); c.set_source_rgba(*INK, ra); show(c, "%d. %s" % (seg["n"], board_text(seg)))
         words, col = VERDICT[seg["verdict"]]; lab = VERDICT_SHORT[seg["verdict"]]
         c.select_font_face("Anton"); c.set_font_size(38); ext = c.text_extents(lab)
         bw = ext.x_advance + 40; bx1 = x0 + w - 50
@@ -1534,7 +1539,7 @@ def end_card(c, s):
     a = ease(prog(s.t, bt["t0"], bt["t0"] + 0.6))
     c.set_source_rgba(*INK, 0.55 * a); c.paint()
     big_text(c, "IDIOM ZOO", W / 2, 360, 130, a=a, fill=(1, 1, 1), sw=12)
-    sub_text(c, "Which saying surprised you most?", W / 2, 450, 50, a=ease(prog(s.t, bt["t0"] + 0.3, bt["t0"] + 0.8)), fill=(1.0, 0.86, 0.3))
+    sub_text(c, END_SUB, W / 2, 450, 50, a=ease(prog(s.t, bt["t0"] + 0.3, bt["t0"] + 0.8)), fill=(1.0, 0.86, 0.3))
 
 def overlays(c, s):
     seg, t = s.seg, s.t
@@ -1645,6 +1650,8 @@ def stills(times):
 
 # ================================================================== per-film hooks (a new film overrides these)
 TITLE_TEXT = "IS IT TRUE?"
+CARD_LABELS = ("TRUE", "MYTH")     # the two guess buttons on each saying card
+END_SUB = "Which saying surprised you most?"
 BOARD_END = "dive_again"           # the act that clears the scoreboard
 TITLE_SUB = "Animal sayings put to the test"
 MONTAGE_ART = montage_animals
