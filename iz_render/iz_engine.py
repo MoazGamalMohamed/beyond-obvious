@@ -127,10 +127,13 @@ FRAMES = {                      # (scale, centre x, centre y) of the visible win
     "mid_b": (1.30, BRUNO_X, 900),
     "mid_k": (1.30, KIKI_X, 900),
     "top":  (1.24, W / 2, 760),
+    # Dec 7: explain shots stay near the centre so wide signs/diagrams are never cropped (VIRAL E2)
+    "exp_k": (1.16, 590, 960),
+    "exp_b": (1.16, 490, 960),
 }
 SEQ = {"gag": ["wide", "cu_b", "med", "cu_k", "wide", "cu_b", "med"],
        "hook": ["med", "cu_b", "cu_k", "wide"],
-       "explain": ["top", "mid_k", "wide", "mid_b", "med"],
+       "explain": ["top", "exp_k", "wide", "exp_b", "med"],
        "payoff": ["wide"]}
 SHOT_LEN = {"gag": 2.1, "explain": 2.5, "payoff": 99.0}
 WIPE = ((1.0, 0.86, 0.30), (0.98, 0.45, 0.62), (0.36, 0.86, 0.90), (0.62, 0.52, 0.98))
@@ -528,6 +531,8 @@ def draw_hud(ctx, t, vignette=True):
         ctx.restore()
         IZ.iz_tag(ctx)
         return
+    if "iz_pack_common" in sys.modules:          # explain sign in screen space: never cropped by the camera
+        sys.modules["iz_pack_common"].draw_fixed(ctx, t)
     act_wipe(ctx, t)
     for hs in _TL.hook_starts:
         if ease_out_back(prog(t, hs, hs + 0.3)) >= 0.03:  # scale(0) guard (integration note #5)

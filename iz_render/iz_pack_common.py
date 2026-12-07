@@ -20,8 +20,20 @@ def pop(t, act="explain"):
     return ease_out_back(prog(t, h0 - 0.1, h0 + 0.9))
 
 
+_FIXED = {}   # Dec 7: the explain sign is drawn by the engine's HUD pass (screen space), not in the world,
+             # so the explain camera (mid_k / mid_b / top punch-ins) never crops its text (VIRAL E2).
+
+
 def sign(ctx, t, txt, col, y=470, w=620):
-    E.signboard(ctx, W / 2, y, [(txt, 50, col)], a=pop(t), w=w)
+    _FIXED["sign"] = (txt, col, y, w)
+
+
+def draw_fixed(ctx, t):
+    """Called by iz_engine.draw_hud after the world pass of the same frame."""
+    s = _FIXED.pop("sign", None)
+    if s:
+        txt, col, y, w = s
+        E.signboard(ctx, W / 2, min(y, 390), [(txt, 50, col)], a=pop(t), w=min(w, 960))   # above the props at every zoom
 
 
 def burst(ctx, cx, cy, r, label, size=40, fill=(1.0, 0.93, 0.45), col=(0.86, 0.22, 0.24), n=11):

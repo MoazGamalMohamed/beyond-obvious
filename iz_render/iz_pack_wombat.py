@@ -53,7 +53,7 @@ def paint_back(ctx, t, act, Pp):
         C.sign(ctx, t, "THE GUT SHAPES THE CUBES", (0.56, 0.40, 0.28), w=860)
         a = C.pop(t)
         if a > 0.05:
-            gut(ctx, 500, 760, t, a)
+            gut(ctx, 540, 760, t, a * 0.85)   # centred: inside every explain framing
             ctx.save(); ctx.translate(540, 990); ctx.scale(a, a)
             D.label(ctx, "UP TO 100 A NIGHT", 0, 0, 44, fg=WHITE, bg=(0.56, 0.40, 0.28), pad=18)
             ctx.restore()

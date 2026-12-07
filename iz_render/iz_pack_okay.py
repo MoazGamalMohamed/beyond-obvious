@@ -47,7 +47,7 @@ def paint_back(ctx, t, act, Pp):
             e0 = E._TL.act_start("explain") or 0.0
             kb = C.ease_out_back(prog(t, e0 + 6.0, e0 + 6.8)) if hasattr(C, "ease_out_back") else prog(t, e0 + 6.0, e0 + 6.8)
             if kb > 0.03:   # 1840 campaign badge: Van Buren, 'Old Kinderhook'
-                ctx.save(); ctx.translate(840, 600); ctx.scale(kb, kb); ctx.rotate(0.12)
+                ctx.save(); ctx.translate(800, 770); ctx.scale(kb * 0.9, kb * 0.9); ctx.rotate(0.12)   # pinned on the paper, clear of the sign
                 C.disc(ctx, 0, 0, 120, (0.30, 0.46, 0.80), lw=7)
                 ctx.arc(0, 0, 100, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(5); ctx.stroke()
                 D.text(ctx, "OLD", 0, -32, 30, WHITE, INK, sw=0)
