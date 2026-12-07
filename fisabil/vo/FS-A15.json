@@ -3,27 +3,42 @@
   "i": 0,
   "who": "E",
   "text": "هنزل لأعمق حتة في المحيط… بالمايوه!",
-  "spoken": "هنزل لِأَعْمَق حتة في المحيط. بِالمَايُوه!",
-  "wav": "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo/FS-A15_00_live.wav",
-  "dur": 2.37,
+  "spoken": "هَنْزِل لِأَعْمَق حتة في المُحِيط. بالمايوه!",
+  "wav": "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo/FS-A15_00_raw.wav",
+  "dur": 2.46,
   "sr": 24000,
-  "score": 0.136,
-  "nbad": 0,
-  "bad": [],
-  "heard": "هنزل لأعمق حتة في المحيط بالميو",
-  "phones": "h a n z i l a m a ħ ɛ t a f ə l m ɔ x iː t b i l m a j uː",
+  "score": 0.061,
+  "nbad": 2,
+  "bad": [
+   [
+    4,
+    "المُحِيط",
+    [
+     "dropped U"
+    ]
+   ],
+   [
+    5,
+    "بِالمَايُوه",
+    [
+     "U->W (vowel heard as consonant)"
+    ]
+   ]
+  ],
+  "heard": "هنزل لأعمق حتة في المحي بالميوة",
+  "phones": "ħ a n z i l l ʔ a m a ħ e t a f a l m χ iː b i l m a j w a",
   "voice": "Mariam",
-  "tries": 8,
-  "live": 25.8,
+  "tries": 12,
+  "live": 26.4,
   "lexsig": "d99be4a9248a",
   "unheard": [],
   "listener": "large-v3-turbo",
   "heavy": "heavy1",
   "id": "l0",
   "raw_wav": "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo/FS-A15_00.wav",
-  "lively_post": true,
-  "flow": "live",
-  "nbad_final": 1,
+  "lively_post": false,
+  "flow": "raw",
+  "nbad_final": 2,
   "heavy_final": "heavy1",
   "bad_final": [
    [
@@ -31,12 +46,18 @@
     [
      "dropped U"
     ]
+   ],
+   [
+    "بِالمَايُوه",
+    [
+     "U->W (vowel heard as consonant)"
+    ]
    ]
   ],
   "pauses_final": [],
-  "heard_final": "هنزل لأعمق حتة في المحيط بالميو",
+  "heard_final": "هنزل لأعمق حتة في المحي بالميوة",
   "unheard_final": [],
-  "score_final": 0.136,
+  "score_final": 0.061,
   "listener_final": "large-v3-turbo"
  },
  {
@@ -174,40 +195,48 @@
   "i": 5,
   "who": "E",
   "text": "خلاص… هلبس المايوه في البيسين بس!",
-  "spoken": "خَلَاص. هَلْبِس المَايُوه فِي البِيسِين بس!",
+  "spoken": "خَلَاص. هَلْبِس المَايُوه في البِيسِين بَسّ!",
   "wav": "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo/FS-A15_05_live.wav",
-  "dur": 2.31,
+  "dur": 2.19,
   "sr": 24000,
-  "score": 0.032,
-  "nbad": 0,
-  "bad": [],
-  "heard": "خلاص هلبس المايو في البيسين بس",
-  "phones": "x a l ɔ s h e l b i s i l m a j uː f i a l b i s i n b a s",
+  "score": 0.236,
+  "nbad": 1,
+  "bad": [
+   [
+    -1,
+    "voice",
+    [
+     "voice drift 0.22-0.47 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"
+    ]
+   ]
+  ],
+  "heard": "خلاص هلبس الميوف البسين بس",
+  "phones": "a l ɔ h a l b e s e l m a j uː f i a l b i s i m b a s",
   "voice": "Mariam",
-  "tries": 8,
-  "live": 22.1,
+  "tries": 12,
+  "live": 18.5,
   "lexsig": "755da5751815",
+  "unheard": [],
+  "listener": "large-v3-turbo",
+  "heavy": "heavy1",
   "id": "l5",
   "raw_wav": "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo/FS-A15_05.wav",
   "lively_post": true,
   "flow": "live",
   "nbad_final": 1,
+  "heavy_final": "heavy1",
   "bad_final": [
    [
-    "هَلْبِس",
+    "voice",
     [
-     "I->A (unclear)"
+     "voice drift 0.10-0.36 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"
     ]
    ]
   ],
   "pauses_final": [],
-  "heavy": "heavy1",
-  "listener": "large-v3-turbo",
-  "unheard": [],
-  "heavy_final": "heavy1",
-  "heard_final": "خلاص هلبس الماي وفي البيسين بس",
+  "heard_final": "خلاص هلبس الميوف البسين بس",
   "unheard_final": [],
-  "score_final": 0.172,
+  "score_final": 0.236,
   "listener_final": "large-v3-turbo"
  }
 ]

@@ -1,313 +1,8 @@
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9853.99it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7298.92it/s]
-[0] E/Mariam: هنزل على المشتري… وأقف على سطحه!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32959.91it/s]
-     take 1: bad=0 [] whisper=0.000 lively=19.0
-     take 2: bad=1 [('وِأُقَف', ['dropped A*'])] whisper=0.000 lively=19.4
-     take 3: bad=0 [] whisper=0.000 lively=20.9
-   => BEST bad=0 [] whisper=0.0 (3 takes)
-      say: هَنْزِل عَلَى المُشْتَرِي. وأقف عَلَى سَطْحُه!
-      heard: هنزل على المشتري وقف على سطحه
-      phones: ħ a n z i l aː l a n m u ʃ t a r i u ʔ a f a l a s a t χ u
-[1] P/Mohammed: مفيش سطح تقف عليه… المشتري كله غاز.
-     take 1: bad=0 [] whisper=0.091 lively=33.4
-     take 2: bad=0 [] whisper=0.121 lively=14.6
-   => BEST bad=0 [] whisper=0.091 (2 takes)
-      say: مَفِيش سَطْح تُقَف عَلِيه. المُشْتَرِي كُلُّه غَاز.
-      heard: مفيش صدح توقف عليه المشتري كله غاز
-      phones: m a f iː ʃ s ɔ t h ɛ t oː a f a l iː ə n m ʊ ʃ t ɛ r iː k ʊ n l ʊ r ɛ z
-[2] E/Mariam: طب هقع لحد فين؟
-     take 1: bad=2 [('هَقَع', ['dropped A*']), ('لِحَدّ', ['dropped I*', 'extra vowel A'])] whisper=0.500 lively=22.8
-     take 2: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.500 lively=22.4
-     take 3: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.429 lively=29.7
-     take 4: bad=2 [('هَقَع', ['dropped A*']), ('لِحَدّ', ['I->A (unclear)'])] whisper=0.071 lively=18.4
-     take 5: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.500 lively=35.3
-     take 6: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.500 lively=16.3
-     take 7: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.429 lively=14.2
-     take 8: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.429 lively=15.0
-   => BEST bad=1 [(2, 'لِحَدّ', ['dropped I*'])] whisper=0.429 (8 takes)  <-- CHECK
-      say: طَب هَقَع لِحَدّ فين؟
-      heard: طبها أعلى حد فين
-      phones: t ɔ b h a ʔ a n ħ a d d ə f iː n
-[3] P/Mohammed: هتغطس في السحاب… والضغط والحرارة هيزيدوا لحد ما يعصروك.
-     take 1: bad=3 [('هَتِغْطَس', ['I->U (unclear)']), ('لِحَدّ', ['extra vowel e']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.125 lively=32.9
-     take 2: bad=3 [('هَتِغْطَس', ['dropped I', 'extra vowel O']), ('لِحَدّ', ['dropped I*', 'extra vowel I']), ('يِعْصُرُوك', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.107 lively=15.0
-     take 3: bad=3 [('هَتِغْطَس', ['I->Y (unclear)']), ('لِحَدّ', ['dropped I*', 'extra vowel U']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.125 lively=14.6
-     take 4: bad=3 [('هَتِغْطَس', ['I->O (unclear)', 'A->U']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.144 lively=14.4
-     take 5: bad=2 [('هَتِغْطَس', ['dropped I']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.107 lively=15.9
-     take 6: bad=3 [('هَتِغْطَس', ['I->U (unclear)', 'dropped A*']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.038 lively=16.0
-     take 7: bad=3 [('هَتِغْطَس', ['I->U (unclear)']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.194 lively=17.5
-     take 8: bad=3 [('هَتِغْطَس', ['dropped I', 'extra vowel O']), ('لِحَدّ', ['dropped I*', 'extra vowel U']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.144 lively=16.2
-   => BEST bad=2 [(0, 'هَتِغْطَس', ['dropped I']), (8, 'يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.107 (8 takes)  <-- CHECK
-      say: هَتِغْطَس في السَّحَاب. وِالضَّغْط وِالحَرَارَة هيزيدوا لِحَدّ مَا يِعْصُرُوك.
-      heard: هتخطص في السحاب والضغط والحرارة هيزيدو لحد ما يعصروك
-      phones: h ɑ t y x t o s f i s s e h e b o d o x t u l a r o r o h a z iː d u l e ħ a d d u m e j ɑ s u r u k
-[4] P/Mohammed: ولو قدرت تقف، وزنك هيبقى أكتر من الضعف.
-     take 1: bad=4 [('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('تُقَف', ['dropped A*']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.081 lively=13.7
-     take 2: bad=1 [('الضِّعْف', ['I->A (unclear)'])] whisper=0.276 lively=34.7
-     take 3: bad=4 [('تُقَف', ['dropped A*']), ('أَكْتَر', ['dropped A*']), ('مِن', ['dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.282 lively=17.0
-     take 4: bad=6 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'dropped I']), ('وَزْنَك', ['extra vowel I']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('أَكْتَر', ['dropped A*']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.222 lively=13.4
-     take 5: bad=4 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('مِن', ['dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.054 lively=33.8
-     take 6: bad=3 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->Y (unclear)', 'extra vowel I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.027 lively=34.9
-     take 7: bad=4 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->Y (unclear)']), ('مِن', ['dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.108 lively=16.3
-     take 8: bad=3 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.054 lively=17.4
-   => BEST bad=1 [(7, 'الضِّعْف', ['I->A (unclear)'])] whisper=0.276 (8 takes)  <-- CHECK
-      say: وِلَو قدرت تقف، وَزْنَك هيبقى أَكْتَر مِن الضعف.
-      heard: ولو يمكن التوقف وزنك هيبقى أكثر من الضعف
-      phones: w y l aʊ ə d ə r ə t uː ɔ f w a z n a k aɪ j iː b a a k t ɔ r m ɪ n ʊ d a f
-[5] E/Mariam: يعني رحلة للمشتري… والميزان كمان ضدي؟!
-     take 1: bad=3 [('رِحْلَة', ['I->A (unclear)']), ('لِلْمُشْتَرِي', ['dropped A*']), ('ضِدِّي', ['I->U (unclear)'])] whisper=0.373 lively=13.8
-     take 2: bad=2 [('لِلْمُشْتَرِي', ['dropped U']), ('ضِدِّي', ['I->O (unclear)'])] whisper=0.252 lively=20.0
-     take 3: bad=3 [('يَعْنِي', ['extra vowel A']), ('رِحْلَة', ['dropped I*']), ('ضِدِّي', ['dropped I'])] whisper=0.282 lively=25.5
-     take 4: bad=1 [('ضِدِّي', ['I->A (unclear)'])] whisper=0.282 lively=20.1
-     take 5: bad=2 [('لِلْمُشْتَرِي', ['dropped U']), ('ضِدِّي', ['I->U (unclear)'])] whisper=0.282 lively=23.2
-     take 6: bad=1 [('ضِدِّي', ['I->O (unclear)'])] whisper=0.221 lively=15.8
-     take 7: bad=2 [('لِلْمُشْتَرِي', ['extra vowel A']), ('ضِدِّي', ['dropped I'])] whisper=0.312 lively=18.0
-     take 8: bad=2 [('رِحْلَة', ['dropped I*']), ('ضِدِّي', ['I->U (unclear)'])] whisper=0.312 lively=17.6
-   => BEST bad=1 [(5, 'ضِدِّي', ['I->O (unclear)'])] whisper=0.221 (8 takes)  <-- CHECK
-      say: يَعْنِي رحلة لِلْمُشْتَرِي. وِالمِيزَان كَمَان ضدي؟
-      heard: يعني رحلة للمشتري والمزن كما نضي
-      phones: j aː n j i r e ħ l ɛ l i n m u ʃ t a r i w u l m i z a n k a m a n d ɔ d i
-TOTAL dur 17.05 s | lines with vowel issues: 4 | worst whisper 0.429
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7527.49it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7277.99it/s]
-[2] E/Mariam: طب هقع لحد فين؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25824.59it/s]
-     take 1: bad=4 [('طَب', ['dropped A*']), ('هَقَع', ['dropped A*']), ('لِحَدّ', ['dropped I*']), ('فِين', ['interdental th/dh (not Egyptian)'])] whisper=0.571 lively=11.2
-     take 2: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.357 lively=15.8
-     take 3: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.429 lively=17.5
-     take 4: bad=2 [('لِحَدّ', ['dropped I*']), ('فِين', ['interdental th/dh (not Egyptian)'])] whisper=0.429 lively=19.2
-     take 5: bad=2 [('لِحَدّ', ['dropped I*']), ('فِين', ['interdental th/dh (not Egyptian)'])] whisper=0.429 lively=20.4
-     take 6: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.429 lively=18.9
-     take 7: bad=2 [('هَقَع', ['dropped A*']), ('لِحَدّ', ['dropped I*'])] whisper=0.500 lively=14.8
-     take 8: bad=2 [('طَب', ['dropped A*']), ('لِحَدّ', ['I->A (unclear)'])] whisper=0.429 lively=22.8
-   => BEST bad=1 [(2, 'لِحَدّ', ['dropped I*'])] whisper=0.357 (8 takes)  <-- CHECK
-      say: طب هقع لحد فين؟
-      heard: طب هأعلى حدثين
-      phones: d ɔ b h a a l ħ a d d ə f iː n
-[3] P/Mohammed: هتغطس في السحاب… والضغط والحرارة هيزيدوا لحد ما يعصروك.
-     take 1: bad=3 [('هَتِغْطَس', ['I->U (unclear)']), ('لِحَدّ', ['extra vowel U']), ('يِعْصُرُوك', ['I->A (unclear)', 'dropped U'])] whisper=0.194 lively=13.3
-     take 2: bad=3 [('هَتِغْطَس', ['dropped I', 'A->U', 'extra vowel O']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.125 lively=36.0
-     take 3: bad=3 [('هَتِغْطَس', ['I->A (unclear)']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.038 lively=20.2
-     take 4: bad=3 [('هَتِغْطَس', ['dropped I', 'extra vowel U']), ('لِحَدّ', ['dropped I*', 'extra vowel U']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.057 lively=14.7
-     take 5: bad=3 [('هَتِغْطَس', ['I->A (unclear)']), ('لِحَدّ', ['I->A (unclear)']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.213 lively=14.4
-     take 6: bad=3 [('هَتِغْطَس', ['dropped I', 'A->U', 'extra vowel O']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.057 lively=22.9
-     take 7: bad=3 [('هَتِغْطَس', ['I->U (unclear)']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.125 lively=13.0
-     take 8: bad=4 [('هَتِغْطَس', ['I->A (unclear)', 'A->U']), ('هَيْزِيدُوا', ['extra vowel I']), ('لِحَدّ', ['dropped I*', 'extra vowel e']), ('يِعْصُرُوك', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.107 lively=12.3
-   => BEST bad=3 [(0, 'هَتِغْطَس', ['dropped I', 'A->U', 'extra vowel O']), (6, 'لِحَدّ', ['dropped I*']), (8, 'يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.125 (8 takes)  <-- CHECK
-      say: هتغطس فِي السَّحَاب. وِالضَّغْط وِالحَرَارَة هَيْزِيدُوا لحد مَا يعصروك.
-      heard: هتغطص في السحاب والضغط والحرارة هايزيد الحد ما يعصروك
-      phones: h a d ʁ o t[ u s f i s s e h e b w u d a x t u l h a r ɔ r h a z iː d u l h a d m a a s o r uː k
-[4] P/Mohammed: ولو قدرت تقف، وزنك هيبقى أكتر من الضعف.
-     take 1: bad=5 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('تُقَف', ['dropped A*']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.081 lively=32.8
-     take 2: bad=3 [('قِدِرْت', ['I->U (unclear)', 'dropped I']), ('أَكْتَر', ['dropped A*']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.141 lively=29.8
-     take 3: bad=4 [('وِلَو', ['dropped A']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('مِن', ['dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.168 lively=14.5
-     take 4: bad=2 [('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.255 lively=16.3
-     take 5: bad=3 [('قِدِرْت', ['dropped I']), ('تُقَف', ['dropped A*']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.108 lively=14.2
-     take 6: bad=3 [('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->Y (unclear)', 'extra vowel I']), ('مِن', ['dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.054 lively=14.9
-     take 7: bad=4 [('وِلَو', ['dropped A']), ('قِدِرْت', ['dropped I']), ('تُقَف', ['dropped A*']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.330 lively=14.6
-     take 8: bad=3 [('قِدِرْت', ['dropped I']), ('مِن', ['I->U (unclear)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.081 lively=15.4
-   => BEST bad=2 [(1, 'قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), (7, 'الضِّعْف', ['I->A (unclear)'])] whisper=0.255 (8 takes)  <-- CHECK
-      say: ولو قِدِرْت تُقَف، وزنك هيبقى أكتر مِن الضِّعْف.
-      heard: ولو قدرت تقف وزنك هي بأكثر من الضعف
-      phones: w a l aʊ q ʌ d ɪ r t y t uː a w a z n ə k aɪ b a a k t ɔ r m ɪ n ɯ d a f
-[5] E/Mariam: يعني رحلة للمشتري… والميزان كمان ضدي؟!
-     take 1: bad=1 [('ضِدِّي', ['I->U (unclear)'])] whisper=0.312 lively=22.4
-     take 2: bad=1 [('ضِدِّي', ['I->A (unclear)'])] whisper=0.676 lively=18.8
-     take 3: bad=1 [('ضِدِّي', ['I->U (unclear)'])] whisper=0.252 lively=18.4
-     take 4: bad=1 [('ضِدِّي', ['I->A (unclear)'])] whisper=0.182 lively=25.5
-     take 5: bad=1 [('ضِدِّي', ['I->U (unclear)'])] whisper=0.121 lively=14.4
-     take 6: bad=1 [('ضِدِّي', ['I->A (unclear)'])] whisper=0.252 lively=18.9
-     take 7: bad=2 [('لِلْمُشْتَرِي', ['extra vowel A']), ('ضِدِّي', ['I->U (unclear)'])] whisper=0.312 lively=28.6
-     take 8: bad=2 [('لِلْمُشْتَرِي', ['U->A (unclear)']), ('ضِدِّي', ['I->O (unclear)'])] whisper=0.282 lively=16.0
-   => BEST bad=1 [(5, 'ضِدِّي', ['I->A (unclear)'])] whisper=0.182 (8 takes)  <-- CHECK
-      say: يَعْنِي رِحْلَة لِلْمُشْتَرِي. وِالمِيزَان كَمَان ضدي؟
-      heard: يعني رحل المشتري والمزان كما نضد
-      phones: j aː n i r e h l e l m u s t a r i w u l m i z a n k a m a n d a d i
-TOTAL dur 17.04 s | lines with vowel issues: 4 | worst whisper 0.357
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7724.18it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7528.35it/s]
-[2] E/Mariam: طب هقع لحد فين؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23369.36it/s]
-     take 1: bad=1 [('لِحَدّ', ['I->A (unclear)'])] whisper=0.357 lively=14.0
-     take 2: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.286 lively=20.7
-     take 3: bad=2 [('هَقَع', ['dropped A*']), ('لِحَدّ', ['I->A (unclear)'])] whisper=0.357 lively=13.0
-     take 4: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.571 lively=14.2
-     take 5: bad=1 [('لِحَدّ', ['I->A (unclear)'])] whisper=0.429 lively=17.6
-     take 6: bad=0 [] whisper=0.500 lively=14.3
-     take 7: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.429 lively=17.8
-     take 8: bad=2 [('طَب', ['dropped A*']), ('لِحَدّ', ['dropped I*'])] whisper=0.500 lively=13.7
-   => BEST bad=0 [] whisper=0.5 (8 takes)  <-- CHECK
-      say: طب هَقَع لِحَدّ فِين؟
-      heard: طبها أعلى حدفين
-      phones: d ɔ b h a ʔ a l eː ħ a d d i f iː n
-[3] P/Mohammed: هتغطس في السحاب… والضغط والحرارة هيزيدوا لحد ما يعصروك.
-     take 1: bad=3 [('هَتِغْطَس', ['dropped I']), ('لِحَدّ', ['dropped I*', 'extra vowel U']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.107 lively=14.6
-     take 2: bad=3 [('هَتِغْطَس', ['dropped I', 'extra vowel U']), ('لِحَدّ', ['dropped I*', 'extra vowel e']), ('يِعْصُرُوك', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.107 lively=11.7
-     take 3: bad=4 [('هَتِغْطَس', ['I->U (unclear)']), ('هَيْزِيدُوا', ['extra vowel I']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.175 lively=13.6
-     take 4: bad=4 [('هَتِغْطَس', ['dropped I']), ('لِحَدّ', ['extra vowel e']), ('مَا', ['A->O']), ('يِعْصُرُوك', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.088 lively=14.4
-     take 5: bad=4 [('هَتِغْطَس', ['I->U (unclear)']), ('السَّحَاب', ['extra vowel e']), ('لِحَدّ', ['dropped I*', 'extra vowel U']), ('يِعْصُرُوك', ['I->A (unclear)', 'U->A (unclear)'])] whisper=0.125 lively=14.1
-     take 6: bad=4 [('هَتِغْطَس', ['dropped I', 'extra vowel O']), ('السَّحَاب', ['dropped A']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.057 lively=13.4
-     take 7: bad=2 [('هَتِغْطَس', ['I->Y (unclear)']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.019 lively=15.2
-     take 8: bad=3 [('هَتِغْطَس', ['dropped I', 'extra vowel O']), ('لِحَدّ', ['dropped I*']), ('يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.125 lively=14.5
-   => BEST bad=2 [(0, 'هَتِغْطَس', ['I->Y (unclear)']), (8, 'يِعْصُرُوك', ['I->A (unclear)'])] whisper=0.019 (8 takes)  <-- CHECK
-      say: هَتِغْطَس في السَّحَاب. وِالضَّغْط والحرارة هَيْزِيدُوا لِحَدّ ما يعصروك.
-      heard: هتغطص في السحاب والضغط والحرارة هيزيدوا لحد ما يعصروك
-      phones: h a t ɯ x t o s f i s s a h ɛ b w o d ɔ x t uː a l h a r ɔ r ɑ h aɪ z iː d uː l e ħ a d d ə m a j a s ɔ r uː k
-[4] P/Mohammed: ولو قدرت تقف، وزنك هيبقى أكتر من الضعف.
-     take 1: bad=3 [('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'I->U (unclear)']), ('مِن', ['I->U (unclear)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.141 lively=16.0
-     take 2: bad=2 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.135 lively=16.5
-     take 3: bad=4 [('وِلَو', ['dropped A']), ('تُقَف', ['dropped A*']), ('هَيِبْقَى', ['dropped A*']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.276 lively=13.9
-     take 4: bad=5 [('وِلَو', ['dropped A']), ('قِدِرْت', ['dropped I']), ('تُقَف', ['dropped U', 'dropped A*']), ('مِن', ['I->U (unclear)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.081 lively=32.0
-     take 5: bad=2 [('قِدِرْت', ['I->A (unclear)']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.027 lively=32.0
-     take 6: bad=3 [('تُقَف', ['dropped A*']), ('مِن', ['dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.054 lively=13.8
-     take 7: bad=3 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.081 lively=28.1
-     take 8: bad=5 [('وِلَو', ['dropped A']), ('قِدِرْت', ['MSA q (Egyptian says a glottal stop)', 'dropped I']), ('تُقَف', ['dropped A*']), ('مِن', ['dropped I']), ('الضِّعْف', ['I->A (unclear)'])] whisper=0.054 lively=17.2
-   => BEST bad=2 [(1, 'قِدِرْت', ['I->A (unclear)']), (7, 'الضِّعْف', ['I->A (unclear)'])] whisper=0.027 (8 takes)  <-- CHECK
-      say: ولو قدرت تُقَف، وَزْنَك هَيِبْءَى أكتر من الضعف.
-      heard: ولو قدرت تقف وزنك هيبقى أكثر من الضعف
-      phones: w a n aʊ a d ɪ r t y t uː a f w a z n ɛ k a j ɪ b a a k t ɔ r m ə n ɔ d a f
-[5] E/Mariam: يعني رحلة للمشتري… والميزان كمان ضدي؟!
-     take 1: bad=3 [('رِحْلَة', ['I->A (unclear)']), ('لِلْمُشْتَرِي', ['extra vowel U']), ('ضِدِّي', ['dropped I'])] whisper=0.352 lively=25.6
-     take 2: bad=2 [('لِلْمُشْتَرِي', ['U->A (unclear)']), ('ضِدِّي', ['I->O (unclear)'])] whisper=0.312 lively=17.7
-     take 3: bad=3 [('رِحْلَة', ['dropped I*']), ('لِلْمُشْتَرِي', ['I->A (unclear)']), ('ضِدِّي', ['I->U (unclear)'])] whisper=0.121 lively=20.4
-     take 4: bad=1 [('ضِدِّي', ['dropped I'])] whisper=0.221 lively=14.9
-     take 5: bad=1 [('ضِدِّي', ['I->U (unclear)'])] whisper=0.282 lively=18.6
-     take 6: bad=1 [('ضِدِّي', ['I->O (unclear)'])] whisper=0.221 lively=15.5
-     take 7: bad=2 [('لِلْمُشْتَرِي', ['extra vowel A']), ('ضِدِّي', ['I->A (unclear)'])] whisper=0.252 lively=26.4
-     take 8: bad=1 [('ضِدِّي', ['I->O (unclear)'])] whisper=0.312 lively=22.8
-   => BEST bad=1 [(5, 'ضِدِّي', ['dropped I'])] whisper=0.221 (8 takes)  <-- CHECK
-      say: يعني رِحْلَة لِلْمُشْتَرِي. وِالمِيزَان كَمَان ضدي؟
-      heard: يعني رحلة للمشتري والمزن كما نضي؟
-      phones: j aː n i r e ħ l a l i l m u ʃ t a r iː w a l m i z a n k a m a n d d i
-TOTAL dur 16.83 s | lines with vowel issues: 3 | worst whisper 0.5
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6021.02it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4182.56it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4749.09it/s]
-[2] E/Mariam: طب هوصل لفين؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26573.20it/s]
-     take 1: bad=0 [] whisper=0.567 lively=20.2
-     take 2: bad=0 [] whisper=0.400 lively=21.4
-     take 3: bad=0 [] whisper=0.717 lively=22.5
-     take 4: bad=0 [] whisper=0.567 lively=21.3
-     take 5: bad=0 [] whisper=0.250 lively=20.1
-     take 6: bad=0 [] whisper=0.083 lively=19.5
-     take 7: bad=0 [] whisper=0.567 lively=19.5
-     take 8: bad=0 [] whisper=0.717 lively=20.3
-   => BEST bad=0 [] whisper=0.083 (8 takes)
-      say: طَب هَوْصَل لِفِين؟
-      heard: طب هوسل لفين
-      phones: d a b h aʊ s a l l ɪ f iː n
-[3] P/Mohammed: هتنزل في السحاب… والضغط والحرارة هيزيدوا ويكبسوك!
-     take 1: bad=0 [] whisper=0.087 lively=19.4
-     take 2: bad=0 [] whisper=0.022 lively=14.3
-   => BEST bad=0 [] whisper=0.087 (2 takes)
-      say: هَتِنْزِل فِي السَّحَاب. وِالضَّغْط وِالحَرَارَة هَيْزِيدُوا وِيِكْبِسُوك!
-      heard: ها تنزل في السحاب والضغط والحرارة هايزيدوا يكبسوك؟
-      phones: h ɛ t i n z i l f e s s e h ɛ b w u d a x t u l h a r ɑ r a h a iː z iː d uː i ɡ b i s u k
-[4] P/Mohammed: ولو فيه أرض تقف عليها… هتوزن مرتين ونص!
-     take 1: bad=1 [('مَرِّتِين', ['I->A (unclear)'])] whisper=0.181 lively=13.6
-     take 2: bad=3 [('وِلَو', ['dropped A']), ('هَتُوزِن', ['dropped I']), ('مَرِّتِين', ['dropped I'])] whisper=0.208 lively=12.3
-     take 3: bad=2 [('أَرْض', ['dropped A*']), ('مَرِّتِين', ['dropped A*', 'I->U (unclear)'])] whisper=0.262 lively=34.2
-     take 4: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)', 'extra vowel I'])] whisper=0.027 lively=13.8
-     take 5: bad=2 [('أَرْض', ['dropped A*']), ('مَرِّتِين', ['dropped I'])] whisper=0.027 lively=32.4
-     take 6: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)'])] whisper=0.054 lively=13.6
-     take 7: bad=3 [('وِلَو', ['dropped A']), ('هَتُوزِن', ['dropped I']), ('مَرِّتِين', ['dropped I'])] whisper=0.054 lively=19.3
-     take 8: bad=2 [('أَرْض', ['dropped A*']), ('مَرِّتِين', ['dropped I'])] whisper=0.027 lively=13.7
-   => BEST bad=1 [(6, 'مَرِّتِين', ['I->A (unclear)'])] whisper=0.181 (8 takes)  <-- CHECK
-      say: وِلَو فِيه أَرْض تُقَف عَلِيهَا. هَتُوزِن مَرِّتِين وِنُصّ!
-      heard: ولو فيه أرض تقف عليها هتزمرتين ونص
-      phones: w i l aʊ f iː h ɔ r d u t u a f a n iː h ə h a t uː z ə m m a r l a t i n u n u s
-[5] E/Mariam: يعني رحلة للمشتري… والميزان كمان بيكرهني؟!
-     take 1: bad=2 [('يَعْنِي', ['extra vowel A']), ('لِلْمُشْتَرِي', ['extra vowel A'])] whisper=0.233 lively=30.2
-     take 2: bad=1 [('لِلْمُشْتَرِي', ['U->A (unclear)'])] whisper=0.180 lively=19.9
-     take 3: bad=0 [] whisper=0.128 lively=24.7
-     take 4: bad=1 [('رِحْلَة', ['dropped I*'])] whisper=0.026 lively=15.8
-     take 5: bad=0 [] whisper=0.053 lively=17.3
-   => BEST bad=0 [] whisper=0.128 (5 takes)
-      say: يعني رحلة لِلْمُشْتَرِي. والميزان كَمَان بِيِكْرَهْنِي؟
-      heard: يعني رحلة للمشتري والمزن كمان بيكرهني
-      phones: j a n i r e h l i t l i l m u ʃ t a r iː u l m i z e n k a m ɛ n b i k r ɔ h n iː
-TOTAL dur 16.71 s | lines with vowel issues: 1 | worst whisper 0.181
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5070.61it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 461/527 [00:00<00:00, 4609.00it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5065.72it/s]
-[4] P/Mohammed: ولو فيه أرض تقف عليها… هتوزن مرتين ونص!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14670.12it/s]
-     take 1: bad=2 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*'])] whisper=0.027 lively=12.4
-     take 2: bad=4 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('تُقَف', ['dropped A*']), ('هَتُوزِن', ['I->A (unclear)'])] whisper=0.208 lively=16.5
-     take 3: bad=3 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('مَرِّتِين', ['dropped I'])] whisper=0.389 lively=11.0
-     take 4: bad=4 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('هَتُوزِن', ['dropped U']), ('مَرِّتِين', ['I->U (unclear)'])] whisper=0.181 lively=14.7
-     take 5: bad=3 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)']), ('مَرِّتِين', ['I->U (unclear)'])] whisper=0.335 lively=29.9
-     take 6: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->I (unclear)'])] whisper=0.027 lively=13.3
-     take 7: bad=1 [('أَرْض', ['dropped A*'])] whisper=0.027 lively=15.5
-     take 8: bad=2 [('هَتُوزِن', ['I->A (unclear)']), ('مَرِّتِين', ['A->U', 'dropped I'])] whisper=0.181 lively=12.4
-   => BEST bad=1 [(2, 'أَرْض', ['dropped A*'])] whisper=0.027 (8 takes)  <-- CHECK
-      say: ولو فيه أرض تُقَف عَلِيهَا. هَتُوزِن مَرِّتِين ونص!
-      heard: ولو في أرض تقف عليها هتوزن مرتين ونص
-      phones: w a n oː f iː a r d u t u a f aː l iː h e h a t uː z ə n m a r d e t i n w u n u s
-TOTAL dur 16.61 s | lines with vowel issues: 1 | worst whisper 0.128
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5350.47it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5312.51it/s]
-[4] P/Mohammed: ولو فيه أرض تقف عليها… هتوزن مرتين ونص!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17520.17it/s]
-     take 1: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['dropped I'])] whisper=0.027 lively=16.5
-     take 2: bad=5 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('تُقَف', ['dropped U']), ('هَتُوزِن', ['dropped I']), ('مَرِّتِين', ['dropped I'])] whisper=0.054 lively=12.4
-     take 3: bad=4 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)']), ('مَرِّتِين', ['dropped I'])] whisper=0.027 lively=15.2
-     take 4: bad=2 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['dropped A'])] whisper=0.081 lively=14.0
-     take 5: bad=3 [('وِلَو', ['dropped A']), ('أَرْض', ['dropped A*']), ('مَرِّتِين', ['I->A (unclear)'])] whisper=0.308 lively=11.5
-     take 6: bad=3 [('أَرْض', ['dropped A*']), ('هَتُوزِن', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('مَرِّتِين', ['I->A (unclear)'])] whisper=0.054 lively=15.7
-     take 7: bad=1 [('أَرْض', ['dropped A*'])] whisper=0.027 lively=15.2
-     take 8: bad=0 [] whisper=0.027 lively=16.5
-   => BEST bad=0 [] whisper=0.027 (8 takes)
-      say: ولو فيه أَرْض تقف عليها. هتوزن مَرِّتِين وِنُصّ!
-      heard: ولو في أرض تقف عليها هتوزن مرتين ونص
-      phones: u n aʊ f iː ɔ r d ʊ t oː ɔ f a l i h h ɛ t w ɵ z ə n m ɔ r r i t iː n w u n ʊ s
-TOTAL dur 16.78 s | lines with vowel issues: 0 | worst whisper 0.128
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26121.22it/s]
-l0 cut 0.00s flow=live nbad=0 pauses=0 | هنزل@0.00 | على@0.40 | المشتري@0.50 | وأقف@0.96 | على@1.30 | سطحه!@1.44
-l1 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | سطح@0.30 | تقف@0.54 | عليه@0.84 | المشتري@1.06 | كله@1.72 | غاز.@2.02
-l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هوصل@0.24 | لفين؟@0.64
-l3 cut 0.21s flow=tight nbad=0 pauses=0 | هتنزل@0.00 | في@0.56 | السحاب@0.64 | والضغط@1.45 | والحرارة@1.99 | هيزيدوا@2.71 | ويكبسوك!@3.25
-l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولو@0.00 | فيه@0.40 | أرض@0.48 | تقف@0.74 | عليها@1.06 | هتوزن@1.42 | مرتين@2.02 | ونص!@2.48
-l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | رحلة@0.25 | للمشتري@0.51 | والميزان@1.05 | كمان@1.55 | بيكرهني؟!@1.83
-[FS/FS-A18] 17.86s 1071 frames @60
-OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A18/FS-A18.mp4
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5020.05it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 423/527 [00:00<00:00, 4227.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5040.06it/s]
-[1] P/Mohammed: مفيش سطح تقف عليه… المشتري كله غاز.
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21484.31it/s]
-     take 1: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=14.6
-     take 2: bad=0 [] whisper=0.000 unheard=[] lively=24.7
-     take 3: bad=1 [('المُشْتَرِي', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.0
-     take 4: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=11.9
-     take 5: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.030 unheard=[] lively=11.6
-     take 6: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.5
-     take 7: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.7
-     take 8: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.8
-   => BEST bad=0 [] whisper=0.0 (8 takes)
-      say: مَفِيش سَطْح تُقَف عَلِيه. المشتري كُلُّه غَاز.
-      heard: مفيش سطح تقف عليه المشتري كله غاز
-      phones: m ɛ f iː ʃ ts ɔ t h ɛ ɾ t oː a f a l iː ɪ l ʊ ʃ t ɛ r iː k ʊ n l ʊ r ɛ s
-[5] E/Mariam: يعني رحلة للمشتري… والميزان كمان بيكرهني؟!
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=20.5
-     take 2: bad=1 [('لِلْمُشْتَرِي', ['extra vowel U'])] whisper=0.026 unheard=[] lively=25.7
-     take 3: bad=1 [('لِلْمُشْتَرِي', ['U->A (unclear)', 'A->I'])] whisper=0.026 unheard=[] lively=20.9
-     take 4: bad=0 [] whisper=0.128 unheard=[] lively=23.4
-   => BEST bad=0 [] whisper=0.128 (4 takes)
-      say: يَعْنِي رحلة لِلْمُشْتَرِي. والميزان كَمَان بِيِكْرَهْنِي؟
-      heard: يعني رحلة للمشتري والنزان كمان بيكرهني
-      phones: j a n iː r e ħ l a l i n m u ʃ t a r i u n m i z a n k a m a n b i k r ɔ h n iː
-TOTAL dur 16.28 s | lines with vowel issues: 0 | worst whisper 0.128
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18696.42it/s]
-l0 cut 0.00s flow=tight nbad=0 pauses=1 | هنزل@0.00 | على@0.38 | المشتري@0.52 | وأقف@1.20 | على@1.56 | سطحه!@1.68
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 642.54it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9901.31it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | هنزل@0.00 | على@0.38 | المشتري@0.52 | وأقف@1.20 | على@1.56 | سطحه!@1.68
 l1 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | سطح@0.29 | تقف@0.59 | عليه@0.91 | المشتري@1.30 | كله@1.92 | غاز.@2.24
 l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هوصل@0.22 | لفين؟@0.66
 l3 cut 0.19s flow=live nbad=0 pauses=0 | هتنزل@0.00 | في@0.54 | السحاب@0.64 | والضغط@1.26 | والحرارة@2.13 | هيزيدوا@2.83 | ويكبسوك!@3.35
 l4 cut 0.00s flow=tight nbad=0 pauses=0 | ولو@0.00 | فيه@0.24 | أرض@0.32 | تقف@0.60 | عليها@0.90 | هتوزن@1.32 | مرتين@1.92 | ونص!@2.38
-l5 cut 0.00s flow=live nbad=0 pauses=1 | يعني@0.00 | رحلة@0.33 | للمشتري@0.61 | والميزان@1.35 | كمان@1.69 | بيكرهني؟!@1.93
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | رحلة@0.33 | للمشتري@0.61 | والميزان@1.35 | كمان@1.69 | بيكرهني؟!@1.93
