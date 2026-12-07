@@ -160,6 +160,12 @@ def rescore(code):
         _t, tg, cons, brk = FT.line_targets(m["text"])
         st = FT.strict_set(toks) | FT.hard_set(toks)
         nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks), cons, brk)
+        if FT.heavy_words(m["text"]):            # heavy letters (eg_emph) need the audio of the take itself
+            raw = m.get("raw_wav", m["wav"])
+            raw = raw if os.path.exists(raw) else os.path.join(HERE, "vo", os.path.basename(raw))
+            if os.path.exists(raw):
+                nb, rep, _ph = FT.full_check(raw, tg, st, FT.hard_set(toks), cons, brk, m.get("voice"))
+                m["heavy"] = FT.EMPH.VERSION
         if nb != m["nbad"]:
             print(f"   rescore line {m['i']}: {m['nbad']} -> {nb} {[(w, y) for _i, w, y in rep]}")
         m["nbad"], m["bad"] = nb, rep

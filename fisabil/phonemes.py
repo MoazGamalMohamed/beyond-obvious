@@ -17,6 +17,21 @@ def _load():
     return _M["m"], _M["inv"], _M["blank"]
 
 def phones(wav_path):
+    """space-joined IPA phonemes heard in the take (same tokens as phones_timed, without the times)."""
+    return " ".join(t for t, _ in phones_timed(wav_path))
+
+
+_CACHE = {}
+
+
+def phones_timed(wav_path):
+    """[(phoneme, centre time s)]: every CTC token with the time of its frame run (wav2vec2 frames are 20 ms
+    apart, first centre at 12.5 ms). Cached per file version, so the vowel check and the heavy-letter check
+    (eg_emph) share one pass of the model."""
+    st = os.stat(wav_path)
+    key = (os.path.abspath(wav_path), st.st_mtime_ns, st.st_size)
+    if key in _CACHE:
+        return _CACHE[key]
     m, inv, blank = _load()
     w, s = torchaudio.load(wav_path)
     w = w.mean(0)
@@ -25,11 +40,16 @@ def phones(wav_path):
     w = (w - w.mean()) / (w.std() + 1e-7)
     with torch.inference_mode():
         ids = m(w[None]).logits[0].argmax(-1).tolist()
-    out, prev = [], None
-    for i in ids:
-        if i != prev and i != blank:
-            tok = inv.get(i, "")
-            if not tok.startswith("<"):
-                out.append(tok)
+    out, prev, start = [], None, 0
+    for k, i in enumerate(ids + [blank]):
+        if i != prev:
+            if prev is not None and prev != blank:
+                tok = inv.get(prev, "")
+                if not tok.startswith("<"):
+                    out.append((tok, 0.0125 + 0.02 * (start + k - 1) / 2))
+            start = k
         prev = i
-    return " ".join(out)
+    if len(_CACHE) > 64:
+        _CACHE.clear()
+    _CACHE[key] = out
+    return out

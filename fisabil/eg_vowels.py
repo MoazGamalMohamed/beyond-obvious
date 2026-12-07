@@ -34,7 +34,8 @@ def g2p(word):
         toks = [("C", "Q" if free else "QH") if t == ("C", "QQ") else t for t in toks]
     letters = [c for c in word if c in CONS or c in "اآىة"]
     # crude: if the word contains an emphatic/uvular, its fatha vowels may be backed ([ɑ]/[ɔ])
-    if any(c in EMPH for c in word):
+    if any(c in EMPH for c in word) or (HARAKAT_RE.sub("", word) in HEAVY_MAYYA and "\u0645\u064e" in word):
+        # (water مَيَّة has a HEAVY meem in Egyptian, moaz Dec 7: its fatha is backed like next to ص)
         toks = [("V", "A*") if t == ("V", "A") else t for t in toks]
     if "ع" in word or "ح" in word:
         toks = [("V", "I*") if t == ("V", "I") else t for t in toks]
@@ -356,7 +357,7 @@ def _context_rules(words_diac, target, heard, path, strict, construct, breaks, b
     3. a taa marbuta that is NOT construct stays silent (البلحة الناشفة, never il-balaḥat);
     4. Egyptian ق is a glottal stop: a heard k/q anywhere in a word whose only velar/uvular is ق is the MSA /q/
        (القمر heard as "kamar");
-    5. water مَيَّة keeps its double y (may-ya): a single y ("maaya", Whisper writes مايا) is the light, wrong form."""
+    5. (water مَيَّة: heavy meem -> eg_emph, measured on the audio)"""
     nw = len(words_diac)
     owner, last = [], None
     for ti, hj in path:                         # every path entry belongs to a word (insertions: the word before)
@@ -424,8 +425,5 @@ def _context_rules(words_diac, target, heard, path, strict, construct, breaks, b
             for k, (ti, hj) in enumerate(path):
                 if owner[k] == wi and hj is not None and heard[hj][0] == "C" and heard[hj][1] in ("K", "Q"):
                     flag(wi, "MSA q (Egyptian says a glottal stop)"); break
-        # 5. water: may-ya with a double y
-        if b in HEAVY_MAYYA and "\u0645\u064e" in w:
-            kc = next((entry[(wi, p)] for p in range(L) if tk[p][0] == "C2" and tk[p][1] == "J" and (wi, p) in entry), None)
-            if kc is not None and path[kc][1] is None:
-                flag(wi, "مَيَّة said light (single y, maaya): needs may-ya")
+        # 5. water مَيَّة: its HEAVY meem is measured on the audio by eg_emph (vowel F2). The earlier proxy here
+        # (a second y token) cannot work: the phoneme model writes one [j] for a geminate, even in heavy takes.

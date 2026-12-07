@@ -7,7 +7,7 @@ Usage: python -I fs_words.py A|B   ->  vo/<code>_words.json  [[ [word, t0, t1], 
 """
 import os, shutil, sys, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fisabil_eps import EPS
+from fisabil_eps import EPS, VOICE
 import fs_prosody as P
 import fs_pause_audit as PA
 import fisabil_tts as FT
@@ -123,6 +123,7 @@ def run(key):
         # livelier intonation; every variant must pass the pronunciation listener again. Preference order:
         # tightened+livened > tightened > only long gaps cut (>0.3 s) > edges trimmed only.
         toks, tg, cons, brk = FT.line_targets(text)
+        voice = m.get("voice") or VOICE[who]
         st = FT.strict_set(toks) | {j for j, t in enumerate(toks) if FT.bare(t) in AMBIG}
         hd = FT.hard_set(toks)
         # every variant is checked twice on the audio that ships: the pronunciation listener AND the pause audit
@@ -134,7 +135,7 @@ def run(key):
                                 protect=protect)
             if lv:
                 lw = raw.replace(".wav", "_livetmp.wav"); P.liven(tw, lw, who); os.replace(lw, tw)
-            nb, rep = check_line(tg, phones(tw), st, hd, cons, brk)
+            nb, rep, _ph = FT.full_check(tw, tg, st, hd, cons, brk, voice)
             pz = PA.audit_line(tw, wv, text, beats=script_beats(text))
             if nb == 0 and not pz:                    # the careful listener hears the SHIPPED audio too: trimming must
                 hf = FT.hear(wm, tw)                  # never clip or blur a word (Dec 7: B18 shipped without its first
@@ -156,7 +157,7 @@ def run(key):
         if not ok:
             # last resort: the untouched take (the one the listener passed while recording), re-checked as shipped.
             tw = raw.replace(".wav", "_raw.wav"); shutil.copyfile(raw, tw)
-            nb, rep = check_line(tg, phones(tw), st, hd, cons, brk)
+            nb, rep, _ph = FT.full_check(tw, tg, st, hd, cons, brk, voice)
             hf = FT.hear(wm, tw); heard_f[tw] = (hf, FT.unheard(text, hf), FT.wscore(text, hf))
             if heard_f[tw][1] or heard_f[tw][2] > WGOOD:
                 nb += 1; rep = rep + [(-1, "listener", f"not heard: {heard_f[tw][1]} ({heard_f[tw][2]:.2f})")]
@@ -166,6 +167,7 @@ def run(key):
         m["raw_wav"] = raw; m["wav"] = final; m["dur"] = round(sf.info(final).duration, 3)
         m["lively_post"] = tag.endswith("live"); m["flow"] = tag
         m["nbad_final"] = nb                                         # the gate re-checks what is actually shipped
+        m["heavy_final"] = FT.EMPH.VERSION                           # heavy letters checked on the shipped audio too
         m["bad_final"] = [(w, y) for _i, w, y in rep]
         m["pauses_final"] = pz                                       # audible in-phrase gaps left in the shipped audio
         if final not in heard_f:

@@ -14,7 +14,7 @@
 import os, re, shutil
 import numpy as np, torchaudio
 import fisabil_masri as MS
-from eg_lexicon import LEX, AMBIG, ALTS
+from eg_lexicon import LEX, AMBIG, ALTS, FIRST_MODE
 from eg_vowels import QFREE
 import eg_context as EC
 
@@ -33,6 +33,27 @@ def alts(k):
     return a
 from eg_vowels import check_line
 from phonemes import phones
+import eg_emph as EMPH
+
+
+def heavy_words(text):
+    """indexes of words that must be said with a heavy letter (ص ض ط ظ, water مَيَّة), in context."""
+    return {i for i, w in enumerate(line_targets(text)[1]) if EMPH.must_be_heavy(w)}
+
+
+def full_check(wav, targets, strict, hard, cons, breaks, voice):
+    """the whole pronunciation listener on one audio file: vowels/consonants/context (eg_vowels, phoneme model)
+    + heavy letters (eg_emph, formants). -> (n_bad_words, [(wi, word, reasons)], phones)"""
+    ph = phones(wav)
+    nbad, rep = check_line(targets, ph, strict, hard, cons, breaks)
+    if os.environ.get("FS_HEAVY", "1") != "0" and any(EMPH.must_be_heavy(w) for w in targets):
+        _n, erep, _info = EMPH.check_line(wav, targets, voice, hard)
+        byw = {wi: (w, list(y)) for wi, w, y in rep}
+        for wi, w, y in erep:
+            byw.setdefault(wi, (w, []))[1].extend(y)
+        rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
+        nbad = len(rep)
+    return nbad, rep, ph
 
 HAR = re.compile(r"[ً-ْٰ]")
 TOK = re.compile(r"[ء-يً-ْٰ]+")
@@ -84,7 +105,10 @@ def build_input(text, modes):
         fix = EC.as_construct if i in cons else (lambda x: x)     # construct head: the taa is said (-it)
         mode = modes.get(i, "diac")
         if mode.startswith("alt") and alts(k):
-            return fix(alts(k)[int(mode[3:]) % len(alts(k))])
+            a = alts(k)[int(mode[3:]) % len(alts(k))]
+            if i in cons and not HAR.search(a):              # plain-spelling alternate of a construct head
+                return bare(fix(diac))                       # (مية البحر -> «ميت البحر», said mayyit)
+            return fix(a)
         if bare(t) in AMBIG or mode == "diac":
             return fix(diac)
         return bare(fix(diac)) if i in cons else bare(t)
@@ -255,6 +279,8 @@ def vo_gate(ep, meta, voices, wgood=0.25):
             bad[i] = f"voice changed ({m.get('voice')} -> {voices[who]})"
         elif m.get("lexsig") != lex_sig(text, voices[who]):
             bad[i] = "harakat of a word changed in the lexicon since this take (or take predates the gate)"
+        elif heavy_words(text) and m.get("heavy") != EMPH.VERSION:
+            bad[i] = f"heavy-letter check ({EMPH.VERSION}) not run on this take"
         elif m["nbad"]:
             bad[i] = f"pronunciation: {m['bad']}"
         elif m["score"] > wgood:
@@ -266,6 +292,8 @@ def vo_gate(ep, meta, voices, wgood=0.25):
         elif m.get("nbad_final", 1):
             bad[i] = "final (tightened/livened) audio not verified" if "nbad_final" not in m else \
                      f"pronunciation after tightening: {m.get('bad_final')}"
+        elif heavy_words(text) and m.get("heavy_final") != EMPH.VERSION:
+            bad[i] = f"final (tightened/livened) audio not verified (heavy-letter check {EMPH.VERSION} not run on it)"
         elif m.get("listener_final") != LISTENER:
             bad[i] = "final (tightened/livened) audio not verified (careful listener not run on it)"
         elif m.get("unheard_final") or m.get("score_final", 1) > wgood:
@@ -281,7 +309,7 @@ def vo_gate(ep, meta, voices, wgood=0.25):
 
 def next_mode(m, k):
     """cycle the spoken form of a failing word: diacritized -> bare (native prior) -> spoken alternates (ALTS)."""
-    seq = ["diac", "bare"] + [f"alt{j}" for j in range(len(alts(k)))]
+    seq = ["diac"] + (["bare"] if bare(k) not in AMBIG else []) + [f"alt{j}" for j in range(len(alts(k)))]
     return seq[(seq.index(m) + 1) % len(seq)] if m in seq else "diac"
 
 
@@ -293,9 +321,11 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
     if probs:
         raise ValueError("; ".join(probs))
     toks, targets, cons, breaks = line_targets(text)
-    lock = {i for i, t in enumerate(toks) if bare(t) in AMBIG}              # always fed with tashkeel
-    strict = strict_set(toks) | lock
-    modes = {i: "diac" for i in range(len(toks))}
+    ambig = {i for i, t in enumerate(toks) if bare(t) in AMBIG}
+    lock = {i for i in ambig if not alts(lex_key(toks[i]))}  # always fed with tashkeel (no safe alternate)
+    strict = strict_set(toks) | ambig
+    # first input form: tashkeel, except words the voice only says right from another spelling (FIRST_MODE)
+    modes = {i: FIRST_MODE.get(lex_key(t), "diac") for i, t in enumerate(toks)}
     cand = []
     for k in range(n):
         say = build_input(text, modes)
@@ -304,8 +334,7 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
             tts.synthesize(say, ref_audio=ref[0], ref_text=ref[1], output=p, params=params, normalize=False)
         else:
             tts.synthesize(say, speaker=speaker, output=p, params=params, normalize=False)
-        ph = phones(p)
-        nbad, rep = check_line(targets, ph, strict, hard_set(toks), cons, breaks)
+        nbad, rep, ph = full_check(p, targets, strict, hard_set(toks), cons, breaks, speaker)
         h = hear(whisper, p); ws = wscore(text, h); uh = unheard(text, h)
         if uh:                                                 # a content word the careful listener did not hear
             ws = max(ws, wgood + 0.01)                         # can never pass, whatever the letter score says
@@ -335,5 +364,5 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
         if os.path.exists(c["path"]):
             os.remove(c["path"])
     return dict(path=out, nbad=best["nbad"], rep=best["rep"], score=round(best["ws"], 3), heard=best["heard"],
-                unheard=best["unheard"], listener=LISTENER,
+                unheard=best["unheard"], listener=LISTENER, heavy=EMPH.VERSION,
                 phones=best["phones"], spoken=best["say"], tries=len(cand), live=round(best["live"], 1))

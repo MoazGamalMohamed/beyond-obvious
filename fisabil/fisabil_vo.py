@@ -57,7 +57,7 @@ for i, (who, text, opts) in enumerate(EP["lines"]):
     meta.append(dict(i=i, who=who, text=text, spoken=r["spoken"], wav=out, dur=dur, sr=sr, score=r["score"],
                      nbad=r["nbad"], bad=r["rep"], heard=r["heard"], phones=r["phones"], voice=spk,
                      tries=r["tries"], live=r.get("live"), lexsig=FT.lex_sig(text, spk), unheard=r["unheard"],
-                     listener=r["listener"], **opts))
+                     listener=r["listener"], heavy=r.get("heavy"), **opts))
     json.dump(meta + [old[j] for j in sorted(old) if j > i], open(JS, "w"), ensure_ascii=False, indent=1)  # save as we go
 json.dump(meta, open(JS, "w"), ensure_ascii=False, indent=1)
 print(f"TOTAL dur {round(sum(m['dur'] for m in meta), 2)} s | lines with vowel issues: "

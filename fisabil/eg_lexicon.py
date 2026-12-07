@@ -909,6 +909,11 @@ AMBIG = {"نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية",
 ALTS = {"آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
     "هتضلم": ["هَتِيضْلَم", "هَتْ اِضْلَم"],   # the voice backs the kasra next to ض into a damma; a long/forced i holds it
     "تضلم": ["تِيضْلَم", "تْ اِضْلَم"],
-    # water: the voice says a light, single-y "maaya" (moaz, Dec 7); spelled double y keeps may-ya
-    "مَيَّة": ["مَيْيَة"], "المَيَّة": ["المَيْيَة"],
+    # water: fed WITH tashkeel the voice says a light meem (moaz, Dec 7; every December take measured light by
+    # eg_emph, 0.89-1.13 x plain a). The plain Egyptian spelling brings out the native heavy meem (Dec 7 test:
+    # Mohammed 0.59-0.81, Mariam 0.65-0.70). The vowel check still makes sure it is mayya, never miyya (hundred).
+    "مَيَّة": ["مية", "ميه", "مَيْيَة"], "المَيَّة": ["المية", "الميه", "المَيْيَة"],
 }
+
+# First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
+FIRST_MODE = {"مَيَّة": "alt0", "المَيَّة": "alt0", "بمية": "bare"}
