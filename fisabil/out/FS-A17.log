@@ -295,3 +295,64 @@ l4 cut 0.11s flow=live nbad=0 pauses=0 | واليوم@0.00 | هناك@0.34 | أ�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | نوم@0.32 | أكتر@0.50 | وعيد@0.80 | ميلاد@1.12 | كل@1.36 | فين@1.48 | وفين؟@1.48 | صفقة@2.12 | حلوة!@2.46
 [FS/FS-A17] 20.71s 1242 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13038.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11861.80it/s]
+[0] E/Mariam: هعيش على المريخ… وأعمل عيد ميلادي هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44748.25it/s]
+     take 1: bad=3 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+     take 2: bad=3 [('المَرِّيخ', ['dropped A*', 'interdental th/dh (not Egyptian)']), ('عِيد', ['dropped I*']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=20.5
+     take 3: bad=4 [('هَعِيش', ['dropped I*']), ('وِأَعْمِل', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=23.5
+     take 4: bad=2 [('عِيد', ['I->A (unclear)']), ('هِنَاك', ['A->I'])] whisper=0.000 unheard=[] lively=16.7
+     take 5: bad=3 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=18.1
+     take 6: bad=1 [('المَرِّيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=23.5
+     take 7: bad=1 [('هَعِيش', ['dropped I*'])] whisper=0.000 unheard=[] lively=17.5
+     take 8: bad=3 [('هَعِيش', ['dropped I*']), ('وِأَعْمِل', ['dropped I*']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+   => BEST bad=1 [(2, 'المَرِّيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هعيش على المريخ. وِأَعْمِل عِيد مِيلَادِي هِنَاك!
+      heard: هعيش على المريخ وأعمل عيد ميلادي هناك
+      phones: h a i ʃ a l m a r iː θ w u ʔ a m i l a ʔ i d m i l a d i h i n eː k
+[1] P/Mohammed: هتستنى كتير… سنة المريخ تقريبًا سنتين من سنينا.
+     take 1: bad=0 [] whisper=0.023 unheard=[] lively=15.3
+     take 2: bad=0 [] whisper=0.118 unheard=[] lively=13.3
+   => BEST bad=0 [] whisper=0.023 (2 takes)
+      say: هَتِسْتَنَّى كِتِير. سَنِت المَرِّيخ تَقْرِيبًا سَنْتِين مِن سِنِينَّا.
+      heard: هتستنى كتير سنة المريخ تقريبا سنتين من سنين
+      phones: h a d i s t ɛ n n e k i t iː r s ɛ n ɪ t e l m e r r iː x p a q r iː b a n s e n t iː m m i n s i n iː n
+TOTAL dur 18.75 s | lines with vowel issues: 1 | worst whisper 0.1
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12537.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12280.19it/s]
+[0] E/Mariam: هعيش على المريخ… وأعمل عيد ميلادي هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44687.53it/s]
+     take 1: bad=2 [('وِأَعْمِل', ['dropped I*']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.7
+     take 2: bad=3 [('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['A->I'])] whisper=0.027 unheard=[] lively=14.3
+     take 3: bad=3 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('هِنَاك', ['dropped I'])] whisper=0.027 unheard=[] lively=25.7
+     take 4: bad=3 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=21.5
+     take 5: bad=5 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('وِأَعْمِل', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=22.8
+     take 6: bad=3 [('هَعِيش', ['I->A (unclear)']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=22.6
+     take 7: bad=3 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['article l not said (ال dropped)']), ('هِنَاك', ['dropped I'])] whisper=0.168 unheard=[] lively=14.9
+     take 8: bad=4 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('وِأَعْمِل', ['I->A (unclear)']), ('عِيد', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=2 [(3, 'وِأَعْمِل', ['dropped I*']), (4, 'عِيد', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَعِيش عَلَى المَرِّيخ. وِأَعْمِل عِيد مِيلَادِي هِنَاك!
+      heard: هعيش على المريخ وأعمل عيد ميلادي هناك
+      phones: h a i ʃ a l a n m a r r i x w ʔ a m l a d m i l a d i h i n eː k
+TOTAL dur 18.75 s | lines with vowel issues: 1 | worst whisper 0.1
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14148.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11725.32it/s]
+[0] E/Mariam: هعيش على المريخ… وأعمل عيد ميلادي هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43321.35it/s]
+     take 1: bad=3 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=17.2
+     take 2: bad=3 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=15.1
+     take 3: bad=3 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.3
+     take 4: bad=4 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('وِأَعْمِل', ['dropped I*']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.9
+     take 5: bad=2 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=18.4
+     take 6: bad=2 [('هَعِيش', ['dropped I*']), ('المَرِّيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=16.5
+     take 7: bad=2 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.8
+     take 8: bad=3 [('هَعِيش', ['dropped I*']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=18.5
+   => BEST bad=2 [(0, 'هَعِيش', ['dropped I*']), (2, 'المَرِّيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَعِيش على المريخ. وِأَعْمِل عيد مِيلَادِي هِنَاك!
+      heard: هعيش على المريخ وأعمل عيد ميلادي هناك
+      phones: h a ʃ a l m a r iː θ w u ʔ a m i l a ʔ i d m i l a d i h i n eː
+TOTAL dur 18.75 s | lines with vowel issues: 1 | worst whisper 0.1
