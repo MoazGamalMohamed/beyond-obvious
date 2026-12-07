@@ -393,10 +393,17 @@ def _context_rules(words_diac, target, heard, path, strict, construct, breaks, b
                 hi = entry.get((wi, 2), (entry.get((wi, 1)) or 0) + 1)
                 if not any(path[k][1] is not None and heard[path[k][1]] == ("C", "L") for k in range(lo, hi + 1)):
                     flag(wi, "article l not said (ال dropped)")   # ʕala l-bēḍa: one l serves both words
-            elif sun and b != "اللي" and v_gone:
-                k2 = next((entry[(wi, p)] for p in range(2, L) if (wi, p) in entry and tk[p][0] == "C2"), None)
-                if k2 is not None and path[k2][1] is None:
-                    flag(wi, "article il- not said (no vowel, no doubled letter)")
+            elif sun and b != "اللي" and v_gone and tk[0][1] != "ART" and (wi - 1) in construct:
+                # after a construct head (naḥyit iš-šarʔ, surʕit iṣ-ṣarūx) the article's i must sound between the
+                # head's t and the sun letter ("surʕit ṣarūx" = moaz's dropped ال); the head's own i may elide.
+                pt = toks_of.get(wi - 1, [])
+                kt = entry.get((wi - 1, len(pt) - 1))                     # the head's t
+                ks = next((entry[(wi, p)] for p in range(1, L) if (wi, p) in entry and tk[p][0] in ("C", "C2")), None)
+                if kt is not None and ks is not None and path[kt][1] is not None and not any(
+                        path[k][1] is not None and heard[path[k][1]][0] == "V" for k in range(kt + 1, ks)):
+                    flag(wi, "article il- not said (no vowel between the construct t and the sun letter)")
+            # after a vowel (fi š-šams) the article is only the doubled sun letter: the phoneme model writes ONE token
+            # for a geminate, so it cannot be judged there (Dec 7: every such flag in the December run was this)
         # 2. construct -it
         if wi in construct and L >= 2 and tk[-1][:2] == ("C", "T") and tk[-2][0] == "V":
             kv, kt = entry.get((wi, L - 2)), entry.get((wi, L - 1))

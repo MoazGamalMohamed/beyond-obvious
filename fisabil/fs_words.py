@@ -157,6 +157,7 @@ def run(key):
         if not ok:
             # last resort: the untouched take (the one the listener passed while recording), re-checked as shipped.
             tw = raw.replace(".wav", "_raw.wav"); shutil.copyfile(raw, tw)
+            words = P.ensure_beats(tw, [list(x) for x in words], script_beats(text))   # pauses after ؟ . ! … still
             nb, rep, _ph = FT.full_check(tw, tg, st, hd, cons, brk, voice)
             hf = FT.hear(wm, tw); heard_f[tw] = (hf, FT.unheard(text, hf), FT.wscore(text, hf))
             if heard_f[tw][1] or heard_f[tw][2] > WGOOD:

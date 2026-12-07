@@ -37,6 +37,9 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-07 | تخسري: س should be close to ص | تِخْصَرِي (moaz) + heavy-letter check | `eg_lexicon, eg_emph` |
 | 2026-12-07 | «شوفتك بتتاوب وعديتني» said «شوفت توبك وعداني» (meaning changed) | line rewritten with moaz's harakat; whole-word listener (Whisper large-v3-turbo) must hear every content word | `eg_lexicon, fisabil_tts.unheard` |
 | 2026-12-07 | Lexicon vowels never checked against real Egyptian speech | every word compared with ~81k native Egyptian utterances; 20 entries corrected (المَرِّيخ, مِسَاحة, جِناح, سُلفة, اِرْسِم, بِيِرْسِم, رَهِيب, سَرِيع, الأُكْسِجِين...); a script with an unreviewed disagreement is refused | `eg_ref + egref_index.json.gz, fs_make check` |
+| 2026-12-07 | December rebuild: the voice could not say «ناحية الشرق», «بسرعة الصاروخ», «نفق», «محدش», «قبلها، الغاز» right in 24 takes each | lines reworded with words it says right (طيران عادي, زي الصاروخ, حفرة, هنموت من الزحمة, غاز أضعف); بتتاوب gets long-aa spellings | `eps/*.py, eg_lexicon.ALTS` |
+| 2026-12-07 | After a construct t the article vowel was not required (surʕit ṣarūx passed) | the article's i must sound between the head's t and the sun letter; after a vowel (fi š-šams) the article is only a doubled letter, which the phoneme model cannot hear, so it is not judged there | `eg_vowels._context_rules` |
+| 2026-12-07 | Pause after a full sentence flagged as too long at 0.45 s; raw takes shipped with no pause after ! | up to 0.6 s allowed after ؟ . ! …; the minimum pause is inserted on every shipped variant | `fs_pause_audit.SENT_MAX, fs_words` |
 
 ## moaz's own corrections (22 words, never overridden)
 
@@ -98,6 +101,7 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 |---|---|---|
 | آخرك | ءَاخْرَك / أَاخْرَك | tashkeel |
 | المَيَّة | المية / الميه / المَيْيَة | alt0 |
+| بتتاوب | بِتِتَّآوِب / بِتِتْتَاوِب | tashkeel |
 | بكتيريا | بَكْتِرْيَا | tashkeel |
 | تخسري | تِخْصْرِي / تخصري | tashkeel |
 | تضلم | تِيضْلَم / تْ اِضْلَم | tashkeel |

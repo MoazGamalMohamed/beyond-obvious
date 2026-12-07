@@ -15,6 +15,7 @@ import fs_prosody as P
 HERE = os.path.dirname(os.path.abspath(__file__))
 MID_MAX = 0.16        # s: inside a phrase a person makes no gap a listener hears (closures are ~50-120 ms)
 PUNCT_SLACK = 0.12    # s: on top of the beat after punctuation
+SENT_MAX = 0.60       # s: longest pause after ؟ . ! … (moaz wants a clear pause there, not dead air)
 
 
 def _beats(text):
@@ -42,6 +43,8 @@ def audit_line(wav, words, text, beats=None):
             continue                                         # before the first / after the last word: edges
         beat = P._beat_after(beats[k]) if k < len(beats) else 0.05
         limit = MID_MAX if beat <= 0.05 else beat + PUNCT_SLACK
+        if k < len(beats) and P._punct_after(beats[k]) in ("؟", ".", "!", "…"):
+            limit = max(limit, SENT_MAX)                     # after a question / full sentence a real pause is wanted
         if s1 - s0 > limit:
             bad.append({"after": words[k][0], "gap": round(s1 - s0, 2), "at": round(s0, 2),
                         "kind": "in-phrase" if beat <= 0.05 else "after punctuation"})

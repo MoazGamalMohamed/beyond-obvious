@@ -15,6 +15,7 @@ Rules learnt the hard way:
 # source "egref": vowels corrected against native Egyptian speech (speech-conditioned tashkeel of ~97k
 # utterances, HF Rabe3/egyptian-arabic-tts-diacritized), Dec 7 audit (fs_ref_audit.py)
 LEX = {
+    "هنموت": ("هَنْمُوت", "we will die (of)", "author"),
     # ---- moaz's corrections (2026-12-05) ----
     "نَفَس":   ("نَفَس", "breath", "moaz"),
     "النَّفَس": ("النَّفَس", "the breath", "moaz"),
@@ -917,6 +918,8 @@ ALTS = {"آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": 
     "مَيَّة": ["مية", "ميه", "مَيْيَة"], "المَيَّة": ["المية", "الميه", "المَيْيَة"],
     # moaz: سانتي / تخسري with a ص-like s. Fed «صَانْتِي» the voice says ṣunti (rounded): short-a spellings to try
     "سانتي": ["صَنْتِي", "صَنْتِى"], "تخسري": ["تِخْصْرِي", "تخصري"],
+    # بتتاوب (moaz's line, B05): the voice drops the long aa (bitit-wib); a written long aa / split tt
+    "بتتاوب": ["بِتِتَّآوِب", "بِتِتْتَاوِب"],
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
