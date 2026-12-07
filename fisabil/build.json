@@ -2,21 +2,21 @@
  "_comment": "Edit + push to a claude/* branch to build Fi Sabil episodes on GitHub Actions (one parallel job per episode). mode 'fix' = voice only the lines the pronunciation gate rejects (all lines for a new episode), then time + render. Results are committed back to fisabil/out/<code>/ and fisabil/vo/.",
  "mode": "fix",
  "episodes": [
-  "FS-A26",
-  "FS-B26",
-  "FS-A27",
-  "FS-B27",
-  "FS-A28",
-  "FS-B28",
-  "FS-A29",
-  "FS-B29",
-  "FS-A30",
-  "FS-B30",
-  "FS-A31",
-  "FS-B31",
-  "FS-A32",
-  "FS-B32"
+  "FS-A33",
+  "FS-B33",
+  "FS-A34",
+  "FS-B34",
+  "FS-A35",
+  "FS-B35",
+  "FS-A36",
+  "FS-B36",
+  "FS-A37",
+  "FS-B37",
+  "FS-A38",
+  "FS-B38",
+  "FS-A39",
+  "FS-B39"
  ],
- "_note": "January week 1 (Jan 1-7): A26-A32 + B26-B32, first build under the careful listener gate (large-v3-turbo)",
- "parallel": 14
+ "_note": "January week 2 (Jan 8-14): A33-A39 + B33-B39; parallel 5 while week 1's 14 jobs run (FS total <= 19)",
+ "parallel": 5
 }
