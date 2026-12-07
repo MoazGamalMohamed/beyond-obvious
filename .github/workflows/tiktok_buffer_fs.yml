@@ -1,0 +1,65 @@
+name: TikTok via Buffer - Fi Sabil Al-Ilm
+# Fi Sabil Al-Ilm ONLY. Its TikTok lives on a SECOND Buffer account (the first
+# one is full on the Free plan with the BO / WL / IZ TikToks), so this job uses
+# that account's own key, secret BUFFER_API_KEY_FS, never BUFFER_API_KEY.
+# REQUIRE_CHANNEL_ID=1 forbids auto-picking a channel.
+#
+# ON HOLD while Fi Sabil posting is paused (pronunciation gate):
+#   * no cron yet, manual dispatch only; the default mode is check (posts nothing);
+#   * BUFFER_TIKTOK_CHANNEL_ID is empty, so post/now refuse to run.
+# Until BUFFER_API_KEY_FS exists the job exits quietly.
+# To go live when FS is cleared:
+#   1) run mode=check once: it lists the second account's channels; copy the
+#      TikTok channel id into BUFFER_TIKTOK_CHANNEL_ID below;
+#   2) add a daily cron (e.g. "10 16 * * *", before the 17:00 UTC FS slot);
+#   3) set tiktok_auto_fs.json start_publishAt to the first cleared slot.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = list channels + pending (posts nothing) | post = hand upcoming items to Buffer | now = publish the earliest missing item immediately"
+        required: true
+        default: "check"
+        type: choice
+        options: [check, post, now]
+permissions:
+  contents: write
+concurrency:
+  group: tiktok-buffer-fs
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: TikTok via Buffer (Fi Sabil Al-Ilm, second Buffer account)
+        env:
+          MODE: ${{ inputs.mode || 'check' }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY_FS }}
+          BUFFER_TIKTOK_CHANNEL_ID: ""
+          REQUIRE_CHANNEL_ID: "1"
+          SCHEDULE_FILE: "schedule_fisabil.json"
+          STATE_FILE: "state_buffer_fs.json"
+          CONFIG_FILE: "tiktok_auto_fs.json"
+          VIDEO_BASE_URL: "https://raw.githubusercontent.com/MoazGamalMohamed/beyond-obvious/main/videos_fisabil/"
+          GH_REPO: ${{ github.repository }}
+        run: python buffer_tiktok.py
+      - name: Save state
+        run: |
+          [ -f state_buffer_fs.json ] || { echo "no state yet"; exit 0; }
+          git config user.name "fisabil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state_buffer_fs.json
+          git commit -m "fi sabil buffer tiktok state" || { echo "no changes"; exit 0; }
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then echo "state pushed"; exit 0; fi
+            sleep $(( (RANDOM % 4) + 2 ))
+          done
+          echo "ERROR: state push failed"; exit 1
