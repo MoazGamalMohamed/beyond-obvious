@@ -30,8 +30,8 @@ on:
     paths:
       - "studio_longform/render_queue.json"
 
-concurrency:
-  group: longform-render-${{ github.ref }}
+concurrency:            # one queue for render_queue.json pushes; a dispatched topic runs in its own lane
+  group: longform-render-${{ github.ref }}-${{ github.event.inputs.topic || 'queue' }}
   cancel-in-progress: false
 
 jobs:
