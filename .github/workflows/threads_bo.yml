@@ -1,0 +1,54 @@
+name: Threads — Beyond Obvious (teaser cross-post)
+
+# Beyond Obvious ONLY. Posts a short text teaser to @beyondobviousmoaz on Threads
+# that links back to the Instagram reel, once that reel is live on Instagram.
+# No-ops (exit 0) until THREADS_TOKEN_BO secret is set, so this is safe to merge
+# before the Threads profile is enabled. Never touches other brands.
+
+on:
+  schedule:
+    - cron: "30 0 * * *"      # 00:30 UTC — ~30 min after the BO IG slot (00:00)
+    - cron: "30 12 * * *"     # 12:30 UTC — ~30 min after the BO IG 2nd pass (12:00)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-post-bo       # serialize BO Threads runs (never double-post)
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # latest state, not the queued-time snapshot
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Post Beyond Obvious Threads teaser
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_BO }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_PAGE_ID: "1413650968505167"
+          SCHEDULE_FILE: "schedule.json"
+          IG_STATE_FILE: "state_ig.json"
+          STATE_FILE: "state_threads_bo.json"
+          BRAND: "Beyond Obvious"
+        run: python post_threads.py
+      - name: Save state
+        run: |
+          git config user.name "beyond-obvious-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state_threads_bo.json || true
+          git commit -m "update beyond obvious threads state" || echo "no changes"
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "state pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: state push failed after retries"; exit 1; }

@@ -1,0 +1,52 @@
+name: Threads — Idiom Zoo (teaser cross-post)
+
+# Idiom Zoo ONLY (@idiomzoo). Posts only reels already live on Instagram.
+# No-ops until THREADS_TOKEN_IZ is set.
+
+on:
+  schedule:
+    - cron: "35 18 * * *"     # 18:35 UTC — ~35 min after IZ IG slot (18:00)
+    - cron: "0 23 * * *"      # 23:00 UTC — 2nd pass if the first missed
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-post-iz
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Post Idiom Zoo Threads teaser
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_IZ }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_PAGE_ID: "1494526067076336"
+          SCHEDULE_FILE: "schedule_idiomzoo_meta.json"
+          IG_STATE_FILE: "state_idiomzoo_ig.json"
+          STATE_FILE: "state_threads_iz.json"
+          BRAND: "Idiom Zoo"
+        run: python post_threads.py
+      - name: Save state
+        run: |
+          git config user.name "idiomzoo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state_threads_iz.json || true
+          git commit -m "update idiom zoo threads state" || echo "no changes"
+          pushed=0
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q --deepen=50 origin main 2>/dev/null || git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then pushed=1; echo "state pushed (try $__i)"; break; fi
+            echo "push race; retry $__i"; sleep $(( (RANDOM % 4) + 2 ))
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: state push failed after retries"; exit 1; }
