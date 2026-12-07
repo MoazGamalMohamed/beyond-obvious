@@ -467,3 +467,55 @@ l2 cut 0.13s flow=live nbad=0 pauses=0 | طب@0.00 | والرحلة@0.11 | دي@
 l3 cut 0.00s flow=live nbad=1 pauses=0 | حوالي@0.00 | ساعة@0.50 | إلا@0.84 | تلت@1.12 | وهتعدّي@1.67 | من@2.41 | قلب@2.57 | الأرض@2.87 | زي@3.23 | الصاروخ!@3.45
 l4 cut 0.15s flow=live nbad=1 pauses=0 | ولو@0.00 | مفيش@0.31 | هوا،@0.65 | هترجع@1.01 | تاني@1.54 | وتروح@1.99 | وتيجي@2.65 | زي@3.05 | البندول.@3.17
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هفضل@0.29 | رايحة@0.61 | جاية@0.93 | لآخر@1.15 | العمر؟!@1.47
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46265.12it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هحفر@0.00 | حفرة@0.43 | من@0.71 | هنا@0.85 | وأطلع@1.25 | في@1.87 | الناحية@1.97 | التانية@2.31 | من@2.63 | الأرض!@2.77
+l1 cut 0.00s flow=live nbad=1 pauses=0 | هتطلع@0.00 | فين؟@0.48 | في@0.89 | نص@1.37 | المحيط@1.71 | الهادي.@2.25
+l2 cut 0.13s flow=live nbad=0 pauses=0 | طب@0.00 | والرحلة@0.11 | دي@0.71 | طويلة؟@0.85
+l3 cut 0.00s flow=live nbad=0 pauses=0 | حوالي@0.00 | ساعة@0.50 | إلا@0.84 | تلت@1.12 | وهتعدّي@1.67 | من@2.41 | قلب@2.57 | الأرض@2.87 | زي@3.23 | الصاروخ!@3.45
+l4 cut 0.15s flow=live nbad=0 pauses=0 | ولو@0.00 | مفيش@0.31 | هوا،@0.65 | هترجع@1.01 | تاني@1.54 | وتروح@1.99 | وتيجي@2.65 | زي@3.05 | البندول.@3.17
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هفضل@0.29 | رايحة@0.61 | جاية@0.93 | لآخر@1.15 | العمر؟!@1.47
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12228.52it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12020.68it/s]
+[1] P/Mohammed: هتطلع فين؟ في نص المحيط الهادي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47017.37it/s]
+     take 1: bad=1 [('هَتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=17.0
+     take 2: bad=1 [('هَتِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.8
+     take 3: bad=1 [('هَتِطْلَع', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=22.2
+     take 4: bad=2 [('هَتِطْلَع', ['I->A (unclear)']), ('المُحِيط', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.5
+     take 5: bad=1 [('هَتِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.2
+     take 6: bad=1 [('المُحِيط', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.3
+     take 7: bad=1 [('هَتِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+     take 8: bad=1 [('هَتِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.4
+   => BEST bad=1 [(0, 'هَتِطْلَع', ['I->O (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَتِطْلَع فين؟ فِي نُصّ المُحِيط الهَادِي.
+      heard: هتطلع فين؟ في نص المحيط الهادي
+      phones: h a t ɔ t l a f ɪ n f iː n uː s s ɔ l m u x iː t ə l h ɛ d i
+TOTAL dur 17.57 s | lines with vowel issues: 1 | worst whisper 0.067
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14306.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12724.35it/s]
+[1] P/Mohammed: هتطلع فين؟ في نص المحيط الهادي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39844.62it/s]
+     take 1: bad=1 [('هَتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=17.6
+     take 2: bad=2 [('هَتِطْلَع', ['I->U (unclear)']), ('المُحِيط', ['dropped I*', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.4
+     take 3: bad=1 [('هَتِطْلَع', ['I->U (unclear)'])] whisper=0.034 unheard=[] lively=14.6
+     take 4: bad=1 [('المُحِيط', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.5
+     take 5: bad=1 [('هَتِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.5
+     take 6: bad=2 [('هَتِطْلَع', ['I->U (unclear)']), ('المُحِيط', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=21.4
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+     take 8: bad=1 [('المُحِيط', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: هتطلع فِين؟ فِي نص المحيط الهادي.
+      heard: هتطلع فين؟ في نص المحيط الهادي
+      phones: a t ə t l a f iː ŋ f iː ə n uː s t ə l m ʊ x iː t ə l h eː d iː
+TOTAL dur 17.44 s | lines with vowel issues: 0 | worst whisper 0.067
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44881.51it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هحفر@0.00 | حفرة@0.43 | من@0.71 | هنا@0.85 | وأطلع@1.25 | في@1.87 | الناحية@1.97 | التانية@2.31 | من@2.63 | الأرض!@2.77
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | هتطلع@0.00 | فين؟@0.54 | في@0.92 | نص@1.28 | المحيط@1.54 | الهادي.@1.94
+l2 cut 0.13s flow=live nbad=0 pauses=0 | طب@0.00 | والرحلة@0.11 | دي@0.71 | طويلة؟@0.85
+l3 cut 0.00s flow=live nbad=0 pauses=0 | حوالي@0.00 | ساعة@0.50 | إلا@0.84 | تلت@1.12 | وهتعدّي@1.67 | من@2.41 | قلب@2.57 | الأرض@2.87 | زي@3.23 | الصاروخ!@3.45
+l4 cut 0.15s flow=live nbad=0 pauses=0 | ولو@0.00 | مفيش@0.31 | هوا،@0.65 | هترجع@1.01 | تاني@1.54 | وتروح@1.99 | وتيجي@2.65 | زي@3.05 | البندول.@3.17
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هفضل@0.29 | رايحة@0.61 | جاية@0.93 | لآخر@1.15 | العمر؟!@1.47
+[FS/FS-A03] 20.10s 1205 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/FS-A03.mp4

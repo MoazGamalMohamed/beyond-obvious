@@ -684,3 +684,113 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني أعصابي بتركب كويتش من غير ما تستأذن؟
       phones: j a n j ə a s ɔ b iː b ɪ t r a k ɪ p k aʊ ɪ tʃ m ə n r iː r m a t ɪ s t ɛ z ɪ n
 TOTAL dur 20.3 s | lines with vowel issues: 2 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5365.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 394/527 [00:00<00:00, 3929.91it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4724.80it/s]
+[0] E/Mariam: صوابعي بقت زي الزبيب!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11834.91it/s]
+     take 1: bad=1 [('الزِّبِيب', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.1
+     take 2: bad=2 [('صَوَابْعِي', ['dropped A*']), ('الزِّبِيب', ['I->A (unclear)'])] whisper=0.400 unheard=['بات'] lively=18.2
+     take 3: bad=1 [('صَوَابْعِي', ['dropped A*', 'dropped A*'])] whisper=0.450 unheard=['بات'] lively=21.1
+     take 4: bad=1 [('الزِّبِيب', ['I->A (unclear)'])] whisper=0.300 unheard=[] lively=12.9
+     take 5: bad=2 [('صَوَابْعِي', ['extra vowel A']), ('الزِّبِيب', ['I->A (unclear)'])] whisper=0.050 unheard=[] lively=17.6
+     take 6: bad=1 [('الزِّبِيب', ['dropped I'])] whisper=0.050 unheard=[] lively=14.5
+     take 7: bad=2 [('بَقِت', ['dropped I']), ('الزِّبِيب', ['I->A (unclear)'])] whisper=0.050 unheard=[] lively=18.1
+     take 8: bad=1 [('الزِّبِيب', ['dropped I'])] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=1 [(3, 'الزِّبِيب', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: صَوَابْعِي بَءِت زَيّ الزِّبِيب!
+      heard: صوابعي بقت زي الزبيب
+      phones: s a w a b a ʕ b a ʔ i t z a j iː z z b iː
+[1] E/Mariam: هي المَيَّة دخلت فيها؟
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=23.3
+     take 2: bad=0 [] whisper=0.056 unheard=[] lively=16.3
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: هِيَّ المية دَخَلِت فِيهَا؟
+      heard: هي المية دخلت فيها
+      phones: h i a a l m a j a d a s a l i t f iː h a
+[6] E/Mariam: يعني صوابعي بقت شبشب… من غير ما تستأذن؟!
+     take 1: bad=1 [('تِسْتَأْذِن', ['dropped I'])] whisper=0.235 unheard=[] lively=16.2
+     take 2: bad=3 [('صَوَابْعِي', ['dropped A*']), ('بَقِت', ['dropped I']), ('تِسْتَأْذِن', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=19.2
+     take 3: bad=0 [] whisper=0.081 unheard=[] lively=21.5
+     take 4: bad=2 [('شِبْشِب', ['dropped I']), ('تِسْتَأْذِن', ['dropped I'])] whisper=0.081 unheard=[] lively=19.5
+     take 5: bad=1 [('تِسْتَأْذِن', ['dropped I'])] whisper=0.027 unheard=[] lively=15.3
+     take 6: bad=1 [('تِسْتَأْذِن', ['dropped I'])] whisper=0.262 unheard=['بات'] lively=13.7
+     take 7: bad=2 [('بَقِت', ['dropped I']), ('شِبْشِب', ['dropped I', 'dropped I'])] whisper=0.108 unheard=[] lively=23.4
+     take 8: bad=2 [('صَوَابْعِي', ['dropped A*']), ('شِبْشِب', ['dropped I'])] whisper=0.027 unheard=[] lively=24.0
+   => BEST bad=0 [] whisper=0.081 (8 takes)
+      say: يعني صَوَابْعِي بَقِت شبشب. مِن غِير ما تِسْتَأْذِن؟
+      heard: يعني صابعي بقيت شب شب من غير ما تستأذن؟
+      phones: j a n i s oː v ɛ b ɛ i tʃ ɪ p ʃ i b m ɪ n h iː r m a t i s t a z ɪ n
+TOTAL dur 19.84 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5398.74it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 396/527 [00:00<00:00, 3947.46it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4651.18it/s]
+[0] E/Mariam: صوابعي بقت زي الزبيب!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14741.38it/s]
+     take 1: bad=1 [('صَوَابْعِي', ['dropped A*', 'dropped A*'])] whisper=0.050 unheard=[] lively=19.0
+     take 2: bad=2 [('صَوَابْعِي', ['dropped A*']), ('الزِّبِيب', ['dropped I'])] whisper=0.400 unheard=['صوابعي'] lively=16.0
+     take 3: bad=1 [('الزِّبِيب', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.100 unheard=[] lively=19.4
+     take 4: bad=1 [('الزِّبِيب', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.8
+     take 5: bad=2 [('بَقِت', ['dropped A*']), ('الزِّبِيب', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=24.4
+     take 6: bad=1 [('صَوَابْعِي', ['extra vowel A'])] whisper=0.350 unheard=['بات'] lively=19.4
+     take 7: bad=1 [('صَوَابْعِي', ['dropped A*'])] whisper=0.050 unheard=[] lively=19.6
+     take 8: bad=2 [('صَوَابْعِي', ['extra vowel A']), ('الزِّبِيب', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.400 unheard=['بات'] lively=14.4
+   => BEST bad=1 [(0, 'صَوَابْعِي', ['dropped A*'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: صوابعي بَقِت زَيّ الزِّبِيب!
+      heard: صابعي بقت زي الزبيب
+      phones: s ɔ b a b a ʔ i d z a j i z z e b iː b
+TOTAL dur 19.84 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5507.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 425/527 [00:00<00:00, 4197.15it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4860.75it/s]
+[0] E/Mariam: صوابعي بقت زي الزبيب!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26041.66it/s]
+     take 1: bad=2 [('بَقِت', ['dropped A*', 'dropped I']), ('الزِّبِيب', ['dropped I'])] whisper=0.250 unheard=[] lively=22.4
+     take 2: bad=1 [('الزِّبِيب', ['I->A (unclear)'])] whisper=0.350 unheard=['بات'] lively=19.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.1
+     take 4: bad=0 [] whisper=0.250 unheard=[] lively=16.5
+     take 5: bad=2 [('بَقِت', ['dropped I']), ('الزِّبِيب', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.300 unheard=[] lively=15.5
+     take 6: bad=2 [('صَوَابْعِي', ['dropped A*']), ('الزِّبِيب', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.7
+     take 7: bad=1 [('صَوَابْعِي', ['dropped A*', 'said light (1.32 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.400 unheard=['بات'] lively=16.0
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=19.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: صوابعي بَءِت زَيّ الزِّبِيب!
+      heard: صوابعي بقت زي الزبيب
+      phones: s a b a i b a ʔ i d z a j i z z i b iː b
+TOTAL dur 19.84 s | lines with vowel issues: 0 | worst whisper 0.081
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16523.75it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | صوابعي@0.00 | بقت@0.53 | زي@0.71 | الزبيب!@0.99
+l1 cut 0.00s flow=live nbad=0 pauses=0 | هي@0.00 | المَيَّة@0.24 | دخلت@0.68 | فيها؟@1.16
+l2 cut 0.00s flow=live nbad=0 pauses=0 | لأ@0.00 | دي@0.29 | أوامر@0.65 | من@1.07 | أعصابك.@1.23
+l3 cut 0.00s flow=live nbad=0 pauses=0 | الأعصاب@0.00 | بتقلّل@0.59 | الدم@1.07 | فالجلد@1.54 | يتكرمش@2.32 | على@2.90 | طول.@3.06
+l4 cut 0.12s flow=live nbad=0 pauses=0 | ولو@0.00 | العصب@0.26 | عطلان@0.62 | الجلد@1.14 | يفضل@1.88 | زي@2.20 | ما@2.36 | هو!@2.46
+l5 cut 0.30s flow=live nbad=0 pauses=0 | وفيه@0.00 | تجارب@0.22 | لقت@0.72 | إنها@1.08 | بتخليك@1.52 | تمسك@2.09 | الحاجات@2.52 | المبلولة@2.98 | أحسن@3.54 | زي@3.99 | نعل@4.31 | الجزمة!@4.53
+l6 cut 0.00s flow=tight nbad=1 pauses=0 | يعني@0.00 | صوابعي@0.19 | بقت@0.55 | شبشب@0.67 | من@1.28 | غير@1.42 | ما@1.62 | تستأذن؟!@1.72
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6560.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 390/527 [00:00<00:00, 3896.97it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4986.65it/s]
+[6] E/Mariam: يعني صوابعي بقت شبشب… من غير ما تستأذن؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26147.72it/s]
+     take 1: bad=3 [('صَوَابْعِي', ['dropped A*']), ('شِبْشِب', ['dropped I']), ('تِسْتَأْذِن', ['dropped I'])] whisper=0.000 unheard=[] lively=15.8
+     take 2: bad=1 [('شِبْشِب', ['dropped I'])] whisper=0.054 unheard=[] lively=21.9
+     take 3: bad=3 [('بَقِت', ['dropped A*']), ('مِن', ['dropped I']), ('تِسْتَأْذِن', ['I->E'])] whisper=0.262 unheard=['بات'] lively=20.7
+     take 4: bad=1 [('صَوَابْعِي', ['dropped A*', 'said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.027 unheard=[] lively=24.7
+     take 5: bad=1 [('تِسْتَأْذِن', ['dropped I'])] whisper=0.081 unheard=[] lively=22.9
+     take 6: bad=3 [('صَوَابْعِي', ['extra vowel E']), ('شِبْشِب', ['dropped I']), ('تِسْتَأْذِن', ['dropped I', 'dropped I'])] whisper=0.000 unheard=[] lively=19.4
+     take 7: bad=2 [('بَقِت', ['dropped I']), ('شِبْشِب', ['dropped I'])] whisper=0.000 unheard=[] lively=12.5
+     take 8: bad=0 [] whisper=0.054 unheard=[] lively=19.4
+   => BEST bad=0 [] whisper=0.054 (8 takes)
+      say: يَعْنِي صوابعي بَقِت شبشب. مِن غير ما تِسْتَأْذِن؟
+      heard: يعني صوبعي بقيت شبشب من غير ما تستأذن
+      phones: j a n iː s oː v ɛ b ɛ ɪ tʃ ɪ p ʃ ɪ p m ɪ n r ɪ r m ɛ t ɪ s t ɛ z ɪ n
+TOTAL dur 19.62 s | lines with vowel issues: 0 | worst whisper 0.054
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16663.56it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | صوابعي@0.00 | بقت@0.53 | زي@0.71 | الزبيب!@0.99
+l1 cut 0.00s flow=live nbad=0 pauses=0 | هي@0.00 | المَيَّة@0.24 | دخلت@0.68 | فيها؟@1.16
+l2 cut 0.00s flow=live nbad=0 pauses=0 | لأ@0.00 | دي@0.29 | أوامر@0.65 | من@1.07 | أعصابك.@1.23
+l3 cut 0.00s flow=live nbad=0 pauses=0 | الأعصاب@0.00 | بتقلّل@0.59 | الدم@1.07 | فالجلد@1.54 | يتكرمش@2.32 | على@2.90 | طول.@3.06
+l4 cut 0.12s flow=live nbad=0 pauses=0 | ولو@0.00 | العصب@0.26 | عطلان@0.62 | الجلد@1.14 | يفضل@1.88 | زي@2.20 | ما@2.36 | هو!@2.46
+l5 cut 0.30s flow=live nbad=0 pauses=0 | وفيه@0.00 | تجارب@0.22 | لقت@0.72 | إنها@1.08 | بتخليك@1.52 | تمسك@2.09 | الحاجات@2.52 | المبلولة@2.98 | أحسن@3.54 | زي@3.99 | نعل@4.31 | الجزمة!@4.53
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | صوابعي@0.40 | بقت@0.68 | شبشب@0.86 | من@1.35 | غير@1.53 | ما@1.73 | تستأذن؟!@1.79
+[FS/FS-B03] 22.63s 1357 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B03/FS-B03.mp4
