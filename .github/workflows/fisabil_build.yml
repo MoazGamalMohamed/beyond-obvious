@@ -6,7 +6,9 @@ name: Fi Sabil - build episodes (voice, pronunciation gate, render)
 
 on:
   push:
-    branches: ["claude/**"]
+    # ONLY the Fi Sabil branch: jobs commit episode output back to the branch they ran on, so a push touching
+    # fisabil/build.json on any other claude/** branch (e.g. a PR branch made from main) must never start a build there.
+    branches: ["claude/project-thread-xrdc6n"]
     paths: ["fisabil/build.json"]
   workflow_dispatch: {}
 
@@ -19,6 +21,7 @@ permissions:
 
 jobs:
   plan:
+    if: github.ref_name == 'claude/project-thread-xrdc6n'
     runs-on: ubuntu-latest
     outputs:
       codes: ${{ steps.p.outputs.codes }}

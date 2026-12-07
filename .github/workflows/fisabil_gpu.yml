@@ -12,7 +12,9 @@ name: Fi Sabil - voice on the free Kaggle GPU, render on GitHub
 
 on:
   push:
-    branches: ["claude/**"]
+    # ONLY the Fi Sabil branch: jobs commit episode output back to the branch they ran on, so a push touching
+    # fisabil/gpu.json on any other claude/** branch (e.g. a PR branch made from main) must never start a build there.
+    branches: ["claude/project-thread-xrdc6n"]
     paths: ["fisabil/gpu.json"]
   workflow_dispatch: {}
 
@@ -21,6 +23,7 @@ permissions:
 
 jobs:
   voice:
+    if: github.ref_name == 'claude/project-thread-xrdc6n'
     runs-on: ubuntu-latest
     timeout-minutes: 75   # waits only gpu.json wait_min (default 30) for Kaggle; a later harvest run collects the rest
     concurrency:
