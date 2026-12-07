@@ -26,6 +26,8 @@ Env:      MODE = post (default) | check | validate | now
 
 tiktok_auto.json holds {"start_publishAt": ISO}: items scheduled before it are
 treated as already posted by hand and are never sent (prevents duplicates).
+It may also hold "hold": true, which makes post and now hand over nothing (check
+still reports), so a brand can be fully wired but paused with one switch.
 If BUFFER_API_KEY is not set the job exits quietly.
 """
 import os
@@ -318,6 +320,10 @@ def main():
     mode = (os.environ.get("MODE") or "post").strip()
     cfg = load(CONFIG, {})
     start = iso(cfg.get("start_publishAt", "2026-12-16T12:00:00Z"))
+    held = bool(cfg.get("hold"))
+    if held and mode in ("post", "now"):
+        log("ON HOLD (%s has \"hold\": true) - handing nothing to Buffer." % os.path.basename(CONFIG))
+        return
     sched = load(SCHEDULE, {"items": []})
     boost = sched.get("_boost", DEFAULT_BOOST)
     state = load(STATE, {"posted": {}})
@@ -329,6 +335,9 @@ def main():
         tt = [c for c in chs if "tiktok" in (c.get("service") or "").lower()]
         log("TikTok connected:", "YES" if tt else "NO - connect TikTok in Buffer")
         log("auto-posting starts with items scheduled at/after", start.isoformat())
+        if held:
+            log("ON HOLD: post/now hand nothing to Buffer until %s says \"hold\": false"
+                % os.path.basename(CONFIG))
         skip = set()
         if TOPUP_ONLY_EMPTY:
             cid = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()

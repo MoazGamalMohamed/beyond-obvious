@@ -4,16 +4,18 @@ name: TikTok via Buffer - Fi Sabil Al-Ilm
 # that account's own key, secret BUFFER_API_KEY_FS, never BUFFER_API_KEY.
 # REQUIRE_CHANNEL_ID=1 forbids auto-picking a channel.
 #
-# ON HOLD while Fi Sabil posting is paused (pronunciation gate):
-#   * no cron yet, manual dispatch only; the default mode is check (posts nothing);
-#   * BUFFER_TIKTOK_CHANNEL_ID is empty, so post/now refuse to run.
-# Until BUFFER_API_KEY_FS exists the job exits quietly.
-# To go live when FS is cleared:
-#   1) run mode=check once: it lists the second account's channels; copy the
-#      TikTok channel id into BUFFER_TIKTOK_CHANNEL_ID below;
-#   2) add a daily cron (e.g. "10 16 * * *", before the 17:00 UTC FS slot);
-#   3) set tiktok_auto_fs.json start_publishAt to the first cleared slot.
+# Wired and HELD while Fi Sabil posting is paused (pronunciation gate):
+#   * channel id below = the "fisabilalilm" TikTok on the second Buffer account
+#     (read by a check run on 2026-12-07);
+#   * a daily cron runs post mode, but tiktok_auto_fs.json has "hold": true, so it
+#     hands nothing to Buffer; manual dispatch defaults to check (posts nothing).
+# To go live when FS is cleared: set "hold": false in tiktok_auto_fs.json (one
+# switch). The next run pre-schedules the next verified slots in Buffer (up to 9);
+# slots more than 18 h in the past are skipped, never posted late.
+# Re-holding later also needs the posts already queued in Buffer removed there.
 on:
+  schedule:
+    - cron: "10 16 * * *"   # 16:10 UTC daily, before the 17:00 UTC Fi Sabil slot
   workflow_dispatch:
     inputs:
       mode:
@@ -39,9 +41,9 @@ jobs:
           python-version: "3.11"
       - name: TikTok via Buffer (Fi Sabil Al-Ilm, second Buffer account)
         env:
-          MODE: ${{ inputs.mode || 'check' }}
+          MODE: ${{ inputs.mode || 'post' }}   # scheduled runs = post (a no-op while held)
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY_FS }}
-          BUFFER_TIKTOK_CHANNEL_ID: ""
+          BUFFER_TIKTOK_CHANNEL_ID: "6b16d0e65ead0a865d46639d"   # fisabilalilm (second Buffer account)
           REQUIRE_CHANNEL_ID: "1"
           SCHEDULE_FILE: "schedule_fisabil.json"
           STATE_FILE: "state_buffer_fs.json"
