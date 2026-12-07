@@ -190,12 +190,20 @@ def wscore(intended, heard):
 # whole words slip through on a 0.30 x fraction penalty (a re-listen of the 44 December shorts with large-v3-turbo found
 # dropped/garbled words such as «تايهة», «الأوكرة», «حتة»->حتي that small had passed). Every take, and again the audio
 # that ships, must now be heard by large-v3-turbo with EVERY content word present (unheard() below).
-LISTENER = os.environ.get("FS_LISTENER", "large-v3-turbo")
+LISTENER_MODEL = os.environ.get("FS_LISTENER", "large-v3-turbo")
+# The calibrated listener is int8 on the CPU. On the Kaggle GPU (FS_LISTENER_DEVICE=cuda) the same model screens the
+# takes much faster; those takes carry a different tag ("large-v3-turbo@cuda"), so the CPU render job hears every
+# line again with the calibrated listener (fs_make rescore + final listen) before anything can ship.
+LISTENER_DEVICE = os.environ.get("FS_LISTENER_DEVICE", "cpu")
+PH_DEVICE = os.environ.get("FS_PHONEME_DEVICE", "cpu")   # phonemes heard on the GPU are heard again on CPU at render
+LISTENER = LISTENER_MODEL if LISTENER_DEVICE == "cpu" else f"{LISTENER_MODEL}@{LISTENER_DEVICE}"
 
 
 def load_listener():
     from faster_whisper import WhisperModel
-    return WhisperModel(LISTENER, device="cpu", compute_type="int8")
+    if LISTENER_DEVICE == "cpu":
+        return WhisperModel(LISTENER_MODEL, device="cpu", compute_type="int8")
+    return WhisperModel(LISTENER_MODEL, device=LISTENER_DEVICE, compute_type="float16")
 
 
 def _wforms(w):
@@ -296,6 +304,8 @@ def vo_gate(ep, meta, voices, wgood=0.25):
             bad[i] = f"words unclear (Whisper {m['score']})"
         elif m.get("listener") != LISTENER:
             bad[i] = f"not yet heard by the careful listener ({LISTENER})"
+        elif m.get("phones_dev", PH_DEVICE) != PH_DEVICE:
+            bad[i] = f"phonemes heard on {m['phones_dev']}, not yet on {PH_DEVICE}"
         elif m.get("unheard"):
             bad[i] = "word(s) not heard clearly: " + ", ".join(m["unheard"])
         elif m.get("nbad_final", 1):
@@ -391,4 +401,5 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
             os.remove(c["path"])
     return dict(path=out, nbad=best["nbad"], rep=best["rep"], score=round(best["ws"], 3), heard=best["heard"],
                 unheard=best["unheard"], listener=LISTENER, heavy=EMPH.VERSION,
-                phones=best["phones"], spoken=best["say"], tries=len(cand), live=round(best["live"], 1))
+                phones=best["phones"], spoken=best["say"], tries=len(cand), live=round(best["live"], 1),
+                **({"phones_dev": PH_DEVICE} if PH_DEVICE != "cpu" else {}))

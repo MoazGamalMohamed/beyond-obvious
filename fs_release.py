@@ -26,6 +26,17 @@ def commit_time(path):
     return int(out.stdout.strip() or 0)
 
 
+def voice_unchanged_since(mp4, code):
+    """True when the episode's voice files (json + every wav) are byte-identical, in the working tree, to the commit
+    that last changed the mp4: the render was made from exactly this audio (a json touched and then restored counts)."""
+    c = subprocess.run(["git", "log", "-1", "--format=%H", "--", mp4], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    if not c:
+        return False
+    vo = os.path.join("fisabil", "vo")
+    paths = [os.path.join(vo, code + ".json"), os.path.join(vo, code + "_*.wav")]
+    return subprocess.run(["git", "diff", "--quiet", c, "--"] + paths, cwd=HERE).returncode == 0
+
+
 def verify(code):
     import fisabil_tts as FT, fisabil_eps
     ep = fisabil_eps.EPS.get(code)
@@ -39,7 +50,7 @@ def verify(code):
     g = FT.vo_gate(ep, json.load(open(js, encoding="utf-8")), fisabil_eps.VOICE, fs_make.WGOOD)
     if g:
         return "gate: " + "; ".join(f"line {i}: {r[:90]}" for i, r in sorted(g.items()))
-    if commit_time(mp4) < commit_time(js):
+    if commit_time(mp4) < commit_time(js) and not voice_unchanged_since(mp4, code):
         return "render older than its voice takes"
     import fs_auto
     if hasattr(fisabil_eps.MODS[code], "BEATS") and \

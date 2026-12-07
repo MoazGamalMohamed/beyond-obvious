@@ -1,0 +1,14 @@
+[FS-B25] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 763.06it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18412.07it/s]
+  $ fs_words.py FS-B25
+[FS-B25] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B25 12 5
+   line 0 E: vowels OK | words 0.071 | lively 19.6 | 2.2s
+   line 1 P: vowels OK | words 0.0 | lively 13.4 | 2.7s
+   line 2 E: vowels OK | words 0.0 | lively 31.7 | 1.27s
+   line 3 P: vowels OK | words 0.0 | lively 35.2 | 4.55s
+   line 4 P: vowels OK | words 0.0 | lively 15.4 | 2.56s
+   line 5 E: vowels OK | words 0.04 | lively 19.1 | 1.98s
+  $ fs_words.py FS-B25
+[FS-B25] voice verified (all lines pass the gate) in 9.8 min

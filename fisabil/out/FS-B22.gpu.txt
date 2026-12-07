@@ -1,0 +1,22 @@
+[FS-B22] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 774.50it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10148.22it/s]
+  $ fs_words.py FS-B22
+[FS-B22] lines [1] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B22 12 1
+   line 0 E: vowels OK | words 0.0 | lively 20.7 | 1.95s
+   line 1 P: vowels [[5, 'وِدْنَك', ['extra vowel I']]] | words 0.0 | lively 14.2 | 3.52s
+   line 2 P: vowels OK | words 0.033 | lively 14.8 | 2.63s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.22s
+   line 4 P: vowels OK | words 0.029 | lively 13.2 | 5.6s
+   line 5 E: vowels OK | words 0.194 | lively 25.9 | 2.2s
+[FS-B22] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B22 12 1
+   line 0 E: vowels OK | words 0.0 | lively 20.7 | 1.95s
+   line 1 P: vowels OK | words 0.049 | lively 12.1 | 3.52s
+   line 2 P: vowels OK | words 0.033 | lively 14.8 | 2.63s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.22s
+   line 4 P: vowels OK | words 0.029 | lively 13.2 | 5.6s
+   line 5 E: vowels OK | words 0.194 | lively 25.9 | 2.2s
+  $ fs_words.py FS-B22
+[FS-B22] voice verified (all lines pass the gate) in 24.1 min

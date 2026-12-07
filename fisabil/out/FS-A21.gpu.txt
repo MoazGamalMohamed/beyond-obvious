@@ -1,0 +1,30 @@
+  [FS-A21] line 2: slip-prone word 'خالص' (failed 100% of 32 takes) - consider rewording
+[FS-A21] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1173.12it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10302.37it/s]
+[FS-A21] re-voicing only lines [5]
+  $ fisabil_vo.py FS-A21 12 5
+   line 0 E: vowels OK | words 0.022 | lively 14.8 | 3.01s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels OK | words 0.16 | lively 13.4 | 2.93s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels [[1, 'الخَطَر', ['dropped A*', 'article l not said (ال dropped)']], [5, 'الجِنِيه', ['article il- not said (ال dropped)']]] | words 0.134 | lively 23.5 | 2.4s
+[FS-A21] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A21 12 5
+   line 0 E: vowels OK | words 0.022 | lively 14.8 | 3.01s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels OK | words 0.16 | lively 13.4 | 2.93s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels [[1, 'الخَطَر', ['dropped A*']], [5, 'الجِنِيه', ['article il- not said (ال dropped)']]] | words 0.029 | lively 15.5 | 2.4s
+[FS-A21] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A21 12 5
+   line 0 E: vowels OK | words 0.022 | lively 14.8 | 3.01s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels OK | words 0.16 | lively 13.4 | 2.93s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels [[1, 'الخَطَر', ['article l not said (ال dropped)']], [5, 'الجِنِيه', ['dropped I', 'article il- not said (ال dropped)']]] | words 0.0 | lively 20.8 | 2.4s
+[FS-A21] lines [5] not clean yet -> stop
+[FS-A21] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A21 fix

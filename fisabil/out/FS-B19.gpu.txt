@@ -1,0 +1,31 @@
+[FS-B19] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 881.96it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10610.07it/s]
+  $ fs_words.py FS-B19
+[FS-B19] lines [0] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B19 12 0
+   line 0 E: vowels [[1, 'قَبْل', ['MSA q (Egyptian says a glottal stop)']]] | words 0.034 | lively 14.4 | 2.12s
+   line 1 P: vowels OK | words 0.061 | lively 14.7 | 2.68s
+   line 2 P: vowels OK | words 0.0 | lively 15.1 | 4.04s
+   line 3 E: vowels OK | words 0.0 | lively 14.4 | 1.96s
+   line 4 P: vowels OK | words 0.0 | lively 16.4 | 4.68s
+   line 5 E: vowels OK | words 0.085 | lively 16.7 | 3.22s
+[FS-B19] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B19 12 0
+   line 0 E: vowels [[1, 'قَبْل', ['MSA q (Egyptian says a glottal stop)']], [3, 'بِدِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)']]] | words 0.203 | lively 24.8 | 2.12s
+   line 1 P: vowels OK | words 0.061 | lively 14.7 | 2.68s
+   line 2 P: vowels OK | words 0.0 | lively 15.1 | 4.04s
+   line 3 E: vowels OK | words 0.0 | lively 14.4 | 1.96s
+   line 4 P: vowels OK | words 0.0 | lively 16.4 | 4.68s
+   line 5 E: vowels OK | words 0.085 | lively 16.7 | 3.22s
+[FS-B19] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B19 12 0
+   line 0 E: vowels [[3, 'بِدِقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)']], [-1, 'voice', ["voice drift 0.53-1.43 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 1.64-1.94 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.203 | lively 8.0 | 2.12s
+   line 1 P: vowels OK | words 0.061 | lively 14.7 | 2.68s
+   line 2 P: vowels OK | words 0.0 | lively 15.1 | 4.04s
+   line 3 E: vowels OK | words 0.0 | lively 14.4 | 1.96s
+   line 4 P: vowels OK | words 0.0 | lively 16.4 | 4.68s
+   line 5 E: vowels OK | words 0.085 | lively 16.7 | 3.22s
+[FS-B19] lines [0] not clean yet -> stop
+  $ fs_words.py FS-B19
+[FS-B19] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B19 fix

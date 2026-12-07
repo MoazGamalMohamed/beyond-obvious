@@ -1,6 +1,17 @@
 {
-  "mode": "fix",
-  "episodes": ["FS-A03", "FS-A05", "FS-B05", "FS-A06", "FS-A08", "FS-B08", "FS-B09", "FS-B10", "FS-A11", "FS-B11", "FS-A12", "FS-B12", "FS-A13", "FS-B13", "FS-A14", "FS-B14", "FS-A15", "FS-B15", "FS-A16", "FS-B16", "FS-A17", "FS-B17", "FS-A18", "FS-B18", "FS-A19", "FS-B19", "FS-A20", "FS-B20", "FS-A21", "FS-B21", "FS-A22", "FS-B22", "FS-A23", "FS-B23", "FS-B24", "FS-A25", "FS-B25"],
-  "parallel": 8,
-  "_note": "Dec 7 16:55Z wave 2 of the December fix pass, posting order: every held December short not already building (B03/B07 run 47856849021, A04/B04 run 47852017850, A24 run 47809219639; A02 re-recorded locally). Gate now includes the one-speaker pitch check (vid1). 8 jobs: FS 13 + other brands ~10 running = room left for posting crons."
+ "mode": "fix",
+ "episodes": [
+  "FS-B07",
+  "FS-A08",
+  "FS-B09",
+  "FS-A11",
+  "FS-B11",
+  "FS-A15",
+  "FS-B16",
+  "FS-B19",
+  "FS-A21",
+  "FS-A24"
+ ],
+ "parallel": 10,
+ "_note": "Dec 7 20:45Z: reworded lines that never passed (GPU dec-1 failures B07 B16 A15 A21 B19 A24 + CPU failures A08 B09 A11 B11), one CPU job each; A04 B04 A05 on the local machine; GPU runs dec-2/dec-3 then January."
 }
