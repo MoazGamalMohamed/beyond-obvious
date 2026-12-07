@@ -1,0 +1,69 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14841.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12354.87it/s]
+[0] E/Mariam: لو نطيت في القطر وهو ماشي… القطر هيسيبني وراه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47488.18it/s]
+     take 1: bad=3 [('لَو', ['dropped A']), ('القَطْر', ['MSA q (Egyptian says a glottal stop)']), ('القَطْر', ['extra vowel A'])] whisper=0.068 unheard=[] lively=20.3
+     take 2: bad=0 [] whisper=0.023 unheard=[] lively=15.5
+     take 3: bad=0 [] whisper=0.068 unheard=[] lively=25.9
+   => BEST bad=0 [] whisper=0.068 (3 takes)
+      say: لو نَطِّيت فِي القطر وِهُوَّ مَاشِي. القطر هَيْسِيبْنِي وَرَاه!
+      heard: لو نطت في القطر وهو ماشي قطر هيسيبني وراه
+      phones: l aʊ n ɔ t i t f ə l a t r uː h uː a m eː ʃ iː a t r a iː s ɪ b n iː ɔ r ɔ
+[1] P/Mohammed: لأ… هتنزلي في نَفْس مكانِك بالظبط!
+     take 1: bad=1 [('لَأ', ['extra vowel E'])] whisper=0.000 unheard=[] lively=14.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: لأ. هَتِنْزِلِي فِي نَفْس مَكَانِك بِالظَّبْط!
+      heard: لا هتنزلي في نفس مكانك بالضبط
+      phones: n a h ɛ t ɪ n z iː l iː f iː l a f s i m ɛ k ɛ n ɪ ɡ b ə l z ɔ p t
+[2] P/Mohammed: عشان إنتي كمان ماشية بسرعة القطر… حتى وإنتي في الهوا.
+     take 1: bad=1 [('القَطْر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.206 unheard=[] lively=14.1
+     take 2: bad=0 [] whisper=0.206 unheard=[] lively=14.2
+     take 3: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.206 unheard=[] lively=16.6
+     take 4: bad=0 [] whisper=0.103 unheard=[] lively=15.6
+     take 5: bad=0 [] whisper=0.206 unheard=[] lively=13.9
+     take 6: bad=0 [] whisper=0.143 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.143 (6 takes)
+      say: عَشَان إِنْتِي كَمَان مَاشْيَة بسرعة القطر. حَتَّى وِإِنْتِي فِي الهَوَا.
+      heard: عشان انت كمان ماشي بسرعة القطر حتى وانت في الهوى
+      phones: a ʃ ɛ n ɪ n t iː k ɛ m eː n m ɛ ʃ j a b s oː r aː t ə l ɔ t r h a d aʊ ɪ n d iː f ɛ l h aʊ
+[3] E/Mariam: طب والأرض؟ دي كمان ماشية بسرعة!
+     take 1: bad=0 [] whisper=0.034 unheard=[] lively=26.2
+     take 2: bad=0 [] whisper=0.034 unheard=[] lively=26.8
+   => BEST bad=0 [] whisper=0.034 (2 takes)
+      say: طَب وِالأَرْض؟ دِي كَمَان مَاشْيَة بِسُرْعَة!
+      heard: طب والأرض دي كمان ماشي بسرعة
+      phones: d a b u l ɔ r d dʒ i k e m e n m a ʃ j e b s u r a
+[4] P/Mohammed: الأرض بتجري حوالين الشمس… تلاتين كيلو في كل لحظة!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.8
+     take 2: bad=1 [('بِتِجْرِي', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=15.4
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: الأَرْض بتجري حَوَالِين الشَّمْس. تَلَاتِين كِيلُو فِي كُلّ لَحْظَة!
+      heard: الأرض بتجري حوالين الشمس 30 كيلو في كل لحظة
+      phones: e l a r d u p t e ɡ r i h aʊ e l i n ʃ e m s t e l e t iː n k iː l uː f iː k u l l u l a x z a
+[5] E/Mariam: تلاتين كيلو؟! يبقى أنا لفيت مصر وأنا قاعدة!
+     take 1: bad=5 [('تَلَاتِين', ['dropped A']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('لَفِّيت', ['dropped A']), ('وِأَنَا', ['dropped A']), ('قَاعْدَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.433 unheard=['تلاتين', 'كيلو'] lively=25.0
+     take 2: bad=1 [('لَفِّيت', ['dropped A'])] whisper=0.031 unheard=[] lively=33.9
+     take 3: bad=1 [('أَنَا', ['dropped A'])] whisper=0.031 unheard=[] lively=22.5
+     take 4: bad=5 [('تَلَاتِين', ['dropped A']), ('يِبْقَى', ['I->A (unclear)']), ('أَنَا', ['dropped A']), ('لَفِّيت', ['dropped A']), ('وِأَنَا', ['dropped A'])] whisper=0.031 unheard=[] lively=25.9
+     take 5: bad=3 [('تَلَاتِين', ['dropped A']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('لَفِّيت', ['dropped A'])] whisper=0.216 unheard=['لفيت'] lively=24.2
+     take 6: bad=0 [] whisper=0.031 unheard=[] lively=18.7
+     take 7: bad=1 [('أَنَا', ['dropped A'])] whisper=0.031 unheard=[] lively=19.3
+     take 8: bad=4 [('تَلَاتِين', ['dropped A']), ('أَنَا', ['dropped A']), ('وِأَنَا', ['dropped A']), ('قَاعْدَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.031 unheard=[] lively=21.0
+   => BEST bad=0 [] whisper=0.031 (8 takes)
+      say: تلاتين كيلو؟ يبقى أنا لَفِّيت مَصْر وِأَنَا قَاعْدَة!
+      heard: 30 كيلو يبقى أنا لفت مصر وأنا قعدة
+      phones: t a r a t iː ŋ k iː l uː j i b a n a l a f i t m a s r uː ʔ a n ʔ aː d a
+TOTAL dur 18.87 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37770.47it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | نطيت@0.27 | في@0.71 | القطر@0.71 | وهو@0.95 | ماشي@1.21 | القطر@1.57 | هيسيبني@1.91 | وراه!@2.25
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | لأ@0.00 | هتنزلي@0.20 | في@0.98 | نَفْس@1.10 | مكانِك@1.34 | بالظبط!@1.78
+l2 cut 0.20s flow=live nbad=0 pauses=0 | عشان@0.00 | إنتي@0.35 | كمان@0.65 | ماشية@1.03 | بسرعة@1.37 | القطر@1.79 | حتى@2.31 | وإنتي@2.93 | في@3.25 | الهوا.@3.37
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والأرض؟@0.20 | دي@0.64 | كمان@0.90 | ماشية@1.12 | بسرعة!@1.38
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | الأرض@0.00 | بتجري@0.54 | حوالين@0.90 | الشمس@1.26 | تلاتين@1.74 | كيلو@2.38 | في@2.88 | كل@3.06 | لحظة!@3.40
+l5 cut 0.00s flow=live nbad=0 pauses=0 | تلاتين@0.00 | كيلو؟!@0.32 | يبقى@0.84 | أنا@1.10 | لفيت@1.16 | مصر@1.44 | وأنا@1.74 | قاعدة!@1.98
+[FS/FS-A37] 19.84s 1190 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A37/FS-A37.mp4
