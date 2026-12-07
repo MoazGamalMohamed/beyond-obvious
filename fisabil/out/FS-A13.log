@@ -141,3 +141,83 @@ loading VoiceTut + Whisper + phoneme model...
       heard: إزاي ده دور العشر
       phones: e z z e d a q d[ u r ɯ l a ʃ i r
 TOTAL dur 20.04 s | lines with vowel issues: 1 | worst whisper 0.25
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4879.42it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  71%|███████▏  | 376/527 [00:00<00:00, 3756.08it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4803.00it/s]
+[0] E/Mariam: لو كنت نملة… ونطيت من الدور العاشر؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25413.12it/s]
+     take 1: bad=0 [] whisper=0.030 unheard=[] lively=21.2
+     take 2: bad=1 [('العَاشِر', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=16.3
+     take 3: bad=2 [('لَو', ['dropped A']), ('العَاشِر', ['dropped I*', 'article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=22.1
+     take 4: bad=0 [] whisper=0.030 unheard=[] lively=14.9
+   => BEST bad=0 [] whisper=0.03 (4 takes)
+      say: لَو كُنْت نَمْلَة. وِنَطِّيت مِن الدُّور العَاشِر؟
+      heard: لو كنت نملة ونطيت من الدور العشر
+      phones: l aʊ k u n t[ n a m b l u n ɔ t[ i t m i n ɯ d u r e l aː ʃ e r
+[1] P/Mohammed: هتنزل على الأرض… وتقوم تمشي عادي.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=16.6
+     take 2: bad=1 [('وِتْقُوم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=1 [('وِتْقُوم', ['extra vowel U'])] whisper=0.000 unheard=[] lively=17.4
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=18.0
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: هَتِنْزِل عَلَى الأرض. وِتْءُوم تمشي عَادِي.
+      heard: هتنزل على الأرض وتقوم تمشي عادي
+      phones: h ɛ t ɪ n z i l a l ə l ɔ r d y t uː m t ɪ m ʃ i h aɪ d iː
+[2] E/Mariam: إزاي؟! ده الدور العاشر!
+     take 1: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=23.4
+     take 2: bad=1 [('دَه', ['dropped A'])] whisper=0.050 unheard=[] lively=24.5
+     take 3: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=21.4
+     take 4: bad=1 [('دَه', ['dropped A'])] whisper=0.100 unheard=[] lively=23.7
+     take 5: bad=2 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=18.5
+     take 6: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=23.2
+     take 7: bad=3 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=23.1
+     take 8: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.250 unheard=[] lively=20.5
+   => BEST bad=1 [(1, 'دَه', ['dropped A'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: إِزَّاي؟ دَه الدور العَاشِر!
+      heard: إزاي؟ ده الدور العشر
+      phones: e z z e d ɔ q b ʊ r ə l aɪ ʃ ə r
+[5] E/Mariam: يعني النملة بتنزل من الدور العاشر عادي… وأنا بتعب من السلم؟!
+     take 1: bad=3 [('النَّمْلَة', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*', 'article il- not said (ال dropped)']), ('بَتْعَب', ['dropped A'])] whisper=0.018 unheard=[] lively=14.0
+     take 2: bad=0 [] whisper=0.018 unheard=[] lively=13.9
+     take 3: bad=0 [] whisper=0.018 unheard=[] lively=14.4
+   => BEST bad=0 [] whisper=0.018 (3 takes)
+      say: يَعْنِي النملة بِتِنْزِل مِن الدُّور العاشر عَادِي. وِأَنَا بتعب مِن السِّلِّم؟
+      heard: يعني النملة بتنزل من الدور العشر عادي وأنا بتعب من السلم
+      phones: j aː n i n n a m l a b i t ɪ n z i l m i n ʉ d u r i l aː ʃ ə r a d i w ʔ a n a b a t a b m ə n n i s s i l l i m
+TOTAL dur 18.84 s | lines with vowel issues: 1 | worst whisper 0.08
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5229.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4046.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4679.30it/s]
+[2] E/Mariam: إزاي؟! ده الدور العاشر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20488.07it/s]
+     take 1: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=19.1
+     take 2: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=27.0
+     take 3: bad=3 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=21.2
+     take 4: bad=2 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=25.8
+     take 5: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=17.4
+     take 6: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=25.0
+     take 7: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=28.6
+     take 8: bad=2 [('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*'])] whisper=0.050 unheard=[] lively=18.9
+   => BEST bad=1 [(2, 'الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: إِزَّاي؟ ده الدور العَاشِر!
+      heard: إزاي؟ ده الدور العاشر
+      phones: i z z e d a d[ u r i l a ʃ ə r
+TOTAL dur 18.76 s | lines with vowel issues: 1 | worst whisper 0.08
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5441.12it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 462/527 [00:00<00:00, 4618.74it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4625.73it/s]
+[2] E/Mariam: إزاي؟! ده الدور العاشر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21613.29it/s]
+     take 1: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=21.4
+     take 2: bad=2 [('إِزَّاي', ['dropped I']), ('دَه', ['dropped A'])] whisper=0.000 unheard=[] lively=21.5
+     take 3: bad=2 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.400 unheard=['ازاي'] lively=21.7
+     take 4: bad=2 [('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*'])] whisper=0.050 unheard=[] lively=22.3
+     take 5: bad=2 [('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*'])] whisper=0.000 unheard=[] lively=25.1
+     take 6: bad=1 [('دَه', ['dropped A'])] whisper=0.050 unheard=[] lively=28.0
+     take 7: bad=2 [('إِزَّاي', ['I->E']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=25.4
+     take 8: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=26.5
+   => BEST bad=1 [(1, 'دَه', ['dropped A'])] whisper=0.05 (8 takes)  <-- CHECK
+      say: إزاي؟ دَه الدور العاشر!
+      heard: إزاي؟ ده الدور العشر
+      phones: ɪ z e d ɔ d uː r ɨ l aɪ ʃ ə r
+TOTAL dur 18.84 s | lines with vowel issues: 1 | worst whisper 0.08
