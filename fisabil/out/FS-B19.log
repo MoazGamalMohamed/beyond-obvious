@@ -158,3 +158,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بصحى قبل المنبي بشوية كل يوم
       phones: b a s ħ a ʔ a b l i l m u n a b i b i ʃ uː a j k u l l i j uː m
 TOTAL dur 18.67 s | lines with vowel issues: 1 | worst whisper 0.085
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5083.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 417/527 [00:00<00:00, 4169.31it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5049.44it/s]
+[0] E/Mariam: كل يوم بصحى… وبعدين الموبايل بيرن!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12157.24it/s]
+     take 1: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=23.7
+     take 2: bad=1 [('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.231 unheard=['بيرن'] lively=15.0
+     take 3: bad=3 [('كُلّ', ['extra vowel I']), ('المُوبَايِل', ['article l not said (ال dropped)']), ('بِيْرِنّ', ['dropped I', 'extra vowel A'])] whisper=0.169 unheard=[] lively=22.0
+     take 4: bad=1 [('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.169 unheard=[] lively=23.9
+     take 5: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=28.4
+     take 6: bad=3 [('كُلّ', ['extra vowel I']), ('المُوبَايِل', ['article l not said (ال dropped)']), ('بِيْرِنّ', ['dropped I'])] whisper=0.210 unheard=['بيرن'] lively=20.4
+     take 7: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.200 unheard=[] lively=21.2
+     take 8: bad=1 [('المُوبَايِل', ['extra vowel A'])] whisper=0.031 unheard=[] lively=19.7
+   => BEST bad=1 [(4, 'المُوبَايِل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.062 (8 takes)  <-- CHECK
+      say: كل يوم بَصْحَى. وبعدين المُوبَايِل بيرن!
+      heard: كل يوم بصحة وبعدين الموبايل برن
+      phones: k u l l i u m b a s ħ a u b a d i n b u b a i l b i ɾ i n
+TOTAL dur 18.86 s | lines with vowel issues: 1 | worst whisper 0.085
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5528.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 454/527 [00:00<00:00, 4539.50it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5104.56it/s]
+[0] E/Mariam: كل يوم بصحى… وبعدين الموبايل بيرن!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15114.61it/s]
+     take 1: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)'])] whisper=0.169 unheard=[] lively=22.7
+     take 2: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=19.9
+     take 3: bad=3 [('كُلّ', ['extra vowel I']), ('المُوبَايِل', ['article il- not said (ال dropped)']), ('بِيْرِنّ', ['dropped I'])] whisper=0.031 unheard=[] lively=21.0
+     take 4: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=23.3
+     take 5: bad=2 [('كُلّ', ['extra vowel I']), ('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['بيرن'] lively=24.3
+     take 6: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.169 unheard=[] lively=17.7
+     take 7: bad=1 [('المُوبَايِل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.169 unheard=[] lively=22.9
+     take 8: bad=1 [('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=23.0
+   => BEST bad=1 [(4, 'المُوبَايِل', ['article il- not said (ال dropped)'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: كل يوم بَصْحَى. وِبَعْدِين المُوبَايِل بيرن!
+      heard: كل يوم بصحة وبعدين الموبايل بيرن
+      phones: k u l j u m b a s u b aː d i n l b u b a j i l b i ɹ i n
+TOTAL dur 18.79 s | lines with vowel issues: 1 | worst whisper 0.085
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5568.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 399/527 [00:00<00:00, 3976.53it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4843.21it/s]
+[0] E/Mariam: كل يوم بصحى… وبعدين الموبايل بيرن!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25208.15it/s]
+     take 1: bad=2 [('المُوبَايِل', ['article il- not said (ال dropped)']), ('بِيْرِنّ', ['dropped I'])] whisper=0.210 unheard=['بيرن'] lively=21.2
+     take 2: bad=2 [('كُلّ', ['extra vowel e']), ('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.031 unheard=[] lively=17.0
+     take 3: bad=1 [('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.031 unheard=[] lively=17.5
+     take 4: bad=2 [('المُوبَايِل', ['article l not said (ال dropped)']), ('بِيْرِنّ', ['dropped I'])] whisper=0.210 unheard=['بيرن'] lively=16.7
+     take 5: bad=2 [('كُلّ', ['dropped U']), ('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.031 unheard=[] lively=22.4
+     take 6: bad=1 [('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.169 unheard=[] lively=20.5
+     take 7: bad=2 [('كُلّ', ['extra vowel I']), ('المُوبَايِل', ['article il- not said (ال dropped)'])] whisper=0.062 unheard=[] lively=25.9
+     take 8: bad=1 [('المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=23.4
+   => BEST bad=1 [(4, 'المُوبَايِل', ['article l not said (ال dropped)'])] whisper=0.062 (8 takes)  <-- CHECK
+      say: كل يوم بَصْحَى. وِبَعْدِين المُوبَايِل بِيْرِنّ!
+      heard: كل يوم بصحة وبعدين الموبايل برن
+      phones: k u l l i j u m b a s ħ a w u b a d i n ə n m u b a l b e r i n
+TOTAL dur 18.86 s | lines with vowel issues: 1 | worst whisper 0.085

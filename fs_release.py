@@ -166,9 +166,11 @@ def release_youtube(ver, now):
         state = json.load(open(st))
         for c in ver:
             vid = state["uploaded"].get(c + ".mp4")
-            if vid and c in held and held[c].get("id") != vid:
-                held[c]["replaced_by"] = vid
-                held[c]["sha"] = shas.get(c)
+            # a short uploaded for the first time (no older held upload) is recorded too: without this entry the
+            # next --yt run took its fresh, scheduled upload for an old held one and uploaded it AGAIN (A11, A12 Dec 7)
+            if vid and c in shas and held.get(c, {}).get("id") != vid:
+                held.setdefault(c, {})["replaced_by"] = vid
+                held[c]["sha"] = shas[c]
         json.dump(held, open(hp, "w"), indent=1)
 
 

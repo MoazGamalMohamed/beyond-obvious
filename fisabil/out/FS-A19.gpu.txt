@@ -1,0 +1,24 @@
+  [FS-A19] line 3: slip-prone word 'شبه' (failed 67% of 24 takes) - consider rewording
+[FS-A19] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 621.53it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10851.55it/s]
+   rescore line 2: 0 -> 1 [('voice', ["voice drift 0.14-0.45 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])]
+[FS-A19] re-voicing only lines [2]
+  $ fisabil_vo.py FS-A19 12 2
+   line 0 E: vowels OK | words 0.0 | lively 23.2 | 2.01s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.97s
+   line 2 E: vowels OK | words 0.095 | lively 31.4 | 1.92s
+   line 3 P: vowels OK | words 0.024 | lively 15.5 | 3.53s
+   line 4 P: vowels OK | words 0.02 | lively 13.3 | 4.51s
+   line 5 E: vowels OK | words 0.0 | lively 18.6 | 2.29s
+  $ fs_words.py FS-A19
+[FS-A19] lines [2, 5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A19 12 2,5
+   line 0 E: vowels OK | words 0.0 | lively 23.2 | 2.01s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.97s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.92s
+   line 3 P: vowels OK | words 0.024 | lively 15.5 | 3.53s
+   line 4 P: vowels OK | words 0.02 | lively 13.3 | 4.51s
+   line 5 E: vowels OK | words 0.0 | lively 12.9 | 2.28s
+  $ fs_words.py FS-A19
+[FS-A19] voice verified (all lines pass the gate) in 24.6 min

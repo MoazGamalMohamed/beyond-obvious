@@ -1,0 +1,31 @@
+[FS-B14] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 993.05it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13196.49it/s]
+[FS-B14] re-voicing only lines [1]
+  $ fisabil_vo.py FS-B14 12 1
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.79s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 2.37s
+   line 2 P: vowels OK | words 0.0 | lively 14.8 | 3.51s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.54s
+   line 4 P: vowels OK | words 0.0 | lively 16.1 | 4.7s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 3.61s
+  $ fs_words.py FS-B14
+[FS-B14] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B14 12 4
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.85s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 2.13s
+   line 2 P: vowels OK | words 0.0 | lively 14.8 | 3.66s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.54s
+   line 4 P: vowels OK | words 0.0 | lively 19.1 | 4.83s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 3.63s
+  $ fs_words.py FS-B14
+[FS-B14] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B14 12 4
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.85s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 2.13s
+   line 2 P: vowels OK | words 0.0 | lively 14.8 | 3.66s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.54s
+   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.84s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 3.63s
+  $ fs_words.py FS-B14
+[FS-B14] REFUSING TO RENDER: line 4: pause problem: in-phrase 0.34 s after «بس»

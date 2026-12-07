@@ -590,3 +590,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
 [0] E/Mariam: إيه الصوت ده؟! لأ لأ… ده مش أنا!
 Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15657.83it/s]
      take 1: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.729 unheard=['الصوت'] lively=21.5
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15142.42it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13219.93it/s]
+[0] E/Mariam: إيه الصوت ده؟! لأ لأ… ده مش أنا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 56463.83it/s]
+     take 1: bad=4 [('الصُّوت', ['dropped U']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A']), ('voice', ["voice drift 0.23-0.42 s at 97 Hz = 0.47x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.550 unheard=['الصوت'] lively=35.2
+     take 2: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.514 unheard=['الصوت'] lively=21.7
+     take 3: bad=4 [('الصُّوت', ['dropped U']), ('لَأ', ['dropped A']), ('دَه', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.550 unheard=['الصوت'] lively=21.0
+     take 4: bad=4 [('الصُّوت', ['dropped U']), ('دَه', ['dropped A']), ('لَأ', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=23.0
+     take 5: bad=3 [('الصُّوت', ['dropped U']), ('دَه', ['interdental th/dh (not Egyptian)']), ('مِش', ['dropped I'])] whisper=0.371 unheard=['الصوت'] lively=22.7
+     take 6: bad=0 [] whisper=0.514 unheard=['الصوت'] lively=20.7
+     take 7: bad=1 [('لَأ', ['dropped A'])] whisper=0.407 unheard=['الصوت'] lively=20.1
+     take 8: bad=2 [('الصُّوت', ['dropped U']), ('لَأ', ['dropped A'])] whisper=0.000 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.514 (8 takes)  <-- CHECK
+      say: إِيه الصُّوت ده؟ لَأ لأ. ده مش أنا!
+      heard: السود ده لا لا ده مش أنا
+      phones: i s s u d a l a ʔ l a d a m i ʃ a n a
+TOTAL dur 16.83 s | lines with vowel issues: 0 | worst whisper 0.514
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14813.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12647.98it/s]
+[0] E/Mariam: إيه الصوت ده؟! لأ لأ… ده مش أنا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40064.54it/s]
+     take 1: bad=4 [('إِيه', ['dropped I']), ('الصُّوت', ['dropped U']), ('دَه', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.214 unheard=[] lively=25.6
+     take 2: bad=3 [('دَه', ['dropped A']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.407 unheard=['الصوت'] lively=25.3
+     take 3: bad=3 [('الصُّوت', ['dropped U']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.550 unheard=['الصوت'] lively=14.1
+     take 4: bad=1 [('لَأ', ['dropped A'])] whisper=0.071 unheard=[] lively=23.3
+     take 5: bad=2 [('إِيه', ['dropped I']), ('الصُّوت', ['dropped U'])] whisper=0.586 unheard=['الصوت'] lively=20.8
+     take 6: bad=0 [] whisper=0.514 unheard=['الصوت'] lively=15.3
+     take 7: bad=1 [('لَأ', ['dropped A'])] whisper=0.036 unheard=[] lively=10.7
+     take 8: bad=2 [('لَأ', ['dropped A']), ('أَنَا', ['dropped A'])] whisper=0.407 unheard=['الصوت'] lively=26.0
+   => BEST bad=0 [] whisper=0.514 (8 takes)  <-- CHECK
+      say: إيه الصُّوت ده؟ لَأ لَأ. ده مِش أَنَا!
+      heard: السود ده؟ لا لا ده مش أنا
+      phones: ʔ i s s u d a l a l a d a m i ʃ ʔ a n a
+TOTAL dur 16.81 s | lines with vowel issues: 0 | worst whisper 0.514
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12428.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12284.02it/s]
+[0] E/Mariam: إيه الصوت ده؟! لأ لأ… ده مش أنا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35882.75it/s]
+     take 1: bad=3 [('لَأ', ['dropped A']), ('مِش', ['dropped I']), ('voice', ["voice drift 0.99-1.72 s at 136 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=1.121 unheard=['الصوت'] lively=25.2
+     take 2: bad=3 [('الصُّوت', ['dropped U']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.214 unheard=[] lively=19.6
+     take 3: bad=3 [('لَأ', ['dropped A']), ('لَأ', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.729 unheard=['الصوت'] lively=19.8
+     take 4: bad=1 [('الصُّوت', ['dropped U'])] whisper=0.621 unheard=['الصوت'] lively=25.4
+     take 5: bad=3 [('لَأ', ['dropped A']), ('لَأ', ['dropped A']), ('voice', ["voice drift 0.44-0.96 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.443 unheard=['الصوت'] lively=25.8
+     take 6: bad=1 [('الصُّوت', ['dropped U'])] whisper=0.371 unheard=['الصوت'] lively=21.4
+     take 7: bad=2 [('لَأ', ['dropped A']), ('لَأ', ['dropped A'])] whisper=0.729 unheard=['الصوت'] lively=22.3
+     take 8: bad=4 [('إِيه', ['dropped I']), ('لَأ', ['dropped A']), ('لَأ', ['dropped A']), ('voice', ["voice drift 1.05-1.69 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.871 unheard=['الصوت'] lively=32.2
+   => BEST bad=1 [(1, 'الصُّوت', ['dropped U'])] whisper=0.371 (8 takes)  <-- CHECK
+      say: إيه الصوت ده؟ لَأ لأ. دَه مِش أنا!
+      heard: إيه الصد ده؟ لا لا ده مش أنا
+      phones: ʔ i s s d a l a ʔ l a ʔ d a m i ʃ a n
+TOTAL dur 16.71 s | lines with vowel issues: 1 | worst whisper 0.371

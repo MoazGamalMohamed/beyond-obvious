@@ -711,3 +711,74 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: فيها ملح كتير والكلية بتشيله بمية من جسمك
       phones: f eː h m ɛ l h ɛ k t iː r w i l k e l j a b i tʃ iː l uː b ə m aɪ j a m ɪ n ɡ ɪ s m a k
 TOTAL dur 15.35 s | lines with vowel issues: 2 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12008.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12750.48it/s]
+[1] P/Mohammed: لأ! مَيَّة البحر بتزوّد العطش… مش بتشيله.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46876.08it/s]
+     take 1: bad=3 [('مَيِّت', ['construct: final t not said']), ('البَحْر', ['extra vowel A']), ('بِتْزَوِّد', ['dropped I'])] whisper=0.029 unheard=[] lively=12.4
+     take 2: bad=3 [('مَيِّت', ['construct: final t not said']), ('بِتْزَوِّد', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=15.3
+     take 3: bad=2 [('مَيِّت', ['said light (1.04 x plain a, needs <= 0.85): heavy letter not heard']), ('بِتْزَوِّد', ['dropped I'])] whisper=0.029 unheard=[] lively=14.5
+     take 4: bad=2 [('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['A->U'])] whisper=0.000 unheard=[] lively=16.5
+     take 5: bad=3 [('مَيِّت', ['said light (1.05 x plain a, needs <= 0.85): heavy letter not heard']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['A->U'])] whisper=0.000 unheard=[] lively=14.5
+     take 6: bad=2 [('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['A->U', 'article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=14.7
+     take 7: bad=1 [('بِتْزَوِّد', ['dropped I'])] whisper=0.000 unheard=[] lively=13.6
+     take 8: bad=3 [('البَحْر', ['extra vowel A']), ('بِتْزَوِّد', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=17.0
+   => BEST bad=1 [(3, 'بِتْزَوِّد', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لأ! مية البحر بتزود العطش. مِش بتشيله.
+      heard: لا مية البحر بتزود العطش مش بتشيله
+      phones: l ɛ m a j i t a l b a x r u b i d z a u d u l aː t o ʃ m i ʃ b e tʃ iː l u
+[2] E/Mariam: إزاي؟ ما هي مَيَّة زي أي مَيَّة!
+     take 1: bad=0 [] whisper=0.083 unheard=[] lively=20.3
+     take 2: bad=2 [('إِزَّاي', ['dropped I']), ('هِيَّ', ['dropped I'])] whisper=0.592 unheard=['ازاي'] lively=18.7
+     take 3: bad=3 [('إِزَّاي', ['dropped I', 'dropped A']), ('هِيَّ', ['dropped I']), ('voice', ["voice drift 0.18-0.47 s at 103 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.592 unheard=['ازاي'] lively=25.4
+     take 4: bad=2 [('إِزَّاي', ['dropped I', 'dropped A']), ('مَيَّة', ['said light (1.15 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.508 unheard=['ازاي'] lively=22.3
+     take 5: bad=0 [] whisper=0.083 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.083 (5 takes)
+      say: إِزَّاي؟ مَا هِيَّ مية زَيّ أَيّ مية!
+      heard: إزاي؟ ما هي مي زي أي مي؟
+      phones: i z z a m a h i j a m a z a j ʔ a m a
+[3] P/Mohammed: فيها ملح كتير… والكلية بتاخد مَيَّة من جسمِك عشان تشيله.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.0
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: فِيهَا مَلْح كِتِير. وِالكِلْيَة بِتَاخُد مية مِن جِسْمِك عَشَان تِشِيلُه.
+      heard: فيها ملح كتير والكلية بتاخد مية من جسمك عشان تشيله
+      phones: f iː h ɛ m ɛ l h e k i t iː r w i l k e l i a b i t eː x u d m aɪ j e m i ŋ ɡ e s m e k a ʃ ɛ n t i ʃ iː l u
+TOTAL dur 16.67 s | lines with vowel issues: 1 | worst whisper 0.083
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 18660.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12364.27it/s]
+[1] P/Mohammed: لأ! مَيَّة البحر بتزوّد العطش… مش بتشيله.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34880.55it/s]
+     take 1: bad=3 [('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['article l not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=15.0
+     take 2: bad=2 [('البَحْر', ['extra vowel A']), ('بِتْزَوِّد', ['dropped I'])] whisper=0.029 unheard=[] lively=15.5
+     take 3: bad=3 [('مَيِّت', ['said light (1.11 x plain a, needs <= 0.85): heavy letter not heard']), ('بِتْزَوِّد', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=15.6
+     take 4: bad=4 [('مَيِّت', ['said light (0.92 x plain a, needs <= 0.85): heavy letter not heard']), ('البَحْر', ['extra vowel A']), ('بِتْزَوِّد', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=12.7
+     take 5: bad=2 [('مَيِّت', ['said light (1.20 x plain a, needs <= 0.85): heavy letter not heard']), ('بِتْزَوِّد', ['dropped I'])] whisper=0.029 unheard=[] lively=16.2
+     take 6: bad=3 [('البَحْر', ['article l not said (ال dropped)']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=37.4
+     take 7: bad=3 [('مَيِّت', ['said light (1.08 x plain a, needs <= 0.85): heavy letter not heard']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['A->U'])] whisper=0.000 unheard=[] lively=19.0
+     take 8: bad=2 [('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.2
+   => BEST bad=2 [(1, 'مَيِّت', ['said light (1.20 x plain a, needs <= 0.85): heavy letter not heard']), (3, 'بِتْزَوِّد', ['dropped I'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: لَأ! مَيِّت البحر بِتْزَوِّد العَطَش. مش بِتْشِيلُه.
+      heard: لا ميت البحر بتزود العطش مش بتشيله
+      phones: l e m a j e t a l b a x r b i d z a u d a l a t o ʃ m i ʒ b i tʃ iː l u
+TOTAL dur 16.69 s | lines with vowel issues: 1 | worst whisper 0.083
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12025.88it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12612.97it/s]
+[1] P/Mohammed: لأ! مَيَّة البحر بتزوّد العطش… مش بتشيله.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46113.96it/s]
+     take 1: bad=3 [('مَيِّت', ['said light (0.92 x plain a, needs <= 0.85): heavy letter not heard']), ('البَحْر', ['extra vowel A']), ('بِتْزَوِّد', ['dropped I'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=3 [('مَيِّت', ['construct: final t not said']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=34.6
+     take 3: bad=2 [('مَيِّت', ['said light (1.32 x plain a, needs <= 0.85): heavy letter not heard']), ('بِتْزَوِّد', ['dropped I'])] whisper=0.029 unheard=[] lively=14.1
+     take 4: bad=5 [('مَيِّت', ['said light (1.10 x plain a, needs <= 0.85): heavy letter not heard']), ('البَحْر', ['extra vowel A']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['A->U']), ('مِش', ['I->U (unclear)'])] whisper=0.029 unheard=[] lively=15.3
+     take 5: bad=4 [('مَيِّت', ['said light (1.09 x plain a, needs <= 0.85): heavy letter not heard']), ('البَحْر', ['extra vowel A']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['dropped A*'])] whisper=0.000 unheard=[] lively=18.0
+     take 6: bad=3 [('مَيِّت', ['said light (1.15 x plain a, needs <= 0.85): heavy letter not heard']), ('بِتْزَوِّد', ['dropped I']), ('بِتْشِيلُه', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.1
+     take 7: bad=3 [('مَيِّت', ['A->U']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['dropped A*'])] whisper=0.029 unheard=[] lively=15.0
+     take 8: bad=3 [('مَيِّت', ['construct: final t not said']), ('بِتْزَوِّد', ['dropped I']), ('العَطَش', ['A->U'])] whisper=0.000 unheard=[] lively=16.5
+   => BEST bad=2 [(1, 'مَيِّت', ['said light (1.32 x plain a, needs <= 0.85): heavy letter not heard']), (3, 'بِتْزَوِّد', ['dropped I'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: لأ! مَيْيِت البحر بتزود العَطَش. مش بِتْشِيلُه.
+      heard: لا ميت البحر بتزود العطش مش بتشيله
+      phones: l a m a j e t a l b a x r b i d z a u d ə l a t o ʃ m i ʒ b i tʃ iː l u
+TOTAL dur 16.76 s | lines with vowel issues: 1 | worst whisper 0.083

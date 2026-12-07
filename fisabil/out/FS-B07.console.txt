@@ -1,31 +1,17 @@
 [FS-B07] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28648.51it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23097.71it/s]
 [FS-B07] re-voicing only lines [0]
   $ fisabil_vo.py FS-B07 8 0
-   line 0 E: vowels [[5, 'الحَلَّة', ['article l not said (ال dropped)']]] | words 0.067 | lively 29.4 | 2.16s
+   line 0 E: vowels OK | words 0.05 | lively 21.0 | 1.91s
    line 1 P: vowels OK | words 0.0 | lively 33.9 | 2.68s
    line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.85s
    line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.21s
    line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
    line 5 P: vowels OK | words 0.0 | lively 14.5 | 2.65s
    line 6 E: vowels OK | words 0.043 | lively 15.1 | 2.04s
-[FS-B07] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-B07 8 0
-   line 0 E: vowels [[2, 'الفِشَار', ['interdental th/dh (not Egyptian)', 'I->A (unclear)', 'article il- not said (ال dropped)']]] | words 0.067 | lively 23.1 | 2.16s
-   line 1 P: vowels OK | words 0.0 | lively 33.9 | 2.68s
-   line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.85s
-   line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.21s
-   line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
-   line 5 P: vowels OK | words 0.0 | lively 14.5 | 2.65s
-   line 6 E: vowels OK | words 0.043 | lively 15.1 | 2.04s
-[FS-B07] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-B07 8 0
-   line 0 E: vowels [[2, 'الفِشَار', ['article l not said (ال dropped)', 'extra vowel O']], [3, 'بِيْفَرْقَع', ['interdental th/dh (not Egyptian)']]] | words 0.033 | lively 28.7 | 2.16s
-   line 1 P: vowels OK | words 0.0 | lively 33.9 | 2.68s
-   line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.85s
-   line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.21s
-   line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
-   line 5 P: vowels OK | words 0.0 | lively 14.5 | 2.65s
-   line 6 E: vowels OK | words 0.043 | lively 15.1 | 2.04s
-[FS-B07] lines [0] not clean yet -> stop
-[FS-B07] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B07 fix
+  $ fs_words.py FS-B07
+  $ fs_story.py FS-B07 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4
+  $ fs_story.py FS-B07 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/cover.png
+  $ fs_story.py FS-B07 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/qa_sheet.png
+[FS-B07] QA: 21.8s, -15.0 LUFS
+[FS-B07] done in 18.1 min

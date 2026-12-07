@@ -193,3 +193,27 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يا لهوي الفشر بيفرقع في الحلة
       phones: j a l a h uː ʔ i s a s ɔ r b iː θ a r ʔ a s a l ħ a l l a
 TOTAL dur 19.53 s | lines with vowel issues: 1 | worst whisper 0.083
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5472.94it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 416/527 [00:00<00:00, 4147.81it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4804.73it/s]
+[0] E/Mariam: يا لهوي! الحلة بتفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25993.70it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.16-0.66 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.050 unheard=[] lively=27.5
+     take 2: bad=3 [('لَهْوِي', ['dropped A']), ('الحَلَّة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.20-0.63 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=18.4
+     take 4: bad=0 [] whisper=0.050 unheard=[] lively=21.0
+   => BEST bad=0 [] whisper=0.05 (4 takes)
+      say: يَا لَهْوِي! الحَلَّة بتفرقع!
+      heard: يا لهوي الحل بتفرقع
+      phones: iː a l a h a l ħ a l a b t f a r ʔ aː
+TOTAL dur 19.28 s | lines with vowel issues: 0 | worst whisper 0.083
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25546.00it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | لهوي!@0.14 | الحلة@0.64 | بتفرقع!@1.12
+l1 cut 0.00s flow=live nbad=0 pauses=0 | كل@0.00 | حباية@0.25 | فشار@0.77 | فيها@1.49 | مَيَّة@1.71 | محبوسة.@1.89
+l2 cut 0.41s flow=live nbad=0 pauses=0 | لما@0.00 | تسخن@0.24 | تعمل@0.62 | بخار@0.94 | والحباية@1.39 | مقفولة،@2.12 | فالضغط@2.68 | يوصل@3.16 | تسع@3.46 | مرات@3.76 | ضغط@4.08 | الجو.@4.40
+l3 cut 0.06s flow=live nbad=0 pauses=0 | وبعدين@0.00 | تفرقع،@0.64 | والنشا@1.30 | ينفش@1.82 | زي@2.18 | الإسفنج.@2.48
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والحباية@0.26 | اللي@0.82 | مبتفرقعش؟@1.06
+l5 cut 0.00s flow=live nbad=0 pauses=0 | فيها@0.00 | شرخ@0.30 | البخار@0.77 | هرب@1.45 | منها@1.73 | بدري.@2.03
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.70 | وارتاحت!@1.22
+[FS/FS-B07] 21.79s 1307 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4

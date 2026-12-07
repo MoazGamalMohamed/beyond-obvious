@@ -1,31 +1,21 @@
-  [FS-A15] line 0: slip-prone word 'هنزل' (failed 67% of 27 takes) - consider rewording
-  [FS-A15] line 0: slip-prone word 'لأعمق' (failed 79% of 24 takes) - consider rewording
-  [FS-A15] line 3: slip-prone word 'أعمق' (failed 62% of 16 takes) - consider rewording
+  [FS-A15] line 0: slip-prone word 'لأعمق' (failed 68% of 84 takes) - consider rewording
+  [FS-A15] line 3: slip-prone word 'أعمق' (failed 77% of 13 takes) - consider rewording
+  [FS-A15] line 5: slip-prone word 'هعوم' (failed 86% of 29 takes) - consider rewording
 [FS-A15] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37013.44it/s]
-[FS-A15] re-voicing only lines [0, 5]
-  $ fisabil_vo.py FS-A15 8 0,5
-   line 0 E: vowels [[5, 'هَعُوم', ['dropped A']]] | words 0.0 | lively 20.8 | 2.28s
-   line 1 P: vowels OK | words 0.0 | lively 19.8 | 3.38s
-   line 2 E: vowels OK | words 0.0 | lively 14.2 | 2.02s
-   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.47s
-   line 4 P: vowels OK | words 0.1 | lively 14.3 | 4.06s
-   line 5 E: vowels OK | words 0.087 | lively 23.8 | 2.0s
-[FS-A15] lines [0] not clean yet -> another round
+   rescore line 0 words: 0.21 -> 0.151
+   line 0: not heard ['هعوم']
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18989.69it/s]
+[FS-A15] re-voicing only lines [0]
   $ fisabil_vo.py FS-A15 8 0
-   line 0 E: vowels [[1, 'لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.061 | lively 25.1 | 2.28s
+   line 0 E: vowels OK | words 0.0 | lively 21.2 | 2.16s
    line 1 P: vowels OK | words 0.0 | lively 19.8 | 3.38s
    line 2 E: vowels OK | words 0.0 | lively 14.2 | 2.02s
    line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.47s
    line 4 P: vowels OK | words 0.1 | lively 14.3 | 4.06s
    line 5 E: vowels OK | words 0.087 | lively 23.8 | 2.0s
-[FS-A15] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-A15 8 0
-   line 0 E: vowels [[5, 'هَعُوم', ['dropped A']]] | words 0.21 | lively 24.6 | 2.28s
-   line 1 P: vowels OK | words 0.0 | lively 19.8 | 3.38s
-   line 2 E: vowels OK | words 0.0 | lively 14.2 | 2.02s
-   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.47s
-   line 4 P: vowels OK | words 0.1 | lively 14.3 | 4.06s
-   line 5 E: vowels OK | words 0.087 | lively 23.8 | 2.0s
-[FS-A15] lines [0] not clean yet -> stop
-[FS-A15] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A15 fix
+  $ fs_words.py FS-A15
+  $ fs_story.py FS-A15 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/FS-A15.mp4
+  $ fs_story.py FS-A15 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/cover.png
+  $ fs_story.py FS-A15 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/qa_sheet.png
+[FS-A15] QA: 19.8s, -14.5 LUFS
+[FS-A15] done in 27.1 min

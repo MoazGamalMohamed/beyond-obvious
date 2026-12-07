@@ -1,223 +1,47 @@
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9473.56it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7255.20it/s]
-[0] E/Mariam: لو صغرت لحد ما أبقى قد النملة… ووقعت من الدور العاشر؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42228.88it/s]
-     take 1: bad=6 [('صِغِرْت', ['I->U (unclear)']), ('لِحَدّ', ['extra vowel e']), ('أَبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('العَاشِر', ['dropped I*'])] whisper=0.130 lively=30.9
-     take 2: bad=6 [('صِغِرْت', ['I->O (unclear)', 'extra vowel A']), ('لِحَدّ', ['extra vowel I']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*']), ('وِوِقِعْت', ['I->A (unclear)']), ('العَاشِر', ['dropped I*'])] whisper=0.280 lively=20.9
-     take 3: bad=6 [('صِغِرْت', ['dropped I', 'I->A (unclear)']), ('لِحَدّ', ['dropped I*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*']), ('مِن', ['dropped I']), ('العَاشِر', ['dropped I*'])] whisper=0.040 lively=21.6
-     take 4: bad=7 [('صِغِرْت', ['dropped I', 'I->A (unclear)']), ('لِحَدّ', ['extra vowel I']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*']), ('وِوِقِعْت', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'extra vowel U']), ('مِن', ['dropped I']), ('العَاشِر', ['dropped I*'])] whisper=0.260 lively=21.1
-     take 5: bad=7 [('لَو', ['dropped A']), ('صِغِرْت', ['I->A (unclear)', 'I->O (unclear)']), ('لِحَدّ', ['extra vowel e']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.170 lively=18.2
-     take 6: bad=6 [('صِغِرْت', ['I->U (unclear)']), ('لِحَدّ', ['extra vowel e']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.170 lively=22.0
-     take 7: bad=4 [('صِغِرْت', ['I->Y (unclear)']), ('لِحَدّ', ['extra vowel e']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.150 lively=23.9
-     take 8: bad=4 [('صِغِرْت', ['dropped I']), ('لِحَدّ', ['dropped I*', 'extra vowel e']), ('أَبْقَى', ['dropped A*']), ('وِوِقِعْت', ['I->A (unclear)', 'dropped I*'])] whisper=0.300 lively=22.1
-   => BEST bad=4 [(1, 'صِغِرْت', ['I->Y (unclear)']), (2, 'لِحَدّ', ['extra vowel e']), (5, 'قَدّ', ['MSA q (Egyptian says a glottal stop)']), (7, 'وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.15 (8 takes)  <-- CHECK
-      say: لَو صِغِرْت لحد ما أَبْقَى قَدّ النَّمْلَة. وِوِقِعْت من الدور العَاشِر؟
-      heard: لو صغرت الحد ما أبقى قد النمل ويقات من الدور العشر
-      phones: l aʊ s ɯ ʁ e r t[ e l ħ a d[ e m ʔ a b a q a d[ i n n a m b u j u q a t e m n u d u r i l aː j ʃ e r
-[1] P/Mohammed: هتنزل على الأرض… وتقوم تمشي عادي.
-     take 1: bad=0 [] whisper=0.000 lively=17.5
-     take 2: bad=0 [] whisper=0.032 lively=17.0
-   => BEST bad=0 [] whisper=0.0 (2 takes)
-      say: هَتِنْزِل عَلَى الأَرْض. وِتْقُوم تِمْشِي عَادِي.
-      heard: هتنزل على الأرض وتقوم تمشي عادي
-      phones: h ɛ t ɪ n z i l a l a l ɔ r d w y t k ʊ m t ɪ m ʃ i aɪ d iː
-[2] E/Mariam: إزاي؟! ده الدور العاشر!
-     take 1: bad=1 [('دَه', ['dropped A'])] whisper=0.400 lively=15.7
-     take 2: bad=0 [] whisper=0.400 lively=21.9
-     take 3: bad=0 [] whisper=0.300 lively=26.2
-     take 4: bad=0 [] whisper=0.350 lively=22.0
-     take 5: bad=0 [] whisper=0.300 lively=23.3
-     take 6: bad=1 [('العَاشِر', ['dropped I*'])] whisper=0.050 lively=20.7
-     take 7: bad=1 [('العَاشِر', ['dropped I*'])] whisper=0.400 lively=16.2
-     take 8: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.400 lively=21.3
-   => BEST bad=0 [] whisper=0.3 (8 takes)  <-- CHECK
-      say: إِزَّاي؟ ده الدُّور العَاشِر!
-      heard: إزاي دادور العيشر
-      phones: ɪ z eː d ʌ d uː r ə l aɪ ʃ ə r
-[3] P/Mohammed: الهوا بيزق الحاجات الصغيرة قوي… فبتنزل بالراحة زي الريشة.
-     take 1: bad=3 [('بِيْزُقّ', ['MSA q (Egyptian says a glottal stop)']), ('قَوِي', ['MSA q (Egyptian says a glottal stop)']), ('فَبِتِنْزِل', ['extra vowel A'])] whisper=0.018 lively=16.0
-     take 2: bad=2 [('بِيْزُقّ', ['MSA q (Egyptian says a glottal stop)']), ('فَبِتِنْزِل', ['dropped I'])] whisper=0.055 lively=13.3
-     take 3: bad=3 [('بِيْزُقّ', ['extra vowel I']), ('قَوِي', ['MSA q (Egyptian says a glottal stop)']), ('فَبِتِنْزِل', ['dropped I'])] whisper=0.134 lively=19.4
-     take 4: bad=2 [('بِيْزُقّ', ['extra vowel U']), ('قَوِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.195 lively=15.1
-     take 5: bad=2 [('بِيْزُقّ', ['MSA q (Egyptian says a glottal stop)']), ('فَبِتِنْزِل', ['dropped I', 'extra vowel A'])] whisper=0.097 lively=18.2
-     take 6: bad=2 [('بِيْزُقّ', ['MSA q (Egyptian says a glottal stop)']), ('قَوِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 lively=17.0
-     take 7: bad=0 [] whisper=0.036 lively=17.8
-     take 8: bad=3 [('الصُّغَيَّرَة', ['dropped A*']), ('قَوِي', ['dropped A*']), ('فَبِتِنْزِل', ['dropped I'])] whisper=0.018 lively=18.2
-   => BEST bad=0 [] whisper=0.036 (8 takes)
-      say: الهوا بِيْزُءّ الحاجات الصغيرة قوي. فبتنزل بالراحة زَيّ الرِّيشَة.
-      heard: الهوى بيزوق الحاجات الصغيرة أوي فبتنزل بالراحة زي الريشة
-      phones: ʔ e l h a w a b iː z uː ʔ e l ħ a ɡ a t u s uː ɣ a j o r ʔ aʊ i f a b i t i n z e l b r r aː ħ a z a j iː r r iː ʃ a
-[4] P/Mohammed: عشان كده النمل مبيتعورش مهما وقع من فوق.
-     take 1: bad=2 [('مَبِيِتْعَوَرْش', ['dropped A*']), ('وِقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.051 lively=13.2
-     take 2: bad=3 [('كِدَه', ['dropped A']), ('النَّمْل', ['extra vowel I', 'extra vowel A']), ('وِقِع', ['I->A (unclear)'])] whisper=0.178 lively=17.2
-     take 3: bad=2 [('مَبِيِتْعَوَرْش', ['dropped A*']), ('فُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.051 lively=12.0
-     take 4: bad=1 [('وِقِع', ['extra vowel E'])] whisper=0.051 lively=13.3
-     take 5: bad=0 [] whisper=0.304 lively=12.3
-     take 6: bad=1 [('وِقِع', ['I->A (unclear)'])] whisper=0.152 lively=14.7
-     take 7: bad=2 [('النَّمْل', ['extra vowel E']), ('وِقِع', ['I->A (unclear)'])] whisper=0.051 lively=12.8
-     take 8: bad=2 [('مَبِيِتْعَوَرْش', ['dropped A*']), ('وِقِع', ['I->A (unclear)'])] whisper=0.304 lively=11.9
-   => BEST bad=0 [] whisper=0.304 (8 takes)  <-- CHECK
-      say: عشان كِدَه النمل مبيتعورش مهما وِأِع من فوق.
-      heard: عشان كدا نمل ما بتعورش مهما وقع من فوق
-      phones: a ʃ ɛ n k ɪ d ɛ n n ɛ m b l ə m a b i t a w ɔ r ʃ m ɛ h m ɛ w ɛ m i n f uː k
-[5] E/Mariam: يعني النملة بتنزل من الدور العاشر عادي… وأنا بتعب من السلم؟!
-     take 1: bad=0 [] whisper=0.053 lively=18.1
-     take 2: bad=2 [('يَعْنِي', ['extra vowel A']), ('العَاشِر', ['dropped I*'])] whisper=0.108 lively=18.1
-     take 3: bad=1 [('السِّلِّم', ['dropped I'])] whisper=0.035 lively=14.7
-     take 4: bad=0 [] whisper=0.198 lively=18.3
-   => BEST bad=0 [] whisper=0.198 (4 takes)
-      say: يعني النَّمْلَة بِتِنْزِل مِن الدُّور العاشر عَادِي. وِأَنَا بَتْعَب من السلم؟
-      heard: يعني النملة بتنزل من الدور العشر عادي وأنا بطع بنسلم
-      phones: j aː n i n n a m l a b i t i n z i l m i n n d uː r l aː ʃ e r aɪ d iː w u ʔ a n ɛ v a t a b ɲ i s s e l l i m
-TOTAL dur 20.1 s | lines with vowel issues: 1 | worst whisper 0.304
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7726.73it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7151.22it/s]
-[0] E/Mariam: لو صغرت لحد ما أبقى قد النملة… ووقعت من الدور العاشر؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33632.48it/s]
-     take 1: bad=4 [('صِغِرْت', ['I->U (unclear)']), ('لِحَدّ', ['extra vowel e']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.020 lively=22.1
-     take 2: bad=6 [('صِغِرْت', ['dropped I', 'I->A (unclear)']), ('لِحَدّ', ['extra vowel e']), ('أَبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['dropped A*']), ('وِوِقِعْت', ['I->A (unclear)', 'dropped I*']), ('العَاشِر', ['dropped I*'])] whisper=0.020 lively=22.1
-     take 3: bad=4 [('صِغِرْت', ['I->A (unclear)', 'I->A (unclear)']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*'])] whisper=0.040 lively=24.3
-     take 4: bad=5 [('صِغِرْت', ['extra vowel A']), ('لِحَدّ', ['I->A (unclear)', 'extra vowel A']), ('أَبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('العَاشِر', ['dropped I*'])] whisper=0.040 lively=19.8
-     take 5: bad=5 [('صِغِرْت', ['I->U (unclear)']), ('لِحَدّ', ['I->A (unclear)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*']), ('العَاشِر', ['dropped I*'])] whisper=0.020 lively=14.3
-     take 6: bad=4 [('لِحَدّ', ['I->A (unclear)']), ('أَبْقَى', ['dropped A*']), ('وِوِقِعْت', ['I->A (unclear)', 'dropped I*']), ('العَاشِر', ['dropped I*'])] whisper=0.080 lively=21.7
-     take 7: bad=3 [('صِغِرْت', ['I->A (unclear)', 'I->A (unclear)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['I->A (unclear)'])] whisper=0.200 lively=19.7
-     take 8: bad=6 [('صِغِرْت', ['I->U (unclear)']), ('لِحَدّ', ['extra vowel A']), ('أَبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['I->A (unclear)']), ('مِن', ['dropped I']), ('العَاشِر', ['dropped I*'])] whisper=0.040 lively=21.2
-   => BEST bad=3 [(1, 'صِغِرْت', ['I->A (unclear)', 'I->A (unclear)']), (5, 'قَدّ', ['MSA q (Egyptian says a glottal stop)']), (7, 'وِوِقِعْت', ['I->A (unclear)'])] whisper=0.2 (8 takes)  <-- CHECK
-      say: لَو صغرت لحد مَا أَبْءَى قَدّ النَّمْلَة. ووقعت مِن الدُّور العَاشِر؟
-      heard: لو صغارة لحد ما أبقى قد النمله وعتم من الدور العشر
-      phones: l aʊ s a q ɑ r t i ħ a d m ʔ a b a q ɑ d e n a m l a w j aː t e m i n ɯ d u r e l aː ʃ ə r
-[2] E/Mariam: إزاي؟! ده الدور العاشر!
-     take 1: bad=2 [('إِزَّاي', ['dropped I']), ('دَه', ['dropped A'])] whisper=0.300 lively=18.4
-     take 2: bad=0 [] whisper=0.400 lively=26.6
-     take 3: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.300 lively=23.8
-     take 4: bad=1 [('العَاشِر', ['dropped I*'])] whisper=0.300 lively=21.0
-     take 5: bad=0 [] whisper=0.400 lively=19.9
-     take 6: bad=1 [('دَه', ['dropped A'])] whisper=0.300 lively=21.3
-     take 7: bad=1 [('دَه', ['dropped A'])] whisper=0.400 lively=16.0
-     take 8: bad=1 [('العَاشِر', ['dropped I*'])] whisper=0.050 lively=18.2
-   => BEST bad=0 [] whisper=0.4 (8 takes)  <-- CHECK
-      say: إزاي؟ ده الدُّور العَاشِر!
-      heard: إزاي ددور العشر
-      phones: ɪ z ɛ d a d u r ə l aɪ ʃ ə r
-[4] P/Mohammed: عشان كده النمل مبيتعورش مهما وقع من فوق.
-     take 1: bad=2 [('وِقِع', ['MSA q (Egyptian says a glottal stop)']), ('فُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.152 lively=13.9
-     take 2: bad=0 [] whisper=0.152 lively=12.0
-     take 3: bad=0 [] whisper=0.051 lively=13.1
-   => BEST bad=0 [] whisper=0.051 (3 takes)
-      say: عَشَان كِدَه النَّمْل مَبِيِتْعَوَرْش مَهْمَا وقع مِن فوق.
-      heard: عشان كده النمل ما بيتعورش مهما وقع من فوق
-      phones: a ʃ ɛ n k i d ɛ h u n n ɛ m l ə m a b iː t a l ɔ r ʃ ə m ɛ h m ɛ ɛ m ə n f uː
-TOTAL dur 20.16 s | lines with vowel issues: 1 | worst whisper 0.4
-loading VoiceTut + Whisper + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8119.15it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7191.87it/s]
-[0] E/Mariam: لو صغرت لحد ما أبقى قد النملة… ووقعت من الدور العاشر؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33834.69it/s]
-     take 1: bad=5 [('صِغِرْت', ['I->A (unclear)']), ('لِحَدّ', ['extra vowel e']), ('أَبْقَى', ['MSA q (Egyptian says a glottal stop)', 'A->U']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.130 lively=24.7
-     take 2: bad=6 [('لَو', ['dropped A']), ('صِغِرْت', ['I->A (unclear)']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*']), ('وِوِقِعْت', ['dropped I*', 'I->A (unclear)']), ('العَاشِر', ['dropped A*'])] whisper=0.060 lively=22.1
-     take 3: bad=7 [('لَو', ['dropped A']), ('صِغِرْت', ['dropped I', 'I->O (unclear)']), ('لِحَدّ', ['extra vowel e']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['I->A (unclear)', 'dropped I*']), ('مِن', ['dropped I'])] whisper=0.110 lively=17.9
-     take 4: bad=5 [('صِغِرْت', ['extra vowel U']), ('أَبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.130 lively=15.6
-     take 5: bad=6 [('لَو', ['dropped A']), ('صِغِرْت', ['I->A (unclear)', 'I->A (unclear)']), ('أَبْقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.040 lively=18.4
-     take 6: bad=4 [('لَو', ['dropped A']), ('صِغِرْت', ['I->O (unclear)', 'I->A (unclear)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('وِوِقِعْت', ['dropped I*', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.040 lively=21.4
-     take 7: bad=5 [('صِغِرْت', ['I->A (unclear)', 'I->A (unclear)', 'interdental th/dh (not Egyptian)']), ('أَبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*']), ('وِوِقِعْت', ['dropped I*', 'I->A (unclear)']), ('العَاشِر', ['dropped I*'])] whisper=0.280 lively=21.5
-     take 8: bad=2 [('لِحَدّ', ['I->A (unclear)', 'extra vowel E']), ('وِوِقِعْت', ['I->A (unclear)', 'dropped I*'])] whisper=0.100 lively=20.0
-   => BEST bad=2 [(2, 'لِحَدّ', ['I->A (unclear)', 'extra vowel E']), (7, 'وِوِقِعْت', ['I->A (unclear)', 'dropped I*'])] whisper=0.1 (8 takes)  <-- CHECK
-      say: لَو صِغِرْت لِحَدّ مَا أَبْقَى قَدّ النَّمْلَة. وِوِءِعْت من الدور العَاشِر؟
-      heard: لو صغرت لحد ما أبقى قد النملة وقعت الندور العشر
-      phones: l aʊ s ə ʁ y r i t l a ħ a d ɛ m a a p k ɔ a d ə n n a m l a h uː a t ə n ʊ d u r ə l a ʃ ə r
-[2] E/Mariam: إزاي؟! ده الدور العاشر!
-     take 1: bad=0 [] whisper=0.250 lively=25.4
-     take 2: bad=0 [] whisper=0.400 lively=24.4
-     take 3: bad=0 [] whisper=0.300 lively=21.5
-     take 4: bad=1 [('دَه', ['dropped A'])] whisper=0.300 lively=17.5
-     take 5: bad=0 [] whisper=0.300 lively=21.1
-     take 6: bad=0 [] whisper=0.400 lively=12.3
-     take 7: bad=0 [] whisper=0.300 lively=15.4
-     take 8: bad=0 [] whisper=0.300 lively=25.1
-   => BEST bad=0 [] whisper=0.25 (8 takes)  <-- CHECK
-      say: إِزَّاي؟ دَه الدُّور العَاشِر!
-      heard: إزاي ده دور العشر
-      phones: e z z e d a q d[ u r ɯ l a ʃ i r
-TOTAL dur 20.04 s | lines with vowel issues: 1 | worst whisper 0.25
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4879.42it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  71%|███████▏  | 376/527 [00:00<00:00, 3756.08it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4803.00it/s]
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1366.85it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:37,  8.32it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 361.99it/s]Loading weights:  41%|████      | 129/313 [00:00<00:00, 466.89it/s]Loading weights:  62%|██████▏   | 194/313 [00:00<00:00, 536.48it/s]Loading weights:  82%|████████▏ | 258/313 [00:00<00:00, 570.47it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 513.69it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 907.18it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1087.59it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1085.97it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1060.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1848.99it/s]Loading weights:  72%|███████▏  | 381/527 [00:00<00:00, 1504.42it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1484.34it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1116.21it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1365.96it/s]
 [0] E/Mariam: لو كنت نملة… ونطيت من الدور العاشر؟
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25413.12it/s]
-     take 1: bad=0 [] whisper=0.030 unheard=[] lively=21.2
-     take 2: bad=1 [('العَاشِر', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=16.3
-     take 3: bad=2 [('لَو', ['dropped A']), ('العَاشِر', ['dropped I*', 'article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=22.1
-     take 4: bad=0 [] whisper=0.030 unheard=[] lively=14.9
-   => BEST bad=0 [] whisper=0.03 (4 takes)
-      say: لَو كُنْت نَمْلَة. وِنَطِّيت مِن الدُّور العَاشِر؟
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1018.69it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 8091.66it/s]
+     take 1: bad=3 [('لَو', ['dropped A']), ('العَاشِر', ['dropped I*']), ('voice', ["voice drift 0.15-0.69 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.091 unheard=[] lively=21.3
+     take 2: bad=0 [] whisper=0.030 unheard=[] lively=21.6
+     take 3: bad=1 [('العَاشِر', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.5
+     take 4: bad=2 [('لَو', ['dropped A']), ('العَاشِر', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=20.8
+     take 5: bad=1 [('لَو', ['dropped A'])] whisper=0.000 unheard=[] lively=16.1
+     take 6: bad=2 [('لَو', ['dropped A']), ('العَاشِر', ['dropped I*'])] whisper=0.061 unheard=[] lively=22.5
+     take 7: bad=2 [('العَاشِر', ['dropped I*']), ('voice', ["voice drift 0.17-1.04 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.061 unheard=[] lively=25.3
+     take 8: bad=3 [('لَو', ['dropped A']), ('العَاشِر', ['dropped I*']), ('voice', ["voice drift 0.19-0.75 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.061 unheard=[] lively=25.8
+     take 9: bad=2 [('لَو', ['dropped A']), ('العَاشِر', ['dropped I*'])] whisper=0.166 unheard=[] lively=25.8
+     take 10: bad=2 [('لَو', ['dropped A']), ('voice', ["voice drift 0.20-2.06 s at 135 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.030 unheard=[] lively=12.1
+     take 11: bad=2 [('لَو', ['dropped A']), ('العَاشِر', ['dropped I*'])] whisper=0.061 unheard=[] lively=27.8
+     take 12: bad=2 [('العَاشِر', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.82 s at 131 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.061 unheard=[] lively=26.5
+   => BEST bad=0 [] whisper=0.03 (12 takes)
+      say: لو كُنْت نَمْلَة. وِنَطِّيت مِن الدُّور العاشر؟
       heard: لو كنت نملة ونطيت من الدور العشر
-      phones: l aʊ k u n t[ n a m b l u n ɔ t[ i t m i n ɯ d u r e l aː ʃ e r
-[1] P/Mohammed: هتنزل على الأرض… وتقوم تمشي عادي.
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=16.6
-     take 2: bad=1 [('وِتْقُوم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.0
-     take 3: bad=1 [('وِتْقُوم', ['extra vowel U'])] whisper=0.000 unheard=[] lively=17.4
-     take 4: bad=0 [] whisper=0.000 unheard=[] lively=18.0
-   => BEST bad=0 [] whisper=0.0 (4 takes)
-      say: هَتِنْزِل عَلَى الأرض. وِتْءُوم تمشي عَادِي.
-      heard: هتنزل على الأرض وتقوم تمشي عادي
-      phones: h ɛ t ɪ n z i l a l ə l ɔ r d y t uː m t ɪ m ʃ i h aɪ d iː
-[2] E/Mariam: إزاي؟! ده الدور العاشر!
-     take 1: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=23.4
-     take 2: bad=1 [('دَه', ['dropped A'])] whisper=0.050 unheard=[] lively=24.5
-     take 3: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=21.4
-     take 4: bad=1 [('دَه', ['dropped A'])] whisper=0.100 unheard=[] lively=23.7
-     take 5: bad=2 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=18.5
-     take 6: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=23.2
-     take 7: bad=3 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=23.1
-     take 8: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.250 unheard=[] lively=20.5
-   => BEST bad=1 [(1, 'دَه', ['dropped A'])] whisper=0.05 (8 takes)  <-- CHECK
-      say: إِزَّاي؟ دَه الدور العَاشِر!
-      heard: إزاي؟ ده الدور العشر
-      phones: e z z e d ɔ q b ʊ r ə l aɪ ʃ ə r
-[5] E/Mariam: يعني النملة بتنزل من الدور العاشر عادي… وأنا بتعب من السلم؟!
-     take 1: bad=3 [('النَّمْلَة', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*', 'article il- not said (ال dropped)']), ('بَتْعَب', ['dropped A'])] whisper=0.018 unheard=[] lively=14.0
-     take 2: bad=0 [] whisper=0.018 unheard=[] lively=13.9
-     take 3: bad=0 [] whisper=0.018 unheard=[] lively=14.4
-   => BEST bad=0 [] whisper=0.018 (3 takes)
-      say: يَعْنِي النملة بِتِنْزِل مِن الدُّور العاشر عَادِي. وِأَنَا بتعب مِن السِّلِّم؟
-      heard: يعني النملة بتنزل من الدور العشر عادي وأنا بتعب من السلم
-      phones: j aː n i n n a m l a b i t ɪ n z i l m i n ʉ d u r i l aː ʃ ə r a d i w ʔ a n a b a t a b m ə n n i s s i l l i m
-TOTAL dur 18.84 s | lines with vowel issues: 1 | worst whisper 0.08
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5229.83it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4046.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4679.30it/s]
-[2] E/Mariam: إزاي؟! ده الدور العاشر!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20488.07it/s]
-     take 1: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=19.1
-     take 2: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=27.0
-     take 3: bad=3 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=21.2
-     take 4: bad=2 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=25.8
-     take 5: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=17.4
-     take 6: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=25.0
-     take 7: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=28.6
-     take 8: bad=2 [('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*'])] whisper=0.050 unheard=[] lively=18.9
-   => BEST bad=1 [(2, 'الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: إِزَّاي؟ ده الدور العَاشِر!
-      heard: إزاي؟ ده الدور العاشر
-      phones: i z z e d a d[ u r i l a ʃ ə r
-TOTAL dur 18.76 s | lines with vowel issues: 1 | worst whisper 0.08
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5441.12it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 462/527 [00:00<00:00, 4618.74it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4625.73it/s]
-[2] E/Mariam: إزاي؟! ده الدور العاشر!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21613.29it/s]
-     take 1: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=21.4
-     take 2: bad=2 [('إِزَّاي', ['dropped I']), ('دَه', ['dropped A'])] whisper=0.000 unheard=[] lively=21.5
-     take 3: bad=2 [('إِزَّاي', ['dropped I']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.400 unheard=['ازاي'] lively=21.7
-     take 4: bad=2 [('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*'])] whisper=0.050 unheard=[] lively=22.3
-     take 5: bad=2 [('الدُّور', ['article il- not said (no vowel, no doubled letter)']), ('العَاشِر', ['dropped I*'])] whisper=0.000 unheard=[] lively=25.1
-     take 6: bad=1 [('دَه', ['dropped A'])] whisper=0.050 unheard=[] lively=28.0
-     take 7: bad=2 [('إِزَّاي', ['I->E']), ('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=25.4
-     take 8: bad=1 [('الدُّور', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.050 unheard=[] lively=26.5
-   => BEST bad=1 [(1, 'دَه', ['dropped A'])] whisper=0.05 (8 takes)  <-- CHECK
-      say: إزاي؟ دَه الدور العاشر!
-      heard: إزاي؟ ده الدور العشر
-      phones: ɪ z e d ɔ d uː r ɨ l aɪ ʃ ə r
-TOTAL dur 18.84 s | lines with vowel issues: 1 | worst whisper 0.08
+      phones: l a u k o n t[ e n a m l a u n ɔ t i t[ m i n u d[ u r e l a ʃ e r
+[2] E/Mariam: إزاي؟! من الدور العاشر؟!
+     take 1: bad=0 [] whisper=0.050 unheard=[] lively=23.6
+     take 2: bad=0 [] whisper=0.050 unheard=[] lively=23.1
+   => BEST bad=0 [] whisper=0.05 (2 takes)
+      say: إِزَّاي؟ مِن الدُّور العَاشِر؟
+      heard: إزاي؟ من الدور العشر؟
+      phones: e z z e m i n ə d u ɾ e l a ʃ ɨ
+TOTAL dur 18.79 s | lines with vowel issues: 0 | worst whisper 0.08
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 620.12it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13803.16it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | كنت@0.16 | نملة@0.46 | ونطيت@1.00 | من@1.36 | الدور@1.46 | العاشر؟@1.74
+l1 cut 0.00s flow=live nbad=0 pauses=0 | هتنزل@0.00 | على@0.50 | الأرض@0.64 | وتقوم@1.19 | تمشي@1.85 | عادي.@2.21
+l2 cut 0.00s flow=live nbad=0 pauses=0 | إزاي؟!@0.00 | من@0.69 | الدور@0.95 | العاشر؟!@1.21
+l3 cut 0.31s flow=tight nbad=0 pauses=0 | الهوا@0.00 | بيزق@0.49 | الحاجات@0.85 | الصغيرة@1.27 | قوي@1.75 | فبتنزل@2.11 | بالراحة@3.00 | زي@3.52 | الريشة.@3.84
+l4 cut 0.00s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.37 | النمل@0.65 | مبيتعورش@1.19 | مهما@1.77 | وقع@2.15 | من@2.39 | فوق.@2.49
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | النملة@0.26 | بتنزل@0.54 | من@0.94 | الدور@1.06 | العاشر@1.32 | عادي@1.62 | وأنا@2.10 | بتعب@2.52 | من@2.82 | السلم؟!@2.94
+[FS/FS-A13] 20.63s 1237 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A13/FS-A13.mp4
