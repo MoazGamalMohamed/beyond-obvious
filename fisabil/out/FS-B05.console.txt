@@ -1,25 +1,40 @@
+  [FS-B05] line 0: slip-prone word 'بتتاوب' (failed 75% of 32 takes) - consider rewording
   [FS-B05] line 2: slip-prone word 'تشوف' (failed 64% of 72 takes) - consider rewording
 [FS-B05] check OK (6 lines)
-[FS-B05] re-voicing only lines [0, 2, 4, 5]
-  $ fisabil_vo.py FS-B05 8 0,2,4,5
-   line 0 E: vowels OK | words 0.083 | lively 25.2 | 1.97s
-   line 1 P: vowels OK | words 0.218 | lively 15.7 | 1.95s
-   line 2 P: vowels OK | words 0.019 | lively 21.2 | 4.42s
-   line 3 E: vowels OK | words 0.1 | lively 24.2 | 1.59s
-   line 4 P: vowels OK | words 0.2 | lively 18.5 | 2.71s
-   line 5 E: vowels OK | words 0.136 | lively 23.2 | 1.95s
-  $ fs_words.py FS-B05
-[FS-B05] lines [2] keep an audible pause inside a sentence after trimming -> new takes
-  $ fisabil_vo.py FS-B05 8 2
-   line 0 E: vowels OK | words 0.083 | lively 25.2 | 1.78s
-   line 1 P: vowels OK | words 0.218 | lively 15.7 | 1.76s
-   line 2 P: vowels OK | words 0.0 | lively 16.7 | 4.54s
+   re-listen line 0 (large-v3-turbo): شفت توبك وعداني على طول
+   rescore line 0 words: 0.083 -> 0.042
+   re-listen line 1 (large-v3-turbo): عدي التاوب بعدي
+   rescore line 1 words: 0.218 -> 0.118
+   re-listen line 2 (large-v3-turbo): مجرد إنك تشوف التاوب أو تسمع صوته ممكن يخليك تعمل زيه
+   re-listen line 3 (large-v3-turbo): حتى الكلب؟
+   re-listen line 4 (large-v3-turbo): حتى الكلب بيعديه توب صحبه
+   rescore line 4 words: 0.2 -> 0.167
+   re-listen line 5 (large-v3-turbo): بقك تفتح ولا لسه
+   rescore line 5 words: 0.136 -> 0.423
+   line 5: not heard ['وانت']
+[FS-B05] re-voicing only lines [0, 5]
+  $ fisabil_vo.py FS-B05 8 0,5
+   line 0 E: vowels [[3, 'عَلَى', ['A->O']]] | words 0.074 | lively 25.3 | 2.12s
+   line 1 P: vowels OK | words 0.118 | lively 15.7 | 1.76s
+   line 2 P: vowels OK | words 0.0 | lively 16.7 | 4.31s
    line 3 E: vowels OK | words 0.1 | lively 24.2 | 1.31s
-   line 4 P: vowels OK | words 0.2 | lively 18.5 | 2.37s
-   line 5 E: vowels OK | words 0.136 | lively 23.2 | 1.82s
-  $ fs_words.py FS-B05
-  $ fs_story.py FS-B05 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/FS-B05.mp4
-  $ fs_story.py FS-B05 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/cover.png
-  $ fs_story.py FS-B05 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/qa_sheet.png
-[FS-B05] QA: 15.5s, -14.6 LUFS
-[FS-B05] done in 38.2 min
+   line 4 P: vowels OK | words 0.167 | lively 18.5 | 2.37s
+   line 5 E: vowels OK | words 0.045 | lively 25.4 | 1.96s
+[FS-B05] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B05 8 0
+   line 0 E: vowels [[1, 'بِتِتَّاوِب', ['dropped I']]] | words 0.037 | lively 23.4 | 2.12s
+   line 1 P: vowels OK | words 0.118 | lively 15.7 | 1.76s
+   line 2 P: vowels OK | words 0.0 | lively 16.7 | 4.31s
+   line 3 E: vowels OK | words 0.1 | lively 24.2 | 1.31s
+   line 4 P: vowels OK | words 0.167 | lively 18.5 | 2.37s
+   line 5 E: vowels OK | words 0.045 | lively 25.4 | 1.96s
+[FS-B05] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B05 8 0
+   line 0 E: vowels [[1, 'بِتِتَّاوِب', ['dropped A']]] | words 0.111 | lively 27.2 | 2.12s
+   line 1 P: vowels OK | words 0.118 | lively 15.7 | 1.76s
+   line 2 P: vowels OK | words 0.0 | lively 16.7 | 4.31s
+   line 3 E: vowels OK | words 0.1 | lively 24.2 | 1.31s
+   line 4 P: vowels OK | words 0.167 | lively 18.5 | 2.37s
+   line 5 E: vowels OK | words 0.045 | lively 25.4 | 1.96s
+[FS-B05] lines [0] not clean yet -> stop
+[FS-B05] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B05 fix
