@@ -13,7 +13,7 @@ EP = dict(code="FS-A08", kind="لو", title="لو كل البشر نطّوا ف�
     ("E", "بس؟! ده إحنا كتير أوي!"),
     ("P", "الأرض أتقل مننا بكتير أوي… المصيبة بقى بعد النطة."),
     ("P", "تمن مليار واحد في حتة واحدة… هيروّحوا إزاي؟"),
-    ("E", "يا لهوي! هنموت كلنا من الزحمة!"),
+    ("E", "يعني هنموت كلنا من الزحمة؟!"),
 ))
 HEADER = "لو كل البشر نطّوا مع بعض؟"
 TAIL = 1.4
@@ -35,7 +35,7 @@ BEATS = [
          P("1f6a6", w="هيروّحوا", x=760, y=640, size=220, anim="pulse"),
          P("1f9d1_200d_1f91d_200d_1f9d1", w="تمن", x=540, y=900, size=260, anim="bob")],
          number=("٨ مليار", "تمن", 540, 360, 110)),
-    dict(shot="react", who="E", mood="panic", bg="burst3", sticker=("يا لهوي!", "لهوي"),
+    dict(shot="react", who="E", mood="panic", bg="burst3", sticker=("هنموت؟!", "هنموت"),
          props=[P("1f6a7", w="الزحمة", x=820, y=560, size=220, anim="shake")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

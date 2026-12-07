@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Quirky_Dog")
 EP = dict(code="FS-B07", kind="ليه", title="ليه فيه حباية فشار مبتفرقعش أبدًا؟ 🍿",
           hook="ليه الفشار بيفرقع؟", music=_m, credit=_c, lines=lines(
-    ("E", "يا لهوي! الفشار بيفرقع في الحلة!"),
+    ("E", "يا لهوي! الحلة بتفرقع!"),
     ("P", "كل حباية فشار… فيها مَيَّة محبوسة."),
     ("P", "لما تسخن تعمل بخار… والحباية مقفولة، فالضغط يوصل تسع مرات ضغط الجو."),
     ("P", "وبعدين… تفرقع، والنشا ينفش زي الإسفنج."),
@@ -20,8 +20,8 @@ TAIL = 1.4
 CAPTION = "ليه فيه حباية فشار مبتفرقعش مهما سخنت؟ 🍿\n#فى_سبيل_العلم #هل_تعلم #علوم #مطبخ"
 PIN = "تاكل الحباية اللي مفرقعتش ولا ترميها؟ 🍿😂"
 BEATS = [
-    dict(shot="hook", who="E", mood="panic", sticker=("بيفرقع!", "بيفرقع"),
-         props=[P("1f4a5", w="بيفرقع", x=280, y=520, size=220, anim="pop"),
+    dict(shot="hook", who="E", mood="panic", sticker=("بتفرقع!", "بتفرقع"),
+         props=[P("1f4a5", w="بتفرقع", x=280, y=520, size=220, anim="pop"),
                 P("1f37f", w=0, x=800, y=560, size=240, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f33d", w="حباية", x=420, y=680, size=300, anim="pulse"),
          P("1f4a7", w="مية", x=740, y=640, size=160, anim="pop")], arrow=("محبوسة", 720, 620, 900, 900)),
