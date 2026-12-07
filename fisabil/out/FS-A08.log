@@ -255,3 +255,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يا خبر الزحمة دي محدش هيطلع منها
       phones: j a x ɔ b ɔ r ɪ z z a x m a d iː m a ħ a ʃ ɔ t l ɑː m ɪ n
 TOTAL dur 18.37 s | lines with vowel issues: 1 | worst whisper 0.043
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7002.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7092.52it/s]
+[6] E/Mariam: يا خبر! ده إحنا هنموت من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40747.52it/s]
+     take 1: bad=2 [('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.8
+     take 2: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.233 unheard=['خبر'] lively=23.5
+     take 3: bad=2 [('خَبَر', ['dropped A*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.233 unheard=['خبر'] lively=21.2
+     take 4: bad=1 [('يَا', ['A->O'])] whisper=0.233 unheard=['خبر'] lively=24.0
+     take 5: bad=1 [('دَه', ['dropped A'])] whisper=0.233 unheard=['خبر'] lively=26.1
+     take 6: bad=3 [('يَا', ['A->O']), ('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*'])] whisper=0.233 unheard=['خبر'] lively=23.6
+     take 7: bad=2 [('خَبَر', ['dropped A*']), ('دَه', ['dropped A'])] whisper=0.000 unheard=[] lively=27.3
+     take 8: bad=2 [('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*'])] whisper=0.333 unheard=['خبر'] lively=24.0
+   => BEST bad=1 [(3, 'إِحْنَا', ['dropped I*'])] whisper=0.233 (8 takes)  <-- CHECK
+      say: يَا خَبَر! دَه إحنا هَنْمُوت مِن الزحمة!
+      heard: ده احنا هنموت من الزحمة
+      phones: j ɑ x ɑ b ɔ r d a ħ n a h a n m u t m i n i z z a ħ m a
+TOTAL dur 18.29 s | lines with vowel issues: 1 | worst whisper 0.233
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7830.56it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7323.95it/s]
+[6] E/Mariam: يا خبر! ده إحنا هنموت من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40718.60it/s]
+     take 1: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.233 unheard=['خبر'] lively=25.5
+     take 2: bad=2 [('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*'])] whisper=0.233 unheard=['خبر'] lively=25.3
+     take 3: bad=4 [('يَا', ['A->O']), ('خَبَر', ['dropped A*']), ('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*'])] whisper=0.233 unheard=['خبر'] lively=24.4
+     take 4: bad=2 [('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=19.6
+     take 5: bad=2 [('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*'])] whisper=0.100 unheard=[] lively=26.9
+     take 6: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.100 unheard=[] lively=20.9
+     take 7: bad=2 [('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*'])] whisper=0.233 unheard=['خبر'] lively=27.3
+     take 8: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.233 unheard=['خبر'] lively=26.0
+   => BEST bad=1 [(3, 'إِحْنَا', ['dropped I*'])] whisper=0.1 (8 takes)  <-- CHECK
+      say: يَا خبر! ده إحنا هَنْمُوت مِن الزَّحْمَة!
+      heard: يا خبر دحنا هنموت من الزحمة
+      phones: j a x ɑ b ɔ r d a ħ n a h a n m u t m i n i z z a ħ m a
+TOTAL dur 18.29 s | lines with vowel issues: 1 | worst whisper 0.1
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7699.58it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6996.86it/s]
+[6] E/Mariam: يا خبر! ده إحنا هنموت من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25793.88it/s]
+     take 1: bad=0 [] whisper=0.233 unheard=['خبر'] lively=24.2
+     take 2: bad=4 [('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*']), ('هَنْمُوت', ['dropped A']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=24.9
+     take 3: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.400 unheard=['خبر'] lively=20.4
+     take 4: bad=3 [('خَبَر', ['dropped A*']), ('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=24.5
+     take 5: bad=2 [('يَا', ['A->O']), ('إِحْنَا', ['dropped I*'])] whisper=0.033 unheard=[] lively=18.5
+     take 6: bad=3 [('يَا', ['A->O']), ('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.167 unheard=[] lively=19.0
+     take 7: bad=1 [('خَبَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=22.4
+     take 8: bad=2 [('دَه', ['dropped A']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.4
+   => BEST bad=0 [] whisper=0.233 (8 takes)  <-- CHECK
+      say: يَا خَبَر! دَه إِحْنَا هَنْمُوت مِن الزَّحْمَة!
+      heard: ده إحنا هنموت من الزحمة
+      phones: j a x ɔ b o r d a ʔ e ħ n ɛ h a n m uː t m i n i z z a x m a
+TOTAL dur 18.29 s | lines with vowel issues: 0 | worst whisper 0.233
