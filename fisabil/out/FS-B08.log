@@ -301,3 +301,117 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: طب إزاي كتاكوت بيكسرها ويطلع؟
       phones: t a m i z eː k ɪ t a k uː t b iː k s a r h aʊ j t l a
 TOTAL dur 18.29 s | lines with vowel issues: 1 | worst whisper 0.178
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15452.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12782.41it/s]
+[0] E/Mariam: هكسر البيضة دي بإيد واحدة… ليه مش راضية؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50379.18it/s]
+     take 1: bad=1 [('البِيضَة', ['extra vowel A'])] whisper=0.026 unheard=[] lively=20.1
+     take 2: bad=1 [('رَاضْيَة', ['extra vowel I'])] whisper=0.026 unheard=[] lively=21.1
+     take 3: bad=2 [('البِيضَة', ['article il- not said (ال dropped)']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.026 unheard=[] lively=29.1
+     take 4: bad=3 [('هَكْسَر', ['extra vowel A']), ('البِيضَة', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.210 unheard=['هكسر'] lively=22.2
+     take 5: bad=2 [('هَكْسَر', ['extra vowel A']), ('مِش', ['dropped I'])] whisper=0.053 unheard=[] lively=20.6
+     take 6: bad=3 [('البِيضَة', ['article l not said (ال dropped)']), ('مِش', ['dropped I']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.026 unheard=[] lively=23.1
+     take 7: bad=1 [('البِيضَة', ['extra vowel A'])] whisper=0.026 unheard=[] lively=16.1
+     take 8: bad=3 [('البِيضَة', ['dropped I', 'extra vowel A', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('بِإِيد', ['dropped I']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.026 unheard=[] lively=18.6
+   => BEST bad=1 [(7, 'رَاضْيَة', ['extra vowel I'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: هَكْسَر البيضة دِي بِإِيد وَاحْدَة. لِيه مِش رَاضْيَة؟
+      heard: هكسر البيضة دي بإيد وحدة ليه مش راضية؟
+      phones: ħ a k s a r a l b i d a d i b i ʔ iː d w a ħ d a l i m i ʃ r a d iː j a
+[2] P/Mohammed: والقبة بتوزّع الضغط على البيضة كلها… فتستحمل.
+     take 1: bad=3 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('كُلَّهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=13.5
+     take 2: bad=3 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)']), ('كُلَّهَا', ['dropped A']), ('فَتِسْتَحْمِل', ['dropped I*'])] whisper=0.024 unheard=[] lively=15.7
+     take 3: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['dropped I', 'article l not said (ال dropped)', 'said light (1.48 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.4
+     take 4: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('كُلَّهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 5: bad=4 [('بِتْوَزَّع', ['A->O']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['dropped I', 'said light (1.22 x plain a, needs <= 0.92): heavy letter not heard']), ('فَتِسْتَحْمِل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.5
+     take 6: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=34.8
+     take 7: bad=4 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['dropped I', 'article l not said (ال dropped)']), ('كُلَّهَا', ['dropped A'])] whisper=0.145 unheard=[] lively=16.2
+     take 8: bad=4 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)', 'U->A (unclear)']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('كُلَّهَا', ['dropped A']), ('فَتِسْتَحْمِل', ['I->A (unclear)'])] whisper=0.024 unheard=[] lively=12.6
+   => BEST bad=2 [(2, 'الضَّغْط', ['article il- not said (ال dropped)']), (4, 'البِيضَة', ['I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِالقُبَّة بتوزع الضغط على البِيضَة كلها. فَتِسْتَحْمِل.
+      heard: والقبة بتوزع الضغط على البيضة كلها فتستحمل
+      phones: w u a l u b a b i t w a z z aː d a χ t a l b uː d a k u l l a f a t i s t a ħ m i l
+[3] E/Mariam: طب إزاي الكتكوت بيكسرها ويطلع؟
+     take 1: bad=0 [] whisper=0.144 unheard=[] lively=21.4
+     take 2: bad=0 [] whisper=0.316 unheard=['الكتكوت'] lively=28.7
+     take 3: bad=1 [('الكَتْكُوت', ['A->I'])] whisper=0.144 unheard=[] lively=24.9
+     take 4: bad=1 [('وِيِطْلَع', ['I->A (unclear)'])] whisper=0.178 unheard=[] lively=12.8
+     take 5: bad=1 [('بِيِكْسَرْهَا', ['extra vowel A'])] whisper=0.178 unheard=[] lively=14.3
+     take 6: bad=2 [('الكَتْكُوت', ['A->I']), ('وِيِطْلَع', ['I->U (unclear)'])] whisper=0.178 unheard=[] lively=16.3
+     take 7: bad=0 [] whisper=0.144 unheard=[] lively=22.5
+   => BEST bad=0 [] whisper=0.144 (7 takes)
+      say: طَب إزاي الكَتْكُوت بِيِكْسَرْهَا ويطلع؟
+      heard: طب إزاي كتكوت بيكسرها ويطلع؟
+      phones: d ɔ b i z e k e t k u d b i k s a r h ɔ j e t l a
+TOTAL dur 18.14 s | lines with vowel issues: 2 | worst whisper 0.144
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13544.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11805.54it/s]
+[0] E/Mariam: هكسر البيضة دي بإيد واحدة… ليه مش راضية؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37095.28it/s]
+     take 1: bad=0 [] whisper=0.210 unheard=['ليه'] lively=17.7
+     take 2: bad=3 [('البِيضَة', ['extra vowel A']), ('مِش', ['dropped I']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=22.0
+     take 3: bad=1 [('البِيضَة', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.026 unheard=[] lively=14.9
+     take 4: bad=2 [('هَكْسَر', ['extra vowel A']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=25.2
+     take 5: bad=1 [('البِيضَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.7
+     take 6: bad=3 [('هَكْسَر', ['extra vowel A']), ('البِيضَة', ['article il- not said (ال dropped)']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.026 unheard=[] lively=22.4
+     take 7: bad=3 [('هَكْسَر', ['extra vowel A']), ('البِيضَة', ['extra vowel A']), ('مِش', ['dropped I'])] whisper=0.026 unheard=[] lively=23.1
+     take 8: bad=2 [('هَكْسَر', ['extra vowel A']), ('البِيضَة', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=21.7
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: هَكْسَر البِيضَة دِي بِإِيد وَاحْدَة. لِيه مِش رَاضْيَة؟
+      heard: هكسر البيضة دي بإيد وحدة لمش راضية
+      phones: ħ a k s a r e l b i d ɔ d i b ʔ iː d w e ħ d a l i m i ʃ r a d j a
+[2] P/Mohammed: والقبة بتوزّع الضغط على البيضة كلها… فتستحمل.
+     take 1: bad=4 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['I->J (vowel heard as consonant)', 'article l not said (ال dropped)', 'extra vowel U']), ('فَتِسْتَحْمِل', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.3
+     take 2: bad=5 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)', 'U->A (unclear)']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['I->U (unclear)', 'said light (1.30 x plain a, needs <= 0.92): heavy letter not heard']), ('كُلَّهَا', ['dropped A']), ('فَتِسْتَحْمِل', ['I->A (unclear)'])] whisper=0.024 unheard=[] lively=14.9
+     take 3: bad=3 [('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['dropped I']), ('فَتِسْتَحْمِل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.7
+     take 4: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.6
+     take 5: bad=1 [('البِيضَة', ['said light (1.01 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.095 unheard=[] lively=14.7
+     take 6: bad=2 [('الضَّغْط', ['dropped A*']), ('البِيضَة', ['I->U (unclear)', 'said light (1.28 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=30.6
+     take 7: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('البِيضَة', ['dropped I'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.0
+   => BEST bad=1 [(2, 'الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِالءُبَّة بِتْوَزَّع الضَّغْط عَلَى البيضة كُلَّهَا. فَتِسْتَحْمِل.
+      heard: والقبة بتوزع الضغط على البيضة كلها فتستحمل
+      phones: w u a l u b b a b i t w a z z aː d ɔ x t aː l a l b iː d ɔ k u l l e f a t i s t a ħ m i l
+TOTAL dur 18.12 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13889.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11993.22it/s]
+[0] E/Mariam: هكسر البيضة دي بإيد واحدة… ليه مش راضية؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42493.25it/s]
+     take 1: bad=1 [('البِيضَة', ['extra vowel A', 'said light (0.94 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['ليه'] lively=22.7
+     take 2: bad=3 [('البِيضَة', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']), ('مِش', ['dropped I']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.026 unheard=[] lively=20.6
+     take 3: bad=0 [] whisper=0.026 unheard=[] lively=21.1
+     take 4: bad=3 [('هَكْسَر', ['extra vowel A']), ('البِيضَة', ['article il- not said (ال dropped)']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.026 unheard=[] lively=18.0
+     take 5: bad=2 [('البِيضَة', ['extra vowel A']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=20.1
+     take 6: bad=2 [('هَكْسَر', ['extra vowel A']), ('البِيضَة', ['extra vowel A', 'said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['ليه'] lively=20.4
+     take 7: bad=2 [('هَكْسَر', ['extra vowel A']), ('رَاضْيَة', ['extra vowel I'])] whisper=0.210 unheard=['هكسر'] lively=18.5
+     take 8: bad=2 [('البِيضَة', ['extra vowel A']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=22.5
+   => BEST bad=0 [] whisper=0.026 (8 takes)
+      say: هكسر البِيضَة دي بِإِيد وَاحْدَة. لِيه مِش رَاضْيَة؟
+      heard: هاكسر البيضة دي بإيد واحدة ليه مش راضية
+      phones: h a k s a r a l b i d ɔ d i b i iː d w a x d a l i m e ʃ r ɔ d j a
+[2] P/Mohammed: والقبة بتوزّع الضغط على البيضة كلها… فتستحمل.
+     take 1: bad=4 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('كُلَّهَا', ['dropped A']), ('فَتِسْتَحْمِل', ['dropped A', 'dropped I*'])] whisper=0.000 unheard=[] lively=18.0
+     take 2: bad=3 [('وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)', 'U->A (unclear)']), ('الضَّغْط', ['article il- not said (ال dropped)']), ('فَتِسْتَحْمِل', ['I->A (unclear)'])] whisper=0.024 unheard=[] lively=15.2
+     take 3: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('فَتِسْتَحْمِل', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.3
+     take 4: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('فَتِسْتَحْمِل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.5
+     take 5: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.048 unheard=[] lively=13.5
+     take 6: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.2
+     take 7: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.9
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِالءُبَّة بتوزع الضغط عَلَى البِيضَة كُلَّهَا. فَتِسْتَحْمِل.
+      heard: والقبة بتوزع الضغط على البيضة كلها فتستحمل
+      phones: w u l u b b a b t w a z z aː a d ɔ x t a l a l b iː d ɔ k u l l a h f a t i s t a χ m i l
+TOTAL dur 18.33 s | lines with vowel issues: 0 | worst whisper 0.144
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33834.69it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | هكسر@0.00 | البيضة@0.50 | دي@0.80 | بإيد@0.92 | واحدة@1.20 | ليه@1.78 | مش@2.00 | راضية؟!@2.14
+l1 cut 0.05s flow=live nbad=0 pauses=0 | من@0.00 | الجنبين@0.16 | البيضة@0.79 | عاملة@1.56 | زي@1.78 | قبة.@2.00
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | والقبة@0.00 | بتوزّع@0.82 | الضغط@1.40 | على@1.78 | البيضة@1.96 | كلها@2.34 | فتستحمل.@2.75
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | إزاي@0.16 | الكتكوت@0.46 | بيكسرها@0.80 | ويطلع؟@1.28
+l4 cut 0.18s flow=live nbad=0 pauses=0 | الكتكوت@0.00 | بيزقّ@0.64 | في@1.12 | نقطة@1.28 | واحدة@1.62 | والقبة@2.08 | ضعيفة@2.72 | من@3.20 | الناحية@3.34 | دي.@3.72
+l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّبها@0.00 | في@0.48 | المطبخ@0.62 | بس@1.24 | من@1.48 | غير@1.60 | خواتم،@1.80 | واكتبلنا@2.28 | حصل@2.72 | إيه!@3.02
+[FS/FS-B08] 21.13s 1267 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B08/FS-B08.mp4
