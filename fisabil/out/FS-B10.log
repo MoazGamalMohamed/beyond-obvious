@@ -193,3 +193,72 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | فالمخ@0.00 | بيتلخبط@0.73 |
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مخي@0.27 | هو@0.55 | اللي@0.69 | غلطان@0.95 | وأنا@1.27 | اللي@1.53 | بعطس؟!@1.71
 [FS/FS-B10] 20.57s 1234 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6503.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 405/527 [00:00<00:00, 4049.27it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4884.76it/s]
+[0] E/Mariam: أطلع من الضلمة للشمس… أعطس على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26159.26it/s]
+     take 1: bad=0 [] whisper=0.031 unheard=[] lively=12.8
+     take 2: bad=1 [('مِن', ['dropped I'])] whisper=0.031 unheard=[] lively=17.4
+     take 3: bad=0 [] whisper=0.031 unheard=[] lively=16.8
+   => BEST bad=0 [] whisper=0.031 (3 takes)
+      say: أَطْلَع من الضَّلْمَة لِلشَّمْس. أَعْطَس عَلَى طُول!
+      heard: أطلع من الضلمة للشمس أعتس على طول
+      phones: a t l a m ə n ɯ d a l m ɛ l ɪ ʃ ʃ ɛ m s a t a s a l a t uː l
+[2] E/Mariam: طب النور ماله ومال مناخيري؟
+     take 1: bad=2 [('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U'])] whisper=0.115 unheard=[] lively=10.5
+     take 2: bad=2 [('طَب', ['dropped A*']), ('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.077 unheard=[] lively=16.1
+     take 3: bad=3 [('طَب', ['dropped A*']), ('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U'])] whisper=0.000 unheard=[] lively=10.4
+     take 4: bad=3 [('طَب', ['dropped A*']), ('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَالُه', ['dropped U'])] whisper=0.342 unheard=['مناخيري'] lively=23.2
+     take 5: bad=2 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَنَاخِيرِي', ['dropped A*'])] whisper=0.115 unheard=[] lively=17.7
+     take 6: bad=3 [('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.038 unheard=[] lively=17.5
+     take 7: bad=4 [('طَب', ['dropped A*']), ('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.038 unheard=[] lively=16.9
+     take 8: bad=2 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَالُه', ['dropped U'])] whisper=0.154 unheard=[] lively=14.4
+   => BEST bad=2 [(1, 'النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), (4, 'مَنَاخِيرِي', ['dropped A*'])] whisper=0.115 (8 takes)  <-- CHECK
+      say: طَب النور مَالُه ومال مناخيري؟
+      heard: طب النور ماله وما المناخيري
+      phones: t̪ a b n u r m aː l u w u m a l m a n ħ iː ɹ i
+TOTAL dur 18.85 s | lines with vowel issues: 1 | worst whisper 0.115
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5066.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▋  | 403/527 [00:00<00:00, 4026.82it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4815.68it/s]
+[2] E/Mariam: طب النور ماله ومال مناخيري؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17173.50it/s]
+     take 1: bad=3 [('طَب', ['dropped A*']), ('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U'])] whisper=0.038 unheard=[] lively=19.4
+     take 2: bad=1 [('النُّور', ['article il- not said (ال dropped)'])] whisper=0.077 unheard=[] lively=25.6
+     take 3: bad=3 [('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U']), ('وِمَال', ['extra vowel A'])] whisper=0.038 unheard=[] lively=19.6
+     take 4: bad=2 [('طَب', ['dropped A*']), ('النُّور', ['article il- not said (ال dropped)'])] whisper=0.077 unheard=[] lively=18.3
+     take 5: bad=3 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['A->I', 'interdental th/dh (not Egyptian)'])] whisper=0.038 unheard=[] lively=18.3
+     take 6: bad=2 [('طَب', ['dropped A*']), ('النُّور', ['article il- not said (ال dropped)'])] whisper=0.419 unheard=[] lively=8.3
+     take 7: bad=1 [('مَالُه', ['dropped U'])] whisper=0.417 unheard=['مناخيري'] lively=20.8
+     take 8: bad=2 [('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U'])] whisper=0.077 unheard=[] lively=21.5
+   => BEST bad=1 [(1, 'النُّور', ['article il- not said (ال dropped)'])] whisper=0.077 (8 takes)  <-- CHECK
+      say: طب النور ماله وِمَال مَنَاخِيرِي؟
+      heard: طب النور ماله ويمال منخيري
+      phones: t a b ʔ n n uː r m eː l u w i m a l m a n e ħ iː r i
+TOTAL dur 18.87 s | lines with vowel issues: 1 | worst whisper 0.077
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5440.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 428/527 [00:00<00:00, 4259.83it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4741.09it/s]
+[2] E/Mariam: طب النور ماله ومال مناخيري؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11777.23it/s]
+     take 1: bad=3 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَالُه', ['dropped U']), ('وِمَال', ['extra vowel A'])] whisper=0.265 unheard=['مناخيري'] lively=23.7
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=22.0
+     take 3: bad=3 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['A->U', 'interdental th/dh (not Egyptian)'])] whisper=0.154 unheard=[] lively=15.5
+     take 4: bad=2 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.115 unheard=[] lively=24.2
+     take 5: bad=2 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مَالُه', ['dropped U'])] whisper=0.077 unheard=[] lively=12.4
+     take 6: bad=1 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.038 unheard=[] lively=21.8
+     take 7: bad=1 [('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=23.4
+     take 8: bad=2 [('النُّور', ['article il- not said (ال dropped)']), ('مَالُه', ['dropped U'])] whisper=0.038 unheard=[] lively=17.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: طَب النور ماله ومال مناخيري؟
+      heard: طب النور ماله ومال مناخيري
+      phones: t a b u n n u r m e l u u m e l m a n a s iː r i
+TOTAL dur 18.88 s | lines with vowel issues: 0 | worst whisper 0.031
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22599.60it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=1 | أطلع@0.00 | من@0.42 | الضلمة@0.54 | للشمس@0.92 | أعطس@1.26 | على@1.56 | طول!@1.68
+l1 cut 0.00s flow=protect_live nbad=0 pauses=0 | إنت@0.00 | مش@0.29 | الوحيد@0.45 | حوالي@1.01 | واحد@1.77 | من@2.05 | كل@2.19 | أربعة@2.53 | زيك.@2.81
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | النور@0.20 | ماله@0.46 | ومال@0.84 | مناخيري؟@1.20
+l3 cut 0.19s flow=live nbad=0 pauses=0 | العصب@0.00 | اللي@0.51 | بيحس@0.73 | بالنور@1.11 | قريب@1.65 | أوي@2.50 | من@2.86 | العصب@3.10 | اللي@3.64 | بيحس@3.84 | بالمناخير.@4.18
+l4 cut 0.00s flow=live nbad=0 pauses=0 | فالمخ@0.00 | بيتلخبط@0.53 | ويفتكر@1.41 | إن@1.99 | فيه@2.19 | حاجة@2.59 | في@3.01 | مناخيرك!@3.13
+l5 cut 0.00s flow=raw nbad=0 pauses=1 | يعني@0.00 | مخي@0.42 | هو@0.72 | اللي@0.84 | غلطان@1.08 | وأنا@1.48 | اللي@1.68 | بعطس؟!@1.86
