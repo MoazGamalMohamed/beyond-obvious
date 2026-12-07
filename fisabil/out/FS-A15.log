@@ -279,3 +279,30 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: هنزل لأعمى حتة في البحر هون هناك
       phones: h a n z iː l l ʔ a m a ħ ɛ t a f a l b a ħ q uː m i n aː k
 TOTAL dur 17.21 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5027.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 411/527 [00:00<00:00, 4108.71it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4723.76it/s]
+[0] E/Mariam: هنزل لأعمق حتة في البحر… وأتمشى!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26409.04it/s]
+     take 1: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('البَحْر', ['dropped A*'])] whisper=0.350 unheard=['البحر'] lively=23.7
+     take 2: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('البَحْر', ['dropped A*'])] whisper=0.242 unheard=['البحر'] lively=23.9
+     take 3: bad=1 [('لِأَعْمَق', ['dropped A*'])] whisper=0.033 unheard=[] lively=22.2
+     take 4: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('وِأَتْمَشَّى', ['dropped A'])] whisper=0.000 unheard=[] lively=25.8
+     take 5: bad=2 [('هَنْزِل', ['I->A (unclear)']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.100 unheard=[] lively=21.5
+     take 6: bad=1 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=21.5
+     take 7: bad=1 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.142 unheard=[] lively=22.2
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=21.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: هنزل لِأَعْمَء حِتَّة في البحر. وِأَتْمَشَّى!
+      heard: هنزل لأعمق حتة في البحر وقتمشى
+      phones: h a n z i l ʔ aː m a ħ ɛ t f a l b a h uː ʔ a t m a ʃ ʃ a
+TOTAL dur 17.09 s | lines with vowel issues: 0 | worst whisper 0.114
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26024.89it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | هنزل@0.00 | لأعمق@0.39 | حتة@0.69 | في@0.97 | البحر@1.03 | وأتمشى!@1.50
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | الضغط@0.00 | هناك@0.44 | زي@0.95 | ما@1.40 | يكون@1.50 | خمسين@1.72 | طيارة@2.12 | واقفة@2.56 | فوقك.@2.88
+l2 cut 0.00s flow=live nbad=0 pauses=0 | خمسين@0.00 | طيارة؟!@0.39 | وعمقها@0.99 | كام؟@1.57
+l3 cut 0.22s flow=live nbad=0 pauses=0 | حوالي@0.00 | حداشر@0.42 | كيلو@0.66 | أعمق@1.43 | من@1.85 | أعلى@1.99 | جبل@2.33 | في@2.59 | الدنيا.@2.81
+l4 cut 0.19s flow=tight nbad=0 pauses=0 | لو@0.00 | حطيت@0.18 | الجبل@0.58 | ده@0.94 | جواها@1.14 | هيختفي،@1.70 | وفوقه@2.60 | اتنين@3.07 | كيلو@3.27 | مَيَّة!@3.59
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هعوم@0.91 | في@1.01 | البيسين@1.13 | بس!@1.47
+[FS/FS-A15] 19.79s 1187 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/FS-A15.mp4
