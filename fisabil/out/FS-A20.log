@@ -305,3 +305,25 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | ووزنهم@0.00 | كلهم@0.50 | م�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | اتنين@0.00 | مليون@0.32 | ونص@0.66 | نملة@1.08 | بتاعتي@1.28 | وأنا@1.72 | بصرّخ@2.10 | من@2.48 | نملة@2.60 | واحدة@2.90 | في@3.18 | المطبخ؟!@3.24
 [FS/FS-A20] 19.66s 1179 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/FS-A20.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4925.63it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|█████████▉| 526/527 [00:00<00:00, 5258.59it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5258.06it/s]
+[2] E/Mariam: ده عدد ولا شتيمة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25058.97it/s]
+     take 1: bad=1 [('عَدَد', ['dropped A'])] whisper=0.067 unheard=[] lively=17.0
+     take 2: bad=1 [('عَدَد', ['dropped A'])] whisper=0.567 unheard=[] lively=15.2
+     take 3: bad=1 [('عَدَد', ['dropped A'])] whisper=0.067 unheard=[] lively=17.4
+     take 4: bad=0 [] whisper=0.067 unheard=[] lively=13.6
+     take 5: bad=0 [] whisper=0.067 unheard=[] lively=17.1
+   => BEST bad=0 [] whisper=0.067 (5 takes)
+      say: دَه عدد وَلَّا شِتِيمَة؟
+      heard: دا عدد ولا شتيمة؟
+      phones: d aː ʕ a d a d w a l l a ʃ i t iː m a
+TOTAL dur 17.72 s | lines with vowel issues: 0 | worst whisper 0.128
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18157.53it/s]
+l0 cut 0.07s flow=live nbad=0 pauses=0 | لو@0.00 | كل@0.15 | النمل@0.43 | اللي@0.71 | في@0.89 | الدنيا@0.93 | اتلم@1.27 | في@1.49 | حتة@1.67 | واحدة؟@1.96
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | عددهم@0.00 | كلهم@0.36 | سبعتاشر@0.91 | خانة،@1.43 | تخيّل!@2.01
+l2 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | عدد@0.36 | ولا@0.64 | شتيمة؟!@0.84
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لكل@0.30 | واحد@0.62 | فينا@1.08 | حوالي@1.60 | اتنين@2.28 | مليون@2.42 | ونص@2.90 | نملة.@3.18
+l4 cut 0.00s flow=live nbad=1 pauses=0 | ووزنهم@0.00 | كلهم@0.50 | مع@0.98 | بعض@1.16 | حوالي@1.68 | خُمس@2.20 | وزن@2.48 | البشر.@2.78
+l5 cut 0.00s flow=live nbad=0 pauses=0 | اتنين@0.00 | مليون@0.42 | ونص@0.66 | نملة@0.66 | بتاعتي@1.30 | وأنا@1.91 | بصرّخ@2.19 | من@2.63 | نملة@2.75 | واحدة@3.05 | في@3.31 | المطبخ؟!@3.39
