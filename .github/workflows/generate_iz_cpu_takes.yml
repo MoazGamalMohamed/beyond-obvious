@@ -1,0 +1,66 @@
+name: Extra song takes on CPU - Idiom Zoo (free)
+
+# Idiom Zoo ONLY. Extra takes of a song with other seeds (same ACE-Step call as
+# generate_iz_cpu.yml), for when a take skips Bruno's opening lines or the key fact.
+# Input tokens are EPISODE@SEED, e.g. IZ052@2027,IZ052@4242. Takes come back as artifacts
+# only (take-<EP>-s<SEED>, file <slug>__s<SEED>.wav); the local pipeline picks the clearest.
+# Nothing is committed and nothing is posted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      takes:
+        description: "Comma-separated EPISODE@SEED tokens, e.g. IZ052@2027,IZ054@4242"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          TAKES: ${{ inputs.takes }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          inc = []
+          for tok in re.split(r"[ ,]+", os.environ["TAKES"]):
+              m = re.fullmatch(r"(IZ-?\d{3})@(\d{1,9})", tok)
+              if m:
+                  inc.append({"ep": m.group(1), "seed": m.group(2)})
+          print("matrix=" + json.dumps({"include": inc}))
+          PY
+
+  take:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space and add swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/.ghcup
+          sudo mkdir -p /mnt/iz_acestep && sudo chown "$USER" /mnt/iz_acestep
+          sudo fallocate -l 12G /mnt/iz_swap && sudo chmod 600 /mnt/iz_swap && sudo mkswap /mnt/iz_swap && sudo swapon /mnt/iz_swap || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate the take on CPU
+        env:
+          EP: ${{ matrix.ep }}
+          IZ_SEED: ${{ matrix.seed }}
+        run: python gen_cpu_iz.py "$EP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: take-${{ matrix.ep }}-s${{ matrix.seed }}
+          path: _cpu_out/*.wav
+          retention-days: 7

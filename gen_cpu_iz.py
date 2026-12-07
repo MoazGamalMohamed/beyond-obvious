@@ -97,11 +97,13 @@ def main():
         sys.exit("MODEL NOT READY")
     tags = f"{template_base_tags()}, {int(src['bpm'])} BPM"
     t1 = time.time()
+    seed_env = os.environ.get("IZ_SEED", "").strip()   # extra takes (generate_iz_cpu_takes.yml)
+    seed = int(seed_env) if seed_env.isdigit() else int(src.get("seed", 1337))
     result = handler.generate_music(captions=tags, lyrics=src["lyrics"], audio_duration=58.0, inference_steps=8,
-                                    guidance_scale=7.0, use_random_seed=False, seed=int(src.get("seed", 1337)),
+                                    guidance_scale=7.0, use_random_seed=False, seed=seed,
                                     infer_method="ode", shift=1.0, use_adg=False, vocal_language="en")
     data, sr = extract_wav(result)
-    out = os.path.join(OUT, f"{src['slug']}.wav")
+    out = os.path.join(OUT, f"{src['slug']}__s{seed}.wav" if seed_env.isdigit() else f"{src['slug']}.wav")
     sf.write(out, data, sr)
     print(src["slug"], "OK", out, os.path.getsize(out), "bytes", f"sr={sr}", f"generation {time.time() - t1:.0f} s", flush=True)
 
