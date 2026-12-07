@@ -304,3 +304,125 @@ loading VoiceTut + Whisper + phoneme model...
       heard: وقبل المنبه بشوية بيطلع حرمون اسم الكرتزول يجاهز جسمك
       phones: w o q a b l i l m u n a b i h b i ʃ u v a j e b i t l a h o r m uː n e s m u l k u r t i z uː l j iː ɡ ɛ h i z ɡ e s m a k
 TOTAL dur 20.42 s | lines with vowel issues: 1 | worst whisper 0.311
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15070.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12797.36it/s]
+[1] P/Mohammed: جسمك فيه ساعة… حافظة ميعادك كل يوم.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46598.49it/s]
+     take 1: bad=0 [] whisper=0.091 lively=12.3
+     take 2: bad=0 [] whisper=0.332 lively=13.6
+     take 3: bad=0 [] whisper=0.196 lively=14.7
+   => BEST bad=0 [] whisper=0.196 (3 takes)
+      say: جِسْمَك فِيه سَاعَة. حَافْظَة مِيعَادَك كُلّ يُوم.
+      heard: جسمك في ساعة حفظ معادك كل يوم
+      phones: ɡ ɪ s m ɛ k f iː s ɛ a h a v z ɔ m e r a d a k u l l i j uː m
+[2] P/Mohammed: وإنت لسه نايم، بيطلع هرمون اسمه الكورتيزول… يجهز جسمك.
+     take 1: bad=1 [('بِيِطْلَع', ['I->O (unclear)'])] whisper=0.291 lively=14.4
+     take 2: bad=1 [('لِسَّه', ['dropped A'])] whisper=0.175 lively=14.0
+     take 3: bad=3 [('لِسَّه', ['dropped A']), ('نَايِم', ['dropped A']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.175 lively=15.0
+     take 4: bad=3 [('لِسَّه', ['dropped A']), ('نَايِم', ['dropped A']), ('بِيِطْلَع', ['I->A (unclear)'])] whisper=0.078 lively=17.6
+     take 5: bad=2 [('نَايِم', ['dropped A']), ('بِيِطْلَع', ['dropped I*', 'I->U (unclear)'])] whisper=0.194 lively=14.1
+     take 6: bad=2 [('نَايِم', ['dropped A']), ('بِيِطْلَع', ['I->A (unclear)'])] whisper=0.214 lively=13.1
+     take 7: bad=2 [('وِإِنْتَ', ['dropped I']), ('نَايِم', ['dropped A'])] whisper=0.155 lively=15.0
+     take 8: bad=0 [] whisper=0.310 lively=13.1
+   => BEST bad=0 [] whisper=0.31 (8 takes)  <-- CHECK
+      say: وِإِنْتَ لسه نَايِم، بِيِطْلَع هُرْمُون اِسْمُه الكُورْتِيزُول. يِجَهِّز جِسْمَك.
+      heard: وإن تلس سنين بيطلع هوربن اسم الكورتيزل يجاهز جسمك
+      phones: w i n t e l i s s e n eː iː m b i t l aː h o r p u n i s m u l k u r t i z u l iː ɡ æ h i s ɡ i s m a k
+[4] P/Mohammed: في تجربة، ناس عرفوا إن المنبه هيرن بدري… فجسمهم سبقه بساعة!
+     take 1: bad=3 [('عِرْفُوا', ['I->A (unclear)']), ('هَيْرِنّ', ['extra vowel e']), ('فَجِسْمُهُم', ['dropped I'])] whisper=0.055 lively=13.5
+     take 2: bad=4 [('عِرْفُوا', ['I->A (unclear)']), ('المُنَبِّه', ['I->U (unclear)']), ('هَيْرِنّ', ['dropped A*']), ('فَجِسْمُهُم', ['dropped U'])] whisper=0.036 lively=16.4
+     take 3: bad=2 [('المُنَبِّه', ['I->O (unclear)']), ('سَبَقُه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.147 lively=16.2
+     take 4: bad=4 [('عِرْفُوا', ['I->A (unclear)']), ('إِنّ', ['dropped I']), ('هَيْرِنّ', ['extra vowel I']), ('فَجِسْمُهُم', ['dropped U'])] whisper=0.128 lively=15.4
+     take 5: bad=3 [('عِرْفُوا', ['I->A (unclear)']), ('إِنّ', ['dropped I']), ('هَيْرِنّ', ['dropped A*', 'extra vowel e'])] whisper=0.293 lively=14.4
+     take 6: bad=3 [('تَجْرُبَة', ['U->I (unclear)']), ('عِرْفُوا', ['I->A (unclear)']), ('إِنّ', ['dropped I'])] whisper=0.073 lively=14.2
+     take 7: bad=3 [('إِنّ', ['dropped I']), ('المُنَبِّه', ['I->U (unclear)']), ('هَيْرِنّ', ['extra vowel I'])] whisper=0.147 lively=16.1
+     take 8: bad=4 [('عِرْفُوا', ['I->A (unclear)']), ('إِنّ', ['dropped I']), ('المُنَبِّه', ['U->e (unclear)']), ('هَيْرِنّ', ['extra vowel I'])] whisper=0.055 lively=13.8
+   => BEST bad=2 [(5, 'المُنَبِّه', ['I->O (unclear)']), (9, 'سَبَقُه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.147 (8 takes)  <-- CHECK
+      say: فِي تَجْرُبَة، ناس عِرْفُوا إِنّ المُنَبِّه هيرن بَدْرِي. فَجِسْمُهُم سبقه بِسَاعَة!
+      heard: في تقربة نسعرفوا إن المنبهيرين بدري فجسمهم سبقوا بساعة
+      phones: f iː t a ɡ r u b a n e s ɛ r f uː i n n e l m u n a b o h a r i n b a d r i f e ɡ i s m u h u m s a b a q o b i s e j aː
+TOTAL dur 19.44 s | lines with vowel issues: 1 | worst whisper 0.31
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14360.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13065.75it/s]
+[2] P/Mohammed: وإنت لسه نايم، بيطلع هرمون اسمه الكورتيزول… يجهز جسمك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47469.17it/s]
+     take 1: bad=2 [('لِسَّه', ['dropped A']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.098 lively=16.2
+     take 2: bad=1 [('بِيِطْلَع', ['I->A (unclear)'])] whisper=0.155 lively=14.0
+     take 3: bad=3 [('لِسَّه', ['dropped A']), ('نَايِم', ['dropped A']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.232 lively=14.6
+     take 4: bad=1 [('وِإِنْتَ', ['dropped I'])] whisper=0.251 lively=14.6
+     take 5: bad=0 [] whisper=0.059 lively=15.1
+     take 6: bad=1 [('بِيِطْلَع', ['I->U (unclear)'])] whisper=0.214 lively=14.9
+     take 7: bad=2 [('بِيِطْلَع', ['I->A (unclear)']), ('الكُورْتِيزُول', ['dropped I'])] whisper=0.078 lively=14.6
+     take 8: bad=1 [('لِسَّه', ['dropped A'])] whisper=0.136 lively=13.7
+   => BEST bad=0 [] whisper=0.059 (8 takes)
+      say: وِإِنْتَ لِسَّه نَايِم، بِيِطْلَع هُرْمُون اِسْمُه الكُورْتِيزُول. يِجَهِّز جِسْمَك.
+      heard: وانت لسه نايم بيطلع حرمون اسم الكورتيزول يجاهز جسمك
+      phones: w e i n t e l i s s e h n eː j i m b e j e t l a h o r m uː n e s m u r k o r t iː z u l j iː ɡ a h e z ɡ i s m a k
+[4] P/Mohammed: في تجربة، ناس عرفوا إن المنبه هيرن بدري… فجسمهم سبقه بساعة!
+     take 1: bad=1 [('المُنَبِّه', ['I->U (unclear)'])] whisper=0.018 lively=18.8
+     take 2: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('هَيْرِنّ', ['extra vowel I'])] whisper=0.109 lively=14.2
+     take 3: bad=4 [('عِرْفُوا', ['I->A (unclear)']), ('إِنّ', ['dropped I']), ('المُنَبِّه', ['extra vowel A']), ('سَبَقُه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.128 lively=15.7
+     take 4: bad=3 [('عِرْفُوا', ['I->A (unclear)']), ('المُنَبِّه', ['I->O (unclear)']), ('فَجِسْمُهُم', ['dropped U'])] whisper=0.073 lively=17.0
+     take 5: bad=1 [('هَيْرِنّ', ['dropped A*', 'extra vowel I'])] whisper=0.201 lively=15.2
+     take 6: bad=3 [('عِرْفُوا', ['I->A (unclear)']), ('المُنَبِّه', ['I->U (unclear)']), ('هَيْرِنّ', ['extra vowel e'])] whisper=0.145 lively=16.7
+     take 7: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('المُنَبِّه', ['I->O (unclear)'])] whisper=0.201 lively=17.7
+     take 8: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('هَيْرِنّ', ['dropped A*'])] whisper=0.109 lively=14.8
+   => BEST bad=1 [(5, 'المُنَبِّه', ['I->U (unclear)'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: فِي تَجْرُبَة، نَاس عِرْفُوا إِنّ المُنَبِّه هَيْرِنّ بَدْرِي. فَجِسْمُهُم سَبَقُه بِسَاعَة!
+      heard: في تجربة ناس عرفوا إن المنب هيرن بدري فجسمهم سبقوا بساعة
+      phones: f iː t a ɡ r u b a n e s ɛ r f uː i n n e l m u n a b b u h a r i n n e b a d r i f e ɡ i s m u h u m s a b a o b i s e a
+TOTAL dur 19.48 s | lines with vowel issues: 1 | worst whisper 0.238
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11962.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12540.55it/s]
+[4] P/Mohammed: في تجربة، ناس عرفوا إن المنبه هيرن بدري… فجسمهم سبقه بساعة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50126.41it/s]
+     take 1: bad=2 [('المُنَبِّه', ['I->O (unclear)']), ('هَيْرِنّ', ['extra vowel I', 'extra vowel A'])] whisper=0.055 lively=15.1
+     take 2: bad=0 [] whisper=0.110 lively=13.9
+     take 3: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('هَيْرِنّ', ['dropped A*'])] whisper=0.091 lively=14.9
+     take 4: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('المُنَبِّه', ['U->I (unclear)'])] whisper=0.055 lively=15.6
+     take 5: bad=1 [('عِرْفُوا', ['I->A (unclear)'])] whisper=0.147 lively=16.7
+     take 6: bad=2 [('إِنّ', ['dropped I']), ('المُنَبِّه', ['I->U (unclear)'])] whisper=0.219 lively=16.0
+     take 7: bad=3 [('عِرْفُوا', ['I->A (unclear)']), ('إِنّ', ['dropped I']), ('المُنَبِّه', ['I->U (unclear)'])] whisper=0.165 lively=13.7
+     take 8: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('المُنَبِّه', ['I->O (unclear)'])] whisper=0.074 lively=17.9
+   => BEST bad=0 [] whisper=0.11 (8 takes)
+      say: فِي تَجْرُبَة، نَاس عِرْفُوا إِنّ المنبه هيرن بَدْرِي. فَجِسْمُهُم سَبَقُه بِسَاعَة!
+      heard: في تجربة ناس عرفوا ان المنبهيرين بدري فقسمهم سبقوا بساعة
+      phones: f iː t a ɡ r oː b ə n a s ɛ r f uː ɪ n n ə l m u n ɛ b eː h eː r ɪ n b ɛ d r iː f ɛ ɡ i s m oː h u m s a b a ʊ b i s eː a
+TOTAL dur 19.48 s | lines with vowel issues: 0 | worst whisper 0.238
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46898.34it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | بصحى@0.00 | قبل@0.46 | المنبه@0.64 | بدقيقة@1.12 | كل@1.52 | يوم!@1.70
+l1 cut 0.09s flow=tight nbad=0 pauses=0 | جسمك@0.00 | فيه@0.38 | ساعة@0.48 | حافظة@0.86 | ميعادك@1.38 | كل@1.77 | يوم.@1.97
+l2 cut 0.19s flow=tight nbad=0 pauses=0 | وإنت@0.00 | لسه@0.38 | نايم،@0.74 | بيطلع@1.06 | هرمون@1.67 | اسمه@2.05 | الكورتيزول@2.33 | يجهز@2.93 | جسمك.@3.43
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.02 | جسمي@0.54 | عرف@0.76 | الساعة@1.02 | كام؟!@1.46
+l4 cut 0.00s flow=edges nbad=0 pauses=3 | في@0.00 | تجربة،@0.12 | ناس@0.68 | عرفوا@1.38 | إن@1.62 | المنبه@1.72 | هيرن@2.18 | بدري@2.46 | فجسمهم@3.16 | سبقه@4.00 | بساعة!@4.36
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | جسمي@0.23 | عنده@0.55 | منبه@0.81 | وأنا@1.27 | دافعة@1.59 | فلوس@1.83 | في@2.15 | المنبه@2.29 | ده؟!@2.67
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14558.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13016.43it/s]
+[4] P/Mohammed: في تجربة، ناس عرفوا إن المنبه هيرن بدري… فجسمهم سبقه بساعة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50755.89it/s]
+     take 1: bad=1 [('المُنَبِّه', ['I->U (unclear)'])] whisper=0.073 lively=13.0
+     take 2: bad=0 [] whisper=0.109 lively=16.4
+     take 3: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('سَبَقُه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 lively=17.6
+     take 4: bad=2 [('عِرْفُوا', ['I->A (unclear)']), ('فَجِسْمُهُم', ['dropped I'])] whisper=0.091 lively=14.1
+     take 5: bad=3 [('إِنّ', ['dropped I']), ('هَيْرِنّ', ['extra vowel I']), ('فَجِسْمُهُم', ['dropped U'])] whisper=0.239 lively=17.0
+     take 6: bad=2 [('المُنَبِّه', ['U->I (unclear)']), ('هَيْرِنّ', ['dropped A*'])] whisper=0.165 lively=13.5
+     take 7: bad=2 [('عِرْفُوا', ['I->A (unclear)', 'extra vowel e']), ('إِنّ', ['dropped I'])] whisper=0.220 lively=14.7
+     take 8: bad=5 [('عِرْفُوا', ['extra vowel A', 'extra vowel A']), ('إِنّ', ['dropped I']), ('المُنَبِّه', ['I->U (unclear)']), ('هَيْرِنّ', ['extra vowel I']), ('فَجِسْمُهُم', ['dropped U'])] whisper=0.091 lively=12.5
+   => BEST bad=0 [] whisper=0.109 (8 takes)
+      say: فِي تَجْرُبَة، نَاس عِرْفُوا إِنّ المنبه هَيْرِنّ بَدْرِي. فَجِسْمُهُم سَبَقُه بِسَاعَة!
+      heard: في تقربة نسعرفوا إن المنبه يرن بدري فجسموهم سبق بساعة
+      phones: f iː t o ɡ r u b a n a s ɛ r f uː ʔ i n n e l m u n a b b i h a j r i n n a b a d r i f e ɡ i s m uː h u m s a b a o b i s eː aː
+TOTAL dur 18.5 s | lines with vowel issues: 0 | worst whisper 0.238
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32125.17it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | بصحى@0.00 | قبل@0.46 | المنبه@0.64 | بدقيقة@1.12 | كل@1.52 | يوم!@1.70
+l1 cut 0.09s flow=tight nbad=0 pauses=0 | جسمك@0.00 | فيه@0.38 | ساعة@0.48 | حافظة@0.86 | ميعادك@1.38 | كل@1.77 | يوم.@1.97
+l2 cut 0.19s flow=tight nbad=0 pauses=0 | وإنت@0.00 | لسه@0.38 | نايم،@0.74 | بيطلع@1.06 | هرمون@1.67 | اسمه@2.05 | الكورتيزول@2.33 | يجهز@2.93 | جسمك.@3.43
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.02 | جسمي@0.54 | عرف@0.76 | الساعة@1.02 | كام؟!@1.46
+l4 cut 0.26s flow=live nbad=0 pauses=0 | في@0.00 | تجربة،@0.12 | ناس@0.55 | عرفوا@0.55 | إن@1.11 | المنبه@1.25 | هيرن@1.75 | بدري@2.03 | فجسمهم@2.43 | سبقه@3.26 | بساعة!@3.62
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | جسمي@0.23 | عنده@0.55 | منبه@0.81 | وأنا@1.27 | دافعة@1.59 | فلوس@1.83 | في@2.15 | المنبه@2.29 | ده؟!@2.67
+[FS/FS-B19] 20.13s 1207 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B19/FS-B19.mp4
