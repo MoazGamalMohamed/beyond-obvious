@@ -1,0 +1,19 @@
+[FS-B28] check OK (6 lines)
+[FS-B28] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B28 8 0,1,2,3,4,5
+   line 0 E: vowels [[5, 'عَلَامَة', ['dropped A']]] | words 0.089 | lively 25.5 | 3.48s
+   line 1 E: vowels OK | words 0.026 | lively 26.3 | 2.53s
+   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.96s
+   line 3 P: vowels [[6, 'العِين', ['extra vowel A']]] | words 0.072 | lively 16.4 | 4.95s
+   line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.2s
+   line 5 P: vowels [[2, 'بِيُرْسُم', ['dropped I', 'U->e (unclear)', 'U->I (unclear)']], [4, 'وِبِيِضْحَك', ['dropped I*', 'I->A (unclear)']]] | words 0.0 | lively 17.5 | 3.56s
+[FS-B28] lines [0, 3, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B28 8 0,3,5
+   line 0 E: vowels [[6, 'الزَّايِد', ['dropped A']], [7, 'بِالعِين', ['I->A (unclear)']]] | words 0.109 | lively 13.8 | 3.48s
+   line 1 E: vowels OK | words 0.026 | lively 26.3 | 2.53s
+   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.96s
+   line 3 P: vowels [[6, 'العِين', ['extra vowel A']]] | words 0.0 | lively 15.7 | 4.81s
+   line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.2s
+   line 5 P: vowels [[2, 'بِيُرْسُم', ['U->e (unclear)', 'U->e (unclear)']]] | words 0.0 | lively 14.7 | 3.36s
+[FS-B28] lines [0, 3, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B28 8 0,3,5
