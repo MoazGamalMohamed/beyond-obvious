@@ -1,0 +1,53 @@
+name: WL fetch images (coverage check)
+
+# Fast, render-free job: resolves every beat's real photo on GitHub's open
+# network (flickr etc. are blocked on the agent proxy locally) and reports which
+# queries MISS, so we can reword them before committing to the long render.
+# Uploads the resolved JPGs + credits as artifact "wl-media" to commit back.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow requests
+      - name: Fetch full-film photos
+        working-directory: studio_longform
+        run: |
+          echo "===== lf_script.py photos ====="
+          python fetch_media.py || true
+          echo "===== build_toon.py photos ====="
+          python fetch_toon_media.py || true
+          echo "===== MISS SUMMARY ====="
+          python - <<'PY'
+import json, os
+import fetch_media as fm
+from lf_script import SCRIPT
+miss=[]
+for d in SCRIPT:
+    q=d.get("img")
+    if q and not os.path.exists(os.path.join(fm.MEDIA, fm.slug(q)+".jpg")):
+        miss.append(q)
+print(f"{len(miss)} MISSING on open network:")
+for q in miss: print("  MISS:", q)
+PY
+          echo "resolved jpgs:"; ls assets/media/*.jpg | wc -l
+      - name: Upload media
+        uses: actions/upload-artifact@v4
+        with:
+          name: wl-media
+          path: |
+            studio_longform/assets/media/*.jpg
+            studio_longform/assets/media/credits.json
+            studio_longform/assets/media/CREDITS.txt
+          retention-days: 7

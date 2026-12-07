@@ -226,8 +226,7 @@ SCRIPT = [
       highlight=0.3, title="LOOK DOWN", img="sedimentary rock layers cliff canyon"),
     S("million", "strata",
       "Our century is written as a single thin stripe in the stone. Plastic. Aluminum. Concrete. A smear of soot from a world that burned coal and oil.",
-      highlight=0.7, title="THE THIN STRIPE", sub="our technofossils", arrow=(0.5, 0.26, 90),
-      img="rock strata layers geology"),
+      highlight=0.7, title="THE THIN STRIPE", sub="everything we made"),   # clear cartoon strata (objects in the line)
     S("million", "strata",
       "There is even a signature fossil for our age, and it is not a skyscraper. It is the humble chicken bone, billions of them, from the one bird we raised above all others.",
       highlight=0.8, title="THE CHICKEN BONE", sub="the fossil of the human age", img="fossil bone embedded in rock"),

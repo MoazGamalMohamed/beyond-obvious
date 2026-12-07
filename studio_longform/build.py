@@ -10,6 +10,7 @@ Outputs land in studio_longform/out/.
 import os, sys, math, json, cairo, numpy as np
 import lf_core as core
 import lf_scenes as sc
+import lf_toon as tn            # clear flat-design scenes (approved look) — e.g. strata
 import lf_score as mus
 import lf_media as med
 from lf_core import W, H, FPS, SR, clamp, prog, ease, ease_out, ease_in, lerp
@@ -19,7 +20,9 @@ VOICE = os.environ.get("LF_VOICE", "bm_george")
 SPEED = float(os.environ.get("LF_SPEED", "0.90"))
 GAP = 0.5
 CH_GAP = 1.4
-XFADE = 0.4                      # cross-dissolve between beats (seconds)
+XFADE = 0.45                     # smooth cross-dissolve between beats (no sharp cuts)
+FADE_IN = 0.6                    # ease up from black at the very start
+FADE_OUT = 0.9                   # ease down to black at the very end
 OUT = os.path.join(core.ROOT, "out")
 SLUG = "WhatIfLab_If_Every_Human_Vanished"
 CH_INDEX = {k: i for i, (k, _) in enumerate(CHAPTERS)}
@@ -123,7 +126,14 @@ def draw_scene(c, seg, lt):
             sc.bridge(c, base + 120, lt, collapse=ease(prog(lt, 0.2, dur)) * d.get("collapse", 0.0))
             sc.flood(c, base + 120, 200, lt, acc0)
         elif scene == "strata":
-            sc.strata(c, lt, highlight=d.get("highlight", 0.0))
+            # clear flat-design cross-section: rock layers + ONE bright line
+            # holding recognizable human objects, with a pointer to it
+            anth = tn.strata(c, gt, key=key)
+            bob = math.sin(gt * 3) * 6; cx = W * 0.5
+            c.set_source_rgba(1.0, 0.86, 0.35, 0.95)
+            c.set_line_width(8); c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.move_to(cx - 24, anth - 78 - bob); c.line_to(cx, anth - 48 - bob)
+            c.line_to(cx + 24, anth - 78 - bob); c.stroke()
         elif scene == "nature":
             sc.skyline(c, base + 120, acc0, lt, decay=0.5, grow=d.get("grow", 0.0))
             g = cairo.LinearGradient(0, 0, 0, H)
@@ -165,7 +175,7 @@ def draw_scene(c, seg, lt):
         scrim(c, 600)
         lower_text(c, d, key, lt, y=812)
 
-    if d.get("arrow"):
+    if d.get("arrow") and not (scene == "strata" and not photo):   # cartoon strata has its own pointer
         aw = d["arrow"]
         ang = math.radians(aw[2]) if len(aw) > 2 else math.radians(35)
         sc.red_arrow(c, aw[0] * W, aw[1] * H, ang, lt)
@@ -235,6 +245,13 @@ def frames(segs, total, nframes):
             ci = CH_INDEX[seg["ch"]]
             sc.progressbar(mc, t / total, CHAPTERS, ci)
             sc.watermark(mc)
+        # smooth open/close — never a sharp cut to or from black
+        if t < FADE_IN:
+            mc.set_source_rgba(0, 0, 0, 1 - ease(clamp(t / FADE_IN, 0, 1)))
+            mc.rectangle(0, 0, W, H); mc.fill()
+        elif t > total - FADE_OUT:
+            mc.set_source_rgba(0, 0, 0, ease(clamp((t - (total - FADE_OUT)) / FADE_OUT, 0, 1)))
+            mc.rectangle(0, 0, W, H); mc.fill()
         main.flush()
         yield bytes(main.get_data())
 
@@ -245,15 +262,15 @@ def build_audio(segs, total, path):
         if s["audio"] is not None:
             dia.append((s["start"], s["audio"]))
         d = s["d"]
-        # stingers: boom on chapter cards + key reveals, whoosh on scene entry
+        # accents only, kept clean (NO noise riser on chapter turns — moaz flagged it):
+        # a soft tonal shimmer marks each chapter; the score adds its own pad swell.
         if d["scene"] == "chapter" and not d.get("card"):
-            sfx.append((s["start"], mus.boom(gain=0.8), 0.9))
-            sfx.append((s["start"], mus.riser(1.4, 0.5), 0.6))
+            sfx.append((s["start"] + 0.1, mus.shimmer(1.8, 0.16), 0.55))
         elif d.get("title") in ("MELTDOWN", "WE WERE HERE", "LONGER THAN THE SUN",
                                  "FROZEN FOREVER", "A BILLION YEARS"):
-            sfx.append((s["start"] + 0.2, mus.boom(gain=0.6), 0.7))
+            sfx.append((s["start"] + 0.2, mus.boom(gain=0.5), 0.6))   # deep, soft reveal
         if d["scene"] in ("flood", "bridge"):
-            sfx.append((s["start"], mus.sub_rumble(2.4, 0.4), 0.6))
+            sfx.append((s["start"], mus.sub_rumble(2.4, 0.3), 0.5))   # low atmospheric rumble
         if d["scene"] in ("voyager", "radio", "strata"):
             sfx.append((s["start"] + 0.3, mus.shimmer(1.6, 0.35), 0.5))
     cs = chapter_starts(segs)
