@@ -7,6 +7,7 @@ name: Instagram Reel - Idiom Zoo
 on:
   schedule:
     - cron: "0 18 * * *"     # 18:00 UTC daily = 12:00 PM America/Chicago (CST) — Idiom Zoo daily slot
+    - cron: "15 18 * * *"    # 18:15 UTC: second item on a day with an 18:00Z extra (e.g. IZ-E03 teaser + IZ-014)
     - cron: "0 23 * * *"     # 2nd daily pass (23:00 UTC, same day) re-posts today's slot if the 18:00 run failed; CATCHUP also recovers a missed prior day
   workflow_dispatch: {}       # allow manual run
 
@@ -41,6 +42,7 @@ jobs:
           VIDEOS_DIR: "videos_idiomzoo"
           VIDEO_BASE_URL: "https://moazgamalmohamed.github.io/beyond-obvious"
           CATCHUP: "1"
+          RESPECT_PUBLISH_TIME: "1"   # extras sit on days with a regular post: never post a slot before its time
         run: python post_instagram.py
       - name: Save state
         run: |
