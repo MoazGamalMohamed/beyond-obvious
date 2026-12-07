@@ -7,7 +7,7 @@ align   : global alignment (DP) with phonetic costs; then, per word, every inter
           come out in the right class (fatha=A, kasra=I, damma=U) and must not be dropped.
 This is what catches تُضلم for تِضلم, مِستعمل for مُستعمل, لَفّات for لَفِّت, نَفْس for نَفَس.
 """
-import re, unicodedata
+import os, re, unicodedata
 
 FATHA, KASRA, DAMMA, SUKUN, SHADDA, TANWIN_F = "َ", "ِ", "ُ", "ْ", "ّ", "ً"
 HARAKA = {FATHA: "A", KASRA: "I", DAMMA: "U"}
@@ -248,7 +248,7 @@ def _proclitic(w):
     return len(w) > 2 and w[0] in "وبلفك" and w[1] == "\u0650" and w[2] not in "اويى" and len(letters) >= 4
 
 
-def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=()):
+def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=(), native="auto", trace=None):
     """words_diac: fully diacritized targets IN CONTEXT (construct heads already in their -it form, see
     eg_context / fisabil_tts.line_targets). strict: indexes of words where a DROPPED vowel is an error too
     (minimal pairs like نَفَس/نَفْس). construct: indexes of construct heads; breaks: indexes of words followed
@@ -272,6 +272,18 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
     # construct state (iḍāfa): an indefinite noun in -a (taa marbuta) right before a definite word is said -it in
     # Egyptian (مَيِّت الأرض, فرقعِت البالونة); its final -a may be heard as [i]/[e] without that being a slip
     bad = {}
+
+    def add(wi, pos, why):
+        """record a flag; a vowel-level flag that most native Egyptians also get on this word at this place is how
+        the word is said (eg_native, "copy the natives"), so it is waived, except on moaz's words / minimal pairs."""
+        if trace is not None:
+            trace.append((wi, pos, why))
+        if native == "auto" and (hard is None or wi not in hard) and os.environ.get("FS_NATIVE", "1") != "0":
+            import eg_native
+            if eg_native.waivable(why) and eg_native.waived(words_diac[wi], pos, why):
+                return
+        bad.setdefault(wi, []).append(why)
+
     for ti, hj in path:
         if ti is None:
             continue
@@ -279,9 +291,9 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
         if kind != "V" and hj is not None:
             hc = heard[hj][1]
             if cls == "QH" and hc == "Q":
-                bad.setdefault(wi, []).append("MSA q (Egyptian says a glottal stop)")
+                add(wi, pos, "MSA q (Egyptian says a glottal stop)")
             elif hc == "DH":
-                bad.setdefault(wi, []).append("interdental th/dh (not Egyptian)")
+                add(wi, pos, "interdental th/dh (not Egyptian)")
             continue
         if kind != "V" or cls in ("?", "ART"):
             continue
@@ -292,38 +304,38 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
             # [i] right after the glide [j] (or [u] after [w]) is spectrally continuous with it: the phoneme model
             # cannot hear it as a separate segment, so its "absence" is not evidence of a slip (دقايق = daʔaa-yeʔ)
             if wi in strict and not edge and not glide and not (pos == 1 and _proclitic(words_diac[wi])):
-                bad.setdefault(wi, []).append(f"dropped {cls}")
+                add(wi, pos, f"dropped {cls}")
         elif wi in strict and not edge and heard[hj][0] != "V":
-            bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]} (vowel heard as consonant)")
+            add(wi, pos, f"{cls.strip('*')}->{heard[hj][1]} (vowel heard as consonant)")
         elif wi in strict and not edge and cls in ("I", "I*", "U") and heard[hj][0] == "V" \
                 and _sub(("V", cls), heard[hj]) >= 0.35 \
                 and not (hard is not None and wi not in hard and cls in ("I", "I*") and heard[hj][1] in ("E", "e")):
             # kasra/damma must be CLEAR; on ordinary words a kasra heard as [e] is the normal Cairene allophone
             # (ḥiss ~ ḥess), on moaz's words and minimal pairs ("hard") it must be a clear [i]
-            bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]} (unclear)")
+            add(wi, pos, f"{cls.strip('*')}->{heard[hj][1]} (unclear)")
         elif heard[hj][0] == "V" and pos == L - 2 and words_diac[wi].endswith("\u064e\u0643") \
                 and cls.startswith("A") and heard[hj][1] in ("I", "e"):
             # 2nd-person ending -ak (masc.) heard as -ik/-ek: a gender slip a listener hears at once (راسَك -> راسِك)
-            bad.setdefault(wi, []).append(f"-ak heard as -{heard[hj][1].lower()}k (gender)")
+            add(wi, pos, f"-ak heard as -{heard[hj][1].lower()}k (gender)")
         elif heard[hj][0] == "V" and pos == L - 2 and words_diac[wi].endswith("\u0650\u0643") \
                 and cls.startswith("I") and heard[hj][1] == "A":
-            bad.setdefault(wi, []).append("-ik heard as -ak (gender)")
+            add(wi, pos, "-ik heard as -ak (gender)")
         elif heard[hj][0] == "V" and _sub(("V", cls), heard[hj]) >= 0.8 and not (pos == L - 1 and cls.startswith("A") and heard[hj][1] in ("e", "E")) \
                 and not (pos == L - 1 and cls.startswith("I") and heard[hj][1] in ("E", "e")) \
                 and not (pos == L - 1 and cls.startswith("A") and wi in construct and heard[hj][1] in ("I", "e", "E")):
             # word-final vowels: Cairene fronting (-a ~ [e], -i ~ [e]) is fine, but a final -a heard as a clear [i]
             # (حتة -> حتي) or a final -i heard as [a] changes the word (Dec 7 re-listen) -> flagged
-            bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]}")
+            add(wi, pos, f"{cls.strip('*')}->{heard[hj][1]}")
     _context_rules(words_diac, target, heard, path, strict, construct, breaks, bad)
-    last = None                                                      # stray vowels INSIDE a strict word
+    last = lastpos = None                                            # stray vowels INSIDE a strict word
     for k, (ti, hj) in enumerate(path):
         if ti is not None:
-            last = target[ti][2]; continue
+            last, lastpos = target[ti][2], target[ti][3]; continue
         if last is None or last not in strict or heard[hj][0] != "V" or heard[hj][1] == "?":
             continue
         nxt = next((target[p][2] for p, _ in path[k + 1:] if p is not None), None)
         if nxt == last:
-            bad.setdefault(last, []).append(f"extra vowel {heard[hj][1]}")
+            add(last, lastpos, f"extra vowel {heard[hj][1]}")
     return len(bad), [(wi, words_diac[wi], why) for wi, why in sorted(bad.items())]
 
 
@@ -345,7 +357,10 @@ def b_need_vowel(wi, tks, breaks, construct):
     if (wi - 1) in construct:                # surʕit iṣ-ṣarūx: -it and il- may share one vowel (surʕt iṣ-ṣ / surʕi tiṣ-ṣ)
         return False
     prev = tks[wi - 1]
-    return bool(prev) and prev[-1][0] in ("C", "C2")
+    # after a word ending in the glide y/w (زي، جوّ) the article's i is spectrally continuous with the glide
+    # (zayy iṣ-ṣarūx = [zajjisˤ...]): the phoneme model cannot hear it as a separate vowel, exactly like the
+    # [i] after [j] inside a word (Dec 7: «زي الصاروخ» failed every shipped take while the raw take passed)
+    return bool(prev) and prev[-1][0] in ("C", "C2") and prev[-1][1] not in ("J", "W")
 
 
 def _context_rules(words_diac, target, heard, path, strict, construct, breaks, bad):
