@@ -12,7 +12,7 @@ EP = dict(code="FS-B17", kind="ليه", title="جرّب تزغزغ نَفْسَ�
     ("P", "المخ شايف إيدك جاية من بدري… فبيهدّي الإحساس."),
     ("E", "طب ولو حد تاني زغزغني؟"),
     ("P", "مخك مش عارف الإيد جاية منين… والمفاجأة دي هي السر!"),
-    ("E", "جرّب كده دلوقتي… وقولنا ضحكت ولا لأ!"),
+    ("E", "جرّب بنَفْسَك… مش هتعرف!"),
 ))
 HEADER = "ليه منقدرش نزغزغ نَفْسنا؟"
 TAIL = 1.4
@@ -29,7 +29,7 @@ BEATS = [
          props=[P("1fab6", w="زغزغني", x=820, y=560, size=200, anim="swing")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f632", w="والمفاجأة", x=380, y=660, size=240, anim="pop"),
          P("1f923", w="السر", x=780, y=660, size=260, anim="shake")]),
-    dict(shot="react", who="E", mood="happy", arms="point", bg="burst3", sticker=("جرّب دلوقتي!", "جرّب"),
-         props=[P("1f923", w="ضحكت", x=820, y=560, size=200, anim="shake")], end_sfx="boing"),
+    dict(shot="react", who="E", mood="happy", arms="point", bg="burst3", sticker=("جرّب بنَفْسَك!", "جرّب"),
+         props=[P("1f923", w="هتعرف", x=820, y=560, size=200, anim="shake")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

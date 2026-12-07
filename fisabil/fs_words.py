@@ -109,6 +109,8 @@ def run(key):
     res = []
     for (who, text, o), m in zip(ep["lines"], meta):
         raw = m.get("raw_wav", m["wav"])                 # always align + tighten from the untouched take
+        if not os.path.exists(raw):                       # take made on another machine: same file under vo/
+            raw = os.path.join(HERE, "vo", os.path.basename(raw))
         dur = sf.info(raw).duration
         a, sr = sf.read(raw, dtype="float32")
         a = a.mean(1) if a.ndim > 1 else a

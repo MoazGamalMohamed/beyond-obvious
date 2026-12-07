@@ -8,9 +8,9 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Investigations")
 EP = dict(code="FS-A16", kind="لو", title="لو الشمس قد برتقانة… أقرب نجم هيبقى فين؟ 🍊",
           hook="لو الشمس قد برتقانة؟", music=_m, credit=_c, lines=lines(
-    ("E", "لو الشمس بقت قد برتقانة… الأرض هتبقى قد إيه؟"),
+    ("E", "لو الشمس برتقانة… الأرض تبقى إيه؟"),
     ("P", "حباية رمل صغيرة… بعيدة عنها حوالي عشرة متر."),
-    ("E", "حباية رمل؟! طب وأقرب نجم؟"),
+    ("E", "حباية رمل؟! طب والنجم اللي جنبنا؟"),
     ("P", "برتقانة تانية… على بعد أكتر من ألفين كيلو."),
     ("P", "يعني لو الشمس في مصر… النجم اللي جنبها هيكون في ألمانيا!"),
     ("E", "يعني الفضاء ده… فاضي بالشكل ده؟!"),
@@ -20,13 +20,13 @@ TAIL = 1.4
 CAPTION = "لو صغّرنا الشمس لحد ما تبقى قد برتقانة… أقرب نجم هيبقى فين؟ 🍊\n#فى_سبيل_العلم #لو #الفضاء #علوم"
 PIN = "كنت متخيل الفضاء فاضي للدرجة دي؟ 🌌👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="happy", sticker=("قد برتقانة!", "برتقانة"),
+    dict(shot="hook", who="E", mood="happy", sticker=("برتقانة!", "برتقانة"),
          props=[P("1f34a", w="برتقانة", x=820, y=540, size=240, anim="pulse")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f34a", w=0, x=300, y=640, size=240, anim="pulse"),
          P("1f30d", w="رمل", x=820, y=660, size=50, anim="pop")], arrow=("رمل", 815, 640, 860, 980),
          number=("~١٠ متر", "عشرة", 560, 360, 120)),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("حباية رمل؟!", "حباية"),
-         props=[P("2b50", w="نجم", x=820, y=560, size=200, anim="spin")]),
+         props=[P("2b50", w="والنجم", x=820, y=560, size=200, anim="spin")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f34a", w="برتقانة", x=760, y=640, size=220, anim="pulse")],
          number=("+٢٠٠٠ كم", "ألفين", 540, 360, 120)),
     dict(shot="scene", bg="sky", who="P", props=[P("1f5fa_fe0f", w="مصر", x=560, y=700, size=420, anim="pop"),
