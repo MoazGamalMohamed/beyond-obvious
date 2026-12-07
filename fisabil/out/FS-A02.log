@@ -173,3 +173,21 @@ l4 cut 0.29s flow=live nbad=0 | واليوم@0.10 | هيبقى@0.38 | طوله@0
 l5 cut 0.00s flow=live nbad=0 | ست@0.00 | شهور@0.00 | ليل؟@0.51 | أخيرًا@0.73 | هنام@1.27 | كفاية!@1.49
 [FS/FS-A02] 18.45s 1107 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14084.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12233.30it/s]
+[3] E/Mariam: يا نهار أبيض! وبعدين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46547.27it/s]
+     take 1: bad=0 [] whisper=0.311 unheard=['نهار'] lively=27.6
+     take 2: bad=1 [('نَهَار', ['dropped A*', 'dropped A*'])] whisper=0.258 unheard=['نهار'] lively=25.1
+     take 3: bad=1 [('نَهَار', ['dropped A*'])] whisper=0.053 unheard=[] lively=24.5
+     take 4: bad=1 [('نَهَار', ['dropped A*'])] whisper=0.311 unheard=['نهار'] lively=27.0
+     take 5: bad=2 [('نَهَار', ['dropped A*']), ('أَبْيَض', ['dropped A*', 'dropped A*'])] whisper=0.258 unheard=['نهار'] lively=22.6
+     take 6: bad=0 [] whisper=0.105 unheard=[] lively=27.2
+     take 7: bad=1 [('نَهَار', ['dropped A*'])] whisper=0.311 unheard=['نهار'] lively=29.0
+     take 8: bad=1 [('نَهَار', ['dropped A*'])] whisper=0.258 unheard=['نهار'] lively=28.4
+   => BEST bad=0 [] whisper=0.105 (8 takes)
+      say: يا نَهَار أَبْيَض! وبعدين؟
+      heard: ينهار أبيض وبعدين
+      phones: j a n a ɔ r a b j ɔ d u b a d i n
+[5] E/Mariam: ست شهور ليل؟ أخيرًا هنام كفاية!
