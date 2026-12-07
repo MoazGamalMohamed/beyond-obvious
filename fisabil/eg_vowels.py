@@ -257,6 +257,11 @@ def check_line(words_diac, phones, strict=(), hard=None):
             target.append((t[0], t[1], wi, p, len(tk)))
     heard = heard_classes(phones)
     _, path = align([(t[0], t[1]) for t in target], heard)
+    # construct state (iḍāfa): an indefinite noun in -a (taa marbuta) right before a definite word is said -it in
+    # Egyptian (مَيِّت الأرض, فرقعِت البالونة); its final -a may be heard as [i]/[e] without that being a slip
+    bare = [HARAKAT_RE.sub("", w) for w in words_diac]
+    construct = {i for i in range(len(bare) - 1) if bare[i].endswith("ة") and not bare[i].startswith("ال")
+                 and bare[i + 1].startswith("ال")}
     bad = {}
     for ti, hj in path:
         if ti is None:
@@ -295,7 +300,8 @@ def check_line(words_diac, phones, strict=(), hard=None):
                 and cls.startswith("I") and heard[hj][1] == "A":
             bad.setdefault(wi, []).append("-ik heard as -ak (gender)")
         elif heard[hj][0] == "V" and _sub(("V", cls), heard[hj]) >= 0.8 and not (pos == L - 1 and cls.startswith("A") and heard[hj][1] in ("e", "E")) \
-                and not (pos == L - 1 and cls.startswith("I") and heard[hj][1] in ("E", "e")):
+                and not (pos == L - 1 and cls.startswith("I") and heard[hj][1] in ("E", "e")) \
+                and not (pos == L - 1 and cls.startswith("A") and wi in construct and heard[hj][1] in ("I", "e", "E")):
             # word-final vowels: Cairene fronting (-a ~ [e], -i ~ [e]) is fine, but a final -a heard as a clear [i]
             # (حتة -> حتي) or a final -i heard as [a] changes the word (Dec 7 re-listen) -> flagged
             bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]}")
