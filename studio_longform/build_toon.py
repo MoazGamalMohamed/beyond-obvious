@@ -36,43 +36,35 @@ def S(chapter, scene, narration, **d):
 def acc(key): return sc.pal(key)[1] if key in sc.PAL else sc.pal("hour")[1]
 
 SCRIPT = [
-    S("cold", "t_title", "", card="WHAT IF LAB", sub="If Every Human Vanished Tonight", hold=3.2,
-      watt=(0.5, 0.52, 1.7), mood="curious", look=(0.2, 0.0)),
+    S("cold", "t_title", "", card="WHAT IF LAB", sub="If Every Human Vanished Tonight", hold=3.0),
 
     S("cold", "t_city", "Right now, as you watch this, eight billion people are alive, and our cities glow across the whole planet.",
-      sky="night", lit=1.0, title="8 BILLION", label="TONIGHT",
-      watt=(0.60, 0.28, 1.4), mood="awe", look=(-0.5, 0.4)),
+      sky="night", lit=1.0, title="8 BILLION", label="TONIGHT"),
 
     S("cold", "t_vanish", "Now imagine that, in a single instant, every last one of them simply vanishes. No bodies, no warning. Just gone.",
-      sky="dusk", anim={"vanish": (0.0, 1.0)}, title="EVERYONE VANISHES", title_top=True, say="huh?",
-      watt=(0.5, 0.42, 1.3), mood="alert", look=(0.0, 0.5)),
+      sky="dusk", anim={"vanish": (0.0, 1.0)}, title="EVERYONE VANISHES", title_top=True),
 
     S("cold", "t_city", "The lights stay on. The machines keep running. There is just no one left to run them.",
-      sky="dusk", lit=0.95, title="NOBODY LEFT", sub="the machines keep running",
-      watt=(0.52, 0.30, 1.5), mood="sad", look=(-0.3, 0.3)),
+      sky="dusk", lit=0.95, motif="gears", title="MACHINES KEEP RUNNING"),
 
     S("week", "t_city", "Within days, the power grids give out, and city by city, the lights go dark for good.",
-      sky="cold", anim={"lit": (0.9, 0.05)}, title="THE LIGHTS GO OUT", label="WEEK ONE",
-      watt=(0.5, 0.40, 1.6), mood="sad", look=(0.0, 0.2)),
+      sky="cold", anim={"lit": (0.9, 0.05), "alive": (1.0, 0.0)}, motif="power",
+      title="THE LIGHTS GO OUT", label="WEEK ONE"),
 
     S("year", "t_city", "But nature does not wait. Vines swallow the streets, and forests push up through the cracking concrete.",
-      sky="green", lit=0.0, anim={"green": (0.0, 0.9), "decay": (0.2, 0.55)},
-      title="NATURE TAKES OVER", label="YEARS LATER",
-      watt=(0.62, 0.30, 1.4), mood="happy", look=(-0.4, 0.5)),
+      sky="green", lit=0.0, anim={"green": (0.0, 0.95), "decay": (0.2, 0.55)},
+      title="NATURE TAKES OVER", label="YEARS LATER"),
 
     S("deep", "t_strata", "Fast forward a million years. Almost everything we ever built has been crushed into a single, thin layer in the rock.",
-      sky="green", title="ONE THIN LINE", sub="everything we made",
-      watt=(0.70, 0.46, 1.4), mood="alert", point=(0.5, "anth")),
+      sky="green", title="ONE THIN LINE", sub="everything we made", arrow_anth=True),
 
     S("payoff", "t_space", "And yet one thing outlives it all. Out in the dark, the Voyager probes drift on, carrying a golden record of who we were.",
-      title="LONGER THAN THE SUN", say="whoa",
-      watt=(0.66, 0.56, 1.5), mood="awe", look=(-0.5, -0.3)),
+      title="LONGER THAN THE SUN"),
 
     S("payoff", "t_space", "Long after the Sun itself has burned out, that quiet little record will still be the last proof that we were ever here.",
       photo="voyager golden record", title="WE WERE HERE", chime=True),
 
-    S("payoff", "t_title", "", card="WHAT IF LAB", sub="the full film, animated — coming on your word", hold=3.0,
-      watt=(0.5, 0.52, 1.7), mood="happy", look=(0.0, 0.0)),
+    S("payoff", "t_title", "", card="WHAT IF LAB", sub="the full film, animated — coming on your word", hold=3.0),
 ]
 
 # ---------------------------------------------------------------- layout
@@ -125,9 +117,6 @@ def draw_title_card(c, d, lt):
     rg = cairo.RadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * 0.55)
     rg.add_color_stop_rgba(0, ac[0], ac[1], ac[2], 0.14); rg.add_color_stop_rgba(1, *ac, 0.0)
     c.set_source(rg); c.paint()
-    w = d.get("watt")
-    if w: tn.watt(c, w[0] * W, w[1] * H - 150, lt, mood=d.get("mood", "curious"),
-                  look=d.get("look", (0, 0)), scale=w[2])
     a = ease_out(prog(lt, 0.2, 0.9))
     sc.text(c, d["card"], W / 2, H / 2 + 70, 140, sc.DISP, (*sc.INK, a), align="c", track=6)
     lw = 520 * a; c.set_source_rgba(*ac, a); c.rectangle(W / 2 - lw / 2, H / 2 + 120, lw, 5); c.fill()
@@ -162,17 +151,19 @@ def draw_scene(c, seg, lt):
     elif scene == "t_space":
         tn.space(c, gt)
 
-    # Watt in the scene
-    w = d.get("watt")
-    if w and not photo:
-        pt = None
-        if d.get("point"):
-            px, py = d["point"]
-            pt = (px * W, d.get("_anth", H * 0.5) if py == "anth" else py * H)
-        tn.watt(c, w[0] * W, w[1] * H, gt, mood=d.get("mood", "curious"),
-                look=d.get("look", (0, 0)), point=pt, scale=w[2])
-        if d.get("say"):
-            tn.speech(c, w[0] * W + 150, w[1] * H - 150, d["say"], gt, appear=lt)
+    # literal demo motifs (the scene itself demonstrates the line)
+    if not photo:
+        motif = d.get("motif")
+        if motif == "gears":
+            tn.gears(c, W * 0.5, H * 0.42, gt, r=78, running=av("run", 1.0))
+        elif motif == "power":
+            tn.power_pulse(c, H * 0.60, gt, alive=av("alive", 1.0))
+        if d.get("arrow_anth") and d.get("_anth"):
+            ay = d["_anth"]; bob = math.sin(gt * 3) * 6; cx = W * 0.5
+            c.set_source_rgba(1.0, 0.86, 0.35, 0.95)
+            c.set_line_width(8); c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.move_to(cx - 24, ay - 76 - bob); c.line_to(cx, ay - 46 - bob)
+            c.line_to(cx + 24, ay - 76 - bob); c.stroke()
 
     # overlays
     if d.get("title_top"):
@@ -215,13 +206,14 @@ def frames(segs, total, nframes):
 # ---------------------------------------------------------------- audio
 def build_audio(segs, total, path):
     dia, sfx = [], []
+    cs = chapter_starts(segs); payoff_t = cs.get("payoff", total)
     for s in segs:
         if s["audio"] is not None: dia.append((s["start"], s["audio"]))
         d = s["d"]
-        if d["scene"] == "t_vanish": sfx.append((s["start"] + 0.4, mus.pop(0.35), 0.6))
-        if d.get("say"): sfx.append((s["start"] + 0.3, mus.pop(0.3), 0.5))
+        if d["scene"] == "t_vanish": sfx.append((s["start"] + 0.4, mus.pop(0.3), 0.5))
         if d.get("chime"): sfx.append((s["start"] + 0.2, mus.chime(0.5), 0.7))
-    cs = chapter_starts(segs); payoff_t = cs.get("payoff", total)
+    # music stays low; a single warm swell lifts the payoff (the "when needed" moment)
+    sfx.append((payoff_t - 0.6, mus.swell(3.2, gain=0.5, chord=("C", "E", "G")), 0.8))
     bed = mus.score(total, list(cs.values()), payoff_t)
     return core.mix(dia, sfx, bed, total, path)
 

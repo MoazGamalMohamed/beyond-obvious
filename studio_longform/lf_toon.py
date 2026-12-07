@@ -390,3 +390,35 @@ def _voyager(c, x, y, t):
     c.set_source_rgba(0.7, 0.72, 0.78, 1); c.set_line_width(5)
     c.move_to(16, 30); c.line_to(120, 54); c.stroke()
     c.restore()
+
+
+# ---------------------------------------------------------------- demo motifs (no character)
+def _gear(c, cx, cy, r, teeth, ang, col):
+    c.save(); c.translate(cx, cy); c.rotate(ang)
+    c.set_source_rgba(*col, 1)
+    for i in range(teeth):
+        c.save(); c.rotate(i / teeth * TAU); rrect(c, r - 7, -8, 18, 16, 4); c.fill(); c.restore()
+    circle(c, 0, 0, r); c.fill()
+    c.set_source_rgba(0.10, 0.12, 0.18, 1); circle(c, 0, 0, r * 0.34); c.fill()   # hub hole
+    c.set_source_rgba(*col, 1); circle(c, 0, 0, r * 0.16); c.fill()
+    c.restore()
+
+def gears(c, cx, cy, t, r=74, running=1.0, col=(0.74, 0.80, 0.90)):
+    """Interlocking gears turning — a literal 'the machines keep running' demo."""
+    soft_shadow(c, cx + r * 0.7, cy + r * 0.9, r * 1.6, r * 0.7, 0.22)
+    _gear(c, cx, cy, r, 12, t * running * 1.1, col)
+    _gear(c, cx + r * 1.55, cy + r * 0.25, r * 0.66, 9, -t * running * 1.7 + 0.26,
+          tuple(v * 0.85 for v in col))
+    _gear(c, cx - r * 0.3, cy + r * 1.5, r * 0.5, 8, -t * running * 1.4 + 0.1,
+          tuple(v * 0.7 for v in col))
+
+def power_pulse(c, y, t, alive=1.0):
+    """A line of light sweeping along the horizon then dying — 'the grids give out'."""
+    if alive <= 0.01:
+        return
+    x = (t * 320) % (W + 400) - 200
+    g = cairo.LinearGradient(x - 160, 0, x + 160, 0)
+    g.add_color_stop_rgba(0, 1.0, 0.9, 0.5, 0.0)
+    g.add_color_stop_rgba(0.5, 1.0, 0.86, 0.45, 0.7 * alive)
+    g.add_color_stop_rgba(1, 1.0, 0.9, 0.5, 0.0)
+    c.set_source(g); c.rectangle(x - 160, y - 4, 320, 8); c.fill()

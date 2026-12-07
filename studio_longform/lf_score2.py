@@ -104,19 +104,21 @@ def score(total, chapter_times, payoff_t, bpm=72.0):
             g = 0.16 if (i % 2 == 0) else 0.10
             _place(out, pluck(_note(spec), beat * 0.9, gain=g + 0.04 * warm), t + i * (beat / 2))
         t += bar; k += 1
-    # clean musical lift into each chapter (no noise)
+    # clean musical lift into each chapter (no noise), kept gentle
     for ct in chs:
         warm = ct >= payoff_t
         ch = (WARM if warm else MINOR)[0]
-        _place(out, lift(1.8, chord=ch, gain=0.5), max(0.0, ct - 1.4))
+        _place(out, lift(1.8, chord=ch, gain=0.34), max(0.0, ct - 1.4))
     out = out[:n]
     f = int(1.6 * SR)
     out[:f] *= np.linspace(0, 1, f); out[-f:] *= np.linspace(1, 0, f)
     peak = np.max(np.abs(out)) + 1e-9
-    return (out / peak * 0.5).astype(np.float32)
+    # kept deliberately low — the bed sits under the narration; swells are
+    # added per-cue (payoff) so the music only rises when it needs to.
+    return (out / peak * 0.32).astype(np.float32)
 
 # ---------------------------------------------------------------- transitions / SFX
-def lift(dur=1.8, chord=("C", "E", "G"), gain=0.5):
+def lift(dur=1.8, chord=("C", "E", "G"), gain=0.34):
     """A rising arpeggio + swelling pad + a soft sine landing: the chapter turn."""
     n = int(dur * SR)
     out = np.zeros(n, np.float32)
