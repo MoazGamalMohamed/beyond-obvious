@@ -1,0 +1,206 @@
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:   7%|▋         | 2/27 [00:00<00:01, 16.90it/s]Fetching 27 files:  19%|█▊        | 5/27 [00:01<00:04,  4.44it/s]Fetching 27 files:  48%|████▊     | 13/27 [00:03<00:03,  4.02it/s]Fetching 27 files:  52%|█████▏    | 14/27 [00:03<00:03,  4.21it/s]Fetching 27 files:  63%|██████▎   | 17/27 [00:03<00:01,  5.76it/s]Fetching 27 files:  70%|███████   | 19/27 [00:03<00:01,  6.13it/s]Fetching 27 files:  78%|███████▊  | 21/27 [00:04<00:01,  4.31it/s]Fetching 27 files:  81%|████████▏ | 22/27 [00:04<00:01,  4.69it/s]Fetching 27 files:  85%|████████▌ | 23/27 [00:04<00:00,  4.75it/s]Fetching 27 files:  96%|█████████▋| 26/27 [00:04<00:00,  6.90it/s]Fetching 27 files: 100%|██████████| 27/27 [00:17<00:00,  1.55it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 26128.31it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  40%|████      | 2/5 [00:00<00:00, 19.32it/s]Fetching 5 files: 100%|██████████| 5/5 [00:06<00:00,  1.38s/it]Fetching 5 files: 100%|██████████| 5/5 [00:06<00:00,  1.22s/it]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6344.15it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1897.83it/s]
+[0] E/Mariam: لو صرّخت في الفضاء بأعلى صوتي…
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00, 18.60it/s]Fetching 6 files: 100%|██████████| 6/6 [00:08<00:00,  1.55s/it]Fetching 6 files: 100%|██████████| 6/6 [00:08<00:00,  1.40s/it]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21261.36it/s]
+     take 1: bad=0 [] whisper=0.037 lively=17.0
+     take 2: bad=1 [('لَو', ['dropped A'])] whisper=0.074 lively=13.2
+     take 3: bad=0 [] whisper=0.074 lively=13.2
+   => BEST bad=0 [] whisper=0.037 (3 takes)
+      say: لَو صَرَّخْت فِي الفَضَا بِأَعْلَى صُوتِي.
+      heard: لو صرخت في الفضة بأعلى صوتي
+      phones: l aʊ s a r r a x t f ə l f ɔ b a b a l a s uː t iː
+[1] P/Mohammed: محدش هيسمعك خالص.
+     take 1: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.062 lively=13.7
+     take 2: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.062 lively=11.8
+     take 3: bad=3 [('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيِسْمَعَك', ['A->I']), ('خَالِص', ['I->U (unclear)'])] whisper=0.062 lively=10.8
+     take 4: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.062 lively=34.0
+     take 5: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.250 lively=15.4
+     take 6: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.250 lively=28.6
+     take 7: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->O (unclear)'])] whisper=0.062 lively=10.7
+     take 8: bad=3 [('مَحَدِّش', ['dropped A']), ('هَيِسْمَعَك', ['A->I', 'dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.188 lively=15.7
+   => BEST bad=2 [(1, 'هَيِسْمَعَك', ['dropped A']), (2, 'خَالِص', ['I->U (unclear)'])] whisper=0.062 (8 takes)  <-- CHECK
+      say: محدش هَيِسْمَعَك خالص.
+      heard: محدش هيسمعك خلص
+      phones: m ə x a d d ɪ ʃ aɪ iː s m ɑː k oː l ʊ s
+[2] E/Mariam: إزاي؟ أنا بزعّق أهو!
+     take 1: bad=2 [('إِزَّاي', ['dropped A']), ('بَزَعَّق', ['dropped A*'])] whisper=0.176 lively=18.9
+     take 2: bad=0 [] whisper=0.503 lively=18.7
+     take 3: bad=1 [('بَزَعَّق', ['dropped A*'])] whisper=0.268 lively=22.3
+     take 4: bad=3 [('إِزَّاي', ['dropped I']), ('بَزَعَّق', ['dropped A*']), ('أَهُو', ['dropped A'])] whisper=0.268 lively=23.4
+     take 5: bad=2 [('إِزَّاي', ['dropped I']), ('أَنَا', ['dropped A'])] whisper=0.268 lively=25.8
+     take 6: bad=2 [('إِزَّاي', ['dropped I']), ('أَهُو', ['dropped A'])] whisper=0.829 lively=20.4
+     take 7: bad=2 [('بَزَعَّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('أَهُو', ['dropped A'])] whisper=0.653 lively=26.0
+     take 8: bad=2 [('إِزَّاي', ['dropped I']), ('أَهُو', ['dropped A'])] whisper=0.268 lively=19.5
+   => BEST bad=0 [] whisper=0.503 (8 takes)  <-- CHECK
+      say: إزاي؟ أَنَا بزعق أَهُو!
+      heard: انا بزعع اهو
+      phones: i z a ʔ a n a b a z aː ʕ a ʔ a h uː
+[3] P/Mohammed: الصوت محتاج هوا يمشي فيه… والفضاء مفيهوش هوا.
+     take 1: bad=1 [('مِحْتَاج', ['extra vowel E'])] whisper=0.071 lively=16.4
+     take 2: bad=0 [] whisper=0.131 lively=14.7
+     take 3: bad=1 [('مِحْتَاج', ['extra vowel E'])] whisper=0.131 lively=14.0
+     take 4: bad=1 [('مِحْتَاج', ['dropped I*'])] whisper=0.131 lively=13.9
+     take 5: bad=1 [('وِالفَضَا', ['A->U'])] whisper=0.071 lively=13.4
+     take 6: bad=1 [('مَفِيهُوش', ['dropped I'])] whisper=0.048 lively=13.9
+     take 7: bad=0 [] whisper=0.119 lively=15.1
+   => BEST bad=0 [] whisper=0.119 (7 takes)
+      say: الصوت محتاج هوا يِمْشِي فيه. وِالفَضَا مَفِيهُوش هوا.
+      heard: الصوت محتاج هو يمشي فيه والفضى ما فيهوش هو
+      phones: s uː t m ɛ t ɛ ɡ h aʊ a iː m ʃ iː f iː w u l f ɔ d ɔ m ɛ f iː h uː ʃ h aʊ
+[4] P/Mohammed: بس لو لزقت خوذتك في خوذة حد… هيسمعك من خلالها.
+     take 1: bad=2 [('لَو', ['dropped A']), ('هَيِسْمَعَك', ['dropped A'])] whisper=0.045 lively=13.3
+     take 2: bad=3 [('لَو', ['dropped A']), ('هَيِسْمَعَك', ['dropped A']), ('خِلَالْهَا', ['I->E'])] whisper=0.023 lively=12.5
+     take 3: bad=1 [('هَيِسْمَعَك', ['dropped A'])] whisper=0.151 lively=16.5
+     take 4: bad=2 [('لَزَقْت', ['A->I']), ('هَيِسْمَعَك', ['dropped A'])] whisper=0.234 lively=16.8
+     take 5: bad=1 [('هَيِسْمَعَك', ['dropped A'])] whisper=0.068 lively=14.8
+     take 6: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خِلَالْهَا', ['dropped I'])] whisper=0.000 lively=12.4
+     take 7: bad=3 [('لَو', ['dropped A']), ('هَيِسْمَعَك', ['dropped A']), ('خِلَالْهَا', ['dropped A*'])] whisper=0.234 lively=12.9
+     take 8: bad=3 [('بَسّ', ['extra vowel E']), ('لَزَقْت', ['extra vowel I']), ('هَيِسْمَعَك', ['dropped A'])] whisper=0.105 lively=14.8
+   => BEST bad=1 [(7, 'هَيِسْمَعَك', ['dropped A'])] whisper=0.151 (8 takes)  <-- CHECK
+      say: بس لَو لزقت خُوذِتَك فِي خُوذَة حد. هَيِسْمَعَك مِن خلالها.
+      heard: بس لو لزقت خزتك في خص هتحد هيسمعك من خلالها
+      phones: b a s t i l aʊ l a z ɛ t x uː z ɪ d ɛ k f iː x uː s h a t h a d h aɪ iː s m aː k m ɪ n x ə l ə l
+[5] E/Mariam: يعني عشان أتخانق في الفضاء… لازم ألزق راسي في راسك؟!
+     take 1: bad=0 [] whisper=0.126 lively=21.6
+     take 2: bad=1 [('أَلْزَق', ['dropped A*'])] whisper=0.000 lively=18.5
+     take 3: bad=1 [('أَلْزَق', ['dropped A*'])] whisper=0.147 lively=20.7
+     take 4: bad=0 [] whisper=0.021 lively=19.3
+   => BEST bad=0 [] whisper=0.126 (4 takes)
+      say: يَعْنِي عَشَان أَتْخَانِق فِي الفَضَا. لَازِم أَلْزَق رَاسِي فِي رَاسَك؟
+      heard: يعني عشان أتخينيك في الفضة لازم ألزق راسي في راسك
+      phones: j aː n j aː ʃ a n ʔ a t e n i f ə l f ɔ d l a z i m a l z a r ɔ s iː f i r ɔ s a
+TOTAL dur 16.37 s | lines with vowel issues: 2 | worst whisper 0.503
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1371.47it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 22284.00it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1107.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12398.12it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2167.60it/s]
+[1] P/Mohammed: محدش هيسمعك خالص.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1570.12it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31226.58it/s]
+     take 1: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['dropped I'])] whisper=0.412 lively=10.5
+     take 2: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['dropped I'])] whisper=0.125 lively=12.7
+     take 3: bad=2 [('مَحَدِّش', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.250 lively=13.0
+     take 4: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.000 lively=13.6
+     take 5: bad=1 [('خَالِص', ['I->U (unclear)'])] whisper=0.125 lively=10.6
+     take 6: bad=2 [('مَحَدِّش', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.062 lively=11.4
+     take 7: bad=3 [('مَحَدِّش', ['dropped A']), ('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.062 lively=9.5
+     take 8: bad=2 [('هَيِسْمَعَك', ['dropped A']), ('خَالِص', ['I->U (unclear)'])] whisper=0.188 lively=15.2
+   => BEST bad=1 [(2, 'خَالِص', ['I->U (unclear)'])] whisper=0.125 (8 takes)  <-- CHECK
+      say: محدش هيسمعك خَالِص.
+      heard: محدش هيسمع خلص
+      phones: m a h a d d ɪ ʃ h aɪ s m a a k ɔ n d ʊ s
+[2] E/Mariam: إزاي؟ أنا بزعّق أهو!
+     take 1: bad=2 [('إِزَّاي', ['dropped A']), ('بَزَعَّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=13.4
+     take 2: bad=2 [('إِزَّاي', ['dropped I']), ('أَهُو', ['dropped A'])] whisper=0.326 lively=20.6
+     take 3: bad=2 [('إِزَّاي', ['interdental th/dh (not Egyptian)']), ('بَزَعَّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.385 lively=20.8
+     take 4: bad=3 [('إِزَّاي', ['dropped I', 'dropped A']), ('بَزَعَّق', ['dropped A*']), ('أَهُو', ['dropped A'])] whisper=0.712 lively=28.4
+     take 5: bad=2 [('إِزَّاي', ['dropped A']), ('بَزَعَّق', ['dropped A*'])] whisper=0.176 lively=15.6
+     take 6: bad=3 [('إِزَّاي', ['dropped I']), ('بَزَعَّق', ['dropped A*']), ('أَهُو', ['dropped A'])] whisper=0.176 lively=27.8
+     take 7: bad=1 [('بَزَعَّق', ['dropped A*'])] whisper=0.385 lively=17.3
+     take 8: bad=2 [('إِزَّاي', ['dropped A']), ('أَهُو', ['dropped A'])] whisper=0.176 lively=26.1
+   => BEST bad=1 [(2, 'بَزَعَّق', ['dropped A*'])] whisper=0.385 (8 takes)  <-- CHECK
+      say: إِزَّاي؟ أنا بَزَعَّق أهو!
+      heard: إزاي أنا بزاقه
+      phones: ʔ i z z eː ʔ a n a b a z aː ʕ ʔ a h uː
+[4] P/Mohammed: بس لو لزقت خوذتك في خوذة حد… هيسمعك من خلالها.
+     take 1: bad=1 [('هَيِسْمَعَك', ['dropped A'])] whisper=0.045 lively=15.2
+     take 2: bad=1 [('هَيِسْمَعَك', ['dropped A'])] whisper=0.151 lively=13.8
+     take 3: bad=1 [('هَيِسْمَعَك', ['dropped A'])] whisper=0.068 lively=12.1
+     take 4: bad=3 [('لَو', ['dropped A']), ('لَزَقْت', ['MSA q (Egyptian says a glottal stop)']), ('هَيِسْمَعَك', ['dropped A', 'dropped A'])] whisper=0.000 lively=12.7
+     take 5: bad=2 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)']), ('هَيِسْمَعَك', ['dropped A'])] whisper=0.068 lively=33.4
+     take 6: bad=5 [('لَو', ['dropped A']), ('لَزَقْت', ['extra vowel I']), ('خُوذِتَك', ['interdental th/dh (not Egyptian)']), ('خُوذَة', ['interdental th/dh (not Egyptian)']), ('هَيِسْمَعَك', ['dropped A'])] whisper=0.151 lively=17.7
+     take 7: bad=2 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)']), ('هَيِسْمَعَك', ['dropped A'])] whisper=0.045 lively=13.8
+     take 8: bad=1 [('هَيِسْمَعَك', ['dropped A'])] whisper=0.114 lively=14.2
+   => BEST bad=1 [(7, 'هَيِسْمَعَك', ['dropped A'])] whisper=0.045 (8 takes)  <-- CHECK
+      say: بَسّ لَو لَزَقْت خُوذِتَك فِي خُوذَة حَدّ. هَيِسْمَعَك مِن خِلَالْهَا.
+      heard: بس لو لزقت خزتك في خزة حد هيسمعك من خلالها
+      phones: b a s s e l aʊ l a z ɔ k t o x u z i t e k f iː x uː z i t h a d h a j iː s m aː k m i n f i l e l
+TOTAL dur 16.35 s | lines with vowel issues: 3 | worst whisper 0.385
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5732.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 395/527 [00:00<00:00, 3946.44it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4768.28it/s]
+[1] P/Mohammed: محدش هيسمع صوتك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27242.42it/s]
+     take 1: bad=1 [('هَيِسْمَع', ['dropped A'])] whisper=0.000 lively=12.5
+     take 2: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=10.5
+     take 3: bad=1 [('مَحَدِّش', ['dropped A'])] whisper=0.300 lively=13.1
+     take 4: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=15.9
+     take 5: bad=2 [('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيِسْمَع', ['dropped A'])] whisper=0.000 lively=14.3
+     take 6: bad=1 [('مَحَدِّش', ['dropped A'])] whisper=0.000 lively=12.4
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8669.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7220.57it/s]
+[1] P/Mohammed: محدش هيسمع صوتك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40461.98it/s]
+     take 1: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=32.0
+     take 2: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.333 lively=12.5
+     take 3: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.5
+     take 4: bad=1 [('هَيِسْمَع', ['dropped A'])] whisper=0.000 lively=13.5
+     take 5: bad=0 [] whisper=0.333 lively=21.9
+     take 6: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.1
+     take 7: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.367 lively=13.0
+     take 8: bad=1 [('مَحَدِّش', ['dropped A'])] whisper=0.000 lively=10.7
+   => BEST bad=0 [] whisper=0.333 (8 takes)  <-- CHECK
+      say: مَحَدِّش هَيِسْمَع صُوتَك.
+      heard: ما حددش هيا يسمع صوتك
+      phones: m a x a d i d ʃ h ə j e s m a s uː t a k
+[2] E/Mariam: إزاي؟ ده صوتي عالي!
+     take 1: bad=1 [('إِزَّاي', ['dropped A'])] whisper=0.335 lively=25.2
+     take 2: bad=0 [] whisper=0.335 lively=22.2
+     take 3: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.335 lively=27.1
+     take 4: bad=1 [('إِزَّاي', ['A->I'])] whisper=0.335 lively=11.8
+     take 5: bad=1 [('دَه', ['A->O'])] whisper=0.335 lively=21.9
+     take 6: bad=1 [('إِزَّاي', ['dropped A'])] whisper=0.335 lively=23.0
+     take 7: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.335 lively=23.5
+     take 8: bad=0 [] whisper=0.118 lively=19.5
+   => BEST bad=0 [] whisper=0.118 (8 takes)
+      say: إِزَّاي؟ دَه صوتي عَالِي!
+      heard: إزاي ده سوتي عايلي
+      phones: ɪ z z aɪ d a s oː t ə aɪ l
+[4] P/Mohammed: بس لو لزقت خوذتك في خوذة حد… هيسمع صوتك من خلالها.
+     take 1: bad=2 [('لَو', ['dropped A']), ('خُوذِتَك', ['extra vowel I'])] whisper=0.112 lively=14.6
+     take 2: bad=1 [('لَزَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.083 lively=13.2
+     take 3: bad=1 [('بَسّ', ['dropped A', 'extra vowel e'])] whisper=0.112 lively=11.8
+     take 4: bad=1 [('لَزَقْت', ['dropped A*'])] whisper=0.092 lively=14.4
+     take 5: bad=0 [] whisper=0.092 lively=15.2
+     take 6: bad=0 [] whisper=0.062 lively=14.7
+   => BEST bad=0 [] whisper=0.092 (6 takes)
+      say: بس لَو لَزَءْت خوذتك فِي خُوذَة حَدّ. هَيِسْمَع صُوتَك مِن خِلَالْهَا.
+      heard: بس لو لزأت خزيتك في خوزة حد هيسمع صوتك من خلالها
+      phones: v a s s i l a w l a z a ʔ t x u z i t a k f iː x uː z a t ħ a d h a j iː s m aː s uː t a k m i n x i l a l h ə
+TOTAL dur 16.62 s | lines with vowel issues: 0 | worst whisper 0.333
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8106.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7431.11it/s]
+[1] P/Mohammed: محدش هيسمع صوتك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44279.18it/s]
+     take 1: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.9
+     take 2: bad=0 [] whisper=0.000 lively=11.6
+     take 3: bad=1 [('هَيِسْمَع', ['dropped A'])] whisper=0.000 lively=11.8
+     take 4: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=13.8
+     take 5: bad=1 [('هَيِسْمَع', ['dropped A', 'extra vowel A'])] whisper=0.200 lively=29.0
+     take 6: bad=2 [('مَحَدِّش', ['dropped A']), ('صُوتَك', ['dropped A*'])] whisper=0.000 lively=12.2
+     take 7: bad=1 [('صُوتَك', ['dropped A*'])] whisper=0.000 lively=15.8
+     take 8: bad=0 [] whisper=0.000 lively=14.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: مَحَدِّش هيسمع صوتك.
+      heard: محدش هيسمع صوتك
+      phones: m a x a d d ɪ ʃ h aɪ s m a s uː t ə k
+TOTAL dur 16.47 s | lines with vowel issues: 0 | worst whisper 0.126
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37764.06it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | صرّخت@0.16 | في@0.60 | الفضاء@0.70 | بأعلى@1.02 | صوتي@1.34
+l1 cut 0.00s flow=live nbad=0 pauses=0 | محدش@0.00 | هيسمع@0.46 | صوتك.@0.84
+l2 cut 0.00s flow=live nbad=0 pauses=0 | إزاي؟@0.00 | ده@0.48 | صوتي@0.90 | عالي!@1.18
+l3 cut 0.21s flow=live nbad=0 pauses=0 | الصوت@0.00 | محتاج@0.31 | هوا@0.63 | يمشي@0.79 | فيه@1.13 | والفضاء@1.39 | مفيهوش@2.30 | هوا.@2.98
+l4 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | لو@0.22 | لزقت@0.40 | خوذتك@0.80 | في@1.34 | خوذة@1.44 | حد@1.78 | هيسمع@2.18 | صوتك@2.82 | من@3.12 | خلالها.@3.26
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | عشان@0.31 | أتخانق@0.61 | في@0.99 | الفضاء@1.07 | لازم@1.43 | ألزق@1.79 | راسي@2.09 | في@2.35 | راسك؟!@2.43
+[FS/FS-A06] 17.45s 1047 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/FS-A06.mp4

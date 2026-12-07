@@ -1,0 +1,16 @@
+[FS-B12] check OK (7 lines)
+[FS-B12] re-voicing only lines [4]
+  $ fisabil_vo.py FS-B12 8 4
+   line 0 E: vowels OK | words 0.056 | lively 30.6 | 1.81s
+   line 1 P: vowels OK | words 0.185 | lively 16.1 | 2.45s
+   line 2 P: vowels OK | words 0.112 | lively 14.9 | 4.2s
+   line 3 E: vowels OK | words 0.133 | lively 22.5 | 1.75s
+   line 4 P: vowels OK | words 0.143 | lively 13.7 | 3.62s
+   line 5 P: vowels OK | words 0.024 | lively 14.5 | 3.72s
+   line 6 E: vowels OK | words 0.193 | lively 14.0 | 3.05s
+  $ fs_words.py FS-B12
+  $ fs_story.py FS-B12 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B12/FS-B12.mp4
+  $ fs_story.py FS-B12 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B12/cover.png
+  $ fs_story.py FS-B12 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B12/qa_sheet.png
+[FS-B12] QA: 20.6s, -14.4 LUFS
+[FS-B12] done in 26.2 min

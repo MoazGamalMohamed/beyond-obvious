@@ -1,0 +1,195 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12736.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7176.34it/s]
+[0] E/Mariam: أطلع من الضلمة للشمس… أعطس على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45068.04it/s]
+     take 1: bad=1 [('الضَّلْمَة', ['extra vowel A'])] whisper=0.169 lively=18.3
+     take 2: bad=0 [] whisper=0.138 lively=27.2
+     take 3: bad=0 [] whisper=0.062 lively=16.3
+   => BEST bad=0 [] whisper=0.138 (3 takes)
+      say: أَطْلَع مِن الضلمة لِلشَّمْس. أَعْطَس عَلَى طُول!
+      heard: أطلع من الضلمة للشمس أتس على طول
+      phones: a q l aː m i n d a l m a l i ʃ ʃ e m s aː t a s a l a t uː l
+[1] P/Mohammed: إنت مش لوحدك… حوالي واحد من كل أربعة عنده العطسة دي.
+     take 1: bad=3 [('لِوَحْدَك', ['I->U (unclear)']), ('أَرْبَعَة', ['extra vowel U']), ('عَنْدُه', ['dropped A'])] whisper=0.150 lively=15.2
+     take 2: bad=3 [('لِوَحْدَك', ['I->U (unclear)', 'dropped A']), ('مِن', ['I->U (unclear)']), ('عَنْدُه', ['dropped A'])] whisper=0.220 lively=14.0
+     take 3: bad=2 [('أَرْبَعَة', ['dropped A*']), ('عَنْدُه', ['dropped A'])] whisper=0.170 lively=14.2
+     take 4: bad=3 [('مِش', ['dropped I']), ('لِوَحْدَك', ['I->U (unclear)']), ('عَنْدُه', ['dropped A'])] whisper=0.170 lively=14.6
+     take 5: bad=4 [('مِش', ['dropped I']), ('لِوَحْدَك', ['dropped I*', 'dropped A']), ('مِن', ['I->U (unclear)']), ('عَنْدُه', ['dropped A'])] whisper=0.130 lively=16.6
+     take 6: bad=2 [('مِش', ['dropped I']), ('عَنْدُه', ['dropped A'])] whisper=0.040 lively=13.8
+     take 7: bad=3 [('مِش', ['dropped I']), ('لِوَحْدَك', ['dropped I*']), ('عَنْدُه', ['dropped A'])] whisper=0.150 lively=14.7
+     take 8: bad=2 [('لِوَحْدَك', ['dropped I*']), ('عَنْدُه', ['dropped A'])] whisper=0.130 lively=14.5
+   => BEST bad=2 [(2, 'لِوَحْدَك', ['dropped I*']), (8, 'عَنْدُه', ['dropped A'])] whisper=0.13 (8 takes)  <-- CHECK
+      say: إِنْتَ مِش لوحدك. حَوَالِي وَاحِد مِن كل أَرْبَعَة عَنْدُه العَطْسَة دِي.
+      heard: انت مش لوحدك حوالي واحد من كل اربع عنده العطصدي
+      phones: i n t e m i ʃ l u a ħ d e k h aʊ eː l i w ɛ h e d m i n k u l o r b aː a n d u l aː ts o d iː
+[2] E/Mariam: طب النور ماله ومال مناخيري؟
+     take 1: bad=1 [('مَالُه', ['dropped U'])] whisper=0.115 lively=16.4
+     take 2: bad=3 [('طَب', ['dropped A*']), ('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.229 lively=15.3
+     take 3: bad=0 [] whisper=0.342 lively=16.6
+     take 4: bad=1 [('مَالُه', ['dropped U'])] whisper=0.077 lively=17.4
+     take 5: bad=1 [('مَالُه', ['dropped U'])] whisper=0.342 lively=18.9
+     take 6: bad=2 [('طَب', ['dropped A*']), ('مَالُه', ['U->W (vowel heard as consonant)'])] whisper=0.229 lively=18.4
+     take 7: bad=2 [('طَب', ['dropped A*']), ('مَالُه', ['dropped U'])] whisper=0.381 lively=12.9
+     take 8: bad=3 [('طَب', ['dropped A*']), ('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.115 lively=19.4
+   => BEST bad=0 [] whisper=0.342 (8 takes)  <-- CHECK
+      say: طب النُّور مَالُه وِمَال مناخيري؟
+      heard: طب النور مل ويمل منخيري؟
+      phones: t a b n n uː r m a l uː j m a l m a n a f iː ɹ i
+[3] P/Mohammed: العصب اللي بيحس بالنور… قريب أوي من العصب اللي بيحس بالمناخير.
+     take 1: bad=1 [('قُرَيِّب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.069 lively=12.3
+     take 2: bad=1 [('العَصَب', ['extra vowel A'])] whisper=0.181 lively=11.4
+     take 3: bad=0 [] whisper=0.069 lively=12.5
+     take 4: bad=2 [('العَصَب', ['extra vowel A']), ('قُرَيِّب', ['dropped A*'])] whisper=0.181 lively=15.5
+     take 5: bad=3 [('العَصَب', ['extra vowel A']), ('بِيْحِسّ', ['I->A (unclear)']), ('بِيْحِسّ', ['I->A (unclear)'])] whisper=0.103 lively=12.7
+     take 6: bad=2 [('بِيْحِسّ', ['dropped I*']), ('قُرَيِّب', ['dropped U'])] whisper=0.069 lively=17.5
+     take 7: bad=0 [] whisper=0.069 lively=14.5
+   => BEST bad=0 [] whisper=0.069 (7 takes)
+      say: العصب اللِّي بِيْحِسّ بالنور. أُرَيِّب أوي مِن العَصَب اللي بيحس بالمناخير.
+      heard: العصب اللي بيحسب النور قريب قوي من العصب اللي بيحسب المناخير
+      phones: e l aː s a b i l l iː b i ħ e s s u d u n uː r o r a iː iː b ɛ iː m i n d e l aː s oː b e l l i b i h e s s i b i l m e n e x iː r
+[4] P/Mohammed: فالمخ بيتلخبط… ويفتكر إن فيه حاجة في مناخيرك، فتعطس.
+     take 1: bad=1 [('فَتِعْطَس', ['I->A (unclear)', 'A->U'])] whisper=0.272 lively=16.5
+     take 2: bad=1 [('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.313 lively=15.3
+     take 3: bad=1 [('فَتِعْطَس', ['dropped I*', 'extra vowel U'])] whisper=0.102 lively=14.9
+     take 4: bad=2 [('إِنّ', ['extra vowel E']), ('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.222 lively=13.4
+     take 5: bad=3 [('إِنّ', ['extra vowel I']), ('مَنَاخِيرَك', ['A->U']), ('فَتِعْطَس', ['I->O (unclear)'])] whisper=0.152 lively=16.2
+     take 6: bad=2 [('إِنّ', ['extra vowel E']), ('فَتِعْطَس', ['I->A (unclear)'])] whisper=0.293 lively=16.8
+     take 7: bad=4 [('وِيِفْتِكِر', ['dropped I']), ('إِنّ', ['extra vowel I']), ('فِيه', ['interdental th/dh (not Egyptian)']), ('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.243 lively=14.0
+     take 8: bad=2 [('بِيِتْلَخْبَط', ['A->U']), ('فَتِعْطَس', ['I->A (unclear)', 'A->U'])] whisper=0.304 lively=15.1
+   => BEST bad=1 [(8, 'فَتِعْطَس', ['dropped I*', 'extra vowel U'])] whisper=0.102 (8 takes)  <-- CHECK
+      say: فَالمُخّ بِيِتْلَخْبَط. وِيِفْتِكِر إِنّ فِيه حَاجَة فِي مناخيرك، فَتِعْطَس.
+      heard: فالمخ بيتلغبط ويفتكر إنه في حاجة في منخيرك فتعطص
+      phones: f a l m ʊ x ə b iː k l ɔ x b ɔ t w iː f d ɪ k ə r ɪ n n ɛ f iː h a ɡ a f iː m ə n ə x iː r ə k f ɔ t a p ʊ s
+[5] E/Mariam: يعني مخي هو اللي غلطان… وأنا اللي بعطس؟!
+     take 1: bad=0 [] whisper=0.057 lively=22.3
+     take 2: bad=1 [('غَلْطَان', ['A->U'])] whisper=0.029 lively=19.1
+     take 3: bad=0 [] whisper=0.186 lively=12.2
+   => BEST bad=0 [] whisper=0.057 (3 takes)
+      say: يَعْنِي مُخِّي هُوَّ اللِّي غَلْطَان. وِأَنَا اللِّي بَعْطَس؟
+      heard: يعني مخي هو اللي غلطاً وانا اللي بعطص
+      phones: j aː n i m u χ i h uː w a a l l iː q a l t̪ a n u ʔ a n a l l i b aː t a s
+TOTAL dur 20.68 s | lines with vowel issues: 2 | worst whisper 0.342
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7530.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7236.51it/s]
+[1] P/Mohammed: إنت مش لوحدك… حوالي واحد من كل أربعة عنده العطسة دي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26497.58it/s]
+     take 1: bad=3 [('لِوَحْدَك', ['dropped I*']), ('أَرْبَعَة', ['dropped A*']), ('عَنْدُه', ['dropped A'])] whisper=0.110 lively=13.2
+     take 2: bad=3 [('لِوَحْدَك', ['dropped I*', 'dropped A']), ('كُلّ', ['extra vowel A']), ('عَنْدُه', ['dropped A'])] whisper=0.220 lively=12.1
+     take 3: bad=3 [('مِش', ['dropped I']), ('لِوَحْدَك', ['dropped I*']), ('عَنْدُه', ['dropped A'])] whisper=0.130 lively=16.6
+     take 4: bad=4 [('مِش', ['dropped I']), ('لِوَحْدَك', ['I->U (unclear)']), ('عَنْدُه', ['dropped A']), ('العَطْسَة', ['extra vowel A'])] whisper=0.020 lively=16.1
+     take 5: bad=3 [('لِوَحْدَك', ['I->U (unclear)']), ('أَرْبَعَة', ['dropped A*']), ('عَنْدُه', ['dropped A'])] whisper=0.170 lively=19.4
+     take 6: bad=2 [('لِوَحْدَك', ['I->U (unclear)', 'dropped A']), ('عَنْدُه', ['dropped A'])] whisper=0.130 lively=15.4
+     take 7: bad=2 [('لِوَحْدَك', ['dropped I*']), ('عَنْدُه', ['dropped A'])] whisper=0.150 lively=15.5
+     take 8: bad=2 [('لِوَحْدَك', ['I->U (unclear)']), ('عَنْدُه', ['dropped A'])] whisper=0.130 lively=14.7
+   => BEST bad=2 [(2, 'لِوَحْدَك', ['dropped I*']), (8, 'عَنْدُه', ['dropped A'])] whisper=0.15 (8 takes)  <-- CHECK
+      say: إِنْتَ مش لِوَحْدَك. حوالي وَاحِد من كُلّ أَرْبَعَة عَنْدُه العَطْسَة دي.
+      heard: أنت مش لوحدك حوالي واحد من كل أربعة عند العصدي
+      phones: i n t a m i ʃ l w a h d a k k ħ a eː l i w e ħ e d m i n k u l l o r b aː a n d u l aː ts o d i
+[2] E/Mariam: طب النور ماله ومال مناخيري؟
+     take 1: bad=3 [('طَب', ['dropped A*']), ('مَالُه', ['dropped U']), ('وِمَال', ['extra vowel A'])] whisper=0.077 lively=17.2
+     take 2: bad=1 [('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.342 lively=22.5
+     take 3: bad=1 [('مَالُه', ['dropped U'])] whisper=0.342 lively=18.5
+     take 4: bad=2 [('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.229 lively=16.2
+     take 5: bad=1 [('طَب', ['dropped A*'])] whisper=0.229 lively=12.3
+     take 6: bad=3 [('طَب', ['dropped A*']), ('مَالُه', ['dropped U']), ('وِمَال', ['extra vowel A'])] whisper=0.456 lively=19.2
+     take 7: bad=2 [('مَالُه', ['dropped U']), ('مَنَاخِيرِي', ['dropped A*'])] whisper=0.229 lively=23.5
+     take 8: bad=1 [('طَب', ['dropped A*'])] whisper=0.342 lively=15.5
+   => BEST bad=1 [(0, 'طَب', ['dropped A*'])] whisper=0.229 (8 takes)  <-- CHECK
+      say: طب النُّور ماله ومال مَنَاخِيرِي؟
+      heard: طب النور مال وما المناخيري
+      phones: t b n uː r m aː l uː m a l m a n a ħ iː r i
+[4] P/Mohammed: فالمخ بيتلخبط… ويفتكر إن فيه حاجة في مناخيرك، فتعطس.
+     take 1: bad=1 [('فَتِعْطَس', ['I->A (unclear)'])] whisper=0.061 lively=15.7
+     take 2: bad=2 [('بِيِتْلَخْبَط', ['A->U']), ('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.272 lively=15.7
+     take 3: bad=2 [('مَنَاخِيرَك', ['dropped A*']), ('فَتِعْطَس', ['I->A (unclear)', 'A->U'])] whisper=0.293 lively=14.0
+     take 4: bad=1 [('مَنَاخِيرَك', ['dropped A*'])] whisper=0.334 lively=13.5
+     take 5: bad=2 [('إِنّ', ['extra vowel E']), ('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.082 lively=15.7
+     take 6: bad=1 [('فَتِعْطَس', ['I->A (unclear)'])] whisper=0.132 lively=14.2
+     take 7: bad=1 [('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.293 lively=19.0
+     take 8: bad=3 [('بِيِتْلَخْبَط', ['A->U']), ('مَنَاخِيرَك', ['A->U']), ('فَتِعْطَس', ['I->A (unclear)', 'A->U'])] whisper=0.293 lively=15.8
+   => BEST bad=1 [(8, 'فَتِعْطَس', ['I->A (unclear)'])] whisper=0.061 (8 takes)  <-- CHECK
+      say: فَالمُخّ بِيِتْلَخْبَط. وِيِفْتِكِر إِنّ فِيه حَاجَة فِي مَنَاخِيرَك، فَتِعْطَس.
+      heard: فالمخ بيتلخبط ويفتكر إنه فيه حاجة في منخيرك فتعطص
+      phones: f a l m ʊ x y b iː t l ɔ x b ɔ t f t ɪ k ə r ɪ n n ɛ f iː h aɪ ɡ ɜ f iː m ɛ n ɛ x iː r a k f ɔ t ɑː t ɔ s
+TOTAL dur 20.82 s | lines with vowel issues: 3 | worst whisper 0.229
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7920.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7118.40it/s]
+[1] P/Mohammed: إنت مش لوحدك… حوالي واحد من كل أربعة عنده العطسة دي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29394.31it/s]
+     take 1: bad=2 [('لِوَحْدَك', ['I->U (unclear)']), ('عَنْدُه', ['dropped A'])] whisper=0.020 lively=34.7
+     take 2: bad=2 [('لِوَحْدَك', ['dropped I*', 'dropped A']), ('عَنْدُه', ['dropped A'])] whisper=0.220 lively=16.4
+     take 3: bad=4 [('مِش', ['dropped I']), ('لِوَحْدَك', ['I->U (unclear)', 'dropped A']), ('أَرْبَعَة', ['extra vowel U']), ('عَنْدُه', ['dropped A'])] whisper=0.150 lively=15.6
+     take 4: bad=4 [('مِش', ['dropped I']), ('لِوَحْدَك', ['dropped I*']), ('أَرْبَعَة', ['extra vowel O']), ('عَنْدُه', ['dropped A'])] whisper=0.130 lively=14.2
+     take 5: bad=3 [('مِش', ['dropped I']), ('كُلّ', ['extra vowel U']), ('عَنْدُه', ['dropped A'])] whisper=0.200 lively=16.3
+     take 6: bad=2 [('لِوَحْدَك', ['I->U (unclear)']), ('عَنْدُه', ['dropped A'])] whisper=0.110 lively=17.6
+     take 7: bad=4 [('مِش', ['dropped I']), ('لِوَحْدَك', ['dropped I*']), ('عَنْدُه', ['dropped A']), ('العَطْسَة', ['extra vowel A', 'extra vowel O'])] whisper=0.040 lively=15.9
+     take 8: bad=3 [('مِش', ['dropped I']), ('لِوَحْدَك', ['I->U (unclear)']), ('عَنْدُه', ['dropped A'])] whisper=0.150 lively=14.6
+   => BEST bad=2 [(2, 'لِوَحْدَك', ['I->U (unclear)']), (8, 'عَنْدُه', ['dropped A'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: إِنْتَ مِش لِوَحْدَك. حَوَالِي وَاحِد مِن كُلّ أَرْبَعَة عَنْدُه العَطْسَة دِي.
+      heard: انت مش لوحدك حوالي واحد من كل أربعة عنده العطصة دي
+      phones: i n t a m i ʃ l uː w a ħ d a k h a e l i w ɛ ħ e d m i n k u l l ʔ a r b aː a n d u l a ts o d i
+[2] E/Mariam: طب النور ماله ومال مناخيري؟
+     take 1: bad=1 [('مَنَاخِيرِي', ['dropped A*'])] whisper=0.342 lively=19.9
+     take 2: bad=1 [('طَب', ['dropped A*'])] whisper=0.154 lively=19.2
+     take 3: bad=1 [('مَالُه', ['dropped U'])] whisper=0.077 lively=19.3
+     take 4: bad=2 [('طَب', ['dropped A*']), ('مَنَاخِيرِي', ['interdental th/dh (not Egyptian)'])] whisper=0.456 lively=23.4
+     take 5: bad=2 [('طَب', ['dropped A*']), ('مَالُه', ['dropped U'])] whisper=0.571 lively=18.5
+     take 6: bad=0 [] whisper=0.342 lively=18.0
+     take 7: bad=0 [] whisper=0.190 lively=20.0
+     take 8: bad=0 [] whisper=0.417 lively=18.8
+   => BEST bad=0 [] whisper=0.19 (8 takes)
+      say: طب النور مَالُه ومال مَنَاخِيرِي؟
+      heard: طب النور ماله وما المناخيري
+      phones: p a b n u r m e l u w u m a l m a n a ħ iː ɹ i
+[4] P/Mohammed: فالمخ بيتلخبط… ويفتكر إن فيه حاجة في مناخيرك، فتعطس.
+     take 1: bad=2 [('بِيِتْلَخْبَط', ['A->U']), ('فَتِعْطَس', ['I->A (unclear)'])] whisper=0.193 lively=14.8
+     take 2: bad=1 [('فَتِعْطَس', ['I->A (unclear)', 'dropped A*'])] whisper=0.313 lively=36.0
+     take 3: bad=3 [('فَالمُخّ', ['extra vowel O']), ('إِنّ', ['extra vowel E']), ('فَتِعْطَس', ['I->A (unclear)'])] whisper=0.556 lively=16.0
+     take 4: bad=2 [('إِنّ', ['extra vowel I']), ('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.202 lively=16.6
+     take 5: bad=1 [('فَتِعْطَس', ['I->A (unclear)'])] whisper=0.172 lively=14.6
+     take 6: bad=1 [('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.272 lively=15.3
+     take 7: bad=3 [('إِنّ', ['extra vowel E']), ('فِيه', ['dropped I']), ('فَتِعْطَس', ['I->A (unclear)', 'A->U'])] whisper=0.313 lively=15.8
+     take 8: bad=1 [('فَتِعْطَس', ['I->O (unclear)', 'A->U'])] whisper=0.313 lively=17.0
+   => BEST bad=1 [(8, 'فَتِعْطَس', ['I->A (unclear)'])] whisper=0.172 (8 takes)  <-- CHECK
+      say: فالمخ بِيِتْلَخْبَط. وِيِفْتِكِر إِنّ فِيه حَاجَة فِي مناخيرك، فَتِعْطَس.
+      heard: فالمخ يتلخبط ويفتكر إنه فيه حاجة في منخيرك فطعتص
+      phones: f ɛ l m ʊ x x ə b iː t l ɔ x b ɔ t w iː f t ɪ k ə r ɪ n n ɛ f iː h ɛ ɡ a f iː m ə n ə x iː r ɛ k f ɔ t uɨ a t ɔ s
+TOTAL dur 20.62 s | lines with vowel issues: 2 | worst whisper 0.19
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16762.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12765.43it/s]
+[1] P/Mohammed: إنت مش الوحيد… حوالي واحد من كل أربعة زيك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48836.60it/s]
+     take 1: bad=0 [] whisper=0.025 lively=15.3
+     take 2: bad=2 [('أَرْبَعَة', ['dropped A*']), ('زَيَّك', ['dropped A'])] whisper=0.000 lively=14.9
+     take 3: bad=2 [('مِن', ['I->U (unclear)']), ('زَيَّك', ['dropped A'])] whisper=0.025 lively=15.3
+     take 4: bad=1 [('زَيَّك', ['dropped A'])] whisper=0.025 lively=13.7
+     take 5: bad=0 [] whisper=0.000 lively=11.8
+   => BEST bad=0 [] whisper=0.025 (5 takes)
+      say: إِنْتَ مِش الوَحِيد. حَوَالِي وَاحِد مِن كُلّ أَرْبَعَة زَيَّك.
+      heard: أنت مش الوحيد حوالي واحد من كله أربعة زيك
+      phones: i n t a m i ʃ e l w a h iː d h a w eː l i w eː ħ e d m i n k u l l ʔ a r b aː z a j e k
+[4] P/Mohammed: فالمخ بيتلخبط… ويفتكر إن فيه حاجة في مناخيرك!
+     take 1: bad=0 [] whisper=0.246 lively=14.7
+     take 2: bad=1 [('مَنَاخِيرَك', ['dropped A*'])] whisper=0.200 lively=17.9
+     take 3: bad=1 [('إِنّ', ['extra vowel E'])] whisper=0.200 lively=13.0
+     take 4: bad=2 [('إِنّ', ['extra vowel I']), ('مَنَاخِيرَك', ['A->U'])] whisper=0.070 lively=13.5
+     take 5: bad=0 [] whisper=0.070 lively=15.9
+     take 6: bad=0 [] whisper=0.070 lively=15.5
+   => BEST bad=0 [] whisper=0.07 (6 takes)
+      say: فَالمُخّ بِيِتْلَخْبَط. وِيِفْتِكِر إِنّ فِيه حَاجَة في مَنَاخِيرَك!
+      heard: فالمخ بيتلغبط ويفتكر إنه فيه حاجة في منخيرك
+      phones: f a l m ʊ x x b iː t l ɔ x b ɔ t uɨ f t ɪ k ə r ɪ n n ɛ f iː h aɪ ɡ a f iː m ɛ n ɛ x iː r a k
+TOTAL dur 19.51 s | lines with vowel issues: 0 | worst whisper 0.138
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41710.88it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أطلع@0.00 | من@0.28 | الضلمة@0.42 | للشمس@0.80 | أعطس@1.22 | على@1.54 | طول!@1.68
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | إنت@0.00 | مش@0.46 | الوحيد@0.58 | حوالي@1.04 | واحد@1.76 | من@2.06 | كل@2.22 | أربعة@2.56 | زيك.@2.82
+l2 cut 0.13s flow=live nbad=0 pauses=0 | طب@0.00 | النور@0.16 | ماله@0.40 | ومال@0.78 | مناخيري؟@1.01
+l3 cut 0.21s flow=live nbad=0 pauses=0 | العصب@0.00 | اللي@0.51 | بيحس@0.77 | بالنور@1.21 | قريب@1.55 | أوي@2.38 | من@2.72 | العصب@2.94 | اللي@3.56 | بيحس@3.76 | بالمناخير.@4.16
+l4 cut 0.00s flow=live nbad=0 pauses=0 | فالمخ@0.00 | بيتلخبط@0.73 | ويفتكر@1.25 | إن@1.79 | فيه@2.15 | حاجة@2.43 | في@2.85 | مناخيرك!@2.95
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مخي@0.27 | هو@0.55 | اللي@0.69 | غلطان@0.95 | وأنا@1.27 | اللي@1.53 | بعطس؟!@1.71
+[FS/FS-B10] 20.57s 1234 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4

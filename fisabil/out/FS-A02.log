@@ -1,0 +1,175 @@
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:  19%|█▊        | 5/27 [00:00<00:01, 17.48it/s]Fetching 27 files:  44%|████▍     | 12/27 [00:00<00:00, 17.76it/s]Fetching 27 files:  52%|█████▏    | 14/27 [00:01<00:02,  6.30it/s]Fetching 27 files:  59%|█████▉    | 16/27 [00:02<00:01,  6.44it/s]Fetching 27 files:  70%|███████   | 19/27 [00:02<00:00,  8.53it/s]Fetching 27 files:  78%|███████▊  | 21/27 [00:03<00:01,  3.31it/s]Fetching 27 files: 100%|██████████| 27/27 [00:09<00:00,  1.69it/s]Fetching 27 files: 100%|██████████| 27/27 [00:09<00:00,  2.94it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 25352.28it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  2.14it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  2.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 412/527 [00:00<00:00, 4119.06it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4760.20it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1644.60it/s]
+[0] E/Mariam: الأرض وقفت فجأة… طب وإحنا؟ هنقف معاها؟
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.45it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.45it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26980.38it/s]
+     take 1: bad=1 [('وِقْفِت', ['extra vowel I'])] whisper=0.493 lively=26.7
+     take 2: bad=3 [('وِقْفِت', ['extra vowel I']), ('طَب', ['dropped A*']), ('وِإِحْنَا', ['dropped I*'])] whisper=0.414 lively=23.0
+     take 3: bad=4 [('وِقْفِت', ['I->E']), ('طَب', ['dropped A*']), ('وِإِحْنَا', ['dropped I*']), ('هَنُقَف', ['dropped A*', 'dropped U', 'dropped A*'])] whisper=0.393 lively=22.2
+     take 4: bad=4 [('وِقْفِت', ['dropped I', 'extra vowel E']), ('وِإِحْنَا', ['I->A (unclear)']), ('هَنُقَف', ['dropped U']), ('مَعَاهَا', ['dropped A'])] whisper=0.436 lively=21.5
+     take 5: bad=1 [('مَعَاهَا', ['dropped A'])] whisper=0.271 lively=18.6
+     take 6: bad=3 [('وِإِحْنَا', ['dropped I*']), ('هَنُقَف', ['dropped U']), ('مَعَاهَا', ['dropped A'])] whisper=0.407 lively=22.3
+     take 7: bad=2 [('وِإِحْنَا', ['I->A (unclear)']), ('هَنُقَف', ['interdental th/dh (not Egyptian)'])] whisper=0.243 lively=20.0
+     take 8: bad=1 [('مَعَاهَا', ['dropped A'])] whisper=0.164 lively=20.1
+   => BEST bad=1 [(6, 'مَعَاهَا', ['dropped A'])] whisper=0.164 (8 takes)  <-- CHECK
+      say: الأرض وِقْفِت فجأة. طب وإحنا؟ هَنُقَف معاها؟
+      heard: الارض وقفت فجأة طبوحنا هنوقف معها
+      phones: i l ɔ r d uː t s i t s a ɡ a d a b w ɛ ç n a h a n uː a s m aɪ h a
+[1] P/Mohammed: لأ، إحنا هنكمّل طيران ناحية الشرق.
+     take 1: bad=4 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['I->A (unclear)']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'A->U']), ('الشَّرْق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.344 lively=11.9
+     take 2: bad=1 [('طَيَرَان', ['dropped A*', 'A->U'])] whisper=0.311 lively=12.2
+     take 3: bad=1 [('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.172 lively=13.6
+     take 4: bad=3 [('لَأ', ['dropped A']), ('إِحْنَا', ['dropped I*']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.440 lively=16.0
+     take 5: bad=3 [('إِحْنَا', ['dropped I*']), ('طَيَرَان', ['dropped A*']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.172 lively=14.2
+     take 6: bad=4 [('إِحْنَا', ['I->A (unclear)']), ('هَنْكَمِّل', ['dropped A']), ('طَيَرَان', ['dropped A*', 'A->U']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.140 lively=12.8
+     take 7: bad=4 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['dropped I']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'A->U']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.311 lively=14.1
+     take 8: bad=3 [('هَنْكَمِّل', ['extra vowel A']), ('طَيَرَان', ['A->U']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.279 lively=14.6
+   => BEST bad=1 [(5, 'الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.172 (8 takes)  <-- CHECK
+      say: لَأ، إحنا هَنْكَمِّل طَيَرَان ناحية الشرق.
+      heard: لا إحنا هنكمل طياران نحيد الشرق
+      phones: l a e ħ n h a n k a m m i l t ɔ j a r ɔ n n a ħ i d ʃ ɔ r q
+[2] P/Mohammed: بسرعة ألف وأربعمية كيلو في الساعة… أسرع من الطيارة!
+     take 1: bad=1 [('أَسْرَع', ['dropped A*'])] whisper=0.336 lively=16.9
+     take 2: bad=1 [('أَسْرَع', ['dropped A*'])] whisper=0.315 lively=17.8
+     take 3: bad=3 [('أَلْف', ['extra vowel e']), ('السَّاعَة', ['dropped A']), ('مِن', ['dropped I'])] whisper=0.386 lively=26.0
+     take 4: bad=1 [('بِسُرْعَة', ['I->A (unclear)'])] whisper=0.386 lively=14.7
+     take 5: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('أَسْرَع', ['dropped A*'])] whisper=0.336 lively=15.3
+     take 6: bad=1 [('بِسُرْعَة', ['I->O (unclear)'])] whisper=0.315 lively=16.1
+     take 7: bad=3 [('أَلْف', ['extra vowel E']), ('أَسْرَع', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.315 lively=16.0
+     take 8: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('مِن', ['dropped I'])] whisper=0.377 lively=12.5
+   => BEST bad=1 [(6, 'أَسْرَع', ['dropped A*'])] whisper=0.315 (8 takes)  <-- CHECK
+      say: بِسُرْعَة أَلْف وِأَرْبَعْمِيَّة كِيلُو فِي السَّاعَة. أسرع مِن الطَّيَّارَة!
+      heard: بسرعة 1400 كيلو في الساعة أسرع من الطيارة
+      phones: b e s uː r a e l f uː o r b a h m iː a k iː l uː f i s e a s r a m i n u t̪ a j oː r o
+[3] E/Mariam: يا نهار أبيض! وبعدين؟
+     take 1: bad=0 [] whisper=0.053 lively=30.6
+     take 2: bad=1 [('أَبْيَض', ['extra vowel I'])] whisper=0.516 lively=26.8
+     take 3: bad=2 [('أَبْيَض', ['dropped A*']), ('وِبَعْدِين', ['extra vowel A'])] whisper=0.884 lively=33.5
+     take 4: bad=2 [('نَهَار', ['dropped A*']), ('أَبْيَض', ['extra vowel I'])] whisper=0.258 lively=24.8
+     take 5: bad=1 [('نَهَار', ['dropped A*'])] whisper=0.258 lively=16.4
+     take 6: bad=1 [('نَهَار', ['dropped A*'])] whisper=0.105 lively=34.5
+     take 7: bad=1 [('نَهَار', ['dropped A*'])] whisper=0.516 lively=16.9
+     take 8: bad=1 [('أَبْيَض', ['dropped A*'])] whisper=0.000 lively=28.0
+   => BEST bad=0 [] whisper=0.053 (8 takes)
+      say: يَا نَهَار أَبْيَض! وِبَعْدِين؟
+      heard: يا نهار أبيض و بعدين
+      phones: j a n ɑ h ɑ r ɑ p j ɔ d w u b a d iː n
+[4] P/Mohammed: واليوم هيبقى طوله سنة… ست شهور نهار، وست شهور ليل.
+     take 1: bad=3 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('سِتّ', ['extra vowel U']), ('وِسِتّ', ['extra vowel U'])] whisper=0.135 lively=14.0
+     take 2: bad=3 [('هَيِبْقَى', ['dropped A*']), ('سِتّ', ['extra vowel U']), ('نَهَار', ['dropped A*'])] whisper=0.270 lively=15.9
+     take 3: bad=3 [('هَيِبْقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('سِتّ', ['extra vowel U']), ('وِسِتّ', ['extra vowel U'])] whisper=0.021 lively=16.0
+     take 4: bad=5 [('وِاليُوم', ['dropped U']), ('هَيِبْقَى', ['dropped A*']), ('شُهُور', ['dropped U']), ('وِسِتّ', ['dropped I', 'extra vowel A']), ('شُهُور', ['dropped U'])] whisper=0.249 lively=14.5
+     take 5: bad=2 [('هَيِبْقَى', ['dropped A*']), ('سِتّ', ['extra vowel A'])] whisper=0.249 lively=14.8
+     take 6: bad=3 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('شُهُور', ['dropped U']), ('وِسِتّ', ['dropped I'])] whisper=0.206 lively=15.3
+     take 7: bad=2 [('شُهُور', ['dropped U']), ('شُهُور', ['dropped U'])] whisper=0.249 lively=16.0
+     take 8: bad=3 [('هَيِبْقَى', ['dropped A*']), ('سِتّ', ['dropped I']), ('وِسِتّ', ['dropped I'])] whisper=0.355 lively=16.0
+   => BEST bad=2 [(1, 'هَيِبْقَى', ['dropped A*']), (4, 'سِتّ', ['extra vowel A'])] whisper=0.249 (8 takes)  <-- CHECK
+      say: وِاليُوم هيبقى طوله سَنَة. سِتّ شُهُور نَهَار، وست شهور ليل.
+      heard: واليوم هي بأطلو سنة، ستة شهور نهار و ست شهور ليل
+      phones: u l j u m h e b a t uː l u s e n e s i tː a ʃ u h uː r n a h oː r w u s i t u ʃ uː d l iː l
+[5] E/Mariam: ست شهور ليل؟ أخيرًا هنام كفاية!
+     take 1: bad=2 [('شُهُور', ['dropped U']), ('كِفَايَة', ['interdental th/dh (not Egyptian)'])] whisper=0.146 lively=25.5
+     take 2: bad=0 [] whisper=0.146 lively=24.4
+     take 3: bad=2 [('سِتّ', ['I->E']), ('شُهُور', ['dropped U'])] whisper=0.036 lively=20.2
+     take 4: bad=2 [('شُهُور', ['dropped U']), ('أَخِيرًا', ['interdental th/dh (not Egyptian)'])] whisper=0.257 lively=13.4
+     take 5: bad=2 [('سِتّ', ['dropped I']), ('شُهُور', ['dropped U'])] whisper=0.182 lively=24.1
+     take 6: bad=3 [('سِتّ', ['I->E']), ('شُهُور', ['dropped U']), ('كِفَايَة', ['interdental th/dh (not Egyptian)'])] whisper=0.404 lively=18.7
+     take 7: bad=2 [('سِتّ', ['I->E']), ('شُهُور', ['dropped U'])] whisper=0.182 lively=23.4
+     take 8: bad=1 [('شُهُور', ['dropped U'])] whisper=0.036 lively=21.7
+   => BEST bad=0 [] whisper=0.146 (8 takes)
+      say: سِتّ شهور لِيل؟ أَخِيرًا هَنَام كفاية!
+      heard: ستشهور ليل اخيرا هنم كفاية
+      phones: s ɪ d ə s h uː r l iː n a x iː r a n h a n ɛ m k ə f eː
+TOTAL dur 17.28 s | lines with vowel issues: 4 | worst whisper 0.315
+loading VoiceTut + Whisper + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1802.14it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5200.57it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1633.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 425/527 [00:00<00:00, 4242.99it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4864.87it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1801.91it/s]
+[0] E/Mariam: الأرض وقفت فجأة… طب وإحنا؟ هنقف معاها؟
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1611.33it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21777.92it/s]
+     take 1: bad=1 [('هَنُقَف', ['dropped U'])] whisper=0.250 lively=16.2
+     take 2: bad=1 [('طَب', ['dropped A*'])] whisper=0.357 lively=19.8
+     take 3: bad=4 [('وِقْفِت', ['MSA q (Egyptian says a glottal stop)']), ('طَب', ['dropped A*']), ('وِإِحْنَا', ['dropped I*']), ('هَنُقَف', ['dropped A*', 'dropped A*', 'interdental th/dh (not Egyptian)'])] whisper=0.250 lively=31.8
+     take 4: bad=2 [('هَنُقَف', ['interdental th/dh (not Egyptian)']), ('مَعَاهَا', ['dropped A'])] whisper=0.436 lively=26.2
+     take 5: bad=1 [('هَنُقَف', ['dropped A*'])] whisper=0.379 lively=22.8
+     take 6: bad=2 [('وِقْفِت', ['extra vowel I']), ('وِإِحْنَا', ['dropped I*'])] whisper=0.143 lively=17.0
+     take 7: bad=3 [('وِقْفِت', ['extra vowel e']), ('وِإِحْنَا', ['dropped I*']), ('هَنُقَف', ['dropped U', 'dropped A*'])] whisper=0.136 lively=19.9
+     take 8: bad=2 [('وِإِحْنَا', ['dropped I*']), ('هَنُقَف', ['dropped U'])] whisper=0.436 lively=21.6
+   => BEST bad=1 [(5, 'هَنُقَف', ['dropped U'])] whisper=0.25 (8 takes)  <-- CHECK
+      say: الأَرْض وِقْفِت فَجْأَة. طَب وِإِحْنَا؟ هَنُقَف مَعَاهَا؟
+      heard: الأرض وقثت فجأة طبوه إحنا هنؤث معيها
+      phones: i l ɔ r d uː s i t f a ɡ a t a b w ɛ ħ n a h a n a f m aː h a
+[1] P/Mohammed: لأ، إحنا هنكمّل طيران ناحية الشرق.
+     take 1: bad=2 [('إِحْنَا', ['I->A (unclear)']), ('طَيَرَان', ['dropped A*', 'A->U'])] whisper=0.279 lively=11.6
+     take 2: bad=3 [('لَأ', ['extra vowel E']), ('هَنْكَمِّل', ['dropped I']), ('نَاحْيِة', ['extra vowel e'])] whisper=0.032 lively=15.9
+     take 3: bad=3 [('إِحْنَا', ['dropped I*']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'A->U']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.344 lively=11.9
+     take 4: bad=2 [('هَنْكَمِّل', ['dropped I', 'extra vowel A']), ('طَيَرَان', ['A->U'])] whisper=0.140 lively=13.6
+     take 5: bad=0 [] whisper=0.172 lively=14.9
+     take 6: bad=1 [('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.279 lively=16.3
+     take 7: bad=4 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['dropped I']), ('طَيَرَان', ['dropped A*', 'A->U']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.172 lively=14.5
+     take 8: bad=1 [('هَنْكَمِّل', ['dropped I'])] whisper=0.440 lively=16.0
+   => BEST bad=0 [] whisper=0.172 (8 takes)
+      say: لَأ، إحنا هنكمل طَيَرَان نَاحْيِة الشَّرْق.
+      heard: لا إحنا هنكمل طياران نحيا الشرق
+      phones: l a e ħ n h a n k a m m i l t ɔ j ɑ r ɔ n n a ħ j a ʃ ɔ r
+[2] P/Mohammed: بسرعة ألف وأربعمية كيلو في الساعة… أسرع من الطيارة!
+     take 1: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('أَسْرَع', ['dropped A*'])] whisper=0.315 lively=14.2
+     take 2: bad=1 [('بِسُرْعَة', ['I->U (unclear)', 'dropped U'])] whisper=0.538 lively=15.6
+     take 3: bad=1 [('أَسْرَع', ['dropped A*'])] whisper=0.336 lively=16.2
+     take 4: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('أَسْرَع', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.315 lively=17.0
+     take 5: bad=2 [('أَسْرَع', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.336 lively=15.9
+     take 6: bad=0 [] whisper=0.406 lively=15.3
+     take 7: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('أَسْرَع', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.315 lively=15.4
+     take 8: bad=1 [('أَسْرَع', ['dropped A*'])] whisper=0.315 lively=15.1
+   => BEST bad=0 [] whisper=0.406 (8 takes)  <-- CHECK
+      say: بسرعة أَلْف وِأَرْبَعْمِيَّة كِيلُو فِي الساعة. أَسْرَع من الطَّيَّارَة!
+      heard: بصراع 1400 كيلو في الساعة أسرع من الطيار
+      phones: b s uː r a e l f uː a r b aː m iː a k iː l uː f i s s e a a s r aː m e n o tː a j oː r
+[4] P/Mohammed: واليوم هيبقى طوله سنة… ست شهور نهار، وست شهور ليل.
+     take 1: bad=3 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('شُهُور', ['dropped U']), ('وِسِتّ', ['extra vowel U'])] whisper=0.128 lively=13.5
+     take 2: bad=0 [] whisper=0.206 lively=17.6
+     take 3: bad=1 [('وِسِتّ', ['extra vowel U'])] whisper=0.206 lively=13.8
+     take 4: bad=4 [('هَيِبْقَى', ['dropped A*']), ('سِتّ', ['extra vowel A']), ('شُهُور', ['dropped U']), ('وِسِتّ', ['extra vowel A'])] whisper=0.249 lively=15.6
+     take 5: bad=2 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('نَهَار', ['dropped A*'])] whisper=0.043 lively=11.9
+     take 6: bad=3 [('هَيِبْقَى', ['dropped A*']), ('سِتّ', ['extra vowel U']), ('وِسِتّ', ['extra vowel U'])] whisper=0.178 lively=15.9
+     take 7: bad=1 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.206 lively=14.2
+     take 8: bad=3 [('هَيِبْقَى', ['dropped A*']), ('شُهُور', ['dropped U']), ('وِسِتّ', ['extra vowel U'])] whisper=0.313 lively=18.4
+   => BEST bad=0 [] whisper=0.206 (8 takes)
+      say: وِاليُوم هيبقى طُولُه سَنَة. سِتّ شهور نَهَار، وست شُهُور لِيل.
+      heard: واليوم هي بقطول سنة ست شهور نهار و ست شهور ليل
+      phones: w y l j uː m h aɪ b a t uː l ʊ s ɛ n ɛ s ɪ t ʊ ʃ uː r ə n ə h ɔ r u s e t ʊ ʃ h oː r l iː l
+TOTAL dur 17.54 s | lines with vowel issues: 1 | worst whisper 0.406
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14767.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12385.26it/s]
+[0] E/Mariam: الأرض وقفت فجأة… طب وإحنا؟ هيحصلنا إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49556.51it/s]
+     take 1: bad=1 [('هَيِحْصَلْنَا', ['I->A (unclear)'])] whisper=0.370 lively=22.6
+     take 2: bad=0 [] whisper=0.083 lively=25.5
+     take 3: bad=1 [('هَيِحْصَلْنَا', ['dropped A*'])] whisper=0.083 lively=31.9
+     take 4: bad=1 [('هَيِحْصَلْنَا', ['I->A (unclear)'])] whisper=0.370 lively=22.5
+     take 5: bad=2 [('وِقْفِت', ['extra vowel I']), ('وِإِحْنَا', ['I->A (unclear)'])] whisper=0.259 lively=18.6
+     take 6: bad=0 [] whisper=0.287 lively=21.7
+     take 7: bad=0 [] whisper=0.056 lively=21.3
+   => BEST bad=0 [] whisper=0.083 (7 takes)
+      say: الأَرْض وِقْفِت فَجْأَة. طَب وِإِحْنَا؟ هيحصلنا إِيه؟
+      heard: الأرض واقفت فجأة طبعا إحنا هيحصلنا إيه
+      phones: i l a r d uː f i t f a ɡ a t a b u e ħ n a h a ħ s a l n a ʔ i
+TOTAL dur 17.67 s | lines with vowel issues: 0 | worst whisper 0.206
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47721.38it/s]
+l0 cut 0.00s flow=live nbad=0 | الأرض@0.00 | وقفت@0.30 | فجأة@0.62 | طب@0.96 | وإحنا؟@1.22 | هيحصلنا@1.56 | إيه؟@2.08
+l1 cut 0.13s flow=tight nbad=0 | لأ،@0.00 | إحنا@0.16 | هنكمّل@0.59 | طيران@1.13 | ناحية@1.59 | الشرق.@1.91
+l2 cut 0.20s flow=live nbad=0 | بسرعة@0.00 | ألف@0.54 | وأربعمية@0.74 | كيلو@1.20 | في@1.96 | الساعة@2.04 | أسرع@2.54 | من@3.20 | الطيارة!@3.34
+l3 cut 0.00s flow=raw nbad=0 | يا@0.00 | نهار@0.30 | أبيض!@0.60 | وبعدين؟@1.20
+l4 cut 0.29s flow=live nbad=0 | واليوم@0.10 | هيبقى@0.38 | طوله@0.50 | سنة@0.94 | ست@1.36 | شهور@1.66 | نهار،@1.94 | وست@2.47 | شهور@2.65 | ليل.@2.97
+l5 cut 0.00s flow=live nbad=0 | ست@0.00 | شهور@0.00 | ليل؟@0.51 | أخيرًا@0.73 | هنام@1.27 | كفاية!@1.49
+[FS/FS-A02] 18.45s 1107 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4

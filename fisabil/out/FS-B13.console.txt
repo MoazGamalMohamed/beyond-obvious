@@ -1,0 +1,24 @@
+  [FS-B13] line 3: slip-prone word 'قدام' (failed 62% of 48 takes) - consider rewording
+[FS-B13] check OK (6 lines)
+[FS-B13] re-voicing only lines [4, 5]
+  $ fisabil_vo.py FS-B13 8 4,5
+   line 0 E: vowels OK | words 0.059 | lively 25.9 | 2.36s
+   line 1 P: vowels OK | words 0.143 | lively 17.3 | 3.73s
+   line 2 E: vowels OK | words 0.077 | lively 19.9 | 1.62s
+   line 3 P: vowels OK | words 0.091 | lively 16.7 | 5.16s
+   line 4 P: vowels [[5, 'أَوِّل', ['dropped I']]] | words 0.026 | lively 15.0 | 3.38s
+   line 5 E: vowels OK | words 0.0 | lively 19.4 | 2.34s
+[FS-B13] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-B13 8 4
+   line 0 E: vowels OK | words 0.059 | lively 25.9 | 2.36s
+   line 1 P: vowels OK | words 0.143 | lively 17.3 | 3.73s
+   line 2 E: vowels OK | words 0.077 | lively 19.9 | 1.62s
+   line 3 P: vowels OK | words 0.091 | lively 16.7 | 5.16s
+   line 4 P: vowels OK | words 0.026 | lively 11.3 | 3.28s
+   line 5 E: vowels OK | words 0.0 | lively 19.4 | 2.34s
+  $ fs_words.py FS-B13
+  $ fs_story.py FS-B13 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/FS-B13.mp4
+  $ fs_story.py FS-B13 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/cover.png
+  $ fs_story.py FS-B13 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/qa_sheet.png
+[FS-B13] QA: 18.6s, -14.5 LUFS
+[FS-B13] done in 71.5 min

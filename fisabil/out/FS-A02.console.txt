@@ -1,0 +1,16 @@
+[FS-A02] check OK (6 lines)
+   rescore line 2 words: 0.406 -> 0.171
+[FS-A02] re-voicing only lines [0]
+  $ fisabil_vo.py FS-A02 8 0
+   line 0 E: vowels OK | words 0.083 | lively 25.5 | 2.52s
+   line 1 P: vowels OK | words 0.172 | lively 14.9 | 2.86s
+   line 2 P: vowels OK | words 0.171 | lively 15.3 | 4.4s
+   line 3 E: vowels OK | words 0.053 | lively 30.6 | 1.88s
+   line 4 P: vowels OK | words 0.206 | lively 17.6 | 3.89s
+   line 5 E: vowels OK | words 0.146 | lively 24.4 | 2.12s
+  $ fs_words.py FS-A02
+  $ fs_story.py FS-A02 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4
+  $ fs_story.py FS-A02 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/cover.png
+  $ fs_story.py FS-A02 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/qa_sheet.png
+[FS-A02] QA: 18.4s, -14.6 LUFS
+[FS-A02] done in 12.5 min

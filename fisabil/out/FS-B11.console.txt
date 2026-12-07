@@ -1,0 +1,16 @@
+  [FS-B11] line 3: slip-prone word 'جوه' (failed 72% of 40 takes) - consider rewording
+[FS-B11] check OK (6 lines)
+[FS-B11] re-voicing only lines [0]
+  $ fisabil_vo.py FS-B11 8 0
+   line 0 E: vowels OK | words 0.143 | lively 27.9 | 2.08s
+   line 1 P: vowels OK | words 0.026 | lively 15.4 | 3.54s
+   line 2 E: vowels OK | words 0.2 | lively 13.5 | 1.4s
+   line 3 P: vowels OK | words 0.053 | lively 13.9 | 3.2s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.72s
+   line 5 E: vowels OK | words 0.171 | lively 15.3 | 3.0s
+  $ fs_words.py FS-B11
+  $ fs_story.py FS-B11 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/FS-B11.mp4
+  $ fs_story.py FS-B11 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/cover.png
+  $ fs_story.py FS-B11 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/qa_sheet.png
+[FS-B11] QA: 17.8s, -14.3 LUFS
+[FS-B11] done in 22.4 min

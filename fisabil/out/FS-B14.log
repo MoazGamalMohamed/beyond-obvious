@@ -1,0 +1,463 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 23679.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  99%|█████████▉| 523/527 [00:00<00:00, 5229.24it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5247.75it/s]
+[0] E/Mariam: القطة وقعت من البلكونة… ونزلت على رجليها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34297.33it/s]
+     take 1: bad=2 [('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['extra vowel A'])] whisper=0.026 lively=20.2
+     take 2: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=17.5
+     take 3: bad=2 [('البَلَكُونَة', ['extra vowel A']), ('وِنِزْلِت', ['dropped I'])] whisper=0.163 lively=19.7
+     take 4: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.000 lively=20.1
+     take 5: bad=2 [('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['extra vowel A'])] whisper=0.111 lively=20.3
+     take 6: bad=4 [('القُطَّة', ['U->I (unclear)']), ('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['extra vowel A']), ('وِنِزْلِت', ['dropped I', 'extra vowel A'])] whisper=0.111 lively=13.9
+     take 7: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['I->A (unclear)']), ('وِنِزْلِت', ['dropped I', 'extra vowel A'])] whisper=0.111 lively=17.6
+     take 8: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['I->A (unclear)']), ('مِن', ['dropped I']), ('البَلَكُونَة', ['dropped A'])] whisper=0.111 lively=13.5
+   => BEST bad=1 [(1, 'وِقِعْت', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: القطة وِقِعْت من البلكونة. وِنِزْلِت على رِجْلِيهَا!
+      heard: القطة وقعت من البلكونة ونزلت على رجليها
+      phones: e l ʔ ɵ t oː aː t i m n i l b e l a k uː n a w u n i z l i t a l a r i ɡ l iː h a
+[1] P/Mohammed: القطة بتلف جسمها في الهوا… في لحظة.
+     take 1: bad=0 [] whisper=0.030 lively=14.8
+     take 2: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('جِسْمَهَا', ['dropped A'])] whisper=0.061 lively=14.7
+     take 3: bad=0 [] whisper=0.061 lively=15.6
+   => BEST bad=0 [] whisper=0.061 (3 takes)
+      say: القطة بِتْلِفّ جسمها فِي الهَوَا. فِي لَحْظَة.
+      heard: الأطط بتلف جسمها في الهوة في لحظة
+      phones: ə l ɔ t ɔ b ɪ t l ɪ f f ɪ ɡ ə s m ɛ h ɛ f ə n h aʊ a f iː l ɔ x z ə
+[2] P/Mohammed: ضهرها مرن أوي… فبتلف راسها الأول، وبعدين باقي جسمها.
+     take 1: bad=1 [('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.154 lively=14.7
+     take 2: bad=3 [('ضَهْرَهَا', ['dropped A*']), ('الأَوِّل', ['dropped I']), ('وِبَعْدِين', ['extra vowel A'])] whisper=0.042 lively=15.1
+     take 3: bad=4 [('مَرِن', ['dropped I']), ('الأَوِّل', ['dropped I']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('جِسْمَهَا', ['I->A (unclear)'])] whisper=0.021 lively=14.9
+     take 4: bad=2 [('الأَوِّل', ['I->A (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.112 lively=14.2
+     take 5: bad=2 [('فَبِتْلِفّ', ['dropped I']), ('الأَوِّل', ['dropped I'])] whisper=0.042 lively=15.6
+     take 6: bad=2 [('ضَهْرَهَا', ['extra vowel O', 'extra vowel O']), ('الأَوِّل', ['I->A (unclear)'])] whisper=0.042 lively=13.8
+     take 7: bad=3 [('مَرِن', ['I->A (unclear)']), ('الأَوِّل', ['dropped I']), ('جِسْمَهَا', ['I->A (unclear)'])] whisper=0.112 lively=13.5
+     take 8: bad=3 [('ضَهْرَهَا', ['extra vowel O']), ('الأَوِّل', ['dropped I']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.267 lively=18.3
+   => BEST bad=1 [(7, 'بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.154 (8 takes)  <-- CHECK
+      say: ضَهْرَهَا مَرِن أَوِي. فَبِتْلِفّ رَاسْهَا الأَوِّل، وِبَعْدِين بَاقِي جِسْمَهَا.
+      heard: ظهرها مرًا قوي فبكلف فرصها الأول وبعدين باقي جسمها
+      phones: d a h r ɔ h ɔ m ɔ r ə n aʊ i f a b ə k l ɪ f f ɔ r ɔ s h a l aʊ i l w y b a d iː n b ɔ q i ɡ ɪ s m ɛ
+[3] E/Mariam: يعني مبتتعورش أبدًا؟
+     take 1: bad=1 [('مَبِتِتْعَوَرْش', ['dropped A*'])] whisper=0.118 lively=13.8
+     take 2: bad=2 [('مَبِتِتْعَوَرْش', ['dropped I*', 'dropped I*']), ('أَبَدًا', ['dropped A', 'dropped A'])] whisper=0.326 lively=18.2
+     take 3: bad=2 [('مَبِتِتْعَوَرْش', ['dropped I*', 'I->A (unclear)']), ('أَبَدًا', ['dropped A'])] whisper=0.326 lively=12.3
+     take 4: bad=2 [('مَبِتِتْعَوَرْش', ['dropped I*', 'dropped I*', 'dropped A*']), ('أَبَدًا', ['dropped A'])] whisper=0.268 lively=18.2
+     take 5: bad=2 [('مَبِتِتْعَوَرْش', ['dropped I*', 'dropped I*', 'dropped A*']), ('أَبَدًا', ['dropped A', 'dropped A'])] whisper=0.118 lively=23.7
+     take 6: bad=2 [('مَبِتِتْعَوَرْش', ['dropped I*', 'dropped I*', 'dropped A*']), ('أَبَدًا', ['dropped A', 'dropped A'])] whisper=0.326 lively=25.1
+     take 7: bad=2 [('مَبِتِتْعَوَرْش', ['dropped I*', 'I->A (unclear)']), ('أَبَدًا', ['dropped A', 'dropped A', 'dropped A'])] whisper=0.326 lively=25.1
+     take 8: bad=1 [('مَبِتِتْعَوَرْش', ['dropped I*', 'I->U (unclear)', 'dropped A*'])] whisper=0.326 lively=24.0
+   => BEST bad=1 [(1, 'مَبِتِتْعَوَرْش', ['dropped A*'])] whisper=0.118 (8 takes)  <-- CHECK
+      say: يَعْنِي مَبِتِتْعَوَرْش أَبَدًا؟
+      heard: يعني ما بتتعورش أبداً
+      phones: j aː n iː m a b i t e t aʊ r ʃ a v ɛ d ə n
+[4] P/Mohammed: بتتعور… بس دراسة لقت إن القطط اللي وقعت من أدوار عالية أوي… إصاباتها كانت أقل!
+     take 1: bad=4 [('القُطَط', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel E']), ('أَوِي', ['dropped A']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.122 lively=13.1
+     take 2: bad=3 [('بِتِتْعَوَر', ['dropped A*']), ('وِقِعْت', ['I->A (unclear)']), ('إِصَابَاتْهَا', ['dropped I'])] whisper=0.174 lively=16.3
+     take 3: bad=6 [('بِتِتْعَوَر', ['I->A (unclear)']), ('لَقِت', ['MSA q (Egyptian says a glottal stop)']), ('القُطَط', ['dropped U']), ('عَالْيَة', ['dropped A']), ('كَانِت', ['dropped I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.174 lively=17.2
+     take 4: bad=5 [('بِتِتْعَوَر', ['dropped A*']), ('دِرَاسَة', ['dropped I']), ('لَقِت', ['dropped I']), ('القُطَط', ['dropped U']), ('إِصَابَاتْهَا', ['dropped I'])] whisper=0.216 lively=34.6
+     take 5: bad=5 [('بِتِتْعَوَر', ['I->O (unclear)', 'dropped A*']), ('دِرَاسَة', ['dropped I']), ('لَقِت', ['MSA q (Egyptian says a glottal stop)']), ('عَالْيَة', ['extra vowel I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.225 lively=14.4
+     take 6: bad=4 [('دِرَاسَة', ['I->U (unclear)']), ('لَقِت', ['MSA q (Egyptian says a glottal stop)']), ('إِصَابَاتْهَا', ['I->U (unclear)']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.230 lively=16.2
+     take 7: bad=3 [('بِتِتْعَوَر', ['dropped A*']), ('بَسّ', ['extra vowel U']), ('دِرَاسَة', ['dropped I'])] whisper=0.249 lively=16.1
+     take 8: bad=3 [('بِتِتْعَوَر', ['dropped A*']), ('دِرَاسَة', ['dropped I']), ('إِصَابَاتْهَا', ['dropped I'])] whisper=0.108 lively=29.5
+   => BEST bad=3 [(0, 'بِتِتْعَوَر', ['dropped A*']), (2, 'دِرَاسَة', ['dropped I']), (12, 'إِصَابَاتْهَا', ['dropped I'])] whisper=0.108 (8 takes)  <-- CHECK
+      say: بِتِتْعَوَر. بَسّ دراسة لقت إِنّ الأُطَط اللي وِءِعْت من أَدْوَار عَالْيَة أَوِي. إِصَابَاتْهَا كانت أَءَلّ!
+      heard: بتتعور، بس دراصة لأت إن القطة اللي وقعت من أدور عالية أوي أصبتها كانت أقل
+      phones: v ɛ d e t aʊ w r b a s s u d r oː s a l e e t ɪ n n ɔ l oː t ɔ t e l l uː eː t i m i n a d w oː r aː l j a aʊ iː s oː b ɔ t h ɛ k ɛ n i t ɛ ɛ l
+[5] E/Mariam: يعني القطة وهي بتقع… بتعمل حركات أحسن مني في الجيم؟!
+     take 1: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بِتِعْمِل', ['I->A (unclear)', 'extra vowel A']), ('حَرَكَات', ['dropped A*', 'dropped A*']), ('أَحْسَن', ['dropped A'])] whisper=0.091 lively=20.3
+     take 2: bad=3 [('القُطَّة', ['U->A (unclear)']), ('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*'])] whisper=0.182 lively=20.3
+     take 3: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'I->A (unclear)']), ('حَرَكَات', ['dropped A*', 'dropped A*'])] whisper=0.202 lively=24.1
+     take 4: bad=2 [('بِتِعْمِل', ['I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.111 lively=22.2
+     take 5: bad=2 [('بِتِعْمِل', ['I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.132 lively=16.5
+     take 6: bad=1 [('حَرَكَات', ['dropped A*'])] whisper=0.020 lively=12.7
+     take 7: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.111 lively=15.7
+     take 8: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*'])] whisper=0.020 lively=23.6
+   => BEST bad=1 [(5, 'حَرَكَات', ['dropped A*'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: يعني الءُطَّة وهي بِتُقَع. بتعمل حركات أحسن مِنِّي فِي الجِيم؟
+      heard: يعني القطة وهي بتقى بتعمل حركات أحسن مني في الجيم
+      phones: j a n i a l u t aʊ h iː b i t u ʔ a b d ɛ m i l ħ a r k a t a s a n m i n i f i ɡ iː m
+TOTAL dur 21.36 s | lines with vowel issues: 5 | worst whisper 0.154
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6205.97it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5496.63it/s]
+[0] E/Mariam: القطة وقعت من البلكونة… ونزلت على رجليها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20298.42it/s]
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.111 lively=21.7
+     take 2: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.111 lively=16.2
+     take 3: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['I->A (unclear)'])] whisper=0.000 lively=21.1
+     take 4: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 lively=19.3
+     take 5: bad=2 [('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['extra vowel A'])] whisper=0.000 lively=22.0
+     take 6: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['extra vowel A']), ('وِنِزْلِت', ['dropped I'])] whisper=0.137 lively=23.9
+     take 7: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِنِزْلِت', ['dropped I']), ('رِجْلِيهَا', ['dropped I'])] whisper=0.000 lively=17.4
+     take 8: bad=3 [('القُطَّة', ['U->Y (unclear)']), ('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['extra vowel A'])] whisper=0.197 lively=20.7
+   => BEST bad=1 [(0, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: القُطَّة وِقِعْت مِن البَلَكُونَة. وِنِزْلِت عَلَى رِجْلِيهَا!
+      heard: القطة وقعت من البلكونة ونزلت على رجليها
+      phones: q u t̪ aʊ ɛ t m i n i l b e l a k uː n a w i n i z l i t aː l a r i ɡ l iː h a
+[2] P/Mohammed: ضهرها مرن أوي… فبتلف راسها الأول، وبعدين باقي جسمها.
+     take 1: bad=3 [('ضَهْرَهَا', ['extra vowel O']), ('فَبِتْلِفّ', ['I->A (unclear)', 'extra vowel O']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.133 lively=16.5
+     take 2: bad=3 [('فَبِتْلِفّ', ['I->E']), ('الأَوِّل', ['dropped I']), ('وِبَعْدِين', ['extra vowel E'])] whisper=0.112 lively=13.1
+     take 3: bad=2 [('الأَوِّل', ['dropped I']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.133 lively=13.0
+     take 4: bad=3 [('فَبِتْلِفّ', ['dropped I']), ('رَاسْهَا', ['extra vowel O']), ('الأَوِّل', ['I->A (unclear)'])] whisper=0.112 lively=14.0
+     take 5: bad=3 [('مَرِن', ['dropped I']), ('الأَوِّل', ['dropped I']), ('جِسْمَهَا', ['dropped I'])] whisper=0.112 lively=16.7
+     take 6: bad=3 [('مَرِن', ['I->U (unclear)']), ('الأَوِّل', ['dropped I']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.083 lively=13.6
+     take 7: bad=3 [('فَبِتْلِفّ', ['extra vowel A']), ('الأَوِّل', ['dropped I']), ('جِسْمَهَا', ['I->A (unclear)'])] whisper=0.133 lively=16.0
+     take 8: bad=2 [('فَبِتْلِفّ', ['I->E']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.042 lively=17.9
+   => BEST bad=2 [(3, 'فَبِتْلِفّ', ['I->E']), (7, 'بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: ضهرها مَرِن أوي. فبتلف رَاسْهَا الأَوِّل، وبعدين بَاقِي جِسْمَهَا.
+      heard: ضهرها مارن أوي فبتلف رسها الأول وبعدين باقي جسمها
+      phones: d ɔ h r ɔ h a m a r ɪ n œ f a b ɛ t l ɪ f f r ɔ s h ɛ l aʊ w i l u b aː d ɪ n b ɔ q i ɡ i s m ɛ h
+[3] E/Mariam: يعني مبتتعورش أبدًا؟
+     take 1: bad=1 [('مَبِتِتْعَوَرْش', ['dropped I*', 'dropped A*'])] whisper=0.118 lively=19.0
+     take 2: bad=1 [('مَبِتِتْعَوَرْش', ['dropped I*', 'I->A (unclear)', 'A->U'])] whisper=0.326 lively=25.3
+     take 3: bad=0 [] whisper=0.118 lively=17.3
+     take 4: bad=0 [] whisper=0.118 lively=10.5
+   => BEST bad=0 [] whisper=0.118 (4 takes)
+      say: يعني مَبِتِتْعَوَرْش أبدا؟
+      heard: يعني ما بتتعورش أبداً
+      phones: j a n ɪ m a b ɪ t i t aʊ w a r ʃ ə a b a d ə n
+[4] P/Mohammed: بتتعور… بس دراسة لقت إن القطط اللي وقعت من أدوار عالية أوي… إصاباتها كانت أقل!
+     take 1: bad=5 [('دِرَاسَة', ['dropped I']), ('لَقِت', ['MSA q (Egyptian says a glottal stop)', 'I->E']), ('القُطَط', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'extra vowel U']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.188 lively=16.8
+     take 2: bad=3 [('بِتِتْعَوَر', ['dropped A*']), ('دِرَاسَة', ['dropped I']), ('القُطَط', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.253 lively=15.7
+     take 3: bad=4 [('بِتِتْعَوَر', ['I->A (unclear)']), ('دِرَاسَة', ['dropped I']), ('إِصَابَاتْهَا', ['dropped I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.296 lively=13.7
+     take 4: bad=4 [('بِتِتْعَوَر', ['dropped A*']), ('دِرَاسَة', ['dropped I']), ('أَدْوَار', ['dropped A*']), ('عَالْيَة', ['extra vowel I'])] whisper=0.136 lively=33.9
+     take 5: bad=7 [('بِتِتْعَوَر', ['dropped I*', 'dropped A*']), ('دِرَاسَة', ['dropped I']), ('لَقِت', ['MSA q (Egyptian says a glottal stop)']), ('القُطَط', ['A->U']), ('وِقِعْت', ['I->A (unclear)']), ('عَالْيَة', ['extra vowel I']), ('إِصَابَاتْهَا', ['dropped I', 'extra vowel U'])] whisper=0.239 lively=15.6
+     take 6: bad=4 [('بِتِتْعَوَر', ['dropped A*']), ('وِقِعْت', ['I->A (unclear)']), ('عَالْيَة', ['extra vowel I']), ('أَوِي', ['dropped A'])] whisper=0.122 lively=13.3
+     take 7: bad=3 [('بِتِتْعَوَر', ['I->A (unclear)']), ('وِقِعْت', ['extra vowel E']), ('أَوِي', ['dropped A'])] whisper=0.122 lively=28.1
+     take 8: bad=2 [('عَالْيَة', ['extra vowel I']), ('إِصَابَاتْهَا', ['dropped I'])] whisper=0.188 lively=17.6
+   => BEST bad=2 [(10, 'عَالْيَة', ['extra vowel I']), (12, 'إِصَابَاتْهَا', ['dropped I'])] whisper=0.188 (8 takes)  <-- CHECK
+      say: بِتِتْعَوَر. بَسّ دِرَاسَة لَقِت إن الأُطَط اللي وِقِعْت مِن أَدْوَار عَالْيَة أوي. إِصَابَاتْهَا كانت أَءَلّ!
+      heard: بيتتعور بس دراسة لأيت أن الأطبط اللي وقعت من أدور عالية أوي إصبطها كانت أأل
+      phones: b ɪ t e t aʊ a r b ɛ s t ɔ d ə r oː s ɔ l ɛ ɪ t ə n d uː oː t ɔ t ə l uː ɛ t m i n a d ɔ r a l i j a œ s ɔ b ɔ t h ɛ k ɛ n ɪ t ɛ ɛ l
+[5] E/Mariam: يعني القطة وهي بتقع… بتعمل حركات أحسن مني في الجيم؟!
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بِتِعْمِل', ['I->A (unclear)'])] whisper=0.041 lively=23.3
+     take 2: bad=3 [('القُطَّة', ['U->A (unclear)']), ('بِتِعْمِل', ['I->A (unclear)']), ('حَرَكَات', ['dropped A*', 'dropped A*'])] whisper=0.091 lively=18.3
+     take 3: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.293 lively=24.3
+     take 4: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*'])] whisper=0.202 lively=16.3
+     take 5: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*'])] whisper=0.132 lively=21.2
+     take 6: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*', 'dropped A*'])] whisper=0.020 lively=15.3
+     take 7: bad=4 [('وِهِيَّ', ['dropped I']), ('بِتُقَع', ['dropped U']), ('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*'])] whisper=0.000 lively=21.8
+     take 8: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بِتِعْمِل', ['I->A (unclear)'])] whisper=0.000 lively=20.4
+   => BEST bad=2 [(1, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)']), (4, 'بِتِعْمِل', ['I->A (unclear)'])] whisper=0.041 (8 takes)  <-- CHECK
+      say: يَعْنِي القُطَّة وِهِيَّ بِتُقَع. بِتِعْمِل حَرَكَات أَحْسَن مِنِّي فِي الجِيم؟
+      heard: يعني القطة وهي بتوقع تعمل حركات أحسن مني في الجيم
+      phones: j aː n i q u t a w h i a b i t u ʔ a t aː m i l ħ a r a k a t ʔ a s a m i n iː f i ɡ iː m
+TOTAL dur 21.36 s | lines with vowel issues: 4 | worst whisper 0.188
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6536.34it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▎| 493/527 [00:00<00:00, 4924.78it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5091.37it/s]
+[0] E/Mariam: القطة وقعت من البلكونة… ونزلت على رجليها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25240.71it/s]
+     take 1: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['dropped A'])] whisper=0.137 lively=18.2
+     take 2: bad=2 [('القُطَّة', ['U->e (unclear)']), ('وِقِعْت', ['I->A (unclear)'])] whisper=0.248 lively=22.6
+     take 3: bad=2 [('وِقِعْت', ['I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.026 lively=19.5
+     take 4: bad=3 [('مِن', ['dropped I']), ('البَلَكُونَة', ['dropped A']), ('وِنِزْلِت', ['I->E'])] whisper=0.000 lively=21.1
+     take 5: bad=3 [('القُطَّة', ['U->A (unclear)']), ('وِقِعْت', ['I->A (unclear)']), ('البَلَكُونَة', ['dropped A'])] whisper=0.223 lively=22.1
+     take 6: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِنِزْلِت', ['dropped I'])] whisper=0.111 lively=22.1
+     take 7: bad=1 [('وِقِعْت', ['I->A (unclear)'])] whisper=0.223 lively=21.7
+     take 8: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِقِعْت', ['I->A (unclear)'])] whisper=0.000 lively=19.5
+   => BEST bad=1 [(1, 'وِقِعْت', ['I->A (unclear)'])] whisper=0.223 (8 takes)  <-- CHECK
+      say: القطة وقعت من البلكونة. وِنِزْلِت عَلَى رِجْلِيهَا!
+      heard: الطوائعت من البلكونة ونزلت على رجليها
+      phones: ɔ t a w a t m i l b e l a k uː n a w i n i z l i t aː l e r i ɡ l iː h e
+[2] P/Mohammed: ضهرها مرن أوي… فبتلف راسها الأول، وبعدين باقي جسمها.
+     take 1: bad=3 [('ضَهْرَهَا', ['extra vowel O']), ('فَبِتْلِفّ', ['extra vowel O']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.133 lively=13.0
+     take 2: bad=2 [('ضَهْرَهَا', ['extra vowel O']), ('الأَوِّل', ['dropped I'])] whisper=0.062 lively=17.0
+     take 3: bad=2 [('مَرِن', ['I->O (unclear)']), ('الأَوِّل', ['dropped I'])] whisper=0.021 lively=18.2
+     take 4: bad=2 [('فَبِتْلِفّ', ['I->E']), ('الأَوِّل', ['dropped I'])] whisper=0.092 lively=13.0
+     take 5: bad=2 [('الأَوِّل', ['dropped I']), ('جِسْمَهَا', ['dropped I'])] whisper=0.225 lively=16.0
+     take 6: bad=2 [('ضَهْرَهَا', ['extra vowel O']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 lively=16.2
+     take 7: bad=3 [('مَرِن', ['I->U (unclear)']), ('الأَوِّل', ['dropped I']), ('جِسْمَهَا', ['dropped I'])] whisper=0.021 lively=12.1
+     take 8: bad=2 [('الأَوِّل', ['I->A (unclear)']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.133 lively=16.7
+   => BEST bad=2 [(1, 'مَرِن', ['I->O (unclear)']), (5, 'الأَوِّل', ['dropped I'])] whisper=0.021 (8 takes)  <-- CHECK
+      say: ضَهْرَهَا مرن أَوِي. فبتلف راسها الأول، وبعدين باقي جِسْمَهَا.
+      heard: ظهرها مرًا أوي فبتلف رأسها الأول وبعدين بقي جسمها
+      phones: d ɔ h r ɔ h a m ɔ r ɔ n aʊ f a b i t l i f r ɔ s a l ʔ aʊ l w uː b aː d iː n b ɛ ʔ i ɡ ə s m a h
+[4] P/Mohammed: بتتعور… بس دراسة لقت إن القطط اللي وقعت من أدوار عالية أوي… إصاباتها كانت أقل!
+     take 1: bad=7 [('بِتِتْعَوَر', ['dropped A*']), ('دِرَاسَة', ['dropped I']), ('لَقِت', ['MSA q (Egyptian says a glottal stop)']), ('القُطَط', ['MSA q (Egyptian says a glottal stop)', 'A->U']), ('وِقِعْت', ['MSA q (Egyptian says a glottal stop)']), ('إِصَابَاتْهَا', ['I->U (unclear)']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.174 lively=12.5
+     take 2: bad=3 [('بِتِتْعَوَر', ['dropped I*']), ('دِرَاسَة', ['dropped I']), ('القُطَط', ['dropped U'])] whisper=0.216 lively=28.6
+     take 3: bad=6 [('بِتِتْعَوَر', ['dropped A*']), ('لَقِت', ['MSA q (Egyptian says a glottal stop)']), ('القُطَط', ['A->U']), ('وِقِعْت', ['I->A (unclear)']), ('إِصَابَاتْهَا', ['dropped I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.267 lively=14.7
+     take 4: bad=6 [('بِتِتْعَوَر', ['dropped I*', 'dropped A*']), ('دِرَاسَة', ['dropped I']), ('وِقِعْت', ['I->A (unclear)']), ('عَالْيَة', ['extra vowel I']), ('أَوِي', ['dropped A']), ('إِصَابَاتْهَا', ['dropped I'])] whisper=0.282 lively=33.6
+     take 5: bad=2 [('بِتِتْعَوَر', ['dropped A*']), ('دِرَاسَة', ['dropped I'])] whisper=0.160 lively=16.8
+     take 6: bad=5 [('بِتِتْعَوَر', ['I->A (unclear)']), ('دِرَاسَة', ['dropped I']), ('لَقِت', ['dropped A*']), ('عَالْيَة', ['extra vowel I']), ('إِصَابَاتْهَا', ['I->U (unclear)'])] whisper=0.108 lively=18.6
+     take 7: bad=2 [('بِتِتْعَوَر', ['dropped A*']), ('دِرَاسَة', ['dropped I'])] whisper=0.202 lively=29.3
+     take 8: bad=1 [('بِتِتْعَوَر', ['dropped I*', 'dropped A*'])] whisper=0.267 lively=20.3
+   => BEST bad=1 [(0, 'بِتِتْعَوَر', ['dropped I*', 'dropped A*'])] whisper=0.267 (8 takes)  <-- CHECK
+      say: بتتعور. بس دِرَاسَة لقت إِنّ الأُطَط اللِّي وِأِعْت مِن أَدْوَار عالية أَوِي. إصاباتها كَانِت أَءَلّ!
+      heard: تتعاوى بس دراسة لأت إنه نقطة اللي وقعت من أدور عالية أوي إصبطها كانت أأل
+      phones: t t aʊ r b a s s i d r oː s a l e i t i n n u n u t o t l l iː w ɛ t m i n ʔ a d w a r a l j a a i i s o b a t h ɛ k e n i t e e l l
+[5] E/Mariam: يعني القطة وهي بتقع… بتعمل حركات أحسن مني في الجيم؟!
+     take 1: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بِتُقَع', ['dropped U']), ('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*', 'dropped A*'])] whisper=0.132 lively=23.5
+     take 2: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'extra vowel A']), ('حَرَكَات', ['dropped A*', 'dropped A*'])] whisper=0.091 lively=21.3
+     take 3: bad=3 [('القُطَّة', ['U->A (unclear)']), ('بِتِعْمِل', ['I->A (unclear)', 'I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.020 lively=13.6
+     take 4: bad=2 [('بِتِعْمِل', ['I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.132 lively=24.6
+     take 5: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'extra vowel A']), ('حَرَكَات', ['dropped A*'])] whisper=0.000 lively=13.5
+     take 6: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.111 lively=21.4
+     take 7: bad=2 [('بِتِعْمِل', ['I->A (unclear)', 'dropped I*']), ('حَرَكَات', ['dropped A*'])] whisper=0.041 lively=24.0
+     take 8: bad=3 [('وِهِيَّ', ['dropped I']), ('بِتِعْمِل', ['I->A (unclear)']), ('حَرَكَات', ['dropped A*'])] whisper=0.132 lively=17.2
+   => BEST bad=2 [(4, 'بِتِعْمِل', ['I->A (unclear)']), (5, 'حَرَكَات', ['dropped A*'])] whisper=0.132 (8 takes)  <-- CHECK
+      say: يعني الءُطَّة وهي بتقع. بتعمل حركات أَحْسَن مِنِّي فِي الجِيم؟
+      heard: يعني القطة هي بتقعة بتعمل حركات أحسن مني في جيم
+      phones: j a n i l u t aʊ h i j a b t u a b i t aː m i l ħ a r k a t a ħ s a n m i n i f i ɡ iː m
+TOTAL dur 21.47 s | lines with vowel issues: 4 | worst whisper 0.267
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12122.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7724.37it/s]
+[0] E/Mariam: من البلكونة للأرض… والقطة نزلت على رجليها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34787.08it/s]
+     take 1: bad=1 [('وِالقُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.026 lively=25.8
+     take 2: bad=0 [] whisper=0.000 lively=23.0
+     take 3: bad=3 [('لِلأَرْض', ['extra vowel A']), ('وِالقُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('نِزْلِت', ['extra vowel e'])] whisper=0.556 lively=19.5
+     take 4: bad=0 [] whisper=0.000 lively=24.6
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: مِن البَلَكُونَة للأرض. وِالءُطَّة نزلت عَلَى رِجْلِيهَا!
+      heard: من البلكونة للأرض والقطة نزلت على رجليها
+      phones: m i n i l b e l e k u n a l i l ɔ r d w u l u tː a n i z l e t a l e r i ɡ l iː h a
+[2] P/Mohammed: ضهرها زي الأستيك… بتلف راسها، وبعدين باقي جسمها.
+     take 1: bad=1 [('ضَهْرَهَا', ['extra vowel O'])] whisper=0.118 lively=17.1
+     take 2: bad=1 [('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.023 lively=14.8
+     take 3: bad=0 [] whisper=0.118 lively=13.3
+     take 4: bad=0 [] whisper=0.118 lively=14.8
+   => BEST bad=0 [] whisper=0.118 (4 takes)
+      say: ضهرها زَيّ الأَسْتِيك. بِتْلِفّ رَاسْهَا، وبعدين باقي جسمها.
+      heard: ضهراها زي الأستيك بتلفرسها وبعدين بقي جسمها
+      phones: d ɔ h r ɔ h a z eː iː l e s t iː k b i t l ɪ f f ɔ r ɔ s h a u b aː d ɪ m b e ɪ ɡ ɪ s m ɛ h
+[4] P/Mohammed: مش للدرجة دي… بس من الأدوار العالية، بتفرد جسمها زي البراشوت!
+     take 1: bad=1 [('لِلدَّرَجَة', ['I->U (unclear)'])] whisper=0.018 lively=17.1
+     take 2: bad=2 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->U (unclear)'])] whisper=0.035 lively=11.1
+     take 3: bad=1 [('لِلدَّرَجَة', ['I->A (unclear)'])] whisper=0.018 lively=15.2
+     take 4: bad=2 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->A (unclear)'])] whisper=0.278 lively=12.7
+     take 5: bad=1 [('لِلدَّرَجَة', ['I->A (unclear)'])] whisper=0.035 lively=14.6
+     take 6: bad=1 [('لِلدَّرَجَة', ['I->U (unclear)', 'dropped A*'])] whisper=0.018 lively=12.4
+     take 7: bad=3 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->U (unclear)']), ('العَالْيَة', ['extra vowel A'])] whisper=0.018 lively=12.9
+     take 8: bad=1 [('العَالْيَة', ['extra vowel e'])] whisper=0.018 lively=13.2
+   => BEST bad=1 [(1, 'لِلدَّرَجَة', ['I->U (unclear)'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: مِش لِلدَّرَجَة دِي. بَسّ مِن الأَدْوَار العَالْيَة، بِتِفْرِد جِسْمَهَا زَيّ البَرَاشُوت!
+      heard: مش للدرجة دي بس من الأدوار العالية بتفرد جسمها زي البرشوت
+      phones: m i ʃ l u d o r a ɡ a d iː b a s s e m e n i l e d w a r e l a l j e b i t e f r i d ɡ i s m e h ɛ z a j l b o r o ʃ uː t
+[5] E/Mariam: يعني القطة براشوت… وأنا بوقع من على الكنبة؟!
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِأَنَا', ['dropped A'])] whisper=0.158 lively=16.6
+     take 2: bad=3 [('القُطَّة', ['U->A (unclear)']), ('بَرَاشُوت', ['dropped A*']), ('بَوْقَع', ['dropped A*'])] whisper=0.424 lively=25.9
+     take 3: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('مِن', ['dropped I'])] whisper=0.424 lively=20.8
+     take 4: bad=2 [('القُطَّة', ['U->A (unclear)']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.315 lively=15.2
+     take 5: bad=1 [('بَرَاشُوت', ['dropped A*'])] whisper=0.315 lively=20.0
+     take 6: bad=0 [] whisper=0.340 lively=15.0
+     take 7: bad=1 [('وِأَنَا', ['dropped A'])] whisper=0.521 lively=21.9
+     take 8: bad=2 [('القُطَّة', ['U->I (unclear)']), ('وِأَنَا', ['dropped A'])] whisper=0.606 lively=20.9
+   => BEST bad=0 [] whisper=0.34 (8 takes)  <-- CHECK
+      say: يعني القطة بَرَاشُوت. وأنا بَوْقَع مِن على الكَنَبَة؟
+      heard: يعني القطة برشوت ونبوق أعمين على الكنب
+      phones: j a n i l ɔ tː a b ɔ r ɔ s uː t w ə n ə b aʊ a m i n a l k a n a b a
+TOTAL dur 19.43 s | lines with vowel issues: 1 | worst whisper 0.34
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8806.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7554.21it/s]
+[4] P/Mohammed: مش للدرجة دي… بس من الأدوار العالية، بتفرد جسمها زي البراشوت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46119.94it/s]
+     take 1: bad=2 [('لِلدَّرَجَة', ['I->U (unclear)']), ('العَالْيَة', ['extra vowel I'])] whisper=0.000 lively=13.4
+     take 2: bad=2 [('لِلدَّرَجَة', ['I->U (unclear)']), ('العَالْيَة', ['extra vowel e'])] whisper=0.103 lively=16.2
+     take 3: bad=2 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->O (unclear)', 'dropped A*'])] whisper=0.018 lively=16.8
+     take 4: bad=1 [('العَالْيَة', ['extra vowel I'])] whisper=0.018 lively=16.2
+     take 5: bad=1 [('لِلدَّرَجَة', ['I->O (unclear)'])] whisper=0.035 lively=15.3
+     take 6: bad=2 [('لِلدَّرَجَة', ['I->U (unclear)']), ('العَالْيَة', ['extra vowel I'])] whisper=0.103 lively=15.7
+     take 7: bad=2 [('مِش', ['dropped I']), ('العَالْيَة', ['extra vowel A'])] whisper=0.085 lively=13.9
+     take 8: bad=1 [('لِلدَّرَجَة', ['I->U (unclear)', 'dropped A*'])] whisper=0.103 lively=12.4
+   => BEST bad=1 [(6, 'العَالْيَة', ['extra vowel I'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: مش لِلدَّرَجَة دِي. بَسّ مِن الأدوار العَالْيَة، بتفرد جِسْمَهَا زَيّ البَرَاشُوت!
+      heard: مش للدرجة دي بس من الأضوار العالية بتفرد جسمها زي البرشوت
+      phones: m i ʃ l e t d a r a ɡ a d iː b e s s i m e n d e l o d w a r e l a l i j e b e t ɪ f r i d ɡ i s m e h ɛ z æ iː l b a r o ʃ uː t
+[5] E/Mariam: يعني القطة براشوت… وأنا بوقع من على الكنبة؟!
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 lively=13.1
+     take 2: bad=1 [('بَرَاشُوت', ['dropped A*'])] whisper=0.557 lively=18.7
+     take 3: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('بَوْقَع', ['dropped A*'])] whisper=0.533 lively=21.2
+     take 4: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.291 lively=15.7
+     take 5: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.375 lively=23.0
+     take 6: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.473 lively=23.4
+     take 7: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('بَوْقَع', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.206 lively=16.7
+     take 8: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('وِأَنَا', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.291 lively=17.5
+   => BEST bad=1 [(1, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: يَعْنِي القُطَّة بَرَاشُوت. وِأَنَا بَوْقَع مِن عَلَى الكَنَبَة؟
+      heard: يعني القطة برشوت وأنا بوقع من على الكنبة
+      phones: j aː n j i q u t̪ ɑ b ɔ r ɑ s uː t uː ʔ a n a b aʊ a m i n a l k e n ɑ b a
+TOTAL dur 19.27 s | lines with vowel issues: 2 | worst whisper 0.118
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7510.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7662.57it/s]
+[4] P/Mohammed: مش للدرجة دي… بس من الأدوار العالية، بتفرد جسمها زي البراشوت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37127.81it/s]
+     take 1: bad=2 [('لِلدَّرَجَة', ['I->U (unclear)']), ('العَالْيَة', ['extra vowel I'])] whisper=0.120 lively=16.1
+     take 2: bad=1 [('لِلدَّرَجَة', ['I->U (unclear)'])] whisper=0.018 lively=12.5
+     take 3: bad=2 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->U (unclear)'])] whisper=0.035 lively=13.8
+     take 4: bad=3 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->A (unclear)', 'dropped A*']), ('العَالْيَة', ['extra vowel e'])] whisper=0.120 lively=11.9
+     take 5: bad=2 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->A (unclear)', 'dropped A*'])] whisper=0.053 lively=12.8
+     take 6: bad=3 [('مِش', ['dropped I']), ('لِلدَّرَجَة', ['I->U (unclear)']), ('العَالْيَة', ['extra vowel I'])] whisper=0.000 lively=15.5
+     take 7: bad=1 [('لِلدَّرَجَة', ['I->U (unclear)'])] whisper=0.035 lively=14.1
+     take 8: bad=1 [('لِلدَّرَجَة', ['extra vowel U'])] whisper=0.053 lively=16.5
+   => BEST bad=1 [(1, 'لِلدَّرَجَة', ['extra vowel U'])] whisper=0.053 (8 takes)  <-- CHECK
+      say: مِش للدرجة دِي. بَسّ مِن الأَدْوَار العالية، بِتِفْرِد جِسْمَهَا زَيّ البَرَاشُوت!
+      heard: مش للدرجة دي بس من الأدور العليه بتفرد جسمها زي البرشوت
+      phones: m ɪ ʃ t u d ɔ r a ɡ a d iː b ɛ s s ɪ m ɪ n ə l a d oː r l aː l i b ɪ t ɪ f r ɪ d ɡ ɪ s m ɛ h ɛ z a ɪ l b o r oː ʃ uː t
+[5] E/Mariam: يعني القطة براشوت… وأنا بوقع من على الكنبة؟!
+     take 1: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِأَنَا', ['dropped A']), ('الكَنَبَة', ['dropped A'])] whisper=0.133 lively=12.6
+     take 2: bad=0 [] whisper=0.448 lively=20.1
+     take 3: bad=1 [('الكَنَبَة', ['dropped A'])] whisper=0.424 lively=15.9
+     take 4: bad=2 [('بَرَاشُوت', ['dropped A*']), ('الكَنَبَة', ['dropped A'])] whisper=0.340 lively=22.3
+     take 5: bad=2 [('بَرَاشُوت', ['dropped A*']), ('الكَنَبَة', ['dropped A'])] whisper=0.133 lively=14.6
+     take 6: bad=2 [('القُطَّة', ['dropped U']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.557 lively=20.2
+     take 7: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*', 'dropped A*']), ('وِأَنَا', ['dropped A'])] whisper=0.291 lively=13.6
+     take 8: bad=2 [('بَرَاشُوت', ['dropped A*']), ('وِأَنَا', ['dropped A'])] whisper=0.291 lively=20.5
+   => BEST bad=0 [] whisper=0.448 (8 takes)  <-- CHECK
+      say: يَعْنِي القطة بَرَاشُوت. وأنا بَوْقَع مِن عَلَى الكنبة؟
+      heard: يعني القطة برشوت ونبوق آمن عليك كنبة
+      phones: j a n i l k u t a b ɔ r o s uː t w a n b aʊ a m i n a l e k a n a b a
+TOTAL dur 19.29 s | lines with vowel issues: 1 | worst whisper 0.448
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 22834.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12898.47it/s]
+[4] P/Mohammed: مش دايمًا… بس من الأدوار العالية، بتفرد جسمها زي البراشوت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44249.44it/s]
+     take 1: bad=0 [] whisper=0.019 lively=13.0
+     take 2: bad=1 [('مِش', ['dropped I'])] whisper=0.019 lively=13.0
+     take 3: bad=1 [('مِش', ['dropped I'])] whisper=0.000 lively=16.1
+     take 4: bad=2 [('مِش', ['dropped I']), ('العَالْيَة', ['extra vowel I'])] whisper=0.087 lively=15.4
+     take 5: bad=0 [] whisper=0.019 lively=15.7
+   => BEST bad=0 [] whisper=0.019 (5 takes)
+      say: مش دَايْمًا. بَسّ مِن الأدوار العالية، بتفرد جِسْمَهَا زَيّ البَرَاشُوت!
+      heard: مش دايما بس من الأضوار العالية بتفرد جسمها زي البرشوت
+      phones: m i ʒ d e m e n b ɛ s s e m ɪ n i l o d oː r e l aː l i b i t ɪ f r i d ɡ i s m e h e z ɛ j i l b o r o ʃ uː t
+[5] E/Mariam: يعني القطة براشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('أَنْزِل', ['dropped A'])] whisper=0.240 lively=16.8
+     take 2: bad=2 [('القُطَّة', ['U->A (unclear)']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.300 lively=19.3
+     take 3: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.130 lively=20.7
+     take 4: bad=2 [('بَرَاشُوت', ['dropped A*']), ('أَنْزِل', ['dropped A'])] whisper=0.240 lively=15.9
+     take 5: bad=3 [('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.170 lively=21.9
+     take 6: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('مِش', ['dropped I'])] whisper=0.220 lively=19.2
+     take 7: bad=1 [('بَرَاشُوت', ['dropped A*'])] whisper=0.020 lively=22.0
+     take 8: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('مِش', ['dropped I'])] whisper=0.200 lively=20.0
+   => BEST bad=1 [(2, 'بَرَاشُوت', ['dropped A*'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: يعني القطة براشوت. وِأَنَا مِش عَارْفَة أنزل مِن عَلَى الكَنَبَة؟
+      heard: يعني القطة برشوت وأنا مش عارفة أنزل من على الكنبة
+      phones: j aː n i l u t a b r a ʃ uː t uː ʔ a n ɛ m i ʃ h a r s a ʔ a n z i l m i n aː l ɛ l k ɛ n ɛ b a
+TOTAL dur 19.66 s | lines with vowel issues: 1 | worst whisper 0.118
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14279.37it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13695.92it/s]
+[5] E/Mariam: يعني القطة براشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47668.93it/s]
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*'])] whisper=0.220 lively=19.6
+     take 2: bad=3 [('بَرَاشُوت', ['dropped A*']), ('وِأَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.130 lively=22.9
+     take 3: bad=5 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A']), ('الكَنَبَة', ['dropped A'])] whisper=0.130 lively=11.9
+     take 4: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.150 lively=16.2
+     take 5: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.020 lively=21.9
+     take 6: bad=2 [('بَرَاشُوت', ['dropped A*']), ('أَنْزِل', ['dropped A'])] whisper=0.150 lively=17.4
+     take 7: bad=1 [('بَرَاشُوت', ['dropped A*'])] whisper=0.020 lively=20.5
+     take 8: bad=3 [('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.150 lively=16.8
+   => BEST bad=1 [(2, 'بَرَاشُوت', ['dropped A*'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: يعني القطة بَرَاشُوت. وِأَنَا مش عارفة أنزل من على الكنبة؟
+      heard: يعني القطة برشوت وأنا مش عارفة أنزل من على الكنبة
+      phones: j a n i l o tː a b r o ʃ uː t w u ʔ a n a m i ʃ h a r f a ʔ ɛ n z i l m i n aː l k ɛ n ə b a
+TOTAL dur 19.57 s | lines with vowel issues: 1 | worst whisper 0.118
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13049.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11539.24it/s]
+[5] E/Mariam: يعني القطة براشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45467.87it/s]
+     take 1: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('وِأَنَا', ['dropped A']), ('الكَنَبَة', ['dropped A'])] whisper=0.330 lively=22.6
+     take 2: bad=3 [('القُطَّة', ['U->I (unclear)']), ('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.170 lively=22.7
+     take 3: bad=2 [('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.020 lively=18.6
+     take 4: bad=1 [('بَرَاشُوت', ['dropped A*'])] whisper=0.130 lively=16.9
+     take 5: bad=2 [('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.220 lively=16.1
+     take 6: bad=5 [('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A', 'dropped I']), ('مِن', ['dropped I']), ('الكَنَبَة', ['dropped A'])] whisper=0.130 lively=14.3
+     take 7: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاشُوت', ['dropped A*']), ('أَنْزِل', ['dropped A'])] whisper=0.110 lively=16.1
+     take 8: bad=3 [('بَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.130 lively=20.7
+   => BEST bad=1 [(2, 'بَرَاشُوت', ['dropped A*'])] whisper=0.13 (8 takes)  <-- CHECK
+      say: يعني القطة بَرَاشُوت. وأنا مِش عَارْفَة أَنْزِل مِن عَلَى الكنبة؟
+      heard: يعني القطط رشوت و أنا مش عارفة أنزل من على الكنبة
+      phones: j a n i l ɔ tː a p r o s uː t w ɛ n ɛ m ɪ ʃ h aː r f ə ɛ n z ɪ l m i n aː l ɛ l k a n ɛ b ɛ
+TOTAL dur 19.6 s | lines with vowel issues: 1 | worst whisper 0.13
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16077.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12627.53it/s]
+[5] E/Mariam: يعني القطة زي البراشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50283.74it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.191 lively=19.1
+     take 2: bad=2 [('القُطَّة', ['U->A (unclear)']), ('وِأَنَا', ['dropped A'])] whisper=0.141 lively=18.8
+     take 3: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.105 lively=16.2
+     take 4: bad=2 [('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.123 lively=15.6
+     take 5: bad=4 [('وِأَنَا', ['dropped A']), ('مِش', ['dropped I']), ('أَنْزِل', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.141 lively=19.9
+     take 6: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.018 lively=17.9
+     take 7: bad=2 [('وِأَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.018 lively=17.0
+     take 8: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.018 lively=22.5
+   => BEST bad=1 [(1, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.191 (8 takes)  <-- CHECK
+      say: يَعْنِي القُطَّة زَيّ البَرَاشُوت. وِأَنَا مِش عَارْفَة أَنْزِل مِن عَلَى الكَنَبَة؟
+      heard: يعني قطة زي البرشوت وأنا مش عارفة أنزل من على كنبة
+      phones: j aː n j u q u tː ɑ z a j i l b ɔ r ɑ ʃ uː t w ɛ n e m i ʃ h a r f ɛ ʔ ɛ n z ɪ m i n aː l ɛ k ɛ n ɛ b ɛ
+TOTAL dur 19.95 s | lines with vowel issues: 1 | worst whisper 0.191
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13974.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12931.67it/s]
+[5] E/Mariam: يعني القطة زي البراشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37654.51it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.209 lively=20.5
+     take 2: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('وِأَنَا', ['dropped A'])] whisper=0.105 lively=9.8
+     take 3: bad=1 [('البَرَاشُوت', ['dropped A*'])] whisper=0.018 lively=20.1
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.105 lively=14.7
+     take 5: bad=1 [('البَرَاشُوت', ['dropped A*'])] whisper=0.123 lively=15.0
+     take 6: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.123 lively=21.6
+     take 7: bad=1 [('مِش', ['dropped I'])] whisper=0.123 lively=19.5
+     take 8: bad=2 [('البَرَاشُوت', ['extra vowel A']), ('الكَنَبَة', ['dropped A'])] whisper=0.141 lively=17.9
+   => BEST bad=1 [(3, 'البَرَاشُوت', ['dropped A*'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: يعني الءُطَّة زي البراشوت. وأنا مش عَارْفَة أَنْزِل مِن عَلَى الكَنَبَة؟
+      heard: يعني القطة زي البرشوت وانا مش عارفة أنزل من على الكنبه
+      phones: j a n j i l u t a z ɛ l b r a ʃ uː t w ɛ n ə m ɪ ʃ a r f ɛ ɛ n z ɪ l m i n aː l ɛ l k ɛ n ɛ b ɛ
+TOTAL dur 19.9 s | lines with vowel issues: 1 | worst whisper 0.118
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13043.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12550.88it/s]
+[5] E/Mariam: يعني القطة زي البراشوت… وأنا مش عارفة أنزل من على الكنبة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40996.45it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.123 lively=15.1
+     take 2: bad=2 [('البَرَاشُوت', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.105 lively=19.0
+     take 3: bad=3 [('القُطَّة', ['U->A (unclear)']), ('البَرَاشُوت', ['dropped A*']), ('أَنْزِل', ['dropped A', 'extra vowel A'])] whisper=0.123 lively=20.8
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.018 lively=18.5
+     take 5: bad=2 [('مِش', ['dropped I']), ('أَنْزِل', ['dropped A'])] whisper=0.036 lively=18.9
+     take 6: bad=1 [('مِش', ['dropped I'])] whisper=0.277 lively=19.4
+     take 7: bad=0 [] whisper=0.036 lively=19.4
+     take 8: bad=1 [('أَنْزِل', ['dropped A'])] whisper=0.036 lively=21.2
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: يعني الءُطَّة زي البَرَاشُوت. وِأَنَا مِش عَارْفَة أَنْزِل مِن عَلَى الكَنَبَة؟
+      heard: يعني القطة زي البرشوت وانا مش عرفة أنزل من على الكنبه
+      phones: j aː n j i l o t a z e l b o r o ʃ uː t u e n a m i ʃ h a r s a ʔ e n z i l m i n a l a l k a n a b a
+TOTAL dur 19.77 s | lines with vowel issues: 0 | worst whisper 0.118
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38520.69it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | من@0.00 | البلكونة@0.16 | للأرض@0.72 | والقطة@1.10 | نزلت@1.68 | على@1.96 | رجليها!@2.08
+l1 cut 0.11s flow=tight nbad=0 pauses=0 | القطة@0.00 | بتلف@0.51 | جسمها@0.91 | في@1.31 | الهوا@1.43 | في@1.81 | لحظة.@2.10
+l2 cut 0.31s flow=tight nbad=0 pauses=0 | ضهرها@0.00 | زي@0.42 | الأستيك@0.60 | بتلف@1.22 | راسها،@2.18 | وبعدين@2.18 | باقي@2.67 | جسمها.@2.87
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مبتتعورش@0.36 | أبدًا؟@0.96
+l4 cut 0.22s flow=protect nbad=0 pauses=1 | مش@0.00 | دايمًا@0.17 | بس@0.49 | من@1.37 | الأدوار@1.55 | العالية،@1.99 | بتفرد@2.43 | جسمها@2.93 | زي@3.31 | البراشوت!@3.53
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | القطة@0.24 | زي@0.62 | البراشوت@0.74 | وأنا@1.16 | مش@1.42 | عارفة@1.58 | أنزل@1.94 | من@2.30 | على@2.40 | الكنبة؟!@2.60
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12579.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12545.11it/s]
+[4] P/Mohammed: مش دايمًا… بس من الأدوار العالية، بتفرد جسمها زي البراشوت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43487.67it/s]
+     take 1: bad=1 [('مِش', ['dropped I'])] whisper=0.019 lively=14.8
+     take 2: bad=1 [('مِش', ['dropped I'])] whisper=0.235 lively=13.1
+     take 3: bad=1 [('مِش', ['dropped I'])] whisper=0.019 lively=13.3
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.019 lively=15.5
+     take 5: bad=1 [('العَالْيَة', ['extra vowel I'])] whisper=0.019 lively=11.9
+     take 6: bad=0 [] whisper=0.019 lively=14.0
+     take 7: bad=0 [] whisper=0.000 lively=17.7
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: مِش دايما. بَسّ مِن الأدوار العالية، بتفرد جِسْمَهَا زَيّ البَرَاشُوت!
+      heard: مش دايماً بس من الأضوار العالية بتفرد جسمها زي البراشوت
+      phones: m i ʒ d aɪ m ə n b ɛ s s e m ɪ n ɪ l a d w oː r l aː l i a t ɪ f r ɪ d ɡ ɪ s m ɛ h ɛ z aɪ l b a r oː ʃ uː t
+TOTAL dur 18.19 s | lines with vowel issues: 0 | worst whisper 0.118
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31529.97it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | من@0.00 | البلكونة@0.16 | للأرض@0.72 | والقطة@1.10 | نزلت@1.68 | على@1.96 | رجليها!@2.08
+l1 cut 0.11s flow=tight nbad=0 pauses=0 | القطة@0.00 | بتلف@0.51 | جسمها@0.91 | في@1.31 | الهوا@1.43 | في@1.81 | لحظة.@2.10
+l2 cut 0.31s flow=tight nbad=0 pauses=0 | ضهرها@0.00 | زي@0.42 | الأستيك@0.60 | بتلف@1.22 | راسها،@2.18 | وبعدين@2.18 | باقي@2.67 | جسمها.@2.87
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مبتتعورش@0.36 | أبدًا؟@0.96
+l4 cut 0.28s flow=live nbad=0 pauses=0 | مش@0.00 | دايمًا@0.16 | بس@0.50 | من@0.90 | الأدوار@1.12 | العالية،@1.60 | بتفرد@2.06 | جسمها@2.54 | زي@3.00 | البراشوت!@3.32
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | القطة@0.24 | زي@0.62 | البراشوت@0.74 | وأنا@1.16 | مش@1.42 | عارفة@1.58 | أنزل@1.94 | من@2.30 | على@2.40 | الكنبة؟!@2.60
+[FS/FS-B14] 19.83s 1189 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B14/FS-B14.mp4

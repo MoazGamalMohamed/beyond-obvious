@@ -1,0 +1,22 @@
+  [FS-A17] line 0: slip-prone word 'هعيش' (failed 81% of 16 takes) - consider rewording
+  [FS-A17] line 0: slip-prone word 'عيد' (failed 62% of 24 takes) - consider rewording
+  [FS-A17] line 2: slip-prone word 'عيد' (failed 62% of 24 takes) - consider rewording
+  [FS-A17] line 3: slip-prone word 'بمرتين' (failed 62% of 13 takes) - consider rewording
+  [FS-A17] line 4: slip-prone word 'أربعين' (failed 65% of 54 takes) - consider rewording
+  [FS-A17] line 4: slip-prone word 'دقيقة' (failed 76% of 102 takes) - consider rewording
+  [FS-A17] line 5: slip-prone word 'صفقة' (failed 62% of 24 takes) - consider rewording
+[FS-A17] check OK (6 lines)
+[FS-A17] re-voicing only lines [5]
+  $ fisabil_vo.py FS-A17 8 5
+   line 0 E: vowels OK | words 0.168 | lively 13.0 | 2.56s
+   line 1 P: vowels OK | words 0.0 | lively 15.6 | 3.95s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
+   line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
+   line 5 E: vowels OK | words 0.13 | lively 23.2 | 3.08s
+  $ fs_words.py FS-A17
+  $ fs_story.py FS-A17 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4
+  $ fs_story.py FS-A17 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/cover.png
+  $ fs_story.py FS-A17 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/qa_sheet.png
+[FS-A17] QA: 20.7s, -14.2 LUFS
+[FS-A17] done in 14.2 min

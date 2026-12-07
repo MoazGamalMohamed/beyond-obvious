@@ -1,0 +1,19 @@
+  [FS-A15] line 0: slip-prone word 'هنزل' (failed 67% of 27 takes) - consider rewording
+  [FS-A15] line 0: slip-prone word 'لأعمق' (failed 79% of 24 takes) - consider rewording
+  [FS-A15] line 3: slip-prone word 'أعمق' (failed 62% of 16 takes) - consider rewording
+[FS-A15] check OK (6 lines)
+   rescore line 5 words: 0.247 -> 0.172
+[FS-A15] re-voicing only lines [2, 4]
+  $ fisabil_vo.py FS-A15 8 2,4
+   line 0 E: vowels OK | words 0.196 | lively 26.2 | 2.32s
+   line 1 P: vowels OK | words 0.136 | lively 15.6 | 3.84s
+   line 2 E: vowels OK | words 0.045 | lively 14.2 | 2.0s
+   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.73s
+   line 4 P: vowels OK | words 0.06 | lively 16.1 | 4.36s
+   line 5 E: vowels OK | words 0.172 | lively 22.1 | 2.2s
+  $ fs_words.py FS-A15
+  $ fs_story.py FS-A15 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/FS-A15.mp4
+  $ fs_story.py FS-A15 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/cover.png
+  $ fs_story.py FS-A15 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/qa_sheet.png
+[FS-A15] QA: 19.2s, -14.5 LUFS
+[FS-A15] done in 36.6 min

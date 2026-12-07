@@ -1,0 +1,342 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9682.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5581.07it/s]
+[0] E/Mariam: ودني اتسدت في الطيارة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30303.39it/s]
+     take 1: bad=0 [] whisper=0.290 lively=19.5
+     take 2: bad=0 [] whisper=0.095 lively=22.6
+     take 3: bad=0 [] whisper=0.724 lively=19.7
+     take 4: bad=0 [] whisper=0.824 lively=21.8
+     take 5: bad=1 [('اِتْسَدِّت', ['I->A (unclear)'])] whisper=0.676 lively=22.6
+     take 6: bad=1 [('اِتْسَدِّت', ['extra vowel A'])] whisper=0.290 lively=11.3
+     take 7: bad=0 [] whisper=0.438 lively=20.3
+     take 8: bad=1 [('وِدْنِي', ['extra vowel I'])] whisper=0.243 lively=17.2
+   => BEST bad=0 [] whisper=0.095 (8 takes)
+      say: وِدْنِي اِتْسَدِّت فِي الطَّيَّارَة!
+      heard: ويدني اتسادت في الطيارة
+      phones: i d n iː i s ɛ d d i t f e t[ a j ɔ r a
+[1] P/Mohammed: الضغط برّه ودنك اتغيّر… وجوه ودنك لسه زي ما هو.
+     take 1: bad=1 [('اِتْغَيَّر', ['I->A'])] whisper=0.140 lively=13.7
+     take 2: bad=1 [('اِتْغَيَّر', ['I->A'])] whisper=0.130 lively=13.2
+     take 3: bad=2 [('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A'])] whisper=0.116 lively=12.2
+     take 4: bad=3 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A']), ('وِدْنَك', ['extra vowel e'])] whisper=0.163 lively=12.7
+     take 5: bad=2 [('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A'])] whisper=0.093 lively=12.9
+     take 6: bad=3 [('وِدْنَك', ['extra vowel E']), ('اِتْغَيَّر', ['I->A', 'dropped A*']), ('وِجُوَّه', ['dropped A'])] whisper=0.140 lively=12.1
+     take 7: bad=1 [('وِدْنَك', ['dropped A', 'extra vowel e'])] whisper=0.116 lively=11.4
+     take 8: bad=3 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A'])] whisper=0.093 lively=15.2
+   => BEST bad=1 [(3, 'اِتْغَيَّر', ['I->A'])] whisper=0.14 (8 takes)  <-- CHECK
+      say: الضَّغْط بَرَّه وِدْنَك اِتْغَيَّر. وِجُوَّه وِدْنَك لِسَّه زَيّ مَا هُوَّ.
+      heard: الضغط بر هو دنك اتغير و جوه هو دنك لسه زي ما هو
+      phones: a d ɔ x t u b a r m a h i d n e k a d r a j ɔ r w u dʒ uː a h w i d n ɛ k l i s s a z a j i m a h uː a
+[2] P/Mohammed: فالطبلة بتتشد لجوه أو لبرّه… وده اللي بيضايقك.
+     take 1: bad=3 [('بِتِتْشَدّ', ['extra vowel e']), ('لِجُوَّه', ['dropped A']), ('لِبَرَّه', ['I->U (unclear)', 'dropped A*'])] whisper=0.291 lively=16.9
+     take 2: bad=3 [('بِتِتْشَدّ', ['A->I']), ('لِبَرَّه', ['dropped A*']), ('بِيْضَايِقَك', ['dropped I'])] whisper=0.266 lively=13.5
+     take 3: bad=4 [('بِتِتْشَدّ', ['dropped I']), ('لِجُوَّه', ['extra vowel U']), ('أَو', ['dropped A']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.388 lively=16.9
+     take 4: bad=1 [('لِبَرَّه', ['dropped A*'])] whisper=0.304 lively=14.2
+     take 5: bad=3 [('أَو', ['dropped A']), ('وِدَه', ['dropped A']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.206 lively=13.2
+     take 6: bad=1 [('أَو', ['dropped A'])] whisper=0.255 lively=14.9
+     take 7: bad=3 [('بِتِتْشَدّ', ['extra vowel A']), ('أَو', ['dropped A']), ('لِبَرَّه', ['I->U (unclear)'])] whisper=0.388 lively=19.7
+     take 8: bad=2 [('أَو', ['dropped A']), ('لِبَرَّه', ['dropped A*'])] whisper=0.400 lively=13.0
+   => BEST bad=1 [(3, 'أَو', ['dropped A'])] whisper=0.255 (8 takes)  <-- CHECK
+      say: فَالطَّبْلَة بِتِتْشَدّ لِجُوَّه أو لِبَرَّه. وده اللِّي بِيْضَايِأَك.
+      heard: فالطبلاب تتشد لقوة أو لبره ودلي بيضيقك
+      phones: f a tː o b l a p t e t e ʃ ɛ d d i l y ɡ uː a n u b a r r o w u d e l i b i d o j i ɛ k
+[3] E/Mariam: طب أعمل إيه؟
+     take 1: bad=2 [('طَب', ['dropped A*']), ('أَعْمِل', ['dropped I*'])] whisper=0.000 lively=24.6
+     take 2: bad=0 [] whisper=0.000 lively=19.3
+     take 3: bad=0 [] whisper=0.000 lively=18.0
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: طب أعمل إِيه؟
+      heard: طب اعمل ايه
+      phones: d a b a m iː ʔ iː
+[4] P/Mohammed: ابلع ريقك، أو اتاوب، أو امضغ لبانة… فالقناة اللي بين ودنك وزورك تتفتح، والضغط يتساوى.
+     take 1: bad=2 [('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)']), ('يِتْسَاوَى', ['extra vowel I'])] whisper=0.130 lively=15.8
+     take 2: bad=2 [('اِتَّاوِب', ['dropped I']), ('يِتْسَاوَى', ['I->J (vowel heard as consonant)', 'extra vowel A', 'extra vowel A'])] whisper=0.157 lively=14.6
+     take 3: bad=2 [('اِتَّاوِب', ['I->E', 'dropped I']), ('تِتْفِتِح', ['dropped I*'])] whisper=0.066 lively=14.4
+     take 4: bad=2 [('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْفِتِح', ['I->A (unclear)'])] whisper=0.199 lively=15.3
+     take 5: bad=3 [('رِيقَك', ['MSA q (Egyptian says a glottal stop)']), ('اِتَّاوِب', ['dropped I']), ('لِبَانَة', ['I->E'])] whisper=0.130 lively=14.6
+     take 6: bad=3 [('اِتَّاوِب', ['I->A', 'I->U (unclear)']), ('اِمْضَغ', ['I->U']), ('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.183 lively=17.6
+     take 7: bad=1 [('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.051 lively=13.5
+     take 8: bad=1 [('اِتَّاوِب', ['dropped A'])] whisper=0.077 lively=13.5
+   => BEST bad=1 [(3, 'اِتَّاوِب', ['dropped A'])] whisper=0.077 (8 takes)  <-- CHECK
+      say: ابلع ريقك، أو اِتَّاوِب، أو اِمْضَغ لبانة. فَالءَنَاة اللي بِين وِدْنَك وِزُورَك تِتْفِتِح، والضغط يِتْسَاوَى.
+      heard: أبل عريقك أو التاوب أو إمضغ لبانة فالأنال اللي بين ويدنك وزورك تتفتح والضخط يتساوى
+      phones: a b l aː r iː a k aʊ i t eː y b aʊ y m d ɔ x l i v eː n ə f ɛ n ɛ n eː l i b iː n w ɪ d n ɛ k uː z uː r a k t i t f ɪ t e h w oː d d ɔ x t i iː t ts eː w ɛ
+[5] E/Mariam: يعني اللبانة في الطيارة… مش رفاهية!
+     take 1: bad=1 [('رَفَاهْيَة', ['extra vowel I'])] whisper=0.225 lively=19.6
+     take 2: bad=3 [('اللِّبَانَة', ['dropped I']), ('مِش', ['I->U (unclear)']), ('رَفَاهْيَة', ['extra vowel e'])] whisper=0.356 lively=24.4
+     take 3: bad=1 [('رَفَاهْيَة', ['extra vowel e'])] whisper=0.356 lively=17.1
+     take 4: bad=2 [('اللِّبَانَة', ['dropped I', 'dropped A']), ('رَفَاهْيَة', ['interdental th/dh (not Egyptian)'])] whisper=0.256 lively=23.6
+     take 5: bad=2 [('مِش', ['dropped I']), ('رَفَاهْيَة', ['extra vowel e'])] whisper=0.544 lively=15.3
+     take 6: bad=1 [('رَفَاهْيَة', ['extra vowel I'])] whisper=0.194 lively=20.7
+     take 7: bad=0 [] whisper=0.256 lively=25.2
+     take 8: bad=2 [('الطَّيَّارَة', ['dropped A*']), ('مِش', ['dropped I'])] whisper=0.387 lively=17.8
+   => BEST bad=0 [] whisper=0.256 (8 takes)  <-- CHECK
+      say: يَعْنِي اللِّبَانَة فِي الطَّيَّارَة. مش رَفَاهْيَة!
+      heard: يعني اللي بينا في الطيورة مش رفاهية
+      phones: j aː n i a l l i b e n a s u t̪ a j oː r a m i ʃ r a f a h j a
+TOTAL dur 19.96 s | lines with vowel issues: 3 | worst whisper 0.256
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6881.93it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5412.96it/s]
+[1] P/Mohammed: الضغط برّه ودنك اتغيّر… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38939.04it/s]
+     take 1: bad=2 [('الضَّغْط', ['extra vowel A']), ('وِجُوَّه', ['dropped A'])] whisper=0.093 lively=12.4
+     take 2: bad=2 [('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A'])] whisper=0.316 lively=13.4
+     take 3: bad=2 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A'])] whisper=0.163 lively=13.1
+     take 4: bad=1 [('اِتْغَيَّر', ['I->A'])] whisper=0.176 lively=12.9
+     take 5: bad=3 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A', 'dropped A*']), ('وِجُوَّه', ['dropped A'])] whisper=0.366 lively=11.2
+     take 6: bad=2 [('بَرَّه', ['dropped A*']), ('وِجُوَّه', ['dropped A'])] whisper=0.163 lively=13.2
+     take 7: bad=1 [('اِتْغَيَّر', ['I->A', 'dropped A*'])] whisper=0.140 lively=14.5
+     take 8: bad=4 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['dropped A*']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['extra vowel E'])] whisper=0.070 lively=11.5
+   => BEST bad=1 [(3, 'اِتْغَيَّر', ['I->A', 'dropped A*'])] whisper=0.14 (8 takes)  <-- CHECK
+      say: الضَّغْط بره ودنك اتغير. وِجُوَّه ودنك لِسَّه زَيّ مَا هُوَّ.
+      heard: الضغط برا ودنك تغير ويجوه ودنك لسه زي مهوة
+      phones: d ɔ x t ʊ b a r oː y d n ɛ k a d r ɔ j r uː dʒ uː ɛ h y d n ɛ k l ɪ s s ɛ z eː j ɪ m a h uː
+[2] P/Mohammed: فالطبلة بتتشد لجوه أو لبرّه… وده اللي بيضايقك.
+     take 1: bad=3 [('أَو', ['dropped A']), ('لِبَرَّه', ['dropped A*']), ('وِدَه', ['dropped A'])] whisper=0.073 lively=15.1
+     take 2: bad=2 [('لِبَرَّه', ['dropped A*', 'dropped A*']), ('بِيْضَايِقَك', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.098 lively=12.5
+     take 3: bad=2 [('بِتِتْشَدّ', ['dropped I', 'extra vowel I']), ('لِبَرَّه', ['I->U (unclear)'])] whisper=0.133 lively=14.5
+     take 4: bad=3 [('أَو', ['dropped A']), ('لِبَرَّه', ['I->O (unclear)', 'dropped A*']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.435 lively=18.7
+     take 5: bad=3 [('بِتِتْشَدّ', ['extra vowel I']), ('أَو', ['dropped A']), ('لِبَرَّه', ['dropped A*', 'dropped A*'])] whisper=0.158 lively=14.4
+     take 6: bad=3 [('بِتِتْشَدّ', ['extra vowel e']), ('أَو', ['dropped A']), ('لِبَرَّه', ['dropped A*'])] whisper=0.280 lively=12.3
+     take 7: bad=4 [('بِتِتْشَدّ', ['extra vowel I']), ('أَو', ['dropped A']), ('لِبَرَّه', ['dropped A*']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.182 lively=13.8
+     take 8: bad=2 [('أَو', ['dropped A']), ('لِبَرَّه', ['dropped A*'])] whisper=0.049 lively=13.9
+   => BEST bad=2 [(1, 'بِتِتْشَدّ', ['dropped I', 'extra vowel I']), (4, 'لِبَرَّه', ['I->U (unclear)'])] whisper=0.133 (8 takes)  <-- CHECK
+      say: فَالطَّبْلَة بِتِتْشَدّ لِجُوَّه أَو لِبَرَّه. وِدَه اللي بيضايقك.
+      heard: فالطبلة بتشدي لجوة أو لبرة وده اللي بيديك
+      phones: f a t[ ɔ b l a b i t tʃ e d i l i ɡ uː w a h aʊ l u b a r r a w i d a h u l i b iː d aɪ a k
+[4] P/Mohammed: ابلع ريقك، أو اتاوب، أو امضغ لبانة… فالقناة اللي بين ودنك وزورك تتفتح، والضغط يتساوى.
+     take 1: bad=3 [('رِيقَك', ['MSA q (Egyptian says a glottal stop)']), ('اِتَّاوِب', ['dropped I']), ('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.159 lively=13.5
+     take 2: bad=3 [('اِتَّاوِب', ['I->A', 'I->U (unclear)']), ('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْفِتِح', ['dropped I*'])] whisper=0.119 lively=13.1
+     take 3: bad=2 [('اِتَّاوِب', ['dropped I']), ('تِتْفِتِح', ['I->A (unclear)', 'extra vowel A'])] whisper=0.155 lively=28.9
+     take 4: bad=2 [('اِتَّاوِب', ['I->E', 'dropped I']), ('لِبَانَة', ['I->E'])] whisper=0.104 lively=13.0
+     take 5: bad=3 [('اِتَّاوِب', ['dropped I']), ('اِمْضَغ', ['I->U']), ('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=17.9
+     take 6: bad=1 [('اِتَّاوِب', ['I->E', 'dropped I'])] whisper=0.133 lively=22.7
+     take 7: bad=1 [('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.104 lively=13.8
+     take 8: bad=3 [('اِتَّاوِب', ['dropped A']), ('لِبَانَة', ['I->E']), ('يِتْسَاوَى', ['dropped A'])] whisper=0.117 lively=15.4
+   => BEST bad=1 [(3, 'اِتَّاوِب', ['I->E', 'dropped I'])] whisper=0.133 (8 takes)  <-- CHECK
+      say: اِبْلَع ريقك، أَو اتاوب، أو اِمْضَغ لِبَانَة. فالقناة اللِّي بِين وِدْنَك وِزُورَك تِتْفِتِح، وِالضَّغْط يِتْسَاوَى.
+      heard: ابلعريك او اتاوب او امضغ لبانة فالقناة اللي بين withنك وزورك تتفتح والضغط يتساوى
+      phones: ɪ b l aː r iː a k aʊ ɛ t ɛ y b aʊ y m d ɔ x l i b eː n ə f a l k ɔ n ɛ ɛ l l iː b iː n w y d n ɛ k uː z uː r a k t i t f ɪ t ə h w d ɔ x t iː ts eː w a
+[5] E/Mariam: يعني اللبانة في الطيارة… مش رفاهية!
+     take 1: bad=1 [('رَفَاهْيَة', ['extra vowel I'])] whisper=0.162 lively=20.2
+     take 2: bad=1 [('رَفَاهْيَة', ['extra vowel I'])] whisper=0.356 lively=18.8
+     take 3: bad=0 [] whisper=0.225 lively=11.9
+     take 4: bad=1 [('رَفَاهْيَة', ['extra vowel I'])] whisper=0.194 lively=19.2
+     take 5: bad=2 [('مِش', ['dropped I']), ('رَفَاهْيَة', ['extra vowel e'])] whisper=0.287 lively=15.6
+     take 6: bad=1 [('رَفَاهْيَة', ['extra vowel e'])] whisper=0.319 lively=26.5
+     take 7: bad=0 [] whisper=0.000 lively=25.9
+     take 8: bad=0 [] whisper=0.194 lively=25.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يَعْنِي اللِّبَانَة فِي الطيارة. مِش رَفَاهْيَة!
+      heard: يعني اللبانة في الطيارة مش رفاهية
+      phones: j a q n i l l e b ɛ n a f a tː a j ɔ r m i ʃ r o f a h j a
+TOTAL dur 20.15 s | lines with vowel issues: 3 | worst whisper 0.14
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6470.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5551.87it/s]
+[1] P/Mohammed: الضغط برّه ودنك اتغيّر… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12816.36it/s]
+     take 1: bad=2 [('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A'])] whisper=0.070 lively=11.6
+     take 2: bad=4 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A']), ('زَيّ', ['extra vowel e'])] whisper=0.200 lively=11.1
+     take 3: bad=4 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A', 'dropped A*']), ('وِجُوَّه', ['dropped U']), ('وِدْنَك', ['extra vowel E'])] whisper=0.343 lively=13.3
+     take 4: bad=3 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A']), ('وِدْنَك', ['extra vowel I'])] whisper=0.353 lively=11.9
+     take 5: bad=1 [('اِتْغَيَّر', ['I->A'])] whisper=0.256 lively=12.6
+     take 6: bad=2 [('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A'])] whisper=0.163 lively=13.8
+     take 7: bad=4 [('اِتْغَيَّر', ['I->A']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['extra vowel e']), ('لِسَّه', ['dropped A'])] whisper=0.047 lively=13.9
+     take 8: bad=3 [('بَرَّه', ['dropped A*']), ('اِتْغَيَّر', ['I->A', 'dropped A*']), ('وِجُوَّه', ['dropped A'])] whisper=0.399 lively=15.4
+   => BEST bad=1 [(3, 'اِتْغَيَّر', ['I->A'])] whisper=0.256 (8 takes)  <-- CHECK
+      say: الضغط بره وِدْنَك اِتْغَيَّر. وِجُوَّه وِدْنَك لسه زي ما هُوَّ.
+      heard: الضخط برا ويدنك الغير ويجوه ويدنك لسا زي مهواع
+      phones: d ɔ x t ʊ b a r r ɔ y d n e k a d ʁ a j ɔ r w i dʒ uː a y d n e k l i s s a z eː m a h oː w œ
+[2] P/Mohammed: فالطبلة بتتشد لجوه أو لبرّه… وده اللي بيضايقك.
+     take 1: bad=4 [('أَو', ['dropped A']), ('لِبَرَّه', ['I->Y (unclear)']), ('وِدَه', ['dropped A']), ('بِيْضَايِقَك', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.255 lively=12.5
+     take 2: bad=3 [('لِجُوَّه', ['extra vowel U']), ('أَو', ['dropped A']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.182 lively=15.8
+     take 3: bad=3 [('بِتِتْشَدّ', ['extra vowel I']), ('لِجُوَّه', ['dropped A']), ('لِبَرَّه', ['dropped A*'])] whisper=0.231 lively=17.0
+     take 4: bad=3 [('بِتِتْشَدّ', ['dropped A', 'extra vowel I']), ('أَو', ['dropped A']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.158 lively=13.1
+     take 5: bad=3 [('لِجُوَّه', ['extra vowel U']), ('أَو', ['dropped A']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.266 lively=13.4
+     take 6: bad=2 [('أَو', ['dropped A']), ('بِيْضَايِقَك', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.049 lively=14.7
+     take 7: bad=3 [('أَو', ['dropped A']), ('لِبَرَّه', ['I->U (unclear)']), ('بِيْضَايِقَك', ['I->J (vowel heard as consonant)'])] whisper=0.266 lively=14.1
+     take 8: bad=1 [('أَو', ['dropped A'])] whisper=0.024 lively=15.6
+   => BEST bad=1 [(3, 'أَو', ['dropped A'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: فَالطَّبْلَة بتتشد لِجُوَّه أو لِبَرَّه. وده اللي بِيْضَايِءَك.
+      heard: فالطبلة بتتشد لقوة أو لبرة وده اللي بيضائقك
+      phones: f a t[ ɔ b l e b i t i tʃ e d[ i l y ɡ uː e aʊ l b a r r o u d a n e b i d ɔ j e a k
+[4] P/Mohammed: ابلع ريقك، أو اتاوب، أو امضغ لبانة… فالقناة اللي بين ودنك وزورك تتفتح، والضغط يتساوى.
+     take 1: bad=1 [('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.064 lively=14.2
+     take 2: bad=2 [('اِتَّاوِب', ['dropped A']), ('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 lively=13.4
+     take 3: bad=3 [('اِتَّاوِب', ['I->A', 'I->U (unclear)']), ('تِتْفِتِح', ['dropped I*']), ('وِالضَّغْط', ['extra vowel O'])] whisper=0.090 lively=33.4
+     take 4: bad=2 [('اِتَّاوِب', ['dropped A']), ('يِتْسَاوَى', ['extra vowel A', 'extra vowel A'])] whisper=0.128 lively=18.5
+     take 5: bad=2 [('اِتَّاوِب', ['dropped I']), ('لِبَانَة', ['I->U (unclear)'])] whisper=0.103 lively=17.5
+     take 6: bad=4 [('اِتَّاوِب', ['dropped A']), ('اِمْضَغ', ['I->A', 'extra vowel O']), ('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْفِتِح', ['dropped I*'])] whisper=0.208 lively=14.8
+     take 7: bad=4 [('رِيقَك', ['MSA q (Egyptian says a glottal stop)']), ('اِتَّاوِب', ['I->E', 'dropped I']), ('فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْفِتِح', ['I->A (unclear)', 'I->A (unclear)', 'I->A (unclear)', 'extra vowel A'])] whisper=0.064 lively=13.7
+     take 8: bad=1 [('اِتَّاوِب', ['dropped A'])] whisper=0.223 lively=15.4
+   => BEST bad=1 [(7, 'فَالقَنَاة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.064 (8 takes)  <-- CHECK
+      say: اِبْلَع رِيقَك، أَو اِتَّاوِب، أَو اِمْضَغ لِبَانَة. فَالقَنَاة اللِّي بِين وِدْنَك وِزُورَك تِتْفِتِح، وِالضَّغْط يِتْسَاوَى.
+      heard: ابل عريقك او اتتاوب او امضغ لبانة فالقنال ليبين ودنك وزورك تتفتح والضغط يتساوى
+      phones: e b l aː r iː a k aʊ i t eː i b aʊ y m d ɔ r l i b eː n e f a l q ɔ n e l l iː b iː n w e d n a k uː z uː r a k t i t f i t e w a d ɔ x t iː i s eː w
+TOTAL dur 20.27 s | lines with vowel issues: 3 | worst whisper 0.256
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8701.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 433/527 [00:00<00:00, 4329.55it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5075.88it/s]
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26213.24it/s]
+     take 1: bad=1 [('زَيّ', ['extra vowel e'])] whisper=0.049 lively=12.4
+     take 2: bad=1 [('بَرَّه', ['dropped A*'])] whisper=0.321 lively=11.8
+     take 3: bad=1 [('وِدْنَك', ['extra vowel e'])] whisper=0.171 lively=12.3
+     take 4: bad=0 [] whisper=0.394 lively=14.3
+     take 5: bad=0 [] whisper=0.394 lively=12.1
+     take 6: bad=1 [('بَرَّه', ['dropped A*'])] whisper=0.370 lively=13.9
+     take 7: bad=0 [] whisper=0.370 lively=11.2
+     take 8: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.270 lively=11.5
+   => BEST bad=0 [] whisper=0.37 (8 takes)  <-- CHECK
+      say: الضغط بره وِدْنَك نزل. وِجُوَّه وِدْنَك لِسَّه زي مَا هُوَّ.
+      heard: الضغط بر ويدناك نزل وقوة ويدناك لسة زي مهوة
+      phones: a b d ɔ x t u b a r r ɔ i d n e k n i z i l u ɡ uː w a h i d n ɛ k l ɪ s s ɛ z a m e h uː w a
+[2] P/Mohammed: فالطبلة بتتشد لبرّه… وده اللي بيضايقك.
+     take 1: bad=1 [('بِيْضَايِقَك', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.392 lively=15.6
+     take 2: bad=1 [('بِتِتْشَدّ', ['extra vowel A'])] whisper=0.227 lively=14.3
+     take 3: bad=3 [('فَالطَّبْلَة', ['dropped A*']), ('بِتِتْشَدّ', ['extra vowel I', 'extra vowel U']), ('لِبَرَّه', ['dropped A*'])] whisper=0.558 lively=13.8
+     take 4: bad=3 [('بِتِتْشَدّ', ['extra vowel I']), ('لِبَرَّه', ['dropped A*']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.332 lively=17.2
+     take 5: bad=0 [] whisper=0.348 lively=17.7
+     take 6: bad=1 [('لِبَرَّه', ['dropped A*'])] whisper=0.332 lively=15.6
+     take 7: bad=1 [('بِيْضَايِقَك', ['dropped A*'])] whisper=0.498 lively=12.9
+     take 8: bad=2 [('بِتِتْشَدّ', ['extra vowel e']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.423 lively=15.2
+   => BEST bad=0 [] whisper=0.348 (8 takes)  <-- CHECK
+      say: فَالطَّبْلَة بِتِتْشَدّ لبره. وِدَه اللي بِيْضَايِءَك.
+      heard: فالطبلة بتتشدل برو ودولة بضيئك
+      phones: f a t[ a b l a b i t i tʃ a d d i l b a r r o w e d ɑ u l a b i d[ ɑ j i a k
+[4] P/Mohammed: ابلع ريقك وامضغ لبانة… فالأنبوبة اللي بين ودنك وزورك تتفتح، والضغط يتساوى.
+     take 1: bad=1 [('رِيقَك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.161 lively=14.1
+     take 2: bad=0 [] whisper=0.205 lively=13.3
+     take 3: bad=1 [('رِيقَك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.205 lively=14.2
+     take 4: bad=1 [('يِتْسَاوَى', ['dropped A'])] whisper=0.117 lively=14.0
+     take 5: bad=1 [('يِتْسَاوَى', ['extra vowel A', 'extra vowel A'])] whisper=0.219 lively=13.0
+     take 6: bad=1 [('تِتْفِتِح', ['dropped I*'])] whisper=0.161 lively=15.2
+     take 7: bad=1 [('تِتْفِتِح', ['I->A (unclear)', 'extra vowel E'])] whisper=0.117 lively=14.8
+     take 8: bad=1 [('يِتْسَاوَى', ['extra vowel I'])] whisper=0.177 lively=14.0
+   => BEST bad=0 [] whisper=0.205 (8 takes)
+      say: اِبْلَع ريقك وِامْضَغ لِبَانَة. فَالأَنْبُوبَة اللِّي بِين وِدْنَك وِزُورَك تِتْفِتِح، وِالضَّغْط يِتْسَاوَى.
+      heard: أبل عريقكم ضغلبانا فالأنبوب اللي بين ويدنك وزورك تتفتح والضغط يتساوى
+      phones: ɪ b l a r i a k y m d ə r l ɪ b eː n f ɛ l ɛ n b uː b ɛ l l iː b iː n w ɪ d n ɛ k w uː z uː r a k t ɪ t f eː t ɛ x d ɔ x t iː ts eː w
+TOTAL dur 18.53 s | lines with vowel issues: 0 | worst whisper 0.37
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5717.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 497/527 [00:00<00:00, 4968.69it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5196.72it/s]
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13932.49it/s]
+     take 1: bad=0 [] whisper=0.319 lively=11.8
+     take 2: bad=2 [('بَرَّه', ['dropped A*']), ('وِجُوَّه', ['dropped A'])] whisper=0.122 lively=13.5
+     take 3: bad=2 [('بَرَّه', ['dropped A*']), ('وِجُوَّه', ['dropped A'])] whisper=0.370 lively=10.7
+     take 4: bad=2 [('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['extra vowel e'])] whisper=0.049 lively=11.8
+     take 5: bad=2 [('وِدْنَك', ['extra vowel e']), ('وِدْنَك', ['extra vowel A'])] whisper=0.073 lively=11.5
+     take 6: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.221 lively=12.0
+     take 7: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.049 lively=15.1
+     take 8: bad=0 [] whisper=0.246 lively=11.2
+   => BEST bad=0 [] whisper=0.246 (8 takes)  <-- CHECK
+      say: الضغط بره وِدْنَك نزل. وجوه وِدْنَك لِسَّه زَيّ مَا هُوَّ.
+      heard: ضخط بر ودناك نزل وقوه ودناك لسه زي ما هو
+      phones: d a x t u b a r r a w y d n a k m i z i l w u ɡ oː a h w y d n a k l i s s e z a j m a h uː
+[2] P/Mohammed: فالطبلة بتتشد لبرّه… وده اللي بيضايقك.
+     take 1: bad=1 [('بِيْضَايِقَك', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.196 lively=16.1
+     take 2: bad=2 [('بِتِتْشَدّ', ['extra vowel O']), ('لِبَرَّه', ['dropped A*'])] whisper=0.332 lively=11.8
+     take 3: bad=1 [('بِتِتْشَدّ', ['extra vowel e'])] whisper=0.603 lively=18.1
+     take 4: bad=2 [('بِتِتْشَدّ', ['extra vowel U']), ('لِبَرَّه', ['A->U'])] whisper=0.332 lively=18.5
+     take 5: bad=2 [('بِتِتْشَدّ', ['extra vowel U']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.332 lively=21.5
+     take 6: bad=1 [('بِيْضَايِقَك', ['dropped A*'])] whisper=0.514 lively=19.9
+     take 7: bad=2 [('بِتِتْشَدّ', ['extra vowel e']), ('وِدَه', ['dropped A'])] whisper=0.257 lively=12.6
+     take 8: bad=3 [('بِتِتْشَدّ', ['extra vowel I']), ('اللِّي', ['I->U']), ('بِيْضَايِقَك', ['extra vowel A'])] whisper=0.242 lively=16.9
+   => BEST bad=1 [(5, 'بِيْضَايِقَك', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.196 (8 takes)  <-- CHECK
+      say: فَالطَّبْلَة بِتِتْشَدّ لِبَرَّه. وِدَه اللِّي بِيْضَايِقَك.
+      heard: فالطبلة بتتشدل برا وده اللي بيضيقك
+      phones: f a t[ o b l a b i t i tʃ a d[ d[ e l e b o r l a w e d e h i l l iː b i d o j e q k
+TOTAL dur 18.63 s | lines with vowel issues: 1 | worst whisper 0.246
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5123.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 430/527 [00:00<00:00, 4298.73it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5067.88it/s]
+[2] P/Mohammed: فالطبلة بتتشد لبرّه… وده اللي بيضايقك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23922.64it/s]
+     take 1: bad=2 [('لِبَرَّه', ['A->U']), ('بِيْضَايِقَك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.302 lively=13.0
+     take 2: bad=3 [('بِتِتْشَدّ', ['extra vowel U']), ('وِدَه', ['A->U']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.332 lively=12.5
+     take 3: bad=2 [('لِبَرَّه', ['dropped A*']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.392 lively=16.4
+     take 4: bad=1 [('بِتِتْشَدّ', ['extra vowel A'])] whisper=0.362 lively=13.7
+     take 5: bad=2 [('بِتِتْشَدّ', ['dropped A']), ('وِدَه', ['dropped A'])] whisper=0.392 lively=15.7
+     take 6: bad=3 [('بِتِتْشَدّ', ['extra vowel U']), ('لِبَرَّه', ['dropped A*']), ('بِيْضَايِقَك', ['dropped I'])] whisper=0.528 lively=16.1
+     take 7: bad=2 [('بِتِتْشَدّ', ['extra vowel A']), ('بِيْضَايِقَك', ['I->Y (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.166 lively=14.7
+     take 8: bad=2 [('وِدَه', ['dropped A']), ('بِيْضَايِقَك', ['dropped A*'])] whisper=0.558 lively=16.0
+   => BEST bad=1 [(1, 'بِتِتْشَدّ', ['extra vowel A'])] whisper=0.362 (8 takes)  <-- CHECK
+      say: فالطبلة بِتِتْشَدّ لِبَرَّه. وِدَه اللي بِيْضَايِأَك.
+      heard: فطبلا بتتشدل برا وده اللي بيضيقك
+      phones: f a t o b l a t[ i tʃ a d[ a l e b ɔ r w a w i d e h u n l e b i d ɑ j e a k
+TOTAL dur 18.3 s | lines with vowel issues: 1 | worst whisper 0.362
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 28137.62it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12246.45it/s]
+[2] P/Mohammed: فالطبلة بتتنفخ لبرّه زي البالونة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51694.23it/s]
+     take 1: bad=1 [('لِبَرَّه', ['dropped A*'])] whisper=0.208 lively=14.8
+     take 2: bad=0 [] whisper=0.275 lively=16.5
+     take 3: bad=1 [('لِبَرَّه', ['I->A (unclear)'])] whisper=0.175 lively=16.8
+     take 4: bad=1 [('لِبَرَّه', ['dropped A*'])] whisper=0.175 lively=15.6
+     take 5: bad=2 [('بِتِتْنِفِخ', ['I->A (unclear)', 'I->A (unclear)']), ('لِبَرَّه', ['I->A (unclear)'])] whisper=0.208 lively=14.7
+     take 6: bad=1 [('بِتِتْنِفِخ', ['extra vowel I'])] whisper=0.208 lively=15.2
+     take 7: bad=0 [] whisper=0.067 lively=14.8
+     take 8: bad=0 [] whisper=0.350 lively=13.0
+   => BEST bad=0 [] whisper=0.067 (8 takes)
+      say: فَالطَّبْلَة بِتِتْنِفِخ لِبَرَّه زَيّ البَالُونَة.
+      heard: فالطبلة بتتنفخ لبرها زي البلونة
+      phones: f a tː a b l e b i t i t n i f i x l e b ɔ r h a z aɪ i l b e l uː n e
+TOTAL dur 18.22 s | lines with vowel issues: 0 | worst whisper 0.246
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41103.52it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ودني@0.00 | اتسدت@0.43 | في@0.99 | الطيارة!@1.11
+l1 cut 0.00s flow=protect nbad=0 pauses=1 | الضغط@0.00 | برّه@0.34 | ودنك@0.56 | نزل@0.90 | وجوه@1.28 | ودنك@1.86 | لسه@2.20 | زي@2.52 | ما@2.80 | هو.@2.94
+l2 cut 0.07s flow=live nbad=0 pauses=0 | فالطبلة@0.00 | بتتنفخ@0.56 | لبرّه@1.18 | زي@1.66 | البالونة.@1.92
+l3 cut 0.09s flow=live nbad=0 pauses=0 | طب@0.00 | أعمل@0.46 | إيه؟@0.86
+l4 cut 0.60s flow=live nbad=0 pauses=0 | ابلع@0.00 | ريقك@0.21 | وامضغ@0.67 | لبانة@0.67 | فالأنبوبة@1.20 | اللي@1.84 | بين@2.22 | ودنك@2.48 | وزورك@3.02 | تتفتح،@3.58 | والضغط@4.28 | يتساوى.@4.79
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | اللبانة@0.32 | في@0.66 | الطيارة@0.76 | مش@1.34 | رفاهية!@1.46
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 20830.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13136.65it/s]
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33952.90it/s]
+     take 1: bad=1 [('وِجُوَّه', ['A->U'])] whisper=0.321 lively=11.3
+     take 2: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.073 lively=11.4
+     take 3: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.418 lively=13.5
+     take 4: bad=3 [('وِجُوَّه', ['dropped A']), ('لِسَّه', ['A->U']), ('زَيّ', ['extra vowel e'])] whisper=0.493 lively=10.4
+     take 5: bad=2 [('نِزِل', ['dropped I']), ('وِجُوَّه', ['dropped A'])] whisper=0.246 lively=12.8
+     take 6: bad=3 [('بَرَّه', ['dropped A*']), ('وِدْنَك', ['extra vowel e']), ('وِدْنَك', ['extra vowel e'])] whisper=0.073 lively=11.7
+     take 7: bad=2 [('وِدْنَك', ['extra vowel e']), ('وِجُوَّه', ['dropped A'])] whisper=0.122 lively=14.1
+     take 8: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.418 lively=12.9
+   => BEST bad=1 [(4, 'وِجُوَّه', ['dropped A'])] whisper=0.073 (8 takes)  <-- CHECK
+      say: الضَّغْط بَرَّه وِدْنَك نِزِل. وجوه وِدْنَك لِسَّه زَيّ مَا هُوَّ.
+      heard: الضغط بره ويدنك نزل وقوه ويدنك لسه زي ما هو
+      phones: d a q t[ b a r a h w y d n ɛ k m i z i l w u ɡ oː h y d n a k l i s s a z a j iː m a h uː
+TOTAL dur 16.53 s | lines with vowel issues: 1 | worst whisper 0.205
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14541.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13309.56it/s]
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 57142.37it/s]
+     take 1: bad=2 [('بَرَّه', ['dropped A*']), ('لِسَّه', ['A->O'])] whisper=0.146 lively=12.4
+     take 2: bad=0 [] whisper=0.098 lively=12.9
+     take 3: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.073 lively=10.5
+     take 4: bad=1 [('وِجُوَّه', ['dropped A'])] whisper=0.370 lively=13.6
+     take 5: bad=2 [('بَرَّه', ['dropped A*']), ('وِدْنَك', ['A->I'])] whisper=0.345 lively=11.5
+     take 6: bad=3 [('وِدْنَك', ['extra vowel e']), ('وِجُوَّه', ['dropped A']), ('زَيّ', ['extra vowel e'])] whisper=0.073 lively=12.5
+     take 7: bad=2 [('وِجُوَّه', ['dropped U']), ('وِدْنَك', ['extra vowel I'])] whisper=0.171 lively=13.2
+     take 8: bad=1 [('وِدْنَك', ['extra vowel E'])] whisper=0.195 lively=11.8
+   => BEST bad=0 [] whisper=0.098 (8 takes)
+      say: الضَّغْط بره وِدْنَك نِزِل. وِجُوَّه وِدْنَك لسه زَيّ مَا هُوَّ.
+      heard: الضغط برا ودناك نزل وقوة ودناك لسة زي ما هو
+      phones: e b a x t u b a r r aʊ y d n e k n i z i l u ɡ oː a i d n e k l i s s e z a j i m a h uː
+TOTAL dur 16.59 s | lines with vowel issues: 0 | worst whisper 0.205
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29332.25it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ودني@0.00 | اتسدت@0.43 | في@0.99 | الطيارة!@1.11
+l1 cut 0.00s flow=live nbad=0 pauses=0 | الضغط@0.00 | برّه@0.43 | ودنك@0.67 | نزل@0.99 | وجوه@1.37 | ودنك@1.91 | لسه@2.23 | زي@2.53 | ما@2.71 | هو.@2.71
+l2 cut 0.07s flow=live nbad=0 pauses=0 | فالطبلة@0.00 | بتتنفخ@0.56 | لبرّه@1.18 | زي@1.66 | البالونة.@1.92
+l3 cut 0.09s flow=live nbad=0 pauses=0 | طب@0.00 | أعمل@0.46 | إيه؟@0.86
+l4 cut 0.60s flow=live nbad=0 pauses=0 | ابلع@0.00 | ريقك@0.21 | وامضغ@0.67 | لبانة@0.67 | فالأنبوبة@1.20 | اللي@1.84 | بين@2.22 | ودنك@2.48 | وزورك@3.02 | تتفتح،@3.58 | والضغط@4.28 | يتساوى.@4.79
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | اللبانة@0.32 | في@0.66 | الطيارة@0.76 | مش@1.34 | رفاهية!@1.46
+[FS/FS-B22] 18.51s 1110 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B22/FS-B22.mp4

@@ -1,0 +1,20 @@
+  [FS-A04] line 0: slip-prone word 'هيقولوا' (failed 92% of 24 takes) - consider rewording
+  [FS-A04] line 0: slip-prone word 'عليا' (failed 71% of 24 takes) - consider rewording
+  [FS-A04] line 2: slip-prone word 'هيبقى' (failed 65% of 104 takes) - consider rewording
+  [FS-A04] line 2: slip-prone word 'ومحور' (failed 69% of 16 takes) - consider rewording
+[FS-A04] check OK (7 lines)
+[FS-A04] re-voicing only lines [1]
+  $ fisabil_vo.py FS-A04 8 1
+   line 0 E: vowels OK | words 0.03 | lively 22.5 | 2.36s
+   line 1 P: vowels OK | words 0.185 | lively 15.1 | 2.29s
+   line 2 P: vowels OK | words 0.0 | lively 19.6 | 3.82s
+   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.76s
+   line 4 P: vowels OK | words 0.155 | lively 17.2 | 3.34s
+   line 5 P: vowels OK | words 0.19 | lively 14.0 | 2.3s
+   line 6 E: vowels OK | words 0.0 | lively 29.9 | 1.85s
+  $ fs_words.py FS-A04
+  $ fs_story.py FS-A04 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/FS-A04.mp4
+  $ fs_story.py FS-A04 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/cover.png
+  $ fs_story.py FS-A04 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/qa_sheet.png
+[FS-A04] QA: 19.5s, -14.4 LUFS
+[FS-A04] done in 27.9 min

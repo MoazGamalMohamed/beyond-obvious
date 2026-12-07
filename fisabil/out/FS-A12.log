@@ -1,0 +1,129 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6292.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 469/527 [00:00<00:00, 4689.60it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5096.23it/s]
+[0] E/Mariam: مش هنام تاني… النوم ده تضييع وقت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15600.83it/s]
+     take 1: bad=3 [('مِش', ['dropped I']), ('دَه', ['A->O']), ('تَضْيِيع', ['extra vowel A'])] whisper=0.208 lively=21.7
+     take 2: bad=1 [('تَضْيِيع', ['I->A (unclear)'])] whisper=0.283 lively=23.2
+     take 3: bad=2 [('مِش', ['dropped I']), ('تَضْيِيع', ['dropped A*', 'I->A (unclear)'])] whisper=0.283 lively=22.7
+     take 4: bad=2 [('مِش', ['dropped I']), ('تَضْيِيع', ['I->A (unclear)'])] whisper=0.217 lively=22.2
+     take 5: bad=3 [('مِش', ['dropped I']), ('دَه', ['A->O']), ('تَضْيِيع', ['I->A (unclear)', 'extra vowel I'])] whisper=0.067 lively=23.3
+     take 6: bad=2 [('مِش', ['dropped I']), ('تَضْيِيع', ['dropped A*', 'I->A (unclear)'])] whisper=0.217 lively=12.6
+     take 7: bad=3 [('مِش', ['dropped I']), ('دَه', ['A->O']), ('تَضْيِيع', ['I->A (unclear)'])] whisper=0.317 lively=17.2
+     take 8: bad=3 [('مِش', ['dropped I']), ('تَانِي', ['A->I']), ('تَضْيِيع', ['dropped A*', 'I->A (unclear)', 'extra vowel I'])] whisper=0.458 lively=19.7
+   => BEST bad=1 [(5, 'تَضْيِيع', ['I->A (unclear)'])] whisper=0.283 (8 takes)  <-- CHECK
+      say: مش هَنَام تَانِي. النُّوم ده تضييع وَقْت!
+      heard: مش هنمتيني النوم ده ترضيع وقت
+      phones: m ə ʃ h a n a m t e n i i n n u m d a t ɔ d iː a w a t
+[1] P/Mohammed: فيه طالب أمريكاني عمل كده… حداشر يوم من غير نوم.
+     take 1: bad=0 [] whisper=0.050 lively=14.1
+     take 2: bad=1 [('كِدَه', ['dropped A'])] whisper=0.050 lively=14.8
+     take 3: bad=2 [('عَمَل', ['extra vowel A']), ('كِدَه', ['dropped A'])] whisper=0.025 lively=15.7
+     take 4: bad=3 [('فِيه', ['dropped I']), ('طَالِب', ['dropped I']), ('حِدَاشَر', ['dropped I*', 'dropped A*'])] whisper=0.050 lively=15.5
+     take 5: bad=0 [] whisper=0.025 lively=16.5
+   => BEST bad=0 [] whisper=0.025 (5 takes)
+      say: فِيه طَالِب أَمْرِيكَانِي عَمَل كِدَه. حِدَاشَر يوم مِن غِير نُوم.
+      heard: في طالب أمريكاني عمل كده 11 يوم من غير نوم
+      phones: f iː t oː l i b a m r i k e n i a m e l k i d e h e d ɔ ʃ a r j uː m m i n r i r n uː
+[2] P/Mohammed: وبعد يومين بس، مخه بدأ ينام لوحده لحظات… وهو صاحي.
+     take 1: bad=2 [('لِوَحْدُه', ['I->A (unclear)']), ('صَاحِي', ['dropped A*'])] whisper=0.166 lively=10.9
+     take 2: bad=3 [('بَدَأ', ['dropped A']), ('لِوَحْدُه', ['dropped I*']), ('لَحَظَات', ['dropped A*'])] whisper=0.290 lively=11.2
+     take 3: bad=5 [('مُخُّه', ['dropped U']), ('بَدَأ', ['dropped A']), ('لِوَحْدُه', ['dropped I*']), ('لَحَظَات', ['dropped A*']), ('وِهُوَّ', ['dropped U'])] whisper=0.457 lively=13.0
+     take 4: bad=3 [('مُخُّه', ['dropped U']), ('بَدَأ', ['dropped A']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.106 lively=13.1
+     take 5: bad=5 [('مُخُّه', ['dropped U']), ('بَدَأ', ['dropped A']), ('لِوَحْدُه', ['dropped I*', 'extra vowel A']), ('لَحَظَات', ['dropped A*']), ('صَاحِي', ['A->U'])] whisper=0.311 lively=14.3
+     take 6: bad=2 [('مُخُّه', ['dropped U']), ('لَحَظَات', ['dropped A*'])] whisper=0.043 lively=10.6
+     take 7: bad=4 [('يُومِين', ['I->U (unclear)']), ('بَسّ', ['dropped A']), ('مُخُّه', ['dropped U']), ('لِوَحْدُه', ['dropped I*'])] whisper=0.043 lively=11.6
+     take 8: bad=0 [] whisper=0.043 lively=13.8
+   => BEST bad=0 [] whisper=0.043 (8 takes)
+      say: وبعد يُومِين بس، مُخُّه بدأ ينام لِوَحْدُه لَحَظَات. وِهُوَّ صاحي.
+      heard: وبعد يومين بس مخه بدأ ينام لوحده اللحظات وهو صحي
+      phones: o b aː d j uː m iː n b a s t m u x u b a d a ʔ iː n e m l i w a ħ d uː l a χ a z ɔ t u h uː w a s ɔ ħ a
+[3] E/Mariam: ينام وهو صاحي؟!
+     take 1: bad=1 [('وِهُوَّ', ['dropped U'])] whisper=0.231 lively=18.5
+     take 2: bad=0 [] whisper=0.077 lively=17.5
+     take 3: bad=1 [('وِهُوَّ', ['dropped U'])] whisper=0.231 lively=23.7
+     take 4: bad=0 [] whisper=0.458 lively=21.8
+     take 5: bad=0 [] whisper=0.535 lively=16.8
+     take 6: bad=0 [] whisper=0.381 lively=21.6
+     take 7: bad=0 [] whisper=0.231 lively=21.9
+     take 8: bad=0 [] whisper=0.381 lively=24.2
+   => BEST bad=0 [] whisper=0.077 (8 takes)
+      say: يِنَام وهو صَاحِي؟
+      heard: ينام هو صاحي
+      phones: i n a m h u w a s a χ iː
+[4] P/Mohammed: وبعدها بدأ يتخيّل حاجات مش موجودة… وينسى هو بيعمل إيه.
+     take 1: bad=4 [('يِتْخَيِّل', ['I->J (vowel heard as consonant)']), ('مِش', ['dropped I']), ('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.020 lively=13.1
+     take 2: bad=4 [('بَدَأ', ['dropped A']), ('يِتْخَيِّل', ['extra vowel A', 'extra vowel A']), ('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.039 lively=24.4
+     take 3: bad=3 [('وِبَعْدَهَا', ['dropped A']), ('يِتْخَيِّل', ['I->A (unclear)', 'I->A (unclear)']), ('بِيِعْمِل', ['I->A (unclear)', 'dropped I*'])] whisper=0.020 lively=12.4
+     take 4: bad=1 [('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.020 lively=13.2
+     take 5: bad=2 [('يِتْخَيِّل', ['extra vowel A']), ('بِيِعْمِل', ['I->A (unclear)', 'extra vowel A'])] whisper=0.020 lively=14.4
+     take 6: bad=2 [('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.020 lively=12.4
+     take 7: bad=3 [('يِتْخَيِّل', ['I->A (unclear)', 'I->A (unclear)']), ('مِش', ['dropped I']), ('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.020 lively=15.4
+     take 8: bad=2 [('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.020 lively=15.8
+   => BEST bad=1 [(8, 'بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: وِبَعْدَهَا بَدَأ يِتْخَيِّل حَاجَات مِش مَوْجُودَة. وينسى هُوَّ بيعمل إِيه.
+      heard: وبعدها بدأ يتخيل حاجات مش موجودة وينسه هو بيعمل ايه
+      phones: w u b aː d a h ɛ b a d a iː t x aɪ i l ħ a ɡ e t m i ʃ m aʊ ʒ uː d w j ɪ n s e h uː w a b j a m i l ʔ iː
+[5] E/Mariam: خلاص… هنام دلوقتي، وصحّوني بعد حداشر يوم!
+     take 1: bad=1 [('دِلْوَقْتِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.294 lively=25.0
+     take 2: bad=1 [('دِلْوَقْتِي', ['dropped I'])] whisper=0.748 lively=24.5
+     take 3: bad=2 [('دِلْوَقْتِي', ['dropped A*']), ('وِصَحُّونِي', ['dropped A*'])] whisper=0.326 lively=22.6
+     take 4: bad=3 [('دِلْوَقْتِي', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('وِصَحُّونِي', ['dropped A*']), ('حِدَاشَر', ['dropped I*'])] whisper=0.394 lively=16.3
+     take 5: bad=2 [('دِلْوَقْتِي', ['MSA q (Egyptian says a glottal stop)']), ('حِدَاشَر', ['I->A (unclear)'])] whisper=0.294 lively=27.7
+     take 6: bad=0 [] whisper=0.032 lively=23.6
+     take 7: bad=0 [] whisper=0.261 lively=20.1
+     take 8: bad=0 [] whisper=1.117 lively=22.8
+   => BEST bad=0 [] whisper=0.032 (8 takes)
+      say: خَلَاص. هَنَام دلوقتي، وِصَحُّونِي بَعْد حِدَاشَر يُوم!
+      heard: خلص هنام دلوقتي وصحوني بعض 11 يوم
+      phones: k a n o s h a n ɛ m d e l w a t iː uː s a ħ o n i b a d h e d ɑ ʃ a r j uː m
+TOTAL dur 18.87 s | lines with vowel issues: 2 | worst whisper 0.283
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5220.07it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5474.68it/s]
+[0] E/Mariam: مش هنام تاني… النوم ده تضييع وقت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11646.27it/s]
+     take 1: bad=1 [('تَضْيِيع', ['I->A (unclear)'])] whisper=0.033 lively=15.8
+     take 2: bad=2 [('دَه', ['A->O']), ('تَضْيِيع', ['I->A (unclear)', 'extra vowel I'])] whisper=0.142 lively=20.2
+     take 3: bad=1 [('تَضْيِيع', ['I->A (unclear)', 'extra vowel I'])] whisper=0.425 lively=23.9
+     take 4: bad=3 [('مِش', ['dropped I']), ('تَضْيِيع', ['I->A (unclear)']), ('وَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.242 lively=24.3
+     take 5: bad=5 [('مِش', ['dropped I']), ('هَنَام', ['dropped A', 'dropped A']), ('تَانِي', ['dropped A']), ('دَه', ['dropped A']), ('تَضْيِيع', ['dropped A*'])] whisper=0.383 lively=20.1
+     take 6: bad=4 [('مِش', ['dropped I']), ('تَانِي', ['A->I']), ('دَه', ['dropped A']), ('تَضْيِيع', ['dropped A*', 'I->A (unclear)'])] whisper=0.350 lively=24.0
+     take 7: bad=2 [('مِش', ['dropped I']), ('تَضْيِيع', ['dropped A*', 'I->A (unclear)', 'extra vowel I'])] whisper=0.067 lively=24.4
+     take 8: bad=1 [('تَضْيِيع', ['dropped A*', 'I->A (unclear)'])] whisper=0.033 lively=21.5
+   => BEST bad=1 [(5, 'تَضْيِيع', ['dropped A*', 'I->A (unclear)'])] whisper=0.033 (8 takes)  <-- CHECK
+      say: مش هنام تاني. النوم ده تضييع وقت!
+      heard: مش هنم تاني النوم ده تضيع وقت
+      phones: m ə ʃ h a n a m t e n i i n n uː m d a t d i a w a
+[4] P/Mohammed: وبعدها بدأ يتخيّل حاجات مش موجودة… وينسى هو بيعمل إيه.
+     take 1: bad=0 [] whisper=0.039 lively=14.9
+     take 2: bad=1 [('يِتْخَيِّل', ['I->J (vowel heard as consonant)', 'extra vowel A'])] whisper=0.020 lively=16.4
+     take 3: bad=3 [('يِتْخَيِّل', ['extra vowel A']), ('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.020 lively=13.6
+     take 4: bad=2 [('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)', 'dropped I*'])] whisper=0.000 lively=15.2
+     take 5: bad=3 [('وِبَعْدَهَا', ['dropped A']), ('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.020 lively=14.1
+     take 6: bad=3 [('وِبَعْدَهَا', ['dropped A']), ('بَدَأ', ['dropped A']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.000 lively=15.6
+     take 7: bad=3 [('يِتْخَيِّل', ['I->A (unclear)', 'I->A (unclear)']), ('مَوْجُودَة', ['dropped A']), ('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.059 lively=16.2
+     take 8: bad=3 [('وِبَعْدَهَا', ['dropped A']), ('بَدَأ', ['dropped A']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)', 'dropped I*'])] whisper=0.039 lively=14.2
+   => BEST bad=0 [] whisper=0.039 (8 takes)
+      say: وِبَعْدَهَا بَدَأ يِتْخَيِّل حَاجَات مِش مَوْجُودَة. وِيِنْسَى هُوَّ بِيِعْمِل إِيه.
+      heard: وبعدها بدأ يتخيل حاجات مش موجودة وينس هو بعمل ايه
+      phones: w u b a d a h a b a d a iː t a j iː l ħ a ɡ eː t m i ʃ m aʊ ɡ uː d w a j ɪ n s ə h uː w a b eː m i l ʔ iː
+TOTAL dur 18.81 s | lines with vowel issues: 1 | worst whisper 0.077
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4765.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 426/527 [00:00<00:00, 4259.19it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4814.00it/s]
+[0] E/Mariam: مش هنام تاني… النوم ده تضييع وقت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12529.22it/s]
+     take 1: bad=1 [('تَضْيِيع', ['dropped A*'])] whisper=0.458 lively=21.2
+     take 2: bad=1 [('تَضْيِيع', ['I->A (unclear)'])] whisper=0.217 lively=24.6
+     take 3: bad=1 [('تَضْيِيع', ['I->A (unclear)'])] whisper=0.283 lively=19.9
+     take 4: bad=2 [('دَه', ['A->O']), ('تَضْيِيع', ['I->A (unclear)', 'extra vowel I'])] whisper=0.000 lively=24.5
+     take 5: bad=2 [('دَه', ['A->O']), ('تَضْيِيع', ['I->A (unclear)'])] whisper=0.358 lively=26.5
+     take 6: bad=3 [('مِش', ['dropped I']), ('دَه', ['dropped A']), ('تَضْيِيع', ['dropped A*', 'I->A (unclear)'])] whisper=0.242 lively=26.7
+     take 7: bad=2 [('مِش', ['dropped I']), ('تَضْيِيع', ['dropped A*', 'I->A (unclear)', 'extra vowel I'])] whisper=0.000 lively=21.6
+     take 8: bad=2 [('تَضْيِيع', ['I->A (unclear)', 'extra vowel I']), ('وَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.458 lively=19.1
+   => BEST bad=1 [(5, 'تَضْيِيع', ['I->A (unclear)'])] whisper=0.217 (8 takes)  <-- CHECK
+      say: مِش هَنَام تَانِي. النُّوم دَه تضييع وَقْت!
+      heard: مش هنمتاني النوم ده تضيع وقت
+      phones: m i ʃ a n a m t eː n i ʔ i n n u m d a t a d j a w a t
+TOTAL dur 18.74 s | lines with vowel issues: 1 | worst whisper 0.217

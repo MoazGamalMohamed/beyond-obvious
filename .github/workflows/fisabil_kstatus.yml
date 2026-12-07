@@ -1,0 +1,34 @@
+name: Fi Sabil - Kaggle GPU kernel status (diagnostic)
+
+# Push fisabil/kstatus.json to print the state of the private Kaggle kernel + its latest log (no changes made).
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["fisabil/kstatus.json"]
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kaggle six
+      - name: Kernel status and log
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          K="$KAGGLE_USERNAME/fisabil-voice-gpu"
+          kaggle kernels status "$K" || true
+          kaggle kernels status "$KAGGLE_USERNAME/iz-ace-step-gen" || true
+          kaggle datasets status "$KAGGLE_USERNAME/fisabil-voice-src" || true
+          kaggle kernels list --mine --page-size 10 || true
+          mkdir -p out && kaggle kernels output "$K" -p out || true
+          ls -la out || true
+          for f in out/*.log out/*.json out/logs/*.txt; do [ -f "$f" ] && { echo "==== $f"; tail -c 6000 "$f"; echo; }; done || true

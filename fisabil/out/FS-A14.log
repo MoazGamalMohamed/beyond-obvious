@@ -1,0 +1,143 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12466.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7376.21it/s]
+[0] E/Mariam: حد حط راسه قدام شعاع بروتونات بجد؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45761.54it/s]
+     take 1: bad=3 [('حَدّ', ['extra vowel A']), ('رَاسُه', ['dropped A*']), ('قُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.528 lively=13.0
+     take 2: bad=2 [('رَاسُه', ['dropped A*']), ('قُدَّام', ['dropped U'])] whisper=0.619 lively=17.9
+     take 3: bad=0 [] whisper=0.664 lively=14.9
+     take 4: bad=2 [('رَاسُه', ['dropped A*']), ('شُعَاع', ['U->A (unclear)'])] whisper=0.528 lively=10.8
+     take 5: bad=2 [('حَدّ', ['extra vowel A']), ('رَاسُه', ['dropped A*'])] whisper=0.483 lively=13.1
+     take 6: bad=3 [('حَدّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('قُدَّام', ['dropped U'])] whisper=0.392 lively=21.4
+     take 7: bad=3 [('رَاسُه', ['dropped U']), ('قُدَّام', ['dropped U']), ('شُعَاع', ['U->A (unclear)'])] whisper=0.498 lively=11.2
+     take 8: bad=4 [('حَطّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('قُدَّام', ['dropped U']), ('شُعَاع', ['dropped U'])] whisper=0.392 lively=16.4
+   => BEST bad=0 [] whisper=0.664 (8 takes)  <-- CHECK
+      say: حد حط راسه قُدَّام شعاع بْرُوتُونَات بِجَدّ؟
+      heard: حد حط رسوك الدمشه عبر رطونات بجد؟
+      phones: ħ a d d h o t[ r ɑ s u k u d d e m ʃ o a b r u t u n a d b i ɡ e
+[1] P/Mohammed: آه… عالم روسي سنة تمانية وسبعين، كان بيصلّح جهاز وماخدش باله.
+     take 1: bad=2 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.213 lively=12.7
+     take 2: bad=2 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.263 lively=12.7
+     take 3: bad=3 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('وِمَاخَدْش', ['dropped A*'])] whisper=0.259 lively=13.6
+     take 4: bad=5 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('جِهَاز', ['dropped I']), ('وِمَاخَدْش', ['dropped A*', 'A->U']), ('بَالُه', ['dropped U'])] whisper=0.093 lively=13.4
+     take 5: bad=3 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('جِهَاز', ['dropped I'])] whisper=0.213 lively=14.5
+     take 6: bad=2 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.190 lively=13.9
+     take 7: bad=4 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel E']), ('وِمَاخَدْش', ['dropped A*', 'A->I']), ('بَالُه', ['dropped U'])] whisper=0.093 lively=16.8
+     take 8: bad=4 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('وِمَاخَدْش', ['dropped A*', 'dropped A*']), ('بَالُه', ['dropped U'])] whisper=0.213 lively=15.9
+   => BEST bad=2 [(1, 'عَالِم', ['dropped A']), (5, 'وِسَبْعِين', ['extra vowel A'])] whisper=0.19 (8 takes)  <-- CHECK
+      say: آه. عالم رُوسِي سَنَة تَمَانْيَة وسبعين، كَان بِيْصَلَّح جِهَاز وماخدش باله.
+      heard: عالم روسي سنة 78 كان بيصلح جهاز ومخد شباله
+      phones: n ɑ aː l e m r uː s i s e n e t e m a n i oː s a b a iː n k e n b i s o l l a h a ɡ i h ɛ z uː n a x o tʃ i b e l u
+[2] P/Mohammed: الشعاع عدّى من راسه… وشاف نور أقوى من ألف شمس.
+     take 1: bad=1 [('أَقْوَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.171 lively=12.9
+     take 2: bad=2 [('الشُّعَاع', ['dropped U']), ('أَقْوَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.195 lively=12.6
+     take 3: bad=1 [('رَاسُه', ['dropped U'])] whisper=0.071 lively=14.2
+     take 4: bad=0 [] whisper=0.048 lively=13.0
+     take 5: bad=2 [('الشُّعَاع', ['dropped A']), ('مِن', ['dropped I'])] whisper=0.414 lively=13.1
+     take 6: bad=0 [] whisper=0.048 lively=12.3
+   => BEST bad=0 [] whisper=0.048 (6 takes)
+      say: الشعاع عدى من راسه. وشاف نور أَءْوَى من أَلْف شَمْس.
+      heard: الشعا عدد من رأسه وشاف نور أقوى من ألف شمس
+      phones: ʃ oː a a d d ə m ə n r oː s uː uː ʃ ɛ f n uː r a uː m ə n a l f ə ʃ a m s
+[3] E/Mariam: ومات؟
+     take 1: bad=0 [] whisper=1.300 lively=9.4
+     take 2: bad=0 [] whisper=0.800 lively=22.1
+     take 3: bad=0 [] whisper=0.800 lively=18.5
+     take 4: bad=0 [] whisper=0.250 lively=23.2
+     take 5: bad=0 [] whisper=0.250 lively=17.7
+     take 6: bad=0 [] whisper=1.300 lively=16.2
+     take 7: bad=0 [] whisper=0.800 lively=22.4
+     take 8: bad=0 [] whisper=1.300 lively=20.8
+   => BEST bad=0 [] whisper=0.25 (8 takes)  <-- CHECK
+      say: وِمَات؟
+      heard: ومت
+      phones: w i m e t
+[4] P/Mohammed: لأ! عاش وكمّل الدكتوراه… بس نص وشه وقف.
+     take 1: bad=0 [] whisper=0.057 lively=23.1
+     take 2: bad=2 [('بَسّ', ['extra vowel O']), ('وِقِف', ['I->Y (unclear)'])] whisper=0.264 lively=15.1
+     take 3: bad=2 [('وِكَمِّل', ['dropped I']), ('وِقِف', ['dropped I'])] whisper=0.086 lively=18.3
+     take 4: bad=2 [('الدُّكْتُورَاه', ['dropped A*']), ('وِشُّه', ['dropped U'])] whisper=0.671 lively=18.4
+     take 5: bad=3 [('وِكَمِّل', ['dropped I']), ('الدُّكْتُورَاه', ['dropped U']), ('وِقِف', ['dropped I'])] whisper=0.350 lively=12.9
+     take 6: bad=2 [('بَسّ', ['extra vowel Y']), ('وِقِف', ['dropped I'])] whisper=0.086 lively=12.9
+     take 7: bad=2 [('الدُّكْتُورَاه', ['dropped U']), ('بَسّ', ['extra vowel O'])] whisper=0.229 lively=26.8
+     take 8: bad=1 [('بَسّ', ['extra vowel U'])] whisper=0.436 lively=10.9
+   => BEST bad=0 [] whisper=0.057 (8 takes)
+      say: لَأ! عَاش وِكَمِّل الدُّكْتُورَاه. بَسّ نُصّ وِشُّه وِقِف.
+      heard: لأ عاش وكمل الدكتوره بس نص وش وقف
+      phones: l ɛ a ʃ v u k ɛ m m e l e d u k t u r a b a s n u s y ʃ uː ɪ f
+[5] E/Mariam: استنى… بروتونات؟ يعني إنت السبب؟!
+     take 1: bad=1 [('بْرُوتُونَات', ['dropped U', 'dropped U'])] whisper=0.421 lively=23.4
+     take 2: bad=1 [('بْرُوتُونَات', ['dropped A*'])] whisper=0.171 lively=18.0
+     take 3: bad=2 [('إِنْتَ', ['dropped I']), ('السَّبَب', ['dropped A'])] whisper=0.071 lively=24.4
+     take 4: bad=0 [] whisper=0.379 lively=18.9
+     take 5: bad=1 [('بْرُوتُونَات', ['dropped U', 'dropped U', 'dropped A*'])] whisper=0.593 lively=27.7
+     take 6: bad=0 [] whisper=0.171 lively=23.1
+     take 7: bad=2 [('اِسْتَنَّى', ['dropped A']), ('بْرُوتُونَات', ['A->I'])] whisper=0.350 lively=18.4
+     take 8: bad=0 [] whisper=0.243 lively=24.1
+   => BEST bad=0 [] whisper=0.171 (8 takes)
+      say: استنى. بروتونات؟ يَعْنِي إِنْتَ السَّبَب؟
+      heard: استنى بروطنات يعني انت السبب
+      phones: s t a n n ə p r u t u n ɛ t j a n iː ɪ n t a s a b a b
+TOTAL dur 17.45 s | lines with vowel issues: 1 | worst whisper 0.664
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7898.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7289.03it/s]
+[0] E/Mariam: حد حط راسه قدام شعاع بروتونات بجد؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44596.76it/s]
+     take 1: bad=2 [('شُعَاع', ['dropped U', 'dropped A']), ('بْرُوتُونَات', ['dropped U'])] whisper=0.453 lively=15.6
+     take 2: bad=2 [('حَدّ', ['extra vowel A']), ('قُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.589 lively=12.3
+     take 3: bad=3 [('حَدّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('بِجَدّ', ['extra vowel A'])] whisper=0.453 lively=20.9
+     take 4: bad=3 [('حَدّ', ['extra vowel A']), ('حَطّ', ['extra vowel e']), ('قُدَّام', ['dropped U'])] whisper=0.423 lively=11.6
+     take 5: bad=4 [('رَاسُه', ['dropped U']), ('قُدَّام', ['dropped U']), ('شُعَاع', ['dropped U']), ('بْرُوتُونَات', ['dropped U'])] whisper=0.348 lively=18.0
+     take 6: bad=3 [('حَدّ', ['extra vowel A']), ('حَطّ', ['extra vowel A']), ('قُدَّام', ['dropped U'])] whisper=0.483 lively=10.9
+     take 7: bad=3 [('حَطّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('شُعَاع', ['dropped U'])] whisper=0.558 lively=11.4
+     take 8: bad=4 [('حَطّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('قُدَّام', ['dropped U']), ('بْرُوتُونَات', ['dropped U'])] whisper=0.589 lively=14.8
+   => BEST bad=2 [(4, 'شُعَاع', ['dropped U', 'dropped A']), (5, 'بْرُوتُونَات', ['dropped U'])] whisper=0.453 (8 takes)  <-- CHECK
+      say: حَدّ حَطّ رَاسُه قُدَّام شُعَاع بْرُوتُونَات بِجَدّ؟
+      heard: حتى حتى رأسه قدام شو عبر توند بجد
+      phones: ħ a d χ a t̪ a r s u k u d a m ʃ ʕ b r t u n a d b i ɡ a d
+[1] P/Mohammed: آه… عالم روسي سنة تمانية وسبعين، كان بيصلّح جهاز وماخدش باله.
+     take 1: bad=2 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.213 lively=13.1
+     take 2: bad=3 [('عَالِم', ['dropped A']), ('تَمَانْيَة', ['extra vowel I']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.286 lively=11.6
+     take 3: bad=4 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel E']), ('وِمَاخَدْش', ['A->I']), ('بَالُه', ['dropped U'])] whisper=0.286 lively=14.8
+     take 4: bad=4 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('جِهَاز', ['dropped I']), ('وِمَاخَدْش', ['dropped A*', 'A->I'])] whisper=0.213 lively=12.7
+     take 5: bad=3 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel E']), ('بَالُه', ['dropped U'])] whisper=0.190 lively=14.3
+     take 6: bad=3 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('وِمَاخَدْش', ['A->I'])] whisper=0.190 lively=13.7
+     take 7: bad=3 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('بِيْصَلَّح', ['I->U (unclear)'])] whisper=0.190 lively=13.4
+     take 8: bad=2 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.236 lively=14.8
+   => BEST bad=2 [(1, 'عَالِم', ['dropped A']), (5, 'وِسَبْعِين', ['extra vowel A'])] whisper=0.213 (8 takes)  <-- CHECK
+      say: آه. عَالِم رُوسِي سَنَة تَمَانْيَة وِسَبْعِين، كَان بِيْصَلَّح جِهَاز وِمَاخَدْش بَالُه.
+      heard: عالم روسي سنة 1978 كان بيصلح جهز ومخد شباله
+      phones: a a l i m r uː s i s a n a t a m a n i aʊ oː s a b a iː n k a n b i s o l l a x a ɡ e h e z u m e x a tʃ e b eː l ʊ
+TOTAL dur 17.47 s | lines with vowel issues: 2 | worst whisper 0.453
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7481.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7184.24it/s]
+[0] E/Mariam: حد حط راسه قدام شعاع بروتونات بجد؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29974.97it/s]
+     take 1: bad=3 [('حَدّ', ['extra vowel A']), ('قُدَّام', ['MSA q (Egyptian says a glottal stop)']), ('شُعَاع', ['dropped A'])] whisper=0.528 lively=14.2
+     take 2: bad=3 [('حَدّ', ['extra vowel A']), ('قُدَّام', ['dropped U']), ('شُعَاع', ['dropped U'])] whisper=0.589 lively=10.9
+     take 3: bad=3 [('حَدّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('قُدَّام', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.287 lively=16.9
+     take 4: bad=2 [('قُدَّام', ['MSA q (Egyptian says a glottal stop)']), ('بْرُوتُونَات', ['dropped U'])] whisper=0.558 lively=11.0
+     take 5: bad=1 [('حَدّ', ['extra vowel A'])] whisper=0.483 lively=18.3
+     take 6: bad=3 [('حَطّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('بْرُوتُونَات', ['dropped U'])] whisper=0.558 lively=13.4
+     take 7: bad=2 [('حَطّ', ['extra vowel A']), ('شُعَاع', ['dropped U'])] whisper=0.694 lively=10.6
+     take 8: bad=4 [('حَدّ', ['extra vowel A']), ('رَاسُه', ['dropped U']), ('قُدَّام', ['dropped U']), ('شُعَاع', ['dropped A'])] whisper=0.483 lively=16.5
+   => BEST bad=1 [(0, 'حَدّ', ['extra vowel A'])] whisper=0.483 (8 takes)  <-- CHECK
+      say: حد حط رَاسُه قدام شُعَاع بْرُوتُونَات بجد؟
+      heard: حتى حتى رسو قدام شو عبر روتونات بجد
+      phones: ħ a d a χ a t r a s o ʔ u d d a m ʃ o a b r u t u n a d b i ɡ a t
+[1] P/Mohammed: آه… عالم روسي سنة تمانية وسبعين، كان بيصلّح جهاز وماخدش باله.
+     take 1: bad=4 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['I->A (unclear)']), ('جِهَاز', ['dropped I']), ('وِمَاخَدْش', ['dropped A*'])] whisper=0.190 lively=15.3
+     take 2: bad=7 [('عَالِم', ['dropped A']), ('تَمَانْيَة', ['extra vowel I']), ('وِسَبْعِين', ['I->A (unclear)']), ('بِيْصَلَّح', ['dropped I*']), ('جِهَاز', ['dropped I']), ('وِمَاخَدْش', ['dropped A*', 'A->I']), ('بَالُه', ['dropped U'])] whisper=0.213 lively=14.6
+     take 3: bad=2 [('تَمَانْيَة', ['extra vowel I']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.190 lively=13.2
+     take 4: bad=2 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.190 lively=13.0
+     take 5: bad=2 [('عَالِم', ['dropped A', 'I->A (unclear)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.309 lively=12.7
+     take 6: bad=2 [('وِسَبْعِين', ['extra vowel E']), ('بِيْصَلَّح', ['extra vowel U'])] whisper=0.286 lively=19.5
+     take 7: bad=3 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A']), ('بِيْصَلَّح', ['dropped A*'])] whisper=0.213 lively=14.0
+     take 8: bad=2 [('عَالِم', ['dropped A']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.213 lively=16.3
+   => BEST bad=2 [(4, 'تَمَانْيَة', ['extra vowel I']), (5, 'وِسَبْعِين', ['extra vowel A'])] whisper=0.19 (8 takes)  <-- CHECK
+      say: آه. عَالِم روسي سنة تَمَانْيَة وسبعين، كَان بِيْصَلَّح جِهَاز وِمَاخَدْش بَالُه.
+      heard: عالم روسي سنة 78 كان بيصلح جهاز ومخاتش باله
+      phones: aʊ a l i m r uː s i s e n e t a m e n i j aʊ s a b a iː n k e n b i s o l l a h ɡ i h eː z u m e x a tʃ e b e l u
+TOTAL dur 17.37 s | lines with vowel issues: 2 | worst whisper 0.483

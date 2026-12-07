@@ -1,0 +1,19 @@
+  [FS-A16] line 0: slip-prone word 'قد' (failed 67% of 216 takes) - consider rewording
+  [FS-A16] line 0: slip-prone word 'برتقانة' (failed 69% of 29 takes) - consider rewording
+  [FS-A16] line 0: slip-prone word 'هتبقى' (failed 61% of 56 takes) - consider rewording
+  [FS-A16] line 3: slip-prone word 'برتقانة' (failed 69% of 29 takes) - consider rewording
+[FS-A16] check OK (6 lines)
+[FS-A16] re-voicing only lines [4]
+  $ fisabil_vo.py FS-A16 8 4
+   line 0 E: vowels OK | words 0.246 | lively 25.0 | 2.64s
+   line 1 P: vowels OK | words 0.024 | lively 14.8 | 3.68s
+   line 2 E: vowels OK | words 0.143 | lively 31.3 | 1.78s
+   line 3 P: vowels OK | words 0.137 | lively 16.1 | 3.29s
+   line 4 P: vowels OK | words 0.0 | lively 14.9 | 4.38s
+   line 5 E: vowels OK | words 0.071 | lively 25.7 | 1.91s
+  $ fs_words.py FS-A16
+  $ fs_story.py FS-A16 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4
+  $ fs_story.py FS-A16 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/cover.png
+  $ fs_story.py FS-A16 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/qa_sheet.png
+[FS-A16] QA: 19.1s, -14.3 LUFS
+[FS-A16] done in 13.5 min

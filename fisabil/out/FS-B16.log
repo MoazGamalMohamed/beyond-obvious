@@ -1,0 +1,228 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6367.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 448/527 [00:00<00:00, 4478.66it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4913.79it/s]
+[0] E/Mariam: الجرح بيخف… بس بياكلني جامد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11549.38it/s]
+     take 1: bad=1 [('بِيَاكُلْنِي', ['dropped I', 'dropped A'])] whisper=0.190 lively=27.8
+     take 2: bad=3 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)']), ('بَسّ', ['extra vowel A']), ('بِيَاكُلْنِي', ['dropped I', 'U->e (unclear)'])] whisper=0.229 lively=20.3
+     take 3: bad=1 [('بِيَاكُلْنِي', ['dropped I', 'U->I (unclear)'])] whisper=0.190 lively=27.6
+     take 4: bad=1 [('بِيَاكُلْنِي', ['dropped I'])] whisper=0.229 lively=13.7
+     take 5: bad=3 [('الجَرْح', ['extra vowel A']), ('بَسّ', ['dropped A']), ('بِيَاكُلْنِي', ['dropped U'])] whisper=0.115 lively=26.4
+     take 6: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.077 lively=23.1
+     take 7: bad=3 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['I->U (unclear)']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.190 lively=17.2
+     take 8: bad=3 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['dropped I', 'interdental th/dh (not Egyptian)']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.190 lively=26.9
+   => BEST bad=1 [(3, 'بِيَاكُلْنِي', ['dropped I', 'dropped A'])] whisper=0.19 (8 takes)  <-- CHECK
+      say: الجَرْح بِيْخِفّ. بَسّ بِيَاكُلْنِي جَامِد!
+      heard: الجرح بيخيف بس بيكوني جامد
+      phones: ɛ ɡ a r h ə b i ɬ ɪ f b a s b j k ʊ n n iː ɡ ɛ m ə d d
+[1] P/Mohammed: ده معناه إنه بيخف فعلًا.
+     take 1: bad=1 [('مَعْنَاه', ['dropped A', 'dropped A'])] whisper=0.327 lively=15.1
+     take 2: bad=0 [] whisper=0.236 lively=13.2
+     take 3: bad=0 [] whisper=0.191 lively=15.8
+     take 4: bad=0 [] whisper=0.282 lively=14.4
+     take 5: bad=0 [] whisper=0.236 lively=13.1
+     take 6: bad=0 [] whisper=0.191 lively=13.1
+   => BEST bad=0 [] whisper=0.191 (6 takes)
+      say: دَه معناه إِنُّه بِيْخِفّ فِعْلًا.
+      heard: ده معنى انه بيخفف فعلا
+      phones: d ə m a n ə ɪ n n ʊ b iː ɬ ɪ f f ə f ɛ l ə n
+[2] P/Mohammed: الجسم بيبعت مواد تصلّح الجلد… ومنها الهستامين، وده بيعمل أكلان.
+     take 1: bad=2 [('تِصَلَّح', ['I->U (unclear)']), ('وِدَه', ['dropped A'])] whisper=0.118 lively=15.4
+     take 2: bad=6 [('الجِسْم', ['dropped I']), ('بِيِبْعَت', ['extra vowel A']), ('مَوَادّ', ['dropped A']), ('تِصَلَّح', ['I->A (unclear)']), ('وِدَه', ['dropped A']), ('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.085 lively=13.7
+     take 3: bad=5 [('بِيِبْعَت', ['dropped I*']), ('مَوَادّ', ['A->O']), ('تِصَلَّح', ['I->U (unclear)']), ('بِيِعْمِل', ['dropped I*']), ('أَكَلَان', ['dropped A'])] whisper=0.101 lively=14.2
+     take 4: bad=4 [('مَوَادّ', ['A->O', 'extra vowel U']), ('تِصَلَّح', ['I->U (unclear)', 'dropped A*']), ('بِيِعْمِل', ['I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.151 lively=16.4
+     take 5: bad=4 [('مَوَادّ', ['extra vowel U']), ('تِصَلَّح', ['I->O (unclear)', 'dropped A*']), ('بِيِعْمِل', ['dropped I*']), ('أَكَلَان', ['dropped A'])] whisper=0.118 lively=13.9
+     take 6: bad=4 [('بِيِبْعَت', ['dropped I*']), ('تِصَلَّح', ['I->A (unclear)']), ('بِيِعْمِل', ['I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.101 lively=14.1
+     take 7: bad=3 [('تِصَلَّح', ['I->A (unclear)']), ('بِيِعْمِل', ['I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.101 lively=15.4
+     take 8: bad=3 [('تِصَلَّح', ['I->A (unclear)']), ('بِيِعْمِل', ['I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.118 lively=12.4
+   => BEST bad=2 [(3, 'تِصَلَّح', ['I->U (unclear)']), (7, 'وِدَه', ['dropped A'])] whisper=0.118 (8 takes)  <-- CHECK
+      say: الجِسْم بِيِبْعَت مَوَادّ تِصَلَّح الجِلْد. وِمِنْهَا الهِسْتَامِين، وِدَه بِيِعْمِل أَكَلَان.
+      heard: الجسمة بيبعط مودة تصلح الجلت ومنها الهستامين وده بيعمل أكلان
+      phones: ɪ ɡ ɪ s m ə b iː b a t m a w ɛ d ə t u s ɔ l l a h e dʒ i l d w y m ɪ n h ɛ l h ɪ s t ɛ m iː n ɵ d h b iː ɛ m ɪ l ɛ k ɛ l eː n
+[3] P/Mohammed: وكمان الأعصاب الصغيرة بتنمو من جديد… وبتبعت إشارات أكلان.
+     take 1: bad=0 [] whisper=0.000 lively=16.0
+     take 2: bad=0 [] whisper=0.074 lively=16.5
+   => BEST bad=0 [] whisper=0.074 (2 takes)
+      say: وِكَمَان الأَعْصَاب الصُّغَيَّرَة بِتِنْمُو مِن جِدِيد. وِبِتِبْعَت إِشَارَات أَكَلَان.
+      heard: وكمان الأصب الصغيرة بتنمو من جديد وبتبعت إشارات أكلان
+      phones: w k ɛ m ɛ n ə l a s ɔ b s uː r a j ɔ r ɑ b i t ɪ n m ʊ m ɪ ŋ ɡ i d iː d w y b ɪ t ɛ b aː t ɪ ʃ ɔ r ɔ t ɛ k ɛ l eː n
+[4] E/Mariam: طب أهرش؟
+     take 1: bad=0 [] whisper=0.000 lively=19.6
+     take 2: bad=0 [] whisper=0.000 lively=15.7
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: طَب أَهْرَش؟
+      heard: طب أهرش
+      phones: t[ a b a h r ɑ ʃ
+[5] P/Mohammed: لأ! الهرش بيفتح الجرح… ويأخّر الخف.
+     take 1: bad=0 [] whisper=0.065 lively=16.5
+     take 2: bad=1 [('بِيِفْتَح', ['dropped I*'])] whisper=0.032 lively=13.5
+     take 3: bad=1 [('بِيِفْتَح', ['dropped I*'])] whisper=0.065 lively=26.8
+     take 4: bad=0 [] whisper=0.000 lively=15.8
+   => BEST bad=0 [] whisper=0.065 (4 takes)
+      say: لَأ! الهَرْش بِيِفْتَح الجَرْح. وِيْأَخَّر الخَفّ.
+      heard: نأ الهرش يفتح الجرح ويأخر الخف
+      phones: n a ə n h ɔ r ʃ ə b iː f t a h ɛ ɡ ɡ a r w iː a x ɔ r ə n x a f
+[6] E/Mariam: يعني الجرح بيخف… وأنا اللي بتعذب؟!
+     take 1: bad=2 [('يَعْنِي', ['extra vowel A']), ('بَتْعَذِّب', ['dropped I*'])] whisper=0.067 lively=18.2
+     take 2: bad=1 [('بَتْعَذِّب', ['A->I', 'dropped I*'])] whisper=0.208 lively=12.4
+     take 3: bad=1 [('بَتْعَذِّب', ['dropped I*'])] whisper=0.175 lively=23.0
+     take 4: bad=1 [('بَتْعَذِّب', ['dropped I*'])] whisper=0.067 lively=13.8
+     take 5: bad=0 [] whisper=0.100 lively=13.7
+     take 6: bad=0 [] whisper=0.100 lively=18.4
+   => BEST bad=0 [] whisper=0.1 (6 takes)
+      say: يعني الجَرْح بِيْخِفّ. وِأَنَا اللي بَتْعَذِّب؟
+      heard: يعني الجرحة بيخيف و أنا اللي بتعزب
+      phones: j a n i ɡ ɔ r ħ e b i f i f w u ʔ a n a l i v a t aː z z i b
+TOTAL dur 20.6 s | lines with vowel issues: 2 | worst whisper 0.191
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5757.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 451/527 [00:00<00:00, 4508.08it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5051.78it/s]
+[0] E/Mariam: الجرح بيخف… بس بياكلني جامد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11420.33it/s]
+     take 1: bad=1 [('بِيْخِفّ', ['dropped I'])] whisper=0.687 lively=17.8
+     take 2: bad=2 [('بِيْخِفّ', ['extra vowel A']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.267 lively=22.2
+     take 3: bad=3 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['I->A (unclear)']), ('بِيَاكُلْنِي', ['dropped I', 'U->A (unclear)'])] whisper=0.304 lively=28.9
+     take 4: bad=2 [('بَسّ', ['extra vowel A']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.342 lively=26.2
+     take 5: bad=4 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['I->O (unclear)']), ('بَسّ', ['extra vowel A']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.687 lively=31.0
+     take 6: bad=1 [('بِيَاكُلْنِي', ['dropped I'])] whisper=0.229 lively=17.6
+     take 7: bad=2 [('بَسّ', ['extra vowel A']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.077 lively=26.9
+     take 8: bad=4 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['I->J (vowel heard as consonant)', 'extra vowel A']), ('بَسّ', ['extra vowel A']), ('بِيَاكُلْنِي', ['dropped I', 'U->I (unclear)'])] whisper=0.190 lively=34.2
+   => BEST bad=1 [(3, 'بِيَاكُلْنِي', ['dropped I'])] whisper=0.229 (8 takes)  <-- CHECK
+      say: الجرح بِيْخِفّ. بس بِيَاكُلْنِي جَامِد!
+      heard: الغرح بيخيف بس بيكوني جامد
+      phones: ə ɡ ɔ r h ɛ b ɪ s ɪ f v a s v j a k ʊ l n iː ɡ ɛ m ə d
+[2] P/Mohammed: الجسم بيبعت مواد تصلّح الجلد… ومنها الهستامين، وده بيعمل أكلان.
+     take 1: bad=1 [('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.034 lively=14.3
+     take 2: bad=3 [('تِصَلَّح', ['I->U (unclear)']), ('وِدَه', ['A->U']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.068 lively=13.5
+     take 3: bad=3 [('تِصَلَّح', ['I->O (unclear)']), ('بِيِعْمِل', ['I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.168 lively=15.2
+     take 4: bad=3 [('تِصَلَّح', ['extra vowel U']), ('بِيِعْمِل', ['I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.101 lively=12.7
+     take 5: bad=4 [('تِصَلَّح', ['I->U (unclear)']), ('وِدَه', ['A->U']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.068 lively=14.5
+     take 6: bad=3 [('تِصَلَّح', ['I->O (unclear)']), ('بِيِعْمِل', ['I->A (unclear)']), ('أَكَلَان', ['dropped A'])] whisper=0.051 lively=15.0
+     take 7: bad=3 [('بِيِبْعَت', ['dropped I*']), ('تِصَلَّح', ['I->U (unclear)']), ('أَكَلَان', ['dropped A', 'A->I'])] whisper=0.084 lively=14.8
+     take 8: bad=3 [('مَوَادّ', ['A->O']), ('تِصَلَّح', ['I->U (unclear)']), ('بِيِعْمِل', ['I->A (unclear)'])] whisper=0.118 lively=17.2
+   => BEST bad=1 [(8, 'بِيِعْمِل', ['I->A (unclear)'])] whisper=0.034 (8 takes)  <-- CHECK
+      say: الجِسْم بِيِبْعَت مَوَادّ تِصَلَّح الجِلْد. وِمِنْهَا الهِسْتَامِين، وِدَه بِيِعْمِل أَكَلَان.
+      heard: الجسم بيبعد مواد تصلح الجلد ومنها الهستمين وده بيعمل أكلان
+      phones: i l ɡ ɪ s m ə b iː b a t m aʊ a d d i t s ɔ l ħ a ɡ ɪ l d w ɵ m ɪ n h ɛ l h ɪ s t ɛ m iː n w ɵ d a h ɛ b iː a m i l a k ɛ l eː n
+TOTAL dur 20.7 s | lines with vowel issues: 2 | worst whisper 0.229
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5378.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 487/527 [00:00<00:00, 4868.54it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5171.20it/s]
+[0] E/Mariam: الجرح بيخف… بس بياكلني جامد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11435.01it/s]
+     take 1: bad=2 [('بَسّ', ['extra vowel A']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.115 lively=16.0
+     take 2: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.077 lively=27.3
+     take 3: bad=3 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['I->O (unclear)']), ('بَسّ', ['extra vowel e'])] whisper=0.265 lively=32.6
+     take 4: bad=1 [('بِيَاكُلْنِي', ['U->e (unclear)'])] whisper=0.190 lively=27.8
+     take 5: bad=2 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['interdental th/dh (not Egyptian)'])] whisper=0.077 lively=13.1
+     take 6: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)', 'I->E']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.190 lively=22.2
+     take 7: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)']), ('بِيَاكُلْنِي', ['dropped I', 'U->E (unclear)'])] whisper=0.342 lively=25.4
+     take 8: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)']), ('بِيَاكُلْنِي', ['dropped I'])] whisper=0.154 lively=25.7
+   => BEST bad=1 [(3, 'بِيَاكُلْنِي', ['U->e (unclear)'])] whisper=0.19 (8 takes)  <-- CHECK
+      say: الجرح بِيْخِفّ. بس بياكلني جامد!
+      heard: تقرح بيخف بس بياكلني جامد
+      phones: i k ɡ ɔ r h e v i x ɪ f b a s i d j a k e n i ɡ ɛ m i d
+[2] P/Mohammed: الجسم بيبعت مواد تصلّح الجلد… ومنها الهستامين، وده بيعمل أكلان.
+     take 1: bad=3 [('تِصَلَّح', ['extra vowel U']), ('وِدَه', ['A->U']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.101 lively=14.0
+     take 2: bad=4 [('بِيِبْعَت', ['dropped I*']), ('مَوَادّ', ['dropped A']), ('تِصَلَّح', ['I->O (unclear)', 'dropped A*']), ('بِيِعْمِل', ['dropped I*', 'I->A (unclear)'])] whisper=0.051 lively=12.8
+     take 3: bad=4 [('مَوَادّ', ['dropped A']), ('تِصَلَّح', ['I->U (unclear)']), ('بِيِعْمِل', ['dropped I*']), ('أَكَلَان', ['dropped A'])] whisper=0.303 lively=15.4
+     take 4: bad=5 [('بِيِبْعَت', ['dropped I*']), ('مَوَادّ', ['extra vowel U']), ('تِصَلَّح', ['I->U (unclear)', 'dropped A*']), ('بِيِعْمِل', ['dropped I*']), ('أَكَلَان', ['dropped A'])] whisper=0.118 lively=14.9
+     take 5: bad=4 [('بِيِبْعَت', ['dropped I*']), ('تِصَلَّح', ['I->O (unclear)']), ('وِدَه', ['dropped A']), ('أَكَلَان', ['dropped A'])] whisper=0.185 lively=13.9
+     take 6: bad=1 [('تِصَلَّح', ['dropped I*'])] whisper=0.084 lively=12.8
+     take 7: bad=2 [('تِصَلَّح', ['I->U (unclear)', 'dropped A*', 'dropped A*']), ('بِيِعْمِل', ['extra vowel A'])] whisper=0.051 lively=12.6
+     take 8: bad=4 [('تِصَلَّح', ['I->U (unclear)']), ('وِدَه', ['A->U']), ('بِيِعْمِل', ['dropped I*']), ('أَكَلَان', ['dropped A'])] whisper=0.118 lively=14.4
+   => BEST bad=1 [(3, 'تِصَلَّح', ['dropped I*'])] whisper=0.084 (8 takes)  <-- CHECK
+      say: الجسم بِيِبْعَت مَوَادّ تِصَلَّح الجِلْد. وِمِنْهَا الهستامين، وده بِيِعْمِل أَكَلَان.
+      heard: الجسم يبعد مواد تصلح الجلد ومنها الهستمين وده بيعمل أكلان
+      phones: i l ɡ ɪ s m y b iː b aː t m aʊ a d d u t s ɔ l h ɛ ɡ ɪ l t w u m ɪ n h ɛ l h ɪ s t a m iː n w u d a b iː m i l ɛ k a l ɛ n
+TOTAL dur 20.53 s | lines with vowel issues: 2 | worst whisper 0.191
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13465.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10831.99it/s]
+[0] E/Mariam: الجرح بيخف… بس هموت من الأكلان!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24276.30it/s]
+     take 1: bad=1 [('الأَكَلَان', ['A->I'])] whisper=0.138 lively=22.7
+     take 2: bad=3 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['dropped I']), ('الأَكَلَان', ['dropped A'])] whisper=0.144 lively=26.1
+     take 3: bad=1 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)'])] whisper=0.069 lively=19.0
+     take 4: bad=2 [('بِيْخِفّ', ['I->U (unclear)']), ('الأَكَلَان', ['A->I'])] whisper=0.564 lively=25.6
+     take 5: bad=1 [('الأَكَلَان', ['dropped A'])] whisper=0.178 lively=18.4
+     take 6: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)']), ('مِن', ['dropped I'])] whisper=0.213 lively=23.0
+     take 7: bad=3 [('الجَرْح', ['extra vowel A']), ('بِيْخِفّ', ['I->U (unclear)']), ('الأَكَلَان', ['dropped A'])] whisper=0.288 lively=21.4
+     take 8: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)']), ('مِن', ['dropped I'])] whisper=0.178 lively=19.6
+   => BEST bad=1 [(5, 'الأَكَلَان', ['A->I'])] whisper=0.138 (8 takes)  <-- CHECK
+      say: الجَرْح بِيْخِفّ. بَسّ هَمُوت مِن الأَكَلَان!
+      heard: الجرحة بيخف، بسها موت من الأكلان
+      phones: i ɡ a r h ɛ b i ɬ i f b a s a m u d m i l ʔ a k a l i n
+[2] P/Mohammed: الجسم بيبعت مواد للجلد… ومنها الهستامين، وده سبب الأكلان.
+     take 1: bad=2 [('مَوَادّ', ['dropped A']), ('وِدَه', ['dropped A'])] whisper=0.139 lively=15.0
+     take 2: bad=1 [('بِيِبْعَت', ['dropped I*'])] whisper=0.101 lively=13.3
+     take 3: bad=3 [('بِيِبْعَت', ['I->O (unclear)']), ('مَوَادّ', ['dropped A', 'extra vowel I']), ('لِلْجِلْد', ['extra vowel I'])] whisper=0.240 lively=12.1
+     take 4: bad=1 [('بِيِبْعَت', ['dropped I*'])] whisper=0.101 lively=14.9
+     take 5: bad=1 [('مَوَادّ', ['A->O', 'extra vowel Y'])] whisper=0.038 lively=13.6
+     take 6: bad=3 [('بِيِبْعَت', ['dropped I*']), ('لِلْجِلْد', ['I->A (unclear)']), ('الهِسْتَامِين', ['dropped A'])] whisper=0.101 lively=14.3
+     take 7: bad=2 [('بِيِبْعَت', ['dropped I*']), ('مَوَادّ', ['dropped A'])] whisper=0.163 lively=11.2
+     take 8: bad=2 [('بِيِبْعَت', ['dropped I*']), ('لِلْجِلْد', ['I->A (unclear)'])] whisper=0.038 lively=13.6
+   => BEST bad=1 [(1, 'بِيِبْعَت', ['dropped I*'])] whisper=0.101 (8 takes)  <-- CHECK
+      say: الجِسْم بيبعت مواد لِلْجِلْد. ومنها الهِسْتَامِين، وده سَبَب الأَكَلَان.
+      heard: الجسم يبعط مواد للجلد ومنها الهستمين وده سبب الأكلان
+      phones: e l ɡ ɪ s m y j b a t m a w a d l i l ɡ i l t u m ɪ n h e l h ɪ s t e m iː n w u d ɛ s a b ɛ b i l ɛ k ɛ l ɛ n
+TOTAL dur 20.11 s | lines with vowel issues: 2 | worst whisper 0.191
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13008.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11729.17it/s]
+[0] E/Mariam: الجرح بيخف… بس هموت من الأكلان!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49277.75it/s]
+     take 1: bad=1 [('الأَكَلَان', ['A->I'])] whisper=0.213 lively=22.5
+     take 2: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)']), ('الأَكَلَان', ['dropped A', 'extra vowel A'])] whisper=0.288 lively=17.5
+     take 3: bad=3 [('بِيْخِفّ', ['dropped I']), ('هَمُوت', ['interdental th/dh (not Egyptian)']), ('مِن', ['dropped I'])] whisper=0.564 lively=22.9
+     take 4: bad=1 [('الأَكَلَان', ['dropped A'])] whisper=0.144 lively=26.6
+     take 5: bad=2 [('بِيْخِفّ', ['interdental th/dh (not Egyptian)']), ('الأَكَلَان', ['extra vowel A'])] whisper=0.213 lively=24.5
+     take 6: bad=2 [('بِيْخِفّ', ['I->U (unclear)']), ('الأَكَلَان', ['dropped A'])] whisper=0.529 lively=25.5
+     take 7: bad=0 [] whisper=0.178 lively=25.1
+     take 8: bad=1 [('الأَكَلَان', ['extra vowel A'])] whisper=0.564 lively=28.0
+   => BEST bad=0 [] whisper=0.178 (8 takes)
+      say: الجَرْح بِيْخِفّ. بس هَمُوت مِن الأَكَلَان!
+      heard: قرح بيخيف بس هموت من الأكلان
+      phones: ɡ ɔ r h ɛ b iː ɬ i f b ɛ s a m u d m i n ə l ɛ k a l eː n
+[2] P/Mohammed: الجسم بيبعت مواد للجلد… ومنها الهستامين، وده سبب الأكلان.
+     take 1: bad=1 [('وِدَه', ['dropped A'])] whisper=0.158 lively=12.9
+     take 2: bad=1 [('بِيِبْعَت', ['extra vowel A'])] whisper=0.139 lively=14.0
+     take 3: bad=1 [('مَوَادّ', ['dropped A'])] whisper=0.038 lively=15.5
+     take 4: bad=4 [('بِيِبْعَت', ['dropped I*']), ('مَوَادّ', ['A->O']), ('لِلْجِلْد', ['I->A (unclear)']), ('الأَكَلَان', ['A->I'])] whisper=0.158 lively=13.5
+     take 5: bad=4 [('بِيِبْعَت', ['dropped I*']), ('مَوَادّ', ['dropped A']), ('لِلْجِلْد', ['I->A (unclear)']), ('الأَكَلَان', ['dropped A'])] whisper=0.101 lively=18.4
+     take 6: bad=3 [('مَوَادّ', ['dropped A']), ('لِلْجِلْد', ['I->E']), ('الأَكَلَان', ['A->I'])] whisper=0.077 lively=15.6
+     take 7: bad=2 [('لِلْجِلْد', ['extra vowel A']), ('الأَكَلَان', ['dropped A'])] whisper=0.177 lively=15.0
+     take 8: bad=2 [('بِيِبْعَت', ['dropped I*']), ('مَوَادّ', ['dropped A'])] whisper=0.101 lively=13.4
+   => BEST bad=1 [(2, 'مَوَادّ', ['dropped A'])] whisper=0.038 (8 takes)  <-- CHECK
+      say: الجسم بيبعت مواد لِلْجِلْد. وِمِنْهَا الهِسْتَامِين، وده سَبَب الأَكَلَان.
+      heard: الجسم بيبعط مواد للجلد ومنها الهستمين وده سبب الأكلان
+      phones: i l ɡ ɪ s m y b i b aː t n ɔ ɛ d l i l ɡ i l d w u m ɪ n h ɛ l h i s t ɛ m iː n u d ɛ s a b a b i l ɛ k a l eː n
+TOTAL dur 20.34 s | lines with vowel issues: 1 | worst whisper 0.191
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12401.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11181.02it/s]
+[2] P/Mohammed: الجسم بيبعت مواد للجلد… ومنها الهستامين، وده سبب الأكلان.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44625.85it/s]
+     take 1: bad=1 [('مَوَادّ', ['dropped A', 'extra vowel I'])] whisper=0.220 lively=13.3
+     take 2: bad=2 [('بِيِبْعَت', ['dropped I*']), ('لِلْجِلْد', ['dropped I'])] whisper=0.197 lively=12.9
+     take 3: bad=4 [('مَوَادّ', ['dropped A']), ('لِلْجِلْد', ['I->A (unclear)']), ('سَبَب', ['A->O']), ('الأَكَلَان', ['A->I'])] whisper=0.163 lively=17.1
+     take 4: bad=2 [('بِيِبْعَت', ['dropped I*']), ('لِلْجِلْد', ['I->A (unclear)'])] whisper=0.139 lively=13.7
+     take 5: bad=1 [('بِيِبْعَت', ['dropped I*'])] whisper=0.038 lively=16.1
+     take 6: bad=1 [('بِيِبْعَت', ['dropped I*'])] whisper=0.240 lively=12.7
+     take 7: bad=1 [('بِيِبْعَت', ['dropped I*'])] whisper=0.038 lively=15.1
+     take 8: bad=0 [] whisper=0.182 lively=13.7
+   => BEST bad=0 [] whisper=0.182 (8 takes)
+      say: الجسم بِيِبْعَت مَوَادّ لِلْجِلْد. ومنها الهِسْتَامِين، وده سَبَب الأَكَلَان.
+      heard: الجسم يبعط مودي للجلد ومنها الهستمين وده سبب الأكلان
+      phones: ɪ k ɡ ɪ s m y b iː b aː t m a w a d d i l ɪ l dʒ i l d uː m i n h a l h ɪ s t ɛ m iː n u d a s a b a b i l a k ɛ l ɛ n
+TOTAL dur 20.3 s | lines with vowel issues: 0 | worst whisper 0.191
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28907.90it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | الجرح@0.00 | بيخف@0.32 | بس@0.72 | هموت@1.10 | من@1.30 | الأكلان!@1.40
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | معناه@0.29 | إنه@0.59 | بيخف@0.83 | فعلًا.@1.35
+l2 cut 0.27s flow=tight nbad=0 pauses=0 | الجسم@0.00 | بيبعت@0.45 | مواد@0.99 | للجلد@1.35 | ومنها@2.01 | الهستامين،@2.57 | وده@3.25 | سبب@3.50 | الأكلان.@3.74
+l3 cut 0.04s flow=tight nbad=0 pauses=0 | وكمان@0.00 | الأعصاب@0.44 | الصغيرة@0.90 | بتنمو@1.42 | من@1.86 | جديد@1.94 | وبتبعت@2.42 | إشارات@3.20 | أكلان.@3.62
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | أهرش؟@0.39
+l5 cut 0.22s flow=live nbad=0 pauses=0 | لأ!@0.00 | الهرش@0.10 | بيفتح@0.78 | الجرح@1.18 | ويأخّر@1.54 | الخف.@1.96
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الجرح@0.24 | بيخف@0.58 | وأنا@0.96 | اللي@1.12 | بتعذب؟!@1.30
+[FS/FS-B16] 20.44s 1226 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B16/FS-B16.mp4

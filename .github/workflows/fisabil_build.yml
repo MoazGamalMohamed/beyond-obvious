@@ -1,0 +1,187 @@
+name: Fi Sabil - build episodes (voice, pronunciation gate, render)
+
+# Fi Sabil Al-Ilm (Arabic) ONLY. Builds the episodes listed in fisabil/build.json, one parallel job each:
+# Egyptian voice (VoiceTut) -> word-by-word pronunciation gate -> timing -> cartoon render -> cover + publish.json.
+# Posts nothing. Results are committed back to the same branch under fisabil/out/ and fisabil/vo/.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["fisabil/build.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# No run-level lock: a small priority run (e.g. the episodes due first) can go alongside a big one. The same
+# episode never builds twice at once (job-level group below), and build.json "parallel" caps runner use so the
+# other brands' posting crons always find a free runner (account limit: 20 concurrent jobs).
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      codes: ${{ steps.p.outputs.codes }}
+      mode: ${{ steps.p.outputs.mode }}
+      parallel: ${{ steps.p.outputs.parallel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # branch head when the job starts (a queued run sees the latest takes)
+          filter: blob:none
+          sparse-checkout: fisabil/build.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: |
+          echo "codes=$(jq -c .episodes fisabil/build.json)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(jq -r '.mode // "fix"' fisabil/build.json)" >> "$GITHUB_OUTPUT"
+          echo "parallel=$(jq -r '.parallel // 16' fisabil/build.json)" >> "$GITHUB_OUTPUT"
+
+  models:
+    # Download the models ONCE into the Actions cache; the parallel build jobs then run fully offline
+    # (14 jobs calling the Hugging Face API at once hit its anonymous rate limit: HTTP 429).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: fisabil
+      - id: c
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: fs-hf-v2
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: fisabil/constraints.txt
+      - if: steps.c.outputs.cache-hit != 'true'
+        name: Download models
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libcairo2-dev pkg-config
+          pip install -q -r fisabil/requirements.txt -c fisabil/constraints.txt \
+            --extra-index-url https://download.pytorch.org/whl/cpu
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          for repo in ("mohammedaly22/VoiceTut-TTS", "bosonai/higgs-audio-v2-tokenizer",
+                       "facebook/wav2vec2-lv-60-espeak-cv-ft", "Systran/faster-whisper-small"):
+              print(repo, snapshot_download(repo), flush=True)
+          from voicetut_tts import VoiceTutTTS
+          VoiceTutTTS.from_pretrained(device="cpu", dtype="float32", language="arz")
+          from faster_whisper import WhisperModel
+          WhisperModel("small", device="cpu", compute_type="int8")
+          PY
+
+  build:
+    needs: [plan, models]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency:
+      group: fisabil-ep-${{ github.ref }}-${{ matrix.code }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJson(needs.plan.outputs.parallel) }}   # leave runners free for the posting crons
+      matrix:
+        code: ${{ fromJson(needs.plan.outputs.codes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Branch head when the job starts, not the commit that queued the run: a run queued behind another
+          # then picks up the takes that run saved, so the fix path re-voices only the lines still rejected.
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout: fisabil
+      - name: System packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: fisabil/constraints.txt
+      - name: Python packages
+        run: |
+          pip install -q -r fisabil/requirements.txt -c fisabil/constraints.txt \
+            --extra-index-url https://download.pytorch.org/whl/cpu
+          python -c "import PIL.features as f; assert f.check('raqm'), 'Pillow without raqm: Arabic would not shape'"
+      - name: Models from the cache (VoiceTut, Whisper small, wav2vec2 phonemes)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface
+          key: fs-hf-v2
+          fail-on-cache-miss: true
+      - name: Build ${{ matrix.code }}
+        working-directory: fisabil
+        env:
+          FS_STAGE: ""
+          FS_MUSIC: ${{ github.workspace }}/fisabil/music
+          WK: "4"
+          FS_ROUNDS: "3"     # runner time is free: one more voicing round (with the hamza alternates) before giving up
+          PYTHONUNBUFFERED: "1"
+          HF_HUB_OFFLINE: "1"
+        run: |
+          set -o pipefail
+          mkdir -p out
+          python -I fs_make.py "${{ matrix.code }}" "${{ needs.plan.outputs.mode }}" 2>&1 | tee "out/${{ matrix.code }}.console.txt"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fs-${{ matrix.code }}
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            fisabil/vo/${{ matrix.code }}*
+            fisabil/out/${{ matrix.code }}/
+            fisabil/out/${{ matrix.code }}.log
+            fisabil/out/${{ matrix.code }}.console.txt
+      - name: Commit this episode's results to the branch
+        # as soon as the episode is done (not at the end of the run): a later run sees its takes at once
+        if: always()
+        run: |
+          git config user.name "fisabil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          rm -f fisabil/vo/${{ matrix.code }}_*.wav.c*.wav   # candidate takes left behind by a cancelled job
+          # one path at a time: a single missing path (no out/<code>/ when the gate stops the render) makes
+          # `git add` stage NOTHING, which silently lost the takes of every failed episode before 2026-12-06 14:30Z
+          for p in fisabil/vo/${{ matrix.code }}* fisabil/out/${{ matrix.code }} fisabil/out/${{ matrix.code }}.log \
+                   fisabil/out/${{ matrix.code }}.console.txt; do [ -e "$p" ] && git add -A "$p" || true; done
+          git commit -q -m "fisabil ${{ matrix.code }} results (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
+          git status --short | grep -v '^??' | head -5 || true   # any other tracked file the build touched (it once blocked the pull)
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $(( i * 4 + RANDOM % 7 ))
+          done
+          echo "push failed (results are still in the run's artifacts)"; exit 1
+
+  save:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: fisabil
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fs-*
+          merge-multiple: true
+          path: fisabil
+      - name: Commit results to the branch
+        run: |
+          git config user.name "fisabil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A fisabil/vo fisabil/out
+          git commit -q -m "fisabil build results (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
+          # Backstop only: each build job already pushed its own results. On a clash keep the branch's (newer)
+          # version (-X ours = upstream during a rebase), so a later re-run of the same episode is never overwritten.
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X ours origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "backstop push skipped (build jobs already pushed; results stay in the run's artifacts)"; exit 0

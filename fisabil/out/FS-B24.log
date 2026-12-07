@@ -1,0 +1,182 @@
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7957.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5476.57it/s]
+[0] E/Mariam: ريحة المطر دي تجنن!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37853.28it/s]
+     take 1: bad=2 [('المَطَر', ['dropped A*']), ('تِجَنِّن', ['dropped I'])] whisper=0.000 lively=18.5
+     take 2: bad=2 [('المَطَر', ['dropped A*']), ('تِجَنِّن', ['dropped I', 'I->A (unclear)'])] whisper=0.118 lively=19.6
+     take 3: bad=1 [('تِجَنِّن', ['I->A (unclear)'])] whisper=0.268 lively=19.2
+     take 4: bad=2 [('المَطَر', ['dropped A*']), ('تِجَنِّن', ['dropped I'])] whisper=0.176 lively=22.9
+     take 5: bad=1 [('تِجَنِّن', ['I->A (unclear)'])] whisper=0.000 lively=23.1
+     take 6: bad=2 [('المَطَر', ['dropped A*']), ('تِجَنِّن', ['dropped I'])] whisper=0.235 lively=24.2
+     take 7: bad=0 [] whisper=0.059 lively=17.7
+     take 8: bad=0 [] whisper=0.000 lively=23.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: ريحة المَطَر دِي تِجَنِّن!
+      heard: ريحة المطر دي تجنن
+      phones: r iː ħ e t e l m a t a r d i t i ɡ a n m ə n
+[1] P/Mohammed: دي مادة بتطلعها بكتيريا في التراب… والمطر بيطيّرها في الهوا.
+     take 1: bad=1 [('بِتْطَلَّعْهَا', ['I->U (unclear)'])] whisper=0.229 lively=15.5
+     take 2: bad=1 [('بِتْطَلَّعْهَا', ['I->A (unclear)'])] whisper=0.193 lively=14.3
+     take 3: bad=2 [('بِتْطَلَّعْهَا', ['extra vowel U']), ('بَكْتِيرْيَا', ['A->I'])] whisper=0.289 lively=16.9
+     take 4: bad=3 [('بِتْطَلَّعْهَا', ['I->A (unclear)']), ('بَكْتِيرْيَا', ['A->I']), ('وِالمَطَر', ['A->U'])] whisper=0.186 lively=16.8
+     take 5: bad=4 [('بِتْطَلَّعْهَا', ['I->U (unclear)']), ('بَكْتِيرْيَا', ['A->I', 'extra vowel I']), ('وِالمَطَر', ['dropped A*']), ('بِيْطَيَّرْهَا', ['I->J (vowel heard as consonant)'])] whisper=0.361 lively=13.4
+     take 6: bad=2 [('بَكْتِيرْيَا', ['A->I']), ('بِيْطَيَّرْهَا', ['A->U', 'dropped A*'])] whisper=0.211 lively=15.4
+     take 7: bad=1 [('بِتْطَلَّعْهَا', ['extra vowel O'])] whisper=0.271 lively=16.6
+     take 8: bad=1 [('بَكْتِيرْيَا', ['A->I'])] whisper=0.229 lively=16.4
+   => BEST bad=1 [(2, 'بِتْطَلَّعْهَا', ['I->A (unclear)'])] whisper=0.193 (8 takes)  <-- CHECK
+      say: دِي مَادَّة بتطلعها بَكْتِيرْيَا فِي التُّرَاب. وِالمَطَر بِيْطَيَّرْهَا فِي الهَوَا.
+      heard: دي مدى بالطلعها بكتيريا في الطراب والمطر بيطيرها في الهوة
+      phones: d iː m e d d e b a tː a l l aː h a b a k t i r j a f a t u r oː b w a l m oː t ɔ r b i t a j a r h a f i l h a a
+[2] E/Mariam: بكتيريا؟! وأنا بشمها بمزاج كده؟
+     take 1: bad=1 [('بَكْتِيرْيَا', ['dropped I'])] whisper=0.543 lively=25.2
+     take 2: bad=1 [('بَكْتِيرْيَا', ['A->I'])] whisper=0.071 lively=18.0
+     take 3: bad=0 [] whisper=0.146 lively=25.0
+     take 4: bad=0 [] whisper=0.254 lively=24.9
+     take 5: bad=0 [] whisper=0.182 lively=14.1
+   => BEST bad=0 [] whisper=0.146 (5 takes)
+      say: بَكْتِيرْيَا؟ وأنا بَشِمَّهَا بِمَزَاج كِدَه؟
+      heard: بكتيريا وأنا بشمها بمزاكدة
+      phones: b a k t i r i w a n a b a ʃ ə m m a b i m a z a k i d a
+[3] P/Mohammed: ومناخيرك حساسة ليها أوي… تشمها حتى لو نقطة واحدة منها في حمام سباحة كبير.
+     take 1: bad=2 [('تِشِمَّهَا', ['dropped I', 'dropped I']), ('نُقْطَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.014 lively=14.1
+     take 2: bad=1 [('تِشِمَّهَا', ['dropped I', 'dropped I'])] whisper=0.086 lively=15.0
+     take 3: bad=2 [('تِشِمَّهَا', ['dropped I']), ('حَمَّام', ['dropped A'])] whisper=0.115 lively=13.3
+     take 4: bad=2 [('تِشِمَّهَا', ['dropped I', 'I->U (unclear)', 'A->U']), ('حَمَّام', ['dropped A'])] whisper=0.070 lively=14.3
+     take 5: bad=1 [('تِشِمَّهَا', ['dropped I', 'I->U (unclear)'])] whisper=0.145 lively=12.2
+     take 6: bad=2 [('وِمَنَاخِيرَك', ['dropped A*']), ('تِشِمَّهَا', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.145 lively=13.9
+     take 7: bad=3 [('وِمَنَاخِيرَك', ['dropped A*', 'dropped A*']), ('تِشِمَّهَا', ['dropped I']), ('حَمَّام', ['dropped A'])] whisper=0.072 lively=13.0
+     take 8: bad=2 [('تِشِمَّهَا', ['I->U (unclear)']), ('حَتَّى', ['dropped A'])] whisper=0.145 lively=11.5
+   => BEST bad=1 [(4, 'تِشِمَّهَا', ['dropped I', 'dropped I'])] whisper=0.086 (8 takes)  <-- CHECK
+      say: وِمَنَاخِيرَك حَسَّاسَة لِيهَا أَوِي. تشمها حَتَّى لَو نقطة وَاحْدَة مِنْهَا فِي حَمَّام سِبَاحَة كِبِير.
+      heard: ومن خيرك حساس لها أوي تشمها حتى لو نقطة واحدة منها في حمام سبحة كبير
+      phones: w i m e n e f iː r a k a s s e s a l i h a aʊ d ʃ m m a h a ħ a t a l aʊ n uː t ɑ w a ħ a d a m i n h a f iː ħ a m m e m s i b a ħ a k i b iː r
+[4] P/Mohammed: يعني مناخيرك في الريحة دي… أشطر من سمك القرش في ريحة الدم.
+     take 1: bad=2 [('القِرْش', ['dropped I']), ('الدَّمّ', ['extra vowel e'])] whisper=0.000 lively=15.7
+     take 2: bad=2 [('القِرْش', ['dropped I']), ('الدَّمّ', ['extra vowel e'])] whisper=0.018 lively=15.6
+     take 3: bad=1 [('القِرْش', ['dropped I'])] whisper=0.068 lively=17.1
+     take 4: bad=1 [('الدَّمّ', ['extra vowel I'])] whisper=0.000 lively=16.1
+     take 5: bad=1 [('الدَّمّ', ['extra vowel e'])] whisper=0.000 lively=18.2
+     take 6: bad=1 [('الدَّمّ', ['extra vowel I'])] whisper=0.036 lively=17.7
+     take 7: bad=2 [('سَمَك', ['dropped A']), ('الدَّمّ', ['extra vowel e'])] whisper=0.000 lively=16.5
+     take 8: bad=3 [('يَعْنِي', ['extra vowel A']), ('سَمَك', ['A->O']), ('القِرْش', ['MSA q (Egyptian says a glottal stop)', 'dropped I'])] whisper=0.000 lively=13.4
+   => BEST bad=1 [(11, 'الدَّمّ', ['extra vowel e'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي مَنَاخِيرَك فِي الرِّيحَة دِي. أَشْطَر مِن سَمَك الأِرْش فِي رِيحَة الدم.
+      heard: يعني مناخيرك في الريحة دي أشطر من سمك الإرش في ريحة الدم
+      phones: j aː n iː m e n e x iː r ə k f e r r iː h a d iː ɑ ʃ t o r m i n s a m ɛ k l ɪ r ʃ y f r iː h e t e d e m
+[5] E/Mariam: يعني أنا أحسن من القرش في حاجة… أخيرًا!
+     take 1: bad=2 [('أَحْسَن', ['dropped A']), ('أَخِيرًا', ['dropped A*'])] whisper=0.000 lively=26.4
+     take 2: bad=4 [('أَحْسَن', ['dropped A']), ('القِرْش', ['dropped I', 'extra vowel A']), ('فِي', ['interdental th/dh (not Egyptian)']), ('أَخِيرًا', ['dropped A*'])] whisper=0.028 lively=18.2
+     take 3: bad=1 [('أَحْسَن', ['dropped A'])] whisper=0.028 lively=23.7
+     take 4: bad=2 [('مِن', ['dropped I']), ('أَخِيرًا', ['dropped A*'])] whisper=0.325 lively=23.8
+     take 5: bad=2 [('القِرْش', ['dropped I']), ('أَخِيرًا', ['dropped A*'])] whisper=0.083 lively=21.9
+     take 6: bad=2 [('أَحْسَن', ['dropped A']), ('أَخِيرًا', ['dropped A*', 'dropped A*'])] whisper=0.083 lively=24.9
+     take 7: bad=2 [('أَحْسَن', ['dropped A']), ('أَخِيرًا', ['dropped A*'])] whisper=0.056 lively=20.0
+     take 8: bad=1 [('أَحْسَن', ['dropped A'])] whisper=0.056 lively=24.9
+   => BEST bad=1 [(2, 'أَحْسَن', ['dropped A'])] whisper=0.056 (8 takes)  <-- CHECK
+      say: يَعْنِي أَنَا أَحْسَن من الءِرْش في حَاجَة. أَخِيرًا!
+      heard: يعني أنا أحسن من الإرشاف حاجة أخيرا
+      phones: j aː n iː ʔ a n a ħ s a m ə n i l ʔ i r ʃ i f h ɛ ɡ b a χ iː r a n
+TOTAL dur 22.17 s | lines with vowel issues: 4 | worst whisper 0.193
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6334.98it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5563.19it/s]
+[1] P/Mohammed: دي مادة بتطلعها بكتيريا في التراب… والمطر بيطيّرها في الهوا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31449.68it/s]
+     take 1: bad=2 [('بِتْطَلَّعْهَا', ['I->A (unclear)']), ('الهَوَا', ['dropped A'])] whisper=0.168 lively=12.6
+     take 2: bad=2 [('بِتْطَلَّعْهَا', ['extra vowel O']), ('بِيْطَيَّرْهَا', ['dropped I'])] whisper=0.096 lively=14.3
+     take 3: bad=4 [('بِتْطَلَّعْهَا', ['I->U (unclear)']), ('بَكْتِيرْيَا', ['A->I']), ('وِالمَطَر', ['dropped A*']), ('بِيْطَيَّرْهَا', ['dropped I', 'dropped A*', 'dropped A*'])] whisper=0.246 lively=16.9
+     take 4: bad=4 [('بِتْطَلَّعْهَا', ['I->U (unclear)']), ('بَكْتِيرْيَا', ['A->I']), ('وِالمَطَر', ['dropped A*']), ('بِيْطَيَّرْهَا', ['A->U', 'dropped A*'])] whisper=0.289 lively=12.7
+     take 5: bad=3 [('بِتْطَلَّعْهَا', ['I->U (unclear)']), ('بَكْتِيرْيَا', ['A->I']), ('بِيْطَيَّرْهَا', ['A->U', 'dropped A*'])] whisper=0.229 lively=14.8
+     take 6: bad=1 [('بَكْتِيرْيَا', ['A->I', 'extra vowel I'])] whisper=0.150 lively=12.7
+     take 7: bad=0 [] whisper=0.325 lively=14.2
+     take 8: bad=0 [] whisper=0.282 lively=14.3
+   => BEST bad=0 [] whisper=0.282 (8 takes)  <-- CHECK
+      say: دِي مَادَّة بتطلعها بَكْتِيرْيَا فِي التُّرَاب. وِالمَطَر بِيْطَيَّرْهَا فِي الهوا.
+      heard: دي مدب الطلاح بكتيرية في الطراب والمطر بطيرها في الهوة
+      phones: d iː m e d d e b tː a l a h a b a k t i r i e f i t u r oː b w u l m o t a r b i t o j ɔ r h ɛ f i l h aʊ
+[3] P/Mohammed: ومناخيرك حساسة ليها أوي… تشمها حتى لو نقطة واحدة منها في حمام سباحة كبير.
+     take 1: bad=2 [('نُقْطَة', ['MSA q (Egyptian says a glottal stop)']), ('حَمَّام', ['dropped A'])] whisper=0.028 lively=12.7
+     take 2: bad=0 [] whisper=0.115 lively=15.3
+     take 3: bad=2 [('تِشِمَّهَا', ['dropped I']), ('حَمَّام', ['dropped A'])] whisper=0.072 lively=35.0
+     take 4: bad=2 [('تِشِمَّهَا', ['A->U']), ('حَمَّام', ['dropped A'])] whisper=0.145 lively=18.6
+     take 5: bad=1 [('حَمَّام', ['dropped A'])] whisper=0.159 lively=12.6
+     take 6: bad=1 [('تِشِمَّهَا', ['I->A (unclear)'])] whisper=0.070 lively=13.4
+     take 7: bad=3 [('وِمَنَاخِيرَك', ['dropped A*']), ('تِشِمَّهَا', ['dropped I', 'dropped I']), ('حَتَّى', ['dropped A'])] whisper=0.070 lively=14.3
+     take 8: bad=2 [('وِمَنَاخِيرَك', ['dropped A*']), ('تِشِمَّهَا', ['dropped I', 'dropped I'])] whisper=0.175 lively=13.7
+   => BEST bad=0 [] whisper=0.115 (8 takes)
+      say: وِمَنَاخِيرَك حَسَّاسَة لِيهَا أَوِي. تِشِمَّهَا حَتَّى لَو نقطة وَاحْدَة مِنْهَا فِي حمام سِبَاحَة كِبِير.
+      heard: ويمناخيرك حساسة لها قوي تشمع حتى لو نقطة واحدة منها في حمام السباحة كبير
+      phones: w iː m a n e x iː r a k ħ a s s eː s a l i h a ʔ aʊ i d i ʃ i m aː h ħ a t a l a u n uː t̪ a w a ħ d a m i n h a f i ħ a m m eː m s i b eː ħ a k i b iː r
+[4] P/Mohammed: يعني مناخيرك في الريحة دي… أشطر من سمك القرش في ريحة الدم.
+     take 1: bad=1 [('القِرْش', ['MSA q (Egyptian says a glottal stop)', 'dropped I'])] whisper=0.000 lively=15.5
+     take 2: bad=2 [('مَنَاخِيرَك', ['dropped A*']), ('القِرْش', ['MSA q (Egyptian says a glottal stop)', 'dropped I'])] whisper=0.018 lively=15.2
+     take 3: bad=2 [('مَنَاخِيرَك', ['A->U']), ('القِرْش', ['dropped I'])] whisper=0.104 lively=13.6
+     take 4: bad=3 [('مَنَاخِيرَك', ['A->I', 'dropped A*']), ('القِرْش', ['extra vowel A']), ('الدَّمّ', ['extra vowel I'])] whisper=0.068 lively=13.4
+     take 5: bad=3 [('مَنَاخِيرَك', ['A->U']), ('القِرْش', ['dropped I']), ('الدَّمّ', ['extra vowel e'])] whisper=0.018 lively=15.1
+     take 6: bad=1 [('القِرْش', ['MSA q (Egyptian says a glottal stop)', 'I->O (unclear)'])] whisper=0.018 lively=15.9
+     take 7: bad=0 [] whisper=0.000 lively=14.7
+     take 8: bad=0 [] whisper=0.018 lively=15.7
+   => BEST bad=0 [] whisper=0.018 (8 takes)
+      say: يَعْنِي مَنَاخِيرَك فِي الرِّيحَة دِي. أَشْطَر مِن سمك الءِرْش في رِيحَة الدَّمّ.
+      heard: يعني مناخيرك في الريحة دي أشتر من سمك الإرش في ريحة الدم
+      phones: j aː n iː m e n e x iː r a k f a r iː h a d i a ʃ t o r m i n s a m a k i l i r ʃ f e r iː h e t d a m
+[5] E/Mariam: يعني أنا أحسن من القرش في حاجة… أخيرًا!
+     take 1: bad=2 [('أَحْسَن', ['dropped A']), ('القِرْش', ['dropped I'])] whisper=0.056 lively=25.9
+     take 2: bad=1 [('القِرْش', ['dropped I'])] whisper=0.028 lively=20.6
+     take 3: bad=0 [] whisper=0.111 lively=22.6
+     take 4: bad=1 [('القِرْش', ['dropped I'])] whisper=0.056 lively=18.3
+     take 5: bad=2 [('أَحْسَن', ['dropped A']), ('أَخِيرًا', ['dropped A*'])] whisper=0.056 lively=15.1
+     take 6: bad=1 [('أَخِيرًا', ['dropped A*'])] whisper=0.000 lively=22.8
+     take 7: bad=1 [('أَخِيرًا', ['dropped A*', 'A->U'])] whisper=0.242 lively=20.6
+     take 8: bad=1 [('أَخِيرًا', ['dropped A*'])] whisper=0.056 lively=24.5
+   => BEST bad=0 [] whisper=0.111 (8 takes)
+      say: يَعْنِي أَنَا أحسن من الءِرْش في حَاجَة. أَخِيرًا!
+      heard: ياغني أنا أحسن من الإرشاف حاجة أخيرا
+      phones: j a ɣ n iː ʔ a n ʔ a ħ s a m i a l ʔ i r ʃ f ħ eː ɡ a a x iː r o n
+TOTAL dur 21.97 s | lines with vowel issues: 0 | worst whisper 0.282
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5823.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5375.00it/s]
+[1] P/Mohammed: دي مادة بتطلعها بكتيريا في التراب… والمطر بيطيّرها في الهوا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35862.49it/s]
+     take 1: bad=1 [('بِتْطَلَّعْهَا', ['I->A (unclear)'])] whisper=0.168 lively=13.5
+     take 2: bad=1 [('بِتْطَلَّعْهَا', ['I->A (unclear)'])] whisper=0.204 lively=12.2
+     take 3: bad=2 [('بَكْتِيرْيَا', ['A->I']), ('بِيْطَيَّرْهَا', ['dropped I'])] whisper=0.289 lively=13.2
+     take 4: bad=3 [('بِتْطَلَّعْهَا', ['extra vowel U']), ('بَكْتِيرْيَا', ['extra vowel I']), ('بِيْطَيَّرْهَا', ['A->U', 'A->U', 'extra vowel O'])] whisper=0.271 lively=13.3
+     take 5: bad=1 [('التُّرَاب', ['dropped U'])] whisper=0.307 lively=12.6
+     take 6: bad=2 [('بِتْطَلَّعْهَا', ['extra vowel O']), ('وِالمَطَر', ['dropped A*'])] whisper=0.054 lively=14.8
+     take 7: bad=1 [('بَكْتِيرْيَا', ['A->I'])] whisper=0.168 lively=14.2
+     take 8: bad=2 [('بِتْطَلَّعْهَا', ['I->A (unclear)']), ('بِيْطَيَّرْهَا', ['A->U', 'dropped A*'])] whisper=0.264 lively=14.4
+   => BEST bad=1 [(3, 'بَكْتِيرْيَا', ['A->I'])] whisper=0.168 (8 takes)  <-- CHECK
+      say: دِي مادة بِتْطَلَّعْهَا بكتيريا في التُّرَاب. وِالمَطَر بيطيرها فِي الهَوَا.
+      heard: دي مده بطلعها بكتيرية في الطراب والمطر بيترها في الهوة
+      phones: d iː m a d d a b tː a n l a h a v i k t i r iː a f e t u r oː b w u l m ɔ t a r b iː t o r o h a f i l h aʊ
+TOTAL dur 21.77 s | lines with vowel issues: 1 | worst whisper 0.168
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 41192.88it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13039.08it/s]
+[1] P/Mohammed: بكتيريا في التراب بتطلّع مادة… والمطر بيطيّرها في الهوا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28002.97it/s]
+     take 1: bad=2 [('بِتْطَلَّع', ['I->U (unclear)']), ('بِيْطَيَّرْهَا', ['dropped I'])] whisper=0.141 lively=16.5
+     take 2: bad=2 [('بِتْطَلَّع', ['dropped A*', 'extra vowel U']), ('بِيْطَيَّرْهَا', ['dropped A*'])] whisper=0.180 lively=16.0
+     take 3: bad=0 [] whisper=0.203 lively=16.7
+     take 4: bad=1 [('وِالمَطَر', ['dropped A*'])] whisper=0.098 lively=19.5
+     take 5: bad=3 [('بَكْتِيرْيَا', ['extra vowel I']), ('بِتْطَلَّع', ['I->U (unclear)']), ('الهَوَا', ['dropped A'])] whisper=0.141 lively=15.8
+     take 6: bad=1 [('بَكْتِيرْيَا', ['A->I', 'extra vowel I'])] whisper=0.200 lively=15.8
+     take 7: bad=1 [('بِتْطَلَّع', ['dropped A*', 'extra vowel U'])] whisper=0.039 lively=18.9
+     take 8: bad=0 [] whisper=0.161 lively=13.7
+   => BEST bad=0 [] whisper=0.161 (8 takes)
+      say: بَكْتِرْيَا فِي التراب بِتْطَلَّع مادة. وِالمَطَر بِيْطَيَّرْهَا فِي الهوا.
+      heard: بكتيرية في التراب الطلع مده والمطر بطيرها في الهوة
+      phones: b a k t i r j a f a t u r oː b b t̪ a l l aː m e d e w u a l m ɔ t a r b i t a j ɔ r h a f i l h a
+TOTAL dur 21.48 s | lines with vowel issues: 0 | worst whisper 0.161
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32461.16it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ريحة@0.00 | المطر@0.42 | دي@0.84 | تجنن!@1.02
+l1 cut 0.36s flow=live nbad=0 pauses=0 | بكتيريا@0.00 | في@0.56 | التراب@0.66 | بتطلّع@1.08 | مادة@1.55 | والمطر@2.03 | بيطيّرها@2.74 | في@3.22 | الهوا.@3.32
+l2 cut 0.00s flow=live nbad=0 pauses=0 | بكتيريا؟!@0.00 | وأنا@0.00 | بشمها@0.85 | بمزاج@1.21 | كده؟@1.77
+l3 cut 0.21s flow=live nbad=0 pauses=0 | ومناخيرك@0.00 | حساسة@0.71 | ليها@1.25 | أوي@1.43 | تشمها@1.75 | حتى@2.50 | لو@2.84 | نقطة@3.02 | واحدة@3.42 | منها@3.74 | في@4.06 | حمام@4.22 | سباحة@4.62 | كبير.@5.24
+l4 cut 0.39s flow=live nbad=0 pauses=0 | يعني@0.00 | مناخيرك@0.38 | في@0.90 | الريحة@1.00 | دي@1.32 | أشطر@1.37 | من@1.75 | سمك@1.89 | القرش@2.29 | في@2.81 | ريحة@3.01 | الدم.@3.37
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | أنا@0.54 | أحسن@0.70 | من@1.02 | القرش@1.10 | في@1.46 | حاجة@1.46 | أخيرًا!@1.84
+[FS/FS-B24] 21.84s 1310 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B24/FS-B24.mp4

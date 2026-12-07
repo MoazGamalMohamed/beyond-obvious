@@ -1,0 +1,20 @@
+# Fi Sabil build (CPU). Installed with: pip install -r requirements.txt -c constraints.txt
+#   --extra-index-url https://download.pytorch.org/whl/cpu
+# constraints.txt = the exact versions of the machine the pipeline was tuned on (pip freeze), so CI hears and
+# renders exactly the same way.
+torch==2.6.0+cpu
+torchaudio==2.6.0+cpu
+transformers
+accelerate
+huggingface_hub
+voicetut-tts
+omnivoice
+faster-whisper
+librosa
+praat-parselmouth
+pycairo
+pyloudnorm
+soundfile
+pillow
+numpy
+scipy
