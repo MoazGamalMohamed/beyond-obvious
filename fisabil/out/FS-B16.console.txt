@@ -1,1 +1,31 @@
-[FS-B16] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
+[FS-B16] check OK (7 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46001.83it/s]
+[FS-B16] re-voicing only lines [0, 5]
+  $ fisabil_vo.py FS-B16 8 0,5
+   line 0 E: vowels [[0, 'الجَرْح', ['article il- not said (ال dropped)']], [1, 'بِيْخِفّ', ['interdental th/dh (not Egyptian)', 'dropped I']], [3, 'بِيَاكُلْنِي', ['dropped I', 'U->I (unclear)']]] | words 0.04 | lively 25.6 | 2.04s
+   line 1 P: vowels OK | words 0.0 | lively 15.8 | 1.9s
+   line 2 P: vowels OK | words 0.019 | lively 13.7 | 4.41s
+   line 3 P: vowels OK | words 0.018 | lively 16.9 | 4.97s
+   line 4 E: vowels OK | words 0.0 | lively 19.6 | 1.1s
+   line 5 P: vowels [[1, 'الهَرْش', ['article l not said (ال dropped)']]] | words 0.032 | lively 15.0 | 2.9s
+   line 6 E: vowels OK | words 0.0 | lively 18.4 | 1.99s
+[FS-B16] lines [0, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B16 8 0,5
+   line 0 E: vowels [[3, 'بِيَاكُلْنِي', ['dropped I']]] | words 0.04 | lively 21.8 | 2.02s
+   line 1 P: vowels OK | words 0.0 | lively 15.8 | 1.9s
+   line 2 P: vowels OK | words 0.019 | lively 13.7 | 4.41s
+   line 3 P: vowels OK | words 0.018 | lively 16.9 | 4.97s
+   line 4 E: vowels OK | words 0.0 | lively 19.6 | 1.1s
+   line 5 P: vowels [[1, 'الهَرْش', ['article l not said (ال dropped)']]] | words 0.032 | lively 14.6 | 2.91s
+   line 6 E: vowels OK | words 0.0 | lively 18.4 | 1.99s
+[FS-B16] lines [0, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B16 8 0,5
+   line 0 E: vowels [[1, 'بِيْخِفّ', ['interdental th/dh (not Egyptian)']], [3, 'بِيَاكُلْنِي', ['dropped I']]] | words 0.0 | lively 21.4 | 2.04s
+   line 1 P: vowels OK | words 0.0 | lively 15.8 | 1.9s
+   line 2 P: vowels OK | words 0.019 | lively 13.7 | 4.41s
+   line 3 P: vowels OK | words 0.018 | lively 16.9 | 4.97s
+   line 4 E: vowels OK | words 0.0 | lively 19.6 | 1.1s
+   line 5 P: vowels [[1, 'الهَرْش', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']], [2, 'بِيْبَوَّظ', ['dropped A*']]] | words 0.129 | lively 20.4 | 2.92s
+   line 6 E: vowels OK | words 0.0 | lively 18.4 | 1.99s
+[FS-B16] lines [0, 5] not clean yet -> stop
+[FS-B16] lines [0, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B16 fix
