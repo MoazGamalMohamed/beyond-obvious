@@ -60,6 +60,12 @@ jobs:
           curl -sSL -o voices-v1.0.bin  $base/voices-v1.0.bin
           ls -la
 
+      - name: Fetch real photos (hybrid beats; idempotent, cached ones are kept)
+        working-directory: studio_longform
+        run: |
+          python fetch_toon_media.py || echo "photo fetch had misses; those beats fall back to the cartoon scene"
+          echo "--- media cache ---"; ls -la assets/media/*.jpg | wc -l
+
       - name: Render cartoon prototype
         working-directory: studio_longform
         env:

@@ -19,7 +19,8 @@ from lf_core import W, H, FPS, SR, clamp, prog, ease, ease_out, lerp
 
 VOICE = os.environ.get("LF_VOICE", "bm_george")
 SPEED = float(os.environ.get("LF_SPEED", "0.95"))
-GAP, CH_GAP, XFADE = 0.45, 1.3, 0.4
+# snappy, viral-style pacing: short gaps + a fast cut with a quick scale-punch
+GAP, CH_GAP, XFADE, PUNCH = 0.22, 0.75, 0.16, 0.22
 OUT = os.path.join(core.ROOT, "out")
 SLUG = "WhatIfLab_Cartoon_Prototype"
 
@@ -39,7 +40,8 @@ SCRIPT = [
     S("cold", "t_title", "", card="WHAT IF LAB", sub="If Every Human Vanished Tonight", hold=3.0),
 
     S("cold", "t_city", "Right now, as you watch this, eight billion people are alive, and our cities glow across the whole planet.",
-      sky="night", lit=1.0, title="8 BILLION", label="TONIGHT"),
+      sky="night", lit=1.0, photo="city skyline at night glowing lights", src="stock",
+      title="8 BILLION", label="TONIGHT"),
 
     S("cold", "t_vanish", "Now imagine that, in a single instant, every last one of them simply vanishes. No bodies, no warning. Just gone.",
       sky="dusk", anim={"vanish": (0.0, 1.0)}, title="EVERYONE VANISHES", title_top=True),
@@ -53,13 +55,14 @@ SCRIPT = [
 
     S("year", "t_city", "But nature does not wait. Vines swallow the streets, and forests push up through the cracking concrete.",
       sky="green", lit=0.0, anim={"green": (0.0, 0.95), "decay": (0.2, 0.55)},
+      photo="abandoned building overgrown with plants", src="stock",
       title="NATURE TAKES OVER", label="YEARS LATER"),
 
     S("deep", "t_strata", "Fast forward a million years. Almost everything we ever built has been crushed into a single, thin layer in the rock.",
       sky="green", title="ONE THIN LINE", sub="everything we made", arrow_anth=True),
 
     S("payoff", "t_space", "And yet one thing outlives it all. Out in the dark, the Voyager probes drift on, carrying a golden record of who we were.",
-      title="LONGER THAN THE SUN"),
+      photo="Voyager space probe spacecraft", src="nasa", title="LONGER THAN THE SUN"),
 
     S("payoff", "t_space", "Long after the Sun itself has burned out, that quiet little record will still be the last proof that we were ever here.",
       photo="voyager golden record", title="WE WERE HERE", chime=True),
@@ -194,11 +197,17 @@ def frames(segs, total, nframes):
         sx.set_operator(cairo.OPERATOR_OVER)
         draw_scene(sx, seg, lt); scn.flush()
         mc.set_source_rgb(0, 0, 0); mc.paint()
-        if have and lt < XFADE:
+        # fast cut: the outgoing scene stays underneath for a brief dissolve while
+        # the incoming scene drops in with a quick scale-punch (viral-style snap).
+        dissolving = have and lt < XFADE
+        if dissolving:
             mc.set_source_surface(prv, 0, 0); mc.paint()
-            mc.set_source_surface(scn, 0, 0); mc.paint_with_alpha(ease(clamp(lt / XFADE, 0, 1)))
-        else:
-            mc.set_source_surface(scn, 0, 0); mc.paint()
+        alpha = ease(clamp(lt / XFADE, 0, 1)) if dissolving else 1.0
+        s = lerp(1.05, 1.0, ease(clamp(lt / PUNCH, 0, 1)))   # settle 1.05x -> 1.0x
+        mc.save()
+        mc.translate(W / 2, H / 2); mc.scale(s, s); mc.translate(-W / 2, -H / 2)
+        mc.set_source_surface(scn, 0, 0); mc.paint_with_alpha(alpha)
+        mc.restore()
         sc.progressbar(mc, t / total, CHAPTERS, CH_INDEX[seg["ch"]])
         sc.watermark(mc)
         main.flush(); yield bytes(main.get_data())
