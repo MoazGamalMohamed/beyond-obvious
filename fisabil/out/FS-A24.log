@@ -88,3 +88,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: عشان سرعة النور ضخمة قوي حتة صغيرة تنور بلد
       phones: a ʃ e n s u r a t u n l uː r d ɔ x m e œ h e t[ a s u q a j ɔ r ɔ t e n aʊ ɔ r b e l e t[
 TOTAL dur 15.68 s | lines with vowel issues: 1 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13342.72it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11817.03it/s]
+[4] P/Mohammed: عشان النور سريع أوي أوي… حتة صغيرة تنوّر بلد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47978.87it/s]
+     take 1: bad=3 [('أَوِي', ['extra vowel A']), ('حِتَّة', ['A->O']), ('تِنَوَّر', ['dropped I'])] whisper=0.000 unheard=[] lively=13.8
+     take 2: bad=3 [('عَشَان', ['dropped A']), ('سَرِيع', ['I->A (unclear)']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.000 unheard=[] lively=38.7
+     take 3: bad=3 [('سَرِيع', ['extra vowel A']), ('حِتَّة', ['A->O']), ('صُغَيَّرَة', ['dropped U'])] whisper=0.000 unheard=[] lively=13.8
+     take 4: bad=4 [('عَشَان', ['dropped A']), ('سَرِيع', ['extra vowel A']), ('صُغَيَّرَة', ['dropped U']), ('تِنَوَّر', ['I->O (unclear)', 'dropped A*'])] whisper=0.155 unheard=[] lively=14.6
+     take 5: bad=3 [('سَرِيع', ['extra vowel A']), ('صُغَيَّرَة', ['dropped U', 'dropped A*']), ('تِنَوَّر', ['I->O (unclear)', 'dropped A*'])] whisper=0.024 unheard=[] lively=13.3
+     take 6: bad=4 [('سَرِيع', ['extra vowel A']), ('حِتَّة', ['A->O']), ('صُغَيَّرَة', ['dropped U']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.000 unheard=[] lively=13.4
+     take 7: bad=3 [('سَرِيع', ['extra vowel A']), ('حِتَّة', ['A->U']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.210 unheard=['حته'] lively=14.2
+     take 8: bad=1 [('سَرِيع', ['I->A (unclear)'])] whisper=0.210 unheard=['سريع'] lively=13.4
+   => BEST bad=1 [(2, 'سَرِيع', ['I->A (unclear)'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: عَشَان النُّور سَرِيع أوي أوي. حِتَّة صُغَيَّرَة تِنَوَّر بلد!
+      heard: عشان النور سريحس قوي قوي حتة صغيرة تنور بلد
+      phones: a ʃ e n u n uː r s a r j a s a i aʊ i h e t a s uː q ɑ j o r ɔ t e n aʊ w a r b e l e d
+TOTAL dur 15.6 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14188.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12489.82it/s]
+[4] P/Mohammed: عشان النور سريع أوي أوي… حتة صغيرة تنوّر بلد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48787.03it/s]
+     take 1: bad=4 [('النُّور', ['article il- not said (ال dropped)']), ('أَوِي', ['extra vowel A']), ('حِتَّة', ['A->O']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.024 unheard=[] lively=12.8
+     take 2: bad=3 [('سَرِيع', ['I->A (unclear)']), ('حِتَّة', ['A->U']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.024 unheard=[] lively=15.0
+     take 3: bad=2 [('سَرِيع', ['I->A (unclear)']), ('تِنَوَّر', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.1
+     take 4: bad=4 [('أَوِي', ['extra vowel A']), ('صُغَيَّرَة', ['dropped U']), ('تِنَوَّر', ['dropped I', 'dropped A*', 'dropped A*']), ('بَلَد', ['dropped A'])] whisper=0.000 unheard=[] lively=13.3
+     take 5: bad=2 [('حِتَّة', ['A->O']), ('صُغَيَّرَة', ['dropped U'])] whisper=0.000 unheard=[] lively=18.2
+     take 6: bad=4 [('عَشَان', ['dropped A']), ('سَرِيع', ['dropped I*']), ('حِتَّة', ['dropped I*']), ('تِنَوَّر', ['dropped I'])] whisper=0.210 unheard=['صغيره'] lively=12.7
+     take 7: bad=4 [('النُّور', ['article il- not said (ال dropped)']), ('حِتَّة', ['A->U']), ('صُغَيَّرَة', ['dropped A*', 'dropped A*']), ('تِنَوَّر', ['I->O (unclear)', 'dropped A*', 'dropped A*'])] whisper=0.024 unheard=[] lively=11.2
+     take 8: bad=4 [('أَوِي', ['extra vowel A']), ('حِتَّة', ['A->O']), ('صُغَيَّرَة', ['dropped U']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.000 unheard=[] lively=19.4
+   => BEST bad=2 [(5, 'حِتَّة', ['A->O']), (6, 'صُغَيَّرَة', ['dropped U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَشَان النور سريع أَوِي أَوِي. حتة صغيرة تِنَوَّر بَلَد!
+      heard: عشان النور سريع قوي قوي حتة صغيرة تنور بلد
+      phones: a ʃ e n u m uː r s a r i a a i aʊ i h e t ɔ z q ɑ j ɔ r t e n aʊ w ɔ r b e l e t
+TOTAL dur 15.61 s | lines with vowel issues: 1 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13964.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12248.96it/s]
+[4] P/Mohammed: عشان النور سريع أوي أوي… حتة صغيرة تنوّر بلد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46832.88it/s]
+     take 1: bad=4 [('النُّور', ['article il- not said (ال dropped)']), ('أَوِي', ['extra vowel A']), ('صُغَيَّرَة', ['dropped A*']), ('تِنَوَّر', ['dropped I'])] whisper=0.024 unheard=[] lively=13.2
+     take 2: bad=3 [('سَرِيع', ['dropped I*']), ('صُغَيَّرَة', ['dropped A*']), ('تِنَوَّر', ['I->A (unclear)', 'dropped A*'])] whisper=0.000 unheard=[] lively=12.5
+     take 3: bad=4 [('سَرِيع', ['I->A (unclear)']), ('حِتَّة', ['A->O']), ('صُغَيَّرَة', ['dropped U']), ('تِنَوَّر', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=17.4
+     take 4: bad=2 [('سَرِيع', ['dropped I*']), ('تِنَوَّر', ['I->O (unclear)', 'dropped A*', 'dropped A*'])] whisper=0.210 unheard=['حته'] lively=16.4
+     take 5: bad=1 [('سَرِيع', ['dropped I*'])] whisper=0.000 unheard=[] lively=17.2
+     take 6: bad=3 [('سَرِيع', ['dropped I*']), ('حِتَّة', ['A->O']), ('تِنَوَّر', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.7
+     take 7: bad=4 [('سَرِيع', ['I->A (unclear)']), ('حِتَّة', ['A->U']), ('صُغَيَّرَة', ['dropped A*']), ('تِنَوَّر', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+     take 8: bad=4 [('سَرِيع', ['I->A (unclear)']), ('حِتَّة', ['A->O']), ('صُغَيَّرَة', ['dropped U']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.024 unheard=[] lively=14.4
+   => BEST bad=1 [(2, 'سَرِيع', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَشَان النُّور سريع أَوِي أَوِي. حِتَّة صُغَيَّرَة تِنَوَّر بلد!
+      heard: عشان النور سريع قوي قوي حتة صغيرة تنور بلد
+      phones: a ʃ e n u n uː r s a r j a ʔ i a w i h e t ɑ s u q ɑ j o r ɑ t i n aʊ w a r b e l e d
+TOTAL dur 15.58 s | lines with vowel issues: 1 | worst whisper 0.125
