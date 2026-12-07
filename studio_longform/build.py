@@ -169,6 +169,9 @@ def draw_scene(c, seg, lt):
             sc.radio_bubble(c, W / 2, H * 0.40, lt, frac=ease(prog(lt, 0.1, dur)) * d.get("frac", 1.0))
         elif scene == "moon":
             sc.moon(c, lt)
+        if d.get("viz"):                     # explainer drawings (atom, repel, foil) -> lf_viz.py
+            import lf_viz
+            lf_viz.draw(c, d["viz"], lt, dur, key, quiet=scene in ("equation", "statement"))
         c.restore()
 
     acc = sc.pal(key)[1]
