@@ -240,7 +240,9 @@ def draw_chapter_card(c, d, lt, key):
     else:               # numbered chapter card
         idx = d.get("idx", 1)
         title = CHAPTERS[CH_INDEX[key]][1]
-        sc.text(c, f"CHAPTER {idx}", W / 2, H / 2 - 120, 40, sc.HEAD, (*acc, a), align="c", track=8)
+        nl = len(sc.wrap(c, title.upper(), 130, sc.DISP, 1500, True))      # a two-line title pushes the label up
+        top = H / 2 + 20 - nl * 130 * 1.08 / 2
+        sc.text(c, f"CHAPTER {idx}", W / 2, min(H / 2 - 120, top - 56), 40, sc.HEAD, (*acc, a), align="c", track=8)
         sc.kinetic(c, title.upper(), W / 2, H / 2 + 20, 130, lt, sc.INK, sc.DISP, maxw=1500)
 
 # ---------------------------------------------------------------- frames
