@@ -1,0 +1,32 @@
+name: Long-form image candidates
+
+# Searches Wikimedia Commons (PD / CC0 / CC BY only, no ShareAlike, no rawpixel) and the NASA Image
+# Library for each beat listed in studio_longform/qa/candidates_in.json and uploads numbered contact
+# sheets (artifact lf-candidates) so the exact replacement file can be pinned in fetch_media.PINNED.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-10eaga"]
+    paths:
+      - "studio_longform/qa/candidates_in.json"
+
+permissions:
+  contents: read
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pillow
+      - working-directory: studio_longform
+        run: python find_candidates.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lf-candidates
+          path: studio_longform/build/cands/
