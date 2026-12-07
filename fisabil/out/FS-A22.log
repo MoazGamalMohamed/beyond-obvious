@@ -176,3 +176,92 @@ loading VoiceTut + Whisper + phoneme model...
       heard: يعني أنا نطيط على الفوضي والناس كلها بس بصلي
       phones: j aː n i a n a m a t i t a l a f ɔ z i w i n a s k u l a r t b u s s a l l i
 TOTAL dur 19.75 s | lines with vowel issues: 2 | worst whisper 0.248
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 25627.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11937.39it/s]
+[1] P/Mohammed: النطة مش هتفرق… إنت نازل بسرعة كبيرة أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50008.01it/s]
+     take 1: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('أَوِي', ['dropped A'])] whisper=0.163 lively=14.7
+     take 2: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('أَوِي', ['A->U'])] whisper=0.051 lively=15.0
+     take 3: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.026 lively=15.4
+     take 4: bad=2 [('نَازِل', ['extra vowel A']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.163 lively=14.4
+     take 5: bad=2 [('نَازِل', ['extra vowel A']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.051 lively=15.1
+     take 6: bad=2 [('النَّطَّة', ['A->U']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.188 lively=15.8
+     take 7: bad=3 [('النَّطَّة', ['A->U']), ('مِش', ['dropped I']), ('نَازِل', ['extra vowel A'])] whisper=0.026 lively=16.0
+     take 8: bad=3 [('النَّطَّة', ['A->U']), ('مِش', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.137 lively=13.4
+   => BEST bad=1 [(5, 'بِسُرْعَة', ['I->U (unclear)'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: النَّطَّة مِش هَتِفْرِق. إِنْتَ نازل بِسُرْعَة كِبِيرَة أَوِي.
+      heard: النطة مش هتفرك انت نازل بسرعة كبيرة قوي
+      phones: e n n o tː a m i ʃ h a t i f r i k i n t e n e z i l d u s oː r aː k i b iː r e œ iː
+[3] P/Mohammed: أصلًا الأسانسيرات عندها فرامل أمان… من أكتر من مِيَّة وسبعين سنة.
+     take 1: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.175 lively=16.7
+     take 2: bad=1 [('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.246 lively=14.6
+     take 3: bad=2 [('أَمَان', ['dropped A']), ('وِسَبْعِين', ['extra vowel e'])] whisper=0.246 lively=12.4
+     take 4: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['extra vowel I'])] whisper=0.196 lively=14.2
+     take 5: bad=2 [('الأَسَانْسِيرَات', ['A->U']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.175 lively=12.6
+     take 6: bad=3 [('عَنْدَهَا', ['extra vowel A']), ('فَرَامِل', ['dropped A*']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.400 lively=14.1
+     take 7: bad=2 [('الأَسَانْسِيرَات', ['A->U', 'I->U (unclear)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.196 lively=14.0
+     take 8: bad=1 [('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.175 lively=14.8
+   => BEST bad=1 [(9, 'وِسَبْعِين', ['I->A (unclear)'])] whisper=0.175 (8 takes)  <-- CHECK
+      say: أَصْلًا الأَسَانْسِيرَات عَنْدَهَا فرامل أَمَان. من أَكْتَر مِن مِيَّة وسبعين سَنَة.
+      heard: أصلاً الأسنسيرات عندها فرم الأمان من أكثر من 170 سنة
+      phones: a s t l a n l e s e n s iː r o t a n d e h e f o r o m b i l ʔ e m eː n m e n a k t o r m i n m iː j a u s a b aɪ n s e n a
+[5] E/Mariam: يعني أنا نطيت على الفاضي… والناس كلها بتتفرج!
+     take 1: bad=1 [('كُلَّهَا', ['dropped U', 'dropped A'])] whisper=0.310 lively=21.0
+     take 2: bad=1 [('كُلَّهَا', ['dropped A'])] whisper=0.024 lively=25.2
+     take 3: bad=1 [('بِتِتْفَرَّج', ['I->A (unclear)'])] whisper=0.024 lively=23.0
+     take 4: bad=1 [('أَنَا', ['dropped A'])] whisper=0.071 lively=26.1
+     take 5: bad=1 [('عَلَى', ['extra vowel A'])] whisper=0.048 lively=14.7
+     take 6: bad=0 [] whisper=0.048 lively=24.9
+     take 7: bad=0 [] whisper=0.287 lively=23.5
+     take 8: bad=0 [] whisper=0.167 lively=22.7
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: يعني أنا نَطِّيت على الفاضي. والناس كلها بِتِتْفَرَّج!
+      heard: يعني أنا نطيته على الفاضي والناس كلها بتتفرّل
+      phones: j a n a n a n ɔ t ɪ t a l f ɔ d i ʊ n ɛ s k ʊ l a b ə t e t f ɔ r r ɔ
+TOTAL dur 19.24 s | lines with vowel issues: 2 | worst whisper 0.248
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12543.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12065.16it/s]
+[1] P/Mohammed: النطة مش هتفرق… إنت نازل بسرعة كبيرة أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45293.01it/s]
+     take 1: bad=0 [] whisper=0.026 lively=13.8
+     take 2: bad=2 [('مِش', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.026 lively=12.5
+     take 3: bad=2 [('مِش', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.077 lively=17.4
+     take 4: bad=0 [] whisper=0.026 lively=16.6
+   => BEST bad=0 [] whisper=0.026 (4 takes)
+      say: النطة مِش هتفرق. إِنْتَ نازل بِسُرْعَة كبيرة أَوِي.
+      heard: النقطة مش هتفرق انت نازل بسرعة كبيرة قوي
+      phones: ə n n oː t a m ɪ ʃ h a t ɪ f r ɪ ɪ n t a n eː z ɪ l b ə s oː r a ɡ b iː r ɛ aʊ
+[3] P/Mohammed: أصلًا الأسانسيرات عندها فرامل أمان… من أكتر من مِيَّة وسبعين سنة.
+     take 1: bad=3 [('أَصْلًا', ['A->U']), ('الأَسَانْسِيرَات', ['I->U (unclear)']), ('وِسَبْعِين', ['extra vowel I'])] whisper=0.246 lively=14.1
+     take 2: bad=3 [('أَصْلًا', ['dropped A*']), ('الأَسَانْسِيرَات', ['A->U', 'I->U (unclear)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.217 lively=14.9
+     take 3: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.196 lively=17.1
+     take 4: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.246 lively=16.4
+     take 5: bad=1 [('وِسَبْعِين', ['extra vowel A'])] whisper=0.246 lively=17.3
+     take 6: bad=3 [('أَصْلًا', ['A->U']), ('الأَسَانْسِيرَات', ['dropped I']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.358 lively=12.5
+     take 7: bad=3 [('أَصْلًا', ['A->U']), ('الأَسَانْسِيرَات', ['I->U (unclear)']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.338 lively=16.3
+     take 8: bad=2 [('الأَسَانْسِيرَات', ['A->U']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.145 lively=13.8
+   => BEST bad=1 [(9, 'وِسَبْعِين', ['extra vowel A'])] whisper=0.246 (8 takes)  <-- CHECK
+      say: أصلا الأسانسيرات عندها فَرَامِل أَمَان. مِن أَكْتَر مِن مِيَّة وِسَبْعِين سنة.
+      heard: أصلاً الأسنسرات عندها فروم الأمان من أكثر من 170 سنة
+      phones: a s t v a n d i l a s a n s i r oː t a n d e h a f ɔ r oː m i l e m e n m e n a k t o r m i n m eː j a s a b æ iː n n s e n a
+TOTAL dur 19.47 s | lines with vowel issues: 1 | worst whisper 0.248
+loading VoiceTut + Whisper + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11673.12it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11705.01it/s]
+[3] P/Mohammed: أصلًا الأسانسيرات عندها فرامل أمان… من أكتر من مِيَّة وسبعين سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26898.36it/s]
+     take 1: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.338 lively=14.3
+     take 2: bad=2 [('الأَسَانْسِيرَات', ['dropped A*']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.175 lively=15.7
+     take 3: bad=2 [('الأَسَانْسِيرَات', ['A->U', 'I->U (unclear)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.145 lively=15.2
+     take 4: bad=2 [('أَصْلًا', ['A->U']), ('وِسَبْعِين', ['extra vowel I'])] whisper=0.267 lively=13.0
+     take 5: bad=2 [('أَصْلًا', ['dropped A*']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.267 lively=15.1
+     take 6: bad=3 [('عَنْدَهَا', ['dropped A']), ('فَرَامِل', ['dropped A*']), ('وِسَبْعِين', ['extra vowel e'])] whisper=0.246 lively=14.5
+     take 7: bad=4 [('أَصْلًا', ['A->U']), ('الأَسَانْسِيرَات', ['A->U', 'I->U (unclear)']), ('أَمَان', ['A->I']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.246 lively=13.1
+     take 8: bad=2 [('الأَسَانْسِيرَات', ['A->U', 'dropped I']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.196 lively=15.7
+   => BEST bad=2 [(1, 'الأَسَانْسِيرَات', ['dropped A*']), (9, 'وِسَبْعِين', ['extra vowel E'])] whisper=0.175 (8 takes)  <-- CHECK
+      say: أصلا الأَسَانْسِيرَات عَنْدَهَا فَرَامِل أَمَان. مِن أَكْتَر مِن مِيَّة وسبعين سَنَة.
+      heard: أصلاً الأسنسرات عندها فرام الأمان من أكثر من 170 سنة
+      phones: a s t l a n e s a n s i r o t aː n d a h a f ɔ r oː m i l a m e n m e n a k t ɔ r m i n m iː j aʊ s a b ɛ iː n s a n
+TOTAL dur 19.45 s | lines with vowel issues: 1 | worst whisper 0.248
