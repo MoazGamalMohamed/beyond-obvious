@@ -16,8 +16,16 @@ on:
       preset:
         description: "x264 preset (medium=faster, slow=final quality)"
         default: "medium"
-  # Auto-render on push is paused while the cartoon direction (wl_toon.yml) is in
-  # review; run this one manually (workflow_dispatch) for the photo/vector cut.
+  push:
+    branches: ["claude/project-thread-10eaga"]
+    paths:
+      - ".github/workflows/wl_longform.yml"
+      - "studio_longform/build.py"
+      - "studio_longform/lf_script.py"
+      - "studio_longform/lf_toon.py"
+      - "studio_longform/lf_scenes.py"
+      - "studio_longform/lf_core.py"
+      - "studio_longform/lf_score.py"
 
 jobs:
   render:
