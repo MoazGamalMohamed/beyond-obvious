@@ -100,6 +100,8 @@ def main():
     if catchup:
         cands = []
         for it in sched["items"]:
+            if "ig" not in it.get("platforms", ["ig"]):
+                continue  # this item is not meant for Instagram
             d = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
             local_date = (d - datetime.timedelta(hours=6)).date()  # UTC->Chicago
             if respect and d > now_utc + datetime.timedelta(minutes=30):
@@ -113,6 +115,8 @@ def main():
             due = cands[0][1]
     else:
         for it in sched["items"]:
+            if "ig" not in it.get("platforms", ["ig"]):
+                continue  # this item is not meant for Instagram
             d = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
             local_date = (d - datetime.timedelta(hours=6)).date()  # UTC->Chicago
             if local_date == today and it["video_file"] not in state["posted"]:

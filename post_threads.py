@@ -103,6 +103,8 @@ def pick(sched, ig_state, th_state, today, max_back):
         vf = it.get("video_file")
         if not vf:
             continue
+        if "threads" not in it.get("platforms", ["threads"]):
+            continue  # this item is not meant for Threads
         if vf not in ig_state.get("posted", {}):
             continue  # not live on Instagram yet -> wait for a later pass
         if vf in th_state.get("posted", {}):
