@@ -299,3 +299,115 @@ l4 cut 0.19s flow=live nbad=0 pauses=0 | عشان@0.00 | البطن@0.30 | فا�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | بطني@0.34 | فرقة@0.60 | موسيقى@0.84 | وأنا@1.38 | الجمهور؟!@1.52
 [FS/FS-B06] 17.59s 1055 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/FS-B06.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14592.37it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11213.69it/s]
+[2] P/Mohammed: العضلات بتعصر الأكل والغاز لقدام… طول الوقت.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50150.44it/s]
+     take 1: bad=4 [('بِتُعْصُر', ['U->A (unclear)']), ('الأَكْل', ['article l not said (ال dropped)']), ('لِقُدَّام', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=21.4
+     take 2: bad=1 [('الأَكْل', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.3
+     take 3: bad=1 [('لِقُدَّام', ['dropped U'])] whisper=0.000 unheard=[] lively=17.3
+     take 4: bad=2 [('بِتُعْصُر', ['U->A (unclear)']), ('الأَكْل', ['article l not said (ال dropped)'])] whisper=0.024 unheard=[] lively=18.6
+     take 5: bad=2 [('العَضَلَات', ['extra vowel A']), ('بِتُعْصُر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.0
+     take 6: bad=3 [('العَضَلَات', ['dropped A*', 'article l not said (ال dropped)']), ('بِتُعْصُر', ['I->U (unclear)']), ('الأَكْل', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.7
+     take 7: bad=3 [('العَضَلَات', ['extra vowel A']), ('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.7
+     take 8: bad=3 [('العَضَلَات', ['article l not said (ال dropped)', 'extra vowel A']), ('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('لِقُدَّام', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=19.9
+   => BEST bad=1 [(2, 'الأَكْل', ['article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: العَضَلَات بتعصر الأكل وِالغَاز لقدام. طُول الوقت.
+      heard: العضلات بتعصر الأكل والغاز لقدام طول الوقت
+      phones: ɛ l aː d a n ɔ t b ə t ɔ s uː r ə n ɛ k w y n r ɛ z l u d eː m t uː l ə l w a t
+[3] E/Mariam: طب ليه الصوت بيزيد لما أجوع؟
+     take 1: bad=1 [('الصُّوت', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.210 unheard=['الصوت'] lively=15.9
+     take 2: bad=1 [('الصُّوت', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=22.5
+     take 3: bad=1 [('أَجُوع', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=16.2
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=19.4
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: طَب ليه الصُّوت بيزيد لما أجوع؟
+      heard: طب ليه الصوت بيزيد لما أجوع؟
+      phones: t ɔ b l iː s s u b i z i d l a m a ʔ a ɡ uː w a
+[4] P/Mohammed: عشان البطن فاضية… مفيش أكل يكتم الصوت، فيطلع زي الطبلة.
+     take 1: bad=1 [('فَيِطْلَع', ['I->O (unclear)'])] whisper=0.019 unheard=[] lively=12.9
+     take 2: bad=1 [('فَيِطْلَع', ['I->U (unclear)'])] whisper=0.019 unheard=[] lively=16.6
+     take 3: bad=2 [('يِكْتِم', ['extra vowel I']), ('الطَّبْلَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.095 unheard=[] lively=15.2
+     take 4: bad=2 [('الصُّوت', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('فَيِطْلَع', ['I->O (unclear)'])] whisper=0.019 unheard=[] lively=13.6
+     take 5: bad=0 [] whisper=0.019 unheard=[] lively=17.1
+     take 6: bad=2 [('فَاضْيَة', ['extra vowel I']), ('الطَّبْلَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=18.4
+     take 7: bad=1 [('الطَّبْلَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.038 unheard=[] lively=18.8
+     take 8: bad=0 [] whisper=0.019 unheard=[] lively=14.4
+   => BEST bad=0 [] whisper=0.019 (8 takes)
+      say: عَشَان البَطْن فَاضْيَة. مَفِيش أكل يِكْتِم الصُّوت، فَيِطْلَع زي الطبلة.
+      heard: عشان البطن فاضية مفيش اكل يكتم الصوت فيطلع زي الطابلة
+      phones: a ʃ aɪ n ə l b ɔ t ə n f ɔ d iː m ɛ f iː ʃ ɛ k l iː k t ə m ʊ s uː t f ɔ j ø t l ɑː z aɪ j ə t ɔ b l
+[5] E/Mariam: يعني بطني فرقة موسيقى… وأنا الجمهور؟!
+     take 1: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.5
+     take 2: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.7
+     take 3: bad=1 [('فِرْقِت', ['I->A (unclear)', 'dropped I'])] whisper=0.000 unheard=[] lively=12.2
+     take 4: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.0
+     take 5: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.119 unheard=[] lively=19.6
+     take 6: bad=1 [('فِرْقِت', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=23.1
+     take 7: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.1
+     take 8: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.7
+   => BEST bad=1 [(3, 'مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي بَطْنِي فِرْقِت موسيقى. وِأَنَا الجُمْهُور؟
+      heard: يعني بطني فرقة موسيقى وأنا الجمهور
+      phones: j aː n i b ɑ t n i f i r ʔ i t m u s iː q uː ʔ a n a ɡ u m h uː r
+TOTAL dur 16.58 s | lines with vowel issues: 2 | worst whisper 0.045
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15373.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12343.01it/s]
+[2] P/Mohammed: العضلات بتعصر الأكل والغاز لقدام… طول الوقت.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 57443.23it/s]
+     take 1: bad=3 [('بِتُعْصُر', ['I->U (unclear)']), ('لِقُدَّام', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.121 unheard=[] lively=15.0
+     take 2: bad=2 [('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('الأَكْل', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.1
+     take 3: bad=5 [('العَضَلَات', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بِتُعْصُر', ['U->A (unclear)']), ('الأَكْل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('لِقُدَّام', ['dropped U']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.6
+     take 4: bad=4 [('العَضَلَات', ['article l not said (ال dropped)']), ('بِتُعْصُر', ['U->A (unclear)']), ('الأَكْل', ['article l not said (ال dropped)']), ('لِقُدَّام', ['dropped U', 'dropped A*'])] whisper=0.210 unheard=['لادام'] lively=14.4
+     take 5: bad=2 [('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('لِقُدَّام', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=17.1
+     take 6: bad=2 [('لِقُدَّام', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.6
+     take 7: bad=1 [('لِقُدَّام', ['dropped U'])] whisper=0.000 unheard=[] lively=17.2
+     take 8: bad=3 [('بِتُعْصُر', ['I->U (unclear)']), ('الأَكْل', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.1
+   => BEST bad=1 [(4, 'لِقُدَّام', ['dropped U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: العَضَلَات بِتُعْصُر الأكل والغاز لقدام. طُول الوَأْت.
+      heard: العضلات بتعصر الأكل والغاز لقدام طول الوقت
+      phones: a l aː d a l a b t ɔ s u r ə l ɛ k l w a n ʁ ɛ z l d e m t uː l ə l w a t
+[5] E/Mariam: يعني بطني فرقة موسيقى… وأنا الجمهور؟!
+     take 1: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=31.1
+     take 2: bad=2 [('فِرْقِت', ['dropped I']), ('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=21.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=19.6
+     take 4: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.3
+     take 5: bad=1 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.9
+     take 6: bad=1 [('فِرْقِت', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=18.9
+     take 7: bad=2 [('مُوسِيقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِأَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=18.0
+     take 8: bad=1 [('مُوسِيقَى', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=11.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يَعْنِي بطني فِرْقِت مُوسِيقَى. وأنا الجُمْهُور؟
+      heard: يعني بطني فرقة موسيقى وانا الجمهور
+      phones: j aː h n i b ɔ t n iː f e r e t m u s iː a w a n a ɡ u m h uː r
+TOTAL dur 16.34 s | lines with vowel issues: 1 | worst whisper 0.045
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13601.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11160.13it/s]
+[2] P/Mohammed: العضلات بتعصر الأكل والغاز لقدام… طول الوقت.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38994.54it/s]
+     take 1: bad=4 [('العَضَلَات', ['article l not said (ال dropped)']), ('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('لِقُدَّام', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.000 unheard=[] lively=16.6
+     take 2: bad=2 [('بِتُعْصُر', ['I->A (unclear)', 'U->A (unclear)']), ('الأَكْل', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.0
+     take 3: bad=3 [('العَضَلَات', ['dropped A*']), ('بِتُعْصُر', ['U->A (unclear)']), ('الأَكْل', ['article l not said (ال dropped)'])] whisper=0.024 unheard=[] lively=19.2
+     take 4: bad=2 [('بِتُعْصُر', ['I->U (unclear)', 'U->A (unclear)']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.4
+     take 5: bad=2 [('العَضَلَات', ['article l not said (ال dropped)']), ('لِقُدَّام', ['dropped U'])] whisper=0.000 unheard=[] lively=14.7
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=16.0
+     take 7: bad=3 [('العَضَلَات', ['article l not said (ال dropped)']), ('بِتُعْصُر', ['I->U (unclear)']), ('لِقُدَّام', ['dropped U'])] whisper=0.000 unheard=[] lively=29.6
+     take 8: bad=3 [('العَضَلَات', ['article il- not said (ال dropped)']), ('بِتُعْصُر', ['I->U (unclear)']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: العَضَلَات بِتُعْصُر الأكل والغاز لِءُدَّام. طُول الوَءْت.
+      heard: العضلات بتعصر الأكل والغاز لقدام طول الوقت
+      phones: ə l aː d a n ɔ d t ɔ s u r a l ɛ k l u w a n ʁ ɛ z l u d e m t u l ə l w a t
+TOTAL dur 16.44 s | lines with vowel issues: 0 | worst whisper 0.045
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30500.89it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بطني@0.00 | عملت@0.31 | صوت@0.67 | في@1.02 | نص@1.16 | الاجتماع!@1.34
+l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | مصارينك@0.22 | بتنضّف@0.78 | نَفْسَها.@1.40
+l2 cut 0.13s flow=gentle nbad=0 pauses=0 | العضلات@0.00 | بتعصر@0.56 | الأكل@1.10 | والغاز@1.48 | لقدام@1.92 | طول@2.52 | الوقت.@2.99
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ليه@0.20 | الصوت@0.44 | بيزيد@0.70 | لما@1.04 | أجوع؟@1.26
+l4 cut 0.35s flow=live nbad=0 pauses=0 | عشان@0.00 | البطن@0.42 | فاضية@0.76 | مفيش@1.16 | أكل@1.73 | يكتم@2.01 | الصوت،@2.33 | فيطلع@2.73 | زي@3.33 | الطبلة.@3.57
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | بطني@0.26 | فرقة@0.50 | موسيقى@0.76 | وأنا@1.33 | الجمهور؟!@1.63
+[FS/FS-B06] 18.31s 1098 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/FS-B06.mp4
