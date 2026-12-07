@@ -1,9 +1,9 @@
-  [FS-A08] line 2: slip-prone word 'هتتحرك' (failed 88% of 40 takes) - consider rewording
-  [FS-A08] line 2: slip-prone word 'أقل' (failed 85% of 176 takes) - consider rewording
-  [FS-A08] line 3: slip-prone word 'إحنا' (failed 72% of 88 takes) - consider rewording
+  [FS-A08] line 2: slip-prone word 'هتتحرك' (failed 83% of 24 takes) - consider rewording
+  [FS-A08] line 2: slip-prone word 'أقل' (failed 77% of 192 takes) - consider rewording
+  [FS-A08] line 3: slip-prone word 'إحنا' (failed 65% of 136 takes) - consider rewording
 [FS-A08] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 54895.20it/s]
-   line 6: not heard ['خبر']
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35291.02it/s]
+   rescore line 6: 1 -> 0 []
 [FS-A08] re-voicing only lines [6]
   $ fisabil_vo.py FS-A08 8 6
    line 0 E: vowels OK | words 0.024 | lively 24.2 | 2.83s
@@ -12,24 +12,10 @@
    line 3 E: vowels OK | words 0.0 | lively 20.8 | 1.93s
    line 4 P: vowels OK | words 0.043 | lively 15.6 | 3.85s
    line 5 P: vowels OK | words 0.0 | lively 12.5 | 3.64s
-   line 6 E: vowels [[-1, 'voice', ["voice drift 0.16-0.53 s at 109 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 25.4 | 2.12s
-[FS-A08] lines [6] not clean yet -> another round
-  $ fisabil_vo.py FS-A08 8 6
-   line 0 E: vowels OK | words 0.024 | lively 24.2 | 2.83s
-   line 1 E: vowels OK | words 0.0 | lively 13.0 | 1.85s
-   line 2 P: vowels OK | words 0.04 | lively 13.9 | 2.55s
-   line 3 E: vowels OK | words 0.0 | lively 20.8 | 1.93s
-   line 4 P: vowels OK | words 0.043 | lively 15.6 | 3.85s
-   line 5 P: vowels OK | words 0.0 | lively 12.5 | 3.64s
-   line 6 E: vowels [[5, 'الزَّحْمَة', ['article il- not said (ال dropped)']]] | words 0.0 | lively 30.9 | 2.12s
-[FS-A08] lines [6] not clean yet -> another round
-  $ fisabil_vo.py FS-A08 8 6
-   line 0 E: vowels OK | words 0.024 | lively 24.2 | 2.83s
-   line 1 E: vowels OK | words 0.0 | lively 13.0 | 1.85s
-   line 2 P: vowels OK | words 0.04 | lively 13.9 | 2.55s
-   line 3 E: vowels OK | words 0.0 | lively 20.8 | 1.93s
-   line 4 P: vowels OK | words 0.043 | lively 15.6 | 3.85s
-   line 5 P: vowels OK | words 0.0 | lively 12.5 | 3.64s
-   line 6 E: vowels [[-1, 'voice', ["voice drift 0.17-0.97 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 26.8 | 2.12s
-[FS-A08] lines [6] not clean yet -> stop
-[FS-A08] lines [6] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A08 fix
+   line 6 E: vowels OK | words 0.0 | lively 20.2 | 2.0s
+  $ fs_words.py FS-A08
+  $ fs_story.py FS-A08 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/FS-A08.mp4
+  $ fs_story.py FS-A08 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/cover.png
+  $ fs_story.py FS-A08 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/qa_sheet.png
+[FS-A08] QA: 21.4s, -14.7 LUFS
+[FS-A08] done in 17.4 min
