@@ -14,9 +14,15 @@ state_buffer.json.
 
 Secrets:  BUFFER_API_KEY            (Buffer -> Settings -> API)
 Optional: BUFFER_TIKTOK_CHANNEL_ID  (auto-discovered when unset)
-Env:      MODE = post (default) | check | validate | now
+Env:      MODE = post (default) | check | validate | now | withdraw
             check/validate post nothing; now publishes the single earliest
             un-handed schedule item immediately (manual catch-up for a gap).
+            withdraw + EPISODES=CODE,CODE deletes those episodes' posts from
+            Buffer while they are still only scheduled (never a sent post) and
+            records them as withdrawn, with a hash of their video file
+            (VIDEO_DIR, default videos/). A withdrawn item is not queued again
+            until its video file on main changes; then the next run queues the
+            new version (a slot more than 18 h in the past is skipped).
           BUFFER_TOPUP_ONLY_EMPTY = 1  (off by default). When on, post mode skips
             any schedule item whose UTC date already has a Buffer post (any
             status). Use it when another source already fills most days and this
@@ -33,6 +39,7 @@ If BUFFER_API_KEY is not set the job exits quietly.
 import os
 import sys
 import json
+import hashlib
 import datetime
 import urllib.request
 import urllib.error
@@ -44,6 +51,7 @@ STATE = os.path.join(HERE, os.environ.get("STATE_FILE", "state_buffer.json"))
 CONFIG = os.path.join(HERE, os.environ.get("CONFIG_FILE", "tiktok_auto.json"))
 API = "https://api.buffer.com"
 REPO = os.environ.get("GH_REPO", "MoazGamalMohamed/beyond-obvious")
+VIDEO_DIR = os.path.join(HERE, os.environ.get("VIDEO_DIR", "videos"))
 # Public, direct, stable video URLs (tried in order if Buffer rejects one).
 BASES = [b for b in [
     os.environ.get("VIDEO_BASE_URL", "").strip(),
@@ -262,6 +270,41 @@ def iso(s):
     return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+def video_sha(video_file):
+    """sha256 of the local video file, or None if it is not in VIDEO_DIR."""
+    path = os.path.join(VIDEO_DIR, video_file)
+    if not os.path.isfile(path):
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def handled(it, state):
+    """True if this item must not be handed to Buffer again: it is already there,
+    or it was withdrawn and its video file has not changed since."""
+    rec = state["posted"].get(it["video_file"])
+    if not rec:
+        return False
+    if rec.get("withdrawn"):
+        now_sha = video_sha(it["video_file"])
+        if now_sha and now_sha != rec.get("video_sha256"):
+            log("withdrawn earlier and its video has changed since - queueing the new version:",
+                it["episode"])
+            return False
+    return True
+
+
+def delete_post(key, post_id):
+    q = ("mutation { deletePost(input: { id: %s }) { ... on DeletePostSuccess { id } "
+         "... on MutationError { message } } }" % gstr(post_id))
+    st, j = gql(key, q)
+    res = (j.get("data") or {}).get("deletePost") or {}
+    return res.get("id"), (res.get("message") or (None if res.get("id") else "HTTP %s: %s" % (st, j)))
+
+
 def is_extra(it):
     """One-off extras (episode ids like IZ-E01, IZ-E02) are deliberate EXTRA posts on
     a day that already has the regular post. The empty-days top-up must not skip
@@ -281,7 +324,7 @@ def plan(sched, state, start, skip_dates=None):
     out = []
     for it in sorted(sched["items"], key=lambda i: i["publishAt"]):
         pub = iso(it["publishAt"])
-        if it["video_file"] in state["posted"] or pub < start:
+        if pub < start or handled(it, state):
             continue
         if "tiktok" not in it.get("platforms", ["tiktok"]):
             continue  # this item is not meant for TikTok
@@ -305,7 +348,7 @@ def earliest_unhanded(sched, state, start):
     not yet been handed to Buffer (not in state["posted"]). Used by `now` mode to
     publish exactly the one real gap. Returns the item dict or None."""
     for it in sorted(sched["items"], key=lambda i: i["publishAt"]):
-        if it["video_file"] in state["posted"] or iso(it["publishAt"]) < start:
+        if iso(it["publishAt"]) < start or handled(it, state):
             continue
         if "tiktok" not in it.get("platforms", ["tiktok"]):
             continue  # this item is not meant for TikTok
@@ -349,7 +392,10 @@ def main():
                     skip = got
                     log("top-up mode ON: %d day(s) already have a Buffer post" % len(skip))
         todo = plan(sched, state, start, skip_dates=skip)
-        log("already handed to Buffer:", len(state["posted"]), "| still to hand over:", len(todo))
+        wd = [v.get("episode") or k for k, v in state["posted"].items() if v.get("withdrawn")]
+        log("already handed to Buffer:", len(state["posted"]) - len(wd), "| still to hand over:", len(todo))
+        if wd:
+            log("withdrawn (re-queued only once their video changes on main):", ", ".join(sorted(wd)))
         for pub, it, due in todo:
             log("  pending:", it["episode"], it["publishAt"])
         ours = {v.get("buffer_post_id"): v.get("episode") for v in state["posted"].values()}
@@ -401,6 +447,58 @@ def main():
                                               "episode": gap["episode"], "dueAt": "now"}
         json.dump(state, open(STATE, "w"), indent=1)
         log("  ok - published now, Buffer post", pid)
+        return
+
+    if mode == "withdraw":
+        eps = [e.strip() for e in os.environ.get("EPISODES", "").split(",") if e.strip()]
+        if not eps:
+            sys.exit("withdraw: set EPISODES, e.g. FS-A02,FS-B17")
+        cid = tiktok_channel(key)
+        ch = next((c for c in channels(key) if c.get("id") == cid), None)
+        if ch is None:
+            sys.exit("withdraw: channel %s is not in this Buffer account; nothing done" % cid)
+        listed = queued_posts(key, ch["org"], cid)
+        if len(listed) >= 50:
+            sys.exit("withdraw: the channel holds 50+ posts, too many to check safely; nothing done")
+        live = {pid: status for due, status, pid, text in listed}
+        by_ep = {it["episode"]: it for it in sched["items"]}
+        by_ep.update({it["episode"]: it for it in sched.get("held", []) if isinstance(it, dict)
+                      and it.get("episode") and it.get("video_file")})
+        failed = []
+        for ep in eps:
+            it = by_ep.get(ep)
+            vf = it["video_file"] if it else next(
+                (k for k, v in state["posted"].items() if v.get("episode") == ep), None)
+            if not vf:
+                failed.append("%s: not in the schedule or the state" % ep); continue
+            rec = state["posted"].get(vf) or {}
+            if rec.get("withdrawn"):
+                log("withdraw: %s was already withdrawn on %s" % (ep, rec["withdrawn"])); continue
+            pid = rec.get("buffer_post_id")
+            if pid and pid in live:
+                if live[pid] != "scheduled":
+                    failed.append("%s: Buffer post %s has status %s; only a scheduled post is deleted"
+                                  % (ep, pid, live[pid])); continue
+                gone, err = delete_post(key, pid)
+                if err:
+                    failed.append("%s: delete of %s failed: %s" % (ep, pid, err)); continue
+                log("withdraw: deleted %s's scheduled Buffer post %s" % (ep, pid))
+            elif pid:
+                log("withdraw: %s's Buffer post %s is no longer in Buffer" % (ep, pid))
+            else:
+                log("withdraw: %s was not in Buffer yet; blocking it from being queued" % ep)
+            state["posted"][vf] = {"episode": ep, "withdrawn": datetime.datetime.now(
+                datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "video_sha256": video_sha(vf),
+                "removed_buffer_post_id": pid, "dueAt": rec.get("dueAt")}
+            json.dump(state, open(STATE, "w"), indent=1)
+        left = {pid for _, _, pid, _ in queued_posts(key, ch["org"], cid)}
+        for v in state["posted"].values():
+            if v.get("withdrawn") and v.get("removed_buffer_post_id") in left:
+                failed.append("%s: post %s still listed after delete"
+                              % (v["episode"], v["removed_buffer_post_id"]))
+        if failed:
+            sys.exit("withdraw problems: " + " | ".join(failed))
+        log("withdraw: done; confirmed gone from Buffer:", ", ".join(eps))
         return
 
     if mode == "validate":
