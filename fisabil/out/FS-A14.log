@@ -141,3 +141,160 @@ loading VoiceTut + Whisper + phoneme model...
       heard: عالم روسي سنة 78 كان بيصلح جهاز ومخاتش باله
       phones: aʊ a l i m r uː s i s e n e t a m e n i j aʊ s a b a iː n k e n b i s o l l a h ɡ i h eː z u m e x a tʃ e b e l u
 TOTAL dur 17.37 s | lines with vowel issues: 2 | worst whisper 0.483
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11427.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7271.12it/s]
+[0] E/Mariam: واحد حط دماغه في شعاع بروتونات… بجد؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21537.65it/s]
+     take 1: bad=3 [('شُعَاع', ['U->W (vowel heard as consonant)']), ('بْرُوتُونَات', ['extra vowel U']), ('بِجَدّ', ['extra vowel A'])] whisper=0.281 unheard=['شعاع'] lively=20.6
+     take 2: bad=2 [('حَطّ', ['extra vowel A']), ('بْرُوتُونَات', ['dropped A*'])] whisper=0.222 unheard=[] lively=19.9
+     take 3: bad=3 [('دِمَاغُه', ['dropped I']), ('شُعَاع', ['dropped U']), ('بِجَدّ', ['dropped A'])] whisper=0.210 unheard=['بجد'] lively=14.6
+     take 4: bad=1 [('بِجَدّ', ['dropped I'])] whisper=0.222 unheard=['شعاع'] lively=16.3
+     take 5: bad=0 [] whisper=0.210 unheard=['شعاع'] lively=17.6
+     take 6: bad=1 [('حَطّ', ['extra vowel A'])] whisper=0.059 unheard=[] lively=15.8
+     take 7: bad=1 [('شُعَاع', ['dropped U'])] whisper=0.088 unheard=[] lively=18.7
+     take 8: bad=1 [('حَطّ', ['extra vowel e'])] whisper=0.059 unheard=[] lively=20.4
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: واحد حَطّ دِمَاغُه في شُعَاع بْرُوتُونَات. بِجَدّ؟
+      heard: واحد حط دماغه في شعب روتونات بجد
+      phones: w a ħ e d x a t̪ a d i m e q u f ʃ o aː b r u t u n e b i ɡ a d
+[1] P/Mohammed: آه… عالم روسي كان بيصلّح جهاز وماخدش باله.
+     take 1: bad=2 [('عَالِم', ['dropped A']), ('بَالُه', ['dropped U'])] whisper=0.128 unheard=[] lively=12.5
+     take 2: bad=3 [('عَالِم', ['dropped A']), ('بِيْصَلَّح', ['I->O (unclear)', 'said light (1.09 x plain a, needs <= 0.92): heavy letter not heard']), ('بَالُه', ['dropped U'])] whisper=0.382 unheard=[] lively=14.9
+     take 3: bad=4 [('عَالِم', ['dropped A']), ('جِهَاز', ['dropped I']), ('وِمَاخَدْش', ['dropped A*']), ('بَالُه', ['dropped U'])] whisper=0.103 unheard=[] lively=14.8
+     take 4: bad=2 [('عَالِم', ['dropped A']), ('جِهَاز', ['dropped I'])] whisper=0.178 unheard=[] lively=15.8
+     take 5: bad=4 [('عَالِم', ['dropped A']), ('جِهَاز', ['dropped I']), ('وِمَاخَدْش', ['dropped A*', 'A->U']), ('بَالُه', ['dropped U'])] whisper=0.103 unheard=[] lively=14.0
+     take 6: bad=1 [('عَالِم', ['dropped A', 'I->A (unclear)'])] whisper=0.103 unheard=[] lively=11.2
+     take 7: bad=2 [('عَالِم', ['dropped A']), ('جِهَاز', ['dropped I'])] whisper=0.128 unheard=[] lively=12.9
+     take 8: bad=3 [('عَالِم', ['dropped A']), ('وِمَاخَدْش', ['dropped A*', 'A->U']), ('بَالُه', ['dropped U'])] whisper=0.077 unheard=[] lively=17.1
+   => BEST bad=1 [(1, 'عَالِم', ['dropped A', 'I->A (unclear)'])] whisper=0.103 (8 takes)  <-- CHECK
+      say: آه. عالم رُوسِي كان بِيْصَلَّح جِهَاز وِمَاخَدْش بَالُه.
+      heard: عالم روسي كان بيصلح جهاز وما خدش باله
+      phones: ɑː a l a m r uː s iː k a n b i s o l a h ɡ e h eː z uː m e x ɛ tʃ b eː l u
+[2] P/Mohammed: الشعاع عدّى من راسه… وشاف نور أقوى من ألف شمس.
+     take 1: bad=3 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('أَقْوَى', ['MSA q (Egyptian says a glottal stop)']), ('شَمْس', ['dropped A'])] whisper=0.024 unheard=[] lively=12.3
+     take 2: bad=2 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('أَقْوَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=21.8
+     take 3: bad=1 [('الشُّعَاع', ['dropped U', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=15.4
+     take 4: bad=2 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('رَاسُه', ['U->W (vowel heard as consonant)'])] whisper=0.024 unheard=[] lively=15.6
+     take 5: bad=1 [('الشُّعَاع', ['dropped A', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.024 unheard=[] lively=11.0
+     take 6: bad=2 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِن', ['I->U (unclear)'])] whisper=0.024 unheard=[] lively=14.3
+     take 7: bad=3 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِن', ['I->A (unclear)']), ('رَاسُه', ['U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=13.9
+     take 8: bad=1 [('الشُّعَاع', ['dropped A', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.024 unheard=[] lively=11.8
+   => BEST bad=1 [(0, 'الشُّعَاع', ['dropped U', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الشُّعَاع عدى مِن رَاسُه. وِشَاف نور أَءْوَى من أَلْف شمس.
+      heard: الشعاع عدى من رأسه وشاف نور أقوى من ألف شمس
+      phones: ʃ a a d ə m ə n r ɔ s uː w uː ʃ ɛ f n uː r a w a m ɪ n a l f ə ʃ a m s
+[5] E/Mariam: استنى… بروتونات؟ يعني إنت السبب؟!
+     take 1: bad=2 [('يَعْنِي', ['extra vowel A']), ('السَّبَب', ['dropped A', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=17.9
+     take 2: bad=1 [('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=13.1
+     take 3: bad=1 [('إِنْتَ', ['dropped I'])] whisper=0.000 unheard=[] lively=20.4
+     take 4: bad=2 [('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.421 unheard=['بروتونات'] lively=27.8
+     take 5: bad=3 [('بْرُوتُونَات', ['dropped U', 'dropped U']), ('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.421 unheard=['بروتونات'] lively=24.6
+     take 6: bad=1 [('السَّبَب', ['dropped A', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=24.4
+     take 7: bad=2 [('بْرُوتُونَات', ['dropped U', 'dropped U']), ('السَّبَب', ['dropped A', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.421 unheard=['بروتونات'] lively=24.0
+     take 8: bad=1 [('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=23.6
+   => BEST bad=1 [(4, 'السَّبَب', ['dropped A', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اِسْتَنَّى. بْرُوتُونَات؟ يَعْنِي إِنْتَ السبب؟
+      heard: استنى بروتونات يعني أنت السبب؟
+      phones: s t a n n a b r u t u n eː j aː n iː ʔ i n t a s a b
+TOTAL dur 15.73 s | lines with vowel issues: 3 | worst whisper 0.25
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8909.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7268.97it/s]
+[0] E/Mariam: واحد حط دماغه في شعاع بروتونات… بجد؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30966.13it/s]
+     take 1: bad=0 [] whisper=0.118 unheard=[] lively=15.5
+     take 2: bad=1 [('شُعَاع', ['U->W (vowel heard as consonant)'])] whisper=0.118 unheard=[] lively=14.8
+     take 3: bad=2 [('شُعَاع', ['dropped U']), ('بِجَدّ', ['dropped I'])] whisper=0.210 unheard=['بجد'] lively=11.6
+     take 4: bad=0 [] whisper=0.340 unheard=['واحد', 'بجد'] lively=17.7
+     take 5: bad=3 [('شُعَاع', ['dropped U']), ('بْرُوتُونَات', ['extra vowel U']), ('بِجَدّ', ['extra vowel A'])] whisper=0.251 unheard=[] lively=22.9
+     take 6: bad=1 [('شُعَاع', ['dropped U'])] whisper=0.210 unheard=['شعاع'] lively=22.5
+     take 7: bad=2 [('بْرُوتُونَات', ['dropped U']), ('بِجَدّ', ['dropped I'])] whisper=0.222 unheard=['واحد'] lively=17.3
+     take 8: bad=2 [('دِمَاغُه', ['dropped I']), ('شُعَاع', ['U->W (vowel heard as consonant)'])] whisper=0.210 unheard=['شعاع'] lively=18.3
+   => BEST bad=0 [] whisper=0.118 (8 takes)
+      say: وَاحِد حَطّ دِمَاغُه فِي شُعَاع بْرُوتُونَات. بِجَدّ؟
+      heard: واحد حتى دماغه في شعاب روتونات بجد
+      phones: w a ħ e t ħ a t̪ a d i m e q u f i ʃ o a b r u t u n eː t b i ɡ a d
+[1] P/Mohammed: آه… عالم روسي كان بيصلّح جهاز وماخدش باله.
+     take 1: bad=2 [('عَالِم', ['dropped A']), ('بِيْصَلَّح', ['I->U (unclear)'])] whisper=0.210 unheard=['باله'] lively=11.8
+     take 2: bad=1 [('عَالِم', ['dropped A', 'I->A (unclear)'])] whisper=0.077 unheard=[] lively=12.9
+     take 3: bad=4 [('عَالِم', ['dropped A']), ('بِيْصَلَّح', ['dropped A*', 'said light (1.13 x plain a, needs <= 0.92): heavy letter not heard']), ('وِمَاخَدْش', ['dropped A*']), ('بَالُه', ['dropped U'])] whisper=0.204 unheard=[] lively=10.2
+     take 4: bad=3 [('عَالِم', ['dropped A']), ('بِيْصَلَّح', ['extra vowel A']), ('بَالُه', ['dropped U'])] whisper=0.103 unheard=[] lively=15.3
+     take 5: bad=2 [('عَالِم', ['dropped A']), ('وِمَاخَدْش', ['dropped A*', 'A->U'])] whisper=0.077 unheard=[] lively=15.3
+     take 6: bad=2 [('عَالِم', ['dropped A', 'I->A (unclear)']), ('وِمَاخَدْش', ['dropped A*'])] whisper=0.103 unheard=[] lively=14.6
+     take 7: bad=3 [('عَالِم', ['dropped A']), ('جِهَاز', ['dropped I']), ('وِمَاخَدْش', ['dropped A*'])] whisper=0.204 unheard=[] lively=15.3
+     take 8: bad=3 [('عَالِم', ['dropped A']), ('وِمَاخَدْش', ['dropped A*']), ('بَالُه', ['dropped U'])] whisper=0.178 unheard=[] lively=13.5
+   => BEST bad=1 [(1, 'عَالِم', ['dropped A', 'I->A (unclear)'])] whisper=0.077 (8 takes)  <-- CHECK
+      say: آه. عالم رُوسِي كَان بيصلح جِهَاز وِمَاخَدْش باله.
+      heard: عالم روسي كان بيصلح جهاز وماخدش باله
+      phones: a a l a m r uː s i k e n b i s a l l a ħ a ɡ i h e z u m e x a tʃ y b eː l u
+[2] P/Mohammed: الشعاع عدّى من راسه… وشاف نور أقوى من ألف شمس.
+     take 1: bad=3 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I']), ('أَقْوَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=14.5
+     take 2: bad=3 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('رَاسُه', ['U->W (vowel heard as consonant)']), ('أَقْوَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=26.6
+     take 3: bad=2 [('الشُّعَاع', ['dropped U', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِن', ['I->A (unclear)'])] whisper=0.024 unheard=[] lively=15.0
+     take 4: bad=2 [('مِن', ['I->A (unclear)']), ('رَاسُه', ['U->W (vowel heard as consonant)'])] whisper=0.024 unheard=[] lively=14.0
+     take 5: bad=1 [('الشُّعَاع', ['dropped U', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.210 unheard=['راسه'] lively=10.6
+     take 6: bad=2 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِن', ['I->A (unclear)'])] whisper=0.024 unheard=[] lively=13.8
+     take 7: bad=3 [('الشُّعَاع', ['dropped U']), ('مِن', ['I->U (unclear)']), ('رَاسُه', ['dropped A*'])] whisper=0.024 unheard=[] lively=13.3
+     take 8: bad=1 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.024 unheard=[] lively=12.2
+   => BEST bad=1 [(0, 'الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: الشُّعَاع عدى من رَاسُه. وِشَاف نور أَءْوَى من أَلْف شَمْس.
+      heard: الشعاع عد من راسه وشاف نور أقوى من ألف شمس
+      phones: ʃ o aː h a d e m ə n d r oː s uː w u ʃ e f n uː r ɛ w a m i n ɛ l f i ʃ e m s
+[5] E/Mariam: استنى… بروتونات؟ يعني إنت السبب؟!
+     take 1: bad=1 [('السَّبَب', ['dropped A', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=20.9
+     take 2: bad=2 [('بْرُوتُونَات', ['dropped U', 'dropped U', 'dropped A*']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.421 unheard=['بروتونات'] lively=34.0
+     take 3: bad=2 [('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=34.1
+     take 4: bad=3 [('بْرُوتُونَات', ['dropped U', 'dropped U']), ('إِنْتَ', ['dropped I']), ('السَّبَب', ['dropped A', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.421 unheard=['بروتونات'] lively=15.1
+     take 5: bad=2 [('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=27.3
+     take 6: bad=1 [('إِنْتَ', ['dropped I'])] whisper=0.000 unheard=[] lively=24.1
+     take 7: bad=1 [('السَّبَب', ['dropped A', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=22.2
+     take 8: bad=3 [('بْرُوتُونَات', ['dropped U', 'dropped U', 'dropped A*']), ('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.421 unheard=['بروتونات'] lively=34.3
+   => BEST bad=1 [(3, 'إِنْتَ', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اِسْتَنَّى. بْرُوتُونَات؟ يعني إنت السَّبَب؟
+      heard: استنى بروتونات يعني انت السبب
+      phones: e s t a n n a b r u t u n eː t j a n ɪ n t a s s a b a
+TOTAL dur 15.88 s | lines with vowel issues: 3 | worst whisper 0.25
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8909.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7096.85it/s]
+[1] P/Mohammed: آه… عالم روسي كان بيصلّح جهاز وماخدش باله.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25347.20it/s]
+     take 1: bad=2 [('عَالِم', ['dropped A']), ('وِمَاخَدْش', ['dropped A*'])] whisper=0.128 unheard=[] lively=10.7
+     take 2: bad=2 [('عَالِم', ['dropped A']), ('وِمَاخَدْش', ['dropped A*', 'A->U'])] whisper=0.077 unheard=[] lively=13.1
+     take 3: bad=3 [('عَالِم', ['dropped A']), ('جِهَاز', ['dropped I']), ('بَالُه', ['dropped U'])] whisper=0.103 unheard=[] lively=14.7
+     take 4: bad=1 [('عَالِم', ['dropped A', 'I->A (unclear)'])] whisper=0.103 unheard=[] lively=13.0
+     take 5: bad=1 [('عَالِم', ['dropped A'])] whisper=0.128 unheard=[] lively=12.7
+     take 6: bad=2 [('عَالِم', ['dropped A']), ('بِيْصَلَّح', ['I->U (unclear)'])] whisper=0.154 unheard=[] lively=11.9
+     take 7: bad=2 [('عَالِم', ['dropped A']), ('بَالُه', ['dropped U'])] whisper=0.128 unheard=[] lively=16.0
+     take 8: bad=2 [('بِيْصَلَّح', ['dropped I*']), ('وِمَاخَدْش', ['dropped A*', 'A->U'])] whisper=0.077 unheard=[] lively=16.0
+   => BEST bad=1 [(1, 'عَالِم', ['dropped A', 'I->A (unclear)'])] whisper=0.103 (8 takes)  <-- CHECK
+      say: آه. عالم رُوسِي كَان بيصلح جِهَاز وِمَاخَدْش بَالُه.
+      heard: عالم روسي كان بيصلح جهاز ومخدش باله
+      phones: a a l a m r uː s i k e n b i s a l l a ħ ɡ i h eː z uː m e x a tʃ b e l u
+[2] P/Mohammed: الشعاع عدّى من راسه… وشاف نور أقوى من ألف شمس.
+     take 1: bad=2 [('الشُّعَاع', ['dropped U', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('أَقْوَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.6
+     take 2: bad=2 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('أَقْوَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=25.8
+     take 3: bad=1 [('الشُّعَاع', ['dropped A', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=10.8
+     take 4: bad=0 [] whisper=0.024 unheard=[] lively=11.8
+     take 5: bad=1 [('الشُّعَاع', ['dropped U', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=15.8
+     take 6: bad=2 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِن', ['I->A (unclear)'])] whisper=0.024 unheard=[] lively=14.1
+     take 7: bad=2 [('الشُّعَاع', ['dropped U', 'article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.024 unheard=[] lively=11.5
+     take 8: bad=1 [('الشُّعَاع', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.024 unheard=[] lively=13.0
+   => BEST bad=0 [] whisper=0.024 (8 takes)
+      say: الشعاع عَدَّى مِن رَاسُه. وِشَاف نور أَءْوَى من أَلْف شَمْس.
+      heard: الشعاع عد من رأسه وشاف نور أقوى من ألف شمس
+      phones: e ʃ o h aː a d d a m ə n d r o s uː w i ʃ eː f n uː r ɛ w a m ə n ɛ l f ə ʃ a m s
+[5] E/Mariam: استنى… بروتونات؟ يعني إنت السبب؟!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=26.4
+     take 2: bad=2 [('بْرُوتُونَات', ['dropped U', 'dropped U', 'dropped A*']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.421 unheard=['بروتونات'] lively=17.3
+     take 3: bad=2 [('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=29.5
+     take 4: bad=2 [('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=29.8
+     take 5: bad=1 [('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=27.6
+     take 6: bad=2 [('إِنْتَ', ['dropped I']), ('السَّبَب', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=29.5
+     take 7: bad=0 [] whisper=0.036 unheard=[] lively=17.1
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: اِسْتَنَّى. بْرُوتُونَات؟ يَعْنِي إِنْتَ السَّبَب؟
+      heard: استنى بروتونات يعني أنت السبب
+      phones: s t a n a b r u t u n e j aː n i ʔ i n t a s s a b a b
+TOTAL dur 15.84 s | lines with vowel issues: 1 | worst whisper 0.25

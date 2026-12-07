@@ -34,6 +34,7 @@ def alts(k):
 from eg_vowels import check_line
 from phonemes import phones
 import eg_emph as EMPH
+import eg_voiceid as VID
 
 
 def heavy_words(text):
@@ -53,6 +54,11 @@ def full_check(wav, targets, strict, hard, cons, breaks, voice):
             byw.setdefault(wi, (w, []))[1].extend(y)
         rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
         nbad = len(rep)
+    if voice and os.environ.get("FS_VOICEID", "1") != "0":      # same speaker through the whole take (eg_voiceid)
+        drift = VID.check(wav, voice)
+        if drift:
+            rep = list(rep) + [(-1, "voice", drift)]
+            nbad += 1
     return nbad, rep, ph
 
 HAR = re.compile(r"[ً-ْٰ]")
@@ -307,7 +313,24 @@ def vo_gate(ep, meta, voices, wgood=0.25):
         elif m["pauses_final"]:
             bad[i] = "pause problem: " + "; ".join(
                 f"{p.get('kind', 'gap')} {p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
+        elif os.environ.get("FS_VOICEID", "1") != "0" and _voice_drift(m, voices[who]):
+            bad[i] = "final audio: " + "; ".join(_voice_drift(m, voices[who]))
     return bad
+
+
+def _voice_drift(m, voice):
+    """moaz, Dec 7: a third voice on «ست شهور ليل». The shipped audio must stay one speaker (eg_voiceid)."""
+    p = m["wav"] if os.path.exists(m["wav"]) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "vo",
+                                                              os.path.basename(m["wav"]))
+    if not os.path.exists(p):
+        return []
+    key = (p, os.path.getmtime(p))
+    if key not in _VD:
+        _VD[key] = VID.check(p, m.get("voice") or voice)
+    return _VD[key]
+
+
+_VD = {}
 
 
 def next_mode(m, k):

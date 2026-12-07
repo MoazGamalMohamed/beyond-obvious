@@ -1,24 +1,44 @@
   [FS-A21] line 2: slip-prone word 'خالص' (failed 100% of 32 takes) - consider rewording
 [FS-A21] check OK (6 lines)
-[FS-A21] re-voicing only lines [3]
-  $ fisabil_vo.py FS-A21 8 3
-   line 0 E: vowels OK | words 0.19 | lively 20.5 | 3.04s
-   line 1 P: vowels OK | words 0.0 | lively 13.6 | 2.02s
-   line 2 E: vowels OK | words 0.087 | lively 21.0 | 2.0s
-   line 3 P: vowels [[3, 'بِيْلِفّ', ['I->A (unclear)']]] | words 0.42 | lively 13.3 | 2.89s
-   line 4 P: vowels OK | words 0.08 | lively 15.6 | 2.28s
-   line 5 E: vowels OK | words 0.134 | lively 15.7 | 2.4s
-[FS-A21] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-A21 8 3
-   line 0 E: vowels OK | words 0.19 | lively 20.5 | 3.04s
-   line 1 P: vowels OK | words 0.0 | lively 13.6 | 2.02s
-   line 2 E: vowels OK | words 0.087 | lively 21.0 | 2.0s
-   line 3 P: vowels OK | words 0.193 | lively 15.9 | 2.96s
-   line 4 P: vowels OK | words 0.08 | lively 15.6 | 2.28s
-   line 5 E: vowels OK | words 0.134 | lively 15.7 | 2.4s
-  $ fs_words.py FS-A21
-  $ fs_story.py FS-A21 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/FS-A21.mp4
-  $ fs_story.py FS-A21 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/cover.png
-  $ fs_story.py FS-A21 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/qa_sheet.png
-[FS-A21] QA: 15.8s, -14.4 LUFS
-[FS-A21] done in 49.8 min
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35247.65it/s]
+   rescore line 0: 0 -> 1 [('هَيِقْتِل', ['MSA q (Egyptian says a glottal stop)'])]
+   re-listen line 0 (large-v3-turbo): لو رميد جنيه من فوق أطول برج في الدنيا هيقتل حد
+   rescore line 0 words: 0.19 -> 0.022
+   rescore line 1: 0 -> 1 [('هَيِخْبَط', ['I->U (unclear)', 'A->U', 'said light (1.09 x plain a, needs <= 0.85): heavy letter not heard'])]
+   re-listen line 1 (large-v3-turbo): لا هيغبط زي الأرصى
+   rescore line 1 words: 0.0 -> 0.111
+   re-listen line 2 (large-v3-turbo): إزاي؟ ده نازل من فوق خالص
+   rescore line 2 words: 0.087 -> 0.0
+   re-listen line 3 (large-v3-turbo): الهوى بيمسكه والجيني بإلفه ويهدي
+   rescore line 3 words: 0.193 -> 0.38
+   re-listen line 4 (large-v3-turbo): بعد كم متر بس بيبطل يسرع
+   rescore line 4 words: 0.08 -> 0.04
+   rescore line 5: 0 -> 3 [('الخَطَر', ['article l not said (ال dropped)']), ('الحَقِيقِي', ['article l not said (ال dropped)']), ('الجِنِيه', ['article il- not said (ال dropped)'])]
+   re-listen line 5 (large-v3-turbo): يعني الخطر الحقيقي إني أضيع جيني
+   rescore line 5 words: 0.134 -> 0.193
+[FS-A21] re-voicing only lines [0, 1, 3, 5]
+  $ fisabil_vo.py FS-A21 8 0,1,3,5
+   line 0 E: vowels OK | words 0.21 | lively 14.3 | 2.99s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels [[2, 'وِالجِنِيه', ['I->A (unclear)']], [3, 'بِيْلِفّ', ['I->A (unclear)']]] | words 0.16 | lively 13.8 | 2.86s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels [[3, 'إِنِّي', ['dropped I']], [5, 'الجِنِيه', ['dropped I', 'article il- not said (ال dropped)']]] | words 0.0 | lively 25.2 | 2.4s
+[FS-A21] lines [0, 3, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A21 8 0,3,5
+   line 0 E: vowels OK | words 0.022 | lively 14.8 | 3.01s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels OK | words 0.16 | lively 13.4 | 2.93s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels [[1, 'الخَطَر', ['dropped A*', 'article l not said (ال dropped)']], [4, 'أَضَيَّع', ['dropped A*', 'dropped A*']]] | words 0.029 | lively 17.4 | 2.4s
+[FS-A21] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A21 8 5
+   line 0 E: vowels OK | words 0.022 | lively 14.8 | 3.01s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels OK | words 0.16 | lively 13.4 | 2.93s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels [[1, 'الخَطَر', ['article l not said (ال dropped)']], [5, 'الجِنِيه', ['article il- not said (ال dropped)']]] | words 0.0 | lively 20.6 | 2.37s
+[FS-A21] lines [5] not clean yet -> stop
+[FS-A21] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A21 fix

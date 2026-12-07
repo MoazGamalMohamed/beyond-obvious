@@ -264,3 +264,135 @@ l4 cut 0.48s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.34 | الشمس@
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.30 | ده@0.66 | فاضي@0.84 | بالشكل@1.18 | ده؟!@1.56
 [FS/FS-A16] 19.13s 1147 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8987.84it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7337.84it/s]
+[0] E/Mariam: لو الشمس بقت قد برتقانة… الأرض هتبقى قد إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24562.99it/s]
+     take 1: bad=4 [('لَو', ['dropped A']), ('بَقِت', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.146 unheard=[] lively=24.5
+     take 2: bad=7 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بُرْتُقَانَة', ['dropped U', 'A->I']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*'])] whisper=0.073 unheard=[] lively=24.7
+     take 3: bad=6 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped I']), ('بُرْتُقَانَة', ['U->A (unclear)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('قَدّ', ['dropped A*']), ('إِيه', ['A->I'])] whisper=0.000 unheard=[] lively=22.8
+     take 4: bad=6 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped I']), ('قَدّ', ['dropped A*'])] whisper=0.049 unheard=[] lively=15.5
+     take 5: bad=5 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped I']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.049 unheard=[] lively=23.2
+     take 6: bad=5 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*'])] whisper=0.049 unheard=[] lively=20.6
+     take 7: bad=6 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('إِيه', ['A->I'])] whisper=0.024 unheard=[] lively=21.6
+     take 8: bad=5 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('هَتِبْقَى', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I'])] whisper=0.210 unheard=['بات'] lively=25.7
+   => BEST bad=4 [(0, 'لَو', ['dropped A']), (2, 'بَقِت', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), (4, 'بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), (7, 'قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.146 (8 takes)  <-- CHECK
+      say: لَو الشَّمْس بَقِت قَدّ بُرْتُقَانَة. الأَرْض هَتِبْقَى قَدّ إِيه؟
+      heard: لو الشمس بقى تقضى برتقان الأرض هتبقى قدقي
+      phones: l o ʃ a m s e b q a d[ a b u r t[ u q o n ʔ i l ʔ a r d a h t i b ʔ a q a d iː
+[1] P/Mohammed: حباية رمل صغيرة… بعيدة عنها حوالي عشرة متر.
+     take 1: bad=1 [('حَوَالِي', ['dropped A'])] whisper=0.000 unheard=[] lively=12.5
+     take 2: bad=1 [('صُغَيَّرَة', ['dropped A*'])] whisper=0.210 unheard=['حبايه'] lively=13.8
+     take 3: bad=3 [('حَبَّايِت', ['dropped A']), ('عَنْهَا', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=10.9
+     take 4: bad=2 [('حَبَّايِت', ['dropped A']), ('عَشَرَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=13.7
+     take 5: bad=2 [('عَنْهَا', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=10.5
+     take 6: bad=2 [('حَبَّايِت', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=11.2
+     take 7: bad=4 [('صُغَيَّرَة', ['dropped A*', 'dropped A*']), ('بِعِيدَة', ['dropped I*']), ('عَنْهَا', ['dropped A']), ('حَوَالِي', ['dropped A'])] whisper=0.000 unheard=[] lively=12.5
+     take 8: bad=3 [('عَنْهَا', ['dropped A']), ('حَوَالِي', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=14.1
+   => BEST bad=1 [(5, 'حَوَالِي', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَبَّايِت رَمْل صُغَيَّرَة. بِعِيدَة عَنْهَا حَوَالِي عَشَرَة مِتْر.
+      heard: حباية رمل صغيرة بعيدة عنها حوالي عشرة متر
+      phones: h a b eː j i t r o m l a s uː q ɑ j ɔ r b e h iː d a h a n a ħ w a l a ʃ ɔ r o m i t r
+[2] E/Mariam: حباية رمل؟! طب وأقرب نجم؟
+     take 1: bad=1 [('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.340 unheard=['رمل'] lively=25.7
+     take 2: bad=1 [('وِأَقْرَب', ['dropped A*'])] whisper=0.245 unheard=['حبايه'] lively=23.5
+     take 3: bad=2 [('وِأَقْرَب', ['dropped A*']), ('نَجْم', ['A->I'])] whisper=0.245 unheard=['حبايه'] lively=12.8
+     take 4: bad=3 [('حَبَّايِت', ['dropped A', 'dropped A']), ('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('نَجْم', ['dropped A'])] whisper=0.340 unheard=['حبايه'] lively=31.8
+     take 5: bad=3 [('حَبَّايِت', ['dropped A']), ('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('نَجْم', ['A->I'])] whisper=0.245 unheard=['حبايه'] lively=18.1
+     take 6: bad=2 [('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('نَجْم', ['A->I'])] whisper=0.293 unheard=['حبايه'] lively=17.9
+     take 7: bad=2 [('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('نَجْم', ['A->I'])] whisper=0.340 unheard=['رمل'] lively=26.9
+     take 8: bad=2 [('حَبَّايِت', ['dropped A']), ('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.245 unheard=['حبايه'] lively=25.8
+   => BEST bad=1 [(3, 'وِأَقْرَب', ['dropped A*'])] whisper=0.245 (8 takes)  <-- CHECK
+      say: حَبَّايِت رمل؟ طَب وأقرب نَجْم؟
+      heard: حبيت رمل؟ طب وقرب نجم
+      phones: ħ a b a j t ɹ a m l t a b u ʔ r a b n a ɡ
+TOTAL dur 17.21 s | lines with vowel issues: 3 | worst whisper 0.245
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9219.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7262.78it/s]
+[0] E/Mariam: لو الشمس بقت قد برتقانة… الأرض هتبقى قد إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27846.87it/s]
+     take 1: bad=5 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.146 unheard=[] lively=21.5
+     take 2: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped I']), ('الأَرْض', ['article il- not said (ال dropped)']), ('قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.124 unheard=[] lively=21.3
+     take 3: bad=7 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*', 'dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('هَتِبْقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('قَدّ', ['extra vowel I'])] whisper=0.221 unheard=[] lively=22.5
+     take 4: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*', 'dropped I']), ('بُرْتُقَانَة', ['U->I (unclear)', 'A->I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I'])] whisper=0.221 unheard=['برتانه'] lively=19.9
+     take 5: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*']), ('بُرْتُقَانَة', ['A->I']), ('قَدّ', ['extra vowel I'])] whisper=0.024 unheard=[] lively=24.3
+     take 6: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('الأَرْض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('هَتِبْقَى', ['dropped I']), ('قَدّ', ['dropped A*'])] whisper=0.148 unheard=[] lively=21.8
+     take 7: bad=6 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped I']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped I']), ('قَدّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.7
+     take 8: bad=5 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped I']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.098 unheard=[] lively=18.6
+   => BEST bad=4 [(1, 'الشَّمْس', ['article il- not said (ال dropped)']), (2, 'بَقِت', ['dropped A*']), (4, 'بُرْتُقَانَة', ['A->I']), (7, 'قَدّ', ['extra vowel I'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: لو الشمس بَقِت قد بُرْتُءَانَة. الأرض هَتِبْقَى قد إيه؟
+      heard: لو الشمس بقت قد بورتقانة الأرض هتبقى قد إيه؟
+      phones: l aʊ ʃ a m s b i t a d b u r t u ʔ i n a a l a r d a h a t i b a ʔ a d i ʔ iː
+[1] P/Mohammed: حباية رمل صغيرة… بعيدة عنها حوالي عشرة متر.
+     take 1: bad=1 [('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.024 unheard=[] lively=11.7
+     take 2: bad=2 [('حَبَّايِت', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=12.1
+     take 3: bad=2 [('حَبَّايِت', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=12.0
+     take 4: bad=2 [('حَبَّايِت', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=11.5
+     take 5: bad=2 [('حَبَّايِت', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=15.1
+     take 6: bad=2 [('عَنْهَا', ['dropped A']), ('عَشَرَة', ['dropped A*', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.028 unheard=[] lively=13.7
+     take 7: bad=1 [('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.024 unheard=[] lively=12.2
+     take 8: bad=1 [('عَشَرَة', ['extra vowel A'])] whisper=0.210 unheard=['حبايه'] lively=12.2
+   => BEST bad=1 [(6, 'عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: حَبَّايِت رَمْل صُغَيَّرَة. بعيدة عنها حَوَالِي عَشَرَة متر.
+      heard: حباية رمل صغيرة بعيد عنها حوالي عشرة متر
+      phones: h a b eː i t r o m l u s uː q a j o r b ɛ iː d a a n h a ħ a eː l j aː ʃ ɔ r ə t m i t r
+[2] E/Mariam: حباية رمل؟! طب وأقرب نجم؟
+     take 1: bad=2 [('رَمْل', ['extra vowel I']), ('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.245 unheard=['حبايه'] lively=23.3
+     take 2: bad=0 [] whisper=0.340 unheard=['حبايه'] lively=20.5
+     take 3: bad=1 [('حَبَّايِت', ['dropped A'])] whisper=0.245 unheard=['حبايه'] lively=22.1
+     take 4: bad=1 [('وِأَقْرَب', ['dropped A*'])] whisper=0.340 unheard=['حبايه'] lively=23.3
+     take 5: bad=3 [('حَبَّايِت', ['dropped A']), ('وِأَقْرَب', ['dropped A*']), ('نَجْم', ['A->I'])] whisper=0.245 unheard=['حبايه'] lively=26.3
+     take 6: bad=2 [('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('نَجْم', ['A->I'])] whisper=0.293 unheard=['حبايه'] lively=26.3
+     take 7: bad=2 [('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('نَجْم', ['A->I'])] whisper=0.245 unheard=['حبايه'] lively=25.7
+     take 8: bad=3 [('رَمْل', ['extra vowel I']), ('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)']), ('نَجْم', ['A->I'])] whisper=0.245 unheard=['حبايه'] lively=26.6
+   => BEST bad=0 [] whisper=0.34 (8 takes)  <-- CHECK
+      say: حبايت رمل؟ طَب وأقرب نَجْم؟
+      heard: حبيت رم؟ طب و أقرب نجم
+      phones: ħ a b a t ɹ a m t a b u ʔ a r a b n a ɡ m
+TOTAL dur 17.19 s | lines with vowel issues: 2 | worst whisper 0.34
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8791.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7201.73it/s]
+[0] E/Mariam: لو الشمس بقت قد برتقانة… الأرض هتبقى قد إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25681.02it/s]
+     take 1: bad=6 [('الشَّمْس', ['article il- not said (ال dropped)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I'])] whisper=0.073 unheard=[] lively=18.1
+     take 2: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بُرْتُقَانَة', ['U->I (unclear)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.197 unheard=[] lively=20.9
+     take 3: bad=6 [('بَقِت', ['dropped A*', 'dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*'])] whisper=0.024 unheard=[] lively=27.2
+     take 4: bad=5 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بُرْتُقَانَة', ['U->I (unclear)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped I']), ('قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.049 unheard=[] lively=16.4
+     take 5: bad=5 [('بَقِت', ['dropped I']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['بات'] lively=18.5
+     take 6: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*']), ('بُرْتُقَانَة', ['U->A (unclear)', 'A->I']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.270 unheard=[] lively=25.2
+     take 7: bad=4 [('بَقِت', ['dropped A*', 'dropped I']), ('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('هَتِبْقَى', ['dropped A*']), ('قَدّ', ['dropped A*'])] whisper=0.024 unheard=[] lively=20.9
+     take 8: bad=6 [('الشَّمْس', ['article il- not said (ال dropped)']), ('بَقِت', ['dropped A*', 'dropped I']), ('بُرْتُقَانَة', ['U->A (unclear)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('هَتِبْقَى', ['dropped A*']), ('قَدّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.173 unheard=[] lively=17.7
+   => BEST bad=4 [(1, 'الشَّمْس', ['article il- not said (ال dropped)']), (4, 'بُرْتُقَانَة', ['U->I (unclear)']), (5, 'الأَرْض', ['article il- not said (ال dropped)']), (7, 'قَدّ', ['dropped A*', 'extra vowel I'])] whisper=0.197 (8 takes)  <-- CHECK
+      say: لَو الشمس بَقِت قد برتقانة. الأرض هتبقى قد إِيه؟
+      heard: لو الشمس بقيت قدبرتقان الأرض هتبقى دقيه
+      phones: l a w ʃ a m s b a ʔ i t a d b i r t u ʔ eː n l a r d a h t i b ʔ a d i ʔ iː
+[1] P/Mohammed: حباية رمل صغيرة… بعيدة عنها حوالي عشرة متر.
+     take 1: bad=3 [('حَبَّايِت', ['dropped A']), ('صُغَيَّرَة', ['said light (0.92 x plain a, needs <= 0.92): heavy letter not heard']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=13.0
+     take 2: bad=1 [('حَبَّايِت', ['dropped A'])] whisper=0.210 unheard=['حبايه'] lively=13.7
+     take 3: bad=2 [('حَبَّايِت', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=11.3
+     take 4: bad=3 [('حَبَّايِت', ['dropped A']), ('عَنْهَا', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=14.0
+     take 5: bad=3 [('حَبَّايِت', ['dropped A']), ('عَنْهَا', ['dropped A']), ('عَشَرَة', ['dropped A*', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=16.2
+     take 6: bad=2 [('صُغَيَّرَة', ['dropped A*']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=13.5
+     take 7: bad=0 [] whisper=0.024 unheard=[] lively=14.2
+     take 8: bad=1 [('عَشَرَة', ['dropped A*'])] whisper=0.210 unheard=['حبايه'] lively=12.8
+   => BEST bad=0 [] whisper=0.024 (8 takes)
+      say: حبايت رمل صُغَيَّرَة. بعيدة عَنْهَا حَوَالِي عشرة مِتْر.
+      heard: حبايت رمل صغيرة بعيدة عنها حوالي عشرة متر
+      phones: h a b eː i t r ɔ m l u s uː ʁ a j oː r b ɛ iː d a a n h a h a w ɛ l j a ʃ l a t m i t r
+[2] E/Mariam: حباية رمل؟! طب وأقرب نجم؟
+     take 1: bad=1 [('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.245 unheard=['حبايه'] lively=17.6
+     take 2: bad=1 [('رَمْل', ['extra vowel I'])] whisper=0.245 unheard=['حبايه'] lively=25.5
+     take 3: bad=0 [] whisper=0.245 unheard=['حبايه'] lively=32.4
+     take 4: bad=0 [] whisper=0.293 unheard=['حبايه'] lively=28.8
+     take 5: bad=2 [('رَمْل', ['extra vowel I']), ('وِأَقْرَب', ['dropped A*', 'dropped A*'])] whisper=0.245 unheard=['حبايه'] lively=24.6
+     take 6: bad=1 [('وِأَقْرَب', ['dropped A*'])] whisper=0.245 unheard=['حبايه'] lively=25.2
+     take 7: bad=1 [('نَجْم', ['A->I'])] whisper=0.095 unheard=[] lively=24.9
+     take 8: bad=1 [('وِأَقْرَب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.340 unheard=['حبايه', 'رمل'] lively=22.3
+   => BEST bad=0 [] whisper=0.245 (8 takes)  <-- CHECK
+      say: حبايت رَمْل؟ طب وأقرب نَجْم؟
+      heard: حبيت رمل؟ طب وأقرب نجم
+      phones: h a v a t r ɔ m t a b u a r a b n a ɡ m
+TOTAL dur 17.22 s | lines with vowel issues: 1 | worst whisper 0.245

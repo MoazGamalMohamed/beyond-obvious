@@ -43,6 +43,8 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-07 | Voice failed in every take: قلب/لزقت with MSA q, ضايع (i lost), هعيش, الشمس/القطة/المتهم at a line start (article dropped), الدم after a vowel, ده after إزاي؟! | lines reworded (حطيت خوذتك, للشمس؟, هكسب وقت كتير, من الدور العاشر؟!, هسكن, دمك, دي بتلف, السكر بريء… والحفلة هي السبب); avoid تضييع (48/48 takes failed) | `eps/*.py, slip_stats.json` |
 | 2026-12-07 | A line that passed raw but failed after trimming was never re-recorded, so it failed every fix pass | lines failing only on the shipped audio (phonemes, unheard word, pauses) get new takes, up to two rounds | `fs_make.words_and_pauses` |
 | 2026-12-07 | More lines failed in every take: البلحة (a dropped), المية after عشان, كاوتش (loanword not heard), الفشار after !, نقطة مية (construct), طقطقت, فقاعة غاز (construct) | reworded: زي الزبيب, هي المية, بقت شبشب, ده الفشار, فيها مية محبوسة, بطقطق صوابعي كتير, فقاعة صغيرة بتبان فجأة | `eps/FS_B03, FS_B07, FS_B18` |
+| 2026-12-07 | The check rejected vowels that native Egyptians themselves swallow or colour the same way (moaz: "when in doubt compare it with the Egyptian Arabic ... listen how the correct one is done and copy that") | every rejected word is checked on real native recordings with the same check; a vowel flag most natives also get at the same place is how the word is said and is waived (never for moaz's words, article, construct, ق) | `eg_native + egnative.json, eg_vowels.check_line` |
+| 2026-12-07 | «زي الصاروخ»: the article i after the glide y was called missing on every shipped take | after a word ending in y/w the article vowel merges with the glide and cannot be heard apart (same as [i] after [j] inside a word): not judged there; after other consonants it is still required | `eg_vowels.b_need_vowel` |
 
 ## moaz's own corrections (22 words, never overridden)
 
@@ -124,6 +126,80 @@ Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدب
 ## Heavy letters
 
 Words with ص ض ط ظ, and water مَيَّة, must be heard heavy: the fatha next to the heavy letter must be backed (its F2 at most 0.92 × the voice's plain /a/; 0.85 for moaz's words and water). Measured on every take and on the shipped audio.
+
+## Copied from native speakers (the same check run on real Egyptian recordings)
+
+When the check rejects a word, real native speakers saying the same word are run through the exact same check (`eg_native`). If at least 50% of them (at least 4 clips) get the same flag at the same place, that is how Egyptians say the word, so the flag is waived for that word. Never waived: moaz's words, minimal pairs, the article, construct -it, taa marbuta, MSA ق, gender endings.
+
+| Word | Target | Natives heard | Same as natives (waived) |
+|---|---|---|---|
+| اربعه | أَرْبَعَة | 8 | none: natives pass, so the voice must too |
+| اكتر | أَكْتَر | 8 | none: natives pass, so the voice must too |
+| الاستوا | الاِسْتِوَا | 2 | none: natives pass, so the voice must too |
+| البلحه | البَلَحَة | 1 | none: natives pass, so the voice must too |
+| البنصر | البِنْصِر | 1 | none: natives pass, so the voice must too |
+| الجلد | الجِلْد | 6 | none: natives pass, so the voice must too |
+| الحلو | الحِلْو | 8 | none: natives pass, so the voice must too |
+| العين | العِين | 8 | none: natives pass, so the voice must too |
+| القطه | القُطَّة | 8 | none: natives pass, so the voice must too |
+| اللف | اللَّفّ | 7 | none: natives pass, so the voice must too |
+| المتهم | المُتَّهَم | 8 | dropped A @8 |
+| المحيط | المُحِيط | 8 | none: natives pass, so the voice must too |
+| المريخ | المَرِّيخ | 3 | none: natives pass, so the voice must too |
+| المنبه | المُنَبِّه | 4 | U->I (unclear) @3 |
+| النهارده | النَّهَارْدَه | 8 | dropped A* @3 |
+| ان | إِنّ | 8 | none: natives pass, so the voice must too |
+| انا | أَنَا | 8 | none: natives pass, so the voice must too |
+| ايوه | أَيْوَه | 8 | dropped A @4 |
+| بالعين | بِالعِين | 5 | none: natives pass, so the voice must too |
+| بتتكون | بِتِتْكَوِّن | 6 | dropped I @9 |
+| بتسمعه | بِتِسْمَعُه | 8 | dropped U @8 |
+| بتطلع | بِتِطْلَع | 8 | I->A (unclear) @3 |
+| بسرعه | بِسُرْعَة | 8 | none: natives pass, so the voice must too |
+| بطعم | بِطَعْم | 2 | none: natives pass, so the voice must too |
+| بعض | بَعْض | 8 | none: natives pass, so the voice must too |
+| بيدق | بِيْدُقّ | 4 | U->A (unclear) @3 |
+| بيرسم | بِيِرْسِم | 8 | none: natives pass, so the voice must too |
+| بيطلع | بِيِطْلَع | 8 | none: natives pass, so the voice must too |
+| بيعرف | بِيِعْرَف | 8 | dropped I* @1, I->A (unclear) @3 |
+| بيعيد | بِيْعِيد | 7 | none: natives pass, so the voice must too |
+| بيلف | بِيْلِفّ | 8 | none: natives pass, so the voice must too |
+| بينقذني | بِيِنْقِذْنِي | 1 | none: natives pass, so the voice must too |
+| تطول | تِطُول | 5 | I->U (unclear) @1 |
+| تعمل | تِعْمِل | 8 | I->A (unclear) @1 |
+| تمانيه | تَمَانْيَة | 8 | none: natives pass, so the voice must too |
+| جرام | جِرَام | 7 | dropped I @1 |
+| حد | حَدّ | 8 | none: natives pass, so the voice must too |
+| حركه | حَرَكَة | 8 | dropped A* @3 |
+| حيوان | حَيَوَان | 8 | dropped A @3 |
+| خلص | خِلِص | 8 | I->A (unclear) @1, I->A (unclear) @3 |
+| دراعك | دِرَاعَك | 2 | none: natives pass, so the voice must too |
+| ده | دَه | 8 | none: natives pass, so the voice must too |
+| ديناصور | دِينَاصُور | 2 | none: natives pass, so the voice must too |
+| رجع | رِجِع | 8 | I->A (unclear) @3 |
+| رجعت | رِجْعِت | 8 | dropped I* @1, I->A (unclear) @4 |
+| ساقع | سَاقِع | 3 | none: natives pass, so the voice must too |
+| شويه | شُوَيَّة | 8 | dropped U @1 |
+| صغيره | صُغَيَّرَة | 8 | none: natives pass, so the voice must too |
+| ضايع | ضَايِع | 6 | I->A (unclear) @3 |
+| طلعناه | طَلَّعْنَاه | 1 | none: natives pass, so the voice must too |
+| عد | عِدّ | 4 | I->A (unclear) @1, dropped I* @1 |
+| عطشانه | عَطْشَانَة | 4 | none: natives pass, so the voice must too |
+| عقارب | عَقَارِب | 4 | none: natives pass, so the voice must too |
+| عيد | عِيد | 8 | none: natives pass, so the voice must too |
+| فاضيه | فَاضْيَة | 8 | none: natives pass, so the voice must too |
+| لوحدها | لِوَحْدَهَا | 8 | dropped I* @1 |
+| معانا | مَعَانَا | 8 | dropped A @3 |
+| من | مِن | 8 | none: natives pass, so the voice must too |
+| هتطلع | هَتِطْلَع | 8 | dropped A* @1 |
+| هعيش | هَعِيش | 5 | none: natives pass, so the voice must too |
+| هلبس | هَلْبِس | 4 | none: natives pass, so the voice must too |
+| هيصدقه | هَيْصَدَّقُه | 1 | none: natives pass, so the voice must too |
+| وجوه | وِجُوَّه | 8 | none: natives pass, so the voice must too |
+| وربع | وِرُبْع | 8 | extra vowel A @4 |
+| وسبعين | وِسَبْعِين | 2 | none: natives pass, so the voice must too |
+| ولعت | وَلَّعِت | 8 | dropped I* @6 |
+| ولف | وِلِفّ | 8 | none: natives pass, so the voice must too |
 
 ## Reviewed differences from the native corpus (77 words kept on purpose)
 

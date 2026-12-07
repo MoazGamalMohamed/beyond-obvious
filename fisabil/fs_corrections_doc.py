@@ -10,7 +10,9 @@ H = re.compile("[ً-ْٰ]")
 
 
 def build():
-    import eg_lexicon as L, eg_context as EC, eg_ref as R, eg_emph as EM, eg_corrections as C
+    import json
+    import eg_lexicon as L, eg_context as EC, eg_ref as R, eg_emph as EM, eg_corrections as C, eg_native as NV
+    nat = json.load(open(NV.TABLE, encoding="utf-8")) if os.path.exists(NV.TABLE) else {}
     lex = L.LEX
     by = lambda src: sorted((k, v) for k, v in lex.items() if v[2] == src)
     out = ["# Egyptian pronunciation corrections (Fi Sabil)", "",
@@ -51,6 +53,17 @@ def build():
             f"Words with ص ض ط ظ, and water مَيَّة, must be heard heavy: the fatha next to the heavy letter must be "
             f"backed (its F2 at most {EM.HEAVY_MAX:.2f} × the voice's plain /a/; {EM.HEAVY_MAX_HARD:.2f} for moaz's "
             "words and water). Measured on every take and on the shipped audio.", "",
+            "## Copied from native speakers (the same check run on real Egyptian recordings)", "",
+            "When the check rejects a word, real native speakers saying the same word are run through the exact same "
+            f"check (`eg_native`). If at least {int(NV.NATIVE_RATE * 100)}% of them (at least {NV.NATIVE_MIN} clips) "
+            "get the same flag at the same place, that is how Egyptians say the word, so the flag is waived for that "
+            "word. Never waived: moaz's words, minimal pairs, the article, construct -it, taa marbuta, MSA ق, gender "
+            "endings.", "", "| Word | Target | Natives heard | Same as natives (waived) |", "|---|---|---|---|"]
+    for w, e in sorted(nat.items()):
+        ok = NV.waivers().get(w, ("", set()))[1]
+        out.append(f"| {w} | {e['target']} | {e['n']} | " + (", ".join(f"{why} @{p}" for p, why in sorted(ok)) or
+                                                              "none: natives pass, so the voice must too") + " |")
+    out += ["",
             f"## Reviewed differences from the native corpus ({len(R.REVIEWED)} words kept on purpose)", "",
             "| Word | Why ours stays |", "|---|---|"]
     out += [f"| {k} | {why} |" for k, why in sorted(R.REVIEWED.items())]

@@ -76,4 +76,16 @@ ERRORS = [
     ("2026-12-07", "More lines failed in every take: البلحة (a dropped), المية after عشان, كاوتش (loanword not heard), "
      "الفشار after !, نقطة مية (construct), طقطقت, فقاعة غاز (construct)", "reworded: زي الزبيب, هي المية, بقت شبشب, "
      "ده الفشار, فيها مية محبوسة, بطقطق صوابعي كتير, فقاعة صغيرة بتبان فجأة", "eps/FS_B03, FS_B07, FS_B18"),
+    ("2026-12-07", "The check rejected vowels that native Egyptians themselves swallow or colour the same way (moaz: "
+     "\"when in doubt compare it with the Egyptian Arabic ... listen how the correct one is done and copy that\")",
+     "every rejected word is checked on real native recordings with the same check; a vowel flag most natives also "
+     "get at the same place is how the word is said and is waived (never for moaz's words, article, construct, ق)",
+     "eg_native + egnative.json, eg_vowels.check_line"),
+    ("2026-12-07", "«زي الصاروخ»: the article i after the glide y was called missing on every shipped take",
+     "after a word ending in y/w the article vowel merges with the glide and cannot be heard apart (same as [i] "
+     "after [j] inside a word): not judged there; after other consonants it is still required", "eg_vowels.b_need_vowel"),
+    ("2026-12-07", "A third voice on «ست شهور ليل» (A02): Mariam's take slid to a man's pitch (~105 Hz) for one phrase; "
+     "every word was right, so the pronunciation check passed it (same drift in A19, B17 and 30+ held lines)",
+     "every phrase of every take and of the shipped audio must stay in its speaker's pitch range (one speaker per "
+     "line); drifting takes are refused and re-recorded", "eg_voiceid, fisabil_tts.full_check + vo_gate"),
 ]
