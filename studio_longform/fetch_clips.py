@@ -99,7 +99,13 @@ def main():
             else:
                 url, attr = c["url"], c.get("credit", "Public domain")
             credits[key] = attr
+            spec = json.dumps({k: c.get(k) for k in ("file", "url", "ss", "t", "crop")}, sort_keys=True)
+            sfile = dst[:-4] + ".spec"
+            if os.path.exists(dst) and (not os.path.exists(sfile) or open(sfile).read() != spec):
+                if os.path.exists(sfile) or c.get("crop") or c.get("ss") or c.get("t"):
+                    os.remove(dst)                       # trim / crop changed since the cached copy: rebuild it
             if os.path.exists(dst):
+                open(sfile, "w").write(spec)
                 print("cached", key)
                 if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
                 continue
@@ -115,7 +121,7 @@ def main():
                 cmd += ["-t", str(c["t"])]
             cmd += ["-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", dst]
             subprocess.run(cmd, check=True)
-            os.remove(raw)
+            os.remove(raw); open(sfile, "w").write(spec)
             if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
             print("ok", key, "<-", url[:100])
         except Exception as e:                       # a missing clip falls back to photos/vector

@@ -246,11 +246,55 @@ PINNED = {
     "abandoned building broken windows": {                # THE GIANTS LEAN
         "file": "Chernobyl nuclear disaster aftermath abandoned town of Pripyat 01.jpg",
         "creator": "Hnapel", "license": "CC0", "license_url": ""},
+    # ---- week 2, "If the Oceans Vanished Tonight" (picked from find_candidates contact sheets, Dec 7) ----
+    "la paz bolivia city high altitude mountains": {"file": "La Paz a Illimani - panoramio.jpg", "creator": "Pavel Špindler", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"},
+    "titanic wreck bow": {"file": "Detached rusticles hires.jpg", "creator": "Lori Johnston, RMS Titanic Expedition 2003, NOAA-OE", "license": "Public domain", "license_url": ""},
+    "ship stranded in desert sand": {"file": "Moynaq, Aral Sea (6226807306).jpg", "creator": "Arian Zwegers", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "mid atlantic ridge bathymetry": {"file": "Atlantic bathymetry (cropped - South).jpg", "creator": "NOAA", "license": "Public domain", "license_url": ""},
+    "dramatic storm clouds sky": {"file": "Supercell-thunderstorm-in-Kansas.jpg", "creator": "NOAA National Severe Storms Laboratory", "license": "Public domain", "license_url": ""},
+    "new york city skyline aerial": {"file": "Manhattan Island aerial photo Don Ramey Logan.jpg", "creator": "Don Ramey Logan", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "mountain climber high altitude": {"file": "Pitztaler K2.JPG", "creator": "svickova", "license": "Public domain", "license_url": ""},
+    "container ship at sea aerial": {"file": "Container ship in Koper 2013.jpg", "creator": "Martin Dörsch", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "submarine surfaced navy": {"file": "The attack submarine USS New Mexico (SSN 779) surfaces at Ice Camp Nautilus in the Arctic Ocean during Ice Exercise (ICEX) 2014 March 22, 2014 140322-N-RB579-390.jpg", "creator": "MC2 Joshua Davies", "license": "Public domain", "license_url": ""},
+    "rain storm clouds over land": {"file": "Rain (50615695686).jpg", "creator": "SaguaroNPS", "license": "Public domain", "license_url": ""},
+    "desert heat haze sand dunes": {"file": "Mesquite Flat Sand Dunes - California1.jpg", "creator": "daveynin", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "death valley badwater basin": {"file": "Badwater Basin from Dante's View Overlook.JPG", "creator": "HappyJake", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"},
+    "aral sea ship graveyard moynaq": {"file": "Aral Sea.jpg", "creator": "Ecpirolli", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "abandoned ship rusting in desert": {"file": "Moynaq, Aral Sea (6226842732).jpg", "creator": "Arian Zwegers", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "container port cranes ships": {"file": "Container crane @ Container terminal @ Harbour Tour @ Spido @ Rotterdam (30478861881).jpg", "creator": "Guilhem Vellut from Annecy, France", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "drought dry farmland crops": {"file": "Corn shows the effect of drought.jpg", "creator": "USDA photo by Bob Nichols", "license": "Public domain", "license_url": ""},
+    "blue sky clouds": {"file": "Cumulus Humilis Clouds - Tennessee, USA - July 7, 2014.jpg", "creator": "Lee Ann Ratledge", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "desert road winding": {"file": "Utah - North America - San Rafael Swell - Desert (4892191245).jpg", "creator": "CGP Grey", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "salt flat aerial view": {"file": "Bonneville Salt Flats aerial photo Don Ramey Logan.jpg", "creator": "Don Ramey Logan", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "norway fjord coast aerial": {"file": "Geiranger Mountains.jpg", "creator": "Jonas Tisell", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "mauna kea volcano": {"file": "Mauna Kea and Mauna Loa from Air.jpg", "creator": "Mds08011", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
+    "mediterranean sea from space": {"file": "Mediterranean Sea 16.61811E 38.99124N.jpg", "creator": "NASA (Terra MODIS)", "license": "Public domain", "license_url": ""},
+    "strait of gibraltar from space": {"nasa": "PIA03397", "title": "Strait of Gibraltar, Perspective with Landsat Image Overlay", "creator": "NASA"},
+    "rock salt mine layers": {"file": "Tunnel @ Khewra Salt Mine (15481468781).jpg", "creator": "Guilhem Vellut from Annecy, France", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"},
+    "moonrise over mountains": {"file": "Moonrise over the Mountains (29798645481).jpg", "creator": "GlacierNPS", "license": "Public domain", "license_url": ""},
+    "venus planet": {"file": "Size comparison true color Earth and Venus.jpg", "creator": "CactiStaccingCrane", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "jezero crater delta perseverance rover": {"file": "260184-JezeroCrater-Delta-Full.jpg", "creator": "NASA/JPL/JHU-APL/MSSS/Brown University", "license": "Public domain", "license_url": ""},
+    "antarctica ice sheet": {"nasa": "GSFC_20171208_Archive_e000911", "title": "Mountain Peaks", "creator": "NASA"},
+    "olivine crystals mantle mineral": {"nasa": "PIA16218", "title": "Olivine on Earth", "creator": "NASA"},
+    "mantle model cutaway globe": {"file": "Mantle model at American Museum of Natural History.jpg", "creator": "Vicpeters", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"},
 }
 
 def pinned(query):
     p = PINNED.get(query)
     if not p:
+        return None
+    if p.get("nasa"):                                  # NASA Image Library item (public domain)
+        try:
+            items = _get("https://images-api.nasa.gov/asset/" + p["nasa"]).json()["collection"]["items"]
+            hrefs = [i["href"] for i in items if i["href"].lower().endswith((".jpg", ".jpeg", ".png"))]
+            pick = next((h for h in hrefs if "~large" in h), None) or next((h for h in hrefs if "~orig" in h), hrefs[0])
+            b = _get(pick.replace("http://", "https://"), timeout=60).content
+            if _ok_image(b):
+                return b, {"source": "NASA", "title": p.get("title", p["nasa"]), "license": "Public domain",
+                           "url": pick, "creator": p.get("creator", "NASA"),
+                           "attribution": f'{p.get("title", p["nasa"])} ({p.get("creator", "NASA")}, public domain).'}
+        except Exception as e:
+            print("  pinned NASA failed", p["nasa"], e)
         return None
     url = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
            + requests.utils.quote(p["file"]) + "?width=1920")
@@ -302,6 +346,11 @@ def main():
     ok = miss = 0
     for (q, src), sl in want.items():
         path = os.path.join(MEDIA, sl + ".jpg")
+        pin = PINNED.get(q)
+        if pin and os.path.exists(path):              # a pinned file replaces whatever an older search cached
+            want_title = pin.get("title", pin["nasa"]) if pin.get("nasa") else "File:" + pin["file"]
+            if (credits.get(sl) or {}).get("title") != want_title:
+                os.remove(path)
         if os.path.exists(path):
             ok += 1; continue
         got = fetch_one(q, src)
