@@ -1,19 +1,30 @@
   [FS-B02] line 1: slip-prone word 'بيدافع' (failed 75% of 16 takes) - consider rewording
   [FS-B02] line 5: slip-prone word 'للمسلسل' (failed 75% of 32 takes) - consider rewording
 [FS-B02] check OK (6 lines)
-   re-listen line 0 (large-v3-turbo): مش زعلانة والله ده البصل
-   rescore line 0 words: 0.043 -> 0.0
-   re-listen line 1 (large-v3-turbo): البصل بيدافع عن نفسه
-   re-listen line 2 (large-v3-turbo): لما السكينة تلمسه بيطلع منه غاز بيلسع عينك
-   rescore line 2 words: 0.071 -> 0.0
-   re-listen line 3 (large-v3-turbo): يعني أنا مضروبة بالسلاح كيماوي؟
-   re-listen line 4 (large-v3-turbo): تقريبا بس لو حطيته في التلاجة قبلها الغاز هيخف
-   rescore line 4 words: 0.022 -> 0.0
-   re-listen line 5 (large-v3-turbo): يبقى دموعي للمسلسل وي بس
-   rescore line 5 words: 0.048 -> 0.095
-  $ fs_words.py FS-B02
-  $ fs_story.py FS-B02 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/FS-B02.mp4
-  $ fs_story.py FS-B02 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/cover.png
-  $ fs_story.py FS-B02 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/qa_sheet.png
-[FS-B02] QA: 17.0s, -14.5 LUFS
-[FS-B02] done in 7.2 min
+   rescore line 4: 0 -> 1 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)'])]
+[FS-B02] re-voicing only lines [4]
+  $ fisabil_vo.py FS-B02 8 4
+   line 0 E: vowels OK | words 0.0 | lively 14.0 | 2.01s
+   line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.58s
+   line 2 P: vowels OK | words 0.0 | lively 13.0 | 3.56s
+   line 3 E: vowels OK | words 0.171 | lively 14.8 | 1.82s
+   line 4 P: vowels [[5, 'التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']], [6, 'قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']]] | words 0.093 | lively 13.3 | 4.02s
+   line 5 E: vowels OK | words 0.095 | lively 15.9 | 1.82s
+[FS-B02] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-B02 8 4
+   line 0 E: vowels OK | words 0.0 | lively 14.0 | 2.01s
+   line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.58s
+   line 2 P: vowels OK | words 0.0 | lively 13.0 | 3.56s
+   line 3 E: vowels OK | words 0.171 | lively 14.8 | 1.82s
+   line 4 P: vowels [[5, 'التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 16.7 | 4.06s
+   line 5 E: vowels OK | words 0.095 | lively 15.9 | 1.82s
+[FS-B02] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-B02 8 4
+   line 0 E: vowels OK | words 0.0 | lively 14.0 | 2.01s
+   line 1 P: vowels OK | words 0.0 | lively 12.9 | 1.58s
+   line 2 P: vowels OK | words 0.0 | lively 13.0 | 3.56s
+   line 3 E: vowels OK | words 0.171 | lively 14.8 | 1.82s
+   line 4 P: vowels [[5, 'التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']], [6, 'قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']], [7, 'الغَاز', ['article il- not said (ال dropped)']]] | words 0.0 | lively 15.9 | 4.11s
+   line 5 E: vowels OK | words 0.095 | lively 15.9 | 1.82s
+[FS-B02] lines [4] not clean yet -> stop
+[FS-B02] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B02 fix

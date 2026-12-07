@@ -432,3 +432,57 @@ l4 cut 0.00s flow=raw nbad=0 pauses=0 | تقريبًا@0.00 | بس@0.76 | لو@1
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يبقى@0.00 | دموعي@0.32 | للمسلسل@0.70 | وبس!@1.36
 [FS/FS-B02] 16.99s 1019 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B02/FS-B02.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 20503.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 439/527 [00:00<00:00, 4389.25it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5085.75it/s]
+[4] P/Mohammed: تقريبًا… بس لو حطيته في التلاجة قبلها، الغاز هيخف.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26861.79it/s]
+     take 1: bad=4 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped I'])] whisper=0.000 unheard=[] lively=15.7
+     take 2: bad=5 [('تَقْرِيبًا', ['dropped A*']), ('بَسّ', ['dropped A']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['dropped A*']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.5
+     take 3: bad=4 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['dropped A*']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.8
+     take 4: bad=3 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('هَيْخِفّ', ['dropped A*'])] whisper=0.022 unheard=[] lively=14.0
+     take 5: bad=2 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.093 unheard=[] lively=13.3
+     take 6: bad=5 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('الغَاز', ['article l not said (ال dropped)']), ('هَيْخِفّ', ['extra vowel I'])] whisper=0.210 unheard=['تاريبا'] lively=13.9
+     take 7: bad=3 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('هَيْخِفّ', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+     take 8: bad=2 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('الغَاز', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['تاريبا'] lively=16.0
+   => BEST bad=2 [(5, 'التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), (6, 'قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.093 (8 takes)  <-- CHECK
+      say: تقريبا. بس لو حَطِّيتُه في التَّلَّاجَة قَبْلَهَا، الغاز هيخف.
+      heard: تقريبا بس لو حطيته في التلاجة قبل الغاز هيخف
+      phones: t a r iː b a n b a s s i l a χ a t iː t u f i t a l l e ɡ a q a b l e l x a z a x i f
+TOTAL dur 14.81 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5584.72it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 425/527 [00:00<00:00, 4248.28it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4939.56it/s]
+[4] P/Mohammed: تقريبًا… بس لو حطيته في التلاجة قبلها، الغاز هيخف.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22249.00it/s]
+     take 1: bad=4 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('الغَاز', ['article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped A*'])] whisper=0.022 unheard=[] lively=13.4
+     take 2: bad=5 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['dropped A*']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('هَيْخِفّ', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.5
+     take 3: bad=3 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['dropped A*']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=2 [('حَطِّيتُه', ['dropped I*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=18.9
+     take 5: bad=5 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('الغَاز', ['article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=19.2
+     take 6: bad=1 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=16.7
+     take 7: bad=4 [('حَطِّيتُه', ['dropped I*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('الغَاز', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.0
+     take 8: bad=4 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['dropped A*']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('هَيْخِفّ', ['I->U (unclear)'])] whisper=0.022 unheard=[] lively=15.0
+   => BEST bad=1 [(5, 'التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تَقْرِيبًا. بَسّ لو حطيته في التَّلَّاجَة قبلها، الغاز هَيْخِفّ.
+      heard: تقريبا بس لو حطيته في التلاجة قبلها الغاز هيخف
+      phones: t a q r iː b a n b a s s e l aʊ x a t i t uː f i t e l e ɡ a ʔ a b l a h ʔ i l r e z a h iː x i f
+TOTAL dur 14.85 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5131.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████▏ | 429/527 [00:00<00:00, 4288.76it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5059.76it/s]
+[4] P/Mohammed: تقريبًا… بس لو حطيته في التلاجة قبلها، الغاز هيخف.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18138.64it/s]
+     take 1: bad=3 [('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('الغَاز', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.9
+     take 2: bad=3 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.022 unheard=[] lively=13.5
+     take 3: bad=3 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('هَيْخِفّ', ['dropped I'])] whisper=0.210 unheard=['تاريبا'] lively=26.7
+     take 4: bad=4 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), ('الغَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.022 unheard=[] lively=15.2
+     take 5: bad=6 [('تَقْرِيبًا', ['dropped A*']), ('بَسّ', ['extra vowel I']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('قَبْلَهَا', ['dropped A*']), ('الغَاز', ['article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.1
+     take 6: bad=4 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('الغَاز', ['article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped I'])] whisper=0.000 unheard=[] lively=15.8
+     take 7: bad=4 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('الغَاز', ['article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.1
+     take 8: bad=4 [('تَقْرِيبًا', ['dropped A*']), ('التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), ('الغَاز', ['article l not said (ال dropped)']), ('هَيْخِفّ', ['dropped I'])] whisper=0.000 unheard=[] lively=16.3
+   => BEST bad=3 [(5, 'التَّلَّاجَة', ['article il- not said (no vowel, no doubled letter)']), (6, 'قَبْلَهَا', ['MSA q (Egyptian says a glottal stop)']), (7, 'الغَاز', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تَقْرِيبًا. بَسّ لَو حَطِّيتُه فِي التَّلَّاجَة قَبْلَهَا، الغَاز هَيْخِفّ.
+      heard: تقريبا بس لو حطيته في التلاجة قبلها الغاز هيخف
+      phones: d ɔ q r iː b ə n b a s s a l aʊ ħ a t i t u f i t ɛ l ɛ d a q a b l ɛ h ə l v ɛ z h aɪ ç ɪ f
+TOTAL dur 14.9 s | lines with vowel issues: 1 | worst whisper 0.171
