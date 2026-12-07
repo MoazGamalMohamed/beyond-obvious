@@ -13,6 +13,9 @@ on:
       crf:
         description: "x264 CRF (lower = higher quality)"
         default: "19"
+      preset:
+        description: "x264 preset (medium=faster, slow=final quality)"
+        default: "medium"
   push:
     branches: ["claude/project-thread-10eaga"]
     paths:
@@ -38,7 +41,7 @@ jobs:
       - name: Python deps
         run: |
           python -m pip install --upgrade pip
-          pip install numpy soundfile pycairo onnxruntime "kokoro-onnx==0.4.9"
+          pip install numpy soundfile pycairo onnxruntime "kokoro-onnx==0.4.9" pillow requests
 
       - name: Fonts
         run: |
@@ -46,6 +49,19 @@ jobs:
           cp studio_longform/assets/fonts/*.ttf ~/.fonts/
           fc-cache -f ~/.fonts
           fc-list | grep -iE "anton|oswald|montserrat" | head
+
+      - name: Cache fetched media
+        uses: actions/cache@v4
+        with:
+          path: studio_longform/assets/media
+          key: wl-media-${{ hashFiles('studio_longform/lf_script.py', 'studio_longform/fetch_media.py') }}
+
+      - name: Fetch free images (NASA / Openverse / Wikimedia)
+        working-directory: studio_longform
+        run: |
+          python fetch_media.py
+          echo "--- cached media ---"; ls -la assets/media | head -n 40
+          echo "images: $(ls assets/media/*.jpg 2>/dev/null | wc -l)"
 
       - name: Download Kokoro model
         run: |
@@ -63,6 +79,7 @@ jobs:
           LF_CACHE: ${{ github.workspace }}/studio_longform/build/tts
           LF_SPEED: ${{ github.event.inputs.speed || '0.90' }}
           LF_CRF: ${{ github.event.inputs.crf || '19' }}
+          LF_PRESET: ${{ github.event.inputs.preset || 'medium' }}
         run: |
           python build.py
           echo "--- outputs ---"; ls -la out
@@ -77,5 +94,6 @@ jobs:
             studio_longform/out/*.srt
             studio_longform/out/*_upload.txt
             studio_longform/out/*_thumb.png
+            studio_longform/out/*_CREDITS.txt
           retention-days: 14
           if-no-files-found: error

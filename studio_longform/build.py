@@ -7,10 +7,11 @@
 
 Outputs land in studio_longform/out/.
 """
-import os, sys, math, cairo, numpy as np
+import os, sys, math, json, cairo, numpy as np
 import lf_core as core
 import lf_scenes as sc
 import lf_score as mus
+import lf_media as med
 from lf_core import W, H, FPS, SR, clamp, prog, ease, ease_out, ease_in, lerp
 from lf_script import SCRIPT, CHAPTERS, TITLE
 
@@ -18,6 +19,7 @@ VOICE = os.environ.get("LF_VOICE", "bm_george")
 SPEED = float(os.environ.get("LF_SPEED", "0.90"))
 GAP = 0.5
 CH_GAP = 1.4
+XFADE = 0.4                      # cross-dissolve between beats (seconds)
 OUT = os.path.join(core.ROOT, "out")
 SLUG = "WhatIfLab_If_Every_Human_Vanished"
 CH_INDEX = {k: i for i, (k, _) in enumerate(CHAPTERS)}
@@ -54,6 +56,13 @@ def scrim(c, y0=620):
     g.add_color_stop_rgba(1, 0, 0, 0, 0.72)
     c.set_source(g); c.rectangle(0, y0, W, H - y0); c.fill()
 
+def _center_band(c, y0=0.30, y1=0.62):
+    g = cairo.LinearGradient(0, H * y0, 0, H * y1)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0.0)
+    g.add_color_stop_rgba(0.5, 0, 0, 0, 0.52)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.0)
+    c.set_source(g); c.rectangle(0, H * y0, W, H * (y1 - y0)); c.fill()
+
 def label_chip(c, s, key, lt):
     if not s: return
     a = ease_out(prog(lt, 0, 0.5))
@@ -81,55 +90,65 @@ def draw_scene(c, seg, lt):
     d, dur, key = seg["d"], seg["dur"], seg["ch"]
     scene = d["scene"]
     seed = seg["i"] * 7 + 3
-    space = scene in ("voyager", "radio", "earth", "moon")
-    gt = seg["start"] + lt            # global time -> continuous backdrop drift
 
     if scene == "chapter":
         draw_chapter_card(c, d, lt, key); return
 
-    # backdrop + illustration get a gentle ken-burns zoom; text stays crisp
-    z = 1.0 + 0.045 * ease(prog(lt, 0, dur))
-    c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
-    sc.backdrop(c, key, gt, seed=seed, space=space)
-    acc = sc.pal(key)[1]
-    base = H * 0.52
-    if scene == "earth":
-        sc.earth(c, W / 2, H * 0.42, 230, lt, lights=d.get("lights", False))
-    elif scene == "skyline":
-        sc.skyline(c, base + 120, acc, lt, decay=d.get("decay", 0.0), grow=d.get("grow", 0.0))
-    elif scene == "flood":
-        sc.skyline(c, base + 120, acc, lt, decay=0.1)
-        lvl = lerp(20, d.get("level", 200), ease(prog(lt, 0.2, dur)))
-        sc.flood(c, base + 120, lvl, lt, acc)
-    elif scene == "reactor":
-        sc.skyline(c, base + 150, (0.3, 0.33, 0.38), lt, decay=0.3)
-        sc.reactor(c, W / 2, base + 150, lt, melt=d.get("melt", 0.0))
-    elif scene == "bridge":
-        sc.bridge(c, base + 120, lt, collapse=ease(prog(lt, 0.2, dur)) * d.get("collapse", 0.0))
-        sc.flood(c, base + 120, 200, lt, acc)
-    elif scene == "strata":
-        sc.strata(c, lt, highlight=d.get("highlight", 0.0))
-    elif scene == "nature":
-        sc.skyline(c, base + 120, acc, lt, decay=0.5, grow=d.get("grow", 0.0))
-        g = cairo.LinearGradient(0, 0, 0, H)
-        g.add_color_stop_rgba(0, 0.1, 0.4, 0.2, 0.0)
-        g.add_color_stop_rgba(1, 0.1, 0.45, 0.22, 0.25 * d.get("grow", 0.0))
-        c.set_source(g); c.paint()
-    elif scene == "fire":
-        sc.skyline(c, base + 120, (0.25, 0.2, 0.18), lt, decay=0.3)
-        sc.fire_glow(c, lt, strength=ease_out(prog(lt, 0, 1.0)))
-    elif scene == "voyager":
-        sc.voyager(c, W / 2, H * 0.40, lt)
-    elif scene == "radio":
-        sc.radio_bubble(c, W / 2, H * 0.40, lt, frac=ease(prog(lt, 0.1, dur)) * d.get("frac", 1.0))
-    elif scene == "moon":
-        sc.moon(c, lt)
-    c.restore()
+    photo = med.has(d.get("img", ""))
+    if photo:
+        # real free-licensed image carries the beat; vector scene is the fallback
+        med.draw_photo(c, d["img"], lt, dur, seed=seed)
+        med.grade(c, key)
+    else:
+        space = scene in ("voyager", "radio", "earth", "moon")
+        gt = seg["start"] + lt            # global time -> continuous backdrop drift
+        # backdrop + illustration get a gentle ken-burns zoom; text stays crisp
+        z = 1.0 + 0.045 * ease(prog(lt, 0, dur))
+        c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
+        sc.backdrop(c, key, gt, seed=seed, space=space)
+        acc0 = sc.pal(key)[1]
+        base = H * 0.52
+        if scene == "earth":
+            sc.earth(c, W / 2, H * 0.42, 230, lt, lights=d.get("lights", False))
+        elif scene == "skyline":
+            sc.skyline(c, base + 120, acc0, lt, decay=d.get("decay", 0.0), grow=d.get("grow", 0.0))
+        elif scene == "flood":
+            sc.skyline(c, base + 120, acc0, lt, decay=0.1)
+            lvl = lerp(20, d.get("level", 200), ease(prog(lt, 0.2, dur)))
+            sc.flood(c, base + 120, lvl, lt, acc0)
+        elif scene == "reactor":
+            sc.skyline(c, base + 150, (0.3, 0.33, 0.38), lt, decay=0.3)
+            sc.reactor(c, W / 2, base + 150, lt, melt=d.get("melt", 0.0))
+        elif scene == "bridge":
+            sc.bridge(c, base + 120, lt, collapse=ease(prog(lt, 0.2, dur)) * d.get("collapse", 0.0))
+            sc.flood(c, base + 120, 200, lt, acc0)
+        elif scene == "strata":
+            sc.strata(c, lt, highlight=d.get("highlight", 0.0))
+        elif scene == "nature":
+            sc.skyline(c, base + 120, acc0, lt, decay=0.5, grow=d.get("grow", 0.0))
+            g = cairo.LinearGradient(0, 0, 0, H)
+            g.add_color_stop_rgba(0, 0.1, 0.4, 0.2, 0.0)
+            g.add_color_stop_rgba(1, 0.1, 0.45, 0.22, 0.25 * d.get("grow", 0.0))
+            c.set_source(g); c.paint()
+        elif scene == "fire":
+            sc.skyline(c, base + 120, (0.25, 0.2, 0.18), lt, decay=0.3)
+            sc.fire_glow(c, lt, strength=ease_out(prog(lt, 0, 1.0)))
+        elif scene == "voyager":
+            sc.voyager(c, W / 2, H * 0.40, lt)
+        elif scene == "radio":
+            sc.radio_bubble(c, W / 2, H * 0.40, lt, frac=ease(prog(lt, 0.1, dur)) * d.get("frac", 1.0))
+        elif scene == "moon":
+            sc.moon(c, lt)
+        c.restore()
 
+    acc = sc.pal(key)[1]
     # ---- text layer (no zoom) ----
     if scene == "statement":
         if d.get("title") or d.get("sub"):
-            sc.vignette(c, 0.22)
+            if photo:
+                _center_band(c)      # legibility band behind centered title on a photo
+            else:
+                sc.vignette(c, 0.22)
             lower_text(c, d, key, lt, y=H * 0.44)
     elif scene == "stat":
         # big animated number, centered
@@ -178,25 +197,46 @@ def draw_chapter_card(c, d, lt, key):
 
 # ---------------------------------------------------------------- frames
 def frames(segs, total, nframes):
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    assert surf.get_stride() == W * 4
-    c = cairo.Context(surf)
-    si = 0
+    main = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    assert main.get_stride() == W * 4
+    mc = cairo.Context(main)
+    scn = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)   # current beat is drawn here
+    sc_ = cairo.Context(scn)
+    prv = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)   # outgoing beat's last frame
+    pc = cairo.Context(prv)
+    si, prev_si, have_prev = 0, -1, False
     for f in range(nframes):
         t = f / FPS
         while si + 1 < len(segs) and t >= segs[si + 1]["start"]:
             si += 1
         seg = segs[si]
         lt = t - seg["start"]
-        c.set_source_rgb(0, 0, 0); c.paint()
-        draw_scene(c, seg, lt)
+        if si != prev_si:
+            if prev_si >= 0:                               # snapshot outgoing beat for the dissolve
+                pc.set_operator(cairo.OPERATOR_SOURCE)
+                pc.set_source_surface(scn, 0, 0); pc.paint()
+                pc.set_operator(cairo.OPERATOR_OVER)
+                have_prev = True
+            prev_si = si
+        # draw the current beat onto its own surface
+        sc_.set_operator(cairo.OPERATOR_SOURCE); sc_.set_source_rgb(0, 0, 0); sc_.paint()
+        sc_.set_operator(cairo.OPERATOR_OVER)
+        draw_scene(sc_, seg, lt)
+        scn.flush()
+        # composite onto the main surface, cross-dissolving at each beat entry
+        mc.set_source_rgb(0, 0, 0); mc.paint()
+        if have_prev and lt < XFADE:
+            mc.set_source_surface(prv, 0, 0); mc.paint()
+            mc.set_source_surface(scn, 0, 0); mc.paint_with_alpha(ease(clamp(lt / XFADE, 0, 1)))
+        else:
+            mc.set_source_surface(scn, 0, 0); mc.paint()
         # global overlays (not on branded cards)
         if seg["d"]["scene"] != "chapter":
             ci = CH_INDEX[seg["ch"]]
-            sc.progressbar(c, t / total, CHAPTERS, ci)
-            sc.watermark(c)
-        surf.flush()
-        yield bytes(surf.get_data())
+            sc.progressbar(mc, t / total, CHAPTERS, ci)
+            sc.watermark(mc)
+        main.flush()
+        yield bytes(main.get_data())
 
 # ---------------------------------------------------------------- audio
 def build_audio(segs, total, path):
@@ -260,22 +300,68 @@ CHAPTERS
 {chr(10).join(chap_lines)}
 
 Music: original score, composed and synthesised for this film (royalty-free).
+{image_credits_block()}
 #whatif #science #voyager #future #documentary
 """
     open(path, "w").write(desc)
+
+def image_credits_block(limit=60):
+    """Compact attribution for every real image used (CC BY needs it; NASA/CC0 as courtesy)."""
+    cfile = os.path.join(med.MEDIA, "credits.json")
+    if not os.path.exists(cfile):
+        return ""
+    try:
+        cr = json.load(open(cfile))
+    except Exception:
+        return ""
+    seen, lines = set(), []
+    for v in cr.values():
+        a = (v.get("attribution") or "").strip().replace("\n", " ")
+        if a and a not in seen:
+            seen.add(a); lines.append("• " + a)
+    if not lines:
+        return ""
+    head = "\nIMAGE CREDITS (all free for commercial use + modification):"
+    extra = f"\n…and {len(lines) - limit} more (see CREDITS.txt)." if len(lines) > limit else ""
+    return head + "\n" + "\n".join(lines[:limit]) + extra + "\n"
+
+def _thumb_photo(c, query, TW, TH):
+    """Draw a cached JPG cover-fit as the thumbnail background; True on success."""
+    if not med.has(query):
+        return False
+    try:
+        from PIL import Image
+        im = Image.open(med.path_for(query)).convert("RGB")
+        iw, ih = im.size
+        scale = max(TW / iw, TH / ih)
+        nw, nh = int(iw * scale + 0.5), int(ih * scale + 0.5)
+        im = im.resize((nw, nh), Image.LANCZOS).crop(
+            ((nw - TW) // 2, (nh - TH) // 2, (nw - TW) // 2 + TW, (nh - TH) // 2 + TH))
+        r, g, b = im.split()
+        bgra = Image.merge("RGBA", (b, g, r, Image.new("L", im.size, 255)))
+        buf = bytearray(bgra.tobytes())
+        stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_ARGB32, TW)
+        ph = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, TW, TH, stride)
+        c.set_source_surface(ph, 0, 0); c.paint()
+        return True
+    except Exception:
+        return False
 
 def make_thumb(path):
     TW, TH = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, TW, TH)
     c = cairo.Context(s)
-    g = cairo.LinearGradient(0, 0, TW, TH)
-    g.add_color_stop_rgb(0, 0.05, 0.08, 0.14); g.add_color_stop_rgb(1, 0.01, 0.02, 0.05)
-    c.set_source(g); c.paint()
-    sc.earth(c, 1010, 540, 250, 0.0, lights=True)       # dim earth, lower-right
-    rg = cairo.RadialGradient(1010, 540, 20, 1010, 540, 340)
-    rg.add_color_stop_rgba(0, 1.0, 0.8, 0.4, 0.22); rg.add_color_stop_rgba(1, 1, 0.8, 0.4, 0)
-    c.set_source(rg); c.paint()
-    c.set_source_rgba(0, 0, 0, 0.28); c.rectangle(0, 0, TW, TH); c.fill()
+    if _thumb_photo(c, "earth at night city lights from space", TW, TH):
+        c.set_source_rgba(0, 0, 0, 0.42); c.rectangle(0, 0, TW, TH); c.fill()   # grade for type
+    else:
+        g = cairo.LinearGradient(0, 0, TW, TH)
+        g.add_color_stop_rgb(0, 0.05, 0.08, 0.14); g.add_color_stop_rgb(1, 0.01, 0.02, 0.05)
+        c.set_source(g); c.paint()
+        sc.earth(c, 1010, 540, 250, 0.0, lights=True)       # dim earth, lower-right
+        rg = cairo.RadialGradient(1010, 540, 20, 1010, 540, 340)
+        rg.add_color_stop_rgba(0, 1.0, 0.8, 0.4, 0.22); rg.add_color_stop_rgba(1, 1, 0.8, 0.4, 0)
+        c.set_source(rg); c.paint()
+        c.set_source_rgba(0, 0, 0, 0.28); c.rectangle(0, 0, TW, TH); c.fill()
     for i, (ln, col) in enumerate([("IF EVERY HUMAN", (0.96, 0.97, 1.0)),
                                    ("VANISHED", (1.0, 0.77, 0.30)),
                                    ("TONIGHT", (0.96, 0.97, 1.0))]):
@@ -304,6 +390,9 @@ def main():
         write_srt(segs, os.path.join(OUT, SLUG + ".en.srt"))
         write_upload(segs, total, os.path.join(OUT, SLUG + "_upload.txt"))
         make_thumb(os.path.join(OUT, SLUG + "_thumb.png"))
+        cr = os.path.join(med.MEDIA, "CREDITS.txt")
+        if os.path.exists(cr):
+            open(os.path.join(OUT, SLUG + "_CREDITS.txt"), "w").write(open(cr).read())
     sz = os.path.getsize(out_mp4) / 1e6
     print(f"DONE {out_mp4} ({sz:.1f} MB)", flush=True)
 
