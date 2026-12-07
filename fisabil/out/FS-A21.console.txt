@@ -1,1 +1,25 @@
-[FS-A21] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
+  [FS-A21] line 2: slip-prone word 'خالص' (failed 100% of 32 takes) - consider rewording
+[FS-A21] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24181.89it/s]
+[FS-A21] re-voicing only lines [5]
+  $ fisabil_vo.py FS-A21 8 5
+   line 0 E: vowels OK | words 0.022 | lively 14.8 | 3.01s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels OK | words 0.16 | lively 13.4 | 2.93s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels [[1, 'المُشْكِلَة', ['article l not said (ال dropped)']]] | words 0.0 | lively 20.1 | 2.38s
+[FS-A21] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A21 8 5
+   line 0 E: vowels OK | words 0.022 | lively 14.8 | 3.01s
+   line 1 P: vowels OK | words 0.0 | lively 13.0 | 1.95s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.88s
+   line 3 P: vowels OK | words 0.16 | lively 13.4 | 2.93s
+   line 4 P: vowels OK | words 0.04 | lively 15.6 | 2.14s
+   line 5 E: vowels OK | words 0.0 | lively 13.1 | 2.4s
+  $ fs_words.py FS-A21
+  $ fs_story.py FS-A21 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/FS-A21.mp4
+  $ fs_story.py FS-A21 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/cover.png
+  $ fs_story.py FS-A21 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A21/qa_sheet.png
+[FS-A21] QA: 17.2s, -14.5 LUFS
+[FS-A21] done in 29.3 min
