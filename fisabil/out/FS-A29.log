@@ -1,0 +1,140 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12127.08it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7542.79it/s]
+[0] E/Mariam: كل الدهب اللي في الدنيا… أكيد يملا مصر كلها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25824.59it/s]
+     take 1: bad=2 [('مَصْر', ['extra vowel A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.024 unheard=[] lively=21.1
+     take 2: bad=1 [('الدُّنْيَا', ['extra vowel I'])] whisper=0.024 unheard=[] lively=25.1
+     take 3: bad=0 [] whisper=0.133 unheard=[] lively=20.9
+     take 4: bad=1 [('كُلَّهَا', ['extra vowel A'])] whisper=0.024 unheard=[] lively=20.5
+     take 5: bad=1 [('كُلَّهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=25.4
+     take 6: bad=2 [('أَكِيد', ['dropped A']), ('مَصْر', ['extra vowel A'])] whisper=0.049 unheard=[] lively=23.1
+     take 7: bad=3 [('الدَّهَب', ['dropped A']), ('الدُّنْيَا', ['extra vowel I']), ('يِمْلَا', ['I->J (vowel heard as consonant)', 'extra vowel A'])] whisper=0.024 unheard=[] lively=25.2
+     take 8: bad=3 [('الدُّنْيَا', ['U->e (unclear)']), ('مَصْر', ['extra vowel A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.049 unheard=[] lively=25.0
+   => BEST bad=0 [] whisper=0.133 (8 takes)
+      say: كُلّ الدَّهَب اللِّي في الدنيا. أكيد يِمْلَا مصر كلها!
+      heard: كل الدهب اللي في الدنيا أكيد يم لمصر كلها
+      phones: k u l i d a h a b i l l i f i d uː n j ʔ a k i d i m l a m a s r k u l l a h a
+[1] P/Mohammed: كل الدهب اللي طلّعناه من الأرض… يتحط في مكعب واحد.
+     take 1: bad=2 [('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=13.0
+     take 2: bad=1 [('مُكَعَّب', ['dropped A'])] whisper=0.000 unheard=[] lively=12.0
+     take 3: bad=2 [('يِتْحَطّ', ['I->A (unclear)']), ('مُكَعَّب', ['dropped U', 'dropped A'])] whisper=0.000 unheard=[] lively=17.4
+     take 4: bad=2 [('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=12.8
+     take 5: bad=1 [('يِتْحَطّ', ['extra vowel U'])] whisper=0.022 unheard=[] lively=16.4
+     take 6: bad=1 [('يِتْحَطّ', ['I->U (unclear)', 'extra vowel A'])] whisper=0.022 unheard=[] lively=14.7
+     take 7: bad=2 [('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.000 unheard=[] lively=13.4
+     take 8: bad=3 [('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['extra vowel A']), ('وَاحِد', ['dropped I*'])] whisper=0.022 unheard=[] lively=13.8
+   => BEST bad=1 [(6, 'يِتْحَطّ', ['extra vowel U'])] whisper=0.022 (8 takes)  <-- CHECK
+      say: كُلّ الدَّهَب اللِّي طَلَّعْنَاه مِن الأَرْض. يتحط في مُكَعَّب واحد.
+      heard: كل الذهب اللي طلعناه من الأرض يتحط في مكعب واحد
+      phones: k u l l i d e h e b i l l iː tː a l l aː n ɛ h m i n a l a r d j i t h a tː u f m u k aː a b w e ħ e d
+[2] P/Mohammed: طوله اتنين وعشرين متر بس… زي عمارة سبع أدوار.
+     take 1: bad=1 [('مِتْر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=14.1
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: طُولُه اِتْنِين وِعِشْرِين متر بَسّ. زَيّ عِمَارَة سَبَع أَدْوَار.
+      heard: طوله 22 متر بس زي عمارة 7 أدوار
+      phones: t uː l uː ɪ t n iː n w ɛ ʃ r iː n m ɪ t r b a s z aɪ j eː m ɔ r ɔ s a b a a d w ɔ r
+[3] E/Mariam: بس؟! ده كل الدهب من أيام الفراعنة؟
+     take 1: bad=2 [('الدَّهَب', ['dropped A']), ('الفَرَاعْنَة', ['dropped A*'])] whisper=0.129 unheard=[] lively=25.7
+     take 2: bad=1 [('الفَرَاعْنَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.1
+     take 3: bad=3 [('الدَّهَب', ['dropped A']), ('أَيَّام', ['dropped A', 'dropped A']), ('الفَرَاعْنَة', ['dropped A*'])] whisper=0.065 unheard=[] lively=10.9
+     take 4: bad=0 [] whisper=0.129 unheard=[] lively=21.5
+     take 5: bad=2 [('الدَّهَب', ['dropped A', 'dropped A']), ('الفَرَاعْنَة', ['dropped A*'])] whisper=0.097 unheard=[] lively=21.3
+     take 6: bad=3 [('بَسّ', ['dropped A']), ('الدَّهَب', ['dropped A']), ('الفَرَاعْنَة', ['dropped A*', 'extra vowel A'])] whisper=0.129 unheard=[] lively=13.0
+     take 7: bad=2 [('بَسّ', ['dropped A']), ('الفَرَاعْنَة', ['dropped A*'])] whisper=0.129 unheard=[] lively=25.0
+     take 8: bad=3 [('الدَّهَب', ['dropped A']), ('أَيَّام', ['dropped A']), ('الفَرَاعْنَة', ['dropped A*'])] whisper=0.129 unheard=[] lively=22.7
+   => BEST bad=0 [] whisper=0.129 (8 takes)
+      say: بَسّ؟ دَه كل الدَّهَب مِن أيام الفَرَاعْنَة؟
+      heard: ده كل الدهب من أيام الفرعنة
+      phones: b a s d a k u l l i d a h a b m i n a j a m l f a ɹ aː n a
+[4] P/Mohammed: ولو اتقسم علينا كلنا… كل واحد ياخد سبعة وعشرين جرام.
+     take 1: bad=3 [('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.5
+     take 2: bad=3 [('وِلَو', ['dropped A']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I', 'A->U'])] whisper=0.030 unheard=[] lively=13.3
+     take 3: bad=4 [('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('كُلِّنَا', ['extra vowel A']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=15.2
+     take 4: bad=2 [('وِلَو', ['dropped A']), ('جِرَام', ['dropped I'])] whisper=0.212 unheard=[] lively=21.2
+     take 5: bad=3 [('اِتْقَسَم', ['I->U', 'MSA q (Egyptian says a glottal stop)']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['I->U (unclear)', 'A->U'])] whisper=0.000 unheard=[] lively=13.7
+     take 6: bad=3 [('وِلَو', ['dropped A']), ('اِتْقَسَم', ['dropped A*']), ('جِرَام', ['dropped I'])] whisper=0.030 unheard=[] lively=11.7
+     take 7: bad=2 [('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=13.1
+     take 8: bad=3 [('وِلَو', ['dropped A']), ('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('جِرَام', ['dropped I', 'A->U'])] whisper=0.030 unheard=[] lively=13.5
+   => BEST bad=2 [(1, 'اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), (9, 'جِرَام', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِلَو اِتْقَسَم عَلِينَا كلنا. كل وَاحِد يَاخُد سبعة وعشرين جرام.
+      heard: ولو اتقسم علينا كلنا كل واحد ياخد 27 جرام
+      phones: w i l a u t q a s a m a l iː n a k u l l i n k u l l u w ɛ h e d j e x u d s a b aʊ w ɛ ʃ r iː ŋ ɡ r oː m
+[5] E/Mariam: طب نصيبي فين؟ أنا عايزاه النهارده!
+     take 1: bad=0 [] whisper=0.031 unheard=[] lively=22.8
+     take 2: bad=1 [('عَايْزَاه', ['dropped A'])] whisper=0.194 unheard=[] lively=26.1
+     take 3: bad=2 [('نَصِيبِي', ['dropped A*']), ('عَايْزَاه', ['dropped A'])] whisper=0.419 unheard=[] lively=18.7
+     take 4: bad=2 [('عَايْزَاه', ['dropped A']), ('النَّهَارْدَه', ['dropped A*'])] whisper=0.031 unheard=[] lively=25.7
+     take 5: bad=1 [('فِين', ['interdental th/dh (not Egyptian)'])] whisper=0.031 unheard=[] lively=18.5
+     take 6: bad=3 [('نَصِيبِي', ['A->U']), ('عَايْزَاه', ['dropped A']), ('النَّهَارْدَه', ['dropped A*', 'dropped A*'])] whisper=0.031 unheard=[] lively=21.2
+     take 7: bad=1 [('عَايْزَاه', ['dropped A'])] whisper=0.031 unheard=[] lively=19.3
+     take 8: bad=0 [] whisper=0.825 unheard=['عايزاه', 'النهارده'] lively=17.5
+   => BEST bad=0 [] whisper=0.031 (8 takes)
+      say: طَب نَصِيبِي فِين؟ أَنَا عَايْزَاه النَّهَارْدَه!
+      heard: طب نصيبي فين؟ أنا عايزة النهاردة
+      phones: d a b n ɔ s iː b i f iː n a n aɪ z a n ɔ h ɔ r d a
+TOTAL dur 19.18 s | lines with vowel issues: 2 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8471.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7239.33it/s]
+[1] P/Mohammed: كل الدهب اللي طلّعناه من الأرض… يتحط في مكعب واحد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29748.83it/s]
+     take 1: bad=3 [('الدَّهَب', ['dropped A']), ('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.043 unheard=[] lively=12.9
+     take 2: bad=1 [('مُكَعَّب', ['dropped A'])] whisper=0.000 unheard=[] lively=13.1
+     take 3: bad=2 [('الدَّهَب', ['dropped A']), ('وَاحِد', ['dropped I*'])] whisper=0.000 unheard=[] lively=12.1
+     take 4: bad=3 [('اللِّي', ['I->U']), ('يِتْحَطّ', ['extra vowel U']), ('مُكَعَّب', ['dropped A'])] whisper=0.000 unheard=[] lively=15.4
+     take 5: bad=2 [('طَلَّعْنَاه', ['dropped A*', 'A->U']), ('يِتْحَطّ', ['extra vowel O'])] whisper=0.043 unheard=[] lively=16.3
+     take 6: bad=5 [('الدَّهَب', ['dropped A']), ('اللِّي', ['I->A']), ('طَلَّعْنَاه', ['dropped A*']), ('مِن', ['dropped I']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=14.3
+     take 7: bad=5 [('طَلَّعْنَاه', ['A->U']), ('مِن', ['dropped I']), ('الأَرْض', ['A->U']), ('يِتْحَطّ', ['extra vowel U']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=12.6
+     take 8: bad=2 [('اللِّي', ['I->A']), ('الأَرْض', ['extra vowel U'])] whisper=0.022 unheard=[] lively=14.4
+   => BEST bad=1 [(8, 'مُكَعَّب', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: كُلّ الدهب اللِّي طَلَّعْنَاه مِن الأَرْض. يتحط فِي مكعب وَاحِد.
+      heard: كل الدهب اللي طلعناه من الأرض يتحط في مكعب واحد
+      phones: k u l i d e h e b i l iː t a l l aː n ɛ m i n u l ɔ r d j iː t h a t ə f i m u k aː b w ɛ h e d
+[4] P/Mohammed: ولو اتقسم علينا كلنا… كل واحد ياخد سبعة وعشرين جرام.
+     take 1: bad=4 [('وِلَو', ['A->O']), ('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=14.9
+     take 2: bad=3 [('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.030 unheard=[] lively=14.0
+     take 3: bad=1 [('جِرَام', ['dropped I', 'A->U'])] whisper=0.000 unheard=[] lively=14.5
+     take 4: bad=1 [('وِعِشْرِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 5: bad=2 [('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=11.1
+     take 6: bad=3 [('وِلَو', ['dropped A']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=13.3
+     take 7: bad=3 [('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=13.0
+     take 8: bad=2 [('وِلَو', ['dropped A']), ('جِرَام', ['dropped I'])] whisper=0.030 unheard=[] lively=12.4
+   => BEST bad=1 [(9, 'جِرَام', ['dropped I', 'A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِلَو اِتْءَسَم علينا كُلِّنَا. كُلّ وَاحِد يَاخُد سبعة وعشرين جرام.
+      heard: ولو اتقسم علينا كلنا كل واحد ياخد 27 جرام
+      phones: w i l aʊ ɪ t ɛ s a m a l iː n ə k ʊ l l ɪ n ə k u l l uː ɛ h ɛ d j eː x ʊ ts a b aʊ ɛ ʃ r iː ŋ ɡ r ʊ m
+TOTAL dur 18.96 s | lines with vowel issues: 2 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9172.78it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7172.33it/s]
+[1] P/Mohammed: كل الدهب اللي طلّعناه من الأرض… يتحط في مكعب واحد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40475.79it/s]
+     take 1: bad=5 [('الدَّهَب', ['dropped A']), ('طَلَّعْنَاه', ['extra vowel A']), ('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.043 unheard=[] lively=12.2
+     take 2: bad=4 [('طَلَّعْنَاه', ['A->U']), ('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['I->U (unclear)']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=12.4
+     take 3: bad=3 [('اللِّي', ['I->U']), ('يِتْحَطّ', ['extra vowel I']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=16.0
+     take 4: bad=3 [('الدَّهَب', ['dropped A']), ('طَلَّعْنَاه', ['dropped A*']), ('يِتْحَطّ', ['extra vowel A'])] whisper=0.043 unheard=[] lively=17.8
+     take 5: bad=2 [('الدَّهَب', ['dropped A']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=15.1
+     take 6: bad=2 [('طَلَّعْنَاه', ['dropped A*', 'A->U']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=18.4
+     take 7: bad=2 [('يِتْحَطّ', ['I->U (unclear)', 'extra vowel U']), ('مُكَعَّب', ['dropped A'])] whisper=0.000 unheard=[] lively=17.6
+     take 8: bad=2 [('طَلَّعْنَاه', ['dropped A*', 'A->U']), ('يِتْحَطّ', ['extra vowel A'])] whisper=0.022 unheard=[] lively=15.0
+   => BEST bad=2 [(3, 'طَلَّعْنَاه', ['dropped A*', 'A->U']), (4, 'مِن', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: كُلّ الدَّهَب اللي طلعناه مِن الأَرْض. يتحط في مكعب وَاحِد.
+      heard: كل الدهب اللي طلعناه من الأرض يتحط في مكعب واحد
+      phones: k u l l i d a h ɛ b i l t o l a n u m n u l o r d j i t h a tː e f m u k aː a b w e h i d
+[4] P/Mohammed: ولو اتقسم علينا كلنا… كل واحد ياخد سبعة وعشرين جرام.
+     take 1: bad=4 [('وِلَو', ['dropped A']), ('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['I->U (unclear)', 'A->U'])] whisper=0.000 unheard=[] lively=11.9
+     take 2: bad=3 [('اِتْقَسَم', ['MSA q (Egyptian says a glottal stop)']), ('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.030 unheard=[] lively=12.5
+     take 3: bad=2 [('وَاحِد', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=12.4
+     take 4: bad=3 [('وَاحِد', ['dropped I*']), ('يَاخُد', ['dropped A*']), ('جِرَام', ['A->U'])] whisper=0.000 unheard=[] lively=12.9
+     take 5: bad=2 [('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=16.3
+     take 6: bad=2 [('وِعِشْرِين', ['I->A (unclear)']), ('جِرَام', ['dropped I', 'A->U'])] whisper=0.000 unheard=[] lively=17.1
+     take 7: bad=1 [('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=18.3
+     take 8: bad=1 [('جِرَام', ['dropped I'])] whisper=0.000 unheard=[] lively=16.7
+   => BEST bad=1 [(9, 'جِرَام', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِلَو اِتْءَسَم علينا كُلِّنَا. كُلّ واحد ياخد سَبْعَة وعشرين جرام.
+      heard: ولو اتقسم علينا كلنا كل واحد ياخد 27 جرام
+      phones: w ɛ l aʊ ɪ t a s a m a l iː n ə k ʊ l l ɪ n ə k u n l uː ɛ h ɛ d j ɛ x ʊ t ts a b aʊ ɛ ʃ r iː ŋ ɡ r oː m
+TOTAL dur 18.61 s | lines with vowel issues: 2 | worst whisper 0.133
