@@ -1,0 +1,87 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7114.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5979.09it/s]
+[0] E/Mariam: أكبر حيوان في التاريخ… أكيد ديناصور!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14748.22it/s]
+     take 1: bad=1 [('حَيَوَان', ['dropped A'])] whisper=0.029 unheard=[] lively=21.3
+     take 2: bad=1 [('حَيَوَان', ['dropped A'])] whisper=0.210 unheard=['ديناصور'] lively=25.2
+     take 3: bad=2 [('حَيَوَان', ['A->O']), ('التَّارِيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.029 unheard=[] lively=19.8
+     take 4: bad=2 [('حَيَوَان', ['A->O']), ('التَّارِيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.119 unheard=[] lively=23.1
+     take 5: bad=2 [('حَيَوَان', ['A->O']), ('التَّارِيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.210 unheard=['ديناصور'] lively=25.2
+     take 6: bad=1 [('حَيَوَان', ['dropped A'])] whisper=0.119 unheard=[] lively=27.8
+     take 7: bad=1 [('حَيَوَان', ['dropped A'])] whisper=0.210 unheard=['ديناصور'] lively=15.6
+     take 8: bad=2 [('حَيَوَان', ['dropped A']), ('التَّارِيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.178 unheard=[] lively=31.9
+   => BEST bad=1 [(1, 'حَيَوَان', ['dropped A'])] whisper=0.119 (8 takes)  <-- CHECK
+      say: أَكْبَر حيوان في التاريخ. أكيد دِينَاصُور!
+      heard: أكبر حيوان في التاريخ أكيد دي مصور
+      phones: a k b ɔ r aɪ ɔ ɛ n s e k t a r iː x a k i d i n ɔ s uː r
+[1] P/Mohammed: لأ… لسه عايش معانا: الحوت الأزرق!
+     take 1: bad=2 [('مَعَانَا', ['dropped A']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.033 unheard=[] lively=15.2
+     take 2: bad=2 [('عَايِش', ['dropped A']), ('مَعَانَا', ['dropped A'])] whisper=0.033 unheard=[] lively=14.5
+     take 3: bad=3 [('لِسَّه', ['dropped A']), ('مَعَانَا', ['dropped A']), ('الأَزْرَق', ['extra vowel A'])] whisper=0.033 unheard=[] lively=17.2
+     take 4: bad=5 [('لَأ', ['dropped A']), ('لِسَّه', ['dropped I']), ('عَايِش', ['dropped A']), ('مَعَانَا', ['dropped A']), ('الأَزْرَق', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.9
+     take 5: bad=1 [('مَعَانَا', ['dropped A'])] whisper=0.033 unheard=[] lively=14.3
+     take 6: bad=4 [('لِسَّه', ['dropped I']), ('عَايِش', ['dropped A']), ('مَعَانَا', ['dropped A']), ('الأَزْرَق', ['dropped A*'])] whisper=0.210 unheard=['الحوت'] lively=25.8
+     take 7: bad=3 [('عَايِش', ['dropped A']), ('مَعَانَا', ['dropped A']), ('الأَزْرَق', ['dropped A*'])] whisper=0.175 unheard=[] lively=12.5
+     take 8: bad=2 [('عَايِش', ['dropped A']), ('مَعَانَا', ['dropped A'])] whisper=0.210 unheard=['الحوت'] lively=15.5
+   => BEST bad=1 [(3, 'مَعَانَا', ['dropped A'])] whisper=0.033 (8 takes)  <-- CHECK
+      say: لأ. لسه عايش مَعَانَا: الحوت الأَزْرَأ!
+      heard: لا لسه عايش معنا الحوت الأزرق
+      phones: l ə l ɪ s t a h aɪ ʃ m a n ɛ l h oː t ə n ɔ z r ɔ
+[2] P/Mohammed: أطول من أتوبيسين ورا بعض… وأتقل من أي ديناصور اتعرف.
+     take 1: bad=1 [('اِتْعَرَف', ['dropped A*'])] whisper=0.120 unheard=[] lively=13.7
+     take 2: bad=4 [('أَطْوَل', ['dropped A*']), ('أُتُوبِيسِين', ['dropped U']), ('وِأَتْقَل', ['MSA q (Egyptian says a glottal stop)']), ('اِتْعَرَف', ['dropped A*'])] whisper=0.120 unheard=[] lively=14.6
+     take 3: bad=2 [('أُتُوبِيسِين', ['U->E (unclear)']), ('اِتْعَرَف', ['dropped A*'])] whisper=0.400 unheard=['ورا', 'واتال', 'ديناصور', 'اتعرف'] lively=14.5
+     take 4: bad=1 [('أُتُوبِيسِين', ['U->E (unclear)'])] whisper=0.280 unheard=['ورا', 'اتعرف'] lively=14.9
+     take 5: bad=3 [('أَطْوَل', ['extra vowel U']), ('أُتُوبِيسِين', ['U->A (unclear)']), ('اِتْعَرَف', ['dropped A*'])] whisper=0.140 unheard=[] lively=12.8
+     take 6: bad=2 [('دِينَاصُور', ['I->U (unclear)']), ('اِتْعَرَف', ['dropped A*'])] whisper=0.140 unheard=[] lively=15.3
+     take 7: bad=3 [('أَطْوَل', ['extra vowel A']), ('بَعْض', ['dropped A*']), ('اِتْعَرَف', ['dropped A*'])] whisper=0.260 unheard=['ديناصور', 'اتعرف'] lively=13.2
+     take 8: bad=1 [('دِينَاصُور', ['dropped I'])] whisper=0.160 unheard=[] lively=17.4
+   => BEST bad=1 [(8, 'دِينَاصُور', ['dropped I'])] whisper=0.16 (8 takes)  <-- CHECK
+      say: أطول من أُتُوبِيسِين ورا بعض. وِأَتْقَل مِن أي ديناصور اِتْعَرَف.
+      heard: أطول من أوتوبيسين وربعض وأتقل من أي دنصور اتعرف
+      phones: a t w a l m i n u t u b i s iː n uː r b aː d w a ɛ t e l m i n ɛ j i d n o s uː r e t a r a f
+[3] E/Mariam: طب وقلبه؟ أكيد زي البيت!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=23.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=22.9
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: طَب وِقَلْبُه؟ أَكِيد زَيّ البِيت!
+      heard: طب وقلبه أكيد زي البيت
+      phones: t a b u ʔ a l b u ʔ a k i d z a j i l b i t
+[4] P/Mohammed: قلبه وزن موتوسيكل… وبيدق مرتين بس في الدقيقة!
+     take 1: bad=4 [('قَلْبُه', ['MSA q (Egyptian says a glottal stop)']), ('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('مَرِّتِين', ['I->A (unclear)']), ('الدِّقِيقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.130 unheard=[] lively=15.0
+     take 2: bad=4 [('قَلْبُه', ['dropped U']), ('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)']), ('مَرِّتِين', ['dropped A*', 'dropped I']), ('الدِّقِيقَة', ['dropped I'])] whisper=0.130 unheard=[] lively=15.1
+     take 3: bad=3 [('مُوتُوسِيكْل', ['dropped U']), ('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)']), ('مَرِّتِين', ['dropped A*', 'I->U (unclear)'])] whisper=0.153 unheard=[] lively=16.3
+     take 4: bad=2 [('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('مَرِّتِين', ['dropped I'])] whisper=0.200 unheard=[] lively=15.4
+     take 5: bad=2 [('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)']), ('مَرِّتِين', ['dropped I'])] whisper=0.070 unheard=[] lively=15.0
+     take 6: bad=2 [('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('مَرِّتِين', ['dropped I'])] whisper=0.023 unheard=[] lively=13.9
+     take 7: bad=1 [('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.0
+     take 8: bad=2 [('وَزْن', ['extra vowel A']), ('وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O'])] whisper=0.047 unheard=[] lively=13.8
+   => BEST bad=1 [(3, 'وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: ءَلْبُه وَزْن مُوتُوسِيكْل. وِبِيْدُقّ مرتين بس في الدِّءِيءَة!
+      heard: قلبه وزن موتوسيكل وبيدق مرتين بس في الدقيقة
+      phones: a l b uː w a z n i m u t u s e k l w e b iː d u q m a r l i t iː n b a s s i f i d i iː e
+[5] E/Mariam: مرتين بس؟! ده قلبي بيدق أسرع من كده وأنا نايمة!
+     take 1: bad=3 [('مَرِّتِين', ['dropped A*']), ('دَه', ['dropped A']), ('بِيْدُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.023 unheard=[] lively=12.7
+     take 2: bad=4 [('مَرِّتِين', ['dropped I']), ('دَه', ['dropped A']), ('بِيْدُقّ', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('كِدَه', ['dropped A'])] whisper=0.023 unheard=[] lively=21.3
+     take 3: bad=4 [('مَرِّتِين', ['dropped I']), ('دَه', ['dropped A']), ('بِيْدُقّ', ['dropped I']), ('وِأَنَا', ['dropped A'])] whisper=0.023 unheard=[] lively=18.1
+     take 4: bad=2 [('مَرِّتِين', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.023 unheard=[] lively=21.6
+     take 5: bad=1 [('بِيْدُقّ', ['extra vowel A'])] whisper=0.095 unheard=[] lively=26.4
+     take 6: bad=3 [('مَرِّتِين', ['dropped I']), ('دَه', ['dropped A']), ('بِيْدُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.045 unheard=[] lively=23.3
+     take 7: bad=4 [('مَرِّتِين', ['dropped I']), ('دَه', ['dropped A']), ('كِدَه', ['dropped I', 'dropped A']), ('وِأَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=21.4
+     take 8: bad=2 [('قَلْبِي', ['dropped A*']), ('كِدَه', ['dropped A'])] whisper=0.023 unheard=[] lively=16.8
+   => BEST bad=1 [(4, 'بِيْدُقّ', ['extra vowel A'])] whisper=0.095 (8 takes)  <-- CHECK
+      say: مَرِّتِين بس؟ ده قَلْبِي بِيْدُأّ أسرع مِن كده وِأَنَا نايمة!
+      heard: مرتين بس ده قلبي بتدقى أسرع من كده وأنا نايمة
+      phones: m a r i t iː n b a s d a ʔ a l b i b i d uː a ʔ a s ɹ aː m i n k e d a w ʔ a n a n aɪ m a
+TOTAL dur 18.06 s | lines with vowel issues: 5 | worst whisper 0.16
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5349.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5813.46it/s]
+[0] E/Mariam: أكبر حيوان في التاريخ… أكيد ديناصور!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17382.49it/s]
+     take 1: bad=2 [('حَيَوَان', ['dropped A']), ('التَّارِيخ', ['dropped A*'])] whisper=0.119 unheard=[] lively=35.8
+     take 2: bad=1 [('حَيَوَان', ['dropped A', 'dropped A'])] whisper=0.119 unheard=[] lively=28.8
+     take 3: bad=2 [('حَيَوَان', ['dropped A']), ('التَّارِيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.119 unheard=[] lively=21.4
+     take 4: bad=1 [('حَيَوَان', ['dropped A'])] whisper=0.119 unheard=[] lively=31.2
+     take 5: bad=0 [] whisper=0.119 unheard=[] lively=25.6
