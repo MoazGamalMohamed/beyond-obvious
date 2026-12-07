@@ -1,25 +1,44 @@
   [FS-B20] line 1: slip-prone word 'القشرة' (failed 100% of 32 takes) - consider rewording
   [FS-B20] line 1: slip-prone word 'جوه' (failed 72% of 40 takes) - consider rewording
 [FS-B20] check OK (6 lines)
-[FS-B20] re-voicing only lines [5]
-  $ fisabil_vo.py FS-B20 8 5
-   line 0 E: vowels OK | words 0.19 | lively 17.2 | 2.08s
-   line 1 P: vowels OK | words 0.139 | lively 14.1 | 3.06s
-   line 2 P: vowels OK | words 0.086 | lively 13.0 | 3.13s
-   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.54s
-   line 4 P: vowels OK | words 0.113 | lively 16.3 | 5.03s
-   line 5 E: vowels OK | words 0.394 | lively 14.7 | 2.15s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39728.02it/s]
+   rescore line 0: 0 -> 1 [('المُوز', ['article l not said (ال dropped)'])]
+   re-listen line 0 (large-v3-turbo): حطيت الموس في التلاجة اسود
+   rescore line 0 words: 0.19 -> 0.038
+   re-listen line 1 (large-v3-turbo): القشرة بس اللي اسودت جوه لسه زي ما هو
+   rescore line 1 words: 0.139 -> 0.0
+   re-listen line 2 (large-v3-turbo): البرد بيموص خلاياها وده اللي بيسودها
+   rescore line 2 words: 0.086 -> 0.132
+   line 2: not heard ['بيبود']
+   re-listen line 3 (large-v3-turbo): يعني الموز بيبرد
+   re-listen line 4 (large-v3-turbo): الموز أصله من بلاد حر فالتلاجة بالنسباله زي القطب الشمالي
+   rescore line 4 words: 0.113 -> 0.0
+   rescore line 5: 0 -> 1 [('كُبَّايِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said'])]
+   re-listen line 5 (large-v3-turbo): يعني الموزة دي عايزة كباية شي
+   rescore line 5 words: 0.229 -> 0.065
+[FS-B20] re-voicing only lines [0, 2, 5]
+  $ fisabil_vo.py FS-B20 8 0,2,5
+   line 0 E: vowels OK | words 0.038 | lively 26.1 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 P: vowels [[0, 'البَرْد', ['article l not said (ال dropped)']]] | words 0.029 | lively 15.7 | 3.3s
+   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.34s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.68s
+   line 5 E: vowels [[4, 'كُبَّايِت', ['dropped U', 'construct: final t not said']]] | words 0.261 | lively 14.4 | 2.16s
+[FS-B20] lines [2, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B20 8 2,5
+   line 0 E: vowels OK | words 0.038 | lively 26.1 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 P: vowels OK | words 0.029 | lively 20.2 | 3.21s
+   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.34s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.68s
+   line 5 E: vowels [[4, 'كُبَّايِت', ['dropped A', 'construct: final t not said']]] | words 0.065 | lively 13.8 | 2.12s
 [FS-B20] lines [5] not clean yet -> another round
   $ fisabil_vo.py FS-B20 8 5
-   line 0 E: vowels OK | words 0.19 | lively 17.2 | 2.08s
-   line 1 P: vowels OK | words 0.139 | lively 14.1 | 3.06s
-   line 2 P: vowels OK | words 0.086 | lively 13.0 | 3.13s
-   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.54s
-   line 4 P: vowels OK | words 0.113 | lively 16.3 | 5.03s
-   line 5 E: vowels OK | words 0.229 | lively 14.8 | 2.13s
-  $ fs_words.py FS-B20
-  $ fs_story.py FS-B20 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B20/FS-B20.mp4
-  $ fs_story.py FS-B20 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B20/cover.png
-  $ fs_story.py FS-B20 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B20/qa_sheet.png
-[FS-B20] QA: 18.1s, -14.3 LUFS
-[FS-B20] done in 28.0 min
+   line 0 E: vowels OK | words 0.038 | lively 26.1 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 P: vowels OK | words 0.029 | lively 20.2 | 3.21s
+   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.34s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.68s
+   line 5 E: vowels [[4, 'كُبَّايِت', ['dropped U', 'construct: final t not said']]] | words 0.294 | lively 10.6 | 2.02s
+[FS-B20] lines [5] not clean yet -> stop
+[FS-B20] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B20 fix

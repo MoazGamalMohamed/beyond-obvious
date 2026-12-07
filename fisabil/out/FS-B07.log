@@ -321,3 +321,178 @@ l5 cut 0.00s flow=tight nbad=0 pauses=0 | فيها@0.00 | شرخ@0.31 | البخ
 l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.66 | وارتاحت!@1.00
 [FS/FS-B07] 20.58s 1234 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6460.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5762.47it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36268.40it/s]
+     take 1: bad=1 [('الفِشَار', ['article il- not said (ال dropped)'])] whisper=0.095 unheard=[] lively=22.2
+     take 2: bad=1 [('الفِشَار', ['I->A (unclear)', 'article l not said (ال dropped)'])] whisper=0.243 unheard=[] lively=16.1
+     take 3: bad=1 [('الفِشَار', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.048 unheard=[] lively=27.1
+     take 4: bad=1 [('الفِشَار', ['dropped I'])] whisper=0.095 unheard=[] lively=23.1
+     take 5: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.338 unheard=[] lively=14.4
+     take 6: bad=0 [] whisper=0.095 unheard=[] lively=27.2
+     take 7: bad=1 [('الفِشَار', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.243 unheard=[] lively=28.0
+     take 8: bad=1 [('الفِشَار', ['I->A (unclear)', 'article l not said (ال dropped)'])] whisper=0.243 unheard=[] lively=23.1
+   => BEST bad=0 [] whisper=0.095 (8 takes)
+      say: يَا لَهْوِي! الفشار بِيْفَرْقَع!
+      heard: يا لهوي الفشر بفرقع
+      phones: j a l a h u ʔ i a l f i s ɔ r b iː f a r ʔ a
+[1] P/Mohammed: جوّه كل حباية فشار… نقطة مَيَّة صغيرة.
+     take 1: bad=3 [('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['dropped I']), ('مَيَّة', ['A->O'])] whisper=0.062 unheard=[] lively=14.9
+     take 2: bad=2 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.169 unheard=[] lively=14.1
+     take 3: bad=2 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.000 unheard=[] lively=13.4
+     take 4: bad=3 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['A->O'])] whisper=0.031 unheard=[] lively=17.7
+     take 5: bad=4 [('كُلّ', ['extra vowel A']), ('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'dropped I']), ('مَيَّة', ['A->O']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.0
+     take 6: bad=5 [('جُوَّه', ['dropped A']), ('كُلّ', ['extra vowel A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.138 unheard=[] lively=13.8
+     take 7: bad=4 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['A->O']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.2
+     take 8: bad=3 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['dropped I']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.1
+   => BEST bad=2 [(4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), (5, 'مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.169 (8 takes)  <-- CHECK
+      say: جُوَّه كُلّ حبايت فِشَار. نقطت مَيَّة صُغَيَّرَة.
+      heard: جوه كل حبات فشور نقطة مية صغيرة
+      phones: ɡ uː w a k ʊ n l a h a b eː t ə ʃ oː r n oː t ʊ t m aɪ a s oː q a j ɔ r
+TOTAL dur 18.63 s | lines with vowel issues: 1 | worst whisper 0.169
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6439.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5536.67it/s]
+[1] P/Mohammed: جوّه كل حباية فشار… نقطة مَيَّة صغيرة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37158.84it/s]
+     take 1: bad=4 [('جُوَّه', ['dropped A']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.000 unheard=[] lively=15.1
+     take 2: bad=3 [('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['dropped I', 'extra vowel A']), ('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.031 unheard=[] lively=14.7
+     take 3: bad=3 [('جُوَّه', ['dropped A']), ('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.031 unheard=[] lively=19.7
+     take 4: bad=4 [('كُلّ', ['extra vowel A']), ('حَبَّايِت', ['dropped A']), ('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.210 unheard=['حبايه'] lively=12.1
+     take 5: bad=5 [('جُوَّه', ['dropped A']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['U->W (vowel heard as consonant)'])] whisper=0.169 unheard=[] lively=13.0
+     take 6: bad=3 [('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'dropped I']), ('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.169 unheard=[] lively=13.0
+     take 7: bad=4 [('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.031 unheard=[] lively=12.2
+     take 8: bad=3 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.210 unheard=['حبايه'] lively=21.7
+   => BEST bad=3 [(0, 'جُوَّه', ['dropped A']), (5, 'مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya']), (6, 'صُغَيَّرَة', ['dropped A*'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: جوه كل حَبَّايِت فِشَار. نُقْطِت مَيَّة صغيرة.
+      heard: جوا كل حباية فشار نقطة مية صغيرة
+      phones: ɡ uː ɔ k ʊ l l a h a b eː t f ɪ ʃ ɔ r n oː t ə t m aɪ ɔ z r ɔ j ɔ r
+TOTAL dur 18.74 s | lines with vowel issues: 1 | worst whisper 0.095
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6715.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5510.09it/s]
+[1] P/Mohammed: جوّه كل حباية فشار… نقطة مَيَّة صغيرة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36853.14it/s]
+     take 1: bad=1 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['حبايه'] lively=11.7
+     take 2: bad=4 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya']), ('صُغَيَّرَة', ['dropped U'])] whisper=0.000 unheard=[] lively=16.4
+     take 3: bad=5 [('جُوَّه', ['dropped A']), ('كُلّ', ['extra vowel e']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['A->O'])] whisper=0.031 unheard=[] lively=14.1
+     take 4: bad=1 [('نُقْطِت', ['I->Y (unclear)'])] whisper=0.169 unheard=[] lively=12.2
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=15.0
+     take 6: bad=3 [('كُلّ', ['extra vowel O']), ('حَبَّايِت', ['dropped A', 'dropped A']), ('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.138 unheard=[] lively=14.7
+     take 7: bad=3 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.062 unheard=[] lively=15.6
+     take 8: bad=1 [('مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya'])] whisper=0.306 unheard=['حبايه', 'فشار'] lively=15.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: جوه كُلّ حبايت فِشَار. نقطت مَيَّة صغيرة.
+      heard: جوه كل حباية فشار نقطة مية صغيرة
+      phones: ɡ oː w a k u l l a h a b aɪ t f i ʃ oː r n uː t ə t m aɪ j a s ʊ ɔ j ɔ r
+TOTAL dur 18.8 s | lines with vowel issues: 0 | worst whisper 0.095
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35291.72it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=1 | يا@0.00 | لهوي!@0.26 | الفشار@0.60 | بيفرقع!@1.12
+l1 cut 0.00s flow=raw nbad=0 pauses=1 | جوّه@0.00 | كل@0.46 | حباية@0.68 | فشار@1.04 | نقطة@1.42 | مَيَّة@1.98 | صغيرة.@2.20
+l2 cut 0.41s flow=live nbad=0 pauses=0 | لما@0.00 | تسخن@0.24 | تعمل@0.62 | بخار@0.94 | والحباية@1.39 | مقفولة،@2.15 | فالضغط@2.66 | يوصل@3.14 | تسع@3.44 | مرات@3.74 | ضغط@4.06 | الجو.@4.38
+l3 cut 0.06s flow=live nbad=0 pauses=0 | وبعدين@0.00 | تفرقع،@0.64 | والنشا@1.32 | ينفش@1.80 | زي@2.20 | الإسفنج.@2.48
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والحباية@0.26 | اللي@0.82 | مبتفرقعش؟@1.06
+l5 cut 0.00s flow=raw nbad=0 pauses=1 | فيها@0.00 | شرخ@0.42 | البخار@0.82 | هرب@1.58 | منها@1.84 | بدري.@2.12
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.70 | وارتاحت!@1.22
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5816.98it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5302.71it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29297.94it/s]
+     take 1: bad=1 [('الفِشَار', ['interdental th/dh (not Egyptian)'])] whisper=0.095 unheard=[] lively=14.1
+     take 2: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.867 unheard=['بيفراع'] lively=28.9
+     take 3: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.867 unheard=['بيفراع'] lively=21.3
+     take 4: bad=2 [('الفِشَار', ['I->A (unclear)', 'interdental th/dh (not Egyptian)']), ('بِيْفَرْقَع', ['interdental th/dh (not Egyptian)'])] whisper=0.095 unheard=[] lively=27.6
+     take 5: bad=1 [('الفِشَار', ['I->A (unclear)', 'article l not said (ال dropped)'])] whisper=0.095 unheard=[] lively=20.0
+     take 6: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.095 unheard=[] lively=25.9
+     take 7: bad=2 [('لَهْوِي', ['dropped A']), ('الفِشَار', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.195 unheard=[] lively=26.9
+     take 8: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.095 unheard=[] lively=20.1
+   => BEST bad=1 [(2, 'الفِشَار', ['I->A (unclear)'])] whisper=0.095 (8 takes)  <-- CHECK
+      say: يَا لَهْوِي! الفِشَار بيفرقع!
+      heard: يا لهوي الفشر بفرقع
+      phones: m j a l a h uː ʔ a l s a ʃ ɔ r b i f a r ʔ a
+[1] P/Mohammed: جوّه كل حباية فشار… نقطة مَيَّة صغيرة.
+     take 1: bad=3 [('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'I->Y (unclear)']), ('مَيَّة', ['said light (0.85 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.062 unheard=[] lively=13.0
+     take 2: bad=2 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'extra vowel U'])] whisper=0.062 unheard=[] lively=17.1
+     take 3: bad=2 [('نُقْطِت', ['dropped I']), ('مَيَّة', ['said light (0.87 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.3
+     take 4: bad=2 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.169 unheard=[] lively=13.1
+     take 5: bad=5 [('جُوَّه', ['dropped A']), ('كُلّ', ['extra vowel E']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['said light (1.12 x plain a, needs <= 0.85): heavy letter not heard']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.5
+     take 6: bad=3 [('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard']), ('صُغَيَّرَة', ['dropped A*', 'said light (0.92 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.7
+     take 7: bad=4 [('فِشَار', ['I->U (unclear)']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['said light (0.86 x plain a, needs <= 0.85): heavy letter not heard']), ('صُغَيَّرَة', ['dropped A*', 'said light (1.63 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.031 unheard=[] lively=14.3
+     take 8: bad=4 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['dropped I', 'extra vowel O']), ('مَيَّة', ['said light (0.88 x plain a, needs <= 0.85): heavy letter not heard']), ('صُغَيَّرَة', ['extra vowel O'])] whisper=0.138 unheard=[] lively=14.9
+   => BEST bad=2 [(0, 'جُوَّه', ['dropped A']), (4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'extra vowel U'])] whisper=0.062 (8 takes)  <-- CHECK
+      say: جُوَّه كُلّ حبايت فِشَار. نقطت ميه صُغَيَّرَة.
+      heard: جوه كل حباية فشور نقطة ماية صغيرة
+      phones: ɡ oː ɔ k ʊ n d h a b aɪ t f ə ʃ ɔ r n oː ʊ t ʊ t m aɪ ə s ʊ aɪ j ɔ r
+[5] P/Mohammed: فيها شرخ… البخار هرب منها بدري.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.1
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: فِيهَا شَرْخ. البُخَار هِرِب مِنْهَا بَدْرِي.
+      heard: فيها شرخ البخار هرب منها بدري
+      phones: f iː h a ʃ a x e l b u x ɔ r h e r i b m i n h a b a d r i
+TOTAL dur 19.52 s | lines with vowel issues: 2 | worst whisper 0.095
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6942.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▎| 494/527 [00:00<00:00, 4936.73it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5197.06it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31411.90it/s]
+     take 1: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.243 unheard=[] lively=26.0
+     take 2: bad=1 [('الفِشَار', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.095 unheard=[] lively=23.8
+     take 3: bad=1 [('الفِشَار', ['article l not said (ال dropped)'])] whisper=0.095 unheard=[] lively=26.4
+     take 4: bad=1 [('الفِشَار', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.095 unheard=[] lively=30.1
+     take 5: bad=1 [('الفِشَار', ['article l not said (ال dropped)'])] whisper=0.095 unheard=[] lively=23.5
+     take 6: bad=1 [('الفِشَار', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.243 unheard=[] lively=17.6
+     take 7: bad=1 [('الفِشَار', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.243 unheard=[] lively=29.8
+     take 8: bad=1 [('الفِشَار', ['dropped I', 'article l not said (ال dropped)'])] whisper=0.095 unheard=[] lively=22.5
+   => BEST bad=1 [(2, 'الفِشَار', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.095 (8 takes)  <-- CHECK
+      say: يَا لَهْوِي! الفشار بِيْفَرْقَع!
+      heard: يا لهوي الفشر بفرقع
+      phones: j a l a h uː ʔ e l s a ʃ a r b i f a r ʔ a
+[1] P/Mohammed: جوّه كل حباية فشار… نقطة مَيَّة صغيرة.
+     take 1: bad=2 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=19.0
+     take 2: bad=1 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.062 unheard=[] lively=12.9
+     take 3: bad=3 [('جُوَّه', ['dropped A']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=13.8
+     take 4: bad=2 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=2 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.5
+     take 6: bad=1 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.031 unheard=[] lively=18.7
+     take 7: bad=3 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.4
+     take 8: bad=2 [('جُوَّه', ['dropped A']), ('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.306 unheard=[] lively=13.0
+   => BEST bad=1 [(4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: جُوَّه كُلّ حبايت فشار. نقطت مَيَّة صُغَيَّرَة.
+      heard: جوها كل حباية فشار نقطة مية صغيرة
+      phones: ɡ uː w h a k u n l a h a b eː t f ə ʃ oː r n oː t ʊ t m aɪ ɔ s uː r a j ɔ r
+TOTAL dur 19.53 s | lines with vowel issues: 2 | worst whisper 0.095
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6153.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 496/527 [00:00<00:00, 4959.45it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5206.62it/s]
+[0] E/Mariam: يا لهوي! الفشار بيفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34100.69it/s]
+     take 1: bad=1 [('الفِشَار', ['I->A (unclear)'])] whisper=0.095 unheard=[] lively=23.6
+     take 2: bad=1 [('الفِشَار', ['dropped I'])] whisper=0.095 unheard=[] lively=23.0
+     take 3: bad=1 [('الفِشَار', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.095 unheard=[] lively=26.1
+     take 4: bad=1 [('الفِشَار', ['dropped I', 'article l not said (ال dropped)'])] whisper=0.290 unheard=[] lively=20.3
+     take 5: bad=3 [('لَهْوِي', ['dropped A']), ('الفِشَار', ['dropped I', 'article il- not said (ال dropped)']), ('بِيْفَرْقَع', ['extra vowel A'])] whisper=0.867 unheard=['بيفراع'] lively=26.1
+     take 6: bad=1 [('الفِشَار', ['dropped I', 'article l not said (ال dropped)'])] whisper=0.486 unheard=['لهوي'] lively=22.4
+     take 7: bad=1 [('الفِشَار', ['dropped I', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.243 unheard=[] lively=22.6
+     take 8: bad=1 [('الفِشَار', ['dropped I'])] whisper=0.243 unheard=[] lively=30.4
+   => BEST bad=1 [(2, 'الفِشَار', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.095 (8 takes)  <-- CHECK
+      say: يَا لهوي! الفِشَار بيفرقع!
+      heard: يا لهوي الفشر بفرقع
+      phones: j a l a h uː j ʔ e s ʃ ɔ r b iː f a r ʔ a
+[1] P/Mohammed: جوّه كل حباية فشار… نقطة مَيَّة صغيرة.
+     take 1: bad=2 [('كُلّ', ['extra vowel A']), ('نُقْطِت', ['dropped I'])] whisper=0.138 unheard=[] lively=15.7
+     take 2: bad=2 [('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.210 unheard=['حبايه'] lively=11.4
+     take 3: bad=4 [('جُوَّه', ['dropped A']), ('كُلّ', ['extra vowel A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.1
+     take 4: bad=5 [('جُوَّه', ['dropped A']), ('كُلّ', ['extra vowel U']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*', 'dropped A*'])] whisper=0.031 unheard=[] lively=11.7
+     take 5: bad=4 [('جُوَّه', ['dropped A']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['dropped I']), ('صُغَيَّرَة', ['dropped U'])] whisper=0.210 unheard=['حبايه'] lively=13.6
+     take 6: bad=2 [('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=18.5
+     take 7: bad=3 [('جُوَّه', ['dropped A']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=16.2
+     take 8: bad=3 [('جُوَّه', ['dropped A']), ('حَبَّايِت', ['dropped A']), ('نُقْطِت', ['dropped I'])] whisper=0.094 unheard=[] lively=15.1
+   => BEST bad=2 [(4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), (6, 'صُغَيَّرَة', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: جوه كل حبايت فشار. نقطت مَيَّة صغيرة.
+      heard: جوه كل حباية فشار نقطة مية صغيرة
+      phones: ɡ oː a k ʊ l l ɛ h a b aɪ t f ʃ ɔ r n oː t ʊ t m aɪ j s ɔ j ɔ r
+TOTAL dur 19.53 s | lines with vowel issues: 2 | worst whisper 0.095

@@ -1,15 +1,22 @@
+  [FS-A03] line 1: slip-prone word 'هتطلع' (failed 62% of 16 takes) - consider rewording
 [FS-A03] check OK (6 lines)
-[FS-A03] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A03 8 2
-   line 0 E: vowels OK | words 0.178 | lively 15.6 | 2.72s
-   line 1 P: vowels OK | words 0.034 | lively 18.1 | 2.68s
-   line 2 E: vowels OK | words 0.0 | lively 24.9 | 1.84s
-   line 3 P: vowels OK | words 0.038 | lively 15.3 | 4.6s
-   line 4 P: vowels OK | words 0.087 | lively 16.2 | 4.11s
-   line 5 E: vowels OK | words 0.032 | lively 15.2 | 2.16s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29120.43it/s]
+[FS-A03] re-voicing only lines [3]
+  $ fisabil_vo.py FS-A03 8 3
+   line 0 E: vowels OK | words 0.02 | lively 20.9 | 3.32s
+   line 1 P: vowels OK | words 0.0 | lively 18.1 | 2.36s
+   line 2 E: vowels OK | words 0.0 | lively 24.9 | 1.55s
+   line 3 P: vowels OK | words 0.0 | lively 14.3 | 4.32s
+   line 4 P: vowels OK | words 0.067 | lively 16.2 | 3.74s
+   line 5 E: vowels OK | words 0.0 | lively 15.2 | 2.01s
   $ fs_words.py FS-A03
-  $ fs_story.py FS-A03 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/FS-A03.mp4
-  $ fs_story.py FS-A03 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/cover.png
-  $ fs_story.py FS-A03 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/qa_sheet.png
-[FS-A03] QA: 18.1s, -14.2 LUFS
-[FS-A03] done in 10.7 min
+[FS-A03] lines [3] keep an audible pause inside a sentence after trimming -> new takes
+  $ fisabil_vo.py FS-A03 8 3
+   line 0 E: vowels OK | words 0.02 | lively 20.9 | 3.35s
+   line 1 P: vowels OK | words 0.0 | lively 18.1 | 2.73s
+   line 2 E: vowels OK | words 0.0 | lively 24.9 | 1.55s
+   line 3 P: vowels OK | words 0.0 | lively 11.1 | 4.29s
+   line 4 P: vowels OK | words 0.067 | lively 16.2 | 3.82s
+   line 5 E: vowels OK | words 0.0 | lively 15.2 | 2.01s
+  $ fs_words.py FS-A03
+[FS-A03] REFUSING TO RENDER: line 1: pronunciation after tightening: [['هَتِطْلَع', ['I->O (unclear)']]]; line 3: pronunciation after tightening: [['الصَّارُوخ', ['article il- not said (ال dropped)']]]; line 4: pronunciation after tightening: [['البَنْدُول', ['article il- not said (ال dropped)']]]

@@ -1,0 +1,109 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 20139.25it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11973.02it/s]
+[0] E/Mariam: صباح الخير من كوكب الزُّهَرَة! مستنية الشمس تطلع من الشرق…
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35748.59it/s]
+     take 1: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=17.4
+     take 2: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.210 unheard=['الشرا'] lively=14.7
+     take 3: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=17.5
+     take 4: bad=0 [] whisper=0.038 unheard=[] lively=19.1
+     take 5: bad=1 [('الخِير', ['interdental th/dh (not Egyptian)'])] whisper=0.038 unheard=[] lively=15.4
+     take 6: bad=1 [('تِطْلَع', ['dropped I*'])] whisper=0.038 unheard=[] lively=15.7
+     take 7: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=19.4
+     take 8: bad=0 [] whisper=0.095 unheard=[] lively=18.2
+   => BEST bad=0 [] whisper=0.038 (8 takes)
+      say: صَبَاح الخِير مِن كَوْكَب الزُّهَرَة! مِسْتَنِّيَة الشَّمْس تطلع من الشرق.
+      heard: صباح الخير من كوكب الزهرة مستني الشمس تطلع من الشر
+      phones: s a b a h e l x iː r m ɪ ŋ k aʊ k a b ə z u h a r m ɪ s t ɛ n iː ɛ ʃ a m s e t e t l a m ə n ɪ ʃ ʃ ɛ r
+[1] P/Mohammed: هنا الشمس بتطلع من الغرب… الكوكب بيلف بالعكس!
+     take 1: bad=2 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.2
+     take 2: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.8
+     take 3: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.1
+     take 4: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=35.1
+     take 5: bad=2 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.4
+     take 6: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('بِيْلِفّ', ['extra vowel A'])] whisper=0.047 unheard=[] lively=13.0
+     take 8: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.023 unheard=[] lively=13.6
+   => BEST bad=1 [(2, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هِنَا الشمس بتطلع مِن الغَرْب. الكَوْكَب بِيْلِفّ بِالعَكْس!
+      heard: هنا الشمس بتطلع من الغرب الكوكب بيلف بالعكس
+      phones: h i n a ʃ œ m s ʊ t ʊ k l a m i n ʊ l ʁ ɔ r p i k aʊ k a b iː l ɪ f f i b e l a k s
+[2] P/Mohammed: وبيلف ببطء أوي… لفته الواحدة أطول من سنته كلها!
+     take 1: bad=3 [('وِبِيْلِفّ', ['I->A (unclear)']), ('أَطْوَل', ['dropped A*']), ('سَنْتُه', ['dropped A'])] whisper=0.068 unheard=[] lively=16.5
+     take 2: bad=3 [('وِبِيْلِفّ', ['dropped I']), ('الوَاحْدَة', ['extra vowel A']), ('سَنْتُه', ['A->I', 'extra vowel A'])] whisper=0.045 unheard=[] lively=29.4
+     take 3: bad=0 [] whisper=0.141 unheard=[] lively=33.6
+     take 4: bad=3 [('وِبِيْلِفّ', ['I->A (unclear)']), ('لَفِّتُه', ['A->U', 'dropped I']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.023 unheard=[] lively=12.5
+     take 5: bad=3 [('وِبِيْلِفّ', ['dropped I']), ('بِبُطْء', ['I->U (unclear)']), ('لَفِّتُه', ['dropped I'])] whisper=0.000 unheard=[] lively=14.3
+     take 6: bad=2 [('وِبِيْلِفّ', ['I->A (unclear)', 'extra vowel O']), ('لَفِّتُه', ['dropped I', 'dropped U'])] whisper=0.164 unheard=[] lively=19.5
+     take 7: bad=0 [] whisper=0.045 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.141 (7 takes)
+      say: وِبِيْلِفّ ببطء أَوِي. لفته الواحدة أَطْوَل من سَنْتُه كلها!
+      heard: وبيلف ببط قوي لفت واحدة اطول من سنته كلها
+      phones: w u b iː l e f y b b u t ʔ a w iː l e f e t u w a ħ d a a t w a l m i n s a n t u k u l l a h
+[3] E/Mariam: طب والجو هناك عامل إزاي؟
+     take 1: bad=1 [('عَامِل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.8
+     take 2: bad=0 [] whisper=0.043 unheard=[] lively=9.6
+     take 3: bad=0 [] whisper=0.043 unheard=[] lively=8.8
+   => BEST bad=0 [] whisper=0.043 (3 takes)
+      say: طَب وِالجَوّ هِنَاك عامل إِزَّاي؟
+      heard: طب والجو هناك عمل ازاي
+      phones: t a b u d d a w u h i n e k a m i l ʔ i z e
+[4] P/Mohammed: حرارته أكتر من أربعمية وستين درجة… الرصاص بيسيح هناك!
+     take 1: bad=3 [('مِن', ['I->U (unclear)']), ('بِيْسِيح', ['dropped I*']), ('هِنَاك', ['A->I'])] whisper=0.000 unheard=[] lively=13.5
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=2 [('مِن', ['dropped I']), ('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.0
+     take 4: bad=0 [] whisper=0.054 unheard=[] lively=15.0
+   => BEST bad=0 [] whisper=0.054 (4 takes)
+      say: حَرَارْتُه أَكْتَر مِن أَرْبَعْمِيَّة وِسِتِّين درجة. الرُّصَاص بيسيح هناك!
+      heard: حرارته أكتر من 460 درجة الرصاص بيسي حناك
+      phones: h a r ɔ r t u a k t o r m i n a r b aː m iː j a w u s i t iː n d o r a ɡ e r u s oː s b iː s i ħ e n eː k
+[5] E/Mariam: خلاص… أنا راجعة أنام على الأرض!
+     take 1: bad=0 [] whisper=0.391 unheard=['خلاص'] lively=17.1
+     take 2: bad=1 [('أَنَام', ['dropped A'])] whisper=0.144 unheard=[] lively=14.3
+     take 3: bad=1 [('أَنَام', ['dropped A'])] whisper=0.069 unheard=[] lively=12.7
+     take 4: bad=1 [('خَلَاص', ['interdental th/dh (not Egyptian)'])] whisper=0.391 unheard=['خلاص'] lively=20.6
+     take 5: bad=1 [('الأَرْض', ['dropped A*'])] whisper=0.529 unheard=['خلاص'] lively=17.1
+     take 6: bad=1 [('أَنَا', ['dropped A'])] whisper=0.391 unheard=['خلاص'] lively=16.7
+     take 7: bad=0 [] whisper=0.391 unheard=['خلاص'] lively=24.6
+     take 8: bad=0 [] whisper=0.144 unheard=[] lively=9.7
+   => BEST bad=0 [] whisper=0.144 (8 takes)
+      say: خَلَاص. أَنَا رَاجْعَة أَنَام عَلَى الأرض!
+      heard: خلاص أنا رجع أنام على الأرض
+      phones: k a l ɔ s a n a r a ɡ a ʔ a n ɛ m a l a l ɔ r d
+TOTAL dur 19.51 s | lines with vowel issues: 1 | worst whisper 0.144
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12140.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12909.85it/s]
+[1] P/Mohammed: هنا الشمس بتطلع من الغرب… الكوكب بيلف بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43386.88it/s]
+     take 1: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.4
+     take 2: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)', 'extra vowel A']), ('بِيْلِفّ', ['extra vowel E'])] whisper=0.000 unheard=[] lively=13.2
+     take 3: bad=4 [('الشَّمْس', ['dropped A']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('مِن', ['dropped I']), ('بِيْلِفّ', ['I->E'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=4 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('الغَرْب', ['dropped A*']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.3
+     take 5: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)', 'extra vowel O']), ('بِيْلِفّ', ['I->E'])] whisper=0.023 unheard=[] lively=15.0
+     take 6: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.023 unheard=[] lively=14.3
+     take 7: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->O (unclear)']), ('بِيْلِفّ', ['extra vowel E'])] whisper=0.047 unheard=[] lively=16.3
+     take 8: bad=3 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('بِيْلِفّ', ['I->E'])] whisper=0.000 unheard=[] lively=14.4
+   => BEST bad=1 [(2, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هِنَا الشَّمْس بِتِطْلَع مِن الغَرْب. الكَوْكَب بِيْلِفّ بِالعَكْس!
+      heard: هنا الشمس بتطلع من الغرب الكوكب بيلف بالعكس
+      phones: h ɪ n a ʃ a m s ə b ʊ t ʊ t l a m ɪ n ə l r ɔ r b ɪ k aʊ k a b iː l ɪ f f ø b ɪ l a k s
+TOTAL dur 19.38 s | lines with vowel issues: 1 | worst whisper 0.144
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12611.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12685.36it/s]
+[1] P/Mohammed: هنا الشمس بتطلع من الغرب… الكوكب بيلف بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48134.71it/s]
+     take 1: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=3 [('الشَّمْس', ['A->U']), ('بِتِطْلَع', ['I->U (unclear)', 'extra vowel U', 'extra vowel A']), ('بِيْلِفّ', ['extra vowel e'])] whisper=0.097 unheard=[] lively=13.3
+     take 3: bad=3 [('بِتِطْلَع', ['I->A (unclear)']), ('مِن', ['dropped I']), ('بِيْلِفّ', ['I->E', 'extra vowel e'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.4
+     take 5: bad=3 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('الغَرْب', ['A->U']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=14.8
+     take 6: bad=3 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.6
+     take 7: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.5
+     take 8: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.0
+   => BEST bad=1 [(2, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هنا الشمس بتطلع من الغرب. الكَوْكَب بِيْلِفّ بِالعَكْس!
+      heard: هنا الشمس بتطلع من الغرب الكوكب بيلف بالعكس
+      phones: h ɪ n a ʃ ɛ m s ʊ t ʊ t l a m ə n ə l r oː r p ɪ l k aʊ k a b iː l ɪ f f y b ə l a k s
+TOTAL dur 19.5 s | lines with vowel issues: 1 | worst whisper 0.144

@@ -14,8 +14,9 @@
 import os, re, shutil
 import numpy as np, torchaudio
 import fisabil_masri as MS
-from eg_lexicon import LEX, AMBIG, ALTS
+from eg_lexicon import LEX, AMBIG, ALTS, FIRST_MODE
 from eg_vowels import QFREE
+import eg_context as EC
 
 
 def alts(k):
@@ -32,6 +33,27 @@ def alts(k):
     return a
 from eg_vowels import check_line
 from phonemes import phones
+import eg_emph as EMPH
+
+
+def heavy_words(text):
+    """indexes of words that must be said with a heavy letter (ص ض ط ظ, water مَيَّة), in context."""
+    return {i for i, w in enumerate(line_targets(text)[1]) if EMPH.must_be_heavy(w)}
+
+
+def full_check(wav, targets, strict, hard, cons, breaks, voice):
+    """the whole pronunciation listener on one audio file: vowels/consonants/context (eg_vowels, phoneme model)
+    + heavy letters (eg_emph, formants). -> (n_bad_words, [(wi, word, reasons)], phones)"""
+    ph = phones(wav)
+    nbad, rep = check_line(targets, ph, strict, hard, cons, breaks)
+    if os.environ.get("FS_HEAVY", "1") != "0" and any(EMPH.must_be_heavy(w) for w in targets):
+        _n, erep, _info = EMPH.check_line(wav, targets, voice, hard)
+        byw = {wi: (w, list(y)) for wi, w, y in rep}
+        for wi, w, y in erep:
+            byw.setdefault(wi, (w, []))[1].extend(y)
+        rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
+        nbad = len(rep)
+    return nbad, rep, ph
 
 HAR = re.compile(r"[ً-ْٰ]")
 TOK = re.compile(r"[ء-يً-ْٰ]+")
@@ -59,20 +81,40 @@ def missing_words(text):
     return out
 
 
+def line_targets(text):
+    """(tokens, verified targets IN CONTEXT, construct heads, phrase breaks) of a script line: a construct head
+    (eg_context: سرعة الصاروخ) is said and checked in its -it form (سُرْعِت)."""
+    toks = TOK.findall(text)
+    tg = [LEX[lex_key(t)][0] for t in toks]
+    _t, breaks = EC.split(text)
+    cons = EC.construct_set(text) if len(_t) == len(toks) else set()
+    for i in cons:
+        tg[i] = EC.as_construct(tg[i])
+    return toks, tg, cons, breaks
+
+
 def build_input(text, modes):
     """modes[i] in {'bare','diac'} per word index -> exact string the voice reads."""
+    cons = line_targets(text)[2]
     text = text.replace("…", ". ").replace("؟!", "؟")
     idx = [0]
 
     def one(m):
         i = idx[0]; idx[0] += 1
         t = m.group(0); k = lex_key(t); diac = LEX[k][0]
+        fix = EC.as_construct if i in cons else (lambda x: x)     # construct head: the taa is said (-it)
         mode = modes.get(i, "diac")
         if mode.startswith("alt") and alts(k):
-            return alts(k)[int(mode[3:]) % len(alts(k))]
+            a = alts(k)[int(mode[3:]) % len(alts(k))]
+            if not HAR.search(a):                            # plain spelling, as Egyptians write it: the voice's
+                return a                                     # native prior adds the construct -it itself (Dec 7
+            return fix(a)                                    # test: «مية البحر» -> mɔyyit il-baḥr, heavy)
         if bare(t) in AMBIG or mode == "diac":
-            return diac
-        return bare(t)
+            return fix(diac)
+        if i in cons:
+            return bare(fix(diac))
+        return bare(diac) if bare(diac).replace("أ", "ا") != bare(t).replace("أ", "ا") else bare(t)
+        # (a respelled entry -- تخسري -> تِخْصَرِي, أربعمية -> رُبْعُمِيَّة -- is fed bare in ITS spelling, not the script's)
     return re.sub(r"\s+", " ", TOK.sub(one, text)).strip()
 
 
@@ -107,7 +149,7 @@ _NUMW = {fold(w) for w in (
     "واحد واحدة اتنين تلات تلاتة أربع أربعة خمس خمسة ست ستة سبع سبعة تمن تمانية تسع تسعة عشر عشرة "
     "حداشر اتناشر تلاتاشر أربعتاشر خمستاشر ستاشر سبعتاشر تمنتاشر تسعتاشر عشرين تلاتين أربعين خمسين ستين "
     "سبعين تمانين تسعين مية ميت ميتين تلتمية ربعمية أربعمية خمسمية ستمية سبعمية تمنمية تسعمية ألف آلاف تلاف "
-    "ألفين مليون ملايين مليار مليارات").split()}
+    "ألفين مليون ملايين مليار مليارات نص ربع تلت المية").split()}   # fractions + "في المية" (Whisper: 2.5, 1%)
 
 
 def _drop_numbers(folded):
@@ -138,6 +180,61 @@ def wscore(intended, heard):
     return cer
 
 
+# The careful listener (moaz, Dec 7: "I still see some harakat errors… a more careful listen"). Whisper small let
+# whole words slip through on a 0.30 x fraction penalty (a re-listen of the 44 December shorts with large-v3-turbo found
+# dropped/garbled words such as «تايهة», «الأوكرة», «حتة»->حتي that small had passed). Every take, and again the audio
+# that ships, must now be heard by large-v3-turbo with EVERY content word present (unheard() below).
+LISTENER = os.environ.get("FS_LISTENER", "large-v3-turbo")
+
+
+def load_listener():
+    from faster_whisper import WhisperModel
+    return WhisperModel(LISTENER, device="cpu", compute_type="int8")
+
+
+def _wforms(w):
+    """spellings of one word that count as the same word for the presence check: with/without the article or a
+    one-letter proclitic, with/without the final vowel letter (Whisper writes الهوى for الهوا, جرح for الجرح, وفي for
+    وفيه). Vowels themselves are judged by the phoneme listener, not here."""
+    forms = {w}
+    for f in list(forms):
+        m = re.match(r"^(?:[وفب]?ال|لل)(..+)$", f)
+        if m:
+            forms.add(m.group(1))
+    for f in list(forms):
+        if len(f) >= 4 and f[0] in "وفبل":
+            forms.add(f[1:])
+    for f in list(forms):
+        if len(f) >= 4 and f[-1] in "اويه":
+            forms.add(f[:-1])
+    return forms
+
+
+_INTERJ = {fold(w) for w in "هاه آه اه أوه هه".split()}     # breath sounds Whisper never writes
+
+
+def unheard(intended, heard):
+    """content words of the script that the listener did not hear (±1 letter, ±2 for words of 6+ letters, or glued
+    to a neighbour). Function words (_STOP) and, when Whisper wrote digits, the number words are not required."""
+    a = fold(intended).split()
+    hv = fold(heard or "").split()
+    digits = bool(re.search(r"[0-9\u0660-\u0669]", heard or ""))
+    bj = "".join(hv)
+    hf = set()
+    for h in hv + [x + y for x, y in zip(hv, hv[1:])]:
+        hf |= _wforms(h)
+    out = []
+    for w in a:
+        wf = _wforms(w)
+        if len(w) < 3 or w in _STOP or w in _INTERJ or (digits and any(f in _NUMW or (f[:1] == "و" and f[1:] in _NUMW) for f in wf)):
+            continue
+        tol = 1 if len(w) <= 5 else 2
+        if any(f in bj for f in wf if len(f) >= 3) or any(_lev(f, h) <= tol for f in wf for h in hf):
+            continue
+        out.append(w)
+    return out
+
+
 def hear(whisper, wav_path):
     wav, s = torchaudio.load(wav_path)
     if s != 16000:
@@ -163,8 +260,7 @@ def lex_sig(text, voice=""):
     """fingerprint of the verified vocalization of every word in a line (+ check mode + voice). A take recorded
     against an older lexicon entry no longer matches, so a corrected word can never ship in its old form."""
     import hashlib
-    toks = TOK.findall(text)
-    key = "|".join(LEX[lex_key(t)][0] for t in toks) + "#" + os.environ.get("FS_STRICT", "all") + "#" + voice
+    key = "|".join(line_targets(text)[1]) + "#" + os.environ.get("FS_STRICT", "all") + "#" + voice
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
 
 
@@ -186,24 +282,37 @@ def vo_gate(ep, meta, voices, wgood=0.25):
             bad[i] = f"voice changed ({m.get('voice')} -> {voices[who]})"
         elif m.get("lexsig") != lex_sig(text, voices[who]):
             bad[i] = "harakat of a word changed in the lexicon since this take (or take predates the gate)"
+        elif heavy_words(text) and m.get("heavy") != EMPH.VERSION:
+            bad[i] = f"heavy-letter check ({EMPH.VERSION}) not run on this take"
         elif m["nbad"]:
             bad[i] = f"pronunciation: {m['bad']}"
         elif m["score"] > wgood:
             bad[i] = f"words unclear (Whisper {m['score']})"
+        elif m.get("listener") != LISTENER:
+            bad[i] = f"not yet heard by the careful listener ({LISTENER})"
+        elif m.get("unheard"):
+            bad[i] = "word(s) not heard clearly: " + ", ".join(m["unheard"])
         elif m.get("nbad_final", 1):
             bad[i] = "final (tightened/livened) audio not verified" if "nbad_final" not in m else \
                      f"pronunciation after tightening: {m.get('bad_final')}"
+        elif heavy_words(text) and m.get("heavy_final") != EMPH.VERSION:
+            bad[i] = f"final (tightened/livened) audio not verified (heavy-letter check {EMPH.VERSION} not run on it)"
+        elif m.get("listener_final") != LISTENER:
+            bad[i] = "final (tightened/livened) audio not verified (careful listener not run on it)"
+        elif m.get("unheard_final") or m.get("score_final", 1) > wgood:
+            bad[i] = "final audio: word(s) not heard clearly: " + ", ".join(m.get("unheard_final") or []) + \
+                     f" (Whisper {m.get('score_final')})"
         elif "pauses_final" not in m:
             bad[i] = "final (tightened/livened) audio not verified (pause audit not run)"
         elif m["pauses_final"]:
-            bad[i] = "audible pause inside a sentence: " + "; ".join(
-                f"{p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
+            bad[i] = "pause problem: " + "; ".join(
+                f"{p.get('kind', 'gap')} {p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
     return bad
 
 
 def next_mode(m, k):
     """cycle the spoken form of a failing word: diacritized -> bare (native prior) -> spoken alternates (ALTS)."""
-    seq = ["diac", "bare"] + [f"alt{j}" for j in range(len(alts(k)))]
+    seq = ["diac"] + (["bare"] if bare(k) not in AMBIG else []) + [f"alt{j}" for j in range(len(alts(k)))]
     return seq[(seq.index(m) + 1) % len(seq)] if m in seq else "diac"
 
 
@@ -214,11 +323,12 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
     probs = MS.lint(text) + [f"no verified Egyptian entry for '{w}'" for w in missing_words(text)]
     if probs:
         raise ValueError("; ".join(probs))
-    toks = TOK.findall(text)
-    targets = [LEX[lex_key(t)][0] for t in toks]
-    lock = {i for i, t in enumerate(toks) if bare(t) in AMBIG}              # always fed with tashkeel
-    strict = strict_set(toks) | lock
-    modes = {i: "diac" for i in range(len(toks))}
+    toks, targets, cons, breaks = line_targets(text)
+    ambig = {i for i, t in enumerate(toks) if bare(t) in AMBIG}
+    lock = {i for i in ambig if not alts(lex_key(toks[i]))}  # always fed with tashkeel (no safe alternate)
+    strict = strict_set(toks) | ambig
+    # first input form: tashkeel, except words the voice only says right from another spelling (FIRST_MODE)
+    modes = {i: FIRST_MODE.get(lex_key(t), "diac") for i, t in enumerate(toks)}
     cand = []
     for k in range(n):
         say = build_input(text, modes)
@@ -227,17 +337,21 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
             tts.synthesize(say, ref_audio=ref[0], ref_text=ref[1], output=p, params=params, normalize=False)
         else:
             tts.synthesize(say, speaker=speaker, output=p, params=params, normalize=False)
-        ph = phones(p)
-        nbad, rep = check_line(targets, ph, strict, hard_set(toks))
-        h = hear(whisper, p); ws = wscore(text, h)
+        nbad, rep, ph = full_check(p, targets, strict, hard_set(toks), cons, breaks, speaker)
+        h = hear(whisper, p); ws = wscore(text, h); uh = unheard(text, h)
+        if uh:                                                 # a content word the careful listener did not hear
+            ws = max(ws, wgood + 0.01)                         # can never pass, whatever the letter score says
         live = PR.liveliness(p)
-        cand.append(dict(path=p, nbad=nbad, rep=rep, ws=ws, heard=h, phones=ph, say=say, live=live))
-        log(f"     take {k + 1}: bad={nbad} {[(w, y) for _i, w, y in rep]} whisper={ws:.3f} lively={live:.1f}")
+        cand.append(dict(path=p, nbad=nbad, rep=rep, ws=ws, heard=h, phones=ph, say=say, live=live, unheard=uh))
+        log(f"     take {k + 1}: bad={nbad} {[(w, y) for _i, w, y in rep]} whisper={ws:.3f} unheard={uh} "
+            f"lively={live:.1f}")
         if sum(1 for c in cand if c["nbad"] == 0 and c["ws"] <= wgood) >= min_pass:
             break
         if nbad == 0 and ws <= wgood:
             continue                                           # passed: same input again for another (livelier?) take
         badw = {wi for wi, _w, _y in rep}
+        if uh:                                                 # an unheard word also gets its next input form
+            badw |= {j for j, t in enumerate(toks) if fold(t) in uh}
         for i in badw:                                         # next input form for every failing word
             if i >= 0 and i not in lock:
                 modes[i] = next_mode(modes[i], lex_key(toks[i]))
@@ -253,4 +367,5 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
         if os.path.exists(c["path"]):
             os.remove(c["path"])
     return dict(path=out, nbad=best["nbad"], rep=best["rep"], score=round(best["ws"], 3), heard=best["heard"],
+                unheard=best["unheard"], listener=LISTENER, heavy=EMPH.VERSION,
                 phones=best["phones"], spoken=best["say"], tries=len(cand), live=round(best["live"], 1))

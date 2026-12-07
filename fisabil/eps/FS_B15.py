@@ -13,7 +13,7 @@ EP = dict(code="FS-B15", kind="ليه", title="السكر بيخلّي العي�
     ("P", "والنتيجة؟ مفيش فرق في النشاط."),
     ("E", "طب ليه شايفاهم بيتنططوا؟"),
     ("P", "عشان الأهالي فاكرين إن العيال خدت سكر… فبيشوفوهم أشقى."),
-    ("E", "يعني المتهم مش السكر… المتهم عيد الميلاد!"),
+    ("E", "يعني السكر بريء… والحفلة هي السبب!"),
 ))
 HEADER = "السكر بيخلّي العيال تتنطط؟"
 TAIL = 1.4
@@ -33,7 +33,7 @@ BEATS = [
          props=[P("1f9d2", w=0, x=820, y=560, size=200, anim="swing")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f440", w="فبيشوفوهم", x=420, y=640, size=240, anim="pop"),
          P("1f9d2", w="أشقى", x=760, y=680, size=240, anim="shake")], labels=[("الأهالي فاكرين", "الأهالي", 540, 360)]),
-    dict(shot="react", who="E", mood="smug", arms="point", bg="burst3", sticker=("عيد الميلاد!", "الميلاد"),
-         props=[P("1f382", w="عيد", x=820, y=560, size=220, anim="bob")], end_sfx="boing"),
+    dict(shot="react", who="E", mood="smug", arms="point", bg="burst3", sticker=("السكر بريء!", "بريء"),
+         props=[P("1f382", w="والحفلة", x=820, y=560, size=220, anim="bob")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

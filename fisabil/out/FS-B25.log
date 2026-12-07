@@ -259,3 +259,64 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | فيبعت@0.00 | أمر@0.50 | لعض�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مخي@0.33 | بينقذني@0.61 | من@1.01 | سريري؟!@1.13
 [FS/FS-B25] 16.60s 996 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/FS-B25.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12256.03it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11600.22it/s]
+[0] E/Mariam: بحلم إني بقع… وأتنفض من النوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28171.54it/s]
+     take 1: bad=2 [('بُقَع', ['dropped U']), ('وِأَتْنِفِض', ['dropped I', 'said light (1.05 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.036 unheard=[] lively=29.4
+     take 2: bad=2 [('بُقَع', ['dropped U', 'dropped A*']), ('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)', 'interdental th/dh (not Egyptian)', 'dropped I'])] whisper=0.036 unheard=[] lively=22.3
+     take 3: bad=1 [('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)', 'dropped I'])] whisper=0.107 unheard=[] lively=19.9
+     take 4: bad=2 [('بُقَع', ['U->A (unclear)']), ('وِأَتْنِفِض', ['dropped I', 'said light (0.92 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.036 unheard=[] lively=14.2
+     take 5: bad=2 [('إِنِّي', ['I->E']), ('وِأَتْنِفِض', ['dropped I'])] whisper=0.036 unheard=[] lively=20.3
+     take 6: bad=1 [('وِأَتْنِفِض', ['I->A (unclear)'])] whisper=0.243 unheard=['اني'] lively=23.5
+     take 7: bad=2 [('وِأَتْنِفِض', ['I->A (unclear)', 'dropped I']), ('النُّوم', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.8
+     take 8: bad=3 [('بُقَع', ['U->A (unclear)']), ('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)']), ('النُّوم', ['article il- not said (ال dropped)'])] whisper=0.207 unheard=[] lively=19.5
+   => BEST bad=1 [(3, 'وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)', 'dropped I'])] whisper=0.107 (8 takes)  <-- CHECK
+      say: بَحْلَم إني بُقَع. وأتنفض من النُّوم!
+      heard: بحلى مني بقع وتنفد من النوم
+      phones: b a ħ l a m i n iː b u a w u t n a s d m i n i n uː m
+TOTAL dur 14.63 s | lines with vowel issues: 1 | worst whisper 0.23
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12547.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11539.24it/s]
+[0] E/Mariam: بحلم إني بقع… وأتنفض من النوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53882.29it/s]
+     take 1: bad=1 [('وِأَتْنِفِض', ['dropped I', 'said light (1.06 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.036 unheard=[] lively=18.6
+     take 2: bad=1 [('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)'])] whisper=0.036 unheard=[] lively=12.5
+     take 3: bad=1 [('بُقَع', ['dropped U'])] whisper=0.036 unheard=[] lively=18.4
+     take 4: bad=2 [('بُقَع', ['dropped U']), ('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)', 'I->U (unclear)'])] whisper=0.107 unheard=[] lively=19.2
+     take 5: bad=1 [('وِأَتْنِفِض', ['dropped A*', 'dropped I', 'I->A (unclear)'])] whisper=0.036 unheard=[] lively=27.8
+     take 6: bad=1 [('بُقَع', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=17.2
+     take 7: bad=2 [('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)', 'dropped I']), ('مِن', ['dropped I'])] whisper=0.107 unheard=[] lively=23.9
+     take 8: bad=1 [('وِأَتْنِفِض', ['dropped A*', 'I->O (unclear)'])] whisper=0.379 unheard=['اني'] lively=24.6
+   => BEST bad=1 [(3, 'وِأَتْنِفِض', ['dropped A*', 'dropped I', 'I->A (unclear)'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: بَحْلَم إِنِّي بُقَع. وأتنفض مِن النُّوم!
+      heard: بحلم أني بقع وتنفض من النوم
+      phones: b a ħ l a m ʔ i n iː b u ʔ a w u t n a s a n i n i n uː m
+TOTAL dur 14.63 s | lines with vowel issues: 1 | worst whisper 0.23
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13047.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11237.81it/s]
+[0] E/Mariam: بحلم إني بقع… وأتنفض من النوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46371.28it/s]
+     take 1: bad=0 [] whisper=0.071 unheard=[] lively=19.6
+     take 2: bad=1 [('بُقَع', ['dropped U'])] whisper=0.036 unheard=[] lively=19.0
+     take 3: bad=4 [('إِنِّي', ['dropped I']), ('بُقَع', ['U->A (unclear)']), ('وِأَتْنِفِض', ['I->A (unclear)', 'dropped I']), ('النُّوم', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.1
+     take 4: bad=2 [('بُقَع', ['U->A (unclear)']), ('وِأَتْنِفِض', ['I->A (unclear)', 'said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.036 unheard=[] lively=13.7
+     take 5: bad=2 [('وِأَتْنِفِض', ['said light (1.05 x plain a, needs <= 0.92): heavy letter not heard']), ('النُّوم', ['article il- not said (ال dropped)'])] whisper=0.379 unheard=[] lively=23.4
+     take 6: bad=2 [('بُقَع', ['U->A (unclear)']), ('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)', 'I->A (unclear)'])] whisper=0.243 unheard=[] lively=22.4
+     take 7: bad=1 [('وِأَتْنِفِض', ['dropped A*', 'I->A (unclear)'])] whisper=0.036 unheard=[] lively=18.0
+     take 8: bad=2 [('بُقَع', ['dropped U']), ('وِأَتْنِفِض', ['I->A (unclear)', 'dropped I'])] whisper=0.207 unheard=[] lively=23.6
+   => BEST bad=0 [] whisper=0.071 (8 takes)
+      say: بَحْلَم إِنِّي بُقَع. وِأَتْنِفِض مِن النُّوم!
+      heard: بحلم أني بقى وأطنفد من النوم
+      phones: b a x l a m ɪ n iː b oː a w a t n ə s ə d m ɪ n ə n n uː m
+TOTAL dur 14.63 s | lines with vowel issues: 0 | worst whisper 0.23
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48583.11it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بحلم@0.00 | إني@0.32 | بقع@0.56 | وأتنفض@1.06 | من@1.52 | النوم!@1.66
+l1 cut 0.22s flow=live nbad=0 pauses=0 | دي@0.00 | اسمها@0.20 | النفضة@0.50 | وأغلب@1.03 | الناس@1.67 | جربوها.@1.99
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.26 | بتحصل؟@0.52
+l3 cut 0.09s flow=live nbad=0 pauses=0 | وإنت@0.00 | بتنام،@0.36 | عضلاتك@0.82 | بترتخي@1.38 | مرة@1.82 | واحدة@2.00 | فالمخ@2.41 | يفتكر@3.10 | إنك@3.54 | بتقع.@3.84
+l4 cut 0.00s flow=live nbad=0 pauses=0 | فيبعت@0.00 | أمر@0.44 | لعضلاتك@0.74 | تتشد@1.53 | فجأة!@2.01
+l5 cut 0.00s flow=live nbad=1 pauses=0 | يعني@0.00 | مخي@0.33 | بينقذني@0.65 | من@1.23 | سريري؟!@1.39

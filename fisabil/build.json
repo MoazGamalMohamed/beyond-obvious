@@ -1,9 +1,6 @@
 {
- "_comment": "Edit + push to a claude/* branch to build Fi Sabil episodes on GitHub Actions (one parallel job per episode). mode 'fix' = voice only the lines the pronunciation gate rejects (all lines for a new episode), then time + render. Results are committed back to fisabil/out/<code>/ and fisabil/vo/.",
- "mode": "fix",
- "episodes": [
-  "FS-A24"
- ],
- "_note": "A24 (Dec 30): L3 بتشرح kasra unclear -> بتفسر",
- "parallel": 1
+  "mode": "fix",
+  "episodes": ["FS-B03", "FS-B07", "FS-A08"],
+  "parallel": 3,
+  "_note": "Dec 7 15:45Z wave 1 of the December fix pass (posting order): reworded B03/B07 + A08 (rescore under heavy1, re-voice failing lines, new takes for lines failing only after trimming, hud1 layout render). 3 jobs keep FS <= 19 next to runs 47809219639 (13) and 47852017850 (2)."
 }

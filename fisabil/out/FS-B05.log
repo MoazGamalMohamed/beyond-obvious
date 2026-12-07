@@ -434,3 +434,107 @@ l4 cut 0.13s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.00 | الكلب@0.
 l5 cut 0.00s flow=live nbad=0 pauses=0 | وإنت@0.00 | بُقك@0.34 | اتفتح@0.74 | ولا@1.06 | لسه؟@1.34
 [FS/FS-B05] 15.47s 928 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/FS-B05.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5071.71it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  90%|█████████ | 475/527 [00:00<00:00, 4749.29it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5150.16it/s]
+[0] E/Mariam: شوفتك بتتاوب… وعدّيتني على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12361.66it/s]
+     take 1: bad=2 [('بِتِتَّاوِب', ['dropped I']), ('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=18.5
+     take 2: bad=3 [('بِتِتَّاوِب', ['dropped A']), ('وِعَدِّيتْنِي', ['dropped A']), ('عَلَى', ['A->O'])] whisper=0.285 unheard=[] lively=20.7
+     take 3: bad=2 [('بِتِتَّاوِب', ['dropped I']), ('عَلَى', ['A->O'])] whisper=0.111 unheard=[] lively=26.0
+     take 4: bad=2 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['dropped I'])] whisper=0.074 unheard=[] lively=22.0
+     take 5: bad=2 [('بِتِتَّاوِب', ['dropped A']), ('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=15.5
+     take 6: bad=1 [('بِتِتَّاوِب', ['I->U (unclear)'])] whisper=0.074 unheard=[] lively=14.8
+     take 7: bad=2 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['dropped A'])] whisper=0.074 unheard=[] lively=25.4
+     take 8: bad=1 [('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=25.3
+   => BEST bad=1 [(3, 'عَلَى', ['A->O'])] whisper=0.074 (8 takes)  <-- CHECK
+      say: شُفْتَك بِتِتَّاوِب. وِعَدِّيتْنِي على طول!
+      heard: شفتك بتتاوب وعدتني على طول
+      phones: ʃ u f t a k b i d i t e w i p u a d i t ɲ a l ɔ t uː l
+[5] E/Mariam: وإنت… بُقك اتفتح ولا لسه؟
+     take 1: bad=1 [('بُقَّك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.091 unheard=[] lively=20.8
+     take 2: bad=1 [('بُقَّك', ['dropped U'])] whisper=0.091 unheard=[] lively=20.7
+     take 3: bad=2 [('بُقَّك', ['dropped A*']), ('اِتْفَتَح', ['dropped A'])] whisper=0.468 unheard=['وانت'] lively=26.8
+     take 4: bad=1 [('بُقَّك', ['dropped U'])] whisper=0.091 unheard=[] lively=23.6
+     take 5: bad=1 [('لِسَّه', ['dropped A'])] whisper=0.045 unheard=[] lively=20.6
+     take 6: bad=1 [('لِسَّه', ['dropped A'])] whisper=0.045 unheard=[] lively=24.3
+     take 7: bad=0 [] whisper=0.045 unheard=[] lively=24.7
+     take 8: bad=0 [] whisper=0.045 unheard=[] lively=25.4
+   => BEST bad=0 [] whisper=0.045 (8 takes)
+      say: وِإِنْتَ. بُءَّك اِتْفَتَح ولا لِسَّه؟
+      heard: وانت بقك تفتح ولا لسه
+      phones: w u ʔ i n t a b u ʔ a k i t f a t a ħ w a l a l i s a
+TOTAL dur 13.83 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5195.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 388/527 [00:00<00:00, 3878.13it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4629.35it/s]
+[0] E/Mariam: شوفتك بتتاوب… وعدّيتني على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11200.87it/s]
+     take 1: bad=2 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['dropped A', 'dropped I'])] whisper=0.681 unheard=['شوفتك', 'بتاوب'] lively=30.1
+     take 2: bad=1 [('بِتِتَّاوِب', ['I->U (unclear)'])] whisper=0.111 unheard=[] lively=15.7
+     take 3: bad=2 [('بِتِتَّاوِب', ['dropped A']), ('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=28.3
+     take 4: bad=2 [('بِتِتَّاوِب', ['dropped A', 'I->Y (unclear)']), ('عَلَى', ['A->O'])] whisper=0.037 unheard=[] lively=21.3
+     take 5: bad=2 [('بِتِتَّاوِب', ['I->U (unclear)']), ('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=16.3
+     take 6: bad=2 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['dropped I'])] whisper=0.074 unheard=[] lively=15.9
+     take 7: bad=1 [('بِتِتَّاوِب', ['dropped I'])] whisper=0.037 unheard=[] lively=23.4
+     take 8: bad=1 [('بِتِتَّاوِب', ['dropped I'])] whisper=0.074 unheard=[] lively=20.9
+   => BEST bad=1 [(1, 'بِتِتَّاوِب', ['dropped I'])] whisper=0.037 (8 takes)  <-- CHECK
+      say: شوفتك بتتاوب. وِعَدِّيتْنِي على طول!
+      heard: شفتك بتتاوب وعديتني على طول
+      phones: ʃ o f t a k b e t i t eː u b w a d i d n i a l a t uː l
+TOTAL dur 13.83 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5609.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 448/527 [00:00<00:00, 4478.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5096.91it/s]
+[0] E/Mariam: شوفتك بتتاوب… وعدّيتني على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24000.44it/s]
+     take 1: bad=1 [('بِتِتَّاوِب', ['I->U (unclear)'])] whisper=0.074 unheard=[] lively=20.7
+     take 2: bad=1 [('بِتِتَّاوِب', ['dropped A', 'dropped I'])] whisper=0.111 unheard=[] lively=16.1
+     take 3: bad=2 [('بِتِتَّاوِب', ['dropped A']), ('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=31.7
+     take 4: bad=2 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['dropped I'])] whisper=0.111 unheard=[] lively=17.1
+     take 5: bad=3 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['I->U (unclear)']), ('وِعَدِّيتْنِي', ['dropped A'])] whisper=0.111 unheard=[] lively=31.0
+     take 6: bad=1 [('بِتِتَّاوِب', ['dropped A'])] whisper=0.111 unheard=[] lively=27.2
+     take 7: bad=1 [('بِتِتَّاوِب', ['dropped I'])] whisper=0.111 unheard=[] lively=26.5
+     take 8: bad=3 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['dropped I']), ('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=27.3
+   => BEST bad=1 [(1, 'بِتِتَّاوِب', ['dropped A'])] whisper=0.111 (8 takes)  <-- CHECK
+      say: شُفْتَك بِتِتَّاوِب. وِعَدِّيتْنِي عَلَى طول!
+      heard: شفتك بتتاوي وعدتني على طول
+      phones: tʃ u f t a ɡ b i t e t e w aː d i k n a l a t uː l
+TOTAL dur 13.83 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9135.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7026.97it/s]
+[0] E/Mariam: شوفتك بتتاوب… وعدّيتني على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22164.98it/s]
+     take 1: bad=2 [('شُفْتَك', ['-ak heard as -ek (gender)']), ('بِتِتَّاوِب', ['I->U (unclear)'])] whisper=0.074 unheard=[] lively=16.5
+     take 2: bad=1 [('بِتِتَّاوِب', ['dropped I', 'dropped A', 'dropped I'])] whisper=0.285 unheard=[] lively=22.5
+     take 3: bad=2 [('بِتِتَّاوِب', ['I->U (unclear)', 'extra vowel e']), ('عَلَى', ['A->O'])] whisper=0.074 unheard=[] lively=16.4
+     take 4: bad=1 [('بِتِتَّاوِب', ['dropped A'])] whisper=0.074 unheard=[] lively=27.0
+     take 5: bad=0 [] whisper=0.074 unheard=[] lively=17.6
+     take 6: bad=1 [('بِتِتَّاوِب', ['I->U (unclear)'])] whisper=0.111 unheard=[] lively=15.0
+     take 7: bad=2 [('بِتِتَّاوِب', ['I->U (unclear)']), ('عَلَى', ['A->O'])] whisper=0.111 unheard=[] lively=23.6
+     take 8: bad=1 [('وِعَدِّيتْنِي', ['dropped A'])] whisper=0.111 unheard=[] lively=15.0
+   => BEST bad=0 [] whisper=0.074 (8 takes)
+      say: شُفْتَك بِتِتَّاوِب. وِعَدِّيتْنِي على طول!
+      heard: شفتك بتتتاوب وعدتني على طول
+      phones: ʃ u f t a b i t i t eː w i p w a d i t n i a l a t uː l
+[4] P/Mohammed: آه… حتى الكلب بيعدّيه تاوب صاحبه!
+     take 1: bad=1 [('بِيعَدِّيه', ['dropped A'])] whisper=0.167 unheard=[] lively=16.1
+     take 2: bad=1 [('صَاحْبُه', ['said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.133 unheard=[] lively=16.4
+     take 3: bad=1 [('صَاحْبُه', ['said light (1.06 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.525 unheard=['تاوب', 'صاحبه'] lively=16.2
+     take 4: bad=0 [] whisper=0.167 unheard=[] lively=16.6
+     take 5: bad=0 [] whisper=0.275 unheard=[] lively=14.9
+     take 6: bad=1 [('صَاحْبُه', ['said light (1.23 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.167 unheard=[] lively=17.4
+     take 7: bad=0 [] whisper=0.133 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.167 (7 takes)
+      say: آه. حَتَّى الكَلْب بِيعَدِّيه تاوب صاحبه!
+      heard: حتى الكلب بيعديه توب صحبه
+      phones: a ħ a t a k a l b i b iː a d iː t a b s a ħ b uː
+TOTAL dur 14.15 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24996.98it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | شوفتك@0.00 | بتتاوب@0.32 | وعدّيتني@1.01 | على@1.59 | طول!@1.71
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عادي@0.00 | التاوب@0.39 | بيعدي.@1.21
+l2 cut 0.00s flow=live nbad=1 pauses=0 | مجرد@0.00 | إنك@0.48 | تشوف@0.80 | التاوب،@1.10 | أو@1.62 | تسمع@1.96 | صوته@2.38 | ممكن@2.75 | يخليك@3.15 | تعمل@3.57 | زيه.@3.89
+l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
+l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.86 | بيعدّيه@1.26 | تاوب@1.84 | صاحبه!@2.06
+l5 cut 0.00s flow=live nbad=1 pauses=0 | وإنت@0.00 | بُقك@0.56 | اتفتح@0.88 | ولا@1.36 | لسه؟@1.54

@@ -1,16 +1,29 @@
+  [FS-A02] line 1: slip-prone word 'إحنا' (failed 72% of 88 takes) - consider rewording
+  [FS-A02] line 1: slip-prone word 'طيران' (failed 62% of 32 takes) - consider rewording
+  [FS-A02] line 2: slip-prone word 'أسرع' (failed 62% of 32 takes) - consider rewording
+  [FS-A02] line 4: slip-prone word 'هيبقى' (failed 65% of 104 takes) - consider rewording
+  [FS-A02] line 4: slip-prone word 'وست' (failed 62% of 32 takes) - consider rewording
 [FS-A02] check OK (6 lines)
-   rescore line 2 words: 0.406 -> 0.171
-[FS-A02] re-voicing only lines [0]
-  $ fisabil_vo.py FS-A02 8 0
-   line 0 E: vowels OK | words 0.083 | lively 25.5 | 2.52s
-   line 1 P: vowels OK | words 0.172 | lively 14.9 | 2.86s
-   line 2 P: vowels OK | words 0.171 | lively 15.3 | 4.4s
-   line 3 E: vowels OK | words 0.053 | lively 30.6 | 1.88s
-   line 4 P: vowels OK | words 0.206 | lively 17.6 | 3.89s
-   line 5 E: vowels OK | words 0.146 | lively 24.4 | 2.12s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35127.20it/s]
+[FS-A02] re-voicing only lines [1, 2]
+  $ fisabil_vo.py FS-A02 8 1,2
+   line 0 E: vowels OK | words 0.143 | lively 19.8 | 2.52s
+   line 1 P: vowels [[2, 'هَنْكَمِّل', ['extra vowel A']], [3, 'طَيَرَان', ['dropped A*', 'A->U']]] | words 0.0 | lively 15.6 | 2.2s
+   line 2 P: vowels OK | words 0.0 | lively 17.8 | 4.2s
+   line 3 E: vowels OK | words 0.105 | lively 27.2 | 1.83s
+   line 4 P: vowels OK | words 0.0 | lively 17.6 | 3.43s
+   line 5 E: vowels OK | words 0.0 | lively 32.3 | 2.12s
+[FS-A02] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-A02 8 1
+   line 0 E: vowels OK | words 0.143 | lively 19.8 | 2.52s
+   line 1 P: vowels OK | words 0.0 | lively 14.8 | 2.22s
+   line 2 P: vowels OK | words 0.0 | lively 17.8 | 4.2s
+   line 3 E: vowels OK | words 0.105 | lively 27.2 | 1.83s
+   line 4 P: vowels OK | words 0.0 | lively 17.6 | 3.43s
+   line 5 E: vowels OK | words 0.0 | lively 32.3 | 2.12s
   $ fs_words.py FS-A02
   $ fs_story.py FS-A02 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4
   $ fs_story.py FS-A02 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/cover.png
   $ fs_story.py FS-A02 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/qa_sheet.png
-[FS-A02] QA: 18.4s, -14.6 LUFS
-[FS-A02] done in 12.5 min
+[FS-A02] QA: 18.8s, -14.6 LUFS
+[FS-A02] done in 46.7 min

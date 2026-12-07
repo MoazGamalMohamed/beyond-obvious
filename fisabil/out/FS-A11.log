@@ -146,3 +146,127 @@ loading VoiceTut + Whisper + phoneme model...
       heard: من غير متوقف ولا مرة هتوصل بعد أكثر من 5 شهور
       phones: m i n v iː r m e t uː a f w e l l a m o r r o h a t oː s o l b aː d a k t a r m i n x e m e s ʃ u h uː r
 TOTAL dur 15.54 s | lines with vowel issues: 2 | worst whisper 0.205
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13009.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11201.30it/s]
+[0] E/Mariam: هروح القمر بالعربية… بسرعة مِيَّة على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42267.02it/s]
+     take 1: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِالعَرَبِيَّة', ['dropped A*']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=17.7
+     take 2: bad=2 [('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=28.2
+     take 3: bad=4 [('القَمَر', ['dropped A*']), ('بِالعَرَبِيَّة', ['dropped A*']), ('بِسُرْعِت', ['U->I (unclear)', 'dropped I*']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=24.8
+     take 4: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=14.4
+     take 5: bad=2 [('القَمَر', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عَلَى', ['dropped A', 'A->O'])] whisper=0.000 unheard=[] lively=20.9
+     take 6: bad=2 [('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.7
+     take 7: bad=3 [('بِالعَرَبِيَّة', ['dropped A*']), ('بِسُرْعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.091 unheard=[] lively=15.5
+     take 8: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=27.0
+   => BEST bad=2 [(3, 'بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), (5, 'عَلَى', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَرُوح القمر بالعربية. بِسُرْعِت مِيَّة على طُول!
+      heard: هروح الأمر بالعربية بسرعة 100 على طول
+      phones: h a r u f e l a m a r b e l aː r a b i b e s u r a t m e j aː l a t uː r
+[1] P/Mohammed: من غير ما تقف أبدًا… هتاخد أكتر من خمس شهور.
+     take 1: bad=1 [('شُهُور', ['dropped U'])] whisper=0.024 unheard=[] lively=32.2
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=16.1
+     take 3: bad=2 [('تُقَف', ['dropped U', 'dropped A*']), ('أَبَدًا', ['dropped A'])] whisper=0.210 unheard=['تاف'] lively=14.4
+     take 4: bad=2 [('تُقَف', ['dropped U']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=14.7
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=20.9
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: مِن غِير ما تُءَف أَبَدًا. هَتَاخُد أكتر من خمس شهور.
+      heard: من غير ما تقف أبدا هتاخد أكتر من خمس شهور
+      phones: m i n h i r m a t u a f a b a d ɛ n h ɛ t ɛ x u d a k t a r m i n x a m a s u ʃ h uː r
+[3] P/Mohammed: الشمس؟ حوالي مِيَّة وسبعين سنة.
+     take 1: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=16.1
+     take 2: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.283 unheard=[] lively=16.6
+     take 3: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['dropped I*'])] whisper=0.000 unheard=[] lively=11.7
+     take 4: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.283 unheard=[] lively=12.2
+     take 5: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('حَوَالِي', ['dropped A']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.283 unheard=[] lively=15.4
+     take 6: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.283 unheard=[] lively=11.3
+     take 7: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.283 unheard=[] lively=13.8
+     take 8: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.177 unheard=[] lively=12.4
+   => BEST bad=1 [(0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الشَّمْس؟ حَوَالِي مِيَّة وِسَبْعِين سَنَة.
+      heard: الشمس حوالي 170 سنة
+      phones: ʃ a m s h aʊ ɛ l iː m eɪ oː s a v eɪ n ts a n
+[4] P/Mohammed: يعني أحفاد أحفادك هما اللي هيوصلوا.
+     take 1: bad=0 [] whisper=0.031 unheard=[] lively=14.7
+     take 2: bad=2 [('أَحْفَادَك', ['extra vowel A']), ('هَيِوْصَلُوا', ['dropped U'])] whisper=0.219 unheard=[] lively=13.0
+     take 3: bad=0 [] whisper=0.125 unheard=[] lively=15.2
+   => BEST bad=0 [] whisper=0.125 (3 takes)
+      say: يَعْنِي أَحْفَاد أحفادك هُمَّا اللِّي هيوصلوا.
+      heard: يعني أحفاد أحفادك هم من لي هيوصلوا
+      phones: j aː n ʔ a f a d ʔ a ħ f ɛ d a k h u m m a l iː h a j uː s ɔ l uː
+[5] E/Mariam: خلاص… هاخد أكل كتير معايا!
+     take 1: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.000 unheard=[] lively=22.9
+     take 2: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.158 unheard=[] lively=17.8
+     take 3: bad=2 [('أَكْل', ['extra vowel I']), ('مَعَايَا', ['dropped A'])] whisper=0.000 unheard=[] lively=16.4
+     take 4: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.158 unheard=[] lively=18.0
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=19.5
+     take 6: bad=2 [('خَلَاص', ['dropped A*']), ('مَعَايَا', ['dropped A', 'dropped A'])] whisper=0.000 unheard=[] lively=22.1
+     take 7: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.158 unheard=[] lively=23.0
+     take 8: bad=2 [('هَاخُد', ['dropped U']), ('مَعَايَا', ['dropped A'])] whisper=0.000 unheard=[] lively=25.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: خَلَاص. هاخد أكل كِتِير مَعَايَا!
+      heard: خلاص هاخد أكل كتير معايا
+      phones: k a l ɔ s h ɛ x u d ʔ a t l i k i t iː r m a ʕ aɪ j a
+TOTAL dur 15.24 s | lines with vowel issues: 2 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13451.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10986.29it/s]
+[0] E/Mariam: هروح القمر بالعربية… بسرعة مِيَّة على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23542.29it/s]
+     take 1: bad=4 [('هَرُوح', ['dropped A*']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)']), ('بِسُرْعِت', ['extra vowel A']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=22.9
+     take 2: bad=2 [('بِسُرْعِت', ['U->e (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=15.5
+     take 3: bad=2 [('هَرُوح', ['dropped U']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=22.4
+     take 4: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.030 unheard=[] lively=20.2
+     take 5: bad=4 [('هَرُوح', ['dropped U']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مِيَّة', ['I->J (vowel heard as consonant)', 'extra vowel A']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.5
+     take 6: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['extra vowel A']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.9
+     take 7: bad=2 [('بِسُرْعِت', ['U->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A', 'A->O'])] whisper=0.000 unheard=[] lively=13.8
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.6
+   => BEST bad=1 [(5, 'عَلَى', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هروح القمر بِالعَرَبِيَّة. بِسُرْعِت مِيَّة على طول!
+      heard: هروح الأمر بالعربية بسرعة 100 على طول
+      phones: h a r uː ħ e l ʔ a m a r b i l aː r a b i j a b s u r ɛ k m iː aː l a t uː l
+[3] P/Mohammed: الشمس؟ حوالي مِيَّة وسبعين سنة.
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.283 unheard=[] lively=17.8
+     take 2: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel I'])] whisper=0.331 unheard=['الشمس'] lively=14.7
+     take 3: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.283 unheard=[] lively=17.6
+     take 5: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('حَوَالِي', ['dropped A'])] whisper=0.283 unheard=[] lively=16.8
+     take 6: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=18.8
+     take 7: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.177 unheard=[] lively=12.2
+     take 8: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.283 unheard=[] lively=14.1
+   => BEST bad=1 [(0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الشَّمْس؟ حوالي مِيَّة وسبعين سَنَة.
+      heard: الشمس حوالي 170 سنة
+      phones: ʃ a m s h aʊ e l i m eː oː s e b iː n s e n a
+TOTAL dur 15.26 s | lines with vowel issues: 2 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11097.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11072.53it/s]
+[0] E/Mariam: هروح القمر بالعربية… بسرعة مِيَّة على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50490.74it/s]
+     take 1: bad=4 [('هَرُوح', ['dropped U']), ('القَمَر', ['article l not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=25.7
+     take 2: bad=2 [('بِسُرْعِت', ['dropped U']), ('عَلَى', ['dropped A'])] whisper=0.030 unheard=[] lively=26.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=22.6
+     take 4: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.5
+     take 5: bad=1 [('عَلَى', ['dropped A'])] whisper=0.030 unheard=[] lively=25.2
+     take 6: bad=3 [('بِالعَرَبِيَّة', ['dropped A*']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=14.2
+     take 7: bad=3 [('القَمَر', ['article l not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)']), ('بِالعَرَبِيَّة', ['I->A (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=26.2
+     take 8: bad=3 [('القَمَر', ['article l not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)']), ('بِالعَرَبِيَّة', ['dropped A*']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: هروح القمر بالعربية. بِسُرْعِت مِيَّة عَلَى طول!
+      heard: هروح الأمر بالعربية بسرعة 100 على طول
+      phones: h a r uː ħ e l a m a r b e l aː r a b i j a b i s u r ʔ e t m iː j aː l a t uː l
+[3] P/Mohammed: الشمس؟ حوالي مِيَّة وسبعين سنة.
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.283 unheard=[] lively=13.8
+     take 3: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.8
+     take 4: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.331 unheard=['الشمس'] lively=37.9
+     take 5: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel E'])] whisper=0.283 unheard=[] lively=17.5
+     take 6: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.331 unheard=['الشمس'] lively=13.1
+     take 7: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['extra vowel A'])] whisper=0.283 unheard=[] lively=14.0
+     take 8: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('وِسَبْعِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.6
+   => BEST bad=1 [(0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])] whisper=0.331 (8 takes)  <-- CHECK
+      say: الشمس؟ حَوَالِي مِيَّة وسبعين سَنَة.
+      heard: حوالي مئة وسبعين سنة
+      phones: ʃ a m s h aʊ w eː l i m iː j aʊ s a b eː n s ə n
+TOTAL dur 15.26 s | lines with vowel issues: 1 | worst whisper 0.331

@@ -1,0 +1,75 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10036.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5388.07it/s]
+[0] E/Mariam: حبات الرمل في الدنيا أكتر من أي حاجة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37379.09it/s]
+     take 1: bad=1 [('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.6
+     take 2: bad=2 [('الرَّمْل', ['extra vowel A']), ('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=21.1
+     take 3: bad=1 [('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.4
+     take 4: bad=1 [('فِي', ['interdental th/dh (not Egyptian)'])] whisper=0.028 unheard=[] lively=17.9
+     take 5: bad=3 [('الرَّمْل', ['extra vowel A', 'extra vowel A']), ('الدُّنْيَا', ['U->I (unclear)']), ('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.7
+     take 6: bad=1 [('أَيّ', ['extra vowel A'])] whisper=0.028 unheard=[] lively=20.4
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=17.3
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: حَبَّات الرمل فِي الدُّنْيَا أكتر مِن أي حَاجَة!
+      heard: حبات الرمل في الدنيا أكتر من أي حاجة
+      phones: h a b ɛ t ə r ɔ m l ə f ø d d ʊ n j a ɔ k t ɔ r m ə n aɪ j a h eː ɡ a
+[1] P/Mohammed: رمل كل الشطوط والصحاري… عدد ضخم أوي.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=0 [] whisper=0.241 unheard=[] lively=15.9
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: رَمْل كُلّ الشُّطُوط وِالصَّحَارِي. عَدَد ضَخْم أَوِي.
+      heard: رمل كل الشطوط والصحاري عدد ضخم قوي
+      phones: r ɔ m l ə k u n l u ʃ uː t uː t uː s a h ɔ r i a d a d a x m e a w i
+[2] P/Mohammed: بس النجوم اللي في الكون… أكتر منه بكتير!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=12.2
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=18.0
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: بَسّ النُّجُوم اللِّي فِي الكُون. أَكْتَر مِنُّه بِكْتِير!
+      heard: بس النجوم اللي في الكون أكتر منه بكتير
+      phones: b a s s i n u ɡ u m i l l iː f i l k uː n a k t a r m ɪ n n ʊ b i k t iː r
+[3] E/Mariam: أكتر من الرمل؟! أنا مش مصدقة!
+     take 1: bad=1 [('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=23.1
+     take 2: bad=2 [('الرَّمْل', ['A->U']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.038 unheard=[] lively=19.2
+     take 3: bad=3 [('مِن', ['dropped I']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=14.4
+     take 4: bad=1 [('مِصَدَّقَة', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=26.3
+     take 5: bad=2 [('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped A*'])] whisper=0.038 unheard=[] lively=28.1
+     take 6: bad=1 [('مِصَدَّقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.5
+     take 7: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=22.0
+     take 8: bad=0 [] whisper=0.038 unheard=[] lively=16.7
+   => BEST bad=0 [] whisper=0.038 (8 takes)
+      say: أكتر مِن الرَّمْل؟ أَنَا مِش مِصَدَّقَة!
+      heard: أكثر من الرمل أنا مش مصدقة
+      phones: ɑ k t ɑ r m i n ə r r ɑ m ʔ a n a m i ʃ m ə s a d d a ʔ
+[4] P/Mohammed: لكل حباية رمل على الأرض… فيه نجوم بالآلاف!
+     take 1: bad=3 [('لِكُلّ', ['I->A (unclear)']), ('عَلَى', ['extra vowel A']), ('نُجُوم', ['dropped U'])] whisper=0.050 unheard=[] lively=13.8
+     take 2: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.000 unheard=[] lively=19.5
+     take 3: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.000 unheard=[] lively=16.7
+     take 4: bad=3 [('لِكُلّ', ['dropped I']), ('رَمْل', ['A->U']), ('نُجُوم', ['dropped U'])] whisper=0.050 unheard=[] lively=19.5
+     take 5: bad=0 [] whisper=0.025 unheard=[] lively=24.5
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=17.1
+   => BEST bad=0 [] whisper=0.025 (6 takes)
+      say: لِكُلّ حَبَّايَة رمل عَلَى الأَرْض. فيه نُجُوم بالآلاف!
+      heard: لكل حباية رمل على الأرض في نجوم بالألاف
+      phones: l i k u l l a h a b aɪ r ɔ m l a l a l ɔ r d f iː n u ɡ uː m b i l ɛ n eː f
+[5] E/Mariam: طب أنا عندي رملة في الجزمة… يعني معايا كام نجمة؟
+     take 1: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.022 unheard=[] lively=15.4
+     take 2: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.022 unheard=[] lively=14.2
+     take 3: bad=0 [] whisper=0.022 unheard=[] lively=18.0
+     take 4: bad=0 [] whisper=0.022 unheard=[] lively=13.9
+   => BEST bad=0 [] whisper=0.022 (4 takes)
+      say: طَب أَنَا عَنْدِي رَمْلَة فِي الجَزْمَة. يعني مَعَايَا كام نِجْمَة؟
+      heard: طب أنا عندي رملة في الجزمة يعني معايا كم نجمة؟
+      phones: t ɔ b a n ɛ r a n d iː r ɔ m l a f iː ɡ a z m j a n iː m a a k a m n eː ɡ m ə
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.038
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16520.98it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حبات@0.00 | الرمل@0.34 | في@0.60 | الدنيا@0.74 | أكتر@1.12 | من@1.44 | أي@1.56 | حاجة!@1.72
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | رمل@0.00 | كل@0.24 | الشطوط@0.46 | والصحاري@0.94 | عدد@1.56 | ضخم@1.90 | أوي.@2.26
+l2 cut 0.19s flow=live nbad=0 pauses=0 | بس@0.00 | النجوم@0.24 | اللي@0.64 | في@0.98 | الكون@0.98 | أكتر@1.38 | منه@2.03 | بكتير!@2.27
+l3 cut 0.00s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.26 | الرمل؟!@0.44 | أنا@0.76 | مش@0.96 | مصدقة!@1.16
+l4 cut 0.04s flow=live nbad=0 pauses=0 | لكل@0.00 | حباية@0.39 | رمل@0.85 | على@1.09 | الأرض@1.29 | فيه@1.65 | نجوم@2.05 | بالآلاف!@2.39
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.18 | عندي@0.36 | رملة@0.64 | في@0.94 | الجزمة@1.04 | يعني@1.42 | معايا@1.86 | كام@2.16 | نجمة؟@2.36
+[FS/FS-A35] 18.01s 1080 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A35/FS-A35.mp4

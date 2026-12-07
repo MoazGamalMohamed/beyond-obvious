@@ -292,3 +292,24 @@ l4 cut 0.21s flow=live nbad=0 pauses=0 | لو@0.00 | الحبل@0.19 | اتقط�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.21 | نطيت@0.35 | على@0.77 | الفاضي@0.85 | والناس@1.39 | كلها@1.71 | بتتفرج!@2.07
 [FS/FS-A22] 19.22s 1153 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/FS-A22.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5642.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4167.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4848.22it/s]
+[3] P/Mohammed: أصلًا الأسانسير فيه فرامل أمان… من أكتر من مِيَّة سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26268.22it/s]
+     take 1: bad=0 [] whisper=0.091 unheard=[] lively=14.6
+     take 2: bad=3 [('أَصْلًا', ['A->U']), ('الأَسَانْسِير', ['article l not said (ال dropped)']), ('أَمَان', ['dropped A'])] whisper=0.091 unheard=[] lively=13.4
+     take 3: bad=0 [] whisper=0.242 unheard=['فرامل'] lively=13.9
+     take 4: bad=0 [] whisper=0.091 unheard=[] lively=14.4
+   => BEST bad=0 [] whisper=0.091 (4 takes)
+      say: أَصْلًا الأَسَانْسِير فِيه فَرَامِل أَمَان. مِن أَكْتَر مِن مِيت سَنَة.
+      heard: أصلا الأسنسير فيه فرام الأمان من أكتر من 100 سنة
+      phones: a s t v ɔ n ə l e s e n s iː r f iː f ɔ r ɔ m i l ɛ m eː n m ɪ n a k t ɔ r m i n m iː t ts ɛ n
+TOTAL dur 17.44 s | lines with vowel issues: 0 | worst whisper 0.091
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21374.82it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=1 | الأسانسير@0.00 | بيقع!@0.54 | هنط@1.17 | في@1.45 | آخر@1.51 | لحظة!@1.65
+l1 cut 0.05s flow=tight nbad=0 pauses=0 | النطة@0.00 | مش@0.47 | هتفرق@0.61 | إنت@1.25 | نازل@1.78 | بسرعة@2.16 | كبيرة@2.62 | أوي.@2.92
+l2 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هموت؟!@0.60
+l3 cut 0.10s flow=live nbad=0 pauses=0 | أصلًا@0.00 | الأسانسير@0.32 | فيه@1.06 | فرامل@1.36 | أمان@1.76 | من@2.33 | أكتر@2.77 | من@3.17 | مِيَّة@3.33 | سنة.@3.51
+l4 cut 0.19s flow=tight nbad=0 pauses=0 | لو@0.00 | الحبل@0.19 | اتقطع،@0.57 | الفرامل@1.13 | بتمسك@1.61 | في@2.03 | القضبان@2.13 | والأسانسير@2.69 | يقف.@3.58
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.21 | نطيت@0.33 | على@0.79 | الفاضي@0.85 | والناس@1.36 | كلها@1.82 | بتتفرج!@2.08

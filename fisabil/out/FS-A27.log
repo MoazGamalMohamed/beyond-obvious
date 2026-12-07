@@ -1,0 +1,173 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 17278.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11495.13it/s]
+[0] E/Mariam: أنا هنط على القمر… وأوصل للنجوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40757.80it/s]
+     take 1: bad=1 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.000 unheard=[] lively=15.6
+     take 2: bad=1 [('وِأَوْصَل', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=1 [('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.034 unheard=[] lively=25.0
+     take 4: bad=1 [('القَمَر', ['dropped A*'])] whisper=0.103 unheard=[] lively=13.6
+     take 5: bad=1 [('هَنُطّ', ['U->A (unclear)'])] whisper=0.169 unheard=[] lively=16.2
+     take 6: bad=1 [('لِلنُّجُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=23.4
+     take 7: bad=1 [('هَنُطّ', ['dropped U'])] whisper=0.103 unheard=[] lively=20.3
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: أَنَا هَنُطّ عَلَى الءَمَر. وِأَوْصَل لِلنُّجُوم!
+      heard: أنا هنط على الأمر وأوصل للنجوم
+      phones: a n ɛ h a n ʊ p a l a l a m a r w i aʊ s ɔ l i n ʊ ɡ uː
+[1] P/Mohammed: الجاذبية هناك أضعف ست مرات من هنا.
+     take 1: bad=2 [('هِنَاك', ['A->I']), ('سِتّ', ['extra vowel A'])] whisper=0.061 unheard=[] lively=13.8
+     take 2: bad=1 [('سِتّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=13.1
+     take 3: bad=1 [('سِتّ', ['extra vowel U'])] whisper=0.061 unheard=[] lively=13.3
+     take 4: bad=1 [('هِنَاك', ['dropped I'])] whisper=0.030 unheard=[] lively=13.3
+     take 5: bad=1 [('سِتّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=12.0
+     take 6: bad=2 [('الجَاذْبِيَّة', ['extra vowel e']), ('سِتّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=11.5
+     take 7: bad=1 [('سِتّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=13.0
+     take 8: bad=2 [('هِنَاك', ['dropped I']), ('سِتّ', ['extra vowel A'])] whisper=0.033 unheard=[] lively=15.0
+   => BEST bad=1 [(1, 'هِنَاك', ['dropped I'])] whisper=0.03 (8 takes)  <-- CHECK
+      say: الجَاذْبِيَّة هناك أَضْعَف ست مَرَّات مِن هِنَا.
+      heard: الجذبية هناك أضعف ست مرات من هنا
+      phones: iː l ɡ a z b iː ɛ h n eː k ɔ b ɑː f s ɪ t ə m a r r oː t m ɪ n h ɪ n ə
+[2] P/Mohammed: يعني نطة نص متر هنا… هناك تلاتة متر!
+     take 1: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=13.4
+     take 2: bad=1 [('نَطَّة', ['A->U'])] whisper=0.238 unheard=['تلاته'] lively=16.2
+     take 3: bad=1 [('هِنَاك', ['A->I'])] whisper=0.268 unheard=['نطه', 'تلاته'] lively=14.1
+     take 4: bad=1 [('تَلَاتَة', ['A->I'])] whisper=0.210 unheard=['تلاته'] lively=12.9
+     take 5: bad=2 [('مِتْر', ['extra vowel I']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=14.5
+     take 7: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=13.5
+     take 8: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=15.2
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: يَعْنِي نَطَّة نُصّ مِتْر هِنَا. هِنَاك تَلَاتَة مِتْر!
+      heard: يعني نطة نص متر هنا هناك ثلاثة متر
+      phones: j a n i n ɔ t ɔ n u s s uː m i d r e h i n ə h i n ɛ ɡ t ɛ l ɛ t ɛ m ɪ t r
+[3] E/Mariam: تلاتة متر بس؟ ده أنا كنت ناوية أوصل للنجوم!
+     take 1: bad=2 [('دَه', ['dropped A']), ('أَنَا', ['dropped A'])] whisper=0.210 unheard=['تلاته'] lively=15.7
+     take 2: bad=2 [('أَنَا', ['dropped A']), ('لِلنُّجُوم', ['extra vowel I'])] whisper=0.276 unheard=[] lively=15.0
+     take 3: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=28.6
+     take 4: bad=2 [('مِتْر', ['extra vowel I']), ('أَنَا', ['dropped A'])] whisper=0.029 unheard=[] lively=28.4
+     take 5: bad=2 [('أَنَا', ['dropped A']), ('أَوْصَل', ['dropped A*'])] whisper=0.025 unheard=[] lively=18.5
+     take 6: bad=2 [('تَلَاتَة', ['A->I']), ('أَنَا', ['dropped A'])] whisper=0.029 unheard=[] lively=23.8
+     take 7: bad=3 [('دَه', ['dropped A']), ('أَنَا', ['dropped A']), ('أَوْصَل', ['dropped A*'])] whisper=0.029 unheard=[] lively=29.2
+     take 8: bad=4 [('تَلَاتَة', ['dropped A']), ('مِتْر', ['extra vowel A']), ('دَه', ['dropped A']), ('أَوْصَل', ['dropped A*'])] whisper=0.000 unheard=[] lively=21.3
+   => BEST bad=1 [(4, 'أَنَا', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تلاتة مِتْر بَسّ؟ دَه أَنَا كنت نَاوْيَة أوصل للنجوم!
+      heard: 3 متر بس ده أنا كنت ناوية أوصل للنجوم
+      phones: d e l ɛ t e m i t r b a s d e ʔ n a k u n t i n a w j a ʔ aʊ s a l l i n n u ɡ uː m
+[4] P/Mohammed: وهتنزلي براحة أوي… زي الحركة البطيئة.
+     take 1: bad=0 [] whisper=0.029 unheard=[] lively=15.1
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=12.1
+   => BEST bad=0 [] whisper=0.029 (2 takes)
+      say: وِهَتِنْزِلِي بِرَاحَة أَوِي. زَيّ الحَرَكَة البَطِيئَة.
+      heard: وهتنزل براحة أوي زي الحركة البطيئة
+      phones: w a h a t i n z i l i b r a ħ a ʔ a i z a i a l ħ a r a k a a l b a t iː
+[5] E/Mariam: حركة بطيئة؟ يبقى هصور فيديو… محدش هيصدقه!
+     take 1: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped A']), ('هَيْصَدَّقُه', ['dropped A*', 'dropped A*', 'dropped A*', 'dropped U'])] whisper=0.410 unheard=['محدش', 'هيصداه'] lively=22.8
+     take 2: bad=2 [('مَحَدِّش', ['dropped I*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.000 unheard=[] lively=18.2
+     take 3: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.027 unheard=[] lively=16.4
+     take 4: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped A*', 'dropped U'])] whisper=0.000 unheard=[] lively=22.9
+     take 5: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.054 unheard=[] lively=18.2
+     take 6: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped I*']), ('هَيْصَدَّقُه', ['dropped U', 'extra vowel I'])] whisper=0.000 unheard=[] lively=19.7
+     take 7: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped I*']), ('هَيْصَدَّقُه', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.2
+     take 8: bad=2 [('مَحَدِّش', ['dropped A', 'dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped A*', 'dropped A*', 'dropped U'])] whisper=0.356 unheard=['محدش', 'هيصداه'] lively=27.9
+   => BEST bad=2 [(5, 'مَحَدِّش', ['dropped I*']), (6, 'هَيْصَدَّقُه', ['dropped U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حركة بَطِيئَة؟ يِبْقَى هَصَوَّر فِيدْيُو. محدش هيصدقه!
+      heard: حركة بطيئة يبقى هصور فيديو محدش هيصدقه
+      phones: ħ a r a k a d b a t iː a j i b a h a s a w a r f i d i m a ħ a ʃ e s a d a
+TOTAL dur 16.59 s | lines with vowel issues: 3 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11824.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10513.74it/s]
+[1] P/Mohammed: الجاذبية هناك أضعف ست مرات من هنا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26289.58it/s]
+     take 1: bad=1 [('سِتّ', ['extra vowel A'])] whisper=0.061 unheard=[] lively=12.4
+     take 2: bad=0 [] whisper=0.030 unheard=[] lively=11.0
+     take 3: bad=0 [] whisper=0.030 unheard=[] lively=13.3
+   => BEST bad=0 [] whisper=0.03 (3 takes)
+      say: الجَاذْبِيَّة هِنَاك أَضْعَف ست مَرَّات مِن هِنَا.
+      heard: الجذبية هناك أضعف ست مرات من هنا
+      phones: l ɡ a z b iː j a h ɪ n ə k a d a f s ɪ t ə m a r r oː t m iː n h ɪ n ə
+[2] P/Mohammed: يعني نطة نص متر هنا… هناك تلاتة متر!
+     take 1: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=12.8
+     take 2: bad=1 [('هِنَاك', ['A->I'])] whisper=0.326 unheard=['تلاته'] lively=13.3
+     take 3: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=13.9
+     take 4: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=13.4
+     take 5: bad=0 [] whisper=0.326 unheard=['تلاته'] lively=13.8
+     take 6: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=14.4
+     take 7: bad=1 [('نُصّ', ['extra vowel U'])] whisper=0.238 unheard=['تلاته'] lively=15.7
+     take 8: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=12.6
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: يَعْنِي نَطَّة نُصّ مِتْر هِنَا. هِنَاك تَلَاتَة مِتْر!
+      heard: يعني نطة نص متر هنا هناك ثلاثة متر
+      phones: j aː n i n o tː o n u s s m i t r h i n e h i n ɛ k t e l ɛ t e m i t r
+[3] E/Mariam: تلاتة متر بس؟ ده أنا كنت ناوية أوصل للنجوم!
+     take 1: bad=2 [('دَه', ['dropped A']), ('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=27.4
+     take 2: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=20.0
+     take 3: bad=3 [('دَه', ['dropped A']), ('أَنَا', ['dropped A']), ('أَوْصَل', ['dropped A*'])] whisper=0.050 unheard=[] lively=17.1
+     take 4: bad=3 [('مِتْر', ['extra vowel e']), ('أَنَا', ['dropped A']), ('أَوْصَل', ['dropped A*'])] whisper=0.029 unheard=[] lively=26.6
+     take 5: bad=1 [('أَنَا', ['dropped A'])] whisper=0.025 unheard=[] lively=14.0
+     take 6: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=13.3
+     take 7: bad=1 [('أَنَا', ['dropped A'])] whisper=0.029 unheard=[] lively=26.6
+     take 8: bad=1 [('أَنَا', ['dropped A'])] whisper=0.029 unheard=[] lively=19.2
+   => BEST bad=1 [(4, 'أَنَا', ['dropped A'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: تلاتة متر بَسّ؟ ده أنا كنت نَاوْيَة أَوْصَل لِلنُّجُوم!
+      heard: 3 متر بس ده أنا كنت ناوي أوصل للنجوم
+      phones: t e l ɛ t e m i t r i b a s d e n e k u t i n a j a aʊ s a l l e n n u ɡ uː m
+[5] E/Mariam: حركة بطيئة؟ يبقى هصور فيديو… محدش هيصدقه!
+     take 1: bad=5 [('حَرَكَة', ['dropped A*']), ('بَطِيئَة', ['dropped A*']), ('فِيدْيُو', ['interdental th/dh (not Egyptian)']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.000 unheard=[] lively=22.6
+     take 2: bad=2 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped I*'])] whisper=0.000 unheard=[] lively=24.6
+     take 3: bad=5 [('حَرَكَة', ['dropped A*']), ('هَصَوَّر', ['dropped A*', 'dropped A*', 'dropped A*']), ('فِيدْيُو', ['dropped I']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['A->U'])] whisper=0.577 unheard=['يباي', 'هصور', 'فيديو', 'محدش'] lively=23.2
+     take 4: bad=4 [('حَرَكَة', ['dropped A*']), ('بَطِيئَة', ['dropped A*']), ('هَصَوَّر', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*'])] whisper=0.000 unheard=[] lively=14.5
+     take 5: bad=3 [('حَرَكَة', ['dropped A*']), ('هَصَوَّر', ['dropped A*']), ('مَحَدِّش', ['dropped A'])] whisper=0.000 unheard=[] lively=18.0
+     take 6: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped A*'])] whisper=0.000 unheard=[] lively=19.9
+     take 7: bad=2 [('حَرَكَة', ['dropped A*']), ('هَيْصَدَّقُه', ['dropped U', 'extra vowel I'])] whisper=0.000 unheard=[] lively=27.9
+     take 8: bad=3 [('حَرَكَة', ['dropped A*']), ('هَصَوَّر', ['dropped A*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.000 unheard=[] lively=20.7
+   => BEST bad=2 [(0, 'حَرَكَة', ['dropped A*']), (6, 'هَيْصَدَّقُه', ['dropped U', 'extra vowel I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حركة بَطِيئَة؟ يبقى هصور فِيدْيُو. محدش هَيْصَدَّقُه!
+      heard: حركة بطيئة يبقى هصور فيديو محدش هيصدقه
+      phones: h a r k a b a t iː a j i b a h a s aʊ w ə r f e d iː m a ħ a d ə ʃ aɪ iː s a d a
+TOTAL dur 16.47 s | lines with vowel issues: 2 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12552.03it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10806.79it/s]
+[2] P/Mohammed: يعني نطة نص متر هنا… هناك تلاتة متر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49768.70it/s]
+     take 1: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=16.9
+     take 2: bad=2 [('نَطَّة', ['A->U']), ('نُصّ', ['extra vowel U'])] whisper=0.029 unheard=[] lively=14.2
+     take 3: bad=1 [('نَطَّة', ['A->U'])] whisper=0.238 unheard=['تلاته'] lively=13.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=14.6
+     take 5: bad=0 [] whisper=0.238 unheard=['تلاته'] lively=12.7
+     take 6: bad=1 [('هِنَاك', ['I->U (unclear)'])] whisper=0.210 unheard=['تلاته'] lively=15.1
+     take 7: bad=0 [] whisper=0.210 unheard=['تلاته'] lively=15.1
+     take 8: bad=0 [] whisper=0.238 unheard=['تلاته'] lively=12.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يعني نَطَّة نُصّ مِتْر هِنَا. هناك تَلَاتَة متر!
+      heard: يعني نطة نص متر هنا هناك 3 متر
+      phones: j a n ə n ɔ t ɔ t n uː s s ʊ m ɪ t r h ɪ n h e n ɛ k t a l ɛ t a m ɪ t r
+[3] E/Mariam: تلاتة متر بس؟ ده أنا كنت ناوية أوصل للنجوم!
+     take 1: bad=2 [('أَنَا', ['dropped A']), ('أَوْصَل', ['dropped A*'])] whisper=0.029 unheard=[] lively=20.2
+     take 2: bad=3 [('مِتْر', ['extra vowel A']), ('أَنَا', ['dropped A']), ('أَوْصَل', ['dropped A*'])] whisper=0.029 unheard=[] lively=22.2
+     take 3: bad=1 [('أَنَا', ['dropped A'])] whisper=0.210 unheard=['تلاته'] lively=17.3
+     take 4: bad=3 [('تَلَاتَة', ['A->I']), ('مِتْر', ['extra vowel e']), ('أَنَا', ['dropped A'])] whisper=0.025 unheard=[] lively=22.9
+     take 5: bad=1 [('أَنَا', ['dropped A'])] whisper=0.029 unheard=[] lively=21.2
+     take 6: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=26.6
+     take 7: bad=2 [('تَلَاتَة', ['dropped A']), ('دَه', ['dropped A'])] whisper=0.029 unheard=[] lively=23.9
+     take 8: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=12.8
+   => BEST bad=1 [(4, 'أَنَا', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تَلَاتَة مِتْر بَسّ؟ دَه أنا كُنْت ناوية أَوْصَل للنجوم!
+      heard: 3 متر بس ده أنا كنت ناوية أوصل للنجوم
+      phones: t ɛ l ɛ t ɛ m i t r v a s d a n a k u n t i n a j a ʔ aʊ s a l l i n n u ɡ uː m
+[5] E/Mariam: حركة بطيئة؟ يبقى هصور فيديو… محدش هيصدقه!
+     take 1: bad=4 [('هَصَوَّر', ['dropped A*', 'dropped A*']), ('فِيدْيُو', ['dropped I']), ('مَحَدِّش', ['dropped A', 'dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped A*'])] whisper=0.410 unheard=['هصور', 'فيديو'] lively=28.8
+     take 2: bad=3 [('هَصَوَّر', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.000 unheard=[] lively=13.5
+     take 3: bad=3 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.000 unheard=[] lively=21.9
+     take 4: bad=2 [('حَرَكَة', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*'])] whisper=0.027 unheard=[] lively=19.7
+     take 5: bad=2 [('حَرَكَة', ['dropped A*']), ('هَيْصَدَّقُه', ['U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=20.9
+     take 6: bad=2 [('حَرَكَة', ['dropped A*']), ('هَيْصَدَّقُه', ['dropped A*'])] whisper=0.000 unheard=[] lively=18.1
+     take 7: bad=2 [('حَرَكَة', ['dropped A*']), ('هَيْصَدَّقُه', ['U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=24.2
+     take 8: bad=4 [('حَرَكَة', ['dropped A*']), ('هَصَوَّر', ['dropped A*']), ('مَحَدِّش', ['dropped A', 'dropped I*']), ('هَيْصَدَّقُه', ['dropped U'])] whisper=0.000 unheard=[] lively=16.9
+   => BEST bad=2 [(0, 'حَرَكَة', ['dropped A*']), (6, 'هَيْصَدَّقُه', ['U->W (vowel heard as consonant)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَرَكَة بَطِيئَة؟ يبقى هَصَوَّر فيديو. مَحَدِّش هَيْصَدَّأُه!
+      heard: حركة بطيئة يبقى هصور فيديو محدش هيصدقه
+      phones: h a r k a b ɔ t iː aɪ b ɔ h ɑ s ɔ w ɔ r v i dʒ m a ħ a n d ə ʃ aɪ s ɔ d d aʊ
+TOTAL dur 16.48 s | lines with vowel issues: 2 | worst whisper 0.03

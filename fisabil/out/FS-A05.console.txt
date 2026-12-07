@@ -1,31 +1,33 @@
 [FS-A05] check OK (6 lines)
-[FS-A05] re-voicing only lines [1, 2, 3, 4]
-  $ fisabil_vo.py FS-A05 8 1,2,3,4
-   line 0 E: vowels OK | words 0.117 | lively 22.4 | 2.48s
-   line 1 P: vowels [[4, 'عَطْشَانَة', ['A->U']], [5, 'أَكْتَر', ['dropped A*']]] | words 0.188 | lively 16.6 | 2.95s
-   line 2 E: vowels OK | words 0.182 | lively 24.3 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 15.1 | 3.68s
-   line 4 P: vowels OK | words 0.062 | lively 16.1 | 2.92s
-   line 5 E: vowels OK | words 0.178 | lively 12.3 | 2.12s
-[FS-A05] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A05 8 1
-   line 0 E: vowels OK | words 0.117 | lively 22.4 | 2.48s
-   line 1 P: vowels [[5, 'أَكْتَر', ['dropped A*', 'dropped A*']]] | words 0.169 | lively 16.0 | 2.81s
-   line 2 E: vowels OK | words 0.182 | lively 24.3 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 15.1 | 3.68s
-   line 4 P: vowels OK | words 0.062 | lively 16.1 | 2.92s
-   line 5 E: vowels OK | words 0.178 | lively 12.3 | 2.12s
-[FS-A05] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A05 8 1
-   line 0 E: vowels OK | words 0.117 | lively 22.4 | 2.48s
-   line 1 P: vowels OK | words 0.125 | lively 13.8 | 2.95s
-   line 2 E: vowels OK | words 0.182 | lively 24.3 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 15.1 | 3.68s
-   line 4 P: vowels OK | words 0.062 | lively 16.1 | 2.92s
-   line 5 E: vowels OK | words 0.178 | lively 12.3 | 2.12s
-  $ fs_words.py FS-A05
-  $ fs_story.py FS-A05 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/FS-A05.mp4
-  $ fs_story.py FS-A05 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/cover.png
-  $ fs_story.py FS-A05 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/qa_sheet.png
-[FS-A05] QA: 16.6s, -14.8 LUFS
-[FS-A05] done in 96.1 min
+   rescore line 0: 0 -> 1 [('البَحْر', ['article il- not said (ال dropped)'])]
+   line 0: not heard ['تايه']
+   rescore line 1: 0 -> 1 [('مَيِّت', ['I->J (vowel heard as consonant)', 'مَيَّة said light (single y, maaya): needs may-ya'])]
+   rescore line 2: 0 -> 1 [('مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya'])]
+   line 2: not heard ['ميه']
+   rescore line 5: 0 -> 1 [('العَطَش', ['article il- not said (ال dropped)'])]
+[FS-A05] re-voicing only lines [0, 1, 2, 4, 5]
+  $ fisabil_vo.py FS-A05 8 0,1,2,4,5
+   line 0 E: vowels OK | words 0.146 | lively 27.9 | 2.46s
+   line 1 P: vowels [[4, 'عَطْشَانَة', ['dropped A*', 'A->U']]] | words 0.031 | lively 15.3 | 2.93s
+   line 2 E: vowels OK | words 0.482 | lively 21.3 | 1.51s
+   line 3 P: vowels OK | words 0.024 | lively 15.1 | 3.34s
+   line 4 P: vowels [[3, 'تِخْصَرِي', ['I->O (unclear)']]] | words 0.094 | lively 16.7 | 2.94s
+   line 5 E: vowels OK | words 0.034 | lively 26.3 | 2.12s
+[FS-A05] lines [1, 2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A05 8 1,2,4
+   line 0 E: vowels OK | words 0.146 | lively 27.9 | 2.46s
+   line 1 P: vowels [[1, 'مَيِّت', ['مَيَّة said light (single y, maaya): needs may-ya']], [3, 'هَتْخَلِّيكِي', ['dropped A*']]] | words 0.031 | lively 13.4 | 2.86s
+   line 2 E: vowels OK | words 0.482 | lively 25.2 | 1.6s
+   line 3 P: vowels OK | words 0.024 | lively 15.1 | 3.34s
+   line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.73s
+   line 5 E: vowels OK | words 0.034 | lively 26.3 | 2.12s
+[FS-A05] lines [1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-A05 8 1,2
+   line 0 E: vowels OK | words 0.146 | lively 27.9 | 2.46s
+   line 1 P: vowels [[1, 'مَيِّت', ['مَيَّة said light (single y, maaya): needs may-ya']], [4, 'عَطْشَانَة', ['extra vowel U']], [5, 'أَكْتَر', ['dropped A*', 'A->U']]] | words 0.0 | lively 14.8 | 2.96s
+   line 2 E: vowels OK | words 0.091 | lively 29.5 | 1.6s
+   line 3 P: vowels OK | words 0.024 | lively 15.1 | 3.34s
+   line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.73s
+   line 5 E: vowels OK | words 0.034 | lively 26.3 | 2.12s
+[FS-A05] lines [1] not clean yet -> stop
+[FS-A05] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A05 fix

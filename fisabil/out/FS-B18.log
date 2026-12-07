@@ -364,3 +364,103 @@ l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.50 | الإي
 l5 cut 0.00s flow=raw nbad=0 pauses=0 | ستين@0.00 | سنة@0.50 | طقطقة؟!@0.76 | ده@1.10 | نَفَس@1.10 | طويل!@1.44
 [FS/FS-B18] 17.25s 1035 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/FS-B18.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8666.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7381.90it/s]
+[0] E/Mariam: طقطقت صوابعي… كده هيجيلي خشونة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18450.08it/s]
+     take 1: bad=1 [('طَقْطَقْت', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.777 unheard=['طاطات', 'صوابعي'] lively=23.5
+     take 2: bad=2 [('صَوَابْعِي', ['dropped A*']), ('هَيِجِيلِي', ['I->J (vowel heard as consonant)'])] whisper=0.633 unheard=['طاطات', 'صوابعي'] lively=31.0
+     take 3: bad=2 [('طَقْطَقْت', ['MSA q (Egyptian says a glottal stop)']), ('خُشُونَة', ['dropped U'])] whisper=0.069 unheard=[] lively=25.9
+     take 4: bad=1 [('هَيِجِيلِي', ['dropped A'])] whisper=0.034 unheard=[] lively=17.0
+     take 5: bad=2 [('كِدَه', ['dropped A']), ('خُشُونَة', ['U->A (unclear)'])] whisper=0.034 unheard=[] lively=31.8
+     take 6: bad=1 [('صَوَابْعِي', ['dropped A*'])] whisper=0.103 unheard=[] lively=19.9
+     take 7: bad=1 [('طَقْطَقْت', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.103 unheard=[] lively=18.8
+     take 8: bad=2 [('طَقْطَقْت', ['dropped A*', 'said light (0.98 x plain a, needs <= 0.92): heavy letter not heard']), ('صَوَابْعِي', ['dropped A*'])] whisper=0.322 unheard=['طاطات', 'صوابعي'] lively=30.1
+   => BEST bad=1 [(1, 'صَوَابْعِي', ['dropped A*'])] whisper=0.103 (8 takes)  <-- CHECK
+      say: طقطقت صوابعي. كِدَه هيجيلي خُشُونَة؟
+      heard: تقطقت سوابعي كده هيجي لي خشونة
+      phones: t a t ə ts ɔ b aɪ k ə d a h aɪ ɡ i l ə x ʊ ʃ uː n ə
+[1] P/Mohammed: الصوت ده فقاعة غاز صغيرة… بتتكون في المفصل.
+     take 1: bad=2 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*'])] whisper=0.026 unheard=[] lively=13.7
+     take 2: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.051 unheard=[] lively=15.8
+     take 3: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped U', 'dropped I*']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.077 unheard=[] lively=15.6
+     take 4: bad=2 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.026 unheard=[] lively=14.8
+     take 5: bad=2 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*'])] whisper=0.051 unheard=[] lively=15.3
+     take 6: bad=2 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*'])] whisper=0.026 unheard=[] lively=11.7
+     take 7: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.179 unheard=[] lively=11.7
+     take 8: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.026 unheard=[] lively=15.9
+   => BEST bad=2 [(0, 'الصُّوت', ['article il- not said (ال dropped)']), (2, 'فُقَاعِت', ['dropped I*'])] whisper=0.051 (8 takes)  <-- CHECK
+      say: الصُّوت دَه فُقَاعِت غَاز صُغَيَّرَة. بِتِتْكَوِّن في المَفْصَل.
+      heard: الصوت ده فقاعد غازه صغيرة بتتكون في المفصل
+      phones: s uː d d a f ʊ a d r ɛ z ʊ s uː r a j ɔ r ə b ɪ t ɪ t k aʊ ɪ n f ə l m ɔ f s a l
+[2] E/Mariam: طب والخشونة؟
+     take 1: bad=0 [] whisper=0.091 unheard=[] lively=16.5
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=20.9
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: طَب وِالخُشُونَة؟
+      heard: طب والخشونة
+      phones: t a b w l χ u ʃ uː n aː
+TOTAL dur 16.03 s | lines with vowel issues: 2 | worst whisper 0.245
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11595.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7033.62it/s]
+[0] E/Mariam: طقطقت صوابعي… كده هيجيلي خشونة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34372.23it/s]
+     take 1: bad=2 [('طَقْطَقْت', ['MSA q (Egyptian says a glottal stop)']), ('صَوَابْعِي', ['dropped A*'])] whisper=0.034 unheard=[] lively=20.5
+     take 2: bad=1 [('طَقْطَقْت', ['dropped A*'])] whisper=0.069 unheard=[] lively=35.5
+     take 3: bad=2 [('صَوَابْعِي', ['dropped A*']), ('هَيِجِيلِي', ['dropped A'])] whisper=0.178 unheard=[] lively=18.3
+     take 4: bad=2 [('طَقْطَقْت', ['MSA q (Egyptian says a glottal stop)']), ('خُشُونَة', ['U->A (unclear)'])] whisper=0.034 unheard=[] lively=24.1
+     take 5: bad=1 [('هَيِجِيلِي', ['dropped A'])] whisper=0.000 unheard=[] lively=21.9
+     take 6: bad=1 [('خُشُونَة', ['U->A (unclear)'])] whisper=0.144 unheard=[] lively=29.1
+     take 7: bad=2 [('صَوَابْعِي', ['dropped A*']), ('هَيِجِيلِي', ['dropped A'])] whisper=0.598 unheard=['طاطات', 'صوابعي'] lively=32.1
+     take 8: bad=3 [('طَقْطَقْت', ['MSA q (Egyptian says a glottal stop)']), ('هَيِجِيلِي', ['dropped A']), ('خُشُونَة', ['dropped U'])] whisper=0.322 unheard=[] lively=19.8
+   => BEST bad=1 [(0, 'طَقْطَقْت', ['dropped A*'])] whisper=0.069 (8 takes)  <-- CHECK
+      say: طقطقت صوابعي. كِدَه هَيِجِيلِي خُشُونَة؟
+      heard: طقطت صابعي كده هيجيلي خشونة؟
+      phones: t t ə s ɔ b aɪ k e d a h aɪ ɡ i l i x u ʃ uː n a
+[1] P/Mohammed: الصوت ده فقاعة غاز صغيرة… بتتكون في المفصل.
+     take 1: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.026 unheard=[] lively=14.2
+     take 2: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.210 unheard=['الصوت'] lively=17.3
+     take 3: bad=5 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*']), ('بِتِتْكَوِّن', ['dropped I']), ('المَفْصَل', ['dropped A*'])] whisper=0.026 unheard=[] lively=16.7
+     take 4: bad=4 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('بِتِتْكَوِّن', ['dropped I']), ('المَفْصَل', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['غاز'] lively=18.0
+     take 5: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتِتْكَوِّن', ['I->E', 'dropped I'])] whisper=0.051 unheard=[] lively=13.2
+     take 6: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('المَفْصَل', ['article l not said (ال dropped)'])] whisper=0.026 unheard=[] lively=15.3
+     take 7: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.210 unheard=['غاز'] lively=14.7
+     take 8: bad=5 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('صُغَيَّرَة', ['said light (0.97 x plain a, needs <= 0.92): heavy letter not heard']), ('بِتِتْكَوِّن', ['I->E', 'dropped I']), ('المَفْصَل', ['A->U', 'said light (1.14 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.026 unheard=[] lively=12.5
+   => BEST bad=3 [(0, 'الصُّوت', ['article il- not said (ال dropped)']), (2, 'فُقَاعِت', ['dropped I*']), (7, 'المَفْصَل', ['article l not said (ال dropped)'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: الصوت دَه فُءَاعِت غَاز صُغَيَّرَة. بِتِتْكَوِّن فِي المَفْصَل.
+      heard: الصوت ده فقاعد غاز صغيرة بتتكون في المفصل
+      phones: s uː d ɛ f ʊ ɛ d ə r a s uː a j ɔ r ə b ɪ t ɪ t k aʊ ɪ n f ə r m ɔ f s ɔ l
+TOTAL dur 16.21 s | lines with vowel issues: 2 | worst whisper 0.245
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10348.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7380.37it/s]
+[0] E/Mariam: طقطقت صوابعي… كده هيجيلي خشونة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19322.71it/s]
+     take 1: bad=2 [('طَقْطَقْت', ['MSA q (Egyptian says a glottal stop)']), ('خُشُونَة', ['dropped U'])] whisper=0.210 unheard=['طاطات'] lively=18.2
+     take 2: bad=2 [('طَقْطَقْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('خُشُونَة', ['U->A (unclear)'])] whisper=0.034 unheard=[] lively=20.9
+     take 3: bad=2 [('طَقْطَقْت', ['dropped A*']), ('هَيِجِيلِي', ['dropped A'])] whisper=0.034 unheard=[] lively=34.7
+     take 4: bad=2 [('صَوَابْعِي', ['dropped A*']), ('خُشُونَة', ['U->A (unclear)'])] whisper=0.598 unheard=['طاطات', 'صوابعي'] lively=28.1
+     take 5: bad=0 [] whisper=0.210 unheard=['طاطات'] lively=28.3
+     take 6: bad=0 [] whisper=0.598 unheard=['طاطات', 'صوابعي'] lively=25.8
+     take 7: bad=1 [('كِدَه', ['dropped A'])] whisper=0.069 unheard=[] lively=21.6
+     take 8: bad=2 [('صَوَابْعِي', ['dropped A*']), ('هَيِجِيلِي', ['dropped A'])] whisper=0.316 unheard=['طاطات'] lively=21.3
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: طقطقت صَوَابْعِي. كِدَه هيجيلي خُشُونَة؟
+      heard: تقطعت صابعي كده هيجيلي خشونة؟
+      phones: d a t ɔ s ɔ b aɪ k i d a h a j ɡ i l i x u ʃ uː n a
+[1] P/Mohammed: الصوت ده فقاعة غاز صغيرة… بتتكون في المفصل.
+     take 1: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['said light (0.92 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.026 unheard=[] lively=11.5
+     take 2: bad=2 [('فُقَاعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتِتْكَوِّن', ['dropped I'])] whisper=0.000 unheard=[] lively=14.3
+     take 3: bad=5 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('صُغَيَّرَة', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard']), ('بِتِتْكَوِّن', ['dropped A', 'dropped I']), ('المَفْصَل', ['dropped A*'])] whisper=0.163 unheard=[] lively=11.8
+     take 4: bad=2 [('فُقَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتِتْكَوِّن', ['I->E', 'dropped I'])] whisper=0.051 unheard=[] lively=19.3
+     take 5: bad=4 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('صُغَيَّرَة', ['dropped A*']), ('المَفْصَل', ['article l not said (ال dropped)'])] whisper=0.026 unheard=[] lively=16.8
+     take 6: bad=3 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('بِتِتْكَوِّن', ['dropped A', 'dropped I'])] whisper=0.210 unheard=['غاز'] lively=13.3
+     take 7: bad=4 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['dropped I*']), ('صُغَيَّرَة', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']), ('المَفْصَل', ['article l not said (ال dropped)'])] whisper=0.026 unheard=[] lively=17.1
+     take 8: bad=4 [('الصُّوت', ['article il- not said (ال dropped)']), ('فُقَاعِت', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'dropped I*']), ('بِتِتْكَوِّن', ['dropped I']), ('المَفْصَل', ['A->U'])] whisper=0.051 unheard=[] lively=17.0
+   => BEST bad=2 [(2, 'فُقَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), (5, 'بِتِتْكَوِّن', ['I->E', 'dropped I'])] whisper=0.051 (8 takes)  <-- CHECK
+      say: الصُّوت ده فُأَاعِت غاز صُغَيَّرَة. بتتكون في المفصل.
+      heard: الصوت ده فقاعد غاز صغيرة تتكون في المفصل
+      phones: ə s uː t d ɛ f uː ɛ h aɪ d r ɛ s uː r ə j ɔ r ɔ d ɛ t k aʊ ʊ n f ə l m ɔ f s ɔ l
+TOTAL dur 15.93 s | lines with vowel issues: 1 | worst whisper 0.245

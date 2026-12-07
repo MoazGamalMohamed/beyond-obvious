@@ -228,3 +228,101 @@ l4 cut 0.26s flow=tight nbad=0 pauses=0 | لو@0.00 | حطيت@0.15 | الجبل
 l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هلبس@0.48 | المايوه@0.86 | في@1.18 | البيسين@1.28 | بس!@1.64
 [FS/FS-A15] 19.21s 1152 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/FS-A15.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6230.62it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 477/527 [00:00<00:00, 4769.22it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5162.94it/s]
+[0] E/Mariam: هنزل لأعمق حتة في المحيط… بالمايوه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25158.23it/s]
+     take 1: bad=3 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('المُحِيط', ['dropped U'])] whisper=0.061 unheard=[] lively=21.3
+     take 2: bad=3 [('هَنْزِل', ['dropped I']), ('لِأَعْمَق', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('المُحِيط', ['dropped U', 'article l not said (ال dropped)'])] whisper=0.061 unheard=[] lively=22.1
+     take 3: bad=2 [('هَنْزِل', ['I->A (unclear)']), ('بِالمَايُوه', ['U->W (vowel heard as consonant)'])] whisper=0.121 unheard=[] lively=15.8
+     take 4: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('المُحِيط', ['article l not said (ال dropped)'])] whisper=0.196 unheard=[] lively=27.2
+     take 5: bad=5 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['dropped A*']), ('حِتَّة', ['dropped I*']), ('المُحِيط', ['dropped U']), ('بِالمَايُوه', ['U->W (vowel heard as consonant)'])] whisper=0.030 unheard=[] lively=22.4
+     take 6: bad=3 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('بِالمَايُوه', ['U->W (vowel heard as consonant)'])] whisper=0.030 unheard=[] lively=24.6
+     take 7: bad=3 [('هَنْزِل', ['I->A (unclear)']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('حِتَّة', ['I->A (unclear)'])] whisper=0.166 unheard=[] lively=24.4
+     take 8: bad=2 [('هَنْزِل', ['I->A (unclear)', 'extra vowel A']), ('المُحِيط', ['article l not said (ال dropped)'])] whisper=0.196 unheard=[] lively=20.8
+   => BEST bad=2 [(1, 'لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), (4, 'المُحِيط', ['article l not said (ال dropped)'])] whisper=0.196 (8 takes)  <-- CHECK
+      say: هَنْزِل لأعمق حتة في المحيط. بِالمَايُوه!
+      heard: هنزل الأعمق حتى في المحيط بالميوت
+      phones: h a n z iː l a m a q h ɛ t a f ə m ɔ x iː t b ɛ l m a j uː
+[1] P/Mohammed: الضغط هناك… زي ما يكون خمسين طيارة واقفة فوقك.
+     take 1: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)', 'said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.225 unheard=['وافه'] lively=13.1
+     take 2: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=0 [] whisper=0.104 unheard=[] lively=15.4
+     take 4: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('هِنَاك', ['dropped I'])] whisper=0.089 unheard=[] lively=14.4
+     take 5: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=19.8
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: الضَّغْط هناك. زَيّ مَا يِكُون خَمْسِين طَيَّارَة واقفة فُوقَك.
+      heard: الضغط هناك زي ما يكون خمسين طيارة وقفة فوقك
+      phones: o d o x t e h i n eː k z aɪ m eː k u n x a m s iː n t a j o r aʊ w ʔ a f a f uː a k
+[4] P/Mohammed: لو حطيت الجبل ده جواها… هيختفي، وفوقه اتنين كيلو مَيَّة!
+     take 1: bad=1 [('حَطِّيت', ['said light (1.82 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.125 unheard=[] lively=18.8
+     take 2: bad=1 [('وِفُوقُه', ['dropped U'])] whisper=0.100 unheard=[] lively=12.8
+     take 3: bad=1 [('هَيِخْتِفِي', ['I->A (unclear)'])] whisper=0.100 unheard=[] lively=14.0
+     take 4: bad=1 [('حَطِّيت', ['extra vowel A', 'said light (1.73 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.025 unheard=[] lively=16.9
+     take 5: bad=2 [('حَطِّيت', ['said light (1.30 x plain a, needs <= 0.92): heavy letter not heard']), ('هَيِخْتِفِي', ['dropped A*'])] whisper=0.200 unheard=[] lively=18.0
+     take 6: bad=3 [('حَطِّيت', ['said light (0.97 x plain a, needs <= 0.92): heavy letter not heard']), ('الجَبَل', ['extra vowel A']), ('هَيِخْتِفِي', ['I->A (unclear)'])] whisper=0.100 unheard=[] lively=16.0
+     take 7: bad=2 [('لَو', ['dropped A']), ('حَطِّيت', ['I->U (unclear)', 'said light (1.00 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.025 unheard=[] lively=16.3
+     take 8: bad=3 [('لَو', ['dropped A']), ('حَطِّيت', ['said light (1.00 x plain a, needs <= 0.92): heavy letter not heard']), ('وِفُوقُه', ['dropped U'])] whisper=0.100 unheard=[] lively=14.6
+   => BEST bad=1 [(1, 'حَطِّيت', ['said light (1.82 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.125 (8 takes)  <-- CHECK
+      say: لَو حَطِّيت الجَبَل دَه جُوَّاهَا. هَيِخْتِفِي، وِفُوقُه اِتْنِين كِيلُو مية!
+      heard: لو حطيت الجبل ده جواها هيختفي وفوقه 2 كيلو مايو
+      phones: l aʊ ħ a t i t e ɡ a b e l d a ɡ uː w e h h a χ t i f i w i f uː ʔ u ʔ i t ɲ iː k i l u m aɪ
+TOTAL dur 17.74 s | lines with vowel issues: 2 | worst whisper 0.196
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5100.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 427/527 [00:00<00:00, 4266.00it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5043.45it/s]
+[0] E/Mariam: هنزل لأعمق حتة في المحيط… بالمايوه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25529.13it/s]
+     take 1: bad=3 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('المُحِيط', ['dropped U'])] whisper=0.136 unheard=[] lively=23.0
+     take 2: bad=3 [('هَنْزِل', ['I->A (unclear)']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('المُحِيط', ['dropped U'])] whisper=0.166 unheard=[] lively=13.3
+     take 3: bad=5 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['dropped A*']), ('حِتَّة', ['I->A (unclear)']), ('المُحِيط', ['dropped U']), ('بِالمَايُوه', ['U->W (vowel heard as consonant)'])] whisper=0.061 unheard=[] lively=24.1
+     take 4: bad=3 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('المُحِيط', ['U->A (unclear)', 'article l not said (ال dropped)'])] whisper=0.121 unheard=[] lively=21.0
+     take 5: bad=3 [('هَنْزِل', ['dropped I', 'extra vowel A']), ('لِأَعْمَق', ['dropped A*']), ('حِتَّة', ['dropped I*'])] whisper=0.030 unheard=[] lively=27.4
+     take 6: bad=2 [('هَنْزِل', ['extra vowel A']), ('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.227 unheard=[] lively=27.1
+     take 7: bad=0 [] whisper=0.136 unheard=[] lively=25.8
+     take 8: bad=2 [('لِأَعْمَق', ['MSA q (Egyptian says a glottal stop)']), ('المُحِيط', ['article l not said (ال dropped)'])] whisper=0.136 unheard=[] lively=24.1
+   => BEST bad=0 [] whisper=0.136 (8 takes)
+      say: هنزل لِأَعْمَق حتة في المحيط. بِالمَايُوه!
+      heard: هنزل لأعمق حتة في المحيط بالميو
+      phones: h a n z i l a m a ħ ɛ t a f ə l m ɔ x iː t b i l m a j uː
+[4] P/Mohammed: لو حطيت الجبل ده جواها… هيختفي، وفوقه اتنين كيلو مَيَّة!
+     take 1: bad=1 [('حَطِّيت', ['I->U (unclear)'])] whisper=0.100 unheard=[] lively=13.9
+     take 2: bad=1 [('حَطِّيت', ['said light (1.19 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=1 [('الجَبَل', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.5
+     take 4: bad=2 [('حَطِّيت', ['said light (1.09 x plain a, needs <= 0.92): heavy letter not heard']), ('مَيَّة', ['said light (1.32 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.2
+     take 5: bad=1 [('حَطِّيت', ['said light (1.14 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=2 [('حَطِّيت', ['said light (1.15 x plain a, needs <= 0.92): heavy letter not heard']), ('جُوَّاهَا', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=16.6
+     take 7: bad=3 [('حَطِّيت', ['said light (1.30 x plain a, needs <= 0.92): heavy letter not heard']), ('هَيِخْتِفِي', ['I->A (unclear)']), ('مَيَّة', ['said light (1.23 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.225 unheard=[] lively=16.4
+     take 8: bad=3 [('حَطِّيت', ['I->U (unclear)', 'said light (1.62 x plain a, needs <= 0.92): heavy letter not heard']), ('وِفُوقُه', ['dropped U']), ('مَيَّة', ['said light (1.27 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.100 unheard=[] lively=19.4
+   => BEST bad=1 [(2, 'الجَبَل', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لو حَطِّيت الجبل دَه جُوَّاهَا. هَيِخْتِفِي، وِفُوقُه اِتْنِين كِيلُو مية!
+      heard: لو حطيت الجبل ده جواها هيختفي وفوقه اتنين كيلو مية
+      phones: l aʊ x a t i t ɡ a d ə l d ɛ ɡ ɔ w ɛ h e h aɪ j i s t ɪ f w u f uː oː i t n iː n k i l ʊ m a j a
+TOTAL dur 17.73 s | lines with vowel issues: 1 | worst whisper 0.136
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5425.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 434/527 [00:00<00:00, 4339.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5049.02it/s]
+[4] P/Mohammed: لو حطيت الجبل ده جواها… هيختفي، وفوقه اتنين كيلو مَيَّة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13375.44it/s]
+     take 1: bad=3 [('لَو', ['dropped A']), ('حَطِّيت', ['I->U (unclear)', 'said light (1.16 x plain a, needs <= 0.92): heavy letter not heard']), ('هَيِخْتِفِي', ['dropped A*'])] whisper=0.025 unheard=[] lively=17.2
+     take 2: bad=2 [('حَطِّيت', ['said light (1.22 x plain a, needs <= 0.92): heavy letter not heard']), ('هَيِخْتِفِي', ['I->A (unclear)'])] whisper=0.100 unheard=[] lively=15.7
+     take 3: bad=1 [('حَطِّيت', ['said light (1.22 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=18.2
+     take 4: bad=1 [('حَطِّيت', ['said light (1.03 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.5
+     take 5: bad=2 [('حَطِّيت', ['said light (1.35 x plain a, needs <= 0.92): heavy letter not heard']), ('وِفُوقُه', ['dropped U'])] whisper=0.100 unheard=[] lively=16.8
+     take 6: bad=2 [('حَطِّيت', ['said light (1.21 x plain a, needs <= 0.92): heavy letter not heard']), ('هَيِخْتِفِي', ['I->A (unclear)'])] whisper=0.025 unheard=[] lively=16.9
+     take 7: bad=0 [] whisper=0.100 unheard=[] lively=14.3
+     take 8: bad=2 [('حَطِّيت', ['said light (1.31 x plain a, needs <= 0.92): heavy letter not heard']), ('هَيِخْتِفِي', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.5
+   => BEST bad=0 [] whisper=0.1 (8 takes)
+      say: لَو حَطِّيت الجبل دَه جُوَّاهَا. هَيِخْتِفِي، وِفُوقُه اتنين كِيلُو مية!
+      heard: لو حطيت الجبل ده جواها هيختفي وفوق 2 كيلو مية
+      phones: l aʊ χ a t̪ i t i l ɡ a b a l d a ɡ u w e h e h a j i χ t i f i w u f uː ʔ u t n i n k i l u m a j a
+TOTAL dur 17.64 s | lines with vowel issues: 0 | worst whisper 0.136
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21035.27it/s]
+l0 cut 0.00s flow=live nbad=1 pauses=0 | هنزل@0.00 | لأعمق@0.44 | حتة@0.78 | في@1.08 | المحيط@1.14 | بالمايوه!@1.75
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | الضغط@0.00 | هناك@0.44 | زي@0.95 | ما@1.40 | يكون@1.50 | خمسين@1.72 | طيارة@2.12 | واقفة@2.56 | فوقك.@2.88
+l2 cut 0.00s flow=live nbad=0 pauses=0 | خمسين@0.00 | طيارة؟!@0.39 | وعمقها@0.99 | كام؟@1.57
+l3 cut 0.22s flow=live nbad=0 pauses=0 | حوالي@0.00 | حداشر@0.42 | كيلو@0.66 | أعمق@1.43 | من@1.85 | أعلى@1.99 | جبل@2.33 | في@2.59 | الدنيا.@2.81
+l4 cut 0.19s flow=tight nbad=0 pauses=0 | لو@0.00 | حطيت@0.18 | الجبل@0.58 | ده@0.94 | جواها@1.14 | هيختفي،@1.70 | وفوقه@2.60 | اتنين@3.07 | كيلو@3.27 | مَيَّة!@3.59
+l5 cut 0.00s flow=live nbad=1 pauses=0 | خلاص@0.00 | هلبس@0.65 | المايوه@1.07 | في@1.39 | البيسين@1.47 | بس!@1.83

@@ -7,13 +7,14 @@ Usage: python -I fs_words.py A|B   ->  vo/<code>_words.json  [[ [word, t0, t1], 
 """
 import os, shutil, sys, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fisabil_eps import EPS
+from fisabil_eps import EPS, VOICE
 import fs_prosody as P
 import fs_pause_audit as PA
 import fisabil_tts as FT
 from eg_lexicon import LEX, AMBIG
 from eg_vowels import check_line
 from phonemes import phones
+WGOOD = 0.25                                     # same word bar as fs_make.WGOOD / fisabil_tts.vo_gate
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HAR = re.compile("[ً-ْٰـ]")
@@ -104,7 +105,7 @@ def run(key):
     import numpy as np
     ep = EPS[key]; code = ep["code"]
     meta = json.load(open(os.path.join(HERE, "vo", code + ".json")))
-    wm = WhisperModel("small", device="cpu", compute_type="int8")
+    wm = FT.load_listener()                               # same careful listener as the takes (large-v3-turbo)
     res = []
     for (who, text, o), m in zip(ep["lines"], meta):
         raw = m.get("raw_wav", m["wav"])                 # always align + tighten from the untouched take
@@ -121,20 +122,28 @@ def run(key):
         # natural flow: cut pauses a person would not make (mid-phrase), cap beats at punctuation, trim edges,
         # livelier intonation; every variant must pass the pronunciation listener again. Preference order:
         # tightened+livened > tightened > only long gaps cut (>0.3 s) > edges trimmed only.
-        toks = FT.TOK.findall(text); tg = [LEX[FT.lex_key(t)][0] for t in toks]
+        toks, tg, cons, brk = FT.line_targets(text)
+        voice = m.get("voice") or VOICE[who]
         st = FT.strict_set(toks) | {j for j, t in enumerate(toks) if FT.bare(t) in AMBIG}
         hd = FT.hard_set(toks)
         # every variant is checked twice on the audio that ships: the pronunciation listener AND the pause audit
         # (no audible gap inside a phrase, fs_pause_audit). The first variant that passes both is shipped.
-        tried = []
+        tried = []; heard_f = {}
         def attempt(tag, gap, lv, protect=()):
             tw = raw.replace(".wav", f"_{tag}.wav")
             wv, cut = P.tighten(raw, tw, [list(x) for x in words], text, beats=script_beats(text), min_gap=gap,
                                 protect=protect)
             if lv:
                 lw = raw.replace(".wav", "_livetmp.wav"); P.liven(tw, lw, who); os.replace(lw, tw)
-            nb, rep = check_line(tg, phones(tw), st, hd)
+            nb, rep, _ph = FT.full_check(tw, tg, st, hd, cons, brk, voice)
             pz = PA.audit_line(tw, wv, text, beats=script_beats(text))
+            if nb == 0 and not pz:                    # the careful listener hears the SHIPPED audio too: trimming must
+                hf = FT.hear(wm, tw)                  # never clip or blur a word (Dec 7: B18 shipped without its first
+                uh, sc = FT.unheard(text, hf), FT.wscore(text, hf)   # two words under the old small listener)
+                heard_f[tw] = (hf, uh, sc)
+                if uh or sc > WGOOD:
+                    rep = rep + [(-1, "listener", f"not heard: {uh} ({sc:.2f})")]
+                    nb = 1
             tried.append((nb, tag, tw, wv, cut, rep, pz))
             return nb == 0 and not pz
         ok = attempt("live", 0.12, True) or attempt("tight", 0.12, False)
@@ -148,15 +157,25 @@ def run(key):
         if not ok:
             # last resort: the untouched take (the one the listener passed while recording), re-checked as shipped.
             tw = raw.replace(".wav", "_raw.wav"); shutil.copyfile(raw, tw)
-            nb, rep = check_line(tg, phones(tw), st, hd)
+            words = P.ensure_beats(tw, [list(x) for x in words], script_beats(text))   # pauses after ؟ . ! … still
+            nb, rep, _ph = FT.full_check(tw, tg, st, hd, cons, brk, voice)
+            hf = FT.hear(wm, tw); heard_f[tw] = (hf, FT.unheard(text, hf), FT.wscore(text, hf))
+            if heard_f[tw][1] or heard_f[tw][2] > WGOOD:
+                nb += 1; rep = rep + [(-1, "listener", f"not heard: {heard_f[tw][1]} ({heard_f[tw][2]:.2f})")]
             tried.append((nb, "raw", tw, [list(x) for x in words], 0.0, rep, PA.audit_line(tw, words, text, beats=script_beats(text))))
         good = [t for t in tried if t[0] == 0 and not t[6]]
         nb, tag, final, words, cut, rep, pz = good[0] if good else min(tried, key=lambda x: (x[0], len(x[6])))
         m["raw_wav"] = raw; m["wav"] = final; m["dur"] = round(sf.info(final).duration, 3)
         m["lively_post"] = tag.endswith("live"); m["flow"] = tag
         m["nbad_final"] = nb                                         # the gate re-checks what is actually shipped
+        m["heavy_final"] = FT.EMPH.VERSION                           # heavy letters checked on the shipped audio too
         m["bad_final"] = [(w, y) for _i, w, y in rep]
         m["pauses_final"] = pz                                       # audible in-phrase gaps left in the shipped audio
+        if final not in heard_f:
+            hf = FT.hear(wm, final); heard_f[final] = (hf, FT.unheard(text, hf), FT.wscore(text, hf))
+        m["heard_final"], m["unheard_final"], m["score_final"] = heard_f[final][0], heard_f[final][1], \
+            round(heard_f[final][2], 3)
+        m["listener_final"] = FT.LISTENER
         res.append(words)
         print(o["id"], f"cut {cut:.2f}s flow={tag} nbad={nb} pauses={len(pz)} |",
               " | ".join(f"{w}@{a:.2f}" for w, a, b in words), flush=True)

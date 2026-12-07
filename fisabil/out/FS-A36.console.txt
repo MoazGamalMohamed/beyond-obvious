@@ -1,0 +1,12 @@
+  [FS-A36] line 5: slip-prone word 'أسرع' (failed 62% of 32 takes) - consider rewording
+[FS-A36] check OK (6 lines)
+[FS-A36] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A36 8 0,1,2,3,4,5
+   line 0 E: vowels [[1, 'حَيَوَان', ['dropped A']]] | words 0.119 | lively 27.8 | 2.4s
+   line 1 P: vowels [[3, 'مَعَانَا', ['dropped A']]] | words 0.033 | lively 14.3 | 2.8s
+   line 2 P: vowels [[8, 'دِينَاصُور', ['dropped I']]] | words 0.16 | lively 17.4 | 4.38s
+   line 3 E: vowels OK | words 0.0 | lively 23.6 | 1.96s
+   line 4 P: vowels [[3, 'وِبِيْدُقّ', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 14.0 | 3.64s
+   line 5 E: vowels [[4, 'بِيْدُقّ', ['extra vowel A']]] | words 0.095 | lively 26.4 | 2.88s
+[FS-A36] lines [0, 1, 2, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A36 8 0,1,2,4,5

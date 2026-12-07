@@ -81,7 +81,77 @@ def lively_ref(speaker):
 
 
 # ------------------------------------------------------------------ pause tightening
-PUNCT_BEAT = {"،": 0.12, ",": 0.12, ".": 0.20, "؟": 0.20, "!": 0.18, "…": 0.30}
+PUNCT_BEAT = {"،": 0.15, ",": 0.15, ".": 0.34, "؟": 0.38, "!": 0.32, "…": 0.32}   # longest pause kept there
+# shortest pause a listener must HEAR after punctuation inside a line (moaz, Dec 7: "after a question or a complete
+# sentence we need a pause, to feel more natural"); a shorter natural gap is lengthened with silence
+PUNCT_MIN = {"،": 0.08, ",": 0.08, ".": 0.28, "؟": 0.30, "!": 0.26, "…": 0.24}
+
+
+def _punct_after(word):
+    w = word.strip()
+    for p in ("…", "؟", "!", ".", "،", ","):
+        if w.endswith(p) or w.endswith(p + "!") or w.endswith(p + "؟"):
+            return p
+    return None
+
+
+def energy(a, sr):
+    hop = int(sr * 0.01)
+    fr = np.sqrt(np.convolve(a ** 2, np.ones(hop * 3) / (hop * 3), "same")[::hop])
+    return fr, max(1e-4, 0.06 * np.percentile(fr, 95))
+
+
+def boundary_silence(fr, thr, t_end, t_next, reach=0.15):
+    """longest silent run (start s, length s) near the boundary between two words (word times from the aligner
+    are only good to ~0.1 s, so look `reach` s either side); (at, 0) = quietest frame when nothing is silent."""
+    lo = max(0, int((min(t_end, t_next) - reach) * 100)); hi = min(len(fr) - 1, int((max(t_end, t_next) + reach) * 100))
+    if hi <= lo:
+        return t_end, 0.0
+    best, run = (0, lo), 0
+    for j, s_ in enumerate(fr[lo:hi] < thr):
+        run = run + 1 if s_ else 0
+        if run > best[0]:
+            best = (run, lo + j - run + 1)
+    if best[0]:
+        return best[1] * 0.01, best[0] * 0.01
+    return (lo + int(np.argmin(fr[lo:hi]))) * 0.01, 0.0
+
+
+def ensure_beats(wav, words, beats):
+    """lengthen the silence after punctuation INSIDE a line to at least PUNCT_MIN (zeros inserted in the middle of
+    the silence found at the word boundary, short fades). Returns new word times."""
+    a, sr = sf.read(wav); a = a.mean(1) if a.ndim > 1 else a
+    a = a.astype(np.float32)
+    fr, thr = energy(a, sr)
+    ins = []                                                     # (time, seconds, boundary index)
+    for k in range(len(words) - 1):
+        p = _punct_after(beats[k] if beats and k < len(beats) else words[k][0])
+        if p is None:
+            continue
+        s0, have = boundary_silence(fr, thr, words[k][2], words[k + 1][1])
+        need = PUNCT_MIN[p] - have
+        if need > 0.01:
+            ins.append((s0 + have / 2, need, k))
+    if not ins:
+        return words
+    out, pos, fade = [], 0, int(sr * 0.006)
+    for at, need, _k in sorted(ins):
+        c = int(at * sr)
+        seg = a[pos:c].copy()
+        if len(seg) > fade:
+            seg[-fade:] *= np.linspace(1, 0, fade)
+        out += [seg, np.zeros(int(need * sr), np.float32)]
+        pos = c
+    tail = a[pos:].copy()
+    if len(tail) > fade:
+        tail[:fade] *= np.linspace(0, 1, fade)
+    out.append(tail)
+    sf.write(wav, np.concatenate(out), sr)
+    new = []
+    for j, (w, t0, t1) in enumerate(words):
+        sh = sum(n for _at, n, k in ins if k < j)                # every word after the boundary moves
+        new.append([w, round(t0 + sh, 3), round(t1 + sh, 3)])
+    return new
 
 
 def _beat_after(word):
@@ -131,7 +201,8 @@ def tighten(wav_in, wav_out, words, text, beats=None, min_gap=0.12, protect=()):
             mid = (s0 + s1) / 2
             cuts.append((mid - allow / 2, mid + allow / 2, s0, s1))
     if not cuts:
-        sf.write(wav_out, a, sr); return _finish_tighten(wav_out, words, [])
+        sf.write(wav_out, a, sr); nw, cut = _finish_tighten(wav_out, words, [])
+        return ensure_beats(wav_out, nw, beats), cut
     out = []; pos = 0; removed = []; fade = int(sr * 0.008)
     for keep_a, keep_b, s0, s1 in cuts:
         # keep audio up to s0 + allow/2, drop the middle of the silence, resume at s1 - allow/2
@@ -148,7 +219,8 @@ def tighten(wav_in, wav_out, words, text, beats=None, min_gap=0.12, protect=()):
     out.append(tail)
     b = np.concatenate(out)
     sf.write(wav_out, b, sr)
-    return _finish_tighten(wav_out, words, removed)
+    nw, cut = _finish_tighten(wav_out, words, removed)
+    return ensure_beats(wav_out, nw, beats), cut
 
 
 def _finish_tighten(wav_out, words, removed):

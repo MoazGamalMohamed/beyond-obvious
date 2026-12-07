@@ -1,24 +1,8 @@
 [FS-A10] check OK (6 lines)
-[FS-A10] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A10 8 2
-   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
-   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.84s
-   line 2 E: vowels OK | words 0.195 | lively 23.9 | 2.04s
-   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
-   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-  $ fs_words.py FS-A10
-[FS-A10] lines [3] keep an audible pause inside a sentence after trimming -> new takes
-  $ fisabil_vo.py FS-A10 8 3
-   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.0s
-   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.62s
-   line 2 E: vowels OK | words 0.195 | lively 23.9 | 1.9s
-   line 3 P: vowels OK | words 0.089 | lively 16.7 | 3.99s
-   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.06s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.56s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39027.91it/s]
   $ fs_words.py FS-A10
   $ fs_story.py FS-A10 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A10/FS-A10.mp4
   $ fs_story.py FS-A10 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A10/cover.png
   $ fs_story.py FS-A10 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A10/qa_sheet.png
-[FS-A10] QA: 19.2s, -14.9 LUFS
-[FS-A10] done in 21.5 min
+[FS-A10] QA: 20.0s, -14.7 LUFS
+[FS-A10] done in 5.3 min

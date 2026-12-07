@@ -1,0 +1,50 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 44/313 [00:00<00:00, 438.76it/s]Loading weights:  42%|████▏     | 131/313 [00:00<00:00, 438.69it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 913.98it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7168.75it/s]
+[0] E/Mariam: آه يا دماغي! الآيس كريم ده كان غلطة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30034.20it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=26.0
+     take 2: bad=2 [('آه', ['A->O']), ('دِمَاغِي', ['dropped I'])] whisper=0.000 unheard=[] lively=23.0
+     take 3: bad=3 [('آه', ['A->O']), ('دِمَاغِي', ['dropped I']), ('الآيْس', ['dropped A'])] whisper=0.000 unheard=[] lively=23.8
+     take 4: bad=2 [('دِمَاغِي', ['dropped I']), ('كِرِيم', ['I->E'])] whisper=0.000 unheard=[] lively=19.0
+     take 5: bad=0 [] whisper=0.222 unheard=['دماغي'] lively=20.0
+     take 6: bad=2 [('آه', ['A->O']), ('دِمَاغِي', ['dropped I'])] whisper=0.000 unheard=[] lively=25.0
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=18.4
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: آه يَا دِمَاغِي! الآيْس كِرِيم دَه كَان غَلْطَة!
+      heard: اه يا دماغي الايس كريم ده كان غلطة
+      phones: a j a d i m eː v iː e l aɪ s k r iː n d ɛ k a n r a l t a
+[1] P/Mohammed: البرد لمس سقف البق… فالعروق اتقفلت واتفتحت بسرعة.
+     take 1: bad=2 [('فَالعُرُوق', ['U->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.022 unheard=[] lively=16.5
+     take 2: bad=3 [('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('فَالعُرُوق', ['U->A (unclear)']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.087 unheard=[] lively=18.4
+     take 3: bad=3 [('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']), ('وِاتْفَتَحِت', ['dropped A', 'dropped I*', 'extra vowel e'])] whisper=0.022 unheard=[] lively=27.9
+     take 4: bad=5 [('سَقْف', ['MSA q (Egyptian says a glottal stop)']), ('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']), ('وِاتْفَتَحِت', ['dropped A', 'dropped I*', 'extra vowel I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=18.4
+     take 5: bad=3 [('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('فَالعُرُوق', ['U->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.022 unheard=[] lively=20.1
+     take 6: bad=2 [('فَالعُرُوق', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('وِاتْفَتَحِت', ['dropped I*', 'extra vowel e'])] whisper=0.022 unheard=[] lively=16.0
+     take 7: bad=3 [('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('فَالعُرُوق', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=18.5
+     take 8: bad=3 [('البُقّ', ['MSA q (Egyptian says a glottal stop)']), ('اِتْقَفَلِت', ['I->U', 'MSA q (Egyptian says a glottal stop)']), ('وِاتْفَتَحِت', ['dropped A', 'dropped I*', 'extra vowel e'])] whisper=0.022 unheard=[] lively=19.5
+   => BEST bad=2 [(4, 'فَالعُرُوق', ['U->A (unclear)']), (7, 'بِسُرْعَة', ['I->U (unclear)'])] whisper=0.022 (8 takes)  <-- CHECK
+      say: البَرْد لَمَس سَقْف البُقّ. فَالعُرُوق اِتْقَفَلِت وِاتْفَتَحِت بِسُرْعَة.
+      heard: البرد لمس سقف البق فالعروق اتقفلت وتفتحت بسرعة
+      phones: e l b a r d i l e m a s s e f u l b u f a l a r uː i t a f a l i t u t f ɛ t a ħ e d b u s u r aː
+[2] P/Mohammed: والمخ بيفهمها غلط… كأنه وجع في الدماغ.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=12.5
+     take 2: bad=1 [('بِيِفْهَمْهَا', ['A->O'])] whisper=0.000 unheard=[] lively=13.8
+     take 3: bad=2 [('كَإِنُّه', ['U->W (vowel heard as consonant)', 'extra vowel E']), ('الدِّمَاغ', ['dropped A*'])] whisper=0.028 unheard=[] lively=13.7
+     take 4: bad=1 [('الدِّمَاغ', ['dropped I'])] whisper=0.000 unheard=[] lively=13.1
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: وِالمُخّ بيفهمها غلط. كأنه وجع فِي الدِّمَاغ.
+      heard: والمخ بيفهمها غلط كأنه وجع في الدماغ
+      phones: w u l m ʊ x ə b iː f h a m h a r ɔ l ɔ t k ɛ ɪ n n uː a ɡ a f ɪ d d i m eː x
+[3] E/Mariam: طب أعمل إيه؟ مش قادرة!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=19.7
+     take 2: bad=1 [('أَعْمِل', ['dropped A'])] whisper=0.000 unheard=[] lively=20.2
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.0
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: طَب أعمل إِيه؟ مِش قَادْرَة!
+      heard: طب اعمل ايه؟ مش قادرة
+      phones: t ɔ b a m i l i m i s ɔ d r a
+[4] P/Mohammed: حطي لسانِك على سقف بُقِك… هيدفيه بسرعة.
+     take 1: bad=1 [('هَيْدَفِّيه', ['extra vowel I'])] whisper=0.059 unheard=[] lively=14.4
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=16.6

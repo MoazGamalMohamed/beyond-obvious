@@ -48,6 +48,20 @@ def check(code):
     for i, (_, t, o) in enumerate(ep["lines"]):
         probs += [f"line {i}: {p}" for p in MS.lint(t) + MS.lint(o.get("cap", ""))]
         probs += [f"line {i}: no verified Egyptian entry for '{w}'" for w in FT.missing_words(t)]
+        for tok in t.split():                # a feminine -ik written with kasra must have its own entry,
+            tok = "".join(ch for ch in tok if "\u0600" <= ch <= "\u06ff")   # never fall back to the masc -ak one
+            if tok.endswith("\u0650\u0643") and "\u0650\u0643" not in FT.lex_key(tok):
+                probs.append(f"line {i}: feminine '{tok}' would be voiced as masculine '{FT.lex_key(tok)}' (add a kasra entry)")
+        import eg_context as EC          # construct state must be decided by hand for every ة-word + next word pair
+        for h, n in EC.undecided(t):
+            probs.append(f"line {i}: decide «{h} {n}»: construct (taa said, -it) -> eg_context.CONSTRUCT, "
+                         f"or plain (-a) -> eg_context.PLAIN")
+        import eg_ref                   # every word's vowels against native Egyptian speech (moaz: compare with
+        from eg_lexicon import LEX      # the known Egyptian Arabic): a clear disagreement must be fixed or reviewed
+        for k, mine, ex, d in eg_ref.check_words([FT.lex_key(x) for x in FT.TOK.findall(t)], LEX):
+            probs.append(f"line {i}: «{mine}» differs from native Egyptian speech {ex} at "
+                         + ", ".join(f"{l}: ours {a}, natives {b} ({n}/{m})" for l, a, b, n, m in d)
+                         + " -> fix eg_lexicon, or add the word to eg_ref.REVIEWED with the reason")
     for x in [mod.HEADER] + list(mod.SCREEN_TEXT):
         probs += [f"screen '{x}': {p}" for p in MS.lint(x)]
     if len(mod.SHOTS) != len(ep["lines"]) or len(mod.TRANS) != len(ep["lines"]):
@@ -71,6 +85,10 @@ def check(code):
         except Exception as e:
             print("  (analyzer proposals unavailable:", e, ")")
         raise SystemExit(f"[{code}] NOT READY:\n  " + "\n  ".join(probs))
+    try:                                       # keep the corrections document in step with the rules
+        import fs_corrections_doc; fs_corrections_doc.write()
+    except Exception as e:
+        print("  (corrections document not rebuilt:", e, ")")
     print(f"[{code}] check OK ({len(ep['lines'])} lines)")
 
 
@@ -99,6 +117,8 @@ def pack(code):
         desc += "\n" + fs_auto.EMOJI_CREDIT
     pub = dict(code=code, title=ep["title"], description=desc, pinned_comment=mod.PIN, made_for_kids=False,
                language="ar-EG", file=code + ".mp4", cover="cover.png")
+    if hasattr(mod, "BEATS"):
+        pub["render"] = fs_auto.RENDER_VERSION
     json.dump(pub, open(os.path.join(out, "publish.json"), "w"), ensure_ascii=False, indent=1)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
@@ -149,35 +169,63 @@ def rescore(code):
         toks = FT.TOK.findall(m["text"])
         if FT.missing_words(m["text"]) or not m.get("phones"):
             continue
-        tg = [FT.LEX[FT.lex_key(t)][0] for t in toks]
+        _t, tg, cons, brk = FT.line_targets(m["text"])
         st = FT.strict_set(toks) | FT.hard_set(toks)
-        nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks))
+        nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks), cons, brk)
+        if FT.heavy_words(m["text"]):            # heavy letters (eg_emph) need the audio of the take itself
+            raw = m.get("raw_wav", m["wav"])
+            raw = raw if os.path.exists(raw) else os.path.join(HERE, "vo", os.path.basename(raw))
+            if os.path.exists(raw):
+                nb, rep, _ph = FT.full_check(raw, tg, st, FT.hard_set(toks), cons, brk, m.get("voice"))
+                m["heavy"] = FT.EMPH.VERSION
         if nb != m["nbad"]:
             print(f"   rescore line {m['i']}: {m['nbad']} -> {nb} {[(w, y) for _i, w, y in rep]}")
         m["nbad"], m["bad"] = nb, rep
+        if m.get("listener") != FT.LISTENER and os.path.exists(m.get("raw_wav", m["wav"])):
+            # a take heard by an older listener: hear the SAME take again with the careful one (no new audio)
+            global _WM
+            if _WM is None:
+                _WM = FT.load_listener()
+            m["heard"] = FT.hear(_WM, m.get("raw_wav", m["wav"])); m["listener"] = FT.LISTENER
+            print(f"   re-listen line {m['i']} ({FT.LISTENER}): {m['heard']}")
         if m.get("heard") is not None:                 # word check: re-score what Whisper heard with the current scorer
             ws = round(FT.wscore(m["text"], m["heard"]), 3)
             if ws != m.get("score"):
                 print(f"   rescore line {m['i']} words: {m.get('score')} -> {ws}")
             m["score"] = ws
+            m["unheard"] = FT.unheard(m["text"], m["heard"])
+            if m["unheard"]:
+                print(f"   line {m['i']}: not heard {m['unheard']}")
     json.dump(meta, open(js, "w"), ensure_ascii=False, indent=1)
+
+
+_WM = None
 
 
 def gate_pre_words(code):
     """gate before fs_words (tightening not run yet): ignore only the 'final audio not verified' reason."""
     return {i: r for i, r in gate(code).items()
-            if not r.startswith("final (tightened") and not r.startswith("pronunciation after tightening")}
+            if not r.startswith("final") and not r.startswith("pronunciation after tightening")
+            and not r.startswith("pause problem")}         # pauses are redone by fs_words first, takes only if still bad
+
+
+POST_FAIL = ("pause problem", "pronunciation after tightening", "final audio:")
 
 
 def words_and_pauses(code, takes, log):
-    """word times + trimming; a line whose shipped audio still has an audible gap inside a sentence gets new takes
-    right away (the pause audit is part of the gate, so it would refuse the render anyway)."""
+    """word times + trimming; a line whose SHIPPED audio fails (an audible gap inside a sentence, a vowel or word the
+    checks no longer hear after trimming) gets new takes right away, up to two rounds (Dec 7: such lines used to keep
+    the same take forever, because only lines failing on the raw take were re-recorded)."""
     sh(PY + ["fs_words.py", code], log)
-    pz = sorted(i for i, r in gate(code).items() if r.startswith("audible pause"))
-    if pz:
-        print(f"[{code}] lines {pz} keep an audible pause inside a sentence after trimming -> new takes")
-        voice_lines(code, pz, takes, log)
-        sh(PY + ["fs_words.py", code], log)
+    for _rnd in range(2):
+        pz = sorted(i for i, r in gate(code).items() if r.startswith(POST_FAIL))
+        if not pz:
+            return
+        print(f"[{code}] lines {pz} fail on the shipped (trimmed) audio -> new takes")
+        try:
+            voice_lines(code, pz, takes, log)
+        finally:
+            sh(PY + ["fs_words.py", code], log)
 
 
 def make(code, what="all", takes=8):
@@ -192,6 +240,15 @@ def make(code, what="all", takes=8):
     if what in ("all", "voice"):
         voice_lines(code, None, takes, log)
         words_and_pauses(code, takes, log)
+    if what == "rerender":                          # layout change only: same verified audio, new video
+        g = gate(code)
+        if g:
+            raise SystemExit(f"[{code}] REFUSING TO RE-RENDER (gate): " + "; ".join(f"line {i}: {r}" for i, r in sorted(g.items())))
+        what = "render"
+    elif what == "render":                          # takes made under an older listener: hear them again, then
+        rescore(code)                               # re-run the trimming + final listen if the shipped audio lacks it
+        if any(r.startswith("final") for r in gate(code).values()):
+            words_and_pauses(code, takes, log)
     if what == "fix":                               # FAST PATH: re-voice only the lines the gate rejects
         rescore(code)                               # a listener refinement never needs new takes
         todo = sorted(gate_pre_words(code))

@@ -1,40 +1,16 @@
 [FS-B19] check OK (6 lines)
-[FS-B19] re-voicing only lines [1, 2, 4]
-  $ fisabil_vo.py FS-B19 8 1,2,4
-   line 0 E: vowels OK | words 0.238 | lively 21.4 | 2.12s
-   line 1 P: vowels OK | words 0.196 | lively 14.7 | 2.88s
-   line 2 P: vowels OK | words 0.31 | lively 13.1 | 4.32s
-   line 3 E: vowels OK | words 0.045 | lively 14.4 | 1.96s
-   line 4 P: vowels [[5, 'المُنَبِّه', ['I->O (unclear)']], [9, 'سَبَقُه', ['MSA q (Egyptian says a glottal stop)']]] | words 0.147 | lively 16.2 | 4.96s
-   line 5 E: vowels OK | words 0.105 | lively 16.7 | 3.2s
-[FS-B19] lines [2, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B19 8 2,4
-   line 0 E: vowels OK | words 0.238 | lively 21.4 | 2.12s
-   line 1 P: vowels OK | words 0.196 | lively 14.7 | 2.88s
-   line 2 P: vowels OK | words 0.059 | lively 15.1 | 4.36s
-   line 3 E: vowels OK | words 0.045 | lively 14.4 | 1.96s
-   line 4 P: vowels [[5, 'المُنَبِّه', ['I->U (unclear)']]] | words 0.018 | lively 18.8 | 4.96s
-   line 5 E: vowels OK | words 0.105 | lively 16.7 | 3.2s
-[FS-B19] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-B19 8 4
-   line 0 E: vowels OK | words 0.238 | lively 21.4 | 2.12s
-   line 1 P: vowels OK | words 0.196 | lively 14.7 | 2.88s
-   line 2 P: vowels OK | words 0.059 | lively 15.1 | 4.36s
-   line 3 E: vowels OK | words 0.045 | lively 14.4 | 1.96s
-   line 4 P: vowels OK | words 0.11 | lively 13.9 | 4.96s
-   line 5 E: vowels OK | words 0.105 | lively 16.7 | 3.2s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34204.97it/s]
+   re-listen line 0 (large-v3-turbo): بصح قبل المنبب دقيقة كل يوم
+   rescore line 0 words: 0.238 -> 0.103
+   re-listen line 1 (large-v3-turbo): جسمك فيه ساعة حفظة معادك كل يوم
+   rescore line 1 words: 0.196 -> 0.061
+   re-listen line 2 (large-v3-turbo): وانت لسه نايم بيطلع هرمون اسمه الكورتيزول يجهز جسمك
+   rescore line 2 words: 0.059 -> 0.0
+   re-listen line 3 (large-v3-turbo): طب جسمي عرف الساعة كام
+   rescore line 3 words: 0.045 -> 0.0
+   re-listen line 4 (large-v3-turbo): في تجربة ناس عرفوا ان المنبه هيرن بدري فجسمهم سبقوا بساعة
+   rescore line 4 words: 0.109 -> 0.0
+   re-listen line 5 (large-v3-turbo): يعني جسمي عنده منبه وأنا دفع فلوس في المنبه ده
+   rescore line 5 words: 0.105 -> 0.085
   $ fs_words.py FS-B19
-[FS-B19] lines [4] keep an audible pause inside a sentence after trimming -> new takes
-  $ fisabil_vo.py FS-B19 8 4
-   line 0 E: vowels OK | words 0.238 | lively 21.4 | 2.12s
-   line 1 P: vowels OK | words 0.196 | lively 14.7 | 2.58s
-   line 2 P: vowels OK | words 0.059 | lively 15.1 | 3.98s
-   line 3 E: vowels OK | words 0.045 | lively 14.4 | 1.96s
-   line 4 P: vowels OK | words 0.109 | lively 16.4 | 4.81s
-   line 5 E: vowels OK | words 0.105 | lively 16.7 | 3.05s
-  $ fs_words.py FS-B19
-  $ fs_story.py FS-B19 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B19/FS-B19.mp4
-  $ fs_story.py FS-B19 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B19/cover.png
-  $ fs_story.py FS-B19 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B19/qa_sheet.png
-[FS-B19] QA: 20.1s, -14.4 LUFS
-[FS-B19] done in 81.4 min
+[FS-B19] REFUSING TO RENDER: line 0: pronunciation after tightening: [['المُنَبِّه', ['extra vowel A']]]

@@ -1,23 +1,30 @@
 [FS-B04] check OK (6 lines)
-[FS-B04] re-voicing only lines [1, 4, 5]
-  $ fisabil_vo.py FS-B04 8 1,4,5
-   line 0 E: vowels OK | words 0.203 | lively 18.6 | 2.79s
-   line 1 P: vowels OK | words 0.062 | lively 17.8 | 1.85s
-   line 2 P: vowels OK | words 0.195 | lively 14.8 | 5.18s
-   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.7s
-   line 4 P: vowels [[10, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.054 | lively 16.4 | 4.75s
-   line 5 E: vowels OK | words 0.154 | lively 21.5 | 3.3s
-[FS-B04] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-B04 8 4
-   line 0 E: vowels OK | words 0.203 | lively 18.6 | 2.79s
-   line 1 P: vowels OK | words 0.062 | lively 17.8 | 1.85s
-   line 2 P: vowels OK | words 0.195 | lively 14.8 | 5.18s
-   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.7s
-   line 4 P: vowels OK | words 0.036 | lively 13.6 | 4.83s
-   line 5 E: vowels OK | words 0.154 | lively 21.5 | 3.3s
-  $ fs_words.py FS-B04
-  $ fs_story.py FS-B04 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B04/FS-B04.mp4
-  $ fs_story.py FS-B04 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B04/cover.png
-  $ fs_story.py FS-B04 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B04/qa_sheet.png
-[FS-B04] QA: 19.6s, -14.3 LUFS
-[FS-B04] done in 38.4 min
+   rescore line 0: 0 -> 1 [('المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])]
+   rescore line 2: 0 -> 1 [('بِيِخْبَط', ['I->U (unclear)', 'A->U'])]
+   rescore line 4: 0 -> 1 [('الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])]
+[FS-B04] re-voicing only lines [0, 2, 4]
+  $ fisabil_vo.py FS-B04 8 0,2,4
+   line 0 E: vowels [[5, 'المَفْرُوض', ['article il- not said (ال dropped)']]] | words 0.026 | lively 20.4 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 17.8 | 1.65s
+   line 2 P: vowels OK | words 0.1 | lively 14.4 | 5.37s
+   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.19s
+   line 4 P: vowels [[0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']]] | words 0.036 | lively 17.6 | 4.92s
+   line 5 E: vowels OK | words 0.133 | lively 21.5 | 3.14s
+[FS-B04] lines [0, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B04 8 0,4
+   line 0 E: vowels [[5, 'المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.152 | lively 20.4 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 17.8 | 1.65s
+   line 2 P: vowels OK | words 0.1 | lively 14.4 | 5.37s
+   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.19s
+   line 4 P: vowels [[0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']], [10, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.036 | lively 16.9 | 4.92s
+   line 5 E: vowels OK | words 0.133 | lively 21.5 | 3.14s
+[FS-B04] lines [0, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B04 8 0,4
+   line 0 E: vowels [[5, 'المَفْرُوض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.152 | lively 22.8 | 2.63s
+   line 1 P: vowels OK | words 0.0 | lively 17.8 | 1.65s
+   line 2 P: vowels OK | words 0.1 | lively 14.4 | 5.37s
+   line 3 E: vowels OK | words 0.067 | lively 27.1 | 1.19s
+   line 4 P: vowels [[0, 'الشَّمْس', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']]] | words 0.018 | lively 16.6 | 4.92s
+   line 5 E: vowels OK | words 0.133 | lively 21.5 | 3.14s
+[FS-B04] lines [0, 4] not clean yet -> stop
+[FS-B04] lines [0, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B04 fix

@@ -127,3 +127,57 @@ loading VoiceTut + Whisper + phoneme model...
       heard: مش هنمتاني النوم ده تضيع وقت
       phones: m i ʃ a n a m t eː n i ʔ i n n u m d a t a d j a w a t
 TOTAL dur 18.74 s | lines with vowel issues: 1 | worst whisper 0.217
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7424.34it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5910.41it/s]
+[0] E/Mariam: مش هنام تاني… النوم ده وقت ضايع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24623.53it/s]
+     take 1: bad=2 [('تَانِي', ['A->I']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.210 unheard=['هنام'] lively=25.8
+     take 2: bad=4 [('مِش', ['dropped I']), ('تَانِي', ['dropped A']), ('النُّوم', ['article il- not said (ال dropped)']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.283 unheard=['هنام'] lively=25.2
+     take 3: bad=0 [] whisper=0.210 unheard=['دايع'] lively=26.4
+     take 4: bad=2 [('مِش', ['dropped I']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=23.7
+     take 5: bad=3 [('مِش', ['dropped I']), ('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.210 unheard=['هنام'] lively=16.3
+     take 6: bad=4 [('مِش', ['dropped I']), ('النُّوم', ['article il- not said (ال dropped)']), ('دَه', ['dropped A']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.5
+     take 7: bad=2 [('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.6
+     take 8: bad=2 [('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.033 unheard=[] lively=24.0
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: مِش هَنَام تَانِي. النُّوم ده وقت ضَايِع!
+      heard: مش هنام تاني النوم ده وقت ضي
+      phones: m i ʃ h a n a m t eː n i ʔ ə n u n d a w a t d a j
+TOTAL dur 18.77 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6764.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5982.75it/s]
+[0] E/Mariam: مش هنام تاني… النوم ده وقت ضايع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33550.63it/s]
+     take 1: bad=2 [('النُّوم', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=20.6
+     take 2: bad=2 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=26.1
+     take 3: bad=2 [('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=21.3
+     take 4: bad=1 [('ضَايِع', ['I->A (unclear)'])] whisper=0.210 unheard=['النوم'] lively=22.7
+     take 5: bad=2 [('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.033 unheard=[] lively=22.8
+     take 6: bad=2 [('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=20.2
+     take 7: bad=2 [('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=20.8
+     take 8: bad=1 [('ضَايِع', ['I->A (unclear)'])] whisper=0.210 unheard=['النوم'] lively=22.4
+   => BEST bad=1 [(6, 'ضَايِع', ['I->A (unclear)'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: مِش هَنَام تَانِي. النُّوم دَه وَقْت ضَايِع!
+      heard: مش هنام تاني إنهم ده وقت ضايع
+      phones: m i ʃ h a n a m t eː n i i n n u m d a w t u d aː j a
+TOTAL dur 18.76 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6282.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5942.41it/s]
+[0] E/Mariam: مش هنام تاني… النوم ده وقت ضايع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33882.39it/s]
+     take 1: bad=5 [('مِش', ['dropped I']), ('تَانِي', ['A->I']), ('النُّوم', ['article il- not said (ال dropped)']), ('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.210 unheard=['هنام'] lively=28.6
+     take 2: bad=4 [('مِش', ['dropped I']), ('تَانِي', ['dropped A']), ('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.383 unheard=['هنام', 'تاني'] lively=25.8
+     take 3: bad=2 [('مِش', ['dropped I']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.210 unheard=['النوم'] lively=26.3
+     take 4: bad=1 [('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=23.0
+     take 5: bad=1 [('ضَايِع', ['I->A (unclear)'])] whisper=0.210 unheard=['النوم'] lively=18.4
+     take 6: bad=1 [('ضَايِع', ['I->A (unclear)'])] whisper=0.283 unheard=['هنام', 'النوم'] lively=17.3
+     take 7: bad=2 [('دَه', ['A->O']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=26.9
+     take 8: bad=2 [('مِش', ['dropped I']), ('ضَايِع', ['I->A (unclear)'])] whisper=0.350 unheard=['هنام', 'دايع'] lively=22.8
+   => BEST bad=1 [(6, 'ضَايِع', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: مِش هنام تَانِي. النُّوم ده وقت ضايع!
+      heard: مش هنام تاني النوم ده وقت ضايع
+      phones: m ə ʃ h a n ɛ m t eː n i ə n n u m d a w a t d ɔ j a
+TOTAL dur 18.77 s | lines with vowel issues: 1 | worst whisper 0.077

@@ -1,0 +1,76 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14165.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5366.59it/s]
+[0] E/Mariam: حطيت الصَّدَفَة على ودني… سامعة البحر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14803.34it/s]
+     take 1: bad=0 [] whisper=0.122 unheard=[] lively=25.9
+     take 2: bad=2 [('الصَّدَفَة', ['dropped A*']), ('عَلَى', ['dropped A'])] whisper=0.154 unheard=[] lively=17.4
+     take 3: bad=1 [('عَلَى', ['dropped A'])] whisper=0.154 unheard=[] lively=23.7
+     take 4: bad=0 [] whisper=0.122 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.122 (4 takes)
+      say: حَطِّيت الصَّدَفَة عَلَى وِدْنِي. سَامْعَة البَحْر!
+      heard: حطيت الصدفة على ودني سمع البحر
+      phones: x a t i t s s a d a f aː l a w i d n iː s e m a l b a ħ r
+[1] P/Mohammed: لأ، مش البحر… ده صوت الأوضة اللي إنتي فيها.
+     take 1: bad=0 [] whisper=0.026 unheard=[] lively=13.4
+     take 2: bad=0 [] whisper=0.026 unheard=[] lively=12.7
+   => BEST bad=0 [] whisper=0.026 (2 takes)
+      say: لَأ، مِش البَحْر. دَه صُوت الأُوضَة اللِّي إِنْتِي فِيهَا.
+      heard: لا مش البحر ده صوت القوضة اللي انت فيها
+      phones: l a m i ʃ a l b a χ ɹ d aː s uː t ʔ uː d a l iː ʔ i n t i f iː h a
+[2] P/Mohammed: الصَّدَفَة بتمسك الدوشة اللي حواليكي… وتكبرها.
+     take 1: bad=0 [] whisper=0.026 unheard=[] lively=14.3
+     take 2: bad=0 [] whisper=0.137 unheard=[] lively=17.2
+   => BEST bad=0 [] whisper=0.137 (2 takes)
+      say: الصَّدَفَة بِتِمْسِك الدَّوْشَة اللِّي حَوَالِيكِي. وِتْكَبَّرْهَا.
+      heard: الصدفة بتمسك الدوشة الحواليك وتكبرها
+      phones: s oː d a f e b i t ɪ m s i k i d aʊ ʃ a l h a w a l iː k iː w y t k a b a r h a
+[3] E/Mariam: مستحيل! ده صوت موج بجد.
+     take 1: bad=0 [] whisper=0.238 unheard=['صوت', 'موج'] lively=15.8
+     take 2: bad=0 [] whisper=0.238 unheard=['صوت', 'موج'] lively=25.0
+     take 3: bad=0 [] whisper=0.714 unheard=['صوت', 'موج', 'بجد'] lively=19.0
+     take 4: bad=0 [] whisper=0.286 unheard=['صوت', 'موج'] lively=25.5
+     take 5: bad=0 [] whisper=0.238 unheard=['موج', 'بجد'] lively=16.7
+     take 6: bad=0 [] whisper=0.714 unheard=['صوت', 'موج', 'بجد'] lively=30.6
+     take 7: bad=0 [] whisper=0.048 unheard=[] lively=28.1
+     take 8: bad=0 [] whisper=0.714 unheard=['صوت', 'موج', 'بجد'] lively=27.1
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: مُسْتَحِيل! دَه صوت مُوج بجد.
+      heard: مستحيل ده صوت موك بجد
+      phones: m ʊ s t a x iː r d a s ʊ t m oː ɡ b ɪ ɡ a d
+[4] P/Mohammed: جربي كوباية فاضية… هتسمعي نَفْس الموج.
+     take 1: bad=2 [('كُبَّايَة', ['A->O']), ('هَتِسْمَعِي', ['dropped I*'])] whisper=0.059 unheard=[] lively=16.2
+     take 2: bad=0 [] whisper=0.148 unheard=[] lively=14.0
+     take 3: bad=1 [('هَتِسْمَعِي', ['dropped I*'])] whisper=0.207 unheard=[] lively=13.5
+     take 4: bad=1 [('فَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=15.1
+     take 5: bad=2 [('كُبَّايَة', ['A->O']), ('هَتِسْمَعِي', ['dropped I*'])] whisper=0.059 unheard=[] lively=13.1
+     take 6: bad=1 [('هَتِسْمَعِي', ['dropped I*'])] whisper=0.236 unheard=[] lively=15.6
+     take 7: bad=0 [] whisper=0.236 unheard=['كوبايه'] lively=14.3
+     take 8: bad=1 [('كُبَّايَة', ['A->O'])] whisper=0.059 unheard=[] lively=12.2
+   => BEST bad=0 [] whisper=0.148 (8 takes)
+      say: جَرَّبِي كوباية فَاضْيَة. هتسمعي نَفْس المُوج.
+      heard: جربي كبات فاضية هتسمعي نفس الموج
+      phones: ɡ ɔ r ɔ b i k ʊ b œ t f ɔ d i h a t ɪ s m ɛ n ə f s ə l m uː dʒ
+[5] E/Mariam: يا نهار! الكوباية فيها بحر هي كمان!
+     take 1: bad=3 [('نَهَار', ['dropped A*', 'dropped A*']), ('فِيهَا', ['interdental th/dh (not Egyptian)']), ('بَحْر', ['extra vowel A'])] whisper=0.503 unheard=['نهار'] lively=21.7
+     take 2: bad=2 [('نَهَار', ['dropped A*']), ('كَمَان', ['A->I'])] whisper=0.091 unheard=[] lively=24.1
+     take 3: bad=4 [('يَا', ['A->O']), ('الكُبَّايَة', ['interdental th/dh (not Egyptian)']), ('فِيهَا', ['I->J (vowel heard as consonant)']), ('كَمَان', ['dropped A'])] whisper=0.252 unheard=['الكوبايه'] lively=20.1
+     take 4: bad=0 [] whisper=0.030 unheard=[] lively=23.1
+     take 5: bad=1 [('فِيهَا', ['dropped I'])] whisper=0.352 unheard=['الكوبايه'] lively=19.0
+     take 6: bad=1 [('فِيهَا', ['I->J (vowel heard as consonant)'])] whisper=0.352 unheard=[] lively=21.7
+     take 7: bad=0 [] whisper=0.221 unheard=[] lively=20.3
+     take 8: bad=1 [('فِيهَا', ['interdental th/dh (not Egyptian)'])] whisper=0.030 unheard=[] lively=23.6
+   => BEST bad=0 [] whisper=0.03 (8 takes)
+      say: يَا نَهَار! الكوباية فيها بَحْر هِيَّ كَمَان!
+      heard: يا نهار الكباية فيها بحر هي كمان
+      phones: j a n a h aː ɹ i k u b a j a f iː b a ħ r j iː j a k a m eː n
+TOTAL dur 16.49 s | lines with vowel issues: 0 | worst whisper 0.148
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31730.81it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | حطيت@0.00 | الصَّدَفَة@0.50 | على@0.92 | ودني@1.02 | سامعة@1.30 | البحر!@1.72
+l1 cut 0.33s flow=live nbad=0 pauses=0 | لأ،@0.00 | مش@0.15 | البحر@0.36 | ده@0.74 | صوت@1.28 | الأوضة@1.60 | اللي@2.02 | إنتي@2.20 | فيها.@2.42
+l2 cut 0.21s flow=live nbad=0 pauses=0 | الصَّدَفَة@0.00 | بتمسك@0.77 | الدوشة@1.25 | اللي@1.63 | حواليكي@1.63 | وتكبرها.@2.07
+l3 cut 0.00s flow=live nbad=0 pauses=0 | مستحيل!@0.00 | ده@0.64 | صوت@0.90 | موج@1.06 | بجد.@1.30
+l4 cut 0.18s flow=live nbad=0 pauses=0 | جربي@0.00 | كوباية@0.39 | فاضية@0.69 | هتسمعي@1.05 | نَفْس@1.69 | الموج.@1.91
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.00 | نهار!@0.26 | الكوباية@0.60 | فيها@1.00 | بحر@1.20 | هي@1.48 | كمان!@1.60
+[FS/FS-B30] 17.11s 1026 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/FS-B30.mp4

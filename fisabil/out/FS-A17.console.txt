@@ -6,17 +6,41 @@
   [FS-A17] line 4: slip-prone word 'دقيقة' (failed 76% of 102 takes) - consider rewording
   [FS-A17] line 5: slip-prone word 'صفقة' (failed 62% of 24 takes) - consider rewording
 [FS-A17] check OK (6 lines)
-[FS-A17] re-voicing only lines [5]
-  $ fisabil_vo.py FS-A17 8 5
-   line 0 E: vowels OK | words 0.168 | lively 13.0 | 2.56s
-   line 1 P: vowels OK | words 0.0 | lively 15.6 | 3.95s
-   line 2 E: vowels OK | words 0.0 | lively 20.7 | 2.0s
-   line 3 P: vowels OK | words 0.12 | lively 14.6 | 4.37s
-   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.88s
-   line 5 E: vowels OK | words 0.13 | lively 23.2 | 3.08s
-  $ fs_words.py FS-A17
-  $ fs_story.py FS-A17 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4
-  $ fs_story.py FS-A17 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/cover.png
-  $ fs_story.py FS-A17 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/qa_sheet.png
-[FS-A17] QA: 20.7s, -14.2 LUFS
-[FS-A17] done in 14.2 min
+   rescore line 0: 0 -> 1 [('المَرِّيخ', ['A->I'])]
+   re-listen line 0 (large-v3-turbo): هعيش على المريخ وأعمل عيد ميلادي هناك
+   rescore line 0 words: 0.168 -> 0.0
+   rescore line 1: 0 -> 1 [('سَنِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])]
+   re-listen line 1 (large-v3-turbo): هتستنى كتير سنة المريخ تقريبا سنتين من سنيننا
+   re-listen line 2 (large-v3-turbo): يعني عيد ميلادي كل سنتين
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27748.24it/s]
+   re-listen line 3 (large-v3-turbo): بس هتنط أعلى بمراتين ونص عشان الجذبية هناك أضعف
+   rescore line 3 words: 0.12 -> 0.1
+   re-listen line 4 (large-v3-turbo): واليوم هناك أطول من يمنا بحوالي 40 دقيقة
+   re-listen line 5 (large-v3-turbo): يعني نوم أكتر وعيد ميلاد كل فين وفين صفقة حلوة
+   rescore line 5 words: 0.13 -> 0.0
+[FS-A17] re-voicing only lines [0, 1]
+  $ fisabil_vo.py FS-A17 8 0,1
+   line 0 E: vowels [[2, 'المَرِّيخ', ['interdental th/dh (not Egyptian)']]] | words 0.0 | lively 23.5 | 2.56s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.81s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.01s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.96s
+[FS-A17] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-A17 8 0
+   line 0 E: vowels [[3, 'وِأَعْمِل', ['dropped I*']], [4, 'عِيد', ['I->A (unclear)']]] | words 0.0 | lively 14.7 | 2.56s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.81s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.01s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.96s
+[FS-A17] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-A17 8 0
+   line 0 E: vowels [[0, 'هَعِيش', ['dropped I*']], [2, 'المَرِّيخ', ['interdental th/dh (not Egyptian)']]] | words 0.0 | lively 18.4 | 2.56s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.81s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.01s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.96s
+[FS-A17] lines [0] not clean yet -> stop
+[FS-A17] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A17 fix

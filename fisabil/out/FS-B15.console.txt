@@ -1,63 +1,47 @@
   [FS-B15] line 6: slip-prone word 'عيد' (failed 62% of 24 takes) - consider rewording
 [FS-B15] check OK (7 lines)
-[FS-B15] re-voicing only lines [2]
-  $ fisabil_vo.py FS-B15 8 2
-   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
-   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
-   line 2 P: vowels [[4, 'مِش', ['dropped I']]] | words 0.0 | lively 17.9 | 4.2s
-   line 3 P: vowels OK | words 0.111 | lively 14.8 | 2.06s
-   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
-   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
-   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
-[FS-B15] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B15 8 2
-   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
-   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
-   line 2 P: vowels [[4, 'مِش', ['dropped I']]] | words 0.064 | lively 16.7 | 3.9s
-   line 3 P: vowels OK | words 0.111 | lively 14.8 | 2.06s
-   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
-   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
-   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
-[FS-B15] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B15 8 2
-   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
-   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
-   line 2 P: vowels OK | words 0.0 | lively 16.9 | 4.04s
-   line 3 P: vowels OK | words 0.111 | lively 14.8 | 2.06s
-   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
-   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
-   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
-  $ fs_words.py FS-B15
-[FS-B15] lines [2] keep an audible pause inside a sentence after trimming -> new takes
-  $ fisabil_vo.py FS-B15 8 2
-   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
-   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
-   line 2 P: vowels [[2, 'العِيَال', ['I->A (unclear)']]] | words 0.0 | lively 17.1 | 4.05s
-   line 3 P: vowels OK | words 0.111 | lively 14.8 | 1.9s
-   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
-   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
-   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
-[FS-B15] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B15 8 2
-   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
-   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
-   line 2 P: vowels [[2, 'العِيَال', ['I->A (unclear)']]] | words 0.021 | lively 18.3 | 4.15s
-   line 3 P: vowels OK | words 0.111 | lively 14.8 | 1.9s
-   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
-   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
-   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
-[FS-B15] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B15 8 2
-   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
-   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
-   line 2 P: vowels OK | words 0.021 | lively 16.9 | 4.2s
-   line 3 P: vowels OK | words 0.111 | lively 14.8 | 1.9s
-   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
-   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
-   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
-  $ fs_words.py FS-B15
-  $ fs_story.py FS-B15 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/FS-B15.mp4
-  $ fs_story.py FS-B15 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/cover.png
-  $ fs_story.py FS-B15 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/qa_sheet.png
-[FS-B15] QA: 19.8s, -14.3 LUFS
-[FS-B15] done in 160.9 min
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33400.66it/s]
+   re-listen line 0 (large-v3-turbo): بلاش سكر للولاد هيتنططوا؟
+   rescore line 0 words: 0.095 -> 0.0
+   re-listen line 1 (large-v3-turbo): دي من أشهر الخرافات؟
+   rescore line 1 words: 0.053 -> 0.0
+   re-listen line 2 (large-v3-turbo): في التجارب العيال والأهالي مش عارفين مين خد سكر
+   rescore line 2 words: 0.021 -> 0.0
+   re-listen line 3 (large-v3-turbo): والنتيجة مفيش فرق في النشاط
+   rescore line 3 words: 0.111 -> 0.0
+   re-listen line 4 (large-v3-turbo): طب لي شايفهم بيتنططوا؟
+   rescore line 4 words: 0.238 -> 0.095
+   re-listen line 5 (large-v3-turbo): عشان الأهالي يفاكرين أن العيال خدت سكر فبيشوفوهم أشقى
+   rescore line 5 words: 0.038 -> 0.019
+   rescore line 6: 0 -> 3 [('السُّكَّر', ['dropped A*']), ('المُتَّهَم', ['article l not said (ال dropped)']), ('عِيد', ['dropped I*'])]
+   re-listen line 6 (large-v3-turbo): يعني المتهم مش السك المتهم عيد الميلاد
+   rescore line 6 words: 0.152 -> 0.026
+[FS-B15] re-voicing only lines [6]
+  $ fisabil_vo.py FS-B15 8 6
+   line 0 E: vowels OK | words 0.0 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.0 | lively 17.5 | 1.85s
+   line 2 P: vowels OK | words 0.0 | lively 16.9 | 3.52s
+   line 3 P: vowels OK | words 0.0 | lively 14.8 | 1.9s
+   line 4 E: vowels OK | words 0.095 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.019 | lively 16.1 | 4.13s
+   line 6 E: vowels [[4, 'المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']]] | words 0.0 | lively 22.9 | 2.72s
+[FS-B15] lines [6] not clean yet -> another round
+  $ fisabil_vo.py FS-B15 8 6
+   line 0 E: vowels OK | words 0.0 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.0 | lively 17.5 | 1.85s
+   line 2 P: vowels OK | words 0.0 | lively 16.9 | 3.52s
+   line 3 P: vowels OK | words 0.0 | lively 14.8 | 1.9s
+   line 4 E: vowels OK | words 0.095 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.019 | lively 16.1 | 4.13s
+   line 6 E: vowels [[1, 'المُتَّهَم', ['dropped A', 'article l not said (ال dropped)']], [6, 'المِيلَاد', ['article il- not said (ال dropped)']]] | words 0.051 | lively 23.5 | 2.72s
+[FS-B15] lines [6] not clean yet -> another round
+  $ fisabil_vo.py FS-B15 8 6
+   line 0 E: vowels OK | words 0.0 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.0 | lively 17.5 | 1.85s
+   line 2 P: vowels OK | words 0.0 | lively 16.9 | 3.52s
+   line 3 P: vowels OK | words 0.0 | lively 14.8 | 1.9s
+   line 4 E: vowels OK | words 0.095 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.019 | lively 16.1 | 4.13s
+   line 6 E: vowels [[4, 'المُتَّهَم', ['dropped A', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']], [5, 'عِيد', ['I->A (unclear)']]] | words 0.0 | lively 19.8 | 2.7s
+[FS-B15] lines [6] not clean yet -> stop
+[FS-B15] lines [6] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B15 fix
