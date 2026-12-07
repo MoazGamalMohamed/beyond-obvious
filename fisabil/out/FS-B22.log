@@ -340,3 +340,84 @@ l4 cut 0.60s flow=live nbad=0 pauses=0 | ابلع@0.00 | ريقك@0.21 | وام�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | اللبانة@0.32 | في@0.66 | الطيارة@0.76 | مش@1.34 | رفاهية!@1.46
 [FS/FS-B22] 18.51s 1110 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B22/FS-B22.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13008.62it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12336.60it/s]
+[0] E/Mariam: ودني اتسدت في الطيارة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34494.91it/s]
+     take 1: bad=0 [] whisper=0.390 unheard=['ودني', 'اتسدت'] lively=22.2
+     take 2: bad=0 [] whisper=0.290 unheard=['اتسدت'] lively=16.1
+     take 3: bad=1 [('وِدْنِي', ['extra vowel I'])] whisper=0.048 unheard=[] lively=19.3
+     take 4: bad=0 [] whisper=0.210 unheard=['اتسدت'] lively=18.1
+     take 5: bad=1 [('اِتْسَدِّت', ['extra vowel A'])] whisper=0.095 unheard=[] lively=16.6
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=20.7
+     take 7: bad=0 [] whisper=0.243 unheard=['اتسدت'] lively=16.7
+     take 8: bad=0 [] whisper=0.338 unheard=['اتسدت'] lively=18.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِدْنِي اِتْسَدِّت فِي الطَّيَّارَة!
+      heard: ودني اتسدت في الطيارة
+      phones: v i d ɲ iː i t s e d i t s y t[ a j ɔ r a
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+     take 1: bad=3 [('الضَّغْط', ['article il- not said (ال dropped)', 'extra vowel U']), ('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.049 unheard=[] lively=11.6
+     take 2: bad=3 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.073 unheard=[] lively=12.6
+     take 3: bad=3 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)', 'extra vowel e'])] whisper=0.024 unheard=[] lively=12.5
+     take 4: bad=2 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.024 unheard=[] lively=11.3
+     take 5: bad=3 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.024 unheard=[] lively=13.6
+     take 6: bad=4 [('وِدْنَك', ['-ak heard as -ek (gender)', 'extra vowel I']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)']), ('لِسَّه', ['A->U'])] whisper=0.073 unheard=[] lively=13.0
+     take 7: bad=4 [('بَرَّه', ['dropped A*']), ('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)', 'extra vowel e'])] whisper=0.024 unheard=[] lively=10.0
+     take 8: bad=3 [('بَرَّه', ['dropped A*']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ik (gender)'])] whisper=0.024 unheard=[] lively=11.3
+   => BEST bad=2 [(2, 'وِدْنَك', ['-ak heard as -ek (gender)']), (5, 'وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: الضغط بَرَّه ودنك نِزِل. وِجُوَّه ودنك لِسَّه زَيّ مَا هُوَّ.
+      heard: الضغط برا ودنك نزل وجوه ودنك لسه زي ما هو
+      phones: a d a x t u b a r l a h w i d n e k n i z i l u dʒ uː a i d n e k l ɪ s s e z a j iː m e h uː
+[4] P/Mohammed: ابلع ريقك وامضغ لبانة… فالأنبوبة اللي بين ودنك وزورك تتفتح، والضغط يتساوى.
+     take 1: bad=0 [] whisper=0.029 unheard=[] lively=13.2
+     take 2: bad=0 [] whisper=0.043 unheard=[] lively=13.0
+   => BEST bad=0 [] whisper=0.029 (2 takes)
+      say: اِبْلَع رِيقَك وِامْضَغ لِبَانَة. فَالأَنْبُوبَة اللِّي بِين وِدْنَك وِزُورَك تِتْفِتِح، وِالضَّغْط يِتْسَاوَى.
+      heard: قبل عريقك وامضغ لبانه فالأنبوبة اللي بين ودنك وزورك تتفتح والضغط يتساوى
+      phones: i b l aː r iː x a k w y m d ɔ x l i b ɛ n f ɛ l ɛ n b uː b ɛ l l iː b iː n w ɪ d n ɛ k w u z uː r a k t e t f eː t ɛ h w u d d ɔ x t iː ts eː w
+TOTAL dur 17.49 s | lines with vowel issues: 1 | worst whisper 0.194
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12664.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12513.58it/s]
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43485.55it/s]
+     take 1: bad=2 [('الضَّغْط', ['article il- not said (ال dropped)']), ('وِجُوَّه', ['dropped A'])] whisper=0.049 unheard=[] lively=14.2
+     take 2: bad=4 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)']), ('زَيّ', ['extra vowel e'])] whisper=0.024 unheard=[] lively=15.1
+     take 3: bad=4 [('الضَّغْط', ['article il- not said (ال dropped)', 'said light (1.01 x plain a, needs <= 0.92): heavy letter not heard']), ('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.024 unheard=[] lively=12.2
+     take 4: bad=3 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.000 unheard=[] lively=10.8
+     take 5: bad=3 [('وِدْنَك', ['-ak heard as -ek (gender)', 'extra vowel e']), ('وِجُوَّه', ['dropped A']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.024 unheard=[] lively=12.3
+     take 6: bad=2 [('بَرَّه', ['dropped A*']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.000 unheard=[] lively=12.6
+     take 7: bad=2 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.000 unheard=[] lively=13.0
+     take 8: bad=2 [('وِدْنَك', ['dropped A', 'extra vowel I']), ('وِدْنَك', ['-ak heard as -ik (gender)', 'extra vowel I'])] whisper=0.122 unheard=[] lively=15.6
+   => BEST bad=2 [(2, 'وِدْنَك', ['dropped A', 'extra vowel I']), (5, 'وِدْنَك', ['-ak heard as -ik (gender)', 'extra vowel I'])] whisper=0.122 (8 takes)  <-- CHECK
+      say: الضغط بَرَّه ودنك نِزِل. وِجُوَّه ودنك لِسَّه زي ما هُوَّ.
+      heard: الضغط بارها ودينك نزل وجوها ودينك لسة زي ما هو
+      phones: a d a x t u b a r h aʊ d i n k n i z i l w u ɡ uː h aʊ d i n i k l e s e z a iː m a h oː
+TOTAL dur 17.54 s | lines with vowel issues: 1 | worst whisper 0.194
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15300.72it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13227.84it/s]
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36629.21it/s]
+     take 1: bad=3 [('بَرَّه', ['dropped A*']), ('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.073 unheard=[] lively=11.7
+     take 2: bad=4 [('الضَّغْط', ['article il- not said (ال dropped)']), ('وِدْنَك', ['-ak heard as -ek (gender)', 'extra vowel I']), ('وِدْنَك', ['extra vowel I']), ('زَيّ', ['extra vowel e'])] whisper=0.049 unheard=[] lively=11.8
+     take 3: bad=2 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.024 unheard=[] lively=12.8
+     take 4: bad=4 [('الضَّغْط', ['article il- not said (ال dropped)']), ('بَرَّه', ['dropped A*']), ('وِدْنَك', ['extra vowel e']), ('وِدْنَك', ['extra vowel e'])] whisper=0.000 unheard=[] lively=13.9
+     take 5: bad=3 [('بَرَّه', ['dropped A*']), ('وِدْنَك', ['-ak heard as -ek (gender)', 'extra vowel I']), ('وِدْنَك', ['-ak heard as -ek (gender)'])] whisper=0.000 unheard=[] lively=12.8
+     take 6: bad=3 [('الضَّغْط', ['said light (0.99 x plain a, needs <= 0.92): heavy letter not heard']), ('وِدْنَك', ['extra vowel e']), ('وِدْنَك', ['extra vowel E'])] whisper=0.000 unheard=[] lively=11.9
+     take 7: bad=2 [('وِدْنَك', ['-ak heard as -ek (gender)']), ('وِجُوَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=13.4
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=11.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الضغط بَرَّه ودنك نزل. وِجُوَّه ودنك لِسَّه زي ما هُوَّ.
+      heard: الضغط بره ودنك نزل وجوه ودنك لسه زي ما هو
+      phones: a d a x t u b a r ɔ h u d n ɛ k n ɪ z ɪ l w u ɡ uː h aʊ i d n ɛ k l ɪ s t a z ɛ m a h uː
+TOTAL dur 17.58 s | lines with vowel issues: 0 | worst whisper 0.194
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34199.71it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | ودني@0.00 | اتسدت@0.52 | في@1.06 | الطيارة!@1.20
+l1 cut 0.00s flow=live nbad=1 pauses=0 | الضغط@0.00 | برّه@0.43 | ودنك@0.65 | نزل@1.03 | وجوه@1.57 | ودنك@2.27 | لسه@2.61 | زي@2.87 | ما@3.03 | هو.@3.13
+l2 cut 0.07s flow=live nbad=0 pauses=0 | فالطبلة@0.00 | بتتنفخ@0.52 | لبرّه@1.20 | زي@1.66 | البالونة.@1.92
+l3 cut 0.09s flow=live nbad=0 pauses=0 | طب@0.00 | أعمل@0.46 | إيه؟@0.80
+l4 cut 0.40s flow=live nbad=0 pauses=0 | ابلع@0.00 | ريقك@0.22 | وامضغ@0.76 | لبانة@1.16 | فالأنبوبة@1.62 | اللي@2.42 | بين@2.62 | ودنك@2.84 | وزورك@3.31 | تتفتح،@3.88 | والضغط@4.46 | يتساوى.@5.02
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | اللبانة@0.32 | في@0.70 | الطيارة@0.76 | مش@1.37 | رفاهية!@1.59
