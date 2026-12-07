@@ -309,3 +309,31 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ده إحنا هنموت من الزحمة
       phones: j a x ɔ b o r d a ʔ e ħ n ɛ h a n m uː t m i n i z z a x m a
 TOTAL dur 18.29 s | lines with vowel issues: 0 | worst whisper 0.233
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7355.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7495.98it/s]
+[6] E/Mariam: يا خبر! ده إحنا هنموت من الزحمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25229.25it/s]
+     take 1: bad=0 [] whisper=0.233 unheard=['خبر'] lively=25.1
+     take 2: bad=2 [('خَبَر', ['dropped A*']), ('إِحْنَا', ['dropped I*'])] whisper=0.400 unheard=['خبر'] lively=24.3
+     take 3: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=28.6
+     take 4: bad=4 [('خَبَر', ['dropped A*']), ('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.5
+     take 5: bad=1 [('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.233 unheard=['خبر'] lively=27.6
+     take 6: bad=3 [('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=27.6
+     take 7: bad=3 [('خَبَر', ['dropped A*']), ('دَه', ['dropped A']), ('إِحْنَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=31.5
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=29.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يا خَبَر! دَه إِحْنَا هَنْمُوت من الزحمة!
+      heard: يا خبر ده إحنا هنموت من الزحمة
+      phones: j ɑ x ɑ b o r d a ʔ e ħ n e h a n m uː d m i n i z z a ħ m a
+TOTAL dur 18.29 s | lines with vowel issues: 0 | worst whisper 0.043
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22999.43it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | كل@0.15 | البشر@0.37 | اتلمّوا@0.69 | في@1.05 | حتة@1.13 | واحدة@1.39 | ونطّوا@1.87 | مع@2.23 | بعض؟@2.35
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | الأرض@0.00 | هتتزحزح@0.40 | من@1.06 | مكانها!@1.18
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | هتتحرك@0.00 | أقل@0.80 | من@1.30 | عرض@1.44 | ذرة@1.72 | واحدة.@1.98
+l3 cut 0.00s flow=live nbad=0 pauses=0 | بس؟!@0.00 | ده@0.56 | إحنا@0.98 | كتير@1.18 | أوي!@1.50
+l4 cut 0.16s flow=tight nbad=0 pauses=0 | الأرض@0.00 | أتقل@0.41 | مننا@0.73 | بكتير@0.99 | أوي@1.29 | المصيبة@1.68 | بقى@2.58 | بعد@3.00 | النطة.@3.22
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | تمن@0.00 | مليار@0.40 | واحد@0.76 | في@1.14 | حتة@1.32 | واحدة@1.76 | هيروّحوا@2.22 | إزاي؟@3.06
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | خبر!@0.14 | ده@0.64 | إحنا@0.94 | هنموت@1.14 | من@1.48 | الزحمة!@1.60
+[FS/FS-A08] 21.73s 1303 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/FS-A08.mp4
