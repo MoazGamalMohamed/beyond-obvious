@@ -73,4 +73,7 @@ ERRORS = [
     ("2026-12-07", "A line that passed raw but failed after trimming was never re-recorded, so it failed every fix pass",
      "lines failing only on the shipped audio (phonemes, unheard word, pauses) get new takes, up to two rounds",
      "fs_make.words_and_pauses"),
+    ("2026-12-07", "More lines failed in every take: البلحة (a dropped), المية after عشان, كاوتش (loanword not heard), "
+     "الفشار after !, نقطة مية (construct), طقطقت, فقاعة غاز (construct)", "reworded: زي الزبيب, هي المية, بقت شبشب, "
+     "ده الفشار, فيها مية محبوسة, بطقطق صوابعي كتير, فقاعة صغيرة بتبان فجأة", "eps/FS_B03, FS_B07, FS_B18"),
 ]

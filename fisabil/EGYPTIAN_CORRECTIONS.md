@@ -42,6 +42,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-07 | Pause after a full sentence flagged as too long at 0.45 s; raw takes shipped with no pause after ! | up to 0.6 s allowed after ؟ . ! …; the minimum pause is inserted on every shipped variant | `fs_pause_audit.SENT_MAX, fs_words` |
 | 2026-12-07 | Voice failed in every take: قلب/لزقت with MSA q, ضايع (i lost), هعيش, الشمس/القطة/المتهم at a line start (article dropped), الدم after a vowel, ده after إزاي؟! | lines reworded (حطيت خوذتك, للشمس؟, هكسب وقت كتير, من الدور العاشر؟!, هسكن, دمك, دي بتلف, السكر بريء… والحفلة هي السبب); avoid تضييع (48/48 takes failed) | `eps/*.py, slip_stats.json` |
 | 2026-12-07 | A line that passed raw but failed after trimming was never re-recorded, so it failed every fix pass | lines failing only on the shipped audio (phonemes, unheard word, pauses) get new takes, up to two rounds | `fs_make.words_and_pauses` |
+| 2026-12-07 | More lines failed in every take: البلحة (a dropped), المية after عشان, كاوتش (loanword not heard), الفشار after !, نقطة مية (construct), طقطقت, فقاعة غاز (construct) | reworded: زي الزبيب, هي المية, بقت شبشب, ده الفشار, فيها مية محبوسة, بطقطق صوابعي كتير, فقاعة صغيرة بتبان فجأة | `eps/FS_B03, FS_B07, FS_B18` |
 
 ## moaz's own corrections (22 words, never overridden)
 
@@ -116,7 +117,7 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 الزهرة، الصدفة، المية، النفس، حب، شعر، صدفة، علم، ملك، مية، نفس، نفسي، نية
 
-## Construct state (iḍāfa): 48 pairs said with -it, 114 pairs kept -a
+## Construct state (iḍāfa): 48 pairs said with -it, 116 pairs kept -a
 
 Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حياة أجدادنا، خوذة حد، دودة الودن، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، سرعة النور، سرعة ضوافرك، سكة الدم، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية سنة، ناحية الشرق، نقطة مية، وربعمية كيلو
 

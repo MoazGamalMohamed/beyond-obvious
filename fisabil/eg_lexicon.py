@@ -19,6 +19,9 @@ LEX = {
     "هكسب": ("هَكْسَب", "I will gain", "author"), "هسكن": ("هَسْكُن", "I will live (reside)", "author"),
     "دمك": ("دَمَّك", "your blood", "author"), "بريء": ("بَرِيء", "innocent", "author"),
     "والحفلة": ("وِالحَفْلَة", "and the party", "author"),
+    "الزبيب": ("الزِّبِيب", "raisins", "author"), "شبشب": ("شِبْشِب", "flip-flop", "author"),
+    "محبوسة": ("مَحْبُوسَة", "trapped", "author"),
+    "بطقطق": ("بَطَقْطَق", "I crack (knuckles)", "author"), "بتبان": ("بِتْبَان", "appears", "author"),
     # ---- moaz's corrections (2026-12-05) ----
     "نَفَس":   ("نَفَس", "breath", "moaz"),
     "النَّفَس": ("النَّفَس", "the breath", "moaz"),

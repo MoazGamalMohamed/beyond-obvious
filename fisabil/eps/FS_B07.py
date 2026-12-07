@@ -7,8 +7,8 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Quirky_Dog")
 EP = dict(code="FS-B07", kind="ليه", title="ليه فيه حباية فشار مبتفرقعش أبدًا؟ 🍿",
           hook="ليه الفشار بيفرقع؟", music=_m, credit=_c, lines=lines(
-    ("E", "يا لهوي! الفشار بيفرقع!"),
-    ("P", "جوّه كل حباية فشار… نقطة مَيَّة صغيرة."),
+    ("E", "يا لهوي! ده الفشار بيفرقع!"),
+    ("P", "كل حباية فشار… فيها مَيَّة محبوسة."),
     ("P", "لما تسخن تعمل بخار… والحباية مقفولة، فالضغط يوصل تسع مرات ضغط الجو."),
     ("P", "وبعدين… تفرقع، والنشا ينفش زي الإسفنج."),
     ("E", "طب والحباية اللي مبتفرقعش؟"),
@@ -24,7 +24,7 @@ BEATS = [
          props=[P("1f4a5", w="بيفرقع", x=280, y=520, size=220, anim="pop"),
                 P("1f37f", w=0, x=800, y=560, size=240, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f33d", w="حباية", x=420, y=680, size=300, anim="pulse"),
-         P("1f4a7", w="نقطة", x=740, y=640, size=160, anim="pop")], arrow=("نقطة", 720, 620, 900, 900)),
+         P("1f4a7", w="مية", x=740, y=640, size=160, anim="pop")], arrow=("محبوسة", 720, 620, 900, 900)),
     dict(shot="scene", bg="sky", who="P", props=[P("1f525", w="تسخن", x=540, y=900, size=220, anim="pulse"),
          P("2668_fe0f", w="بخار", x=540, y=640, size=260, anim="bob")], number=("٩ مرات", "تسع", 540, 360, 120)),
     dict(shot="scene", bg="burst", who="P", props=[P("1f4a5", w="تفرقع", x=540, y=640, size=380, anim="pop"),
