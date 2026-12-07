@@ -107,7 +107,7 @@ _NUMW = {fold(w) for w in (
     "واحد واحدة اتنين تلات تلاتة أربع أربعة خمس خمسة ست ستة سبع سبعة تمن تمانية تسع تسعة عشر عشرة "
     "حداشر اتناشر تلاتاشر أربعتاشر خمستاشر ستاشر سبعتاشر تمنتاشر تسعتاشر عشرين تلاتين أربعين خمسين ستين "
     "سبعين تمانين تسعين مية ميت ميتين تلتمية ربعمية أربعمية خمسمية ستمية سبعمية تمنمية تسعمية ألف آلاف تلاف "
-    "ألفين مليون ملايين مليار مليارات").split()}
+    "ألفين مليون ملايين مليار مليارات نص ربع تلت المية").split()}   # fractions + "في المية" (Whisper: 2.5, 1%)
 
 
 def _drop_numbers(folded):
@@ -168,6 +168,9 @@ def _wforms(w):
     return forms
 
 
+_INTERJ = {fold(w) for w in "هاه آه اه أوه هه".split()}     # breath sounds Whisper never writes
+
+
 def unheard(intended, heard):
     """content words of the script that the listener did not hear (±1 letter, ±2 for words of 6+ letters, or glued
     to a neighbour). Function words (_STOP) and, when Whisper wrote digits, the number words are not required."""
@@ -180,10 +183,10 @@ def unheard(intended, heard):
         hf |= _wforms(h)
     out = []
     for w in a:
-        if len(w) < 3 or w in _STOP or (digits and (w in _NUMW or (w[:1] == "و" and w[1:] in _NUMW))):
+        wf = _wforms(w)
+        if len(w) < 3 or w in _STOP or w in _INTERJ or (digits and any(f in _NUMW or (f[:1] == "و" and f[1:] in _NUMW) for f in wf)):
             continue
         tol = 1 if len(w) <= 5 else 2
-        wf = _wforms(w)
         if any(f in bj for f in wf if len(f) >= 3) or any(_lev(f, h) <= tol for f in wf for h in hf):
             continue
         out.append(w)
