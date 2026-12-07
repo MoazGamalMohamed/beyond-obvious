@@ -138,6 +138,58 @@ def wscore(intended, heard):
     return cer
 
 
+# The careful listener (moaz, Dec 7: "I still see some harakat errors… a more careful listen"). Whisper small let
+# whole words slip through on a 0.30 x fraction penalty (a re-listen of the 44 December shorts with large-v3-turbo found
+# dropped/garbled words such as «تايهة», «الأوكرة», «حتة»->حتي that small had passed). Every take, and again the audio
+# that ships, must now be heard by large-v3-turbo with EVERY content word present (unheard() below).
+LISTENER = os.environ.get("FS_LISTENER", "large-v3-turbo")
+
+
+def load_listener():
+    from faster_whisper import WhisperModel
+    return WhisperModel(LISTENER, device="cpu", compute_type="int8")
+
+
+def _wforms(w):
+    """spellings of one word that count as the same word for the presence check: with/without the article or a
+    one-letter proclitic, with/without the final vowel letter (Whisper writes الهوى for الهوا, جرح for الجرح, وفي for
+    وفيه). Vowels themselves are judged by the phoneme listener, not here."""
+    forms = {w}
+    for f in list(forms):
+        m = re.match(r"^(?:[وفب]?ال|لل)(..+)$", f)
+        if m:
+            forms.add(m.group(1))
+    for f in list(forms):
+        if len(f) >= 4 and f[0] in "وفبل":
+            forms.add(f[1:])
+    for f in list(forms):
+        if len(f) >= 4 and f[-1] in "اويه":
+            forms.add(f[:-1])
+    return forms
+
+
+def unheard(intended, heard):
+    """content words of the script that the listener did not hear (±1 letter, ±2 for words of 6+ letters, or glued
+    to a neighbour). Function words (_STOP) and, when Whisper wrote digits, the number words are not required."""
+    a = fold(intended).split()
+    hv = fold(heard or "").split()
+    digits = bool(re.search(r"[0-9\u0660-\u0669]", heard or ""))
+    bj = "".join(hv)
+    hf = set()
+    for h in hv + [x + y for x, y in zip(hv, hv[1:])]:
+        hf |= _wforms(h)
+    out = []
+    for w in a:
+        if len(w) < 3 or w in _STOP or (digits and (w in _NUMW or (w[:1] == "و" and w[1:] in _NUMW))):
+            continue
+        tol = 1 if len(w) <= 5 else 2
+        wf = _wforms(w)
+        if any(f in bj for f in wf if len(f) >= 3) or any(_lev(f, h) <= tol for f in wf for h in hf):
+            continue
+        out.append(w)
+    return out
+
+
 def hear(whisper, wav_path):
     wav, s = torchaudio.load(wav_path)
     if s != 16000:
@@ -190,9 +242,18 @@ def vo_gate(ep, meta, voices, wgood=0.25):
             bad[i] = f"pronunciation: {m['bad']}"
         elif m["score"] > wgood:
             bad[i] = f"words unclear (Whisper {m['score']})"
+        elif m.get("listener") != LISTENER:
+            bad[i] = f"not yet heard by the careful listener ({LISTENER})"
+        elif m.get("unheard"):
+            bad[i] = "word(s) not heard clearly: " + ", ".join(m["unheard"])
         elif m.get("nbad_final", 1):
             bad[i] = "final (tightened/livened) audio not verified" if "nbad_final" not in m else \
                      f"pronunciation after tightening: {m.get('bad_final')}"
+        elif m.get("listener_final") != LISTENER:
+            bad[i] = "final (tightened/livened) audio not verified (careful listener not run on it)"
+        elif m.get("unheard_final") or m.get("score_final", 1) > wgood:
+            bad[i] = "final audio: word(s) not heard clearly: " + ", ".join(m.get("unheard_final") or []) + \
+                     f" (Whisper {m.get('score_final')})"
         elif "pauses_final" not in m:
             bad[i] = "final (tightened/livened) audio not verified (pause audit not run)"
         elif m["pauses_final"]:
@@ -229,15 +290,20 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
             tts.synthesize(say, speaker=speaker, output=p, params=params, normalize=False)
         ph = phones(p)
         nbad, rep = check_line(targets, ph, strict, hard_set(toks))
-        h = hear(whisper, p); ws = wscore(text, h)
+        h = hear(whisper, p); ws = wscore(text, h); uh = unheard(text, h)
+        if uh:                                                 # a content word the careful listener did not hear
+            ws = max(ws, wgood + 0.01)                         # can never pass, whatever the letter score says
         live = PR.liveliness(p)
-        cand.append(dict(path=p, nbad=nbad, rep=rep, ws=ws, heard=h, phones=ph, say=say, live=live))
-        log(f"     take {k + 1}: bad={nbad} {[(w, y) for _i, w, y in rep]} whisper={ws:.3f} lively={live:.1f}")
+        cand.append(dict(path=p, nbad=nbad, rep=rep, ws=ws, heard=h, phones=ph, say=say, live=live, unheard=uh))
+        log(f"     take {k + 1}: bad={nbad} {[(w, y) for _i, w, y in rep]} whisper={ws:.3f} unheard={uh} "
+            f"lively={live:.1f}")
         if sum(1 for c in cand if c["nbad"] == 0 and c["ws"] <= wgood) >= min_pass:
             break
         if nbad == 0 and ws <= wgood:
             continue                                           # passed: same input again for another (livelier?) take
         badw = {wi for wi, _w, _y in rep}
+        if uh:                                                 # an unheard word also gets its next input form
+            badw |= {j for j, t in enumerate(toks) if fold(t) in uh}
         for i in badw:                                         # next input form for every failing word
             if i >= 0 and i not in lock:
                 modes[i] = next_mode(modes[i], lex_key(toks[i]))
@@ -253,4 +319,5 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
         if os.path.exists(c["path"]):
             os.remove(c["path"])
     return dict(path=out, nbad=best["nbad"], rep=best["rep"], score=round(best["ws"], 3), heard=best["heard"],
+                unheard=best["unheard"], listener=LISTENER,
                 phones=best["phones"], spoken=best["say"], tries=len(cand), live=round(best["live"], 1))

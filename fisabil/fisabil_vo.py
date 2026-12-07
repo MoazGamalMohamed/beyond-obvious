@@ -31,11 +31,10 @@ if probs:
 
 from voicetut_tts import VoiceTutTTS, GenerationParams
 import fs_prosody as PR
-from faster_whisper import WhisperModel
-print("loading VoiceTut + Whisper + phoneme model...", flush=True)
+print(f"loading VoiceTut + Whisper {FT.LISTENER} + phoneme model...", flush=True)
 DEVICE = os.environ.get("FS_DEVICE", "cpu")             # "cuda" on the free Kaggle GPU: same model, same float32 math
 tts = VoiceTutTTS.from_pretrained(device=DEVICE, dtype="float32", language="arz")
-wm = WhisperModel("small", device="cpu", compute_type="int8")
+wm = FT.load_listener()                                  # the careful listener (large-v3-turbo)
 params = GenerationParams(num_step=32, guidance_scale=2.2, speed=1.0)
 
 JS = os.path.join(VO, f"{EP['code']}.json")
@@ -52,12 +51,13 @@ for i, (who, text, opts) in enumerate(EP["lines"]):
     r = FT.synth_best(tts, wm, text, spk, params, out, n=N, log=lambda s: print(s, flush=True), ref=ref,
                       min_pass=int(os.environ.get(f"FS_MINPASS_{who}", os.environ.get("FS_MINPASS", "2"))))
     d, sr = sf.read(out); dur = round(len(d) / sr, 3)
-    flag = "" if r["nbad"] == 0 and r["score"] <= 0.22 else "  <-- CHECK"
+    flag = "" if r["nbad"] == 0 and r["score"] <= 0.22 and not r["unheard"] else "  <-- CHECK"
     print(f"   => BEST bad={r['nbad']} {r['rep']} whisper={r['score']} ({r['tries']} takes){flag}\n"
           f"      say: {r['spoken']}\n      heard: {r['heard']}\n      phones: {r['phones']}", flush=True)
     meta.append(dict(i=i, who=who, text=text, spoken=r["spoken"], wav=out, dur=dur, sr=sr, score=r["score"],
                      nbad=r["nbad"], bad=r["rep"], heard=r["heard"], phones=r["phones"], voice=spk,
-                     tries=r["tries"], live=r.get("live"), lexsig=FT.lex_sig(text, spk), **opts))
+                     tries=r["tries"], live=r.get("live"), lexsig=FT.lex_sig(text, spk), unheard=r["unheard"],
+                     listener=r["listener"], **opts))
     json.dump(meta + [old[j] for j in sorted(old) if j > i], open(JS, "w"), ensure_ascii=False, indent=1)  # save as we go
 json.dump(meta, open(JS, "w"), ensure_ascii=False, indent=1)
 print(f"TOTAL dur {round(sum(m['dur'] for m in meta), 2)} s | lines with vowel issues: "

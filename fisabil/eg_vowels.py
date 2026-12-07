@@ -287,8 +287,17 @@ def check_line(words_diac, phones, strict=(), hard=None):
             # kasra/damma must be CLEAR; on ordinary words a kasra heard as [e] is the normal Cairene allophone
             # (ḥiss ~ ḥess), on moaz's words and minimal pairs ("hard") it must be a clear [i]
             bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]} (unclear)")
-        elif heard[hj][0] == "V" and _sub(("V", cls), heard[hj]) >= 0.8 and not (pos == L - 1 and cls.startswith("A") and heard[hj][1] in ("I", "e", "E")) \
-                and not (pos == L - 1 and cls.startswith("I") and heard[hj][1] in ("E", "e", "A")):
+        elif heard[hj][0] == "V" and pos == L - 2 and words_diac[wi].endswith("\u064e\u0643") \
+                and cls.startswith("A") and heard[hj][1] in ("I", "e"):
+            # 2nd-person ending -ak (masc.) heard as -ik/-ek: a gender slip a listener hears at once (راسَك -> راسِك)
+            bad.setdefault(wi, []).append(f"-ak heard as -{heard[hj][1].lower()}k (gender)")
+        elif heard[hj][0] == "V" and pos == L - 2 and words_diac[wi].endswith("\u0650\u0643") \
+                and cls.startswith("I") and heard[hj][1] == "A":
+            bad.setdefault(wi, []).append("-ik heard as -ak (gender)")
+        elif heard[hj][0] == "V" and _sub(("V", cls), heard[hj]) >= 0.8 and not (pos == L - 1 and cls.startswith("A") and heard[hj][1] in ("e", "E")) \
+                and not (pos == L - 1 and cls.startswith("I") and heard[hj][1] in ("E", "e")):
+            # word-final vowels: Cairene fronting (-a ~ [e], -i ~ [e]) is fine, but a final -a heard as a clear [i]
+            # (حتة -> حتي) or a final -i heard as [a] changes the word (Dec 7 re-listen) -> flagged
             bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]}")
     last = None                                                      # stray vowels INSIDE a strict word
     for k, (ti, hj) in enumerate(path):

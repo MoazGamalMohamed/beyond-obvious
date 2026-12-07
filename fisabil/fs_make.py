@@ -155,18 +155,31 @@ def rescore(code):
         if nb != m["nbad"]:
             print(f"   rescore line {m['i']}: {m['nbad']} -> {nb} {[(w, y) for _i, w, y in rep]}")
         m["nbad"], m["bad"] = nb, rep
+        if m.get("listener") != FT.LISTENER and os.path.exists(m.get("raw_wav", m["wav"])):
+            # a take heard by an older listener: hear the SAME take again with the careful one (no new audio)
+            global _WM
+            if _WM is None:
+                _WM = FT.load_listener()
+            m["heard"] = FT.hear(_WM, m.get("raw_wav", m["wav"])); m["listener"] = FT.LISTENER
+            print(f"   re-listen line {m['i']} ({FT.LISTENER}): {m['heard']}")
         if m.get("heard") is not None:                 # word check: re-score what Whisper heard with the current scorer
             ws = round(FT.wscore(m["text"], m["heard"]), 3)
             if ws != m.get("score"):
                 print(f"   rescore line {m['i']} words: {m.get('score')} -> {ws}")
             m["score"] = ws
+            m["unheard"] = FT.unheard(m["text"], m["heard"])
+            if m["unheard"]:
+                print(f"   line {m['i']}: not heard {m['unheard']}")
     json.dump(meta, open(js, "w"), ensure_ascii=False, indent=1)
+
+
+_WM = None
 
 
 def gate_pre_words(code):
     """gate before fs_words (tightening not run yet): ignore only the 'final audio not verified' reason."""
     return {i: r for i, r in gate(code).items()
-            if not r.startswith("final (tightened") and not r.startswith("pronunciation after tightening")}
+            if not r.startswith("final") and not r.startswith("pronunciation after tightening")}
 
 
 def words_and_pauses(code, takes, log):
@@ -192,6 +205,10 @@ def make(code, what="all", takes=8):
     if what in ("all", "voice"):
         voice_lines(code, None, takes, log)
         words_and_pauses(code, takes, log)
+    if what == "render":                            # takes made under an older listener: hear them again, then
+        rescore(code)                               # re-run the trimming + final listen if the shipped audio lacks it
+        if any(r.startswith("final") for r in gate(code).values()):
+            words_and_pauses(code, takes, log)
     if what == "fix":                               # FAST PATH: re-voice only the lines the gate rejects
         rescore(code)                               # a listener refinement never needs new takes
         todo = sorted(gate_pre_words(code))
