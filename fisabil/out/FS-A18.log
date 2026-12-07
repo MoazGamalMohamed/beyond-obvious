@@ -277,3 +277,37 @@ l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولو@0.00 | فيه@0.40 | أرض@0.48 
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | رحلة@0.25 | للمشتري@0.51 | والميزان@1.05 | كمان@1.55 | بيكرهني؟!@1.83
 [FS/FS-A18] 17.86s 1071 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A18/FS-A18.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5020.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 423/527 [00:00<00:00, 4227.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5040.06it/s]
+[1] P/Mohammed: مفيش سطح تقف عليه… المشتري كله غاز.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21484.31it/s]
+     take 1: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=14.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=24.7
+     take 3: bad=1 [('المُشْتَرِي', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.0
+     take 4: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=11.9
+     take 5: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.030 unheard=[] lively=11.6
+     take 6: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.7
+     take 8: bad=1 [('المُشْتَرِي', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: مَفِيش سَطْح تُقَف عَلِيه. المشتري كُلُّه غَاز.
+      heard: مفيش سطح تقف عليه المشتري كله غاز
+      phones: m ɛ f iː ʃ ts ɔ t h ɛ ɾ t oː a f a l iː ɪ l ʊ ʃ t ɛ r iː k ʊ n l ʊ r ɛ s
+[5] E/Mariam: يعني رحلة للمشتري… والميزان كمان بيكرهني؟!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=20.5
+     take 2: bad=1 [('لِلْمُشْتَرِي', ['extra vowel U'])] whisper=0.026 unheard=[] lively=25.7
+     take 3: bad=1 [('لِلْمُشْتَرِي', ['U->A (unclear)', 'A->I'])] whisper=0.026 unheard=[] lively=20.9
+     take 4: bad=0 [] whisper=0.128 unheard=[] lively=23.4
+   => BEST bad=0 [] whisper=0.128 (4 takes)
+      say: يَعْنِي رحلة لِلْمُشْتَرِي. والميزان كَمَان بِيِكْرَهْنِي؟
+      heard: يعني رحلة للمشتري والنزان كمان بيكرهني
+      phones: j a n iː r e ħ l a l i n m u ʃ t a r i u n m i z a n k a m a n b i k r ɔ h n iː
+TOTAL dur 16.28 s | lines with vowel issues: 0 | worst whisper 0.128
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18696.42it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=1 | هنزل@0.00 | على@0.38 | المشتري@0.52 | وأقف@1.20 | على@1.56 | سطحه!@1.68
+l1 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | سطح@0.29 | تقف@0.59 | عليه@0.91 | المشتري@1.30 | كله@1.92 | غاز.@2.24
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هوصل@0.22 | لفين؟@0.66
+l3 cut 0.19s flow=live nbad=0 pauses=0 | هتنزل@0.00 | في@0.54 | السحاب@0.64 | والضغط@1.26 | والحرارة@2.13 | هيزيدوا@2.83 | ويكبسوك!@3.35
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ولو@0.00 | فيه@0.24 | أرض@0.32 | تقف@0.60 | عليها@0.90 | هتوزن@1.32 | مرتين@1.92 | ونص!@2.38
+l5 cut 0.00s flow=live nbad=0 pauses=1 | يعني@0.00 | رحلة@0.33 | للمشتري@0.61 | والميزان@1.35 | كمان@1.69 | بيكرهني؟!@1.93
