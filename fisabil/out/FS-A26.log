@@ -1,0 +1,124 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15773.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12043.21it/s]
+[0] E/Mariam: السنة الجديدة دي… هعدّ لمليار وبعدين أحتفل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40784.90it/s]
+     take 1: bad=1 [('هَعِدّ', ['dropped I*'])] whisper=0.220 unheard=[] lively=19.2
+     take 2: bad=1 [('هَعِدّ', ['dropped I*'])] whisper=0.220 unheard=[] lively=18.8
+     take 3: bad=2 [('هَعِدّ', ['extra vowel A']), ('أَحْتِفِل', ['extra vowel A'])] whisper=0.025 unheard=[] lively=15.7
+     take 4: bad=2 [('هَعِدّ', ['dropped I*']), ('أَحْتِفِل', ['I->A (unclear)'])] whisper=0.025 unheard=[] lively=20.2
+     take 5: bad=3 [('الجِدِيدَة', ['dropped I']), ('هَعِدّ', ['dropped I*']), ('أَحْتِفِل', ['dropped I*'])] whisper=0.025 unheard=[] lively=14.2
+     take 6: bad=3 [('هَعِدّ', ['dropped I*']), ('وِبَعْدِين', ['interdental th/dh (not Egyptian)']), ('أَحْتِفِل', ['I->A (unclear)', 'dropped I*'])] whisper=0.210 unheard=[] lively=16.4
+     take 7: bad=2 [('هَعِدّ', ['I->A (unclear)']), ('أَحْتِفِل', ['I->A (unclear)'])] whisper=0.220 unheard=[] lively=17.5
+     take 8: bad=2 [('هَعِدّ', ['dropped I*', 'extra vowel A']), ('لِمِلْيَار', ['I->A (unclear)'])] whisper=0.025 unheard=[] lively=17.5
+   => BEST bad=1 [(3, 'هَعِدّ', ['dropped I*'])] whisper=0.22 (8 takes)  <-- CHECK
+      say: السَّنَة الجِدِيدَة دِي. هَعِدّ لِمِلْيَار وِبَعْدِين أَحْتِفِل!
+      heard: سنة جديدة دي هعد لمليار وبعدين أحتفل
+      phones: s a n a ɡ i d i d a d iː h a d l i m i l j ɔ r u b aː d i n a ħ t i f i l
+[1] P/Mohammed: لو عدّيتي عدد في اللحظة، من غير ما تنامي أبدًا…
+     take 1: bad=1 [('اللَّحْظَة', ['A->U'])] whisper=0.000 unheard=[] lively=14.1
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.5
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: لَو عَدِّيتِي عَدَد فِي اللحظة، مِن غِير مَا تِنَامِي أَبَدًا.
+      heard: لو عديتي عدد في اللحظة من غير ما تنامي أبدا
+      phones: l aʊ w aː d d iː t i a d a t f a l l a x z o m i n r iː r m e t iː n eː m iː ɛ b ɛ d ə n
+[2] P/Mohammed: هتخلصي بعد اتنين وتلاتين سنة!
+     take 1: bad=0 [] whisper=0.071 unheard=[] lively=15.7
+     take 2: bad=1 [('هَتِخْلَصِي', ['dropped I'])] whisper=0.071 unheard=[] lively=14.9
+     take 3: bad=1 [('هَتِخْلَصِي', ['dropped I', 'extra vowel A'])] whisper=0.000 unheard=[] lively=13.8
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=15.5
+   => BEST bad=0 [] whisper=0.071 (4 takes)
+      say: هَتِخْلَصِي بَعْد اِتْنِين وِتَلَاتِين سَنَة!
+      heard: هتخلاصي بعد 32 سنة
+      phones: h a t ə x l ɔ s iː b a d ɪ t n iː n uː i t ɛ n ɛ t iː n s ɛ n
+[3] E/Mariam: اتنين وتلاتين سنة؟! يعني هحتفل وأنا تيتة؟!
+     take 1: bad=0 [] whisper=0.042 unheard=[] lively=25.9
+     take 2: bad=0 [] whisper=0.042 unheard=[] lively=18.1
+   => BEST bad=0 [] whisper=0.042 (2 takes)
+      say: اِتْنِين وِتَلَاتِين سَنَة؟ يَعْنِي هَحْتِفِل وِأَنَا تِيتَة؟
+      heard: 32 سنة يعني هحتفل وأنا تيتا
+      phones: i t n iː n uː d a l a t iː n s a n j aː n h a x t i f i l uː a n a d iː d a
+[4] P/Mohammed: وده كمان لو كل عدد خلص في لحظة… والأعداد الكبيرة طويلة أوي!
+     take 1: bad=3 [('وِدَه', ['A->U']), ('خِلِص', ['I->U (unclear)']), ('لَحْظَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.4
+     take 2: bad=2 [('عَدَد', ['A->O']), ('خِلِص', ['dropped I', 'I->O (unclear)'])] whisper=0.000 unheard=[] lively=12.3
+     take 3: bad=5 [('كُلّ', ['extra vowel A']), ('عَدَد', ['extra vowel A']), ('خِلِص', ['I->U (unclear)', 'I->A (unclear)']), ('فِي', ['I->U']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.8
+     take 4: bad=6 [('كُلّ', ['extra vowel A']), ('عَدَد', ['extra vowel A']), ('خِلِص', ['I->U (unclear)']), ('فِي', ['I->U']), ('طَوِيلَة', ['dropped A*']), ('أَوِي', ['dropped A'])] whisper=0.000 unheard=[] lively=13.9
+     take 5: bad=3 [('خِلِص', ['I->A (unclear)', 'I->A (unclear)']), ('فِي', ['I->U']), ('أَوِي', ['dropped A'])] whisper=0.000 unheard=[] lively=17.2
+     take 6: bad=3 [('كُلّ', ['extra vowel A']), ('عَدَد', ['extra vowel A']), ('خِلِص', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.6
+     take 7: bad=3 [('كُلّ', ['extra vowel A']), ('خِلِص', ['I->A (unclear)', 'I->U (unclear)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=3 [('خِلِص', ['I->U (unclear)', 'I->A (unclear)']), ('فِي', ['I->A']), ('الكِبِيرَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.1
+   => BEST bad=2 [(4, 'عَدَد', ['A->O']), (5, 'خِلِص', ['dropped I', 'I->O (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وده كَمَان لَو كُلّ عَدَد خلص فِي لحظة. وِالأَعْدَاد الكِبِيرَة طَوِيلَة أَوِي!
+      heard: وده كمان لو كل عدد خلص في لحظة والأعداد الكبيرة طويلة قوي
+      phones: u d a k a m ɛ n l aʊ k u n l aː d ɔ t x y n d ɔ s f i l a z ɔ w i l a d a d e k i b iː r a t ɔ w iː l a a w iː
+[5] E/Mariam: خلاص… هحتفل النهارده، والمليار السنة الجاية!
+     take 1: bad=0 [] whisper=0.024 unheard=[] lively=25.5
+     take 2: bad=0 [] whisper=0.024 unheard=[] lively=24.5
+   => BEST bad=0 [] whisper=0.024 (2 takes)
+      say: خَلَاص. هَحْتِفِل النَّهَارْدَه، وِالمِلْيَار السَّنَة الجَايَّة!
+      heard: خلاص هحتفل النهار ده والمليار السنة الجاية
+      phones: x a l ɔ s h a ħ t i f i l ə n n ɔ h a r d a w i l m i l j ɔ r s s a n ɛ ɡ a j a
+TOTAL dur 19.28 s | lines with vowel issues: 2 | worst whisper 0.22
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12560.56it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12935.91it/s]
+[0] E/Mariam: السنة الجديدة دي… هعدّ لمليار وبعدين أحتفل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36524.64it/s]
+     take 1: bad=1 [('هَعِدّ', ['I->A (unclear)'])] whisper=0.025 unheard=[] lively=17.8
+     take 2: bad=2 [('هَعِدّ', ['dropped I*']), ('أَحْتِفِل', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.7
+     take 3: bad=2 [('هَعِدّ', ['dropped I*']), ('أَحْتِفِل', ['I->A (unclear)'])] whisper=0.025 unheard=[] lively=20.7
+     take 4: bad=3 [('هَعِدّ', ['dropped I*']), ('لِمِلْيَار', ['dropped I']), ('أَحْتِفِل', ['extra vowel A'])] whisper=0.220 unheard=[] lively=15.6
+     take 5: bad=3 [('الجِدِيدَة', ['dropped I']), ('هَعِدّ', ['dropped I*']), ('أَحْتِفِل', ['I->A (unclear)'])] whisper=0.025 unheard=[] lively=15.6
+     take 6: bad=1 [('هَعِدّ', ['dropped I*', 'extra vowel A'])] whisper=0.025 unheard=[] lively=21.2
+     take 7: bad=2 [('هَعِدّ', ['dropped I*']), ('لِمِلْيَار', ['I->J (vowel heard as consonant)', 'extra vowel A'])] whisper=0.000 unheard=[] lively=13.4
+     take 8: bad=2 [('هَعِدّ', ['dropped I*']), ('لِمِلْيَار', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.7
+   => BEST bad=1 [(3, 'هَعِدّ', ['dropped I*', 'extra vowel A'])] whisper=0.025 (8 takes)  <-- CHECK
+      say: السنة الجديدة دي. هَعِدّ لمليار وبعدين أَحْتِفِل!
+      heard: السنة الجديدة دي هعد المليار وبعدين احتفل
+      phones: ʔ i s s a n a ɡ i d iː d a d iː h a d a l m i l j a r u b aː d i n a ħ t i f i l
+[4] P/Mohammed: وده كمان لو كل عدد خلص في لحظة… والأعداد الكبيرة طويلة أوي!
+     take 1: bad=3 [('وِدَه', ['A->U']), ('كُلّ', ['extra vowel A']), ('خِلِص', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=2 [('عَدَد', ['dropped A']), ('خِلِص', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.000 unheard=[] lively=12.1
+     take 3: bad=3 [('كُلّ', ['extra vowel A']), ('عَدَد', ['dropped A', 'dropped A']), ('خِلِص', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.8
+     take 4: bad=1 [('خِلِص', ['I->A (unclear)', 'I->O (unclear)'])] whisper=0.018 unheard=[] lively=11.7
+     take 5: bad=2 [('لَو', ['dropped A']), ('خِلِص', ['dropped I', 'I->U (unclear)'])] whisper=0.018 unheard=[] lively=14.1
+     take 6: bad=4 [('لَو', ['dropped A']), ('عَدَد', ['dropped A']), ('خِلِص', ['I->U (unclear)', 'I->A (unclear)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=15.1
+     take 7: bad=3 [('عَدَد', ['dropped A']), ('خِلِص', ['dropped I', 'I->U (unclear)']), ('الكِبِيرَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.0
+     take 8: bad=1 [('خِلِص', ['dropped I', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=1 [(5, 'خِلِص', ['dropped I', 'I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وده كَمَان لو كُلّ عدد خِلِص في لحظة. والأعداد الكبيرة طويلة أَوِي!
+      heard: وده كمان لو كل عدد خلص في لحظة والأعداد الكبيرة طويلة قوي
+      phones: w u d a k a m eː n l aʊ k u l l a h d a t x l u s f l a s w i l ʔ aː d e d i k i b iː r t aʊ w iː l a a w iː
+TOTAL dur 19.31 s | lines with vowel issues: 2 | worst whisper 0.071
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12059.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12965.81it/s]
+[0] E/Mariam: السنة الجديدة دي… هعدّ لمليار وبعدين أحتفل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50295.11it/s]
+     take 1: bad=3 [('هَعِدّ', ['dropped I*']), ('لِمِلْيَار', ['dropped I']), ('أَحْتِفِل', ['dropped I*'])] whisper=0.025 unheard=[] lively=16.6
+     take 2: bad=2 [('هَعِدّ', ['dropped I*']), ('أَحْتِفِل', ['I->A (unclear)', 'dropped I*'])] whisper=0.000 unheard=[] lively=18.1
+     take 3: bad=1 [('هَعِدّ', ['extra vowel I'])] whisper=0.220 unheard=[] lively=21.0
+     take 4: bad=1 [('هَعِدّ', ['dropped I*'])] whisper=0.000 unheard=[] lively=16.1
+     take 5: bad=0 [] whisper=0.025 unheard=[] lively=22.2
+     take 6: bad=0 [] whisper=0.345 unheard=[] lively=24.6
+     take 7: bad=1 [('هَعِدّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=24.6
+     take 8: bad=2 [('هَعِدّ', ['dropped I*']), ('لِمِلْيَار', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.1
+   => BEST bad=0 [] whisper=0.025 (8 takes)
+      say: السَّنَة الجِدِيدَة دي. هَعِدّ لِمِلْيَار وبعدين أَحْتِفِل!
+      heard: السنة الجديدة دي هعدي لمليار وبعدين احتفل
+      phones: s a n a ɡ d i d i d a d i h aː d i l m i l j ɔ r u b a d i n a t e f i l
+[4] P/Mohammed: وده كمان لو كل عدد خلص في لحظة… والأعداد الكبيرة طويلة أوي!
+     take 1: bad=7 [('كَمَان', ['dropped A']), ('لَو', ['dropped A']), ('كُلّ', ['extra vowel A']), ('عَدَد', ['extra vowel A']), ('خِلِص', ['I->U (unclear)']), ('لَحْظَة', ['A->U']), ('أَوِي', ['dropped A'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=5 [('وِدَه', ['A->U']), ('عَدَد', ['dropped A']), ('خِلِص', ['I->A (unclear)', 'I->U (unclear)']), ('فِي', ['I->A']), ('لَحْظَة', ['A->U'])] whisper=0.000 unheard=[] lively=14.2
+     take 3: bad=1 [('خِلِص', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=3 [('لَو', ['dropped A']), ('خِلِص', ['I->A (unclear)', 'I->A (unclear)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=3 [('عَدَد', ['dropped A']), ('خِلِص', ['I->U (unclear)', 'I->A (unclear)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=14.2
+     take 6: bad=2 [('خِلِص', ['I->U (unclear)']), ('وِالأَعْدَاد', ['dropped A'])] whisper=0.000 unheard=[] lively=14.3
+     take 7: bad=3 [('كُلّ', ['extra vowel A']), ('خِلِص', ['I->A (unclear)', 'I->U (unclear)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=14.7
+     take 8: bad=2 [('خِلِص', ['I->A (unclear)', 'I->U (unclear)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=14.8
+   => BEST bad=1 [(5, 'خِلِص', ['I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وده كَمَان لو كُلّ عدد خِلِص في لحظة. والأعداد الكِبِيرَة طَوِيلَة أوي!
+      heard: وده كمان لو كل عدد خلص في لحظة والاعداد الكبيرة طويلة قوي
+      phones: u d e k a m e n l aʊ k u l l aː d a x ə l u s f i l a ħ z w u l a d e d i k i b iː r a t aʊ w iː l e e w iː
+TOTAL dur 19.3 s | lines with vowel issues: 1 | worst whisper 0.071
