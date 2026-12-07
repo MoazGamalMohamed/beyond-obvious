@@ -1,25 +1,63 @@
   [FS-B15] line 6: slip-prone word 'عيد' (failed 62% of 24 takes) - consider rewording
 [FS-B15] check OK (7 lines)
-   rescore line 0 words: 0.322 -> 0.292
-   rescore line 4 words: 0.468 -> 0.238
-[FS-B15] re-voicing only lines [0]
-  $ fisabil_vo.py FS-B15 8 0
-   line 0 E: vowels OK | words 0.095 | lively 24.3 | 2.04s
-   line 1 P: vowels OK | words 0.053 | lively 17.5 | 2.03s
-   line 2 P: vowels OK | words 0.075 | lively 17.7 | 5.47s
-   line 3 P: vowels OK | words 0.111 | lively 14.8 | 2.47s
-   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.79s
-   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.58s
-   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.72s
-  $ fs_words.py FS-B15
-[FS-B15] lines [2] keep an audible pause inside a sentence after trimming -> new takes
+[FS-B15] re-voicing only lines [2]
   $ fisabil_vo.py FS-B15 8 2
    line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
    line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
-   line 2 P: vowels OK | words 0.06 | lively 16.4 | 5.67s
+   line 2 P: vowels [[4, 'مِش', ['dropped I']]] | words 0.0 | lively 17.9 | 4.2s
+   line 3 P: vowels OK | words 0.111 | lively 14.8 | 2.06s
+   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
+   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
+[FS-B15] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B15 8 2
+   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
+   line 2 P: vowels [[4, 'مِش', ['dropped I']]] | words 0.064 | lively 16.7 | 3.9s
+   line 3 P: vowels OK | words 0.111 | lively 14.8 | 2.06s
+   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
+   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
+[FS-B15] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B15 8 2
+   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
+   line 2 P: vowels OK | words 0.0 | lively 16.9 | 4.04s
    line 3 P: vowels OK | words 0.111 | lively 14.8 | 2.06s
    line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
    line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
    line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
   $ fs_words.py FS-B15
-[FS-B15] REFUSING TO RENDER: line 2: audible pause inside a sentence: 0.61 s after «سكر»
+[FS-B15] lines [2] keep an audible pause inside a sentence after trimming -> new takes
+  $ fisabil_vo.py FS-B15 8 2
+   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
+   line 2 P: vowels [[2, 'العِيَال', ['I->A (unclear)']]] | words 0.0 | lively 17.1 | 4.05s
+   line 3 P: vowels OK | words 0.111 | lively 14.8 | 1.9s
+   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
+   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
+[FS-B15] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B15 8 2
+   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
+   line 2 P: vowels [[2, 'العِيَال', ['I->A (unclear)']]] | words 0.021 | lively 18.3 | 4.15s
+   line 3 P: vowels OK | words 0.111 | lively 14.8 | 1.9s
+   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
+   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
+[FS-B15] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B15 8 2
+   line 0 E: vowels OK | words 0.095 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.053 | lively 17.5 | 1.85s
+   line 2 P: vowels OK | words 0.021 | lively 16.9 | 4.2s
+   line 3 P: vowels OK | words 0.111 | lively 14.8 | 1.9s
+   line 4 E: vowels OK | words 0.238 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.038 | lively 16.1 | 4.13s
+   line 6 E: vowels OK | words 0.152 | lively 22.4 | 2.6s
+  $ fs_words.py FS-B15
+  $ fs_story.py FS-B15 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/FS-B15.mp4
+  $ fs_story.py FS-B15 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/cover.png
+  $ fs_story.py FS-B15 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/qa_sheet.png
+[FS-B15] QA: 19.8s, -14.3 LUFS
+[FS-B15] done in 160.9 min
