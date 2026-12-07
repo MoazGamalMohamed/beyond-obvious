@@ -12,7 +12,7 @@ EP = dict(code="FS-A21", kind="لو", title="لو رميت عملة من فوق 
     ("E", "إزاي؟! ده نازل من فوق خالص!"),
     ("P", "الهوا بيمسكه… والجنيه بيلف ويهدّي."),
     ("P", "بعد كام متر بس… بيبطّل يسرّع."),
-    ("E", "يعني الخطر الحقيقي… إني أضيّع الجنيه!"),
+    ("E", "خلاص… المشكلة الوحيدة إني هخسر جنيه!"),
 ))
 HEADER = "لو رميت عملة من فوق برج؟"
 TAIL = 1.4
@@ -29,7 +29,7 @@ BEATS = [
          P("1fa99", w="بيلف", x=700, y=600, size=200, anim="spin")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1fa99", w=0, x=560, y=640, size=200, anim="drop"),
          P("23f1_fe0f", w="يسرّع", x=820, y=440, size=180, anim="shake")], labels=[("بيبطل يسرع", "بيبطّل", 540, 330)]),
-    dict(shot="react", who="E", mood="cry", bg="burst3", sticker=("أضيّع الجنيه!", "أضيّع"),
-         props=[P("1fa99", w="الجنيه", x=820, y=560, size=180, anim="spin")]),
+    dict(shot="react", who="E", mood="cry", bg="burst3", sticker=("هخسر جنيه!", "هخسر"),
+         props=[P("1fa99", w="جنيه", x=820, y=560, size=180, anim="spin")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
