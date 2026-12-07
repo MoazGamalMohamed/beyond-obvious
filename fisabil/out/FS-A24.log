@@ -409,3 +409,109 @@ l4 cut 0.09s flow=tight nbad=0 pauses=0 | عشان@0.00 | سرعة@0.34 | الن
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فاتورة@0.28 | الكهربا@0.66 | في@1.08 | بيتنا@1.18 | كان@1.48 | ممكن@1.68 | تبقى@1.96 | عليّا!@2.34
 [FS/FS-A24] 16.94s 1016 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A24/FS-A24.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5120.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 417/527 [00:00<00:00, 4168.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4943.09it/s]
+[0] E/Mariam: لو جسمي كله اتحول لطاقة… هعمل إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11897.70it/s]
+     take 1: bad=2 [('اِتْحَوِّل', ['dropped I*']), ('لِطَاقَة', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=20.1
+     take 2: bad=2 [('اِتْحَوِّل', ['dropped I*']), ('لِطَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['اتحول'] lively=19.3
+     take 3: bad=4 [('لَو', ['dropped A']), ('كُلُّه', ['dropped U']), ('اِتْحَوِّل', ['dropped I*']), ('لِطَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.032 unheard=[] lively=21.9
+     take 4: bad=1 [('لِطَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.032 unheard=[] lively=13.6
+     take 5: bad=0 [] whisper=0.032 unheard=[] lively=20.5
+     take 6: bad=3 [('كُلُّه', ['dropped U']), ('اِتْحَوِّل', ['dropped I*']), ('لِطَاقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.032 unheard=[] lively=22.3
+     take 7: bad=2 [('اِتْحَوِّل', ['dropped I*']), ('هَعْمِل', ['dropped A', 'dropped I*'])] whisper=0.032 unheard=[] lively=22.2
+     take 8: bad=2 [('اِتْحَوِّل', ['dropped I*']), ('لِطَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.032 unheard=[] lively=19.7
+   => BEST bad=0 [] whisper=0.032 (8 takes)
+      say: لو جِسْمِي كله اتحول لطاقة. هعمل إِيه؟
+      heard: لو جسمي كله تحول لطاقة هعمل إيه؟
+      phones: l aʊ ɡ ɪ s m i k u n u t aʊ w ə l ə t ɔ a h a m i l iː
+[4] P/Mohammed: عشان سرعة النور ضخمة أوي… حتة صغيرة تنوّر بلد!
+     take 1: bad=3 [('أَوِي', ['dropped A']), ('حِتَّة', ['A->O']), ('تِنَوَّر', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['extra vowel I']), ('تِنَوَّر', ['I->A (unclear)', 'dropped A*', 'dropped A*'])] whisper=0.023 unheard=[] lively=12.6
+     take 3: bad=1 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=1 [('سُرْعِت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.0
+     take 5: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('تِنَوَّر', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.5
+     take 6: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped U', 'dropped A*']), ('تِنَوَّر', ['dropped I'])] whisper=0.023 unheard=[] lively=13.3
+     take 7: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('تِنَوَّر', ['dropped I'])] whisper=0.000 unheard=[] lively=16.6
+     take 8: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['A->U'])] whisper=0.000 unheard=[] lively=15.7
+   => BEST bad=1 [(1, 'سُرْعِت', ['extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَشَان سُرْعِت النُّور ضَخْمَة أَوِي. حِتَّة صُغَيَّرَة تِنَوَّر بلد!
+      heard: عشان سرعة النور ضخمة أوي حتة صغيرة تنور بلد
+      phones: a ʃ e n s u r a e t u n n uː l d a x m e a w i ħ e t a s u h a j a r ɑ t i n aʊ o r b e l e d
+[5] E/Mariam: يعني فاتورة الكهربا في بيتنا… كان ممكن تبقى عليّا!
+     take 1: bad=3 [('الكَهْرَبَا', ['dropped A*']), ('تِبْقَى', ['dropped I']), ('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=22.0
+     take 2: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=22.8
+     take 3: bad=1 [('الكَهْرَبَا', ['dropped A*'])] whisper=0.125 unheard=[] lively=23.6
+     take 4: bad=2 [('فَاتُورِت', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=23.9
+     take 5: bad=2 [('الكَهْرَبَا', ['extra vowel A']), ('عَلَيَّا', ['dropped A'])] whisper=0.210 unheard=['فاتوره'] lively=17.4
+     take 6: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=20.2
+     take 7: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.022 unheard=[] lively=29.1
+     take 8: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.210 unheard=['فاتوره'] lively=21.2
+   => BEST bad=1 [(8, 'عَلَيَّا', ['dropped A'])] whisper=0.022 (8 takes)  <-- CHECK
+      say: يَعْنِي فَاتُورِت الكهربا فِي بِيتْنَا. كَان مُمْكِن تبقى عليا!
+      heard: يعني فاتورة الكهرباء في بيتنا كان ممكن تبقى علي
+      phones: j aː n i f ɔ t u r y t e k ɔ h r ɔ b a f iː b i t n a k ɛ n m ʊ m k ɪ n t i b a h l aɪ j a
+TOTAL dur 15.72 s | lines with vowel issues: 2 | worst whisper 0.032
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5145.72it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 397/527 [00:00<00:00, 3964.77it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4895.36it/s]
+[4] P/Mohammed: عشان سرعة النور ضخمة أوي… حتة صغيرة تنوّر بلد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25804.73it/s]
+     take 1: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*']), ('تِنَوَّر', ['dropped A*'])] whisper=0.023 unheard=[] lively=17.1
+     take 2: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*', 'dropped A*']), ('تِنَوَّر', ['dropped I', 'dropped A*', 'dropped A*'])] whisper=0.023 unheard=[] lively=13.5
+     take 3: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('النُّور', ['article il- not said (no vowel between the construct t and the sun letter)']), ('تِنَوَّر', ['dropped I'])] whisper=0.000 unheard=[] lively=16.5
+     take 4: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['A->U'])] whisper=0.000 unheard=[] lively=17.0
+     take 5: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['A->O']), ('صُغَيَّرَة', ['dropped U'])] whisper=0.000 unheard=[] lively=14.8
+     take 6: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped U', 'dropped A*']), ('تِنَوَّر', ['I->O (unclear)', 'dropped A*'])] whisper=0.000 unheard=[] lively=15.0
+     take 7: bad=2 [('سُرْعِت', ['dropped U', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('تِنَوَّر', ['dropped I', 'dropped A*', 'dropped A*'])] whisper=0.047 unheard=[] lively=13.9
+     take 8: bad=4 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['A->U']), ('صُغَيَّرَة', ['dropped A*']), ('تِنَوَّر', ['dropped I', 'dropped A*'])] whisper=0.000 unheard=[] lively=14.1
+   => BEST bad=2 [(1, 'سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), (5, 'حِتَّة', ['A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَشَان سُرْعِت النور ضخمة أَوِي. حتة صُغَيَّرَة تِنَوَّر بَلَد!
+      heard: عشان سرعة النور ضخمة قوي حتة صغيرة تنور بلد
+      phones: a ʃ e n s oː r a t u n n uː r d ɔ x m a aʊ i h e t u ts u ʁ a j œ r ɑ t e n aʊ ɔ r b ɛ l e d
+[5] E/Mariam: يعني فاتورة الكهربا في بيتنا… كان ممكن تبقى عليّا!
+     take 1: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=17.7
+     take 2: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=21.9
+     take 3: bad=2 [('تِبْقَى', ['dropped I']), ('عَلَيَّا', ['dropped A'])] whisper=0.210 unheard=['فاتوره'] lively=21.5
+     take 4: bad=2 [('تِبْقَى', ['I->E']), ('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=27.9
+     take 5: bad=2 [('الكَهْرَبَا', ['dropped A*']), ('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=22.0
+     take 6: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=20.2
+     take 7: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.210 unheard=['فاتوره'] lively=20.4
+     take 8: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=20.9
+   => BEST bad=1 [(8, 'عَلَيَّا', ['dropped A'])] whisper=0.125 (8 takes)  <-- CHECK
+      say: يَعْنِي فَاتُورِت الكَهْرَبَا فِي بِيتْنَا. كَان مُمْكِن تِبْقَى عليا!
+      heard: يعني فطورة الكهرباء في بيتنا كان ممكن تبقى علي
+      phones: j a n f ɔ t u r i t e t k ɔ h r ɔ b ɔ f iː b eː k n a k ɛ n m ʊ m k ɪ n t ə b aː l aɪ
+TOTAL dur 15.7 s | lines with vowel issues: 2 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5010.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 510/527 [00:00<00:00, 5098.76it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5222.11it/s]
+[4] P/Mohammed: عشان سرعة النور ضخمة أوي… حتة صغيرة تنوّر بلد!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13154.12it/s]
+     take 1: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['A->O'])] whisper=0.000 unheard=[] lively=13.5
+     take 2: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['A->U'])] whisper=0.000 unheard=[] lively=14.7
+     take 3: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped U']), ('تِنَوَّر', ['dropped A*'])] whisper=0.023 unheard=[] lively=14.9
+     take 4: bad=2 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('صُغَيَّرَة', ['dropped A*'])] whisper=0.023 unheard=[] lively=14.7
+     take 5: bad=2 [('سُرْعِت', ['extra vowel e']), ('تِنَوَّر', ['I->O (unclear)'])] whisper=0.023 unheard=[] lively=17.3
+     take 6: bad=1 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=16.0
+     take 7: bad=4 [('عَشَان', ['A->O']), ('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('أَوِي', ['dropped A']), ('صُغَيَّرَة', ['dropped U'])] whisper=0.097 unheard=[] lively=17.4
+     take 8: bad=3 [('سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حِتَّة', ['A->O']), ('تِنَوَّر', ['I->O (unclear)'])] whisper=0.047 unheard=[] lively=15.1
+   => BEST bad=1 [(1, 'سُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَشَان سرعت النُّور ضَخْمَة أوي. حِتَّة صغيرة تِنَوَّر بَلَد!
+      heard: عشان سرعة النور ضخمة أوي حتة صغيرة تنور بلد
+      phones: a ʃ e n s u r a t u n uː r d ɑ x m e ʔ aʊ h e tː a s u a j o r ɑ t i n a w a r b e l e d
+[5] E/Mariam: يعني فاتورة الكهربا في بيتنا… كان ممكن تبقى عليّا!
+     take 1: bad=2 [('الكَهْرَبَا', ['dropped A*']), ('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=22.5
+     take 2: bad=3 [('فَاتُورِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الكَهْرَبَا', ['dropped A*']), ('عَلَيَّا', ['dropped A'])] whisper=0.210 unheard=['فاتوره'] lively=31.1
+     take 3: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=21.7
+     take 4: bad=0 [] whisper=0.125 unheard=[] lively=19.5
+     take 5: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.125 unheard=[] lively=23.4
+     take 6: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=27.2
+     take 7: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=22.8
+     take 8: bad=1 [('عَلَيَّا', ['dropped A'])] whisper=0.043 unheard=[] lively=20.8
+   => BEST bad=0 [] whisper=0.125 (8 takes)
+      say: يعني فَاتُورِت الكهربا في بِيتْنَا. كَان مُمْكِن تِبْقَى عليا!
+      heard: يعني فطورة الكهرباء في بيتنا كان ممكن تبقى علي
+      phones: j a n i f ɔ t uː r i t i l k ɔ h r a b a v b ɪ t n a k ɛ n m ʊ m k i n t e p aː l a j a
+TOTAL dur 15.54 s | lines with vowel issues: 1 | worst whisper 0.125
