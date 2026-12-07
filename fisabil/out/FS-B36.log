@@ -1,0 +1,57 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7025.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7819.69it/s]
+[0] E/Mariam: الشطة ولعت في بُقي! هات مَيَّة بسرعة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27433.63it/s]
+     take 1: bad=1 [('وَلَّعِت', ['dropped I*'])] whisper=0.584 unheard=['هات', 'بسرعه'] lively=18.2
+     take 2: bad=1 [('وَلَّعِت', ['dropped I*'])] whisper=0.261 unheard=[] lively=28.6
+     take 3: bad=1 [('وَلَّعِت', ['dropped I*'])] whisper=0.555 unheard=['ولعت', 'هات', 'ميه'] lively=24.4
+     take 4: bad=2 [('وَلَّعِت', ['interdental th/dh (not Egyptian)']), ('بُقِّي', ['dropped U'])] whisper=0.229 unheard=[] lively=12.5
+     take 5: bad=2 [('وَلَّعِت', ['dropped A', 'dropped I*']), ('بُقِّي', ['dropped U'])] whisper=0.587 unheard=['الشطه', 'ولعت', 'باي'] lively=33.9
+     take 6: bad=2 [('وَلَّعِت', ['dropped I*']), ('مَيَّة', ['dropped A'])] whisper=0.326 unheard=['ولعت', 'ميه'] lively=25.2
+     take 7: bad=2 [('وَلَّعِت', ['dropped I*']), ('فِي', ['I->U'])] whisper=0.032 unheard=[] lively=22.2
+     take 8: bad=2 [('وَلَّعِت', ['dropped I*']), ('فِي', ['I->O'])] whisper=0.358 unheard=['ميه'] lively=21.2
+   => BEST bad=1 [(1, 'وَلَّعِت', ['dropped I*'])] whisper=0.261 (8 takes)  <-- CHECK
+      say: الشَّطَّة ولعت فِي بُقِّي! هات مَيَّة بسرعة!
+      heard: شاطة ولعت في بوقي هاتمية بسرعة
+      phones: tʃ ɔ t a l a t s iː b uː i h a t m a j a f s ə r a
+[1] P/Mohammed: استني! المَيَّة هتنشر الحرقان في بُقِك أكتر.
+     take 1: bad=1 [('بُقِّك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.254 unheard=['استني'] lively=16.4
+     take 2: bad=1 [('بُقِّك', ['I->A (unclear)'])] whisper=0.143 unheard=[] lively=16.7
+     take 3: bad=3 [('الحَرَقَان', ['MSA q (Egyptian says a glottal stop)', 'A->U']), ('بُقِّك', ['dropped U']), ('أَكْتَر', ['dropped A*'])] whisper=0.028 unheard=[] lively=15.6
+     take 4: bad=4 [('هَتِنْشُر', ['I->U (unclear)']), ('الحَرَقَان', ['dropped A*']), ('بُقِّك', ['MSA q (Egyptian says a glottal stop)']), ('أَكْتَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.9
+     take 5: bad=4 [('المَيَّة', ['A->I']), ('هَتِنْشُر', ['dropped I']), ('الحَرَقَان', ['MSA q (Egyptian says a glottal stop)']), ('بُقِّك', ['MSA q (Egyptian says a glottal stop)', 'dropped I'])] whisper=0.000 unheard=[] lively=14.7
+     take 6: bad=3 [('الحَرَقَان', ['A->U']), ('بُقِّك', ['dropped I']), ('أَكْتَر', ['dropped A*', 'extra vowel O'])] whisper=0.028 unheard=[] lively=13.9
+     take 7: bad=1 [('هَتِنْشُر', ['I->U (unclear)'])] whisper=0.028 unheard=[] lively=17.7
+     take 8: bad=2 [('الحَرَقَان', ['MSA q (Egyptian says a glottal stop)']), ('بُقِّك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.4
+   => BEST bad=1 [(2, 'هَتِنْشُر', ['I->U (unclear)'])] whisper=0.028 (8 takes)  <-- CHECK
+      say: اِسْتَنِّي! المَيَّة هتنشر الحرقان في بُقِّك أَكْتَر.
+      heard: استني المية هتنشر الحرقان في بؤك أكتر
+      phones: i s t a n n i e l m aɪ j a h a d u n tʃ u r a l ħ a r q o a n f y b u e k a k t o r
+[2] P/Mohammed: الشطة فيها مادة بتضحك على عصب الحرارة… فيحس إن فيه نار!
+     take 1: bad=2 [('بِتِضْحَك', ['I->U (unclear)', 'I->U (unclear)']), ('إِنّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=14.8
+     take 2: bad=2 [('إِنّ', ['extra vowel I']), ('نَار', ['A->U'])] whisper=0.125 unheard=[] lively=15.5
+     take 3: bad=3 [('فَيِحِسّ', ['dropped A']), ('إِنّ', ['extra vowel I', 'extra vowel A']), ('نَار', ['A->U'])] whisper=0.019 unheard=[] lively=15.5
+     take 4: bad=1 [('إِنّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.3
+     take 5: bad=1 [('إِنّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=15.0
+     take 6: bad=4 [('عَصَب', ['dropped A*']), ('فَيِحِسّ', ['dropped A']), ('إِنّ', ['extra vowel I', 'extra vowel e']), ('نَار', ['A->U'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=4 [('عَصَب', ['dropped A*']), ('فَيِحِسّ', ['dropped A']), ('إِنّ', ['extra vowel I']), ('نَار', ['A->U'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=2 [('عَصَب', ['dropped A*']), ('إِنّ', ['extra vowel e'])] whisper=0.019 unheard=[] lively=17.7
+   => BEST bad=1 [(8, 'إِنّ', ['extra vowel I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الشَّطَّة فِيهَا مَادَّة بتضحك عَلَى عَصَب الحرارة. فَيِحِسّ إن فيه نَار!
+      heard: الشطة فيها مادة بتضحك على عصب الحرارة فيحس ان فيه نار
+      phones: ʃ o tː o f iː h e m e d d e b e t i t h a k a l a a s o b a l h a r oː r f aɪ j h e s t i n i f iː n oː r
+[3] E/Mariam: طب أطفي النار دي إزاي؟!
+     take 1: bad=0 [] whisper=0.243 unheard=['اطفي'] lively=24.8
+     take 2: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.243 unheard=['النار'] lively=24.8
+     take 3: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.486 unheard=['اطفي', 'النار'] lively=20.7
+     take 4: bad=1 [('أَطْفِي', ['extra vowel O'])] whisper=0.243 unheard=[] lively=19.9
+     take 5: bad=0 [] whisper=0.243 unheard=['اطفي'] lively=22.3
+     take 6: bad=1 [('أَطْفِي', ['extra vowel O'])] whisper=0.000 unheard=[] lively=22.9
+     take 7: bad=0 [] whisper=0.243 unheard=['اطفي'] lively=19.2
+     take 8: bad=0 [] whisper=0.290 unheard=['اطفي'] lively=19.8
+   => BEST bad=0 [] whisper=0.243 (8 takes)  <-- CHECK
+      say: طَب أَطْفِي النَّار دِي إِزَّاي؟
+      heard: طبقت في النار دي إزاي؟
+      phones: d a b a t f n ɔ r d iː ə z eː
+[4] P/Mohammed: اشربي لبن… هو اللي بيشيل الشطة بجد!
