@@ -98,6 +98,12 @@ def openverse(query):
     for x in sorted(res, key=rank):
         url = x.get("url")
         if not url: continue
+        # Skip rawpixel-hosted results: their free downloads can carry a faint
+        # diagonal "rawpixel" watermark (not monetisation-clean).
+        blob = " ".join(str(x.get(k, "")) for k in
+                        ("source", "provider", "creator", "url", "foreign_landing_url")).lower()
+        if "rawpixel" in blob:
+            continue
         try:
             b = _get(url).content
             if _ok_image(b):
@@ -217,6 +223,29 @@ PINNED = {
     "pioneer plaque spacecraft": {
         "file": "Pioneer plaque.svg",
         "creator": "NASA (design C. Sagan & F. Drake, art L. S. Sagan)", "license": "Public Domain", "license_url": ""},
+    # ---- watermark-free replacements (free-stock originals carried faint
+    #      watermarks; these pin clean PD / CC0 / CC-BY Commons files) ----
+    "empty city street at night": {                       # EVERYONE. GONE.
+        "file": "Deserted road Padua (Unsplash).jpg",
+        "creator": "Riccardo Pallaoro", "license": "CC0", "license_url": ""},
+    "industrial robot arm factory": {                     # GHOST FACTORIES
+        "file": "Factory Automation Robotics Palettizing Bread.jpg",
+        "creator": "KUKA Roboter GmbH / Bachmann", "license": "Public Domain", "license_url": ""},
+    "electrical power substation transmission lines": {   # THE GRID NEEDS US
+        "file": "Switchyard Etzenricht2.JPG",
+        "creator": "Zonk43", "license": "Public Domain", "license_url": ""},
+    "industrial diesel generator": {                      # RUNNING ON FUMES
+        "file": "Westinghouse DC generator (1907) driven by Ruston Proctor engine, Museum of Science & Industry, Birmingham 21.1.1995 Scans124 (11634042363).jpg",
+        "creator": "Gillett's Crossing, Bristol, UK", "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "wildfire flames forest night": {                     # NOTHING STOPS IT
+        "file": "High Intensity Fire from the KNP Complex.jpg (704a5870-6772-4288-82f1-f39628facab4).jpg",
+        "creator": "U.S. National Park Service", "license": "Public Domain", "license_url": ""},
+    "abandoned building overgrown with plants": {         # GREEN WINS
+        "file": "Abandoned complex Lessay 05.jpg",
+        "creator": "Caramelia14", "license": "CC0", "license_url": ""},
+    "abandoned building broken windows": {                # THE GIANTS LEAN
+        "file": "Chernobyl nuclear disaster aftermath abandoned town of Pripyat 01.jpg",
+        "creator": "Hnapel", "license": "CC0", "license_url": ""},
 }
 
 def pinned(query):
