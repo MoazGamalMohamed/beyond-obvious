@@ -1,27 +1,46 @@
   [FS-B07] line 1: slip-prone word 'جوه' (failed 72% of 40 takes) - consider rewording
 [FS-B07] check OK (7 lines)
-[FS-B07] re-voicing only lines [1]
+   rescore line 0: 0 -> 1 [('الفِشَار', ['article l not said (ال dropped)'])]
+   re-listen line 0 (large-v3-turbo): يا لهوي الفشر بفرقع
+   rescore line 0 words: 0.19 -> 0.095
+   rescore line 1: 0 -> 2 [('حَبَّايِت', ['dropped A', 'construct: final t not said']), ('نُقْطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said'])]
+   re-listen line 1 (large-v3-turbo): جوه كل حبية فشار نقطة مية صغيرة
+   rescore line 1 words: 0.231 -> 0.031
+   re-listen line 2 (large-v3-turbo): لما تسخن تعمل بخار والحباية مقفولة فالضغط يوصل تسع مرات ضغط الجو
+   rescore line 2 words: 0.033 -> 0.0
+   re-listen line 3 (large-v3-turbo): وبعدين تفرقع والنشا ينفش زي الإسفنج
+   rescore line 3 words: 0.029 -> 0.0
+   re-listen line 4 (large-v3-turbo): طب والحباية اللي ما بتفرقعش
+   rescore line 4 words: 0.125 -> 0.083
+   re-listen line 5 (large-v3-turbo): فيها شرخ البخار هرب منها بدري
+   re-listen line 6 (large-v3-turbo): يعني فتفضت بدري وارتاحت
+   rescore line 6 words: 0.23 -> 0.043
+[FS-B07] re-voicing only lines [0, 1]
+  $ fisabil_vo.py FS-B07 8 0,1
+   line 0 E: vowels OK | words 0.095 | lively 27.2 | 1.96s
+   line 1 P: vowels [[4, 'نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']], [5, 'مَيَّة', ['مَيَّة said light (single y, maaya): needs may-ya']]] | words 0.169 | lively 14.1 | 2.68s
+   line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.7s
+   line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.05s
+   line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
+   line 5 P: vowels OK | words 0.0 | lively 15.4 | 2.5s
+   line 6 E: vowels OK | words 0.043 | lively 15.1 | 1.8s
+[FS-B07] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-B07 8 1
-   line 0 E: vowels OK | words 0.19 | lively 28.6 | 1.7s
-   line 1 P: vowels OK | words 0.231 | lively 11.1 | 2.83s
-   line 2 P: vowels OK | words 0.033 | lively 15.3 | 4.7s
-   line 3 P: vowels OK | words 0.086 | lively 17.5 | 3.16s
-   line 4 E: vowels OK | words 0.125 | lively 18.1 | 1.94s
+   line 0 E: vowels OK | words 0.095 | lively 27.2 | 1.96s
+   line 1 P: vowels [[0, 'جُوَّه', ['dropped A']], [5, 'مَيَّة', ['A->O', 'مَيَّة said light (single y, maaya): needs may-ya']], [6, 'صُغَيَّرَة', ['dropped A*']]] | words 0.031 | lively 19.7 | 2.79s
+   line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.7s
+   line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.05s
+   line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
    line 5 P: vowels OK | words 0.0 | lively 15.4 | 2.5s
-   line 6 E: vowels OK | words 0.23 | lively 15.1 | 1.8s
-  $ fs_words.py FS-B07
-[FS-B07] lines [3] keep an audible pause inside a sentence after trimming -> new takes
-  $ fisabil_vo.py FS-B07 8 3
-   line 0 E: vowels OK | words 0.19 | lively 28.6 | 1.7s
-   line 1 P: vowels OK | words 0.231 | lively 11.1 | 2.65s
-   line 2 P: vowels OK | words 0.033 | lively 15.3 | 4.7s
-   line 3 P: vowels OK | words 0.029 | lively 37.2 | 3.32s
-   line 4 E: vowels OK | words 0.125 | lively 18.1 | 1.94s
+   line 6 E: vowels OK | words 0.043 | lively 15.1 | 1.8s
+[FS-B07] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B07 8 1
+   line 0 E: vowels OK | words 0.095 | lively 27.2 | 1.96s
+   line 1 P: vowels OK | words 0.0 | lively 15.0 | 2.85s
+   line 2 P: vowels OK | words 0.0 | lively 15.3 | 4.7s
+   line 3 P: vowels OK | words 0.0 | lively 37.2 | 3.05s
+   line 4 E: vowels OK | words 0.083 | lively 18.1 | 1.94s
    line 5 P: vowels OK | words 0.0 | lively 15.4 | 2.5s
-   line 6 E: vowels OK | words 0.23 | lively 15.1 | 1.8s
+   line 6 E: vowels OK | words 0.043 | lively 15.1 | 1.8s
   $ fs_words.py FS-B07
-  $ fs_story.py FS-B07 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4
-  $ fs_story.py FS-B07 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/cover.png
-  $ fs_story.py FS-B07 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/qa_sheet.png
-[FS-B07] QA: 20.6s, -14.9 LUFS
-[FS-B07] done in 45.6 min
+[FS-B07] REFUSING TO RENDER: line 0: pause problem: no pause after punctuation 0.12 s after «لهوي!»; line 1: pause problem: no pause after punctuation 0.11 s after «فشار»; line 5: pause problem: no pause after punctuation 0.12 s after «شرخ»
