@@ -34,7 +34,7 @@ MAX_BACK_DAYS = 7  # mirror post_instagram.py's MAX_CATCHUP_DAYS default
 
 # key, display name, schedule file, IG state file, workflow, respect_publish_time
 BRANDS = [
-    ("bo", "Beyond Obvious", "schedule.json", "state_ig.json", "instagram.yml", False),
+    ("bo", "Beyond Obvious", "schedule.json", "state_ig.json", "instagram.yml", True),
     ("wl", "What If Lab", "schedule_whatiflab.json", "state_ig_wl.json", "instagram_wl.yml", True),
     ("iz", "Idiom Zoo", "schedule_idiomzoo_meta.json", "state_idiomzoo_ig.json", "instagram_iz.yml", True),
     ("fs", "Fi Sabil Al-Ilm", "schedule_fisabil.json", "state_fisabil_ig.json", "instagram_fs.yml", True),
