@@ -53,9 +53,16 @@ jobs:
           cat "$GITHUB_OUTPUT"
 
       - name: System deps (cairo, ffmpeg, espeak, fonts)
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq libcairo2-dev ffmpeg espeak-ng fontconfig
+          for i in 1 2 3; do
+            timeout 300 sudo apt-get -o Acquire::Retries=3 update -qq && \
+            timeout 600 sudo -E apt-get -o Acquire::Retries=3 install -y -qq libcairo2-dev ffmpeg espeak-ng fontconfig && break
+            echo "apt attempt $i failed; retrying"; sleep 20
+          done
+          ffmpeg -version | head -1
 
       - uses: actions/setup-python@v5
         with:
