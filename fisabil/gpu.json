@@ -1,6 +1,6 @@
 {
  "_comment": "Fi Sabil GPU voice wave: push this file to run .github/workflows/fisabil_gpu.yml. mode push = new wave (one dataset + `shards` Kaggle GPU sessions of 2 x T4, one worker per GPU), then wait + render; mode wait = only collect the wave.",
- "mode": "push",
+ "mode": "manage",
  "wave": "jan",
  "episodes": [
   "FS-A26",
@@ -68,8 +68,12 @@
  ],
  "shards": 4,
  "takes": 12,
- "parallel": 10,
+ "parallel": 8,
  "accelerator": "",
  "wait_min": 330,
- "_note": "Dec 7 18:00Z: all 62 January shorts (Jan 1-31, A 17:00Z / B 20:00Z) on the GPU, 4 sessions; December wave dec runs alongside."
+ "_note": "Dec 7 18:40Z: manager over the December then January waves. Kaggle allows 2 batch GPU sessions per account; dec-1 is running, the manager starts dec-2, dec-3, jan-1..4 as sessions free up and sends each harvested shard to render.",
+ "waves": [
+  "dec",
+  "jan"
+ ]
 }

@@ -6,8 +6,9 @@ name: Fi Sabil - voice on the free Kaggle GPU, render on GitHub
 #            `fs_make.py <code> fix` there with FS_DEVICE=cuda FS_NO_RENDER=1, brings the takes back, commits them.
 #   render : one CPU job per episode whose every line passed: `fs_make.py <code> render` (the gate is checked again).
 # Start it by pushing fisabil/gpu.json {"wave": "dec", "episodes": [...], "shards": 3, "takes": 12, "parallel": N,
-# "mode": "push"|"wait", "accelerator": "", "wait_min": 330}. push = new wave (dataset + shard kernels, each a 2 x T4
-# session with one worker per GPU) then wait; wait = only collect the wave in fisabil/gpu_state_<wave>.json.
+# "waves": ["dec", "jan"], "mode": "push"|"manage", "wait_min": 330}. push = new wave (dataset + its shards, each a
+# 2 x T4 session with one worker per GPU) then manage; manage = only run the manager over gpu.json "waves".
+# Kaggle runs at most 2 batch GPU sessions per account at a time, so the manager starts shards as sessions free up.
 # Requires repo secrets KAGGLE_API_TOKEN (+ KAGGLE_USERNAME), same as the Idiom Zoo song workflow.
 
 on:
@@ -20,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   push:
@@ -74,13 +76,15 @@ jobs:
           echo "push failed"; exit 1
 
   voice:
-    # waits for every shard of the wave, harvests each as it completes (one runner for the whole wave)
+    # ONE manager for every wave listed in gpu.json "waves" (priority order): starts waiting shards whenever Kaggle
+    # has a free GPU session (2 per account), harvests each finished shard, commits its takes and dispatches the
+    # build workflow (mode render) for its verified episodes right away.
     needs: push
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    outputs:
-      render: ${{ steps.k.outputs.render }}
-      parallel: ${{ needs.push.outputs.parallel }}
+    concurrency:
+      group: fisabil-gpu-manager
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,106 +99,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install --quiet kaggle six
-      - id: k
-        name: Wait for the Kaggle GPU shards and collect the takes
+      - name: Manage the Kaggle GPU shards (start, harvest, commit, send to render)
         env:
-          FS_WAVE: ${{ needs.push.outputs.wave }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: "1"
         run: |
           git pull -q origin "${GITHUB_REF_NAME}" || true
-          python gen_kaggle_fs.py wait
-      - name: Commit the takes to the branch
-        if: always()
-        run: |
-          git config user.name "fisabil-bot"
-          git config user.email "actions@users.noreply.github.com"
-          rm -f fisabil/vo/*.wav.c*.wav
-          wave="${{ needs.push.outputs.wave }}"
-          codes=$(jq -r '.shards[] | select(.harvested) | .codes[]' "fisabil/gpu_state_${wave}.json" 2>/dev/null | sort -u)
-          for c in $codes; do
-            for p in fisabil/vo/${c}* fisabil/out/${c}.log fisabil/out/${c}.gpu.txt; do [ -e "$p" ] && git add -A "$p" || true; done
-          done
-          [ -e "fisabil/gpu_state_${wave}.json" ] && git add "fisabil/gpu_state_${wave}.json" || true
-          git commit -q -m "fisabil GPU voice pass, wave ${wave} (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
-          for i in 1 2 3 4 5 6 7 8; do
-            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep $(( i * 4 + RANDOM % 7 ))
-          done
-          echo "push failed"; exit 1
-
-  render:
-    needs: voice
-    if: ${{ always() && needs.voice.outputs.render != '' && needs.voice.outputs.render != '[]' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    concurrency:
-      group: fisabil-ep-${{ github.ref }}-${{ matrix.code }}
-      cancel-in-progress: false
-    strategy:
-      fail-fast: false
-      max-parallel: ${{ fromJson(needs.voice.outputs.parallel) }}
-      matrix:
-        code: ${{ fromJson(needs.voice.outputs.render) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          filter: blob:none
-          sparse-checkout: fisabil
-      - name: System packages
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: fisabil/constraints.txt
-      - name: Python packages
-        run: |
-          pip install -q -r fisabil/requirements.txt -c fisabil/constraints.txt \
-            --extra-index-url https://download.pytorch.org/whl/cpu
-          python -c "import PIL.features as f; assert f.check('raqm'), 'Pillow without raqm: Arabic would not shape'"
-      - name: Models from the cache (phoneme listener for the gate)
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/huggingface
-          key: fs-hf-v3
-          fail-on-cache-miss: true
-      - name: Render ${{ matrix.code }}
-        working-directory: fisabil
-        env:
-          FS_STAGE: ""
-          FS_MUSIC: ${{ github.workspace }}/fisabil/music
-          WK: "4"
-          PYTHONUNBUFFERED: "1"
-          HF_HUB_OFFLINE: "1"
-        run: |
-          set -o pipefail
-          mkdir -p out
-          python -I fs_make.py "${{ matrix.code }}" render 2>&1 | tee "out/${{ matrix.code }}.console.txt"
-      - name: Upload results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fs-gpu-${{ matrix.code }}
-          if-no-files-found: ignore
-          retention-days: 14
-          path: |
-            fisabil/out/${{ matrix.code }}/
-            fisabil/out/${{ matrix.code }}.console.txt
-      - name: Commit the episode to the branch
-        if: always()
-        run: |
-          git config user.name "fisabil-bot"
-          git config user.email "actions@users.noreply.github.com"
-          for p in fisabil/out/${{ matrix.code }} fisabil/out/${{ matrix.code }}.console.txt; do [ -e "$p" ] && git add -A "$p" || true; done
-          git commit -q -m "fisabil ${{ matrix.code }} render (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
-          for i in 1 2 3 4 5 6 7 8; do
-            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep $(( i * 4 + RANDOM % 7 ))
-          done
-          echo "push failed (the video is still in the run's artifacts)"; exit 1
+          python gen_kaggle_fs.py manage

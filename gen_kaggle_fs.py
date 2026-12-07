@@ -29,7 +29,7 @@ KAGGLE_VO = "/kaggle/temp_fs/fisabil/vo"   # where the kernel unpacks the takes
 WAVE = re.sub(r"[^a-z0-9]", "", (os.environ.get("FS_WAVE") or
                                  str(json.load(open(os.path.join(FS, "gpu.json"))).get("wave", "w1"))).lower()) or "w1"
 DS_SLUG = f"fisabil-voice-src-{WAVE}"
-POLL = 30
+POLL = 60
 CFG = json.load(open(os.path.join(FS, "gpu.json")))
 # GPU type: name it explicitly (an empty machine_shape lands on Kaggle's default pool; CLI 2.x says the old P100
 # default is retired and runs "on a replacement"). T4 x2 is the documented free GPU shape.
@@ -133,8 +133,8 @@ def push_kernel(user, ds, codes, nonce, slug):
               open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
     # accelerator "" = Idiom Zoo's working config (enable_gpu only, Kaggle picks the GPU)
     r, out = run(["kaggle", "kernels", "push", "-p", K_DIR] + (["--accelerator", ACC] if ACC else []))
-    if r.returncode != 0:
-        log("ERROR: kernel push failed"); return False
+    if r.returncode != 0 or "error" in out.lower() or "successfully pushed" not in out.lower():
+        log("kernel not started:", out[-200:]); return False
     return True
 
 
@@ -205,16 +205,21 @@ def push(user):
     pack_dataset(user, codes, nonce)
     ds = upload_dataset(user)
     state = {"wave": WAVE, "nonce": nonce, "dataset": ds, "takes": TAKES,
-             "pushed": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "shards": {}}
-    for i, part in enumerate(shards, 1):
-        slug = f"fs-voice-{WAVE}-{i}"
-        if status(f"{user}/{slug}") == "running":
-            log(slug, "is still RUNNING an older version: not pushing over it"); continue
-        if push_kernel(user, ds, part, nonce, slug):
-            state["shards"][slug] = {"codes": part}
-            log(slug, "->", part)
+             "pushed": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+             "shards": {f"fs-voice-{WAVE}-{i}": {"codes": part} for i, part in enumerate(shards, 1)}}
     json.dump(state, open(STATE, "w"), indent=1)
-    return 0 if state["shards"] else 7
+    return 0
+
+
+def start_shard(user, state, slug):
+    """push one waiting shard; False when Kaggle has no free GPU session (2 per account)"""
+    global TAKES
+    TAKES = state.get("takes", TAKES)
+    if not push_kernel(user, state["dataset"], state["shards"][slug]["codes"], state["nonce"], slug):
+        return False
+    state["shards"][slug]["started"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    log(slug, "started ->", state["shards"][slug]["codes"])
+    return True
 
 
 def harvest(user, slug, sh, nonce):
@@ -252,33 +257,91 @@ def harvest(user, slug, sh, nonce):
     return done, summ
 
 
-def wait_all(user):
-    if not os.path.exists(STATE):
-        log("nothing pushed for wave", WAVE); return 0
-    state = json.load(open(STATE))
-    left = {s for s, v in state["shards"].items() if not v.get("harvested")}
-    done_all = []
-    t0, last = time.time(), {}
-    while left and time.time() - t0 < TIMEOUT_MIN * 60:
-        for slug in sorted(left):
-            word = status(f"{user}/{slug}")
-            if word != last.get(slug):
-                log(time.strftime("%H:%M:%SZ", time.gmtime()), slug, "->", word); last[slug] = word
-            if word == "complete" or word == "error" or word.startswith("cancel"):
-                done, summ = harvest(user, slug, state["shards"][slug], state["nonce"])
-                v = state["shards"][slug]
-                v.update(harvested=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), status=word, verified=done,
-                         minutes={c: x.get("min") for c, x in summ.get("codes", {}).items()})
-                done_all += done
-                left.discard(slug)
-                json.dump(state, open(STATE, "w"), indent=1)
-        if left:
-            time.sleep(POLL)
-    if left:
-        log("still running:", sorted(left), "- the next 'wait' run collects them")
-    log("voice verified on GPU:", done_all)
-    if os.environ.get("GITHUB_OUTPUT"):
-        open(os.environ["GITHUB_OUTPUT"], "a").write(f"render={json.dumps(sorted(done_all, key=posting_key))}\n")
+def git(*a):
+    return subprocess.run(["git"] + list(a), cwd=HERE, capture_output=True, text=True)
+
+
+def commit(msg, paths):
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git("config", "user.name", "fisabil-bot"); git("config", "user.email", "actions@users.noreply.github.com")
+    for p in paths:
+        if os.path.exists(os.path.join(HERE, p)):
+            git("add", "-A", p)
+    if git("commit", "-q", "-m", msg).returncode != 0:
+        return
+    ref = os.environ.get("GITHUB_REF_NAME", "claude/project-thread-xrdc6n")
+    for i in range(8):
+        if git("pull", "-q", "--rebase", "origin", ref).returncode == 0 and git("push", "-q", "origin", "HEAD:" + ref).returncode == 0:
+            return
+        git("rebase", "--abort")
+        time.sleep(4 * (i + 1))
+    log("WARNING: could not push", msg)
+
+
+def dispatch_render(codes):
+    """render (and re-check) the harvested episodes in the normal build workflow, right away"""
+    if not codes or not os.environ.get("GITHUB_ACTIONS"):
+        return
+    repo, ref = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF_NAME")
+    r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/fisabil_build.yml/dispatches",
+                        "-f", f"ref={ref}", "-f", f"inputs[episodes]={json.dumps(codes)}", "-f", "inputs[mode]=render",
+                        "-f", f"inputs[parallel]={CFG.get('parallel', 8)}"], capture_output=True, text=True)
+    log("render dispatched for", codes, "" if r.returncode == 0 else "FAILED: " + (r.stdout + r.stderr)[-300:])
+
+
+def manage(user):
+    """one runner for every wave in gpu.json "waves" (priority order): start waiting shards whenever Kaggle has a
+    free GPU session, harvest each finished shard, commit its takes and send its episodes to render at once."""
+    global STATE
+    waves = [re.sub(r"[^a-z0-9]", "", w.lower()) for w in CFG.get("waves", [WAVE])]
+    states = {}
+    for w in waves:
+        p = os.path.join(FS, f"gpu_state_{w}.json")
+        if os.path.exists(p):
+            states[w] = json.load(open(p))
+    t0, last, busy_until = time.time(), {}, 0
+    while time.time() - t0 < TIMEOUT_MIN * 60:
+        open_shards = 0
+        for w, st in states.items():
+            STATE = os.path.join(FS, f"gpu_state_{w}.json")
+            changed = False
+            for slug, v in st["shards"].items():
+                if v.get("harvested"):
+                    continue
+                open_shards += 1
+                if not v.get("started"):
+                    if time.time() >= busy_until:
+                        if start_shard(user, st, slug):
+                            changed = True
+                        else:
+                            busy_until = time.time() + 120          # no free session: try again in 2 min
+                    continue
+                word = status(f"{user}/{slug}")
+                if word != last.get(slug):
+                    log(time.strftime("%H:%M:%SZ", time.gmtime()), slug, "->", word); last[slug] = word
+                if word == "complete" or word == "error" or word.startswith("cancel"):
+                    done, summ = harvest(user, slug, v, st["nonce"])
+                    v.update(harvested=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), status=word,
+                             verified=sorted(done, key=posting_key),
+                             minutes={c: x.get("min") for c, x in summ.get("codes", {}).items()})
+                    json.dump(st, open(STATE, "w"), indent=1)
+                    paths = [f"fisabil/gpu_state_{w}.json"]
+                    for c in v["codes"]:
+                        paths += [os.path.relpath(q, HERE) for q in glob.glob(os.path.join(VO, c + "*"))
+                                  if ".wav.c" not in q]
+                        paths += [f"fisabil/out/{c}.log", f"fisabil/out/{c}.gpu.txt"]
+                    commit(f"fisabil GPU voice: {slug} ({len(done)}/{len(v['codes'])} verified)", paths)
+                    dispatch_render(sorted(done, key=posting_key))
+                    open_shards -= 1
+                    changed = True
+            if changed:
+                json.dump(st, open(STATE, "w"), indent=1)
+                commit(f"fisabil GPU wave {w}: shard state", [f"fisabil/gpu_state_{w}.json"])
+        if not open_shards:
+            log("every shard harvested"); return 0
+        time.sleep(POLL)
+    log("time is up: push gpu.json (mode manage) again to keep managing")
     return 0
 
 
@@ -287,7 +350,7 @@ def main():
     what = sys.argv[1] if len(sys.argv) > 1 else CFG.get("mode", "push")
     if what == "push":
         return push(user)
-    return wait_all(user)
+    return manage(user)
 
 
 if __name__ == "__main__":

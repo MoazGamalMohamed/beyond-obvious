@@ -10,7 +10,21 @@ on:
     # fisabil/build.json on any other claude/** branch (e.g. a PR branch made from main) must never start a build there.
     branches: ["claude/project-thread-xrdc6n"]
     paths: ["fisabil/build.json"]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    # the Kaggle GPU manager (gen_kaggle_fs.py) sends each harvested shard here with mode render
+    inputs:
+      episodes:
+        description: 'JSON list of episode codes (empty = fisabil/build.json)'
+        required: false
+        default: ''
+      mode:
+        description: 'fix | render | rerender (empty = build.json)'
+        required: false
+        default: ''
+      parallel:
+        description: 'max parallel jobs (empty = build.json)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -35,10 +49,17 @@ jobs:
           sparse-checkout: fisabil/build.json
           sparse-checkout-cone-mode: false
       - id: p
+        env:
+          IN_EPISODES: ${{ github.event.inputs.episodes }}
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_PARALLEL: ${{ github.event.inputs.parallel }}
         run: |
-          echo "codes=$(jq -c .episodes fisabil/build.json)" >> "$GITHUB_OUTPUT"
-          echo "mode=$(jq -r '.mode // "fix"' fisabil/build.json)" >> "$GITHUB_OUTPUT"
-          echo "parallel=$(jq -r '.parallel // 16' fisabil/build.json)" >> "$GITHUB_OUTPUT"
+          if [ -n "${IN_EPISODES}" ]; then echo "codes=$(echo "${IN_EPISODES}" | jq -c .)" >> "$GITHUB_OUTPUT"
+          else echo "codes=$(jq -c .episodes fisabil/build.json)" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "${IN_MODE}" ]; then echo "mode=${IN_MODE}" >> "$GITHUB_OUTPUT"
+          else echo "mode=$(jq -r '.mode // "fix"' fisabil/build.json)" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "${IN_PARALLEL}" ]; then echo "parallel=${IN_PARALLEL}" >> "$GITHUB_OUTPUT"
+          else echo "parallel=$(jq -r '.parallel // 16' fisabil/build.json)" >> "$GITHUB_OUTPUT"; fi
 
   models:
     # Download the models ONCE into the Actions cache; the parallel build jobs then run fully offline
