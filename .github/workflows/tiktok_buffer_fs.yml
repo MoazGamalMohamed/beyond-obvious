@@ -19,11 +19,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = list channels + pending (posts nothing) | post = hand upcoming items to Buffer | now = publish the earliest missing item immediately"
+        description: "check = list channels + pending (posts nothing) | post = hand upcoming items to Buffer | now = publish the earliest missing item immediately | withdraw = delete the listed episodes' scheduled posts from Buffer"
         required: true
         default: "check"
         type: choice
-        options: [check, post, now]
+        options: [check, post, now, withdraw]
+      episodes:
+        description: "withdraw only: comma list of episodes to pull from Buffer, e.g. FS-A02,FS-B17 (they re-queue once their video changes on main)"
+        required: false
+        default: ""
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -48,6 +53,8 @@ jobs:
           SCHEDULE_FILE: "schedule_fisabil.json"
           STATE_FILE: "state_buffer_fs.json"
           CONFIG_FILE: "tiktok_auto_fs.json"
+          VIDEO_DIR: "videos_fisabil"
+          EPISODES: ${{ inputs.episodes || '' }}
           VIDEO_BASE_URL: "https://raw.githubusercontent.com/MoazGamalMohamed/beyond-obvious/main/videos_fisabil/"
           GH_REPO: ${{ github.repository }}
         run: python buffer_tiktok.py
