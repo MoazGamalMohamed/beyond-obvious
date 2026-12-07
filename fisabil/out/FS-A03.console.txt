@@ -1,19 +1,30 @@
   [FS-A03] line 1: slip-prone word 'هتطلع' (failed 62% of 16 takes) - consider rewording
 [FS-A03] check OK (6 lines)
-   re-listen line 0 (large-v3-turbo): هحفر نفق من هنا للناحية التانية من الأرض
-   rescore line 0 words: 0.178 -> 0.0
-   re-listen line 1 (large-v3-turbo): هتطلع فين؟ في نص المحيط الهادي
-   rescore line 1 words: 0.034 -> 0.0
-   re-listen line 2 (large-v3-turbo): طب والرحلة دي طويلة؟
-   re-listen line 3 (large-v3-turbo): حوالي ساعة إلا تلت وهتعدي من قلب الأرض بسرعة الصاروخ
-   rescore line 3 words: 0.038 -> 0.0
-   re-listen line 4 (large-v3-turbo): ولو مفيش هوى هترجع تاني وتروح ويتيجي زي البندول
-   rescore line 4 words: 0.087 -> 0.067
-   re-listen line 5 (large-v3-turbo): يعني هفضل رايحة جاية لآخر العمر
-   rescore line 5 words: 0.032 -> 0.0
-  $ fs_words.py FS-A03
-  $ fs_story.py FS-A03 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/FS-A03.mp4
-  $ fs_story.py FS-A03 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/cover.png
-  $ fs_story.py FS-A03 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/qa_sheet.png
-[FS-A03] QA: 18.6s, -14.3 LUFS
-[FS-A03] done in 9.5 min
+   rescore line 0: 0 -> 1 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)'])]
+   rescore line 3: 0 -> 3 [('تِلْت', ['I->U (unclear)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['article il- not said (no vowel, no doubled letter)'])]
+[FS-A03] re-voicing only lines [0, 3]
+  $ fisabil_vo.py FS-A03 8 0,3
+   line 0 E: vowels [[1, 'نَفَق', ['A->I']], [5, 'التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']]] | words 0.026 | lively 23.1 | 2.72s
+   line 1 P: vowels OK | words 0.0 | lively 18.1 | 2.36s
+   line 2 E: vowels OK | words 0.0 | lively 24.9 | 1.55s
+   line 3 P: vowels [[8, 'بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']]] | words 0.0 | lively 19.3 | 4.6s
+   line 4 P: vowels OK | words 0.067 | lively 16.2 | 3.74s
+   line 5 E: vowels OK | words 0.0 | lively 15.2 | 2.01s
+[FS-A03] lines [0, 3] not clean yet -> another round
+  $ fisabil_vo.py FS-A03 8 0,3
+   line 0 E: vowels [[5, 'التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']], [6, 'مِن', ['dropped I']]] | words 0.026 | lively 21.2 | 2.72s
+   line 1 P: vowels OK | words 0.0 | lively 18.1 | 2.36s
+   line 2 E: vowels OK | words 0.0 | lively 24.9 | 1.55s
+   line 3 P: vowels [[8, 'بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']]] | words 0.0 | lively 15.1 | 4.51s
+   line 4 P: vowels OK | words 0.067 | lively 16.2 | 3.74s
+   line 5 E: vowels OK | words 0.0 | lively 15.2 | 2.01s
+[FS-A03] lines [0, 3] not clean yet -> another round
+  $ fisabil_vo.py FS-A03 8 0,3
+   line 0 E: vowels [[1, 'نَفَق', ['A->U', 'MSA q (Egyptian says a glottal stop)']], [5, 'التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']]] | words 0.152 | lively 19.8 | 2.72s
+   line 1 P: vowels OK | words 0.0 | lively 18.1 | 2.36s
+   line 2 E: vowels OK | words 0.0 | lively 24.9 | 1.55s
+   line 3 P: vowels [[8, 'بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']]] | words 0.0 | lively 15.3 | 4.57s
+   line 4 P: vowels OK | words 0.067 | lively 16.2 | 3.74s
+   line 5 E: vowels OK | words 0.0 | lively 15.2 | 2.01s
+[FS-A03] lines [0, 3] not clean yet -> stop
+[FS-A03] lines [0, 3] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A03 fix

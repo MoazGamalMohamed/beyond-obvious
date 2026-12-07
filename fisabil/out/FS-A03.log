@@ -265,3 +265,96 @@ l4 cut 0.20s flow=live nbad=0 pauses=0 | ولو@0.00 | مفيش@0.33 | هوا،@
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هفضل@0.29 | رايحة@0.63 | جاية@0.93 | لآخر@1.15 | العمر؟!@1.47
 [FS/FS-A03] 18.56s 1113 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A03/FS-A03.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16949.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12838.02it/s]
+[0] E/Mariam: هحفر نفق من هنا… للناحية التانية من الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46565.55it/s]
+     take 1: bad=2 [('نَفَق', ['MSA q (Egyptian says a glottal stop)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=21.2
+     take 2: bad=2 [('نَفَق', ['A->I']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.026 unheard=[] lively=23.1
+     take 3: bad=3 [('هَحْفُر', ['U->A (unclear)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=19.4
+     take 4: bad=3 [('نَفَق', ['MSA q (Egyptian says a glottal stop)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.4
+     take 5: bad=3 [('نَفَق', ['dropped A*']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=16.0
+     take 6: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=18.9
+     take 7: bad=3 [('نَفَق', ['dropped A*']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=22.3
+     take 8: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)', 'extra vowel I']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=21.7
+   => BEST bad=2 [(1, 'نَفَق', ['A->I']), (5, 'التَّانْيَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: هَحْفُر نفق مِن هِنَا. لِلنَّاحْيَة التانية مِن الأَرْض!
+      heard: هحفر نافق من هنا للناحية التانية من الأرض
+      phones: h a x f u r n a s i m i n h e n a l i n n a x a t a n j a m ə n ə l ɔ r d
+[3] P/Mohammed: حوالي ساعة إلا تلت… وهتعدّي من قلب الأرض بسرعة الصاروخ!
+     take 1: bad=2 [('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=13.1
+     take 2: bad=1 [('بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=19.3
+     take 3: bad=3 [('إِلَّا', ['extra vowel A']), ('الأَرْض', ['extra vowel A']), ('بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=16.7
+     take 4: bad=3 [('تِلْت', ['I->A (unclear)']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.6
+     take 5: bad=2 [('وِهَتْعَدِّي', ['extra vowel A']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=15.4
+     take 6: bad=2 [('تِلْت', ['extra vowel I']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=15.1
+     take 7: bad=2 [('وِهَتْعَدِّي', ['dropped A']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.5
+     take 8: bad=3 [('تِلْت', ['I->A (unclear)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=1 [(8, 'بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَوَالِي سَاعَة إِلَّا تِلْت. وِهَتْعَدِّي مِن قلب الأَرْض بسرعت الصَّارُوخ!
+      heard: حوالي ساعة إلا تلت وهتعدي من قلب الأرض بسرعة الصاروخ
+      phones: h a w eː l i s eː a i l l a t i l t u h a t a d d iː m i n a l b a l a r d a b a s oː r aː t u s s a r uː x
+TOTAL dur 16.98 s | lines with vowel issues: 2 | worst whisper 0.067
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 21849.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12590.13it/s]
+[0] E/Mariam: هحفر نفق من هنا… للناحية التانية من الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46362.82it/s]
+     take 1: bad=3 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=20.5
+     take 2: bad=4 [('نَفَق', ['MSA q (Egyptian says a glottal stop)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I']), ('الأَرْض', ['extra vowel A'])] whisper=0.026 unheard=[] lively=22.0
+     take 3: bad=2 [('نَفَق', ['A->I']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.210 unheard=['نفا'] lively=22.2
+     take 4: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=20.8
+     take 5: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=17.2
+     take 6: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=21.2
+     take 7: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=18.1
+     take 8: bad=3 [('نَفَق', ['interdental th/dh (not Egyptian)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=22.0
+   => BEST bad=2 [(5, 'التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), (6, 'مِن', ['dropped I'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: هَحْفُر نَفَء مِن هِنَا. لِلنَّاحْيَة التَّانْيَة من الأرض!
+      heard: هحفر نفق من هنا للنحية التانية من الأرض
+      phones: h a ħ f u r n a f a m i n h i n a l i n n a ħ j a t a n j a m n a l ʔ ɔ r
+[3] P/Mohammed: حوالي ساعة إلا تلت… وهتعدّي من قلب الأرض بسرعة الصاروخ!
+     take 1: bad=2 [('مِن', ['dropped I']), ('بِسُرْعِت', ['I->U (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.2
+     take 2: bad=5 [('مِن', ['I->A (unclear)']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['extra vowel A']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.7
+     take 3: bad=1 [('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=13.6
+     take 4: bad=3 [('مِن', ['dropped I']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=12.5
+     take 5: bad=2 [('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=15.6
+     take 6: bad=1 [('بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=15.1
+     take 7: bad=2 [('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.7
+     take 8: bad=3 [('الأَرْض', ['article il- not said (ال dropped)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=1 [(8, 'بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَوَالِي سَاعَة إِلَّا تِلْت. وِهَتْعَدِّي من قلب الأرض بِسُرْعِت الصَّارُوخ!
+      heard: حوالي ساعة إلا تلت وهتعدي من قلب الأرض بسرعة الصاروخ
+      phones: ħ a w e l i s e aː ʔ i l l e t i l t w a h a t h a d i m i n ʔ a l b a l a r d b a s u r aː t u s s a r uː x
+TOTAL dur 16.89 s | lines with vowel issues: 2 | worst whisper 0.067
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13465.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12451.40it/s]
+[0] E/Mariam: هحفر نفق من هنا… للناحية التانية من الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37011.90it/s]
+     take 1: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('الأَرْض', ['dropped A*'])] whisper=0.000 unheard=[] lively=18.2
+     take 2: bad=3 [('نَفَق', ['MSA q (Egyptian says a glottal stop)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=16.2
+     take 3: bad=2 [('نَفَق', ['A->U', 'MSA q (Egyptian says a glottal stop)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.152 unheard=[] lively=19.8
+     take 4: bad=3 [('نَفَق', ['interdental th/dh (not Egyptian)', 'dropped A*']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=20.7
+     take 5: bad=3 [('هَحْفُر', ['U->A (unclear)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=16.0
+     take 6: bad=3 [('نَفَق', ['MSA q (Egyptian says a glottal stop)']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=18.9
+     take 7: bad=4 [('نَفَق', ['A->U']), ('لِلنَّاحْيَة', ['extra vowel I']), ('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=23.7
+     take 8: bad=2 [('التَّانْيَة', ['article il- not said (no vowel, no doubled letter)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=2 [(1, 'نَفَق', ['A->U', 'MSA q (Egyptian says a glottal stop)']), (5, 'التَّانْيَة', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.152 (8 takes)  <-- CHECK
+      say: هحفر نفق من هِنَا. للناحية التانية مِن الأَرْض!
+      heard: هفر نفق من هنا لناحية تانية من الأرض
+      phones: h a f u r n a f u k m e n h i n a n i n a ħ j a t a n j a m i n u l ʔ ɔ r d
+[3] P/Mohammed: حوالي ساعة إلا تلت… وهتعدّي من قلب الأرض بسرعة الصاروخ!
+     take 1: bad=4 [('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)']), ('بِسُرْعِت', ['I->A (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.1
+     take 2: bad=2 [('تِلْت', ['extra vowel I']), ('بِسُرْعِت', ['I->U (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=11.8
+     take 3: bad=3 [('تِلْت', ['I->A (unclear)']), ('وِهَتْعَدِّي', ['extra vowel A']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.3
+     take 4: bad=4 [('تِلْت', ['I->A (unclear)']), ('الأَرْض', ['extra vowel A']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=15.5
+     take 5: bad=5 [('وِهَتْعَدِّي', ['extra vowel A']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['extra vowel A']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الصَّارُوخ', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.5
+     take 6: bad=3 [('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['extra vowel A']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.6
+     take 7: bad=3 [('تِلْت', ['I->A (unclear)']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.0
+     take 8: bad=1 [('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=15.3
+   => BEST bad=1 [(8, 'بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَوَالِي سَاعَة إِلَّا تِلْت. وِهَتْعَدِّي من قلب الأرض بِسُرْعِت الصاروخ!
+      heard: حوالي ساعة إلا تلت وهتعدي من قلب الأرض بسرعة الصاروخ
+      phones: h a w e l i s ɛ aː i l l a t i l t w u h a t h a d d iː m i n a l b i l a r d u b s oː r a t u s s a r uː x
+TOTAL dur 16.95 s | lines with vowel issues: 2 | worst whisper 0.152
