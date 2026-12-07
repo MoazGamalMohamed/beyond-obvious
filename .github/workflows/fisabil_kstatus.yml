@@ -9,8 +9,12 @@ on:
 jobs:
   status:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/kstatus.json
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -32,3 +36,24 @@ jobs:
           mkdir -p out && kaggle kernels output "$K" -p out || true
           ls -la out || true
           for f in out/*.log out/*.json out/logs/*.txt; do [ -f "$f" ] && { echo "==== $f"; tail -c 6000 "$f"; echo; }; done || true
+
+      - name: Probe (tiny CPU and GPU kernels, to see whether the account's kernels start at all)
+        if: ${{ always() }}
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+        run: |
+          [ "$(python -c "import json;print(json.load(open('fisabil/kstatus.json')).get('probe',False))" 2>/dev/null)" = "True" ] || { echo "no probe requested"; exit 0; }
+          for kind in cpu gpu; do
+            d=probe_$kind; mkdir -p $d
+            printf 'import subprocess,time,platform\nprint("probe start", time.strftime("%%H:%%M:%%S"), platform.node())\nprint(subprocess.run("nvidia-smi -L || true", shell=True, capture_output=True, text=True).stdout)\n' > $d/probe.py
+            gpu=false; [ $kind = gpu ] && gpu=true
+            printf '{"id":"%s/fs-probe-%s","title":"fs-probe-%s","code_file":"probe.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":%s,"enable_internet":false,"dataset_sources":[],"kernel_sources":[],"competition_sources":[]}' "$KAGGLE_USERNAME" $kind $kind $gpu > $d/kernel-metadata.json
+            kaggle kernels push -p $d || true
+          done
+          for i in $(seq 1 16); do
+            sleep 30
+            echo "--- $(date -u +%H:%M:%S)"
+            for kind in cpu gpu; do kaggle kernels status "$KAGGLE_USERNAME/fs-probe-$kind" || true; done
+            kaggle kernels status "$KAGGLE_USERNAME/fisabil-voice-gpu" || true
+          done
+          for kind in cpu gpu; do mkdir -p po_$kind; kaggle kernels output "$KAGGLE_USERNAME/fs-probe-$kind" -p po_$kind || true; cat po_$kind/*.log 2>/dev/null | tail -c 1500; done
