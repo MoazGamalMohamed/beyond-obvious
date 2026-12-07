@@ -1,24 +1,45 @@
 [FS-A10] check OK (6 lines)
-[FS-A10] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A10 8 2
-   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.15s
-   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.84s
-   line 2 E: vowels OK | words 0.195 | lively 23.9 | 2.04s
-   line 3 P: vowels OK | words 0.044 | lively 17.7 | 3.91s
-   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.31s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.72s
-  $ fs_words.py FS-A10
-[FS-A10] lines [3] keep an audible pause inside a sentence after trimming -> new takes
-  $ fisabil_vo.py FS-A10 8 3
-   line 0 E: vowels OK | words 0.204 | lively 23.2 | 2.0s
-   line 1 P: vowels OK | words 0.193 | lively 33.3 | 2.62s
-   line 2 E: vowels OK | words 0.195 | lively 23.9 | 1.9s
-   line 3 P: vowels OK | words 0.089 | lively 16.7 | 3.99s
-   line 4 P: vowels OK | words 0.041 | lively 17.0 | 4.06s
-   line 5 E: vowels OK | words 0.025 | lively 25.5 | 2.56s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36810.42it/s]
+   re-listen line 0 (large-v3-turbo): لو كبسنا الأرض كلها في حجم بيليا
+   rescore line 0 words: 0.204 -> 0.14
+   re-listen line 1 (large-v3-turbo): هتتحول لحفرة صودة بتشفط كل حاجة
+   rescore line 1 words: 0.193 -> 0.127
+   re-listen line 2 (large-v3-turbo): بلية صغيرة وبتشفط كل حاجة
+   rescore line 2 words: 0.195 -> 0.0
+   re-listen line 3 (large-v3-turbo): كل ما تجبس حاجة أكتر جاز بيتها عند سطحها بتزيد
+   rescore line 3 words: 0.089 -> 0.044
+   rescore line 4: 0 -> 1 [('النُّور', ['article il- not said (no vowel, no doubled letter)'])]
+   re-listen line 4 (large-v3-turbo): والأرض في حجم البليا حتى النور مش هيقدر يهرب منها
+   rescore line 4 words: 0.041 -> 0.02
+   re-listen line 5 (large-v3-turbo): يعني أحط الأرض في جيبي تبلعني أنا والجيب
+   rescore line 5 words: 0.025 -> 0.0
+[FS-A10] re-voicing only lines [4]
+  $ fisabil_vo.py FS-A10 8 4
+   line 0 E: vowels OK | words 0.14 | lively 23.2 | 2.0s
+   line 1 P: vowels OK | words 0.127 | lively 33.3 | 2.62s
+   line 2 E: vowels OK | words 0.0 | lively 23.9 | 1.9s
+   line 3 P: vowels OK | words 0.044 | lively 16.7 | 3.99s
+   line 4 P: vowels [[5, 'النُّور', ['article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 19.8 | 4.16s
+   line 5 E: vowels OK | words 0.0 | lively 25.5 | 2.56s
+[FS-A10] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-A10 8 4
+   line 0 E: vowels OK | words 0.14 | lively 23.2 | 2.0s
+   line 1 P: vowels OK | words 0.127 | lively 33.3 | 2.62s
+   line 2 E: vowels OK | words 0.0 | lively 23.9 | 1.9s
+   line 3 P: vowels OK | words 0.044 | lively 16.7 | 3.99s
+   line 4 P: vowels [[6, 'مِش', ['I->U (unclear)']]] | words 0.02 | lively 10.9 | 4.25s
+   line 5 E: vowels OK | words 0.0 | lively 25.5 | 2.56s
+[FS-A10] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-A10 8 4
+   line 0 E: vowels OK | words 0.14 | lively 23.2 | 2.0s
+   line 1 P: vowels OK | words 0.127 | lively 33.3 | 2.62s
+   line 2 E: vowels OK | words 0.0 | lively 23.9 | 1.9s
+   line 3 P: vowels OK | words 0.044 | lively 16.7 | 3.99s
+   line 4 P: vowels OK | words 0.0 | lively 16.8 | 4.13s
+   line 5 E: vowels OK | words 0.0 | lively 25.5 | 2.56s
   $ fs_words.py FS-A10
   $ fs_story.py FS-A10 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A10/FS-A10.mp4
   $ fs_story.py FS-A10 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A10/cover.png
   $ fs_story.py FS-A10 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A10/qa_sheet.png
-[FS-A10] QA: 19.2s, -14.9 LUFS
-[FS-A10] done in 21.5 min
+[FS-A10] QA: 20.0s, -14.7 LUFS
+[FS-A10] done in 43.8 min
