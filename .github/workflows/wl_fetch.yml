@@ -34,19 +34,6 @@ jobs:
           python fetch_media.py || true
           echo "===== build_toon.py photos ====="
           python fetch_toon_media.py || true
-          echo "===== MISS SUMMARY ====="
-          python - <<'PY'
-import json, os
-import fetch_media as fm
-from lf_script import SCRIPT
-miss=[]
-for d in SCRIPT:
-    q=d.get("img")
-    if q and not os.path.exists(os.path.join(fm.MEDIA, fm.slug(q)+".jpg")):
-        miss.append(q)
-print(f"{len(miss)} MISSING on open network:")
-for q in miss: print("  MISS:", q)
-PY
           echo "resolved jpgs:"; ls assets/media/*.jpg | wc -l
       - name: Upload media
         uses: actions/upload-artifact@v4
