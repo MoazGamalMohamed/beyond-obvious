@@ -160,33 +160,56 @@ def post_video(uid, tok, video_url, caption):
     return pub.get("id")
 
 
+def _not_ready(e):
+    """A publish that raced the container's registration (eventual consistency):
+    code 24 / subcode 4279009 "media not found" / "cannot be found"."""
+    m = str(e).lower()
+    return "4279009" in m or "media not found" in m or "cannot be found" in m
+
+
 def post_teaser(uid, tok, text, link):
-    def _publish(data):
-        cont = T._req("%s/threads" % uid, data=data, method="POST")
-        pub = T._req("%s/threads_publish" % uid,
-                     data={"creation_id": cont["id"], "access_token": tok}, method="POST")
-        return pub.get("id")
+    def _create(data):
+        return T._req("%s/threads" % uid, data=data, method="POST")["id"]
+
+    def _publish(cid):
+        # Threads containers are eventually consistent: publishing right after
+        # creation can return 4279009 "media not found" until the container
+        # registers. Retry with a short backoff (post_video polls status for the
+        # same reason; a TEXT container exposes no useful status, so we retry).
+        last = None
+        for _ in range(8):
+            try:
+                return T._req("%s/threads_publish" % uid,
+                              data={"creation_id": cid, "access_token": tok},
+                              method="POST").get("id")
+            except Exception as e:
+                last = e
+                if _not_ready(e):
+                    time.sleep(5)
+                    continue
+                raise
+        raise last
 
     data = {"media_type": "TEXT", "text": text, "access_token": tok}
     if link:
         data["link_attachment"] = link
     try:
-        return _publish(data)
+        cid = _create(data)
+        time.sleep(3)
+        return _publish(cid)
     except Exception as e:
-        # Threads rejects instagram.com reel URLs as link attachments, and signals
-        # it inconsistently: sometimes subcode 4279047 "invalid link attachment" at
-        # publish, sometimes it invalidates the container so publish reports 4279009
-        # "media not found". Either way, when a link was attached, drop it and post
-        # the teaser text-only so it still lands and the pipeline advances to the
-        # next reel, instead of hard-failing and re-picking the same one forever.
+        # instagram.com reel URLs are rejected as link attachments (subcode 4279047
+        # "invalid link attachment"); and a link the container can't resolve can also
+        # leave it unpublishable (persistent 4279009 after the retries above). Either
+        # way, drop the link and post the teaser text-only so it still lands and the
+        # pipeline advances to the next reel instead of re-picking this one forever.
         msg = str(e).lower()
-        link_rejected = ("4279047" in msg or "invalid link attachment" in msg
-                         or "4279009" in msg or "media not found" in msg
-                         or "cannot be found" in msg)
-        if link and link_rejected:
-            T.log("[%s] Threads rejected the link attachment; posting the teaser text-only." % BRAND)
+        if link and ("4279047" in msg or "invalid link attachment" in msg or _not_ready(e)):
+            T.log("[%s] link teaser failed (%s); posting the teaser text-only." % (BRAND, msg[:80]))
             data.pop("link_attachment", None)
-            return _publish(data)
+            cid = _create(data)
+            time.sleep(3)
+            return _publish(cid)
         raise
 
 

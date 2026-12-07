@@ -69,13 +69,30 @@ def pick(sched, state, now):
 
 
 def post_teaser(uid, tok, text, link):
+    import time
     data = {"media_type": "TEXT", "text": text, "access_token": tok}
     if link:
         data["link_attachment"] = link
-    cont = T._req("%s/threads" % uid, data=data, method="POST")
-    pub = T._req("%s/threads_publish" % uid,
-                 data={"creation_id": cont["id"], "access_token": tok}, method="POST")
-    return pub.get("id")
+    cid = T._req("%s/threads" % uid, data=data, method="POST")["id"]
+    # Threads containers are eventually consistent: publishing right after creation
+    # can return 4279009 "media not found" until the container registers. Retry with
+    # a short backoff. (The YouTube link used here is accepted by Threads, unlike an
+    # instagram.com reel URL, so no link-drop fallback is needed.)
+    time.sleep(3)
+    last = None
+    for _ in range(8):
+        try:
+            return T._req("%s/threads_publish" % uid,
+                          data={"creation_id": cid, "access_token": tok},
+                          method="POST").get("id")
+        except Exception as e:
+            last = e
+            m = str(e).lower()
+            if "4279009" in m or "media not found" in m or "cannot be found" in m:
+                time.sleep(5)
+                continue
+            raise
+    raise last
 
 
 def main():
