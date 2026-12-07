@@ -344,6 +344,8 @@ def write_upload(segs, total, path):
     chap_lines = []
     for k, title in CHAPTERS:
         if k in cs: chap_lines.append(f"{ts(cs[k])} {title}")
+    if chap_lines:                                     # YouTube chapters must start at 0:00
+        chap_lines[0] = "0:00 " + chap_lines[0].split(" ", 1)[1]
     if hasattr(T, "DESC"):
         desc = (f"{TITLE} | {getattr(T, 'BRAND_NAME', 'What If Lab')}\n\n{T.DESC.strip()}\n\nCHAPTERS\n"
                 + "\n".join(chap_lines)

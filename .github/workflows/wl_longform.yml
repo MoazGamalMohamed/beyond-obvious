@@ -22,6 +22,9 @@ on:
       preset:
         description: "x264 preset (medium | slow)"
         default: ""
+      engine_ref:
+        description: "optional commit: render with the engine files of that commit (exact re-render of an approved film, current photos)"
+        default: ""
   push:
     branches: ["claude/project-thread-10eaga"]
     paths:
@@ -38,6 +41,14 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+
+      - name: Engine from an earlier commit
+        if: github.event.inputs.engine_ref != ''
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.event.inputs.engine_ref }}"
+          git checkout FETCH_HEAD -- studio_longform/build.py studio_longform/lf_core.py studio_longform/lf_media.py \
+            studio_longform/lf_scenes.py studio_longform/lf_score.py studio_longform/lf_toon.py studio_longform/lf_script.py
+          git status --short
 
       - name: What to render
         id: q
@@ -105,8 +116,10 @@ jobs:
           LF_CLIP_SHEETS: ${{ steps.q.outputs.mode == 'qa' && '1' || '' }}
         run: |
           python fetch_media.py
-          python fetch_clips.py
-          if [ "${{ steps.q.outputs.mode }}" != "qa" ]; then python depth_maps.py; fi
+          if [ -z "${{ github.event.inputs.engine_ref }}" ]; then
+            python fetch_clips.py
+            if [ "${{ steps.q.outputs.mode }}" != "qa" ]; then python depth_maps.py; fi
+          fi
           echo "photos: $(ls assets/media/*.jpg 2>/dev/null | wc -l)   clips: $(ls assets/clips/*.mp4 2>/dev/null | wc -l)"
 
       - name: QA contact sheets

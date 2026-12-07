@@ -163,6 +163,22 @@ BY = {"2.0": "https://creativecommons.org/licenses/by/2.0/",
       "3.0": "https://creativecommons.org/licenses/by/3.0/",
       "4.0": "https://creativecommons.org/licenses/by/4.0/"}
 PINNED = {
+    # ---- ShareAlike swaps (Dec 7): these 5 beats had resolved to CC BY-SA files through the old licence filter ----
+    "nuclear cooling tower steam": {                       # humans
+        "file": "Watts Bar Nuclear Plant Cooling Towers (2) - Rhea County, Tennessee - March 15, 2015.jpg",
+        "creator": "David Ratledge", "license": "CC BY 4.0", "license_url": BY["4.0"]},
+    "rock strata layers geology": {                        # humans
+        "file": "Sedimentary Rock Layers Zabriskie Point Death Valley USA.jpg",
+        "creator": "Brigitte Werner", "license": "CC0", "license_url": ""},
+    "rusted abandoned car wreck": {                        # humans
+        "file": "23-16-052-car.jpg",
+        "creator": "Dsdugan", "license": "CC0", "license_url": ""},
+    "clouds from above airplane window": {                 # oceans
+        "file": "Aerial photograph of clouds (from airplane) 1.jpg",
+        "creator": "Pöllö", "license": "CC BY 3.0", "license_url": BY["3.0"]},
+    "dry riverbed drought": {                              # oceans
+        "file": "Dry creek bed, Quivira Refuge (8426146245).jpg",
+        "creator": "U.S. Fish and Wildlife Service (Rachel Laubhan/USFWS)", "license": "Public Domain", "license_url": ""},
     # ---- the "week" chapter (farms / pets / city reclaimed) ----
     "empty city street no people deserted": {
         "file": "Powell Street near turntable, San Francisco, California, May 19, 2020.jpg",
@@ -337,6 +353,37 @@ def pinned(query):
         break
     return None
 
+def _clean(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>?", "", html.unescape(h or ""))).strip()
+
+def repair_attribution(entry):
+    """Older Wikimedia entries kept raw HTML (and were cut mid-tag) in the creator / attribution.
+    Re-read the file's metadata and rebuild a clean credit line. Returns True if the entry was fixed."""
+    title = entry.get("title", "")
+    if not title.startswith("File:"):
+        return False
+    for k in range(4):
+        try:
+            r = SESS.get("https://commons.wikimedia.org/w/api.php", timeout=25, params={
+                "action": "query", "format": "json", "titles": title, "prop": "imageinfo", "iiprop": "extmetadata"})
+            if r.status_code == 429:
+                time.sleep(8 + 6 * k); continue
+            pg = next(iter(r.json()["query"]["pages"].values()))
+            md = (pg.get("imageinfo") or [{}])[0].get("extmetadata", {})
+            artist = _clean(md.get("Artist", {}).get("value")) or _clean(md.get("Credit", {}).get("value"))
+            lic = _clean(md.get("LicenseShortName", {}).get("value")) or entry.get("license", "")
+            url = _clean(md.get("LicenseUrl", {}).get("value"))
+            if not artist:
+                return False
+            artist = artist[:120]
+            entry["creator"], entry["license"] = artist, lic
+            entry["attribution"] = (f'"{title}" by {artist} is licensed under {lic} ({url}).' if url
+                                    else f'"{title}" by {artist} ({lic}).')
+            return True
+        except Exception:
+            time.sleep(5)
+    return False
+
 def fetch_one(query, src):
     got = pinned(query)
     if got:
@@ -384,6 +431,10 @@ def main():
             miss += 1
             print(f"  MISS {q}  (will fall back to vector scene)", flush=True)
         time.sleep(0.3)
+    for sl_, c in credits.items():                  # clean up credit lines that still carry raw HTML
+        if "<" in (c.get("attribution") or "") or "<" in (c.get("creator") or ""):
+            print("  credit fixed" if repair_attribution(c) else "  credit NOT fixed", c.get("title", sl_)[:70], flush=True)
+            time.sleep(0.5)
     json.dump(credits, open(cfile, "w"), indent=1)
     # human-readable credits
     lines = ["Image credits — all free for commercial use + modification:\n"]
