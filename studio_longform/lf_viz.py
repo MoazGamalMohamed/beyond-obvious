@@ -6,6 +6,7 @@
   slice   - one year as a share of the life lived so far, at ages 5, 10, 25 and 50 (Janet's ratio idea)
   logline - ages 5, 10, 20, 40, 80 equally spaced: if felt time is logarithmic, each doubling feels the same
   memdots - remembered events along a life: sparse early, a bump from ~10 to ~30, thin during routine
+  friction - two rough skin surfaces sliding: bumps snag at the contact points, which glow as heat
 
 All three are animated from the beat's local time lt and stay readable behind a caption.
 """
@@ -207,7 +208,46 @@ def memdots(c, lt, dur, key="year", labels=True):
         sc.text(c, "EACH DOT = A MEMORY", xb, 170, 36, sc.HEAD, (*sc.SUB, b), align="r", track=2)
 
 
-VIZ = {"atom": atom, "repel": repel, "foil": foil, "slice": year_slice, "logline": logline, "memdots": memdots}
+def friction(c, lt, dur, key="year", labels=True):
+    """Two rough skin surfaces (your palms, zoomed in) slide back and forth: bumps snag where they meet,
+    and the contact points glow warmer the longer you rub."""
+    cy, gap, depth = H * 0.45, 44, 230
+    v = math.cos(lt * 2.6)                                          # sliding speed (sign = direction)
+    off = 150 * math.sin(lt * 2.6)
+    heat = ease(prog(lt, 0.4, max(1.5, dur * 0.75)))
+    def surface(y0, s, shift, col, seed):
+        R = random.Random(seed); pts = []; x = -320.0
+        while x < W + 320:
+            pts.append((x + shift, y0 - s * R.uniform(6, 62))); x += R.uniform(40, 80)
+        c.move_to(pts[0][0], y0 + s * depth)
+        for px, py in pts: c.line_to(px, py)
+        c.line_to(pts[-1][0], y0 + s * depth); c.close_path()
+        c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgba(0.35, 0.18, 0.12, 0.9); c.set_line_width(4); c.stroke()
+    warm = 0.10 * heat
+    surface(cy + gap, 1, 0.0, (0.86, 0.62 - warm, 0.50 - warm), 21)  # lower palm, bumps pointing up
+    surface(cy - gap, -1, off, (0.93, 0.72 - warm, 0.60 - warm), 34) # upper palm, bumps pointing down, sliding
+    for i, x in enumerate(range(140, W, 210)):                       # contact points: snag, then glow
+        flick = 0.5 + 0.5 * math.sin(lt * 9 + i * 1.7)
+        a = heat * (0.35 + 0.65 * abs(v)) * (0.55 + 0.45 * flick)
+        g = cairo.RadialGradient(x, cy, 0, x, cy, 80 + 50 * heat)
+        g.add_color_stop_rgba(0, 1.0, 0.92, 0.55, a); g.add_color_stop_rgba(0.45, 1.0, 0.50, 0.10, 0.75 * a)
+        g.add_color_stop_rgba(1, 1.0, 0.30, 0.05, 0.0)
+        c.set_source(g); c.arc(x, cy, 130, 0, 2 * math.pi); c.fill()
+        R = random.Random(i * 7 + int(lt * 6))                       # a few sparks flying off each snag
+        for k in range(3):
+            sx, sy = x + R.uniform(-60, 60), cy + R.uniform(-50, 50)
+            c.arc(sx, sy, R.uniform(2, 5), 0, 2 * math.pi); c.set_source_rgba(1.0, 0.88, 0.45, a * R.uniform(0.4, 1)); c.fill()
+    if not labels:
+        return
+    f = ease_out(prog(lt, 0.6, 1.4))
+    sc.text(c, "YOUR PALMS, ZOOMED IN", W / 2, cy - gap - depth - 40, 46, sc.HEAD, (1, 1, 1, 0.95 * f), align="c")
+    h = ease_out(prog(lt, 2.0, 3.0))
+    if h > 0:
+        sc.text(c, "BUMPS SNAG \u2192 HEAT", W / 2, cy + gap + depth + 80, 54, sc.HEAD, (1.0, 0.82, 0.40, h), align="c")
+
+
+VIZ = {"atom": atom, "repel": repel, "foil": foil, "slice": year_slice, "logline": logline, "memdots": memdots,
+       "friction": friction}
 
 
 def draw(c, name, lt, dur, key, quiet=False, **opts):

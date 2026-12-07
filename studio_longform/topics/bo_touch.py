@@ -178,7 +178,7 @@ SCRIPT = [
       title="TRY IT NOW", sub="glass, then paper", imgs=["hand touching paper"]),
     S("k1000", "shot",
       "Friction is the same story. Rub your palms together, fast. Tiny bumps on your skin snag and tug on each other, atom against atom, and the warmth you feel is that electric tugging turning into heat.",
-      cap="Friction: electric tugs turned into heat", imgs=["hands rubbing together"]),
+      cap="Friction: electric tugs turned into heat", viz="friction"),
     S("k1000", "shot",
       "Even warmth reaches you this way. Wrap your hands around a hot mug, and its fast, jiggling molecules shove on the molecules in your skin, making them jiggle faster too. That shove, passed along, is what you feel as heat.",
       cap="Heat = jiggling molecules shoving yours", imgs=["hands holding hot coffee mug"]),
