@@ -19,6 +19,18 @@ against the Pages limit. Threads video limits are 5 min / 1 GB / 9:16, so the
 **Fi Sabil is on hold:** `threads_fs.yml` sets `THREADS_HOLD: "1"`, so FS never
 posts to Threads until that line is removed (and its IG posting is live).
 
+**Long-form films:** `threads_longform.yml` posts a Threads **text teaser +
+YouTube link** for each WL/BO/IZ long-form film (long-form >5 min exceeds the
+Threads video limit, so the full film stays on YouTube/Facebook). It reads
+`studio_longform/publish/longform_schedule.json` and posts a film's teaser only
+**at/after its `publish_at`** (the YouTube video is private until its slot, so
+the link 404s before then). The schedule's permanent home is the long-form
+engine branch (`claude/project-thread-10eaga`), which the pipeline appends to as
+each film is scheduled; the workflow fetches the schedule from that branch at
+run time, falling back to `main`'s copy, then to an empty schedule. So the
+teasers fire on each film's slot with no PR dependency, and it stays a no-op
+whenever no film is due.
+
 ## The one thing that is different from IG/FB
 
 Threads is **not** on the Facebook Graph API. It has its own host
