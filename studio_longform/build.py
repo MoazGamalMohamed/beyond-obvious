@@ -92,13 +92,13 @@ def doc_caption(c, s, key, lt):
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55 * a)
     c.set_source(g); c.rectangle(0, H - 260, W, 260); c.fill()
     c.set_source_rgba(acc[0], acc[1], acc[2], 0.95 * a); c.rectangle(x, y - 40, 6, 52); c.fill()
-    sc.text(c, s.upper(), x + 24 + 14 * (1 - a), y, 38, sc.HEAD, (*sc.INK, a), track=3)
+    sc.text(c, sc.caps(s), x + 24 + 14 * (1 - a), y, 38, sc.HEAD, (*sc.INK, a), track=3)
 
 def lower_text(c, d, key, lt, y=812):
     acc = sc.pal(key)[1]
     fy = math.sin(lt * 0.9) * 5           # gentle continuous float so held text breathes
     if d.get("title"):
-        sc.kinetic(c, d["title"].upper(), W / 2, y + fy, 112, lt, acc, sc.DISP, maxw=1640)
+        sc.kinetic(c, sc.caps(d["title"]), W / 2, y + fy, 112, lt, acc, sc.DISP, maxw=1640)
     if d.get("sub"):
         a = ease_out(prog(lt, 0.35, 0.95))
         sc.block(c, d["sub"], W / 2, y + 112 + fy, 46, sc.BODY, (*sc.INK, 0.92 * a),
@@ -205,7 +205,7 @@ def draw_scene(c, seg, lt):
             sc.counter(c, d["num"], W / 2, H * 0.47, 240, lt, dur,
                        kind=d.get("numfmt", "comma"), suffix=d.get("suffix", ""), rgba=acc)
         if d.get("title"):
-            sc.text(c, d["title"].upper(), W / 2, H * 0.47 + 150, 70, sc.HEAD, sc.INK, align="c")
+            sc.text(c, sc.caps(d["title"]), W / 2, H * 0.47 + 150, 70, sc.HEAD, sc.INK, align="c")
         if d.get("sub"):
             a = ease_out(prog(lt, 0.4, 1.0))
             sc.text(c, d["sub"], W / 2, H * 0.47 + 215, 42, sc.BODY, (*sc.SUB, a), align="c")

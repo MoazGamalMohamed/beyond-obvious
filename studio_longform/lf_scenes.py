@@ -5,7 +5,7 @@ drawn programmatically (no stock footage) in a consistent dark, cinematic
 style with per-chapter accent palettes, kinetic typography, animated data
 read-outs and a red-arrow attention cue.
 """
-import math, cairo, numpy as np
+import math, re, cairo, numpy as np
 from lf_core import W, H, clamp, prog, ease, ease_out, ease_in, ease_out_back, lerp
 
 DISP, HEAD, BODY = "Anton", "Oswald", "Montserrat"
@@ -37,6 +37,7 @@ def _glyph(c, font, bold, size, ch):
     """Select a face that really has this character: the display fonts (Anton, Oswald) lack Greek mu and
     Oswald lacks arrows, which cairo would draw as empty boxes. mu -> the micro sign (same shape, in Latin-1);
     anything still missing is drawn in Montserrat. Returns the character to draw."""
+    if ch == "\u039c": ch = "\u00b5"      # str.upper() turns the micro sign into Greek capital Mu: no font has it
     if ch == "\u03bc" and font != BODY: ch = "\u00b5"
     _face(c, font, bold); c.set_font_size(size)
     key = (font, bold, ch)
@@ -49,6 +50,15 @@ def _glyph(c, font, bold, size, ch):
     if not _HAS[key]:
         _face(c, BODY, True); c.set_font_size(size)
     return ch
+
+_UNIT = re.compile(r"(?<=\d)(\s?)(µs|μs|ns|ms)\b", re.I)
+def caps(s):
+    """Upper-case for chips and titles, but keep time units readable: 45 µs, 59 ns (not µS / NS)."""
+    out, last = [], 0
+    for m in _UNIT.finditer(s):
+        out.append(s[last:m.start()].upper()); out.append(m.group(1) + m.group(2).lower()); last = m.end()
+    out.append(s[last:].upper())
+    return "".join(out)
 
 def tw(c, s, size, font=BODY, bold=True, track=0.0):
     w = 0.0
