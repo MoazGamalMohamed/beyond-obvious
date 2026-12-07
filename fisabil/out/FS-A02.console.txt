@@ -1,37 +1,29 @@
   [FS-A02] line 1: slip-prone word 'إحنا' (failed 72% of 88 takes) - consider rewording
   [FS-A02] line 1: slip-prone word 'طيران' (failed 62% of 32 takes) - consider rewording
-  [FS-A02] line 1: slip-prone word 'الشرق' (failed 62% of 32 takes) - consider rewording
   [FS-A02] line 2: slip-prone word 'أسرع' (failed 62% of 32 takes) - consider rewording
   [FS-A02] line 4: slip-prone word 'هيبقى' (failed 65% of 104 takes) - consider rewording
   [FS-A02] line 4: slip-prone word 'وست' (failed 62% of 32 takes) - consider rewording
 [FS-A02] check OK (6 lines)
-   rescore line 0: 0 -> 1 [('هَيِحْصَلِّنَا', ['dropped I*'])]
-   rescore line 1: 0 -> 2 [('نَاحْيِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said']), ('الشَّرْق', ['article il- not said (no vowel, no doubled letter)'])]
-   rescore line 2: 0 -> 2 [('بِسُرْعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said']), ('وِرُبْعُمِيَّة', ['dropped U', 'U->A (unclear)'])]
-   line 5: not heard ['هنام', 'كفايه']
-[FS-A02] re-voicing only lines [0, 1, 2, 5]
-  $ fisabil_vo.py FS-A02 8 0,1,2,5
-   line 0 E: vowels OK | words 0.143 | lively 19.8 | 2.52s
-   line 1 P: vowels [[5, 'الشَّرْق', ['article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 13.4 | 2.85s
-   line 2 P: vowels [[0, 'بِسُرْعِت', ['I->U (unclear)', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']], [2, 'وِرُبْعُمِيت', ['U->A (unclear)', 'construct: final t not said']], [5, 'السَّاعَة', ['article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 18.5 | 4.22s
-   line 3 E: vowels OK | words 0.105 | lively 27.2 | 1.83s
-   line 4 P: vowels OK | words 0.0 | lively 17.6 | 3.43s
-   line 5 E: vowels OK | words 0.0 | lively 32.3 | 2.12s
-[FS-A02] lines [1, 2] not clean yet -> another round
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35127.20it/s]
+[FS-A02] re-voicing only lines [1, 2]
   $ fisabil_vo.py FS-A02 8 1,2
    line 0 E: vowels OK | words 0.143 | lively 19.8 | 2.52s
-   line 1 P: vowels [[5, 'الشَّرْق', ['article il- not said (no vowel, no doubled letter)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 16.1 | 2.88s
-   line 2 P: vowels [[0, 'بِسُرْعِت', ['extra vowel A']], [2, 'وِرُبْعُمِيت', ['U->A (unclear)', 'U->A (unclear)']]] | words 0.0 | lively 14.4 | 3.96s
+   line 1 P: vowels [[2, 'هَنْكَمِّل', ['extra vowel A']], [3, 'طَيَرَان', ['dropped A*', 'A->U']]] | words 0.0 | lively 15.6 | 2.2s
+   line 2 P: vowels OK | words 0.0 | lively 17.8 | 4.2s
    line 3 E: vowels OK | words 0.105 | lively 27.2 | 1.83s
    line 4 P: vowels OK | words 0.0 | lively 17.6 | 3.43s
    line 5 E: vowels OK | words 0.0 | lively 32.3 | 2.12s
-[FS-A02] lines [1, 2] not clean yet -> another round
-  $ fisabil_vo.py FS-A02 8 1,2
+[FS-A02] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-A02 8 1
    line 0 E: vowels OK | words 0.143 | lively 19.8 | 2.52s
-   line 1 P: vowels [[5, 'الشَّرْق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 16.5 | 2.85s
-   line 2 P: vowels [[0, 'بِسُرْعِت', ['extra vowel A']]] | words 0.0 | lively 15.5 | 4.19s
+   line 1 P: vowels OK | words 0.0 | lively 14.8 | 2.22s
+   line 2 P: vowels OK | words 0.0 | lively 17.8 | 4.2s
    line 3 E: vowels OK | words 0.105 | lively 27.2 | 1.83s
    line 4 P: vowels OK | words 0.0 | lively 17.6 | 3.43s
    line 5 E: vowels OK | words 0.0 | lively 32.3 | 2.12s
-[FS-A02] lines [1, 2] not clean yet -> stop
-[FS-A02] lines [1, 2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A02 fix
+  $ fs_words.py FS-A02
+  $ fs_story.py FS-A02 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4
+  $ fs_story.py FS-A02 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/cover.png
+  $ fs_story.py FS-A02 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/qa_sheet.png
+[FS-A02] QA: 18.8s, -14.6 LUFS
+[FS-A02] done in 46.7 min

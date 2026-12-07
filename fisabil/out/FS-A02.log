@@ -310,3 +310,60 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بسرعة 1400 كيلو في الساعة أسرع من الطيارة
       phones: b e s oː r a e t e l f uː r u b ɔ ŋ iː t k iː l uː f i s s eː a a s r aː m i n u t a j oː r
 TOTAL dur 16.94 s | lines with vowel issues: 2 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6652.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5738.80it/s]
+[1] P/Mohammed: لأ، إحنا هنكمّل طيران عادي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35516.55it/s]
+     take 1: bad=3 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['extra vowel A']), ('طَيَرَان', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=10.6
+     take 2: bad=3 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['extra vowel A']), ('طَيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=12.1
+     take 3: bad=2 [('إِحْنَا', ['dropped I*']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=14.1
+     take 4: bad=2 [('إِحْنَا', ['dropped I*']), ('طَيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=12.2
+     take 5: bad=2 [('إِحْنَا', ['dropped I*']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=14.7
+     take 6: bad=3 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['dropped A', 'I->A (unclear)']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=12.2
+     take 7: bad=2 [('هَنْكَمِّل', ['extra vowel A']), ('طَيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=15.6
+     take 8: bad=2 [('إِحْنَا', ['dropped I*']), ('طَيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=11.5
+   => BEST bad=2 [(2, 'هَنْكَمِّل', ['extra vowel A']), (3, 'طَيَرَان', ['dropped A*', 'A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لأ، إِحْنَا هنكمل طَيَرَان عادي!
+      heard: لا احنا هنكمل طيران عادي
+      phones: l a ʔ e ħ n a h a n k a m m i a l t ɔ j r u n a d iː
+[2] P/Mohammed: يعني ألف وربعمية كيلو في الساعة… أسرع من الطيارة!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=17.8
+     take 2: bad=1 [('الطَّيَّارَة', ['extra vowel O'])] whisper=0.000 unheard=[] lively=14.2
+     take 3: bad=3 [('وِرُبْعُمِيت', ['U->A (unclear)']), ('أَسْرَع', ['dropped A*']), ('الطَّيَّارَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.0
+     take 4: bad=1 [('وِرُبْعُمِيت', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=15.3
+     take 5: bad=1 [('وِرُبْعُمِيت', ['dropped U'])] whisper=0.000 unheard=[] lively=14.0
+     take 6: bad=2 [('يَعْنِي', ['dropped A']), ('وِرُبْعُمِيت', ['dropped U', 'U->A (unclear)'])] whisper=0.143 unheard=[] lively=14.0
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=17.6
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: يَعْنِي أَلْف وِرُبْعُمِيت كِيلُو فِي السَّاعَة. أَسْرَع مِن الطَّيَّارَة!
+      heard: يعني 1400 كيلو في الساعة أسرع من الطيارة
+      phones: j aː n i e l f uː r u b ɔ m iː t k iː l uː f i s s e a a s r a m i n o t o j o r
+TOTAL dur 16.3 s | lines with vowel issues: 1 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6120.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 509/527 [00:00<00:00, 5085.28it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5222.49it/s]
+[1] P/Mohammed: لأ، إحنا هنكمّل طيران عادي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34573.37it/s]
+     take 1: bad=3 [('لَأ', ['extra vowel E']), ('هَنْكَمِّل', ['dropped I']), ('طَيَرَان', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.3
+     take 2: bad=2 [('إِحْنَا', ['dropped I*']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=9.8
+     take 3: bad=3 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['dropped I']), ('طَيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=13.9
+     take 4: bad=1 [('إِحْنَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=12.7
+     take 5: bad=3 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['extra vowel A']), ('طَيَرَان', ['dropped A*', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=11.9
+     take 6: bad=3 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['dropped I']), ('طَيَرَان', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.0
+     take 7: bad=3 [('إِحْنَا', ['dropped I*']), ('هَنْكَمِّل', ['extra vowel A']), ('طَيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لأ، إِحْنَا هَنْكَمِّل طَيَرَان عادي!
+      heard: لا احنا هنكمل طيران عادي
+      phones: l a e ħ n a h a n k a m i l t ɔ j ɔ r ɔ n a d i
+TOTAL dur 16.32 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33232.14it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | الأرض@0.00 | وقفت@0.36 | فجأة@0.66 | طب@1.14 | وإحنا؟@1.36 | هيحصلنا@1.81 | إيه؟@2.43
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | لأ،@0.00 | إحنا@0.19 | هنكمّل@0.65 | طيران@1.11 | عادي!@1.47
+l2 cut 0.36s flow=tight nbad=0 pauses=0 | يعني@0.00 | ألف@0.36 | وربعمية@0.55 | كيلو@0.94 | في@1.71 | الساعة@1.81 | أسرع@2.35 | من@2.98 | الطيارة!@3.12
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | نهار@0.00 | أبيض!@0.38 | وبعدين؟@0.98
+l4 cut 0.26s flow=live nbad=0 pauses=0 | واليوم@0.00 | هيبقى@0.36 | طوله@0.74 | سنة@1.02 | ست@1.37 | شهور@1.73 | نهار،@2.01 | وست@2.39 | شهور@2.73 | ليل.@3.07
+l5 cut 0.00s flow=live nbad=0 pauses=0 | ست@0.00 | شهور@0.22 | ليل؟@0.54 | أخيرًا@0.94 | هنام@1.38 | كفاية!@1.64
+[FS/FS-A02] 18.77s 1126 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A02/FS-A02.mp4
