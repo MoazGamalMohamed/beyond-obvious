@@ -1,32 +1,1 @@
-[FS-B24] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29389.45it/s]
-   re-listen line 0 (large-v3-turbo): ريحة المطر دي تجنن
-   re-listen line 1 (large-v3-turbo): بكتيريا في التراب بتطلع مادة والمطر بيطيارها في الهوى
-   rescore line 1 words: 0.161 -> 0.102
-   re-listen line 2 (large-v3-turbo): وأنا بشمها بمزكدة
-   rescore line 2 words: 0.146 -> 0.543
-   line 2: not heard ['بكتيريا', 'بمزاج']
-   re-listen line 3 (large-v3-turbo): ومنخيرك حساسة لها قوي تشمها حتى لو نقطة واحدة منها في حمام سباحة كبير
-   rescore line 3 words: 0.115 -> 0.028
-   rescore line 4: 0 -> 1 [('الدَّمّ', ['article il- not said (no vowel between the construct t and the sun letter)'])]
-   re-listen line 4 (large-v3-turbo): يعني منخيرك في الريحة دي أشطر من سمك القرش في ريحة الدم
-   re-listen line 5 (large-v3-turbo): يعني أنا أحسن من الإرش في حاجة أخيراً
-   rescore line 5 words: 0.111 -> 0.0
-[FS-B24] re-voicing only lines [0, 2, 4]
-  $ fisabil_vo.py FS-B24 8 0,2,4
-   line 0 E: vowels OK | words 0.0 | lively 12.0 | 1.81s
-   line 1 P: vowels OK | words 0.102 | lively 13.7 | 3.82s
-   line 2 E: vowels [[2, 'بَشِمَّهَا', ['dropped A']]] | words 0.146 | lively 25.2 | 2.12s
-   line 3 P: vowels OK | words 0.028 | lively 15.3 | 5.76s
-   line 4 P: vowels OK | words 0.018 | lively 17.6 | 4.49s
-   line 5 E: vowels OK | words 0.0 | lively 22.6 | 2.44s
-[FS-B24] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B24 8 2
-   line 0 E: vowels OK | words 0.0 | lively 12.0 | 1.81s
-   line 1 P: vowels OK | words 0.102 | lively 13.7 | 3.82s
-   line 2 E: vowels OK | words 0.0 | lively 17.6 | 2.1s
-   line 3 P: vowels OK | words 0.028 | lively 15.3 | 5.76s
-   line 4 P: vowels OK | words 0.018 | lively 17.6 | 4.49s
-   line 5 E: vowels OK | words 0.0 | lively 22.6 | 2.44s
-  $ fs_words.py FS-B24
-[FS-B24] REFUSING TO RENDER: line 4: pause problem: after punctuation 0.67 s after «دي»; line 5: pronunciation after tightening: [['أَخِيرًا', ['dropped A*']]]
+[FS-B24] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
