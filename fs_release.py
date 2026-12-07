@@ -40,6 +40,10 @@ def verify(code):
         return "gate: " + "; ".join(f"line {i}: {r[:90]}" for i, r in sorted(g.items()))
     if commit_time(mp4) < commit_time(js):
         return "render older than its voice takes"
+    import fs_auto
+    if hasattr(fisabil_eps.MODS[code], "BEATS") and \
+            json.load(open(os.path.join(FS, "out", code, "publish.json"))).get("render") != fs_auto.RENDER_VERSION:
+        return "render predates the current layout (%s): re-render" % fs_auto.RENDER_VERSION
     return None
 
 
@@ -66,6 +70,13 @@ def main():
     for it in sched["items"]:
         (keep if it["episode"] in ver else held).append(it)
     have = {it["episode"] for it in keep}
+    igs = os.path.join(HERE, "state_fisabil_ig.json")
+    posted = json.load(open(igs)).get("posted", {}) if os.path.exists(igs) else {}
+    late = {c for c, r in ver.items() if r["when"] < now - datetime.timedelta(minutes=30) and c + ".mp4" not in posted}
+    for c in sorted(late):                                  # its slot passed while it was held: the slot is skipped
+        print(c, "verified after its slot passed: slot skipped, not posted")
+        ver.pop(c)
+    keep = [it for it in keep if it["episode"] in ver]
     for c, r in ver.items():
         p, at = r["pub"], r["when"].strftime("%Y-%m-%dT%H:%M:%SZ")
         shutil.copyfile(r["mp4"], os.path.join(HERE, "videos_fisabil", c + ".mp4"))
@@ -75,7 +86,7 @@ def main():
             keep.append(it)
         it.update(caption=p["description"], first_comment=p["pinned_comment"])
     sched["items"] = sorted(keep, key=lambda x: x["publishAt"])
-    sched["held"] = sorted({it["episode"] for it in held} | set(why))
+    sched["held"] = sorted(({it["episode"] for it in held} | set(why) | late) - set(ver))
     sched["_held_note"] = ("Not posted: these shorts do not pass the Egyptian pronunciation gate yet (fs_release.py). "
                            "They come back automatically once rebuilt and verified.")
     json.dump(sched, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -85,6 +96,7 @@ def main():
         old[c] = {"verified_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rules": "gate v3 + heavy1 + egref"}
     json.dump(old, open(vj, "w"), indent=1)
     print("schedule: %d verified items, %d held" % (len(sched["items"]), len(sched["held"])))
+    subprocess.run([sys.executable, os.path.join(HERE, "fs_docs_window.py")], cwd=HERE, check=True)
     if yt:
         release_youtube(ver, now)
 

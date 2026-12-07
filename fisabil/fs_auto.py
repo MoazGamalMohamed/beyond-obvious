@@ -116,6 +116,8 @@ def _prop(ctx, s, p):
         a = 1 - prog(s.lt, s.w(p["until"]), s.w(p["until"]) + 0.2)
     x, y, rot, sx, sy = p["x"], p["y"], p["rot"], k, k
     an = p["anim"]
+    if an not in ("fly", "drop"):
+        y = max(y, HUD_FLOOR + 0.5 * p["size"])           # a resting prop never hides behind the header
     if an == "bob":
         y += 18 * math.sin(s.t * 3.2 + p["x"])
     elif an == "spin":
@@ -182,10 +184,20 @@ def _arrow(ctx, s, spec):
     ctx.restore()
 
 
+RENDER_VERSION = "hud1"   # bump when the layout changes: fs_release only posts renders made with the current one
+HUD_FLOOR = 340   # the hook header (fs_story.draw_hud: y=245, px=74) ends at ~325 px; text and props stay below it
+
+
+def _below_hud(txt, y, px, fill, sw):
+    """Dec 7 QA: numbers/labels placed at y=300-380 were half hidden behind the header in every December render."""
+    return max(y, HUD_FLOOR + C.ar_surf(txt, px, fill, sw, INK)[2] / 2)
+
+
 def _number(ctx, s, spec):
     """on-screen digits slam in on a word: (text, word[, x, y, px])."""
     txt, w = spec[0], spec[1]
     x, y, px = (spec[2], spec[3], spec[4]) if len(spec) > 4 else (540, 470, 120)
+    y = _below_hud(txt, y, px, GOLD, 10)
     k = prog(s.lt, s.w(w) - 0.04, s.w(w) + 0.25)
     if k <= 0:
         return
@@ -197,6 +209,7 @@ def _number(ctx, s, spec):
 def _label(ctx, s, spec):
     """small white tag under/over a prop: (text, word, x, y)."""
     txt, w, x, y = spec
+    y = _below_hud(txt, y, 64, WHITE, 8)
     k = back(prog(s.lt, s.w(w) - 0.04, s.w(w) + 0.25))
     if k > 0.03:
         C.ar_draw(ctx, txt, x, y, 64, WHITE, 8, INK, scale=k)

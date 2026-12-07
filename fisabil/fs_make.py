@@ -117,6 +117,8 @@ def pack(code):
         desc += "\n" + fs_auto.EMOJI_CREDIT
     pub = dict(code=code, title=ep["title"], description=desc, pinned_comment=mod.PIN, made_for_kids=False,
                language="ar-EG", file=code + ".mp4", cover="cover.png")
+    if hasattr(mod, "BEATS"):
+        pub["render"] = fs_auto.RENDER_VERSION
     json.dump(pub, open(os.path.join(out, "publish.json"), "w"), ensure_ascii=False, indent=1)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
@@ -238,7 +240,12 @@ def make(code, what="all", takes=8):
     if what in ("all", "voice"):
         voice_lines(code, None, takes, log)
         words_and_pauses(code, takes, log)
-    if what == "render":                            # takes made under an older listener: hear them again, then
+    if what == "rerender":                          # layout change only: same verified audio, new video
+        g = gate(code)
+        if g:
+            raise SystemExit(f"[{code}] REFUSING TO RE-RENDER (gate): " + "; ".join(f"line {i}: {r}" for i, r in sorted(g.items())))
+        what = "render"
+    elif what == "render":                          # takes made under an older listener: hear them again, then
         rescore(code)                               # re-run the trimming + final listen if the shipped audio lacks it
         if any(r.startswith("final") for r in gate(code).values()):
             words_and_pauses(code, takes, log)
