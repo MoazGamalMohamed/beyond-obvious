@@ -1,27 +1,32 @@
 [FS-B22] check OK (6 lines)
-[FS-B22] re-voicing only lines [1, 2, 4]
-  $ fisabil_vo.py FS-B22 8 1,2,4
-   line 0 E: vowels OK | words 0.095 | lively 22.6 | 1.91s
-   line 1 P: vowels OK | words 0.37 | lively 11.2 | 3.45s
-   line 2 P: vowels OK | words 0.348 | lively 17.7 | 3.25s
-   line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.52s
-   line 4 P: vowels OK | words 0.205 | lively 13.3 | 6.14s
-   line 5 E: vowels OK | words 0.0 | lively 25.9 | 2.26s
-[FS-B22] lines [1, 2] not clean yet -> another round
-  $ fisabil_vo.py FS-B22 8 1,2
-   line 0 E: vowels OK | words 0.095 | lively 22.6 | 1.91s
-   line 1 P: vowels OK | words 0.246 | lively 11.2 | 3.52s
-   line 2 P: vowels [[5, 'بِيْضَايِقَك', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']]] | words 0.196 | lively 16.1 | 3.28s
-   line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.52s
-   line 4 P: vowels OK | words 0.205 | lively 13.3 | 6.14s
-   line 5 E: vowels OK | words 0.0 | lively 25.9 | 2.26s
-[FS-B22] lines [2] not clean yet -> another round
+[FS-B22] re-voicing only lines [2]
   $ fisabil_vo.py FS-B22 8 2
    line 0 E: vowels OK | words 0.095 | lively 22.6 | 1.91s
    line 1 P: vowels OK | words 0.246 | lively 11.2 | 3.52s
-   line 2 P: vowels [[1, 'بِتِتْشَدّ', ['extra vowel A']]] | words 0.362 | lively 13.7 | 2.95s
+   line 2 P: vowels OK | words 0.067 | lively 14.8 | 2.87s
    line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.52s
    line 4 P: vowels OK | words 0.205 | lively 13.3 | 6.14s
    line 5 E: vowels OK | words 0.0 | lively 25.9 | 2.26s
-[FS-B22] lines [2] not clean yet -> stop
-[FS-B22] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B22 fix
+  $ fs_words.py FS-B22
+[FS-B22] lines [1] keep an audible pause inside a sentence after trimming -> new takes
+  $ fisabil_vo.py FS-B22 8 1
+   line 0 E: vowels OK | words 0.095 | lively 22.6 | 1.76s
+   line 1 P: vowels [[4, 'وِجُوَّه', ['dropped A']]] | words 0.073 | lively 11.4 | 3.45s
+   line 2 P: vowels OK | words 0.067 | lively 14.8 | 2.63s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.22s
+   line 4 P: vowels OK | words 0.205 | lively 13.3 | 5.38s
+   line 5 E: vowels OK | words 0.0 | lively 25.9 | 2.09s
+[FS-B22] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B22 8 1
+   line 0 E: vowels OK | words 0.095 | lively 22.6 | 1.76s
+   line 1 P: vowels OK | words 0.098 | lively 12.9 | 3.51s
+   line 2 P: vowels OK | words 0.067 | lively 14.8 | 2.63s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.22s
+   line 4 P: vowels OK | words 0.205 | lively 13.3 | 5.38s
+   line 5 E: vowels OK | words 0.0 | lively 25.9 | 2.09s
+  $ fs_words.py FS-B22
+  $ fs_story.py FS-B22 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B22/FS-B22.mp4
+  $ fs_story.py FS-B22 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B22/cover.png
+  $ fs_story.py FS-B22 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B22/qa_sheet.png
+[FS-B22] QA: 18.5s, -14.6 LUFS
+[FS-B22] done in 51.4 min
