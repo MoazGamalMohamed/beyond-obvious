@@ -106,7 +106,7 @@ jobs:
         run: |
           python fetch_media.py
           python fetch_clips.py
-          python depth_maps.py
+          if [ "${{ steps.q.outputs.mode }}" != "qa" ]; then python depth_maps.py; fi
           echo "photos: $(ls assets/media/*.jpg 2>/dev/null | wc -l)   clips: $(ls assets/clips/*.mp4 2>/dev/null | wc -l)"
 
       - name: QA contact sheets
