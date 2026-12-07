@@ -1,16 +1,25 @@
   [FS-A22] line 0: slip-prone word 'آخر' (failed 73% of 112 takes) - consider rewording
 [FS-A22] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21046.97it/s]
+   re-listen line 0 (large-v3-turbo): الأسانسير بيقع هنطف اخر لحظة
+   rescore line 0 words: 0.167 -> 0.067
+   re-listen line 1 (large-v3-turbo): النطة مش هتفرق انت نازل بسرعة كبيرة قوي
+   rescore line 1 words: 0.026 -> 0.0
+   re-listen line 2 (large-v3-turbo): يعني هموت
+   rescore line 3: 0 -> 1 [('مِيت', ['construct: final t not said', 'extra vowel A'])]
+   re-listen line 3 (large-v3-turbo): أصلا الأسنسير فيه فرام الأمان من أكتر من 100 سنة
+   rescore line 3 words: 0.136 -> 0.091
+   re-listen line 4 (large-v3-turbo): لو الحبل اتقطع الفرامل بتمسك في القطبان والأسنسير يقف
+   rescore line 4 words: 0.248 -> 0.037
+   re-listen line 5 (large-v3-turbo): يعني أنا نطيتها على الفاضي والناس كلها بتتفرد
+   rescore line 5 words: 0.048 -> 0.071
 [FS-A22] re-voicing only lines [3]
   $ fisabil_vo.py FS-A22 8 3
-   line 0 E: vowels OK | words 0.167 | lively 15.9 | 2.06s
-   line 1 P: vowels OK | words 0.026 | lively 16.6 | 3.48s
-   line 2 E: vowels OK | words 0.0 | lively 22.9 | 1.51s
-   line 3 P: vowels OK | words 0.136 | lively 14.0 | 4.04s
-   line 4 P: vowels OK | words 0.248 | lively 17.0 | 4.43s
-   line 5 E: vowels OK | words 0.048 | lively 24.9 | 2.95s
+   line 0 E: vowels OK | words 0.067 | lively 15.9 | 1.89s
+   line 1 P: vowels OK | words 0.0 | lively 16.6 | 3.26s
+   line 2 E: vowels OK | words 0.0 | lively 22.9 | 1.33s
+   line 3 P: vowels OK | words 0.091 | lively 14.6 | 4.19s
+   line 4 P: vowels OK | words 0.037 | lively 17.0 | 3.99s
+   line 5 E: vowels OK | words 0.071 | lively 24.9 | 2.78s
   $ fs_words.py FS-A22
-  $ fs_story.py FS-A22 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/FS-A22.mp4
-  $ fs_story.py FS-A22 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/cover.png
-  $ fs_story.py FS-A22 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A22/qa_sheet.png
-[FS-A22] QA: 19.2s, -14.6 LUFS
-[FS-A22] done in 16.9 min
+[FS-A22] REFUSING TO RENDER: line 0: pause problem: in-phrase 0.26 s after «الأسانسير»
