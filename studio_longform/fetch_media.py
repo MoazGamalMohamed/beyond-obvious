@@ -13,7 +13,7 @@ Attribution for every image used is written to assets/media/credits.json + CREDI
 Run (needs network): python fetch_media.py
 Idempotent: skips images already cached.
 """
-import os, sys, json, time, hashlib, io
+import os, sys, json, time, hashlib, io, re, html
 import requests
 from PIL import Image
 from lf_topic import queries
@@ -132,14 +132,15 @@ def wikimedia(query):
         ii = (p.get("imageinfo") or [{}])[0]
         meta = ii.get("extmetadata", {})
         lic = (meta.get("LicenseShortName", {}).get("value", "") or "").lower()
-        if not any(k in lic for k in ("cc0", "public domain", "cc by")) or "nd" in lic or "nc" in lic:
+        # PD / CC0 / CC BY only: ShareAlike, NoDerivs and NonCommercial are refused (monetisation-safe)
+        if not any(k in lic for k in ("cc0", "public domain", "cc by")) or re.search(r"(^|[\s-])(sa|nd|nc)([\s-]|$)", lic):
             continue
         url = ii.get("thumburl") or ii.get("url")
         if not url: continue
         try:
             b = _get(url).content
             if _ok_image(b):
-                artist = (meta.get("Artist", {}).get("value", "") or "")[:80]
+                artist = re.sub(r"<[^>]+>", "", html.unescape(meta.get("Artist", {}).get("value", "") or "")).strip()[:80]
                 return b, {"source": "Wikimedia Commons", "title": p.get("title", query),
                            "license": meta.get("LicenseShortName", {}).get("value", lic),
                            "url": ii.get("descriptionurl") or url, "creator": artist,
