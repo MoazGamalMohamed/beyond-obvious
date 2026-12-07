@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Carefree")
 EP = dict(code="FS-A04", kind="لو", title="القمر بيبعد عننا كل سنة… بنَفْس سرعة حاجة في جسمك 🌕",
           hook="لو القمر اختفى؟", music=_m, credit=_c, lines=lines(
-    ("E", "لو القمر اختفى… هيقولوا عليّا زي إيه؟!"),
+    ("E", "بيقولوا إني زي القمر… طب لو القمر اختفى؟!"),
     ("P", "مش دي المشكلة… المد هيخف أوي."),
     ("P", "والليل هيبقى كله ضلمة… ومحور الأرض ممكن يتلخبط."),
     ("E", "طب هو ممكن يختفي بجد؟"),
@@ -20,8 +20,8 @@ TAIL = 1.4
 CAPTION = "القمر بيبعد عننا كل سنة… وبنَفْس سرعة حاجة صغيرة في جسمك 🌕\n#فى_سبيل_العلم #لو #القمر #علوم"
 PIN = "كنت تعرف إن القمر بيبعد عننا كل سنة؟ 🌕👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="cry", arms="up", sticker=("زي إيه؟!", "زي"),
-         props=[P("1f315", w="القمر", x=800, y=520, size=260, anim="fade")]),
+    dict(shot="hook", who="E", mood="cry", arms="up", sticker=("زي القمر!", "زي"),
+         props=[P("1f315", w="اختفى", x=800, y=520, size=260, anim="fade")]),
     dict(shot="scene", bg="night", who="P", props=[P("1f30a", w="المد", x=560, y=760, size=420, anim="squash")],
          labels=[("المد والجزر", "المد", 540, 380)], kick="أوي"),
     dict(shot="scene", bg="night", who="P", props=[P("1f311", w="ضلمة", x=760, y=520, size=280, anim="pulse"),
