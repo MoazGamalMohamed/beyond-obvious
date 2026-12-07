@@ -1,24 +1,43 @@
   [FS-B09] line 5: slip-prone word 'خالص' (failed 100% of 32 takes) - consider rewording
 [FS-B09] check OK (6 lines)
-[FS-B09] re-voicing only lines [1]
-  $ fisabil_vo.py FS-B09 8 1
-   line 0 E: vowels OK | words 0.065 | lively 27.1 | 2.16s
-   line 1 P: vowels OK | words 0.264 | lively 15.2 | 3.3s
-   line 2 E: vowels OK | words 0.154 | lively 18.3 | 1.6s
-   line 3 P: vowels OK | words 0.019 | lively 17.1 | 4.71s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 5.04s
-   line 5 E: vowels OK | words 0.023 | lively 24.1 | 2.84s
-[FS-B09] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-B09 8 1
-   line 0 E: vowels OK | words 0.065 | lively 27.1 | 2.16s
-   line 1 P: vowels OK | words 0.21 | lively 14.0 | 3.4s
-   line 2 E: vowels OK | words 0.154 | lively 18.3 | 1.6s
-   line 3 P: vowels OK | words 0.019 | lively 17.1 | 4.71s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 5.04s
-   line 5 E: vowels OK | words 0.023 | lively 24.1 | 2.84s
-  $ fs_words.py FS-B09
-  $ fs_story.py FS-B09 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/FS-B09.mp4
-  $ fs_story.py FS-B09 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/cover.png
-  $ fs_story.py FS-B09 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/qa_sheet.png
-[FS-B09] QA: 20.0s, -14.3 LUFS
-[FS-B09] done in 36.3 min
+   re-listen line 0 (large-v3-turbo): لوشي بيحمار كده لما حد يمدحني
+   rescore line 0 words: 0.065 -> 0.129
+   line 0: not heard ['ليه']
+   rescore line 1: 0 -> 1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])]
+   re-listen line 1 (large-v3-turbo): ده الأدرينالين بيخلي الدم يجري فيه وشك
+   rescore line 1 words: 0.21 -> 0.027
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11970.90it/s]
+   re-listen line 2 (large-v3-turbo): طب اشمعنا وشي؟
+   rescore line 2 words: 0.154 -> 0.077
+   rescore line 3: 0 -> 2 [('سِكِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])]
+   re-listen line 3 (large-v3-turbo): الأدرينالين بيفتح سكة دم في وشك وفي باقي جسمك العكس
+   rescore line 3 words: 0.019 -> 0.098
+   re-listen line 4 (large-v3-turbo): والغريبة إن الإنسان هو الكائن الوحيد اللي بيحمر من الكسوف
+   rescore line 5: 0 -> 1 [('القُطَّة', ['article l not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])]
+   re-listen line 5 (large-v3-turbo): يعني القطة اللي كسرت الكباية مش مكسوفة خالص
+[FS-B09] re-voicing only lines [0, 1, 3, 5]
+  $ fisabil_vo.py FS-B09 8 0,1,3,5
+   line 0 E: vowels OK | words 0.215 | lively 23.8 | 2.16s
+   line 1 P: vowels [[3, 'الدَّمّ', ['article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 14.0 | 3.4s
+   line 2 E: vowels OK | words 0.077 | lively 18.3 | 1.4s
+   line 3 P: vowels OK | words 0.038 | lively 14.1 | 4.52s
+   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.49s
+   line 5 E: vowels OK | words 0.023 | lively 22.4 | 2.96s
+[FS-B09] lines [0, 1] not clean yet -> another round
+  $ fisabil_vo.py FS-B09 8 0,1
+   line 0 E: vowels [[2, 'بِيِحْمَرّ', ['extra vowel I']]] | words 0.032 | lively 21.8 | 2.16s
+   line 1 P: vowels [[3, 'الدَّمّ', ['article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 14.4 | 3.13s
+   line 2 E: vowels OK | words 0.077 | lively 18.3 | 1.4s
+   line 3 P: vowels OK | words 0.038 | lively 14.1 | 4.52s
+   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.49s
+   line 5 E: vowels OK | words 0.023 | lively 22.4 | 2.96s
+[FS-B09] lines [0, 1] not clean yet -> another round
+  $ fisabil_vo.py FS-B09 8 0,1
+   line 0 E: vowels OK | words 0.0 | lively 18.1 | 2.13s
+   line 1 P: vowels [[3, 'الدَّمّ', ['article il- not said (no vowel, no doubled letter)']]] | words 0.0 | lively 16.4 | 3.4s
+   line 2 E: vowels OK | words 0.077 | lively 18.3 | 1.4s
+   line 3 P: vowels OK | words 0.038 | lively 14.1 | 4.52s
+   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.49s
+   line 5 E: vowels OK | words 0.023 | lively 22.4 | 2.96s
+[FS-B09] lines [1] not clean yet -> stop
+[FS-B09] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B09 fix

@@ -288,3 +288,122 @@ l4 cut 0.34s flow=live nbad=0 pauses=0 | والغريبة@0.00 | إن@0.60 | ا�
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | القطة@0.28 | اللي@0.64 | كسرت@0.78 | الكوباية@1.08 | مش@1.60 | مكسوفة@1.74 | خالص؟!@2.10
 [FS/FS-B09] 20.01s 1200 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/FS-B09.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5005.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4046.54it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5000.54it/s]
+[0] E/Mariam: ليه وشي بيحمر كده… لما حد يمدحني؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17721.65it/s]
+     take 1: bad=3 [('كِدَه', ['dropped I']), ('لَمَّا', ['dropped A']), ('حَدّ', ['dropped A'])] whisper=0.602 unheard=['لما', 'يمدحني'] lively=21.0
+     take 2: bad=1 [('لَمَّا', ['dropped A'])] whisper=0.210 unheard=['لما'] lively=20.4
+     take 3: bad=0 [] whisper=0.215 unheard=['بيحمر'] lively=23.8
+     take 4: bad=3 [('كِدَه', ['dropped I']), ('لَمَّا', ['dropped A']), ('حَدّ', ['dropped A'])] whisper=0.537 unheard=['بيحمر', 'كده', 'لما'] lively=25.0
+     take 5: bad=1 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.1
+     take 6: bad=2 [('بِيِحْمَرّ', ['dropped I*']), ('كِدَه', ['dropped A'])] whisper=0.000 unheard=[] lively=24.1
+     take 7: bad=1 [('بِيِحْمَرّ', ['dropped I*', 'extra vowel A'])] whisper=0.215 unheard=[] lively=27.1
+     take 8: bad=1 [('بِيِحْمَرّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.215 (8 takes)  <-- CHECK
+      say: لِيه وِشِّي بِيِحْمَرّ كِدَه. لَمَّا حَدّ يمدحني؟
+      heard: ليه وشي بحمار كده؟ لما حد يمدحني؟
+      phones: l i w u ʃ ʃ i b i ħ m a r k i d a l a m m a ħ a d iː m d a ħ n i
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري في وشك.
+     take 1: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=14.0
+     take 2: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.027 unheard=[] lively=14.6
+     take 3: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.027 unheard=[] lively=11.6
+     take 5: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=14.2
+     take 6: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=13.3
+     take 7: bad=2 [('الأَدْرِينَالِين', ['dropped A*']), ('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=11.6
+     take 8: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=12.6
+   => BEST bad=1 [(3, 'الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيخَلِّي الدَّمّ يِجْرِي فِي وِشَّك.
+      heard: ده الأدرينالين بيخلي الدم يجري في وشك
+      phones: d a l a d r iː n a l iː n b iː x a l i d a m m i j i ɡ r iː f iː w a ʃ a k
+[3] P/Mohammed: الأدرينالين بيفتح سكة الدم في وشك… وفي باقي جسمك العكس.
+     take 1: bad=2 [('بِيِفْتَح', ['dropped I*']), ('بَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.5
+     take 2: bad=0 [] whisper=0.038 unheard=[] lively=14.1
+     take 3: bad=2 [('الأَدْرِينَالِين', ['article il- not said (ال dropped)']), ('بِيِفْتَح', ['dropped I*'])] whisper=0.000 unheard=[] lively=11.6
+     take 4: bad=1 [('بِيِفْتَح', ['dropped I*'])] whisper=0.019 unheard=[] lively=12.5
+     take 5: bad=1 [('بَاقِي', ['dropped A*'])] whisper=0.210 unheard=['سكه'] lively=15.3
+     take 6: bad=1 [('العَكْس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.4
+     take 7: bad=1 [('العَكْس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.0
+     take 8: bad=2 [('بِيِفْتَح', ['extra vowel A']), ('العَكْس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.038 (8 takes)
+      say: الأَدْرِينَالِين بيفتح سِكِّت الدَّمّ فِي وِشَّك. وِفِي باقي جِسْمَك العَكْس.
+      heard: الأدرينالين بيفتح سكة الدم فيه فشك وفي باقي جسمك العكس
+      phones: ɛ l a d r iː n a l iː ŋ b eː f t a h s ɪ k t ɪ d a m m ɛ f j iː f ɪ ʃ ɛ k w uɨ f iː b ɛ ɪ ɡ ɪ s m ɛ k ɛ l a k s
+[5] E/Mariam: يعني القطة اللي كسرت الكوباية… مش مكسوفة خالص؟!
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.023 unheard=[] lively=17.7
+     take 2: bad=1 [('القُطَّة', ['dropped U'])] whisper=0.107 unheard=[] lively=23.9
+     take 3: bad=1 [('القُطَّة', ['said light (0.95 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.023 unheard=[] lively=24.3
+     take 4: bad=0 [] whisper=0.023 unheard=[] lively=22.4
+     take 5: bad=1 [('الكُبَّايَة', ['dropped A'])] whisper=0.023 unheard=[] lively=21.3
+     take 6: bad=2 [('القُطَّة', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']), ('الكُبَّايَة', ['U->A (unclear)'])] whisper=0.023 unheard=[] lively=24.0
+     take 7: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)']), ('كَسَرِت', ['dropped I']), ('خَالِص', ['I->Y (unclear)'])] whisper=0.023 unheard=[] lively=24.2
+     take 8: bad=3 [('القُطَّة', ['U->A (unclear)', 'said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']), ('الكُبَّايَة', ['U->A (unclear)', 'A->O']), ('خَالِص', ['dropped I'])] whisper=0.023 unheard=[] lively=23.5
+   => BEST bad=0 [] whisper=0.023 (8 takes)
+      say: يَعْنِي الأُطَّة اللِّي كَسَرِت الكُبَّايَة. مِش مَكْسُوفَة خَالِص؟
+      heard: يعني القطة اللي كسرت الكباية مش مكسوفة خالص
+      phones: j a n i l o t[ a l i k a s a r e t i k o b e m i ʃ m a k s u f a x o l ə s
+TOTAL dur 18.93 s | lines with vowel issues: 1 | worst whisper 0.215
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5488.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 378/527 [00:00<00:00, 3774.49it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4791.02it/s]
+[0] E/Mariam: ليه وشي بيحمر كده… لما حد يمدحني؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18830.25it/s]
+     take 1: bad=1 [('بِيِحْمَرّ', ['extra vowel I'])] whisper=0.032 unheard=[] lively=21.8
+     take 2: bad=3 [('لِيه', ['dropped I']), ('بِيِحْمَرّ', ['I->A (unclear)']), ('كِدَه', ['dropped A'])] whisper=0.698 unheard=['ليه', 'لما', 'يمدحني'] lively=27.4
+     take 3: bad=2 [('بِيِحْمَرّ', ['I->A (unclear)']), ('كِدَه', ['dropped A'])] whisper=0.000 unheard=[] lively=20.5
+     take 4: bad=2 [('بِيِحْمَرّ', ['dropped I*']), ('كِدَه', ['dropped A'])] whisper=0.210 unheard=['كده'] lively=27.5
+     take 5: bad=2 [('بِيِحْمَرّ', ['I->A (unclear)']), ('كِدَه', ['dropped A'])] whisper=0.210 unheard=['كده'] lively=24.4
+     take 6: bad=3 [('بِيِحْمَرّ', ['I->A (unclear)']), ('كِدَه', ['dropped I']), ('لَمَّا', ['dropped A'])] whisper=0.032 unheard=[] lively=15.1
+     take 7: bad=1 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)'])] whisper=0.032 unheard=[] lively=18.7
+     take 8: bad=1 [('لَمَّا', ['dropped A'])] whisper=0.032 unheard=[] lively=16.1
+   => BEST bad=1 [(2, 'بِيِحْمَرّ', ['extra vowel I'])] whisper=0.032 (8 takes)  <-- CHECK
+      say: لِيه وِشِّي بِيِحْمَرّ كِدَه. لَمَّا حَدّ يِمْدَحْنِي؟
+      heard: ليه وشي بيحمار كده لما حد يمدحني
+      phones: l iː w y ʃ i b i ħ m a r i k i d a l ɛ m a ħ a d iː m d a n iː
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري في وشك.
+     take 1: bad=2 [('الأَدْرِينَالِين', ['dropped I']), ('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=15.3
+     take 2: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=13.3
+     take 4: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=14.4
+     take 5: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.054 unheard=[] lively=14.1
+     take 6: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.027 unheard=[] lively=18.4
+     take 7: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=14.2
+     take 8: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)', 'extra vowel I'])] whisper=0.000 unheard=[] lively=12.0
+   => BEST bad=1 [(3, 'الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دَه الأدرينالين. بِيخَلِّي الدم يِجْرِي فِي وِشَّك.
+      heard: ده الأدرينالين بيخلي الدم يجري في وشك
+      phones: d a l ʔ a d r i n a l iː n d iː x a l l i d a m m i j e ɡ r i f i w u ʃ a k
+TOTAL dur 18.66 s | lines with vowel issues: 2 | worst whisper 0.077
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5290.25it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 388/527 [00:00<00:00, 3877.35it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4988.79it/s]
+[0] E/Mariam: ليه وشي بيحمر كده… لما حد يمدحني؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11700.29it/s]
+     take 1: bad=1 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=18.7
+     take 2: bad=2 [('لِيه', ['dropped I']), ('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)'])] whisper=0.210 unheard=['ليه'] lively=11.7
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=18.1
+     take 4: bad=1 [('كِدَه', ['dropped I'])] whisper=0.311 unheard=['ليه', 'بيحمر'] lively=30.6
+     take 5: bad=2 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)']), ('كِدَه', ['dropped A'])] whisper=0.032 unheard=[] lively=16.4
+     take 6: bad=1 [('بِيِحْمَرّ', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=1 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)', 'extra vowel I'])] whisper=0.210 unheard=['ليه'] lively=25.6
+     take 8: bad=1 [('بِيِحْمَرّ', ['dropped I*', 'I->A (unclear)'])] whisper=0.032 unheard=[] lively=15.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: ليه وِشِّي بِيِحْمَرّ كده. لَمَّا حَدّ يِمْدَحْنِي؟
+      heard: ليه وشي بيحمر كده لما حد يمدحني
+      phones: l i w u s i b i h m ɔ r r i k i d e l a m a ħ a d i m d a x ɲ iː
+[1] P/Mohammed: ده الأدرينالين… بيخلّي الدم يجري في وشك.
+     take 1: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=11.6
+     take 2: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.027 unheard=[] lively=13.1
+     take 3: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=16.4
+     take 5: bad=2 [('الأَدْرِينَالِين', ['dropped A*']), ('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=12.9
+     take 6: bad=1 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.000 unheard=[] lively=15.4
+     take 7: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=11.1
+     take 8: bad=2 [('الدَّمّ', ['article il- not said (no vowel, no doubled letter)']), ('يِجْرِي', ['I->J (vowel heard as consonant)'])] whisper=0.210 unheard=['وشك'] lively=14.0
+   => BEST bad=1 [(3, 'الدَّمّ', ['article il- not said (no vowel, no doubled letter)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دَه الأَدْرِينَالِين. بِيخَلِّي الدم يِجْرِي فِي وِشَّك.
+      heard: ده الأدرينالين بيخلي الدم يجري في وشك
+      phones: d a l a d r i n a l iː n b i x a l l i d a m j e ɡ r i f u ʃ a k
+TOTAL dur 18.9 s | lines with vowel issues: 1 | worst whisper 0.077
