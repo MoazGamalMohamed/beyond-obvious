@@ -190,12 +190,19 @@ def wscore(intended, heard):
 # whole words slip through on a 0.30 x fraction penalty (a re-listen of the 44 December shorts with large-v3-turbo found
 # dropped/garbled words such as «تايهة», «الأوكرة», «حتة»->حتي that small had passed). Every take, and again the audio
 # that ships, must now be heard by large-v3-turbo with EVERY content word present (unheard() below).
-LISTENER = os.environ.get("FS_LISTENER", "large-v3-turbo")
+LISTENER_MODEL = os.environ.get("FS_LISTENER", "large-v3-turbo")
+# The calibrated listener is int8 on the CPU. On the Kaggle GPU (FS_LISTENER_DEVICE=cuda) the same model screens the
+# takes much faster; those takes carry a different tag ("large-v3-turbo@cuda"), so the CPU render job hears every
+# line again with the calibrated listener (fs_make rescore + final listen) before anything can ship.
+LISTENER_DEVICE = os.environ.get("FS_LISTENER_DEVICE", "cpu")
+LISTENER = LISTENER_MODEL if LISTENER_DEVICE == "cpu" else f"{LISTENER_MODEL}@{LISTENER_DEVICE}"
 
 
 def load_listener():
     from faster_whisper import WhisperModel
-    return WhisperModel(LISTENER, device="cpu", compute_type="int8")
+    if LISTENER_DEVICE == "cpu":
+        return WhisperModel(LISTENER_MODEL, device="cpu", compute_type="int8")
+    return WhisperModel(LISTENER_MODEL, device=LISTENER_DEVICE, compute_type="float16")
 
 
 def _wforms(w):
