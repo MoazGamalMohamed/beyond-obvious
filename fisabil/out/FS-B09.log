@@ -488,3 +488,73 @@ l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | اشمعنى@0.20 | وشي�
 l3 cut 0.00s flow=live nbad=0 pauses=0 | الأدرينالين@0.00 | بيفتح@0.75 | سكة@1.25 | الدم@1.65 | في@1.91 | وشك@2.19 | وفي@2.72 | باقي@3.10 | جسمك@3.34 | العكس.@3.76
 l4 cut 0.34s flow=live nbad=0 pauses=0 | والغريبة@0.00 | إن@0.56 | الإنسان@0.80 | هو@1.36 | الكائن@1.68 | الوحيد@2.16 | اللي@2.58 | بيحمر@2.92 | من@3.44 | الكسوف.@3.72
 l5 cut 0.00s flow=live nbad=1 pauses=0 | يعني@0.00 | القطة@0.32 | اللي@0.68 | كسرت@0.80 | الكوباية@1.10 | مش@1.80 | مكسوفة@1.94 | خالص؟!@2.28
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7280.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7251.58it/s]
+[5] E/Mariam: القطة اللي كسرت الكوباية… مش مكسوفة خالص؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18729.90it/s]
+     take 1: bad=1 [('القُطَّة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)', 'said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['الاطه'] lively=24.0
+     take 2: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'U->A (unclear)']), ('خَالِص', ['I->Y (unclear)'])] whisper=0.165 unheard=[] lively=22.0
+     take 3: bad=0 [] whisper=0.026 unheard=[] lively=24.9
+     take 4: bad=1 [('القُطَّة', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=26.8
+     take 5: bad=3 [('القُطَّة', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']), ('الكُبَّايَة', ['extra vowel I']), ('خَالِص', ['dropped I'])] whisper=0.026 unheard=[] lively=21.7
+     take 6: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('كَسَرِت', ['dropped I']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=22.7
+     take 7: bad=2 [('القُطَّة', ['dropped U', 'article l not said (ال dropped)', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('الكُبَّايَة', ['U->A (unclear)'])] whisper=0.304 unheard=['كسرت'] lively=18.8
+     take 8: bad=2 [('الكُبَّايَة', ['U->I (unclear)']), ('مِش', ['dropped I'])] whisper=0.165 unheard=[] lively=21.2
+   => BEST bad=0 [] whisper=0.026 (8 takes)
+      say: الءُطَّة اللي كَسَرِت الكُبَّايَة. مِش مكسوفة خالص؟
+      heard: القطة اللي كسارت الكوباية مش مكسوفة خالص
+      phones: i l o t[ a l i k a s æ r i t i k u b e j e m ɪ ʃ m a k s u f a x ɔ l i s
+TOTAL dur 18.28 s | lines with vowel issues: 0 | worst whisper 0.077
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36845.50it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ليه@0.00 | وشي@0.20 | بيحمر@0.44 | كده@0.76 | لما@1.23 | حد@1.39 | يمدحني؟@1.57
+l1 cut 0.12s flow=tight nbad=0 pauses=0 | ده@0.00 | الأدرينالين@0.27 | بيخلّي@1.00 | دمك@1.83 | يجري@2.21 | في@2.45 | وشك.@2.53
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | اشمعنى@0.22 | وشي؟!@0.78
+l3 cut 0.00s flow=live nbad=0 pauses=0 | الأدرينالين@0.00 | بيفتح@0.75 | سكة@1.25 | الدم@1.65 | في@1.91 | وشك@2.19 | وفي@2.72 | باقي@3.10 | جسمك@3.34 | العكس.@3.76
+l4 cut 0.34s flow=live nbad=0 pauses=0 | والغريبة@0.00 | إن@0.56 | الإنسان@0.80 | هو@1.36 | الكائن@1.68 | الوحيد@2.16 | اللي@2.58 | بيحمر@2.92 | من@3.44 | الكسوف.@3.72
+l5 cut 0.00s flow=live nbad=1 pauses=0 | القطة@0.00 | اللي@0.46 | كسرت@0.58 | الكوباية@0.94 | مش@1.70 | مكسوفة@1.84 | خالص؟!@2.20
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9246.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7231.37it/s]
+[5] E/Mariam: القطة اللي كسرت الكوباية… مش مكسوفة خالص؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19762.03it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.026 unheard=[] lively=25.1
+     take 2: bad=1 [('القُطَّة', ['dropped U', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.304 unheard=['كسرت'] lively=15.1
+     take 3: bad=2 [('كَسَرِت', ['dropped I']), ('الكُبَّايَة', ['U->e (unclear)'])] whisper=0.053 unheard=[] lively=23.7
+     take 4: bad=2 [('القُطَّة', ['article l not said (ال dropped)']), ('الكُبَّايَة', ['U->A (unclear)'])] whisper=0.026 unheard=[] lively=23.9
+     take 5: bad=2 [('القُطَّة', ['article il- not said (ال dropped)']), ('الكُبَّايَة', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=27.2
+     take 6: bad=4 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('كَسَرِت', ['dropped I']), ('الكُبَّايَة', ['U->e (unclear)']), ('مِش', ['dropped I'])] whisper=0.165 unheard=[] lively=23.3
+     take 7: bad=2 [('القُطَّة', ['dropped U', 'article l not said (ال dropped)']), ('كَسَرِت', ['dropped I'])] whisper=0.218 unheard=[] lively=25.9
+     take 8: bad=3 [('كَسَرِت', ['dropped I']), ('الكُبَّايَة', ['U->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.026 unheard=[] lively=27.9
+   => BEST bad=1 [(0, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: القُطَّة اللِّي كَسَرِت الكُبَّايَة. مِش مَكْسُوفَة خَالِص؟
+      heard: القطة اللي كسرت الكوبية مش مكسوفة خالص
+      phones: e l q o t[ a l iː k a s e ɾ e t e k u b e j m i ʃ m a k s u v a x ɔ l i s
+TOTAL dur 18.28 s | lines with vowel issues: 1 | worst whisper 0.077
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7891.42it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7032.43it/s]
+[5] E/Mariam: القطة اللي كسرت الكوباية… مش مكسوفة خالص؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22674.23it/s]
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.304 unheard=['الاطه'] lively=23.0
+     take 2: bad=0 [] whisper=0.026 unheard=[] lively=25.0
+     take 3: bad=3 [('القُطَّة', ['U->I (unclear)']), ('الكُبَّايَة', ['dropped A']), ('خَالِص', ['dropped I'])] whisper=0.165 unheard=[] lively=25.7
+     take 4: bad=2 [('القُطَّة', ['article il- not said (ال dropped)']), ('الكُبَّايَة', ['U->I (unclear)'])] whisper=0.113 unheard=[] lively=26.5
+     take 5: bad=2 [('كَسَرِت', ['dropped I']), ('خَالِص', ['I->Y (unclear)'])] whisper=0.000 unheard=[] lively=27.2
+     take 6: bad=3 [('القُطَّة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)', 'said light (0.96 x plain a, needs <= 0.92): heavy letter not heard']), ('الكُبَّايَة', ['U->A (unclear)']), ('مِش', ['dropped I'])] whisper=0.210 unheard=['الاطه'] lively=25.3
+     take 7: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('كَسَرِت', ['dropped I']), ('خَالِص', ['I->Y (unclear)'])] whisper=0.139 unheard=[] lively=26.9
+     take 8: bad=2 [('القُطَّة', ['dropped U']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=25.3
+   => BEST bad=0 [] whisper=0.026 (8 takes)
+      say: القطة اللِّي كَسَرِت الكُبَّايَة. مِش مَكْسُوفَة خَالِص؟
+      heard: القطة اللي كسرت الكباية مش مكسوفة خالص
+      phones: i l ə t a l i k a s a r i t u k o b ɛ j m i ʃ m a k s u f a x ɔ l e s
+TOTAL dur 18.17 s | lines with vowel issues: 0 | worst whisper 0.077
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31294.17it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ليه@0.00 | وشي@0.20 | بيحمر@0.44 | كده@0.76 | لما@1.23 | حد@1.39 | يمدحني؟@1.57
+l1 cut 0.12s flow=tight nbad=0 pauses=0 | ده@0.00 | الأدرينالين@0.27 | بيخلّي@1.00 | دمك@1.83 | يجري@2.21 | في@2.45 | وشك.@2.53
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | اشمعنى@0.22 | وشي؟!@0.78
+l3 cut 0.00s flow=live nbad=0 pauses=0 | الأدرينالين@0.00 | بيفتح@0.75 | سكة@1.25 | الدم@1.65 | في@1.91 | وشك@2.19 | وفي@2.72 | باقي@3.10 | جسمك@3.34 | العكس.@3.76
+l4 cut 0.34s flow=live nbad=0 pauses=0 | والغريبة@0.00 | إن@0.56 | الإنسان@0.80 | هو@1.36 | الكائن@1.68 | الوحيد@2.16 | اللي@2.58 | بيحمر@2.92 | من@3.44 | الكسوف.@3.72
+l5 cut 0.00s flow=live nbad=0 pauses=0 | القطة@0.00 | اللي@0.38 | كسرت@0.50 | الكوباية@0.86 | مش@1.50 | مكسوفة@1.64 | خالص؟!@2.00
+[FS/FS-B09] 20.94s 1256 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/FS-B09.mp4
