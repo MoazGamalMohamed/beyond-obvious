@@ -358,3 +358,64 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: حوالي ساعة إلا تلت وهتعدي من قلب الأرض بسرعة الصاروخ
       phones: h a w e l i s ɛ aː i l l a t i l t w u h a t h a d d iː m i n a l b i l a r d u b s oː r a t u s s a r uː x
 TOTAL dur 16.95 s | lines with vowel issues: 2 | worst whisper 0.152
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5064.94it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 410/527 [00:00<00:00, 4099.66it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4856.77it/s]
+[0] E/Mariam: هحفر حفرة من هنا… وأطلع في الناحية التانية من الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14464.29it/s]
+     take 1: bad=0 [] whisper=0.020 unheard=[] lively=20.6
+     take 2: bad=0 [] whisper=0.020 unheard=[] lively=20.9
+   => BEST bad=0 [] whisper=0.02 (2 takes)
+      say: هَحْفُر حُفْرَة مِن هِنَا. وَأَطْلَع فِي النَّاحْيَة التَّانْيَة مِن الأَرْض!
+      heard: هحفر حفرة من هنا وأطلع في النحية التانية من الأرض
+      phones: h a f ʊ r h ɔ f r ɔ m i n h eː n a w a ɔ d l a f ə n n a x iː ɛ d a n j a m ə n ə l ɔ r d
+[3] P/Mohammed: حوالي ساعة إلا تلت… وهتعدّي من قلب الأرض زي الصاروخ!
+     take 1: bad=1 [('قَلْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.2
+     take 2: bad=1 [('الصَّارُوخ', ['said light (1.20 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.082 unheard=[] lively=15.1
+     take 3: bad=2 [('إِلَّا', ['extra vowel A']), ('الصَّارُوخ', ['article il- not said (ال dropped)', 'said light (1.21 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.8
+     take 4: bad=1 [('الصَّارُوخ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.4
+     take 5: bad=2 [('تِلْت', ['I->A (unclear)']), ('الصَّارُوخ', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.0
+     take 6: bad=2 [('إِلَّا', ['extra vowel A']), ('الصَّارُوخ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.8
+     take 7: bad=1 [('الصَّارُوخ', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['تلت'] lively=13.5
+     take 8: bad=2 [('الأَرْض', ['extra vowel A']), ('الصَّارُوخ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.7
+   => BEST bad=1 [(6, 'قَلْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَوَالِي سَاعَة إِلَّا تِلْت. وِهَتْعَدِّي مِن قَلْب الأَرْض زَيّ الصَّارُوخ!
+      heard: حوالي ساعة إلا تلت وهتعدي من قلب الأرض زي الصاروخ
+      phones: h a w e l i s aː i l l a t i l k t w u h a t a d iː m i n q a l b u l a r d a z a j u s s o r uː x
+TOTAL dur 17.1 s | lines with vowel issues: 1 | worst whisper 0.067
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5043.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 412/527 [00:00<00:00, 4118.75it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4996.59it/s]
+[3] P/Mohammed: حوالي ساعة إلا تلت… وهتعدّي من قلب الأرض زي الصاروخ!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23497.81it/s]
+     take 1: bad=1 [('قَلْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.3
+     take 2: bad=1 [('الصَّارُوخ', ['dropped U'])] whisper=0.000 unheard=[] lively=13.1
+     take 3: bad=1 [('الصَّارُوخ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.7
+     take 4: bad=3 [('حَوَالِي', ['dropped A']), ('وِهَتْعَدِّي', ['dropped A']), ('الصَّارُوخ', ['dropped U'])] whisper=0.210 unheard=['الصاروخ'] lively=12.9
+     take 5: bad=1 [('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.0
+     take 6: bad=2 [('الأَرْض', ['extra vowel A']), ('الصَّارُوخ', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=10.7
+     take 7: bad=1 [('الصَّارُوخ', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.4
+     take 8: bad=1 [('زَيّ', ['dropped A'])] whisper=0.000 unheard=[] lively=12.0
+   => BEST bad=1 [(9, 'الصَّارُوخ', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَوَالِي سَاعَة إِلَّا تِلْت. وِهَتْعَدِّي مِن قلب الأَرْض زي الصاروخ!
+      heard: حوالي ساعة إلا تلت وهتعدي من قلب الأرض زي الصاروخ
+      phones: ħ a w e l i s eː h a ʔ i l l a t i l t w h a t a d i m i n ʔ e l b i l a r d u z a j s s o r uː x
+TOTAL dur 17.3 s | lines with vowel issues: 1 | worst whisper 0.067
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5104.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 409/527 [00:00<00:00, 4085.04it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4661.66it/s]
+[3] P/Mohammed: حوالي ساعة إلا تلت… وهتعدّي من قلب الأرض زي الصاروخ!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11228.81it/s]
+     take 1: bad=2 [('تِلْت', ['extra vowel I']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.0
+     take 2: bad=3 [('تِلْت', ['extra vowel I']), ('الأَرْض', ['extra vowel A']), ('الصَّارُوخ', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.2
+     take 3: bad=2 [('مِن', ['dropped I']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.0
+     take 4: bad=2 [('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.6
+     take 5: bad=3 [('مِن', ['dropped I']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('الصَّارُوخ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.0
+     take 6: bad=2 [('مِن', ['I->U (unclear)']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.5
+     take 7: bad=2 [('مِن', ['dropped I']), ('قَلْب', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.000 unheard=[] lively=11.7
+     take 8: bad=2 [('قَلْب', ['MSA q (Egyptian says a glottal stop)']), ('الصَّارُوخ', ['A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.5
+   => BEST bad=2 [(6, 'قَلْب', ['MSA q (Egyptian says a glottal stop)']), (7, 'الأَرْض', ['extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَوَالِي سَاعَة إلا تِلْت. وِهَتْعَدِّي مِن قَلْب الأَرْض زَيّ الصاروخ!
+      heard: حوالي ساعة إلا تلت وهتعدي من قلب الأرض زي الصاروخ
+      phones: h a w e l i s e q a ʔ i l l a t i l t w u h a t a d i m e n q a l b u a l o r d z a j i s s a r uː x
+TOTAL dur 17.08 s | lines with vowel issues: 1 | worst whisper 0.067
