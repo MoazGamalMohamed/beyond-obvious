@@ -1,14 +1,12 @@
 {
- "_comment": "Fi Sabil GPU voice batch: push this file to run .github/workflows/fisabil_gpu.yml (voice on Kaggle's free GPU, render on GitHub). mode push = send a batch, harvest = collect the batch in gpu_state.json.",
- "mode": "harvest",
+ "_comment": "Fi Sabil GPU voice wave: push this file to run .github/workflows/fisabil_gpu.yml. mode push = new wave (one dataset + `shards` Kaggle GPU sessions of 2 x T4, one worker per GPU), then wait + render; mode wait = only collect the wave.",
+ "mode": "push",
+ "wave": "dec",
+ "episodes": ["FS-B07", "FS-B12", "FS-A13", "FS-B13", "FS-A14", "FS-B14", "FS-A15", "FS-B15", "FS-A16", "FS-B16", "FS-A17", "FS-B17", "FS-A18", "FS-B18", "FS-A19", "FS-B19", "FS-A20", "FS-B20", "FS-A21", "FS-B21", "FS-A22", "FS-B22", "FS-A23", "FS-B23", "FS-A24", "FS-B24", "FS-A25", "FS-B25"],
+ "shards": 3,
+ "takes": 12,
+ "parallel": 10,
  "accelerator": "",
- "wait_min": 3,
- "episodes": [
-  "FS-A11",
-  "FS-A12",
-  "FS-A13",
-  "FS-A14"
- ],
- "parallel": 1,
- "_note": "08:30Z Dec 7 harvest check"
+ "wait_min": 330,
+ "_note": "Dec 7 18:10Z: December wave on the GPU (every held December short the CPU pass has not started); CPU wave 2 keeps A04 B04 A05 B05 A08 B08 B09 A11 B11 A12 (running now)."
 }

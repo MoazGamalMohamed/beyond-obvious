@@ -1,6 +1,11 @@
 """Fi Sabil (FS) ONLY: run the voice pass of the listed episodes on Kaggle's free GPU, bring the takes back.
 
-    python gen_kaggle_fs.py            (codes from fisabil/gpu.json {"episodes": [...]})
+    python gen_kaggle_fs.py push       (fisabil/gpu.json {"wave", "episodes", "shards", "takes"})
+    python gen_kaggle_fs.py wait       (poll every shard of the wave, harvest each as it completes)
+
+A wave = one private dataset version + `shards` kernels (fs-voice-<wave>-<i>), each a Kaggle GPU session with
+2 x T4 and one worker per GPU. Episodes are dealt to the shards in posting order. gpu_claims.json lists every
+episode a GPU wave owns, so CPU build jobs leave those alone (fs_make.gpu_claimed).
 
 1. packs fisabil/ code + assets + the episodes' current takes (vo/<code>*) into a PRIVATE Kaggle dataset version
    (a nonce file proves the kernel sees this exact version);
@@ -20,7 +25,10 @@ DS_DIR = os.path.join(HERE, "_fs_ds")
 K_DIR = os.path.join(HERE, "_fs_kernel")
 DL = os.path.join(HERE, "_fs_out")
 KAGGLE_VO = "/kaggle/temp_fs/fisabil/vo"   # where the kernel unpacks the takes
-DS_SLUG, K_SLUG, K_TITLE = "fisabil-voice-src", "fisabil-voice-gpu", "fisabil voice gpu"
+# the wave: FS_WAVE (the push job hands it to the wait job, so a newer gpu.json cannot redirect a running wave)
+WAVE = re.sub(r"[^a-z0-9]", "", (os.environ.get("FS_WAVE") or
+                                 str(json.load(open(os.path.join(FS, "gpu.json"))).get("wave", "w1"))).lower()) or "w1"
+DS_SLUG = f"fisabil-voice-src-{WAVE}"
 POLL = 30
 CFG = json.load(open(os.path.join(FS, "gpu.json")))
 # GPU type: name it explicitly (an empty machine_shape lands on Kaggle's default pool; CLI 2.x says the old P100
@@ -31,7 +39,10 @@ ACC = CFG.get("accelerator", "NvidiaTeslaT4")
 # polling that queue is a wasted runner. So wait briefly, record the pushed version in gpu_state.json, and let a
 # later "harvest" run collect it (the kernel keeps its place in Kaggle's queue meanwhile).
 TIMEOUT_MIN = int(CFG.get("wait_min", os.environ.get("KAGGLE_TIMEOUT_MIN", "30")))
-STATE = os.path.join(FS, "gpu_state.json")
+STATE = os.path.join(FS, f"gpu_state_{WAVE}.json")
+CLAIMS = os.path.join(FS, "gpu_claims.json")
+N_SHARDS = int(CFG.get("shards", 2))
+TAKES = int(CFG.get("takes", 12))
 
 
 def log(*a):
@@ -72,11 +83,12 @@ def pack_dataset(user, codes, nonce):
     shutil.rmtree(DS_DIR, ignore_errors=True); os.makedirs(DS_DIR)
     open(os.path.join(FS, "NONCE"), "w").write(nonce)
     with tarfile.open(os.path.join(DS_DIR, "fs_src.tar.gz"), "w:gz") as tf:
-        for p in glob.glob(os.path.join(FS, "*.py")) + [os.path.join(FS, "NONCE"), os.path.join(FS, "eps"),
-                                                         os.path.join(FS, "assets")]:
+        data = [os.path.join(FS, f) for f in ("egref_index.json.gz", "slip_stats.json") if os.path.exists(os.path.join(FS, f))]
+        for p in glob.glob(os.path.join(FS, "*.py")) + data + [os.path.join(FS, "NONCE"), os.path.join(FS, "eps"),
+                                                                os.path.join(FS, "assets")]:
             tf.add(p, arcname=os.path.relpath(p, HERE), filter=lambda t: None if "__pycache__" in t.name else t)
         for c in codes:
-            for p in glob.glob(os.path.join(VO, c + "*")):
+            for p in [q for q in glob.glob(os.path.join(VO, c + "*")) if ".wav.c" not in q]:
                 if p.endswith(".json"):          # takes are referenced by absolute path: point them at the kernel's copy
                     import io
                     data = json.dumps(fix_paths(json.load(open(p)), KAGGLE_VO), ensure_ascii=False).encode()
@@ -110,18 +122,20 @@ def upload_dataset(user):
     log("ERROR: dataset never became ready"); sys.exit(6)
 
 
-def push_kernel(user, ds, codes, nonce):
+def push_kernel(user, ds, codes, nonce, slug):
     shutil.rmtree(K_DIR, ignore_errors=True); os.makedirs(K_DIR)
-    body = open(TPL).read().replace("__NONCE__", nonce).replace("__CODES__", json.dumps(codes))
+    body = (open(TPL).read().replace("__NONCE__", nonce).replace("__CODES__", json.dumps(codes))
+            .replace("__TAKES__", str(TAKES)))
     open(os.path.join(K_DIR, "fs_voice_kernel.py"), "w").write(body)
-    json.dump({"id": f"{user}/{K_SLUG}", "title": K_TITLE, "code_file": "fs_voice_kernel.py", "language": "python",
+    json.dump({"id": f"{user}/{slug}", "title": slug.replace("-", " "), "code_file": "fs_voice_kernel.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
                "dataset_sources": [ds], **({"machine_shape": ACC} if ACC else {})},
               open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
     # accelerator "" = Idiom Zoo's working config (enable_gpu only, Kaggle picks the GPU)
     r, out = run(["kaggle", "kernels", "push", "-p", K_DIR] + (["--accelerator", ACC] if ACC else []))
     if r.returncode != 0:
-        log("ERROR: kernel push failed"); sys.exit(7)
+        log("ERROR: kernel push failed"); return False
+    return True
 
 
 def status(kid):
@@ -162,87 +176,118 @@ def fix_paths(obj, to=VO):
     return obj
 
 
-def main():
-    user = setup_auth(); kid = f"{user}/{K_SLUG}"
-    mode = CFG.get("mode", "push")
-    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    st0 = status(kid)
-    log("mode:", mode, "| accelerator:", ACC, "| kernel now:", st0 or "(none)", "| last pushed:", state)
-    if mode == "harvest":
-        if not state.get("nonce") or state.get("harvested"):
-            log("nothing pushed to harvest"); return 0
-        codes, nonce = state["codes"], state["nonce"]
-        st = st0 if st0 not in ("queued", "running") else wait(kid, TIMEOUT_MIN)
-    else:
-        codes = CFG["episodes"]
-        log("episodes:", codes)
-        if st0 == "running":
-            log("an earlier version is RUNNING - harvest it first (mode harvest); not pushing over it"); return 0
-        if st0 == "queued":
-            log("an earlier version is still QUEUED: the new version replaces it")
-        nonce = uuid.uuid4().hex[:12]
-        pack_dataset(user, codes, nonce)
-        ds = upload_dataset(user)
-        push_kernel(user, ds, codes, nonce)
-        state = {"nonce": nonce, "codes": codes, "accelerator": ACC,
-                 "pushed": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-        json.dump(state, open(STATE, "w"), indent=1)
-        st = wait(kid, TIMEOUT_MIN)
-    log("kernel status:", st)
-    if st == "error":
-        # the kernel ran and crashed: fetch its log so the cause is visible here (not only on kaggle.com)
-        shutil.rmtree(DL, ignore_errors=True); os.makedirs(DL)
-        run(["kaggle", "kernels", "output", kid, "-p", DL])
-        for f in sorted(glob.glob(os.path.join(DL, "**", "*"), recursive=True)):
-            if os.path.isfile(f):
-                log("  output file:", os.path.relpath(f, DL), os.path.getsize(f))
-        for f in glob.glob(os.path.join(DL, "*.log")) + glob.glob(os.path.join(DL, "fs_summary.json")):
-            txt = open(f, errors="replace").read()
-            log("----- tail of", os.path.basename(f), "-----"); log(txt[-6000:])
-        for f in glob.glob(os.path.join(DL, "logs", "*.txt")):
-            shutil.copy(f, os.path.join(FS, "out", os.path.basename(f).replace(".txt", ".gpu.txt")))
-        state["errored"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        json.dump(state, open(STATE, "w"), indent=1)
-        return 2
-    if st != "complete":
-        if st == "queued":
-            account_kernels(kid)
-        log("not finished yet: the takes stay on Kaggle; push gpu.json with mode harvest later to collect them")
-        return 0 if st in ("queued", "running", "timeout") else 2
-    shutil.rmtree(DL, ignore_errors=True); os.makedirs(DL)
-    run(["kaggle", "kernels", "output", kid, "-p", DL])
+def posting_key(code):
+    m = re.match(r"FS-([AB])(\d+)$", code)
+    return (int(m.group(2)), m.group(1)) if m else (999, code)
+
+
+def deal(codes, n):
+    """posting order, dealt round-robin: every shard starts with the earliest slots"""
+    codes = sorted(codes, key=posting_key)
+    return [codes[i::n] for i in range(n) if codes[i::n]]
+
+
+def write_claims(add=(), drop=()):
+    cl = json.load(open(CLAIMS)) if os.path.exists(CLAIMS) else {}
+    have = set(cl.get("codes", [])) | set(add)
+    have -= set(drop)
+    cl = {"_comment": "episodes voiced on the Kaggle GPU (gen_kaggle_fs.py); CPU build jobs skip them. Remove a "
+                      "code here to hand it back to the CPU build.", "codes": sorted(have, key=posting_key)}
+    json.dump(cl, open(CLAIMS, "w"), indent=1)
+
+
+def push(user):
+    codes = CFG["episodes"]
+    nonce = uuid.uuid4().hex[:12]
+    shards = deal(codes, N_SHARDS)
+    log("wave", WAVE, "|", len(codes), "episodes in", len(shards), "shards | takes/round", TAKES)
+    write_claims(add=codes)
+    pack_dataset(user, codes, nonce)
+    ds = upload_dataset(user)
+    state = {"wave": WAVE, "nonce": nonce, "dataset": ds, "takes": TAKES,
+             "pushed": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "shards": {}}
+    for i, part in enumerate(shards, 1):
+        slug = f"fs-voice-{WAVE}-{i}"
+        if status(f"{user}/{slug}") == "running":
+            log(slug, "is still RUNNING an older version: not pushing over it"); continue
+        if push_kernel(user, ds, part, nonce, slug):
+            state["shards"][slug] = {"codes": part}
+            log(slug, "->", part)
+    json.dump(state, open(STATE, "w"), indent=1)
+    return 0 if state["shards"] else 7
+
+
+def harvest(user, slug, sh, nonce):
+    kid = f"{user}/{slug}"
+    dl = os.path.join(DL, slug)
+    shutil.rmtree(dl, ignore_errors=True); os.makedirs(dl)
+    run(["kaggle", "kernels", "output", kid, "-p", dl])
     summ = {}
-    sp = os.path.join(DL, "fs_summary.json")
+    sp = os.path.join(dl, "fs_summary.json")
     if os.path.exists(sp):
         summ = json.load(open(sp))
-        log("GPU:", summ.get("gpu"), "torch", summ.get("torch"), "error:", summ.get("error"))
+        log(slug, "GPU:", summ.get("gpu"), "torch", summ.get("torch"), "error:", summ.get("error"))
     if summ.get("nonce") not in (None, nonce):
-        log("ERROR: output belongs to another kernel version"); sys.exit(8)
-    tb = os.path.join(DL, "fs_vo.tar.gz")
+        log("ERROR:", slug, "output belongs to another version"); return [], summ
     done = []
+    tb = os.path.join(dl, "fs_vo.tar.gz")
     if os.path.exists(tb):
         with tarfile.open(tb) as tf:
             for m in tf.getmembers():
-                if m.isfile() and re.match(r"^(vo|out)/FS-[AB]\d\d[^/]*$", m.name):
+                if m.isfile() and re.match(r"^(vo|out)/FS-[AB]\d\d[^/]*$", m.name) and ".wav.c" not in m.name:
                     tf.extract(m, FS)
-        for c in codes:
+        for c in summ.get("codes", {}):
             js = os.path.join(VO, c + ".json")
             if os.path.exists(js):
                 json.dump(fix_paths(json.load(open(js))), open(js, "w"), ensure_ascii=False, indent=1)
-        for c, v in summ.get("codes", {}).items():
-            log(f"--- {c}: rc {v['rc']} in {v['min']} min"); log("\n".join(v["tail"][-8:]))
-            if v["rc"] == 0:
-                done.append(c)
-    for f in glob.glob(os.path.join(DL, "logs", "*.txt")):
+    for c, v in summ.get("codes", {}).items():
+        log(f"--- {c}: rc {v['rc']} in {v['min']} min (gpu {v.get('gpu')})"); log("\n".join(v["tail"][-8:]))
+        if v["rc"] == 0:
+            done.append(c)
+    for f in glob.glob(os.path.join(dl, "logs", "*.txt")):
         shutil.copy(f, os.path.join(FS, "out", os.path.basename(f).replace(".txt", ".gpu.txt")))
-    log("voice verified on GPU:", done)
-    state["harvested"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    state["minutes"] = {c: v.get("min") for c, v in summ.get("codes", {}).items()}
-    state["gpu"] = summ.get("gpu")
-    json.dump(state, open(STATE, "w"), indent=1)
+    if summ.get("error"):
+        for f in glob.glob(os.path.join(dl, "*.log")):
+            log("----- tail of", os.path.basename(f), "-----"); log(open(f, errors="replace").read()[-4000:])
+    return done, summ
+
+
+def wait_all(user):
+    if not os.path.exists(STATE):
+        log("nothing pushed for wave", WAVE); return 0
+    state = json.load(open(STATE))
+    left = {s for s, v in state["shards"].items() if not v.get("harvested")}
+    done_all = []
+    t0, last = time.time(), {}
+    while left and time.time() - t0 < TIMEOUT_MIN * 60:
+        for slug in sorted(left):
+            word = status(f"{user}/{slug}")
+            if word != last.get(slug):
+                log(time.strftime("%H:%M:%SZ", time.gmtime()), slug, "->", word); last[slug] = word
+            if word == "complete" or word == "error" or word.startswith("cancel"):
+                done, summ = harvest(user, slug, state["shards"][slug], state["nonce"])
+                v = state["shards"][slug]
+                v.update(harvested=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), status=word, verified=done,
+                         minutes={c: x.get("min") for c, x in summ.get("codes", {}).items()})
+                done_all += done
+                left.discard(slug)
+                json.dump(state, open(STATE, "w"), indent=1)
+        if left:
+            time.sleep(POLL)
+    if left:
+        log("still running:", sorted(left), "- the next 'wait' run collects them")
+    log("voice verified on GPU:", done_all)
     if os.environ.get("GITHUB_OUTPUT"):
-        open(os.environ["GITHUB_OUTPUT"], "a").write(f"render={json.dumps(done)}\n")
+        open(os.environ["GITHUB_OUTPUT"], "a").write(f"render={json.dumps(sorted(done_all, key=posting_key))}\n")
     return 0
+
+
+def main():
+    user = setup_auth()
+    what = sys.argv[1] if len(sys.argv) > 1 else CFG.get("mode", "push")
+    if what == "push":
+        return push(user)
+    return wait_all(user)
 
 
 if __name__ == "__main__":

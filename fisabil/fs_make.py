@@ -228,7 +228,22 @@ def words_and_pauses(code, takes, log):
             sh(PY + ["fs_words.py", code], log)
 
 
-def make(code, what="all", takes=8):
+def gpu_claimed(code, what):
+    """an episode handed to a Kaggle GPU wave (gpu_claims.json) is voiced there only: a CPU build job that starts
+    while the GPU has it would write a second, different set of takes for the same lines."""
+    if what not in ("all", "voice", "fix") or os.environ.get("FS_DEVICE", "cpu") == "cuda":
+        return False
+    if not os.environ.get("GITHUB_ACTIONS") or os.environ.get("FS_IGNORE_CLAIMS"):
+        return False
+    p = os.path.join(HERE, "gpu_claims.json")
+    return os.path.exists(p) and code in json.load(open(p)).get("codes", [])
+
+
+def make(code, what="all", takes=None):
+    takes = takes or int(os.environ.get("FS_TAKES", "8"))
+    if gpu_claimed(code, what):
+        print(f"[{code}] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone")
+        return
     log = os.path.join(HERE, "out", f"{code}.log"); os.makedirs(os.path.dirname(log), exist_ok=True)
     t0 = time.time()
     check(code)

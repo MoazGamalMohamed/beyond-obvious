@@ -5,9 +5,9 @@ name: Fi Sabil - voice on the free Kaggle GPU, render on GitHub
 #   voice  : gen_kaggle_fs.py packs fisabil/ + the episodes' takes into a private Kaggle dataset, runs
 #            `fs_make.py <code> fix` there with FS_DEVICE=cuda FS_NO_RENDER=1, brings the takes back, commits them.
 #   render : one CPU job per episode whose every line passed: `fs_make.py <code> render` (the gate is checked again).
-# Start it by pushing fisabil/gpu.json {"episodes": [...], "parallel": N, "mode": "push"|"harvest",
-# "accelerator": "NvidiaTeslaT4", "wait_min": 30}. push = send a new batch to Kaggle and wait up to wait_min;
-# harvest = collect the batch recorded in fisabil/gpu_state.json (no runner sits in Kaggle's GPU queue).
+# Start it by pushing fisabil/gpu.json {"wave": "dec", "episodes": [...], "shards": 3, "takes": 12, "parallel": N,
+# "mode": "push"|"wait", "accelerator": "", "wait_min": 330}. push = new wave (dataset + shard kernels, each a 2 x T4
+# session with one worker per GPU) then wait; wait = only collect the wave in fisabil/gpu_state_<wave>.json.
 # Requires repo secrets KAGGLE_API_TOKEN (+ KAGGLE_USERNAME), same as the Idiom Zoo song workflow.
 
 on:
@@ -22,16 +22,14 @@ permissions:
   contents: write
 
 jobs:
-  voice:
+  push:
+    # mode push: pack the wave's dataset and push its shard kernels (fs-voice-<wave>-<i>), then hand over to `wait`
     if: github.ref_name == 'claude/project-thread-xrdc6n'
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # waits only gpu.json wait_min (default 30) for Kaggle; a later harvest run collects the rest
-    concurrency:
-      group: fisabil-gpu-${{ github.ref }}
-      cancel-in-progress: false
+    timeout-minutes: 40
     outputs:
-      render: ${{ steps.k.outputs.render }}
       parallel: ${{ steps.p.outputs.parallel }}
+      wave: ${{ steps.p.outputs.wave }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,31 +41,84 @@ jobs:
             gen_kaggle_fs.py
           sparse-checkout-cone-mode: false
       - id: p
-        run: echo "parallel=$(jq -r '.parallel // 2' fisabil/gpu.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "parallel=$(jq -r '.parallel // 2' fisabil/gpu.json)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(jq -r '.mode // "push"' fisabil/gpu.json)" >> "$GITHUB_OUTPUT"
+          echo "wave=$(jq -r '.wave // "w1"' fisabil/gpu.json | tr -cd 'a-z0-9')" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.p.outputs.mode == 'push'
         with:
           python-version: "3.11"
-      - run: pip install --quiet kaggle six
-      - id: k
-        name: Voice on the Kaggle GPU
+      - if: steps.p.outputs.mode == 'push'
+        run: pip install --quiet kaggle six
+      - name: Push the wave to the Kaggle GPU
+        if: steps.p.outputs.mode == 'push'
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           PYTHONUNBUFFERED: "1"
-        run: python gen_kaggle_fs.py
+        run: python gen_kaggle_fs.py push
+      - name: Commit the wave state + claims
+        if: steps.p.outputs.mode == 'push'
+        run: |
+          git config user.name "fisabil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add fisabil/gpu_state_*.json fisabil/gpu_claims.json
+          git commit -q -m "fisabil GPU wave pushed (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $(( i * 4 + RANDOM % 7 ))
+          done
+          echo "push failed"; exit 1
+
+  voice:
+    # waits for every shard of the wave, harvests each as it completes (one runner for the whole wave)
+    needs: push
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      render: ${{ steps.k.outputs.render }}
+      parallel: ${{ needs.push.outputs.parallel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout: |
+            fisabil/
+            kaggle_assets/
+            gen_kaggle_fs.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kaggle six
+      - id: k
+        name: Wait for the Kaggle GPU shards and collect the takes
+        env:
+          FS_WAVE: ${{ needs.push.outputs.wave }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          git pull -q origin "${GITHUB_REF_NAME}" || true
+          python gen_kaggle_fs.py wait
       - name: Commit the takes to the branch
         if: always()
         run: |
           git config user.name "fisabil-bot"
           git config user.email "actions@users.noreply.github.com"
           rm -f fisabil/vo/*.wav.c*.wav
-          codes=$( (jq -r '.codes[]' fisabil/gpu_state.json 2>/dev/null; jq -r '.episodes[]' fisabil/gpu.json) | sort -u)
+          wave="${{ needs.push.outputs.wave }}"
+          codes=$(jq -r '.shards[] | select(.harvested) | .codes[]' "fisabil/gpu_state_${wave}.json" 2>/dev/null | sort -u)
           for c in $codes; do
             for p in fisabil/vo/${c}* fisabil/out/${c}.log fisabil/out/${c}.gpu.txt; do [ -e "$p" ] && git add -A "$p" || true; done
           done
-          [ -e fisabil/gpu_state.json ] && git add fisabil/gpu_state.json || true
-          git commit -q -m "fisabil GPU voice pass (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
+          [ -e "fisabil/gpu_state_${wave}.json" ] && git add "fisabil/gpu_state_${wave}.json" || true
+          git commit -q -m "fisabil GPU voice pass, wave ${wave} (run ${{ github.run_id }})" || { echo "nothing to save"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do
             git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             git rebase --abort 2>/dev/null || true
