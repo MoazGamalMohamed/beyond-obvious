@@ -1,7 +1,10 @@
 name: Threads — Fi Sabil Al-Ilm (Arabic teaser cross-post)
 
 # Fi Sabil Al-Ilm ONLY (@fisabilalilm). Arabic CTA. Posts only reels already live
-# on Instagram. No-ops until THREADS_TOKEN_FS is set.
+# on Instagram — i.e. the verified shorts in schedule_fisabil.json "items", never
+# the "held" ones (those fail the Egyptian pronunciation gate and post nowhere),
+# exactly the same gate as FS IG/FB/TikTok. No-ops until THREADS_TOKEN_FS is set
+# and FS has at least one reel live on Instagram.
 
 on:
   schedule:
@@ -36,9 +39,6 @@ jobs:
           STATE_FILE: "state_threads_fs.json"
           BRAND: "Fi Sabil Al-Ilm"
           THREADS_CTA: "الريل كامل على إنستجرام 👇"
-          # HELD: Fi Sabil is excluded from Threads until the brand is cleared.
-          # Remove this line (and it resumes) once FS is off hold.
-          THREADS_HOLD: "1"
           VIDEO_BASE_URL: "https://moazgamalmohamed.github.io/beyond-obvious"
         run: python post_threads.py
       - name: Save state
