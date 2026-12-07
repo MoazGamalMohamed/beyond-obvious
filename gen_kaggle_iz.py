@@ -248,5 +248,41 @@ def main():
     return 0 if got else 3
 
 
+def park():
+    """Free the GPU slot: replace the kernel's latest version with a CPU-only no-op (Dec 7).
+
+    Kaggle allows 2 GPU sessions per account. A GPU version stuck in Kaggle's queue holds one
+    of them and slows every other GPU job (Fi Sabil). Idiom Zoo's January songs were made on
+    free GitHub CPU runners, so the GPU kernel is only pushed again when a batch needs it
+    (generate_iz_kaggle.yml). Nothing is deleted: this pushes a new version that runs on CPU
+    and finishes in seconds."""
+    user = setup_auth()
+    kid = f"{user}/{KERNEL_SLUG}"
+    r = run(["kaggle", "kernels", "status", kid])
+    log("before:", (r.stdout + r.stderr).strip())
+    if os.path.isdir(PUSH):
+        shutil.rmtree(PUSH)
+    os.makedirs(PUSH)
+    with open(os.path.join(PUSH, "iz_kaggle_batch.py"), "w") as f:
+        f.write('print("Idiom Zoo: GPU not needed right now - parked (no GPU session held).")\n')
+    meta = {"id": kid, "title": "IZ ACE-Step gen", "code_file": "iz_kaggle_batch.py",
+            "language": "python", "kernel_type": "script", "is_private": True,
+            "enable_gpu": False, "enable_internet": False}
+    with open(os.path.join(PUSH, "kernel-metadata.json"), "w") as f:
+        json.dump(meta, f, indent=1)
+    r = run(["kaggle", "kernels", "push", "-p", PUSH])
+    log((r.stdout + r.stderr).strip())
+    for _ in range(20):
+        time.sleep(15)
+        r = run(["kaggle", "kernels", "status", kid])
+        out = (r.stdout + r.stderr).strip()
+        log("status:", out)
+        if "complete" in out.lower() or "error" in out.lower():
+            break
+    r = run(["kaggle", "kernels", "list", "--mine", "--page-size", "20"])
+    log("my kernels:\n" + (r.stdout + r.stderr).strip()[:3000])
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(park() if os.environ.get("IZ_KAGGLE_MODE") == "park" else main())
