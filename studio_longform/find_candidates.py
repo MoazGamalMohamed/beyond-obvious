@@ -96,7 +96,11 @@ def main():
     for i, (beat, searches) in enumerate(cfg["queries"].items()):
         cands, seen = [], set()
         for s in searches:
-            for c in commons(s) + (nasa(s) if cfg.get("nasa", True) else []):
+            if s.startswith("nasa:"):                     # "nasa:<terms>" searches only the NASA library
+                found = nasa(s[5:].strip(), n=12)
+            else:
+                found = commons(s) + (nasa(s) if cfg.get("nasa", True) else [])
+            for c in found:
                 key = c.get("file") + str(c.get("nasa_id"))
                 if key not in seen: seen.add(key); cands.append(c)
             time.sleep(1)

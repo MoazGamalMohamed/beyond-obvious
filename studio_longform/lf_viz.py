@@ -210,8 +210,13 @@ def memdots(c, lt, dur, key="year", labels=True):
 VIZ = {"atom": atom, "repel": repel, "foil": foil, "slice": year_slice, "logline": logline, "memdots": memdots}
 
 
-def draw(c, name, lt, dur, key, quiet=False):
-    """quiet=True: a dimmed, label-free backdrop for beats that carry their own text (equations, titles)."""
+def draw(c, name, lt, dur, key, quiet=False, **opts):
+    """quiet=True: a dimmed, label-free backdrop for beats that carry their own text (equations, titles).
+    Full scenes from lf_rings are never dimmed (quiet only hides their labels); opts go to the scene."""
+    import lf_rings
+    if name in lf_rings.VIZ:
+        lf_rings.VIZ[name](c, lt, dur, key, labels=not quiet, **opts)
+        return
     f = VIZ.get(name)
     if not f:
         return

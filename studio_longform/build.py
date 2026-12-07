@@ -171,7 +171,7 @@ def draw_scene(c, seg, lt):
             sc.moon(c, lt)
         if d.get("viz"):                     # explainer drawings (atom, repel, foil) -> lf_viz.py
             import lf_viz
-            lf_viz.draw(c, d["viz"], lt, dur, key, quiet=scene in ("equation", "statement"))
+            lf_viz.draw(c, d["viz"], lt, dur, key, quiet=scene in ("equation", "statement"), **d.get("vopt", {}))
         c.restore()
 
     acc = sc.pal(key)[1]
@@ -436,7 +436,13 @@ def make_thumb(path):
     c = cairo.Context(s)
     th = getattr(T, "THUMB", None)
     if th:
-        if not _thumb_photo(c, th.get("img", ""), TW, TH):
+        if th.get("viz"):                                    # drawn scene (e.g. the ring over a dusk sky)
+            import lf_viz
+            fs = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); fc = cairo.Context(fs)
+            name, opts = th["viz"]
+            lf_viz.draw(fc, name, 6.0, 10.0, "cold", quiet=True, **opts)
+            c.save(); c.scale(TW / W, TH / H); c.set_source_surface(fs, 0, 0); c.paint(); c.restore()
+        elif not _thumb_photo(c, th.get("img", ""), TW, TH):
             c.set_source_rgb(0.04, 0.06, 0.1); c.paint()
         g = cairo.LinearGradient(0, 0, TW * 0.75, 0)          # left-side scrim keeps type readable
         g.add_color_stop_rgba(0, 0, 0, 0, 0.78); g.add_color_stop_rgba(1, 0, 0, 0, 0.0)
