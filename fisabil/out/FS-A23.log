@@ -248,3 +248,92 @@ l5 cut 0.02s flow=live nbad=0 pauses=0 | بس@0.00 | على@0.24 | الأرض@0.
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الطول@0.32 | ده@0.56 | سلفة!@0.68
 [FS/FS-A23] 20.63s 1237 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A23/FS-A23.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12752.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11177.01it/s]
+[0] E/Mariam: هعيش في محطة الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34949.10it/s]
+     take 1: bad=1 [('مَحَطِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=23.2
+     take 2: bad=3 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=27.5
+     take 3: bad=2 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*', 'dropped I*', 'construct: final t not said'])] whisper=0.103 unheard=[] lively=27.9
+     take 4: bad=2 [('مَحَطِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['اطول'] lively=28.2
+     take 5: bad=2 [('فِي', ['I->U']), ('أَطْوَل', ['A->U'])] whisper=0.034 unheard=[] lively=15.1
+     take 6: bad=2 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*'])] whisper=0.034 unheard=[] lively=32.3
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=17.9
+     take 8: bad=3 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.034 unheard=[] lively=20.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: هَعِيش فِي مَحَطِّت الفَضَا. وِأَرْجَع أَطْوَل!
+      heard: هعيش في محطة الفضاء وأرجع أطول
+      phones: h aː i ʃ f i m a χ a t̪ t l f a d a ʔ a r ɡ a ʔ a t w a l
+[1] P/Mohammed: ده بيحصل فعلًا… رواد الفضاء بيطولوا كام سانتي هناك.
+     take 1: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.065 unheard=[] lively=13.8
+     take 2: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.043 unheard=[] lively=13.1
+     take 3: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.065 unheard=[] lively=15.5
+     take 4: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.022 unheard=[] lively=14.3
+     take 5: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['dropped A'])] whisper=0.065 unheard=[] lively=16.6
+     take 6: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)', 'said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['سانتي'] lively=16.1
+     take 7: bad=3 [('بِيِحْصَل', ['dropped I*']), ('رُوَّاد', ['dropped U']), ('هِنَاك', ['dropped I'])] whisper=0.043 unheard=[] lively=15.7
+     take 8: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)'])] whisper=0.130 unheard=[] lively=13.8
+   => BEST bad=1 [(1, 'بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.065 (8 takes)  <-- CHECK
+      say: ده بِيِحْصَل فعلا. رُوَّاد الفَضَا بِيْطُولُوا كَام صَانْتِي هِنَاك.
+      heard: ده بيحصل فعلا رواد الفضى بيطوله كم سنتي هناك
+      phones: d a b j a h s a l f ɛ l ə n r uː w ɛ d ə l f ɔ d ɜ b i ɡ t uː l ʊ k a m s ɔ n t i h i n eː k
+[3] P/Mohammed: مفيش جاذبية بتكبس على ضهرهم… فالفقرات بتتمدد.
+     take 1: bad=2 [('ضَهْرُهُم', ['extra vowel O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=15.5
+     take 2: bad=3 [('مَفِيش', ['dropped A']), ('ضَهْرُهُم', ['extra vowel O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.073 unheard=[] lively=12.6
+     take 3: bad=4 [('جَاذْبِيَّة', ['extra vowel I']), ('ضَهْرُهُم', ['extra vowel O']), ('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)']), ('بِتِتْمَدِّد', ['extra vowel A'])] whisper=0.024 unheard=[] lively=13.8
+     take 4: bad=1 [('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.049 unheard=[] lively=14.3
+     take 5: bad=0 [] whisper=0.049 unheard=[] lively=15.0
+     take 6: bad=1 [('بِتِكْبِس', ['dropped I'])] whisper=0.024 unheard=[] lively=14.6
+     take 7: bad=1 [('ضَهْرُهُم', ['extra vowel O'])] whisper=0.049 unheard=[] lively=15.1
+     take 8: bad=1 [('فَالفَقَرَات', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.049 unheard=[] lively=14.5
+   => BEST bad=0 [] whisper=0.049 (8 takes)
+      say: مَفِيش جَاذْبِيَّة بتكبس عَلَى ضَهْرُهُم. فَالفَءَرَات بِتِتْمَدِّد.
+      heard: مفيش جذبية بتجبس على ظهرهم فالفقرات بتتمدد
+      phones: m ɛ f iː ʒ ɡ a z b eː j e p t i ɡ b i s a l a d a h r uː h u m f a l f ɔ a r ɔ d b i t i t m ɛ d i d
+[6] E/Mariam: يعني الطول ده… سلفة!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=22.1
+     take 2: bad=1 [('سُلْفَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=19.7
+     take 3: bad=1 [('سُلْفَة', ['U->e (unclear)'])] whisper=0.000 unheard=[] lively=20.5
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=26.7
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: يَعْنِي الطُّول ده. سُلْفَة!
+      heard: يعني الطول ده سلفة
+      phones: j a n ə t u l d a s u n f a
+TOTAL dur 19.24 s | lines with vowel issues: 1 | worst whisper 0.065
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12226.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10551.08it/s]
+[1] P/Mohammed: ده بيحصل فعلًا… رواد الفضاء بيطولوا كام سانتي هناك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28677.15it/s]
+     take 1: bad=1 [('بِيِحْصَل', ['said light (1.27 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.087 unheard=[] lively=17.6
+     take 2: bad=1 [('بِيِحْصَل', ['dropped I*'])] whisper=0.065 unheard=[] lively=14.9
+     take 3: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.065 unheard=[] lively=16.2
+     take 4: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.210 unheard=['سانتي'] lively=20.9
+     take 5: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.065 unheard=[] lively=19.9
+     take 6: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['dropped A'])] whisper=0.043 unheard=[] lively=15.2
+     take 7: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)'])] whisper=0.210 unheard=['سانتي'] lively=14.9
+     take 8: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.210 unheard=['سانتي'] lively=19.4
+   => BEST bad=1 [(1, 'بِيِحْصَل', ['said light (1.27 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.087 (8 takes)  <-- CHECK
+      say: دَه بِيِحْصَل فِعْلًا. رُوَّاد الفَضَا بِيْطُولُوا كَام صَانْتِي هِنَاك.
+      heard: ده بيحصل فعلا رواد الفضى بيتوله كم سنتي هناك
+      phones: d a b i h ħ s ɔ l f ɛ l ə n r uː w ɛ d ə l f ɔ d ɔ b iː t uː l ʊ k ɛ m s ɔ n t iː h i n eː k
+TOTAL dur 19.29 s | lines with vowel issues: 1 | worst whisper 0.087
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11932.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11213.86it/s]
+[1] P/Mohammed: ده بيحصل فعلًا… رواد الفضاء بيطولوا كام سانتي هناك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29569.77it/s]
+     take 1: bad=2 [('بِيِحْصَل', ['I->A (unclear)']), ('بِيْطُولُوا', ['dropped I'])] whisper=0.043 unheard=[] lively=14.8
+     take 2: bad=4 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('بِيْطُولُوا', ['extra vowel A']), ('صَانْتِي', ['A->U']), ('هِنَاك', ['dropped I', 'A->I'])] whisper=0.210 unheard=['سانتي'] lively=13.6
+     take 3: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->O (unclear)'])] whisper=0.065 unheard=[] lively=13.2
+     take 4: bad=1 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.065 unheard=[] lively=16.7
+     take 5: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped A'])] whisper=0.087 unheard=[] lively=15.5
+     take 6: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.022 unheard=[] lively=15.9
+     take 7: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('فِعْلًا', ['I->A (unclear)', 'dropped A'])] whisper=0.210 unheard=['سانتي'] lively=17.3
+     take 8: bad=2 [('بِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.210 unheard=['سانتي'] lively=14.1
+   => BEST bad=1 [(1, 'بِيِحْصَل', ['dropped I*', 'I->A (unclear)'])] whisper=0.065 (8 takes)  <-- CHECK
+      say: دَه بيحصل فِعْلًا. رُوَّاد الفضا بِيْطُولُوا كَام صَانْتِي هِنَاك.
+      heard: ده بيحصل فعلا رواد الفضى بيطوله كم سنتي هناك
+      phones: d a b j a x s a l f ɛ l ə n r oː w ɛ d ə l f ɔ d ɔ b i j t uː l ʊ k ɛ m s ɔ n t i h i n eː k
+TOTAL dur 19.22 s | lines with vowel issues: 1 | worst whisper 0.065
