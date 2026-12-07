@@ -24,8 +24,12 @@ YouTube link** for each WL/BO/IZ long-form film (long-form >5 min exceeds the
 Threads video limit, so the full film stays on YouTube/Facebook). It reads
 `studio_longform/publish/longform_schedule.json` and posts a film's teaser only
 **at/after its `publish_at`** (the YouTube video is private until its slot, so
-the link 404s before then). This stays a no-op until that schedule file is on
-`main` — the long-form pipeline must merge it there for the teasers to fire.
+the link 404s before then). The schedule's permanent home is the long-form
+engine branch (`claude/project-thread-10eaga`), which the pipeline appends to as
+each film is scheduled; the workflow fetches the schedule from that branch at
+run time, falling back to `main`'s copy, then to an empty schedule. So the
+teasers fire on each film's slot with no PR dependency, and it stays a no-op
+whenever no film is due.
 
 ## The one thing that is different from IG/FB
 

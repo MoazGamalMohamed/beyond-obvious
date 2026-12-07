@@ -5,9 +5,11 @@ name: Threads — long-form teasers (WL/BO/IZ)
 # video limit, so Threads carries a teaser + link, not the full upload. Reads
 # studio_longform/publish/longform_schedule.json (written by the long-form
 # pipeline) and posts a film's teaser only AT/AFTER its publish_at (the video is
-# private until then). One brand per step; never mixed. No-ops until the schedule
-# file is on main, the film's slot has passed, and the brand's token is set — so
-# it is safe to merge ahead of the first film.
+# private until then). One brand per step; never mixed. The schedule's permanent
+# home is the long-form engine branch (claude/project-thread-10eaga), appended to
+# as each film is scheduled; a fetch step reads it from there and falls back to
+# main's copy, then to an empty schedule. No-ops until a film's slot has passed
+# and the brand's token is set — so it is safe to merge ahead of the first film.
 #
 # Film slots: WL Sundays 12:00 PM America/Chicago (18:00Z), BO/IZ alternating
 # Wednesdays 12:00 PM (18:00Z). This runs after those slots and is idempotent.
@@ -35,6 +37,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Fetch long-form schedule (engine branch, fallback main)
+        run: |
+          DEST="$RUNNER_TEMP/longform_schedule.json"
+          SRC="studio_longform/publish/longform_schedule.json"
+          BR="claude/project-thread-10eaga"
+          if git fetch -q --depth=1 origin "$BR" 2>/dev/null \
+             && git show "FETCH_HEAD:$SRC" > "$DEST" 2>/dev/null \
+             && python -c "import json; json.load(open('$DEST'))" 2>/dev/null; then
+            echo "schedule: engine branch $BR"
+          elif [ -f "$SRC" ] && python -c "import json; json.load(open('$SRC'))" 2>/dev/null; then
+            cp "$SRC" "$DEST"
+            echo "schedule: main copy"
+          else
+            echo '{"films": []}' > "$DEST"
+            echo "schedule: none found -> empty (no-op)"
+          fi
+          echo "LONGFORM_SCHEDULE=$DEST" >> "$GITHUB_ENV"
       - name: What If Lab long-form teaser
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_WL }}
