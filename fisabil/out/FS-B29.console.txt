@@ -1,0 +1,27 @@
+[FS-B29] check OK (6 lines)
+[FS-B29] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B29 8 0,1,2,3,4,5
+   line 0 E: vowels [[2, 'وِحُطّ', ['dropped U']], [4, 'حَلَاوَة', ['dropped A']]] | words 0.061 | lively 17.1 | 2.23s
+   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
+   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
+   line 3 E: vowels OK | words 0.454 | lively 25.2 | 2.0s
+   line 4 P: vowels [[0, 'لِسَانِك', ['I->A (unclear)']], [1, 'بِيِعْرَف', ['I->A (unclear)']], [6, 'بِتْشِمَّهَا', ['dropped I']]] | words 0.0 | lively 14.9 | 5.14s
+   line 5 E: vowels [[5, 'مَبَحِسِّش', ['dropped A', 'I->U (unclear)']]] | words 0.079 | lively 22.7 | 2.56s
+[FS-B29] lines [0, 3, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B29 8 0,3,4,5
+   line 0 E: vowels [[2, 'وِحُطّ', ['extra vowel U']]] | words 0.061 | lively 24.5 | 2.24s
+   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
+   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
+   line 3 E: vowels [[3, 'رِجِع', ['I->A (unclear)']]] | words 0.0 | lively 28.8 | 1.98s
+   line 4 P: vowels [[1, 'بِيِعْرَف', ['dropped I*', 'I->A (unclear)']]] | words 0.078 | lively 12.5 | 4.92s
+   line 5 E: vowels [[6, 'بِطَعْم', ['I->U (unclear)']]] | words 0.053 | lively 16.5 | 2.56s
+[FS-B29] lines [0, 3, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B29 8 0,3,4,5
+   line 0 E: vowels OK | words 0.091 | lively 14.9 | 2.24s
+   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
+   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
+   line 3 E: vowels [[3, 'رِجِع', ['I->A (unclear)']]] | words 0.0 | lively 35.5 | 2.0s
+   line 4 P: vowels [[1, 'بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']], [2, 'الحِلْو', ['extra vowel A']], [6, 'بِتْشِمَّهَا', ['dropped A']]] | words 0.0 | lively 12.0 | 5.0s
+   line 5 E: vowels [[6, 'بِطَعْم', ['I->U (unclear)']]] | words 0.053 | lively 17.2 | 2.54s
+[FS-B29] lines [3, 4, 5] not clean yet -> stop
+[FS-B29] lines [3, 4, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B29 fix
