@@ -60,6 +60,8 @@ def overdue(schedule_file, state_file, respect):
         vf = it.get("video_file")
         if not vf or vf in state:
             continue
+        if "ig" not in it.get("platforms", ["ig"]):
+            continue  # not meant for Instagram
         d = datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ").replace(
             tzinfo=datetime.timezone.utc)
         local_date = (d - datetime.timedelta(hours=6)).date()

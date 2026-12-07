@@ -61,6 +61,8 @@ def main():
         key = it["video_file"]
         if key in state["posted"]:
             M.log("skip (done):", key); continue
+        if "fb" not in it.get("platforms", ["fb"]):
+            M.log("skip (not for Facebook):", key); continue
         pub = M.to_unix(it["publishAt"])
         when = datetime.datetime.fromtimestamp(pub, datetime.timezone.utc)
         if not PUBLISH_NOW and when < now + datetime.timedelta(minutes=20):

@@ -281,6 +281,8 @@ def plan(sched, state, start, skip_dates=None):
         pub = iso(it["publishAt"])
         if it["video_file"] in state["posted"] or pub < start:
             continue
+        if "tiktok" not in it.get("platforms", ["tiktok"]):
+            continue  # this item is not meant for TikTok
         if it["publishAt"][:10] in skip_dates:
             if is_extra(it):
                 log("top-up: keep extra despite day already having a post:", it["episode"], it["publishAt"])
@@ -303,6 +305,8 @@ def earliest_unhanded(sched, state, start):
     for it in sorted(sched["items"], key=lambda i: i["publishAt"]):
         if it["video_file"] in state["posted"] or iso(it["publishAt"]) < start:
             continue
+        if "tiktok" not in it.get("platforms", ["tiktok"]):
+            continue  # this item is not meant for TikTok
         return it
     return None
 
