@@ -1,41 +1,26 @@
 [FS-B10] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25150.05it/s]
-   rescore line 0: 0 -> 1 [('الضَّلْمَة', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 0 (large-v3-turbo): أطلع من الضلمة للشمس أعتس على طول
-   rescore line 0 words: 0.138 -> 0.031
-   re-listen line 1 (large-v3-turbo): انت مش الوحيد حوالي واحد من كله اربعة زيك
-   rescore line 2: 0 -> 1 [('النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)'])]
-   re-listen line 2 (large-v3-turbo): طب النور ماله ومال مناخيري
-   rescore line 2 words: 0.115 -> 0.0
-   re-listen line 3 (large-v3-turbo): العصب اللي بيحس بالنور قريب قوي من العصب اللي بيحس بالمنخير
-   rescore line 3 words: 0.069 -> 0.017
-   re-listen line 4 (large-v3-turbo): فالمخ بيتلغبط ويفتكر إن فيه حاجة في مناخيرك
-   rescore line 4 words: 0.07 -> 0.023
-   re-listen line 5 (large-v3-turbo): يعني مخي هو اللي غلطا وأنا اللي بعطس
-   rescore line 5 words: 0.057 -> 0.029
-[FS-B10] re-voicing only lines [0, 2]
-  $ fisabil_vo.py FS-B10 8 0,2
-   line 0 E: vowels OK | words 0.031 | lively 16.8 | 2.28s
-   line 1 P: vowels OK | words 0.025 | lively 15.3 | 3.48s
-   line 2 E: vowels [[1, 'النُّور', ['article il- not said (ال dropped)', 'article il- not said (no vowel, no doubled letter)']], [4, 'مَنَاخِيرِي', ['dropped A*']]] | words 0.115 | lively 17.7 | 2.05s
-   line 3 P: vowels OK | words 0.017 | lively 14.5 | 4.96s
-   line 4 P: vowels OK | words 0.023 | lively 15.9 | 3.74s
-   line 5 E: vowels OK | words 0.029 | lively 22.3 | 2.34s
-[FS-B10] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B10 8 2
-   line 0 E: vowels OK | words 0.031 | lively 16.8 | 2.28s
-   line 1 P: vowels OK | words 0.025 | lively 15.3 | 3.48s
-   line 2 E: vowels [[1, 'النُّور', ['article il- not said (ال dropped)']]] | words 0.077 | lively 25.6 | 2.07s
-   line 3 P: vowels OK | words 0.017 | lively 14.5 | 4.96s
-   line 4 P: vowels OK | words 0.023 | lively 15.9 | 3.74s
-   line 5 E: vowels OK | words 0.029 | lively 22.3 | 2.34s
-[FS-B10] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B10 8 2
-   line 0 E: vowels OK | words 0.031 | lively 16.8 | 2.28s
-   line 1 P: vowels OK | words 0.025 | lively 15.3 | 3.48s
-   line 2 E: vowels OK | words 0.0 | lively 22.0 | 2.08s
-   line 3 P: vowels OK | words 0.017 | lively 14.5 | 4.96s
-   line 4 P: vowels OK | words 0.023 | lively 15.9 | 3.74s
-   line 5 E: vowels OK | words 0.029 | lively 22.3 | 2.34s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42626.68it/s]
   $ fs_words.py FS-B10
-[FS-B10] REFUSING TO RENDER: line 0: pause problem: no pause after punctuation 0.01 s after «للشمس»; line 5: pause problem: no pause after punctuation 0.0 s after «غلطان»
+[FS-B10] lines [0] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B10 8 0
+   line 0 E: vowels OK | words 0.0 | lively 18.7 | 2.28s
+   line 1 P: vowels OK | words 0.025 | lively 15.3 | 3.41s
+   line 2 E: vowels OK | words 0.0 | lively 22.0 | 1.93s
+   line 3 P: vowels OK | words 0.017 | lively 14.5 | 5.08s
+   line 4 P: vowels OK | words 0.023 | lively 15.9 | 3.92s
+   line 5 E: vowels OK | words 0.029 | lively 22.3 | 2.73s
+  $ fs_words.py FS-B10
+[FS-B10] lines [0] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B10 8 0
+   line 0 E: vowels OK | words 0.031 | lively 17.6 | 2.28s
+   line 1 P: vowels OK | words 0.025 | lively 15.3 | 3.41s
+   line 2 E: vowels OK | words 0.0 | lively 22.0 | 1.93s
+   line 3 P: vowels OK | words 0.017 | lively 14.5 | 5.08s
+   line 4 P: vowels OK | words 0.023 | lively 15.9 | 3.92s
+   line 5 E: vowels OK | words 0.029 | lively 22.3 | 2.73s
+  $ fs_words.py FS-B10
+  $ fs_story.py FS-B10 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
+  $ fs_story.py FS-B10 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/cover.png
+  $ fs_story.py FS-B10 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/qa_sheet.png
+[FS-B10] QA: 22.1s, -14.3 LUFS
+[FS-B10] done in 26.6 min
