@@ -10,7 +10,7 @@ EP = dict(code="FS-A24", kind="لو", title="جسمك فيه طاقة تنوّر
     ("E", "لو جسمي كله اتحول لطاقة… هعمل إيه؟"),
     ("P", "هتنوّر مصر كلها… حوالي تمن سنين."),
     ("E", "أنا؟! تمن سنين؟!"),
-    ("P", "المادة نَفْسَها ممكن تتحول لطاقة رهيبة!"),
+    ("P", "أيوه ممكن… والمعادلة دي بتشرح إزاي!"),
     ("P", "عشان سرعة النور ضخمة أوي… حتة صغيرة تنوّر بلد!"),
     ("E", "يعني فاتورة الكهربا في بيتنا… كان ممكن تبقى عليّا!"),
 ))
@@ -26,7 +26,7 @@ BEATS = [
     dict(shot="react", who="E", mood="shock", arms="up", bg="burst2", sticker=("أنا؟!", "أنا"),
          props=[P("1f4a1", w=0, x=820, y=560, size=200, anim="pulse")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f9d1_200d_1f52c", w=0, x=420, y=700, size=280, anim="bob"),
-         P("26a1", w="لطاقة", x=800, y=640, size=220, anim="pulse")], number=("E = mc²", "المادة", 560, 360, 120)),
+         P("26a1", w="ممكن", x=800, y=640, size=220, anim="pulse")], number=("E = mc²", "والمعادلة", 560, 360, 120)),
     dict(shot="scene", bg="space", who="P", props=[P("1f4a1", w="النور", x=360, y=640, size=220, anim="pulse"),
          P("1f3d9_fe0f", w="بلد", x=760, y=660, size=300, anim="pop")], kick="ضخم"),
     dict(shot="react", who="E", mood="smug", arms="hips", bg="burst3", sticker=("عليّا!", "عليّا"),
