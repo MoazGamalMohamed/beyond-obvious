@@ -1,0 +1,156 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8495.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5276.70it/s]
+[0] E/Mariam: لو الأرض لفت أسرع… اليوم يخلص بسرعة والإجازة تيجي على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13683.67it/s]
+     take 1: bad=1 [('عَلَى', ['A->O'])] whisper=0.000 unheard=[] lively=15.7
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=24.1
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=17.2
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: لَو الأَرْض لَفِّت أَسْرَع. اليُوم يِخْلَص بِسُرْعَة وِالأَجَازَة تِيجِي على طُول!
+      heard: لو الأرض لفت أسرع اليوم يخلص بسرعة والأجازة تيجي على طول
+      phones: l aʊ l a r d e l a f e t a s r a ʔ i l j uː m j i x l a s b i s u r a w i l ʔ a ɡ e z a t i d j aː l a t uː l
+[1] P/Mohammed: لو اليوم بقى ساعة وربع بس… هتطيري في الهوا!
+     take 1: bad=2 [('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِرُبْع', ['extra vowel A'])] whisper=0.135 unheard=[] lively=14.8
+     take 2: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.160 unheard=[] lively=13.0
+     take 3: bad=1 [('وِرُبْع', ['dropped U', 'extra vowel A'])] whisper=0.135 unheard=[] lively=14.0
+     take 4: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=14.9
+     take 5: bad=2 [('سَاعَة', ['dropped A']), ('وِرُبْع', ['dropped U', 'extra vowel A'])] whisper=0.135 unheard=[] lively=16.3
+     take 6: bad=2 [('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=17.9
+     take 7: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.135 unheard=[] lively=14.6
+     take 8: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=12.6
+   => BEST bad=1 [(4, 'وِرُبْع', ['extra vowel A'])] whisper=0.11 (8 takes)  <-- CHECK
+      say: لَو اليُوم بقى سَاعَة وربع بَسّ. هَتْطِيرِي فِي الهَوَا!
+      heard: لو اليوم بقى ساعة وربع بس هتطيري في الهوى
+      phones: l a w l j uː m b a ʔ a s a a ɹ u b aː b a s h a t iː ɹ i f i l h a w a
+[2] P/Mohammed: عند خط الاستوا، اللف هيشدك لبرّه… أكتر من الجاذبية!
+     take 1: bad=3 [('الاِسْتِوَا', ['I->J (vowel heard as consonant)']), ('هَيْشِدِّك', ['extra vowel e']), ('أَكْتَر', ['dropped A*'])] whisper=0.149 unheard=[] lively=15.2
+     take 2: bad=4 [('الاِسْتِوَا', ['dropped I']), ('هَيْشِدِّك', ['dropped I', 'I->A (unclear)']), ('أَكْتَر', ['dropped A*']), ('الجَاذْبِيَّة', ['extra vowel I'])] whisper=0.044 unheard=[] lively=13.4
+     take 3: bad=2 [('أَكْتَر', ['dropped A*']), ('الجَاذْبِيَّة', ['extra vowel I'])] whisper=0.149 unheard=[] lively=12.8
+     take 4: bad=2 [('لِبَرَّه', ['I->A (unclear)', 'dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.127 unheard=[] lively=16.3
+     take 5: bad=3 [('هَيْشِدِّك', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*']), ('مِن', ['dropped I'])] whisper=0.149 unheard=[] lively=12.2
+     take 6: bad=4 [('لِبَرَّه', ['I->O (unclear)']), ('أَكْتَر', ['dropped A*']), ('مِن', ['I->U (unclear)']), ('الجَاذْبِيَّة', ['extra vowel I'])] whisper=0.104 unheard=[] lively=15.9
+     take 7: bad=4 [('هَيْشِدِّك', ['dropped I', 'I->A (unclear)']), ('لِبَرَّه', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*']), ('الجَاذْبِيَّة', ['extra vowel U'])] whisper=0.149 unheard=[] lively=14.6
+     take 8: bad=2 [('هَيْشِدِّك', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.149 unheard=[] lively=15.3
+   => BEST bad=2 [(5, 'لِبَرَّه', ['I->A (unclear)', 'dropped A*']), (6, 'أَكْتَر', ['dropped A*'])] whisper=0.127 (8 takes)  <-- CHECK
+      say: عَنْد خط الاِسْتِوَا، اللَّفّ هَيْشِدِّك لبره. أكتر مِن الجَاذْبِيَّة!
+      heard: عند خط الاستيوة اللف هيشدك لبرة أكتر من الجذبية
+      phones: a n d x o tː e l i s t i a e l a f ɛ h ʃ i d i k l a b r r a a k t o r m i n e ɡ a z b i j e
+[3] E/Mariam: أطير؟! من غير جناحات ومن غير طيارة؟
+     take 1: bad=2 [('أَطِير', ['dropped A*', 'interdental th/dh (not Egyptian)']), ('غِير', ['I->A (unclear)'])] whisper=0.512 unheard=['اطير', 'جناحات'] lively=23.6
+     take 2: bad=1 [('غِير', ['I->A (unclear)'])] whisper=0.256 unheard=['اطير'] lively=19.4
+     take 3: bad=3 [('غِير', ['interdental th/dh (not Egyptian)']), ('جَنَاحَات', ['A->I']), ('غِير', ['interdental th/dh (not Egyptian)'])] whisper=0.256 unheard=['اطير'] lively=12.6
+     take 4: bad=2 [('غِير', ['interdental th/dh (not Egyptian)']), ('غِير', ['dropped I'])] whisper=0.000 unheard=[] lively=16.5
+     take 5: bad=2 [('أَطِير', ['I->J (vowel heard as consonant)']), ('غِير', ['dropped I'])] whisper=0.450 unheard=['اطير'] lively=16.7
+     take 6: bad=1 [('جَنَاحَات', ['A->I'])] whisper=0.256 unheard=['جناحات'] lively=17.7
+     take 7: bad=1 [('غِير', ['interdental th/dh (not Egyptian)'])] whisper=0.419 unheard=['اطير'] lively=20.0
+     take 8: bad=2 [('غِير', ['dropped I']), ('غِير', ['dropped I'])] whisper=0.031 unheard=[] lively=18.4
+   => BEST bad=1 [(5, 'غِير', ['I->A (unclear)'])] whisper=0.256 (8 takes)  <-- CHECK
+      say: أطير؟ مِن غِير جناحات وِمِن غير طَيَّارَة؟
+      heard: من غير جناحات ومن غير طيارة
+      phones: a d iː r m ɪ n h iː r ɡ ə n a h a t w ʌ m ə n z ʌ r t a j ɔ r
+[4] P/Mohammed: وحتى النهارده… وزنِك عند خط الاستوا أخف شوية بسبب اللف ده!
+     take 1: bad=2 [('النَّهَارْدَه', ['dropped A*']), ('أَخَفّ', ['dropped A*', 'extra vowel A'])] whisper=0.038 unheard=[] lively=12.6
+     take 2: bad=4 [('النَّهَارْدَه', ['dropped A*']), ('أَخَفّ', ['extra vowel I']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.118 unheard=[] lively=12.8
+     take 3: bad=6 [('النَّهَارْدَه', ['dropped A*']), ('وَزْنِك', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I']), ('أَخَفّ', ['dropped A*', 'extra vowel I']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.019 unheard=[] lively=12.9
+     take 4: bad=5 [('وَزْنِك', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I']), ('أَخَفّ', ['extra vowel A']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.019 unheard=[] lively=15.7
+     take 5: bad=5 [('النَّهَارْدَه', ['dropped A*']), ('الاِسْتِوَا', ['dropped I', 'extra vowel A']), ('أَخَفّ', ['dropped A*', 'extra vowel I']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.038 unheard=[] lively=14.9
+     take 6: bad=5 [('وَزْنِك', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I']), ('أَخَفّ', ['extra vowel A']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.058 unheard=[] lively=13.2
+     take 7: bad=4 [('النَّهَارْدَه', ['A->U']), ('الاِسْتِوَا', ['dropped I']), ('أَخَفّ', ['dropped A*']), ('دَه', ['dropped A'])] whisper=0.098 unheard=[] lively=10.9
+     take 8: bad=4 [('النَّهَارْدَه', ['dropped A*']), ('وَزْنِك', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I']), ('أَخَفّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=2 [(1, 'النَّهَارْدَه', ['dropped A*']), (6, 'أَخَفّ', ['dropped A*', 'extra vowel A'])] whisper=0.038 (8 takes)  <-- CHECK
+      say: وِحَتَّى النَّهَارْدَه. وَزْنِك عَنْد خَطّ الاِسْتِوَا أَخَفّ شُوَيَّة بِسَبَب اللَّفّ دَه!
+      heard: وحتى النهاردة وزنك عند خط الاستواء خفى شوية بسبب اللف ده
+      phones: w a ħ a tː a n h o r d o w a z n i k a n d x o tː a l i s t i w a ʔ x a f a ʃ u w a j a b i s a b a b i l l a f d a
+[5] E/Mariam: يبقى أنا مسافرة خط الاستوا… وأوزن نَفْسي هناك!
+     take 1: bad=3 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I'])] whisper=0.123 unheard=[] lively=20.8
+     take 2: bad=3 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('وِأَوْزِن', ['I->A (unclear)'])] whisper=0.049 unheard=[] lively=22.1
+     take 3: bad=4 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A'])] whisper=0.196 unheard=[] lively=21.4
+     take 4: bad=5 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A', 'dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.198 unheard=[] lively=23.7
+     take 5: bad=5 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.246 unheard=['واوزن'] lively=18.9
+     take 6: bad=4 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A'])] whisper=0.271 unheard=['واوزن'] lively=18.3
+     take 7: bad=4 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A'])] whisper=0.049 unheard=[] lively=17.1
+     take 8: bad=5 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.049 unheard=[] lively=25.9
+   => BEST bad=3 [(1, 'أَنَا', ['dropped A']), (2, 'مِسَافْرَة', ['dropped I']), (5, 'وِأَوْزِن', ['I->A (unclear)'])] whisper=0.049 (8 takes)  <-- CHECK
+      say: يبقى أنا مسافرة خَطّ الاِسْتِوَا. وِأَوْزِن نَفْسِي هِنَاك!
+      heard: يبقى أنا مسافر خط الاستوة وأوزن نفسي هناك
+      phones: j i b a n a m s a f r a x a t̪ a l ʔ i s t i w a w a z a n a f s iː h i n eː k
+TOTAL dur 20.82 s | lines with vowel issues: 5 | worst whisper 0.256
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5561.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 410/527 [00:00<00:00, 4095.76it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5014.31it/s]
+[1] P/Mohammed: لو اليوم بقى ساعة وربع بس… هتطيري في الهوا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26132.74it/s]
+     take 1: bad=3 [('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('سَاعَة', ['extra vowel e']), ('وِرُبْع', ['extra vowel A'])] whisper=0.185 unheard=[] lively=14.3
+     take 2: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.135 unheard=[] lively=14.0
+     take 3: bad=2 [('سَاعَة', ['dropped A']), ('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=14.9
+     take 4: bad=2 [('اليُوم', ['extra vowel A']), ('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=12.5
+     take 5: bad=1 [('وِرُبْع', ['extra vowel E'])] whisper=0.135 unheard=[] lively=12.1
+     take 6: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=13.8
+     take 7: bad=2 [('سَاعَة', ['dropped A']), ('وِرُبْع', ['extra vowel E'])] whisper=0.135 unheard=[] lively=15.6
+     take 8: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=13.0
+   => BEST bad=1 [(4, 'وِرُبْع', ['extra vowel A'])] whisper=0.135 (8 takes)  <-- CHECK
+      say: لَو اليُوم بقى ساعة وربع بَسّ. هَتْطِيرِي فِي الهَوَا!
+      heard: لو اليوم بقى ساعة وربع بس هطيري في الهوى
+      phones: l a w l j uː m b a ʔ a s aː h aʊ ɹ u b a b a s a t iː ɹ i f i a l h a w a
+[2] P/Mohammed: عند خط الاستوا، اللف هيشدك لبرّه… أكتر من الجاذبية!
+     take 1: bad=1 [('أَكْتَر', ['dropped A*'])] whisper=0.127 unheard=[] lively=16.3
+     take 2: bad=2 [('اللَّفّ', ['extra vowel e']), ('أَكْتَر', ['dropped A*'])] whisper=0.149 unheard=[] lively=16.8
+     take 3: bad=4 [('الاِسْتِوَا', ['extra vowel U']), ('هَيْشِدِّك', ['dropped I', 'I->A (unclear)']), ('أَكْتَر', ['dropped A*']), ('الجَاذْبِيَّة', ['extra vowel e'])] whisper=0.044 unheard=[] lively=17.1
+     take 4: bad=4 [('الاِسْتِوَا', ['dropped I']), ('لِبَرَّه', ['I->O (unclear)']), ('أَكْتَر', ['dropped A*']), ('الجَاذْبِيَّة', ['extra vowel I', 'extra vowel I'])] whisper=0.127 unheard=[] lively=15.2
+     take 5: bad=3 [('الاِسْتِوَا', ['dropped I']), ('لِبَرَّه', ['dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.149 unheard=[] lively=14.1
+     take 6: bad=1 [('أَكْتَر', ['dropped A*'])] whisper=0.127 unheard=[] lively=16.0
+     take 7: bad=4 [('الاِسْتِوَا', ['dropped I']), ('اللَّفّ', ['extra vowel e']), ('أَكْتَر', ['dropped A*']), ('الجَاذْبِيَّة', ['extra vowel e'])] whisper=0.067 unheard=[] lively=12.8
+     take 8: bad=4 [('هَيْشِدِّك', ['dropped I', 'I->A (unclear)']), ('لِبَرَّه', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*']), ('الجَاذْبِيَّة', ['extra vowel I'])] whisper=0.127 unheard=[] lively=15.4
+   => BEST bad=1 [(6, 'أَكْتَر', ['dropped A*'])] whisper=0.127 (8 takes)  <-- CHECK
+      say: عَنْد خَطّ الاِسْتِوَا، اللَّفّ هَيْشِدِّك لِبَرَّه. أَكْتَر مِن الجَاذْبِيَّة!
+      heard: عند خط الاستيوة اللف هيشدك لبرة أكتر من الجذبية
+      phones: a n d x o t a l i s t iː w a i l l e f a h i ʃ i d i k l e b a r r o a k t a r m i n i ɡ a z b iː j e
+[3] E/Mariam: أطير؟! من غير جناحات ومن غير طيارة؟
+     take 1: bad=1 [('غِير', ['dropped I'])] whisper=0.031 unheard=[] lively=15.0
+     take 2: bad=2 [('غِير', ['interdental th/dh (not Egyptian)']), ('غِير', ['dropped I'])] whisper=0.031 unheard=[] lively=13.3
+     take 3: bad=0 [] whisper=0.225 unheard=[] lively=19.9
+     take 4: bad=1 [('جَنَاحَات', ['A->I'])] whisper=0.162 unheard=[] lively=15.1
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=19.0
+     take 6: bad=1 [('غِير', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.6
+     take 7: bad=0 [] whisper=0.256 unheard=['اطير'] lively=19.2
+     take 8: bad=0 [] whisper=0.256 unheard=['اطير'] lively=21.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: أَطِير؟ من غير جَنَاحَات ومن غِير طيارة؟
+      heard: أطير من غير جناحات ومن غير طيارة
+      phones: ɔ ts iː r m i n z i r ɡ ɛ n ɛ ħ ɛ t u m ə n ɡ i r p a j ɔ r ɔ
+[4] P/Mohammed: وحتى النهارده… وزنِك عند خط الاستوا أخف شوية بسبب اللف ده!
+     take 1: bad=4 [('النَّهَارْدَه', ['dropped A*', 'dropped A*']), ('أَخَفّ', ['extra vowel A']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel e'])] whisper=0.077 unheard=[] lively=14.1
+     take 2: bad=3 [('النَّهَارْدَه', ['dropped A*', 'dropped A*']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel e'])] whisper=0.000 unheard=[] lively=14.1
+     take 3: bad=3 [('وَزْنِك', ['I->A (unclear)']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.058 unheard=[] lively=13.2
+     take 4: bad=4 [('النَّهَارْدَه', ['dropped A*', 'A->U']), ('أَخَفّ', ['dropped A*', 'extra vowel I']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=12.7
+     take 5: bad=4 [('النَّهَارْدَه', ['dropped A*']), ('وَزْنِك', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I']), ('أَخَفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.0
+     take 6: bad=5 [('النَّهَارْدَه', ['dropped A*']), ('وَزْنِك', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I', 'extra vowel A']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.118 unheard=[] lively=12.9
+     take 7: bad=4 [('وَزْنِك', ['I->A (unclear)']), ('أَخَفّ', ['dropped A*']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.019 unheard=[] lively=14.0
+     take 8: bad=4 [('النَّهَارْدَه', ['dropped A*']), ('الاِسْتِوَا', ['dropped I']), ('شُوَيَّة', ['dropped U']), ('اللَّفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=3 [(1, 'النَّهَارْدَه', ['dropped A*', 'dropped A*']), (7, 'شُوَيَّة', ['dropped U']), (9, 'اللَّفّ', ['extra vowel e'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِحَتَّى النهارده. وَزْنِك عَنْد خَطّ الاِسْتِوَا أخف شوية بِسَبَب اللف دَه!
+      heard: وحتى النهاردة وزنك عند خط الاستواء أخف شوية بسبب اللف ده
+      phones: w a ħ a tː u n h o r d w a z n i k a n d u x o t[ a l i s t i a e x a f f y ʃ w a j a b i s a b a b i l l a f e d a
+[5] E/Mariam: يبقى أنا مسافرة خط الاستوا… وأوزن نَفْسي هناك!
+     take 1: bad=3 [('يِبْقَى', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('أَنَا', ['dropped A']), ('وِأَوْزِن', ['dropped A'])] whisper=0.222 unheard=[] lively=19.8
+     take 2: bad=3 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('وِأَوْزِن', ['dropped A', 'dropped I'])] whisper=0.148 unheard=[] lively=21.9
+     take 3: bad=5 [('يِبْقَى', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('أَنَا', ['dropped A']), ('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.123 unheard=[] lively=19.7
+     take 4: bad=3 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِأَوْزِن', ['dropped A', 'dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.172 unheard=[] lively=20.4
+     take 5: bad=2 [('أَنَا', ['dropped A']), ('الاِسْتِوَا', ['dropped I'])] whisper=0.148 unheard=[] lively=19.0
+     take 6: bad=3 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('مِسَافْرَة', ['dropped I']), ('وِأَوْزِن', ['dropped A'])] whisper=0.148 unheard=[] lively=24.1
+     take 7: bad=3 [('مِسَافْرَة', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.210 unheard=['مسافره'] lively=22.9
+     take 8: bad=4 [('أَنَا', ['dropped A']), ('مِسَافْرَة', ['I->U (unclear)']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.073 unheard=[] lively=22.3
+   => BEST bad=2 [(1, 'أَنَا', ['dropped A']), (4, 'الاِسْتِوَا', ['dropped I'])] whisper=0.148 (8 takes)  <-- CHECK
+      say: يبقى أنا مِسَافْرَة خط الاستوا. وِأَوْزِن نَفْسِي هِنَاك!
+      heard: يبقى أنا من صفر خط الاستو وأوزن نفسي هناك
+      phones: i b a n m i s a f r a χ a tː l i s t u w ʔ a z i n n a f s iː h i n eː k
+TOTAL dur 20.91 s | lines with vowel issues: 4 | worst whisper 0.148
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4967.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 395/527 [00:00<00:00, 3946.63it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4621.54it/s]
+[1] P/Mohammed: لو اليوم بقى ساعة وربع بس… هتطيري في الهوا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11637.65it/s]
+     take 1: bad=2 [('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِرُبْع', ['extra vowel A'])] whisper=0.135 unheard=[] lively=14.7
+     take 2: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.110 unheard=[] lively=15.3
+     take 3: bad=1 [('وِرُبْع', ['extra vowel A'])] whisper=0.135 unheard=[] lively=17.2
