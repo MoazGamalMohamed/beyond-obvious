@@ -111,7 +111,7 @@ SCRIPT = [
       cap="Every doubling of your age feels the same", viz="logline"),
     S("week", "statement",
       "It's a neat idea. But when scientists actually asked people, it didn't fully hold up.",
-      title="BUT IS IT TRUE?", imgs=["questionnaire survey form pen"]),
+      title="BUT IS IT TRUE?"),
     S("week", "shot",
       "In 2005, researchers in Munich surveyed nearly five hundred people, aged from fourteen to ninety-four. How fast did the last week go by? The last month? The last ten years?",
       cap="499 people · ages 14 to 94", imgs=["crowd of people of different ages"]),
