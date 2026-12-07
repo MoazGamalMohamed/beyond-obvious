@@ -80,9 +80,10 @@ def score(total, chapter_times, payoff_t, bpm=66.0):
         if k % 2 == 0 or warm:
             _place(out, _bell(hz(mel[k % 4], 5), bar * 0.8, gain=0.10 + 0.05 * warm), t + bar * 0.25)
         t += bar; k += 1
-    # a soft swell + low lift at each chapter start
+    # clean musical turn at each chapter start — a soft tonal shimmer + pad
+    # swell (NO noise riser; moaz flagged the old noisy chapter transitions)
     for ct in chs:
-        _place(out, riser(1.6, gain=0.18), max(0.0, ct - 1.4))
+        _place(out, shimmer(1.8, gain=0.12), max(0.0, ct - 1.2))
         _place(out, _pad([hz("A", 2), hz("E", 3)], 2.4, gain=0.12), ct)
     # warm shimmer wash over the payoff
     if payoff_t < total:

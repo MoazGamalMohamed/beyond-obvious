@@ -13,7 +13,7 @@ import os, math, cairo, numpy as np
 import lf_core as core
 import lf_scenes as sc
 import lf_toon as tn
-import lf_score2 as mus
+import lf_score as mus          # the original warm score (moaz preferred it)
 import lf_media as med
 from lf_core import W, H, FPS, SR, clamp, prog, ease, ease_out, lerp
 
@@ -39,9 +39,13 @@ def acc(key): return sc.pal(key)[1] if key in sc.PAL else sc.pal("hour")[1]
 SCRIPT = [
     S("cold", "t_title", "", card="WHAT IF LAB", sub="If Every Human Vanished Tonight", hold=3.0),
 
-    S("cold", "t_city", "Right now, as you watch this, eight billion people are alive, and our cities glow across the whole planet.",
+    S("cold", "t_city", "Right now, as you watch this, eight billion people are alive.",
       sky="night", lit=1.0, photo="city skyline at night glowing lights", src="stock",
       title="8 BILLION", label="TONIGHT"),
+
+    S("cold", "t_city", "And our cities blaze across the whole planet, lit up all night long.",
+      sky="night", lit=1.0, photo="earth at night city lights from space", src="nasa",
+      title="CITIES GLOW"),
 
     S("cold", "t_vanish", "Now imagine that, in a single instant, every last one of them simply vanishes. No bodies, no warning. Just gone.",
       sky="dusk", anim={"vanish": (0.0, 1.0)}, title="EVERYONE VANISHES", title_top=True),
@@ -53,10 +57,15 @@ SCRIPT = [
       sky="cold", anim={"lit": (0.9, 0.05), "alive": (1.0, 0.0)}, motif="power",
       title="THE LIGHTS GO OUT", label="WEEK ONE"),
 
-    S("year", "t_city", "But nature does not wait. Vines swallow the streets, and forests push up through the cracking concrete.",
+    S("year", "t_city", "But nature does not wait. Vines swallow the empty streets.",
       sky="green", lit=0.0, anim={"green": (0.0, 0.95), "decay": (0.2, 0.55)},
+      photo="street overgrown with plants abandoned", src="stock",
+      title="NATURE MOVES IN", label="YEARS LATER"),
+
+    S("year", "t_city", "And forests push up through the cracking concrete.",
+      sky="green", lit=0.0, anim={"green": (0.4, 0.95), "decay": (0.4, 0.6)},
       photo="abandoned building overgrown with plants", src="stock",
-      title="NATURE TAKES OVER", label="YEARS LATER"),
+      title="FORESTS RETURN"),
 
     S("deep", "t_strata", "Fast forward a million years. Almost everything we ever built has been crushed into a single, thin layer in the rock.",
       sky="green", title="ONE THIN LINE", sub="everything we made", arrow_anth=True),
@@ -219,10 +228,11 @@ def build_audio(segs, total, path):
     for s in segs:
         if s["audio"] is not None: dia.append((s["start"], s["audio"]))
         d = s["d"]
-        if d["scene"] == "t_vanish": sfx.append((s["start"] + 0.4, mus.pop(0.3), 0.5))
-        if d.get("chime"): sfx.append((s["start"] + 0.2, mus.chime(0.5), 0.7))
-    # music stays low; a single warm swell lifts the payoff (the "when needed" moment)
-    sfx.append((payoff_t - 0.6, mus.swell(3.2, gain=0.5, chord=("C", "E", "G")), 0.8))
+        # clean tonal accents only (no noisy SFX): a soft shimmer on the vanish
+        # and a brighter shimmer at the payoff. The score's own warm wash lifts
+        # the payoff, so no extra swell is needed.
+        if d["scene"] == "t_vanish": sfx.append((s["start"] + 0.35, mus.shimmer(1.2, gain=0.22), 0.5))
+        if d.get("chime"): sfx.append((s["start"] + 0.2, mus.shimmer(1.6, gain=0.30), 0.7))
     bed = mus.score(total, list(cs.values()), payoff_t)
     return core.mix(dia, sfx, bed, total, path)
 

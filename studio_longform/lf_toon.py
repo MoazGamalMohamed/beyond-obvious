@@ -326,37 +326,78 @@ def people_dots(c, t, vanish=0.0, key="night"):
                 aa = k / 6 * TAU
                 circle(c, px + math.cos(aa) * 18 * g, base - 20 + math.sin(aa) * 18 * g, 3); c.fill()
 
+def _rock_band(c, y, h, col):
+    """A flat, clearly geological rock layer with faint striations + a separator."""
+    c.set_source_rgba(*col, 1); c.rectangle(0, y, W, h + 1); c.fill()
+    c.set_source_rgba(0, 0, 0, 0.06); c.set_line_width(2)
+    for s in (1, 2):
+        c.move_to(0, y + h * s / 3); c.line_to(W, y + h * s / 3); c.stroke()
+    c.set_source_rgba(0, 0, 0, 0.16); c.rectangle(0, y, W, 2); c.fill()   # layer line
+
+
+def _artifact(c, kind, cx, base, s):
+    """A clear dark silhouette of a human-made object, standing on y=base."""
+    c.save(); c.translate(cx, base); c.set_source_rgba(*INK, 1)
+    if kind == "city":
+        for dx, hh, ww in ((-s * 0.55, s * 0.72, s * 0.3),
+                           (-s * 0.12, s, s * 0.34), (s * 0.34, s * 0.58, s * 0.28)):
+            rrect(c, dx, -hh, ww, hh, 2); c.fill()
+    elif kind == "car":
+        rrect(c, -s * 0.58, -s * 0.44, s * 1.16, s * 0.34, s * 0.12); c.fill()   # body
+        rrect(c, -s * 0.30, -s * 0.66, s * 0.60, s * 0.26, s * 0.08); c.fill()   # cabin
+        circle(c, -s * 0.34, -s * 0.06, s * 0.14); c.fill()
+        circle(c, s * 0.34, -s * 0.06, s * 0.14); c.fill()
+    elif kind == "house":
+        rrect(c, -s * 0.4, -s * 0.52, s * 0.8, s * 0.52, 2); c.fill()            # body
+        c.move_to(-s * 0.5, -s * 0.48); c.line_to(0, -s * 0.95)
+        c.line_to(s * 0.5, -s * 0.48); c.close_path(); c.fill()                  # roof
+    elif kind == "phone":
+        rrect(c, -s * 0.22, -s * 0.9, s * 0.44, s * 0.9, s * 0.09); c.fill()
+    elif kind == "bottle":
+        rrect(c, -s * 0.17, -s * 0.6, s * 0.34, s * 0.6, s * 0.06); c.fill()     # body
+        rrect(c, -s * 0.07, -s * 0.86, s * 0.14, s * 0.3, 2); c.fill()           # neck
+    elif kind == "tower":
+        c.set_line_width(max(2.0, s * 0.07))
+        c.move_to(-s * 0.3, 0); c.line_to(0, -s); c.line_to(s * 0.3, 0); c.stroke()
+        c.move_to(0, 0); c.line_to(0, -s); c.stroke()
+        for yy in (0.35, 0.6, 0.82):
+            c.move_to(-s * 0.3 * (1 - yy), -s * yy); c.line_to(s * 0.3 * (1 - yy), -s * yy); c.stroke()
+    c.restore()
+
+
+_STRATA_ICONS = ["city", "car", "house", "phone", "bottle", "tower"]
+
+
 def strata(c, t, point_line=False, key="green"):
-    """Cross-section of ground: earthy rock bands + a bright Anthropocene layer."""
+    """Cross-section of ground: flat rock layers + ONE bright thin line that
+    holds recognizable human-made objects (city, car, house, phone, bottle,
+    tower) — so 'everything we built = this single thin layer' reads at a glance."""
     sky(c, key, t)
-    top = H * 0.30
-    bands = [((0.78, 0.70, 0.52), 0.10), ((0.62, 0.50, 0.36), 0.12),
-             ((0.70, 0.56, 0.40), 0.10), ((1.0, 0.42, 0.28), 0.028),   # <- Anthropocene (bright)
-             ((0.42, 0.34, 0.28), 0.16), ((0.30, 0.25, 0.22), 0.18),
-             ((0.22, 0.19, 0.18), 0.20)]
+    top = H * 0.26
+    span = H - top
+    upper = [((0.80, 0.72, 0.54), 0.14), ((0.66, 0.54, 0.39), 0.12),
+             ((0.74, 0.60, 0.43), 0.10)]
     y = top
-    anth_y = None
-    for i, (col, frac) in enumerate(bands):
-        h = (H - top) * frac
-        c.set_source_rgba(*col, 1)
-        c.move_to(0, y)
-        for x in range(0, W + 20, 20):
-            c.line_to(x, y + 8 * math.sin(x * 0.006 + i))
-        c.line_to(W, y + h); c.line_to(0, y + h); c.close_path(); c.fill()
-        if abs(col[0] - 1.0) < 0.01:                    # the bright band
-            anth_y = y + h / 2
-            glow = 0.5 + 0.5 * math.sin(t * 2.5)
-            c.set_source_rgba(1.0, 0.5, 0.3, 0.35 * glow)
-            c.rectangle(0, y - 2, W, h + 4); c.fill()
-            # tiny artifacts embedded in the line
-            for k in range(7):
-                ax = (k + 0.5) / 7 * W + 10 * math.sin(t * 0.4 + k)
-                c.set_source_rgba(0.1, 0.12, 0.16, 0.9)
-                rrect(c, ax - 7, anth_y - 4, 14, 8, 3); c.fill()
-        y += h
-    if point_line and anth_y is not None:
-        c.set_source_rgba(*SPARK, 0.9); c.set_line_width(3)
-        c.move_to(W * 0.5, anth_y); c.line_to(W * 0.5, anth_y)  # anchor; Watt points here
+    for col, frac in upper:
+        h = span * frac; _rock_band(c, y, h, col); y += h
+    # the Anthropocene line — deliberately thin and bright
+    bh = 26
+    anth_top, anth_y = y, y + bh / 2
+    glow = 0.55 + 0.45 * math.sin(t * 2.2)
+    c.set_source_rgba(1.0, 0.72, 0.42, 0.55 * glow)                # halo
+    c.rectangle(0, y - 6, W, bh + 12); c.fill()
+    c.set_source_rgba(1.0, 0.46, 0.26, 1.0)                        # the bright layer
+    c.rectangle(0, y, W, bh); c.fill()
+    for k, kind in enumerate(_STRATA_ICONS):                      # our stuff, pressed in
+        ax = (k + 0.5) / len(_STRATA_ICONS) * W
+        _artifact(c, kind, ax, anth_top + 1.5 * math.sin(t * 1.5 + k), 48)
+    y += bh
+    for col, frac in [((0.40, 0.33, 0.27), 0.16), ((0.30, 0.25, 0.22), 0.18),
+                      ((0.22, 0.19, 0.18), 0.24)]:
+        h = span * frac; _rock_band(c, y, h, col); y += h
+    rg = cairo.RadialGradient(W / 2, H / 2, H * 0.30, W / 2, H / 2, W * 0.75)
+    rg.add_color_stop_rgba(0, 0, 0, 0, 0.0); rg.add_color_stop_rgba(1, 0, 0, 0, 0.34)
+    c.set_source(rg); c.paint()
     return anth_y
 
 def space(c, t, planet=True, voyager=True, key="space"):
