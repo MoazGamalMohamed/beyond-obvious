@@ -122,7 +122,7 @@ def run(key):
         # natural flow: cut pauses a person would not make (mid-phrase), cap beats at punctuation, trim edges,
         # livelier intonation; every variant must pass the pronunciation listener again. Preference order:
         # tightened+livened > tightened > only long gaps cut (>0.3 s) > edges trimmed only.
-        toks = FT.TOK.findall(text); tg = [LEX[FT.lex_key(t)][0] for t in toks]
+        toks, tg, cons, brk = FT.line_targets(text)
         st = FT.strict_set(toks) | {j for j, t in enumerate(toks) if FT.bare(t) in AMBIG}
         hd = FT.hard_set(toks)
         # every variant is checked twice on the audio that ships: the pronunciation listener AND the pause audit
@@ -134,7 +134,7 @@ def run(key):
                                 protect=protect)
             if lv:
                 lw = raw.replace(".wav", "_livetmp.wav"); P.liven(tw, lw, who); os.replace(lw, tw)
-            nb, rep = check_line(tg, phones(tw), st, hd)
+            nb, rep = check_line(tg, phones(tw), st, hd, cons, brk)
             pz = PA.audit_line(tw, wv, text, beats=script_beats(text))
             if nb == 0 and not pz:                    # the careful listener hears the SHIPPED audio too: trimming must
                 hf = FT.hear(wm, tw)                  # never clip or blur a word (Dec 7: B18 shipped without its first
@@ -156,7 +156,7 @@ def run(key):
         if not ok:
             # last resort: the untouched take (the one the listener passed while recording), re-checked as shipped.
             tw = raw.replace(".wav", "_raw.wav"); shutil.copyfile(raw, tw)
-            nb, rep = check_line(tg, phones(tw), st, hd)
+            nb, rep = check_line(tg, phones(tw), st, hd, cons, brk)
             hf = FT.hear(wm, tw); heard_f[tw] = (hf, FT.unheard(text, hf), FT.wscore(text, hf))
             if heard_f[tw][1] or heard_f[tw][2] > WGOOD:
                 nb += 1; rep = rep + [(-1, "listener", f"not heard: {heard_f[tw][1]} ({heard_f[tw][2]:.2f})")]

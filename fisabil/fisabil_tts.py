@@ -16,6 +16,7 @@ import numpy as np, torchaudio
 import fisabil_masri as MS
 from eg_lexicon import LEX, AMBIG, ALTS
 from eg_vowels import QFREE
+import eg_context as EC
 
 
 def alts(k):
@@ -59,20 +60,34 @@ def missing_words(text):
     return out
 
 
+def line_targets(text):
+    """(tokens, verified targets IN CONTEXT, construct heads, phrase breaks) of a script line: a construct head
+    (eg_context: سرعة الصاروخ) is said and checked in its -it form (سُرْعِت)."""
+    toks = TOK.findall(text)
+    tg = [LEX[lex_key(t)][0] for t in toks]
+    _t, breaks = EC.split(text)
+    cons = EC.construct_set(text) if len(_t) == len(toks) else set()
+    for i in cons:
+        tg[i] = EC.as_construct(tg[i])
+    return toks, tg, cons, breaks
+
+
 def build_input(text, modes):
     """modes[i] in {'bare','diac'} per word index -> exact string the voice reads."""
+    cons = line_targets(text)[2]
     text = text.replace("…", ". ").replace("؟!", "؟")
     idx = [0]
 
     def one(m):
         i = idx[0]; idx[0] += 1
         t = m.group(0); k = lex_key(t); diac = LEX[k][0]
+        fix = EC.as_construct if i in cons else (lambda x: x)     # construct head: the taa is said (-it)
         mode = modes.get(i, "diac")
         if mode.startswith("alt") and alts(k):
-            return alts(k)[int(mode[3:]) % len(alts(k))]
+            return fix(alts(k)[int(mode[3:]) % len(alts(k))])
         if bare(t) in AMBIG or mode == "diac":
-            return diac
-        return bare(t)
+            return fix(diac)
+        return bare(fix(diac)) if i in cons else bare(t)
     return re.sub(r"\s+", " ", TOK.sub(one, text)).strip()
 
 
@@ -218,8 +233,7 @@ def lex_sig(text, voice=""):
     """fingerprint of the verified vocalization of every word in a line (+ check mode + voice). A take recorded
     against an older lexicon entry no longer matches, so a corrected word can never ship in its old form."""
     import hashlib
-    toks = TOK.findall(text)
-    key = "|".join(LEX[lex_key(t)][0] for t in toks) + "#" + os.environ.get("FS_STRICT", "all") + "#" + voice
+    key = "|".join(line_targets(text)[1]) + "#" + os.environ.get("FS_STRICT", "all") + "#" + voice
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
 
 
@@ -260,8 +274,8 @@ def vo_gate(ep, meta, voices, wgood=0.25):
         elif "pauses_final" not in m:
             bad[i] = "final (tightened/livened) audio not verified (pause audit not run)"
         elif m["pauses_final"]:
-            bad[i] = "audible pause inside a sentence: " + "; ".join(
-                f"{p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
+            bad[i] = "pause problem: " + "; ".join(
+                f"{p.get('kind', 'gap')} {p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
     return bad
 
 
@@ -278,8 +292,7 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
     probs = MS.lint(text) + [f"no verified Egyptian entry for '{w}'" for w in missing_words(text)]
     if probs:
         raise ValueError("; ".join(probs))
-    toks = TOK.findall(text)
-    targets = [LEX[lex_key(t)][0] for t in toks]
+    toks, targets, cons, breaks = line_targets(text)
     lock = {i for i, t in enumerate(toks) if bare(t) in AMBIG}              # always fed with tashkeel
     strict = strict_set(toks) | lock
     modes = {i: "diac" for i in range(len(toks))}
@@ -292,7 +305,7 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
         else:
             tts.synthesize(say, speaker=speaker, output=p, params=params, normalize=False)
         ph = phones(p)
-        nbad, rep = check_line(targets, ph, strict, hard_set(toks))
+        nbad, rep = check_line(targets, ph, strict, hard_set(toks), cons, breaks)
         h = hear(whisper, p); ws = wscore(text, h); uh = unheard(text, h)
         if uh:                                                 # a content word the careful listener did not hear
             ws = max(ws, wgood + 0.01)                         # can never pass, whatever the letter score says

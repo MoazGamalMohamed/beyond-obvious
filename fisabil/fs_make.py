@@ -52,6 +52,10 @@ def check(code):
             tok = "".join(ch for ch in tok if "\u0600" <= ch <= "\u06ff")   # never fall back to the masc -ak one
             if tok.endswith("\u0650\u0643") and "\u0650\u0643" not in FT.lex_key(tok):
                 probs.append(f"line {i}: feminine '{tok}' would be voiced as masculine '{FT.lex_key(tok)}' (add a kasra entry)")
+        import eg_context as EC          # construct state must be decided by hand for every ة-word + next word pair
+        for h, n in EC.undecided(t):
+            probs.append(f"line {i}: decide «{h} {n}»: construct (taa said, -it) -> eg_context.CONSTRUCT, "
+                         f"or plain (-a) -> eg_context.PLAIN")
     for x in [mod.HEADER] + list(mod.SCREEN_TEXT):
         probs += [f"screen '{x}': {p}" for p in MS.lint(x)]
     if len(mod.SHOTS) != len(ep["lines"]) or len(mod.TRANS) != len(ep["lines"]):
@@ -153,9 +157,9 @@ def rescore(code):
         toks = FT.TOK.findall(m["text"])
         if FT.missing_words(m["text"]) or not m.get("phones"):
             continue
-        tg = [FT.LEX[FT.lex_key(t)][0] for t in toks]
+        _t, tg, cons, brk = FT.line_targets(m["text"])
         st = FT.strict_set(toks) | FT.hard_set(toks)
-        nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks))
+        nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks), cons, brk)
         if nb != m["nbad"]:
             print(f"   rescore line {m['i']}: {m['nbad']} -> {nb} {[(w, y) for _i, w, y in rep]}")
         m["nbad"], m["bad"] = nb, rep

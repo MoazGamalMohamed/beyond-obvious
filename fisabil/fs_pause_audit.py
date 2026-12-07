@@ -45,6 +45,16 @@ def audit_line(wav, words, text, beats=None):
         if s1 - s0 > limit:
             bad.append({"after": words[k][0], "gap": round(s1 - s0, 2), "at": round(s0, 2),
                         "kind": "in-phrase" if beat <= 0.05 else "after punctuation"})
+    # moaz (Dec 7): after a question / a finished sentence there must be an audible pause, not none
+    fr, thr = P.energy(a, sr)
+    for k in range(len(words) - 1):
+        p = P._punct_after(beats[k]) if k < len(beats) else None
+        if p not in ("؟", ".", "!", "…"):
+            continue
+        _s0, have = P.boundary_silence(fr, thr, words[k][2], words[k + 1][1])
+        if have < P.PUNCT_MIN[p] - 0.08:
+            bad.append({"after": words[k][0], "gap": round(have, 2), "at": round(words[k][2], 2),
+                        "kind": "no pause after punctuation"})
     return bad
 
 

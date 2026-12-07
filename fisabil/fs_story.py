@@ -29,6 +29,18 @@ PRESET = dict(fps=60, ss=1.34, mblur=2, shutter=0.6, crf="18")
 
 
 # ============================================================ timeline
+def turn_gap(text, base=0.12):
+    """silence added after a line (on top of its ~0.19 s of trimmed edges). moaz (Dec 7): after a question or a
+    finished sentence the listener needs a short, natural pause before the next line; a line that ends on «…»
+    hands over mid-thought and stays tight."""
+    t = text.strip()
+    if t.endswith("؟") or t.endswith("؟!") or t.endswith("!؟"):
+        return 0.26
+    if t.endswith("!") or t.endswith("."):
+        return 0.22
+    return base
+
+
 class TL:
     def __init__(self, ep, meta, words, lead_in=0.12, gap=0.12, tail=1.2):
         self.lines = []; t = lead_in
@@ -42,8 +54,8 @@ class TL:
             self.lines.append(dict(who=who, id=o["id"], text=text, start=t, end=t + m["dur"], dur=m["dur"], env=env,
                                    step=n / sr, audio=wav.astype(np.float32), sr=sr,
                                    words=[(w, t + a, t + b) for w, a, b in ws]))
-            t += m["dur"] + gap
-        self.duration = t - gap + tail
+            t += m["dur"] + turn_gap(text, gap)
+        self.duration = t - turn_gap(ep["lines"][-1][1], gap) + tail
 
     def mouth(self, who, t):
         for ln in self.lines:

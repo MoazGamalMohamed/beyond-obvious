@@ -173,7 +173,7 @@ def _sub(t, h):
     tk, tc = t; hk, hc = h
     tv, hv = tk == "V", hk == "V"
     if tv and hv:
-        if tc == "?" or hc == "?":
+        if tc in ("?", "ART") or hc == "?":
             return 0.2
         return VCOST.get((tc, hc), 0.9)
     if not tv and not hv:
@@ -247,21 +247,29 @@ def _proclitic(w):
     return len(w) > 2 and w[0] in "وبلفك" and w[1] == "\u0650" and w[2] not in "اويى" and len(letters) >= 4
 
 
-def check_line(words_diac, phones, strict=(), hard=None):
-    """words_diac: fully diacritized targets. strict: indexes of words where a DROPPED vowel is an error too
-    (minimal pairs like نَفَس/نَفْس). Returns (n_bad, [(word, reasons)])."""
+def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=()):
+    """words_diac: fully diacritized targets IN CONTEXT (construct heads already in their -it form, see
+    eg_context / fisabil_tts.line_targets). strict: indexes of words where a DROPPED vowel is an error too
+    (minimal pairs like نَفَس/نَفْس). construct: indexes of construct heads; breaks: indexes of words followed
+    by punctuation (a phrase starts after them). Returns (n_bad, [(word, reasons)])."""
+    bare = [HARAKAT_RE.sub("", w) for w in words_diac]
+    if construct is None:                    # caller without context: old leniency for an -a head before ال
+        construct = {i for i in range(len(bare) - 1) if bare[i].endswith("ة") and not bare[i].startswith("ال")
+                     and bare[i + 1].startswith("ال")}
+    construct = set(construct)
+    tks = [g2p(w) for w in words_diac]
+    for wi, w in enumerate(words_diac):      # the article vowel is REQUIRED at a phrase start and after a consonant
+        has_art, _sun = _article(w)          # (naḥyit iš-šarʔ); after a vowel it elides (fi š-šams)
+        if has_art and tks[wi] and tks[wi][0] == ("V", "?") and b_need_vowel(wi, tks, breaks, construct):
+            tks[wi][0] = ("V", "ART")
     target = []
-    for wi, w in enumerate(words_diac):
-        tk = g2p(w)
+    for wi, tk in enumerate(tks):
         for p, t in enumerate(tk):
             target.append((t[0], t[1], wi, p, len(tk)))
     heard = heard_classes(phones)
     _, path = align([(t[0], t[1]) for t in target], heard)
     # construct state (iḍāfa): an indefinite noun in -a (taa marbuta) right before a definite word is said -it in
     # Egyptian (مَيِّت الأرض, فرقعِت البالونة); its final -a may be heard as [i]/[e] without that being a slip
-    bare = [HARAKAT_RE.sub("", w) for w in words_diac]
-    construct = {i for i in range(len(bare) - 1) if bare[i].endswith("ة") and not bare[i].startswith("ال")
-                 and bare[i + 1].startswith("ال")}
     bad = {}
     for ti, hj in path:
         if ti is None:
@@ -274,7 +282,7 @@ def check_line(words_diac, phones, strict=(), hard=None):
             elif hc == "DH":
                 bad.setdefault(wi, []).append("interdental th/dh (not Egyptian)")
             continue
-        if kind != "V" or cls == "?":
+        if kind != "V" or cls in ("?", "ART"):
             continue
         edge = pos == 0 or pos == L - 1
         if hj is None:
@@ -305,6 +313,7 @@ def check_line(words_diac, phones, strict=(), hard=None):
             # word-final vowels: Cairene fronting (-a ~ [e], -i ~ [e]) is fine, but a final -a heard as a clear [i]
             # (حتة -> حتي) or a final -i heard as [a] changes the word (Dec 7 re-listen) -> flagged
             bad.setdefault(wi, []).append(f"{cls.strip('*')}->{heard[hj][1]}")
+    _context_rules(words_diac, target, heard, path, strict, construct, breaks, bad)
     last = None                                                      # stray vowels INSIDE a strict word
     for k, (ti, hj) in enumerate(path):
         if ti is not None:
@@ -315,3 +324,108 @@ def check_line(words_diac, phones, strict=(), hard=None):
         if nxt == last:
             bad.setdefault(last, []).append(f"extra vowel {heard[hj][1]}")
     return len(bad), [(wi, words_diac[wi], why) for wi, why in sorted(bad.items())]
+
+
+# ---------------------------------------------------------------- context rules (moaz, Dec 7 re-listen)
+HEAVY_MAYYA = {"مية", "المية", "والمية", "بالمية", "للمية", "ومية", "بمية", "ميت"}
+
+
+def _article(w):
+    """(has a bare article il- at token 0, its letter is a sun letter) for a diacritized word."""
+    m = re.match(r"^([وفبكل]?)([\u064b-\u0652]?)(ال)(.*)$", w)
+    if not m or len(m.group(4)) <= 1 or m.group(1):
+        return False, False
+    return True, m.group(4)[0] in SUN
+
+
+def b_need_vowel(wi, tks, breaks, construct):
+    if wi == 0 or (wi - 1) in breaks:
+        return True
+    if (wi - 1) in construct:                # surʕit iṣ-ṣarūx: -it and il- may share one vowel (surʕt iṣ-ṣ / surʕi tiṣ-ṣ)
+        return False
+    prev = tks[wi - 1]
+    return bool(prev) and prev[-1][0] in ("C", "C2")
+
+
+def _context_rules(words_diac, target, heard, path, strict, construct, breaks, bad):
+    """errors that depend on the word's neighbours or on consonants, all heard on the take itself:
+    1. the definite article must be SAID: after a pause or a consonant its vowel is audible (ناحيت الشرق =
+       naḥyit iš-šarʔ, never "naḥya šarʔ"); a moon-letter l (القمر = il-ʔamar) must be there in any context;
+    2. construct heads say their taa (سرعة الصاروخ = surʕit iṣ-ṣarūx): the -it vowel must not be heard as -a,
+       and the t must be heard;
+    3. a taa marbuta that is NOT construct stays silent (البلحة الناشفة, never il-balaḥat);
+    4. Egyptian ق is a glottal stop: a heard k/q anywhere in a word whose only velar/uvular is ق is the MSA /q/
+       (القمر heard as "kamar");
+    5. water مَيَّة keeps its double y (may-ya): a single y ("maaya", Whisper writes مايا) is the light, wrong form."""
+    nw = len(words_diac)
+    owner, last = [], None
+    for ti, hj in path:                         # every path entry belongs to a word (insertions: the word before)
+        if ti is not None:
+            last = target[ti][2]
+        owner.append(last if last is not None else 0)
+    entry = {}                                  # (word, token position) -> index in path
+    for k, (ti, hj) in enumerate(path):
+        if ti is not None:
+            entry[(target[ti][2], target[ti][3])] = k
+    toks_of = {}
+    for t in target:
+        toks_of.setdefault(t[2], []).append(t)
+
+    def flag(wi, why):
+        if why not in bad.get(wi, []):
+            bad.setdefault(wi, []).append(why)
+
+    for wi in range(nw):
+        if wi not in strict or wi not in toks_of:
+            continue
+        w = words_diac[wi]; b = HARAKAT_RE.sub("", w); tk = toks_of[wi]; L = len(tk)
+        # 1. definite article
+        has_art, sun = _article(w)
+        if has_art:
+            k0 = entry.get((wi, 0))
+            v_gone = k0 is None or path[k0][1] is None
+            if tk[0][1] == "ART" and v_gone:
+                flag(wi, "article il- not said (ال dropped)")
+            first = HARAKAT_RE.sub("", w)[2:3]
+            if not sun and first not in ("ج", "ك"):          # Egyptian may assimilate ج/ك (ig-gaww, ik-kubbaya)
+                lo = max(0, (entry.get((wi, 0)) or 0) - 2)
+                hi = entry.get((wi, 2), (entry.get((wi, 1)) or 0) + 1)
+                if not any(path[k][1] is not None and heard[path[k][1]] == ("C", "L") for k in range(lo, hi + 1)):
+                    flag(wi, "article l not said (ال dropped)")   # ʕala l-bēḍa: one l serves both words
+            elif sun and b != "اللي" and v_gone:
+                k2 = next((entry[(wi, p)] for p in range(2, L) if (wi, p) in entry and tk[p][0] == "C2"), None)
+                if k2 is not None and path[k2][1] is None:
+                    flag(wi, "article il- not said (no vowel, no doubled letter)")
+        # 2. construct -it
+        if wi in construct and L >= 2 and tk[-1][:2] == ("C", "T") and tk[-2][0] == "V":
+            kv, kt = entry.get((wi, L - 2)), entry.get((wi, L - 1))
+            hv = path[kv][1] if kv is not None else None
+            if hv is not None and heard[hv][0] == "V" and heard[hv][1] in ("A", "O", "U"):
+                flag(wi, "construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)")
+            if kt is None or path[kt][1] is None:
+                flag(wi, "construct: final t not said")
+            elif wi + 1 < nw and _article(words_diac[wi + 1])[0] and wi in bad:
+                # surʕt iṣ-ṣarūx: the -it vowel may merge with the article's when the t is heard
+                bad[wi] = [y for y in bad[wi] if not y.startswith("dropped I")] or bad.pop(wi) and None
+                if wi in bad and bad[wi] is None:
+                    bad.pop(wi)
+        # 3. silent taa marbuta said as -at
+        if b.endswith("ة") and wi not in construct:
+            kl = entry.get((wi, L - 1))
+            if kl is not None:
+                for k in range(kl + 1, len(path)):
+                    ti, hj = path[k]
+                    if ti is not None:
+                        break
+                    if heard[hj] == ("C", "T"):
+                        flag(wi, "taa marbuta said as -at (البلحة -> il-balaḥat)"); break
+        # 4. heavy ق
+        if any(t[1] == "QH" for t in tk) and not any(t[1] in ("K", "Q") for t in tk):
+            for k, (ti, hj) in enumerate(path):
+                if owner[k] == wi and hj is not None and heard[hj][0] == "C" and heard[hj][1] in ("K", "Q"):
+                    flag(wi, "MSA q (Egyptian says a glottal stop)"); break
+        # 5. water: may-ya with a double y
+        if b in HEAVY_MAYYA and "\u0645\u064e" in w:
+            kc = next((entry[(wi, p)] for p in range(L) if tk[p][0] == "C2" and tk[p][1] == "J" and (wi, p) in entry), None)
+            if kc is not None and path[kc][1] is None:
+                flag(wi, "مَيَّة said light (single y, maaya): needs may-ya")
