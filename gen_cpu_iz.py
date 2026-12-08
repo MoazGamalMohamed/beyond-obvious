@@ -95,11 +95,12 @@ def main():
     print("initialize_service:", status, ready, f"(setup {time.time() - t0:.0f} s)", flush=True)
     if not ready:
         sys.exit("MODEL NOT READY")
-    tags = f"{template_base_tags()}, {int(src['bpm'])} BPM"
+    # optional per-song style override (experimental lanes, e.g. the motivational songs); default = IZ house style
+    tags = f"{src.get('tags') or template_base_tags()}, {int(src['bpm'])} BPM"
     t1 = time.time()
     seed_env = os.environ.get("IZ_SEED", "").strip()   # extra takes (generate_iz_cpu_takes.yml)
     seed = int(seed_env) if seed_env.isdigit() else int(src.get("seed", 1337))
-    result = handler.generate_music(captions=tags, lyrics=src["lyrics"], audio_duration=58.0, inference_steps=8,
+    result = handler.generate_music(captions=tags, lyrics=src["lyrics"], audio_duration=float(src.get("duration", 58.0)), inference_steps=8,
                                     guidance_scale=7.0, use_random_seed=False, seed=seed,
                                     infer_method="ode", shift=1.0, use_adg=False, vocal_language="en")
     data, sr = extract_wav(result)
