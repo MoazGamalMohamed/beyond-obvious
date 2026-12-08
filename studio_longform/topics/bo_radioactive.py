@@ -77,7 +77,6 @@ CLIPS = {
     "wsetup":   dict(file="File:Wilson chamber.webm", ss=0, t=4),          # CC BY 4.0: the tank being set up
     "walpha":   dict(file="File:Wilson chamber.webm", ss=46, t=14),        # alpha tracks from a source, no caption
     # people (Wikimedia Commons, CC BY)
-    "crowd":    dict(file="File:Scramble Crossing at Robinson Road in Singapore - September 2022.webm"),   # 24 s; Shibuya clip had billboards/brand logos
     "street":   dict(file="File:Walking in ALICANTE - Spain - 4K 60fps (UHD).webm", ss=600, t=90),
     # real cardiac MRI blood flow (Lund, BMC Medical Imaging 2011, CC BY 2.0), cropped clear of burned-in text
     "heart":    dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="iw*0.4255:ih*0.4406:iw*0.0665:ih*0.1469"),
@@ -99,7 +98,7 @@ SCRIPT = [
       viz="counter"),
     S("cold", "shot",
       "So is everyone around you. Your family, your friends, every person in this street.",
-      imgs=["clip:crowd@0*0.8"]),
+      imgs=["clip:street@14*0.8"]),
     S("cold", "statement",
       "Today: where it comes from, the part of you that was made in an exploding star, the radiation falling from the sky as you watch this, and the one source that really matters for your health.",
       title="SO WHERE DOES IT COME FROM?", imgs=["clip:chamber@4"]),
@@ -123,7 +122,7 @@ SCRIPT = [
     S("hour", "equation",
       "Want your own number? Take your weight in kilograms, and multiply by a hundred. That's roughly how many atoms in you go off every second.",
       tex=r"$\mathrm{decays\ per\ second} \;\approx\; 100 \times \mathrm{your\ mass\ in\ kg}$",
-      sub="try it: 70 kg is about 7,000 a second", eqw=1400, imgs=["clip:street@10"]),
+      sub="try it: 70 kg is about 7,000 a second", eqw=1400, imgs=["clip:street@20*0.9"]),
 
     # ==================== 2. MADE IN A DYING STAR ====================
     S("week", "chapter", "", idx=2, hold=2.4),
@@ -236,7 +235,7 @@ SCRIPT = [
       viz="doses"),
     S("payoff", "shot",
       "Life on Earth has always been bathed in this, and your cells repair small amounts of damage all the time. Your own radioactivity is a faint, steady hum, not a hazard.",
-      imgs=["clip:crowd@10*0.8"]),
+      imgs=["clip:street@63*0.8"]),
     S("payoff", "statement",
       "So, are you radioactive? Absolutely. About seven thousand times a second.",
       title="7,000 TIMES A SECOND", imgs=["clip:nucleus@3*0.6"]),

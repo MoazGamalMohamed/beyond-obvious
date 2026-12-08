@@ -76,8 +76,8 @@ CLIPS = {
     "flow":     dict(url=LF3D + "bio_blood.mp4", credit=B3D),
     # filmed
     "blood":    dict(file="File:Blood on 1000x Microscope HD 1080p.ogv", ss=20, t=60),
-    "crowd":    dict(file="File:Scramble Crossing at Robinson Road in Singapore - September 2022.webm"),   # 24 s; Shibuya clip had billboards/brand logos
-    "plants":   dict(file="File:Lentil sprouting Haft-sin time lapse (short).webm"),
+    # crowd/plants Commons clips dropped: Commons throttles the runners (429); street + wheat are mirrored on lf-clips
+    "street":   dict(file="File:Walking in ALICANTE - Spain - 4K 60fps (UHD).webm", ss=600, t=90),   # Burger King sign 6-12 s, chemist logo 79 s+: use 13-35 / 40-60 / 62-76 only
     "wheat":    dict(file="File:Harvest (20180715-FPAC-KLS-0001).webm"),
     "river":    dict(file="File:Wallowa River (34433117525).webm"),
     # real cardiac MRI blood-flow (Lund, BMC Medical Imaging 2011, CC BY 2.0) - crops keep out the burned-in
@@ -104,7 +104,7 @@ SCRIPT = [
       cap="Your cells kept a record", imgs=["clip:mitosis@1*0.8"]),
     S("cold", "shot",
       "And what they found busts one of the most repeated claims about your body: that every seven years, every cell in you is replaced and you get a brand new you.",
-      cap="A new body every 7 years?", imgs=["clip:crowd@0*0.8"]),
+      cap="A new body every 7 years?", imgs=["clip:street@14*0.8"]),
     S("cold", "statement",
       "It isn't true. Some of your cells are exactly as old as you are. They were made before you were born, and they will never be replaced.",
       title="SOME OF YOUR CELLS ARE AS OLD AS YOU", imgs=["bo eye iris macro"]),
@@ -147,7 +147,7 @@ SCRIPT = [
       viz="pulse"),
     S("week", "shot",
       "That carbon didn't stay in the sky. The winds spread it around the planet in months, and plants breathed it in, the way they breathe in all carbon.",
-      cap="Plants take in carbon from the air", imgs=["clip:plants@1"]),
+      cap="Plants take in carbon from the air", imgs=["clip:wheat@20"]),
     S("week", "shot",
       "From the plants it went into the animals that ate them, and into the bread, the rice, the milk and the meat on your table. Which means it went into you.",
       imgs=["clip:wheat@0"]),
@@ -178,7 +178,7 @@ SCRIPT = [
       cap="Fat cells: about 10% replaced a year", viz="lifespans", vopt={"upto": 5}),
     S("year", "statement",
       "And here's the twist. When you lose weight, your fat cells don't go away. They shrink. The number stays almost the same, which is part of why weight comes back so easily.",
-      title="FAT CELLS SHRINK. THEY DON'T LEAVE.", imgs=["clip:crowd@6*0.7"]),
+      title="FAT CELLS SHRINK. THEY DON'T LEAVE.", imgs=["clip:street@62*0.7"]),
 
     # ==================== 4. CELLS AS OLD AS YOU ====================
     S("k1000", "chapter", "", idx=4, hold=2.4),
@@ -233,7 +233,7 @@ SCRIPT = [
     S("payoff", "chapter", "", idx=6, hold=2.4),
     S("payoff", "shot",
       "If you average every cell in an adult body, Frisen's team estimated the typical cell might be just seven to ten years old.",
-      cap="Average adult cell: maybe 7 to 10 years old", imgs=["clip:crowd@12*0.8"]),
+      cap="Average adult cell: maybe 7 to 10 years old", imgs=["clip:street@24*0.8"]),
     S("payoff", "statement",
       "So the myth gets the average roughly right, and everything else wrong. Most of you is younger than you. But not all of you.",
       title="MOSTLY YOUNGER THAN YOU. NOT ALL OF YOU.", imgs=["clip:mitosis@2*0.6"]),
