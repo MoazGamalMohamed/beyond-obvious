@@ -1,34 +1,11 @@
-  [FS-B09] line 5: slip-prone word 'خالص' (failed 100% of 32 takes) - consider rewording
+  [FS-B09] line 0: slip-prone word 'بيحمر' (failed 67% of 39 takes) - consider rewording
+  [FS-B09] line 4: slip-prone word 'بيحمر' (failed 67% of 39 takes) - consider rewording
+  [FS-B09] line 5: slip-prone word 'القطة' (failed 70% of 112 takes) - consider rewording
 [FS-B09] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34856.62it/s]
-[FS-B09] re-voicing only lines [5]
-  $ fisabil_vo.py FS-B09 8 5
-   line 0 E: vowels OK | words 0.0 | lively 18.1 | 2.2s
-   line 1 P: vowels OK | words 0.0 | lively 17.4 | 3.1s
-   line 2 E: vowels OK | words 0.077 | lively 18.3 | 1.4s
-   line 3 P: vowels OK | words 0.038 | lively 14.1 | 4.45s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.49s
-   line 5 E: vowels OK | words 0.026 | lively 24.9 | 2.64s
-  $ fs_words.py FS-B09
-[FS-B09] lines [5] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-B09 8 5
-   line 0 E: vowels OK | words 0.0 | lively 18.1 | 2.2s
-   line 1 P: vowels OK | words 0.0 | lively 17.4 | 3.1s
-   line 2 E: vowels OK | words 0.077 | lively 18.3 | 1.4s
-   line 3 P: vowels OK | words 0.038 | lively 14.1 | 4.45s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.49s
-   line 5 E: vowels [[0, 'القُطَّة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.026 | lively 25.1 | 2.64s
-[FS-B09] lines [5] not clean yet -> another round
-  $ fisabil_vo.py FS-B09 8 5
-   line 0 E: vowels OK | words 0.0 | lively 18.1 | 2.2s
-   line 1 P: vowels OK | words 0.0 | lively 17.4 | 3.1s
-   line 2 E: vowels OK | words 0.077 | lively 18.3 | 1.4s
-   line 3 P: vowels OK | words 0.038 | lively 14.1 | 4.45s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.49s
-   line 5 E: vowels OK | words 0.026 | lively 25.0 | 2.53s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36577.23it/s]
   $ fs_words.py FS-B09
   $ fs_story.py FS-B09 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/FS-B09.mp4
   $ fs_story.py FS-B09 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/cover.png
   $ fs_story.py FS-B09 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B09/qa_sheet.png
-[FS-B09] QA: 20.9s, -14.3 LUFS
-[FS-B09] done in 57.8 min
+[FS-B09] QA: 20.1s, -14.4 LUFS
+[FS-B09] done in 6.6 min
