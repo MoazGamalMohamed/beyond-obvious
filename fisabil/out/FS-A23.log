@@ -173,3 +173,57 @@ l3 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | جاذبية@0.30 | ب�
 l4 cut 0.00s flow=tight nbad=0 pauses=0 | وبيشوفوا@0.00 | الشمس@0.50 | بتطلع@0.90 | ستاشر@1.44 | مرة@1.78 | كل@2.32 | يوم!@2.60
 l5 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | على@0.24 | الأرض@0.46 | طولهم@0.91 | بيرجع@1.59 | زي@2.21 | ما@2.49 | كان@2.73 | في@2.93 | كام@3.07 | يوم.@3.51
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الطول@0.23 | ده@0.49 | سلفة!@0.69
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5537.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4056.93it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4728.48it/s]
+[0] E/Mariam: هطلع الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16935.39it/s]
+     take 1: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=24.8
+     take 2: bad=1 [('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.170 unheard=[] lively=21.1
+     take 3: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=24.8
+     take 4: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.8
+     take 5: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=21.0
+     take 6: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.3
+     take 7: bad=2 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.000 unheard=[] lively=23.7
+     take 8: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.048 unheard=[] lively=25.0
+   => BEST bad=1 [(1, 'الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَطْلَع الفضا. وِأَرْجَع أَطْوَل!
+      heard: هطلع الفضاء وأرجع أطول
+      phones: h a t l a n f ɔ d a w ø a r ɡ a ɔ t w ɔ n
+TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5044.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 396/527 [00:00<00:00, 3949.66it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4687.69it/s]
+[0] E/Mariam: هطلع الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18206.79it/s]
+     take 1: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.3
+     take 2: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=22.7
+     take 3: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=27.5
+     take 4: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=18.1
+     take 5: bad=2 [('الفَضَا', ['article il- not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.048 unheard=[] lively=28.3
+     take 6: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=27.3
+     take 7: bad=2 [('هَطْلَع', ['dropped A*']), ('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=24.8
+     take 8: bad=2 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.048 unheard=[] lively=25.8
+   => BEST bad=1 [(1, 'الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هطلع الفَضَا. وأرجع أَطْوَل!
+      heard: هطلع الفضاء وارجع أطول
+      phones: h a t l a n f ɔ d ɔ w ɔ r ɡ a ɔ t w ɔ n
+TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5226.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 415/527 [00:00<00:00, 4148.38it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4768.16it/s]
+[0] E/Mariam: هطلع الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20976.22it/s]
+     take 1: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=28.0
+     take 2: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=24.5
+     take 3: bad=2 [('الفَضَا', ['article il- not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.000 unheard=[] lively=25.6
+     take 4: bad=2 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.048 unheard=[] lively=27.2
+     take 5: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.1
+     take 6: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.8
+     take 7: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=19.8
+     take 8: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=14.3
+   => BEST bad=1 [(1, 'الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَطْلَع الفَضَا. وِأَرْجَع أَطْوَل!
+      heard: هطلع الفضاء وأرجع أطول
+      phones: h a t l a l f a d a w a r ɡ a ʔ a t w a l
+TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.081
