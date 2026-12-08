@@ -1,0 +1,30 @@
+  [FS-A43] line 0: slip-prone word 'الحوت' (failed 87% of 60 takes) - consider rewording
+  [FS-A43] line 1: slip-prone word 'عايش' (failed 67% of 36 takes) - consider rewording
+[FS-A43] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25024.41it/s]
+[FS-A43] re-voicing only lines [1, 3]
+  $ fisabil_vo.py FS-A43 8 1,3
+   line 0 E: vowels OK | words 0.0 | lively 21.1 | 2.64s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 3.58s
+   line 2 P: vowels OK | words 0.0 | lively 16.3 | 4.19s
+   line 3 E: vowels [[4, 'الغُرَاب', ['article il- not said (ال dropped)']]] | words 0.071 | lively 22.1 | 2.0s
+   line 4 P: vowels OK | words 0.027 | lively 20.6 | 3.07s
+   line 5 E: vowels OK | words 0.034 | lively 25.9 | 2.48s
+[FS-A43] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A43 8 3
+   line 0 E: vowels OK | words 0.0 | lively 21.1 | 2.64s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 3.58s
+   line 2 P: vowels OK | words 0.0 | lively 16.3 | 4.19s
+   line 3 E: vowels [[3, 'عِيش', ['I->A (unclear)']]] | words 0.0 | lively 17.4 | 2.12s
+   line 4 P: vowels OK | words 0.027 | lively 20.6 | 3.07s
+   line 5 E: vowels OK | words 0.034 | lively 25.9 | 2.48s
+[FS-A43] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A43 8 3
+   line 0 E: vowels OK | words 0.0 | lively 21.1 | 2.64s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 3.58s
+   line 2 P: vowels OK | words 0.0 | lively 16.3 | 4.19s
+   line 3 E: vowels [[4, 'الغُرَاب', ['article il- not said (ال dropped)']]] | words 0.0 | lively 15.6 | 2.1s
+   line 4 P: vowels OK | words 0.027 | lively 20.6 | 3.07s
+   line 5 E: vowels OK | words 0.034 | lively 25.9 | 2.48s
+[FS-A43] lines [3] not clean yet -> stop
+[FS-A43] lines [3] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A43 fix

@@ -264,3 +264,83 @@ l2 cut 0.05s flow=live nbad=1 pauses=0 | عشان@0.00 | إنتي@0.36 | كما�
 l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | والأرض؟@0.32 | دي@0.96 | كمان@1.22 | ماشية@1.44 | بسرعة!@1.70
 l4 cut 0.00s flow=raw nbad=0 pauses=0 | الأرض@0.00 | بتجري@0.62 | حوالين@1.00 | الشمس@1.40 | تلاتين@1.98 | كيلو@2.60 | في@2.96 | كل@3.14 | لحظة!@3.30
 l5 cut 0.00s flow=raw nbad=1 pauses=0 | تلاتين@0.02 | كيلو؟!@0.38 | يبقى@0.94 | أنا@1.36 | لفيت@1.44 | مصر@1.78 | وأنا@2.10 | قاعدة!@2.28
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15026.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11826.51it/s]
+[2] P/Mohammed: عشان إنتي كمان ماشية مع القطر… حتى وإنتي في الهوا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45476.01it/s]
+     take 1: bad=1 [('القَطْر', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O'])] whisper=0.114 unheard=[] lively=14.2
+     take 2: bad=0 [] whisper=0.228 unheard=[] lively=14.7
+     take 3: bad=0 [] whisper=0.228 unheard=[] lively=14.4
+     take 4: bad=1 [('مَاشْيَة', ['A->O'])] whisper=0.228 unheard=[] lively=14.6
+     take 5: bad=1 [('كَمَان', ['dropped A'])] whisper=0.114 unheard=[] lively=13.9
+     take 6: bad=0 [] whisper=0.228 unheard=[] lively=13.6
+     take 7: bad=0 [] whisper=0.135 unheard=[] lively=19.7
+     take 8: bad=0 [] whisper=0.228 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.135 (8 takes)
+      say: عَشَان إنتي كمان مَاشْيَة مَعَ القطر، حَتَّى وِإِنْتِي فِي الهَوَا.
+      heard: عشان انت كمان ماشية مع القطر حتى وانت في الهوى
+      phones: a ʃ e n i n t i k a m e n m e ʃ j a m a l o t r h a t e w i i n t iː f i l h œ e
+[5] E/Mariam: تلاتين كيلو؟! يبقى أنا لفيت مصر وأنا قاعدة!
+     take 1: bad=4 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('وِأَنَا', ['dropped A']), ('قَاعْدَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.19-0.49 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.408 unheard=['تلاتين', 'كيلو'] lively=21.3
+     take 2: bad=1 [('وِأَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=22.2
+     take 3: bad=2 [('وِأَنَا', ['dropped A']), ('قَاعْدَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.031 unheard=[] lively=22.5
+     take 4: bad=2 [('لَفِّيت', ['dropped A']), ('قَاعْدَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=25.0
+     take 5: bad=1 [('voice', ["voice drift 0.19-0.73 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.031 unheard=[] lively=22.7
+     take 6: bad=1 [('لَفِّيت', ['shadda not held (doubled consonant said single) (0.34 vs moaz 1.37)'])] whisper=0.031 unheard=[] lively=23.3
+     take 7: bad=1 [('voice', ["voice drift 1.91-2.50 s at 145 Hz = 0.71x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.031 unheard=[] lively=28.7
+     take 8: bad=1 [('voice', ["voice drift 0.17-0.73 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.0
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.17-0.73 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تلاتين كيلو؟ يبقى أَنَا لَفِّيت مَصْر وأنا قاعدة!
+      heard: 30 كيلو يبقى أنا لفيت مصر وأنا قاعدة
+      phones: d a l t iː n k i l i b ʔ a n a l a s i t m a s r w a n ʔ aː d a
+TOTAL dur 18.45 s | lines with vowel issues: 1 | worst whisper 0.135
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15971.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12090.77it/s]
+[5] E/Mariam: تلاتين كيلو؟! يبقى أنا لفيت مصر وأنا قاعدة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44411.88it/s]
+     take 1: bad=3 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('لَفِّيت', ['dropped A']), ('قَاعْدَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=24.4
+     take 2: bad=1 [('لَفِّيت', ['dropped A', 'shadda not held (doubled consonant said single) (0.33 vs moaz 1.37)'])] whisper=0.031 unheard=[] lively=15.7
+     take 3: bad=1 [('لَفِّيت', ['shadda not held (doubled consonant said single) (0.35 vs moaz 1.37)'])] whisper=0.000 unheard=[] lively=24.1
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=20.3
+     take 5: bad=0 [] whisper=0.062 unheard=[] lively=20.1
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: تَلَاتِين كِيلُو؟ يبقى أَنَا لفيت مَصْر وِأَنَا قاعدة!
+      heard: 30 كيلو يبقى أنا لفيت مصر وأنا قاعدة
+      phones: t a l t i n k iː l u j i b ʔ a n a l a f i t m a s r uː ʔ a n ʔ aː d a
+TOTAL dur 18.45 s | lines with vowel issues: 0 | worst whisper 0.135
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46937.95it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | لو@0.00 | نطيت@0.34 | في@0.72 | القطر@0.86 | وهو@1.16 | ماشي@1.38 | القطر@1.74 | هيسيبني@2.10 | وراه!@2.50
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | لأ@0.00 | هتنزلي@0.20 | في@0.98 | نَفْس@1.10 | مكانِك@1.34 | بالظبط!@1.78
+l2 cut 0.11s flow=live nbad=0 pauses=0 | عشان@0.00 | إنتي@0.38 | كمان@0.54 | ماشية@0.80 | مع@1.08 | القطر@1.24 | حتى@1.68 | وإنتي@2.23 | في@2.89 | الهوا.@3.11
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والأرض؟@0.20 | دي@0.84 | كمان@1.10 | ماشية@1.32 | بسرعة!@1.58
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | الأرض@0.00 | بتجري@0.46 | حوالين@0.84 | الشمس@1.24 | تلاتين@1.74 | كيلو@2.38 | في@2.72 | كل@2.90 | لحظة!@3.06
+l5 cut 0.00s flow=live nbad=0 pauses=0 | تلاتين@0.00 | كيلو؟!@0.32 | يبقى@0.94 | أنا@1.28 | لفيت@1.34 | مصر@1.72 | وأنا@2.02 | قاعدة!@2.22
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14059.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12470.30it/s]
+[4] P/Mohammed: الأرض بتجري حوالين الشمس… تلاتين كيلو في كل لحظة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34380.87it/s]
+     take 1: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.4
+     take 3: bad=2 [('الأَرْض', ['article il- not said (ال dropped)']), ('لَحْظَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.5
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=13.7
+     take 5: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('كُلّ', ['extra vowel e'])] whisper=0.000 unheard=[] lively=18.4
+     take 6: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('كُلّ', ['extra vowel Y']), ('لَحْظَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.6
+     take 8: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=14.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الأرض بتجري حوالين الشَّمْس، تلاتين كِيلُو فِي كل لَحْظَة!
+      heard: الأرض بتجري حوالين الشمس 30 كيلو في كل لحظة
+      phones: a l a r d ə t e ɡ r h a w a l i n i ʃ a m s t e l e t iː ŋ k iː l u f iː k u l n ə l a h z o
+TOTAL dur 18.25 s | lines with vowel issues: 0 | worst whisper 0.135
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49899.97it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | لو@0.00 | نطيت@0.34 | في@0.72 | القطر@0.86 | وهو@1.16 | ماشي@1.38 | القطر@1.74 | هيسيبني@2.10 | وراه!@2.50
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | لأ@0.00 | هتنزلي@0.20 | في@0.98 | نَفْس@1.10 | مكانِك@1.34 | بالظبط!@1.78
+l2 cut 0.11s flow=live nbad=0 pauses=0 | عشان@0.00 | إنتي@0.38 | كمان@0.54 | ماشية@0.80 | مع@1.08 | القطر@1.24 | حتى@1.68 | وإنتي@2.23 | في@2.89 | الهوا.@3.11
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والأرض؟@0.20 | دي@0.84 | كمان@1.10 | ماشية@1.32 | بسرعة!@1.58
+l4 cut 0.62s flow=live nbad=0 pauses=0 | الأرض@0.00 | بتجري@0.39 | حوالين@0.73 | الشمس@1.09 | تلاتين@1.53 | كيلو@1.89 | في@1.95 | كل@2.51 | لحظة!@2.83
+l5 cut 0.00s flow=live nbad=0 pauses=0 | تلاتين@0.00 | كيلو؟!@0.32 | يبقى@0.94 | أنا@1.28 | لفيت@1.34 | مصر@1.72 | وأنا@2.02 | قاعدة!@2.22
+[FS/FS-A37] 20.07s 1204 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A37/FS-A37.mp4

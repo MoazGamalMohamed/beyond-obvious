@@ -226,3 +226,64 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: هو أريب فعلا وعمره أكتر من ألفين سنة
       phones: h uː w ʔ a r h iː b u f j aː l a n w u a m r u ʔ a k t a r m i n a l f iː n s a n e
 TOTAL dur 18.14 s | lines with vowel issues: 3 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5124.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▋ | 455/527 [00:00<00:00, 4549.71it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5064.27it/s]
+[1] P/Mohammed: لأ… أكبر منه كائن عايش تحت الأرض في أمريكا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12702.57it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.1
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=12.1
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: لَأ، أَكْبَر مِنُّه كَائِن عَايِش تَحْت الأَرْض فِي أَمْرِيكَا!
+      heard: لا أكبر منه كائن عايش تحت الأرض في أمريكا
+      phones: l a a k b ɔ r m ɪ n n uː k eː ɪ n aɪ ʃ t a x t ə l ɔ r d ə f i ɛ m r iː k a
+[3] E/Mariam: تحت الأرض؟! زي عيش الغراب يعني؟
+     take 1: bad=5 [('الأَرْض', ['article il- not said (ال dropped)']), ('زَيّ', ['extra vowel A']), ('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['dropped U', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.37-0.62 s at 97 Hz = 0.48x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 unheard=[] lively=30.5
+     take 2: bad=2 [('زَيّ', ['extra vowel e']), ('الغُرَاب', ['dropped U'])] whisper=0.000 unheard=[] lively=12.2
+     take 3: bad=4 [('الأَرْض', ['article il- not said (ال dropped)']), ('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['dropped U', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.19-0.51 s at 497 Hz = 2.44x Mariam's normal pitch (squeal)"])] whisper=0.507 unheard=['تحت', 'الارد'] lively=27.7
+     take 4: bad=3 [('الأَرْض', ['article il- not said (ال dropped)']), ('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.507 unheard=['تحت', 'الارد'] lively=23.0
+     take 5: bad=1 [('الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.071 unheard=[] lively=22.1
+     take 6: bad=1 [('عِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.9
+     take 7: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['dropped U'])] whisper=0.000 unheard=[] lively=14.3
+     take 8: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=23.8
+   => BEST bad=1 [(4, 'الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.071 (8 takes)  <-- CHECK
+      say: تحت الأَرْض؟ زَيّ عيش الغُرَاب يعني؟
+      heard: تحت الأرض زعيش الغراب يعني
+      phones: t a ħ t e l ɑ r d z aː ʃ l q u r ɑ b j aː n i
+TOTAL dur 17.96 s | lines with vowel issues: 1 | worst whisper 0.071
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5152.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 413/527 [00:00<00:00, 4122.32it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4755.60it/s]
+[3] E/Mariam: تحت الأرض؟! زي عيش الغراب يعني؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19988.37it/s]
+     take 1: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.7
+     take 2: bad=3 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.47-0.70 s at 99 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 unheard=[] lively=18.5
+     take 3: bad=1 [('عِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.4
+     take 4: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['dropped U'])] whisper=0.036 unheard=[] lively=19.5
+     take 5: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.579 unheard=['تحت', 'الارد'] lively=18.6
+     take 6: bad=3 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.38-0.71 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.1
+     take 7: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.036 unheard=[] lively=14.5
+     take 8: bad=4 [('الأَرْض', ['article il- not said (ال dropped)']), ('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['dropped U', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.36-0.56 s at 99 Hz = 0.48x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=20.9
+   => BEST bad=1 [(3, 'عِيش', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تحت الأَرْض؟ زي عيش الغراب يعني؟
+      heard: تحت الأرض زي عيش الغراب يعني
+      phones: d a t ə l ɔ r d z aɪ j aɪ ʃ ə l r ʊ r ɔ b j a n
+TOTAL dur 18.08 s | lines with vowel issues: 1 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5073.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 413/527 [00:00<00:00, 4126.55it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4983.28it/s]
+[3] E/Mariam: تحت الأرض؟! زي عيش الغراب يعني؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19628.32it/s]
+     take 1: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['dropped U', 'article il- not said (ال dropped)'])] whisper=0.036 unheard=[] lively=19.5
+     take 2: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.543 unheard=['تحت', 'الارد'] lively=25.7
+     take 3: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['dropped U', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.1
+     take 4: bad=3 [('الأَرْض', ['article il- not said (ال dropped)']), ('الغُرَاب', ['article l not said (ال dropped)']), ('voice', ["voice drift 0.42-0.61 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=16.0
+     take 5: bad=1 [('voice', ["voice drift 0.82-1.91 s at 141 Hz = 0.69x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=12.9
+     take 6: bad=1 [('الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.6
+     take 7: bad=1 [('الغُرَاب', ['dropped U'])] whisper=0.036 unheard=[] lively=13.7
+     take 8: bad=2 [('عِيش', ['I->A (unclear)']), ('الغُرَاب', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.4
+   => BEST bad=1 [(4, 'الغُرَاب', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تحت الأرض؟ زَيّ عِيش الغُرَاب يعني؟
+      heard: تحت الأرض زي عيش الغراب يعني؟
+      phones: t a ħ t e l ɑ r d z a j ʔ i ʃ l h u r ɑ b j aː n iː
+TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.034

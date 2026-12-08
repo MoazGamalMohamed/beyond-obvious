@@ -1,15 +1,33 @@
 [FS-A37] check OK (6 lines)
-[FS-A37] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-A37 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.068 | lively 25.9 | 2.92s
-   line 1 P: vowels OK | words 0.0 | lively 15.7 | 2.68s
-   line 2 P: vowels OK | words 0.143 | lively 16.2 | 4.39s
-   line 3 E: vowels OK | words 0.034 | lively 26.8 | 2.12s
-   line 4 P: vowels OK | words 0.0 | lively 15.4 | 4.04s
-   line 5 E: vowels OK | words 0.031 | lively 18.7 | 2.72s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43719.67it/s]
+[FS-A37] re-voicing only lines [2, 5]
+  $ fisabil_vo.py FS-A37 8 2,5
+   line 0 E: vowels OK | words 0.023 | lively 18.1 | 2.93s
+   line 1 P: vowels OK | words 0.0 | lively 15.7 | 2.59s
+   line 2 P: vowels OK | words 0.135 | lively 19.7 | 3.97s
+   line 3 E: vowels OK | words 0.034 | lively 26.8 | 2.32s
+   line 4 P: vowels OK | words 0.025 | lively 16.2 | 3.92s
+   line 5 E: vowels [[-1, 'voice', ["voice drift 0.17-0.73 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 29.0 | 2.72s
+[FS-A37] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A37 8 5
+   line 0 E: vowels OK | words 0.023 | lively 18.1 | 2.93s
+   line 1 P: vowels OK | words 0.0 | lively 15.7 | 2.59s
+   line 2 P: vowels OK | words 0.135 | lively 19.7 | 3.97s
+   line 3 E: vowels OK | words 0.034 | lively 26.8 | 2.32s
+   line 4 P: vowels OK | words 0.025 | lively 16.2 | 3.92s
+   line 5 E: vowels OK | words 0.0 | lively 20.3 | 2.72s
+  $ fs_words.py FS-A37
+[FS-A37] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A37 8 4
+   line 0 E: vowels OK | words 0.023 | lively 18.1 | 2.94s
+   line 1 P: vowels OK | words 0.0 | lively 15.7 | 2.5s
+   line 2 P: vowels OK | words 0.135 | lively 19.7 | 3.65s
+   line 3 E: vowels OK | words 0.034 | lively 26.8 | 2.19s
+   line 4 P: vowels OK | words 0.0 | lively 13.7 | 4.2s
+   line 5 E: vowels OK | words 0.0 | lively 20.3 | 2.77s
   $ fs_words.py FS-A37
   $ fs_story.py FS-A37 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A37/FS-A37.mp4
   $ fs_story.py FS-A37 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A37/cover.png
   $ fs_story.py FS-A37 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A37/qa_sheet.png
-[FS-A37] QA: 19.8s, -14.3 LUFS
-[FS-A37] done in 38.5 min
+[FS-A37] QA: 20.1s, -14.5 LUFS
+[FS-A37] done in 46.9 min
