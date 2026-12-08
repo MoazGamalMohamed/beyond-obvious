@@ -345,8 +345,8 @@ VIZ = {"atom": atom, "repel": repel, "foil": foil, "slice": year_slice, "logline
 def draw(c, name, lt, dur, key, quiet=False, **opts):
     """quiet=True: a dimmed, label-free backdrop for beats that carry their own text (equations, titles).
     Full scenes from lf_rings are never dimmed (quiet only hides their labels); opts go to the scene."""
-    import lf_rings, lf_volcano, lf_vision, lf_gravity
-    for mod in (lf_rings, lf_volcano, lf_vision, lf_gravity):
+    import lf_rings, lf_volcano, lf_vision, lf_gravity, lf_radio
+    for mod in (lf_rings, lf_volcano, lf_vision, lf_gravity, lf_radio):
         if name in mod.VIZ:
             mod.VIZ[name](c, lt, dur, key, labels=not quiet, **opts)
             return

@@ -72,17 +72,16 @@ CLIPS = {
     # NASA (public domain)
     "earthnight": dict(file="File:Five Minutes in Orbit (154728).webm"),
     "reentry":    nasa("art001m1203451716", t=30),
-    "saturn":     nasa("Ultimate Saturn V Launch w Enhanced Sound"),
+    "saturn":     nasa("Ultimate Saturn V Launch w Enhanced Sound", ss=136, t=28),   # launch and climb only (no interview, no black tail)
     "plane":      dict(url=NASAV + "GSFC_20151113_OLYMPEX_m12060_DC8_Chase/GSFC_20151113_OLYMPEX_m12060_DC8_Chase~orig.mp4",
                        credit="NASA (public domain)"),   # NASA DC-8 airliner in flight (279 s)
-    "iss":        nasa("iss065m262900054-Soyuz_MS-18_Undocking_from_International_Space_Station_211016_1544573", ss=595, t=30),     # station + docked Soyuz over Earth
-    "soyuz":      nasa("iss065m262900054-Soyuz_MS-18_Undocking_from_International_Space_Station_211016_1544573", ss=1295, t=30),    # Soyuz drifting away over Earth
+    "iss":        nasa("iss065m262900054-Soyuz_MS-18_Undocking_from_International_Space_Station_211016_1544573", ss=595, t=30, crop="1248:702:6:9"),     # station + docked Soyuz over Earth
+    "soyuz":      nasa("iss065m262900054-Soyuz_MS-18_Undocking_from_International_Space_Station_211016_1544573", ss=1295, t=30, crop="1248:702:6:9"),    # Soyuz drifting away over Earth
     # Wikimedia Commons (public domain / CC0 / CC BY)
     "moon":       dict(file="File:Mond Nacht Zeitraffer - Moon Night 2 Timelapse (Royalty Free) (Kostenlos) 3840x2160p 60FPS.webm"),
     "moonrise":   dict(file="File:Arising Moon and clouds.webm"),
-    "tide":       dict(file="File:Awaroa Inlet - timelapse.webm"),
+    "tide":       dict(file="File:Awaroa Inlet - timelapse.webm", crop="1600:900:160:90"),   # source is pillarboxed
     "redwood":    dict(file="File:Fife Creek - January 2023 - Sarah Stierch.webm"),
-    "sequoia":    dict(file="File:Sequoia National Park - The GENERAL SHERMAN TREE (HD).webm", ss=20, t=60),
     "chicken":    dict(file="File:Gallus gallus domesticus - Kanagawa 2025 2 15.webm"),
     "rooster":    dict(file="File:2022-06-15 ŠMARJE GALLIFORMES Gallus gallus domesticus DOMAČA KOKOŠ.webm"),
     "boil":       dict(file="File:Boiling water - 2025 jan 9.webm"),
@@ -217,7 +216,7 @@ SCRIPT = [
     S("k1000", "equation",
       "It comes straight from Newton. The speed you need to circle a planet grows with the square root of its pull. Double the pull, and you need about forty percent more speed, and far more fuel.",
       tex=r"$v_{\mathrm{orbit}} = \sqrt{g\,R} \quad\Rightarrow\quad v_{2g} = \sqrt{2}\;v_{1g} \approx 1.4\;v_{1g}$",
-      sub="double the pull, about 40% more speed", eqw=1500, imgs=["clip:saturn@14*0.7"]),
+      sub="double the pull, about 40% more speed", eqw=1500, imgs=["clip:saturn@21*0.7"]),
     S("k1000", "shot",
       "Astronomers have found many planets bigger than Earth, called super-Earths, where gravity is stronger. If anyone lives on one, they may find it very hard to ever leave.",
       cap="Super-Earths", imgs=["clip:earthnight@16*0.8"]),
@@ -241,7 +240,7 @@ SCRIPT = [
     S("payoff", "chapter", "", idx=6, hold=2.4),
     S("payoff", "shot",
       "So what does all this tell us? Almost everything about our world is tuned to exactly one g: the height of our trees, the size of our mountains, the way our hearts pump and how fast our rockets have to fly.",
-      imgs=["clip:sequoia@5"]),
+      imgs=["clip:mountains@73*0.6"]),
     S("payoff", "shot",
       "Gravity is the force you never notice, because it never changes. Double it, and within minutes we'd lose our satellites, within the hour, our sky as we know it, and within days, our Moon as we know it.",
       imgs=["clip:soyuz@5"]),

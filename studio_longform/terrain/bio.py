@@ -459,8 +459,85 @@ def shot_retina():
     co.data.dof.focus_object = tgt
 
 
+def _grow(cu, f0, f1, attr="bevel_factor_end"):
+    """Animate a bevelled curve drawing itself from f0 to f1."""
+    setattr(cu, attr, 0.0); cu.keyframe_insert(attr, frame=max(1, f0))
+    setattr(cu, attr, 1.0); cu.keyframe_insert(attr, frame=max(2, f1))
+
+
+def _poly(pts, rad, m, name="c"):
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = rad; cu.bevel_resolution = 3
+    cu.use_fill_caps = True
+    spl = cu.splines.new("POLY"); spl.points.add(len(pts) - 1)
+    for i, q in enumerate(pts):
+        spl.points[i].co = (q[0], q[1], q[2], 1)
+    o = bpy.data.objects.new(name, cu); o.data.materials.append(m); sc.collection.objects.link(o)
+    return o, cu
+
+
+def shot_nucleus():
+    """A potassium-40 nucleus (19 protons, 21 neutrons) in a haze of electrons. It decays: a flash, one neutron
+    turns into a proton, an electron streaks away, and a gamma ray leaves in another direction."""
+    world((0.004, 0.005, 0.012), 0.6)
+    pm = mat("proton", (0.86, 0.22, 0.16), emit=(0.9, 0.22, 0.12), strength=0.25, rough=0.32)
+    nm = mat("neutron", (0.60, 0.65, 0.74), emit=(0.45, 0.52, 0.64), strength=0.08, rough=0.32)
+    pts = [Vector((R.uniform(-1.5, 1.5), R.uniform(-1.5, 1.5), R.uniform(-1.5, 1.5))) for _ in range(40)]
+    for _ in range(220):                                  # relax into a tight ball of touching spheres
+        for i in range(40):
+            for j in range(i + 1, 40):
+                d = pts[j] - pts[i]; L = d.length
+                if L < 0.98:
+                    push = d.normalized() * (0.98 - L) * 0.5 if L > 1e-6 else Vector((0.01, 0, 0))
+                    pts[i] -= push; pts[j] += push
+        for i in range(40):
+            pts[i] *= 0.985
+    kinds = ["p"] * 19 + ["n"] * 21; R.shuffle(kinds)
+    hub = bpy.data.objects.new("hub", None); sc.collection.objects.link(hub)
+    flip = min((i for i in range(40) if kinds[i] == "n"), key=lambda i: pts[i].y + 0.3 * math.hypot(pts[i].x, pts[i].z))  # front, near the middle
+    fm = mat("flip", (0.60, 0.65, 0.74), emit=(0.45, 0.52, 0.64), strength=0.08, rough=0.32)
+    E = int(N * 0.38)
+    for i, q in enumerate(pts):
+        o = sphere(tuple(q), 0.5, fm if i == flip else (pm if kinds[i] == "p" else nm), seg=32); o.parent = hub
+    b = fm.node_tree.nodes.get("Principled BSDF")             # the neutron that becomes a proton
+    for f, col, em, st in ((E - 2, (0.60, 0.65, 0.74), (0.45, 0.52, 0.64), 0.08), (E + 1, (1, 1, 1), (1, 0.95, 0.85), 12.0),
+                           (E + 10, (0.86, 0.22, 0.16), (0.9, 0.22, 0.12), 0.25)):
+        b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Base Color"].keyframe_insert("default_value", frame=f)
+        b.inputs["Emission Color"].default_value = (*em, 1); b.inputs["Emission Color"].keyframe_insert("default_value", frame=f)
+        b.inputs["Emission Strength"].default_value = st; b.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+    key(hub, "rotation_euler", [(1, (0.0, 0.0, 0.0)), (N, (0.25, 0.1, 1.1))])
+    haze = bpy.data.objects.new("haze", None); sc.collection.objects.link(haze)
+    em_ = mat("haze", (0.3, 0.55, 1.0), emit=(0.30, 0.55, 1.0), strength=1.6)
+    for _ in range(260):                                  # the electron cloud: a shimmer of specks, densest inside
+        v = Vector((R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, 1))).normalized() * R.uniform(3.2, 9.0) ** 1.0
+        o = sphere(tuple(v), 0.018 * R.uniform(0.6, 1.6), em_, seg=6); o.parent = haze
+    key(haze, "rotation_euler", [(1, (0.0, 0.0, 0.0)), (N, (-0.3, 0.2, -0.9))])
+    fl = light("POINT", (0, 0, 0), 0.0, (1.0, 0.92, 0.80), size=0.5)
+    key(fl.data, "energy", [(E - 1, 0.0), (E + 1, 6000.0), (E + 14, 300.0), (E + 40, 0.0)])
+    light("AREA", (6, -6, 8), 900, (1.0, 0.95, 0.9), size=6, rot=(0.7, 0.0, 0.8))
+    light("AREA", (-7, 4, -2), 300, (0.45, 0.6, 1.0), size=8, rot=(1.9, 0.0, -2.2))
+    # the electron (beta particle): out along a jittery track, slowing down
+    eb = mat("beta", (0.3, 0.6, 1.0), emit=(0.30, 0.62, 1.0), strength=5.0)
+    trk = [Vector((0.0, 0.0, 0.0))]; d = Vector((0.90, 0.30, 0.30)).normalized()
+    for k in range(60):
+        d = (d + Vector((R.uniform(-0.25, 0.25), R.uniform(-0.1, 0.3), R.uniform(-0.25, 0.25)))).normalized()
+        trk.append(trk[-1] + d * (0.20 - 0.0022 * k))
+    o, cu = _poly([tuple(q) for q in trk], 0.035, eb, "beta"); _grow(cu, E + 1, E + 48)
+    el = sphere((0, 0, 0), 0.10, eb, seg=16)
+    key(el, "location", [(E, Vector((0, 0, 0)))] + [(E + 1 + int(47 * (k / 60) ** 0.7), trk[k]) for k in range(1, 61, 6)])
+    key(el, "scale", [(E - 1, (0.001, 0.001, 0.001)), (E + 1, (1, 1, 1))])
+    # the gamma ray: a violet wave train leaving the other way
+    gm = mat("gamma", (0.7, 0.5, 1.0), emit=(0.66, 0.45, 1.0), strength=5.0)
+    ax = Vector((-0.92, 0.10, -0.35)).normalized(); side = ax.cross(Vector((0, 0, 1))).normalized()
+    wave = [tuple(ax * (0.6 + 0.06 * k) + side * 0.35 * math.sin(0.06 * k * 6)) for k in range(500)]
+    o, cu = _poly(wave, 0.045, gm, "gamma"); _grow(cu, E + 4, E + 40); _grow(cu, E + 50, E + 95, "bevel_factor_start")
+    co, tgt = camera(lens=50, focus=tgt_dummy((0, 0, 0)), fstop=3.2)
+    key(co, "location", [(1, Vector((2.0, -13.0, 3.0))), (N, Vector((7.5, -10.5, 4.6)))])
+    key(tgt, "location", [(1, Vector((0.4, 0, 0))), (N, Vector((1.2, 0, 0.2)))])
+    co.data.dof.focus_object = tgt
+
+
 {"dna": shot_dna, "divide": shot_divide, "neurons": shot_neurons, "blood": shot_blood,
- "eye": shot_eye, "retina": shot_retina}[KIND]()
+ "eye": shot_eye, "retina": shot_retina, "nucleus": shot_nucleus}[KIND]()
 
 # ---------------------------------------------------------------- render
 eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]

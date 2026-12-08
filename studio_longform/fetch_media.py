@@ -393,6 +393,14 @@ PINNED = {
     "human skeleton x-ray": {"file": "Human Skeleton HNM 2.jpg", "creator": "Ceoil", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "bo newborn baby asleep": {"file": "Newborn baby sleeps in a basket.jpg", "creator": "Elizabeth", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     # BO Jan 8 "blind for an hour" (picked from lf-candidates contact sheets)
+    "bo radio bananas": {"file": "Bunch of bananas on sale.jpg", "creator": "Wilfredo Rodr\u00edguez (Wilfredor)", "license": "CC0",
+                         "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                         "box": [0.0, 0.10, 0.86, 0.86]},                 # keeps a printed mark on the box out
+    "bo radio basement": {"file": "74 Hano basement (4399350254).jpg", "creator": "Massachusetts Dept. of Environmental Protection",
+                          "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/",
+                          "box": [0.0, 0.14, 0.72, 0.52]},                # stone walls, the window, the floor; no clutter
+    "bo radio test kit": {"file": "Radon test kit.jpg", "creator": "Unknown author", "license": "Public domain",
+                          "box": [0.0, 0.15, 0.46, 0.73]},                # the detector only, not the branded can
     "bo vision spices market": {"file": "Do I look colorful ? (Unsplash).jpg", "creator": "Akhil Chandran", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "bo vision veggie market": {"file": "P\u00edsac Per\u00fa veggie market (Unsplash).jpg", "creator": "Andrw (Unsplash)", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "bo vision eye closeup": {"file": "Close up eye (Unsplash).jpg", "creator": "Liam Welch", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
