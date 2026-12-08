@@ -209,3 +209,153 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: 3 كيلو وأنا الريموت ضايع مني من الصبح
       phones: t a l ɛ t a k iː l u w ʔ a n a r r i m u d ɔ j m i n iː m i n s s u b
 TOTAL dur 18.07 s | lines with vowel issues: 2 | worst whisper 0.056
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11591.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7643.20it/s]
+[1] P/Mohammed: ده بيشوف أوضح من البني آدم بأربع مرات!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40983.22it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=1 [('مَرَّات', ['A->U'])] whisper=0.000 unheard=[] lively=13.2
+     take 3: bad=2 [('أَوْضَح', ['dropped A*']), ('مَرَّات', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=3 [('أَوْضَح', ['extra vowel A where the script has a sukun']), ('آدَم', ['dropped A']), ('مَرَّات', ['A->U'])] whisper=0.000 unheard=[] lively=12.6
+     take 5: bad=1 [('أَوْضَح', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.2
+     take 6: bad=1 [('مَرَّات', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.7
+     take 7: bad=2 [('أَوْضَح', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('بِأَرْبَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.0
+     take 8: bad=1 [('مَرَّات', ['dropped A*'])] whisper=0.027 unheard=[] lively=15.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: دَه بِيْشُوف أَوْضَح مِن البَنِي آدَم بِأَرْبَع مَرَّات!
+      heard: ده بيشوف أوضح من البني آدم بأربع مرات
+      phones: d a b i ʃ u f aʊ d a ħ m i n i l b ɛ n iː ɛ d e m b y a r b a m a r r o t
+[5] E/Mariam: تلاتة كيلو؟! وأنا مش شايفة الريموت اللي قدامي!
+     take 1: bad=1 [('اللِّي', ['article il- not said (ال dropped)'])] whisper=0.116 unheard=[] lively=21.0
+     take 2: bad=0 [] whisper=0.028 unheard=[] lively=21.8
+     take 3: bad=4 [('مِش', ['dropped I']), ('اللِّي', ['article il- not said (ال dropped)']), ('قُدَّامِي', ['dropped U']), ('voice', ["voice drift 0.17-0.86 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.7
+     take 4: bad=2 [('قُدَّامِي', ['dropped U']), ('voice', ["voice drift 0.20-0.48 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.7
+     take 5: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('قُدَّامِي', ['dropped U'])] whisper=0.000 unheard=[] lively=23.9
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=21.7
+   => BEST bad=0 [] whisper=0.028 (6 takes)
+      say: تَلَاتَة كِيلُو؟ وِأَنَا مِش شَايْفَة الرِّيمُوت اللي قُدَّامِي!
+      heard: 3 كيلو وأنا مش شايف الريموت اللي قدامي
+      phones: t a l a t a k iː l u w ʔ a n a m i ʃ a s r iː m u t a l ʔ u d b aː m iː
+TOTAL dur 18.1 s | lines with vowel issues: 0 | worst whisper 0.056
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22067.07it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | ريت@0.00 | عيني@0.38 | تكون@0.62 | زي@0.88 | عين@1.20 | الصقر!@1.42
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=live nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.55 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=live nbad=1 pauses=0 | نملة؟!@0.00 | يعني@0.56 | هقرا@0.90 | السبورة@1.26 | وأنا@1.72 | في@1.96 | البيت؟@2.10
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.24
+l5 cut 0.00s flow=tight nbad=1 pauses=0 | تلاتة@0.00 | كيلو؟!@0.24 | وأنا@0.81 | مش@1.27 | شايفة@1.43 | الريموت@1.75 | اللي@2.03 | قدامي!@2.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8235.22it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7462.27it/s]
+[3] E/Mariam: نملة؟! يعني هقرا السبورة وأنا في البيت؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39392.73it/s]
+     take 1: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.32 vs moaz 1.64)'])] whisper=0.143 unheard=[] lively=27.7
+     take 2: bad=2 [('السَّبُّورَة', ['dropped U', 'shadda not held (doubled consonant said single) (0.64 vs moaz 1.64)']), ('فِي', ['interdental th/dh (not Egyptian)'])] whisper=0.143 unheard=[] lively=17.0
+     take 3: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.18-0.53 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.143 unheard=[] lively=20.7
+     take 4: bad=2 [('نَمْلَة', ['A->I']), ('voice', ["voice drift 0.18-0.61 s at 109 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=25.8
+     take 5: bad=3 [('نَمْلَة', ['A->I']), ('هَقْرَا', ['dropped A*']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.32 vs moaz 1.64)'])] whisper=0.056 unheard=[] lively=16.5
+     take 6: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.18-0.50 s at 109 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=18.6
+     take 7: bad=1 [('voice', ["voice drift 0.18-0.46 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.5
+     take 8: bad=3 [('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.32 vs moaz 1.64)']), ('وِأَنَا', ['dropped A']), ('voice', ["voice drift 0.18-0.57 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.028 unheard=[] lively=17.3
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.18-0.46 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: نملة؟ يعني هقرا السَّبُّورَة وأنا في البيت؟
+      heard: نملة يعني هقرأ السبورة وأنا في البيت
+      phones: n e m l a j a n i h a ʔ r ʔ s s a b uː r w a n a f i a l b iː t
+[5] E/Mariam: تلاتة كيلو؟! وأنا مش شايفة الريموت اللي قدامي!
+     take 1: bad=4 [('مِش', ['dropped I']), ('اللِّي', ['article il- not said (ال dropped)']), ('قُدَّامِي', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.18-0.72 s at 117 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.0
+     take 2: bad=3 [('مِش', ['dropped I']), ('اللِّي', ['article il- not said (ال dropped)']), ('قُدَّامِي', ['dropped U'])] whisper=0.000 unheard=[] lively=24.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=23.1
+     take 4: bad=1 [('قُدَّامِي', ['dropped U'])] whisper=0.000 unheard=[] lively=15.4
+     take 5: bad=0 [] whisper=0.028 unheard=[] lively=18.3
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: تَلَاتَة كِيلُو؟ وأنا مِش شايفة الريموت اللي قُدَّامِي!
+      heard: 3 كيلو وأنا مش شايفة الريموت اللي قدامي
+      phones: t a l e t a k i l u w a n a m i ʃ aɪ f a r ɹ i m uː t e l l u d e m i
+TOTAL dur 16.69 s | lines with vowel issues: 1 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7780.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7414.88it/s]
+[3] E/Mariam: نملة؟! يعني هقرا السبورة وأنا في البيت؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39657.14it/s]
+     take 1: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.32 vs moaz 1.64)'])] whisper=0.056 unheard=[] lively=13.8
+     take 2: bad=2 [('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.71 vs moaz 1.64)']), ('voice', ["voice drift 0.18-0.50 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.171 unheard=[] lively=21.7
+     take 3: bad=5 [('نَمْلَة', ['A->I']), ('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('السَّبُّورَة', ['extra vowel A', 'shadda not held (doubled consonant said single) (0.31 vs moaz 1.64)']), ('وِأَنَا', ['dropped A']), ('voice', ["voice drift 0.18-0.48 s at 115 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.143 unheard=[] lively=15.3
+     take 4: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.32 vs moaz 1.64)']), ('voice', ["voice drift 0.18-0.46 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=24.3
+     take 5: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.17-0.48 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=28.0
+     take 6: bad=0 [] whisper=0.028 unheard=[] lively=26.0
+     take 7: bad=3 [('هَقْرَا', ['dropped A*']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.66 vs moaz 1.64)']), ('voice', ["voice drift 0.18-0.53 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=25.5
+     take 8: bad=4 [('نَمْلَة', ['A->I']), ('يَعْنِي', ['dropped A']), ('السَّبُّورَة', ['dropped U', 'shadda not held (doubled consonant said single) (0.31 vs moaz 1.64)']), ('وِأَنَا', ['dropped A'])] whisper=0.143 unheard=[] lively=11.5
+   => BEST bad=0 [] whisper=0.028 (8 takes)
+      say: نملة؟ يَعْنِي هقرا السَّبُّورَة وِأَنَا في البِيت؟
+      heard: نملة يعني هقرى السبورة وأنا في البيت
+      phones: n e m l j aː n i h a ʔ ɹ a s t a b uː r ʔ a n f i a l b iː t
+TOTAL dur 16.69 s | lines with vowel issues: 0 | worst whisper 0.034
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21506.91it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | ريت@0.00 | عيني@0.38 | تكون@0.62 | زي@0.88 | عين@1.20 | الصقر!@1.42
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=live nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.55 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=live nbad=2 pauses=0 | نملة؟!@0.00 | يعني@0.63 | هقرا@1.05 | السبورة@1.39 | وأنا@1.77 | في@1.99 | البيت؟@2.09
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.24
+l5 cut 0.00s flow=live nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9409.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7119.50it/s]
+[3] E/Mariam: نملة؟! يعني هقرا السبورة وأنا في البيت؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40098.87it/s]
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.67 vs moaz 1.64)']), ('voice', ["voice drift 0.17-0.50 s at 103 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=27.9
+     take 2: bad=1 [('voice', ["voice drift 0.17-0.44 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.143 unheard=[] lively=19.8
+     take 3: bad=3 [('نَمْلَة', ['A->I']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.65 vs moaz 1.64)']), ('voice', ["voice drift 0.17-0.45 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.143 unheard=[] lively=22.3
+     take 4: bad=2 [('نَمْلَة', ['A->I']), ('وِأَنَا', ['dropped A'])] whisper=0.028 unheard=[] lively=13.2
+     take 5: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.16-0.47 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=18.2
+     take 6: bad=3 [('يَعْنِي', ['dropped A']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.33 vs moaz 1.64)']), ('voice', ["voice drift 0.20-0.48 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=24.5
+     take 7: bad=4 [('نَمْلَة', ['A->I']), ('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.33 vs moaz 1.64)']), ('وِأَنَا', ['dropped A']), ('voice', ["voice drift 0.18-0.45 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.143 unheard=[] lively=24.5
+     take 8: bad=2 [('نَمْلَة', ['A->I']), ('هَقْرَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.056 unheard=[] lively=22.5
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.17-0.44 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.143 (8 takes)  <-- CHECK
+      say: نَمْلَة؟ يَعْنِي هقرا السبورة وِأَنَا فِي البِيت؟
+      heard: نملة يعني هقر الصبور وأنا في البيت
+      phones: n a m l j aː n i h a ʔ r s a b u r ʔ a n a f i l b iː t
+TOTAL dur 16.67 s | lines with vowel issues: 1 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8935.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7579.25it/s]
+[3] E/Mariam: نملة؟! يعني هقرا السبورة وأنا في البيت؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23113.92it/s]
+     take 1: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.19-0.51 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.028 unheard=[] lively=27.8
+     take 2: bad=1 [('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.64 vs moaz 1.64)'])] whisper=0.254 unheard=['نمله'] lively=26.0
+     take 3: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.19-0.46 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.254 unheard=['نمله'] lively=23.1
+     take 4: bad=1 [('voice', ["voice drift 0.17-0.52 s at 107 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.028 unheard=[] lively=22.1
+     take 5: bad=1 [('voice', ["voice drift 0.18-0.51 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=18.1
+     take 6: bad=2 [('وِأَنَا', ['dropped A']), ('voice', ["voice drift 0.19-0.47 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.028 unheard=[] lively=20.0
+     take 7: bad=1 [('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.62 vs moaz 1.64)'])] whisper=0.028 unheard=[] lively=28.9
+     take 8: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.20-0.51 s at 103 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=26.5
+   => BEST bad=1 [(3, 'السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.62 vs moaz 1.64)'])] whisper=0.028 (8 takes)  <-- CHECK
+      say: نَمْلَة؟ يعني هقرا السبورة وِأَنَا في البِيت؟
+      heard: نملة يعني هقرأ الصبورة وأنا في البيت
+      phones: d a m l j aː n i h a ʔ r ʔ s s a b uː r ʔ a n a f i l b iː t
+TOTAL dur 16.67 s | lines with vowel issues: 1 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8880.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7535.61it/s]
+[3] E/Mariam: نملة؟! يعني هقرا السبورة وأنا في البيت؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40815.79it/s]
+     take 1: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.22-0.53 s at 117 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=17.4
+     take 2: bad=2 [('السَّبُّورَة', ['shadda not held (doubled consonant said single) (0.32 vs moaz 1.64)']), ('voice', ["voice drift 0.17-0.46 s at 107 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=28.3
+     take 3: bad=2 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.18-0.45 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=26.8
+     take 4: bad=1 [('voice', ["voice drift 0.18-1.02 s at 107 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.199 unheard=[] lively=23.7
+     take 5: bad=0 [] whisper=0.254 unheard=['نمله'] lively=19.0
+     take 6: bad=1 [('voice', ["voice drift 0.20-0.53 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.056 unheard=[] lively=19.6
+     take 7: bad=1 [('voice', ["voice drift 0.18-1.05 s at 134 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.171 unheard=[] lively=27.2
+     take 8: bad=1 [('وِأَنَا', ['dropped A'])] whisper=0.028 unheard=[] lively=25.3
+   => BEST bad=0 [] whisper=0.254 (8 takes)  <-- CHECK
+      say: نملة؟ يعني هقرا السَّبُّورَة وأنا فِي البِيت؟
+      heard: يعني هقرس الصبورة وأنا في البيت
+      phones: n e m l j a n i h a r s s s a b uː r a w a n a f i a l b i t
+TOTAL dur 16.67 s | lines with vowel issues: 0 | worst whisper 0.254
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21365.83it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | ريت@0.00 | عيني@0.38 | تكون@0.62 | زي@0.88 | عين@1.20 | الصقر!@1.42
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=live nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.55 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=live nbad=1 pauses=0 | نملة؟!@0.00 | يعني@0.55 | هقرا@0.81 | السبورة@1.15 | وأنا@1.67 | في@1.87 | البيت؟@1.97
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.24
+l5 cut 0.00s flow=live nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
