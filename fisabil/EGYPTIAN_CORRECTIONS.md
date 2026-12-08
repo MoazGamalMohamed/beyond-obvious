@@ -46,7 +46,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-07 | The check rejected vowels that native Egyptians themselves swallow or colour the same way (moaz: "when in doubt compare it with the Egyptian Arabic ... listen how the correct one is done and copy that") | every rejected word is checked on real native recordings with the same check; a vowel flag most natives also get at the same place is how the word is said and is waived (never for moaz's words, article, construct, ق) | `eg_native + egnative.json, eg_vowels.check_line` |
 | 2026-12-07 | «زي الصاروخ»: the article i after the glide y was called missing on every shipped take | after a word ending in y/w the article vowel merges with the glide and cannot be heard apart (same as [i] after [j] inside a word): not judged there; after other consonants it is still required | `eg_vowels.b_need_vowel` |
 | 2026-12-07 | A third voice on «ست شهور ليل» (A02): Mariam's take slid to a man's pitch (~105 Hz) for one phrase; every word was right, so the pronunciation check passed it (same drift in A19, B17 and 30+ held lines) | every phrase of every take and of the shipped audio must stay in its speaker's pitch range (one speaker per line); drifting takes are refused and re-recorded | `eg_voiceid, fisabil_tts.full_check + vo_gate` |
-| 2026-12-08 | «التاوب بيعدي» (B05) said as biyʕaddi = passes, not biyiʕdi = is contagious (meaning changed) | بيعدي/بتعدي/يعدي/تعدي/هيعدي/هتعدي are homographs: a script must write the tashkeel of the sense it means (بِيِعْدِي contagious, بِيْعَدِّي pass), fs_make check refuses the bare word; B05 re-voiced (L4 now «بيتعدي») | `eg_lexicon.AMBIG + LEX, fisabil_tts.missing_words` |
+| 2026-12-08 | «التاوب بيعدي» (B05) said as biyʕaddi = passes, not biyiʕdi = is contagious (meaning changed) | بيعدي/بتعدي/يعدي/تعدي/هيعدي/هتعدي are homographs: a script must write the tashkeel of the sense it means (بِيِعْدِي contagious, بِيْعَدِّي pass), fs_make check refuses the bare word; B05 re-voiced: the voice could not hold the i of بِيِعْدِي in 36 takes, so L1 says «التاوب مُعْدِي», L4 «بيتعدي» | `eg_lexicon.AMBIG + LEX, fisabil_tts.missing_words` |
 
 ## moaz's own corrections (25 words, never overridden)
 
@@ -122,7 +122,7 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 ## Words that must always carry tashkeel (two meanings)
 
-الزهرة، الصدفة، المية، النفس، بتعدي، بيعدي، تعدي، حب، شعر، صدفة، علم، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
+الزهرة، الصدفة، المية، النفس، بتعدي، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
 
 ## Construct state (iḍāfa): 48 pairs said with -it, 121 pairs kept -a
 
@@ -139,7 +139,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | Word | Target | Natives heard | Same as natives (waived) |
 |---|---|---|---|
 
-## Reviewed differences from the native corpus (77 words kept on purpose)
+## Reviewed differences from the native corpus (78 words kept on purpose)
 
 | Word | Why ours stays |
 |---|---|
@@ -202,6 +202,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | لونها | lawwinha = colour it |
 | مرتين | Cairene marritēn |
 | مركب | boat |
+| معدي | muʕdi = contagious (the corpus's maʕaddi = passing is the other sense) |
 | مكانك | fem. -ik |
 | مية | AMBIG water/hundred |
 | نفسي | AMBIG nafsi/nifsi, written with tashkeel |

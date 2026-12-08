@@ -21,6 +21,8 @@ _IDX = {}
 
 # kept after review (Dec 7). word key -> why our form stays
 REVIEWED = {
+    # homographs: the corpus mostly has the other sense (moaz, Dec 8: بيعدي = contagious, not passes)
+    "معدي": "muʕdi = contagious (the corpus's maʕaddi = passing is the other sense)",
     # Egyptian -it / -ik / ʕand- forms; the corpus tagger writes the MSA -at / -ak
     "دخلت": "Egyptian fem. past -it (daxalit)", "عملت": "Egyptian -it", "كانت": "Egyptian kānit",
     "وحصلت": "Egyptian -it", "ووصلت": "Egyptian -it", "طلعت": "Egyptian ṭilʕit", "غيرت": "Egyptian -it",
