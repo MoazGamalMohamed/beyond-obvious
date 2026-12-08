@@ -1,54 +1,22 @@
 [FS-A28] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20262.57it/s]
-[FS-A28] re-voicing only lines [1]
-  $ fisabil_vo.py FS-A28 8 1
-   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
-   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.67s
-   line 2 E: vowels OK | words 0.0 | lively 28.8 | 2.18s
-   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.69s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
-   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.73s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21080.90it/s]
   $ fs_words.py FS-A28
 [FS-A28] lines [2] fail on the shipped (trimmed) audio -> new takes
   $ fisabil_vo.py FS-A28 8 2
-   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
-   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
-   line 2 E: vowels [[-1, 'voice', ["voice drift 0.16-0.68 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 28.4 | 1.92s
-   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
-   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
-[FS-A28] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-A28 8 2
-   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
-   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
-   line 2 E: vowels OK | words 0.0 | lively 25.2 | 1.92s
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.14s
+   line 2 E: vowels OK | words 0.048 | lively 25.8 | 1.92s
    line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
    line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
    line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
   $ fs_words.py FS-A28
 [FS-A28] lines [2] fail on the shipped (trimmed) audio -> new takes
   $ fisabil_vo.py FS-A28 8 2
-   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
-   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
-   line 2 E: vowels [[3, 'كُلّ', ['extra vowel A', 'extra vowel I']]] | words 0.0 | lively 27.1 | 1.92s
-   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
-   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
-[FS-A28] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-A28 8 2
-   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
-   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
-   line 2 E: vowels [[3, 'كُلّ', ['extra vowel A', 'extra vowel I']]] | words 0.048 | lively 19.6 | 1.92s
-   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
-   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
-[FS-A28] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-A28 8 2
-   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
-   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
-   line 2 E: vowels OK | words 0.0 | lively 28.9 | 1.92s
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.14s
+   line 2 E: vowels OK | words 0.048 | lively 24.7 | 1.92s
    line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
    line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
    line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
   $ fs_words.py FS-A28
-[FS-A28] REFUSING TO RENDER: line 2: pronunciation after tightening: [['هَصَوَّرُه', ['dropped U']], ['voice', ["voice drift 0.22-0.82 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"]]]
+[FS-A28] REFUSING TO RENDER: line 2: pronunciation after tightening: [['voice', ["voice drift 0.25-0.74 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"]]]
