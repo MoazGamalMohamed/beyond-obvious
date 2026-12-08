@@ -60,6 +60,7 @@ def _load():
                 for k in {_kind(f[1]) for f in e.get("flags", []) if f[0] == wi}:
                     s["kinds"][k] = s["kinds"].get(k, 0) + 1
             seen |= {plain(w) for w in e["text"].split()} - {""}
+            seen |= {plain(w) for w in e.get("heard", "").split()} - {""}     # words he said beyond the script
         _IDX.update(mt=st, d=d, by_text={e["text"]: e for e in d["lines"].values()},
                     by_tg={tuple(e.get("targets", [])): e for e in d["lines"].values()},
                     by_word=by_word, seen=seen)
@@ -105,7 +106,7 @@ def waive(words_diac, wi, why):
 def pauses(text):
     """[gap after each script word] in moaz's reading, or None."""
     e = entry(text)
-    return [g for g in e["gaps"]] if e else None
+    return [g for g in e["gaps"]] if e and not e.get("recovered") else None
 
 
 def beats(text, beats_in):
@@ -200,7 +201,7 @@ def compare(text, wav, words, ph):
                 continue
             bad.append(f"«{words[k][0]}» {d} ({' '.join(ours)} | moaz {' '.join(his)})")
     g = e["gaps"]
-    for k in range(n - 1):
+    for k in range(n - 1 if not e.get("recovered") else 0):        # recovered cuts: word times too unsure for pauses
         ours_gap = max(0.0, words[k + 1][1] - words[k][2])
         if ours_gap > OUR_GAP and g[k] < RUN_ON and not re.search(r"[.؟!]$", hw[k][0]):
             bad.append(f"pause after «{words[k][0]}» ({ours_gap:.2f} s) where moaz runs on")
