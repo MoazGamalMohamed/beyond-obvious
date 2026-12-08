@@ -1,0 +1,31 @@
+[FS-A35] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 918.23it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 8761.34it/s]
+   rescore line 4: 0 -> 1 [('حَبَّايِت', ['construct: final t not said'])]
+[FS-A35] re-voicing only lines [4]
+  $ fisabil_vo.py FS-A35 12 4
+   line 0 E: vowels OK | words 0.0 | lively 17.3 | 2.27s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.71s
+   line 2 P: vowels OK | words 0.0 | lively 18.0 | 2.96s
+   line 3 E: vowels OK | words 0.038 | lively 16.7 | 1.89s
+   line 4 P: vowels OK | words 0.025 | lively 22.5 | 3.53s
+   line 5 E: vowels OK | words 0.022 | lively 18.0 | 2.88s
+  $ fs_words.py FS-A35
+[FS-A35] lines [3] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A35 12 3
+   line 0 E: vowels OK | words 0.0 | lively 17.3 | 2.27s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.92s
+   line 2 P: vowels OK | words 0.0 | lively 18.0 | 3.15s
+   line 3 E: vowels [[3, 'أَنَا', ['dropped A']]] | words 0.0 | lively 25.3 | 2.03s
+   line 4 P: vowels OK | words 0.025 | lively 22.5 | 3.31s
+   line 5 E: vowels OK | words 0.022 | lively 18.0 | 3.02s
+[FS-A35] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A35 12 3
+   line 0 E: vowels OK | words 0.0 | lively 17.3 | 2.27s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.92s
+   line 2 P: vowels OK | words 0.0 | lively 18.0 | 3.15s
+   line 3 E: vowels OK | words 0.0 | lively 22.7 | 2.03s
+   line 4 P: vowels OK | words 0.025 | lively 22.5 | 3.31s
+   line 5 E: vowels OK | words 0.022 | lively 18.0 | 3.02s
+  $ fs_words.py FS-A35
+[FS-A35] voice verified (all lines pass the gate) in 25.7 min
