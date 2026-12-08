@@ -1,1 +1,32 @@
-[FS-B14] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
+  [FS-B14] line 0: slip-prone word 'والقطة' (failed 67% of 12 takes) - consider rewording
+  [FS-B14] line 3: slip-prone word 'مبتتعورش' (failed 83% of 12 takes) - consider rewording
+[FS-B14] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38539.89it/s]
+[FS-B14] re-voicing only lines [4]
+  $ fisabil_vo.py FS-B14 8 4
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.85s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 2.13s
+   line 2 P: vowels OK | words 0.0 | lively 14.8 | 3.66s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.54s
+   line 4 P: vowels OK | words 0.0 | lively 15.4 | 4.91s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 3.63s
+  $ fs_words.py FS-B14
+[FS-B14] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B14 8 4
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.85s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 2.13s
+   line 2 P: vowels OK | words 0.0 | lively 14.8 | 3.66s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.54s
+   line 4 P: vowels OK | words 0.0 | lively 16.5 | 4.79s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 3.63s
+  $ fs_words.py FS-B14
+[FS-B14] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B14 8 4
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.85s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 2.13s
+   line 2 P: vowels OK | words 0.0 | lively 14.8 | 3.66s
+   line 3 E: vowels OK | words 0.118 | lively 17.3 | 1.54s
+   line 4 P: vowels OK | words 0.0 | lively 15.9 | 4.92s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 3.63s
+  $ fs_words.py FS-B14
+[FS-B14] REFUSING TO RENDER: line 4: pause problem: in-phrase 0.3 s after «لكن»
