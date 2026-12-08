@@ -112,15 +112,17 @@ CLIPS = {
     "whiteout":   nasa(TRAV1, title="ICESat-2 Antarctic traverse", ss=124, t=20),
     "traverse":   nasa(TRAV2, title="ICESat-2 Antarctic traverse", ss=131, t=28),
     "mcmair":     nasa(MCM, kind="~medium", title="Operation IceBridge: McMurdo to Punta Arenas", ss=1, t=12),
-    "walk":       nasa(MCM, kind="~medium", title="Operation IceBridge: McMurdo to Punta Arenas", ss=36, t=8),
-    "erebus":     nasa(MCM, kind="~medium", title="Operation IceBridge: McMurdo to Punta Arenas", ss=46, t=9),
     "window":     nasa(MCM, kind="~medium", title="Operation IceBridge: McMurdo to Punta Arenas", ss=91, t=9),
     "halo":       nasa(ROSS, kind="~medium", title="Operation IceBridge: across the Ross Ice Shelf", ss=2, t=16),
-    "rossedge":   nasa(ROSS, kind="~medium", title="Operation IceBridge: across the Ross Ice Shelf", ss=75, t=10),
     "pig1":       nasa(PIG, title="Iceberg B-46 from Pine Island Glacier", ss=0, t=5.5, crop="iw*0.72:ih*0.72:0:ih*0.28"),
     "pig2":       nasa(PIG, title="Iceberg B-46 from Pine Island Glacier", ss=20.5, t=7.5, crop="iw*0.72:ih*0.72:0:ih*0.28"),
     "crack":      nasa(LARSEN, title="Larsen C rift: first pass", ss=40, t=22, crop="iw*0.78:ih*0.78:iw*0.11:0"),
     "drift":      nasa(IS2, title="ICESat-2: Antarctica", ss=133, t=9),
+    "rema":       dict(file="File:The Reference Elevation Model of Antarctica (REMA) (SVS4478 - REMA comp 04 4k 1080p30 2).webm"),  # NASA SVS (PD)
+    # Wikimedia Commons, CC BY 3.0 (Blagoj Klincharski): 4K drone footage
+    "gullet":     dict(file="File:The Gullet, Antarctica.webm"),
+    "rossmist":   dict(file="File:Ross Ice Shelf, Antarctica 2.webm"),
+    "pibay":      dict(file="File:Pine Island Bay, Antarctica.webm"),
 }
 
 
@@ -136,7 +138,7 @@ SCRIPT = [
       title="WHAT'S UNDER THE ICE?", imgs=["clip:antmelt@0*0.8"]),
     S("cold", "shot",
       "No human has ever stood on any of it. Most of it has not seen daylight for millions of years.",
-      cap="Unseen for millions of years", imgs=["clip:plateau@4*0.8"]),
+      cap="Unseen for millions of years", imgs=["clip:gullet@10*0.8"]),
     S("cold", "shot",
       "But we can see it. Planes carrying radar have mapped the rock beneath the ice, one flight line at a time.",
       cap="Mapped by radar, from the air", imgs=["clip:mcmair@0*0.9", "clip:window@1*0.8"]),
@@ -164,7 +166,7 @@ SCRIPT = [
       cap="Ice-penetrating radar", imgs=["antarctica icebridge aircraft over ice", "clip:window@0*0.8"]),
     S("hour", "shot",
       "Teams have flown that pattern for more than sixty years. In 2025, a project called Bedmap3 combined 82 million measurements into the sharpest map yet of the land under the ice.",
-      cap="Bedmap3 · 82 million measurements", imgs=["antarctica radar echogram", "clip:mcmair@4*0.8"]),
+      cap="Bedmap3 · 82 million measurements", imgs=["clip:rema@20*0.8", "antarctica ellsworth range aerial"]),
     S("hour", "shot",
       "Cut a straight line across the continent with it, and this is what you see. A real slice through Antarctica, from one ocean to the other.",
       cap="A real slice through Antarctica", viz="section", vopt=dict(mode="ice")),
@@ -179,7 +181,7 @@ SCRIPT = [
     S("week", "chapter", "", idx=2, hold=2.4),
     S("week", "shot",
       "Here is the first surprise. Under all that ice, there is liquid water.",
-      cap="Liquid water under the ice", imgs=["clip:whiteout@2*0.8"]),
+      cap="Liquid water under the ice", imgs=["clip:pibay@20*0.8"]),
     S("week", "shot",
       "The rock is warmed from below by the Earth's own heat. The thick ice above traps that heat like a blanket, and the enormous pressure lets the bottom of the ice melt.",
       cap="Warmed from below, pressed from above", imgs=["clip:plateau@14*0.8"]),
@@ -197,10 +199,10 @@ SCRIPT = [
       cap="February 2012 · 3,769 m down", viz="vostok"),
     S("week", "shot",
       "That lake may have been sealed under the ice for millions of years. A time capsule, in total darkness.",
-      cap="Sealed for perhaps millions of years", imgs=["clip:whiteout@8*0.7"]),
+      cap="Sealed for perhaps millions of years", imgs=["clip:whiteout@4*0.7"]),
     S("week", "shot",
       "Is anything alive down there? In 2013, an American team drilled through 800 metres of ice into a smaller lake called Whillans, and brought up the water.",
-      cap="Lake Whillans, 2013", imgs=["antarctica whillans drilling camp"]),
+      cap="Lake Whillans, 2013", imgs=["clip:traverse@14*0.8"]),
     S("week", "shot",
       "It was full of life. About 130,000 cells in every millilitre, and nearly 4,000 different kinds of microbes, living in the dark with no sunlight at all.",
       cap="Nearly 4,000 kinds of microbes", imgs=["antarctica microbes microscope"]),
@@ -281,7 +283,7 @@ SCRIPT = [
       cap="Meteorites on blue ice", imgs=["antarctica blue ice meteorite"]),
     S("k1000", "shot",
       "More than 45,000 have been picked up in Antarctica. One, found in the Allan Hills in 1984, came from Mars.",
-      cap="ALH84001: a rock from Mars", imgs=["antarctica alh84001"]),
+      cap="ALH84001: a rock from Mars", imgs=["antarctica meteorite search", "antarctica alh84001"]),
     S("k1000", "shot",
       "And a 2022 study estimated that about 300,000 more are still out there on the ice, waiting to be found.",
       cap="~300,000 still waiting", imgs=["clip:drift@0*0.8"]),
@@ -290,7 +292,7 @@ SCRIPT = [
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "Which brings us to the question everyone asks. What if all of this ice really did melt?",
-      cap="What if it all melted?", imgs=["clip:rossedge@0*0.8"]),
+      cap="What if it all melted?", imgs=["clip:rossmist@20*0.8"]),
     S("million", "shot",
       "There is enough water locked up here to raise the world's oceans by about 58 metres. That's higher than a 20-storey building, along every coast on Earth.",
       cap="+58 m of sea level", viz="sealevel"),
@@ -320,7 +322,7 @@ SCRIPT = [
     S("payoff", "chapter", "", idx=6, hold=2.4),
     S("payoff", "shot",
       "Here's the most surprising part of all. For all the planes, ships and satellites, we still barely know this place.",
-      cap="We still barely know it", imgs=["clip:halo@6*0.8"]),
+      cap="We still barely know it", imgs=["clip:rema@60*0.8"]),
     S("payoff", "shot",
       "In January 2026, a team used satellite images of the ice surface, which ripples over the hills buried far below, to map the whole continent's floor. They found some 30,000 hills and valleys nobody had charted.",
       cap="Science, January 2026", imgs=["clip:drift@2*0.7", "clip:nunatak@6*0.8"]),
@@ -332,7 +334,7 @@ SCRIPT = [
       cap="Still unexplored", imgs=["clip:gamburtsev@8*0.6", "clip:denman@8*0.6"]),
     S("payoff", "shot",
       "Antarctica is the last great unexplored landscape on our planet. It's been hiding in plain sight, under the ice.",
-      cap="The last unexplored landscape", imgs=["clip:traverse@16*0.8"]),
+      cap="The last unexplored landscape", imgs=["clip:gullet@60*0.8"]),
     S("payoff", "statement",
       "So the next time you see that big white shape at the bottom of the map, remember. It isn't empty. It's covered.",
       title="IT ISN'T EMPTY. IT'S COVERED.", imgs=["clip:antmelt@6*0.6"]),
@@ -341,7 +343,7 @@ SCRIPT = [
 
 DESC = """What's really under Antarctica's ice? Mountains the size of the Alps, 675 hidden lakes, the deepest canyon on land, a frozen river landscape, the remains of a 90-million-year-old rainforest, and meteorites from Mars. We strip the ice off an entire continent and look.
 
-The 3D scenes and the cross-section were made from NOAA's ETOPO 2022 elevation data (bedrock under the ice from BedMachine Antarctica). Ice figures come from Bedmap3 (Scientific Data, 2025); the lakes from Livingstone et al. (2022); Lake Whillans from Christner et al. (Nature, 2014); the Denman canyon from Morlighem et al. (Nature Geoscience, 2019); the rainforest from Klages et al. (Nature, 2020); the river landscape from Jamieson et al. (Nature Communications, 2023); the oldest ice from Beyond EPICA (2025) and Shackleton et al. (PNAS, 2025); meteorites from Tollenaar et al. (Science Advances, 2022); ice loss from NASA's GRACE and GRACE-FO satellites; the new bed map from Ockenden et al. (Science, 2026). Footage: NASA Goddard Space Flight Center, Operation IceBridge and ICESat-2 (public domain); photos credited below. Figures are rounded."""
+The 3D scenes and the cross-section were made from NOAA's ETOPO 2022 elevation data (bedrock under the ice from BedMachine Antarctica). Ice figures come from Bedmap3 (Scientific Data, 2025); the lakes from Livingstone et al. (2022); Lake Whillans from Christner et al. (Nature, 2014); the Denman canyon from Morlighem et al. (Nature Geoscience, 2019); the rainforest from Klages et al. (Nature, 2020); the river landscape from Jamieson et al. (Nature Communications, 2023); the oldest ice from Beyond EPICA (2025) and Shackleton et al. (PNAS, 2025); meteorites from Tollenaar et al. (Science Advances, 2022); ice loss from NASA's GRACE and GRACE-FO satellites; the new bed map from Ockenden et al. (Science, 2026). Footage: NASA Goddard Space Flight Center, Operation IceBridge, ICESat-2 and the NASA Scientific Visualization Studio (public domain) and free-licensed drone footage credited below; photos credited below. Figures are rounded."""
 
 TAGS = "#whatif #antarctica #science #documentary #geology #ice #mystery"
 

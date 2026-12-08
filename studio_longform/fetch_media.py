@@ -424,6 +424,25 @@ PINNED = {
     "yellowstone biscuit basin after explosion": {"file": "Biscuit Basin Hydrothermal Explosion- post explosion (53877823532).jpg", "creator": "Yellowstone National Park (NPS)", "license": "Public domain", "license_url": ""},
     "yellowstone old faithful sunset": {"file": "Sunset eruption of Old Faithful (33756993516).jpg", "creator": "Yellowstone National Park (NPS)", "license": "Public domain", "license_url": ""},
     "yellowstone lake geneva storm": {"file": "François Diday, Orage sur le Léman, 1839.tif", "creator": "François Diday (1839)", "license": "Public domain", "license_url": ""},
+    # WL Jan 17 Antarctica (picked from lf-candidates contact sheets, Dec 8)
+    "antarctica icebridge aircraft over ice": {"nasa": "GSFC_20171208_Archive_e001869", "title": "Amundsen Sea (Operation IceBridge)", "creator": "NASA"},
+    "antarctica ellsworth range aerial": {"nasa": "GSFC_20171208_Archive_e001603", "title": "Ellsworth Range (Operation IceBridge)", "creator": "NASA"},
+    "antarctica vostok station": {"file": "Russian station Vostok.jpg", "creator": "NSF/Josh Landis", "license": "Public domain", "license_url": ""},
+    "antarctica microbes microscope": {"file": "EscherichiaColi NIAID.jpg", "creator": "Rocky Mountain Laboratories, NIAID, NIH", "license": "Public domain", "license_url": "",
+                                       "box": [0.0, 0.0, 1.0, 0.78]},          # keeps the microscope data bar out
+    "antarctica europa ice moon": {"nasa": "PIA19048", "title": "Europa's Stunning Surface", "creator": "NASA/JPL-Caltech/SETI Institute"},
+    "antarctica blood falls": {"file": "Blood Falls by Peter Rejcek.jpg", "creator": "National Science Foundation/Peter Rejcek", "license": "Public domain", "license_url": ""},
+    "antarctica blood falls close": {"file": "Blood Falls aerial view 2014-11-21 04.jpg", "creator": "Peter Rejcek, NSF", "license": "Public domain", "license_url": ""},
+    "antarctica taylor valley": {"file": "Taylor Valley 2015 01.jpg", "creator": "Jayne Belnap (USGS)", "license": "Public domain", "license_url": ""},
+    "antarctica temperate rainforest": {"file": "Oparara Basin Native forest 3.JPG", "creator": "Borvan53", "license": "Public domain", "license_url": ""},
+    "antarctica dry valleys": {"file": "Taylor Valley 2008 01.jpg", "creator": "David Haney, NSF", "license": "Public domain", "license_url": ""},
+    "antarctica ice core": {"file": "CSIRO ScienceImage 521 Bubbles in Ice.jpg", "creator": "Atmospheric Research, CSIRO", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"},
+    "antarctica ice core drilling": {"file": "Ice Core Vitals (5433412179).jpg", "creator": "NASA ICE", "license": "Public domain", "license_url": ""},
+    "antarctica blue ice meteorite": {"file": "Miller Range, Antarctica - Meteorite (2).jpg", "creator": "NASA, image credit: Nina Lanza", "license": "Public domain", "license_url": ""},
+    "antarctica meteorite search": {"file": "Miller Range, Antarctica - Searching for meteorites (3).jpg", "creator": "NASA/Cindy Evans", "license": "Public domain", "license_url": ""},
+    "antarctica alh84001": {"file": "ALH84001.jpg", "creator": "NASA", "license": "Public domain", "license_url": "", "box": [0.0, 0.22, 0.80, 0.92]},   # without the printed label and scale cube
+    "antarctica thwaites glacier": {"file": "Thwaites Glacier.jpg", "creator": "NASA", "license": "Public domain", "license_url": ""},
+    "antarctica mars surface": {"nasa": "PIA23971", "title": "Curiosity Captures a Spaghetti Western Landscape on Mars", "creator": "NASA/JPL-Caltech/MSSS"},
 }
 
 def _box(b, box):
