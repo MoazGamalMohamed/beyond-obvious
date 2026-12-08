@@ -1,16 +1,1 @@
-[FS-B17] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22657.76it/s]
-[FS-B17] re-voicing only lines [5]
-  $ fisabil_vo.py FS-B17 8 5
-   line 0 E: vowels OK | words 0.0 | lively 26.3 | 1.95s
-   line 1 P: vowels OK | words 0.031 | lively 14.6 | 2.69s
-   line 2 P: vowels OK | words 0.0 | lively 13.3 | 3.26s
-   line 3 E: vowels OK | words 0.0 | lively 17.3 | 1.72s
-   line 4 P: vowels OK | words 0.0 | lively 17.7 | 4.01s
-   line 5 E: vowels OK | words 0.056 | lively 29.0 | 1.84s
-  $ fs_words.py FS-B17
-  $ fs_story.py FS-B17 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/FS-B17.mp4
-  $ fs_story.py FS-B17 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/cover.png
-  $ fs_story.py FS-B17 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/qa_sheet.png
-[FS-B17] QA: 18.1s, -14.5 LUFS
-[FS-B17] done in 14.5 min
+[FS-B17] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
