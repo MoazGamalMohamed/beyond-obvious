@@ -145,4 +145,6 @@ ERRORS = [
      "B26 -> «رجلي بتلف بالعكس!»; A28 -> «يا سلام! هصوره على طول.» (words from moaz's reading)", "eps/FS_B26, FS_A28"),
     ("2026-12-08", "A09 «صحي» (vowel blurred in every take; moaz never said it) and A36 «موجود» (first a dropped)",
      "A09 -> «…ولما الهوا دخل البدلة، الوعي رجع!»; A36 -> «ده الحوت الأزرق، ولسه عايش!»", "eps/FS_A09, FS_A36"),
+    ("2026-12-08", "A28 «يا سلام!» said salim + Mariam's pitch drift on that line in every round",
+     "-> «حلو أوي! هصوره على طول.»", "eps/FS_A28"),
 ]
