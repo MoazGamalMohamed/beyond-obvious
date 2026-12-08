@@ -1,18 +1,9 @@
   [FS-B10] line 2: slip-prone word 'ماله' (failed 60% of 48 takes) - consider rewording
 [FS-B10] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25454.23it/s]
-   rescore line 0: 0 -> 1 [('أَطْلَع', ['extra vowel A where the script has a sukun'])]
-[FS-B10] re-voicing only lines [0]
-  $ fisabil_vo.py FS-B10 8 0
-   line 0 E: vowels OK | words 0.0 | lively 16.4 | 2.28s
-   line 1 P: vowels OK | words 0.025 | lively 15.3 | 3.41s
-   line 2 E: vowels OK | words 0.0 | lively 22.0 | 1.93s
-   line 3 P: vowels OK | words 0.017 | lively 14.5 | 5.08s
-   line 4 P: vowels OK | words 0.023 | lively 15.9 | 3.92s
-   line 5 E: vowels OK | words 0.029 | lively 22.3 | 2.73s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43006.02it/s]
   $ fs_words.py FS-B10
   $ fs_story.py FS-B10 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
   $ fs_story.py FS-B10 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/cover.png
   $ fs_story.py FS-B10 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/qa_sheet.png
-[FS-B10] QA: 20.6s, -14.4 LUFS
-[FS-B10] done in 17.3 min
+[FS-B10] QA: 21.0s, -14.4 LUFS
+[FS-B10] done in 6.3 min
