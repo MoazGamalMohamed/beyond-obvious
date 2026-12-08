@@ -76,16 +76,16 @@ CLIPS = {
     "flow":     dict(url=LF3D + "bio_blood.mp4", credit=B3D),
     # filmed
     "blood":    dict(file="File:Blood on 1000x Microscope HD 1080p.ogv", ss=20, t=60),
-    "crowd":    dict(file="File:Walking through the crowd in Boston 8 19 17.webm"),
+    "crowd":    dict(file="File:Shibuya crossing time-lapse 2019-01-05.webm"),
     "plants":   dict(file="File:Lentil sprouting Haft-sin time lapse (short).webm"),
     "wheat":    dict(file="File:Harvest (20180715-FPAC-KLS-0001).webm"),
     "river":    dict(file="File:Wallowa River (34433117525).webm"),
     # real cardiac MRI blood-flow (Lund, BMC Medical Imaging 2011, CC BY 2.0) - crops keep out the burned-in
     # time code (top-left), velocity legend (bottom-left) and lab caption (bottom)
-    "heart":     dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="640:360:100:120"),
-    "heartflow": dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="640:360:800:150"),
+    "heart":     dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="iw*0.4255:ih*0.4406:iw*0.0665:ih*0.1469"),
+    "heartflow": dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="iw*0.4255:ih*0.4406:iw*0.5319:ih*0.1836"),
     # real diffusion-MRI whole-brain network (PLoS ONE 2007, CC BY)
-    "brainnet":  dict(file="File:Mapping-Human-Whole-Brain-Structural-Networks-with-Diffusion-MRI-pone.0000597.s005.ogv", crop="1000:562:0:219"),
+    "brainnet":  dict(file="File:Mapping-Human-Whole-Brain-Structural-Networks-with-Diffusion-MRI-pone.0000597.s005.ogv", crop="iw:ih*0.562:0:ih*0.219"),
 }
 
 

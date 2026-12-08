@@ -80,7 +80,7 @@ CLIPS = {
     # Wikimedia Commons (public domain / CC0 / CC BY)
     "moon":       dict(file="File:Mond Nacht Zeitraffer - Moon Night 2 Timelapse (Royalty Free) (Kostenlos) 3840x2160p 60FPS.webm"),
     "moonrise":   dict(file="File:Arising Moon and clouds.webm"),
-    "tide":       dict(file="File:Awaroa Inlet - timelapse.webm", crop="1600:900:160:90"),   # source is pillarboxed
+    "tide":       dict(file="File:Awaroa Inlet - timelapse.webm", crop="iw*0.8333:ih*0.8333:iw*0.0833:ih*0.0833"),   # source is pillarboxed
     "redwood":    dict(file="File:Fife Creek - January 2023 - Sarah Stierch.webm"),
     "chicken":    dict(file="File:Gallus gallus domesticus - Kanagawa 2025 2 15.webm"),
     "rooster":    dict(file="File:2022-06-15 ŠMARJE GALLIFORMES Gallus gallus domesticus DOMAČA KOKOŠ.webm"),

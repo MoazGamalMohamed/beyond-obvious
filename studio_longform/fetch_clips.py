@@ -4,7 +4,7 @@
 A topic module may define CLIPS = {key: {...}} with either
     url="https://..."          (NASA SVS / NASA Image Library: public domain)
     file="File:Name.webm"      (Wikimedia Commons: license checked here)
-plus optional ss= (start s), t= (length s), crop="w:h:x:y" (applied before scaling,
+plus optional ss= (start s), t= (length s), crop="w:h:x:y" (applied before scaling; for Commons files write it in iw/ih fractions, e.g. "iw*0.5:ih*0.5:0:0", because Commons may serve a smaller transcode than the original,
 used to drop burned-in logos / letterbox bars), credit= (for public-domain sources).
 
 Each clip becomes assets/clips/<key>.mp4 = 1920x1080, 30 fps, H.264, no audio.

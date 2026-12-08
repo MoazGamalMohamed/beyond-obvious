@@ -73,14 +73,14 @@ CLIPS = {
                      credit="NASA (public domain)"),
     # filmed cloud chambers (Wikimedia Commons). Cloud Chamber.ogv (CC BY 3.0) carries burned-in captions along the
     # bottom and a letterbox: the crop keeps only the clean upper picture.
-    "chamber":  dict(file="File:Cloud Chamber.ogv", ss=10, t=75, crop="924:520:178:78"),
+    "chamber":  dict(file="File:Cloud Chamber.ogv", ss=10, t=75, crop="iw*0.722:ih*0.722:iw*0.139:ih*0.108"),
     "wsetup":   dict(file="File:Wilson chamber.webm", ss=0, t=4),          # CC BY 4.0: the tank being set up
     "walpha":   dict(file="File:Wilson chamber.webm", ss=46, t=14),        # alpha tracks from a source, no caption
     # people (Wikimedia Commons, CC BY)
-    "crowd":    dict(file="File:Walking through the crowd in Boston 8 19 17.webm"),
+    "crowd":    dict(file="File:Shibuya crossing time-lapse 2019-01-05.webm"),
     "street":   dict(file="File:Walking in ALICANTE - Spain - 4K 60fps (UHD).webm", ss=600, t=90),
     # real cardiac MRI blood flow (Lund, BMC Medical Imaging 2011, CC BY 2.0), cropped clear of burned-in text
-    "heart":    dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="640:360:100:120"),
+    "heart":    dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="iw*0.4255:ih*0.4406:iw*0.0665:ih*0.1469"),
 }
 
 
