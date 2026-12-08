@@ -264,3 +264,51 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: هتبرضي لحظة وبعدين هتسخن أكتر من الأول
       phones: h a t u b r oː d iː l a ħ z u u b aː d i n h a t i s x a n a k t a r m i n e l ʔ aʊ i l
 TOTAL dur 20.35 s | lines with vowel issues: 1 | worst whisper 0.02
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5512.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4039.48it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5003.91it/s]
+[1] P/Mohammed: هتبرد حبة… وبعدين هتسخن أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25444.39it/s]
+     take 1: bad=0 [] whisper=0.037 unheard=[] lively=15.3
+     take 2: bad=1 [('هَتِبْرَد', ['dropped I'])] whisper=0.000 unheard=[] lively=11.4
+     take 3: bad=1 [('هَتِبْرَد', ['dropped I', 'A->U', 'extra vowel O'])] whisper=0.037 unheard=[] lively=16.0
+     take 4: bad=1 [('وِبَعْدِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=1 [('هَتِبْرَد', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.1
+     take 6: bad=1 [('هَتِبْرَد', ['dropped I', 'A->U', 'extra vowel O'])] whisper=0.000 unheard=[] lively=16.7
+     take 7: bad=1 [('هَتِبْرَد', ['I->U (unclear)'])] whisper=0.037 unheard=[] lively=12.7
+     take 8: bad=1 [('هَتِبْرَد', ['dropped I', 'A->U', 'extra vowel O'])] whisper=0.210 unheard=['هتبرد'] lively=13.3
+   => BEST bad=0 [] whisper=0.037 (8 takes)
+      say: هَتِبْرَد حَبَّة. وِبَعْدِين هَتِسْخَن أَكْتَر!
+      heard: هتبرط حبة وبعدين هتسخن أكتر
+      phones: h a t ə b l ɔ t ħ a b w ø b a d iː n h a t i s x ə n a k t ɔ r
+TOTAL dur 19.43 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19522.10it/s]
+l0 cut 0.00s flow=live nbad=1 pauses=0 | حر@0.00 | نار!@0.26 | هفتح@0.76 | التلاجة@1.10 | وأبرّد@1.48 | الأوضة!@1.88
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | هتبرد@0.00 | حبة@0.43 | وبعدين@0.86 | هتسخن@1.54 | أكتر!@1.94
+l2 cut 0.06s flow=tight nbad=0 pauses=0 | التلاجة@0.00 | مش@0.64 | بتعمل@0.84 | برد@1.42 | بتاخد@1.86 | الحرارة@2.48 | من@3.00 | الأكل@3.14 | وترميها@3.52 | من@4.10 | ورا!@4.24
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | التلاجة@0.28 | بتسخن@0.74 | الأوضة@1.10 | وهي@1.42 | بتبرد@1.72 | الأكل؟!@2.12
+l4 cut 0.26s flow=live nbad=0 pauses=0 | وكمان@0.00 | الموتور@0.42 | بيشتغل@0.90 | زيادة@1.38 | فبيطلع@1.86 | حرارة@2.68 | فوق@3.12 | الحرارة!@3.36
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هدخل@0.63 | أنام@1.05 | في@1.27 | التلاجة@1.35 | جنب@1.69 | الجبنة!@1.91
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5774.03it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 408/527 [00:00<00:00, 4078.79it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4736.17it/s]
+[0] E/Mariam: حر نار! هفتح التلاجة وأبرّد الأوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12194.00it/s]
+     take 1: bad=1 [('هَفْتَح', ['dropped A'])] whisper=0.000 unheard=[] lively=16.6
+     take 2: bad=1 [('هَفْتَح', ['dropped A'])] whisper=0.000 unheard=[] lively=18.1
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.0
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=20.5
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: حَرّ نار! هَفْتَح التلاجة وِأَبَرَّد الأُوضَة!
+      heard: حر نار هفتح التلاجة وأبرد القوضة
+      phones: ħ a r r ɔ n ɔ r h a f t a ħ e t e l e ɡ ɔ a b a r ɔ d u l uː d a
+TOTAL dur 18.5 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15121.68it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حر@0.00 | نار!@0.24 | هفتح@0.69 | التلاجة@1.05 | وأبرّد@1.39 | الأوضة!@1.73
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | هتبرد@0.00 | حبة@0.43 | وبعدين@0.86 | هتسخن@1.54 | أكتر!@1.94
+l2 cut 0.06s flow=tight nbad=0 pauses=0 | التلاجة@0.00 | مش@0.64 | بتعمل@0.84 | برد@1.42 | بتاخد@1.86 | الحرارة@2.48 | من@3.00 | الأكل@3.14 | وترميها@3.52 | من@4.10 | ورا!@4.24
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | التلاجة@0.28 | بتسخن@0.74 | الأوضة@1.10 | وهي@1.42 | بتبرد@1.72 | الأكل؟!@2.12
+l4 cut 0.26s flow=live nbad=0 pauses=0 | وكمان@0.00 | الموتور@0.42 | بيشتغل@0.90 | زيادة@1.38 | فبيطلع@1.86 | حرارة@2.68 | فوق@3.12 | الحرارة!@3.36
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هدخل@0.63 | أنام@1.05 | في@1.27 | التلاجة@1.35 | جنب@1.69 | الجبنة!@1.91
+[FS/FS-A40] 21.21s 1272 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A40/FS-A40.mp4
