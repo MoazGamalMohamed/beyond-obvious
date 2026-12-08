@@ -1,12 +1,13 @@
 """Idiom Zoo sets (cel-shaded, Blender 5.x EEVEE, headless), rendered once as multiplane layers
 sky / far / mid / ground / front (3840x1440 PNG, transparent except sky) for the 2.5D camera in film.py.
 
-    IZ_SET=day|dusk|river|meadow|room  xvfb-run -a blender -b -noaudio -P sets.py
+    IZ_SET=day|dusk|river|meadow|room|town  xvfb-run -a blender -b -noaudio -P sets.py
 
 day    = sunny savanna (ostrich, elephant, outro)      dusk  = the same savanna at sunset (bats)
 river  = savanna riverbank, water right behind the cast (crocodile)
 meadow = green pasture with a wooden fence + round trees (chameleon, bull)
 room   = cosy living room: wall + window, shelf, sofa, wooden floor (goldfish)
+town   = storybook village green: timber-framed cottages, a church spire, a dry-stone wall (nursery rhymes)
 Vertical sensor fit: the centre 2560 px keep the approved look-test framing, the extra width is pan room.
 """
 import bpy, math, random, os
@@ -19,6 +20,8 @@ for c in list(bpy.data.collections): bpy.data.collections.remove(c)
 cols = {}
 for n in ("far", "mid", "ground", "front"):
     c = bpy.data.collections.new(n); sc.collection.children.link(c); cols[n] = c
+if VAR == "town":            # village buildings render WITH the ground layer (correct occlusion on the ground)
+    c = bpy.data.collections.new("village"); sc.collection.children.link(c); cols["village"] = c
 
 def toon(name, rgb, steps=(0.0, 0.42, 0.75), shade=(0.62, 0.82, 1.0)):
     """Cel shader: Diffuse -> Shader to RGB -> constant colour ramp (3 bands) -> Emission."""
@@ -66,6 +69,8 @@ P = {
                    sun=(3.2, (1.0, 0.96, 0.88), 55)),
 }
 P["river"] = dict(P["day"])
+P["town"] = dict(P["meadow"], sand=(0.46, 0.73, 0.28), sand2=(0.40, 0.66, 0.25), hill=(0.40, 0.64, 0.42), hill2=(0.52, 0.68, 0.54),
+                 sky=[(0.0, (0.95, 0.93, 0.88)), (0.12, (0.74, 0.88, 0.98)), (0.34, (0.34, 0.62, 0.94))])
 pal = P.get(VAR, P["day"])
 
 def world_sky(stops):
@@ -91,7 +96,7 @@ def outdoor():
     HILL = toon("Hill", pal["hill"], shade=(0.8, 0.9, 1.0)); HILL2 = toon("Hill2", pal["hill2"], shade=(0.85, 0.93, 1.0))
     LEAF = toon("Leaf", pal["leaf"], shade=(0.6, 0.82, 1.0)); LEAF_FAR = toon("LeafFar", pal["leaf_far"], shade=(0.8, 0.9, 1.0))
     BARK = toon("Bark", pal["bark"]); ROCK = toon("Rock", pal["rock"]); GRASS = toon("Grass", pal["grass"], shade=(0.62, 0.84, 1.0))
-    round_trees = VAR == "meadow"
+    round_trees = VAR in ("meadow", "town")
     g = mesh("primitive_grid_add", (0, 30, 0), (1, 1, 1), SAND, "ground", x_subdivisions=360, y_subdivisions=200, size=320)
     displace(g, 0.6, 6.0, 1)
     for i in range(5):
@@ -119,6 +124,7 @@ def outdoor():
                  leaf, col, subdivisions=2)
 
     for (x, y, s) in [(-34, 60, 1.6), (26, 72, 1.9), (55, 66, 1.4), (-60, 80, 1.7), (5, 95, 1.5), (-17, 24, 1.15), (19, 30, 1.25)]:
+        if VAR == "town" and y < 40: continue
         tree(x, y, s, "mid", LEAF)
     for (x, y, s) in [(-80, 140, 2.2), (70, 135, 2.0), (-10, 150, 1.8)]:
         tree(x, y, s, "far", LEAF_FAR)
@@ -139,6 +145,7 @@ def outdoor():
     for (x, y, s_) in [(-150, 150, 2.1), (140, 145, 2.3), (-200, 170, 1.9), (200, 165, 2.0)]:
         tree(x, y, s_, "far", LEAF_FAR)
     for (x, y, s_) in [(-62, 50, 1.5), (68, 58, 1.7), (-95, 75, 1.6), (100, 85, 1.5), (-45, 34, 1.2), (44, 38, 1.3)]:
+        if VAR == "town" and y < 40: continue
         tree(x, y, s_, "mid", LEAF)
     for i in range(6):
         mesh("primitive_uv_sphere_add", (rx.choice([-1, 1]) * rx.uniform(50, 110), rx.uniform(25, 50), -3.2),
@@ -165,6 +172,67 @@ def outdoor():
             mesh("primitive_cube_add", (i * 2.4, 16, 0.55), (0.09, 0.09, 0.6), WOOD, "mid")
         for z in (0.45, 0.9):
             mesh("primitive_cube_add", (0, 16, z), (34, 0.05, 0.07), WOOD, "mid")
+    if VAR == "town":        # storybook village: timber-framed cottages, a church with a spire, a low stone wall
+        PL = [toon("Pl%d" % i, c_, shade=(0.80, 0.92, 1.0)) for i, c_ in
+              enumerate([(0.98, 0.94, 0.84), (0.99, 0.86, 0.68), (0.93, 0.90, 0.82), (0.97, 0.80, 0.74)])]
+        BEAM = toon("Beam", (0.38, 0.25, 0.17)); STONE = toon("Stone", (0.76, 0.74, 0.70), shade=(0.78, 0.92, 1.0))
+        RF = [toon("Rf%d" % i, c_, shade=(0.66, 0.86, 1.0)) for i, c_ in
+              enumerate([(0.80, 0.34, 0.24), (0.58, 0.38, 0.30), (0.42, 0.46, 0.58), (0.86, 0.56, 0.26)])]
+        GLASS = toon("Glass", (0.99, 0.88, 0.50), shade=(1.0, 1.0, 1.0)); DOOR = toon("Door", (0.30, 0.50, 0.64))
+        rt = random.Random(5)
+
+        def roof(x, y, z0, w, d, h, mat, wall=None):
+            """Pitched roof along x: two sloped slabs (eaves overhang) over a triangular gable wall in the wall colour."""
+            if wall is not None:
+                # Blender's 3-vertex cylinder starts at local +Y: rot (90, 0, 90) maps x->y, y->z (apex up), z->x (ridge)
+                mesh("primitive_cylinder_add", (x, y, z0 + h / 3), (d / 1.732, h / 1.5, w / 2), wall, "village",
+                     rot=(math.radians(90), 0, math.radians(90)), vertices=3)
+            run = d / 2 * 1.16; L = math.hypot(run, h * 1.04); a = math.atan2(h * 1.04, run)
+            for sgn in (-1, 1):
+                mesh("primitive_cube_add", (x, y + sgn * run / 2, z0 + h * 1.04 / 2 - 0.05), (w / 2 * 1.07, L / 2, 0.09), mat, "village",
+                     rot=(-sgn * a, 0, 0))
+
+        def cottage(x, y, w, d, hb, k):
+            mesh("primitive_cube_add", (x, y, hb / 2), (w / 2, d / 2, hb / 2), PL[k % 4], "village")
+            roof(x, y, hb, w, d, 0.55 * d + 0.4, RF[k % 4], wall=PL[k % 4])
+            fy = y - d / 2 - 0.04
+            for bx in (-w / 2 + 0.12, w / 2 - 0.12) + ((0.0,) if w > 4.2 else ()):
+                mesh("primitive_cube_add", (x + bx, fy, hb / 2), (0.12, 0.05, hb / 2), BEAM, "village")
+            mesh("primitive_cube_add", (x, fy, hb * 0.52), (w / 2, 0.05, 0.10), BEAM, "village")
+            mesh("primitive_cube_add", (x, fy, hb - 0.08), (w / 2, 0.05, 0.10), BEAM, "village")
+            for sgn in (-1, 1):            # braces
+                mesh("primitive_cube_add", (x + sgn * w * 0.30, fy - 0.01, hb * 0.76), (0.09, 0.04, hb * 0.27), BEAM, "village",
+                     rot=(0, sgn * math.radians(38), 0))
+            mesh("primitive_cube_add", (x - w * 0.22, fy - 0.05, hb * 0.24), (0.42, 0.05, hb * 0.24), DOOR, "village")
+            for (wx, wz) in ((w * 0.20, hb * 0.27), (-w * 0.26, hb * 0.76), (w * 0.12, hb * 0.76)):
+                mesh("primitive_cube_add", (x + wx, fy - 0.05, wz), (0.36, 0.05, 0.32), GLASS, "village")
+                mesh("primitive_cube_add", (x + wx, fy - 0.08, wz), (0.40, 0.03, 0.04), BEAM, "village")
+            if rt.random() < 0.8:          # chimney
+                mesh("primitive_cube_add", (x + w * rt.uniform(0.15, 0.32) * rt.choice([-1, 1]), y + d * 0.15, hb + 0.55 * d + 0.3),
+                     (0.32, 0.32, 0.9), STONE, "village")
+
+        k = 0
+        for (x, y, w, d, hb) in [(-24, 29, 5.2, 4.2, 3.4), (-18, 32, 4.4, 4.0, 4.0), (-11.5, 30, 5.0, 4.4, 3.2),
+                                 (12.5, 31, 4.8, 4.2, 3.6), (18.5, 33, 5.4, 4.4, 3.0), (25, 30, 4.6, 4.0, 3.8),
+                                 (-36, 38, 5.6, 4.4, 3.6), (36, 40, 5.6, 4.6, 3.4), (-48, 46, 5.0, 4.2, 3.2), (48, 48, 5.2, 4.4, 3.6)]:
+            cottage(x, y, w, d, hb, k); k += 1
+        # the church: nave + square tower + spire, just right of centre behind the cottages
+        cx, cy = 4, 52
+        mesh("primitive_cube_add", (cx - 6, cy + 2, 3.0), (6.0, 3.0, 3.0), STONE, "village")
+        roof(cx - 6, cy + 2, 6.0, 12.0, 6.0, 3.0, RF[2], wall=STONE)
+        for wx in (-10.0, -7.4, -4.8, -2.2):
+            mesh("primitive_cube_add", (cx + wx, cy - 1.05, 3.4), (0.45, 0.06, 1.0), GLASS, "village")
+        mesh("primitive_cube_add", (cx + 1.2, cy - 2.25, 1.1), (0.75, 0.06, 1.1), DOOR, "village")
+        mesh("primitive_cube_add", (cx + 1.2, cy, 6.5), (2.2, 2.2, 6.5), STONE, "village")
+        for zz in (9.0, 11.4):
+            mesh("primitive_cube_add", (cx + 1.2, cy - 2.25, zz), (0.5, 0.05, 0.7), BEAM, "village")
+        mesh("primitive_cone_add", (cx + 1.2, cy, 13.0 + 3.6), (3.0, 3.0, 3.6), RF[2], "village", vertices=4,
+             rot=(0, 0, math.radians(45)))
+        mesh("primitive_cylinder_add", (cx + 1.2, cy - 2.3, 7.4), (1.0, 1.0, 0.05), PL[0], "village", vertices=24,
+             rot=(math.radians(90), 0, 0))     # clock face
+        # a low dry-stone wall across the middle distance
+        for i in range(-20, 21):
+            mesh("primitive_cube_add", (i * 1.6, 13 + 0.15 * math.sin(i), 0.35), (0.78, 0.35, 0.35 + 0.05 * (i % 3)), STONE, "village")
     world_sky(pal["sky"]); sun(*pal["sun"])
 
 # ---------------------------------------------------------------- living room
@@ -222,6 +290,7 @@ sc.view_settings.view_transform = "Standard"
 try: sc.eevee.taa_render_samples = 16
 except Exception: pass
 sc.render.resolution_x, sc.render.resolution_y = 3840, 1440
+sc.render.resolution_percentage = int(os.environ.get("IZ_SET_PCT", "100"))
 sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"; sc.render.line_thickness = 2.2
 vl = bpy.context.view_layer
 ls = vl.freestyle_settings.linesets[0] if vl.freestyle_settings.linesets else vl.freestyle_settings.linesets.new("L")
@@ -233,7 +302,7 @@ def only(layer):
     for n, c in cols.items():
         for o in c.objects:
             o.hide_render = False
-            o.visible_camera = (n == layer)        # hidden objects still cast shadows onto this layer
+            o.visible_camera = (n == layer) or (n == "village" and layer == "ground")   # hidden objects still cast shadows
     sc.render.film_transparent = layer != "sky"
 
 os.makedirs(OUT, exist_ok=True)
@@ -243,7 +312,8 @@ for layer in ("sky", "far", "mid", "ground", "front"):
             for o in c.objects: o.visible_camera = False
         sc.render.film_transparent = False; sc.render.use_freestyle = False
     else:
-        only(layer); sc.render.use_freestyle = layer not in ("ground",); ls.collection = cols[layer]
+        vil = layer == "ground" and "village" in cols
+        only(layer); sc.render.use_freestyle = layer not in ("ground",) or vil; ls.collection = cols["village" if vil else layer]
     sc.render.filepath = os.path.join(OUT, layer + ".png")
     bpy.ops.render.render(write_still=True)
     print("LAYER", VAR, layer, flush=True)

@@ -1473,7 +1473,7 @@ def saying_card(c, s):
     a = ease(prog(s.t, card["t0"], card["t0"] + 0.3)) * (1 - ease(prog(s.t, guess["t1"] - 0.1, guess["t1"] + 0.3)))
     k = back(prog(s.t, card["t0"], card["t0"] + 0.4))
     c.save(); c.translate(W / 2, 170); c.scale(k, k); c.translate(-W / 2, -170)
-    lab = "SAYING #%d" % seg["n"]
+    lab = "%s #%d" % (ITEM_WORD, seg["n"])
     c.select_font_face("Anton"); c.set_font_size(46); ext = c.text_extents(lab)
     rrect(c, W / 2 - ext.x_advance / 2 - 30, 50, ext.x_advance + 60, 70, 22); c.set_source_rgba(*IZ.CREST, a); c.fill_preserve()
     c.set_source_rgba(*INK, a); c.set_line_width(6); c.stroke()
@@ -1502,7 +1502,7 @@ def progress_pill(c, s):
     seg = s.seg
     if not seg.get("n") or s.t < B_(s, "guess")["t1"]: return
     a = ease(prog(s.t, B_(s, "guess")["t1"], B_(s, "guess")["t1"] + 0.4)) * (1 - ease(prog(s.t, seg["dur"] - 1.0, seg["dur"] - 0.6)))
-    nq = len(QUIZ); txt = "SAYING %d / %d" % (seg["n"], nq)
+    nq = len(QUIZ); txt = "%s %d / %d" % (ITEM_WORD, seg["n"], nq)
     c.select_font_face("Anton"); c.set_font_size(34); ext = c.text_extents(txt)
     x1 = W - 40; w = ext.x_advance + 44
     rrect(c, x1 - w, 34, w, 58, 20); c.set_source_rgba(1, 1, 1, 0.85 * a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
@@ -1650,6 +1650,7 @@ def stills(times):
 
 # ================================================================== per-film hooks (a new film overrides these)
 TITLE_TEXT = "IS IT TRUE?"
+ITEM_WORD = "SAYING"              # "SAYING #n" on each card + the progress pill
 CARD_LABELS = ("TRUE", "MYTH")     # the two guess buttons on each saying card
 END_SUB = "Which saying surprised you most?"
 BOARD_END = "dive_again"           # the act that clears the scoreboard

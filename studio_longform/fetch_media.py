@@ -409,6 +409,7 @@ PINNED = {
     "yellowstone biscuit basin boardwalk damage": {"file": "Biscuit Basin Hydrothermal Explosion- post explosion (53879136930).jpg", "creator": "Yellowstone National Park (NPS)", "license": "Public domain", "license_url": ""},
     "yellowstone biscuit basin after explosion": {"file": "Biscuit Basin Hydrothermal Explosion- post explosion (53877823532).jpg", "creator": "Yellowstone National Park (NPS)", "license": "Public domain", "license_url": ""},
     "yellowstone old faithful sunset": {"file": "Sunset eruption of Old Faithful (33756993516).jpg", "creator": "Yellowstone National Park (NPS)", "license": "Public domain", "license_url": ""},
+    "yellowstone lake geneva storm": {"file": "François Diday, Orage sur le Léman, 1839.tif", "creator": "François Diday (1839)", "license": "Public domain", "license_url": ""},
 }
 
 def _box(b, box):

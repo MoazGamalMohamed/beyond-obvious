@@ -80,6 +80,12 @@ CLIPS = {
     "plants":   dict(file="File:Lentil sprouting Haft-sin time lapse (short).webm"),
     "wheat":    dict(file="File:Harvest (20180715-FPAC-KLS-0001).webm"),
     "river":    dict(file="File:Wallowa River (34433117525).webm"),
+    # real cardiac MRI blood-flow (Lund, BMC Medical Imaging 2011, CC BY 2.0) - crops keep out the burned-in
+    # time code (top-left), velocity legend (bottom-left) and lab caption (bottom)
+    "heart":     dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="640:360:100:120"),
+    "heartflow": dict(file="File:Volume-Tracking-A-new-method-for-quantitative-assessment-and-visualization-of-intracardiac-blood-1471-2342-11-10-S3.ogv", crop="640:360:800:150"),
+    # real diffusion-MRI whole-brain network (PLoS ONE 2007, CC BY)
+    "brainnet":  dict(file="File:Mapping-Human-Whole-Brain-Structural-Networks-with-Diffusion-MRI-pone.0000597.s005.ogv", crop="1000:562:0:219"),
 }
 
 
@@ -202,14 +208,14 @@ SCRIPT = [
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "Then there's the heart. For a long time, biologists believed heart muscle cells were never replaced either. The bomb clock showed they are. Just very, very slowly.",
-      cap="Heart muscle: renewed, very slowly", imgs=["clip:heart@1"]),
+      cap="Heart muscle: renewed, very slowly", imgs=["clip:heart@0*0.5"]),
     S("million", "equation",
       "At twenty-five, about one percent of your heart muscle cells are replaced each year. By seventy-five, it's less than half a percent. Over a whole life, fewer than half of them are ever exchanged.",
       tex=r"$\text{age }25:\ \approx 1\%\ \text{a year} \quad\longrightarrow\quad \text{age }75:\ \approx 0.45\%\ \text{a year}$",
-      sub="fewer than half your heart cells are ever replaced", eqw=1600, imgs=["clip:heart@6"]),
+      sub="fewer than half your heart cells are ever replaced", eqw=1600, imgs=["clip:heartflow@0*0.5"]),
     S("million", "shot",
       "So the heart beating in your chest right now is mostly the heart you were born with.",
-      imgs=["clip:heart@10"]),
+      imgs=["clip:heart@2*0.6"]),
     S("million", "shot",
       "Your bones sit in the middle. Old bone is dissolved and new bone laid down all the time, and the whole skeleton is rebuilt roughly every ten years.",
       cap="Skeleton: rebuilt about every 10 years", imgs=["human skeleton x-ray"]),
@@ -218,7 +224,7 @@ SCRIPT = [
       cap="Hippocampus: ~700 new neurons a day?", imgs=["clip:neurons@6*0.6"]),
     S("million", "shot",
       "Other labs have looked for those new neurons and found very few, so scientists are still arguing about this one. It's a live question, and it matters for memory, ageing and disease.",
-      imgs=["brain mri scan"]),
+      imgs=["clip:brainnet@0*0.8"]),
     S("million", "shot",
       "Put it all together and the picture isn't one body renewed on a seven-year timer. It's a crowd of cells, living on completely different clocks.",
       viz="lifespans"),
