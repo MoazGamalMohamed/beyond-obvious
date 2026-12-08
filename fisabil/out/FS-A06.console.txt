@@ -1,8 +1,17 @@
 [FS-A06] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35925.52it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31157.64it/s]
+   rescore line 5: 0 -> 1 [('voice', ["voice drift 0.97-1.55 s at 146 Hz = 0.72x Mariam's normal pitch (sounds like another, deeper speaker)"])]
+[FS-A06] re-voicing only lines [5]
+  $ fisabil_vo.py FS-A06 8 5
+   line 0 E: vowels OK | words 0.037 | lively 17.0 | 1.94s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 1.45s
+   line 2 E: vowels OK | words 0.0 | lively 19.5 | 1.82s
+   line 3 P: vowels OK | words 0.075 | lively 15.8 | 3.17s
+   line 4 P: vowels OK | words 0.041 | lively 15.1 | 4.04s
+   line 5 E: vowels OK | words 0.021 | lively 19.8 | 3.2s
   $ fs_words.py FS-A06
   $ fs_story.py FS-A06 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/FS-A06.mp4
   $ fs_story.py FS-A06 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/cover.png
   $ fs_story.py FS-A06 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A06/qa_sheet.png
-[FS-A06] QA: 17.9s, -14.5 LUFS
-[FS-A06] done in 6.5 min
+[FS-A06] QA: 17.6s, -14.6 LUFS
+[FS-A06] done in 11.2 min
