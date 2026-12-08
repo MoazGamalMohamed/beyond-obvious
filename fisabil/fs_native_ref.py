@@ -4,7 +4,10 @@
 
   python -I fs_native_ref.py ingest REC1.m4a [REC2.m4a ...]   # any format ffmpeg reads; a file named after a
                                                               # short (A07.m4a, FS-B12 part2.mp3) starts there
+  python -I fs_native_ref.py transcribe REC.ogg K N           # GitHub shard K of N: hear its share of the pieces
+  python -I fs_native_ref.py assemble REC.ogg                 # match the shards' pieces to the lines + analyse
   python -I fs_native_ref.py status                           # how many lines of each short have a reference
+(.github/workflows/fisabil_native.yml runs transcribe x N + assemble when fisabil/native/job.json changes)
 
 How a recording becomes per-line references:
  1 ffmpeg -> 16 kHz mono; split at every silence >= SPLIT s (he leaves ~2 s between lines, ~4 s between shorts)
@@ -142,7 +145,38 @@ def match(lines, heard, start):
     return got
 
 
-def analyse(wm, code, i, text, a, sr=16000):
+def align_last(script, heard):
+    """fs_words.align_words, but when moaz repeats a word or a phrase the LAST repetition is the reference (moaz,
+    Dec 8: "if i repeated a word, take the last one"): equal-cost paths are broken toward later heard words.
+    Returns (times per script word or None, matched heard indexes)."""
+    from fs_words import fold, _lev
+    n, m = len(script), len(heard)
+    fs = [fold(w) for w in script]; fh = [fold(h[0]) for h in heard]
+    cost = lambda i, j: _lev(fs[i], fh[j]) / max(1, len(fs[i]), len(fh[j])) - 1e-4 * j
+    INF = 1e9; D = [[INF] * (m + 1) for _ in range(n + 1)]; B = [[None] * (m + 1) for _ in range(n + 1)]; D[0][0] = 0
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if i and D[i - 1][j] + 0.7 < D[i][j]:
+                D[i][j] = D[i - 1][j] + 0.7; B[i][j] = "d"
+            if j and D[i][j - 1] + 0.7 < D[i][j]:
+                D[i][j] = D[i][j - 1] + 0.7; B[i][j] = "i"
+            if i and j and D[i - 1][j - 1] + cost(i - 1, j - 1) < D[i][j]:
+                D[i][j] = D[i - 1][j - 1] + cost(i - 1, j - 1); B[i][j] = "s"
+    i, j, times, used = n, m, [None] * n, set()
+    while i or j:
+        b = B[i][j]
+        if b == "s":
+            if cost(i - 1, j - 1) < 0.75:
+                times[i - 1] = (heard[j - 1][1], heard[j - 1][2]); used.add(j - 1)
+            i -= 1; j -= 1
+        elif b == "d":
+            i -= 1
+        else:
+            j -= 1
+    return times, used
+
+
+def analyse(wm, code, i, text, a, sr=16000, hw=None):
     """one line of moaz's reading -> reference entry (audio saved under native/<code>/)."""
     from fs_words import script_words, align_words, fill
     from phonemes import phones_timed
@@ -151,9 +185,17 @@ def analyse(wm, code, i, text, a, sr=16000):
     rel = os.path.join(os.path.relpath(NR.DIR, HERE), code, f"L{i:02d}.flac")
     sf.write(os.path.join(HERE, rel), a, sr)
     wav = os.path.join(d, f"L{i:02d}.wav"); sf.write(wav, a, sr)          # phonemes need a wav path (cached)
-    heard, hw = hear(wm, a)
+    if hw is None:
+        heard, hw = hear(wm, a)
+    else:
+        heard = " ".join(w for w, _a, _b in hw)
     sw = script_words(text)
-    tms = fill(sw, align_words(sw, hw), 0.02, len(a) / sr - 0.05)
+    al, used = align_last(sw, hw)
+    tms = fill(sw, al, 0.02, len(a) / sr - 0.05)
+    from fs_words import fold
+    sf_ = {fold(w) for w in sw}
+    extra = [w for k, (w, _a, _b) in enumerate(hw) if k not in used and fold(w)]
+    comments = [w for w in extra if fold(w) not in sf_ and not any(fold(w) and fold(w) in x or x in fold(w) for x in sf_ if len(x) > 2)]
     words = [[w, round(t0, 3), round(t1, 3)] for w, (t0, t1) in zip(sw, tms)]
     import fs_prosody as P
     fr, thr = envelope(a, sr)
@@ -167,7 +209,7 @@ def analyse(wm, code, i, text, a, sr=16000):
     return {"code": code, "i": i, "text": text, "targets": tg, "file": rel, "heard": heard,
             "score": round(FT.wscore(text, heard), 3), "words": words, "gaps": gaps,
             "phones": [[p, round(t, 3)] for p, t in ph], "flags": [[wi, why] for wi, _pos, why in tr],
-            "version": NR.VERSION}
+            "extra": extra, "comment_words": comments, "version": NR.VERSION}
 
 
 def ingest(paths):
@@ -195,6 +237,84 @@ def ingest(paths):
     status()
 
 
+def _shards(pcs, n):
+    """contiguous piece ranges of about equal audio time"""
+    tot = sum(b - a for a, b in pcs); out, cur, acc = [], [], 0.0
+    for k, (a, b) in enumerate(pcs):
+        cur.append(k); acc += b - a
+        if acc >= tot / n * (len(out) + 1) and len(out) < n - 1:
+            out.append(cur); cur = []
+    out.append(cur)
+    return out
+
+
+def transcribe(path, k, n):
+    a = load16k(path); pcs = pieces(a)
+    wm = FT.load_listener()
+    mine = _shards(pcs, n)[k]
+    res = []
+    for q in mine:
+        t0, t1 = pcs[q]
+        text, words = hear(wm, a[int(t0 * 16000):int(t1 * 16000)])
+        res.append({"q": q, "t0": t0, "t1": t1, "text": text, "words": [[w, round(x + t0, 3), round(y + t0, 3)] for w, x, y in words]})
+        print(f"piece {q} {t0:.1f}-{t1:.1f}: {text}", flush=True)
+    os.makedirs(os.path.join(NR.DIR, "work"), exist_ok=True)
+    out = os.path.join(NR.DIR, "work", f"{os.path.basename(path)}.s{k}.json")
+    json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False)
+    print("->", out, len(res), "pieces")
+
+
+def assemble(path, work=None):
+    """all shards' pieces -> lines (in order) -> per-line references; pieces that are no line (moaz's remarks about a
+    word, false starts) are heard again with language detection and listed in native/report.json for review."""
+    import glob
+    work = work or os.path.join(NR.DIR, "work")
+    got_p = {}
+    for f in glob.glob(os.path.join(work, f"{os.path.basename(path)}.s*.json")):
+        for r in json.load(open(f, encoding="utf-8")):
+            got_p[r["q"]] = r
+    a = load16k(path); pcs = pieces(a)
+    assert len(got_p) == len(pcs), f"shards cover {len(got_p)} of {len(pcs)} pieces"
+    P = [got_p[q] for q in range(len(pcs))]
+    lines = expected()
+    st = start_index(path, lines)
+    got = match(lines, [p["text"] for p in P], st)
+    idx = json.load(open(NR.INDEX, encoding="utf-8")) if os.path.exists(NR.INDEX) else {"lines": {}}
+    wm = None
+    for li, (p0, p1, s) in sorted(got.items()):
+        code, i, text = lines[li]
+        t0, t1 = P[p0]["t0"], P[p1]["t1"]
+        hw = [(w, x - t0, y - t0) for q in range(p0, p1 + 1) for w, x, y in P[q]["words"]]
+        e = analyse(wm, code, i, text, a[int(t0 * 16000):int(t1 * 16000)], hw=hw)
+        e["src"] = [os.path.basename(path), round(t0, 2), round(t1, 2)]
+        e["at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        idx["lines"][f"{code}:{i}"] = e
+        if e["comment_words"]:
+            print(f"  {code} L{i}: extra words {e['comment_words']}")
+    json.dump(idx, open(NR.INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    used = {q for a_, b_, _s in got.values() for q in range(a_, b_ + 1)}
+    after = {}
+    for li, (p0, p1, _s) in got.items():
+        after[p1] = lines[li][:2]
+    rep = {"unmatched_pieces": [], "missing_lines": [], "comments": []}
+    wm2 = None
+    for q, p in enumerate(P):
+        if q in used:
+            continue
+        prev = max((k for k in after if k < q), default=None)
+        wm2 = wm2 or FT.load_listener()
+        segs, info = wm2.transcribe(a[int(p["t0"] * 16000):int(p["t1"] * 16000)], beam_size=5)
+        rep["unmatched_pieces"].append({"q": q, "t0": p["t0"], "t1": p["t1"], "ar": p["text"],
+                                        "auto": " ".join(x.text.strip() for x in segs), "lang": info.language,
+                                        "after_line": after.get(prev)})
+    have = {li for li in got}
+    rep["missing_lines"] = [lines[li][:2] + (lines[li][2],) for li in range(st, len(lines)) if li not in have]
+    rep["comments"] = [[e["code"], e["i"], e["comment_words"]] for e in idx["lines"].values() if e.get("comment_words")]
+    json.dump(rep, open(os.path.join(NR.DIR, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"matched {len(got)} lines; unmatched pieces {len(rep['unmatched_pieces'])}; missing lines {len(rep['missing_lines'])}")
+    status()
+
+
 def status():
     lines = expected()
     idx = json.load(open(NR.INDEX, encoding="utf-8")) if os.path.exists(NR.INDEX) else {"lines": {}}
@@ -216,5 +336,9 @@ def status():
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "ingest":
         ingest(sys.argv[2:])
+    elif len(sys.argv) > 4 and sys.argv[1] == "transcribe":
+        transcribe(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    elif len(sys.argv) > 2 and sys.argv[1] == "assemble":
+        assemble(sys.argv[2])
     else:
         status()
