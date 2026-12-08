@@ -1,11 +1,12 @@
+  [FS-A05] line 1: slip-prone word 'العطش' (failed 65% of 40 takes) - consider rewording
   [FS-A05] line 4: slip-prone word 'تشربي' (failed 75% of 24 takes) - consider rewording
   [FS-A05] line 5: slip-prone word 'العطش' (failed 65% of 40 takes) - consider rewording
 [FS-A05] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25528.40it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26384.36it/s]
 [FS-A05] re-voicing only lines [1]
   $ fisabil_vo.py FS-A05 8 1
    line 0 E: vowels OK | words 0.029 | lively 16.3 | 2.39s
-   line 1 P: vowels [[2, 'هَتِعْطَشِي', ['I->A (unclear)']]] | words 0.261 | lively 18.2 | 2.01s
+   line 1 P: vowels [[2, 'العَطَش', ['dropped A*']]] | words 0.0 | lively 16.4 | 2.02s
    line 2 E: vowels OK | words 0.083 | lively 20.3 | 1.96s
    line 3 P: vowels OK | words 0.0 | lively 15.2 | 4.37s
    line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.73s
@@ -13,7 +14,7 @@
 [FS-A05] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A05 8 1
    line 0 E: vowels OK | words 0.029 | lively 16.3 | 2.39s
-   line 1 P: vowels [[2, 'هَتِعْطَشِي', ['I->O (unclear)', 'A->U', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.111 | lively 16.0 | 2.04s
+   line 1 P: vowels [[2, 'العَطَش', ['dropped A*']]] | words 0.0 | lively 18.9 | 2.03s
    line 2 E: vowels OK | words 0.083 | lively 20.3 | 1.96s
    line 3 P: vowels OK | words 0.0 | lively 15.2 | 4.37s
    line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.73s
@@ -21,7 +22,7 @@
 [FS-A05] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A05 8 1
    line 0 E: vowels OK | words 0.029 | lively 16.3 | 2.39s
-   line 1 P: vowels [[2, 'هَتِعْطَشِي', ['dropped I*']], [3, 'أَكْتَر', ['dropped A*']]] | words 0.056 | lively 18.4 | 2.04s
+   line 1 P: vowels [[2, 'العَطَش', ['dropped A*']]] | words 0.0 | lively 17.0 | 2.04s
    line 2 E: vowels OK | words 0.083 | lively 20.3 | 1.96s
    line 3 P: vowels OK | words 0.0 | lively 15.2 | 4.37s
    line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.73s
