@@ -536,8 +536,153 @@ def shot_nucleus():
     co.data.dof.focus_object = tgt
 
 
+def _sponge_mesh(x0, x1, y0, y1, z0, z1, vox, seed, tunnel):
+    """Porous foam from a 3D noise field (geometry nodes: Volume Cube -> Volume to Mesh), with a clear tunnel
+    for the camera carved along the y axis (tunnel(y) -> (x, z) centre)."""
+    bpy.ops.mesh.primitive_plane_add(size=0.1); o = bpy.context.active_object
+    ng = bpy.data.node_groups.new("sponge", "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    n, l = ng.nodes, ng.links
+    out = n.new("NodeGroupOutput"); pos = n.new("GeometryNodeInputPosition")
+    # big rounded holes (two voronoi scales -> Swiss-cheese cellulose look) + a little noise for irregular walls
+    vb = n.new("ShaderNodeTexVoronoi"); vb.feature = "F1"; vb.inputs["Scale"].default_value = 0.55; vb.inputs["Randomness"].default_value = 1.0
+    vs = n.new("ShaderNodeTexVoronoi"); vs.feature = "F1"; vs.inputs["Scale"].default_value = 1.35; vs.inputs["Randomness"].default_value = 1.0
+    nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 3.0
+    off = n.new("ShaderNodeVectorMath"); off.operation = "ADD"; off.inputs[1].default_value = (seed * 7.1, seed * 3.3, seed * 1.7)
+    l.new(pos.outputs[0], off.inputs[0])
+    for t in (vb, vs, nz):
+        l.new(off.outputs[0], t.inputs["Vector"])
+    a = n.new("ShaderNodeMath"); a.operation = "MULTIPLY"; a.inputs[1].default_value = 1.0 / 0.55
+    l.new(vb.outputs["Distance"], a.inputs[0])                   # distance in world units (approx)
+    b = n.new("ShaderNodeMath"); b.operation = "MULTIPLY"; b.inputs[1].default_value = 1.0 / 1.35
+    l.new(vs.outputs["Distance"], b.inputs[0])
+    mn = n.new("ShaderNodeMath"); mn.operation = "SMOOTH_MIN"; mn.inputs[2].default_value = 0.15
+    l.new(a.outputs[0], mn.inputs[0]); l.new(b.outputs[0], mn.inputs[1])
+    nn = n.new("ShaderNodeMath"); nn.operation = "MULTIPLY_ADD"; nn.inputs[1].default_value = 0.35; nn.inputs[2].default_value = -0.17
+    l.new(nz.outputs["Fac"], nn.inputs[0])
+    d = n.new("ShaderNodeMath"); d.operation = "ADD"; l.new(mn.outputs[0], d.inputs[0]); l.new(nn.outputs[0], d.inputs[1])
+    # tunnel: distance from the camera line (x = tx(y), z = tz(y)); tunnel radius ~ tunnel["r"]
+    sep = n.new("ShaderNodeSeparateXYZ"); l.new(pos.outputs[0], sep.inputs[0])
+    sx = n.new("ShaderNodeMath"); sx.operation = "SINE"; mx = n.new("ShaderNodeMath"); mx.operation = "MULTIPLY"; mx.inputs[1].default_value = tunnel["fx"]
+    l.new(sep.outputs["Y"], mx.inputs[0]); l.new(mx.outputs[0], sx.inputs[0])
+    ax = n.new("ShaderNodeMath"); ax.operation = "MULTIPLY"; ax.inputs[1].default_value = tunnel["ax"]; l.new(sx.outputs[0], ax.inputs[0])
+    dx = n.new("ShaderNodeMath"); dx.operation = "SUBTRACT"; l.new(sep.outputs["X"], dx.inputs[0]); l.new(ax.outputs[0], dx.inputs[1])
+    sz = n.new("ShaderNodeMath"); sz.operation = "COSINE"; mz = n.new("ShaderNodeMath"); mz.operation = "MULTIPLY"; mz.inputs[1].default_value = tunnel["fz"]
+    l.new(sep.outputs["Y"], mz.inputs[0]); l.new(mz.outputs[0], sz.inputs[0])
+    az = n.new("ShaderNodeMath"); az.operation = "MULTIPLY"; az.inputs[1].default_value = tunnel["az"]; l.new(sz.outputs[0], az.inputs[0])
+    dz = n.new("ShaderNodeMath"); dz.operation = "SUBTRACT"; l.new(sep.outputs["Z"], dz.inputs[0]); l.new(az.outputs[0], dz.inputs[1])
+    cmb = n.new("ShaderNodeCombineXYZ"); l.new(dx.outputs[0], cmb.inputs["X"]); l.new(dz.outputs[0], cmb.inputs["Z"])
+    ln = n.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; l.new(cmb.outputs[0], ln.inputs[0])
+    mr = n.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = tunnel["r"]; mr.inputs["From Max"].default_value = tunnel["r"] + 0.6
+    mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; mr.clamp = True
+    l.new(ln.outputs["Value"], mr.inputs["Value"])
+    ad = n.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = -1.2
+    l.new(mr.outputs["Result"], ad.inputs[0]); l.new(d.outputs[0], ad.inputs[2])
+    # holes around the voronoi points, solid foam between them: density = field - hole radius (minus the tunnel)
+    den = n.new("ShaderNodeMath"); den.operation = "SUBTRACT"; den.inputs[1].default_value = float(cfg.get("hole", 0.55))
+    l.new(ad.outputs[0], den.inputs[0])
+    vc = n.new("GeometryNodeVolumeCube")
+    l.new(den.outputs[0], vc.inputs["Density"])
+    vc.inputs["Background"].default_value = -1.0
+    vc.inputs["Min"].default_value = (x0, y0, z0); vc.inputs["Max"].default_value = (x1, y1, z1)
+    vc.inputs["Resolution X"].default_value = int((x1 - x0) / vox); vc.inputs["Resolution Y"].default_value = int((y1 - y0) / vox)
+    vc.inputs["Resolution Z"].default_value = int((z1 - z0) / vox)
+    vm = n.new("GeometryNodeVolumeToMesh"); vm.inputs["Threshold"].default_value = 0.0
+    l.new(vc.outputs[0], vm.inputs["Volume"])
+    l.new(vm.outputs[0], out.inputs[0])
+    md = o.modifiers.new("gn", "NODES"); md.node_group = ng
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.modifier_apply(modifier=md.name)
+    bpy.ops.object.shade_smooth()
+    return o
+
+
+def _bmat_sponge():
+    """Kitchen-sponge yellow, soft, with darker grime blotches (noise) where food and water collect."""
+    m = mat("sponge", (0.95, 0.68, 0.16), rough=0.42)
+    t = m.node_tree; b = t.nodes.get("Principled BSDF")
+    nz = t.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 4.0
+    cr = t.nodes.new("ShaderNodeValToRGB"); e0, e1 = cr.color_ramp.elements
+    e0.position, e0.color = 0.42, (1.0, 0.72, 0.12, 1)
+    e1.position, e1.color = 0.72, (0.45, 0.30, 0.10, 1)
+    t.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); t.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def shot_sponge():
+    """Inside a used kitchen sponge: the camera drifts down a pore past walls crusted with colonies of
+    short rod-shaped and paired bacteria (Acinetobacter / Moraxella-like), a few cells floating in the film."""
+    world((0.010, 0.006, 0.003), 0.5)
+    tun = {"fx": 0.23, "ax": 0.55, "fz": 0.19, "az": 0.35, "r": 0.75}
+    tx = lambda y: tun["ax"] * math.sin(tun["fx"] * y)
+    tz = lambda y: tun["az"] * math.cos(tun["fz"] * y)
+    sp = _sponge_mesh(-3.2, 3.2, -11.0, 9.0, -2.6, 2.6, float(cfg.get("vox", 0.055)), cfg.get("seed", 3), tun)
+    ms = _bmat_sponge()
+    if len(sp.data.materials):                      # Volume to Mesh leaves an empty slot 0
+        for i in range(len(sp.data.materials)):
+            sp.data.materials[i] = ms
+    else:
+        sp.data.materials.append(ms)
+    # bacteria colonies on the walls near the camera's path
+    me = sp.data; me.calc_loop_triangles() if hasattr(me, "calc_loop_triangles") else None
+    polys = [p for p in me.polygons if abs(p.center.x - tx(p.center.y)) < 2.2 and abs(p.center.z - tz(p.center.y)) < 1.8
+             and -9.5 < p.center.y < 7.5]
+    R.shuffle(polys)
+    cols = [((0.20, 0.85, 0.62), (0.10, 0.75, 0.50)), ((0.45, 0.80, 0.25), (0.35, 0.70, 0.15)), ((0.25, 0.70, 0.95), (0.15, 0.55, 0.90))]
+    mats = [mat("bac%d" % i, c, emit=e, strength=0.35, rough=0.35, sss=0.6) for i, (c, e) in enumerate(cols)]
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=16, ring_count=8); proto = bpy.context.active_object
+    bpy.ops.object.shade_smooth(); rod = proto.data; bpy.data.objects.remove(proto)
+    rods = [rod.copy() for _ in mats]
+    for r_, m_ in zip(rods, mats):
+        r_.materials.append(m_)
+    hub = bpy.data.objects.new("bac", None); sc.collection.objects.link(hub)
+    ncol = int(cfg.get("colonies", 140))
+    for p in polys[:ncol]:
+        nrm = Vector(p.normal); c0 = Vector(p.center)
+        t1 = nrm.orthogonal().normalized(); t2 = nrm.cross(t1)
+        k = R.randrange(len(rods)); paired = (k == 1)
+        for _ in range(R.randint(8, 26)):
+            u, v = R.gauss(0, 0.13), R.gauss(0, 0.13)
+            q = c0 + t1 * u + t2 * v + nrm * 0.03
+            o = bpy.data.objects.new("b", rods[k]); sc.collection.objects.link(o); o.parent = hub
+            ang = R.uniform(0, math.pi)
+            ax_ = (t1 * math.cos(ang) + t2 * math.sin(ang)).normalized()
+            o.rotation_mode = "QUATERNION"; o.rotation_quaternion = ax_.to_track_quat("Z", "Y")
+            L = R.uniform(0.07, 0.11) if not paired else 0.05
+            o.scale = (0.038, 0.038, L); o.location = q
+            if paired:                                   # diplococci: a twin right beside it
+                o2 = bpy.data.objects.new("b", rods[k]); sc.collection.objects.link(o2); o2.parent = hub
+                o2.rotation_mode = "QUATERNION"; o2.rotation_quaternion = o.rotation_quaternion
+                o2.scale = o.scale; o2.location = q + ax_ * 0.09
+    # free cells drifting in the water film of the pore
+    fm = mats[0]
+    for i in range(60):
+        y = R.uniform(-9, 7); a_ = R.uniform(0, 2 * math.pi); r_ = R.uniform(0.32, 0.7)
+        x = tx(y) + r_ * math.cos(a_); z = tz(y) + r_ * math.sin(a_)
+        o = bpy.data.objects.new("f", rods[0]); sc.collection.objects.link(o)
+        o.scale = (0.026, 0.026, 0.06); o.rotation_euler = (R.uniform(0, 6), R.uniform(0, 6), R.uniform(0, 6))
+        o.location = (x, y, z); o.keyframe_insert("location", frame=1); o.keyframe_insert("rotation_euler", frame=1)
+        o.location = (x + R.uniform(-0.25, 0.25), y + R.uniform(-0.3, 0.3), z + R.uniform(-0.2, 0.2)); o.keyframe_insert("location", frame=N)
+        o.rotation_euler = (o.rotation_euler[0] + R.uniform(-2, 2), o.rotation_euler[1] + R.uniform(-2, 2), o.rotation_euler[2]); o.keyframe_insert("rotation_euler", frame=N)
+    # lights: a warm lamp travelling just ahead of the camera (endoscope look) + soft fills down the tunnel
+    y0, y1 = -10.0, -1.2
+    lamp = light("POINT", (tx(y0), y0 + 0.6, tz(y0) + 0.25), 60, (1.0, 0.86, 0.66), size=0.3)
+    for f in range(1, N + 1, 15):
+        y = y0 + (y1 - y0) * (f - 1) / max(N - 1, 1)
+        lamp.location = (tx(y + 0.9), y + 0.9, tz(y + 0.9) + 0.25); lamp.keyframe_insert("location", frame=f)
+    for yy in (-6.0, -2.0, 2.0, 6.0):
+        light("POINT", (tx(yy), yy, tz(yy)), 22, (1.0, 0.75, 0.45), size=0.6)
+    co, tgt = camera(lens=22, focus=tgt_dummy((0, 0, 0)), fstop=1.8)
+    for f in range(1, N + 1, 10):
+        y = y0 + (y1 - y0) * (f - 1) / max(N - 1, 1)
+        co.location = (tx(y) - 0.12, y, tz(y) + 0.10); co.keyframe_insert("location", frame=f)
+        tgt.location = (tx(y + 2.2) + 0.25 * math.sin(f * 0.02), y + 2.2, tz(y + 2.2) - 0.05); tgt.keyframe_insert("location", frame=f)
+    co.data.dof.focus_object = tgt
+
+
 {"dna": shot_dna, "divide": shot_divide, "neurons": shot_neurons, "blood": shot_blood,
- "eye": shot_eye, "retina": shot_retina, "nucleus": shot_nucleus}[KIND]()
+ "eye": shot_eye, "retina": shot_retina, "nucleus": shot_nucleus, "sponge": shot_sponge}[KIND]()
 
 # ---------------------------------------------------------------- render
 eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
