@@ -76,3 +76,40 @@ l4 cut 0.40s flow=live nbad=0 pauses=0 | ابلع@0.00 | ريقك@0.22 | وام�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | اللبانة@0.32 | في@0.70 | الطيارة@0.76 | مش@1.35 | رفاهية!@1.59
 [FS/FS-B22] 19.93s 1195 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B22/FS-B22.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6571.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6134.90it/s]
+[1] P/Mohammed: الضغط برّه ودنك نزل… وجوه ودنك لسه زي ما هو.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33550.00it/s]
+     take 1: bad=2 [('وِجُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('زَيّ', ['extra vowel e'])] whisper=0.024 unheard=[] lively=10.4
+     take 2: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.024 unheard=[] lively=11.9
+     take 3: bad=0 [] whisper=0.024 unheard=[] lively=11.6
+     take 4: bad=1 [('الضَّغْط', ['article il- not said (ال dropped)'])] whisper=0.024 unheard=[] lively=12.2
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=12.1
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: الضَّغْط بره وِدْنَك نِزِل، وجوه وِدْنَك لِسَّه زي مَا هُوَّ.
+      heard: الضغط بره ودنك نزل وجوه ودنك لسه زي ما هو
+      phones: a d d a x t u b a r r a i d n a k n i z i l w u ɡ uː i d n e k l i s s e z a j iː m e h uː w a
+[2] P/Mohammed: فالطبلة بتتنفخ لبرّه زي البالونة.
+     take 1: bad=2 [('لِبَرَّه', ['A->U']), ('البَالُونَة', ['extra vowel e'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=1 [('لِبَرَّه', ['A->I'])] whisper=0.100 unheard=[] lively=14.4
+     take 3: bad=0 [] whisper=0.033 unheard=[] lively=14.8
+     take 4: bad=1 [('بِتِتْنِفِخ', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.208 unheard=[] lively=16.8
+     take 5: bad=1 [('لِبَرَّه', ['I->U (unclear)'])] whisper=0.033 unheard=[] lively=16.3
+     take 6: bad=1 [('لِبَرَّه', ['dropped A*'])] whisper=0.033 unheard=[] lively=15.2
+     take 7: bad=1 [('بِتِتْنِفِخ', ['extra vowel I where the script has a sukun'])] whisper=0.033 unheard=[] lively=15.0
+     take 8: bad=1 [('بِتِتْنِفِخ', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.5
+   => BEST bad=0 [] whisper=0.033 (8 takes)
+      say: فَالطَّبْلَة بتتنفخ لِبَرَّه زي البالونة.
+      heard: فالطبلة بتتنافخ لبرة زي البالونة
+      phones: f a t o b l a k t i t n e f e x l e b o r r o z a i l b e l uː n e
+TOTAL dur 17.37 s | lines with vowel issues: 0 | worst whisper 0.194
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21479.12it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | ودني@0.00 | اتسدت@0.52 | في@1.06 | الطيارة!@1.20
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | الضغط@0.00 | برّه@0.64 | ودنك@0.88 | نزل@1.26 | وجوه@1.66 | ودنك@2.00 | لسه@2.30 | زي@2.66 | ما@2.88 | هو.@3.02
+l2 cut 0.14s flow=live nbad=0 pauses=0 | فالطبلة@0.00 | بتتنفخ@0.52 | لبرّه@1.12 | زي@1.58 | البالونة.@1.96
+l3 cut 0.09s flow=live nbad=0 pauses=0 | طب@0.00 | أعمل@0.46 | إيه؟@0.80
+l4 cut 0.57s flow=live nbad=0 pauses=0 | ابلع@0.00 | ريقك@0.22 | وامضغ@0.76 | لبانة@1.58 | فالأنبوبة@1.58 | اللي@2.25 | بين@2.43 | ودنك@2.65 | وزورك@3.12 | تتفتح،@3.69 | والضغط@4.27 | يتساوى.@4.83
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | اللبانة@0.32 | في@0.70 | الطيارة@0.76 | مش@1.26 | رفاهية!@1.48
+[FS/FS-B22] 19.50s 1169 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B22/FS-B22.mp4

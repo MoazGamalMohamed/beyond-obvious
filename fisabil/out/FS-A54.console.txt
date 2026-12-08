@@ -1,40 +1,19 @@
-  [FS-A54] line 0: slip-prone word 'عيني' (failed 85% of 34 takes) - consider rewording
+  [FS-A54] line 0: slip-prone word 'العين' (failed 92% of 36 takes) - consider rewording
   [FS-A54] line 4: slip-prone word 'دقايق' (failed 94% of 36 takes) - consider rewording
 [FS-A54] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26269.77it/s]
-[FS-A54] re-voicing only lines [4]
-  $ fisabil_vo.py FS-A54 8 4
-   line 0 E: vowels OK | words 0.0 | lively 22.1 | 2.12s
-   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.4s
-   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.65s
-   line 3 E: vowels OK | words 0.034 | lively 18.3 | 2.06s
-   line 4 P: vowels OK | words 0.0 | lively 17.6 | 2.12s
-   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.56s
+   rescore line 0: 1 -> 0 []
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36807.37it/s]
+[FS-A54] re-voicing only lines [0]
+  $ fisabil_vo.py FS-A54 8 0
+   line 0 E: vowels OK | words 0.0 | lively 18.2 | 2.26s
+   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.16s
+   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.27s
+   line 3 E: vowels OK | words 0.034 | lively 18.3 | 1.9s
+   line 4 P: vowels OK | words 0.0 | lively 17.6 | 2.05s
+   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.49s
   $ fs_words.py FS-A54
-[FS-A54] lines [0] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-A54 8 0
-   line 0 E: vowels [[1, 'عِينِي', ['I->A (unclear)']]] | words 0.0 | lively 22.1 | 2.12s
-   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.16s
-   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.27s
-   line 3 E: vowels OK | words 0.034 | lively 18.3 | 1.9s
-   line 4 P: vowels OK | words 0.0 | lively 17.6 | 2.05s
-   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.49s
-[FS-A54] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-A54 8 0
-   line 0 E: vowels [[1, 'عِينِي', ['I->A (unclear)']]] | words 0.0 | lively 24.8 | 2.1s
-   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.16s
-   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.27s
-   line 3 E: vowels OK | words 0.034 | lively 18.3 | 1.9s
-   line 4 P: vowels OK | words 0.0 | lively 17.6 | 2.05s
-   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.49s
-[FS-A54] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-A54 8 0
-   line 0 E: vowels [[1, 'عِينِي', ['I->A (unclear)']]] | words 0.0 | lively 22.5 | 2.12s
-   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.16s
-   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.27s
-   line 3 E: vowels OK | words 0.034 | lively 18.3 | 1.9s
-   line 4 P: vowels OK | words 0.0 | lively 17.6 | 2.05s
-   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.49s
-[FS-A54] lines [0] not clean yet -> stop
-  $ fs_words.py FS-A54
-[FS-A54] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A54 fix
+  $ fs_story.py FS-A54 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A54/FS-A54.mp4
+  $ fs_story.py FS-A54 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A54/cover.png
+  $ fs_story.py FS-A54 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A54/qa_sheet.png
+[FS-A54] QA: 18.0s, -14.3 LUFS
+[FS-A54] done in 10.3 min

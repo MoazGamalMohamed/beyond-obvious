@@ -1,27 +1,5 @@
 [FS-A31] check OK (6 lines)
-[FS-A31] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-A31 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.024 | lively 22.1 | 2.88s
-   line 1 P: vowels OK | words 0.0 | lively 17.0 | 2.6s
-   line 2 P: vowels [[9, 'دِرَاعَك', ['dropped I*', 'dropped A*']]] | words 0.099 | lively 17.9 | 4.53s
-   line 3 E: vowels OK | words 0.0 | lively 18.0 | 2.8s
-   line 4 P: vowels OK | words 0.0 | lively 15.3 | 3.99s
-   line 5 E: vowels [[2, 'الأُكْسُجِين', ['dropped U']]] | words 0.0 | lively 27.4 | 2.08s
-[FS-A31] lines [2, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A31 8 2,5
-   line 0 E: vowels OK | words 0.024 | lively 22.1 | 2.88s
-   line 1 P: vowels OK | words 0.0 | lively 17.0 | 2.6s
-   line 2 P: vowels [[9, 'دِرَاعَك', ['dropped I*']]] | words 0.019 | lively 25.6 | 4.61s
-   line 3 E: vowels OK | words 0.0 | lively 18.0 | 2.8s
-   line 4 P: vowels OK | words 0.0 | lively 15.3 | 3.99s
-   line 5 E: vowels OK | words 0.381 | lively 20.5 | 2.06s
-[FS-A31] lines [2, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A31 8 2,5
-   line 0 E: vowels OK | words 0.024 | lively 22.1 | 2.88s
-   line 1 P: vowels OK | words 0.0 | lively 17.0 | 2.6s
-   line 2 P: vowels [[9, 'دِرَاعَك', ['dropped I*', 'dropped A*']]] | words 0.019 | lively 19.6 | 4.66s
-   line 3 E: vowels OK | words 0.0 | lively 18.0 | 2.8s
-   line 4 P: vowels OK | words 0.0 | lively 15.3 | 3.99s
-   line 5 E: vowels OK | words 0.342 | lively 25.4 | 2.07s
-[FS-A31] lines [2, 5] not clean yet -> stop
-[FS-A31] lines [2, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A31 fix
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48283.69it/s]
+   rescore line 2: 0 -> 1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])]
+  $ fs_words.py FS-A31
+[FS-A31] REFUSING TO RENDER: line 2: pronunciation: [[6, 'جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does']]]

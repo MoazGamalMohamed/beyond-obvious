@@ -1,13 +1,26 @@
   [FS-B54] line 0: slip-prone word 'أول' (failed 68% of 84 takes) - consider rewording
 [FS-B54] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45311.48it/s]
-[FS-B54] re-voicing only lines [4]
-  $ fisabil_vo.py FS-B54 8 4
-   line 0 E: vowels OK | words 0.0 | lively 15.9 | 2.64s
-   line 1 P: vowels OK | words 0.114 | lively 12.5 | 3.64s
-   line 2 P: vowels OK | words 0.0 | lively 15.0 | 4.1s
-   line 3 E: vowels OK | words 0.0 | lively 20.3 | 2.04s
-   line 4 P: vowels OK | words 0.0 | lively 15.9 | 2.91s
-   line 5 E: vowels OK | words 0.0 | lively 22.0 | 2.12s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40400.39it/s]
+   rescore line 5: 0 -> 1 [('جَنْب', ['soft ج (j): Egyptian says a hard g, as moaz does'])]
+[FS-B54] re-voicing only lines [5]
+  $ fisabil_vo.py FS-B54 8 5
+   line 0 E: vowels OK | words 0.0 | lively 15.9 | 2.52s
+   line 1 P: vowels OK | words 0.114 | lively 12.5 | 3.08s
+   line 2 P: vowels OK | words 0.0 | lively 15.0 | 3.64s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.86s
+   line 4 P: vowels OK | words 0.0 | lively 15.9 | 2.54s
+   line 5 E: vowels [[0, 'خَلَاص', ['A->U']]] | words 0.0 | lively 22.7 | 2.12s
+[FS-B54] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-B54 8 5
+   line 0 E: vowels OK | words 0.0 | lively 15.9 | 2.52s
+   line 1 P: vowels OK | words 0.114 | lively 12.5 | 3.08s
+   line 2 P: vowels OK | words 0.0 | lively 15.0 | 3.64s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.86s
+   line 4 P: vowels OK | words 0.0 | lively 15.9 | 2.54s
+   line 5 E: vowels OK | words 0.037 | lively 15.5 | 2.12s
   $ fs_words.py FS-B54
-[FS-B54] REFUSING TO RENDER: line 0: native reference missing (moaz has not read this line yet); line 1: native reference missing (moaz has not read this line yet); line 2: native reference missing (moaz has not read this line yet); line 3: native reference missing (moaz has not read this line yet); line 4: native reference missing (moaz has not read this line yet); line 5: native reference missing (moaz has not read this line yet)
+  $ fs_story.py FS-B54 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B54/FS-B54.mp4
+  $ fs_story.py FS-B54 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B54/cover.png
+  $ fs_story.py FS-B54 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B54/qa_sheet.png
+[FS-B54] QA: 18.3s, -14.3 LUFS
+[FS-B54] done in 30.5 min
