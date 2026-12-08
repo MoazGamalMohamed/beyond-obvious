@@ -181,6 +181,19 @@ jobs:
           ls -la out
           ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/*.mp4 || true
 
+      # Clean-audio gate (moaz, Dec 8 2026): music well under the voice, no drone/rumble,
+      # no noise-like hiss in the pauses, -14 LUFS, no clipping. A failing mix fails the
+      # job, so no artifact is uploaded and nothing noisy can be scheduled.
+      - name: Clean-audio gate
+        if: steps.q.outputs.mode != 'qa'
+        working-directory: studio_longform
+        run: |
+          for f in out/*.mp4; do
+            s="${f%.mp4}.en.srt"
+            if [ -f "$s" ]; then python publish/audio_qa.py "$f" --srt "$s" --json "${f%.mp4}_audio_qa.json"
+            else python publish/audio_qa.py "$f"; fi
+          done
+
       - name: Upload artifact
         if: steps.q.outputs.mode != 'qa'
         uses: actions/upload-artifact@v4
@@ -192,5 +205,6 @@ jobs:
             studio_longform/out/*_upload.txt
             studio_longform/out/*_thumb.png
             studio_longform/out/*_CREDITS.txt
+            studio_longform/out/*_audio_qa.json
           retention-days: 30
           if-no-files-found: error

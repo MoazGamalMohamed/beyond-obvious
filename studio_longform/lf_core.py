@@ -49,7 +49,11 @@ def tts(text, voice="bm_george", speed=1.0, lang="en-us"):
     thr = 0.008 * (np.max(np.abs(a)) + 1e-9)       # trim silence, keep a short tail
     nz = np.where(np.abs(a) > thr)[0]
     if len(nz):
-        a = a[max(0, nz[0] - 240): min(len(a), nz[-1] + 1600)]
+        a = a[max(0, nz[0] - 240): min(len(a), nz[-1] + 1600)].copy()
+    # short fades at the cut points so a line never starts or ends with a click
+    fi, fo = min(len(a), int(0.006 * SR)), min(len(a), int(0.040 * SR))
+    if fi: a[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
+    if fo: a[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
     return a
 
 
@@ -77,29 +81,65 @@ def lerp(a, b, x):
 
 
 # ------------------------------------------------------------------ audio mix
+# Mix targets (dB relative to the narration's own RMS while it speaks). Broadcast
+# practice keeps music ~20-25 dB under a voice-over; in pauses it may come up,
+# but never close to the voice (moaz heard the old bed swell as "noise").
+BED_GAP_DB = float(os.environ.get("LF_BED_GAP_DB", "-15"))     # bed level in pauses
+BED_DUCK_DB = float(os.environ.get("LF_BED_DUCK_DB", "-9"))    # extra cut under the voice (-24 total)
+
+
+def duck_gain(dia, sr=SR, duck_db=BED_DUCK_DB, hop=0.01, hold=0.45, look=0.12,
+              attack=0.12, release=0.60):
+    """Side-chain gain for the music bed: down while the voice speaks, with a
+    look-ahead (duck before the first word), a hold (no swell between words or
+    short pauses) and slow attack/release (no audible pumping)."""
+    h = max(1, int(hop * sr)); m = len(dia) // h
+    fr = np.sqrt(np.mean(dia[: m * h].reshape(m, h) ** 2, axis=1) + 1e-12)
+    ref = np.sqrt(np.mean(fr[fr > 1e-4] ** 2)) if np.any(fr > 1e-4) else 1.0
+    act = fr > ref * 10 ** (-30 / 20)
+    # dilate: hold after speech, look-ahead before it
+    hk, lk = int(hold / hop), int(look / hop)
+    idx = np.where(act)[0]
+    on = np.zeros(m + 1, np.int32)
+    if len(idx):
+        np.add.at(on, np.clip(idx - lk, 0, m), 1)
+        np.add.at(on, np.clip(idx + hk + 1, 0, m), -1)
+    act = np.cumsum(on)[:m] > 0
+    tgt = np.where(act, 10 ** (duck_db / 20), 1.0)
+    g = np.empty(m); cur = 1.0
+    ka, kr = 1 - np.exp(-hop / attack), 1 - np.exp(-hop / release)
+    for i in range(m):
+        cur += (tgt[i] - cur) * (ka if tgt[i] < cur else kr)
+        g[i] = cur
+    x = (np.arange(len(dia)) + 0.5) / h - 0.5
+    return np.interp(x, np.arange(m), g, left=g[0] if m else 1.0,
+                     right=g[-1] if m else 1.0).astype(np.float32), ref
+
+
 def mix(dia_clips, sfx_clips, bed, total, path="mix.wav"):
     """dia_clips: list of (start_s, audio). sfx_clips: list of (start_s, audio, gain).
-    bed: full-length music array. Side-chain-ducks the bed under narration."""
+    bed: full-length music array. The bed and accents are set RELATIVE to the
+    narration level (not to their own peak), then side-chain ducked under the voice."""
     n = int(total * SR) + SR
     dia = np.zeros(n, np.float32)
     for st, a in dia_clips:
         i = int(st * SR); seg = a[: n - i]
         dia[i:i + len(seg)] += seg
+    dia = np.clip(dia, -1, 1)
+    g, vref = duck_gain(dia)
     fx = np.zeros(n, np.float32)
-    for st, a, g in sfx_clips:
-        i = int(st * SR); seg = (a * g)[: n - i]
+    for st, a, gn in sfx_clips:
+        i = int(st * SR); seg = (a * gn)[: n - i]
         fx[i:i + len(seg)] += seg
-    out = np.clip(dia, -1, 1) + 0.5 * fx
+    out = dia + 0.5 * fx                                 # tonal accents (lf_score), as before
     if bed is not None:
         mb = np.zeros(n, np.float32); mb[: min(n, len(bed))] = bed[:n]
-        env = np.abs(dia)
-        k = int(0.09 * SR)
-        env = np.convolve(env, np.ones(k) / k, mode="same")
-        duck = 1.0 - 0.72 * np.clip(env / 0.04, 0, 1)      # bed sits well under voice
-        out = out + mb * duck
+        on = mb[np.abs(mb) > 1e-4]
+        brms = np.sqrt(np.mean(on ** 2)) if len(on) else 1.0
+        out += mb / brms * vref * 10 ** (BED_GAP_DB / 20) * g
     out = out[: int(total * SR)]
     m = np.max(np.abs(out)) + 1e-9
-    if m > 1.0:
+    if m > 0.98:
         out = out / m * 0.98
     sf.write(path, out, SR)
     return path
