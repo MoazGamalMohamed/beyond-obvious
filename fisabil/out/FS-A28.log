@@ -389,3 +389,56 @@ l2 cut 0.00s flow=raw nbad=2 pauses=0 | يا@0.00 | سلام!@0.34 | هصوره@
 l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.34 | لفوق@1.70 | أعلى@2.19 | من@2.80 | العمارات!@2.94
 l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.11 | البيت؟@1.25
 l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@1.01 | يوم،@1.23 | ومن@1.61 | غير@1.89 | ميعاد!@2.11
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12705.38it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.60 | القمر@0.82 | منظر@1.22 | يجنن!@1.58
+l1 cut 0.33s flow=live nbad=0 pauses=0 | هيبان@0.00 | في@0.34 | السما@0.46 | كبير@0.78 | أوي@1.06 | زي@1.03 | كفك!@1.49
+l2 cut 0.00s flow=raw nbad=1 pauses=0 | يا@0.00 | سلام!@0.34 | هصوره@0.98 | كل@1.54 | ليلة.@1.70
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.34 | لفوق@1.70 | أعلى@2.19 | من@2.80 | العمارات!@2.94
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.11 | البيت؟@1.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@1.01 | يوم،@1.23 | ومن@1.61 | غير@1.89 | ميعاد!@2.11
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4700.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 434/527 [00:00<00:00, 4339.32it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4857.96it/s]
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18817.29it/s]
+     take 1: bad=3 [('سَلَام', ['A->I']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.21-0.71 s at 107 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.8
+     take 2: bad=3 [('هَصَوَّرُه', ['dropped A*']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.15-0.60 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=17.6
+     take 3: bad=1 [('voice', ["voice drift 0.17-0.67 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=25.7
+     take 4: bad=2 [('سَلَام', ['A->I']), ('هَصَوَّرُه', ['dropped A*'])] whisper=0.000 unheard=[] lively=25.3
+     take 5: bad=2 [('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.17-0.58 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=18.5
+     take 6: bad=2 [('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.17-0.64 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=21.2
+     take 7: bad=0 [] whisper=0.048 unheard=[] lively=25.8
+     take 8: bad=2 [('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.17-0.57 s at 93 Hz = 0.46x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=20.9
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: يا سَلَام! هَصَوَّرُه كُلّ ليلة.
+      heard: يا سلام هصور كل ليلة
+      phones: j a s a l aː m ħ a s a w a r u k u l l i l l a
+TOTAL dur 14.58 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10457.34it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.60 | القمر@0.82 | منظر@1.22 | يجنن!@1.58
+l1 cut 0.33s flow=live nbad=0 pauses=0 | هيبان@0.00 | في@0.34 | السما@0.46 | كبير@0.78 | أوي@1.06 | زي@1.03 | كفك!@1.49
+l2 cut 0.00s flow=live nbad=2 pauses=0 | يا@0.00 | سلام!@0.18 | هصوره@0.73 | كل@1.29 | ليلة.@1.51
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.34 | لفوق@1.70 | أعلى@2.19 | من@2.80 | العمارات!@2.94
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.11 | البيت؟@1.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@1.01 | يوم،@1.23 | ومن@1.61 | غير@1.89 | ميعاد!@2.11
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5211.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 425/527 [00:00<00:00, 4236.82it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4582.14it/s]
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25760.63it/s]
+     take 1: bad=2 [('كُلّ', ['extra vowel A']), ('voice', ["voice drift 0.16-0.60 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=20.0
+     take 2: bad=1 [('سَلَام', ['A->I'])] whisper=0.481 unheard=['سلام'] lively=30.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=21.7
+     take 4: bad=0 [] whisper=0.048 unheard=[] lively=24.7
+   => BEST bad=0 [] whisper=0.048 (4 takes)
+      say: يا سلام! هصوره كل لِيلَة.
+      heard: يا سلام هصور كل ليلة
+      phones: j a s a l e m ħ a s a w a ɹ u k u l i l iː l a
+TOTAL dur 14.58 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26030.99it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.60 | القمر@0.82 | منظر@1.22 | يجنن!@1.58
+l1 cut 0.33s flow=live nbad=0 pauses=0 | هيبان@0.00 | في@0.34 | السما@0.46 | كبير@0.78 | أوي@1.06 | زي@1.03 | كفك!@1.49
+l2 cut 0.00s flow=raw nbad=1 pauses=0 | يا@0.00 | سلام!@0.34 | هصوره@0.91 | كل@1.41 | ليلة.@1.65
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.34 | لفوق@1.70 | أعلى@2.19 | من@2.80 | العمارات!@2.94
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.11 | البيت؟@1.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@1.01 | يوم،@1.23 | ومن@1.61 | غير@1.89 | ميعاد!@2.11
