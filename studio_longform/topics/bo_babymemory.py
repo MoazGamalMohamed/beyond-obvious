@@ -30,6 +30,8 @@ Facts (checked; rounded on screen):
   (Conway's "large green pram" example).
 - Simcock & Hayne 2002 (Psychological Science): 27-39-month-olds and the "magic shrinking machine"; 6 months to
   1 year later none used words they had not known at the time of the event.
+- MacDonald, Uesiliana & Hayne 2000 (Memory): Maori adults (rich family oral tradition about the past) reported
+  earlier earliest memories than Pakeha (NZ European) and Asian adults.
 - Mirror self-recognition emerges around 18-24 months (classic rouge test).
 - Hippocampus damage -> trouble forming new memories of events (patient H.M., textbook).
 """
@@ -248,6 +250,9 @@ SCRIPT = [
       imgs=["bo vision mirror"]),
 
     # ==================== 6. WHAT STAYED WITH YOU ====================
+    S("million", "shot",
+      "How a family talks about the past matters too. In New Zealand, adults from Maori families, where stories about the past are told often and in rich detail, tend to have earlier first memories than adults from other backgrounds.",
+      cap="Family stories, earlier memories", imgs=["clip:park@8"]),
     S("payoff", "chapter", "", idx=6, hold=2.4),
     S("payoff", "shot",
       "So why can't you remember being a baby? Probably not for one single reason.",
