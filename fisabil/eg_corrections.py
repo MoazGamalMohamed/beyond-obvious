@@ -165,4 +165,7 @@ ERRORS = [
      "A45 L2/L5 الضغط/الخاتم (ال at phrase start), A47 L1 لنص/المكعب, A51 L1/L5 الصقر/الصبح, A53 L1/L5 هتقدري/زحليقة "
      "(MSA q), A55 L3 المنبه",
      "reword up front + re-voice on CPU (re-score GPU takes with today's gate before rewording)", "eps/FS_A27..A55"),
+    ("2026-12-08", "A36 L1 «لأ… ده الحوت الأزرق، ولسه عايش!» failed every take: الأزرق said with MSA q and no il-, "
+     "عايش lost its long a", "reworded to «لأ… ده الحوت… ولسه موجود في البحر!» (his words; the label still says الحوت الأزرق)",
+     "eps/FS_A36"),
 ]
