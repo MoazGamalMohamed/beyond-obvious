@@ -111,7 +111,7 @@ jobs:
         if: steps.scache.outputs.cache-hit != 'true'
         timeout-minutes: 60
         run: |
-          for v in day room river dusk meadow town harbour kitchen; do
+          for v in day room river dusk meadow town harbour kitchen tundra forest; do
             IZ_SET=$v IZ_OUT=$IZ_SETS/$v xvfb-run -a ~/blender/blender -b -noaudio -P studio_longform/iz/sets.py > /tmp/set_$v.log 2>&1 || { tail -40 /tmp/set_$v.log; exit 1; }
             n=$(ls $IZ_SETS/$v/*.png | wc -l); echo "$v: $n layers"; [ "$n" -ge 5 ] || { tail -40 /tmp/set_$v.log; exit 1; }
           done

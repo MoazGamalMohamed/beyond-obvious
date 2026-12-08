@@ -1,7 +1,7 @@
 """Idiom Zoo sets (cel-shaded, Blender 5.x EEVEE, headless), rendered once as multiplane layers
 sky / far / mid / ground / front (3840x1440 PNG, transparent except sky) for the 2.5D camera in film.py.
 
-    IZ_SET=day|dusk|river|meadow|room|town|harbour|kitchen  xvfb-run -a blender -b -noaudio -P sets.py
+    IZ_SET=day|dusk|river|meadow|room|town|harbour|kitchen|tundra|forest  xvfb-run -a blender -b -noaudio -P sets.py
 
 day    = sunny savanna (ostrich, elephant, outro)      dusk  = the same savanna at sunset (bats)
 river  = savanna riverbank, water right behind the cast (crocodile)
@@ -10,6 +10,8 @@ room   = cosy living room: wall + window, shelf, sofa, wooden floor (goldfish)
 town   = storybook village green: timber-framed cottages, a church spire, a dry-stone wall (nursery rhymes)
 harbour = stone quay by the sea: bollards, crates, fishing boats, a row of tall colourful gabled houses (world sayings)
 kitchen = cosy cartoon kitchen: window over the sink, teal cabinets, stove + pot, mint fridge, shelves with jars (kitchen sayings)
+tundra = Arctic tundra: snowfield, snowy spruces, white-capped rocks, pointed snow mountains (lemmings)
+forest = green woodland: pines + round oaks, ferns, a fallen log, toadstools (bears, sloths, skunks)
 Vertical sensor fit: the centre 2560 px keep the approved look-test framing, the extra width is pan room.
 """
 import bpy, math, random, os
@@ -75,6 +77,13 @@ P["town"] = dict(P["meadow"], sand=(0.46, 0.73, 0.28), sand2=(0.40, 0.66, 0.25),
                  sky=[(0.0, (0.95, 0.93, 0.88)), (0.12, (0.74, 0.88, 0.98)), (0.34, (0.34, 0.62, 0.94))])
 P["harbour"] = dict(P["town"], sand=(0.78, 0.74, 0.68), sand2=(0.70, 0.66, 0.60), rock=(0.62, 0.60, 0.58),
                     sky=[(0.0, (0.96, 0.94, 0.90)), (0.10, (0.78, 0.90, 0.98)), (0.34, (0.36, 0.64, 0.95))])
+P["tundra"] = dict(sand=(0.95, 0.97, 1.0), sand2=(0.84, 0.90, 0.98), hill=(0.78, 0.85, 0.96), hill2=(0.66, 0.76, 0.92),
+                 leaf=(0.16, 0.40, 0.36), leaf_far=(0.44, 0.58, 0.66), bark=(0.36, 0.26, 0.22), rock=(0.56, 0.60, 0.68),
+                 grass=(0.74, 0.70, 0.50), sky=[(0.0, (0.96, 0.97, 1.0)), (0.12, (0.80, 0.90, 0.99)), (0.34, (0.44, 0.68, 0.95))],
+                 sun=(3.0, (1.0, 0.97, 0.92), 42))
+P["forest"] = dict(P["meadow"], sand=(0.40, 0.62, 0.26), sand2=(0.52, 0.40, 0.26), hill=(0.30, 0.52, 0.34), hill2=(0.40, 0.58, 0.44),
+                   leaf=(0.18, 0.48, 0.22), leaf_far=(0.30, 0.48, 0.38), bark=(0.40, 0.27, 0.18), rock=(0.58, 0.58, 0.54),
+                   grass=(0.30, 0.58, 0.22), sky=[(0.0, (0.90, 0.96, 0.92)), (0.12, (0.72, 0.88, 0.94)), (0.34, (0.34, 0.62, 0.90))])
 pal = P.get(VAR, P["day"])
 
 def world_sky(stops):
@@ -100,7 +109,7 @@ def outdoor():
     HILL = toon("Hill", pal["hill"], shade=(0.8, 0.9, 1.0)); HILL2 = toon("Hill2", pal["hill2"], shade=(0.85, 0.93, 1.0))
     LEAF = toon("Leaf", pal["leaf"], shade=(0.6, 0.82, 1.0)); LEAF_FAR = toon("LeafFar", pal["leaf_far"], shade=(0.8, 0.9, 1.0))
     BARK = toon("Bark", pal["bark"]); ROCK = toon("Rock", pal["rock"]); GRASS = toon("Grass", pal["grass"], shade=(0.62, 0.84, 1.0))
-    round_trees = VAR in ("meadow", "town")
+    round_trees = VAR in ("meadow", "town", "forest")
     HB = VAR == "harbour"
     g = mesh("primitive_grid_add", (0, 30, 0), (1, 1, 1), SAND, "ground", x_subdivisions=360, y_subdivisions=200, size=320)
     displace(g, 0.12 if HB else 0.6, 6.0, 1)
@@ -112,7 +121,22 @@ def outdoor():
         mesh("primitive_uv_sphere_add", (x, random.uniform(150, 175), -10),
              (random.uniform(30, 45), 15, random.uniform(16, 26)), HILL if i % 2 else HILL2, "far")
 
+    SNOWY = VAR == "tundra"; WOODS = VAR == "forest"
+    if SNOWY or WOODS:
+        PINE = toon("Pine", pal["leaf"], shade=(0.62, 0.84, 1.0)); PINE_FAR = toon("PineFar", pal["leaf_far"], shade=(0.8, 0.9, 1.0))
+        CAP = toon("SnowCap", (0.97, 0.98, 1.0), shade=(0.80, 0.92, 1.0))
+    rp = random.Random(31)                          # own RNG: snow/forest extras never shift the other sets
+
+    def pine(x, y, s, col, far=False):
+        mesh("primitive_cylinder_add", (x, y, 0.9 * s), (0.16 * s, 0.16 * s, 0.9 * s), BARK, col, vertices=8)
+        for k, (z, r, h) in enumerate(((1.8, 1.9, 1.9), (3.1, 1.5, 1.7), (4.3, 1.05, 1.5), (5.3, 0.62, 1.2))):
+            mesh("primitive_cone_add", (x, y, (z + h / 2) * s), (r * s, r * s, h / 2 * s), PINE_FAR if far else PINE, col, vertices=12)
+            if SNOWY:                                   # a white cap on each tier
+                mesh("primitive_cone_add", (x, y, (z + h * 0.72) * s), (r * 0.62 * s, r * 0.62 * s, h * 0.30 * s), CAP, col, vertices=12)
+
     def tree(x, y, s, col, leaf):
+        if SNOWY or (WOODS and rp.random() < 0.5):
+            pine(x, y, s * 1.15, col, far=col == "far"); return
         mesh("primitive_cylinder_add", (x, y, 1.6 * s), (0.18 * s, 0.18 * s, 1.6 * s), BARK, col, vertices=10)
         if round_trees:          # rounded deciduous crown
             for k in range(5):
@@ -179,6 +203,40 @@ def outdoor():
             mesh("primitive_cube_add", (i * 2.4, 16, 0.55), (0.09, 0.09, 0.6), WOOD, "mid")
         for z in (0.45, 0.9):
             mesh("primitive_cube_add", (0, 16, z), (34, 0.05, 0.07), WOOD, "mid")
+    if VAR == "tundra":      # pointed snow mountains behind the hills, snow caps on the rocks, a frozen pond
+        for i in range(9):
+            x = -230 + i * 58 + rp.uniform(-14, 14); h = rp.uniform(40, 62); r = rp.uniform(30, 44)
+            mesh("primitive_cone_add", (x, rp.uniform(190, 215), h / 2 - 8), (r, r * 0.7, h / 2), HILL2 if i % 2 else HILL, "far", vertices=7)
+            mesh("primitive_cone_add", (x, rp.uniform(186, 190) - 2, h - 8 - h * 0.17), (r * 0.36, r * 0.36 * 0.7, h * 0.17), CAP, "far", vertices=7)
+        for o in list(cols["ground"].objects) + list(cols["front"].objects):
+            if o.data.materials and o.data.materials[0].name.startswith("Rock"):
+                mesh("primitive_ico_sphere_add", (o.location.x, o.location.y, o.location.z + o.scale.z * 0.55),
+                     (o.scale.x * 0.85, o.scale.y * 0.85, o.scale.z * 0.45), CAP, o.users_collection[0].name, subdivisions=2)
+        ICE = toon("Ice", (0.72, 0.86, 0.96), shade=(0.90, 0.98, 1.05))
+        mesh("primitive_cylinder_add", (-26, 34, 0.25), (9, 3.2, 0.05), ICE, "ground", vertices=32)
+    if VAR == "forest":      # a fallen log, ferns, toadstools, a few extra pines close behind the cast
+        LOG = toon("Log", (0.50, 0.34, 0.22)); CUT = toon("Cut", (0.86, 0.70, 0.46))
+        mesh("primitive_cylinder_add", (13, 12, 0.55), (0.55, 0.55, 3.2), LOG, "mid", rot=(0, math.radians(90), math.radians(12)), vertices=16)
+        mesh("primitive_cylinder_add", (16.2, 12.68, 0.55), (0.5, 0.5, 0.04), CUT, "mid", rot=(0, math.radians(90), math.radians(12)), vertices=16)
+        RED_ = toon("Toad", (0.90, 0.22, 0.18)); STEM = toon("Stem", (0.96, 0.92, 0.84))
+        for (x, y, sz) in ((-11, 9, 0.5), (-10.2, 9.6, 0.35), (9.5, 10.5, 0.42), (21, 14, 0.5), (-19, 12, 0.45)):
+            mesh("primitive_cylinder_add", (x, y, 0.35 * sz / 0.5), (0.12 * sz / 0.5, 0.12 * sz / 0.5, 0.35 * sz / 0.5), STEM, "mid", vertices=10)
+            mesh("primitive_uv_sphere_add", (x, y, 0.72 * sz / 0.5), (sz, sz, sz * 0.55), RED_, "mid", segments=16, ring_count=8)
+        FERN = toon("Fern", (0.26, 0.56, 0.24), shade=(0.6, 0.84, 1.0))
+        for i in range(16):
+            x = rp.choice([-1, 1]) * rp.uniform(8, 36); y = rp.uniform(9, 30)
+            for k in range(5):
+                a_ = math.radians(-60 + 30 * k)
+                mesh("primitive_cone_add", (x + 0.7 * math.sin(a_), y, 0.5), (0.22, 0.22, 0.9), FERN, "mid",
+                     rot=(0, a_, 0), vertices=4)
+        for (x, y, s_) in ((-30, 26, 1.3), (32, 28, 1.4), (-48, 40, 1.5), (52, 44, 1.4)):
+            pine(x, y, s_ * 1.15, "mid")
+        for i in range(26):                         # the wood itself: trees at every depth behind the cast
+            x = -78 + i * 6.2 + rp.uniform(-2.0, 2.0); y = rp.uniform(42, 78); s_ = rp.uniform(1.2, 1.9)
+            tree(x, y, s_, "mid", LEAF)
+        for i in range(60):                         # a dense dark tree line on the far hills
+            x = -260 + i * 8.8 + rp.uniform(-3, 3)
+            pine(x, rp.uniform(118, 136), rp.uniform(2.0, 2.8), "far", far=True)
     if VAR == "town":        # storybook village: timber-framed cottages, a church with a spire, a low stone wall
         PL = [toon("Pl%d" % i, c_, shade=(0.80, 0.92, 1.0)) for i, c_ in
               enumerate([(0.98, 0.94, 0.84), (0.99, 0.86, 0.68), (0.93, 0.90, 0.82), (0.97, 0.80, 0.74)])]
