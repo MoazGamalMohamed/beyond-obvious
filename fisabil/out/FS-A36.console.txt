@@ -2,11 +2,13 @@
   [FS-A36] line 1: slip-prone word 'عايش' (failed 67% of 36 takes) - consider rewording
   [FS-A36] line 2: slip-prone word 'اتعرف' (failed 75% of 12 takes) - consider rewording
 [FS-A36] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40379.29it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53347.28it/s]
+   rescore line 1 words: 0.21 -> 0.182
+   line 1: not heard ['الحوت']
 [FS-A36] re-voicing only lines [1]
   $ fisabil_vo.py FS-A36 8 1
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']], [4, 'وِلِسَّه', ['dropped I']]] | words 0.0 | lively 15.8 | 2.43s
+   line 1 P: vowels [[3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']], [4, 'وِلِسَّه', ['extra vowel I']]] | words 0.036 | lively 14.5 | 2.53s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
@@ -14,7 +16,7 @@
 [FS-A36] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A36 8 1
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']], [5, 'عَايِش', ['dropped A']]] | words 0.036 | lively 35.2 | 2.59s
+   line 1 P: vowels [[2, 'الحُوت', ['article l not said (ال dropped)']], [3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.036 | lively 17.1 | 2.6s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
@@ -22,7 +24,7 @@
 [FS-A36] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A36 8 1
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']], [5, 'عَايِش', ['dropped A']]] | words 0.21 | lively 11.4 | 2.6s
+   line 1 P: vowels [[3, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']], [5, 'عَايِش', ['dropped A']]] | words 0.0 | lively 13.5 | 2.6s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
