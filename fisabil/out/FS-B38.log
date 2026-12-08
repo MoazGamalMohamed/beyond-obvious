@@ -313,3 +313,28 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بريزة دي لها وش وشكلها متخضة
       phones: b r iː z a d i l e h a i ʃ ʃ a k l a m e q a d a
 TOTAL dur 17.68 s | lines with vowel issues: 1 | worst whisper 0.172
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5391.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 444/527 [00:00<00:00, 4439.08it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5035.52it/s]
+[0] E/Mariam: الحيطة دي ليها وش… وشكلها متخضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15672.18it/s]
+     take 1: bad=2 [('الحِيطَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('مِتْخَضَّة', ['I->A (unclear)'])] whisper=0.033 unheard=[] lively=20.8
+     take 2: bad=1 [('مِتْخَضَّة', ['I->U (unclear)'])] whisper=0.067 unheard=[] lively=19.4
+     take 3: bad=1 [('مِتْخَضَّة', ['I->U (unclear)'])] whisper=0.067 unheard=[] lively=22.8
+     take 4: bad=0 [] whisper=0.033 unheard=[] lively=21.7
+     take 5: bad=1 [('مِتْخَضَّة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=22.4
+     take 6: bad=0 [] whisper=0.033 unheard=[] lively=23.4
+   => BEST bad=0 [] whisper=0.033 (6 takes)
+      say: الحيطة دِي لِيهَا وِشّ، وِشَكْلَهَا مِتْخَضَّة!
+      heard: الحيطة دي لها وش وشكلها متخضة
+      phones: e l ħ e t ɔ d i l e h a i ʃ w i ʃ a k l a m t x ɔ d
+TOTAL dur 17.64 s | lines with vowel issues: 0 | worst whisper 0.08
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13184.55it/s]
+l0 cut 0.03s flow=live nbad=0 pauses=0 | الحيطة@0.00 | دي@0.40 | ليها@0.54 | وش@0.66 | وشكلها@0.92 | متخضة!@1.45
+l1 cut 0.08s flow=live nbad=0 pauses=0 | المخ@0.00 | بيدور@0.35 | على@0.81 | الوشوش@1.01 | في@1.51 | كل@1.65 | حتة@1.89 | حتى@2.33 | في@2.71 | البريزة!@2.83
+l2 cut 0.25s flow=live nbad=0 pauses=0 | عشان@0.00 | معرفة@0.31 | الوشوش@0.85 | بسرعة@1.09 | كانت@1.51 | بتنقذ@2.00 | حياة@2.56 | أجدادنا.@3.02
+l3 cut 0.00s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.30 | الشنطة@0.50 | دي@0.92 | شكلها@1.08 | زعلانة؟@1.40
+l4 cut 0.00s flow=gentle nbad=0 pauses=0 | حتى@0.00 | البيبي@0.39 | بيبص@0.81 | للوش@1.53 | قبل@1.87 | أي@2.11 | حاجة@2.19 | تانية.@2.43
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والقمر؟@0.18 | أنا@0.83 | شايفة@1.09 | فيه@1.35 | وش@1.51 | بيضحك!@1.65
+[FS/FS-B38] 19.17s 1150 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/FS-B38.mp4
