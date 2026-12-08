@@ -205,3 +205,28 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: لو الشمس برتقانة الأرض تبقى إيه
       phones: l aʊ ʃ ʃ a m s b u r t u ʔ eː n ʔ l a r d t i b a ʔ iː
 TOTAL dur 16.85 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7847.22it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7652.75it/s]
+[0] E/Mariam: لو الشمس برتقانة… كوكبنا يبقى إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25549.30it/s]
+     take 1: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.032 unheard=[] lively=16.2
+     take 2: bad=1 [('بُرْتُقَانَة', ['U->I (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.172 unheard=[] lively=23.1
+     take 3: bad=0 [] whisper=0.301 unheard=[] lively=26.2
+     take 4: bad=0 [] whisper=0.032 unheard=[] lively=27.0
+     take 5: bad=1 [('الشَّمْس', ['extra vowel A'])] whisper=0.311 unheard=[] lively=22.0
+     take 6: bad=0 [] whisper=0.140 unheard=[] lively=24.8
+   => BEST bad=0 [] whisper=0.032 (6 takes)
+      say: لَو الشمس بُرْتُءَانَة. كوكبنا يبقى إِيه؟
+      heard: لو الشمس برتقان كوكبنا يبقى إيه
+      phones: l a ʃ ʃ a m s b u r t u e n k aʊ k a b n e b ɛ iː
+TOTAL dur 16.9 s | lines with vowel issues: 0 | worst whisper 0.171
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22184.89it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الشمس@0.22 | برتقانة@0.58 | كوكبنا@1.23 | يبقى@1.73 | إيه؟@1.97
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | حباية@0.00 | رمل@0.66 | صغيرة@1.02 | بعيدة@1.66 | عنها@2.34 | حوالي@2.54 | عشرة@2.90 | متر.@3.20
+l2 cut 0.00s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل؟!@0.28 | طب@0.69 | والنجم@1.15 | اللي@1.47 | جنبنا؟@1.61
+l3 cut 0.00s flow=live nbad=0 pauses=0 | برتقانة@0.00 | تانية@0.87 | على@1.28 | بعد@1.72 | أكتر@2.00 | من@2.42 | ألفين@2.54 | كيلو.@2.86
+l4 cut 0.46s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.36 | الشمس@0.48 | في@0.88 | مصر@1.00 | النجم@1.43 | اللي@2.17 | جنبها@2.33 | هيكون@2.71 | في@3.07 | ألمانيا!@3.19
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.85 | بالشكل@1.29 | ده؟!@1.59
+[FS/FS-A16] 19.93s 1195 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4
