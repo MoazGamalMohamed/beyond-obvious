@@ -103,3 +103,29 @@ l2 cut 0.34s flow=live nbad=0 pauses=0 | بس@0.00 | النجوم@0.24 | الل�
 l3 cut 0.00s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.36 | الرمل؟!@0.50 | أنا@1.06 | مش@1.22 | مصدقة!@1.42
 l4 cut 0.22s flow=live nbad=1 pauses=0 | لكل@0.00 | حباية@0.38 | رمل@0.78 | على@1.12 | الأرض@1.26 | فيه@1.64 | نجوم@1.96 | بالآلاف!@2.22
 l5 cut 0.03s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.18 | عندي@0.36 | رملة@0.64 | في@0.94 | الجزمة@1.04 | يعني@1.42 | معايا@1.83 | كام@2.13 | نجمة؟@2.33
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4780.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 380/527 [00:00<00:00, 3798.44it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4395.46it/s]
+[4] P/Mohammed: لكل حباية رمل على الأرض… فيه نجوم بالآلاف!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26839.90it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=17.7
+     take 2: bad=1 [('لِكُلّ', ['extra vowel O'])] whisper=0.000 unheard=[] lively=17.6
+     take 3: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=18.1
+     take 4: bad=1 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.27 vs moaz 0.91)'])] whisper=0.000 unheard=[] lively=18.1
+     take 5: bad=1 [('رَمْل', ['A->U'])] whisper=0.210 unheard=['حبايه'] lively=17.3
+     take 6: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=14.4
+     take 7: bad=0 [] whisper=0.025 unheard=[] lively=15.5
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: لِكُلّ حَبَّايِت رَمْل عَلَى الأَرْض، فِيه نُجُوم بِالآلَاف!
+      heard: لكل حباية رمل على الأرض فيه نجوم بالألاف
+      phones: l i k u n ħ a b aɪ t r ɔ m l a l ɔ l ɔ r d f iː h n u ɡ uː m b i l e l e f
+TOTAL dur 16.32 s | lines with vowel issues: 0 | worst whisper 0.022
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14460.41it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حبات@0.00 | الرمل@0.34 | في@0.60 | الدنيا@0.74 | أكتر@1.12 | من@1.44 | أي@1.56 | حاجة!@1.74
+l1 cut 0.00s flow=live nbad=0 pauses=0 | رمل@0.00 | كل@0.24 | الشطوط@0.46 | والصحاري@0.94 | عدد@1.61 | ضخم@1.95 | أوي.@2.31
+l2 cut 0.34s flow=live nbad=0 pauses=0 | بس@0.00 | النجوم@0.24 | اللي@0.64 | في@0.88 | الكون@1.00 | أكتر@1.36 | منه@1.88 | بكتير!@2.12
+l3 cut 0.00s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.34 | الرمل؟!@0.48 | أنا@1.06 | مش@1.22 | مصدقة!@1.42
+l4 cut 0.28s flow=live nbad=0 pauses=0 | لكل@0.00 | حباية@0.31 | رمل@0.79 | على@1.03 | الأرض@1.21 | فيه@1.57 | نجوم@1.93 | بالآلاف!@2.25
+l5 cut 0.03s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.18 | عندي@0.36 | رملة@0.64 | في@0.94 | الجزمة@1.04 | يعني@1.42 | معايا@1.83 | كام@2.13 | نجمة؟@2.33
+[FS/FS-A35] 18.46s 1107 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A35/FS-A35.mp4
