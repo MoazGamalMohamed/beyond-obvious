@@ -1,15 +1,35 @@
 name: Delete a scheduled reel (one-off cleanup)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      page_id:
+        description: "Page id the reel belongs to (BO 1413650968505167, WL 1484071088120232, IZ 1494526067076336, FS 1508906655640704)"
+        required: true
+        type: string
+      vid:
+        description: "Video id of the scheduled reel to delete"
+        required: true
+        type: string
+      expect:
+        description: "Text the reel's caption must contain (safety check)"
+        required: true
+        type: string
 jobs:
   delete:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Delete duplicate scheduled reel
+      - name: Delete one scheduled reel (refuses if published, other Page, or caption mismatch)
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_PAGE_ID: ${{ inputs.page_id }}
+          DELETE_VID: ${{ inputs.vid }}
+          DELETE_EXPECT: ${{ inputs.expect }}
         run: python deletepost.py
