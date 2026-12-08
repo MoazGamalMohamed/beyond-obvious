@@ -1,0 +1,295 @@
+# -*- coding: utf-8 -*-
+"""Blender: procedural 3D "inside the body" hero shots for the Beyond Obvious long-forms.
+
+Run:  xvfb-run -a blender -b -noaudio -P bio.py
+Env:  TERRAIN_DIR (folder with shot.json), TERRAIN_OUT (frames), TERRAIN_RES, TERRAIN_FRAMES (as flyover.py)
+shot.json: {"kind": "bio", "bio": "dna" | "divide" | "neurons" | "blood", "seconds": 10, "fps": 30,
+            "seed": 3, "samples": 24}
+Everything here is built from code (no downloaded models), so the shots are ours to use.
+"""
+import os, json, math, random
+import bpy, bmesh
+from mathutils import Vector
+
+D = os.environ["TERRAIN_DIR"]; OUT = os.environ.get("TERRAIN_OUT", os.path.join(D, "frames"))
+cfg = json.load(open(os.path.join(D, "shot.json")))
+RW, RH = map(int, os.environ.get("TERRAIN_RES", "1920x1080").split("x"))
+KIND = cfg["bio"]; R = random.Random(cfg.get("seed", 3))
+FPS = cfg.get("fps", 30); N = int(cfg.get("seconds", 10) * FPS)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start = 1; sc.frame_end = N
+
+
+def mat(name, base, emit=None, strength=0.0, rough=0.4, alpha=1.0, trans=0.0, sss=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Base Color"].default_value = (*base, 1)
+    b.inputs["Roughness"].default_value = rough
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1); b.inputs["Emission Strength"].default_value = strength
+    if trans:
+        b.inputs["Transmission Weight"].default_value = trans
+    if sss:
+        b.inputs["Subsurface Weight"].default_value = sss
+    if alpha < 1:
+        b.inputs["Alpha"].default_value = alpha
+        try:
+            m.surface_render_method = "BLENDED"
+        except Exception:
+            pass
+    return m
+
+
+def world(col, strength=1.0):
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+    bg = w.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (*col, 1)
+    bg.inputs["Strength"].default_value = strength
+
+
+def light(kind, loc, energy, col=(1, 1, 1), size=1.0, rot=(0, 0, 0)):
+    l = bpy.data.lights.new("l", kind); l.energy = energy; l.color = col
+    if hasattr(l, "size"):
+        l.size = size
+    o = bpy.data.objects.new("l", l); o.location = loc; o.rotation_euler = rot; sc.collection.objects.link(o)
+    return o
+
+
+def camera(lens=40, focus=None, fstop=2.8):
+    cam = bpy.data.cameras.new("cam"); cam.lens = lens; cam.clip_start = 0.01; cam.clip_end = 500
+    co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
+    if focus is not None:
+        cam.dof.use_dof = True; cam.dof.focus_object = focus; cam.dof.aperture_fstop = fstop
+    tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt)
+    c = co.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
+    return co, tgt
+
+
+def key(o, attr, frames_vals):
+    for f, v in frames_vals:
+        setattr(o, attr, v); o.keyframe_insert(attr, frame=f)
+
+
+def sphere(loc, r, m, seg=24):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg, ring_count=seg // 2)
+    o = bpy.context.active_object; o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
+
+
+def tube(p0, p1, r, m):
+    d = Vector(p1) - Vector(p0)
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d.length, location=(Vector(p0) + Vector(p1)) / 2, vertices=12)
+    o = bpy.context.active_object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y")
+    o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
+
+
+def motes(n, spread, m, r=0.02):
+    """Floating specks in the background (depth cue)."""
+    for _ in range(n):
+        sphere((R.uniform(-spread, spread), R.uniform(-spread, spread), R.uniform(-spread, spread)), r * R.uniform(0.5, 1.6), m, seg=8)
+
+
+# ---------------------------------------------------------------- shots
+def shot_dna():
+    world((0.004, 0.008, 0.025))
+    root = bpy.data.objects.new("helix", None); sc.collection.objects.link(root)
+    mA = mat("bbA", (0.05, 0.35, 1.0), emit=(0.05, 0.35, 1.0), strength=2.0, rough=0.2)
+    mB = mat("bbB", (1.0, 0.55, 0.05), emit=(1.0, 0.45, 0.05), strength=2.0, rough=0.2)
+    pairs = [mat("p%d" % i, c, emit=c, strength=0.6, rough=0.35) for i, c in
+             enumerate([(0.2, 0.9, 0.7), (1.0, 0.35, 0.4), (0.6, 0.45, 1.0), (1.0, 0.85, 0.3)])]
+    turns, per, rad, rise = 8, 10, 1.0, 0.34
+    n = turns * per
+    prev = None
+    for i in range(n):
+        a = 2 * math.pi * i / per; z = (i - n / 2) * rise
+        pa = (rad * math.cos(a), rad * math.sin(a), z); pb = (rad * math.cos(a + 2.4), rad * math.sin(a + 2.4), z)
+        for p, mm in ((pa, mA), (pb, mB)):
+            o = sphere(p, 0.11, mm, seg=16); o.parent = root
+        if prev:
+            o = tube(prev[0], pa, 0.07, mA); o.parent = root
+            o = tube(prev[1], pb, 0.07, mB); o.parent = root
+        prev = (pa, pb)
+        mid = ((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2, z)
+        k = R.randrange(4)
+        o = tube(pa, mid, 0.045, pairs[k]); o.parent = root
+        o = tube(mid, pb, 0.045, pairs[(k + 2) % 4]); o.parent = root
+    key(root, "rotation_euler", [(1, (0, 0, 0)), (N, (0, 0, math.radians(110)))])
+    md = mat("mote", (0.4, 0.6, 1.0), emit=(0.4, 0.6, 1.0), strength=2.0); motes(120, 9, md)
+    light("AREA", (4, -4, 5), 600, (0.7, 0.8, 1.0), size=4, rot=(math.radians(40), 0, math.radians(45)))
+    light("AREA", (-5, 3, -2), 300, (1.0, 0.7, 0.4), size=4, rot=(math.radians(-60), 0, math.radians(-120)))
+    co, tgt = camera(lens=50, focus=tgt_dummy((0, 0, 0)), fstop=1.2)
+    key(co, "location", [(1, Vector((6.5, -3.0, -9.0))), (N, Vector((5.5, -3.5, 3.0)))])
+    key(tgt, "location", [(1, Vector((0, 0, -6.0))), (N, Vector((0, 0, 3.5)))])
+    co.data.dof.focus_object = tgt
+
+
+def tgt_dummy(loc):
+    e = bpy.data.objects.new("focus", None); e.location = loc; sc.collection.objects.link(e); return e
+
+
+def shot_divide():
+    world((0.01, 0.004, 0.012))
+    mb = bpy.data.metaballs.new("cell"); mb.resolution = 0.06; mb.render_resolution = 0.03
+    ob = bpy.data.objects.new("cell", mb); sc.collection.objects.link(ob)
+    mc = bpy.data.materials.new("membrane"); mc.use_nodes = True; nt = mc.node_tree
+    for nd in list(nt.nodes):
+        if nd.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(nd)
+    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.35
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.45, 0.55, 1); em.inputs["Strength"].default_value = 3.0
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lw.outputs["Facing"], mx.inputs["Fac"]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    try:
+        mc.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    mb.materials.append(mc)
+    e1 = mb.elements.new(); e1.radius = 1.6; e2 = mb.elements.new(); e2.radius = 1.6
+    mn = mat("nucleus", (0.35, 0.15, 0.9), emit=(0.45, 0.2, 1.0), strength=1.6)
+    n1 = sphere((0, 0, 0), 0.55, mn); n2 = sphere((0, 0, 0), 0.55, mn)
+    for f in range(1, N + 1, 3):
+        t = (f - 1) / (N - 1); s = 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, (t - 0.15) / 0.75)))
+        x = 0.05 + 1.55 * s
+        e1.co = (-x, 0, 0); e2.co = (x, 0, 0)
+        e1.keyframe_insert("co", frame=f); e2.keyframe_insert("co", frame=f)
+        for nn, sgn in ((n1, -1), (n2, 1)):
+            nn.location = (sgn * x * 1.05, 0, 0); nn.keyframe_insert("location", frame=f)
+    md = mat("mote", (1.0, 0.6, 0.7), emit=(1.0, 0.5, 0.6), strength=1.5); motes(90, 8, md, r=0.03)
+    light("AREA", (3, -4, 4), 700, (1.0, 0.85, 0.85), size=5, rot=(math.radians(45), 0, math.radians(35)))
+    light("AREA", (-4, 4, -1), 400, (0.6, 0.7, 1.0), size=5, rot=(math.radians(-80), 0, math.radians(-135)))
+    co, tgt = camera(lens=50, focus=tgt_dummy((0, 0, 0)), fstop=2.8)
+    key(co, "location", [(1, Vector((1.0, -7.5, 2.2))), (N, Vector((-1.2, -6.8, 1.4)))])
+    co.data.dof.focus_object = tgt
+
+
+def shot_neurons():
+    world((0.003, 0.004, 0.015))
+    ms = mat("soma", (0.2, 0.45, 1.0), emit=(0.15, 0.45, 1.0), strength=2.2, rough=0.3)
+    md = mat("dend", (0.15, 0.2, 0.6), emit=(0.35, 0.25, 0.95), strength=1.6, rough=0.4)
+    mp = mat("spike", (1.0, 0.85, 0.4), emit=(1.0, 0.8, 0.35), strength=25.0)
+    somas = [Vector((R.uniform(-7, 7), R.uniform(-7, 7), R.uniform(-3, 3))) for _ in range(34)]
+    for p in somas:
+        sphere(p, R.uniform(0.18, 0.3), ms, seg=16)
+    curves = []
+    for i, p in enumerate(somas):
+        near = sorted(somas, key=lambda q: (q - p).length)[1:4]
+        for q in near[:R.randint(2, 3)]:
+            cu = bpy.data.curves.new("c", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.013; cu.bevel_resolution = 2
+            sp = cu.splines.new("BEZIER"); sp.bezier_points.add(1)
+            mid = (p + q) / 2 + Vector((R.uniform(-1, 1), R.uniform(-1, 1), R.uniform(-1, 1)))
+            for bp, pos in zip(sp.bezier_points, (p, q)):
+                bp.co = pos; bp.handle_left_type = bp.handle_right_type = "AUTO"
+            sp.bezier_points[0].handle_right_type = "FREE"; sp.bezier_points[0].handle_right = mid
+            sp.bezier_points[1].handle_left_type = "FREE"; sp.bezier_points[1].handle_left = mid
+            o = bpy.data.objects.new("d", cu); o.data.materials.append(md); sc.collection.objects.link(o)
+            curves.append((p, mid, q))
+    for (p, m, q) in R.sample(curves, min(40, len(curves))):        # spikes travelling along the dendrites
+        s = sphere(p, 0.07, mp, seg=10)
+        f0 = R.randint(1, max(2, N - 45)); dur = R.randint(25, 45)
+        for k in range(0, dur + 1, 3):
+            t = k / dur
+            pos = (1 - t) ** 2 * p + 2 * (1 - t) * t * m + t ** 2 * q
+            s.location = pos; s.keyframe_insert("location", frame=f0 + k)
+        s.scale = (0, 0, 0); s.keyframe_insert("scale", frame=f0 - 1)
+        s.scale = (1, 1, 1); s.keyframe_insert("scale", frame=f0)
+        s.scale = (1, 1, 1); s.keyframe_insert("scale", frame=f0 + dur)
+        s.scale = (0, 0, 0); s.keyframe_insert("scale", frame=f0 + dur + 1)
+    co, tgt = camera(lens=32, focus=tgt_dummy((0, 0, 0)), fstop=2.2)
+    key(co, "location", [(1, Vector((-3, -13, 2.5))), (N, Vector((3, -9.5, 0.5)))])
+    key(tgt, "location", [(1, Vector((0, 0, 0))), (N, Vector((1.5, 0, 0)))])
+    co.data.dof.focus_object = tgt
+
+
+def rbc_mesh():
+    """A red blood cell: the classic biconcave disc (Evans-Fung profile), as a surface of revolution."""
+    bm = bmesh.new(); nr, na = 14, 28
+    C0, C2, C4 = 0.207, 2.003, -1.123
+    rings = []
+    for side in (1, -1):
+        ring_list = []
+        for i in range(nr + 1):
+            r = 0.999 * i / nr
+            z = side * 0.5 * math.sqrt(max(0.0, 1 - r * r)) * (C0 + C2 * r * r + C4 * r ** 4)
+            ring_list.append([bm.verts.new((r * math.cos(2 * math.pi * k / na), r * math.sin(2 * math.pi * k / na), z))
+                              for k in range(na)])
+        rings.append(ring_list)
+    for ring_list in rings:
+        for i in range(nr):
+            for k in range(na):
+                a, b = ring_list[i][k], ring_list[i][(k + 1) % na]
+                c, d = ring_list[i + 1][(k + 1) % na], ring_list[i + 1][k]
+                try:
+                    bm.faces.new((a, b, c, d))
+                except ValueError:
+                    pass
+    for k in range(na):                                            # close the rim
+        a, b = rings[0][nr][k], rings[0][nr][(k + 1) % na]
+        c, d = rings[1][nr][(k + 1) % na], rings[1][nr][k]
+        bm.faces.new((a, b, c, d))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("rbc"); bm.to_mesh(me); bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def shot_blood():
+    world((0.03, 0.002, 0.003), 0.6)
+    L = 60.0
+    bpy.ops.mesh.primitive_cylinder_add(radius=3.2, depth=L, vertices=64, location=(0, 0, 0), rotation=(0, math.radians(90), 0))
+    v = bpy.context.active_object; bpy.ops.object.shade_smooth()
+    v.data.materials.append(mat("vessel", (0.22, 0.01, 0.015), rough=0.55, sss=0.5, emit=(0.30, 0.015, 0.02), strength=0.3))
+    me = rbc_mesh(); mr = mat("rbc", (0.75, 0.04, 0.05), rough=0.3, sss=0.6, emit=(0.5, 0.02, 0.02), strength=0.08)
+    me.materials.append(mr)
+    for i in range(170):
+        o = bpy.data.objects.new("c", me); sc.collection.objects.link(o)
+        rr = 2.6 * math.sqrt(R.random()); a = R.uniform(0, 2 * math.pi)
+        y, z = rr * math.cos(a), rr * math.sin(a)
+        x0 = R.uniform(-L / 2, L / 2 - 6); speed = (1.0 - (rr / 3.2) ** 2) * 2.2 + 0.5    # faster in the middle
+        o.scale = (0.45, 0.45, 0.45)
+        r0 = (R.uniform(0, 6.3), R.uniform(0, 6.3), R.uniform(0, 6.3))
+        T = (N - 1) / FPS
+        o.location = (x0, y, z); o.keyframe_insert("location", frame=1)
+        o.rotation_euler = r0; o.keyframe_insert("rotation_euler", frame=1)
+        o.location = (x0 + speed * T, y, z); o.keyframe_insert("location", frame=N)
+        o.rotation_euler = (r0[0] + 0.8 * T, r0[1] + 0.5 * T, r0[2]); o.keyframe_insert("rotation_euler", frame=N)
+        if o.animation_data and o.animation_data.action:
+            for fc in getattr(o.animation_data.action, "fcurves", []):
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "LINEAR"
+    light("POINT", (-6, 0, 0), 250, (1.0, 0.7, 0.6))
+    light("POINT", (6, 0, 1.0), 450, (1.0, 0.8, 0.7))
+    co, tgt = camera(lens=24, focus=tgt_dummy((4, 0, 0)), fstop=2.0)
+    key(co, "location", [(1, Vector((-14, 0.6, 0.3))), (N, Vector((-6, -0.4, -0.3)))])
+    key(tgt, "location", [(1, Vector((0, 0, 0))), (N, Vector((8, 0, 0)))])
+    co.data.dof.focus_distance = 5.0; co.data.dof.focus_object = None
+
+
+{"dna": shot_dna, "divide": shot_divide, "neurons": shot_neurons, "blood": shot_blood}[KIND]()
+
+# ---------------------------------------------------------------- render
+eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+sc.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in eng else "BLENDER_EEVEE_NEXT"
+try:
+    sc.eevee.taa_render_samples = int(cfg.get("samples", 24))
+except Exception:
+    pass
+sc.render.resolution_x, sc.render.resolution_y = RW, RH; sc.render.resolution_percentage = 100
+vts = [v.identifier for v in sc.view_settings.bl_rna.properties["view_transform"].enum_items]
+sc.view_settings.view_transform = cfg.get("view", "Standard") if cfg.get("view", "Standard") in vts else "Filmic"
+looks = [v.identifier for v in sc.view_settings.bl_rna.properties["look"].enum_items]
+for lk in ("AgX - Medium High Contrast", "Medium High Contrast", "None"):
+    if lk in looks:
+        sc.view_settings.look = lk; break
+sc.view_settings.exposure = cfg.get("exposure", 0.0)
+sc.render.image_settings.file_format = "PNG"
+os.makedirs(OUT, exist_ok=True)
+fr = os.environ.get("TERRAIN_FRAMES")
+a, b = (map(int, fr.split(":")) if fr else (1, N))
+for f in range(a, min(b, N) + 1):
+    sc.frame_set(f)
+    sc.render.filepath = os.path.join(OUT, "frame_%04d.png" % f)
+    bpy.ops.render.render(write_still=True)
+print("rendered frames", a, "to", min(b, N))

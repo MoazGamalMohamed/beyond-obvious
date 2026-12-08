@@ -35,6 +35,8 @@ def get(url, **params):
 def main(name):
     spec = json.load(open(os.path.join(HERE, "shots", name + ".json")))
     out = os.path.join(HERE, "..", "build", "terrain", name); os.makedirs(out, exist_ok=True)
+    if spec.get("kind") == "bio":                  # procedural shot (bio.py): nothing to download
+        json.dump(spec, open(os.path.join(out, "shot.json"), "w"), indent=1); print(name, "bio"); return
     w, s, e, n = spec["bbox"]; bbox = f"{w},{s},{e},{n}"
     lat = math.radians((s + n) / 2)
     spec["km"] = [round((e - w) * 111.32 * math.cos(lat), 2), round((n - s) * 110.57, 2)]
