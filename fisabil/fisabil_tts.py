@@ -56,6 +56,15 @@ def full_check(wav, targets, strict, hard, cons, breaks, voice):
             byw.setdefault(wi, (w, []))[1].extend(y)
         rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
         nbad = len(rep)
+    if os.environ.get("FS_SHADDA", "1") != "0":                  # held doubled consonants vs moaz's reading
+        e = NREF._load()["by_tg"].get(tuple(targets))
+        if e and not e.get("recovered"):
+            import eg_timing as TM
+            byw = {wi: (w, list(y)) for wi, w, y in rep}
+            for wi, w, why, r, h in TM.compare(wav, None, targets, os.path.join(NREF.HERE, e["file"]), e["words"]):
+                byw.setdefault(wi, (w, []))[1].append(f"{why} ({r} vs moaz {h})")
+            rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
+            nbad = len(rep)
     if voice and os.environ.get("FS_VOICEID", "1") != "0":      # same speaker through the whole take (eg_voiceid)
         drift = VID.check(wav, voice)
         if drift:
