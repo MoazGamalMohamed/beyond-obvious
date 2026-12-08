@@ -165,6 +165,24 @@ def page_reels(page_id, tok, since):
     return [r for r in out if (r.get("created_time") or "")[:10] >= since.isoformat()]
 
 
+def scheduled_posts(page_id, tok):
+    """The Page's scheduled (not yet published) posts, including scheduled reels."""
+    out = paged("%s/scheduled_posts" % page_id, tok,
+                lambda u: M.get(u, tok=tok, limit=100,
+                                fields="id,message,scheduled_publish_time,created_time,"
+                                       "attachments{media_type,target{id}}")
+                if not u.startswith("http") else M._req(u),
+                lambda r: False)
+    rows = []
+    for r in out:
+        att = ((r.get("attachments") or {}).get("data") or [{}])[0]
+        rows.append(dict(id=((att.get("target") or {}).get("id")) or r.get("id"), post_id=r.get("id"),
+                         description=r.get("message") or "", published=False,
+                         scheduled_publish_time=r.get("scheduled_publish_time"),
+                         created_time=r.get("created_time"), media=att.get("media_type")))
+    return rows
+
+
 def audit_fb(b, now, tok):
     items = month_items(b["meta"], "fb")
     state = load(b["fb"], {}).get("posted", {})
@@ -174,6 +192,13 @@ def audit_fb(b, now, tok):
     except Exception as e:
         reels = None
         print("  (could not list the Page's reels: %s)" % str(e)[:150])
+    try:
+        sp = scheduled_posts(b["page"], tok)
+        print("  (Page has %d scheduled post(s); first: %s)" % (
+            len(sp), json.dumps(sp[:1], ensure_ascii=False)[:300]))
+        reels = (reels or []) + sp
+    except Exception as e:
+        print("  (could not list scheduled posts: %s)" % str(e)[:200])
     if reels is not None:
         tracked = set(str(v) for v in state.values())
         print("  (Page holds %d reel(s) created since %s)" % (len(reels), since))
