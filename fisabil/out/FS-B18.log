@@ -105,3 +105,140 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بتقطق صوابعي كتير كده هيجيل يخشونة
       phones: p t ʊ t s ɔ ɔ b eː k i t iː r k e d a h aɪ ɡ i l ɪ x ʊ ʃ uː n ɛ
 TOTAL dur 16.31 s | lines with vowel issues: 1 | worst whisper 0.245
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5107.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 379/527 [00:00<00:00, 3778.97it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4543.57it/s]
+[0] E/Mariam: بفرقع صوابعي كتير… كده هيجيلي خشونة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26021.08it/s]
+     take 1: bad=0 [] whisper=0.029 unheard=[] lively=19.6
+     take 2: bad=1 [('صَوَابْعِي', ['dropped A*'])] whisper=0.236 unheard=[] lively=23.0
+     take 3: bad=2 [('صَوَابْعِي', ['dropped A*']), ('هَيِجِيلِي', ['dropped A'])] whisper=0.178 unheard=[] lively=19.1
+     take 4: bad=2 [('هَيِجِيلِي', ['dropped A', 'dropped I']), ('خُشُونَة', ['U->A (unclear)'])] whisper=0.147 unheard=[] lively=19.2
+     take 5: bad=1 [('صَوَابْعِي', ['dropped A*'])] whisper=0.029 unheard=[] lively=18.5
+     take 6: bad=2 [('هَيِجِيلِي', ['dropped A']), ('خُشُونَة', ['dropped U'])] whisper=0.000 unheard=[] lively=17.6
+     take 7: bad=2 [('هَيِجِيلِي', ['dropped A']), ('خُشُونَة', ['dropped U'])] whisper=0.176 unheard=[] lively=18.5
+     take 8: bad=3 [('كِدَه', ['dropped I']), ('هَيِجِيلِي', ['dropped A']), ('خُشُونَة', ['U->A (unclear)'])] whisper=0.295 unheard=['كده'] lively=14.3
+   => BEST bad=0 [] whisper=0.029 (8 takes)
+      say: بَفَرْقَع صَوَابْعِي كِتِير. كِدَه هَيِجِيلِي خُشُونَة؟
+      heard: بفرقة صوابعي كتير كده هيجيلي خشونة
+      phones: b a f ɔ r a s a ɔ b ɛ k i t iː r k e d ɛ h a ɡ i l i x u ʃ uː n a
+TOTAL dur 16.31 s | lines with vowel issues: 0 | worst whisper 0.245
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25119.50it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بفرقع@0.00 | صوابعي@0.35 | كتير@0.75 | كده@1.18 | هيجيلي@1.44 | خشونة؟@1.80
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | الصوت@0.00 | ده@0.58 | فقاعة@0.78 | صغيرة@1.26 | بتبان@1.92 | فجأة@2.62 | في@2.96 | المفصل.@3.04
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.34
+l3 cut 0.00s flow=live nbad=1 pauses=0 | فيه@0.00 | دكتور@0.27 | طقطق@0.65 | صوابع@1.15 | إيد@1.65 | واحدة@1.83 | بس@2.11 | ستين@2.49 | سنة.@3.19
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.56 | الإيدين@0.86 | ببعض@1.20 | ملقاش@2.04 | أي@2.38 | فرق.@2.58
+l5 cut 0.00s flow=live nbad=1 pauses=0 | ستين@0.00 | سنة@0.35 | طقطقة؟!@0.63 | ده@1.24 | نَفَس@1.46 | طويل!@1.64
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4873.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 411/527 [00:00<00:00, 4098.51it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4830.65it/s]
+[3] P/Mohammed: فيه دكتور طقطق صوابع إيد واحدة بس… ستين سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24822.18it/s]
+     take 1: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*'])] whisper=0.210 unheard=['ايد', 'واحده'] lively=15.7
+     take 2: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'A->U', 'MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.071 unheard=[] lively=16.5
+     take 3: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*', 'said light (1.24 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.024 unheard=[] lively=14.4
+     take 4: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)', 'said light (1.32 x plain a, needs <= 0.92): heavy letter not heard']), ('صَوَابِع', ['dropped A*'])] whisper=0.048 unheard=[] lively=15.7
+     take 5: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('صَوَابِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.210 unheard=['صوابع'] lively=20.0
+     take 6: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*', 'I->A (unclear)', 'said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['طاطا'] lively=11.5
+     take 7: bad=1 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['صوابع'] lively=15.1
+     take 8: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.048 unheard=[] lively=15.4
+   => BEST bad=1 [(2, 'طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: فِيه دكتور طَقْطَق صوابع إِيد واحدة بَسّ. سِتِّين سَنَة.
+      heard: في دكتور تقطق صواه بعيد واحدة بس ستين سنة
+      phones: f iː d u t u r t a q t a q s aʊ o b ɛ iː d w a ħ a d a b a s s i t iː n s e n
+[5] E/Mariam: ستين سنة طقطقة؟! ده نَفَس طويل!
+     take 1: bad=1 [('طَقْطَقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.245 unheard=[] lively=24.3
+     take 2: bad=1 [('طَقْطَقَة', ['dropped A*', 'dropped A*'])] whisper=0.048 unheard=[] lively=26.2
+     take 3: bad=0 [] whisper=0.177 unheard=[] lively=21.8
+     take 4: bad=2 [('طَقْطَقَة', ['dropped A*']), ('voice', ["voice drift 1.61-1.92 s at 126 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.177 unheard=[] lively=24.7
+     take 5: bad=0 [] whisper=0.215 unheard=['طاطاه'] lively=29.8
+     take 6: bad=1 [('طَقْطَقَة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.177 unheard=[] lively=17.7
+     take 7: bad=1 [('طَقْطَقَة', ['dropped A*'])] whisper=0.293 unheard=['طاطاه'] lively=17.5
+     take 8: bad=1 [('سَنَة', ['dropped A'])] whisper=0.245 unheard=['طاطاه'] lively=27.8
+   => BEST bad=0 [] whisper=0.177 (8 takes)
+      say: سِتِّين سنة طَءْطَءَة؟ ده نَفَس طَوِيل!
+      heard: ستين سنة تقطأ ده نفس طويل
+      phones: s i t iː n s a n a t a t a d a n a f a s t ɔ iː l
+TOTAL dur 16.49 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5852.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 400/527 [00:00<00:00, 3992.22it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4815.46it/s]
+[3] P/Mohammed: فيه دكتور طقطق صوابع إيد واحدة بس… ستين سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27041.10it/s]
+     take 1: bad=1 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.071 unheard=[] lively=12.9
+     take 2: bad=2 [('طَقْطَق', ['A->U']), ('صَوَابِع', ['dropped A*', 'dropped A*', 'I->A (unclear)'])] whisper=0.131 unheard=[] lively=13.6
+     take 3: bad=1 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.048 unheard=[] lively=13.9
+     take 4: bad=2 [('طَقْطَق', ['A->U', 'MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*', 'I->A (unclear)'])] whisper=0.024 unheard=[] lively=31.2
+     take 5: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*'])] whisper=0.048 unheard=[] lively=13.0
+     take 6: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*'])] whisper=0.048 unheard=[] lively=14.1
+     take 7: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*', 'said light (1.01 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['صوابع'] lively=14.2
+     take 8: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)']), ('صَوَابِع', ['dropped A*'])] whisper=0.071 unheard=[] lively=12.4
+   => BEST bad=1 [(2, 'طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.048 (8 takes)  <-- CHECK
+      say: فِيه دكتور طَقْطَق صَوَابِع إيد وَاحْدَة بَسّ. سِتِّين سَنَة.
+      heard: في دكتور تقطق صوابع ايد واحدة بس ستين سنة
+      phones: f iː d u q t u r t o q t a q s ɔ o b ɛ iː d w a x d a b a s s i t iː n s e n a
+TOTAL dur 16.24 s | lines with vowel issues: 1 | worst whisper 0.177
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5203.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 398/527 [00:00<00:00, 3970.77it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4680.76it/s]
+[3] P/Mohammed: فيه دكتور طقطق صوابع إيد واحدة بس… ستين سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23738.70it/s]
+     take 1: bad=1 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.048 unheard=[] lively=13.9
+     take 2: bad=1 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=18.7
+     take 3: bad=0 [] whisper=0.024 unheard=[] lively=16.9
+     take 4: bad=1 [('صَوَابِع', ['dropped A*', 'dropped A*', 'I->A (unclear)'])] whisper=0.131 unheard=[] lively=12.5
+     take 5: bad=0 [] whisper=0.203 unheard=[] lively=19.3
+     take 6: bad=0 [] whisper=0.048 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.024 (6 takes)
+      say: فِيه دكتور طَءْطَء صوابع إِيد وَاحْدَة بَسّ. سِتِّين سَنَة.
+      heard: فيه دكتور تقطأ صوابع ايد واحدة بس ستين سنة
+      phones: f iː d u k t uː r t a t a s oː o b e iː d w h d e b a s s i t iː n s e n
+TOTAL dur 16.15 s | lines with vowel issues: 0 | worst whisper 0.177
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22313.21it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بفرقع@0.00 | صوابعي@0.35 | كتير@0.75 | كده@1.18 | هيجيلي@1.44 | خشونة؟@1.80
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | الصوت@0.00 | ده@0.58 | فقاعة@0.78 | صغيرة@1.26 | بتبان@1.92 | فجأة@2.62 | في@2.96 | المفصل.@3.04
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.34
+l3 cut 0.05s flow=protect_live nbad=0 pauses=0 | فيه@0.00 | دكتور@0.13 | طقطق@0.47 | صوابع@0.79 | إيد@1.35 | واحدة@1.49 | بس@1.79 | ستين@2.14 | سنة.@2.81
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.56 | الإيدين@0.86 | ببعض@1.20 | ملقاش@2.04 | أي@2.38 | فرق.@2.58
+l5 cut 0.00s flow=live nbad=1 pauses=0 | ستين@0.00 | سنة@0.34 | طقطقة؟!@0.60 | ده@1.21 | نَفَس@1.45 | طويل!@1.63
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5445.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 401/527 [00:00<00:00, 4009.05it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5009.42it/s]
+[5] E/Mariam: ستين سنة طقطقة؟! ده نَفَس طويل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24488.91it/s]
+     take 1: bad=1 [('طَقْطَقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.177 unheard=[] lively=20.9
+     take 2: bad=3 [('طَقْطَقَة', ['MSA q (Egyptian says a glottal stop)']), ('نَفَس', ['dropped A']), ('طَوِيل', ['extra vowel I'])] whisper=0.177 unheard=[] lively=16.2
+     take 3: bad=2 [('طَقْطَقَة', ['dropped A*', 'dropped A*']), ('طَوِيل', ['dropped A*'])] whisper=0.293 unheard=['طاطاه'] lively=17.8
+     take 4: bad=2 [('طَقْطَقَة', ['dropped A*']), ('طَوِيل', ['dropped A*'])] whisper=0.215 unheard=['طاطاه'] lively=20.6
+     take 5: bad=1 [('طَقْطَقَة', ['dropped A*'])] whisper=0.293 unheard=['طاطاه'] lively=27.9
+     take 6: bad=2 [('طَقْطَقَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.22-0.73 s at 513 Hz = 2.51x Mariam's normal pitch (squeal)"])] whisper=0.038 unheard=[] lively=28.0
+     take 7: bad=2 [('طَقْطَقَة', ['dropped A*', 'dropped A*']), ('نَفَس', ['dropped A', 'dropped A'])] whisper=0.210 unheard=['طاطاه'] lively=24.9
+     take 8: bad=1 [('طَقْطَقَة', ['dropped A*'])] whisper=0.254 unheard=['طاطاه'] lively=26.6
+   => BEST bad=1 [(2, 'طَقْطَقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.177 (8 takes)  <-- CHECK
+      say: سِتِّين سَنَة طَقْطَقَة؟ دَه نَفَس طَوِيل!
+      heard: ستين سنة تقطق ده نفس طويل
+      phones: s i t i n s a n a t a k t a k a d e n a f a s t a iː l
+TOTAL dur 16.01 s | lines with vowel issues: 1 | worst whisper 0.177
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5087.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 392/527 [00:00<00:00, 3913.05it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4776.48it/s]
+[5] E/Mariam: ستين سنة طقطقة؟! ده نَفَس طويل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25514.85it/s]
+     take 1: bad=2 [('طَقْطَقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('نَفَس', ['dropped A'])] whisper=0.038 unheard=[] lively=24.1
+     take 2: bad=1 [('طَقْطَقَة', ['dropped A*', 'dropped A*'])] whisper=0.388 unheard=['طاطاه'] lively=25.9
+     take 3: bad=0 [] whisper=0.177 unheard=[] lively=25.8
+     take 4: bad=0 [] whisper=0.293 unheard=['طاطاه'] lively=25.2
+     take 5: bad=0 [] whisper=0.038 unheard=[] lively=22.1
+   => BEST bad=0 [] whisper=0.177 (5 takes)
+      say: سِتِّين سنة طَءْطَءَة؟ ده نَفَس طَوِيل!
+      heard: ستين سنة تقطأ ده نفس طويل
+      phones: s i t iː n s a n a t a t a n e n a f a s t a iː l
+TOTAL dur 16.01 s | lines with vowel issues: 0 | worst whisper 0.177
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24384.49it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بفرقع@0.00 | صوابعي@0.35 | كتير@0.75 | كده@1.18 | هيجيلي@1.44 | خشونة؟@1.80
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | الصوت@0.00 | ده@0.58 | فقاعة@0.78 | صغيرة@1.26 | بتبان@1.92 | فجأة@2.62 | في@2.96 | المفصل.@3.04
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.34
+l3 cut 0.05s flow=protect_live nbad=0 pauses=0 | فيه@0.00 | دكتور@0.13 | طقطق@0.47 | صوابع@0.79 | إيد@1.35 | واحدة@1.49 | بس@1.79 | ستين@2.14 | سنة.@2.81
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.56 | الإيدين@0.86 | ببعض@1.20 | ملقاش@2.04 | أي@2.38 | فرق.@2.58
+l5 cut 0.00s flow=live nbad=1 pauses=0 | ستين@0.00 | سنة@0.26 | طقطقة؟!@0.56 | ده@1.08 | نَفَس@1.40 | طويل!@1.56
