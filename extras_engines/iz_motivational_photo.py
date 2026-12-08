@@ -407,6 +407,37 @@ def draw_title(ctx, t):
     ctx.set_source_rgba(*GOLD, 0.8 * a); ctx.set_line_width(4); ctx.stroke()
 
 
+def draw_nudge(ctx, t):
+    """Follow nudge + open loop after the last sung line (moaz, Dec 8: growth change from February).
+    Two short lines under the lyric/title area, ~1.5-2 s before the end fade. Film keys:
+    "next": title of next Sunday's song -> "Next Sunday: <next>" / "Follow so you don't miss it";
+    "nudge": [line1, line2] to override; "nudge": [] turns it off.
+    Default: "A new song every Sunday" / "Follow for the next one"."""
+    if not LINES:
+        return
+    lines = FILM.get("nudge")
+    if lines is None:
+        nxt = FILM.get("next")
+        lines = ([f"Next Sunday: {nxt}", "Follow so you don't miss it"] if nxt
+                 else ["A new song every Sunday", "Follow for the next one"])
+    if not lines:
+        return
+    t_in = min(max(LINES[-1]["t1"] + 0.5, DUR - 3.4), DUR - 2.2)
+    a = ease(prog(t, t_in, t_in + 0.35))
+    if a <= 0.01:
+        return
+    y0 = FILM.get("word_y", 600) + (170 if FILM.get("title_mode") == "end" else 0)
+    rise = 18 * (1 - a)
+    rg = cairo.RadialGradient(W / 2, y0 + 40, 30, W / 2, y0 + 40, 620)
+    rg.add_color_stop_rgba(0, 0, 0, 0, 0.38 * a); rg.add_color_stop_rgba(1, 0, 0, 0, 0)
+    ctx.rectangle(0, 0, W, H); ctx.set_source(rg); ctx.fill()
+    s1 = 60; D.font(ctx, s1); w1 = D.text_w(ctx, lines[0]); s1 = s1 if w1 < 960 else int(s1 * 960 / w1)
+    D.text(ctx, lines[0], W / 2, y0 + rise, s1, WHITE, INK, sw=s1 * 0.15, alpha=a)
+    if len(lines) > 1:
+        s2 = 54; D.font(ctx, s2); w2 = D.text_w(ctx, lines[1]); s2 = s2 if w2 < 960 else int(s2 * 960 / w2)
+        D.text(ctx, lines[1], W / 2, y0 + 82 + rise, s2, GOLD, INK, sw=s2 * 0.15, alpha=a)
+
+
 # ============================= frame =============================
 def frame_bgr(t):
     i = shot_at(t)
@@ -457,7 +488,7 @@ def frame_bytes(t):
     motes(ctx, t)
     fin = 1 - ease(prog(t, DUR - 1.6, DUR - 0.1))
     ctx.push_group()
-    draw_title(ctx, t); draw_lyrics(ctx, t); IZ.iz_tag(ctx)
+    draw_title(ctx, t); draw_lyrics(ctx, t); draw_nudge(ctx, t); IZ.iz_tag(ctx)
     ctx.pop_group_to_source(); ctx.paint_with_alpha(max(0.0, min(1.0, fin * 1.4)))
     surf.flush()
     return np.ascontiguousarray(buf[:, :W, :]).tobytes()

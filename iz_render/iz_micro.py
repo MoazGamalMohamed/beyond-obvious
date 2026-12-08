@@ -6,9 +6,13 @@ current engine at the new bar. The window ends where the chorus repeats, so the 
 frame 0 is seamless in the music and in the words.
 
 Frame 0: the phrase + "WHAT DOES IT MEAN?" (curiosity). When the meaning line is sung, a
-"= <meaning>" card lands and stays to the end. No recap card, no follow nudge (too long for 7 s).
+"= <meaning>" card lands and stays to the end. From February 2027 (moaz, Dec 8) a follow chip
+("New idiom every day", or IZ_NUDGE="Next: ..." to tease the next ultra) pops in over the last
+~1.5 s of the loop, after the meaning has landed, and clears before frame 0. IZ_NUDGE="" turns it
+off (the Dec/Jan sets aired without it). First comment = a question/tease in the manifest.
 
     python3 iz_micro.py IZ002 out_micro/IZ-M01.mp4
+    IZ_NUDGE="Next: why is Bruno spinning?" python3 iz_micro.py IZ002 out_micro/IZ-M01.mp4
 """
 import os, sys, json
 import numpy as np
@@ -45,7 +49,39 @@ def micro_hud(ctx, t, vignette=True):
         ctx.save(); ctx.translate(W / 2, 352); ctx.scale(km, km); ctx.rotate(0.02)
         D.label(ctx, "= " + MEANING.lower(), 0, 0, 56, INK, (1.0, 0.86, 0.25))
         ctx.restore()
+    follow_chip(ctx, t)
     IZ.iz_tag(ctx)
+
+
+NUDGE = os.environ.get("IZ_NUDGE", "New idiom every day")
+
+
+def follow_chip(ctx, t):
+    """White pill + Kiki-teal dot + pulsing red follow button, above the sung captions (y 1545)."""
+    if not NUDGE:
+        return
+    t0 = max(TB - 1.5, TM + 0.45); t1 = TB - 0.08
+    if not (t0 <= t < t1):
+        return
+    a = ease_out_back(prog(t, t0, t0 + 0.35))
+    if a < 0.03:
+        return
+    o = 1 - prog(t, t1 - 0.2, t1)
+    size = 48; D.font(ctx, size); tw = D.text_w(ctx, NUDGE)
+    w, h = tw + 64 + 124, 96
+    ctx.save(); ctx.translate(W / 2, 1405); ctx.scale(a * 1.2, a * 1.2); ctx.rotate(-0.02)
+    D.rrect(ctx, -w / 2 + 8, -h / 2 + 10, w, h, h / 2); ctx.set_source_rgba(0, 0, 0, 0.3 * o); ctx.fill()
+    D.rrect(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.set_source_rgba(*WHITE, o); ctx.fill_preserve()
+    ctx.set_source_rgba(*INK, o); ctx.set_line_width(7); ctx.stroke()
+    bx = -w / 2 + 52
+    ctx.arc(bx, 0, 30, 0, 6.2832); ctx.set_source_rgba(0.14, 0.72, 0.66, o); ctx.fill_preserve()
+    ctx.set_source_rgba(*INK, o); ctx.set_line_width(5); ctx.stroke()
+    D.text(ctx, NUDGE, bx + 44 + tw / 2, 2, size, INK, alpha=o)
+    px = w / 2 - 52; pr = 32 * (1 + 0.1 * np.sin((t - t0) * 9))
+    ctx.arc(px, 0, pr, 0, 6.2832); ctx.set_source_rgba(0.93, 0.16, 0.22, o); ctx.fill()
+    ctx.set_source_rgba(*WHITE, o); ctx.set_line_width(7)
+    ctx.move_to(px - 13, 0); ctx.line_to(px + 13, 0); ctx.move_to(px, -13); ctx.line_to(px, 13); ctx.stroke()
+    ctx.restore()
 
 
 W, H = E.W, E.H

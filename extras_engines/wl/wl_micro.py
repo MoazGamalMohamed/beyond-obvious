@@ -1,8 +1,10 @@
 """What If Lab 6-7 s value shorts (extra lane, Dec 2026).
 
 Same v5 engine as the daily episodes (flash-forward, Watt + Fizz, new bar), but only two lines:
-the surprising claim (pair), then the number that proves it (bars). No comment CTA and no follow
-nudge (too long for 7 s); the last line flows straight back into the first. Kept OUT of eps_data.A/B
+the surprising claim (pair), then the number that proves it (bars). From February 2027 a 1.5 s
+follow chip ("New experiment every day", or spec "nudge" = a tease of the next micro) lands right
+after the payoff, then the clip loops; specs marked legacy_loop keep the Dec/Jan tight loop. The
+first comment (question or tease, never a subscribe link) is the spec's fc. Kept OUT of eps_data.A/B
 so the daily numbering and schedule never see these.
 
 Numbers chosen so the bars read honestly at an int label (fmt_num rounds): densities in kg/m3,
@@ -274,6 +276,9 @@ MICRO = {
                 src="NASA planetary fact sheet: Jupiter 317.8 Earth masses; all other planets combined ~128.8",
                 fc="Jupiter vs everyone -- did you know? 👇"),
 }
+for _k in [f"WL-M{i:02d}" for i in range(1, 20)]:   # Dec + Jan sets aired without the chip
+    if _k in MICRO:
+        MICRO[_k]["legacy_loop"] = True
 
 # fixed off-slot episode numbers so these never touch the daily A/B schedule
 NUM = {"WL-M01": 229, "WL-M02": 231, "WL-M03": 233, "WL-M04": 235,
@@ -296,8 +301,12 @@ def render(epid, out="/home/user/wl_micro"):
         sys.exit(f"narration not ready for {epid} (run vox_gen for {sp['id']}_*)")
     os.makedirs(out, exist_ok=True)
     ep = A.build(item)
-    ep.NUDGE = ""                           # no follow chip in a 7 s short
-    ep.TAIL = 0.35                          # tight loop (daily episodes use 1.3 s)
+    if sp.get("legacy_loop"):               # Dec/Jan set: no chip, tight loop
+        ep.NUDGE = ""; ep.TAIL = 0.35
+    else:                                   # Feb 2027 on (moaz, Dec 8): 1.5 s follow chip after the payoff
+        ep.NUDGE = sp.get("nudge") or "New experiment every day"   # or a tease of the next micro
+        ep.NUDGE_LEN, ep.NUDGE_GAP, ep.NUDGE_Y, ep.NUDGE_K = 1.5, 0.1, P.CAP_Y, 1.3
+        ep.TAIL = 1.3
     mp4 = os.path.join(out, item["file"])
     P.render(ep, mp4)
     cov = mp4.replace(".mp4", "_cover.jpg")

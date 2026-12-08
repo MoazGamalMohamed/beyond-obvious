@@ -287,10 +287,11 @@ def countdown(ctx, t, ts, x=W / 2, y=1530, r=92, label=None):
     ctx.restore()
 
 
-def follow_nudge(ctx, t, tl, txt_s):
+def follow_nudge(ctx, t, tl, txt_s, span=3.3, end_gap=0.3, y=178, k=1.0):
     """Indirect follow reminder (D2): chip with a winking mini-Pip and a pulsing red + button,
-    shown from duration-3.3 s to duration-0.3 s, so it clears before the loop."""
-    t0, t1 = tl.duration - 3.3, tl.duration - 0.3
+    shown from duration-span to duration-end_gap, so it clears before the loop
+    (episodes: 3.3 s; 6-7 s micros: META nudge_len ~1.5 s right after the payoff)."""
+    t0, t1 = tl.duration - span, tl.duration - end_gap
     if not txt_s or not (t0 <= t < t1):
         return
     a = ease_out_back(prog(t, t0, t0 + 0.35), 2.0)
@@ -299,7 +300,7 @@ def follow_nudge(ctx, t, tl, txt_s):
     o = 1 - prog(t, t1 - 0.25, t1)
     size = 44; D.font(ctx, size); tw = D.text_w(ctx, txt_s)
     w = tw + 64 + 128; h = 94
-    ctx.save(); ctx.translate(W / 2, 178); ctx.scale(a, a); ctx.rotate(-0.02)
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(a * k, a * k); ctx.rotate(-0.02)
     D.rrect(ctx, -w / 2 + 8, -h / 2 + 10, w, h, h / 2); ctx.set_source_rgba(0, 0, 0, 0.3 * o); ctx.fill()
     D.rrect(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.set_source_rgba(*WHITE, o); ctx.fill_preserve()
     ctx.set_source_rgba(*INK, o); ctx.set_line_width(7); ctx.stroke()
@@ -346,7 +347,9 @@ def bo_hud(ctx, t, tl, meta):
         if a > 0.03:
             ctx.save(); ctx.translate(W / 2, meta.get("cta_y", 1520)); ctx.scale(a, a)
             D.label(ctx, no_emoji(meta["comment"]), 0, 0, size=46, fg=INK, bg=YELLOW); ctx.restore()
-    follow_nudge(ctx, t, tl, meta.get("nudge", "Tomorrow's is even weirder."))
+    follow_nudge(ctx, t, tl, meta.get("nudge", "Tomorrow's is even weirder."),
+                 span=meta.get("nudge_len", 3.3), end_gap=meta.get("nudge_gap", 0.3),
+                 y=meta.get("nudge_y", 178), k=meta.get("nudge_k", 1.0))
 
 
 # ==================================================================== camera + cast

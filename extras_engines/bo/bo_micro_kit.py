@@ -1,7 +1,7 @@
 """Shared helpers for the Beyond Obvious 6-7 s micro shorts (January 2027 set, BO-M08..M16).
 
 Each micro is: question on screen at frame 0 (hook badge + the scene already visible), the number,
-one plain why-line, loop back to frame 0. These helpers keep every micro on the same look:
+one plain why-line, a 1.5 s follow chip (from Feb 2027), loop back to frame 0. These helpers keep every micro on the same look:
 a scene card in the upper half, big animated numbers, clean labels, no overlap with the hook badge
 (badge occupies y ~150-370 until META["hook_out"]).
 """
@@ -10,6 +10,14 @@ import bo_nb as B
 from bo_nb import D, W, H, prog, ease, ease_out, ease_out_back, lerp, INK, WHITE, GOLD, TEAL, CORAL, YELLOW, RED
 
 CY = 700          # scene centre (below the hook badge)
+
+# February 2027 onward (moaz, Dec 8): every micro ends with a ~1.5 s follow chip right after the
+# payoff, tied to a reason, then loops. Spread into META:  META = dict(id=..., cap_y=1330, ..., **K.NUDGE)
+# (do not also pass tail or nudge*: NUDGE sets them; use {**K.NUDGE, "nudge_y": 1400} if cap_y differs). For an open loop, override the text with a tease
+# of the next BO micro, e.g. nudge="Next: why the sea is salty". The first comment (a question or
+# tease, never a subscribe link) goes in the manifest's first_comment field.
+NUDGE = dict(nudge="New weird fact every day", nudge_len=1.5, nudge_gap=0.1, nudge_y=1330, nudge_k=1.3,
+             tail=1.3)
 SKY = ((0.80, 0.91, 1.00), (0.95, 0.98, 1.00))
 
 
