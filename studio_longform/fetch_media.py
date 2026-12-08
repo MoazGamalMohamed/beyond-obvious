@@ -444,6 +444,13 @@ PINNED = {
     "antarctica thwaites glacier": {"file": "Thwaites Glacier.jpg", "creator": "NASA", "license": "Public domain", "license_url": ""},
     "antarctica mars surface": {"nasa": "PIA24937", "title": "A Picture Postcard From Curiosity's Navcams", "creator": "NASA/JPL-Caltech"},
     # BO Jan 22 "kitchen sponge" (picked from contact sheets: PD / CC0 / CC BY only)
+    # WL Jan 24 undersea cables: Robert Charles Dudley's lithographs of the 1858-1866 Atlantic cable (Met Museum, CC0)
+    "wl cables lost 1865": {"file": "In the Bows of the Great Eastern- The Cable Broken and Lost, Preparing to Grapple, August 2nd, 1865 MET DP801245.jpg",
+                            "creator": "Robert Charles Dudley", "license": "CC0", "license_url": ""},
+    "wl cables grapple deck": {"file": "Forward Deck of the Great Eastern Cleared for the First Attempt to Grapple for the Lost Cable, August 11th, 1865 MET DP801257.jpg",
+                               "creator": "Robert Charles Dudley", "license": "CC0", "license_url": ""},
+    "wl cables agamemnon 1858": {"file": "H.M.S. Agamemnon Laying the Atlantic Telegraph Cable in 1858- a Whale Crosses the Line MET DP801262.jpg",
+                                 "creator": "Robert Charles Dudley", "license": "CC0", "license_url": ""},
     "bo sponge kitchen sponge": {"file": "Cleaning sponge.jpg", "creator": "Jiafei Slay Queen", "license": "CC0", "license_url": ""},
     "bo sponge pores": {"file": "Sponge-for-washing-1212612.jpg", "creator": "Robert Fotograf", "license": "CC0", "license_url": ""},
     "bo sponge colourful": {"file": "Plain blue and pink polyurethane kitchen sponges (4273918578).jpg", "creator": "Old Photo Profile",
