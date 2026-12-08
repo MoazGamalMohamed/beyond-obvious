@@ -318,3 +318,38 @@ l5 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | مخي@0.42 | هو@0.72 
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
 [FS/FS-B10] 22.07s 1324 frames @60
 OK -> /home/user/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7542.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5568.81it/s]
+[0] E/Mariam: أطلع من الضلمة للشمس… أعطس على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22727.25it/s]
+     take 1: bad=1 [('عَلَى', ['dropped A'])] whisper=0.031 unheard=[] lively=20.6
+     take 2: bad=0 [] whisper=0.210 unheard=['اعطس'] lively=22.2
+     take 3: bad=0 [] whisper=0.031 unheard=[] lively=15.3
+     take 4: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=23.9
+     take 5: bad=1 [('الضَّلْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.7
+     take 6: bad=2 [('مِن', ['dropped I']), ('عَلَى', ['dropped A'])] whisper=0.231 unheard=[] lively=19.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=16.4
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: أطلع مِن الضَّلْمَة للشمس، أَعْطَس على طول!
+      heard: أطلع من الضلمة للشمس أعطس على طول
+      phones: a t l a m i n ə d a l m a l e ʃ a m s a t[ a s a l a t uː l
+TOTAL dur 19.35 s | lines with vowel issues: 0 | worst whisper 0.029
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38914.33it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أطلع@0.00 | من@0.30 | الضلمة@0.42 | للشمس@0.78 | أعطس@1.10 | على@1.52 | طول!@1.64
+l1 cut 0.20s flow=protect_live nbad=0 pauses=0 | إنت@0.00 | مش@0.29 | الوحيد@0.45 | حوالي@0.89 | واحد@1.45 | من@1.73 | كل@1.87 | أربعة@2.21 | زيك.@2.49
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | النور@0.20 | ماله@0.46 | ومال@0.84 | مناخيري؟@1.20
+l3 cut 0.46s flow=live nbad=0 pauses=0 | العصب@0.00 | اللي@0.51 | بيحس@0.73 | بالنور@1.11 | قريب@1.55 | أوي@2.13 | من@2.49 | العصب@2.73 | اللي@3.27 | بيحس@3.47 | بالمناخير.@3.81
+l4 cut 0.00s flow=live nbad=0 pauses=0 | فالمخ@0.00 | بيتلخبط@0.53 | ويفتكر@1.23 | إن@1.81 | فيه@2.01 | حاجة@2.43 | في@2.83 | مناخيرك!@2.95
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مخي@0.27 | هو@0.57 | اللي@0.69 | غلطان@0.93 | وأنا@1.31 | اللي@1.53 | بعطس؟!@1.69
+[FS/FS-B10] 20.59s 1235 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47149.50it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أطلع@0.00 | من@0.30 | الضلمة@0.42 | للشمس@0.78 | أعطس@1.14 | على@1.56 | طول!@1.68
+l1 cut 0.17s flow=live nbad=0 pauses=0 | إنت@0.00 | مش@0.29 | الوحيد@0.45 | حوالي@0.89 | واحد@1.55 | من@1.83 | كل@1.97 | أربعة@2.31 | زيك.@2.59
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | النور@0.20 | ماله@0.46 | ومال@0.84 | مناخيري؟@1.20
+l3 cut 0.36s flow=live nbad=0 pauses=0 | العصب@0.00 | اللي@0.51 | بيحس@0.73 | بالنور@1.11 | قريب@1.55 | أوي@2.23 | من@2.59 | العصب@2.83 | اللي@3.37 | بيحس@3.57 | بالمناخير.@3.91
+l4 cut 0.00s flow=live nbad=0 pauses=0 | فالمخ@0.00 | بيتلخبط@0.53 | ويفتكر@1.25 | إن@1.83 | فيه@2.03 | حاجة@2.45 | في@2.85 | مناخيرك!@2.97
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | مخي@0.42 | هو@0.72 | اللي@0.84 | غلطان@1.08 | وأنا@1.52 | اللي@1.74 | بعطس؟!@1.90
+[FS/FS-B10] 20.99s 1259 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B10/FS-B10.mp4

@@ -56,6 +56,16 @@ def full_check(wav, targets, strict, hard, cons, breaks, voice):
             byw.setdefault(wi, (w, []))[1].extend(y)
         rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
         nbad = len(rep)
+    if os.environ.get("FS_SHADDA", "1") != "0":                  # held doubled consonants vs moaz's reading
+        e = NREF._load()["by_tg"].get(tuple(targets))
+        his = (e.get("timing") if "timing" in e else os.path.join(NREF.HERE, e["file"])) if e else None
+        if e and not e.get("recovered") and (isinstance(his, dict) or os.path.exists(his)):
+            import eg_timing as TM
+            byw = {wi: (w, list(y)) for wi, w, y in rep}
+            for wi, w, why, r, h in TM.compare(wav, None, targets, his, e["words"]):
+                byw.setdefault(wi, (w, []))[1].append(f"{why} ({r} vs moaz {h})")
+            rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
+            nbad = len(rep)
     if voice and os.environ.get("FS_VOICEID", "1") != "0":      # same speaker through the whole take (eg_voiceid)
         drift = VID.check(wav, voice)
         if drift:
@@ -340,8 +350,8 @@ def vo_gate(ep, meta, voices, wgood=0.25):
                 f"{p.get('kind', 'gap')} {p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
         elif os.environ.get("FS_VOICEID", "1") != "0" and _voice_drift(m, voices[who]):
             bad[i] = "final audio: " + "; ".join(_voice_drift(m, voices[who]))
-        elif native_required(ep.get("code", "")) and NREF.entry(text) is None:
-            bad[i] = "native reference missing (moaz has not read this line yet)"
+        elif native_required(ep.get("code", "")) and NREF.entry(text) is None and NREF.uncovered(text):
+            bad[i] = "native reference missing (moaz has not read " + "، ".join(NREF.uncovered(text)) + ")"
         elif NREF.entry(text) is not None and m.get("native_final") != NREF.VERSION:
             bad[i] = "final audio: not yet compared with moaz's reading"
         elif NREF.entry(text) is not None and m.get("native_bad"):

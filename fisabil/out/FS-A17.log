@@ -135,3 +135,30 @@ l4 cut 0.11s flow=live nbad=0 pauses=0 | واليوم@0.00 | هناك@0.34 | أ�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | نوم@0.32 | أكتر@0.48 | وعيد@0.97 | ميلاد@1.33 | كل@1.57 | فين@1.73 | وفين؟@1.91 | صفقة@2.49 | حلوة!@2.79
 [FS/FS-A17] 22.01s 1320 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8724.25it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6921.47it/s]
+[0] E/Mariam: هسكن على المريخ… وأعمل عيد ميلادي هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39793.80it/s]
+     take 1: bad=3 [('وِأَعْمِل', ['extra vowel A where the script has a sukun']), ('عِيد', ['I->A (unclear)']), ('هِنَاك', ['A->I'])] whisper=0.000 unheard=[] lively=13.2
+     take 2: bad=2 [('وِأَعْمِل', ['extra vowel A where the script has a sukun']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=20.6
+     take 3: bad=2 [('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=12.7
+     take 4: bad=1 [('المَرِّيخ', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=15.1
+     take 5: bad=2 [('المَرِّيخ', ['dropped A*', 'interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.0
+     take 6: bad=2 [('وِأَعْمِل', ['extra vowel A where the script has a sukun']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.9
+     take 7: bad=2 [('المَرِّيخ', ['interdental th/dh (not Egyptian)']), ('عِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=23.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: هَسْكُن عَلَى المَرِّيخ، وِأَعْمِل عِيد ميلادي هناك!
+      heard: هسكن على المريخ وأعمل عيد ميلادي هناك
+      phones: h a s k u n a l a l m a r r iː x w aː m i l a iː d m i l e d i h n eː k
+TOTAL dur 19.29 s | lines with vowel issues: 0 | worst whisper 0.1
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23832.87it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هسكن@0.00 | على@0.36 | المريخ@0.52 | وأعمل@0.98 | عيد@1.46 | ميلادي@1.64 | هناك!@1.96
+l1 cut 0.13s flow=live nbad=0 pauses=0 | هتستنى@0.00 | كتير@0.56 | سنة@0.94 | المريخ@1.39 | تقريبًا@1.81 | سنتين@2.31 | من@2.73 | سنينا.@2.87
+l2 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | عيد@0.36 | ميلادي@0.58 | كل@0.94 | سنتين؟!@1.14
+l3 cut 0.17s flow=live nbad=0 pauses=0 | آه@0.00 | بس@0.04 | هتنط@0.58 | أعلى@0.98 | بمرتين@1.26 | ونص،@1.72 | عشان@2.04 | الجاذبية@2.61 | هناك@3.15 | أضعف.@3.45
+l4 cut 0.11s flow=live nbad=0 pauses=0 | واليوم@0.00 | هناك@0.34 | أطول@0.74 | من@1.21 | يومنا@1.41 | بحوالي@1.81 | أربعين@2.49 | دقيقة.@2.89
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | نوم@0.32 | أكتر@0.48 | وعيد@0.84 | ميلاد@1.20 | كل@1.44 | فين@1.60 | وفين؟@1.78 | صفقة@2.36 | حلوة!@2.66
+[FS/FS-A17] 21.28s 1276 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4

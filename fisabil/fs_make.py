@@ -239,6 +239,24 @@ def words_and_pauses(code, takes, log):
             sh(PY + ["fs_words.py", code], log)
 
 
+def native_pass(code):
+    """compare the shipped audio of every line with moaz's reading (native_ref.compare, as fs_words does after
+    trimming) and store the result on the line; the audio, the word times and the video stay as they are."""
+    import native_ref as NR
+    from phonemes import phones_timed
+    js, wj = os.path.join(HERE, "vo", code + ".json"), os.path.join(HERE, "vo", code + "_words.json")
+    meta, W = json.load(open(js, encoding="utf-8")), json.load(open(wj, encoding="utf-8"))
+    for m, words in zip(meta, W):
+        wav = m["wav"] if os.path.exists(m["wav"]) else os.path.join(HERE, "vo", os.path.basename(m["wav"]))
+        ph = phones_timed(wav)
+        nc = NR.compare(m["text"], wav, words, ph)
+        m["native_final"] = NR.VERSION if nc is not None else None
+        m["native_bad"] = nc or []
+        m["native_info"] = NR.info(m["text"], words, ph) if nc is not None else []
+        print(f"[{code}] line {m['i']}: " + ("no reading" if nc is None else "; ".join(nc) or "matches moaz's reading"))
+    json.dump(meta, open(js, "w"), ensure_ascii=False, indent=1)
+
+
 def gpu_claimed(code, what):
     """an episode handed to a Kaggle GPU wave (gpu_claims.json) is voiced there only: a CPU build job that starts
     while the GPU has it would write a second, different set of takes for the same lines."""
@@ -266,6 +284,12 @@ def make(code, what="all", takes=None):
     if what in ("all", "voice"):
         voice_lines(code, None, takes, log)
         words_and_pauses(code, takes, log)
+    if what == "native":                            # moaz's reading vs the SHIPPED takes: no new takes, no render
+        native_pass(code)
+        g = gate(code)
+        print(f"[{code}] after the native comparison: " + ("all lines verified" if not g else
+              "; ".join(f"line {i}: {r}" for i, r in sorted(g.items()))))
+        return
     if what == "rerender":                          # layout change only: same verified audio, new video
         g = gate(code)
         if g:

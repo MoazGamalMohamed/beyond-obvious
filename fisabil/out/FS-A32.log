@@ -381,3 +381,45 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يبقى هسافر خط لستو وأوزن نفسي هناك
       phones: j b ɛ h a s ɛ f ə r x a t a l i s t uː ɡ w a z i n n a f s iː h i n eː k
 TOTAL dur 20.36 s | lines with vowel issues: 2 | worst whisper 0.166
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6084.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 397/527 [00:00<00:00, 3955.16it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4786.84it/s]
+[0] E/Mariam: لو الأرض لفت أسرع… اليوم يخلص بسرعة والإجازة تيجي على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21159.16it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=1 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.69 vs moaz 2.34)'])] whisper=0.000 unheard=[] lively=16.1
+     take 3: bad=1 [('لَفِّت', ['dropped I', 'shadda not held (doubled consonant said single) (0.34 vs moaz 2.34)'])] whisper=0.000 unheard=[] lively=17.8
+     take 4: bad=0 [] whisper=0.018 unheard=[] lively=11.1
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: لَو الأَرْض لَفِّت أَسْرَع، اليُوم يِخْلَص بِسُرْعَة وِالأَجَازَة تِيجِي عَلَى طُول!
+      heard: لو الأرض لفت أسرع اليوم يخلص بسرعة والأجازة تيجي على طول
+      phones: l a l o r d e l a f f e t a s r aː e l j uː m j i x l a s b i s u r aː w i l ʔ a ɡ e z a t i ɡ aː l a t uː l
+[2] P/Mohammed: عند خط الاستوا، اللف هيغلب الجاذبية… وكل حاجة هتطير!
+     take 1: bad=2 [('الاِسْتِوَا', ['article l not said (ال dropped)']), ('وِكُلّ', ['extra vowel U'])] whisper=0.145 unheard=[] lively=14.3
+     take 2: bad=2 [('الجَاذْبِيَّة', ['extra vowel e']), ('هَتْطِير', ['dropped A*'])] whisper=0.290 unheard=[] lively=12.6
+     take 3: bad=3 [('الاِسْتِوَا', ['article l not said (ال dropped)']), ('هَيِغْلِب', ['I->A (unclear)']), ('الجَاذْبِيَّة', ['extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.166 unheard=[] lively=16.8
+     take 4: bad=4 [('اللَّفّ', ['article il- not said (ال dropped)']), ('هَيِغْلِب', ['I->A (unclear)']), ('الجَاذْبِيَّة', ['extra vowel I where the script has a sukun']), ('وِكُلّ', ['extra vowel A'])] whisper=0.124 unheard=[] lively=17.4
+     take 5: bad=0 [] whisper=0.064 unheard=[] lively=18.0
+     take 6: bad=1 [('الاِسْتِوَا', ['article il- not said (ال dropped)'])] whisper=0.124 unheard=[] lively=16.3
+     take 7: bad=0 [] whisper=0.124 unheard=[] lively=13.0
+   => BEST bad=0 [] whisper=0.064 (7 takes)
+      say: عَنْد خط الاستوا، اللَّفّ هَيِغْلِب الجَاذْبِيَّة، وكل حَاجَة هتطير!
+      heard: عند خط الاستو اللفة هيغلب الجاسبية وكل حاجة هطير
+      phones: a n d x ɔ t[ e l i s t uː e l l ɛ f f e h eː r l i b i ɡ a z b i j e k u l ħ a ɡ a h o t iː r
+[5] E/Mariam: يبقى هسافر خط الاستوا… وأوزن نَفْسي هناك!
+     take 1: bad=0 [] whisper=0.106 unheard=[] lively=18.1
+     take 2: bad=0 [] whisper=0.133 unheard=[] lively=18.0
+   => BEST bad=0 [] whisper=0.106 (2 takes)
+      say: يِبْقَى هَسَافِر خَطّ الاِسْتِوَا، وِأَوْزِن نَفْسِي هِنَاك!
+      heard: يبقى هسافر خط الاستيوة وأوزن نفسي هناك
+      phones: j i b ʔ a h a s a f r x a t̪ a l ʔ i s t iː w a w ʔ aʊ z i n n a f s iː h i n eː k
+TOTAL dur 20.37 s | lines with vowel issues: 0 | worst whisper 0.133
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11989.54it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الأرض@0.18 | لفت@0.48 | أسرع@0.84 | اليوم@1.25 | يخلص@1.63 | بسرعة@1.97 | والإجازة@2.31 | تيجي@2.77 | على@2.97 | طول!@3.09
+l1 cut 0.27s flow=live nbad=0 pauses=0 | لو@0.00 | اليوم@0.21 | بقى@0.49 | ساعة@0.77 | واحدة@1.07 | بس@1.43 | هتطيري@1.77 | في@2.44 | الهوا!@2.50
+l2 cut 0.48s flow=live nbad=0 pauses=0 | عند@0.00 | خط@0.22 | الاستوا،@0.48 | اللف@0.90 | هيغلب@1.46 | الجاذبية@1.74 | وكل@2.36 | حاجة@2.62 | هتطير!@2.88
+l3 cut 0.00s flow=live nbad=0 pauses=0 | أطير؟!@0.00 | من@0.59 | غير@0.71 | جناحات@0.91 | ومن@1.27 | غير@1.43 | طيارة؟@1.61
+l4 cut 0.39s flow=live nbad=0 pauses=0 | وحتى@0.00 | بسرعتها@0.40 | العادية@0.82 | وزنِك@1.34 | على@1.85 | خط@1.99 | الاستوا@2.23 | أخف@2.69 | حبة!@3.11
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يبقى@0.00 | هسافر@0.44 | خط@0.80 | الاستوا@1.02 | وأوزن@1.58 | نَفْسي@1.88 | هناك!@2.16
+[FS/FS-A32] 21.37s 1282 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A32/FS-A32.mp4

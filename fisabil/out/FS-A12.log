@@ -219,3 +219,33 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | وبعدها@0.00 | بدأ@0.52 | يت�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هنام@0.57 | دلوقتي،@0.97 | وصحّوني@1.40 | بعد@1.76 | حداشر@1.86 | يوم!@2.10
 [FS/FS-A12] 20.61s 1236 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A12/FS-A12.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42864.01it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | مش@0.00 | هنام@0.17 | تاني@0.35 | هكسب@0.69 | وقت@1.15 | كتير!@1.35
+l1 cut 0.14s flow=live nbad=0 pauses=0 | فيه@0.00 | طالب@0.17 | أمريكاني@0.59 | عمل@1.13 | كده@1.49 | حداشر@1.83 | يوم@2.17 | من@2.81 | غير@2.91 | نوم.@3.11
+l2 cut 0.17s flow=live nbad=0 pauses=0 | وبعد@0.00 | يومين@0.31 | بس،@0.55 | مخه@0.85 | بدأ@1.19 | ينام@1.47 | لوحده@1.79 | لحظات@2.29 | وهو@2.87 | صاحي.@3.32
+l3 cut 0.11s flow=live nbad=0 pauses=0 | ينام@0.00 | وهو@0.52 | صاحي؟!@0.64
+l4 cut 0.18s flow=live nbad=0 pauses=0 | وبعدها@0.00 | بدأ@0.52 | يتخيّل@0.80 | حاجات@1.22 | مش@1.66 | موجودة@1.88 | وينسى@2.42 | هو@2.90 | بيعمل@3.04 | إيه.@3.48
+l5 cut 0.00s flow=live nbad=1 pauses=0 | خلاص@0.00 | هنام@0.41 | دلوقتي،@0.81 | وصحّوني@1.24 | بعد@1.60 | حداشر@1.70 | يوم!@1.94
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8045.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7607.14it/s]
+[5] E/Mariam: خلاص… هنام دلوقتي، وصحّوني بعد حداشر يوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27725.32it/s]
+     take 1: bad=2 [('دِلْوَقْتِي', ['MSA q (Egyptian says a glottal stop)']), ('وِصَحُّونِي', ['shadda not held (doubled consonant said single) (0.34 vs moaz 1.1)'])] whisper=0.000 unheard=[] lively=27.0
+     take 2: bad=0 [] whisper=0.032 unheard=[] lively=21.5
+     take 3: bad=2 [('دِلْوَقْتِي', ['extra vowel U']), ('وِصَحُّونِي', ['shadda not held (doubled consonant said single) (0.34 vs moaz 1.1)'])] whisper=0.032 unheard=[] lively=11.2
+     take 4: bad=0 [] whisper=0.032 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.032 (4 takes)
+      say: خَلَاص، هَنَام دلوقتي، وصحوني بَعْد حِدَاشَر يُوم!
+      heard: خلاص هنم دلوقتي وصحوني بعد 11 يوم
+      phones: a l ɔ s h a n ɛ m d i r uː a t iː uː s a x o n i b a d h e d ɔ ʃ ɔ r j uː m
+TOTAL dur 17.07 s | lines with vowel issues: 0 | worst whisper 0.077
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31376.43it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | مش@0.00 | هنام@0.17 | تاني@0.35 | هكسب@0.69 | وقت@1.15 | كتير!@1.35
+l1 cut 0.14s flow=live nbad=0 pauses=0 | فيه@0.00 | طالب@0.17 | أمريكاني@0.59 | عمل@1.13 | كده@1.49 | حداشر@1.83 | يوم@2.17 | من@2.81 | غير@2.91 | نوم.@3.11
+l2 cut 0.17s flow=live nbad=0 pauses=0 | وبعد@0.00 | يومين@0.31 | بس،@0.55 | مخه@0.85 | بدأ@1.19 | ينام@1.47 | لوحده@1.79 | لحظات@2.29 | وهو@2.87 | صاحي.@3.32
+l3 cut 0.11s flow=live nbad=0 pauses=0 | ينام@0.00 | وهو@0.52 | صاحي؟!@0.64
+l4 cut 0.18s flow=live nbad=0 pauses=0 | وبعدها@0.00 | بدأ@0.52 | يتخيّل@0.80 | حاجات@1.22 | مش@1.66 | موجودة@1.88 | وينسى@2.42 | هو@2.90 | بيعمل@3.04 | إيه.@3.48
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هنام@0.33 | دلوقتي،@0.71 | وصحّوني@1.06 | بعد@1.50 | حداشر@1.66 | يوم!@1.92
+[FS/FS-A12] 19.66s 1179 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A12/FS-A12.mp4

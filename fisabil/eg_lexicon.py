@@ -28,6 +28,13 @@ LEX = {
     "هتضلم":  ("هَتِضْلَم", "will get dark (kasra on ت)", "moaz"),
     "تضلم":   ("تِضْلَم", "gets dark", "moaz"),
     "مستعمل": ("مُسْتَعْمَل", "used / second-hand (damma)", "moaz"),
+    # Dec 8 rewords after moaz's reading (he asked what a phrase meant, or read it differently): A21, A34, B18
+    "هتحس":   ("هَتْحِسّ", "you will feel (hat-ḥiss)", "author"),
+    "بيه":    ("بِيه", "with it / it (bīh)", "author"),
+    "هيعليها": ("هَيْعَلِّيها", "will raise it (hay-ʕallīha), moaz's own wording in his reading of A34", "author"),
+    "صبور":   ("صَبُور", "patient", "author"),
+    "بتسحب":  ("بِتِسْحَب", "pulls (bitisḥab), A07 reword", "author"),
+    "صحي":    ("صِحِي", "woke up (ṣiḥi), A09 reword", "author"),
     "لفت":    ("لَفِّت", "went around (not laffaat)", "moaz"),
     "لفّت":   ("لَفِّت", "went around (not laffaat)", "moaz"),
     "مستقيم": ("مُسْتَقِيم", "straight (keep ق)", "moaz"),
@@ -916,7 +923,8 @@ AMBIG = {"نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية",
 
 # Spoken-only alternate spellings, tried automatically when a word keeps failing the listener in both its
 # diacritized and bare forms (captions never change). Grown once per stubborn word -> every future script inherits it.
-ALTS = {"آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
+ALTS = {"حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"], "هي": ["هِيْيَ"], "وهي": ["وِهِيْيَ"], "هو": ["هُوْوَ"], "وهو": ["وِهُوْوَ"], "لفت": ["لَفْفِت"],   # shadda the voice drops: doubled letter (Dec 8)
+    "آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
     "هتضلم": ["هَتِيضْلَم", "هَتْ اِضْلَم"],   # the voice backs the kasra next to ض into a damma; a long/forced i holds it
     "تضلم": ["تِيضْلَم", "تْ اِضْلَم"],
     # water: fed WITH tashkeel the voice says a light meem (moaz, Dec 7; every December take measured light by

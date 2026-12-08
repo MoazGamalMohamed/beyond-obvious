@@ -206,3 +206,198 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: عشان المخ بيرسم مكانه وبيضحك علينا كلنا
       phones: a ʃ e n i l m ʊ x ə b i r s i m m e k e n uː w u b j a t h a k a l iː n a k u l l e n ə
 TOTAL dur 20.65 s | lines with vowel issues: 2 | worst whisper 0.153
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8712.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7256.18it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26413.36it/s]
+     take 1: bad=4 [('عِينَك', ['I->A (unclear)']), ('عَلَى', ['extra vowel O']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['dropped I*'])] whisper=0.127 unheard=[] lively=17.6
+     take 2: bad=2 [('الشِّمَال', ['dropped I']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=18.3
+     take 3: bad=4 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=12.7
+     take 4: bad=1 [('الزَّايِد', ['dropped A'])] whisper=0.104 unheard=[] lively=15.4
+     take 5: bad=3 [('عِينَك', ['I->A (unclear)']), ('بِالعِين', ['extra vowel A']), ('التَّانْيَة', ['extra vowel I'])] whisper=0.104 unheard=[] lively=21.0
+     take 6: bad=2 [('الشِّمَال', ['dropped I']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=16.0
+     take 7: bad=1 [('الزَّايِد', ['dropped A'])] whisper=0.104 unheard=[] lively=16.4
+     take 8: bad=4 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=16.4
+   => BEST bad=1 [(5, 'الزَّايِد', ['dropped A'])] whisper=0.104 (8 takes)  <-- CHECK
+      say: غَمَّض عِينَك الشمال. وبص على الزايد بِالعِين التانية.
+      heard: غمض عينك الشمال وبص على الزيت بالعين التانية
+      phones: ʁ ɔ m m ɔ d ɛ n a k ə ʃ ə m eː l u b u s s a a z e d b i l e n i t a n j a
+[5] P/Mohammed: عشان المخ بيرسم مكانه على طول!
+     take 1: bad=3 [('المُخّ', ['article l not said (ال dropped)']), ('مَكَانُه', ['dropped U']), ('عَلَى', ['A->O'])] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=1 [('مَكَانُه', ['dropped U'])] whisper=0.000 unheard=[] lively=13.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=16.3
+     take 4: bad=2 [('بِيِرْسِم', ['dropped I']), ('عَلَى', ['A->O'])] whisper=0.000 unheard=[] lively=15.4
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=14.9
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: عَشَان المخ بيرسم مَكَانُه عَلَى طُول!
+      heard: عشان المخ بيرسم مكانه على طول
+      phones: a ʃ ɛ n i l m u x b e r s i m m e k ɛ n u a l a t uː l l
+TOTAL dur 19.4 s | lines with vowel issues: 1 | worst whisper 0.153
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7904.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7233.07it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42105.90it/s]
+     take 1: bad=5 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['dropped I']), ('عَلَى', ['extra vowel U']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.127 unheard=[] lively=14.2
+     take 2: bad=2 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A'])] whisper=0.127 unheard=[] lively=13.2
+     take 3: bad=5 [('غَمَّض', ['dropped A*']), ('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=13.7
+     take 4: bad=3 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=14.5
+     take 5: bad=3 [('الشِّمَال', ['article il- not said (ال dropped)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=16.1
+     take 6: bad=3 [('عَلَى', ['dropped A']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=17.3
+     take 7: bad=4 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['dropped I', 'article il- not said (ال dropped)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=16.4
+     take 8: bad=1 [('الزَّايِد', ['dropped A'])] whisper=0.127 unheard=[] lively=17.5
+   => BEST bad=1 [(5, 'الزَّايِد', ['dropped A'])] whisper=0.127 (8 takes)  <-- CHECK
+      say: غمض عينك الشِّمَال. وِبُصّ عَلَى الزايد بِالعِين التانية.
+      heard: غمض عينك الشمال وبصوا على الزيت بالعين التانية
+      phones: ʁ a m a b e n a k e ʃ i m e l w u b u s s u a l e z z e d b i l e n i t a j a
+TOTAL dur 19.42 s | lines with vowel issues: 1 | worst whisper 0.153
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9285.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7211.60it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40275.05it/s]
+     take 1: bad=2 [('الشِّمَال', ['dropped I', 'article il- not said (ال dropped)']), ('بِالعِين', ['extra vowel A'])] whisper=0.127 unheard=[] lively=13.4
+     take 2: bad=4 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['dropped I']), ('عَلَى', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=17.8
+     take 3: bad=3 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=17.5
+     take 4: bad=3 [('غَمَّض', ['dropped A*']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=19.6
+     take 5: bad=2 [('الشِّمَال', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=15.0
+     take 6: bad=0 [] whisper=0.104 unheard=[] lively=13.9
+     take 7: bad=3 [('عِينَك', ['dropped I*']), ('الشِّمَال', ['dropped I', 'article il- not said (ال dropped)']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.7
+     take 8: bad=1 [('بِالعِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.1
+   => BEST bad=0 [] whisper=0.104 (8 takes)
+      say: غَمَّض عينك الشمال. وِبُصّ على الزايد بالعين التَّانْيَة.
+      heard: غمض عينك الشمال وبص على الزيت بالعين التانية
+      phones: ɡ ʁ a m m a d e n a k ə ʃ ə m eː l w u b u s a l a z aɪ d b ə l e n i t a n j a
+TOTAL dur 19.42 s | lines with vowel issues: 0 | worst whisper 0.153
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27591.11it/s]
+l0 cut 0.00s flow=raw nbad=2 pauses=0 | غمّض@0.00 | عينك@0.48 | الشمال@0.78 | وبص@1.39 | على@1.81 | الزائد@1.99 | بالعين@2.27 | التانية.@2.57
+l1 cut 0.00s flow=live nbad=0 pauses=0 | قرّب@0.00 | الموبايل@0.19 | من@0.61 | وشك@0.73 | بالراحة@1.03 | فين@1.51 | النقطة؟!@1.97
+l2 cut 0.23s flow=live nbad=0 pauses=0 | كل@0.00 | عين@0.26 | فيها@0.50 | حتة@0.72 | مابتشوفش@1.19 | اسمها@1.85 | البقعة@2.59 | العمياء.@2.95
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | في@0.00 | الحتة@0.26 | دي@0.70 | العصب@0.80 | بيخرج@1.34 | من@1.94 | العين@2.14 | ومفيش@2.68 | هناك@3.50 | أي@3.92 | خلايا@4.14 | شايفة.@4.60
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ليه@0.22 | أنا@0.46 | مش@0.56 | شايفة@0.76 | خرم@1.08 | في@1.40 | الدنيا؟@1.54
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | المخ@0.62 | بيرسم@0.96 | مكانه@1.42 | على@1.78 | طول!@1.90
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8363.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7216.59it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42416.22it/s]
+     take 1: bad=3 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=18.8
+     take 2: bad=3 [('الشِّمَال', ['dropped I']), ('وِبُصّ', ['extra vowel O']), ('بِالعِين', ['extra vowel A'])] whisper=0.127 unheard=[] lively=14.2
+     take 3: bad=4 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A']), ('voice', ["voice drift 0.89-1.10 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.127 unheard=[] lively=17.6
+     take 4: bad=3 [('عِينَك', ['I->A (unclear)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=14.6
+     take 5: bad=3 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=14.4
+     take 6: bad=4 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['article il- not said (ال dropped)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.1
+     take 7: bad=2 [('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=13.8
+     take 8: bad=3 [('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)']), ('voice', ["voice drift 0.93-1.15 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.104 unheard=[] lively=17.0
+   => BEST bad=2 [(5, 'الزَّايِد', ['dropped A']), (6, 'بِالعِين', ['extra vowel A'])] whisper=0.104 (8 takes)  <-- CHECK
+      say: غمض عِينَك الشِّمَال. وبص على الزَّايِد بِالعِين التانية.
+      heard: غمض عينك الشمال وبص على الزيت بالعين التانية
+      phones: ʁ a m a d a i n a k e ʃ ʃ i m e l w u b u s aː l a z eː d b i l a i n i t a n j a
+TOTAL dur 19.12 s | lines with vowel issues: 1 | worst whisper 0.153
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9359.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7232.01it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23645.59it/s]
+     take 1: bad=3 [('عِينَك', ['I->A (unclear)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.127 unheard=[] lively=15.9
+     take 2: bad=2 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['dropped I'])] whisper=0.022 unheard=[] lively=14.1
+     take 3: bad=2 [('الشِّمَال', ['dropped I']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=15.8
+     take 4: bad=2 [('الشِّمَال', ['dropped I']), ('بِالعِين', ['extra vowel A'])] whisper=0.127 unheard=[] lively=18.4
+     take 5: bad=1 [('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=15.5
+     take 6: bad=3 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=17.6
+     take 7: bad=2 [('الشِّمَال', ['dropped I']), ('الزَّايِد', ['dropped A'])] whisper=0.127 unheard=[] lively=15.7
+     take 8: bad=4 [('عِينَك', ['I->A (unclear)', '-ak heard as -ek (gender)']), ('الشِّمَال', ['dropped I', 'article il- not said (ال dropped)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=24.1
+   => BEST bad=1 [(6, 'بِالعِين', ['I->A (unclear)'])] whisper=0.104 (8 takes)  <-- CHECK
+      say: غمض عينك الشِّمَال. وبص عَلَى الزايد بالعين التَّانْيَة.
+      heard: غمض عينك الشمال وبص على الزيت بالعين التانية
+      phones: ʁ o m d a e n a k ɪ ʃ i m e l u b u s s a l e z aɪ d b l a n i t a n j a
+TOTAL dur 19.12 s | lines with vowel issues: 1 | worst whisper 0.153
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7494.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7317.24it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38006.17it/s]
+     take 1: bad=2 [('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.127 unheard=[] lively=17.0
+     take 2: bad=1 [('بِالعِين', ['extra vowel A'])] whisper=0.127 unheard=[] lively=16.0
+     take 3: bad=3 [('الشِّمَال', ['dropped I', 'article il- not said (ال dropped)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.127 unheard=[] lively=14.3
+     take 4: bad=2 [('الشِّمَال', ['dropped I', 'article il- not said (ال dropped)']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.104 unheard=[] lively=14.4
+     take 5: bad=5 [('الشِّمَال', ['dropped I']), ('عَلَى', ['dropped A']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)']), ('التَّانْيَة', ['extra vowel I'])] whisper=0.127 unheard=[] lively=22.8
+     take 6: bad=4 [('عِينَك', ['-ak heard as -ek (gender)']), ('الشِّمَال', ['dropped I']), ('بِالعِين', ['extra vowel A']), ('التَّانْيَة', ['A->I'])] whisper=0.022 unheard=[] lively=17.0
+     take 7: bad=3 [('الشِّمَال', ['article il- not said (ال dropped)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=13.2
+     take 8: bad=3 [('عِينَك', ['I->A (unclear)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['I->A (unclear)'])] whisper=0.127 unheard=[] lively=15.7
+   => BEST bad=1 [(6, 'بِالعِين', ['extra vowel A'])] whisper=0.127 (8 takes)  <-- CHECK
+      say: غَمَّض عِينَك الشِّمَال. وِبُصّ عَلَى الزايد بالعين التَّانْيَة.
+      heard: غمض عينك الشمال وبصوا على الزيت بالعين التانية
+      phones: ʁ a m a d a i n a k e ʃ i m e l w u b u s s oː a l a z z e i d b i l a i n i t a n j a
+TOTAL dur 19.07 s | lines with vowel issues: 1 | worst whisper 0.153
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39848.19it/s]
+l0 cut 0.00s flow=tight nbad=1 pauses=0 | غمّض@0.00 | عينك@0.35 | الشمال@0.59 | وبص@1.21 | على@1.73 | الزائد@1.87 | بالعين@2.17 | التانية.@2.49
+l1 cut 0.00s flow=live nbad=0 pauses=0 | قرّب@0.00 | الموبايل@0.19 | من@0.61 | وشك@0.73 | بالراحة@1.03 | فين@1.51 | النقطة؟!@1.97
+l2 cut 0.23s flow=live nbad=0 pauses=0 | كل@0.00 | عين@0.26 | فيها@0.50 | حتة@0.72 | مابتشوفش@1.19 | اسمها@1.85 | البقعة@2.59 | العمياء.@2.95
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | في@0.00 | الحتة@0.26 | دي@0.70 | العصب@0.80 | بيخرج@1.34 | من@1.94 | العين@2.14 | ومفيش@2.68 | هناك@3.50 | أي@3.92 | خلايا@4.14 | شايفة.@4.60
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ليه@0.22 | أنا@0.46 | مش@0.56 | شايفة@0.76 | خرم@1.08 | في@1.40 | الدنيا؟@1.54
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | المخ@0.62 | بيرسم@0.96 | مكانه@1.42 | على@1.78 | طول!@1.90
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8317.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7369.81it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23529.83it/s]
+     take 1: bad=2 [('عِينَك', ['I->A (unclear)']), ('voice', ["voice drift 2.69-2.90 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.104 unheard=[] lively=17.7
+     take 2: bad=1 [('بِالعِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.3
+     take 3: bad=1 [('عَلَى', ['extra vowel O'])] whisper=0.210 unheard=['وبص'] lively=16.1
+     take 4: bad=1 [('الزَّايِد', ['dropped A'])] whisper=0.127 unheard=[] lively=16.6
+     take 5: bad=3 [('الزَّايِد', ['A->O']), ('بِالعِين', ['dropped I*']), ('voice', ["voice drift 0.94-1.16 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.022 unheard=[] lively=16.4
+     take 6: bad=1 [('بِالعِين', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.127 unheard=[] lively=16.8
+     take 7: bad=2 [('الشِّمَال', ['article il- not said (ال dropped)']), ('بِالعِين', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.104 unheard=[] lively=16.4
+     take 8: bad=3 [('عَلَى', ['dropped A']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['dropped I*'])] whisper=0.127 unheard=[] lively=22.9
+   => BEST bad=1 [(6, 'بِالعِين', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.127 (8 takes)  <-- CHECK
+      say: غمض عينك الشمال، وِبُصّ عَلَى الزايد بِالعِين التَّانْيَة.
+      heard: غمض عينك الشمال ويبص على الزيت بالعين التانية
+      phones: ʁ o m ɔ d e n a k e ʃ ə m e l w y b u s s aː l a z z aɪ d b i l a ʔ i n i t a n j a
+TOTAL dur 19.12 s | lines with vowel issues: 1 | worst whisper 0.153
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7404.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7673.90it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42840.26it/s]
+     take 1: bad=3 [('عِينَك', ['I->A (unclear)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.127 unheard=[] lively=17.2
+     take 2: bad=1 [('عِينَك', ['I->A (unclear)', 'extra vowel E'])] whisper=0.127 unheard=[] lively=17.1
+     take 3: bad=3 [('الشِّمَال', ['extra vowel e']), ('الزَّايِد', ['dropped A']), ('التَّانْيَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.104 unheard=[] lively=16.9
+     take 4: bad=1 [('بِالعِين', ['extra vowel A'])] whisper=0.171 unheard=[] lively=17.3
+     take 5: bad=2 [('غَمَّض', ['dropped A*']), ('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=22.0
+     take 6: bad=4 [('الزَّايِد', ['dropped A']), ('بِالعِين', ['dropped I*']), ('التَّانْيَة', ['A->I']), ('voice', ["voice drift 2.67-2.86 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=13.0
+     take 7: bad=1 [('بِالعِين', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.104 unheard=[] lively=14.0
+     take 8: bad=2 [('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A'])] whisper=0.149 unheard=[] lively=22.8
+   => BEST bad=1 [(6, 'بِالعِين', ['extra vowel A'])] whisper=0.171 (8 takes)  <-- CHECK
+      say: غمض عينك الشِّمَال، وبص على الزَّايِد بالعين التانية.
+      heard: غمض عينك الشمال وبص عزايد بالعين التانية
+      phones: r a m a d ɛ n a k ə ʃ ɪ m eː l u b u s a z z e ɡ ɪ d b i l a iː n ɪ t a n j a
+TOTAL dur 19.12 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7337.49it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7421.25it/s]
+[0] E/Mariam: غمّض عينك الشمال… وبص على الزائد بالعين التانية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37334.36it/s]
+     take 1: bad=2 [('الزَّايِد', ['dropped A']), ('بِالعِين', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.127 unheard=[] lively=14.0
+     take 2: bad=1 [('عِينَك', ['I->A (unclear)'])] whisper=0.127 unheard=[] lively=16.7
+     take 3: bad=2 [('الشِّمَال', ['article il- not said (ال dropped)']), ('الزَّايِد', ['dropped A'])] whisper=0.127 unheard=[] lively=14.5
+     take 4: bad=1 [('بِالعِين', ['extra vowel A'])] whisper=0.104 unheard=[] lively=13.8
+     take 5: bad=0 [] whisper=0.104 unheard=[] lively=16.1
+     take 6: bad=3 [('عِينَك', ['I->A (unclear)']), ('الزَّايِد', ['dropped A']), ('بِالعِين', ['dropped I*'])] whisper=0.104 unheard=[] lively=14.1
+     take 7: bad=4 [('عِينَك', ['I->A (unclear)']), ('الشِّمَال', ['article il- not said (ال dropped)']), ('التَّانْيَة', ['A->I']), ('voice', ["voice drift 0.18-0.73 s at 113 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.98-1.14 s at 92 Hz = 0.45x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.104 unheard=[] lively=20.4
+     take 8: bad=0 [] whisper=0.104 unheard=[] lively=15.4
+   => BEST bad=0 [] whisper=0.104 (8 takes)
+      say: غمض عِينَك الشِّمَال، وبص على الزايد بالعين التانية.
+      heard: غمض عينك الشمال وبص على الزيت بالعين التانية
+      phones: ʁ a m a d a e n a k e ʃ ʃ i m eː l u b u s aː l e z z a i d b i l e n i t a n a
+TOTAL dur 19.12 s | lines with vowel issues: 0 | worst whisper 0.153
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32614.16it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | غمّض@0.00 | عينك@0.39 | الشمال@0.71 | وبص@1.27 | على@1.75 | الزائد@1.93 | بالعين@2.19 | التانية.@2.51
+l1 cut 0.00s flow=live nbad=0 pauses=0 | قرّب@0.00 | الموبايل@0.19 | من@0.61 | وشك@0.73 | بالراحة@1.03 | فين@1.51 | النقطة؟!@1.97
+l2 cut 0.40s flow=tight nbad=0 pauses=0 | كل@0.00 | عين@0.26 | فيها@0.50 | حتة@0.72 | مابتشوفش@1.19 | اسمها@1.73 | البقعة@2.30 | العمياء.@2.66
+l3 cut 0.15s flow=live nbad=0 pauses=0 | في@0.00 | الحتة@0.15 | دي@0.59 | العصب@0.69 | بيخرج@1.23 | من@1.83 | العين@2.03 | ومفيش@2.41 | هناك@3.08 | أي@3.55 | خلايا@3.77 | شايفة.@4.23
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ليه@0.22 | أنا@0.46 | مش@0.56 | شايفة@0.76 | خرم@1.08 | في@1.40 | الدنيا؟@1.54
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | المخ@0.62 | بيرسم@0.96 | مكانه@1.42 | على@1.78 | طول!@1.90
+[FS/FS-B28] 21.10s 1265 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B28/FS-B28.mp4
