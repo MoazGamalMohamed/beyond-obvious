@@ -197,3 +197,70 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: هتبرضي شوي وبعدين القوضة كلها هتسخن أكتر
       phones: h a t ə b r ɔ d iː ʃ w a j w i b a d iː n ə n oː d ɔ k u l l ɛ h ɛ h a t i s x a n a k t ɔ r
 TOTAL dur 20.91 s | lines with vowel issues: 2 | worst whisper 0.056
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6264.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 451/527 [00:00<00:00, 4508.27it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5110.05it/s]
+[0] E/Mariam: حر نار! هفتح التلاجة وأبرّد الأوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27518.95it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.6
+     take 2: bad=2 [('التَّلَّاجَة', ['dropped A']), ('وِأَبَرَّد', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.8
+     take 3: bad=2 [('وِأَبَرَّد', ['dropped A*', 'A->I']), ('الأُوضَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.7
+     take 4: bad=2 [('وِأَبَرَّد', ['dropped A*']), ('الأُوضَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.2
+     take 5: bad=1 [('وِأَبَرَّد', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=21.4
+     take 6: bad=1 [('وِأَبَرَّد', ['dropped A*'])] whisper=0.000 unheard=[] lively=24.6
+     take 7: bad=2 [('وِأَبَرَّد', ['dropped A*', 'A->U']), ('الأُوضَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=21.5
+     take 8: bad=2 [('التَّلَّاجَة', ['A->O']), ('وِأَبَرَّد', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=24.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: حَرّ نَار! هَفْتَح التَّلَّاجَة وِأَبَرَّد الأُوضَة!
+      heard: حر نار هفتح التلاجة وأبرد القوضة
+      phones: ħ a r ə n ɔ r h a f t a ħ i t a l l a ɡ ɔ ʔ a b a r a d ə l uː d a
+[1] P/Mohammed: هتبردي لحظة… وبعدين هتسخن أكتر من الأول!
+     take 1: bad=3 [('هَتِبْرَدِي', ['dropped I']), ('لَحْظَة', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('الأَوِّل', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.6
+     take 2: bad=2 [('هَتِبْرَدِي', ['dropped I', 'dropped A*']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.6
+     take 3: bad=2 [('هَتِبْرَدِي', ['I->U (unclear)']), ('لَحْظَة', ['said light (1.20 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.026 unheard=[] lively=15.3
+     take 4: bad=3 [('هَتِبْرَدِي', ['dropped I']), ('لَحْظَة', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('الأَوِّل', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=3 [('هَتِبْرَدِي', ['I->U (unclear)']), ('لَحْظَة', ['said light (1.36 x plain a, needs <= 0.92): heavy letter not heard']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=14.5
+     take 6: bad=3 [('هَتِبْرَدِي', ['dropped I']), ('لَحْظَة', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard']), ('الأَوِّل', ['dropped I'])] whisper=0.129 unheard=[] lively=14.1
+     take 7: bad=2 [('هَتِبْرَدِي', ['I->A (unclear)']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.1
+     take 8: bad=3 [('هَتِبْرَدِي', ['dropped I', 'dropped A*', 'extra vowel O']), ('لَحْظَة', ['A->U']), ('وِبَعْدِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.6
+   => BEST bad=2 [(0, 'هَتِبْرَدِي', ['I->U (unclear)']), (1, 'لَحْظَة', ['said light (1.20 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: هَتِبْرَدِي لَحْظَة. وِبَعْدِين هَتِسْخَن أَكْتَر من الأَوِّل!
+      heard: هتبرضي لحظة وبعدين هتسخص أكتر من الأول
+      phones: h a t u b r ɔ d iː l a x s w uː b aː d iː n h a d i s x a s a k t ɔ r m i n a l aʊ w i l
+TOTAL dur 20.35 s | lines with vowel issues: 1 | worst whisper 0.026
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5159.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 430/527 [00:00<00:00, 4298.98it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5069.87it/s]
+[1] P/Mohammed: هتبردي لحظة… وبعدين هتسخن أكتر من الأول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11812.98it/s]
+     take 1: bad=2 [('هَتِبْرَدِي', ['dropped I']), ('الأَوِّل', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.4
+     take 2: bad=3 [('هَتِبْرَدِي', ['dropped I', 'dropped A*', 'extra vowel O']), ('لَحْظَة', ['extra vowel A']), ('الأَوِّل', ['dropped I', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.9
+     take 3: bad=2 [('هَتِبْرَدِي', ['dropped I']), ('لَحْظَة', ['said light (1.22 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=2 [('هَتِبْرَدِي', ['dropped I']), ('الأَوِّل', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.8
+     take 5: bad=3 [('هَتِبْرَدِي', ['I->U (unclear)']), ('لَحْظَة', ['extra vowel A']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=14.4
+     take 6: bad=2 [('هَتِبْرَدِي', ['dropped I']), ('لَحْظَة', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=11.4
+     take 7: bad=3 [('هَتِبْرَدِي', ['dropped I']), ('مِن', ['dropped I']), ('الأَوِّل', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.4
+     take 8: bad=3 [('هَتِبْرَدِي', ['dropped I', 'dropped A*', 'extra vowel O']), ('وِبَعْدِين', ['extra vowel A']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=2 [(0, 'هَتِبْرَدِي', ['dropped I']), (6, 'الأَوِّل', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هتبردي لَحْظَة. وِبَعْدِين هَتِسْخَن أَكْتَر من الأَوِّل!
+      heard: هتبرضي لحظة وبعدين هتسخن أكتر من الأول
+      phones: h a t b a r d i l a ħ z w u b aː d iː n h a t i s x a n ʔ a k t ɔ r m i n l ʔ aʊ i l
+TOTAL dur 20.3 s | lines with vowel issues: 1 | worst whisper 0.02
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5383.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5298.92it/s]
+[1] P/Mohammed: هتبردي لحظة… وبعدين هتسخن أكتر من الأول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18269.08it/s]
+     take 1: bad=2 [('هَتِبْرَدِي', ['I->O (unclear)']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=14.2
+     take 2: bad=3 [('هَتِبْرَدِي', ['dropped I', 'dropped A*', 'extra vowel U']), ('لَحْظَة', ['A->U']), ('الأَوِّل', ['dropped I'])] whisper=0.026 unheard=[] lively=13.3
+     take 3: bad=1 [('هَتِبْرَدِي', ['dropped I', 'dropped A*', 'extra vowel O'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=1 [('هَتِبْرَدِي', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+     take 5: bad=6 [('هَتِبْرَدِي', ['dropped I']), ('لَحْظَة', ['said light (0.98 x plain a, needs <= 0.92): heavy letter not heard']), ('هَتِسْخَن', ['dropped A*']), ('أَكْتَر', ['A->U']), ('مِن', ['dropped I']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=16.2
+     take 6: bad=2 [('هَتِبْرَدِي', ['dropped I']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=18.3
+     take 7: bad=3 [('هَتِبْرَدِي', ['dropped I']), ('وِبَعْدِين', ['dropped A']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=15.5
+     take 8: bad=3 [('هَتِبْرَدِي', ['dropped I', 'dropped A*', 'extra vowel O']), ('هَتِسْخَن', ['dropped I', 'extra vowel A']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.3
+   => BEST bad=1 [(0, 'هَتِبْرَدِي', ['I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَتِبْرَدِي لحظة. وبعدين هَتِسْخَن أَكْتَر من الأَوِّل!
+      heard: هتبرضي لحظة وبعدين هتسخن أكتر من الأول
+      phones: h a t u b r oː d iː l a ħ z u u b aː d i n h a t i s x a n a k t a r m i n e l ʔ aʊ i l
+TOTAL dur 20.35 s | lines with vowel issues: 1 | worst whisper 0.02

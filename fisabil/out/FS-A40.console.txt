@@ -1,0 +1,29 @@
+  [FS-A40] line 1: slip-prone word 'هتبردي' (failed 94% of 36 takes) - consider rewording
+[FS-A40] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19684.59it/s]
+[FS-A40] re-voicing only lines [0, 1]
+  $ fisabil_vo.py FS-A40 8 0,1
+   line 0 E: vowels OK | words 0.0 | lively 14.6 | 2.28s
+   line 1 P: vowels [[0, 'هَتِبْرَدِي', ['I->U (unclear)']], [1, 'لَحْظَة', ['said light (1.20 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.026 | lively 15.3 | 3.48s
+   line 2 P: vowels OK | words 0.0 | lively 16.8 | 4.93s
+   line 3 E: vowels OK | words 0.0 | lively 11.2 | 2.73s
+   line 4 P: vowels OK | words 0.02 | lively 15.8 | 4.51s
+   line 5 E: vowels OK | words 0.0 | lively 22.7 | 2.42s
+[FS-A40] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-A40 8 1
+   line 0 E: vowels OK | words 0.0 | lively 14.6 | 2.28s
+   line 1 P: vowels [[0, 'هَتِبْرَدِي', ['dropped I']], [6, 'الأَوِّل', ['article il- not said (ال dropped)']]] | words 0.0 | lively 16.8 | 3.43s
+   line 2 P: vowels OK | words 0.0 | lively 16.8 | 4.93s
+   line 3 E: vowels OK | words 0.0 | lively 11.2 | 2.73s
+   line 4 P: vowels OK | words 0.02 | lively 15.8 | 4.51s
+   line 5 E: vowels OK | words 0.0 | lively 22.7 | 2.42s
+[FS-A40] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-A40 8 1
+   line 0 E: vowels OK | words 0.0 | lively 14.6 | 2.28s
+   line 1 P: vowels [[0, 'هَتِبْرَدِي', ['I->U (unclear)']]] | words 0.0 | lively 14.9 | 3.48s
+   line 2 P: vowels OK | words 0.0 | lively 16.8 | 4.93s
+   line 3 E: vowels OK | words 0.0 | lively 11.2 | 2.73s
+   line 4 P: vowels OK | words 0.02 | lively 15.8 | 4.51s
+   line 5 E: vowels OK | words 0.0 | lively 22.7 | 2.42s
+[FS-A40] lines [1] not clean yet -> stop
+[FS-A40] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A40 fix
