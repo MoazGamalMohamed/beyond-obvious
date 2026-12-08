@@ -1,0 +1,54 @@
+name: Long-form clip prefetch (one at a time)
+
+# Fetches the Wikimedia Commons clips of several long-form topics, slowly and one after another, and puts each
+# normalised clip on the lf-clips release. Renders then take their footage from the mirror instead of asking a
+# throttled Wikimedia from many runners at once. Run it alone (no other Commons-heavy job in parallel).
+on:
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: "space-separated topic names, most urgent first"
+        required: true
+      polite:
+        description: "seconds to wait before each Commons download"
+        required: false
+        default: "30"
+
+concurrency:
+  group: lf-prefetch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  prefetch:
+    if: github.ref == 'refs/heads/claude/project-thread-10eaga'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deps
+        run: |
+          for i in 1 2 3; do sudo apt-get -o Acquire::Retries=3 update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 20; done
+          python3 -m pip install -q requests pillow
+      - name: Fetch and mirror, topic by topic
+        working-directory: studio_longform
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LF_POLITE: ${{ github.event.inputs.polite }}
+          LF_MAX_THROTTLED: "3"
+          LF_PREFETCH: "1"
+        run: |
+          for t in ${{ github.event.inputs.topics }}; do
+            echo "::group::$t"
+            LF_TOPIC="$t" python3 fetch_clips.py || true
+            if ls assets/clips/_mirror/*.mp4 > /dev/null 2>&1; then
+              for f in assets/clips/_mirror/*; do
+                gh release upload lf-clips "$f" -R ${{ github.repository }} > /dev/null 2>&1 && echo "mirrored $(basename $f)" || echo "already there: $(basename $f)"
+              done
+              rm -rf assets/clips/_mirror
+            fi
+            rm -f assets/clips/*.mp4 assets/clips/*.spec assets/clips/*.mirrored assets/clips/*.src assets/clips/credits.json
+            echo "::endgroup::"
+          done

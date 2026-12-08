@@ -15,6 +15,9 @@ Mirror: every clip that was fetched and normalised once is kept on the public Gi
 Wikimedia again (Commons throttles busy runners: a throttled fetch used to leave blank shots). New clips are
 written to assets/clips/_mirror/ and the workflow uploads them.
 LF_STRICT=1 (render mode): exit with an error if any clip is missing, so a film is never rendered with gaps.
+Politeness: a throttled (429) download waits and is tried at most 3 times; after LF_MAX_THROTTLED throttled clips
+(default 2) the run stops asking Wikimedia altogether. LF_POLITE=<s> waits before every Commons download
+(lf_prefetch.yml fetches all topics one clip at a time this way, so renders find their clips on the mirror).
 Run:  LF_TOPIC=<topic> python fetch_clips.py
 """
 import os, re, sys, json, time, hashlib, shutil, subprocess, urllib.parse
@@ -37,6 +40,8 @@ def commons(fname):
         if r.status_code == 200:
             break
         time.sleep(5 * (i + 1))
+    if r.status_code == 429:
+        raise Throttled("Commons API throttled: " + fname)
     pg = next(iter(r.json()["query"]["pages"].values()))
     vi = (pg.get("videoinfo") or [{}])[0]
     em = vi.get("extmetadata") or (pg.get("imageinfo") or [{}])[0].get("extmetadata", {})
@@ -55,17 +60,33 @@ def commons(fname):
     return srcs, attr
 
 
+class Throttled(RuntimeError):
+    pass
+
+
+POLITE = float(os.environ.get("LF_POLITE", "0") or 0)          # seconds to wait before each Commons download
+MAX_THROTTLED = int(os.environ.get("LF_MAX_THROTTLED", "2") or 2)  # stop asking Commons after this many throttled clips
+
+
 def download(url, raw):
-    for i in range(6):                               # Wikimedia's media servers throttle bursts
+    """One file from Wikimedia. On 429, wait (Retry-After when given, capped) and try at most 3 times:
+    the throttle is per host, so hammering other transcodes or retrying longer only makes it worse."""
+    if POLITE:
+        time.sleep(POLITE)
+    for i in range(3):
         with requests.get(url, headers=UA, stream=True, timeout=180) as r:
             if r.status_code == 429:
-                time.sleep(15 * (i + 1)); continue
+                try:
+                    wait = min(120, max(20, int(r.headers.get("Retry-After", "0"))))
+                except ValueError:
+                    wait = 30
+                time.sleep(wait * (i + 1)); continue
             r.raise_for_status()
             with open(raw, "wb") as f:
                 for ch in r.iter_content(1 << 20):
                     f.write(ch)
             time.sleep(2); return
-    raise RuntimeError("still throttled: " + url)
+    raise Throttled("still throttled: " + url)
 
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
@@ -128,7 +149,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     cfile = os.path.join(OUT, "credits.json")
     credits = json.load(open(cfile)) if os.path.exists(cfile) else {}
-    bad = 0
+    bad = throttled = 0
     for key, c in clips.items():
         dst = os.path.join(OUT, key + ".mp4")
         try:
@@ -146,6 +167,9 @@ def main():
                 print("cached", key)
                 if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
                 continue
+            if os.environ.get("LF_PREFETCH") and MIRROR and not os.path.exists(dst):
+                if requests.get(MIRROR + h + ".json", headers=UA, timeout=60).status_code == 200:
+                    print("on mirror", key); continue      # prefetch only fills the mirror
             attr = mirror_get(h, dst) if not os.path.exists(dst) else None
             if attr:
                 credits[key] = attr; open(sfile, "w").write(spec); open(dst[:-4] + ".mirrored", "w").write(h)
@@ -153,6 +177,8 @@ def main():
                 if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
                 continue
             if c.get("file"):
+                if throttled >= MAX_THROTTLED:
+                    raise Throttled("skipped: Wikimedia is throttling this runner, fetch it later (lf_prefetch.yml)")
                 urls, attr = commons(c["file"])
             else:
                 urls, attr = [c["url"]], c.get("credit", "Public domain")
@@ -164,7 +190,10 @@ def main():
                 if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
                 continue
             raw = os.path.join(OUT, key + ".src")
-            for n_, url in enumerate(urls):              # a throttled transcode falls through to the next one
+            if c.get("file") and throttled >= MAX_THROTTLED:
+                raise Throttled("skipped: Wikimedia is throttling this runner, fetch it later (lf_prefetch.yml)")
+            urls = urls[:2] if c.get("file") else urls   # best transcode, then one smaller one
+            for n_, url in enumerate(urls):
                 try:
                     download(url, raw); break
                 except Exception as e:
@@ -187,6 +216,8 @@ def main():
             print("ok", key, "<-", url[:100])
         except Exception as e:
             bad += 1; print("MISS", key, e)
+            if isinstance(e, Throttled):
+                throttled += 1
             stale = os.path.join(OUT, key + "_sheet.png")
             if os.path.exists(stale):
                 os.remove(stale)                     # never QA an old sheet of a clip that is not there
