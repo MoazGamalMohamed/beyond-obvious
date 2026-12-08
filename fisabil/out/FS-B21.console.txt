@@ -1,9 +1,17 @@
-  [FS-B21] line 0: slip-prone word 'قرصتني' (failed 62% of 16 takes) - consider rewording
-  [FS-B21] line 5: slip-prone word 'اشتراك' (failed 81% of 16 takes) - consider rewording
 [FS-B21] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31947.99it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19561.82it/s]
+   rescore line 3: 0 -> 1 [('وِالدَّبُّور', ['shadda not held (doubled consonant said single) (0.17 vs moaz 0.89)'])]
+[FS-B21] re-voicing only lines [3]
+  $ fisabil_vo.py FS-B21 8 3
+   line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.9s
+   line 1 P: vowels OK | words 0.031 | lively 14.0 | 2.45s
+   line 2 P: vowels OK | words 0.0 | lively 16.8 | 4.01s
+   line 3 E: vowels OK | words 0.0 | lively 27.4 | 1.57s
+   line 4 P: vowels OK | words 0.02 | lively 15.5 | 4.2s
+   line 5 E: vowels OK | words 0.042 | lively 10.6 | 3.29s
+  $ fs_words.py FS-B21
   $ fs_story.py FS-B21 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/FS-B21.mp4
   $ fs_story.py FS-B21 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/cover.png
   $ fs_story.py FS-B21 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/qa_sheet.png
-[FS-B21] QA: 19.8s, -14.6 LUFS
-[FS-B21] done in 4.9 min
+[FS-B21] QA: 19.0s, -14.6 LUFS
+[FS-B21] done in 14.9 min
