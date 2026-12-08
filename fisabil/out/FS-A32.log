@@ -267,3 +267,117 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يبقى أنا مصفرة خط الاستيوة وأوزن نفسي هناك
       phones: j iː b a n ə m s a f r a x ɔ t e l i s t iː w a w aʊ z ə n n a f s iː h i n eː
 TOTAL dur 21.41 s | lines with vowel issues: 4 | worst whisper 0.198
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5298.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 424/527 [00:00<00:00, 4229.64it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4667.73it/s]
+[1] P/Mohammed: لو اليوم بقى ساعة واحدة بس… هتطيري في الهوا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25691.41it/s]
+     take 1: bad=0 [] whisper=0.133 unheard=[] lively=14.5
+     take 2: bad=3 [('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('سَاعَة', ['dropped A']), ('هَتْطِيرِي', ['said light (1.27 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.158 unheard=[] lively=15.8
+     take 3: bad=0 [] whisper=0.109 unheard=[] lively=14.4
+   => BEST bad=0 [] whisper=0.133 (3 takes)
+      say: لَو اليُوم بَقَى سَاعَة وَاحْدَة بَسّ. هَتْطِيرِي فِي الهَوَا!
+      heard: لو اليوم بقى ساعة وحدة بس هتطيري في الهوى
+      phones: l a w a l j uː m b a ʔ a s eː ʕ a w a ħ d a b a s h a t iː r i f i a l h a w
+[2] P/Mohammed: عند خط الاستوا، اللف هيغلب الجاذبية… وكل حاجة هتطير!
+     take 1: bad=1 [('الجَاذْبِيَّة', ['article il- not said (ال dropped)'])] whisper=0.188 unheard=[] lively=15.6
+     take 2: bad=3 [('الاِسْتِوَا', ['article l not said (ال dropped)']), ('اللَّفّ', ['extra vowel e']), ('الجَاذْبِيَّة', ['extra vowel e'])] whisper=0.166 unheard=[] lively=16.8
+     take 3: bad=1 [('وِكُلّ', ['extra vowel A'])] whisper=0.145 unheard=[] lively=16.6
+     take 4: bad=3 [('الاِسْتِوَا', ['I->J (vowel heard as consonant)']), ('اللَّفّ', ['article il- not said (ال dropped)']), ('الجَاذْبِيَّة', ['extra vowel I'])] whisper=0.145 unheard=[] lively=16.1
+     take 5: bad=2 [('عَنْد', ['extra vowel A']), ('اللَّفّ', ['article il- not said (ال dropped)', 'extra vowel A'])] whisper=0.166 unheard=[] lively=13.5
+     take 6: bad=1 [('الاِسْتِوَا', ['dropped I'])] whisper=0.124 unheard=[] lively=18.9
+     take 7: bad=2 [('هَيِغْلِب', ['I->A (unclear)']), ('وِكُلّ', ['extra vowel A'])] whisper=0.043 unheard=[] lively=16.7
+     take 8: bad=1 [('وِكُلّ', ['extra vowel U'])] whisper=0.064 unheard=[] lively=13.6
+   => BEST bad=1 [(2, 'الاِسْتِوَا', ['dropped I'])] whisper=0.124 (8 takes)  <-- CHECK
+      say: عند خط الاستوا، اللف هيغلب الجَاذْبِيَّة. وكل حاجة هَتْطِير!
+      heard: عند خط لستو اللف هيغلب الجاسبية وكل حاجة هتطير
+      phones: a n d x ɔ t̪ i l i s t uː e l l ɛ f a h e r l e b ə ɡ a z b eː j a uː k u l l a h a ɡ a h ɔ t iː r
+[4] P/Mohammed: وحتى بسرعتها العادية… وزنِك على خط الاستوا أخف حبة!
+     take 1: bad=0 [] whisper=0.103 unheard=[] lively=15.2
+     take 2: bad=3 [('بِسُرْعِتْهَا', ['I->A (unclear)']), ('عَلَى', ['extra vowel A']), ('أَخَفّ', ['dropped A*'])] whisper=0.043 unheard=[] lively=14.4
+     take 3: bad=1 [('بِسُرْعِتْهَا', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.7
+     take 4: bad=1 [('أَخَفّ', ['extra vowel e'])] whisper=0.124 unheard=[] lively=13.9
+     take 5: bad=2 [('العَادِيَّة', ['article l not said (ال dropped)']), ('الاِسْتِوَا', ['dropped I'])] whisper=0.103 unheard=[] lively=17.6
+     take 6: bad=3 [('بِسُرْعِتْهَا', ['I->A (unclear)']), ('وَزْنِك', ['I->A (unclear)']), ('حَبَّة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'extra vowel A'])] whisper=0.021 unheard=[] lively=16.2
+     take 7: bad=3 [('بِسُرْعِتْهَا', ['I->A (unclear)']), ('الاِسْتِوَا', ['article il- not said (ال dropped)']), ('أَخَفّ', ['dropped A*'])] whisper=0.103 unheard=[] lively=16.6
+     take 8: bad=3 [('بِسُرْعِتْهَا', ['dropped I*']), ('العَادِيَّة', ['article l not said (ال dropped)']), ('أَخَفّ', ['dropped A*'])] whisper=0.124 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.103 (8 takes)
+      say: وِحَتَّى بِسُرْعِتْهَا العَادِيَّة. وَزْنِك عَلَى خَطّ الاِسْتِوَا أَخَفّ حَبَّة!
+      heard: وحتى بسرعتها العادية وزنك على خط الاستيوة أخف حبه
+      phones: w u h a t e b s u r ɛ t a l a d iː j w a z n i k a l x o t a l i s t iː w a a x a f a ħ a b
+[5] E/Mariam: يبقى هسافر خط الاستوا… وأوزن نَفْسي هناك!
+     take 1: bad=2 [('الاِسْتِوَا', ['I->J (vowel heard as consonant)']), ('وِأَوْزِن', ['dropped A'])] whisper=0.161 unheard=[] lively=13.7
+     take 2: bad=3 [('هَسَافِر', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A', 'I->A (unclear)'])] whisper=0.322 unheard=['واوزن'] lively=14.7
+     take 3: bad=3 [('هَسَافِر', ['dropped A*', 'dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A', 'I->A (unclear)'])] whisper=0.161 unheard=[] lively=19.9
+     take 4: bad=5 [('يِبْقَى', ['I->A (unclear)']), ('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A', 'dropped I']), ('هِنَاك', ['dropped A'])] whisper=0.083 unheard=[] lively=26.3
+     take 5: bad=5 [('يِبْقَى', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I', 'extra vowel A']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.267 unheard=['الاستوا'] lively=20.2
+     take 6: bad=3 [('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A'])] whisper=0.267 unheard=['واوزن'] lively=13.5
+     take 7: bad=4 [('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.161 unheard=[] lively=24.8
+     take 8: bad=5 [('يِبْقَى', ['I->A (unclear)']), ('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A', 'dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.267 unheard=['واوزن'] lively=20.6
+   => BEST bad=2 [(3, 'الاِسْتِوَا', ['I->J (vowel heard as consonant)']), (4, 'وِأَوْزِن', ['dropped A'])] whisper=0.161 (8 takes)  <-- CHECK
+      say: يِبْقَى هَسَافِر خَطّ الاِسْتِوَا. وِأَوْزِن نَفْسِي هِنَاك!
+      heard: يبقى هسافر خط الاستيواء أو زن نفسي هناك
+      phones: j iː b ɛ h a s ɛ f ə r x ɔ tː a l i s t j w i z i n n ɛ f s iː h i n eː k
+TOTAL dur 20.16 s | lines with vowel issues: 2 | worst whisper 0.161
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5756.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 489/527 [00:00<00:00, 4889.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5179.69it/s]
+[2] P/Mohammed: عند خط الاستوا، اللف هيغلب الجاذبية… وكل حاجة هتطير!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22888.13it/s]
+     take 1: bad=1 [('الاِسْتِوَا', ['article l not said (ال dropped)'])] whisper=0.064 unheard=[] lively=13.6
+     take 2: bad=2 [('الاِسْتِوَا', ['dropped I', 'article l not said (ال dropped)']), ('اللَّفّ', ['extra vowel A'])] whisper=0.064 unheard=[] lively=18.5
+     take 3: bad=2 [('الاِسْتِوَا', ['I->U (unclear)']), ('الجَاذْبِيَّة', ['article il- not said (ال dropped)'])] whisper=0.124 unheard=[] lively=19.3
+     take 4: bad=2 [('الاِسْتِوَا', ['article l not said (ال dropped)']), ('الجَاذْبِيَّة', ['extra vowel e'])] whisper=0.043 unheard=[] lively=16.6
+     take 5: bad=3 [('الاِسْتِوَا', ['I->U (unclear)']), ('هَيِغْلِب', ['I->A (unclear)']), ('وِكُلّ', ['extra vowel A'])] whisper=0.021 unheard=[] lively=18.4
+     take 6: bad=2 [('الاِسْتِوَا', ['article l not said (ال dropped)']), ('هَتْطِير', ['said light (1.09 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.166 unheard=[] lively=17.4
+     take 7: bad=2 [('الاِسْتِوَا', ['dropped I']), ('وِكُلّ', ['extra vowel e'])] whisper=0.043 unheard=[] lively=18.3
+     take 8: bad=2 [('الاِسْتِوَا', ['article il- not said (ال dropped)']), ('الجَاذْبِيَّة', ['extra vowel e'])] whisper=0.210 unheard=['الف'] lively=16.7
+   => BEST bad=1 [(2, 'الاِسْتِوَا', ['article l not said (ال dropped)'])] whisper=0.064 (8 takes)  <-- CHECK
+      say: عَنْد خَطّ الاِسْتِوَا، اللَّفّ هَيِغْلِب الجَاذْبِيَّة. وِكُلّ حَاجَة هَتْطِير!
+      heard: عند خط الاستواء اللفة هيغلب الجذبية وكل حاجة هطير
+      phones: aː n d x o tː o n ʔ i s t iː w a e l l a f a h eː r l i b i l ɡ a z b iː j a w u k u l l u ħ a ɡ a h o t iː r
+[5] E/Mariam: يبقى هسافر خط الاستوا… وأوزن نَفْسي هناك!
+     take 1: bad=2 [('يِبْقَى', ['I->U (unclear)']), ('هَسَافِر', ['dropped I'])] whisper=0.106 unheard=[] lively=14.1
+     take 2: bad=3 [('هَسَافِر', ['dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped A'])] whisper=0.028 unheard=[] lively=21.9
+     take 3: bad=5 [('يِبْقَى', ['I->A (unclear)']), ('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I', 'article il- not said (ال dropped)']), ('وِأَوْزِن', ['dropped A', 'dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.056 unheard=[] lively=22.5
+     take 4: bad=4 [('هَسَافِر', ['I->A (unclear)']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.267 unheard=['واوزن'] lively=13.0
+     take 5: bad=4 [('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.106 unheard=[] lively=18.8
+     take 6: bad=4 [('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped I']), ('هِنَاك', ['A->I'])] whisper=0.210 unheard=['واوزن'] lively=24.2
+     take 7: bad=4 [('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I', 'article il- not said (ال dropped)']), ('وِأَوْزِن', ['dropped A', 'dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.189 unheard=[] lively=15.7
+     take 8: bad=4 [('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I', 'article il- not said (ال dropped)']), ('وِأَوْزِن', ['dropped A', 'dropped I']), ('هِنَاك', ['A->I'])] whisper=0.028 unheard=[] lively=16.5
+   => BEST bad=2 [(0, 'يِبْقَى', ['I->U (unclear)']), (1, 'هَسَافِر', ['dropped I'])] whisper=0.106 (8 takes)  <-- CHECK
+      say: يِبْقَى هَسَافِر خَطّ الاِسْتِوَا. وِأَوْزِن نَفْسِي هِنَاك!
+      heard: يبقى هسافر خط الاستيوة وأوزن نفسي هناك
+      phones: j u b ʔ a h a s e f r x a t̪ a l ʔ i s t iː w a aʊ z i n n a f s i h i n a
+TOTAL dur 20.24 s | lines with vowel issues: 2 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4786.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 426/527 [00:00<00:00, 4258.20it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4744.84it/s]
+[2] P/Mohammed: عند خط الاستوا، اللف هيغلب الجاذبية… وكل حاجة هتطير!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18452.19it/s]
+     take 1: bad=1 [('اللَّفّ', ['article il- not said (ال dropped)'])] whisper=0.145 unheard=[] lively=14.1
+     take 2: bad=2 [('اللَّفّ', ['extra vowel A']), ('هَيِغْلِب', ['extra vowel A'])] whisper=0.085 unheard=[] lively=14.4
+     take 3: bad=3 [('عَنْد', ['extra vowel A']), ('الاِسْتِوَا', ['dropped I']), ('الجَاذْبِيَّة', ['extra vowel I'])] whisper=0.043 unheard=[] lively=18.8
+     take 4: bad=1 [('الاِسْتِوَا', ['article l not said (ال dropped)'])] whisper=0.166 unheard=[] lively=17.3
+     take 5: bad=3 [('الاِسْتِوَا', ['dropped I', 'article il- not said (ال dropped)']), ('هَيِغْلِب', ['I->A (unclear)']), ('هَتْطِير', ['said light (1.55 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.145 unheard=[] lively=13.7
+     take 6: bad=2 [('الجَاذْبِيَّة', ['extra vowel I']), ('وِكُلّ', ['extra vowel e'])] whisper=0.021 unheard=[] lively=19.6
+     take 7: bad=4 [('هَيِغْلِب', ['I->A (unclear)']), ('الجَاذْبِيَّة', ['I->J (vowel heard as consonant)', 'extra vowel I', 'extra vowel A']), ('وِكُلّ', ['extra vowel A']), ('هَتْطِير', ['said light (1.41 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.103 unheard=[] lively=19.0
+     take 8: bad=1 [('اللَّفّ', ['article il- not said (ال dropped)'])] whisper=0.145 unheard=[] lively=14.1
+   => BEST bad=1 [(2, 'الاِسْتِوَا', ['article l not said (ال dropped)'])] whisper=0.166 (8 takes)  <-- CHECK
+      say: عند خَطّ الاِسْتِوَا، اللَّفّ هيغلب الجَاذْبِيَّة. وكل حَاجَة هَتْطِير!
+      heard: عند خط الاستوى اللاف هيغلب الجذبية وكل حاجة هطير
+      phones: a n d x o tː o n i s t i w a e l l a f a j e r l e b i l ɡ a z b i j a u k u l l h a d a h o t iː r
+[5] E/Mariam: يبقى هسافر خط الاستوا… وأوزن نَفْسي هناك!
+     take 1: bad=1 [('الاِسْتِوَا', ['I->J (vowel heard as consonant)'])] whisper=0.106 unheard=[] lively=19.3
+     take 2: bad=2 [('الاِسْتِوَا', ['dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.239 unheard=['واوزن'] lively=13.1
+     take 3: bad=4 [('هَسَافِر', ['dropped I']), ('الاِسْتِوَا', ['dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.133 unheard=[] lively=17.7
+     take 4: bad=1 [('الاِسْتِوَا', ['dropped I'])] whisper=0.106 unheard=[] lively=19.5
+     take 5: bad=4 [('يِبْقَى', ['I->U (unclear)']), ('هَسَافِر', ['dropped A*', 'dropped I']), ('وِأَوْزِن', ['dropped A']), ('هِنَاك', ['dropped I'])] whisper=0.267 unheard=['واوزن'] lively=18.8
+     take 6: bad=2 [('الاِسْتِوَا', ['dropped I']), ('هِنَاك', ['dropped I'])] whisper=0.056 unheard=[] lively=17.7
+     take 7: bad=2 [('هَسَافِر', ['dropped I']), ('وِأَوْزِن', ['dropped A', 'dropped I'])] whisper=0.133 unheard=[] lively=24.8
+     take 8: bad=3 [('هَسَافِر', ['I->A (unclear)']), ('الاِسْتِوَا', ['I->U (unclear)']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=22.7
+   => BEST bad=1 [(3, 'الاِسْتِوَا', ['dropped I'])] whisper=0.106 (8 takes)  <-- CHECK
+      say: يبقى هسافر خط الاستوا. وِأَوْزِن نَفْسِي هِنَاك!
+      heard: يبقى هسافر خط لستو وأوزن نفسي هناك
+      phones: j b ɛ h a s ɛ f ə r x a t a l i s t uː ɡ w a z i n n a f s iː h i n eː k
+TOTAL dur 20.36 s | lines with vowel issues: 2 | worst whisper 0.166

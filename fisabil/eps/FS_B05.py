@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
-"""FS-B05 — التاوب بيعدي؟ (Set B, viewer self-experiment). Facts: contagious yawning is triggered by seeing,
+"""FS-B05 — التاوب مُعدي؟ (Set B, viewer self-experiment). Facts: contagious yawning is triggered by seeing,
 hearing, or even reading about yawning (Provine). Dogs yawn more after watching humans yawn, more so for their own
 owner (Joly-Mascheroni 2008; Romero 2013)."""
 from fs_auto import P, build, lines, music
 
 _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-B05", kind="ليه", title="حاول متتاوبش وإنت بتتفرج على الفيديو ده 🥱",
-          hook="التاوب بيعدي؟", music=_m, credit=_c, lines=lines(
+          hook="التاوب مُعدي؟", music=_m, credit=_c, lines=lines(
     ("E", "شوفتك بتتاوب… وعدّيتني على طول!"),
-    ("P", "عادي… التاوب بيعدي."),
+    ("P", "عادي… التاوب مُعْدِي."),
     ("P", "مجرد إنك تشوف التاوب، أو تسمع صوته… ممكن يخليك تعمل زيه."),
     ("E", "حتى الكلاب؟"),
-    ("P", "آه… حتى الكلب بيعدّيه تاوب صاحبه!"),
+    ("P", "آه… حتى الكلب بيتعدي من تاوب صاحبه!"),
     ("E", "وإنت… بُقك اتفتح ولا لسه؟"),
 ))
-HEADER = "التاوب بيعدي؟"
+HEADER = "التاوب مُعدي؟"
 TAIL = 1.4
 CAPTION = "التحدي: متتاوبش لحد آخر الفيديو 🥱\n#فى_سبيل_العلم #تحدي #علوم #هل_تعلم"
 PIN = "اتاوبت ولا صمدت للآخر؟ 🥱👇"
@@ -22,7 +22,7 @@ BEATS = [
     dict(shot="hook", who="E", mood="shock", sticker=("عدّيتني!", "وعدّيتني"),
          props=[P("1f971", w=0, x=800, y=560, size=240, anim="pulse")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f971", w="التاوب", x=380, y=680, size=260, anim="bob"),
-         P("1f971", w="بيعدي", x=720, y=680, size=260, anim="bob")], labels=[("بيعدي!", "بيعدي", 540, 380)]),
+         P("1f971", w="معدي", x=720, y=680, size=260, anim="bob")], labels=[("مُعدي!", "معدي", 540, 380)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f440", w="تشوف", x=260, y=620, size=200, anim="pop"),
          P("1f442", w="صوته", x=540, y=620, size=200, anim="pop"),
          P("1f971", w="زيه", x=820, y=760, size=240, anim="pulse")]),

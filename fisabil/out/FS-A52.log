@@ -236,3 +236,64 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وأول ما تبطلت عومي هتقفي مكانك في نفس اللحظة
       phones: w aʊ i l m a d b a t a l i t oː m i h ɛ t i f iː m a k eː n i k f e n a f s a l l a x z a
 TOTAL dur 18.47 s | lines with vowel issues: 2 | worst whisper 0.174
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8392.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7361.10it/s]
+[1] P/Mohammed: بالعكس… هتحسي إنك بتعومي في عسل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22591.85it/s]
+     take 1: bad=0 [] whisper=0.067 unheard=[] lively=21.4
+     take 2: bad=0 [] whisper=0.033 unheard=[] lively=12.8
+   => BEST bad=0 [] whisper=0.067 (2 takes)
+      say: بِالعَكْس. هَتْحِسِّي إِنَّك بِتْعُومِي فِي عَسَل!
+      heard: بالعكس هتحسي انك بتعمي فيه عسل
+      phones: b ə l a k s h a t h ɛ s iː ɪ n n ɛ ɡ b y t oː m iː f iː a s ə l
+[2] P/Mohammed: ولو بطلتي عوم… هتفرملي في ساعتها!
+     take 1: bad=3 [('وِلَو', ['dropped A']), ('عُوم', ['extra vowel U']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=14.6
+     take 2: bad=3 [('وِلَو', ['dropped A']), ('هَتْفَرْمِلِي', ['extra vowel A']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=15.4
+     take 3: bad=3 [('وِلَو', ['dropped A']), ('عُوم', ['extra vowel U']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=16.8
+     take 4: bad=2 [('وِلَو', ['dropped A']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=16.3
+     take 5: bad=3 [('وِلَو', ['dropped A']), ('عُوم', ['extra vowel U']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=14.2
+     take 6: bad=2 [('هَتْفَرْمِلِي', ['dropped A*']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.065 unheard=[] lively=16.6
+     take 7: bad=3 [('وِلَو', ['dropped A']), ('عُوم', ['extra vowel U']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=16.7
+     take 8: bad=4 [('وِلَو', ['dropped A']), ('عُوم', ['extra vowel U']), ('هَتْفَرْمِلِي', ['I->E']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.065 unheard=[] lively=19.0
+   => BEST bad=2 [(3, 'هَتْفَرْمِلِي', ['dropped A*']), (5, 'سَاعِتْهَا', ['dropped I*'])] whisper=0.065 (8 takes)  <-- CHECK
+      say: ولو بَطَّلْتِي عُوم. هتفرملي في ساعتها!
+      heard: ولو بطلت يعوم هتفرملي في ساعتها
+      phones: uː l aʊ b ɔ t ɔ l t iː uː m h ɛ t f y r m ɪ l iː f s aɪ t
+TOTAL dur 17.03 s | lines with vowel issues: 1 | worst whisper 0.103
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8418.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7086.52it/s]
+[2] P/Mohammed: ولو بطلتي عوم… هتفرملي في ساعتها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24786.20it/s]
+     take 1: bad=2 [('وِلَو', ['dropped A']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.065 unheard=[] lively=15.3
+     take 2: bad=2 [('عُوم', ['extra vowel U']), ('هَتْفَرْمِلِي', ['dropped I'])] whisper=0.065 unheard=[] lively=16.6
+     take 3: bad=3 [('وِلَو', ['dropped A']), ('هَتْفَرْمِلِي', ['dropped I']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.065 unheard=[] lively=13.0
+     take 4: bad=3 [('وِلَو', ['dropped A']), ('هَتْفَرْمِلِي', ['A->I']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=12.6
+     take 5: bad=2 [('وِلَو', ['dropped A']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=15.1
+     take 6: bad=2 [('وِلَو', ['dropped A']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=16.7
+     take 7: bad=2 [('عُوم', ['extra vowel U']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.065 unheard=[] lively=15.2
+     take 8: bad=2 [('هَتْفَرْمِلِي', ['dropped A*', 'extra vowel I']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=12.0
+   => BEST bad=2 [(0, 'وِلَو', ['dropped A']), (5, 'سَاعِتْهَا', ['dropped I*'])] whisper=0.032 (8 takes)  <-- CHECK
+      say: وِلَو بَطَّلْتِي عُوم. هَتْفَرْمِلِي فِي سَاعِتْهَا!
+      heard: ولو بطلت عوم هتفرملي في ساعتها
+      phones: w y l oː b ɔ t ɔ l t j r uː m h a t f ɔ r m ɪ l i f iː s aː t ə
+TOTAL dur 17.02 s | lines with vowel issues: 1 | worst whisper 0.103
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8771.88it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7155.52it/s]
+[2] P/Mohammed: ولو بطلتي عوم… هتفرملي في ساعتها!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44465.18it/s]
+     take 1: bad=3 [('وِلَو', ['dropped A']), ('عُوم', ['extra vowel U']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=16.8
+     take 2: bad=2 [('وِلَو', ['dropped A']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.065 unheard=[] lively=16.5
+     take 3: bad=1 [('وِلَو', ['dropped A'])] whisper=0.065 unheard=[] lively=20.8
+     take 4: bad=2 [('وِلَو', ['dropped A']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=17.7
+     take 5: bad=3 [('وِلَو', ['dropped A']), ('هَتْفَرْمِلِي', ['dropped I']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.229 unheard=['بطلتي', 'عوم'] lively=19.5
+     take 6: bad=3 [('وِلَو', ['dropped A']), ('عُوم', ['extra vowel U']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=16.0
+     take 7: bad=2 [('عُوم', ['U->W (vowel heard as consonant)']), ('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=18.2
+     take 8: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.032 unheard=[] lively=16.8
+   => BEST bad=1 [(0, 'وِلَو', ['dropped A'])] whisper=0.065 (8 takes)  <-- CHECK
+      say: وِلَو بطلتي عوم. هَتْفَرْمِلِي في سَاعِتْهَا!
+      heard: ولو بطلت عوم هتفرميلي في ساعتها
+      phones: w y l ʊ b ɔ t ɔ l t j ø oː m h a t f ɔ r m eː l iː f ɪ s a eː t h ɛ
+TOTAL dur 16.9 s | lines with vowel issues: 1 | worst whisper 0.103

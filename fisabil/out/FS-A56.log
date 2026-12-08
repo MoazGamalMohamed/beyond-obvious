@@ -180,3 +180,68 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بليزر ومغنطيس فتطلع أبرد من الفضاء بمليارات المرات
       phones: b e l iː z a r uː m u h n o t iː s f a t o t l a a b r o d m i n e l f o d a b e m e l j a r o t e l m a r r o t
 TOTAL dur 19.05 s | lines with vowel issues: 2 | worst whisper 0.031
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4747.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  99%|█████████▉| 524/527 [00:00<00:00, 5238.21it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5253.80it/s]
+[2] P/Mohammed: العلماء في المعمل بيهدّوا الذرات… كإنها نايمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16720.74it/s]
+     take 1: bad=3 [('العُلَمَا', ['dropped U']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=17.3
+     take 2: bad=3 [('العُلَمَا', ['U->I (unclear)', 'dropped A', 'extra vowel A']), ('الذَّرَّات', ['A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=16.3
+     take 3: bad=3 [('العُلَمَا', ['article l not said (ال dropped)']), ('بِيْهَدُّوا', ['dropped A']), ('الذَّرَّات', ['dropped A*'])] whisper=0.024 unheard=[] lively=16.4
+     take 4: bad=3 [('العُلَمَا', ['U->A (unclear)', 'dropped A', 'article il- not said (ال dropped)']), ('الذَّرَّات', ['A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.073 unheard=[] lively=18.6
+     take 5: bad=3 [('المَعْمَل', ['extra vowel A']), ('الذَّرَّات', ['dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=13.7
+     take 6: bad=2 [('الذَّرَّات', ['dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A', 'dropped A'])] whisper=0.049 unheard=[] lively=17.8
+     take 7: bad=2 [('المَعْمَل', ['extra vowel A']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'dropped A*', 'A->U'])] whisper=0.049 unheard=[] lively=15.3
+     take 8: bad=3 [('بِيْهَدُّوا', ['dropped A']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=12.8
+   => BEST bad=2 [(4, 'الذَّرَّات', ['dropped A*', 'A->U']), (5, 'كَإِنَّهَا', ['dropped A', 'dropped A'])] whisper=0.049 (8 takes)  <-- CHECK
+      say: العُلَمَا فِي المَعْمَل بِيْهَدُّوا الذرات. كَإِنَّهَا نايمة!
+      heard: العلماء في المعمل بيهدوا الزراط كأنها نيمة
+      phones: ʔ i l o l a m a f i a l m aː m a l b i h a d d u z z r uː t k ʔ i n n h a n a m
+[4] P/Mohammed: بليزر ومغناطيس… وتبقى أبرد من الفضا بمليارات المرات!
+     take 1: bad=1 [('وِتِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 unheard=[] lively=15.5
+     take 2: bad=1 [('المَرَّات', ['article l not said (ال dropped)'])] whisper=0.020 unheard=[] lively=14.9
+     take 3: bad=1 [('بِمِلْيَارَات', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.8
+     take 4: bad=0 [] whisper=0.020 unheard=[] lively=14.5
+     take 5: bad=1 [('المَرَّات', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.0
+     take 6: bad=0 [] whisper=0.020 unheard=[] lively=12.2
+   => BEST bad=0 [] whisper=0.02 (6 takes)
+      say: بِلِيزَر وِمَغْنَاطِيس. وتبقى أَبْرَد مِن الفضا بِمِلْيَارَات المَرَّات!
+      heard: بليزر ومغناطيس وتبقى أبرد من الفضى بمليارات المرات
+      phones: b i l iː z a r uː m a x n a t iː s u t e b a a b r a d m ɪ n n e l f ɔ d a b e m e l j a r ɔ t ə l m a r r o t
+TOTAL dur 17.99 s | lines with vowel issues: 1 | worst whisper 0.049
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5205.91it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 457/527 [00:00<00:00, 4568.80it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5117.10it/s]
+[2] P/Mohammed: العلماء في المعمل بيهدّوا الذرات… كإنها نايمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26225.61it/s]
+     take 1: bad=2 [('الذَّرَّات', ['dropped A*']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=16.2
+     take 2: bad=4 [('العُلَمَا', ['U->A (unclear)']), ('المَعْمَل', ['extra vowel A']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=19.2
+     take 3: bad=3 [('العُلَمَا', ['U->I (unclear)', 'dropped A', 'extra vowel A']), ('الذَّرَّات', ['dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped I', 'dropped A'])] whisper=0.049 unheard=[] lively=17.5
+     take 4: bad=4 [('المَعْمَل', ['extra vowel A']), ('بِيْهَدُّوا', ['dropped A']), ('الذَّرَّات', ['dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=13.4
+     take 5: bad=1 [('الذَّرَّات', ['dropped A*', 'A->U'])] whisper=0.024 unheard=[] lively=13.7
+     take 6: bad=5 [('العُلَمَا', ['extra vowel A']), ('المَعْمَل', ['extra vowel A']), ('بِيْهَدُّوا', ['dropped A']), ('الذَّرَّات', ['dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=20.4
+     take 7: bad=2 [('العُلَمَا', ['U->e (unclear)', 'dropped A', 'extra vowel A']), ('الذَّرَّات', ['A->U'])] whisper=0.049 unheard=[] lively=14.1
+     take 8: bad=4 [('العُلَمَا', ['U->A (unclear)']), ('بِيْهَدُّوا', ['dropped A']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=13.8
+   => BEST bad=1 [(4, 'الذَّرَّات', ['dropped A*', 'A->U'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: العُلَمَا فِي المعمل بِيْهَدُّوا الذَّرَّات. كإنها نايمة!
+      heard: العلماء في المعمل بيهدوا الزراط كأنها نايمة
+      phones: i l ɔ l a m a f i a l m aː m a l b i h a d d u z r u t k a ʔ i n n ɛ h ɛ n a m
+TOTAL dur 17.91 s | lines with vowel issues: 1 | worst whisper 0.031
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5575.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 413/527 [00:00<00:00, 4129.57it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4747.71it/s]
+[2] P/Mohammed: العلماء في المعمل بيهدّوا الذرات… كإنها نايمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11995.20it/s]
+     take 1: bad=1 [('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)', 'dropped A*'])] whisper=0.049 unheard=[] lively=17.2
+     take 2: bad=2 [('العُلَمَا', ['dropped A']), ('الذَّرَّات', ['dropped A*', 'A->U'])] whisper=0.024 unheard=[] lively=16.2
+     take 3: bad=3 [('العُلَمَا', ['U->A (unclear)', 'dropped A']), ('بِيْهَدُّوا', ['dropped A']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'A->U'])] whisper=0.024 unheard=[] lively=12.8
+     take 4: bad=4 [('المَعْمَل', ['extra vowel A']), ('بِيْهَدُّوا', ['dropped A']), ('الذَّرَّات', ['A->U']), ('كَإِنَّهَا', ['dropped A'])] whisper=0.049 unheard=[] lively=16.9
+     take 5: bad=3 [('الذَّرَّات', ['dropped A*', 'A->U']), ('كَإِنَّهَا', ['dropped A']), ('نَايْمَة', ['dropped A'])] whisper=0.049 unheard=[] lively=14.5
+     take 6: bad=3 [('المَعْمَل', ['extra vowel A']), ('بِيْهَدُّوا', ['dropped A', 'extra vowel I']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'dropped A*'])] whisper=0.049 unheard=[] lively=17.1
+     take 7: bad=2 [('العُلَمَا', ['U->A (unclear)']), ('الذَّرَّات', ['dropped A*', 'A->U'])] whisper=0.049 unheard=[] lively=15.1
+     take 8: bad=2 [('العُلَمَا', ['U->e (unclear)', 'dropped A']), ('الذَّرَّات', ['interdental th/dh (not Egyptian)', 'A->U'])] whisper=0.073 unheard=[] lively=16.6
+   => BEST bad=1 [(4, 'الذَّرَّات', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)', 'dropped A*'])] whisper=0.049 (8 takes)  <-- CHECK
+      say: العُلَمَا فِي المَعْمَل بِيْهَدُّوا الذَّرَّات. كَإِنَّهَا نَايْمَة!
+      heard: العلماء في المعمل بيهدوا الظرات كأنها نيمة
+      phones: e l ɔ l a m ɛ f i l m aː m ɛ l b iː h a d d u ð ð r r oː t k a i n d ɛ h ɛ n aɪ m ɛ
+TOTAL dur 17.99 s | lines with vowel issues: 1 | worst whisper 0.049

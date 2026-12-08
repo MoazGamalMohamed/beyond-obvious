@@ -1,27 +1,54 @@
 [FS-A28] check OK (6 lines)
-[FS-A28] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-A28 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.062 | lively 15.8 | 2.32s
-   line 1 P: vowels [[8, 'دِرَاعَك', ['dropped I*', 'dropped A*']]] | words 0.048 | lively 25.4 | 3.8s
-   line 2 E: vowels OK | words 0.048 | lively 26.0 | 1.88s
-   line 3 P: vowels [[7, 'العِمَارَات', ['I->A (unclear)']]] | words 0.119 | lively 14.1 | 3.86s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 2.08s
-   line 5 P: vowels [[1, 'مَرِّتِين', ['I->O (unclear)']]] | words 0.032 | lively 15.0 | 2.83s
-[FS-A28] lines [1, 3, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A28 8 1,3,5
-   line 0 E: vowels OK | words 0.062 | lively 15.8 | 2.32s
-   line 1 P: vowels [[8, 'دِرَاعَك', ['dropped I*', 'dropped A*']]] | words 0.095 | lively 18.5 | 3.79s
-   line 2 E: vowels OK | words 0.048 | lively 26.0 | 1.88s
-   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.86s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 2.08s
-   line 5 P: vowels [[0, 'أَيْوَه', ['dropped A']], [6, 'مِيعَاد', ['dropped I*', 'dropped A']]] | words 0.165 | lively 19.0 | 2.8s
-[FS-A28] lines [1, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A28 8 1,5
-   line 0 E: vowels OK | words 0.062 | lively 15.8 | 2.32s
-   line 1 P: vowels [[8, 'دِرَاعَك', ['dropped I*', 'dropped A*']]] | words 0.071 | lively 14.5 | 3.57s
-   line 2 E: vowels OK | words 0.048 | lively 26.0 | 1.88s
-   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.86s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 2.08s
-   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.81s
-[FS-A28] lines [1] not clean yet -> stop
-[FS-A28] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A28 fix
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20262.57it/s]
+[FS-A28] re-voicing only lines [1]
+  $ fisabil_vo.py FS-A28 8 1
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.67s
+   line 2 E: vowels OK | words 0.0 | lively 28.8 | 2.18s
+   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.69s
+   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
+   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.73s
+  $ fs_words.py FS-A28
+[FS-A28] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A28 8 2
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
+   line 2 E: vowels [[-1, 'voice', ["voice drift 0.16-0.68 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 28.4 | 1.92s
+   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
+   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
+   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
+[FS-A28] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-A28 8 2
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
+   line 2 E: vowels OK | words 0.0 | lively 25.2 | 1.92s
+   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
+   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
+   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
+  $ fs_words.py FS-A28
+[FS-A28] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A28 8 2
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
+   line 2 E: vowels [[3, 'كُلّ', ['extra vowel A', 'extra vowel I']]] | words 0.0 | lively 27.1 | 1.92s
+   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
+   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
+   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
+[FS-A28] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-A28 8 2
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
+   line 2 E: vowels [[3, 'كُلّ', ['extra vowel A', 'extra vowel I']]] | words 0.048 | lively 19.6 | 1.92s
+   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
+   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
+   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
+[FS-A28] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-A28 8 2
+   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.3s
+   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.44s
+   line 2 E: vowels OK | words 0.0 | lively 28.9 | 1.92s
+   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.71s
+   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
+   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.75s
+  $ fs_words.py FS-A28
+[FS-A28] REFUSING TO RENDER: line 2: pronunciation after tightening: [['هَصَوَّرُه', ['dropped U']], ['voice', ["voice drift 0.22-0.82 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"]]]

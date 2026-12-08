@@ -1,0 +1,19 @@
+  [FS-A48] line 3: slip-prone word 'نشوف' (failed 83% of 12 takes) - consider rewording
+[FS-A48] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40471.19it/s]
+   rescore line 5 words: 0.21 -> 0.129
+   line 5: not heard ['حلو']
+[FS-A48] re-voicing only lines [5]
+  $ fisabil_vo.py FS-A48 8 5
+   line 0 E: vowels OK | words 0.0 | lively 20.8 | 2.04s
+   line 1 P: vowels OK | words 0.103 | lively 13.0 | 4.5s
+   line 2 P: vowels OK | words 0.025 | lively 16.4 | 3.47s
+   line 3 E: vowels OK | words 0.037 | lively 13.8 | 2.12s
+   line 4 P: vowels OK | words 0.086 | lively 13.1 | 4.22s
+   line 5 E: vowels OK | words 0.0 | lively 28.8 | 2.08s
+  $ fs_words.py FS-A48
+  $ fs_story.py FS-A48 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A48/FS-A48.mp4
+  $ fs_story.py FS-A48 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A48/cover.png
+  $ fs_story.py FS-A48 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A48/qa_sheet.png
+[FS-A48] QA: 19.2s, -14.4 LUFS
+[FS-A48] done in 9.6 min

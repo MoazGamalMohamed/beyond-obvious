@@ -7,11 +7,11 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Wallpaper")
 EP = dict(code="FS-B56", kind="ليه", title="صوت الضافر على السبورة… بيقشعرك ليه؟ 😖", hook="صوت الضافر على السبورة",
           music=_m, credit=_c, lines=lines(
-    ("E", "إيه الصوت ده؟! ضوافر على السبورة!"),
-    ("P", "ودنِك بتكبر الأصوات اللي في المنطقة دي بالذات."),
-    ("P", "الصوت ده زي الصريخ… فمخِك بيعتبره خطر!"),
+    ("E", "إيه ده؟! حد بيخربش على السبورة!"),
+    ("P", "ودنِك بتعلّي الصوت ده بالذات!"),
+    ("P", "ده زي الصريخ… فمخِك بيحس بخطر!"),
     ("E", "يعني مخي فاكر إنها صرخة؟"),
-    ("P", "وفي تجربة… الناس اتضايقوا أكتر لما عرفوا إنه صوت سبورة!"),
+    ("P", "وفي تجربة… مجرد اسم السبورة خلّى الصوت أوحش!"),
     ("E", "خلاص… أنا هسد ودني وأنا في الفصل!"),
 ))
 HEADER = "صوت الضافر على السبورة"
@@ -22,13 +22,13 @@ BEATS = [
     dict(shot="hook", who="E", mood="angry", arms="up", sticker=("السبورة!", "السبورة"),
          props=[P("1f616", w=0, x=820, y=500, size=240, anim="shake"), P("1f3eb", w="السبورة", x=250, y=560, size=210, anim="pop")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f442", w="ودنِك", x=540, y=720, size=300, anim="pulse")],
-         labels=[("ودنك بتكبره!", "بتكبر", 540, 380)]),
+         labels=[("ودنك بتعلّيه!", "بتعلّي", 540, 380)]),
     dict(shot="scene", bg="burst", who="P", props=[P("1f631", w="الصريخ", x=380, y=720, size=240, anim="shake"),
-         P("1f9e0", w="فمخِك", x=780, y=720, size=240, anim="pulse")], labels=[("خطر!", "خطر", 540, 380)], kick="خطر"),
+         P("1f9e0", w="فمخِك", x=780, y=720, size=240, anim="pulse")], labels=[("خطر!", "بخطر", 540, 380)], kick="بخطر"),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("صرخة؟!", "صرخة"),
          props=[P("1f9e0", w="مخي", x=820, y=560, size=220, anim="spin")]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1f465", w="الناس", x=380, y=720, size=240, anim="pop"),
-         P("1f3eb", w="سبورة", x=780, y=720, size=240, anim="shake")], labels=[("اتضايقوا أكتر!", "اتضايقوا", 540, 380)]),
+    dict(shot="scene", bg="sky", who="P", props=[P("1f465", w="تجربة", x=380, y=720, size=240, anim="pop"),
+         P("1f3eb", w="السبورة", x=780, y=720, size=240, anim="shake")], labels=[("أوحش!", "أوحش", 540, 380)]),
     dict(shot="react", who="E", mood="smug", arms="point", bg="burst3", sticker=("هسد ودني!", "هسد"),
          props=[P("1f442", w="ودني", x=820, y=560, size=220, anim="pop")], end_sfx="boing"),
 ]

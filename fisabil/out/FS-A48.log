@@ -159,3 +159,79 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: حلو يبقى اتفرج على النجوم وانا بفطر
       phones: h e l u j e b a t f ɔ r a d a l e n l u ɡ u m ɔ n a b ɔ f t ɔ r r
 TOTAL dur 18.79 s | lines with vowel issues: 1 | worst whisper 0.103
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5399.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 408/527 [00:00<00:00, 4052.89it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4888.97it/s]
+[5] E/Mariam: حلو… يبقى أفطر وأتفرج على النجوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13808.84it/s]
+     take 1: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.21-0.39 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=26.1
+     take 2: bad=0 [] whisper=0.210 unheard=['حلو'] lively=23.8
+     take 3: bad=1 [('أَفْطَر', ['dropped A*'])] whisper=0.210 unheard=['حلو'] lively=19.7
+     take 4: bad=1 [('أَفْطَر', ['dropped A*'])] whisper=0.210 unheard=['حلو'] lively=26.0
+     take 5: bad=1 [('voice', ["voice drift 0.27-0.43 s at 101 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=26.6
+     take 6: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.16-0.40 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.365 unheard=['حلو', 'افطر'] lively=20.0
+     take 7: bad=1 [('أَفْطَر', ['dropped A*'])] whisper=0.210 unheard=['حلو'] lively=22.8
+     take 8: bad=0 [] whisper=0.210 unheard=['حلو'] lively=30.1
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: حلو. يبقى أَفْطَر وِأَتْفَرَّج عَلَى النُّجُوم!
+      heard: يبقى أفطر وأتفرج على النجوم
+      phones: h ɛ l j iː b a a f t a r uː ʔ a t f ɔ r a ɡ a l ɛ n n u ɡ uː m
+TOTAL dur 18.55 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5501.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  95%|█████████▍| 500/527 [00:00<00:00, 4998.74it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5195.44it/s]
+[5] E/Mariam: حلو… يبقى أفطر وأتفرج على النجوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14862.85it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.24-0.71 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=24.1
+     take 2: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.25-0.57 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=23.3
+     take 3: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.21-0.54 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=25.0
+     take 4: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.25-0.58 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=22.5
+     take 5: bad=2 [('حِلْو', ['dropped I*']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['حلو'] lively=25.4
+     take 6: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.23-0.44 s at 107 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=21.3
+     take 7: bad=0 [] whisper=0.210 unheard=['حلو'] lively=27.5
+     take 8: bad=1 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['حلو'] lively=19.2
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: حلو. يِبْقَى أفطر وِأَتْفَرَّج عَلَى النُّجُوم!
+      heard: يبقى أفطر وأتفرج على النجوم
+      phones: h ɛ l j iː b a ʔ a f t a r uː a t f a r a d a l ɛ n u ɡ uː m
+TOTAL dur 18.55 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4886.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 415/527 [00:00<00:00, 4144.19it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4777.40it/s]
+[5] E/Mariam: حلو… يبقى أفطر وأتفرج على النجوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21265.68it/s]
+     take 1: bad=1 [('يِبْقَى', ['I->J (vowel heard as consonant)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.032 unheard=[] lively=17.8
+     take 2: bad=2 [('أَفْطَر', ['dropped A*']), ('voice', ["voice drift 0.26-0.41 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=23.0
+     take 3: bad=0 [] whisper=0.210 unheard=['حلو'] lively=24.9
+     take 4: bad=1 [('أَفْطَر', ['dropped A*'])] whisper=0.210 unheard=['حلو'] lively=24.4
+     take 5: bad=1 [('voice', ["voice drift 0.24-0.77 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=27.5
+     take 6: bad=3 [('يِبْقَى', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('وِأَتْفَرَّج', ['dropped A*']), ('voice', ["voice drift 0.24-0.52 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حلو'] lively=29.8
+     take 7: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.25-0.52 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.333 unheard=['حلو', 'افطر'] lively=26.0
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.333 unheard=['حلو'] lively=25.9
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: حِلْو. يبقى أفطر وأتفرج عَلَى النُّجُوم!
+      heard: يبقى أفطر واتفرج على النجوم
+      phones: h e l u j iː b a ʔ a f t a r w ɔ t f a r a ɡ a l e n n u ɡ uː m
+TOTAL dur 18.55 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 19299.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12607.51it/s]
+[5] E/Mariam: يبقى أفطر وأتفرج على النجوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43250.76it/s]
+     take 1: bad=1 [('يِبْقَى', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.4
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=20.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=28.8
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: يبقى أَفْطَر وِأَتْفَرَّج عَلَى النُّجُوم!
+      heard: يبقى أفطر وأتفرج على النجوم
+      phones: iː b a ɔ f t a r uː a t f ɔ r a ɡ a l ə n n ʊ ɡ uː m
+TOTAL dur 18.43 s | lines with vowel issues: 0 | worst whisper 0.103
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30577.46it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | السما@0.00 | زرقا@0.42 | ليه؟@0.70 | مين@1.08 | لوّنها؟@1.44
+l1 cut 0.53s flow=live nbad=0 pauses=0 | الهوا@0.00 | بيبعتر@0.43 | اللون@0.97 | الأزرق@1.21 | من@1.61 | نور@1.73 | الشمس@1.95 | في@2.43 | السما@2.82 | كلها!@3.22
+l2 cut 0.44s flow=tight nbad=0 pauses=0 | لو@0.00 | مفيش@0.30 | هوا@0.48 | السما@0.92 | هتكون@1.38 | سودا@1.62 | حتى@1.92 | في@2.14 | الضهر!@2.26
+l3 cut 0.00s flow=live nbad=0 pauses=0 | سودا؟!@0.00 | يعني@0.56 | نشوف@0.98 | النجوم@1.26 | الضهر؟@1.62
+l4 cut 0.65s flow=live nbad=0 pauses=0 | أيوه@0.00 | زي@0.27 | القمر@0.89 | بالظبط،@1.19 | النجوم@1.66 | باينة@2.20 | والشمس@2.54 | منورة!@2.92
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يبقى@0.00 | أفطر@0.27 | وأتفرج@0.67 | على@1.21 | النجوم!@1.35
+[FS/FS-A48] 19.22s 1153 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A48/FS-A48.mp4

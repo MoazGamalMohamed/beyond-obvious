@@ -1,0 +1,37 @@
+  [FS-A50] line 0: slip-prone word 'عمري' (failed 83% of 24 takes) - consider rewording
+  [FS-A50] line 2: slip-prone word 'عشتي' (failed 71% of 24 takes) - consider rewording
+  [FS-A50] line 4: slip-prone word 'عمرك' (failed 62% of 24 takes) - consider rewording
+  [FS-A50] line 4: slip-prone word 'هيضخ' (failed 75% of 24 takes) - consider rewording
+[FS-A50] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25234.27it/s]
+   line 5: not heard ['خلاص']
+[FS-A50] re-voicing only lines [5]
+  $ fisabil_vo.py FS-A50 8 5
+   line 0 E: vowels OK | words 0.069 | lively 19.6 | 2.12s
+   line 1 P: vowels OK | words 0.026 | lively 28.1 | 3.17s
+   line 2 P: vowels OK | words 0.0 | lively 19.0 | 3.69s
+   line 3 E: vowels OK | words 0.0 | lively 16.3 | 2.2s
+   line 4 P: vowels OK | words 0.085 | lively 13.9 | 4.03s
+   line 5 E: vowels [[1, 'هَسِيبُه', ['dropped U']]] | words 0.074 | lively 22.8 | 2.12s
+[FS-A50] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A50 8 5
+   line 0 E: vowels OK | words 0.069 | lively 19.6 | 2.12s
+   line 1 P: vowels OK | words 0.026 | lively 28.1 | 3.17s
+   line 2 P: vowels OK | words 0.0 | lively 19.0 | 3.69s
+   line 3 E: vowels OK | words 0.0 | lively 16.3 | 2.2s
+   line 4 P: vowels OK | words 0.085 | lively 13.9 | 4.03s
+   line 5 E: vowels [[3, 'وِأَرُوح', ['dropped U']]] | words 0.037 | lively 21.3 | 2.11s
+[FS-A50] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A50 8 5
+   line 0 E: vowels OK | words 0.069 | lively 19.6 | 2.12s
+   line 1 P: vowels OK | words 0.026 | lively 28.1 | 3.17s
+   line 2 P: vowels OK | words 0.0 | lively 19.0 | 3.69s
+   line 3 E: vowels OK | words 0.0 | lively 16.3 | 2.2s
+   line 4 P: vowels OK | words 0.085 | lively 13.9 | 4.03s
+   line 5 E: vowels OK | words 0.037 | lively 16.0 | 2.12s
+  $ fs_words.py FS-A50
+  $ fs_story.py FS-A50 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A50/FS-A50.mp4
+  $ fs_story.py FS-A50 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A50/cover.png
+  $ fs_story.py FS-A50 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A50/qa_sheet.png
+[FS-A50] QA: 20.0s, -14.4 LUFS
+[FS-A50] done in 61.7 min

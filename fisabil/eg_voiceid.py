@@ -11,7 +11,7 @@ below it (LOW_RULES) or a long squeal far above it (HIGH) sounds like a differen
 (fisabil_tts.full_check) and on the shipped audio (vo_gate)."""
 import numpy as np
 
-VERSION = "vid1"
+VERSION = "vid2"
 VOICE_F0 = {"Mohammed": 109.0, "Mariam": 204.0}     # Hz, median phrase pitch of the shipped December lines
 FEMALE = {"Mariam", "Yasmin"}
 # (ratio below, for at least this long): the deeper the drop, the shorter it may be before a listener hears another
@@ -19,6 +19,11 @@ FEMALE = {"Mariam", "Yasmin"}
 # Mariam phrase, leaves the natural short fall at the end of a sentence (0.64-0.71x for ~0.2 s) alone.
 LOW_RULES = ((0.62, 0.15), (0.68, 0.40), (0.72, 1.00))
 HIGH, HIGH_MIN = 2.4, 0.25                         # excited high notes are wanted (round 7); only a real squeal fails
+# moaz, Dec 8: a THIRD voice on «وتطول وتطول» (A07): Mohammed rose to 188 Hz (1.72x) for 0.56 s, into the woman's
+# range (Mariam's median is 204 Hz). A man's phrase at >= 1.65x his normal pitch (~180 Hz) for >= 0.3 s sounds like
+# another person. On all 522 December Mohammed phrases only A07 L2 does that (the next: 1.62x 0.37 s, B03 L5).
+# A speaker-verification embedding (WavLM-base-plus-sv) did not see it (0.95 cosine to his centroid): pitch does.
+MALE_HIGH, MALE_HIGH_MIN = 1.65, 0.30
 GAP = 0.12                                         # s of unvoiced audio that separates two phrases
 MIN_FRAMES = 15                                    # 150 ms of voicing: shorter bits (a breath, a click) are skipped
 
@@ -50,7 +55,11 @@ def check(wav, voice):
     for t0, t1, m in phrases(wav):
         r, d = m / ref, t1 - t0
         low = any(r < lim and d >= dur for lim, dur in LOW_RULES)
-        if low or (r > HIGH and d >= HIGH_MIN):
+        male_high = voice not in FEMALE and r >= MALE_HIGH and d >= MALE_HIGH_MIN
+        if male_high:
+            bad.append(f"voice drift {t0:.2f}-{t1:.2f} s at {m:.0f} Hz = {r:.2f}x {voice}'s normal pitch "
+                       f"(a man's voice in the woman's range: sounds like a third speaker)")
+        elif low or (r > HIGH and d >= HIGH_MIN):
             bad.append(f"voice drift {t0:.2f}-{t1:.2f} s at {m:.0f} Hz = {r:.2f}x {voice}'s normal pitch "
                        f"({'sounds like another, deeper speaker' if low else 'squeal'})")
     return bad

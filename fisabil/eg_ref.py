@@ -21,12 +21,15 @@ _IDX = {}
 
 # kept after review (Dec 7). word key -> why our form stays
 REVIEWED = {
+    # homographs: the corpus mostly has the other sense (moaz, Dec 8: بيعدي = contagious, not passes)
+    "معدي": "muʕdi = contagious (the corpus's maʕaddi = passing is the other sense)",
     # Egyptian -it / -ik / ʕand- forms; the corpus tagger writes the MSA -at / -ak
     "دخلت": "Egyptian fem. past -it (daxalit)", "عملت": "Egyptian -it", "كانت": "Egyptian kānit",
     "وحصلت": "Egyptian -it", "ووصلت": "Egyptian -it", "طلعت": "Egyptian ṭilʕit", "غيرت": "Egyptian -it",
-    "واتفتحت": "Egyptian -it", "بلعت": "Egyptian bilʕit", "عندك": "fem. form (P talks to E)",
+    "واتفتحت": "Egyptian -it", "عندك": "fem. form (P talks to E)",
     "قلبك": "fem. -ik", "عمرك": "fem. -ik", "جسمك": "fem. -ik", "ودنك": "fem. -ik", "مكانك": "fem. -ik",
-    "رجلك": "fem. -ik", "بقك": "fem. -ik", "بيوصلك": "fem. -ik",
+    "رجلك": "fem. -ik", "بقك": "fem. -ik", "بيوصلك": "fem. -ik", "مخك": "fem. -ik", "جيبك": "fem. -ik",
+    "بتعلي": "transitive bitʕalli = turns up (the corpus's bitiʕla = rises is the intransitive verb)",
     # different word or sense in our line
     "والجزر": "ebb tide (gazr), not islands", "هيروحوا": "rawwaḥ = go home", "بيعلى": "yiʕla rises (not yiʕalli)",
     "عالم": "ʕālim = scientist (A14)", "وأقف": "and I stand (not wāʔif)", "الضعف": "iḍ-ḍiʕf = double",

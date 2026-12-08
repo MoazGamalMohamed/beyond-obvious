@@ -217,3 +217,46 @@ l5 cut 0.00s flow=live nbad=0 pauses=0 | فيها@0.00 | شرخ@0.30 | البخ�
 l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.70 | وارتاحت!@1.22
 [FS/FS-B07] 21.79s 1307 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4869.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 412/527 [00:00<00:00, 4110.26it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4893.27it/s]
+[0] E/Mariam: يا خبر! الحلة بتفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18786.48it/s]
+     take 1: bad=1 [('الحَلَّة', ['article il- not said (ال dropped)'])] whisper=0.053 unheard=[] lively=24.1
+     take 2: bad=2 [('يَا', ['A->O']), ('voice', ["voice drift 0.23-0.67 s at 134 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.1
+     take 3: bad=2 [('يَا', ['A->O']), ('voice', ["voice drift 0.18-0.61 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.053 unheard=[] lively=26.9
+     take 4: bad=0 [] whisper=0.308 unheard=[] lively=29.6
+     take 5: bad=1 [('voice', ["voice drift 0.23-0.62 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.8
+     take 6: bad=2 [('يَا', ['A->O']), ('voice', ["voice drift 0.26-0.74 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.105 unheard=[] lively=26.8
+     take 7: bad=2 [('يَا', ['A->O']), ('الحَلَّة', ['article il- not said (ال dropped)'])] whisper=0.105 unheard=[] lively=24.9
+     take 8: bad=1 [('voice', ["voice drift 0.95-1.67 s at 499 Hz = 2.45x Mariam's normal pitch (squeal)"])] whisper=0.053 unheard=[] lively=29.7
+   => BEST bad=0 [] whisper=0.308 (8 takes)  <-- CHECK
+      say: يَا خَبَر! الحلة بِتْفَرْقَع!
+      heard: يا خبر الحلب تفارقع
+      phones: j a x ɔ b ɔ r ə l ħ a l a b i t f a r a
+TOTAL dur 18.92 s | lines with vowel issues: 0 | worst whisper 0.308
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5721.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 437/527 [00:00<00:00, 4369.47it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5076.37it/s]
+[0] E/Mariam: يا خبر! الحلة بتفرقع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11796.37it/s]
+     take 1: bad=1 [('الحَلَّة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=23.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=26.9
+     take 3: bad=1 [('voice', ["voice drift 0.18-0.60 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.368 unheard=['خبر'] lively=26.3
+     take 4: bad=2 [('الحَلَّة', ['article l not said (ال dropped)']), ('voice', ["voice drift 0.18-0.56 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.421 unheard=['خبر'] lively=19.5
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=26.8
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: يَا خَبَر! الحلة بِتْفَرْقَع!
+      heard: يا خبر الحلة بتفرقع
+      phones: j a x ɔ b ɔ r e l ħ a l l a b d f ɔ r ʔ a
+TOTAL dur 18.91 s | lines with vowel issues: 0 | worst whisper 0.083
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23995.91it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.00 | خبر!@0.28 | الحلة@0.78 | بتفرقع!@1.30
+l1 cut 0.00s flow=live nbad=0 pauses=0 | كل@0.00 | حباية@0.25 | فشار@0.77 | فيها@1.49 | مَيَّة@1.71 | محبوسة.@1.89
+l2 cut 0.41s flow=live nbad=0 pauses=0 | لما@0.00 | تسخن@0.24 | تعمل@0.62 | بخار@0.94 | والحباية@1.39 | مقفولة،@2.12 | فالضغط@2.68 | يوصل@3.16 | تسع@3.46 | مرات@3.76 | ضغط@4.08 | الجو.@4.40
+l3 cut 0.06s flow=live nbad=0 pauses=0 | وبعدين@0.00 | تفرقع،@0.64 | والنشا@1.30 | ينفش@1.82 | زي@2.18 | الإسفنج.@2.48
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والحباية@0.26 | اللي@0.82 | مبتفرقعش؟@1.06
+l5 cut 0.00s flow=live nbad=0 pauses=0 | فيها@0.00 | شرخ@0.30 | البخار@0.77 | هرب@1.45 | منها@1.73 | بدري.@2.03
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | فضفضت@0.30 | بدري@0.70 | وارتاحت!@1.22
+[FS/FS-B07] 21.91s 1314 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B07/FS-B07.mp4

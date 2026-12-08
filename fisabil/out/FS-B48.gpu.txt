@@ -1,0 +1,27 @@
+[FS-B48] check OK (6 lines)
+[FS-B48] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B48 12 0,1,2,3,4,5
+   line 0 E: vowels [[0, 'بِلِعْت', ['I->A (unclear)']], [3, 'هَتُقْعُد', ['dropped U', 'MSA q (Egyptian says a glottal stop)']], [-1, 'voice', ["voice drift 0.16-0.85 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.022 | lively 21.3 | 3.16s
+   line 1 P: vowels [[4, 'بِتِهْضَمْهَا', ['I->U (unclear)', 'dropped I']], [6, 'بِتْزُقَّهَا', ['dropped U']]] | words 0.109 | lively 18.4 | 3.68s
+   line 2 P: vowels OK | words 0.029 | lively 17.2 | 2.99s
+   line 3 E: vowels [[2, 'بِلِعْت', ['I->A (unclear)']]] | words 0.167 | lively 18.3 | 2.12s
+   line 4 P: vowels [[0, 'سَاعِتْهَا', ['I->A (unclear)']]] | words 0.0 | lively 16.3 | 4.48s
+   line 5 E: vowels OK | words 0.137 | lively 18.8 | 2.8s
+[FS-B48] lines [0, 1, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B48 12 0,1,3,4
+   line 0 E: vowels [[0, 'بِلِعْت', ['I->A (unclear)']], [3, 'هَتُقْعُد', ['MSA q (Egyptian says a glottal stop)', 'U->A (unclear)']], [4, 'فِي', ['I->U']]] | words 0.022 | lively 26.3 | 3.16s
+   line 1 P: vowels [[1, 'إِشَاعَة', ['dropped A']], [4, 'بِتِهْضَمْهَا', ['I->U (unclear)', 'I->U (unclear)']]] | words 0.024 | lively 15.0 | 3.65s
+   line 2 P: vowels OK | words 0.029 | lively 17.2 | 2.99s
+   line 3 E: vowels [[2, 'بِلِعْت', ['I->A (unclear)', 'I->A (unclear)']]] | words 0.133 | lively 19.3 | 2.12s
+   line 4 P: vowels [[7, 'تِبْلَعِيهَا', ['I->A (unclear)', 'dropped I*']]] | words 0.0 | lively 15.8 | 4.48s
+   line 5 E: vowels OK | words 0.137 | lively 18.8 | 2.8s
+[FS-B48] lines [0, 1, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B48 12 0,1,3,4
+   line 0 E: vowels [[0, 'بِلِعْت', ['I->A (unclear)']], [3, 'هَتُقْعُد', ['dropped U', 'dropped U']]] | words 0.043 | lively 18.9 | 3.16s
+   line 1 P: vowels [[2, 'المِعْدَة', ['I->A (unclear)', 'article l not said (ال dropped)']], [4, 'بِتِهْضَمْهَا', ['I->U (unclear)', 'dropped I']]] | words 0.024 | lively 13.4 | 3.72s
+   line 2 P: vowels OK | words 0.029 | lively 17.2 | 2.99s
+   line 3 E: vowels [[1, 'وِلَو', ['dropped A']], [2, 'بِلِعْت', ['I->A (unclear)']]] | words 0.033 | lively 15.4 | 2.12s
+   line 4 P: vowels [[6, 'تِتْعَوِّدِي', ['dropped I*']]] | words 0.0 | lively 15.6 | 4.45s
+   line 5 E: vowels OK | words 0.137 | lively 18.8 | 2.8s
+[FS-B48] lines [0, 1, 3, 4] not clean yet -> stop
+[FS-B48] lines [0, 1, 3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B48 fix

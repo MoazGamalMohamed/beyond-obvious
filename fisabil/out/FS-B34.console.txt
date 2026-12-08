@@ -1,27 +1,10 @@
+  [FS-B34] line 1: slip-prone word 'بيعيد' (failed 88% of 24 takes) - consider rewording
+  [FS-B34] line 4: slip-prone word 'البق' (failed 62% of 52 takes) - consider rewording
+  [FS-B34] line 5: slip-prone word 'اللبانة' (failed 75% of 16 takes) - consider rewording
 [FS-B34] check OK (6 lines)
-[FS-B34] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B34 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.029 | lively 20.5 | 2.3s
-   line 1 P: vowels [[3, 'الوِدْن', ['dropped I']]] | words 0.0 | lively 14.7 | 4.53s
-   line 2 E: vowels OK | words 0.0 | lively 21.7 | 1.97s
-   line 3 P: vowels OK | words 0.059 | lively 32.8 | 2.88s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.87s
-   line 5 E: vowels [[2, 'اللِّبَانَة', ['dropped I']]] | words 0.163 | lively 23.8 | 2.84s
-[FS-B34] lines [1, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B34 8 1,5
-   line 0 E: vowels OK | words 0.029 | lively 20.5 | 2.3s
-   line 1 P: vowels [[5, 'بِيْعِيد', ['extra vowel A']]] | words 0.0 | lively 12.5 | 4.63s
-   line 2 E: vowels OK | words 0.0 | lively 21.7 | 1.97s
-   line 3 P: vowels OK | words 0.059 | lively 32.8 | 2.88s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.87s
-   line 5 E: vowels OK | words 0.163 | lively 21.7 | 2.86s
-[FS-B34] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-B34 8 1
-   line 0 E: vowels OK | words 0.029 | lively 20.5 | 2.3s
-   line 1 P: vowels [[5, 'بِيْعِيد', ['extra vowel A']]] | words 0.0 | lively 13.0 | 4.44s
-   line 2 E: vowels OK | words 0.0 | lively 21.7 | 1.97s
-   line 3 P: vowels OK | words 0.059 | lively 32.8 | 2.88s
-   line 4 P: vowels OK | words 0.0 | lively 15.7 | 4.87s
-   line 5 E: vowels OK | words 0.163 | lively 21.7 | 2.86s
-[FS-B34] lines [1] not clean yet -> stop
-[FS-B34] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B34 fix
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28558.80it/s]
+  $ fs_story.py FS-B34 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B34/FS-B34.mp4
+  $ fs_story.py FS-B34 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B34/cover.png
+  $ fs_story.py FS-B34 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B34/qa_sheet.png
+[FS-B34] QA: 21.1s, -14.3 LUFS
+[FS-B34] done in 5.3 min

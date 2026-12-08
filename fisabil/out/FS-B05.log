@@ -611,3 +611,136 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.
 l5 cut 0.00s flow=live nbad=0 pauses=0 | وإنت@0.00 | بُقك@0.58 | اتفتح@0.92 | ولا@1.28 | لسه؟@1.48
 [FS/FS-B05] 17.04s 1022 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/FS-B05.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12741.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12314.40it/s]
+[1] P/Mohammed: عادي… التاوب بِيِعْدِي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46422.12it/s]
+     take 1: bad=1 [('بِيِعْدِي', ['dropped I*'])] whisper=0.118 unheard=[] lively=38.9
+     take 2: bad=2 [('التَّاوُب', ['dropped A']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.494 unheard=['بيعدي'] lively=13.2
+     take 3: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.118 unheard=[] lively=17.5
+     take 4: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.118 unheard=[] lively=15.7
+     take 5: bad=1 [('التَّاوُب', ['article il- not said (ال dropped)'])] whisper=0.494 unheard=['عادي'] lively=14.5
+     take 6: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.059 unheard=[] lively=17.7
+     take 7: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.494 unheard=['بيعدي'] lively=15.8
+     take 8: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.059 unheard=[] lively=18.5
+   => BEST bad=1 [(2, 'بِيِعْدِي', ['dropped I*'])] whisper=0.118 (8 takes)  <-- CHECK
+      say: عَادِي. التَّاوُب بِيِعْدِي.
+      heard: عادي اتاوب بعدي
+      phones: a d i e t ɛ u b y d i
+[4] P/Mohammed: آه… حتى الكلب بيتعدي من تاوب صاحبه!
+     take 1: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=15.3
+     take 2: bad=2 [('آه', ['dropped A']), ('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.091 unheard=[] lively=13.4
+     take 3: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=14.9
+     take 4: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=16.6
+     take 5: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=13.0
+     take 6: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=14.9
+     take 7: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=12.9
+     take 8: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=15.2
+   => BEST bad=1 [(3, 'بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 (8 takes)  <-- CHECK
+      say: آه. حتى الكَلْب بيتعدي مِن تَاوُب صَاحْبُه!
+      heard: حتى الكلب بيتعدي من توب صاحبه
+      phones: aː ħ a tː a l k e l b i b iː t a d i m i n t a p s a ħ b uː
+TOTAL dur 14.8 s | lines with vowel issues: 2 | worst whisper 0.121
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14246.52it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11424.84it/s]
+[1] P/Mohammed: عادي… التاوب بِيِعْدِي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43852.27it/s]
+     take 1: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.118 unheard=[] lively=16.4
+     take 2: bad=1 [('بِيِعْدِي', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.7
+     take 3: bad=1 [('بِيِعْدِي', ['I->E (unclear)'])] whisper=0.118 unheard=[] lively=15.4
+     take 4: bad=1 [('بِيِعْدِي', ['dropped I*', 'I->A (unclear)'])] whisper=0.118 unheard=[] lively=24.3
+     take 5: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.118 unheard=[] lively=40.0
+     take 6: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.6
+     take 7: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.612 unheard=[] lively=14.2
+     take 8: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.059 unheard=[] lively=34.0
+   => BEST bad=1 [(2, 'بِيِعْدِي', ['I->A (unclear)'])] whisper=0.118 (8 takes)  <-- CHECK
+      say: عَادِي. التاوب بِيِعْدِي.
+      heard: عادي التوب يعدي
+      phones: a d i i t a w u b i j a d i
+[4] P/Mohammed: آه… حتى الكلب بيتعدي من تاوب صاحبه!
+     take 1: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=14.5
+     take 2: bad=2 [('بِيِتْعِدِي', ['I->A (unclear)']), ('صَاحْبُه', ['extra vowel A'])] whisper=0.121 unheard=[] lively=15.1
+     take 3: bad=0 [] whisper=0.227 unheard=['تاوب'] lively=13.8
+     take 4: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=14.2
+     take 5: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=16.5
+     take 6: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=14.9
+     take 7: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.091 unheard=[] lively=12.1
+     take 8: bad=1 [('بِيِتْعِدِي', ['dropped I*'])] whisper=0.091 unheard=[] lively=16.4
+   => BEST bad=0 [] whisper=0.227 (8 takes)  <-- CHECK
+      say: آه. حَتَّى الكلب بِيِتْعِدِي من تاوب صاحبه!
+      heard: حتى الكلب بيتعدي من طوب صاحبه
+      phones: aː ħ a tː e l k e l b i b i t h e d i m i n t̪ a u b s a χ b u
+TOTAL dur 14.81 s | lines with vowel issues: 1 | worst whisper 0.227
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12284.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13305.23it/s]
+[1] P/Mohammed: عادي… التاوب بِيِعْدِي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49039.95it/s]
+     take 1: bad=1 [('بِيِعْدِي', ['dropped I*', 'I->E (unclear)'])] whisper=0.118 unheard=[] lively=16.8
+     take 2: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.118 unheard=[] lively=18.1
+     take 3: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.7
+     take 4: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->E (unclear)'])] whisper=0.118 unheard=[] lively=14.8
+     take 5: bad=2 [('التَّاوُب', ['article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->E (unclear)'])] whisper=0.553 unheard=['بيعدي'] lively=18.9
+     take 6: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.276 unheard=[] lively=15.8
+     take 7: bad=1 [('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.335 unheard=[] lively=15.5
+     take 8: bad=2 [('التَّاوُب', ['U->W (vowel heard as consonant)', 'article il- not said (ال dropped)']), ('بِيِعْدِي', ['I->A (unclear)'])] whisper=0.729 unheard=['عادي'] lively=16.3
+   => BEST bad=1 [(2, 'بِيِعْدِي', ['dropped I*', 'I->E (unclear)'])] whisper=0.118 (8 takes)  <-- CHECK
+      say: عَادِي. التَّاوُب بِيِعْدِي.
+      heard: عادي التاوي بعدي
+      phones: a d i i t e u b ɛ d i
+[4] P/Mohammed: آه… حتى الكلب بيتعدي من تاوب صاحبه!
+     take 1: bad=1 [('بِيِتْعِدِي', ['dropped I*'])] whisper=0.121 unheard=[] lively=13.2
+     take 2: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.121 unheard=[] lively=14.1
+     take 3: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.091 unheard=[] lively=14.7
+     take 4: bad=2 [('بِيِتْعِدِي', ['I->A (unclear)']), ('صَاحْبُه', ['said light (1.25 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.121 unheard=[] lively=12.8
+     take 5: bad=0 [] whisper=0.121 unheard=[] lively=11.8
+     take 6: bad=1 [('بِيِتْعِدِي', ['I->A (unclear)'])] whisper=0.091 unheard=[] lively=15.2
+     take 7: bad=3 [('بِيِتْعِدِي', ['I->A (unclear)']), ('تَاوُب', ['dropped A']), ('صَاحْبُه', ['extra vowel e', 'said light (1.27 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.121 unheard=[] lively=13.0
+     take 8: bad=2 [('بِيِتْعِدِي', ['I->A (unclear)']), ('تَاوُب', ['dropped A'])] whisper=0.121 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.121 (8 takes)
+      say: آه. حَتَّى الكلب بِيِتْعِدِي من تاوب صاحبه!
+      heard: حتى الكلب بيتعدي من توب صاحبه
+      phones: aː ħ a t e l k e l b i b i t e d iː m i n t a u b s a ħ b u
+TOTAL dur 14.71 s | lines with vowel issues: 1 | worst whisper 0.121
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13474.74it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11739.20it/s]
+[1] P/Mohammed: عادي… التاوب مُعْدِي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35507.34it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=18.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: عَادِي. التَّاوُب مُعْدِي.
+      heard: عادي التاوب معدي
+      phones: a d i i t e u b m ɔ d i
+TOTAL dur 14.69 s | lines with vowel issues: 0 | worst whisper 0.121
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39388.37it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | شوفتك@0.00 | بتتاوب@0.32 | وعدّيتني@1.01 | على@1.59 | طول!@1.71
+l1 cut 0.00s flow=live nbad=1 pauses=0 | عادي@0.00 | التاوب@0.46 | مُعْدِي.@1.50
+l2 cut 0.12s flow=live nbad=0 pauses=0 | مجرد@0.00 | إنك@0.46 | تشوف@0.64 | التاوب،@0.92 | أو@1.34 | تسمع@1.54 | صوته@1.92 | ممكن@2.32 | يخليك@2.90 | تعمل@3.48 | زيه.@3.86
+l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
+l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.91 | بيتعدي@1.29 | من@1.81 | تاوب@1.97 | صاحبه!@2.31
+l5 cut 0.00s flow=live nbad=0 pauses=0 | وإنت@0.00 | بُقك@0.58 | اتفتح@0.92 | ولا@1.28 | لسه؟@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13700.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12219.91it/s]
+[1] P/Mohammed: عادي… التاوب مُعْدِي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34240.53it/s]
+     take 1: bad=0 [] whisper=0.125 unheard=[] lively=17.7
+     take 2: bad=0 [] whisper=0.062 unheard=[] lively=17.9
+   => BEST bad=0 [] whisper=0.062 (2 takes)
+      say: عَادِي. التَّاوُب مُعْدِي.
+      heard: عادي التوب معدي
+      phones: a d i e t œ u b m ɔ ʁ d i
+TOTAL dur 14.67 s | lines with vowel issues: 0 | worst whisper 0.121
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37299.12it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | شوفتك@0.00 | بتتاوب@0.32 | وعدّيتني@1.01 | على@1.59 | طول!@1.71
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عادي@0.00 | التاوب@0.57 | مُعْدِي.@1.23
+l2 cut 0.12s flow=live nbad=0 pauses=0 | مجرد@0.00 | إنك@0.46 | تشوف@0.64 | التاوب،@0.92 | أو@1.34 | تسمع@1.54 | صوته@1.92 | ممكن@2.32 | يخليك@2.90 | تعمل@3.48 | زيه.@3.86
+l3 cut 0.16s flow=live nbad=0 pauses=0 | حتى@0.00 | الكلاب؟@0.50
+l4 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | حتى@0.19 | الكلب@0.91 | بيتعدي@1.29 | من@1.81 | تاوب@1.97 | صاحبه!@2.31
+l5 cut 0.00s flow=live nbad=0 pauses=0 | وإنت@0.00 | بُقك@0.58 | اتفتح@0.92 | ولا@1.28 | لسه؟@1.48
+[FS/FS-B05] 17.18s 1030 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/FS-B05.mp4

@@ -88,4 +88,32 @@ ERRORS = [
      "every word was right, so the pronunciation check passed it (same drift in A19, B17 and 30+ held lines)",
      "every phrase of every take and of the shipped audio must stay in its speaker's pitch range (one speaker per "
      "line); drifting takes are refused and re-recorded", "eg_voiceid, fisabil_tts.full_check + vo_gate"),
+    ("2026-12-08", "«التاوب بيعدي» (B05) said as biyʕaddi = passes, not biyiʕdi = is contagious (meaning changed)",
+     "بيعدي/بتعدي/يعدي/تعدي/هيعدي/هتعدي are homographs: a script must write the tashkeel of the sense it means "
+     "(بِيِعْدِي contagious, بِيْعَدِّي pass), fs_make check refuses the bare word; B05 re-voiced: the voice could not hold the i of بِيِعْدِي in 36 takes, so L1 says «التاوب مُعْدِي», L4 «بيتعدي»",
+     "eg_lexicon.AMBIG + LEX, fisabil_tts.missing_words"),
+    ("2026-12-08", "«تمن مليار» (A08): Egyptian counts billions with the full numeral",
+     "«تمانية مليار»; any short numeral (تلات … عشر) right before مليار/مليون is refused, the short form stays only "
+     "before plural nouns (تمن دقايق, خمس تلاف)", "eg_lexicon.SHORT_NUM/BIG_NUM, fisabil_tts.missing_words"),
+    ("2026-12-08", "«يا لهوي» (B07, A01): moaz does not want this exclamation", "«يا خبر!» (B07) / «يا نهار أبيض!»",
+     "eg_lexicon.BANNED, fisabil_tts.missing_words"),
+    ("2026-12-08", "«نَفْسَها» (B06) said nafasha: an extra vowel on ف where the sukun is",
+     "target نَفْسَهَا kept; the phoneme check did not catch the inserted vowel -> checked against moaz's own reading",
+     "native reference recording (moaz, pending)"),
+    ("2026-12-08", "«حباية» (B07) said with a single b, no shadda", "target حَبَّايَة; gemination is now checked against "
+     "moaz's reading", "native reference recording (moaz, pending)"),
+    ("2026-12-08", "«واحدة» (A08, B08) said with a short a after w", "target وَاحْدَة (long aa); vowel length is now "
+     "checked against moaz's reading", "native reference recording (moaz, pending)"),
+    ("2026-12-08", "«قبل» (A07) said with a heavy MSA q", "Egyptian ʔabl (light, glottal); checked against moaz's reading",
+     "native reference recording (moaz, pending)"),
+    ("2026-12-08", "«وتطول وتطول» (A07) sounded like a third speaker: Mohammed rose to 188 Hz (1.72x his normal) for "
+     "0.56 s, into the woman's range", "a man's phrase at >= 1.65x his pitch for >= 0.3 s fails the take (only A07 L2 "
+     "among 522 December phrases; B42 L2 in January)", "eg_voiceid.MALE_HIGH (vid2), every take + shipped audio"),
+    ("2026-12-08", "pauses inside a sentence (between words): a … was voiced as a full stop", "… is now a comma for the "
+     "voice and a comma-sized beat in the pause audit; once moaz has read the line, his own pauses decide where the "
+     "voice may pause", "fisabil_tts.build_input, fs_words.script_beats, native_ref.beats/tts_breaks"),
+    ("2026-12-08", "«نَفْسَها» heard n e f ɛ s e: the inserted vowel was only checked on minimal-pair words",
+     "a clear vowel inside any word between two consonants the script joins with a sukun fails (also catches the "
+     "MSA-like waḥeda in A08); a flag that moaz's own reading of the line also gets is waived",
+     "eg_vowels._sukun_rule, native_ref.waive"),
 ]

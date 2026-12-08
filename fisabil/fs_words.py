@@ -30,14 +30,19 @@ def script_words(text):
     return [w for w in text.replace("…", " ").split() if fold(w)]
 
 
-def script_beats(text):
-    """the punctuation that follows each script word in the ORIGINAL text ('…' included) -> for pause tightening."""
+def script_beats(text, native=True):
+    """the punctuation that follows each script word in the ORIGINAL text ('…' included) -> for pause tightening.
+    moaz (Dec 8): pause only after a full sentence or a question, never between words. So a … is a comma-sized
+    beat, not a sentence end, and once he has read the line, his own pauses decide (native_ref.beats)."""
     out = []
     for tok in text.split():
         parts = tok.split("…")
         for k, p in enumerate(parts):
             if fold(p):
                 out.append(p + ("…" if k < len(parts) - 1 else ""))
+    if native:
+        import native_ref
+        out = native_ref.beats(text, out)
     return out
 
 
@@ -178,6 +183,14 @@ def run(key):
         m["heard_final"], m["unheard_final"], m["score_final"] = heard_f[final][0], heard_f[final][1], \
             round(heard_f[final][2], 3)
         m["listener_final"] = FT.LISTENER
+        # moaz's own reading of the line (native_ref): the shipped audio is compared with it word by word
+        import native_ref as NR
+        from phonemes import phones_timed
+        phf = phones_timed(final)
+        nc = NR.compare(text, final, words, phf)
+        m["native_final"] = NR.VERSION if nc is not None else None
+        m["native_bad"] = nc or []
+        m["native_info"] = NR.info(text, words, phf) if nc is not None else []
         res.append(words)
         print(o["id"], f"cut {cut:.2f}s flow={tag} nbad={nb} pauses={len(pz)} |",
               " | ".join(f"{w}@{a:.2f}" for w, a, b in words), flush=True)

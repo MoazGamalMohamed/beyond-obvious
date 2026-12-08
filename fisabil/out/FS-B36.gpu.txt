@@ -1,0 +1,33 @@
+[FS-B36] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 514.70it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10171.27it/s]
+   rescore line 0: 1 -> 4 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('وَلَّعِت', ['dropped I*']), ('مَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ["voice drift 0.23-1.15 s at 127 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])]
+   rescore line 1: 1 -> 3 [('المَيَّة', ['said light (1.00 x plain a, needs <= 0.85): heavy letter not heard']), ('هَتِنْشُر', ['I->U (unclear)']), ('الحَرَقَان', ['MSA q (Egyptian says a glottal stop)'])]
+   rescore line 2: 1 -> 3 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('بِتِضْحَك', ['said light (1.03 x plain a, needs <= 0.92): heavy letter not heard']), ('إِنّ', ['extra vowel I'])]
+   line 3: not heard ['اطفي']
+[FS-B36] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B36 12 0,1,2,3,4,5
+   line 0 E: vowels [[1, 'وَلَّعِت', ['dropped I*']], [3, 'بُقِّي', ['dropped U']]] | words 0.21 | lively 19.2 | 2.16s
+   line 1 P: vowels OK | words 0.028 | lively 17.0 | 3.4s
+   line 2 P: vowels [[0, 'الشَّطَّة', ['article il- not said (ال dropped)']], [3, 'بِتِضْحَك', ['extra vowel A', 'said light (1.01 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 16.2 | 4.61s
+   line 3 E: vowels OK | words 0.0 | lively 25.0 | 1.92s
+   line 4 P: vowels OK | words 0.21 | lively 12.2 | 2.93s
+   line 5 E: vowels OK | words 0.0 | lively 17.7 | 2.39s
+[FS-B36] lines [0, 2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B36 12 0,2,4
+   line 0 E: vowels [[1, 'وَلَّعِت', ['dropped I*']], [5, 'مَيَّة', ['said light (0.87 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.129 | lively 16.4 | 2.07s
+   line 1 P: vowels OK | words 0.028 | lively 17.0 | 3.4s
+   line 2 P: vowels [[0, 'الشَّطَّة', ['article il- not said (ال dropped)']], [3, 'بِتِضْحَك', ['said light (1.04 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 16.6 | 4.61s
+   line 3 E: vowels OK | words 0.0 | lively 25.0 | 1.92s
+   line 4 P: vowels OK | words 0.031 | lively 14.2 | 3.0s
+   line 5 E: vowels OK | words 0.0 | lively 17.7 | 2.39s
+[FS-B36] lines [0, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-B36 12 0,2
+   line 0 E: vowels [[5, 'مَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.21 | lively 22.3 | 2.15s
+   line 1 P: vowels OK | words 0.028 | lively 17.0 | 3.4s
+   line 2 P: vowels [[0, 'الشَّطَّة', ['article il- not said (ال dropped)']], [3, 'بِتِضْحَك', ['I->U (unclear)', 'extra vowel U', 'said light (1.16 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 14.0 | 4.64s
+   line 3 E: vowels OK | words 0.0 | lively 25.0 | 1.92s
+   line 4 P: vowels OK | words 0.031 | lively 14.2 | 3.0s
+   line 5 E: vowels OK | words 0.0 | lively 17.7 | 2.39s
+[FS-B36] lines [0, 2] not clean yet -> stop
+[FS-B36] lines [0, 2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B36 fix

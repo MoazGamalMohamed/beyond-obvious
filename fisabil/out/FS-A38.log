@@ -185,3 +185,172 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بس البرد هناك تحت الصفر ب180 درجة
       phones: aɪ w a b a s s e l b ɔ r d i h i n eː k t a x t u s s u f r u b i m aɪ j oː t a m e n iː n d a r ɔ ɡ e
 TOTAL dur 19.29 s | lines with vowel issues: 2 | worst whisper 0.311
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13531.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12457.72it/s]
+[1] P/Mohammed: على الأرض صعب… بس على تيتان الطيران سهل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45689.82it/s]
+     take 1: bad=1 [('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=14.8
+     take 2: bad=1 [('الطَّيَرَان', ['dropped A*', 'A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.1
+     take 3: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.3
+     take 4: bad=1 [('الطَّيَرَان', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.4
+     take 5: bad=1 [('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.7
+     take 7: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.5
+     take 8: bad=2 [('الأَرْض', ['dropped A*']), ('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=14.5
+   => BEST bad=1 [(6, 'الطَّيَرَان', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَلَى الأَرْض صَعْب. بَسّ عَلَى تِيتَان الطيران سَهْل!
+      heard: على الأرض صعب بس على تيتان الطيران سهل
+      phones: a l l o r d u s aː b b e s aː l e t i t eː n t o j o r o n s e h
+[4] P/Mohammed: أيوه… بس هناك أبرد من أي مكان على الأرض!
+     take 1: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.192 unheard=[] lively=26.4
+     take 2: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.192 unheard=[] lively=12.3
+     take 3: bad=1 [('مَكَان', ['dropped A'])] whisper=0.192 unheard=[] lively=17.2
+     take 4: bad=1 [('أَبْرَد', ['A->U'])] whisper=0.000 unheard=[] lively=13.9
+     take 5: bad=2 [('أَبْرَد', ['A->U']), ('أَيّ', ['dropped A'])] whisper=0.000 unheard=[] lively=14.9
+     take 6: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 7: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.192 unheard=[] lively=12.5
+     take 8: bad=0 [] whisper=0.192 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.192 (8 takes)
+      say: أَيْوَه. بس هِنَاك أَبْرَد من أَيّ مَكَان على الأَرْض!
+      heard: بس هناك أبرد من أي مكان على الأرض
+      phones: aɪ a b a s s i h i n e k a b r o d m i n a m e k ɛ n a l ɔ r d
+TOTAL dur 17.42 s | lines with vowel issues: 1 | worst whisper 0.192
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12291.84it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12443.34it/s]
+[1] P/Mohammed: على الأرض صعب… بس على تيتان الطيران سهل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40780.23it/s]
+     take 1: bad=2 [('عَلَى', ['extra vowel U']), ('الطَّيَرَان', ['A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.9
+     take 2: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=12.8
+     take 3: bad=1 [('الطَّيَرَان', ['dropped A*', 'A->U'])] whisper=0.026 unheard=[] lively=12.4
+     take 4: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=16.2
+     take 5: bad=2 [('تِيتَان', ['A->U']), ('الطَّيَرَان', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.4
+     take 6: bad=1 [('الطَّيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=29.0
+     take 7: bad=1 [('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=15.1
+     take 8: bad=1 [('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=13.9
+   => BEST bad=1 [(6, 'الطَّيَرَان', ['dropped A*', 'A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: على الأَرْض صَعْب. بَسّ على تيتان الطَّيَرَان سَهْل!
+      heard: على الأرض صعب بس على تيتان الطيران سهل
+      phones: a l l o r d u s h aː b b e s s aː l a t i t e n a t o j r u n s a h l l
+TOTAL dur 17.59 s | lines with vowel issues: 1 | worst whisper 0.192
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13387.49it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12081.12it/s]
+[1] P/Mohammed: على الأرض صعب… بس على تيتان الطيران سهل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44751.63it/s]
+     take 1: bad=1 [('الطَّيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=15.6
+     take 2: bad=1 [('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=17.1
+     take 3: bad=1 [('الطَّيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=15.1
+     take 4: bad=2 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U']), ('سَهْل', ['extra vowel e'])] whisper=0.000 unheard=[] lively=13.3
+     take 5: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.2
+     take 6: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=12.7
+     take 8: bad=1 [('الطَّيَرَان', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: عَلَى الأَرْض صَعْب. بَسّ عَلَى تيتان الطيران سَهْل!
+      heard: على الأرض صعب بس على تيتان الطيران سهل
+      phones: a l a l o r d u s aː b b e s s a a l e t iː t e n u tː o j o r o n s e
+TOTAL dur 17.54 s | lines with vowel issues: 0 | worst whisper 0.192
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42463.82it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | نِفْسي@0.00 | أطير@0.36 | بجناحات@0.62 | زي@1.34 | العصفورة!@1.52
+l1 cut 0.16s flow=tight nbad=1 pauses=0 | على@0.00 | الأرض@0.22 | صعب@0.50 | بس@0.99 | على@1.41 | تيتان@1.65 | الطيران@2.19 | سهل!@2.67
+l2 cut 0.15s flow=live nbad=0 pauses=0 | الهوا@0.00 | هناك@0.45 | تقيل@0.93 | أوي@1.29 | والجاذبية@1.66 | أضعف@2.63 | من@3.09 | القمر@3.27 | بتاعنا.@3.63
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أربط@0.29 | جناحات@0.55 | في@0.95 | إيدي@1.09 | وأرفرف؟@1.31
+l4 cut 0.00s flow=tight nbad=0 pauses=1 | أيوه@0.00 | بس@0.20 | هناك@1.06 | أبرد@1.48 | من@1.88 | أي@2.00 | مكان@2.26 | على@2.58 | الأرض!@2.72
+l5 cut 0.00s flow=live nbad=1 pauses=0 | خلاص@0.00 | هلبس@0.52 | جاكيت@1.06 | وأطير@1.30 | على@1.58 | طول!@1.68
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13396.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12459.05it/s]
+[1] P/Mohammed: على الأرض صعب… بس على تيتان الطيران سهل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44698.76it/s]
+     take 1: bad=4 [('الأَرْض', ['dropped A*']), ('تِيتَان', ['A->U']), ('الطَّيَرَان', ['A->U']), ('سَهْل', ['extra vowel e'])] whisper=0.000 unheard=[] lively=13.6
+     take 2: bad=1 [('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=13.3
+     take 3: bad=1 [('الطَّيَرَان', ['A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.6
+     take 4: bad=1 [('الطَّيَرَان', ['A->U', 'dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=14.6
+     take 5: bad=1 [('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=13.5
+     take 6: bad=1 [('الطَّيَرَان', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.284 unheard=['تيتان'] lively=14.7
+     take 7: bad=1 [('الطَّيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=14.0
+     take 8: bad=2 [('تِيتَان', ['A->U']), ('الطَّيَرَان', ['A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.5
+   => BEST bad=1 [(6, 'الطَّيَرَان', ['A->U', 'dropped A*', 'A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عَلَى الأرض صَعْب. بَسّ عَلَى تيتان الطيران سهل!
+      heard: على الأرض صعب بس على تيتان الطيران سهل
+      phones: a l a l o r d u s aː b b a s s aː l a t iː t e n u t̪ u r u n s e h l
+[4] P/Mohammed: أيوه… بس هناك أبرد من أي مكان على الأرض!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.6
+     take 2: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 3: bad=2 [('أَيْوَه', ['dropped A']), ('هِنَاك', ['dropped A'])] whisper=0.192 unheard=[] lively=12.9
+     take 4: bad=1 [('أَبْرَد', ['A->U'])] whisper=0.079 unheard=[] lively=11.3
+     take 5: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.192 unheard=[] lively=13.2
+     take 6: bad=2 [('أَيْوَه', ['dropped A']), ('مَكَان', ['dropped A'])] whisper=0.192 unheard=[] lively=13.2
+     take 7: bad=1 [('بَسّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.8
+     take 8: bad=0 [] whisper=0.192 unheard=[] lively=15.1
+   => BEST bad=0 [] whisper=0.192 (8 takes)
+      say: أيوه. بس هناك أَبْرَد من أي مكان على الأَرْض!
+      heard: بس هناك أبرد من أي مكان على الأرض
+      phones: aɪ a b a s i h n ɛ k a b r o d m i n a j iː m e k ɛ n a l o r d
+[5] E/Mariam: خلاص… هلبس جاكيت وأطير على طول!
+     take 1: bad=1 [('عَلَى', ['A->O'])] whisper=0.034 unheard=[] lively=15.9
+     take 2: bad=2 [('وِأَطِير', ['dropped A*']), ('voice', ["voice drift 0.22-0.43 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.1
+     take 3: bad=2 [('خَلَاص', ['dropped A*']), ('وِأَطِير', ['dropped A*'])] whisper=0.282 unheard=['خلاص'] lively=19.2
+     take 4: bad=3 [('خَلَاص', ['dropped A*']), ('وِأَطِير', ['dropped A*']), ('voice', ["voice drift 0.21-0.38 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.247 unheard=['خلاص'] lively=22.3
+     take 5: bad=3 [('خَلَاص', ['A->U']), ('جَاكِيت', ['dropped A']), ('وِأَطِير', ['dropped A*'])] whisper=0.000 unheard=[] lively=19.1
+     take 6: bad=0 [] whisper=0.069 unheard=[] lively=19.3
+     take 7: bad=1 [('خَلَاص', ['dropped A*', 'dropped A*'])] whisper=0.069 unheard=[] lively=31.0
+     take 8: bad=1 [('voice', ["voice drift 0.25-0.44 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.069 unheard=[] lively=26.8
+   => BEST bad=0 [] whisper=0.069 (8 takes)
+      say: خلاص. هَلْبِس جاكيت وأطير على طُول!
+      heard: خلاص هلبس جاكت وقتير على طول
+      phones: χ a n a s h a l b i z dʒ a k i t w a t iː r aː l a t uː l
+TOTAL dur 17.12 s | lines with vowel issues: 1 | worst whisper 0.192
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14715.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11519.33it/s]
+[1] P/Mohammed: على الأرض صعب… بس على تيتان الطيران سهل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38641.22it/s]
+     take 1: bad=1 [('الطَّيَرَان', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.4
+     take 2: bad=1 [('الطَّيَرَان', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=12.0
+     take 4: bad=2 [('تِيتَان', ['A->U']), ('الطَّيَرَان', ['A->U'])] whisper=0.000 unheard=[] lively=16.1
+     take 5: bad=1 [('الطَّيَرَان', ['dropped A*'])] whisper=0.053 unheard=[] lively=13.6
+     take 6: bad=2 [('الطَّيَرَان', ['dropped A*', 'A->U']), ('سَهْل', ['extra vowel e'])] whisper=0.000 unheard=[] lively=14.7
+     take 7: bad=2 [('تِيتَان', ['A->U']), ('الطَّيَرَان', ['dropped A*', 'A->U', 'article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=15.4
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: عَلَى الأَرْض صَعْب. بَسّ على تِيتَان الطَّيَرَان سهل!
+      heard: على الأرض صعب بس على تيتان الطيران سهل
+      phones: a l a l a r d u s aː b b e s s a n e t iː t e n u tː o j a r o n s e h l
+TOTAL dur 16.92 s | lines with vowel issues: 0 | worst whisper 0.192
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31644.99it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | نِفْسي@0.00 | أطير@0.36 | بجناحات@0.62 | زي@1.34 | العصفورة!@1.52
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | على@0.00 | الأرض@0.28 | صعب@0.58 | بس@1.17 | على@1.43 | تيتان@1.61 | الطيران@2.03 | سهل!@2.53
+l2 cut 0.15s flow=live nbad=0 pauses=0 | الهوا@0.00 | هناك@0.45 | تقيل@0.93 | أوي@1.29 | والجاذبية@1.66 | أضعف@2.63 | من@3.09 | القمر@3.27 | بتاعنا.@3.63
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أربط@0.29 | جناحات@0.55 | في@0.95 | إيدي@1.09 | وأرفرف؟@1.31
+l4 cut 0.06s flow=tight nbad=0 pauses=1 | أيوه@0.00 | بس@0.19 | هناك@1.02 | أبرد@1.38 | من@1.80 | أي@1.94 | مكان@2.18 | على@2.50 | الأرض!@2.64
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هلبس@0.54 | جاكيت@0.96 | وأطير@1.22 | على@1.54 | طول!@1.66
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12082.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12363.58it/s]
+[4] P/Mohammed: أيوه… بس هناك أبرد من أي مكان على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47069.63it/s]
+     take 1: bad=1 [('أَيّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=18.9
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=2 [('أَيْوَه', ['dropped A']), ('هِنَاك', ['dropped A'])] whisper=0.192 unheard=[] lively=15.0
+     take 4: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.192 unheard=[] lively=12.8
+     take 5: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.192 unheard=[] lively=13.0
+     take 7: bad=0 [] whisper=0.192 unheard=[] lively=15.2
+   => BEST bad=0 [] whisper=0.192 (7 takes)
+      say: أَيْوَه. بس هناك أَبْرَد مِن أي مَكَان عَلَى الأَرْض!
+      heard: بس هناك أبرد من أي مكان على الأرض
+      phones: aɪ w a b a s s i h n ɛ k a b r ɔ d m i n aɪ m e k a n a l a l ɔ r d
+TOTAL dur 16.83 s | lines with vowel issues: 0 | worst whisper 0.192
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37322.61it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | نِفْسي@0.00 | أطير@0.36 | بجناحات@0.62 | زي@1.34 | العصفورة!@1.52
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | على@0.00 | الأرض@0.28 | صعب@0.58 | بس@1.17 | على@1.43 | تيتان@1.61 | الطيران@2.03 | سهل!@2.53
+l2 cut 0.15s flow=live nbad=0 pauses=0 | الهوا@0.00 | هناك@0.45 | تقيل@0.93 | أوي@1.29 | والجاذبية@1.66 | أضعف@2.63 | من@3.09 | القمر@3.27 | بتاعنا.@3.63
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أربط@0.29 | جناحات@0.55 | في@0.95 | إيدي@1.09 | وأرفرف؟@1.31
+l4 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | بس@0.20 | هناك@0.89 | أبرد@1.25 | من@1.71 | أي@1.85 | مكان@2.01 | على@2.29 | الأرض!@2.51
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هلبس@0.54 | جاكيت@0.96 | وأطير@1.22 | على@1.54 | طول!@1.66
+[FS/FS-A38] 19.50s 1170 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A38/FS-A38.mp4

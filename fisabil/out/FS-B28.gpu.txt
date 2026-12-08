@@ -1,0 +1,31 @@
+[FS-B28] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1047.79it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18222.46it/s]
+   rescore line 0: 1 -> 4 [('الشِّمَال', ['article il- not said (ال dropped)']), ('عَلَامِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الزَّايِد', ['article il- not said (no vowel between the construct t and the sun letter)']), ('بِالعِين', ['dropped I*'])]
+   rescore line 1: 0 -> 1 [('النُّقْطَة', ['article il- not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])]
+[FS-B28] re-voicing only lines [0, 1, 3, 5]
+  $ fisabil_vo.py FS-B28 12 0,1,3,5
+   line 0 E: vowels [[5, 'عَلَامِت', ['dropped A']]] | words 0.109 | lively 11.8 | 3.39s
+   line 1 E: vowels OK | words 0.153 | lively 20.0 | 2.56s
+   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.96s
+   line 3 P: vowels [[6, 'العِين', ['I->A (unclear)']]] | words 0.072 | lively 17.1 | 4.97s
+   line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.2s
+   line 5 P: vowels [[4, 'وِبِيِضْحَك', ['dropped I*', 'said light (1.32 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 15.1 | 3.49s
+[FS-B28] lines [0, 3, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B28 12 0,3,5
+   line 0 E: vowels [[5, 'عَلَامِت', ['dropped A']], [7, 'بِالعِين', ['I->A (unclear)']]] | words 0.109 | lively 15.5 | 3.48s
+   line 1 E: vowels OK | words 0.153 | lively 20.0 | 2.56s
+   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.96s
+   line 3 P: vowels [[6, 'العِين', ['extra vowel A']]] | words 0.0 | lively 15.2 | 4.92s
+   line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.2s
+   line 5 P: vowels [[4, 'وِبِيِضْحَك', ['dropped I*', 'said light (1.09 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 13.8 | 3.41s
+[FS-B28] lines [0, 3, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B28 12 0,3,5
+   line 0 E: vowels [[5, 'عَلَامِت', ['dropped A']]] | words 0.089 | lively 15.8 | 3.48s
+   line 1 E: vowels OK | words 0.153 | lively 20.0 | 2.56s
+   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.96s
+   line 3 P: vowels OK | words 0.0 | lively 15.8 | 5.03s
+   line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.2s
+   line 5 P: vowels [[4, 'وِبِيِضْحَك', ['dropped I*', 'I->A (unclear)', 'said light (1.04 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 15.1 | 3.42s
+[FS-B28] lines [0, 5] not clean yet -> stop
+[FS-B28] lines [0, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B28 fix
