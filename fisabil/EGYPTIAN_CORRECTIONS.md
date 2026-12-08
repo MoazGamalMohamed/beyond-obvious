@@ -60,6 +60,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-08 | «حبّاية» (B07) said with one b: the phoneme listener writes one b for a geminate, so shadda was never checked | every doubled consonant is TIMED against moaz's reading of the same line (forced alignment, rate-free ratio); a doubled consonant held < 0.45 of his fails the take and the shipped audio; the voice gets a doubled-letter spelling (حَبْبَايَة) when it keeps dropping it. Found the same in A12 وصحّوني, A16 حبّاية, B09 وشّي, B10 مخّي, B21 الدبّور | `eg_timing, native_ref.compare (nref2), fisabil_tts.full_check, eg_lexicon.ALTS` |
 | 2026-12-08 | «واحدة» (A08, B08) heard with a short a by moaz | long vowels are timed against his reading too, but the measure cannot yet separate long from short a on single words (calibration on his own reading: long/short 1.67x on average, but single words overlap): reported, not gated | `eg_timing (info only)` |
 | 2026-12-08 | lines the voice could not say right in any take after the checks against moaz's reading | A07 «هتتشد»/«بتتشد» (vowel pushed into the t-sh cluster) -> «هتطول زي المكرونة» / «الجاذبية بتسحب رجليك…»; B08 «بتوزّع الضغط» (il- dropped) -> «بتوزّع أي ضغط»; A09 «فاق» (always MSA q) -> «صحي»; A26 «في لحظة» (laḥẓa said luḥẓa) -> «في اللحظة», as in its line 1 | `eps/FS_A07, B08, A09, A26` |
+| 2026-12-08 | «هيّ» (B15 L6) said with one y (shadda timing 0.68 vs moaz 1.7) | doubled-letter spelling هِيْيَ / وِهِيْيَ offered to the voice | `eg_lexicon.ALTS, eg_timing` |
 
 ## moaz's own corrections (25 words, never overridden)
 
@@ -135,11 +136,13 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 | مخي | مُخْخِي | tashkeel |
 | مَيَّة | مية / ميه / مَيْيَة | alt0 |
 | هتضلم | هَتِيضْلَم / هَتْ اِضْلَم | tashkeel |
+| هي | هِيْيَ | tashkeel |
 | والحباية | وِالحَبْبَايَة | tashkeel |
 | والدبور | وِالدَّبْبُور | tashkeel |
 | وشي | وِشْشِي | tashkeel |
 | وصحوني | وِصَحْحُونِي | tashkeel |
 | وصحّوني | وِصَحْحُونِي | tashkeel |
+| وهي | وِهِيْيَ | tashkeel |
 
 ## Words that must always carry tashkeel (two meanings)
 

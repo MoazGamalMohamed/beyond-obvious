@@ -137,4 +137,6 @@ ERRORS = [
      "(laḥẓa said luḥẓa) -> «في اللحظة», as in its line 1", "eps/FS_A07, B08, A09, A26"),
     ("2026-12-08", "«هيّ» (B15 L6) said with one y (shadda timing 0.68 vs moaz 1.7)", "doubled-letter spelling "
      "هِيْيَ / وِهِيْيَ offered to the voice", "eg_lexicon.ALTS, eg_timing"),
+    ("2026-12-08", "January native pass: B26 «لفت» (laffit) and B34 «وهو» (wi-huwwa) said with a single consonant",
+     "doubled-letter spellings لَفْفِت / هُوْوَ / وِهُوْوَ offered to the voice", "eg_lexicon.ALTS, eg_timing"),
 ]

@@ -207,15 +207,20 @@ jobs:
         run: |
           git config user.name "fisabil-bot"
           git config user.email "actions@users.noreply.github.com"
-          RUN_START=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .run_started_at)
+          # Dec 8: the old checks never fired (grep -q closed the pipe on git log -> SIGPIPE under pipefail; --since
+          # walked past the bot's rebased commits), so B04/B05 were put back over a deliberate revert. Now: the subject
+          # list is grepped from a file, and the voice json is compared BY CONTENT with the commit this run started from.
+          git log --format=%s > /tmp/subjects.txt
           shopt -s nullglob
           for d in art/fs-*; do
             code=${d#art/fs-}
-            if git log --format=%s | grep -qxF "fisabil ${code} results (run ${GITHUB_RUN_ID})"; then
-              continue                                   # its own build job pushed
+            if grep -qxF "fisabil ${code} results (run ${GITHUB_RUN_ID})" /tmp/subjects.txt; then
+              echo "${code}: its own build job pushed"; continue
             fi
-            if [ -n "$(git log --since="$RUN_START" --format=%h -- "fisabil/vo/${code}.json")" ]; then
-              echo "${code}: newer voice results on the branch, artifact NOT restored"; continue
+            was=$(git rev-parse -q --verify "${GITHUB_SHA}:fisabil/vo/${code}.json" || echo none)
+            now=$(git rev-parse -q --verify "HEAD:fisabil/vo/${code}.json" || echo none)
+            if [ "$was" != "$now" ]; then
+              echo "${code}: voice results changed on the branch since this run started, artifact NOT restored"; continue
             fi
             echo "${code}: restoring from the artifact"
             cp -a "$d"/. fisabil/
