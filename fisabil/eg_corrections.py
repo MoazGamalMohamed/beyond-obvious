@@ -168,4 +168,7 @@ ERRORS = [
     ("2026-12-08", "A36 L1 «لأ… ده الحوت الأزرق، ولسه عايش!» failed every take: الأزرق said with MSA q and no il-, "
      "عايش lost its long a", "reworded to «لأ… ده الحوت… ولسه موجود في البحر!» (his words; the label still says الحوت الأزرق)",
      "eps/FS_A36"),
+    ("2026-12-08", "A41 L4 (بسرعة extra vowel, قوة MSA q) and A43 L3 (الغراب: il- dropped) failed every take again after the "
+     "CPU re-voice", "reworded: «اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!», «تحت الأرض؟! زي اللي في "
+     "البيتزا؟» (his words)", "eps/FS_A41, eps/FS_A43"),
 ]
