@@ -2,17 +2,18 @@
   [FS-B42] line 1: slip-prone word 'بتتحرك' (failed 89% of 36 takes) - consider rewording
   [FS-B42] line 4: slip-prone word 'أسبوع' (failed 75% of 36 takes) - consider rewording
 [FS-B42] check OK (6 lines)
-[FS-B42] re-voicing only lines [2]
-  $ fisabil_vo.py FS-B42 8 2
-   line 0 E: vowels OK | words 0.0 | lively 17.3 | 2.39s
-   line 1 P: vowels OK | words 0.02 | lively 17.1 | 4.29s
-   line 2 P: vowels OK | words 0.0 | lively 22.4 | 3.92s
-   line 3 E: vowels OK | words 0.0 | lively 18.1 | 1.85s
-   line 4 P: vowels OK | words 0.0 | lively 17.2 | 3.39s
-   line 5 E: vowels OK | words 0.0 | lively 15.4 | 3.48s
+  $ fs_words.py FS-B42
+[FS-B42] lines [2, 5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B42 8 2,5
+   line 0 E: vowels OK | words 0.0 | lively 17.3 | 2.48s
+   line 1 P: vowels OK | words 0.02 | lively 17.1 | 3.79s
+   line 2 P: vowels OK | words 0.0 | lively 21.4 | 3.92s
+   line 3 E: vowels OK | words 0.0 | lively 18.1 | 1.63s
+   line 4 P: vowels OK | words 0.0 | lively 17.2 | 2.96s
+   line 5 E: vowels OK | words 0.0 | lively 12.4 | 3.63s
   $ fs_words.py FS-B42
   $ fs_story.py FS-B42 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B42/FS-B42.mp4
   $ fs_story.py FS-B42 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B42/cover.png
   $ fs_story.py FS-B42 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B42/qa_sheet.png
-[FS-B42] QA: 21.1s, -14.3 LUFS
-[FS-B42] done in 14.2 min
+[FS-B42] QA: 20.6s, -14.4 LUFS
+[FS-B42] done in 35.3 min

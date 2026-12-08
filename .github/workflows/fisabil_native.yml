@@ -122,8 +122,11 @@ jobs:
         if: always()
         with:
           name: native-reference
+          # moaz's audio (src + per-line cuts) never leaves the runner: artifacts of a public repo are downloadable
           path: |
             fisabil/native/
+            !fisabil/native/src/
+            !fisabil/native/FS-*/
           retention-days: 14
       - name: Commit the reference to the branch
         run: |

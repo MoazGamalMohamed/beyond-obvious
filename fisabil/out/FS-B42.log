@@ -245,3 +245,47 @@ l4 cut 0.06s flow=live nbad=0 pauses=0 | وكمان@0.00 | كل@0.38 | أسبو�
 l5 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لو@0.50 | كانوا@0.66 | شافوا@0.92 | كوكب@1.16 | كمان@1.50 | كان@1.99 | عندنا@2.19 | يوم@2.57 | أجازة@2.75 | زيادة؟!@3.09
 [FS/FS-B42] 21.08s 1264 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B42/FS-B42.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40697.17it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ليه@0.00 | الأسبوع@0.24 | سبع@0.62 | أيام@0.92 | بالذات؟@1.14 | مش@1.73 | عشرة؟@1.87
+l1 cut 0.29s flow=live nbad=0 pauses=0 | الفلكيين@0.00 | زمان@0.66 | كانوا@0.98 | شايفين@1.24 | سبع@1.54 | حاجات@1.82 | بتتحرك@1.99 | في@3.05 | السما.@3.21
+l2 cut 0.24s flow=live nbad=1 pauses=0 | يعني@0.00 | القمر@0.24 | والشمس@0.58 | وخمس@1.04 | كواكب@1.40 | فكل@1.80 | واحد@2.20 | خد@2.64 | يوم!@2.88
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كل@0.38 | يوم@0.62 | ليه@0.88 | كوكب؟!@1.10
+l4 cut 0.23s flow=live nbad=0 pauses=0 | وكمان@0.00 | كل@0.38 | أسبوع@0.60 | تقريبًا@0.98 | القمر@1.42 | بيغير@1.95 | شكله!@2.45
+l5 cut 0.00s flow=tight nbad=1 pauses=0 | يعني@0.00 | لو@0.34 | كانوا@0.50 | شافوا@0.76 | كوكب@1.00 | كمان@1.34 | كان@1.67 | عندنا@1.87 | يوم@2.25 | أجازة@2.43 | زيادة؟!@2.77
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6712.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12025.32it/s]
+[2] P/Mohammed: يعني القمر والشمس وخمس كواكب… فكل واحد خد يوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26995.95it/s]
+     take 1: bad=1 [('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=1 [('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.7
+     take 3: bad=2 [('فَكُلّ', ['extra vowel U']), ('voice', ["voice drift 2.59-3.10 s at 200 Hz = 1.84x Mohammed's normal pitch (a man's voice in the woman's range: sounds like a third speaker)"])] whisper=0.000 unheard=[] lively=20.5
+     take 4: bad=1 [('فَكُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=14.7
+     take 5: bad=1 [('القَمَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=15.1
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=21.4
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: يعني الأَمَر وِالشَّمْس وِخَمَس كَوَاكِب، فَكُلّ وَاحِد خُد يُوم!
+      heard: يعني الأمر والشمس وخمس كواكب فكل واحد خد يوم
+      phones: j a n i l a m ɑ r u ʃ a m s uː x a m a s k a w eː k ɪ b f a k u l l uː ɛ h ɛ t x u d j uː m
+[5] E/Mariam: يعني لو كانوا شافوا كوكب كمان… كان عندنا يوم أجازة زيادة؟!
+     take 1: bad=1 [('زِيَادَة', ['dropped A'])] whisper=0.000 unheard=[] lively=13.7
+     take 2: bad=1 [('يَعْنِي', ['extra vowel A'])] whisper=0.000 unheard=[] lively=8.7
+     take 3: bad=1 [('زِيَادَة', ['dropped I'])] whisper=0.000 unheard=[] lively=15.7
+     take 4: bad=2 [('كَوْكَب', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('أَجَازَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['اجازه'] lively=15.4
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=12.4
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=12.1
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: يعني لو كَانُوا شافوا كوكب كمان، كَان عَنْدِنَا يوم أَجَازَة زيادة؟
+      heard: يعني لو كانوا شافوا كوكب كمان كان عندنا يوم أجازة زيادة
+      phones: j a n i l aʊ k e n u ʃ a f u k aʊ k a p k ə m eː n k ɛ n a n d i n a j u m a ɡ a z a z i eː d a
+TOTAL dur 18.41 s | lines with vowel issues: 0 | worst whisper 0.02
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33429.54it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ليه@0.00 | الأسبوع@0.24 | سبع@0.62 | أيام@0.92 | بالذات؟@1.14 | مش@1.73 | عشرة؟@1.87
+l1 cut 0.29s flow=live nbad=0 pauses=0 | الفلكيين@0.00 | زمان@0.66 | كانوا@0.98 | شايفين@1.24 | سبع@1.54 | حاجات@1.82 | بتتحرك@1.99 | في@3.05 | السما.@3.21
+l2 cut 0.16s flow=live nbad=0 pauses=0 | يعني@0.00 | القمر@0.33 | والشمس@0.75 | وخمس@1.25 | كواكب@1.69 | فكل@2.19 | واحد@2.59 | خد@2.91 | يوم!@3.11
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كل@0.38 | يوم@0.62 | ليه@0.88 | كوكب؟!@1.10
+l4 cut 0.23s flow=live nbad=0 pauses=0 | وكمان@0.00 | كل@0.38 | أسبوع@0.60 | تقريبًا@0.98 | القمر@1.42 | بيغير@1.95 | شكله!@2.45
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.24 | كانوا@0.40 | شافوا@0.70 | كوكب@0.96 | كمان@1.26 | كان@1.60 | عندنا@1.88 | يوم@2.26 | أجازة@2.48 | زيادة؟!@2.80
+[FS/FS-B42] 20.60s 1235 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B42/FS-B42.mp4

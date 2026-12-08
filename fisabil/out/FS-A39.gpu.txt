@@ -1,0 +1,27 @@
+[FS-A39] check OK (6 lines)
+[FS-A39] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A39 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.48s
+   line 2 P: vowels [[1, 'المَيَّة', ['said light (1.52 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 14.8 | 3.4s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.2s
+   line 4 P: vowels [[5, 'لِفُوق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.019 | lively 18.0 | 4.74s
+   line 5 E: vowels OK | words 0.128 | lively 19.8 | 2.56s
+[FS-A39] lines [2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A39 12 2,4
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.48s
+   line 2 P: vowels [[1, 'المَيَّة', ['said light (1.15 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.027 | lively 12.6 | 3.29s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.2s
+   line 4 P: vowels [[0, 'البُحَيْرَات', ['article il- not said (ال dropped)']]] | words 0.019 | lively 20.6 | 4.77s
+   line 5 E: vowels OK | words 0.128 | lively 19.8 | 2.56s
+[FS-A39] lines [2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A39 12 2,4
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.48s
+   line 2 P: vowels [[5, 'بِيِكْبَر', ['dropped I']]] | words 0.054 | lively 15.5 | 3.4s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.2s
+   line 4 P: vowels OK | words 0.107 | lively 18.3 | 4.85s
+   line 5 E: vowels OK | words 0.128 | lively 19.8 | 2.56s
+[FS-A39] lines [2] not clean yet -> stop
+[FS-A39] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A39 fix

@@ -11,13 +11,16 @@ below it (LOW_RULES) or a long squeal far above it (HIGH) sounds like a differen
 (fisabil_tts.full_check) and on the shipped audio (vo_gate)."""
 import numpy as np
 
-VERSION = "vid2"
+VERSION = "vid3"
 VOICE_F0 = {"Mohammed": 109.0, "Mariam": 204.0}     # Hz, median phrase pitch of the shipped December lines
 FEMALE = {"Mariam", "Yasmin"}
 # (ratio below, for at least this long): the deeper the drop, the shorter it may be before a listener hears another
 # person. Calibrated on all 345 December lines: catches A02 «ست شهور ليل» (0.52x, 0.38 s) and every man-pitched
 # Mariam phrase, leaves the natural short fall at the end of a sentence (0.64-0.71x for ~0.2 s) alone.
-LOW_RULES = ((0.62, 0.15), (0.68, 0.40), (0.72, 1.00))
+LOW_RULES = ((0.62, 0.15), (0.68, 0.40), (0.72, 0.50))
+# vid3 (moaz, Dec 8 19:08Z: a third voice in A10, Dec 16): Mariam opened L2 «بلية صغيرة…» at 0.69x for 0.64 s, the
+# deepest long phrase left in all 1577 phrases of the voiced shorts. (0.72, 0.50) catches it and only A15 L0 (0.71x
+# 0.59 s) and A16 L2 (0.69x 0.52 s) besides.
 HIGH, HIGH_MIN = 2.4, 0.25                         # excited high notes are wanted (round 7); only a real squeal fails
 # moaz, Dec 8: a THIRD voice on «وتطول وتطول» (A07): Mohammed rose to 188 Hz (1.72x) for 0.56 s, into the woman's
 # range (Mariam's median is 204 Hz). A man's phrase at >= 1.65x his normal pitch (~180 Hz) for >= 0.3 s sounds like

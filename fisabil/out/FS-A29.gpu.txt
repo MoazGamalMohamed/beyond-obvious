@@ -1,0 +1,30 @@
+[FS-A29] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1074.64it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18292.00it/s]
+   rescore line 3: 0 -> 1 [('الفَرَاعْنَة', ['article il- not said (ال dropped)'])]
+[FS-A29] re-voicing only lines [1, 3, 4]
+  $ fisabil_vo.py FS-A29 12 1,3,4
+   line 0 E: vowels OK | words 0.133 | lively 20.9 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 14.7 | 3.79s
+   line 2 P: vowels OK | words 0.0 | lively 14.3 | 3.71s
+   line 3 E: vowels [[6, 'الفَرَاعْنَة', ['dropped A*']]] | words 0.129 | lively 21.1 | 2.16s
+   line 4 P: vowels [[9, 'جِرَام', ['dropped I']]] | words 0.0 | lively 13.6 | 4.2s
+   line 5 E: vowels OK | words 0.031 | lively 22.8 | 2.28s
+[FS-A29] lines [3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A29 12 3,4
+   line 0 E: vowels OK | words 0.133 | lively 20.9 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 14.7 | 3.79s
+   line 2 P: vowels OK | words 0.0 | lively 14.3 | 3.71s
+   line 3 E: vowels [[6, 'الفَرَاعْنَة', ['article l not said (ال dropped)']]] | words 0.129 | lively 24.3 | 2.15s
+   line 4 P: vowels [[1, 'اِتْقَسَم', ['I->U', 'MSA q (Egyptian says a glottal stop)', 'extra vowel O']], [9, 'جِرَام', ['dropped I', 'A->U']]] | words 0.03 | lively 14.9 | 4.36s
+   line 5 E: vowels OK | words 0.031 | lively 22.8 | 2.28s
+[FS-A29] lines [3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A29 12 3,4
+   line 0 E: vowels OK | words 0.133 | lively 20.9 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 14.7 | 3.79s
+   line 2 P: vowels OK | words 0.0 | lively 14.3 | 3.71s
+   line 3 E: vowels [[-1, 'voice', ["voice drift 0.15-0.31 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.129 | lively 22.8 | 2.16s
+   line 4 P: vowels [[9, 'جِرَام', ['dropped I']]] | words 0.0 | lively 13.4 | 4.39s
+   line 5 E: vowels OK | words 0.031 | lively 22.8 | 2.28s
+[FS-A29] lines [3, 4] not clean yet -> stop
+[FS-A29] lines [3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A29 fix

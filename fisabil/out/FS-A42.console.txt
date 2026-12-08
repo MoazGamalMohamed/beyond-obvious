@@ -1,76 +1,22 @@
   [FS-A42] line 0: slip-prone word 'أبعد' (failed 67% of 12 takes) - consider rewording
   [FS-A42] line 0: slip-prone word 'بعتها' (failed 67% of 12 takes) - consider rewording
-  [FS-A42] line 2: slip-prone word 'النهارده' (failed 63% of 65 takes) - consider rewording
+  [FS-A42] line 2: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
   [FS-A42] line 3: slip-prone word 'بزهق' (failed 75% of 12 takes) - consider rewording
-  [FS-A42] line 3: slip-prone word 'شوية' (failed 68% of 314 takes) - consider rewording
 [FS-A42] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37195.37it/s]
-[FS-A42] re-voicing only lines [1, 5]
-  $ fisabil_vo.py FS-A42 8 1,5
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.4s
-   line 1 P: vowels OK | words 0.21 | lively 13.6 | 4.48s
-   line 2 P: vowels OK | words 0.017 | lively 33.1 | 5.08s
-   line 3 E: vowels OK | words 0.028 | lively 16.1 | 2.41s
-   line 4 P: vowels OK | words 0.089 | lively 26.5 | 4.02s
-   line 5 E: vowels OK | words 0.152 | lively 22.0 | 2.36s
-[FS-A42] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A42 8 1
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.4s
-   line 1 P: vowels OK | words 0.021 | lively 14.0 | 4.47s
-   line 2 P: vowels OK | words 0.017 | lively 33.1 | 5.08s
-   line 3 E: vowels OK | words 0.028 | lively 16.1 | 2.41s
-   line 4 P: vowels OK | words 0.089 | lively 26.5 | 4.02s
-   line 5 E: vowels OK | words 0.152 | lively 22.0 | 2.36s
-  $ fs_words.py FS-A42
-[FS-A42] lines [3, 5] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-A42 8 3,5
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.23s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25858.01it/s]
+   rescore line 0: 0 -> 1 [('بَعَتْهَا', ['extra vowel E where the script has a sukun'])]
+   line 3: not heard ['اتاخر']
+[FS-A42] re-voicing only lines [0, 3]
+  $ fisabil_vo.py FS-A42 8 0,3
+   line 0 E: vowels OK | words 0.028 | lively 17.1 | 2.43s
    line 1 P: vowels OK | words 0.021 | lively 14.0 | 4.54s
    line 2 P: vowels OK | words 0.017 | lively 33.1 | 4.48s
-   line 3 E: vowels [[1, 'كَامِل', ['dropped I']]] | words 0.171 | lively 23.1 | 2.44s
-   line 4 P: vowels OK | words 0.089 | lively 26.5 | 3.81s
-   line 5 E: vowels OK | words 0.061 | lively 13.9 | 2.32s
-[FS-A42] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-A42 8 3
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.23s
-   line 1 P: vowels OK | words 0.021 | lively 14.0 | 4.54s
-   line 2 P: vowels OK | words 0.017 | lively 33.1 | 4.48s
-   line 3 E: vowels [[1, 'كَامِل', ['dropped I']], [7, 'شُوَيَّة', ['dropped U']]] | words 0.028 | lively 17.3 | 2.44s
-   line 4 P: vowels OK | words 0.089 | lively 26.5 | 3.81s
-   line 5 E: vowels OK | words 0.061 | lively 13.9 | 2.32s
-[FS-A42] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-A42 8 3
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.23s
-   line 1 P: vowels OK | words 0.021 | lively 14.0 | 4.54s
-   line 2 P: vowels OK | words 0.017 | lively 33.1 | 4.48s
-   line 3 E: vowels OK | words 0.143 | lively 18.4 | 2.44s
-   line 4 P: vowels OK | words 0.089 | lively 26.5 | 3.81s
-   line 5 E: vowels OK | words 0.061 | lively 13.9 | 2.32s
-  $ fs_words.py FS-A42
-[FS-A42] lines [3] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-A42 8 3
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.23s
-   line 1 P: vowels OK | words 0.021 | lively 14.0 | 4.54s
-   line 2 P: vowels OK | words 0.017 | lively 33.1 | 4.48s
-   line 3 E: vowels [[7, 'شُوَيَّة', ['dropped U']]] | words 0.143 | lively 27.7 | 2.35s
+   line 3 E: vowels OK | words 0.032 | lively 23.2 | 2.16s
    line 4 P: vowels OK | words 0.089 | lively 26.5 | 3.81s
    line 5 E: vowels OK | words 0.061 | lively 13.9 | 2.43s
-[FS-A42] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-A42 8 3
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.23s
-   line 1 P: vowels OK | words 0.021 | lively 14.0 | 4.54s
-   line 2 P: vowels OK | words 0.017 | lively 33.1 | 4.48s
-   line 3 E: vowels [[7, 'شُوَيَّة', ['dropped U']], [-1, 'voice', ["voice drift 1.95-2.27 s at 563 Hz = 2.76x Mariam's normal pitch (squeal)"]]] | words 0.143 | lively 28.9 | 2.44s
-   line 4 P: vowels OK | words 0.089 | lively 26.5 | 3.81s
-   line 5 E: vowels OK | words 0.061 | lively 13.9 | 2.43s
-[FS-A42] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-A42 8 3
-   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.23s
-   line 1 P: vowels OK | words 0.021 | lively 14.0 | 4.54s
-   line 2 P: vowels OK | words 0.017 | lively 33.1 | 4.48s
-   line 3 E: vowels OK | words 0.314 | lively 17.7 | 2.4s
-   line 4 P: vowels OK | words 0.089 | lively 26.5 | 3.81s
-   line 5 E: vowels OK | words 0.061 | lively 13.9 | 2.43s
-[FS-A42] lines [3] not clean yet -> stop
   $ fs_words.py FS-A42
-[FS-A42] lines [3] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A42 fix
+  $ fs_story.py FS-A42 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A42/FS-A42.mp4
+  $ fs_story.py FS-A42 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A42/cover.png
+  $ fs_story.py FS-A42 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A42/qa_sheet.png
+[FS-A42] QA: 22.3s, -14.3 LUFS
+[FS-A42] done in 35.5 min

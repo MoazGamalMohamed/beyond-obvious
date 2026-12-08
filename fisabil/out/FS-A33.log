@@ -1,109 +1,129 @@
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 20139.25it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11973.02it/s]
-[0] E/Mariam: صباح الخير من كوكب الزُّهَرَة! مستنية الشمس تطلع من الشرق…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35748.59it/s]
-     take 1: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=17.4
-     take 2: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.210 unheard=['الشرا'] lively=14.7
-     take 3: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=17.5
-     take 4: bad=0 [] whisper=0.038 unheard=[] lively=19.1
-     take 5: bad=1 [('الخِير', ['interdental th/dh (not Egyptian)'])] whisper=0.038 unheard=[] lively=15.4
-     take 6: bad=1 [('تِطْلَع', ['dropped I*'])] whisper=0.038 unheard=[] lively=15.7
-     take 7: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=19.4
-     take 8: bad=0 [] whisper=0.095 unheard=[] lively=18.2
-   => BEST bad=0 [] whisper=0.038 (8 takes)
-      say: صَبَاح الخِير مِن كَوْكَب الزُّهَرَة! مِسْتَنِّيَة الشَّمْس تطلع من الشرق.
-      heard: صباح الخير من كوكب الزهرة مستني الشمس تطلع من الشر
-      phones: s a b a h e l x iː r m ɪ ŋ k aʊ k a b ə z u h a r m ɪ s t ɛ n iː ɛ ʃ a m s e t e t l a m ə n ɪ ʃ ʃ ɛ r
-[1] P/Mohammed: هنا الشمس بتطلع من الغرب… الكوكب بيلف بالعكس!
-     take 1: bad=2 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.2
-     take 2: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.8
-     take 3: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.1
-     take 4: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=35.1
-     take 5: bad=2 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.4
-     take 6: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.5
-     take 7: bad=2 [('بِتِطْلَع', ['I->U (unclear)']), ('بِيْلِفّ', ['extra vowel A'])] whisper=0.047 unheard=[] lively=13.0
-     take 8: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.023 unheard=[] lively=13.6
-   => BEST bad=1 [(2, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: هِنَا الشمس بتطلع مِن الغَرْب. الكَوْكَب بِيْلِفّ بِالعَكْس!
-      heard: هنا الشمس بتطلع من الغرب الكوكب بيلف بالعكس
-      phones: h i n a ʃ œ m s ʊ t ʊ k l a m i n ʊ l ʁ ɔ r p i k aʊ k a b iː l ɪ f f i b e l a k s
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1188.03it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   4%|▍         | 13/313 [00:00<00:02, 129.26it/s]Loading weights:  23%|██▎       | 73/313 [00:00<00:00, 398.69it/s]Loading weights:  42%|████▏     | 133/313 [00:00<00:00, 488.22it/s]Loading weights:  61%|██████    | 191/313 [00:00<00:00, 522.98it/s]Loading weights:  80%|███████▉  | 250/313 [00:00<00:00, 540.85it/s]Loading weights:  99%|█████████▉| 310/313 [00:00<00:00, 559.76it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 513.34it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1070.33it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 849.48it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 865.52it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 732.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 194/527 [00:00<00:00, 1903.91it/s]Loading weights:  73%|███████▎  | 385/527 [00:00<00:00, 1528.85it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1507.49it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 860.11it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 827.72it/s]
+[1] P/Mohammed: هنا الشمس بتيجي من الغرب… الكوكب بيلف بالعكس!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 864.21it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7735.88it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.0
+     take 2: bad=2 [('الكَوْكَب', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['extra vowel e'])] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=1 [('الشَّمْس', ['A->O'])] whisper=0.000 unheard=[] lively=13.2
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: هنا الشمس بتيجي مِن الغَرْب. الكوكب بيلف بِالعَكْس!
+      heard: هنا الشمس بتيجي من الغرب الكوكب بيلف بالعكس
+      phones: h eː n a ʃ a m s ɪ t iː ɡ ɪ m ɪ n ə l r ɔ r b ɪ l k aʊ k a b iː l ɪ f f ø b ə l a k s
 [2] P/Mohammed: وبيلف ببطء أوي… لفته الواحدة أطول من سنته كلها!
-     take 1: bad=3 [('وِبِيْلِفّ', ['I->A (unclear)']), ('أَطْوَل', ['dropped A*']), ('سَنْتُه', ['dropped A'])] whisper=0.068 unheard=[] lively=16.5
-     take 2: bad=3 [('وِبِيْلِفّ', ['dropped I']), ('الوَاحْدَة', ['extra vowel A']), ('سَنْتُه', ['A->I', 'extra vowel A'])] whisper=0.045 unheard=[] lively=29.4
-     take 3: bad=0 [] whisper=0.141 unheard=[] lively=33.6
-     take 4: bad=3 [('وِبِيْلِفّ', ['I->A (unclear)']), ('لَفِّتُه', ['A->U', 'dropped I']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.023 unheard=[] lively=12.5
-     take 5: bad=3 [('وِبِيْلِفّ', ['dropped I']), ('بِبُطْء', ['I->U (unclear)']), ('لَفِّتُه', ['dropped I'])] whisper=0.000 unheard=[] lively=14.3
-     take 6: bad=2 [('وِبِيْلِفّ', ['I->A (unclear)', 'extra vowel O']), ('لَفِّتُه', ['dropped I', 'dropped U'])] whisper=0.164 unheard=[] lively=19.5
-     take 7: bad=0 [] whisper=0.045 unheard=[] lively=17.0
-   => BEST bad=0 [] whisper=0.141 (7 takes)
-      say: وِبِيْلِفّ ببطء أَوِي. لفته الواحدة أَطْوَل من سَنْتُه كلها!
-      heard: وبيلف ببط قوي لفت واحدة اطول من سنته كلها
-      phones: w u b iː l e f y b b u t ʔ a w iː l e f e t u w a ħ d a a t w a l m i n s a n t u k u l l a h
-[3] E/Mariam: طب والجو هناك عامل إزاي؟
-     take 1: bad=1 [('عَامِل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.8
-     take 2: bad=0 [] whisper=0.043 unheard=[] lively=9.6
-     take 3: bad=0 [] whisper=0.043 unheard=[] lively=8.8
-   => BEST bad=0 [] whisper=0.043 (3 takes)
-      say: طَب وِالجَوّ هِنَاك عامل إِزَّاي؟
-      heard: طب والجو هناك عمل ازاي
-      phones: t a b u d d a w u h i n e k a m i l ʔ i z e
-[4] P/Mohammed: حرارته أكتر من أربعمية وستين درجة… الرصاص بيسيح هناك!
-     take 1: bad=3 [('مِن', ['I->U (unclear)']), ('بِيْسِيح', ['dropped I*']), ('هِنَاك', ['A->I'])] whisper=0.000 unheard=[] lively=13.5
-     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.0
-     take 3: bad=2 [('مِن', ['dropped I']), ('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.0
-     take 4: bad=0 [] whisper=0.054 unheard=[] lively=15.0
-   => BEST bad=0 [] whisper=0.054 (4 takes)
-      say: حَرَارْتُه أَكْتَر مِن أَرْبَعْمِيَّة وِسِتِّين درجة. الرُّصَاص بيسيح هناك!
-      heard: حرارته أكتر من 460 درجة الرصاص بيسي حناك
-      phones: h a r ɔ r t u a k t o r m i n a r b aː m iː j a w u s i t iː n d o r a ɡ e r u s oː s b iː s i ħ e n eː k
-[5] E/Mariam: خلاص… أنا راجعة أنام على الأرض!
-     take 1: bad=0 [] whisper=0.391 unheard=['خلاص'] lively=17.1
-     take 2: bad=1 [('أَنَام', ['dropped A'])] whisper=0.144 unheard=[] lively=14.3
-     take 3: bad=1 [('أَنَام', ['dropped A'])] whisper=0.069 unheard=[] lively=12.7
-     take 4: bad=1 [('خَلَاص', ['interdental th/dh (not Egyptian)'])] whisper=0.391 unheard=['خلاص'] lively=20.6
-     take 5: bad=1 [('الأَرْض', ['dropped A*'])] whisper=0.529 unheard=['خلاص'] lively=17.1
-     take 6: bad=1 [('أَنَا', ['dropped A'])] whisper=0.391 unheard=['خلاص'] lively=16.7
-     take 7: bad=0 [] whisper=0.391 unheard=['خلاص'] lively=24.6
-     take 8: bad=0 [] whisper=0.144 unheard=[] lively=9.7
-   => BEST bad=0 [] whisper=0.144 (8 takes)
-      say: خَلَاص. أَنَا رَاجْعَة أَنَام عَلَى الأرض!
-      heard: خلاص أنا رجع أنام على الأرض
-      phones: k a l ɔ s a n a r a ɡ a ʔ a n ɛ m a l a l ɔ r d
-TOTAL dur 19.51 s | lines with vowel issues: 1 | worst whisper 0.144
+     take 1: bad=2 [('بِبُطْء', ['extra vowel e']), ('أَطْوَل', ['extra vowel A'])] whisper=0.045 unheard=[] lively=17.9
+     take 2: bad=2 [('بِبُطْء', ['I->A (unclear)']), ('أَطْوَل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.3
+     take 3: bad=4 [('وِبِيْلِفّ', ['I->A (unclear)']), ('بِبُطْء', ['extra vowel E']), ('الوَاحْدَة', ['extra vowel A']), ('أَطْوَل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.8
+     take 4: bad=4 [('وِبِيْلِفّ', ['dropped I']), ('بِبُطْء', ['I->U (unclear)']), ('لَفِّتُه', ['dropped I', 'dropped U']), ('أَطْوَل', ['extra vowel A'])] whisper=0.045 unheard=[] lively=15.1
+     take 5: bad=3 [('الوَاحْدَة', ['extra vowel A']), ('أَطْوَل', ['dropped A*', 'extra vowel A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.023 unheard=[] lively=14.3
+     take 6: bad=4 [('وِبِيْلِفّ', ['I->A (unclear)']), ('لَفِّتُه', ['A->I', 'dropped I', 'dropped U']), ('أَطْوَل', ['extra vowel U']), ('سَنْتُه', ['A->I'])] whisper=0.000 unheard=[] lively=16.5
+     take 7: bad=2 [('أَطْوَل', ['extra vowel A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.023 unheard=[] lively=15.0
+     take 8: bad=3 [('بِبُطْء', ['I->U (unclear)']), ('أَوِي', ['dropped A']), ('الوَاحْدَة', ['extra vowel E'])] whisper=0.095 unheard=[] lively=12.4
+     take 9: bad=3 [('وِبِيْلِفّ', ['dropped I']), ('أَطْوَل', ['extra vowel A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.095 unheard=[] lively=19.9
+     take 10: bad=3 [('أَوِي', ['dropped A']), ('أَطْوَل', ['extra vowel A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.023 unheard=[] lively=30.8
+     take 11: bad=2 [('بِبُطْء', ['I->O (unclear)', 'extra vowel e']), ('لَفِّتُه', ['dropped I', 'dropped U'])] whisper=0.023 unheard=[] lively=15.1
+     take 12: bad=2 [('الوَاحْدَة', ['extra vowel A']), ('أَطْوَل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=34.8
+   => BEST bad=2 [(4, 'الوَاحْدَة', ['extra vowel A']), (5, 'أَطْوَل', ['extra vowel A'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: وبيلف بِبُطْء أَوِي. لَفِّتُه الوَاحْدَة أَطْوَل من سنته كلها!
+      heard: وبيلف ببطء قوي لفته الواحدة أطول من سنته كلها
+      phones: u b i l e f y b b u t aʊ i l a f e t u a l w a ħ a d a a t w a a l m i n s e n t u k u l l a
+[4] P/Mohammed: حرارته أكتر من ربعمية وستين درجة… الرصاص بيسيح هناك!
+     take 1: bad=1 [('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=2 [('دَرَجَة', ['dropped A*']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.027 unheard=[] lively=18.7
+     take 3: bad=4 [('حَرَارْتُه', ['dropped U']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('دَرَجَة', ['dropped A*']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.027 unheard=[] lively=16.1
+     take 4: bad=4 [('مِن', ['dropped I']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('دَرَجَة', ['dropped A*']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.9
+     take 5: bad=3 [('مِن', ['dropped I']), ('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)']), ('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.3
+     take 6: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)'])] whisper=0.000 unheard=[] lively=13.9
+     take 7: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.020 unheard=[] lively=16.8
+     take 8: bad=3 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.020 unheard=[] lively=14.1
+     take 9: bad=4 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)']), ('دَرَجَة', ['dropped A*']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.104 unheard=[] lively=16.7
+     take 10: bad=3 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.020 unheard=[] lively=14.3
+     take 11: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+     take 12: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)'])] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=1 [(5, 'دَرَجَة', ['dropped A*'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: حَرَارْتُه أَكْتَر مِن رُبْعُمِيَّة وِسِتِّين دَرَجَة. الرُّصَاص بِيْسِيح هِنَاك!
+      heard: حرارته أكتر من 460 درجة الرصاص بيسيح هناك
+      phones: h a r a r t u a k t a r m e n r u b o m eː j e u s i t iː n d r a ɡ e r u s o z b iː s iː h h i n eː k
+TOTAL dur 19.69 s | lines with vowel issues: 2 | worst whisper 0.144
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12140.43it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12909.85it/s]
-[1] P/Mohammed: هنا الشمس بتطلع من الغرب… الكوكب بيلف بالعكس!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43386.88it/s]
-     take 1: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.4
-     take 2: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)', 'extra vowel A']), ('بِيْلِفّ', ['extra vowel E'])] whisper=0.000 unheard=[] lively=13.2
-     take 3: bad=4 [('الشَّمْس', ['dropped A']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('مِن', ['dropped I']), ('بِيْلِفّ', ['I->E'])] whisper=0.000 unheard=[] lively=14.6
-     take 4: bad=4 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('الغَرْب', ['dropped A*']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.3
-     take 5: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)', 'extra vowel O']), ('بِيْلِفّ', ['I->E'])] whisper=0.023 unheard=[] lively=15.0
-     take 6: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.023 unheard=[] lively=14.3
-     take 7: bad=2 [('بِتِطْلَع', ['I->U (unclear)', 'I->O (unclear)']), ('بِيْلِفّ', ['extra vowel E'])] whisper=0.047 unheard=[] lively=16.3
-     take 8: bad=3 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('بِيْلِفّ', ['I->E'])] whisper=0.000 unheard=[] lively=14.4
-   => BEST bad=1 [(2, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: هِنَا الشَّمْس بِتِطْلَع مِن الغَرْب. الكَوْكَب بِيْلِفّ بِالعَكْس!
-      heard: هنا الشمس بتطلع من الغرب الكوكب بيلف بالعكس
-      phones: h ɪ n a ʃ a m s ə b ʊ t ʊ t l a m ɪ n ə l r ɔ r b ɪ k aʊ k a b iː l ɪ f f ø b ɪ l a k s
-TOTAL dur 19.38 s | lines with vowel issues: 1 | worst whisper 0.144
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 693.30it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 3/313 [00:00<00:11, 25.88it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 355.93it/s]Loading weights:  41%|████      | 129/313 [00:00<00:00, 466.85it/s]Loading weights:  62%|██████▏   | 193/313 [00:00<00:00, 532.07it/s]Loading weights:  81%|████████  | 254/313 [00:00<00:00, 552.28it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 507.96it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 606.38it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 803.83it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1043.13it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 605.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 178/527 [00:00<00:00, 1777.93it/s]Loading weights:  68%|██████▊   | 356/527 [00:00<00:00, 1207.91it/s]Loading weights:  93%|█████████▎| 488/527 [00:00<00:00, 1234.04it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1249.13it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 691.40it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 770.81it/s]
+[2] P/Mohammed: وبيلف ببطء أوي… لفته الواحدة أطول من سنته كلها!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 668.41it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11316.26it/s]
+     take 1: bad=2 [('بِبُطْء', ['I->U (unclear)']), ('سَنْتُه', ['dropped U'])] whisper=0.045 unheard=[] lively=15.6
+     take 2: bad=2 [('وِبِيْلِفّ', ['extra vowel U']), ('بِبُطْء', ['I->U (unclear)'])] whisper=0.023 unheard=[] lively=14.5
+     take 3: bad=1 [('سَنْتُه', ['A->I', 'extra vowel A'])] whisper=0.023 unheard=[] lively=15.8
+     take 4: bad=1 [('بِبُطْء', ['I->O (unclear)'])] whisper=0.141 unheard=[] lively=13.9
+     take 5: bad=0 [] whisper=0.045 unheard=[] lively=15.8
+     take 6: bad=4 [('وِبِيْلِفّ', ['dropped I', 'dropped I']), ('لَفِّتُه', ['dropped I']), ('أَطْوَل', ['extra vowel A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.023 unheard=[] lively=16.7
+     take 7: bad=2 [('وِبِيْلِفّ', ['extra vowel I']), ('لَفِّتُه', ['A->I', 'dropped I'])] whisper=0.023 unheard=[] lively=13.7
+     take 8: bad=0 [] whisper=0.118 unheard=[] lively=20.8
+   => BEST bad=0 [] whisper=0.118 (8 takes)
+      say: وبيلف ببطء أوي. لَفِّتُه الواحدة أطول من سَنْتُه كُلَّهَا!
+      heard: وبيلف ببطء قوي لفيت الوحدة أطول من سنتو كلها
+      phones: u b i l e f ə b o t a i l a f i t u l w a x d a a t w a l m i n s a n t u k o l l ɛ
+[4] P/Mohammed: حرارته أكتر من ربعمية وستين درجة… الرصاص بيسيح هناك!
+     take 1: bad=1 [('بِيْسِيح', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.3
+     take 2: bad=2 [('رُبْعُمِيَّة', ['U->A (unclear)']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['هناك'] lively=17.7
+     take 3: bad=3 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('دَرَجَة', ['dropped A*'])] whisper=0.027 unheard=[] lively=15.8
+     take 4: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.210 unheard=['هناك'] lively=16.1
+     take 5: bad=3 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.6
+     take 6: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=13.6
+     take 7: bad=5 [('حَرَارْتُه', ['dropped A*', 'dropped A*']), ('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('دَرَجَة', ['dropped A*']), ('بِيْسِيح', ['dropped I*'])] whisper=0.131 unheard=[] lively=16.2
+     take 8: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=12.5
+     take 9: bad=1 [('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)'])] whisper=0.104 unheard=[] lively=15.6
+     take 10: bad=1 [('رُبْعُمِيَّة', ['dropped U'])] whisper=0.104 unheard=[] lively=12.8
+     take 11: bad=3 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)']), ('الرُّصَاص', ['U->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.7
+     take 12: bad=3 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)']), ('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.9
+   => BEST bad=1 [(3, 'رُبْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)'])] whisper=0.104 (12 takes)  <-- CHECK
+      say: حرارته أكتر من ربعمية وِسِتِّين دَرَجَة. الرصاص بيسيح هناك!
+      heard: حررته أكتر من 460 درجة الرصاص بيسيح هناك
+      phones: h a r ɔ r t u a k t a r m e n r a b aː m iː t u s i t iː n d o r a ɡ e r l o s o s b iː s iː h i n eː k
+TOTAL dur 19.45 s | lines with vowel issues: 1 | worst whisper 0.144
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12611.36it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12685.36it/s]
-[1] P/Mohammed: هنا الشمس بتطلع من الغرب… الكوكب بيلف بالعكس!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48134.71it/s]
-     take 1: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.9
-     take 2: bad=3 [('الشَّمْس', ['A->U']), ('بِتِطْلَع', ['I->U (unclear)', 'extra vowel U', 'extra vowel A']), ('بِيْلِفّ', ['extra vowel e'])] whisper=0.097 unheard=[] lively=13.3
-     take 3: bad=3 [('بِتِطْلَع', ['I->A (unclear)']), ('مِن', ['dropped I']), ('بِيْلِفّ', ['I->E', 'extra vowel e'])] whisper=0.000 unheard=[] lively=15.5
-     take 4: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.4
-     take 5: bad=3 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('الغَرْب', ['A->U']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=14.8
-     take 6: bad=3 [('الشَّمْس', ['A->O']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.6
-     take 7: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.5
-     take 8: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.0
-   => BEST bad=1 [(2, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: هنا الشمس بتطلع من الغرب. الكَوْكَب بِيْلِفّ بِالعَكْس!
-      heard: هنا الشمس بتطلع من الغرب الكوكب بيلف بالعكس
-      phones: h ɪ n a ʃ ɛ m s ʊ t ʊ t l a m ə n ə l r oː r p ɪ l k aʊ k a b iː l ɪ f f y b ə l a k s
-TOTAL dur 19.5 s | lines with vowel issues: 1 | worst whisper 0.144
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1135.15it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:09, 31.97it/s]Loading weights:  16%|█▌        | 49/313 [00:00<00:01, 244.27it/s]Loading weights:  30%|███       | 95/313 [00:00<00:00, 335.20it/s]Loading weights:  46%|████▌     | 144/313 [00:00<00:00, 392.37it/s]Loading weights:  61%|██████    | 191/313 [00:00<00:00, 418.65it/s]Loading weights:  76%|███████▌  | 237/313 [00:00<00:00, 429.96it/s]Loading weights:  93%|█████████▎| 290/313 [00:00<00:00, 461.04it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 405.70it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 679.24it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 612.27it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1076.95it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 851.88it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1728.78it/s]Loading weights:  70%|███████   | 369/527 [00:00<00:00, 1301.11it/s]Loading weights:  96%|█████████▌| 505/527 [00:00<00:00, 1231.59it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1285.41it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 851.14it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 902.57it/s]
+[4] P/Mohammed: حرارته أكتر من ربعمية وستين درجة… الرصاص بيسيح هناك!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 729.74it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10768.63it/s]
+     take 1: bad=1 [('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.054 unheard=[] lively=16.2
+     take 2: bad=3 [('رُبْعُمِيَّة', ['U->A (unclear)']), ('الرُّصَاص', ['article il- not said (ال dropped)']), ('بِيْسِيح', ['extra vowel e'])] whisper=0.000 unheard=[] lively=14.9
+     take 3: bad=1 [('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=12.8
+     take 4: bad=1 [('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=17.5
+     take 5: bad=3 [('مِن', ['dropped I']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.054 unheard=[] lively=15.5
+     take 6: bad=3 [('مِن', ['I->U (unclear)']), ('دَرَجَة', ['dropped A*']), ('الرُّصَاص', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.6
+     take 7: bad=2 [('رُبْعُمِيَّة', ['U->A (unclear)']), ('هِنَاك', ['A->I'])] whisper=0.098 unheard=[] lively=14.7
+     take 8: bad=2 [('مِن', ['I->U (unclear)']), ('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.210 unheard=['هناك'] lively=12.2
+     take 9: bad=2 [('رُبْعُمِيَّة', ['U->A (unclear)']), ('بِيْسِيح', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.5
+     take 10: bad=1 [('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=16.0
+     take 11: bad=1 [('رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=16.1
+     take 12: bad=3 [('مِن', ['dropped I']), ('رُبْعُمِيَّة', ['U->A (unclear)']), ('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=1 [(3, 'رُبْعُمِيَّة', ['U->A (unclear)'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: حَرَارْتُه أَكْتَر مِن ربعمية وِسِتِّين درجة. الرُّصَاص بِيْسِيح هناك!
+      heard: حرارته أكتر من 460 درجة الرصاص بيسيح هناك
+      phones: h a r o r t u a k t a r m i n r o b aː m i j e u s i t iː n d o r a ɡ a e r r uː s o s b i s j e h e n e k
+TOTAL dur 19.48 s | lines with vowel issues: 1 | worst whisper 0.144

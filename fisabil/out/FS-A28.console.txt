@@ -1,10 +1,11 @@
 [FS-A28] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34827.27it/s]
-[FS-A28] re-voicing only lines [2]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37269.42it/s]
+  $ fs_words.py FS-A28
+[FS-A28] lines [2] fail on the shipped (trimmed) audio -> new takes
   $ fisabil_vo.py FS-A28 8 2
    line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
    line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.24s
-   line 2 E: vowels OK | words 0.0 | lively 29.2 | 1.92s
+   line 2 E: vowels OK | words 0.048 | lively 24.7 | 1.9s
    line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.41s
    line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
    line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.63s
@@ -13,18 +14,9 @@
   $ fisabil_vo.py FS-A28 8 2
    line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
    line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.24s
-   line 2 E: vowels OK | words 0.0 | lively 23.7 | 1.9s
+   line 2 E: vowels OK | words 0.0 | lively 27.1 | 1.92s
    line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.41s
    line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
    line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.63s
   $ fs_words.py FS-A28
-[FS-A28] lines [2] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-A28 8 2
-   line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
-   line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.24s
-   line 2 E: vowels OK | words 0.0 | lively 25.9 | 1.92s
-   line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.41s
-   line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
-   line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.63s
-  $ fs_words.py FS-A28
-[FS-A28] REFUSING TO RENDER: line 2: pronunciation after tightening: [['voice', ["voice drift 0.19-0.66 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"]]]
+[FS-A28] REFUSING TO RENDER: line 2: pronunciation after tightening: [['سَلَام', ['A->I']], ['voice', ["voice drift 0.04-0.49 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"]]]

@@ -66,6 +66,14 @@ def full_check(wav, targets, strict, hard, cons, breaks, voice):
                 byw.setdefault(wi, (w, []))[1].append(f"{why} ({r} vs moaz {h})")
             rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
             nbad = len(rep)
+    if os.environ.get("FS_JEEM", "1") != "0":                    # ج = hard g (A10 «والجيب» said with j, Dec 8)
+        jr = NREF.jeem_take(targets, ph)
+        if jr:
+            byw = {wi: (w, list(y)) for wi, w, y in rep}
+            for wi, w, why in jr:
+                byw.setdefault(wi, (w, []))[1].append(why)
+            rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
+            nbad = len(rep)
     if voice and os.environ.get("FS_VOICEID", "1") != "0":      # same speaker through the whole take (eg_voiceid)
         drift = VID.check(wav, voice)
         if drift:

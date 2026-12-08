@@ -1,0 +1,19 @@
+[FS-A31] check OK (6 lines)
+   rescore line 0: 0 -> 1 [('الأُكْسِجِين', ['I->U (unclear)'])]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 593.94it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16843.16it/s]
+   rescore line 1: 0 -> 1 [('تُلْتُمِيت', ['construct: final t not said', 'extra vowel E'])]
+   rescore line 3: 0 -> 1 [('الحَمَامَة', ['article l not said (ال dropped)'])]
+   rescore line 4: 0 -> 1 [('المَبْلُول', ['article il- not said (ال dropped)'])]
+   rescore line 5: 0 -> 1 [('voice', ["voice drift 0.22-0.44 s at 103 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])]
+   line 5: not heard ['خلاص']
+[FS-A31] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A31 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.83s
+   line 1 P: vowels OK | words 0.0 | lively 16.3 | 2.6s
+   line 2 P: vowels OK | words 0.036 | lively 15.2 | 4.91s
+   line 3 E: vowels OK | words 0.0 | lively 19.4 | 2.8s
+   line 4 P: vowels OK | words 0.0 | lively 35.6 | 4.0s
+   line 5 E: vowels OK | words 0.0 | lively 20.5 | 2.16s
+  $ fs_words.py FS-A31
+[FS-A31] voice verified (all lines pass the gate) in 33.2 min

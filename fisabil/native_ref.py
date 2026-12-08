@@ -22,7 +22,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.environ.get("FS_NATIVE_DIR", os.path.join(HERE, "native"))
 INDEX = os.path.join(DIR, "index.json")
-VERSION = "nref2"   # nref2 (Dec 8): + shadda timing vs his reading (eg_timing)
+VERSION = "nref3"   # nref2 (Dec 8): + shadda timing vs his reading (eg_timing); nref3: + hard g for ج (A10)
 PAUSE = 0.22        # s: a gap after a word in moaz's reading that a listener hears as a pause
 RUN_ON = 0.10       # s: below this he ran the two words together
 OUR_GAP = 0.16      # s: an audible gap in the voice (fs_pause_audit.MID_MAX)
@@ -65,7 +65,15 @@ def _load():
                     s["kinds"][k] = s["kinds"].get(k, 0) + 1
             seen |= {plain(w) for w in e["text"].split()} - {""}
             seen |= {plain(w) for w in e.get("heard", "").split()} - {""}     # words he said beyond the script
-        _IDX.update(mt=st, d=d, by_text={e["text"]: e for e in d["lines"].values()},
+        his_ph = {}                                       # plain word -> his phones of it, every reading
+        for e in d["lines"].values():
+            hw, hph = e.get("words", []), [tuple(x) for x in e.get("phones", [])]
+            if e.get("recovered"):
+                continue
+            for w, t0, t1 in hw:
+                if "ج" in w:
+                    his_ph.setdefault(plain(w), []).append(_phones_in(hph, t0, t1))
+        _IDX.update(mt=st, d=d, by_text={e["text"]: e for e in d["lines"].values()}, his_jeem=his_ph,
                     by_tg={tuple(e.get("targets", [])): e for e in d["lines"].values()},
                     by_word=by_word, seen=seen)
     return _IDX
@@ -149,6 +157,46 @@ def tts_breaks(text):
     return ["، " if (k < len(g) and g[k] >= RUN_ON) else " " for k, b in enumerate(sb) if b.endswith("…")]
 
 
+SOFT_J = re.compile(r"^(dʒ|ʒ)")
+HARD_G = re.compile(r"^[ɡg]")
+
+
+def _nsoft(ph):
+    return sum(1 for p in ph if SOFT_J.match(p.replace("ː", "")))
+
+
+def jeem_soft_ok(w):
+    """moaz says this ج-word with a soft j himself (a loanword such as جاكيت): in at least half his readings the
+    listener hears dʒ/ʒ in it and no hard g."""
+    r = _load()["his_jeem"].get(plain(w), [])
+    soft = sum(1 for ph in r if _nsoft(ph) and not any(HARD_G.match(p) for p in ph))
+    return bool(r) and 2 * soft >= len(r)
+
+
+def jeem(words, ph):
+    """ج is a HARD g in Egyptian (جيب = gēb). moaz heard a soft j on A10 «والجيب» (Dec 8): the vowel checker put
+    [dʒ] and [ɡ] in one class, so it never saw it. Word-level, on timed phones: a ج-word heard with dʒ/ʒ fails,
+    unless moaz says that word soft too. words: [[w, t0, t1]]; ph: [(phone, t)]."""
+    out = []
+    for w, t0, t1 in words:
+        if "ج" in w and _nsoft(_phones_in(ph, t0, t1)) and not jeem_soft_ok(w):
+            out.append(f"«{w}» soft ج (j): Egyptian says a hard g, as moaz does")
+    return out
+
+
+def jeem_take(targets, ph):
+    """take-level form of jeem() for full_check (untimed phones of the whole line): more dʒ/ʒ than the ج-words
+    moaz himself says soft -> the first hard-g word is reported."""
+    if not any("ج" in w for w in targets):
+        return []
+    n = _nsoft(ph.split() if isinstance(ph, str) else ph)
+    allowed = sum(1 for w in targets if "ج" in w and jeem_soft_ok(w))
+    if n <= allowed:
+        return []
+    wi = next(i for i, w in enumerate(targets) if "ج" in w and not jeem_soft_ok(w))
+    return [(wi, targets[wi], "soft ج (j): Egyptian says a hard g, as moaz does")]
+
+
 def _phones_in(ph, t0, t1):
     return [p for p, t in ph if t0 - 0.02 <= t <= t1 + 0.02]
 
@@ -212,6 +260,7 @@ def compare(text, wav, words, ph):
         his = e.get("timing") if "timing" in e else os.path.join(HERE, e["file"])   # audio is kept out of git
         for wi, _w, why, r, h in TM.compare(wav, words, e["targets"], his, hw):
             bad.append(f"«{words[wi][0]}» {why} ({r} vs moaz {h})")
+    bad += jeem(words, ph)                       # hard g for ج, word by word (nref3)
     g = e["gaps"]
     for k in range(n - 1 if USE_PAUSES and not e.get("recovered") else 0):   # recovered cuts: times too unsure
         ours_gap = max(0.0, words[k + 1][1] - words[k][2])

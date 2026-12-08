@@ -1,0 +1,27 @@
+[FS-A47] check OK (6 lines)
+[FS-A47] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A47 12 0,1,2,3,4,5
+   line 0 E: vowels [[7, 'الحَرْف', ['interdental th/dh (not Egyptian)']]] | words 0.0 | lively 21.8 | 2.52s
+   line 1 P: vowels [[0, 'الجَاذْبِيَّة', ['extra vowel I']], [4, 'لِنُصّ', ['I->U (unclear)', 'extra vowel U']], [8, 'المُكَعَّب', ['dropped A']]] | words 0.024 | lively 14.4 | 3.55s
+   line 2 P: vowels OK | words 0.085 | lively 19.1 | 4.48s
+   line 3 E: vowels OK | words 0.091 | lively 16.8 | 1.98s
+   line 4 P: vowels [[11, 'الدُّنْيَا', ['extra vowel I']]] | words 0.078 | lively 14.1 | 4.8s
+   line 5 E: vowels OK | words 0.032 | lively 23.7 | 2.2s
+[FS-A47] lines [0, 1, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A47 12 0,1,4
+   line 0 E: vowels [[0, 'لَو', ['A->O']], [3, 'مُكَعَّب', ['dropped A']], [-1, 'voice', ["voice drift 0.18-1.24 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 27.0 | 2.52s
+   line 1 P: vowels [[4, 'لِنُصّ', ['dropped I', 'extra vowel U']], [8, 'المُكَعَّب', ['dropped A']]] | words 0.073 | lively 15.6 | 3.5s
+   line 2 P: vowels OK | words 0.085 | lively 19.1 | 4.48s
+   line 3 E: vowels OK | words 0.091 | lively 16.8 | 1.98s
+   line 4 P: vowels [[2, 'مِن', ['dropped I']]] | words 0.078 | lively 15.4 | 4.8s
+   line 5 E: vowels OK | words 0.032 | lively 23.7 | 2.2s
+[FS-A47] lines [0, 1, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A47 12 0,1,4
+   line 0 E: vowels [[3, 'مُكَعَّب', ['dropped A']]] | words 0.0 | lively 20.4 | 2.52s
+   line 1 P: vowels [[4, 'لِنُصّ', ['I->U (unclear)', 'extra vowel U']], [8, 'المُكَعَّب', ['dropped A', 'article l not said (ال dropped)']]] | words 0.024 | lively 12.8 | 3.56s
+   line 2 P: vowels OK | words 0.085 | lively 19.1 | 4.48s
+   line 3 E: vowels OK | words 0.091 | lively 16.8 | 1.98s
+   line 4 P: vowels OK | words 0.078 | lively 13.9 | 4.99s
+   line 5 E: vowels OK | words 0.032 | lively 23.7 | 2.2s
+[FS-A47] lines [0, 1] not clean yet -> stop
+[FS-A47] lines [0, 1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A47 fix
