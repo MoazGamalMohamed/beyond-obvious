@@ -250,3 +250,28 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: مش بس في القهوة مواد تانية بتنبه المعدد
       phones: m i ʃ b a s f i a l q a h u w a m a w a t a n iː a l i k n a b i h e l m aː d
 TOTAL dur 17.89 s | lines with vowel issues: 1 | worst whisper 0.114
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13817.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12106.00it/s]
+[4] P/Mohammed: مش بس… فيها حاجات تانية بتشغل بطنِك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42488.17it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=15.9
+     take 2: bad=3 [('فِيهَا', ['I->J (vowel heard as consonant)']), ('تَانْيَة', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('بَطْنِك', ['dropped I'])] whisper=0.121 unheard=[] lively=14.5
+     take 3: bad=2 [('مِش', ['dropped I']), ('بَطْنِك', ['dropped I'])] whisper=0.000 unheard=[] lively=37.6
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=15.3
+     take 5: bad=2 [('حَاجَات', ['dropped A']), ('تَانْيَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.9
+     take 6: bad=2 [('مِش', ['dropped I']), ('بَطْنِك', ['said light (1.07 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.4
+     take 7: bad=3 [('مِش', ['dropped I']), ('تَانْيَة', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('بَطْنِك', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=17.8
+     take 8: bad=1 [('بَطْنِك', ['dropped I'])] whisper=0.121 unheard=[] lively=16.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: مِش بَسّ، فِيهَا حَاجَات تَانْيَة بِتْشَغَّل بَطْنِك!
+      heard: مش بس فيها حاجات تانية بتشغل بطنك
+      phones: m i ʃ b a s f iː h a h a ɡ a t a n j e b tʃ a r ʁ a l b o p l i k
+TOTAL dur 17.45 s | lines with vowel issues: 0 | worst whisper 0.114
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35239.97it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أول@0.00 | ما@0.32 | أشرب@0.40 | القهوة@0.68 | لازم@1.08 | أجري@1.44 | على@1.70 | الحَمَّام!@1.82
+l1 cut 0.35s flow=live nbad=0 pauses=0 | القهوة@0.00 | بتشغل@0.36 | المصارين@0.68 | بسرعة@1.18 | عند@1.58 | حوالي@1.83 | تلت@2.25 | الناس!@2.45
+l2 cut 0.24s flow=tight nbad=0 pauses=0 | والغريب@0.00 | إن@0.66 | القهوة@0.82 | اللي@1.30 | من@1.60 | غير@1.70 | كافيين@1.96 | بتأثر@2.48 | برضه!@3.10
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مش@0.31 | الكافيين@0.47 | هو@0.99 | السبب؟@1.21
+l4 cut 0.21s flow=live nbad=0 pauses=0 | مش@0.00 | بس@0.16 | فيها@0.46 | حاجات@0.85 | تانية@1.17 | بتشغل@1.45 | بطنِك!@1.89
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | خلاص@0.00 | هشرب@0.54 | القهوة@0.88 | جنب@1.22 | الحَمَّام!@1.48
