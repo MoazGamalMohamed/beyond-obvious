@@ -227,3 +227,65 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: خلاص هاخد معي طماطم في الشنطة
       phones: a l ɔ s h ɛ x o d m a j a t ɑ m ɔ t ɪ m f ɪ ʃ ɔ n t[ a
 TOTAL dur 20.29 s | lines with vowel issues: 2 | worst whisper 0.184
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6282.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5561.32it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها بيحلو في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20248.27it/s]
+     take 1: bad=3 [('وِالطَّمَاطِم', ['A->U', 'dropped I']), ('بِيِحْلَو', ['I->A (unclear)', 'dropped A']), ('voice', ["voice drift 0.18-2.50 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=18.3
+     take 2: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped A'])] whisper=0.000 unheard=[] lively=24.2
+     take 3: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped I*', 'I->A (unclear)']), ('voice', ["voice drift 0.18-0.84 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.9
+     take 4: bad=1 [('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A'])] whisper=0.000 unheard=[] lively=27.2
+     take 5: bad=4 [('وِالطَّمَاطِم', ['I->U (unclear)']), ('طَعْمَهَا', ['dropped A*']), ('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A']), ('voice', ["voice drift 0.21-0.72 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=24.6
+     take 6: bad=1 [('بِيِحْلَو', ['dropped I*', 'dropped A'])] whisper=0.000 unheard=[] lively=20.9
+     take 7: bad=1 [('بِيِحْلَو', ['dropped A'])] whisper=0.000 unheard=[] lively=19.8
+     take 8: bad=1 [('بِيِحْلَو', ['dropped I*', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=1 [(4, 'بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: طب والطماطم؟ لِيه طَعْمَهَا بيحلو فِي الطَّيَّارَة؟
+      heard: طب والطماطم ليه طعمها بيحلو في الطيارة؟
+      phones: t a b u tː a m ɔ t ə m l i t a m ɛ h a b j a ħ l u f i q a j ɔ r a
+[5] E/Mariam: خلاص… هاخد طماطم في الشنطة!
+     take 1: bad=0 [] whisper=0.080 unheard=[] lively=22.6
+     take 2: bad=2 [('طَمَاطِم', ['dropped A*']), ('voice', ["voice drift 0.25-0.44 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.6
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=24.4
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: خَلَاص. هَاخُد طماطم فِي الشَّنْطَة!
+      heard: خلاص هاخد طماطم في الشنطة
+      phones: x a l ɑ s h ɛ x u t[ a m ɑ t ə m f e ʃ ɑ n t[ a
+TOTAL dur 20.55 s | lines with vowel issues: 1 | worst whisper 0.184
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6394.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5716.45it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها بيحلو في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28448.24it/s]
+     take 1: bad=1 [('بِيِحْلَو', ['dropped I*'])] whisper=0.000 unheard=[] lively=19.3
+     take 2: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A']), ('voice', ["voice drift 0.19-0.82 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=19.8
+     take 3: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A']), ('voice', ["voice drift 0.18-0.76 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=27.6
+     take 4: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped A']), ('voice', ["voice drift 0.19-0.84 s at 136 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['بيحلو'] lively=23.7
+     take 5: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A'])] whisper=0.000 unheard=[] lively=21.1
+     take 6: bad=1 [('بِيِحْلَو', ['dropped I*', 'dropped A'])] whisper=0.000 unheard=[] lively=24.0
+     take 7: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped A'])] whisper=0.000 unheard=[] lively=21.3
+     take 8: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('بِيِحْلَو', ['dropped A']), ('voice', ["voice drift 0.24-0.91 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=21.8
+   => BEST bad=1 [(4, 'بِيِحْلَو', ['dropped I*', 'dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: طب وِالطَّمَاطِم؟ لِيه طَعْمَهَا بيحلو فِي الطَّيَّارَة؟
+      heard: طب والطماطم ليه طعمها بيحلو في الطيارة؟
+      phones: t a b u t[ a m ɔ t ə m l i t a m a h a b j e ħ l u f u q a j ɔ r a
+TOTAL dur 20.52 s | lines with vowel issues: 1 | worst whisper 0.184
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7940.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5772.18it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها بيحلو في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18562.35it/s]
+     take 1: bad=4 [('وِالطَّمَاطِم', ['dropped I']), ('طَعْمَهَا', ['dropped A*']), ('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A']), ('voice', ["voice drift 0.18-0.88 s at 133 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.5
+     take 2: bad=2 [('وِالطَّمَاطِم', ['I->Y (unclear)']), ('بِيِحْلَو', ['dropped A'])] whisper=0.000 unheard=[] lively=19.5
+     take 3: bad=2 [('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A']), ('voice', ["voice drift 0.29-0.48 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.5
+     take 4: bad=1 [('بِيِحْلَو', ['dropped I*', 'dropped A'])] whisper=0.128 unheard=[] lively=27.4
+     take 5: bad=1 [('بِيِحْلَو', ['I->A (unclear)', 'dropped A'])] whisper=0.000 unheard=[] lively=13.9
+     take 6: bad=2 [('بِيِحْلَو', ['dropped A']), ('voice', ["voice drift 0.17-0.65 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.053 unheard=[] lively=25.3
+     take 7: bad=1 [('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A'])] whisper=0.000 unheard=[] lively=22.1
+     take 8: bad=1 [('بِيِحْلَو', ['dropped I*', 'I->A (unclear)', 'dropped A'])] whisper=0.000 unheard=[] lively=27.0
+   => BEST bad=1 [(4, 'بِيِحْلَو', ['dropped I*', 'dropped A'])] whisper=0.128 (8 takes)  <-- CHECK
+      say: طَب وِالطَّمَاطِم؟ ليه طعمها بيحلو فِي الطَّيَّارَة؟
+      heard: طب والطماطم ليه طعم ما بيحلوا في الطيارة؟
+      phones: d a b uː tː a m a t e m l i t a m a b j i ħ l u s e tː a j ɔ r a
+TOTAL dur 20.55 s | lines with vowel issues: 1 | worst whisper 0.184
