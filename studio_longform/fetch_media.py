@@ -443,6 +443,26 @@ PINNED = {
     "antarctica alh84001": {"file": "ALH84001.jpg", "creator": "NASA", "license": "Public domain", "license_url": "", "box": [0.0, 0.22, 0.80, 0.92]},   # without the printed label and scale cube
     "antarctica thwaites glacier": {"file": "Thwaites Glacier.jpg", "creator": "NASA", "license": "Public domain", "license_url": ""},
     "antarctica mars surface": {"nasa": "PIA24937", "title": "A Picture Postcard From Curiosity's Navcams", "creator": "NASA/JPL-Caltech"},
+    # BO Jan 22 "kitchen sponge" (picked from contact sheets: PD / CC0 / CC BY only)
+    "bo sponge kitchen sponge": {"file": "Cleaning sponge.jpg", "creator": "Jiafei Slay Queen", "license": "CC0", "license_url": ""},
+    "bo sponge pores": {"file": "Sponge-for-washing-1212612.jpg", "creator": "Robert Fotograf", "license": "CC0", "license_url": ""},
+    "bo sponge colourful": {"file": "Plain blue and pink polyurethane kitchen sponges (4273918578).jpg", "creator": "Old Photo Profile",
+                            "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "bo sponge sink dishes": {"file": "Kitchen Sink and Dishes (55614883210).jpg", "creator": "Joshua Tree National Park (NPS)",
+                              "license": "Public domain", "license_url": ""},
+    "bo sponge washing apples": {"file": "Washing apples with water in a sink (15042552883).jpg", "creator": "Personal Creations",
+                                 "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "bo sponge washing dishes": {"file": "Woman washing dishes in kitchen.jpg", "creator": "Shixart1985", "license": "CC BY 2.0",
+                                 "license_url": BY["2.0"]},
+    "bo sponge microwave": {"file": "Kitchen renovation project cabinets finished microwave installed new floor painted walls and ceiling.JPG",
+                            "creator": "Tomwsulcer", "license": "CC0", "license_url": "", "box": [0.0, 0.0, 0.62, 0.70]},
+    "bo sponge washing machine": {"file": "Washing Machine Details - Flickr - dejankrsmanovic.jpg", "creator": "Dejan Krsmanovic",
+                                  "license": "CC BY 2.0", "license_url": BY["2.0"]},
+    "bo sponge acinetobacter": {"file": "Acinetobacter baumannii.JPG", "creator": "CDC / Janice Carr", "license": "Public domain",
+                                "license_url": "", "box": [0.0, 0.17, 1.0, 1.0]},          # without the microscope data bar
+    "bo sponge pseudomonas": {"file": "Pseudomonas.jpg", "creator": "CDC / Janice Haney Carr", "license": "Public domain", "license_url": ""},
+    "bo sponge biofilm": {"file": "Mixed-culture biofilm.jpg", "creator": "Krzysztof A. Zacharski", "license": "CC BY 4.0",
+                          "license_url": BY["4.0"], "box": [0.0, 0.0, 1.0, 0.89]},          # without the data bar
 }
 
 def _box(b, box):
