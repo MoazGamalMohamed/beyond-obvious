@@ -41,6 +41,7 @@ jobs:
           FB_PUBLISH_NOW: "0"
         run: python post_facebook.py
       - name: Save state
+        if: always()   # keep reels scheduled before a failure, or the next run uploads them again
         run: |
           git config user.name "idiomzoo-bot"
           git config user.email "actions@users.noreply.github.com"
