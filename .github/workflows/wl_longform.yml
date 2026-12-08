@@ -30,6 +30,9 @@ on:
     paths:
       - "studio_longform/render_queue.json"
 
+permissions:
+  contents: write       # upload new clips to the lf-clips mirror release
+
 concurrency:            # one queue for render_queue.json pushes; a dispatched topic runs in its own lane
   group: longform-render-${{ github.ref }}-${{ github.event.inputs.topic || 'queue' }}
   cancel-in-progress: false
@@ -114,6 +117,7 @@ jobs:
         env:
           LF_TOPIC: ${{ steps.q.outputs.topic }}
           LF_CLIP_SHEETS: ${{ steps.q.outputs.mode == 'qa' && '1' || '' }}
+          LF_STRICT: ${{ steps.q.outputs.mode != 'qa' && '1' || '' }}
         run: |
           python fetch_media.py
           if [ -z "${{ github.event.inputs.engine_ref }}" ]; then
@@ -121,6 +125,21 @@ jobs:
             if [ "${{ steps.q.outputs.mode }}" != "qa" ]; then python depth_maps.py; fi
           fi
           echo "photos: $(ls assets/media/*.jpg 2>/dev/null | wc -l)   clips: $(ls assets/clips/*.mp4 2>/dev/null | wc -l)"
+
+      - name: Mirror new clips (lf-clips release)
+        if: always()
+        working-directory: studio_longform
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls assets/clips/_mirror/*.mp4 > /dev/null 2>&1 || { echo "nothing new to mirror"; exit 0; }
+          gh release view lf-clips -R ${{ github.repository }} > /dev/null 2>&1 || \
+            gh release create lf-clips -R ${{ github.repository }} --title "Long-form clip mirror" \
+              --notes "Normalised public-domain / CC0 / CC BY clips (attribution in each .json), so renders never depend on Wikimedia's rate limits." || true
+          for f in assets/clips/_mirror/*; do
+            gh release upload lf-clips "$f" -R ${{ github.repository }} > /dev/null 2>&1 && echo "mirrored $(basename $f)" || echo "already there: $(basename $f)"
+          done
+          rm -rf assets/clips/_mirror
 
       - name: QA contact sheets
         if: steps.q.outputs.mode == 'qa'

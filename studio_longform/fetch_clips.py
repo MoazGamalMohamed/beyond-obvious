@@ -10,9 +10,14 @@ used to drop burned-in logos / letterbox bars), credit= (for public-domain sourc
 Each clip becomes assets/clips/<key>.mp4 = 1920x1080, 30 fps, H.264, no audio.
 Commons files are only accepted under public domain, CC0 or CC BY (no ShareAlike,
 NonCommercial or NoDerivatives), and their attribution goes to assets/clips/credits.json.
+Mirror: every clip that was fetched and normalised once is kept on the public GitHub release "lf-clips" as
+<spec hash>.mp4 + <spec hash>.json (its attribution), so later runs download it from GitHub and never touch
+Wikimedia again (Commons throttles busy runners: a throttled fetch used to leave blank shots). New clips are
+written to assets/clips/_mirror/ and the workflow uploads them.
+LF_STRICT=1 (render mode): exit with an error if any clip is missing, so a film is never rendered with gaps.
 Run:  LF_TOPIC=<topic> python fetch_clips.py
 """
-import os, re, sys, json, time, subprocess, urllib.parse
+import os, re, sys, json, time, hashlib, shutil, subprocess, urllib.parse
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,6 +68,39 @@ def download(url, raw):
     raise RuntimeError("still throttled: " + url)
 
 
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
+MIRROR = ("https://github.com/%s/releases/download/lf-clips/" % REPO) if REPO else ""
+NEWDIR = os.path.join(OUT, "_mirror")
+
+
+def mirror_get(h, dst):
+    """Fetch a normalised clip (+ attribution) from the lf-clips release. Returns the attribution or None."""
+    if not MIRROR:
+        return None
+    try:
+        r = requests.get(MIRROR + h + ".json", headers=UA, timeout=60)
+        if r.status_code != 200:
+            return None
+        attr = r.json()["attr"]
+        with requests.get(MIRROR + h + ".mp4", headers=UA, stream=True, timeout=300) as v:
+            if v.status_code != 200:
+                return None
+            with open(dst + ".part", "wb") as f:
+                for ch in v.iter_content(1 << 20):
+                    f.write(ch)
+        os.replace(dst + ".part", dst)
+        return attr
+    except Exception as e:
+        print("  mirror miss", h, e)
+        return None
+
+
+def mirror_put(h, dst, attr):
+    os.makedirs(NEWDIR, exist_ok=True)
+    shutil.copyfile(dst, os.path.join(NEWDIR, h + ".mp4"))
+    json.dump({"attr": attr}, open(os.path.join(NEWDIR, h + ".json"), "w"), ensure_ascii=False)
+
+
 def sheet(key):
     """Contact sheet of a normalised clip (8 frames, timecodes) for visual QA."""
     from PIL import Image, ImageDraw
@@ -94,19 +132,35 @@ def main():
     for key, c in clips.items():
         dst = os.path.join(OUT, key + ".mp4")
         try:
+            spec = json.dumps({k: c.get(k) for k in ("file", "url", "ss", "t", "crop")}, sort_keys=True)
+            h = hashlib.sha1(spec.encode()).hexdigest()[:16]
+            sfile = dst[:-4] + ".spec"
+            if os.path.exists(dst) and (not os.path.exists(sfile) or open(sfile).read() != spec):
+                if os.path.exists(sfile) or c.get("crop") or c.get("ss") or c.get("t"):
+                    os.remove(dst)                       # trim / crop changed since the cached copy: rebuild it
+            if os.path.exists(dst) and key in credits:  # cached with its credit: no network at all
+                open(sfile, "w").write(spec)
+                mk = dst[:-4] + ".mirrored"
+                if not os.path.exists(mk) or open(mk).read() != h:
+                    mirror_put(h, dst, credits[key]); open(mk, "w").write(h)
+                print("cached", key)
+                if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
+                continue
+            attr = mirror_get(h, dst) if not os.path.exists(dst) else None
+            if attr:
+                credits[key] = attr; open(sfile, "w").write(spec); open(dst[:-4] + ".mirrored", "w").write(h)
+                print("mirror", key)
+                if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
+                continue
             if c.get("file"):
                 urls, attr = commons(c["file"])
             else:
                 urls, attr = [c["url"]], c.get("credit", "Public domain")
             credits[key] = attr
-            spec = json.dumps({k: c.get(k) for k in ("file", "url", "ss", "t", "crop")}, sort_keys=True)
-            sfile = dst[:-4] + ".spec"
-            if os.path.exists(dst) and (not os.path.exists(sfile) or open(sfile).read() != spec):
-                if os.path.exists(sfile) or c.get("crop") or c.get("ss") or c.get("t"):
-                    os.remove(dst)                       # trim / crop changed since the cached copy: rebuild it
             if os.path.exists(dst):
                 open(sfile, "w").write(spec)
                 print("cached", key)
+                mirror_put(h, dst, attr); open(dst[:-4] + ".mirrored", "w").write(h)
                 if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
                 continue
             raw = os.path.join(OUT, key + ".src")
@@ -128,15 +182,18 @@ def main():
             cmd += ["-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", dst]
             subprocess.run(cmd, check=True)
             os.remove(raw); open(sfile, "w").write(spec)
+            mirror_put(h, dst, attr); open(dst[:-4] + ".mirrored", "w").write(h)
             if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
             print("ok", key, "<-", url[:100])
-        except Exception as e:                       # a missing clip falls back to photos/vector
+        except Exception as e:
             bad += 1; print("MISS", key, e)
             stale = os.path.join(OUT, key + "_sheet.png")
             if os.path.exists(stale):
                 os.remove(stale)                     # never QA an old sheet of a clip that is not there
     json.dump(credits, open(cfile, "w"), indent=1, ensure_ascii=False)
     print("clips: %d ok, %d missing" % (len(clips) - bad, bad))
+    if bad and os.environ.get("LF_STRICT"):
+        raise SystemExit("STRICT: %d clip(s) missing - not rendering a film with blank shots" % bad)
 
 
 if __name__ == "__main__":
