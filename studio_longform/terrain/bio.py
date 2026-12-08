@@ -356,8 +356,12 @@ def shot_eye():
         pass
     cor.data.materials.append(mc)
     # fixations (yaw, pitch in degrees, hold in s) joined by quick jumps
-    seq = [(0, 0, .45), (17, 5, .30), (-9, -3, .28), (21, -7, .34), (-16, 6, .26), (4, 9, .40), (-20, -4, .30),
-           (12, 2, .25), (-3, -8, .36), (19, 7, .30), (-14, 1, .33), (6, -5, .40), (-18, 8, .30), (0, 0, .5)]
+    seq = [(0, 0, .45)]
+    while len(seq) < 80:                            # ~3 fixations a second for the whole shot
+        yaw, pitch = R.uniform(-22, 22), R.uniform(-9, 9)
+        if abs(yaw - seq[-1][0]) < 8:
+            yaw = -yaw if abs(yaw) > 8 else yaw + 14
+        seq.append((yaw, pitch, R.uniform(0.2, 0.45)))
     f = 1
     for i, (yaw, pitch, hold) in enumerate(seq):
         rot = (math.radians(pitch), 0, math.radians(yaw))

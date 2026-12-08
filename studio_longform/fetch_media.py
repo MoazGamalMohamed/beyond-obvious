@@ -392,6 +392,12 @@ PINNED = {
     "bo eye iris macro": {"file": "Iris Macro, Eye close-up (11622304153).jpg", "creator": "Matt Ming from Beijing, China", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"},
     "human skeleton x-ray": {"file": "Human Skeleton HNM 2.jpg", "creator": "Ceoil", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     "bo newborn baby asleep": {"file": "Newborn baby sleeps in a basket.jpg", "creator": "Elizabeth", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    # BO Jan 8 "blind for an hour" (picked from lf-candidates contact sheets)
+    "bo vision spices market": {"file": "Do I look colorful ? (Unsplash).jpg", "creator": "Akhil Chandran", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "bo vision veggie market": {"file": "P\u00edsac Per\u00fa veggie market (Unsplash).jpg", "creator": "Andrw (Unsplash)", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "bo vision eye closeup": {"file": "Close up eye (Unsplash).jpg", "creator": "Liam Welch", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "bo vision fundus": {"file": "Fundus photograph of normal left eye.jpg", "creator": "Mikael H\u00e4ggstr\u00f6m", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "bo vision mirror": {"file": "Mother and child look toward a woman in a mirror during a morning routine.jpg", "creator": "Shixart1985", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"},
     "yellowstone mount st helens 1980 plume": {"file": "MSH80 eruption mount st helens plume 05-18-80.jpg", "creator": "USGS", "license": "Public domain", "license_url": ""},
     "yellowstone mount st helens before 1980": {"file": "St Helens before 1980 eruption horizon fixed.jpg", "creator": "USGS", "license": "Public domain", "license_url": ""},
     "yellowstone pinatubo 1991 eruption column": {"file": "Pinatubo 1991-06-12 (USGS).jpg", "creator": "USGS", "license": "Public domain", "license_url": ""},

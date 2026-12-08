@@ -334,7 +334,7 @@ def blindtest(c, lt, dur, key="k1000", labels=True):
     c.set_source_rgba(0.05, 0.05, 0.08, a); c.set_line_width(14)
     c.move_to(px - 44, py); c.line_to(px + 44, py); c.move_to(px, py - 44); c.line_to(px, py + 44); c.stroke()
     c.arc(x + cw * 0.78, py, 46, 0, 2 * math.pi); c.fill()
-    steps = ["CLOSE YOUR LEFT EYE", "STARE AT THE +", "MOVE SLOWLY TOWARD THE SCREEN"]
+    steps = ["CLOSE YOUR LEFT EYE", "STARE AT THE +", "SLOWLY MOVE CLOSER OR FARTHER"]
     for i, s in enumerate(steps):
         b = ease_out(prog(lt, 0.8 + 1.4 * i, 1.4 + 1.4 * i))
         if b > 0:
@@ -402,7 +402,7 @@ def daybar(c, lt, dur, key="payoff", labels=True):
         if hr < 14: _t(c, "%d h" % hr, xx, y + h + 46, 28, (*sc.SUB, a))
     _t(c, "ONE WAKING DAY: 16 HOURS", x0, y - 30, 44, (*sc.INK, a), align="l")
     span = x1 - x0
-    segs = [(30 / 960, TEAL, "BLINKS: ABOUT 30 MIN", 1.0), (60 / 960, acc, "EYE JUMPS: ABOUT 1 HOUR", 1.8)]
+    segs = [(25 / 960, TEAL, "BLINKS: 20 TO 30 MIN", 1.0), (60 / 960, acc, "EYE JUMPS: AN HOUR OR MORE", 1.8)]
     xr = x1
     for frac, col, lab, t0 in segs:
         q = ease(prog(lt, t0, t0 + 0.7))
