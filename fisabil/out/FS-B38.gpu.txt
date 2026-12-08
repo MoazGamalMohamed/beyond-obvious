@@ -1,0 +1,27 @@
+[FS-B38] check OK (6 lines)
+[FS-B38] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B38 12 0,1,2,3,4,5
+   line 0 E: vowels [[2, 'بِتْبُصِّلِّي', ['I->U (unclear)', 'dropped I']]] | words 0.0 | lively 28.3 | 2.19s
+   line 1 P: vowels [[9, 'البِرِيزَة', ['dropped I']]] | words 0.0 | lively 14.6 | 3.92s
+   line 2 P: vowels OK | words 0.08 | lively 16.8 | 4.26s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.16s
+   line 4 P: vowels [[2, 'الصُّغَيَّرِين', ['dropped A*', 'dropped A*', 'article il- not said (ال dropped)']], [4, 'لِلْوِشّ', ['dropped I']]] | words 0.021 | lively 18.7 | 4.08s
+   line 5 E: vowels [[3, 'شَايْفَة', ['interdental th/dh (not Egyptian)']]] | words 0.0 | lively 21.9 | 2.2s
+[FS-B38] lines [0, 1, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B38 12 0,1,4,5
+   line 0 E: vowels [[2, 'بِتْبُصِّلِّي', ['I->U (unclear)', 'I->A (unclear)']]] | words 0.0 | lively 22.0 | 2.2s
+   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.73s
+   line 2 P: vowels OK | words 0.08 | lively 16.8 | 4.26s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.16s
+   line 4 P: vowels [[2, 'الصُّغَيَّرِين', ['dropped A*', 'article il- not said (ال dropped)']]] | words 0.021 | lively 14.2 | 4.44s
+   line 5 E: vowels [[6, 'بِيِضْحَك', ['dropped I*', 'said light (1.04 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.031 | lively 20.5 | 2.2s
+[FS-B38] lines [0, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B38 12 0,4,5
+   line 0 E: vowels [[2, 'بِتْبُصِّلِّي', ['I->U (unclear)', 'dropped I']], [-1, 'voice', ["voice drift 0.21-2.00 s at 140 Hz = 0.69x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.142 | lively 28.7 | 2.2s
+   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.73s
+   line 2 P: vowels OK | words 0.08 | lively 16.8 | 4.26s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.16s
+   line 4 P: vowels [[2, 'الصُّغَيَّرِين', ['dropped A*', 'dropped A*', 'article il- not said (ال dropped)']]] | words 0.0 | lively 14.0 | 4.33s
+   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.2s
+[FS-B38] lines [0, 4] not clean yet -> stop
+[FS-B38] lines [0, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B38 fix

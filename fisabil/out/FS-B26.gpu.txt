@@ -1,0 +1,34 @@
+[FS-B26] check OK (6 lines)
+   rescore line 0: 2 -> 4 [('اُقْعُد', ['MSA q (Egyptian says a glottal stop)']), ('وِلِفّ', ['extra vowel A']), ('اليِمِين', ['article l not said (ال dropped)']), ('عَقَارِب', ['dropped A*', 'dropped A*'])]
+   rescore line 0 words: 0.21 -> 0.107
+   line 0: not heard ['عارب']
+   rescore line 1: 0 -> 1 [('اِرْسِم', ['I->O', 'I->U (unclear)'])]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 944.34it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15852.68it/s]
+   rescore line 4: 0 -> 1 [('السَّاعَة', ['article il- not said (ال dropped)'])]
+[FS-B26] re-voicing only lines [0, 1, 2, 4]
+  $ fisabil_vo.py FS-B26 12 0,1,2,4
+   line 0 E: vowels [[0, 'اُقْعُد', ['MSA q (Egyptian says a glottal stop)']], [1, 'وِلِفّ', ['extra vowel e']], [7, 'عَقَارِب', ['dropped A*']]] | words 0.023 | lively 12.3 | 3.02s
+   line 1 E: vowels [[0, 'وِدِلْوَقْتِي', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.141 | lively 24.4 | 2.64s
+   line 2 E: vowels OK | words 0.267 | lively 17.1 | 2.2s
+   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.88s
+   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.57s
+   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.12s
+[FS-B26] lines [0, 1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-B26 12 0,1,2
+   line 0 E: vowels [[0, 'اُقْعُد', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)']], [7, 'عَقَارِب', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']]] | words 0.21 | lively 15.3 | 3.04s
+   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.64s
+   line 2 E: vowels [[5, 'لِوَحْدَهَا', ['dropped I*']]] | words 0.033 | lively 19.2 | 2.19s
+   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.88s
+   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.57s
+   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.12s
+[FS-B26] lines [0, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-B26 12 0,2
+   line 0 E: vowels [[0, 'اُقْعُد', ['MSA q (Egyptian says a glottal stop)']], [3, 'اليِمِين', ['article il- not said (ال dropped)']], [7, 'عَقَارِب', ['dropped A*']]] | words 0.176 | lively 16.4 | 3.03s
+   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.64s
+   line 2 E: vowels [[1, 'دَه', ['dropped A']], [4, 'اِتِّجَاهْهَا', ['dropped I']]] | words 0.233 | lively 18.4 | 2.2s
+   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.88s
+   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.57s
+   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.12s
+[FS-B26] lines [0, 2] not clean yet -> stop
+[FS-B26] lines [0, 2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B26 fix
