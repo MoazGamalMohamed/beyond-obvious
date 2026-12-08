@@ -365,7 +365,10 @@ PINNED = {
     "impact crater aerial view": {"file": "Pingualuit aerial 2007 (cropped).jpg", "creator": "NASA. Courtesy of Denis Sarrazin.", "license": "Public domain", "license_url": ""},
     "glacier ice sheet aerial": {"file": "A view of Antarctica’s ice sheet and mountains.jpeg", "creator": "NASA/Christy Hansen", "license": "Public domain", "license_url": ""},
     "saturn cassini rings": {"nasa": "PIA06193", "title": "The Greatest Saturn Portrait ...Yet", "creator": "JPL"},
-    "comet neowise tail": {"nasa": "NHQ202007120001", "title": "Comet NEOWISE Over Washington", "creator": "HQ"},
+    "comet neowise tail": {"nasa": "NHQ202007180001", "title": "Comet NEOWISE and ISS", "creator": "NASA/Bill Ingalls",
+                           "box": [0.28, 0.42, 0.80, 0.94]},          # the comet and its tail, close up
+    "saturn rings edge on": {"file": "Quadruple Saturn Moon Transit Snapped By Hubble (27950259851).jpg",
+                             "creator": "NASA Hubble Space Telescope", "license": "Public domain", "license_url": ""},
     "full moon": {"nasa": "GSFC_20171208_Archive_e001861", "title": "Full Moon", "creator": "GSFC"},
     "saturn equinox cassini": {"nasa": "PIA00335", "title": "Full-disk Color Image of Crescent Saturn with Rings and Ring Shadows", "creator": "JPL"},
     "space shuttle window impact damage": {"nasa": "sts070-309-026", "title": "Documentation of debris impact damage to flight deck window", "creator": "JSC"},
@@ -398,10 +401,14 @@ def pinned(query):
             items = _get("https://images-api.nasa.gov/asset/" + p["nasa"]).json()["collection"]["items"]
             hrefs = [i["href"] for i in items if i["href"].lower().endswith((".jpg", ".jpeg", ".png"))]
             pick = next((h for h in hrefs if "~large" in h), None) or next((h for h in hrefs if "~orig" in h), hrefs[0])
+            if p.get("box"):                               # a detail crop wants the full-size original
+                pick = next((h for h in hrefs if "~orig" in h), pick)
             b = _get(pick.replace("http://", "https://"), timeout=60).content
             if _ok_image(b):
+                if p.get("box"):
+                    b = _box(b, p["box"])
                 return b, {"source": "NASA", "title": p.get("title", p["nasa"]), "license": "Public domain",
-                           "url": pick, "creator": p.get("creator", "NASA"),
+                           "url": pick, "creator": p.get("creator", "NASA"), "box": p.get("box"),
                            "attribution": f'{p.get("title", p["nasa"])} ({p.get("creator", "NASA")}, public domain).'}
         except Exception as e:
             print("  pinned NASA failed", p["nasa"], e)

@@ -107,7 +107,7 @@ SCRIPT = [
       cap="Saturn's rings · NASA", imgs=["clip:ringrain@12", "saturn cassini rings"], src="nasa"),
     S("hour", "shot",
       "Yet they are astonishingly thin. Most of the main rings are only about ten metres thick, the height of a three-storey building.",
-      cap="Most of the rings: about 10 m thick", imgs=["clip:ringrain@88"]),
+      cap="Most of the rings: about 10 m thick", imgs=["clip:ringrain@84*0.75"]),   # ring turns edge-on (credits start ~92 s)
     S("hour", "shot",
       "And up close, they're not solid at all. They're billions of separate pieces, from specks of dust to chunks the size of a house, all orbiting together like a swarm.",
       cap="Billions of orbiting pieces", imgs=["clip:ringrain@31*0.8"]),
@@ -230,7 +230,7 @@ SCRIPT = [
       cap="Gone in about 300 million years", imgs=["clip:ringrain@2"]),
     S("payoff", "shot",
       "They even play hide and seek. In March 2025, Saturn's rings turned exactly edge-on to Earth, and through a telescope they all but disappeared.",
-      cap="March 2025: edge-on to Earth", imgs=["clip:ringrain@84"]),
+      cap="March 2025: edge-on to Earth", imgs=["saturn rings edge on"], src="nasa"),
     S("payoff", "shot",
       "Meanwhile, Mars is getting a ring of its own. Its moon Phobos creeps a little closer every year. In thirty to fifty million years, the pull of Mars will tear it apart, and spread it into a ring.",
       cap="Phobos · a ring in 30 to 50 million years", imgs=["phobos mars moon"], src="nasa"),
