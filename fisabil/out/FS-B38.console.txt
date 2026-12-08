@@ -1,33 +1,20 @@
-  [FS-B38] line 0: slip-prone word 'البريزة' (failed 77% of 56 takes) - consider rewording
   [FS-B38] line 1: slip-prone word 'البريزة' (failed 77% of 56 takes) - consider rewording
   [FS-B38] line 4: slip-prone word 'قبل' (failed 61% of 126 takes) - consider rewording
   [FS-B38] line 5: slip-prone word 'والقمر' (failed 67% of 72 takes) - consider rewording
   [FS-B38] line 5: slip-prone word 'بيضحك' (failed 69% of 36 takes) - consider rewording
 [FS-B38] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35065.56it/s]
-[FS-B38] re-voicing only lines [0, 4]
-  $ fisabil_vo.py FS-B38 8 0,4
-   line 0 E: vowels [[0, 'البِرِيزَة', ['I->A (unclear)']]] | words 0.032 | lively 22.1 | 2.2s
-   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.73s
-   line 2 P: vowels OK | words 0.08 | lively 16.8 | 4.26s
-   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.16s
-   line 4 P: vowels OK | words 0.027 | lively 13.5 | 3.13s
-   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.2s
-[FS-B38] lines [0] not clean yet -> another round
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22387.93it/s]
+[FS-B38] re-voicing only lines [0]
   $ fisabil_vo.py FS-B38 8 0
-   line 0 E: vowels [[0, 'البِرِيزَة', ['I->A (unclear)']]] | words 0.032 | lively 22.0 | 2.16s
+   line 0 E: vowels OK | words 0.033 | lively 23.4 | 2.16s
    line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.73s
    line 2 P: vowels OK | words 0.08 | lively 16.8 | 4.26s
    line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.16s
    line 4 P: vowels OK | words 0.027 | lively 13.5 | 3.13s
    line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.2s
-[FS-B38] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-B38 8 0
-   line 0 E: vowels [[0, 'البِرِيزَة', ['dropped I', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.172 | lively 27.8 | 2.2s
-   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.73s
-   line 2 P: vowels OK | words 0.08 | lively 16.8 | 4.26s
-   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.16s
-   line 4 P: vowels OK | words 0.027 | lively 13.5 | 3.13s
-   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.2s
-[FS-B38] lines [0] not clean yet -> stop
-[FS-B38] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B38 fix
+  $ fs_words.py FS-B38
+  $ fs_story.py FS-B38 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/FS-B38.mp4
+  $ fs_story.py FS-B38 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/cover.png
+  $ fs_story.py FS-B38 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/qa_sheet.png
+[FS-B38] QA: 19.2s, -14.5 LUFS
+[FS-B38] done in 22.2 min
