@@ -40,3 +40,66 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | ووزنهم@0.00 | كلهم@0.44 | م�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | اتنين@0.00 | مليون@0.42 | ونص@0.66 | نملة@0.66 | بتاعتي@1.30 | وأنا@1.91 | بصرّخ@2.19 | من@2.63 | نملة@2.75 | واحدة@3.05 | في@3.31 | المطبخ؟!@3.39
 [FS/FS-A20] 20.39s 1223 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/FS-A20.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14608.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11632.21it/s]
+[4] P/Mohammed: ووزنهم كلهم مع بعض… حوالي عشرين في المِيَّة من وزن البشر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53411.37it/s]
+     take 1: bad=2 [('مَعَ', ['dropped A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=14.9
+     take 2: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=14.7
+     take 3: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=15.3
+     take 4: bad=2 [('كُلُّهُم', ['extra vowel A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=13.0
+     take 5: bad=2 [('بَعْض', ['said light (1.23 x plain a, needs <= 0.92): heavy letter not heard']), ('عِشْرِين', ['dropped I*'])] whisper=0.077 unheard=[] lively=13.5
+     take 6: bad=2 [('وِوَزْنُهُم', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=13.1
+     take 7: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=11.8
+     take 8: bad=2 [('مَعَ', ['dropped A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=12.9
+   => BEST bad=1 [(5, 'عِشْرِين', ['I->A (unclear)'])] whisper=0.077 (8 takes)  <-- CHECK
+      say: وِوَزْنُهُم كُلُّهُم مع بَعْض، حوالي عِشْرِين في المِيَّة مِن وَزْن البَشَر.
+      heard: ووزنهم كلهم مع بعض حوالي 20% من وزن البشر
+      phones: w uː w a z n o h u m k u l l u h u m m a b aː d h a eː l i a ʃ r iː n f i l m eː j m i n w a z n e l b a ʃ o r
+TOTAL dur 19.07 s | lines with vowel issues: 1 | worst whisper 0.128
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14807.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12553.95it/s]
+[4] P/Mohammed: ووزنهم كلهم مع بعض… حوالي عشرين في المِيَّة من وزن البشر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33303.09it/s]
+     take 1: bad=2 [('مَعَ', ['dropped A']), ('عِشْرِين', ['dropped I*'])] whisper=0.077 unheard=[] lively=17.2
+     take 2: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=11.4
+     take 3: bad=1 [('عِشْرِين', ['I->A (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.077 unheard=[] lively=13.0
+     take 4: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=14.6
+     take 5: bad=1 [('بَعْض', ['dropped A*'])] whisper=0.077 unheard=[] lively=12.3
+     take 6: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=14.3
+     take 7: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=13.1
+     take 8: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.128 unheard=[] lively=13.7
+   => BEST bad=1 [(5, 'عِشْرِين', ['I->A (unclear)'])] whisper=0.077 (8 takes)  <-- CHECK
+      say: وِوَزْنُهُم كُلُّهُم مع بَعْض، حَوَالِي عشرين فِي المِيَّة مِن وَزْن البَشَر.
+      heard: ووزنهم كلهم مع بعض حوالي 20% من وزن البشر
+      phones: uː a z n u h u m k u l l u h u m aː b aː d h a w ɛ l e a ʃ r iː n f i l m e j a m e n w a z n e l b a ʃ a r
+TOTAL dur 18.86 s | lines with vowel issues: 1 | worst whisper 0.128
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14311.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12036.78it/s]
+[4] P/Mohammed: ووزنهم كلهم مع بعض… حوالي عشرين في المِيَّة من وزن البشر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31034.22it/s]
+     take 1: bad=2 [('عِشْرِين', ['I->A (unclear)']), ('البَشَر', ['extra vowel A'])] whisper=0.077 unheard=[] lively=13.6
+     take 2: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=14.2
+     take 3: bad=2 [('مَعَ', ['dropped A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=13.0
+     take 4: bad=1 [('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=14.0
+     take 5: bad=1 [('البَشَر', ['dropped A*'])] whisper=0.077 unheard=[] lively=10.9
+     take 6: bad=1 [('مَعَ', ['dropped A'])] whisper=0.077 unheard=[] lively=13.1
+     take 7: bad=0 [] whisper=0.077 unheard=[] lively=13.6
+     take 8: bad=2 [('مَعَ', ['dropped A']), ('عِشْرِين', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=14.4
+   => BEST bad=0 [] whisper=0.077 (8 takes)
+      say: وِوَزْنُهُم كُلُّهُم مَعَ بَعْض، حوالي عِشْرِين في المِيَّة مِن وزن البَشَر.
+      heard: ووزنهم كلهم مع بعض حوالي 20% من وزن البشر
+      phones: w y w a z n uː h u m k u l l u h u m m aː b aː d h a w a l a ɛ ʃ r iː n f i l m eː j e m i n w a z n e l b a ʃ ɔ r
+TOTAL dur 18.98 s | lines with vowel issues: 0 | worst whisper 0.128
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38685.77it/s]
+l0 cut 0.07s flow=live nbad=0 pauses=0 | لو@0.00 | كل@0.15 | النمل@0.41 | اللي@0.71 | في@0.89 | الدنيا@0.93 | اتلم@1.27 | في@1.49 | حتة@1.67 | واحدة؟@1.96
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | عددهم@0.00 | كلهم@0.48 | سبعتاشر@0.90 | خانة،@1.40 | تخيّل!@2.00
+l2 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | عدد@0.34 | ولا@0.64 | شتيمة؟!@0.84
+l3 cut 0.15s flow=tight nbad=0 pauses=0 | يعني@0.00 | لكل@0.30 | واحد@0.60 | فينا@1.08 | حوالي@1.50 | اتنين@2.05 | مليون@2.17 | ونص@2.65 | نملة.@2.93
+l4 cut 0.34s flow=tight nbad=0 pauses=0 | ووزنهم@0.00 | كلهم@0.54 | مع@1.06 | بعض@1.28 | حوالي@1.68 | عشرين@2.09 | في@2.35 | المِيَّة@2.49 | من@2.75 | وزن@3.04 | البشر.@3.32
+l5 cut 0.00s flow=live nbad=0 pauses=0 | اتنين@0.00 | مليون@0.44 | ونص@0.66 | نملة@0.66 | بتاعتي@1.30 | وأنا@1.76 | بصرّخ@2.04 | من@2.48 | نملة@2.62 | واحدة@2.90 | في@3.16 | المطبخ؟!@3.24
+[FS/FS-A20] 20.77s 1246 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/FS-A20.mp4
