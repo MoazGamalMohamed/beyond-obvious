@@ -1,19 +1,11 @@
-  [FS-A36] line 1: slip-prone word 'الحوت' (failed 89% of 36 takes) - consider rewording
+  [FS-A36] line 1: slip-prone word 'الحوت' (failed 87% of 60 takes) - consider rewording
   [FS-A36] line 2: slip-prone word 'اتعرف' (failed 75% of 12 takes) - consider rewording
 [FS-A36] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37816.25it/s]
-[FS-A36] re-voicing only lines [0, 1, 4, 5]
-  $ fisabil_vo.py FS-A36 8 0,1,4,5
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31638.79it/s]
+[FS-A36] re-voicing only lines [1]
+  $ fisabil_vo.py FS-A36 8 1
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[1, 'الحُوت', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.21 | lively 29.6 | 2.51s
-   line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
-   line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
-   line 4 P: vowels [[8, 'الدِّقِيقَة', ['dropped I']]] | words 0.041 | lively 15.2 | 4.39s
-   line 5 E: vowels OK | words 0.024 | lively 21.3 | 2.72s
-[FS-A36] lines [1, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-A36 8 1,4
-   line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[2, 'الأَزْرَق', ['article il- not said (ال dropped)']]] | words 0.0 | lively 14.4 | 2.52s
+   line 1 P: vowels OK | words 0.247 | lively 14.2 | 2.72s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
@@ -21,7 +13,15 @@
 [FS-A36] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A36 8 1
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[2, 'الأَزْرَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']]] | words 0.038 | lively 27.1 | 2.51s
+   line 1 P: vowels [[3, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.103 | lively 12.7 | 2.72s
+   line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
+   line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
+   line 5 E: vowels OK | words 0.024 | lively 21.3 | 2.72s
+[FS-A36] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-A36 8 1
+   line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
+   line 1 P: vowels [[2, 'الحُوت', ['article l not said (ال dropped)']], [3, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.034 | lively 16.5 | 2.55s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
