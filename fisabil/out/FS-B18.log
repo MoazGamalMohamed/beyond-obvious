@@ -242,3 +242,30 @@ l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.34
 l3 cut 0.05s flow=protect_live nbad=0 pauses=0 | فيه@0.00 | دكتور@0.13 | طقطق@0.47 | صوابع@0.79 | إيد@1.35 | واحدة@1.49 | بس@1.79 | ستين@2.14 | سنة.@2.81
 l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.56 | الإيدين@0.86 | ببعض@1.20 | ملقاش@2.04 | أي@2.38 | فرق.@2.58
 l5 cut 0.00s flow=live nbad=1 pauses=0 | ستين@0.00 | سنة@0.26 | طقطقة؟!@0.56 | ده@1.08 | نَفَس@1.40 | طويل!@1.56
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15599.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12433.12it/s]
+[5] E/Mariam: ستين سنة؟! ده نَفَس طويل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50912.82it/s]
+     take 1: bad=1 [('نَفَس', ['dropped A', 'A->U'])] whisper=0.250 unheard=[] lively=24.2
+     take 2: bad=1 [('نَفَس', ['dropped A'])] whisper=0.000 unheard=[] lively=25.8
+     take 3: bad=1 [('نَفَس', ['A->O'])] whisper=0.000 unheard=[] lively=25.0
+     take 4: bad=1 [('نَفَس', ['A->O'])] whisper=0.000 unheard=[] lively=19.6
+     take 5: bad=1 [('نَفَس', ['A->O'])] whisper=0.000 unheard=[] lively=23.8
+     take 6: bad=1 [('نَفَس', ['A->O'])] whisper=0.000 unheard=[] lively=28.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=20.3
+     take 8: bad=1 [('نَفَس', ['A->O'])] whisper=0.000 unheard=[] lively=26.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: سِتِّين سَنَة؟ ده نَفَس طويل!
+      heard: ستين سنة ده نفس طويل
+      phones: s i t iː n s a n d a n a f a s t a iː l
+TOTAL dur 15.85 s | lines with vowel issues: 0 | worst whisper 0.062
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36719.21it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بفرقع@0.00 | صوابعي@0.35 | كتير@0.77 | كده@1.18 | هيجيلي@1.44 | خشونة؟@1.78
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | الصوت@0.00 | ده@0.58 | فقاعة@0.78 | صغيرة@1.28 | بتبان@1.92 | فجأة@2.62 | في@2.96 | المفصل.@3.04
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.36
+l3 cut 0.05s flow=protect_live nbad=0 pauses=0 | فيه@0.00 | دكتور@0.17 | طقطق@0.47 | صوابع@0.79 | إيد@1.35 | واحدة@1.49 | بس@1.79 | ستين@2.14 | سنة.@2.73
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.56 | الإيدين@0.86 | ببعض@1.20 | ملقاش@2.04 | أي@2.38 | فرق.@2.58
+l5 cut 0.00s flow=live nbad=0 pauses=0 | ستين@0.00 | سنة؟!@0.37 | ده@0.81 | نَفَس@1.11 | طويل!@1.27
+[FS/FS-B18] 18.54s 1112 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/FS-B18.mp4
