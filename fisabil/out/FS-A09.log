@@ -572,3 +572,127 @@ l3 cut 0.00s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.40 | كا
 l4 cut 0.00s flow=tight nbad=0 pauses=0 | ده@0.00 | حصل@0.32 | في@0.66 | تجربة@0.84 | بجد@1.32 | بدلة@1.85 | واحد@2.37 | خرج@2.73 | منها@2.99 | الهوا.@3.27
 l5 cut 0.19s flow=live nbad=1 pauses=0 | غاب@0.00 | عن@0.35 | الوعي@0.53 | ولما@0.82 | الهوا@1.40 | دخل@1.72 | البدلة،@1.98 | فاق!@2.38
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.16 | بيفور؟!@1.50
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8537.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7422.18it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، صحي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39530.21it/s]
+     take 1: bad=1 [('صِحِي', ['I->U (unclear)'])] whisper=0.129 unheard=[] lively=14.2
+     take 2: bad=1 [('صِحِي', ['I->O (unclear)'])] whisper=0.156 unheard=[] lively=13.8
+     take 3: bad=3 [('الوَعْي', ['article il- not said (ال dropped)']), ('البَدْلَة', ['extra vowel A']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=13.6
+     take 4: bad=4 [('غَاب', ['extra vowel e']), ('الوَعْي', ['article il- not said (ال dropped)']), ('وِلَمَّا', ['extra vowel A']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=15.0
+     take 5: bad=2 [('الهَوَا', ['dropped A']), ('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=15.6
+     take 6: bad=2 [('البَدْلَة', ['article il- not said (ال dropped)']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=13.7
+     take 7: bad=3 [('الوَعْي', ['article il- not said (ال dropped)']), ('الهَوَا', ['A->O']), ('البَدْلَة', ['article il- not said (ال dropped)'])] whisper=0.129 unheard=[] lively=13.3
+     take 8: bad=3 [('الوَعْي', ['article il- not said (ال dropped)']), ('الهَوَا', ['A->O']), ('صِحِي', ['I->A (unclear)'])] whisper=0.129 unheard=[] lively=13.3
+   => BEST bad=1 [(7, 'صِحِي', ['I->U (unclear)'])] whisper=0.129 (8 takes)  <-- CHECK
+      say: غَاب عَن الوَعْي، وِلَمَّا الهَوَا دَخَل البَدْلَة، صِحِي!
+      heard: غاب عن الوعي ولما الهوى دخل البدلة صحي
+      phones: ɣ eː b a n d i a l w aː w i l a m m a l h a w a d a ħ a l i l b a d l s u ħ
+TOTAL dur 19.17 s | lines with vowel issues: 1 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7439.07it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7188.75it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، صحي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37342.20it/s]
+     take 1: bad=1 [('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=15.6
+     take 2: bad=4 [('عَن', ['dropped A']), ('الوَعْي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الهَوَا', ['dropped A']), ('صِحِي', ['I->O (unclear)'])] whisper=0.156 unheard=[] lively=11.6
+     take 3: bad=3 [('الوَعْي', ['article il- not said (ال dropped)']), ('البَدْلَة', ['article il- not said (ال dropped)']), ('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=14.1
+     take 4: bad=3 [('وِلَمَّا', ['extra vowel A']), ('البَدْلَة', ['extra vowel A']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=12.7
+     take 5: bad=3 [('الوَعْي', ['article il- not said (ال dropped)']), ('الهَوَا', ['A->O']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=14.2
+     take 6: bad=3 [('دَخَل', ['dropped A*', 'dropped A*']), ('البَدْلَة', ['extra vowel A']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=12.5
+     take 7: bad=1 [('صِحِي', ['I->A (unclear)'])] whisper=0.129 unheard=[] lively=13.4
+     take 8: bad=2 [('وِلَمَّا', ['extra vowel e']), ('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=12.4
+   => BEST bad=1 [(7, 'صِحِي', ['I->O (unclear)'])] whisper=0.129 (8 takes)  <-- CHECK
+      say: غَاب عَن الوَعْي، وِلَمَّا الهَوَا دَخَل البَدْلَة، صِحِي!
+      heard: غاب عن الوعي ولما الهوى دخل البدلة صحي
+      phones: x ɛ b aː n i l w a w u l a m m ɛ l h a w a d a x a l i l b ʌ d l s ɔ h eː
+TOTAL dur 19.09 s | lines with vowel issues: 1 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8197.17it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7658.37it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، صحي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34821.13it/s]
+     take 1: bad=1 [('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=12.7
+     take 2: bad=1 [('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=13.9
+     take 3: bad=4 [('الوَعْي', ['article il- not said (ال dropped)']), ('دَخَل', ['dropped A*']), ('البَدْلَة', ['article il- not said (ال dropped)']), ('صِحِي', ['I->U (unclear)'])] whisper=0.258 unheard=[] lively=14.2
+     take 4: bad=2 [('البَدْلَة', ['extra vowel A']), ('صِحِي', ['I->U (unclear)'])] whisper=0.129 unheard=[] lively=14.5
+     take 5: bad=4 [('عَن', ['dropped A']), ('الوَعْي', ['article il- not said (ال dropped)']), ('دَخَل', ['dropped A*']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=14.1
+     take 6: bad=2 [('الوَعْي', ['article il- not said (ال dropped)']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=14.2
+     take 7: bad=3 [('وِلَمَّا', ['extra vowel A']), ('البَدْلَة', ['extra vowel A']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=14.4
+     take 8: bad=0 [] whisper=0.129 unheard=[] lively=14.0
+   => BEST bad=0 [] whisper=0.129 (8 takes)
+      say: غاب عَن الوعي، وِلَمَّا الهوا دخل البدلة، صِحِي!
+      heard: غاب عن الوعي ولما الهوى دخل البدلة صحي
+      phones: ɣ eː b aː n i a l w aː w i l a m m a l h a w d a χ a l i l b a d l s ʉ ħ iː
+TOTAL dur 19.21 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20607.01it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هخرج@0.00 | من@0.38 | السفينة@0.50 | كده@0.88 | من@1.12 | غير@1.30 | بدلة!@1.52
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.17 | زي@0.64 | ما@1.14 | بيقولوا@1.32 | في@1.72 | الأفلام.@1.80
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.36 | هموت؟!@1.02
+l3 cut 0.17s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.40 | كام@0.76 | لحظة@0.92 | بس@1.30 | وريقك@1.54 | هيغلي@2.19 | على@2.57 | لسانك.@2.69
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.64 | واحد@2.16 | خرج@2.52 | منها@2.78 | الهوا.@3.06
+l5 cut 0.00s flow=raw nbad=0 pauses=2 | غاب@0.00 | عن@0.46 | الوعي@0.64 | ولما@1.10 | الهوا@1.70 | دخل@1.92 | البدلة،@2.16 | صحي!@2.54
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.16 | بيفور؟!@1.50
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9361.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7348.86it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، صحي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22998.54it/s]
+     take 1: bad=3 [('عَن', ['dropped A']), ('الوَعْي', ['article il- not said (ال dropped)']), ('دَخَل', ['interdental th/dh (not Egyptian)'])] whisper=0.129 unheard=[] lively=15.3
+     take 2: bad=3 [('دَخَل', ['dropped A*']), ('البَدْلَة', ['article il- not said (ال dropped)']), ('صِحِي', ['dropped I*'])] whisper=0.258 unheard=[] lively=16.9
+     take 3: bad=1 [('الهَوَا', ['A->O'])] whisper=0.129 unheard=[] lively=12.7
+     take 4: bad=2 [('الوَعْي', ['article l not said (ال dropped)']), ('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=13.5
+     take 5: bad=4 [('الوَعْي', ['article l not said (ال dropped)']), ('الهَوَا', ['dropped A']), ('دَخَل', ['dropped A*']), ('البَدْلَة', ['article il- not said (ال dropped)'])] whisper=0.183 unheard=[] lively=14.9
+     take 6: bad=1 [('الهَوَا', ['A->O'])] whisper=0.129 unheard=[] lively=15.9
+     take 7: bad=2 [('الهَوَا', ['dropped A']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=15.4
+     take 8: bad=1 [('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=11.7
+   => BEST bad=1 [(4, 'الهَوَا', ['A->O'])] whisper=0.129 (8 takes)  <-- CHECK
+      say: غَاب عن الوعي، وِلَمَّا الهَوَا دخل البَدْلَة، صِحِي!
+      heard: غاب عن الوعي ولما الهوى دخل البدلة صحي
+      phones: r œ b a n ə l w a w i l ə m m ɛ l h ɔ w d a x a l ə l b ɛ d l s ʉ h i
+TOTAL dur 18.65 s | lines with vowel issues: 1 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8396.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7290.69it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، صحي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40280.52it/s]
+     take 1: bad=3 [('عَن', ['dropped A']), ('الوَعْي', ['article il- not said (ال dropped)']), ('صِحِي', ['I->U (unclear)'])] whisper=0.129 unheard=[] lively=15.5
+     take 2: bad=1 [('صِحِي', ['I->A (unclear)'])] whisper=0.156 unheard=[] lively=13.1
+     take 3: bad=1 [('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=15.2
+     take 4: bad=2 [('الوَعْي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=15.3
+     take 5: bad=2 [('وِلَمَّا', ['extra vowel A']), ('صِحِي', ['dropped I*'])] whisper=0.156 unheard=[] lively=13.4
+     take 6: bad=2 [('الهَوَا', ['A->O']), ('صِحِي', ['I->A (unclear)'])] whisper=0.156 unheard=[] lively=11.5
+     take 7: bad=3 [('الوَعْي', ['article il- not said (ال dropped)']), ('دَخَل', ['dropped A*']), ('صِحِي', ['I->U (unclear)'])] whisper=0.129 unheard=[] lively=15.0
+     take 8: bad=2 [('البَدْلَة', ['article il- not said (ال dropped)']), ('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=12.6
+   => BEST bad=1 [(7, 'صِحِي', ['dropped I*'])] whisper=0.129 (8 takes)  <-- CHECK
+      say: غَاب عن الوعي، وِلَمَّا الهَوَا دَخَل البدلة، صِحِي!
+      heard: غاب عن الوعي ولما الهوى دخل البدلة صحي
+      phones: v ɛ b aː n i l w aː w i l a m m ɛ l h aʊ w a d a x a l i l b a d l s ħ
+TOTAL dur 18.67 s | lines with vowel issues: 1 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8307.71it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7293.02it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، صحي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28566.60it/s]
+     take 1: bad=3 [('الوَعْي', ['dropped A']), ('البَدْلَة', ['extra vowel A']), ('صِحِي', ['I->A (unclear)'])] whisper=0.129 unheard=[] lively=12.3
+     take 2: bad=2 [('الهَوَا', ['A->O']), ('صِحِي', ['I->O (unclear)'])] whisper=0.129 unheard=[] lively=13.6
+     take 3: bad=1 [('صِحِي', ['I->U (unclear)'])] whisper=0.156 unheard=[] lively=13.5
+     take 4: bad=3 [('الهَوَا', ['A->O']), ('البَدْلَة', ['extra vowel A']), ('صِحِي', ['I->O (unclear)'])] whisper=0.156 unheard=[] lively=33.2
+     take 5: bad=1 [('صِحِي', ['I->O (unclear)'])] whisper=0.156 unheard=[] lively=12.4
+     take 6: bad=2 [('البَدْلَة', ['article il- not said (ال dropped)']), ('صِحِي', ['dropped I*'])] whisper=0.258 unheard=[] lively=14.3
+     take 7: bad=1 [('صِحِي', ['dropped I*'])] whisper=0.129 unheard=[] lively=12.4
+     take 8: bad=3 [('الهَوَا', ['A->O']), ('دَخَل', ['dropped A*']), ('صِحِي', ['I->A (unclear)'])] whisper=0.156 unheard=[] lively=12.9
+   => BEST bad=1 [(7, 'صِحِي', ['I->U (unclear)'])] whisper=0.156 (8 takes)  <-- CHECK
+      say: غَاب عَن الوعي، ولما الهوا دخل البَدْلَة، صِحِي!
+      heard: جاب عن الوعي ولما الهوى دخل البدلة صحي
+      phones: v a b aː n d a l w aː j w u l a m ʔ a l h aʊ w d a χ a l i l b a d l s uː ħ iː
+TOTAL dur 18.7 s | lines with vowel issues: 1 | worst whisper 0.156
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25603.74it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هخرج@0.00 | من@0.38 | السفينة@0.50 | كده@0.88 | من@1.12 | غير@1.30 | بدلة!@1.52
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.17 | زي@0.64 | ما@1.14 | بيقولوا@1.32 | في@1.72 | الأفلام.@1.80
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.36 | هموت؟!@1.02
+l3 cut 0.17s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.40 | كام@0.76 | لحظة@0.92 | بس@1.30 | وريقك@1.54 | هيغلي@2.19 | على@2.57 | لسانك.@2.69
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.64 | واحد@2.16 | خرج@2.52 | منها@2.78 | الهوا.@3.06
+l5 cut 0.31s flow=live nbad=1 pauses=0 | غاب@0.00 | عن@0.27 | الوعي@0.45 | ولما@0.70 | الهوا@1.26 | دخل@1.66 | البدلة،@1.94 | صحي!@2.34
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.16 | بيفور؟!@1.50

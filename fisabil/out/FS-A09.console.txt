@@ -1,42 +1,60 @@
   [FS-A09] line 6: slip-prone word 'آخر' (failed 67% of 88 takes) - consider rewording
 [FS-A09] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39814.29it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30376.89it/s]
 [FS-A09] re-voicing only lines [5]
   $ fisabil_vo.py FS-A09 8 5
-   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.22s
-   line 1 P: vowels OK | words 0.0 | lively 18.0 | 2.41s
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.04s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
    line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
    line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.74s
-   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.67s
-   line 5 P: vowels OK | words 0.131 | lively 16.9 | 3.35s
-   line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.25s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.75s
+   line 5 P: vowels [[7, 'صِحِي', ['I->U (unclear)']]] | words 0.129 | lively 14.2 | 3.4s
+   line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
+[FS-A09] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A09 8 5
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.04s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
+   line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
+   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.74s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.75s
+   line 5 P: vowels [[7, 'صِحِي', ['I->O (unclear)']]] | words 0.129 | lively 15.6 | 3.32s
+   line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
+[FS-A09] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A09 8 5
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.04s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
+   line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
+   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.74s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.75s
+   line 5 P: vowels OK | words 0.129 | lively 14.0 | 3.44s
+   line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
   $ fs_words.py FS-A09
-[FS-A09] lines [1, 5] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-A09 8 1,5
-   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.04s
-   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.81s
+[FS-A09] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A09 8 5
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
    line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
-   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.74s
-   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.75s
-   line 5 P: vowels [[7, 'فَاق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.158 | lively 15.0 | 3.27s
+   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.42s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.54s
+   line 5 P: vowels [[4, 'الهَوَا', ['A->O']]] | words 0.129 | lively 15.9 | 3.39s
    line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
 [FS-A09] lines [5] not clean yet -> another round
   $ fisabil_vo.py FS-A09 8 5
-   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.04s
-   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.81s
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
    line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
-   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.74s
-   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.75s
-   line 5 P: vowels [[6, 'البَدْلَة', ['article il- not said (ال dropped)']]] | words 0.131 | lively 13.0 | 3.43s
+   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.42s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.54s
+   line 5 P: vowels [[7, 'صِحِي', ['dropped I*']]] | words 0.129 | lively 15.2 | 3.41s
    line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
 [FS-A09] lines [5] not clean yet -> another round
   $ fisabil_vo.py FS-A09 8 5
-   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.04s
-   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.81s
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
    line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
-   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.74s
-   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.75s
-   line 5 P: vowels [[7, 'فَاق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.131 | lively 15.1 | 3.42s
+   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.42s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.54s
+   line 5 P: vowels [[7, 'صِحِي', ['I->U (unclear)']]] | words 0.156 | lively 13.5 | 3.44s
    line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
 [FS-A09] lines [5] not clean yet -> stop
   $ fs_words.py FS-A09
