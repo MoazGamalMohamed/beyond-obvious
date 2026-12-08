@@ -1,15 +1,26 @@
+  [FS-B30] line 3: slip-prone word 'مستحيل' (failed 62% of 42 takes) - consider rewording
 [FS-B30] check OK (6 lines)
-[FS-B30] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B30 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.122 | lively 25.9 | 2.28s
-   line 1 P: vowels OK | words 0.026 | lively 13.4 | 3.45s
-   line 2 P: vowels OK | words 0.137 | lively 17.2 | 3.7s
-   line 3 E: vowels OK | words 0.048 | lively 28.1 | 1.92s
-   line 4 P: vowels OK | words 0.148 | lively 14.0 | 2.88s
-   line 5 E: vowels OK | words 0.03 | lively 23.1 | 2.26s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40045.60it/s]
+   line 5: not heard ['نهار']
+[FS-B30] re-voicing only lines [5]
+  $ fisabil_vo.py FS-B30 8 5
+   line 0 E: vowels OK | words 0.154 | lively 13.4 | 2.34s
+   line 1 P: vowels OK | words 0.026 | lively 16.7 | 3.08s
+   line 2 P: vowels OK | words 0.0 | lively 15.3 | 3.69s
+   line 3 E: vowels OK | words 0.048 | lively 28.1 | 1.93s
+   line 4 P: vowels OK | words 0.148 | lively 14.0 | 2.62s
+   line 5 E: vowels [[5, 'صُغَيَّر', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.036 | lively 24.2 | 2.01s
+[FS-B30] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-B30 8 5
+   line 0 E: vowels OK | words 0.154 | lively 13.4 | 2.34s
+   line 1 P: vowels OK | words 0.026 | lively 16.7 | 3.08s
+   line 2 P: vowels OK | words 0.0 | lively 15.3 | 3.69s
+   line 3 E: vowels OK | words 0.048 | lively 28.1 | 1.93s
+   line 4 P: vowels OK | words 0.148 | lively 14.0 | 2.62s
+   line 5 E: vowels OK | words 0.036 | lively 16.8 | 2.08s
   $ fs_words.py FS-B30
   $ fs_story.py FS-B30 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/FS-B30.mp4
   $ fs_story.py FS-B30 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/cover.png
   $ fs_story.py FS-B30 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/qa_sheet.png
-[FS-B30] QA: 17.1s, -14.6 LUFS
-[FS-B30] done in 51.6 min
+[FS-B30] QA: 18.4s, -14.8 LUFS
+[FS-B30] done in 25.2 min
