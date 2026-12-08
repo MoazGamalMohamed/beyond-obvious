@@ -267,7 +267,196 @@ def shot_blood():
     co.data.dof.focus_distance = 5.0; co.data.dof.focus_object = None
 
 
-{"dna": shot_dna, "divide": shot_divide, "neurons": shot_neurons, "blood": shot_blood}[KIND]()
+def shot_eye():
+    """A human eye making saccades: fixations of ~0.2-0.5 s joined by ~60 ms jumps (motion blur on)."""
+    world((0.006, 0.006, 0.010), 0.5)
+    m = bpy.data.materials.new("eye"); m.use_nodes = True; nt = m.node_tree; nd = nt.nodes; ln = nt.links
+    b = nd.get("Principled BSDF")
+
+    def node(t, **kw):
+        n = nd.new(t)
+        for k, v in kw.items():
+            setattr(n, k, v)
+        return n
+
+    def math_(op, a, bb=None):
+        n = node("ShaderNodeMath", operation=op)
+        for i, v in enumerate((a, bb)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                ln.new(v, n.inputs[i])
+        return n.outputs[0]
+
+    tc = node("ShaderNodeTexCoord"); sp = node("ShaderNodeSeparateXYZ"); ln.new(tc.outputs["Object"], sp.inputs[0])
+    x, y, z = sp.outputs[0], sp.outputs[1], sp.outputs[2]
+    r = math_("SQRT", math_("ADD", math_("MULTIPLY", x, x), math_("MULTIPLY", z, z)))
+    front = math_("LESS_THAN", y, 0.0)
+    # radial iris fibres: fast variation around the pupil, slow along the radius
+    ux = math_("DIVIDE", x, math_("MAXIMUM", r, 1e-4)); uz = math_("DIVIDE", z, math_("MAXIMUM", r, 1e-4))
+    cv = node("ShaderNodeCombineXYZ")
+    ln.new(math_("MULTIPLY", ux, 26.0), cv.inputs[0]); ln.new(math_("MULTIPLY", uz, 26.0), cv.inputs[1])
+    ln.new(math_("MULTIPLY", r, 7.0), cv.inputs[2])
+    nz = node("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.0; nz.inputs["Detail"].default_value = 8.0
+    nz.inputs["Roughness"].default_value = 0.65; ln.new(cv.outputs[0], nz.inputs["Vector"])
+    ramp = node("ShaderNodeValToRGB"); ln.new(nz.outputs["Fac"], ramp.inputs[0])
+    el = ramp.color_ramp.elements
+    el[0].position = 0.35; el[0].color = (0.03, 0.10, 0.16, 1)
+    el[1].position = 0.70; el[1].color = (0.30, 0.55, 0.62, 1)
+    e2 = el.new(0.52); e2.color = (0.10, 0.28, 0.33, 1)
+    # warm collarette near the pupil and a dark limbal ring at the edge
+    coll = node("ShaderNodeMapRange"); ln.new(r, coll.inputs[0]); coll.inputs[1].default_value = 0.30; coll.inputs[2].default_value = 0.16
+    mixc = node("ShaderNodeMix", data_type="RGBA"); ln.new(coll.outputs[0], mixc.inputs[0])
+    ln.new(ramp.outputs[0], mixc.inputs[6]); mixc.inputs[7].default_value = (0.45, 0.30, 0.10, 1)
+    limb = node("ShaderNodeMapRange"); ln.new(r, limb.inputs[0]); limb.inputs[1].default_value = 0.33; limb.inputs[2].default_value = 0.42
+    mixl = node("ShaderNodeMix", data_type="RGBA"); ln.new(math_("MULTIPLY", limb.outputs[0], 0.85), mixl.inputs[0])
+    ln.new(mixc.outputs[2], mixl.inputs[6]); mixl.inputs[7].default_value = (0.01, 0.02, 0.03, 1)
+    # sclera: warm white with faint red veins toward the back
+    vn = node("ShaderNodeTexNoise"); vn.inputs["Scale"].default_value = 9.0; vn.inputs["Detail"].default_value = 10.0
+    vr = node("ShaderNodeValToRGB"); ln.new(vn.outputs["Fac"], vr.inputs[0])
+    vr.color_ramp.elements[0].position = 0.50; vr.color_ramp.elements[0].color = (0.74, 0.70, 0.68, 1)
+    vr.color_ramp.elements[1].position = 0.56; vr.color_ramp.elements[1].color = (0.60, 0.16, 0.14, 1)
+    back = node("ShaderNodeMapRange"); ln.new(r, back.inputs[0]); back.inputs[1].default_value = 0.55; back.inputs[2].default_value = 1.0
+    vein_w = math_("MAXIMUM", math_("MULTIPLY", back.outputs[0], 0.55), math_("SUBTRACT", 1.0, front))
+    mixv = node("ShaderNodeMix", data_type="RGBA"); ln.new(math_("MULTIPLY", vein_w, 0.9), mixv.inputs[0])
+    mixv.inputs[6].default_value = (0.78, 0.76, 0.74, 1); ln.new(vr.outputs[0], mixv.inputs[7])
+    iris_m = node("ShaderNodeMapRange"); ln.new(r, iris_m.inputs[0]); iris_m.inputs[1].default_value = 0.425; iris_m.inputs[2].default_value = 0.405
+    iris = math_("MULTIPLY", iris_m.outputs[0], front)
+    pup_m = node("ShaderNodeMapRange"); ln.new(r, pup_m.inputs[0]); pup_m.inputs[1].default_value = 0.165; pup_m.inputs[2].default_value = 0.15
+    pup = math_("MULTIPLY", pup_m.outputs[0], front)
+    mi = node("ShaderNodeMix", data_type="RGBA"); ln.new(iris, mi.inputs[0]); ln.new(mixv.outputs[2], mi.inputs[6]); ln.new(mixl.outputs[2], mi.inputs[7])
+    mp = node("ShaderNodeMix", data_type="RGBA"); ln.new(pup, mp.inputs[0]); ln.new(mi.outputs[2], mp.inputs[6]); mp.inputs[7].default_value = (0.004, 0.004, 0.005, 1)
+    ln.new(mp.outputs[2], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.35
+    for k, v in (("Coat Weight", 1.0), ("Coat Roughness", 0.03), ("Subsurface Weight", 0.08)):
+        try:
+            b.inputs[k].default_value = v
+        except Exception:
+            pass
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(0, 0, 0), segments=96, ring_count=48)
+    eye = bpy.context.active_object; bpy.ops.object.shade_smooth(); eye.data.materials.append(m)
+    eye.rotation_mode = "XYZ"
+    # cornea: a clear, slightly bulging cap that catches the window reflection
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.62, location=(0, -0.48, 0), segments=64, ring_count=32)
+    cor = bpy.context.active_object; bpy.ops.object.shade_smooth(); cor.parent = eye
+    mc = bpy.data.materials.new("cornea"); mc.use_nodes = True; ct = mc.node_tree
+    for n_ in list(ct.nodes):
+        if n_.type != "OUTPUT_MATERIAL":
+            ct.nodes.remove(n_)
+    fr = ct.nodes.new("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = 1.376
+    gl = ct.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.02
+    tr = ct.nodes.new("ShaderNodeBsdfTransparent"); mx = ct.nodes.new("ShaderNodeMixShader")
+    ct.links.new(fr.outputs[0], mx.inputs[0]); ct.links.new(tr.outputs[0], mx.inputs[1]); ct.links.new(gl.outputs[0], mx.inputs[2])
+    ct.links.new(mx.outputs[0], ct.nodes["Material Output"].inputs["Surface"])
+    try:
+        mc.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    cor.data.materials.append(mc)
+    # fixations (yaw, pitch in degrees, hold in s) joined by quick jumps
+    seq = [(0, 0, .45), (17, 5, .30), (-9, -3, .28), (21, -7, .34), (-16, 6, .26), (4, 9, .40), (-20, -4, .30),
+           (12, 2, .25), (-3, -8, .36), (19, 7, .30), (-14, 1, .33), (6, -5, .40), (-18, 8, .30), (0, 0, .5)]
+    f = 1
+    for i, (yaw, pitch, hold) in enumerate(seq):
+        rot = (math.radians(pitch), 0, math.radians(yaw))
+        eye.rotation_euler = rot; eye.keyframe_insert("rotation_euler", frame=f)
+        f2 = f + max(1, int(hold * FPS))
+        eye.rotation_euler = rot; eye.keyframe_insert("rotation_euler", frame=f2)
+        f = f2 + 2                                  # the jump itself: about 60 ms
+        if f > N:
+            break
+    light("AREA", (-2.2, -4.0, 2.4), 900, (1.0, 0.96, 0.9), size=1.6, rot=(math.radians(62), 0, math.radians(-28)))
+    light("AREA", (3.0, 2.5, 1.5), 500, (0.55, 0.7, 1.0), size=3, rot=(math.radians(-70), 0, math.radians(130)))
+    light("POINT", (1.5, -3.0, -1.5), 60, (1.0, 0.8, 0.7))
+    co, tgt = camera(lens=85, focus=tgt_dummy((0, -0.95, 0)), fstop=3.5)
+    key(co, "location", [(1, Vector((0.45, -9.0, 0.3))), (N, Vector((0.15, -7.6, 0.12)))])
+    key(tgt, "location", [(1, Vector((0, 0, 0))), (N, Vector((0, 0, 0)))])
+    sc.render.use_motion_blur = True
+    try:
+        sc.render.motion_blur_shutter = 0.9
+    except Exception:
+        pass
+
+
+def shot_retina():
+    """Glide over the back of the eye, from the fovea to the optic disc (the blind spot)."""
+    world((0.05, 0.008, 0.003), 0.4)
+    S = 34.0
+    bpy.ops.mesh.primitive_plane_add(size=S * 2, location=(0, 0, 0))
+    pl = bpy.context.active_object
+    m = bpy.data.materials.new("fundus"); m.use_nodes = True; nt = m.node_tree; nd = nt.nodes; ln = nt.links
+    for n_ in list(nd):
+        if n_.type != "OUTPUT_MATERIAL":
+            nd.remove(n_)
+    tc = nd.new("ShaderNodeTexCoord")
+    nz = nd.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.9; nz.inputs["Detail"].default_value = 9
+    ln.new(tc.outputs["Object"], nz.inputs["Vector"])
+    rp = nd.new("ShaderNodeValToRGB"); ln.new(nz.outputs["Fac"], rp.inputs[0])
+    rp.color_ramp.elements[0].color = (0.40, 0.035, 0.008, 1); rp.color_ramp.elements[1].color = (0.80, 0.16, 0.025, 1)
+    # darker fovea at the origin
+    gd = nd.new("ShaderNodeTexGradient"); gd.gradient_type = "SPHERICAL"
+    mp_ = nd.new("ShaderNodeMapping"); mp_.inputs["Scale"].default_value = (0.42, 0.42, 0.42)
+    ln.new(tc.outputs["Object"], mp_.inputs["Vector"]); ln.new(mp_.outputs[0], gd.inputs["Vector"])
+    mx = nd.new("ShaderNodeMix"); mx.data_type = "RGBA"; ln.new(gd.outputs["Fac"], mx.inputs[0])
+    ln.new(rp.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (0.12, 0.02, 0.01, 1)
+    mx.blend_type = "MULTIPLY"
+    em = nd.new("ShaderNodeEmission"); ln.new(mx.outputs[2], em.inputs["Color"]); em.inputs["Strength"].default_value = 0.9
+    bs = nd.new("ShaderNodeBsdfPrincipled"); ln.new(mx.outputs[2], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.45
+    ad = nd.new("ShaderNodeAddShader"); ln.new(em.outputs[0], ad.inputs[0]); ln.new(bs.outputs[0], ad.inputs[1])
+    ln.new(ad.outputs[0], nd["Material Output"].inputs["Surface"])
+    pl.data.materials.append(m)
+    # optic disc: pale, glowing, slightly domed with a cup
+    DX, DY = 7.0, 0.6
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(DX, DY, -0.2), segments=64, ring_count=32)
+    disc = bpy.context.active_object; disc.scale = (1.5, 1.6, 0.4); bpy.ops.object.shade_smooth()
+    disc.data.materials.append(mat("disc", (0.95, 0.62, 0.38), emit=(0.95, 0.60, 0.36), strength=0.75, rough=0.6))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.45, location=(DX + 0.15, DY, 0.0), segments=48, ring_count=24)
+    cup = bpy.context.active_object; cup.scale = (1.0, 1.1, 0.5); bpy.ops.object.shade_smooth()
+    cup.data.materials.append(mat("cup", (1.0, 0.88, 0.68), emit=(1.0, 0.86, 0.66), strength=1.3, rough=0.6))
+    # blood vessels: branching random walks out of the disc that arch around the fovea
+    art = mat("artery", (0.70, 0.07, 0.03), emit=(0.55, 0.05, 0.02), strength=0.35, rough=0.65, sss=0.3)
+    vei = mat("vein", (0.30, 0.015, 0.02), emit=(0.22, 0.01, 0.015), strength=0.25, rough=0.65, sss=0.3)
+
+    def grow(p, ang, rad, mm, depth, turn):
+        pts = [Vector((p[0], p[1], 0.02))]
+        for step in range(56 if depth == 0 else 22):
+            pos = pts[-1]
+            to_f = Vector((-pos.x, -pos.y, 0))
+            if to_f.length < 2.6:                       # vessels keep clear of the fovea
+                away = math.atan2(-to_f.y, -to_f.x); ang += 0.4 * math.sin(away - ang)
+            ang += turn + R.uniform(-0.16, 0.16)
+            nxt = pos + Vector((math.cos(ang), math.sin(ang), 0)) * (0.12 if (pos - Vector((DX, DY, 0))).length < 1.7 else 0.3)
+            if abs(nxt.x) > 16 or abs(nxt.y) > 16:
+                break
+            pts.append(Vector((nxt.x, nxt.y, 0.02)))
+            if depth < 2 and (nxt - Vector((DX, DY, 0))).length > 2.2 and R.random() < 0.05:
+                grow((nxt.x, nxt.y), ang + R.choice((-1, 1)) * R.uniform(0.5, 0.9), rad * 0.6, mm, depth + 1, turn * 0.5)
+        cu = bpy.data.curves.new("v", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = rad; cu.bevel_resolution = 3
+        spl = cu.splines.new("POLY"); spl.points.add(len(pts) - 1)
+        for i, q in enumerate(pts):
+            ex, ey = (q.x - DX) / 1.5, (q.y - DY) / 1.6
+            zz = -0.2 + 0.4 * math.sqrt(max(0.0, 1 - ex * ex - ey * ey)) if ex * ex + ey * ey < 1 else 0.0
+            spl.points[i].co = (q.x, q.y, max(0.0, zz) + rad * 0.3, 1); spl.points[i].radius = max(0.15, 1 - 0.85 * i / len(pts))
+        o = bpy.data.objects.new("v", cu); o.data.materials.append(mm); sc.collection.objects.link(o)
+
+    # superior and inferior arcades curve round toward the fovea; thinner nasal vessels head away
+    for a0, turn in ((1.75, 0.045), (-1.75, -0.045), (2.4, 0.03), (-2.4, -0.03), (0.35, 0.0)):
+        for mm, da, rr in ((art, 0.0, 0.06), (vei, 0.16, 0.078)):
+            grow((DX + 0.12 * math.cos(a0 + da), DY + 0.12 * math.sin(a0 + da)), a0 + da, rr * (0.7 if abs(a0) < 1 else 1), mm, 0, turn)
+
+    spot = light("SPOT", (0, 0, 0), 900, (1.0, 0.95, 0.85))
+    spot.data.spot_size = math.radians(70); spot.data.spot_blend = 0.6
+    co, tgt = camera(lens=32, focus=tgt_dummy((0, 0, 0)), fstop=2.4)
+    spot.parent = co
+    key(co, "location", [(1, Vector((-3.0, -2.6, 3.4))), (N, Vector((DX - 2.6, DY - 2.2, 2.6)))])
+    key(tgt, "location", [(1, Vector((0.6, 0.3, 0))), (N, Vector((DX, DY, 0)))])
+    co.data.dof.focus_object = tgt
+
+
+{"dna": shot_dna, "divide": shot_divide, "neurons": shot_neurons, "blood": shot_blood,
+ "eye": shot_eye, "retina": shot_retina}[KIND]()
 
 # ---------------------------------------------------------------- render
 eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
