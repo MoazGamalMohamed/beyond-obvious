@@ -8,7 +8,7 @@ _m, _c = music("Quirky_Dog")
 EP = dict(code="FS-A05", kind="لو", title="لو تهت في البحر وعطشت… تشرب منه ولا لأ؟ 🌊",
           hook="لو شربت مية البحر؟", music=_m, credit=_c, lines=lines(
     ("E", "تايهة في البحر وعطشانة… هشرب من البحر!"),
-    ("P", "لأ! مالحة أوي!"),
+    ("P", "لأ! ده ملح… مش مَيَّة!"),
     ("E", "إزاي؟ ما هي مَيَّة زي أي مَيَّة!"),
     ("P", "فيها ملح كتير… والكلية بتاخد مَيَّة من جسمِك عشان تشيله."),
     ("P", "يعني تشربي كباية… تخسري أكتر منها!"),
@@ -23,7 +23,7 @@ BEATS = [
          props=[P("1f3dd_fe0f", w=0, x=280, y=560, size=240, anim="bob"),
                 P("1f30a", w="هشرب", x=800, y=600, size=240, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f4a7", w=0, x=380, y=700, size=260, anim="pop"),
-         P("1f9c2", w="مالحة", x=760, y=700, size=280, anim="shake")], kick="أوي"),
+         P("1f9c2", w="ملح", x=760, y=700, size=280, anim="shake")], kick="مش"),
     dict(shot="react", who="E", mood="shock", sticker=("مية!", "مية"),
          props=[P("1f4a7", w="مية", x=820, y=560, size=200, anim="bob")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f9c2", w="ملح", x=330, y=650, size=280, anim="shake"),
