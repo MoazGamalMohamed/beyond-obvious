@@ -26,7 +26,8 @@ def queries(script=None):
     """(query, src) for every image the film uses (deduplicated, in order)."""
     out, seen = [], set()
     for d in (script or T.SCRIPT):
-        for q in shots(d):
+        extra = [d["vopt"]["img"]] if isinstance(d.get("vopt"), dict) and d["vopt"].get("img") else []
+        for q in shots(d) + extra:                     # vopt img: a photo a drawn scene uses (e.g. lf_vision.fovea)
             if q not in seen:
                 seen.add(q); out.append((q, d.get("src", "auto")))
     return out
