@@ -12,7 +12,7 @@ EP = dict(code="FS-B30", kind="ليه", title="الصوت اللي في الصد
     ("P", "الصَّدَفَة بتمسك الدوشة اللي حواليكي… وتكبرها."),
     ("E", "مستحيل! ده صوت موج بجد."),
     ("P", "جربي كوباية فاضية… هتسمعي نَفْس الموج."),
-    ("E", "يا نهار! الكوباية فيها بحر هي كمان!"),
+    ("E", "يعني كل كوباية… فيها بحر صغير؟!"),
 ))
 HEADER = "البحر في الصدفة؟"
 TAIL = 1.4
@@ -30,6 +30,6 @@ BEATS = [
     dict(shot="scene", bg="sky", who="P", props=[P("1f964", w="كوباية", x=380, y=720, size=280, anim="pop"),
          P("1f442", w="هتسمعي", x=780, y=720, size=240, anim="pulse")]),
     dict(shot="react", who="E", mood="shock", arms="cheer", bg="burst3", sticker=("فيها بحر!", "بحر"),
-         props=[P("1f964", w="الكوباية", x=820, y=560, size=220, anim="shake")], end_sfx="boing"),
+         props=[P("1f964", w="كوباية", x=820, y=560, size=220, anim="shake")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

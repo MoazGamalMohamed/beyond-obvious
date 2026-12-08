@@ -78,7 +78,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | وعديتني | وِعَدِّيتْنِي |  |
 | يِعْدِي | يِعْدِي | infects (subj.) |
 
-## Corrected against native Egyptian speech (20 words)
+## Corrected against native Egyptian speech (21 words)
 
 Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging Face `Rabe3/egyptian-arabic-tts-diacritized`).
 
@@ -92,6 +92,7 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 | بتنمو | بِتَنْمُو | بِتَنْمُو ×3, بِتَنْمُوّ ×1 |
 | بجناحات | بِجِنَاحَات |  |
 | بيرسم | بِيِرْسِم | بِيِرْسِمْ ×7, بِيرْسِمْ ×5 |
+| بَلَعْت | بَلَعْت | بَلَعْتْ ×3, بَلَعَتْ ×3 |
 | جناح | جِنَاح | جِنَاحْ ×14, جَنَاحْ ×4 |
 | جناحات | جِنَاحَات | جِنَاحَاتْ ×1 |
 | جناحها | جِنَاحْهَا | جِنَاحْهَا ×1 |
@@ -122,9 +123,9 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 ## Words that must always carry tashkeel (two meanings)
 
-الزهرة، الصدفة، المية، النفس، بتعدي، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
+الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
 
-## Construct state (iḍāfa): 48 pairs said with -it, 121 pairs kept -a
+## Construct state (iḍāfa): 48 pairs said with -it, 124 pairs kept -a
 
 Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حياة أجدادنا، خوذة حد، دودة الودن، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، سرعة النور، سرعة ضوافرك، سكة الدم، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية سنة، ناحية الشرق، نقطة مية، وربعمية كيلو
 
@@ -139,7 +140,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | Word | Target | Natives heard | Same as natives (waived) |
 |---|---|---|---|
 
-## Reviewed differences from the native corpus (78 words kept on purpose)
+## Reviewed differences from the native corpus (80 words kept on purpose)
 
 | Word | Why ours stays |
 |---|---|
@@ -155,6 +156,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | بتترسم | Egyptian bititrisim |
 | بتتقطع | form itʔaṭaʕ |
 | بتتكسر | Egyptian bititkisir |
+| بتعلي | transitive bitʕalli = turns up (the corpus's bitiʕla = rises is the intransitive verb) |
 | بتغرق | bitiɣraʔ = sinks |
 | بطنها | baṭnaha |
 | بعيد | Cairene biʕīd |
@@ -163,7 +165,6 @@ When the check rejects a word, real native speakers saying the same word are run
 | بقك | fem. -ik |
 | بقي | my mouth (buʔʔi) |
 | بقيت | biʔīt |
-| بلعت | Egyptian bilʕit |
 | بيتعدي | Egyptian biyitʕiddi |
 | بيعلى | yiʕla rises (not yiʕalli) |
 | بيقفل | biyʔaffil |
@@ -174,6 +175,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | تكون | tikūn |
 | جسمك | fem. -ik |
 | جنيه | Cairene ginēh |
+| جيبك | fem. -ik |
 | حر | ḥarr = heat (not ḥurr free) |
 | خلص | Egyptian xiliṣ |
 | دايناصور | dināṣōr |
@@ -200,6 +202,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | كانت | Egyptian kānit |
 | كريم | cream (ays krīm) |
 | لونها | lawwinha = colour it |
+| مخك | fem. -ik |
 | مرتين | Cairene marritēn |
 | مركب | boat |
 | معدي | muʕdi = contagious (the corpus's maʕaddi = passing is the other sense) |

@@ -7,9 +7,9 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-B36", kind="ليه", title="الشطة ولّعت بُقك؟ المية مش هتنفعك 🌶️", hook="الشطة ولعت بُقك؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "الشطة ولعت في بُقي! هات مَيَّة بسرعة!"),
+    ("E", "الشطة ولعت في بُقي! فين الكوباية؟!"),
     ("P", "استني! المَيَّة هتنشر الحرقان في بُقِك أكتر."),
-    ("P", "الشطة فيها مادة بتضحك على عصب الحرارة… فيحس إن فيه نار!"),
+    ("P", "والشطة فيها مادة بتلخبط عصب الحرارة… فيحس إن فيه نار!"),
     ("E", "طب أطفي النار دي إزاي؟!"),
     ("P", "اشربي لبن… هو اللي بيشيل الشطة بجد!"),
     ("E", "يبقى الكشري… لازم يتاكل مع كوباية لبن!"),
@@ -23,7 +23,7 @@ BEATS = [
          props=[P("1f336_fe0f", w=0, x=820, y=500, size=240, anim="shake"), P("1f525", w="بُقي", x=250, y=560, size=210, anim="pulse")]),
     dict(shot="scene", bg="burst", who="P", props=[P("1f4a7", w="المَيَّة", x=380, y=720, size=240, anim="drop"),
          P("1f975", w="الحرقان", x=780, y=720, size=250, anim="shake")], labels=[("هتنشره!", "هتنشر", 540, 380)]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1f336_fe0f", w="الشطة", x=360, y=720, size=260, anim="pop"),
+    dict(shot="scene", bg="sky", who="P", props=[P("1f336_fe0f", w="والشطة", x=360, y=720, size=260, anim="pop"),
          P("1f9e0", w="عصب", x=780, y=720, size=250, anim="pulse")], labels=[("نار وهمية!", "نار", 540, 380)]),
     dict(shot="react", who="E", mood="cry", bg="burst2", sticker=("أطفيها إزاي؟!", "أطفي"),
          props=[P("1f525", w="النار", x=820, y=560, size=220, anim="pulse")]),
