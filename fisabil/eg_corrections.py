@@ -152,4 +152,10 @@ ERRORS = [
      "القصيرة» (MSA q) dropped; B46 القديمة (MSA q) -> «مع السنين»; B48 drift at the start -> «يا خبر… بَلَعْت…»; A52 "
      "هتفرملي/ساعتها -> «تقفي في مكانك على طول»; A54 عيني -> «رمشة العين… أسرع منها»; A56 كإنها -> «زي ما تكون», "
      "الذرات -> spoken الزَّرَّات (Egyptian z)", "eps/FS_*, eg_lexicon.ALTS, eg_context"),
+    ("2026-12-08", "A10 «والجيب» said with a soft ج (j) instead of the Egyptian hard g (moaz)", "every ج-word must be "
+     "heard with g, as moaz says it (his reading decides loanwords like جاكيت); the vowel checker had dʒ and g in one "
+     "class, so it never saw it", "native_ref.jeem (shipped audio, nref3), native_ref.jeem_take (every take)"),
+    ("2026-12-08", "A10: a third voice (moaz): Mariam opened «بلية صغيرة…» at 0.69x her pitch for 0.64 s",
+     "low-pitch rule tightened to 0.72x for 0.5 s (the deepest long phrase in all 1577 voiced phrases; also A15 L0, "
+     "A16 L2)", "eg_voiceid vid3"),
 ]
