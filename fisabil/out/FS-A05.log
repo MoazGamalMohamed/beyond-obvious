@@ -976,3 +976,57 @@ l2 cut 0.00s flow=tight nbad=0 pauses=0 | إزاي؟@0.00 | ما@0.74 | هي@0.8
 l3 cut 0.00s flow=live nbad=0 pauses=0 | فيها@0.00 | ملح@0.29 | كتير@0.55 | والكلية@1.10 | بتاخد@2.00 | مَيَّة@2.46 | من@2.74 | جسمِك@2.90 | عشان@3.30 | تشيله.@3.56
 l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | تشربي@0.30 | كباية@0.64 | تخسري@1.36 | أكتر@1.80 | منها!@2.22
 l5 cut 0.00s flow=raw nbad=0 pauses=0 | بحر@0.00 | كامل@0.42 | قدامي@0.78 | وهموت@1.46 | من@1.70 | العطش؟!@1.84
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7174.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7022.02it/s]
+[1] P/Mohammed: لأ! مالحة أوي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23269.98it/s]
+     take 1: bad=0 [] whisper=0.467 unheard=[] lively=34.7
+     take 2: bad=0 [] whisper=0.467 unheard=[] lively=39.1
+     take 3: bad=0 [] whisper=0.467 unheard=[] lively=15.8
+     take 4: bad=1 [('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=15.3
+     take 5: bad=1 [('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=12.3
+     take 6: bad=0 [] whisper=0.467 unheard=[] lively=16.2
+     take 7: bad=0 [] whisper=0.467 unheard=[] lively=40.2
+     take 8: bad=0 [] whisper=0.467 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.467 (8 takes)  <-- CHECK
+      say: لَأ! مَالْحَة أَوِي!
+      heard: لا ملح قوي
+      phones: l a ʔ m a l ħ a ʔ a w i
+TOTAL dur 15.53 s | lines with vowel issues: 0 | worst whisper 0.467
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8437.62it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7116.75it/s]
+[1] P/Mohammed: لأ! مالحة أوي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39943.06it/s]
+     take 1: bad=1 [('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=13.2
+     take 2: bad=1 [('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=15.1
+     take 3: bad=0 [] whisper=0.467 unheard=[] lively=16.4
+     take 4: bad=0 [] whisper=0.467 unheard=[] lively=14.2
+     take 5: bad=1 [('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=13.1
+     take 6: bad=1 [('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=14.3
+     take 7: bad=2 [('مَالْحَة', ['extra vowel A']), ('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=20.4
+     take 8: bad=0 [] whisper=0.467 unheard=[] lively=17.7
+   => BEST bad=0 [] whisper=0.467 (8 takes)  <-- CHECK
+      say: لَأ! مالحة أَوِي!
+      heard: لا ملح قوي
+      phones: l a m a l ħ a ʔ a w i
+TOTAL dur 15.53 s | lines with vowel issues: 0 | worst whisper 0.467
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8347.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7174.54it/s]
+[1] P/Mohammed: لأ! مالحة أوي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31408.02it/s]
+     take 1: bad=0 [] whisper=0.467 unheard=[] lively=16.4
+     take 2: bad=1 [('أَوِي', ['dropped A'])] whisper=0.467 unheard=[] lively=14.4
+     take 3: bad=1 [('أَوِي', ['dropped A'])] whisper=0.083 unheard=[] lively=15.2
+     take 4: bad=0 [] whisper=0.467 unheard=[] lively=32.0
+     take 5: bad=0 [] whisper=0.467 unheard=[] lively=15.5
+     take 6: bad=0 [] whisper=0.467 unheard=[] lively=16.9
+     take 7: bad=0 [] whisper=0.467 unheard=[] lively=18.0
+     take 8: bad=1 [('أَوِي', ['dropped A'])] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.467 (8 takes)  <-- CHECK
+      say: لَأ! مَالْحَة أَوِي!
+      heard: لا ملح قوي
+      phones: l a m a l ħ a ʔ a w i
+TOTAL dur 15.54 s | lines with vowel issues: 0 | worst whisper 0.467
