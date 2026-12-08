@@ -83,3 +83,39 @@ l5 cut 0.22s flow=tight nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | 
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | السكر@0.35 | بريء@0.71 | والحفلة@1.05 | هي@1.43 | السبب!@1.59
 [FS/FS-B15] 21.22s 1273 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/FS-B15.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25589.74it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.26 | للولاد@0.54 | هيتنططوا!@1.06
+l1 cut 0.07s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.27 | أشهر@0.37 | الخرافات.@0.89
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | في@0.00 | التجارب@0.36 | العيال@1.22 | والأهالي@2.04 | مش@2.54 | عارفين@2.70 | مين@3.18 | خد@3.36 | سكر.@3.54
+l3 cut 0.04s flow=live nbad=0 pauses=0 | والنتيجة؟@0.00 | مفيش@0.79 | فرق@1.41 | في@1.67 | النشاط.@1.75
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.21 | شايفاهم@0.41 | بيتنططوا؟@0.81
+l5 cut 0.00s flow=edges nbad=0 pauses=1 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.71 | إن@1.17 | العيال@1.41 | خدت@1.79 | سكر@2.11 | فبيشوفوهم@2.51 | أشقى.@3.75
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | السكر@0.35 | بريء@0.71 | والحفلة@1.13 | هي@1.51 | السبب!@1.67
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5540.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 391/527 [00:00<00:00, 3908.16it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4873.87it/s]
+[5] P/Mohammed: عشان الأهالي فاكرين إن العيال خدت سكر… فبيشوفوهم أشقى.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18763.69it/s]
+     take 1: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=1 [('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.6
+     take 3: bad=3 [('عَشَان', ['dropped A']), ('الأَهَالِي', ['dropped A']), ('العِيَال', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=15.0
+     take 4: bad=2 [('العِيَال', ['I->A (unclear)']), ('فَبِيْشُوفُوهُم', ['dropped U'])] whisper=0.019 unheard=[] lively=15.1
+     take 5: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.0
+     take 6: bad=2 [('العِيَال', ['I->A (unclear)']), ('أَشْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.0
+     take 7: bad=0 [] whisper=0.019 unheard=[] lively=15.3
+     take 8: bad=2 [('الأَهَالِي', ['article il- not said (ال dropped)']), ('العِيَال', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.3
+   => BEST bad=0 [] whisper=0.019 (8 takes)
+      say: عَشَان الأَهَالِي فاكرين إِنّ العيال خَدِت سكر، فَبِيْشُوفُوهُم أَشْءَى.
+      heard: عشان الاهالي فاكرين ان العيال خدت سكر فبيشوفوهم اشأة
+      phones: a ʃ ɛ n ə l ɛ h ɛ l iː f ɛ k r iː n ɪ n d ə l ɛ j ɛ l x ɛ d ɪ t s ʊ k ɔ r f ɛ b iː ʃ uː f uː h ʊ m ɛ ʃ ɛ
+TOTAL dur 18.69 s | lines with vowel issues: 0 | worst whisper 0.095
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17542.12it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بلاش@0.00 | سكر@0.26 | للولاد@0.54 | هيتنططوا!@1.06
+l1 cut 0.07s flow=live nbad=0 pauses=0 | دي@0.00 | من@0.27 | أشهر@0.37 | الخرافات.@0.89
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | في@0.00 | التجارب@0.36 | العيال@1.22 | والأهالي@2.04 | مش@2.54 | عارفين@2.70 | مين@3.18 | خد@3.36 | سكر.@3.54
+l3 cut 0.04s flow=live nbad=0 pauses=0 | والنتيجة؟@0.00 | مفيش@0.79 | فرق@1.41 | في@1.67 | النشاط.@1.75
+l4 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | ليه@0.21 | شايفاهم@0.41 | بيتنططوا؟@0.81
+l5 cut 0.41s flow=tight nbad=0 pauses=0 | عشان@0.00 | الأهالي@0.31 | فاكرين@0.69 | إن@1.03 | العيال@1.23 | خدت@1.59 | سكر@1.95 | فبيشوفوهم@2.35 | أشقى.@3.28
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | السكر@0.35 | بريء@0.71 | والحفلة@1.13 | هي@1.51 | السبب!@1.67
+[FS/FS-B15] 20.87s 1252 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/FS-B15.mp4

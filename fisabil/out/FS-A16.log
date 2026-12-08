@@ -230,3 +230,79 @@ l4 cut 0.46s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.36 | الشمس@
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.85 | بالشكل@1.29 | ده؟!@1.59
 [FS/FS-A16] 19.93s 1195 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8269.97it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7433.11it/s]
+[1] P/Mohammed: حباية رمل صغيرة… بعيدة عنها حوالي عشرة متر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24322.12it/s]
+     take 1: bad=3 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.29 vs moaz 1.72)']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('مِتْر', ['extra vowel U'])] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=4 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.29 vs moaz 1.72)']), ('بِعِيدَة', ['extra vowel A']), ('عَنْهَا', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=12.2
+     take 3: bad=1 [('صُغَيَّرَة', ['dropped A*'])] whisper=0.210 unheard=['حبايه'] lively=11.8
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=12.2
+     take 5: bad=1 [('بِعِيدَة', ['A->I'])] whisper=0.210 unheard=['حبايه'] lively=13.4
+     take 6: bad=3 [('حَبَّايِت', ['dropped A']), ('بِعِيدَة', ['dropped I*']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.210 unheard=['حبايه'] lively=14.0
+     take 7: bad=4 [('صُغَيَّرَة', ['A->U']), ('بِعِيدَة', ['dropped I*']), ('عَنْهَا', ['dropped A']), ('عَشَرَة', ['A->U', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=10.9
+     take 8: bad=3 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.28 vs moaz 1.72)']), ('عَنْهَا', ['dropped A']), ('عَشَرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=12.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: حَبْبَايِت رمل صُغَيَّرَة، بعيدة عَنْهَا حَوَالِي عَشَرَة مِتْر.
+      heard: حباية رمل صغيرة بعيدة عنها حوالي عشرة متر
+      phones: ħ a b eː j i t r o m l u s uː ɣ ɑ j o r ɑ b a iː d a a n h a ħ a w e l j a ʔ a ʃ ɑ r ɑ m i t r
+[2] E/Mariam: حباية رمل؟! طب والنجم اللي جنبنا؟
+     take 1: bad=1 [('voice', ["voice drift 0.25-0.66 s at 132 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['رمل'] lively=18.2
+     take 2: bad=1 [('وِالنَّجْم', ['dropped A'])] whisper=0.000 unheard=[] lively=12.3
+     take 3: bad=0 [] whisper=0.476 unheard=['حبايه'] lively=24.3
+     take 4: bad=2 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.33 vs moaz 2.06)']), ('voice', ["voice drift 0.24-0.62 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['رمل'] lively=28.8
+     take 5: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=22.2
+     take 6: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=23.0
+     take 7: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=18.0
+     take 8: bad=1 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.34 vs moaz 2.06)'])] whisper=0.034 unheard=[] lively=24.2
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: حَبْبَايِت رَمْل؟ طب والنجم اللي جَنْبِنَا؟
+      heard: حبيت رامل طب والنجم اللي جنبنا
+      phones: ħ a b b aɪ t r ɔ m t a b u n n i ɡ m i l i ɡ a m b i n a
+TOTAL dur 17.18 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8282.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7285.19it/s]
+[2] E/Mariam: حباية رمل؟! طب والنجم اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29159.11it/s]
+     take 1: bad=0 [] whisper=0.238 unheard=['حبايه'] lively=13.9
+     take 2: bad=2 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.33 vs moaz 2.06)']), ('voice', ["voice drift 0.19-0.65 s at 113 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['رمل'] lively=26.5
+     take 3: bad=0 [] whisper=0.272 unheard=['رمل'] lively=15.1
+     take 4: bad=3 [('حَبَّايِت', ['dropped A']), ('رَمْل', ['dropped A*']), ('جَنْبِنَا', ['dropped I'])] whisper=0.238 unheard=[] lively=28.0
+     take 5: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=21.1
+     take 6: bad=1 [('voice', ["voice drift 0.25-0.66 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.238 unheard=['حبايه', 'رمل'] lively=20.4
+     take 7: bad=2 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.34 vs moaz 2.06)']), ('voice', ["voice drift 0.23-0.65 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=30.2
+     take 8: bad=2 [('حَبَّايِت', ['dropped A', 'shadda not held (doubled consonant said single) (0.62 vs moaz 2.06)']), ('voice', ["voice drift 0.18-0.61 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.445 unheard=['حبايه', 'رمل'] lively=22.4
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: حَبْبَايِت رمل؟ طَب وِالنَّجْم اللِّي جنبنا؟
+      heard: حبيت رمل طب والنجم اللي جنبنا؟
+      phones: ħ a b aɪ t ɹ a m l t a b u n n a d m i l l i ɡ a m b e n a
+TOTAL dur 17.16 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8075.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7370.77it/s]
+[2] E/Mariam: حباية رمل؟! طب والنجم اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44635.93it/s]
+     take 1: bad=0 [] whisper=0.479 unheard=['حبايه', 'رمل'] lively=21.8
+     take 2: bad=1 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.32 vs moaz 2.06)'])] whisper=0.034 unheard=[] lively=15.8
+     take 3: bad=2 [('حَبَّايِت', ['dropped A']), ('voice', ["voice drift 0.23-0.79 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حبايه'] lively=23.0
+     take 4: bad=2 [('حَبَّايِت', ['dropped A']), ('voice', ["voice drift 0.25-0.70 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حبايه'] lively=15.4
+     take 5: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=17.1
+     take 6: bad=1 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.36 vs moaz 2.06)'])] whisper=0.445 unheard=['حبايه', 'رمل'] lively=20.9
+     take 7: bad=0 [] whisper=0.307 unheard=['رمل'] lively=31.7
+     take 8: bad=0 [] whisper=0.034 unheard=[] lively=23.1
+   => BEST bad=0 [] whisper=0.034 (8 takes)
+      say: حَبْبَايِت رمل؟ طَب وِالنَّجْم اللِّي جَنْبِنَا؟
+      heard: حباية رامل؟ طب والنجم اللي جنبنا
+      phones: a b a t r ɔ m t a b u n n a k m e l i ɡ a m b e n a
+TOTAL dur 17.18 s | lines with vowel issues: 0 | worst whisper 0.171
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21285.53it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الشمس@0.22 | برتقانة@0.58 | كوكبنا@1.10 | يبقى@1.60 | إيه؟@1.84
+l1 cut 0.00s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل@0.54 | صغيرة@0.78 | بعيدة@1.44 | عنها@1.96 | حوالي@2.26 | عشرة@2.70 | متر.@3.00
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | حباية@0.00 | رمل؟!@0.42 | طب@0.98 | والنجم@1.14 | اللي@1.52 | جنبنا؟@1.66
+l3 cut 0.13s flow=tight nbad=0 pauses=0 | برتقانة@0.00 | تانية@0.86 | على@1.16 | بعد@1.47 | أكتر@1.75 | من@2.17 | ألفين@2.29 | كيلو.@2.61
+l4 cut 0.63s flow=tight nbad=0 pauses=0 | يعني@0.00 | لو@0.36 | الشمس@0.48 | في@0.88 | مصر@1.00 | النجم@1.36 | اللي@1.93 | جنبها@2.09 | هيكون@2.47 | في@2.83 | ألمانيا!@2.95
+l5 cut 0.13s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.82 | بالشكل@1.13 | ده؟!@1.43
+[FS/FS-A16] 19.06s 1143 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4

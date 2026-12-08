@@ -652,3 +652,79 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: رجليك بتتشد أكتر من رأسك بكتير والطول والطول
       phones: r i ɡ l i ɡ b i t i tʃ ɛ d d a a k t a r m i n r o s a k b i k t iː r v u t uː l u t uː l
 TOTAL dur 18.58 s | lines with vowel issues: 2 | worst whisper 0.183
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12495.88it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12679.90it/s]
+[1] P/Mohammed: قبل ما تدخل… هتطول زي المكرونة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44916.65it/s]
+     take 1: bad=1 [('قَبْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['هتطول'] lively=25.2
+     take 2: bad=1 [('هَتْطُول', ['extra vowel A'])] whisper=0.069 unheard=[] lively=12.6
+     take 3: bad=0 [] whisper=0.210 unheard=['هتطول'] lively=14.6
+     take 4: bad=0 [] whisper=0.210 unheard=['هتطول'] lively=16.7
+     take 5: bad=0 [] whisper=0.210 unheard=['هتطول'] lively=16.5
+     take 6: bad=0 [] whisper=0.338 unheard=['هتطول'] lively=15.8
+     take 7: bad=0 [] whisper=0.338 unheard=['هتطول'] lively=14.5
+     take 8: bad=0 [] whisper=0.210 unheard=['هتطول'] lively=17.1
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: قبل مَا تدخل، هَتْطُول زي المَكَرُونَة.
+      heard: قبل ما تدخل حطول زي المكارونة
+      phones: a b l e m ɛ t e t χ u l h a t uː l z a j i l m a k a r uː n a
+[2] P/Mohammed: الجاذبية بتسحب رجليك أكتر من راسك بكتير… وتطول وتطول!
+     take 1: bad=1 [('مِن', ['dropped I'])] whisper=0.173 unheard=[] lively=20.1
+     take 2: bad=1 [('مِن', ['I->A (unclear)'])] whisper=0.173 unheard=[] lively=15.2
+     take 3: bad=1 [('رَاسَك', ['dropped A*'])] whisper=0.173 unheard=[] lively=18.1
+     take 4: bad=1 [('مِن', ['dropped I'])] whisper=0.173 unheard=[] lively=16.3
+     take 5: bad=0 [] whisper=0.193 unheard=[] lively=14.6
+     take 6: bad=1 [('رَاسَك', ['-ak heard as -ik (gender)'])] whisper=0.173 unheard=[] lively=16.7
+     take 7: bad=1 [('مِن', ['I->A (unclear)'])] whisper=0.173 unheard=[] lively=18.3
+     take 8: bad=2 [('مِن', ['dropped I']), ('رَاسَك', ['dropped A*'])] whisper=0.173 unheard=[] lively=16.6
+   => BEST bad=0 [] whisper=0.193 (8 takes)
+      say: الجَاذْبِيَّة بِتِسْحَب رِجْلِيك أَكْتَر مِن راسك بكتير، وِتْطُول وِتْطُول!
+      heard: الجذبية بتسحب رجليك أكتر من راسك كتير والطول والطول
+      phones: ɪ l ɡ ɛ s b eː j a b ə t ɛ s h a b r ɪ ɡ l iː k a k t ɔ r m ə n r ɔ s ə ɡ ɡ t iː r ʊ t uː l w u t uː l
+TOTAL dur 19.48 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 17120.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13222.30it/s]
+[1] P/Mohammed: قبل ما تدخل… هتطول زي المكرونة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35316.95it/s]
+     take 1: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('هَتْطُول', ['said light (1.31 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['هتطول'] lively=13.7
+     take 2: bad=1 [('هَتْطُول', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.034 unheard=[] lively=37.0
+     take 3: bad=1 [('تِدْخُل', ['I->E'])] whisper=0.338 unheard=['هتطول'] lively=15.3
+     take 4: bad=1 [('تِدْخُل', ['extra vowel A'])] whisper=0.272 unheard=['هتطول'] lively=16.4
+     take 5: bad=0 [] whisper=0.210 unheard=['هتطول'] lively=15.0
+     take 6: bad=1 [('تِدْخُل', ['I->E'])] whisper=0.210 unheard=['هتطول'] lively=13.9
+     take 7: bad=1 [('تِدْخُل', ['extra vowel A'])] whisper=0.210 unheard=['هتطول'] lively=15.2
+     take 8: bad=0 [] whisper=0.210 unheard=['هتطول'] lively=14.1
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: قبل مَا تدخل، هَتْطُول زي المَكَرُونَة.
+      heard: قبل ما تدخل هالطول زي المكارونة
+      phones: a b l i m a t ɪ t x u l h a t uː l z ɛ l m a k a r uː n ə
+TOTAL dur 19.39 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14623.74it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12575.44it/s]
+[1] P/Mohammed: قبل ما تدخل… هتطول زي المكرونة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 55701.60it/s]
+     take 1: bad=1 [('قَبْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['هتطول'] lively=14.0
+     take 2: bad=1 [('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['هتطول'] lively=14.0
+     take 3: bad=1 [('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.338 unheard=['هتطول'] lively=14.6
+     take 4: bad=0 [] whisper=0.069 unheard=[] lively=18.4
+     take 5: bad=0 [] whisper=0.210 unheard=['هتطول'] lively=12.9
+     take 6: bad=0 [] whisper=0.338 unheard=['هتطول'] lively=17.2
+     take 7: bad=1 [('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['هتطول'] lively=13.7
+     take 8: bad=0 [] whisper=0.372 unheard=['هتطول'] lively=15.9
+   => BEST bad=0 [] whisper=0.069 (8 takes)
+      say: قبل مَا تِدْخُل، هتطول زَيّ المَكَرُونَة.
+      heard: قبل ما تدخل هطول زي المكارونة
+      phones: a b l i m ɛ t i t x u l h a t uː l z a j i l m a k a r uː n
+TOTAL dur 19.3 s | lines with vowel issues: 0 | worst whisper 0.193
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27960.71it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | نطيت@0.22 | في@0.58 | الحفرة@0.68 | السودا@1.02 | دي@1.40 | هيجرالي@1.56 | إيه؟@2.20
+l1 cut 0.18s flow=live nbad=0 pauses=0 | قبل@0.00 | ما@0.22 | تدخل@0.34 | هتطول@0.67 | زي@1.19 | المكرونة.@1.39
+l2 cut 0.64s flow=live nbad=0 pauses=0 | الجاذبية@0.00 | بتسحب@0.60 | رجليك@1.08 | أكتر@1.48 | من@1.78 | راسك@1.92 | بكتير@2.22 | وتطول@2.62 | وتطول!@3.06
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | واللي@0.27 | واقف@0.59 | برّه@0.83 | هيشوف@1.11 | إيه؟@1.51
+l4 cut 0.42s flow=tight nbad=0 pauses=0 | هيشوف@0.00 | اللي@0.38 | وقع@0.66 | بيهدّي@0.96 | ويبهت@1.38 | عند@1.80 | الحافة@1.98 | ومش@2.52 | هيعدّيها@2.92 | أبدًا.@3.52
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هفضل@0.36 | واقفة@0.74 | على@1.12 | الباب@1.22 | زي@1.60 | الضيف@1.84 | اللي@2.10 | مش@2.30 | عايز@2.44 | يمشي!@2.74
+[FS/FS-A07] 20.29s 1217 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/FS-A07.mp4

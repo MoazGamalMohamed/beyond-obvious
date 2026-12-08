@@ -139,4 +139,8 @@ ERRORS = [
      "هِيْيَ / وِهِيْيَ offered to the voice", "eg_lexicon.ALTS, eg_timing"),
     ("2026-12-08", "January native pass: B26 «لفت» (laffit) and B34 «وهو» (wi-huwwa) said with a single consonant",
      "doubled-letter spellings لَفْفِت / هُوْوَ / وِهُوْوَ offered to the voice", "eg_lexicon.ALTS, eg_timing"),
+    ("2026-12-08", "B18 L4 «قارن… فرق»: the voice said MSA q in every take", "reworded to «ولما بص على الإيدين "
+     "الاتنين… كانوا زي بعض بالظبط.» (every word in moaz's reading)", "eps/FS_B18"),
+    ("2026-12-08", "B26 «لفّت» held single even with the doubled spelling; A28 «كُلّ ليلة» said kulli",
+     "B26 -> «رجلي بتلف بالعكس!»; A28 -> «يا سلام! هصوره على طول.» (words from moaz's reading)", "eps/FS_B26, FS_A28"),
 ]
