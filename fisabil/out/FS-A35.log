@@ -1,75 +1,98 @@
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10036.83it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5388.07it/s]
-[0] E/Mariam: حبات الرمل في الدنيا أكتر من أي حاجة!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37379.09it/s]
-     take 1: bad=1 [('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.6
-     take 2: bad=2 [('الرَّمْل', ['extra vowel A']), ('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=21.1
-     take 3: bad=1 [('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.4
-     take 4: bad=1 [('فِي', ['interdental th/dh (not Egyptian)'])] whisper=0.028 unheard=[] lively=17.9
-     take 5: bad=3 [('الرَّمْل', ['extra vowel A', 'extra vowel A']), ('الدُّنْيَا', ['U->I (unclear)']), ('أَيّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.7
-     take 6: bad=1 [('أَيّ', ['extra vowel A'])] whisper=0.028 unheard=[] lively=20.4
-     take 7: bad=0 [] whisper=0.000 unheard=[] lively=17.3
-     take 8: bad=0 [] whisper=0.000 unheard=[] lively=15.7
-   => BEST bad=0 [] whisper=0.0 (8 takes)
-      say: حَبَّات الرمل فِي الدُّنْيَا أكتر مِن أي حَاجَة!
-      heard: حبات الرمل في الدنيا أكتر من أي حاجة
-      phones: h a b ɛ t ə r ɔ m l ə f ø d d ʊ n j a ɔ k t ɔ r m ə n aɪ j a h eː ɡ a
-[1] P/Mohammed: رمل كل الشطوط والصحاري… عدد ضخم أوي.
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.9
-     take 2: bad=0 [] whisper=0.241 unheard=[] lively=15.9
-     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.4
-   => BEST bad=0 [] whisper=0.0 (3 takes)
-      say: رَمْل كُلّ الشُّطُوط وِالصَّحَارِي. عَدَد ضَخْم أَوِي.
-      heard: رمل كل الشطوط والصحاري عدد ضخم قوي
-      phones: r ɔ m l ə k u n l u ʃ uː t uː t uː s a h ɔ r i a d a d a x m e a w i
-[2] P/Mohammed: بس النجوم اللي في الكون… أكتر منه بكتير!
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=12.2
-     take 2: bad=0 [] whisper=0.000 unheard=[] lively=18.0
-   => BEST bad=0 [] whisper=0.0 (2 takes)
-      say: بَسّ النُّجُوم اللِّي فِي الكُون. أَكْتَر مِنُّه بِكْتِير!
-      heard: بس النجوم اللي في الكون أكتر منه بكتير
-      phones: b a s s i n u ɡ u m i l l iː f i l k uː n a k t a r m ɪ n n ʊ b i k t iː r
-[3] E/Mariam: أكتر من الرمل؟! أنا مش مصدقة!
-     take 1: bad=1 [('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=23.1
-     take 2: bad=2 [('الرَّمْل', ['A->U']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.038 unheard=[] lively=19.2
-     take 3: bad=3 [('مِن', ['dropped I']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=14.4
-     take 4: bad=1 [('مِصَدَّقَة', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=26.3
-     take 5: bad=2 [('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped A*'])] whisper=0.038 unheard=[] lively=28.1
-     take 6: bad=1 [('مِصَدَّقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.5
-     take 7: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=22.0
-     take 8: bad=0 [] whisper=0.038 unheard=[] lively=16.7
-   => BEST bad=0 [] whisper=0.038 (8 takes)
-      say: أكتر مِن الرَّمْل؟ أَنَا مِش مِصَدَّقَة!
-      heard: أكثر من الرمل أنا مش مصدقة
-      phones: ɑ k t ɑ r m i n ə r r ɑ m ʔ a n a m i ʃ m ə s a d d a ʔ
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 647.63it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   5%|▍         | 15/313 [00:00<00:02, 148.67it/s]Loading weights:  23%|██▎       | 73/313 [00:00<00:00, 389.60it/s]Loading weights:  44%|████▍     | 138/313 [00:00<00:00, 486.22it/s]Loading weights:  64%|██████▍   | 201/313 [00:00<00:00, 529.04it/s]Loading weights:  87%|████████▋ | 271/313 [00:00<00:00, 586.46it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 532.87it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 720.71it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 808.62it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 921.34it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 908.84it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  35%|███▌      | 187/527 [00:00<00:00, 1847.96it/s]Loading weights:  71%|███████   | 372/527 [00:00<00:00, 1384.18it/s]Loading weights:  98%|█████████▊| 518/527 [00:00<00:00, 1337.20it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1396.76it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 596.86it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 751.35it/s]
 [4] P/Mohammed: لكل حباية رمل على الأرض… فيه نجوم بالآلاف!
-     take 1: bad=3 [('لِكُلّ', ['I->A (unclear)']), ('عَلَى', ['extra vowel A']), ('نُجُوم', ['dropped U'])] whisper=0.050 unheard=[] lively=13.8
-     take 2: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.000 unheard=[] lively=19.5
-     take 3: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.000 unheard=[] lively=16.7
-     take 4: bad=3 [('لِكُلّ', ['dropped I']), ('رَمْل', ['A->U']), ('نُجُوم', ['dropped U'])] whisper=0.050 unheard=[] lively=19.5
-     take 5: bad=0 [] whisper=0.025 unheard=[] lively=24.5
-     take 6: bad=0 [] whisper=0.000 unheard=[] lively=17.1
-   => BEST bad=0 [] whisper=0.025 (6 takes)
-      say: لِكُلّ حَبَّايَة رمل عَلَى الأَرْض. فيه نُجُوم بالآلاف!
-      heard: لكل حباية رمل على الأرض في نجوم بالألاف
-      phones: l i k u l l a h a b aɪ r ɔ m l a l a l ɔ r d f iː n u ɡ uː m b i l ɛ n eː f
-[5] E/Mariam: طب أنا عندي رملة في الجزمة… يعني معايا كام نجمة؟
-     take 1: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.022 unheard=[] lively=15.4
-     take 2: bad=1 [('مَعَايَا', ['dropped A'])] whisper=0.022 unheard=[] lively=14.2
-     take 3: bad=0 [] whisper=0.022 unheard=[] lively=18.0
-     take 4: bad=0 [] whisper=0.022 unheard=[] lively=13.9
-   => BEST bad=0 [] whisper=0.022 (4 takes)
-      say: طَب أَنَا عَنْدِي رَمْلَة فِي الجَزْمَة. يعني مَعَايَا كام نِجْمَة؟
-      heard: طب أنا عندي رملة في الجزمة يعني معايا كم نجمة؟
-      phones: t ɔ b a n ɛ r a n d iː r ɔ m l a f iː ɡ a z m j a n iː m a a k a m n eː ɡ m ə
-TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.038
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16520.98it/s]
-l0 cut 0.00s flow=live nbad=0 pauses=0 | حبات@0.00 | الرمل@0.34 | في@0.60 | الدنيا@0.74 | أكتر@1.12 | من@1.44 | أي@1.56 | حاجة!@1.72
-l1 cut 0.00s flow=tight nbad=0 pauses=0 | رمل@0.00 | كل@0.24 | الشطوط@0.46 | والصحاري@0.94 | عدد@1.56 | ضخم@1.90 | أوي.@2.26
-l2 cut 0.19s flow=live nbad=0 pauses=0 | بس@0.00 | النجوم@0.24 | اللي@0.64 | في@0.98 | الكون@0.98 | أكتر@1.38 | منه@2.03 | بكتير!@2.27
-l3 cut 0.00s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.26 | الرمل؟!@0.44 | أنا@0.76 | مش@0.96 | مصدقة!@1.16
-l4 cut 0.04s flow=live nbad=0 pauses=0 | لكل@0.00 | حباية@0.39 | رمل@0.85 | على@1.09 | الأرض@1.29 | فيه@1.65 | نجوم@2.05 | بالآلاف!@2.39
-l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.18 | عندي@0.36 | رملة@0.64 | في@0.94 | الجزمة@1.04 | يعني@1.42 | معايا@1.86 | كام@2.16 | نجمة؟@2.36
-[FS/FS-A35] 18.01s 1080 frames @60
-OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A35/FS-A35.mp4
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1057.34it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7834.36it/s]
+     take 1: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.025 unheard=[] lively=17.3
+     take 2: bad=1 [('لِكُلّ', ['dropped I'])] whisper=0.025 unheard=[] lively=21.9
+     take 3: bad=0 [] whisper=0.025 unheard=[] lively=22.5
+     take 4: bad=0 [] whisper=0.025 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.025 (4 takes)
+      say: لِكُلّ حبايت رَمْل عَلَى الأَرْض. فِيه نُجُوم بِالآلَاف!
+      heard: لكل حباية رملة على الأرض فيه نجوم بالألاف؟
+      phones: l e k u l l a ħ a v aɪ t r o m l aː l a l o r d f iː n u ɡ u m b i l ʔ e l e f
+TOTAL dur 16.24 s | lines with vowel issues: 0 | worst whisper 0.038
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 587.09it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10675.09it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حبات@0.00 | الرمل@0.34 | في@0.60 | الدنيا@0.74 | أكتر@1.12 | من@1.44 | أي@1.56 | حاجة!@1.74
+l1 cut 0.00s flow=live nbad=0 pauses=0 | رمل@0.00 | كل@0.24 | الشطوط@0.46 | والصحاري@0.94 | عدد@1.77 | ضخم@2.11 | أوي.@2.47
+l2 cut 0.17s flow=live nbad=0 pauses=0 | بس@0.00 | النجوم@0.24 | اللي@0.64 | في@0.98 | الكون@0.98 | أكتر@1.53 | منه@2.22 | بكتير!@2.46
+l3 cut 0.00s flow=live nbad=1 pauses=0 | أكتر@0.00 | من@0.26 | الرمل؟!@0.42 | أنا@0.95 | مش@1.15 | مصدقة!@1.35
+l4 cut 0.05s flow=live nbad=0 pauses=0 | لكل@0.00 | حباية@0.38 | رمل@0.78 | على@1.12 | الأرض@1.26 | فيه@1.78 | نجوم@2.27 | بالآلاف!@2.53
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.18 | عندي@0.36 | رملة@0.64 | في@0.94 | الجزمة@1.04 | يعني@1.56 | معايا@2.00 | كام@2.30 | نجمة؟@2.50
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 791.04it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:38,  8.08it/s]Loading weights:  18%|█▊        | 56/313 [00:00<00:00, 295.38it/s]Loading weights:  34%|███▍      | 106/313 [00:00<00:00, 378.74it/s]Loading weights:  50%|████▉     | 155/313 [00:00<00:00, 415.53it/s]Loading weights:  63%|██████▎   | 198/313 [00:00<00:00, 412.07it/s]Loading weights:  80%|███████▉  | 250/313 [00:00<00:00, 445.63it/s]Loading weights:  96%|█████████▋| 302/313 [00:00<00:00, 466.19it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 415.80it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 792.83it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1234.22it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1283.79it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1105.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1791.93it/s]Loading weights:  71%|███████▏  | 376/527 [00:00<00:00, 1398.95it/s]Loading weights:  99%|█████████▉| 521/527 [00:00<00:00, 1368.79it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1419.84it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1060.91it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1243.48it/s]
+[3] E/Mariam: أكتر من الرمل؟! أنا مش مصدقة!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 646.90it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16289.01it/s]
+     take 1: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=24.5
+     take 2: bad=1 [('مِصَدَّقَة', ['dropped I', 'dropped A*'])] whisper=0.000 unheard=[] lively=14.2
+     take 3: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=21.4
+     take 4: bad=3 [('مِن', ['dropped I']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.215 unheard=[] lively=22.4
+     take 5: bad=4 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I', 'dropped A*', 'dropped A*']), ('voice', ["voice drift 0.43-0.97 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.038 unheard=[] lively=24.2
+     take 6: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I', 'dropped A*'])] whisper=0.000 unheard=[] lively=16.2
+     take 7: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=25.3
+     take 8: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped I', 'dropped A*', 'dropped A*']), ('voice', ["voice drift 0.40-0.86 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.038 unheard=[] lively=27.3
+     take 9: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=21.4
+     take 10: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=21.3
+     take 11: bad=3 [('مِن', ['dropped I']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped I', 'dropped A*'])] whisper=0.038 unheard=[] lively=13.8
+     take 12: bad=3 [('مِن', ['dropped I']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=19.5
+   => BEST bad=1 [(3, 'أَنَا', ['dropped A'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: أَكْتَر مِن الرمل؟ أنا مش مِصَدَّقَة!
+      heard: أكتر من الرمل أنا مش مصدقة
+      phones: a k t a r m i n i r r a m l ʔ n m i ʃ m i s a d aː ʔ
+TOTAL dur 16.7 s | lines with vowel issues: 1 | worst whisper 0.025
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 815.00it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:08, 37.85it/s]Loading weights:  15%|█▌        | 48/313 [00:00<00:01, 262.70it/s]Loading weights:  32%|███▏      | 100/313 [00:00<00:00, 374.53it/s]Loading weights:  48%|████▊     | 150/313 [00:00<00:00, 419.05it/s]Loading weights:  64%|██████▍   | 200/313 [00:00<00:00, 437.25it/s]Loading weights:  80%|███████▉  | 250/313 [00:00<00:00, 456.75it/s]Loading weights:  96%|█████████▌| 300/313 [00:00<00:00, 469.73it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 418.67it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1021.90it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 899.75it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 530.28it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 687.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 191/527 [00:00<00:00, 1895.11it/s]Loading weights:  72%|███████▏  | 381/527 [00:00<00:00, 1167.05it/s]Loading weights:  98%|█████████▊| 514/527 [00:00<00:00, 1122.07it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1191.78it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 771.83it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 679.49it/s]
+[3] E/Mariam: أكتر من الرمل؟! أنا مش مصدقة!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1065.63it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7680.38it/s]
+     take 1: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('أَنَا', ['dropped A']), ('مِصَدَّقَة', ['dropped I', 'dropped A*', 'said light (1.00 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=22.1
+     take 2: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=12.3
+     take 3: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.215 unheard=[] lively=20.5
+     take 4: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=23.1
+     take 5: bad=5 [('مِن', ['dropped I']), ('الرَّمْل', ['dropped A*']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.19-0.84 s at 95 Hz = 0.47x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.038 unheard=[] lively=27.8
+     take 6: bad=1 [('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=24.2
+     take 7: bad=3 [('مِن', ['dropped I']), ('الرَّمْل', ['extra vowel E']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=24.8
+     take 8: bad=4 [('أَكْتَر', ['dropped A*']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['dropped I', 'dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=26.3
+     take 9: bad=4 [('مِن', ['dropped I']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('مِصَدَّقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.177 unheard=[] lively=26.5
+     take 10: bad=3 [('مِن', ['I->U (unclear)']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('مِصَدَّقَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=22.4
+     take 11: bad=0 [] whisper=0.000 unheard=[] lively=22.7
+     take 12: bad=2 [('مِن', ['dropped I']), ('مِصَدَّقَة', ['dropped I'])] whisper=0.000 unheard=[] lively=20.9
+   => BEST bad=0 [] whisper=0.0 (12 takes)
+      say: أَكْتَر من الرمل؟ أَنَا مِش مصدقة!
+      heard: أكتر من الرمل أنا مش مصدقة
+      phones: a k t a r m i n ə r r ɔ m l ɛ n ɛ m i ʃ m i s a d a a
+TOTAL dur 16.7 s | lines with vowel issues: 0 | worst whisper 0.025
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 965.43it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16695.31it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حبات@0.00 | الرمل@0.34 | في@0.60 | الدنيا@0.74 | أكتر@1.12 | من@1.44 | أي@1.56 | حاجة!@1.74
+l1 cut 0.00s flow=live nbad=0 pauses=0 | رمل@0.00 | كل@0.24 | الشطوط@0.46 | والصحاري@0.94 | عدد@1.77 | ضخم@2.11 | أوي.@2.47
+l2 cut 0.17s flow=live nbad=0 pauses=0 | بس@0.00 | النجوم@0.24 | اللي@0.64 | في@0.98 | الكون@0.98 | أكتر@1.53 | منه@2.22 | بكتير!@2.46
+l3 cut 0.00s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.34 | الرمل؟!@0.48 | أنا@1.06 | مش@1.22 | مصدقة!@1.42
+l4 cut 0.05s flow=live nbad=0 pauses=0 | لكل@0.00 | حباية@0.38 | رمل@0.78 | على@1.12 | الأرض@1.26 | فيه@1.78 | نجوم@2.27 | بالآلاف!@2.53
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.18 | عندي@0.36 | رملة@0.64 | في@0.94 | الجزمة@1.04 | يعني@1.56 | معايا@2.00 | كام@2.30 | نجمة؟@2.50

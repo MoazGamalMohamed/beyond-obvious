@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-A54", kind="لو", title="النور بيلف حوالين الأرض كام مرة وإنت بترمش؟ 💡", hook="النور في رمشة عين؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "رمشة عيني دي… مفيش حاجة تسبقها!"),
+    ("E", "رمشة العين دي… مفيش حاجة أسرع منها!"),
     ("P", "النور بيلف حوالين الأرض سبع مرات ونص… في لحظة واحدة!"),
     ("P", "يعني النور بيلف الأرض مرتين… في رمشة واحدة!"),
     ("E", "طب ونور الشمس بيجيلنا في لحظة؟"),
@@ -19,8 +19,8 @@ TAIL = 1.4
 CAPTION = "رمشة عينك سريعة… بس النور أسرع منها بكتير! تفتكر بيلف حوالين الأرض كام مرة؟ 💡\n#فى_سبيل_العلم #لو #فيزيا #النور"
 PIN = "ارمش دلوقتي… النور لف الأرض كام مرة؟ اكتبها 💡👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="smug", arms="hips", sticker=("مفيش أسرع!", "تسبقها"),
-         props=[P("1f441_fe0f", w=0, x=820, y=500, size=240, anim="pulse"), P("26a1", w="تسبقها", x=250, y=560, size=200, anim="shake")]),
+    dict(shot="hook", who="E", mood="smug", arms="hips", sticker=("مفيش أسرع!", "أسرع"),
+         props=[P("1f441_fe0f", w=0, x=820, y=500, size=240, anim="pulse"), P("26a1", w="أسرع", x=250, y=560, size=200, anim="shake")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f4a1", w="النور", x=380, y=720, size=240, anim="pulse"),
          P("1f30d", w="الأرض", x=780, y=720, size=260, anim="spin")], number=("٧.٥ لفة", "سبع", 540, 380, 140)),
     dict(shot="scene", bg="space", who="P", props=[P("1f30d", w="الأرض", x=540, y=720, size=300, anim="spin")],

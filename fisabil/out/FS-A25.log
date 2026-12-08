@@ -8,3 +8,33 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | دي@0.39 | مش@0.59 |
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هحتاج@0.42 | جاروف@0.70 | أكبر@0.98 | شوية!@1.24
 [FS/FS-A25] 16.75s 1005 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A25/FS-A25.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29272.38it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أنا@0.00 | نازلة@0.15 | بالجاروف@0.49 | لقلب@1.01 | الأرض!@1.37
+l1 cut 0.14s flow=live nbad=0 pauses=0 | قلب@0.00 | الأرض@0.20 | سخن@0.48 | زي@0.80 | سطح@1.16 | الشمس@1.48 | تقريبًا.@1.82
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | البشر@0.24 | وصلوا@0.74 | لفين؟@1.28
+l3 cut 0.18s flow=live nbad=0 pauses=0 | أعمق@0.00 | حفرة@0.39 | في@0.69 | التاريخ@0.79 | اتناشر@1.25 | كيلو@1.59 | بس.@2.15
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | دي@0.39 | مش@0.59 | حتى@0.75 | واحد@1.09 | في@1.37 | المِيَّة@1.54 | من@1.87 | السكة!@2.17
+l5 cut 0.00s flow=live nbad=1 pauses=0 | يعني@0.00 | هحتاج@0.42 | جاروف@0.70 | أكبر@0.98 | شوية!@1.24
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7284.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5578.50it/s]
+[5] E/Mariam: يعني هحتاج جاروف أكبر شوية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32543.73it/s]
+     take 1: bad=0 [] whisper=0.077 unheard=[] lively=18.8
+     take 2: bad=1 [('هَحْتَاج', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.038 unheard=[] lively=8.2
+     take 3: bad=1 [('أَكْبَر', ['dropped A*'])] whisper=0.038 unheard=[] lively=22.8
+     take 4: bad=0 [] whisper=0.077 unheard=[] lively=22.6
+   => BEST bad=0 [] whisper=0.077 (4 takes)
+      say: يَعْنِي هحتاج جاروف أكبر شوية!
+      heard: يعني هحتاج جروف أكبر شوي
+      phones: j a n j h a x t e ɡ a r uː f a ɡ b ɔ r ʃ w a j a
+TOTAL dur 13.73 s | lines with vowel issues: 0 | worst whisper 0.178
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17369.25it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أنا@0.00 | نازلة@0.15 | بالجاروف@0.49 | لقلب@1.01 | الأرض!@1.37
+l1 cut 0.14s flow=live nbad=0 pauses=0 | قلب@0.00 | الأرض@0.20 | سخن@0.48 | زي@0.80 | سطح@1.16 | الشمس@1.48 | تقريبًا.@1.82
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | البشر@0.24 | وصلوا@0.74 | لفين؟@1.28
+l3 cut 0.18s flow=live nbad=0 pauses=0 | أعمق@0.00 | حفرة@0.39 | في@0.69 | التاريخ@0.79 | اتناشر@1.25 | كيلو@1.59 | بس.@2.15
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | دي@0.39 | مش@0.59 | حتى@0.75 | واحد@1.09 | في@1.37 | المِيَّة@1.54 | من@1.87 | السكة!@2.17
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هحتاج@0.30 | جاروف@0.68 | أكبر@0.98 | شوية!@1.32
+[FS/FS-A25] 16.23s 973 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A25/FS-A25.mp4

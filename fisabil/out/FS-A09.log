@@ -696,3 +696,26 @@ l3 cut 0.17s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.40 | كا
 l4 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.64 | واحد@2.16 | خرج@2.52 | منها@2.78 | الهوا.@3.06
 l5 cut 0.31s flow=live nbad=1 pauses=0 | غاب@0.00 | عن@0.27 | الوعي@0.45 | ولما@0.70 | الهوا@1.26 | دخل@1.66 | البدلة،@1.94 | صحي!@2.34
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.16 | بيفور؟!@1.50
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8139.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7629.96it/s]
+[5] P/Mohammed: غاب عن الوعي… ولما الهوا دخل البدلة، الوعي رجع!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21245.35it/s]
+     take 1: bad=0 [] whisper=0.107 unheard=[] lively=12.5
+     take 2: bad=1 [('الوَعْي', ['article il- not said (ال dropped)'])] whisper=0.107 unheard=[] lively=13.3
+     take 3: bad=0 [] whisper=0.107 unheard=[] lively=13.2
+   => BEST bad=0 [] whisper=0.107 (3 takes)
+      say: غَاب عَن الوَعْي، وِلَمَّا الهَوَا دَخَل البَدْلَة، الوعي رِجِع!
+      heard: غاب عن الوعي ولما الهوى دخل البدلة الوعي رجع
+      phones: v ɛ b a n i l w aː j w i l a m m a l h aʊ w a d a x a l i l b a d l ʔ i l w aː j r i ɡ a
+TOTAL dur 19.18 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43890.15it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هخرج@0.00 | من@0.38 | السفينة@0.50 | كده@0.88 | من@1.12 | غير@1.30 | بدلة!@1.52
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.17 | زي@0.64 | ما@1.14 | بيقولوا@1.32 | في@1.72 | الأفلام.@1.80
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.36 | هموت؟!@1.02
+l3 cut 0.17s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.40 | كام@0.76 | لحظة@0.92 | بس@1.30 | وريقك@1.54 | هيغلي@2.19 | على@2.57 | لسانك.@2.69
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.64 | واحد@2.16 | خرج@2.52 | منها@2.78 | الهوا.@3.06
+l5 cut 0.23s flow=tight nbad=0 pauses=0 | غاب@0.00 | عن@0.29 | الوعي@0.49 | ولما@0.86 | الهوا@1.40 | دخل@1.70 | البدلة،@2.00 | الوعي@2.42 | رجع!@2.98
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.16 | بيفور؟!@1.50
+[FS/FS-A09] 21.66s 1299 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/FS-A09.mp4

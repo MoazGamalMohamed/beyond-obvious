@@ -110,3 +110,51 @@ l4 cut 0.19s flow=tight nbad=0 pauses=0 | وغالبًا@0.00 | بتختفي@0.5
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.31 | مش@0.43 | مشهورة@0.59 | أنا@1.25 | بس@1.41 | عايزة@1.57 | نوم؟!@1.87
 [FS/FS-B13] 19.99s 1199 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/FS-B13.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13466.03it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12441.10it/s]
+[5] E/Mariam: يعني أنا مش مشهورة… أنا بس عايزة نوم؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46680.44it/s]
+     take 1: bad=1 [('بَسّ', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=12.2
+     take 2: bad=1 [('بَسّ', ['dropped A'])] whisper=0.000 unheard=[] lively=19.4
+     take 3: bad=2 [('أَنَا', ['dropped A']), ('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=18.1
+     take 4: bad=2 [('مِش', ['dropped I']), ('voice', ["voice drift 0.77-0.96 s at 90 Hz = 0.44x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.8
+     take 5: bad=2 [('مَشْهُورَة', ['dropped A*']), ('عَايْزَة', ['dropped A'])] whisper=0.000 unheard=[] lively=20.1
+     take 6: bad=3 [('مِش', ['dropped I']), ('مَشْهُورَة', ['A->U']), ('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=21.1
+     take 7: bad=2 [('أَنَا', ['dropped A']), ('عَايْزَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=16.1
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=15.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يعني أَنَا مِش مَشْهُورَة، أنا بَسّ عايزة نُوم؟
+      heard: يعني أنا مش مشهورة أنا بس عايزة نوم
+      phones: j aː n j a n ɛ m i ʃ m a s uː r a a n ə b a s aː z ə n uː m
+TOTAL dur 17.34 s | lines with vowel issues: 0 | worst whisper 0.079
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31795.48it/s]
+l0 cut 0.08s flow=live nbad=1 pauses=0 | عيني@0.00 | الشمال@0.34 | بترف@0.58 | حد@0.90 | بيجيب@1.26 | في@1.56 | سيرتي!@1.62
+l1 cut 0.09s flow=live nbad=0 pauses=0 | محدش@0.00 | جاب@0.45 | سيرتك@0.65 | دي@1.15 | عضلة@1.44 | صغيرة@1.70 | في@2.18 | جفنك@2.34 | تعبانة.@2.70
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | تعبانة@0.00 | من@0.43 | إيه؟@0.59
+l3 cut 0.44s flow=live nbad=0 pauses=0 | من@0.00 | قلة@0.17 | النوم،@0.45 | أو@0.87 | القهوة@1.14 | الكتير،@1.54 | أو@2.02 | التوتر@2.24 | أو@2.87 | قعدتك@3.15 | قدام@3.77 | الموبايل.@4.09
+l4 cut 0.36s flow=live nbad=0 pauses=0 | وغالبًا@0.00 | بتختفي@0.48 | بعد@0.92 | كام@1.10 | يوم@1.40 | أول@1.64 | ما@2.04 | ترتاح.@2.30
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.32 | مش@0.46 | مشهورة@0.64 | أنا@1.16 | بس@1.30 | عايزة@1.48 | نوم؟!@1.78
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13884.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12440.82it/s]
+[0] E/Mariam: عيني الشمال بترف… حد بيجيب في سيرتي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32629.72it/s]
+     take 1: bad=2 [('عِينِي', ['I->A (unclear)']), ('بِيْجِيب', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=24.1
+     take 2: bad=0 [] whisper=0.088 unheard=[] lively=19.5
+     take 3: bad=2 [('عِينِي', ['I->A (unclear)']), ('حَدّ', ['extra vowel I'])] whisper=0.059 unheard=[] lively=21.5
+     take 4: bad=0 [] whisper=0.029 unheard=[] lively=24.0
+   => BEST bad=0 [] whisper=0.029 (4 takes)
+      say: عِينِي الشِّمَال بِتْرِفّ، حد بيجيب فِي سِيرْتِي!
+      heard: عيني الشمال بترف حد بيجي في سيرتي
+      phones: a e n i ʃ ə m a l b ə t r i f h a t b i ɡ i f i s e r t i
+TOTAL dur 16.39 s | lines with vowel issues: 0 | worst whisper 0.079
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33024.79it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | عيني@0.00 | الشمال@0.30 | بترف@0.58 | حد@0.93 | بيجيب@1.33 | في@1.61 | سيرتي!@1.67
+l1 cut 0.09s flow=live nbad=0 pauses=0 | محدش@0.00 | جاب@0.45 | سيرتك@0.65 | دي@1.15 | عضلة@1.44 | صغيرة@1.70 | في@2.18 | جفنك@2.34 | تعبانة.@2.70
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | تعبانة@0.00 | من@0.43 | إيه؟@0.59
+l3 cut 0.44s flow=live nbad=0 pauses=0 | من@0.00 | قلة@0.17 | النوم،@0.45 | أو@0.87 | القهوة@1.14 | الكتير،@1.54 | أو@2.02 | التوتر@2.24 | أو@2.87 | قعدتك@3.15 | قدام@3.77 | الموبايل.@4.09
+l4 cut 0.36s flow=live nbad=0 pauses=0 | وغالبًا@0.00 | بتختفي@0.48 | بعد@0.92 | كام@1.10 | يوم@1.40 | أول@1.64 | ما@2.04 | ترتاح.@2.30
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.32 | مش@0.46 | مشهورة@0.64 | أنا@1.16 | بس@1.30 | عايزة@1.48 | نوم؟!@1.78
+[FS/FS-B13] 18.95s 1137 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/FS-B13.mp4

@@ -1,8 +1,29 @@
-  [FS-B13] line 3: slip-prone word 'قدام' (failed 62% of 48 takes) - consider rewording
+  [FS-B13] line 0: slip-prone word 'عيني' (failed 85% of 34 takes) - consider rewording
+  [FS-B13] line 3: slip-prone word 'الموبايل' (failed 63% of 107 takes) - consider rewording
+  [FS-B13] line 4: slip-prone word 'أول' (failed 68% of 84 takes) - consider rewording
 [FS-B13] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36479.69it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46142.68it/s]
+   rescore line 5: 0 -> 1 [('يَعْنِي', ['extra vowel A where the script has a sukun'])]
+[FS-B13] re-voicing only lines [5]
+  $ fisabil_vo.py FS-B13 8 5
+   line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.49s
+   line 1 P: vowels OK | words 0.023 | lively 14.7 | 3.48s
+   line 2 E: vowels OK | words 0.077 | lively 19.9 | 1.03s
+   line 3 P: vowels OK | words 0.0 | lively 15.1 | 4.97s
+   line 4 P: vowels OK | words 0.079 | lively 11.3 | 3.01s
+   line 5 E: vowels OK | words 0.0 | lively 15.1 | 2.36s
+  $ fs_words.py FS-B13
+[FS-B13] lines [0] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B13 8 0
+   line 0 E: vowels OK | words 0.029 | lively 24.0 | 2.36s
+   line 1 P: vowels OK | words 0.023 | lively 14.7 | 3.29s
+   line 2 E: vowels OK | words 0.077 | lively 19.9 | 1.03s
+   line 3 P: vowels OK | words 0.0 | lively 15.1 | 4.7s
+   line 4 P: vowels OK | words 0.079 | lively 11.3 | 2.76s
+   line 5 E: vowels OK | words 0.0 | lively 15.1 | 2.25s
+  $ fs_words.py FS-B13
   $ fs_story.py FS-B13 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/FS-B13.mp4
   $ fs_story.py FS-B13 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/cover.png
   $ fs_story.py FS-B13 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B13/qa_sheet.png
-[FS-B13] QA: 20.0s, -14.8 LUFS
-[FS-B13] done in 4.9 min
+[FS-B13] QA: 18.9s, -14.8 LUFS
+[FS-B13] done in 19.7 min

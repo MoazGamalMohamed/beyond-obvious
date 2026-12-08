@@ -1,0 +1,27 @@
+[FS-A43] check OK (6 lines)
+[FS-A43] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A43 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.0 | lively 21.1 | 2.64s
+   line 1 P: vowels [[3, 'فِطْر', ['I->U (unclear)']]] | words 0.0 | lively 14.7 | 3.52s
+   line 2 P: vowels OK | words 0.0 | lively 16.3 | 4.19s
+   line 3 E: vowels OK | words 0.21 | lively 29.9 | 2.28s
+   line 4 P: vowels [[0, 'هُوَّ', ['dropped U']], [3, 'وِعُمْرُه', ['U->A (unclear)']]] | words 0.114 | lively 16.2 | 3.22s
+   line 5 E: vowels OK | words 0.034 | lively 25.9 | 2.48s
+[FS-A43] lines [1, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A43 12 1,3,4
+   line 0 E: vowels OK | words 0.0 | lively 21.1 | 2.64s
+   line 1 P: vowels [[3, 'فِطْر', ['dropped I']]] | words 0.0 | lively 16.0 | 3.51s
+   line 2 P: vowels OK | words 0.0 | lively 16.3 | 4.19s
+   line 3 E: vowels [[0, 'فِطْر', ['I->A (unclear)']], [2, 'عِيش', ['I->A (unclear)']]] | words 0.031 | lively 18.3 | 2.28s
+   line 4 P: vowels [[1, 'قَرِيبُه', ['dropped A*']], [3, 'وِعُمْرُه', ['U->A (unclear)']]] | words 0.027 | lively 16.9 | 3.21s
+   line 5 E: vowels OK | words 0.034 | lively 25.9 | 2.48s
+[FS-A43] lines [1, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A43 12 1,3,4
+   line 0 E: vowels OK | words 0.0 | lively 21.1 | 2.64s
+   line 1 P: vowels [[3, 'فِطْر', ['I->U (unclear)', 'extra vowel O']]] | words 0.0 | lively 28.5 | 3.51s
+   line 2 P: vowels OK | words 0.0 | lively 16.3 | 4.19s
+   line 3 E: vowels [[0, 'فِطْر', ['I->U (unclear)']], [2, 'عِيش', ['I->A (unclear)']], [3, 'الغُرَاب', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.031 | lively 21.3 | 2.25s
+   line 4 P: vowels [[2, 'فِعْلًا', ['I->A (unclear)']], [3, 'وِعُمْرُه', ['extra vowel A']]] | words 0.027 | lively 20.6 | 3.07s
+   line 5 E: vowels OK | words 0.034 | lively 25.9 | 2.48s
+[FS-A43] lines [1, 3, 4] not clean yet -> stop
+[FS-A43] lines [1, 3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A43 fix
