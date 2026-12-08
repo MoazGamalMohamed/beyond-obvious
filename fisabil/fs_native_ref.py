@@ -392,6 +392,53 @@ def assemble(path, work=None):
     rep["comments"] = [[e["code"], e["i"], e["comment_words"]] for e in idx["lines"].values() if e.get("comment_words")]
     json.dump(rep, open(os.path.join(NR.DIR, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"matched {len(got)} lines; remarks {len(rep['remarks'])}; missing lines {len(rep['missing_lines'])}")
+    recover(path, work)
+
+
+def recover(path, work=None):
+    """lines the word alignment could not place (Whisper garbled his reading of them, Dec 8: 5 of 669) are cut from
+    the stretch of audio between the line before and the line after: he read the script in order, so that stretch
+    holds his reading of the line. The cut ends at the last heard word that resembles the line, when any does.
+    Entries are marked recovered: their word times are less sure, so native_ref does not judge pauses on them."""
+    import glob
+    from fs_words import script_words
+    work = work or os.path.join(NR.DIR, "work")
+    got_p = {}
+    for f in glob.glob(os.path.join(work, f"{os.path.basename(path)}.s*.json")):
+        for r in json.load(open(f, encoding="utf-8")):
+            got_p[r["q"]] = r
+    P = [got_p[q] for q in sorted(got_p)]
+    a = load16k(path)
+    lines = expected()
+    st = start_index(path, lines)
+    per, H = align_stream(lines, P, st)
+    idx = json.load(open(NR.INDEX, encoding="utf-8"))
+    rp = os.path.join(NR.DIR, "report.json")
+    rep = json.load(open(rp, encoding="utf-8"))
+    pos = {(c, i): li for li, (c, i, _t) in enumerate(lines)}
+    ok = lambda li: [j for j in per.get(li, []) if j is not None]
+    still, rec = [], []
+    for code, i, text in rep["missing_lines"]:
+        li = pos[(code, i)]
+        b = next((max(ok(k)) for k in range(li - 1, st - 1, -1) if ok(k)), -1)
+        n = next((min(ok(k)) for k in range(li + 1, len(lines)) if ok(k)), len(H))
+        gap = list(range(b + 1, n))
+        if not gap:
+            still.append([code, i, text]); continue
+        sw = script_words(text)
+        _al, used = align_last(sw, [H[j][:3] for j in gap])
+        k0, k1 = 0, (max(used) if used else len(gap) - 1)      # the line starts right after the one before it
+        t0, t1 = max(0.0, H[gap[k0]][1] - 0.12), min(len(a) / 16000, H[gap[k1]][2] + 0.12)
+        hw = [(H[j][0], H[j][1] - t0, H[j][2] - t0) for j in gap[k0:k1 + 1]]
+        e = analyse(None, code, i, text, a[int(t0 * 16000):int(t1 * 16000)], hw=hw)
+        e.update(src=[os.path.basename(path), round(t0, 2), round(t1, 2)], matched_words=f"{len(used)}/{len(sw)}",
+                 recovered=True, at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        idx["lines"][f"{code}:{i}"] = e
+        rec.append([code, i, text, e["heard"]])
+        print(f"  recovered {code} L{i} {t0:.1f}-{t1:.1f} s: heard «{e['heard']}» for «{text}»", flush=True)
+    json.dump(idx, open(NR.INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    rep["missing_lines"], rep["recovered"] = still, rec
+    json.dump(rep, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     status()
 
 
@@ -452,7 +499,7 @@ def reconcile():
             occ[k].append((e["code"], e["i"], fl.get(wi, []), ph))
     rows = []
     for k, L in occ.items():
-        kinds = collections.Counter(NR._kind(w) for _c, _i, f, _p in L for w in set(f))
+        kinds = collections.Counter(k for _c, _i, f, _p in L for k in {NR._kind(w) for w in f})
         for kind, n in kinds.items():
             if n >= max(1, (len(L) + 1) // 2):         # on at least half of his readings of the word
                 rows.append({"word": k, "lex": FT.LEX[k][0] if k in FT.LEX else None, "kind": kind,
@@ -492,6 +539,8 @@ if __name__ == "__main__":
         transcribe(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
     elif len(sys.argv) > 2 and sys.argv[1] == "assemble":
         assemble(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == "recover":
+        recover(sys.argv[2])
     elif len(sys.argv) > 2 and sys.argv[1] == "audit":
         audit(sys.argv[2].split(","))
     elif len(sys.argv) > 1 and sys.argv[1] == "reconcile":
