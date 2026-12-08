@@ -1156,7 +1156,7 @@ def _w_duck(c, s):
             c.set_source_rgb(0.90, 0.72, 0.42); c.fill()
     if t >= bl["t0"]:                                                     # the bill floats down into Bruno's paws and unrolls
         q = ease(P(s, "bill", 0.0, 0.75)); L = ease(P(s, "bill", 0.75, 1.6))
-        bill_paper(c, BX + 20, lerp(-300, GY - 300, q), 0.9, rot=0.3 * (1 - q) * math.sin(t * 6), L=L)
+        bill_paper(c, BX + 185, lerp(-300, GY - 330, q), 0.75, rot=0.3 * (1 - q) * math.sin(t * 6), L=L)   # at his side: never over his face
 
 def draw_blame(c, s):
     phrase_card(c, s, "PT", "Pagar o pato", "to pay the duck")
