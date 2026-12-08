@@ -1,0 +1,171 @@
+# -*- coding: utf-8 -*-
+"""moaz's own reading of every script line = the NATIVE REFERENCE the voice is held to (moaz, Dec 8: "its easy to
+verify everything using natives" ... "send me the full script ... i will read it all and send you the record").
+
+native/index.json (built by fs_native_ref.py ingest) holds, per script line he read: the cut audio
+(native/<code>/L<i>.flac), the words with their times, the phonemes the SAME listener hears in his voice
+(wav2vec2 espeak), the pause after every word, and the flags the vowel checker raises on HIS reading.
+
+Uses (all keyed by the exact line text, so a reworded line simply has no reference):
+  * waive(words_diac, wi, why)   a flag the checker also raises on moaz's reading of this word is how a native
+                                 says it (or a listener artifact on both voices) -> not an error.
+  * beats(text, words)           pauses follow HIS reading: no pause where he runs the words together, a pause
+                                 where he stops (moaz: pause only after a full sentence or question).
+  * compare(text, wav, words)    the shipped audio vs his reading, word by word: the phonemes of each word
+                                 (comparison-based mispronunciation detection, Lee & Glass 2012: the learner is
+                                 judged against a teacher's recording of the same text, not against a model),
+                                 and every pause.
+"""
+import json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIR = os.environ.get("FS_NATIVE_DIR", os.path.join(HERE, "native"))
+INDEX = os.path.join(DIR, "index.json")
+VERSION = "nref1"
+PAUSE = 0.22        # s: a gap after a word in moaz's reading that a listener hears as a pause
+RUN_ON = 0.10       # s: below this he ran the two words together
+OUR_GAP = 0.16      # s: an audible gap in the voice (fs_pause_audit.MID_MAX)
+_IDX = {}
+# Differences that hold a line back. Vowel LENGTH from the listener's length marks is not reliable yet: the same
+# audio cut and resampled differently gave o vs oː (Dec 8 test), so it is reported (info) but does not gate until
+# it is calibrated on moaz's recording against the errors he named (واحدة A08/B08, حباية B07).
+GATING = {"extra vowel"}
+
+
+def _load():
+    st = os.stat(INDEX).st_mtime_ns if os.path.exists(INDEX) else 0
+    if _IDX.get("mt") != st:
+        d = json.load(open(INDEX, encoding="utf-8")) if st else {"lines": {}}
+        _IDX.update(mt=st, d=d, by_text={e["text"]: e for e in d["lines"].values()},
+                    by_tg={tuple(e.get("targets", [])): e for e in d["lines"].values()})
+    return _IDX
+
+
+def entry(text):
+    """moaz's reading of exactly this line text, or None."""
+    return _load()["by_text"].get(text)
+
+
+def available():
+    return len(_load()["d"]["lines"])
+
+
+def _kind(why):
+    if "sukun" in why or why.startswith("extra vowel"):
+        return "extra vowel"
+    if "->" in why:
+        return why.split("->")[0].strip()
+    return why.split("(")[0].strip()
+
+
+def waive(words_diac, wi, why):
+    """True when the vowel checker raises the same kind of flag on the same word in moaz's reading of the line."""
+    e = _load()["by_tg"].get(tuple(words_diac))
+    if not e:
+        return False
+    return any(f[0] == wi and _kind(f[1]) == _kind(why) for f in e.get("flags", []))
+
+
+def pauses(text):
+    """[gap after each script word] in moaz's reading, or None."""
+    e = entry(text)
+    return [g for g in e["gaps"]] if e else None
+
+
+def beats(text, beats_in):
+    """the beat list fs_words uses (word + punctuation after it), adjusted to moaz's reading:
+      … where he paused stays a pause, … where he did not becomes an in-phrase join; a word he paused after gets
+      a comma-sized beat (a pause is allowed there, never required). Sentence ends (. ؟ !) are kept."""
+    g = pauses(text)
+    out = []
+    for k, b in enumerate(beats_in):
+        w = b.rstrip("…،,")
+        gap = g[k] if g and k < len(g) else None
+        if b.endswith("…"):
+            if gap is None:
+                out.append(w + "،")             # default (no reading yet): a comma, not a sentence end
+            elif gap >= PAUSE:
+                out.append(b)
+            elif gap >= RUN_ON:
+                out.append(w + "،")
+            else:
+                out.append(w)
+        elif gap is not None and gap >= PAUSE and not re.search(r"[.؟!،,]$", b):
+            out.append(b + "،")
+        else:
+            out.append(b)
+    return out
+
+
+def tts_breaks(text):
+    """how build_input writes each … of the line for the voice: '، ' where moaz pauses (or no reading yet), ' ' where
+    he runs the words together. Returns a list, one entry per … in the line, in order."""
+    g = pauses(text)
+    if not g:
+        return None
+    from fs_words import script_beats
+    sb = script_beats(text)
+    return ["، " if (k < len(g) and g[k] >= RUN_ON) else " " for k, b in enumerate(sb) if b.endswith("…")]
+
+
+def _phones_in(ph, t0, t1):
+    return [p for p, t in ph if t0 - 0.02 <= t <= t1 + 0.02]
+
+
+def _cls(ph):
+    import eg_vowels as V
+    return V.heard_classes(" ".join(ph)) if ph else []
+
+
+def word_diff(ours, his):
+    """phoneme-level differences of one word, ours vs moaz (same listener on both, so its biases cancel):
+    an extra vowel between two consonants he says together (nafasha vs nafsaha), a long vowel he says that comes
+    out short (wahda vs waahda). Classes from eg_vowels.heard_classes; alignment-free, as in eg_vowels._sukun_rule."""
+    o, h = _cls(ours), _cls(his)
+    out = []
+    joined = {(h[j][1], h[j + 1][1]) for j in range(len(h) - 1) if h[j][0] != "V" and h[j + 1][0] != "V"}
+    split_h = {(h[j][1], h[j + 2][1]) for j in range(len(h) - 2) if h[j][0] != "V" and h[j + 1][0] == "V" and h[j + 2][0] != "V"}
+    for j in range(len(o) - 2):
+        a, v, b = o[j], o[j + 1], o[j + 2]
+        if a[0] != "V" and v[0] == "V" and v[1] != "?" and b[0] != "V" and (a[1], b[1]) in joined \
+                and (a[1], b[1]) not in split_h and a[1] != b[1]:
+            out.append("extra vowel")
+            break
+    if any("ː" in p for p in his) and not any("ː" in p for p in ours):
+        out.append("long vowel said short")
+    return out
+
+
+def info(text, words, ph):
+    """the non-gating differences (vowel length), for the calibration report."""
+    e = entry(text)
+    if not e:
+        return []
+    hw, hph = e["words"], [tuple(x) for x in e["phones"]]
+    return [f"«{words[k][0]}» {d}" for k in range(min(len(words), len(hw)))
+            for d in word_diff(_phones_in(ph, words[k][1], words[k][2]), _phones_in(hph, hw[k][1], hw[k][2]))
+            if d not in GATING]
+
+
+def compare(text, wav, words, ph):
+    """the shipped take against moaz's reading. words: [[w, t0, t1]] of the take; ph: phones_timed(take).
+    Returns None when he has not read this line, else [problems] ([] = matches his reading)."""
+    e = entry(text)
+    if not e:
+        return None
+    bad = []
+    hw, hph = e["words"], [tuple(x) for x in e["phones"]]
+    n = min(len(words), len(hw))
+    for k in range(n):
+        ours = _phones_in(ph, words[k][1], words[k][2])
+        his = _phones_in(hph, hw[k][1], hw[k][2])
+        for d in word_diff(ours, his):
+            if d not in GATING:
+                continue
+            bad.append(f"«{words[k][0]}» {d} ({' '.join(ours)} | moaz {' '.join(his)})")
+    g = e["gaps"]
+    for k in range(n - 1):
+        ours_gap = max(0.0, words[k + 1][1] - words[k][2])
+        if ours_gap > OUR_GAP and g[k] < RUN_ON and not re.search(r"[.؟!]$", hw[k][0]):
+            bad.append(f"pause after «{words[k][0]}» ({ours_gap:.2f} s) where moaz runs on")
+    return bad

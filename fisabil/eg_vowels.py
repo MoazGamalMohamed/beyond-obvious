@@ -278,6 +278,10 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
         the word is said (eg_native, "copy the natives"), so it is waived, except on moaz's words / minimal pairs."""
         if trace is not None:
             trace.append((wi, pos, why))
+        if native == "auto":                 # moaz's own reading of this line gets the same flag: that is how a
+            import native_ref                # native says it, or a listener artifact on both voices (Dec 8)
+            if native_ref.waive(words_diac, wi, why):
+                return
         if native == "auto" and (hard is None or wi not in hard) and os.environ.get("FS_NATIVE", "1") != "0":
             import eg_native
             if eg_native.waivable(why) and eg_native.waived(words_diac[wi], pos, why):
@@ -336,7 +340,48 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
         nxt = next((target[p][2] for p, _ in path[k + 1:] if p is not None), None)
         if nxt == last:
             add(last, lastpos, f"extra vowel {heard[hj][1]}")
+    if os.environ.get("FS_SUKUN", "1") != "0":
+        _sukun_rule(words_diac, target, heard, path, strict, add)
     return len(bad), [(wi, words_diac[wi], why) for wi, why in sorted(bad.items())]
+
+
+def _sukun_rule(words_diac, target, heard, path, strict, add):
+    """moaz, Dec 8: «نَفْسَها» came out nafasha (heard n e f ɛ s e). A clear vowel heard INSIDE a word between two
+    consonants that the script joins with a sukun (f-s) is an inserted vowel, on every word (before: only on minimal
+    pairs). Searched in the stretch of heard phones the aligner gives the word (+-2), not on the alignment path
+    itself: with a swallowed ending the aligner prefers to shift the vowels (Dec 8 trace). Not judged: a word-final
+    cluster (Egyptian epenthesis, ʔabl ~ ʔabil), the article / a one-letter proclitic at the start of a word."""
+    span = {}
+    for ti, hj in path:
+        if ti is not None and hj is not None:
+            wi = target[ti][2]
+            lo, hi = span.get(wi, (hj, hj))
+            span[wi] = (min(lo, hj), max(hi, hj))
+    byw = {}
+    for t in target:
+        byw.setdefault(t[2], []).append(t)
+    for wi, tk in byw.items():
+        if wi not in span:
+            continue
+        w = words_diac[wi]
+        L = len(tk)
+        cls = [(t[0], t[1]) for t in tk]
+        triples = {(cls[p][1], cls[p + 2][1]) for p in range(L - 2) if cls[p + 1][0] == "V" and cls[p][0] != "V"}
+        lo, hi = span[wi]
+        lo, hi = max(0, lo - 2), min(len(heard) - 1, hi + 2)
+        for p in range(L - 1):
+            a, b = tk[p], tk[p + 1]
+            if a[0] != "C" or b[0] != "C" or p + 1 >= L - 1 or a[1] == b[1]:
+                continue
+            if p <= 2 and (_article(w)[0] or _proclitic(w)):
+                continue
+            if (a[1], b[1]) in triples:                       # the word itself has a-V-b elsewhere
+                continue
+            for j in range(lo, hi - 1):
+                if heard[j] == ("C", a[1]) and heard[j + 1][0] == "V" and heard[j + 1][1] != "?" \
+                        and heard[j + 2] == ("C", b[1]):
+                    add(wi, p, f"extra vowel {heard[j + 1][1]} where the script has a sukun")
+                    break
 
 
 # ---------------------------------------------------------------- context rules (moaz, Dec 7 re-listen)

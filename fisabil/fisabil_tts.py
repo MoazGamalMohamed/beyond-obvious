@@ -16,6 +16,7 @@ import numpy as np, torchaudio
 import fisabil_masri as MS
 from eg_lexicon import LEX, AMBIG, ALTS, FIRST_MODE
 import eg_lexicon as EL
+import native_ref as NREF
 from eg_vowels import QFREE
 import eg_context as EC
 
@@ -109,7 +110,14 @@ def line_targets(text):
 def build_input(text, modes):
     """modes[i] in {'bare','diac'} per word index -> exact string the voice reads."""
     cons = line_targets(text)[2]
-    text = text.replace("…", ". ").replace("؟!", "؟")
+    # moaz (Dec 8): no pauses between words, only after a full sentence or a question. A … used to be read as a
+    # full stop (". "): a pause plus a falling, sentence-final tune in the middle of a sentence. Now it is a comma,
+    # and once moaz has read the line, a plain join wherever he runs the words together (native_ref.tts_breaks).
+    import native_ref
+    nb = native_ref.tts_breaks(text) or []
+    parts = text.split("…")
+    text = "".join(p + ((nb[k] if k < len(nb) else "، ") if k < len(parts) - 1 else "") for k, p in enumerate(parts))
+    text = re.sub(r"،\s*([.؟!])", r"\1", text).replace("؟!", "؟")
     idx = [0]
 
     def one(m):
@@ -332,7 +340,29 @@ def vo_gate(ep, meta, voices, wgood=0.25):
                 f"{p.get('kind', 'gap')} {p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
         elif os.environ.get("FS_VOICEID", "1") != "0" and _voice_drift(m, voices[who]):
             bad[i] = "final audio: " + "; ".join(_voice_drift(m, voices[who]))
+        elif native_required(ep.get("code", "")) and NREF.entry(text) is None:
+            bad[i] = "native reference missing (moaz has not read this line yet)"
+        elif NREF.entry(text) is not None and m.get("native_final") != NREF.VERSION:
+            bad[i] = "final audio: not yet compared with moaz's reading"
+        elif NREF.entry(text) is not None and m.get("native_bad"):
+            bad[i] = "final audio: differs from moaz's reading: " + "; ".join(m["native_bad"])
     return bad
+
+
+# moaz, Dec 8: "at least next batch should be with zero errors ... verify everything using natives". From January
+# (code 26 on) a short verifies only when every line matches moaz's own reading of it (native_ref). December codes
+# can be added here once he has read them (FS_NATIVE_REQUIRED=FS-A07,FS-B07 or "all").
+NATIVE_FROM = 26
+
+
+def native_required(code):
+    env = os.environ.get("FS_NATIVE_REQUIRED", "")
+    if env == "0":
+        return False
+    if env == "all" or code in env.split(","):
+        return True
+    m = re.match(r"FS-[A-Z](\d+)", code or "")
+    return bool(m) and int(m.group(1)) >= NATIVE_FROM
 
 
 def _voice_drift(m, voice):

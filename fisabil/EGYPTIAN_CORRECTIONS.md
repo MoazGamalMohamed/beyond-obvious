@@ -53,8 +53,9 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-08 | «حباية» (B07) said with a single b, no shadda | target حَبَّايَة; gemination is now checked against moaz's reading | `native reference recording (moaz, pending)` |
 | 2026-12-08 | «واحدة» (A08, B08) said with a short a after w | target وَاحْدَة (long aa); vowel length is now checked against moaz's reading | `native reference recording (moaz, pending)` |
 | 2026-12-08 | «قبل» (A07) said with a heavy MSA q | Egyptian ʔabl (light, glottal); checked against moaz's reading | `native reference recording (moaz, pending)` |
-| 2026-12-08 | «وتطول وتطول» (A07) sounded like a third speaker | the pitch-only speaker check missed it; the speaker check is being moved to voice embeddings on the final audio | `eg_voiceid (being strengthened)` |
-| 2026-12-08 | pauses inside a sentence (between words) | pause only after a full sentence or question | `final-audio pause rule (being added)` |
+| 2026-12-08 | «وتطول وتطول» (A07) sounded like a third speaker: Mohammed rose to 188 Hz (1.72x his normal) for 0.56 s, into the woman's range | a man's phrase at >= 1.65x his pitch for >= 0.3 s fails the take (only A07 L2 among 522 December phrases; B42 L2 in January) | `eg_voiceid.MALE_HIGH (vid2), every take + shipped audio` |
+| 2026-12-08 | pauses inside a sentence (between words): a … was voiced as a full stop | … is now a comma for the voice and a comma-sized beat in the pause audit; once moaz has read the line, his own pauses decide where the voice may pause | `fisabil_tts.build_input, fs_words.script_beats, native_ref.beats/tts_breaks` |
+| 2026-12-08 | «نَفْسَها» heard n e f ɛ s e: the inserted vowel was only checked on minimal-pair words | a clear vowel inside any word between two consonants the script joins with a sukun fails (also catches the MSA-like waḥeda in A08); a flag that moaz's own reading of the line also gets is waived | `eg_vowels._sukun_rule, native_ref.waive` |
 
 ## moaz's own corrections (25 words, never overridden)
 

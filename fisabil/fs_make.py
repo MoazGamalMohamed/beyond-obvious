@@ -216,7 +216,8 @@ def gate_pre_words(code):
     """gate before fs_words (tightening not run yet): ignore only the 'final audio not verified' reason."""
     return {i: r for i, r in gate(code).items()
             if not r.startswith("final") and not r.startswith("pronunciation after tightening")
-            and not r.startswith("pause problem")}         # pauses are redone by fs_words first, takes only if still bad
+            and not r.startswith("pause problem")         # pauses are redone by fs_words first, takes only if still bad
+            and not r.startswith("native reference missing")}   # new takes cannot fix that: moaz has to read it
 
 
 POST_FAIL = ("pause problem", "pronunciation after tightening", "final audio:")
