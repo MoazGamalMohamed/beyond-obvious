@@ -289,3 +289,75 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: طب والطماطم ليه طعم ما بيحلوا في الطيارة؟
       phones: d a b uː tː a m a t e m l i t a m a b j i ħ l u s e tː a j ɔ r a
 TOTAL dur 20.55 s | lines with vowel issues: 1 | worst whisper 0.184
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5109.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4045.57it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4527.64it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24630.35it/s]
+     take 1: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('أَحْلَى', ['dropped A']), ('voice', ["voice drift 0.19-0.84 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.1
+     take 2: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ["voice drift 0.19-0.67 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.027 unheard=[] lively=24.9
+     take 3: bad=1 [('voice', ["voice drift 0.18-0.71 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=28.7
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=20.0
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=18.6
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: طب وِالطَّمَاطِم؟ ليه طَعْمَهَا أحلى فِي الطَّيَّارَة؟
+      heard: طب والطماطم ليه طعمها أحلى في الطيارة؟
+      phones: t a b u tː a m o t i m l i t a m a h ʔ a ħ l a s a t a j ɔ r a
+TOTAL dur 20.47 s | lines with vowel issues: 0 | worst whisper 0.184
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12304.10it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أكل@0.00 | الطيارة@0.28 | ده@0.76 | ماسخ@0.90 | أوي@1.16 | ده@1.52 | مالوش@1.68 | طعم!@1.94
+l1 cut 0.31s flow=live nbad=0 pauses=0 | مش@0.00 | الأكل@0.23 | لسانِك@0.63 | هو@1.36 | اللي@1.56 | اتغير@1.74 | في@2.16 | الهوا!@2.28
+l2 cut 0.50s flow=tight nbad=0 pauses=0 | الهوا@0.00 | هناك@0.46 | ناشف@0.76 | والضغط@1.10 | واطي@1.56 | فطعم@1.98 | الملح@2.42 | والسكر@2.82 | بيضعف@3.34 | حوالي@3.82 | التلت!@4.36
+l3 cut 0.00s flow=tight nbad=1 pauses=0 | طب@0.00 | والطماطم؟@0.18 | ليه@0.87 | طعمها@1.29 | أحلى@1.59 | في@1.83 | الطيارة؟@1.95
+l4 cut 0.53s flow=tight nbad=0 pauses=0 | عشان@0.00 | طعم@0.40 | الطماطم@0.67 | مش@1.13 | بيتأثر@1.25 | بالهوا@1.81 | الناشف@2.13 | فبيطلع@2.49 | أحلى!@3.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هاخد@0.48 | طماطم@0.94 | في@1.26 | الشنطة!@1.36
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5832.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 386/527 [00:00<00:00, 3857.65it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4708.16it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12158.15it/s]
+     take 1: bad=1 [('وِالطَّمَاطِم', ['dropped A*', 'dropped I'])] whisper=0.000 unheard=[] lively=19.9
+     take 2: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('طَعْمَهَا', ['dropped A*']), ('voice', ["voice drift 0.47-0.82 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.027 unheard=[] lively=25.3
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=28.9
+     take 4: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('أَحْلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=17.5
+     take 5: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ["voice drift 0.18-0.80 s at 134 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=21.6
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=20.9
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: طَب وِالطَّمَاطِم؟ لِيه طعمها أحلى فِي الطَّيَّارَة؟
+      heard: طب والطماطم ليه طعمها أحلى في الطيارة؟
+      phones: d a b uː tː a m a t e m l i t a m a h ʔ a ħ l a s t̪ a j ɔ r a
+TOTAL dur 18.38 s | lines with vowel issues: 0 | worst whisper 0.184
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13999.06it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أكل@0.00 | الطيارة@0.28 | ده@0.76 | ماسخ@0.90 | أوي@1.16 | ده@1.52 | مالوش@1.68 | طعم!@1.94
+l1 cut 0.31s flow=live nbad=0 pauses=0 | مش@0.00 | الأكل@0.23 | لسانِك@0.63 | هو@1.36 | اللي@1.56 | اتغير@1.74 | في@2.16 | الهوا!@2.28
+l2 cut 0.50s flow=tight nbad=0 pauses=0 | الهوا@0.00 | هناك@0.46 | ناشف@0.76 | والضغط@1.10 | واطي@1.56 | فطعم@1.98 | الملح@2.42 | والسكر@2.82 | بيضعف@3.34 | حوالي@3.82 | التلت!@4.36
+l3 cut 0.00s flow=live nbad=1 pauses=0 | طب@0.00 | والطماطم؟@0.22 | ليه@1.12 | طعمها@1.34 | أحلى@1.66 | في@1.92 | الطيارة؟@2.02
+l4 cut 0.53s flow=tight nbad=0 pauses=0 | عشان@0.00 | طعم@0.40 | الطماطم@0.67 | مش@1.13 | بيتأثر@1.25 | بالهوا@1.81 | الناشف@2.13 | فبيطلع@2.49 | أحلى!@3.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هاخد@0.48 | طماطم@0.94 | في@1.26 | الشنطة!@1.36
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5553.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 382/527 [00:00<00:00, 3818.79it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4953.60it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19085.89it/s]
+     take 1: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ["voice drift 0.19-1.50 s at 143 Hz = 0.70x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.3
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=22.1
+     take 3: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('طَعْمَهَا', ['dropped A*', 'said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']), ('voice', ["voice drift 0.18-1.49 s at 133 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.3
+     take 4: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ["voice drift 0.57-1.45 s at 125 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.027 unheard=[] lively=14.7
+     take 5: bad=1 [('voice', ["voice drift 0.18-1.50 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.7
+     take 6: bad=1 [('وِالطَّمَاطِم', ['dropped A*', 'dropped I'])] whisper=0.054 unheard=[] lively=19.3
+     take 7: bad=1 [('أَحْلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=26.9
+     take 8: bad=1 [('أَحْلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: طَب وِالطَّمَاطِم؟ لِيه طَعْمَهَا أحلى فِي الطَّيَّارَة؟
+      heard: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+      phones: t a b u t̪ a m ɔ t ə m l i t a m a h a ʔ a ħ l a f u t̪ a j ɔ r a
+TOTAL dur 18.38 s | lines with vowel issues: 0 | worst whisper 0.184
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26907.31it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أكل@0.00 | الطيارة@0.28 | ده@0.76 | ماسخ@0.90 | أوي@1.16 | ده@1.52 | مالوش@1.68 | طعم!@1.94
+l1 cut 0.31s flow=live nbad=0 pauses=0 | مش@0.00 | الأكل@0.23 | لسانِك@0.63 | هو@1.36 | اللي@1.56 | اتغير@1.74 | في@2.16 | الهوا!@2.28
+l2 cut 0.50s flow=tight nbad=0 pauses=0 | الهوا@0.00 | هناك@0.46 | ناشف@0.76 | والضغط@1.10 | واطي@1.56 | فطعم@1.98 | الملح@2.42 | والسكر@2.82 | بيضعف@3.34 | حوالي@3.82 | التلت!@4.36
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | والطماطم؟@0.18 | ليه@1.01 | طعمها@1.31 | أحلى@1.57 | في@1.83 | الطيارة؟@1.95
+l4 cut 0.53s flow=tight nbad=0 pauses=0 | عشان@0.00 | طعم@0.40 | الطماطم@0.67 | مش@1.13 | بيتأثر@1.25 | بالهوا@1.81 | الناشف@2.13 | فبيطلع@2.49 | أحلى!@3.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هاخد@0.48 | طماطم@0.94 | في@1.26 | الشنطة!@1.36
+[FS/FS-B40] 21.10s 1265 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B40/FS-B40.mp4
