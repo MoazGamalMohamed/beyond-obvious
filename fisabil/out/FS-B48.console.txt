@@ -3,32 +3,28 @@
   [FS-B48] line 4: slip-prone word 'ساعتها' (failed 81% of 36 takes) - consider rewording
   [FS-B48] line 5: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
 [FS-B48] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38266.23it/s]
-   rescore line 1: 0 -> 1 [('جِسْمِك', ['soft ج (j): Egyptian says a hard g, as moaz does'])]
-   rescore line 4: 0 -> 1 [('مُمْكِن', ['extra vowel U where the script has a sukun'])]
-[FS-B48] re-voicing only lines [0, 1, 4]
-  $ fisabil_vo.py FS-B48 8 0,1,4
-   line 0 E: vowels [[5, 'هَتُسْكُن', ['U->e (unclear)']], [-1, 'voice', ["voice drift 0.16-1.25 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 26.7 | 3.12s
-   line 1 P: vowels [[2, 'جِسْمِك', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.026 | lively 14.5 | 3.35s
-   line 2 P: vowels OK | words 0.029 | lively 17.2 | 2.99s
-   line 3 E: vowels OK | words 0.069 | lively 13.0 | 2.12s
-   line 4 P: vowels [[0, 'سَاعِتْهَا', ['dropped I*']]] | words 0.0 | lively 14.7 | 3.48s
-   line 5 E: vowels OK | words 0.137 | lively 18.8 | 2.8s
-[FS-B48] lines [0, 1, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B48 8 0,1,4
-   line 0 E: vowels [[6, 'فِي', ['I->U']]] | words 0.147 | lively 17.6 | 3.12s
-   line 1 P: vowels [[4, 'بِيِهْضَمْهَا', ['I->O (unclear)', 'A->U', 'extra vowel O where the script has a sukun']]] | words 0.026 | lively 14.6 | 3.52s
-   line 2 P: vowels OK | words 0.029 | lively 17.2 | 2.99s
-   line 3 E: vowels OK | words 0.069 | lively 13.0 | 2.12s
-   line 4 P: vowels [[0, 'سَاعِتْهَا', ['I->A (unclear)']], [1, 'مُمْكِن', ['extra vowel U where the script has a sukun']]] | words 0.0 | lively 17.3 | 3.48s
-   line 5 E: vowels OK | words 0.137 | lively 18.8 | 2.8s
-[FS-B48] lines [0, 1, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B48 8 0,1,4
-   line 0 E: vowels OK | words 0.21 | lively 22.0 | 3.12s
-   line 1 P: vowels [[2, 'جِسْمِك', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.026 | lively 12.8 | 3.45s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24513.89it/s]
+   rescore line 0 words: 0.21 -> 0.152
+   line 0: not heard ['خبر']
+[FS-B48] re-voicing only lines [0, 1]
+  $ fisabil_vo.py FS-B48 8 0,1
+   line 0 E: vowels [[-1, 'voice', ["voice drift 0.68-1.22 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.146 | lively 25.3 | 2.92s
+   line 1 P: vowels OK | words 0.026 | lively 13.5 | 3.45s
    line 2 P: vowels OK | words 0.029 | lively 17.2 | 2.99s
    line 3 E: vowels OK | words 0.069 | lively 13.0 | 2.12s
    line 4 P: vowels OK | words 0.0 | lively 14.5 | 3.47s
    line 5 E: vowels OK | words 0.137 | lively 18.8 | 2.8s
-[FS-B48] lines [0, 1] not clean yet -> stop
-[FS-B48] lines [0, 1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B48 fix
+[FS-B48] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B48 8 0
+   line 0 E: vowels OK | words 0.0 | lively 27.9 | 2.91s
+   line 1 P: vowels OK | words 0.026 | lively 13.5 | 3.45s
+   line 2 P: vowels OK | words 0.029 | lively 17.2 | 2.99s
+   line 3 E: vowels OK | words 0.069 | lively 13.0 | 2.12s
+   line 4 P: vowels OK | words 0.0 | lively 14.5 | 3.47s
+   line 5 E: vowels OK | words 0.137 | lively 18.8 | 2.8s
+  $ fs_words.py FS-B48
+  $ fs_story.py FS-B48 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B48/FS-B48.mp4
+  $ fs_story.py FS-B48 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B48/cover.png
+  $ fs_story.py FS-B48 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B48/qa_sheet.png
+[FS-B48] QA: 19.0s, -14.6 LUFS
+[FS-B48] done in 51.0 min
