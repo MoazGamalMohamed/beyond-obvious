@@ -1,30 +1,30 @@
   [FS-A36] line 1: slip-prone word 'الحوت' (failed 87% of 60 takes) - consider rewording
   [FS-A36] line 2: slip-prone word 'اتعرف' (failed 75% of 12 takes) - consider rewording
 [FS-A36] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31638.79it/s]
-[FS-A36] re-voicing only lines [1]
-  $ fisabil_vo.py FS-A36 8 1
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20704.17it/s]
+[FS-A36] re-voicing only lines [1, 5]
+  $ fisabil_vo.py FS-A36 8 1,5
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels OK | words 0.247 | lively 14.2 | 2.72s
+   line 1 P: vowels [[3, 'الأَزْرَق', ['article il- not said (ال dropped)']]] | words 0.0 | lively 13.2 | 2.66s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
-   line 5 E: vowels OK | words 0.024 | lively 21.3 | 2.72s
-[FS-A36] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A36 8 1
+   line 5 E: vowels [[3, 'بِيْدُقّ', ['extra vowel O']]] | words 0.099 | lively 21.9 | 2.72s
+[FS-A36] lines [1, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A36 8 1,5
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[3, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.103 | lively 12.7 | 2.72s
+   line 1 P: vowels [[5, 'مَوْجُود', ['dropped A']]] | words 0.034 | lively 15.9 | 2.72s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
-   line 5 E: vowels OK | words 0.024 | lively 21.3 | 2.72s
-[FS-A36] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A36 8 1
+   line 5 E: vowels [[-1, 'voice', ["voice drift 0.15-0.69 s at 133 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.024 | lively 17.9 | 2.72s
+[FS-A36] lines [1, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A36 8 1,5
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[2, 'الحُوت', ['article l not said (ال dropped)']], [3, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.034 | lively 16.5 | 2.55s
+   line 1 P: vowels [[5, 'مَوْجُود', ['dropped A']]] | words 0.0 | lively 16.8 | 2.56s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
-   line 5 E: vowels OK | words 0.024 | lively 21.3 | 2.72s
+   line 5 E: vowels OK | words 0.099 | lively 18.3 | 2.68s
 [FS-A36] lines [1] not clean yet -> stop
 [FS-A36] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A36 fix
