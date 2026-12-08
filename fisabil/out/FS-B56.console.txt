@@ -1,0 +1,24 @@
+  [FS-B56] line 3: slip-prone word 'فاكر' (failed 82% of 17 takes) - consider rewording
+[FS-B56] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34918.22it/s]
+   line 0: not heard ['الصوت']
+   rescore line 1 words: 0.21 -> 0.107
+   line 1: not heard ['ودنك']
+[FS-B56] re-voicing only lines [0, 1, 2, 4]
+  $ fisabil_vo.py FS-B56 8 0,1,2,4
+   line 0 E: vowels [[-1, 'voice', ["voice drift 0.20-0.50 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.107 | lively 23.8 | 2.12s
+   line 1 P: vowels OK | words 0.038 | lively 11.9 | 2.34s
+   line 2 P: vowels OK | words 0.037 | lively 14.0 | 2.46s
+   line 3 E: vowels OK | words 0.0 | lively 25.8 | 2.0s
+   line 4 P: vowels OK | words 0.049 | lively 14.2 | 3.5s
+   line 5 E: vowels OK | words 0.0 | lively 18.9 | 2.16s
+[FS-B56] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B56 8 0
+   line 0 E: vowels OK | words 0.036 | lively 19.3 | 2.12s
+   line 1 P: vowels OK | words 0.038 | lively 11.9 | 2.34s
+   line 2 P: vowels OK | words 0.037 | lively 14.0 | 2.46s
+   line 3 E: vowels OK | words 0.0 | lively 25.8 | 2.0s
+   line 4 P: vowels OK | words 0.049 | lively 14.2 | 3.5s
+   line 5 E: vowels OK | words 0.0 | lively 18.9 | 2.16s
+  $ fs_words.py FS-B56
+[FS-B56] REFUSING TO RENDER: line 0: native reference missing (moaz has not read this line yet); line 1: native reference missing (moaz has not read this line yet); line 2: native reference missing (moaz has not read this line yet); line 3: native reference missing (moaz has not read this line yet); line 4: native reference missing (moaz has not read this line yet); line 5: native reference missing (moaz has not read this line yet)
