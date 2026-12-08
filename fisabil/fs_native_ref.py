@@ -264,6 +264,81 @@ def transcribe(path, k, n):
     print("->", out, len(res), "pieces")
 
 
+def align_stream(lines, P, start=0):
+    """moaz read most shorts in one breath (Dec 8: 466 pieces for 669 lines, a piece often holds 2-7 lines), so lines
+    are found WORD by word: the whole script (every line's words, in order) is aligned to the whole heard word stream.
+    1 anchors: word trigrams that occur exactly once in the script and once in what was heard, kept in order (longest
+      increasing chain);
+    2 between two anchors, a word DP (insert/delete 0.7, substitution = letter distance) that prefers the LATER heard
+      word on a tie, so a repeated word or a re-read phrase takes his last reading ("take the last one").
+    Returns ({line index: [heard index or None per script word]}, heard stream [(word, t0, t1, piece)])."""
+    from fs_words import script_words, fold, _lev
+    import bisect
+    H = [(w, x, y, q) for q, p in enumerate(P) for w, x, y in p["words"] if fold(w)]
+    S = [(li, k, w) for li in range(start, len(lines)) for k, w in enumerate(script_words(lines[li][2]))]
+    fs = [fold(w) for _li, _k, w in S]; fh = [fold(h[0]) for h in H]
+    def grams(v):
+        c = {}
+        for j in range(len(v) - 2):
+            c.setdefault((v[j], v[j + 1], v[j + 2]), []).append(j)
+        return c
+    gs, gh = grams(fs), grams(fh)
+    cand = sorted((ix[0], gh[g][0]) for g, ix in gs.items() if len(ix) == 1 and len(gh.get(g, [])) == 1)
+    # longest increasing chain in heard position
+    tails, tix, prev = [], [], [None] * len(cand)
+    for n, (i, j) in enumerate(cand):
+        p = bisect.bisect_left(tails, j)
+        if p == len(tails):
+            tails.append(j); tix.append(n)
+        else:
+            tails[p] = j; tix[p] = n
+        prev[n] = tix[p - 1] if p else None
+    chain, n = [], tix[-1] if tix else None
+    while n is not None:
+        chain.append(cand[n]); n = prev[n]
+    chain = chain[::-1]
+    anchors = [(-1, -1)] + [(i + d, j + d) for i, j in chain for d in range(3)]
+    anchors = sorted(set(anchors)) + [(len(S), len(H))]
+    mapping = [None] * len(S)
+    for (i0, j0), (i1, j1) in zip(anchors, anchors[1:]):
+        if i0 >= 0:
+            mapping[i0] = j0
+        a, b = list(range(i0 + 1, i1)), list(range(j0 + 1, j1))
+        if not a:
+            continue
+        n_, m_ = len(a), len(b)
+        if n_ * m_ > 4_000_000:                      # a huge unanchored stretch: leave it unmatched
+            continue
+        cost = lambda x, y: _lev(fs[a[x]], fh[b[y]]) / max(1, len(fs[a[x]]), len(fh[b[y]])) - 1e-5 * y
+        D = np.full((n_ + 1, m_ + 1), 1e9); D[0, :] = np.arange(m_ + 1) * 0.7; D[:, 0] = np.arange(n_ + 1) * 0.7
+        B = np.zeros((n_ + 1, m_ + 1), dtype=np.int8)
+        B[0, 1:] = 2; B[1:, 0] = 1
+        for x in range(1, n_ + 1):
+            for y in range(1, m_ + 1):
+                c_s = D[x - 1, y - 1] + cost(x - 1, y - 1); c_d = D[x - 1, y] + 0.7; c_i = D[x, y - 1] + 0.7
+                if c_s <= c_d and c_s <= c_i:
+                    D[x, y], B[x, y] = c_s, 0
+                elif c_d <= c_i:
+                    D[x, y], B[x, y] = c_d, 1
+                else:
+                    D[x, y], B[x, y] = c_i, 2
+        x, y = n_, m_
+        while x or y:
+            bb = B[x, y]
+            if bb == 0:
+                if cost(x - 1, y - 1) < 0.75:
+                    mapping[a[x - 1]] = b[y - 1]
+                x -= 1; y -= 1
+            elif bb == 1:
+                x -= 1
+            else:
+                y -= 1
+    per = {}
+    for (li, k, _w), j in zip(S, mapping):
+        per.setdefault(li, []).append(j)
+    return per, H
+
+
 def assemble(path, work=None):
     """all shards' pieces -> lines (in order) -> per-line references; pieces that are no line (moaz's remarks about a
     word, false starts) are heard again with language detection and listed in native/report.json for review."""
@@ -278,40 +353,45 @@ def assemble(path, work=None):
     P = [got_p[q] for q in range(len(pcs))]
     lines = expected()
     st = start_index(path, lines)
-    got = match(lines, [p["text"] for p in P], st)
+    per, H = align_stream(lines, P, st)
     idx = json.load(open(NR.INDEX, encoding="utf-8")) if os.path.exists(NR.INDEX) else {"lines": {}}
-    wm = None
-    for li, (p0, p1, s) in sorted(got.items()):
+    used, got, missing = set(), {}, []
+    for li in range(st, len(lines)):
+        js = [j for j in per.get(li, []) if j is not None]
+        nw = len(per.get(li, []))
+        if not nw or len(js) < max(1, int(0.6 * nw + 0.5)):
+            missing.append(lines[li]); continue
+        j0, j1 = min(js), max(js)
+        t0, t1 = max(0.0, H[j0][1] - 0.12), min(len(a) / 16000, H[j1][2] + 0.12)
+        hw = [(H[j][0], H[j][1] - t0, H[j][2] - t0) for j in range(j0, j1 + 1)]
+        used |= set(range(j0, j1 + 1))
         code, i, text = lines[li]
-        t0, t1 = P[p0]["t0"], P[p1]["t1"]
-        hw = [(w, x - t0, y - t0) for q in range(p0, p1 + 1) for w, x, y in P[q]["words"]]
-        e = analyse(wm, code, i, text, a[int(t0 * 16000):int(t1 * 16000)], hw=hw)
+        e = analyse(None, code, i, text, a[int(t0 * 16000):int(t1 * 16000)], hw=hw)
         e["src"] = [os.path.basename(path), round(t0, 2), round(t1, 2)]
+        e["matched_words"] = f"{len(js)}/{nw}"
         e["at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         idx["lines"][f"{code}:{i}"] = e
+        got[li] = e
         if e["comment_words"]:
-            print(f"  {code} L{i}: extra words {e['comment_words']}")
+            print(f"  {code} L{i}: extra words {e['comment_words']}", flush=True)
     json.dump(idx, open(NR.INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    used = {q for a_, b_, _s in got.values() for q in range(a_, b_ + 1)}
-    after = {}
-    for li, (p0, p1, _s) in got.items():
-        after[p1] = lines[li][:2]
-    rep = {"unmatched_pieces": [], "missing_lines": [], "comments": []}
-    wm2 = None
-    for q, p in enumerate(P):
-        if q in used:
-            continue
-        prev = max((k for k in after if k < q), default=None)
-        wm2 = wm2 or FT.load_listener()
-        segs, info = wm2.transcribe(a[int(p["t0"] * 16000):int(p["t1"] * 16000)], beam_size=5)
-        rep["unmatched_pieces"].append({"q": q, "t0": p["t0"], "t1": p["t1"], "ar": p["text"],
-                                        "auto": " ".join(x.text.strip() for x in segs), "lang": info.language,
-                                        "after_line": after.get(prev)})
-    have = {li for li in got}
-    rep["missing_lines"] = [lines[li][:2] + (lines[li][2],) for li in range(st, len(lines)) if li not in have]
+    # heard words that belong to no line: moaz's remarks (what a word means, a correction) -> listed for review
+    rep = {"remarks": [], "missing_lines": [list(x) for x in missing], "comments": []}
+    run = []
+    def flush():
+        if len(run) >= 2:
+            prev = max((li for li, e in got.items() if e["src"][2] <= H[run[0]][1] + 0.2), default=None)
+            rep["remarks"].append({"t0": H[run[0]][1], "t1": H[run[-1]][2], "text": " ".join(H[j][0] for j in run),
+                                   "after": list(lines[prev][:2]) if prev is not None else None})
+    for j in range(len(H)):
+        if j in used:
+            flush(); run = []
+        else:
+            run.append(j)
+    flush()
     rep["comments"] = [[e["code"], e["i"], e["comment_words"]] for e in idx["lines"].values() if e.get("comment_words")]
     json.dump(rep, open(os.path.join(NR.DIR, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"matched {len(got)} lines; unmatched pieces {len(rep['unmatched_pieces'])}; missing lines {len(rep['missing_lines'])}")
+    print(f"matched {len(got)} lines; remarks {len(rep['remarks'])}; missing lines {len(rep['missing_lines'])}")
     status()
 
 
