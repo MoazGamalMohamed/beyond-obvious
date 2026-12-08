@@ -33,6 +33,8 @@ LEX = {
     "بيه":    ("بِيه", "with it / it (bīh)", "author"),
     "هيعليها": ("هَيْعَلِّيها", "will raise it (hay-ʕallīha), moaz's own wording in his reading of A34", "author"),
     "صبور":   ("صَبُور", "patient", "author"),
+    "بتسحب":  ("بِتِسْحَب", "pulls (bitisḥab), A07 reword", "author"),
+    "صحي":    ("صِحِي", "woke up (ṣiḥi), A09 reword", "author"),
     "لفت":    ("لَفِّت", "went around (not laffaat)", "moaz"),
     "لفّت":   ("لَفِّت", "went around (not laffaat)", "moaz"),
     "مستقيم": ("مُسْتَقِيم", "straight (keep ق)", "moaz"),

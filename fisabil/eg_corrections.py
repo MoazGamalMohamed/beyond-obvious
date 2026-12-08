@@ -131,4 +131,8 @@ ERRORS = [
     ("2026-12-08", "«واحدة» (A08, B08) heard with a short a by moaz", "long vowels are timed against his reading too, but "
      "the measure cannot yet separate long from short a on single words (calibration on his own reading: long/short "
      "1.67x on average, but single words overlap): reported, not gated", "eg_timing (info only)"),
+    ("2026-12-08", "lines the voice could not say right in any take after the checks against moaz's reading",
+     "A07 «هتتشد»/«بتتشد» (vowel pushed into the t-sh cluster) -> «هتطول زي المكرونة» / «الجاذبية بتسحب رجليك…»; "
+     "B08 «بتوزّع الضغط» (il- dropped) -> «بتوزّع أي ضغط»; A09 «فاق» (always MSA q) -> «صحي»; A26 «في لحظة» "
+     "(laḥẓa said luḥẓa) -> «في اللحظة», as in its line 1", "eps/FS_A07, B08, A09, A26"),
 ]
