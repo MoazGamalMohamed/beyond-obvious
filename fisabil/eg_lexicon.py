@@ -921,7 +921,8 @@ AMBIG = {"نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية",
 
 # Spoken-only alternate spellings, tried automatically when a word keeps failing the listener in both its
 # diacritized and bare forms (captions never change). Grown once per stubborn word -> every future script inherits it.
-ALTS = {"آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
+ALTS = {"حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"],   # shadda the voice drops: doubled letter (Dec 8)
+    "آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
     "هتضلم": ["هَتِيضْلَم", "هَتْ اِضْلَم"],   # the voice backs the kasra next to ض into a damma; a long/forced i holds it
     "تضلم": ["تِيضْلَم", "تْ اِضْلَم"],
     # water: fed WITH tashkeel the voice says a light meem (moaz, Dec 7; every December take measured light by
