@@ -315,6 +315,78 @@ def assemble(path, work=None):
     status()
 
 
+def audit(codes):
+    """every SHIPPED line of these shorts against moaz's reading, without new takes: the vowel checker on the shipped
+    audio (with his waivers), the word-by-word comparison with his reading, the speaker check. -> native/audit.json"""
+    from phonemes import phones_timed
+    import eg_vowels as V, eg_voiceid as VID
+    out = {}
+    for code in codes:
+        vj = os.path.join(HERE, "vo", code + ".json"); wj = os.path.join(HERE, "vo", code + "_words.json")
+        if not (os.path.exists(vj) and os.path.exists(wj)):
+            out[code] = {"error": "no voice files"}; continue
+        meta, W = json.load(open(vj)), json.load(open(wj))
+        res = {}
+        for m, words in zip(meta, W):
+            wav = m["wav"] if os.path.exists(m["wav"]) else os.path.join(HERE, "vo", os.path.basename(m["wav"]))
+            if not os.path.exists(wav):
+                res[m["i"]] = ["shipped audio missing"]; continue
+            ph = phones_timed(wav)
+            toks, tg, cons, brk = FT.line_targets(m["text"])
+            st = FT.strict_set(toks) | {j for j, t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
+            nb, rep = V.check_line(tg, " ".join(p for p, _t in ph), st, FT.hard_set(toks), cons, brk)
+            probs = [f"«{w}» {why}" for _wi, w, whys in rep for why in whys]
+            nc = NR.compare(m["text"], wav, words, ph)
+            if nc is None:
+                probs.append("moaz has not read this line")
+            else:
+                probs += nc
+            probs += VID.check(wav, m.get("voice", ""))
+            res[m["i"]] = probs
+        out[code] = res
+        bad = {i: p for i, p in res.items() if p}
+        print(f"{code}: {len(bad)}/{len(res)} lines differ" + "".join(f"\n   L{i}: " + " | ".join(p) for i, p in bad.items()), flush=True)
+    json.dump(out, open(os.path.join(NR.DIR, "audit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return out
+
+
+def reconcile():
+    """where moaz's reading disagrees with our lexicon: the vowel checker's flags on HIS reading, grouped by word.
+    A flag he gets on every reading of a word is how he says it -> candidate lexicon change (his reading wins);
+    a flag on one reading among several is the listener's noise. -> native/reconcile.json, printed."""
+    import collections
+    idx = json.load(open(NR.INDEX, encoding="utf-8"))
+    occ = collections.defaultdict(list)                 # lexicon key -> [(code, i, flags on that word, his phones)]
+    for e in idx["lines"].values():
+        toks = FT.TOK.findall(e["text"])
+        fl = collections.defaultdict(list)
+        for wi, why in e["flags"]:
+            fl[wi].append(why)
+        for wi, t in enumerate(toks):
+            k = FT.lex_key(t)
+            if wi < len(e["words"]):
+                w = e["words"][wi]
+                ph = " ".join(p for p, tt in e["phones"] if w[1] - 0.02 <= tt <= w[2] + 0.02)
+            else:
+                ph = ""
+            occ[k].append((e["code"], e["i"], fl.get(wi, []), ph))
+    rows = []
+    for k, L in occ.items():
+        kinds = collections.Counter(NR._kind(w) for _c, _i, f, _p in L for w in set(f))
+        for kind, n in kinds.items():
+            if n >= max(1, (len(L) + 1) // 2):         # on at least half of his readings of the word
+                rows.append({"word": k, "lex": FT.LEX[k][0] if k in FT.LEX else None, "kind": kind,
+                             "flagged": n, "readings": len(L),
+                             "examples": [[c, i, f, p] for c, i, f, p in L if any(NR._kind(w) == kind for w in f)][:3]})
+    rows.sort(key=lambda r: (-r["flagged"], r["word"]))
+    json.dump(rows, open(os.path.join(NR.DIR, "reconcile.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(rows)} word/kind disagreements between moaz's reading and the lexicon")
+    for r in rows:
+        print(f"  {r['word']:<12} {r['lex'] or '-':<16} {r['kind']:<16} {r['flagged']}/{r['readings']}  "
+              + " ; ".join(f"{c[3:]} L{i} [{p}]" for c, i, _f, p in r["examples"]))
+    return rows
+
+
 def status():
     lines = expected()
     idx = json.load(open(NR.INDEX, encoding="utf-8")) if os.path.exists(NR.INDEX) else {"lines": {}}
@@ -340,5 +412,9 @@ if __name__ == "__main__":
         transcribe(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
     elif len(sys.argv) > 2 and sys.argv[1] == "assemble":
         assemble(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == "audit":
+        audit(sys.argv[2].split(","))
+    elif len(sys.argv) > 1 and sys.argv[1] == "reconcile":
+        reconcile()
     else:
         status()
