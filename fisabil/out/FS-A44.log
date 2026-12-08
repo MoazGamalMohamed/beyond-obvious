@@ -197,3 +197,30 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني البرق صناعي إزازة وببلاش؟
       phones: j aː m i l b a r s o m a j a i z e z uː b i b e l e ʃ
 TOTAL dur 18.79 s | lines with vowel issues: 1 | worst whisper 0.138
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 21399.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13408.30it/s]
+[3] E/Mariam: يعني أعمل من البرق كوباية؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35147.34it/s]
+     take 1: bad=2 [('أَعْمِل', ['extra vowel A']), ('البَرْق', ['extra vowel A'])] whisper=0.040 unheard=[] lively=21.6
+     take 2: bad=2 [('أَعْمِل', ['I->A (unclear)']), ('البَرْق', ['dropped A*'])] whisper=0.080 unheard=[] lively=18.4
+     take 3: bad=1 [('كُبَّايَة', ['dropped U'])] whisper=0.040 unheard=[] lively=21.7
+     take 4: bad=1 [('أَعْمِل', ['extra vowel A'])] whisper=0.040 unheard=[] lively=22.7
+     take 5: bad=2 [('أَعْمِل', ['extra vowel A']), ('البَرْق', ['extra vowel A'])] whisper=0.040 unheard=[] lively=23.2
+     take 6: bad=1 [('كُبَّايَة', ['U->I (unclear)'])] whisper=0.040 unheard=[] lively=17.5
+     take 7: bad=0 [] whisper=0.040 unheard=[] lively=16.0
+     take 8: bad=0 [] whisper=0.040 unheard=[] lively=21.6
+   => BEST bad=0 [] whisper=0.04 (8 takes)
+      say: يعني أَعْمِل من البَرْق كُبَّايَة؟
+      heard: يعني أعمل من البرق كباية
+      phones: j aː n i ʔ aː m i l m i n a l b a ɹ ʔ i k u b eː j a
+TOTAL dur 18.68 s | lines with vowel issues: 0 | worst whisper 0.138
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32331.92it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | البرق@0.00 | ضرب@0.42 | في@0.66 | الرملة!@0.76 | يا@1.32 | ترى@1.32 | ساب@1.76 | إيه؟@1.96
+l1 cut 0.11s flow=live nbad=0 pauses=0 | ساب@0.00 | أنبوبة@0.35 | إزاز@0.67 | مدفونة@1.23 | تحت@2.04 | الرمل!@2.26
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | البرق@0.00 | أسخن@0.56 | من@0.86 | سطح@0.96 | الشمس@1.26 | خمس@1.60 | مرات@1.88 | فالرمل@2.46 | بيسيح@3.24 | ويتحول@3.68 | لإزاز!@4.10
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | أعمل@0.40 | من@0.72 | البرق@0.84 | كوباية؟@1.18
+l4 cut 0.13s flow=live nbad=0 pauses=0 | اسمها@0.00 | البرق@0.38 | المتحجر@0.72 | وفيه@1.38 | منها@1.95 | أنابيب@2.37 | أطول@2.83 | من@3.19 | باب@3.45 | الأوضة!@3.77
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | البرق@0.36 | صنايعي@0.64 | إزاز@0.98 | وببلاش!@1.54
+[FS/FS-A44] 21.34s 1280 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A44/FS-A44.mp4
