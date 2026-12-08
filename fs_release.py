@@ -33,8 +33,18 @@ def voice_unchanged_since(mp4, code):
     if not c:
         return False
     vo = os.path.join("fisabil", "vo")
-    paths = [os.path.join(vo, code + ".json"), os.path.join(vo, code + "_*.wav")]
-    return subprocess.run(["git", "diff", "--quiet", c, "--"] + paths, cwd=HERE).returncode == 0
+    if subprocess.run(["git", "diff", "--quiet", c, "--", os.path.join(vo, code + "_*.wav")], cwd=HERE).returncode:
+        return False
+    # the json may differ only in verification results added later without touching the audio (moaz's reading,
+    # Dec 8: native_final/native_bad/native_info written by `fs_make <code> native` on the shipped takes)
+    old = subprocess.run(["git", "show", f"{c}:{vo}/{code}.json"], cwd=HERE, capture_output=True, text=True)
+    if old.returncode:
+        return False
+    strip = lambda meta: [{k: v for k, v in m.items() if k not in VERIFY_ONLY} for m in meta]
+    return strip(json.loads(old.stdout)) == strip(json.load(open(os.path.join(HERE, vo, code + ".json"), encoding="utf-8")))
+
+
+VERIFY_ONLY = ("native_final", "native_bad", "native_info")
 
 
 def verify(code):
