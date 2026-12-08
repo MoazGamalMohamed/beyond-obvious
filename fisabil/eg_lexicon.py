@@ -931,3 +931,11 @@ ALTS = {"آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": 
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
 FIRST_MODE = {"مَيَّة": "alt0", "المَيَّة": "alt0", "بمية": "bare"}
+
+# Words and patterns moaz has ruled out of the scripts (fs_make check refuses them, via fisabil_tts.missing_words)
+BANNED = {"لهوي": "moaz, Dec 8: never use «يا لهوي»; say «يا خبر!» or «يا نهار أبيض!»"}
+# Egyptian counts millions/billions with the FULL numeral: تمانية مليار, تلاتة مليون (moaz, Dec 8). The short form
+# belongs before a plural noun only (تمن دقايق, خمس تلاف).
+SHORT_NUM = {"تلات": "تلاتة", "اربع": "أربعة", "أربع": "أربعة", "خمس": "خمسة", "ست": "ستة", "سبع": "سبعة",
+             "تمن": "تمانية", "تسع": "تسعة", "عشر": "عشرة"}
+BIG_NUM = {"مليار", "مليون", "مليارات", "ملايين"}

@@ -2,7 +2,7 @@
 """فى سبيل العلم: data-driven storyboards. An episode lists one BEAT per line instead of hand-written shot code:
 
   BEATS = [
-    dict(shot="hook", who="E", mood="panic", bg="burst", sticker=("يا لهوي!", 1),
+    dict(shot="hook", who="E", mood="panic", bg="burst", sticker=("يا خبر!", 1),
          props=[P("1f30d", w=0, x=760, y=640, size=300, anim="spin")]),
     dict(shot="scene", bg="space", who="P", props=[...], arrow=(3, 760, 640), number=("١٤٥٠ كم/س", 4)),
     dict(shot="duo", bg="sky", mood_E="shock", mood_P="deadpan", props=[...]),

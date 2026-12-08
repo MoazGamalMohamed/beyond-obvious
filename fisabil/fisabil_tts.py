@@ -15,6 +15,7 @@ import os, re, shutil
 import numpy as np, torchaudio
 import fisabil_masri as MS
 from eg_lexicon import LEX, AMBIG, ALTS, FIRST_MODE
+import eg_lexicon as EL
 from eg_vowels import QFREE
 import eg_context as EC
 
@@ -78,8 +79,14 @@ def lex_key(tok):
 
 def missing_words(text):
     out = []
-    for t in TOK.findall(text):
+    toks = TOK.findall(text)
+    for i, t in enumerate(toks):
         k = lex_key(t)
+        if bare(t) in EL.BANNED:
+            out.append(t + f" (banned: {EL.BANNED[bare(t)]})")
+            continue
+        if bare(t) in EL.SHORT_NUM and i + 1 < len(toks) and bare(toks[i + 1]) in EL.BIG_NUM:
+            out.append(f"{t} {toks[i + 1]} (Egyptian says {EL.SHORT_NUM[bare(t)]} {bare(toks[i + 1])})")
         if k not in LEX:
             out.append(t)
         elif bare(t) in AMBIG and not HAR.search(t):

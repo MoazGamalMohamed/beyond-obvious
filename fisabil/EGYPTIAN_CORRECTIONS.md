@@ -47,6 +47,14 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-07 | «زي الصاروخ»: the article i after the glide y was called missing on every shipped take | after a word ending in y/w the article vowel merges with the glide and cannot be heard apart (same as [i] after [j] inside a word): not judged there; after other consonants it is still required | `eg_vowels.b_need_vowel` |
 | 2026-12-07 | A third voice on «ست شهور ليل» (A02): Mariam's take slid to a man's pitch (~105 Hz) for one phrase; every word was right, so the pronunciation check passed it (same drift in A19, B17 and 30+ held lines) | every phrase of every take and of the shipped audio must stay in its speaker's pitch range (one speaker per line); drifting takes are refused and re-recorded | `eg_voiceid, fisabil_tts.full_check + vo_gate` |
 | 2026-12-08 | «التاوب بيعدي» (B05) said as biyʕaddi = passes, not biyiʕdi = is contagious (meaning changed) | بيعدي/بتعدي/يعدي/تعدي/هيعدي/هتعدي are homographs: a script must write the tashkeel of the sense it means (بِيِعْدِي contagious, بِيْعَدِّي pass), fs_make check refuses the bare word; B05 re-voiced: the voice could not hold the i of بِيِعْدِي in 36 takes, so L1 says «التاوب مُعْدِي», L4 «بيتعدي» | `eg_lexicon.AMBIG + LEX, fisabil_tts.missing_words` |
+| 2026-12-08 | «تمن مليار» (A08): Egyptian counts billions with the full numeral | «تمانية مليار»; any short numeral (تلات … عشر) right before مليار/مليون is refused, the short form stays only before plural nouns (تمن دقايق, خمس تلاف) | `eg_lexicon.SHORT_NUM/BIG_NUM, fisabil_tts.missing_words` |
+| 2026-12-08 | «يا لهوي» (B07, A01): moaz does not want this exclamation | «يا خبر!» (B07) / «يا نهار أبيض!» | `eg_lexicon.BANNED, fisabil_tts.missing_words` |
+| 2026-12-08 | «نَفْسَها» (B06) said nafasha: an extra vowel on ف where the sukun is | target نَفْسَهَا kept; the phoneme check did not catch the inserted vowel -> checked against moaz's own reading | `native reference recording (moaz, pending)` |
+| 2026-12-08 | «حباية» (B07) said with a single b, no shadda | target حَبَّايَة; gemination is now checked against moaz's reading | `native reference recording (moaz, pending)` |
+| 2026-12-08 | «واحدة» (A08, B08) said with a short a after w | target وَاحْدَة (long aa); vowel length is now checked against moaz's reading | `native reference recording (moaz, pending)` |
+| 2026-12-08 | «قبل» (A07) said with a heavy MSA q | Egyptian ʔabl (light, glottal); checked against moaz's reading | `native reference recording (moaz, pending)` |
+| 2026-12-08 | «وتطول وتطول» (A07) sounded like a third speaker | the pitch-only speaker check missed it; the speaker check is being moved to voice embeddings on the final audio | `eg_voiceid (being strengthened)` |
+| 2026-12-08 | pauses inside a sentence (between words) | pause only after a full sentence or question | `final-audio pause rule (being added)` |
 
 ## moaz's own corrections (25 words, never overridden)
 
