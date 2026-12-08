@@ -135,4 +135,6 @@ ERRORS = [
      "A07 «هتتشد»/«بتتشد» (vowel pushed into the t-sh cluster) -> «هتطول زي المكرونة» / «الجاذبية بتسحب رجليك…»; "
      "B08 «بتوزّع الضغط» (il- dropped) -> «بتوزّع أي ضغط»; A09 «فاق» (always MSA q) -> «صحي»; A26 «في لحظة» "
      "(laḥẓa said luḥẓa) -> «في اللحظة», as in its line 1", "eps/FS_A07, B08, A09, A26"),
+    ("2026-12-08", "«هيّ» (B15 L6) said with one y (shadda timing 0.68 vs moaz 1.7)", "doubled-letter spelling "
+     "هِيْيَ / وِهِيْيَ offered to the voice", "eg_lexicon.ALTS, eg_timing"),
 ]
