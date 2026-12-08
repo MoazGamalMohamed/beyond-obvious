@@ -155,9 +155,42 @@ def summarize(label, rows):
     return counts
 
 
+def page_reels(page_id, tok, since):
+    """Every reel on the Page (published and scheduled) created on/after `since`."""
+    out = paged("%s/video_reels" % page_id, tok,
+                lambda u: M.get(u, tok=tok, limit=50,
+                                fields="id,description,created_time,scheduled_publish_time,published")
+                if not u.startswith("http") else M._req(u),
+                lambda r: (r.get("created_time") or "9")[:10] < since.isoformat())
+    return [r for r in out if (r.get("created_time") or "")[:10] >= since.isoformat()]
+
+
 def audit_fb(b, now, tok):
     items = month_items(b["meta"], "fb")
     state = load(b["fb"], {}).get("posted", {})
+    since = datetime.date.fromisoformat(MONTH + "-01") - datetime.timedelta(days=40)
+    try:
+        reels = page_reels(b["page"], tok, since)
+    except Exception as e:
+        reels = None
+        print("  (could not list the Page's reels: %s)" % str(e)[:150])
+    if reels is not None:
+        tracked = set(str(v) for v in state.values())
+        print("  (Page holds %d reel(s) created since %s)" % (len(reels), since))
+        for it in items:
+            k = key80(it.get("caption"))
+            hits = [r for r in reels if k and norm(r.get("description")).startswith(k)]
+            ids = [str(r["id"]) for r in hits]
+            sid = str(state.get(it["video_file"]) or "")
+            if len(hits) > 1:
+                print("      DUPLICATE  %-8s %d reels on the Page: %s (state %s)" % (
+                    it["episode"], len(hits), " ".join(
+                        "%s[%s]" % (r["id"], r.get("scheduled_publish_time") or r.get("created_time")) for r in hits),
+                    sid or "-"))
+            elif hits and ids[0] != sid:
+                print("      UNTRACKED  %-8s Page reel %s sched=%s published=%s (state %s)" % (
+                    it["episode"], ids[0], hits[0].get("scheduled_publish_time"), hits[0].get("published"),
+                    sid or "-"))
     rows = []
     for it in items:
         vid = state.get(it["video_file"])
