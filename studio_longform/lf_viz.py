@@ -7,6 +7,8 @@
   logline - ages 5, 10, 20, 40, 80 equally spaced: if felt time is logarithmic, each doubling feels the same
   memdots - remembered events along a life: sparse early, a bump from ~10 to ~30, thin during routine
   friction - two rough skin surfaces sliding: bumps snag at the contact points, which glow as heat
+  pulse    - the bomb pulse: carbon-14 in the air nearly doubles by 1963, then fades (mark=<year> reads a cell off it)
+  lifespans - how long each kind of cell lasts, log scale from a day to a lifetime (upto=N shows the first N rows)
 
 All three are animated from the beat's local time lt and stay readable behind a caption.
 """
@@ -246,8 +248,98 @@ def friction(c, lt, dur, key="year", labels=True):
         sc.text(c, "BUMPS SNAG \u2192 HEAT", W / 2, cy + gap + depth + 80, 54, sc.HEAD, (1.0, 0.82, 0.40, h), align="c")
 
 
+# ---------------------------------------------------------------- "new body every 7 years" (BO, Jan 2027)
+RED = (1.0, 0.48, 0.36)
+# Carbon-14 in the air, relative to the pre-1955 level (northern hemisphere, smoothed; Hua et al. 2013/2022).
+PULSE = [(1950, 1.00), (1955, 1.01), (1958, 1.12), (1960, 1.22), (1962, 1.45), (1963, 1.80), (1964, 1.90),
+         (1965, 1.76), (1966, 1.66), (1968, 1.56), (1970, 1.50), (1975, 1.36), (1980, 1.26), (1985, 1.20),
+         (1990, 1.15), (1995, 1.11), (2000, 1.08), (2005, 1.06), (2010, 1.04), (2015, 1.02), (2020, 1.00),
+         (2025, 0.99)]
+
+
+def _pulse_at(yr):
+    for (y0, v0), (y1, v1) in zip(PULSE, PULSE[1:]):
+        if y0 <= yr <= y1:
+            return v0 + (v1 - v0) * (yr - y0) / (y1 - y0)
+    return PULSE[-1][1]
+
+
+def pulse(c, lt, dur, key="week", labels=True, mark=None):
+    """The bomb pulse: carbon-14 in the air nearly doubles by 1963, then slowly returns.
+    mark=<year>: a cell born that year, read off the curve (its DNA carries that level)."""
+    xa, xb, yb, yt = 300, 1640, 880, 300
+    X = lambda yr: xa + (xb - xa) * (yr - 1950) / 75.0
+    Y = lambda v: yb - (yb - yt) * (v - 0.8) / 1.2
+    a0 = ease_out(prog(lt, 0.0, 0.5))
+    c.set_source_rgba(*sc.INK, 0.8 * a0); c.set_line_width(4)
+    c.move_to(xa, yt - 20); c.line_to(xa, yb); c.line_to(xb + 20, yb); c.stroke()
+    c.set_source_rgba(*sc.SUB, 0.55 * a0); c.set_line_width(3); c.set_dash([14, 12])
+    c.move_to(xa, Y(1.0)); c.line_to(xb, Y(1.0)); c.stroke(); c.set_dash([])
+    if labels:
+        for yr in (1950, 1963, 1975, 2000, 2025):
+            sc.text(c, str(yr), X(yr), yb + 56, 38, sc.HEAD, (*sc.SUB, a0), align="c")
+        sc.text(c, "BEFORE THE TESTS", xb, Y(1.0) + 52, 34, sc.HEAD, (*sc.SUB, a0), align="r", track=2)
+        sc.text(c, "CARBON-14 IN THE AIR", xa + 20, yt - 40, 40, sc.HEAD, (*sc.INK, a0), track=2)
+    f = ease(prog(lt, 0.4, min(dur * 0.55, 4.0)))
+    yr_end = 1950 + 75 * f
+    if f > 0:
+        c.set_source_rgba(*GOLD, 1.0); c.set_line_width(9); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_line_join(cairo.LINE_JOIN_ROUND)
+        c.move_to(X(1950), Y(1.0))
+        yr = 1950.0
+        while yr < yr_end:
+            yr = min(yr_end, yr + 0.25); c.line_to(X(yr), Y(_pulse_at(yr)))
+        c.stroke()
+        _glow(c, X(yr_end), Y(_pulse_at(yr_end)), 40, GOLD, 0.8)
+    b = ease_out(prog(lt, 1.6, 2.3)) if labels else 0
+    if b > 0:
+        sc.text(c, "1963: NEARLY DOUBLE", X(1964) + 30, Y(1.90) + 10, 44, sc.HEAD, (*GOLD, b), track=1)
+        sc.text(c, "TEST BAN", X(1963), yb - 16, 30, sc.HEAD, (*RED, b), align="c", track=2)
+        c.set_source_rgba(*RED, 0.7 * b); c.set_line_width(3); c.move_to(X(1963), yb - 50); c.line_to(X(1963), Y(1.82)); c.stroke()
+    if mark and labels:
+        m = ease_out(prog(lt, min(dur * 0.55, 4.0) + 0.2, min(dur * 0.55, 4.0) + 0.9))
+        if m > 0:
+            v = _pulse_at(mark); x, y = X(mark), Y(v)
+            c.set_source_rgba(*BLUE, m); c.set_line_width(4); c.set_dash([10, 8])
+            c.move_to(x, yb); c.line_to(x, y); c.line_to(xa, y); c.stroke(); c.set_dash([])
+            c.new_sub_path(); c.arc(x, y, 16, 0, 2 * math.pi); c.set_source_rgba(*BLUE, m); c.fill()
+            sc.text(c, f"A CELL BORN IN {mark}", x + 30, y - 40, 40, sc.HEAD, (*BLUE, m), track=1)
+
+
+# lifespans on a log time scale: (label, days, colour)  (Sender & Milo 2021; Spalding 2005/2008; Bergmann 2009)
+LIFE = [("GUT LINING", 4, BLUE), ("SKIN", 30, BLUE), ("RED BLOOD CELLS", 120, BLUE),
+        ("BONE", 3650, GOLD), ("FAT CELLS", 3650, GOLD), ("HEART MUSCLE", None, RED),
+        ("BRAIN CORTEX", None, RED), ("EYE LENS CORE", None, RED)]
+
+
+def lifespans(c, lt, dur, key="year", labels=True, upto=None):
+    """How long each kind of cell lasts before it is replaced, on a log scale from a day to a lifetime."""
+    xa, xb = 640, 1700
+    life = 80 * 365.0
+    X = lambda d: xa + (xb - xa) * math.log10(max(d, 1)) / math.log10(life)
+    rows = LIFE if upto is None else LIFE[:upto]
+    a0 = ease_out(prog(lt, 0.0, 0.5))
+    y0, dy = 250, 92
+    if labels:
+        for d, lab in ((1, "1 DAY"), (30, "1 MONTH"), (365, "1 YEAR"), (3650, "10 YEARS"), (life, "A LIFETIME")):
+            x = X(d)
+            c.set_source_rgba(*sc.SUB, 0.35 * a0); c.set_line_width(2); c.move_to(x, y0 - 50); c.line_to(x, y0 + dy * len(LIFE) - 40); c.stroke()
+            sc.text(c, lab, x, y0 - 70, 30, sc.HEAD, (*sc.SUB, a0), align="c", track=2)
+    for i, (lab, d, col) in enumerate(rows):
+        y = y0 + i * dy
+        a = ease_out(prog(lt, 0.3 + 0.38 * i, 0.9 + 0.38 * i))
+        if a <= 0:
+            continue
+        end = X(d) if d else xb
+        c.set_source_rgba(*col, 0.92); c.rectangle(xa, y - 26, (end - xa) * a, 52); c.fill()
+        if labels:
+            sc.text(c, lab, xa - 30, y + 14, 40, sc.HEAD, (*sc.INK, a), align="r")
+            if d is None and a > 0.95:
+                sc.text(c, "NEVER OR BARELY REPLACED", xb - 16, y + 12, 28, sc.HEAD, (0.06, 0.08, 0.16, 1.0), align="r", track=1)
+
+
 VIZ = {"atom": atom, "repel": repel, "foil": foil, "slice": year_slice, "logline": logline, "memdots": memdots,
-       "friction": friction}
+       "friction": friction, "pulse": pulse, "lifespans": lifespans}
 
 
 def draw(c, name, lt, dur, key, quiet=False, **opts):
@@ -263,4 +355,4 @@ def draw(c, name, lt, dur, key, quiet=False, **opts):
     if quiet:
         c.push_group(); f(c, lt, dur, key, labels=False); c.pop_group_to_source(); c.paint_with_alpha(0.45)
     else:
-        f(c, lt, dur, key)
+        f(c, lt, dur, key, **opts)

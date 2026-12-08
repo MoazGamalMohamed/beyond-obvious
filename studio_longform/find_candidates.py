@@ -2,6 +2,8 @@
 """Find licence-clean replacement images for long-form beats (runs on the GitHub runner).
 
 Reads qa/candidates_in.json = {"queries": {"<beat query>": ["search 1", "search 2", ...], ...}}
+A search may start with "nasa:" (NASA images only), "video:" (moving footage: Commons video + NASA video)
+or "nasavid:" (NASA video only).
 For every search it collects candidates from
   * Wikimedia Commons (bitmap files, landscape, >= 1600 px wide, licence PD / CC0 / CC BY only,
     never ShareAlike, never rawpixel), and
@@ -67,6 +69,40 @@ def nasa(q, n=6):
         if len(out) >= n: break
     return out
 
+def commons_video(q, n=12):
+    """Commons video files (webm/ogv), any aspect, >= 640 px high, same licence rule as images."""
+    p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": q + " filetype:video",
+         "gsrnamespace": 6, "gsrlimit": 40, "prop": "videoinfo", "viprop": "url|size|extmetadata", "viurlwidth": 480}
+    r = get(API, params=p)
+    if r is None or not r.ok: return []
+    pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda x: x.get("index", 99))
+    out = []
+    for pg in pages:
+        vi = (pg.get("videoinfo") or [{}])[0]; md = vi.get("extmetadata", {})
+        lic = strip(md.get("LicenseShortName", {}).get("value"))
+        art = strip(md.get("Artist", {}).get("value")); cred = strip(md.get("Credit", {}).get("value"))
+        w, h, dur = vi.get("width", 0), vi.get("height", 0), vi.get("duration", 0)
+        if not OK_LIC.match(lic) or "sa" in lic.lower().replace("-", " ").split() or "rawpixel" in (art + cred).lower():
+            continue
+        if h < 640 or (dur and dur < 6):
+            continue
+        out.append({"src": "commons-video", "file": pg["title"][5:], "license": lic, "creator": art[:80] or cred[:80],
+                    "thumb": vi.get("thumburl"), "size": f"{w}x{h} {dur:.0f}s" if dur else f"{w}x{h}"})
+        if len(out) >= n: break
+    return out
+
+def nasa_video(q, n=12):
+    r = get("https://images-api.nasa.gov/search", params={"q": q, "media_type": "video"})
+    if r is None or not r.ok: return []
+    out = []
+    for it in r.json().get("collection", {}).get("items", [])[:n * 2]:
+        d = (it.get("data") or [{}])[0]; lk = (it.get("links") or [{}])[0].get("href")
+        if not lk: continue
+        out.append({"src": "nasa-video", "nasa_id": d.get("nasa_id"), "file": d.get("title", "")[:70],
+                    "license": "Public domain (NASA)", "creator": d.get("center") or "NASA", "thumb": lk, "size": "video"})
+        if len(out) >= n: break
+    return out
+
 def font(sz):
     for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", os.path.join(HERE, "assets/fonts/Montserrat-Bold.ttf")):
         if os.path.exists(f): return ImageFont.truetype(f, sz)
@@ -98,6 +134,10 @@ def main():
         for s in searches:
             if s.startswith("nasa:"):                     # "nasa:<terms>" searches only the NASA library
                 found = nasa(s[5:].strip(), n=12)
+            elif s.startswith("video:"):                  # "video:<terms>" = moving footage (Commons + NASA)
+                found = commons_video(s[6:].strip()) + nasa_video(s[6:].strip(), n=6)
+            elif s.startswith("nasavid:"):
+                found = nasa_video(s[8:].strip())
             else:
                 found = commons(s) + (nasa(s) if cfg.get("nasa", True) else [])
             for c in found:
