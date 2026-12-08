@@ -890,3 +890,89 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: لا كده العطش هيزيد
       phones: l a k e d a l a tʃ h aɪ z iː d
 TOTAL dur 15.61 s | lines with vowel issues: 1 | worst whisper 0.083
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6128.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5428.25it/s]
+[1] P/Mohammed: لأ! دي مالحة أوي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19641.11it/s]
+     take 1: bad=0 [] whisper=0.433 unheard=[] lively=14.2
+     take 2: bad=2 [('مَالْحَة', ['extra vowel A']), ('أَوِي', ['dropped A'])] whisper=0.433 unheard=[] lively=12.6
+     take 3: bad=0 [] whisper=0.433 unheard=[] lively=15.3
+     take 4: bad=1 [('أَوِي', ['dropped A'])] whisper=0.433 unheard=[] lively=12.6
+     take 5: bad=0 [] whisper=0.067 unheard=[] lively=15.2
+     take 6: bad=0 [] whisper=0.067 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.067 (6 takes)
+      say: لَأ! دِي مالحة أَوِي!
+      heard: لا دي ملحة اوي
+      phones: l a ʔ d i m a l ħ a ʔ a w i
+TOTAL dur 15.47 s | lines with vowel issues: 0 | worst whisper 0.083
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28501.13it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | تايهة@0.00 | في@0.29 | البحر@0.39 | وعطشانة@0.71 | هشرب@1.45 | من@1.75 | البحر!@1.89
+l1 cut 0.00s flow=edges nbad=0 pauses=1 | لأ!@0.00 | دي@0.42 | مالحة@1.14 | أوي!@1.48
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | إزاي؟@0.00 | ما@0.74 | هي@0.88 | مَيَّة@1.00 | زي@1.20 | أي@1.44 | مَيَّة!@1.58
+l3 cut 0.00s flow=live nbad=1 pauses=0 | فيها@0.00 | ملح@0.26 | كتير@0.52 | والكلية@1.03 | بتاخد@1.89 | مَيَّة@2.47 | من@2.75 | جسمِك@2.93 | عشان@3.39 | تشيله.@3.67
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | تشربي@0.30 | كباية@0.64 | تخسري@1.36 | أكتر@1.80 | منها!@2.22
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | بحر@0.00 | كامل@0.42 | قدامي@0.78 | وهموت@1.46 | من@1.70 | العطش؟!@1.84
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6124.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5474.70it/s]
+[1] P/Mohammed: لأ! دي مالحة أوي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26219.42it/s]
+     take 1: bad=1 [('أَوِي', ['dropped A'])] whisper=0.433 unheard=[] lively=16.2
+     take 2: bad=1 [('أَوِي', ['dropped A'])] whisper=0.200 unheard=[] lively=17.7
+     take 3: bad=0 [] whisper=0.433 unheard=[] lively=15.3
+     take 4: bad=0 [] whisper=0.433 unheard=[] lively=24.8
+     take 5: bad=1 [('أَوِي', ['dropped A'])] whisper=0.000 unheard=[] lively=13.7
+     take 6: bad=1 [('أَوِي', ['dropped A'])] whisper=0.567 unheard=['مالحه'] lively=18.4
+     take 7: bad=0 [] whisper=0.067 unheard=[] lively=19.0
+     take 8: bad=0 [] whisper=0.433 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.067 (8 takes)
+      say: لَأ! دي مالحة أوي!
+      heard: لا دي ملحة اوي
+      phones: l a ʔ d i m a l ħ a ʔ a w i
+[3] P/Mohammed: فيها ملح كتير… والكلية بتاخد مَيَّة من جسمِك عشان تشيله.
+     take 1: bad=1 [('مَيَّة', ['dropped A*', 'said light (1.02 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.8
+     take 2: bad=1 [('مَيَّة', ['dropped A*', 'said light (1.15 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.9
+     take 3: bad=1 [('مَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.8
+     take 4: bad=1 [('مَيَّة', ['said light (0.90 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.3
+     take 5: bad=2 [('مَيَّة', ['said light (1.13 x plain a, needs <= 0.85): heavy letter not heard']), ('عَشَان', ['extra vowel e'])] whisper=0.020 unheard=[] lively=15.7
+     take 6: bad=1 [('جِسْمِك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.2
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=15.5
+     take 8: bad=1 [('مَيَّة', ['dropped A*', 'said light (1.14 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.020 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: فِيهَا مَلْح كِتِير. وِالكِلْيَة بِتَاخُد ميه من جِسْمِك عَشَان تشيله.
+      heard: فيها ملح كتير والكلية بتاخد مية من جسمك عشان تشيله
+      phones: f iː h ɛ r m ɛ l h e k i t iː r w i l k e l i ɛ b i t e x ʊ b m aɪ j e m i ŋ ɡ i s m i k a ʃ a n t e ʃ iː l ʊ
+TOTAL dur 15.72 s | lines with vowel issues: 0 | worst whisper 0.083
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14593.31it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | تايهة@0.00 | في@0.29 | البحر@0.39 | وعطشانة@0.71 | هشرب@1.45 | من@1.75 | البحر!@1.89
+l1 cut 0.06s flow=live nbad=0 pauses=1 | لأ!@0.00 | دي@0.40 | مالحة@0.98 | أوي!@1.36
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | إزاي؟@0.00 | ما@0.74 | هي@0.88 | مَيَّة@1.00 | زي@1.20 | أي@1.44 | مَيَّة!@1.58
+l3 cut 0.00s flow=live nbad=0 pauses=0 | فيها@0.00 | ملح@0.29 | كتير@0.55 | والكلية@1.10 | بتاخد@2.00 | مَيَّة@2.46 | من@2.74 | جسمِك@2.90 | عشان@3.30 | تشيله.@3.56
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | تشربي@0.30 | كباية@0.64 | تخسري@1.36 | أكتر@1.80 | منها!@2.22
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | بحر@0.00 | كامل@0.42 | قدامي@0.78 | وهموت@1.46 | من@1.70 | العطش؟!@1.84
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6639.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5990.74it/s]
+[1] P/Mohammed: لأ! دي مالحة أوي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14077.74it/s]
+     take 1: bad=0 [] whisper=0.433 unheard=[] lively=10.0
+     take 2: bad=0 [] whisper=0.433 unheard=[] lively=22.7
+     take 3: bad=0 [] whisper=0.433 unheard=[] lively=14.2
+     take 4: bad=0 [] whisper=0.433 unheard=[] lively=28.3
+     take 5: bad=0 [] whisper=0.067 unheard=[] lively=14.5
+     take 6: bad=0 [] whisper=0.433 unheard=[] lively=22.1
+     take 7: bad=1 [('أَوِي', ['dropped A'])] whisper=0.433 unheard=[] lively=36.8
+     take 8: bad=0 [] whisper=0.567 unheard=['مالحه'] lively=15.1
+   => BEST bad=0 [] whisper=0.067 (8 takes)
+      say: لَأ! دِي مَالْحَة أَوِي!
+      heard: لا دي مالح قوي
+      phones: l a d i m a l ħ a ʔ a w i
+TOTAL dur 15.6 s | lines with vowel issues: 0 | worst whisper 0.083
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28660.51it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | تايهة@0.00 | في@0.29 | البحر@0.39 | وعطشانة@0.71 | هشرب@1.45 | من@1.75 | البحر!@1.89
+l1 cut 0.09s flow=live nbad=0 pauses=1 | لأ!@0.00 | دي@0.43 | مالحة@1.06 | أوي!@1.28
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | إزاي؟@0.00 | ما@0.74 | هي@0.88 | مَيَّة@1.00 | زي@1.20 | أي@1.44 | مَيَّة!@1.58
+l3 cut 0.00s flow=live nbad=0 pauses=0 | فيها@0.00 | ملح@0.29 | كتير@0.55 | والكلية@1.10 | بتاخد@2.00 | مَيَّة@2.46 | من@2.74 | جسمِك@2.90 | عشان@3.30 | تشيله.@3.56
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | تشربي@0.30 | كباية@0.64 | تخسري@1.36 | أكتر@1.80 | منها!@2.22
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | بحر@0.00 | كامل@0.42 | قدامي@0.78 | وهموت@1.46 | من@1.70 | العطش؟!@1.84
