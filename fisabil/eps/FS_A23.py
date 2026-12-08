@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Investigations")
 EP = dict(code="FS-A23", kind="لو", title="رواد الفضاء بيرجعوا أطول… والسبب غريب 🚀",
           hook="لو عشت في محطة الفضاء؟", music=_m, credit=_c, lines=lines(
-    ("E", "هعيش في محطة الفضاء… وأرجع أطول!"),
+    ("E", "هطلع الفضاء… وأرجع أطول!"),
     ("P", "فعلًا… رواد الفضاء بيطولوا كام سانتي هناك."),
     ("E", "إزاي؟!"),
     ("P", "مفيش جاذبية بتكبس على ضهرهم… فالفقرات بتتمدد."),
@@ -21,7 +21,7 @@ CAPTION = "رواد الفضاء بيرجعوا أطول من الأول… ود
 PIN = "لو تطول ٥ سانتي… تروح الفضاء؟ 😂🚀"
 BEATS = [
     dict(shot="hook", who="E", mood="happy", arms="cheer", sticker=("أطول!", "أطول"),
-         props=[P("1f6f0_fe0f", w="محطة", x=820, y=520, size=220, anim="bob"), P("1f4cf", w="أطول", x=280, y=580, size=200, anim="pop")]),
+         props=[P("1f6f0_fe0f", w="الفضاء", x=820, y=520, size=220, anim="bob"), P("1f4cf", w="أطول", x=280, y=580, size=200, anim="pop")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f468_200d_1f680", w="رواد", x=560, y=680, size=320, anim="stretch")],
          number=("+٥ سم", "سانتي", 820, 360, 110)),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("إزاي؟!", "إزاي"),
