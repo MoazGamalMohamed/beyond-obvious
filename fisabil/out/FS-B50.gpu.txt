@@ -1,0 +1,27 @@
+[FS-B50] check OK (6 lines)
+[FS-B50] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B50 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.0 | lively 24.0 | 2.6s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 3.52s
+   line 2 P: vowels [[1, 'بِيْجُوع', ['extra vowel A']], [5, 'النُّجُوم', ['article il- not said (ال dropped)']]] | words 0.094 | lively 14.0 | 3.08s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 2.0s
+   line 4 P: vowels [[6, 'لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'extra vowel A']], [7, 'الأَوِّل', ['article l not said (ال dropped)']]] | words 0.045 | lively 17.3 | 3.91s
+   line 5 E: vowels [[5, 'أَنَا', ['dropped A', 'A->O']]] | words 0.07 | lively 20.6 | 2.75s
+[FS-B50] lines [2, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B50 12 2,4,5
+   line 0 E: vowels OK | words 0.0 | lively 24.0 | 2.6s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 3.52s
+   line 2 P: vowels [[1, 'بِيْجُوع', ['U->W (vowel heard as consonant)', 'extra vowel A']], [5, 'النُّجُوم', ['article il- not said (ال dropped)']]] | words 0.062 | lively 19.6 | 2.81s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 2.0s
+   line 4 P: vowels [[2, 'وِاقْعُدِي', ['U->W (vowel heard as consonant)', 'extra vowel A']], [7, 'الأَوِّل', ['dropped I', 'extra vowel e']]] | words 0.045 | lively 15.0 | 3.85s
+   line 5 E: vowels OK | words 0.0 | lively 19.1 | 2.95s
+[FS-B50] lines [2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B50 12 2,4
+   line 0 E: vowels OK | words 0.0 | lively 24.0 | 2.6s
+   line 1 P: vowels OK | words 0.0 | lively 17.3 | 3.52s
+   line 2 P: vowels [[1, 'بِيْجُوع', ['extra vowel A']], [5, 'النُّجُوم', ['article il- not said (ال dropped)']]] | words 0.031 | lively 15.9 | 3.0s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 2.0s
+   line 4 P: vowels [[6, 'لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'extra vowel A']], [7, 'الأَوِّل', ['dropped I']]] | words 0.023 | lively 15.8 | 3.93s
+   line 5 E: vowels OK | words 0.0 | lively 19.1 | 2.95s
+[FS-B50] lines [2, 4] not clean yet -> stop
+[FS-B50] lines [2, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B50 fix

@@ -1,0 +1,23 @@
+[FS-B34] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 925.62it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 8732.43it/s]
+   rescore line 1: 1 -> 2 [('بِيْعِيد', ['extra vowel A']), ('نُقْصُد', ['MSA q (Egyptian says a glottal stop)'])]
+   rescore line 4: 0 -> 1 [('البُقّ', ['article il- not said (ال dropped)'])]
+[FS-B34] re-voicing only lines [1, 4]
+  $ fisabil_vo.py FS-B34 12 1,4
+   line 0 E: vowels OK | words 0.029 | lively 20.5 | 2.3s
+   line 1 P: vowels [[4, 'المُخّ', ['extra vowel I']]] | words 0.019 | lively 14.0 | 4.43s
+   line 2 E: vowels OK | words 0.0 | lively 21.7 | 1.97s
+   line 3 P: vowels OK | words 0.059 | lively 32.8 | 2.88s
+   line 4 P: vowels OK | words 0.091 | lively 17.4 | 5.03s
+   line 5 E: vowels OK | words 0.163 | lively 21.7 | 2.86s
+[FS-B34] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B34 12 1
+   line 0 E: vowels OK | words 0.029 | lively 20.5 | 2.3s
+   line 1 P: vowels OK | words 0.019 | lively 12.7 | 4.64s
+   line 2 E: vowels OK | words 0.0 | lively 21.7 | 1.97s
+   line 3 P: vowels OK | words 0.059 | lively 32.8 | 2.88s
+   line 4 P: vowels OK | words 0.091 | lively 17.4 | 5.03s
+   line 5 E: vowels OK | words 0.163 | lively 21.7 | 2.86s
+  $ fs_words.py FS-B34
+[FS-B34] voice verified (all lines pass the gate) in 23.8 min

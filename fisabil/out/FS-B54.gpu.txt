@@ -1,0 +1,27 @@
+[FS-B54] check OK (6 lines)
+[FS-B54] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B54 12 0,1,2,3,4,5
+   line 0 E: vowels [[3, 'القَهْوَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']]] | words 0.0 | lively 22.2 | 2.6s
+   line 1 P: vowels [[3, 'بِسُرْعَة', ['I->U (unclear)']]] | words 0.0 | lively 14.3 | 4.28s
+   line 2 P: vowels OK | words 0.0 | lively 15.0 | 4.1s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 2.04s
+   line 4 P: vowels [[0, 'مِش', ['dropped I']], [3, 'القَهْوَة', ['extra vowel U']], [7, 'المِعْدَة', ['I->A (unclear)']]] | words 0.026 | lively 17.7 | 3.37s
+   line 5 E: vowels [[2, 'القَهْوَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.037 | lively 21.1 | 2.12s
+[FS-B54] lines [0, 1, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B54 12 0,1,4,5
+   line 0 E: vowels [[4, 'لَازِم', ['dropped I']]] | words 0.0 | lively 20.0 | 2.64s
+   line 1 P: vowels [[7, 'النَّاس', ['A->I']]] | words 0.0 | lively 14.2 | 4.28s
+   line 2 P: vowels OK | words 0.0 | lively 15.0 | 4.1s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 2.04s
+   line 4 P: vowels [[6, 'بِتْنَبِّه', ['dropped I']], [7, 'المِعْدَة', ['I->A (unclear)']]] | words 0.0 | lively 11.5 | 3.19s
+   line 5 E: vowels OK | words 0.0 | lively 22.0 | 2.12s
+[FS-B54] lines [0, 1, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B54 12 0,1,4
+   line 0 E: vowels OK | words 0.0 | lively 15.9 | 2.64s
+   line 1 P: vowels OK | words 0.114 | lively 12.5 | 3.64s
+   line 2 P: vowels OK | words 0.0 | lively 15.0 | 4.1s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 2.04s
+   line 4 P: vowels [[3, 'القَهْوَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U']], [7, 'المِعْدَة', ['I->A (unclear)']]] | words 0.026 | lively 15.1 | 3.35s
+   line 5 E: vowels OK | words 0.0 | lively 22.0 | 2.12s
+[FS-B54] lines [4] not clean yet -> stop
+[FS-B54] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B54 fix
