@@ -155,6 +155,9 @@ def delete_dupes(sched):
     sys.exit(1 if bad else 0)
 
 
+MAX_DAYS = int(os.environ.get("FB_MAX_DAYS", "27"))
+
+
 def main():
     sched = json.load(open(SCHED, encoding="utf-8"))
     if MODE == "list": return audit(sched)
@@ -166,7 +169,12 @@ def main():
             continue
         if fb.get("facebook_video_id"):
             M.log("skip (already scheduled on FB):", film["stem"], fb["facebook_video_id"]); continue
-        if unix(film["publish_at"]) - time.time() < 20 * 60:
+        ahead = unix(film["publish_at"]) - time.time()
+        if ahead > MAX_DAYS * 86400:
+            # Facebook refused a video 29.2 days out ("scheduled publish time is invalid"); 23 days worked.
+            M.log("LATER %s: slot %s is %.1f days out (> %d); run again closer to it"
+                  % (film["stem"], film["publish_at"], ahead / 86400, MAX_DAYS)); continue
+        if ahead < 20 * 60:
             M.log("SKIP %s: slot %s is too close or past" % (film["stem"], film["publish_at"])); bad += 1; continue
         os.environ["META_PAGE_ID"] = fb["page"]
         pid, name, ptok, _ig = M.resolve()

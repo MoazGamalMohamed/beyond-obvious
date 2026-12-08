@@ -68,7 +68,34 @@ def nasa(i, **kw):
     return dict(url=NASAV + i + "/" + i + "~large.mp4", credit="NASA (public domain)", **kw)
 
 
-CLIPS = {}      # filled from the candidates review
+CLIPS = {
+    # NASA (public domain)
+    "earthnight": dict(file="File:Five Minutes in Orbit (154728).webm"),
+    "reentry":    nasa("art001m1203451716", t=30),
+    "saturn":     nasa("Ultimate Saturn V Launch w Enhanced Sound"),
+    "plane":      dict(url=NASAV + "GSFC_20151113_OLYMPEX_m12060_DC8_Chase/GSFC_20151113_OLYMPEX_m12060_DC8_Chase~orig.mp4",
+                       credit="NASA (public domain)"),   # NASA DC-8 airliner in flight (279 s)
+    "iss":        nasa("iss065m262900054-Soyuz_MS-18_Undocking_from_International_Space_Station_211016_1544573", ss=595, t=30),     # station + docked Soyuz over Earth
+    "soyuz":      nasa("iss065m262900054-Soyuz_MS-18_Undocking_from_International_Space_Station_211016_1544573", ss=1295, t=30),    # Soyuz drifting away over Earth
+    # Wikimedia Commons (public domain / CC0 / CC BY)
+    "moon":       dict(file="File:Mond Nacht Zeitraffer - Moon Night 2 Timelapse (Royalty Free) (Kostenlos) 3840x2160p 60FPS.webm"),
+    "moonrise":   dict(file="File:Arising Moon and clouds.webm"),
+    "tide":       dict(file="File:Awaroa Inlet - timelapse.webm"),
+    "redwood":    dict(file="File:Fife Creek - January 2023 - Sarah Stierch.webm"),
+    "sequoia":    dict(file="File:Sequoia National Park - The GENERAL SHERMAN TREE (HD).webm", ss=20, t=60),
+    "chicken":    dict(file="File:Gallus gallus domesticus - Kanagawa 2025 2 15.webm"),
+    "rooster":    dict(file="File:2022-06-15 ŠMARJE GALLIFORMES Gallus gallus domesticus DOMAČA KOKOŠ.webm"),
+    "boil":       dict(file="File:Boiling water - 2025 jan 9.webm"),
+    "mountains":  dict(file="File:The Himalayan - Mt.Everest Base Camp trek HD Time Lapse.webm", ss=10, t=90),
+    "weights":    dict(file="File:Power Lifting Competition (989710).webm"),
+    "bridge":     dict(file="File:Golden Gate Bridge Timelapse.webm"),
+    "highjump":   dict(file="File:Saut en hauteur par un athlète américain (Schonfield) (1900).webm"),
+    "albatross":  dict(file="File:Laysan albatross takes off (54765778696).webm"),
+    "elephants":  dict(file="File:A herd of elephant of Hoollongapar Gibbon Sanctuary, Jorhat - Assam.webm"),
+    "skydive":    dict(file="File:Parachuting with Finnish flag Tour de Sky Oulu 2014-08-10.webm"),
+    "jet":        dict(file="File:Blue Angels US Navy 2025.webm", ss=288, t=40),   # pilot under g (PD, US Navy)
+    "city":       dict(file="File:Time-lapse of New York City skyline July 2023.webm", ss=0, t=60),
+}
 
 
 def S(chapter, scene, narration, **d):
@@ -86,7 +113,7 @@ SCRIPT = [
       viz="orbits", vopt={"mode": "iss"}),
     S("cold", "shot",
       "This is what would happen to you, to the sky, to the oceans and to the Moon, from the first second to a million years from now.",
-      imgs=["clip:moonrise@2"]),
+      imgs=["clip:moon@2"]),
     S("cold", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=3.2),
 
     # ==================== 1. THE FIRST SECOND ====================
@@ -99,7 +126,7 @@ SCRIPT = [
       num=2, suffix="x", title="your weight", sub="70 kg feels like 140 kg", imgs=["clip:weights@12"]),
     S("hour", "shot",
       "Your heart would have to push blood up to your brain against twice the pull. Stand up too fast, and the world would go grey. Some people would faint, the way fighter pilots can black out in hard turns.",
-      cap="Twice the pull on your blood", imgs=["clip:centrifuge@4"]),
+      cap="Twice the pull on your blood", imgs=["clip:jet@2"]),
     S("hour", "shot",
       "Everything falls faster. A phone slipping from your hand would hit the floor in a third of a second instead of almost half, and land with twice the energy.",
       cap="Falls hit twice as hard", imgs=["clip:skydive@3"]),
@@ -114,13 +141,13 @@ SCRIPT = [
       imgs=["clip:bridge@4"]),
     S("hour", "shot",
       "Airliners are built to survive two and a half times their normal load, so their wings would hold. But every plane in the sky would suddenly be far too heavy for the air holding it up. Pilots would have to dive into thicker air just to keep flying.",
-      cap="Built for 2.5 times their weight", imgs=["clip:plane@2"]),
+      cap="Built for 2.5 times their weight", imgs=["clip:plane@16"]),
 
     # ==================== 2. THE FIRST HOUR ====================
     S("week", "chapter", "", idx=2, hold=2.4),
     S("week", "shot",
       "Now look up. Four hundred kilometres above you, the Space Station is racing around Earth at about twenty-eight thousand kilometres an hour. That's exactly fast enough to keep falling around the planet, without ever hitting it.",
-      cap="About 28,000 km per hour", imgs=["clip:iss@3"]),
+      cap="About 28,000 km per hour", imgs=["clip:iss@5"]),
     S("week", "shot",
       "With twice the pull, that speed isn't nearly enough. The station would dive into the thick air within about five minutes, and break apart in a streak of fire.",
       viz="orbits", vopt={"mode": "iss"}),
@@ -144,13 +171,13 @@ SCRIPT = [
       viz="sky", vopt={"stage": "heat"}),
     S("week", "statement",
       "Across much of the planet, it would be hotter than the hottest day ever recorded.",
-      title="THE SKY FALLS, AND HEATS UP", imgs=["clip:heat@2"]),
+      title="THE SKY FALLS, AND HEATS UP", imgs=["desert heat haze sand dunes"]),
 
     # ==================== 3. THE FIRST MONTH ====================
     S("year", "chapter", "", idx=3, hold=2.4),
     S("year", "shot",
       "Over the next days, that heat would slowly drain away into the oceans and out into space. But up in the night sky, something bigger is happening.",
-      imgs=["clip:moonrise@10"]),
+      imgs=["clip:moon@8"]),
     S("year", "shot",
       "The Moon circles us at just the right speed for its distance. With Earth's pull doubled, it's suddenly far too slow. It starts to fall toward us.",
       viz="orbits"),
@@ -159,7 +186,7 @@ SCRIPT = [
       viz="orbits"),
     S("year", "shot",
       "At its closest, the full Moon would look three times wider than it does tonight.",
-      cap="Three times wider", imgs=["clip:moonrise@20*0.7"]),
+      cap="Three times wider", imgs=["clip:moonrise@4"]),
     S("year", "stat",
       "And the Moon pulls the tides. Even with Earth's stronger grip on the oceans, the tides it raises at its closest would be roughly thirteen times bigger than today's.",
       num=13, suffix="x", title="bigger tides", sub="each time the Moon swings closest", imgs=["clip:tide@3"]),
@@ -168,7 +195,7 @@ SCRIPT = [
       imgs=["clip:tide@14"]),
     S("year", "shot",
       "Life would be in trouble too. The tallest trees on Earth, the redwoods, already struggle to lift water more than a hundred metres. With twice the pull, their tops would dry out and die.",
-      cap="Redwoods: up to about 115 m", imgs=["clip:redwood@3"]),
+      cap="Redwoods: up to about 115 m", imgs=["clip:redwood@0*0.85"]),
     S("year", "shot",
       "Big birds like albatrosses, which already need a long run to take off, would struggle to get off the ground. Small birds would cope better.",
       imgs=["clip:albatross@0"]),
@@ -177,7 +204,7 @@ SCRIPT = [
       cap="UC Davis, 1960s", imgs=["clip:chicken@2"]),
     S("year", "shot",
       "The birds grew smaller, lost much of their fat, and their leg bones got heavier. No human has ever lived at double gravity for long. Nobody knows how we'd cope for a lifetime.",
-      imgs=["clip:chicken@12"]),
+      imgs=["clip:rooster@0*0.9"]),
 
     # ==================== 4. A THOUSAND YEARS ====================
     S("k1000", "chapter", "", idx=4, hold=2.4),
@@ -214,13 +241,13 @@ SCRIPT = [
     S("payoff", "chapter", "", idx=6, hold=2.4),
     S("payoff", "shot",
       "So what does all this tell us? Almost everything about our world is tuned to exactly one g: the height of our trees, the size of our mountains, the way our hearts pump and how fast our rockets have to fly.",
-      imgs=["clip:redwood@20"]),
+      imgs=["clip:sequoia@5"]),
     S("payoff", "shot",
       "Gravity is the force you never notice, because it never changes. Double it, and within minutes we'd lose our satellites, within the hour, our sky as we know it, and within days, our Moon as we know it.",
-      imgs=["clip:iss@20"]),
+      imgs=["clip:soyuz@5"]),
     S("payoff", "statement",
       "The pull that keeps your feet on the ground is set just right. We only see how right when we imagine it twice as strong.",
-      title="ONE G IS JUST RIGHT", imgs=["clip:moonrise@30"]),
+      title="ONE G IS JUST RIGHT", imgs=["clip:moon@4"]),
     S("payoff", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=4.0),
 ]
 
@@ -233,7 +260,7 @@ Physics notes: orbits computed with Newton's law for twice Earth's pull; atmosph
 TAGS = "#gravity #whatif #space #physics #moon #whatiflab"
 
 THUMB = {
-    "img": "clip:moonrise@2",
+    "img": "clip:moon@2",
     "lines": [("GRAVITY x2", "F4F7FB"), ("TONIGHT", "FF8A3C")],
     "sub": "The Moon swings in to a third of its distance",
     "size": 150,
