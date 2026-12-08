@@ -1,0 +1,110 @@
+name: Long-form 3D terrain fly-overs
+
+# Renders real-terrain fly-over shots in Blender (USGS 3DEP elevation + USGS orthoimagery, both public
+# domain) and publishes each shot as <shot>.mp4 on the public release "lf-3d", where fetch_clips.py
+# downloads it like any other clip. Push studio_longform/terrain/render_terrain.json =
+#   {"shots": ["yellowstone_caldera", ...], "chunks": 8, "res": "1920x1080"}
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-10eaga"]
+    paths:
+      - "studio_longform/terrain/render_terrain.json"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      shots: ${{ steps.m.outputs.shots }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: studio_longform/terrain
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open("studio_longform/terrain/render_terrain.json"))
+          n = int(c.get("chunks", 8))
+          inc = [{"shot": s, "chunk": i, "of": n} for s in c["shots"] for i in range(n)]
+          print("matrix=" + json.dumps({"include": inc}))
+          print("shots=" + json.dumps(c["shots"]))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: studio_longform/terrain
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-5.3.0-linux-x64
+      - name: Install Blender 5.3
+        run: |
+          if [ ! -x ~/blender/blender ]; then
+            curl -sSL --retry 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+            mkdir -p ~/blender && tar -xJf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libxi6 libxkbcommon0 libegl1 libgl1 > /dev/null
+          pip install -q numpy pillow requests
+      - name: Fetch terrain
+        run: python3 studio_longform/terrain/fetch_terrain.py ${{ matrix.shot }}
+      - name: Render frames
+        run: |
+          D=studio_longform/build/terrain/${{ matrix.shot }}
+          N=$(python3 -c "import json;c=json.load(open('$D/shot.json'));print(int(c.get('seconds',10)*c.get('fps',30)))")
+          K=$(( (N + ${{ matrix.of }} - 1) / ${{ matrix.of }} ))
+          A=$(( ${{ matrix.chunk }} * K + 1 )); B=$(( A + K - 1 ))
+          RES=$(python3 -c "import json;print(json.load(open('studio_longform/terrain/render_terrain.json')).get('res','1920x1080'))")
+          TERRAIN_DIR=$D TERRAIN_OUT=/tmp/frames TERRAIN_RES=$RES TERRAIN_FRAMES=$A:$B \
+            xvfb-run -a ~/blender/blender -b -noaudio -P studio_longform/terrain/flyover.py > /tmp/bl.log 2>&1 || { tail -40 /tmp/bl.log; exit 1; }
+          grep -c Saved /tmp/bl.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tf-${{ matrix.shot }}-${{ matrix.chunk }}
+          path: /tmp/frames/
+          retention-days: 2
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJson(needs.plan.outputs.shots) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tf-${{ matrix.shot }}-*
+          path: /tmp/frames
+          merge-multiple: true
+      - name: Encode and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ls /tmp/frames | wc -l
+          ffmpeg -v error -y -framerate 30 -i /tmp/frames/frame_%04d.png -c:v libx264 -preset slow -crf 17 \
+            -pix_fmt yuv420p -movflags +faststart ${{ matrix.shot }}.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ${{ matrix.shot }}.mp4
+          gh release view lf-3d -R ${{ github.repository }} > /dev/null 2>&1 || \
+            gh release create lf-3d -R ${{ github.repository }} --title "Long-form 3D shots" \
+              --notes "Rendered fly-overs (USGS public-domain elevation + imagery) used by the long-form films."
+          gh release upload lf-3d ${{ matrix.shot }}.mp4 -R ${{ github.repository }} --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-${{ matrix.shot }}
+          path: ${{ matrix.shot }}.mp4
