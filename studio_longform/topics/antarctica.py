@@ -117,11 +117,10 @@ CLIPS = {
     "pig1":       nasa(PIG, title="Iceberg B-46 from Pine Island Glacier", ss=0, t=5.5, crop="iw*0.72:ih*0.72:0:ih*0.28"),
     "pig2":       nasa(PIG, title="Iceberg B-46 from Pine Island Glacier", ss=21.4, t=4.6, crop="iw*0.72:ih*0.72:0:ih*0.28"),
     "drift":      nasa(IS2, title="ICESat-2: Antarctica", ss=133, t=9),
-    "rema":       dict(file="File:The Reference Elevation Model of Antarctica (REMA) (SVS4478 - REMA comp 04 4k 1080p30 2).webm"),  # NASA SVS (PD)
-    # Wikimedia Commons, CC BY 3.0 (Blagoj Klincharski): 4K drone footage
-    "gullet":     dict(file="File:The Gullet, Antarctica.webm"),
-    "rossmist":   dict(file="File:Ross Ice Shelf, Antarctica 2.webm"),
-    "pibay":      dict(file="File:Pine Island Bay, Antarctica.webm"),
+    "rema":       dict(url="https://svs.gsfc.nasa.gov/vis/a000000/a004400/a004478/REMA_comp_04_4k_1080p30_2.mp4",
+                       credit="The Reference Elevation Model of Antarctica (REMA), NASA Scientific Visualization Studio (public domain)"),
+    # (Wikimedia Commons drone clips gullet / rossmist / pibay dropped Dec 8: Commons now rate-limits GitHub runners,
+    #  so every shot here comes from NASA servers or our own renders)
 }
 
 
@@ -143,7 +142,7 @@ SCRIPT = [
       title="WHAT'S UNDER THE ICE?", imgs=["clip:antmelt@0*0.8"]),
     S("cold", "shot",
       "No human has ever stood on any of it. Most of it has not seen daylight for millions of years.",
-      cap="Unseen for millions of years", imgs=["clip:gullet@10*0.8"]),
+      cap="Unseen for millions of years", imgs=["clip:peaks@14*0.8"]),
     S("cold", "shot",
       "But we can see it. Planes carrying radar have mapped the rock beneath the ice, one flight line at a time.",
       cap="Mapped by radar, from the air", imgs=["clip:mcmair@0*0.9", "clip:window@1*0.8"]),
@@ -152,7 +151,7 @@ SCRIPT = [
       cap="Let's take the ice away", imgs=["clip:antmelt@2*1.0"]),
     S("cold", "shot",
       "And the strangest thing of all is not what scientists have found down there. It's how much is still waiting to be found.",
-      cap="Still waiting to be found", imgs=["clip:halo@0*0.75", "clip:rossmist@196*0.8"]),
+      cap="Still waiting to be found", imgs=["clip:halo@0*0.75", "clip:seaice@8*0.8"]),
     S("cold", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=3.2),
 
     # ==================== 1. A CONTINENT BURIED ====================
@@ -186,7 +185,7 @@ SCRIPT = [
     S("week", "chapter", "", idx=2, hold=2.4),
     S("week", "shot",
       "Here is the first surprise. Under all that ice, there is liquid water.",
-      cap="Liquid water under the ice", imgs=["clip:pibay@20*0.8"]),
+      cap="Liquid water under the ice", imgs=["clip:crevasses@6*0.8"]),
     S("week", "shot",
       "The rock is warmed from below by the Earth's own heat. The thick ice above traps that heat like a blanket, and the enormous pressure lets the bottom of the ice melt.",
       cap="Warmed from below, pressed from above", imgs=["clip:plateau@14*0.8"]),
@@ -297,7 +296,7 @@ SCRIPT = [
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "Which brings us to the question everyone asks. What if all of this ice really did melt?",
-      cap="What if it all melted?", imgs=["clip:rossmist@20*0.8"]),
+      cap="What if it all melted?", imgs=["clip:plateau@30*0.8"]),
     S("million", "shot",
       "There is enough water locked up here to raise the world's oceans by about 58 metres. That's higher than a 20-storey building, along every coast on Earth.",
       cap="+58 m of sea level", viz="sealevel"),
@@ -315,7 +314,7 @@ SCRIPT = [
       cap="Thwaites: the Doomsday Glacier", imgs=["clip:pig1@0*0.8", "antarctica thwaites glacier"]),
     S("million", "shot",
       "Its neighbour, Pine Island Glacier, keeps shedding icebergs. This one broke away in 2018.",
-      cap="Pine Island Glacier, 2018", imgs=["clip:pig2@0*0.8", "clip:pibay@36*0.8"]),
+      cap="Pine Island Glacier, 2018", imgs=["clip:pig2@0*0.8", "clip:pig1@1*0.8"]),
     S("million", "shot",
       "Satellites that weigh the ice from orbit show Antarctica losing about 130 billion tonnes of it every year.",
       cap="~130 billion tonnes a year", imgs=["clip:crevasses@0*0.8"]),
@@ -339,7 +338,7 @@ SCRIPT = [
       cap="Still unexplored", imgs=["clip:gamburtsev@8*0.6", "clip:denman@8*0.6"]),
     S("payoff", "shot",
       "Antarctica is the last great unexplored landscape on our planet. It's been hiding in plain sight, under the ice.",
-      cap="The last unexplored landscape", imgs=["clip:gullet@60*0.8"]),
+      cap="The last unexplored landscape", imgs=["clip:traverse@20*0.8"]),
     S("payoff", "statement",
       "So the next time you see that big white shape at the bottom of the map, remember. It isn't empty. It's covered.",
       title="IT ISN'T EMPTY. IT'S COVERED.", imgs=["clip:antmelt@6*0.6"]),

@@ -73,7 +73,9 @@ CLIPS = {
     "supernova": dict(url=NASAV + "GSFC_20100126_Nova_m10547_SuperNova/GSFC_20100126_Nova_m10547_SuperNova~orig.mp4",
                       credit="NASA Goddard Space Flight Center (public domain)"),
     "earthnight": dict(file="File:Five Minutes in Orbit (154728).webm"),   # NASA (public domain): the ISS over Earth at night
-    "lava":     dict(file="File:Basaltic lava flow eruption (early morning, 23 March 2021) (Geldingadalur Valley, Iceland) 3.webm"),
+    "lava":    dict(url="https://usgs-ocapsv2-public-input-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/video/multimediaFile-2249.mp4",
+                    ss=7.8, t=30, crop="iw*0.88:ih*0.88:iw*0.12:0",   # skip the title cards; crop drops the USGS corner bug
+                    credit="Kilauea fissure 8 lava flows, 2018, U.S. Geological Survey / Hawaiian Volcano Observatory (public domain)"),
     "plane":    dict(url=NASAV + "GSFC_20151113_OLYMPEX_m12060_DC8_Chase/GSFC_20151113_OLYMPEX_m12060_DC8_Chase~orig.mp4",
                      credit="NASA (public domain)"),
     # filmed cloud chambers (Wikimedia Commons). Cloud Chamber.ogv (CC BY 3.0) carries burned-in captions along the
