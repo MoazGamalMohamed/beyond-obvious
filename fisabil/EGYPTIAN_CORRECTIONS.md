@@ -66,6 +66,9 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-08 | B26 «لفّت» held single even with the doubled spelling; A28 «كُلّ ليلة» said kulli | B26 -> «رجلي بتلف بالعكس!»; A28 -> «يا سلام! هصوره على طول.» (words from moaz's reading) | `eps/FS_B26, FS_A28` |
 | 2026-12-08 | A09 «صحي» (vowel blurred in every take; moaz never said it) and A36 «موجود» (first a dropped) | A09 -> «…ولما الهوا دخل البدلة، الوعي رجع!»; A36 -> «ده الحوت الأزرق، ولسه عايش!» | `eps/FS_A09, FS_A36` |
 | 2026-12-08 | A28 «يا سلام!» said salim + Mariam's pitch drift on that line in every round | -> «حلو أوي! هصوره على طول.» | `eps/FS_A28` |
+| 2026-12-08 | January lines that failed every GPU/CPU take (one pass over all of them before re-voicing) | B38 البريزة -> «الحيطة دي ليها وش…»; B40 بيحلو -> أحلى; A42 شوية dropped; B44 سمعت dropped; A46 «في المسافات القصيرة» (MSA q) dropped; B46 القديمة (MSA q) -> «مع السنين»; B48 drift at the start -> «يا خبر… بَلَعْت…»; A52 هتفرملي/ساعتها -> «تقفي في مكانك على طول»; A54 عيني -> «رمشة العين… أسرع منها»; A56 كإنها -> «زي ما تكون», الذرات -> spoken الزَّرَّات (Egyptian z) | `eps/FS_*, eg_lexicon.ALTS, eg_context` |
+| 2026-12-08 | A10 «والجيب» said with a soft ج (j) instead of the Egyptian hard g (moaz) | every ج-word must be heard with g, as moaz says it (his reading decides loanwords like جاكيت); the vowel checker had dʒ and g in one class, so it never saw it | `native_ref.jeem (shipped audio, nref3), native_ref.jeem_take (every take)` |
+| 2026-12-08 | A10: a third voice (moaz): Mariam opened «بلية صغيرة…» at 0.69x her pitch for 0.64 s | low-pitch rule tightened to 0.72x for 0.5 s (the deepest long phrase in all 1577 voiced phrases; also A15 L0, A16 L2) | `eg_voiceid vid3` |
 
 ## moaz's own corrections (25 words, never overridden)
 
