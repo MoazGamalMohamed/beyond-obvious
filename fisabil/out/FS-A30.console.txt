@@ -2,19 +2,19 @@
   [FS-A30] line 2: slip-prone word 'البشر' (failed 62% of 29 takes) - consider rewording
   [FS-A30] line 3: slip-prone word 'مستحيل' (failed 62% of 42 takes) - consider rewording
 [FS-A30] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53491.70it/s]
-   rescore line 2: 0 -> 1 [('وَاحْدَة', ['extra vowel e where the script has a sukun'])]
-[FS-A30] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A30 8 2
-   line 0 E: vowels OK | words 0.0 | lively 24.5 | 3.0s
-   line 1 P: vowels OK | words 0.023 | lively 14.9 | 3.76s
-   line 2 P: vowels OK | words 0.02 | lively 17.0 | 3.98s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25253.26it/s]
+  $ fs_words.py FS-A30
+[FS-A30] lines [0] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A30 8 0
+   line 0 E: vowels OK | words 0.0 | lively 21.5 | 2.88s
+   line 1 P: vowels OK | words 0.023 | lively 14.9 | 3.6s
+   line 2 P: vowels OK | words 0.02 | lively 17.0 | 3.79s
    line 3 E: vowels OK | words 0.0 | lively 25.5 | 2.7s
    line 4 P: vowels OK | words 0.033 | lively 16.0 | 2.44s
-   line 5 E: vowels OK | words 0.038 | lively 22.6 | 1.94s
+   line 5 E: vowels OK | words 0.038 | lively 22.6 | 1.83s
   $ fs_words.py FS-A30
   $ fs_story.py FS-A30 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/FS-A30.mp4
   $ fs_story.py FS-A30 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/cover.png
   $ fs_story.py FS-A30 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/qa_sheet.png
-[FS-A30] QA: 19.7s, -14.3 LUFS
-[FS-A30] done in 22.8 min
+[FS-A30] QA: 19.7s, -14.4 LUFS
+[FS-A30] done in 17.5 min
