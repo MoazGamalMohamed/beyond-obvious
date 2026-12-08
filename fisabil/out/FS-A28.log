@@ -172,3 +172,100 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: هيبان في السماء بحجمك في إيدك وانتمادت دراعك
       phones: h aɪ b eː n f i s s a m ɛ b ɛ h a ɡ m ə k a f iː d a k w i n t ɛ m ɛ d ə d d ə r ɑ a k
 TOTAL dur 16.63 s | lines with vowel issues: 1 | worst whisper 0.119
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6062.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5534.77it/s]
+[0] E/Mariam: لو المشتري مكان القمر… منظر يجنن!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36673.78it/s]
+     take 1: bad=2 [('المُشْتَرِي', ['article l not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.100 unheard=[] lively=15.4
+     take 2: bad=4 [('المُشْتَرِي', ['article l not said (ال dropped)']), ('القَمَر', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('يِجَنِّن', ['I->E']), ('voice', ["voice drift 0.18-0.44 s at 93 Hz = 0.45x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.59-1.04 s at 86 Hz = 0.42x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.100 unheard=[] lively=34.9
+     take 3: bad=1 [('المُشْتَرِي', ['article l not said (ال dropped)'])] whisper=0.275 unheard=[] lively=20.9
+     take 4: bad=1 [('يِجَنِّن', ['dropped I'])] whisper=0.000 unheard=[] lively=18.1
+     take 5: bad=0 [] whisper=0.167 unheard=[] lively=19.2
+     take 6: bad=1 [('يِجَنِّن', ['I->A (unclear)'])] whisper=0.133 unheard=[] lively=14.3
+     take 7: bad=2 [('المُشْتَرِي', ['article l not said (ال dropped)']), ('يِجَنِّن', ['dropped I'])] whisper=0.100 unheard=[] lively=24.4
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=15.2
+   => BEST bad=0 [] whisper=0.167 (8 takes)
+      say: لو المشتري مكان الءَمَر. منظر يِجَنِّن!
+      heard: لو المشتري ما كان الأمر منظري جناً
+      phones: l aʊ l m u ʃ t ɛ r iː m ɛ k ɛ n ə l a m a r m a n z a r iː ɡ ɛ n n ə n
+TOTAL dur 16.51 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21630.91it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.68 | القمر@0.84 | منظر@1.38 | يجنن!@1.74
+l1 cut 0.00s flow=raw nbad=1 pauses=0 | هيبان@0.00 | في@0.58 | السما@0.70 | بحجم@1.04 | كف@1.50 | إيدك@1.60 | وإنت@2.03 | مادد@2.91 | دراعك!@2.91
+l2 cut 0.00s flow=live nbad=2 pauses=0 | يا@0.00 | سلام!@0.12 | هصوره@0.68 | كل@1.22 | ليلة.@1.44
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.32 | لفوق@1.70 | أعلى@2.19 | من@2.78 | العمارات!@2.92
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.13 | البيت؟@1.23
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@0.99 | يوم،@1.21 | ومن@1.59 | غير@1.85 | ميعاد!@2.09
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7060.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5631.16it/s]
+[1] P/Mohammed: هيبان في السما بحجم كف إيدك… وإنت مادد دراعك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36580.99it/s]
+     take 1: bad=1 [('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.048 unheard=[] lively=14.3
+     take 2: bad=2 [('كَفّ', ['extra vowel E']), ('دِرَاعَك', ['dropped I*'])] whisper=0.048 unheard=[] lively=12.1
+     take 3: bad=1 [('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.048 unheard=[] lively=15.3
+     take 4: bad=1 [('دِرَاعَك', ['dropped I*'])] whisper=0.024 unheard=[] lively=13.8
+     take 5: bad=2 [('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped A*'])] whisper=0.210 unheard=['ماد'] lively=13.5
+     take 6: bad=2 [('هَيْبَان', ['extra vowel I']), ('دِرَاعَك', ['dropped I*'])] whisper=0.071 unheard=[] lively=15.2
+     take 7: bad=3 [('هَيْبَان', ['extra vowel I']), ('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*'])] whisper=0.095 unheard=[] lively=13.3
+     take 8: bad=2 [('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.024 unheard=[] lively=14.9
+   => BEST bad=1 [(8, 'دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.048 (8 takes)  <-- CHECK
+      say: هَيْبَان فِي السَّمَا بحجم كف إيدك. وِإِنْتَ مادد دِرَاعَك!
+      heard: هيبان في السماء بحجم كاف إيدك وإنت مدد دراعك
+      phones: h aɪ b ɛ n f ɪ s s ə m a b h a ɡ m ə k a f iː d ə k w ɛ ɪ n t a m ɛ d ə d r ɔ k
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+     take 1: bad=1 [('سَلَام', ['dropped A'])] whisper=0.676 unheard=['سلام'] lively=27.5
+     take 2: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=27.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=28.8
+     take 4: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=20.6
+     take 5: bad=2 [('هَصَوَّرُه', ['dropped A*', 'dropped U']), ('voice', ["voice drift 1.06-1.78 s at 530 Hz = 2.60x Mariam's normal pitch (squeal)"])] whisper=0.048 unheard=[] lively=33.1
+     take 6: bad=0 [] whisper=0.048 unheard=[] lively=22.4
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: يَا سلام! هصوره كل ليلة.
+      heard: يا سلام هصوروا كل ليلة
+      phones: j a s e l a q a s a w a ɹ u k u l l i l i l a
+TOTAL dur 16.22 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6503.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5323.13it/s]
+[1] P/Mohammed: هيبان في السما بحجم كف إيدك… وإنت مادد دراعك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35232.98it/s]
+     take 1: bad=2 [('هَيْبَان', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.048 unheard=[] lively=12.6
+     take 2: bad=1 [('إِيدَك', ['extra vowel I'])] whisper=0.071 unheard=[] lively=14.8
+     take 3: bad=2 [('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*'])] whisper=0.143 unheard=[] lively=12.8
+     take 4: bad=2 [('إِيدَك', ['extra vowel E']), ('دِرَاعَك', ['dropped A*'])] whisper=0.095 unheard=[] lively=15.2
+     take 5: bad=2 [('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*'])] whisper=0.095 unheard=[] lively=13.2
+     take 6: bad=2 [('كَفّ', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.048 unheard=[] lively=14.9
+     take 7: bad=1 [('دِرَاعَك', ['dropped I*'])] whisper=0.095 unheard=[] lively=14.3
+     take 8: bad=2 [('كَفّ', ['extra vowel I']), ('دِرَاعَك', ['dropped A*'])] whisper=0.024 unheard=[] lively=17.9
+   => BEST bad=1 [(5, 'إِيدَك', ['extra vowel I'])] whisper=0.071 (8 takes)  <-- CHECK
+      say: هيبان فِي السَّمَا بِحَجْم كَفّ إِيدَك. وِإِنْتَ مَادِد دراعك!
+      heard: هيبان في السماء بحجم كف إيدك وإنتماد الدراعك
+      phones: h a iː b ɛ n f i s s ə m ɛ b ə ħ a ɡ m ə k a f i iː d a k w u ɪ n t a m eː d ə d d ə r oː a k
+TOTAL dur 16.2 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6551.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5522.45it/s]
+[1] P/Mohammed: هيبان في السما بحجم كف إيدك… وإنت مادد دراعك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38504.85it/s]
+     take 1: bad=2 [('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.024 unheard=[] lively=15.9
+     take 2: bad=3 [('هَيْبَان', ['extra vowel I']), ('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.071 unheard=[] lively=16.6
+     take 3: bad=3 [('إِيدَك', ['extra vowel I']), ('وِإِنْتَ', ['dropped I']), ('دِرَاعَك', ['dropped I*', 'dropped A*', 'dropped A*'])] whisper=0.210 unheard=['ماد'] lively=16.3
+     take 4: bad=3 [('هَيْبَان', ['extra vowel I']), ('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.024 unheard=[] lively=13.3
+     take 5: bad=2 [('هَيْبَان', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.119 unheard=[] lively=14.1
+     take 6: bad=3 [('السَّمَا', ['dropped A']), ('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.119 unheard=[] lively=12.8
+     take 7: bad=2 [('كَفّ', ['extra vowel I']), ('دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.024 unheard=[] lively=14.6
+     take 8: bad=3 [('هَيْبَان', ['extra vowel I']), ('إِيدَك', ['extra vowel I']), ('دِرَاعَك', ['dropped I*'])] whisper=0.024 unheard=[] lively=14.7
+   => BEST bad=2 [(5, 'إِيدَك', ['extra vowel I']), (8, 'دِرَاعَك', ['dropped I*', 'dropped A*'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: هَيْبَان فِي السَّمَا بِحَجْم كَفّ إِيدَك. وِإِنْتَ مَادِد دِرَاعَك!
+      heard: هيبان في السماء بحجم كف إيدك وإنت مادة دراعك
+      phones: h aɪ b ə n f iː s s ɛ m a b ə h a ɡ m i k a f f iː iː d ə k w ɪ n t a m ɛ d ə d r ɑː k
+TOTAL dur 16.36 s | lines with vowel issues: 1 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32879.47it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.68 | القمر@0.84 | منظر@1.38 | يجنن!@1.74
+l1 cut 0.00s flow=protect nbad=2 pauses=0 | هيبان@0.00 | في@0.39 | السما@0.51 | بحجم@0.85 | كف@1.27 | إيدك@1.55 | وإنت@2.14 | مادد@2.80 | دراعك!@3.10
+l2 cut 0.00s flow=raw nbad=1 pauses=0 | يا@0.00 | سلام!@0.28 | هصوره@0.82 | كل@1.38 | ليلة.@1.64
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.32 | لفوق@1.70 | أعلى@2.19 | من@2.78 | العمارات!@2.92
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.13 | البيت؟@1.23
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@0.99 | يوم،@1.21 | ومن@1.59 | غير@1.85 | ميعاد!@2.09
