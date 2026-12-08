@@ -681,8 +681,117 @@ def shot_sponge():
     co.data.dof.focus_object = tgt
 
 
+def _bmat_silt():
+    m = bpy.data.materials.new("silt"); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.96
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 8
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeValToRGB")
+    cr.color_ramp.elements[0].color = (0.060, 0.055, 0.042, 1); cr.color_ramp.elements[1].color = (0.17, 0.15, 0.11, 1)
+    nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    nb = nt.nodes.new("ShaderNodeTexNoise"); nb.inputs["Scale"].default_value = 60; nb.inputs["Detail"].default_value = 4
+    nt.links.new(tc.outputs["Object"], nb.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.7; bp.inputs["Distance"].default_value = 0.02
+    nt.links.new(nb.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def shot_seabed():
+    """An internet cable lying on the deep-sea floor, lit by an ROV's lamps; the camera follows it along the
+    silt. cfg "snap": true -> the camera comes up to a break: two cut ends, glass fibres splayed out and glowing.
+    Units are metres (the cable is about 2 cm thick)."""
+    from mathutils import noise
+    world((0.0004, 0.0016, 0.0030), 1.0)
+    snap = bool(cfg.get("snap", False))
+    hx = lambda x, y: (0.18 * noise.noise(Vector((x * 0.25, y * 0.25, 0.3))) + 0.035 * math.sin(1.9 * y + 0.6 * x)
+                       + 0.025 * noise.noise(Vector((x * 1.7, y * 1.7, 2.0))))
+    path_x = lambda y: 0.35 * math.sin(0.23 * y) + 0.12 * math.sin(0.61 * y + 1.0)
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=300, y_subdivisions=900, size=1.0)
+    bed = bpy.context.active_object; bed.scale = (16.0, 52.0, 1.0); bed.location = (0, 14.0, 0)
+    bpy.ops.object.transform_apply(location=True, scale=True)
+    for v in bed.data.vertices:
+        v.co.z = hx(v.co.x, v.co.y)
+    bpy.ops.object.shade_smooth(); bed.data.materials.append(_bmat_silt())
+    r = 0.011
+    cab = mat("cable", (0.025, 0.025, 0.03), rough=0.45)
+    gap = (0.6, 1.25) if snap else None
+    def piece(y0, y1, end_shift=0.0):
+        cu = bpy.data.curves.new("c", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r; cu.bevel_resolution = 4
+        sp_ = cu.splines.new("POLY"); ys = [y0 + (y1 - y0) * i / 160 for i in range(161)]
+        sp_.points.add(len(ys) - 1)
+        for i, y in enumerate(ys):
+            x = path_x(y) + end_shift * max(0.0, (y - y0) / max(y1 - y0, 1e-6) - 0.8) * 0
+            sp_.points[i].co = (x, y, hx(x, y) + r * 0.6, 1)
+        o = bpy.data.objects.new("cable", cu); sc.collection.objects.link(o); o.data.materials.append(cab)
+        return o
+    if snap:
+        piece(-12.0, gap[0]); piece(gap[1], 14.0)
+        glow = mat("fibre", (0.5, 0.95, 1.0), emit=(0.35, 0.9, 1.0), strength=6.0, rough=0.2)
+        for yend, sgn in ((gap[0], 1), (gap[1], -1)):
+            xe = path_x(yend); ze = hx(xe, yend) + r * 0.6
+            for k in range(14):
+                d = Vector((R.uniform(-0.6, 0.6), sgn * 1.0, R.uniform(-0.2, 0.7))).normalized()
+                L = R.uniform(0.03, 0.09)
+                p0 = Vector((xe, yend, ze)); p1 = p0 + d * L
+                tube(p0, p1, 0.0009, glow)
+            light("POINT", (xe, yend + sgn * 0.03, ze + 0.02), 0.6, (0.4, 0.9, 1.0), size=0.02)
+    else:
+        piece(-12.0, 14.0)
+    # pebbles and little mounds on the silt
+    peb = mat("pebble", (0.11, 0.10, 0.09), rough=0.8)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0); proto = bpy.context.active_object
+    pm = proto.data; pm.materials.append(peb); bpy.data.objects.remove(proto)
+    for i in range(int(cfg.get("pebbles", 260))):
+        y = R.uniform(-9, 6); x = path_x(y) + R.uniform(-2.0, 2.0)
+        if abs(x - path_x(y)) < 0.05: continue
+        o = bpy.data.objects.new("p", pm); sc.collection.objects.link(o)
+        s_ = R.uniform(0.006, 0.03); o.scale = (s_ * R.uniform(0.8, 1.6), s_ * R.uniform(0.8, 1.6), s_ * R.uniform(0.3, 0.6))
+        o.rotation_euler = (0, 0, R.uniform(0, 6.3)); o.location = (x, y, hx(x, y))
+    # marine snow drifting through the lamp light
+    snow = mat("snow", (0.85, 0.88, 0.9), rough=0.6)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=8, ring_count=5); proto = bpy.context.active_object
+    sm = proto.data; sm.materials.append(snow); bpy.data.objects.remove(proto)
+    for i in range(int(cfg.get("snow", 500))):
+        y = R.uniform(-8, 4); x = path_x(y) + R.uniform(-1.2, 1.2); z = R.uniform(0.05, 1.3)
+        o = bpy.data.objects.new("s", sm); sc.collection.objects.link(o)
+        s_ = R.uniform(0.0015, 0.0045); o.scale = (s_, s_, s_)
+        o.location = (x, y, z); o.keyframe_insert("location", frame=1)
+        o.location = (x + R.uniform(-0.08, 0.08), y + R.uniform(-0.08, 0.08), z - R.uniform(0.05, 0.2)); o.keyframe_insert("location", frame=N)
+    # camera + the ROV's two lamps riding with it
+    if snap:
+        y0, y1 = -3.2, gap[0] - 0.75
+    else:
+        y0, y1 = -6.0, 2.0
+    co, tgt = camera(lens=float(cfg.get("lens", 24)), focus=tgt_dummy((0, 0, 0)), fstop=float(cfg.get("fstop", 2.8)))
+    lamps = []
+    for dx in (-0.25, 0.25):
+        l = bpy.data.lights.new("rov", "SPOT"); l.energy = float(cfg.get("lamp", 18)); l.color = (0.72, 0.90, 1.0)
+        l.spot_size = math.radians(70); l.spot_blend = 0.6
+        if hasattr(l, "shadow_soft_size"): l.shadow_soft_size = 0.08
+        o = bpy.data.objects.new("rov", l); sc.collection.objects.link(o)
+        tc = o.constraints.new("TRACK_TO"); tc.target = tgt; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
+        lamps.append((o, dx))
+    for f in range(1, N + 1, 6):
+        k = ease_io((f - 1) / max(N - 1, 1)) if snap else (f - 1) / max(N - 1, 1)
+        y = y0 + (y1 - y0) * k
+        hcam = 0.50 - (0.15 * k if snap else 0.0)
+        co.location = (path_x(y) - 0.28, y, hx(path_x(y), y) + hcam); co.keyframe_insert("location", frame=f)
+        ty = y + (1.0 if not snap else 0.75 + 0.3 * (1 - k))
+        tgt.location = (path_x(ty), ty, hx(path_x(ty), ty)); tgt.keyframe_insert("location", frame=f)
+        for o, dx in lamps:
+            o.location = (co.location.x + dx, y - 0.05, co.location.z + 0.12); o.keyframe_insert("location", frame=f)
+    co.data.dof.focus_object = tgt
+
+
+def ease_io(x):
+    x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+
+
 {"dna": shot_dna, "divide": shot_divide, "neurons": shot_neurons, "blood": shot_blood,
- "eye": shot_eye, "retina": shot_retina, "nucleus": shot_nucleus, "sponge": shot_sponge}[KIND]()
+ "eye": shot_eye, "retina": shot_retina, "nucleus": shot_nucleus, "sponge": shot_sponge,
+ "seabed": shot_seabed}[KIND]()
 
 # ---------------------------------------------------------------- render
 eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
