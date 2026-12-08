@@ -110,10 +110,11 @@ def main():
     print("schedule: %d verified items, %d held" % (len(sched["items"]), len(sched["held"])))
     subprocess.run([sys.executable, os.path.join(HERE, "fs_docs_window.py")], cwd=HERE, check=True)
     if yt:
-        release_youtube(ver, now)
+        only = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")), "")
+        release_youtube(ver, now, only=set(only.split(",")) if only else None)   # --only=FS-A04 (upload cap)
 
 
-def release_youtube(ver, now):
+def release_youtube(ver, now, only=None):
     """replace each held (old, private) upload by the verified render: new private upload with the slot's
     publishAt; the old video stays private and unscheduled (recorded in fs_yt_held.json as replaced)."""
     yp = os.path.join(YT_DIR, "schedule_fisabil_youtube.json")
@@ -127,6 +128,8 @@ def release_youtube(ver, now):
     import fs_schedule as S
     n = 0
     for c, r in sorted(ver.items(), key=lambda kv: kv[1]["when"]):
+        if only and c not in only:                      # not this pass (YouTube upload cap): left as it is
+            continue
         if r["when"] <= now + datetime.timedelta(minutes=30):
             print(c, "slot already passed: not uploaded")
             continue
