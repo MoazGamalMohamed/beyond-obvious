@@ -275,3 +275,45 @@ l2 cut 0.24s flow=tight nbad=0 pauses=0 | والغريب@0.00 | إن@0.66 | ال
 l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مش@0.31 | الكافيين@0.47 | هو@0.99 | السبب؟@1.21
 l4 cut 0.21s flow=live nbad=0 pauses=0 | مش@0.00 | بس@0.16 | فيها@0.46 | حاجات@0.85 | تانية@1.17 | بتشغل@1.45 | بطنِك!@1.89
 l5 cut 0.00s flow=raw nbad=0 pauses=0 | خلاص@0.00 | هشرب@0.54 | القهوة@0.88 | جنب@1.22 | الحَمَّام!@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8026.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7533.94it/s]
+[5] E/Mariam: خلاص… هشرب القهوة جنب الحَمَّام!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43656.35it/s]
+     take 1: bad=3 [('هَشْرَب', ['dropped A*']), ('القَهْوَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U', 'extra vowel U where the script has a sukun']), ('الحَمَّام', ['article l not said (ال dropped)'])] whisper=0.037 unheard=[] lively=13.6
+     take 2: bad=3 [('القَهْوَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('الحَمَّام', ['dropped A', 'extra vowel A']), ('voice', ["voice drift 0.28-0.48 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.65-1.94 s at 113 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=9.3
+     take 3: bad=1 [('خَلَاص', ['A->U'])] whisper=0.000 unheard=[] lively=22.7
+     take 4: bad=3 [('خَلَاص', ['extra vowel U']), ('هَشْرَب', ['dropped A*']), ('القَهْوَة', ['extra vowel A'])] whisper=0.260 unheard=['خلاص'] lively=18.5
+     take 5: bad=2 [('القَهْوَة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('الحَمَّام', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.3
+     take 6: bad=2 [('القَهْوَة', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('الحَمَّام', ['A->I'])] whisper=0.000 unheard=[] lively=19.2
+     take 7: bad=1 [('القَهْوَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=18.5
+     take 8: bad=3 [('جَنْب', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('الحَمَّام', ['A->I']), ('voice', ["voice drift 0.30-0.46 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.81-1.95 s at 103 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=9.8
+   => BEST bad=1 [(0, 'خَلَاص', ['A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خلاص، هَشْرَب الءَهْوَة جَنْب الحَمَّام!
+      heard: خلاص هشرب القهوة جنب الحمام
+      phones: χ a l uː s h a ʃ ɹ a b i a l ʔ a h w a d a m b a l ħ a m m a m
+TOTAL dur 15.76 s | lines with vowel issues: 1 | worst whisper 0.114
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7683.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7725.10it/s]
+[5] E/Mariam: خلاص… هشرب القهوة جنب الحَمَّام!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22344.05it/s]
+     take 1: bad=3 [('القَهْوَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U', 'extra vowel U where the script has a sukun']), ('الحَمَّام', ['dropped A']), ('voice', ["voice drift 0.27-0.47 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.074 unheard=[] lively=17.2
+     take 2: bad=4 [('هَشْرَب', ['dropped A*']), ('القَهْوَة', ['extra vowel A', 'extra vowel U', 'extra vowel U where the script has a sukun']), ('الحَمَّام', ['dropped A', 'extra vowel A']), ('voice', ["voice drift 0.20-0.36 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.54-1.59 s at 115 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 1.72-1.99 s at 99 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.037 unheard=[] lively=9.6
+     take 3: bad=1 [('القَهْوَة', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.074 unheard=[] lively=17.3
+     take 4: bad=0 [] whisper=0.037 unheard=[] lively=12.1
+     take 5: bad=0 [] whisper=0.037 unheard=[] lively=15.5
+   => BEST bad=0 [] whisper=0.037 (5 takes)
+      say: خَلَاص، هشرب القهوة جنب الحَمَّام!
+      heard: خلاص هاشرب القهوة جنب الحمام
+      phones: χ a l o s h a ʃ ɹ a b i l ʔ a h w a d a m b i l ħ a m m e m
+TOTAL dur 15.76 s | lines with vowel issues: 0 | worst whisper 0.114
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23010.74it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أول@0.00 | ما@0.32 | أشرب@0.40 | القهوة@0.68 | لازم@1.08 | أجري@1.44 | على@1.70 | الحَمَّام!@1.82
+l1 cut 0.35s flow=live nbad=0 pauses=0 | القهوة@0.00 | بتشغل@0.36 | المصارين@0.68 | بسرعة@1.18 | عند@1.58 | حوالي@1.83 | تلت@2.23 | الناس!@2.45
+l2 cut 0.24s flow=tight nbad=0 pauses=0 | والغريب@0.00 | إن@0.66 | القهوة@0.82 | اللي@1.30 | من@1.60 | غير@1.68 | كافيين@1.96 | بتأثر@2.48 | برضه!@3.10
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مش@0.31 | الكافيين@0.47 | هو@0.99 | السبب؟@1.21
+l4 cut 0.21s flow=live nbad=0 pauses=0 | مش@0.00 | بس@0.16 | فيها@0.46 | حاجات@0.85 | تانية@1.17 | بتشغل@1.45 | بطنِك!@1.89
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هشرب@0.41 | القهوة@0.87 | جنب@1.17 | الحَمَّام!@1.37
+[FS/FS-B54] 18.31s 1098 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B54/FS-B54.mp4
