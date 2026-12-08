@@ -351,3 +351,60 @@ l2 cut 0.55s flow=live nbad=1 pauses=0 | القطة@0.00 | العادية@0.47 |
 l3 cut 0.00s flow=live nbad=0 pauses=0 | قطتي؟!@0.00 | دي@0.59 | مابتقومش@0.93 | من@1.39 | على@1.49 | الكنبة!@1.69
 l4 cut 0.09s flow=live nbad=0 pauses=0 | عشان@0.00 | بتنام@0.31 | طول@0.61 | اليوم@0.79 | وتصحى@1.26 | للهجمة@2.09 | بس!@2.51
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لما@0.31 | بتجري@0.53 | ورا@0.85 | الصرصار@1.03 | دي@1.64 | بطلة@1.92 | أولمبية؟!@2.22
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12898.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12430.68it/s]
+[1] P/Mohammed: البطل ده بيجري زي الصاروخ… بس مشمش بتسبقه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41378.00it/s]
+     take 1: bad=0 [] whisper=0.025 unheard=[] lively=11.4
+     take 2: bad=0 [] whisper=0.025 unheard=[] lively=14.1
+   => BEST bad=0 [] whisper=0.025 (2 takes)
+      say: البَطَل دَه بِيِجْرِي زَيّ الصَّارُوخ، بَسّ مِشْمِش بِتِسْبَقُه!
+      heard: البطل ده بيجري زي الصاروخ بس مش مش بتسبقه
+      phones: e l b a t a l d a b i e ɡ r i z a j u s s a r uː x b ɛ s s i m i ʃ m i ʃ b i t i z b a uː
+[2] P/Mohammed: القطة العادية بتجري خمسين كيلو في الساعة!
+     take 1: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.3
+     take 2: bad=2 [('القُطَّة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)']), ('العَادِيَّة', ['article l not said (ال dropped)'])] whisper=0.148 unheard=[] lively=14.8
+     take 3: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.5
+     take 4: bad=1 [('القُطَّة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.0
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=13.3
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: الءُطَّة العَادِيَّة بتجري خَمْسِين كِيلُو فِي السَّاعَة!
+      heard: القطة العادية بتجري 50 كيلو في الساعة
+      phones: ə l o t a l aː d i j b i t i ɡ ɹ i x ɛ m s iː n k iː l u f i s ɛ
+TOTAL dur 17.94 s | lines with vowel issues: 0 | worst whisper 0.067
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45499.28it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | سباق@0.00 | بين@0.29 | مشمش@0.41 | وأسرع@0.75 | راجل@1.15 | في@1.43 | العالم@1.51 | مين@1.91 | يكسب؟@2.13
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | البطل@0.00 | ده@0.56 | بيجري@0.74 | زي@1.04 | الصاروخ@1.24 | بس@1.74 | مشمش@2.10 | بتسبقه!@2.48
+l2 cut 0.00s flow=raw nbad=0 pauses=1 | القطة@0.00 | العادية@0.60 | بتجري@1.08 | خمسين@1.88 | كيلو@2.20 | في@2.80 | الساعة!@2.88
+l3 cut 0.00s flow=live nbad=0 pauses=0 | قطتي؟!@0.00 | دي@0.57 | مابتقومش@0.93 | من@1.39 | على@1.49 | الكنبة!@1.69
+l4 cut 0.26s flow=live nbad=0 pauses=0 | عشان@0.00 | بتنام@0.31 | طول@0.61 | اليوم@0.79 | وتصحى@1.17 | للهجمة@1.83 | بس!@2.25
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لما@0.42 | بتجري@0.64 | ورا@0.96 | الصرصار@1.14 | دي@1.66 | بطلة@1.94 | أولمبية؟!@2.24
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11947.63it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12736.30it/s]
+[2] P/Mohammed: القطة العادية بتجري خمسين كيلو في الساعة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46148.66it/s]
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'said light (1.31 x plain a, needs <= 0.92): heavy letter not heard']), ('العَادِيَّة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=1 [('العَادِيَّة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.8
+     take 3: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.1
+     take 4: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.7
+     take 5: bad=1 [('القُطَّة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=13.6
+     take 7: bad=1 [('العَادِيَّة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.2
+     take 8: bad=1 [('القُطَّة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الأُطَّة العادية بتجري خَمْسِين كِيلُو فِي السَّاعَة!
+      heard: القطة العادية بتجري 50 كيلو في الساعة
+      phones: ə l u t a l aː d iː b i t i ɡ r i x e m s iː n k iː l uː f i s eː
+TOTAL dur 17.65 s | lines with vowel issues: 0 | worst whisper 0.067
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34681.25it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | سباق@0.00 | بين@0.29 | مشمش@0.41 | وأسرع@0.75 | راجل@1.15 | في@1.43 | العالم@1.51 | مين@1.91 | يكسب؟@2.13
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | البطل@0.00 | ده@0.56 | بيجري@0.74 | زي@1.04 | الصاروخ@1.24 | بس@1.74 | مشمش@2.10 | بتسبقه!@2.48
+l2 cut 0.23s flow=tight nbad=0 pauses=0 | القطة@0.00 | العادية@0.41 | بتجري@0.87 | خمسين@1.42 | كيلو@1.86 | في@2.46 | الساعة!@2.58
+l3 cut 0.00s flow=live nbad=0 pauses=0 | قطتي؟!@0.00 | دي@0.57 | مابتقومش@0.93 | من@1.39 | على@1.49 | الكنبة!@1.69
+l4 cut 0.26s flow=live nbad=0 pauses=0 | عشان@0.00 | بتنام@0.31 | طول@0.61 | اليوم@0.79 | وتصحى@1.17 | للهجمة@1.83 | بس!@2.25
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لما@0.42 | بتجري@0.64 | ورا@0.96 | الصرصار@1.14 | دي@1.66 | بطلة@1.94 | أولمبية؟!@2.24
+[FS/FS-A46] 19.93s 1195 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A46/FS-A46.mp4
