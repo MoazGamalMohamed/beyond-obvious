@@ -109,6 +109,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Sunday", topic="moon", clip="lromoon", at="1", title="WHAT IF THE MOON LEFT TONIGHT?",
+            line="Next Sunday: what if the Moon left tonight? The tides, the dark nights, even the way Earth spins would never be the same.",
+            card="Next Sunday: What If the Moon Left Tonight?")
+COMMENT = 'Be honest: how long could you last without the internet? 👇'
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

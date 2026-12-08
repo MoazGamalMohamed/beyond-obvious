@@ -89,6 +89,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Friday", topic="bo_vision", clip="eye", at="2*0.8", title="YOU'RE BLIND FOR AN HOUR A DAY",
+            line="Next Friday: you go blind for more than an hour every day, and your brain covers it up so well that you have never noticed.",
+            card="Next Friday: You're Blind for an Hour Every Day")
+COMMENT = 'Which surprised you more: that most of you is newer than you are, or that some of your cells are exactly as old as you? 👇'
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

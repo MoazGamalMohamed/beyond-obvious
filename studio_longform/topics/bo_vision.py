@@ -78,6 +78,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Friday", topic="bo_radioactive", clip="nucleus", at="2*0.8", title="YOU'RE RADIOACTIVE",
+            line="Next Friday: thousands of atoms inside your body go off every single second. Right now. And it's perfectly normal.",
+            card="Next Friday: You're Radioactive")
+COMMENT = 'Did the dot vanish for you in the blind-spot test? How far from the screen were you? 👇'
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

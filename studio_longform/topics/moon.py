@@ -102,6 +102,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Sunday", title="SEE YOU NEXT SUNDAY",
+            line="Next Sunday: another what if that sounds impossible, until you work it out.",
+            card="A new what if every Sunday")
+COMMENT = 'What would you miss most if the Moon left: the tides, eclipses, or moonlit nights? 👇'
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

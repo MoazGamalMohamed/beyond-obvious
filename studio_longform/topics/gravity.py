@@ -97,6 +97,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Sunday", topic="antarctica", clip="gamburtsev", at="2*0.8", title="WHAT'S UNDER ANTARCTICA?",
+            line="Next Sunday: buried under more than a mile of ice, there are mountains, valleys and hidden lakes that nobody has ever seen. So what's down there?",
+            card="Next Sunday: What's Hiding Under Antarctica's Ice?")
+COMMENT = "What's the first thing you'd notice if gravity doubled tonight? 👇"
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

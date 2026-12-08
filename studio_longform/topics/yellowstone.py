@@ -98,6 +98,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Sunday", topic="gravity", clip="iss", at="2", title="WHAT IF GRAVITY DOUBLED?",
+            line="Next Sunday: what if Earth's gravity suddenly doubled tonight? The first problem would be your own body.",
+            card="Next Sunday: What If Earth's Gravity Doubled?")
+COMMENT = 'Where do you live? How much Yellowstone ash do you think would reach you? 👇'
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

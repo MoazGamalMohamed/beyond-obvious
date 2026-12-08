@@ -90,6 +90,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Friday", title="SEE YOU NEXT FRIDAY",
+            line="Next Friday: another everyday thing that isn't what it seems.",
+            card="A new film every Friday")
+COMMENT = "What's your earliest memory, and how old were you? Is there a photo of it? 👇"
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

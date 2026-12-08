@@ -125,6 +125,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Sunday", topic="cables", clip="seabed", at="2*0.8", title="WHAT IF THE INTERNET CABLES SNAPPED?",
+            line="Next Sunday: almost everything you do online travels through cables on the sea floor, about as thick as a garden hose. What if they all snapped tonight?",
+            card="Next Sunday: What If the Internet Cables Snapped?")
+COMMENT = 'Which would you explore first: the buried mountains, the hidden lakes, or the oldest ice on Earth? 👇'
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d

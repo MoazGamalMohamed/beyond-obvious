@@ -89,6 +89,12 @@ CLIPS = {
 }
 
 
+# outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
+NEXT = dict(when="Next Friday", topic="bo_babymemory", clip="neurons", at="2*0.7", title="WHERE DID YOUR FIRST YEARS GO?",
+            line="Next Friday: your brain recorded your first years of life. So why can't you remember a single moment of them?",
+            card="Next Friday: Where Did Your First Years Go?")
+COMMENT = 'Be honest: how old is the sponge next to your sink right now? 👇'
+
 def S(chapter, scene, narration, **d):
     d.update(chapter=chapter, scene=scene, text=narration)
     return d
