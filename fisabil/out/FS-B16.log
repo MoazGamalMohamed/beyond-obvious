@@ -329,3 +329,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: جرحي قربي خف بس هموته قراش
       phones: ɡ a r ħ i a r o b i x i f b a s a h m u t ʔ a r a dʒ
 TOTAL dur 18.32 s | lines with vowel issues: 0 | worst whisper 0.331
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6916.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7073.91it/s]
+[0] E/Mariam: جرحي قرّب يخف… بس نِفْسي أهرش!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41978.68it/s]
+     take 1: bad=2 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('يِخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)'])] whisper=0.080 unheard=[] lively=21.5
+     take 2: bad=1 [('يِخِفّ', ['interdental th/dh (not Egyptian)'])] whisper=0.120 unheard=[] lively=19.2
+     take 3: bad=3 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('بَسّ', ['extra vowel e']), ('voice', ["voice drift 0.18-1.28 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=24.0
+     take 4: bad=1 [('جَرْحِي', ['extra vowel A'])] whisper=0.040 unheard=[] lively=21.2
+     take 5: bad=3 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('بَسّ', ['dropped A', 'extra vowel e']), ('voice', ["voice drift 0.18-1.19 s at 138 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=23.3
+     take 6: bad=4 [('جَرْحِي', ['I->U']), ('قَرَّب', ['dropped A*']), ('يِخِفّ', ['interdental th/dh (not Egyptian)', 'dropped I', 'interdental th/dh (not Egyptian)']), ('voice', ["voice drift 1.15-1.67 s at 534 Hz = 2.62x Mariam's normal pitch (squeal)"])] whisper=0.080 unheard=[] lively=29.6
+     take 7: bad=2 [('يِخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)']), ('بَسّ', ['extra vowel A'])] whisper=0.080 unheard=[] lively=16.6
+     take 8: bad=3 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('يِخِفّ', ['interdental th/dh (not Egyptian)']), ('بَسّ', ['extra vowel e'])] whisper=0.080 unheard=[] lively=18.8
+   => BEST bad=1 [(0, 'جَرْحِي', ['extra vowel A'])] whisper=0.04 (8 takes)  <-- CHECK
+      say: جرحي قرب يخف. بس نِفْسِي أَهْرَش!
+      heard: جرحي أراب يخف بس نفسي أهرش
+      phones: ɡ a r a ħ i a r ɑ b j e s i s m e s n ɪ f s iː a h r a ʃ
+TOTAL dur 18.32 s | lines with vowel issues: 1 | worst whisper 0.059
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7853.70it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7663.87it/s]
+[0] E/Mariam: جرحي قرّب يخف… بس نِفْسي أهرش!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42967.57it/s]
+     take 1: bad=3 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('يِخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)']), ('بَسّ', ['extra vowel A'])] whisper=0.120 unheard=[] lively=17.4
+     take 2: bad=0 [] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=23.0
+     take 3: bad=2 [('جَرْحِي', ['extra vowel A']), ('voice', ["voice drift 0.19-0.90 s at 127 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=30.2
+     take 4: bad=1 [('يِخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=20.3
+     take 5: bad=3 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('بَسّ', ['extra vowel e']), ('voice', ["voice drift 0.16-1.80 s at 140 Hz = 0.69x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.080 unheard=[] lively=34.0
+     take 6: bad=4 [('يِخِفّ', ['interdental th/dh (not Egyptian)', 'dropped I']), ('نِفْسِي', ['dropped I']), ('أَهْرَش', ['dropped A*']), ('voice', ["voice drift 1.15-1.40 s at 501 Hz = 2.46x Mariam's normal pitch (squeal)", "voice drift 1.53-1.79 s at 533 Hz = 2.61x Mariam's normal pitch (squeal)"])] whisper=0.120 unheard=[] lively=29.5
+     take 7: bad=2 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.17-0.93 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=23.1
+     take 8: bad=1 [('يِخِفّ', ['interdental th/dh (not Egyptian)'])] whisper=0.080 unheard=[] lively=21.1
+   => BEST bad=0 [] whisper=0.62 (8 takes)  <-- CHECK
+      say: جَرْحِي قرب يخف. بس نِفْسِي أَهْرَش!
+      heard: بس نفسي أهرش
+      phones: ɡ a r e a r ɔ b iː x e f b e s n ɪ f s i a h r a ʃ
+TOTAL dur 18.29 s | lines with vowel issues: 0 | worst whisper 0.62
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8301.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7290.33it/s]
+[0] E/Mariam: جرحي قرّب يخف… بس نِفْسي أهرش!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39455.66it/s]
+     take 1: bad=2 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('بَسّ', ['extra vowel e'])] whisper=0.000 unheard=[] lively=24.2
+     take 2: bad=0 [] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=19.9
+     take 3: bad=3 [('جَرْحِي', ['A->U']), ('بَسّ', ['dropped A']), ('voice', ["voice drift 0.17-1.21 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=31.1
+     take 4: bad=1 [('voice', ["voice drift 0.19-1.26 s at 115 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=25.5
+     take 5: bad=4 [('جَرْحِي', ['extra vowel A']), ('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('بَسّ', ['extra vowel e']), ('voice', ["voice drift 0.18-0.80 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.620 unheard=['جرحي', 'ارب', 'يخف'] lively=19.5
+     take 6: bad=3 [('قَرَّب', ['dropped A*']), ('يِخِفّ', ['dropped I']), ('بَسّ', ['extra vowel e'])] whisper=0.210 unheard=['يخف'] lively=18.5
+     take 7: bad=2 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('يِخِفّ', ['interdental th/dh (not Egyptian)', 'interdental th/dh (not Egyptian)'])] whisper=0.040 unheard=[] lively=20.7
+     take 8: bad=3 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('بَسّ', ['extra vowel e']), ('voice', ["voice drift 0.18-1.77 s at 131 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.080 unheard=[] lively=33.2
+   => BEST bad=0 [] whisper=0.62 (8 takes)  <-- CHECK
+      say: جَرْحِي قرب يِخِفّ. بس نِفْسِي أَهْرَش!
+      heard: بس نفسي أهرش
+      phones: ɡ a r x e a r o b iː x ɪ f b e s n iː f s t iː a h r a ʃ
+TOTAL dur 18.32 s | lines with vowel issues: 0 | worst whisper 0.62
