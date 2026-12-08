@@ -269,3 +269,86 @@ l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | قارن@0.56 | الإي
 l5 cut 0.00s flow=live nbad=0 pauses=0 | ستين@0.00 | سنة؟!@0.37 | ده@0.81 | نَفَس@1.11 | طويل!@1.27
 [FS/FS-B18] 18.54s 1112 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/FS-B18.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4950.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4058.19it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4926.00it/s]
+[5] E/Mariam: ستين سنة؟! ده صبور أوي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18708.42it/s]
+     take 1: bad=1 [('صَبُور', ['dropped A*'])] whisper=0.000 unheard=[] lively=21.6
+     take 2: bad=0 [] whisper=0.250 unheard=['صبور'] lively=28.9
+     take 3: bad=0 [] whisper=0.067 unheard=[] lively=24.6
+     take 4: bad=0 [] whisper=0.500 unheard=['صبور'] lively=22.5
+     take 5: bad=0 [] whisper=0.050 unheard=[] lively=26.4
+   => BEST bad=0 [] whisper=0.05 (5 takes)
+      say: سِتِّين سَنَة؟ دَه صبور أَوِي!
+      heard: ستين سنة؟ ده صابور قوي
+      phones: s e t i n s a n a d a s a b u r a i
+TOTAL dur 15.85 s | lines with vowel issues: 0 | worst whisper 0.062
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23542.92it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بفرقع@0.00 | صوابعي@0.35 | كتير@0.75 | كده@1.05 | هيجيلي@1.31 | خشونة؟@1.67
+l1 cut 0.18s flow=gentle nbad=0 pauses=0 | الصوت@0.00 | ده@0.42 | فقاعة@0.62 | صغيرة@1.10 | بتبان@1.62 | فجأة@2.14 | في@2.48 | المفصل.@2.56
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.34
+l3 cut 0.32s flow=tight nbad=0 pauses=0 | فيه@0.00 | دكتور@0.13 | طقطق@0.47 | صوابع@0.69 | إيد@1.25 | واحدة@1.39 | بس@1.69 | ستين@1.91 | سنة.@2.41
+l4 cut 0.00s flow=raw nbad=0 pauses=1 | ولما@0.00 | قارن@0.56 | الإيدين@0.86 | ببعض@1.20 | ملقاش@2.04 | أي@2.38 | فرق.@2.58
+l5 cut 0.00s flow=live nbad=0 pauses=0 | ستين@0.00 | سنة؟!@0.29 | ده@0.81 | صبور@1.21 | أوي!@1.43
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5099.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 421/527 [00:00<00:00, 4195.48it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5021.29it/s]
+[4] P/Mohammed: ولما قارن الإيدين ببعض… ملقاش أي فرق.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12099.42it/s]
+     take 1: bad=2 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('فَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.6
+     take 2: bad=2 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('بِبَعْض', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.7
+     take 3: bad=2 [('قَارِن', ['dropped A*']), ('بِبَعْض', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=14.3
+     take 4: bad=1 [('قَارِن', ['dropped I'])] whisper=0.000 unheard=[] lively=35.2
+     take 5: bad=2 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('بِبَعْض', ['I->U (unclear)'])] whisper=0.062 unheard=[] lively=16.9
+     take 6: bad=2 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('بِبَعْض', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.4
+     take 7: bad=2 [('قَارِن', ['dropped I']), ('بِبَعْض', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=1 [('قَارِن', ['dropped I'])] whisper=0.000 unheard=[] lively=15.3
+   => BEST bad=1 [(1, 'قَارِن', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِلَمَّا أَارِن الإِيدِين بِبَعْض، مَلَقَاش أَيّ فرق.
+      heard: ولما قارن الإيدين ببعض ملاقاش أي فرق
+      phones: w i l a m m a ʔ oː r n i l i d iː m b b aː d m a l ʔ e ʃ a j iː f a r ʔ
+TOTAL dur 14.71 s | lines with vowel issues: 1 | worst whisper 0.05
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5233.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 413/527 [00:00<00:00, 4129.39it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5031.35it/s]
+[4] P/Mohammed: ولما قارن الإيدين ببعض… ملقاش أي فرق.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26917.90it/s]
+     take 1: bad=2 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('فَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=2 [('قَارِن', ['A->U', 'MSA q (Egyptian says a glottal stop)']), ('بِبَعْض', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=2 [('قَارِن', ['dropped A*', 'dropped I']), ('بِبَعْض', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.8
+     take 4: bad=2 [('قَارِن', ['dropped I']), ('فَرْق', ['dropped A*'])] whisper=0.062 unheard=[] lively=12.7
+     take 5: bad=2 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('بِبَعْض', ['I->U (unclear)', 'said light (1.80 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.0
+     take 6: bad=1 [('قَارِن', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.2
+     take 7: bad=2 [('قَارِن', ['dropped I']), ('بِبَعْض', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.9
+     take 8: bad=2 [('بِبَعْض', ['I->A (unclear)']), ('أَيّ', ['dropped A'])] whisper=0.062 unheard=[] lively=16.2
+   => BEST bad=1 [(1, 'قَارِن', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِلَمَّا قارن الإيدين ببعض، ملقاش أي فَرْء.
+      heard: ولما قارن الإيدين ببعض ملقاش أي فرق
+      phones: w i l a m m a q ɔ r n i l ʔ i d i n b b aː d m a l e ʃ aɪ f a r
+TOTAL dur 14.74 s | lines with vowel issues: 1 | worst whisper 0.05
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5276.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 422/527 [00:00<00:00, 4219.60it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4985.86it/s]
+[4] P/Mohammed: ولما قارن الإيدين ببعض… ملقاش أي فرق.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26913.83it/s]
+     take 1: bad=3 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('الإِيدِين', ['extra vowel A']), ('بِبَعْض', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+     take 2: bad=2 [('قَارِن', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('بِبَعْض', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.4
+     take 3: bad=1 [('فَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=2 [('قَارِن', ['dropped I']), ('بِبَعْض', ['I->U (unclear)'])] whisper=0.031 unheard=[] lively=13.0
+     take 5: bad=2 [('بِبَعْض', ['I->U (unclear)']), ('فَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.3
+     take 6: bad=2 [('بِبَعْض', ['I->U (unclear)', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('فَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.3
+     take 7: bad=1 [('قَارِن', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=2 [('قَارِن', ['MSA q (Egyptian says a glottal stop)']), ('فَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.2
+   => BEST bad=1 [(6, 'فَرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: ولما ءَارِن الإيدين بِبَعْض، ملقاش أَيّ فَرْق.
+      heard: ولما قارن الإيدين ببعض ملقاش أي فرق
+      phones: w l a m m a ʔ aː r d i a l ʔ i d i n b b aː d m a l ʔ a ʃ a iː f a r q
+TOTAL dur 14.74 s | lines with vowel issues: 1 | worst whisper 0.05
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18956.90it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | بفرقع@0.00 | صوابعي@0.35 | كتير@0.75 | كده@1.05 | هيجيلي@1.31 | خشونة؟@1.67
+l1 cut 0.18s flow=gentle nbad=0 pauses=0 | الصوت@0.00 | ده@0.42 | فقاعة@0.62 | صغيرة@1.10 | بتبان@1.62 | فجأة@2.14 | في@2.48 | المفصل.@2.56
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.34
+l3 cut 0.32s flow=tight nbad=0 pauses=0 | فيه@0.00 | دكتور@0.13 | طقطق@0.47 | صوابع@0.69 | إيد@1.25 | واحدة@1.39 | بس@1.69 | ستين@1.91 | سنة.@2.41
+l4 cut 0.00s flow=raw nbad=1 pauses=1 | ولما@0.00 | قارن@0.58 | الإيدين@0.98 | ببعض@1.38 | ملقاش@1.82 | أي@2.44 | فرق.@2.56
+l5 cut 0.00s flow=live nbad=0 pauses=0 | ستين@0.00 | سنة؟!@0.29 | ده@0.81 | صبور@1.21 | أوي!@1.43
