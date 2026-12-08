@@ -442,7 +442,7 @@ PINNED = {
     "antarctica meteorite search": {"file": "Miller Range, Antarctica - Searching for meteorites (3).jpg", "creator": "NASA/Cindy Evans", "license": "Public domain", "license_url": ""},
     "antarctica alh84001": {"file": "ALH84001.jpg", "creator": "NASA", "license": "Public domain", "license_url": "", "box": [0.0, 0.22, 0.80, 0.92]},   # without the printed label and scale cube
     "antarctica thwaites glacier": {"file": "Thwaites Glacier.jpg", "creator": "NASA", "license": "Public domain", "license_url": ""},
-    "antarctica mars surface": {"nasa": "PIA23971", "title": "Curiosity Captures a Spaghetti Western Landscape on Mars", "creator": "NASA/JPL-Caltech/MSSS"},
+    "antarctica mars surface": {"nasa": "PIA24937", "title": "A Picture Postcard From Curiosity's Navcams", "creator": "NASA/JPL-Caltech"},
 }
 
 def _box(b, box):

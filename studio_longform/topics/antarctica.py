@@ -112,11 +112,10 @@ CLIPS = {
     "whiteout":   nasa(TRAV1, title="ICESat-2 Antarctic traverse", ss=124, t=20),
     "traverse":   nasa(TRAV2, title="ICESat-2 Antarctic traverse", ss=131, t=28),
     "mcmair":     nasa(MCM, kind="~medium", title="Operation IceBridge: McMurdo to Punta Arenas", ss=1, t=12),
-    "window":     nasa(MCM, kind="~medium", title="Operation IceBridge: McMurdo to Punta Arenas", ss=91, t=9),
-    "halo":       nasa(ROSS, kind="~medium", title="Operation IceBridge: across the Ross Ice Shelf", ss=2, t=16),
+    "window":     nasa(MCM, kind="~medium", title="Operation IceBridge: McMurdo to Punta Arenas", ss=92.2, t=7.8),
+    "halo":       nasa(ROSS, kind="~medium", title="Operation IceBridge: across the Ross Ice Shelf", ss=4.9, t=2.7),   # logo card < 4.5 s, captions from 7.8 s
     "pig1":       nasa(PIG, title="Iceberg B-46 from Pine Island Glacier", ss=0, t=5.5, crop="iw*0.72:ih*0.72:0:ih*0.28"),
-    "pig2":       nasa(PIG, title="Iceberg B-46 from Pine Island Glacier", ss=20.5, t=7.5, crop="iw*0.72:ih*0.72:0:ih*0.28"),
-    "crack":      nasa(LARSEN, title="Larsen C rift: first pass", ss=40, t=22, crop="iw*0.78:ih*0.78:iw*0.11:0"),
+    "pig2":       nasa(PIG, title="Iceberg B-46 from Pine Island Glacier", ss=21.4, t=4.6, crop="iw*0.72:ih*0.72:0:ih*0.28"),
     "drift":      nasa(IS2, title="ICESat-2: Antarctica", ss=133, t=9),
     "rema":       dict(file="File:The Reference Elevation Model of Antarctica (REMA) (SVS4478 - REMA comp 04 4k 1080p30 2).webm"),  # NASA SVS (PD)
     # Wikimedia Commons, CC BY 3.0 (Blagoj Klincharski): 4K drone footage
@@ -147,7 +146,7 @@ SCRIPT = [
       cap="Let's take the ice away", imgs=["clip:antmelt@2*1.0"]),
     S("cold", "shot",
       "And the strangest thing of all is not what scientists have found down there. It's how much is still waiting to be found.",
-      cap="Still waiting to be found", imgs=["clip:halo@0*0.8"]),
+      cap="Still waiting to be found", imgs=["clip:halo@0*0.75", "clip:rossmist@196*0.8"]),
     S("cold", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=3.2),
 
     # ==================== 1. A CONTINENT BURIED ====================
@@ -310,7 +309,7 @@ SCRIPT = [
       cap="Thwaites: the Doomsday Glacier", imgs=["clip:pig1@0*0.8", "antarctica thwaites glacier"]),
     S("million", "shot",
       "Its neighbour, Pine Island Glacier, keeps shedding icebergs. This one broke away in 2018.",
-      cap="Pine Island Glacier, 2018", imgs=["clip:pig2@0*0.7", "clip:crack@4*0.8"]),
+      cap="Pine Island Glacier, 2018", imgs=["clip:pig2@0*0.8", "clip:pibay@36*0.8"]),
     S("million", "shot",
       "Satellites that weigh the ice from orbit show Antarctica losing about 130 billion tonnes of it every year.",
       cap="~130 billion tonnes a year", imgs=["clip:crevasses@0*0.8"]),

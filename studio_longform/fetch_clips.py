@@ -41,13 +41,13 @@ def commons(fname):
         raise SystemExit("REFUSED %s: license %r is not PD / CC0 / CC BY" % (fname, lic))
     ders = sorted([d for d in vi.get("derivatives", []) if d.get("height", 0) <= 1080 and d.get("type", "").startswith("video/")],
                   key=lambda d: d.get("height", 0), reverse=True)
-    src = ders[0]["src"] if ders else vi["url"]
+    srcs = [d["src"] for d in ders] + [vi["url"]]      # best transcode first; smaller ones / the original if throttled
     name = fname[5:].rsplit(".", 1)[0]
     if lic.lower().startswith("cc by"):
         attr = '"%s" by %s, %s, via Wikimedia Commons' % (name, art or "unknown", lic)
     else:
         attr = '"%s" (%s), via Wikimedia Commons' % (name, lic)
-    return src, attr
+    return srcs, attr
 
 
 def download(url, raw):
@@ -95,9 +95,9 @@ def main():
         dst = os.path.join(OUT, key + ".mp4")
         try:
             if c.get("file"):
-                url, attr = commons(c["file"])
+                urls, attr = commons(c["file"])
             else:
-                url, attr = c["url"], c.get("credit", "Public domain")
+                urls, attr = [c["url"]], c.get("credit", "Public domain")
             credits[key] = attr
             spec = json.dumps({k: c.get(k) for k in ("file", "url", "ss", "t", "crop")}, sort_keys=True)
             sfile = dst[:-4] + ".spec"
@@ -110,7 +110,13 @@ def main():
                 if os.environ.get("LF_CLIP_SHEETS"): sheet(key)
                 continue
             raw = os.path.join(OUT, key + ".src")
-            download(url, raw)
+            for n_, url in enumerate(urls):              # a throttled transcode falls through to the next one
+                try:
+                    download(url, raw); break
+                except Exception as e:
+                    if n_ == len(urls) - 1:
+                        raise
+                    print("  retry %s with another transcode (%s)" % (key, e))
             vf = ((("crop=" + c["crop"] + ",") if c.get("crop") else "")
                   + "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p")
             cmd = ["ffmpeg", "-v", "error", "-y"]
@@ -126,6 +132,9 @@ def main():
             print("ok", key, "<-", url[:100])
         except Exception as e:                       # a missing clip falls back to photos/vector
             bad += 1; print("MISS", key, e)
+            stale = os.path.join(OUT, key + "_sheet.png")
+            if os.path.exists(stale):
+                os.remove(stale)                     # never QA an old sheet of a clip that is not there
     json.dump(credits, open(cfile, "w"), indent=1, ensure_ascii=False)
     print("clips: %d ok, %d missing" % (len(clips) - bad, bad))
 
