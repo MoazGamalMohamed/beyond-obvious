@@ -29,7 +29,10 @@ _IDX = {}
 # Differences that hold a line back. Vowel LENGTH from the listener's length marks is not reliable yet: the same
 # audio cut and resampled differently gave o vs oː (Dec 8 test), so it is reported (info) but does not gate until
 # it is calibrated on moaz's recording against the errors he named (واحدة A08/B08, حباية B07).
-GATING = {"extra vowel"}
+# The extra-vowel diff on word slices is info too: word edges from the two aligners differ, so a neighbour's phones
+# bleed into the slice (Dec 8 test on identical audio: 3 false diffs in A07). Inserted vowels are judged by the
+# checker's sukun rule on our take, waived only where moaz's own reading gets the same flag (waive()).
+GATING = set()
 
 
 def _load():
