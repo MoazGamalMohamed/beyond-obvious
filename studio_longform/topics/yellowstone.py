@@ -73,7 +73,7 @@ CLIPS = {
     # 3D fly-overs (terrain/shots/*.json -> lf_terrain.yml -> release lf-3d)
     "caldera3d":  dict(url=LF3D + "yellowstone_caldera.mp4", credit=T3D),
     "prismatic3d": dict(url=LF3D + "grand_prismatic.mp4", credit=T3D),
-    "snake3d":    dict(url=LF3D + "snake_river_plain.mp4", credit=T3D),
+    "snake3d":    dict(url=LF3D + "snake_river_plain.mp4", credit=T3D, ss=2.4, t=5.0),   # skip a mismatched tile (0-2 s) and the sky edge (8 s+)
     "ash3d":      dict(url=LF3D + "yellowstone_ash.mp4", credit=T3D + "; ash colouring is a simulation"),
     # Yellowstone, filmed (Commons)
     "oldfaithful": dict(file="File:Old Faithful Geyser Eruption selection 2019.webm"),
@@ -222,7 +222,7 @@ SCRIPT = [
       cap="16 million years of eruptions", viz="hotspot"),
     S("k1000", "shot",
       "You can still see the trail from the air. It's the Snake River Plain: a broad, flat arc of old lava and ash cutting across southern Idaho.",
-      cap="The Snake River Plain", imgs=["clip:snake3d@0*0.8"]),
+      cap="The Snake River Plain", imgs=["clip:snake3d@0*0.6"]),
     S("k1000", "shot",
       "Each of those old volcanoes had its own super-eruptions. And sixteen hundred kilometres away, in Nebraska, we can see exactly what one of them did.",
       cap="1,600 km from the eruption", viz="hotspot", vopt=dict(ashfall=True)),
