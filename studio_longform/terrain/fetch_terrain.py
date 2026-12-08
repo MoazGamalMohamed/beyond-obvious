@@ -11,6 +11,7 @@ A shot spec = the flyover.py shot fields plus
 The map is drawn a little larger than what the camera sees, so its edges stay out of frame.
 """
 import io, json, math, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, requests
 from PIL import Image
 
@@ -37,6 +38,14 @@ def main(name):
     out = os.path.join(HERE, "..", "build", "terrain", name); os.makedirs(out, exist_ok=True)
     if spec.get("kind") == "bio":                  # procedural shot (bio.py): nothing to download
         json.dump(spec, open(os.path.join(out, "shot.json"), "w"), indent=1); print(name, "bio"); return
+    if spec.get("kind") == "polar":                # Antarctica (polar.py): NOAA ETOPO 2022 bed + ice surface
+        import polar_data as pd
+        px, st, bl = spec.get("px", [1000, 1000]), spec.get("stride", 2), spec.get("blur", 0.0)
+        bed = pd.grid("bed", spec["bbox_m"], px, st, bl); np.save(os.path.join(out, "bed.npy"), bed)
+        if spec.get("ice", True):
+            np.save(os.path.join(out, "surf.npy"), pd.grid("surface", spec["bbox_m"], px, st, bl))
+        json.dump(spec, open(os.path.join(out, "shot.json"), "w"), indent=1)
+        print(name, "polar bed %.0f..%.0f m" % (bed.min(), bed.max())); return
     w, s, e, n = spec["bbox"]; bbox = f"{w},{s},{e},{n}"
     lat = math.radians((s + n) / 2)
     spec["km"] = [round((e - w) * 111.32 * math.cos(lat), 2), round((n - s) * 110.57, 2)]

@@ -70,7 +70,7 @@ jobs:
           A=$(( ${{ matrix.chunk }} * K + 1 )); B=$(( A + K - 1 ))
           RES=$(python3 -c "import json;print(json.load(open('studio_longform/terrain/render_terrain.json')).get('res','1920x1080'))")
           KIND=$(python3 -c "import json;print(json.load(open('$D/shot.json')).get('kind','terrain'))")
-          SCRIPT=studio_longform/terrain/flyover.py; [ "$KIND" = bio ] && SCRIPT=studio_longform/terrain/bio.py
+          SCRIPT=studio_longform/terrain/flyover.py; [ "$KIND" = bio ] && SCRIPT=studio_longform/terrain/bio.py; [ "$KIND" = polar ] && SCRIPT=studio_longform/terrain/polar.py
           TERRAIN_DIR=$D TERRAIN_OUT=/tmp/frames TERRAIN_RES=$RES TERRAIN_FRAMES=$A:$B \
             xvfb-run -a ~/blender/blender -b -noaudio -P $SCRIPT > /tmp/bl.log 2>&1 || { tail -40 /tmp/bl.log; exit 1; }
           grep -c Saved /tmp/bl.log
