@@ -306,3 +306,116 @@ l4 cut 0.63s flow=tight nbad=0 pauses=0 | يعني@0.00 | لو@0.36 | الشمس
 l5 cut 0.13s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.82 | بالشكل@1.13 | ده؟!@1.43
 [FS/FS-A16] 19.06s 1143 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15869.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12357.43it/s]
+[4] P/Mohammed: يعني لو الشمس في مصر… النجم اللي جنبها هيكون في ألمانيا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28886.77it/s]
+     take 1: bad=2 [('مَصْر', ['extra vowel O', 'said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('النَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=13.1
+     take 2: bad=2 [('النَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('هَيْكُون', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=11.5
+     take 3: bad=1 [('مَصْر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=15.7
+     take 4: bad=1 [('هَيْكُون', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=12.2
+     take 5: bad=2 [('يَعْنِي', ['extra vowel A']), ('النَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=13.9
+     take 6: bad=3 [('مَصْر', ['extra vowel O']), ('النَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('هَيْكُون', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=17.0
+     take 7: bad=1 [('مَصْر', ['extra vowel O'])] whisper=0.019 unheard=[] lively=17.5
+     take 8: bad=1 [('فِي', ['I->O'])] whisper=0.000 unheard=[] lively=17.4
+   => BEST bad=1 [(4, 'مَصْر', ['extra vowel O'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: يعني لو الشَّمْس فِي مَصْر، النَّجْم اللي جنبها هيكون في أَلْمَانْيَا!
+      heard: يعني لو الشمس فيه مصر النجم اللي جنبها هيكون في ألمانيا
+      phones: j a n i l aʊ ʃ a m s i f iː m ɔ s o r e n n a ɡ m i l l e ɡ a m b ɛ h a h aɪ k u n f e e l m a n j a
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12937.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13013.90it/s]
+[4] P/Mohammed: يعني لو الشمس في مصر… النجم اللي جنبها هيكون في ألمانيا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36189.43it/s]
+     take 1: bad=2 [('مَصْر', ['extra vowel O']), ('النَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.019 unheard=[] lively=13.5
+     take 2: bad=1 [('النَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.9
+     take 3: bad=2 [('مَصْر', ['extra vowel O']), ('هَيْكُون', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=10.8
+     take 4: bad=2 [('فِي', ['I->U']), ('أَلْمَانْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=4 [('يَعْنِي', ['extra vowel A']), ('مَصْر', ['extra vowel O']), ('هَيْكُون', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('أَلْمَانْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.019 unheard=[] lively=14.8
+     take 6: bad=1 [('الشَّمْس', ['A->O'])] whisper=0.000 unheard=[] lively=15.9
+     take 7: bad=2 [('الشَّمْس', ['A->O']), ('هَيْكُون', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=15.0
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=17.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يعني لو الشمس في مصر، النَّجْم اللي جنبها هيكون في أَلْمَانْيَا!
+      heard: يعني لو الشمس في مصر النجم اللي جنبها هيكون في ألمانيا
+      phones: j a n iː l aʊ uː ʃ a m s ʊ f m ɔ s r ɪ n n ɛ ɡ m ɪ l ɪ ɡ a m b ɛ h h aɪ k ʊ n f ə ɛ l m a n j a
+TOTAL dur 17.18 s | lines with vowel issues: 0 | worst whisper 0.171
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38630.31it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الشمس@0.22 | برتقانة@0.58 | كوكبنا@1.10 | يبقى@1.60 | إيه؟@1.84
+l1 cut 0.00s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل@0.54 | صغيرة@0.78 | بعيدة@1.44 | عنها@1.96 | حوالي@2.26 | عشرة@2.70 | متر.@3.00
+l2 cut 0.00s flow=live nbad=1 pauses=0 | حباية@0.00 | رمل؟!@0.42 | طب@0.98 | والنجم@1.14 | اللي@1.52 | جنبنا؟@1.66
+l3 cut 0.13s flow=tight nbad=0 pauses=0 | برتقانة@0.00 | تانية@0.86 | على@1.16 | بعد@1.47 | أكتر@1.75 | من@2.17 | ألفين@2.29 | كيلو.@2.61
+l4 cut 0.48s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.30 | الشمس@0.50 | في@1.00 | مصر@1.10 | النجم@1.50 | اللي@2.08 | جنبها@2.20 | هيكون@2.58 | في@2.94 | ألمانيا!@3.06
+l5 cut 0.13s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.82 | بالشكل@1.13 | ده؟!@1.43
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13415.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11724.82it/s]
+[2] E/Mariam: حباية رمل؟! طب والنجم اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25814.47it/s]
+     take 1: bad=1 [('وِالنَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.238 unheard=['حبايه'] lively=13.9
+     take 2: bad=2 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.68 vs moaz 2.06)']), ('voice', ["voice drift 0.23-0.79 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=17.2
+     take 3: bad=1 [('وِالنَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.441 unheard=['حبايه'] lively=18.5
+     take 4: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=25.3
+     take 5: bad=1 [('voice', ["voice drift 0.24-0.80 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.272 unheard=['رمل'] lively=28.1
+     take 6: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=13.0
+     take 7: bad=0 [] whisper=0.272 unheard=['رمل'] lively=17.5
+     take 8: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=22.4
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: حبايت رَمْل؟ طب وِالنَّجْم اللي جَنْبِنَا؟
+      heard: حبيت رمل طب والنجم اللي جنبنا
+      phones: h a b aɪ t r ɔ m l t ɔ b u n n ɛ ɡ m ə l i ɡ a m b i n a
+TOTAL dur 16.37 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11533.34it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11061.84it/s]
+[2] E/Mariam: حباية رمل؟! طب والنجم اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23867.73it/s]
+     take 1: bad=1 [('وِالنَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.210 unheard=['حبايه'] lively=25.8
+     take 2: bad=1 [('حَبَّايِت', ['dropped A', 'shadda not held (doubled consonant said single) (0.31 vs moaz 2.06)'])] whisper=0.034 unheard=[] lively=19.0
+     take 3: bad=0 [] whisper=0.272 unheard=['حبايه'] lively=23.8
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=16.6
+     take 5: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=19.0
+     take 6: bad=2 [('وِالنَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('voice', ["voice drift 0.17-0.71 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.441 unheard=['حبايه'] lively=28.9
+     take 7: bad=3 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.68 vs moaz 2.06)']), ('وِالنَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('voice', ["voice drift 0.22-0.43 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.59-0.74 s at 96 Hz = 0.47x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['حبايه'] lively=26.3
+     take 8: bad=1 [('حَبَّايِت', ['dropped A'])] whisper=0.210 unheard=['حبايه'] lively=28.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: حَبْبَايِت رمل؟ طَب والنجم اللِّي جَنْبِنَا؟
+      heard: حباية رمل طب والنجم اللي جنبنا
+      phones: ħ a b a j t ɹ a m l t a b u n n i ɡ m i l i ɡ a m b e n a
+TOTAL dur 16.39 s | lines with vowel issues: 0 | worst whisper 0.171
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28376.07it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الشمس@0.22 | برتقانة@0.58 | كوكبنا@1.10 | يبقى@1.60 | إيه؟@1.84
+l1 cut 0.00s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل@0.54 | صغيرة@0.78 | بعيدة@1.44 | عنها@1.96 | حوالي@2.26 | عشرة@2.70 | متر.@3.00
+l2 cut 0.00s flow=live nbad=1 pauses=0 | حباية@0.00 | رمل؟!@0.46 | طب@1.01 | والنجم@1.19 | اللي@1.53 | جنبنا؟@1.67
+l3 cut 0.13s flow=tight nbad=0 pauses=0 | برتقانة@0.00 | تانية@0.86 | على@1.16 | بعد@1.47 | أكتر@1.75 | من@2.17 | ألفين@2.29 | كيلو.@2.61
+l4 cut 0.48s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.30 | الشمس@0.50 | في@1.00 | مصر@1.10 | النجم@1.50 | اللي@2.08 | جنبها@2.20 | هيكون@2.58 | في@2.94 | ألمانيا!@3.06
+l5 cut 0.13s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.82 | بالشكل@1.13 | ده؟!@1.43
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11765.70it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11170.00it/s]
+[2] E/Mariam: حباية رمل؟! طب والنجم اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34366.25it/s]
+     take 1: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=14.4
+     take 2: bad=1 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.34 vs moaz 2.06)'])] whisper=0.238 unheard=['حبايه'] lively=20.4
+     take 3: bad=2 [('حَبَّايِت', ['shadda not held (doubled consonant said single) (0.61 vs moaz 2.06)']), ('وِالنَّجْم', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.210 unheard=['حبايه'] lively=13.8
+     take 4: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=17.6
+     take 5: bad=1 [('رَمْل', ['extra vowel A'])] whisper=0.210 unheard=['حبايه'] lively=21.4
+     take 6: bad=0 [] whisper=0.272 unheard=['حبايه'] lively=18.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+     take 8: bad=0 [] whisper=0.410 unheard=[] lively=17.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: حَبْبَايِت رَمْل؟ طب والنجم اللي جَنْبِنَا؟
+      heard: حباية رمل طب والنجم اللي جنبنا؟
+      phones: ħ a b aɪ j t r ɔ m l u t a b u n n ɛ ɡ m i l l i ɡ a m b i n a
+TOTAL dur 16.41 s | lines with vowel issues: 0 | worst whisper 0.171
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42917.80it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الشمس@0.22 | برتقانة@0.58 | كوكبنا@1.10 | يبقى@1.60 | إيه؟@1.84
+l1 cut 0.00s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل@0.54 | صغيرة@0.78 | بعيدة@1.44 | عنها@1.96 | حوالي@2.26 | عشرة@2.70 | متر.@3.00
+l2 cut 0.00s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل؟!@0.49 | طب@0.96 | والنجم@1.20 | اللي@1.62 | جنبنا؟@1.76
+l3 cut 0.13s flow=tight nbad=0 pauses=0 | برتقانة@0.00 | تانية@0.86 | على@1.16 | بعد@1.47 | أكتر@1.75 | من@2.17 | ألفين@2.29 | كيلو.@2.61
+l4 cut 0.48s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.30 | الشمس@0.50 | في@1.00 | مصر@1.10 | النجم@1.50 | اللي@2.08 | جنبها@2.20 | هيكون@2.58 | في@2.94 | ألمانيا!@3.06
+l5 cut 0.13s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.82 | بالشكل@1.13 | ده؟!@1.43
+[FS/FS-A16] 19.25s 1154 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4
