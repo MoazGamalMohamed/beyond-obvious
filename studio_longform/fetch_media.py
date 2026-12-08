@@ -391,6 +391,9 @@ PINNED = {
     "human eye lens anatomy": {"file": "Human eye iris 3.jpg", "creator": "Kamil Saitov", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/"},
     "bo eye iris macro": {"file": "Iris Macro, Eye close-up (11622304153).jpg", "creator": "Matt Ming from Beijing, China", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"},
     "human skeleton x-ray": {"file": "Human Skeleton HNM 2.jpg", "creator": "Ceoil", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "bo memory baby crawl": {"file": "My 9 month baby son - Flickr - Kristoffer Trolle.jpg", "creator": "Kristoffer Trolle", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"},
+    "bo memory pram": {"file": "Vintage baby stroller (33110853082).jpg", "creator": "Tobias Begemann", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"},
+    "bo memory goat cart": {"file": "Baby on a goat cart, ca. 1916 (497556195).jpg", "creator": "freeparking", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"},
     "bo newborn baby asleep": {"file": "Newborn baby sleeps in a basket.jpg", "creator": "Elizabeth", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
     # BO Jan 8 "blind for an hour" (picked from lf-candidates contact sheets)
     "bo radio bananas": {"file": "Bunch of bananas on sale.jpg", "creator": "Wilfredo Rodr\u00edguez (Wilfredor)", "license": "CC0",
