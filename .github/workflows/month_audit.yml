@@ -1,0 +1,71 @@
+name: Month audit (read-only, all brands)
+
+# Read-only: checks every short of a month against what Facebook, Instagram,
+# TikTok (Buffer) and Threads actually hold, for all four brands. Posts nothing,
+# commits nothing. Data (schedules, state files, videos tree) always comes from
+# main as it is now; the script comes from the ref that triggered the run.
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to audit, YYYY-MM"
+        required: true
+        type: string
+      brands:
+        description: "Optional comma list (BO,WL,IZ,FS); empty = all"
+        required: false
+        type: string
+  push:
+    branches: ["claude/project-thread-jcd4c8"]
+    paths: ["audit/month_audit_request.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            /*.py
+            /*.json
+          sparse-checkout-cone-mode: false
+      - name: Use this ref's audit script and request
+        run: |
+          git fetch --depth=1 origin "${GITHUB_SHA}"
+          git show "${GITHUB_SHA}:month_audit.py" > month_audit.py
+          if git cat-file -e "${GITHUB_SHA}:audit/month_audit_request.json" 2>/dev/null; then
+            git show "${GITHUB_SHA}:audit/month_audit_request.json" > /tmp/req.json
+          else
+            echo '{}' > /tmp/req.json
+          fi
+          python3 - <<'EOF' >> "$GITHUB_ENV"
+          import json, os
+          r = json.load(open("/tmp/req.json"))
+          print("AUDIT_MONTH=" + (os.environ.get("IN_MONTH") or r.get("month", "")))
+          print("AUDIT_BRANDS=" + (os.environ.get("IN_BRANDS") or r.get("brands", "")))
+          EOF
+        env:
+          IN_MONTH: ${{ inputs.month }}
+          IN_BRANDS: ${{ inputs.brands }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY_FS: ${{ secrets.BUFFER_API_KEY_FS }}
+          THREADS_TOKEN_BO: ${{ secrets.THREADS_TOKEN_BO }}
+          THREADS_TOKEN_WL: ${{ secrets.THREADS_TOKEN_WL }}
+          THREADS_TOKEN_IZ: ${{ secrets.THREADS_TOKEN_IZ }}
+          THREADS_TOKEN_FS: ${{ secrets.THREADS_TOKEN_FS }}
+        run: python month_audit.py | tee month_audit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: month-audit
+          path: month_audit.txt

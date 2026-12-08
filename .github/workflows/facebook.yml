@@ -26,6 +26,7 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python post_facebook.py
       - name: Save state
+        if: always()   # keep reels scheduled before a failure, or the next run uploads them again
         run: |
           git config user.name "beyond-obvious-bot"
           git config user.email "actions@users.noreply.github.com"

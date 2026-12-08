@@ -1,0 +1,31 @@
+name: Park the Idiom Zoo Kaggle kernel (free the GPU slot)
+
+# Idiom Zoo ONLY. Pushes a CPU-only no-op version of iz-ace-step-gen so a GPU version stuck in
+# Kaggle's queue stops holding one of the account's 2 GPU sessions. Nothing is deleted; the
+# song workflow (generate_iz_kaggle.yml) pushes the GPU version again when a batch needs it.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  park:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gen_kaggle_iz.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kaggle six
+      - name: Park the kernel
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          IZ_KAGGLE_MODE: park
+        run: python gen_kaggle_iz.py

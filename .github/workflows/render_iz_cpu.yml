@@ -1,0 +1,66 @@
+name: Render Idiom Zoo videos on CPU (free)
+
+# Renders Idiom Zoo song videos on free GitHub runners, one episode per job, with the same
+# engine, scene packs, render kit and fonts as the local pipeline (iz_render/). Inputs per
+# episode live in iz_render/jobs/<ID>/ (master.flac, aligned.json, config.json) on the ref
+# you dispatch. Each video comes back as an artifact video-<ID>; nothing is posted anywhere.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Comma-separated episode ids, e.g. IZ055,IZ056"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          EPS: ${{ inputs.episodes }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, json
+          eps = [e.strip() for e in os.environ["EPS"].split(",") if re.fullmatch(r"IZ\d{3}", e.strip())]
+          print("matrix=" + json.dumps({"ep": eps}))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: iz_render
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: system packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
+      - name: python packages
+        run: pip install -q "pycairo==1.29.0" "numpy==2.2.6" "scipy==1.15.3" "soundfile==0.13.1" "pillow==11.3.0" || pip install -q pycairo numpy scipy soundfile pillow
+      - name: fonts
+        run: mkdir -p ~/.fonts && cp iz_render/fonts/*.ttf ~/.fonts/ && fc-cache -f && fc-list | grep -i fredoka
+      - name: render
+        env:
+          EP: ${{ matrix.ep }}
+          IZ_RENDER_KIT: ${{ github.workspace }}/iz_render/kit
+        run: |
+          cd iz_render
+          python3 iz_render.py "jobs/$EP/master.flac" --aligned "jobs/$EP/aligned.json" --config "jobs/$EP/config.json" --out "out/$EP"
+          test -s "out/$EP/song_video.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.ep }}
+          path: iz_render/out/${{ matrix.ep }}/song_video.mp4
+          retention-days: 7

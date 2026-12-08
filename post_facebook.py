@@ -50,6 +50,68 @@ def post_reel(page_id, tok, video_path, description, publish_unix, publish_now=F
     return vid
 
 
+def _all(first):
+    """Follow Graph paging from the first response."""
+    j, rows = first, []
+    for _ in range(20):
+        data = j.get("data", [])
+        rows += data
+        nxt = (j.get("paging") or {}).get("next")
+        if not data or not nxt:
+            break
+        j = M._req(nxt)
+    return rows
+
+
+def page_reels(page_id, tok):
+    """Every reel the Page already holds: published ones (video_reels) and scheduled
+    ones (scheduled_posts, which video_reels doesn't list).
+    Returns [(video_id, description, published, scheduled_unix)], or None if unreadable."""
+    out = []
+    try:
+        for r in _all(M.get("%s/video_reels" % page_id, tok=tok, limit=100,
+                            fields="id,description,published")):
+            out.append((str(r.get("id")), r.get("description") or "", r.get("published"), None))
+        for r in _all(M.get("%s/scheduled_posts" % page_id, tok=tok, limit=100,
+                            fields="id,message,scheduled_publish_time,attachments{target{id}}")):
+            att = ((r.get("attachments") or {}).get("data") or [{}])[0]
+            vid = (att.get("target") or {}).get("id") or r.get("id")
+            out.append((str(vid), r.get("message") or "", False, _unix(r.get("scheduled_publish_time"))))
+    except Exception as e:
+        M.log("guard: could not read the Page's reels:", e)
+        return None
+    return out
+
+
+def _unix(v):
+    if not v:
+        return None
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        try:
+            return int(datetime.datetime.strptime(str(v), "%Y-%m-%dT%H:%M:%S%z").timestamp())
+        except ValueError:
+            return None
+
+
+def caption_key(text):
+    return " ".join((text or "").split())[:80]
+
+
+def already_on_page(item, existing):
+    """Id of a reel on the Page that IS this item: same caption, and either published
+    or scheduled for this item's slot (within an hour). A same-caption reel scheduled
+    for another time (e.g. an old cut) doesn't count."""
+    ck = caption_key(item["caption"])
+    slot = M.to_unix(item["publishAt"])
+    for rid, desc, published, sched in existing:
+        if ck and caption_key(desc).startswith(ck):
+            if published is True or (sched and abs(sched - slot) <= 3600):
+                return rid
+    return None
+
+
 def main():
     page_id, name, tok, _ = M.resolve()
     M.log("Facebook Page:", name, page_id)
@@ -57,6 +119,13 @@ def main():
     boost = sched.get("_boost", DEFAULT_BOOST)
     state = M.load_json(STATE, {"posted": {}})
     now = datetime.datetime.now(datetime.timezone.utc)
+    # Live duplicate guard: a reel that is already on the Page (e.g. scheduled by a run
+    # that crashed before saving its state) is recorded, never uploaded a second time.
+    # Fail-safe: if the Page's reels can't be read, schedule nothing.
+    existing = page_reels(page_id, tok)
+    if existing is None:
+        sys.exit("Could not read the Page's reels; not scheduling anything to avoid duplicates.")
+    M.log("guard: the Page holds %d reel(s)" % len(existing))
     for it in sched["items"]:
         key = it["video_file"]
         if key in state["posted"]:
@@ -67,6 +136,12 @@ def main():
         when = datetime.datetime.fromtimestamp(pub, datetime.timezone.utc)
         if not PUBLISH_NOW and when < now + datetime.timedelta(minutes=20):
             M.log("skip (go-live too soon/past):", key); continue
+        hit = already_on_page(it, existing)
+        if hit:
+            state["posted"][key] = hit
+            M.save_json(STATE, state)
+            M.log("already on the Page, recorded (not uploaded again):", key, "id=", hit)
+            continue
         vpath = os.path.join(VIDEOS, key)
         if not os.path.exists(vpath):
             M.log("MISSING:", vpath); continue
