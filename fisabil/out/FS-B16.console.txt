@@ -1,21 +1,22 @@
   [FS-B16] line 1: slip-prone word 'بيخف' (failed 68% of 60 takes) - consider rewording
   [FS-B16] line 2: slip-prone word 'الأكلان' (failed 92% of 36 takes) - consider rewording
+  [FS-B16] line 5: slip-prone word 'يخف' (failed 61% of 64 takes) - consider rewording
   [FS-B16] line 6: slip-prone word 'بيخف' (failed 68% of 60 takes) - consider rewording
 [FS-B16] check OK (7 lines)
-   line 0: not heard ['جرحي', 'ارب', 'يخف']
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25006.82it/s]
-[FS-B16] re-voicing only lines [0]
-  $ fisabil_vo.py FS-B16 8 0
-   line 0 E: vowels OK | words 0.053 | lively 24.8 | 1.88s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29225.72it/s]
+  $ fs_words.py FS-B16
+[FS-B16] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B16 8 2
+   line 0 E: vowels OK | words 0.053 | lively 24.8 | 1.76s
    line 1 P: vowels OK | words 0.0 | lively 15.8 | 1.9s
-   line 2 P: vowels OK | words 0.019 | lively 13.7 | 4.41s
-   line 3 P: vowels OK | words 0.018 | lively 16.9 | 4.97s
+   line 2 P: vowels OK | words 0.019 | lively 12.9 | 4.92s
+   line 3 P: vowels OK | words 0.018 | lively 16.9 | 4.44s
    line 4 E: vowels OK | words 0.0 | lively 19.6 | 1.1s
-   line 5 P: vowels OK | words 0.059 | lively 13.5 | 1.91s
+   line 5 P: vowels OK | words 0.059 | lively 13.5 | 1.92s
    line 6 E: vowels OK | words 0.0 | lively 18.4 | 1.99s
   $ fs_words.py FS-B16
   $ fs_story.py FS-B16 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B16/FS-B16.mp4
   $ fs_story.py FS-B16 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B16/cover.png
   $ fs_story.py FS-B16 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B16/qa_sheet.png
-[FS-B16] QA: 21.0s, -14.6 LUFS
-[FS-B16] done in 15.7 min
+[FS-B16] QA: 20.5s, -14.7 LUFS
+[FS-B16] done in 22.0 min
