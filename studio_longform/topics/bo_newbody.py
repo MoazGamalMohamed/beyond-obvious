@@ -6,7 +6,7 @@ Most of you is younger than you, but some of your cells are exactly as old as yo
 replaced, and we know because Cold War bomb tests left a time stamp in the DNA of every cell.
 
 Facts (checked; rounded on screen):
-- Turnover: ~330 billion cells replaced per day (~3.8 million per second, ~1% of all cells); by number ~90%
+- Turnover: ~330 billion cells replaced per day (~3.8 million per second, ~1% of all cells), ~80 g of cells a day; by number ~90%
   are blood cells, gut lining epithelium is replaced every few days (Sender & Milo, Nature Medicine 2021;
   Weizmann summary). Red blood cells live ~120 days. Outer skin layer turns over in roughly a month.
 - Bomb pulse: above-ground nuclear tests (mostly 1955-1963) nearly doubled carbon-14 in the air of the
@@ -118,6 +118,9 @@ SCRIPT = [
     S("hour", "stat",
       "Every single day, about three hundred and thirty billion of your cells die and are replaced. That's nearly four million every second.",
       num=330, suffix=" BILLION", title="cells replaced every day", sub="about 4 million every second", imgs=["clip:flow@0*0.8"]),
+    S("hour", "shot",
+      "Put them all on a scale and that's about eighty grams of brand new cells every day, roughly the weight of a small apple. Most of that weight is blood and gut lining.",
+      cap="About 80 grams of new cells a day", imgs=["clip:blood@2*0.8"]),
     S("hour", "statement",
       "Try it now. Read this sentence slowly, out loud. In the time it took, more than ten million of your cells were replaced.",
       title="TRY IT: READ THIS OUT LOUD", imgs=["clip:mitosis@3*0.7"]),
@@ -155,6 +158,9 @@ SCRIPT = [
       "And here's the key. When a cell is born, it builds its DNA from that food, and then it keeps that DNA for its whole life. So the carbon fourteen in a cell's DNA matches the air in the year the cell was made.",
       tex=r"$^{14}\mathrm{C}_{\,\mathrm{DNA}} \;=\; {}^{14}\mathrm{C}_{\,\mathrm{air}}\left(\text{year the cell was born}\right)$",
       sub="every cell carries a time stamp", eqw=1500, imgs=["clip:dna@1*0.8"]),
+    S("week", "shot",
+      "Ordinary carbon dating works on things thousands of years old, and it can be off by decades. But the bomb spike was so sharp that it can date a cell to within a couple of years.",
+      cap="Dated to within a couple of years", imgs=["clip:dna@4*0.8"]),
     S("week", "shot",
       "Every cell in your body is carrying a date stamp from the nuclear age. You just need a way to read it.",
       viz="pulse", vopt={"mark": 1985}),
@@ -234,6 +240,9 @@ SCRIPT = [
     S("payoff", "shot",
       "If you average every cell in an adult body, Frisen's team estimated the typical cell might be just seven to ten years old.",
       cap="Average adult cell: maybe 7 to 10 years old", imgs=["clip:street@24*0.8"]),
+    S("payoff", "shot",
+      "But an average hides everything interesting. Inside you, cells just a few days old sit right next to cells that are exactly as old as you are.",
+      imgs=["clip:neurons@4*0.7"]),
     S("payoff", "statement",
       "So the myth gets the average roughly right, and everything else wrong. Most of you is younger than you. But not all of you.",
       title="MOSTLY YOUNGER THAN YOU. NOT ALL OF YOU.", imgs=["clip:mitosis@2*0.6"]),

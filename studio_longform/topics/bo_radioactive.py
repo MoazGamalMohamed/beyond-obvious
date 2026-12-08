@@ -15,6 +15,10 @@ Facts (checked; rounded on screen):
   (Wikipedia "Potassium-40"). ~500 gamma rays a second in the body (HPS). Beta range in tissue: a few mm.
   Earth ~4.54 billion years -> 3.6 half-lives -> 2^-3.64 = 0.08 -> Earth began with ~12x today's K-40. Not
   produced in any significant amount on Earth today: it was made in stars before the Solar System formed.
+- K-Ar / Ar-Ar dating: argon escapes molten lava, radiogenic Ar-40 accumulates once the rock solidifies (used to
+  date the volcanic layers around early hominin fossils, e.g. Olduvai Gorge, 1961).
+- Astronauts report light flashes with eyes closed, caused by cosmic rays crossing the eye (NASA, Apollo/ISS).
+- EPA: radon levels can vary greatly from home to home, even next door.
 - Whole-body counters measure body potassium from the escaping K-40 gamma rays (used to estimate lean mass).
 - Bananas: rich in potassium, but the body holds its potassium level steady (homeostasis), so eating one doesn't
   raise your own radioactivity (HPS).
@@ -69,6 +73,7 @@ CLIPS = {
     "supernova": dict(url=NASAV + "GSFC_20100126_Nova_m10547_SuperNova/GSFC_20100126_Nova_m10547_SuperNova~orig.mp4",
                       credit="NASA Goddard Space Flight Center (public domain)"),
     "earthnight": dict(file="File:Five Minutes in Orbit (154728).webm"),   # NASA (public domain): the ISS over Earth at night
+    "lava":     dict(file="File:Basaltic lava flow eruption (early morning, 23 March 2021) (Geldingadalur Valley, Iceland) 3.webm"),
     "plane":    dict(url=NASAV + "GSFC_20151113_OLYMPEX_m12060_DC8_Chase/GSFC_20151113_OLYMPEX_m12060_DC8_Chase~orig.mp4",
                      credit="NASA (public domain)"),
     # filmed cloud chambers (Wikimedia Commons). Cloud Chamber.ogv (CC BY 3.0) carries burned-in captions along the
@@ -125,6 +130,9 @@ SCRIPT = [
       sub="try it: 70 kg is about 7,000 a second", eqw=1400, imgs=["clip:street@20*0.9"]),
 
     # ==================== 2. MADE IN A DYING STAR ====================
+    S("hour", "shot",
+      "By that rule, a newborn baby gives off a few hundred a second. A blue whale, well over ten million.",
+      cap="About 100 a second per kilogram", imgs=["clip:street@44"]),
     S("week", "chapter", "", idx=2, hold=2.4),
     S("week", "shot",
       "So where did your potassium forty come from? Not from anything on Earth. Our planet isn't making any new potassium forty to speak of.",
@@ -160,7 +168,10 @@ SCRIPT = [
       "Scientists use this. A whole-body counter, a sensitive detector in a shielded room, can measure the potassium inside you from the outside, just by catching the gamma rays you give off. It's one way to estimate how much muscle you have.",
       cap="Whole-body counters read your potassium", viz="counter"),
     S("year", "shot",
-      "It also means the people next to you get a tiny dose from you, and you get one from them. Far too small to matter, but real.",
+      "Geologists use potassium forty too. The argon it turns into is a gas, so it bubbles out of molten lava. Once the rock sets, the argon made by decaying potassium is trapped inside, building up like sand in an hourglass. It's how the fossils of some of our earliest human ancestors were dated.",
+      cap="Potassium-argon dating", imgs=["clip:lava@2"]),
+    S("year", "shot",
+      "Those escaping gamma rays also mean the people next to you get a tiny dose from you, and you get one from them. Far too small to matter, but real.",
       imgs=["clip:street@40"]),
     S("year", "statement",
       "And bananas? They're famous for being radioactive, because they're rich in potassium. But eating one doesn't make you more radioactive. Your body keeps its potassium level steady, and simply gets rid of the extra.",
@@ -194,6 +205,9 @@ SCRIPT = [
       "You can build one yourself, with a clear box, dry ice and rubbing alcohol. Get an adult's help and wear gloves: dry ice is cold enough to burn.",
       title="TRY IT: BUILD A CLOUD CHAMBER", imgs=["clip:wsetup@0*0.8"]),
     S("k1000", "shot",
+      "Up in space, astronauts don't even need a detector. Many have reported tiny flashes of light with their eyes closed: cosmic rays passing straight through their eyeballs.",
+      cap="Astronauts see flashes", imgs=["clip:earthnight@6"]),
+    S("k1000", "shot",
       "The higher you go, the less air there is above you to block cosmic rays. A flight across the United States gives you about a third of the dose of a chest X-ray.",
       cap="Coast to coast: about 0.035 mSv", imgs=["clip:plane@16"]),
     S("k1000", "shot",
@@ -218,6 +232,9 @@ SCRIPT = [
       "In the United States, the Environmental Protection Agency estimates that radon causes about twenty-one thousand lung cancer deaths a year. It's the second biggest cause of lung cancer after smoking, and the biggest for people who have never smoked.",
       num=21000, suffix="", title="lung cancer deaths a year in the US", sub="US EPA estimate for radon",
       imgs=["bo radio basement"]),
+    S("million", "shot",
+      "Radon levels can be very different from one house to the next, even between next-door neighbours, because they depend on the ground right under each home. So the only way to know is to test.",
+      cap="Even neighbours can differ", imgs=["bo radio basement"]),
     S("million", "statement",
       "Here's the good news: it's easy to check. A cheap radon test kit tells you the level in your home, and if it's high, it can be fixed.",
       title="TRY IT: TEST YOUR HOME FOR RADON", imgs=["bo radio test kit"]),
