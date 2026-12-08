@@ -28,6 +28,11 @@ LEX = {
     "هتضلم":  ("هَتِضْلَم", "will get dark (kasra on ت)", "moaz"),
     "تضلم":   ("تِضْلَم", "gets dark", "moaz"),
     "مستعمل": ("مُسْتَعْمَل", "used / second-hand (damma)", "moaz"),
+    # Dec 8 rewords after moaz's reading (he asked what a phrase meant, or read it differently): A21, A34, B18
+    "هتحس":   ("هَتْحِسّ", "you will feel (hat-ḥiss)", "author"),
+    "بيه":    ("بِيه", "with it / it (bīh)", "author"),
+    "هيعليها": ("هَيْعَلِّيها", "will raise it (hay-ʕallīha), moaz's own wording in his reading of A34", "author"),
+    "صبور":   ("صَبُور", "patient", "author"),
     "لفت":    ("لَفِّت", "went around (not laffaat)", "moaz"),
     "لفّت":   ("لَفِّت", "went around (not laffaat)", "moaz"),
     "مستقيم": ("مُسْتَقِيم", "straight (keep ق)", "moaz"),

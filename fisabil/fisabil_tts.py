@@ -340,8 +340,8 @@ def vo_gate(ep, meta, voices, wgood=0.25):
                 f"{p.get('kind', 'gap')} {p['gap']} s after «{p['after']}»" for p in m["pauses_final"])
         elif os.environ.get("FS_VOICEID", "1") != "0" and _voice_drift(m, voices[who]):
             bad[i] = "final audio: " + "; ".join(_voice_drift(m, voices[who]))
-        elif native_required(ep.get("code", "")) and NREF.entry(text) is None:
-            bad[i] = "native reference missing (moaz has not read this line yet)"
+        elif native_required(ep.get("code", "")) and NREF.entry(text) is None and NREF.uncovered(text):
+            bad[i] = "native reference missing (moaz has not read " + "، ".join(NREF.uncovered(text)) + ")"
         elif NREF.entry(text) is not None and m.get("native_final") != NREF.VERSION:
             bad[i] = "final audio: not yet compared with moaz's reading"
         elif NREF.entry(text) is not None and m.get("native_bad"):
