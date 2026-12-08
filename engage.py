@@ -1,5 +1,7 @@
 """Brand-voice engagement comments, posted by each brand's own account right
-after a video goes live (an indirect follow nudge + a question to pull replies).
+after a video goes live: a question that pulls replies (or a tease of the next
+video). Never a follow/subscribe nudge or a link: links in comments don't help
+discovery and can cut reach on TikTok/Instagram (moaz, Dec 8 2026).
 
 A schedule item can carry its own "first_comment" (written by production for
 that exact video); otherwise one of the brand's lines below is used, rotated by
@@ -13,13 +15,13 @@ POOLS = {
         "Did you know this before today? Tell us in one word 👇",
         "What should we explain next? The best idea gets its own video 🔬",
         "Tag the friend who would never believe this 😄",
-        "Which part surprised you most? New 'wait, really?' fact every day 👇",
+        "Which part surprised you most? 👇",
     ],
     "WL": [
         "Would you have guessed it? 👀 Answer before you read the comments!",
         "Drop your wildest 'what if' below. Watt might test it next 💡",
         "Tag someone who needs to see this myth busted 😄",
-        "Team 'knew it' or team 'no way'? 👇 A new myth gets busted every day",
+        "Team 'knew it' or team 'no way'? 👇",
     ],
     "IZ": [
         "Which idiom should Kiki & Bruno sing next? 🎵",
@@ -31,7 +33,7 @@ POOLS = {
         "كنت تعرف المعلومة دي قبل كده؟ قولنا في كومنت 👇",
         "عايزين نشرح إيه في الفيديو الجاي؟ اكتب فكرتك وممكن نعملها 🔬",
         "منشن صاحبك اللي لازم يعرف الحتة دي 😄",
-        "إيه أكتر حاجة صدمتك؟ كل يوم معلومة جديدة هنا 👇",
+        "إيه أكتر حاجة صدمتك؟ 👇",
     ],
 }
 
