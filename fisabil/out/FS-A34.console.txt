@@ -1,9 +1,17 @@
-  [FS-A34] line 2: slip-prone word 'هيعلى' (failed 81% of 16 takes) - consider rewording
-  [FS-A34] line 5: slip-prone word 'للفشار' (failed 62% of 24 takes) - consider rewording
+  [FS-A34] line 5: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
 [FS-A34] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41204.47it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42996.66it/s]
+[FS-A34] re-voicing only lines [2]
+  $ fisabil_vo.py FS-A34 8 2
+   line 0 E: vowels OK | words 0.0 | lively 20.6 | 2.64s
+   line 1 P: vowels OK | words 0.0 | lively 15.5 | 2.04s
+   line 2 P: vowels OK | words 0.022 | lively 14.6 | 4.86s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.12s
+   line 4 P: vowels OK | words 0.035 | lively 14.6 | 4.66s
+   line 5 E: vowels OK | words 0.083 | lively 30.5 | 2.02s
+  $ fs_words.py FS-A34
   $ fs_story.py FS-A34 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A34/FS-A34.mp4
   $ fs_story.py FS-A34 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A34/cover.png
   $ fs_story.py FS-A34 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A34/qa_sheet.png
-[FS-A34] QA: 20.2s, -14.4 LUFS
-[FS-A34] done in 4.1 min
+[FS-A34] QA: 20.0s, -14.3 LUFS
+[FS-A34] done in 13.9 min
