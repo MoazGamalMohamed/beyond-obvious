@@ -156,3 +156,39 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يبقى دينية السيل اللي فيها لسه بيلف وشدها معاه
       phones: iː b ʔ a d iː n a j a i s s a l i l l i f iː h a l i s t a b iː l i f u ʃ a d a h m aː
 TOTAL dur 16.9 s | lines with vowel issues: 2 | worst whisper 0.175
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8717.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7581.96it/s]
+[3] E/Mariam: شوف! دي بتلف تاني!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36594.54it/s]
+     take 1: bad=1 [('بِتْلِفّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=28.4
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=22.3
+     take 3: bad=1 [('بِتْلِفّ', ['extra vowel I'])] whisper=0.338 unheard=['تاني'] lively=25.8
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=24.3
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: شُوف! دِي بِتْلِفّ تاني!
+      heard: شوف دي بتلف تاني
+      phones: ʃ uː f d iː b ɪ t l ɪ s ə t e n iː
+[4] P/Mohammed: يبقى دي نَيَّة… السايل اللي فيها لسه بيلف، وبيشدها!
+     take 1: bad=3 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('السَّايِل', ['article il- not said (ال dropped)']), ('وِبِيْشِدَّهَا', ['dropped A'])] whisper=0.045 unheard=[] lively=14.1
+     take 2: bad=3 [('لِسَّه', ['A->U']), ('بِيْلِفّ', ['dropped I']), ('وِبِيْشِدَّهَا', ['dropped I'])] whisper=0.068 unheard=[] lively=13.4
+     take 3: bad=4 [('السَّايِل', ['article il- not said (ال dropped)']), ('اللِّي', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِبِيْشِدَّهَا', ['I->A (unclear)', 'dropped A'])] whisper=0.091 unheard=[] lively=14.9
+     take 4: bad=3 [('السَّايِل', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِبِيْشِدَّهَا', ['I->A (unclear)'])] whisper=0.045 unheard=[] lively=13.9
+     take 5: bad=2 [('بِيْلِفّ', ['I->A (unclear)']), ('وِبِيْشِدَّهَا', ['dropped I'])] whisper=0.023 unheard=[] lively=16.9
+     take 6: bad=5 [('نَيَّة', ['dropped A']), ('السَّايِل', ['article il- not said (ال dropped)']), ('اللِّي', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['I->A (unclear)']), ('وِبِيْشِدَّهَا', ['dropped A'])] whisper=0.045 unheard=[] lively=16.6
+     take 7: bad=2 [('السَّايِل', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.128 unheard=[] lively=14.6
+     take 8: bad=0 [] whisper=0.045 unheard=[] lively=16.4
+   => BEST bad=0 [] whisper=0.045 (8 takes)
+      say: يبقى دي نَيَّة. السَّايِل اللِّي فيها لسه بِيْلِفّ، وِبِيْشِدَّهَا!
+      heard: يبقى دينية السائل اللي فيها لسه بيلف وبشدها
+      phones: i b a d iː n a j a e s s e iː l i l iː f iː h a l i s a b iː l i f w u b i ʃ i d d a h
+TOTAL dur 16.51 s | lines with vowel issues: 0 | worst whisper 0.175
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21749.15it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | البيض@0.00 | اتلخبط@0.36 | مين@0.97 | المسلوق@1.33 | ومين@1.69 | النيّ؟@1.91
+l1 cut 0.45s flow=live nbad=0 pauses=0 | لفّي@0.00 | البيضة@0.26 | على@0.53 | الترابيزة@0.91 | وبعدين@1.57 | وقفيها@2.43 | لحظة.@2.57
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | وسيبيها@0.00 | على@0.58 | طول@0.76 | وركزي@1.31 | معاها!@1.89
+l3 cut 0.00s flow=live nbad=0 pauses=0 | شوف!@0.00 | دي@0.51 | بتلف@0.87 | تاني!@1.17
+l4 cut 0.12s flow=tight nbad=0 pauses=0 | يبقى@0.00 | دي@0.32 | نَيَّة@0.36 | السايل@0.76 | اللي@1.46 | فيها@1.66 | لسه@1.92 | بيلف،@2.22 | وبيشدها!@2.56
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | والمسلوقة@0.00 | وقفت@0.68 | مكانها@1.02 | زي@1.53 | الحجر!@1.79
+[FS/FS-B32] 18.37s 1102 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B32/FS-B32.mp4
