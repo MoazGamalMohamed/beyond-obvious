@@ -1,0 +1,40 @@
+  [FS-B44] line 0: slip-prone word 'سمعت' (failed 86% of 36 takes) - consider rewording
+  [FS-B44] line 0: slip-prone word 'ببطء' (failed 68% of 79 takes) - consider rewording
+[FS-B44] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22596.44it/s]
+[FS-B44] re-voicing only lines [2]
+  $ fisabil_vo.py FS-B44 8 2
+   line 0 E: vowels OK | words 0.061 | lively 21.6 | 2.36s
+   line 1 P: vowels OK | words 0.0 | lively 16.1 | 3.2s
+   line 2 P: vowels OK | words 0.0 | lively 12.9 | 5.3s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 1.93s
+   line 4 P: vowels OK | words 0.0 | lively 13.9 | 3.17s
+   line 5 E: vowels OK | words 0.025 | lively 23.6 | 2.72s
+  $ fs_words.py FS-B44
+[FS-B44] lines [0, 5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B44 8 0,5
+   line 0 E: vowels OK | words 0.21 | lively 19.0 | 2.36s
+   line 1 P: vowels OK | words 0.0 | lively 16.1 | 3.03s
+   line 2 P: vowels OK | words 0.0 | lively 12.9 | 5.17s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 1.76s
+   line 4 P: vowels OK | words 0.0 | lively 13.9 | 3.19s
+   line 5 E: vowels [[1, 'عُذْر', ['U->W (vowel heard as consonant)', 'extra vowel A']]] | words 0.025 | lively 22.8 | 2.72s
+[FS-B44] lines [0, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B44 8 0,5
+   line 0 E: vowels [[0, 'سِمِعْت', ['dropped I*']]] | words 0.061 | lively 27.0 | 2.36s
+   line 1 P: vowels OK | words 0.0 | lively 16.1 | 3.03s
+   line 2 P: vowels OK | words 0.0 | lively 12.9 | 5.17s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 1.76s
+   line 4 P: vowels OK | words 0.0 | lively 13.9 | 3.19s
+   line 5 E: vowels OK | words 0.125 | lively 21.6 | 2.72s
+[FS-B44] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-B44 8 0
+   line 0 E: vowels [[0, 'سِمِعْت', ['dropped I*', 'I->A (unclear)']]] | words 0.0 | lively 19.4 | 2.35s
+   line 1 P: vowels OK | words 0.0 | lively 16.1 | 3.03s
+   line 2 P: vowels OK | words 0.0 | lively 12.9 | 5.17s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 1.76s
+   line 4 P: vowels OK | words 0.0 | lively 13.9 | 3.19s
+   line 5 E: vowels OK | words 0.125 | lively 21.6 | 2.72s
+[FS-B44] lines [0] not clean yet -> stop
+  $ fs_words.py FS-B44
+[FS-B44] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B44 fix
