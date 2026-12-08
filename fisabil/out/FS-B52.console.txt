@@ -1,0 +1,16 @@
+  [FS-B52] line 0: slip-prone word 'الموبايل' (failed 63% of 107 takes) - consider rewording
+  [FS-B52] line 0: slip-prone word 'معايا' (failed 94% of 84 takes) - consider rewording
+[FS-B52] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42710.62it/s]
+   rescore line 4 words: 0.21 -> 0.121
+   line 4: not heard ['ايوه']
+[FS-B52] re-voicing only lines [4]
+  $ fisabil_vo.py FS-B52 8 4
+   line 0 E: vowels OK | words 0.095 | lively 21.1 | 2.96s
+   line 1 P: vowels OK | words 0.0 | lively 13.7 | 3.67s
+   line 2 P: vowels OK | words 0.036 | lively 17.7 | 4.73s
+   line 3 E: vowels OK | words 0.0 | lively 16.6 | 1.88s
+   line 4 P: vowels OK | words 0.021 | lively 14.5 | 4.07s
+   line 5 E: vowels OK | words 0.0 | lively 25.6 | 2.12s
+  $ fs_words.py FS-B52
+[FS-B52] REFUSING TO RENDER: line 0: native reference missing (moaz has not read this line yet); line 1: native reference missing (moaz has not read this line yet); line 2: native reference missing (moaz has not read this line yet); line 3: native reference missing (moaz has not read this line yet); line 4: native reference missing (moaz has not read this line yet); line 5: native reference missing (moaz has not read this line yet)
