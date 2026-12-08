@@ -1,5 +1,16 @@
 [FS-A31] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48283.69it/s]
-   rescore line 2: 0 -> 1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20484.06it/s]
+[FS-A31] re-voicing only lines [2]
+  $ fisabil_vo.py FS-A31 8 2
+   line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.7s
+   line 1 P: vowels OK | words 0.0 | lively 16.3 | 2.11s
+   line 2 P: vowels OK | words 0.036 | lively 11.0 | 4.69s
+   line 3 E: vowels OK | words 0.0 | lively 19.4 | 2.96s
+   line 4 P: vowels OK | words 0.0 | lively 35.6 | 3.42s
+   line 5 E: vowels OK | words 0.0 | lively 20.5 | 2.1s
   $ fs_words.py FS-A31
-[FS-A31] REFUSING TO RENDER: line 2: pronunciation: [[6, 'جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does']]]
+  $ fs_story.py FS-A31 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/FS-A31.mp4
+  $ fs_story.py FS-A31 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/cover.png
+  $ fs_story.py FS-A31 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/qa_sheet.png
+[FS-A31] QA: 20.3s, -14.3 LUFS
+[FS-A31] done in 36.9 min

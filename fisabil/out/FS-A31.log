@@ -107,3 +107,30 @@ l2 cut 0.64s flow=live nbad=1 pauses=0 | والحشرات@0.00 | كبرت@0.72 |
 l3 cut 0.00s flow=live nbad=0 pauses=0 | حشرة@0.00 | أكبر@0.42 | من@0.74 | الحمامة؟!@0.86 | أنا@1.59 | مش@1.75 | نازلة@1.93 | من@2.21 | البيت!@2.33
 l4 cut 0.44s flow=live nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغيرة@0.70 | كانت@1.18 | بتولع@1.60 | حتى@2.00 | الشجر@2.26 | المبلول!@2.64
 l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6721.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 408/527 [00:00<00:00, 4078.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5016.04it/s]
+[2] P/Mohammed: والحشرات كبرت أوي… فيه حشرة طيارة جناحها زي جناح الحمامة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12483.22it/s]
+     take 1: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.018 unheard=[] lively=20.0
+     take 2: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.018 unheard=[] lively=15.7
+     take 3: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.018 unheard=[] lively=14.8
+     take 4: bad=2 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('زَيّ', ['extra vowel I'])] whisper=0.018 unheard=[] lively=15.2
+     take 5: bad=0 [] whisper=0.036 unheard=[] lively=11.0
+     take 6: bad=2 [('جِنَاح', ['dropped I*']), ('الحَمَامَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.2
+     take 7: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.036 unheard=[] lively=16.0
+     take 8: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.018 unheard=[] lively=14.8
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: وِالحَشَرَات كِبْرِت أَوِي، فِيه حَشَرَة طيارة جناحها زَيّ جناح الحَمَامَة!
+      heard: والحشرات كبرت قوي في حشرة طيارة جناحة زي جناح الحمامة
+      phones: w i l ħ ɑ ʃ o r o t k i b r i t e i f iː ħ ɑ ʃ o r ɑ t ɑ j o r ɑ ɡ i n a ħ a z a iː ɡ i n a ħ e l ħ a m e m
+TOTAL dur 17.98 s | lines with vowel issues: 0 | worst whisper 0.036
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20397.60it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الأكسجين@0.25 | زاد@0.63 | هنتنفس@0.95 | أحسن@1.39 | ومش@1.65 | هنتعب@1.83 | أبدًا!@2.17
+l1 cut 0.36s flow=live nbad=0 pauses=0 | حصل@0.00 | فعلًا@0.37 | من@0.75 | تلتمية@0.99 | مليون@1.27 | سنة.@1.69
+l2 cut 0.15s flow=live nbad=0 pauses=0 | والحشرات@0.00 | كبرت@0.60 | أوي@1.02 | فيه@1.32 | حشرة@1.53 | طيارة@1.95 | جناحها@2.45 | زي@2.85 | جناح@3.05 | الحمامة!@3.41
+l3 cut 0.00s flow=live nbad=0 pauses=0 | حشرة@0.00 | أكبر@0.42 | من@0.74 | الحمامة؟!@0.86 | أنا@1.59 | مش@1.75 | نازلة@1.93 | من@2.21 | البيت!@2.33
+l4 cut 0.44s flow=live nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغيرة@0.70 | كانت@1.18 | بتولع@1.60 | حتى@2.00 | الشجر@2.26 | المبلول!@2.64
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
+[FS/FS-A31] 20.29s 1217 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/FS-A31.mp4
