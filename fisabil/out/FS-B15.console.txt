@@ -1,10 +1,28 @@
-  [FS-B15] line 2: slip-prone word 'العيال' (failed 76% of 97 takes) - consider rewording
-  [FS-B15] line 5: slip-prone word 'العيال' (failed 76% of 97 takes) - consider rewording
-  [FS-B15] line 6: slip-prone word 'السبب' (failed 65% of 31 takes) - consider rewording
 [FS-B15] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18962.76it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25839.98it/s]
+   rescore line 2: 0 -> 1 [('وِالأَهَالِي', ['extra vowel e where the script has a sukun'])]
+[FS-B15] re-voicing only lines [2]
+  $ fisabil_vo.py FS-B15 8 2
+   line 0 E: vowels OK | words 0.0 | lively 24.3 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 17.5 | 1.78s
+   line 2 P: vowels OK | words 0.0 | lively 13.0 | 4.2s
+   line 3 P: vowels OK | words 0.0 | lively 14.8 | 2.36s
+   line 4 E: vowels OK | words 0.095 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.019 | lively 16.1 | 4.27s
+   line 6 E: vowels OK | words 0.0 | lively 22.5 | 2.37s
+  $ fs_words.py FS-B15
+[FS-B15] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B15 8 2
+   line 0 E: vowels OK | words 0.0 | lively 24.3 | 1.93s
+   line 1 P: vowels OK | words 0.0 | lively 17.5 | 1.78s
+   line 2 P: vowels OK | words 0.0 | lively 12.8 | 4.19s
+   line 3 P: vowels OK | words 0.0 | lively 14.8 | 2.36s
+   line 4 E: vowels OK | words 0.095 | lively 19.9 | 1.6s
+   line 5 P: vowels OK | words 0.019 | lively 16.1 | 4.27s
+   line 6 E: vowels OK | words 0.0 | lively 22.5 | 2.13s
+  $ fs_words.py FS-B15
   $ fs_story.py FS-B15 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/FS-B15.mp4
   $ fs_story.py FS-B15 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/cover.png
   $ fs_story.py FS-B15 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B15/qa_sheet.png
-[FS-B15] QA: 21.4s, -14.5 LUFS
-[FS-B15] done in 6.2 min
+[FS-B15] QA: 21.2s, -14.5 LUFS
+[FS-B15] done in 64.0 min
