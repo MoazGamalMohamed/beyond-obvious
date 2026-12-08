@@ -88,4 +88,8 @@ ERRORS = [
      "every word was right, so the pronunciation check passed it (same drift in A19, B17 and 30+ held lines)",
      "every phrase of every take and of the shipped audio must stay in its speaker's pitch range (one speaker per "
      "line); drifting takes are refused and re-recorded", "eg_voiceid, fisabil_tts.full_check + vo_gate"),
+    ("2026-12-08", "«التاوب بيعدي» (B05) said as biyʕaddi = passes, not biyiʕdi = is contagious (meaning changed)",
+     "بيعدي/بتعدي/يعدي/تعدي/هيعدي/هتعدي are homographs: a script must write the tashkeel of the sense it means "
+     "(بِيِعْدِي contagious, بِيْعَدِّي pass), fs_make check refuses the bare word; B05 re-voiced (L4 now «بيتعدي»)",
+     "eg_lexicon.AMBIG + LEX, fisabil_tts.missing_words"),
 ]
