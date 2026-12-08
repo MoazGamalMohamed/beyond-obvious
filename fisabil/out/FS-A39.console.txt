@@ -1,0 +1,59 @@
+  [FS-A39] line 0: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
+  [FS-A39] line 2: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
+[FS-A39] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45708.61it/s]
+[FS-A39] re-voicing only lines [2]
+  $ fisabil_vo.py FS-A39 8 2
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.48s
+   line 2 P: vowels [[1, 'المَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 16.9 | 3.38s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.2s
+   line 4 P: vowels OK | words 0.107 | lively 18.3 | 4.85s
+   line 5 E: vowels OK | words 0.128 | lively 19.8 | 2.56s
+[FS-A39] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-A39 8 2
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.48s
+   line 2 P: vowels [[1, 'المَيَّة', ['said light (1.03 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 16.2 | 3.44s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.2s
+   line 4 P: vowels OK | words 0.107 | lively 18.3 | 4.85s
+   line 5 E: vowels OK | words 0.128 | lively 19.8 | 2.56s
+[FS-A39] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-A39 8 2
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.48s
+   line 2 P: vowels OK | words 0.0 | lively 13.9 | 3.2s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.2s
+   line 4 P: vowels OK | words 0.107 | lively 18.3 | 4.85s
+   line 5 E: vowels OK | words 0.128 | lively 19.8 | 2.56s
+  $ fs_words.py FS-A39
+[FS-A39] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A39 8 5
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.07s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.06s
+   line 2 P: vowels OK | words 0.0 | lively 13.9 | 3.2s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.22s
+   line 4 P: vowels OK | words 0.107 | lively 18.3 | 4.52s
+   line 5 E: vowels [[5, 'بِيِنْقِذ', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.026 | lively 22.4 | 2.57s
+[FS-A39] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A39 8 5
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.07s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.06s
+   line 2 P: vowels OK | words 0.0 | lively 13.9 | 3.2s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.22s
+   line 4 P: vowels OK | words 0.107 | lively 18.3 | 4.52s
+   line 5 E: vowels [[5, 'بِيِنْقِذ', ['I->Y (unclear)', 'I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.154 | lively 20.7 | 2.62s
+[FS-A39] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A39 8 5
+   line 0 E: vowels OK | words 0.03 | lively 24.3 | 2.07s
+   line 1 P: vowels OK | words 0.0 | lively 14.6 | 3.06s
+   line 2 P: vowels OK | words 0.0 | lively 13.9 | 3.2s
+   line 3 E: vowels OK | words 0.129 | lively 22.6 | 2.22s
+   line 4 P: vowels OK | words 0.107 | lively 18.3 | 4.52s
+   line 5 E: vowels OK | words 0.128 | lively 20.3 | 2.64s
+  $ fs_words.py FS-A39
+  $ fs_story.py FS-A39 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A39/FS-A39.mp4
+  $ fs_story.py FS-A39 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A39/cover.png
+  $ fs_story.py FS-A39 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A39/qa_sheet.png
+[FS-A39] QA: 20.2s, -14.6 LUFS
+[FS-A39] done in 93.8 min
