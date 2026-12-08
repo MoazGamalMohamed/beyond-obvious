@@ -338,3 +338,28 @@ l2 cut 0.07s flow=live nbad=0 pauses=0 | شبابيك@0.00 | زمان@0.46 | ت�
 l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | لو@0.18 | استنينا@0.30 | مليون@0.82 | سنة؟@1.16
 l4 cut 0.00s flow=raw nbad=0 pauses=0 | حتى@0.00 | بعد@0.42 | عمر@0.60 | الكون@0.88 | كله@1.12 | مش@1.54 | هتلاحظي@2.16 | فرق!@2.62
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يبقى@0.00 | عذر@0.25 | الشباك@0.53 | اللي@0.91 | ساح@1.13 | مش@1.49 | هينفع@1.73 | مع@2.03 | ماما!@2.17
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11256.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10452.54it/s]
+[0] E/Mariam: الإزاز ده سايل… وبيسيل ببطء؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28090.11it/s]
+     take 1: bad=0 [] whisper=0.220 unheard=[] lively=16.4
+     take 2: bad=1 [('الإِزَاز', ['article il- not said (ال dropped)'])] whisper=0.300 unheard=['وبيسيل'] lively=13.7
+     take 3: bad=1 [('الإِزَاز', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.660 unheard=[] lively=16.0
+     take 4: bad=2 [('الإِزَاز', ['article il- not said (ال dropped)']), ('سَايِل', ['extra vowel A'])] whisper=0.120 unheard=[] lively=20.5
+     take 5: bad=0 [] whisper=0.120 unheard=[] lively=19.2
+     take 6: bad=0 [] whisper=0.040 unheard=[] lively=13.5
+   => BEST bad=0 [] whisper=0.12 (6 takes)
+      say: الإزاز ده سايل، وِبِيْسِيل بِبُطْء؟
+      heard: الإزاز دسائل وبيسيل ببط
+      phones: i l ʔ i z a z d a s aː j i l w b i s iː l b b u t
+TOTAL dur 17.95 s | lines with vowel issues: 0 | worst whisper 0.125
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28976.67it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | الإزاز@0.00 | ده@0.54 | سايل@0.72 | وبيسيل@1.08 | ببطء؟!@1.54
+l1 cut 0.20s flow=live nbad=0 pauses=0 | دي@0.00 | إشاعة@0.24 | مشهورة@0.54 | الإزاز@1.08 | صلب@1.68 | زي@2.04 | الحجر.@2.26
+l2 cut 0.25s flow=live nbad=0 pauses=0 | شبابيك@0.00 | زمان@0.46 | تخينة@0.80 | من@1.28 | تحت@1.46 | عشان@1.96 | كانوا@2.58 | بيركبوا@2.92 | الحتة@3.44 | التخينة@3.80 | تحت!@4.27
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | لو@0.18 | استنينا@0.32 | مليون@0.82 | سنة؟@1.16
+l4 cut 0.43s flow=live nbad=0 pauses=0 | حتى@0.00 | بعد@0.25 | عمر@0.43 | الكون@0.71 | كله@0.93 | مش@1.35 | هتلاحظي@1.54 | فرق!@2.00
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يبقى@0.00 | عذر@0.25 | الشباك@0.53 | اللي@0.91 | ساح@1.13 | مش@1.37 | هينفع@1.59 | مع@1.89 | ماما!@2.03
+[FS/FS-B44] 19.38s 1162 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B44/FS-B44.mp4
