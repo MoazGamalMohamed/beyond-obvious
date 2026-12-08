@@ -414,3 +414,48 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وده لو كل عدد في اللحظة والأعداد الكبيرة طويلة
       phones: w i d ə n aʊ k u l l a d a t f y l a χ z ʊ w u l aː d ɛ d ə k i b iː r ɔ t aʊ w iː l ə
 TOTAL dur 17.65 s | lines with vowel issues: 1 | worst whisper 0.071
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6235.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6017.64it/s]
+[4] P/Mohammed: وده لو كل عدد في اللحظة… والأعداد الكبيرة طويلة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30655.47it/s]
+     take 1: bad=1 [('وِالأَعْدَاد', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=4 [('كُلّ', ['extra vowel A']), ('اللَّحْظَة', ['extra vowel A where the script has a sukun', 'said light (1.26 x plain a, needs <= 0.92): heavy letter not heard']), ('وِالأَعْدَاد', ['A->I', 'extra vowel A where the script has a sukun']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=3 [('لَو', ['dropped A']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.8
+     take 4: bad=2 [('لَو', ['dropped A']), ('اللَّحْظَة', ['said light (1.51 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.1
+     take 5: bad=2 [('اللَّحْظَة', ['extra vowel A where the script has a sukun', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.7
+     take 6: bad=1 [('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.7
+     take 7: bad=6 [('وِدَه', ['A->U']), ('لَو', ['dropped A']), ('كُلّ', ['extra vowel A']), ('اللَّحْظَة', ['A->U']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=3 [('اللَّحْظَة', ['A->U']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.8
+   => BEST bad=1 [(8, 'طَوِيلَة', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِدَه لو كل عدد في اللحظة، وِالأَعْدَاد الكبيرة طويلة!
+      heard: وده لو كل عدد في اللحظة والأعداد الكبيرة طويلة
+      phones: w i d a h u n aʊ k u l l aː d a t f a l a ħ z ɔ u a l aː d e d i k i b iː r ɔ t w iː l
+TOTAL dur 17.78 s | lines with vowel issues: 1 | worst whisper 0.071
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6356.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5440.79it/s]
+[4] P/Mohammed: وده لو كل عدد في اللحظة… والأعداد الكبيرة طويلة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28445.51it/s]
+     take 1: bad=1 [('لَو', ['dropped A'])] whisper=0.000 unheard=[] lively=14.0
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=2 [('لَو', ['dropped A']), ('طَوِيلَة', ['said light (1.30 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.9
+     take 4: bad=4 [('وِدَه', ['A->U']), ('اللَّحْظَة', ['said light (1.24 x plain a, needs <= 0.92): heavy letter not heard']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.0
+     take 5: bad=4 [('لَو', ['dropped A']), ('كُلّ', ['extra vowel A']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.7
+     take 6: bad=5 [('لَو', ['dropped A']), ('اللَّحْظَة', ['said light (1.74 x plain a, needs <= 0.92): heavy letter not heard']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=2 [('اللَّحْظَة', ['said light (1.31 x plain a, needs <= 0.92): heavy letter not heard']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=11.3
+     take 8: bad=4 [('عَدَد', ['A->U']), ('اللَّحْظَة', ['said light (1.25 x plain a, needs <= 0.92): heavy letter not heard']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['A->U'])] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِدَه لو كُلّ عَدَد فِي اللَّحْظَة، وِالأَعْدَاد الكِبِيرَة طَوِيلَة!
+      heard: وده لو كل عدد في اللحظة والأعداد الكبيرة طويلة
+      phones: w ɵ d a l aʊ k u l l aː d a t f u l l a ħ z w u a l aː d e d i l k i b iː r a t aʊ iː l
+TOTAL dur 17.59 s | lines with vowel issues: 0 | worst whisper 0.071
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31884.41it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | السنة@0.00 | الجديدة@0.38 | دي@0.76 | هعدّ@1.00 | لمليار@1.44 | وبعدين@1.76 | أحتفل!@2.04
+l1 cut 0.14s flow=live nbad=0 pauses=0 | لو@0.00 | عدّيتي@0.21 | عدد@0.65 | في@1.01 | اللحظة،@1.11 | من@1.59 | غير@1.85 | ما@2.11 | تنامي@2.23 | أبدًا@2.59
+l2 cut 0.00s flow=live nbad=0 pauses=0 | هتخلصي@0.00 | بعد@0.68 | اتنين@0.90 | وتلاتين@1.03 | سنة!@1.20
+l3 cut 0.00s flow=live nbad=0 pauses=0 | اتنين@0.00 | وتلاتين@0.06 | سنة؟!@0.32 | يعني@1.30 | هحتفل@1.58 | وأنا@2.00 | تيتة؟!@2.26
+l4 cut 0.26s flow=live nbad=0 pauses=0 | وده@0.00 | لو@0.28 | كل@0.40 | عدد@0.66 | في@1.00 | اللحظة@1.10 | والأعداد@1.64 | الكبيرة@2.18 | طويلة!@2.64
+l5 cut 0.04s flow=live nbad=0 pauses=0 | خلاص@0.00 | هحتفل@0.37 | النهارده،@1.03 | والمليار@1.51 | السنة@2.01 | الجاية!@2.29
+[FS/FS-A26] 19.35s 1160 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A26/FS-A26.mp4
