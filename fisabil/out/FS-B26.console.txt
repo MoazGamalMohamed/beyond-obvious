@@ -2,10 +2,32 @@
   [FS-B26] line 4: slip-prone word 'عقارب' (failed 92% of 48 takes) - consider rewording
   [FS-B26] line 4: slip-prone word 'فرجلك' (failed 67% of 12 takes) - consider rewording
 [FS-B26] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17292.06it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30316.82it/s]
   $ fs_words.py FS-B26
-  $ fs_story.py FS-B26 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/FS-B26.mp4
-  $ fs_story.py FS-B26 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/cover.png
-  $ fs_story.py FS-B26 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/qa_sheet.png
-[FS-B26] QA: 19.7s, -14.3 LUFS
-[FS-B26] done in 8.6 min
+[FS-B26] lines [0, 2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B26 8 0,2
+   line 0 E: vowels OK | words 0.0 | lively 13.9 | 2.28s
+   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.51s
+   line 2 E: vowels [[-1, 'voice', ["voice drift 0.20-0.46 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 24.4 | 1.96s
+   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.15s
+   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.1s
+   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.0s
+[FS-B26] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B26 8 2
+   line 0 E: vowels OK | words 0.0 | lively 13.9 | 2.28s
+   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.51s
+   line 2 E: vowels [[3, 'لَفِّت', ['shadda not held (doubled consonant said single) (0.28 vs moaz 2.14)']]] | words 0.0 | lively 14.3 | 1.96s
+   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.15s
+   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.1s
+   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.0s
+[FS-B26] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B26 8 2
+   line 0 E: vowels OK | words 0.0 | lively 13.9 | 2.28s
+   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.51s
+   line 2 E: vowels OK | words 0.318 | lively 21.8 | 2.0s
+   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.15s
+   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.1s
+   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.0s
+[FS-B26] lines [2] not clean yet -> stop
+  $ fs_words.py FS-B26
+[FS-B26] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B26 fix

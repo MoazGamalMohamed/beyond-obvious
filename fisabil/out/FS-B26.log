@@ -245,3 +245,84 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | والستة@0.00 | بتترسم@0.55 |
 l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هجربها@0.16 | تاني@0.56 | المرة@0.88 | دي@1.26 | هتنجح!@1.44
 [FS/FS-B26] 19.73s 1183 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/FS-B26.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22092.01it/s]
+l0 cut 0.00s flow=live nbad=1 pauses=0 | لف@0.00 | رجلك@0.22 | اليمين@0.54 | في@0.88 | دواير@0.98 | زي@1.38 | الساعة!@1.56
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ودلوقتي@0.00 | بإيدك@0.50 | اليمين@0.84 | ارسم@1.24 | ستة@1.62 | في@1.94 | الهوا!@2.02
+l2 cut 0.17s flow=live nbad=1 pauses=0 | إيه@0.00 | ده؟!@0.25 | رجلي@0.55 | لفت@0.91 | بالعكس!@1.23
+l3 cut 0.57s flow=live nbad=0 pauses=0 | مخك@0.00 | بيحب@0.36 | الإيد@0.82 | والرجل@1.14 | اللي@1.60 | في@1.86 | نَفْس@2.01 | الناحية@2.33 | يتحركوا@2.85 | مع@3.41 | بعض.@3.57
+l4 cut 0.10s flow=live nbad=0 pauses=0 | والستة@0.00 | بتترسم@0.55 | عكس@1.17 | عقارب@1.59 | الساعة@2.05 | فرجلك@2.45 | بتمشي@2.91 | ورا@3.37 | إيدك!@3.53
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هجربها@0.16 | تاني@0.56 | المرة@0.88 | دي@1.26 | هتنجح!@1.46
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7449.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7232.08it/s]
+[0] E/Mariam: لف رجلك اليمين في دواير… زي الساعة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41209.24it/s]
+     take 1: bad=1 [('لَفّ', ['extra vowel A'])] whisper=0.121 unheard=[] lively=12.6
+     take 2: bad=3 [('اليِمِين', ['article il- not said (ال dropped)']), ('دَوَايِر', ['dropped A*', 'dropped A*']), ('voice', ["voice drift 0.44-1.73 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.8
+     take 3: bad=1 [('دَوَايِر', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.3
+     take 4: bad=1 [('لَفّ', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=13.9
+     take 6: bad=2 [('دَوَايِر', ['dropped A*']), ('voice', ["voice drift 0.40-1.65 s at 126 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.091 unheard=[] lively=25.3
+     take 7: bad=2 [('اليِمِين', ['article il- not said (ال dropped)']), ('دَوَايِر', ['dropped A*'])] whisper=0.136 unheard=[] lively=23.7
+     take 8: bad=0 [] whisper=0.030 unheard=[] lively=12.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لف رِجْلَك اليمين في دَوَايِر، زَيّ السَّاعَة!
+      heard: لف رجلك اليمين في دواير زي الساعة
+      phones: l a s r i ɡ l a k e l iː m i n s i d a w a r z a j i s s e
+[2] E/Mariam: إيه ده؟! رجلي لفت بالعكس!
+     take 1: bad=2 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.8 vs moaz 2.14)'])] whisper=0.318 unheard=[] lively=17.3
+     take 2: bad=2 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.54 vs moaz 2.14)']), ('voice', ["voice drift 0.18-0.47 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=27.2
+     take 3: bad=2 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.26 vs moaz 2.14)']), ('voice', ["voice drift 0.18-0.46 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.227 unheard=[] lively=17.6
+     take 4: bad=3 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.27 vs moaz 2.14)']), ('voice', ["voice drift 0.20-0.47 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=22.4
+     take 5: bad=1 [('voice', ["voice drift 0.20-0.46 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.4
+     take 6: bad=2 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.26 vs moaz 2.14)'])] whisper=0.091 unheard=[] lively=15.4
+     take 7: bad=3 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.27 vs moaz 2.14)']), ('voice', ["voice drift 0.18-0.44 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.9
+     take 8: bad=1 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.29 vs moaz 2.14)'])] whisper=0.000 unheard=[] lively=21.9
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.20-0.46 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: إيه ده؟ رجلي لَفِّت بالعكس!
+      heard: ايه ده؟ رجلي لفت بالعكس؟
+      phones: e d a r i ɡ l i l a s s e b i l aː k s
+TOTAL dur 17.0 s | lines with vowel issues: 1 | worst whisper 0.114
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7720.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6825.40it/s]
+[2] E/Mariam: إيه ده؟! رجلي لفت بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41640.56it/s]
+     take 1: bad=1 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.82 vs moaz 2.14)'])] whisper=0.241 unheard=['رجلي'] lively=24.6
+     take 2: bad=2 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['dropped I', 'shadda not held (doubled consonant said single) (0.53 vs moaz 2.14)'])] whisper=0.318 unheard=[] lively=21.6
+     take 3: bad=2 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['dropped I', 'shadda not held (doubled consonant said single) (0.28 vs moaz 2.14)'])] whisper=0.091 unheard=[] lively=24.4
+     take 4: bad=2 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.27 vs moaz 2.14)'])] whisper=0.318 unheard=[] lively=19.2
+     take 5: bad=2 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.29 vs moaz 2.14)'])] whisper=0.000 unheard=[] lively=20.4
+     take 6: bad=3 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.26 vs moaz 2.14)']), ('voice', ["voice drift 0.18-0.47 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.2
+     take 7: bad=1 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.28 vs moaz 2.14)'])] whisper=0.000 unheard=[] lively=14.3
+     take 8: bad=2 [('لَفِّت', ['dropped I', 'shadda not held (doubled consonant said single) (0.27 vs moaz 2.14)']), ('voice', ["voice drift 0.18-0.48 s at 126 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.318 unheard=[] lively=19.0
+   => BEST bad=1 [(3, 'لَفِّت', ['shadda not held (doubled consonant said single) (0.28 vs moaz 2.14)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: إيه ده؟ رجلي لَفِّت بالعكس!
+      heard: إيه ده؟ رجلي لفت بالعكس
+      phones: i d a r i ɡ l i l a s t i d b i l aː k s
+TOTAL dur 17.0 s | lines with vowel issues: 1 | worst whisper 0.114
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8358.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7061.88it/s]
+[2] E/Mariam: إيه ده؟! رجلي لفت بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32290.82it/s]
+     take 1: bad=2 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.25 vs moaz 2.14)']), ('voice', ["voice drift 0.18-0.49 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.5
+     take 2: bad=1 [('لَفِّت', ['I->A (unclear)', 'shadda not held (doubled consonant said single) (0.26 vs moaz 2.14)'])] whisper=0.318 unheard=[] lively=23.2
+     take 3: bad=0 [] whisper=0.318 unheard=[] lively=21.8
+     take 4: bad=1 [('رِجْلِي', ['extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=25.6
+     take 5: bad=2 [('رِجْلِي', ['extra vowel I where the script has a sukun']), ('لَفِّت', ['shadda not held (doubled consonant said single) (0.27 vs moaz 2.14)'])] whisper=0.982 unheard=['لفت'] lively=15.4
+     take 6: bad=1 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.25 vs moaz 2.14)'])] whisper=0.000 unheard=[] lively=14.7
+     take 7: bad=2 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.27 vs moaz 2.14)']), ('voice', ["voice drift 0.24-0.49 s at 113 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.318 unheard=[] lively=18.9
+     take 8: bad=2 [('لَفِّت', ['shadda not held (doubled consonant said single) (0.52 vs moaz 2.14)']), ('voice', ["voice drift 0.19-0.42 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=22.8
+   => BEST bad=0 [] whisper=0.318 (8 takes)  <-- CHECK
+      say: إِيه دَه؟ رجلي لَفْفِت بالعكس!
+      heard: رجلي لفت بالعكس
+      phones: e d a ɹ i ɡ l i l a s s i d b e l a k s
+TOTAL dur 17.04 s | lines with vowel issues: 0 | worst whisper 0.318
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22384.83it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لف@0.00 | رجلك@0.21 | اليمين@0.53 | في@0.87 | دواير@0.99 | زي@1.43 | الساعة!@1.65
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ودلوقتي@0.00 | بإيدك@0.50 | اليمين@0.84 | ارسم@1.24 | ستة@1.62 | في@1.94 | الهوا!@2.02
+l2 cut 0.00s flow=tight nbad=1 pauses=0 | إيه@0.00 | ده؟!@0.20 | رجلي@0.53 | لفت@0.93 | بالعكس!@1.29
+l3 cut 0.57s flow=live nbad=0 pauses=0 | مخك@0.00 | بيحب@0.36 | الإيد@0.82 | والرجل@1.14 | اللي@1.60 | في@1.86 | نَفْس@2.01 | الناحية@2.33 | يتحركوا@2.85 | مع@3.41 | بعض.@3.57
+l4 cut 0.10s flow=live nbad=0 pauses=0 | والستة@0.00 | بتترسم@0.55 | عكس@1.17 | عقارب@1.59 | الساعة@2.05 | فرجلك@2.45 | بتمشي@2.91 | ورا@3.37 | إيدك!@3.53
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هجربها@0.16 | تاني@0.56 | المرة@0.88 | دي@1.26 | هتنجح!@1.46
