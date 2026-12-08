@@ -171,4 +171,7 @@ ERRORS = [
     ("2026-12-08", "A41 L4 (بسرعة extra vowel, قوة MSA q) and A43 L3 (الغراب: il- dropped) failed every take again after the "
      "CPU re-voice", "reworded: «اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!», «تحت الأرض؟! زي اللي في "
      "البيتزا؟» (his words)", "eps/FS_A41, eps/FS_A43"),
+    ("2026-12-08", "B48 L0 (voice drift on يا خبر, هتسكن U->e, في I->U) and L1 (soft ج in جسمِك) failed every take",
+     "reworded: «يا خبر… بَلَعْت اللبانة! يعني هتخرج بعد سبع سنين؟», «دي إشاعة… بطنِك مش بيهضمها، بس بيطلعها برا.» (his words)",
+     "eps/FS_B48"),
 ]
