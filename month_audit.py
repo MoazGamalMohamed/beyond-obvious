@@ -194,8 +194,7 @@ def audit_fb(b, now, tok):
         print("  (could not list the Page's reels: %s)" % str(e)[:150])
     try:
         sp = scheduled_posts(b["page"], tok)
-        print("  (Page has %d scheduled post(s); first: %s)" % (
-            len(sp), json.dumps(sp[:1], ensure_ascii=False)[:300]))
+        print("  (Page has %d scheduled post(s))" % len(sp))
         reels = (reels or []) + sp
     except Exception as e:
         print("  (could not list scheduled posts: %s)" % str(e)[:200])
