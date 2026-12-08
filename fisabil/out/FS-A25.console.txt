@@ -1,8 +1,21 @@
-  [FS-A25] line 3: slip-prone word 'أعمق' (failed 77% of 13 takes) - consider rewording
+  [FS-A25] line 2: slip-prone word 'البشر' (failed 62% of 29 takes) - consider rewording
+  [FS-A25] line 3: slip-prone word 'التاريخ' (failed 61% of 36 takes) - consider rewording
+  [FS-A25] line 4: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
+  [FS-A25] line 5: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
 [FS-A25] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51796.61it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34436.13it/s]
+  $ fs_words.py FS-A25
+[FS-A25] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A25 8 5
+   line 0 E: vowels OK | words 0.178 | lively 21.1 | 1.9s
+   line 1 P: vowels OK | words 0.03 | lively 13.4 | 2.49s
+   line 2 E: vowels OK | words 0.0 | lively 23.4 | 1.74s
+   line 3 P: vowels OK | words 0.036 | lively 15.4 | 2.64s
+   line 4 P: vowels OK | words 0.115 | lively 13.3 | 2.91s
+   line 5 E: vowels OK | words 0.077 | lively 22.6 | 2.05s
+  $ fs_words.py FS-A25
   $ fs_story.py FS-A25 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A25/FS-A25.mp4
   $ fs_story.py FS-A25 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A25/cover.png
   $ fs_story.py FS-A25 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A25/qa_sheet.png
-[FS-A25] QA: 16.8s, -14.6 LUFS
-[FS-A25] done in 3.4 min
+[FS-A25] QA: 16.2s, -14.5 LUFS
+[FS-A25] done in 14.0 min
