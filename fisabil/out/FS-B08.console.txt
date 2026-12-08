@@ -1,38 +1,31 @@
-  [FS-B08] line 1: slip-prone word 'قبة' (failed 81% of 112 takes) - consider rewording
-  [FS-B08] line 2: slip-prone word 'والقبة' (failed 79% of 92 takes) - consider rewording
-  [FS-B08] line 4: slip-prone word 'بيزق' (failed 65% of 20 takes) - consider rewording
-  [FS-B08] line 4: slip-prone word 'والقبة' (failed 79% of 92 takes) - consider rewording
+  [FS-B08] line 1: slip-prone word 'قبة' (failed 84% of 38 takes) - consider rewording
 [FS-B08] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48427.00it/s]
-   rescore line 0: 0 -> 1 [('البِيضَة', ['said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])]
-   rescore line 3: 0 -> 1 [('الكَتْكُوت', ['extra vowel I'])]
-[FS-B08] re-voicing only lines [0, 2, 3]
-  $ fisabil_vo.py FS-B08 8 0,2,3
-   line 0 E: vowels [[7, 'رَاضْيَة', ['extra vowel I']]] | words 0.026 | lively 21.1 | 2.56s
-   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.41s
-   line 2 P: vowels [[2, 'الضَّغْط', ['article il- not said (ال dropped)']], [4, 'البِيضَة', ['I->U (unclear)']]] | words 0.0 | lively 34.8 | 3.6s
-   line 3 E: vowels OK | words 0.144 | lively 22.5 | 2.06s
-   line 4 P: vowels OK | words 0.019 | lively 18.3 | 4.43s
-   line 5 E: vowels OK | words 0.117 | lively 16.6 | 3.08s
-[FS-B08] lines [0, 2] not clean yet -> another round
-  $ fisabil_vo.py FS-B08 8 0,2
-   line 0 E: vowels OK | words 0.21 | lively 17.7 | 2.56s
-   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.41s
-   line 2 P: vowels [[2, 'الضَّغْط', ['article il- not said (ال dropped)']]] | words 0.0 | lively 17.0 | 3.58s
-   line 3 E: vowels OK | words 0.144 | lively 22.5 | 2.06s
-   line 4 P: vowels OK | words 0.019 | lively 18.3 | 4.43s
-   line 5 E: vowels OK | words 0.117 | lively 16.6 | 3.08s
-[FS-B08] lines [0, 2] not clean yet -> another round
-  $ fisabil_vo.py FS-B08 8 0,2
-   line 0 E: vowels OK | words 0.026 | lively 21.1 | 2.52s
-   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.41s
-   line 2 P: vowels OK | words 0.0 | lively 14.9 | 3.83s
-   line 3 E: vowels OK | words 0.144 | lively 22.5 | 2.06s
-   line 4 P: vowels OK | words 0.019 | lively 18.3 | 4.43s
-   line 5 E: vowels OK | words 0.117 | lively 16.6 | 3.08s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35881.30it/s]
   $ fs_words.py FS-B08
-  $ fs_story.py FS-B08 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B08/FS-B08.mp4
-  $ fs_story.py FS-B08 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B08/cover.png
-  $ fs_story.py FS-B08 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B08/qa_sheet.png
-[FS-B08] QA: 21.1s, -14.6 LUFS
-[FS-B08] done in 109.5 min
+[FS-B08] lines [2, 5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B08 8 2,5
+   line 0 E: vowels OK | words 0.026 | lively 21.1 | 2.54s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.25s
+   line 2 P: vowels [[2, 'الضَّغْط', ['article il- not said (ال dropped)']]] | words 0.0 | lively 16.3 | 3.71s
+   line 3 E: vowels OK | words 0.144 | lively 22.5 | 1.9s
+   line 4 P: vowels OK | words 0.019 | lively 18.3 | 3.96s
+   line 5 E: vowels OK | words 0.117 | lively 16.2 | 3.2s
+[FS-B08] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B08 8 2
+   line 0 E: vowels OK | words 0.026 | lively 21.1 | 2.54s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.25s
+   line 2 P: vowels [[0, 'وِالقُبَّة', ['MSA q (Egyptian says a glottal stop)']], [2, 'الضَّغْط', ['dropped A*']]] | words 0.0 | lively 15.3 | 3.77s
+   line 3 E: vowels OK | words 0.144 | lively 22.5 | 1.9s
+   line 4 P: vowels OK | words 0.019 | lively 18.3 | 3.96s
+   line 5 E: vowels OK | words 0.117 | lively 16.2 | 3.2s
+[FS-B08] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B08 8 2
+   line 0 E: vowels OK | words 0.026 | lively 21.1 | 2.54s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 2.25s
+   line 2 P: vowels [[2, 'الضَّغْط', ['article il- not said (ال dropped)']]] | words 0.0 | lively 16.8 | 3.81s
+   line 3 E: vowels OK | words 0.144 | lively 22.5 | 1.9s
+   line 4 P: vowels OK | words 0.019 | lively 18.3 | 3.96s
+   line 5 E: vowels OK | words 0.117 | lively 16.2 | 3.2s
+[FS-B08] lines [2] not clean yet -> stop
+  $ fs_words.py FS-B08
+[FS-B08] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B08 fix
