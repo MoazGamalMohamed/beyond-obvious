@@ -1,15 +1,15 @@
   [FS-A26] line 0: slip-prone word 'هعد' (failed 83% of 29 takes) - consider rewording
-  [FS-A26] line 4: slip-prone word 'الكبيرة' (failed 75% of 36 takes) - consider rewording
-  [FS-A26] line 5: slip-prone word 'النهارده' (failed 63% of 65 takes) - consider rewording
+  [FS-A26] line 4: slip-prone word 'الكبيرة' (failed 75% of 60 takes) - consider rewording
+  [FS-A26] line 5: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
 [FS-A26] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50985.81it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39913.48it/s]
 [FS-A26] re-voicing only lines [4]
   $ fisabil_vo.py FS-A26 8 4
    line 0 E: vowels OK | words 0.05 | lively 13.7 | 2.8s
    line 1 P: vowels OK | words 0.0 | lively 14.3 | 3.72s
    line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.41s
    line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.61s
-   line 4 P: vowels [[8, 'وِالأَعْدَاد', ['dropped A']], [9, 'الكِبِيرَة', ['article il- not said (ال dropped)']]] | words 0.0 | lively 16.6 | 4.72s
+   line 4 P: vowels [[1, 'لَو', ['dropped A']]] | words 0.0 | lively 14.7 | 3.81s
    line 5 E: vowels OK | words 0.024 | lively 18.4 | 2.96s
 [FS-A26] lines [4] not clean yet -> another round
   $ fisabil_vo.py FS-A26 8 4
@@ -17,15 +17,33 @@
    line 1 P: vowels OK | words 0.0 | lively 14.3 | 3.72s
    line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.41s
    line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.61s
-   line 4 P: vowels [[1, 'لَو', ['dropped A']]] | words 0.018 | lively 16.5 | 4.58s
+   line 4 P: vowels OK | words 0.093 | lively 13.2 | 3.83s
    line 5 E: vowels OK | words 0.024 | lively 18.4 | 2.96s
-[FS-A26] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-A26 8 4
-   line 0 E: vowels OK | words 0.05 | lively 13.7 | 2.8s
-   line 1 P: vowels OK | words 0.0 | lively 14.3 | 3.72s
-   line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.41s
-   line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.61s
-   line 4 P: vowels [[2, 'كُلّ', ['extra vowel A']]] | words 0.018 | lively 15.1 | 4.86s
-   line 5 E: vowels OK | words 0.024 | lively 18.4 | 2.96s
-[FS-A26] lines [4] not clean yet -> stop
-[FS-A26] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A26 fix
+  $ fs_words.py FS-A26
+[FS-A26] lines [0, 1, 4, 5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A26 8 0,1,4,5
+   line 0 E: vowels [[3, 'هَعِدّ', ['I->A (unclear)']]] | words 0.135 | lively 16.4 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 16.8 | 3.48s
+   line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.22s
+   line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.71s
+   line 4 P: vowels [[7, 'الكِبِيرَة', ['article il- not said (ال dropped)']]] | words 0.0 | lively 16.2 | 3.92s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 2.96s
+[FS-A26] lines [0, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A26 8 0,4
+   line 0 E: vowels [[0, 'السَّنَة', ['article il- not said (ال dropped)']]] | words 0.025 | lively 19.6 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 16.8 | 3.48s
+   line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.22s
+   line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.71s
+   line 4 P: vowels OK | words 0.0 | lively 15.1 | 3.87s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 2.96s
+[FS-A26] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-A26 8 0
+   line 0 E: vowels [[0, 'السَّنَة', ['article il- not said (ال dropped)']]] | words 0.025 | lively 17.5 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 16.8 | 3.48s
+   line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.22s
+   line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.71s
+   line 4 P: vowels OK | words 0.0 | lively 15.1 | 3.87s
+   line 5 E: vowels OK | words 0.0 | lively 21.0 | 2.96s
+[FS-A26] lines [0] not clean yet -> stop
+  $ fs_words.py FS-A26
+[FS-A26] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A26 fix
