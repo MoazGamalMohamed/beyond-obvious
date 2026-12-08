@@ -347,3 +347,70 @@ l2 cut 0.00s flow=live nbad=0 pauses=0 | هتخلصي@0.00 | بعد@0.68 | ات�
 l3 cut 0.00s flow=live nbad=0 pauses=0 | اتنين@0.00 | وتلاتين@0.06 | سنة؟!@0.32 | يعني@1.30 | هحتفل@1.58 | وأنا@2.00 | تيتة؟!@2.26
 l4 cut 0.00s flow=live nbad=1 pauses=0 | وده@0.00 | لو@0.35 | كل@0.55 | عدد@0.99 | في@1.39 | لحظة@1.51 | والأعداد@2.17 | الكبيرة@2.63 | طويلة!@3.15
 l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هحتفل@0.50 | النهارده،@1.20 | والمليار@1.68 | السنة@2.18 | الجاية!@2.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5467.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 484/527 [00:00<00:00, 4838.62it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5172.18it/s]
+[0] E/Mariam: السنة الجديدة دي… هعدّ لمليار وبعدين أحتفل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12609.71it/s]
+     take 1: bad=4 [('السَّنَة', ['article il- not said (ال dropped)']), ('هَعِدّ', ['extra vowel I']), ('لِمِلْيَار', ['dropped I']), ('أَحْتِفِل', ['dropped I*'])] whisper=0.025 unheard=[] lively=18.7
+     take 2: bad=2 [('السَّنَة', ['article il- not said (ال dropped)']), ('هَعِدّ', ['dropped I*'])] whisper=0.000 unheard=[] lively=20.3
+     take 3: bad=4 [('السَّنَة', ['article il- not said (ال dropped)']), ('هَعِدّ', ['dropped I*', 'extra vowel A']), ('لِمِلْيَار', ['dropped I']), ('أَحْتِفِل', ['dropped I*'])] whisper=0.220 unheard=[] lively=17.6
+     take 4: bad=2 [('هَعِدّ', ['dropped I*']), ('لِمِلْيَار', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.7
+     take 5: bad=1 [('هَعِدّ', ['dropped I*'])] whisper=0.025 unheard=[] lively=17.3
+     take 6: bad=0 [] whisper=0.050 unheard=[] lively=14.3
+     take 7: bad=1 [('هَعِدّ', ['extra vowel A'])] whisper=0.135 unheard=[] lively=15.8
+     take 8: bad=1 [('لِمِلْيَار', ['extra vowel A'])] whisper=0.025 unheard=[] lively=21.2
+   => BEST bad=0 [] whisper=0.05 (8 takes)
+      say: السنة الجِدِيدَة دِي، هعد لمليار وبعدين أَحْتِفِل!
+      heard: السنة الجديدة دي هعدل مليار وبعدين احتفل
+      phones: i s t a n a ɡ i d iː d a d iː h aː d i l i m i l j ɔ r u b a d i n a ħ t e f i l
+[4] P/Mohammed: وده لو كل عدد في لحظة… والأعداد الكبيرة طويلة!
+     take 1: bad=3 [('لَحْظَة', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)']), ('طَوِيلَة', ['said light (1.02 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.023 unheard=[] lively=11.0
+     take 2: bad=3 [('لَحْظَة', ['said light (1.26 x plain a, needs <= 0.92): heavy letter not heard']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=10.6
+     take 3: bad=3 [('وِدَه', ['A->U']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=12.5
+     take 4: bad=3 [('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['extra vowel A']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.9
+     take 5: bad=2 [('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.7
+     take 6: bad=1 [('لَحْظَة', ['A->U'])] whisper=0.000 unheard=[] lively=15.4
+     take 7: bad=5 [('لَو', ['dropped A']), ('عَدَد', ['extra vowel A']), ('لَحْظَة', ['extra vowel A where the script has a sukun']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.2
+     take 8: bad=3 [('وِدَه', ['dropped A']), ('وِالأَعْدَاد', ['dropped A']), ('طَوِيلَة', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.023 unheard=[] lively=14.0
+   => BEST bad=1 [(5, 'لَحْظَة', ['A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وده لو كُلّ عَدَد في لَحْظَة، والأعداد الكِبِيرَة طَوِيلَة!
+      heard: وده لو كل عدد في لحظة والأعداد الكبيرة طويلة
+      phones: u d a n aʊ k u l l aː d a t f l a x z uː w u a l a d e d ə l k i b iː r a q aʊ w iː l a
+TOTAL dur 17.68 s | lines with vowel issues: 1 | worst whisper 0.071
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6270.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 420/527 [00:00<00:00, 4195.92it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4861.59it/s]
+[4] P/Mohammed: وده لو كل عدد في لحظة… والأعداد الكبيرة طويلة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16687.48it/s]
+     take 1: bad=3 [('وِدَه', ['A->U']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.047 unheard=[] lively=14.4
+     take 2: bad=3 [('كُلّ', ['extra vowel A']), ('وِالأَعْدَاد', ['dropped A']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.3
+     take 3: bad=5 [('لَو', ['dropped A']), ('عَدَد', ['extra vowel A']), ('لَحْظَة', ['extra vowel U']), ('وِالأَعْدَاد', ['dropped A']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=12.9
+     take 4: bad=3 [('عَدَد', ['extra vowel A']), ('وِالأَعْدَاد', ['dropped A']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.1
+     take 5: bad=3 [('وِدَه', ['A->U']), ('الكِبِيرَة', ['article il- not said (ال dropped)']), ('طَوِيلَة', ['dropped A*'])] whisper=0.023 unheard=[] lively=11.7
+     take 6: bad=5 [('وِدَه', ['dropped A']), ('لَو', ['dropped A']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)']), ('طَوِيلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.5
+     take 7: bad=2 [('لَحْظَة', ['said light (1.06 x plain a, needs <= 0.92): heavy letter not heard']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=4 [('لَو', ['dropped A']), ('عَدَد', ['dropped A']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=15.1
+   => BEST bad=2 [(5, 'لَحْظَة', ['said light (1.06 x plain a, needs <= 0.92): heavy letter not heard']), (6, 'وِالأَعْدَاد', ['extra vowel A where the script has a sukun'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وده لو كل عدد في لحظة، وِالأَعْدَاد الكِبِيرَة طويلة!
+      heard: وده لو كل عدد في لحظة والأعداد الكبيرة طويلة
+      phones: u d a n a uː k u l l aː ʕ d a t f l a ħ z i n ʔ aː d a d i k i b iː r t a w iː l
+TOTAL dur 17.48 s | lines with vowel issues: 1 | worst whisper 0.071
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5437.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 399/527 [00:00<00:00, 3988.86it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4678.75it/s]
+[4] P/Mohammed: وده لو كل عدد في لحظة… والأعداد الكبيرة طويلة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12330.12it/s]
+     take 1: bad=1 [('لَحْظَة', ['A->U'])] whisper=0.023 unheard=[] lively=14.0
+     take 2: bad=3 [('وِدَه', ['dropped A']), ('وِالأَعْدَاد', ['extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=2 [('كُلّ', ['extra vowel A']), ('وِالأَعْدَاد', ['dropped A', 'extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=1 [('لَو', ['dropped A'])] whisper=0.000 unheard=[] lively=13.2
+     take 5: bad=1 [('طَوِيلَة', ['dropped A*'])] whisper=0.023 unheard=[] lively=13.6
+     take 6: bad=4 [('لَو', ['dropped A']), ('كُلّ', ['extra vowel A']), ('لَحْظَة', ['extra vowel A where the script has a sukun']), ('وِالأَعْدَاد', ['dropped A'])] whisper=0.000 unheard=[] lively=11.5
+     take 7: bad=4 [('لَو', ['dropped A']), ('عَدَد', ['extra vowel A']), ('وِالأَعْدَاد', ['dropped A', 'extra vowel A where the script has a sukun']), ('الكِبِيرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.5
+     take 8: bad=1 [('وِالأَعْدَاد', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=12.3
+   => BEST bad=1 [(5, 'لَحْظَة', ['A->U'])] whisper=0.023 (8 takes)  <-- CHECK
+      say: وِدَه لَو كُلّ عَدَد فِي لَحْظَة، وِالأَعْدَاد الكِبِيرَة طَوِيلَة!
+      heard: وده لو كل عدد في اللحظة والأعداد الكبيرة طويلة
+      phones: w i d ə n aʊ k u l l a d a t f y l a χ z ʊ w u l aː d ɛ d ə k i b iː r ɔ t aʊ w iː l ə
+TOTAL dur 17.65 s | lines with vowel issues: 1 | worst whisper 0.071
