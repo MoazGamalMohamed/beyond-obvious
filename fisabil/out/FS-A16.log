@@ -139,3 +139,94 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: حباية رمل طب وقرب نجم
       phones: h a b a t ɹ a m t a b ʔ r a b n a ɡ m
 TOTAL dur 17.08 s | lines with vowel issues: 2 | worst whisper 0.173
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12276.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12353.22it/s]
+[0] E/Mariam: لو الشمس برتقانة… الأرض تبقى إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46960.26it/s]
+     take 1: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('تِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.142 unheard=[] lively=20.9
+     take 2: bad=2 [('بُرْتُقَانَة', ['dropped U', 'dropped A*']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=13.8
+     take 3: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.17-1.06 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.033 unheard=[] lively=23.7
+     take 4: bad=1 [('بُرْتُقَانَة', ['U->I (unclear)'])] whisper=0.000 unheard=[] lively=23.8
+     take 5: bad=2 [('بُرْتُقَانَة', ['dropped U']), ('الأَرْض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.175 unheard=[] lively=23.1
+     take 6: bad=3 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.25-1.19 s at 109 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.142 unheard=[] lively=24.8
+     take 7: bad=3 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['dropped A*', 'article il- not said (ال dropped)']), ('تِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.175 unheard=[] lively=22.4
+     take 8: bad=1 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.1
+   => BEST bad=1 [(2, 'بُرْتُقَانَة', ['U->I (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لو الشَّمْس برتقانة. الأرض تِبْقَى إِيه؟
+      heard: لو الشمس برتقانة الأرض تبقى إيه؟
+      phones: l aʊ ʃ a m s b i r t u ʔ e n e l ɑ r t i p a ʔ iː
+[2] E/Mariam: حباية رمل؟! طب والنجم اللي جنبنا؟
+     take 1: bad=2 [('رَمْل', ['dropped A*']), ('voice', ["voice drift 0.23-2.02 s at 142 Hz = 0.70x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.307 unheard=['رمل'] lively=11.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=17.6
+     take 3: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=16.5
+     take 4: bad=2 [('وِالنَّجْم', ['extra vowel A']), ('voice', ["voice drift 0.20-0.59 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.445 unheard=['حبايه', 'رمل'] lively=16.8
+     take 5: bad=2 [('وِالنَّجْم', ['A->I']), ('voice', ["voice drift 0.17-0.69 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.272 unheard=['حبايه'] lively=27.2
+     take 6: bad=0 [] whisper=0.210 unheard=['حبايه'] lively=20.1
+     take 7: bad=0 [] whisper=0.034 unheard=[] lively=19.8
+   => BEST bad=0 [] whisper=0.034 (7 takes)
+      say: حبايت رمل؟ طب وِالنَّجْم اللي جَنْبِنَا؟
+      heard: عباية رمل طب والنجم اللي جنبنا
+      phones: a b a t ɹ ɔ m l t a b n a ɡ m i l i ɡ a m b i n a
+TOTAL dur 16.86 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12121.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12741.37it/s]
+[0] E/Mariam: لو الشمس برتقانة… الأرض تبقى إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46570.43it/s]
+     take 1: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.283 unheard=[] lively=18.1
+     take 2: bad=2 [('بُرْتُقَانَة', ['dropped U', 'dropped U', 'MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.142 unheard=[] lively=20.9
+     take 3: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=16.4
+     take 4: bad=1 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.4
+     take 5: bad=2 [('بُرْتُقَانَة', ['dropped U', 'dropped U']), ('الأَرْض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.175 unheard=[] lively=20.5
+     take 6: bad=1 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.033 unheard=[] lively=25.6
+     take 7: bad=2 [('بُرْتُقَانَة', ['dropped U', 'MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=18.6
+     take 8: bad=3 [('بُرْتُقَانَة', ['dropped A*']), ('إِيه', ['I->J (vowel heard as consonant)']), ('voice', ["voice drift 0.16-0.70 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.87-1.04 s at 95 Hz = 0.46x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.167 unheard=[] lively=31.5
+   => BEST bad=1 [(2, 'بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.033 (8 takes)  <-- CHECK
+      say: لَو الشَّمْس بُرْتُقَانَة. الأَرْض تبقى إِيه؟
+      heard: لو الشمس برتقان الأرض تبقى إيه؟
+      phones: l aʊ ʃ a m s b u r t o k o n i l a r d i t i b a iː
+TOTAL dur 16.85 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13947.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12547.89it/s]
+[0] E/Mariam: لو الشمس برتقانة… الأرض تبقى إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50796.48it/s]
+     take 1: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=18.3
+     take 2: bad=3 [('لَو', ['dropped A']), ('بُرْتُقَانَة', ['dropped U', 'dropped A*']), ('voice', ["voice drift 0.16-1.99 s at 134 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.175 unheard=[] lively=26.4
+     take 3: bad=1 [('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=23.5
+     take 4: bad=1 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.283 unheard=[] lively=15.1
+     take 5: bad=3 [('بُرْتُقَانَة', ['dropped A*']), ('الأَرْض', ['article il- not said (ال dropped)']), ('تِبْقَى', ['dropped I'])] whisper=0.142 unheard=[] lively=26.8
+     take 6: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.175 unheard=[] lively=26.6
+     take 7: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=24.9
+     take 8: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.16-0.71 s at 107 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=22.7
+   => BEST bad=1 [(3, 'الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَو الشَّمْس بُرْتُءَانَة. الأَرْض تِبْقَى إِيه؟
+      heard: لو الشمس برتقانة الأرض تبقى إيه
+      phones: l aʊ ʃ ʃ a m s b u r t u ʔ eː n ʔ l a r d t i b a ʔ iː
+TOTAL dur 16.85 s | lines with vowel issues: 1 | worst whisper 0.171
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7847.22it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7652.75it/s]
+[0] E/Mariam: لو الشمس برتقانة… كوكبنا يبقى إيه؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25549.30it/s]
+     take 1: bad=2 [('بُرْتُقَانَة', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.032 unheard=[] lively=16.2
+     take 2: bad=1 [('بُرْتُقَانَة', ['U->I (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.172 unheard=[] lively=23.1
+     take 3: bad=0 [] whisper=0.301 unheard=[] lively=26.2
+     take 4: bad=0 [] whisper=0.032 unheard=[] lively=27.0
+     take 5: bad=1 [('الشَّمْس', ['extra vowel A'])] whisper=0.311 unheard=[] lively=22.0
+     take 6: bad=0 [] whisper=0.140 unheard=[] lively=24.8
+   => BEST bad=0 [] whisper=0.032 (6 takes)
+      say: لَو الشمس بُرْتُءَانَة. كوكبنا يبقى إِيه؟
+      heard: لو الشمس برتقان كوكبنا يبقى إيه
+      phones: l a ʃ ʃ a m s b u r t u e n k aʊ k a b n e b ɛ iː
+TOTAL dur 16.9 s | lines with vowel issues: 0 | worst whisper 0.171
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22184.89it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الشمس@0.22 | برتقانة@0.58 | كوكبنا@1.23 | يبقى@1.73 | إيه؟@1.97
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | حباية@0.00 | رمل@0.66 | صغيرة@1.02 | بعيدة@1.66 | عنها@2.34 | حوالي@2.54 | عشرة@2.90 | متر.@3.20
+l2 cut 0.00s flow=live nbad=0 pauses=0 | حباية@0.00 | رمل؟!@0.28 | طب@0.69 | والنجم@1.15 | اللي@1.47 | جنبنا؟@1.61
+l3 cut 0.00s flow=live nbad=0 pauses=0 | برتقانة@0.00 | تانية@0.87 | على@1.28 | بعد@1.72 | أكتر@2.00 | من@2.42 | ألفين@2.54 | كيلو.@2.86
+l4 cut 0.46s flow=live nbad=0 pauses=0 | يعني@0.00 | لو@0.36 | الشمس@0.48 | في@0.88 | مصر@1.00 | النجم@1.43 | اللي@2.17 | جنبها@2.33 | هيكون@2.71 | في@3.07 | ألمانيا!@3.19
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الفضاء@0.28 | ده@0.62 | فاضي@0.85 | بالشكل@1.29 | ده؟!@1.59
+[FS/FS-A16] 19.93s 1195 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A16/FS-A16.mp4

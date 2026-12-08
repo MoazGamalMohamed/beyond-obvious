@@ -549,3 +549,101 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: نور الشمس فيه شوية بنفسيجي بس وعين البني آدم أشطر في الأزرق
       phones: n uː r u ʃ ʃ a m s i f iː ʃ u a j e b e n e f s i ɡ i b a s w e iː n i l b e n iː ɛ d a m a ʃ t o r f e l a z r a q
 TOTAL dur 19.28 s | lines with vowel issues: 1 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5895.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 385/527 [00:00<00:00, 3848.94it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4707.81it/s]
+[4] P/Mohammed: نور الشمس فيه شوية بنفسجي بس… وعين البني آدم مش بتشوفه كويس.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13968.38it/s]
+     take 1: bad=0 [] whisper=0.017 unheard=[] lively=14.1
+     take 2: bad=1 [('وِعِين', ['extra vowel A'])] whisper=0.017 unheard=[] lively=12.6
+     take 3: bad=1 [('كُوَيِّس', ['dropped U'])] whisper=0.017 unheard=[] lively=14.9
+     take 4: bad=2 [('وِعِين', ['I->A (unclear)']), ('كُوَيِّس', ['dropped U'])] whisper=0.017 unheard=[] lively=11.8
+     take 5: bad=0 [] whisper=0.017 unheard=[] lively=14.5
+   => BEST bad=0 [] whisper=0.017 (5 takes)
+      say: نُور الشَّمْس فِيه شُوَيَّة بَنَفْسِجِي بس. وِعِين البني آدَم مِش بِتْشُوفُه كُوَيِّس.
+      heard: نور الشمس فيه شوية بنفسيجي بس وعين البني آدم مش بتشوفه كويس
+      phones: n uː r a ʃ a m s i f iː ʃ uː aɪ j e b e n a f s i ɡ i b a s w eː h iː n e l b e n i ɛ d e m m i ʒ b i tʃ uː f u k u w a iː s
+TOTAL dur 18.89 s | lines with vowel issues: 0 | worst whisper 0.133
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21561.15it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | مين@0.00 | قال@0.24 | إن@0.46 | السما@0.60 | زرقا؟@0.98 | المفروض@1.50 | تبقى@1.98 | بنفسجي!@2.24
+l1 cut 0.00s flow=live nbad=1 pauses=0 | كلامها@0.00 | صح@0.39 | تقريبًا.@0.79
+l2 cut 0.63s flow=tight nbad=0 pauses=0 | نور@0.00 | الشمس@0.21 | بيخبط@0.59 | في@0.99 | الهوا@1.09 | والأزرق@1.52 | والبنفسجي@2.42 | بيتبعتروا@2.95 | في@3.77 | كل@3.83 | حتة.@4.01
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | فين@0.19 | البنفسجي؟@0.39
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | نور@0.00 | الشمس@0.20 | فيه@0.60 | شوية@0.84 | بنفسجي@1.16 | بس@1.68 | وعين@2.07 | البني@2.87 | آدم@3.15 | مش@3.41 | بتشوفه@3.59 | كويس.@3.99
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | السما@0.32 | فيها@0.58 | بنفسجي@0.78 | وإحنا@1.42 | اللي@1.96 | مش@2.12 | واخدين@2.28 | بالنا!@2.66
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5413.17it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 400/527 [00:00<00:00, 3998.51it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5012.79it/s]
+[1] P/Mohammed: كلامها صح… تقريبًا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27649.45it/s]
+     take 1: bad=1 [('صَحّ', ['said light (1.11 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.6
+     take 2: bad=1 [('صَحّ', ['said light (0.95 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.3
+     take 3: bad=2 [('كَلَامْهَا', ['dropped A']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=15.9
+     take 4: bad=1 [('تَقْرِيبًا', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.9
+     take 5: bad=1 [('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=13.3
+     take 6: bad=1 [('تَقْرِيبًا', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.4
+     take 7: bad=1 [('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=13.1
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: كَلَامْهَا صَحّ. تَقْرِيبًا.
+      heard: كلامها صح تقريبا
+      phones: k a l ə m h a s a x t a q r iː b ə n
+[4] P/Mohammed: نور الشمس فيه شوية بنفسجي بس… وعين البني آدم مش بتشوفه كويس.
+     take 1: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.0
+     take 2: bad=1 [('كُوَيِّس', ['dropped U'])] whisper=0.052 unheard=[] lively=13.5
+     take 3: bad=3 [('فِيه', ['A->I']), ('وِعِين', ['I->A (unclear)']), ('كُوَيِّس', ['dropped A'])] whisper=0.017 unheard=[] lively=13.2
+     take 4: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U'])] whisper=0.000 unheard=[] lively=12.5
+     take 5: bad=5 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A']), ('وِعِين', ['I->A (unclear)']), ('البَنِي', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.9
+     take 6: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('وِعِين', ['I->A (unclear)'])] whisper=0.017 unheard=[] lively=16.8
+     take 7: bad=2 [('شُوَيَّة', ['dropped A']), ('البَنِي', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.095 unheard=[] lively=14.1
+     take 8: bad=2 [('بَنَفْسِجِي', ['dropped A']), ('وِعِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.8
+   => BEST bad=1 [(11, 'كُوَيِّس', ['dropped U'])] whisper=0.052 (8 takes)  <-- CHECK
+      say: نُور الشمس فِيه شُوَيَّة بَنَفْسِجِي بَسّ. وِعِين البَنِي آدَم مِش بِتْشُوفُه كُوَيِّس.
+      heard: نور الشمس في شوية بنفسيجي بس وعين البني آدم مش بتشوفك كويس
+      phones: n uː r o ʃ a m s f iː ʃ uː a j a b ɛ n ɛ f s iː ɡ i b a s w j ɛ h iː n i l b e n iː eː d e m m ɪ ʒ b y tʃ uː f uː k k w a j s
+TOTAL dur 18.68 s | lines with vowel issues: 1 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5001.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4187.29it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4697.46it/s]
+[4] P/Mohammed: نور الشمس فيه شوية بنفسجي بس… وعين البني آدم مش بتشوفه كويس.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12627.44it/s]
+     take 1: bad=1 [('مِش', ['dropped I'])] whisper=0.017 unheard=[] lively=12.1
+     take 2: bad=2 [('مِش', ['dropped I']), ('كُوَيِّس', ['dropped U'])] whisper=0.017 unheard=[] lively=15.3
+     take 3: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('كُوَيِّس', ['dropped U'])] whisper=0.000 unheard=[] lively=12.4
+     take 4: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped A'])] whisper=0.017 unheard=[] lively=13.4
+     take 5: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A'])] whisper=0.077 unheard=[] lively=14.7
+     take 6: bad=3 [('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.034 unheard=[] lively=14.9
+     take 7: bad=4 [('الشَّمْس', ['article il- not said (ال dropped)']), ('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A']), ('كُوَيِّس', ['dropped U', 'dropped A'])] whisper=0.000 unheard=[] lively=12.7
+     take 8: bad=4 [('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A']), ('مِش', ['dropped I']), ('كُوَيِّس', ['dropped A'])] whisper=0.000 unheard=[] lively=17.1
+   => BEST bad=1 [(9, 'مِش', ['dropped I'])] whisper=0.017 (8 takes)  <-- CHECK
+      say: نُور الشَّمْس فِيه شُوَيَّة بَنَفْسِجِي بَسّ. وِعِين البَنِي آدَم مِش بِتْشُوفُه كُوَيِّس.
+      heard: نور الشمس فيه شوية بنفسيجي بس وعين البني قدم مش بتشوفه كويس
+      phones: m uː r a ʃ a m s i f iː ʃ uː a a b a n a f s iː ɡ iː b a s w a iː n ə l b a n i ɛ d a m m ʒ b i tʃ uː f uː k ʊ w a iː s
+TOTAL dur 18.77 s | lines with vowel issues: 1 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5464.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 412/527 [00:00<00:00, 4118.88it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5032.44it/s]
+[4] P/Mohammed: نور الشمس فيه شوية بنفسجي بس… وعين البني آدم مش بتشوفه كويس.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22583.81it/s]
+     take 1: bad=2 [('وِعِين', ['extra vowel A']), ('كُوَيِّس', ['dropped U'])] whisper=0.017 unheard=[] lively=13.9
+     take 2: bad=3 [('الشَّمْس', ['article il- not said (ال dropped)']), ('مِش', ['dropped I']), ('كُوَيِّس', ['dropped U'])] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=0 [] whisper=0.017 unheard=[] lively=12.5
+     take 4: bad=2 [('الشَّمْس', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.017 unheard=[] lively=11.7
+     take 5: bad=1 [('الشَّمْس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=2 [('شُوَيَّة', ['dropped U']), ('مِش', ['dropped I'])] whisper=0.017 unheard=[] lively=13.1
+     take 7: bad=3 [('شُوَيَّة', ['dropped U']), ('بَنَفْسِجِي', ['dropped A']), ('وِعِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.7
+     take 8: bad=3 [('شُوَيَّة', ['dropped A']), ('بَنَفْسِجِي', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=14.8
+   => BEST bad=0 [] whisper=0.017 (8 takes)
+      say: نور الشمس فيه شُوَيَّة بَنَفْسِجِي بَسّ. وعين البَنِي آدم مش بِتْشُوفُه كُوَيِّس.
+      heard: نور الشمس فيه شوية بنفسيجي بس وعين البني آدم مش بتشوفه كويس
+      phones: n uː r u ʃ ʃ a m s i f iː ʃ u aɪ j e b e n a f s i ɡ i b a s w a h i n i l b a n i e d e m i ʒ b i tʃ uː f h uː k u a j iː s
+TOTAL dur 18.7 s | lines with vowel issues: 0 | worst whisper 0.133
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26320.32it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | مين@0.00 | قال@0.24 | إن@0.46 | السما@0.60 | زرقا؟@0.98 | المفروض@1.50 | تبقى@1.98 | بنفسجي!@2.24
+l1 cut 0.12s flow=tight nbad=0 pauses=0 | كلامها@0.00 | صح@0.36 | تقريبًا.@0.86
+l2 cut 0.63s flow=tight nbad=0 pauses=0 | نور@0.00 | الشمس@0.21 | بيخبط@0.59 | في@0.99 | الهوا@1.09 | والأزرق@1.52 | والبنفسجي@2.42 | بيتبعتروا@2.95 | في@3.77 | كل@3.83 | حتة.@4.01
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | فين@0.19 | البنفسجي؟@0.39
+l4 cut 0.07s flow=live nbad=0 pauses=0 | نور@0.00 | الشمس@0.23 | فيه@0.65 | شوية@0.89 | بنفسجي@1.23 | بس@1.77 | وعين@2.17 | البني@2.82 | آدم@3.08 | مش@3.36 | بتشوفه@3.52 | كويس.@3.96
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | السما@0.32 | فيها@0.58 | بنفسجي@0.78 | وإحنا@1.42 | اللي@1.96 | مش@2.12 | واخدين@2.28 | بالنا!@2.66
+[FS/FS-B04] 20.97s 1258 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B04/FS-B04.mp4

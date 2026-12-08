@@ -87,3 +87,180 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ده بيحصل فعلا رواد الفضى بيطوله كم سنتي هناك
       phones: d a b j a s l f ɛ l ə n r uː w ɛ d e l f ɔ d ɔ b iː t uː l u k e m s ɑ̃ n t i h i n e k
 TOTAL dur 19.39 s | lines with vowel issues: 1 | worst whisper 0.065
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8002.15it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7892.90it/s]
+[1] P/Mohammed: فعلًا… رواد الفضاء بيطولوا كام سانتي هناك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42285.11it/s]
+     take 1: bad=1 [('فِعْلًا', ['I->A (unclear)'])] whisper=0.108 unheard=[] lively=15.7
+     take 2: bad=1 [('الفَضَا', ['extra vowel A'])] whisper=0.081 unheard=[] lively=18.0
+     take 3: bad=3 [('فِعْلًا', ['dropped A']), ('رُوَّاد', ['dropped U']), ('بِيْطُولُوا', ['extra vowel A'])] whisper=0.054 unheard=[] lively=16.5
+     take 4: bad=1 [('رُوَّاد', ['dropped U'])] whisper=0.081 unheard=[] lively=15.7
+     take 5: bad=0 [] whisper=0.108 unheard=[] lively=15.2
+     take 6: bad=0 [] whisper=0.081 unheard=[] lively=18.6
+   => BEST bad=0 [] whisper=0.081 (6 takes)
+      say: فِعْلًا. رُوَّاد الفَضَا بِيْطُولُوا كام صَانْتِي هِنَاك.
+      heard: فعلا رواد الفضى بيطول كم سانتي هناك
+      phones: f ɛ l ə n r uː w ɛ d ə l f ɔ d a b i t uː l u k a m s ɔ n t i h i n eː k
+TOTAL dur 18.66 s | lines with vowel issues: 0 | worst whisper 0.081
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24924.46it/s]
+l0 cut 0.00s flow=tight nbad=1 pauses=0 | هعيش@0.00 | في@0.32 | محطة@0.40 | الفضاء@0.84 | وأرجع@1.40 | أطول!@1.70
+l1 cut 0.26s flow=tight nbad=0 pauses=0 | فعلًا@0.00 | رواد@0.49 | الفضاء@1.17 | بيطولوا@1.57 | كام@1.95 | سانتي@2.23 | هناك.@2.53
+l2 cut 0.00s flow=live nbad=0 pauses=0 | إزاي؟!@0.00
+l3 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | جاذبية@0.30 | بتكبس@0.78 | على@1.22 | ضهرهم@1.36 | فالفقرات@1.96 | بتتمدد.@2.78
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | وبيشوفوا@0.00 | الشمس@0.50 | بتطلع@0.90 | ستاشر@1.44 | مرة@1.78 | كل@2.32 | يوم!@2.60
+l5 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | على@0.24 | الأرض@0.46 | طولهم@0.91 | بيرجع@1.59 | زي@2.21 | ما@2.49 | كان@2.73 | في@2.93 | كام@3.07 | يوم.@3.51
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الطول@0.23 | ده@0.49 | سلفة!@0.69
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8754.74it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7494.68it/s]
+[0] E/Mariam: هعيش في محطة الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23665.41it/s]
+     take 1: bad=3 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['construct: final t not said']), ('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=27.7
+     take 2: bad=4 [('هَعِيش', ['dropped I*']), ('فِي', ['I->A']), ('مَحَطِّت', ['dropped A*']), ('الفَضَا', ['A->I'])] whisper=0.034 unheard=[] lively=25.2
+     take 3: bad=1 [('مَحَطِّت', ['dropped A*'])] whisper=0.034 unheard=[] lively=17.0
+     take 4: bad=3 [('هَعِيش', ['dropped I*']), ('فِي', ['I->O']), ('مَحَطِّت', ['dropped A*'])] whisper=0.000 unheard=[] lively=19.1
+     take 5: bad=3 [('هَعِيش', ['dropped I*']), ('فِي', ['I->A']), ('مَحَطِّت', ['dropped A*', 'construct: final t not said'])] whisper=0.069 unheard=[] lively=24.9
+     take 6: bad=4 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*', 'construct: final t not said']), ('الفَضَا', ['dropped A*', 'article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.034 unheard=[] lively=23.0
+     take 7: bad=3 [('مَحَطِّت', ['dropped A*', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said']), ('وِأَرْجَع', ['dropped A*']), ('أَطْوَل', ['dropped A*', 'A->U'])] whisper=0.034 unheard=[] lively=21.4
+     take 8: bad=3 [('فِي', ['I->A']), ('مَحَطِّت', ['construct: final t not said']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.000 unheard=[] lively=21.6
+   => BEST bad=1 [(2, 'مَحَطِّت', ['dropped A*'])] whisper=0.034 (8 takes)  <-- CHECK
+      say: هعيش في مَحَطِّت الفضا. وأرجع أَطْوَل!
+      heard: هعيش في محطة الفضى وارجع أطول
+      phones: h a iː ʃ f ə m x a t ə t ə l f ɔ d a w ɛ r ɡ a ɔ t w ɔ l
+TOTAL dur 18.22 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9219.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7545.75it/s]
+[0] E/Mariam: هعيش في محطة الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41629.83it/s]
+     take 1: bad=3 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('أَطْوَل', ['dropped A*'])] whisper=0.034 unheard=[] lively=22.8
+     take 2: bad=3 [('هَعِيش', ['dropped I*']), ('فِي', ['I->O']), ('مَحَطِّت', ['dropped A*', 'I->O (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=22.9
+     take 3: bad=2 [('مَحَطِّت', ['dropped A*', 'construct: final t not said']), ('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.034 unheard=[] lively=22.1
+     take 4: bad=5 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*']), ('الفَضَا', ['article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*']), ('أَطْوَل', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=19.8
+     take 5: bad=2 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*'])] whisper=0.210 unheard=['هعيش'] lively=27.9
+     take 6: bad=2 [('مَحَطِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('أَطْوَل', ['dropped A*'])] whisper=0.000 unheard=[] lively=20.2
+     take 7: bad=2 [('مَحَطِّت', ['dropped A*']), ('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.1
+     take 8: bad=1 [('مَحَطِّت', ['dropped A*'])] whisper=0.000 unheard=[] lively=26.3
+   => BEST bad=1 [(2, 'مَحَطِّت', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هعيش فِي محطت الفَضَا. وِأَرْجَع أَطْوَل!
+      heard: هعيش في محطة الفضاء وأرجع أطول
+      phones: h aɪ iː ʃ f ə m h a t ə t ə l f ɔ d ə uː a r ɡ a a t w ɔ n
+TOTAL dur 18.22 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8290.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7430.18it/s]
+[0] E/Mariam: هعيش في محطة الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43988.94it/s]
+     take 1: bad=2 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.361 unheard=['هعيش'] lively=20.6
+     take 2: bad=4 [('هَعِيش', ['dropped I*']), ('فِي', ['I->O']), ('مَحَطِّت', ['dropped A*']), ('أَطْوَل', ['dropped A*', 'dropped A*'])] whisper=0.034 unheard=[] lively=20.4
+     take 3: bad=3 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.000 unheard=[] lively=23.8
+     take 4: bad=2 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=26.7
+     take 5: bad=4 [('هَعِيش', ['dropped I*']), ('فِي', ['I->O']), ('مَحَطِّت', ['dropped A*']), ('أَطْوَل', ['dropped A*'])] whisper=0.000 unheard=[] lively=23.5
+     take 6: bad=4 [('مَحَطِّت', ['dropped A*', 'I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الفَضَا', ['article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*']), ('أَطْوَل', ['dropped A*'])] whisper=0.000 unheard=[] lively=22.3
+     take 7: bad=3 [('فِي', ['I->O']), ('مَحَطِّت', ['dropped A*']), ('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.0
+     take 8: bad=4 [('هَعِيش', ['dropped I*']), ('مَحَطِّت', ['dropped A*']), ('الفَضَا', ['article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.034 unheard=[] lively=21.8
+   => BEST bad=2 [(0, 'هَعِيش', ['dropped I*']), (2, 'مَحَطِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَعِيش في مَحَطِّت الفضا. وِأَرْجَع أَطْوَل!
+      heard: هعيش في محطة الفضاء وأرجع أطول
+      phones: h a ʃ v a m χ a t a t a l f a d a w ʔ a r ɡ a ʔ a t w a l
+TOTAL dur 18.22 s | lines with vowel issues: 1 | worst whisper 0.081
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31408.02it/s]
+l0 cut 0.00s flow=live nbad=2 pauses=0 | هعيش@0.00 | في@0.24 | محطة@0.30 | الفضاء@0.66 | وأرجع@1.25 | أطول!@1.65
+l1 cut 0.26s flow=tight nbad=0 pauses=0 | فعلًا@0.00 | رواد@0.49 | الفضاء@1.17 | بيطولوا@1.57 | كام@1.95 | سانتي@2.23 | هناك.@2.53
+l2 cut 0.00s flow=live nbad=0 pauses=0 | إزاي؟!@0.00
+l3 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | جاذبية@0.30 | بتكبس@0.78 | على@1.22 | ضهرهم@1.36 | فالفقرات@1.96 | بتتمدد.@2.78
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | وبيشوفوا@0.00 | الشمس@0.50 | بتطلع@0.90 | ستاشر@1.44 | مرة@1.78 | كل@2.32 | يوم!@2.60
+l5 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | على@0.24 | الأرض@0.46 | طولهم@0.91 | بيرجع@1.59 | زي@2.21 | ما@2.49 | كان@2.73 | في@2.93 | كام@3.07 | يوم.@3.51
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الطول@0.23 | ده@0.49 | سلفة!@0.69
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5537.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4056.93it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4728.48it/s]
+[0] E/Mariam: هطلع الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16935.39it/s]
+     take 1: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=24.8
+     take 2: bad=1 [('الفَضَا', ['article l not said (ال dropped)'])] whisper=0.170 unheard=[] lively=21.1
+     take 3: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=24.8
+     take 4: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.8
+     take 5: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=21.0
+     take 6: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.3
+     take 7: bad=2 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.000 unheard=[] lively=23.7
+     take 8: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.048 unheard=[] lively=25.0
+   => BEST bad=1 [(1, 'الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَطْلَع الفضا. وِأَرْجَع أَطْوَل!
+      heard: هطلع الفضاء وأرجع أطول
+      phones: h a t l a n f ɔ d a w ø a r ɡ a ɔ t w ɔ n
+TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5044.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 396/527 [00:00<00:00, 3949.66it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4687.69it/s]
+[0] E/Mariam: هطلع الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18206.79it/s]
+     take 1: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.3
+     take 2: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=22.7
+     take 3: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=27.5
+     take 4: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=18.1
+     take 5: bad=2 [('الفَضَا', ['article il- not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.048 unheard=[] lively=28.3
+     take 6: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=27.3
+     take 7: bad=2 [('هَطْلَع', ['dropped A*']), ('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=24.8
+     take 8: bad=2 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.048 unheard=[] lively=25.8
+   => BEST bad=1 [(1, 'الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هطلع الفَضَا. وأرجع أَطْوَل!
+      heard: هطلع الفضاء وارجع أطول
+      phones: h a t l a n f ɔ d ɔ w ɔ r ɡ a ɔ t w ɔ n
+TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5226.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 415/527 [00:00<00:00, 4148.38it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4768.16it/s]
+[0] E/Mariam: هطلع الفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20976.22it/s]
+     take 1: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=28.0
+     take 2: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=24.5
+     take 3: bad=2 [('الفَضَا', ['article il- not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.000 unheard=[] lively=25.6
+     take 4: bad=2 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِأَرْجَع', ['dropped A*'])] whisper=0.048 unheard=[] lively=27.2
+     take 5: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.1
+     take 6: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.8
+     take 7: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=19.8
+     take 8: bad=1 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.048 unheard=[] lively=14.3
+   => BEST bad=1 [(1, 'الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هَطْلَع الفَضَا. وِأَرْجَع أَطْوَل!
+      heard: هطلع الفضاء وأرجع أطول
+      phones: h a t l a l f a d a w a r ɡ a ʔ a t w a l
+TOTAL dur 18.06 s | lines with vowel issues: 1 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6966.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5943.98it/s]
+[0] E/Mariam: هسافر للفضاء… وأرجع أطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12264.64it/s]
+     take 1: bad=0 [] whisper=0.048 unheard=[] lively=14.7
+     take 2: bad=1 [('هَسَافِر', ['dropped I'])] whisper=0.000 unheard=[] lively=23.0
+     take 3: bad=2 [('هَسَافِر', ['I->A (unclear)']), ('لِلْفَضَا', ['extra vowel A'])] whisper=0.048 unheard=[] lively=16.6
+     take 4: bad=0 [] whisper=0.048 unheard=[] lively=25.0
+   => BEST bad=0 [] whisper=0.048 (4 takes)
+      say: هسافر لِلْفَضَا. وأرجع أَطْوَل!
+      heard: هسفر للفضا وارجع أطول
+      phones: h a s ɛ f ə r l ə l f ɔ d a w ɔ r ɡ a a t w ɔ l
+[2] E/Mariam: بجد؟!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=23.3
+     take 2: bad=0 [] whisper=1.000 unheard=['بجد'] lively=23.8
+     take 3: bad=0 [] whisper=0.333 unheard=[] lively=9.5
+     take 4: bad=0 [] whisper=0.333 unheard=[] lively=9.8
+     take 5: bad=1 [('بِجَدّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=27.0
+     take 6: bad=1 [('بِجَدّ', ['extra vowel A'])] whisper=0.333 unheard=[] lively=21.2
+     take 7: bad=1 [('بِجَدّ', ['dropped I'])] whisper=0.333 unheard=[] lively=22.7
+     take 8: bad=0 [] whisper=0.333 unheard=[] lively=21.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: بِجَدّ؟
+      heard: بجد؟
+      phones: b i ɡ a d
+TOTAL dur 17.99 s | lines with vowel issues: 0 | worst whisper 0.081
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19157.02it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هسافر@0.00 | للفضاء@0.40 | وأرجع@0.94 | أطول!@1.42
+l1 cut 0.26s flow=tight nbad=0 pauses=0 | فعلًا@0.00 | رواد@0.49 | الفضاء@1.17 | بيطولوا@1.57 | كام@1.95 | سانتي@2.23 | هناك.@2.53
+l2 cut 0.00s flow=live nbad=0 pauses=0 | بجد؟!@0.00
+l3 cut 0.00s flow=live nbad=0 pauses=0 | مفيش@0.00 | جاذبية@0.30 | بتكبس@0.78 | على@1.22 | ضهرهم@1.36 | فالفقرات@1.96 | بتتمدد.@2.78
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | وبيشوفوا@0.00 | الشمس@0.50 | بتطلع@0.90 | ستاشر@1.44 | مرة@1.78 | كل@2.32 | يوم!@2.60
+l5 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | على@0.24 | الأرض@0.46 | طولهم@0.91 | بيرجع@1.59 | زي@2.21 | ما@2.49 | كان@2.73 | في@2.93 | كام@3.07 | يوم.@3.51
+l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الطول@0.23 | ده@0.49 | سلفة!@0.69
+[FS/FS-A23] 20.67s 1240 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A23/FS-A23.mp4

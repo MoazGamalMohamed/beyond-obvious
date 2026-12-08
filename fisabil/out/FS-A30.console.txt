@@ -1,28 +1,8 @@
-  [FS-A30] line 2: slip-prone word 'القاهرة' (failed 79% of 24 takes) - consider rewording
+  [FS-A30] line 3: slip-prone word 'مستحيل' (failed 75% of 32 takes) - consider rewording
 [FS-A30] check OK (6 lines)
-[FS-A30] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-A30 8 0,1,2,3,4,5
-   line 0 E: vowels OK | words 0.0 | lively 24.5 | 2.88s
-   line 1 P: vowels [[1, 'لَو', ['dropped A']]] | words 0.0 | lively 35.7 | 2.7s
-   line 2 P: vowels [[5, 'القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.099 | lively 14.4 | 3.74s
-   line 3 E: vowels [[5, 'وِبَاقِي', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 21.4 | 3.21s
-   line 4 P: vowels [[3, 'فَاضْيَة', ['extra vowel I']]] | words 0.034 | lively 18.6 | 2.76s
-   line 5 E: vowels OK | words 0.0 | lively 30.7 | 2.04s
-[FS-A30] lines [1, 2, 3, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-A30 8 1,2,3,4
-   line 0 E: vowels OK | words 0.0 | lively 24.5 | 2.88s
-   line 1 P: vowels [[3, 'أَرْبَعَة', ['dropped A*']]] | words 0.0 | lively 38.6 | 2.8s
-   line 2 P: vowels [[3, 'فِي', ['I->U']], [4, 'مُحَافْظَة', ['dropped U']]] | words 0.0 | lively 14.6 | 3.88s
-   line 3 E: vowels [[0, 'تَمَانْيَة', ['A->I']]] | words 0.0 | lively 19.9 | 3.23s
-   line 4 P: vowels [[1, 'وِالدُّنْيَا', ['U->I (unclear)']], [3, 'فَاضْيَة', ['extra vowel I']]] | words 0.034 | lively 18.5 | 2.75s
-   line 5 E: vowels OK | words 0.0 | lively 30.7 | 2.04s
-[FS-A30] lines [1, 2, 3, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-A30 8 1,2,3,4
-   line 0 E: vowels OK | words 0.0 | lively 24.5 | 2.88s
-   line 1 P: vowels [[3, 'أَرْبَعَة', ['dropped A*']]] | words 0.0 | lively 36.0 | 2.79s
-   line 2 P: vowels [[2, 'يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']], [5, 'القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.024 | lively 17.0 | 3.62s
-   line 3 E: vowels [[7, 'فَاضْيَة', ['extra vowel I']]] | words 0.022 | lively 22.0 | 3.24s
-   line 4 P: vowels OK | words 0.267 | lively 18.1 | 2.71s
-   line 5 E: vowels OK | words 0.0 | lively 30.7 | 2.04s
-[FS-A30] lines [1, 2, 3, 4] not clean yet -> stop
-[FS-A30] lines [1, 2, 3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A30 fix
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21304.66it/s]
+  $ fs_story.py FS-A30 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/FS-A30.mp4
+  $ fs_story.py FS-A30 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/cover.png
+  $ fs_story.py FS-A30 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/qa_sheet.png
+[FS-A30] QA: 20.3s, -14.5 LUFS
+[FS-A30] done in 6.4 min

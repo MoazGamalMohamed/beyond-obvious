@@ -2,63 +2,10 @@
   [FS-A04] line 2: slip-prone word 'ومحور' (failed 61% of 23 takes) - consider rewording
   [FS-A04] line 5: slip-prone word 'بتطول' (failed 63% of 51 takes) - consider rewording
 [FS-A04] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38723.68it/s]
-[FS-A04] re-voicing only lines [0]
-  $ fisabil_vo.py FS-A04 8 0
-   line 0 E: vowels [[6, 'القَمَر', ['article l not said (ال dropped)']]] | words 0.0 | lively 24.7 | 2.54s
-   line 1 P: vowels OK | words 0.211 | lively 15.1 | 2.09s
-   line 2 P: vowels OK | words 0.097 | lively 19.6 | 3.82s
-   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.76s
-   line 4 P: vowels OK | words 0.048 | lively 12.9 | 3.24s
-   line 5 P: vowels OK | words 0.077 | lively 14.3 | 2.31s
-   line 6 E: vowels OK | words 0.0 | lively 21.5 | 1.82s
-[FS-A04] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-A04 8 0
-   line 0 E: vowels OK | words 0.0 | lively 24.1 | 2.51s
-   line 1 P: vowels OK | words 0.211 | lively 15.1 | 2.09s
-   line 2 P: vowels OK | words 0.097 | lively 19.6 | 3.82s
-   line 3 E: vowels OK | words 0.0 | lively 20.1 | 1.76s
-   line 4 P: vowels OK | words 0.048 | lively 12.9 | 3.24s
-   line 5 P: vowels OK | words 0.077 | lively 14.3 | 2.31s
-   line 6 E: vowels OK | words 0.0 | lively 21.5 | 1.82s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30711.58it/s]
   $ fs_words.py FS-A04
-yptian says a glottal stop)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=29.5
-     take 2: bad=1 [('القَمَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=22.5
-     take 3: bad=2 [('بِيْقُولُوا', ['dropped U']), ('إِنِّي', ['dropped I'])] whisper=0.000 unheard=[] lively=21.3
-     take 4: bad=3 [('بِيْقُولُوا', ['dropped U']), ('القَمَر', ['dropped A*']), ('voice', ["voice drift 0.16-1.08 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.1
-     take 5: bad=1 [('إِنِّي', ['dropped I'])] whisper=0.210 unheard=['اني'] lively=24.0
-     take 6: bad=0 [] whisper=0.000 unheard=[] lively=24.1
-     take 7: bad=2 [('بِيْقُولُوا', ['dropped U']), ('اِخْتَفَى', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=21.9
-     take 8: bad=0 [] whisper=0.000 unheard=[] lively=22.1
-   => BEST bad=0 [] whisper=0.0 (8 takes)
-      say: بيقولوا إِنِّي زَيّ القمر. طَب لَو الأَمَر اِخْتَفَى؟
-      heard: بيقولوا أني زي الأمر طب لو الأمر اختفى
-      phones: b iː u l u ʔ i n i z a j i a l a m a r t a b l a w l a m a r i s t a f a
-TOTAL dur 17.55 s | lines with vowel issues: 0 | worst whisper 0.211
-
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25084.06it/s]
-l0 cut 0.00s flow=live nbad=0 pauses=0 | بيقولوا@0.00 | إني@0.32 | زي@0.52 | القمر@0.70 | طب@1.17 | لو@1.47 | القمر@1.57 | اختفى؟!@1.85
-l1 cut 0.00s flow=tight nbad=0 pauses=0 | مش@0.00 | دي@0.20 | المشكلة@0.34 | المد@0.84 | هيخف@1.38 | أوي.@1.82
-l2 cut 0.00s flow=live nbad=0 pauses=0 | والليل@0.00 | هيبقى@0.49 | كله@0.89 | ضلمة@1.19 | ومحور@1.59 | الأرض@2.31 | ممكن@2.67 | يتلخبط.@3.05
-l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هو@0.16 | ممكن@0.32 | يختفي@0.72 | بجد؟@1.14
-Traceback (most recent call last):
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_words.py", line 187, in <module>
-    run(sys.argv[1])
-    ~~~^^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fs_words.py", line 112, in run
-    dur = sf.info(raw).duration
-          ~~~~~~~^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/soundfile.py", line 501, in info
-    return _SoundFileInfo(file, verbose)
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/soundfile.py", line 446, in __init__
-    with SoundFile(file) as f:
-         ~~~~~~~~~^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/soundfile.py", line 708, in __init__
-    self._file = self._open(file, mode_int, closefd)
-                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/soundfile.py", line 1296, in _open
-    raise LibsndfileError(err, prefix=f"Error opening {self.name!r}: ")
-soundfile.LibsndfileError: Error opening '/home/user/beyond-obvious/fisabil/vo/FS-A04_04.wav': System error.
-
-step failed (fs_words.py FS-A04), see /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04.log
+  $ fs_story.py FS-A04 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/FS-A04.mp4
+  $ fs_story.py FS-A04 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/cover.png
+  $ fs_story.py FS-A04 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/qa_sheet.png
+[FS-A04] QA: 20.4s, -14.5 LUFS
+[FS-A04] done in 7.0 min

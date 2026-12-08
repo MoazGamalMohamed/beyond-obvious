@@ -7,12 +7,12 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Life_of_Riley")
 EP = dict(code="FS-A36", kind="لو", title="أكبر حيوان عاش في التاريخ… لسه عايش؟ 🐋", hook="أكبر حيوان في التاريخ؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "أكبر حيوان في التاريخ… أكيد ديناصور!"),
-    ("P", "لأ… لسه عايش معانا: الحوت الأزرق!"),
+    ("E", "أكبر حاجة عاشت على الأرض… أكيد ديناصور!"),
+    ("P", "لأ… الحوت الأزرق، ولسه موجود!"),
     ("P", "أطول من أتوبيسين ورا بعض… وأتقل من أي ديناصور اتعرف."),
     ("E", "طب وقلبه؟ أكيد زي البيت!"),
-    ("P", "قلبه وزن موتوسيكل… وبيدق مرتين بس في الدقيقة!"),
-    ("E", "مرتين بس؟! ده قلبي بيدق أسرع من كده وأنا نايمة!"),
+    ("P", "قلبه وزن موتوسيكل… وساعات بيدق اتنين بس في الدقيقة!"),
+    ("E", "اتنين بس؟! قلبي بيدق أسرع من كده وأنا نايمة!"),
 ))
 HEADER = "أكبر حيوان في التاريخ؟"
 TAIL = 1.4
@@ -29,8 +29,8 @@ BEATS = [
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("زي البيت؟!", "البيت"),
          props=[P("2764_fe0f", w="وقلبه", x=820, y=560, size=220, anim="pulse")]),
     dict(shot="scene", bg="sky", who="P", props=[P("2764_fe0f", w="قلبه", x=360, y=720, size=280, anim="pulse"),
-         P("1f3cd_fe0f", w="موتوسيكل", x=780, y=720, size=260, anim="pop")], number=("٢ دقة/دقيقة", "مرتين", 540, 380, 110)),
-    dict(shot="react", who="E", mood="deadpan", bg="burst3", sticker=("مرتين بس؟!", "مرتين"),
+         P("1f3cd_fe0f", w="موتوسيكل", x=780, y=720, size=260, anim="pop")], number=("٢ دقة/دقيقة", "اتنين", 540, 380, 110)),
+    dict(shot="react", who="E", mood="deadpan", bg="burst3", sticker=("اتنين بس؟!", "اتنين"),
          props=[P("1f634", w="نايمة", x=820, y=560, size=210, anim="bob")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

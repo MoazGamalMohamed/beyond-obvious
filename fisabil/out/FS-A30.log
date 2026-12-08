@@ -1,187 +1,160 @@
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6952.56it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5353.76it/s]
-[0] E/Mariam: لو جمعنا كل البشر في مكان واحد… محتاجين قارة!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13254.71it/s]
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=24.5
-     take 2: bad=0 [] whisper=0.000 unheard=[] lively=19.8
-   => BEST bad=0 [] whisper=0.0 (2 takes)
-      say: لَو جَمَعْنَا كُلّ البَشَر فِي مَكَان وَاحِد. مِحْتَاجِين قَارَّة!
-      heard: لو جمعنا كل البشر في مكان واحد محتاجين قارة؟
-      phones: l aʊ ɡ a m aː n a k u l l i l b a s ɔ r f i m a k ɛ n w e ħ e d m ɛ t a dʒ i n q a r r
-[1] P/Mohammed: لأ… لو كل أربعة وقفوا في متر مربع…
-     take 1: bad=1 [('كُلّ', ['extra vowel O'])] whisper=0.097 unheard=[] lively=29.1
-     take 2: bad=3 [('لَو', ['dropped A']), ('مِتْر', ['I->A (unclear)']), ('مُرَبَّع', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.8
-     take 3: bad=2 [('لَو', ['dropped A']), ('أَرْبَعَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=35.8
-     take 4: bad=1 [('أَرْبَعَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.0
-     take 5: bad=1 [('لَو', ['dropped A'])] whisper=0.000 unheard=[] lively=35.7
-     take 6: bad=1 [('مِتْر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=19.6
-     take 7: bad=2 [('لَو', ['dropped A']), ('أَرْبَعَة', ['dropped A*'])] whisper=0.097 unheard=[] lively=35.2
-     take 8: bad=3 [('أَرْبَعَة', ['dropped A*']), ('وِقْفُوا', ['dropped U']), ('مُرَبَّع', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.9
-   => BEST bad=1 [(1, 'لَو', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: لَأ. لَو كل أَرْبَعَة وِقْفُوا في مِتْر مُرَبَّع.
-      heard: لا لو كل أربعة وقفوا في متر مربع
-      phones: l a n uː k u l l ʔ a r b aː w i f u f m e t r m u r a b a
-[2] P/Mohammed: كل البشر يقفوا في محافظة القاهرة… ويفضل مكان!
-     take 1: bad=2 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=15.5
-     take 2: bad=3 [('يُقَفُوا', ['dropped A*']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=12.7
-     take 3: bad=2 [('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=15.2
-     take 4: bad=2 [('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.2
-     take 5: bad=3 [('البَشَر', ['dropped A*', 'extra vowel A']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.099 unheard=[] lively=22.0
-     take 6: bad=2 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.9
-     take 7: bad=4 [('يُقَفُوا', ['dropped A*']), ('فِي', ['I->U']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.099 unheard=[] lively=16.3
-     take 8: bad=1 [('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.099 unheard=[] lively=14.4
-   => BEST bad=1 [(5, 'القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.099 (8 takes)  <-- CHECK
-      say: كل البَشَر يُقَفُوا في مُحَافْظَة القَاهِرَة. وِيِفْضَل مَكَان!
-      heard: كل البشر يقفوا في محافظة قاهرة ويفضل مكان
-      phones: k u l l a l b a ʃ a r j u ʔ a f u f u m ħ a v z a q a h i r w j i v d a l m a k eː n
-[3] E/Mariam: تمانية مليار في محافظة واحدة؟! وباقي الدنيا فاضية؟
-     take 1: bad=6 [('مِلْيَار', ['extra vowel I']), ('فِي', ['interdental th/dh (not Egyptian)']), ('مُحَافْظَة', ['dropped U']), ('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('الدُّنْيَا', ['extra vowel I']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.222 unheard=[] lively=14.3
-     take 2: bad=3 [('مِلْيَار', ['dropped I']), ('فِي', ['I->U']), ('الدُّنْيَا', ['U->I (unclear)'])] whisper=0.022 unheard=[] lively=17.8
-     take 3: bad=1 [('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=21.4
-     take 4: bad=2 [('تَمَانْيَة', ['extra vowel I']), ('الدُّنْيَا', ['U->I (unclear)'])] whisper=0.000 unheard=[] lively=23.1
-     take 5: bad=1 [('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.022 unheard=[] lively=15.7
-     take 6: bad=4 [('تَمَانْيَة', ['extra vowel I']), ('مِلْيَار', ['extra vowel I']), ('فِي', ['I->U']), ('الدُّنْيَا', ['extra vowel I'])] whisper=0.022 unheard=[] lively=17.9
-     take 7: bad=2 [('فِي', ['interdental th/dh (not Egyptian)', 'I->U']), ('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.022 unheard=[] lively=20.2
-     take 8: bad=3 [('تَمَانْيَة', ['extra vowel I']), ('الدُّنْيَا', ['U->e (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=16.1
-   => BEST bad=1 [(5, 'وِبَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: تمانية مليار في مُحَافْظَة وَاحْدَة؟ وِبَاقِي الدُّنْيَا فَاضْيَة؟
-      heard: تمانية مليار في محافظة واحدة وبقى الدنيا فاضية
-      phones: t a m a n j a m i l j ɔ r f ə m ʊ x a v z a w a x d a w ɵ b a q d u n j a f ɔ d j a
-[4] P/Mohammed: أيوه، والدنيا كلها فاضية تمامًا!
-     take 1: bad=1 [('فَاضْيَة', ['extra vowel I'])] whisper=0.034 unheard=[] lively=18.6
-     take 2: bad=2 [('أَيْوَه', ['dropped A']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.267 unheard=['ايوه'] lively=18.9
-     take 3: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.267 unheard=['ايوه'] lively=21.2
-     take 4: bad=3 [('وِالدُّنْيَا', ['U->I (unclear)']), ('كُلَّهَا', ['extra vowel A']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.267 unheard=['ايوه'] lively=13.0
-     take 5: bad=2 [('فَاضْيَة', ['extra vowel I']), ('تَمَامًا', ['dropped A'])] whisper=0.267 unheard=['ايوه'] lively=15.0
-     take 6: bad=4 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)']), ('فَاضْيَة', ['extra vowel I']), ('تَمَامًا', ['dropped A'])] whisper=0.267 unheard=['ايوه'] lively=16.8
-     take 7: bad=3 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.267 unheard=['ايوه'] lively=14.9
-     take 8: bad=3 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.267 unheard=['ايوه'] lively=18.3
-   => BEST bad=1 [(3, 'فَاضْيَة', ['extra vowel I'])] whisper=0.034 (8 takes)  <-- CHECK
-      say: أَيْوَه، وِالدُّنْيَا كُلَّهَا فَاضْيَة تَمَامًا!
-      heard: أيوة والدنيا كلها فضية تماما
-      phones: aɪ w a w u d u n iː k u l l a h a f ɔ d i j a t ɛ m ɛ m ə n
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 742.28it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:11, 26.13it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 294.24it/s]Loading weights:  39%|███▉      | 123/313 [00:00<00:00, 408.98it/s]Loading weights:  60%|██████    | 189/313 [00:00<00:00, 491.21it/s]Loading weights:  81%|████████  | 254/313 [00:00<00:00, 540.79it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 476.23it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 625.72it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 949.80it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 970.65it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 589.58it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 183/527 [00:00<00:00, 1817.84it/s]Loading weights:  69%|██████▉   | 365/527 [00:00<00:00, 1207.84it/s]Loading weights:  94%|█████████▍| 498/527 [00:00<00:00, 1166.04it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1209.20it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 634.66it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1084.11it/s]
+[1] P/Mohammed: لأ… لو الناس وقفوا جنب بعض زي الأتوبيس الزحمة…
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 989.92it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13058.21it/s]
+     take 1: bad=1 [('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['جنب'] lively=12.2
+     take 2: bad=0 [] whisper=0.023 unheard=[] lively=14.6
+     take 3: bad=0 [] whisper=0.023 unheard=[] lively=12.4
+   => BEST bad=0 [] whisper=0.023 (3 takes)
+      say: لَأ. لَو النَّاس وِقْفُوا جنب بَعْض زَيّ الأُتُوبِيس الزحمة.
+      heard: لا لو الناس وقفوا جنب بعض زي الأوتوبيس الزحمة
+      phones: l a l aʊ n n ɛ s w i t f uː ɡ a m b ə b aː d z aɪ j i l u t u b iː s ə z z a ħ m
+[2] P/Mohammed: كل البشر هياخدوا مساحة أصغر من محافظة واحدة في مصر!
+     take 1: bad=2 [('البَشَر', ['extra vowel A']), ('مُحَافْظَة', ['A->U'])] whisper=0.020 unheard=[] lively=14.0
+     take 2: bad=3 [('البَشَر', ['extra vowel A']), ('مُحَافْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('مَصْر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=14.9
+     take 3: bad=3 [('البَشَر', ['extra vowel A']), ('هَيَاخْدُوا', ['dropped A*']), ('مَصْر', ['said light (1.09 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.7
+     take 4: bad=3 [('البَشَر', ['extra vowel A']), ('مِسَاحَة', ['dropped I*']), ('مَصْر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=13.2
+     take 5: bad=2 [('البَشَر', ['extra vowel A']), ('مَصْر', ['said light (0.95 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.3
+     take 6: bad=2 [('هَيَاخْدُوا', ['dropped A*']), ('مَصْر', ['extra vowel O'])] whisper=0.020 unheard=[] lively=18.0
+     take 7: bad=2 [('البَشَر', ['extra vowel A']), ('مِسَاحَة', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.2
+     take 8: bad=2 [('البَشَر', ['extra vowel A']), ('فِي', ['I->O'])] whisper=0.000 unheard=[] lively=16.0
+     take 9: bad=2 [('البَشَر', ['extra vowel A']), ('مَصْر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=13.9
+     take 10: bad=0 [] whisper=0.000 unheard=[] lively=14.0
+     take 11: bad=1 [('البَشَر', ['extra vowel A'])] whisper=0.020 unheard=[] lively=13.3
+     take 12: bad=1 [('مَصْر', ['A->U'])] whisper=0.000 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.0 (12 takes)
+      say: كل البَشَر هياخدوا مِسَاحَة أَصْغَر من مُحَافْظَة وَاحْدَة في مصر!
+      heard: كل البشر هياخدوا مساحة أصغر من محافظة واحدة في مصر
+      phones: k u l l e l b a ʃ o r h a j e x d u m i s eː ħ a a z a r m e n m u ħ a v z a w a ħ a d a f m a s r
+[3] E/Mariam: تمانية مليار في محافظة واحدة؟! مستحيل!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=20.3
+     take 2: bad=1 [('فِي', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=20.1
+     take 3: bad=2 [('تَمَانْيَة', ['extra vowel I']), ('فِي', ['I->U'])] whisper=0.029 unheard=[] lively=15.7
+     take 4: bad=1 [('مُحَافْظَة', ['A->U', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.289 unheard=[] lively=19.4
+     take 5: bad=2 [('تَمَانْيَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=20.7
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=25.5
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: تَمَانْيَة مِلْيَار فِي محافظة واحدة؟ مُسْتَحِيل!
+      heard: تمانية مليار في محافظة واحدة مستحيل
+      phones: d a m a n j a m i l j ɔ r f u m x a v z ɔ w a ħ e d m u s t a ħ iː l
+[4] P/Mohammed: والكوكب كله حواليهم فاضي تمامًا!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=0 [] whisper=0.033 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.033 (2 takes)
+      say: وِالكَوْكَب كُلُّه حَوَالِيهُم فَاضِي تَمَامًا!
+      heard: والكوكب كل حواليهم فاضي تماما
+      phones: w i a l k aʊ k a p k u l l u ħ a w a l i h u m f aʊ d iː k a m e m e n
 [5] E/Mariam: يعني زحمة… زي كل يوم بالظبط!
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=30.7
-     take 2: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=20.7
-     take 3: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=12.0
-     take 4: bad=0 [] whisper=0.000 unheard=[] lively=9.2
-   => BEST bad=0 [] whisper=0.0 (4 takes)
-      say: يَعْنِي زَحْمَة. زَيّ كُلّ يُوم بِالظَّبْط!
-      heard: يعني زحمة زي كل يوم بالضبط
-      phones: j a n i z a m a z e k ʊ l y j ʊ m b ə z z a p t
-TOTAL dur 17.33 s | lines with vowel issues: 4 | worst whisper 0.099
+     take 1: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=11.7
+     take 2: bad=2 [('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.18-0.58 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.038 unheard=[] lively=20.1
+     take 3: bad=0 [] whisper=0.038 unheard=[] lively=22.6
+     take 4: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.038 unheard=[] lively=13.6
+     take 5: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=23.1
+     take 6: bad=1 [('voice', ["voice drift 0.16-0.72 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.038 unheard=[] lively=31.5
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=14.1
+   => BEST bad=0 [] whisper=0.038 (7 takes)
+      say: يعني زَحْمَة. زي كُلّ يوم بِالظَّبْط!
+      heard: يعني زحمة زي كل يوم بالزبط
+      phones: j a n i z a ħ m a z a j k u l j u m b l z a
+TOTAL dur 18.14 s | lines with vowel issues: 0 | worst whisper 0.038
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 596.52it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12688.52it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | جمعنا@0.16 | كل@0.54 | البشر@0.78 | في@1.12 | مكان@1.24 | واحد@1.50 | محتاجين@2.00 | قارة!@2.44
+l1 cut 0.00s flow=live nbad=0 pauses=1 | لأ@0.00 | لو@0.33 | الناس@0.89 | وقفوا@1.23 | جنب@1.61 | بعض@1.93 | زي@2.37 | الأتوبيس@2.77 | الزحمة@3.27
+l2 cut 0.00s flow=protect_live nbad=0 pauses=1 | كل@0.00 | البشر@0.22 | هياخدوا@0.70 | مساحة@1.48 | أصغر@1.92 | من@2.38 | محافظة@2.60 | واحدة@3.12 | في@3.44 | مصر!@3.50
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | تمانية@0.00 | مليار@0.52 | في@0.88 | محافظة@1.00 | واحدة؟!@1.36 | مستحيل!@1.86
+l4 cut 0.00s flow=live nbad=0 pauses=0 | والكوكب@0.00 | كله@0.58 | حواليهم@0.80 | فاضي@1.36 | تمامًا!@1.78
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | زحمة@0.23 | زي@0.76 | كل@1.06 | يوم@1.26 | بالظبط!@1.44
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5985.17it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  90%|█████████ | 476/527 [00:00<00:00, 4727.39it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4997.81it/s]
-[1] P/Mohammed: لأ… لو كل أربعة وقفوا في متر مربع…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17398.30it/s]
-     take 1: bad=2 [('لَو', ['dropped A']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=24.9
-     take 2: bad=2 [('لَو', ['dropped A']), ('أَرْبَعَة', ['dropped A*'])] whisper=0.097 unheard=[] lively=36.4
-     take 3: bad=2 [('أَرْبَعَة', ['dropped A*']), ('وِقْفُوا', ['extra vowel I'])] whisper=0.000 unheard=[] lively=12.3
-     take 4: bad=3 [('لَو', ['dropped A']), ('كُلّ', ['extra vowel O']), ('مُرَبَّع', ['dropped U'])] whisper=0.000 unheard=[] lively=34.1
-     take 5: bad=3 [('لَو', ['dropped A']), ('أَرْبَعَة', ['dropped A*']), ('وِقْفُوا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=33.7
-     take 6: bad=1 [('أَرْبَعَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=38.6
-     take 7: bad=1 [('لَو', ['dropped A'])] whisper=0.032 unheard=[] lively=36.3
-     take 8: bad=1 [('مُرَبَّع', ['dropped U', 'dropped A*'])] whisper=0.032 unheard=[] lively=13.5
-   => BEST bad=1 [(3, 'أَرْبَعَة', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: لأ. لو كُلّ أَرْبَعَة وِقْفُوا فِي متر مربع.
-      heard: لا لو كل أربعة وقفوا في متر مربع
-      phones: l a l aʊ k u n l a r b aː w i f uː f iː m e t r u m r ɔ b a
-[2] P/Mohammed: كل البشر يقفوا في محافظة القاهرة… ويفضل مكان!
-     take 1: bad=3 [('يُقَفُوا', ['dropped U', 'dropped A*']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.099 unheard=[] lively=13.9
-     take 2: bad=4 [('البَشَر', ['dropped A*']), ('يُقَفُوا', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('وِيِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=12.7
-     take 3: bad=2 [('فِي', ['I->U']), ('مُحَافْظَة', ['dropped U'])] whisper=0.000 unheard=[] lively=14.6
-     take 4: bad=4 [('فِي', ['I->U']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('وِيِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=16.5
-     take 5: bad=4 [('البَشَر', ['extra vowel A']), ('فِي', ['I->U']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.9
-     take 6: bad=3 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('فِي', ['I->U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=14.5
-     take 7: bad=3 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('مُحَافْظَة', ['dropped U', 'extra vowel U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=14.8
-     take 8: bad=4 [('يُقَفُوا', ['dropped U', 'dropped A*']), ('فِي', ['I->A']), ('مُحَافْظَة', ['dropped U', 'extra vowel U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.5
-   => BEST bad=2 [(3, 'فِي', ['I->U']), (4, 'مُحَافْظَة', ['dropped U'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: كل البَشَر يُقَفُوا في مُحَافْظَة القَاهِرَة. وِيِفْضَل مكان!
-      heard: كل البشر يقفوا في محافظة القاهرة ويفضل مكان
-      phones: k u n i l b a ʃ ɔ r j o a f uː f u m ħ a v z a t a h i r a w i v d a l m a k eː n
-[3] E/Mariam: تمانية مليار في محافظة واحدة؟! وباقي الدنيا فاضية؟
-     take 1: bad=3 [('تَمَانْيَة', ['extra vowel I']), ('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.022 unheard=[] lively=17.0
-     take 2: bad=1 [('تَمَانْيَة', ['A->I'])] whisper=0.000 unheard=[] lively=19.9
-     take 3: bad=2 [('فِي', ['I->U']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.185 unheard=[] lively=20.4
-     take 4: bad=3 [('فِي', ['I->U']), ('الدُّنْيَا', ['U->e (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.185 unheard=[] lively=11.4
-     take 5: bad=3 [('تَمَانْيَة', ['extra vowel I']), ('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('الدُّنْيَا', ['U->e (unclear)'])] whisper=0.037 unheard=[] lively=19.7
-     take 6: bad=3 [('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('الدُّنْيَا', ['dropped U']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=23.2
-     take 7: bad=1 [('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.7
-     take 8: bad=2 [('الدُّنْيَا', ['U->e (unclear)', 'extra vowel I']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=17.6
-   => BEST bad=1 [(0, 'تَمَانْيَة', ['A->I'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: تمانية مِلْيَار فِي مُحَافْظَة وَاحْدَة؟ وباقي الدُّنْيَا فاضية؟
-      heard: 8 مليار في محافظة واحدة وبقى الدنيا فاضية
-      phones: t a m a n iː t i m i l j ɔ r f i m u ħ a v z a w a x d a u b a ʔ i d d u n j a f a d j a
-[4] P/Mohammed: أيوه، والدنيا كلها فاضية تمامًا!
-     take 1: bad=2 [('وِالدُّنْيَا', ['extra vowel I']), ('تَمَامًا', ['dropped A'])] whisper=0.267 unheard=['ايوه'] lively=14.3
-     take 2: bad=2 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)'])] whisper=0.267 unheard=['ايوه'] lively=14.8
-     take 3: bad=3 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.267 unheard=['ايوه'] lively=14.3
-     take 4: bad=2 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)'])] whisper=0.267 unheard=['ايوه'] lively=15.1
-     take 5: bad=2 [('وِالدُّنْيَا', ['U->I (unclear)']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.267 unheard=['ايوه'] lively=15.2
-     take 6: bad=2 [('أَيْوَه', ['dropped A']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.267 unheard=['ايوه'] lively=14.5
-     take 7: bad=3 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)']), ('تَمَامًا', ['dropped A'])] whisper=0.232 unheard=['ايوه'] lively=11.4
-     take 8: bad=2 [('وِالدُّنْيَا', ['U->I (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.034 unheard=[] lively=18.5
-   => BEST bad=2 [(1, 'وِالدُّنْيَا', ['U->I (unclear)']), (3, 'فَاضْيَة', ['extra vowel I'])] whisper=0.034 (8 takes)  <-- CHECK
-      say: أَيْوَه، والدنيا كُلَّهَا فَاضْيَة تَمَامًا!
-      heard: أيوة والدنيا كلها فضية تماما
-      phones: a j w a w u d d i n i a k u l l a h a f ɔ d i j a t a m eː m ə n
-TOTAL dur 17.58 s | lines with vowel issues: 4 | worst whisper 0.034
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1236.00it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:40,  7.67it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 325.99it/s]Loading weights:  41%|████      | 127/313 [00:00<00:00, 454.99it/s]Loading weights:  60%|██████    | 188/313 [00:00<00:00, 509.89it/s]Loading weights:  80%|███████▉  | 249/313 [00:00<00:00, 544.43it/s]Loading weights: 100%|█████████▉| 312/313 [00:00<00:00, 572.28it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 491.81it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 964.21it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1227.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1161.05it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1041.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 195/527 [00:00<00:00, 1730.31it/s]Loading weights:  70%|███████   | 369/527 [00:00<00:00, 1473.17it/s]Loading weights:  98%|█████████▊| 518/527 [00:00<00:00, 1389.24it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1439.93it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1131.76it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1253.00it/s]
+[1] P/Mohammed: لأ… لو الناس وقفوا جنب بعض زي الأتوبيس الزحمة…
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 557.78it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9076.12it/s]
+     take 1: bad=1 [('الأُتُوبِيس', ['dropped U'])] whisper=0.023 unheard=[] lively=14.6
+     take 2: bad=1 [('الأُتُوبِيس', ['dropped U'])] whisper=0.023 unheard=[] lively=12.5
+     take 3: bad=1 [('الأُتُوبِيس', ['dropped U'])] whisper=0.023 unheard=[] lively=13.0
+     take 4: bad=2 [('الأُتُوبِيس', ['U->A (unclear)']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.9
+     take 5: bad=1 [('وِقْفُوا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.023 unheard=[] lively=15.4
+     take 6: bad=4 [('النَّاس', ['A->I']), ('وِقْفُوا', ['extra vowel A']), ('الأُتُوبِيس', ['dropped U', 'dropped U']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=11.7
+     take 7: bad=1 [('الأُتُوبِيس', ['U->A (unclear)'])] whisper=0.122 unheard=[] lively=13.2
+     take 8: bad=1 [('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=17.8
+     take 9: bad=0 [] whisper=0.116 unheard=[] lively=15.2
+     take 10: bad=1 [('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=13.2
+     take 11: bad=1 [('الأُتُوبِيس', ['dropped U'])] whisper=0.023 unheard=[] lively=13.4
+     take 12: bad=1 [('الأُتُوبِيس', ['dropped U'])] whisper=0.023 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.116 (12 takes)
+      say: لَأ. لو الناس وِقْفُوا جَنْب بَعْض زي الأتوبيس الزَّحْمَة.
+      heard: لو الناس وقفوا جانب بعض زي الأوتوبيس الزحمة
+      phones: l ɛ l a y n n ɛ s u f uː ɡ a m b a d z aɪ iː l u t u b iː s e z a x m a
+[2] P/Mohammed: كل البشر هياخدوا مساحة أصغر من محافظة واحدة في مصر!
+     take 1: bad=2 [('البَشَر', ['extra vowel A']), ('مَصْر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=12.4
+     take 2: bad=0 [] whisper=0.020 unheard=[] lively=12.8
+     take 3: bad=2 [('البَشَر', ['extra vowel A']), ('فِي', ['I->O'])] whisper=0.020 unheard=[] lively=15.9
+     take 4: bad=0 [] whisper=0.020 unheard=[] lively=15.4
+   => BEST bad=0 [] whisper=0.02 (4 takes)
+      say: كُلّ البَشَر هَيَاخْدُوا مِسَاحَة أَصْغَر مِن مُحَافْظَة وَاحْدَة في مصر!
+      heard: كل البشر هياخدوا مساحة أصغر من محافظة وحدة في مصر
+      phones: k u l l e l b a ʃ o r h a j e x d u m i s eː ħ a a z h a r m i n m u ħ a v z aʊ ħ e d a f m o s r
+TOTAL dur 18.1 s | lines with vowel issues: 0 | worst whisper 0.116
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 667.49it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9028.39it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | جمعنا@0.16 | كل@0.54 | البشر@0.78 | في@1.12 | مكان@1.24 | واحد@1.50 | محتاجين@2.00 | قارة!@2.44
+l1 cut 0.00s flow=raw nbad=0 pauses=1 | لأ@0.02 | لو@0.09 | الناس@1.05 | وقفوا@1.37 | جنب@1.73 | بعض@2.01 | زي@2.37 | الأتوبيس@2.89 | الزحمة@3.31
+l2 cut 0.00s flow=live nbad=0 pauses=0 | كل@0.00 | البشر@0.24 | هياخدوا@0.70 | مساحة@1.20 | أصغر@1.72 | من@2.22 | محافظة@2.42 | واحدة@2.98 | في@3.40 | مصر!@3.48
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | تمانية@0.00 | مليار@0.52 | في@0.88 | محافظة@1.00 | واحدة؟!@1.36 | مستحيل!@1.86
+l4 cut 0.00s flow=live nbad=0 pauses=0 | والكوكب@0.00 | كله@0.58 | حواليهم@0.80 | فاضي@1.36 | تمامًا!@1.78
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | زحمة@0.23 | زي@0.76 | كل@1.06 | يوم@1.26 | بالظبط!@1.44
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7348.38it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5713.38it/s]
-[1] P/Mohammed: لأ… لو كل أربعة وقفوا في متر مربع…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35182.10it/s]
-     take 1: bad=2 [('كُلّ', ['extra vowel U']), ('أَرْبَعَة', ['dropped A*'])] whisper=0.032 unheard=[] lively=11.8
-     take 2: bad=2 [('أَرْبَعَة', ['dropped A*']), ('مِتْر', ['extra vowel A'])] whisper=0.097 unheard=[] lively=31.4
-     take 3: bad=1 [('مُرَبَّع', ['dropped U'])] whisper=0.032 unheard=[] lively=35.2
-     take 4: bad=2 [('لَأ', ['dropped A']), ('وِقْفُوا', ['extra vowel A'])] whisper=0.097 unheard=[] lively=17.0
-     take 5: bad=1 [('لَو', ['dropped A'])] whisper=0.000 unheard=[] lively=14.5
-     take 6: bad=1 [('أَرْبَعَة', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=14.4
-     take 7: bad=1 [('لَو', ['dropped A'])] whisper=0.097 unheard=[] lively=17.6
-     take 8: bad=1 [('أَرْبَعَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=36.0
-   => BEST bad=1 [(3, 'أَرْبَعَة', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: لأ. لو كل أَرْبَعَة وِقْفُوا فِي مِتْر مُرَبَّع.
-      heard: لا لو كل أربعة وقفوا في متر مربع
-      phones: n a n aʊ k u n n ʔ r b a h a w f uː f iː m i t r m u r a b a
-[2] P/Mohammed: كل البشر يقفوا في محافظة القاهرة… ويفضل مكان!
-     take 1: bad=2 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=17.0
-     take 2: bad=4 [('البَشَر', ['extra vowel A']), ('يُقَفُوا', ['dropped U', 'dropped A*']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('وِيِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=14.1
-     take 3: bad=4 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('فِي', ['I->U']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.9
-     take 4: bad=3 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)']), ('وِيِفْضَل', ['I->J (vowel heard as consonant)'])] whisper=0.049 unheard=[] lively=17.6
-     take 5: bad=4 [('يُقَفُوا', ['dropped A*']), ('فِي', ['I->U']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.7
-     take 6: bad=3 [('يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), ('مُحَافْظَة', ['dropped U']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=13.3
-     take 7: bad=2 [('يُقَفُوا', ['dropped A*', 'extra vowel e']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=14.3
-     take 8: bad=2 [('البَشَر', ['extra vowel A']), ('القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.9
-   => BEST bad=2 [(2, 'يُقَفُوا', ['MSA q (Egyptian says a glottal stop)']), (5, 'القَاهِرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 (8 takes)  <-- CHECK
-      say: كُلّ البَشَر يُقَفُوا فِي مُحَافْظَة القَاهِرَة. وِيِفْضَل مَكَان!
-      heard: كل البشر يقف في محافظة القاهرة ويفضل مكان
-      phones: k u l l i l b a ʃ a r j u q a f uː f iː m u h a v z a t a l q a h e r w u j v d a l m e k eː n
-[3] E/Mariam: تمانية مليار في محافظة واحدة؟! وباقي الدنيا فاضية؟
-     take 1: bad=2 [('فِي', ['interdental th/dh (not Egyptian)']), ('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.222 unheard=[] lively=20.1
-     take 2: bad=1 [('فَاضْيَة', ['extra vowel I'])] whisper=0.022 unheard=[] lively=22.0
-     take 3: bad=1 [('الدُّنْيَا', ['U->e (unclear)', 'extra vowel I'])] whisper=0.022 unheard=[] lively=13.7
-     take 4: bad=3 [('تَمَانْيَة', ['extra vowel I']), ('وِبَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.000 unheard=[] lively=21.8
-     take 5: bad=1 [('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=18.1
-     take 6: bad=3 [('تَمَانْيَة', ['A->I', 'extra vowel I']), ('فِي', ['I->U']), ('الدُّنْيَا', ['extra vowel I'])] whisper=0.000 unheard=[] lively=18.0
-     take 7: bad=2 [('الدُّنْيَا', ['U->e (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.037 unheard=[] lively=21.1
-     take 8: bad=2 [('مِلْيَار', ['extra vowel I']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=18.1
-   => BEST bad=1 [(7, 'فَاضْيَة', ['extra vowel I'])] whisper=0.022 (8 takes)  <-- CHECK
-      say: تَمَانْيَة مِلْيَار في مُحَافْظَة وَاحْدَة؟ وباقي الدُّنْيَا فَاضْيَة؟
-      heard: تمانية مليار في محافظة وحدة وباقي الدنيا فاضية
-      phones: d a m a n j a m i l j ɔ r f i m u χ a v z a w e ħ d a u b e ʔ i d d u n i a f a d i j a
-[4] P/Mohammed: أيوه، والدنيا كلها فاضية تمامًا!
-     take 1: bad=0 [] whisper=0.267 unheard=['ايوه'] lively=18.1
-     take 2: bad=3 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['extra vowel I']), ('كُلَّهَا', ['dropped A'])] whisper=0.267 unheard=['ايوه'] lively=14.1
-     take 3: bad=2 [('وِالدُّنْيَا', ['U->I (unclear)']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.034 unheard=[] lively=17.3
-     take 4: bad=2 [('أَيْوَه', ['dropped A']), ('فَاضْيَة', ['extra vowel I'])] whisper=0.267 unheard=['ايوه'] lively=16.3
-     take 5: bad=3 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)']), ('كُلَّهَا', ['dropped A'])] whisper=0.267 unheard=['ايوه'] lively=16.0
-     take 6: bad=3 [('كُلَّهَا', ['dropped A']), ('فَاضْيَة', ['interdental th/dh (not Egyptian)']), ('تَمَامًا', ['dropped A'])] whisper=0.034 unheard=[] lively=12.4
-     take 7: bad=2 [('أَيْوَه', ['dropped A']), ('وِالدُّنْيَا', ['U->I (unclear)'])] whisper=0.267 unheard=['ايوه'] lively=14.4
-     take 8: bad=2 [('وِالدُّنْيَا', ['U->I (unclear)']), ('كُلَّهَا', ['extra vowel A'])] whisper=0.034 unheard=[] lively=20.8
-   => BEST bad=0 [] whisper=0.267 (8 takes)  <-- CHECK
-      say: أَيْوَه، وِالدُّنْيَا كُلَّهَا فَاضْيَة تَمَامًا!
-      heard: والدنيا كلها فضية تماما
-      phones: aɪ w a w uɨ d d ʊ n a k ʊ l l a h a f ɔ d j t a m ɛ m ə n
-TOTAL dur 17.28 s | lines with vowel issues: 3 | worst whisper 0.267
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 884.04it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/313 [00:00<00:04, 68.67it/s]Loading weights:  22%|██▏       | 70/313 [00:00<00:00, 392.17it/s]Loading weights:  43%|████▎     | 135/313 [00:00<00:00, 502.35it/s]Loading weights:  62%|██████▏   | 195/313 [00:00<00:00, 539.72it/s]Loading weights:  83%|████████▎ | 260/313 [00:00<00:00, 571.01it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 527.16it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 778.45it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1021.40it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 842.53it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 700.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 193/527 [00:00<00:00, 1926.96it/s]Loading weights:  73%|███████▎  | 386/527 [00:00<00:00, 1157.17it/s]Loading weights:  98%|█████████▊| 519/527 [00:00<00:00, 1160.96it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1223.64it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1041.74it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1265.06it/s]
+[1] P/Mohammed: لأ… لو الناس وقفوا جنب بعض زي الأتوبيس الزحمة…
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 661.91it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9628.87it/s]
+     take 1: bad=0 [] whisper=0.145 unheard=[] lively=11.7
+     take 2: bad=1 [('الأُتُوبِيس', ['dropped U'])] whisper=0.023 unheard=[] lively=11.3
+     take 3: bad=2 [('وِقْفُوا', ['MSA q (Egyptian says a glottal stop)']), ('الأُتُوبِيس', ['dropped U'])] whisper=0.023 unheard=[] lively=13.5
+     take 4: bad=3 [('وِقْفُوا', ['extra vowel A']), ('الأُتُوبِيس', ['dropped U', 'dropped U']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=11.4
+     take 5: bad=1 [('لَو', ['dropped A'])] whisper=0.093 unheard=[] lively=14.1
+     take 6: bad=3 [('بَعْض', ['interdental th/dh (not Egyptian)', 'said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('الأُتُوبِيس', ['dropped U']), ('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=16.5
+     take 7: bad=1 [('الزَّحْمَة', ['article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=12.3
+     take 8: bad=1 [('الأُتُوبِيس', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=15.5
+     take 9: bad=0 [] whisper=0.023 unheard=[] lively=14.9
+   => BEST bad=0 [] whisper=0.023 (9 takes)
+      say: لأ. لو الناس وِءْفُوا جنب بعض زي الأُتُوبِيس الزحمة.
+      heard: لا لو الناس وقفوا جنب بعض زي الأوتوبيس الزحمة
+      phones: n a l a w n n a s uː f u ɡ a m b b aː d z a j i l ʔ u t u b iː s i z z a ħ m a
+TOTAL dur 17.83 s | lines with vowel issues: 0 | worst whisper 0.038
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 645.36it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10268.46it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | جمعنا@0.16 | كل@0.54 | البشر@0.78 | في@1.12 | مكان@1.24 | واحد@1.50 | محتاجين@2.00 | قارة!@2.44
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | لأ@0.00 | لو@0.42 | الناس@0.80 | وقفوا@1.12 | جنب@1.48 | بعض@1.74 | زي@2.04 | الأتوبيس@2.32 | الزحمة@2.84
+l2 cut 0.00s flow=live nbad=0 pauses=0 | كل@0.00 | البشر@0.24 | هياخدوا@0.70 | مساحة@1.20 | أصغر@1.72 | من@2.22 | محافظة@2.42 | واحدة@2.98 | في@3.40 | مصر!@3.48
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | تمانية@0.00 | مليار@0.52 | في@0.88 | محافظة@1.00 | واحدة؟!@1.36 | مستحيل!@1.86
+l4 cut 0.00s flow=live nbad=0 pauses=0 | والكوكب@0.00 | كله@0.58 | حواليهم@0.80 | فاضي@1.36 | تمامًا!@1.78
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | زحمة@0.23 | زي@0.76 | كل@1.06 | يوم@1.26 | بالظبط!@1.44
+[FS/FS-A30] 20.35s 1220 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/FS-A30.mp4

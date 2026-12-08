@@ -12,7 +12,7 @@ EP = dict(code="FS-A48", kind="لو", title="لو مفيش هوا… السما 
     ("P", "لو مفيش هوا… السما هتكون سودا حتى في الضهر!"),
     ("E", "سودا؟! يعني نشوف النجوم الضهر؟"),
     ("P", "أيوه… زي القمر بالظبط، النجوم باينة والشمس منورة!"),
-    ("E", "حلو… يبقى أتفرج على النجوم وأنا بفطر!"),
+    ("E", "حلو… يبقى أفطر وأتفرج على النجوم!"),
 ))
 HEADER = "لو مفيش هوا؟"
 TAIL = 1.4
@@ -29,8 +29,8 @@ BEATS = [
          props=[P("2728", w="النجوم", x=820, y=560, size=220, anim="pulse")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f315", w="القمر", x=360, y=720, size=240, anim="pop"),
          P("2600_fe0f", w="والشمس", x=780, y=700, size=220, anim="pulse"), P("2b50", w="النجوم", x=560, y=880, size=150, anim="pulse")]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("فطار مع النجوم!", "بفطر"),
-         props=[P("1f373", w="بفطر", x=820, y=560, size=220, anim="bob"), P("2728", w="النجوم", x=250, y=560, size=190, anim="pulse")],
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("فطار مع النجوم!", "أفطر"),
+         props=[P("1f373", w="أفطر", x=820, y=560, size=220, anim="bob"), P("2728", w="النجوم", x=250, y=560, size=190, anim="pulse")],
          end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

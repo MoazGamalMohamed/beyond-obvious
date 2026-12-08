@@ -6,7 +6,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Wallpaper")
 EP = dict(code="FS-B16", kind="ليه", title="ليه الجرح بياكلك وهو بيخف؟ 🩹",
           hook="ليه الجرح بياكلك؟", music=_m, credit=_c, lines=lines(
-    ("E", "جرحي قرّب يخف… بس هموت وأهرش!"),
+    ("E", "عندي جرح… ونِفْسي أهرش!"),
     ("P", "ده معناه إنه بيخف فعلًا."),
     ("P", "الجسم بيبعت مواد للجلد… ومنها الهستامين، وده سبب الأكلان."),
     ("P", "وكمان الأعصاب الصغيرة بتنمو من جديد… وبتبعت إشارات أكلان."),
@@ -19,8 +19,8 @@ TAIL = 1.4
 CAPTION = "الجرح بياكلك وهو بيخف؟ ده علامة كويسة… وده السبب 🩹\n#فى_سبيل_العلم #هل_تعلم #علوم #جسم_الإنسان"
 PIN = "إنت من اللي بيهرشوا ولا عندك صبر؟ 😅👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="angry", sticker=("هموت وأهرش!", "وأهرش"),
-         props=[P("1fa79", w="جرحي", x=820, y=540, size=220, anim="shake")]),
+    dict(shot="hook", who="E", mood="angry", sticker=("نِفْسي أهرش!", "أهرش"),
+         props=[P("1fa79", w="جرح", x=820, y=540, size=220, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1fa79", w=0, x=560, y=680, size=320, anim="pulse")],
          labels=[("بيخف فعلًا", "فعلًا", 540, 330)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f9ea", w="مواد", x=360, y=660, size=220, anim="pop"),

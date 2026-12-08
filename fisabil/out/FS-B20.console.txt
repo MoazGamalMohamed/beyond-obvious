@@ -1,1 +1,18 @@
-[FS-B20] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
+  [FS-B20] line 1: slip-prone word 'القشرة' (failed 90% of 48 takes) - consider rewording
+[FS-B20] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27068.26it/s]
+   line 5: not heard ['كوبايه']
+[FS-B20] re-voicing only lines [5]
+  $ fisabil_vo.py FS-B20 8 5
+   line 0 E: vowels OK | words 0.038 | lively 26.1 | 2.08s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 P: vowels OK | words 0.029 | lively 20.2 | 3.21s
+   line 3 E: vowels OK | words 0.0 | lively 24.7 | 1.34s
+   line 4 P: vowels OK | words 0.0 | lively 16.3 | 4.68s
+   line 5 E: vowels OK | words 0.0 | lively 20.0 | 1.96s
+  $ fs_words.py FS-B20
+  $ fs_story.py FS-B20 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B20/FS-B20.mp4
+  $ fs_story.py FS-B20 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B20/cover.png
+  $ fs_story.py FS-B20 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B20/qa_sheet.png
+[FS-B20] QA: 18.8s, -14.2 LUFS
+[FS-B20] done in 24.7 min

@@ -11,7 +11,7 @@ EP = dict(code="FS-A54", kind="لو", title="النور بيلف حوالين ا
     ("P", "النور بيلف حوالين الأرض سبع مرات ونص… في لحظة واحدة!"),
     ("P", "يعني النور بيلف الأرض مرتين… في رمشة واحدة!"),
     ("E", "طب ونور الشمس بيجيلنا في لحظة؟"),
-    ("P", "لأ… بياخد تمن دقايق عشان يقطع المسافة دي كلها!"),
+    ("P", "لأ… بيوصل بعد تمن دقايق!"),
     ("E", "يعني الشمس اللي شايفاها دي… صورة قديمة؟!"),
 ))
 HEADER = "النور في رمشة عين؟"
@@ -27,7 +27,7 @@ BEATS = [
          number=("× ٢", "مرتين", 540, 380, 170), kick="رمشة"),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("والشمس؟", "الشمس"),
          props=[P("2600_fe0f", w="الشمس", x=820, y=560, size=220, anim="pulse")]),
-    dict(shot="scene", bg="space", who="P", props=[P("2600_fe0f", w="بياخد", x=360, y=720, size=240, anim="pulse"),
+    dict(shot="scene", bg="space", who="P", props=[P("2600_fe0f", w="بيوصل", x=360, y=720, size=240, anim="pulse"),
          P("23f1_fe0f", w="دقايق", x=780, y=720, size=230, anim="spin")], number=("٨ دقايق", "تمن", 540, 380, 140)),
     dict(shot="react", who="E", mood="shock", arms="point", bg="burst3", sticker=("صورة قديمة!", "صورة"),
          props=[P("1f4f8", w="صورة", x=820, y=560, size=220, anim="pop"), P("2600_fe0f", w="الشمس", x=250, y=560, size=190, anim="pulse")],

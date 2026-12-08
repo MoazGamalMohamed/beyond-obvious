@@ -1,0 +1,29 @@
+[FS-A38] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 642.15it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15576.78it/s]
+[FS-A38] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A38 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.0 | lively 20.4 | 2.16s
+   line 1 P: vowels [[5, 'قَمَر', ['dropped A*']], [8, 'الطَّيَرَان', ['dropped A*', 'A->U', 'article il- not said (ال dropped)']]] | words 0.0 | lively 33.3 | 4.39s
+   line 2 P: vowels OK | words 0.104 | lively 17.9 | 4.48s
+   line 3 E: vowels OK | words 0.0 | lively 18.0 | 2.16s
+   line 4 P: vowels [[5, 'الصِّفْر', ['I->U (unclear)']], [6, 'بِمَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.053 | lively 17.4 | 4.1s
+   line 5 E: vowels OK | words 0.034 | lively 27.3 | 2.12s
+[FS-A38] lines [1, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A38 12 1,4
+   line 0 E: vowels OK | words 0.0 | lively 20.4 | 2.16s
+   line 1 P: vowels [[5, 'قَمَر', ['MSA q (Egyptian says a glottal stop)']]] | words 0.039 | lively 18.5 | 4.31s
+   line 2 P: vowels OK | words 0.104 | lively 17.9 | 4.48s
+   line 3 E: vowels OK | words 0.0 | lively 18.0 | 2.16s
+   line 4 P: vowels [[5, 'الصِّفْر', ['I->O (unclear)', 'extra vowel O']], [6, 'بِمَيَّة', ['said light (1.11 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 10.5 | 3.99s
+   line 5 E: vowels OK | words 0.034 | lively 27.3 | 2.12s
+[FS-A38] lines [1, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A38 12 1,4
+   line 0 E: vowels OK | words 0.0 | lively 20.4 | 2.16s
+   line 1 P: vowels [[5, 'قَمَر', ['dropped A*', 'A->U']]] | words 0.0 | lively 28.6 | 4.37s
+   line 2 P: vowels OK | words 0.104 | lively 17.9 | 4.48s
+   line 3 E: vowels OK | words 0.0 | lively 18.0 | 2.16s
+   line 4 P: vowels [[5, 'الصِّفْر', ['I->U (unclear)']]] | words 0.311 | lively 12.7 | 4.0s
+   line 5 E: vowels OK | words 0.034 | lively 27.3 | 2.12s
+[FS-A38] lines [1, 4] not clean yet -> stop
+[FS-A38] lines [1, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A38 fix

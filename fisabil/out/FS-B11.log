@@ -644,3 +644,26 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: إيه الصد ده؟ لا لا ده مش أنا
       phones: ʔ i s s d a l a ʔ l a ʔ d a m i ʃ a n
 TOTAL dur 16.71 s | lines with vowel issues: 1 | worst whisper 0.371
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 17289.15it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12267.86it/s]
+[0] E/Mariam: إيه ده؟! أنا بتكلم كده؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48429.64it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=19.8
+     take 2: bad=2 [('دَه', ['dropped A']), ('voice', ["voice drift 0.25-0.51 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.6
+     take 3: bad=2 [('أَنَا', ['dropped A']), ('voice', ["voice drift 0.16-0.51 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=31.2
+     take 4: bad=0 [] whisper=0.050 unheard=[] lively=18.8
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: إِيه دَه؟ أَنَا بَتْكَلِّم كِدَه؟
+      heard: ايه ده؟ انا بتكلم كده
+      phones: iː d a a n b a t k a l l i m k i d a
+TOTAL dur 16.63 s | lines with vowel issues: 0 | worst whisper 0.2
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35115.41it/s]
+l0 cut 0.39s flow=live nbad=0 pauses=0 | إيه@0.00 | ده؟!@0.26 | أنا@0.43 | بتكلم@0.79 | كده؟!@1.19
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | صوتك@0.28 | بجد@0.56 | اللي@1.10 | الناس@1.54 | بتسمعه@1.80 | كل@2.34 | يوم.@2.58
+l2 cut 0.08s flow=live nbad=0 pauses=0 | طب@0.00 | أنا@0.22 | بسمع@0.36 | إيه؟!@0.76
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | إنت@0.00 | بتسمع@0.42 | صوتك@0.92 | من@1.30 | جوه@1.50 | من@1.95 | خلال@2.21 | عضم@2.57 | راسك.@2.85
+l4 cut 0.21s flow=live nbad=0 pauses=0 | والعضم@0.00 | بيوصّل@0.63 | الصوت@1.07 | التخين@1.47 | أحسن@1.85 | فبتسمع@2.29 | نَفْسَك@2.98 | أتقل@3.34 | وأحلى.@3.78
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | الناس@0.16 | طول@0.44 | عمرها@0.58 | بتسمع@0.82 | صوتي@1.12 | ده@1.36 | ومحدش@1.61 | قالي؟!@2.29
+[FS/FS-B11] 19.08s 1144 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B11/FS-B11.mp4
