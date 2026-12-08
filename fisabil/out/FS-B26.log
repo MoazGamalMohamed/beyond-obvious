@@ -326,3 +326,87 @@ l2 cut 0.00s flow=tight nbad=1 pauses=0 | إيه@0.00 | ده؟!@0.20 | رجلي@
 l3 cut 0.57s flow=live nbad=0 pauses=0 | مخك@0.00 | بيحب@0.36 | الإيد@0.82 | والرجل@1.14 | اللي@1.60 | في@1.86 | نَفْس@2.01 | الناحية@2.33 | يتحركوا@2.85 | مع@3.41 | بعض.@3.57
 l4 cut 0.10s flow=live nbad=0 pauses=0 | والستة@0.00 | بتترسم@0.55 | عكس@1.17 | عقارب@1.59 | الساعة@2.05 | فرجلك@2.45 | بتمشي@2.91 | ورا@3.37 | إيدك!@3.53
 l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هجربها@0.16 | تاني@0.56 | المرة@0.88 | دي@1.26 | هتنجح!@1.46
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10273.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11837.66it/s]
+[2] E/Mariam: إيه ده؟! رجلي بتلف بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51217.81it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+     take 2: bad=1 [('بِتْلِفّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=0 [] whisper=0.217 unheard=[] lively=21.1
+     take 4: bad=2 [('بِتْلِفّ', ['I->E', 'extra vowel O']), ('voice', ["voice drift 0.18-0.43 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['رجلي'] lively=31.0
+     take 5: bad=2 [('بِتْلِفّ', ['extra vowel O']), ('voice', ["voice drift 0.18-0.51 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=21.8
+     take 6: bad=2 [('إِيه', ['dropped I']), ('voice', ["voice drift 0.18-0.42 s at 101 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=19.1
+     take 7: bad=1 [('voice', ["voice drift 0.22-0.50 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=21.0
+     take 8: bad=3 [('إِيه', ['dropped I']), ('بِتْلِفّ', ['extra vowel A']), ('voice', ["voice drift 0.17-0.37 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=21.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: إِيه دَه؟ رِجْلِي بِتْلِفّ بِالعَكْس!
+      heard: ايه ده؟ رجلي بتلف بالعكس
+      phones: iː d a r ɪ ɡ l iː b ə t j ə f a b l a k s
+TOTAL dur 16.99 s | lines with vowel issues: 0 | worst whisper 0.114
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37065.13it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لف@0.00 | رجلك@0.21 | اليمين@0.53 | في@0.87 | دواير@0.99 | زي@1.43 | الساعة!@1.65
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ودلوقتي@0.00 | بإيدك@0.50 | اليمين@0.84 | ارسم@1.24 | ستة@1.62 | في@1.94 | الهوا!@2.02
+l2 cut 0.28s flow=live nbad=1 pauses=0 | إيه@0.00 | ده؟!@0.28 | رجلي@0.51 | بتلف@0.95 | بالعكس!@1.23
+l3 cut 0.57s flow=live nbad=0 pauses=0 | مخك@0.00 | بيحب@0.36 | الإيد@0.82 | والرجل@1.14 | اللي@1.60 | في@1.86 | نَفْس@2.01 | الناحية@2.33 | يتحركوا@2.85 | مع@3.41 | بعض.@3.57
+l4 cut 0.10s flow=live nbad=0 pauses=0 | والستة@0.00 | بتترسم@0.55 | عكس@1.17 | عقارب@1.59 | الساعة@2.05 | فرجلك@2.45 | بتمشي@2.91 | ورا@3.37 | إيدك!@3.53
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هجربها@0.16 | تاني@0.56 | المرة@0.88 | دي@1.26 | هتنجح!@1.46
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11632.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11346.96it/s]
+[2] E/Mariam: إيه ده؟! رجلي بتلف بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53698.44it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.18-0.43 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=18.5
+     take 2: bad=2 [('بِتْلِفّ', ['extra vowel E']), ('voice', ["voice drift 0.18-0.48 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=22.5
+     take 3: bad=1 [('voice', ["voice drift 0.21-0.49 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=26.4
+     take 4: bad=1 [('voice', ["voice drift 0.23-0.49 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.9
+     take 5: bad=3 [('إِيه', ['dropped I']), ('بِتْلِفّ', ['extra vowel E']), ('voice', ["voice drift 0.21-0.49 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=19.1
+     take 6: bad=1 [('voice', ["voice drift 0.21-0.46 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=21.7
+     take 7: bad=2 [('بِتْلِفّ', ['extra vowel E']), ('voice', ["voice drift 0.20-0.44 s at 99 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=23.1
+     take 8: bad=2 [('بِتْلِفّ', ['I->A (unclear)', 'extra vowel A']), ('voice', ["voice drift 0.60-1.86 s at 131 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.043 unheard=[] lively=31.9
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.23-0.49 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: إِيه دَه؟ رجلي بتلف بالعكس!
+      heard: إيه ده؟ رجلي بتلف بالعكس
+      phones: ɪ d a r ɪ ɡ l ɪ v ɪ t l ɪ s ə b ɪ l a k s
+TOTAL dur 16.99 s | lines with vowel issues: 1 | worst whisper 0.114
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13055.71it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11250.96it/s]
+[2] E/Mariam: إيه ده؟! رجلي بتلف بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47844.63it/s]
+     take 1: bad=2 [('دَه', ['extra vowel e']), ('بِتْلِفّ', ['extra vowel I'])] whisper=0.448 unheard=['رجلي'] lively=22.6
+     take 2: bad=2 [('بِتْلِفّ', ['extra vowel O']), ('voice', ["voice drift 0.21-0.54 s at 101 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=23.7
+     take 3: bad=0 [] whisper=0.304 unheard=[] lively=17.9
+     take 4: bad=2 [('بِتْلِفّ', ['extra vowel O']), ('voice', ["voice drift 0.25-0.49 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=24.4
+     take 5: bad=1 [('voice', ["voice drift 0.17-0.41 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=19.9
+     take 6: bad=1 [('بِتْلِفّ', ['extra vowel e'])] whisper=0.000 unheard=[] lively=17.7
+     take 7: bad=3 [('إِيه', ['dropped I']), ('دَه', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.18-0.47 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=[] lively=23.5
+     take 8: bad=1 [('إِيه', ['dropped I'])] whisper=0.043 unheard=[] lively=13.3
+   => BEST bad=0 [] whisper=0.304 (8 takes)  <-- CHECK
+      say: إيه ده؟ رِجْلِي بِتْلِفّ بالعكس!
+      heard: رجلي بتلف بالعكس
+      phones: eː d ə r ɪ ɡ l ɪ b ɪ t l ɪ s ə b ə l a k s
+TOTAL dur 16.93 s | lines with vowel issues: 0 | worst whisper 0.304
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12430.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11282.72it/s]
+[2] E/Mariam: إيه ده؟! رجلي بتلف بالعكس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35948.75it/s]
+     take 1: bad=1 [('بِتْلِفّ', ['extra vowel A'])] whisper=0.348 unheard=[] lively=20.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=13.1
+     take 3: bad=0 [] whisper=0.304 unheard=[] lively=22.9
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=21.0
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: إِيه دَه؟ رِجْلِي بتلف بِالعَكْس!
+      heard: إيه ده؟ رجلي بتلف بالعكس
+      phones: iː d ɛ r eː ɡ iː b ə t l ɪ f ə b ə l a k s
+TOTAL dur 16.99 s | lines with vowel issues: 0 | worst whisper 0.114
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42520.68it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لف@0.00 | رجلك@0.21 | اليمين@0.53 | في@0.87 | دواير@0.99 | زي@1.43 | الساعة!@1.65
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ودلوقتي@0.00 | بإيدك@0.50 | اليمين@0.84 | ارسم@1.24 | ستة@1.62 | في@1.94 | الهوا!@2.02
+l2 cut 0.29s flow=live nbad=0 pauses=0 | إيه@0.00 | ده؟!@0.22 | رجلي@0.52 | بتلف@0.94 | بالعكس!@1.20
+l3 cut 0.57s flow=live nbad=0 pauses=0 | مخك@0.00 | بيحب@0.36 | الإيد@0.82 | والرجل@1.14 | اللي@1.60 | في@1.86 | نَفْس@2.01 | الناحية@2.33 | يتحركوا@2.85 | مع@3.41 | بعض.@3.57
+l4 cut 0.10s flow=live nbad=0 pauses=0 | والستة@0.00 | بتترسم@0.55 | عكس@1.17 | عقارب@1.59 | الساعة@2.05 | فرجلك@2.45 | بتمشي@2.91 | ورا@3.37 | إيدك!@3.53
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | هجربها@0.16 | تاني@0.56 | المرة@0.88 | دي@1.26 | هتنجح!@1.46
+[FS/FS-B26] 19.47s 1168 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/FS-B26.mp4
