@@ -10,7 +10,7 @@ EP = dict(code="FS-A28", kind="لو", title="لو المشتري مكان الق
           music=_m, credit=_c, lines=lines(
     ("E", "لو المشتري مكان القمر… منظر يجنن!"),
     ("P", "هيبان في السما كبير أوي… زي كفك!"),
-    ("E", "يا سلام! هصوره كل ليلة."),
+    ("E", "يا سلام! هصوره على طول."),
     ("P", "بس جاذبيته هتشد البحر لفوق… أعلى من العمارات!"),
     ("E", "يعني البحر هيزورنا في البيت؟"),
     ("P", "أيوه… مرتين كل يوم، ومن غير ميعاد!"),
@@ -24,7 +24,7 @@ BEATS = [
          props=[P("1fa90", w=0, x=800, y=520, size=320, anim="spin")]),
     dict(shot="scene", bg="night", who="P", props=[P("1fa90", w="هيبان", x=560, y=520, size=460, anim="grow"),
          P("1f590_fe0f", w="كف", x=780, y=860, size=230, anim="pop")], labels=[("كف إيدك!", "كف", 300, 880)]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("كل ليلة!", "ليلة"),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("على طول!", "طول"),
          props=[P("1f4f8", w="هصوره", x=820, y=560, size=210, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f30a", w="البحر", x=400, y=760, size=360, anim="grow"),
          P("1f3e2", w="العمارات", x=780, y=760, size=230, anim="pop")], arrow=("لفوق", 420, 430, 420, 760), kick="أعلى"),
