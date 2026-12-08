@@ -281,3 +281,73 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وفي تجربة الناس اتضايقوا اكتر لما عرفوا انه صوت صبورة
       phones: w i f iː t a ɡ r o b a e n n e s u d oɪ u a k t a r l e m m aː e r f uː e n n u s uː ts a b uː r a
 TOTAL dur 17.83 s | lines with vowel issues: 2 | worst whisper 0.367
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7598.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7553.43it/s]
+[0] E/Mariam: إيه ده؟! حد بيخربش على السبورة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43818.77it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.21-0.45 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.329 unheard=[] lively=29.6
+     take 2: bad=1 [('voice', ["voice drift 0.20-0.50 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.107 unheard=[] lively=23.8
+     take 3: bad=1 [('voice', ["voice drift 0.20-0.46 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.286 unheard=[] lively=18.7
+     take 4: bad=2 [('حَدّ', ['extra vowel I']), ('voice', ["voice drift 0.18-0.42 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 unheard=[] lively=19.3
+     take 5: bad=3 [('حَدّ', ['extra vowel I']), ('بِيْخَرْبِش', ['dropped I', 'extra vowel A where the script has a sukun']), ('voice', ["voice drift 0.18-0.52 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.071 unheard=[] lively=30.4
+     take 6: bad=2 [('بِيْخَرْبِش', ['dropped I']), ('voice', ["voice drift 0.18-0.49 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.071 unheard=[] lively=26.9
+     take 7: bad=1 [('voice', ["voice drift 0.21-0.47 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=14.7
+     take 8: bad=1 [('voice', ["voice drift 0.21-0.51 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 unheard=[] lively=15.0
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.20-0.50 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.107 (8 takes)  <-- CHECK
+      say: إِيه دَه؟ حَدّ بِيْخَرْبِش عَلَى السَّبُّورَة!
+      heard: إيه دا؟ حدا بيخربش على الصبورة
+      phones: i d a ħ a d a b i x a r b i ʃ a l s t a b uː r a
+[1] P/Mohammed: ودنِك بتعلّي الصوت ده بالذات!
+     take 1: bad=0 [] whisper=0.210 unheard=['ودنك'] lively=10.7
+     take 2: bad=0 [] whisper=0.038 unheard=[] lively=11.7
+     take 3: bad=1 [('وِدْنِك', ['I->E', 'extra vowel A'])] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=0 [] whisper=0.210 unheard=['بتعلي'] lively=15.2
+     take 5: bad=0 [] whisper=0.210 unheard=['ودنك'] lively=11.3
+     take 6: bad=1 [('وِدْنِك', ['extra vowel E'])] whisper=0.229 unheard=['ودنك'] lively=12.7
+     take 7: bad=0 [] whisper=0.038 unheard=[] lively=11.9
+   => BEST bad=0 [] whisper=0.038 (7 takes)
+      say: وِدْنِك بتعلي الصُّوت دَه بِالذَّات!
+      heard: وادنك بتعلي الصوت ده بالذات
+      phones: w i d n ɪ k b ə t a ŋ d ʊ s uː d ɛ ɾ b i z ɛ t
+[2] P/Mohammed: ده زي الصريخ… فمخِك بيحس بخطر!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=12.4
+     take 2: bad=2 [('الصَّرِيخ', ['dropped A*']), ('بِخَطَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.0
+     take 3: bad=1 [('فَمُخِّك', ['dropped I'])] whisper=0.000 unheard=[] lively=11.4
+     take 4: bad=0 [] whisper=0.037 unheard=[] lively=14.0
+   => BEST bad=0 [] whisper=0.037 (4 takes)
+      say: دَه زَيّ الصَّرِيخ، فمخك بيحس بخطر!
+      heard: ده زي الصريخ فموخك بيحس بخطر
+      phones: d a z aɪ j s a r iː x f ɛ m ʊ x ɪ ɡ b i h ɛ s s ʊ p x a t ɔ r
+[4] P/Mohammed: وفي تجربة… مجرد اسم السبورة خلّى الصوت أوحش!
+     take 1: bad=0 [] whisper=0.024 unheard=[] lively=12.1
+     take 2: bad=1 [('السَّبُّورَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.1
+     take 3: bad=1 [('السَّبُّورَة', ['article il- not said (ال dropped)'])] whisper=0.049 unheard=[] lively=13.9
+     take 4: bad=0 [] whisper=0.049 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.049 (4 takes)
+      say: وِفِي تَجْرُبَة، مُجَرَّد اسم السَّبُّورَة خلى الصُّوت أَوْحَش!
+      heard: وفي تجربة مجرد اسم الصبورة خل الصوت أوحش
+      phones: w y f iː t a ɡ r oː b ə m ʊ ɡ ɔ r r ɔ d ɪ s m ɪ s s a b oː r a x a l l a s uː t aʊ x a ʃ
+TOTAL dur 14.58 s | lines with vowel issues: 1 | worst whisper 0.107
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8205.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7225.72it/s]
+[0] E/Mariam: إيه ده؟! حد بيخربش على السبورة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32147.81it/s]
+     take 1: bad=0 [] whisper=0.071 unheard=[] lively=15.1
+     take 2: bad=1 [('voice', ["voice drift 0.19-0.48 s at 101 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 unheard=[] lively=19.8
+     take 3: bad=1 [('voice', ["voice drift 0.21-0.51 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.036 unheard=[] lively=14.6
+     take 4: bad=1 [('دَه', ['dropped A'])] whisper=0.036 unheard=[] lively=22.9
+     take 5: bad=0 [] whisper=0.036 unheard=[] lively=19.3
+   => BEST bad=0 [] whisper=0.036 (5 takes)
+      say: إِيه ده؟ حد بِيْخَرْبِش عَلَى السَّبُّورَة!
+      heard: إيه ده؟ حد بيخربش على الصبورة
+      phones: ʔ i d a ħ a d b i x a r b e ʃ a l a s s a b uː r a
+TOTAL dur 14.58 s | lines with vowel issues: 0 | worst whisper 0.049
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25742.73it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | إيه@0.00 | ده؟!@0.24 | حد@0.55 | بيخربش@0.89 | على@1.33 | السبورة!@1.47
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ودنِك@0.00 | بتعلّي@0.42 | الصوت@0.78 | ده@1.14 | بالذات!@1.36
+l2 cut 0.04s flow=live nbad=0 pauses=0 | ده@0.00 | زي@0.18 | الصريخ@0.30 | فمخِك@0.76 | بيحس@1.26 | بخطر!@1.56
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مخي@0.32 | فاكر@0.68 | إنها@1.02 | صرخة؟@1.38
+l4 cut 0.17s flow=live nbad=0 pauses=0 | وفي@0.00 | تجربة@0.30 | مجرد@0.73 | اسم@1.31 | السبورة@1.53 | خلّى@2.05 | الصوت@2.33 | أوحش!@2.59
+l5 cut 0.10s flow=live nbad=0 pauses=0 | خلاص@0.00 | أنا@0.42 | هسد@0.70 | ودني@0.98 | وأنا@1.18 | في@1.34 | الفصل!@1.44
