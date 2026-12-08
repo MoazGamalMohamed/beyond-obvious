@@ -58,10 +58,11 @@ def full_check(wav, targets, strict, hard, cons, breaks, voice):
         nbad = len(rep)
     if os.environ.get("FS_SHADDA", "1") != "0":                  # held doubled consonants vs moaz's reading
         e = NREF._load()["by_tg"].get(tuple(targets))
-        if e and not e.get("recovered"):
+        his = (e.get("timing") if "timing" in e else os.path.join(NREF.HERE, e["file"])) if e else None
+        if e and not e.get("recovered") and (isinstance(his, dict) or os.path.exists(his)):
             import eg_timing as TM
             byw = {wi: (w, list(y)) for wi, w, y in rep}
-            for wi, w, why, r, h in TM.compare(wav, None, targets, os.path.join(NREF.HERE, e["file"]), e["words"]):
+            for wi, w, why, r, h in TM.compare(wav, None, targets, his, e["words"]):
                 byw.setdefault(wi, (w, []))[1].append(f"{why} ({r} vs moaz {h})")
             rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
             nbad = len(rep)
