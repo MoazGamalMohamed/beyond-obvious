@@ -224,3 +224,70 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: اسحبي رجلك بالراحة لو شديتي بسرعة هتحتاجي قوة تشيل عربية
       phones: e s h a b i r i ɡ l i ɡ b r r oː x a l aʊ ʃ a d iː t iː p s u r aː h a d ɛ t e ɡ i q uː a t i ʃ iː l aː r a b iː j a
 TOTAL dur 18.13 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8690.70it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7392.49it/s]
+[3] E/Mariam: طب يبقى أشد رجلي وأطلع بسرعة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25969.41it/s]
+     take 1: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('بِسُرْعَة', ['I->A (unclear)'])] whisper=0.143 unheard=[] lively=13.6
+     take 2: bad=1 [('أَشِدّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=22.4
+     take 3: bad=3 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('أَشِدّ', ['extra vowel A']), ('voice', ["voice drift 1.66-1.90 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=18.0
+     take 4: bad=1 [('أَشِدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=21.2
+     take 5: bad=1 [('أَشِدّ', ['extra vowel I'])] whisper=0.036 unheard=[] lively=20.3
+     take 6: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('أَشِدّ', ['dropped I'])] whisper=0.036 unheard=[] lively=18.7
+     take 7: bad=1 [('أَشِدّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=24.6
+     take 8: bad=0 [] whisper=0.036 unheard=[] lively=18.9
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: طب يبقى أَشِدّ رِجْلِي وَأَطْلَع بسرعة!
+      heard: طب يبقى شد رجلي وأطلع بسرعة
+      phones: d a b j b ɛ ʃ ɪ n d ə r ɪ ɡ l iː w ɔ a t l a p s ʊ r a
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي بسرعة هتحتاجي قوة تشيل عربية!
+     take 1: bad=3 [('بِسُرْعَة', ['I->U (unclear)', 'extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['A->I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=13.3
+     take 2: bad=2 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=15.3
+     take 3: bad=2 [('شَدِّيتِي', ['A->I']), ('بِسُرْعَة', ['extra vowel A where the script has a sukun'])] whisper=0.036 unheard=[] lively=13.0
+     take 4: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('تِشِيل', ['I->A (unclear)'])] whisper=0.109 unheard=[] lively=13.0
+     take 5: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*', 'I->U (unclear)'])] whisper=0.127 unheard=[] lively=12.1
+     take 6: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.018 unheard=[] lively=14.8
+     take 7: bad=5 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)']), ('تِشِيل', ['I->A (unclear)']), ('عَرَبِيَّة', ['dropped A*', 'I->U (unclear)'])] whisper=0.036 unheard=[] lively=12.9
+     take 8: bad=4 [('شَدِّيتِي', ['dropped A']), ('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.036 unheard=[] lively=15.1
+   => BEST bad=2 [(5, 'بِسُرْعَة', ['extra vowel A where the script has a sukun']), (7, 'قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لَو شَدِّيتِي بسرعة هتحتاجي قوة تِشِيل عَرَبِيَّة!
+      heard: اسحب رجلك بالراحة لو شديتي بسرعة هتحتاجي قوة تشيل عربية
+      phones: s h a b i r i ɡ l i ɡ b r r o x a l aʊ ʃ e d i t i p s oː r a h a t e h t e ɡ i q oː a t i ʃ iː l a a r o b eː j o
+TOTAL dur 17.97 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10647.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6888.83it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي بسرعة هتحتاجي قوة تشيل عربية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30177.92it/s]
+     take 1: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.1
+     take 2: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.073 unheard=[] lively=14.6
+     take 3: bad=3 [('شَدِّيتِي', ['A->I']), ('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 unheard=[] lively=16.8
+     take 4: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=14.1
+     take 5: bad=2 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.0
+     take 6: bad=2 [('شَدِّيتِي', ['A->I']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=13.6
+     take 7: bad=2 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*'])] whisper=0.000 unheard=[] lively=16.6
+     take 8: bad=4 [('شَدِّيتِي', ['A->I']), ('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=14.2
+   => BEST bad=2 [(5, 'بِسُرْعَة', ['extra vowel A where the script has a sukun']), (6, 'هَتِحْتَاجِي', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لَو شَدِّيتِي بسرعة هَتِحْتَاجِي ءُوَّة تشيل عَرَبِيَّة!
+      heard: اسحبي رجلك بالراحة لو شديتي بسرعة هتحتاجي قوة تشيل عربية
+      phones: ɪ s h a b iː r i ɡ l ɪ ɡ ɡ r r r oː x a l aʊ ʃ a d d iː t iː p s ʊ r aː h ɛ t h t h e ɡ iː oː w ɛ t i ʃ iː l a r ɔ b əɪ
+TOTAL dur 18.29 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7858.78it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7435.81it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي بسرعة هتحتاجي قوة تشيل عربية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44686.41it/s]
+     take 1: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['تشيل'] lively=14.2
+     take 2: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=13.5
+     take 3: bad=3 [('شَدِّيتِي', ['dropped A']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=12.7
+     take 4: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.018 unheard=[] lively=13.1
+     take 5: bad=4 [('شَدِّيتِي', ['A->I']), ('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('هَتِحْتَاجِي', ['dropped I*']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=14.5
+     take 6: bad=2 [('بِسُرْعَة', ['I->U (unclear)', 'extra vowel A where the script has a sukun']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 unheard=[] lively=17.7
+     take 7: bad=3 [('بِسُرْعَة', ['extra vowel A where the script has a sukun']), ('قُوَّة', ['MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.018 unheard=[] lively=15.2
+     take 8: bad=2 [('شَدِّيتِي', ['A->I']), ('بِسُرْعَة', ['extra vowel A where the script has a sukun'])] whisper=0.018 unheard=[] lively=14.5
+   => BEST bad=2 [(5, 'بِسُرْعَة', ['I->U (unclear)', 'extra vowel A where the script has a sukun']), (7, 'قُوَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.054 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لَو شديتي بِسُرْعَة هَتِحْتَاجِي قُوَّة تشيل عَرَبِيَّة!
+      heard: اسحبي رجلك بالروحة لو شدتي بسرعة هتحتاجي قوة شيل عربية
+      phones: i s ħ a b i r i ɡ l i ɡ b a r o h a l aʊ ʃ e d i t i b u s u r aː h a t e ħ t a ɡ i q uː w a tʃ iː l a r ɑ b iː
+TOTAL dur 18.39 s | lines with vowel issues: 1 | worst whisper 0.208
