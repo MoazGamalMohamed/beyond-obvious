@@ -56,7 +56,9 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-08 | «وتطول وتطول» (A07) sounded like a third speaker: Mohammed rose to 188 Hz (1.72x his normal) for 0.56 s, into the woman's range | a man's phrase at >= 1.65x his pitch for >= 0.3 s fails the take (only A07 L2 among 522 December phrases; B42 L2 in January) | `eg_voiceid.MALE_HIGH (vid2), every take + shipped audio` |
 | 2026-12-08 | pauses inside a sentence (between words): a … was voiced as a full stop | … is now a comma for the voice and a comma-sized beat in the pause audit; once moaz has read the line, his own pauses decide where the voice may pause | `fisabil_tts.build_input, fs_words.script_beats, native_ref.beats/tts_breaks` |
 | 2026-12-08 | «نَفْسَها» heard n e f ɛ s e: the inserted vowel was only checked on minimal-pair words | a clear vowel inside any word between two consonants the script joins with a sukun fails (also catches the MSA-like waḥeda in A08); a flag that moaz's own reading of the line also gets is waived | `eg_vowels._sukun_rule, native_ref.waive` |
-| 2026-12-08 | lines whose meaning moaz had to explain while reading, or read with other words (his recording, heard through the Whisper transcript) | A09 «فتح عينه» -> «فاق»; A11 «بسرعة مِيَّة» -> «بسرعة مِيَّة كيلو متر» (his words; مية alone can be heard as water); A20 «خُمس وزن البشر» (he read 'five times') -> «عشرين في المِيَّة من وزن البشر» (Schultheiss et al. 2022, PNAS); A21 «هيخبط زي القرصة» -> «هتحس بيه زي القرصة بس»; B18 «ده نَفَس طويل» -> «ده صبور أوي»; A33 «راجعة أنام على الأرض» -> «راجعة على الأرض» (his words); A34 «هيعلى» -> «هيعَلّيها» (his last take); A36 «اتنين بس؟!» -> «مرتين بس؟!» (his last take) | `eps/FS_*.py; a reworded line is held to the same words in his other lines (native_ref.waive, native_ref.uncovered)` |
+| 2026-12-08 | lines whose meaning moaz had to explain while reading, or read with other words (his recording, heard through the Whisper transcript) | A09 «فتح عينه» -> «فاق»; A11 «بسرعة مِيَّة» -> «بسرعة مِيَّة في الساعة» (he added the unit; مية alone can be heard as water; «كيلو متر» is written كم by the listener); A20 «خُمس وزن البشر» (he read 'five times') -> «عشرين في المِيَّة من وزن البشر» (Schultheiss et al. 2022, PNAS); A21 «هيخبط زي القرصة» -> «هتحس بيه زي القرصة بس»; B18 «ده نَفَس طويل» -> «ده صبور أوي»; A33 «راجعة أنام على الأرض» -> «راجعة على الأرض» (his words); A34 «هيعلى» -> «هيعَلّيها» (his last take); A36 «اتنين بس؟!» -> «مرتين بس؟!» (his last take) | `eps/FS_*.py; a reworded line is held to the same words in his other lines (native_ref.waive, native_ref.uncovered)` |
+| 2026-12-08 | «حبّاية» (B07) said with one b: the phoneme listener writes one b for a geminate, so shadda was never checked | every doubled consonant is TIMED against moaz's reading of the same line (forced alignment, rate-free ratio); a doubled consonant held < 0.45 of his fails the take and the shipped audio; the voice gets a doubled-letter spelling (حَبْبَايَة) when it keeps dropping it. Found the same in A12 وصحّوني, A16 حبّاية, B09 وشّي, B10 مخّي, B21 الدبّور | `eg_timing, native_ref.compare (nref2), fisabil_tts.full_check, eg_lexicon.ALTS` |
+| 2026-12-08 | «واحدة» (A08, B08) heard with a short a by moaz | long vowels are timed against his reading too, but the measure cannot yet separate long from short a on single words (calibration on his own reading: long/short 1.67x on average, but single words overlap): reported, not gated | `eg_timing (info only)` |
 
 ## moaz's own corrections (25 words, never overridden)
 
@@ -126,10 +128,17 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 | بكتيريا | بَكْتِرْيَا | tashkeel |
 | تخسري | تِخْصْرِي / تخصري | tashkeel |
 | تضلم | تِيضْلَم / تْ اِضْلَم | tashkeel |
+| حباية | حَبْبَايَة / حَبْبَايِت | tashkeel |
 | دقايق | دَآيِئ / دَأَايِأ | tashkeel |
 | سانتي | صَنْتِي / صَنْتِى | tashkeel |
+| مخي | مُخْخِي | tashkeel |
 | مَيَّة | مية / ميه / مَيْيَة | alt0 |
 | هتضلم | هَتِيضْلَم / هَتْ اِضْلَم | tashkeel |
+| والحباية | وِالحَبْبَايَة | tashkeel |
+| والدبور | وِالدَّبْبُور | tashkeel |
+| وشي | وِشْشِي | tashkeel |
+| وصحوني | وِصَحْحُونِي | tashkeel |
+| وصحّوني | وِصَحْحُونِي | tashkeel |
 
 ## Words that must always carry tashkeel (two meanings)
 
