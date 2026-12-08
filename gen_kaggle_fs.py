@@ -234,6 +234,7 @@ def harvest(user, slug, sh, nonce):
     if os.path.exists(sp):
         summ = json.load(open(sp))
         log(slug, "GPU:", summ.get("gpu"), "torch", summ.get("torch"), "error:", summ.get("error"))
+        log(slug, "listeners on:", summ.get("listen_device"))
     if summ.get("nonce") not in (None, nonce):
         log("ERROR:", slug, "output belongs to another version"); return [], summ
     done = []
@@ -253,6 +254,10 @@ def harvest(user, slug, sh, nonce):
             done.append(c)
     for f in glob.glob(os.path.join(dl, "logs", "*.txt")):
         shutil.copy(f, os.path.join(FS, "out", os.path.basename(f).replace(".txt", ".gpu.txt")))
+    for f in glob.glob(os.path.join(dl, "*.log")):        # the GPU-listener probe's own output, every harvest
+        probe = [ln for ln in open(f, errors="replace").read().splitlines() if "probe" in ln or "Error" in ln][-20:]
+        if probe:
+            log("----- probe lines of", os.path.basename(f), "-----"); log("\n".join(x[:400] for x in probe))
     if summ.get("error"):
         for f in glob.glob(os.path.join(dl, "*.log")):
             log("----- tail of", os.path.basename(f), "-----"); log(open(f, errors="replace").read()[-4000:])
