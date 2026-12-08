@@ -6,7 +6,8 @@ native/index.json (built by fs_native_ref.py ingest) holds, per script line he r
 (native/<code>/L<i>.flac), the words with their times, the phonemes the SAME listener hears in his voice
 (wav2vec2 espeak), the pause after every word, and the flags the vowel checker raises on HIS reading.
 
-Uses (all keyed by the exact line text, so a reworded line simply has no reference):
+Uses (keyed by the exact line text; a line reworded after his reading falls back to the same WORDS in his other
+lines: waive() and uncovered()):
   * waive(words_diac, wi, why)   a flag the checker also raises on moaz's reading of this word is how a native
                                  says it (or a listener artifact on both voices) -> not an error.
   * beats(text, words)           pauses follow HIS reading: no pause where he runs the words together, a pause
@@ -35,13 +36,41 @@ _IDX = {}
 GATING = set()
 
 
+_HARAKAT = re.compile("[\u064B-\u0652\u0670\u0640]")
+
+
+def plain(w):
+    """a word reduced to its letters (no tashkeel, no punctuation, alef/ya/ta-marbuta folded): the key under which
+    a word he read in one line counts for the same word in any other line."""
+    w = _HARAKAT.sub("", w)
+    w = re.sub("[أإآٱ]", "ا", w).replace("ى", "ي").replace("ة", "ه")
+    return re.sub(r"[^\u0621-\u064A]", "", w)
+
+
 def _load():
     st = os.stat(INDEX).st_mtime_ns if os.path.exists(INDEX) else 0
     if _IDX.get("mt") != st:
         d = json.load(open(INDEX, encoding="utf-8")) if st else {"lines": {}}
+        by_word, seen = {}, set()
+        for e in d["lines"].values():
+            tg = e.get("targets", [])
+            for wi, w in enumerate(tg):
+                s = by_word.setdefault(w, {"n": 0, "kinds": {}})
+                s["n"] += 1
+                for k in {_kind(f[1]) for f in e.get("flags", []) if f[0] == wi}:
+                    s["kinds"][k] = s["kinds"].get(k, 0) + 1
+            seen |= {plain(w) for w in e["text"].split()} - {""}
         _IDX.update(mt=st, d=d, by_text={e["text"]: e for e in d["lines"].values()},
-                    by_tg={tuple(e.get("targets", [])): e for e in d["lines"].values()})
+                    by_tg={tuple(e.get("targets", [])): e for e in d["lines"].values()},
+                    by_word=by_word, seen=seen)
     return _IDX
+
+
+def uncovered(text):
+    """the words of a line moaz has not read in ANY line ([] = every word of it is in his reading). moaz: "refer to
+    this for all words" - a reworded line is covered word by word by the lines he did read."""
+    seen = _load()["seen"]
+    return [w for w in text.split() if plain(w) and plain(w) not in seen]
 
 
 def entry(text):
@@ -62,11 +91,15 @@ def _kind(why):
 
 
 def waive(words_diac, wi, why):
-    """True when the vowel checker raises the same kind of flag on the same word in moaz's reading of the line."""
-    e = _load()["by_tg"].get(tuple(words_diac))
-    if not e:
-        return False
-    return any(f[0] == wi and _kind(f[1]) == _kind(why) for f in e.get("flags", []))
+    """True when the vowel checker raises the same kind of flag on the same word in moaz's reading of the line.
+    For a line he did not read (reworded later), the same word in his other lines decides: waived when he gets
+    the same flag on it in at least half of his readings of that word (how he says the word, not a one-off)."""
+    d = _load()
+    e = d["by_tg"].get(tuple(words_diac))
+    if e:
+        return any(f[0] == wi and _kind(f[1]) == _kind(why) for f in e.get("flags", []))
+    s = d["by_word"].get(words_diac[wi]) if wi < len(words_diac) else None
+    return bool(s) and 2 * s["kinds"].get(_kind(why), 0) >= s["n"]
 
 
 def pauses(text):
