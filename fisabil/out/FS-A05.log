@@ -782,3 +782,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: لا ميت البحر بتزود العطش مش بتشيله
       phones: l a m a j e t a l b a x r b i d z a u d ə l a t o ʃ m i ʒ b i tʃ iː l u
 TOTAL dur 16.76 s | lines with vowel issues: 1 | worst whisper 0.083
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5024.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 417/527 [00:00<00:00, 4169.15it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4851.80it/s]
+[1] P/Mohammed: لأ! كده هتعطشي أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16896.77it/s]
+     take 1: bad=1 [('هَتِعْطَشِي', ['I->A (unclear)'])] whisper=0.317 unheard=[] lively=16.0
+     take 2: bad=3 [('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['dropped A*', 'I->A (unclear)', 'dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.372 unheard=['هتعطشي'] lively=11.5
+     take 3: bad=1 [('هَتِعْطَشِي', ['I->A (unclear)'])] whisper=0.261 unheard=[] lively=18.2
+     take 4: bad=4 [('لَأ', ['dropped A']), ('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['dropped A*', 'dropped I*', 'said light (0.96 x plain a, needs <= 0.92): heavy letter not heard']), ('أَكْتَر', ['dropped A*'])] whisper=0.317 unheard=[] lively=11.3
+     take 5: bad=2 [('هَتِعْطَشِي', ['dropped A*', 'dropped I*']), ('أَكْتَر', ['dropped A*'])] whisper=0.056 unheard=[] lively=12.6
+     take 6: bad=2 [('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['I->A (unclear)'])] whisper=0.056 unheard=[] lively=32.8
+     take 7: bad=2 [('كِدَه', ['dropped I']), ('هَتِعْطَشِي', ['I->A (unclear)', 'dropped A*'])] whisper=0.056 unheard=[] lively=12.9
+     take 8: bad=2 [('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['I->A (unclear)', 'dropped A*'])] whisper=0.056 unheard=[] lively=15.4
+   => BEST bad=1 [(2, 'هَتِعْطَشِي', ['I->A (unclear)'])] whisper=0.261 (8 takes)  <-- CHECK
+      say: لأ! كِدَه هَتِعْطَشِي أَكْتَر!
+      heard: لا كده هتعطاش أكتر
+      phones: l a k i d a h ɑ t a t ɑ ʃ i ʔ a k t a r
+TOTAL dur 15.58 s | lines with vowel issues: 1 | worst whisper 0.261
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5189.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 422/527 [00:00<00:00, 4202.51it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4861.07it/s]
+[1] P/Mohammed: لأ! كده هتعطشي أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14332.10it/s]
+     take 1: bad=1 [('هَتِعْطَشِي', ['I->A (unclear)'])] whisper=0.261 unheard=[] lively=12.7
+     take 2: bad=2 [('هَتِعْطَشِي', ['dropped I*']), ('أَكْتَر', ['A->U'])] whisper=0.261 unheard=[] lively=15.8
+     take 3: bad=2 [('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['dropped I*'])] whisper=0.317 unheard=[] lively=15.4
+     take 4: bad=3 [('كِدَه', ['dropped I']), ('هَتِعْطَشِي', ['dropped A*', 'dropped I*', 'said light (1.11 x plain a, needs <= 0.92): heavy letter not heard']), ('أَكْتَر', ['dropped A*'])] whisper=0.317 unheard=[] lively=13.3
+     take 5: bad=2 [('هَتِعْطَشِي', ['I->A (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.261 unheard=[] lively=18.2
+     take 6: bad=3 [('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['I->A (unclear)', 'dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.222 unheard=[] lively=17.6
+     take 7: bad=1 [('هَتِعْطَشِي', ['I->O (unclear)', 'A->U', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.111 unheard=[] lively=16.0
+     take 8: bad=1 [('هَتِعْطَشِي', ['I->A (unclear)'])] whisper=0.056 unheard=[] lively=13.8
+   => BEST bad=1 [(2, 'هَتِعْطَشِي', ['I->O (unclear)', 'A->U', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.111 (8 takes)  <-- CHECK
+      say: لأ! كِدَه هتعطشي أكتر!
+      heard: لا كده هتعطي شي اكتر
+      phones: n ɛ k ɪ d ə h a t ɔ t ʊ ʃ j ɔ k t ə r
+TOTAL dur 15.61 s | lines with vowel issues: 1 | worst whisper 0.111
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5065.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 390/527 [00:00<00:00, 3897.33it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4930.18it/s]
+[1] P/Mohammed: لأ! كده هتعطشي أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11641.16it/s]
+     take 1: bad=3 [('كِدَه', ['A->U']), ('هَتِعْطَشِي', ['I->A (unclear)']), ('أَكْتَر', ['A->U'])] whisper=0.261 unheard=[] lively=14.0
+     take 2: bad=3 [('كِدَه', ['dropped I', 'dropped A']), ('هَتِعْطَشِي', ['dropped A*', 'I->U (unclear)', 'dropped A*']), ('أَكْتَر', ['dropped A*'])] whisper=0.317 unheard=[] lively=14.9
+     take 3: bad=2 [('هَتِعْطَشِي', ['I->A (unclear)', 'dropped A*']), ('أَكْتَر', ['A->U'])] whisper=0.261 unheard=[] lively=30.7
+     take 4: bad=3 [('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['I->A (unclear)', 'dropped A*', 'said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('أَكْتَر', ['dropped A*'])] whisper=0.261 unheard=[] lively=19.9
+     take 5: bad=2 [('هَتِعْطَشِي', ['dropped I*']), ('أَكْتَر', ['dropped A*'])] whisper=0.056 unheard=[] lively=18.4
+     take 6: bad=2 [('كِدَه', ['dropped I', 'dropped A']), ('هَتِعْطَشِي', ['I->U (unclear)', 'dropped A*'])] whisper=0.056 unheard=[] lively=17.4
+     take 7: bad=3 [('كِدَه', ['dropped A']), ('هَتِعْطَشِي', ['dropped I*']), ('أَكْتَر', ['dropped A*'])] whisper=0.261 unheard=[] lively=30.4
+     take 8: bad=2 [('هَتِعْطَشِي', ['dropped I*']), ('أَكْتَر', ['dropped A*'])] whisper=0.317 unheard=[] lively=24.5
+   => BEST bad=2 [(2, 'هَتِعْطَشِي', ['dropped I*']), (3, 'أَكْتَر', ['dropped A*'])] whisper=0.056 (8 takes)  <-- CHECK
+      say: لَأ! كِدَه هتعطشي أكتر!
+      heard: لا كده هتعطش أكتر
+      phones: n ɛ k i d a h a t ɔ tʃ i ɔ k t r r
+TOTAL dur 15.61 s | lines with vowel issues: 1 | worst whisper 0.083
