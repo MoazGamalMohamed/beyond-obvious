@@ -1,0 +1,31 @@
+[FS-A34] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 628.05it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 8790.22it/s]
+   rescore line 0: 0 -> 1 [('المُحِيطَات', ['article l not said (ال dropped)'])]
+[FS-A34] re-voicing only lines [0, 5]
+  $ fisabil_vo.py FS-A34 12 0,5
+   line 0 E: vowels OK | words 0.0 | lively 20.6 | 2.72s
+   line 1 P: vowels OK | words 0.0 | lively 15.5 | 2.23s
+   line 2 P: vowels OK | words 0.045 | lively 15.2 | 4.63s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.0s
+   line 4 P: vowels OK | words 0.035 | lively 14.6 | 4.93s
+   line 5 E: vowels [[4, 'لِلْفِشَار', ['dropped I', 'extra vowel O']]] | words 0.042 | lively 26.2 | 1.98s
+[FS-A34] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A34 12 5
+   line 0 E: vowels OK | words 0.0 | lively 20.6 | 2.72s
+   line 1 P: vowels OK | words 0.0 | lively 15.5 | 2.23s
+   line 2 P: vowels OK | words 0.045 | lively 15.2 | 4.63s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.0s
+   line 4 P: vowels OK | words 0.035 | lively 14.6 | 4.93s
+   line 5 E: vowels OK | words 0.042 | lively 17.5 | 2.04s
+  $ fs_words.py FS-A34
+[FS-A34] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A34 12 5
+   line 0 E: vowels OK | words 0.0 | lively 20.6 | 2.64s
+   line 1 P: vowels OK | words 0.0 | lively 15.5 | 2.04s
+   line 2 P: vowels OK | words 0.045 | lively 15.2 | 4.21s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.12s
+   line 4 P: vowels OK | words 0.035 | lively 14.6 | 4.66s
+   line 5 E: vowels OK | words 0.083 | lively 30.5 | 2.02s
+  $ fs_words.py FS-A34
+[FS-A34] voice verified (all lines pass the gate) in 33.8 min

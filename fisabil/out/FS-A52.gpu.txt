@@ -1,0 +1,27 @@
+[FS-A52] check OK (6 lines)
+[FS-A52] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A52 12 0,1,2,3,4,5
+   line 0 E: vowels [[5, 'هَعُوم', ['dropped U']]] | words 0.024 | lively 23.9 | 2.75s
+   line 1 P: vowels [[1, 'المَيَّة', ['dropped A*', 'extra vowel A', 'said light (1.14 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 14.4 | 2.91s
+   line 2 P: vowels [[2, 'تِبَطَّلِي', ['I->A (unclear)']], [4, 'هَتُقَفِي', ['MSA q (Egyptian says a glottal stop)']]] | words 0.236 | lively 16.0 | 3.94s
+   line 3 E: vowels OK | words 0.0 | lively 24.2 | 2.06s
+   line 4 P: vowels [[3, 'بِتْلِفّ', ['extra vowel I']], [8, 'تِتْحَرَّك', ['I->A (unclear)']]] | words 0.02 | lively 18.6 | 4.38s
+   line 5 E: vowels OK | words 0.103 | lively 12.1 | 2.12s
+[FS-A52] lines [0, 1, 2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A52 12 0,1,2,4
+   line 0 E: vowels OK | words 0.049 | lively 20.5 | 2.77s
+   line 1 P: vowels [[1, 'المَيَّة', ['said light (1.12 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 19.6 | 3.15s
+   line 2 P: vowels [[0, 'وِأَوِّل', ['dropped I']], [2, 'تِبَطَّلِي', ['dropped I', 'dropped A*']], [3, 'تِعُومِي', ['I->A (unclear)']]] | words 0.091 | lively 15.8 | 4.0s
+   line 3 E: vowels OK | words 0.0 | lively 24.2 | 2.06s
+   line 4 P: vowels OK | words 0.02 | lively 18.8 | 4.51s
+   line 5 E: vowels OK | words 0.103 | lively 12.1 | 2.12s
+[FS-A52] lines [1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-A52 12 1,2
+   line 0 E: vowels OK | words 0.049 | lively 20.5 | 2.77s
+   line 1 P: vowels [[1, 'المَيَّة', ['said light (1.00 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.174 | lively 16.9 | 3.28s
+   line 2 P: vowels [[2, 'تِبَطَّلِي', ['dropped I']], [3, 'تِعُومِي', ['dropped I*']], [4, 'هَتُقَفِي', ['dropped U', 'A->I']]] | words 0.045 | lively 15.8 | 3.73s
+   line 3 E: vowels OK | words 0.0 | lively 24.2 | 2.06s
+   line 4 P: vowels OK | words 0.02 | lively 18.8 | 4.51s
+   line 5 E: vowels OK | words 0.103 | lively 12.1 | 2.12s
+[FS-A52] lines [1, 2] not clean yet -> stop
+[FS-A52] lines [1, 2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A52 fix

@@ -1,0 +1,27 @@
+[FS-A54] check OK (6 lines)
+[FS-A54] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A54 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.0 | lively 22.1 | 2.12s
+   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.4s
+   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.65s
+   line 3 E: vowels OK | words 0.034 | lively 18.3 | 2.06s
+   line 4 P: vowels [[1, 'بِيَاخُد', ['dropped I']], [3, 'دَقَايِق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']], [5, 'يِقْطَع', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'said light (1.06 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 14.6 | 3.9s
+   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.56s
+[FS-A54] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-A54 12 4
+   line 0 E: vowels OK | words 0.0 | lively 22.1 | 2.12s
+   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.4s
+   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.65s
+   line 3 E: vowels OK | words 0.034 | lively 18.3 | 2.06s
+   line 4 P: vowels [[3, 'دَقَايِق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']], [5, 'يِقْطَع', ['MSA q (Egyptian says a glottal stop)']], [6, 'المَسَافَة', ['article il- not said (ال dropped)']]] | words 0.077 | lively 16.4 | 3.84s
+   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.56s
+[FS-A54] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-A54 12 4
+   line 0 E: vowels OK | words 0.0 | lively 22.1 | 2.12s
+   line 1 P: vowels OK | words 0.0 | lively 14.5 | 4.4s
+   line 2 P: vowels OK | words 0.0 | lively 16.6 | 3.65s
+   line 3 E: vowels OK | words 0.034 | lively 18.3 | 2.06s
+   line 4 P: vowels [[1, 'بِيَاخُد', ['dropped A*']], [2, 'تَمَن', ['dropped A']], [3, 'دَقَايِق', ['dropped A*']], [5, 'يِقْطَع', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'said light (1.09 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 17.4 | 3.92s
+   line 5 E: vowels OK | words 0.028 | lively 21.5 | 2.56s
+[FS-A54] lines [4] not clean yet -> stop
+[FS-A54] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A54 fix

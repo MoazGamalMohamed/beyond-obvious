@@ -1,0 +1,31 @@
+[FS-A26] check OK (6 lines)
+   rescore line 0: 0 -> 1 [('السَّنَة', ['article il- not said (ال dropped)'])]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1083.66it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17798.62it/s]
+   rescore line 5: 0 -> 2 [('السَّنَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.24-0.46 s at 117 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])]
+[FS-A26] re-voicing only lines [0, 4, 5]
+  $ fisabil_vo.py FS-A26 12 0,4,5
+   line 0 E: vowels [[3, 'هَعِدّ', ['dropped I*']]] | words 0.135 | lively 22.4 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 14.3 | 3.72s
+   line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.41s
+   line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.61s
+   line 4 P: vowels [[4, 'بِيَاخُد', ['dropped A*']], [9, 'الكِبِيرَة', ['article il- not said (ال dropped)']]] | words 0.0 | lively 15.6 | 4.91s
+   line 5 E: vowels OK | words 0.024 | lively 18.4 | 2.96s
+[FS-A26] lines [0, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A26 12 0,4
+   line 0 E: vowels [[3, 'هَعِدّ', ['dropped I*']]] | words 0.135 | lively 13.6 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 14.3 | 3.72s
+   line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.41s
+   line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.61s
+   line 4 P: vowels [[1, 'لَو', ['dropped A']], [4, 'بِيَاخُد', ['dropped I']]] | words 0.0 | lively 15.1 | 5.13s
+   line 5 E: vowels OK | words 0.024 | lively 18.4 | 2.96s
+[FS-A26] lines [0, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A26 12 0,4
+   line 0 E: vowels OK | words 0.05 | lively 13.7 | 2.8s
+   line 1 P: vowels OK | words 0.0 | lively 14.3 | 3.72s
+   line 2 P: vowels OK | words 0.071 | lively 15.7 | 2.41s
+   line 3 E: vowels OK | words 0.042 | lively 25.9 | 2.61s
+   line 4 P: vowels [[4, 'بِيَاخُد', ['dropped A*']]] | words 0.0 | lively 16.8 | 5.24s
+   line 5 E: vowels OK | words 0.024 | lively 18.4 | 2.96s
+[FS-A26] lines [4] not clean yet -> stop
+[FS-A26] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A26 fix

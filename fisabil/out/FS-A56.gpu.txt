@@ -1,0 +1,27 @@
+[FS-A56] check OK (6 lines)
+[FS-A56] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A56 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.031 | lively 20.0 | 2.12s
+   line 1 P: vowels OK | words 0.025 | lively 23.8 | 3.45s
+   line 2 P: vowels [[8, 'حَرَكَة', ['dropped A*', 'dropped A*']]] | words 0.019 | lively 18.4 | 4.74s
+   line 3 E: vowels OK | words 0.0 | lively 21.6 | 2.16s
+   line 4 P: vowels [[2, 'فَتِطْلَع', ['I->U (unclear)']]] | words 0.04 | lively 14.5 | 4.44s
+   line 5 E: vowels OK | words 0.0 | lively 19.4 | 2.16s
+[FS-A56] lines [2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A56 12 2,4
+   line 0 E: vowels OK | words 0.031 | lively 20.0 | 2.12s
+   line 1 P: vowels OK | words 0.025 | lively 23.8 | 3.45s
+   line 2 P: vowels [[5, 'لِدَرَجِت', ['I->A (unclear)']]] | words 0.0 | lively 14.4 | 4.72s
+   line 3 E: vowels OK | words 0.0 | lively 21.6 | 2.16s
+   line 4 P: vowels [[2, 'فَتِطْلَع', ['I->U (unclear)']]] | words 0.02 | lively 13.0 | 4.6s
+   line 5 E: vowels OK | words 0.0 | lively 19.4 | 2.16s
+[FS-A56] lines [2, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-A56 12 2,4
+   line 0 E: vowels OK | words 0.031 | lively 20.0 | 2.12s
+   line 1 P: vowels OK | words 0.025 | lively 23.8 | 3.45s
+   line 2 P: vowels [[3, 'بِيْبَرَّدُوا', ['dropped A*']], [5, 'لِدَرَجِت', ['I->U (unclear)', 'dropped I']], [7, 'بِتْبَطَّل', ['I->U (unclear)']]] | words 0.019 | lively 16.8 | 4.56s
+   line 3 E: vowels OK | words 0.0 | lively 21.6 | 2.16s
+   line 4 P: vowels [[1, 'وِمَغْنَاطِيس', ['A->U']], [2, 'فَتِطْلَع', ['I->O (unclear)']]] | words 0.02 | lively 18.2 | 4.6s
+   line 5 E: vowels OK | words 0.0 | lively 19.4 | 2.16s
+[FS-A56] lines [2, 4] not clean yet -> stop
+[FS-A56] lines [2, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A56 fix

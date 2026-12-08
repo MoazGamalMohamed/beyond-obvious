@@ -1,0 +1,27 @@
+[FS-A42] check OK (6 lines)
+[FS-A42] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-A42 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.4s
+   line 1 P: vowels [[2, 'طِلْعِت', ['I->U (unclear)', 'I->A (unclear)']]] | words 0.0 | lively 16.2 | 4.63s
+   line 2 P: vowels OK | words 0.017 | lively 33.1 | 5.08s
+   line 3 E: vowels OK | words 0.028 | lively 16.1 | 2.41s
+   line 4 P: vowels OK | words 0.089 | lively 26.5 | 4.02s
+   line 5 E: vowels [[3, 'أَغَانِينَا', ['dropped A*']]] | words 0.028 | lively 25.3 | 2.76s
+[FS-A42] lines [1, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A42 12 1,5
+   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.4s
+   line 1 P: vowels [[2, 'طِلْعِت', ['I->A (unclear)', 'I->A (unclear)']]] | words 0.021 | lively 14.3 | 4.41s
+   line 2 P: vowels OK | words 0.017 | lively 33.1 | 5.08s
+   line 3 E: vowels OK | words 0.028 | lively 16.1 | 2.41s
+   line 4 P: vowels OK | words 0.089 | lively 26.5 | 4.02s
+   line 5 E: vowels [[2, 'هَيِسْمَعُوا', ['U->W (vowel heard as consonant)']], [3, 'أَغَانِينَا', ['dropped A*', 'interdental th/dh (not Egyptian)']]] | words 0.131 | lively 19.8 | 2.72s
+[FS-A42] lines [1, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-A42 12 1,5
+   line 0 E: vowels OK | words 0.028 | lively 18.2 | 2.4s
+   line 1 P: vowels [[2, 'طِلْعِت', ['I->U (unclear)', 'dropped I*']]] | words 0.021 | lively 14.7 | 4.64s
+   line 2 P: vowels OK | words 0.017 | lively 33.1 | 5.08s
+   line 3 E: vowels OK | words 0.028 | lively 16.1 | 2.41s
+   line 4 P: vowels OK | words 0.089 | lively 26.5 | 4.02s
+   line 5 E: vowels [[2, 'هَيِسْمَعُوا', ['U->W (vowel heard as consonant)']]] | words 0.131 | lively 20.5 | 2.75s
+[FS-A42] lines [1, 5] not clean yet -> stop
+[FS-A42] lines [1, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A42 fix
