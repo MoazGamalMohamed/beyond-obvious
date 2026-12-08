@@ -158,4 +158,11 @@ ERRORS = [
     ("2026-12-08", "A10: a third voice (moaz): Mariam opened «بلية صغيرة…» at 0.69x her pitch for 0.64 s",
      "low-pitch rule tightened to 0.72x for 0.5 s (the deepest long phrase in all 1577 voiced phrases; also A15 L0, "
      "A16 L2)", "eg_voiceid vid3"),
+    ("2026-12-08", "January GPU wave 3 (A27–A55 odd): 14 lines failed all 36 takes on the GPU, judged by the gate "
+     "packed before moaz's reading existed (no waiver for flags he shares). Re-scored on CPU with today's gate first: "
+     "A29 L3/L4 and A33 L4 now pass; the lines that still failed on the same word were reworded with words from his "
+     "reading only: A27 L5 الدنيا, A37 L2 «بسرعة القطر» (construct), A39 L2 بيكبر, A41 L3 حلو, A43 L1/L3 فطر/عيش, "
+     "A45 L2/L5 الضغط/الخاتم (ال at phrase start), A47 L1 لنص/المكعب, A51 L1/L5 الصقر/الصبح, A53 L1/L5 هتقدري/زحليقة "
+     "(MSA q), A55 L3 المنبه",
+     "reword up front + re-voice on CPU (re-score GPU takes with today's gate before rewording)", "eps/FS_A27..A55"),
 ]
