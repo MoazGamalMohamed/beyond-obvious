@@ -22,7 +22,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.environ.get("FS_NATIVE_DIR", os.path.join(HERE, "native"))
 INDEX = os.path.join(DIR, "index.json")
-VERSION = "nref1"
+VERSION = "nref2"   # nref2 (Dec 8): + shadda timing vs his reading (eg_timing)
 PAUSE = 0.22        # s: a gap after a word in moaz's reading that a listener hears as a pause
 RUN_ON = 0.10       # s: below this he ran the two words together
 OUR_GAP = 0.16      # s: an audible gap in the voice (fs_pause_audit.MID_MAX)
@@ -204,6 +204,12 @@ def compare(text, wav, words, ph):
             if d not in GATING:
                 continue
             bad.append(f"«{words[k][0]}» {d} ({' '.join(ours)} | moaz {' '.join(his)})")
+    # shadda: a doubled consonant must be held about as long, relative to the line's pace, as moaz holds it
+    # (eg_timing: forced alignment of both readings; catches «حبّاية» said with one b, B07 Dec 8)
+    if not e.get("recovered") and len(words) == len(e.get("targets", [])) == len(hw):
+        import eg_timing as TM
+        for wi, _w, why, r, h in TM.compare(wav, words, e["targets"], os.path.join(HERE, e["file"]), hw):
+            bad.append(f"«{words[wi][0]}» {why} ({r} vs moaz {h})")
     g = e["gaps"]
     for k in range(n - 1 if USE_PAUSES and not e.get("recovered") else 0):   # recovered cuts: times too unsure
         ours_gap = max(0.0, words[k + 1][1] - words[k][2])
