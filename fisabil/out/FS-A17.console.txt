@@ -1,11 +1,19 @@
-  [FS-A17] line 0: slip-prone word 'عيد' (failed 63% of 75 takes) - consider rewording
-  [FS-A17] line 2: slip-prone word 'عيد' (failed 63% of 75 takes) - consider rewording
-  [FS-A17] line 3: slip-prone word 'بمرتين' (failed 62% of 13 takes) - consider rewording
-  [FS-A17] line 4: slip-prone word 'دقيقة' (failed 74% of 62 takes) - consider rewording
+  [FS-A17] line 4: slip-prone word 'أربعين' (failed 81% of 16 takes) - consider rewording
+  [FS-A17] line 4: slip-prone word 'دقيقة' (failed 80% of 40 takes) - consider rewording
 [FS-A17] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36915.87it/s]
+   rescore line 0: 0 -> 1 [('وِأَعْمِل', ['extra vowel A where the script has a sukun'])]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35577.66it/s]
+[FS-A17] re-voicing only lines [0]
+  $ fisabil_vo.py FS-A17 8 0
+   line 0 E: vowels OK | words 0.0 | lively 23.8 | 2.54s
+   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.74s
+   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
+   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.26s
+   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
+   line 5 E: vowels OK | words 0.0 | lively 22.8 | 3.34s
+  $ fs_words.py FS-A17
   $ fs_story.py FS-A17 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4
   $ fs_story.py FS-A17 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/cover.png
   $ fs_story.py FS-A17 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/qa_sheet.png
-[FS-A17] QA: 22.0s, -14.4 LUFS
-[FS-A17] done in 5.7 min
+[FS-A17] QA: 21.3s, -14.3 LUFS
+[FS-A17] done in 23.3 min
