@@ -232,3 +232,121 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ولو مشيتي من النص للحرف هتحسي أنك طلع أعلى جبل في الدنيا
       phones: w a l aʊ uː m i ʃ iː t iː m i n u n n u s s u l e l h a r f h ɛ t h e s iː ɪ n n a k t ɔ l aː a l ɛ ɡ a b ɛ l f i d d u n j a
 TOTAL dur 19.73 s | lines with vowel issues: 2 | worst whisper 0.091
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5019.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 424/527 [00:00<00:00, 4238.18it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4975.00it/s]
+[1] P/Mohammed: الجاذبية هتشد كل حاجة في نص كل وش.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13427.95it/s]
+     take 1: bad=3 [('هَتْشِدّ', ['dropped A', 'extra vowel U']), ('كُلّ', ['extra vowel A']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=11.9
+     take 2: bad=2 [('هَتْشِدّ', ['extra vowel U']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=13.9
+     take 3: bad=1 [('نُصّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=11.7
+     take 4: bad=4 [('الجَاذْبِيَّة', ['article il- not said (ال dropped)']), ('هَتْشِدّ', ['dropped I', 'extra vowel U']), ('كُلّ', ['extra vowel O']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=12.3
+     take 5: bad=1 [('نُصّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=11.7
+     take 6: bad=2 [('نُصّ', ['extra vowel U']), ('كُلّ', ['extra vowel O'])] whisper=0.000 unheard=[] lively=12.0
+     take 7: bad=3 [('هَتْشِدّ', ['dropped I', 'extra vowel U']), ('نُصّ', ['extra vowel A']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=12.0
+     take 8: bad=2 [('هَتْشِدّ', ['extra vowel U']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=10.9
+   => BEST bad=1 [(5, 'نُصّ', ['extra vowel U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الجاذبية هَتْشِدّ كُلّ حَاجَة في نُصّ كل وِشّ.
+      heard: الجاذبية هتشد كل حاجة في نص كل وش
+      phones: e l ɡ a z e b e j h a tʃ i d d u k u l l ʊ ħ a ɡ a f n ɔ̃ s ʊ k u n uː ʃ
+TOTAL dur 19.05 s | lines with vowel issues: 1 | worst whisper 0.091
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5344.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 438/527 [00:00<00:00, 4379.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5017.87it/s]
+[1] P/Mohammed: الجاذبية هتشد كل حاجة في نص كل وش.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26300.47it/s]
+     take 1: bad=2 [('هَتْشِدّ', ['extra vowel U']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=14.9
+     take 2: bad=3 [('هَتْشِدّ', ['dropped A']), ('كُلّ', ['extra vowel A']), ('كُلّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=10.3
+     take 3: bad=2 [('الجَاذْبِيَّة', ['article il- not said (ال dropped)']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=11.7
+     take 4: bad=1 [('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=14.8
+     take 5: bad=1 [('هَتْشِدّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=14.3
+     take 6: bad=2 [('هَتْشِدّ', ['dropped I', 'extra vowel U']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=11.5
+     take 7: bad=2 [('هَتْشِدّ', ['extra vowel U']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=13.4
+     take 8: bad=1 [('هَتْشِدّ', ['dropped I', 'extra vowel U'])] whisper=0.030 unheard=[] lively=13.2
+   => BEST bad=1 [(5, 'نُصّ', ['extra vowel U'])] whisper=0.03 (8 takes)  <-- CHECK
+      say: الجَاذْبِيَّة هَتْشِدّ كُلّ حاجة في نص كُلّ وش.
+      heard: الجذبية هتشد كل حاجة في نص كل وش
+      phones: e l ɡ a z b i j a h a tʃ i d u k u l l a h a ɡ a f n ɔ̃ s ʊ k u l oː ʃ
+TOTAL dur 19.05 s | lines with vowel issues: 1 | worst whisper 0.091
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5660.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  91%|█████████▏| 482/527 [00:00<00:00, 4818.64it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5169.71it/s]
+[1] P/Mohammed: الجاذبية هتشد كل حاجة في نص كل وش.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18819.88it/s]
+     take 1: bad=2 [('كُلّ', ['extra vowel A']), ('نُصّ', ['extra vowel U'])] whisper=0.030 unheard=[] lively=13.0
+     take 2: bad=0 [] whisper=0.030 unheard=[] lively=18.1
+     take 3: bad=1 [('فِي', ['I->U'])] whisper=0.030 unheard=[] lively=12.0
+     take 4: bad=0 [] whisper=0.030 unheard=[] lively=13.1
+   => BEST bad=0 [] whisper=0.03 (4 takes)
+      say: الجَاذْبِيَّة هَتْشِدّ كل حَاجَة فِي نص كُلّ وِشّ.
+      heard: الجذبية هتشد كل حاجة في نص كل وش
+      phones: i l ɡ a z b eː j a h a tʃ i d u k u l l a ħ a ɡ a f iː n o s s o k o l uː ʃ
+TOTAL dur 18.98 s | lines with vowel issues: 0 | worst whisper 0.091
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24881.22it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الأرض@0.18 | كانت@0.48 | مكعب@0.74 | أنا@1.22 | هقعد@1.50 | على@1.84 | الحرف!@1.92
+l1 cut 0.00s flow=live nbad=0 pauses=0 | الجاذبية@0.00 | هتشد@0.58 | كل@0.96 | حاجة@1.14 | في@1.56 | نص@1.66 | كل@1.88 | وش.@2.12
+l2 cut 0.34s flow=live nbad=0 pauses=0 | فالبحار@0.00 | كلها@0.62 | هتتلم@1.10 | في@1.65 | النص@1.79 | والحروف@2.13 | هتكون@2.78 | برا@3.16 | الهوا!@3.46
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | على@0.52 | الحرف@0.66 | مفيش@1.02 | هوا؟@1.44
+l4 cut 0.00s flow=raw nbad=0 pauses=1 | ولو@0.00 | مشيتي@0.50 | من@0.88 | النص@1.12 | للحرف@1.46 | هتحسي@1.98 | إنك@2.88 | طالعة@3.18 | أعلى@3.52 | جبل@3.94 | في@4.22 | الدنيا!@4.34
+l5 cut 0.15s flow=tight nbad=0 pauses=0 | خلاص@0.00 | أنا@0.38 | قاعدة@0.69 | في@0.97 | النص@1.01 | جنب@1.21 | البحر!@1.43
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5208.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 495/527 [00:00<00:00, 4949.32it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5193.57it/s]
+[4] P/Mohammed: ولو مشيتي من النص للحرف… هتحسي إنك طالعة أعلى جبل في الدنيا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15301.23it/s]
+     take 1: bad=2 [('النُّصّ', ['extra vowel U']), ('لِلْحَرْف', ['extra vowel A'])] whisper=0.078 unheard=[] lively=13.2
+     take 2: bad=3 [('وِلَو', ['dropped A']), ('النُّصّ', ['extra vowel U']), ('الدُّنْيَا', ['A->I'])] whisper=0.095 unheard=[] lively=14.8
+     take 3: bad=5 [('وِلَو', ['dropped A']), ('مِشِيتِي', ['I->A (unclear)']), ('مِن', ['dropped I']), ('النُّصّ', ['extra vowel U']), ('الدُّنْيَا', ['U->I (unclear)'])] whisper=0.078 unheard=[] lively=12.8
+     take 4: bad=2 [('النُّصّ', ['extra vowel U']), ('لِلْحَرْف', ['I->A (unclear)'])] whisper=0.078 unheard=[] lively=15.4
+     take 5: bad=4 [('وِلَو', ['dropped A']), ('مِشِيتِي', ['I->U (unclear)']), ('النُّصّ', ['extra vowel O']), ('هَتْحِسِّي', ['extra vowel e where the script has a sukun'])] whisper=0.113 unheard=[] lively=14.0
+     take 6: bad=2 [('مِن', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.078 unheard=[] lively=15.8
+     take 7: bad=4 [('مِن', ['dropped I']), ('النُّصّ', ['extra vowel U']), ('إِنَّك', ['dropped I']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.078 unheard=[] lively=15.2
+     take 8: bad=2 [('مِن', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.018 unheard=[] lively=13.6
+   => BEST bad=2 [(2, 'مِن', ['dropped I']), (3, 'النُّصّ', ['extra vowel U'])] whisper=0.078 (8 takes)  <-- CHECK
+      say: ولو مِشِيتِي من النص للحرف، هَتْحِسِّي إنك طَالْعَة أَعْلَى جَبَل فِي الدُّنْيَا!
+      heard: ولو مشيتي من النص للحرف هتحسي انك طلع أعلى جبل في الدنيا
+      phones: w e l aʊ u m i ʃ iː t iː m n u n u s u n e l h a r f h ɛ t h e s t iː i n d a k t o l a a l a ɡ a b e l f i d o n j e
+TOTAL dur 17.79 s | lines with vowel issues: 1 | worst whisper 0.091
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5317.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5391.33it/s]
+[4] P/Mohammed: ولو مشيتي من النص للحرف… هتحسي إنك طالعة أعلى جبل في الدنيا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13745.86it/s]
+     take 1: bad=1 [('النُّصّ', ['extra vowel U'])] whisper=0.078 unheard=[] lively=13.9
+     take 2: bad=3 [('وِلَو', ['dropped A']), ('مِشِيتِي', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.078 unheard=[] lively=14.1
+     take 3: bad=3 [('وِلَو', ['dropped A']), ('مِشِيتِي', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.078 unheard=[] lively=15.5
+     take 4: bad=1 [('وِلَو', ['dropped A'])] whisper=0.095 unheard=[] lively=14.1
+     take 5: bad=3 [('وِلَو', ['dropped A']), ('مِشِيتِي', ['dropped I']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.095 unheard=[] lively=12.7
+     take 6: bad=3 [('مِشِيتِي', ['I->A (unclear)']), ('مِن', ['dropped I']), ('لِلْحَرْف', ['extra vowel A'])] whisper=0.078 unheard=[] lively=15.0
+     take 7: bad=3 [('وِلَو', ['A->O']), ('مِن', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.078 unheard=[] lively=14.6
+     take 8: bad=3 [('وِلَو', ['dropped A']), ('مِن', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.095 unheard=[] lively=17.0
+   => BEST bad=1 [(0, 'وِلَو', ['dropped A'])] whisper=0.095 (8 takes)  <-- CHECK
+      say: وِلَو مِشِيتِي مِن النص لِلْحَرْف، هَتْحِسِّي إِنَّك طَالْعَة أَعْلَى جَبَل فِي الدُّنْيَا!
+      heard: ولو مشيتي من النص للحرف هتحس إنك طلع أعلى جبل في الدنيا
+      phones: w i l uː m i ʃ iː t iː m ɪ n ə n n ʊ s s ʊ l e l h a r f h ɛ t h ɛ s t i ɪ n n a k a t ɔ l aː aː l ɛ ɡ a b ɛ l f i d d u n j e
+TOTAL dur 17.91 s | lines with vowel issues: 1 | worst whisper 0.095
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5093.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 464/527 [00:00<00:00, 4639.55it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5136.58it/s]
+[4] P/Mohammed: ولو مشيتي من النص للحرف… هتحسي إنك طالعة أعلى جبل في الدنيا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20260.95it/s]
+     take 1: bad=1 [('وِلَو', ['dropped A'])] whisper=0.078 unheard=[] lively=16.2
+     take 2: bad=1 [('لِلْحَرْف', ['extra vowel A'])] whisper=0.078 unheard=[] lively=16.2
+     take 3: bad=3 [('وِلَو', ['A->O']), ('النُّصّ', ['extra vowel U']), ('لِلْحَرْف', ['I->U (unclear)'])] whisper=0.095 unheard=[] lively=14.6
+     take 4: bad=3 [('وِلَو', ['dropped A']), ('مِشِيتِي', ['I->A (unclear)']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.095 unheard=[] lively=14.7
+     take 5: bad=4 [('وِلَو', ['dropped A']), ('النُّصّ', ['extra vowel U']), ('لِلْحَرْف', ['I->A (unclear)']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.078 unheard=[] lively=15.2
+     take 6: bad=2 [('لِلْحَرْف', ['extra vowel A']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.078 unheard=[] lively=14.9
+     take 7: bad=2 [('مِشِيتِي', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.078 unheard=[] lively=13.6
+     take 8: bad=2 [('وِلَو', ['dropped A']), ('النُّصّ', ['extra vowel U'])] whisper=0.078 unheard=[] lively=13.6
+   => BEST bad=1 [(4, 'لِلْحَرْف', ['extra vowel A'])] whisper=0.078 (8 takes)  <-- CHECK
+      say: ولو مِشِيتِي مِن النُّصّ لِلْحَرْف، هَتْحِسِّي إِنَّك طَالْعَة أَعْلَى جَبَل فِي الدُّنْيَا!
+      heard: ولو مشيتي من النص للحرف هتحسي انك طلع اعلى جبل في الدنيا
+      phones: w a l a u m i ʃ iː t iː m i n ə n n o s u l e a l h a r f h a t h e s s iː i n n a q t a l aː aː l e ɡ a b ɛ l f i d d o n i
+TOTAL dur 17.94 s | lines with vowel issues: 1 | worst whisper 0.091
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13991.79it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الأرض@0.18 | كانت@0.48 | مكعب@0.74 | أنا@1.22 | هقعد@1.50 | على@1.84 | الحرف!@1.92
+l1 cut 0.00s flow=live nbad=0 pauses=0 | الجاذبية@0.00 | هتشد@0.58 | كل@0.96 | حاجة@1.14 | في@1.56 | نص@1.66 | كل@1.88 | وش.@2.12
+l2 cut 0.34s flow=live nbad=0 pauses=0 | فالبحار@0.00 | كلها@0.62 | هتتلم@1.10 | في@1.65 | النص@1.79 | والحروف@2.13 | هتكون@2.78 | برا@3.16 | الهوا!@3.46
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | على@0.52 | الحرف@0.66 | مفيش@1.02 | هوا؟@1.44
+l4 cut 0.36s flow=tight nbad=1 pauses=0 | ولو@0.00 | مشيتي@0.26 | من@0.60 | النص@0.80 | للحرف@1.14 | هتحسي@1.72 | إنك@2.50 | طالعة@2.88 | أعلى@3.18 | جبل@3.54 | في@3.78 | الدنيا!@3.90
+l5 cut 0.15s flow=tight nbad=0 pauses=0 | خلاص@0.00 | أنا@0.38 | قاعدة@0.69 | في@0.97 | النص@1.01 | جنب@1.21 | البحر!@1.43
