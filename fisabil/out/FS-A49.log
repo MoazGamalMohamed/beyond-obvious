@@ -249,3 +249,30 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: خلاص من النهار ده مش هسيب الحنفية مفتوحة
       phones: x ɑ l oː s m i n e n d a h ɑ r d a m i ʃ h a s iː b i l ħ a n a θ iː a m a f t uː h a
 TOTAL dur 20.94 s | lines with vowel issues: 3 | worst whisper 0.044
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9050.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7192.94it/s]
+[0] E/Mariam: لو جمعنا كل مَيَّة الأرض في كورة واحدة… أكيد ضخمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27679.57it/s]
+     take 1: bad=2 [('كُلّ', ['extra vowel U']), ('فِي', ['I->U'])] whisper=0.022 unheard=[] lively=21.7
+     take 2: bad=2 [('جَمَعْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('مَيِّت', ['dropped A*', 'shadda not held (doubled consonant said single) (0.36 vs moaz 0.87)'])] whisper=0.022 unheard=[] lively=15.1
+     take 3: bad=2 [('كُلّ', ['extra vowel U']), ('مَيِّت', ['construct: final t not said', 'shadda not held (doubled consonant said single) (0.35 vs moaz 0.87)'])] whisper=0.210 unheard=['ميه'] lively=13.9
+     take 4: bad=1 [('مَيِّت', ['said light (1.25 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.044 unheard=[] lively=21.5
+     take 5: bad=0 [] whisper=0.022 unheard=[] lively=19.1
+     take 6: bad=3 [('كُلّ', ['extra vowel U']), ('مَيِّت', ['dropped A*', 'construct: final t not said', 'shadda not held (doubled consonant said single) (0.36 vs moaz 0.87)']), ('أَكِيد', ['dropped A'])] whisper=0.022 unheard=[] lively=19.9
+     take 7: bad=1 [('مَيِّت', ['construct: final t not said'])] whisper=0.044 unheard=[] lively=17.2
+     take 8: bad=1 [('مَيِّت', ['said light (0.92 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.044 unheard=[] lively=23.1
+   => BEST bad=0 [] whisper=0.022 (8 takes)
+      say: لو جَمَعْنَا كُلّ مية الأرض في كُورَة وَاحْدَة، أَكِيد ضَخْمَة!
+      heard: لو جمعنا كل مية الأرض في كرة واحدة أكيد ضخمة
+      phones: l aʊ ɡ a m aː n a k u l l u m a j i t a l a r d a s k uː r a w a ʃ e d a ʔ a k i d d a x m a
+TOTAL dur 20.94 s | lines with vowel issues: 0 | worst whisper 0.038
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28126.99it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | لو@0.00 | جمعنا@0.34 | كل@0.68 | مَيَّة@0.86 | الأرض@1.10 | في@1.38 | كورة@1.52 | واحدة@1.74 | أكيد@2.15 | ضخمة!@2.47
+l1 cut 0.32s flow=live nbad=0 pauses=0 | كل@0.00 | البحار@0.23 | والمحيطات@0.77 | والأنهار@1.47 | في@2.09 | كورة@2.31 | واحدة@2.71 | صغيرة!@3.05
+l2 cut 0.17s flow=live nbad=0 pauses=0 | قطرها@0.00 | حوالي@0.42 | ألف@0.96 | وربعمية@1.12 | كيلو@1.44 | والقمر@2.08 | أكبر@2.65 | منها@3.05 | مرتين@3.33 | ونص!@3.75
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | بس@0.00 | البحر@0.54 | بيبان@0.88 | مالوش@1.18 | نهاية!@1.46
+l4 cut 0.32s flow=tight nbad=0 pauses=0 | عشان@0.00 | المَيَّة@0.36 | طبقة@0.70 | رفيعة@1.18 | أوي@1.78 | متفرشة@1.98 | على@2.58 | الأرض@2.70 | كلها!@2.96
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | من@0.45 | النهارده@0.61 | مش@1.05 | هسيب@1.23 | الحنفية@1.53 | مفتوحة!@1.99
+[FS/FS-A49] 22.11s 1326 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A49/FS-A49.mp4
