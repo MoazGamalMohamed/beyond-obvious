@@ -263,3 +263,135 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ساعتها ممكن تتكتل وتسد البطن فبلاش تتعودي تبلعيها
       phones: s a ɛ t h a m ʊ m k ɪ n t i t k a t ɪ l w u ts ɪ d d ə l b ɔ t ə n f ɛ b ɛ l ɛ ʃ t ɛ t aʊ w y d iː k ɪ b l a iː h ə
 TOTAL dur 19.24 s | lines with vowel issues: 4 | worst whisper 0.137
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14776.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11488.14it/s]
+[0] E/Mariam: بَلَعْت اللبانة! يعني هتسكن في بطني سبع سنين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31614.61it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.19-1.27 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=21.2
+     take 2: bad=1 [('voice', ["voice drift 0.16-1.22 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=23.9
+     take 3: bad=1 [('voice', ["voice drift 0.17-0.83 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.163 unheard=[] lively=24.3
+     take 4: bad=1 [('voice', ["voice drift 0.18-0.67 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.163 unheard=[] lively=26.6
+     take 5: bad=1 [('voice', ["voice drift 0.18-1.22 s at 132 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.428 unheard=['بلعت'] lively=20.4
+     take 6: bad=1 [('voice', ["voice drift 0.15-0.75 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=20.8
+     take 7: bad=1 [('voice', ["voice drift 0.18-0.77 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=13.4
+     take 8: bad=3 [('اللِّبَانَة', ['dropped I', 'article il- not said (ال dropped)']), ('فِي', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.18-1.27 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.051 unheard=[] lively=20.4
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.18-0.67 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.163 (8 takes)  <-- CHECK
+      say: بَلَعْت اللِّبَانَة! يَعْنِي هَتُسْكُن فِي بَطْنِي سَبَع سِنِين؟
+      heard: بلعت اللي بنا يعني هتسكن في بطني سبع سنين
+      phones: b e r aː t e l i b e n j aː n i h a t u s k u n s e b o t n iː s a v aː s e ɲ iː
+[1] P/Mohammed: دي إشاعة… جسمِك مش بيهضمها، بس بيطلعها برا.
+     take 1: bad=2 [('إِشَاعَة', ['dropped I*']), ('بِيِهْضَمْهَا', ['A->U'])] whisper=0.051 unheard=[] lively=13.3
+     take 2: bad=4 [('إِشَاعَة', ['dropped I*']), ('مِش', ['dropped I']), ('بِيِهْضَمْهَا', ['I->O (unclear)', 'A->U']), ('بَرَّا', ['A->U'])] whisper=0.051 unheard=[] lively=12.9
+     take 3: bad=2 [('إِشَاعَة', ['dropped I*']), ('بِيِهْضَمْهَا', ['I->O (unclear)', 'A->U', 'said light (1.05 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.051 unheard=[] lively=14.8
+     take 4: bad=3 [('إِشَاعَة', ['dropped I*']), ('جِسْمِك', ['I->A (unclear)']), ('مِش', ['I->U (unclear)'])] whisper=0.026 unheard=[] lively=11.8
+     take 5: bad=1 [('مِش', ['dropped I'])] whisper=0.026 unheard=[] lively=14.6
+     take 6: bad=2 [('جِسْمِك', ['I->A (unclear)']), ('مِش', ['I->U (unclear)'])] whisper=0.051 unheard=[] lively=12.7
+     take 7: bad=4 [('إِشَاعَة', ['dropped I*']), ('مِش', ['I->U (unclear)']), ('بِيِهْضَمْهَا', ['I->O (unclear)']), ('بَرَّا', ['A->U'])] whisper=0.051 unheard=[] lively=10.7
+     take 8: bad=2 [('مِش', ['dropped I']), ('بِيِهْضَمْهَا', ['I->A (unclear)'])] whisper=0.026 unheard=[] lively=15.6
+   => BEST bad=1 [(3, 'مِش', ['dropped I'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: دي إشاعة. جِسْمِك مش بيهضمها، بَسّ بيطلعها برا.
+      heard: دي إشاعة جسمك مش بيهضمها بس بيطلحها برا
+      phones: d iː i ʃ e aː ɡ i s m i k m ʒ b i h d o m h b e s s a b i t a l a h a b a r o
+[3] E/Mariam: طب لو بَلَعْت عشر لبانات ورا بعض؟
+     take 1: bad=2 [('لِبَانَات', ['dropped A']), ('voice', ["voice drift 0.18-1.92 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.034 unheard=[] lively=12.1
+     take 2: bad=1 [('voice', ["voice drift 0.18-1.92 s at 128 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.219 unheard=[] lively=13.5
+     take 3: bad=0 [] whisper=0.210 unheard=['ورا'] lively=9.9
+     take 4: bad=1 [('لَو', ['dropped A'])] whisper=0.000 unheard=[] lively=13.1
+     take 5: bad=1 [('لَو', ['dropped A'])] whisper=0.210 unheard=['ورا'] lively=14.7
+     take 6: bad=0 [] whisper=0.069 unheard=[] lively=13.0
+     take 7: bad=1 [('لَو', ['dropped A'])] whisper=0.288 unheard=[] lively=12.2
+     take 8: bad=1 [('لَو', ['dropped A'])] whisper=0.000 unheard=[] lively=14.4
+   => BEST bad=0 [] whisper=0.069 (8 takes)
+      say: طَب لَو بَلَعْت عَشَر لِبَانَات وَرَا بعض؟
+      heard: طب لو بلعت عشر لبنات ورى بعض
+      phones: t[ a b l a b e l aː q a ʃ ɔ l l i b e n a t w a r ɑ b aː d[
+[4] P/Mohammed: ساعتها ممكن تتكتل وتسد البطن… يبقى بلاش!
+     take 1: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.2
+     take 2: bad=2 [('سَاعِتْهَا', ['dropped I*']), ('وِتْسِدّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.9
+     take 3: bad=3 [('سَاعِتْهَا', ['dropped I*']), ('تِتْكَتِّل', ['I->A (unclear)', 'I->E']), ('وِتْسِدّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=16.0
+     take 4: bad=3 [('سَاعِتْهَا', ['dropped I*']), ('تِتْكَتِّل', ['I->E']), ('وِتْسِدّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=11.0
+     take 5: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=25.7
+     take 6: bad=3 [('سَاعِتْهَا', ['dropped I*']), ('وِتْسِدّ', ['extra vowel I']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.1
+     take 7: bad=2 [('سَاعِتْهَا', ['I->A (unclear)']), ('تِتْكَتِّل', ['I->E', 'I->E'])] whisper=0.000 unheard=[] lively=13.5
+     take 8: bad=2 [('سَاعِتْهَا', ['dropped I*']), ('تِتْكَتِّل', ['I->A (unclear)'])] whisper=0.028 unheard=[] lively=15.1
+   => BEST bad=1 [(0, 'سَاعِتْهَا', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: سَاعِتْهَا ممكن تتكتل وتسد البطن. يِبْقَى بَلَاش!
+      heard: ساعتها ممكن تتكتل وتسد البطن يبقى بلاش
+      phones: s a t h ɛ m ʊ ŋ k ɪ ŋ t ɪ t k ɛ t i l uː ts ɪ d ʊ l b ɔ t ə n j e p a b ɛ l ɛ ʃ
+TOTAL dur 17.59 s | lines with vowel issues: 3 | worst whisper 0.163
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12984.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10952.43it/s]
+[0] E/Mariam: بَلَعْت اللبانة! يعني هتسكن في بطني سبع سنين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30939.73it/s]
+     take 1: bad=2 [('اللِّبَانَة', ['dropped I', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.17-1.40 s at 137 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.137 unheard=[] lively=19.6
+     take 2: bad=1 [('voice', ["voice drift 0.17-1.26 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=26.9
+     take 3: bad=1 [('voice', ["voice drift 0.14-1.36 s at 128 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=22.4
+     take 4: bad=2 [('اللِّبَانَة', ['dropped I', 'A->I']), ('voice', ["voice drift 0.17-1.28 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=18.8
+     take 5: bad=1 [('فِي', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=14.5
+     take 6: bad=4 [('اللِّبَانَة', ['dropped I']), ('هَتُسْكُن', ['U->I (unclear)']), ('فِي', ['I->U']), ('voice', ["voice drift 0.16-1.35 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=17.4
+     take 7: bad=2 [('هَتُسْكُن', ['U->I (unclear)']), ('فِي', ['I->U'])] whisper=0.210 unheard=['بلعت'] lively=18.9
+     take 8: bad=3 [('هَتُسْكُن', ['U->I (unclear)', 'U->I (unclear)']), ('فِي', ['I->O']), ('voice', ["voice drift 0.16-1.26 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.137 unheard=[] lively=30.7
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.17-1.26 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 (8 takes)  <-- CHECK
+      say: بَلَعْت اللبانة! يَعْنِي هَتُسْكُن فِي بَطْنِي سَبَع سِنِين؟
+      heard: بلعت اللبان يعني هتسكن في بطني سبع سنين
+      phones: b e l aː t e l e b e v j aː n i h a t u s k u m f iː b a t n iː s a v aː s e s i n iː
+[1] P/Mohammed: دي إشاعة… جسمِك مش بيهضمها، بس بيطلعها برا.
+     take 1: bad=2 [('إِشَاعَة', ['dropped I*']), ('بِيِهْضَمْهَا', ['I->O (unclear)'])] whisper=0.051 unheard=[] lively=13.5
+     take 2: bad=3 [('إِشَاعَة', ['dropped I*']), ('بَسّ', ['extra vowel A']), ('بِيْطَلَّعْهَا', ['dropped I*'])] whisper=0.051 unheard=[] lively=17.6
+     take 3: bad=1 [('إِشَاعَة', ['dropped I*'])] whisper=0.026 unheard=[] lively=14.2
+     take 4: bad=0 [] whisper=0.051 unheard=[] lively=15.5
+     take 5: bad=2 [('مِش', ['dropped I']), ('بَرَّا', ['A->U'])] whisper=0.051 unheard=[] lively=20.2
+     take 6: bad=1 [('إِشَاعَة', ['dropped I*'])] whisper=0.051 unheard=[] lively=17.6
+     take 7: bad=2 [('جِسْمِك', ['I->A (unclear)']), ('مِش', ['I->U (unclear)'])] whisper=0.026 unheard=[] lively=13.8
+     take 8: bad=2 [('إِشَاعَة', ['dropped I*']), ('بِيِهْضَمْهَا', ['I->A (unclear)', 'A->U'])] whisper=0.026 unheard=[] lively=15.3
+   => BEST bad=0 [] whisper=0.051 (8 takes)
+      say: دِي إشاعة. جِسْمِك مِش بِيِهْضَمْهَا، بَسّ بِيْطَلَّعْهَا برا.
+      heard: دي إشاع جسمك مش بيهضمها بس بيطلعها برة
+      phones: d iː i ʃ e ɡ i s m i k m i ʒ b i h d o m h b a s s i b iː t a l l aː h a b o r r
+[4] P/Mohammed: ساعتها ممكن تتكتل وتسد البطن… يبقى بلاش!
+     take 1: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=1 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.5
+     take 4: bad=2 [('سَاعِتْهَا', ['I->A (unclear)']), ('تِتْكَتِّل', ['I->E'])] whisper=0.000 unheard=[] lively=15.5
+     take 5: bad=4 [('سَاعِتْهَا', ['dropped I*']), ('وِتْسِدّ', ['dropped I']), ('البَطْن', ['said light (1.29 x plain a, needs <= 0.92): heavy letter not heard']), ('بَلَاش', ['extra vowel I'])] whisper=0.028 unheard=[] lively=14.4
+     take 6: bad=2 [('سَاعِتْهَا', ['I->A (unclear)']), ('وِتْسِدّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=14.7
+     take 7: bad=3 [('سَاعِتْهَا', ['dropped I*']), ('مُمْكِن', ['dropped I']), ('تِتْكَتِّل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=19.8
+     take 8: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=17.9
+   => BEST bad=1 [(0, 'سَاعِتْهَا', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: ساعتها مُمْكِن تتكتل وتسد البَطْن. يبقى بَلَاش!
+      heard: ساعتها ممكن تتكتل وتسد البطن يبقى بلاش
+      phones: s a j t h a m u m k i ŋ t i t k a t e l uː ts ɪ d a l b a tː iː b a b ɛ l eː ʃ
+TOTAL dur 17.61 s | lines with vowel issues: 2 | worst whisper 0.137
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12591.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11319.70it/s]
+[0] E/Mariam: بَلَعْت اللبانة! يعني هتسكن في بطني سبع سنين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35175.84it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.17-1.29 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.029 unheard=[] lively=26.2
+     take 2: bad=2 [('اللِّبَانَة', ['extra vowel A']), ('voice', ["voice drift 0.15-1.37 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.137 unheard=[] lively=18.2
+     take 3: bad=1 [('voice', ["voice drift 0.18-0.80 s at 101 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.3
+     take 4: bad=1 [('voice', ["voice drift 0.16-0.90 s at 93 Hz = 0.46x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=24.2
+     take 5: bad=1 [('voice', ["voice drift 0.16-1.46 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=18.7
+     take 6: bad=1 [('voice', ["voice drift 0.18-1.47 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=21.4
+     take 7: bad=2 [('هَتُسْكُن', ['U->A (unclear)']), ('voice', ["voice drift 0.17-0.82 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=19.8
+     take 8: bad=3 [('هَتُسْكُن', ['U->e (unclear)']), ('فِي', ['I->U']), ('voice', ["voice drift 0.18-1.17 s at 134 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=20.4
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.18-0.80 s at 101 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: بَلَعْت اللبانة! يعني هَتُسْكُن فِي بَطْنِي سَبَع سِنِين؟
+      heard: بلعت اللبانة يعني هتسكن في بطني سبع سنين
+      phones: b a l aː t e l e b e r j a n h a t ʊ s k ʊ n t iː b ɔ t n iː s a b a s i n iː n
+[4] P/Mohammed: ساعتها ممكن تتكتل وتسد البطن… يبقى بلاش!
+     take 1: bad=2 [('سَاعِتْهَا', ['I->A (unclear)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.0
+     take 2: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.028 unheard=[] lively=18.1
+     take 3: bad=2 [('سَاعِتْهَا', ['I->A (unclear)']), ('تِتْكَتِّل', ['I->E'])] whisper=0.000 unheard=[] lively=18.3
+     take 4: bad=3 [('سَاعِتْهَا', ['dropped I*']), ('تِتْكَتِّل', ['I->E']), ('البَطْن', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.8
+     take 5: bad=1 [('سَاعِتْهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=16.8
+     take 6: bad=3 [('سَاعِتْهَا', ['dropped I*']), ('البَطْن', ['extra vowel I']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.6
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=1 [('تِتْكَتِّل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=18.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: سَاعِتْهَا ممكن تِتْكَتِّل وِتْسِدّ البطن. يِبْقَى بلاش!
+      heard: ساعتها ممكن تتكتل وتسد البطن يبقى بلاش
+      phones: s a ɛ t h a m u k i ŋ t i t k a t i l uː ts i d u l m o t j iː b a b e l eː ʃ
+TOTAL dur 17.42 s | lines with vowel issues: 1 | worst whisper 0.137
