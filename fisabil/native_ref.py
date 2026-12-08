@@ -10,8 +10,8 @@ Uses (keyed by the exact line text; a line reworded after his reading falls back
 lines: waive() and uncovered()):
   * waive(words_diac, wi, why)   a flag the checker also raises on moaz's reading of this word is how a native
                                  says it (or a listener artifact on both voices) -> not an error.
-  * beats(text, words)           pauses follow HIS reading: no pause where he runs the words together, a pause
-                                 where he stops (moaz: pause only after a full sentence or question).
+  * beats(text, words)           (off: USE_PAUSES) pauses would follow his reading; moaz read fast, so pauses
+                                 follow the general rule instead (pause only after a full sentence or question).
   * compare(text, wav, words)    the shipped audio vs his reading, word by word: the phonemes of each word
                                  (comparison-based mispronunciation detection, Lee & Glass 2012: the learner is
                                  judged against a teacher's recording of the same text, not against a model),
@@ -34,6 +34,10 @@ _IDX = {}
 # bleed into the slice (Dec 8 test on identical audio: 3 false diffs in A07). Inserted vowels are judged by the
 # checker's sukun rule on our take, waived only where moaz's own reading gets the same flag (waive()).
 GATING = set()
+# moaz, Dec 8 13:09Z: "no need to take the pauses from me, i was reading fast, just make sure to pause after a
+# complete sentence or question". His recording is the reference for WORDS only; pauses follow the general rule
+# (fs_pause_audit: a pause after . ؟ !, none inside a sentence, … = a comma-sized beat at most).
+USE_PAUSES = False
 
 
 _HARAKAT = re.compile("[\u064B-\u0652\u0670\u0640]")
@@ -106,7 +110,7 @@ def waive(words_diac, wi, why):
 def pauses(text):
     """[gap after each script word] in moaz's reading, or None."""
     e = entry(text)
-    return [g for g in e["gaps"]] if e and not e.get("recovered") else None
+    return [g for g in e["gaps"]] if USE_PAUSES and e and not e.get("recovered") else None
 
 
 def beats(text, beats_in):
@@ -201,7 +205,7 @@ def compare(text, wav, words, ph):
                 continue
             bad.append(f"«{words[k][0]}» {d} ({' '.join(ours)} | moaz {' '.join(his)})")
     g = e["gaps"]
-    for k in range(n - 1 if not e.get("recovered") else 0):        # recovered cuts: word times too unsure for pauses
+    for k in range(n - 1 if USE_PAUSES and not e.get("recovered") else 0):   # recovered cuts: times too unsure
         ours_gap = max(0.0, words[k + 1][1] - words[k][2])
         if ours_gap > OUR_GAP and g[k] < RUN_ON and not re.search(r"[.؟!]$", hw[k][0]):
             bad.append(f"pause after «{words[k][0]}» ({ours_gap:.2f} s) where moaz runs on")
