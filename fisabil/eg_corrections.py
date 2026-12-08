@@ -143,4 +143,6 @@ ERRORS = [
      "الاتنين… كانوا زي بعض بالظبط.» (every word in moaz's reading)", "eps/FS_B18"),
     ("2026-12-08", "B26 «لفّت» held single even with the doubled spelling; A28 «كُلّ ليلة» said kulli",
      "B26 -> «رجلي بتلف بالعكس!»; A28 -> «يا سلام! هصوره على طول.» (words from moaz's reading)", "eps/FS_B26, FS_A28"),
+    ("2026-12-08", "A09 «صحي» (vowel blurred in every take; moaz never said it) and A36 «موجود» (first a dropped)",
+     "A09 -> «…ولما الهوا دخل البدلة، الوعي رجع!»; A36 -> «ده الحوت الأزرق، ولسه عايش!»", "eps/FS_A09, FS_A36"),
 ]

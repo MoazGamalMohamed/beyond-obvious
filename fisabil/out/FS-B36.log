@@ -276,3 +276,48 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: شط والاعة في بوئي فين الكباية
       phones: ʃ ɔ t ɔ w l aː t v oː i f iː n ə k ə b ɛ j a
 TOTAL dur 17.05 s | lines with vowel issues: 1 | worst whisper 0.467
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 18176.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12657.32it/s]
+[0] E/Mariam: الشطة ولعت في بُقي! فين الكوباية؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40877.71it/s]
+     take 1: bad=1 [('الشَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=25.2
+     take 2: bad=1 [('الشَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=18.1
+     take 3: bad=2 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.46-0.66 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.81-1.10 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.033 unheard=[] lively=30.0
+     take 4: bad=2 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('الكُبَّايَة', ['article il- not said (ال dropped)'])] whisper=0.100 unheard=[] lively=22.4
+     take 5: bad=0 [] whisper=0.667 unheard=['ولعت', 'فين', 'الكوبايه'] lively=25.3
+     take 6: bad=4 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('بُقِّي', ['MSA q (Egyptian says a glottal stop)']), ('الكُبَّايَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 1.36-2.00 s at 547 Hz = 2.68x Mariam's normal pitch (squeal)"])] whisper=0.433 unheard=[] lively=23.9
+     take 7: bad=1 [('بُقِّي', ['U->A (unclear)'])] whisper=0.033 unheard=[] lively=24.6
+     take 8: bad=2 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('الكُبَّايَة', ['U->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.100 unheard=[] lively=27.8
+   => BEST bad=0 [] whisper=0.667 (8 takes)  <-- CHECK
+      say: الشطة ولعت فِي بُقِّي! فين الكباية؟
+      heard: الشطة ولا تيبو إيثنك ببي
+      phones: e ʃ ɔ t ɔ l a t i b u i s i n i k ə b a
+TOTAL dur 17.1 s | lines with vowel issues: 0 | worst whisper 0.667
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13539.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12384.64it/s]
+[0] E/Mariam: الشطة ولعت في بُقي! فين الكوباية؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36883.71it/s]
+     take 1: bad=2 [('الشَّطَّة', ['dropped A*', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.29-0.64 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.77-1.03 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.300 unheard=[] lively=32.0
+     take 2: bad=1 [('الشَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.367 unheard=['ولعت'] lively=25.4
+     take 3: bad=3 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('فِي', ['I->U']), ('voice', ["voice drift 0.29-1.12 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.567 unheard=['ولعت'] lively=31.1
+     take 4: bad=2 [('الشَّطَّة', ['article il- not said (ال dropped)']), ('بُقِّي', ['U->A (unclear)'])] whisper=0.467 unheard=['ولعت'] lively=25.3
+     take 5: bad=1 [('الشَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.067 unheard=[] lively=20.1
+     take 6: bad=1 [('الشَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.133 unheard=[] lively=27.1
+     take 7: bad=0 [] whisper=0.067 unheard=[] lively=14.5
+     take 8: bad=2 [('فِي', ['I->U']), ('الكُبَّايَة', ['article il- not said (ال dropped)'])] whisper=0.233 unheard=[] lively=16.9
+   => BEST bad=0 [] whisper=0.067 (8 takes)
+      say: الشَّطَّة ولعت في بُءِّي! فين الكُبَّايَة؟
+      heard: الشطة ولعت في بوقي فين الكباية
+      phones: ə ʃ ɔ t[ a w l aː t b u ʔ i f i n ə k u b ɛ j a
+TOTAL dur 17.08 s | lines with vowel issues: 0 | worst whisper 0.067
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40874.89it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | الشطة@0.00 | ولعت@0.44 | في@0.70 | بُقي!@0.80 | فين@1.27 | الكوباية؟!@1.45
+l1 cut 0.13s flow=live nbad=0 pauses=0 | استني!@0.00 | المَيَّة@0.56 | هتنشر@1.21 | الحرقان@1.65 | في@2.13 | بُقِك@2.29 | أكتر.@2.69
+l2 cut 0.00s flow=live nbad=0 pauses=0 | والشطة@0.00 | فيها@0.55 | مادة@0.85 | بتلخبط@1.31 | عصب@1.83 | الحرارة@2.15 | فيحس@2.59 | إن@3.09 | فيه@3.25 | نار!@3.49
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | أطفي@0.50 | النار@0.64 | دي@0.98 | إزاي؟!@1.30
+l4 cut 0.22s flow=live nbad=0 pauses=0 | اشربي@0.00 | لبن@0.35 | هو@0.65 | اللي@0.89 | بيشيل@1.15 | الشطة@1.55 | بجد!@1.97
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يبقى@0.00 | الكشري@0.23 | لازم@0.63 | يتاكل@1.01 | مع@1.31 | كوباية@1.43 | لبن!@1.75
+[FS/FS-B36] 18.91s 1134 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B36/FS-B36.mp4
