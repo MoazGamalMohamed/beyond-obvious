@@ -11,7 +11,9 @@ so shorts still being fixed keep their place on main's schedule (no hold/re-add 
   python3 fs_rerelease.py yt FS-B03,FS-B06        after the merge (needs the autopost mount):
         * clears publishAt of the current upload (kept private), then uploads the new render private with the
           slot's publishAt through fs_release.release_youtube (old id recorded as superseded: duplicate guard).
-TikTok: dispatch tiktok_buffer_fs.yml mode=withdraw EPISODES=... ; the next post run queues the new mp4.
+TikTok: dispatch tiktok_buffer_fs.yml mode=withdraw EPISODES=... BEFORE the merge. withdraw records the sha of the
+video on main, and an item is re-queued only once main's video differs from that sha: withdrawn after the merge,
+the NEW video is recorded and the short is blocked for good (Dec 8: had to delete those 11 state entries).
 """
 import datetime, json, os, shutil, subprocess, sys
 
