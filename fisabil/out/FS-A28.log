@@ -269,3 +269,123 @@ l2 cut 0.00s flow=raw nbad=1 pauses=0 | يا@0.00 | سلام!@0.28 | هصوره@
 l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.32 | لفوق@1.70 | أعلى@2.19 | من@2.78 | العمارات!@2.92
 l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.13 | البيت؟@1.23
 l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@0.99 | يوم،@1.21 | ومن@1.59 | غير@1.85 | ميعاد!@2.09
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4922.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4039.01it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4922.55it/s]
+[1] P/Mohammed: هيبان في السما كبير أوي… زي كفك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20961.14it/s]
+     take 1: bad=1 [('هَيْبَان', ['extra vowel I'])] whisper=0.033 unheard=[] lively=19.3
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=31.9
+     take 3: bad=0 [] whisper=0.033 unheard=[] lively=16.7
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: هيبان فِي السَّمَا كِبِير أَوِي. زَيّ كَفَّك!
+      heard: هيبان في السماء كبير أوي زي كفك
+      phones: h aɪ b ɛ n f i s s a m ɛ k i b iː r aʊ i z aɪ k a f a k
+TOTAL dur 15.49 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12685.35it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.60 | القمر@0.82 | منظر@1.38 | يجنن!@1.74
+l1 cut 0.06s flow=live nbad=0 pauses=0 | هيبان@0.00 | في@0.34 | السما@0.46 | كبير@0.78 | أوي@1.06 | زي@1.39 | كفك!@1.79
+l2 cut 0.00s flow=raw nbad=1 pauses=0 | يا@0.00 | سلام!@0.28 | هصوره@0.82 | كل@1.28 | ليلة.@1.58
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.34 | لفوق@1.70 | أعلى@2.19 | من@2.80 | العمارات!@2.94
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.11 | البيت؟@1.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@1.01 | يوم،@1.23 | ومن@1.61 | غير@1.89 | ميعاد!@2.11
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5178.15it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 408/527 [00:00<00:00, 4079.03it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5021.45it/s]
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25683.62it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.17-0.47 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.243 unheard=['سلام'] lively=28.0
+     take 2: bad=2 [('هَصَوَّرُه', ['dropped A*', 'dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=16.6
+     take 3: bad=1 [('voice', ["voice drift 0.16-0.68 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=28.4
+     take 4: bad=1 [('سَلَام', ['dropped A', 'dropped A'])] whisper=0.481 unheard=['سلام'] lively=25.6
+     take 5: bad=3 [('هَصَوَّرُه', ['dropped A*']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.17-0.61 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=20.1
+     take 6: bad=2 [('سَلَام', ['A->I']), ('هَصَوَّرُه', ['dropped U'])] whisper=0.000 unheard=[] lively=21.4
+     take 7: bad=2 [('هَصَوَّرُه', ['dropped A*', 'dropped A*', 'dropped U']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=22.1
+     take 8: bad=2 [('هَصَوَّرُه', ['dropped A*']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=27.1
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.16-0.68 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَا سَلَام! هَصَوَّرُه كُلّ ليلة.
+      heard: يا سلام هصوروا كل ليلة
+      phones: j a s a l e m ħ a s a w a ɹ u k u l l iː l a
+TOTAL dur 15.04 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5024.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 416/527 [00:00<00:00, 4138.61it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4845.62it/s]
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18918.79it/s]
+     take 1: bad=1 [('كُلّ', ['extra vowel A'])] whisper=0.048 unheard=[] lively=20.2
+     take 2: bad=1 [('كُلّ', ['extra vowel A'])] whisper=0.048 unheard=[] lively=18.1
+     take 3: bad=2 [('سَلَام', ['dropped A']), ('هَصَوَّرُه', ['dropped A*', 'dropped U'])] whisper=0.048 unheard=[] lively=15.7
+     take 4: bad=2 [('هَصَوَّرُه', ['dropped A*', 'dropped U']), ('كُلّ', ['extra vowel A'])] whisper=0.048 unheard=[] lively=19.6
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=25.2
+     take 6: bad=2 [('هَصَوَّرُه', ['dropped A*']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=26.6
+     take 7: bad=1 [('voice', ["voice drift 0.15-0.63 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=29.9
+     take 8: bad=4 [('سَلَام', ['dropped A']), ('هَصَوَّرُه', ['dropped A*']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.16-1.68 s at 142 Hz = 0.70x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.867 unheard=['هصوره', 'ليله'] lively=17.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يا سلام! هصوره كل لِيلَة.
+      heard: يا سلام هصوروا كل ليلة
+      phones: j a s e l a a s a w a ɹ u k u l l i l i l a
+TOTAL dur 15.04 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12333.28it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.60 | القمر@0.82 | منظر@1.38 | يجنن!@1.74
+l1 cut 0.06s flow=live nbad=0 pauses=0 | هيبان@0.00 | في@0.34 | السما@0.46 | كبير@0.78 | أوي@1.06 | زي@1.39 | كفك!@1.79
+l2 cut 0.00s flow=live nbad=2 pauses=0 | يا@0.00 | سلام!@0.15 | هصوره@0.69 | كل@1.26 | ليلة.@1.54
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.34 | لفوق@1.70 | أعلى@2.19 | من@2.80 | العمارات!@2.94
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.11 | البيت؟@1.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@1.01 | يوم،@1.23 | ومن@1.61 | غير@1.89 | ميعاد!@2.11
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5091.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4059.63it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4737.65it/s]
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25802.86it/s]
+     take 1: bad=2 [('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.15-0.57 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=23.9
+     take 2: bad=3 [('سَلَام', ['dropped A']), ('هَصَوَّرُه', ['dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=27.0
+     take 3: bad=3 [('سَلَام', ['dropped A']), ('هَصَوَّرُه', ['dropped A*', 'dropped U']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=26.7
+     take 4: bad=1 [('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=27.1
+     take 5: bad=2 [('هَصَوَّرُه', ['dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=29.0
+     take 6: bad=2 [('هَصَوَّرُه', ['dropped U']), ('كُلّ', ['extra vowel A'])] whisper=0.048 unheard=[] lively=29.0
+     take 7: bad=3 [('هَصَوَّرُه', ['dropped A*', 'dropped U']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.17-0.63 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=31.3
+     take 8: bad=2 [('هَصَوَّرُه', ['dropped A*', 'dropped A*', 'dropped U']), ('voice', ["voice drift 0.17-1.75 s at 136 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=27.5
+   => BEST bad=1 [(3, 'كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَا سَلَام! هَصَوَّرُه كل لِيلَة.
+      heard: يا سلام هصوروا كل ليلة
+      phones: j a s a l aː m p a s a w a r u k u a l i l iː l a
+TOTAL dur 15.04 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5528.93it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 395/527 [00:00<00:00, 3948.84it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4907.09it/s]
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17263.36it/s]
+     take 1: bad=1 [('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.048 unheard=[] lively=19.6
+     take 2: bad=2 [('سَلَام', ['dropped A', 'dropped A']), ('كُلّ', ['extra vowel I'])] whisper=0.481 unheard=['سلام'] lively=25.4
+     take 3: bad=3 [('سَلَام', ['dropped A']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.16-1.65 s at 133 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=17.2
+     take 4: bad=1 [('كُلّ', ['extra vowel A'])] whisper=0.048 unheard=[] lively=18.8
+     take 5: bad=2 [('هَصَوَّرُه', ['dropped U']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=25.2
+     take 6: bad=4 [('سَلَام', ['dropped A']), ('هَصَوَّرُه', ['dropped A*', 'dropped A*', 'dropped U']), ('كُلّ', ['extra vowel I']), ('voice', ["voice drift 0.23-0.63 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=16.7
+     take 7: bad=1 [('هَصَوَّرُه', ['dropped A*'])] whisper=0.867 unheard=['هصوره', 'ليله'] lively=16.9
+     take 8: bad=2 [('كُلّ', ['extra vowel e']), ('voice', ["voice drift 0.17-0.64 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.581 unheard=['سلام', 'هصوره'] lively=23.3
+   => BEST bad=1 [(3, 'كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.048 (8 takes)  <-- CHECK
+      say: يَا سَلَام! هَصَوَّرُه كُلّ لِيلَة.
+      heard: يا سلام هصور كل ليلة
+      phones: j a s a l e m h a s a w o ɹ u k u a l i l iː l a
+TOTAL dur 15.04 s | lines with vowel issues: 1 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6448.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 416/527 [00:00<00:00, 4156.94it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4947.73it/s]
+[2] E/Mariam: يا سلام! هصوره كل ليلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11541.28it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=28.9
+     take 2: bad=2 [('سَلَام', ['dropped A']), ('voice', ["voice drift 0.23-1.74 s at 146 Hz = 0.71x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=22.8
+     take 3: bad=2 [('سَلَام', ['dropped A']), ('voice', ["voice drift 0.15-0.57 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=19.7
+     take 4: bad=0 [] whisper=0.048 unheard=[] lively=21.4
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: يَا سَلَام! هَصَوَّرُه كُلّ لِيلَة.
+      heard: يا سلام هصوروا كل ليلة
+      phones: j a s a l e m χ a s a w a ɹ u k u l l iː l a
+TOTAL dur 15.04 s | lines with vowel issues: 0 | worst whisper 0.167
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19683.72it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | المشتري@0.18 | مكان@0.60 | القمر@0.82 | منظر@1.38 | يجنن!@1.74
+l1 cut 0.06s flow=live nbad=0 pauses=0 | هيبان@0.00 | في@0.34 | السما@0.46 | كبير@0.78 | أوي@1.06 | زي@1.39 | كفك!@1.79
+l2 cut 0.00s flow=raw nbad=2 pauses=0 | يا@0.00 | سلام!@0.34 | هصوره@0.98 | كل@1.54 | ليلة.@1.70
+l3 cut 0.09s flow=live nbad=0 pauses=0 | بس@0.00 | جاذبيته@0.26 | هتشد@0.88 | البحر@1.34 | لفوق@1.70 | أعلى@2.19 | من@2.80 | العمارات!@2.94
+l4 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | البحر@0.31 | هيزورنا@0.61 | في@1.11 | البيت؟@1.25
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه@0.00 | مرتين@0.43 | كل@1.01 | يوم،@1.23 | ومن@1.61 | غير@1.89 | ميعاد!@2.11
