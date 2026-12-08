@@ -1,17 +1,32 @@
-  [FS-A07] line 4: slip-prone word 'وقع' (failed 67% of 46 takes) - consider rewording
+  [FS-A07] line 1: slip-prone word 'قبل' (failed 61% of 126 takes) - consider rewording
+  [FS-A07] line 4: slip-prone word 'وقع' (failed 71% of 48 takes) - consider rewording
 [FS-A07] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22780.82it/s]
-[FS-A07] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A07 8 2
-   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.51s
-   line 1 P: vowels OK | words 0.036 | lively 15.0 | 2.4s
-   line 2 P: vowels OK | words 0.183 | lively 19.6 | 3.73s
-   line 3 E: vowels OK | words 0.04 | lively 22.0 | 1.87s
-   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.65s
-   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.4s
-  $ fs_words.py FS-A07
-  $ fs_story.py FS-A07 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/FS-A07.mp4
-  $ fs_story.py FS-A07 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/cover.png
-  $ fs_story.py FS-A07 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/qa_sheet.png
-[FS-A07] QA: 21.1s, -14.5 LUFS
-[FS-A07] done in 34.7 min
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44426.30it/s]
+   rescore line 1: 0 -> 1 [('هَتِتْشَدّ', ['extra vowel I where the script has a sukun'])]
+   rescore line 2: 0 -> 1 [('بِتِتْشَدّ', ['extra vowel I where the script has a sukun'])]
+[FS-A07] re-voicing only lines [1, 2]
+  $ fisabil_vo.py FS-A07 8 1,2
+   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.58s
+   line 1 P: vowels [[3, 'هَتِتْشَدّ', ['extra vowel I where the script has a sukun']]] | words 0.036 | lively 16.5 | 2.66s
+   line 2 P: vowels [[3, 'مِن', ['dropped I']]] | words 0.183 | lively 20.3 | 3.51s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.05s
+   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.28s
+   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.48s
+[FS-A07] lines [1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-A07 8 1,2
+   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.58s
+   line 1 P: vowels [[3, 'هَتِتْشَدّ', ['extra vowel A', 'extra vowel I where the script has a sukun']]] | words 0.171 | lively 15.2 | 2.57s
+   line 2 P: vowels [[1, 'بِتِتْشَدّ', ['extra vowel e where the script has a sukun']]] | words 0.049 | lively 14.7 | 3.71s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.05s
+   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.28s
+   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.48s
+[FS-A07] lines [1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-A07 8 1,2
+   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.58s
+   line 1 P: vowels [[3, 'هَتِتْشَدّ', ['extra vowel I where the script has a sukun']]] | words 0.171 | lively 32.5 | 2.45s
+   line 2 P: vowels [[1, 'بِتِتْشَدّ', ['extra vowel I where the script has a sukun']]] | words 0.183 | lively 19.7 | 3.74s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.05s
+   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.28s
+   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.48s
+[FS-A07] lines [1, 2] not clean yet -> stop
+[FS-A07] lines [1, 2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A07 fix
