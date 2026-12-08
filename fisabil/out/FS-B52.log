@@ -208,3 +208,28 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ولو حطيتي الموبايل بعيد شوية الإحساس ده بيختفي مع الوقت
       phones: aɪ w a n aʊ x a t iː t iː l m uː b aɪ l b aɪ d ə ʃ uː w a j a i l ɛ h s ɛ z d ɛ b iː x t i f iː m aː l w a t
 TOTAL dur 20.64 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13384.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12675.39it/s]
+[4] P/Mohammed: أيوه… ولو بطلتي تشيليه في جيبِك، الإحساس ده بيختفي!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39454.78it/s]
+     take 1: bad=0 [] whisper=0.021 unheard=[] lively=14.5
+     take 2: bad=2 [('تِشِيلِيه', ['dropped I']), ('الإِحْسَاس', ['dropped I*'])] whisper=0.210 unheard=['ايوه'] lively=13.8
+     take 3: bad=3 [('أَيْوَه', ['A->I']), ('وِلَو', ['dropped A']), ('تِشِيلِيه', ['I->A (unclear)'])] whisper=0.210 unheard=['ايوه'] lively=14.3
+     take 4: bad=3 [('أَيْوَه', ['dropped A']), ('وِلَو', ['dropped A']), ('الإِحْسَاس', ['dropped I*', 'article il- not said (ال dropped)'])] whisper=0.334 unheard=['ايوه'] lively=14.6
+     take 5: bad=4 [('أَيْوَه', ['dropped A']), ('وِلَو', ['dropped A']), ('جِيبِك', ['I->A (unclear)']), ('الإِحْسَاس', ['extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['ايوه'] lively=14.7
+     take 6: bad=2 [('أَيْوَه', ['dropped A']), ('جِيبِك', ['I->A (unclear)'])] whisper=0.210 unheard=['ايوه'] lively=21.8
+     take 7: bad=2 [('أَيْوَه', ['dropped A']), ('وِلَو', ['dropped A'])] whisper=0.270 unheard=['ايوه'] lively=15.9
+     take 8: bad=1 [('تِشِيلِيه', ['dropped I'])] whisper=0.334 unheard=['ايوه'] lively=15.2
+   => BEST bad=0 [] whisper=0.021 (8 takes)
+      say: أَيْوَه، وِلَو بَطَّلْتِي تِشِيلِيه فِي جِيبِك، الإِحْسَاس دَه بِيِخْتِفِي!
+      heard: أيوة ولو بطلت تشيليه في جيبك الإحساس ده بيختفي
+      phones: aɪ w a w y l aʊ b ɔ t ɑ̃ l t i t i ʃ i l iː f iː ɡ e b ɪ k ɛ l ɛ h s a z d a b i x t i f i
+TOTAL dur 19.43 s | lines with vowel issues: 0 | worst whisper 0.095
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37390.09it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | حسيت@0.00 | الموبايل@0.50 | بيرن@0.94 | في@1.38 | جيبي@1.46 | وهو@1.72 | مش@2.06 | معايا@2.20 | أصلًا!@2.52
+l1 cut 0.38s flow=live nbad=0 pauses=0 | دي@0.00 | اسمها@0.26 | الرنة@0.54 | الوهمية@0.86 | وحصلت@1.38 | لأغلب@2.10 | الناس!@2.44
+l2 cut 0.39s flow=live nbad=0 pauses=0 | المخ@0.00 | اتعود@0.39 | يستنى@0.85 | الرنة@1.35 | فأي@1.59 | حركة@2.12 | في@2.56 | الهدوم@2.64 | يفتكرها@3.04 | رسالة!@3.62
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الرنة@0.28 | دي@0.52 | من@0.72 | دماغي@0.80 | أنا؟!@1.24
+l4 cut 0.30s flow=live nbad=0 pauses=0 | أيوه@0.00 | ولو@0.24 | بطلتي@0.72 | تشيليه@1.18 | في@1.70 | جيبِك،@1.78 | الإحساس@2.14 | ده@2.74 | بيختفي!@2.88
+l5 cut 0.02s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هسيبه@0.45 | في@1.05 | الأوضة@1.13 | التانية!@1.41
