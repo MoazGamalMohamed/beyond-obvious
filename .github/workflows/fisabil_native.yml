@@ -23,6 +23,7 @@ jobs:
     outputs:
       src: ${{ steps.p.outputs.src }}
       shards: ${{ steps.p.outputs.shards }}
+      assemble_only: ${{ steps.p.outputs.assemble_only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,9 +35,12 @@ jobs:
         run: |
           echo "src=$(jq -r .src fisabil/native/job.json)" >> "$GITHUB_OUTPUT"
           echo "shards=$(jq -c '[range(0; .shards)]' fisabil/native/job.json)" >> "$GITHUB_OUTPUT"
+          # assemble_only: the shards' transcripts are already committed under fisabil/native/work/
+          echo "assemble_only=$(jq -r '.assemble_only // false' fisabil/native/job.json)" >> "$GITHUB_OUTPUT"
 
   transcribe:
     needs: plan
+    if: needs.plan.outputs.assemble_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -79,6 +83,7 @@ jobs:
 
   assemble:
     needs: [plan, transcribe]
+    if: ${{ !cancelled() && (needs.transcribe.result == 'success' || needs.transcribe.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -102,6 +107,7 @@ jobs:
           key: fs-hf-v3
           fail-on-cache-miss: true
       - uses: actions/download-artifact@v4
+        if: needs.transcribe.result == 'success'
         with:
           pattern: native-shard-*
           path: fisabil/native/work
