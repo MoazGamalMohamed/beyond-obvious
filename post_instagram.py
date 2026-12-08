@@ -25,7 +25,7 @@ DEFAULT_BOOST = ("\n\nNew science short every day — follow @beyondobvious for 
                  "#sciencefacts #didyouknow #stem #funfacts #educational #sciencetok #learnsomething")
 # Author's first comment, posted right after publish (extra reach; needs
 # instagram_manage_comments — skipped automatically if not granted).
-DEFAULT_FIRST_COMMENT = "Which one surprised you? \U0001f447 Follow for a new science short every day!"
+DEFAULT_FIRST_COMMENT = "Which one surprised you? \U0001f447"
 
 
 def _with_thumb(data, thumb_offset):
