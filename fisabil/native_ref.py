@@ -206,9 +206,11 @@ def compare(text, wav, words, ph):
             bad.append(f"«{words[k][0]}» {d} ({' '.join(ours)} | moaz {' '.join(his)})")
     # shadda: a doubled consonant must be held about as long, relative to the line's pace, as moaz holds it
     # (eg_timing: forced alignment of both readings; catches «حبّاية» said with one b, B07 Dec 8)
-    if not e.get("recovered") and len(words) == len(e.get("targets", [])) == len(hw):
+    if not e.get("recovered") and len(words) == len(e.get("targets", [])) == len(hw) \
+            and ("timing" in e or os.path.exists(os.path.join(HERE, e["file"]))):
         import eg_timing as TM
-        for wi, _w, why, r, h in TM.compare(wav, words, e["targets"], os.path.join(HERE, e["file"]), hw):
+        his = e.get("timing") if "timing" in e else os.path.join(HERE, e["file"])   # audio is kept out of git
+        for wi, _w, why, r, h in TM.compare(wav, words, e["targets"], his, hw):
             bad.append(f"«{words[wi][0]}» {why} ({r} vs moaz {h})")
     g = e["gaps"]
     for k in range(n - 1 if USE_PAUSES and not e.get("recovered") else 0):   # recovered cuts: times too unsure

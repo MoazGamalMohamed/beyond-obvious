@@ -205,10 +205,15 @@ def ratios(path, words_diac, word_times=None):
     return out
 
 
-def compare(our_wav, our_words, words_diac, his_file, his_words, gate_long=False):
+def compare(our_wav, our_words, words_diac, his, his_words=None, gate_long=False):
     """long vowels / geminates of our take that are clearly shorter than in moaz's reading of the same line.
+    his: his ratios as stored in native/index.json ("timing": {"wi,ui": [kind, ratio]}), or his audio file.
     -> [(word index, word, problem, ours, his)]"""
-    ours, his = ratios(our_wav, words_diac, our_words), ratios(his_file, words_diac, his_words)
+    ours = ratios(our_wav, words_diac, our_words)
+    if isinstance(his, dict):
+        his = {tuple(int(x) for x in k.split(",")): (v[0], v[1]) for k, v in his.items()}
+    else:
+        his = ratios(his, words_diac, his_words)
     bad = []
     for key, (k, r) in ours.items():
         if key not in his or his[key][0] != k:

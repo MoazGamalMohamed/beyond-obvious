@@ -205,8 +205,11 @@ def analyse(wm, code, i, text, a, sr=16000, hw=None):
     tr = []
     V.check_line(tg, " ".join(p for p, _t in ph), set(range(len(tg))), FT.hard_set(toks), cons, brk,
                  native="off", trace=tr)
+    import eg_timing as TM                                               # his phone timing, stored (the audio
+    tim = TM.ratios(wav, tg, words)                                      # itself stays out of the public repo)
     os.remove(wav)
-    return {"code": code, "i": i, "text": text, "targets": tg, "file": rel, "heard": heard,
+    return {"timing": {f"{a},{b}": [k, round(x, 3)] for (a, b), (k, x) in tim.items()}, "timing_version": TM.VERSION,
+            "code": code, "i": i, "text": text, "targets": tg, "file": rel, "heard": heard,
             "score": round(FT.wscore(text, heard), 3), "words": words, "gaps": gaps,
             "phones": [[p, round(t, 3)] for p, t in ph], "flags": [[wi, why] for wi, _pos, why in tr],
             "extra": extra, "comment_words": comments, "version": NR.VERSION}
