@@ -48,3 +48,39 @@ l5 cut 0.00s flow=live nbad=0 pauses=0 | ولما@0.00 | تلمس@0.30 | معد�
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.28 | بطارية@0.38 | ماشية@0.76 | ومحدش@1.32 | بيشحن@1.86 | موبايله@2.24 | مني؟!@2.60
 [FS/FS-B12] 22.64s 1358 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B12/FS-B12.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17749.95it/s]
+l0 cut 0.25s flow=live nbad=0 pauses=0 | آه!@0.00 | الأوكرة@0.48 | كهربتني!@0.94
+l1 cut 0.18s flow=live nbad=0 pauses=0 | مش@0.00 | الأوكرة@0.28 | ده@0.70 | إنت@1.06 | اللي@1.38 | متشحن.@1.58
+l2 cut 0.63s flow=live nbad=0 pauses=0 | لما@0.00 | تمشي@0.26 | على@0.58 | السجادة،@0.70 | جسمك@1.24 | بيلم@1.71 | شحنات@1.97 | زي@2.48 | البطارية.@2.71
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | اشمعنى@0.24 | الشتا؟!@0.82
+l4 cut 0.26s flow=live nbad=0 pauses=0 | الهوا@0.00 | في@0.40 | الشتا@0.48 | ناشف@0.80 | فجسمك@1.20 | بيلم@1.72 | شحنات@2.06 | أكتر.@2.58
+l5 cut 0.12s flow=live nbad=0 pauses=0 | ولما@0.00 | تلمس@0.30 | معدن@0.64 | الشحنة@1.02 | كلها@1.78 | بتجري@2.12 | مرة@2.54 | واحدة.@2.86
+l6 cut 0.00s flow=live nbad=1 pauses=0 | يعني@0.00 | أنا@0.28 | بطارية@0.38 | ماشية@0.76 | ومحدش@1.08 | بيشحن@1.62 | موبايله@2.08 | مني؟!@2.44
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4972.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 401/527 [00:00<00:00, 4007.69it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5008.53it/s]
+[6] E/Mariam: يعني أنا بطارية ماشية… ومحدش بيشحن موبايله مني؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26121.60it/s]
+     take 1: bad=2 [('بَطَّارِيَّة', ['dropped A*']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.104 unheard=[] lively=10.0
+     take 2: bad=2 [('أَنَا', ['dropped A']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.022 unheard=[] lively=14.8
+     take 3: bad=2 [('أَنَا', ['dropped A']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.000 unheard=[] lively=17.6
+     take 4: bad=2 [('بَطَّارِيَّة', ['dropped A*']), ('وِمَحَدِّش', ['dropped A', 'dropped I*'])] whisper=0.000 unheard=[] lively=16.1
+     take 5: bad=1 [('بِيِشْحِن', ['I->A (unclear)'])] whisper=0.022 unheard=[] lively=13.9
+     take 6: bad=2 [('أَنَا', ['dropped A']), ('وِمَحَدِّش', ['dropped A'])] whisper=0.022 unheard=[] lively=14.2
+     take 7: bad=0 [] whisper=0.127 unheard=[] lively=12.1
+     take 8: bad=1 [('وِمَحَدِّش', ['I->U (unclear)'])] whisper=0.044 unheard=[] lively=17.7
+   => BEST bad=0 [] whisper=0.127 (8 takes)
+      say: يعني أَنَا بطارية ماشية، وِمَحَدِّش بيشحن موبايله مِنِّي؟
+      heard: يعني أنا بطارية ماشية وما حدش بيشحم موبايله مني
+      phones: j a n i ʔ a n a b ɔ t o r i a m a s j a w u m a ħ a d ə s b i ʃ ħ e m u b a l u m i n n iː
+TOTAL dur 18.5 s | lines with vowel issues: 0 | worst whisper 0.127
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26483.77it/s]
+l0 cut 0.25s flow=live nbad=0 pauses=0 | آه!@0.00 | الأوكرة@0.48 | كهربتني!@0.94
+l1 cut 0.18s flow=live nbad=0 pauses=0 | مش@0.00 | الأوكرة@0.28 | ده@0.70 | إنت@1.06 | اللي@1.38 | متشحن.@1.58
+l2 cut 0.63s flow=live nbad=0 pauses=0 | لما@0.00 | تمشي@0.26 | على@0.58 | السجادة،@0.70 | جسمك@1.24 | بيلم@1.71 | شحنات@1.97 | زي@2.48 | البطارية.@2.71
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | اشمعنى@0.24 | الشتا؟!@0.82
+l4 cut 0.26s flow=live nbad=0 pauses=0 | الهوا@0.00 | في@0.40 | الشتا@0.48 | ناشف@0.80 | فجسمك@1.20 | بيلم@1.72 | شحنات@2.06 | أكتر.@2.58
+l5 cut 0.12s flow=live nbad=0 pauses=0 | ولما@0.00 | تلمس@0.30 | معدن@0.64 | الشحنة@1.02 | كلها@1.78 | بتجري@2.12 | مرة@2.54 | واحدة.@2.86
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | أنا@0.36 | بطارية@0.50 | ماشية@0.88 | ومحدش@1.24 | بيشحن@1.90 | موبايله@2.30 | مني؟!@2.68
+[FS/FS-B12] 21.46s 1287 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B12/FS-B12.mp4
