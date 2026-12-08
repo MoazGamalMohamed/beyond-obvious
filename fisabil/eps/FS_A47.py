@@ -8,7 +8,7 @@ _m, _c = music("Investigations")
 EP = dict(code="FS-A47", kind="لو", title="لو الأرض كانت مكعب؟ 🧊", hook="لو الأرض مكعب؟",
           music=_m, credit=_c, lines=lines(
     ("E", "لو الأرض كانت مكعب… أنا هقعد على الحرف!"),
-    ("P", "الجاذبية هتشد كل حاجة لنص كل وش في المكعب."),
+    ("P", "الجاذبية هتشد كل حاجة في نص كل وش."),
     ("P", "فالبحار كلها هتتلم في النص… والحروف هتكون برا الهوا!"),
     ("E", "يعني على الحرف مفيش هوا؟"),
     ("P", "ولو مشيتي من النص للحرف… هتحسي إنك طالعة أعلى جبل في الدنيا!"),
@@ -21,8 +21,8 @@ PIN = "لو الأرض مكعب… تحب تسكن في النص ولا على �
 BEATS = [
     dict(shot="hook", who="E", mood="happy", arms="point", sticker=("هقعد على الحرف!", "الحرف"),
          props=[P("1f9ca", w=0, x=820, y=500, size=250, anim="spin"), P("1f30d", w="الأرض", x=250, y=560, size=200, anim="pop")]),
-    dict(shot="scene", bg="space", who="P", props=[P("1f9ca", w="المكعب", x=540, y=720, size=330, anim="pulse")],
-         arrow=("لنص", 540, 700, 860, 520), labels=[("كل حاجة للنص!", "لنص", 540, 380)]),
+    dict(shot="scene", bg="space", who="P", props=[P("1f9ca", w=0, x=540, y=720, size=330, anim="pulse")],
+         arrow=("نص", 540, 700, 860, 520), labels=[("كل حاجة للنص!", "نص", 540, 380)]),
     dict(shot="scene", bg="space", who="P", props=[P("1f30a", w="فالبحار", x=540, y=760, size=260, anim="swing"),
          P("1f3d4_fe0f", w="والحروف", x=850, y=620, size=200, anim="grow"), P("1f3d4_fe0f", w="والحروف", x=230, y=620, size=200, anim="grow")],
          labels=[("برا الهوا!", "برا", 540, 380)], kick="برا"),

@@ -165,3 +165,27 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: زي الأفلام يبقى هصور فيديو أكسر الدنيا
       phones: z a j i l a f l e j e b a h a s a w a r v i dʒ uː ʔ a k a s t a r i d e n j a
 TOTAL dur 16.35 s | lines with vowel issues: 1 | worst whisper 0.04
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5154.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 459/527 [00:00<00:00, 4588.60it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4658.48it/s]
+[5] E/Mariam: زي الأفلام؟ يبقى هصور فيديو حالًا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17505.86it/s]
+     take 1: bad=2 [('الأَفْلَام', ['interdental th/dh (not Egyptian)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.065 unheard=[] lively=11.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=22.8
+     take 3: bad=3 [('الأَفْلَام', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('هَصَوَّر', ['dropped A*']), ('فِيدْيُو', ['dropped I'])] whisper=0.032 unheard=[] lively=28.1
+     take 4: bad=3 [('الأَفْلَام', ['dropped A']), ('هَصَوَّر', ['dropped A*', 'dropped A*']), ('voice', ["voice drift 0.17-0.58 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=28.9
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=23.3
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: زَيّ الأفلام؟ يبقى هَصَوَّر فِيدْيُو حَالًا!
+      heard: زي الأفلام يبقى هصور فيديو حالا
+      phones: z a l ʔ a f l a iː b ʔ a ħ a s a w a r s i d j ħ aː l a n
+TOTAL dur 15.79 s | lines with vowel issues: 0 | worst whisper 0.04
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16484.69it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أنا@0.00 | هنط@0.18 | على@0.52 | القمر@0.68 | وأوصل@1.14 | للنجوم!@1.58
+l1 cut 0.00s flow=live nbad=0 pauses=0 | الجاذبية@0.00 | هناك@0.65 | أضعف@0.99 | ست@1.43 | مرات@1.81 | من@2.21 | هنا.@2.35
+l2 cut 0.07s flow=live nbad=0 pauses=0 | يعني@0.00 | نطة@0.28 | نص@0.50 | متر@0.78 | هنا@1.16 | هناك@1.38 | تلاتة@1.83 | متر!@2.01
+l3 cut 0.00s flow=live nbad=0 pauses=0 | تلاتة@0.00 | متر@0.30 | بس؟@0.54 | كنت@0.94 | ناوية@1.28 | أوصل@1.48 | للنجوم!@1.78
+l4 cut 0.23s flow=tight nbad=0 pauses=0 | وهتنزلي@0.00 | براحة@0.56 | أوي@0.98 | زي@1.24 | الحركة@1.65 | البطيئة.@2.09
+l5 cut 0.00s flow=live nbad=0 pauses=0 | زي@0.00 | الأفلام؟@0.22 | يبقى@0.75 | هصور@1.11 | فيديو@1.41 | حالًا!@1.73
+[FS/FS-A27] 17.67s 1060 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A27/FS-A27.mp4

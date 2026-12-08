@@ -1,0 +1,19 @@
+  [FS-A49] line 2: slip-prone word 'والقمر' (failed 67% of 72 takes) - consider rewording
+  [FS-A49] line 4: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
+  [FS-A49] line 5: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
+[FS-A49] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40657.16it/s]
+[FS-A49] re-voicing only lines [0]
+  $ fisabil_vo.py FS-A49 8 0
+   line 0 E: vowels OK | words 0.022 | lively 19.1 | 2.96s
+   line 1 P: vowels OK | words 0.021 | lively 17.2 | 4.38s
+   line 2 P: vowels OK | words 0.0 | lively 14.3 | 4.74s
+   line 3 E: vowels OK | words 0.038 | lively 28.6 | 2.08s
+   line 4 P: vowels OK | words 0.0 | lively 13.8 | 4.07s
+   line 5 E: vowels OK | words 0.026 | lively 19.5 | 2.71s
+  $ fs_words.py FS-A49
+  $ fs_story.py FS-A49 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A49/FS-A49.mp4
+  $ fs_story.py FS-A49 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A49/cover.png
+  $ fs_story.py FS-A49 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A49/qa_sheet.png
+[FS-A49] QA: 22.1s, -14.3 LUFS
+[FS-A49] done in 25.1 min

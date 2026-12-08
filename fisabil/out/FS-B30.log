@@ -217,3 +217,66 @@ l4 cut 0.33s flow=tight nbad=0 pauses=0 | جربي@0.00 | كوباية@0.45 | ف
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كل@0.22 | كوباية@0.36 | فيها@0.78 | بحر@1.04 | صغير؟!@1.28
 [FS/FS-B30] 17.52s 1051 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/FS-B30.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5238.44it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  69%|██████▊   | 361/527 [00:00<00:00, 3608.78it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4688.17it/s]
+[4] P/Mohammed: جربي كوباية فاضية… هتسمعي نَفْس الموج.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22520.89it/s]
+     take 1: bad=1 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.059 unheard=[] lively=12.2
+     take 2: bad=2 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['A->O'])] whisper=0.059 unheard=[] lively=11.7
+     take 3: bad=2 [('جَرَّبِي', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['A->O'])] whisper=0.088 unheard=[] lively=19.5
+     take 4: bad=2 [('جَرَّبِي', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['A->O'])] whisper=0.059 unheard=[] lively=12.8
+     take 5: bad=4 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['A->O']), ('فَاضْيَة', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('المُوج', ['article l not said (ال dropped)'])] whisper=0.178 unheard=[] lively=15.8
+     take 6: bad=1 [('كُبَّايَة', ['A->O'])] whisper=0.059 unheard=[] lively=13.5
+     take 7: bad=3 [('كُبَّايَة', ['A->O']), ('هَتِسْمَعِي', ['dropped I*']), ('المُوج', ['article il- not said (ال dropped)'])] whisper=0.059 unheard=[] lively=16.8
+     take 8: bad=1 [('جَرَّبِي', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.178 unheard=[] lively=11.4
+   => BEST bad=1 [(1, 'كُبَّايَة', ['A->O'])] whisper=0.059 (8 takes)  <-- CHECK
+      say: جربي كباية فاضية، هتسمعي نَفْس الموج.
+      heard: جاربي كباية فاضية هتسمعي نفس الموج
+      phones: ɡ ɔ r ɔ b iː k ə b eː ɔ f ɔ d i ɔ h a t ə s m a iː n a f s ə l m ʊ ɡ
+TOTAL dur 15.6 s | lines with vowel issues: 1 | worst whisper 0.154
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5373.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4037.89it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5009.70it/s]
+[4] P/Mohammed: جربي كوباية فاضية… هتسمعي نَفْس الموج.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24904.56it/s]
+     take 1: bad=1 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.178 unheard=[] lively=16.4
+     take 2: bad=1 [('جَرَّبِي', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.088 unheard=[] lively=13.9
+     take 3: bad=1 [('كُبَّايَة', ['U->e (unclear)', 'A->O'])] whisper=0.088 unheard=[] lively=12.2
+     take 4: bad=2 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['A->O'])] whisper=0.178 unheard=[] lively=16.2
+     take 5: bad=1 [('جَرَّبِي', ['dropped A*', 'shadda not held (doubled consonant said single) (0.52 vs moaz 1.17)'])] whisper=0.059 unheard=[] lively=11.8
+     take 6: bad=1 [('كُبَّايَة', ['dropped U', 'shadda not held (doubled consonant said single) (0.54 vs moaz 1.37)'])] whisper=0.178 unheard=[] lively=16.0
+     take 7: bad=1 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.088 unheard=[] lively=14.0
+     take 8: bad=2 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['A->O'])] whisper=0.118 unheard=[] lively=10.3
+   => BEST bad=1 [(0, 'جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.178 (8 takes)  <-- CHECK
+      say: جَرَّبِي كُبَّايَة فَاضْيَة، هَتِسْمَعِي نَفْس المُوج.
+      heard: جرابي كباة فضية هتسمعي نفس الموج
+      phones: ɡ ɔ l ɔ b i k u b ɛ f ɔ d j h ɛ t i s m a ʁ iː n a f s e l m uː ɡ dʒ
+TOTAL dur 15.6 s | lines with vowel issues: 1 | worst whisper 0.178
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5195.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 407/527 [00:00<00:00, 4028.43it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4686.32it/s]
+[4] P/Mohammed: جربي كوباية فاضية… هتسمعي نَفْس الموج.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24964.69it/s]
+     take 1: bad=1 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.059 unheard=[] lively=12.9
+     take 2: bad=2 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['A->O'])] whisper=0.059 unheard=[] lively=13.0
+     take 3: bad=0 [] whisper=0.088 unheard=[] lively=15.9
+     take 4: bad=3 [('جَرَّبِي', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('فَاضْيَة', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('نَفْس', ['A->O'])] whisper=0.059 unheard=[] lively=15.5
+     take 5: bad=1 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.059 unheard=[] lively=11.9
+     take 6: bad=3 [('جَرَّبِي', ['dropped A*']), ('كُبَّايَة', ['dropped U', 'A->O']), ('المُوج', ['article il- not said (ال dropped)'])] whisper=0.148 unheard=[] lively=13.2
+     take 7: bad=2 [('جَرَّبِي', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('كُبَّايَة', ['dropped U'])] whisper=0.178 unheard=[] lively=11.4
+     take 8: bad=1 [('كُبَّايَة', ['A->O'])] whisper=0.059 unheard=[] lively=17.4
+   => BEST bad=0 [] whisper=0.088 (8 takes)
+      say: جربي كُبَّايَة فاضية، هَتِسْمَعِي نَفْس المُوج.
+      heard: جاربي كباية فضية هتسمعي نفس الموج
+      phones: ɡ ɔ r ɔ b i k ʊ b ɛ j f ɔ d i ɔ h a t ɪ s m a iː n a f s ɪ l m uː tʃ
+TOTAL dur 15.42 s | lines with vowel issues: 0 | worst whisper 0.154
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24889.57it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | حطيت@0.00 | الصَّدَفَة@0.30 | على@0.76 | ودني@0.86 | سامعة@1.19 | البحر!@1.59
+l1 cut 0.52s flow=tight nbad=0 pauses=0 | لأ،@0.00 | مش@0.21 | البحر@0.60 | ده@1.04 | صوت@1.33 | الأوضة@1.55 | اللي@2.01 | إنتي@2.21 | فيها.@2.43
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | الصَّدَفَة@0.00 | بتمسك@0.98 | الدوشة@1.46 | اللي@1.84 | حواليكي@1.96 | وتكبرها.@2.50
+l3 cut 0.00s flow=live nbad=0 pauses=0 | مستحيل!@0.00 | ده@0.80 | صوت@1.06 | موج@1.22 | بجد.@1.46
+l4 cut 0.00s flow=live nbad=0 pauses=0 | جربي@0.00 | كوباية@0.38 | فاضية@0.74 | هتسمعي@1.10 | نَفْس@1.76 | الموج.@2.00
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كل@0.22 | كوباية@0.36 | فيها@0.78 | بحر@1.04 | صغير؟!@1.28
+[FS/FS-B30] 17.86s 1071 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/FS-B30.mp4

@@ -69,6 +69,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-08 | January lines that failed every GPU/CPU take (one pass over all of them before re-voicing) | B38 البريزة -> «الحيطة دي ليها وش…»; B40 بيحلو -> أحلى; A42 شوية dropped; B44 سمعت dropped; A46 «في المسافات القصيرة» (MSA q) dropped; B46 القديمة (MSA q) -> «مع السنين»; B48 drift at the start -> «يا خبر… بَلَعْت…»; A52 هتفرملي/ساعتها -> «تقفي في مكانك على طول»; A54 عيني -> «رمشة العين… أسرع منها»; A56 كإنها -> «زي ما تكون», الذرات -> spoken الزَّرَّات (Egyptian z) | `eps/FS_*, eg_lexicon.ALTS, eg_context` |
 | 2026-12-08 | A10 «والجيب» said with a soft ج (j) instead of the Egyptian hard g (moaz) | every ج-word must be heard with g, as moaz says it (his reading decides loanwords like جاكيت); the vowel checker had dʒ and g in one class, so it never saw it | `native_ref.jeem (shipped audio, nref3), native_ref.jeem_take (every take)` |
 | 2026-12-08 | A10: a third voice (moaz): Mariam opened «بلية صغيرة…» at 0.69x her pitch for 0.64 s | low-pitch rule tightened to 0.72x for 0.5 s (the deepest long phrase in all 1577 voiced phrases; also A15 L0, A16 L2) | `eg_voiceid vid3` |
+| 2026-12-08 | January GPU wave 3 (A27–A55 odd): 14 lines failed all 36 takes on the GPU, judged by the gate packed before moaz's reading existed (no waiver for flags he shares). Re-scored on CPU with today's gate first: A29 L3/L4 and A33 L4 now pass; the lines that still failed on the same word were reworded with words from his reading only: A27 L5 الدنيا, A37 L2 «بسرعة القطر» (construct), A39 L2 بيكبر, A41 L3 حلو, A43 L1/L3 فطر/عيش, A45 L2/L5 الضغط/الخاتم (ال at phrase start), A47 L1 لنص/المكعب, A51 L1/L5 الصقر/الصبح, A53 L1/L5 هتقدري/زحليقة (MSA q), A55 L3 المنبه | reword up front + re-voice on CPU (re-score GPU takes with today's gate before rewording) | `eps/FS_A27..A55` |
 
 ## moaz's own corrections (25 words, never overridden)
 
@@ -160,7 +161,7 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
 
-## Construct state (iḍāfa): 50 pairs said with -it, 125 pairs kept -a
+## Construct state (iḍāfa): 50 pairs said with -it, 126 pairs kept -a
 
 Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حياة أجدادنا، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، سرعة النور، سرعة ضوافرك، سكة الدم، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية سنة، مية كيلو، ناحية الشرق، نقطة مية، وربعمية كيلو
 
