@@ -24,7 +24,10 @@ Facts (checked; rounded on screen):
   wide (Wikipedia "Blind spot (vision)") - at about 2 m that is a person's head. First documented by Edme
   Mariotte in the 1660s, who showed it at the court of Louis XIV. The brain fills it in.
 - Fovea: the central ~2 deg of the visual field, about a thumbnail at arm's length; sharp, colour-rich
-  vision falls off steeply outside it.
+  vision falls off steeply outside it. Fovea area is well under 1% of the retina but is heavily over-represented
+  in visual cortex (cortical magnification; Wikipedia "Fovea centralis").
+- Cephalopod (octopus/squid) eyes are wired from behind the photoreceptors -> no blind spot (Wikipedia "Cephalopod eye").
+- The two blind spots sit on the temporal side of each eye's field, so with both eyes open each covers the other's gap.
 - Change blindness door study: Simons & Levin 1998 (Cornell campus): only 7 of 15 pedestrians noticed the
   person they were giving directions to had been swapped.
 - Blinks: 10-15 a minute, 100-150 ms each (Bristow, Haynes, Sylvester, Frith & Rees, Current Biology 2005,
@@ -179,6 +182,9 @@ SCRIPT = [
       "But the wires from all those cells have to leave the eye somewhere. Where they bundle together into the optic nerve, there are no light sensors at all. That's your blind spot. Every eye has one.",
       viz="eyeball", vopt={"focus": "blind"}),
     S("k1000", "shot",
+      "It's a quirk of how our eyes are built. The wiring runs in front of the light sensors, so it has to punch through them to get out. An octopus eye is wired from behind, so an octopus has no blind spot at all.",
+      cap="Octopus eyes: no blind spot", imgs=["clip:retina@5*0.6"]),
+    S("k1000", "shot",
       "Here it is in a real eye. That pale disc, where the blood vessels fan out, is the blind spot.",
       cap="The optic disc: the blind spot", imgs=["bo vision fundus"]),
     S("k1000", "shot",
@@ -195,6 +201,9 @@ SCRIPT = [
       title="IT PAINTS OVER THE HOLE", imgs=["clip:park@3"]),
 
     # ==================== 5. THE PAINTED WORLD ====================
+    S("k1000", "shot",
+      "So why don't you notice it with both eyes open? Because the two blind spots fall on different parts of the scene, and each eye covers the other's gap. Close one eye, and the hole is there all day. You still never see it.",
+      cap="Each eye covers the other's gap", imgs=["clip:park@10"]),
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "statement",
       "One more test. Hold your thumb out at arm's length, and look at the nail.",
@@ -202,6 +211,9 @@ SCRIPT = [
     S("million", "shot",
       "That thumbnail is roughly the size of the only part of the world you see sharply at any moment. It lands on a tiny pit in the retina called the fovea, packed with colour-sensing cells.",
       viz="eyeball", vopt={"focus": "fovea"}),
+    S("million", "shot",
+      "That pit is less than one percent of your retina. Yet a huge share of the visual part of your brain is busy with the little it sends.",
+      cap="Fovea: less than 1% of the retina", imgs=["clip:retina@2*0.7"]),
     S("million", "shot",
       "Everything outside it is blurry, and toward the edges, almost colourless. This is closer to what your eye actually takes in at one glance.",
       viz="fovea", vopt={"img": SPICES, "pts": [(0.30, 0.55), (0.62, 0.40)]}),
