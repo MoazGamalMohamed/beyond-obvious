@@ -1,6 +1,6 @@
 {
  "_comment": "Fi Sabil GPU voicing: mode push = build wave `wave` (one dataset + `shards` Kaggle sessions of 2 x T4, `per_gpu` workers per GPU, listeners on the GPU when the image allows) and then manage; mode manage = only run the manager over `waves`.",
- "mode": "push",
+ "mode": "manage",
  "wave": "jan",
  "episodes": [
   "FS-A26",
@@ -71,9 +71,8 @@
  "parallel": 8,
  "accelerator": "",
  "wait_min": 330,
- "_note": "Dec 7 20:45Z: jan re-packed with the faster kernel (listeners on GPU, 2 workers per GPU). dec-2/dec-3 keep running.",
+ "_note": "Dec 8 02:15Z: manager restarted (the 20:41Z run hit wait_min); jan-1/jan-2 running since 22:06Z/22:29Z, jan-3/jan-4 waiting.",
  "waves": [
-  "dec",
   "jan"
  ],
  "per_gpu": 2
