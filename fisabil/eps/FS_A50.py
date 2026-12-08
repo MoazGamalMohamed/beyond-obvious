@@ -12,7 +12,7 @@ EP = dict(code="FS-A50", kind="لو", title="قلبك هيدق كام مرة ف�
     ("P", "ولو عشتي تمانين سنة… هيدق حوالي تلاتة مليار مرة!"),
     ("E", "تلاتة مليار؟! ومن غير ما يقف؟"),
     ("P", "وطول عمرِك… هيضخ دم يملا أكتر من خمسين حمام سباحة!"),
-    ("E", "خلاص… هسيبه يرتاح شوية وأنام!"),
+    ("E", "خلاص… هسيبه يرتاح وأروح أنام!"),
 ))
 HEADER = "قلبك هيدق كام مرة؟"
 TAIL = 1.4
@@ -29,8 +29,8 @@ BEATS = [
          props=[P("1f493", w="مليار", x=820, y=560, size=220, anim="pulse")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1fa78", w="دم", x=360, y=720, size=220, anim="drop"),
          P("1f3ca", w="حمام", x=780, y=720, size=260, anim="bob")], number=("+٥٠ حمام سباحة", "خمسين", 540, 380, 110)),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("يرتاح شوية!", "يرتاح"),
-         props=[P("1f634", w="وأنام", x=820, y=560, size=220, anim="bob"), P("2764_fe0f", w="هسيبه", x=250, y=560, size=190, anim="pulse")],
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("يرتاح!", "يرتاح"),
+         props=[P("1f634", w="أنام", x=820, y=560, size=220, anim="bob"), P("2764_fe0f", w="هسيبه", x=250, y=560, size=190, anim="pulse")],
          end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
