@@ -1,11 +1,20 @@
-  [FS-B06] line 2: slip-prone word 'بتعصر' (failed 91% of 56 takes) - consider rewording
-  [FS-B06] line 2: slip-prone word 'لقدام' (failed 88% of 56 takes) - consider rewording
-  [FS-B06] line 5: slip-prone word 'موسيقى' (failed 78% of 40 takes) - consider rewording
+  [FS-B06] line 0: slip-prone word 'عملت' (failed 79% of 28 takes) - consider rewording
+  [FS-B06] line 2: slip-prone word 'بتعصر' (failed 84% of 64 takes) - consider rewording
+  [FS-B06] line 5: slip-prone word 'موسيقى' (failed 73% of 44 takes) - consider rewording
 [FS-B06] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24188.80it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45355.39it/s]
+   rescore line 1: 0 -> 1 [('نَفْسَهَا', ['extra vowel E where the script has a sukun'])]
+[FS-B06] re-voicing only lines [1]
+  $ fisabil_vo.py FS-B06 8 1
+   line 0 E: vowels OK | words 0.0 | lively 29.7 | 1.98s
+   line 1 P: vowels OK | words 0.045 | lively 18.7 | 2.12s
+   line 2 P: vowels OK | words 0.0 | lively 16.0 | 3.69s
+   line 3 E: vowels OK | words 0.0 | lively 19.4 | 1.81s
+   line 4 P: vowels OK | words 0.019 | lively 17.1 | 4.08s
+   line 5 E: vowels OK | words 0.0 | lively 19.6 | 2.23s
   $ fs_words.py FS-B06
   $ fs_story.py FS-B06 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/FS-B06.mp4
   $ fs_story.py FS-B06 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/cover.png
   $ fs_story.py FS-B06 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B06/qa_sheet.png
-[FS-B06] QA: 18.4s, -14.4 LUFS
-[FS-B06] done in 7.7 min
+[FS-B06] QA: 17.3s, -14.4 LUFS
+[FS-B06] done in 7.9 min
