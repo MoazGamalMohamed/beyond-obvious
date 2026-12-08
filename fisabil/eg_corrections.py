@@ -147,4 +147,9 @@ ERRORS = [
      "A09 -> «…ولما الهوا دخل البدلة، الوعي رجع!»; A36 -> «ده الحوت الأزرق، ولسه عايش!»", "eps/FS_A09, FS_A36"),
     ("2026-12-08", "A28 «يا سلام!» said salim + Mariam's pitch drift on that line in every round",
      "-> «حلو أوي! هصوره على طول.»", "eps/FS_A28"),
+    ("2026-12-08", "January lines that failed every GPU/CPU take (one pass over all of them before re-voicing)",
+     "B38 البريزة -> «الحيطة دي ليها وش…»; B40 بيحلو -> أحلى; A42 شوية dropped; B44 سمعت dropped; A46 «في المسافات "
+     "القصيرة» (MSA q) dropped; B46 القديمة (MSA q) -> «مع السنين»; B48 drift at the start -> «يا خبر… بَلَعْت…»; A52 "
+     "هتفرملي/ساعتها -> «تقفي في مكانك على طول»; A54 عيني -> «رمشة العين… أسرع منها»; A56 كإنها -> «زي ما تكون», "
+     "الذرات -> spoken الزَّرَّات (Egyptian z)", "eps/FS_*, eg_lexicon.ALTS, eg_context"),
 ]
