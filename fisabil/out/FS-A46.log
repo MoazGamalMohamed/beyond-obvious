@@ -231,3 +231,123 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: عشان بتحوش تقطها للحظة الهجمة
       phones: a ʃ ɛ n b ə t aʊ uː ʃ t o q ɯ t ɔ n ə l ħ a z z a l h ɛ ɡ m
 TOTAL dur 19.66 s | lines with vowel issues: 3 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5534.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 417/527 [00:00<00:00, 4140.69it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4624.08it/s]
+[0] E/Mariam: سباق بين مشمش وأسرع راجل في العالم… مين يكسب؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26147.72it/s]
+     take 1: bad=1 [('العَالَم', ['dropped A'])] whisper=0.071 unheard=[] lively=13.5
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=21.6
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.0
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: سِبَاق بِين مِشْمِش وِأَسْرَع رَاجِل فِي العالم. مِين يِكْسَب؟
+      heard: سبق بين مشمش وأسرع راجل في العالم مين يكسب؟
+      phones: s e b a b iː m i ʃ m i ʃ u ʔ a s r aː r ɑ ɡ e l f e l a l a m i n i j e k s s a b
+[1] P/Mohammed: البطل ده بيجري زي الصاروخ… بس مشمش بتسبقه!
+     take 1: bad=3 [('البَطَل', ['article l not said (ال dropped)']), ('بِيِجْرِي', ['dropped I']), ('بِتِسْبَقُه', ['U->W (vowel heard as consonant)'])] whisper=0.025 unheard=[] lively=12.1
+     take 2: bad=1 [('بِيِجْرِي', ['dropped I'])] whisper=0.025 unheard=[] lively=14.0
+     take 3: bad=2 [('البَطَل', ['article il- not said (ال dropped)']), ('الصَّارُوخ', ['said light (1.21 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.025 unheard=[] lively=11.6
+     take 4: bad=1 [('بِتِسْبَقُه', ['dropped U'])] whisper=0.025 unheard=[] lively=14.7
+     take 5: bad=1 [('مِشْمِش', ['dropped I'])] whisper=0.025 unheard=[] lively=12.0
+     take 6: bad=1 [('الصَّارُوخ', ['said light (1.14 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.025 unheard=[] lively=15.6
+     take 7: bad=1 [('البَطَل', ['article il- not said (ال dropped)'])] whisper=0.025 unheard=[] lively=13.3
+     take 8: bad=0 [] whisper=0.025 unheard=[] lively=16.9
+   => BEST bad=0 [] whisper=0.025 (8 takes)
+      say: البطل ده بِيِجْرِي زي الصَّارُوخ. بس مِشْمِش بِتِسْبَقُه!
+      heard: البطل ده بيجري زي الصاروخ بس مش مش بتسبقه
+      phones: i l b a t a l d e b eː ɡ r iː z a j s s a r uː x b a s s i m ʃ m i ʒ b i t i z b a u
+[4] P/Mohammed: عشان بتنام طول اليوم… وتصحى للهجمة بس!
+     take 1: bad=2 [('بِتْنَام', ['A->O']), ('وِتِصْحَى', ['I->A (unclear)'])] whisper=0.029 unheard=[] lively=14.5
+     take 2: bad=1 [('وِتِصْحَى', ['I->O (unclear)'])] whisper=0.029 unheard=[] lively=12.7
+     take 3: bad=0 [] whisper=0.029 unheard=[] lively=16.4
+     take 4: bad=1 [('وِتِصْحَى', ['I->U (unclear)'])] whisper=0.210 unheard=['بتنام', 'طول'] lively=12.1
+     take 5: bad=1 [('وِتِصْحَى', ['I->U (unclear)', 'said light (0.97 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.210 unheard=['بتنام', 'طول'] lively=10.7
+     take 6: bad=2 [('اليُوم', ['article il- not said (ال dropped)']), ('وِتِصْحَى', ['I->A (unclear)'])] whisper=0.210 unheard=['بتنام', 'طول'] lively=12.4
+     take 7: bad=2 [('بِتْنَام', ['A->O']), ('وِتِصْحَى', ['I->U (unclear)'])] whisper=0.029 unheard=[] lively=13.6
+     take 8: bad=1 [('وِتِصْحَى', ['I->A (unclear)'])] whisper=0.057 unheard=[] lively=17.3
+   => BEST bad=0 [] whisper=0.029 (8 takes)
+      say: عَشَان بتنام طُول اليوم. وِتِصْحَى للهجمة بَسّ!
+      heard: عشان بتنم طول اليوم وتصحى للهجمة بس
+      phones: a ʃ a n b i t a m t uː l ə l j uː m w u t ɯ s a l i l h a ɡ m a b a s
+TOTAL dur 20.17 s | lines with vowel issues: 0 | worst whisper 0.067
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26235.67it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | سباق@0.00 | بين@0.29 | مشمش@0.41 | وأسرع@0.75 | راجل@1.17 | في@1.43 | العالم@1.51 | مين@2.07 | يكسب؟@2.29
+l1 cut 0.32s flow=live nbad=1 pauses=0 | البطل@0.00 | ده@0.41 | بيجري@0.49 | زي@0.79 | الصاروخ@0.97 | بس@1.53 | مشمش@2.05 | بتسبقه!@2.45
+l2 cut 0.00s flow=raw nbad=0 pauses=2 | القطة@0.00 | العادية@0.64 | بتجري@1.10 | خمسين@1.56 | كيلو@1.92 | في@2.70 | الساعة@2.78 | في@3.28 | المسافات@4.00 | القصيرة.@4.64
+l3 cut 0.00s flow=live nbad=0 pauses=0 | قطتي؟!@0.00 | دي@0.59 | مابتقومش@0.93 | من@1.39 | على@1.49 | الكنبة!@1.69
+l4 cut 0.09s flow=live nbad=0 pauses=0 | عشان@0.00 | بتنام@0.31 | طول@0.61 | اليوم@0.79 | وتصحى@1.26 | للهجمة@2.09 | بس!@2.51
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لما@0.31 | بتجري@0.53 | ورا@0.85 | الصرصار@1.03 | دي@1.64 | بطلة@1.92 | أولمبية؟!@2.22
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5276.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 400/527 [00:00<00:00, 3995.28it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4905.71it/s]
+[1] P/Mohammed: البطل ده بيجري زي الصاروخ… بس مشمش بتسبقه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13243.86it/s]
+     take 1: bad=1 [('بِتِسْبَقُه', ['dropped U'])] whisper=0.025 unheard=[] lively=12.5
+     take 2: bad=2 [('بِيِجْرِي', ['dropped I']), ('بِتِسْبَقُه', ['dropped I'])] whisper=0.050 unheard=[] lively=13.4
+     take 3: bad=1 [('بِيِجْرِي', ['dropped I'])] whisper=0.025 unheard=[] lively=10.9
+     take 4: bad=0 [] whisper=0.025 unheard=[] lively=11.6
+     take 5: bad=3 [('الصَّارُوخ', ['said light (1.08 x plain a, needs <= 0.92): heavy letter not heard']), ('مِشْمِش', ['dropped I']), ('بِتِسْبَقُه', ['dropped U'])] whisper=0.025 unheard=[] lively=13.4
+     take 6: bad=3 [('البَطَل', ['dropped A*']), ('الصَّارُوخ', ['said light (1.25 x plain a, needs <= 0.92): heavy letter not heard']), ('مِشْمِش', ['extra vowel I'])] whisper=0.025 unheard=[] lively=13.0
+     take 7: bad=1 [('بِتِسْبَقُه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.025 unheard=[] lively=14.3
+     take 8: bad=1 [('الصَّارُوخ', ['said light (1.25 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.025 unheard=[] lively=13.1
+   => BEST bad=0 [] whisper=0.025 (8 takes)
+      say: البَطَل دَه بِيِجْرِي زَيّ الصَّارُوخ. بَسّ مشمش بِتِسْبَءُه!
+      heard: البطل ده بيجري زي الصاروخ بس مش مش بتسبقه
+      phones: e l b a t a l d ɛ b i j e ɡ r iː z a j s o r uː x b a s s i m ʃ ɪ m ʃ b i t i s b a uː
+[2] P/Mohammed: القطة العادية بتجري خمسين كيلو في الساعة… في المسافات القصيرة.
+     take 1: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('بِتِجْرِي', ['extra vowel I', 'extra vowel I']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.4
+     take 3: bad=3 [('القُطَّة', ['article l not said (ال dropped)']), ('بِتِجْرِي', ['dropped I']), ('المَسَافَات', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=1 [('القُصَيَّرَة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.1
+     take 5: bad=1 [('القُصَيَّرَة', ['dropped A*', 'dropped A*', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=3 [('القُطَّة', ['article l not said (ال dropped)']), ('العَادِيَّة', ['extra vowel A']), ('القُصَيَّرَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.6
+     take 7: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('القُصَيَّرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.0
+     take 8: bad=2 [('القُطَّة', ['article il- not said (ال dropped)']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)', 'said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=1 [(9, 'القُصَيَّرَة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الأُطَّة العادية بِتِجْرِي خمسين كِيلُو فِي السَّاعَة. في المَسَافَات القُصَيَّرَة.
+      heard: القطة العادية بتجري 50 كيلو في الساعة في المسافات القصيرة
+      phones: e l o t a l aː d e a b i t i ɡ r i x e m s iː n k iː l u f i s s e a f i l m e s e f e t e l k u s oɪ j o r o
+TOTAL dur 19.95 s | lines with vowel issues: 1 | worst whisper 0.067
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6162.19it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 477/527 [00:00<00:00, 4768.09it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5156.01it/s]
+[2] P/Mohammed: القطة العادية بتجري خمسين كيلو في الساعة… في المسافات القصيرة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13055.62it/s]
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.8
+     take 2: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=17.7
+     take 3: bad=1 [('القُطَّة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.3
+     take 4: bad=1 [('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=20.7
+     take 5: bad=1 [('العَادِيَّة', ['extra vowel A'])] whisper=0.019 unheard=[] lively=15.2
+     take 6: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=15.1
+     take 7: bad=1 [('المَسَافَات', ['extra vowel I'])] whisper=0.000 unheard=[] lively=15.0
+     take 8: bad=2 [('القُطَّة', ['article il- not said (ال dropped)']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.0
+   => BEST bad=1 [(9, 'القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الأُطَّة العَادِيَّة بِتِجْرِي خَمْسِين كِيلُو فِي السَّاعَة. فِي المسافات الءُصَيَّرَة.
+      heard: القطة العادية بتجري 50 كيلو في الساعة في المسافات القصيرة
+      phones: e l o p a l a d e j a b i t i ɡ r i x a m s iː n k iː l uː f i s s e a f i l m a s e f e t u l u s o j o r t q
+TOTAL dur 20.08 s | lines with vowel issues: 1 | worst whisper 0.067
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5290.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 453/527 [00:00<00:00, 4525.87it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4582.49it/s]
+[2] P/Mohammed: القطة العادية بتجري خمسين كيلو في الساعة… في المسافات القصيرة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12592.48it/s]
+     take 1: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.5
+     take 2: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=14.1
+     take 3: bad=1 [('القُطَّة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.0
+     take 4: bad=1 [('القُطَّة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.4
+     take 5: bad=1 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.6
+     take 6: bad=3 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)', 'U->A (unclear)']), ('العَادِيَّة', ['extra vowel A']), ('القُصَيَّرَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.1
+     take 7: bad=2 [('القُطَّة', ['MSA q (Egyptian says a glottal stop)']), ('القُصَيَّرَة', ['article il- not said (ال dropped)'])] whisper=0.019 unheard=[] lively=13.0
+     take 8: bad=1 [('القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.3
+   => BEST bad=1 [(9, 'القُصَيَّرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: القطة العادية بتجري خَمْسِين كِيلُو فِي السَّاعَة. فِي المسافات القُصَيَّرَة.
+      heard: القطة العادية بتجري 50 كيلو في الساعة في المسافات القصيرة
+      phones: e l o tː a l aː d i j a p t i ɡ r i x a m s iː n k iː l u f i s s e f i l m e s e f ɛ t e l q u s o j o r
+TOTAL dur 19.67 s | lines with vowel issues: 1 | worst whisper 0.067
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23833.19it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | سباق@0.00 | بين@0.29 | مشمش@0.41 | وأسرع@0.75 | راجل@1.17 | في@1.43 | العالم@1.51 | مين@2.07 | يكسب؟@2.29
+l1 cut 0.10s flow=live nbad=0 pauses=0 | البطل@0.00 | ده@0.50 | بيجري@0.68 | زي@1.20 | الصاروخ@1.46 | بس@2.09 | مشمش@2.35 | بتسبقه!@2.69
+l2 cut 0.55s flow=live nbad=1 pauses=0 | القطة@0.00 | العادية@0.47 | بتجري@0.85 | خمسين@1.21 | كيلو@1.53 | في@1.89 | الساعة@1.99 | في@2.50 | المسافات@2.91 | القصيرة.@3.47
+l3 cut 0.00s flow=live nbad=0 pauses=0 | قطتي؟!@0.00 | دي@0.59 | مابتقومش@0.93 | من@1.39 | على@1.49 | الكنبة!@1.69
+l4 cut 0.09s flow=live nbad=0 pauses=0 | عشان@0.00 | بتنام@0.31 | طول@0.61 | اليوم@0.79 | وتصحى@1.26 | للهجمة@2.09 | بس!@2.51
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لما@0.31 | بتجري@0.53 | ورا@0.85 | الصرصار@1.03 | دي@1.64 | بطلة@1.92 | أولمبية؟!@2.22
