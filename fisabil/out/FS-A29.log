@@ -156,3 +156,86 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ولو اتقسم علينا كلنا كل واحد ياخد 27 جرام
       phones: w i l a uː k t a s s e m a l iː n a k u l ɪ n ə k u l l uː ɛ h e d j a x ʊ ts a b aʊ ɛ ʃ r iː ŋ ɡ r oː m
 TOTAL dur 19.13 s | lines with vowel issues: 2 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5796.56it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 412/527 [00:00<00:00, 4116.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4756.99it/s]
+[1] P/Mohammed: كل الدهب اللي طلّعناه من الأرض… يتحط في مكعب واحد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27646.87it/s]
+     take 1: bad=3 [('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['extra vowel O']), ('مُكَعَّب', ['dropped A'])] whisper=0.043 unheard=[] lively=14.6
+     take 2: bad=2 [('يِتْحَطّ', ['extra vowel e']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=13.2
+     take 3: bad=2 [('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=14.6
+     take 4: bad=2 [('الأَرْض', ['article il- not said (ال dropped)']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=11.8
+     take 5: bad=2 [('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=13.0
+     take 6: bad=1 [('يِتْحَطّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=11.9
+     take 7: bad=2 [('يِتْحَطّ', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.043 unheard=[] lively=12.8
+     take 8: bad=1 [('مُكَعَّب', ['shadda not held (doubled consonant said single) (0.88 vs moaz 3.2)'])] whisper=0.000 unheard=[] lively=17.5
+   => BEST bad=1 [(8, 'مُكَعَّب', ['shadda not held (doubled consonant said single) (0.88 vs moaz 3.2)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: كُلّ الدَّهَب اللِّي طَلَّعْنَاه من الأرض، يتحط فِي مُكَعَّب واحد.
+      heard: كل الدهب اللي طلعناه من الأرض يتحط في مكعب واحد
+      phones: k u l l i d ɛ h ɛ b i l iː t a l l aː n a m ə n ə l ɔ r d j i t h a t f iː m u k a a b w ɛ h e t
+TOTAL dur 19.04 s | lines with vowel issues: 1 | worst whisper 0.133
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5353.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▋  | 403/527 [00:00<00:00, 4028.13it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4917.36it/s]
+[1] P/Mohammed: كل الدهب اللي طلّعناه من الأرض… يتحط في مكعب واحد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27650.31it/s]
+     take 1: bad=4 [('كُلّ', ['extra vowel A']), ('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['extra vowel A', 'said light (1.11 x plain a, needs <= 0.92): heavy letter not heard']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=13.3
+     take 2: bad=2 [('يِتْحَطّ', ['extra vowel I']), ('مُكَعَّب', ['shadda not held (doubled consonant said single) (0.27 vs moaz 3.2)'])] whisper=0.022 unheard=[] lively=16.4
+     take 3: bad=3 [('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['extra vowel O']), ('مُكَعَّب', ['shadda not held (doubled consonant said single) (0.55 vs moaz 3.2)'])] whisper=0.043 unheard=[] lively=13.6
+     take 4: bad=3 [('الدَّهَب', ['interdental th/dh (not Egyptian)']), ('يِتْحَطّ', ['extra vowel O']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=15.4
+     take 5: bad=4 [('اللِّي', ['I->U']), ('طَلَّعْنَاه', ['A->I']), ('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['extra vowel I'])] whisper=0.022 unheard=[] lively=13.6
+     take 6: bad=0 [] whisper=0.022 unheard=[] lively=16.8
+     take 7: bad=2 [('اللِّي', ['I->U']), ('مُكَعَّب', ['dropped A'])] whisper=0.000 unheard=[] lively=16.2
+     take 8: bad=3 [('طَلَّعْنَاه', ['dropped A*']), ('يِتْحَطّ', ['I->A (unclear)', 'extra vowel U']), ('مُكَعَّب', ['dropped A'])] whisper=0.000 unheard=[] lively=16.3
+   => BEST bad=0 [] whisper=0.022 (8 takes)
+      say: كُلّ الدَّهَب اللي طَلَّعْنَاه من الأرض، يتحط في مُكَعَّب واحد.
+      heard: كل الدهب اللي طلعنا من الأرض يتحط في مكعب واحد
+      phones: k u l l i d a h e b n n u t a l l aː n e m n a l o r d j i t[ h a tː i f u m u k aː a b w e h e d
+TOTAL dur 19.17 s | lines with vowel issues: 0 | worst whisper 0.133
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15591.11it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | كل@0.00 | الدهب@0.36 | اللي@0.72 | في@0.90 | الدنيا@0.96 | أكيد@1.37 | يملا@1.63 | مصر@1.79 | كلها!@2.13
+l1 cut 0.00s flow=raw nbad=0 pauses=1 | كل@0.00 | الدهب@0.38 | اللي@0.80 | طلّعناه@1.04 | من@1.44 | الأرض@1.56 | يتحط@1.94 | في@2.68 | مكعب@2.80 | واحد.@3.26
+l2 cut 0.13s flow=live nbad=0 pauses=0 | طوله@0.00 | اتنين@0.32 | وعشرين@0.60 | متر@0.92 | بس@1.52 | زي@1.76 | عمارة@2.19 | سبع@2.57 | أدوار.@2.75
+l3 cut 0.00s flow=live nbad=1 pauses=0 | بس؟!@0.00 | ده@0.25 | كل@0.85 | الدهب@1.03 | من@1.35 | أيام@1.47 | الفراعنة؟@1.69
+l4 cut 0.18s flow=live nbad=0 pauses=0 | ولو@0.00 | اتقسم@0.42 | علينا@0.92 | كلنا@1.26 | كل@1.68 | واحد@2.06 | ياخد@2.50 | سبعة@2.84 | وعشرين@3.06 | جرام.@3.38
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | نصيبي@0.18 | فين؟@0.56 | أنا@1.15 | عايزاه@1.31 | النهارده!@1.59
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5382.63it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 411/527 [00:00<00:00, 4091.62it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4999.41it/s]
+[1] P/Mohammed: كل الدهب اللي طلّعناه من الأرض… يتحط في مكعب واحد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27606.53it/s]
+     take 1: bad=1 [('يِتْحَطّ', ['I->U (unclear)', 'extra vowel A'])] whisper=0.043 unheard=[] lively=13.3
+     take 2: bad=0 [] whisper=0.043 unheard=[] lively=12.9
+     take 3: bad=3 [('الأَرْض', ['extra vowel A']), ('يِتْحَطّ', ['extra vowel I']), ('مُكَعَّب', ['dropped A'])] whisper=0.022 unheard=[] lively=13.4
+     take 4: bad=3 [('اللِّي', ['extra vowel A']), ('الأَرْض', ['extra vowel A']), ('مُكَعَّب', ['dropped A'])] whisper=0.043 unheard=[] lively=13.0
+     take 5: bad=3 [('اللِّي', ['I->A']), ('طَلَّعْنَاه', ['shadda not held (doubled consonant said single) (0.56 vs moaz 1.37)']), ('مُكَعَّب', ['shadda not held (doubled consonant said single) (0.56 vs moaz 3.2)'])] whisper=0.022 unheard=[] lively=18.1
+     take 6: bad=3 [('اللِّي', ['I->U']), ('طَلَّعْنَاه', ['shadda not held (doubled consonant said single) (0.54 vs moaz 1.37)']), ('يِتْحَطّ', ['extra vowel I'])] whisper=0.022 unheard=[] lively=17.9
+     take 7: bad=2 [('اللِّي', ['I->U']), ('يِتْحَطّ', ['extra vowel A'])] whisper=0.022 unheard=[] lively=15.7
+     take 8: bad=1 [('طَلَّعْنَاه', ['A->U'])] whisper=0.022 unheard=[] lively=12.9
+   => BEST bad=0 [] whisper=0.043 (8 takes)
+      say: كُلّ الدَّهَب اللِّي طَلَّعْنَاه مِن الأَرْض، يتحط فِي مُكَعَّب وَاحِد.
+      heard: كل الدهب اللي طلعناه من الأرض تحط فيه مكعب واحد
+      phones: k u l l i d a h e b i l iː t a l aː n aː m i n u l o r t t a t f iː m u k aː a b w e h e t
+[3] E/Mariam: بس؟! ده كل الدهب من أيام الفراعنة؟
+     take 1: bad=1 [('الفَرَاعْنَة', ['dropped A*'])] whisper=0.161 unheard=[] lively=11.5
+     take 2: bad=2 [('الدَّهَب', ['article il- not said (ال dropped)']), ('الفَرَاعْنَة', ['dropped A*', 'article l not said (ال dropped)'])] whisper=0.294 unheard=[] lively=17.9
+     take 3: bad=2 [('مِن', ['dropped I']), ('الفَرَاعْنَة', ['interdental th/dh (not Egyptian)', 'dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.294 unheard=[] lively=14.8
+     take 4: bad=3 [('الدَّهَب', ['article il- not said (ال dropped)']), ('الفَرَاعْنَة', ['dropped A*', 'article il- not said (ال dropped)']), ('voice', ["voice drift 0.16-0.32 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.097 unheard=[] lively=27.1
+     take 5: bad=1 [('مِن', ['dropped I'])] whisper=0.097 unheard=[] lively=14.4
+     take 6: bad=1 [('الفَرَاعْنَة', ['dropped A*'])] whisper=0.294 unheard=['ايام'] lively=16.9
+     take 7: bad=0 [] whisper=0.032 unheard=[] lively=18.2
+     take 8: bad=1 [('الفَرَاعْنَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.326 unheard=[] lively=27.5
+   => BEST bad=0 [] whisper=0.032 (8 takes)
+      say: بس؟ دَه كُلّ الدَّهَب من أيام الفَرَاعْنَة؟
+      heard: بس ده كل الدهب من أيام الفرعنة
+      phones: b a s d a k u l l a d a h a b m ə n eː m ə l f a r a n
+TOTAL dur 18.64 s | lines with vowel issues: 0 | worst whisper 0.133
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14111.37it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | كل@0.00 | الدهب@0.36 | اللي@0.72 | في@0.90 | الدنيا@0.96 | أكيد@1.37 | يملا@1.63 | مصر@1.79 | كلها!@2.13
+l1 cut 0.29s flow=tight nbad=0 pauses=0 | كل@0.00 | الدهب@0.20 | اللي@0.64 | طلّعناه@0.94 | من@1.50 | الأرض@1.60 | يتحط@1.97 | في@2.37 | مكعب@2.53 | واحد.@2.95
+l2 cut 0.13s flow=live nbad=0 pauses=0 | طوله@0.00 | اتنين@0.32 | وعشرين@0.60 | متر@0.92 | بس@1.52 | زي@1.76 | عمارة@2.19 | سبع@2.57 | أدوار.@2.75
+l3 cut 0.00s flow=live nbad=0 pauses=0 | بس؟!@0.00 | ده@0.52 | كل@0.88 | الدهب@1.04 | من@1.38 | أيام@1.48 | الفراعنة؟@1.68
+l4 cut 0.18s flow=live nbad=0 pauses=0 | ولو@0.00 | اتقسم@0.42 | علينا@0.92 | كلنا@1.26 | كل@1.68 | واحد@2.06 | ياخد@2.50 | سبعة@2.84 | وعشرين@3.06 | جرام.@3.38
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | نصيبي@0.18 | فين؟@0.56 | أنا@1.15 | عايزاه@1.31 | النهارده!@1.59
+[FS/FS-A29] 20.92s 1255 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A29/FS-A29.mp4
