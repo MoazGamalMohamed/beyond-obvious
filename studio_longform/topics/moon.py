@@ -238,7 +238,7 @@ SCRIPT = [
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "Over millions of years, losing the Moon would change something even more basic: the length of a day.",
-      imgs=["clip:artemis@0"]),
+      imgs=["clip:artemis@7"]),
     S("million", "shot",
       "Here's why. The Earth spins much faster than the Moon goes around it, so the spin drags the tidal bulge a little ahead of the Moon. The Moon pulls back on that bulge, like a hand on a spinning wheel. And the Earth's spin slows down.",
       viz="bulge", vopt={"mode": "lead"}),
