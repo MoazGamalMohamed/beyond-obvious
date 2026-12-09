@@ -211,7 +211,7 @@ def faraday_frame(t, dur):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H * 0.42) / (H / 2)) ** 2)
     glowbg = np.clip(1 - r, 0, 1)[..., None]
-    bg = np.array(INK, np.float32) + glowbg * np.array((16, 26, 44), np.float32)
+    bg = np.array(INK, np.float32) + glowbg * np.array((12, 30, 40), np.float32)
     im = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(im, "RGBA")
 
@@ -306,7 +306,7 @@ def title_frame(t, dur, big, sub, accent=GOLD):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H * 0.4) / (H / 2)) ** 2)
     g = np.clip(1 - r, 0, 1)[..., None]
-    arr = np.array(INK, np.float32) + g * np.array((22, 30, 50), np.float32)
+    arr = np.array(INK, np.float32) + g * np.array((14, 32, 44), np.float32)
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(im, "RGBA")
     # animated drifting grain dots (subtle life)
@@ -437,14 +437,17 @@ def _compose(fr, cap_layer, kick, i, n):
 
 
 # =============================================================== assemble (ffmpeg grade + music)
+# Gentle "film finish": FLUX stills are already cinematically coloured, so grade lightly — contrast, a whisper of
+# cool-shadow / warm-highlight, bloom on highlights, grain, vignette, light motion blur. (A heavy grade turned
+# everything magenta; keep saturation near 1.)
 GRADE = (
     "[0:v]tmix=frames=2,"
-    "eq=contrast=1.07:saturation=1.14:gamma=0.97,"
-    "curves=b='0/0.05 0.5/0.52 1/0.96':r='0/0 0.55/0.5 1/1',"
-    "unsharp=5:5:0.6,split[base][bh];"
-    "[bh]gblur=sigma=16,curves=all='0/0 0.62/0 1/1'[bloom];"
-    "[base][bloom]blend=all_mode=screen:all_opacity=0.5,"
-    "noise=alls=7:allf=t+u,vignette=PI/4.6,format=yuv420p[v]"
+    "eq=contrast=1.04:saturation=1.03,"
+    "curves=b='0/0.02 1/0.94',"
+    "unsharp=5:5:0.4,split[base][bh];"
+    "[bh]gblur=sigma=18,curves=all='0/0 0.78/0 1/1'[bloom];"
+    "[base][bloom]blend=all_mode=screen:all_opacity=0.26,"
+    "noise=alls=5:allf=t+u,vignette=PI/5.5,format=yuv420p[v]"
 )
 
 
