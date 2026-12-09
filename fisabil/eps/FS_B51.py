@@ -11,7 +11,7 @@ EP = dict(code="FS-B51", kind="ليه", title="ليه حواجبك مابتطو�
     ("P", "شعرة الراس عمرها سنين… لكن شعرة الحاجب عمرها شهرين بس!"),
     ("E", "يعني مستحيل الحاجب يبقى ضفيرة؟"),
     ("P", "ودي حاجة حلوة… وإلا كنا هنقصها كل يوم!"),
-    ("E", "يا خبر… الحاجب يبقى طويل زي شَعْري؟!"),
+    ("E", "يا سلام… كده أحسن بكتير!"),
 ))
 HEADER = "ليه حواجبك مابتطولش؟"
 TAIL = 1.4
@@ -28,8 +28,8 @@ BEATS = [
          props=[P("1f380", w="ضفيرة", x=820, y=560, size=220, anim="spin")]),
     dict(shot="scene", bg="sky", who="P", props=[P("2702_fe0f", w="هنقصها", x=540, y=720, size=280, anim="shake")],
          labels=[("كل يوم؟!", "يوم", 540, 380)]),
-    dict(shot="react", who="E", mood="happy", arms="point", bg="burst3", sticker=("حاجب طويل؟!", "طويل"),
-         props=[P("1f487", w="شَعْري", x=820, y=560, size=220, anim="bob"), P("1f928", w="الحاجب", x=250, y=560, size=190, anim="pop")],
+    dict(shot="react", who="E", mood="happy", arms="point", bg="burst3", sticker=("أحسن بكتير!", "أحسن"),
+         props=[P("1f487", w="أحسن", x=820, y=560, size=220, anim="bob"), P("1f928", w="بكتير", x=250, y=560, size=190, anim="pop")],
          end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
