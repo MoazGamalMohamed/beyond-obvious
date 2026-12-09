@@ -96,7 +96,7 @@ def lint(mod, segs):
     txt = [mod.TITLE, mod.NUDGE, mod.NEXT] + [s["title"] for s in segs if s["kind"] == "chapter"]
     for s in segs:
         if s["kind"] == "line":
-            txt.append(s["spec"].get("text", "")); txt += [p[1] for p in s["spec"].get("labels", [])]
+            txt.append(s["spec"].get("text", "")); txt += [p[0] for p in s["spec"].get("labels", [])]
     probs = [f"'{x}': {p}" for x in txt if x for p in MS.lint(x)]
     if probs:
         raise SystemExit("on-screen text not clean masri:\n  " + "\n  ".join(probs))
@@ -211,6 +211,129 @@ def bg_studio(ctx, t, c1=NAVY, c2=NAVY_D):
     ctx.restore()
 
 
+def _pyr_xy(h):
+    """big side-view pyramid: base 560..1360 at y=840, apex y=260; h = 0..1 fraction built (truncated top)."""
+    top = 840 - 580 * h
+    half = 400 * (1 - h)
+    return 960 - half, 960 + half, top
+
+
+def _block(ctx, x, y, w=70, hh=46, col=(0.92, 0.82, 0.62)):
+    ctx.rectangle(x - w / 2, y - hh, w, hh); ctx.set_source_rgb(*col); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(4); ctx.stroke()
+
+
+def paint_ramp(ctx, s, t, sp):
+    """drawn diagrams for how the blocks went up (straight / spiral / internal ramp, the Hatnub quarry ramp,
+    setting a block in place, levers). The drawing grows from the line's first word; a block keeps moving."""
+    v = sp.get("ramp", "straight")
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, 0.55, 0.78, 0.98); g.add_color_stop_rgb(0.75, 1.0, 0.9, 0.7)
+    ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+    ctx.rectangle(0, 840, W, H - 840); ctx.set_source_rgb(*SAND); ctx.fill()
+    k = 1.0 if sp.get("cont") else ease(prog(t, s["start"] + 0.1, s["start"] + 1.6))
+    loop = (t % 3.0) / 3.0                                          # absolute time: a block keeps moving across lines
+    stone, mud = (0.93, 0.76, 0.48), (0.62, 0.42, 0.25)
+    if v in ("straight", "spiral", "internal", "place"):
+        hb = sp.get("built", 0.62 if v != "place" else 0.97)
+        xl, xr, top = _pyr_xy(hb)
+        ctx.move_to(560, 840); ctx.line_to(xl, top); ctx.line_to(xr, top); ctx.line_to(1360, 840); ctx.close_path()
+        ctx.set_source_rgba(*stone, 0.45 if v == "internal" else 1.0); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+        for r in range(1, 12):                                       # courses of blocks
+            y = 840 - r * (840 - top) / 12
+            if y > top:
+                a = (840 - y) / 580
+                ctx.move_to(560 + 400 * a, y); ctx.line_to(1360 - 400 * a, y)
+                ctx.set_source_rgba(*INK, 0.25); ctx.set_line_width(2); ctx.stroke()
+        if v == "straight":
+            x0 = 330                                                 # foot clear of the speaker badge
+            ctx.move_to(x0, 840); ctx.line_to(x0 + (xl - x0) * k, 840 - (840 - top) * k)
+            ctx.line_to(x0 + (xl - x0) * k + 70 * k, 840 - (840 - top) * k); ctx.line_to(x0 + 200, 840); ctx.close_path()
+            ctx.set_source_rgb(*mud); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+            q = loop * k; ang = math.atan2(840 - top, xl - x0)
+            ctx.save(); ctx.translate(x0 + (xl - x0) * q + 30, 840 - (840 - top) * q); ctx.rotate(-ang)
+            _block(ctx, 0, -2, 64, 42); ctx.restore()
+        elif v == "spiral":
+            pts, n = [], 4
+            for j in range(n + 1):
+                y = 840 - j * (840 - top) / n; a = (840 - y) / 580
+                x = (560 + 400 * a) if j % 2 == 0 else (1360 - 400 * a)
+                pts.append((x, y))
+            tot = k * n
+            ctx.set_line_width(26); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            for j in range(n):
+                f = min(1.0, max(0.0, tot - j))
+                if f <= 0:
+                    break
+                (x0, y0), (x1, y1) = pts[j], pts[j + 1]
+                ctx.move_to(x0, y0); ctx.line_to(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f)
+                ctx.set_source_rgb(*mud); ctx.stroke_preserve(); ctx.set_source_rgba(*INK, 0.0); ctx.stroke()
+            j = int(loop * n); f = loop * n - j
+            (x0, y0), (x1, y1) = pts[j], pts[j + 1]
+            if k > 0.95:
+                _block(ctx, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f - 10)
+        elif v == "internal":
+            ctx.set_dash([18, 12]); ctx.set_line_width(14)
+            pts = [(700, 800), (1200, 760), (1120, 640), (800, 600), (870, 480), (1050, 450)]
+            n = len(pts) - 1; tot = k * n
+            ctx.move_to(*pts[0])
+            for j in range(n):
+                f = min(1.0, max(0.0, tot - j))
+                if f <= 0:
+                    break
+                (x0, y0), (x1, y1) = pts[j], pts[j + 1]
+                ctx.line_to(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f)
+            ctx.set_source_rgb(*RED); ctx.stroke(); ctx.set_dash([])
+        else:                                                        # place: the last block lowered into its slot
+            y = lerp_(300, top + 40, ease(prog(t, s["start"] + 0.6, s["start"] + 2.2)))
+            _block(ctx, 960, y, 90, 56, (0.98, 0.9, 0.7))
+            ctx.rectangle(915, top - 2, 90, 6); ctx.set_source_rgba(*GOLD, 0.8); ctx.fill()
+    elif v == "hatnub":                                              # steep quarry ramp, stairs, post holes
+        ctx.move_to(0, 840); ctx.line_to(700, 840); ctx.line_to(1300, 220); ctx.line_to(W, 220); ctx.line_to(W, H); ctx.line_to(0, H)
+        ctx.close_path(); ctx.set_source_rgb(0.86, 0.78, 0.64); ctx.fill()
+        ctx.move_to(700, 840); ctx.line_to(1300, 220); ctx.line_to(1380, 220); ctx.line_to(800, 840); ctx.close_path()
+        ctx.set_source_rgb(*mud); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+        for j in range(14):                                          # stairs on both sides
+            f = j / 14
+            for dx in (-46, 126):
+                x = 700 + dx + 600 * f; y = 840 - 620 * f
+                ctx.move_to(x, y); ctx.line_to(x + 34, y); ctx.set_source_rgba(*INK, 0.7); ctx.set_line_width(4); ctx.stroke()
+        ho = sp.get("holes_on")
+        hk = 0.0 if ho is None else ease(prog(t, word_t(s, ho) - 0.05, word_t(s, ho) + 0.5))
+        for j in range(5):
+            f = 0.12 + j * 0.19; x = 700 + 210 + 600 * f; y = 840 - 620 * f - 20
+            ctx.arc(x, y, 14 + 6 * hk, 0, 2 * math.pi); ctx.set_source_rgb(0.25, 0.18, 0.12); ctx.fill()
+            if hk > 0.05:
+                ctx.arc(x, y, 30 * hk, 0, 2 * math.pi); ctx.set_source_rgba(*GOLD, 0.8 * hk); ctx.set_line_width(5); ctx.stroke()
+        q = loop * k; bx, by = 740 + 560 * q, 840 - 580 * q
+        ctx.move_to(bx + 30, by - 30); ctx.line_to(1330, 200); ctx.set_source_rgb(0.45, 0.3, 0.15); ctx.set_line_width(5); ctx.stroke()
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(-math.atan2(620, 600)); _block(ctx, 0, -6, 80, 52); ctx.restore()
+    elif v == "lever":                                               # a wooden lever on a stone fulcrum lifts one edge
+        ph = (math.sin((t - s["start"]) * 2.4) + 1) / 2              # 0 rest .. 1 handle pushed down
+        a = 0.26 - 0.32 * ph
+        lift = 26 * ph
+        ctx.save(); ctx.translate(1020, 840); ctx.rotate(-0.05 * ph)   # the block tips up on its right corner
+        _block(ctx, 0, -lift * 0.6, 300, 190); ctx.restore()
+        ctx.move_to(800, 842); ctx.line_to(838, 800); ctx.line_to(876, 842); ctx.close_path()
+        ctx.set_source_rgb(0.5, 0.5, 0.55); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(4); ctx.stroke()
+        ctx.save(); ctx.translate(838, 800); ctx.rotate(a)
+        ctx.rectangle(-380, -11, 470, 22); ctx.set_source_rgb(0.55, 0.36, 0.18); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(4); ctx.stroke(); ctx.restore()
+        hx, hy = 838 - 380 * math.cos(a), 800 - 380 * math.sin(a)   # push arrow on the handle
+        ctx.set_source_rgba(*RED, 0.9); ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(hx, hy - 120); ctx.line_to(hx, hy - 40); ctx.stroke()
+        ctx.move_to(hx - 22, hy - 66); ctx.line_to(hx, hy - 40); ctx.line_to(hx + 22, hy - 66); ctx.stroke()
+    for lb, w, x, y in sp.get("labels", []):                       # w None: already on screen (carried over)
+        kk = 1.0 if w is None else back(prog(t, word_t(s, w) - 0.04, word_t(s, w) + 0.25))
+        if kk > 0.03:
+            C.ar_draw(ctx, lb, x, y, 70, WHITE, 8, INK, scale=kk)
+    badge(ctx, s, t)
+
+
+def lerp_(a, b, k):
+    return a + (b - a) * k
+
+
 def badge(ctx, s, t):
     """the speaking character, small, in a lower corner over photos/numbers (P left, E right)."""
     who = s["who"]
@@ -223,7 +346,9 @@ def badge(ctx, s, t):
 def paint_line(ctx, s, t):
     sp, k = s["spec"], ease(prog(t, s["start"], s["start"] + span(s)))
     kind = sp.get("kind", "duo")
-    if kind == "photo":
+    if kind == "ramp":
+        paint_ramp(ctx, s, t, sp)
+    elif kind == "photo":
         paint_photo(ctx, sp["photo"], k, sp.get("move", "in"), sp.get("focus", (0.5, 0.5)))
         badge(ctx, s, t)
     elif kind == "number":

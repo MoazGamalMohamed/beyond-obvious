@@ -204,6 +204,10 @@ PYR_AIR = "File:Giza-pyramids.JPG"
 PYR_NIGHT = "File:Pyramid of Giza at night - panoramio (2).jpg"
 TITLE_PHOTO = PYR_NIGHT
 MUSIC = ["Investigations"]
+# c5 lines 6-7: the Hatnub quarry ramp (found 2018); line 7 carries the drawing on and lights up the post holes
+HATNUB6 = dict(kind="ramp", ramp="hatnub", labels=[("٢٠١٨", "ألفين", 1560, 130)])
+HATNUB7 = dict(kind="ramp", ramp="hatnub", cont=True, holes_on="وخروم", labels=[("٢٠١٨", None, 1560, 130), ("سلالم", "سلالم", 860, 450)])
+
 VIS = {
     ("cold", 0): dict(kind="photo", photo=PYR_CAMELS, move="in"),
     ("cold", 1): dict(kind="duo", mood_E="smug", props=[("1f6f8", "فضائيين", 960, 250, 210)]),
@@ -213,6 +217,21 @@ VIS = {
     ("cold", 5): dict(kind="number", text="٤٥٠٠ سنة", on="أربع", photo=PYR_CAMELS),
     ("cold", 6): dict(kind="number", text="٣٨٠٠ سنة", on="تلات", photo=PYR_LOW, blur=0),
     ("cold", 7): dict(kind="duo", mood_E="happy", arms_E="cheer"),
+    # c5: how the blocks went up (drawn diagrams: fs_film.paint_ramp)
+    ("c5", 0): dict(kind="photo", photo=PYR_LOW, move="in", focus=(0.5, 0.2)),
+    ("c5", 1): dict(kind="duo", mood_P="smug"),
+    ("c5", 2): dict(kind="ramp", ramp="straight"),
+    ("c5", 3): dict(kind="ramp", ramp="spiral"),
+    ("c5", 4): dict(kind="ramp", ramp="internal"),
+    ("c5", 5): dict(kind="duo", mood_E="shock"),
+    ("c5", 6): HATNUB6,
+    ("c5", 7): HATNUB7,
+    ("c5", 8): dict(kind="photo", photo="File:Ivory Statuette of Pharaoh Khufu — JE 36143, Egyptian Museum (55579591236).jpg", move="in", focus=(0.5, 0.35), blur=0),
+    ("c5", 9): dict(kind="duo", mood_E="smug", props=[("1f3d7", "الونش", 960, 250, 220)]),
+    ("c5", 10): dict(kind="duo", mood_P="smug", props=[("1f6de", "عجلة", 960, 260, 210), ("274c", "عجلة", 960, 260, 190)]),
+    ("c5", 11): dict(kind="ramp", ramp="place"),
+    ("c5", 12): dict(kind="ramp", ramp="lever"),
+    ("c5", 13): dict(kind="duo", mood_E="happy", arms_E="cheer"),
 }
 # every photo picked for this film (fetched in one runner pass; VIS entries for c1-c7 follow once those chunks pass)
 PHOTO_POOL = [PYR_CAMELS, PYR_LOW, PYR_AIR, PYR_NIGHT,
