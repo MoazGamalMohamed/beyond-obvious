@@ -18,7 +18,7 @@ CAPTION = ("الهرم الأكبر فضل أعلى مبنى في الدنيا �
            "والفيلم الكامل عن الهرم نازل الجمعة على يوتيوب 🎬\n#فى_سبيل_العلم #معلومة #الهرم #مصر")
 PIN = "تفتكر المصريين رفعوا الحجر ده إزاي؟ الإجابة في فيلم الجمعة 🔺👇"
 BEATS = [
-    dict(shot="scene", bg="sky", who="P", props=[P("1f3dc_fe0f", w=0, x=540, y=740, size=320, anim="grow")],
+    dict(shot="scene", bg="desert", who="P",   # the drawn pyramids are on screen from frame 0 (no pyramid emoji exists)
          number=("٣٨٠٠ سنة", "آلاف", 540, 380, 140), kick="أعلى"),
     dict(shot="react", who="E", mood="shock", arms="up", bg="burst2", sticker=("وقعت بعد ٢٠ سنة!", "وقعت"),
          props=[P("1f3e2", w="العمارة", x=820, y=560, size=220, anim="shake")], end_sfx="boing"),
