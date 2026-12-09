@@ -1,17 +1,36 @@
-  [FS-B37] line 1: slip-prone word 'البق' (failed 65% of 48 takes) - consider rewording
 [FS-B37] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37826.71it/s]
-[FS-B37] re-voicing only lines [1]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41351.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32513.98it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+  $ fs_words.py FS-B37
+[FS-B37] lines [1] fail on the shipped (trimmed) audio -> new takes
   $ fisabil_vo.py FS-B37 8 1
-   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
-   line 1 P: vowels OK | words 0.0 | lively 15.6 | 4.38s
-   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
-   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
-   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
-   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.37s
+   line 1 P: vowels [[5, 'اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']]] | words 0.02 | lively 17.6 | 4.39s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 2.79s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.59s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.63s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.69s
+[FS-B37] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B37 8 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.37s
+   line 1 P: vowels [[5, 'اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 19.7 | 4.45s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 2.79s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.59s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.63s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.69s
+[FS-B37] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B37 8 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.37s
+   line 1 P: vowels OK | words 0.041 | lively 14.9 | 4.33s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 2.79s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.59s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.63s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.69s
   $ fs_words.py FS-B37
   $ fs_story.py FS-B37 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/FS-B37.mp4
   $ fs_story.py FS-B37 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/cover.png
   $ fs_story.py FS-B37 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/qa_sheet.png
-[FS-B37] QA: 18.4s, -14.6 LUFS
-[FS-B37] done in 29.5 min
+[FS-B37] QA: 18.7s, -14.7 LUFS
+[FS-B37] done in 79.1 min

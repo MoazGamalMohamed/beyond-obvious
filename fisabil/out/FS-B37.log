@@ -203,3 +203,91 @@ l4 cut 0.12s flow=live nbad=0 pauses=0 | حطي@0.00 | لسانِك@0.32 | عل�
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يا@0.00 | سلام!@0.20 | الوجع@0.72 | راح@1.04 | هات@1.30 | الآيس@1.60 | كريم@1.86 | بقى!@2.06
 [FS/FS-B37] 18.40s 1104 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/FS-B37.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39183.56it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 35672.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | آه@0.00 | يا@0.00 | دماغي!@0.28 | الآيس@1.10 | كريم@1.40 | ده@1.64 | كان@1.74 | غلطة!@1.84
+l1 cut 0.00s flow=raw nbad=0 pauses=1 | البرد@0.00 | لمس@0.56 | سقف@0.88 | بُقِك@1.18 | فالعروق@1.58 | اتقفلت@2.52 | واتفتحت@3.02 | مرة@3.50 | واحدة.@3.84
+l2 cut 0.26s flow=tight nbad=0 pauses=0 | والمخ@0.00 | بيفهمها@0.37 | غلط@0.89 | كأنه@1.27 | وجع@1.81 | في@2.03 | الدماغ.@2.15
+l3 cut 0.23s flow=tight nbad=0 pauses=0 | طب@0.00 | أعمل@0.32 | إيه؟@0.42 | مش@0.80 | قادرة!@1.06
+l4 cut 0.12s flow=tight nbad=0 pauses=0 | حطي@0.00 | لسانِك@0.32 | على@0.68 | سقف@0.80 | بُقِك@1.08 | هيدفيه@1.44 | بسرعة.@2.06
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.00 | سلام!@0.32 | الوجع@0.84 | راح@1.16 | هات@1.42 | الآيس@1.72 | كريم@1.98 | بقى!@2.18
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8003.08it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7527.50it/s]
+[1] P/Mohammed: البرد لمس سقف بُقِك… فالعروق اتقفلت واتفتحت مرة واحدة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25550.41it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45707.93it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']), ('وِاتْفَتَحِت', ['dropped A']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.76)'])] whisper=0.020 unheard=[] lively=15.1
+     take 2: bad=1 [('وِاتْفَتَحِت', ['dropped A', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.041 unheard=[] lively=16.8
+     take 3: bad=3 [('بُقِّك', ['I->A (unclear)']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']), ('مَرَّة', ['A->U'])] whisper=0.020 unheard=[] lively=18.0
+     take 4: bad=3 [('بُقِّك', ['U->E (unclear)', 'I->E']), ('فَالعُرُوق', ['extra vowel A']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.80)'])] whisper=0.000 unheard=[] lively=26.9
+     take 5: bad=1 [('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 unheard=[] lively=17.6
+     take 6: bad=4 [('بُقِّك', ['I->A (unclear)']), ('فَالعُرُوق', ['extra vowel A']), ('وِاتْفَتَحِت', ['dropped A', 'extra vowel I', 'extra vowel I where the script has a sukun']), ('مَرَّة', ['A->U'])] whisper=0.082 unheard=[] lively=13.7
+     take 7: bad=3 [('فَالعُرُوق', ['extra vowel A']), ('وِاتْفَتَحِت', ['dropped A', 'extra vowel I', 'extra vowel I where the script has a sukun']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.70 vs 0.71)'])] whisper=0.000 unheard=[] lively=14.8
+     take 8: bad=2 [('بُقِّك', ['U->E (unclear)', 'I->E']), ('voice', ['third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.62 vs 0.86)'])] whisper=0.020 unheard=[] lively=19.4
+   => BEST bad=1 [(5, 'اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: البرد لَمَس سَقْف بُقِّك، فَالعُرُوق اِتْقَفَلِت وِاتْفَتَحِت مَرَّة واحدة.
+      heard: البرد لمس سقف بقك فالعروق اتقفلت وتفتحت مرة واحدة
+      phones: e l b œ r d i l ɛ m ɛ s s ɛ f b oː i k f a l ɔ r uː e t q a f ɛ l i t t f ɛ t a h e t m ɔ r r ɔ v a ħ d
+TOTAL dur 16.46 s | lines with vowel issues: 1 | worst whisper 0.059
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7744.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7300.37it/s]
+[1] P/Mohammed: البرد لمس سقف بُقِك… فالعروق اتقفلت واتفتحت مرة واحدة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40659.95it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 41898.94it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.7
+     take 2: bad=3 [('سَقْف', ['extra vowel A']), ('فَالعُرُوق', ['extra vowel A']), ('مَرَّة', ['A->U'])] whisper=0.020 unheard=[] lively=15.7
+     take 3: bad=3 [('بُقِّك', ['MSA q (Egyptian says a glottal stop)']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.75 s: sounds like Sarah (the other sex) more than Mohammed (0.71 vs 0.73)'])] whisper=0.000 unheard=[] lively=14.8
+     take 4: bad=3 [('بُقِّك', ['U->A (unclear)', 'I->E']), ('فَالعُرُوق', ['extra vowel A']), ('voice', ['third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.65 vs 0.77)'])] whisper=0.000 unheard=[] lively=13.2
+     take 5: bad=4 [('بُقِّك', ['MSA q (Egyptian says a glottal stop)', 'dropped I']), ('اِتْقَفَلِت', ['I->U', 'MSA q (Egyptian says a glottal stop)']), ('مَرَّة', ['A->U']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.74)'])] whisper=0.000 unheard=[] lively=15.3
+     take 6: bad=2 [('فَالعُرُوق', ['extra vowel A']), ('voice', ['third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.61 vs 0.74)'])] whisper=0.102 unheard=[] lively=14.3
+     take 7: bad=4 [('لَمَس', ['dropped A', 'dropped A']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('مَرَّة', ['A->U']), ('voice', ['third voice at 0.75 s: sounds like Hanan (the other sex) more than Mohammed (0.58 vs 0.80)'])] whisper=0.000 unheard=[] lively=16.0
+     take 8: bad=1 [('سَقْف', ['extra vowel E'])] whisper=0.000 unheard=[] lively=14.0
+   => BEST bad=1 [(5, 'اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: البَرْد لَمَس سَقْف بُقِّك، فَالعُرُوق اِتْقَفَلِت وِاتْفَتَحِت مَرَّة وَاحْدَة.
+      heard: البرد لمس سقف بقك فالعروق اتقفلت واتفتحت مرة واحدة
+      phones: e l b ɔ r d e l a m a s s e f u b uː ʔ i k f a l ɔ r uː t q a f a l i t w u f ɛ t a ħ ɛ t m ɔ r l a w a ħ d a
+TOTAL dur 16.52 s | lines with vowel issues: 1 | worst whisper 0.059
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9016.42it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7137.82it/s]
+[1] P/Mohammed: البرد لمس سقف بُقِك… فالعروق اتقفلت واتفتحت مرة واحدة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45141.26it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43978.28it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.020 unheard=[] lively=25.6
+     take 2: bad=0 [] whisper=0.041 unheard=[] lively=14.9
+     take 3: bad=2 [('فَالعُرُوق', ['extra vowel A']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.56 vs 0.71)', "third voice at 1.00 s: not Mohammed's voice (0.65 to the locked print)", 'third voice at 3.00 s: sounds like Hadeer (the other sex) more than Mohammed (0.75 vs 0.86)'])] whisper=0.020 unheard=[] lively=19.8
+     take 4: bad=3 [('البَرْد', ['A->U', 'article il- not said (ال dropped)']), ('مَرَّة', ['A->U']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.73)'])] whisper=0.020 unheard=[] lively=17.1
+     take 5: bad=1 [('وِاتْفَتَحِت', ['dropped A', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.041 unheard=[] lively=17.7
+     take 6: bad=3 [('بُقِّك', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('فَالعُرُوق', ['extra vowel A']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.3
+     take 7: bad=4 [('بُقِّك', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']), ('وِاتْفَتَحِت', ['dropped A', 'extra vowel e', 'extra vowel e where the script has a sukun']), ('voice', ['third voice at 3.00 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.88)'])] whisper=0.121 unheard=[] lively=18.4
+     take 8: bad=5 [('البَرْد', ['article il- not said (ال dropped)']), ('بُقِّك', ['U->A (unclear)', 'I->A (unclear)']), ('فَالعُرُوق', ['extra vowel A']), ('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)']), ('وِاتْفَتَحِت', ['dropped A', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.000 unheard=[] lively=17.6
+   => BEST bad=0 [] whisper=0.041 (8 takes)
+      say: البَرْد لَمَس سَقْف بُقِّك، فَالعُرُوق اتقفلت وِاتْفَتَحِت مَرَّة وَاحْدَة.
+      heard: البرض لمس سقف بقك فالعروق تقفلت وتفتحت مرة واحدة
+      phones: ɛ l b ɔ r d i l a m ə s s ɛ f y b oː ɪ k f ɔ n ɔ r uː ɪ t ɛ f ɛ l i t w iː t f a t a ħ ɛ t m ɔ r n ɔ v a x d
+TOTAL dur 16.4 s | lines with vowel issues: 0 | worst whisper 0.059
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21024.08it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 36248.25it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | آه@0.00 | يا@0.00 | دماغي!@0.28 | الآيس@1.10 | كريم@1.40 | ده@1.64 | كان@1.74 | غلطة!@1.84
+l1 cut 0.12s flow=tight nbad=0 pauses=0 | البرد@0.00 | لمس@0.40 | سقف@0.68 | بُقِك@0.96 | فالعروق@1.38 | اتقفلت@1.92 | واتفتحت@2.44 | مرة@3.02 | واحدة.@3.42
+l2 cut 0.26s flow=tight nbad=0 pauses=0 | والمخ@0.00 | بيفهمها@0.37 | غلط@0.89 | كأنه@1.27 | وجع@1.81 | في@2.03 | الدماغ.@2.15
+l3 cut 0.23s flow=tight nbad=0 pauses=0 | طب@0.00 | أعمل@0.32 | إيه؟@0.42 | مش@0.80 | قادرة!@1.06
+l4 cut 0.12s flow=tight nbad=0 pauses=0 | حطي@0.00 | لسانِك@0.32 | على@0.68 | سقف@0.80 | بُقِك@1.08 | هيدفيه@1.44 | بسرعة.@2.06
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.00 | سلام!@0.32 | الوجع@0.84 | راح@1.16 | هات@1.42 | الآيس@1.72 | كريم@1.98 | بقى!@2.18
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 39177.08it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B37] 18.70s 1122 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/FS-B37.mp4
