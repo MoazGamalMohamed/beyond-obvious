@@ -387,3 +387,87 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: من غير وينش ولا حتى عجلة
       phones: m i n h iː r w i n ʃ w a l a h a t aː ɡ a l
 TOTAL dur 39.08 s | lines with vowel issues: 3 | worst whisper 0.134
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7335.44it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6006.45it/s]
+[3] P/Mohammed: والحجر الواحد وزنه تقريبًا… زي عربيتين.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19726.95it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 38906.57it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=2 [('الوَاحِد', ['article l not said (ال dropped)']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.028 unheard=[] lively=14.2
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=11.6
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: وِالحَجَر الوَاحِد وَزْنُه تَقْرِيبًا، زَيّ عَرَبِيتِين.
+      heard: والحجر الواحد وزنه تقريبا زي عربيتين
+      phones: w a l h a ɡ a r i l w ɛ h e d w a z n u t ɔ q r iː b ə n z aɪ j a r ɔ b iː t iː n
+[4] P/Mohammed: والأرض اللي تحته… زي سبع ملاعب كورة تقريبًا.
+     take 1: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.025 unheard=[] lively=13.0
+     take 2: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.6
+     take 3: bad=0 [] whisper=0.025 unheard=[] lively=13.0
+     take 4: bad=3 [('اللِّي', ['article il- not said (ال dropped)']), ('زَيّ', ['dropped A']), ('تَقْرِيبًا', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.8
+     take 5: bad=1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.79)'])] whisper=0.025 unheard=[] lively=14.3
+     take 6: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('تَقْرِيبًا', ['dropped A*', 'dropped A*'])] whisper=0.025 unheard=[] lively=14.3
+     take 7: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.80)'])] whisper=0.025 unheard=[] lively=13.4
+     take 8: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('مَلَاعِب', ['dropped A'])] whisper=0.025 unheard=[] lively=14.3
+   => BEST bad=0 [] whisper=0.025 (8 takes)
+      say: والأرض اللِّي تحته، زَيّ سَبَع مَلَاعِب كورة تَقْرِيبًا.
+      heard: والأرض اللي تحته زي سبع ملاعب كرة تقريبا
+      phones: u n ʔ a r d i l l iː t a χ t u z a j iː s a b aː m e l aː b k uː r a t a q r iː b ə n
+[12] P/Mohammed: من غير ونش… ولا حتى عربية.
+     take 1: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=15.0
+     take 2: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=12.1
+     take 3: bad=1 [('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=12.5
+     take 4: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=10.1
+     take 5: bad=3 [('مِن', ['dropped I']), ('عَرَبِيَّة', ['dropped A*']), ('voice', ["third voice at 0.50 s: not Mohammed's voice (0.64 to the locked print)"])] whisper=0.042 unheard=[] lively=15.3
+     take 6: bad=1 [('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=13.4
+     take 7: bad=2 [('مِن', ['dropped I']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=14.5
+     take 8: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=12.7
+   => BEST bad=1 [(5, 'عَرَبِيَّة', ['dropped A*'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: مِن غِير وِنْش، وَلَّا حَتَّى عَرَبِيَّة.
+      heard: من غير وينش ولا حتى عربية
+      phones: m iː n r iː r w ɪ n tʃ w ə n h a t ɑː r a b iː
+TOTAL dur 38.83 s | lines with vowel issues: 1 | worst whisper 0.134
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7257.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5673.13it/s]
+[12] P/Mohammed: من غير ونش… ولا حتى عربية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37779.30it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27318.43it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=15.8
+     take 2: bad=2 [('مِن', ['dropped I']), ('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=12.1
+     take 3: bad=1 [('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=13.1
+     take 4: bad=1 [('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=14.2
+     take 5: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=17.5
+     take 6: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=15.1
+     take 7: bad=2 [('مِن', ['dropped I']), ('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=12.1
+     take 8: bad=1 [('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=11.5
+   => BEST bad=1 [(5, 'عَرَبِيَّة', ['dropped A*'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: من غير وِنْش، وَلَّا حتى عَرَبِيَّة.
+      heard: من غير وينش ولا حتى عربية
+      phones: m i n i r w i n ʃ w a l l a ħ a t̪ a r b iː
+TOTAL dur 38.82 s | lines with vowel issues: 1 | worst whisper 0.134
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6493.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5741.38it/s]
+[12] P/Mohammed: من غير ونش… ولا حتى عربية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35809.77it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 38849.67it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=13.9
+     take 2: bad=1 [('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=11.9
+     take 3: bad=1 [('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=13.3
+     take 4: bad=2 [('مِن', ['dropped I']), ('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=10.2
+     take 5: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=11.9
+     take 6: bad=1 [('عَرَبِيَّة', ['dropped A*'])] whisper=0.042 unheard=[] lively=12.5
+     take 7: bad=2 [('غِير', ['dropped I']), ('عَرَبِيَّة', ['dropped A*', 'dropped A*'])] whisper=0.042 unheard=[] lively=15.0
+     take 8: bad=3 [('مِن', ['dropped I']), ('وِنْش', ['extra vowel I']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=9.8
+   => BEST bad=1 [(5, 'عَرَبِيَّة', ['dropped A*'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: مِن غِير وِنْش، وَلَّا حَتَّى عَرَبِيَّة.
+      heard: من غير وينش ولا حتى عربية
+      phones: m i n r iː r w i n ʃ w a l ħ a t aː r ɔ b iː
+TOTAL dur 38.83 s | lines with vowel issues: 1 | worst whisper 0.134
