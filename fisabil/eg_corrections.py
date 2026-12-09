@@ -237,4 +237,7 @@ ERRORS = [
     ("2026-12-09", "F0104 c4 L8 («والمصريين زمان…»: heavy ص not heard in every take)",
      "reworded: «بالظبط… وده كان مرسوم من زمان.» (leads into the 4,000-year-old tomb painting; his words)",
      "films/FS_F01 (c4)"),
+    ("2026-12-09", "F0301 c1 L0 (13 words; il- of الحوض dropped after في, extra vowel in تلف)",
+     "reworded: «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!» (states the myth in his words)",
+     "films/FS_F03 (c1)"),
 ]
