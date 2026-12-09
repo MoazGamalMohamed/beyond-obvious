@@ -264,4 +264,7 @@ ERRORS = [
     ("2026-12-09", "F0208 end L3 failed 3 rounds: تصحي vowel unclear (I->O/U), شغال shadda not held (0.26 vs moaz 1.05)",
      "reworded with words from moaz's reading: «وبكره الصبح… افتكري إن جسمِك كان بيشتغل طول الليل عشانِك.»",
      "films/FS_F02 (end)"),
+    ("2026-12-09", "A08 L4 failed 3 voice-lock rounds, a different word each time (بقى MSA q, a third-voice window, مننا/المصيبة)",
+     "dropped بقى (words from moaz's reading): «الأرض أتقل مننا بكتير أوي… بس المصيبة بعد النطة.»",
+     "eps/FS_A08"),
 ]
