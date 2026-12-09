@@ -353,3 +353,66 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | وطول@0.00 | عمرِك@0.32 | هي�
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هسيبه@0.54 | يرتاح@1.06 | وأروح@1.38 | أنام!@1.62
 [FS/FS-A50] 20.04s 1202 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A50/FS-A50.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5397.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 387/527 [00:00<00:00, 3867.48it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4853.83it/s]
+[5] E/Mariam: خلاص… هسيبه يرتاح وأروح أنام!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14537.36it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27293.71it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('أَنَام', ['A->I'])] whisper=0.037 unheard=[] lively=21.4
+     take 2: bad=2 [('أَنَام', ['A->I']), ('voice', ["voice drift 1.45-1.95 s at 144 Hz = 0.70x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=16.7
+     take 3: bad=0 [] whisper=0.074 unheard=[] lively=19.1
+     take 4: bad=0 [] whisper=0.037 unheard=[] lively=17.8
+   => BEST bad=0 [] whisper=0.074 (4 takes)
+      say: خلاص، هَسِيبُه يِرْتَاح وأروح أَنَام!
+      heard: خلاص هسيبه يرتاح وروح نام
+      phones: x a l o s h a s iː b uː j r t eː x uː a r u x a n eː m
+TOTAL dur 17.33 s | lines with vowel issues: 0 | worst whisper 0.085
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10597.23it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26973.67it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | قلبي@0.00 | هيدق@0.42 | كام@0.84 | مرة@1.04 | في@1.20 | عمري@1.32 | كله؟@1.60
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | قلبِك@0.00 | بيدق@0.42 | أكتر@0.86 | من@1.32 | مِيَّة@1.50 | ألف@1.76 | مرة@1.98 | في@2.26 | اليوم!@2.38
+l2 cut 0.00s flow=raw nbad=0 pauses=1 | ولو@0.00 | عشتي@0.38 | تمانين@0.64 | سنة@0.90 | هيدق@1.34 | حوالي@2.06 | تلاتة@2.56 | مليار@2.70 | مرة!@3.24
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | تلاتة@0.00 | مليار؟!@0.22 | ومن@1.04 | غير@1.26 | ما@1.50 | يقف؟@1.62
+l4 cut 0.00s flow=gentle nbad=0 pauses=0 | وطول@0.00 | عمرِك@0.32 | هيضخ@0.76 | دم@1.34 | يملا@1.74 | أكتر@2.08 | من@2.48 | خمسين@2.62 | حمام@2.98 | سباحة!@3.32
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هسيبه@0.31 | يرتاح@0.77 | وأروح@1.19 | أنام!@1.55
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5505.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 418/527 [00:00<00:00, 4171.60it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4715.57it/s]
+[2] P/Mohammed: ولو عشتي تمانين سنة… هيدق حوالي تلاتة مليار مرة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14301.45it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17880.14it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('هَيْدُقّ', ['MSA q (Egyptian says a glottal stop)']), ('مِلْيَار', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.037 unheard=[] lively=13.4
+     take 2: bad=3 [('هَيْدُقّ', ['MSA q (Egyptian says a glottal stop)']), ('حَوَالِي', ['extra vowel e']), ('مِلْيَار', ['extra vowel I'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=2 [('وِلَو', ['dropped A']), ('هَيْدُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.4
+     take 4: bad=0 [] whisper=0.037 unheard=[] lively=14.7
+     take 5: bad=3 [('وِلَو', ['dropped A']), ('تَلَاتَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('مَرَّة', ['A->U'])] whisper=0.037 unheard=[] lively=14.3
+     take 6: bad=1 [('وِلَو', ['dropped A'])] whisper=0.000 unheard=[] lively=12.5
+     take 7: bad=2 [('حَوَالِي', ['dropped A']), ('مِلْيَار', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=17.9
+     take 8: bad=2 [('هَيْدُقّ', ['MSA q (Egyptian says a glottal stop)']), ('مَرَّة', ['A->U'])] whisper=0.000 unheard=[] lively=13.2
+   => BEST bad=0 [] whisper=0.037 (8 takes)
+      say: ولو عشتي تَمَانِين سَنَة، هيدق حوالي تَلَاتَة مِلْيَار مرة!
+      heard: ولو عشت 80 سنة هيدق حوالي 3 مليار مرة
+      phones: o l a a ʃ t i t e m e n iː n s e n e h a j iː d u ħ a w e l i t e l e t e m e l j o r m o r r a
+TOTAL dur 17.01 s | lines with vowel issues: 0 | worst whisper 0.085
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24896.19it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27148.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | قلبي@0.00 | هيدق@0.42 | كام@0.84 | مرة@1.04 | في@1.20 | عمري@1.32 | كله؟@1.60
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | قلبِك@0.00 | بيدق@0.42 | أكتر@0.86 | من@1.32 | مِيَّة@1.50 | ألف@1.76 | مرة@1.98 | في@2.26 | اليوم!@2.38
+l2 cut 0.44s flow=tight nbad=0 pauses=0 | ولو@0.00 | عشتي@0.16 | تمانين@0.38 | سنة@0.60 | هيدق@1.04 | حوالي@1.50 | تلاتة@2.12 | مليار@2.26 | مرة!@2.68
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | تلاتة@0.00 | مليار؟!@0.22 | ومن@1.04 | غير@1.26 | ما@1.50 | يقف؟@1.62
+l4 cut 0.00s flow=gentle nbad=0 pauses=0 | وطول@0.00 | عمرِك@0.32 | هيضخ@0.76 | دم@1.34 | يملا@1.74 | أكتر@2.08 | من@2.48 | خمسين@2.62 | حمام@2.98 | سباحة!@3.32
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هسيبه@0.31 | يرتاح@0.77 | وأروح@1.19 | أنام!@1.55
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26921.60it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A50] 19.07s 1144 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A50/FS-A50.mp4
