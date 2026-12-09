@@ -267,4 +267,7 @@ ERRORS = [
     ("2026-12-09", "A08 L4 failed 3 voice-lock rounds, a different word each time (بقى MSA q, a third-voice window, مننا/المصيبة)",
      "dropped بقى (words from moaz's reading): «الأرض أتقل مننا بكتير أوي… بس المصيبة بعد النطة.»",
      "eps/FS_A08"),
+    ("2026-12-09", "A28 L2 «حلو أوي!» slid into a male voice (Ramy/Hassan) in every take for 3 rounds (voice lock)",
+     "reworded with words from moaz's reading: «يا سلام! هصوره على طول.»",
+     "eps/FS_A28"),
 ]
