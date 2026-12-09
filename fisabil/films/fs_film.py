@@ -414,8 +414,8 @@ def paint_ramp(ctx, s, t, sp):
         for j, (lb, val, col) in enumerate(vals):
             y = 330 + j * 230
             kk = ease(prog(t, s["start"] + 0.3 + 0.5 * j, s["start"] + 1.3 + 0.5 * j))
-            C.ar_draw(ctx, lb, 1560, y + 50, 72, WHITE, 8, INK)
-            ctx.rectangle(1400 - 1000 * val * kk, y, 1000 * val * kk, 100); ctx.set_source_rgb(*col); ctx.fill_preserve()
+            C.ar_draw(ctx, lb, 1650, y + 50, 72, WHITE, 8, INK)
+            ctx.rectangle(1440 - 1060 * val * kk, y, 1060 * val * kk, 100); ctx.set_source_rgb(*col); ctx.fill_preserve()
             ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
     elif v == "compass":                                             # the base seen from above, sides facing N/S/E/W
         ctx.rectangle(0, 0, W, H); ctx.set_source_rgb(*SAND); ctx.fill()
