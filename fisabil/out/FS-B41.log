@@ -389,3 +389,97 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: النحلة دعا بقري وأنا الطبيخ بيبوز مني في يوم
       phones: e n n a ħ l i d aː b a r iː w a n a t̪ a b i x b i b u z m i n i f j uː m
 TOTAL dur 21.5 s | lines with vowel issues: 2 | worst whisper 0.116
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7169.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5935.13it/s]
+[3] E/Mariam: يعني عسل المطبخ ده… عمره ما بيبوظ؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44588.93it/s]
+     take 1: bad=1 [('المَطْبَخ', ['article il- not said (ال dropped)'])] whisper=0.225 unheard=[] lively=20.7
+     take 2: bad=1 [('عَسَل', ['dropped A'])] whisper=0.210 unheard=['عسل'] lively=23.0
+     take 3: bad=3 [('المَطْبَخ', ['article il- not said (ال dropped)']), ('عُمْرُه', ['dropped U']), ('voice', ["voice drift 0.16-1.94 s at 131 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.194 unheard=[] lively=11.3
+     take 4: bad=2 [('المَطْبَخ', ['article il- not said (ال dropped)']), ('عُمْرُه', ['dropped U'])] whisper=0.062 unheard=[] lively=23.8
+     take 5: bad=2 [('المَطْبَخ', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.21-1.96 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.031 unheard=[] lively=13.3
+     take 6: bad=0 [] whisper=0.031 unheard=[] lively=13.2
+     take 7: bad=0 [] whisper=0.062 unheard=[] lively=13.2
+   => BEST bad=0 [] whisper=0.031 (7 takes)
+      say: يعني عَسَل المطبخ ده، عُمْرُه مَا بِيْبُوظ؟
+      heard: يعني عسل المطبخ ده عمره ما بيبوز
+      phones: j a n a a s a l i l m a d b a q d a o m b r u m a b i b uː z
+[5] E/Mariam: يا سلام على النحل… وأنا الطبيخ بيبوظ مني في يوم!
+     take 1: bad=2 [('الطَّبِيخ', ['dropped A*']), ('بِيْبُوظ', ['dropped I'])] whisper=0.022 unheard=[] lively=16.6
+     take 2: bad=1 [('الطَّبِيخ', ['dropped A*'])] whisper=0.022 unheard=[] lively=15.5
+     take 3: bad=0 [] whisper=0.022 unheard=[] lively=20.8
+     take 4: bad=0 [] whisper=0.043 unheard=[] lively=23.3
+   => BEST bad=0 [] whisper=0.043 (4 takes)
+      say: يَا سَلَام عَلَى النَّحْل، وأنا الطَّبِيخ بِيْبُوظ مِنِّي فِي يُوم!
+      heard: يسا سلام على النحل وأنا الطبيخ بيبوز مني في يوم
+      phones: i s a s a l a m a l a n d a ħ l w a n t̪ a b i x b i b uː z m i n n i f uː m
+TOTAL dur 21.39 s | lines with vowel issues: 0 | worst whisper 0.043
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15855.22it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | لقوا@0.00 | عسل@0.38 | في@0.62 | مقبرة@0.70 | فرعونية@1.04 | ولسه@1.54 | ينفع@1.96 | يتاكل!@2.16
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | العسل@0.00 | بيعيش@0.44 | آلاف@0.86 | السنين@1.18 | من@1.58 | غير@1.76 | ما@2.06 | يبوظ!@2.26
+l2 cut 0.10s flow=protect_live nbad=0 pauses=1 | فيه@0.00 | مَيَّة@0.13 | قليلة@0.47 | أوي@0.83 | فالبكتيريا@1.11 | اللي@2.33 | تقرب@2.63 | منه@3.07 | بتموت@3.53 | عطشانة!@3.89
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | عسل@0.23 | المطبخ@0.53 | ده@0.97 | عمره@1.21 | ما@1.45 | بيبوظ؟@1.55
+l4 cut 0.30s flow=tight nbad=0 pauses=0 | طول@0.00 | ما@0.19 | هو@0.31 | مقفول@0.47 | كويس@0.89 | والنحل@1.45 | كمان@2.13 | بيحط@2.45 | فيه@2.85 | مادة@3.11 | بتقتل@3.43 | الميكروبات!@3.85
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | سلام@0.17 | على@0.43 | النحل@0.63 | وأنا@0.99 | الطبيخ@1.23 | بيبوظ@1.55 | مني@1.95 | في@2.21 | يوم!@2.33
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7480.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5968.84it/s]
+[2] P/Mohammed: فيه مَيَّة قليلة أوي… فالبكتيريا اللي تقرب منه بتموت عطشانة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12855.55it/s]
+     take 1: bad=2 [('قُلَيِّلَة', ['MSA q (Egyptian says a glottal stop)']), ('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.7
+     take 2: bad=1 [('تِقْرَب', ['dropped I'])] whisper=0.000 unheard=[] lively=16.3
+     take 3: bad=2 [('تِقْرَب', ['dropped I']), ('مِنُّه', ['dropped U'])] whisper=0.019 unheard=[] lively=17.1
+     take 4: bad=1 [('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=15.2
+     take 5: bad=3 [('مَيَّة', ['shadda not held (doubled consonant said single) (0.75 vs moaz 1.87)']), ('اللِّي', ['I->U']), ('تِقْرَب', ['I->A (unclear)'])] whisper=0.037 unheard=[] lively=18.2
+     take 6: bad=2 [('فَالبَكْتِيرْيَا', ['A->I']), ('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=17.7
+     take 7: bad=2 [('تِقْرَب', ['I->A (unclear)']), ('مِنُّه', ['dropped I'])] whisper=0.019 unheard=[] lively=16.6
+     take 8: bad=1 [('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.5
+   => BEST bad=1 [(6, 'تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: فيه ميه قُلَيِّلَة أوي، فَالبَكْتِيرْيَا اللِّي تِقْرَب مِنُّه بِتْمُوت عَطْشَانَة!
+      heard: فيه مية قليلة قوي فالبكتيريا اللي تقرب منه بتموت عطشانة
+      phones: f iː m a j o l a j iː l e œ i f e l b a k t i r i a l iː t a q r a b m i n n u b i k m uː t a tʃ o n
+TOTAL dur 20.2 s | lines with vowel issues: 1 | worst whisper 0.043
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7034.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6355.44it/s]
+[2] P/Mohammed: فيه مَيَّة قليلة أوي… فالبكتيريا اللي تقرب منه بتموت عطشانة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13943.20it/s]
+     take 1: bad=4 [('مَيَّة', ['shadda not held (doubled consonant said single) (0.77 vs moaz 1.87)']), ('قُلَيِّلَة', ['MSA q (Egyptian says a glottal stop)']), ('تِقْرَب', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('مِنُّه', ['dropped U'])] whisper=0.019 unheard=[] lively=20.9
+     take 2: bad=2 [('فَالبَكْتِيرْيَا', ['dropped I']), ('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.6
+     take 3: bad=1 [('فَالبَكْتِيرْيَا', ['A->I'])] whisper=0.019 unheard=[] lively=19.9
+     take 4: bad=1 [('تِقْرَب', ['dropped I'])] whisper=0.000 unheard=[] lively=17.9
+     take 5: bad=1 [('تِقْرَب', ['dropped I'])] whisper=0.019 unheard=[] lively=17.7
+     take 6: bad=3 [('اللِّي', ['I->A']), ('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَطْشَانَة', ['said light (1.20 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.019 unheard=[] lively=17.0
+     take 7: bad=2 [('فَالبَكْتِيرْيَا', ['A->I']), ('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=17.5
+     take 8: bad=1 [('تِقْرَب', ['I->A (unclear)'])] whisper=0.037 unheard=[] lively=15.8
+   => BEST bad=1 [(4, 'فَالبَكْتِيرْيَا', ['A->I'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: فِيه ميه قليلة أوي، فالبكتيريا اللِّي تِءْرَب مِنُّه بِتْمُوت عَطْشَانَة!
+      heard: في مية قليلة قوي فالبكتيريا اللي تقرب منه بتموت عطشانة
+      phones: f iː m aɪ j ɔ l aɪ l aʊ f ɛ l b ɪ k t i r iː a l iː t ə ɔ r a b m ɪ n n uː b ɪ t m uː t a tʃ ɔ n
+TOTAL dur 20.27 s | lines with vowel issues: 1 | worst whisper 0.043
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9196.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5333.43it/s]
+[2] P/Mohammed: فيه مَيَّة قليلة أوي… فالبكتيريا اللي تقرب منه بتموت عطشانة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34730.69it/s]
+     take 1: bad=1 [('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=18.5
+     take 2: bad=2 [('قُلَيِّلَة', ['MSA q (Egyptian says a glottal stop)']), ('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.056 unheard=[] lively=16.7
+     take 3: bad=2 [('مَيَّة', ['said light (0.93 x plain a, needs <= 0.85): heavy letter not heard']), ('تِقْرَب', ['I->Y (unclear)'])] whisper=0.000 unheard=[] lively=15.9
+     take 4: bad=1 [('تِقْرَب', ['dropped I'])] whisper=0.019 unheard=[] lively=17.5
+     take 5: bad=2 [('اللِّي', ['I->A']), ('تِقْرَب', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.037 unheard=[] lively=17.5
+     take 6: bad=3 [('قُلَيِّلَة', ['MSA q (Egyptian says a glottal stop)']), ('فَالبَكْتِيرْيَا', ['A->I']), ('تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=17.6
+     take 7: bad=3 [('مَيَّة', ['said light (0.91 x plain a, needs <= 0.85): heavy letter not heard']), ('قُلَيِّلَة', ['dropped A*']), ('تِقْرَب', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=18.7
+     take 8: bad=4 [('مَيَّة', ['said light (1.18 x plain a, needs <= 0.85): heavy letter not heard']), ('قُلَيِّلَة', ['MSA q (Egyptian says a glottal stop)']), ('تِقْرَب', ['I->O (unclear)']), ('مِنُّه', ['A->U'])] whisper=0.019 unheard=[] lively=17.1
+   => BEST bad=1 [(6, 'تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: فِيه مية قُلَيِّلَة أَوِي، فَالبَكْتِيرْيَا اللِّي تِقْرَب مِنُّه بِتْمُوت عَطْشَانَة!
+      heard: فيه ميا قليلة قوي فالبكتيريا اللي تقرب منه بتموت عطشانة
+      phones: f iː m a j o l a j i l e aʊ i f ɛ l b ɛ k t i r a l l iː t a q r a b m i n h u b i t m uː t a tʃ oː n a
+TOTAL dur 20.35 s | lines with vowel issues: 1 | worst whisper 0.043
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27236.16it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | لقوا@0.00 | عسل@0.38 | في@0.62 | مقبرة@0.70 | فرعونية@1.04 | ولسه@1.54 | ينفع@1.96 | يتاكل!@2.16
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | العسل@0.00 | بيعيش@0.44 | آلاف@0.86 | السنين@1.18 | من@1.58 | غير@1.76 | ما@2.06 | يبوظ!@2.26
+l2 cut 0.50s flow=live nbad=1 pauses=0 | فيه@0.00 | مَيَّة@0.30 | قليلة@0.58 | أوي@0.88 | فالبكتيريا@1.16 | اللي@1.98 | تقرب@2.22 | منه@2.78 | بتموت@3.20 | عطشانة!@3.58
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | عسل@0.23 | المطبخ@0.53 | ده@0.97 | عمره@1.21 | ما@1.45 | بيبوظ؟@1.55
+l4 cut 0.30s flow=tight nbad=0 pauses=0 | طول@0.00 | ما@0.19 | هو@0.31 | مقفول@0.47 | كويس@0.89 | والنحل@1.45 | كمان@2.13 | بيحط@2.45 | فيه@2.85 | مادة@3.11 | بتقتل@3.43 | الميكروبات!@3.85
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | سلام@0.17 | على@0.43 | النحل@0.63 | وأنا@0.99 | الطبيخ@1.23 | بيبوظ@1.55 | مني@1.95 | في@2.21 | يوم!@2.33

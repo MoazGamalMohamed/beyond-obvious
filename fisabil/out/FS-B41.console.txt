@@ -1,33 +1,42 @@
   [FS-B41] line 0: slip-prone word 'لقوا' (failed 79% of 24 takes) - consider rewording
   [FS-B41] line 2: slip-prone word 'عطشانة' (failed 72% of 96 takes) - consider rewording
+  [FS-B41] line 3: slip-prone word 'بيبوظ' (failed 75% of 24 takes) - consider rewording
   [FS-B41] line 5: slip-prone word 'بيبوظ' (failed 75% of 24 takes) - consider rewording
 [FS-B41] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40830.79it/s]
-   rescore line 3: 1 -> 2 [('مُمْكِن', ['extra vowel U where the script has a sukun']), ('يِعِيش', ['I->A (unclear)'])]
-   rescore line 4: 2 -> 1 [('بِتِقْتِل', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])]
-[FS-B41] re-voicing only lines [0, 3, 4, 5]
-  $ fisabil_vo.py FS-B41 8 0,3,4,5
-   line 0 E: vowels OK | words 0.025 | lively 21.5 | 2.68s
-   line 1 P: vowels OK | words 0.026 | lively 13.0 | 3.22s
-   line 2 P: vowels OK | words 0.019 | lively 34.1 | 4.9s
-   line 3 E: vowels [[4, 'مُمْكِن', ['extra vowel U where the script has a sukun']], [5, 'يِعِيش', ['I->A (unclear)']]] | words 0.162 | lively 17.4 | 2.33s
-   line 4 P: vowels OK | words 0.0 | lively 15.2 | 5.46s
-   line 5 E: vowels [[2, 'عَبْقَرِي', ['dropped A*']]] | words 0.116 | lively 20.6 | 2.82s
-[FS-B41] lines [3, 5] not clean yet -> another round
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33716.01it/s]
+[FS-B41] re-voicing only lines [3, 5]
   $ fisabil_vo.py FS-B41 8 3,5
    line 0 E: vowels OK | words 0.025 | lively 21.5 | 2.68s
    line 1 P: vowels OK | words 0.026 | lively 13.0 | 3.22s
    line 2 P: vowels OK | words 0.019 | lively 34.1 | 4.9s
-   line 3 E: vowels [[5, 'يِعِيش', ['I->A (unclear)']]] | words 0.0 | lively 25.9 | 2.36s
+   line 3 E: vowels OK | words 0.031 | lively 13.2 | 2.2s
    line 4 P: vowels OK | words 0.0 | lively 15.2 | 5.46s
-   line 5 E: vowels [[2, 'عَبْقَرِي', ['dropped A*']]] | words 0.047 | lively 20.7 | 2.81s
-[FS-B41] lines [3, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B41 8 3,5
+   line 5 E: vowels OK | words 0.043 | lively 23.3 | 2.93s
+  $ fs_words.py FS-B41
+[FS-B41] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B41 8 2
    line 0 E: vowels OK | words 0.025 | lively 21.5 | 2.68s
-   line 1 P: vowels OK | words 0.026 | lively 13.0 | 3.22s
-   line 2 P: vowels OK | words 0.019 | lively 34.1 | 4.9s
-   line 3 E: vowels [[2, 'المَطْبَخ', ['article il- not said (ال dropped)']], [4, 'مُمْكِن', ['extra vowel U where the script has a sukun']]] | words 0.0 | lively 19.8 | 2.36s
-   line 4 P: vowels OK | words 0.0 | lively 15.2 | 5.46s
-   line 5 E: vowels [[2, 'عَبْقَرِي', ['dropped A*']]] | words 0.116 | lively 21.1 | 2.88s
-[FS-B41] lines [3, 5] not clean yet -> stop
-[FS-B41] lines [3, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B41 fix
+   line 1 P: vowels OK | words 0.026 | lively 13.0 | 3.06s
+   line 2 P: vowels [[6, 'تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 17.5 | 4.76s
+   line 3 E: vowels OK | words 0.031 | lively 13.2 | 2.17s
+   line 4 P: vowels OK | words 0.0 | lively 15.2 | 4.75s
+   line 5 E: vowels OK | words 0.043 | lively 23.3 | 2.78s
+[FS-B41] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B41 8 2
+   line 0 E: vowels OK | words 0.025 | lively 21.5 | 2.68s
+   line 1 P: vowels OK | words 0.026 | lively 13.0 | 3.06s
+   line 2 P: vowels [[4, 'فَالبَكْتِيرْيَا', ['A->I']]] | words 0.019 | lively 19.9 | 4.83s
+   line 3 E: vowels OK | words 0.031 | lively 13.2 | 2.17s
+   line 4 P: vowels OK | words 0.0 | lively 15.2 | 4.75s
+   line 5 E: vowels OK | words 0.043 | lively 23.3 | 2.78s
+[FS-B41] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B41 8 2
+   line 0 E: vowels OK | words 0.025 | lively 21.5 | 2.68s
+   line 1 P: vowels OK | words 0.026 | lively 13.0 | 3.06s
+   line 2 P: vowels [[6, 'تِقْرَب', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.019 | lively 18.5 | 4.91s
+   line 3 E: vowels OK | words 0.031 | lively 13.2 | 2.17s
+   line 4 P: vowels OK | words 0.0 | lively 15.2 | 4.75s
+   line 5 E: vowels OK | words 0.043 | lively 23.3 | 2.78s
+[FS-B41] lines [2] not clean yet -> stop
+  $ fs_words.py FS-B41
+[FS-B41] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B41 fix
