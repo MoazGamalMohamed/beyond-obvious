@@ -5,9 +5,11 @@
   [FS-F0103] line 14: slip-prone word 'لحد' (failed 86% of 88 takes) - consider rewording
   [FS-F0103] line 14: slip-prone word 'عنده' (failed 100% of 24 takes) - consider rewording
 [FS-F0103] check OK (19 lines)
-  $ fisabil_vo.py FS-F0103 8
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39527.57it/s]
+[FS-F0103] re-voicing only lines [1, 12, 13]
+  $ fisabil_vo.py FS-F0103 8 1,12,13
    line 0 P: vowels OK | words 0.141 | lively 17.9 | 4.52s
-   line 1 P: vowels [[2, 'وَرَق', ['dropped A*']]] | words 0.0 | lively 16.9 | 2.94s
+   line 1 P: vowels [[2, 'وَرَق', ['dropped A*']]] | words 0.0 | lively 12.6 | 3.09s
    line 2 P: vowels OK | words 0.195 | lively 14.1 | 2.1s
    line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.27s
    line 4 P: vowels OK | words 0.0 | lively 14.0 | 3.2s
@@ -18,8 +20,8 @@
    line 9 P: vowels OK | words 0.065 | lively 16.3 | 4.28s
    line 10 E: vowels OK | words 0.0 | lively 22.3 | 1.57s
    line 11 P: vowels OK | words 0.029 | lively 17.9 | 3.01s
-   line 12 P: vowels [[3, 'الهَرَم', ['A->U']]] | words 0.032 | lively 16.6 | 2.64s
-   line 13 P: vowels [[2, 'المَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard']], [5, 'لِقَنَوَات', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']], [6, 'قُرَيِّبَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']]] | words 0.0 | lively 15.4 | 4.5s
+   line 12 P: vowels [[0, 'وِبُكْرَة', ['U->A (unclear)']]] | words 0.032 | lively 17.0 | 2.58s
+   line 13 P: vowels [[5, 'لِقَنَوَات', ['MSA q (Egyptian says a glottal stop)']], [6, 'قُرَيِّبَة', ['MSA q (Egyptian says a glottal stop)']], [8, 'الهَرَم', ['A->U']]] | words 0.0 | lively 18.2 | 4.59s
    line 14 E: vowels OK | words 0.0 | lively 20.1 | 2.47s
    line 15 P: vowels OK | words 0.0 | lively 14.6 | 2.91s
    line 16 E: vowels OK | words 0.0 | lively 15.6 | 2.04s
@@ -27,3 +29,45 @@
    line 18 P: vowels OK | words 0.0 | lively 17.2 | 2.31s
 [FS-F0103] lines [1, 12, 13] not clean yet -> another round
   $ fisabil_vo.py FS-F0103 8 1,12,13
+   line 0 P: vowels OK | words 0.141 | lively 17.9 | 4.52s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 3.24s
+   line 2 P: vowels OK | words 0.195 | lively 14.1 | 2.1s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.27s
+   line 4 P: vowels OK | words 0.0 | lively 14.0 | 3.2s
+   line 5 P: vowels OK | words 0.047 | lively 15.9 | 3.77s
+   line 6 P: vowels OK | words 0.019 | lively 13.9 | 4.59s
+   line 7 E: vowels OK | words 0.074 | lively 23.9 | 2.08s
+   line 8 P: vowels OK | words 0.02 | lively 15.1 | 4.38s
+   line 9 P: vowels OK | words 0.065 | lively 16.3 | 4.28s
+   line 10 E: vowels OK | words 0.0 | lively 22.3 | 1.57s
+   line 11 P: vowels OK | words 0.029 | lively 17.9 | 3.01s
+   line 12 P: vowels [[5, 'هِنَاك', ['A->I']]] | words 0.0 | lively 14.1 | 2.74s
+   line 13 P: vowels [[0, 'وِوَقْت', ['MSA q (Egyptian says a glottal stop)']], [5, 'لِقَنَوَات', ['MSA q (Egyptian says a glottal stop)']], [6, 'قُرَيِّبَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 14.7 | 4.5s
+   line 14 E: vowels OK | words 0.0 | lively 20.1 | 2.47s
+   line 15 P: vowels OK | words 0.0 | lively 14.6 | 2.91s
+   line 16 E: vowels OK | words 0.0 | lively 15.6 | 2.04s
+   line 17 P: vowels OK | words 0.0 | lively 10.9 | 2.28s
+   line 18 P: vowels OK | words 0.0 | lively 17.2 | 2.31s
+[FS-F0103] lines [12, 13] not clean yet -> another round
+  $ fisabil_vo.py FS-F0103 8 12,13
+   line 0 P: vowels OK | words 0.141 | lively 17.9 | 4.52s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 3.24s
+   line 2 P: vowels OK | words 0.195 | lively 14.1 | 2.1s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.27s
+   line 4 P: vowels OK | words 0.0 | lively 14.0 | 3.2s
+   line 5 P: vowels OK | words 0.047 | lively 15.9 | 3.77s
+   line 6 P: vowels OK | words 0.019 | lively 13.9 | 4.59s
+   line 7 E: vowels OK | words 0.074 | lively 23.9 | 2.08s
+   line 8 P: vowels OK | words 0.02 | lively 15.1 | 4.38s
+   line 9 P: vowels OK | words 0.065 | lively 16.3 | 4.28s
+   line 10 E: vowels OK | words 0.0 | lively 22.3 | 1.57s
+   line 11 P: vowels OK | words 0.029 | lively 17.9 | 3.01s
+   line 12 P: vowels [[1, 'نِوْصَل', ['said light (1.02 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 12.8 | 2.79s
+   line 13 P: vowels [[2, 'المَيَّة', ['A->U', 'said light (1.17 x plain a, needs <= 0.85): heavy letter not heard']], [5, 'لِقَنَوَات', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']], [6, 'قُرَيِّبَة', ['dropped U', 'dropped A*']], [8, 'الهَرَم', ['dropped A*']]] | words 0.0 | lively 16.1 | 4.53s
+   line 14 E: vowels OK | words 0.0 | lively 20.1 | 2.47s
+   line 15 P: vowels OK | words 0.0 | lively 14.6 | 2.91s
+   line 16 E: vowels OK | words 0.0 | lively 15.6 | 2.04s
+   line 17 P: vowels OK | words 0.0 | lively 10.9 | 2.28s
+   line 18 P: vowels OK | words 0.0 | lively 17.2 | 2.31s
+[FS-F0103] lines [12, 13] not clean yet -> stop
+[FS-F0103] lines [12, 13] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0103 fix
