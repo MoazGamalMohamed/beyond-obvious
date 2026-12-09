@@ -1,27 +1,26 @@
+  [FS-B29] line 0: slip-prone word 'حلاوة' (failed 79% of 24 takes) - consider rewording
+  [FS-B29] line 3: slip-prone word 'رجع' (failed 98% of 48 takes) - consider rewording
+  [FS-B29] line 4: slip-prone word 'بيعرف' (failed 96% of 24 takes) - consider rewording
+  [FS-B29] line 4: slip-prone word 'والمالح' (failed 62% of 24 takes) - consider rewording
+  [FS-B29] line 4: slip-prone word 'بتشمها' (failed 71% of 24 takes) - consider rewording
+  [FS-B29] line 5: slip-prone word 'مبحسش' (failed 88% of 24 takes) - consider rewording
+  [FS-B29] line 5: slip-prone word 'بطعم' (failed 75% of 24 takes) - consider rewording
 [FS-B29] check OK (6 lines)
-[FS-B29] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B29 8 0,1,2,3,4,5
-   line 0 E: vowels [[2, 'وِحُطّ', ['dropped U']], [4, 'حَلَاوَة', ['dropped A']]] | words 0.061 | lively 17.1 | 2.23s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24527.08it/s]
+   rescore line 3: 2 -> 1 [('الطَّعْم', ['article il- not said (ال dropped)'])]
+   rescore line 4: 3 -> 2 [('بِيِعْرَف', ['dropped A*']), ('مَنَاخِيرِك', ['dropped A*'])]
+   rescore line 5: 1 -> 0 []
+[FS-B29] re-voicing only lines [3, 4]
+  $ fisabil_vo.py FS-B29 8 3,4
+   line 0 E: vowels OK | words 0.061 | lively 13.4 | 2.22s
    line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
    line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
-   line 3 E: vowels OK | words 0.454 | lively 25.2 | 2.0s
-   line 4 P: vowels [[0, 'لِسَانِك', ['I->A (unclear)']], [1, 'بِيِعْرَف', ['I->A (unclear)']], [6, 'بِتْشِمَّهَا', ['dropped I']]] | words 0.0 | lively 14.9 | 5.14s
-   line 5 E: vowels [[5, 'مَبَحِسِّش', ['dropped A', 'I->U (unclear)']]] | words 0.079 | lively 22.7 | 2.56s
-[FS-B29] lines [0, 3, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B29 8 0,3,4,5
-   line 0 E: vowels [[2, 'وِحُطّ', ['extra vowel U']]] | words 0.061 | lively 24.5 | 2.24s
-   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
-   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
-   line 3 E: vowels [[3, 'رِجِع', ['I->A (unclear)']]] | words 0.0 | lively 28.8 | 1.98s
-   line 4 P: vowels [[1, 'بِيِعْرَف', ['dropped I*', 'I->A (unclear)']]] | words 0.078 | lively 12.5 | 4.92s
-   line 5 E: vowels [[6, 'بِطَعْم', ['I->U (unclear)']]] | words 0.053 | lively 16.5 | 2.56s
-[FS-B29] lines [0, 3, 4, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-B29 8 0,3,4,5
-   line 0 E: vowels OK | words 0.091 | lively 14.9 | 2.24s
-   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
-   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
-   line 3 E: vowels [[3, 'رِجِع', ['I->A (unclear)']]] | words 0.0 | lively 35.5 | 2.0s
-   line 4 P: vowels [[1, 'بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']], [2, 'الحِلْو', ['extra vowel A']], [6, 'بِتْشِمَّهَا', ['dropped A']]] | words 0.0 | lively 12.0 | 5.0s
-   line 5 E: vowels [[6, 'بِطَعْم', ['I->U (unclear)']]] | words 0.053 | lively 17.2 | 2.54s
-[FS-B29] lines [3, 4, 5] not clean yet -> stop
-[FS-B29] lines [3, 4, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B29 fix
+   line 3 E: vowels OK | words 0.0 | lively 22.5 | 2.0s
+   line 4 P: vowels OK | words 0.018 | lively 14.8 | 5.17s
+   line 5 E: vowels OK | words 0.053 | lively 21.4 | 2.56s
+  $ fs_words.py FS-B29
+  $ fs_story.py FS-B29 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B29/FS-B29.mp4
+  $ fs_story.py FS-B29 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B29/cover.png
+  $ fs_story.py FS-B29 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B29/qa_sheet.png
+[FS-B29] QA: 18.3s, -14.5 LUFS
+[FS-B29] done in 47.7 min

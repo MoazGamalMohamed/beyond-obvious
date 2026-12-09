@@ -224,3 +224,40 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: عشان كده لما باخد برد ما بحسش بطعم الأكل
       phones: a ʃ a n k i d e l e m a b e x u d b a r d m e b a h e s t e ʃ b u t a m e l a k
 TOTAL dur 16.75 s | lines with vowel issues: 3 | worst whisper 0.061
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5314.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 416/527 [00:00<00:00, 4159.50it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5045.17it/s]
+[3] E/Mariam: يا خبر! الطعم رجع… فراولة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22340.40it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.17-0.60 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=27.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=20.8
+     take 3: bad=1 [('voice', ["voice drift 0.18-0.51 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.043 unheard=[] lively=21.3
+     take 4: bad=2 [('الطَّعْم', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.54 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.81-1.75 s at 140 Hz = 0.69x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.691 unheard=['فراوله'] lively=23.9
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=22.5
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: يا خبر! الطعم رِجِع، فراولة!
+      heard: يا خبر الطعم رجع فراولة
+      phones: j a x ɔ b ɔ r ə t a m r ɨ ɡ a f ɔ r aʊ l a
+[4] P/Mohammed: لسانِك بيعرف الحلو والمالح بس… والنكهة بتشمها مناخيرِك من ورا!
+     take 1: bad=0 [] whisper=0.018 unheard=[] lively=14.8
+     take 2: bad=1 [('بِتْشِمَّهَا', ['I->A (unclear)', 'dropped A'])] whisper=0.035 unheard=[] lively=11.9
+     take 3: bad=1 [('بِتْشِمَّهَا', ['dropped I'])] whisper=0.053 unheard=[] lively=11.6
+     take 4: bad=2 [('بِيِعْرَف', ['dropped I*']), ('وِالنَّكْهَة', ['extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.053 unheard=[] lively=10.8
+     take 5: bad=3 [('بِيِعْرَف', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I', 'dropped A']), ('مَنَاخِيرِك', ['A->U'])] whisper=0.000 unheard=[] lively=13.5
+     take 6: bad=1 [('مِن', ['I->U (unclear)'])] whisper=0.018 unheard=[] lively=13.2
+     take 7: bad=1 [('لِسَانِك', ['extra vowel e'])] whisper=0.113 unheard=[] lively=15.0
+     take 8: bad=3 [('بِيِعْرَف', ['dropped I*']), ('وِالنَّكْهَة', ['A->I']), ('بِتْشِمَّهَا', ['dropped A'])] whisper=0.018 unheard=[] lively=12.2
+   => BEST bad=0 [] whisper=0.018 (8 takes)
+      say: لِسَانِك بِيِعْرَف الحِلْو وِالمَالِح بَسّ، وِالنَّكْهَة بِتْشِمَّهَا مَنَاخِيرِك مِن وَرَا!
+      heard: لسانك بيعرف الحل والمالح بس والنكهة بتشمها مناخيرك من وراء
+      phones: l i s eː n i k b i j aː r ɔ f e l h e l l uː i l m e l h e b a s w u n n a k a b i tʃ e m ɛ h a m e n e f iː r i k m i n w a r o
+TOTAL dur 17.0 s | lines with vowel issues: 0 | worst whisper 0.061
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12948.12it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | امسك@0.00 | مناخيرك@0.31 | وحط@0.71 | حتة@0.95 | حلاوة@1.25 | في@1.57 | بُقك@1.65
+l1 cut 0.00s flow=live nbad=0 pauses=0 | مش@0.00 | حاسة@0.14 | غير@0.48 | إنها@0.66 | مسكّرة@0.92 | فين@1.40 | الطعم؟@1.66
+l2 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | سيبي@0.20 | مناخيرِك@0.46 | وخدي@1.06 | نَفَس@1.30 | بالراحة.@1.66
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يا@0.00 | خبر!@0.14 | الطعم@0.67 | رجع@1.05 | فراولة!@1.40
+l4 cut 0.38s flow=live nbad=0 pauses=0 | لسانِك@0.00 | بيعرف@0.48 | الحلو@0.98 | والمالح@1.34 | بس@1.84 | والنكهة@2.12 | بتشمها@2.83 | مناخيرِك@3.39 | من@3.97 | ورا!@4.11
+l5 cut 0.00s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.24 | لما@0.44 | باخد@0.60 | برد@0.86 | مبحسش@1.24 | بطعم@1.64 | الأكل!@1.98
+[FS/FS-B29] 18.33s 1099 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B29/FS-B29.mp4
