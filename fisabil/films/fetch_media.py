@@ -67,19 +67,25 @@ def search(q, n=12):
     return out[:n]
 
 
-def cand(q, out_png):
-    res = search(q)
+def cand(q, out_png, n=8):
+    import time
+    res = search(q, n)
+    json.dump([dict(q=q, **c) for c in res], open(out_png[:-4] + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     try:
         font = ImageFont.truetype("DejaVuSans.ttf", 14)
     except Exception:
         font = ImageFont.load_default()
     tiles = []
     for i, c in enumerate(res):
-        im = Image.open(io.BytesIO(SESS.get(c["thumb"], timeout=30).content)).convert("RGB")
+        time.sleep(0.8)                                  # polite: one thumbnail at a time
+        try:
+            im = Image.open(io.BytesIO(SESS.get(c["thumb"], timeout=30).content)).convert("RGB")
+        except Exception:
+            continue
         im.thumbnail((400, 260))
         tile = Image.new("RGB", (400, 310), "white"); tile.paste(im, ((400 - im.width) // 2, 0))
         d = ImageDraw.Draw(tile)
-        d.text((4, 264), f"{i}: {c['title'][5:60]}", fill="black", font=font)
+        d.text((4, 264), f"{i}: {c['title'][5:58]}  [{q[:30]}]", fill="black", font=font)
         d.text((4, 284), f"{c['license']} {c['w']}x{c['h']}", fill="black", font=font)
         tiles.append(tile)
         print(i, c["title"], "|", c["license"], "|", c["author"][:60])
