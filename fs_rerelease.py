@@ -50,7 +50,7 @@ def prep(codes):
             raise SystemExit(f"{c}: its slot is too close or past ({r['when']}Z)")
         shutil.copyfile(r["mp4"], os.path.join(HERE, "videos_fisabil", c + ".mp4"))
         it.update(caption=r["pub"]["description"], first_comment=r["pub"]["pinned_comment"])
-        ver[c] = {"verified_at": now, "rules": "gate v3 + heavy1 + egref + native nref2 (moaz's reading)"}
+        ver[c] = {"verified_at": now, "rules": "gate v3 + heavy1 + egref + native nref3 (moaz's reading) + voice lock1 (vid4)"}
         dropped = fbs["posted"].pop(c + ".mp4", None)
         print(f"{c}: new render staged; FB state {'dropped ' + dropped if dropped else 'had no entry'}")
     json.dump(sched, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
