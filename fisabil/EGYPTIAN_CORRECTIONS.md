@@ -74,6 +74,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-08 | A41 L4 (بسرعة extra vowel, قوة MSA q) and A43 L3 (الغراب: il- dropped) failed every take again after the CPU re-voice | reworded: «اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!», «تحت الأرض؟! زي اللي في البيتزا؟» (his words) | `eps/FS_A41, eps/FS_A43` |
 | 2026-12-08 | B48 L0 (voice drift on يا خبر, هتسكن U->e, في I->U) and L1 (soft ج in جسمِك) failed every take | reworded: «يا خبر… بَلَعْت اللبانة! يعني هتخرج بعد سبع سنين؟», «دي إشاعة… بطنِك مش بيهضمها، بس بيطلعها برا.» (his words) | `eps/FS_B48` |
 | 2026-12-09 | A45 L2 (بيعصر dropped i, الكربون il- dropped), A47 L4 (5 s line: من/النص/ولو/للحرف slips) and A51 L3 (voice drift, السبورة shadda not held) failed every CPU take | reworded: «هناك ضغط رهيب… بيخلي الكربون ألماظ!», «لو مشيتي للحرف… هتحسي إنك طالعة جبل!», «نملة؟! يعني هقرا الكتاب من البيت اللي جنبنا؟» (his words) | `eps/FS_A45, A47, A51` |
+| 2026-12-09 | A53 L0 فجأة: the voice put a vowel inside fag'a (sukun) in every take | dropped the word: «لو الاحتكاك اختفى… هنتزحلق كلنا على الأرض!» | `eps/FS_A53` |
 
 ## moaz's own corrections (25 words, never overridden)
 

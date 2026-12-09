@@ -177,4 +177,6 @@ ERRORS = [
     ("2026-12-09", "A45 L2 (بيعصر dropped i, الكربون il- dropped), A47 L4 (5 s line: من/النص/ولو/للحرف slips) and A51 L3 "
      "(voice drift, السبورة shadda not held) failed every CPU take", "reworded: «هناك ضغط رهيب… بيخلي الكربون ألماظ!», «لو "
      "مشيتي للحرف… هتحسي إنك طالعة جبل!», «نملة؟! يعني هقرا الكتاب من البيت اللي جنبنا؟» (his words)", "eps/FS_A45, A47, A51"),
+    ("2026-12-09", "A53 L0 فجأة: the voice put a vowel inside fag'a (sukun) in every take", "dropped the word: «لو الاحتكاك "
+     "اختفى… هنتزحلق كلنا على الأرض!»", "eps/FS_A53"),
 ]
