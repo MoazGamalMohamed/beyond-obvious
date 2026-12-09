@@ -216,4 +216,10 @@ ERRORS = [
     ("2026-12-09", "B27 L1 again («ارفع الكبير»: il- dropped after ع every take; والصغير heavy/vowels)",
      "reworded: «ارفع ده… سهل. وده… سهل.» (the thumb and the little finger pop up on «ده» / «وده»; his words)",
      "eps/FS_B27"),
+    ("2026-12-09", "F0108 end L1 («بمَيَّة… وعقل»: MSA q in وعقل, dropped A in بمية (97% slip), I->A in وحبال; each take broke a different word)",
+     "reworded: «لأ… كانوا ناس زيي وزيك… استخدموا مَيَّة ورمل وحبال.» (his words; the brain stays in the next line's «صبر»)",
+     "films/FS_F01 (end)"),
+    ("2026-12-09", "F0200 cold L3 («بيغسل نَفْسُه؟! بمَيَّة وصابون؟»: extra vowel in بيغسل after tightening; بمية fails 97% of takes)",
+     "reworded: «بيغسل نَفْسُه؟! مَيَّة وصابون؟» (drops the slip-prone بمية; his words)",
+     "films/FS_F02 (cold)"),
 ]

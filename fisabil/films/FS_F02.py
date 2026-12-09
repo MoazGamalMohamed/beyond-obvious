@@ -52,7 +52,7 @@ SCRIPT = [
     ("cold", "E", "أنا بنام عشان أرتاح… جسمي بيقفل خالص!", "Mariam in bed, lights off"),
     ("cold", "P", "بالعكس… وإنتي نايمة، جسمِك شغال وردية ليل.", "night-shift factory doodle"),
     ("cold", "P", "ومخك كل ليلة… بيغسل نَفْسُه!", "brain with bubbles"),
-    ("cold", "E", "بيغسل نَفْسُه؟! بمَيَّة وصابون؟", "Mariam shocked"),
+    ("cold", "E", "بيغسل نَفْسُه؟! مَيَّة وصابون؟", "Mariam shocked"),
     ("cold", "P", "تقريبًا… وده واحد من سبع حاجات بتحصل وإنتي نايمة.", "number 7"),
     ("cold", "E", "طب احكيلي… بس متخلينيش أنام!", "title card"),
     # ---------------- 1 ----------------
@@ -190,7 +190,7 @@ VIS = {
     ("cold", 0): _n(mood_E="happy", props=[("1f634", "بنام", 960, 240, 200)]),
     ("cold", 1): _n(mood_P="smug", props=[("2699", "شغال", 960, 240, 200)]),
     ("cold", 2): WASH,
-    ("cold", 3): _n(mood_E="shock", props=[("1f4a7", "بمَيَّة", 860, 240, 170), ("1f9fc", "وصابون", 1060, 240, 170)]),
+    ("cold", 3): _n(mood_E="shock", props=[("1f4a7", "مَيَّة", 860, 240, 170), ("1f9fc", "وصابون", 1060, 240, 170)]),
     ("cold", 4): dict(kind="number", text="٧ حاجات", on="سبع", photo=MILKY),
     ("cold", 5): _n(mood_E="happy", arms_E="cheer"),
     ("c1", 0): dict(kind="number", text="تلت عمرِك", on="تلت", photo=MILKY),

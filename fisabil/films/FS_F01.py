@@ -189,7 +189,7 @@ SCRIPT = [
     ("c7", "P", "يعني الهرم لسه مخبي أسرار.", "pyramid at night"),
     # ---------------- ending (loops back to the first line) ----------------
     ("end", "E", "يعني مش فضائيين خالص؟", ""),
-    ("end", "P", "لأ… كانوا ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.", ""),
+    ("end", "P", "لأ… كانوا ناس زيي وزيك… استخدموا مَيَّة ورمل وحبال.", ""),
     ("end", "P", "وعشرين سنة صبر.", ""),
     ("end", "E", "أنا هروح الهرم بكره… وأقول للحجر: شكرًا يا ميرر!", "Mariam waving at the pyramid"),
 ]
@@ -348,7 +348,7 @@ VIS = {
     ("c7", 14): dict(kind="photo", photo=PYR_NIGHT, move="out", focus=(0.5, 0.85)),
     # end
     ("end", 0): dict(kind="duo", mood_E="smug", props=[("1f6f8", "فضائيين", 960, 250, 210), ("274c", "خالص", 960, 250, 190)]),
-    ("end", 1): dict(kind="duo", mood_P="happy", props=[("1f4a7", "بمَيَّة", 760, 250, 160), ("1faa2", "وحبال", 960, 250, 160), ("1f9e0", "وعقل", 1160, 250, 160)]),
+    ("end", 1): dict(kind="duo", mood_P="happy", props=[("1f4a7", "مَيَّة", 760, 250, 160), ("1f3dc", "ورمل", 960, 250, 160), ("1faa2", "وحبال", 1160, 250, 160)]),
     ("end", 2): dict(kind="number", text="٢٠ سنة صبر", on="عشرين", photo=PYR_NIGHT),
     ("end", 3): dict(kind="duo", mood_E="happy", arms_E="cheer"),
     # c5: how the blocks went up (drawn diagrams: fs_film.paint_ramp)
