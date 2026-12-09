@@ -231,4 +231,10 @@ ERRORS = [
     ("2026-12-09", "F0204 c4 L8 (16 words; فضلوا vowel wrong in every take, plus رياضة / من / صاحيين)",
      "reworded: «وفي تجربة… اللي ناموا لقوا حل لغز رياضة… أكتر من ضعف اللي كانوا صاحيين.» (no فضلوا, a breath mid-line; his words)",
      "films/FS_F02 (c4)"),
+    ("2026-12-09", "F0104 c4 L6 («ولقوا إن الرمل المبلول… بيقلل الشد…»: ولقوا broke in every take (MSA q / dropped vowels), بيقلل MSA q)",
+     "reworded: «طلع إن الرمل المبلول… بيخلي الشد النص تقريبًا!» (no ق; his words)",
+     "films/FS_F01 (c4)"),
+    ("2026-12-09", "F0104 c4 L8 («والمصريين زمان…»: heavy ص not heard in every take)",
+     "reworded: «بالظبط… وده كان مرسوم من زمان.» (leads into the 4,000-year-old tomb painting; his words)",
+     "films/FS_F01 (c4)"),
 ]
