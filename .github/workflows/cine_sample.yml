@@ -27,8 +27,6 @@ jobs:
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet "transformers>=4.45" huggingface_hub
           python -c "from PIL import features; print('raqm:', features.check('raqm'))"
-      - name: Fetch cinematic photos (CC0 / PD / CC-BY only)
-        run: python fisabil/cine/cine_sample.py fetch
       - name: Render look-test
         run: python fisabil/cine/cine_sample.py render cine_sample.mp4
       - name: Preview grid

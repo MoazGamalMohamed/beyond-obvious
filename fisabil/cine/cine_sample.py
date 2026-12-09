@@ -330,25 +330,36 @@ def title_frame(t, dur, big, sub, accent=GOLD):
 # =============================================================== BEATS
 # kind: title | photo | faraday
 # cap: list of Arabic caption lines ; accent: gold line index handled as the last line
+# FLUX.1-schnell (Apache-2.0, commercial-safe, no watermark) cinematic stills — generated free (fisabil/cine/gen_flux.py)
+# and committed under stills/<sid>.jpg. Each prompt is staged to be ON-MESSAGE and free of text/plates/faces.
+FLUX_SPACE = "black-forest-labs/FLUX.1-schnell"
 BEATS = [
     dict(kind="title", dur=3.2, big="لو صاعقة ضربت العربية وانت جوّه…",
          sub="فيزياء الخطر", cap=None),
-    dict(kind="photo", dur=4.6, q=["lightning storm night city", "thunderstorm lightning dramatic"],
-         move=(1.14, 44, 20), kicker="الخطر",
+    dict(kind="photo", dur=4.6, sid="storm_car", seed=7, move=(1.14, 44, 20), kicker="الخطر",
+         flux="cinematic wide shot, a lone car on an empty desert highway at night under a violent lightning "
+              "storm, multiple lightning bolts, dramatic volumetric light, moody teal and amber color grade, "
+              "wet reflective asphalt, photorealistic 35mm anamorphic film still, rain, high detail",
          cap=["الصاعقة فيها ملايين الفولت", "وحرارتها أسخن من سطح الشمس ٥ مرات"]),
-    dict(kind="photo", dur=4.4, q=["car headlights rain road night", "car driving heavy rain storm"],
-         move=(1.10, -50, 16), kicker="الموقف",
+    dict(kind="photo", dur=4.4, sid="inside_car", seed=21, move=(1.10, -44, 16), kicker="الموقف",
+         flux="cinematic view from inside a car at night during a thunderstorm, rain streaming down the "
+              "windshield, a bright lightning bolt flashing outside, calm driver silhouette from behind, soft "
+              "dashboard glow, safe interior, moody cinematic color grade, 35mm film still, shallow depth of field",
          cap=["وبتضرب العربية وانت جوّه…", "بس إنت مش بيحصلّك حاجة"], accent=GREEN),
-    dict(kind="photo", dur=4.2, q=["car tire wheel rubber close up", "car tyre road"],
-         move=(1.16, 36, 28), kicker="الخرافة",
+    dict(kind="photo", dur=4.2, sid="tyre", seed=33, move=(1.16, 36, 26), kicker="الخرافة",
+         flux="cinematic extreme close-up of a car rubber tyre on wet asphalt at night, rain droplets, "
+              "reflections, dramatic rim lighting, shallow depth of field, photorealistic film still, moody",
          cap=["الناس فاكرة إن الكاوتش هو اللي بيعزلك", "غلط."], accent=RED),
-    dict(kind="photo", dur=4.0, q=["old car metal body steel", "classic car steel body shiny"],
-         move=(1.12, 40, 18), kicker="الحقيقة",
+    dict(kind="photo", dur=4.0, sid="metal_body", seed=44, move=(1.12, 40, 18), kicker="الحقيقة",
+         flux="cinematic close-up of a glossy car metal body panel, polished reflective steel surface with water "
+              "droplets, dramatic studio lighting, deep blue reflections, photorealistic, 35mm film still, high detail",
          cap=["اللي بيحميك هو جسم العربية", "المعدن نفسه"], accent=GOLD),
     dict(kind="faraday", dur=6.2, kicker="الفيزياء",
          cap=["المعدن بيسيّب الشحنة تمشي على بَرّه", "وتنزل الأرض — جوّه المجال يساوي صفر"]),
-    dict(kind="photo", dur=4.6, q=["Van de Graaff generator spark", "Faraday cage lightning demonstration"],
-         move=(1.13, -40, 22), kicker="اللي يفيدك",
+    dict(kind="photo", dur=4.6, sid="faraday_demo", seed=59, move=(1.13, -40, 22), kicker="اللي يفيدك",
+         flux="cinematic photograph of a Faraday cage demonstration in a dark science museum, brilliant electric "
+              "arcs and sparks striking the outside of a metal mesh cage, a person sitting calmly safe inside, "
+              "dramatic blue electricity, long exposure, high detail",
          cap=["سيب إيدك بعيد عن المعدن وقفّل الشبابيك", "عربية مكشوفة أو موتوسيكل = مفيش حماية"], accent=GOLD),
     dict(kind="title", dur=3.6, big="معلومة بتنقذ حياتك كل أسبوع",
          sub="المرة الجاية: ليه الصاعقة بتختار أطول حاجة؟", cap=None, accent=CYAN),
@@ -356,12 +367,15 @@ BEATS = [
 
 
 # =============================================================== beat -> frames
-def _load_photo(q):
-    slug = hashlib.sha1((q[0]).encode()).hexdigest()[:14]
-    p = os.path.join(MEDIA, slug + ".jpg")
-    if os.path.exists(p):
-        return Image.open(p).convert("RGB")
-    # local preview stand-in: a procedural cinematic gradient so render works with no network
+STILLS = os.path.join(HERE, "stills")
+
+
+def _load_photo(b):
+    sid = b.get("sid", "x")
+    for p in (os.path.join(STILLS, sid + ".jpg"), os.path.join(MEDIA, sid + ".jpg")):
+        if os.path.exists(p):
+            return Image.open(p).convert("RGB")
+    # stand-in gradient so the renderer still runs before the still is generated
     arr = np.zeros((H, W, 3), np.float32)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     arr[..., 0] = 20 + 60 * (xx / W); arr[..., 1] = 24 + 40 * (yy / H); arr[..., 2] = 48 + 90 * (1 - yy / H)
@@ -380,7 +394,7 @@ def gen_beat(b):
     kick = kicker_layer(b["kicker"]) if b.get("kicker") else None
 
     if b["kind"] == "photo":
-        base_im = _fit_cover(_load_photo(b["q"]), W, H)
+        base_im = _fit_cover(_load_photo(b), W, H)
         base = np.asarray(base_im, np.float32)
         depth = depth_of(base_im)
         zoom0, dxA, dyA = b["move"]
@@ -550,7 +564,7 @@ def _preview_frame(b):
         cap_layer = caption_layer(lines, accent=b.get("accent"))
     kick = kicker_layer(b["kicker"]) if b.get("kicker") else None
     if b["kind"] == "photo":
-        base_im = _fit_cover(_load_photo(b["q"]), W, H)
+        base_im = _fit_cover(_load_photo(b), W, H)
         base = np.asarray(base_im, np.float32)
         depth = depth_of(base_im)                       # radial fallback here (no model) -> fast
         zoom0, dxA, dyA = b["move"]
