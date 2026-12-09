@@ -542,3 +542,79 @@ l2 cut 0.26s flow=gentle nbad=1 pauses=0 | بقت@0.00 | بعيدة@0.24 | أو�
 l3 cut 0.00s flow=tight nbad=1 pauses=0 | يوم@0.00 | كامل؟!@0.24 | أنا@0.78 | بزهق@0.96 | لو@1.34 | الرد@1.48 | اتأخر!@1.70
 l4 cut 0.00s flow=raw nbad=0 pauses=0 | ومعاها@0.00 | أسطوانة@0.58 | دهب@1.08 | فيها@1.52 | أصوات@1.94 | وأغاني@2.46 | من@3.12 | الأرض!@3.34
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | أي@0.30 | فضائي@0.42 | هيسمع@0.80 | غُنانا؟@1.14 | دي@1.76 | فضيحة!@1.86
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6003.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 468/527 [00:00<00:00, 4670.09it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4717.52it/s]
+[2] P/Mohammed: بقت بعيدة أوي… أي رسالة نبعتها، بتوصل بعد يوم كامل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17177.65it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25093.56it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.66 vs 0.72)'])] whisper=0.021 unheard=[] lively=17.3
+     take 2: bad=1 [('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.61 vs 0.72)'])] whisper=0.021 unheard=[] lively=18.0
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+     take 4: bad=1 [('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.79)'])] whisper=0.021 unheard=[] lively=18.2
+     take 5: bad=3 [('رِسَالَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('بِتِوْصَل', ['I->A (unclear)', 'A->U']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.65 vs 0.76)'])] whisper=0.000 unheard=[] lively=15.4
+     take 6: bad=1 [('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.79)'])] whisper=0.042 unheard=[] lively=15.4
+     take 7: bad=2 [('بِتِوْصَل', ['I->A (unclear)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.78)'])] whisper=0.021 unheard=[] lively=15.9
+     take 8: bad=2 [('نِبْعَتْهَا', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.72 vs 0.72)'])] whisper=0.021 unheard=[] lively=16.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: بقت بِعِيدَة أَوِي، أَيّ رِسَالَة نِبْعَتْهَا، بِتِوْصَل بَعْد يُوم كَامِل!
+      heard: بقت بعيدة قوي أي رسالة نبعتها بتوصل بعد يوم كامل
+      phones: b ɛ i d b e iː d a a iː a j iː r i s eː l ɛ n i b aː t ɛ b i t oː s a l b aː d j uː m k ɛ m i l
+[3] E/Mariam: يوم كامل؟! ده عايز صبر!
+     take 1: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=25.7
+     take 2: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=25.7
+     take 3: bad=5 [('يُوم', ['U->Y (unclear)']), ('كَامِل', ['dropped I']), ('عَايِز', ['dropped A']), ('صَبْر', ['extra vowel Y']), ('voice', ["voice drift 0.24-0.62 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.84-1.74 s at 557 Hz = 2.73x Mariam's normal pitch (squeal)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.52 vs 0.83)'])] whisper=0.450 unheard=['صبر'] lively=35.0
+     take 4: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=23.5
+     take 5: bad=3 [('يُوم', ['U->Y (unclear)']), ('عَايِز', ['dropped A']), ('voice', ["voice drift 0.29-0.76 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.60 vs 0.83)'])] whisper=0.350 unheard=['عايز'] lively=35.0
+     take 6: bad=3 [('كَامِل', ['dropped I']), ('عَايِز', ['dropped A']), ('voice', ["voice drift 0.17-0.65 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.55 vs 0.89)'])] whisper=0.450 unheard=['عايز'] lively=25.7
+     take 7: bad=2 [('يُوم', ['U->Y (unclear)']), ('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=30.7
+     take 8: bad=1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.51 vs 0.89)'])] whisper=0.450 unheard=['عايز'] lively=31.6
+   => BEST bad=1 [(3, 'عَايِز', ['dropped A'])] whisper=0.45 (8 takes)  <-- CHECK
+      say: يُوم كَامِل؟ دَه عَايِز صَبْر!
+      heard: يوم كامل دعي الصبر
+      phones: j u m k ɛ m i l d aː s a b r
+TOTAL dur 18.93 s | lines with vowel issues: 1 | worst whisper 0.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5647.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  98%|█████████▊| 514/527 [00:00<00:00, 5138.66it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5225.47it/s]
+[3] E/Mariam: يوم كامل؟! ده عايز صبر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29591.91it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 15847.12it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('عَايِز', ['dropped A']), ('voice', ["voice drift 0.16-0.62 s at 128 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.48 vs 0.84)'])] whisper=0.400 unheard=['عايز'] lively=25.5
+     take 2: bad=2 [('عَايِز', ['dropped A']), ('صَبْر', ['extra vowel A'])] whisper=0.450 unheard=['عايز'] lively=31.7
+     take 3: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=26.8
+     take 4: bad=0 [] whisper=0.450 unheard=['عايز'] lively=25.0
+     take 5: bad=1 [('voice', ["voice drift 0.16-0.65 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.56 vs 0.89)'])] whisper=0.450 unheard=['عايز'] lively=24.4
+     take 6: bad=2 [('عَايِز', ['dropped A']), ('voice', ["voice drift 0.18-0.70 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.55 vs 0.91)'])] whisper=0.450 unheard=['عايز'] lively=26.6
+     take 7: bad=2 [('يُوم', ['U->Y (unclear)']), ('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=25.7
+     take 8: bad=3 [('كَامِل', ['dropped I']), ('عَايِز', ['dropped A']), ('voice', ["voice drift 0.15-0.72 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.50 vs 0.90)'])] whisper=0.450 unheard=['عايز'] lively=32.4
+   => BEST bad=0 [] whisper=0.45 (8 takes)  <-- CHECK
+      say: يُوم كَامِل؟ دَه عَايِز صبر!
+      heard: يوم كامل دعي الصبر
+      phones: j u m k e m i l d a q a j i s ɔ b r
+TOTAL dur 18.93 s | lines with vowel issues: 0 | worst whisper 0.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6781.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5390.03it/s]
+[3] E/Mariam: يوم كامل؟! ده عايز صبر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25072.04it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30226.35it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=26.1
+     take 2: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=25.3
+     take 3: bad=2 [('عَايِز', ['dropped A']), ('voice', ["voice drift 0.17-0.62 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.56 vs 0.91)'])] whisper=0.400 unheard=['عايز'] lively=22.2
+     take 4: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=26.5
+     take 5: bad=1 [('voice', ["voice drift 0.17-0.54 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.52 vs 0.73)'])] whisper=0.400 unheard=['عايز'] lively=18.0
+     take 6: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=25.4
+     take 7: bad=1 [('عَايِز', ['dropped A'])] whisper=0.450 unheard=['عايز'] lively=27.6
+     take 8: bad=3 [('عَايِز', ['dropped A']), ('صَبْر', ['extra vowel A']), ('voice', ["voice drift 0.22-0.99 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.52 vs 0.86)'])] whisper=0.450 unheard=['عايز'] lively=27.9
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.17-0.54 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.52 vs 0.73)'])] whisper=0.4 (8 takes)  <-- CHECK
+      say: يوم كَامِل؟ ده عَايِز صبر!
+      heard: يوم كامل دعاي الصبر
+      phones: j o m k a m i d a h a j s a b r
+TOTAL dur 18.93 s | lines with vowel issues: 1 | worst whisper 0.4
