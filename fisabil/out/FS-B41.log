@@ -505,3 +505,77 @@ l4 cut 0.30s flow=tight nbad=0 pauses=0 | طول@0.00 | ما@0.19 | هو@0.31 | 
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | سلام@0.17 | على@0.43 | النحل@0.63 | وأنا@0.99 | الطبيخ@1.23 | بيبوظ@1.55 | مني@1.95 | في@2.21 | يوم!@2.33
 [FS/FS-B41] 21.31s 1278 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B41/FS-B41.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14066.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12271.06it/s]
+[2] P/Mohammed: فيه مَيَّة قليلة أوي… فأي بكتيريا بتموت عطشانة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42744.50it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48892.80it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('قُلَيِّلَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.313 unheard=['ميه', 'اليله'] lively=16.1
+     take 2: bad=1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.82)'])] whisper=0.024 unheard=[] lively=16.6
+     take 3: bad=1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.65 vs 0.76)', 'third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.70 vs 0.77)'])] whisper=0.048 unheard=[] lively=19.2
+     take 4: bad=0 [] whisper=0.048 unheard=[] lively=17.6
+     take 5: bad=1 [('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.71)'])] whisper=0.048 unheard=[] lively=16.6
+     take 6: bad=0 [] whisper=0.048 unheard=[] lively=15.3
+   => BEST bad=0 [] whisper=0.048 (6 takes)
+      say: فِيه ميه قليلة أَوِي، فَأَيّ بَكْتِيرْيَا بِتْمُوت عَطْشَانَة!
+      heard: في مية قليلة قوي فأي بكتيريا بتموت عطشان
+      phones: f iː m aɪ j a u l a i l ɛ ʔ aʊ i f ɛ ʔ a j iː b a k t i r iː a b i t m uː t a tʃ o n
+[3] E/Mariam: يعني عسل المطبخ ده… عمره ما بيبوظ؟
+     take 1: bad=1 [('المَطْبَخ', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['بيبود'] lively=12.8
+     take 2: bad=4 [('عَسَل', ['dropped A']), ('المَطْبَخ', ['article il- not said (ال dropped)']), ('دَه', ['dropped A']), ('voice', ['third voice at 0.25 s: sounds like Mahmoud (the other sex) more than Mariam (0.68 vs 0.78)', 'third voice at 1.00 s: sounds like Hassan (the other sex) more than Mariam (0.54 vs 0.87)'])] whisper=0.031 unheard=[] lively=18.0
+     take 3: bad=4 [('عَسَل', ['dropped A']), ('المَطْبَخ', ['dropped A*', 'article il- not said (ال dropped)']), ('عُمْرُه', ['dropped U']), ('voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.91)'])] whisper=0.210 unheard=['عسل'] lively=12.6
+     take 4: bad=2 [('عَسَل', ['dropped A']), ('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.85)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.84)'])] whisper=0.031 unheard=[] lively=15.3
+     take 5: bad=1 [('عَسَل', ['dropped A'])] whisper=0.031 unheard=[] lively=20.7
+     take 6: bad=1 [('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.89)'])] whisper=0.031 unheard=[] lively=9.6
+     take 7: bad=1 [('المَطْبَخ', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.210 unheard=['عسل'] lively=10.9
+     take 8: bad=3 [('عَسَل', ['dropped A']), ('عُمْرُه', ['dropped U']), ('voice', ["voice drift 0.18-1.81 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.63 vs 0.89)'])] whisper=0.031 unheard=[] lively=32.3
+   => BEST bad=1 [(1, 'عَسَل', ['dropped A'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: يَعْنِي عسل المطبخ دَه، عُمْرُه ما بيبوظ؟
+      heard: يعني عسل المطبخ ده عمره ما بيبوز
+      phones: j a n j a s e l m a d b a q d a o m r u m a v iː b uː z
+TOTAL dur 19.27 s | lines with vowel issues: 1 | worst whisper 0.048
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13670.62it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11842.92it/s]
+[3] E/Mariam: يعني عسل المطبخ ده… عمره ما بيبوظ؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44933.67it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 39848.73it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('المَطْبَخ', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عُمْرُه', ['dropped U']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.53 vs 0.89)'])] whisper=0.225 unheard=[] lively=27.0
+     take 2: bad=1 [('voice', ["voice drift 0.17-1.96 s at 136 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.85)', 'third voice at 1.00 s: sounds like Hassan (the other sex) more than Mariam (0.64 vs 0.92)'])] whisper=0.031 unheard=[] lively=10.6
+     take 3: bad=2 [('المَطْبَخ', ['article il- not said (ال dropped)']), ('بِيْبُوظ', ['dropped I'])] whisper=0.210 unheard=['عسل'] lively=17.6
+     take 4: bad=3 [('عَسَل', ['dropped A', 'dropped A']), ('المَطْبَخ', ['article il- not said (ال dropped)']), ('عُمْرُه', ['dropped U'])] whisper=0.287 unheard=['بيبود'] lively=21.9
+     take 5: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.67 vs 0.95)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.88)'])] whisper=0.031 unheard=[] lively=22.7
+     take 6: bad=1 [('عَسَل', ['dropped A'])] whisper=0.031 unheard=[] lively=15.0
+     take 7: bad=2 [('عَسَل', ['dropped A']), ('voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.93)'])] whisper=0.031 unheard=[] lively=16.8
+     take 8: bad=3 [('عَسَل', ['dropped A']), ('المَطْبَخ', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('voice', ['third voice at 0.50 s: sounds like Yehia (the other sex) more than Mariam (0.72 vs 0.79)'])] whisper=0.062 unheard=[] lively=13.5
+   => BEST bad=1 [(-1, 'voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.67 vs 0.95)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.88)'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: يعني عَسَل المطبخ ده، عُمْرُه ما بِيْبُوظ؟
+      heard: يعني عسل المطبخ ده عمره ما بيبوس
+      phones: j a n aː s a l e l m ɑ t b a x d e h ɑ m r u m a b i b uː s
+TOTAL dur 19.24 s | lines with vowel issues: 1 | worst whisper 0.048
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12788.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11980.48it/s]
+[3] E/Mariam: يعني عسل المطبخ ده… عمره ما بيبوظ؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44722.37it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43688.96it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('المَطْبَخ', ['article il- not said (ال dropped)']), ('دَه', ['extra vowel e']), ('عُمْرُه', ['dropped U']), ('voice', ["voice drift 0.19-1.82 s at 127 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.61 vs 0.91)'])] whisper=0.210 unheard=['عسل'] lively=28.8
+     take 2: bad=2 [('عَسَل', ['dropped A']), ('voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.81 vs 0.91)'])] whisper=0.194 unheard=[] lively=20.9
+     take 3: bad=1 [('عَسَل', ['dropped A'])] whisper=0.194 unheard=[] lively=15.8
+     take 4: bad=1 [('المَطْبَخ', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.210 unheard=['عسل'] lively=16.6
+     take 5: bad=2 [('المَطْبَخ', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.67 vs 0.82)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.84)'])] whisper=0.031 unheard=[] lively=11.7
+     take 6: bad=1 [('المَطْبَخ', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['عسل'] lively=11.8
+     take 7: bad=1 [('المَطْبَخ', ['dropped A*'])] whisper=0.031 unheard=[] lively=19.4
+     take 8: bad=2 [('عَسَل', ['dropped A']), ('voice', ['third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.83)'])] whisper=0.031 unheard=[] lively=22.1
+   => BEST bad=1 [(2, 'المَطْبَخ', ['dropped A*'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: يَعْنِي عَسَل المَطْبَخ دَه، عمره مَا بِيْبُوظ؟
+      heard: يعني عسل المطبخ ده عمره ما بيبوز
+      phones: j aː n j aː s a a l m a d b q d a q o m r u m a b iː b uː z
+TOTAL dur 19.27 s | lines with vowel issues: 1 | worst whisper 0.048
