@@ -240,4 +240,17 @@ ERRORS = [
     ("2026-12-09", "F0301 c1 L0 (13 words; il- of الحوض dropped after في, extra vowel in تلف)",
      "reworded: «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!» (states the myth in his words)",
      "films/FS_F03 (c1)"),
+    ("2026-12-09", "moaz: B38 (Jan 13) «وشكلها متخضة» is wrong, the word is مخضوضة (he also said مخضوضة in his reading)",
+     "B38 L0 + its sticker now «مخضوضة»; LEX مخضوضة = مَخْضُوضَة (source moaz; natives write مَخْضُوض)",
+     "eps/FS_B38.py, eg_lexicon.LEX"),
+    ("2026-12-09", "moaz: «بتنقذ» said with a hamza (bitin'iz); it must keep ق (his reading: bitinqiz, binqiz, binqizni)",
+     "eg_vowels.QREQ: ق must be heard as q in بتنقذ/بينقذ/بينقذني/ينقذك (glottal or dropped = error); no hamza "
+     "spellings for them (fisabil_tts.alts); LEX spoken ذ->ز as he says it, source moaz. Re-voiced B38 L2, A39 L5, B25 L5",
+     "eg_vowels.QREQ, fisabil_tts.alts, eg_lexicon.LEX"),
+    ("2026-12-09", "moaz: a THIRD voice still heard (Titan short A38 and maybe others): the voice model slides into the "
+     "timbre of one of its OTHER built-in speakers for a phrase (A02 «ست شهور ليل» = Hassan, A10 «بلية صغيرة» = Ali)",
+     "eg_voicelock: Mohammed and Mariam are LOCKED before voicing (fixed reference clips + identity profile); every "
+     "stretch of every take must be identified as its own speaker among all 20 voices the model knows, on every take "
+     "and on the shipped audio; no pitch reshaping after the take (identity-safe flow)",
+     "eg_voicelock.py, fisabil_tts.full_check, fs_words"),
 ]

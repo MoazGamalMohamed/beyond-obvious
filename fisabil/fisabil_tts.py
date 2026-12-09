@@ -17,7 +17,7 @@ import fisabil_masri as MS
 from eg_lexicon import LEX, AMBIG, ALTS, FIRST_MODE
 import eg_lexicon as EL
 import native_ref as NREF
-from eg_vowels import QFREE
+from eg_vowels import QFREE, QREQ
 import eg_context as EC
 
 
@@ -27,7 +27,7 @@ def alts(k):
     otherwise drifts to the MSA /q/ (fixed «دقايق» in round 8). Captions and the checked target never change."""
     a = list(ALTS.get(k, []))
     d = LEX[k][0] if k in LEX else k
-    if "ق" in d and re.sub(r"[\u064B-\u0652\u0670]", "", k) not in QFREE:
+    if "ق" in d and re.sub(r"[\u064B-\u0652\u0670]", "", k) not in QFREE | QREQ:   # QREQ: q must stay q
         for h in ("ء", "أ"):
             v = d.replace("ق", h)
             if v not in a:
@@ -37,6 +37,7 @@ from eg_vowels import check_line
 from phonemes import phones
 import eg_emph as EMPH
 import eg_voiceid as VID
+import eg_voicelock as VL
 
 
 def heavy_words(text):
@@ -433,7 +434,10 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
         if uh:                                                 # a content word the careful listener did not hear
             ws = max(ws, wgood + 0.01)                         # can never pass, whatever the letter score says
         live = PR.liveliness(p)
-        cand.append(dict(path=p, nbad=nbad, rep=rep, ws=ws, heard=h, phones=ph, say=say, live=live, unheard=uh))
+        # voice lock (moaz, Dec 9): among the takes that pass, keep the one closest to the LOCKED identity
+        ident = VL.score(p, speaker) if nbad == 0 and ws <= wgood else -9.0
+        cand.append(dict(path=p, nbad=nbad, rep=rep, ws=ws, heard=h, phones=ph, say=say, live=live, unheard=uh,
+                         ident=ident))
         log(f"     take {k + 1}: bad={nbad} {[(w, y) for _i, w, y in rep]} whisper={ws:.3f} unheard={uh} "
             f"lively={live:.1f}")
         if sum(1 for c in cand if c["nbad"] == 0 and c["ws"] <= wgood) >= min_pass:
@@ -451,7 +455,10 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
                 for j in (i - 1, i + 1):
                     if j in modes and j not in lock:
                         modes[j] = "bare" if modes[j] == "diac" else "diac"
-    cand.sort(key=lambda c: (c["nbad"], c["ws"] > wgood, -c["live"] if c["ws"] <= wgood else c["ws"]))
+    # passing takes first; then the most surely-its-own-speaker take (identity margin in 0.05 steps), then the
+    # liveliest of those (a lively take that drifts was the A02 «ست شهور ليل» failure, Dec 7)
+    cand.sort(key=lambda c: (c["nbad"], c["ws"] > wgood,
+                             (-round(c["ident"] / 0.05), -c["live"]) if c["ws"] <= wgood else (0, c["ws"])))
     best = cand[0]
     shutil.move(best["path"], out)
     for c in cand[1:]:
@@ -460,4 +467,5 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
     return dict(path=out, nbad=best["nbad"], rep=best["rep"], score=round(best["ws"], 3), heard=best["heard"],
                 unheard=best["unheard"], listener=LISTENER, heavy=EMPH.VERSION,
                 phones=best["phones"], spoken=best["say"], tries=len(cand), live=round(best["live"], 1),
+                ident=round(best["ident"], 3), lock=VL.VERSION,
                 **({"phones_dev": PH_DEVICE} if PH_DEVICE != "cpu" else {}))

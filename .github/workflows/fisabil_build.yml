@@ -74,7 +74,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: fs-hf-v3
+          key: fs-hf-v4
       - if: steps.c.outputs.cache-hit != 'true'
         uses: actions/setup-python@v5
         with:
@@ -91,7 +91,8 @@ jobs:
           from huggingface_hub import snapshot_download
           for repo in ("mohammedaly22/VoiceTut-TTS", "bosonai/higgs-audio-v2-tokenizer",
                        "facebook/wav2vec2-lv-60-espeak-cv-ft", "Systran/faster-whisper-small",
-                       "mobiuslabsgmbh/faster-whisper-large-v3-turbo"):
+                       "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+                       "microsoft/wavlm-base-plus-sv"):          # the voice lock (eg_voicelock, Dec 9)
               print(repo, snapshot_download(repo), flush=True)
           from voicetut_tts import VoiceTutTTS
           VoiceTutTTS.from_pretrained(device="cpu", dtype="float32", language="arz")
@@ -132,11 +133,11 @@ jobs:
           pip install -q -r fisabil/requirements.txt -c fisabil/constraints.txt \
             --extra-index-url https://download.pytorch.org/whl/cpu
           python -c "import PIL.features as f; assert f.check('raqm'), 'Pillow without raqm: Arabic would not shape'"
-      - name: Models from the cache (VoiceTut, Whisper small + large-v3-turbo, wav2vec2 phonemes)
+      - name: Models from the cache (VoiceTut, Whisper small + large-v3-turbo, wav2vec2 phonemes, WavLM voice lock)
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/huggingface
-          key: fs-hf-v3
+          key: fs-hf-v4
           fail-on-cache-miss: true
       - name: Build ${{ matrix.code }}
         working-directory: fisabil

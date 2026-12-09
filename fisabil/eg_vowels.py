@@ -24,14 +24,19 @@ EMPH = set("ضطصظقخغر")
 # words where ق may stay a real /q/ (moaz: مستقيم, عميق are fine as written) -- any other ق must be the
 # Egyptian glottal stop: a heard MSA /q/ there is an error (e.g. دقايق = da'aayi', never daqaayiq)
 QFREE = {"مستقيم", "عميق", "قرآن", "القرآن", "قانون", "دقيق", "حقيقي", "الحقيقة", "تقريبا", "قارة"}
+# words where ق MUST be a real /q/ (moaz, Dec 9: «بتنقذ» with ق, not a hamza; his own reading of B38/A39/B25 says
+# n-q-z: bitinqiz, binqiz, binqizni). A glottal stop or a dropped ق there is an error. Spoken forms write ذ as ز,
+# as he says it, so both spellings are listed.
+QREQ = {"بتنقذ", "بينقذ", "بينقذني", "ينقذك", "هتنقذك", "بتنقز", "بينقز", "بينقزني", "ينقزك", "هتنقزك"}
 HARAKAT_RE = re.compile("[\u064B-\u0652\u0670]")
 
 
 def g2p(word):
     toks = _g2p(word)
     if "ق" in word:
-        free = HARAKAT_RE.sub("", word) in QFREE
-        toks = [("C", "Q" if free else "QH") if t == ("C", "QQ") else t for t in toks]
+        bw = HARAKAT_RE.sub("", word)
+        cls = "QR" if bw in QREQ else ("Q" if bw in QFREE else "QH")
+        toks = [("C", cls) if t == ("C", "QQ") else t for t in toks]
     letters = [c for c in word if c in CONS or c in "اآىة"]
     # crude: if the word contains an emphatic/uvular, its fatha vowels may be backed ([ɑ]/[ɔ])
     if any(c in EMPH for c in word) or (HARAKAT_RE.sub("", word) in HEAVY_MAYYA and "\u0645\u064e" in word):
@@ -184,6 +189,8 @@ def _sub(t, h):
             return {"H": 0.0, "Q": 0.2, "K": 0.5}.get(hc, 0.7)   # Q aligns cheaply, flagged explicitly
         if tc == "Q":                        # whitelisted ق: q or glottal both fine
             return {"Q": 0.0, "H": 0.0, "K": 0.2}.get(hc, 0.7)
+        if tc == "QR":                       # ق that must stay /q/ (QREQ): a glottal aligns, flagged explicitly
+            return {"Q": 0.0, "K": 0.2, "H": 0.2}.get(hc, 0.7)
         if hc == "Q":
             return 0.3 if tc == "K" else 0.7
         if hc == "DH":                       # interdental: never Egyptian
@@ -203,7 +210,7 @@ def _del(t):
         return 0.1 if c == "?" else 0.6
     if k in ("C2", "C?"):
         return 0.1
-    return 0.15 if c in ("H", "QH", "Q") else 0.5
+    return 0.15 if c in ("H", "QH", "Q", "QR") else 0.5
 
 
 def _ins(h):
@@ -292,10 +299,15 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
         if ti is None:
             continue
         kind, cls, wi, pos, L = target[ti]
+        if kind != "V" and hj is None and cls == "QR":
+            add(wi, pos, "q not said (moaz: بتنقذ = bitinqiz)")
+            continue
         if kind != "V" and hj is not None:
             hc = heard[hj][1]
             if cls == "QH" and hc == "Q":
                 add(wi, pos, "MSA q (Egyptian says a glottal stop)")
+            elif cls == "QR" and hc not in ("Q", "K"):
+                add(wi, pos, "glottal stop where Egyptians keep q (moaz: بتنقذ = bitinqiz)")
             elif hc == "DH":
                 add(wi, pos, "interdental th/dh (not Egyptian)")
             continue
