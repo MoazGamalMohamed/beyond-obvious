@@ -8,11 +8,11 @@ name: Fi Sabil - CINEMATIC 3D-cartoon motion graphics (Physics of Danger)
 on:
   push:
     branches: ["claude/project-thread-1tvy7r"]
-    paths: ["fisabil/cine/mg.py", "fisabil/cine/poll_gen.py", "fisabil/cine/stills_cartoon/**", ".github/workflows/cine_mg.yml"]
+    paths: ["fisabil/cine/mg.py", "fisabil/cine/poll_story.py", "fisabil/cine/tension_score.py", "fisabil/cine/stills_story/**", ".github/workflows/cine_mg.yml"]
   workflow_dispatch:
     inputs:
       force_stills:
-        description: "Regenerate every cartoon still"
+        description: "Regenerate every story still"
         type: boolean
         default: false
 
@@ -34,10 +34,10 @@ jobs:
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet "transformers>=4.45" huggingface_hub
           python -c "from PIL import features; print('raqm:', features.check('raqm'))"
-      - name: Cartoon stills (committed Pollinations set; regenerate only if missing)
+      - name: Story stills (committed Pollinations set; regenerate only if missing)
         run: |
-          python fisabil/cine/poll_gen.py ${{ (inputs.force_stills && '--force') || '' }}
-          ls -la fisabil/cine/stills_cartoon/
+          python fisabil/cine/poll_story.py ${{ (inputs.force_stills && '--force') || '' }}
+          ls -la fisabil/cine/stills_story/
       - name: Render look-test
         run: python fisabil/cine/mg.py render cine_mg.mp4
       - name: Preview grid
