@@ -27,3 +27,11 @@ for path in sorted(glob.glob(os.path.join(HERE, "eps", "FS_*.py"))):
     EPS[alias] = mod.EP; MODS[alias] = mod
     if alias.endswith("01"):                         # legacy aliases for the two pilots: A, B
         EPS[alias[0]] = mod.EP; MODS[alias[0]] = mod
+
+try:                                                  # film chapters = sound-only voice chunks (films/chunks.py)
+    sys.path.insert(0, os.path.join(HERE, "films"))
+    from chunks import chunks as _film_chunks
+    for _code, _mod in _film_chunks().items():
+        MODS[_code] = _mod; EPS[_code] = _mod.EP; MODS[_code.split("-")[1]] = _mod; EPS[_code.split("-")[1]] = _mod.EP
+except Exception as _e:                               # a broken film script must never stop the shorts
+    print("film chunks not loaded:", _e)

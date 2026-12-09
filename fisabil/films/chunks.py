@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""Film voice chunks (SOUND FIRST, moaz Dec 8-9): each chapter of films/FS_Fnn.py is voiced and gated like a short.
+
+Code FS-F<film><chapter>: FS-F0100 = film 1 cold open, FS-F0101 = chapter c1, ..., FS-F0108 = end. The chunk reuses the
+whole short toolchain (fisabil_vo takes, vo_gate, careful listener, voice-id, moaz's reading via native_ref), but it is
+never rendered as a short: the film engine assembles the verified chapter audio later. The chunk's lines are exactly the
+chapter's SCRIPT lines, in order, so a script edit only re-voices the chapter it touches.
+"""
+import glob
+import importlib.util
+import os
+import types
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def film_modules():
+    for path in sorted(glob.glob(os.path.join(HERE, "FS_F[0-9][0-9].py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        yield int(os.path.basename(path)[4:6]), m
+
+
+def chunks():
+    """-> {code: module-like namespace} for every chapter of every film."""
+    from fs_auto import build, lines, music
+    out = {}
+    for n, film in film_modules():
+        for k, (ch, title) in enumerate(film.CHAPTERS):
+            rows = [r for r in film.SCRIPT if r[0] == ch]
+            if not rows:
+                continue
+            code = f"FS-F{n:02d}{k:02d}"
+            _m, _c = music("Investigations")
+            ep = dict(code=code, kind="فيلم", title=title or film.TITLE, hook=title or film.TITLE, music=_m, credit=_c,
+                      lines=lines(*[(r[1], r[2]) for r in rows]))
+            beats = [dict(shot="scene", bg="sky", who=r[1]) for r in rows]
+            shots, trans, sfx, screen = build(ep, beats)
+            out[code] = types.SimpleNamespace(EP=ep, HEADER=title or film.TITLE, TAIL=0.5, CAPTION=film.TITLE,
+                                              PIN=getattr(film, "COMMENT", film.TITLE), SHOTS=shots, TRANS=trans,
+                                              SFX=sfx, SCREEN_TEXT=screen, FILM=n, CHAPTER=ch)
+    return out

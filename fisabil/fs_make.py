@@ -276,6 +276,9 @@ def make(code, what="all", takes=None):
     if what in ("sound", "soundfix"):               # SOUND FIRST (moaz, Dec 8-9): voice + every check, no picture.
         os.environ["FS_NO_RENDER"] = "1"            # the render comes later with `rerender`, which refuses unless
         what = {"sound": "voice", "soundfix": "fix"}[what]   # the gate still passes on exactly this audio
+        if code.split("-")[1][:1] == "F" and "FS_NATIVE_REQUIRED" not in os.environ:
+            os.environ["FS_NATIVE_REQUIRED"] = "0"  # film chunks are voiced BEFORE moaz reads the film: a missing
+                                                    # reference is not a sound problem (lines he read are still compared)
     if gpu_claimed(code, what):
         print(f"[{code}] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone")
         return
