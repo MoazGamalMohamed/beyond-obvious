@@ -42,3 +42,51 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | فيبعت@0.00 | أمر@0.44 | لعض�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | مخي@0.44 | بينقذني@0.90 | من@1.34 | سريري؟!@1.42
 [FS/FS-B25] 17.94s 1076 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/FS-B25.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6628.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6054.71it/s]
+[1] P/Mohammed: دي اسمها النفضة… وأغلب الناس جربوها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18805.55it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19113.68it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ["third voice at 0.75 s: not Mohammed's voice (0.58 to the locked print)"])] whisper=0.000 unheard=[] lively=13.7
+     take 2: bad=2 [('جَرَّبُوهَا', ['dropped A*']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.79)'])] whisper=0.000 unheard=[] lively=19.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=1 [('جَرَّبُوهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=12.2
+     take 5: bad=1 [('جَرَّبُوهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.7
+     take 6: bad=1 [('جَرَّبُوهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=12.8
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=11.5
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: دي اِسْمَهَا النَّفْضَة، وِأَغْلَب الناس جربوها.
+      heard: دي اسمها النفضة وأغلب الناس جربوها
+      phones: d iː i s m a h a m n ɔ v d w ʔ a r l e b i n a z ɡ a r o b u
+[5] E/Mariam: يعني مخي بينقذني… من سريري؟!
+     take 1: bad=1 [('بِيِنْقِزْنِي', ['dropped I', 'q not said (moaz: بتنقذ = bitinqiz)'])] whisper=0.230 unheard=[] lively=25.3
+     take 2: bad=1 [('بِيِنْقِزْنِي', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.2
+     take 3: bad=1 [('بِيِنْقِزْنِي', ['glottal stop where Egyptians keep q (moaz: بتنقذ = bitinqiz)'])] whisper=0.230 unheard=[] lively=19.3
+     take 4: bad=1 [('بِيِنْقِزْنِي', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=10.9
+     take 5: bad=0 [] whisper=0.040 unheard=[] lively=10.9
+     take 6: bad=1 [('بِيِنْقِزْنِي', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=10.2
+     take 7: bad=1 [('بِيِنْقِزْنِي', ['dropped I', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.7
+     take 8: bad=1 [('بِيِنْقِزْنِي', ['q not said (moaz: بتنقذ = bitinqiz)', 'dropped I'])] whisper=0.310 unheard=['مخي'] lively=26.2
+   => BEST bad=0 [] whisper=0.04 (8 takes)
+      say: يَعْنِي مخي بِيِنْقِزْنِي، من سِرِيرِي؟
+      heard: يعني مخي بنقزني من سريري
+      phones: j a n i m u x i b i n q e z n iː ɡ m i n s e r iː ɹ i
+TOTAL dur 15.34 s | lines with vowel issues: 0 | worst whisper 0.071
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18559.45it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30982.64it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بحلم@0.00 | إني@0.32 | بقع@0.56 | وأتنفض@0.90 | من@1.36 | النوم!@1.50
+l1 cut 0.28s flow=tight nbad=0 pauses=0 | دي@0.00 | اسمها@0.20 | النفضة@0.52 | وأغلب@0.84 | الناس@1.54 | جربوها.@1.80
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ليه@0.26 | بتحصل؟@0.52
+l3 cut 0.26s flow=tight nbad=0 pauses=0 | وإنت@0.00 | بتنام،@0.36 | عضلاتك@0.82 | بترتخي@1.38 | مرة@1.82 | واحدة@2.00 | فالمخ@2.34 | يفتكر@2.86 | إنك@3.30 | بتقع.@3.60
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | فيبعت@0.00 | أمر@0.56 | لعضلاتك@0.86 | تتشد@1.52 | فجأة!@2.00
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | مخي@0.25 | بينقذني@0.53 | من@1.03 | سريري؟!@1.23
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30549.13it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B25] 17.08s 1024 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/FS-B25.mp4

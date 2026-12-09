@@ -1,1 +1,21 @@
-[FS-B25] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
+[FS-B25] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20268.80it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 15111.74it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 1: 0 -> 1 [('جَرَّبُوهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])]
+   rescore line 5: 0 -> 1 [('بِيِنْقِزْنِي', ['glottal stop where Egyptians keep q (moaz: بتنقذ = bitinqiz)'])]
+[FS-B25] re-voicing only lines [1, 5]
+  $ fisabil_vo.py FS-B25 8 1,5
+   line 0 E: vowels OK | words 0.071 | lively 19.6 | 2.2s
+   line 1 P: vowels OK | words 0.0 | lively 12.5 | 2.78s
+   line 2 E: vowels OK | words 0.0 | lively 31.7 | 1.27s
+   line 3 P: vowels OK | words 0.0 | lively 35.2 | 4.55s
+   line 4 P: vowels OK | words 0.0 | lively 15.4 | 2.56s
+   line 5 E: vowels OK | words 0.04 | lively 10.9 | 1.98s
+  $ fs_words.py FS-B25
+  $ fs_story.py FS-B25 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/FS-B25.mp4
+  $ fs_story.py FS-B25 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/cover.png
+  $ fs_story.py FS-B25 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B25/qa_sheet.png
+[FS-B25] QA: 17.1s, -14.5 LUFS
+[FS-B25] done in 34.9 min
