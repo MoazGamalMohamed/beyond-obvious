@@ -413,3 +413,66 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: نملة يعني هقرأ الكتاب من البيت اللي جنبنا
       phones: n e m l a j a n h a r a k i t a b m i n i l b iː t i l l ɡ a m b i n a
 TOTAL dur 16.99 s | lines with vowel issues: 1 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8102.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7469.05it/s]
+[3] E/Mariam: يا سلام! يعني هقرا الكتاب من البيت اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40404.98it/s]
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=20.0
+     take 2: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['extra vowel A']), ('voice', ["voice drift 0.16-0.69 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.023 unheard=[] lively=22.0
+     take 3: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.20-0.77 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=18.9
+     take 4: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.17-0.60 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=18.0
+     take 5: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.18-0.63 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.3
+     take 6: bad=3 [('سَلَام', ['A->I']), ('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.18-0.56 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.107 unheard=[] lively=22.5
+     take 7: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.23-0.79 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.107 unheard=[] lively=21.7
+     take 8: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.17-0.62 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.070 unheard=[] lively=17.1
+   => BEST bad=2 [(6, 'البِيت', ['extra vowel A']), (-1, 'voice', ["voice drift 0.18-0.63 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يا سَلَام! يَعْنِي هقرا الكِتَاب من البِيت اللي جنبنا؟
+      heard: يا سلام يعني هقرأ الكتاب من البيت اللي جنبنا؟
+      phones: j a s e l ɛ m j aː n i h a ʔ r a a l k i t a b m i n i a l b i t i l l ɡ a m b i n a
+TOTAL dur 17.1 s | lines with vowel issues: 1 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8045.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7549.12it/s]
+[3] E/Mariam: يا سلام! يعني هقرا الكتاب من البيت اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29324.51it/s]
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=21.8
+     take 2: bad=2 [('اللِّي', ['extra vowel A']), ('voice', ["voice drift 0.16-0.66 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=13.6
+     take 3: bad=1 [('voice', ["voice drift 0.25-0.68 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.023 unheard=[] lively=25.6
+     take 4: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.17-0.64 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=20.4
+     take 5: bad=2 [('البِيت', ['extra vowel A']), ('اللِّي', ['extra vowel A'])] whisper=0.107 unheard=[] lively=23.4
+     take 6: bad=1 [('البِيت', ['article l not said (ال dropped)'])] whisper=0.107 unheard=[] lively=23.0
+     take 7: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.60 s at 99 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=19.7
+     take 8: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=27.1
+   => BEST bad=1 [(6, 'البِيت', ['extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَا سَلَام! يَعْنِي هقرا الكِتَاب مِن البِيت اللي جَنْبِنَا؟
+      heard: يا سلام يعني هقرأ الكتاب من البيت اللي جنبنا
+      phones: j a s e l e j aː n i h a ʔ r a t k i t a b m i n i a l b i t i l l i ɡ a m b i n a
+TOTAL dur 17.15 s | lines with vowel issues: 1 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8613.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7422.90it/s]
+[3] E/Mariam: يا سلام! يعني هقرا الكتاب من البيت اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27764.27it/s]
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.17-0.71 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=17.1
+     take 2: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['extra vowel A']), ('voice', ["voice drift 0.17-0.57 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.107 unheard=[] lively=27.1
+     take 3: bad=1 [('voice', ["voice drift 0.18-0.78 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=16.5
+     take 4: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['extra vowel A']), ('voice', ["voice drift 0.17-0.56 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=19.4
+     take 5: bad=3 [('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('voice', ["voice drift 0.16-0.62 s at 95 Hz = 0.46x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.107 unheard=[] lively=24.9
+     take 6: bad=3 [('البِيت', ['article il- not said (ال dropped)']), ('اللِّي', ['article il- not said (ال dropped)']), ('جَنْبِنَا', ['dropped I'])] whisper=0.153 unheard=[] lively=20.7
+     take 7: bad=0 [] whisper=0.107 unheard=[] lively=21.4
+     take 8: bad=3 [('الكِتَاب', ['dropped I']), ('البِيت', ['article il- not said (ال dropped)']), ('اللِّي', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.0
+   => BEST bad=0 [] whisper=0.107 (8 takes)
+      say: يَا سَلَام! يَعْنِي هقرا الكِتَاب مِن البِيت اللي جنبنا؟
+      heard: يا سلام يعني هقرأ كتاب من البيت اللي جنبنا
+      phones: j a s a l e j m j aː n i h a r a k i t a m i n i l b i t i l i ɡ a m b i n a
+TOTAL dur 17.15 s | lines with vowel issues: 0 | worst whisper 0.107
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21984.41it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | ريت@0.00 | عيني@0.38 | تكون@0.62 | زي@0.88 | عين@1.20 | الصقر!@1.42
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=live nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.55 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.00 | سلام!@0.28 | يعني@0.94 | هقرا@1.60 | الكتاب@1.88 | من@2.14 | البيت@2.26 | اللي@2.52 | جنبنا؟@2.64
+l4 cut 0.00s flow=live nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.24
+l5 cut 0.00s flow=live nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
+[FS/FS-A51] 20.07s 1204 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A51/FS-A51.mp4
