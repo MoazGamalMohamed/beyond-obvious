@@ -144,3 +144,107 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: لما الأسانسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
       phones: l ɛ m m e l e s e n s i r j e b d a ɪ t l a r ɪ ɡ l i k b e t o d o t a l e l m i z e n a k t o r
 TOTAL dur 18.54 s | lines with vowel issues: 1 | worst whisper 0.165
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8028.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7322.28it/s]
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23099.21it/s]
+     take 1: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.7
+     take 2: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=12.6
+     take 3: bad=2 [('يِطْلَع', ['extra vowel O']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=29.1
+     take 4: bad=2 [('بِتِضْغَط', ['I->U (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.020 unheard=[] lively=15.5
+     take 5: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=19.2
+     take 6: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.000 unheard=[] lively=34.5
+     take 7: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.3
+     take 8: bad=2 [('يِطْلَع', ['extra vowel O']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.8
+   => BEST bad=1 [(5, 'بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَمَّا الأَسَانْسِير يِبْدَأ يطلع، رِجْلِك بتضغط عَلَى الميزان أكتر!
+      heard: لما الأسانسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
+      phones: l e m m e l e s e n s iː r j i b d e i t l a r i ɡ l i ɡ b u t o d ʁ a t a l e l m i z e n a k t o r
+TOTAL dur 18.67 s | lines with vowel issues: 1 | worst whisper 0.165
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7608.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7620.80it/s]
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20995.78it/s]
+     take 1: bad=1 [('بِتِضْغَط', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.9
+     take 2: bad=3 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.020 unheard=[] lively=23.0
+     take 3: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=15.4
+     take 4: bad=1 [('بِتِضْغَط', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.1
+     take 5: bad=0 [] whisper=0.020 unheard=[] lively=36.7
+     take 6: bad=2 [('يِبْدَأ', ['I->J (vowel heard as consonant)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=15.8
+     take 7: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.000 unheard=[] lively=14.6
+     take 8: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.02 (8 takes)
+      say: لَمَّا الأَسَانْسِير يبدأ يطلع، رِجْلِك بِتِضْغَط على الميزان أكتر!
+      heard: لما الأسنسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
+      phones: l ɛ m m e l e s e n s iː r j e b d a j y t l a r ɪ ɡ l ɪ k b e t y d r a t a l e l m i z e n a k t a r
+TOTAL dur 18.71 s | lines with vowel issues: 0 | worst whisper 0.165
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32388.45it/s]
+l0 cut 0.04s flow=live nbad=0 pauses=0 | وقفت@0.00 | على@0.36 | الميزان@0.52 | في@0.92 | الأسانسير@1.04 | وزني@1.60 | زاد@2.04 | فجأة!@2.22
+l1 cut 0.00s flow=edges nbad=0 pauses=1 | لما@0.00 | الأسانسير@0.32 | يبدأ@0.88 | يطلع@1.28 | رجلِك@1.74 | بتضغط@2.44 | على@3.04 | الميزان@3.28 | أكتر!@3.74
+l2 cut 0.03s flow=live nbad=0 pauses=0 | ولما@0.00 | يبدأ@0.36 | ينزل@0.74 | بسرعة@1.10 | وزنِك@1.46 | يبان@1.97 | أخف!@2.19
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الكيلوهات@0.39 | الزيادة@0.89 | دي@1.33 | كدابة؟!@1.49
+l4 cut 0.28s flow=tight nbad=0 pauses=0 | وزنِك@0.00 | زي@0.36 | ما@0.52 | هو@0.64 | الأسانسير@0.90 | هو@1.70 | اللي@1.90 | بيلخبط@2.20 | الميزان!@2.70
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هوزن@0.45 | نَفْسي@0.81 | وهو@1.15 | نازل@1.37 | بس!@1.65
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8088.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7406.04it/s]
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40005.06it/s]
+     take 1: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.6
+     take 3: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.2
+     take 4: bad=1 [('بِتِضْغَط', ['I->A (unclear)', 'I->O (unclear)'])] whisper=0.039 unheard=[] lively=14.8
+     take 5: bad=1 [('يِطْلَع', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=33.6
+     take 6: bad=2 [('يِطْلَع', ['extra vowel U']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.6
+     take 7: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.039 unheard=[] lively=35.3
+     take 8: bad=2 [('يِطْلَع', ['extra vowel O']), ('بِتِضْغَط', ['I->O (unclear)', 'extra vowel U'])] whisper=0.000 unheard=[] lively=11.8
+   => BEST bad=1 [(5, 'بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.039 (8 takes)  <-- CHECK
+      say: لَمَّا الأَسَانْسِير يبدأ يِطْلَع، رجلك بتضغط عَلَى المِيزَان أَكْتَر!
+      heard: لما الأسنسير يبدأ يطلع رجلك بتضغط على الميزان أكثر
+      phones: l e m e l e s e n s iː r j i b d a j i t l a r i ɡ l a ɡ u t u d a t a l ɛ e l m i z e n a k t o r
+TOTAL dur 17.39 s | lines with vowel issues: 1 | worst whisper 0.165
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9286.52it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7618.62it/s]
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28094.55it/s]
+     take 1: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=17.0
+     take 2: bad=3 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)']), ('عَلَى', ['extra vowel A'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.3
+     take 4: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=16.1
+     take 5: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=16.9
+     take 6: bad=2 [('يِطْلَع', ['extra vowel O']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=15.0
+     take 7: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.0
+     take 8: bad=1 [('بِتِضْغَط', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=11.4
+   => BEST bad=1 [(5, 'بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: لَمَّا الأَسَانْسِير يِبْدَأ يِطْلَع، رِجْلِك بِتِضْغَط عَلَى المِيزَان أَكْتَر!
+      heard: لما الأسنسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
+      phones: l e m m e l e s e n s iː r j i b d a iː t l a r i ɡ l i k b u t o d r o t a l e l m i z a n a k t o r
+TOTAL dur 17.5 s | lines with vowel issues: 1 | worst whisper 0.165
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9117.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7379.16it/s]
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23042.34it/s]
+     take 1: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=15.3
+     take 2: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=34.8
+     take 3: bad=2 [('بِتِضْغَط', ['I->A (unclear)', 'I->U (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.020 unheard=[] lively=13.1
+     take 4: bad=2 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.020 unheard=[] lively=15.5
+     take 5: bad=1 [('بِتِضْغَط', ['I->O (unclear)'])] whisper=0.020 unheard=[] lively=13.0
+     take 6: bad=1 [('بِتِضْغَط', ['I->A (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=14.1
+     take 7: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=14.3
+     take 8: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=11.8
+   => BEST bad=1 [(5, 'بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: لَمَّا الأَسَانْسِير يِبْدَأ يطلع، رِجْلِك بتضغط عَلَى المِيزَان أَكْتَر!
+      heard: لما الأسنسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
+      phones: l ɛ m m e l e s e n s iː r j ɪ b d a ɪ t l a r ɪ ɡ l i ɡ b u t o d r a t a l e l m i z e n a k t ɔ r
+TOTAL dur 17.36 s | lines with vowel issues: 1 | worst whisper 0.165
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18828.65it/s]
+l0 cut 0.04s flow=live nbad=0 pauses=0 | وقفت@0.00 | على@0.36 | الميزان@0.52 | في@0.92 | الأسانسير@1.04 | وزني@1.60 | زاد@2.04 | فجأة!@2.22
+l1 cut 0.27s flow=live nbad=1 pauses=0 | لما@0.00 | الأسانسير@0.35 | يبدأ@0.99 | يطلع@1.37 | رجلِك@1.79 | بتضغط@2.30 | على@2.78 | الميزان@2.92 | أكتر!@3.28
+l2 cut 0.03s flow=live nbad=0 pauses=0 | ولما@0.00 | يبدأ@0.36 | ينزل@0.74 | بسرعة@1.10 | وزنِك@1.46 | يبان@1.97 | أخف!@2.19
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الكيلوهات@0.39 | الزيادة@0.89 | دي@1.33 | كدابة؟!@1.49
+l4 cut 0.28s flow=tight nbad=0 pauses=0 | وزنِك@0.00 | زي@0.36 | ما@0.52 | هو@0.64 | الأسانسير@0.90 | هو@1.70 | اللي@1.90 | بيلخبط@2.20 | الميزان!@2.70
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هوزن@0.45 | نَفْسي@0.81 | وهو@1.15 | نازل@1.37 | بس!@1.65
