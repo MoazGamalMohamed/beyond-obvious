@@ -63,3 +63,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: القمر بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
       phones: q a m r b iː l f a ħ aʊ w a l iː n n a f s uː f iː n aː f s i l w aː t i l l iː b i l f i f iː ħ a w a l iː n a l ʔ a r d
 TOTAL dur 7.58 s | lines with vowel issues: 1 | worst whisper 0.0
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4982.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 422/527 [00:00<00:00, 4199.32it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4849.69it/s]
+[0] P/Mohammed: ده القمر بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19362.47it/s]
+     take 1: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.9
+     take 2: bad=2 [('بِيْلِفّ', ['extra vowel A']), ('الأَرْض', ['extra vowel A'])] whisper=0.016 unheard=[] lively=13.1
+     take 3: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['dropped I']), ('الأَرْض', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.4
+     take 4: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'A->U', 'dropped A*']), ('بِيْلِفّ', ['interdental th/dh (not Egyptian)', 'extra vowel A'])] whisper=0.000 unheard=[] lively=15.1
+     take 5: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.069 unheard=[] lively=15.8
+     take 6: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['I->A (unclear)', 'dropped I']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'article l not said (ال dropped)']), ('بِيْلِفّ', ['dropped I']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.069 unheard=[] lively=15.1
+     take 8: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['dropped A*']), ('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.3
+   => BEST bad=2 [(1, 'القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)']), (9, 'بِيْلِفّ', ['extra vowel I'])] whisper=0.069 (8 takes)  <-- CHECK
+      say: دَه القَمَر بيلف حوالين نَفْسُه، فِي نَفْس الوقت اللِّي بِيْلِفّ فِيه حَوَالِين الأَرْض!
+      heard: ده قمر بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
+      phones: d a q a m a r b iː l i f ħ a w a l i n n a f s u f iː n a f s i l w a ʔ t i l l iː b i l i f i f iː ħ a w a l iː n i l o r d
+TOTAL dur 7.8 s | lines with vowel issues: 1 | worst whisper 0.069
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5073.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 439/527 [00:00<00:00, 4388.79it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4793.95it/s]
+[0] P/Mohammed: ده القمر بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23620.15it/s]
+     take 1: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['extra vowel A']), ('الوَقْت', ['extra vowel I']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِيْلِفّ', ['dropped I']), ('اللِّي', ['extra vowel A']), ('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.7
+     take 3: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'A->U']), ('بِيْلِفّ', ['extra vowel e']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['dropped I', 'extra vowel I'])] whisper=0.000 unheard=[] lively=13.4
+     take 4: bad=5 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'A->U', 'dropped A*']), ('بِيْلِفّ', ['dropped I']), ('الوَقْت', ['article il- not said (ال dropped)', 'extra vowel U']), ('اللِّي', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['dropped I'])] whisper=0.016 unheard=[] lively=17.2
+     take 5: bad=5 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'A->U']), ('بِيْلِفّ', ['extra vowel A']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['extra vowel I']), ('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.7
+     take 6: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['extra vowel A']), ('بِيْلِفّ', ['extra vowel I']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.2
+     take 7: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِيْلِفّ', ['dropped I']), ('بِيْلِفّ', ['extra vowel A']), ('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.7
+     take 8: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِيْلِفّ', ['dropped I', 'extra vowel A']), ('بِيْلِفّ', ['dropped I'])] whisper=0.000 unheard=[] lively=15.3
+   => BEST bad=3 [(1, 'القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), (2, 'بِيْلِفّ', ['dropped I', 'extra vowel A']), (9, 'بِيْلِفّ', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دَه القَمَر بيلف حَوَالِين نَفْسُه، فِي نَفْس الوقت اللِّي بِيْلِفّ فيه حَوَالِين الأَرْض!
+      heard: ده القمر بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
+      phones: d a l q o m r b iː l f a ħ a w a l iː n a f s u f iː n a f s i l w a ʔ t i l l iː b i l f f iː ħ a w a l iː n a l ʔ o r d
+TOTAL dur 7.8 s | lines with vowel issues: 1 | worst whisper 0.0
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4877.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 417/527 [00:00<00:00, 4161.99it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4995.96it/s]
+[0] P/Mohammed: ده القمر بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26504.69it/s]
+     take 1: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I'])] whisper=0.000 unheard=[] lively=18.6
+     take 2: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['dropped I', 'extra vowel A'])] whisper=0.000 unheard=[] lively=15.8
+     take 3: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِيْلِفّ', ['extra vowel A']), ('بِيْلِفّ', ['extra vowel I']), ('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.3
+     take 4: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِيْلِفّ', ['dropped I', 'extra vowel A']), ('بِيْلِفّ', ['dropped I']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.8
+     take 5: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِيْلِفّ', ['dropped I']), ('بِيْلِفّ', ['extra vowel I']), ('الأَرْض', ['said light (0.99 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.6
+     take 6: bad=3 [('القَمَر', ['MSA q (Egyptian says a glottal stop)']), ('الوَقْت', ['extra vowel U']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.016 unheard=[] lively=15.7
+     take 7: bad=4 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('بِيْلِفّ', ['I->A (unclear)', 'extra vowel A']), ('بِيْلِفّ', ['dropped I', 'extra vowel I']), ('الأَرْض', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.6
+     take 8: bad=2 [('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']), ('الأَرْض', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.7
+   => BEST bad=2 [(1, 'القَمَر', ['MSA q (Egyptian says a glottal stop)']), (7, 'الوَقْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دَه القَمَر بِيْلِفّ حَوَالِين نَفْسُه، فِي نَفْس الوَقْت اللِّي بِيْلِفّ فِيه حَوَالِين الأَرْض!
+      heard: ده القمر بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
+      phones: d a l q o m o r b iː l e f f a h a w a l iː n n a f s u f iː n a f s i i l w a q t i l l iː b iː l e f f iː h aʊ w a l iː n u l o r t
+TOTAL dur 7.64 s | lines with vowel issues: 1 | worst whisper 0.0
