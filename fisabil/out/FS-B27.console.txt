@@ -1,35 +1,35 @@
   [FS-B27] line 2: slip-prone word 'البنصر' (failed 94% of 54 takes) - consider rewording
   [FS-B27] line 3: slip-prone word 'البنصر' (failed 94% of 54 takes) - consider rewording
   [FS-B27] line 3: slip-prone word 'ببعض' (failed 67% of 24 takes) - consider rewording
-  [FS-B27] line 4: slip-prone word 'يتطوي' (failed 100% of 24 takes) - consider rewording
   [FS-B27] line 4: slip-prone word 'البنصر' (failed 94% of 54 takes) - consider rewording
   [FS-B27] line 4: slip-prone word 'معاه' (failed 87% of 60 takes) - consider rewording
 [FS-B27] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25467.35it/s]
-   rescore line 4: 2 -> 4 [('يِتْطِوِي', ['I->A (unclear)']), ('البِنْصِر', ['dropped I', 'dropped I', 'article il- not said (ال dropped)']), ('بِيِتْكَتِّف', ['extra vowel e where the script has a sukun']), ('voice', ["voice drift 1.90-2.31 s at 180 Hz = 1.65x Mohammed's normal pitch (a man's voice in the woman's range: sounds like a third speaker)"])]
-[FS-B27] re-voicing only lines [0, 1, 2, 3, 4]
-  $ fisabil_vo.py FS-B27 8 0,1,2,3,4
-   line 0 E: vowels [[6, 'الوُسْطَانِي', ['article il- not said (ال dropped)']]] | words 0.021 | lively 20.8 | 3.24s
-   line 1 E: vowels [[1, 'الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']], [2, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.059 | lively 16.8 | 2.42s
-   line 2 E: vowels [[2, 'البِنْصِر', ['article il- not said (ال dropped)']]] | words 0.031 | lively 27.1 | 2.25s
-   line 3 P: vowels [[8, 'الجِلْد', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.019 | lively 16.5 | 4.76s
-   line 4 P: vowels [[2, 'يِتْطِوِي', ['I->A (unclear)']], [4, 'بِيِتْكَتِّف', ['dropped A', 'extra vowel I where the script has a sukun', 'shadda not held (doubled consonant said single) (0.87 vs moaz 2.34)']]] | words 0.026 | lively 14.8 | 3.45s
-   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
-[FS-B27] lines [0, 1, 2, 3, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B27 8 0,1,2,3,4
-   line 0 E: vowels [[6, 'الوُسْطَانِي', ['article il- not said (ال dropped)']]] | words 0.021 | lively 21.0 | 3.24s
-   line 1 E: vowels [[1, 'الصُّبَاع', ['article il- not said (ال dropped)']], [2, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.029 | lively 21.0 | 2.48s
-   line 2 E: vowels [[2, 'البِنْصِر', ['article il- not said (ال dropped)']]] | words 0.0 | lively 22.2 | 2.24s
-   line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.7s
-   line 4 P: vowels [[3, 'البِنْصِر', ['dropped I']], [5, 'مَعَاه', ['dropped A']]] | words 0.053 | lively 15.8 | 3.28s
-   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
-[FS-B27] lines [0, 1, 2, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B27 8 0,1,2,4
-   line 0 E: vowels [[6, 'الوُسْطَانِي', ['article il- not said (ال dropped)']]] | words 0.103 | lively 18.8 | 3.23s
-   line 1 E: vowels [[1, 'الصُّبَاع', ['article il- not said (ال dropped)']], [2, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.147 | lively 20.6 | 2.48s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37732.81it/s]
+   rescore line 4 words: 0.21 -> 0.103
+   line 4: not heard ['يتطوي']
+[FS-B27] re-voicing only lines [0, 1, 4]
+  $ fisabil_vo.py FS-B27 8 0,1,4
+   line 0 E: vowels OK | words 0.15 | lively 19.2 | 2.8s
+   line 1 E: vowels [[1, 'الكِبِير', ['article il- not said (ال dropped)']], [3, 'وِالصُّغَيَّر', ['dropped A*', 'said light (1.19 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 18.2 | 2.12s
    line 2 E: vowels OK | words 0.0 | lively 21.4 | 2.28s
    line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.7s
-   line 4 P: vowels [[2, 'يِتْطِوِي', ['I->A (unclear)']]] | words 0.21 | lively 15.9 | 3.53s
+   line 4 P: vowels [[5, 'مَعَاه', ['dropped A']]] | words 0.028 | lively 15.7 | 3.36s
    line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
-[FS-B27] lines [0, 1, 4] not clean yet -> stop
-[FS-B27] lines [0, 1, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B27 fix
+[FS-B27] lines [1, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B27 8 1,4
+   line 0 E: vowels OK | words 0.15 | lively 19.2 | 2.8s
+   line 1 E: vowels [[1, 'الكِبِير', ['article il- not said (ال dropped)']], [3, 'وِالصُّغَيَّر', ['dropped U', 'dropped A*']]] | words 0.174 | lively 27.0 | 2.08s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 2.28s
+   line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.7s
+   line 4 P: vowels OK | words 0.028 | lively 14.5 | 3.35s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B27 8 1
+   line 0 E: vowels OK | words 0.15 | lively 19.2 | 2.8s
+   line 1 E: vowels [[1, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.174 | lively 17.6 | 2.09s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 2.28s
+   line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.7s
+   line 4 P: vowels OK | words 0.028 | lively 14.5 | 3.35s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [1] not clean yet -> stop
+[FS-B27] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B27 fix
