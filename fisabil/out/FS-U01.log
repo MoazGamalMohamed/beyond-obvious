@@ -60,3 +60,19 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني أنا مشي فوق شمس
       phones: j a r n j a n a m a ʃ j a f uː ʃ a m s
 TOTAL dur 4.13 s | lines with vowel issues: 0 | worst whisper 0.395
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6750.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7528.37it/s]
+[1] E/Mariam: يعني أنا واقفة فوق شمس؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22388.49it/s]
+     take 1: bad=1 [('وَاقْفَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=19.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=20.7
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.4
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: يَعْنِي أَنَا واقفة فُوق شَمْس؟
+      heard: يعني أنا وقفة فوق شمس
+      phones: j a h n j a ʔ a n a w a f a f uː ʃ a m s
+TOTAL dur 4.13 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39067.35it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | قلب@0.00 | الأرض@0.28 | سخن@0.60 | زي@0.96 | سطح@1.16 | الشمس!@1.44
+l1 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنا@0.29 | واقفة@0.41 | فوق@0.81 | شمس؟!@1.05
