@@ -1,0 +1,46 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8346.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6008.79it/s]
+[0] P/Mohammed: الفرخة اللي في المطبخ… أصلها ديناصور!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18478.07it/s]
+     take 1: bad=1 [('دِينَاصُور', ['said light (1.13 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.163 unheard=[] lively=18.4
+     take 2: bad=2 [('المَطْبَخ', ['article l not said (ال dropped)']), ('دِينَاصُور', ['said light (1.17 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.163 unheard=[] lively=13.7
+     take 3: bad=1 [('دِينَاصُور', ['said light (1.14 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.163 unheard=[] lively=15.2
+     take 4: bad=1 [('دِينَاصُور', ['said light (1.87 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.134 unheard=[] lively=12.2
+     take 5: bad=1 [('دِينَاصُور', ['said light (1.36 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.134 unheard=[] lively=14.0
+     take 6: bad=2 [('الفَرْخَة', ['article il- not said (ال dropped)']), ('دِينَاصُور', ['said light (1.21 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.163 unheard=[] lively=14.7
+     take 7: bad=1 [('دِينَاصُور', ['said light (1.25 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.134 unheard=[] lively=16.5
+     take 8: bad=1 [('دِينَاصُور', ['said light (1.29 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.029 unheard=[] lively=17.2
+   => BEST bad=1 [(5, 'دِينَاصُور', ['said light (1.13 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.163 (8 takes)  <-- CHECK
+      say: الفَرْخَة اللِّي فِي المَطْبَخ، أَصْلَهَا دِينَاصُور!
+      heard: الفرخ اللي في المطبخ أصلها دي نصور
+      phones: i l f a r x a l l iː f ə l m ɔ b a x a s l a h a d u n a s uː r r
+[1] E/Mariam: يعني الأكل النهارده… ديناصور؟!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=22.2
+     take 2: bad=1 [('النَّهَارْدَه', ['article il- not said (ال dropped)'])] whisper=0.174 unheard=[] lively=24.1
+     take 3: bad=1 [('النَّهَارْدَه', ['dropped A*'])] whisper=0.174 unheard=[] lively=23.3
+     take 4: bad=0 [] whisper=0.211 unheard=[] lively=24.3
+     take 5: bad=1 [('النَّهَارْدَه', ['article il- not said (ال dropped)'])] whisper=0.174 unheard=[] lively=15.9
+     take 6: bad=1 [('النَّهَارْدَه', ['dropped A*'])] whisper=0.037 unheard=[] lively=28.9
+     take 7: bad=1 [('النَّهَارْدَه', ['dropped A*', 'dropped A*'])] whisper=0.174 unheard=[] lively=21.6
+     take 8: bad=0 [] whisper=0.174 unheard=[] lively=29.6
+   => BEST bad=0 [] whisper=0.174 (8 takes)
+      say: يَعْنِي الأكل النهارده، ديناصور؟
+      heard: يعني الأكل النهاردة دي نصور
+      phones: j aː n i l ɛ k l i n n a h a r d a dʒ i n o s uː r
+TOTAL dur 5.24 s | lines with vowel issues: 1 | worst whisper 0.174
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5689.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5996.45it/s]
+[0] P/Mohammed: الفرخة اللي في المطبخ… أصلها ديناصور!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26346.83it/s]
+     take 1: bad=0 [] whisper=0.163 unheard=[] lively=11.5
+     take 2: bad=0 [] whisper=0.163 unheard=[] lively=16.3
+   => BEST bad=0 [] whisper=0.163 (2 takes)
+      say: الفَرْخَة اللِّي فِي المَطْبَخ، أَصْلَهَا دِينَاصُور!
+      heard: الفرخ اللي في المطبخ أصلها دي نصور
+      phones: i l f ɛ r x a l l iː f a l m a b a x ʔ a s t l a h a d a n a s uː r
+TOTAL dur 5.39 s | lines with vowel issues: 0 | worst whisper 0.174
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26130.82it/s]
+l0 cut 0.17s flow=live nbad=0 pauses=0 | الفرخة@0.00 | اللي@0.51 | في@0.77 | المطبخ@0.89 | أصلها@1.49 | ديناصور!@2.28
+l1 cut 0.14s flow=live nbad=0 pauses=0 | يعني@0.00 | الأكل@0.32 | النهارده@0.58 | ديناصور؟!@1.32
