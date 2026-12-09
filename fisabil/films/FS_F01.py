@@ -1,0 +1,191 @@
+# -*- coding: utf-8 -*-
+"""FS-F01 — Fi Sabil long-form film 1: «الهرم الأكبر اتبنى إزاي بجد؟» (Fri Jan 15 2027, 18:00Z, 8-9 min, 16:9).
+
+Format (plan doc, moaz Dec 9 GO): Mariam (E) asks one big question, Mohammed (P) answers in 7 rising reveals; cold open
+with the most astonishing fact, one big number per chapter, the ending loops back to the first line. SOUND FIRST:
+every line is voiced and checked (gate + moaz's reading) before any picture; words moaz never read go on the monthly
+word list he reads aloud (fisabil/films/wordlist.py).
+
+Facts (checked; rounded on screen):
+- Khufu's pyramid, Giza, finished about 2560 BC (~4,500 years ago); built in about 20 years (Herodotus; modern
+  estimates 20-27). About 2.3 million blocks, average ~2.5 t; the King's Chamber granite beams weigh roughly
+  25-80 t (Lehner, The Complete Pyramids, 1997). 20 years x 365 days x 10 h -> about one block every 2 minutes.
+- Core blocks were cut on the Giza plateau next to the pyramid (quarries still visible); the white casing limestone
+  came from Tura on the east bank of the Nile; the granite from Aswan, about 800 km up the Nile.
+- The casing was polished white limestone; most of it was stripped after the 1303 earthquake and reused in Cairo.
+- Wadi al-Jarf papyri, found 2013 by Pierre Tallet's team on the Red Sea coast: the oldest inscribed papyri known,
+  including the logbook of the inspector Merer, whose team of about 40 men shipped Tura limestone by boat to Giza in
+  year 27 of Khufu (Tallet, "The Red Sea Scrolls", 2021). During the flood, canals and a harbour brought boats close
+  to the plateau (Sheisha et al. 2022, PNAS: the former Khufu branch of the Nile).
+- Wet sand: Fall, Bonn et al., Phys. Rev. Lett. 112, 175502 (2014, University of Amsterdam): the right amount of
+  water roughly halves the force needed to pull a sledge over sand. Tomb of Djehutihotep (about 1900 BC, ~3,900
+  years ago): a colossal statue on a sledge, a man pouring water in front of it.
+- Ramps: straight, zigzag, spiral and internal ramps are all proposed; in 2018 the IFAO/Liverpool team found at the
+  Hatnub alabaster quarry a steep ramp with stairs and post holes for a pulley-like hauling system, dated to Khufu's
+  time (Gourdon et al.).
+- Workers: the village at Heit el-Ghurab (Lehner/AERA) with bakeries and large amounts of cattle, sheep and goat
+  bones; workers' tombs next to the plateau (Hawass, 1990s) with healed fractures; gang graffiti such as "Friends of
+  Khufu". Paid crews, not slaves.
+- Sides aligned to the cardinal points within about 1/15 of a degree (~4 arcmin); base level within about 2 cm over
+  230 m; original height about 146.6 m (now ~138.5 m). Tallest human-made structure until Lincoln Cathedral's spire
+  (about 1311 AD): about 3,800 years.
+- ScanPyramids (Morishima et al., Nature 2017): a large void above the Grand Gallery detected with cosmic-ray muons;
+  a corridor behind the north face confirmed in 2023 (Nature Communications).
+"""
+
+TITLE = "الهرم الأكبر اتبنى إزاي بجد؟"
+SLOT = "2027-01-15T18:00:00Z"
+NEXT = "الجمعة الجاية: جسمك بيعمل إيه وإنت نايم؟"
+COMMENT = "لو كنت عايش أيام خوفو… كنت هتبقى في فرقة ميرر ولا بتشد الزحافة؟ 👇"
+
+CHAPTERS = [
+    ("cold", ""),
+    ("c1", "اتنين مليون حجر"),
+    ("c2", "الحجر جه منين؟"),
+    ("c3", "يوميات ميرر"),
+    ("c4", "سر الرمل المبلول"),
+    ("c5", "طلّعوه لفوق إزاي؟"),
+    ("c6", "مين اللي بناه؟"),
+    ("c7", "دقة مرعبة"),
+    ("end", ""),
+]
+
+# (chapter, who, line, visual): visual = what the picture shows (photo/footage query, number, map) for the film engine
+SCRIPT = [
+    # ---------------- cold open ----------------
+    ("cold", "E", "هو الهرم ده اتبنى إزاي أصلًا؟", "pyramid aerial, golden hour"),
+    ("cold", "E", "أكيد فضائيين نزلوا بنوه في ليلة!", "Mariam pointing at the sky, UFO doodle"),
+    ("cold", "P", "لأ خالص… ده اتبنى بإيدين مصريين.", "workers' tombs at Giza"),
+    ("cold", "P", "وعندنا دليل مكتوب… بإيد واحد من اللي نقلوا الحجر بنَفْسُه.", "Merer papyrus close-up"),
+    ("cold", "E", "مكتوب؟! من أربع تلاف سنة؟", "number 4,000"),
+    ("cold", "P", "أكتر… من حوالي أربع تلاف وخمسميت سنة.", "number 4,500"),
+    ("cold", "P", "والهرم ده فضل أعلى مبنى في الدنيا… حوالي تلات تلاف وتمنميت سنة.", "timeline 3,800 years"),
+    ("cold", "E", "طب احكيلي الحكاية من الأول!", "title card"),
+    # ---------------- 1 ----------------
+    ("c1", "P", "الهرم الأكبر ده هرم المَلِك خوفو.", "Khufu statuette (Cairo museum)"),
+    ("c1", "P", "واتبنى من أكتر من اتنين مليون حجر.", "counter 2,300,000"),
+    ("c1", "E", "اتنين مليون؟! ده أنا مش قادرة أعد لعشرة!", "Mariam counting fingers"),
+    ("c1", "P", "والحجر الواحد وزنه في المتوسط… قد عربيتين.", "block = 2 cars"),
+    ("c1", "P", "وقاعدته لوحدها… قد سبع ملاعب كورة تقريبًا.", "base = 7 football pitches"),
+    ("c1", "E", "سبع ملاعب؟! ده أنا بتوه في ملعب واحد!", ""),
+    ("c1", "P", "وفي حجارة جوه… أتقل من عشرين عربية!", "King's Chamber granite beams"),
+    ("c1", "E", "وده كله خلص في قد إيه؟", ""),
+    ("c1", "P", "في حوالي عشرين سنة.", "number 20 years"),
+    ("c1", "P", "يعني لو اشتغلوا عشر ساعات كل يوم…", "clock spinning"),
+    ("c1", "P", "لازم يحطوا حجر كل دقيقتين تقريبًا!", "one block every 2 minutes"),
+    ("c1", "E", "كل دقيقتين؟! ومن غير ونش؟!", "crane crossed out"),
+    ("c1", "P", "من غير ونش… ولا حتى عجلة.", "wheel crossed out"),
+    ("c1", "E", "أمال عملوها إزاي؟!", ""),
+    ("c1", "P", "عشان نعرف… لازم نعرف الأول الحجر ده جه منين.", "map of Egypt"),
+    # ---------------- 2 ----------------
+    ("c2", "P", "أغلب الحجر اتقطع من جنب الهرم على طول.", "Giza quarry"),
+    ("c2", "P", "ولحد النهارده… تقدري تشوفي مكان المحجر جنبه.", "quarry cut marks"),
+    ("c2", "E", "طب ده سهل… قطعوه وزقوه شوية!", "Mariam pushing a block"),
+    ("c2", "P", "بس الحجر الأبيض اللي كان لابسه الهرم من برا…", "casing stones at the base"),
+    ("c2", "P", "جه من طرة… على الناحية التانية من النيل.", "map Tura - Giza across the Nile"),
+    ("c2", "E", "لابسه؟! هو الهرم كان لابس هدوم؟", "pyramid in a shirt doodle"),
+    ("c2", "P", "كان متغطي بحجر أبيض ناعم… بيلمع في الشمس.", "reconstruction: white shining pyramid"),
+    ("c2", "E", "يا سلام! أمال راح فين؟", ""),
+    ("c2", "P", "اتشال على مر السنين… واتبنى بيه في القاهرة.", "old Cairo"),
+    ("c2", "P", "وحجر الجرانيت التقيل اللي جوه… جه من أسوان.", "Aswan granite quarry, unfinished obelisk"),
+    ("c2", "E", "أسوان؟! دي بعيدة أوي!", ""),
+    ("c2", "P", "حوالي تمنميت كيلو… في النيل.", "map line Aswan - Giza, 800 km"),
+    ("c2", "P", "والجرانيت ده أصلب من الحجر العادي بكتير.", "granite vs limestone"),
+    ("c2", "E", "طب قطعوه بإيه؟ بالمنشار؟", ""),
+    ("c2", "P", "بأدوات من النحاس… وكور من حجر أصلب منه بيدقوا بيها.", "copper chisels, dolerite pounders"),
+    ("c2", "P", "ولحد النهارده في أسوان… مسلة ناقصة لسه نايمة في المحجر.", "unfinished obelisk"),
+    ("c2", "P", "اتشرخت وهما بيقطعوها… فسابوها مكانها.", ""),
+    ("c2", "E", "يا حرام… شغل سنين وراح!", ""),
+    ("c2", "E", "يعني جابوه في مركب؟", "felucca on the Nile"),
+    ("c2", "P", "بالظبط… والدليل كان مستخبي في كهف جنب البحر الأحمر.", "Red Sea coast cave"),
+    # ---------------- 3 ----------------
+    ("c3", "P", "سنة ألفين وتلاتاشر… فريق علماء كان بيحفر في وادي الجرف.", "Wadi al-Jarf"),
+    ("c3", "P", "ولقوا أقدم ورق بردي مكتوب في التاريخ!", "papyrus"),
+    ("c3", "P", "وفيه يوميات راجل اسمه ميرر.", "name card Merer"),
+    ("c3", "E", "يوميات؟! زي اللي بكتبها في الكشكول؟", "Mariam's notebook"),
+    ("c3", "P", "بالظبط… بس هو كان بيكتب شغله يوم بيوم.", "hieratic text"),
+    ("c3", "P", "ميرر كان مسؤول عن فرقة… فيها حوالي أربعين راجل.", "40 men"),
+    ("c3", "P", "والمدير الكبير بتاعهم… كان أخو المَلِك خوفو، اسمه عنخ حاف.", "Ankhhaf bust"),
+    ("c3", "E", "يعني واسطة من أيام الفراعنة!", ""),
+    ("c3", "P", "وفي البردي كمان… حسابات الأكل اللي الفرقة كانت بتاخده.", "ration accounts"),
+    ("c3", "P", "شغلتهم ينقلوا الحجر الأبيض من طرة للهرم… في مراكب.", "boat route Tura - Giza"),
+    ("c3", "E", "وكاتب إيه بالظبط؟", ""),
+    ("c3", "P", "حاجات زي: النهارده شحنّا الحجر في طرة.", "papyrus line highlighted"),
+    ("c3", "P", "وبكره نوصل عند الهرم… ونبات هناك.", "papyrus line highlighted"),
+    ("c3", "P", "ووقت الفيضان… المَيَّة كانت بتوصل لقنوات قريبة من الهرم.", "flood map, canals to Giza"),
+    ("c3", "E", "يعني الحجر كان بيوصل لحد عنده بالمركب؟!", ""),
+    ("c3", "P", "تقريبًا… وده وفر عليهم مسافة كبيرة.", "harbour reconstruction"),
+    ("c3", "E", "ميرر ده لازم يتعمله تمثال!", "Mariam saluting"),
+    ("c3", "P", "يمكن… بس لسه فاضل أصعب جزء.", ""),
+    ("c3", "P", "إزاي تشد حجر تقيل… على الرمل؟", "sledge on sand"),
+    # ---------------- 4 ----------------
+    ("c4", "P", "الحجر كان بيتحط على زحافة خشب… والناس بتشدها بالحبال.", "sledge with ropes"),
+    ("c4", "E", "على الرمل؟! الزحافة هتغرز!", "sledge sinking"),
+    ("c4", "P", "صح… عشان كده كان فيه حد بيرش مَيَّة قدامها.", "man pouring water"),
+    ("c4", "E", "مَيَّة؟! ده هيعمل طين!", ""),
+    ("c4", "P", "مش لو المَيَّة على قدها… ساعتها الرمل بيبقى ناشف وماسك في بعضه.", "dry vs wet sand"),
+    ("c4", "P", "سنة ألفين وأربعتاشر… علماء في هولندا جربوها في المعمل.", "lab sledge experiment"),
+    ("c4", "P", "ولقوا إن الرمل المبلول… بيقلل الشد للنص تقريبًا!", "force halves"),
+    ("c4", "E", "يعني نص الناس كفاية؟!", "half the crowd"),
+    ("c4", "P", "بالظبط… والمصريين القدام رسموا ده بنَفْسُهم.", ""),
+    ("c4", "P", "في مقبرة عمرها حوالي أربع تلاف سنة… في رسمة لتمثال ضخم على زحافة.", "Djehutihotep painting"),
+    ("c4", "P", "وواحد واقف قدامها… بيصب مَيَّة على الرمل!", "zoom on the water pourer"),
+    ("c4", "P", "والتمثال ده وزنه حوالي ستين طن.", "number 60 t"),
+    ("c4", "P", "وفي الرسمة… حوالي مية وسبعين راجل بيشدوه.", "172 men"),
+    ("c4", "E", "مية وسبعين راجل؟! ده فرح!", ""),
+    ("c4", "E", "يعني الحل كان مرسوم قدامنا طول الوقت؟!", ""),
+    ("c4", "P", "طول الوقت… بس محدش فهمه غير من كام سنة.", ""),
+    # ---------------- 5 ----------------
+    ("c5", "E", "طب على الأرض سهلة… بس إزاي طلعوا الحجر لفوق؟", "pyramid side, looking up"),
+    ("c5", "P", "ده أكبر سؤال… ولسه العلماء مختلفين عليه.", ""),
+    ("c5", "P", "أشهر فكرة: طريق مايل من الطوب والطين… بيعلى مع الهرم.", "straight ramp diagram"),
+    ("c5", "P", "ناس بتقول كان طريق مستقيم… وناس بتقول كان بيلف حوالين الهرم.", "spiral ramp diagram"),
+    ("c5", "P", "وفي فكرة إن الطريق كان جوه الهرم نَفْسُه!", "internal ramp diagram"),
+    ("c5", "E", "طب مين فيهم الصح؟", ""),
+    ("c5", "P", "سنة ألفين وتمنتاشر… لقوا في محجر قديم طريق مايل أوي.", "Hatnub ramp"),
+    ("c5", "P", "وعلى جنبه سلالم… وخروم لعمدان خشب كانوا بيلفوا عليها الحبال.", "post holes"),
+    ("c5", "P", "والطريق ده من أيام خوفو نَفْسُه.", "date Khufu"),
+    ("c5", "E", "يعني كانوا بيشدوا الحجر لفوق… زي الونش؟", ""),
+    ("c5", "P", "حاجة زي كده… من غير ولا عجلة.", ""),
+    ("c5", "P", "وفي الآخر… كل حجر لازم يتحط في مكانه بالظبط.", "block set in place"),
+    ("c5", "P", "وكانوا بيزقوه بعتلات خشب… شوية بشوية.", "wooden levers"),
+    ("c5", "E", "يعني الهرم ده اتعمل بالزق والصبر!", ""),
+    # ---------------- 6 ----------------
+    ("c6", "E", "طب الناس اللي بنوه… كانوا عبيد؟", ""),
+    ("c6", "P", "دي من أشهر الخرافات.", "myth stamp"),
+    ("c6", "P", "جنب الهرم لقوا مدينة كاملة للعمال.", "workers' village plan"),
+    ("c6", "P", "فيها أفران عيش… وعضم بقر وغنم كتير.", "bakery moulds, bones"),
+    ("c6", "E", "يعني كانوا بياكلوا لحمة؟!", ""),
+    ("c6", "P", "وكتير… ولقوا عضم كان مكسور واتجبر، يعني كان فيه علاج.", "healed fracture"),
+    ("c6", "P", "والأهم… إنهم اندفنوا في مقابر جنب الهرم.", "workers' tombs"),
+    ("c6", "P", "ومكانش حد هيدفن عبيد جنب المَلِك.", ""),
+    ("c6", "E", "طب كانوا كام واحد؟", ""),
+    ("c6", "P", "آلاف… شغالين في فرق، وكل فرقة ليها اسم.", "gangs"),
+    ("c6", "P", "ويمكن كتير منهم كانوا فلاحين.", ""),
+    ("c6", "P", "وقت الفيضان، أرضهم بتبقى تحت المَيَّة… فييجوا يشتغلوا في الهرم.", "flooded fields"),
+    ("c6", "E", "يعني بدل ما يقعدوا في البيت… بنوا الهرم!", ""),
+    ("c6", "P", "ولقوا أسماء مكتوبة على الحجر… زي \"أصحاب خوفو\".", "graffiti 'Friends of Khufu'"),
+    ("c6", "E", "زي فرق الكورة!", "football team doodle"),
+    ("c6", "P", "بالظبط… ويمكن كانوا بيتنافسوا مين يشتغل أحسن.", ""),
+    # ---------------- 7 ----------------
+    ("c7", "P", "والمدهش مش بس الحجم… الدقة.", ""),
+    ("c7", "P", "جوانب الهرم بتبص للشمال والجنوب والشرق والغرب…", "compass over the pyramid"),
+    ("c7", "P", "بغلطة أصغر من جزء صغير من درجة!", "1/15 of a degree"),
+    ("c7", "E", "من غير بوصلة؟!", ""),
+    ("c7", "P", "من غير بوصلة… يمكن استخدموا النجوم أو الشمس.", "stars over Giza"),
+    ("c7", "P", "والأرض اللي تحته مستوية… بفرق حوالي سانتيين على أكتر من ميتين متر.", "level line 230 m"),
+    ("c7", "P", "وطوله كان مية وستة وأربعين متر.", "146 m"),
+    ("c7", "P", "وفضل أعلى مبنى في الدنيا… لحد ما اتبنت كنيسة في إنجلترا.", "Lincoln Cathedral"),
+    ("c7", "P", "بعد حوالي تلات تلاف وتمنميت سنة!", "timeline"),
+    ("c7", "E", "تلات تلاف وتمنميت سنة؟! ده العمارة اللي جنبنا وقعت بعد عشرين سنة!", "Mariam deadpan"),
+    ("c7", "P", "وجواه ممر عالي اسمه البهو الكبير… طوله حوالي سبعة وأربعين متر.", "Grand Gallery"),
+    ("c7", "E", "سبعة وأربعين متر؟! ده أطول من شارعنا!", ""),
+    ("c7", "P", "وسنة ألفين وسبعتاشر… لقوا جواه فراغ كبير محدش يعرف إيه هو.", "ScanPyramids big void"),
+    ("c7", "P", "وسنة ألفين وتلاتة وعشرين… أكدوا إن في ممر مستخبي ورا الواجهة الشمالية.", "2023 corridor"),
+    ("c7", "P", "يعني الهرم لسه مخبي أسرار.", "pyramid at night"),
+    # ---------------- ending (loops back to the first line) ----------------
+    ("end", "E", "يعني مش فضائيين خالص؟", ""),
+    ("end", "P", "لأ… ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.", ""),
+    ("end", "P", "وعشرين سنة صبر.", ""),
+    ("end", "E", "أنا هروح الهرم بكره… وأقول للحجر: شكرًا يا ميرر!", "Mariam waving at the pyramid"),
+]
