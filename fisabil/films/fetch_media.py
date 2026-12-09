@@ -109,7 +109,16 @@ def get(title, focus=None):
     m = _meta(ii)
     if not licence_ok(m):
         raise SystemExit(f"{title}: licence not usable ({m['license']})")
-    im = Image.open(io.BytesIO(SESS.get(ii.get("thumburl") or ii["url"], timeout=60).content)).convert("RGB")
+    im = None
+    for k in range(4):                                   # polite retries: a throttled thumbnail comes back as HTML
+        try:
+            im = Image.open(io.BytesIO(SESS.get(ii.get("thumburl") or ii["url"], timeout=60).content)).convert("RGB")
+            break
+        except Exception:
+            import time
+            time.sleep(15 * (k + 1))
+    if im is None:
+        raise SystemExit(f"{title}: download kept failing (throttled?)")
     fx, fy = focus or (0.5, 0.5)
     sc = max(FW / im.width, FH / im.height)
     im = im.resize((int(im.width * sc + 0.5), int(im.height * sc + 0.5)), Image.LANCZOS)
@@ -132,7 +141,7 @@ def film(fid):
             get(title)
         except SystemExit as e:
             print("SKIPPED", title, e)
-        time.sleep(2)
+        time.sleep(4)
 
 
 if __name__ == "__main__":

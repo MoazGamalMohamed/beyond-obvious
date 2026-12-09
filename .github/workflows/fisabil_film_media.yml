@@ -51,7 +51,7 @@ jobs:
         run: |
           FILM=$(python -c "import json; r=json.load(open('fisabil/films/media_request.json')); print(r['arg'] if r['mode']=='film' else '')")
           [ -n "$FILM" ] || exit 0
-          for f in $FILM; do python fisabil/films/fetch_media.py film "$f"; done
+          for f in $FILM; do python fisabil/films/fetch_media.py film "$f" || true; done
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
           git add fisabil/films/media
           git commit -qm "fisabil film $FILM photos (free-licence Commons files)" || exit 0
