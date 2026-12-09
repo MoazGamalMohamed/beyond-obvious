@@ -206,3 +206,169 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       phones: ɡ a e n i b i l h ɑ r o m b e d b u s u l i ʃ e m e l uː u l ɡ e n uː b w u ʃ ɑ r uː a l ʁ a r b
 [7] P/Mohammed: وفضل أعلى مبنى في الدنيا… لحد ما اتبنت كنيسة في إنجلترا.
      take 1: bad=1 [('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=14.4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7958.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6968.53it/s]
+[1] P/Mohammed: جوانب الهرم بتبص للشمال والجنوب والشرق والغرب…
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23648.74it/s]
+     take 1: bad=2 [('جَوَانِب', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('بِتْبُصّ', ['extra vowel U'])] whisper=0.023 unheard=[] lively=12.6
+     take 2: bad=4 [('جَوَانِب', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('الهَرَم', ['dropped A*']), ('بِتْبُصّ', ['I->U (unclear)']), ('وِالشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.8
+     take 3: bad=2 [('بِتْبُصّ', ['extra vowel Y']), ('وِالشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.2
+     take 4: bad=1 [('جَوَانِب', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=14.1
+     take 5: bad=3 [('جَوَانِب', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('الهَرَم', ['dropped A*']), ('بِتْبُصّ', ['extra vowel U'])] whisper=0.023 unheard=[] lively=10.4
+     take 6: bad=0 [] whisper=0.023 unheard=[] lively=14.2
+     take 7: bad=3 [('جَوَانِب', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('بِتْبُصّ', ['I->Y (unclear)']), ('وِالشَّرْق', ['extra vowel e'])] whisper=0.023 unheard=[] lively=10.4
+     take 8: bad=3 [('جَوَانِب', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('بِتْبُصّ', ['I->U (unclear)', 'extra vowel e']), ('وِالشَّرْق', ['extra vowel A'])] whisper=0.000 unheard=[] lively=11.6
+   => BEST bad=0 [] whisper=0.023 (8 takes)
+      say: جَوَانِب الهَرَم بِتْبُصّ للشمال وِالجَنُوب وِالشَّرْء وِالغَرْب،
+      heard: جوانب الهرم بتبصوا للشمال والجنوب والشرق والغرب
+      phones: ɡ a w e n i i l h ɑ r o m b e t b u s s u l i ʃ e m e l w u l ɡ a n uː p u ʃ o r u u l ʁ a r b
+[7] P/Mohammed: وفضل أعلى مبنى في الدنيا… لحد ما اتبنت كنيسة في إنجلترا.
+     take 1: bad=2 [('لِحَدّ', ['dropped I*']), ('إِنْجِلْتِرَا', ['I->O (unclear)', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.019 unheard=[] lively=15.6
+     take 2: bad=1 [('لِحَدّ', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.1
+     take 4: bad=2 [('وِفِضِل', ['extra vowel A']), ('لِحَدّ', ['dropped I*'])] whisper=0.019 unheard=[] lively=13.3
+     take 5: bad=1 [('إِنْجِلْتِرَا', ['I->O (unclear)'])] whisper=0.019 unheard=[] lively=16.5
+     take 6: bad=4 [('وِفِضِل', ['extra vowel A']), ('الدُّنْيَا', ['dropped U']), ('لِحَدّ', ['dropped I*', 'extra vowel e']), ('اِتْبَنِت', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.2
+     take 7: bad=3 [('لِحَدّ', ['dropped I*', 'extra vowel e']), ('كِنِيسَة', ['extra vowel A']), ('إِنْجِلْتِرَا', ['I->U (unclear)'])] whisper=0.019 unheard=[] lively=13.7
+     take 8: bad=1 [('إِنْجِلْتِرَا', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=15.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِفِضِل أَعْلَى مَبْنَى فِي الدنيا، لِحَدّ ما اِتْبَنِت كِنِيسَة فِي إنجلترا.
+      heard: وفضل أعلى مبنى في الدنيا لحد ما اتبنت كنيسة في إنجلترا
+      phones: w u f u d a l a l a m a b n a f i d u n e l e h a d d e m eː i t b ɛ n i t k i n iː s a f i i ŋ ɡ i l t y r o
+[9] E/Mariam: تلات تلاف وتمنميت سنة؟! ده العمارة اللي جنبنا وقعت بعد عشرين سنة!
+     take 1: bad=1 [('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.0
+     take 2: bad=1 [('voice', ["voice drift 0.22-1.07 s at 131 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.135 unheard=[] lively=15.7
+     take 3: bad=2 [('العِمَارَة', ['dropped I*']), ('عِشْرِين', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.9
+     take 4: bad=2 [('وِقِعْت', ['dropped I*']), ('عِشْرِين', ['extra vowel e'])] whisper=0.000 unheard=[] lively=14.7
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=19.7
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=18.4
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: تلات تَلَاف وِتُمْنُمِيت سَنَة؟ ده العمارة اللي جَنْبِنَا وقعت بعد عِشْرِين سَنَة!
+      heard: 3800 سنة ده العمارة اللي جنبنا وقعت بعد 20 سنة
+      phones: t e l ɛ t e l ɛ f u t u m n u m i t s ɛ n a d a l a m o r a l i ɡ a m b i n e u aː d b a d ɛ ʃ r iː n s ɛ n a
+[10] P/Mohammed: وجواه ممر عالي اسمه البهو الكبير… طوله حوالي سبعة وأربعين متر.
+     take 1: bad=3 [('مَمَرّ', ['A->U']), ('طُولُه', ['dropped U']), ('وِأَرْبِعِين', ['I->A (unclear)'])] whisper=0.043 unheard=[] lively=11.2
+     take 2: bad=1 [('وِأَرْبِعِين', ['dropped A*', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.6
+     take 3: bad=1 [('مَمَرّ', ['A->U'])] whisper=0.065 unheard=[] lively=11.5
+     take 4: bad=1 [('وِجُوَّاه', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=15.4
+     take 5: bad=3 [('وِجُوَّاه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('مَمَرّ', ['A->U']), ('وِأَرْبِعِين', ['I->A (unclear)', 'dropped I*'])] whisper=0.000 unheard=[] lively=14.0
+     take 6: bad=1 [('وِأَرْبِعِين', ['I->A (unclear)'])] whisper=0.043 unheard=[] lively=10.9
+     take 7: bad=2 [('طُولُه', ['dropped U']), ('سَبْعَة', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.4
+     take 8: bad=1 [('وِأَرْبِعِين', ['I->A (unclear)'])] whisper=0.022 unheard=[] lively=12.7
+   => BEST bad=1 [(9, 'وِأَرْبِعِين', ['dropped A*', 'I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِجُوَّاه ممر عَالِي اِسْمُه البَهْو الكِبِير، طوله حَوَالِي سَبْعَة وأربعين مِتْر.
+      heard: وجواه ممر عالي اسمه البهو الكبير طوله حوالي 47 متر
+      phones: w u ɡ uː w a h m o m o r r aː l i i s m u h u l b ɛ h u l k i b iː r t uː l u ħ a eː l iː s a b h aʊ r b a iː n m i t r
+[11] E/Mariam: سبعة وأربعين متر؟! ده أطول من شارعنا!
+     take 1: bad=1 [('دَه', ['A->O'])] whisper=0.245 unheard=[] lively=19.4
+     take 2: bad=1 [('دَه', ['dropped A'])] whisper=0.000 unheard=[] lively=27.1
+     take 3: bad=2 [('وِأَرْبِعِين', ['I->A (unclear)']), ('دَه', ['A->O'])] whisper=0.245 unheard=[] lively=17.7
+     take 4: bad=2 [('وِأَرْبِعِين', ['dropped A*', 'I->A (unclear)']), ('أَطْوَل', ['dropped A*'])] whisper=0.245 unheard=[] lively=22.4
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+     take 6: bad=2 [('وِأَرْبِعِين', ['I->A (unclear)']), ('دَه', ['A->O'])] whisper=0.245 unheard=[] lively=16.4
+     take 7: bad=1 [('وِأَرْبِعِين', ['dropped A*', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=21.8
+     take 8: bad=1 [('دَه', ['A->O'])] whisper=0.245 unheard=[] lively=22.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: سَبْعَة وِأَرْبِعِين مِتْر؟ دَه أطول من شَارِعْنَا!
+      heard: 47 متر ده أطول من شارعنا
+      phones: s a b aʊ ɔ r b ɛ iː n m ɪ t ə d a ʔ ɔ t w a l m ɪ n ʃ a r j aː n a
+TOTAL dur 53.51 s | lines with vowel issues: 1 | worst whisper 0.04
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8197.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7657.63it/s]
+[10] P/Mohammed: وجواه ممر عالي اسمه البهو الكبير… طوله حوالي سبعة وأربعين متر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43173.07it/s]
+     take 1: bad=1 [('وِجُوَّاه', ['A->O', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.210 unheard=['عالي'] lively=15.7
+     take 2: bad=2 [('مَمَرّ', ['A->U', 'A->U']), ('عَالِي', ['extra vowel A'])] whisper=0.043 unheard=[] lively=14.1
+     take 3: bad=3 [('وِجُوَّاه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('مَمَرّ', ['A->U']), ('عَالِي', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.2
+     take 4: bad=3 [('مَمَرّ', ['dropped A*']), ('البَهْو', ['extra vowel A']), ('وِأَرْبِعِين', ['I->A (unclear)'])] whisper=0.022 unheard=[] lively=14.0
+     take 5: bad=2 [('وِجُوَّاه', ['U->A (unclear)']), ('وِأَرْبِعِين', ['I->A (unclear)'])] whisper=0.043 unheard=[] lively=15.1
+     take 6: bad=2 [('عَالِي', ['extra vowel A']), ('وِأَرْبِعِين', ['I->A (unclear)'])] whisper=0.022 unheard=[] lively=16.8
+     take 7: bad=3 [('اِسْمُه', ['dropped U']), ('طُولُه', ['dropped U']), ('وِأَرْبِعِين', ['dropped A*', 'I->A (unclear)', 'dropped I*'])] whisper=0.000 unheard=[] lively=14.3
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِجُوَّاه مَمَرّ عَالِي اسمه البَهْو الكِبِير، طوله حوالي سَبْعَة وِأَرْبِعِين مِتْر.
+      heard: وجواه ممر عالي اسمه البهو الكبير طوله حوالي 47 متر
+      phones: w u ɡ uː w a h m a m a r m a a l i i s m u a l b ɛ h u l k i r iː r t uː l u ħ a eː l i s a b aː w u ʔ a r b e iː n m i t r
+TOTAL dur 53.66 s | lines with vowel issues: 0 | worst whisper 0.04
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21966.49it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | والمدهش@0.00 | مش@0.52 | بس@0.66 | الحجم@0.88 | الدقة.@1.28
+l1 cut 0.12s flow=live nbad=0 pauses=0 | جوانب@0.00 | الهرم@0.50 | بتبص@0.96 | للشمال@1.56 | والجنوب@1.98 | والشرق@2.48 | والغرب@2.94
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | بغلطة@0.00 | أصغر@0.68 | من@1.02 | جزء@1.14 | صغير@1.42 | من@1.72 | درجة!@1.86
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | من@0.00 | غير@0.41 | بوصلة؟!@0.71
+l4 cut 0.19s flow=live nbad=0 pauses=0 | من@0.00 | غير@0.16 | بوصلة@0.36 | يمكن@0.80 | استخدموا@1.29 | النجوم@2.03 | أو@2.41 | الشمس.@2.59
+l5 cut 0.53s flow=live nbad=0 pauses=0 | والأرض@0.00 | اللي@0.46 | تحته@0.64 | مستوية@1.00 | بفرق@1.44 | حوالي@2.01 | سانتيين@2.55 | على@2.95 | أكتر@3.17 | من@3.69 | ميتين@3.89 | متر.@4.19
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | وطوله@0.00 | كان@0.50 | مِيَّة@0.70 | وستة@0.97 | وأربعين@1.30 | متر.@1.84
+l7 cut 0.00s flow=raw nbad=0 pauses=0 | وفضل@0.00 | أعلى@0.62 | مبنى@0.92 | في@1.26 | الدنيا@1.34 | لحد@1.80 | ما@2.34 | اتبنت@2.60 | كنيسة@3.22 | في@3.68 | إنجلترا.@3.78
+l8 cut 0.00s flow=live nbad=0 pauses=0 | بعد@0.00 | حوالي@0.24 | تلات@0.84 | تلاف@1.21 | وتمنميت@1.58 | سنة!@2.18
+l9 cut 0.00s flow=live nbad=0 pauses=0 | تلات@0.00 | تلاف@0.22 | وتمنميت@0.54 | سنة؟!@1.06 | ده@1.56 | العمارة@1.86 | اللي@2.24 | جنبنا@2.36 | وقعت@2.70 | بعد@3.02 | عشرين@3.20 | سنة!@3.46
+l10 cut 0.00s flow=raw nbad=0 pauses=1 | وجواه@0.00 | ممر@0.62 | عالي@0.92 | اسمه@1.22 | البهو@1.46 | الكبير@1.78 | طوله@2.26 | حوالي@2.98 | سبعة@3.38 | وأربعين@3.50 | متر.@3.70
+l11 cut 0.00s flow=live nbad=0 pauses=0 | سبعة@0.00 | وأربعين@0.20 | متر؟!@0.64 | ده@1.32 | أطول@1.48 | من@1.68 | شارعنا!@1.82
+l12 cut 0.18s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.57 | وسبعتاشر@0.89 | لقوا@1.41 | جواه@2.11 | فراغ@2.55 | كبير@2.83 | محدش@3.19 | يعرف@3.65 | إيه@3.91 | هو.@4.07
+l13 cut 0.27s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.43 | وتلاتة@0.60 | وعشرين@0.81 | أكدوا@1.05 | إن@2.46 | في@2.62 | ممر@2.78 | مستخبي@3.12 | ورا@3.78 | الواجهة@4.12 | الشمالية.@4.62
+l14 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الهرم@0.46 | لسه@0.74 | مخبي@1.02 | أسرار.@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7428.17it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7111.67it/s]
+[10] P/Mohammed: وجواه ممر عالي اسمه البهو الكبير… طوله حوالي سبعة وأربعين متر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19960.77it/s]
+     take 1: bad=2 [('وِجُوَّاه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('عَالِي', ['extra vowel A'])] whisper=0.022 unheard=[] lively=14.1
+     take 2: bad=0 [] whisper=0.065 unheard=[] lively=15.2
+     take 3: bad=2 [('وِجُوَّاه', ['U->A (unclear)']), ('طُولُه', ['dropped U'])] whisper=0.043 unheard=[] lively=12.5
+     take 4: bad=2 [('وِجُوَّاه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('اِسْمُه', ['dropped U'])] whisper=0.000 unheard=[] lively=11.2
+     take 5: bad=1 [('وِجُوَّاه', ['dropped U', 'shadda not held (doubled consonant said single) (0.25 vs moaz 1.33)'])] whisper=0.000 unheard=[] lively=15.4
+     take 6: bad=0 [] whisper=0.022 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.065 (6 takes)
+      say: وجواه مَمَرّ عالي اِسْمُه البَهْو الكِبِير، طُولُه حَوَالِي سَبْعَة وِأَرْبِعِين مِتْر.
+      heard: وجواهما مر علي اسمه البهو الكبير طوله حوالي 47 متر
+      phones: w uː ɡ a w a h m o m a r a l i i s m u h l b ɛ h uː l k i b iː r t uː l u x a w eː l iː s a b aː o r b e iː n m i t r
+TOTAL dur 50.57 s | lines with vowel issues: 0 | worst whisper 0.065
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35880.58it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | والمدهش@0.00 | مش@0.52 | بس@0.66 | الحجم@0.88 | الدقة.@1.28
+l1 cut 0.12s flow=live nbad=0 pauses=0 | جوانب@0.00 | الهرم@0.50 | بتبص@0.96 | للشمال@1.56 | والجنوب@1.98 | والشرق@2.48 | والغرب@2.94
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | بغلطة@0.00 | أصغر@0.68 | من@1.02 | جزء@1.14 | صغير@1.42 | من@1.72 | درجة!@1.86
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | من@0.00 | غير@0.41 | بوصلة؟!@0.71
+l4 cut 0.19s flow=live nbad=0 pauses=0 | من@0.00 | غير@0.16 | بوصلة@0.36 | يمكن@0.80 | استخدموا@1.29 | النجوم@2.03 | أو@2.41 | الشمس.@2.59
+l5 cut 0.53s flow=live nbad=0 pauses=0 | والأرض@0.00 | اللي@0.46 | تحته@0.64 | مستوية@1.00 | بفرق@1.44 | حوالي@2.01 | سانتيين@2.55 | على@2.95 | أكتر@3.17 | من@3.69 | ميتين@3.89 | متر.@4.19
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | وطوله@0.00 | كان@0.50 | مِيَّة@0.70 | وستة@0.97 | وأربعين@1.30 | متر.@1.84
+l7 cut 0.00s flow=raw nbad=0 pauses=0 | وفضل@0.00 | أعلى@0.62 | مبنى@0.92 | في@1.26 | الدنيا@1.34 | لحد@1.80 | ما@2.34 | اتبنت@2.60 | كنيسة@3.22 | في@3.68 | إنجلترا.@3.78
+l8 cut 0.00s flow=live nbad=0 pauses=0 | بعد@0.00 | حوالي@0.24 | تلات@0.84 | تلاف@1.21 | وتمنميت@1.58 | سنة!@2.18
+l9 cut 0.00s flow=live nbad=0 pauses=0 | تلات@0.00 | تلاف@0.22 | وتمنميت@0.54 | سنة؟!@1.06 | ده@1.56 | العمارة@1.86 | اللي@2.24 | جنبنا@2.36 | وقعت@2.70 | بعد@3.02 | عشرين@3.20 | سنة!@3.46
+l10 cut 0.00s flow=raw nbad=0 pauses=1 | وجواه@0.00 | ممر@0.60 | عالي@0.96 | اسمه@1.22 | البهو@1.58 | الكبير@1.90 | طوله@2.38 | حوالي@3.02 | سبعة@3.54 | وأربعين@3.66 | متر.@3.86
+l11 cut 0.00s flow=live nbad=0 pauses=0 | سبعة@0.00 | وأربعين@0.20 | متر؟!@0.64 | ده@1.32 | أطول@1.48 | من@1.68 | شارعنا!@1.82
+l12 cut 0.18s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.57 | وسبعتاشر@0.89 | لقوا@1.41 | جواه@2.11 | فراغ@2.55 | كبير@2.83 | محدش@3.19 | يعرف@3.65 | إيه@3.91 | هو.@4.07
+l13 cut 0.27s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.43 | وتلاتة@0.60 | وعشرين@0.81 | أكدوا@1.05 | إن@2.46 | في@2.62 | ممر@2.78 | مستخبي@3.12 | ورا@3.78 | الواجهة@4.12 | الشمالية.@4.62
+l14 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الهرم@0.46 | لسه@0.74 | مخبي@1.02 | أسرار.@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7964.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7253.46it/s]
+[10] P/Mohammed: وجواه ممر عالي اسمه البهو الكبير… طوله حوالي سبعة وأربعين متر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27303.06it/s]
+     take 1: bad=2 [('وِجُوَّاه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('مَمَرّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.7
+     take 2: bad=2 [('وِجُوَّاه', ['U->A (unclear)']), ('عَالِي', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=12.3
+     take 4: bad=1 [('مَمَرّ', ['A->U', 'A->U'])] whisper=0.087 unheard=[] lively=13.6
+     take 5: bad=2 [('مَمَرّ', ['A->U']), ('عَالِي', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.3
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=11.8
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: وِجُوَّاه ممر عالي اسمه البَهْو الكِبِير، طُولُه حَوَالِي سَبْعَة وِأَرْبِعِين مِتْر.
+      heard: وجواه ممر عالي اسمه البهو الكبير طوله حوالي 47 متر
+      phones: w u ɡ uː a h m ɔ m ɔ r n a l i ɪ s m ʊ l b ɛ h uː l k i b iː r d uː l uː h aʊ eː l iː s a b aʊ ɔ r b ɛ h iː n m ɪ t r
+TOTAL dur 50.66 s | lines with vowel issues: 0 | worst whisper 0.04
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24169.41it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | والمدهش@0.00 | مش@0.52 | بس@0.66 | الحجم@0.88 | الدقة.@1.28
+l1 cut 0.12s flow=live nbad=0 pauses=0 | جوانب@0.00 | الهرم@0.50 | بتبص@0.96 | للشمال@1.56 | والجنوب@1.98 | والشرق@2.48 | والغرب@2.94
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | بغلطة@0.00 | أصغر@0.68 | من@1.02 | جزء@1.14 | صغير@1.42 | من@1.72 | درجة!@1.86
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | من@0.00 | غير@0.41 | بوصلة؟!@0.71
+l4 cut 0.19s flow=live nbad=0 pauses=0 | من@0.00 | غير@0.16 | بوصلة@0.36 | يمكن@0.80 | استخدموا@1.29 | النجوم@2.03 | أو@2.41 | الشمس.@2.59
+l5 cut 0.53s flow=live nbad=0 pauses=0 | والأرض@0.00 | اللي@0.46 | تحته@0.64 | مستوية@1.00 | بفرق@1.44 | حوالي@2.01 | سانتيين@2.55 | على@2.95 | أكتر@3.17 | من@3.69 | ميتين@3.89 | متر.@4.19
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | وطوله@0.00 | كان@0.50 | مِيَّة@0.70 | وستة@0.97 | وأربعين@1.30 | متر.@1.84
+l7 cut 0.00s flow=raw nbad=0 pauses=0 | وفضل@0.00 | أعلى@0.62 | مبنى@0.92 | في@1.26 | الدنيا@1.34 | لحد@1.80 | ما@2.34 | اتبنت@2.60 | كنيسة@3.22 | في@3.68 | إنجلترا.@3.78
+l8 cut 0.00s flow=live nbad=0 pauses=0 | بعد@0.00 | حوالي@0.24 | تلات@0.84 | تلاف@1.21 | وتمنميت@1.58 | سنة!@2.18
+l9 cut 0.00s flow=live nbad=0 pauses=0 | تلات@0.00 | تلاف@0.22 | وتمنميت@0.54 | سنة؟!@1.06 | ده@1.56 | العمارة@1.86 | اللي@2.24 | جنبنا@2.36 | وقعت@2.70 | بعد@3.02 | عشرين@3.20 | سنة!@3.46
+l10 cut 0.41s flow=live nbad=0 pauses=0 | وجواه@0.00 | ممر@0.52 | عالي@0.82 | اسمه@1.12 | البهو@1.38 | الكبير@1.68 | طوله@2.18 | حوالي@2.69 | سبعة@3.17 | وأربعين@3.42 | متر.@3.83
+l11 cut 0.00s flow=live nbad=0 pauses=0 | سبعة@0.00 | وأربعين@0.20 | متر؟!@0.64 | ده@1.32 | أطول@1.48 | من@1.68 | شارعنا!@1.82
+l12 cut 0.18s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.57 | وسبعتاشر@0.89 | لقوا@1.41 | جواه@2.11 | فراغ@2.55 | كبير@2.83 | محدش@3.19 | يعرف@3.65 | إيه@3.91 | هو.@4.07
+l13 cut 0.27s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.43 | وتلاتة@0.60 | وعشرين@0.81 | أكدوا@1.05 | إن@2.46 | في@2.62 | ممر@2.78 | مستخبي@3.12 | ورا@3.78 | الواجهة@4.12 | الشمالية.@4.62
+l14 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الهرم@0.46 | لسه@0.74 | مخبي@1.02 | أسرار.@1.48
