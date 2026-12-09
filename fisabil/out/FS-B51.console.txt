@@ -1,15 +1,16 @@
   [FS-B51] line 1: slip-prone word 'بتطول' (failed 63% of 51 takes) - consider rewording
   [FS-B51] line 3: slip-prone word 'مستحيل' (failed 62% of 42 takes) - consider rewording
 [FS-B51] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24446.16it/s]
-[FS-B51] re-voicing only lines [2, 3, 5]
-  $ fisabil_vo.py FS-B51 8 2,3,5
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51796.61it/s]
+   line 5: not heard ['خبر']
+[FS-B51] re-voicing only lines [5]
+  $ fisabil_vo.py FS-B51 8 5
    line 0 E: vowels OK | words 0.029 | lively 19.1 | 2.45s
    line 1 P: vowels OK | words 0.175 | lively 35.8 | 3.51s
    line 2 P: vowels OK | words 0.038 | lively 14.3 | 4.6s
    line 3 E: vowels OK | words 0.0 | lively 19.5 | 2.12s
    line 4 P: vowels OK | words 0.0 | lively 20.1 | 3.03s
-   line 5 E: vowels [[2, 'الحَاجِب', ['I->A (unclear)']], [-1, 'voice', ["voice drift 0.17-0.52 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.85-2.02 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.065 | lively 13.0 | 2.16s
+   line 5 E: vowels [[3, 'أَحْسَن', ['dropped A']]] | words 0.0 | lively 24.5 | 1.9s
 [FS-B51] lines [5] not clean yet -> another round
   $ fisabil_vo.py FS-B51 8 5
    line 0 E: vowels OK | words 0.029 | lively 19.1 | 2.45s
@@ -17,14 +18,10 @@
    line 2 P: vowels OK | words 0.038 | lively 14.3 | 4.6s
    line 3 E: vowels OK | words 0.0 | lively 19.5 | 2.12s
    line 4 P: vowels OK | words 0.0 | lively 20.1 | 3.03s
-   line 5 E: vowels [[4, 'طَوِيل', ['extra vowel A']]] | words 0.065 | lively 27.8 | 2.15s
-[FS-B51] lines [5] not clean yet -> another round
-  $ fisabil_vo.py FS-B51 8 5
-   line 0 E: vowels OK | words 0.029 | lively 19.1 | 2.45s
-   line 1 P: vowels OK | words 0.175 | lively 35.8 | 3.51s
-   line 2 P: vowels OK | words 0.038 | lively 14.3 | 4.6s
-   line 3 E: vowels OK | words 0.0 | lively 19.5 | 2.12s
-   line 4 P: vowels OK | words 0.0 | lively 20.1 | 3.03s
-   line 5 E: vowels [[1, 'خَبَر', ['dropped A*']], [2, 'الحَاجِب', ['I->A (unclear)', 'article l not said (ال dropped)']]] | words 0.29 | lively 25.2 | 2.14s
-[FS-B51] lines [5] not clean yet -> stop
-[FS-B51] lines [5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B51 fix
+   line 5 E: vowels OK | words 0.0 | lively 17.1 | 1.96s
+  $ fs_words.py FS-B51
+  $ fs_story.py FS-B51 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B51/FS-B51.mp4
+  $ fs_story.py FS-B51 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B51/cover.png
+  $ fs_story.py FS-B51 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B51/qa_sheet.png
+[FS-B51] QA: 19.1s, -14.6 LUFS
+[FS-B51] done in 27.9 min

@@ -423,3 +423,48 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: الحاجة بيبقى طويل زي شعري
       phones: j a x ɑ b r e ħ a ɡ a b j iː p a t a iː l z a j ʃ aː r iː
 TOTAL dur 17.85 s | lines with vowel issues: 1 | worst whisper 0.29
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15326.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13013.14it/s]
+[5] E/Mariam: يا سلام… كده أحسن بكتير!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40167.70it/s]
+     take 1: bad=2 [('أَحْسَن', ['dropped A']), ('voice', ["voice drift 0.16-0.95 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=30.3
+     take 2: bad=3 [('كِدَه', ['dropped A']), ('أَحْسَن', ['extra vowel A where the script has a sukun']), ('voice', ["voice drift 0.27-0.62 s at 109 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.464 unheard=['سلام'] lively=23.8
+     take 3: bad=1 [('أَحْسَن', ['dropped A'])] whisper=0.000 unheard=[] lively=24.5
+     take 4: bad=2 [('كِدَه', ['A->U']), ('voice', ["voice drift 0.16-0.57 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.4
+     take 5: bad=2 [('كِدَه', ['dropped A']), ('أَحْسَن', ['extra vowel A where the script has a sukun'])] whisper=0.136 unheard=[] lively=23.4
+     take 6: bad=3 [('كِدَه', ['dropped I']), ('أَحْسَن', ['dropped A']), ('voice', ["voice drift 0.20-0.58 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=19.8
+     take 7: bad=2 [('كِدَه', ['dropped I']), ('voice', ["voice drift 0.17-1.00 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.464 unheard=['سلام'] lively=29.9
+     take 8: bad=1 [('أَحْسَن', ['dropped A'])] whisper=0.000 unheard=[] lively=17.5
+   => BEST bad=1 [(3, 'أَحْسَن', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَا سَلَام، كده أحسن بكتير!
+      heard: يا سلام كده أحسن بكتير
+      phones: j a s ɛ l eː m k ə d a s a n b i k t iː r
+TOTAL dur 17.61 s | lines with vowel issues: 1 | worst whisper 0.175
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13732.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13419.21it/s]
+[5] E/Mariam: يا سلام… كده أحسن بكتير!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50037.56it/s]
+     take 1: bad=2 [('كِدَه', ['A->U']), ('أَحْسَن', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=17.3
+     take 2: bad=2 [('سَلَام', ['extra vowel A']), ('أَحْسَن', ['dropped A'])] whisper=0.091 unheard=[] lively=29.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=17.1
+     take 4: bad=1 [('voice', ["voice drift 0.21-0.60 s at 98 Hz = 0.48x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=27.4
+     take 5: bad=1 [('voice', ["voice drift 0.17-0.98 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.464 unheard=['سلام'] lively=24.5
+     take 6: bad=2 [('أَحْسَن', ['dropped A']), ('voice', ["voice drift 0.21-0.88 s at 105 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.3
+     take 7: bad=1 [('كِدَه', ['dropped A'])] whisper=0.000 unheard=[] lively=13.7
+     take 8: bad=2 [('كِدَه', ['dropped I', 'A->O']), ('أَحْسَن', ['dropped A'])] whisper=0.000 unheard=[] lively=25.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يا سلام، كده أَحْسَن بكتير!
+      heard: يا سلام كده أحسن بكتير
+      phones: j a s a l eː m k ə d a a s a n b i k t iː r
+TOTAL dur 17.67 s | lines with vowel issues: 0 | worst whisper 0.175
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32372.53it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ليه@0.00 | شَعْري@0.26 | بيطول@0.44 | وحواجبي@0.84 | واقفة@1.44 | مكانها؟@1.78
+l1 cut 0.43s flow=live nbad=0 pauses=0 | كل@0.00 | شعرة@0.21 | ليها@0.53 | ميعاد@0.75 | بتطول@1.23 | فيه@1.72 | وبعدين@1.92 | بتقع.@2.28
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | شعرة@0.00 | الراس@0.60 | عمرها@0.94 | سنين@1.28 | لكن@1.66 | شعرة@1.98 | الحاجب@2.48 | عمرها@2.94 | شهرين@3.36 | بس!@3.80
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | مستحيل@0.44 | الحاجب@0.90 | يبقى@1.28 | ضفيرة؟@1.52
+l4 cut 0.25s flow=live nbad=0 pauses=0 | ودي@0.00 | حاجة@0.22 | حلوة@0.46 | وإلا@0.71 | كنا@1.21 | هنقصها@1.47 | كل@1.95 | يوم!@2.19
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | سلام@0.16 | كده@0.50 | أحسن@0.92 | بكتير!@1.26
+[FS/FS-B51] 19.14s 1148 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B51/FS-B51.mp4
