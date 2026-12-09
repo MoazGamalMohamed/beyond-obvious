@@ -174,4 +174,7 @@ ERRORS = [
     ("2026-12-08", "B48 L0 (voice drift on يا خبر, هتسكن U->e, في I->U) and L1 (soft ج in جسمِك) failed every take",
      "reworded: «يا خبر… بَلَعْت اللبانة! يعني هتخرج بعد سبع سنين؟», «دي إشاعة… بطنِك مش بيهضمها، بس بيطلعها برا.» (his words)",
      "eps/FS_B48"),
+    ("2026-12-09", "A45 L2 (بيعصر dropped i, الكربون il- dropped), A47 L4 (5 s line: من/النص/ولو/للحرف slips) and A51 L3 "
+     "(voice drift, السبورة shadda not held) failed every CPU take", "reworded: «هناك ضغط رهيب… بيخلي الكربون ألماظ!», «لو "
+     "مشيتي للحرف… هتحسي إنك طالعة جبل!», «نملة؟! يعني هقرا الكتاب من البيت اللي جنبنا؟» (his words)", "eps/FS_A45, A47, A51"),
 ]
