@@ -152,13 +152,15 @@ def current(base, cx, cy, rw, rh, t, flow=1.0):
 
 
 # ---------- kinetic text / pills ----------
-def kinetic(base, txt, cy, t, t0, px=100, color=PAPER, weight="Black", hold=99, accent=None):
+def kinetic(base, txt, cy, t, t0, px=100, color=PAPER, weight="Black", hold=99, accent=None, maxw=0.86):
     p = seg(t, t0, t0 + 0.42)
     if p <= 0: return base
     sc = back(p) if p < 1 else 1.0
     al = int(255 * smooth(seg(t, t0, t0 + 0.18)))
     if t > t0 + hold: al = int(al * clamp(1 - (t - t0 - hold) / 0.3))
     if al <= 0: return base
+    bw = ar_w(txt, font(px, weight))                       # fit base size to the frame width (never clip)
+    if bw > maxw * W: px = px * (maxw * W) / bw
     f = font(px * (0.55 + 0.45 * sc), weight)
     lay = layer(); d = ImageDraw.Draw(lay)
     ar(d, (W // 2 + 3, cy + 4), txt, f, (0, 0, 0), "mm", int(al * 0.7))
@@ -195,10 +197,10 @@ def sc_hook(t, dur):
         base = bolt(base, W // 2 - 20, int(H * 0.04), W // 2 - 20, int(H * 0.40), 3, clamp(1 - (t - strike) / 0.45), 12)
     if flash > 0:
         base = Image.alpha_composite(base.convert("RGBA"), Image.new("RGBA", (W, H), (226, 240, 255, int(210 * flash))))
-    base = scrim(base, 0.60, 1.0, 215)
-    base = kinetic(base, "صاعقة ضربت العربية", int(H * 0.73), t, 0.5, 104, hold=1.1, accent=PAPER + (255,))
-    base = kinetic(base, "واللي جوّه؟ مبسوط!", int(H * 0.73), t, 1.3, 104, accent=GREEN + (255,))
-    base = kinetic(base, "ليه؟", int(H * 0.73) + 160, t, 1.8, 120, accent=GOLD + (255,))
+    base = scrim(base, 0.58, 1.0, 215)
+    base = kinetic(base, "صاعقة ضربت العربية", int(H * 0.70), t, 0.45, 104, hold=0.85, accent=PAPER + (255,))
+    base = kinetic(base, "واللي جوّه؟ مبسوط!", int(H * 0.70), t, 1.65, 104, hold=0.95, accent=GREEN + (255,))
+    base = kinetic(base, "ليه؟", int(H * 0.70) + 165, t, 2.45, 120, accent=GOLD + (255,))
     return out_rgb(base, shake(int(16 * flash)))
 
 
@@ -278,15 +280,19 @@ def sc_useful(t, dur):
     rows = [("✓", "اقفل الشبابيك واقعد جوّه", GREEN, 0.3),
             ("✓", "سيب إيدك بعيد عن المعدن", GREEN, 0.75),
             ("✕", "عربية مكشوفة أو موتوسيكل = مفيش حماية", RED, 1.25)]
-    for mk, txt, col, t0 in rows:
+    mx = int(W * 0.84); tr = int(W * 0.77); mr = int(W * 0.037)   # marker centre, text right edge, marker radius
+    for i, (mk, txt, col, t0) in enumerate(rows):
         al = int(255 * smooth(seg(t, t0, t0 + 0.3)))
         if al <= 0: continue
-        i = rows.index((mk, txt, col, t0)); y = int(H * 0.52) + i * 150
+        y = int(H * 0.52) + i * int(H * 0.082)
         dx = int(70 * (1 - ease_out(seg(t, t0, t0 + 0.4))))
+        fpx = 48
+        while ar_w(txt, font(fpx, "Bold")) > tr - int(W * 0.05) and fpx > 30:
+            fpx -= 2
         lay = layer(); d = ImageDraw.Draw(lay)
-        d.ellipse([W // 2 + 350 - 40, y - 40, W // 2 + 350 + 40, y + 40], fill=col + (int(al * 0.95),))
-        ar(d, (W // 2 + 350, y - 2), mk, font(48, "Black"), (10, 12, 20), "mm", al)
-        ar(d, (W // 2 + 288 - dx, y), txt, font(48, "Bold"), PAPER, "rm", al)
+        d.ellipse([mx - mr, y - mr, mx + mr, y + mr], fill=col + (int(al * 0.95),))
+        ar(d, (mx, y - 2), mk, font(int(mr * 1.1), "Black"), (10, 12, 20), "mm", al)
+        ar(d, (tr - dx, y), txt, font(fpx, "Bold"), PAPER, "rm", al)
         base = Image.alpha_composite(base.convert("RGBA"), lay)
     return out_rgb(base)
 
@@ -301,7 +307,7 @@ def sc_outro(t, dur):
     return out_rgb(base)
 
 
-SCENES = [(sc_hook, 3.1), (sc_calm, 3.0), (sc_danger, 3.0), (sc_myth, 3.2),
+SCENES = [(sc_hook, 3.6), (sc_calm, 3.0), (sc_danger, 3.0), (sc_myth, 3.3),
           (sc_reveal, 4.6), (sc_physics, 3.8), (sc_useful, 4.4), (sc_outro, 3.6)]
 CF = 6
 
