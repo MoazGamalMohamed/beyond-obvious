@@ -1,33 +1,18 @@
   [FS-F0100] line 7: slip-prone word 'الأول' (failed 78% of 60 takes) - consider rewording
 [FS-F0100] check OK (8 lines)
-  $ fisabil_vo.py FS-F0100 8
-   line 0 E: vowels OK | words 0.037 | lively 20.3 | 2.08s
-   line 1 E: vowels OK | words 0.036 | lively 20.8 | 2.1s
-   line 2 P: vowels OK | words 0.0 | lively 14.1 | 2.76s
-   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.54s
-   line 4 E: vowels OK | words 0.0 | lively 25.8 | 1.9s
-   line 5 P: vowels OK | words 0.42 | lively 13.2 | 3.2s
-   line 6 P: vowels OK | words 0.21 | lively 16.3 | 5.03s
-   line 7 E: vowels OK | words 0.0 | lively 30.0 | 2.01s
-[FS-F0100] lines [5, 6] not clean yet -> another round
-  $ fisabil_vo.py FS-F0100 8 5,6
-   line 0 E: vowels OK | words 0.037 | lively 20.3 | 2.08s
-   line 1 E: vowels OK | words 0.036 | lively 20.8 | 2.1s
-   line 2 P: vowels OK | words 0.0 | lively 14.1 | 2.76s
-   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.54s
-   line 4 E: vowels OK | words 0.0 | lively 25.8 | 1.9s
-   line 5 P: vowels OK | words 0.42 | lively 14.0 | 3.2s
-   line 6 P: vowels OK | words 0.21 | lively 15.9 | 5.23s
-   line 7 E: vowels OK | words 0.0 | lively 30.0 | 2.01s
-[FS-F0100] lines [5, 6] not clean yet -> another round
-  $ fisabil_vo.py FS-F0100 8 5,6
-   line 0 E: vowels OK | words 0.037 | lively 20.3 | 2.08s
-   line 1 E: vowels OK | words 0.036 | lively 20.8 | 2.1s
-   line 2 P: vowels OK | words 0.0 | lively 14.1 | 2.76s
-   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.54s
-   line 4 E: vowels OK | words 0.0 | lively 25.8 | 1.9s
-   line 5 P: vowels OK | words 0.42 | lively 13.0 | 3.16s
-   line 6 P: vowels OK | words 0.21 | lively 15.1 | 5.01s
-   line 7 E: vowels OK | words 0.0 | lively 30.0 | 2.01s
-[FS-F0100] lines [5, 6] not clean yet -> stop
-[FS-F0100] lines [5, 6] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0100 fix
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27820.30it/s]
+   rescore line 5 words: 0.42 -> 0.0
+   rescore line 6 words: 0.21 -> 0.0
+  $ fs_words.py FS-F0100
+[FS-F0100] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0100 8 2
+   line 0 E: vowels OK | words 0.037 | lively 20.3 | 1.97s
+   line 1 E: vowels OK | words 0.036 | lively 20.8 | 1.9s
+   line 2 P: vowels OK | words 0.0 | lively 15.2 | 2.74s
+   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.05s
+   line 4 E: vowels OK | words 0.0 | lively 25.8 | 1.89s
+   line 5 P: vowels OK | words 0.0 | lively 13.0 | 2.89s
+   line 6 P: vowels OK | words 0.0 | lively 15.1 | 4.56s
+   line 7 E: vowels OK | words 0.0 | lively 30.0 | 1.83s
+  $ fs_words.py FS-F0100
+[FS-F0100] voice verified (all lines pass the gate) in 24.9 min

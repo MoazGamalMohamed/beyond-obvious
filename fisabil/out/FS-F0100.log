@@ -151,3 +151,39 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: والهرم ده فضل أعلى مبنى في الدنيا حوالي 3800 سنة
       phones: w u a l h a r o m d a f u d a l aː l a m ɛ b n a f i d d u n i a h a w e l i t e l ɛ t e l e f uː t u m n u m iː ts a n e
 TOTAL dur 23.56 s | lines with vowel issues: 0 | worst whisper 0.42
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24767.90it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هو@0.00 | الهرم@0.23 | ده@0.67 | اتبنى@0.89 | إزاي@1.21 | أصلًا؟@1.45
+l1 cut 0.00s flow=live nbad=0 pauses=0 | أكيد@0.00 | فضائيين@0.28 | نزلوا@0.80 | بنوه@1.08 | في@1.32 | ليلة!@1.40
+l2 cut 0.00s flow=live nbad=1 pauses=0 | لأ@0.00 | خالص@0.18 | ده@0.73 | اتبنى@0.99 | بإيدين@1.39 | مصريين.@1.69
+l3 cut 0.29s flow=live nbad=0 pauses=0 | وعندنا@0.00 | دليل@0.50 | مكتوب@0.80 | بإيد@1.28 | واحد@1.91 | من@2.41 | اللي@2.59 | نقلوا@2.85 | الحجر@3.23 | بنَفْسُه.@3.53
+l4 cut 0.00s flow=live nbad=0 pauses=0 | مكتوب؟!@0.00 | من@0.63 | أربع@0.85 | تلاف@1.05 | سنة؟@1.25
+l5 cut 0.08s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.43 | حوالي@0.67 | أربع@1.23 | تلاف@1.57 | وخمسميت@1.92 | سنة.@2.47
+l6 cut 0.28s flow=gentle nbad=0 pauses=0 | والهرم@0.00 | ده@0.54 | فضل@0.80 | أعلى@1.08 | مبنى@1.48 | في@1.80 | الدنيا@1.88 | حوالي@2.36 | تلات@2.82 | تلاف@3.16 | وتمنميت@3.50 | سنة.@4.04
+l7 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | احكيلي@0.16 | الحكاية@0.52 | من@0.96 | الأول!@1.14
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8001.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7210.85it/s]
+[2] P/Mohammed: لأ خالص… ده اتبنى بإيدين مصريين.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27292.59it/s]
+     take 1: bad=2 [('بِإِيدِين', ['dropped I']), ('مَصْرِيِّين', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.034 unheard=[] lively=15.5
+     take 2: bad=1 [('مَصْرِيِّين', ['said light (1.19 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.034 unheard=[] lively=13.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=15.2
+     take 4: bad=0 [] whisper=0.247 unheard=[] lively=13.8
+     take 5: bad=1 [('خَالِص', ['A->U'])] whisper=0.069 unheard=[] lively=13.1
+     take 6: bad=1 [('مَصْرِيِّين', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.426 unheard=['اتبني'] lively=13.4
+     take 7: bad=1 [('مَصْرِيِّين', ['A->U'])] whisper=0.103 unheard=[] lively=13.9
+     take 8: bad=4 [('خَالِص', ['I->U (unclear)']), ('دَه', ['dropped A']), ('بِإِيدِين', ['dropped I']), ('مَصْرِيِّين', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.282 unheard=[] lively=12.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لَأ خَالِص، دَه اِتْبَنَى بِإِيدِين مَصْرِيِّين.
+      heard: لا خالص ده اتبنى بايدين مصريين
+      phones: n a x ɔ l s d aː i d b a n a d i i d iː n m a s r i j iː n
+TOTAL dur 21.83 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33497.55it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هو@0.00 | الهرم@0.23 | ده@0.67 | اتبنى@0.89 | إزاي@1.21 | أصلًا؟@1.45
+l1 cut 0.00s flow=live nbad=0 pauses=0 | أكيد@0.00 | فضائيين@0.28 | نزلوا@0.80 | بنوه@1.08 | في@1.32 | ليلة!@1.40
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | لأ@0.00 | خالص@0.28 | ده@0.77 | اتبنى@1.15 | بإيدين@1.67 | مصريين.@1.99
+l3 cut 0.29s flow=live nbad=0 pauses=0 | وعندنا@0.00 | دليل@0.50 | مكتوب@0.80 | بإيد@1.28 | واحد@1.91 | من@2.41 | اللي@2.59 | نقلوا@2.85 | الحجر@3.23 | بنَفْسُه.@3.53
+l4 cut 0.00s flow=live nbad=0 pauses=0 | مكتوب؟!@0.00 | من@0.63 | أربع@0.85 | تلاف@1.05 | سنة؟@1.25
+l5 cut 0.08s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.43 | حوالي@0.67 | أربع@1.23 | تلاف@1.57 | وخمسميت@1.92 | سنة.@2.47
+l6 cut 0.28s flow=gentle nbad=0 pauses=0 | والهرم@0.00 | ده@0.54 | فضل@0.80 | أعلى@1.08 | مبنى@1.48 | في@1.80 | الدنيا@1.88 | حوالي@2.36 | تلات@2.82 | تلاف@3.16 | وتمنميت@3.50 | سنة.@4.04
+l7 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | احكيلي@0.16 | الحكاية@0.52 | من@0.96 | الأول!@1.14
