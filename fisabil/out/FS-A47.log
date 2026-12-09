@@ -350,3 +350,30 @@ l2 cut 0.34s flow=live nbad=0 pauses=0 | فالبحار@0.00 | كلها@0.62 | �
 l3 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | على@0.52 | الحرف@0.66 | مفيش@1.02 | هوا؟@1.44
 l4 cut 0.36s flow=tight nbad=1 pauses=0 | ولو@0.00 | مشيتي@0.26 | من@0.60 | النص@0.80 | للحرف@1.14 | هتحسي@1.72 | إنك@2.50 | طالعة@2.88 | أعلى@3.18 | جبل@3.54 | في@3.78 | الدنيا!@3.90
 l5 cut 0.15s flow=tight nbad=0 pauses=0 | خلاص@0.00 | أنا@0.38 | قاعدة@0.69 | في@0.97 | النص@1.01 | جنب@1.21 | البحر!@1.43
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7921.42it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6956.19it/s]
+[4] P/Mohammed: لو مشيتي للحرف… هتحسي إنك طالعة جبل!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34797.97it/s]
+     take 1: bad=2 [('لَو', ['dropped A']), ('مِشِيتِي', ['dropped I'])] whisper=0.136 unheard=[] lively=13.9
+     take 2: bad=3 [('لَو', ['dropped A']), ('مِشِيتِي', ['dropped I']), ('جَبَل', ['dropped A'])] whisper=0.302 unheard=['مشيتي'] lively=16.1
+     take 3: bad=1 [('لَو', ['dropped A'])] whisper=0.030 unheard=[] lively=18.1
+     take 4: bad=2 [('لَو', ['dropped A']), ('مِشِيتِي', ['dropped I'])] whisper=0.136 unheard=[] lively=13.7
+     take 5: bad=2 [('لَو', ['dropped A']), ('مِشِيتِي', ['dropped I'])] whisper=0.166 unheard=[] lively=15.2
+     take 6: bad=0 [] whisper=0.136 unheard=[] lively=16.5
+     take 7: bad=1 [('مِشِيتِي', ['dropped I'])] whisper=0.166 unheard=[] lively=14.4
+     take 8: bad=1 [('مِشِيتِي', ['dropped I'])] whisper=0.136 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.136 (8 takes)
+      say: لَو مِشِيتِي للحرف، هَتْحِسِّي إِنَّك طالعة جبل!
+      heard: لو مشيتي للحرف هتحسي إنك طلع جبل
+      phones: l aʊ m i ʃ iː t i l ə l h a r f h a t h eː s i ɪ n n a k t ɔ l h a ɡ a b ə l
+TOTAL dur 15.98 s | lines with vowel issues: 0 | worst whisper 0.136
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26786.54it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | لو@0.00 | الأرض@0.18 | كانت@0.48 | مكعب@0.74 | أنا@1.22 | هقعد@1.50 | على@1.84 | الحرف!@1.92
+l1 cut 0.00s flow=live nbad=0 pauses=0 | الجاذبية@0.00 | هتشد@0.58 | كل@0.96 | حاجة@1.14 | في@1.56 | نص@1.66 | كل@1.88 | وش.@2.12
+l2 cut 0.34s flow=live nbad=0 pauses=0 | فالبحار@0.00 | كلها@0.62 | هتتلم@1.10 | في@1.65 | النص@1.79 | والحروف@2.13 | هتكون@2.78 | برا@3.16 | الهوا!@3.46
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | على@0.52 | الحرف@0.66 | مفيش@1.02 | هوا؟@1.46
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | لو@0.00 | مشيتي@0.34 | للحرف@0.76 | هتحسي@1.26 | إنك@1.84 | طالعة@2.10 | جبل!@2.44
+l5 cut 0.15s flow=tight nbad=0 pauses=0 | خلاص@0.00 | أنا@0.38 | قاعدة@0.69 | في@0.97 | النص@1.01 | جنب@1.21 | البحر!@1.43
+[FS/FS-A47] 18.64s 1118 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A47/FS-A47.mp4
