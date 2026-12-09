@@ -567,56 +567,95 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       phones: l a d a a l ħ h u t l ʔ a z ɹ ʔ w u l i s aː ʃ
 TOTAL dur 18.46 s | lines with vowel issues: 1 | worst whisper 0.21
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13454.03it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11466.62it/s]
-[1] P/Mohammed: لأ… ده الحوت الأزرق، ولسه عايش!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36333.61it/s]
-     take 1: bad=2 [('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
-     take 2: bad=3 [('الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.254 unheard=['عايش'] lively=14.0
-     take 3: bad=3 [('الأَزْرَق', ['dropped A*']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=11.1
-     take 4: bad=5 [('لَأ', ['dropped A']), ('الحُوت', ['article l not said (ال dropped)']), ('الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=29.3
-     take 5: bad=3 [('الأَزْرَق', ['article il- not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=13.2
-     take 6: bad=2 [('الأَزْرَق', ['article il- not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=13.4
-     take 7: bad=2 [('الأَزْرَق', ['article l not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.214 unheard=[] lively=13.1
-     take 8: bad=2 [('الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']), ('وِلِسَّه', ['extra vowel I'])] whisper=0.036 unheard=[] lively=14.5
-   => BEST bad=2 [(3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']), (4, 'وِلِسَّه', ['extra vowel I'])] whisper=0.036 (8 takes)  <-- CHECK
-      say: لأ، دَه الحوت الأَزْرَء، وِلِسَّه عايش!
-      heard: لا ده الحوت الأزرق ولسس عايش
-      phones: l a d a l h u t l ʔ a z r uː l i s i s s a h a iː ʃ
-TOTAL dur 18.39 s | lines with vowel issues: 1 | worst whisper 0.12
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5034.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5387.79it/s]
+[1] P/Mohammed: لأ… ده الحوت… ولسه موجود في البحر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12964.45it/s]
+     take 1: bad=1 [('مَوْجُود', ['dropped A'])] whisper=0.000 unheard=[] lively=15.1
+     take 2: bad=2 [('مَوْجُود', ['dropped A']), ('البَحْر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.2
+     take 3: bad=1 [('مَوْجُود', ['dropped A'])] whisper=0.000 unheard=[] lively=16.1
+     take 4: bad=1 [('مَوْجُود', ['A->O'])] whisper=0.000 unheard=[] lively=16.1
+     take 5: bad=2 [('الحُوت', ['article l not said (ال dropped)']), ('البَحْر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.7
+     take 6: bad=1 [('مَوْجُود', ['dropped A'])] whisper=0.000 unheard=[] lively=16.6
+     take 7: bad=1 [('مَوْجُود', ['dropped A'])] whisper=0.000 unheard=[] lively=12.6
+     take 8: bad=1 [('مَوْجُود', ['dropped A'])] whisper=0.000 unheard=[] lively=15.8
+   => BEST bad=1 [(4, 'مَوْجُود', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَأ، ده الحوت، وِلِسَّه مَوْجُود في البَحْر!
+      heard: لا ده الحوت ولسه موجود في البحر
+      phones: l a d a l h uː t w u l ɪ s s ə m oː ɡ uː t f i l b a r
+TOTAL dur 18.67 s | lines with vowel issues: 1 | worst whisper 0.12
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14387.98it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12086.14it/s]
-[1] P/Mohammed: لأ… ده الحوت الأزرق، ولسه عايش!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30626.96it/s]
-     take 1: bad=2 [('الحُوت', ['article l not said (ال dropped)']), ('الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.036 unheard=[] lively=17.1
-     take 2: bad=4 [('لَأ', ['dropped A']), ('الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.210 unheard=['الحوت'] lively=13.5
-     take 3: bad=2 [('الحُوت', ['article l not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.143 unheard=[] lively=13.7
-     take 4: bad=3 [('لَأ', ['dropped A']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=27.9
-     take 5: bad=3 [('الأَزْرَق', ['dropped A*']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=12.6
-     take 6: bad=4 [('الحُوت', ['article l not said (ال dropped)']), ('الأَزْرَق', ['article il- not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.036 unheard=[] lively=17.2
-     take 7: bad=3 [('الأَزْرَق', ['dropped A*']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=9.0
-     take 8: bad=3 [('الأَزْرَق', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=12.7
-   => BEST bad=2 [(2, 'الحُوت', ['article l not said (ال dropped)']), (3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.036 (8 takes)  <-- CHECK
-      say: لَأ، دَه الحُوت الأَزْرَق، وِلِسَّه عَايِش!
-      heard: لا ده الحوط الأزرق ولسه عايش
-      phones: l a d a n ħ uː t n ʔ a z ɹ w u l i s s a h a iː ʃ
-TOTAL dur 18.46 s | lines with vowel issues: 1 | worst whisper 0.12
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5255.91it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 487/527 [00:00<00:00, 4868.89it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5170.49it/s]
+[1] P/Mohammed: لأ… ده الحوت… ولسه موجود في البحر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19726.95it/s]
+     take 1: bad=2 [('الحُوت', ['article l not said (ال dropped)']), ('مَوْجُود', ['dropped A', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=15.3
+     take 2: bad=2 [('مَوْجُود', ['dropped A']), ('فِي', ['I->U'])] whisper=0.140 unheard=[] lively=13.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+     take 4: bad=2 [('دَه', ['dropped A']), ('مَوْجُود', ['dropped A'])] whisper=0.097 unheard=[] lively=11.1
+     take 5: bad=1 [('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=13.5
+     take 6: bad=1 [('مَوْجُود', ['dropped A'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=1 [('مَوْجُود', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=15.3
+     take 8: bad=2 [('الحُوت', ['article l not said (ال dropped)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=18.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لَأ، دَه الحوت، ولسه موجود فِي البحر!
+      heard: لا ده الحوت ولسه موجود في البحر
+      phones: l a d a l ħ uː t w l i s s m a ɡ uː t f l b a χ
+TOTAL dur 18.68 s | lines with vowel issues: 0 | worst whisper 0.12
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26052.72it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أكبر@0.00 | حاجة@0.33 | عاشت@0.59 | على@0.89 | الأرض@1.03 | أكيد@1.40 | ديناصور!@1.76
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | لأ@0.00 | ده@0.26 | الحوت@0.61 | ولسه@1.05 | موجود@1.57 | في@1.99 | البحر!@2.09
+l2 cut 0.10s flow=live nbad=0 pauses=0 | أطول@0.00 | من@0.37 | أتوبيسين@0.51 | ورا@1.05 | بعض@1.35 | وأتقل@1.65 | من@2.29 | أي@2.45 | ديناصور@2.79 | اتعرف.@3.21
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وقلبه؟@0.20 | أكيد@0.75 | زي@1.23 | البيت!@1.41
+l4 cut 0.25s flow=live nbad=0 pauses=0 | قلبه@0.00 | وزن@0.29 | موتوسيكل@0.61 | وساعات@1.27 | بيدق@1.90 | اتنين@2.16 | بس@2.66 | في@2.98 | الدقيقة!@3.12
+l5 cut 0.00s flow=live nbad=1 pauses=0 | مرتين@0.00 | بس؟!@0.41 | قلبي@0.91 | بيدق@1.25 | أسرع@1.45 | من@1.69 | كده@1.81 | وأنا@2.01 | نايمة!@2.19
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14086.32it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11742.07it/s]
-[1] P/Mohammed: لأ… ده الحوت الأزرق، ولسه عايش!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28996.51it/s]
-     take 1: bad=2 [('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=13.5
-     take 2: bad=3 [('الحُوت', ['article l not said (ال dropped)']), ('الأَزْرَق', ['dropped A*']), ('عَايِش', ['dropped A'])] whisper=0.210 unheard=['الحوت'] lively=14.0
-     take 3: bad=4 [('دَه', ['dropped A']), ('الحُوت', ['dropped U', 'article l not said (ال dropped)']), ('الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.254 unheard=['الحوت'] lively=18.8
-     take 4: bad=3 [('الأَزْرَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.036 unheard=[] lively=14.2
-     take 5: bad=4 [('لَأ', ['dropped A']), ('الحُوت', ['article l not said (ال dropped)']), ('الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('وِلِسَّه', ['dropped I'])] whisper=0.000 unheard=[] lively=10.2
-     take 6: bad=5 [('دَه', ['interdental th/dh (not Egyptian)']), ('الحُوت', ['dropped U', 'article l not said (ال dropped)']), ('الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']), ('وِلِسَّه', ['dropped I']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=15.1
-     take 7: bad=3 [('الحُوت', ['article l not said (ال dropped)']), ('الأَزْرَق', ['article l not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.000 unheard=[] lively=13.5
-     take 8: bad=3 [('الحُوت', ['article l not said (ال dropped)']), ('الأَزْرَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('عَايِش', ['dropped A'])] whisper=0.036 unheard=[] lively=13.7
-   => BEST bad=2 [(3, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), (5, 'عَايِش', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: لَأ، دَه الحُوت الأَزْرَق، وِلِسَّه عَايِش!
-      heard: لا ده الحوت الأزرق ولسه عايش
-      phones: n a ʔ d a l ħ uː t ʔ a z ɹ a q w l i s s aː ʕ ʃ
-TOTAL dur 18.46 s | lines with vowel issues: 1 | worst whisper 0.12
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6039.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  91%|█████████▏| 481/527 [00:00<00:00, 4809.33it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5167.98it/s]
+[5] E/Mariam: مرتين بس؟! قلبي بيدق أسرع من كده وأنا نايمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17774.96it/s]
+     take 1: bad=1 [('بِيْدُقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.318 unheard=['مرتين'] lively=24.9
+     take 2: bad=2 [('بِيْدُقّ', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.17-0.61 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.049 unheard=[] lively=17.9
+     take 3: bad=2 [('أَسْرَع', ['dropped A*']), ('كِدَه', ['dropped I'])] whisper=0.024 unheard=[] lively=16.9
+     take 4: bad=0 [] whisper=0.123 unheard=[] lively=12.1
+     take 5: bad=2 [('بِيْدُقّ', ['extra vowel O']), ('voice', ["voice drift 0.17-0.57 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.123 unheard=[] lively=23.3
+     take 6: bad=0 [] whisper=0.049 unheard=[] lively=15.3
+   => BEST bad=0 [] whisper=0.049 (6 takes)
+      say: مَرِّتِين بَسّ؟ قلبي بيدق أَسْرَع مِن كده وأنا نَايْمَة!
+      heard: مرتين بس قلبي بيضو أسرع من كده و أنا نايمة
+      phones: m a r i t iː m b a s a l b i b iː d u ʔ a s a m i k e d a w a n a n a iː m a
+TOTAL dur 17.64 s | lines with vowel issues: 0 | worst whisper 0.12
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11932.27it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أكبر@0.00 | حاجة@0.33 | عاشت@0.59 | على@0.89 | الأرض@1.03 | أكيد@1.40 | ديناصور!@1.76
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | لأ@0.00 | ده@0.26 | الحوت@0.61 | ولسه@1.05 | موجود@1.57 | في@1.99 | البحر!@2.09
+l2 cut 0.10s flow=live nbad=0 pauses=0 | أطول@0.00 | من@0.37 | أتوبيسين@0.51 | ورا@1.05 | بعض@1.35 | وأتقل@1.65 | من@2.29 | أي@2.45 | ديناصور@2.79 | اتعرف.@3.21
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وقلبه؟@0.20 | أكيد@0.75 | زي@1.23 | البيت!@1.41
+l4 cut 0.25s flow=live nbad=0 pauses=0 | قلبه@0.00 | وزن@0.29 | موتوسيكل@0.61 | وساعات@1.27 | بيدق@1.90 | اتنين@2.16 | بس@2.66 | في@2.98 | الدقيقة!@3.12
+l5 cut 0.00s flow=live nbad=1 pauses=0 | مرتين@0.00 | بس؟!@0.36 | قلبي@0.87 | بيدق@1.29 | أسرع@1.55 | من@1.81 | كده@1.87 | وأنا@2.09 | نايمة!@2.17
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5176.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▎| 493/527 [00:00<00:00, 4920.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4971.06it/s]
+[5] E/Mariam: مرتين بس؟! قلبي بيدق أسرع من كده وأنا نايمة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26638.88it/s]
+     take 1: bad=4 [('قَلْبِي', ['MSA q (Egyptian says a glottal stop)']), ('بِيْدُقّ', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('وِأَنَا', ['dropped A']), ('نَايْمَة', ['dropped A'])] whisper=0.368 unheard=['وانا', 'نايمه'] lively=13.8
+     take 2: bad=2 [('كِدَه', ['dropped A']), ('وِأَنَا', ['dropped A'])] whisper=0.024 unheard=[] lively=15.5
+     take 3: bad=2 [('كِدَه', ['dropped A']), ('وِأَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=19.6
+     take 4: bad=0 [] whisper=0.024 unheard=[] lively=18.6
+     take 5: bad=2 [('كِدَه', ['dropped A']), ('وِأَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=19.2
+     take 6: bad=0 [] whisper=0.210 unheard=['مرتين'] lively=13.9
+     take 7: bad=2 [('بِيْدُقّ', ['dropped I']), ('voice', ["voice drift 0.20-0.73 s at 107 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.148 unheard=[] lively=21.3
+     take 8: bad=1 [('أَسْرَع', ['dropped A*'])] whisper=0.099 unheard=[] lively=22.4
+   => BEST bad=0 [] whisper=0.024 (8 takes)
+      say: مَرِّتِين بَسّ؟ قلبي بيدق أَسْرَع مِن كِدَه وأنا نايمة!
+      heard: مرتين بس قلبي بيدوق أسرع من كده وانا نايمة
+      phones: m a r r i t iː m b a s a l b i b i d u a s r a m i ŋ k e d a w a n a n a m a
+TOTAL dur 17.64 s | lines with vowel issues: 0 | worst whisper 0.12
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27914.19it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أكبر@0.00 | حاجة@0.33 | عاشت@0.59 | على@0.89 | الأرض@1.03 | أكيد@1.40 | ديناصور!@1.76
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | لأ@0.00 | ده@0.26 | الحوت@0.61 | ولسه@1.05 | موجود@1.57 | في@1.99 | البحر!@2.09
+l2 cut 0.10s flow=live nbad=0 pauses=0 | أطول@0.00 | من@0.37 | أتوبيسين@0.51 | ورا@1.05 | بعض@1.35 | وأتقل@1.65 | من@2.29 | أي@2.45 | ديناصور@2.79 | اتعرف.@3.21
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | وقلبه؟@0.20 | أكيد@0.75 | زي@1.23 | البيت!@1.41
+l4 cut 0.25s flow=live nbad=0 pauses=0 | قلبه@0.00 | وزن@0.29 | موتوسيكل@0.61 | وساعات@1.27 | بيدق@1.90 | اتنين@2.16 | بس@2.66 | في@2.98 | الدقيقة!@3.12
+l5 cut 0.00s flow=live nbad=0 pauses=0 | مرتين@0.00 | بس؟!@0.45 | قلبي@0.96 | بيدق@1.30 | أسرع@1.60 | من@1.88 | كده@1.98 | وأنا@2.18 | نايمة!@2.36
+[FS/FS-A36] 20.34s 1220 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A36/FS-A36.mp4

@@ -1,13 +1,13 @@
   [FS-A36] line 1: slip-prone word 'الحوت' (failed 87% of 60 takes) - consider rewording
   [FS-A36] line 2: slip-prone word 'اتعرف' (failed 75% of 12 takes) - consider rewording
 [FS-A36] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53347.28it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23552.90it/s]
    rescore line 1 words: 0.21 -> 0.182
    line 1: not heard ['الحوت']
 [FS-A36] re-voicing only lines [1]
   $ fisabil_vo.py FS-A36 8 1
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)']], [4, 'وِلِسَّه', ['extra vowel I']]] | words 0.036 | lively 14.5 | 2.53s
+   line 1 P: vowels [[4, 'مَوْجُود', ['dropped A']]] | words 0.0 | lively 16.6 | 2.81s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
@@ -15,18 +15,32 @@
 [FS-A36] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A36 8 1
    line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[2, 'الحُوت', ['article l not said (ال dropped)']], [3, 'الأَزْرَق', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']]] | words 0.036 | lively 17.1 | 2.6s
+   line 1 P: vowels OK | words 0.0 | lively 14.5 | 2.82s
    line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
    line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
    line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
    line 5 E: vowels OK | words 0.099 | lively 18.3 | 2.68s
-[FS-A36] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A36 8 1
-   line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.54s
-   line 1 P: vowels [[3, 'الأَزْرَق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']], [5, 'عَايِش', ['dropped A']]] | words 0.0 | lively 13.5 | 2.6s
-   line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.38s
-   line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.96s
-   line 4 P: vowels OK | words 0.091 | lively 23.1 | 4.3s
-   line 5 E: vowels OK | words 0.099 | lively 18.3 | 2.68s
-[FS-A36] lines [1] not clean yet -> stop
-[FS-A36] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A36 fix
+  $ fs_words.py FS-A36
+[FS-A36] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A36 8 5
+   line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.42s
+   line 1 P: vowels OK | words 0.0 | lively 14.5 | 2.59s
+   line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.09s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.99s
+   line 4 P: vowels OK | words 0.091 | lively 23.1 | 3.86s
+   line 5 E: vowels OK | words 0.049 | lively 15.3 | 2.69s
+  $ fs_words.py FS-A36
+[FS-A36] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A36 8 5
+   line 0 E: vowels OK | words 0.027 | lively 21.9 | 2.42s
+   line 1 P: vowels OK | words 0.0 | lively 14.5 | 2.59s
+   line 2 P: vowels OK | words 0.12 | lively 15.3 | 4.09s
+   line 3 E: vowels OK | words 0.0 | lively 20.3 | 1.99s
+   line 4 P: vowels OK | words 0.091 | lively 23.1 | 3.86s
+   line 5 E: vowels OK | words 0.024 | lively 18.6 | 2.69s
+  $ fs_words.py FS-A36
+  $ fs_story.py FS-A36 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A36/FS-A36.mp4
+  $ fs_story.py FS-A36 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A36/cover.png
+  $ fs_story.py FS-A36 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A36/qa_sheet.png
+[FS-A36] QA: 20.3s, -14.6 LUFS
+[FS-A36] done in 92.6 min
