@@ -1,0 +1,46 @@
+name: Fi Sabil - CINEMATIC look-test (Physics of Danger)
+
+# Builds the free-stack cinematic sample (fisabil/cine/cine_sample.py): fetch CC0/PD/CC-BY photos,
+# 2.5-D depth-parallax motion, procedural Faraday illustration, film grade, Arabic captions, CC music.
+# No paid tools, no GPU: a CPU runner. Uploads the mp4 (+ preview grid + credits) as an artifact.
+on:
+  push:
+    branches: ["claude/project-thread-1tvy7r"]
+    paths: ["fisabil/cine/**", ".github/workflows/cine_sample.yml"]
+  workflow_dispatch: {}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: System deps (ffmpeg + Arabic shaping)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0
+      - name: Python deps (CPU torch for depth)
+        run: |
+          python -m pip install --quiet --upgrade pip
+          pip install --quiet numpy pillow requests
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "transformers>=4.45" huggingface_hub
+          python -c "from PIL import features; print('raqm:', features.check('raqm'))"
+      - name: Fetch cinematic photos (CC0 / PD / CC-BY only)
+        run: python fisabil/cine/cine_sample.py fetch
+      - name: Render look-test
+        run: python fisabil/cine/cine_sample.py render cine_sample.mp4
+      - name: Preview grid
+        run: python fisabil/cine/cine_sample.py preview cine_preview.png
+      - name: Probe
+        run: ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of default=noprint_wrappers=1 cine_sample.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cine_sample
+          path: |
+            cine_sample.mp4
+            cine_preview.png
+            fisabil/cine/media/credits.json
+          if-no-files-found: error
+          retention-days: 14
