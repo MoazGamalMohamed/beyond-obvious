@@ -210,4 +210,7 @@ ERRORS = [
     ("2026-12-09", "film chunk F0104 L6 (لِلنُّصّ: I->U / extra U) and L8 (القُدَام: MSA q every take) failed every take",
      "reworded: «ولقوا إن الرمل المبلول… بيقلل الشد النص تقريبًا!», «بالظبط… والمصريين زمان رسموا ده بنَفْسُهم.» "
      "(his words)", "films/FS_F01 (c4)"),
+    ("2026-12-09", "film chunk F0108 L1 («ناس» glued to «زيي» and unheard; بمَيَّة light in 2 of 3 takes)",
+     "reworded: «لأ… كانوا ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.» (a word before ناس so it stands alone; his words)",
+     "films/FS_F01 (end)"),
 ]
