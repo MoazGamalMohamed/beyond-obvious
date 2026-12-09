@@ -1,0 +1,55 @@
+name: Fi Sabil - CINEMATIC 3D-cartoon motion graphics (Physics of Danger)
+
+# Builds the free-stack 3D-cartoon + motion-graphics look-test (fisabil/cine/mg.py):
+#   1. generate the cartoon hero stills with FLUX.1-schnell (Apache-2.0, no watermark) on the runner's fresh
+#      ZeroGPU quota (stills_cartoon.py),
+#   2. render the piece — depth-parallax camera + particle electricity + kinetic Arabic typography + film grade.
+# No paid tools. Uploads the mp4 + the stills + a preview grid as an artifact.
+on:
+  push:
+    branches: ["claude/project-thread-1tvy7r"]
+    paths: ["fisabil/cine/mg.py", "fisabil/cine/stills_cartoon.py", ".github/workflows/cine_mg.yml"]
+  workflow_dispatch:
+    inputs:
+      force_stills:
+        description: "Regenerate every cartoon still"
+        type: boolean
+        default: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: System deps (ffmpeg + Arabic shaping)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0
+      - name: Python deps
+        run: |
+          python -m pip install --quiet --upgrade pip
+          pip install --quiet numpy pillow requests gradio_client
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "transformers>=4.45" huggingface_hub
+          python -c "from PIL import features; print('raqm:', features.check('raqm'))"
+      - name: Generate cartoon stills (FLUX.1-schnell, free)
+        run: |
+          python fisabil/cine/stills_cartoon.py ${{ (inputs.force_stills && '--force') || '' }}
+          ls -la fisabil/cine/stills_cartoon/
+      - name: Render look-test
+        run: python fisabil/cine/mg.py render cine_mg.mp4
+      - name: Preview grid
+        run: python fisabil/cine/mg.py frames cine_mg_preview.png
+      - name: Probe
+        run: ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of default=noprint_wrappers=1 cine_mg.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cine_mg
+          path: |
+            cine_mg.mp4
+            cine_mg_preview.png
+            fisabil/cine/stills_cartoon/*.jpg
+          if-no-files-found: error
+          retention-days: 14
