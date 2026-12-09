@@ -152,3 +152,100 @@ l4 cut 0.37s flow=live nbad=0 pauses=0 | حرارته@0.00 | أكتر@0.38 | م�
 l5 cut 0.08s flow=live nbad=0 pauses=0 | خلاص@0.00 | أنا@0.33 | راجعة@0.65 | على@1.01 | الأرض!@1.17
 [FS/FS-A33] 20.09s 1205 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A33/FS-A33.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4931.49it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|████████  | 422/527 [00:00<00:00, 4213.25it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4725.56it/s]
+[0] E/Mariam: صباح الخير من كوكب الزُّهَرَة! مستنية الشمس تطلع من الشرق…
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21471.60it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24805.68it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('الخِير', ['interdental th/dh (not Egyptian)']), ('مِسْتَنِّيَة', ['dropped I']), ('تِطْلَع', ['I->A (unclear)']), ('الشَّرْق', ['article il- not said (ال dropped)'])] whisper=0.019 unheard=[] lively=13.5
+     take 2: bad=3 [('الزُّهَرَة', ['article il- not said (ال dropped)']), ('تِطْلَع', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.81 vs 0.95)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.92)'])] whisper=0.000 unheard=[] lively=21.1
+     take 3: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.058 unheard=[] lively=21.5
+     take 4: bad=2 [('تِطْلَع', ['I->A (unclear)']), ('الشَّرْق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.5
+     take 5: bad=3 [('الزُّهَرَة', ['article il- not said (ال dropped)']), ('تِطْلَع', ['extra vowel U']), ('voice', ["voice drift 0.28-1.61 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.66 vs 0.88)', 'third voice at 1.00 s: sounds like Hassan (the other sex) more than Mariam (0.60 vs 0.87)'])] whisper=0.019 unheard=[] lively=26.8
+     take 6: bad=3 [('تِطْلَع', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('الشَّرْق', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.22-1.50 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.89)', 'third voice at 1.00 s: sounds like Tareq (the other sex) more than Mariam (0.72 vs 0.80)', 'third voice at 2.25 s: sounds like Rana, not Mariam (0.73 vs 0.89)'])] whisper=0.000 unheard=[] lively=27.4
+     take 7: bad=1 [('تِطْلَع', ['I->U (unclear)'])] whisper=0.038 unheard=[] lively=17.2
+     take 8: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=13.7
+   => BEST bad=1 [(7, 'تِطْلَع', ['I->A (unclear)'])] whisper=0.058 (8 takes)  <-- CHECK
+      say: صباح الخير مِن كوكب الزُّهَرَة! مِسْتَنِّيَة الشمس تِطْلَع من الشرق،
+      heard: صباح الخير من كوكب الزهرة مستني الشمس اطلع من الشر
+      phones: s a b a ħ e l x ɪ r m ɪ ŋ k aʊ k ɛ b ɪ z z oː h a r a m i s t a n e ʃ e m s a t l aː m ɪ n ɪ ʃ ʃ a r
+[5] E/Mariam: خلاص… أنا راجعة على الأرض!
+     take 1: bad=2 [('عَلَى', ['dropped A']), ('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.79)'])] whisper=0.183 unheard=[] lively=25.5
+     take 2: bad=1 [('voice', ["voice drift 1.06-1.84 s at 145 Hz = 0.71x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.80)'])] whisper=0.183 unheard=[] lively=11.6
+     take 3: bad=1 [('عَلَى', ['dropped A'])] whisper=0.183 unheard=[] lively=16.1
+     take 4: bad=2 [('عَلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.76)'])] whisper=0.183 unheard=[] lively=20.7
+     take 5: bad=2 [('أَنَا', ['A->O']), ('عَلَى', ['dropped A'])] whisper=0.267 unheard=['راجعه'] lively=15.2
+     take 6: bad=1 [('عَلَى', ['dropped A'])] whisper=0.183 unheard=[] lively=18.6
+     take 7: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.80)'])] whisper=0.183 unheard=[] lively=20.9
+     take 8: bad=0 [] whisper=0.183 unheard=[] lively=16.1
+   => BEST bad=0 [] whisper=0.183 (8 takes)
+      say: خَلَاص، أَنَا رَاجْعَة عَلَى الأَرْض!
+      heard: خلاص أنا رجع على الأرض
+      phones: x a l ɔ s a n a r a ɡ aː l a l ɔ r
+TOTAL dur 17.83 s | lines with vowel issues: 1 | worst whisper 0.183
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5208.15it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 413/527 [00:00<00:00, 4122.52it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4537.73it/s]
+[0] E/Mariam: صباح الخير من كوكب الزُّهَرَة! مستنية الشمس تطلع من الشرق…
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25056.85it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 15068.07it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الزُّهَرَة', ['article il- not said (ال dropped)']), ('تِطْلَع', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=16.2
+     take 2: bad=2 [('الزُّهَرَة', ['dropped A*', 'article il- not said (ال dropped)']), ('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=16.4
+     take 3: bad=2 [('تِطْلَع', ['I->A (unclear)']), ('مِن', ['dropped I'])] whisper=0.038 unheard=[] lively=16.1
+     take 4: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.0
+     take 5: bad=0 [] whisper=0.058 unheard=[] lively=21.9
+     take 6: bad=3 [('الخِير', ['article l not said (ال dropped)']), ('تِطْلَع', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('الشَّرْق', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.2
+     take 7: bad=2 [('الزُّهَرَة', ['article il- not said (ال dropped)']), ('مِسْتَنِّيَة', ['dropped I'])] whisper=0.038 unheard=[] lively=13.7
+     take 8: bad=1 [('تِطْلَع', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.058 (8 takes)
+      say: صَبَاح الخِير مِن كوكب الزُّهَرَة! مستنية الشمس تطلع مِن الشرق،
+      heard: صباح الخير من كوكب الزهرة مستني الشمس طلع من الشر
+      phones: s ɔ b a ħ e l x iː r m ɪ ŋ k a k a b i z z u h a r a m i s t a n iː ʃ a m s e t l a m ɪ n n ɪ ʃ ʃ e r
+TOTAL dur 17.82 s | lines with vowel issues: 0 | worst whisper 0.183
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24361.10it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26231.04it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | صباح@0.00 | الخير@0.42 | من@0.70 | كوكب@0.84 | الزُّهَرَة!@1.32 | مستنية@1.95 | الشمس@2.43 | تطلع@2.75 | من@2.95 | الشرق@3.07
+l1 cut 0.26s flow=tight nbad=0 pauses=0 | هنا@0.00 | الشمس@0.20 | بتيجي@0.72 | من@1.04 | الغرب@1.16 | الكوكب@1.58 | بيلف@2.26 | بالعكس!@2.66
+l2 cut 0.27s flow=protect nbad=0 pauses=0 | وبيلف@0.00 | ببطء@0.41 | أوي@0.81 | لفته@1.05 | الواحدة@1.42 | أطول@1.78 | من@2.24 | سنته@2.40 | كلها!@2.80
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | والجو@0.18 | هناك@0.56 | عامل@0.90 | إزاي؟@1.10
+l4 cut 0.00s flow=raw nbad=0 pauses=1 | حرارته@0.00 | أكتر@0.54 | من@0.94 | ربعمية@1.10 | وستين@1.67 | درجة@2.16 | الرصاص@2.68 | بيسيح@3.48 | هناك!@3.86
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | أنا@0.53 | راجعة@0.83 | على@1.21 | الأرض!@1.39
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4798.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 400/527 [00:00<00:00, 3984.43it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4792.16it/s]
+[4] P/Mohammed: حرارته أكتر من ربعمية وستين درجة… الرصاص بيسيح هناك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24191.76it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11458.55it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=12.5
+     take 2: bad=1 [('دَرَجَة', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.131 unheard=[] lively=12.3
+     take 3: bad=1 [('دَرَجَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.2
+     take 4: bad=0 [] whisper=0.158 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.158 (4 takes)
+      say: حَرَارْتُه أَكْتَر مِن رُبْعُمِيَّة وستين دَرَجَة، الرصاص بِيْسِيح هِنَاك!
+      heard: حررت أكثر من 460 درجة الرصاص بيسيح هناك
+      phones: h a r a r t u a k t a r m i n r o b a m i j e u s e t iː n d a r o tʃ e e r r r uː s oː s b i s iː h i n e k
+TOTAL dur 18.46 s | lines with vowel issues: 0 | worst whisper 0.183
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16670.43it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28734.77it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | صباح@0.00 | الخير@0.42 | من@0.70 | كوكب@0.84 | الزُّهَرَة!@1.32 | مستنية@1.95 | الشمس@2.43 | تطلع@2.75 | من@2.95 | الشرق@3.07
+l1 cut 0.26s flow=tight nbad=0 pauses=0 | هنا@0.00 | الشمس@0.20 | بتيجي@0.72 | من@1.04 | الغرب@1.16 | الكوكب@1.58 | بيلف@2.26 | بالعكس!@2.66
+l2 cut 0.27s flow=protect nbad=0 pauses=0 | وبيلف@0.00 | ببطء@0.41 | أوي@0.81 | لفته@1.05 | الواحدة@1.42 | أطول@1.78 | من@2.24 | سنته@2.40 | كلها!@2.80
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | والجو@0.18 | هناك@0.56 | عامل@0.90 | إزاي؟@1.10
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | حرارته@0.00 | أكتر@0.40 | من@0.76 | ربعمية@1.02 | وستين@1.54 | درجة@1.98 | الرصاص@2.52 | بيسيح@3.06 | هناك!@3.58
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | أنا@0.53 | راجعة@0.83 | على@1.21 | الأرض!@1.39
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25244.59it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A33] 20.90s 1254 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A33/FS-A33.mp4
