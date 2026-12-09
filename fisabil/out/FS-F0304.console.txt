@@ -1,0 +1,23 @@
+  [FS-F0304] line 0: slip-prone word 'الأول' (failed 78% of 60 takes) - consider rewording
+  [FS-F0304] line 2: slip-prone word 'عالم' (failed 85% of 20 takes) - consider rewording
+  [FS-F0304] line 2: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
+  [FS-F0304] line 8: slip-prone word 'آخر' (failed 67% of 88 takes) - consider rewording
+  [FS-F0304] line 10: slip-prone word 'عليا' (failed 81% of 88 takes) - consider rewording
+[FS-F0304] check OK (14 lines)
+  $ fisabil_vo.py FS-F0304 8
+   line 0 E: vowels [[4, 'الأَوِّل', ['article l not said (ال dropped)']]] | words 0.0 | lively 22.6 | 2.87s
+   line 1 P: vowels OK | words 0.0 | lively 16.9 | 2.18s
+   line 2 P: vowels OK | words 0.021 | lively 13.1 | 5.76s
+   line 3 P: vowels [[1, 'بِأَرْبِعِين', ['I->A (unclear)', 'dropped I*']]] | words 0.023 | lively 13.2 | 3.84s
+   line 4 P: vowels [[0, 'وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']], [1, 'إِنّ', ['extra vowel I']], [8, 'تَذَوُّق', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 17.0 | 5.1s
+   line 5 P: vowels OK | words 0.0 | lively 15.1 | 4.25s
+   line 6 E: vowels OK | words 0.05 | lively 20.3 | 2.72s
+   line 7 P: vowels OK | words 0.023 | lively 14.4 | 3.37s
+   line 8 E: vowels OK | words 0.0 | lively 17.3 | 2.68s
+   line 9 P: vowels OK | words 0.1 | lively 11.4 | 1.31s
+   line 10 E: vowels OK | words 0.158 | lively 34.2 | 1.88s
+   line 11 P: vowels OK | words 0.024 | lively 15.5 | 3.8s
+   line 12 P: vowels OK | words 0.0 | lively 16.9 | 4.39s
+   line 13 E: vowels OK | words 0.056 | lively 19.3 | 1.76s
+[FS-F0304] lines [0, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-F0304 8 0,3,4
