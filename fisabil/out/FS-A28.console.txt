@@ -1,13 +1,13 @@
 [FS-A28] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40654.37it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27651.55it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32369.58it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23123.96it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
 [FS-A28] re-voicing only lines [2]
   $ fisabil_vo.py FS-A28 8 2
    line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
    line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.24s
-   line 2 E: vowels [[-1, 'voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.81)']]] | words 0.0 | lively 17.0 | 1.92s
+   line 2 E: vowels [[-1, 'voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.81 vs 0.95)']]] | words 0.059 | lively 28.5 | 1.75s
    line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.41s
    line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
    line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.63s
@@ -15,7 +15,7 @@
   $ fisabil_vo.py FS-A28 8 2
    line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
    line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.24s
-   line 2 E: vowels [[-1, 'voice', ["voice drift 0.19-0.65 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.59 vs 0.91)']]] | words 0.0 | lively 28.1 | 1.92s
+   line 2 E: vowels [[-1, 'voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.80)']]] | words 0.059 | lively 25.5 | 1.77s
    line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.41s
    line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
    line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.63s
@@ -23,7 +23,7 @@
   $ fisabil_vo.py FS-A28 8 2
    line 0 E: vowels OK | words 0.167 | lively 19.2 | 2.14s
    line 1 P: vowels OK | words 0.0 | lively 31.9 | 2.24s
-   line 2 E: vowels [[-1, 'voice', ["voice drift 0.17-0.64 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.63 vs 0.91)']]] | words 0.0 | lively 27.6 | 1.92s
+   line 2 E: vowels [[-1, 'voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.81)']]] | words 0.059 | lively 24.9 | 1.79s
    line 3 P: vowels OK | words 0.024 | lively 13.0 | 3.41s
    line 4 E: vowels OK | words 0.037 | lively 19.6 | 1.92s
    line 5 P: vowels OK | words 0.032 | lively 15.8 | 2.63s
