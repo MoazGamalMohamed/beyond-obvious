@@ -292,3 +292,195 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ولما الوسطاني يتطوي البنصر بيتكتف معاه
       phones: w u l a m m a l uː s t oː n ɪ t aʊ e l b y n s y r b iː t e k e t e f m aː e
 TOTAL dur 18.17 s | lines with vowel issues: 5 | worst whisper 0.163
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4992.73it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 394/527 [00:00<00:00, 3930.41it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4825.32it/s]
+[0] E/Mariam: حط إيدك على الترابيزة… واطوي الصباع الوسطاني تحت.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13706.77it/s]
+     take 1: bad=1 [('حَطّ', ['extra vowel A'])] whisper=0.021 unheard=[] lively=13.3
+     take 2: bad=1 [('إِيدَك', ['-ak heard as -ek (gender)'])] whisper=0.000 unheard=[] lively=16.8
+     take 3: bad=2 [('حَطّ', ['extra vowel A']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.085 unheard=[] lively=16.2
+     take 4: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)', 'extra vowel O', 'extra vowel O where the script has a sukun'])] whisper=0.210 unheard=['واطوي'] lively=18.5
+     take 5: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 unheard=[] lively=20.8
+     take 6: bad=2 [('الصُّبَاع', ['said light (1.00 x plain a, needs <= 0.92): heavy letter not heard']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 unheard=[] lively=18.1
+     take 7: bad=3 [('الصُّبَاع', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard']), ('الوُسْطَانِي', ['article il- not said (ال dropped)']), ('تَحْت', ['extra vowel A'])] whisper=0.043 unheard=[] lively=22.6
+     take 8: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.103 unheard=[] lively=19.4
+   => BEST bad=1 [(6, 'الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 (8 takes)  <-- CHECK
+      say: حط إِيدَك على الترابيزة، واطوي الصباع الوُسْطَانِي تَحْت.
+      heard: حط إيدك على الترابيزة وأطوي الصباح الوسطاني تحت
+      phones: h a t i iː d a k a t a r ɔ b iː z a w u a t u s s u b a l u s t ɔ n iː t a ħ t
+[1] E/Mariam: ارفع الصباع الكبير… سهل. والصغير… سهل.
+     take 1: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped U', 'dropped A*'])] whisper=0.029 unheard=[] lively=14.2
+     take 2: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*', 'dropped A*'])] whisper=0.029 unheard=[] lively=24.6
+     take 3: bad=2 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=13.6
+     take 4: bad=4 [('الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('سَهْل', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.59-1.18 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.163 unheard=[] lively=14.1
+     take 5: bad=3 [('الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped U', 'dropped A*'])] whisper=0.163 unheard=[] lively=17.2
+     take 6: bad=2 [('الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.059 unheard=[] lively=16.8
+     take 7: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.029 unheard=[] lively=27.5
+     take 8: bad=2 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=14.7
+   => BEST bad=2 [(1, 'الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), (2, 'الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.059 (8 takes)  <-- CHECK
+      say: ارفع الصباع الكِبِير، سهل. وِالصُّغَيَّر، سَهْل.
+      heard: ارفع الصباح الكبير سهل والصغير سهلا
+      phones: i r f a s b a k i b iː r s aː h l u s u q a j a r s a h l a l
+[2] E/Mariam: وبعدين ارفع البنصر… مش راضي يتحرك!
+     take 1: bad=1 [('البِنْصِر', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=25.6
+     take 2: bad=2 [('البِنْصِر', ['article il- not said (ال dropped)']), ('يِتْحَرَّك', ['dropped A*'])] whisper=0.000 unheard=[] lively=20.3
+     take 3: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=22.3
+     take 4: bad=2 [('البِنْصِر', ['article il- not said (ال dropped)']), ('يِتْحَرَّك', ['dropped A*'])] whisper=0.000 unheard=[] lively=21.6
+     take 5: bad=3 [('اِرْفَع', ['I->O']), ('البِنْصِر', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=15.6
+     take 6: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=27.1
+     take 7: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=17.2
+     take 8: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=24.3
+   => BEST bad=1 [(2, 'البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: وبعدين ارفع البنصر، مش راضي يِتْحَرَّك!
+      heard: وبعدين نرفع البنصر مش راضي يتحرك
+      phones: ʊ b a d i n ə f a l b ɔ n s a r m i ʃ r ɔ d iː t a r r a k
+[3] P/Mohammed: عشان أوتار البنصر والوسطاني مربوطين ببعض… من تحت الجلد.
+     take 1: bad=1 [('البِنْصِر', ['dropped I'])] whisper=0.019 unheard=[] lively=15.5
+     take 2: bad=2 [('عَشَان', ['A->O']), ('البِنْصِر', ['dropped I'])] whisper=0.019 unheard=[] lively=13.0
+     take 3: bad=2 [('البِنْصِر', ['dropped I']), ('وِالوُسْطَانِي', ['U->A (unclear)', 'extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.019 unheard=[] lively=15.0
+     take 4: bad=2 [('البِنْصِر', ['dropped I']), ('وِالوُسْطَانِي', ['extra vowel A', 'extra vowel O where the script has a sukun'])] whisper=0.210 unheard=['اوتار'] lively=13.6
+     take 5: bad=3 [('عَشَان', ['dropped A']), ('البِنْصِر', ['article il- not said (ال dropped)']), ('وِالوُسْطَانِي', ['extra vowel A', 'extra vowel O where the script has a sukun'])] whisper=0.096 unheard=[] lively=10.5
+     take 6: bad=1 [('بِبَعْض', ['I->O (unclear)'])] whisper=0.019 unheard=[] lively=14.0
+     take 7: bad=3 [('أَوْتَار', ['dropped A*']), ('وِالوُسْطَانِي', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('بِبَعْض', ['I->O (unclear)'])] whisper=0.210 unheard=['اوتار'] lively=14.4
+     take 8: bad=1 [('الجِلْد', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.019 unheard=[] lively=16.5
+   => BEST bad=1 [(8, 'الجِلْد', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: عَشَان أَوْتَار البنصر وِالوُسْطَانِي مَرْبُوطِين بِبَعْض، مِن تَحْت الجِلْد.
+      heard: عشان أوطار البنصر والوسطاني مربوطين ببعض من تحت الجلد
+      phones: a ʃ e n aʊ t o r e l b a n s ɯ r uː u l u s t o n iː m a r p uː t iː n b e b aː b d m i n t a x t i dʒ i l d
+[4] P/Mohammed: ولما الوسطاني يتطوي… البنصر بيتكتف معاه!
+     take 1: bad=3 [('يِتْطِوِي', ['I->O (unclear)', 'I->Y (unclear)']), ('البِنْصِر', ['dropped I', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('مَعَاه', ['dropped A'])] whisper=0.155 unheard=[] lively=16.1
+     take 2: bad=3 [('يِتْطِوِي', ['extra vowel A']), ('البِنْصِر', ['article il- not said (ال dropped)']), ('مَعَاه', ['dropped A'])] whisper=0.026 unheard=[] lively=13.5
+     take 3: bad=3 [('الوُسْطَانِي', ['article l not said (ال dropped)', 'extra vowel O', 'extra vowel O where the script has a sukun']), ('بِيِتْكَتِّف', ['I->A (unclear)']), ('مَعَاه', ['dropped A'])] whisper=0.053 unheard=[] lively=15.0
+     take 4: bad=3 [('يِتْطِوِي', ['I->U (unclear)']), ('البِنْصِر', ['dropped I', 'article il- not said (ال dropped)']), ('مَعَاه', ['dropped A'])] whisper=0.026 unheard=[] lively=15.2
+     take 5: bad=4 [('الوُسْطَانِي', ['extra vowel O', 'extra vowel O where the script has a sukun']), ('البِنْصِر', ['dropped I']), ('بِيِتْكَتِّف', ['I->A (unclear)']), ('مَعَاه', ['dropped A'])] whisper=0.026 unheard=[] lively=14.3
+     take 6: bad=3 [('يِتْطِوِي', ['I->O (unclear)']), ('بِيِتْكَتِّف', ['extra vowel A where the script has a sukun', 'shadda not held (doubled consonant said single) (0.57 vs moaz 2.34)']), ('مَعَاه', ['dropped A'])] whisper=0.026 unheard=[] lively=16.3
+     take 7: bad=2 [('يِتْطِوِي', ['I->A (unclear)']), ('بِيِتْكَتِّف', ['dropped A', 'extra vowel I where the script has a sukun', 'shadda not held (doubled consonant said single) (0.87 vs moaz 2.34)'])] whisper=0.026 unheard=[] lively=14.8
+     take 8: bad=2 [('البِنْصِر', ['dropped I']), ('مَعَاه', ['dropped A'])] whisper=0.026 unheard=[] lively=14.8
+   => BEST bad=2 [(2, 'يِتْطِوِي', ['I->A (unclear)']), (4, 'بِيِتْكَتِّف', ['dropped A', 'extra vowel I where the script has a sukun', 'shadda not held (doubled consonant said single) (0.87 vs moaz 2.34)'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: وِلَمَّا الوسطاني يتطوي، البِنْصِر بيتكتف معاه!
+      heard: ولما الوسطاني يتطقوي البنصر بيتكتف معاه
+      phones: w u l a m m a l uː s t oː n iː j t a w i e l b ɵ n s u r b iː t i k t i f m aː e
+TOTAL dur 18.4 s | lines with vowel issues: 5 | worst whisper 0.059
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5040.94it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 410/527 [00:00<00:00, 4089.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4810.51it/s]
+[0] E/Mariam: حط إيدك على الترابيزة… واطوي الصباع الوسطاني تحت.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12077.64it/s]
+     take 1: bad=3 [('حَطّ', ['extra vowel I']), ('الصُّبَاع', ['said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.043 unheard=[] lively=17.2
+     take 2: bad=2 [('الوُسْطَانِي', ['article l not said (ال dropped)', 'extra vowel O where the script has a sukun']), ('تَحْت', ['extra vowel A'])] whisper=0.210 unheard=['واطوي'] lively=18.8
+     take 3: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)', 'extra vowel O', 'extra vowel O where the script has a sukun'])] whisper=0.043 unheard=[] lively=12.7
+     take 4: bad=1 [('الصُّبَاع', ['said light (1.01 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.021 unheard=[] lively=12.7
+     take 5: bad=2 [('الصُّبَاع', ['dropped U']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 unheard=[] lively=17.9
+     take 6: bad=2 [('الصُّبَاع', ['dropped U']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.124 unheard=[] lively=21.1
+     take 7: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['واطوي'] lively=20.5
+     take 8: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 unheard=[] lively=21.0
+   => BEST bad=1 [(6, 'الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 (8 takes)  <-- CHECK
+      say: حط إِيدَك عَلَى التَّرَابِيزَة، واطوي الصباع الوُسْطَانِي تَحْت.
+      heard: حط إيدك على الترابيزة وأطوي الصبع الوسطاني تحت
+      phones: h a t i d a k a l e t a r a b iː z e u a t u s s u b aː l v u s t ɑ n iː t a ħ t
+[1] E/Mariam: ارفع الصباع الكبير… سهل. والصغير… سهل.
+     take 1: bad=2 [('الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=15.5
+     take 2: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*', 'said light (0.96 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.029 unheard=[] lively=10.7
+     take 3: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*'])] whisper=0.326 unheard=[] lively=12.6
+     take 4: bad=3 [('الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*', 'said light (0.94 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.460 unheard=[] lively=13.5
+     take 5: bad=2 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.029 unheard=[] lively=21.0
+     take 6: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.85 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.059 unheard=[] lively=20.6
+     take 7: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*', 'dropped A*'])] whisper=0.029 unheard=[] lively=12.9
+     take 8: bad=2 [('الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.059 unheard=[] lively=13.5
+   => BEST bad=2 [(1, 'الصُّبَاع', ['article il- not said (ال dropped)']), (2, 'الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: ارفع الصباع الكبير، سَهْل. والصغير، سهل.
+      heard: ارفع الصبع الكبير سهل والصغير سهل
+      phones: ø r f a s ɔ b a k i b iː r s a h l w ʊ s ʊ ɣ ɔ j a r s a h l
+[2] E/Mariam: وبعدين ارفع البنصر… مش راضي يتحرك!
+     take 1: bad=1 [('البِنْصِر', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.6
+     take 2: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.2
+     take 3: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=13.8
+     take 4: bad=2 [('البِنْصِر', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=13.7
+     take 5: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.2
+     take 6: bad=2 [('البِنْصِر', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=22.9
+     take 7: bad=2 [('البِنْصِر', ['article il- not said (ال dropped)']), ('مِش', ['I->U (unclear)'])] whisper=0.031 unheard=[] lively=22.7
+     take 8: bad=2 [('البِنْصِر', ['dropped I', 'article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=23.6
+   => BEST bad=1 [(2, 'البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِبَعْدِين ارفع البنصر، مِش راضي يِتْحَرَّك!
+      heard: وبعدين أرفع البنصر مش راضي يتحرك
+      phones: u b aː d i n a d f a l b ɑ n s ɔ r m i ʃ ɔ d i t ħ a r r a k
+[3] P/Mohammed: عشان أوتار البنصر والوسطاني مربوطين ببعض… من تحت الجلد.
+     take 1: bad=2 [('البِنْصِر', ['dropped I']), ('بِبَعْض', ['I->A (unclear)'])] whisper=0.019 unheard=[] lively=14.4
+     take 2: bad=0 [] whisper=0.019 unheard=[] lively=13.5
+     take 3: bad=0 [] whisper=0.019 unheard=[] lively=12.1
+   => BEST bad=0 [] whisper=0.019 (3 takes)
+      say: عَشَان أَوْتَار البنصر وِالوُسْطَانِي مَرْبُوطِين ببعض، مِن تَحْت الجِلْد.
+      heard: عشان أوطار البنصر والوسطاني مربوطين ببعض من تحت الجلد
+      phones: a ʃ e n aʊ t o r e l b a n s a r uː l uː s t o n i m a r b u q iː n b e b aː d m i n t a h t i ɡ e l d
+[4] P/Mohammed: ولما الوسطاني يتطوي… البنصر بيتكتف معاه!
+     take 1: bad=3 [('يِتْطِوِي', ['I->U (unclear)', 'extra vowel A']), ('البِنْصِر', ['dropped I']), ('مَعَاه', ['dropped A'])] whisper=0.000 unheard=[] lively=17.2
+     take 2: bad=3 [('يِتْطِوِي', ['I->A (unclear)', 'I->A (unclear)']), ('البِنْصِر', ['article il- not said (ال dropped)']), ('مَعَاه', ['dropped A'])] whisper=0.210 unheard=['يتطوي'] lively=16.2
+     take 3: bad=5 [('الوُسْطَانِي', ['article l not said (ال dropped)', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('يِتْطِوِي', ['I->A (unclear)']), ('البِنْصِر', ['article il- not said (ال dropped)']), ('بِيِتْكَتِّف', ['shadda not held (doubled consonant said single) (0.92 vs moaz 2.34)']), ('مَعَاه', ['dropped A'])] whisper=0.210 unheard=['يتطوي'] lively=16.1
+     take 4: bad=3 [('الوُسْطَانِي', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('البِنْصِر', ['dropped I']), ('مَعَاه', ['dropped A'])] whisper=0.053 unheard=[] lively=15.7
+     take 5: bad=4 [('يِتْطِوِي', ['I->O (unclear)']), ('البِنْصِر', ['article il- not said (ال dropped)']), ('بِيِتْكَتِّف', ['shadda not held (doubled consonant said single) (0.62 vs moaz 2.34)']), ('مَعَاه', ['dropped A'])] whisper=0.053 unheard=[] lively=15.3
+     take 6: bad=2 [('البِنْصِر', ['dropped I']), ('مَعَاه', ['dropped A'])] whisper=0.210 unheard=['يتطوي'] lively=13.0
+     take 7: bad=2 [('البِنْصِر', ['dropped I']), ('مَعَاه', ['dropped A'])] whisper=0.053 unheard=[] lively=15.8
+     take 8: bad=2 [('يِتْطِوِي', ['I->A (unclear)', 'I->A (unclear)']), ('مَعَاه', ['dropped A'])] whisper=0.000 unheard=[] lively=14.8
+   => BEST bad=2 [(3, 'البِنْصِر', ['dropped I']), (5, 'مَعَاه', ['dropped A'])] whisper=0.053 (8 takes)  <-- CHECK
+      say: وِلَمَّا الوُسْطَانِي يِتْطِوِي، البِنْصِر بِيِتْكَتِّف مَعَاه!
+      heard: ولما الوسطان يطوي البنصر بيتكتف معاه
+      phones: w i l a m m a l u s t o n i i t uː i e l b y ŋ s u r b iː t k a t e f n aː
+TOTAL dur 18.22 s | lines with vowel issues: 4 | worst whisper 0.053
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5083.12it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▋  | 402/527 [00:00<00:00, 4019.50it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4924.04it/s]
+[0] E/Mariam: حط إيدك على الترابيزة… واطوي الصباع الوسطاني تحت.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24077.13it/s]
+     take 1: bad=2 [('حَطّ', ['extra vowel A']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['واطوي'] lively=20.2
+     take 2: bad=2 [('الصُّبَاع', ['said light (1.05 x plain a, needs <= 0.92): heavy letter not heard']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['واطوي'] lively=14.6
+     take 3: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.064 unheard=[] lively=18.7
+     take 4: bad=2 [('الصُّبَاع', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 unheard=[] lively=13.8
+     take 5: bad=2 [('الصُّبَاع', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.043 unheard=[] lively=20.1
+     take 6: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.103 unheard=[] lively=18.8
+     take 7: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)', 'extra vowel O', 'extra vowel O where the script has a sukun'])] whisper=0.043 unheard=[] lively=12.6
+     take 8: bad=1 [('الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.021 unheard=[] lively=17.4
+   => BEST bad=1 [(6, 'الوُسْطَانِي', ['article il- not said (ال dropped)'])] whisper=0.103 (8 takes)  <-- CHECK
+      say: حط إِيدَك عَلَى الترابيزة، واطوي الصُّبَاع الوُسْطَانِي تَحْت.
+      heard: حط إيدك على الترابيزة وأطوي السبع الوسطاني تحت
+      phones: ħ a t ʔ i d a k a l a t ɔ r o b iː z a w u a t uː s s u b aː l u s t ɑ n iː t a ħ t
+[1] E/Mariam: ارفع الصباع الكبير… سهل. والصغير… سهل.
+     take 1: bad=2 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.147 unheard=[] lively=20.6
+     take 2: bad=2 [('الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped U', 'dropped A*', 'dropped A*'])] whisper=0.369 unheard=[] lively=12.7
+     take 3: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)', 'said light (0.92 x plain a, needs <= 0.92): heavy letter not heard']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*', 'dropped A*'])] whisper=0.431 unheard=[] lively=18.1
+     take 4: bad=4 [('الصُّبَاع', ['article il- not said (ال dropped)', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*', 'dropped A*']), ('voice', ["voice drift 1.38-1.72 s at 117 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.340 unheard=[] lively=19.5
+     take 5: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped U', 'dropped A*', 'dropped A*'])] whisper=0.029 unheard=[] lively=20.2
+     take 6: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)', 'said light (1.04 x plain a, needs <= 0.92): heavy letter not heard']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped U', 'dropped A*'])] whisper=0.029 unheard=[] lively=13.2
+     take 7: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped U', 'dropped A*', 'dropped A*'])] whisper=0.029 unheard=[] lively=17.0
+     take 8: bad=3 [('الصُّبَاع', ['article il- not said (ال dropped)', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('الكِبِير', ['article il- not said (ال dropped)']), ('وِالصُّغَيَّر', ['dropped A*', 'said light (1.08 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.029 unheard=[] lively=11.6
+   => BEST bad=2 [(1, 'الصُّبَاع', ['article il- not said (ال dropped)']), (2, 'الكِبِير', ['article il- not said (ال dropped)'])] whisper=0.147 (8 takes)  <-- CHECK
+      say: اِرْفَع الصُّبَاع الكِبِير، سَهْل. وِالصُّغَيَّر، سَهْل.
+      heard: ارفع الصبع الكبير سهل والصغير
+      phones: ø r f a s ʊ b a k ə b iː r s a h l w u s uː r ɔ j ɔ
+[2] E/Mariam: وبعدين ارفع البنصر… مش راضي يتحرك!
+     take 1: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.8
+     take 2: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.8
+     take 3: bad=2 [('اِرْفَع', ['I->O']), ('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.122 unheard=[] lively=20.6
+     take 4: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.154 unheard=[] lively=21.7
+     take 5: bad=1 [('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=24.4
+     take 6: bad=2 [('البِنْصِر', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=20.9
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=21.4
+     take 8: bad=2 [('البِنْصِر', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=20.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وبعدين اِرْفَع البِنْصِر، مِش راضي يِتْحَرَّك!
+      heard: وبعدين ارفع البنصر مش راضي يتحرك
+      phones: v a d i n e r s a a l b e n s ə r m i ʃ r ɔ d iː t ħ a r r a
+[4] P/Mohammed: ولما الوسطاني يتطوي… البنصر بيتكتف معاه!
+     take 1: bad=3 [('البِنْصِر', ['dropped I', 'article il- not said (ال dropped)']), ('بِيِتْكَتِّف', ['I->A (unclear)']), ('مَعَاه', ['dropped A'])] whisper=0.000 unheard=[] lively=15.8
+     take 2: bad=3 [('يِتْطِوِي', ['I->Y (unclear)']), ('بِيِتْكَتِّف', ['A->I']), ('مَعَاه', ['dropped A'])] whisper=0.000 unheard=[] lively=16.7
+     take 3: bad=3 [('الوُسْطَانِي', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('يِتْطِوِي', ['I->A (unclear)']), ('البِنْصِر', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['يتطوي'] lively=17.2
+     take 4: bad=2 [('الوُسْطَانِي', ['extra vowel O', 'extra vowel O where the script has a sukun']), ('مَعَاه', ['dropped A'])] whisper=0.026 unheard=[] lively=14.4
+     take 5: bad=1 [('يِتْطِوِي', ['I->A (unclear)'])] whisper=0.210 unheard=['يتطوي'] lively=15.9
+     take 6: bad=3 [('الوُسْطَانِي', ['extra vowel O', 'extra vowel O where the script has a sukun']), ('بِيِتْكَتِّف', ['dropped A', 'extra vowel E', 'extra vowel E where the script has a sukun', 'shadda not held (doubled consonant said single) (0.85 vs moaz 2.34)']), ('مَعَاه', ['dropped A'])] whisper=0.053 unheard=[] lively=13.4
+     take 7: bad=2 [('يِتْطِوِي', ['extra vowel O']), ('مَعَاه', ['dropped A'])] whisper=0.103 unheard=[] lively=14.4
+     take 8: bad=2 [('يِتْطِوِي', ['I->O (unclear)', 'I->Y (unclear)']), ('مَعَاه', ['dropped A'])] whisper=0.026 unheard=[] lively=12.1
+   => BEST bad=1 [(2, 'يِتْطِوِي', ['I->A (unclear)'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: وِلَمَّا الوُسْطَانِي يتطوي، البنصر بيتكتف مَعَاه!
+      heard: ولما الوسطاني طوي البنصر بيتكتف معاه
+      phones: w u l e m m a l u s t o n iː t aʊ i i l b o n s u r b iː t k a t i f m aː j e
+TOTAL dur 18.5 s | lines with vowel issues: 3 | worst whisper 0.21
