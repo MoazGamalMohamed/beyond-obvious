@@ -310,3 +310,60 @@ l4 cut 0.22s flow=live nbad=0 pauses=0 | والموجة@0.00 | بتاعته@0.55
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الأرض@0.29 | كلها@0.55 | سمعته؟@0.83 | ده@1.52 | أعلى@1.74 | من@1.94 | فرح@2.04 | جيرانا!@2.28
 [FS/FS-A55] 20.68s 1240 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A55/FS-A55.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13198.52it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12154.46it/s]
+[3] E/Mariam: خمس تلاف كيلو؟! ده أنا مش بسمع صوت ماما!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34721.87it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 50460.65it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=20.2
+     take 2: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=23.9
+     take 3: bad=3 [('دَه', ['dropped A']), ('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.071 unheard=[] lively=23.4
+     take 4: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=15.0
+     take 5: bad=2 [('خَمَس', ['dropped A*']), ('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=19.5
+     take 6: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=25.6
+     take 7: bad=2 [('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.036 unheard=[] lively=15.4
+     take 8: bad=1 [('أَنَا', ['dropped A'])] whisper=0.210 unheard=['صوت'] lively=24.0
+   => BEST bad=1 [(4, 'أَنَا', ['dropped A'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: خمس تلاف كيلو؟ ده أنا مش بسمع صُوت مَامَا!
+      heard: 5000 كيلو ده أنا مش بس مع صوت ماما
+      phones: x a m ɛ s t e l a f k iː l u d a n a m i ʒ b a s m a s u t m a m a
+TOTAL dur 18.09 s | lines with vowel issues: 1 | worst whisper 0.036
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16965.85it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12994.47it/s]
+[3] E/Mariam: خمس تلاف كيلو؟! ده أنا مش بسمع صوت ماما!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43893.40it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 49936.66it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.036 unheard=[] lively=20.3
+     take 2: bad=2 [('أَنَا', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.64 vs 0.91)'])] whisper=0.036 unheard=[] lively=29.4
+     take 3: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=19.5
+     take 4: bad=2 [('دَه', ['dropped A']), ('صُوت', ['dropped U'])] whisper=0.314 unheard=['صوت'] lively=17.3
+     take 5: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=22.3
+     take 6: bad=2 [('دَه', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.60 vs 0.91)'])] whisper=0.036 unheard=[] lively=22.0
+     take 7: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=19.4
+     take 8: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=18.6
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: خَمَس تَلَاف كِيلُو؟ دَه أَنَا مِش بَسْمَع صُوت مَامَا!
+      heard: 5000 كيلو ده أنا مش بس مع صوت ماما
+      phones: x a m a s t a l ɛ f k iː l uː d a ʔ a n a m i dʒ b a s m a s u t m eː m a
+TOTAL dur 18.09 s | lines with vowel issues: 0 | worst whisper 0.036
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47418.54it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 47007.87it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.04s flow=tight nbad=0 pauses=0 | أعلى@0.00 | صوت@0.26 | سمعته@0.44 | في@0.80 | حياتي@0.86 | فرقعة@1.34 | البالونة!@1.80
+l1 cut 0.18s flow=tight nbad=0 pauses=0 | من@0.00 | أكتر@0.20 | من@0.60 | مِيَّة@0.78 | سنة@0.98 | انفجر@1.34 | بركان@1.98 | في@2.44 | إندونيسيا!@2.56
+l2 cut 0.64s flow=tight nbad=0 pauses=0 | الناس@0.00 | سمعوه@0.35 | على@0.67 | بعد@0.77 | حوالي@0.95 | خمس@0.87 | تلاف@1.31 | كيلو!@1.85
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | خمس@0.02 | تلاف@0.24 | كيلو؟!@0.52 | ده@1.16 | أنا@1.46 | مش@1.54 | بسمع@1.86 | صوت@1.98 | ماما!@2.18
+l4 cut 0.22s flow=tight nbad=0 pauses=0 | والموجة@0.00 | بتاعته@0.55 | لفت@1.03 | حوالين@1.45 | الأرض@1.85 | كذا@2.23 | مرة@2.49 | والأجهزة@2.79 | سجلتها!@3.57
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الأرض@0.29 | كلها@0.55 | سمعته؟@0.83 | ده@1.52 | أعلى@1.72 | من@1.94 | فرح@2.04 | جيرانا!@2.28
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 50217.62it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A55] 20.87s 1252 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A55/FS-A55.mp4
