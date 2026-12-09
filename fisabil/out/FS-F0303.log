@@ -1,0 +1,200 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5289.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 410/527 [00:00<00:00, 4096.20it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4907.92it/s]
+[0] E/Mariam: دي أنا متأكدة منها: الدم جوه العروق أزرق!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26226.38it/s]
+     take 1: bad=4 [('الدَّمّ', ['article il- not said (ال dropped)', 'extra vowel A']), ('جُوَّه', ['shadda not held (doubled consonant said single) (0.74 vs moaz 2.47)']), ('العُرُوق', ['article l not said (ال dropped)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.4
+     take 2: bad=3 [('أَنَا', ['dropped A']), ('الدَّمّ', ['article il- not said (ال dropped)']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.113 unheard=[] lively=17.9
+     take 3: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.113 unheard=[] lively=21.6
+     take 4: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.113 unheard=[] lively=19.9
+     take 5: bad=2 [('مِتْأَكِّدَة', ['shadda not held (doubled consonant said single) (0.69 vs moaz 1.65)']), ('الدَّمّ', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=15.0
+     take 6: bad=2 [('أَنَا', ['dropped A']), ('جُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=16.0
+     take 7: bad=3 [('أَنَا', ['dropped A']), ('الدَّمّ', ['article il- not said (ال dropped)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.079 unheard=[] lively=17.0
+     take 8: bad=1 [('جُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=18.8
+   => BEST bad=1 [(5, 'جُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دي أَنَا مِتْأَكِّدَة مِنْهَا: الدم جُوَّه العروق أزرق!
+      heard: دي أنا متأكدة منها الدم جوه العروق أزرق
+      phones: dʒ i ʔ a n m i t a k i d a m i n h a ʔ i d a m b ɡ uː w a l ɹ uː ʔ a z ɹ a
+[1] P/Mohammed: الدم عمره ما بيبقى أزرق.
+     take 1: bad=2 [('بِيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.6
+     take 2: bad=1 [('الدَّمّ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.2
+     take 3: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('عُمْرُه', ['dropped U'])] whisper=0.000 unheard=[] lively=27.4
+     take 4: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('عُمْرُه', ['dropped U', 'dropped U'])] whisper=0.000 unheard=[] lively=15.1
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=17.2
+     take 6: bad=1 [('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.6
+     take 7: bad=1 [('عُمْرُه', ['dropped U'])] whisper=0.000 unheard=[] lively=13.0
+     take 8: bad=1 [('عُمْرُه', ['dropped U'])] whisper=0.000 unheard=[] lively=16.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الدم عمره مَا بيبقى أزرق.
+      heard: الدم عمره ما بيبقى أزرق
+      phones: i d d a m ɑ m r uː m a b i b a a z ɹ a d
+[2] P/Mohammed: الدم اللي فيه أكسجين أحمر فاتح… واللي من غير أكسجين أحمر غامق.
+     take 1: bad=1 [('غَامِق', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.2
+     take 2: bad=1 [('غَامِق', ['dropped I'])] whisper=0.017 unheard=[] lively=18.4
+     take 3: bad=1 [('الدَّمّ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=24.0
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=16.7
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=18.1
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: الدم اللي فِيه أُكْسِجِين أَحْمَر فَاتِح، وِاللِّي مِن غِير أُكْسِجِين أحمر غَامِء.
+      heard: الدم اللي فيه أكسجين أحمر فاتح واللي من غير أكسجين أحمر غامق
+      phones: e d d ɛ m m i l l i f iː u k s i ɡ iː n a x m a r f eː t e x w i l l iː m i n r iː r u k s i ɡ i n a x m a r r eː m i
+[3] E/Mariam: أمال العروق شكلها أزرق ليه؟
+     take 1: bad=1 [('العُرُوق', ['U->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.210 unheard=['امال'] lively=20.1
+     take 2: bad=1 [('العُرُوق', ['U->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.1
+     take 3: bad=1 [('العُرُوق', ['article il- not said (ال dropped)'])] whisper=0.080 unheard=[] lively=19.4
+     take 4: bad=3 [('أُمَّال', ['U->A (unclear)']), ('العُرُوق', ['U->A (unclear)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['امال'] lively=14.8
+     take 5: bad=1 [('أُمَّال', ['U->A (unclear)', 'dropped A'])] whisper=0.080 unheard=[] lively=21.3
+     take 6: bad=0 [] whisper=0.040 unheard=[] lively=20.1
+     take 7: bad=1 [('العُرُوق', ['article il- not said (ال dropped)'])] whisper=0.040 unheard=[] lively=23.3
+     take 8: bad=0 [] whisper=0.040 unheard=[] lively=24.9
+   => BEST bad=0 [] whisper=0.04 (8 takes)
+      say: أُمَّال العروق شَكْلَهَا أزرق ليه؟
+      heard: أمان العروق شكلها أزرق ليه؟
+      phones: u m a d l aː ɹ uː ʔ ʃ a k l a h ʔ a z ɹ a ʔ l iː
+[4] P/Mohammed: عشان النور وهو داخل جلدِك وخارج منه… بيتلخبط.
+     take 1: bad=1 [('النُّور', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=0 [] whisper=0.024 unheard=[] lively=13.1
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: عَشَان النور وِهُوَّ دَاخِل جِلْدِك وِخَارِج مِنُّه، بِيِتْلَخْبَط.
+      heard: عشان النور وهو داخل جلدك وخارج منه بيتلخبط
+      phones: a ʃ e n u n u r h u w a d e f i l ɡ i l d i k u x a r i ɡ m i n u b iː t l a x b o t
+[5] P/Mohammed: اللون الأحمر بيدخل جوه أكتر… والأزرق بيرجع لعينِك.
+     take 1: bad=2 [('بِيُدْخُل', ['dropped I']), ('وِالأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=2 [('الأَحْمَر', ['A->U']), ('بِيُدْخُل', ['U->A (unclear)', 'extra vowel A'])] whisper=0.022 unheard=[] lively=14.6
+     take 3: bad=1 [('الأَحْمَر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.8
+     take 4: bad=2 [('اللُّون', ['article il- not said (ال dropped)']), ('بِيُدْخُل', ['dropped I'])] whisper=0.000 unheard=[] lively=16.4
+     take 5: bad=3 [('اللُّون', ['article il- not said (ال dropped)']), ('الأَحْمَر', ['article il- not said (ال dropped)']), ('لِعِينِك', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.0
+     take 6: bad=2 [('بِيُدْخُل', ['dropped I']), ('لِعِينِك', ['dropped I*'])] whisper=0.000 unheard=[] lively=17.5
+     take 7: bad=1 [('بِيِرْجَع', ['dropped I*'])] whisper=0.000 unheard=[] lively=12.9
+     take 8: bad=2 [('وِالأَزْرَق', ['MSA q (Egyptian says a glottal stop)']), ('لِعِينِك', ['dropped I*', 'dropped I*'])] whisper=0.000 unheard=[] lively=20.1
+   => BEST bad=1 [(6, 'بِيِرْجَع', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اللون الأَحْمَر بيدخل جوه أَكْتَر، والأزرق بِيِرْجَع لِعِينِك.
+      heard: اللون الأحمر بيدخل جوه أكتر والأزرق بيرجع لعينك
+      phones: i l u n a l a m a r b iː t x u l ɡ oː w a a k t a r w a l a z r ɛ b r ɡ aː l j a iː n i k
+[6] P/Mohammed: فتشوفي العرق أزرق… وهو جواه دم أحمر.
+     take 1: bad=4 [('العِرْق', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('أَزْرَق', ['dropped A*', 'dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('جُوَّاه', ['dropped U', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('دَمّ', ['dropped A'])] whisper=0.207 unheard=[] lively=13.4
+     take 2: bad=1 [('العِرْق', ['I->A (unclear)'])] whisper=0.148 unheard=[] lively=30.1
+     take 3: bad=0 [] whisper=0.148 unheard=[] lively=31.4
+     take 4: bad=3 [('فَتْشُوفِي', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)']), ('أَحْمَر', ['A->U'])] whisper=0.148 unheard=[] lively=34.1
+     take 5: bad=2 [('العِرْق', ['I->A (unclear)']), ('أَزْرَق', ['dropped A*'])] whisper=0.148 unheard=[] lively=15.7
+     take 6: bad=3 [('العِرْق', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)']), ('وِهُوَّ', ['shadda not held (doubled consonant said single) (0.59 vs moaz 1.52)'])] whisper=0.148 unheard=[] lively=15.0
+     take 7: bad=1 [('العِرْق', ['I->A (unclear)'])] whisper=0.029 unheard=[] lively=14.8
+     take 8: bad=2 [('العِرْق', ['I->A (unclear)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.148 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.148 (8 takes)
+      say: فتشوفي العِرْء أَزْرَق، وِهُوَّ جواه دم أَحْمَر.
+      heard: فتشوف العرق أزرق وهو جوا دم أحمر
+      phones: f a tʃ uː f i l ɛ r a z r a w uː h uː a ɡ uː w a d a m a x m a r
+[7] E/Mariam: يعني جلدي بيعمل فلتر؟!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.9
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=26.4
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: يَعْنِي جِلْدِي بِيِعْمِل فِلْتَر؟
+      heard: يعني جلدي بيعمل فلتر
+      phones: j aː n i ɡ i l d b j aː m e l s e l t a r
+[8] P/Mohammed: بس في حيوانات دمها أزرق بجد!
+     take 1: bad=2 [('أَزْرَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('بِجَدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=10.4
+     take 2: bad=2 [('حَيَوَانَات', ['A->I']), ('بِجَدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=13.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=12.3
+     take 4: bad=2 [('دَمَّهَا', ['dropped A']), ('أَزْرَق', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=1 [('دَمَّهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=14.2
+     take 6: bad=4 [('فِي', ['I->A']), ('حَيَوَانَات', ['A->U']), ('دَمَّهَا', ['dropped A']), ('أَزْرَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.074 unheard=[] lively=12.1
+     take 7: bad=3 [('بَسّ', ['extra vowel I']), ('أَزْرَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('بِجَدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=12.3
+     take 8: bad=2 [('بَسّ', ['extra vowel I']), ('بِجَدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: بَسّ في حيوانات دمها أَزْرَق بِجَدّ!
+      heard: بس في حيوانات دمها أزرق بجد
+      phones: b a s s i f ħ a j w a n eː d a m m a h a ʔ a z ɹ a b i ɡ a d
+[9] P/Mohammed: زي الأخطبوط… دمه فيه نحاس بدل الحديد، فبيبقى أزرق.
+     take 1: bad=3 [('نَحَاس', ['dropped A']), ('فَبِيِبْقَى', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.0
+     take 2: bad=1 [('نَحَاس', ['dropped A'])] whisper=0.043 unheard=[] lively=14.9
+     take 3: bad=0 [] whisper=0.043 unheard=[] lively=13.4
+     take 4: bad=1 [('الأُخْطُبُوط', ['dropped U'])] whisper=0.000 unheard=[] lively=16.0
+     take 5: bad=1 [('الأُخْطُبُوط', ['dropped U'])] whisper=0.021 unheard=[] lively=15.9
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=12.6
+   => BEST bad=0 [] whisper=0.043 (6 takes)
+      say: زَيّ الأُخْطُبُوط، دَمُّه فيه نَحَاس بدل الحَدِيد، فبيبقى أزرق.
+      heard: زي الأخطبوط دمه في نحاس بدل الحديد فبيبقى زرق
+      phones: z a j l o x t u b uː t d a m u f iː n a ħ a z b a d a l a l ħ a d iː d f a b i b a z r a
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+     take 1: bad=1 [('عِيلِت', ['I->A (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=18.3
+     take 2: bad=2 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.302 unheard=['ازرا'] lively=18.6
+     take 3: bad=7 [('الأُخْطُبُوط', ['U->A (unclear)']), ('أَزْرَق', ['dropped A*']), ('دَه', ['dropped A']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->A (unclear)']), ('voice', ["voice drift 0.20-0.42 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.59-1.95 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['ازرا'] lively=14.1
+     take 4: bad=5 [('الأُخْطُبُوط', ['article l not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('مُلُوك', ['U->A (unclear)']), ('voice', ["voice drift 0.39-1.06 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.392 unheard=['عيله'] lively=26.6
+     take 5: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said'])] whisper=0.091 unheard=[] lively=21.6
+     take 6: bad=2 [('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)'])] whisper=0.498 unheard=['ازرا'] lively=20.3
+     take 7: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said'])] whisper=0.332 unheard=['ازرا'] lively=17.5
+     take 8: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['dropped I*', 'dropped I*'])] whisper=0.210 unheard=['ازرا'] lively=15.1
+   => BEST bad=1 [(5, 'عِيلِت', ['I->A (unclear)'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: الأُخْطُبُوط دَمُّه أَزْرَق؟ دَه مِن عِيلِت مُلُوك!
+      heard: الأخطبوت ده مؤزرق ده من عيلة ملوك
+      phones: ʔ i l ʔ u χ t u b u d d a m m u ʔ a z ɹ a d a m i n aː l i t m u l uː
+TOTAL dur 33.11 s | lines with vowel issues: 3 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4981.25it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 438/527 [00:00<00:00, 4368.71it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4803.10it/s]
+[0] E/Mariam: دي أنا متأكدة منها: الدم جوه العروق أزرق!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12724.47it/s]
+     take 1: bad=4 [('مِتْأَكِّدَة', ['dropped A']), ('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['U->W (vowel heard as consonant)', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.9
+     take 2: bad=3 [('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['shadda not held (doubled consonant said single) (0.71 vs moaz 2.47)']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.139 unheard=[] lively=22.9
+     take 3: bad=2 [('مِتْأَكِّدَة', ['shadda not held (doubled consonant said single) (0.69 vs moaz 1.65)']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.6
+     take 4: bad=1 [('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=23.0
+     take 5: bad=1 [('الدَّمّ', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=20.7
+     take 6: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('العُرُوق', ['U->W (vowel heard as consonant)', 'article l not said (ال dropped)'])] whisper=0.113 unheard=[] lively=20.4
+     take 7: bad=2 [('جُوَّه', ['shadda not held (doubled consonant said single) (0.36 vs moaz 2.47)', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['جوه'] lively=13.6
+     take 8: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.4
+   => BEST bad=1 [(6, 'العُرُوق', ['article l not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دِي أنا مِتْأَكِّدَة مِنْهَا: الدم جوه العروق أَزْرَق!
+      heard: دي أنا متأكدة منها الدم جوه العروق أزرق
+      phones: d iː ʔ a n a m i t ʔ a k i d a m i n h ʔ i d a m b ɡ uː w l a r uː a z ɹ a
+[5] P/Mohammed: اللون الأحمر بيدخل جوه أكتر… والأزرق بيرجع لعينِك.
+     take 1: bad=2 [('بِيُدْخُل', ['dropped I']), ('وِالأَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.1
+     take 2: bad=2 [('اللُّون', ['article il- not said (ال dropped)']), ('الأَحْمَر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=36.9
+     take 4: bad=1 [('الأَحْمَر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.1
+     take 5: bad=3 [('اللُّون', ['article il- not said (ال dropped)']), ('الأَحْمَر', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بِيُدْخُل', ['dropped I', 'extra vowel A'])] whisper=0.000 unheard=[] lively=16.6
+     take 6: bad=2 [('الأَحْمَر', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بِيُدْخُل', ['dropped I'])] whisper=0.000 unheard=[] lively=16.6
+     take 7: bad=1 [('بِيُدْخُل', ['dropped I', 'extra vowel A'])] whisper=0.000 unheard=[] lively=15.1
+     take 8: bad=1 [('بِيُدْخُل', ['dropped I', 'extra vowel A'])] whisper=0.000 unheard=[] lively=14.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: اللُّون الأَحْمَر بِيُدْخُل جُوَّه أَكْتَر، والأزرق بِيِرْجَع لِعِينِك.
+      heard: اللون الأحمر بيدخل جوه أكتر والأزرق بيرجع لعينك
+      phones: e l uː n a l a x m a r b i j t x u l ɡ oː w a a k t a r w i l a z r e b iː r ɡ aː l j a iː n i k
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+     take 1: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('دَه', ['dropped A'])] whisper=0.302 unheard=['ازرا'] lively=15.6
+     take 2: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=21.2
+     take 3: bad=3 [('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said'])] whisper=0.210 unheard=['ازرا'] lively=19.4
+     take 4: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.210 unheard=['ازرا'] lively=22.9
+     take 5: bad=4 [('الأُخْطُبُوط', ['U->A (unclear)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.210 unheard=['ازرا'] lively=21.9
+     take 6: bad=1 [('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.227 unheard=['ازرا'] lively=18.6
+     take 7: bad=2 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*', 'dropped A*'])] whisper=0.680 unheard=['ازرا'] lively=24.9
+     take 8: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->A (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=18.2
+   => BEST bad=1 [(5, 'عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.227 (8 takes)  <-- CHECK
+      say: الأُخْطُبُوط دمه أزرق؟ دَه من عيلت مُلُوك!
+      heard: الأخطبوت ده مؤزرة ده من عيلة ملوك
+      phones: i l χ t u b u d a m u ʔ a z ɹ a d a m i n aː l t m u l uː k
+TOTAL dur 33.09 s | lines with vowel issues: 2 | worst whisper 0.227
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5144.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▋  | 403/527 [00:00<00:00, 4022.47it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4849.43it/s]
+[0] E/Mariam: دي أنا متأكدة منها: الدم جوه العروق أزرق!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25969.41it/s]
+     take 1: bad=3 [('جُوَّه', ['shadda not held (doubled consonant said single) (0.75 vs moaz 2.47)']), ('العُرُوق', ['article l not said (ال dropped)']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.139 unheard=[] lively=17.9
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+     take 3: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)', 'extra vowel A']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.113 unheard=[] lively=23.2
+     take 4: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['dropped A', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=18.2
+     take 5: bad=3 [('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('العُرُوق', ['article l not said (ال dropped)'])] whisper=0.113 unheard=[] lively=14.5
+     take 6: bad=1 [('الدَّمّ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=23.2
+     take 7: bad=3 [('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['dropped A']), ('أَزْرَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['جوه'] lively=19.3
+     take 8: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('جُوَّه', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: دِي أَنَا مِتْأَكِّدَة مِنْهَا: الدَّمّ جوه العروق أزرق!
+      heard: دي أنا متأكدة منها الدم جوه العروق أزرق
+      phones: d iː ʔ a n a m i t a k i d a m i n h a i d a m m ɡ uː w a l a r uː a z ɹ a
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+     take 1: bad=3 [('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)'])] whisper=0.332 unheard=['ازرا'] lively=11.8
+     take 2: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.558 unheard=['ازرا', 'عيله'] lively=21.5
+     take 3: bad=4 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('مُلُوك', ['U->A (unclear)'])] whisper=0.257 unheard=[] lively=20.7
+     take 4: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->A (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=17.9
+     take 5: bad=2 [('الأُخْطُبُوط', ['U->A (unclear)']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said'])] whisper=0.302 unheard=['ازرا'] lively=20.6
+     take 6: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.030 unheard=[] lively=15.2
