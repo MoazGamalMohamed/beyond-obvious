@@ -1,47 +1,17 @@
   [FS-B49] line 2: slip-prone word 'أخف' (failed 92% of 36 takes) - consider rewording
 [FS-B49] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37726.40it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42158.81it/s]
 [FS-B49] re-voicing only lines [1]
   $ fisabil_vo.py FS-B49 8 1
-   line 0 E: vowels OK | words 0.023 | lively 20.9 | 2.95s
-   line 1 P: vowels [[5, 'بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)']]] | words 0.0 | lively 34.5 | 4.53s
-   line 2 P: vowels OK | words 0.0 | lively 17.2 | 2.94s
-   line 3 E: vowels OK | words 0.165 | lively 17.5 | 2.24s
-   line 4 P: vowels OK | words 0.044 | lively 15.7 | 3.97s
-   line 5 E: vowels OK | words 0.154 | lively 17.4 | 2.04s
-[FS-B49] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-B49 8 1
-   line 0 E: vowels OK | words 0.023 | lively 20.9 | 2.95s
-   line 1 P: vowels OK | words 0.02 | lively 36.7 | 4.57s
-   line 2 P: vowels OK | words 0.0 | lively 17.2 | 2.94s
-   line 3 E: vowels OK | words 0.165 | lively 17.5 | 2.24s
-   line 4 P: vowels OK | words 0.044 | lively 15.7 | 3.97s
-   line 5 E: vowels OK | words 0.154 | lively 17.4 | 2.04s
+   line 0 E: vowels OK | words 0.023 | lively 20.9 | 2.75s
+   line 1 P: vowels OK | words 0.022 | lively 14.1 | 4.17s
+   line 2 P: vowels OK | words 0.0 | lively 17.2 | 2.74s
+   line 3 E: vowels OK | words 0.165 | lively 17.5 | 2.09s
+   line 4 P: vowels OK | words 0.044 | lively 15.7 | 3.41s
+   line 5 E: vowels OK | words 0.154 | lively 17.4 | 2.0s
   $ fs_words.py FS-B49
-[FS-B49] lines [1] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-B49 8 1
-   line 0 E: vowels OK | words 0.023 | lively 20.9 | 2.75s
-   line 1 P: vowels [[5, 'بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)']]] | words 0.039 | lively 35.3 | 4.4s
-   line 2 P: vowels OK | words 0.0 | lively 17.2 | 2.74s
-   line 3 E: vowels OK | words 0.165 | lively 17.5 | 2.09s
-   line 4 P: vowels OK | words 0.044 | lively 15.7 | 3.41s
-   line 5 E: vowels OK | words 0.154 | lively 17.4 | 2.0s
-[FS-B49] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-B49 8 1
-   line 0 E: vowels OK | words 0.023 | lively 20.9 | 2.75s
-   line 1 P: vowels [[5, 'بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)']]] | words 0.02 | lively 17.0 | 4.51s
-   line 2 P: vowels OK | words 0.0 | lively 17.2 | 2.74s
-   line 3 E: vowels OK | words 0.165 | lively 17.5 | 2.09s
-   line 4 P: vowels OK | words 0.044 | lively 15.7 | 3.41s
-   line 5 E: vowels OK | words 0.154 | lively 17.4 | 2.0s
-[FS-B49] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-B49 8 1
-   line 0 E: vowels OK | words 0.023 | lively 20.9 | 2.75s
-   line 1 P: vowels [[5, 'بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)']]] | words 0.02 | lively 34.8 | 4.37s
-   line 2 P: vowels OK | words 0.0 | lively 17.2 | 2.74s
-   line 3 E: vowels OK | words 0.165 | lively 17.5 | 2.09s
-   line 4 P: vowels OK | words 0.044 | lively 15.7 | 3.41s
-   line 5 E: vowels OK | words 0.154 | lively 17.4 | 2.0s
-[FS-B49] lines [1] not clean yet -> stop
-  $ fs_words.py FS-B49
-[FS-B49] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B49 fix
+  $ fs_story.py FS-B49 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B49/FS-B49.mp4
+  $ fs_story.py FS-B49 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B49/cover.png
+  $ fs_story.py FS-B49 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B49/qa_sheet.png
+[FS-B49] QA: 19.2s, -14.4 LUFS
+[FS-B49] done in 8.9 min
