@@ -63,3 +63,24 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: الهرم ده فضل أعلى مبنى في الدنيا 3800 سنة
       phones: e l h o r o n d a f u d u l a l e m a b n e f e d u ɲ i a t e l e t e l e f w u t u m n u m iː ts s a n e
 TOTAL dur 7.26 s | lines with vowel issues: 0 | worst whisper 0.242
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6145.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5862.18it/s]
+[0] P/Mohammed: الهرم ده فضل أعلى مبنى في الدنيا… آلاف السنين!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33423.26it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.2
+     take 2: bad=2 [('الهَرَم', ['A->U', 'article il- not said (ال dropped)']), ('آلَاف', ['dropped A'])] whisper=0.000 unheard=[] lively=18.6
+     take 3: bad=2 [('الهَرَم', ['dropped A*']), ('فِضِل', ['dropped I'])] whisper=0.000 unheard=[] lively=15.2
+     take 4: bad=2 [('الهَرَم', ['dropped A*']), ('فِضِل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.7
+     take 5: bad=2 [('الهَرَم', ['A->U']), ('فِضِل', ['dropped I'])] whisper=0.000 unheard=[] lively=12.1
+     take 6: bad=2 [('الهَرَم', ['dropped A*']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.7
+     take 7: bad=3 [('الهَرَم', ['dropped A*']), ('فِضِل', ['dropped I']), ('آلَاف', ['dropped A'])] whisper=0.000 unheard=[] lively=17.2
+     take 8: bad=1 [('الهَرَم', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الهَرَم دَه فِضِل أَعْلَى مَبْنَى فِي الدُّنْيَا، آلَاف السِّنِين!
+      heard: الهرم ده فضل أعلى مبنى في الدنيا ألاف السنين
+      phones: e l h ɑ r o m d e f u d a l ʔ a l a m a b n a f i d u n j a e l e f i s s i n iː n
+TOTAL dur 6.62 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31424.67it/s]
+l0 cut 0.30s flow=gentle nbad=0 pauses=0 | الهرم@0.00 | ده@0.51 | فضل@0.47 | أعلى@1.07 | مبنى@1.43 | في@1.77 | الدنيا@1.87 | آلاف@2.35 | السنين!@2.79
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | العمارة@0.15 | اللي@0.51 | جنبنا@0.67 | وقعت@1.05 | بعد@1.43 | عشرين@1.67 | سنة!@2.05

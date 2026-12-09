@@ -1,16 +1,10 @@
   [FS-U04] line 1: slip-prone word 'وقعت' (failed 77% of 48 takes) - consider rewording
 [FS-U04] check OK (2 lines)
-[FS-U04] re-voicing only lines [0, 1]
-  $ fisabil_vo.py FS-U04 8 0,1
-   line 0 P: vowels OK | words 0.242 | lively 16.1 | 4.71s
-   line 1 E: vowels OK | words 0.0 | lively 15.9 | 2.7s
-[FS-U04] lines [0] not clean yet -> another round
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22217.59it/s]
+   line 0: not heard ['وتمنميت']
+[FS-U04] re-voicing only lines [0]
   $ fisabil_vo.py FS-U04 8 0
-   line 0 P: vowels OK | words 0.242 | lively 14.0 | 4.45s
+   line 0 P: vowels OK | words 0.0 | lively 13.2 | 3.92s
    line 1 E: vowels OK | words 0.0 | lively 15.9 | 2.7s
-[FS-U04] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-U04 8 0
-   line 0 P: vowels OK | words 0.242 | lively 14.2 | 4.56s
-   line 1 E: vowels OK | words 0.0 | lively 15.9 | 2.7s
-[FS-U04] lines [0] not clean yet -> stop
-[FS-U04] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-U04 fix
+  $ fs_words.py FS-U04
+[FS-U04] voice verified (all lines pass the gate) in 28.7 min
