@@ -294,3 +294,181 @@ l4 cut 0.16s flow=live nbad=0 pauses=0 | بليزر@0.00 | ومغناطيس@0.50
 l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هحط@0.37 | الآيس@0.83 | كريم@1.09 | بتاعي@1.29 | هناك!@1.57
 [FS/FS-A56] 19.84s 1190 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A56/FS-A56.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13807.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12007.03it/s]
+[1] P/Mohammed: الفضا برد أوي… بس أبرد مكان هنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44845.29it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 35046.96it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('مَكَان', ['A->I']), ('عَلَى', ['dropped A'])] whisper=0.050 unheard=[] lively=33.6
+     take 2: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=14.9
+     take 3: bad=1 [('أَبْرَد', ['extra vowel A'])] whisper=0.025 unheard=[] lively=16.1
+     take 4: bad=1 [('أَبْرَد', ['A->U'])] whisper=0.075 unheard=[] lively=13.2
+     take 5: bad=3 [('الفَضَا', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.70 vs 0.83)'])] whisper=0.025 unheard=[] lively=11.2
+     take 6: bad=2 [('أَبْرَد', ['extra vowel A']), ('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=13.0
+     take 7: bad=1 [('أَبْرَد', ['A->U'])] whisper=0.025 unheard=[] lively=13.9
+     take 8: bad=2 [('الفَضَا', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.82)'])] whisper=0.050 unheard=[] lively=12.1
+   => BEST bad=1 [(4, 'أَبْرَد', ['extra vowel A'])] whisper=0.025 (8 takes)  <-- CHECK
+      say: الفَضَا بَرْد أَوِي، بَسّ أَبْرَد مكان هنا عَلَى الأرض!
+      heard: الفضى برد قوي بس أبرد مكان هنا على الأرض
+      phones: e l f ɔ d ɑ b a r d e a i b a s s ɑ a b r o d m e k e n h e n a h a l a l o r t
+[5] E/Mariam: خلاص… هحط الآيس كريم بتاعي هناك!
+     take 1: bad=3 [('الآيْس', ['A->O', 'article l not said (ال dropped)', 'extra vowel I']), ('هِنَاك', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.72 vs 0.80)'])] whisper=0.033 unheard=[] lively=17.4
+     take 2: bad=2 [('هِنَاك', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.75)'])] whisper=0.000 unheard=[] lively=12.3
+     take 3: bad=2 [('الآيْس', ['extra vowel A']), ('هِنَاك', ['dropped I'])] whisper=0.000 unheard=[] lively=13.4
+     take 4: bad=2 [('هِنَاك', ['I->J (vowel heard as consonant)']), ('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.46 vs 0.63)'])] whisper=0.000 unheard=[] lively=18.6
+     take 5: bad=1 [('كِرِيم', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.2
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=14.2
+     take 7: bad=1 [('هِنَاك', ['I->J (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=14.3
+     take 8: bad=2 [('هِنَاك', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.60 vs 0.66)'])] whisper=0.000 unheard=[] lively=16.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: خَلَاص، هحط الآيس كِرِيم بِتَاعِي هِنَاك!
+      heard: خلاص هحط الايس كريم بتاعي هناك
+      phones: x a l a s a x ɔ d ə l aɪ s ɡ ə r iː m b i t aɪ h ə n eː k
+TOTAL dur 17.51 s | lines with vowel issues: 1 | worst whisper 0.031
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14758.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12285.11it/s]
+[1] P/Mohammed: الفضا برد أوي… بس أبرد مكان هنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33948.36it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28220.18it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الفَضَا', ['article il- not said (ال dropped)']), ('أَوِي', ['A->U'])] whisper=0.025 unheard=[] lively=12.3
+     take 2: bad=1 [('الفَضَا', ['A->U'])] whisper=0.025 unheard=[] lively=13.6
+     take 3: bad=1 [('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=19.8
+     take 4: bad=3 [('الفَضَا', ['article il- not said (ال dropped)']), ('أَبْرَد', ['extra vowel O']), ('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=12.6
+     take 5: bad=1 [('أَبْرَد', ['A->U'])] whisper=0.025 unheard=[] lively=32.8
+     take 6: bad=2 [('أَبْرَد', ['extra vowel A']), ('مَكَان', ['dropped A'])] whisper=0.025 unheard=[] lively=12.5
+     take 7: bad=1 [('أَبْرَد', ['extra vowel A'])] whisper=0.025 unheard=[] lively=14.1
+     take 8: bad=3 [('الفَضَا', ['article il- not said (ال dropped)']), ('أَبْرَد', ['A->I']), ('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=33.9
+   => BEST bad=1 [(4, 'أَبْرَد', ['A->U'])] whisper=0.025 (8 takes)  <-- CHECK
+      say: الفضا بَرْد أوي، بس أبرد مكان هِنَا عَلَى الأَرْض!
+      heard: الفضى برد قوي بس أبرد مكان هنا على الأرض
+      phones: e l f ɔ d a b a r d a i b a s a b r u d m a k e n h i n a a l a l o r t
+TOTAL dur 17.46 s | lines with vowel issues: 1 | worst whisper 0.031
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14528.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12083.96it/s]
+[1] P/Mohammed: الفضا برد أوي… بس أبرد مكان هنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31771.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 41315.54it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ['third voice at 1.25 s: sounds like Yehia, not Mohammed (0.66 vs 0.81)'])] whisper=0.025 unheard=[] lively=13.6
+     take 2: bad=1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.79)'])] whisper=0.025 unheard=[] lively=12.6
+     take 3: bad=1 [('عَلَى', ['dropped A'])] whisper=0.075 unheard=[] lively=13.2
+     take 4: bad=3 [('أَبْرَد', ['extra vowel O']), ('عَلَى', ['dropped A']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.70 vs 0.81)'])] whisper=0.025 unheard=[] lively=14.0
+     take 5: bad=2 [('بَسّ', ['extra vowel e']), ('أَبْرَد', ['A->I'])] whisper=0.025 unheard=[] lively=12.7
+     take 6: bad=0 [] whisper=0.025 unheard=[] lively=17.8
+     take 7: bad=1 [('أَبْرَد', ['A->I'])] whisper=0.025 unheard=[] lively=12.4
+     take 8: bad=1 [('مَكَان', ['dropped A'])] whisper=0.025 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.025 (8 takes)
+      say: الفَضَا بَرْد أوي، بس أبرد مَكَان هِنَا عَلَى الأَرْض!
+      heard: الفضى برد قوي بس أبرد مكان هنا على الأرض
+      phones: a l f ɔ d a b a r d e a w iː b a s s ʔ a b r o d m a k e n h i n aː l a l ʔ o r d
+TOTAL dur 17.5 s | lines with vowel issues: 0 | worst whisper 0.031
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34594.89it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 35874.11it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أبرد@0.00 | مكان@0.52 | في@0.64 | الكون@0.76 | أكيد@1.07 | في@1.35 | الفضا!@1.45
+l1 cut 0.00s flow=protect nbad=0 pauses=1 | الفضا@0.00 | برد@0.45 | أوي@0.69 | بس@0.95 | أبرد@1.47 | مكان@1.85 | هنا@2.15 | على@2.39 | الأرض!@2.59
+l2 cut 0.07s flow=tight nbad=0 pauses=0 | العلماء@0.00 | في@0.46 | المعمل@0.54 | بيهدّوا@1.00 | الذرات@1.48 | زي@2.04 | ما@2.63 | تكون@2.81 | نايمة!@3.11
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | أبرد@0.00 | من@0.48 | الفضا؟!@0.58 | طب@1.21 | بيبردوها@1.45 | بإيه؟@1.95
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | بليزر@0.00 | ومغناطيس@0.50 | وتبقى@1.20 | أبرد@1.92 | من@2.28 | الفضا@2.48 | بمليارات@2.96 | المرات!@3.50
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هحط@0.36 | الآيس@0.64 | كريم@0.90 | بتاعي@1.16 | هناك!@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13660.24it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11978.40it/s]
+[1] P/Mohammed: الفضا برد أوي… بس أبرد مكان هنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31958.32it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30883.16it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('أَبْرَد', ['extra vowel A'])] whisper=0.025 unheard=[] lively=18.5
+     take 2: bad=3 [('الفَضَا', ['article il- not said (ال dropped)']), ('أَبْرَد', ['A->I']), ('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=11.9
+     take 3: bad=1 [('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=13.1
+     take 4: bad=1 [('الفَضَا', ['A->U'])] whisper=0.050 unheard=[] lively=13.3
+     take 5: bad=3 [('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عَلَى', ['dropped A']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.83)'])] whisper=0.025 unheard=[] lively=14.4
+     take 6: bad=1 [('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=14.6
+     take 7: bad=1 [('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=12.5
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=13.5
+   => BEST bad=1 [(4, 'أَبْرَد', ['extra vowel A'])] whisper=0.025 (8 takes)  <-- CHECK
+      say: الفَضَا بَرْد أَوِي، بَسّ أَبْرَد مَكَان هِنَا عَلَى الأَرْض!
+      heard: الفضى برد قوي بس أبرد مكان هنا على الأرض
+      phones: e l f ɔ d ɔ b a r d e aʊ iː b a s s a a b r ɔ d m e k eː n h i n a a l a l o r d
+[4] P/Mohammed: بليزر ومغناطيس… وتبقى أبرد من الفضا بمليارات المرات!
+     take 1: bad=2 [('وِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('بِمِلْيَارَات', ['extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=15.0
+     take 2: bad=1 [('المَرَّات', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=11.6
+     take 4: bad=0 [] whisper=0.040 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: بِلِيزَر وِمَغْنَاطِيس، وتبقى أَبْرَد مِن الفَضَا بِمِلْيَارَات المرات!
+      heard: بليزر ومغناطيس وتبقى أبرد من الفضاء بمليارات المرات
+      phones: b i l iː z a r uː u m a ʁ n a t iː s uː t e b a a b r a d m i n e l f a d a b e m i l j a r a t ɯ l m a r r oː t
+TOTAL dur 18.23 s | lines with vowel issues: 1 | worst whisper 0.031
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14199.07it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11456.16it/s]
+[1] P/Mohammed: الفضا برد أوي… بس أبرد مكان هنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29013.54it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30896.84it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('أَبْرَد', ['extra vowel O'])] whisper=0.025 unheard=[] lively=11.5
+     take 2: bad=3 [('أَبْرَد', ['A->I']), ('مَكَان', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=14.6
+     take 3: bad=3 [('أَبْرَد', ['A->I']), ('عَلَى', ['dropped A']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.82)'])] whisper=0.025 unheard=[] lively=13.5
+     take 4: bad=2 [('أَبْرَد', ['extra vowel A']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.87)'])] whisper=0.025 unheard=[] lively=13.5
+     take 5: bad=3 [('أَبْرَد', ['A->I']), ('عَلَى', ['dropped A']), ('الأَرْض', ['extra vowel U'])] whisper=0.025 unheard=[] lively=13.9
+     take 6: bad=0 [] whisper=0.025 unheard=[] lively=14.9
+     take 7: bad=2 [('الفَضَا', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.83)'])] whisper=0.025 unheard=[] lively=31.2
+     take 8: bad=1 [('أَبْرَد', ['extra vowel A'])] whisper=0.025 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.025 (8 takes)
+      say: الفَضَا بَرْد أَوِي، بَسّ أَبْرَد مكان هِنَا عَلَى الأَرْض!
+      heard: الفضى برد قوي بس أبرد مكان هنا على الأرض
+      phones: e l f ɔ d ɑ b a r d e a iː b a s s ʔ a b r o d m a k e n h i n a a l a l o r d
+TOTAL dur 18.15 s | lines with vowel issues: 0 | worst whisper 0.031
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 48470.56it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 54222.63it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أبرد@0.00 | مكان@0.52 | في@0.64 | الكون@0.76 | أكيد@1.07 | في@1.35 | الفضا!@1.45
+l1 cut 0.17s flow=tight nbad=0 pauses=0 | الفضا@0.00 | برد@0.40 | أوي@0.66 | بس@0.96 | أبرد@1.33 | مكان@1.73 | هنا@2.01 | على@2.25 | الأرض!@2.49
+l2 cut 0.07s flow=tight nbad=0 pauses=0 | العلماء@0.00 | في@0.46 | المعمل@0.54 | بيهدّوا@1.00 | الذرات@1.48 | زي@2.04 | ما@2.63 | تكون@2.81 | نايمة!@3.11
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | أبرد@0.00 | من@0.48 | الفضا؟!@0.58 | طب@1.21 | بيبردوها@1.45 | بإيه؟@1.95
+l4 cut 0.00s flow=tight nbad=3 pauses=0 | بليزر@0.00 | ومغناطيس@0.54 | وتبقى@1.49 | أبرد@1.99 | من@2.33 | الفضا@2.53 | بمليارات@3.05 | المرات!@3.71
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هحط@0.36 | الآيس@0.64 | كريم@0.90 | بتاعي@1.16 | هناك!@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12500.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10798.23it/s]
+[4] P/Mohammed: بليزر ومغناطيس… وتبقى أبرد من الفضا بمليارات المرات!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28796.49it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48709.23it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('وِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَرَّات', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.4
+     take 2: bad=1 [('المَرَّات', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.2
+     take 3: bad=1 [('المَرَّات', ['article l not said (ال dropped)'])] whisper=0.040 unheard=[] lively=15.3
+     take 4: bad=1 [('وِمَغْنَاطِيس', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.020 unheard=[] lively=12.9
+     take 5: bad=4 [('وِمَغْنَاطِيس', ['A->U', 'said light (1.14 x plain a, needs <= 0.92): heavy letter not heard']), ('وِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('أَبْرَد', ['extra vowel A']), ('المَرَّات', ['shadda not held (doubled consonant said single) (0.55 vs moaz 1.65)'])] whisper=0.123 unheard=[] lively=13.3
+     take 6: bad=0 [] whisper=0.020 unheard=[] lively=15.1
+     take 7: bad=2 [('وِمَغْنَاطِيس', ['extra vowel A']), ('مِن', ['dropped I'])] whisper=0.020 unheard=[] lively=15.4
+     take 8: bad=0 [] whisper=0.020 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.02 (8 takes)
+      say: بِلِيزَر وِمَغْنَاطِيس، وتبقى أَبْرَد مِن الفَضَا بمليارات المَرَّات!
+      heard: بليزر ومغناطيس وتبقى أبرد من الفضى بمليارات المرات
+      phones: v iː l iː z a r uː m a r m a t iː s u t i b a a b r a d m e n ə l f ɔ d a b ə m i l j ɔ r ɔ t ə l m a r l oː t
+TOTAL dur 17.71 s | lines with vowel issues: 0 | worst whisper 0.031
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32146.07it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 52164.06it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أبرد@0.00 | مكان@0.52 | في@0.64 | الكون@0.76 | أكيد@1.07 | في@1.35 | الفضا!@1.45
+l1 cut 0.17s flow=tight nbad=0 pauses=0 | الفضا@0.00 | برد@0.40 | أوي@0.66 | بس@0.96 | أبرد@1.33 | مكان@1.73 | هنا@2.01 | على@2.25 | الأرض!@2.49
+l2 cut 0.07s flow=tight nbad=0 pauses=0 | العلماء@0.00 | في@0.46 | المعمل@0.54 | بيهدّوا@1.00 | الذرات@1.48 | زي@2.04 | ما@2.63 | تكون@2.81 | نايمة!@3.11
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | أبرد@0.00 | من@0.48 | الفضا؟!@0.58 | طب@1.21 | بيبردوها@1.45 | بإيه؟@1.95
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | بليزر@0.00 | ومغناطيس@0.44 | وتبقى@1.16 | أبرد@1.86 | من@2.18 | الفضا@2.30 | بمليارات@2.74 | المرات!@3.38
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هحط@0.36 | الآيس@0.64 | كريم@0.90 | بتاعي@1.16 | هناك!@1.48
