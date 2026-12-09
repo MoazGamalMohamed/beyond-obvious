@@ -11,7 +11,7 @@ below it (LOW_RULES) or a long squeal far above it (HIGH) sounds like a differen
 (fisabil_tts.full_check) and on the shipped audio (vo_gate)."""
 import numpy as np
 
-VERSION = "vid3"
+VERSION = "vid4"     # vid4 (Dec 9): + the locked-identity check (eg_voicelock): a jump to another speaker at a normal pitch
 VOICE_F0 = {"Mohammed": 109.0, "Mariam": 204.0}     # Hz, median phrase pitch of the shipped December lines
 FEMALE = {"Mariam", "Yasmin"}
 # (ratio below, for at least this long): the deeper the drop, the shorter it may be before a listener hears another
@@ -65,4 +65,8 @@ def check(wav, voice):
         elif low or (r > HIGH and d >= HIGH_MIN):
             bad.append(f"voice drift {t0:.2f}-{t1:.2f} s at {m:.0f} Hz = {r:.2f}x {voice}'s normal pitch "
                        f"({'sounds like another, deeper speaker' if low else 'squeal'})")
+    import os
+    if os.environ.get("FS_VOICELOCK", "1") != "0":    # moaz, Dec 9: the identity itself, not only the pitch
+        import eg_voicelock
+        bad += eg_voicelock.check(wav, voice)
     return bad

@@ -153,13 +153,17 @@ def run(key):
                     nb = 1
             tried.append((nb, tag, tw, wv, cut, rep, pz))
             return nb == 0 and not pz
-        ok = attempt("live", 0.12, True) or attempt("tight", 0.12, False)
+        # voice lock (moaz, Dec 9): the shipped audio is the take's own voice. The "liven" pitch widening
+        # (Praat PSOLA, +0.8 st for Mariam) is off: it pushed low notes lower and high notes higher, and lines
+        # with and without it sounded like two different people in one video. FS_LIVEN=1 brings it back.
+        LV = os.environ.get("FS_LIVEN", "0") == "1"
+        ok = (LV and attempt("live", 0.12, True)) or attempt("tight", 0.12, False)
         if not ok:
             # a cut right next to a word can flip the listener on that word (FS-A02 «أبيض»): keep the gaps around the
             # words that flipped and close every other in-phrase gap, before falling back to gentler trimming.
             flip = {i for t in tried for i, _w, _y in t[5]}
             prot = {k for k, w in enumerate(script_words(text)) if k in flip}
-            ok = (prot and (attempt("protect_live", 0.12, True, prot) or attempt("protect", 0.12, False, prot))) \
+            ok = (prot and ((LV and attempt("protect_live", 0.12, True, prot)) or attempt("protect", 0.12, False, prot))) \
                 or attempt("gentle", 0.30, False) or attempt("edges", 99.0, False)
         if not ok:
             # last resort: the untouched take (the one the listener passed while recording), re-checked as shipped.

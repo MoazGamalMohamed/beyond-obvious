@@ -156,3 +156,57 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: أول واحدة سهلة السمكة الدهبي بتنسى قبل ما تلف لفة واحدة في الحوض
       phones: a w a l w a ħ d a s a h l a ʔ i s s a m a k a d d a h a b iː b i t i n s a ʔ a b l m a t j a f l a f ɔ ħ d a f a l χ uː d
 TOTAL dur 30.75 s | lines with vowel issues: 1 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4830.44it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 415/527 [00:00<00:00, 4144.53it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4743.81it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24958.04it/s]
+     take 1: bad=2 [('أَوِّل', ['I->A (unclear)']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.287 unheard=[] lively=21.4
+     take 2: bad=1 [('أَوِّل', ['dropped A'])] whisper=0.155 unheard=[] lively=17.4
+     take 3: bad=3 [('سَهْلَة', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A'])] whisper=0.227 unheard=['سهله'] lively=14.1
+     take 4: bad=4 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('بِتِنْسَى', ['I->A (unclear)']), ('عَلَى', ['dropped A', 'A->O'])] whisper=0.048 unheard=[] lively=21.2
+     take 5: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A'])] whisper=0.131 unheard=[] lively=17.7
+     take 6: bad=2 [('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.024 unheard=[] lively=16.2
+     take 7: bad=1 [('عَلَى', ['dropped A'])] whisper=0.024 unheard=[] lively=18.7
+     take 8: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=16.8
+   => BEST bad=1 [(6, 'عَلَى', ['dropped A'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: أَوِّل وَاحْدَة سَهْلَة: السمكة الدَّهَبِي بتنسى على طُول!
+      heard: أول وحدة سهلة السمكة الدهبي بتنسى على طول
+      phones: ʔ a w l w a ħ d a s a h l a ʔ i s s a m a k a d a h a b i b t i n s aː l a t uː l
+TOTAL dur 29.48 s | lines with vowel issues: 1 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5168.94it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 436/527 [00:00<00:00, 4358.09it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4996.41it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17640.43it/s]
+     take 1: bad=4 [('أَوِّل', ['I->A (unclear)']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.155 unheard=[] lively=16.2
+     take 2: bad=3 [('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A']), ('voice', ["voice drift 0.22-1.20 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.048 unheard=[] lively=24.6
+     take 3: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.239 unheard=[] lively=16.3
+     take 4: bad=4 [('أَوِّل', ['extra vowel A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.024 unheard=[] lively=13.7
+     take 5: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.071 unheard=[] lively=17.4
+     take 6: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('بِتِنْسَى', ['I->A (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=13.7
+     take 7: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.5
+     take 8: bad=2 [('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.048 unheard=[] lively=17.0
+   => BEST bad=1 [(3, 'السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.239 (8 takes)  <-- CHECK
+      say: أَوِّل وَاحْدَة سَهْلَة: السَّمَكَة الدَّهَبِي بِتِنْسَى عَلَى طول!
+      heard: أول وحدة سهلة سمكة الذهب بتنسى على طول
+      phones: a w i l w a ħ d a s a h l a s a m a k a d d a h a b i b t i n s aː ʕ a l a t uː l
+TOTAL dur 29.48 s | lines with vowel issues: 1 | worst whisper 0.239
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5070.34it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  71%|███████   | 374/527 [00:00<00:00, 3737.15it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4953.25it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13598.19it/s]
+     take 1: bad=1 [('عَلَى', ['dropped A'])] whisper=0.108 unheard=[] lively=20.2
+     take 2: bad=3 [('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A']), ('voice', ["voice drift 0.18-0.59 s at 136 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.024 unheard=[] lively=17.2
+     take 3: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.334 unheard=[] lively=18.6
+     take 4: bad=2 [('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.048 unheard=[] lively=20.2
+     take 5: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.131 unheard=[] lively=20.5
+     take 6: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.287 unheard=[] lively=14.2
+     take 7: bad=2 [('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.179 unheard=[] lively=14.0
+     take 8: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A'])] whisper=0.024 unheard=[] lively=15.8
+   => BEST bad=1 [(3, 'السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.131 (8 takes)  <-- CHECK
+      say: أول وَاحْدَة سهلة: السَّمَكَة الدَّهَبِي بِتِنْسَى عَلَى طول!
+      heard: أول وحدة سهلة، السمكة الذهب بتنسى على طول
+      phones: ʔ a w l w a ħ d a s a h l a s s a m a k a d d a h a b i b i t i n s a ʕ a l a t uː l
+TOTAL dur 29.24 s | lines with vowel issues: 1 | worst whisper 0.131

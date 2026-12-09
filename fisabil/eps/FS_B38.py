@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Life_of_Riley")
 EP = dict(code="FS-B38", kind="ليه", title="ليه بتشوف وشوش في البريزة والشنط؟ 😮", hook="وشوش في كل حتة؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "الحيطة دي ليها وش… وشكلها متخضة!"),
+    ("E", "الحيطة دي ليها وش… وشكلها مخضوضة!"),
     ("P", "المخ بيدور على الوشوش في كل حتة… حتى في البريزة!"),
     ("P", "عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا."),
     ("E", "عشان كده الشنطة دي شكلها زعلانة؟"),
@@ -20,7 +20,7 @@ CAPTION = "البريزة دي بتبصلك؟ مش لوحدك… مخك بيشو
 PIN = "صوّر أغرب وش شفته في حاجة… واكتب لنا هو إيه 😂👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("ليها وش!", "وش"),
-         props=[P("1f50c", w=0, x=820, y=500, size=230, anim="shake"), P("1f62e", w="متخضة", x=250, y=560, size=200, anim="pop")]),
+         props=[P("1f50c", w=0, x=820, y=500, size=230, anim="shake"), P("1f62e", w="مخضوضة", x=250, y=560, size=200, anim="pop")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f9e0", w="المخ", x=380, y=720, size=260, anim="pulse"),
          P("1f440", w="الوشوش", x=780, y=700, size=240, anim="bob")], labels=[("بيدور على وشوش", "بيدور", 540, 380)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f440", w="معرفة", x=540, y=720, size=320, anim="pop")],

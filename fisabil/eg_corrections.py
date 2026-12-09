@@ -240,4 +240,25 @@ ERRORS = [
     ("2026-12-09", "F0301 c1 L0 (13 words; il- of الحوض dropped after في, extra vowel in تلف)",
      "reworded: «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!» (states the myth in his words)",
      "films/FS_F03 (c1)"),
+    ("2026-12-09", "moaz: B38 (Jan 13) «وشكلها متخضة» is wrong, the word is مخضوضة (he also said مخضوضة in his reading)",
+     "B38 L0 + its sticker now «مخضوضة»; LEX مخضوضة = مَخْضُوضَة (source moaz; natives write مَخْضُوض)",
+     "eps/FS_B38.py, eg_lexicon.LEX"),
+    ("2026-12-09", "moaz: «بتنقذ» said with a hamza (bitin'iz); it must keep ق (his reading: bitinqiz, binqiz, binqizni)",
+     "eg_vowels.QREQ: ق must be heard as q in بتنقذ/بينقذ/بينقذني/ينقذك (glottal or dropped = error); no hamza "
+     "spellings for them (fisabil_tts.alts); LEX spoken ذ->ز as he says it, source moaz. Re-voiced B38 L2, A39 L5, B25 L5",
+     "eg_vowels.QREQ, fisabil_tts.alts, eg_lexicon.LEX"),
+    ("2026-12-09", "moaz: a THIRD voice still heard (Titan short A38 and maybe others): the voice model slides into the "
+     "timbre of one of its OTHER built-in speakers for a phrase (A02 «ست شهور ليل» = Hassan, A10 «بلية صغيرة» = Ali)",
+     "eg_voicelock: Mohammed and Mariam are LOCKED before voicing (fixed reference clips + identity profile); every "
+     "stretch of every take must be identified as its own speaker among all 20 voices the model knows, on every take "
+     "and on the shipped audio; no pitch reshaping after the take (identity-safe flow)",
+     "eg_voicelock.py, fisabil_tts.full_check, fs_words"),
+    ("2026-12-09", "film chunks failing after 3 voicing rounds: F0300 L1 (مصدقاها unclear), L5 (يلا unheard + drift); "
+     "F0302 L0 (بيتجنن dropped i), L5 (قماشة/زرقا MSA q); F0101 L3/L4 (قد MSA q, المتوسط), L12 (عجلة dropped a); "
+     "F0106 L5 (عضم/علاج dropped vowels)",
+     "reworded with words from moaz's film reading: «ناس كتير مصدقة الكلام ده… وهو غلط.», «بس لو طلعت أنا غلطانة "
+     "في كله… متقولش لحد!», «طب والتور؟ بيهجم على اللون الأحمر!», «جربوا يحركوا قماشة لونها تاني… هجم عليهم بنَفْس "
+     "الطريقة.», «والحجر الواحد وزنه تقريبًا… زي عربيتين.», «والأرض اللي تحته… زي سبع ملاعب كورة تقريبًا.», «من غير "
+     "ونش… ولا حتى عربية.», «وكتير… وكان فيه علاج للعمال.»",
+     "films/FS_F01 (c1, c6), films/FS_F03 (cold, c2)"),
 ]

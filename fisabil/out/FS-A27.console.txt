@@ -1,16 +1,20 @@
 [FS-A27] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20097.47it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29183.99it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 29487.39it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 5: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.62 vs 0.93)'])]
 [FS-A27] re-voicing only lines [5]
   $ fisabil_vo.py FS-A27 8 5
-   line 0 E: vowels OK | words 0.0 | lively 13.8 | 2.16s
-   line 1 P: vowels OK | words 0.03 | lively 14.7 | 2.96s
-   line 2 P: vowels OK | words 0.04 | lively 13.1 | 2.96s
-   line 3 E: vowels OK | words 0.037 | lively 19.3 | 2.36s
-   line 4 P: vowels OK | words 0.029 | lively 15.1 | 3.15s
-   line 5 E: vowels OK | words 0.0 | lively 23.3 | 2.2s
+   line 0 E: vowels OK | words 0.0 | lively 13.8 | 2.12s
+   line 1 P: vowels OK | words 0.03 | lively 14.7 | 2.8s
+   line 2 P: vowels OK | words 0.04 | lively 13.1 | 2.71s
+   line 3 E: vowels OK | words 0.037 | lively 19.3 | 2.41s
+   line 4 P: vowels OK | words 0.029 | lively 15.1 | 2.72s
+   line 5 E: vowels OK | words 0.0 | lively 19.2 | 2.2s
   $ fs_words.py FS-A27
   $ fs_story.py FS-A27 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A27/FS-A27.mp4
   $ fs_story.py FS-A27 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A27/cover.png
   $ fs_story.py FS-A27 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A27/qa_sheet.png
-[FS-A27] QA: 17.7s, -14.4 LUFS
-[FS-A27] done in 20.5 min
+[FS-A27] QA: 17.8s, -14.4 LUFS
+[FS-A27] done in 20.8 min

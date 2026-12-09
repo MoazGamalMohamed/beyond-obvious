@@ -1,0 +1,40 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8031.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  95%|█████████▌| 502/527 [00:00<00:00, 5004.55it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5061.35it/s]
+[0] E/Mariam: ونرجع للأخيرة… العشرة في المِيَّة بتاعة المخ.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11505.15it/s]
+Traceback (most recent call last):
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_vo.py", line 53, in <module>
+    r = FT.synth_best(tts, wm, text, spk, params, out, n=N, log=lambda s: print(s, flush=True), ref=ref,
+                      min_pass=int(os.environ.get(f"FS_MINPASS_{who}", os.environ.get("FS_MINPASS", "2"))))
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_tts.py", line 432, in synth_best
+    nbad, rep, ph = full_check(p, targets, strict, hard_set(toks), cons, breaks, speaker)
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_tts.py", line 79, in full_check
+    drift = VID.check(wav, voice)
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voiceid.py", line 71, in check
+    bad += eg_voicelock.check(wav, voice)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 182, in check
+    for t, o, x, xn, s, sn in measure(wav, voice):
+                              ~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 161, in measure
+    S = _embed([s for _, s in W]) @ P.T
+        ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 96, in _embed
+    M = _model()
+  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 67, in _model
+    _M["fe"] = AutoFeatureExtractor.from_pretrained(MODEL)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/transformers/models/auto/feature_extraction_auto.py", line 365, in from_pretrained
+    config_dict, _ = FeatureExtractionMixin.get_feature_extractor_dict(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, **hub_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/transformers/feature_extraction_utils.py", line 545, in get_feature_extractor_dict
+    raise OSError(
+    ...<4 lines>...
+    )
+OSError: Can't load feature extractor for 'microsoft/wavlm-base-plus-sv'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'microsoft/wavlm-base-plus-sv' is the correct path to a directory containing a preprocessor_config.json file

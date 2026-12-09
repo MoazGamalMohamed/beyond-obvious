@@ -1,10 +1,12 @@
   [FS-B31] line 3: slip-prone word 'بياخد' (failed 72% of 80 takes) - consider rewording
 [FS-B31] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23980.06it/s]
-   rescore line 3: 1 -> 0 []
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36777.68it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 38659.86it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
   $ fs_words.py FS-B31
   $ fs_story.py FS-B31 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B31/FS-B31.mp4
   $ fs_story.py FS-B31 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B31/cover.png
   $ fs_story.py FS-B31 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B31/qa_sheet.png
 [FS-B31] QA: 19.9s, -14.4 LUFS
-[FS-B31] done in 8.7 min
+[FS-B31] done in 6.6 min

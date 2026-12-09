@@ -44,6 +44,8 @@ for i, (who, text, opts) in enumerate(EP["lines"]):
     if ONLY is not None and i not in ONLY and i in old:
         meta.append(old[i]); continue
     spk = VOICE[who]
+    import eg_voicelock
+    eg_voicelock.assert_locked(spk)                       # moaz, Dec 9: the two identities are locked before voicing
     out = os.path.join(VO, f"{EP['code']}_{i:02d}.wav")
     print(f"[{i}] {who}/{spk}: {text}", flush=True)
     # widened-reference voice hurt clarity in tests, so it is off by default (FS_LIVELY=1 to try it)
@@ -57,7 +59,7 @@ for i, (who, text, opts) in enumerate(EP["lines"]):
     meta.append(dict(i=i, who=who, text=text, spoken=r["spoken"], wav=out, dur=dur, sr=sr, score=r["score"],
                      nbad=r["nbad"], bad=r["rep"], heard=r["heard"], phones=r["phones"], voice=spk,
                      tries=r["tries"], live=r.get("live"), lexsig=FT.lex_sig(text, spk), unheard=r["unheard"],
-                     listener=r["listener"], heavy=r.get("heavy"),
+                     listener=r["listener"], heavy=r.get("heavy"), ident=r.get("ident"), lock=r.get("lock"),
                      **({"phones_dev": r["phones_dev"]} if r.get("phones_dev") else {}), **opts))
     json.dump(meta + [old[j] for j in sorted(old) if j > i], open(JS, "w"), ensure_ascii=False, indent=1)  # save as we go
 json.dump(meta, open(JS, "w"), ensure_ascii=False, indent=1)

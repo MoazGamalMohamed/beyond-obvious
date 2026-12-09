@@ -2,12 +2,15 @@
   [FS-A30] line 2: slip-prone word 'البشر' (failed 62% of 29 takes) - consider rewording
   [FS-A30] line 3: slip-prone word 'مستحيل' (failed 62% of 42 takes) - consider rewording
 [FS-A30] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25253.26it/s]
-  $ fs_words.py FS-A30
-[FS-A30] lines [0] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-A30 8 0
-   line 0 E: vowels OK | words 0.0 | lively 21.5 | 2.88s
-   line 1 P: vowels OK | words 0.023 | lively 14.9 | 3.6s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28607.49it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24317.99it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 1: 0 -> 1 [('voice', ['third voice at 2.00 s: sounds like Mahmoud, not Mohammed (0.77 vs 0.92)'])]
+[FS-A30] re-voicing only lines [1]
+  $ fisabil_vo.py FS-A30 8 1
+   line 0 E: vowels OK | words 0.0 | lively 21.5 | 2.79s
+   line 1 P: vowels OK | words 0.023 | lively 9.7 | 3.89s
    line 2 P: vowels OK | words 0.02 | lively 17.0 | 3.79s
    line 3 E: vowels OK | words 0.0 | lively 25.5 | 2.7s
    line 4 P: vowels OK | words 0.033 | lively 16.0 | 2.44s
@@ -16,5 +19,5 @@
   $ fs_story.py FS-A30 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/FS-A30.mp4
   $ fs_story.py FS-A30 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/cover.png
   $ fs_story.py FS-A30 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A30/qa_sheet.png
-[FS-A30] QA: 19.7s, -14.4 LUFS
-[FS-A30] done in 17.5 min
+[FS-A30] QA: 19.8s, -14.3 LUFS
+[FS-A30] done in 14.3 min
