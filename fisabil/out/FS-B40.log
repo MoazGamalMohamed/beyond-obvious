@@ -475,3 +475,111 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: خلاص هاخد طماطم في الشنطة
       phones: x a l o s h ɛ x u t[ ɑ m o t[ i m f e ʃ ɑ n t[ a
 TOTAL dur 19.05 s | lines with vowel issues: 2 | worst whisper 0.161
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6109.11it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5904.50it/s]
+[3] E/Mariam: والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33248.92it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 35551.75it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.60 vs 0.88)'])] whisper=0.340 unheard=['والطماطم'] lively=20.0
+     take 2: bad=1 [('أَحْلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=26.6
+     take 3: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.80)'])] whisper=0.000 unheard=[] lively=17.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=17.3
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: وِالطَّمَاطِم؟ لِيه طعمها أَحْلَى في الطَّيَّارَة؟
+      heard: والطماطم ليه طعمها أحلى في الطيارة؟
+      phones: w u t̪ a m a t i m l i t a m a h a ʔ a ħ l a s a t̪ a j ɔ r a
+[5] E/Mariam: يبقى هاخد طماطم في الشنطة!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=17.4
+     take 2: bad=1 [('voice', ['third voice at 0.75 s: sounds like Rana, not Mariam (0.72 vs 0.88)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.80)'])] whisper=0.195 unheard=[] lively=23.9
+     take 3: bad=1 [('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.86)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.91)'])] whisper=0.390 unheard=['هاخد', 'طماطم'] lively=24.2
+     take 4: bad=1 [('طَمَاطِم', ['dropped A*'])] whisper=0.000 unheard=[] lively=24.8
+     take 5: bad=1 [('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.83)'])] whisper=0.000 unheard=[] lively=18.8
+     take 6: bad=1 [('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.79)'])] whisper=0.000 unheard=[] lively=24.4
+     take 7: bad=2 [('هَاخُد', ['dropped A*']), ('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.78)'])] whisper=0.000 unheard=[] lively=20.2
+     take 8: bad=0 [] whisper=0.210 unheard=['طماطم'] lively=22.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يِبْقَى هَاخُد طَمَاطِم فِي الشَّنْطَة!
+      heard: يبقى هاخد طماطم في الشنطة
+      phones: j i b ʔ a h e x u t[ ɑ m ɑ q ə m f ɯ ʃ ɑ n t[ a
+TOTAL dur 18.73 s | lines with vowel issues: 0 | worst whisper 0.161
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33334.30it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 35891.42it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أكل@0.00 | الطيارة@0.28 | ده@0.76 | ماسخ@0.90 | أوي@1.16 | ده@1.52 | مالوش@1.68 | طعم!@1.94
+l1 cut 0.31s flow=tight nbad=0 pauses=0 | مش@0.00 | الأكل@0.23 | لسانِك@0.63 | هو@1.36 | اللي@1.56 | اتغير@1.74 | في@2.16 | الهوا!@2.28
+l2 cut 0.00s flow=gentle nbad=0 pauses=0 | الهوا@0.00 | هناك@0.38 | ناشف@0.72 | والضغط@1.16 | واطي@1.64 | فطعم@2.06 | الملح@2.62 | والسكر@3.00 | بيضعف@3.58 | حوالي@4.12 | التلت!@4.68
+l3 cut 0.00s flow=tight nbad=1 pauses=0 | والطماطم؟@0.00 | ليه@0.83 | طعمها@1.01 | أحلى@1.29 | في@1.57 | الطيارة؟@1.69
+l4 cut 0.53s flow=tight nbad=0 pauses=0 | عشان@0.00 | طعم@0.40 | الطماطم@0.67 | مش@1.13 | بيتأثر@1.25 | بالهوا@1.81 | الناشف@2.13 | فبيطلع@2.49 | أحلى!@3.25
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يبقى@0.00 | هاخد@0.39 | طماطم@0.73 | في@1.17 | الشنطة!@1.29
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7097.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6137.95it/s]
+[3] E/Mariam: والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34201.02it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26590.52it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.61 vs 0.89)'])] whisper=0.340 unheard=['والطماطم'] lively=15.5
+     take 2: bad=3 [('وِالطَّمَاطِم', ['dropped A*']), ('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.81)'])] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.65 vs 0.88)'])] whisper=0.340 unheard=['والطماطم'] lively=23.1
+     take 4: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.55 vs 0.89)'])] whisper=0.000 unheard=[] lively=27.3
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=14.6
+     take 6: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.59 vs 0.62)'])] whisper=0.000 unheard=[] lively=21.9
+     take 7: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('طَعْمَهَا', ['dropped A*']), ('voice', ["voice drift 0.38-0.56 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.85)'])] whisper=0.340 unheard=['والطماطم'] lively=28.9
+     take 8: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.54 vs 0.89)'])] whisper=0.000 unheard=[] lively=27.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِالطَّمَاطِم؟ لِيه طَعْمَهَا أَحْلَى فِي الطَّيَّارَة؟
+      heard: والطماطم ليه طعمها أحلى في الطيارة؟
+      phones: w u t a m a t ə m l i t a m a h ɛ ʔ a ħ l a s u t̪ a j ɔ r a
+TOTAL dur 18.6 s | lines with vowel issues: 0 | worst whisper 0.161
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18980.78it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 33902.12it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أكل@0.00 | الطيارة@0.28 | ده@0.76 | ماسخ@0.90 | أوي@1.16 | ده@1.52 | مالوش@1.68 | طعم!@1.94
+l1 cut 0.31s flow=tight nbad=0 pauses=0 | مش@0.00 | الأكل@0.23 | لسانِك@0.63 | هو@1.36 | اللي@1.56 | اتغير@1.74 | في@2.16 | الهوا!@2.28
+l2 cut 0.00s flow=gentle nbad=0 pauses=0 | الهوا@0.00 | هناك@0.38 | ناشف@0.72 | والضغط@1.16 | واطي@1.64 | فطعم@2.06 | الملح@2.62 | والسكر@3.00 | بيضعف@3.58 | حوالي@4.12 | التلت!@4.68
+l3 cut 0.00s flow=tight nbad=1 pauses=0 | والطماطم؟@0.00 | ليه@0.84 | طعمها@1.10 | أحلى@1.44 | في@1.76 | الطيارة؟@1.86
+l4 cut 0.53s flow=tight nbad=0 pauses=0 | عشان@0.00 | طعم@0.40 | الطماطم@0.67 | مش@1.13 | بيتأثر@1.25 | بالهوا@1.81 | الناشف@2.13 | فبيطلع@2.49 | أحلى!@3.25
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يبقى@0.00 | هاخد@0.39 | طماطم@0.73 | في@1.17 | الشنطة!@1.29
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7116.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5780.86it/s]
+[3] E/Mariam: والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18722.21it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19883.89it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=24.1
+     take 2: bad=2 [('وِالطَّمَاطِم', ['dropped A*']), ('الطَّيَّارَة', ['dropped A*', 'said light (0.96 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.4
+     take 3: bad=3 [('وِالطَّمَاطِم', ['dropped A*', 'dropped I']), ('أَحْلَى', ['extra vowel A where the script has a sukun']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.60 vs 0.88)'])] whisper=0.340 unheard=['والطماطم'] lively=21.3
+     take 4: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.60 vs 0.90)'])] whisper=0.340 unheard=['والطماطم'] lively=23.0
+     take 5: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.83)'])] whisper=0.000 unheard=[] lively=21.3
+     take 6: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.85)'])] whisper=0.000 unheard=[] lively=18.9
+     take 7: bad=2 [('طَعْمَهَا', ['dropped A*']), ('أَحْلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=16.9
+     take 8: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.47 vs 0.87)'])] whisper=0.029 unheard=[] lively=24.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِالطَّمَاطِم؟ لِيه طَعْمَهَا أَحْلَى فِي الطَّيَّارَة؟
+      heard: والطماطم ليه طعمها أحلى في الطيارة
+      phones: w u t ɔ m a d ə m l iː t a m a h a a ħ l a f ə t̪ a j ɔ r
+TOTAL dur 18.6 s | lines with vowel issues: 0 | worst whisper 0.161
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32494.97it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 33516.13it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أكل@0.00 | الطيارة@0.28 | ده@0.76 | ماسخ@0.90 | أوي@1.16 | ده@1.52 | مالوش@1.68 | طعم!@1.94
+l1 cut 0.31s flow=tight nbad=0 pauses=0 | مش@0.00 | الأكل@0.23 | لسانِك@0.63 | هو@1.36 | اللي@1.56 | اتغير@1.74 | في@2.16 | الهوا!@2.28
+l2 cut 0.00s flow=gentle nbad=0 pauses=0 | الهوا@0.00 | هناك@0.38 | ناشف@0.72 | والضغط@1.16 | واطي@1.64 | فطعم@2.06 | الملح@2.62 | والسكر@3.00 | بيضعف@3.58 | حوالي@4.12 | التلت!@4.68
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | والطماطم؟@0.00 | ليه@0.85 | طعمها@1.17 | أحلى@1.49 | في@1.73 | الطيارة؟@1.85
+l4 cut 0.53s flow=tight nbad=0 pauses=0 | عشان@0.00 | طعم@0.40 | الطماطم@0.67 | مش@1.13 | بيتأثر@1.25 | بالهوا@1.81 | الناشف@2.13 | فبيطلع@2.49 | أحلى!@3.25
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يبقى@0.00 | هاخد@0.39 | طماطم@0.73 | في@1.17 | الشنطة!@1.29
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 34428.34it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B40] 21.31s 1278 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B40/FS-B40.mp4

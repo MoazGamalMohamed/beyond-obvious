@@ -6,16 +6,38 @@
   [FS-F0104] line 12: slip-prone word 'وسبعين' (failed 69% of 48 takes) - consider rewording
   [FS-F0104] line 13: slip-prone word 'وسبعين' (failed 69% of 48 takes) - consider rewording
 [FS-F0104] check OK (16 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36976.50it/s]
-[FS-F0104] re-voicing only lines [6, 8]
-  $ fisabil_vo.py FS-F0104 8 6,8
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28806.29it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30264.07it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 4: 0 -> 1 [('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.80)', 'third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.74)'])]
+[FS-F0104] re-voicing only lines [4, 6]
+  $ fisabil_vo.py FS-F0104 8 4,6
    line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.44s
    line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.0s
    line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
    line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.7s
-   line 4 P: vowels OK | words 0.0 | lively 13.4 | 4.96s
+   line 4 P: vowels [[4, 'قَدَّهَا', ['MSA q (Egyptian says a glottal stop)', 'dropped A*']], [7, 'بِيِبْقَى', ['MSA q (Egyptian says a glottal stop)']]] | words 0.017 | lively 14.8 | 5.04s
    line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
-   line 6 P: vowels [[6, 'النُّصّ', ['extra vowel U']]] | words 0.0 | lively 12.6 | 3.67s
+   line 6 P: vowels [[2, 'الرَّمْل', ['article il- not said (ال dropped)']]] | words 0.0 | lively 14.8 | 3.88s
+   line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
+   line 8 P: vowels OK | words 0.0 | lively 17.3 | 2.55s
+   line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.44s
+   line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.25s
+   line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.76s
+   line 12 P: vowels OK | words 0.036 | lively 14.1 | 3.59s
+   line 13 E: vowels OK | words 0.0 | lively 25.3 | 1.96s
+   line 14 E: vowels OK | words 0.0 | lively 12.7 | 2.44s
+   line 15 P: vowels OK | words 0.081 | lively 14.5 | 3.17s
+[FS-F0104] lines [4, 6] not clean yet -> another round
+  $ fisabil_vo.py FS-F0104 8 4,6
+   line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.44s
+   line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.0s
+   line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
+   line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.7s
+   line 4 P: vowels OK | words 0.0 | lively 13.6 | 4.6s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
+   line 6 P: vowels [[6, 'النُّصّ', ['extra vowel U']]] | words 0.0 | lively 17.1 | 3.68s
    line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
    line 8 P: vowels OK | words 0.0 | lively 17.3 | 2.55s
    line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.44s
@@ -31,9 +53,9 @@
    line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.0s
    line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
    line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.7s
-   line 4 P: vowels OK | words 0.0 | lively 13.4 | 4.96s
+   line 4 P: vowels OK | words 0.0 | lively 13.6 | 4.6s
    line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
-   line 6 P: vowels OK | words 0.21 | lively 15.4 | 3.39s
+   line 6 P: vowels OK | words 0.0 | lively 14.4 | 3.4s
    line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
    line 8 P: vowels OK | words 0.0 | lively 17.3 | 2.55s
    line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.44s
@@ -43,23 +65,61 @@
    line 13 E: vowels OK | words 0.0 | lively 25.3 | 1.96s
    line 14 E: vowels OK | words 0.0 | lively 12.7 | 2.44s
    line 15 P: vowels OK | words 0.081 | lively 14.5 | 3.17s
-[FS-F0104] lines [6] not clean yet -> another round
-  $ fisabil_vo.py FS-F0104 8 6
-   line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.44s
-   line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.0s
-   line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
-   line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.7s
-   line 4 P: vowels OK | words 0.0 | lively 13.4 | 4.96s
-   line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
-   line 6 P: vowels [[2, 'الرَّمْل', ['article il- not said (ال dropped)']], [6, 'النُّصّ', ['article il- not said (ال dropped)', 'extra vowel U']]] | words 0.0 | lively 16.4 | 3.81s
-   line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
-   line 8 P: vowels OK | words 0.0 | lively 17.3 | 2.55s
-   line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.44s
-   line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.25s
-   line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.76s
-   line 12 P: vowels OK | words 0.036 | lively 14.1 | 3.59s
-   line 13 E: vowels OK | words 0.0 | lively 25.3 | 1.96s
-   line 14 E: vowels OK | words 0.0 | lively 12.7 | 2.44s
-   line 15 P: vowels OK | words 0.081 | lively 14.5 | 3.17s
-[FS-F0104] lines [6] not clean yet -> stop
-[FS-F0104] lines [6] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0104 fix
+  $ fs_words.py FS-F0104
+[FS-F0104] lines [4, 13] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0104 8 4,13
+   line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.49s
+   line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.15s
+   line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.11s
+   line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.88s
+   line 4 P: vowels [[3, 'عَلَى', ['dropped A']], [10, 'فِي', ['I->O']]] | words 0.0 | lively 13.6 | 4.64s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.05s
+   line 6 P: vowels OK | words 0.0 | lively 14.4 | 3.4s
+   line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.54s
+   line 8 P: vowels OK | words 0.0 | lively 17.3 | 2.2s
+   line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.14s
+   line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.04s
+   line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.3s
+   line 12 P: vowels OK | words 0.036 | lively 14.1 | 3.18s
+   line 13 E: vowels OK | words 0.045 | lively 21.9 | 1.96s
+   line 14 E: vowels OK | words 0.0 | lively 12.7 | 1.99s
+   line 15 P: vowels OK | words 0.081 | lively 14.5 | 2.91s
+[FS-F0104] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-F0104 8 4
+   line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.49s
+   line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.15s
+   line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.11s
+   line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.88s
+   line 4 P: vowels [[4, 'قَدَّهَا', ['MSA q (Egyptian says a glottal stop)']], [7, 'بِيِبْقَى', ['MSA q (Egyptian says a glottal stop)']]] | words 0.017 | lively 13.3 | 4.94s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.05s
+   line 6 P: vowels OK | words 0.0 | lively 14.4 | 3.4s
+   line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.54s
+   line 8 P: vowels OK | words 0.0 | lively 17.3 | 2.2s
+   line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.14s
+   line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.04s
+   line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.3s
+   line 12 P: vowels OK | words 0.036 | lively 14.1 | 3.18s
+   line 13 E: vowels OK | words 0.045 | lively 21.9 | 1.96s
+   line 14 E: vowels OK | words 0.0 | lively 12.7 | 1.99s
+   line 15 P: vowels OK | words 0.081 | lively 14.5 | 2.91s
+[FS-F0104] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-F0104 8 4
+   line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.49s
+   line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.15s
+   line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.11s
+   line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.88s
+   line 4 P: vowels [[-1, 'voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.80)']]] | words 0.0 | lively 14.1 | 4.87s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.05s
+   line 6 P: vowels OK | words 0.0 | lively 14.4 | 3.4s
+   line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.54s
+   line 8 P: vowels OK | words 0.0 | lively 17.3 | 2.2s
+   line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.14s
+   line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.04s
+   line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.3s
+   line 12 P: vowels OK | words 0.036 | lively 14.1 | 3.18s
+   line 13 E: vowels OK | words 0.045 | lively 21.9 | 1.96s
+   line 14 E: vowels OK | words 0.0 | lively 12.7 | 1.99s
+   line 15 P: vowels OK | words 0.081 | lively 14.5 | 2.91s
+[FS-F0104] lines [4] not clean yet -> stop
+  $ fs_words.py FS-F0104
+[FS-F0104] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0104 fix

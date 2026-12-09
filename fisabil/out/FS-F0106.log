@@ -350,3 +350,105 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وقت الفيضان أرضهم بتبقى تحت المية فييجوا يشتغلوا في الهرم
       phones: w a t a l f a j a d o n a r d u h u m b e t i b a t a ħ t e l m a a f e h iː ɡ uː i ʃ t e z a l uː f i l h a r a m
 TOTAL dur 46.28 s | lines with vowel issues: 1 | worst whisper 0.156
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7904.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7332.04it/s]
+[5] P/Mohammed: وكتير… وكان فيه علاج للعمال.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19911.16it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42270.40it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('فِيه', ['dropped I']), ('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped A'])] whisper=0.040 unheard=[] lively=16.5
+     take 2: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.315 unheard=['وكتير'] lively=16.8
+     take 3: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.315 unheard=['وكتير'] lively=18.2
+     take 4: bad=2 [('فِيه', ['I->J (vowel heard as consonant)']), ('عِلَاج', ['dropped I*'])] whisper=0.080 unheard=[] lively=13.7
+     take 5: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.000 unheard=[] lively=16.9
+     take 6: bad=2 [('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped A'])] whisper=0.355 unheard=['وكتير'] lively=16.4
+     take 7: bad=2 [('لِلْعُمَّال', ['dropped A']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.84)'])] whisper=0.395 unheard=['وكتير'] lively=18.1
+     take 8: bad=2 [('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped A'])] whisper=0.040 unheard=[] lively=17.8
+   => BEST bad=1 [(3, 'عِلَاج', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِكِتِير، وكان فيه علاج لِلْعُمَّال.
+      heard: وكتير وكان فيه علاج للعمال
+      phones: w uɨ k t iː r ʊ k a n f iː ɛ l ɛ ɡ l ə l ɔ m m eː l
+[11] P/Mohammed: وقت الفيضان، أرضهم بتبقى تحت المَيَّة… فييجوا يشتغلوا في الهرم.
+     take 1: bad=2 [('الفَيَضَان', ['A->U']), ('فَيِيجُوا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=19.3
+     take 2: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.17 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.68 vs 0.70)', 'third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.63 vs 0.70)'])] whisper=0.000 unheard=[] lively=14.9
+     take 3: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.10 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.080 unheard=[] lively=18.7
+     take 4: bad=3 [('أَرْضُهُم', ['said light (1.05 x plain a, needs <= 0.92): heavy letter not heard']), ('المَيَّة', ['said light (0.94 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ['third voice at 2.00 s: sounds like Tareq, not Mohammed (0.77 vs 0.92)'])] whisper=0.000 unheard=[] lively=18.6
+     take 5: bad=4 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('الفَيَضَان', ['A->U']), ('المَيَّة', ['said light (1.15 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=16.6
+     take 6: bad=4 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.32 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ["third voice at 2.75 s: not Mohammed's voice (0.59 to the locked print)"])] whisper=0.000 unheard=[] lively=14.6
+     take 7: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('تَحْت', ['dropped A']), ('المَيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.2
+     take 8: bad=2 [('أَرْضُهُم', ['said light (1.09 x plain a, needs <= 0.92): heavy letter not heard']), ('المَيَّة', ['said light (1.09 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=18.2
+   => BEST bad=2 [(1, 'الفَيَضَان', ['A->U']), (6, 'فَيِيجُوا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وَقْت الفَيَضَان، أَرْضُهُم بِتِبْقَى تَحْت المية، فَيِيجُوا يِشْتَغَلُوا فِي الهَرَم.
+      heard: وقت الفيضان أرضهم بتبقى تحت المية فيجوا يشتغلوا في الهرم
+      phones: w a t e l f o j o d u n a r d u h u m b i t i p e t a ħ t e l m a j f a i ɡ u j i ʃ t a ʒ a l u f e l h a r a m
+TOTAL dur 44.5 s | lines with vowel issues: 2 | worst whisper 0.156
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9155.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7349.40it/s]
+[5] P/Mohammed: وكتير… وكان فيه علاج للعمال.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41442.60it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25266.32it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.040 unheard=[] lively=12.6
+     take 2: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.8
+     take 3: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.395 unheard=['وكتير'] lively=16.9
+     take 4: bad=0 [] whisper=0.315 unheard=['وكتير'] lively=18.8
+     take 5: bad=1 [('لِلْعُمَّال', ['dropped A'])] whisper=0.315 unheard=['وكتير'] lively=14.5
+     take 6: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.040 unheard=[] lively=19.1
+     take 7: bad=0 [] whisper=0.315 unheard=['وكتير'] lively=17.2
+     take 8: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.315 unheard=['وكتير'] lively=17.6
+   => BEST bad=0 [] whisper=0.315 (8 takes)  <-- CHECK
+      say: وكتير، وكان فِيه علاج لِلْعُمَّال.
+      heard: وكان فيه علاج للعمال
+      phones: w ʊ k t iː r uː k a n f iː h ɛ l ɛ ɡ l ɪ l ɔ m m ɛ l
+[11] P/Mohammed: وقت الفيضان، أرضهم بتبقى تحت المَيَّة… فييجوا يشتغلوا في الهرم.
+     take 1: bad=4 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (0.99 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=16.2
+     take 2: bad=2 [('المَيَّة', ['dropped A*']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.72 vs 0.85)'])] whisper=0.000 unheard=[] lively=18.4
+     take 3: bad=2 [('المَيَّة', ['said light (1.01 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ['third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.81)'])] whisper=0.000 unheard=[] lively=16.2
+     take 4: bad=3 [('المَيَّة', ['said light (1.01 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['A->U']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.68 vs 0.75)', 'third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.69 vs 0.77)'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=5 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِتِبْقَى', ['dropped I']), ('المَيَّة', ['article l not said (ال dropped)', 'said light (1.39 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['A->U']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.86)'])] whisper=0.019 unheard=[] lively=14.8
+     take 6: bad=2 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.81)'])] whisper=0.000 unheard=[] lively=16.8
+     take 7: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.29 x plain a, needs <= 0.85): heavy letter not heard']), ('فَيِيجُوا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=17.9
+     take 8: bad=1 [('المَيَّة', ['said light (1.14 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.019 unheard=[] lively=14.6
+   => BEST bad=1 [(5, 'المَيَّة', ['said light (1.14 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: وقت الفيضان، أرضهم بِتِبْءَى تَحْت المَيَّة، فَيِيجُوا يشتغلوا فِي الهرم.
+      heard: وقت الفيضان أرضهم بتبقى تحت المية فييجوا يشتغلوا في الهرمب
+      phones: w a t u l f a j ɔ d ɔ n a r d u h u m b i t i b ɛ t a ħ t e l m a j f a j iː ɡ uː iː ʃ t e r a l u f e l h ɔ r ɔ m b
+TOTAL dur 43.98 s | lines with vowel issues: 1 | worst whisper 0.315
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8577.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7507.69it/s]
+[5] P/Mohammed: وكتير… وكان فيه علاج للعمال.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26188.92it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 37842.92it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped A'])] whisper=0.315 unheard=['وكتير'] lively=13.6
+     take 2: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.040 unheard=[] lively=16.1
+     take 3: bad=1 [('عِلَاج', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.6
+     take 4: bad=3 [('فِيه', ['dropped I']), ('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped A'])] whisper=0.040 unheard=[] lively=15.0
+     take 5: bad=2 [('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped U'])] whisper=0.155 unheard=[] lively=19.2
+     take 6: bad=2 [('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped A'])] whisper=0.080 unheard=[] lively=19.1
+     take 7: bad=1 [('لِلْعُمَّال', ['dropped A'])] whisper=0.355 unheard=['وكتير'] lively=15.4
+     take 8: bad=2 [('عِلَاج', ['dropped I*']), ('لِلْعُمَّال', ['dropped A'])] whisper=0.355 unheard=['وكتير'] lively=13.9
+   => BEST bad=1 [(3, 'عِلَاج', ['dropped I*'])] whisper=0.04 (8 takes)  <-- CHECK
+      say: وكتير، وِكَان فِيه علاج للعمال.
+      heard: وكتير وكان فيه علاج للأعمال
+      phones: ʊ k t iː r w uɨ k ɛ n f eː aɪ l ɛ ɡ l ə t a m ɛ l
+[11] P/Mohammed: وقت الفيضان، أرضهم بتبقى تحت المَيَّة… فييجوا يشتغلوا في الهرم.
+     take 1: bad=1 [('أَرْضُهُم', ['said light (1.62 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.1
+     take 2: bad=2 [('المَيَّة', ['said light (1.21 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ['third voice at 0.00 s: sounds like Yehia, not Mohammed (0.65 vs 0.81)'])] whisper=0.000 unheard=[] lively=19.2
+     take 3: bad=3 [('الفَيَضَان', ['article il- not said (ال dropped)']), ('بِتِبْقَى', ['dropped I']), ('المَيَّة', ['A->U', 'said light (1.11 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=1 [('المَيَّة', ['said light (0.98 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.7
+     take 5: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (0.98 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.79)'])] whisper=0.019 unheard=[] lively=16.1
+     take 6: bad=5 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.30 x plain a, needs <= 0.85): heavy letter not heard']), ('فَيِيجُوا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('الهَرَم', ['A->U']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.73)'])] whisper=0.000 unheard=[] lively=18.5
+     take 7: bad=4 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('الفَيَضَان', ['A->U']), ('المَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.76)', 'third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.68 vs 0.80)'])] whisper=0.000 unheard=[] lively=18.2
+     take 8: bad=2 [('فِي', ['I->U']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=15.4
+   => BEST bad=1 [(5, 'المَيَّة', ['said light (0.98 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وَقْت الفيضان، أرضهم بتبقى تحت المَيْيَة، فَيِيجُوا يِشْتَغَلُوا فِي الهَرَم.
+      heard: وقت الفيضان أرضهم بتبقى تحت المية فييجوا يشتغلوا في الهرم
+      phones: w a t a l f o j a d oː n a r d uː h m b i t i b a t a ħ t e l m aɪ f e j iː ɡ uː j iː ʃ t a r a l u f a l h a r o m
+TOTAL dur 44.44 s | lines with vowel issues: 2 | worst whisper 0.156

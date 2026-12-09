@@ -244,3 +244,49 @@ l10 cut 0.33s flow=tight nbad=0 pauses=0 | حاجة@0.00 | زي@0.30 | كده@0.
 l11 cut 0.32s flow=live nbad=0 pauses=0 | وفي@0.00 | الآخر@0.28 | كل@0.72 | حجر@1.02 | لازم@1.36 | يتحط@1.60 | في@1.92 | مكانه@2.12 | بالظبط.@2.50
 l12 cut 0.16s flow=live nbad=0 pauses=0 | وكانوا@0.00 | بيزقوه@0.44 | بعتلات@0.98 | خشب@1.34 | شوية@1.58 | بشوية.@2.10
 l13 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الهرم@0.36 | ده@0.64 | اتعمل@0.72 | بالزق@0.94 | والصبر!@1.24
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8195.22it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7455.52it/s]
+[0] E/Mariam: طب على الأرض سهلة… بس إزاي طلعوا الحجر لفوق؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22136.01it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32880.99it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الحَجَر', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.3
+     take 2: bad=4 [('بَسّ', ['extra vowel e']), ('إِزَّاي', ['interdental th/dh (not Egyptian)']), ('طَلَّعُوا', ['U->W (vowel heard as consonant)']), ('الحَجَر', ['article l not said (ال dropped)'])] whisper=0.110 unheard=[] lively=17.1
+     take 3: bad=0 [] whisper=0.025 unheard=[] lively=17.8
+     take 4: bad=0 [] whisper=0.075 unheard=[] lively=21.6
+   => BEST bad=0 [] whisper=0.075 (4 takes)
+      say: طَب عَلَى الأَرْض سهلة، بَسّ إزاي طلعوا الحجر لفوق؟
+      heard: طبعاً على الأرض سهلة بس إزاي طلعوا الحجر الفوق؟
+      phones: t ɔ b a l ʔ ɔ r d i s ɛ h l a b ɛ s t i z aɪ t a l a a l ħ a ɡ ə r i l f uː
+[5] E/Mariam: طب مين فيهم الصح؟
+     take 1: bad=1 [('الصَّحّ', ['article il- not said (ال dropped)'])] whisper=0.275 unheard=[] lively=27.0
+     take 2: bad=1 [('voice', ["third voice at 0.75 s: not Mariam's voice (0.58 to the locked print)"])] whisper=0.000 unheard=[] lively=23.9
+     take 3: bad=1 [('مِين', ['extra vowel I'])] whisper=0.000 unheard=[] lively=23.4
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=21.8
+     take 5: bad=1 [('فِيهُم', ['dropped U'])] whisper=0.338 unheard=[] lively=22.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=23.8
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: طَب مين فِيهُم الصح؟
+      heard: طب مين فيهم الصح؟
+      phones: t ɔ b m i n s i ʁ ʊ m ə s a x
+TOTAL dur 41.01 s | lines with vowel issues: 0 | worst whisper 0.176
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39884.83it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 40758.59it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=gentle nbad=0 pauses=0 | طب@0.00 | على@0.34 | الأرض@0.36 | سهلة@0.54 | بس@0.90 | إزاي@1.40 | طلعوا@1.64 | الحجر@1.88 | لفوق؟@2.14
+l1 cut 0.34s flow=tight nbad=0 pauses=0 | ده@0.00 | أكبر@0.18 | سؤال@0.46 | ولسه@0.86 | العلماء@1.58 | مختلفين@1.88 | عليه.@2.32
+l2 cut 0.63s flow=tight nbad=0 pauses=0 | أشهر@0.00 | فكرة:@0.29 | طريق@0.63 | مايل@0.91 | من@1.17 | الطوب@1.31 | والطين@1.63 | بيعلى@2.15 | مع@2.64 | الهرم.@2.82
+l3 cut 0.18s flow=tight nbad=0 pauses=0 | ناس@0.00 | بتقول@0.26 | كان@0.64 | طريق@0.82 | مستقيم@1.22 | وناس@1.84 | بتقول@2.44 | كان@2.84 | بيلف@3.06 | حوالين@3.52 | الهرم.@4.02
+l4 cut 0.09s flow=tight nbad=0 pauses=0 | وفي@0.00 | فكرة@0.25 | إن@0.69 | الطريق@0.89 | كان@1.30 | جوه@1.54 | الهرم@1.92 | نَفْسُه!@2.20
+l5 cut 0.13s flow=tight nbad=0 pauses=0 | طب@0.00 | مين@0.45 | فيهم@0.55 | الصح؟@0.85
+l6 cut 0.14s flow=tight nbad=0 pauses=0 | سنة@0.00 | ألفين@0.41 | وتمنتاشر@0.75 | لقوا@1.29 | في@2.18 | محجر@2.18 | قديم@2.64 | طريق@3.01 | مايل@3.31 | أوي.@3.49
+l7 cut 0.39s flow=tight nbad=0 pauses=0 | وعلى@0.00 | جنبه@0.30 | سلالم@0.62 | وخروم@0.98 | لعمدان@1.63 | خشب@2.15 | كانوا@2.47 | بيلفوا@2.91 | عليها@3.55 | الحبال.@3.87
+l8 cut 0.03s flow=tight nbad=0 pauses=0 | والطريق@0.00 | ده@0.52 | من@0.70 | أيام@0.82 | خوفو@1.22 | نَفْسُه.@1.56
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | كانوا@0.32 | بيشدوا@0.58 | الحجر@0.94 | لفوق@1.24 | زي@1.64 | الونش؟@1.88
+l10 cut 0.33s flow=tight nbad=0 pauses=0 | حاجة@0.00 | زي@0.30 | كده@0.46 | من@0.82 | غير@0.99 | ولا@1.21 | عجلة.@1.35
+l11 cut 0.32s flow=tight nbad=0 pauses=0 | وفي@0.00 | الآخر@0.28 | كل@0.72 | حجر@1.02 | لازم@1.36 | يتحط@1.60 | في@1.92 | مكانه@2.12 | بالظبط.@2.50
+l12 cut 0.16s flow=tight nbad=0 pauses=0 | وكانوا@0.00 | بيزقوه@0.44 | بعتلات@0.98 | خشب@1.34 | شوية@1.58 | بشوية.@2.10
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الهرم@0.36 | ده@0.64 | اتعمل@0.72 | بالزق@0.94 | والصبر!@1.24

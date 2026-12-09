@@ -1,17 +1,19 @@
-  [FS-A53] line 1: slip-prone word 'مستحيل' (failed 62% of 42 takes) - consider rewording
 [FS-A53] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23391.49it/s]
-[FS-A53] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A53 8 2
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38656.34it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 29871.08it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS-A53] re-voicing only lines [1]
+  $ fisabil_vo.py FS-A53 8 1
    line 0 E: vowels OK | words 0.11 | lively 21.9 | 2.68s
-   line 1 P: vowels OK | words 0.0 | lively 15.5 | 2.74s
-   line 2 P: vowels OK | words 0.118 | lively 15.3 | 3.77s
+   line 1 P: vowels OK | words 0.056 | lively 13.3 | 1.79s
+   line 2 P: vowels OK | words 0.164 | lively 18.0 | 3.52s
    line 3 E: vowels OK | words 0.0 | lively 26.4 | 2.2s
-   line 4 P: vowels OK | words 0.023 | lively 18.6 | 3.23s
+   line 4 P: vowels OK | words 0.023 | lively 13.7 | 3.66s
    line 5 E: vowels OK | words 0.0 | lively 19.0 | 2.58s
   $ fs_words.py FS-A53
   $ fs_story.py FS-A53 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A53/FS-A53.mp4
   $ fs_story.py FS-A53 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A53/cover.png
   $ fs_story.py FS-A53 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A53/qa_sheet.png
-[FS-A53] QA: 19.4s, -14.4 LUFS
-[FS-A53] done in 15.3 min
+[FS-A53] QA: 18.9s, -14.4 LUFS
+[FS-A53] done in 14.5 min

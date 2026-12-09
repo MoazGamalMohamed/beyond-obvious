@@ -288,4 +288,16 @@ ERRORS = [
      "الرمل بيشد أكتر!», A42 «بقت بعيدة أوي… أي رسالة نبعتها، بتوصل بعد يوم كامل!» + «يوم كامل؟! ده عايز صبر!» "
      "(all words from moaz's reading)",
      "eps/FS_A28 A23 A41 A42"),
+    ("2026-12-09", "third-round failures, a different word each round on long lines (A23 فالفقرات/ضهرهم, A41 بيشد/بسرعة, "
+     "A39 لفوق MSA q, A53 هتتزحلق/كل, A56 أبرد every take, A42 L3 male-voice drift, F0201 حلقات/قبل MSA q)",
+     "shorter lines, words from moaz's reading: A23 «ضهرهم بيطول… عشان مفيش وزن عليه.», A41 «اسحبي رجلِك بالراحة خالص!», "
+     "A42 «ده أنا مش بعرف أستنى!», A39 «البحيرات كانت هتتجمد كلها… والسمك هيتحبس في التلج!», A53 «مش هتعرف تمشي خالص!», "
+     "A56 «الفضا برد أوي… بس فيه مكان على الأرض برد أكتر منه!», F0201 «زي المسلسل؟» + «عشان كده بحلم أحلى أحلام الصبح!». "
+     "Rule: a line that fails 3 rounds on DIFFERENT words is too long; cut it rather than swap one word.",
+     "eps/FS_A23 A41 A42 A39 A53 A56, films/FS_F02 (c1)"),
+    ("2026-12-09", "film 1 chunks failing 3 rounds on long lines: F0104 c4 L4 (قدها/بيبقى MSA q, a male-voice window), "
+     "F0106 c6 L5 (علاج dropped i), c6 L11 (فييجوا soft ج, المَيَّة light)",
+     "shorter, words from moaz's reading: «لأ… شوية مَيَّة بس بتمسك الرمل في بعضه.», «وكتير… وكان فيه دكتور للعمال.», "
+     "«وفي الفيضان… كانوا شغالين في الهرم.»",
+     "films/FS_F01 (c4, c6)"),
 ]

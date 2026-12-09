@@ -372,3 +372,39 @@ l11 cut 0.00s flow=live nbad=0 pauses=0 | سبعة@0.00 | وأربعين@0.20 | 
 l12 cut 0.18s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.57 | وسبعتاشر@0.89 | لقوا@1.41 | جواه@2.11 | فراغ@2.55 | كبير@2.83 | محدش@3.19 | يعرف@3.65 | إيه@3.91 | هو.@4.07
 l13 cut 0.27s flow=live nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.43 | وتلاتة@0.60 | وعشرين@0.81 | أكدوا@1.05 | إن@2.46 | في@2.62 | ممر@2.78 | مستخبي@3.12 | ورا@3.78 | الواجهة@4.12 | الشمالية.@4.62
 l14 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الهرم@0.46 | لسه@0.74 | مخبي@1.02 | أسرار.@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8305.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7256.41it/s]
+[5] P/Mohammed: والأرض اللي تحته مستوية… بفرق حوالي سانتيين على أكتر من ميتين متر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39315.23it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 33875.36it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بِفَرْق', ['extra vowel e'])] whisper=0.016 unheard=[] lively=16.2
+     take 2: bad=1 [('voice', ['third voice at 3.25 s: sounds like Yara (the other sex) more than Mohammed (0.68 vs 0.71)'])] whisper=0.032 unheard=[] lively=17.8
+     take 3: bad=0 [] whisper=0.016 unheard=[] lively=14.5
+     take 4: bad=0 [] whisper=0.016 unheard=[] lively=17.7
+   => BEST bad=0 [] whisper=0.016 (4 takes)
+      say: والأرض اللِّي تَحْتُه مِسْتَوْيَة، بفرق حَوَالِي سَانْتِيِين عَلَى أَكْتَر مِن مِيتِين مِتْر.
+      heard: والأرض اللي تحته مستوية بفرق حوالي سنتين على أكتر من ميتين متر
+      phones: w u l a r d e l iː t a x t u m i s t aʊ i b e f ɛ r h aʊ ɛ l i s e n t iː n a l e a k t o r m i m m iː t iː m i t r
+TOTAL dur 50.61 s | lines with vowel issues: 0 | worst whisper 0.04
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35938.58it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 46317.04it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | والمدهش@0.00 | مش@0.52 | بس@0.66 | الحجم@0.88 | الدقة.@1.28
+l1 cut 0.12s flow=tight nbad=0 pauses=0 | جوانب@0.00 | الهرم@0.50 | بتبص@0.96 | للشمال@1.56 | والجنوب@1.98 | والشرق@2.48 | والغرب@2.94
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | بغلطة@0.00 | أصغر@0.68 | من@1.02 | جزء@1.14 | صغير@1.42 | من@1.72 | درجة!@1.86
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | من@0.00 | غير@0.41 | بوصلة؟!@0.71
+l4 cut 0.19s flow=tight nbad=0 pauses=0 | من@0.00 | غير@0.16 | بوصلة@0.36 | يمكن@0.80 | استخدموا@1.29 | النجوم@2.03 | أو@2.41 | الشمس.@2.59
+l5 cut 0.58s flow=tight nbad=0 pauses=0 | والأرض@0.00 | اللي@0.44 | تحته@0.62 | مستوية@0.96 | بفرق@1.42 | حوالي@1.90 | سانتيين@2.34 | على@2.78 | أكتر@3.04 | من@3.46 | ميتين@3.64 | متر.@3.98
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | وطوله@0.00 | كان@0.50 | مِيَّة@0.70 | وستة@0.97 | وأربعين@1.30 | متر.@1.84
+l7 cut 0.00s flow=raw nbad=0 pauses=0 | وفضل@0.00 | أعلى@0.62 | مبنى@0.92 | في@1.26 | الدنيا@1.34 | لحد@1.80 | ما@2.34 | اتبنت@2.60 | كنيسة@3.22 | في@3.68 | إنجلترا.@3.78
+l8 cut 0.00s flow=tight nbad=0 pauses=0 | بعد@0.00 | حوالي@0.24 | تلات@0.84 | تلاف@1.21 | وتمنميت@1.58 | سنة!@2.18
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | تلات@0.00 | تلاف@0.22 | وتمنميت@0.54 | سنة؟!@1.06 | ده@1.56 | العمارة@1.86 | اللي@2.24 | جنبنا@2.36 | وقعت@2.70 | بعد@3.02 | عشرين@3.20 | سنة!@3.46
+l10 cut 0.41s flow=tight nbad=0 pauses=0 | وجواه@0.00 | ممر@0.52 | عالي@0.82 | اسمه@1.12 | البهو@1.38 | الكبير@1.68 | طوله@2.18 | حوالي@2.69 | سبعة@3.17 | وأربعين@3.42 | متر.@3.83
+l11 cut 0.00s flow=tight nbad=0 pauses=0 | سبعة@0.00 | وأربعين@0.20 | متر؟!@0.64 | ده@1.32 | أطول@1.48 | من@1.68 | شارعنا!@1.82
+l12 cut 0.18s flow=tight nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.57 | وسبعتاشر@0.89 | لقوا@1.41 | جواه@2.11 | فراغ@2.55 | كبير@2.83 | محدش@3.19 | يعرف@3.65 | إيه@3.91 | هو.@4.07
+l13 cut 0.27s flow=tight nbad=0 pauses=0 | وسنة@0.00 | ألفين@0.43 | وتلاتة@0.60 | وعشرين@0.81 | أكدوا@1.05 | إن@2.46 | في@2.62 | ممر@2.78 | مستخبي@3.12 | ورا@3.78 | الواجهة@4.12 | الشمالية.@4.62
+l14 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | الهرم@0.66 | لسه@0.94 | مخبي@1.22 | أسرار.@1.68

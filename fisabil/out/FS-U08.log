@@ -260,3 +260,83 @@ TOTAL dur 7.1 s | lines with vowel issues: 0 | worst whisper 0.0
   warnings.warn(
 l0 cut 0.00s flow=raw nbad=0 pauses=1 | ده@0.00 | بيلف@0.34 | حوالين@0.70 | نَفْسُه@1.12 | في@1.56 | نَفْس@2.12 | الوقت@2.44 | اللي@2.92 | بيلف@3.28 | فيه@3.68 | حوالين@3.96 | الأرض!@4.48
 l1 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.26 | إحنا@0.62 | دايمًا@0.90 | شايفين@1.18 | وشه!@1.46
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39110.31it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 33441.79it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=1 | ده@0.00 | بيلف@0.34 | حوالين@0.70 | نَفْسُه@1.12 | في@1.56 | نَفْس@2.12 | الوقت@2.44 | اللي@2.92 | بيلف@3.28 | فيه@3.68 | حوالين@3.96 | الأرض!@4.48
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.26 | إحنا@0.62 | دايمًا@0.90 | شايفين@1.18 | وشه!@1.46
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9566.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7251.94it/s]
+[0] P/Mohammed: ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20580.30it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43344.40it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('بِيْلِفّ', ['extra vowel A']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.9
+     take 2: bad=1 [('بِيْلِفّ', ['dropped I'])] whisper=0.017 unheard=[] lively=16.1
+     take 3: bad=2 [('بِيْلِفّ', ['extra vowel A']), ('بِيْلِفّ', ['dropped I', 'extra vowel A'])] whisper=0.000 unheard=[] lively=12.8
+     take 4: bad=3 [('بِيْلِفّ', ['I->A (unclear)', 'extra vowel A']), ('بِيْلِفّ', ['extra vowel A']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.77)', 'third voice at 4.00 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.80)'])] whisper=0.000 unheard=[] lively=15.6
+     take 5: bad=3 [('بِيْلِفّ', ['extra vowel A']), ('اللِّي', ['extra vowel A']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.78)', "third voice at 1.25 s: not Mohammed's voice (0.40 to the locked print)"])] whisper=0.000 unheard=[] lively=15.2
+     take 6: bad=3 [('الوَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['extra vowel I']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.70 vs 0.80)', 'third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.84)'])] whisper=0.000 unheard=[] lively=13.7
+     take 7: bad=2 [('بِيْلِفّ', ['extra vowel A']), ('بِيْلِفّ', ['dropped I', 'extra vowel I'])] whisper=0.000 unheard=[] lively=15.3
+     take 8: bad=3 [('بِيْلِفّ', ['dropped I']), ('اللِّي', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+   => BEST bad=1 [(1, 'بِيْلِفّ', ['dropped I'])] whisper=0.017 (8 takes)  <-- CHECK
+      say: دَه بيلف حَوَالِين نَفْسُه، فِي نَفْس الوقت اللِّي بِيْلِفّ فِيه حَوَالِين الأَرْض!
+      heard: ده بيلف حوالين نفسه في نفس الوقت اللي بيلف في حوالين الأرض
+      phones: d a b i l f h aʊ r iː n n a f s u f iː n a f s i l w a t i l l iː b iː l ɪ f f iː h aʊ a l iː n ə l ɔ r t
+TOTAL dur 6.65 s | lines with vowel issues: 1 | worst whisper 0.017
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8268.72it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7067.87it/s]
+[0] P/Mohammed: ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22201.23it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27737.49it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('الوَقْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel e']), ('اللِّي', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['extra vowel I']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.77)'])] whisper=0.000 unheard=[] lively=17.9
+     take 2: bad=1 [('بِيْلِفّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.2
+     take 3: bad=2 [('بِيْلِفّ', ['extra vowel I']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.052 unheard=[] lively=13.1
+     take 4: bad=3 [('بِيْلِفّ', ['I->E', 'extra vowel E']), ('بِيْلِفّ', ['dropped I', 'extra vowel I']), ('voice', ["third voice at 1.25 s: not Mohammed's voice (0.43 to the locked print)", 'third voice at 3.25 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.75)'])] whisper=0.000 unheard=[] lively=17.3
+     take 5: bad=1 [('بِيْلِفّ', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 6: bad=3 [('بِيْلِفّ', ['I->A (unclear)', 'extra vowel A']), ('بِيْلِفّ', ['extra vowel I']), ('voice', ["third voice at 1.50 s: not Mohammed's voice (0.65 to the locked print)"])] whisper=0.000 unheard=[] lively=16.0
+     take 7: bad=2 [('نَفْسُه', ['extra vowel E where the script has a sukun']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.017 unheard=[] lively=15.4
+     take 8: bad=2 [('بِيْلِفّ', ['extra vowel E']), ('voice', ['third voice at 2.75 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.76)', 'third voice at 3.00 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.79)'])] whisper=0.000 unheard=[] lively=16.8
+   => BEST bad=1 [(8, 'بِيْلِفّ', ['extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: دَه بِيْلِفّ حَوَالِين نَفْسُه، فِي نَفْس الوقت اللي بيلف فِيه حَوَالِين الأَرْض!
+      heard: ده بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
+      phones: d a b iː l i f f a ħ a w a l iː n a f s uː f iː n a f s i l w aː t e l l i b iː l a f i f iː h a w a l iː n u l ʔ a r d
+TOTAL dur 7.08 s | lines with vowel issues: 1 | worst whisper 0.0
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10499.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7203.19it/s]
+[0] P/Mohammed: ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20869.14it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22782.10it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الوَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=5 [('بِيْلِفّ', ['extra vowel A']), ('نَفْسُه', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('اللِّي', ['extra vowel A']), ('بِيْلِفّ', ['extra vowel I']), ('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.82)'])] whisper=0.000 unheard=[] lively=12.9
+     take 3: bad=1 [('الوَقْت', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.1
+     take 4: bad=3 [('بِيْلِفّ', ['I->A (unclear)', 'extra vowel A']), ('نَفْسُه', ['dropped U']), ('الأَرْض', ['extra vowel A'])] whisper=0.017 unheard=[] lively=21.1
+     take 5: bad=2 [('بِيْلِفّ', ['extra vowel A']), ('بِيْلِفّ', ['extra vowel e'])] whisper=0.000 unheard=[] lively=15.1
+     take 6: bad=3 [('بِيْلِفّ', ['dropped I']), ('اللِّي', ['article il- not said (ال dropped)']), ('بِيْلِفّ', ['dropped I'])] whisper=0.000 unheard=[] lively=11.3
+     take 7: bad=2 [('الوَقْت', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=15.3
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: ده بِيْلِفّ حَوَالِين نَفْسُه، فِي نَفْس الوقت اللِّي بِيْلِفّ فِيه حوالين الأرض!
+      heard: ده بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
+      phones: d a b iː l i f ħ a w a l iː n n a f s uː f iː n a f s i l w a ʔ t i l l iː b iː l i f i f iː ħ a w a l i n a l ʔ a r d
+TOTAL dur 6.97 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24226.04it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28619.78it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.52s flow=tight nbad=0 pauses=0 | ده@0.00 | بيلف@0.18 | حوالين@0.48 | نَفْسُه@0.90 | في@1.34 | نَفْس@1.47 | الوقت@1.75 | اللي@2.13 | بيلف@2.33 | فيه@2.77 | حوالين@2.86 | الأرض!@3.58
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.26 | إحنا@0.62 | دايمًا@0.90 | شايفين@1.18 | وشه!@1.46
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42733.45it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-U08] 8.22s 493 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U08/FS-U08.mp4

@@ -1,26 +1,25 @@
   [FS-U08] line 1: slip-prone word 'إحنا' (failed 65% of 136 takes) - consider rewording
 [FS-U08] check OK (2 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52538.77it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 58504.71it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38754.90it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27946.62it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
   $ fs_words.py FS-U08
 [FS-U08] lines [0] fail on the shipped (trimmed) audio -> new takes
   $ fisabil_vo.py FS-U08 8 0
-   line 0 P: vowels OK | words 0.0 | lively 13.5 | 5.12s
-   line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
-  $ fs_words.py FS-U08
-[FS-U08] lines [0] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-U08 8 0
-   line 0 P: vowels [[-1, 'voice', ["third voice at 1.25 s: not Mohammed's voice (0.44 to the locked print)"]]] | words 0.0 | lively 16.2 | 5.12s
+   line 0 P: vowels [[1, 'بِيْلِفّ', ['dropped I']]] | words 0.017 | lively 16.1 | 4.67s
    line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
 [FS-U08] lines [0] not clean yet -> another round
   $ fisabil_vo.py FS-U08 8 0
-   line 0 P: vowels [[1, 'بِيْلِفّ', ['I->A (unclear)']], [8, 'بِيْلِفّ', ['I->A (unclear)']]] | words 0.0 | lively 17.3 | 4.8s
+   line 0 P: vowels [[8, 'بِيْلِفّ', ['extra vowel A']]] | words 0.0 | lively 14.2 | 5.1s
    line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
 [FS-U08] lines [0] not clean yet -> another round
   $ fisabil_vo.py FS-U08 8 0
-   line 0 P: vowels OK | words 0.0 | lively 14.5 | 5.12s
+   line 0 P: vowels OK | words 0.0 | lively 16.0 | 4.99s
    line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
   $ fs_words.py FS-U08
-[FS-U08] REFUSING TO RENDER: line 0: pause problem: after punctuation 0.54 s after «نَفْسُه»
+  $ fs_story.py FS-U08 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U08/FS-U08.mp4
+  $ fs_story.py FS-U08 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U08/cover.png
+  $ fs_story.py FS-U08 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U08/qa_sheet.png
+[FS-U08] QA: 8.2s, -14.5 LUFS
+[FS-U08] done in 78.9 min
