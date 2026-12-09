@@ -221,7 +221,8 @@ ANKHHAF = "File:Ankhhaf Bust.jpg"
 CASING = "File:KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg"
 MUSIC = ["Investigations"]
 # one spec object = one continuous picture across consecutive lines (no crossfade)
-OBELISK = dict(kind="photo", photo=ASWAN, move="in")                 # swap to the unfinished obelisk once fetched
+OBELISK_WIDE = "File:Unfinished Obelisk - Aswan - Egypt (4058823772).jpg"
+OBELISK_SIDE = "File:Assuan Unvollendeter Obelisk 34.jpg"
 WALL = dict(kind="ramp", ramp="sledge", style="wall", statue=True, crew=14)
 # c5 lines 6-7: the Hatnub quarry ramp (found 2018); line 7 carries the drawing on and lights up the post holes
 HATNUB6 = dict(kind="ramp", ramp="hatnub", labels=[("٢٠١٨", "ألفين", 1560, 130)])
@@ -268,8 +269,8 @@ VIS = {
     ("c2", 12): dict(kind="duo", mood_P="smug", props=[("1faa8", "الجرانيت", 960, 260, 200)]),
     ("c2", 13): dict(kind="duo", mood_E="smug", props=[("1fa9a", "بالمنشار", 960, 250, 200)]),
     ("c2", 14): dict(kind="photo", photo=CHISEL, move="in", blur=0),
-    ("c2", 15): OBELISK,
-    ("c2", 16): OBELISK,
+    ("c2", 15): dict(kind="photo", photo=OBELISK_WIDE, move="in", focus=(0.5, 0.6)),
+    ("c2", 16): dict(kind="photo", photo=OBELISK_SIDE, move="left"),
     ("c2", 17): dict(kind="duo", mood_E="cry"),
     ("c2", 18): dict(kind="duo", mood_E="smug", props=[("26f5", "مركب", 960, 250, 210)]),
     ("c2", 19): dict(kind="photo", photo=ISS_EGYPT, move="in"),

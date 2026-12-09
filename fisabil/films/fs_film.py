@@ -88,6 +88,10 @@ def build(fid, only=None):
         segs.append(dict(kind="next", text=mod.NEXT, start=last + 0.15 + END_NUDGE, end=last + 0.15 + END_NUDGE + END_NEXT))
         t = last + 0.15 + END_NUDGE + END_NEXT
     lint(mod, segs)
+    cr = json.load(open(os.path.join(MEDIA, "credits.json"), encoding="utf-8"))
+    miss = sorted({sp["photo"] for sp in mod.VIS.values() if sp.get("photo")} - set(cr))
+    if miss:                                                         # every photo must be fetched + licence-checked
+        raise SystemExit("photos not fetched yet (films/media_request.json film mode):\n  " + "\n  ".join(miss))
     return mod, segs, t
 
 
