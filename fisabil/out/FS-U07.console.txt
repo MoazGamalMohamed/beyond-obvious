@@ -1,0 +1,12 @@
+  [FS-U07] line 0: slip-prone word 'الاستوا' (failed 62% of 108 takes) - consider rewording
+  [FS-U07] line 0: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
+[FS-U07] check OK (2 lines)
+  $ fisabil_vo.py FS-U07 8
+   line 0 P: vowels [[1, 'مِش', ['dropped I']]] | words 0.094 | lively 20.9 | 4.03s
+   line 1 E: vowels OK | words 0.042 | lively 16.8 | 2.0s
+[FS-U07] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-U07 8 0
+   line 0 P: vowels OK | words 0.139 | lively 17.3 | 4.02s
+   line 1 E: vowels OK | words 0.042 | lively 16.8 | 2.0s
+  $ fs_words.py FS-U07
+[FS-U07] voice verified (all lines pass the gate) in 53.2 min

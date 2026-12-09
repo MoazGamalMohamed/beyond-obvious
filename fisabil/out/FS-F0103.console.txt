@@ -1,0 +1,52 @@
+  [FS-F0103] line 1: slip-prone word 'التاريخ' (failed 61% of 36 takes) - consider rewording
+  [FS-F0103] line 5: slip-prone word 'أربعين' (failed 81% of 16 takes) - consider rewording
+  [FS-F0103] line 11: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
+  [FS-F0103] line 14: slip-prone word 'لحد' (failed 86% of 88 takes) - consider rewording
+  [FS-F0103] line 14: slip-prone word 'عنده' (failed 100% of 24 takes) - consider rewording
+[FS-F0103] check OK (19 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34853.21it/s]
+[FS-F0103] re-voicing only lines [12, 13]
+  $ fisabil_vo.py FS-F0103 8 12,13
+   line 0 P: vowels OK | words 0.141 | lively 17.9 | 4.52s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 3.24s
+   line 2 P: vowels OK | words 0.195 | lively 14.1 | 2.1s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.27s
+   line 4 P: vowels OK | words 0.0 | lively 14.0 | 3.2s
+   line 5 P: vowels OK | words 0.047 | lively 15.9 | 3.77s
+   line 6 P: vowels OK | words 0.019 | lively 13.9 | 4.59s
+   line 7 E: vowels OK | words 0.074 | lively 23.9 | 2.08s
+   line 8 P: vowels OK | words 0.02 | lively 15.1 | 4.38s
+   line 9 P: vowels OK | words 0.065 | lively 16.3 | 4.28s
+   line 10 E: vowels OK | words 0.0 | lively 22.3 | 1.57s
+   line 11 P: vowels OK | words 0.029 | lively 17.9 | 3.01s
+   line 12 P: vowels OK | words 0.062 | lively 15.8 | 1.84s
+   line 13 P: vowels OK | words 0.0 | lively 19.9 | 3.36s
+   line 14 E: vowels OK | words 0.0 | lively 20.1 | 2.47s
+   line 15 P: vowels OK | words 0.0 | lively 14.6 | 2.91s
+   line 16 E: vowels OK | words 0.0 | lively 15.6 | 2.04s
+   line 17 P: vowels OK | words 0.0 | lively 10.9 | 2.28s
+   line 18 P: vowels OK | words 0.0 | lively 17.2 | 2.31s
+  $ fs_words.py FS-F0103
+[FS-F0103] lines [17] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0103 8 17
+   line 0 P: vowels OK | words 0.141 | lively 17.9 | 4.12s
+   line 1 P: vowels OK | words 0.0 | lively 13.9 | 3.09s
+   line 2 P: vowels OK | words 0.195 | lively 14.1 | 1.93s
+   line 3 E: vowels OK | words 0.0 | lively 25.2 | 2.3s
+   line 4 P: vowels OK | words 0.0 | lively 14.0 | 2.73s
+   line 5 P: vowels OK | words 0.047 | lively 15.9 | 3.43s
+   line 6 P: vowels OK | words 0.019 | lively 13.9 | 4.06s
+   line 7 E: vowels OK | words 0.074 | lively 23.9 | 1.87s
+   line 8 P: vowels OK | words 0.02 | lively 15.1 | 4.09s
+   line 9 P: vowels OK | words 0.065 | lively 16.3 | 3.78s
+   line 10 E: vowels OK | words 0.0 | lively 22.3 | 1.23s
+   line 11 P: vowels OK | words 0.029 | lively 17.9 | 2.67s
+   line 12 P: vowels OK | words 0.062 | lively 15.8 | 1.68s
+   line 13 P: vowels OK | words 0.0 | lively 19.9 | 2.9s
+   line 14 E: vowels OK | words 0.0 | lively 20.1 | 2.27s
+   line 15 P: vowels OK | words 0.0 | lively 14.6 | 2.56s
+   line 16 E: vowels OK | words 0.0 | lively 15.6 | 1.85s
+   line 17 P: vowels OK | words 0.0 | lively 13.5 | 2.25s
+   line 18 P: vowels OK | words 0.0 | lively 17.2 | 2.06s
+  $ fs_words.py FS-F0103
+[FS-F0103] voice verified (all lines pass the gate) in 38.1 min

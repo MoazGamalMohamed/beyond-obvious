@@ -9,10 +9,10 @@ EP = dict(code="FS-B41", kind="ليه", title="عسل من مقابر الفرا
           music=_m, credit=_c, lines=lines(
     ("E", "لقوا عسل في مقبرة فرعونية… ولسه ينفع يتاكل!"),
     ("P", "العسل بيعيش آلاف السنين من غير ما يبوظ!"),
-    ("P", "فيه مَيَّة قليلة أوي… فالبكتيريا اللي تقرب منه بتموت عطشانة!"),
-    ("E", "يعني عسل المطبخ ده… ممكن يعيش للأبد؟"),
+    ("P", "فيه مَيَّة قليلة أوي… فأي بكتيريا بتموت عطشانة!"),
+    ("E", "يعني عسل المطبخ ده… عمره ما بيبوظ؟"),
     ("P", "طول ما هو مقفول كويس… والنحل كمان بيحط فيه مادة بتقتل الميكروبات!"),
-    ("E", "النحل ده عبقري… وأنا الطبيخ بيبوظ مني في يوم!"),
+    ("E", "يا سلام على النحل… وأنا الطبيخ بيبوظ مني في يوم!"),
 ))
 HEADER = "عسل الفراعنة؟"
 TAIL = 1.4
@@ -23,13 +23,13 @@ BEATS = [
          props=[P("1f36f", w=0, x=820, y=500, size=240, anim="pop"), P("1f3fa", w="مقبرة", x=250, y=560, size=210, anim="bob")]),
     dict(shot="scene", bg="ancient", who="P", props=[P("1f36f", w="العسل", x=540, y=720, size=300, anim="pulse")],
          number=("+٣٠٠٠ سنة", "آلاف", 540, 380, 130)),
-    dict(shot="scene", bg="sky", who="P", props=[P("1f9a0", w="فالبكتيريا", x=380, y=720, size=240, anim="shake"),
+    dict(shot="scene", bg="sky", who="P", props=[P("1f9a0", w="بكتيريا", x=380, y=720, size=240, anim="shake"),
          P("1f480", w="بتموت", x=780, y=720, size=220, anim="pop")], labels=[("عطشانة!", "عطشانة", 540, 380)], kick="عطشانة"),
-    dict(shot="react", who="E", mood="happy", arms="point", bg="burst2", sticker=("للأبد؟!", "للأبد"),
+    dict(shot="react", who="E", mood="happy", arms="point", bg="burst2", sticker=("عمره ما بيبوظ؟!", "عمره"),
          props=[P("1f36f", w="عسل", x=820, y=560, size=220, anim="bob")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f41d", w="والنحل", x=380, y=720, size=240, anim="fly"),
          P("1f9ea", w="مادة", x=780, y=720, size=220, anim="pop")], labels=[("ضد الميكروبات", "الميكروبات", 540, 380)]),
-    dict(shot="react", who="E", mood="cry", bg="burst3", sticker=("النحل عبقري!", "عبقري"),
+    dict(shot="react", who="E", mood="cry", bg="burst3", sticker=("النحل عبقري!", "النحل"),
          props=[P("1f41d", w="النحل", x=820, y=560, size=220, anim="bob"), P("1f372", w="الطبيخ", x=250, y=560, size=200, anim="shake")],
          end_sfx="boing"),
 ]

@@ -1,0 +1,18 @@
+  [FS-A45] line 3: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
+  [FS-A45] line 4: slip-prone word 'مستحيل' (failed 62% of 42 takes) - consider rewording
+[FS-A45] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51312.39it/s]
+[FS-A45] re-voicing only lines [2]
+  $ fisabil_vo.py FS-A45 8 2
+   line 0 E: vowels OK | words 0.028 | lively 14.8 | 2.48s
+   line 1 P: vowels OK | words 0.057 | lively 15.7 | 3.18s
+   line 2 P: vowels OK | words 0.0 | lively 14.0 | 3.08s
+   line 3 E: vowels OK | words 0.0 | lively 16.1 | 1.88s
+   line 4 P: vowels OK | words 0.0 | lively 15.8 | 5.06s
+   line 5 E: vowels OK | words 0.131 | lively 21.1 | 2.12s
+  $ fs_words.py FS-A45
+  $ fs_story.py FS-A45 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A45/FS-A45.mp4
+  $ fs_story.py FS-A45 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A45/cover.png
+  $ fs_story.py FS-A45 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A45/qa_sheet.png
+[FS-A45] QA: 19.0s, -14.5 LUFS
+[FS-A45] done in 11.4 min

@@ -8,7 +8,7 @@ _m, _c = music("Carefree")
 EP = dict(code="FS-B49", kind="ليه", title="اوزن نَفْسك في الأسانسير… هتتخض 🛗", hook="اوزن نَفْسك في الأسانسير",
           music=_m, credit=_c, lines=lines(
     ("E", "وقفت على الميزان في الأسانسير… وزني زاد فجأة!"),
-    ("P", "لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!"),
+    ("P", "لما الأسانسير يبدأ يطلع… وزنِك على الميزان بيزيد!"),
     ("P", "ولما يبدأ ينزل بسرعة… وزنِك يبان أخف!"),
     ("E", "يعني الكيلوهات الزيادة دي كدابة؟!"),
     ("P", "وزنِك زي ما هو… الأسانسير هو اللي بيلخبط الميزان!"),
@@ -22,7 +22,7 @@ BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="up", sticker=("وزني زاد!", "زاد"),
          props=[P("2696_fe0f", w=0, x=820, y=500, size=240, anim="shake"), P("1f6d7", w="الأسانسير", x=250, y=560, size=210, anim="pop")]),
     dict(shot="scene", bg="sky", who="P", props=[P("2b06_fe0f", w="يطلع", x=380, y=720, size=240, anim="pop"),
-         P("2696_fe0f", w="الميزان", x=780, y=720, size=240, anim="shake")], labels=[("+ أتقل", "أكتر", 540, 380)]),
+         P("2696_fe0f", w="الميزان", x=780, y=720, size=240, anim="shake")], labels=[("+ أتقل", "بيزيد", 540, 380)]),
     dict(shot="scene", bg="sky", who="P", props=[P("2b07_fe0f", w="ينزل", x=380, y=720, size=240, anim="drop"),
          P("2696_fe0f", w="وزنِك", x=780, y=720, size=240, anim="bob")], labels=[("− أخف", "أخف", 540, 380)], kick="أخف"),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst2", sticker=("كدابة!", "كدابة"),

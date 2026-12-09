@@ -1,0 +1,26 @@
+  [FS-B43] line 2: slip-prone word 'صوابع' (failed 64% of 22 takes) - consider rewording
+[FS-B43] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36181.33it/s]
+[FS-B43] re-voicing only lines [2]
+  $ fisabil_vo.py FS-B43 8 2
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.33s
+   line 1 P: vowels OK | words 0.0 | lively 17.7 | 4.88s
+   line 2 P: vowels OK | words 0.0 | lively 14.0 | 4.52s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.6s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.63s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.44s
+  $ fs_words.py FS-B43
+[FS-B43] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B43 8 2
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.4s
+   line 1 P: vowels OK | words 0.0 | lively 17.7 | 4.68s
+   line 2 P: vowels OK | words 0.205 | lively 14.9 | 4.59s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.56s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.43s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.32s
+  $ fs_words.py FS-B43
+  $ fs_story.py FS-B43 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B43/FS-B43.mp4
+  $ fs_story.py FS-B43 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B43/cover.png
+  $ fs_story.py FS-B43 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B43/qa_sheet.png
+[FS-B43] QA: 22.2s, -14.3 LUFS
+[FS-B43] done in 34.6 min

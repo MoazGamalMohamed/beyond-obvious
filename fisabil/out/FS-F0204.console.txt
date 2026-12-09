@@ -1,0 +1,35 @@
+  [FS-F0204] line 0: slip-prone word 'ودلوقتي' (failed 79% of 19 takes) - consider rewording
+  [FS-F0204] line 2: slip-prone word 'الأول' (failed 78% of 60 takes) - consider rewording
+  [FS-F0204] line 3: slip-prone word 'بيعيد' (failed 88% of 24 takes) - consider rewording
+  [FS-F0204] line 8: slip-prone word 'لقوا' (failed 79% of 24 takes) - consider rewording
+[FS-F0204] check OK (11 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33299.97it/s]
+[FS-F0204] re-voicing only lines [8]
+  $ fisabil_vo.py FS-F0204 8 8
+   line 0 P: vowels OK | words 0.021 | lively 17.9 | 4.21s
+   line 1 E: vowels OK | words 0.0 | lively 21.3 | 2.01s
+   line 2 P: vowels OK | words 0.05 | lively 20.3 | 2.12s
+   line 3 P: vowels OK | words 0.027 | lively 11.9 | 3.43s
+   line 4 P: vowels OK | words 0.016 | lively 14.1 | 5.6s
+   line 5 P: vowels OK | words 0.131 | lively 16.3 | 3.38s
+   line 6 E: vowels OK | words 0.0 | lively 12.0 | 1.99s
+   line 7 P: vowels OK | words 0.0 | lively 15.5 | 3.66s
+   line 8 P: vowels OK | words 0.016 | lively 14.1 | 5.86s
+   line 9 E: vowels OK | words 0.0 | lively 21.9 | 2.15s
+   line 10 P: vowels OK | words 0.0 | lively 13.9 | 3.91s
+  $ fs_words.py FS-F0204
+[FS-F0204] lines [0, 4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0204 8 0,4
+   line 0 P: vowels OK | words 0.0 | lively 18.8 | 4.23s
+   line 1 E: vowels OK | words 0.0 | lively 21.3 | 1.85s
+   line 2 P: vowels OK | words 0.05 | lively 20.3 | 1.82s
+   line 3 P: vowels OK | words 0.027 | lively 11.9 | 3.03s
+   line 4 P: vowels OK | words 0.016 | lively 16.5 | 5.34s
+   line 5 P: vowels OK | words 0.131 | lively 16.3 | 3.18s
+   line 6 E: vowels OK | words 0.0 | lively 12.0 | 1.8s
+   line 7 P: vowels OK | words 0.0 | lively 15.5 | 3.27s
+   line 8 P: vowels OK | words 0.016 | lively 14.1 | 4.98s
+   line 9 E: vowels OK | words 0.0 | lively 21.9 | 1.98s
+   line 10 P: vowels OK | words 0.0 | lively 13.9 | 3.75s
+  $ fs_words.py FS-F0204
+[FS-F0204] voice verified (all lines pass the gate) in 36.7 min

@@ -214,3 +214,105 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: خلاص الختم الفلسو أحسن وارخص
       phones: a l oː s e x ɛ t m ə a l f a l s a h s a m w a r x a s
 TOTAL dur 18.58 s | lines with vowel issues: 2 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5645.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 397/527 [00:00<00:00, 3966.73it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5001.01it/s]
+[2] P/Mohammed: هناك ضغط رهيب… بيعصر الكربون ويحوله ألماظ!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27206.99it/s]
+     take 1: bad=1 [('وِيْحَوِّلُه', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=2 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*', 'dropped U'])] whisper=0.025 unheard=[] lively=10.9
+     take 3: bad=3 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*', 'dropped U']), ('أَلْمَاظ', ['A->U'])] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=1 [('الكَرْبُون', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.6
+     take 5: bad=4 [('بِيِعْصُر', ['dropped I*']), ('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*', 'dropped U']), ('أَلْمَاظ', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.1
+     take 6: bad=3 [('بِيِعْصُر', ['dropped I*']), ('الكَرْبُون', ['article il- not said (ال dropped)']), ('أَلْمَاظ', ['A->U'])] whisper=0.000 unheard=[] lively=11.6
+     take 7: bad=3 [('بِيِعْصُر', ['dropped I*']), ('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*'])] whisper=0.100 unheard=[] lively=15.8
+     take 8: bad=1 [('بِيِعْصُر', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.2
+   => BEST bad=1 [(3, 'بِيِعْصُر', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هِنَاك ضَغْط رهيب، بيعصر الكربون وِيْحَوِّلُه ألماظ!
+      heard: هناك ضغط رهيب بيعصر الكربون ويحوله ألماظ
+      phones: h i n e ɡ d a x t u r a h iː b b j ɔ s u r e l q a r b o n w u ħ aʊ w i l u a l m o z
+[5] E/Mariam: خلاص… هلبس الفالصو، أحسن وأرخص!
+     take 1: bad=3 [('الفَالْصُو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('أَحْسَن', ['dropped A']), ('voice', ["voice drift 0.54-0.73 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.167 unheard=[] lively=33.0
+     take 2: bad=2 [('الفَالْصُو', ['article il- not said (ال dropped)']), ('أَحْسَن', ['dropped A'])] whisper=0.167 unheard=[] lively=26.1
+     take 3: bad=1 [('الفَالْصُو', ['article l not said (ال dropped)', 'said light (1.01 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.167 unheard=[] lively=23.4
+     take 4: bad=2 [('الفَالْصُو', ['article l not said (ال dropped)']), ('voice', ["voice drift 0.24-0.44 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.57-0.99 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 1.48-1.85 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.203 unheard=[] lively=8.4
+     take 5: bad=2 [('الفَالْصُو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('أَحْسَن', ['dropped A', 'extra vowel A where the script has a sukun'])] whisper=0.167 unheard=[] lively=25.0
+     take 6: bad=3 [('خَلَاص', ['dropped A*']), ('أَحْسَن', ['dropped A']), ('وِأَرْخَص', ['dropped A*'])] whisper=0.167 unheard=[] lively=18.4
+     take 7: bad=2 [('هَلْبِس', ['dropped A']), ('voice', ["voice drift 0.26-0.81 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.537 unheard=['خلاص', 'هلبس'] lively=26.4
+     take 8: bad=1 [('أَحْسَن', ['dropped A'])] whisper=0.131 unheard=[] lively=19.6
+   => BEST bad=1 [(2, 'الفَالْصُو', ['article l not said (ال dropped)', 'said light (1.01 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.167 (8 takes)  <-- CHECK
+      say: خَلَاص، هلبس الفالصو، أحسن وأرخص!
+      heard: خلاص هلبس الفصو أحسن ورخص
+      phones: x a l ɔ s h a l b i s a f ɔ s uː a s a n w a r x a s
+TOTAL dur 18.32 s | lines with vowel issues: 2 | worst whisper 0.167
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5353.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  98%|█████████▊| 516/527 [00:00<00:00, 5158.30it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5238.30it/s]
+[2] P/Mohammed: هناك ضغط رهيب… بيعصر الكربون ويحوله ألماظ!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12782.37it/s]
+     take 1: bad=3 [('الكَرْبُون', ['extra vowel A']), ('وِيْحَوِّلُه', ['dropped U']), ('أَلْمَاظ', ['A->U'])] whisper=0.210 unheard=['الماد'] lively=12.8
+     take 2: bad=1 [('الكَرْبُون', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.9
+     take 3: bad=1 [('وِيْحَوِّلُه', ['dropped I*', 'dropped U'])] whisper=0.025 unheard=[] lively=17.0
+     take 4: bad=2 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*'])] whisper=0.025 unheard=[] lively=11.8
+     take 5: bad=2 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*', 'dropped U'])] whisper=0.000 unheard=[] lively=13.2
+     take 6: bad=1 [('وِيْحَوِّلُه', ['dropped I*'])] whisper=0.210 unheard=['الماد'] lively=13.4
+     take 7: bad=1 [('الكَرْبُون', ['article il- not said (ال dropped)'])] whisper=0.025 unheard=[] lively=12.3
+     take 8: bad=1 [('الكَرْبُون', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['الماد'] lively=17.1
+   => BEST bad=1 [(4, 'الكَرْبُون', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هِنَاك ضَغْط رَهِيب، بِيِعْصُر الكربون ويحوله ألماظ!
+      heard: هناك ضغط رهيب بيعصر الكربون ويحوله ألماظ
+      phones: h i n e ɡ b a x t r a h iː b b e a s u r k a r b u n w i h aʊ w i l u a l m o z
+[5] E/Mariam: خلاص… هلبس الفالصو، أحسن وأرخص!
+     take 1: bad=2 [('الفَالْصُو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.22-0.62 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.76-1.11 s at 107 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.274 unheard=[] lively=22.0
+     take 2: bad=2 [('الفَالْصُو', ['article l not said (ال dropped)']), ('أَحْسَن', ['extra vowel A where the script has a sukun'])] whisper=0.131 unheard=[] lively=21.4
+     take 3: bad=1 [('خَلَاص', ['dropped A*'])] whisper=0.334 unheard=['خلاص'] lively=14.5
+     take 4: bad=3 [('الفَالْصُو', ['article l not said (ال dropped)']), ('أَحْسَن', ['dropped A', 'extra vowel A where the script has a sukun']), ('voice', ["voice drift 0.53-0.99 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.131 unheard=[] lively=9.5
+     take 5: bad=2 [('الفَالْصُو', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('voice', ["voice drift 0.24-0.79 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.203 unheard=[] lively=27.6
+     take 6: bad=0 [] whisper=0.131 unheard=[] lively=21.1
+     take 7: bad=3 [('أَحْسَن', ['extra vowel A where the script has a sukun']), ('وِأَرْخَص', ['dropped A*']), ('voice', ["voice drift 0.52-1.02 s at 136 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 1.43-1.77 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.131 unheard=[] lively=12.5
+     take 8: bad=0 [] whisper=0.131 unheard=[] lively=15.7
+   => BEST bad=0 [] whisper=0.131 (8 takes)
+      say: خلاص، هَلْبِس الفَالْصُو، أحسن وِأَرْخَص!
+      heard: خلاص هلبس الفلسو أحسن وأرخص
+      phones: a l ɔ s h a b i s a l f ɔ n s uː a s a n m uː a r x a s
+TOTAL dur 18.31 s | lines with vowel issues: 1 | worst whisper 0.131
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4989.37it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 413/527 [00:00<00:00, 4128.20it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5032.26it/s]
+[2] P/Mohammed: هناك ضغط رهيب… بيعصر الكربون ويحوله ألماظ!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20850.06it/s]
+     take 1: bad=3 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped U']), ('أَلْمَاظ', ['A->U'])] whisper=0.210 unheard=['الماد'] lively=13.1
+     take 2: bad=2 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=4 [('بِيِعْصُر', ['dropped I*']), ('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*', 'dropped U']), ('أَلْمَاظ', ['A->U'])] whisper=0.050 unheard=[] lively=14.5
+     take 4: bad=1 [('الكَرْبُون', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.5
+     take 5: bad=2 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*'])] whisper=0.000 unheard=[] lively=11.5
+     take 6: bad=2 [('بِيِعْصُر', ['dropped I*', 'extra vowel A']), ('وِيْحَوِّلُه', ['dropped I*'])] whisper=0.025 unheard=[] lively=17.0
+     take 7: bad=2 [('الكَرْبُون', ['article il- not said (ال dropped)']), ('أَلْمَاظ', ['A->U'])] whisper=0.210 unheard=['الماد'] lively=15.9
+     take 8: bad=3 [('بِيِعْصُر', ['dropped I*']), ('الكَرْبُون', ['article il- not said (ال dropped)']), ('وِيْحَوِّلُه', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.9
+   => BEST bad=1 [(4, 'الكَرْبُون', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: هِنَاك ضَغْط رهيب، بيعصر الكَرْبُون وِيْحَوِّلُه أَلْمَاظ!
+      heard: هناك ضغط رهيب بيعصر الكربون ويحوله ألماظ
+      phones: h i n e k d a x t u r a h iː p b i a s u r k a r b u n e ħ a w e l u a l m o z
+TOTAL dur 18.24 s | lines with vowel issues: 1 | worst whisper 0.131
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11784.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12862.67it/s]
+[2] P/Mohammed: هناك ضغط رهيب… بيخلي الكربون ألماظ!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42191.81it/s]
+     take 1: bad=1 [('أَلْمَاظ', ['A->U'])] whisper=0.210 unheard=['الماد'] lively=11.7
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=0 [] whisper=0.030 unheard=[] lively=13.3
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: هِنَاك ضَغْط رَهِيب، بِيْخَلِّي الكَرْبُون ألماظ!
+      heard: هناك ضغط رهيب بيخلي الكربون ألماض
+      phones: h i n e ɡ d a x t o r a h iː b b i x e l l i k a r b u l a l m o z
+TOTAL dur 17.8 s | lines with vowel issues: 0 | worst whisper 0.131
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29234.37it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ياريت@0.00 | السما@0.33 | تمطر@0.65 | ألماظ@0.99 | كنت@1.36 | هجمع@1.58 | شوال!@1.86
+l1 cut 0.11s flow=tight nbad=0 pauses=0 | فيه@0.00 | كوكب@0.16 | اسمه@0.58 | نبتون@0.84 | بيمطر@1.22 | ألماظ@1.93 | بجد!@2.27
+l2 cut 0.25s flow=tight nbad=0 pauses=0 | هناك@0.00 | ضغط@0.33 | رهيب@0.59 | بيخلي@1.01 | الكربون@1.56 | ألماظ!@1.96
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | يلا@0.18 | نروح@0.42 | نلم@0.78 | شوية!@1.08
+l4 cut 0.26s flow=live nbad=0 pauses=0 | مستحيل@0.00 | الألماظ@0.58 | بينزل@1.20 | في@1.74 | قلب@1.90 | الكوكب،@2.18 | وسط@2.66 | حرارة@3.08 | آلاف@3.62 | الدرجات!@3.90
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هلبس@0.36 | الفالصو،@0.68 | أحسن@1.10 | وأرخص!@1.46
+[FS/FS-A45] 19.01s 1140 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A45/FS-A45.mp4

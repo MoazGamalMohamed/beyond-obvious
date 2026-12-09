@@ -1,0 +1,58 @@
+name: Fi Sabil - film photos (free-licence Commons images)
+
+# Fi Sabil films ONLY. Wikimedia throttles the build container, so the film photos are fetched here, politely
+# (one request at a time, retries with back-off). Two modes:
+#   cand: contact sheets of Commons candidates for each query (artifact fs-film-cand) so a person/agent picks files
+#   film: download every photo the film's VIS table names (licence re-checked: PD / CC0 / CC BY only, never SA)
+#         into fisabil/films/media/ + credits.json, committed back to the branch.
+# Posts nothing.
+
+on:
+  # a push that changes fisabil/films/media_request.json on the Fi Sabil branch starts it (workflow_dispatch needs the
+  # file on main first). The request: {"mode": "cand", "arg": ["query", ...]} or {"mode": "film", "arg": "F01"}
+  push:
+    branches: ["claude/project-thread-xrdc6n"]
+    paths: ["fisabil/films/media_request.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fisabil-film-media
+  cancel-in-progress: false
+
+jobs:
+  media:
+    if: github.ref_name == 'claude/project-thread-xrdc6n'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests pillow
+      - name: Candidates
+        run: |
+          mkdir -p cand
+          python - <<'PY'
+          import json, subprocess, time
+          req = json.load(open("fisabil/films/media_request.json", encoding="utf-8"))
+          for i, q in enumerate(req["arg"] if req["mode"] == "cand" else []):
+              subprocess.run(["python", "fisabil/films/fetch_media.py", "cand", q, f"cand/{i:02d}.png"])
+              time.sleep(4)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fs-film-cand
+          path: cand/
+          if-no-files-found: ignore
+      - name: Film photos
+        run: |
+          FILM=$(python -c "import json; r=json.load(open('fisabil/films/media_request.json')); print(r['arg'] if r['mode']=='film' else '')")
+          [ -n "$FILM" ] || exit 0
+          for f in $FILM; do python fisabil/films/fetch_media.py film "$f" || true; done
+          git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
+          git add fisabil/films/media
+          git commit -qm "fisabil film $FILM photos (free-licence Commons files)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*7)); done

@@ -178,3 +178,135 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني الأرض كلها سمعته ده أعلى من فرح جيرانا
       phones: j aː n i l ʔ ɔ r d ə k u l aː s m aː t uː d a ʔ aː l ɛ m ə n f ɔ r ħ e dʒ iː r a n n a
 TOTAL dur 20.07 s | lines with vowel issues: 2 | worst whisper 0.033
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 18907.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11252.91it/s]
+[3] E/Mariam: خمس تلاف كيلو؟! ده أنا مش بسمع صوت ماما!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35996.78it/s]
+     take 1: bad=1 [('أَنَا', ['dropped A'])] whisper=0.210 unheard=['صوت'] lively=23.1
+     take 2: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=20.0
+     take 3: bad=2 [('أَنَا', ['dropped A']), ('بَسْمَع', ['dropped A'])] whisper=0.036 unheard=[] lively=22.6
+     take 4: bad=2 [('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.036 unheard=[] lively=22.2
+     take 5: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=22.5
+     take 6: bad=1 [('أَنَا', ['dropped A'])] whisper=0.210 unheard=['صوت'] lively=25.8
+     take 7: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=21.0
+     take 8: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=23.1
+   => BEST bad=1 [(4, 'أَنَا', ['dropped A'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: خَمَس تَلَاف كِيلُو؟ دَه أَنَا مِش بسمع صوت ماما!
+      heard: 5000 كيلو ده أنا مش بس مع صوت ماما؟
+      phones: x a m ɛ s t a l ɛ f k iː l uː d a ʔ n a m i ʒ b a s m aː s ʊ t m a m a
+[5] E/Mariam: يعني الأرض كلها سمعته؟ ده أعلى من فرح جيرانا!
+     take 1: bad=2 [('كُلَّهَا', ['extra vowel A']), ('جِيرَانَّا', ['dropped I'])] whisper=0.023 unheard=[] lively=20.4
+     take 2: bad=2 [('دَه', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=15.5
+     take 3: bad=1 [('جِيرَانَّا', ['dropped I'])] whisper=0.107 unheard=[] lively=12.3
+     take 4: bad=1 [('سِمِعْتُه', ['dropped U'])] whisper=0.107 unheard=[] lively=15.5
+     take 5: bad=1 [('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=19.8
+     take 6: bad=3 [('كُلَّهَا', ['dropped A', 'extra vowel A']), ('أَعْلَى', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=16.1
+     take 7: bad=1 [('سِمِعْتُه', ['dropped U'])] whisper=0.000 unheard=[] lively=16.4
+     take 8: bad=4 [('دَه', ['dropped A']), ('فَرَح', ['A->U', 'dropped A*']), ('جِيرَانَّا', ['dropped I']), ('voice', ["voice drift 0.18-1.34 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.107 unheard=[] lively=26.5
+   => BEST bad=1 [(8, 'جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 (8 takes)  <-- CHECK
+      say: يَعْنِي الأَرْض كُلَّهَا سِمِعْتُه؟ دَه أعلى مِن فَرَح جيرانا!
+      heard: يعني الأرض كلها سمعته ده أعلى من فرح جيرونا
+      phones: j aː n i l a r d k u l aː s i m aː t u d a ʔ aː l e m i n f a r a ħ dʒ iː r oː n a n
+TOTAL dur 19.66 s | lines with vowel issues: 2 | worst whisper 0.036
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12496.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11688.80it/s]
+[3] E/Mariam: خمس تلاف كيلو؟! ده أنا مش بسمع صوت ماما!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33879.16it/s]
+     take 1: bad=1 [('تَلَاف', ['interdental th/dh (not Egyptian)'])] whisper=0.036 unheard=[] lively=22.8
+     take 2: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=21.1
+     take 3: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=21.4
+     take 4: bad=2 [('دَه', ['dropped A']), ('أَنَا', ['dropped A'])] whisper=0.210 unheard=['صوت'] lively=18.9
+     take 5: bad=0 [] whisper=0.036 unheard=[] lively=15.5
+     take 6: bad=2 [('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.036 unheard=[] lively=14.7
+     take 7: bad=2 [('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.036 unheard=[] lively=21.2
+     take 8: bad=1 [('أَنَا', ['dropped A'])] whisper=0.036 unheard=[] lively=21.9
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: خَمَس تلاف كيلو؟ دَه أَنَا مش بسمع صوت ماما!
+      heard: 5000 كيلو ده أنا مش بس مع صوت ماما
+      phones: x a m a s t a l a f k iː l d ɛ ʔ a n a m i ʒ b a s m aː s u t m a m
+[5] E/Mariam: يعني الأرض كلها سمعته؟ ده أعلى من فرح جيرانا!
+     take 1: bad=3 [('كُلَّهَا', ['dropped A']), ('دَه', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=16.4
+     take 2: bad=2 [('أَعْلَى', ['dropped A']), ('فَرَح', ['A->U', 'dropped A*'])] whisper=0.000 unheard=[] lively=23.9
+     take 3: bad=1 [('فَرَح', ['dropped A*'])] whisper=0.000 unheard=[] lively=32.4
+     take 4: bad=1 [('أَعْلَى', ['dropped A'])] whisper=0.210 unheard=['اعلي'] lively=20.0
+     take 5: bad=1 [('دَه', ['dropped A'])] whisper=0.070 unheard=[] lively=16.8
+     take 6: bad=3 [('دَه', ['dropped A']), ('فَرَح', ['dropped A*']), ('جِيرَانَّا', ['dropped I'])] whisper=0.130 unheard=[] lively=24.6
+     take 7: bad=2 [('دَه', ['dropped A']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=17.7
+     take 8: bad=1 [('جِيرَانَّا', ['dropped I'])] whisper=0.107 unheard=[] lively=21.0
+   => BEST bad=1 [(7, 'فَرَح', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي الأَرْض كلها سِمِعْتُه؟ دَه أعلى مِن فرح جِيرَانَّا!
+      heard: يعني الأرض كلها سمعتو ده أعلى من فرح جيراننا
+      phones: j aː n i l a r d u k u l aː s i m aː t u d aː ʔ a l m i n f a r ħ ɡ i ɹ a n n a
+TOTAL dur 19.9 s | lines with vowel issues: 1 | worst whisper 0.036
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15007.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11586.23it/s]
+[5] E/Mariam: يعني الأرض كلها سمعته؟ ده أعلى من فرح جيرانا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33209.80it/s]
+     take 1: bad=3 [('سِمِعْتُه', ['dropped U']), ('دَه', ['dropped A']), ('voice', ["voice drift 0.19-1.25 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=17.6
+     take 2: bad=3 [('كُلَّهَا', ['dropped A']), ('دَه', ['dropped A']), ('جِيرَانَّا', ['dropped I', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=23.5
+     take 3: bad=1 [('جِيرَانَّا', ['dropped I'])] whisper=0.047 unheard=[] lively=18.6
+     take 4: bad=0 [] whisper=0.023 unheard=[] lively=16.7
+     take 5: bad=2 [('فَرَح', ['dropped A*']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.7
+     take 6: bad=3 [('الأَرْض', ['article l not said (ال dropped)']), ('سِمِعْتُه', ['dropped U']), ('فَرَح', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.7
+     take 7: bad=2 [('دَه', ['dropped A']), ('فَرَح', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.7
+     take 8: bad=1 [('فَرَح', ['dropped A*'])] whisper=0.000 unheard=[] lively=19.7
+   => BEST bad=0 [] whisper=0.023 (8 takes)
+      say: يَعْنِي الأرض كلها سمعته؟ دَه أعلى مِن فَرَح جِيرَانَّا!
+      heard: يعني الأرض كلها سمعته ده أعلى من فرح جيران
+      phones: j aː n i a l ʔ a r d u k u l aː s m aː t u d a ʔ aː l a m i n f a r a ħ ɡ i ɹ a n n a
+TOTAL dur 19.89 s | lines with vowel issues: 0 | worst whisper 0.036
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35251.14it/s]
+l0 cut 0.04s flow=live nbad=0 pauses=0 | أعلى@0.00 | صوت@0.26 | سمعته@0.44 | في@0.78 | حياتي@0.86 | فرقعة@1.34 | البالونة!@1.80
+l1 cut 0.18s flow=live nbad=0 pauses=0 | من@0.00 | أكتر@0.20 | من@0.60 | مِيَّة@0.78 | سنة@0.98 | انفجر@1.34 | بركان@1.98 | في@2.44 | إندونيسيا!@2.56
+l2 cut 0.64s flow=live nbad=0 pauses=0 | الناس@0.00 | سمعوه@0.35 | على@0.67 | بعد@0.77 | حوالي@0.95 | خمس@0.87 | تلاف@1.31 | كيلو!@1.85
+l3 cut 0.07s flow=live nbad=0 pauses=0 | خمس@0.00 | تلاف@0.14 | كيلو؟!@0.44 | ده@1.01 | أنا@1.27 | مش@1.37 | بسمع@1.71 | صوت@1.83 | ماما!@2.01
+l4 cut 0.22s flow=live nbad=0 pauses=0 | والموجة@0.00 | بتاعته@0.55 | لفت@1.05 | حوالين@1.45 | الأرض@1.85 | كذا@2.23 | مرة@2.49 | والأجهزة@2.79 | سجلتها!@3.57
+l5 cut 0.00s flow=tight nbad=1 pauses=0 | يعني@0.00 | الأرض@0.28 | كلها@0.52 | سمعته؟@0.78 | ده@1.38 | أعلى@1.68 | من@1.92 | فرح@2.04 | جيرانا!@2.32
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14750.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11662.15it/s]
+[5] E/Mariam: يعني الأرض كلها سمعته؟ ده أعلى من فرح جيرانا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25970.16it/s]
+     take 1: bad=3 [('كُلَّهَا', ['dropped A']), ('دَه', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=1 [('جِيرَانَّا', ['dropped I'])] whisper=0.107 unheard=[] lively=21.0
+     take 3: bad=3 [('دَه', ['dropped A']), ('فَرَح', ['dropped A*']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=20.4
+     take 4: bad=3 [('سِمِعْتُه', ['dropped U']), ('دَه', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=22.1
+     take 5: bad=2 [('كُلَّهَا', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=18.9
+     take 6: bad=2 [('دَه', ['dropped A']), ('فَرَح', ['dropped A*'])] whisper=0.023 unheard=[] lively=24.9
+     take 7: bad=1 [('دَه', ['dropped A'])] whisper=0.000 unheard=[] lively=15.1
+     take 8: bad=4 [('كُلَّهَا', ['dropped A']), ('دَه', ['dropped A']), ('فَرَح', ['A->U', 'dropped A*']), ('جِيرَانَّا', ['dropped I'])] whisper=0.107 unheard=[] lively=20.1
+   => BEST bad=1 [(8, 'جِيرَانَّا', ['dropped I'])] whisper=0.107 (8 takes)  <-- CHECK
+      say: يَعْنِي الأَرْض كلها سِمِعْتُه؟ ده أَعْلَى مِن فَرَح جيرانا!
+      heard: يعني الأرض كلها سمعتو ده أعلى من فرح جرينا
+      phones: j aː h n i l ɔ r d u k u l a s i m aː t u d a ʔ aː l a m i n f ɔ r ħ a ɡ ɹ eː n a
+TOTAL dur 18.02 s | lines with vowel issues: 1 | worst whisper 0.107
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14008.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11320.92it/s]
+[5] E/Mariam: يعني الأرض كلها سمعته؟ ده أعلى من فرح جيرانا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34979.35it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=3 [('كُلَّهَا', ['dropped A']), ('دَه', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=20.5
+     take 3: bad=1 [('أَعْلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=26.1
+     take 4: bad=2 [('كُلَّهَا', ['dropped A']), ('جِيرَانَّا', ['dropped I'])] whisper=0.107 unheard=[] lively=18.0
+     take 5: bad=2 [('سِمِعْتُه', ['dropped U']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=2 [('دَه', ['dropped A']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.107 unheard=[] lively=19.9
+     take 7: bad=1 [('سِمِعْتُه', ['dropped U'])] whisper=0.023 unheard=[] lively=15.8
+     take 8: bad=5 [('سِمِعْتُه', ['dropped U']), ('دَه', ['dropped A']), ('أَعْلَى', ['dropped A']), ('مِن', ['dropped I']), ('جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=19.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يَعْنِي الأَرْض كُلَّهَا سِمِعْتُه؟ دَه أَعْلَى مِن فَرَح جِيرَانَّا!
+      heard: يعني الأرض كلها سمعتوا ده أعلى من فرح جيراننا
+      phones: j aː n i a l o r d u k u l aː s i m aː t uː d a ʔ aː l m i n f a r a h ɡ i r a n n a
+TOTAL dur 17.98 s | lines with vowel issues: 0 | worst whisper 0.036
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39052.77it/s]
+l0 cut 0.04s flow=live nbad=0 pauses=0 | أعلى@0.00 | صوت@0.26 | سمعته@0.44 | في@0.78 | حياتي@0.86 | فرقعة@1.34 | البالونة!@1.80
+l1 cut 0.18s flow=live nbad=0 pauses=0 | من@0.00 | أكتر@0.20 | من@0.60 | مِيَّة@0.78 | سنة@0.98 | انفجر@1.34 | بركان@1.98 | في@2.44 | إندونيسيا!@2.56
+l2 cut 0.64s flow=live nbad=0 pauses=0 | الناس@0.00 | سمعوه@0.35 | على@0.67 | بعد@0.77 | حوالي@0.95 | خمس@0.87 | تلاف@1.31 | كيلو!@1.85
+l3 cut 0.07s flow=live nbad=0 pauses=0 | خمس@0.00 | تلاف@0.14 | كيلو؟!@0.44 | ده@1.01 | أنا@1.27 | مش@1.37 | بسمع@1.71 | صوت@1.83 | ماما!@2.01
+l4 cut 0.22s flow=live nbad=0 pauses=0 | والموجة@0.00 | بتاعته@0.55 | لفت@1.05 | حوالين@1.45 | الأرض@1.85 | كذا@2.23 | مرة@2.49 | والأجهزة@2.79 | سجلتها!@3.57
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الأرض@0.29 | كلها@0.55 | سمعته؟@0.83 | ده@1.52 | أعلى@1.74 | من@1.94 | فرح@2.04 | جيرانا!@2.28
+[FS/FS-A55] 20.68s 1240 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A55/FS-A55.mp4

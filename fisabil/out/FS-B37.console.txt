@@ -1,3 +1,17 @@
+  [FS-B37] line 1: slip-prone word 'البق' (failed 65% of 48 takes) - consider rewording
 [FS-B37] check OK (6 lines)
-[FS-B37] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B37 8 0,1,2,3,4,5
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37826.71it/s]
+[FS-B37] re-voicing only lines [1]
+  $ fisabil_vo.py FS-B37 8 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
+   line 1 P: vowels OK | words 0.0 | lively 15.6 | 4.38s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+  $ fs_words.py FS-B37
+  $ fs_story.py FS-B37 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/FS-B37.mp4
+  $ fs_story.py FS-B37 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/cover.png
+  $ fs_story.py FS-B37 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/qa_sheet.png
+[FS-B37] QA: 18.4s, -14.6 LUFS
+[FS-B37] done in 29.5 min

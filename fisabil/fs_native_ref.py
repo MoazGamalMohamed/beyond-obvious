@@ -36,6 +36,10 @@ BAND = 80          # a piece is matched to lines within this many places of its 
 
 
 def expected():
+    if os.environ.get("FS_NREF_SET") == "films":   # moaz's reading of the film scripts (films/films_doc.py order):
+        sys.path.insert(0, os.path.join(HERE, "films"))   # every chapter chunk FS-F<film><chapter>, in film order
+        from chunks import chunks
+        return [(code, i, t) for code, m in sorted(chunks().items()) for i, (_w, t, _o) in enumerate(m.EP["lines"])]
     import fs_script_doc as D
     out = []
     for code, slot in D.codes("all"):

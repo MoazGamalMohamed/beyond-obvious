@@ -1,0 +1,189 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 24128.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11382.77it/s]
+[0] E/Mariam: هو الهرم ده اتبنى إزاي أصلًا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31620.79it/s]
+     take 1: bad=0 [] whisper=0.037 unheard=[] lively=17.6
+     take 2: bad=1 [('voice', ["voice drift 0.22-1.30 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.260 unheard=['اتبني'] lively=18.5
+     take 3: bad=0 [] whisper=0.037 unheard=[] lively=20.3
+   => BEST bad=0 [] whisper=0.037 (3 takes)
+      say: هُوَّ الهَرَم دَه اتبنى إِزَّاي أَصْلًا؟
+      heard: هو الهرم ده تبنى إزاي أصلا؟
+      phones: h uː w a a l h a r a m d a ʔ i d b a n a ʔ i z z a j ʔ a s t l a n
+[1] E/Mariam: أكيد فضائيين نزلوا بنوه في ليلة!
+     take 1: bad=0 [] whisper=0.036 unheard=[] lively=19.6
+     take 2: bad=2 [('فَضَائِيِّين', ['dropped I']), ('نِزْلُوا', ['dropped U'])] whisper=0.036 unheard=[] lively=22.5
+     take 3: bad=2 [('فَضَائِيِّين', ['dropped I']), ('نِزْلُوا', ['I->A (unclear)', 'dropped U'])] whisper=0.036 unheard=[] lively=19.6
+     take 4: bad=2 [('نِزْلُوا', ['extra vowel I where the script has a sukun']), ('بَنُوه', ['dropped U'])] whisper=0.036 unheard=[] lively=26.4
+     take 5: bad=2 [('فَضَائِيِّين', ['dropped I']), ('نِزْلُوا', ['dropped U'])] whisper=0.036 unheard=[] lively=21.3
+     take 6: bad=0 [] whisper=0.036 unheard=[] lively=20.8
+   => BEST bad=0 [] whisper=0.036 (6 takes)
+      say: أَكِيد فَضَائِيِّين نزلوا بَنُوه في لِيلَة!
+      heard: أكيد فضائيين نزلوا بنوا في ليلة
+      phones: ʔ a k i t f a b ʔ i j iː n n i z l u b a n uː f l iː l a
+[2] P/Mohammed: لأ خالص… ده اتبنى بإيدين مصريين.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.1
+     take 2: bad=1 [('مَصْرِيِّين', ['said light (1.49 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.213 unheard=['اتبني'] lively=13.6
+     take 3: bad=2 [('خَالِص', ['I->U (unclear)']), ('مَصْرِيِّين', ['dropped I'])] whisper=0.000 unheard=[] lively=27.6
+     take 4: bad=1 [('اِتْبَنَى', ['I->A'])] whisper=0.316 unheard=[] lively=15.4
+     take 5: bad=1 [('مَصْرِيِّين', ['dropped A*'])] whisper=0.598 unheard=['خالص', 'اتبني'] lively=15.4
+     take 6: bad=3 [('خَالِص', ['I->U (unclear)']), ('اِتْبَنَى', ['I->A']), ('مَصْرِيِّين', ['A->U'])] whisper=0.138 unheard=[] lively=14.2
+     take 7: bad=1 [('مَصْرِيِّين', ['said light (0.95 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.034 unheard=[] lively=15.5
+     take 8: bad=1 [('مَصْرِيِّين', ['A->U'])] whisper=0.247 unheard=[] lively=15.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لَأ خَالِص، دَه اِتْبَنَى بِإِيدِين مَصْرِيِّين.
+      heard: لا خالص ده اتبنى بايدين مصريين
+      phones: l a h o l s d a ʔ i d b a n a b i ʔ i d iː m m a s r i j iː n
+[3] P/Mohammed: وعندنا دليل مكتوب… بإيد واحد من اللي نقلوا الحجر بنَفْسُه.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+     take 2: bad=2 [('نَقَلُوا', ['MSA q (Egyptian says a glottal stop)']), ('الحَجَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: وِعَنْدِنَا دَلِيل مَكْتُوب، بِإِيد وَاحِد مِن اللِّي نقلوا الحجر بِنَفْسُه.
+      heard: وعندنا دليل مكتوب بإيد واحد من اللي نقلوا الحجر بنفسه
+      phones: w a a n d i n e d e l iː l m a k t uː b b i iː d w ɛ ħ e d m i n i l l iː n a l u l ħ a ɡ a r b n a f s u
+[4] E/Mariam: مكتوب؟! من أربع تلاف سنة؟
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=25.8
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: مَكْتُوب؟ مِن أَرْبَع تَلَاف سَنَة؟
+      heard: مكتوب من 4000 سنة
+      phones: m a k t uː b m i n ʔ a r b a t a l ɛ f s a n a
+[5] P/Mohammed: أكتر… من حوالي أربع تلاف وخمسميت سنة.
+     take 1: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=13.2
+     take 2: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=13.3
+     take 3: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=14.9
+     take 4: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->e (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=13.2
+     take 5: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=13.2
+     take 6: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=20.2
+     take 7: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=14.4
+     take 8: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=12.9
+   => BEST bad=0 [] whisper=0.42 (8 takes)  <-- CHECK
+      say: أَكْتَر، مِن حَوَالِي أَرْبَع تَلَاف وِخُمْسُمِيت سَنَة.
+      heard: أكتر من حوالي 4500 سنة
+      phones: a k t o r m e n h a w e l i a r b a t e l eː f uː x u n s u m iː ts e n e
+[6] P/Mohammed: والهرم ده فضل أعلى مبنى في الدنيا… حوالي تلات تلاف وتمنميت سنة.
+     take 1: bad=0 [] whisper=0.210 unheard=['وتمنميت'] lively=16.3
+     take 2: bad=2 [('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=14.1
+     take 3: bad=1 [('فِضِل', ['dropped I'])] whisper=0.210 unheard=['وتمنميت'] lively=15.5
+     take 4: bad=1 [('وِتُمْنُمِيت', ['U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=15.0
+     take 5: bad=0 [] whisper=0.210 unheard=['وتمنميت'] lively=14.0
+     take 6: bad=2 [('وِالهَرَم', ['A->U']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->A (unclear)', 'extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=14.3
+     take 7: bad=2 [('فِضِل', ['extra vowel A']), ('الدُّنْيَا', ['A->I'])] whisper=0.210 unheard=['وتمنميت'] lively=13.2
+     take 8: bad=2 [('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=14.1
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: وِالهَرَم دَه فِضِل أَعْلَى مَبْنَى فِي الدُّنْيَا، حَوَالِي تَلَات تَلَاف وِتُمْنُمِيت سَنَة.
+      heard: والهرم ده فضل أعلى مبنى في الدنيا حوالي 3800 سنة
+      phones: w u a l h o r o m d e f u d e l a l e m a b n a f i d d u n j a ħ a e l i t a l e t e l eː f uː t u m n u m iː ts a n e
+[7] E/Mariam: طب احكيلي الحكاية من الأول!
+     take 1: bad=2 [('الحِكَايَة', ['dropped I*']), ('الأَوِّل', ['extra vowel A'])] whisper=0.038 unheard=[] lively=22.8
+     take 2: bad=1 [('الأَوِّل', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=24.3
+     take 3: bad=2 [('مِن', ['dropped I']), ('الأَوِّل', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.3
+     take 4: bad=1 [('طَب', ['dropped A*'])] whisper=0.000 unheard=[] lively=21.4
+     take 5: bad=1 [('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=19.7
+     take 6: bad=1 [('الأَوِّل', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=28.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=30.0
+     take 8: bad=3 [('الحِكَايَة', ['dropped A']), ('مِن', ['dropped I']), ('الأَوِّل', ['extra vowel A'])] whisper=0.038 unheard=[] lively=22.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: طب احكيلي الحكاية من الأَوِّل!
+      heard: طب احكيلي الحكاية من الأول
+      phones: t ɔ b ɛ ħ k iː l i l h ɛ k aɪ j a m i n i l aʊ w i l
+TOTAL dur 23.62 s | lines with vowel issues: 0 | worst whisper 0.42
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13919.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11595.71it/s]
+[5] P/Mohammed: أكتر… من حوالي أربع تلاف وخمسميت سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33643.30it/s]
+     take 1: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=14.0
+     take 2: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=13.3
+     take 3: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=14.0
+     take 4: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->e (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=16.5
+     take 5: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=13.6
+     take 6: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->e (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=13.5
+     take 7: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=14.5
+     take 8: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=14.4
+   => BEST bad=0 [] whisper=0.42 (8 takes)  <-- CHECK
+      say: أَكْتَر، مِن حَوَالِي أَرْبَع تَلَاف وِخُمْسُمِيت سَنَة.
+      heard: أكتر من حوالي 4500 سنة
+      phones: a k t o r r m i n h aʊ eː l i a r b a t e l eː f uː x u m s u m iː ts e n ə
+[6] P/Mohammed: والهرم ده فضل أعلى مبنى في الدنيا… حوالي تلات تلاف وتمنميت سنة.
+     take 1: bad=0 [] whisper=0.210 unheard=['وتمنميت'] lively=15.9
+     take 2: bad=4 [('فِضِل', ['dropped I']), ('حَوَالِي', ['dropped A']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->A (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun']), ('سَنَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.257 unheard=['وتمنميت'] lively=12.4
+     take 3: bad=2 [('وِالهَرَم', ['A->U']), ('فِضِل', ['dropped I'])] whisper=0.210 unheard=['وتمنميت'] lively=12.8
+     take 4: bad=2 [('فِضِل', ['extra vowel A']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->I (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=11.7
+     take 5: bad=1 [('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=14.9
+     take 6: bad=2 [('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['U->e (unclear)', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=13.0
+     take 7: bad=0 [] whisper=0.210 unheard=['وتمنميت'] lively=14.9
+     take 8: bad=2 [('فِضِل', ['extra vowel A']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=12.7
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: وِالهَرَم دَه فِضِل أَعْلَى مَبْنَى فِي الدُّنْيَا، حَوَالِي تَلَات تَلَاف وِتُمْنُمِيت سَنَة.
+      heard: والهرم ده فضل أعلى مبنى في الدنيا حوالي 3800 سنة
+      phones: w i a l h ɑ r o n d a f u d u l aː l e m e b n e f i d d u n j e ħ h a eː l iː t e l e t e l eː f u t u m n u m iː ts e n e
+TOTAL dur 23.82 s | lines with vowel issues: 0 | worst whisper 0.42
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13415.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12085.15it/s]
+[5] P/Mohammed: أكتر… من حوالي أربع تلاف وخمسميت سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51330.16it/s]
+     take 1: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=13.0
+     take 2: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=16.9
+     take 3: bad=3 [('مِن', ['dropped I']), ('حَوَالِي', ['dropped A']), ('تَلَاف', ['dropped A'])] whisper=0.420 unheard=['وخمسميت'] lively=12.4
+     take 4: bad=1 [('أَكْتَر', ['dropped A*'])] whisper=0.720 unheard=['اكتر', 'وخمسميت'] lively=14.0
+     take 5: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.420 unheard=['وخمسميت'] lively=12.2
+     take 6: bad=1 [('حَوَالِي', ['dropped A'])] whisper=0.420 unheard=['وخمسميت'] lively=14.5
+     take 7: bad=1 [('وِخُمْسُمِيت', ['U->A (unclear)', 'U->I (unclear)'])] whisper=0.460 unheard=['وخمسميت'] lively=13.2
+     take 8: bad=0 [] whisper=0.420 unheard=['وخمسميت'] lively=13.0
+   => BEST bad=0 [] whisper=0.42 (8 takes)  <-- CHECK
+      say: أَكْتَر، مِن حَوَالِي أَرْبَع تَلَاف وِخُمْسُمِيت سَنَة.
+      heard: أكتر من حوالي 4500 سنة
+      phones: a k t o r m i n h aʊ eː l i a r b aː t e l eː f uː x u m s u m iː ts a n e
+[6] P/Mohammed: والهرم ده فضل أعلى مبنى في الدنيا… حوالي تلات تلاف وتمنميت سنة.
+     take 1: bad=2 [('فِضِل', ['extra vowel A']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=12.5
+     take 2: bad=3 [('فِضِل', ['dropped I']), ('الدُّنْيَا', ['U->e (unclear)']), ('وِتُمْنُمِيت', ['U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=16.1
+     take 3: bad=0 [] whisper=0.210 unheard=['وتمنميت'] lively=15.1
+     take 4: bad=3 [('وِالهَرَم', ['A->U']), ('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=13.5
+     take 5: bad=1 [('فِضِل', ['dropped I'])] whisper=0.210 unheard=['وتمنميت'] lively=13.1
+     take 6: bad=3 [('وِالهَرَم', ['A->U']), ('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->A (unclear)', 'extra vowel A', 'extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=12.2
+     take 7: bad=2 [('وِالهَرَم', ['A->U']), ('فِضِل', ['dropped I'])] whisper=0.210 unheard=['وتمنميت'] lively=12.9
+     take 8: bad=2 [('الدُّنْيَا', ['A->I']), ('وِتُمْنُمِيت', ['extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=15.1
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: وِالهَرَم ده فِضِل أعلى مَبْنَى في الدُّنْيَا، حوالي تَلَات تلاف وِتُمْنُمِيت سنة.
+      heard: والهرم ده فضل أعلى مبنى في الدنيا حوالي 3800 سنة
+      phones: w u a l h a r o m d a f u d a l aː l a m ɛ b n a f i d d u n i a h a w e l i t e l ɛ t e l e f uː t u m n u m iː ts a n e
+TOTAL dur 23.56 s | lines with vowel issues: 0 | worst whisper 0.42
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24767.90it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هو@0.00 | الهرم@0.23 | ده@0.67 | اتبنى@0.89 | إزاي@1.21 | أصلًا؟@1.45
+l1 cut 0.00s flow=live nbad=0 pauses=0 | أكيد@0.00 | فضائيين@0.28 | نزلوا@0.80 | بنوه@1.08 | في@1.32 | ليلة!@1.40
+l2 cut 0.00s flow=live nbad=1 pauses=0 | لأ@0.00 | خالص@0.18 | ده@0.73 | اتبنى@0.99 | بإيدين@1.39 | مصريين.@1.69
+l3 cut 0.29s flow=live nbad=0 pauses=0 | وعندنا@0.00 | دليل@0.50 | مكتوب@0.80 | بإيد@1.28 | واحد@1.91 | من@2.41 | اللي@2.59 | نقلوا@2.85 | الحجر@3.23 | بنَفْسُه.@3.53
+l4 cut 0.00s flow=live nbad=0 pauses=0 | مكتوب؟!@0.00 | من@0.63 | أربع@0.85 | تلاف@1.05 | سنة؟@1.25
+l5 cut 0.08s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.43 | حوالي@0.67 | أربع@1.23 | تلاف@1.57 | وخمسميت@1.92 | سنة.@2.47
+l6 cut 0.28s flow=gentle nbad=0 pauses=0 | والهرم@0.00 | ده@0.54 | فضل@0.80 | أعلى@1.08 | مبنى@1.48 | في@1.80 | الدنيا@1.88 | حوالي@2.36 | تلات@2.82 | تلاف@3.16 | وتمنميت@3.50 | سنة.@4.04
+l7 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | احكيلي@0.16 | الحكاية@0.52 | من@0.96 | الأول!@1.14
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8001.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7210.85it/s]
+[2] P/Mohammed: لأ خالص… ده اتبنى بإيدين مصريين.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27292.59it/s]
+     take 1: bad=2 [('بِإِيدِين', ['dropped I']), ('مَصْرِيِّين', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.034 unheard=[] lively=15.5
+     take 2: bad=1 [('مَصْرِيِّين', ['said light (1.19 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.034 unheard=[] lively=13.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=15.2
+     take 4: bad=0 [] whisper=0.247 unheard=[] lively=13.8
+     take 5: bad=1 [('خَالِص', ['A->U'])] whisper=0.069 unheard=[] lively=13.1
+     take 6: bad=1 [('مَصْرِيِّين', ['said light (0.93 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.426 unheard=['اتبني'] lively=13.4
+     take 7: bad=1 [('مَصْرِيِّين', ['A->U'])] whisper=0.103 unheard=[] lively=13.9
+     take 8: bad=4 [('خَالِص', ['I->U (unclear)']), ('دَه', ['dropped A']), ('بِإِيدِين', ['dropped I']), ('مَصْرِيِّين', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.282 unheard=[] lively=12.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لَأ خَالِص، دَه اِتْبَنَى بِإِيدِين مَصْرِيِّين.
+      heard: لا خالص ده اتبنى بايدين مصريين
+      phones: n a x ɔ l s d aː i d b a n a d i i d iː n m a s r i j iː n
+TOTAL dur 21.83 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33497.55it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | هو@0.00 | الهرم@0.23 | ده@0.67 | اتبنى@0.89 | إزاي@1.21 | أصلًا؟@1.45
+l1 cut 0.00s flow=live nbad=0 pauses=0 | أكيد@0.00 | فضائيين@0.28 | نزلوا@0.80 | بنوه@1.08 | في@1.32 | ليلة!@1.40
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | لأ@0.00 | خالص@0.28 | ده@0.77 | اتبنى@1.15 | بإيدين@1.67 | مصريين.@1.99
+l3 cut 0.29s flow=live nbad=0 pauses=0 | وعندنا@0.00 | دليل@0.50 | مكتوب@0.80 | بإيد@1.28 | واحد@1.91 | من@2.41 | اللي@2.59 | نقلوا@2.85 | الحجر@3.23 | بنَفْسُه.@3.53
+l4 cut 0.00s flow=live nbad=0 pauses=0 | مكتوب؟!@0.00 | من@0.63 | أربع@0.85 | تلاف@1.05 | سنة؟@1.25
+l5 cut 0.08s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.43 | حوالي@0.67 | أربع@1.23 | تلاف@1.57 | وخمسميت@1.92 | سنة.@2.47
+l6 cut 0.28s flow=gentle nbad=0 pauses=0 | والهرم@0.00 | ده@0.54 | فضل@0.80 | أعلى@1.08 | مبنى@1.48 | في@1.80 | الدنيا@1.88 | حوالي@2.36 | تلات@2.82 | تلاف@3.16 | وتمنميت@3.50 | سنة.@4.04
+l7 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | احكيلي@0.16 | الحكاية@0.52 | من@0.96 | الأول!@1.14

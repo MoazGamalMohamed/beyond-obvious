@@ -72,6 +72,19 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-08 | January GPU wave 3 (A27–A55 odd): 14 lines failed all 36 takes on the GPU, judged by the gate packed before moaz's reading existed (no waiver for flags he shares). Re-scored on CPU with today's gate first: A29 L3/L4 and A33 L4 now pass; the lines that still failed on the same word were reworded with words from his reading only: A27 L5 الدنيا, A37 L2 «بسرعة القطر» (construct), A39 L2 بيكبر, A41 L3 حلو, A43 L1/L3 فطر/عيش, A45 L2/L5 الضغط/الخاتم (ال at phrase start), A47 L1 لنص/المكعب, A51 L1/L5 الصقر/الصبح, A53 L1/L5 هتقدري/زحليقة (MSA q), A55 L3 المنبه | reword up front + re-voice on CPU (re-score GPU takes with today's gate before rewording) | `eps/FS_A27..A55` |
 | 2026-12-08 | A36 L1 «لأ… ده الحوت الأزرق، ولسه عايش!» failed every take: الأزرق said with MSA q and no il-, عايش lost its long a | reworded to «لأ… ده الحوت… ولسه موجود في البحر!» (his words; the label still says الحوت الأزرق) | `eps/FS_A36` |
 | 2026-12-08 | A41 L4 (بسرعة extra vowel, قوة MSA q) and A43 L3 (الغراب: il- dropped) failed every take again after the CPU re-voice | reworded: «اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!», «تحت الأرض؟! زي اللي في البيتزا؟» (his words) | `eps/FS_A41, eps/FS_A43` |
+| 2026-12-08 | B48 L0 (voice drift on يا خبر, هتسكن U->e, في I->U) and L1 (soft ج in جسمِك) failed every take | reworded: «يا خبر… بَلَعْت اللبانة! يعني هتخرج بعد سبع سنين؟», «دي إشاعة… بطنِك مش بيهضمها، بس بيطلعها برا.» (his words) | `eps/FS_B48` |
+| 2026-12-09 | A45 L2 (بيعصر dropped i, الكربون il- dropped), A47 L4 (5 s line: من/النص/ولو/للحرف slips) and A51 L3 (voice drift, السبورة shadda not held) failed every CPU take | reworded: «هناك ضغط رهيب… بيخلي الكربون ألماظ!», «لو مشيتي للحرف… هتحسي إنك طالعة جبل!», «نملة؟! يعني هقرا الكتاب من البيت اللي جنبنا؟» (his words) | `eps/FS_A45, A47, A51` |
+| 2026-12-09 | A53 L0 فجأة: the voice put a vowel inside fag'a (sukun) in every take | dropped the word: «لو الاحتكاك اختفى… هنتزحلق كلنا على الأرض!» | `eps/FS_A53` |
+| 2026-12-09 | A51 L3: the opening «نملة؟!» kept dropping into a deeper voice (drift) or نَمْلَة A->I | opening changed to «يا سلام!» (his words) | `eps/FS_A51` |
+| 2026-12-09 | A53 L2 (هتتفك extra vowel where the script has a sukun, لوحدها dropped i), B55 L5 (هعمل extra vowel in every take) and B33 L2 (هو: shadda not held on the trimmed audio, 0.33 vs moaz 1.36) failed again | reworded: «ومفيش فيونكة تمسك… والمسامير هتخرج من الحيطان!», «خلاص… النافورة في الجنينة بس!», «اقسم العدد على تلاتة… والناتج يبقى المسافة!» (his words) | `eps/FS_A53, B55, B33` |
+| 2026-12-09 | B37 L1 (البق: MSA q), B51 L2/L3/L5 (بتطول I->U; لحواجبي/حواجب: the voice drops the a of ḥawāgib) and B43 L2 (عقلة MSA q, وبيعدوا/على/إيد vowels) failed every take | reworded: «البرد لمس سقف بُقِك… فالعروق اتقفلت واتفتحت مرة واحدة.», «شعرة الراس عمرها سنين… لكن شعرة الحاجب عمرها شهرين بس!», «يعني مستحيل الحاجب يبقى ضفيرة؟», «يا خبر… الحاجب يبقى طويل زي شَعْري؟!», «يعني بيعدوا اتناشر حتة في صوابع إيد… وخمسة في التانية!» (his words) | `eps/FS_B37, B51, B43` |
+| 2026-12-09 | B41 L3/L5 (يعيش I->A, ممكن extra u, عبقري dropped a), B49 L1 (بتضغط I->U every take), ultras U01 L1 (ماشية heard as مشي) and U03 L0 (الصرصار: il- dropped at phrase start) failed every take | reworded: «يعني عسل المطبخ ده… عمره ما بيبوظ؟», «يا سلام على النحل… وأنا الطبيخ بيبوظ مني في يوم!», «لما الأسانسير يبدأ يطلع… وزنِك على الميزان بيزيد!», «يعني أنا واقفة فوق شمس؟!», «ده الصرصار ممكن يعيش سبع أيام من غير راسه!» (his words) | `eps/FS_B41, B49, U01, U03` |
+| 2026-12-09 | B51 L5 (voice drift to 0.56x on «يا خبر», الحاجب il- dropped) and ultra U08 L0 (القمر MSA q / il- dropped at phrase start, بيلف vowels) failed every take | reworded: «يا سلام… كده أحسن بكتير!», «ده القمر بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!» (a word before ال at phrase start, as in U03; his words) | `eps/FS_B51, U08` |
+| 2026-12-09 | B35 L4 (للأوضة: ة said -at before اللي, A->U), B41 L2 again (فالبكتيريا), ultras U02 L1 (سانتي heard as صمتي/سنتي) and U04 L0 (Whisper writes the spoken number as digits, وتمنميت unheard) failed every take | reworded: «مش بيمسحها… بس ارجعي الأوضة تاني، وهتفتكري على طول!», «فيه مَيَّة قليلة أوي… فأي بكتيريا بتموت عطشانة!», «أيوه… الجاذبية بتكبس على الضهر طول اليوم!» (+١ سم stays on screen), «الهرم ده فضل أعلى مبنى في الدنيا… آلاف السنين!» (٣٨٠٠ stays on screen and in the caption; no spoken compound numbers) (his words) | `eps/FS_B35, B41, U02, U04` |
+| 2026-12-09 | B27 L0/L1 (il- of الصباع/الوسطاني/الكبير dropped after a consonant), B27 L4 (يتطوي I->A, بيتكتف shadda), ultra U08 L0 again (القمر: MSA q every take) failed every take | reworded: «حط إيدك على الترابيزة… واطوي الوسطاني تحت.», «ارفع الكبير… سهل. والصغير… سهل.» (as «ارفع البنصر», which passes), «ولما الوسطاني ينزل… البنصر بينزل معاه!», «ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!» (القمر stays in the header, title and picture) (his words) | `eps/FS_B27, U08` |
+| 2026-12-09 | film chunk F0104 L6 (لِلنُّصّ: I->U / extra U) and L8 (القُدَام: MSA q every take) failed every take | reworded: «ولقوا إن الرمل المبلول… بيقلل الشد النص تقريبًا!», «بالظبط… والمصريين زمان رسموا ده بنَفْسُهم.» (his words) | `films/FS_F01 (c4)` |
+| 2026-12-09 | film chunk F0108 L1 («ناس» glued to «زيي» and unheard; بمَيَّة light in 2 of 3 takes) | reworded: «لأ… كانوا ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.» (a word before ناس so it stands alone; his words) | `films/FS_F01 (end)` |
+| 2026-12-09 | B27 L1 again («ارفع الكبير»: il- dropped after ع every take; والصغير heavy/vowels) | reworded: «ارفع ده… سهل. وده… سهل.» (the thumb and the little finger pop up on «ده» / «وده»; his words) | `eps/FS_B27` |
 
 ## moaz's own corrections (25 words, never overridden)
 
@@ -163,9 +176,9 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
 
-## Construct state (iḍāfa): 50 pairs said with -it, 126 pairs kept -a
+## Construct state (iḍāfa): 64 pairs said with -it, 181 pairs kept -a
 
-Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حياة أجدادنا، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، سرعة النور، سرعة ضوافرك، سكة الدم، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية سنة، مية كيلو، ناحية الشرق، نقطة مية، وربعمية كيلو
+Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بتاعة المخ، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حرارة جسمك، حياة أجدادنا، خريطة اللسان، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة دخان، زحافة خشب، ساعة ما، سرعة النور، سرعة ضوافرك، سكة الدم، سنة ألف، سنة ألفين، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، عيلة ملوك، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، قماشة الماتادور، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية جسمه، مية سنة، مية كيلو، ناحية الشرق، نقطة مية، وربعمية كيلو، وردية ليل، وسنة ألفين
 
 ## Heavy letters
 
@@ -177,20 +190,94 @@ When the check rejects a word, real native speakers saying the same word are run
 
 | Word | Target | Natives heard | Same as natives (waived) |
 |---|---|---|---|
+| اربعه | أَرْبَعَة | 6 | none: natives pass, so the voice must too |
+| اكتر | أَكْتَر | 5 | none: natives pass, so the voice must too |
+| الاستوا | الاِسْتِوَا | 0 | none: natives pass, so the voice must too |
+| البلحه | البَلَحَة | 0 | none: natives pass, so the voice must too |
+| البنصر | البِنْصِر | 0 | none: natives pass, so the voice must too |
+| الجلد | الجِلْد | 4 | none: natives pass, so the voice must too |
+| الحلو | الحِلْو | 7 | none: natives pass, so the voice must too |
+| العين | العِين | 4 | none: natives pass, so the voice must too |
+| القطه | القُطَّة | 5 | none: natives pass, so the voice must too |
+| اللف | اللَّفّ | 6 | none: natives pass, so the voice must too |
+| المتهم | المُتَّهَم | 7 | none: natives pass, so the voice must too |
+| المحيط | المُحِيط | 8 | none: natives pass, so the voice must too |
+| المريخ | المَرِّيخ | 2 | none: natives pass, so the voice must too |
+| المنبه | المُنَبِّه | 3 | none: natives pass, so the voice must too |
+| النهارده | النَّهَارْدَه | 3 | none: natives pass, so the voice must too |
+| ان | إِنّ | 4 | none: natives pass, so the voice must too |
+| انا | أَنَا | 6 | none: natives pass, so the voice must too |
+| ايوه | أَيْوَه | 0 | none: natives pass, so the voice must too |
+| بالعين | بِالعِين | 3 | none: natives pass, so the voice must too |
+| بتتكون | بِتِتْكَوِّن | 2 | none: natives pass, so the voice must too |
+| بتسمعه | بِتِسْمَعُه | 3 | none: natives pass, so the voice must too |
+| بتطلع | بِتِطْلَع | 8 | I->A (unclear) @3 |
+| بسرعه | بِسُرْعَة | 8 | none: natives pass, so the voice must too |
+| بطعم | بِطَعْم | 2 | none: natives pass, so the voice must too |
+| بعض | بَعْض | 8 | none: natives pass, so the voice must too |
+| بيدق | بِيْدُقّ | 1 | none: natives pass, so the voice must too |
+| بيرسم | بِيِرْسِم | 5 | none: natives pass, so the voice must too |
+| بيطلع | بِيِطْلَع | 8 | none: natives pass, so the voice must too |
+| بيعرف | بِيِعْرَف | 7 | dropped I* @1, I->A (unclear) @3 |
+| بيعيد | بِيْعِيد | 5 | none: natives pass, so the voice must too |
+| بيلف | بِيْلِفّ | 8 | none: natives pass, so the voice must too |
+| بينقذني | بِيِنْقِذْنِي | 1 | none: natives pass, so the voice must too |
+| تطول | تِطُول | 1 | none: natives pass, so the voice must too |
+| تعمل | تِعْمِل | 8 | I->A (unclear) @1 |
+| تمانيه | تَمَانْيَة | 7 | none: natives pass, so the voice must too |
+| جرام | جِرَام | 4 | dropped I @1 |
+| حد | حَدّ | 8 | extra vowel I @2 |
+| حركه | حَرَكَة | 8 | none: natives pass, so the voice must too |
+| حيوان | حَيَوَان | 7 | dropped A @3 |
+| خلص | خِلِص | 3 | none: natives pass, so the voice must too |
+| دراعك | دِرَاعَك | 2 | none: natives pass, so the voice must too |
+| ده | دَه | 8 | none: natives pass, so the voice must too |
+| ديناصور | دِينَاصُور | 0 | none: natives pass, so the voice must too |
+| رجع | رِجِع | 3 | none: natives pass, so the voice must too |
+| رجعت | رِجْعِت | 3 | none: natives pass, so the voice must too |
+| ساقع | سَاقِع | 1 | none: natives pass, so the voice must too |
+| شويه | شُوَيَّة | 4 | dropped U @1 |
+| صغيره | صُغَيَّرَة | 5 | none: natives pass, so the voice must too |
+| ضايع | ضَايِع | 3 | none: natives pass, so the voice must too |
+| طلعناه | طَلَّعْنَاه | 1 | none: natives pass, so the voice must too |
+| عد | عِدّ | 1 | none: natives pass, so the voice must too |
+| عطشانه | عَطْشَانَة | 2 | none: natives pass, so the voice must too |
+| عقارب | عَقَارِب | 4 | none: natives pass, so the voice must too |
+| عيد | عِيد | 8 | none: natives pass, so the voice must too |
+| فاضيه | فَاضْيَة | 6 | none: natives pass, so the voice must too |
+| لوحدها | لِوَحْدَهَا | 3 | none: natives pass, so the voice must too |
+| معانا | مَعَانَا | 7 | dropped A @3 |
+| من | مِن | 8 | none: natives pass, so the voice must too |
+| هتطلع | هَتِطْلَع | 8 | none: natives pass, so the voice must too |
+| هعيش | هَعِيش | 2 | none: natives pass, so the voice must too |
+| هلبس | هَلْبِس | 2 | none: natives pass, so the voice must too |
+| هيصدقه | هَيْصَدَّقُه | 0 | none: natives pass, so the voice must too |
+| وجوه | وِجُوَّه | 2 | none: natives pass, so the voice must too |
+| وربع | وِرُبْع | 4 | extra vowel A @4 |
+| وسبعين | وِسَبْعِين | 0 | none: natives pass, so the voice must too |
+| ولعت | وَلَّعِت | 4 | dropped I* @6 |
+| ولف | وِلِفّ | 2 | none: natives pass, so the voice must too |
 
-## Reviewed differences from the native corpus (80 words kept on purpose)
+## Reviewed differences from the native corpus (107 words kept on purpose)
 
 | Word | Why ours stays |
 |---|---|
+| أأمن | aʔman = safer, not aʔammin |
+| أحس | aḥass = more sensitive, not aḥiss |
 | أربعين | Cairene arbiʕīn |
 | أشد | ʔašidd = I pull (A41) |
+| إننا | Egyptian innina |
+| اتبنت | Egyptian -it |
 | استني | fem. imperative istanni |
+| اسمك | fem. -ik |
 | اشمعنى | išmiʕna |
 | الدقيقة | Cairene id-diʔīʔa |
 | الزهرة | Venus (iz-zuhara) |
 | الصدفة | shell (iṣ-ṣadafa, B30) |
 | الضعف | iḍ-ḍiʕf = double |
 | المية | AMBIG water/percent |
+| بإيدين | dual -ēn (house style ين) |
+| بتاعة | final -a; construct decided in eg_context |
 | بتترسم | Egyptian bititrisim |
 | بتتقطع | form itʔaṭaʕ |
 | بتتكسر | Egyptian bititkisir |
@@ -203,11 +290,17 @@ When the check rejects a word, real native speakers saying the same word are run
 | بقك | fem. -ik |
 | بقي | my mouth (buʔʔi) |
 | بقيت | biʔīt |
+| بنفسك | fem. -ik |
+| بنفسهم | binafsuhum (also said) |
+| بيتحرق | Egyptian biyitḥiriʔ |
 | بيتعدي | Egyptian biyitʕiddi |
+| بيخلص | intransitive biyixlaṣ (it ends) |
 | بيعلى | yiʕla rises (not yiʕalli) |
 | بيقفل | biyʔaffil |
+| بيقولك | fem. -ik (P talks to E) |
 | بيوصلك | fem. -ik |
 | تجربة | Cairene tagruba |
+| تصحي | fem. tiṣḥi (P talks to E) |
 | تقرب | tiʔrab = approach (B41) |
 | تقيلة | tiʔīla |
 | تكون | tikūn |
@@ -215,6 +308,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | جنيه | Cairene ginēh |
 | جيبك | fem. -ik |
 | حر | ḥarr = heat (not ḥurr free) |
+| حصلت | Egyptian -it |
 | خلص | Egyptian xiliṣ |
 | دايناصور | dināṣōr |
 | دخلت | Egyptian fem. past -it (daxalit) |
@@ -222,6 +316,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | ديناصور | dināṣōr |
 | رجعت | Cairene rigʕit |
 | رجلك | fem. -ik |
+| زبالة | final -a (tagger writes ـه) |
 | سنته | his year |
 | شعرة | a hair (not his hair) |
 | طلعت | Egyptian ṭilʕit |
@@ -230,32 +325,44 @@ When the check rejects a word, real native speakers saying the same word are run
 | عمرك | fem. -ik |
 | عملت | Egyptian -it |
 | عندك | fem. form (P talks to E) |
+| عيلة | final -a; construct decided in eg_context |
 | غيرت | Egyptian -it |
 | فلوس | Cairene filūs |
+| فهمها | Egyptian fihimha |
 | قريب | Cairene ʔurayyib |
 | قريبة | Cairene ʔurayyiba |
 | قريبه | ʔarību = his relative (A43) |
 | قلبك | fem. -ik |
 | قليلة | diminutive ʔulayyila |
+| كإنك | fem. -ik |
 | كانت | Egyptian kānit |
 | كريم | cream (ays krīm) |
 | لونها | lawwinha = colour it |
+| متأكدة | Egyptian mitʔakkida |
 | مخك | fem. -ik |
 | مرتين | Cairene marritēn |
 | مركب | boat |
 | معدي | muʕdi = contagious (the corpus's maʕaddi = passing is the other sense) |
 | مكانك | fem. -ik |
 | مية | AMBIG water/hundred |
+| ميتين | mitēn = 200, not mayyitīn (dead) |
+| مِيت | mīt = hundred before a noun, not mayyit (dead) |
+| نادى | nāda = called (verb), not nādi (club) |
+| نفسك | fem. -ik |
 | نفسي | AMBIG nafsi/nifsi, written with tashkeel |
 | نية | raw (nayya) |
 | هيروحوا | rawwaḥ = go home |
+| هيكمل | intransitive hayikmal (won't be completed), not haykammil |
 | وأقف | and I stand (not wāʔif) |
 | واتفتحت | Egyptian -it |
 | والجزر | ebb tide (gazr), not islands |
+| وجسمك | fem. -ik |
 | وحصلت | Egyptian -it |
 | وحط | imperative ḥuṭṭ |
 | ودنك | fem. -ik |
 | وصل | Egyptian wiṣil |
+| وعندنا | Egyptian ʕandina |
+| وقلبك | fem. -ik |
 | ولف | imperative liff |
 | ونجح | nigiḥ |
 | ونسيت | nisīt |

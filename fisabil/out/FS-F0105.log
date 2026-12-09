@@ -1,0 +1,246 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10573.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7601.15it/s]
+[0] E/Mariam: طب على الأرض سهلة… بس إزاي طلعوا الحجر لفوق؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25011.04it/s]
+     take 1: bad=1 [('طَلَّعُوا', ['U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=14.6
+     take 2: bad=3 [('عَلَى', ['dropped A']), ('بَسّ', ['extra vowel e']), ('طَلَّعُوا', ['shadda not held (doubled consonant said single) (0.35 vs moaz 1.26)'])] whisper=0.025 unheard=[] lively=17.7
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=23.3
+     take 4: bad=1 [('الأَرْض', ['dropped A*'])] whisper=0.075 unheard=[] lively=15.1
+     take 5: bad=3 [('عَلَى', ['dropped A']), ('الأَرْض', ['dropped A*']), ('طَلَّعُوا', ['extra vowel A'])] whisper=0.075 unheard=[] lively=15.8
+     take 6: bad=3 [('طَلَّعُوا', ['U->W (vowel heard as consonant)', 'shadda not held (doubled consonant said single) (0.37 vs moaz 1.26)']), ('الحَجَر', ['article l not said (ال dropped)']), ('voice', ["voice drift 0.19-1.03 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.150 unheard=[] lively=28.0
+     take 7: bad=3 [('الأَرْض', ['dropped A*']), ('إِزَّاي', ['extra vowel I']), ('طَلَّعُوا', ['shadda not held (doubled consonant said single) (0.35 vs moaz 1.26)'])] whisper=0.075 unheard=[] lively=22.9
+     take 8: bad=4 [('إِزَّاي', ['extra vowel I']), ('طَلَّعُوا', ['U->W (vowel heard as consonant)']), ('الحَجَر', ['article l not said (ال dropped)']), ('لِفُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.025 unheard=[] lively=16.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: طب على الأرض سهلة، بس إِزَّاي طَلَّعُوا الحجر لِفُوق؟
+      heard: طب على الأرض سهلة بس إزاي طلعوا الحجر لفوق؟
+      phones: t a b a l a l a r d i s a h l a b e s ʔ i z z a t a l l a l ħ a ɡ a r l i f uː
+[1] P/Mohammed: ده أكبر سؤال… ولسه العلماء مختلفين عليه.
+     take 1: bad=3 [('دَه', ['interdental th/dh (not Egyptian)']), ('سُؤَال', ['dropped U']), ('مُخْتَلِفِين', ['dropped I'])] whisper=0.000 unheard=[] lively=13.7
+     take 2: bad=2 [('أَكْبَر', ['A->U']), ('سُؤَال', ['U->W (vowel heard as consonant)'])] whisper=0.210 unheard=['سوال'] lively=14.1
+     take 3: bad=1 [('العُلَمَا', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=1 [('العُلَمَا', ['U->e (unclear)', 'article l not said (ال dropped)'])] whisper=0.027 unheard=[] lively=12.5
+     take 5: bad=1 [('أَكْبَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.5
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=16.1
+     take 7: bad=2 [('أَكْبَر', ['A->U']), ('وِلِسَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=1 [('العُلَمَا', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: ده أكبر سُؤَال، ولسه العُلَمَا مختلفين عَلِيه.
+      heard: ده أكبر سؤال ولسه العلماء مختلفين عليه
+      phones: d a ʔ a ɡ b ɔ s u ʔ e w u l i s s a l ɔ l a m a m u x t a l i f i n aː l i
+[2] P/Mohammed: أشهر فكرة: طريق مايل من الطوب والطين… بيعلى مع الهرم.
+     take 1: bad=0 [] whisper=0.040 unheard=[] lively=15.7
+     take 2: bad=0 [] whisper=0.040 unheard=[] lively=14.1
+   => BEST bad=0 [] whisper=0.04 (2 takes)
+      say: أَشْهَر فِكْرَة: طَرِيق مَايِل مِن الطُّوب وِالطِّين، بِيِعْلَى مَعَ الهَرَم.
+      heard: أشهر فكرة طريق ميل من الطب والطين بيعلى مع الهرم
+      phones: a ʃ a r f i k r a t a r iː m eː i l m i n u t u b uː t iː n b i aː l a m aː l h a r o m
+[3] P/Mohammed: ناس بتقول كان طريق مستقيم… وناس بتقول كان بيلف حوالين الهرم.
+     take 1: bad=4 [('طَرِيق', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('بِتْقُول', ['dropped U']), ('بِيْلِفّ', ['extra vowel A']), ('الهَرَم', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.2
+     take 2: bad=2 [('مُسْتَقِيم', ['dropped A*']), ('بِتْقُول', ['dropped U'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=1 [('طَرِيق', ['said light (1.27 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.9
+     take 4: bad=2 [('طَرِيق', ['dropped A*']), ('بِيْلِفّ', ['extra vowel E'])] whisper=0.000 unheard=[] lively=16.6
+     take 5: bad=2 [('طَرِيق', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=12.6
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=17.2
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: نَاس بِتْقُول كان طَرِيأ مُسْتَقِيم، وِنَاس بِتْءُول كَان بِيْلِفّ حَوَالِين الهَرَم.
+      heard: ناس بتقول كان طريق مستقيم وناس بتقول كان بيلف حوالين الهرم
+      phones: n ɛ s b ɪ t uː l k a n t a r iː m ʊ s t ɔ p iː m w iː n eː s b ɪ t uː l k ɛ n b iː l ɪ f f a x aʊ a r iː n ə l h a r ɔ m
+[4] P/Mohammed: وفي فكرة إن الطريق كان جوه الهرم نَفْسُه!
+     take 1: bad=1 [('الهَرَم', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.4
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.5
+     take 3: bad=1 [('الطَّرِيق', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.7
+     take 4: bad=2 [('الطَّرِيق', ['said light (1.00 x plain a, needs <= 0.92): heavy letter not heard']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=12.1
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: وِفِي فِكْرَة إن الطَّرِيء كان جوه الهَرَم نفسه!
+      heard: وفي فكرة أن الطريق كان جوه الهرم نفسه
+      phones: w eː f iː f ɪ k r ɔ ə n d u tː ɔ r iː k aɪ n ɡ uː a l h a r ɔ m n ɛ f s uː
+[5] E/Mariam: طب مين فيهم الصح؟
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=21.9
+     take 2: bad=0 [] whisper=0.188 unheard=[] lively=19.4
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: طَب مِين فِيهُم الصَّحّ؟
+      heard: طب مين فيهم الصح؟
+      phones: t a b m iː n f i h ʊ m ə s a x
+[6] P/Mohammed: سنة ألفين وتمنتاشر… لقوا في محجر قديم طريق مايل أوي.
+     take 1: bad=1 [('قَدِيم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.088 unheard=[] lively=14.2
+     take 2: bad=1 [('وِتَمَنْتَاشَر', ['extra vowel U where the script has a sukun'])] whisper=0.210 unheard=['مايل'] lively=14.6
+     take 3: bad=1 [('وِتَمَنْتَاشَر', ['dropped A*', 'A->U'])] whisper=0.210 unheard=['مايل'] lively=13.8
+     take 4: bad=2 [('وِتَمَنْتَاشَر', ['A->U', 'extra vowel U where the script has a sukun']), ('قَدِيم', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.029 unheard=[] lively=14.0
+     take 5: bad=1 [('وِتَمَنْتَاشَر', ['dropped A*', 'A->U', 'dropped A*', 'extra vowel U where the script has a sukun'])] whisper=0.210 unheard=['مايل'] lively=12.2
+     take 6: bad=1 [('وِتَمَنْتَاشَر', ['A->U', 'extra vowel U where the script has a sukun'])] whisper=0.118 unheard=[] lively=13.8
+     take 7: bad=2 [('وِتَمَنْتَاشَر', ['dropped A*', 'A->U', 'dropped A*', 'extra vowel U where the script has a sukun']), ('مَحْجَر', ['A->U'])] whisper=0.088 unheard=[] lively=15.7
+     take 8: bad=2 [('وِتَمَنْتَاشَر', ['extra vowel U where the script has a sukun']), ('قَدِيم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=14.2
+   => BEST bad=1 [(6, 'قَدِيم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.088 (8 takes)  <-- CHECK
+      say: سَنِت أَلْفِين وِتَمَنْتَاشَر، لَقُوا فِي مَحْجَر قَدِيم طَرِيق مَايِل أَوِي.
+      heard: سنة 2018 لقوا في محجر قديم طريق ماي القوي
+      phones: s e l i t e l f iː n w u t a m a n t o ʃ o r l a u f iː m a ħ ɡ a r q a d iː m t o r iː m a j i l ʔ a i
+[7] P/Mohammed: وعلى جنبه سلالم… وخروم لعمدان خشب كانوا بيلفوا عليها الحبال.
+     take 1: bad=1 [('بِيْلِفُّوا', ['U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=12.4
+     take 2: bad=1 [('جَنْبُه', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.5
+     take 3: bad=2 [('سَلَالِم', ['I->A (unclear)']), ('بِيْلِفُّوا', ['shadda not held (doubled consonant said single) (0.82 vs moaz 2.2)'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=2 [('جَنْبُه', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('بِيْلِفُّوا', ['U->W (vowel heard as consonant)'])] whisper=0.054 unheard=[] lively=16.3
+     take 5: bad=1 [('بِيْلِفُّوا', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.2
+     take 6: bad=1 [('عَلِيهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.0
+     take 7: bad=2 [('سَلَالِم', ['dropped I']), ('خَشَب', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.0
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِعَلَى جَنْبُه سَلَالِم، وِخُرُوم لعمدان خشب كَانُوا بيلفوا عَلِيهَا الحبال.
+      heard: وعلى جنبه سلالم وخروم لعمدان خشب كانوا بيلفوا عليها الحبال
+      phones: w aː l a ɡ ʌ m b u s e l e l i m w u x u r uː m l aː m d e n i x e ʃ a b k eː n uː b iː l i f uː a l i h ɛ l h e b eː l
+[8] P/Mohammed: والطريق ده من أيام خوفو نَفْسُه.
+     take 1: bad=1 [('نَفْسُه', ['dropped U'])] whisper=0.182 unheard=[] lively=12.6
+     take 2: bad=2 [('أَيَّام', ['A->O']), ('نَفْسُه', ['dropped U'])] whisper=0.000 unheard=[] lively=16.2
+     take 3: bad=1 [('وِالطَّرِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.329 unheard=['ايام'] lively=12.4
+     take 4: bad=1 [('نَفْسُه', ['dropped U'])] whisper=0.036 unheard=[] lively=14.9
+     take 5: bad=2 [('وِالطَّرِيق', ['said light (1.87 x plain a, needs <= 0.92): heavy letter not heard']), ('نَفْسُه', ['dropped U'])] whisper=0.036 unheard=[] lively=13.1
+     take 6: bad=1 [('أَيَّام', ['A->U'])] whisper=0.364 unheard=['ايام', 'خوفو'] lively=15.5
+     take 7: bad=1 [('نَفْسُه', ['dropped U'])] whisper=0.036 unheard=[] lively=17.3
+     take 8: bad=1 [('نَفْسُه', ['dropped U'])] whisper=0.036 unheard=[] lively=13.5
+   => BEST bad=1 [(5, 'نَفْسُه', ['dropped U'])] whisper=0.036 (8 takes)  <-- CHECK
+      say: وِالطَّرِيء دَه من أَيَّام خوفو نفسه.
+      heard: والطريق ده من أيام خفوا نفسه
+      phones: w t[ r iː d a m i n ʔ a j e m x u f u n a f s
+[9] E/Mariam: يعني كانوا بيشدوا الحجر لفوق… زي الونش؟
+     take 1: bad=0 [] whisper=0.059 unheard=[] lively=15.5
+     take 2: bad=0 [] whisper=0.059 unheard=[] lively=14.0
+   => BEST bad=0 [] whisper=0.059 (2 takes)
+      say: يَعْنِي كَانُوا بِيْشِدُّوا الحَجَر لِفُوق، زَيّ الوِنْش؟
+      heard: يعني كانوا بشدوا الحجر لفوق زي الوينش
+      phones: j a n i k ɛ n ʊ b i ʃ ə d d u l h a ɡ a r l i f uː z a j i l w e n tʃ
+[10] P/Mohammed: حاجة زي كده… من غير ولا عجلة.
+     take 1: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=10.2
+     take 2: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=15.1
+     take 3: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.210 unheard=['ولا'] lively=13.2
+     take 4: bad=1 [('كِدَه', ['dropped A'])] whisper=0.000 unheard=[] lively=13.5
+     take 5: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=13.6
+     take 6: bad=2 [('حَاجَة', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('كِدَه', ['dropped A'])] whisper=0.000 unheard=[] lively=12.4
+     take 7: bad=1 [('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=9.5
+     take 8: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=12.1
+   => BEST bad=1 [(2, 'كِدَه', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَاجَة زَيّ كده، مِن غير ولا عَجَلَة.
+      heard: حاجة زي كده من غير ولا عجلة
+      phones: h a ɡ a z a j i k i d m i n r i r w a l aː ɡ a l
+[11] P/Mohammed: وفي الآخر… كل حجر لازم يتحط في مكانه بالظبط.
+     take 1: bad=1 [('يِتْحَطّ', ['extra vowel A', 'said light (1.59 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.1
+     take 2: bad=0 [] whisper=0.048 unheard=[] lively=10.9
+     take 3: bad=0 [] whisper=0.024 unheard=[] lively=12.6
+   => BEST bad=0 [] whisper=0.024 (3 takes)
+      say: وِفِي الآخِر، كُلّ حَجَر لَازِم يتحط فِي مَكَانُه بِالظَّبْط.
+      heard: وفي الآخر كل حجر لازم يتحط فيه مكانه بالضبط
+      phones: w uɨ f iː l ɛ x ə r k ʊ n l ə h a ɡ a r l ɛ z ə m iː t h ɔ t ə f iː m ɛ k ɛ n ʊ b ə l z ɔ p t
+[12] P/Mohammed: وكانوا بيزقوه بعتلات خشب… شوية بشوية.
+     take 1: bad=2 [('شُوَيَّة', ['dropped U']), ('بِشُوَيَّة', ['I->U (unclear)'])] whisper=0.178 unheard=[] lively=17.0
+     take 2: bad=3 [('بِيْزُقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('شُوَيَّة', ['dropped U']), ('بِشُوَيَّة', ['U->W (vowel heard as consonant)', 'dropped A'])] whisper=0.148 unheard=[] lively=15.1
+     take 3: bad=3 [('بِيْزُقُّوه', ['U->e (unclear)']), ('خَشَب', ['dropped A*']), ('شُوَيَّة', ['dropped A', 'shadda not held (doubled consonant said single) (0.68 vs moaz 1.7)'])] whisper=0.029 unheard=[] lively=15.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=15.6
+     take 5: bad=1 [('شُوَيَّة', ['dropped U'])] whisper=0.000 unheard=[] lively=16.8
+     take 6: bad=1 [('شُوَيَّة', ['dropped U'])] whisper=0.029 unheard=[] lively=12.4
+     take 7: bad=2 [('شُوَيَّة', ['dropped A']), ('بِشُوَيَّة', ['U->W (vowel heard as consonant)', 'dropped A'])] whisper=0.147 unheard=[] lively=15.5
+     take 8: bad=1 [('شُوَيَّة', ['dropped U'])] whisper=0.029 unheard=[] lively=16.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِكَانُوا بِيْزُءُّوه بعتلات خشب، شوية بِشُوَيَّة.
+      heard: وكانوا بيزقوه بعتلات خشب شوية بشوية
+      phones: w i k ɛ n u b iː z uː b a t a l a t x a ʃ a p ʃ uː a j e b ʃ uː w a j iː
+[13] E/Mariam: يعني الهرم ده اتعمل بالزق والصبر!
+     take 1: bad=1 [('voice', ["voice drift 0.24-1.72 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.031 unheard=[] lively=27.6
+     take 2: bad=2 [('دَه', ['dropped A']), ('بِالزَّقّ', ['dropped A*'])] whisper=0.031 unheard=[] lively=12.8
+     take 3: bad=2 [('الهَرَم', ['A->U']), ('وِالصَّبْر', ['dropped A*'])] whisper=0.031 unheard=[] lively=12.9
+     take 4: bad=2 [('دَه', ['dropped A']), ('بِالزَّقّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 unheard=[] lively=21.6
+     take 5: bad=1 [('بِالزَّقّ', ['A->U', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.031 unheard=[] lively=12.1
+     take 6: bad=0 [] whisper=0.031 unheard=[] lively=18.4
+     take 7: bad=2 [('بِالزَّقّ', ['dropped A*']), ('voice', ["voice drift 1.82-2.04 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.031 unheard=[] lively=20.5
+     take 8: bad=0 [] whisper=0.062 unheard=[] lively=23.8
+   => BEST bad=0 [] whisper=0.062 (8 takes)
+      say: يعني الهرم ده اتعمل بِالزَّأّ وِالصَّبْر!
+      heard: يعني الهرم ده تعمل بالزقة والصبر
+      phones: j a n i l h a r m d a t a m a l b i z ʔ a w s ɔ b r
+TOTAL dur 46.48 s | lines with vowel issues: 3 | worst whisper 0.088
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8613.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7599.76it/s]
+[6] P/Mohammed: سنة ألفين وتمنتاشر… لقوا في محجر قديم طريق مايل أوي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41844.35it/s]
+     take 1: bad=1 [('قَدِيم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.088 unheard=[] lively=12.7
+     take 2: bad=1 [('لَقُوا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['مايل'] lively=14.6
+     take 3: bad=1 [('وِتَمَنْتَاشَر', ['dropped A*', 'A->U', 'dropped A*'])] whisper=0.210 unheard=['مايل'] lively=13.5
+     take 4: bad=2 [('وِتَمَنْتَاشَر', ['extra vowel U where the script has a sukun']), ('قَدِيم', ['MSA q (Egyptian says a glottal stop)', 'dropped A*'])] whisper=0.088 unheard=[] lively=12.3
+     take 5: bad=1 [('وِتَمَنْتَاشَر', ['dropped A*', 'A->U', 'extra vowel U where the script has a sukun'])] whisper=0.210 unheard=['مايل'] lively=13.4
+     take 6: bad=0 [] whisper=0.176 unheard=[] lively=15.9
+     take 7: bad=1 [('وِتَمَنْتَاشَر', ['extra vowel U where the script has a sukun'])] whisper=0.059 unheard=[] lively=18.9
+     take 8: bad=2 [('وِتَمَنْتَاشَر', ['dropped A*', 'A->U', 'extra vowel U where the script has a sukun']), ('مَحْجَر', ['extra vowel O'])] whisper=0.088 unheard=[] lively=13.1
+   => BEST bad=0 [] whisper=0.176 (8 takes)
+      say: سَنِت ألفين وِتَمَنْتَاشَر، لَقُوا في محجر ءَدِيم طَرِيق مايل أوي.
+      heard: سنة 2018 لقف محجر قديم طريق ماي القوي
+      phones: s ɛ n iː t ɛ l f eː n uɨ t a m a n t ɔ ʃ ɔ r l a ʊ f m oː x ɡ ɔ r a d iː n t ɔ r iː m aɪ l aʊ
+[8] P/Mohammed: والطريق ده من أيام خوفو نَفْسُه.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=11.3
+     take 2: bad=1 [('وِالطَّرِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=12.2
+     take 3: bad=1 [('نَفْسُه', ['dropped U'])] whisper=0.036 unheard=[] lively=12.3
+     take 4: bad=0 [] whisper=0.329 unheard=['ايام'] lively=12.1
+     take 5: bad=2 [('أَيَّام', ['A->U']), ('نَفْسُه', ['dropped U'])] whisper=0.364 unheard=['ايام', 'خوفو'] lively=19.2
+     take 6: bad=0 [] whisper=0.036 unheard=[] lively=12.6
+   => BEST bad=0 [] whisper=0.036 (6 takes)
+      say: والطريق دَه مِن أَيَّام خُوفُو نَفْسُه.
+      heard: والطريق ده من أيام خفوا نفسه
+      phones: w u t̪ ɹ iː d aː m i n ʔ a j a m x u f u n a f s u
+[10] P/Mohammed: حاجة زي كده… من غير ولا عجلة.
+     take 1: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=9.9
+     take 2: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=11.3
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=15.0
+     take 4: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.210 unheard=['ولا'] lively=15.7
+     take 5: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=13.1
+     take 6: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.037 unheard=[] lively=10.8
+     take 7: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=2 [('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=11.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: حَاجَة زي كِدَه، من غِير ولا عَجَلَة.
+      heard: حاجة زي كده من غير ولا عجلة
+      phones: h aɪ ɡ a z aɪ k ɪ d ə m ɪ m r iː r w a n a ɡ ə l
+TOTAL dur 46.4 s | lines with vowel issues: 0 | worst whisper 0.176
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24497.01it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | على@0.20 | الأرض@0.32 | سهلة@0.60 | بس@1.04 | إزاي@1.26 | طلعوا@1.58 | الحجر@1.88 | لفوق؟@2.18
+l1 cut 0.34s flow=live nbad=0 pauses=0 | ده@0.00 | أكبر@0.18 | سؤال@0.46 | ولسه@0.86 | العلماء@1.58 | مختلفين@1.88 | عليه.@2.32
+l2 cut 0.63s flow=tight nbad=0 pauses=0 | أشهر@0.00 | فكرة:@0.29 | طريق@0.63 | مايل@0.91 | من@1.17 | الطوب@1.31 | والطين@1.63 | بيعلى@2.15 | مع@2.64 | الهرم.@2.82
+l3 cut 0.18s flow=tight nbad=0 pauses=0 | ناس@0.00 | بتقول@0.26 | كان@0.64 | طريق@0.82 | مستقيم@1.22 | وناس@1.84 | بتقول@2.44 | كان@2.84 | بيلف@3.06 | حوالين@3.52 | الهرم.@4.02
+l4 cut 0.09s flow=live nbad=0 pauses=0 | وفي@0.00 | فكرة@0.25 | إن@0.69 | الطريق@0.89 | كان@1.30 | جوه@1.54 | الهرم@1.92 | نَفْسُه!@2.20
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | مين@0.24 | فيهم@0.46 | الصح؟@0.88
+l6 cut 0.14s flow=tight nbad=0 pauses=0 | سنة@0.00 | ألفين@0.41 | وتمنتاشر@0.75 | لقوا@1.29 | في@2.18 | محجر@2.18 | قديم@2.64 | طريق@3.01 | مايل@3.31 | أوي.@3.49
+l7 cut 0.39s flow=live nbad=0 pauses=0 | وعلى@0.00 | جنبه@0.30 | سلالم@0.62 | وخروم@0.98 | لعمدان@1.63 | خشب@2.15 | كانوا@2.47 | بيلفوا@2.91 | عليها@3.55 | الحبال.@3.87
+l8 cut 0.03s flow=live nbad=0 pauses=0 | والطريق@0.00 | ده@0.52 | من@0.70 | أيام@0.82 | خوفو@1.22 | نَفْسُه.@1.56
+l9 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كانوا@0.32 | بيشدوا@0.58 | الحجر@0.94 | لفوق@1.24 | زي@1.64 | الونش؟@1.88
+l10 cut 0.00s flow=protect nbad=0 pauses=1 | حاجة@0.00 | زي@0.31 | كده@0.51 | من@0.85 | غير@1.25 | ولا@1.53 | عجلة.@1.67
+l11 cut 0.32s flow=live nbad=0 pauses=0 | وفي@0.00 | الآخر@0.28 | كل@0.72 | حجر@1.02 | لازم@1.36 | يتحط@1.60 | في@1.92 | مكانه@2.12 | بالظبط.@2.50
+l12 cut 0.16s flow=live nbad=0 pauses=0 | وكانوا@0.00 | بيزقوه@0.44 | بعتلات@0.98 | خشب@1.34 | شوية@1.58 | بشوية.@2.10
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الهرم@0.36 | ده@0.64 | اتعمل@0.72 | بالزق@0.94 | والصبر!@1.24
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8908.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7334.62it/s]
+[10] P/Mohammed: حاجة زي كده… من غير ولا عجلة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42481.07it/s]
+     take 1: bad=3 [('زَيّ', ['dropped A']), ('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=11.5
+     take 2: bad=3 [('حَاجَة', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('كِدَه', ['dropped A']), ('عَجَلَة', ['dropped A'])] whisper=0.000 unheard=[] lively=14.6
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+     take 4: bad=0 [] whisper=0.037 unheard=[] lively=12.5
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: حاجة زي كِدَه، من غِير ولا عَجَلَة.
+      heard: حاجة زي كده من غير ولا عجلة
+      phones: h a ɡ a z eː k ɪ d ə m ɪ n r iː r w ɔ l h a ɡ a l
+TOTAL dur 41.32 s | lines with vowel issues: 0 | worst whisper 0.176
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27308.93it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | على@0.20 | الأرض@0.32 | سهلة@0.60 | بس@1.04 | إزاي@1.26 | طلعوا@1.58 | الحجر@1.88 | لفوق؟@2.18
+l1 cut 0.34s flow=live nbad=0 pauses=0 | ده@0.00 | أكبر@0.18 | سؤال@0.46 | ولسه@0.86 | العلماء@1.58 | مختلفين@1.88 | عليه.@2.32
+l2 cut 0.63s flow=tight nbad=0 pauses=0 | أشهر@0.00 | فكرة:@0.29 | طريق@0.63 | مايل@0.91 | من@1.17 | الطوب@1.31 | والطين@1.63 | بيعلى@2.15 | مع@2.64 | الهرم.@2.82
+l3 cut 0.18s flow=tight nbad=0 pauses=0 | ناس@0.00 | بتقول@0.26 | كان@0.64 | طريق@0.82 | مستقيم@1.22 | وناس@1.84 | بتقول@2.44 | كان@2.84 | بيلف@3.06 | حوالين@3.52 | الهرم.@4.02
+l4 cut 0.09s flow=live nbad=0 pauses=0 | وفي@0.00 | فكرة@0.25 | إن@0.69 | الطريق@0.89 | كان@1.30 | جوه@1.54 | الهرم@1.92 | نَفْسُه!@2.20
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | مين@0.24 | فيهم@0.46 | الصح؟@0.88
+l6 cut 0.14s flow=tight nbad=0 pauses=0 | سنة@0.00 | ألفين@0.41 | وتمنتاشر@0.75 | لقوا@1.29 | في@2.18 | محجر@2.18 | قديم@2.64 | طريق@3.01 | مايل@3.31 | أوي.@3.49
+l7 cut 0.39s flow=live nbad=0 pauses=0 | وعلى@0.00 | جنبه@0.30 | سلالم@0.62 | وخروم@0.98 | لعمدان@1.63 | خشب@2.15 | كانوا@2.47 | بيلفوا@2.91 | عليها@3.55 | الحبال.@3.87
+l8 cut 0.03s flow=live nbad=0 pauses=0 | والطريق@0.00 | ده@0.52 | من@0.70 | أيام@0.82 | خوفو@1.22 | نَفْسُه.@1.56
+l9 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كانوا@0.32 | بيشدوا@0.58 | الحجر@0.94 | لفوق@1.24 | زي@1.64 | الونش؟@1.88
+l10 cut 0.33s flow=tight nbad=0 pauses=0 | حاجة@0.00 | زي@0.30 | كده@0.46 | من@0.82 | غير@0.99 | ولا@1.21 | عجلة.@1.35
+l11 cut 0.32s flow=live nbad=0 pauses=0 | وفي@0.00 | الآخر@0.28 | كل@0.72 | حجر@1.02 | لازم@1.36 | يتحط@1.60 | في@1.92 | مكانه@2.12 | بالظبط.@2.50
+l12 cut 0.16s flow=live nbad=0 pauses=0 | وكانوا@0.00 | بيزقوه@0.44 | بعتلات@0.98 | خشب@1.34 | شوية@1.58 | بشوية.@2.10
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الهرم@0.36 | ده@0.64 | اتعمل@0.72 | بالزق@0.94 | والصبر!@1.24

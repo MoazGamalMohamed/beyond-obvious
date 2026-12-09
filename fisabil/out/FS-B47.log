@@ -1,0 +1,133 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 587.36it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/313 [00:00<00:05, 58.39it/s]Loading weights:  20%|██        | 64/313 [00:00<00:00, 355.70it/s]Loading weights:  39%|███▉      | 122/313 [00:00<00:00, 455.78it/s]Loading weights:  56%|█████▌    | 176/313 [00:00<00:00, 488.30it/s]Loading weights:  73%|███████▎  | 227/313 [00:00<00:00, 487.15it/s]Loading weights:  90%|█████████ | 282/313 [00:00<00:00, 499.28it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 470.29it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 941.75it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 702.61it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 596.05it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 585.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 190/527 [00:00<00:00, 1898.86it/s]Loading weights:  72%|███████▏  | 380/527 [00:00<00:00, 1345.96it/s]Loading weights:  99%|█████████▉| 524/527 [00:00<00:00, 1314.98it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1372.43it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 882.48it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 736.33it/s]
+[0] E/Mariam: الجو برد أوي… وجلدي بقى زي جلد الفرخة!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 981.85it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7362.85it/s]
+     take 1: bad=2 [('وِجِلْدِي', ['I->A (unclear)']), ('جِلْد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=21.3
+     take 2: bad=4 [('الجَوّ', ['article il- not said (ال dropped)']), ('وِجِلْدِي', ['I->A (unclear)']), ('بَقَى', ['dropped A*']), ('جِلْد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.9
+     take 3: bad=3 [('الجَوّ', ['article il- not said (ال dropped)']), ('وِجِلْدِي', ['I->A (unclear)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.6
+     take 4: bad=3 [('الجَوّ', ['article il- not said (ال dropped)']), ('بَقَى', ['dropped A*']), ('الفَرْخَة', ['article il- not said (ال dropped)'])] whisper=0.156 unheard=[] lively=18.9
+     take 5: bad=5 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('وِجِلْدِي', ['I->A (unclear)']), ('بَقَى', ['dropped A*']), ('جِلْد', ['I->A (unclear)']), ('الفَرْخَة', ['article il- not said (ال dropped)'])] whisper=0.056 unheard=[] lively=23.8
+     take 6: bad=2 [('الجَوّ', ['dropped A']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.028 unheard=[] lively=16.7
+     take 7: bad=2 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('وِجِلْدِي', ['I->A (unclear)'])] whisper=0.056 unheard=[] lively=13.0
+     take 8: bad=3 [('الجَوّ', ['article il- not said (ال dropped)']), ('جِلْد', ['I->A (unclear)']), ('الفَرْخَة', ['extra vowel A'])] whisper=0.156 unheard=[] lively=19.4
+     take 9: bad=6 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('بَرْد', ['dropped A*']), ('أَوِي', ['dropped A']), ('وِجِلْدِي', ['I->A (unclear)']), ('جِلْد', ['I->A (unclear)']), ('الفَرْخَة', ['extra vowel A'])] whisper=0.461 unheard=['الجو', 'برد', 'اوي'] lively=15.9
+     take 10: bad=3 [('الجَوّ', ['article il- not said (ال dropped)']), ('أَوِي', ['dropped A']), ('جِلْد', ['I->A (unclear)'])] whisper=0.239 unheard=['اوي'] lively=25.2
+     take 11: bad=4 [('الجَوّ', ['article il- not said (ال dropped)']), ('بَرْد', ['dropped A*']), ('وِجِلْدِي', ['extra vowel A']), ('جِلْد', ['I->A (unclear)'])] whisper=0.156 unheard=[] lively=31.8
+     take 12: bad=4 [('الجَوّ', ['article il- not said (ال dropped)']), ('وِجِلْدِي', ['I->A (unclear)']), ('بَقَى', ['dropped A*']), ('جِلْد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.4
+   => BEST bad=2 [(3, 'وِجِلْدِي', ['I->A (unclear)']), (6, 'جِلْد', ['I->A (unclear)'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: الجَوّ بَرْد أَوِي. وِجِلْدِي بَقَى زَيّ جِلْد الفَرْخَة!
+      heard: الجو برد قوي وجلدي بقى زي جلد الفرخة
+      phones: a l ɡ a w b a r d ʔ a w u ɡ a l d i b a ʔ a z a ɡ a l d a l f a r χ
+[1] P/Mohammed: دي عضلات صغيرة بتشد كل شعرة لفوق.
+     take 1: bad=2 [('كُلّ', ['extra vowel U']), ('لِفُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.065 unheard=[] lively=13.6
+     take 2: bad=1 [('لِفُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.065 unheard=[] lively=13.9
+     take 3: bad=0 [] whisper=0.032 unheard=[] lively=12.6
+     take 4: bad=0 [] whisper=0.032 unheard=[] lively=11.0
+   => BEST bad=0 [] whisper=0.032 (4 takes)
+      say: دِي عَضَلَات صُغَيَّرَة بِتْشِدّ كل شعرة لِفُوء.
+      heard: دي عضلات صغيرة بتشد كل شعر لفوق
+      phones: d iː a d ə n ɔ ts uː ʁ a j œ r a b i tʃ ɪ d d ʊ k ʊ n l ə ʃ a r a n i f uː
+[2] P/Mohammed: زمان أجدادنا كان عندهم فرو… ولما يقف يحبس الدفا حوالين الجسم!
+     take 1: bad=2 [('يُقَف', ['MSA q (Egyptian says a glottal stop)']), ('يِحْبِس', ['I->A (unclear)'])] whisper=0.017 unheard=[] lively=14.2
+     take 2: bad=2 [('يُقَف', ['dropped A*']), ('يِحْبِس', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.5
+     take 3: bad=1 [('يِحْبِس', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=13.7
+     take 4: bad=1 [('يُقَف', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.051 unheard=[] lively=13.0
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=18.0
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: زَمَان أَجْدَادْنَا كَان عَنْدُهُم فَرْو. وِلَمَّا يُءَف يحبس الدَّفَا حَوَالِين الجِسْم!
+      heard: زمان أجدادنا كان عندهم فرو ولما يقف يحبس الدفا حوالين الجسم
+      phones: z a m e n ʔ ɛ ɡ d e d n e k ɛ n a n d u h u m f a r uː w i l a m m ɛ j u ʔ a f j e ħ b i s i d d ɛ f a ħ a w a l iː n i l ɡ i s m
+[3] E/Mariam: بس أنا مفيش عندي فرو!
+     take 1: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.9
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: بَسّ أنا مَفِيش عَنْدِي فَرْو!
+      heard: بس أنا مفيش عندي فرو
+      phones: b a s s a n m a f iː ʃ a n d i f ɑ r r uː
+[4] P/Mohammed: عشان كده جسمِك لسه بيشد الشعرة لفوق… وهو ناسي إن الفرو راح!
+     take 1: bad=2 [('كِدَه', ['A->U']), ('لِفُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.036 unheard=[] lively=15.1
+     take 2: bad=1 [('بِيْشِدّ', ['dropped I'])] whisper=0.036 unheard=[] lively=12.9
+     take 3: bad=0 [] whisper=0.055 unheard=[] lively=13.1
+     take 4: bad=4 [('لِسَّه', ['dropped A']), ('بِيْشِدّ', ['dropped I']), ('لِفُوق', ['MSA q (Egyptian says a glottal stop)']), ('إِنّ', ['dropped I'])] whisper=0.055 unheard=[] lively=12.7
+     take 5: bad=1 [('الشَّعْرَة', ['article il- not said (ال dropped)'])] whisper=0.036 unheard=[] lively=13.4
+     take 6: bad=4 [('كِدَه', ['I->E']), ('بِيْشِدّ', ['dropped I']), ('لِفُوق', ['MSA q (Egyptian says a glottal stop)']), ('إِنّ', ['dropped I'])] whisper=0.036 unheard=[] lively=14.3
+     take 7: bad=2 [('جِسْمِك', ['I->A (unclear)']), ('الفَرْو', ['dropped A*'])] whisper=0.036 unheard=[] lively=12.5
+     take 8: bad=3 [('عَشَان', ['dropped A']), ('كِدَه', ['I->E']), ('إِنّ', ['dropped I'])] whisper=0.036 unheard=[] lively=14.0
+     take 9: bad=2 [('جِسْمِك', ['I->A (unclear)']), ('الفَرْو', ['A->U'])] whisper=0.036 unheard=[] lively=14.1
+     take 10: bad=3 [('لِسَّه', ['dropped A']), ('لِفُوق', ['MSA q (Egyptian says a glottal stop)']), ('إِنّ', ['dropped I'])] whisper=0.055 unheard=[] lively=14.2
+     take 11: bad=4 [('جِسْمِك', ['I->A (unclear)']), ('لِسَّه', ['dropped I']), ('بِيْشِدّ', ['dropped I']), ('الفَرْو', ['A->U'])] whisper=0.018 unheard=[] lively=13.1
+     take 12: bad=3 [('جِسْمِك', ['I->E']), ('بِيْشِدّ', ['dropped I']), ('الفَرْو', ['extra vowel A'])] whisper=0.210 unheard=['الفرو'] lively=15.1
+   => BEST bad=0 [] whisper=0.055 (12 takes)
+      say: عَشَان كده جِسْمِك لسه بيشد الشعرة لفوق. وِهُوَّ نَاسِي إِنّ الفَرْو رَاح!
+      heard: عشان كده جسمك لسه بيشد الشعر الفوق وهو ناسي ان الفر راح
+      phones: a ʃ ə n k e d a ɡ ɪ s m ɪ k l ɪ s s e b i ʃ ɪ d d ə ʃ a r ə l f uː w u h oː w a n eː s iː ɪ n n ə l f ɔ r ʊ r ɔ x
+[5] E/Mariam: يعني جسمي لسه مستني الفرو يرجع؟
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=12.2
+     take 2: bad=1 [('الفَرْو', ['article l not said (ال dropped)'])] whisper=0.175 unheard=[] lively=18.5
+     take 3: bad=1 [('الفَرْو', ['A->U'])] whisper=0.067 unheard=[] lively=10.1
+     take 4: bad=1 [('الفَرْو', ['article l not said (ال dropped)'])] whisper=0.175 unheard=[] lively=10.4
+     take 5: bad=1 [('الفَرْو', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=8.7
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: يَعْنِي جِسْمِي لِسَّه مِسْتَنِّي الفَرْو يِرْجَع؟
+      heard: يعني جسمي لسه مستني الفرو يرجع
+      phones: j aː n i d i s m iː l i s a m i s t a n i l f ɔ r uː j e r ɡ a
+TOTAL dur 19.03 s | lines with vowel issues: 1 | worst whisper 0.055
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1192.40it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:32,  9.66it/s]Loading weights:  19%|█▉        | 61/313 [00:00<00:00, 345.75it/s]Loading weights:  39%|███▉      | 122/313 [00:00<00:00, 461.01it/s]Loading weights:  59%|█████▉    | 184/313 [00:00<00:00, 515.28it/s]Loading weights:  79%|███████▉  | 248/313 [00:00<00:00, 547.72it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 508.13it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 998.92it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1199.16it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1254.00it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1202.98it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 197/527 [00:00<00:00, 1787.56it/s]Loading weights:  71%|███████▏  | 376/527 [00:00<00:00, 1429.06it/s]Loading weights:  99%|█████████▉| 523/527 [00:00<00:00, 1282.95it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1357.02it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 766.70it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 943.08it/s]
+[0] E/Mariam: الجو برد أوي… وجلدي بقى زي جلد الفرخة!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 779.76it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13883.22it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.8
+     take 2: bad=2 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('جِلْد', ['extra vowel A'])] whisper=0.461 unheard=['برد', 'اوي'] lively=23.6
+     take 3: bad=4 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('وِجِلْدِي', ['extra vowel A']), ('بَقَى', ['dropped A*']), ('جِلْد', ['I->A (unclear)'])] whisper=0.156 unheard=[] lively=17.4
+     take 4: bad=4 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('بَرْد', ['dropped A*']), ('أَوِي', ['dropped A']), ('جِلْد', ['I->A (unclear)'])] whisper=0.056 unheard=[] lively=30.4
+     take 5: bad=1 [('الجَوّ', ['article il- not said (ال dropped)'])] whisper=0.311 unheard=[] lively=20.9
+     take 6: bad=3 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('جِلْد', ['I->A (unclear)']), ('voice', ["voice drift 0.17-0.80 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.461 unheard=['الجو', 'برد', 'اوي'] lively=23.9
+     take 7: bad=2 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.183 unheard=[] lively=28.8
+     take 8: bad=5 [('الجَوّ', ['article il- not said (ال dropped)']), ('أَوِي', ['dropped A']), ('وِجِلْدِي', ['I->A (unclear)']), ('بَقَى', ['dropped A*']), ('جِلْد', ['extra vowel A'])] whisper=0.056 unheard=[] lively=17.0
+     take 9: bad=3 [('الجَوّ', ['article il- not said (ال dropped)']), ('بَقَى', ['dropped A*']), ('جِلْد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.5
+     take 10: bad=2 [('الجَوّ', ['dropped A']), ('أَوِي', ['I->A'])] whisper=0.028 unheard=[] lively=20.9
+     take 11: bad=2 [('الجَوّ', ['article il- not said (ال dropped)']), ('وِجِلْدِي', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.8
+     take 12: bad=1 [('الجَوّ', ['dropped A', 'article il- not said (ال dropped)'])] whisper=0.156 unheard=[] lively=14.9
+   => BEST bad=0 [] whisper=0.0 (12 takes)
+      say: الجَوّ بَرْد أَوِي. وِجِلْدِي بَقَى زَيّ جِلْد الفَرْخَة!
+      heard: الجو برد قوي وجلدي بقى زي جلد الفرخة
+      phones: a ɡ aʊ b a r d ʔ aʊ w u ɡ i l d i b a ʔ a z a ɡ i l d a s a x
+TOTAL dur 19.01 s | lines with vowel issues: 0 | worst whisper 0.055
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1002.46it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 8273.17it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | الجو@0.00 | برد@0.42 | أوي@0.72 | وجلدي@1.04 | بقى@1.40 | زي@1.60 | جلد@1.74 | الفرخة!@1.98
+l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | عضلات@0.19 | صغيرة@0.53 | بتشد@0.99 | كل@1.41 | شعرة@1.63 | لفوق.@1.97
+l2 cut 0.19s flow=live nbad=0 pauses=0 | زمان@0.00 | أجدادنا@0.45 | كان@0.97 | عندهم@1.15 | فرو@1.57 | ولما@2.01 | يقف@2.68 | يحبس@3.04 | الدفا@3.58 | حوالين@3.88 | الجسم!@4.32
+l3 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | أنا@0.32 | مفيش@0.50 | عندي@0.86 | فرو!@1.14
+l4 cut 0.18s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.31 | جسمِك@0.53 | لسه@0.99 | بيشد@1.36 | الشعرة@1.70 | لفوق@2.02 | وهو@2.41 | ناسي@3.04 | إن@3.40 | الفرو@3.54 | راح!@3.84
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | جسمي@0.29 | لسه@0.67 | مستني@0.95 | الفرو@1.27 | يرجع؟@1.49
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25662.12it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | الجو@0.00 | برد@0.44 | أوي@0.72 | وجلدي@0.88 | بقى@1.24 | زي@1.44 | جلد@1.58 | الفرخة!@1.82
+l1 cut 0.00s flow=live nbad=0 pauses=0 | دي@0.00 | عضلات@0.17 | صغيرة@0.55 | بتشد@0.99 | كل@1.41 | شعرة@1.63 | لفوق.@1.97
+l2 cut 0.36s flow=live nbad=0 pauses=0 | زمان@0.00 | أجدادنا@0.45 | كان@0.97 | عندهم@1.15 | فرو@1.57 | ولما@1.89 | يقف@2.39 | يحبس@2.75 | الدفا@3.29 | حوالين@3.59 | الجسم!@4.03
+l3 cut 0.00s flow=live nbad=0 pauses=0 | بس@0.00 | أنا@0.30 | مفيش@0.50 | عندي@0.86 | فرو!@1.14
+l4 cut 0.35s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.33 | جسمِك@0.53 | لسه@0.99 | بيشد@1.36 | الشعرة@1.70 | لفوق@2.02 | وهو@2.36 | ناسي@2.80 | إن@3.16 | الفرو@3.30 | راح!@3.66
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | جسمي@0.29 | لسه@0.67 | مستني@0.95 | الفرو@1.27 | يرجع؟@1.49
+[FS/FS-B47] 20.13s 1207 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B47/FS-B47.mp4

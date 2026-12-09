@@ -48,6 +48,15 @@ REVIEWED = {
     "تقيلة": "tiʔīla", "بطنها": "baṭnaha", "يسرع": "yisarraʕ", "مرتين": "Cairene marritēn", "دايناصور": "dināṣōr",
     "ديناصور": "dināṣōr", "وصل": "Egyptian wiṣil", "ونجح": "nigiḥ", "ونسيت": "nisīt", "خلص": "Egyptian xiliṣ",
     "قريبة": "Cairene ʔurayyiba", "حر": "ḥarr = heat (not ḥurr free)", "رجعت": "Cairene rigʕit",
+    # January films (Dec 9): Egyptian forms the MSA-leaning tagger writes otherwise
+    "بإيدين": "dual -ēn (house style ين)", "ميتين": "mitēn = 200, not mayyitīn (dead)", "وعندنا": "Egyptian ʕandina",
+    "إننا": "Egyptian innina", "بنفسهم": "binafsuhum (also said)", "اتبنت": "Egyptian -it", "حصلت": "Egyptian -it",
+    "بيقولك": "fem. -ik (P talks to E)", "نفسك": "fem. -ik", "وقلبك": "fem. -ik", "اسمك": "fem. -ik", "كإنك": "fem. -ik",
+    "وجسمك": "fem. -ik", "بنفسك": "fem. -ik", "تصحي": "fem. tiṣḥi (P talks to E)",
+    "هيكمل": "intransitive hayikmal (won't be completed), not haykammil", "بيخلص": "intransitive biyixlaṣ (it ends)",
+    "نادى": "nāda = called (verb), not nādi (club)", "أأمن": "aʔman = safer, not aʔammin", "أحس": "aḥass = more sensitive, not aḥiss",
+    "فهمها": "Egyptian fihimha", "بيتحرق": "Egyptian biyitḥiriʔ", "متأكدة": "Egyptian mitʔakkida",
+    "مِيت": "mīt = hundred before a noun, not mayyit (dead)", "زبالة": "final -a (tagger writes ـه)", "عيلة": "final -a; construct decided in eg_context", "بتاعة": "final -a; construct decided in eg_context",
 }
 
 

@@ -527,3 +527,53 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ساعتها ممكن تتكتل وتسد البطن يبقى بلاش
       phones: s a e t h ɛ m u m k i n t i t k a tː e l uː d s i d d u l b ɔ tː j i b a b ɛ l e ʃ
 TOTAL dur 17.95 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4881.83it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 388/527 [00:00<00:00, 3876.60it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4819.68it/s]
+[0] E/Mariam: يا خبر… بَلَعْت اللبانة! يعني هتخرج بعد سبع سنين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14000.27it/s]
+     take 1: bad=1 [('voice', ["voice drift 0.68-1.22 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.146 unheard=[] lively=25.3
+     take 2: bad=1 [('voice', ["voice drift 0.18-1.94 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.602 unheard=['خبر', 'بلعت'] lively=19.2
+     take 3: bad=2 [('بَلَعْت', ['dropped A']), ('اللِّبَانَة', ['dropped A', 'article il- not said (ال dropped)'])] whisper=0.602 unheard=['خبر', 'بلعت'] lively=23.5
+     take 4: bad=2 [('خَبَر', ['dropped A*']), ('اللِّبَانَة', ['dropped I', 'extra vowel A'])] whisper=0.024 unheard=[] lively=24.1
+     take 5: bad=1 [('voice', ["voice drift 0.16-2.10 s at 135 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.146 unheard=[] lively=22.5
+     take 6: bad=1 [('خَبَر', ['dropped A*'])] whisper=0.602 unheard=['خبر', 'بلعت'] lively=25.1
+     take 7: bad=2 [('يَا', ['A->O']), ('voice', ["voice drift 0.18-1.98 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.602 unheard=['خبر', 'بلعت'] lively=21.8
+     take 8: bad=2 [('خَبَر', ['dropped A*']), ('اللِّبَانَة', ['dropped I', 'dropped A', 'article il- not said (ال dropped)'])] whisper=0.242 unheard=[] lively=22.3
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.68-1.22 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.146 (8 takes)  <-- CHECK
+      say: يَا خَبَر، بَلَعْت اللِّبَانَة! يَعْنِي هَتُخْرُج بَعْد سَبَع سِنِين؟
+      heard: يا خبر بلعت اللي بان يعني هتخرج بعد سبع سنين؟
+      phones: j a x ɔ b o r b a l aː t e n l i b e n j aː n i h a t u x r u ɡ b a d s a v a s i n iː
+[1] P/Mohammed: دي إشاعة… بطنِك مش بيهضمها، بس بيطلعها برا.
+     take 1: bad=0 [] whisper=0.026 unheard=[] lively=13.5
+     take 2: bad=0 [] whisper=0.026 unheard=[] lively=11.7
+   => BEST bad=0 [] whisper=0.026 (2 takes)
+      say: دِي إِشَاعَة، بَطْنِك مِش بِيِهْضَمْهَا، بَسّ بِيْطَلَّعْهَا بَرَّا.
+      heard: دي إشاعة بطنك مش بيهضمها بس بيطلعها برة
+      phones: d iː ʃ e j aː b a t n i k m i ʒ b i h d o m h b a s s a b i t a l l aː h a b a r r a
+TOTAL dur 17.75 s | lines with vowel issues: 1 | worst whisper 0.146
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5452.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4187.94it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4899.55it/s]
+[0] E/Mariam: يا خبر… بَلَعْت اللبانة! يعني هتخرج بعد سبع سنين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14574.18it/s]
+     take 1: bad=2 [('بَلَعْت', ['dropped A']), ('voice', ["voice drift 0.18-1.16 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.210 unheard=['بلعت'] lively=27.6
+     take 2: bad=1 [('هَتُخْرُج', ['dropped A*'])] whisper=0.313 unheard=['خبر'] lively=24.0
+     take 3: bad=2 [('خَبَر', ['dropped A*']), ('اللِّبَانَة', ['extra vowel A'])] whisper=0.210 unheard=['خبر'] lively=18.8
+     take 4: bad=1 [('اللِّبَانَة', ['I->A (unclear)'])] whisper=0.210 unheard=['خبر'] lively=18.4
+     take 5: bad=0 [] whisper=0.146 unheard=[] lively=22.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=27.9
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: يا خبر، بَلَعْت اللِّبَانَة! يعني هتخرج بعد سَبَع سِنِين؟
+      heard: يا خبر بلعت اللبانة يعني هتخرج بعد سبع سنين؟
+      phones: j a x ɔ b ɔ r b e l a t e l i b eː n a j a n h a t u x r ɡ b a t e b a s iː n iː n
+TOTAL dur 17.74 s | lines with vowel issues: 0 | worst whisper 0.137
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14340.31it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | يا@0.00 | خبر@0.13 | بَلَعْت@0.41 | اللبانة!@0.81 | يعني@1.40 | هتخرج@1.70 | بعد@2.00 | سبع@2.10 | سنين؟@2.34
+l1 cut 0.18s flow=tight nbad=0 pauses=0 | دي@0.00 | إشاعة@0.18 | بطنِك@0.46 | مش@1.02 | بيهضمها،@1.16 | بس@1.72 | بيطلعها@2.06 | برا.@2.60
+l2 cut 0.19s flow=live nbad=0 pauses=0 | بتخرج@0.00 | مع@0.59 | باقي@0.75 | الأكل@1.01 | في@1.41 | خلال@1.68 | كام@2.00 | يوم!@2.22
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | لو@0.32 | بَلَعْت@0.32 | عشر@0.64 | لبانات@0.88 | ورا@1.28 | بعض؟@1.58
+l4 cut 0.03s flow=tight nbad=0 pauses=0 | ساعتها@0.00 | ممكن@0.48 | تتكتل@0.86 | وتسد@1.48 | البطن@1.92 | يبقى@2.36 | بلاش!@2.71
+l5 cut 0.19s flow=live nbad=0 pauses=0 | خلاص@0.00 | من@0.34 | النهارده@0.63 | هرمي@1.05 | اللبانة@1.37 | في@1.73 | الزبالة!@1.77
+[FS/FS-B48] 18.98s 1138 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B48/FS-B48.mp4

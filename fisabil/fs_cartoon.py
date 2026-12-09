@@ -729,6 +729,22 @@ def header(ctx, text, t, y=250, px=78):
     ctx.restore()
 
 
+def nudge(ctx, text, k, y=None):
+    """ultra-shorts: the follow nudge after the payoff (growth rules, Dec 8): a cyan pill that pops in (k: 0 -> 1)."""
+    if k <= 0:
+        return
+    y = H * 0.79 if y is None else y      # the caption band: empty after the last line, keeps the faces clear
+    s, w, h = ar_surf(text, 70, WHITE, 6, INK)
+    bw = w + 80; bh = h + 36
+    fit = min(1.0, (W - 80) / bw)
+    pop = back(min(1.0, k)) if k < 1 else 1.0
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(fit * pop, fit * pop); ctx.rotate(0.02)
+    rrect(ctx, -bw / 2 + 10, -bh / 2 + 12, bw, bh, 34); ctx.set_source_rgba(0, 0, 0, 0.35); ctx.fill()
+    rrect(ctx, -bw / 2, -bh / 2, bw, bh, 34); fill_ink(ctx, CYAN, lw=8)
+    ctx.set_source_surface(s, -w / 2, -h / 2); ctx.paint()
+    ctx.restore()
+
+
 def brand_tag(ctx):
     s, w, h = ar_surf("فى سبيل العلم", 34, GOLD_L, 4, INK)
     ctx.arc(62, H - 62, 12, 0, 2 * math.pi); ctx.set_source_rgba(*GOLD, 0.9); ctx.fill()

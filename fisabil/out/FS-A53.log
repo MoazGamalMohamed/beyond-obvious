@@ -223,3 +223,243 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني الدنيا كلها زحليئة أنا موافقة
       phones: j aː n i d u n a k u a l a z χ l iː ʔ ʔ a n a m uː w a s a
 TOTAL dur 19.56 s | lines with vowel issues: 2 | worst whisper 0.081
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5041.97it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 392/527 [00:00<00:00, 3908.06it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4133.26it/s]
+[0] E/Mariam: لو الاحتكاك اختفى فجأة… هنتزحلق كلنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19591.56it/s]
+     take 1: bad=2 [('فَجْأَة', ['extra vowel E where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=15.1
+     take 2: bad=3 [('اِخْتَفَى', ['I->E']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.5
+     take 3: bad=3 [('لَو', ['dropped A']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=20.9
+     take 4: bad=4 [('لَو', ['A->O']), ('الاِحْتِكَاك', ['extra vowel E where the script has a sukun']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.1
+     take 5: bad=3 [('اِخْتَفَى', ['I->A', 'dropped A*']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.2
+     take 6: bad=3 [('اِخْتَفَى', ['I->E']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.067 unheard=[] lively=26.8
+     take 7: bad=3 [('اِخْتَفَى', ['extra vowel I']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=17.9
+     take 8: bad=2 [('فَجْأَة', ['extra vowel E where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=20.1
+   => BEST bad=2 [(3, 'فَجْأَة', ['extra vowel E where the script has a sukun']), (6, 'عَلَى', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لو الاحتكاك اختفى فجأة، هَنِتْزَحْلَق كُلِّنَا على الأَرْض!
+      heard: لو الاحتكاك اختفى فجأة هنتزحلق كلنا على الأرض
+      phones: l aʊ l ɛ ɬ t i k ɛ ɡ ə s t a f a f a ɡ ɛ h a n i d z a l a ɡ u l ɪ n aː l ɔ r d
+[1] P/Mohammed: مستحيل تمشي… رجلِك هتتزحلق مع كل خطوة!
+     take 1: bad=1 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.0
+     take 2: bad=2 [('مُسْتَحِيل', ['dropped A']), ('هَتِتْزَحْلَق', ['I->A (unclear)', 'extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=12.1
+     take 3: bad=3 [('مُسْتَحِيل', ['dropped A']), ('رِجْلِك', ['I->A (unclear)']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=13.9
+     take 4: bad=1 [('مُسْتَحِيل', ['dropped A'])] whisper=0.000 unheard=[] lively=13.7
+     take 5: bad=3 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)']), ('مَعَ', ['dropped A']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=31.7
+     take 6: bad=1 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=15.3
+     take 7: bad=2 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)']), ('خَطْوَة', ['A->U'])] whisper=0.000 unheard=[] lively=17.2
+     take 8: bad=3 [('رِجْلِك', ['I->A (unclear)']), ('هَتِتْزَحْلَق', ['extra vowel I where the script has a sukun']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=17.9
+   => BEST bad=1 [(3, 'هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 (8 takes)  <-- CHECK
+      say: مستحيل تِمْشِي، رجلك هَتِتْزَحْلَق مع كل خَطْوَة!
+      heard: مستحيل تمشي رجلك هتتزحلك مع كل خطوة
+      phones: m u s t a h iː l t i m ʃ iː r i ɡ l e k a t e d z a x l a k m a k u n x o t w
+[5] E/Mariam: يعني هنتزحلق كلنا طول الوقت؟! أنا موافقة!
+     take 1: bad=5 [('هَنِتْزَحْلَق', ['dropped A*']), ('كُلِّنَا', ['U->A (unclear)', 'dropped I']), ('الوَقْت', ['article il- not said (ال dropped)']), ('أَنَا', ['dropped A']), ('مُوَافْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.053 unheard=[] lively=20.5
+     take 2: bad=2 [('هَنِتْزَحْلَق', ['dropped I*', 'dropped A*']), ('كُلِّنَا', ['dropped I'])] whisper=0.000 unheard=[] lively=15.4
+     take 3: bad=3 [('هَنِتْزَحْلَق', ['dropped A*']), ('كُلِّنَا', ['dropped I']), ('مُوَافْقَة', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=19.3
+     take 4: bad=3 [('هَنِتْزَحْلَق', ['dropped A*', 'dropped I*']), ('كُلِّنَا', ['dropped I']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.8
+     take 5: bad=3 [('هَنِتْزَحْلَق', ['dropped I*', 'dropped A*']), ('كُلِّنَا', ['dropped I']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=24.3
+     take 6: bad=2 [('هَنِتْزَحْلَق', ['dropped I*', 'dropped A*']), ('مُوَافْقَة', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=18.3
+     take 7: bad=2 [('هَنِتْزَحْلَق', ['dropped I*']), ('كُلِّنَا', ['dropped I'])] whisper=0.210 unheard=['طول'] lively=23.6
+     take 8: bad=2 [('كُلِّنَا', ['dropped I']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.2
+   => BEST bad=2 [(2, 'كُلِّنَا', ['dropped I']), (4, 'الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي هَنِتْزَحْلَق كلنا طُول الوَقْت؟ أنا مُوَافْأَة!
+      heard: يعني هنتزحلق كلنا طول الوقت أنا موافقة
+      phones: j aː n h a n i z a ħ l a k u l l n a t u l l w a t a n a m w a f ʔ a
+TOTAL dur 19.45 s | lines with vowel issues: 3 | worst whisper 0.041
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5058.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 420/527 [00:00<00:00, 4165.95it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4521.05it/s]
+[0] E/Mariam: لو الاحتكاك اختفى فجأة… هنتزحلق كلنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11314.82it/s]
+     take 1: bad=1 [('فَجْأَة', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=18.2
+     take 2: bad=3 [('اِخْتَفَى', ['I->E']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.2
+     take 3: bad=2 [('فَجْأَة', ['extra vowel E where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.0
+     take 4: bad=3 [('اِخْتَفَى', ['I->E', 'dropped A*']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=18.1
+     take 5: bad=1 [('فَجْأَة', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=17.2
+     take 6: bad=3 [('اِخْتَفَى', ['I->E']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.3
+     take 7: bad=1 [('فَجْأَة', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=3 [('لَو', ['dropped A']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('هَنِتْزَحْلَق', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.4
+   => BEST bad=1 [(3, 'فَجْأَة', ['extra vowel A where the script has a sukun'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَو الاِحْتِكَاك اِخْتَفَى فَجْأَة، هَنِتْزَحْلَق كُلِّنَا عَلَى الأَرْض!
+      heard: لو الاحتكاك اختفى فجأة هنتزحلق كلنا على الأرض
+      phones: l aʊ w l ɛ t i k ɛ k e x t a f ɛ f a ɡ a h a n i d z a h l a k u l i n a a l a l ɔ r d
+[1] P/Mohammed: مستحيل تمشي… رجلِك هتتزحلق مع كل خطوة!
+     take 1: bad=2 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=17.2
+     take 2: bad=1 [('مُسْتَحِيل', ['dropped A'])] whisper=0.000 unheard=[] lively=34.2
+     take 3: bad=2 [('مُسْتَحِيل', ['dropped A']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=37.9
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+     take 5: bad=1 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)', 'extra vowel e where the script has a sukun'])] whisper=0.000 unheard=[] lively=15.2
+     take 6: bad=4 [('رِجْلِك', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('مَعَ', ['dropped A']), ('كُلّ', ['extra vowel U']), ('خَطْوَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.2
+     take 7: bad=1 [('مُسْتَحِيل', ['dropped A'])] whisper=0.000 unheard=[] lively=12.7
+     take 8: bad=2 [('مُسْتَحِيل', ['dropped A']), ('رِجْلِك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: مُسْتَحِيل تِمْشِي، رِجْلِك هتتزحلق مع كُلّ خطوة!
+      heard: مستحيل تمشي رجلك هتتزحلق مع كل خطوة
+      phones: m u s t a h iː l t e m ʃ i r e ɡ l i k a t i d z a ħ l a m aː k u l l u x a t w a
+[5] E/Mariam: يعني هنتزحلق كلنا طول الوقت؟! أنا موافقة!
+     take 1: bad=3 [('هَنِتْزَحْلَق', ['dropped A*']), ('كُلِّنَا', ['dropped U']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.128 unheard=[] lively=19.4
+     take 2: bad=2 [('هَنِتْزَحْلَق', ['dropped I*']), ('مُوَافْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.053 unheard=[] lively=16.5
+     take 3: bad=5 [('هَنِتْزَحْلَق', ['dropped A*']), ('كُلِّنَا', ['U->A (unclear)', 'dropped I']), ('الوَقْت', ['article il- not said (ال dropped)']), ('أَنَا', ['dropped A']), ('مُوَافْقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.4
+     take 4: bad=3 [('هَنِتْزَحْلَق', ['dropped A*', 'dropped I*', 'dropped A*']), ('مُوَافْقَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.20-1.34 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=30.3
+     take 5: bad=2 [('هَنِتْزَحْلَق', ['dropped I*']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.9
+     take 6: bad=1 [('هَنِتْزَحْلَق', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=20.7
+     take 7: bad=2 [('كُلِّنَا', ['dropped I']), ('الوَقْت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.8
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=19.0
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يَعْنِي هَنِتْزَحْلَق كُلِّنَا طول الوَءْت؟ أنا موافقة!
+      heard: يعني هنتزحلق كلنا طول الوقت أنا موافقة
+      phones: j aː ʕ n i h a n i d z a ħ l a k u a l i n a t u a l l w a t ʔ a n a m w f ʔ
+TOTAL dur 19.43 s | lines with vowel issues: 1 | worst whisper 0.041
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5223.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 425/527 [00:00<00:00, 4239.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4314.50it/s]
+[0] E/Mariam: لو الاحتكاك اختفى فجأة… هنتزحلق كلنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25150.05it/s]
+     take 1: bad=2 [('فَجْأَة', ['extra vowel E where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.8
+     take 2: bad=3 [('الاِحْتِكَاك', ['article l not said (ال dropped)']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=22.0
+     take 3: bad=2 [('فَجْأَة', ['extra vowel E where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=18.9
+     take 4: bad=2 [('اِخْتَفَى', ['I->E', 'extra vowel E where the script has a sukun']), ('فَجْأَة', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=21.1
+     take 5: bad=3 [('اِخْتَفَى', ['I->A']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('عَلَى', ['dropped A'])] whisper=0.022 unheard=[] lively=21.4
+     take 6: bad=4 [('اِخْتَفَى', ['I->E', 'extra vowel E where the script has a sukun']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('هَنِتْزَحْلَق', ['dropped A*']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=15.8
+     take 7: bad=4 [('اِخْتَفَى', ['I->A']), ('فَجْأَة', ['extra vowel A where the script has a sukun']), ('هَنِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.022 unheard=[] lively=19.3
+     take 8: bad=4 [('اِخْتَفَى', ['I->E']), ('فَجْأَة', ['extra vowel E where the script has a sukun']), ('هَنِتْزَحْلَق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.022 unheard=[] lively=18.4
+   => BEST bad=2 [(2, 'اِخْتَفَى', ['I->E', 'extra vowel E where the script has a sukun']), (3, 'فَجْأَة', ['extra vowel A where the script has a sukun'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لو الاحتكاك اختفى فجأة، هَنِتْزَحْلَق كُلِّنَا على الأَرْض!
+      heard: لو الاحتكاك اختفى فجأة هنتزحلق كلنا على الأرض
+      phones: l aʊ l ɛ h t i k a k ɛ t a f a f a ɡ a h a n i d z a h l a k u l i n a a l ɔ r d
+TOTAL dur 19.43 s | lines with vowel issues: 1 | worst whisper 0.041
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13286.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11425.61it/s]
+[0] E/Mariam: لو الاحتكاك اختفى… هنتزحلق كلنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40348.15it/s]
+     take 1: bad=1 [('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=14.8
+     take 2: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.5
+     take 3: bad=2 [('اِخْتَفَى', ['I->E']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.3
+     take 4: bad=3 [('اِخْتَفَى', ['I->E']), ('هَنِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=16.5
+     take 5: bad=1 [('اِخْتَفَى', ['I->A'])] whisper=0.000 unheard=[] lively=19.8
+     take 6: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=16.0
+     take 7: bad=1 [('اِخْتَفَى', ['I->E'])] whisper=0.000 unheard=[] lively=22.5
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.3
+   => BEST bad=1 [(2, 'اِخْتَفَى', ['I->E'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَو الاحتكاك اِخْتَفَى، هنتزحلق كلنا على الأَرْض!
+      heard: لو الاحتكاك اختفى هنتزحلق كلنا على الأرض
+      phones: l aʊ w l ɛ h t i k a k ɛ x t a f h a n i d z a h l a k u l i n a a l ɔ r d
+TOTAL dur 19.15 s | lines with vowel issues: 1 | worst whisper 0.041
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13986.52it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11433.23it/s]
+[0] E/Mariam: لو الاحتكاك اختفى… هنتزحلق كلنا على الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 58503.35it/s]
+     take 1: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=19.7
+     take 2: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=17.4
+     take 3: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.9
+     take 4: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=24.2
+     take 5: bad=1 [('عَلَى', ['dropped A'])] whisper=0.025 unheard=[] lively=20.2
+     take 6: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=20.7
+     take 7: bad=0 [] whisper=0.110 unheard=[] lively=21.9
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.11 (8 takes)
+      say: لَو الاِحْتِكَاك اِخْتَفَى، هَنِتْزَحْلَق كلنا عَلَى الأرض!
+      heard: لو الاحتكاك اختفى هنتزح لك كلنا على الأرض
+      phones: l aʊ l ɛ t i k ɛ k i s t a f h a n i d z a h l a k u l i n a a l a l ɔ r d
+TOTAL dur 19.15 s | lines with vowel issues: 0 | worst whisper 0.11
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31781.84it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الاحتكاك@0.18 | اختفى@0.66 | هنتزحلق@1.04 | كلنا@1.70 | على@1.92 | الأرض!@2.10
+l1 cut 0.00s flow=edges nbad=0 pauses=1 | مستحيل@0.00 | تمشي@0.44 | رجلِك@0.90 | هتتزحلق@1.48 | مع@2.00 | كل@2.14 | خطوة!@2.38
+l2 cut 0.00s flow=raw nbad=0 pauses=1 | وأي@0.00 | فيونكة@0.76 | هتتفك@1.16 | لوحدها@1.64 | والمسامير@2.10 | هتخرج@3.00 | من@3.50 | الحيطان!@3.70
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | مش@0.28 | مشكلة@0.42 | هقعد@0.82 | مكاني@1.20 | ومش@1.52 | هتحرك!@1.72
+l4 cut 0.58s flow=tight nbad=0 pauses=0 | حتى@0.00 | الكرسي@0.30 | هيتزحلق@0.69 | وكل@1.21 | حاجة@1.63 | هتجري@2.01 | لأوطى@2.37 | مكان!@2.73
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هنتزحلق@0.27 | كلنا@0.77 | طول@1.09 | الوقت؟!@1.25 | أنا@1.80 | موافقة!@1.94
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14837.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12560.08it/s]
+[1] P/Mohammed: مستحيل تمشي… رجلِك هتتزحلق مع كل خطوة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38814.11it/s]
+     take 1: bad=2 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=15.0
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.5
+     take 3: bad=2 [('هَتِتْزَحْلَق', ['MSA q (Egyptian says a glottal stop)']), ('مَعَ', ['dropped A'])] whisper=0.000 unheard=[] lively=12.9
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: مُسْتَحِيل تِمْشِي، رِجْلِك هتتزحلق مَعَ كل خَطْوَة!
+      heard: مستحيل تمشي رجلك هتتزحلق مع كل خطوة
+      phones: m u s t a h iː l t i m ʃ iː r i ɡ l i k a t i d z a ħ l a m aː k u l x o t u
+[2] P/Mohammed: وأي فيونكة هتتفك لوحدها… والمسامير هتخرج من الحيطان!
+     take 1: bad=2 [('هَتِتْفَكّ', ['extra vowel A']), ('لِوَحْدَهَا', ['I->U (unclear)'])] whisper=0.041 unheard=[] lively=15.6
+     take 2: bad=2 [('هَتِتْفَكّ', ['extra vowel A', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('لِوَحْدَهَا', ['dropped I*'])] whisper=0.374 unheard=['فيونكه', 'هتفك'] lively=16.0
+     take 3: bad=2 [('لِوَحْدَهَا', ['I->A (unclear)']), ('الحِيطَان', ['dropped I*'])] whisper=0.263 unheard=['فيونكه'] lively=19.9
+     take 4: bad=3 [('هَتِتْفَكّ', ['extra vowel A']), ('لِوَحْدَهَا', ['I->O (unclear)']), ('الحِيطَان', ['I->A (unclear)', 'article il- not said (ال dropped)'])] whisper=0.041 unheard=[] lively=14.4
+     take 5: bad=3 [('هَتِتْفَكّ', ['extra vowel A']), ('لِوَحْدَهَا', ['dropped A']), ('وِالمَسَامِير', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=16.0
+     take 6: bad=3 [('هَتِتْفَكّ', ['dropped A', 'extra vowel A']), ('لِوَحْدَهَا', ['I->U (unclear)']), ('هَتُخْرُج', ['U->A (unclear)'])] whisper=0.061 unheard=[] lively=16.4
+     take 7: bad=3 [('هَتِتْفَكّ', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('لِوَحْدَهَا', ['I->A (unclear)']), ('الحِيطَان', ['dropped I*'])] whisper=0.172 unheard=[] lively=14.2
+     take 8: bad=3 [('هَتِتْفَكّ', ['extra vowel A']), ('لِوَحْدَهَا', ['I->U (unclear)']), ('الحِيطَان', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.111 unheard=[] lively=14.9
+   => BEST bad=2 [(2, 'هَتِتْفَكّ', ['extra vowel A']), (3, 'لِوَحْدَهَا', ['I->U (unclear)'])] whisper=0.041 (8 takes)  <-- CHECK
+      say: وِأَيّ فِيُونْكَة هَتِتْفَكّ لِوَحْدَهَا، وِالمَسَامِير هَتُخْرُج مِن الحِيطَان!
+      heard: وأي فيونكا هتتفك لوحدها والمسامير هتخرج من الحطان
+      phones: w a j iː f j u n k a h a t i t f a k a l u w a ħ d ɛ h a w u l m a s a m iː r h a t u x r u ɡ m i n o l ħ ɛ l t o n
+TOTAL dur 18.33 s | lines with vowel issues: 1 | worst whisper 0.11
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15204.50it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11804.28it/s]
+[2] P/Mohammed: وأي فيونكة هتتفك لوحدها… والمسامير هتخرج من الحيطان!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46233.85it/s]
+     take 1: bad=1 [('هَتِتْفَكّ', ['extra vowel A', 'extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.082 unheard=[] lively=14.9
+     take 2: bad=2 [('هَتِتْفَكّ', ['I->A (unclear)', 'extra vowel A', 'extra vowel e', 'extra vowel A where the script has a sukun']), ('الحِيطَان', ['I->O (unclear)'])] whisper=0.041 unheard=[] lively=16.1
+     take 3: bad=3 [('هَتِتْفَكّ', ['extra vowel A']), ('لِوَحْدَهَا', ['dropped I*']), ('الحِيطَان', ['I->A (unclear)', 'article l not said (ال dropped)'])] whisper=0.061 unheard=[] lively=17.6
+     take 4: bad=2 [('لِوَحْدَهَا', ['dropped I*']), ('الحِيطَان', ['I->A (unclear)'])] whisper=0.172 unheard=[] lively=15.7
+     take 5: bad=1 [('الحِيطَان', ['I->A (unclear)'])] whisper=0.243 unheard=['فيونكه'] lively=15.7
+     take 6: bad=4 [('هَتِتْفَكّ', ['extra vowel A']), ('لِوَحْدَهَا', ['I->U (unclear)']), ('مِن', ['dropped I']), ('الحِيطَان', ['dropped I*'])] whisper=0.061 unheard=[] lively=18.1
+     take 7: bad=2 [('هَتِتْفَكّ', ['extra vowel A']), ('لِوَحْدَهَا', ['dropped I*'])] whisper=0.041 unheard=[] lively=17.2
+     take 8: bad=5 [('هَتِتْفَكّ', ['dropped A', 'extra vowel E']), ('لِوَحْدَهَا', ['I->U (unclear)']), ('هَتُخْرُج', ['U->A (unclear)']), ('مِن', ['I->U (unclear)']), ('الحِيطَان', ['dropped I*'])] whisper=0.020 unheard=[] lively=15.0
+   => BEST bad=1 [(2, 'هَتِتْفَكّ', ['extra vowel A', 'extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.082 (8 takes)  <-- CHECK
+      say: وِأَيّ فِيُونْكَة هَتِتْفَكّ لِوَحْدَهَا، وِالمَسَامِير هَتُخْرُج مِن الحِيطَان!
+      heard: وأيف يونك هتتفكى لوحدها والمسامير هتخرج من الحيطان
+      phones: w u ʔ a j i f j u ŋ k a h a d i t a f a k a l i w a ħ d a h a w i l m a s a m iː r h a t u x r u ɡ m i n a l ħ i t uː n
+TOTAL dur 18.07 s | lines with vowel issues: 1 | worst whisper 0.11
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13543.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12489.68it/s]
+[2] P/Mohammed: وأي فيونكة هتتفك لوحدها… والمسامير هتخرج من الحيطان!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30430.43it/s]
+     take 1: bad=1 [('هَتِتْفَكّ', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.041 unheard=[] lively=16.0
+     take 2: bad=2 [('هَتِتْفَكّ', ['extra vowel e', 'extra vowel e', 'extra vowel e where the script has a sukun']), ('الحِيطَان', ['I->A (unclear)', 'extra vowel A'])] whisper=0.020 unheard=[] lively=14.8
+     take 3: bad=4 [('فِيُونْكَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('هَتِتْفَكّ', ['extra vowel E']), ('لِوَحْدَهَا', ['dropped I*']), ('الحِيطَان', ['article il- not said (ال dropped)'])] whisper=0.263 unheard=['فيونكه'] lively=16.3
+     take 4: bad=1 [('لِوَحْدَهَا', ['dropped I*'])] whisper=0.061 unheard=[] lively=17.5
+     take 5: bad=2 [('هَتِتْفَكّ', ['extra vowel A', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('لِوَحْدَهَا', ['I->U (unclear)'])] whisper=0.132 unheard=[] lively=15.6
+     take 6: bad=2 [('هَتِتْفَكّ', ['extra vowel A']), ('الحِيطَان', ['I->U (unclear)', 'extra vowel U'])] whisper=0.061 unheard=[] lively=12.8
+     take 7: bad=1 [('هَتِتْفَكّ', ['dropped A'])] whisper=0.061 unheard=[] lively=16.6
+     take 8: bad=2 [('هَتِتْفَكّ', ['extra vowel E']), ('مِن', ['dropped I'])] whisper=0.041 unheard=[] lively=16.5
+   => BEST bad=1 [(3, 'لِوَحْدَهَا', ['dropped I*'])] whisper=0.061 (8 takes)  <-- CHECK
+      say: وأي فيونكة هتتفك لوحدها، والمسامير هَتُخْرُج مِن الحِيطَان!
+      heard: وأي فيونكا هتتفكل وحدها والمسامير هتخرج من الحيطان
+      phones: w u a j iː v j u ŋ k a h a t i t f a k l w ħ a d ɛ h w u l m a s a m iː r h a t u x r u ɡ m e n ə l ħ eː t oː n
+TOTAL dur 18.26 s | lines with vowel issues: 1 | worst whisper 0.11
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41819.75it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الاحتكاك@0.18 | اختفى@0.66 | هنتزحلق@1.04 | كلنا@1.70 | على@1.92 | الأرض!@2.10
+l1 cut 0.15s flow=live nbad=0 pauses=0 | مستحيل@0.00 | تمشي@0.42 | رجلِك@0.86 | هتتزحلق@1.29 | مع@1.87 | كل@2.03 | خطوة!@2.21
+l2 cut 0.00s flow=protect nbad=1 pauses=1 | وأي@0.00 | فيونكة@0.32 | هتتفك@0.66 | لوحدها@1.16 | والمسامير@1.56 | هتخرج@2.74 | من@3.24 | الحيطان!@3.38
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | مش@0.28 | مشكلة@0.42 | هقعد@0.82 | مكاني@1.20 | ومش@1.52 | هتحرك!@1.72
+l4 cut 0.58s flow=tight nbad=0 pauses=0 | حتى@0.00 | الكرسي@0.30 | هيتزحلق@0.69 | وكل@1.21 | حاجة@1.63 | هتجري@2.01 | لأوطى@2.37 | مكان!@2.73
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هنتزحلق@0.27 | كلنا@0.77 | طول@1.09 | الوقت؟!@1.25 | أنا@1.80 | موافقة!@1.94
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5160.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  84%|████████▎ | 441/527 [00:00<00:00, 4408.25it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5094.68it/s]
+[2] P/Mohammed: ومفيش فيونكة تمسك… والمسامير هتخرج من الحيطان!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16727.82it/s]
+     take 1: bad=0 [] whisper=0.118 unheard=[] lively=15.3
+     take 2: bad=0 [] whisper=0.118 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.118 (2 takes)
+      say: وِمَفِيش فِيُونْكَة تِمْسِك، وِالمَسَامِير هَتُخْرُج مِن الحِيطَان!
+      heard: وما فيش فيونكا تمسك والمسامير هتخرج من الحيطان
+      phones: w u m e f iː ʃ f iː j u n k a t e m s i k w u l m a s e m iː r h a t u x r u ɡ m i n ə l h e t oː n
+TOTAL dur 17.2 s | lines with vowel issues: 0 | worst whisper 0.118
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25913.78it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الاحتكاك@0.18 | اختفى@0.66 | هنتزحلق@1.04 | كلنا@1.70 | على@1.92 | الأرض!@2.10
+l1 cut 0.15s flow=live nbad=0 pauses=0 | مستحيل@0.00 | تمشي@0.42 | رجلِك@0.84 | هتتزحلق@1.29 | مع@1.87 | كل@2.01 | خطوة!@2.21
+l2 cut 0.21s flow=live nbad=0 pauses=0 | ومفيش@0.00 | فيونكة@0.46 | تمسك@0.92 | والمسامير@1.36 | هتخرج@2.01 | من@2.51 | الحيطان!@2.65
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | مش@0.28 | مشكلة@0.42 | هقعد@0.82 | مكاني@1.20 | ومش@1.52 | هتحرك!@1.72
+l4 cut 0.58s flow=tight nbad=0 pauses=0 | حتى@0.00 | الكرسي@0.30 | هيتزحلق@0.69 | وكل@1.21 | حاجة@1.63 | هتجري@2.01 | لأوطى@2.37 | مكان!@2.73
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هنتزحلق@0.27 | كلنا@0.75 | طول@1.09 | الوقت؟!@1.25 | أنا@1.80 | موافقة!@1.94
+[FS/FS-A53] 19.42s 1165 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A53/FS-A53.mp4

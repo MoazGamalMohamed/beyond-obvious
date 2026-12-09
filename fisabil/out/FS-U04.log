@@ -1,0 +1,90 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6161.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 360/527 [00:00<00:00, 3591.72it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4773.04it/s]
+[0] P/Mohammed: الهرم ده فضل أعلى مبنى في الدنيا… تلات تلاف وتمنميت سنة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12895.72it/s]
+     take 1: bad=2 [('الهَرَم', ['A->U']), ('فِضِل', ['dropped I'])] whisper=0.242 unheard=['وتمنميت'] lively=12.7
+     take 2: bad=3 [('الهَرَم', ['article il- not said (ال dropped)']), ('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['dropped U', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=14.4
+     take 3: bad=2 [('فِضِل', ['dropped I']), ('تَلَاف', ['dropped A'])] whisper=0.242 unheard=['وتمنميت'] lively=12.4
+     take 4: bad=2 [('فِضِل', ['extra vowel A']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=11.4
+     take 5: bad=2 [('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['dropped U', 'U->A (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=16.5
+     take 6: bad=0 [] whisper=0.242 unheard=['وتمنميت'] lively=16.1
+     take 7: bad=3 [('الهَرَم', ['article il- not said (ال dropped)']), ('فِضِل', ['dropped I']), ('وِتُمْنُمِيت', ['U->e (unclear)', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=15.2
+     take 8: bad=1 [('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=14.8
+   => BEST bad=0 [] whisper=0.242 (8 takes)  <-- CHECK
+      say: الهَرَم ده فضل أَعْلَى مَبْنَى في الدنيا، تَلَات تلاف وِتُمْنُمِيت سَنَة!
+      heard: الهرم ده فضل أعلى مبنى في الدنيا 3800 سنة
+      phones: e l h o r o n d e f o d l e a l a m a b n e f i d u n j e t e l ɛ t e l e f w u t u m n u m iː ts e n e
+[1] E/Mariam: ده العمارة اللي جنبنا وقعت بعد عشرين سنة!
+     take 1: bad=1 [('العِمَارَة', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.9
+     take 2: bad=2 [('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('وِقِعْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.5
+     take 3: bad=1 [('العِمَارَة', ['dropped I*'])] whisper=0.000 unheard=[] lively=18.3
+     take 4: bad=2 [('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('وِقِعْت', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A'])] whisper=0.000 unheard=[] lively=16.0
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=12.7
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: ده العِمَارَة اللي جَنْبِنَا وِقِعْت بَعْد عِشْرِين سَنَة!
+      heard: ده العمارة اللي جنبنا وقعت بعد عشرين سنة
+      phones: d a l ɛ m ɔ r a l ɪ ɡ ə m b ɪ n ɜ ɛ t ə b a d ɛ ʃ l iː n s ɛ n a
+TOTAL dur 7.41 s | lines with vowel issues: 0 | worst whisper 0.242
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5077.79it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 377/527 [00:00<00:00, 3768.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4809.71it/s]
+[0] P/Mohammed: الهرم ده فضل أعلى مبنى في الدنيا… تلات تلاف وتمنميت سنة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18572.05it/s]
+     take 1: bad=3 [('مَبْنَى', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('وِتُمْنُمِيت', ['U->I (unclear)'])] whisper=0.242 unheard=['وتمنميت'] lively=13.0
+     take 2: bad=1 [('وِتُمْنُمِيت', ['U->e (unclear)', 'U->A (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=13.8
+     take 3: bad=1 [('فِضِل', ['dropped I'])] whisper=0.242 unheard=['وتمنميت'] lively=14.0
+     take 4: bad=3 [('الهَرَم', ['A->U']), ('الدُّنْيَا', ['U->I (unclear)']), ('وِتُمْنُمِيت', ['dropped U', 'U->E (unclear)', 'extra vowel E', 'extra vowel E where the script has a sukun'])] whisper=0.210 unheard=['وتمنميت'] lively=15.4
+     take 5: bad=2 [('الهَرَم', ['A->U', 'article l not said (ال dropped)']), ('فِضِل', ['dropped I'])] whisper=0.242 unheard=['وتمنميت'] lively=16.5
+     take 6: bad=2 [('الهَرَم', ['dropped A*']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=12.4
+     take 7: bad=0 [] whisper=0.242 unheard=['وتمنميت'] lively=14.0
+     take 8: bad=1 [('وِتُمْنُمِيت', ['dropped U', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=15.3
+   => BEST bad=0 [] whisper=0.242 (8 takes)  <-- CHECK
+      say: الهرم ده فِضِل أَعْلَى مبنى في الدُّنْيَا، تلات تلاف وِتُمْنُمِيت سنة!
+      heard: الهرم ده فضل أعلى مبنى في الدنيا 3800 سنة
+      phones: e l h ɑ r o m d a f u d a l aː l ɛ m a b n a f i d u n i a t e l e t e l e f w u t u m n u w iː ts a n a
+TOTAL dur 7.15 s | lines with vowel issues: 0 | worst whisper 0.242
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5175.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 469/527 [00:00<00:00, 4688.67it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5142.06it/s]
+[0] P/Mohammed: الهرم ده فضل أعلى مبنى في الدنيا… تلات تلاف وتمنميت سنة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14869.31it/s]
+     take 1: bad=2 [('الهَرَم', ['extra vowel A']), ('وِتُمْنُمِيت', ['extra vowel I'])] whisper=0.242 unheard=['وتمنميت'] lively=13.3
+     take 2: bad=2 [('الهَرَم', ['article il- not said (ال dropped)']), ('وِتُمْنُمِيت', ['dropped U', 'U->A (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=15.5
+     take 3: bad=0 [] whisper=0.242 unheard=['وتمنميت'] lively=14.2
+     take 4: bad=1 [('وِتُمْنُمِيت', ['U->A (unclear)', 'U->e (unclear)', 'extra vowel E', 'extra vowel E where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=13.5
+     take 5: bad=0 [] whisper=0.242 unheard=['وتمنميت'] lively=14.7
+     take 6: bad=3 [('فِضِل', ['extra vowel U']), ('الدُّنْيَا', ['A->I']), ('وِتُمْنُمِيت', ['dropped U', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=14.9
+     take 7: bad=1 [('فِضِل', ['extra vowel A'])] whisper=0.242 unheard=['وتمنميت'] lively=13.9
+     take 8: bad=4 [('الهَرَم', ['A->U']), ('فِضِل', ['extra vowel A']), ('الدُّنْيَا', ['U->I (unclear)']), ('وِتُمْنُمِيت', ['U->A (unclear)', 'U->e (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.242 unheard=['وتمنميت'] lively=16.8
+   => BEST bad=0 [] whisper=0.242 (8 takes)  <-- CHECK
+      say: الهَرَم ده فِضِل أَعْلَى مَبْنَى فِي الدُّنْيَا، تَلَات تلاف وِتُمْنُمِيت سنة!
+      heard: الهرم ده فضل أعلى مبنى في الدنيا 3800 سنة
+      phones: e l h o r o n d a f u d u l a l e m a b n e f e d u ɲ i a t e l e t e l e f w u t u m n u m iː ts s a n e
+TOTAL dur 7.26 s | lines with vowel issues: 0 | worst whisper 0.242
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6145.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5862.18it/s]
+[0] P/Mohammed: الهرم ده فضل أعلى مبنى في الدنيا… آلاف السنين!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33423.26it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.2
+     take 2: bad=2 [('الهَرَم', ['A->U', 'article il- not said (ال dropped)']), ('آلَاف', ['dropped A'])] whisper=0.000 unheard=[] lively=18.6
+     take 3: bad=2 [('الهَرَم', ['dropped A*']), ('فِضِل', ['dropped I'])] whisper=0.000 unheard=[] lively=15.2
+     take 4: bad=2 [('الهَرَم', ['dropped A*']), ('فِضِل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.7
+     take 5: bad=2 [('الهَرَم', ['A->U']), ('فِضِل', ['dropped I'])] whisper=0.000 unheard=[] lively=12.1
+     take 6: bad=2 [('الهَرَم', ['dropped A*']), ('الدُّنْيَا', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.7
+     take 7: bad=3 [('الهَرَم', ['dropped A*']), ('فِضِل', ['dropped I']), ('آلَاف', ['dropped A'])] whisper=0.000 unheard=[] lively=17.2
+     take 8: bad=1 [('الهَرَم', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الهَرَم دَه فِضِل أَعْلَى مَبْنَى فِي الدُّنْيَا، آلَاف السِّنِين!
+      heard: الهرم ده فضل أعلى مبنى في الدنيا ألاف السنين
+      phones: e l h ɑ r o m d e f u d a l ʔ a l a m a b n a f i d u n j a e l e f i s s i n iː n
+TOTAL dur 6.62 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31424.67it/s]
+l0 cut 0.30s flow=gentle nbad=0 pauses=0 | الهرم@0.00 | ده@0.51 | فضل@0.47 | أعلى@1.07 | مبنى@1.43 | في@1.77 | الدنيا@1.87 | آلاف@2.35 | السنين!@2.79
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | العمارة@0.15 | اللي@0.51 | جنبنا@0.67 | وقعت@1.05 | بعد@1.43 | عشرين@1.67 | سنة!@2.05
+[FS/FS-U04] 7.90s 474 frames @60
+OK -> /home/user/beyond-obvious/fisabil/out/FS-U04/FS-U04.mp4
+[FS/FS-U04] 7.90s 474 frames @60
+OK -> /home/user/beyond-obvious/fisabil/out/FS-U04/FS-U04.mp4

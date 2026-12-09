@@ -155,6 +155,9 @@ def draw_hud(ctx, t):
                 k_in = 1.0 if ln is _TL.lines[0] and ch == _chunks(ws)[0] else prog(t, a - 0.06, a + 0.1)
                 C.caption_words(ctx, [C.cap_text(ws[k][0]) for k in ch], ch.index(active), CAP_Y, max(0.05, k_in), px=CAP_PX, max_w=980)
                 break
+    if getattr(_MOD, "ULTRA", False):                               # ultra-short: follow nudge right after the payoff
+        t0 = _TL.lines[-1]["end"] + 0.15
+        C.nudge(ctx, getattr(_MOD, "NUDGE", "تابعنا… معلومة غريبة كل يوم"), prog(t, t0, t0 + 0.3) if t >= t0 else 0)
     C.brand_tag(ctx)
 
 

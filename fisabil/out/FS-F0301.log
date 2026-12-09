@@ -1,0 +1,158 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15445.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12294.68it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى قبل ما تلف لفة واحدة في الحوض.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39424.17it/s]
+     take 1: bad=3 [('أَوِّل', ['I->A (unclear)']), ('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.66 vs moaz 2.22)'])] whisper=0.105 unheard=[] lively=25.9
+     take 2: bad=4 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.95 vs moaz 2.22)']), ('voice', ["voice drift 0.22-0.95 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.109 unheard=[] lively=23.6
+     take 3: bad=6 [('أَوِّل', ['extra vowel A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.33 vs moaz 2.22)']), ('الحُوض', ['article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=19.2
+     take 4: bad=2 [('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.121 unheard=[] lively=18.8
+     take 5: bad=2 [('تِلِفّ', ['extra vowel A']), ('الحُوض', ['article l not said (ال dropped)'])] whisper=0.074 unheard=[] lively=19.0
+     take 6: bad=2 [('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.66 vs moaz 2.22)'])] whisper=0.016 unheard=[] lively=18.2
+     take 7: bad=3 [('أَوِّل', ['I->A (unclear)']), ('تِلِفّ', ['extra vowel e']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.68 vs moaz 2.22)'])] whisper=0.016 unheard=[] lively=14.7
+     take 8: bad=3 [('الدَّهَبِي', ['dropped A']), ('تِلِفّ', ['extra vowel A']), ('فِي', ['I->A'])] whisper=0.031 unheard=[] lively=16.1
+   => BEST bad=2 [(8, 'تِلِفّ', ['extra vowel A']), (12, 'الحُوض', ['article l not said (ال dropped)'])] whisper=0.074 (8 takes)  <-- CHECK
+      say: أول واحدة سَهْلَة: السمكة الدهبي بتنسى قبل ما تِلِفّ لفة واحدة في الحوض.
+      heard: أول واحدة سهلة السمكة الذهبة بتنسى قبل ما تلف لفة واحدة في الحوض
+      phones: a uː l w a ħ d a s a h l a i s s a m a k a d a h a b i b t e n s a a b l m a t i l i s a l a f ɔ x d a f r ħ uː t
+[1] P/Mohammed: خالص… السمكة الدهبي بتفتكر لشهور.
+     take 1: bad=3 [('خَالِص', ['dropped I']), ('بِتِفْتِكِر', ['dropped I']), ('لِشُهُور', ['extra vowel A'])] whisper=0.032 unheard=[] lively=13.0
+     take 2: bad=2 [('خَالِص', ['dropped I']), ('بِتِفْتِكِر', ['dropped I'])] whisper=0.249 unheard=[] lively=15.7
+     take 3: bad=1 [('خَالِص', ['dropped I'])] whisper=0.000 unheard=[] lively=14.5
+     take 4: bad=1 [('خَالِص', ['dropped I'])] whisper=0.221 unheard=['خالص'] lively=16.4
+     take 5: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.8
+     take 6: bad=1 [('خَالِص', ['dropped I'])] whisper=0.221 unheard=['خالص'] lively=13.3
+     take 7: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.125 unheard=[] lively=13.9
+     take 8: bad=1 [('خَالِص', ['dropped I'])] whisper=0.254 unheard=['خالص'] lively=13.3
+   => BEST bad=1 [(0, 'خَالِص', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خَالِص، السمكة الدهبي بِتِفْتِكِر لِشُهُور.
+      heard: خالص السمكة الدهبي بتفتكر لشهور
+      phones: x ɔ n l ʊ s s a m ɛ k a d a h ɛ b iː b d ɪ f t ɪ k ə r l ɪ ʃ ʊ h uː r r
+[2] P/Mohammed: العلماء علموا سمك إنه يضغط على حتة معينة عشان ينزل أكل.
+     take 1: bad=1 [('العُلَمَا', ['dropped A', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.9
+     take 2: bad=3 [('العُلَمَا', ['dropped A', 'article il- not said (ال dropped)']), ('يِضْغَط', ['I->U (unclear)']), ('مُعَيَّنَة', ['U->W (vowel heard as consonant)'])] whisper=0.019 unheard=[] lively=13.3
+     take 3: bad=2 [('سَمَك', ['dropped A']), ('يِضْغَط', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.6
+     take 4: bad=2 [('يِضْغَط', ['I->U (unclear)']), ('مُعَيَّنَة', ['U->W (vowel heard as consonant)', 'dropped A', 'A->U'])] whisper=0.000 unheard=[] lively=13.6
+     take 5: bad=2 [('إِنُّه', ['extra vowel A']), ('يِضْغَط', ['I->U (unclear)', 'dropped A*'])] whisper=0.077 unheard=[] lively=12.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=11.5
+     take 7: bad=2 [('يِضْغَط', ['I->U (unclear)']), ('مُعَيَّنَة', ['U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=13.9
+     take 8: bad=2 [('يِضْغَط', ['dropped A*']), ('مُعَيَّنَة', ['U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=14.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: العُلَمَا عَلِّمُوا سَمَك إِنُّه يضغط عَلَى حِتَّة مُعَيَّنَة عَشَان يِنْزِل أَكْل.
+      heard: العلماء علموا سمك انه يضغط على حتة معينة عشان ينزل اكل
+      phones: i l o l a m ʕ l i m u s a m a k i n n uː j d r a t a l ħ e t a m uː a j a n aː ʃ e n j i n z i a l ʔ a k l
+[3] P/Mohammed: ولما رجعوا بعد شهور… لسه فاكر!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=12.6
+     take 2: bad=1 [('رِجْعُوا', ['dropped I*'])] whisper=0.037 unheard=[] lively=15.2
+     take 3: bad=1 [('رِجْعُوا', ['dropped I*'])] whisper=0.037 unheard=[] lively=16.4
+     take 4: bad=0 [] whisper=0.037 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.037 (4 takes)
+      say: ولما رِجْعُوا بعد شُهُور، لِسَّه فَاكِر!
+      heard: ولما رجع بعد شهور لسه فاكر
+      phones: ʊ n a m m ɛ r ɪ ɡ ɔ b a d ə ʃ ʊ h uː r n ɪ s s e f eː k ə r
+[4] P/Mohammed: ومش بس كده… السمكة الدهبي بتشوف ألوان إحنا مش بنشوفها.
+     take 1: bad=2 [('بَسّ', ['extra vowel A']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.019 unheard=[] lively=19.1
+     take 2: bad=1 [('كِدَه', ['dropped A'])] whisper=0.098 unheard=[] lively=16.1
+     take 3: bad=0 [] whisper=0.019 unheard=[] lively=13.3
+     take 4: bad=1 [('كِدَه', ['dropped A'])] whisper=0.000 unheard=[] lively=15.2
+     take 5: bad=3 [('وِمِش', ['dropped I']), ('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.4
+     take 6: bad=3 [('وِمِش', ['dropped I']), ('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.255 unheard=[] lively=16.1
+     take 7: bad=2 [('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.019 unheard=[] lively=12.5
+     take 8: bad=3 [('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('أَلْوَان', ['dropped A'])] whisper=0.000 unheard=[] lively=13.0
+   => BEST bad=0 [] whisper=0.019 (8 takes)
+      say: وِمِش بَسّ كده، السَّمَكَة الدَّهَبِي بِتْشُوف أَلْوَان إِحْنَا مِش بِنْشُوفْهَا.
+      heard: ومش بس كده السمكة الذهبي بتشوف ألوان احنا مش بنشوفها
+      phones: w u m ɪ ʒ b a s ɪ k d a ɪ s s a m ɛ k a d d ɛ h a b iː b iː tʃ uː f ɛ l uː ɛ n ɛ x n ɛ m ɪ ʒ b y n ʃ o f h ə
+[5] P/Mohammed: عينها بتشوف ضوء فوق البنفسجي.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+     take 2: bad=1 [('فُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 unheard=[] lively=13.9
+     take 3: bad=0 [] whisper=0.077 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: عِينْهَا بِتْشُوف ضُوء فُوق البَنَفْسِجِي.
+      heard: عينها بتشوف ضوء فوق البنفسجي
+      phones: ɛ n h a b ə tʃ uː f d uː f uː ə l b ɛ n ɛ f s ɪ ɡ iː
+[6] E/Mariam: يعني هي شايفاني بألوان أنا معرفهاش؟!
+     take 1: bad=1 [('مَعْرَفْهَاش', ['dropped A*', 'A->I'])] whisper=0.000 unheard=[] lively=17.9
+     take 2: bad=1 [('مَعْرَفْهَاش', ['A->U'])] whisper=0.029 unheard=[] lively=18.8
+     take 3: bad=0 [] whisper=0.118 unheard=[] lively=13.2
+     take 4: bad=1 [('شَايْفَانِي', ['interdental th/dh (not Egyptian)'])] whisper=0.210 unheard=['شايفاني'] lively=11.9
+     take 5: bad=1 [('شَايْفَانِي', ['interdental th/dh (not Egyptian)'])] whisper=0.088 unheard=[] lively=12.0
+     take 6: bad=1 [('مَعْرَفْهَاش', ['dropped A*'])] whisper=0.088 unheard=[] lively=14.4
+     take 7: bad=2 [('هِيَّ', ['dropped I']), ('مَعْرَفْهَاش', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.3
+     take 8: bad=2 [('بِأَلْوَان', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('مَعْرَفْهَاش', ['A->I'])] whisper=0.210 unheard=['شايفاني'] lively=15.6
+   => BEST bad=0 [] whisper=0.118 (8 takes)
+      say: يَعْنِي هِيَّ شَايْفَانِي بِأَلْوَان أنا مَعْرَفْهَاش؟
+      heard: يعني هي شايفاني بألوانة معرفهاش
+      phones: j aː n iː h iː j a ʃ a f e n i b ʔ a l w a n a m aː r a f h eː ʃ
+[7] P/Mohammed: وفي سمك بيتعلم إن صوت معين معناه إن الأكل جاي.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.0
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=12.4
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: وِفِي سَمَك بِيِتْعَلِّم إِنّ صُوت مُعَيَّن مَعْنَاه إِنّ الأَكْل جَاي.
+      heard: وفي سمك بيتعلم ان صوت معين معناه ان الاكل جاي
+      phones: w uɨ f iː s a m ɛ ɡ b iː t a l l ɪ m ɪ n n ɔ s uː t m aɪ ə n m a n ə ɪ n n ɛ l ɛ k l ɪ ɡ aɪ
+[8] E/Mariam: يعني السمكة ذاكرتها أحسن مني؟
+     take 1: bad=1 [('ذَاكِرِتْهَا', ['extra vowel A where the script has a sukun'])] whisper=0.036 unheard=[] lively=18.9
+     take 2: bad=0 [] whisper=0.036 unheard=[] lively=20.1
+     take 3: bad=0 [] whisper=0.071 unheard=[] lively=18.4
+   => BEST bad=0 [] whisper=0.036 (3 takes)
+      say: يَعْنِي السَّمَكَة ذاكرتها أَحْسَن مِنِّي؟
+      heard: يعني السمكة ذكرتها أحسن مني
+      phones: j aː n i s a m a k a z a k ɹ i t h a ʔ a ħ s a n m i n n iː
+[9] P/Mohammed: مش هعلق على دي.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=34.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: مِش هَعَلَّق عَلَى دِي.
+      heard: مش هعلق على دي
+      phones: m i ʃ h aː l l ʔ a l a d iː
+TOTAL dur 30.63 s | lines with vowel issues: 2 | worst whisper 0.118
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12692.19it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12512.23it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى قبل ما تلف لفة واحدة في الحوض.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45181.40it/s]
+     take 1: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِلِفّ', ['extra vowel A'])] whisper=0.105 unheard=[] lively=13.6
+     take 2: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A'])] whisper=0.000 unheard=[] lively=17.1
+     take 3: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('تِلِفّ', ['I->A (unclear)']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.32 vs moaz 2.22)'])] whisper=0.031 unheard=[] lively=14.0
+     take 4: bad=3 [('الدَّهَبِي', ['dropped A']), ('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.66 vs moaz 2.22)'])] whisper=0.016 unheard=[] lively=18.5
+     take 5: bad=1 [('تِلِفّ', ['I->A (unclear)', 'extra vowel A'])] whisper=0.047 unheard=[] lively=13.6
+     take 6: bad=4 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.99 vs moaz 2.22)'])] whisper=0.047 unheard=[] lively=17.4
+     take 7: bad=1 [('الحُوض', ['article l not said (ال dropped)'])] whisper=0.078 unheard=[] lively=16.3
+     take 8: bad=2 [('تِلِفّ', ['extra vowel e']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.99 vs moaz 2.22)'])] whisper=0.031 unheard=[] lively=14.9
+   => BEST bad=1 [(12, 'الحُوض', ['article l not said (ال dropped)'])] whisper=0.078 (8 takes)  <-- CHECK
+      say: أَوِّل وَاحْدَة سهلة: السَّمَكَة الدَّهَبِي بتنسى قبل مَا تِلِفّ لفة واحدة فِي الحُوض.
+      heard: أول وحدة سهلة السمكة الدهب بتنسى قبل ما تتفلفة وحدة في الحوض
+      phones: a w i l w a ħ d a s a h l a i s s a m a k a d a h a b i t i n s a ʔ a b l i m a t i t f i l a f aʊ w a d a f ə n ħ oː d
+[1] P/Mohammed: خالص… السمكة الدهبي بتفتكر لشهور.
+     take 1: bad=0 [] whisper=0.125 unheard=[] lively=15.6
+     take 2: bad=1 [('خَالِص', ['dropped I'])] whisper=0.346 unheard=['خالص'] lively=13.3
+     take 3: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('لِشُهُور', ['I->U (unclear)'])] whisper=0.125 unheard=[] lively=14.8
+     take 4: bad=2 [('خَالِص', ['dropped I']), ('الدَّهَبِي', ['dropped A'])] whisper=0.125 unheard=[] lively=12.5
+     take 5: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.125 unheard=[] lively=13.7
+     take 6: bad=2 [('خَالِص', ['dropped I']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.157 unheard=[] lively=12.0
+     take 7: bad=1 [('خَالِص', ['dropped I'])] whisper=0.125 unheard=[] lively=13.3
+     take 8: bad=0 [] whisper=0.125 unheard=[] lively=14.8
+   => BEST bad=0 [] whisper=0.125 (8 takes)
+      say: خَالِص، السَّمَكَة الدَّهَبِي بِتِفْتِكِر لِشُهُور.
+      heard: خالص السمكة الذهبة بتفتكر لشهور
+      phones: ɔ l ʊ s ɪ s s ɛ m ɛ k a d d ɛ h ɛ b iː b i t ɪ f t ɪ k ə r l i ʃ oː h uː r
+TOTAL dur 30.76 s | lines with vowel issues: 1 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11485.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11795.84it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى قبل ما تلف لفة واحدة في الحوض.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35575.52it/s]
+     take 1: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.65 vs moaz 2.22)'])] whisper=0.047 unheard=[] lively=12.7
+     take 2: bad=5 [('أَوِّل', ['extra vowel A']), ('السَّمَكَة', ['dropped A', 'dropped A', 'article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A', 'dropped A']), ('تِلِفّ', ['interdental th/dh (not Egyptian)']), ('لَفَّة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'shadda not held (doubled consonant said single) (0.67 vs moaz 2.22)'])] whisper=0.320 unheard=[] lively=17.6
+     take 3: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الحُوض', ['article l not said (ال dropped)'])] whisper=0.047 unheard=[] lively=19.5
+     take 4: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('تِلِفّ', ['extra vowel e'])] whisper=0.090 unheard=[] lively=20.5
+     take 5: bad=3 [('الدَّهَبِي', ['dropped A', 'dropped A']), ('تِلِفّ', ['extra vowel A']), ('لَفَّة', ['shadda not held (doubled consonant said single) (0.34 vs moaz 2.22)'])] whisper=0.090 unheard=[] lively=13.6
+     take 6: bad=3 [('بِتِنْسَى', ['I->A (unclear)']), ('لَفَّة', ['A->O']), ('الحُوض', ['article l not said (ال dropped)'])] whisper=0.047 unheard=[] lively=12.3
+     take 7: bad=4 [('أَوِّل', ['I->A (unclear)']), ('الدَّهَبِي', ['dropped A']), ('قَبْل', ['extra vowel A']), ('تِلِفّ', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=23.2
+     take 8: bad=2 [('أَوِّل', ['I->A (unclear)']), ('تِلِفّ', ['I->J (vowel heard as consonant)', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=21.7
+   => BEST bad=2 [(0, 'أَوِّل', ['I->A (unclear)']), (8, 'تِلِفّ', ['I->J (vowel heard as consonant)', 'I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: أَوِّل وَاحْدَة سهلة: السمكة الدَّهَبِي بِتِنْسَى قبل ما تِلِفّ لَفَّة واحدة فِي الحُوض.
+      heard: أول واحدة سهلة السمكة الدهبي بتنسى قبل ما تلف لفة واحدة في الحوض
+      phones: a w a l w a ħ d a s a h l a ʔ i s s a m a k a d d a h a b iː b i t i n s a ʔ a b l m a t j a f l a f ɔ ħ d a f a l χ uː d
+TOTAL dur 30.75 s | lines with vowel issues: 1 | worst whisper 0.125

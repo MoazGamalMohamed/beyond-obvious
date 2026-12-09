@@ -1,0 +1,29 @@
+[FS-B37] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1040.51it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11379.41it/s]
+[FS-B37] re-voicing only lines [1, 4, 5]
+  $ fisabil_vo.py FS-B37 12 1,4,5
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
+   line 1 P: vowels [[6, 'وِاتْفَتَحِت', ['dropped A', 'dropped I*', 'extra vowel e']]] | words 0.0 | lively 15.3 | 4.09s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+[FS-B37] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B37 12 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
+   line 1 P: vowels [[3, 'البُقّ', ['MSA q (Egyptian says a glottal stop)']], [4, 'فَالعُرُوق', ['U->A (unclear)']]] | words 0.109 | lively 36.1 | 4.27s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+[FS-B37] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B37 12 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
+   line 1 P: vowels [[3, 'البُقّ', ['MSA q (Egyptian says a glottal stop)']], [4, 'فَالعُرُوق', ['U->W (vowel heard as consonant)', 'extra vowel A']]] | words 0.109 | lively 29.8 | 4.28s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+[FS-B37] lines [1] not clean yet -> stop
+[FS-B37] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B37 fix

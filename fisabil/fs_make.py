@@ -52,6 +52,9 @@ def check(code):
             tok = "".join(ch for ch in tok if "\u0600" <= ch <= "\u06ff")   # never fall back to the masc -ak one
             if tok.endswith("\u0650\u0643") and "\u0650\u0643" not in FT.lex_key(tok):
                 probs.append(f"line {i}: feminine '{tok}' would be voiced as masculine '{FT.lex_key(tok)}' (add a kasra entry)")
+        if code.split("-")[1][:1] == "U":    # ultra-shorts: EVERY word must be one moaz read aloud (no exceptions)
+            import native_ref as NR
+            probs += [f"line {i}: ultra-short word '{w}' is not in moaz's reading" for w in NR.uncovered_strict(t)]
         import eg_context as EC          # construct state must be decided by hand for every ة-word + next word pair
         for h, n in EC.undecided(t):
             probs.append(f"line {i}: decide «{h} {n}»: construct (taa said, -it) -> eg_context.CONSTRUCT, "
@@ -270,6 +273,12 @@ def gpu_claimed(code, what):
 
 def make(code, what="all", takes=None):
     takes = takes or int(os.environ.get("FS_TAKES", "8"))
+    if what in ("sound", "soundfix"):               # SOUND FIRST (moaz, Dec 8-9): voice + every check, no picture.
+        os.environ["FS_NO_RENDER"] = "1"            # the render comes later with `rerender`, which refuses unless
+        what = {"sound": "voice", "soundfix": "fix"}[what]   # the gate still passes on exactly this audio
+        if code.split("-")[1][:1] == "F" and "FS_NATIVE_REQUIRED" not in os.environ:
+            os.environ["FS_NATIVE_REQUIRED"] = "0"  # film chunks are voiced BEFORE moaz reads the film: a missing
+                                                    # reference is not a sound problem (lines he read are still compared)
     if gpu_claimed(code, what):
         print(f"[{code}] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone")
         return

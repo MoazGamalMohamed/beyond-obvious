@@ -1,0 +1,47 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 18988.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 408/527 [00:00<00:00, 4078.46it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4896.63it/s]
+[0] P/Mohammed: الأرض مش كورة بالظبط… عند خط الاستوا تخينة شوية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12638.11it/s]
+     take 1: bad=1 [('مِش', ['dropped I'])] whisper=0.022 unheard=[] lively=13.9
+     take 2: bad=1 [('مِش', ['dropped I'])] whisper=0.183 unheard=[] lively=16.8
+     take 3: bad=1 [('عَنْد', ['extra vowel A'])] whisper=0.161 unheard=[] lively=14.7
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.094 unheard=[] lively=20.9
+     take 5: bad=2 [('الأَرْض', ['article il- not said (ال dropped)']), ('الاِسْتِوَا', ['article l not said (ال dropped)'])] whisper=0.044 unheard=[] lively=14.6
+     take 6: bad=1 [('الاِسْتِوَا', ['dropped I'])] whisper=0.022 unheard=[] lively=16.9
+     take 7: bad=2 [('مِش', ['dropped I']), ('الاِسْتِوَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.117 unheard=[] lively=29.4
+     take 8: bad=2 [('مِش', ['dropped I']), ('الاِسْتِوَا', ['dropped I'])] whisper=0.044 unheard=[] lively=18.3
+   => BEST bad=1 [(1, 'مِش', ['dropped I'])] whisper=0.094 (8 takes)  <-- CHECK
+      say: الأرض مِش كورة بالظبط، عند خط الاِسْتِوَا تِخِينَة شُوَيَّة!
+      heard: الأرض مش كورة بالضبط عند خط الاستوى تخينة شوية
+      phones: e l a r d y m ʃ k oː r o b z o t a n d x o t e l i s t i a t i x iː n a ʃ v a j
+[1] E/Mariam: يعني الأرض تخينة من النص؟!
+     take 1: bad=0 [] whisper=0.042 unheard=[] lively=10.1
+     take 2: bad=0 [] whisper=0.042 unheard=[] lively=16.8
+   => BEST bad=0 [] whisper=0.042 (2 takes)
+      say: يَعْنِي الأَرْض تِخِينَة مِن النُّصّ؟
+      heard: يعني الأرض تخين من النص
+      phones: j a n j e l ɔ r d ə t i x iː n ə m ə n ə n n ʊ s
+TOTAL dur 6.03 s | lines with vowel issues: 1 | worst whisper 0.094
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5120.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 426/527 [00:00<00:00, 4242.80it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4755.54it/s]
+[0] P/Mohammed: الأرض مش كورة بالظبط… عند خط الاستوا تخينة شوية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24469.37it/s]
+     take 1: bad=1 [('الاِسْتِوَا', ['article l not said (ال dropped)'])] whisper=0.183 unheard=[] lively=14.8
+     take 2: bad=3 [('الأَرْض', ['extra vowel U']), ('عَنْد', ['extra vowel A']), ('الاِسْتِوَا', ['I->A (unclear)'])] whisper=0.161 unheard=[] lively=16.2
+     take 3: bad=1 [('مِش', ['dropped I'])] whisper=0.117 unheard=[] lively=14.9
+     take 4: bad=0 [] whisper=0.117 unheard=[] lively=14.2
+     take 5: bad=1 [('تِخِينَة', ['I->A (unclear)'])] whisper=0.094 unheard=[] lively=18.9
+     take 6: bad=1 [('عَنْد', ['extra vowel A'])] whisper=0.044 unheard=[] lively=14.1
+     take 7: bad=0 [] whisper=0.139 unheard=[] lively=17.3
+   => BEST bad=0 [] whisper=0.139 (7 takes)
+      say: الأَرْض مِش كورة بِالظَّبْط، عَنْد خط الاِسْتِوَا تِخِينَة شُوَيَّة!
+      heard: الأرض مش كرة بالضبط عند خط الاستوى تخين شوية
+      phones: ə l a r d ə m ɪ ʃ k uː r a b ə l z ɔ p t a n d ɯ x a tː e l ɪ s t iː w a t i iː n a ʃ uː a j
+TOTAL dur 6.02 s | lines with vowel issues: 0 | worst whisper 0.139
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25521.81it/s]
+l0 cut 0.16s flow=live nbad=0 pauses=0 | الأرض@0.00 | مش@0.43 | كورة@0.63 | بالظبط@0.99 | عند@1.34 | خط@1.71 | الاستوا@2.13 | تخينة@2.67 | شوية!@3.11
+l1 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الأرض@0.34 | تخينة@0.68 | من@1.04 | النص؟!@1.18
+[FS/FS-U07] 7.48s 448 frames @60
+OK -> /home/user/beyond-obvious/fisabil/out/FS-U07/FS-U07.mp4

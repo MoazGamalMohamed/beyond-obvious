@@ -1,0 +1,97 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7389.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7137.92it/s]
+[0] P/Mohammed: الصرصار ممكن يعيش سبع أيام من غير راسه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23406.88it/s]
+     take 1: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=10.3
+     take 2: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('رَاسُه', ['dropped U'])] whisper=0.000 unheard=[] lively=13.4
+     take 3: bad=1 [('الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.129 unheard=[] lively=11.9
+     take 4: bad=3 [('يِعِيش', ['I->A (unclear)']), ('غِير', ['dropped I']), ('رَاسُه', ['dropped U'])] whisper=0.027 unheard=[] lively=15.2
+     take 5: bad=2 [('يِعِيش', ['I->A (unclear)']), ('غِير', ['dropped I'])] whisper=0.000 unheard=[] lively=13.2
+     take 6: bad=2 [('الصُّرْصَار', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.1
+     take 7: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=16.4
+     take 8: bad=2 [('الصُّرْصَار', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.9
+   => BEST bad=1 [(0, 'الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.129 (8 takes)  <-- CHECK
+      say: الصُّرْصَار ممكن يعيش سَبَع أَيَّام مِن غير راسه!
+      heard: السرسار ممكن يعيش سبع أيام من غير راسه
+      phones: s u r s o r m u ŋ k e n j e iː ʃ s a b aː e j e m m i n ʒ i r r o s uː
+[1] E/Mariam: من غير راسه؟! ده أنا من غير موبايلي هموت!
+     take 1: bad=1 [('دَه', ['dropped A'])] whisper=0.026 unheard=[] lively=18.5
+     take 2: bad=3 [('دَه', ['dropped A']), ('هَمُوت', ['dropped A']), ('voice', ["voice drift 0.18-0.80 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.026 unheard=[] lively=27.5
+     take 3: bad=3 [('رَاسُه', ['dropped U']), ('أَنَا', ['dropped A']), ('voice', ["voice drift 0.19-0.60 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=26.3
+     take 4: bad=3 [('دَه', ['dropped A']), ('أَنَا', ['dropped A']), ('مِن', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=19.9
+     take 5: bad=1 [('رَاسُه', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=20.6
+     take 6: bad=2 [('أَنَا', ['dropped A']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=14.9
+     take 7: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=16.1
+     take 8: bad=1 [('دَه', ['dropped A'])] whisper=0.000 unheard=[] lively=17.4
+   => BEST bad=1 [(2, 'رَاسُه', ['U->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: مِن غير راسه؟ دَه أنا من غير موبايلي هموت!
+      heard: من غير راسة ده أنا من غير موبايلي هموت
+      phones: m i n a d ɪ r r ɔ s a d ɛ ʔ ɛ n ə m ə n ɡ ə r m uː b a l i h a m uː t
+TOTAL dur 5.7 s | lines with vowel issues: 2 | worst whisper 0.129
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9088.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7510.16it/s]
+[0] P/Mohammed: الصرصار ممكن يعيش سبع أيام من غير راسه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29315.81it/s]
+     take 1: bad=1 [('الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.0
+     take 2: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=10.4
+     take 3: bad=1 [('الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=10.9
+     take 4: bad=3 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)']), ('رَاسُه', ['dropped U'])] whisper=0.000 unheard=[] lively=13.1
+     take 5: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.5
+     take 6: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.081 unheard=[] lively=11.2
+     take 7: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=13.4
+     take 8: bad=1 [('الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=11.8
+   => BEST bad=1 [(0, 'الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الصرصار ممكن يعيش سبع أَيَّام مِن غير راسه!
+      heard: الصرصار ممكن يعيش سبع ايام من غير راسه
+      phones: s s ɔ r s oː r m ʊ m k ə n aɪ ʃ s a b a a j ø m m ɪ n ʒ ə r r oː s uː
+[1] E/Mariam: من غير راسه؟! ده أنا من غير موبايلي هموت!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=19.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.0
+   => BEST bad=0 [] whisper=0.0 (2 takes)
+      say: مِن غِير رَاسُه؟ دَه أَنَا مِن غِير مُوبَايْلِي هَمُوت!
+      heard: من غير رأسه ده أنا من غير موبايلي هموت
+      phones: m i n s iː r r a s u d a ʔ a n m i n d i r m u b a l i h a m uː t
+TOTAL dur 5.51 s | lines with vowel issues: 1 | worst whisper 0.0
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7387.12it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7016.16it/s]
+[0] P/Mohammed: الصرصار ممكن يعيش سبع أيام من غير راسه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33684.72it/s]
+     take 1: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=2 [('الصُّرْصَار', ['dropped A*']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.2
+     take 4: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.2
+     take 5: bad=2 [('الصُّرْصَار', ['article il- not said (ال dropped)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=12.6
+     take 6: bad=2 [('الصُّرْصَار', ['U->A (unclear)']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.0
+     take 7: bad=1 [('الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.6
+     take 8: bad=1 [('يِعِيش', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=12.6
+   => BEST bad=1 [(0, 'الصُّرْصَار', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الصُّرْصَار مُمْكِن يِعِيش سبع أَيَّام مِن غِير رَاسُه!
+      heard: الصرصار ممكن يعيش سبع أيام من غير رأسه
+      phones: s t uː r s o r m ʊ m k i n j e h eː ʃ s a b a e j ø m i n v iː r r o s ʊ
+TOTAL dur 5.88 s | lines with vowel issues: 1 | worst whisper 0.0
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13775.63it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13283.40it/s]
+[0] P/Mohammed: ده الصرصار ممكن يعيش سبع أيام من غير راسه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44694.27it/s]
+     take 1: bad=1 [('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.5
+     take 2: bad=1 [('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 3: bad=2 [('مُمْكِن', ['extra vowel U where the script has a sukun']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.8
+     take 4: bad=2 [('دَه', ['dropped A']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.1
+     take 5: bad=2 [('دَه', ['dropped A']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.125 unheard=[] lively=10.1
+     take 6: bad=1 [('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=10.9
+     take 7: bad=2 [('يِعِيش', ['I->A (unclear)']), ('رَاسُه', ['dropped U'])] whisper=0.000 unheard=[] lively=11.1
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=11.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: دَه الصرصار ممكن يِعِيش سَبَع أَيَّام مِن غير راسه!
+      heard: ده الصرصار ممكن يعيش سبع أيام من غير راسه
+      phones: d a s ɔ r s ɔ r m ʊ ŋ k ə ɲ iː ʃ s a b a a j e m ɪ n r i r r oː s ʊ
+TOTAL dur 5.67 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42219.86it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | الصرصار@0.22 | ممكن@0.56 | يعيش@0.80 | سبع@1.22 | أيام@1.66 | من@2.04 | غير@2.22 | راسه!@2.52
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | من@0.00 | غير@0.14 | راسه؟!@0.32 | ده@0.82 | أنا@1.20 | من@1.28 | غير@1.42 | موبايلي@1.60 | هموت!@1.92
+[FS/FS-U03] 7.41s 444 frames @60
+OK -> /home/user/beyond-obvious/fisabil/out/FS-U03/FS-U03.mp4

@@ -1,0 +1,34 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14559.03it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12358.54it/s]
+[0] P/Mohammed: القرش كان في البحر قبل ما يبقى فيه شجر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46356.77it/s]
+     take 1: bad=3 [('القِرْش', ['MSA q (Egyptian says a glottal stop)', 'dropped I']), ('البَحْر', ['extra vowel A']), ('قَبْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.026 unheard=[] lively=13.4
+     take 2: bad=2 [('القِرْش', ['article l not said (ال dropped)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.179 unheard=[] lively=13.5
+     take 3: bad=2 [('القِرْش', ['article il- not said (ال dropped)']), ('فِيه', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=14.4
+     take 4: bad=1 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.026 unheard=[] lively=17.7
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=15.1
+     take 6: bad=1 [('البَحْر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.5
+     take 7: bad=1 [('القِرْش', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.153 unheard=[] lively=13.8
+     take 8: bad=2 [('القِرْش', ['MSA q (Egyptian says a glottal stop)', 'I->O (unclear)']), ('البَحْر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=18.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الأِرْش كَان فِي البحر قبل مَا يبقى فيه شجر!
+      heard: القرش كان في البحر قبل ما يبقى فيه شجر
+      phones: e l i r ʃ e k e n f i l b a x r a b l e m aɪ b a f iː ʃ ɔ ɡ ɔ r
+[1] E/Mariam: يعني القرش ده… أكبر من الشجر؟!
+     take 1: bad=2 [('القِرْش', ['article l not said (ال dropped)']), ('voice', ["voice drift 0.20-0.50 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=33.1
+     take 2: bad=1 [('القِرْش', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=23.0
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: يعني الءِرْش ده، أَكْبَر مِن الشَّجَر؟
+      heard: يعني القرش ده أكبر من الشجر؟
+      phones: j a n i l e r s i d a a ɡ b a r m i n i ʃ a ɡ a r
+TOTAL dur 5.05 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47213.34it/s]
+l0 cut 0.13s flow=live nbad=0 pauses=0 | القرش@0.00 | كان@0.45 | في@0.79 | البحر@1.01 | قبل@1.49 | ما@1.74 | يبقى@1.86 | فيه@2.10 | شجر!@2.24
+l1 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | القرش@0.25 | ده@0.55 | أكبر@0.71 | من@1.11 | الشجر؟!@1.25
+[FS/FS-U06] 6.54s 392 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U06/FS-U06.mp4
+[FS/FS-U06] 6.54s 392 frames @60
+OK -> /home/user/beyond-obvious/fisabil/out/FS-U06/FS-U06.mp4

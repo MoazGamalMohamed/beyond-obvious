@@ -171,4 +171,73 @@ ERRORS = [
     ("2026-12-08", "A41 L4 (بسرعة extra vowel, قوة MSA q) and A43 L3 (الغراب: il- dropped) failed every take again after the "
      "CPU re-voice", "reworded: «اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!», «تحت الأرض؟! زي اللي في "
      "البيتزا؟» (his words)", "eps/FS_A41, eps/FS_A43"),
+    ("2026-12-08", "B48 L0 (voice drift on يا خبر, هتسكن U->e, في I->U) and L1 (soft ج in جسمِك) failed every take",
+     "reworded: «يا خبر… بَلَعْت اللبانة! يعني هتخرج بعد سبع سنين؟», «دي إشاعة… بطنِك مش بيهضمها، بس بيطلعها برا.» (his words)",
+     "eps/FS_B48"),
+    ("2026-12-09", "A45 L2 (بيعصر dropped i, الكربون il- dropped), A47 L4 (5 s line: من/النص/ولو/للحرف slips) and A51 L3 "
+     "(voice drift, السبورة shadda not held) failed every CPU take", "reworded: «هناك ضغط رهيب… بيخلي الكربون ألماظ!», «لو "
+     "مشيتي للحرف… هتحسي إنك طالعة جبل!», «نملة؟! يعني هقرا الكتاب من البيت اللي جنبنا؟» (his words)", "eps/FS_A45, A47, A51"),
+    ("2026-12-09", "A53 L0 فجأة: the voice put a vowel inside fag'a (sukun) in every take", "dropped the word: «لو الاحتكاك "
+     "اختفى… هنتزحلق كلنا على الأرض!»", "eps/FS_A53"),
+    ("2026-12-09", "A51 L3: the opening «نملة؟!» kept dropping into a deeper voice (drift) or نَمْلَة A->I", "opening changed to "
+     "«يا سلام!» (his words)", "eps/FS_A51"),
+    ("2026-12-09", "A53 L2 (هتتفك extra vowel where the script has a sukun, لوحدها dropped i), B55 L5 (هعمل extra vowel in "
+     "every take) and B33 L2 (هو: shadda not held on the trimmed audio, 0.33 vs moaz 1.36) failed again", "reworded: «ومفيش "
+     "فيونكة تمسك… والمسامير هتخرج من الحيطان!», «خلاص… النافورة في الجنينة بس!», «اقسم العدد على تلاتة… والناتج يبقى "
+     "المسافة!» (his words)", "eps/FS_A53, B55, B33"),
+    ("2026-12-09", "B37 L1 (البق: MSA q), B51 L2/L3/L5 (بتطول I->U; لحواجبي/حواجب: the voice drops the a of ḥawāgib) and "
+     "B43 L2 (عقلة MSA q, وبيعدوا/على/إيد vowels) failed every take", "reworded: «البرد لمس سقف بُقِك… فالعروق اتقفلت واتفتحت "
+     "مرة واحدة.», «شعرة الراس عمرها سنين… لكن شعرة الحاجب عمرها شهرين بس!», «يعني مستحيل الحاجب يبقى ضفيرة؟», «يا خبر… "
+     "الحاجب يبقى طويل زي شَعْري؟!», «يعني بيعدوا اتناشر حتة في صوابع إيد… وخمسة في التانية!» (his words)", "eps/FS_B37, B51, B43"),
+    ("2026-12-09", "B41 L3/L5 (يعيش I->A, ممكن extra u, عبقري dropped a), B49 L1 (بتضغط I->U every take), ultras U01 L1 "
+     "(ماشية heard as مشي) and U03 L0 (الصرصار: il- dropped at phrase start) failed every take", "reworded: «يعني عسل المطبخ "
+     "ده… عمره ما بيبوظ؟», «يا سلام على النحل… وأنا الطبيخ بيبوظ مني في يوم!», «لما الأسانسير يبدأ يطلع… وزنِك على الميزان "
+     "بيزيد!», «يعني أنا واقفة فوق شمس؟!», «ده الصرصار ممكن يعيش سبع أيام من غير راسه!» (his words)",
+     "eps/FS_B41, B49, U01, U03"),
+    ("2026-12-09", "B51 L5 (voice drift to 0.56x on «يا خبر», الحاجب il- dropped) and ultra U08 L0 (القمر MSA q / il- dropped at "
+     "phrase start, بيلف vowels) failed every take", "reworded: «يا سلام… كده أحسن بكتير!», «ده القمر بيلف حوالين نَفْسُه… في "
+     "نَفْس الوقت اللي بيلف فيه حوالين الأرض!» (a word before ال at phrase start, as in U03; his words)", "eps/FS_B51, U08"),
+    ("2026-12-09", "B35 L4 (للأوضة: ة said -at before اللي, A->U), B41 L2 again (فالبكتيريا), ultras U02 L1 (سانتي heard as "
+     "صمتي/سنتي) and U04 L0 (Whisper writes the spoken number as digits, وتمنميت unheard) failed every take", "reworded: "
+     "«مش بيمسحها… بس ارجعي الأوضة تاني، وهتفتكري على طول!», «فيه مَيَّة قليلة أوي… فأي بكتيريا بتموت عطشانة!», «أيوه… "
+     "الجاذبية بتكبس على الضهر طول اليوم!» (+١ سم stays on screen), «الهرم ده فضل أعلى مبنى في الدنيا… آلاف السنين!» "
+     "(٣٨٠٠ stays on screen and in the caption; no spoken compound numbers) (his words)", "eps/FS_B35, B41, U02, U04"),
+    ("2026-12-09", "B27 L0/L1 (il- of الصباع/الوسطاني/الكبير dropped after a consonant), B27 L4 (يتطوي I->A, بيتكتف "
+     "shadda), ultra U08 L0 again (القمر: MSA q every take) failed every take", "reworded: «حط إيدك على الترابيزة… واطوي "
+     "الوسطاني تحت.», «ارفع الكبير… سهل. والصغير… سهل.» (as «ارفع البنصر», which passes), «ولما الوسطاني ينزل… البنصر "
+     "بينزل معاه!», «ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!» (القمر stays in the header, "
+     "title and picture) (his words)", "eps/FS_B27, U08"),
+    ("2026-12-09", "film chunk F0104 L6 (لِلنُّصّ: I->U / extra U) and L8 (القُدَام: MSA q every take) failed every take",
+     "reworded: «ولقوا إن الرمل المبلول… بيقلل الشد النص تقريبًا!», «بالظبط… والمصريين زمان رسموا ده بنَفْسُهم.» "
+     "(his words)", "films/FS_F01 (c4)"),
+    ("2026-12-09", "film chunk F0108 L1 («ناس» glued to «زيي» and unheard; بمَيَّة light in 2 of 3 takes)",
+     "reworded: «لأ… كانوا ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.» (a word before ناس so it stands alone; his words)",
+     "films/FS_F01 (end)"),
+    ("2026-12-09", "B27 L1 again («ارفع الكبير»: il- dropped after ع every take; والصغير heavy/vowels)",
+     "reworded: «ارفع ده… سهل. وده… سهل.» (the thumb and the little finger pop up on «ده» / «وده»; his words)",
+     "eps/FS_B27"),
+    ("2026-12-09", "F0108 end L1 («بمَيَّة… وعقل»: MSA q in وعقل, dropped A in بمية (97% slip), I->A in وحبال; each take broke a different word)",
+     "reworded: «لأ… كانوا ناس زيي وزيك… استخدموا مَيَّة ورمل وحبال.» (his words; the brain stays in the next line's «صبر»)",
+     "films/FS_F01 (end)"),
+    ("2026-12-09", "F0200 cold L3 («بيغسل نَفْسُه؟! بمَيَّة وصابون؟»: extra vowel in بيغسل after tightening; بمية fails 97% of takes)",
+     "reworded: «بيغسل نَفْسُه؟! مَيَّة وصابون؟» (drops the slip-prone بمية; his words)",
+     "films/FS_F02 (cold)"),
+    ("2026-12-09", "F0103 c3 L12 («وبكره نوصل عند الهرم… ونبات هناك.»: each take broke a different word: وبكره U->A, نوصل light ص, هناك A->I)",
+     "reworded: «وبكره نوصل الهرم.» (his words, fewer risky ones)",
+     "films/FS_F01 (c3)"),
+    ("2026-12-09", "F0103 c3 L13 («ووقت الفيضان… المَيَّة كانت بتوصل لقنوات قريبة من الهرم.»: MSA q in وقت, لقنوات, قريبة every take)",
+     "reworded: «وفي الفيضان… النيل كان بيوصل جنب الهرم.» (no ق; his words)",
+     "films/FS_F01 (c3)"),
+    ("2026-12-09", "F0204 c4 L8 (16 words; فضلوا vowel wrong in every take, plus رياضة / من / صاحيين)",
+     "reworded: «وفي تجربة… اللي ناموا لقوا حل لغز رياضة… أكتر من ضعف اللي كانوا صاحيين.» (no فضلوا, a breath mid-line; his words)",
+     "films/FS_F02 (c4)"),
+    ("2026-12-09", "F0104 c4 L6 («ولقوا إن الرمل المبلول… بيقلل الشد…»: ولقوا broke in every take (MSA q / dropped vowels), بيقلل MSA q)",
+     "reworded: «طلع إن الرمل المبلول… بيخلي الشد النص تقريبًا!» (no ق; his words)",
+     "films/FS_F01 (c4)"),
+    ("2026-12-09", "F0104 c4 L8 («والمصريين زمان…»: heavy ص not heard in every take)",
+     "reworded: «بالظبط… وده كان مرسوم من زمان.» (leads into the 4,000-year-old tomb painting; his words)",
+     "films/FS_F01 (c4)"),
+    ("2026-12-09", "F0301 c1 L0 (13 words; il- of الحوض dropped after في, extra vowel in تلف)",
+     "reworded: «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!» (states the myth in his words)",
+     "films/FS_F03 (c1)"),
 ]
