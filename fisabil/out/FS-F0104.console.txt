@@ -6,34 +6,18 @@
   [FS-F0104] line 12: slip-prone word 'وسبعين' (failed 69% of 48 takes) - consider rewording
   [FS-F0104] line 13: slip-prone word 'وسبعين' (failed 69% of 48 takes) - consider rewording
 [FS-F0104] check OK (16 lines)
-  $ fisabil_vo.py FS-F0104 8
-   line 0 P: vowels [[3, 'عَلَى', ['extra vowel A']]] | words 0.0 | lively 15.7 | 4.47s
-   line 1 E: vowels [[2, 'الزَّحَّافَة', ['interdental th/dh (not Egyptian)', 'shadda not held (doubled consonant said single) (0.31 vs moaz 1.03)']], [3, 'هَتِغْرَز', ['dropped A*', 'interdental th/dh (not Egyptian)']]] | words 0.087 | lively 27.3 | 2.0s
-   line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
-   line 3 E: vowels [[-1, 'voice', ["voice drift 0.15-0.43 s at 97 Hz = 0.48x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 22.9 | 1.8s
-   line 4 P: vowels [[6, 'الرَّمْل', ['extra vowel I']]] | words 0.0 | lively 15.9 | 4.92s
-   line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
-   line 6 P: vowels [[6, 'لِلنُّصّ', ['I->U (unclear)']]] | words 0.048 | lively 18.1 | 3.69s
-   line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
-   line 8 P: vowels [[2, 'القُدَام', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 16.4 | 3.68s
-   line 9 P: vowels [[12, 'زَحَّافَة', ['shadda not held (doubled consonant said single) (0.52 vs moaz 1.22)']]] | words 0.0 | lively 12.6 | 5.43s
-   line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.25s
-   line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.76s
-   line 12 P: vowels OK | words 0.036 | lively 14.1 | 3.59s
-   line 13 E: vowels OK | words 0.0 | lively 25.3 | 1.96s
-   line 14 E: vowels [[6, 'الوَقْت', ['article il- not said (ال dropped)']]] | words 0.0 | lively 21.7 | 2.4s
-   line 15 P: vowels OK | words 0.081 | lively 14.5 | 3.17s
-[FS-F0104] lines [0, 1, 3, 4, 6, 8, 9, 14] not clean yet -> another round
-  $ fisabil_vo.py FS-F0104 8 0,1,3,4,6,8,9,14
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24226.04it/s]
+[FS-F0104] re-voicing only lines [6, 8]
+  $ fisabil_vo.py FS-F0104 8 6,8
    line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.44s
-   line 1 E: vowels [[3, 'هَتِغْرَز', ['interdental th/dh (not Egyptian)']]] | words 0.043 | lively 19.3 | 2.0s
+   line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.0s
    line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
-   line 3 E: vowels [[2, 'هَيِعْمِل', ['dropped I*']]] | words 0.0 | lively 23.0 | 1.8s
+   line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.7s
    line 4 P: vowels OK | words 0.0 | lively 13.4 | 4.96s
    line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
-   line 6 P: vowels [[2, 'الرَّمْل', ['article il- not said (ال dropped)']], [6, 'لِلنُّصّ', ['extra vowel U']]] | words 0.0 | lively 14.3 | 3.98s
+   line 6 P: vowels [[0, 'وِلَقُوا', ['MSA q (Egyptian says a glottal stop)']], [4, 'بِيْقَلِّل', ['MSA q (Egyptian says a glottal stop)']], [6, 'النُّصّ', ['extra vowel U']]] | words 0.0 | lively 19.0 | 3.65s
    line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
-   line 8 P: vowels [[2, 'القُدَام', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 13.7 | 3.68s
+   line 8 P: vowels [[1, 'وِالمَصْرِيِّين', ['said light (1.24 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 12.7 | 3.48s
    line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.44s
    line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.25s
    line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.76s
@@ -41,17 +25,35 @@
    line 13 E: vowels OK | words 0.0 | lively 25.3 | 1.96s
    line 14 E: vowels OK | words 0.0 | lively 12.7 | 2.44s
    line 15 P: vowels OK | words 0.081 | lively 14.5 | 3.17s
-[FS-F0104] lines [1, 3, 6, 8] not clean yet -> another round
-  $ fisabil_vo.py FS-F0104 8 1,3,6,8
+[FS-F0104] lines [6, 8] not clean yet -> another round
+  $ fisabil_vo.py FS-F0104 8 6,8
    line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.44s
    line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.0s
    line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
    line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.7s
    line 4 P: vowels OK | words 0.0 | lively 13.4 | 4.96s
    line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
-   line 6 P: vowels [[0, 'وِلَقُوا', ['MSA q (Egyptian says a glottal stop)']], [6, 'لِلنُّصّ', ['extra vowel U']]] | words 0.0 | lively 17.0 | 3.9s
+   line 6 P: vowels [[0, 'وِلَقُوا', ['dropped A*']]] | words 0.0 | lively 28.7 | 3.96s
    line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
-   line 8 P: vowels [[2, 'القُدَام', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 13.6 | 3.66s
+   line 8 P: vowels [[1, 'وِالمَصْرِيِّين', ['said light (1.06 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 13.6 | 3.47s
+   line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.44s
+   line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.25s
+   line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.76s
+   line 12 P: vowels OK | words 0.036 | lively 14.1 | 3.59s
+   line 13 E: vowels OK | words 0.0 | lively 25.3 | 1.96s
+   line 14 E: vowels OK | words 0.0 | lively 12.7 | 2.44s
+   line 15 P: vowels OK | words 0.081 | lively 14.5 | 3.17s
+[FS-F0104] lines [6, 8] not clean yet -> another round
+  $ fisabil_vo.py FS-F0104 8 6,8
+   line 0 P: vowels OK | words 0.0 | lively 17.6 | 4.44s
+   line 1 E: vowels OK | words 0.0 | lively 15.8 | 2.0s
+   line 2 P: vowels OK | words 0.132 | lively 14.7 | 3.25s
+   line 3 E: vowels OK | words 0.0 | lively 17.0 | 1.7s
+   line 4 P: vowels OK | words 0.0 | lively 13.4 | 4.96s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 4.42s
+   line 6 P: vowels [[0, 'وِلَقُوا', ['dropped U']]] | words 0.0 | lively 14.9 | 4.02s
+   line 7 E: vowels OK | words 0.053 | lively 19.2 | 1.72s
+   line 8 P: vowels [[1, 'وِالمَصْرِيِّين', ['said light (1.42 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 15.8 | 3.48s
    line 9 P: vowels OK | words 0.019 | lively 11.9 | 5.44s
    line 10 P: vowels OK | words 0.0 | lively 13.2 | 3.25s
    line 11 P: vowels OK | words 0.0 | lively 13.7 | 2.76s
