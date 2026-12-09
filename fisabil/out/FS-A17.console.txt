@@ -1,19 +1,13 @@
   [FS-A17] line 4: slip-prone word 'أربعين' (failed 81% of 16 takes) - consider rewording
   [FS-A17] line 4: slip-prone word 'دقيقة' (failed 80% of 40 takes) - consider rewording
 [FS-A17] check OK (6 lines)
-   rescore line 0: 0 -> 1 [('وِأَعْمِل', ['extra vowel A where the script has a sukun'])]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35577.66it/s]
-[FS-A17] re-voicing only lines [0]
-  $ fisabil_vo.py FS-A17 8 0
-   line 0 E: vowels OK | words 0.0 | lively 23.8 | 2.54s
-   line 1 P: vowels OK | words 0.023 | lively 15.3 | 3.74s
-   line 2 E: vowels OK | words 0.0 | lively 20.7 | 1.84s
-   line 3 P: vowels OK | words 0.1 | lively 14.6 | 4.26s
-   line 4 P: vowels OK | words 0.026 | lively 17.2 | 3.57s
-   line 5 E: vowels OK | words 0.0 | lively 22.8 | 3.34s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26481.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17706.19it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
   $ fs_words.py FS-A17
   $ fs_story.py FS-A17 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/FS-A17.mp4
   $ fs_story.py FS-A17 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/cover.png
   $ fs_story.py FS-A17 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A17/qa_sheet.png
-[FS-A17] QA: 21.3s, -14.3 LUFS
-[FS-A17] done in 23.3 min
+[FS-A17] QA: 21.3s, -14.2 LUFS
+[FS-A17] done in 10.4 min
