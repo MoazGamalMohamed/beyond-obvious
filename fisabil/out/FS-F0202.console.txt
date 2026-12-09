@@ -3,19 +3,40 @@
   [FS-F0202] line 4: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
   [FS-F0202] line 7: slip-prone word 'بيحصل' (failed 100% of 36 takes) - consider rewording
 [FS-F0202] check OK (13 lines)
-  $ fisabil_vo.py FS-F0202 8
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23045.63it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19267.17it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 10: 1 -> 2 [('العِيَال', ['I->A (unclear)']), ('voice', ["third voice at 2.75 s: not Mohammed's voice (0.58 to the locked print)"])]
+[FS-F0202] re-voicing only lines [1, 2, 3, 4, 10, 12]
+  $ fisabil_vo.py FS-F0202 8 1,2,3,4,10,12
    line 0 P: vowels OK | words 0.0 | lively 16.8 | 2.38s
-   line 1 P: vowels [[3, 'وِأَقَلّ', ['MSA q (Egyptian says a glottal stop)']], [6, 'قُرْب', ['MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 33.1 | 3.46s
-   line 2 P: vowels [[3, 'بِيِبْطَأ', ['I->U (unclear)']]] | words 0.043 | lively 34.5 | 2.11s
-   line 3 P: vowels [[2, 'بِيْقِلّ', ['dropped I']]] | words 0.0 | lively 14.4 | 3.59s
-   line 4 P: vowels [[1, 'بِتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']]] | words 0.047 | lively 16.9 | 3.87s
+   line 1 P: vowels [[0, 'بِتْقِلّ', ['I->E', 'extra vowel A']]] | words 0.21 | lively 27.6 | 3.49s
+   line 2 P: vowels OK | words 0.0 | lively 25.1 | 2.24s
+   line 3 P: vowels OK | words 0.0 | lively 17.6 | 3.32s
+   line 4 P: vowels [[0, 'وِكِلْيِتِك', ['I->A (unclear)', 'I->A (unclear)']], [1, 'بِتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']]] | words 0.047 | lively 16.0 | 4.07s
    line 5 E: vowels OK | words 0.0 | lively 25.2 | 2.02s
    line 6 E: vowels OK | words 0.0 | lively 18.0 | 2.08s
    line 7 P: vowels OK | words 0.0 | lively 15.2 | 3.2s
    line 8 P: vowels OK | words 0.0 | lively 17.0 | 3.88s
    line 9 E: vowels OK | words 0.0 | lively 22.5 | 1.89s
-   line 10 P: vowels [[0, 'العِيَال', ['I->A (unclear)']]] | words 0.036 | lively 17.3 | 4.98s
+   line 10 P: vowels [[0, 'العِيَال', ['I->A (unclear)']], [5, 'وِالكُبَار', ['U->A (unclear)']]] | words 0.036 | lively 14.3 | 5.14s
    line 11 E: vowels OK | words 0.0 | lively 18.6 | 2.23s
-   line 12 P: vowels [[5, 'الإِصْلَاح', ['I->O (unclear)', 'extra vowel U where the script has a sukun']]] | words 0.075 | lively 15.2 | 3.35s
-[FS-F0202] lines [1, 2, 3, 4, 10, 12] not clean yet -> another round
-  $ fisabil_vo.py FS-F0202 8 1,2,3,4,10,12
+   line 12 P: vowels [[2, 'لَو', ['dropped A']], [5, 'الإِصْلَاح', ['I->U (unclear)', 'article l not said (ال dropped)']]] | words 0.05 | lively 17.7 | 3.53s
+[FS-F0202] lines [1, 4, 10, 12] not clean yet -> another round
+  $ fisabil_vo.py FS-F0202 8 1,4,10,12
+   line 0 P: vowels OK | words 0.0 | lively 16.8 | 2.38s
+   line 1 P: vowels OK | words 0.0 | lively 29.6 | 3.63s
+   line 2 P: vowels OK | words 0.0 | lively 25.1 | 2.24s
+   line 3 P: vowels OK | words 0.0 | lively 17.6 | 3.32s
+   line 4 P: vowels [[5, 'مَتِصْحِيش', ['said light (1.39 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.047 | lively 14.7 | 3.89s
+   line 5 E: vowels OK | words 0.0 | lively 25.2 | 2.02s
+   line 6 E: vowels OK | words 0.0 | lively 18.0 | 2.08s
+   line 7 P: vowels OK | words 0.0 | lively 15.2 | 3.2s
+   line 8 P: vowels OK | words 0.0 | lively 17.0 | 3.88s
+   line 9 E: vowels OK | words 0.0 | lively 22.5 | 1.89s
+   line 10 P: vowels [[0, 'العِيَال', ['I->A (unclear)']], [1, 'بِيِكْبَرُوا', ['dropped I', 'extra vowel A where the script has a sukun']]] | words 0.055 | lively 17.6 | 5.03s
+   line 11 E: vowels OK | words 0.0 | lively 18.6 | 2.23s
+   line 12 P: vowels [[5, 'الإِصْلَاح', ['dropped I*', 'article l not said (ال dropped)']]] | words 0.175 | lively 18.0 | 3.53s
+[FS-F0202] lines [4, 10, 12] not clean yet -> another round
+  $ fisabil_vo.py FS-F0202 8 4,10,12
