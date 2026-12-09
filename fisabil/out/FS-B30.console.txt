@@ -1,34 +1,30 @@
   [FS-B30] line 3: slip-prone word 'مستحيل' (failed 62% of 42 takes) - consider rewording
 [FS-B30] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22333.66it/s]
-   rescore line 4: 0 -> 1 [('جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])]
-[FS-B30] re-voicing only lines [4]
-  $ fisabil_vo.py FS-B30 8 4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39103.43it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 56656.76it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 1: 0 -> 1 [('voice', ["third voice at 1.00 s: not Mohammed's voice (0.56 to the locked print)"])]
+   rescore line 3: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.54 vs 0.89)'])]
+[FS-B30] re-voicing only lines [1, 3]
+  $ fisabil_vo.py FS-B30 8 1,3
    line 0 E: vowels OK | words 0.154 | lively 13.4 | 2.18s
-   line 1 P: vowels OK | words 0.026 | lively 16.7 | 2.85s
+   line 1 P: vowels [[2, 'البَحْر', ['article il- not said (ال dropped)']]] | words 0.026 | lively 24.5 | 3.32s
    line 2 P: vowels OK | words 0.0 | lively 15.3 | 3.62s
-   line 3 E: vowels OK | words 0.048 | lively 28.1 | 1.93s
-   line 4 P: vowels [[1, 'كُبَّايَة', ['A->O']]] | words 0.059 | lively 13.5 | 3.07s
+   line 3 E: vowels OK | words 0.048 | lively 19.4 | 1.92s
+   line 4 P: vowels OK | words 0.088 | lively 15.9 | 2.71s
    line 5 E: vowels OK | words 0.036 | lively 16.8 | 1.95s
-[FS-B30] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-B30 8 4
+[FS-B30] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B30 8 1
    line 0 E: vowels OK | words 0.154 | lively 13.4 | 2.18s
-   line 1 P: vowels OK | words 0.026 | lively 16.7 | 2.85s
+   line 1 P: vowels OK | words 0.026 | lively 15.8 | 3.5s
    line 2 P: vowels OK | words 0.0 | lively 15.3 | 3.62s
-   line 3 E: vowels OK | words 0.048 | lively 28.1 | 1.93s
-   line 4 P: vowels [[0, 'جَرَّبِي', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.178 | lively 16.4 | 3.07s
-   line 5 E: vowels OK | words 0.036 | lively 16.8 | 1.95s
-[FS-B30] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-B30 8 4
-   line 0 E: vowels OK | words 0.154 | lively 13.4 | 2.18s
-   line 1 P: vowels OK | words 0.026 | lively 16.7 | 2.85s
-   line 2 P: vowels OK | words 0.0 | lively 15.3 | 3.62s
-   line 3 E: vowels OK | words 0.048 | lively 28.1 | 1.93s
-   line 4 P: vowels OK | words 0.088 | lively 15.9 | 2.89s
+   line 3 E: vowels OK | words 0.048 | lively 19.4 | 1.92s
+   line 4 P: vowels OK | words 0.088 | lively 15.9 | 2.71s
    line 5 E: vowels OK | words 0.036 | lively 16.8 | 1.95s
   $ fs_words.py FS-B30
   $ fs_story.py FS-B30 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/FS-B30.mp4
   $ fs_story.py FS-B30 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/cover.png
   $ fs_story.py FS-B30 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/qa_sheet.png
-[FS-B30] QA: 17.9s, -14.6 LUFS
-[FS-B30] done in 80.9 min
+[FS-B30] QA: 18.5s, -14.6 LUFS
+[FS-B30] done in 39.9 min
