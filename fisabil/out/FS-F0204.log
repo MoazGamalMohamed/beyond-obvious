@@ -171,3 +171,72 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وفي تجربة ناس لقوا حل لغز رياضة بعد ما ناموا أكتر من ضعف اللي فضلوا صحيين
       phones: w u f iː t a ɡ r u b a n e s l a o ħ a l l i l u q z a r i o d a b aː d e m e n e m u a k t a r m i n d aː f e l l f o d l u s o χ iː j iː n
 TOTAL dur 38.73 s | lines with vowel issues: 1 | worst whisper 0.131
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13781.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13016.97it/s]
+[8] P/Mohammed: وفي تجربة… اللي ناموا لقوا حل لغز رياضة… أكتر من ضعف اللي كانوا صاحيين.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46853.85it/s]
+     take 1: bad=2 [('رِيَاضَة', ['dropped I']), ('صَاحْيِين', ['said light (1.60 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.016 unheard=[] lively=12.5
+     take 2: bad=3 [('رِيَاضَة', ['dropped I']), ('مِن', ['I->U (unclear)']), ('صَاحْيِين', ['extra vowel A where the script has a sukun', 'said light (1.29 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.016 unheard=[] lively=10.7
+     take 3: bad=4 [('لَقُوا', ['dropped U']), ('رِيَاضَة', ['dropped I']), ('مِن', ['I->A (unclear)']), ('صَاحْيِين', ['said light (1.79 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.016 unheard=[] lively=12.5
+     take 4: bad=0 [] whisper=0.032 unheard=[] lively=13.1
+     take 5: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('صَاحْيِين', ['said light (1.24 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.016 unheard=[] lively=14.3
+     take 6: bad=0 [] whisper=0.016 unheard=[] lively=14.1
+   => BEST bad=0 [] whisper=0.016 (6 takes)
+      say: وِفِي تَجْرُبَة، اللي ناموا لقوا حل لُغْز رياضة، أَكْتَر مِن ضِعْف اللِّي كَانُوا صَاحْيِين.
+      heard: وفي تجربة اللي ناموا لقوا حل لغز رياضة أكتر من ضعف اللي كانوا صحيين
+      phones: w u f i t a ɡ r u b e l l i n e m u l a u ħ a l l i l u q z r i j o d a a q t a r m e n d aː f i l l iː k e n u s a ħ iː iː n
+TOTAL dur 38.32 s | lines with vowel issues: 0 | worst whisper 0.131
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53105.14it/s]
+l0 cut 0.00s flow=protect nbad=0 pauses=2 | ودلوقتي@0.00 | الجزء@0.58 | اللي@0.94 | هيعجبِك:@1.12 | مخك@1.64 | بيذاكر@2.26 | وإنتي@2.88 | نايمة.@3.48
+l1 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنام@0.34 | على@0.62 | الكتاب@0.76 | وخلاص؟@1.14
+l2 cut 0.15s flow=live nbad=0 pauses=0 | لأ@0.00 | لازم@0.23 | تذاكري@0.80 | الأول.@1.18
+l3 cut 0.19s flow=live nbad=0 pauses=0 | بس@0.00 | بالليل@0.28 | المخ@0.80 | بيعيد@1.32 | اللي@1.86 | حصل@2.13 | طول@2.39 | اليوم.@2.61
+l4 cut 0.00s flow=raw nbad=0 pauses=1 | العلماء@0.00 | شافوا@0.64 | ده@1.04 | في@1.32 | الفيران@1.44 | نَفْس@1.88 | الخلايا@2.66 | بتشتغل@3.28 | تاني@4.00 | بنَفْس@4.42 | الترتيب.@4.78
+l5 cut 0.00s flow=live nbad=0 pauses=0 | وكإنه@0.00 | بيحفظ@0.56 | اللي@1.06 | اتعلمتيه@1.36 | في@2.04 | مكان@2.22 | أأمن.@2.58
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | السهر@0.23 | ليلة@0.57 | الامتحان@0.87 | غلط؟@1.35
+l7 cut 0.19s flow=live nbad=0 pauses=0 | غلط@0.00 | أوي@0.36 | اللي@0.64 | بينام@1.05 | بعد@1.25 | ما@1.45 | يذاكر،@1.57 | بيفتكر@1.99 | أكتر.@2.57
+l8 cut 0.69s flow=tight nbad=0 pauses=0 | وفي@0.00 | تجربة@0.22 | اللي@0.72 | ناموا@0.99 | لقوا@1.25 | حل@1.47 | لغز@1.77 | رياضة@2.15 | أكتر@2.61 | من@3.17 | ضعف@3.39 | اللي@3.85 | كانوا@4.15 | صاحيين.@4.41
+l9 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الحل@0.28 | ممكن@0.56 | ييجي@0.88 | وأنا@1.16 | نايمة؟!@1.38
+l10 cut 0.00s flow=live nbad=0 pauses=0 | المخ@0.00 | بيرتب@0.63 | الحاجات@1.13 | ويوصل@1.60 | بينها@2.10 | بطريقة@2.52 | جديدة.@3.12
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12431.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12640.53it/s]
+[0] P/Mohammed: ودلوقتي الجزء اللي هيعجبِك: مخك بيذاكر وإنتي نايمة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40467.50it/s]
+     take 1: bad=1 [('وِدِلْوَقْتِي', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.043 unheard=[] lively=13.1
+     take 2: bad=1 [('بِيْذَاكِر', ['dropped I', 'extra vowel I'])] whisper=0.021 unheard=[] lively=15.8
+     take 3: bad=2 [('بِيْذَاكِر', ['dropped I']), ('وِإِنْتِي', ['dropped I'])] whisper=0.021 unheard=[] lively=13.8
+     take 4: bad=3 [('وِدِلْوَقْتِي', ['dropped I']), ('هَيِعْجِبِك', ['dropped I*']), ('بِيْذَاكِر', ['dropped I'])] whisper=0.021 unheard=[] lively=16.4
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=18.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=13.3
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: وِدِلْوَءْتِي الجزء اللي هيعجبك: مُخَّك بِيْذَاكِر وِإِنْتِي نايمة.
+      heard: ودلوقتي الجزء اللي هيعجبك مخك بيذاكر وانتي نايمة
+      phones: uː d ə l w a t iː l ɡ ʊ z ə l h aɪ j a ɡ ɛ b a k m ɔ x ɛ k b iː z ɛ k ə r w uɨ ɪ n t iː n aɪ m
+[4] P/Mohammed: العلماء شافوا ده في الفيران… نَفْس الخلايا بتشتغل تاني بنَفْس الترتيب.
+     take 1: bad=1 [('بِتِشْتَغَل', ['dropped I', 'extra vowel e'])] whisper=0.016 unheard=[] lively=13.9
+     take 2: bad=1 [('بِتِشْتَغَل', ['dropped I'])] whisper=0.016 unheard=[] lively=14.2
+     take 3: bad=2 [('بِتِشْتَغَل', ['dropped I']), ('بِنَفْس', ['A->O'])] whisper=0.016 unheard=[] lively=14.4
+     take 4: bad=0 [] whisper=0.016 unheard=[] lively=16.5
+     take 5: bad=1 [('العُلَمَا', ['extra vowel O'])] whisper=0.016 unheard=[] lively=15.1
+     take 6: bad=2 [('العُلَمَا', ['dropped A', 'article il- not said (ال dropped)']), ('التَّرْتِيب', ['article il- not said (ال dropped)'])] whisper=0.032 unheard=[] lively=14.9
+     take 7: bad=1 [('بِتِشْتَغَل', ['dropped I'])] whisper=0.016 unheard=[] lively=14.2
+     take 8: bad=2 [('العُلَمَا', ['article l not said (ال dropped)']), ('الفِيرَان', ['A->I'])] whisper=0.070 unheard=[] lively=17.7
+   => BEST bad=0 [] whisper=0.016 (8 takes)
+      say: العُلَمَا شَافُوا دَه فِي الفِيرَان، نَفْس الخَلَايَا بتشتغل تاني بنفس الترتيب.
+      heard: العلماء شافوا ده في الفران نفس الخلايا بتشتغل تاني بنفس الترتيب
+      phones: e l o l ɛ m e ʃ ɛ f u d a f i l f i r e n n a f s i l x a l eː j a p d i ʃ t a r ɛ l t eː n iː b n a f s e t e r t iː b
+TOTAL dur 35.23 s | lines with vowel issues: 0 | worst whisper 0.131
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36579.49it/s]
+l0 cut 0.49s flow=tight nbad=0 pauses=0 | ودلوقتي@0.00 | الجزء@0.60 | اللي@0.96 | هيعجبِك:@1.10 | مخك@1.58 | بيذاكر@2.05 | وإنتي@2.65 | نايمة.@3.11
+l1 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أنام@0.34 | على@0.62 | الكتاب@0.76 | وخلاص؟@1.14
+l2 cut 0.15s flow=live nbad=0 pauses=0 | لأ@0.00 | لازم@0.23 | تذاكري@0.80 | الأول.@1.18
+l3 cut 0.19s flow=live nbad=0 pauses=0 | بس@0.00 | بالليل@0.28 | المخ@0.80 | بيعيد@1.32 | اللي@1.86 | حصل@2.13 | طول@2.39 | اليوم.@2.61
+l4 cut 0.67s flow=live nbad=0 pauses=0 | العلماء@0.00 | شافوا@0.53 | ده@0.89 | في@1.03 | الفيران@1.11 | نَفْس@1.59 | الخلايا@2.04 | بتشتغل@2.56 | تاني@3.12 | بنَفْس@3.50 | الترتيب.@3.76
+l5 cut 0.00s flow=live nbad=0 pauses=0 | وكإنه@0.00 | بيحفظ@0.56 | اللي@1.06 | اتعلمتيه@1.36 | في@2.04 | مكان@2.22 | أأمن.@2.58
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | السهر@0.23 | ليلة@0.57 | الامتحان@0.87 | غلط؟@1.35
+l7 cut 0.19s flow=live nbad=0 pauses=0 | غلط@0.00 | أوي@0.36 | اللي@0.64 | بينام@1.05 | بعد@1.25 | ما@1.45 | يذاكر،@1.57 | بيفتكر@1.99 | أكتر.@2.57
+l8 cut 0.69s flow=tight nbad=0 pauses=0 | وفي@0.00 | تجربة@0.22 | اللي@0.72 | ناموا@0.99 | لقوا@1.25 | حل@1.47 | لغز@1.77 | رياضة@2.15 | أكتر@2.61 | من@3.17 | ضعف@3.39 | اللي@3.85 | كانوا@4.15 | صاحيين.@4.41
+l9 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الحل@0.28 | ممكن@0.56 | ييجي@0.88 | وأنا@1.16 | نايمة؟!@1.38
+l10 cut 0.00s flow=live nbad=0 pauses=0 | المخ@0.00 | بيرتب@0.63 | الحاجات@1.13 | ويوصل@1.60 | بينها@2.10 | بطريقة@2.52 | جديدة.@3.12
