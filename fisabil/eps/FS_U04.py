@@ -8,7 +8,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Investigations")
 EP = dict(code="FS-U04", kind="معلومة", title="أعلى مبنى في الدنيا ٣٨٠٠ سنة! 🔺", hook="أعلى مبنى ٣٨٠٠ سنة",
           music=_m, credit=_c, lines=lines(
-    ("P", "الهرم ده فضل أعلى مبنى في الدنيا… تلات تلاف وتمنميت سنة!"),
+    ("P", "الهرم ده فضل أعلى مبنى في الدنيا… آلاف السنين!"),
     ("E", "ده العمارة اللي جنبنا وقعت بعد عشرين سنة!"),
 ))
 HEADER = "أعلى مبنى ٣٨٠٠ سنة!"
@@ -19,7 +19,7 @@ CAPTION = ("الهرم الأكبر فضل أعلى مبنى في الدنيا �
 PIN = "تفتكر المصريين رفعوا الحجر ده إزاي؟ الإجابة في فيلم الجمعة 🔺👇"
 BEATS = [
     dict(shot="scene", bg="sky", who="P", props=[P("1f3dc_fe0f", w=0, x=540, y=740, size=320, anim="grow")],
-         number=("٣٨٠٠ سنة", "تلات", 540, 380, 140), kick="أعلى"),
+         number=("٣٨٠٠ سنة", "آلاف", 540, 380, 140), kick="أعلى"),
     dict(shot="react", who="E", mood="shock", arms="up", bg="burst2", sticker=("وقعت بعد ٢٠ سنة!", "وقعت"),
          props=[P("1f3e2", w="العمارة", x=820, y=560, size=220, anim="shake")], end_sfx="boing"),
 ]

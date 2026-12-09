@@ -197,4 +197,9 @@ ERRORS = [
     ("2026-12-09", "B51 L5 (voice drift to 0.56x on «يا خبر», الحاجب il- dropped) and ultra U08 L0 (القمر MSA q / il- dropped at "
      "phrase start, بيلف vowels) failed every take", "reworded: «يا سلام… كده أحسن بكتير!», «ده القمر بيلف حوالين نَفْسُه… في "
      "نَفْس الوقت اللي بيلف فيه حوالين الأرض!» (a word before ال at phrase start, as in U03; his words)", "eps/FS_B51, U08"),
+    ("2026-12-09", "B35 L4 (للأوضة: ة said -at before اللي, A->U), B41 L2 again (فالبكتيريا), ultras U02 L1 (سانتي heard as "
+     "صمتي/سنتي) and U04 L0 (Whisper writes the spoken number as digits, وتمنميت unheard) failed every take", "reworded: "
+     "«مش بيمسحها… بس ارجعي الأوضة تاني، وهتفتكري على طول!», «فيه مَيَّة قليلة أوي… فأي بكتيريا بتموت عطشانة!», «أيوه… "
+     "الجاذبية بتكبس على الضهر طول اليوم!» (+١ سم stays on screen), «الهرم ده فضل أعلى مبنى في الدنيا… آلاف السنين!» "
+     "(٣٨٠٠ stays on screen and in the caption; no spoken compound numbers) (his words)", "eps/FS_B35, B41, U02, U04"),
 ]

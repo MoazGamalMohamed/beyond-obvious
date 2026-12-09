@@ -7,7 +7,7 @@ _m, _c = music("Carefree")
 EP = dict(code="FS-U02", kind="معلومة", title="إنت الصبح أطول منك بالليل! 📏", hook="الصبح أطول؟",
           music=_m, credit=_c, lines=lines(
     ("E", "أنا الصبح أطول؟!"),
-    ("P", "أيوه… بحوالي سانتي! الجاذبية بتكبس على الضهر طول اليوم."),
+    ("P", "أيوه… الجاذبية بتكبس على الضهر طول اليوم!"),
 ))
 HEADER = "إنت الصبح أطول!"
 TAIL = 1.6          # room for the 1.5 s follow nudge, then the loop back to frame 0
@@ -18,6 +18,6 @@ BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="up", sticker=("أطول؟!", "أطول"),
          props=[P("1f305", w=0, x=820, y=500, size=230, anim="pop"), P("1f4cf", w="الصبح", x=250, y=560, size=200, anim="grow")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f4cf", w=0, x=540, y=720, size=300, anim="grow")],
-         number=("+١ سم", "سانتي", 540, 380, 160), kick="بتكبس", end_sfx="boing"),
+         number=("+١ سم", "أيوه", 540, 380, 160), kick="بتكبس", end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
