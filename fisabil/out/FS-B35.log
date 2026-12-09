@@ -335,3 +335,48 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: أيوة كنت جاي أشرب ميا
       phones: a w a k u n t ə ɡ aɪ j a a s r ɔ b m a j a
 TOTAL dur 18.83 s | lines with vowel issues: 1 | worst whisper 0.104
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15314.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11619.24it/s]
+[4] P/Mohammed: مش بيمسحها… بس ارجعي الأوضة تاني، وهتفتكري على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38604.31it/s]
+     take 1: bad=1 [('اِرْجَعِي', ['extra vowel e', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=17.1
+     take 2: bad=1 [('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.102 unheard=[] lively=17.7
+     take 3: bad=3 [('مِش', ['dropped I']), ('بِيِمْسَحْهَا', ['dropped I*']), ('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.102 unheard=[] lively=16.0
+     take 4: bad=3 [('مِش', ['dropped I']), ('بِيِمْسَحْهَا', ['dropped I*']), ('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.102 unheard=[] lively=16.5
+     take 5: bad=3 [('مِش', ['dropped I']), ('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('عَلَى', ['A->O'])] whisper=0.000 unheard=[] lively=14.0
+     take 6: bad=4 [('مِش', ['dropped I']), ('بِيِمْسَحْهَا', ['extra vowel A where the script has a sukun']), ('اِرْجَعِي', ['extra vowel e', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('وِهَتِفْتِكْرِي', ['extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.210 unheard=['بيمسحها'] lively=14.5
+     take 7: bad=3 [('مِش', ['I->U (unclear)']), ('اِرْجَعِي', ['extra vowel e', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('عَلَى', ['A->O'])] whisper=0.042 unheard=[] lively=15.4
+     take 8: bad=1 [('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.102 unheard=[] lively=17.9
+   => BEST bad=1 [(3, 'اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.102 (8 takes)  <-- CHECK
+      say: مِش بِيِمْسَحْهَا، بس ارجعي الأُوضَة تاني، وهتفتكري على طُول!
+      heard: مش بيمسحها بس ارجعي القوضة تاني وهاتف تكري على طول
+      phones: m i ʒ b iː m s a x ɛ b a s i r ɡ eː h l oː d a t eː n i w h a t i f t ɪ k r eː a l a t uː l
+TOTAL dur 18.01 s | lines with vowel issues: 1 | worst whisper 0.102
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15214.72it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12089.45it/s]
+[4] P/Mohammed: مش بيمسحها… بس ارجعي الأوضة تاني، وهتفتكري على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53520.67it/s]
+     take 1: bad=2 [('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('عَلَى', ['A->O'])] whisper=0.000 unheard=[] lively=13.5
+     take 2: bad=2 [('اِرْجَعِي', ['extra vowel e', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('الأُوضَة', ['article l not said (ال dropped)'])] whisper=0.122 unheard=[] lively=15.2
+     take 3: bad=2 [('مِش', ['dropped I']), ('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.102 unheard=[] lively=18.5
+     take 4: bad=3 [('مِش', ['dropped I']), ('بِيِمْسَحْهَا', ['extra vowel E', 'extra vowel E where the script has a sukun']), ('اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=14.0
+     take 5: bad=3 [('بِيِمْسَحْهَا', ['extra vowel A']), ('اِرْجَعِي', ['extra vowel E']), ('الأُوضَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.9
+     take 6: bad=0 [] whisper=0.122 unheard=[] lively=14.5
+     take 7: bad=1 [('اِرْجَعِي', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=15.0
+     take 8: bad=1 [('اِرْجَعِي', ['extra vowel e'])] whisper=0.102 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.122 (8 takes)
+      say: مِش بِيِمْسَحْهَا، بَسّ ارجعي الأُوضَة تَانِي، وِهَتِفْتِكْرِي على طُول!
+      heard: مش بيمسحة بس أرجعي القوضة تاني وهاتف تكري على طول
+      phones: m ɪ ʃ b iː n s a x b ɛ s a r ɡ aɪ ə l oː d ɔ t eː n iː uː h ɛ d ɪ f t ɪ k l j a a l ɔ t uː l l
+TOTAL dur 18.11 s | lines with vowel issues: 0 | worst whisper 0.122
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29324.51it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | دخلت@0.00 | المطبخ@0.43 | ونسيت@0.90 | أنا@1.32 | جاية@1.32 | ليه!@1.70
+l1 cut 0.08s flow=live nbad=0 pauses=0 | متزعليش@0.11 | الباب@0.81 | هو@1.31 | اللي@1.53 | عملها!@1.73
+l2 cut 0.53s flow=live nbad=0 pauses=0 | لما@0.00 | بِتْعَدِّي@0.20 | من@0.62 | باب،@0.74 | المخ@1.06 | بيقفل@1.62 | المشهد@2.20 | اللي@2.62 | فات@2.80 | ويفتح@3.06 | صفحة@3.59 | جديدة.@3.89
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | الباب@0.36 | ده@0.66 | بيمسح@0.84 | الذاكرة؟!@1.24
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | مش@0.00 | بيمسحها@0.32 | بس@0.92 | ارجعي@1.24 | الأوضة@1.78 | تاني،@2.18 | وهتفتكري@3.02 | على@3.32 | طول!@3.50
+l5 cut 0.00s flow=live nbad=0 pauses=0 | أيوه!@0.00 | كنت@0.48 | جاية@0.84 | أشرب@1.10 | مَيَّة!@1.40
+[FS/FS-B35] 19.48s 1168 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B35/FS-B35.mp4
