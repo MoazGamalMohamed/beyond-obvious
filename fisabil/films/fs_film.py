@@ -323,11 +323,114 @@ def paint_ramp(ctx, s, t, sp):
         ctx.set_source_rgba(*RED, 0.9); ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         ctx.move_to(hx, hy - 120); ctx.line_to(hx, hy - 40); ctx.stroke()
         ctx.move_to(hx - 22, hy - 66); ctx.line_to(hx, hy - 40); ctx.line_to(hx + 22, hy - 66); ctx.stroke()
+    elif v == "sledge":                                              # block / statue on a wooden sledge, crews on ropes
+        wall = sp.get("style") == "wall"                             # the tomb painting: flat ochre figures on a plaster wall
+        if wall:
+            ctx.rectangle(0, 0, W, H); ctx.set_source_rgb(0.93, 0.85, 0.68); ctx.fill()
+            for yb in (70, 905):
+                ctx.rectangle(0, yb, W, 16); ctx.set_source_rgb(0.72, 0.33, 0.2); ctx.fill()
+                ctx.rectangle(0, yb + 22, W, 8); ctx.set_source_rgb(0.2, 0.45, 0.55); ctx.fill()
+        wk = 1.0 if sp.get("water") is True else (0.0 if not sp.get("water") else
+                                                   ease(prog(t, word_t(s, sp["water"]) - 0.1, word_t(s, sp["water"]) + 0.5)))
+        gy, sx = 840, 720
+        fig = (0.72, 0.33, 0.2) if wall else INK
+        speed = 40 + 50 * wk                                         # wet sand: the crew walks faster
+        if not wall:                                                 # pebbles slide past = the sledge is moving
+            for j in range(26):
+                x = (j * 97 + 37 * (j % 3) - speed * (t - s["start"])) % (W + 100) - 50
+                ctx.arc(x, gy + 18 + 26 * (j % 4), 4 + j % 3, 0, 2 * math.pi); ctx.set_source_rgba(*SAND_D, 0.9); ctx.fill()
+            if wk > 0:                                               # dark wet strip in front of the runners
+                ctx.rectangle(sx + 230, gy, 420 * wk, 14); ctx.set_source_rgba(0.55, 0.42, 0.25, 0.75 * wk); ctx.fill()
+        ctx.set_source_rgb(0.55, 0.36, 0.18)                         # the sledge: two runners with curled fronts
+        ctx.move_to(sx - 250, gy - 6); ctx.line_to(sx + 200, gy - 6); ctx.curve_to(sx + 250, gy - 6, sx + 260, gy - 40, sx + 230, gy - 52)
+        ctx.line_to(sx + 214, gy - 40); ctx.line_to(sx - 250, gy - 40); ctx.close_path(); ctx.fill_preserve()
+        ctx.set_source_rgb(*fig); ctx.set_line_width(4); ctx.stroke()
+        if sp.get("statue"):                                         # seated colossus in profile, facing the crew
+            col = (0.82, 0.74, 0.6) if not wall else (0.86, 0.6, 0.35)
+            bx, by = sx - 230, gy - 40
+            pts = [(0, 0), (0, -250), (30, -250), (30, -470), (55, -480), (45, -560), (70, -600), (150, -600), (165, -560),
+                   (150, -500), (140, -470), (160, -300), (310, -270), (320, -240), (300, -20), (340, -10), (340, 0)]
+            ctx.move_to(bx + pts[0][0], by + pts[0][1])
+            for x_, y_ in pts[1:]:
+                ctx.line_to(bx + x_, by + y_)
+            ctx.close_path(); ctx.set_source_rgb(*col); ctx.fill_preserve(); ctx.set_source_rgb(*fig); ctx.set_line_width(5); ctx.stroke()
+            ctx.arc(bx + 112, by - 528, 40, 0, 2 * math.pi); ctx.set_source_rgb(*mix(col, WHITE, 0.25)); ctx.fill_preserve()
+            ctx.set_source_rgb(*fig); ctx.set_line_width(4); ctx.stroke()
+            ctx.arc(bx + 130, by - 535, 6, 0, 2 * math.pi); ctx.fill()                      # eye
+            for k_ in range(4):                                       # stripes of the headdress
+                ctx.move_to(bx + 62 + 6 * k_, by - 590 + 30 * k_); ctx.line_to(bx + 76, by - 590 + 30 * k_ + 12); ctx.stroke()
+        else:
+            _block(ctx, sx - 20, gy - 40, 380, 230, (0.93, 0.76, 0.48))
+        n = sp.get("crew", 6)
+        rows = 2 if n > 8 else 1
+        per = (n + rows - 1) // rows
+        for r in range(rows):                                        # ropes from the sledge nose to the crew
+            ry = gy - 70 - 46 * r
+            ctx.move_to(sx + 230, gy - 46); ctx.line_to(sx + 330, ry); ctx.line_to(W - 60, ry - 20)
+            ctx.set_source_rgb(0.5, 0.36, 0.2); ctx.set_line_width(5); ctx.stroke()
+            for j in range(per):
+                x = sx + 380 + j * (W - 60 - sx - 420) / max(1, per - 1)
+                ph = (t - s["start"]) * (3.0 + 2.0 * wk) + j * 0.9 + r * 0.5
+                _puller(ctx, x, gy - 4 - 30 * r, 150 - 16 * r, ph, fig)
+        if wk > 0.02:                                                # the water man pours from a jar on the sledge nose
+            px, py = sx + 200, gy - 52
+            _puller(ctx, px, py, 140, 0.0, fig, lean=-0.15, pour=True)
+            ctx.set_source_rgba(0.25, 0.55, 0.95, 0.9 * wk)
+            for j in range(9):
+                f = ((t * 1.6 + j / 9.0) % 1.0)
+                ctx.arc(px + 70 + 60 * f, py - 120 + (gy - py + 120) * f * f, 6, 0, 2 * math.pi); ctx.fill()
+    elif v == "bars":                                                # pull force: dry vs wet sand
+        ctx.rectangle(0, 0, W, H); bg_studio(ctx, t)
+        vals = sp.get("bars", [("ناشف", 1.0, RED), ("مبلول", 0.5, (0.2, 0.75, 0.45))])
+        for j, (lb, val, col) in enumerate(vals):
+            y = 330 + j * 230
+            kk = ease(prog(t, s["start"] + 0.3 + 0.5 * j, s["start"] + 1.3 + 0.5 * j))
+            C.ar_draw(ctx, lb, 1560, y + 50, 72, WHITE, 8, INK)
+            ctx.rectangle(1400 - 1000 * val * kk, y, 1000 * val * kk, 100); ctx.set_source_rgb(*col); ctx.fill_preserve()
+            ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+    elif v == "compass":                                             # the base seen from above, sides facing N/S/E/W
+        ctx.rectangle(0, 0, W, H); ctx.set_source_rgb(*SAND); ctx.fill()
+        cx, cy, a = 960, 470, 250
+        rot = 0.25 * (1 - ease(prog(t, s["start"], s["start"] + 1.4))) if not sp.get("cont") else 0.0
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot)
+        for q, colr in enumerate([(0.95, 0.82, 0.55), (0.88, 0.72, 0.45), (0.8, 0.64, 0.38), (0.9, 0.77, 0.5)]):
+            ctx.move_to(0, 0); ang = q * math.pi / 2
+            ctx.line_to(a * math.cos(ang + math.pi / 4) * 1.414, a * math.sin(ang + math.pi / 4) * 1.414)
+            ctx.line_to(a * math.cos(ang + 3 * math.pi / 4) * 1.414, a * math.sin(ang + 3 * math.pi / 4) * 1.414)
+            ctx.close_path(); ctx.set_source_rgb(*colr); ctx.fill()
+        ctx.rectangle(-a, -a, 2 * a, 2 * a); ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+        ctx.restore()
+        if sp.get("cont"):                                           # the sides sit on the true lines: glow them
+            ctx.rectangle(cx - a, cy - a, 2 * a, 2 * a); ctx.set_source_rgba(*GOLD, 0.5 + 0.4 * math.sin(t * 5))
+            ctx.set_line_width(14); ctx.stroke()
+        ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgb(*RED)
+        for dx, dy in ((0, -1), (0, 1), (1, 0), (-1, 0)):            # dashed cardinal lines
+            ctx.set_dash([20, 14]); ctx.move_to(cx + dx * (a + 20), cy + dy * (a + 20)); ctx.line_to(cx + dx * (a + 150), cy + dy * (a + 150))
+            ctx.stroke()
+        ctx.set_dash([])
     for lb, w, x, y in sp.get("labels", []):                       # w None: already on screen (carried over)
         kk = 1.0 if w is None else back(prog(t, word_t(s, w) - 0.04, word_t(s, w) + 0.25))
         if kk > 0.03:
             C.ar_draw(ctx, lb, x, y, 70, WHITE, 8, INK, scale=kk)
     badge(ctx, s, t)
+
+
+def _puller(ctx, x, y, h, ph, col, lean=0.35, pour=False):
+    """a flat side-view worker (feet at y, height h) leaning into a rope; ph = walk phase."""
+    hx, hy = x + lean * h * 0.5, y - h
+    ctx.arc(hx, hy + h * 0.11, h * 0.11, 0, 2 * math.pi); ctx.set_source_rgb(*col); ctx.fill()
+    sx_, sy_ = hx - lean * h * 0.05, hy + h * 0.24
+    hip = (x, y - h * 0.45)
+    ctx.set_source_rgb(*col); ctx.set_line_width(max(4, h * 0.06)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(sx_, sy_); ctx.line_to(*hip); ctx.stroke()
+    sw = 0.35 * math.sin(ph * 2)
+    for sg in (1, -1):
+        ctx.move_to(*hip); ctx.line_to(hip[0] + sg * sw * h * 0.4, y); ctx.stroke()
+    if pour:
+        ctx.move_to(sx_, sy_ + 6); ctx.line_to(sx_ + h * 0.35, sy_ - h * 0.12); ctx.stroke()
+        ctx.arc(sx_ + h * 0.42, sy_ - h * 0.16, h * 0.1, 0, 2 * math.pi); ctx.set_source_rgb(0.7, 0.4, 0.22); ctx.fill()
+    else:
+        ctx.move_to(sx_, sy_ + 6); ctx.line_to(sx_ - h * 0.3, sy_ + h * 0.12); ctx.stroke()
 
 
 def lerp_(a, b, k):
