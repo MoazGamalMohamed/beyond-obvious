@@ -1,0 +1,188 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5870.91it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 409/527 [00:00<00:00, 4088.77it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5018.12it/s]
+[0] E/Mariam: الجمل بيخزن مَيَّة في السنام!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24295.87it/s]
+     take 1: bad=2 [('الجَمَل', ['article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped I'])] whisper=0.180 unheard=[] lively=15.1
+     take 2: bad=2 [('الجَمَل', ['A->U']), ('بِيْخَزِّن', ['dropped A*', 'dropped I', 'shadda not held (doubled consonant said single) (0.62 vs moaz 1.44)'])] whisper=0.000 unheard=[] lively=20.7
+     take 3: bad=3 [('الجَمَل', ['A->U', 'article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (1.16 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=18.6
+     take 4: bad=3 [('الجَمَل', ['A->U']), ('بِيْخَزِّن', ['dropped I', 'interdental th/dh (not Egyptian)']), ('مَيَّة', ['said light (1.18 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.3
+     take 5: bad=3 [('الجَمَل', ['A->U', 'article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped A*', 'dropped I']), ('مَيَّة', ['said light (1.18 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.4
+     take 6: bad=3 [('الجَمَل', ['A->U', 'article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (1.13 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.260 unheard=[] lively=13.4
+     take 7: bad=3 [('الجَمَل', ['A->U', 'article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (1.13 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=18.7
+     take 8: bad=3 [('الجَمَل', ['A->U']), ('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (1.16 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=11.8
+   => BEST bad=2 [(0, 'الجَمَل', ['A->U']), (1, 'بِيْخَزِّن', ['dropped A*', 'dropped I', 'shadda not held (doubled consonant said single) (0.62 vs moaz 1.44)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: الجمل بيخزن مية فِي السَّنَام!
+      heard: الجمل بيخزن مية في السنام
+      phones: i l ɡ u m a l b iː x z n m a j a f i s t a n eː m
+[1] P/Mohammed: السنام ده دهون… مش مَيَّة.
+     take 1: bad=0 [] whisper=0.048 unheard=[] lively=15.3
+     take 2: bad=1 [('السَّنَام', ['article il- not said (ال dropped)'])] whisper=0.048 unheard=[] lively=13.7
+     take 3: bad=1 [('السَّنَام', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['ميه'] lively=16.3
+     take 4: bad=2 [('السَّنَام', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.048 unheard=[] lively=15.2
+     take 5: bad=1 [('السَّنَام', ['article il- not said (ال dropped)'])] whisper=0.143 unheard=[] lively=11.9
+     take 6: bad=2 [('السَّنَام', ['article il- not said (ال dropped)']), ('مَيَّة', ['said light (0.99 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.579 unheard=[] lively=17.5
+     take 7: bad=2 [('السَّنَام', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.245 unheard=[] lively=12.4
+     take 8: bad=1 [('مَيَّة', ['said light (1.03 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.048 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: السَّنَام دَه دُهُون، مِش مية.
+      heard: السنم ده دهون مش مية
+      phones: i s e n ɛ m d a d ʁ uː n m i ʃ m a j
+[2] P/Mohammed: ممكن يشيل حوالي خمسة وتلاتين كيلو دهون.
+     take 1: bad=0 [] whisper=0.042 unheard=[] lively=12.7
+     take 2: bad=0 [] whisper=0.042 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.042 (2 takes)
+      say: مُمْكِن يِشِيل حَوَالِي خَمْسَة وِتَلَاتِين كِيلُو دُهُون.
+      heard: ممكن يشير حوالي 35 كيلو دهون
+      phones: m u m k e n j iː ʃ iː l h aʊ w e l i x a m s a w u t a l e t iː n k iː l u d u h uː n
+[3] P/Mohammed: ولما مبيلاقيش أكل… بيعيش عليها.
+     take 1: bad=1 [('مَبِيْلَاقِيش', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.071 unheard=[] lively=16.0
+     take 2: bad=1 [('بِيْعِيش', ['I->A (unclear)'])] whisper=0.071 unheard=[] lively=19.9
+     take 3: bad=1 [('بِيْعِيش', ['I->A (unclear)'])] whisper=0.071 unheard=[] lively=16.0
+     take 4: bad=0 [] whisper=0.218 unheard=[] lively=14.3
+     take 5: bad=1 [('مَبِيْلَاقِيش', ['I->J (vowel heard as consonant)'])] whisper=0.107 unheard=[] lively=15.5
+     take 6: bad=0 [] whisper=0.107 unheard=[] lively=20.6
+     take 7: bad=2 [('أَكْل', ['dropped A']), ('بِيْعِيش', ['I->A (unclear)'])] whisper=0.107 unheard=[] lively=15.3
+     take 8: bad=1 [('بِيْعِيش', ['I->A (unclear)'])] whisper=0.071 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.107 (8 takes)
+      say: وِلَمَّا مَبِيْلَاءِيش أَكْل، بِيْعِيش عَلِيهَا.
+      heard: ولما ما بيلاقيش أكل بعيش عليها
+      phones: w i l a m a m a b i l a ʔ i ʃ ʔ a k b ʔ i ʃ h aː l iː h
+[4] E/Mariam: طب بيستحمل العطش إزاي؟
+     take 1: bad=1 [('العَطَش', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.0
+     take 2: bad=2 [('العَطَش', ['dropped A*']), ('voice', ["voice drift 0.17-0.75 s at 134 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=22.3
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=24.2
+     take 4: bad=0 [] whisper=0.048 unheard=[] lively=16.9
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: طب بيستحمل العَطَش إزاي؟
+      heard: طب بيستحمل العطش ازاي؟
+      phones: t ɔ b iː s t a ħ m i l e l a t ɔ ʃ i z z e j
+[5] P/Mohammed: جسمه بيحافظ على كل نقطة مَيَّة.
+     take 1: bad=2 [('بِيْحَافِظ', ['said light (1.26 x plain a, needs <= 0.92): heavy letter not heard']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=1 [('بِيْحَافِظ', ['said light (1.83 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.4
+     take 3: bad=2 [('بِيْحَافِظ', ['said light (1.01 x plain a, needs <= 0.92): heavy letter not heard']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.3
+     take 4: bad=3 [('كُلّ', ['extra vowel U']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'extra vowel O']), ('مَيَّة', ['said light (0.91 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.4
+     take 5: bad=2 [('نُقْطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'extra vowel O']), ('مَيَّة', ['said light (1.11 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=2 [('نُقْطِت', ['MSA q (Egyptian says a glottal stop)', 'I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['said light (0.96 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.9
+     take 7: bad=2 [('كُلّ', ['extra vowel U']), ('مَيَّة', ['said light (0.93 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.5
+     take 8: bad=3 [('بِيْحَافِظ', ['said light (1.18 x plain a, needs <= 0.92): heavy letter not heard']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['said light (1.11 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.037 unheard=[] lively=21.9
+   => BEST bad=1 [(1, 'بِيْحَافِظ', ['said light (1.83 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: جِسْمُه بيحافظ عَلَى كل نُقْطِت مية.
+      heard: جسمه بيحافظ على كل نقطة مية
+      phones: ɡ ɪ s m uː b iː h aʊ f ə z a l a k ʊ l l ə n oː t ə t m a ə
+[6] P/Mohammed: ولما يلاقي مَيَّة… ممكن يشرب حوالي مِيت لتر في عشر دقايق!
+     take 1: bad=2 [('يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('دَقَايِق', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.0
+     take 2: bad=3 [('مَيَّة', ['said light (1.08 x plain a, needs <= 0.85): heavy letter not heard']), ('يِشْرَب', ['extra vowel O']), ('لِتْر', ['dropped I', 'extra vowel O'])] whisper=0.000 unheard=[] lively=17.8
+     take 3: bad=4 [('يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('يِشْرَب', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('مِيت', ['extra vowel A']), ('فِي', ['I->A'])] whisper=0.000 unheard=[] lively=13.9
+     take 4: bad=3 [('مَيَّة', ['said light (1.00 x plain a, needs <= 0.85): heavy letter not heard']), ('يِشْرَب', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('لِتْر', ['I->Y (unclear)'])] whisper=0.028 unheard=[] lively=13.9
+     take 5: bad=2 [('يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('لِتْر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=12.6
+     take 6: bad=4 [('مَيَّة', ['said light (1.04 x plain a, needs <= 0.85): heavy letter not heard']), ('مُمْكِن', ['I->A (unclear)', 'extra vowel U where the script has a sukun']), ('لِتْر', ['dropped I']), ('فِي', ['I->A'])] whisper=0.000 unheard=[] lively=13.0
+     take 7: bad=3 [('يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['said light (1.09 x plain a, needs <= 0.85): heavy letter not heard']), ('مُمْكِن', ['extra vowel U where the script has a sukun'])] whisper=0.000 unheard=[] lively=14.3
+     take 8: bad=2 [('يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['said light (0.88 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.8
+   => BEST bad=2 [(1, 'يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']), (10, 'دَقَايِق', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِلَمَّا يِلَاقِي مية، مُمْكِن يِشْرَب حَوَالِي مِيت لِتْر فِي عَشَر دَقَايِق!
+      heard: ولما يلاقي مية ممكن يشرب حوالي 100 لتر في 10 دقائق
+      phones: w i l a m m a l ɔ q i m a j m u m k i n j e ʃ l a p ħ a w ɛ l i m iː t l i t r f i j a ʃ ɔ r d a q ɔ j a q
+[7] P/Mohammed: والجمل ممكن يخسر حوالي ربع مَيَّة جسمه… ويفضل ماشي.
+     take 1: bad=1 [('مَيِّت', ['construct: final t not said'])] whisper=0.000 unheard=[] lively=11.1
+     take 2: bad=1 [('مَيِّت', ['construct: final t not said'])] whisper=0.000 unheard=[] lively=11.0
+     take 3: bad=3 [('وِالجَمَل', ['extra vowel e']), ('مَيِّت', ['said light (1.17 x plain a, needs <= 0.85): heavy letter not heard']), ('وِيِفْضَل', ['I->U (unclear)'])] whisper=0.022 unheard=[] lively=11.9
+     take 4: bad=3 [('وِالجَمَل', ['A->O', 'dropped A']), ('حَوَالِي', ['I->U']), ('مَيِّت', ['said light (1.19 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.111 unheard=[] lively=12.9
+     take 5: bad=1 [('مَيِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said', 'said light (1.03 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=1 [('مَيِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said'])] whisper=0.000 unheard=[] lively=15.2
+     take 7: bad=2 [('مَيِّت', ['said light (1.17 x plain a, needs <= 0.85): heavy letter not heard']), ('جِسْمُه', ['U->W (vowel heard as consonant)'])] whisper=0.022 unheard=[] lively=13.1
+     take 8: bad=1 [('مَيِّت', ['construct: final t not said', 'said light (1.06 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.067 unheard=[] lively=13.3
+   => BEST bad=1 [(5, 'مَيِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِالجَمَل مُمْكِن يخسر حوالي ربع ميه جسمه، ويفضل ماشي.
+      heard: والجمل ممكن يخسر حوالي ربع مية جسمه ويفضل ماشي
+      phones: w u ɡ a m ɛ l m u m k i n j i x s a r ħ a w a l i r oː b a m ɔ j a ɡ i s m u w ɵ j v d a l m e ʃ
+[8] P/Mohammed: والإنسان لو خسر أقل من كده بكتير… يبقى في خطر.
+     take 1: bad=3 [('خِسِر', ['dropped I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.4
+     take 2: bad=2 [('خِسِر', ['I->O (unclear)']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.047 unheard=[] lively=16.0
+     take 3: bad=2 [('خِسِر', ['I->A (unclear)', 'I->A (unclear)']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.023 unheard=[] lively=23.9
+     take 4: bad=2 [('خِسِر', ['I->A (unclear)', 'dropped I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.047 unheard=[] lively=14.7
+     take 5: bad=3 [('خِسِر', ['I->O (unclear)', 'I->A (unclear)']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('كِدَه', ['A->U'])] whisper=0.023 unheard=[] lively=15.3
+     take 6: bad=2 [('خِسِر', ['I->U (unclear)', 'dropped I']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.023 unheard=[] lively=17.3
+     take 7: bad=2 [('خِسِر', ['I->O (unclear)', 'I->O (unclear)']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.023 unheard=[] lively=15.1
+     take 8: bad=4 [('خِسِر', ['I->A (unclear)', 'I->O (unclear)']), ('أَقَلّ', ['MSA q (Egyptian says a glottal stop)']), ('مِن', ['dropped I']), ('كِدَه', ['I->E'])] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=2 [(2, 'خِسِر', ['I->A (unclear)', 'I->A (unclear)']), (3, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.023 (8 takes)  <-- CHECK
+      say: وِالإِنْسَان لو خسر أَقَلّ من كِدَه بِكْتِير، يبقى فِي خَطَر.
+      heard: والإنسان لو خسر أقل من كده بكتير يبقى فيه خطر
+      phones: w u l ʔ i n s e n l aʊ x a s a r a q a l l a m i n k e d a h o b i k t iː r i b a f iː x a t a r
+[9] P/Mohammed: وكور دمه الحمرا شكلها بيضاوي… فمبتتفرقعش لما يشرب فجأة.
+     take 1: bad=1 [('وِكُوَر', ['dropped U'])] whisper=0.210 unheard=['وكور'] lively=13.0
+     take 2: bad=1 [('وِكُوَر', ['dropped A*'])] whisper=0.101 unheard=[] lively=16.3
+     take 3: bad=1 [('وِكُوَر', ['dropped A*'])] whisper=0.101 unheard=[] lively=15.0
+     take 4: bad=2 [('وِكُوَر', ['dropped A*']), ('بِيضَاوِي', ['said light (1.11 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.120 unheard=[] lively=14.4
+     take 5: bad=2 [('وِكُوَر', ['dropped A*']), ('فَمَبِتِتْفَرْقَعْش', ['A->U', 'I->U (unclear)'])] whisper=0.201 unheard=[] lively=17.4
+     take 6: bad=1 [('وِكُوَر', ['dropped A*'])] whisper=0.081 unheard=[] lively=14.9
+     take 7: bad=2 [('وِكُوَر', ['dropped A*']), ('الحَمْرَا', ['extra vowel U', 'extra vowel U where the script has a sukun'])] whisper=0.120 unheard=[] lively=14.9
+     take 8: bad=3 [('وِكُوَر', ['dropped A*']), ('فَمَبِتِتْفَرْقَعْش', ['I->U (unclear)']), ('لَمَّا', ['A->U'])] whisper=0.139 unheard=[] lively=15.5
+   => BEST bad=1 [(0, 'وِكُوَر', ['dropped A*'])] whisper=0.101 (8 takes)  <-- CHECK
+      say: وكور دَمُّه الحَمْرَا شَكْلَهَا بِيضَاوِي، فَمَبِتِتْفَرْقَعْش لَمَّا يِشْرَب فَجْأَة.
+      heard: وكور دمه الحمرة شكلها بيضاوي فما بتتفرقعش لما يشرب فجأة
+      phones: w uː k uː r d a m ʊ l h a m r ɔ ʃ a k l ɛ h a b i d oː w i f ɛ m ɛ b i t i t f a r a ʃ l ɛ m m ɛ j e ʃ r ɔ p f ɛ ɡ ɛ
+[10] P/Mohammed: وحتى مناخيره… بترجع جزء من المَيَّة اللي في نَفَسه.
+     take 1: bad=3 [('بِتْرَجَّع', ['I->A (unclear)']), ('جُزْء', ['extra vowel I']), ('المَيَّة', ['dropped A*', 'extra vowel A', 'said light (1.20 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.023 unheard=[] lively=14.1
+     take 2: bad=3 [('بِتْرَجَّع', ['dropped A*', 'extra vowel e', 'shadda not held (doubled consonant said single) (0.55 vs moaz 1.5)']), ('جُزْء', ['extra vowel I']), ('المَيَّة', ['dropped A*', 'said light (1.20 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=11.4
+     take 3: bad=3 [('بِتْرَجَّع', ['dropped A*', 'extra vowel e', 'shadda not held (doubled consonant said single) (0.56 vs moaz 1.5)']), ('جُزْء', ['extra vowel I']), ('المَيَّة', ['extra vowel A', 'said light (1.00 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.210 unheard=['نفسه'] lively=14.6
+     take 4: bad=4 [('بِتْرَجَّع', ['dropped A*', 'extra vowel e']), ('جُزْء', ['extra vowel e']), ('المَيَّة', ['said light (1.00 x plain a, needs <= 0.85): heavy letter not heard']), ('نَفَسُه', ['dropped A'])] whisper=0.130 unheard=[] lively=13.4
+     take 5: bad=4 [('مَنَاخِيرُه', ['dropped A*', 'dropped A*']), ('بِتْرَجَّع', ['dropped A*', 'extra vowel e', 'shadda not held (doubled consonant said single) (0.59 vs moaz 1.5)']), ('جُزْء', ['extra vowel I']), ('المَيَّة', ['said light (1.13 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.023 unheard=[] lively=12.4
+     take 6: bad=3 [('مَنَاخِيرُه', ['dropped A*']), ('جُزْء', ['extra vowel I']), ('المَيَّة', ['dropped A*', 'said light (1.29 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.023 unheard=[] lively=12.9
+     take 7: bad=3 [('بِتْرَجَّع', ['I->A (unclear)']), ('جُزْء', ['extra vowel I']), ('المَيَّة', ['said light (1.07 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.023 unheard=[] lively=13.6
+     take 8: bad=1 [('المَيَّة', ['said light (1.01 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.047 unheard=[] lively=12.8
+   => BEST bad=1 [(5, 'المَيَّة', ['said light (1.01 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.047 (8 takes)  <-- CHECK
+      say: وِحَتَّى مناخيره، بِتْرَجَّع جُزْء مِن المَيَّة اللِّي فِي نَفَسُه.
+      heard: وحتى مناخيره بترجع جزء من المياه الليه في نفسه
+      phones: w ħ a t e m e n e x iː r u b e t r a ɡ aː ɡ u z m i n e l m aɪ j e l l iː f iː n e f a s u
+[11] E/Mariam: يعني بيشرب نَفَسه؟!
+     take 1: bad=1 [('نَفَسُه', ['dropped U'])] whisper=0.000 unheard=[] lively=18.6
+     take 2: bad=2 [('بِيِشْرَب', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('نَفَسُه', ['dropped A'])] whisper=0.000 unheard=[] lively=20.8
+     take 3: bad=1 [('نَفَسُه', ['dropped A'])] whisper=0.000 unheard=[] lively=20.8
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=17.7
+     take 5: bad=1 [('نَفَسُه', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=18.3
+     take 6: bad=1 [('نَفَسُه', ['dropped A'])] whisper=0.000 unheard=[] lively=20.7
+     take 7: bad=1 [('نَفَسُه', ['extra vowel A'])] whisper=0.067 unheard=[] lively=16.5
+     take 8: bad=1 [('نَفَسُه', ['dropped A'])] whisper=0.000 unheard=[] lively=15.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يعني بيشرب نَفَسُه؟
+      heard: يعني بيشرب نفسه
+      phones: j aː n i b i ʃ o b n a f a s u
+[12] E/Mariam: مِيت لتر؟! ده أنا بشرب كوباية وأتعب!
+     take 1: bad=4 [('دَه', ['dropped A']), ('بَشْرَب', ['dropped A*']), ('وِأَتْعَب', ['dropped A']), ('voice', ["voice drift 0.17-0.41 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.281 unheard=['ميت', 'لتر'] lively=15.3
+     take 2: bad=2 [('مِيت', ['extra vowel A']), ('كُبَّايَة', ['A->O'])] whisper=0.125 unheard=[] lively=15.4
+     take 3: bad=1 [('كُبَّايَة', ['U->I (unclear)'])] whisper=0.207 unheard=[] lively=24.7
+     take 4: bad=1 [('كُبَّايَة', ['A->O'])] whisper=0.036 unheard=[] lively=15.0
+     take 5: bad=0 [] whisper=0.036 unheard=[] lively=15.0
+     take 6: bad=2 [('كُبَّايَة', ['U->I (unclear)']), ('voice', ["voice drift 0.18-0.48 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.281 unheard=['ميت', 'لتر'] lively=22.1
+     take 7: bad=1 [('voice', ["voice drift 0.16-0.44 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.281 unheard=['ميت', 'لتر'] lively=27.8
+     take 8: bad=2 [('دَه', ['dropped A']), ('voice', ["voice drift 0.20-0.48 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.412 unheard=['ميت', 'لتر'] lively=27.9
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: مِيت لِتْر؟ ده أَنَا بَشْرَب كباية وِأَتْعَب!
+      heard: 100 لتر ده أنا بشرب كباية وأتعب
+      phones: m iː t l ə t r d ɛ ɛ n a b ɔ s r a p k ə b eː oː a t a b
+TOTAL dur 38.45 s | lines with vowel issues: 7 | worst whisper 0.107
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5117.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 433/527 [00:00<00:00, 4328.28it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5062.10it/s]
+[0] E/Mariam: الجمل بيخزن مَيَّة في السنام!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16171.84it/s]
+     take 1: bad=2 [('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (0.85 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.080 unheard=[] lively=17.4
+     take 2: bad=2 [('الجَمَل', ['article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped A*', 'dropped I'])] whisper=0.000 unheard=[] lively=19.4
+     take 3: bad=3 [('الجَمَل', ['extra vowel A']), ('بِيْخَزِّن', ['dropped A*']), ('مَيَّة', ['said light (0.97 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.080 unheard=[] lively=16.8
+     take 4: bad=2 [('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (1.20 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.7
+     take 5: bad=3 [('الجَمَل', ['A->U']), ('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (1.13 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.040 unheard=[] lively=19.3
+     take 6: bad=3 [('الجَمَل', ['A->U', 'article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped A*']), ('مَيَّة', ['said light (1.03 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.040 unheard=[] lively=18.6
+     take 7: bad=2 [('الجَمَل', ['A->U']), ('مَيَّة', ['said light (1.21 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=20.4
+     take 8: bad=1 [('voice', ["voice drift 1.58-1.86 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.040 unheard=[] lively=18.5
+   => BEST bad=1 [(-1, 'voice', ["voice drift 1.58-1.86 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.04 (8 takes)  <-- CHECK
+      say: الجَمَل بِيْخَزِّن مية في السَّنَام!
+      heard: الجمل بيخزن ميا في السنام
+      phones: i l ɡ a m a l b i ħ a z z i n m a j a f s a n iː m
+[5] P/Mohammed: جسمه بيحافظ على كل نقطة مَيَّة.
+     take 1: bad=2 [('بِيْحَافِظ', ['said light (1.78 x plain a, needs <= 0.92): heavy letter not heard']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.3
+     take 2: bad=2 [('كُلّ', ['extra vowel U']), ('نُقْطِت', ['I->O (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=13.0
+     take 3: bad=3 [('كُلّ', ['extra vowel U']), ('نُقْطِت', ['MSA q (Egyptian says a glottal stop)']), ('مَيَّة', ['said light (0.90 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.3
+     take 4: bad=2 [('بِيْحَافِظ', ['said light (1.21 x plain a, needs <= 0.92): heavy letter not heard']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=14.6
+     take 5: bad=4 [('بِيْحَافِظ', ['said light (1.79 x plain a, needs <= 0.92): heavy letter not heard']), ('كُلّ', ['extra vowel U']), ('نُقْطِت', ['I->U (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['said light (0.95 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.9
+     take 6: bad=3 [('بِيْحَافِظ', ['said light (1.31 x plain a, needs <= 0.92): heavy letter not heard']), ('نُقْطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَيَّة', ['said light (0.92 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.4
