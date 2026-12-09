@@ -1,28 +1,18 @@
 [FS-U02] check OK (2 lines)
-  $ fisabil_vo.py FS-U02 8
-   line 0 E: vowels OK | words 0.0 | lively 25.4 | 1.64s
-   line 1 P: vowels OK | words 0.21 | lively 15.5 | 4.7s
-[FS-U02] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-U02 8 1
-   line 0 E: vowels OK | words 0.0 | lively 25.4 | 1.64s
-   line 1 P: vowels [[6, 'الضُّهْر', ['U->A (unclear)']]] | words 0.038 | lively 17.8 | 4.72s
-[FS-U02] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-U02 8 1
-   line 0 E: vowels OK | words 0.0 | lively 25.4 | 1.64s
-   line 1 P: vowels OK | words 0.058 | lively 15.5 | 4.64s
-  $ fs_words.py FS-U02
-[FS-U02] lines [1] fail on the shipped (trimmed) audio -> new takes
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39573.31it/s]
+   rescore line 1 words: 0.21 -> 0.101
+   line 1: not heard ['سانتي']
+[FS-U02] re-voicing only lines [1]
   $ fisabil_vo.py FS-U02 8 1
    line 0 E: vowels OK | words 0.0 | lively 25.4 | 1.46s
-   line 1 P: vowels OK | words 0.21 | lively 14.2 | 4.72s
+   line 1 P: vowels [[0, 'أَيْوَه', ['dropped A']]] | words 0.038 | lively 16.1 | 4.69s
 [FS-U02] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-U02 8 1
    line 0 E: vowels OK | words 0.0 | lively 25.4 | 1.46s
-   line 1 P: vowels OK | words 0.21 | lively 18.3 | 4.41s
+   line 1 P: vowels OK | words 0.21 | lively 12.4 | 4.72s
 [FS-U02] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-U02 8 1
    line 0 E: vowels OK | words 0.0 | lively 25.4 | 1.46s
-   line 1 P: vowels OK | words 0.21 | lively 15.7 | 4.71s
+   line 1 P: vowels [[6, 'الضُّهْر', ['U->A (unclear)']]] | words 0.21 | lively 16.7 | 4.67s
 [FS-U02] lines [1] not clean yet -> stop
-  $ fs_words.py FS-U02
 [FS-U02] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-U02 fix

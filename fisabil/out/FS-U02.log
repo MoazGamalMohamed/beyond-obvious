@@ -119,3 +119,57 @@ TOTAL dur 6.17 s | lines with vowel issues: 0 | worst whisper 0.21
 Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47178.27it/s]
 l0 cut 0.00s flow=tight nbad=0 pauses=0 | أنا@0.00 | الصبح@0.17 | أطول؟!@0.71
 l1 cut 0.54s flow=protect_live nbad=0 pauses=0 | أيوه@0.00 | بحوالي@0.36 | سانتي!@0.96 | الجاذبية@1.36 | بتكبس@2.22 | على@2.72 | الضهر@2.90 | طول@3.24 | اليوم.@3.46
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8425.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7309.95it/s]
+[1] P/Mohammed: أيوه… بحوالي سانتي! الجاذبية بتكبس على الضهر طول اليوم.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23801.29it/s]
+     take 1: bad=1 [('الضُّهْر', ['extra vowel O'])] whisper=0.210 unheard=['ايوه'] lively=14.5
+     take 2: bad=2 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['U->A (unclear)'])] whisper=0.210 unheard=['ايوه'] lively=14.9
+     take 3: bad=1 [('الضُّهْر', ['extra vowel O'])] whisper=0.058 unheard=[] lively=15.3
+     take 4: bad=1 [('الضُّهْر', ['U->A (unclear)'])] whisper=0.210 unheard=['ايوه'] lively=16.6
+     take 5: bad=2 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['extra vowel A'])] whisper=0.210 unheard=['ايوه'] lively=14.9
+     take 6: bad=1 [('أَيْوَه', ['dropped A'])] whisper=0.038 unheard=[] lively=16.1
+     take 7: bad=4 [('أَيْوَه', ['dropped A']), ('بِحَوَالِي', ['I->A (unclear)']), ('صَانْتِي', ['A->U']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['ايوه'] lively=13.5
+     take 8: bad=2 [('أَيْوَه', ['dropped A']), ('بِحَوَالِي', ['I->A (unclear)'])] whisper=0.240 unheard=['ايوه', 'سانتي'] lively=16.5
+   => BEST bad=1 [(0, 'أَيْوَه', ['dropped A'])] whisper=0.038 (8 takes)  <-- CHECK
+      say: أَيْوَه، بحوالي صَانْتِي! الجَاذْبِيَّة بِتِكْبِس عَلَى الضهر طُول اليُوم.
+      heard: أيوة بحوالي سنتي الجذبية بتكبس على الظهر طول اليوم
+      phones: a j u b h a w e l i s o n t i e l ɡ a z b e a b i t i k b i s a l ɔ d o h l t u l i l j uː m
+TOTAL dur 6.15 s | lines with vowel issues: 1 | worst whisper 0.038
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9081.91it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7181.82it/s]
+[1] P/Mohammed: أيوه… بحوالي سانتي! الجاذبية بتكبس على الضهر طول اليوم.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37602.76it/s]
+     take 1: bad=1 [('الضُّهْر', ['extra vowel O'])] whisper=0.058 unheard=[] lively=14.1
+     take 2: bad=1 [('الضُّهْر', ['U->A (unclear)'])] whisper=0.210 unheard=['ايوه'] lively=13.7
+     take 3: bad=2 [('أَيْوَه', ['dropped A']), ('صَانْتِي', ['said light (0.95 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.210 unheard=['ايوه'] lively=18.0
+     take 4: bad=2 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['extra vowel A'])] whisper=0.210 unheard=['ايوه'] lively=17.3
+     take 5: bad=2 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['U->A (unclear)'])] whisper=0.210 unheard=['ايوه'] lively=15.6
+     take 6: bad=2 [('أَيْوَه', ['dropped A']), ('اليُوم', ['extra vowel U'])] whisper=0.019 unheard=[] lively=16.9
+     take 7: bad=2 [('أَيْوَه', ['dropped A']), ('اليُوم', ['extra vowel I'])] whisper=0.210 unheard=['ايوه'] lively=13.5
+     take 8: bad=0 [] whisper=0.210 unheard=['سانتي'] lively=12.4
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: أَيْوَه، بحوالي صانتي! الجاذبية بِتِكْبِس على الضُّهْر طول اليُوم.
+      heard: أيوة بحوالي أصمتي الجاذبية بتجبس على الظهر طول اليوم
+      phones: a j a b e ħ a w e l i a s a n t i i l ɡ a z i b eː j a b i t i ɡ b e s aː l a d uː h r t uː l i l j uː m
+TOTAL dur 6.18 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8079.37it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7151.52it/s]
+[1] P/Mohammed: أيوه… بحوالي سانتي! الجاذبية بتكبس على الضهر طول اليوم.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27182.87it/s]
+     take 1: bad=3 [('أَيْوَه', ['dropped A']), ('صَانْتِي', ['A->U']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['ايوه'] lively=16.8
+     take 2: bad=4 [('أَيْوَه', ['dropped A']), ('بِحَوَالِي', ['dropped A']), ('صَانْتِي', ['said light (0.88 x plain a, needs <= 0.85): heavy letter not heard']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['ايوه'] lively=17.9
+     take 3: bad=3 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['extra vowel O']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['ايوه'] lively=15.4
+     take 4: bad=2 [('صَانْتِي', ['said light (1.17 x plain a, needs <= 0.85): heavy letter not heard']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.038 unheard=[] lively=15.2
+     take 5: bad=1 [('الضُّهْر', ['U->A (unclear)'])] whisper=0.210 unheard=['سانتي'] lively=16.7
+     take 6: bad=1 [('الضُّهْر', ['extra vowel A'])] whisper=0.210 unheard=['سانتي'] lively=16.7
+     take 7: bad=3 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['extra vowel A']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.278 unheard=['ايوه', 'سانتي'] lively=17.8
+     take 8: bad=3 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['extra vowel O']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['ايوه'] lively=16.8
+   => BEST bad=1 [(6, 'الضُّهْر', ['U->A (unclear)'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: أَيْوَه، بحوالي صانتي! الجَاذْبِيَّة بِتِكْبِس على الضهر طُول اليُوم.
+      heard: أيوة بحوالي صمتي الجذبية بتجبس على الظهر طول اليوم
+      phones: aɪ w a b ħ a w ɛ l i s ɑ̃ t i e ɡ a z b iː j a b i t i ɡ b i s a n a d a h r t uː l e l j uː m
+TOTAL dur 6.13 s | lines with vowel issues: 1 | worst whisper 0.21
