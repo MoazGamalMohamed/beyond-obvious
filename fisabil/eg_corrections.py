@@ -295,4 +295,9 @@ ERRORS = [
      "A56 «الفضا برد أوي… بس فيه مكان على الأرض برد أكتر منه!», F0201 «زي المسلسل؟» + «عشان كده بحلم أحلى أحلام الصبح!». "
      "Rule: a line that fails 3 rounds on DIFFERENT words is too long; cut it rather than swap one word.",
      "eps/FS_A23 A41 A42 A39 A53 A56, films/FS_F02 (c1)"),
+    ("2026-12-09", "film 1 chunks failing 3 rounds on long lines: F0104 c4 L4 (قدها/بيبقى MSA q, a male-voice window), "
+     "F0106 c6 L5 (علاج dropped i), c6 L11 (فييجوا soft ج, المَيَّة light)",
+     "shorter, words from moaz's reading: «لأ… شوية مَيَّة بس بتمسك الرمل في بعضه.», «وكتير… وكان فيه دكتور للعمال.», "
+     "«وفي الفيضان… كانوا شغالين في الهرم.»",
+     "films/FS_F01 (c4, c6)"),
 ]
