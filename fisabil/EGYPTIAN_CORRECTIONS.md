@@ -168,9 +168,9 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
 
-## Construct state (iḍāfa): 50 pairs said with -it, 129 pairs kept -a
+## Construct state (iḍāfa): 64 pairs said with -it, 181 pairs kept -a
 
-Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حياة أجدادنا، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، سرعة النور، سرعة ضوافرك، سكة الدم، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية سنة، مية كيلو، ناحية الشرق، نقطة مية، وربعمية كيلو
+Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بتاعة المخ، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حرارة جسمك، حياة أجدادنا، خريطة اللسان، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة دخان، زحافة خشب، ساعة ما، سرعة النور، سرعة ضوافرك، سكة الدم، سنة ألف، سنة ألفين، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، عيلة ملوك، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، قماشة الماتادور، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية جسمه، مية سنة، مية كيلو، ناحية الشرق، نقطة مية، وربعمية كيلو، وردية ليل، وسنة ألفين
 
 ## Heavy letters
 
@@ -183,19 +183,26 @@ When the check rejects a word, real native speakers saying the same word are run
 | Word | Target | Natives heard | Same as natives (waived) |
 |---|---|---|---|
 
-## Reviewed differences from the native corpus (80 words kept on purpose)
+## Reviewed differences from the native corpus (107 words kept on purpose)
 
 | Word | Why ours stays |
 |---|---|
+| أأمن | aʔman = safer, not aʔammin |
+| أحس | aḥass = more sensitive, not aḥiss |
 | أربعين | Cairene arbiʕīn |
 | أشد | ʔašidd = I pull (A41) |
+| إننا | Egyptian innina |
+| اتبنت | Egyptian -it |
 | استني | fem. imperative istanni |
+| اسمك | fem. -ik |
 | اشمعنى | išmiʕna |
 | الدقيقة | Cairene id-diʔīʔa |
 | الزهرة | Venus (iz-zuhara) |
 | الصدفة | shell (iṣ-ṣadafa, B30) |
 | الضعف | iḍ-ḍiʕf = double |
 | المية | AMBIG water/percent |
+| بإيدين | dual -ēn (house style ين) |
+| بتاعة | final -a; construct decided in eg_context |
 | بتترسم | Egyptian bititrisim |
 | بتتقطع | form itʔaṭaʕ |
 | بتتكسر | Egyptian bititkisir |
@@ -208,11 +215,17 @@ When the check rejects a word, real native speakers saying the same word are run
 | بقك | fem. -ik |
 | بقي | my mouth (buʔʔi) |
 | بقيت | biʔīt |
+| بنفسك | fem. -ik |
+| بنفسهم | binafsuhum (also said) |
+| بيتحرق | Egyptian biyitḥiriʔ |
 | بيتعدي | Egyptian biyitʕiddi |
+| بيخلص | intransitive biyixlaṣ (it ends) |
 | بيعلى | yiʕla rises (not yiʕalli) |
 | بيقفل | biyʔaffil |
+| بيقولك | fem. -ik (P talks to E) |
 | بيوصلك | fem. -ik |
 | تجربة | Cairene tagruba |
+| تصحي | fem. tiṣḥi (P talks to E) |
 | تقرب | tiʔrab = approach (B41) |
 | تقيلة | tiʔīla |
 | تكون | tikūn |
@@ -220,6 +233,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | جنيه | Cairene ginēh |
 | جيبك | fem. -ik |
 | حر | ḥarr = heat (not ḥurr free) |
+| حصلت | Egyptian -it |
 | خلص | Egyptian xiliṣ |
 | دايناصور | dināṣōr |
 | دخلت | Egyptian fem. past -it (daxalit) |
@@ -227,6 +241,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | ديناصور | dināṣōr |
 | رجعت | Cairene rigʕit |
 | رجلك | fem. -ik |
+| زبالة | final -a (tagger writes ـه) |
 | سنته | his year |
 | شعرة | a hair (not his hair) |
 | طلعت | Egyptian ṭilʕit |
@@ -235,32 +250,44 @@ When the check rejects a word, real native speakers saying the same word are run
 | عمرك | fem. -ik |
 | عملت | Egyptian -it |
 | عندك | fem. form (P talks to E) |
+| عيلة | final -a; construct decided in eg_context |
 | غيرت | Egyptian -it |
 | فلوس | Cairene filūs |
+| فهمها | Egyptian fihimha |
 | قريب | Cairene ʔurayyib |
 | قريبة | Cairene ʔurayyiba |
 | قريبه | ʔarību = his relative (A43) |
 | قلبك | fem. -ik |
 | قليلة | diminutive ʔulayyila |
+| كإنك | fem. -ik |
 | كانت | Egyptian kānit |
 | كريم | cream (ays krīm) |
 | لونها | lawwinha = colour it |
+| متأكدة | Egyptian mitʔakkida |
 | مخك | fem. -ik |
 | مرتين | Cairene marritēn |
 | مركب | boat |
 | معدي | muʕdi = contagious (the corpus's maʕaddi = passing is the other sense) |
 | مكانك | fem. -ik |
 | مية | AMBIG water/hundred |
+| ميتين | mitēn = 200, not mayyitīn (dead) |
+| مِيت | mīt = hundred before a noun, not mayyit (dead) |
+| نادى | nāda = called (verb), not nādi (club) |
+| نفسك | fem. -ik |
 | نفسي | AMBIG nafsi/nifsi, written with tashkeel |
 | نية | raw (nayya) |
 | هيروحوا | rawwaḥ = go home |
+| هيكمل | intransitive hayikmal (won't be completed), not haykammil |
 | وأقف | and I stand (not wāʔif) |
 | واتفتحت | Egyptian -it |
 | والجزر | ebb tide (gazr), not islands |
+| وجسمك | fem. -ik |
 | وحصلت | Egyptian -it |
 | وحط | imperative ḥuṭṭ |
 | ودنك | fem. -ik |
 | وصل | Egyptian wiṣil |
+| وعندنا | Egyptian ʕandina |
+| وقلبك | fem. -ik |
 | ولف | imperative liff |
 | ونجح | nigiḥ |
 | ونسيت | nisīt |
