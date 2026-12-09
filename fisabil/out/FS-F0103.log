@@ -347,3 +347,84 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وقت الفيضان المية كانت بتوصل لقنوات قريبة من الهرم
       phones: u w a t a l f ɔ j a d o n e l m ɵ a k e n i t b e t uː s o l l a q a n ɑ w e t r iː b a m i n a l h a r m
 TOTAL dur 58.34 s | lines with vowel issues: 2 | worst whisper 0.195
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6687.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5521.91it/s]
+[12] P/Mohammed: وبكره نوصل الهرم.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33625.49it/s]
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=0 [] whisper=0.062 unheard=[] lively=15.8
+   => BEST bad=0 [] whisper=0.062 (2 takes)
+      say: وِبُكْرَة نِوْصَل الهَرَم.
+      heard: وبكرة نوصلت الهرم
+      phones: w y b ɔ k ə n ə n iː s ɔ n s ə l h a r ə m
+[13] P/Mohammed: وفي الفيضان… النيل كان بيوصل جنب الهرم.
+     take 1: bad=2 [('الفَيَضَان', ['A->U']), ('جَنْب', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=12.5
+     take 2: bad=1 [('الفَيَضَان', ['A->U'])] whisper=0.000 unheard=[] lively=18.6
+     take 3: bad=1 [('بِيِوْصَل', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=20.8
+     take 4: bad=2 [('بِيِوْصَل', ['dropped I', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('الهَرَم', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.0
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=19.9
+     take 6: bad=1 [('بِيِوْصَل', ['dropped I'])] whisper=0.000 unheard=[] lively=17.3
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: وفي الفَيَضَان، النيل كَان بِيِوْصَل جَنْب الهرم.
+      heard: وفي الفيضان النيل كان بيوصل جنب الهرم
+      phones: w u f ə l f a j ɔ d ɔ n i n n iː l k ɛ n b iː j oː s ɔ l ɡ ɛ m b ə l h a r a m
+TOTAL dur 56.22 s | lines with vowel issues: 0 | worst whisper 0.195
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25383.02it/s]
+l0 cut 0.29s flow=tight nbad=0 pauses=0 | سنة@0.00 | ألفين@0.35 | وتلاتاشر@0.69 | فريق@1.21 | علماء@2.02 | كان@2.42 | بيحفر@2.60 | في@3.12 | وادي@3.28 | الجرف.@3.52
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ولقوا@0.00 | أقدم@0.45 | ورق@0.83 | بردي@1.19 | مكتوب@1.73 | في@2.33 | التاريخ!@2.45
+l2 cut 0.00s flow=live nbad=0 pauses=0 | وفيه@0.00 | يوميات@0.40 | راجل@0.74 | اسمه@1.06 | ميرر.@1.34
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يوميات؟!@0.00 | زي@0.79 | اللي@1.15 | بكتبها@1.29 | في@1.65 | الكشكول؟@1.73
+l4 cut 0.31s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | بس@0.52 | هو@0.76 | كان@0.98 | بيكتب@1.18 | شغله@1.52 | يوم@1.84 | بيوم.@2.14
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | ميرر@0.00 | كان@0.32 | مسؤول@0.56 | عن@1.10 | فرقة@1.24 | فيها@1.62 | حوالي@2.04 | أربعين@2.48 | راجل.@2.84
+l6 cut 0.35s flow=tight nbad=0 pauses=0 | والمدير@0.00 | الكبير@0.49 | بتاعهم@0.93 | كان@1.41 | أخو@1.73 | المَلِك@2.07 | خوفو،@2.41 | اسمه@2.89 | عنخ@3.30 | حاف.@3.54
+l7 cut 0.09s flow=live nbad=0 pauses=0 | يعني@0.00 | واسطة@0.31 | من@0.67 | أيام@0.84 | الفراعنة!@1.18
+l8 cut 0.09s flow=live nbad=0 pauses=0 | وفي@0.00 | البردي@0.22 | كمان@0.54 | حسابات@0.96 | الأكل@1.56 | اللي@2.02 | الفرقة@2.46 | كانت@2.88 | بتاخده.@3.33
+l9 cut 0.28s flow=live nbad=0 pauses=0 | شغلتهم@0.00 | ينقلوا@0.63 | الحجر@1.09 | الأبيض@1.45 | من@1.97 | طرة@2.17 | للهرم@2.55 | في@2.95 | مراكب.@3.15
+l10 cut 0.15s flow=live nbad=0 pauses=0 | وكاتب@0.00 | إيه@0.49 | بالظبط؟@0.67
+l11 cut 0.18s flow=live nbad=0 pauses=0 | حاجات@0.00 | زي:@0.32 | النهارده@0.38 | شحنّا@1.04 | الحجر@1.56 | في@2.00 | طرة.@2.22
+l12 cut 0.00s flow=live nbad=0 pauses=0 | وبكره@0.00 | نوصل@0.44 | الهرم.@0.86
+l13 cut 0.25s flow=live nbad=0 pauses=0 | وفي@0.00 | الفيضان@0.18 | النيل@0.74 | كان@1.27 | بيوصل@1.53 | جنب@2.13 | الهرم.@2.43
+l14 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الحجر@0.26 | كان@0.60 | بيوصل@0.76 | لحد@1.10 | عنده@1.34 | بالمركب؟!@1.62
+l15 cut 0.16s flow=tight nbad=0 pauses=0 | تقريبًا@0.00 | وده@0.47 | وفر@0.88 | عليهم@1.23 | مسافة@1.59 | كبيرة.@2.03
+l16 cut 0.00s flow=live nbad=0 pauses=0 | ميرر@0.00 | ده@0.36 | لازم@0.52 | يتعمله@0.74 | تمثال!@1.20
+l17 cut 0.00s flow=live nbad=1 pauses=0 | يمكن@0.00 | بس@0.36 | لسه@0.72 | فاضل@1.02 | أصعب@1.32 | جزء.@1.66
+l18 cut 0.09s flow=live nbad=0 pauses=0 | إزاي@0.00 | تشد@0.31 | حجر@0.57 | تقيل@0.87 | على@1.23 | الرمل؟@1.52
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6237.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5418.65it/s]
+[17] P/Mohammed: يمكن… بس لسه فاضل أصعب جزء.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17647.61it/s]
+     take 1: bad=1 [('فَاضِل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.0
+     take 2: bad=1 [('فَاضِل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=1 [('جُزْء', ['extra vowel I'])] whisper=0.000 unheard=[] lively=12.5
+     take 4: bad=0 [] whisper=0.300 unheard=['يمكن'] lively=13.3
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=13.5
+     take 6: bad=1 [('لِسَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=11.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=11.7
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: يمكن، بَسّ لسه فَاضِل أَصْعَب جزء.
+      heard: يمكن بس لسه فاضل أصعب جزء
+      phones: ɪ m k ɪ n v ɛ s e l i s s a f ɔ d ə l a s a ɡ u z
+TOTAL dur 50.87 s | lines with vowel issues: 0 | worst whisper 0.195
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21594.92it/s]
+l0 cut 0.29s flow=tight nbad=0 pauses=0 | سنة@0.00 | ألفين@0.35 | وتلاتاشر@0.69 | فريق@1.21 | علماء@2.02 | كان@2.42 | بيحفر@2.60 | في@3.12 | وادي@3.28 | الجرف.@3.52
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ولقوا@0.00 | أقدم@0.45 | ورق@0.83 | بردي@1.19 | مكتوب@1.73 | في@2.33 | التاريخ!@2.45
+l2 cut 0.00s flow=live nbad=0 pauses=0 | وفيه@0.00 | يوميات@0.40 | راجل@0.74 | اسمه@1.06 | ميرر.@1.34
+l3 cut 0.00s flow=live nbad=0 pauses=0 | يوميات؟!@0.00 | زي@0.79 | اللي@1.15 | بكتبها@1.29 | في@1.65 | الكشكول؟@1.73
+l4 cut 0.31s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | بس@0.52 | هو@0.76 | كان@0.98 | بيكتب@1.18 | شغله@1.52 | يوم@1.84 | بيوم.@2.14
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | ميرر@0.00 | كان@0.32 | مسؤول@0.56 | عن@1.10 | فرقة@1.24 | فيها@1.62 | حوالي@2.04 | أربعين@2.48 | راجل.@2.84
+l6 cut 0.35s flow=tight nbad=0 pauses=0 | والمدير@0.00 | الكبير@0.49 | بتاعهم@0.93 | كان@1.41 | أخو@1.73 | المَلِك@2.07 | خوفو،@2.41 | اسمه@2.89 | عنخ@3.30 | حاف.@3.54
+l7 cut 0.09s flow=live nbad=0 pauses=0 | يعني@0.00 | واسطة@0.31 | من@0.67 | أيام@0.84 | الفراعنة!@1.18
+l8 cut 0.09s flow=live nbad=0 pauses=0 | وفي@0.00 | البردي@0.22 | كمان@0.54 | حسابات@0.96 | الأكل@1.56 | اللي@2.02 | الفرقة@2.46 | كانت@2.88 | بتاخده.@3.33
+l9 cut 0.28s flow=live nbad=0 pauses=0 | شغلتهم@0.00 | ينقلوا@0.63 | الحجر@1.09 | الأبيض@1.45 | من@1.97 | طرة@2.17 | للهرم@2.55 | في@2.95 | مراكب.@3.15
+l10 cut 0.15s flow=live nbad=0 pauses=0 | وكاتب@0.00 | إيه@0.49 | بالظبط؟@0.67
+l11 cut 0.18s flow=live nbad=0 pauses=0 | حاجات@0.00 | زي:@0.32 | النهارده@0.38 | شحنّا@1.04 | الحجر@1.56 | في@2.00 | طرة.@2.22
+l12 cut 0.00s flow=live nbad=0 pauses=0 | وبكره@0.00 | نوصل@0.44 | الهرم.@0.86
+l13 cut 0.25s flow=live nbad=0 pauses=0 | وفي@0.00 | الفيضان@0.18 | النيل@0.74 | كان@1.27 | بيوصل@1.53 | جنب@2.13 | الهرم.@2.43
+l14 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | الحجر@0.26 | كان@0.60 | بيوصل@0.76 | لحد@1.10 | عنده@1.34 | بالمركب؟!@1.62
+l15 cut 0.16s flow=tight nbad=0 pauses=0 | تقريبًا@0.00 | وده@0.47 | وفر@0.88 | عليهم@1.23 | مسافة@1.59 | كبيرة.@2.03
+l16 cut 0.00s flow=live nbad=0 pauses=0 | ميرر@0.00 | ده@0.36 | لازم@0.52 | يتعمله@0.74 | تمثال!@1.20
+l17 cut 0.00s flow=live nbad=0 pauses=0 | يمكن@0.00 | بس@0.30 | لسه@0.70 | فاضل@1.00 | أصعب@1.38 | جزء.@1.66
+l18 cut 0.09s flow=live nbad=0 pauses=0 | إزاي@0.00 | تشد@0.31 | حجر@0.57 | تقيل@0.87 | على@1.23 | الرمل؟@1.52
