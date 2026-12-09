@@ -195,6 +195,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # the branch TIP, not the commit this run started from: checkout's default (github.sha) made both guards
+          # below compare the start commit with itself, so they never fired and this job put stale takes back over
+          # newer runs' results (Dec 9: A28 A31 A51 B41 B46 from run 48312507062, after rewords had re-voiced them)
+          ref: ${{ github.ref_name }}
           filter: blob:none
           fetch-depth: 0
           sparse-checkout: fisabil

@@ -8,7 +8,7 @@ _m, _c = music("Monkeys_Spinning_Monkeys")
 EP = dict(code="FS-A53", kind="لو", title="لو الاحتكاك اختفى فجأة؟ 👟", hook="لو الاحتكاك اختفى؟",
           music=_m, credit=_c, lines=lines(
     ("E", "لو الاحتكاك اختفى… هنتزحلق كلنا على الأرض!"),
-    ("P", "مستحيل تمشي… رجلِك هتتزحلق مع كل خطوة!"),
+    ("P", "مش هتعرف تمشي خالص!"),
     ("P", "ومفيش فيونكة تمسك… والمسامير هتخرج من الحيطان!"),
     ("E", "طب مش مشكلة… هقعد مكاني ومش هتحرك!"),
     ("P", "حتى الكرسي هيتزحلق… وكل حاجة هتجري لأوطى مكان!"),
@@ -21,7 +21,7 @@ PIN = "إيه أول حاجة هتقع في بيتك لو الاحتكاك اخ�
 BEATS = [
     dict(shot="hook", who="E", mood="happy", arms="cheer", sticker=("هنتزحلق!", "هنتزحلق"),
          props=[P("1f427", w=0, x=820, y=500, size=240, anim="swing"), P("1f9ca", w="الأرض", x=250, y=560, size=200, anim="spin")]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1f45f", w="رجلِك", x=540, y=720, size=280, anim="swing")],
+    dict(shot="scene", bg="sky", who="P", props=[P("1f45f", w="هتعرف", x=540, y=720, size=280, anim="swing")],
          labels=[("مستحيل تمشي!", "تمشي", 540, 380)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f380", w="فيونكة", x=360, y=720, size=240, anim="spin"),
          P("1f529", w="والمسامير", x=780, y=720, size=230, anim="drop")], kick="هتخرج"),
