@@ -2,8 +2,8 @@
   [FS-U06] line 0: slip-prone word 'قبل' (failed 61% of 126 takes) - consider rewording
   [FS-U06] line 1: slip-prone word 'القرش' (failed 72% of 18 takes) - consider rewording
 [FS-U06] check OK (2 lines)
-  $ fisabil_vo.py FS-U06 8
-   line 0 P: vowels OK | words 0.0 | lively 15.1 | 3.02s
-   line 1 E: vowels OK | words 0.0 | lively 23.0 | 2.03s
-  $ fs_words.py FS-U06
-[FS-U06] voice verified (all lines pass the gate) in 15.2 min
+  $ fs_story.py FS-U06 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U06/FS-U06.mp4
+  $ fs_story.py FS-U06 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U06/cover.png
+  $ fs_story.py FS-U06 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U06/qa_sheet.png
+[FS-U06] QA: 6.5s, -14.4 LUFS
+[FS-U06] done in 2.3 min
