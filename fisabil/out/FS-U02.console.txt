@@ -1,10 +1,16 @@
 [FS-U02] check OK (2 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22635.84it/s]
-   rescore line 1 words: 0.21 -> 0.139
-   line 1: not heard ['سانتي']
-[FS-U02] re-voicing only lines [1]
-  $ fisabil_vo.py FS-U02 8 1
-   line 0 E: vowels OK | words 0.0 | lively 25.4 | 1.46s
-   line 1 P: vowels OK | words 0.051 | lively 16.0 | 3.36s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21349.16it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 13744.87it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 0: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Rana, not Mariam (0.61 vs 0.76)'])]
+[FS-U02] re-voicing only lines [0]
+  $ fisabil_vo.py FS-U02 8 0
+   line 0 E: vowels OK | words 0.0 | lively 22.4 | 1.69s
+   line 1 P: vowels OK | words 0.051 | lively 16.0 | 3.02s
   $ fs_words.py FS-U02
-[FS-U02] voice verified (all lines pass the gate) in 25.6 min
+  $ fs_story.py FS-U02 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U02/FS-U02.mp4
+  $ fs_story.py FS-U02 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U02/cover.png
+  $ fs_story.py FS-U02 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U02/qa_sheet.png
+[FS-U02] QA: 6.7s, -14.8 LUFS
+[FS-U02] done in 12.4 min

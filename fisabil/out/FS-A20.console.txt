@@ -3,34 +3,22 @@
   [FS-A20] line 4: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
   [FS-A20] line 4: slip-prone word 'البشر' (failed 62% of 29 takes) - consider rewording
 [FS-A20] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 55273.98it/s]
-[FS-A20] re-voicing only lines [4]
-  $ fisabil_vo.py FS-A20 8 4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50781.98it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 44255.65it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+  $ fs_words.py FS-A20
+[FS-A20] lines [3] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A20 8 3
    line 0 E: vowels OK | words 0.023 | lively 22.2 | 2.54s
-   line 1 P: vowels OK | words 0.0 | lively 15.9 | 2.69s
+   line 1 P: vowels OK | words 0.0 | lively 15.9 | 2.72s
    line 2 E: vowels OK | words 0.067 | lively 17.1 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 14.0 | 3.73s
-   line 4 P: vowels [[5, 'عِشْرِين', ['I->A (unclear)']]] | words 0.077 | lively 15.3 | 4.52s
-   line 5 E: vowels OK | words 0.128 | lively 17.7 | 3.99s
-[FS-A20] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-A20 8 4
-   line 0 E: vowels OK | words 0.023 | lively 22.2 | 2.54s
-   line 1 P: vowels OK | words 0.0 | lively 15.9 | 2.69s
-   line 2 E: vowels OK | words 0.067 | lively 17.1 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 14.0 | 3.73s
-   line 4 P: vowels [[5, 'عِشْرِين', ['I->A (unclear)']]] | words 0.077 | lively 14.6 | 4.31s
-   line 5 E: vowels OK | words 0.128 | lively 17.7 | 3.99s
-[FS-A20] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-A20 8 4
-   line 0 E: vowels OK | words 0.023 | lively 22.2 | 2.54s
-   line 1 P: vowels OK | words 0.0 | lively 15.9 | 2.69s
-   line 2 E: vowels OK | words 0.067 | lively 17.1 | 1.6s
-   line 3 P: vowels OK | words 0.0 | lively 14.0 | 3.73s
-   line 4 P: vowels OK | words 0.077 | lively 13.6 | 4.43s
-   line 5 E: vowels OK | words 0.128 | lively 17.7 | 3.99s
+   line 3 P: vowels OK | words 0.0 | lively 12.0 | 3.83s
+   line 4 P: vowels OK | words 0.077 | lively 13.6 | 3.89s
+   line 5 E: vowels OK | words 0.128 | lively 17.7 | 3.84s
   $ fs_words.py FS-A20
   $ fs_story.py FS-A20 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/FS-A20.mp4
   $ fs_story.py FS-A20 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/cover.png
   $ fs_story.py FS-A20 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A20/qa_sheet.png
-[FS-A20] QA: 20.8s, -14.2 LUFS
-[FS-A20] done in 62.5 min
+[FS-A20] QA: 21.0s, -14.2 LUFS
+[FS-A20] done in 14.8 min

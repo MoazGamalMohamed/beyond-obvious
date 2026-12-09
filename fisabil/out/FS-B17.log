@@ -110,3 +110,57 @@ l4 cut 0.09s flow=live nbad=0 pauses=0 | مخك@0.00 | مش@0.38 | عارف@0.56
 l5 cut 0.00s flow=live nbad=0 pauses=0 | جرّب@0.00 | بنَفْسَك@0.32 | مش@0.94 | هتعرف!@1.22
 [FS/FS-B17] 18.11s 1086 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/FS-B17.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39654.49it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24361.00it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | زغزغ@0.00 | نَفْسَك@0.32 | كده@0.68 | مش@0.94 | هتضحك!@1.16
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | مخك@0.29 | عارف@0.65 | إنك@0.95 | إنت@1.39 | اللي@1.77 | بتزغزغ.@1.97
+l2 cut 0.00s flow=raw nbad=0 pauses=1 | المخ@0.00 | شايف@0.46 | إيدك@0.74 | جاية@1.00 | من@1.22 | بدري@1.36 | فبيهدّي@1.70 | الإحساس.@2.58
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ولو@0.18 | حد@0.42 | تاني@0.64 | زغزغني؟@0.96
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | مخك@0.00 | مش@0.38 | عارف@0.56 | الإيد@0.90 | جاية@1.22 | منين@1.56 | والمفاجأة@1.88 | دي@3.06 | هي@3.18 | السر!@3.32
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | جرّب@0.00 | بنَفْسَك@0.28 | مش@0.84 | هتعرف!@1.12
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8182.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7120.94it/s]
+[2] P/Mohammed: المخ شايف إيدك جاية من بدري… فبيهدّي الإحساس.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24372.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 40334.22it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.85)'])] whisper=0.000 unheard=[] lively=14.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=11.5
+     take 3: bad=2 [('المُخّ', ['extra vowel I']), ('الإِحْسَاس', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.9
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=11.9
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: المخ شَايِف إِيدَك جَايَّة مِن بَدْرِي، فَبِيْهَدِّي الإحساس.
+      heard: المخ شايف إيدك جاية من بدري فبيهدي الإحساس
+      phones: e l m u x ʃ aɪ f iː d a ɡ a j a m i n b a d r i f a b i h a d i l e s eː s
+[4] P/Mohammed: مخك مش عارف الإيد جاية منين… والمفاجأة دي هي السر!
+     take 1: bad=1 [('عَارِف', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.4
+     take 2: bad=4 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*']), ('الإِيد', ['article l not said (ال dropped)']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.62 vs 0.67)'])] whisper=0.000 unheard=[] lively=12.6
+     take 3: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=14.7
+     take 4: bad=3 [('مُخَّك', ['dropped A*']), ('مِش', ['dropped I']), ('عَارِف', ['dropped I*'])] whisper=0.210 unheard=['مخك'] lively=12.7
+     take 5: bad=2 [('مِش', ['dropped I']), ('عَارِف', ['dropped I*'])] whisper=0.000 unheard=[] lively=12.6
+     take 6: bad=0 [] whisper=0.021 unheard=[] lively=11.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=12.5
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: مُخَّك مِش عارف الإِيد جاية مِنِين، وِالمُفَاجْأَة دِي هِيَّ السِّرّ!
+      heard: مخك مش عارف الإيد جاية منين والمفاجأة دي هي السر
+      phones: m u x x a k m i ʃ aː r f i a l ʔ iː d ɡ a j a m i n iː n w u a l m u f a ɡ ʔ a d iː h eː j a s s i r
+TOTAL dur 15.71 s | lines with vowel issues: 0 | worst whisper 0.056
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23137.37it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22836.19it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | زغزغ@0.00 | نَفْسَك@0.32 | كده@0.68 | مش@0.94 | هتضحك!@1.16
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | مخك@0.29 | عارف@0.65 | إنك@0.95 | إنت@1.39 | اللي@1.77 | بتزغزغ.@1.97
+l2 cut 0.20s flow=tight nbad=0 pauses=0 | المخ@0.00 | شايف@0.35 | إيدك@0.71 | جاية@1.05 | من@1.33 | بدري@1.51 | فبيهدّي@1.91 | الإحساس.@2.51
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ولو@0.18 | حد@0.42 | تاني@0.64 | زغزغني؟@0.96
+l4 cut 0.36s flow=tight nbad=0 pauses=0 | مخك@0.00 | مش@0.42 | عارف@0.60 | الإيد@0.88 | جاية@1.12 | منين@1.40 | والمفاجأة@1.96 | دي@2.52 | هي@2.60 | السر!@2.76
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | جرّب@0.00 | بنَفْسَك@0.28 | مش@0.84 | هتعرف!@1.12
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 41639.35it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B17] 17.44s 1046 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B17/FS-B17.mp4

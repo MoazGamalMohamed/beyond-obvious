@@ -267,4 +267,25 @@ ERRORS = [
     ("2026-12-09", "A08 L4 failed 3 voice-lock rounds, a different word each time (بقى MSA q, a third-voice window, مننا/المصيبة)",
      "dropped بقى (words from moaz's reading): «الأرض أتقل مننا بكتير أوي… بس المصيبة بعد النطة.»",
      "eps/FS_A08"),
+    ("2026-12-09", "A28 L2 «حلو أوي!» slid into a male voice (Ramy/Hassan) in every take for 3 rounds (voice lock)",
+     "reworded with words from moaz's reading: «يا سلام! هصوره على طول.»",
+     "eps/FS_A28"),
+    ("2026-12-09", "Mariam lines that OPEN on a short exclamation («يا سلام!», «طب…», «خلاص…») slid into a male speaker in the "
+     "first second (A28 L2, A51 L3, B40 L3/L5, Titan «خلاص»); other lines failed 3 rounds on one word (A23 جاذبية soft ج, "
+     "A39 بينقذ/التلج, B46 يقدم MSA q, A31 أكبر, B41 عسل/المطبخ)",
+     "reworded with words from moaz's reading: A28 «أنا هصوره على طول!», A51 «يعني هقرا الكتاب من البيت اللي جنبنا؟!», "
+     "B40 «والطماطم؟ ليه طعمها أحلى في الطيارة؟» + «يبقى هاخد طماطم في الشنطة!», B41 «يعني العسل ده… عمره ما بيبوظ؟», "
+     "A23 «مفيش حاجة بتكبس على ضهرهم…», A39 «يعني التلج… هو اللي بيحمي السمك؟!», B46 «أيوه… وكل سنة، ريحته بتحلى أكتر!», "
+     "A31 «حشرة أطول من الحمامة؟!». Rule for new scripts: don't open a Mariam line on a one-word exclamation.",
+     "eps/FS_A28 A51 B40 B41 A23 A39 B46 A31"),
+    ("2026-12-09", "F0101 c1 L12 «ولا حتى عربية.»: عربية dropped a in every take for 3 rounds",
+     "reworded with words from moaz's reading: «من غير ونش… بالحبال بس.» (rope picture)",
+     "films/FS_F01 (c1)"),
+    ("2026-12-09", "second-round failures: A28 L2 still slid to a male voice (Ramy) with «يا سلام!» and «أنا هصوره على طول!»; "
+     "A23 بتكبس extra vowel; A41 L4 (5.4 s) failed on a different word each round (هيبقى/تقيل MSA q, الرمل, عربية); "
+     "A42 النهارده dropped a, بزهق heard with q",
+     "A28 «ده أحلى من القمر بكتير!», A23 «مفيش وزن على ضهرهم… فالفقرات بتتمدد.», A41 «اسحبي رجلِك بالراحة… لو شديتي بسرعة، "
+     "الرمل بيشد أكتر!», A42 «بقت بعيدة أوي… أي رسالة نبعتها، بتوصل بعد يوم كامل!» + «يوم كامل؟! ده عايز صبر!» "
+     "(all words from moaz's reading)",
+     "eps/FS_A28 A23 A41 A42"),
 ]

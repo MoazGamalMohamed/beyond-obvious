@@ -1,14 +1,26 @@
   [FS-U08] line 1: slip-prone word 'إحنا' (failed 65% of 136 takes) - consider rewording
 [FS-U08] check OK (2 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33642.66it/s]
-[FS-U08] re-voicing only lines [0]
-  $ fisabil_vo.py FS-U08 8 0
-   line 0 P: vowels OK | words 0.0 | lively 13.8 | 5.01s
-   line 1 E: vowels OK | words 0.0 | lively 15.7 | 2.16s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52538.77it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 58504.71it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
   $ fs_words.py FS-U08
 [FS-U08] lines [0] fail on the shipped (trimmed) audio -> new takes
   $ fisabil_vo.py FS-U08 8 0
-   line 0 P: vowels OK | words 0.0 | lively 14.4 | 5.04s
+   line 0 P: vowels OK | words 0.0 | lively 13.5 | 5.12s
    line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
   $ fs_words.py FS-U08
-[FS-U08] voice verified (all lines pass the gate) in 44.3 min
+[FS-U08] lines [0] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-U08 8 0
+   line 0 P: vowels [[-1, 'voice', ["third voice at 1.25 s: not Mohammed's voice (0.44 to the locked print)"]]] | words 0.0 | lively 16.2 | 5.12s
+   line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
+[FS-U08] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-U08 8 0
+   line 0 P: vowels [[1, 'بِيْلِفّ', ['I->A (unclear)']], [8, 'بِيْلِفّ', ['I->A (unclear)']]] | words 0.0 | lively 17.3 | 4.8s
+   line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
+[FS-U08] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-U08 8 0
+   line 0 P: vowels OK | words 0.0 | lively 14.5 | 5.12s
+   line 1 E: vowels OK | words 0.0 | lively 15.7 | 1.98s
+  $ fs_words.py FS-U08
+[FS-U08] REFUSING TO RENDER: line 0: pause problem: after punctuation 0.54 s after «نَفْسُه»

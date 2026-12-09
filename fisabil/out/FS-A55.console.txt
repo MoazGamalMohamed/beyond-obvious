@@ -1,49 +1,28 @@
 [FS-A55] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37536.09it/s]
-[FS-A55] re-voicing only lines [3, 5]
-  $ fisabil_vo.py FS-A55 8 3,5
-   line 0 E: vowels OK | words 0.026 | lively 22.9 | 2.63s
-   line 1 P: vowels OK | words 0.026 | lively 14.9 | 3.75s
-   line 2 P: vowels OK | words 0.0 | lively 16.1 | 3.45s
-   line 3 E: vowels [[4, 'أَنَا', ['dropped A']]] | words 0.036 | lively 23.1 | 2.36s
-   line 4 P: vowels OK | words 0.0 | lively 13.8 | 4.76s
-   line 5 E: vowels [[8, 'جِيرَانَّا', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.023 | lively 19.8 | 2.71s
-[FS-A55] lines [3, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-A55 8 3,5
-   line 0 E: vowels OK | words 0.026 | lively 22.9 | 2.63s
-   line 1 P: vowels OK | words 0.026 | lively 14.9 | 3.75s
-   line 2 P: vowels OK | words 0.0 | lively 16.1 | 3.45s
-   line 3 E: vowels OK | words 0.036 | lively 15.5 | 2.44s
-   line 4 P: vowels OK | words 0.0 | lively 13.8 | 4.76s
-   line 5 E: vowels [[7, 'فَرَح', ['dropped A*']]] | words 0.0 | lively 32.4 | 2.87s
-[FS-A55] lines [5] not clean yet -> another round
-  $ fisabil_vo.py FS-A55 8 5
-   line 0 E: vowels OK | words 0.026 | lively 22.9 | 2.63s
-   line 1 P: vowels OK | words 0.026 | lively 14.9 | 3.75s
-   line 2 P: vowels OK | words 0.0 | lively 16.1 | 3.45s
-   line 3 E: vowels OK | words 0.036 | lively 15.5 | 2.44s
-   line 4 P: vowels OK | words 0.0 | lively 13.8 | 4.76s
-   line 5 E: vowels OK | words 0.023 | lively 16.7 | 2.86s
-  $ fs_words.py FS-A55
-[FS-A55] lines [5] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-A55 8 5
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39972.69it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 40439.48it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 3: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.67 vs 0.93)'])]
+[FS-A55] re-voicing only lines [3]
+  $ fisabil_vo.py FS-A55 8 3
    line 0 E: vowels OK | words 0.026 | lively 22.9 | 2.43s
    line 1 P: vowels OK | words 0.026 | lively 14.9 | 3.32s
    line 2 P: vowels OK | words 0.0 | lively 16.1 | 2.61s
-   line 3 E: vowels OK | words 0.036 | lively 15.5 | 2.41s
+   line 3 E: vowels [[4, 'أَنَا', ['dropped A']]] | words 0.036 | lively 25.6 | 2.44s
    line 4 P: vowels OK | words 0.0 | lively 13.8 | 4.37s
-   line 5 E: vowels [[8, 'جِيرَانَّا', ['dropped I']]] | words 0.107 | lively 21.0 | 2.88s
-[FS-A55] lines [5] not clean yet -> another round
-  $ fisabil_vo.py FS-A55 8 5
+   line 5 E: vowels OK | words 0.0 | lively 14.5 | 2.92s
+[FS-A55] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A55 8 3
    line 0 E: vowels OK | words 0.026 | lively 22.9 | 2.43s
    line 1 P: vowels OK | words 0.026 | lively 14.9 | 3.32s
    line 2 P: vowels OK | words 0.0 | lively 16.1 | 2.61s
-   line 3 E: vowels OK | words 0.036 | lively 15.5 | 2.41s
+   line 3 E: vowels OK | words 0.036 | lively 20.3 | 2.44s
    line 4 P: vowels OK | words 0.0 | lively 13.8 | 4.37s
-   line 5 E: vowels OK | words 0.0 | lively 14.5 | 2.84s
+   line 5 E: vowels OK | words 0.0 | lively 14.5 | 2.92s
   $ fs_words.py FS-A55
   $ fs_story.py FS-A55 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A55/FS-A55.mp4
   $ fs_story.py FS-A55 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A55/cover.png
   $ fs_story.py FS-A55 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A55/qa_sheet.png
-[FS-A55] QA: 20.7s, -14.4 LUFS
-[FS-A55] done in 104.4 min
+[FS-A55] QA: 20.9s, -14.4 LUFS
+[FS-A55] done in 24.8 min

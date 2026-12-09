@@ -1,19 +1,33 @@
-  [FS-B19] line 4: slip-prone word 'المنبه' (failed 69% of 36 takes) - consider rewording
+  [FS-B19] line 4: slip-prone word 'عرفوا' (failed 81% of 36 takes) - consider rewording
+  [FS-B19] line 4: slip-prone word 'المنبه' (failed 67% of 60 takes) - consider rewording
   [FS-B19] line 5: slip-prone word 'عنده' (failed 100% of 24 takes) - consider rewording
-  [FS-B19] line 5: slip-prone word 'المنبه' (failed 69% of 36 takes) - consider rewording
+  [FS-B19] line 5: slip-prone word 'المنبه' (failed 67% of 60 takes) - consider rewording
 [FS-B19] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29728.94it/s]
-[FS-B19] re-voicing only lines [0]
-  $ fisabil_vo.py FS-B19 8 0
-   line 0 E: vowels OK | words 0.065 | lively 19.2 | 2.2s
-   line 1 P: vowels OK | words 0.061 | lively 14.7 | 2.68s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24597.98it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17723.91it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 1: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Yehia, not Mohammed (0.72 vs 0.89)'])]
+[FS-B19] re-voicing only lines [1]
+  $ fisabil_vo.py FS-B19 8 1
+   line 0 E: vowels OK | words 0.065 | lively 19.2 | 2.25s
+   line 1 P: vowels OK | words 0.166 | lively 13.4 | 2.93s
    line 2 P: vowels OK | words 0.0 | lively 15.1 | 4.04s
    line 3 E: vowels OK | words 0.0 | lively 14.4 | 1.96s
-   line 4 P: vowels OK | words 0.0 | lively 16.4 | 4.68s
+   line 4 P: vowels OK | words 0.0 | lively 16.4 | 4.53s
    line 5 E: vowels OK | words 0.085 | lively 16.7 | 3.22s
+  $ fs_words.py FS-B19
+[FS-B19] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B19 8 4
+   line 0 E: vowels OK | words 0.065 | lively 19.2 | 2.08s
+   line 1 P: vowels OK | words 0.166 | lively 13.4 | 2.7s
+   line 2 P: vowels OK | words 0.0 | lively 15.1 | 3.95s
+   line 3 E: vowels OK | words 0.0 | lively 14.4 | 1.96s
+   line 4 P: vowels OK | words 0.0 | lively 16.7 | 4.96s
+   line 5 E: vowels OK | words 0.085 | lively 16.7 | 3.2s
   $ fs_words.py FS-B19
   $ fs_story.py FS-B19 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B19/FS-B19.mp4
   $ fs_story.py FS-B19 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B19/cover.png
   $ fs_story.py FS-B19 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B19/qa_sheet.png
-[FS-B19] QA: 21.3s, -14.4 LUFS
-[FS-B19] done in 15.3 min
+[FS-B19] QA: 21.0s, -14.3 LUFS
+[FS-B19] done in 53.1 min

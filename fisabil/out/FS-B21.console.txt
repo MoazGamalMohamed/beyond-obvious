@@ -1,17 +1,30 @@
 [FS-B21] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19561.82it/s]
-   rescore line 3: 0 -> 1 [('وِالدَّبُّور', ['shadda not held (doubled consonant said single) (0.17 vs moaz 0.89)'])]
-[FS-B21] re-voicing only lines [3]
-  $ fisabil_vo.py FS-B21 8 3
-   line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.9s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39860.69it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 41911.53it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 2: 0 -> 1 [('جِلْدَك', ['soft ج (j): Egyptian says a hard g, as moaz does'])]
+   rescore line 3: 0 -> 1 [('voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.83)'])]
+[FS-B21] re-voicing only lines [2, 3]
+  $ fisabil_vo.py FS-B21 8 2,3
+   line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.66s
    line 1 P: vowels OK | words 0.031 | lively 14.0 | 2.45s
-   line 2 P: vowels OK | words 0.0 | lively 16.8 | 4.01s
-   line 3 E: vowels OK | words 0.0 | lively 27.4 | 1.57s
-   line 4 P: vowels OK | words 0.02 | lively 15.5 | 4.2s
-   line 5 E: vowels OK | words 0.042 | lively 10.6 | 3.29s
+   line 2 P: vowels OK | words 0.0 | lively 14.6 | 4.12s
+   line 3 E: vowels OK | words 0.1 | lively 21.6 | 1.28s
+   line 4 P: vowels OK | words 0.02 | lively 15.5 | 4.0s
+   line 5 E: vowels OK | words 0.042 | lively 10.6 | 3.13s
+  $ fs_words.py FS-B21
+[FS-B21] lines [4, 5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B21 8 4,5
+   line 0 E: vowels OK | words 0.056 | lively 25.8 | 1.66s
+   line 1 P: vowels OK | words 0.031 | lively 14.0 | 2.61s
+   line 2 P: vowels OK | words 0.0 | lively 14.6 | 3.57s
+   line 3 E: vowels OK | words 0.1 | lively 21.6 | 1.08s
+   line 4 P: vowels OK | words 0.14 | lively 16.8 | 4.39s
+   line 5 E: vowels OK | words 0.021 | lively 18.9 | 3.27s
   $ fs_words.py FS-B21
   $ fs_story.py FS-B21 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/FS-B21.mp4
   $ fs_story.py FS-B21 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/cover.png
   $ fs_story.py FS-B21 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B21/qa_sheet.png
-[FS-B21] QA: 19.0s, -14.6 LUFS
-[FS-B21] done in 14.9 min
+[FS-B21] QA: 18.4s, -14.6 LUFS
+[FS-B21] done in 47.3 min

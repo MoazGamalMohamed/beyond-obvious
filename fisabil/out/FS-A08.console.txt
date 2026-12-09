@@ -3,18 +3,17 @@
   [FS-A08] line 2: slip-prone word 'أقل' (failed 82% of 120 takes) - consider rewording
   [FS-A08] line 3: slip-prone word 'إحنا' (failed 65% of 136 takes) - consider rewording
 [FS-A08] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36577.23it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24712.27it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24870.78it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12338.37it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
-   rescore line 4: 0 -> 1 [('voice', ['third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.70 vs 0.77)'])]
 [FS-A08] re-voicing only lines [4]
   $ fisabil_vo.py FS-A08 8 4
    line 0 E: vowels OK | words 0.024 | lively 24.2 | 2.63s
    line 1 E: vowels OK | words 0.0 | lively 13.0 | 1.85s
    line 2 P: vowels OK | words 0.04 | lively 13.9 | 2.43s
    line 3 E: vowels OK | words 0.0 | lively 20.8 | 1.93s
-   line 4 P: vowels [[6, 'بَقَى', ['MSA q (Egyptian says a glottal stop)']]] | words 0.022 | lively 15.6 | 3.91s
+   line 4 P: vowels [[8, 'النَّطَّة', ['A->U']]] | words 0.044 | lively 15.3 | 3.85s
    line 5 P: vowels OK | words 0.0 | lively 18.3 | 3.32s
    line 6 E: vowels OK | words 0.0 | lively 20.2 | 1.79s
 [FS-A08] lines [4] not clean yet -> another round
@@ -23,7 +22,7 @@
    line 1 E: vowels OK | words 0.0 | lively 13.0 | 1.85s
    line 2 P: vowels OK | words 0.04 | lively 13.9 | 2.43s
    line 3 E: vowels OK | words 0.0 | lively 20.8 | 1.93s
-   line 4 P: vowels [[-1, 'voice', ["third voice at 1.75 s: not Mohammed's voice (0.62 to the locked print)"]]] | words 0.022 | lively 33.3 | 3.61s
+   line 4 P: vowels [[-1, 'voice', ['third voice at 1.25 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.80)']]] | words 0.022 | lively 26.5 | 3.6s
    line 5 P: vowels OK | words 0.0 | lively 18.3 | 3.32s
    line 6 E: vowels OK | words 0.0 | lively 20.2 | 1.79s
 [FS-A08] lines [4] not clean yet -> another round
@@ -32,8 +31,12 @@
    line 1 E: vowels OK | words 0.0 | lively 13.0 | 1.85s
    line 2 P: vowels OK | words 0.04 | lively 13.9 | 2.43s
    line 3 E: vowels OK | words 0.0 | lively 20.8 | 1.93s
-   line 4 P: vowels [[2, 'مِنَّا', ['dropped I']], [5, 'المُصِيبَة', ['article il- not said (ال dropped)']]] | words 0.022 | lively 33.8 | 3.96s
+   line 4 P: vowels OK | words 0.022 | lively 31.1 | 3.78s
    line 5 P: vowels OK | words 0.0 | lively 18.3 | 3.32s
    line 6 E: vowels OK | words 0.0 | lively 20.2 | 1.79s
-[FS-A08] lines [4] not clean yet -> stop
-[FS-A08] lines [4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A08 fix
+  $ fs_words.py FS-A08
+  $ fs_story.py FS-A08 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/FS-A08.mp4
+  $ fs_story.py FS-A08 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/cover.png
+  $ fs_story.py FS-A08 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/qa_sheet.png
+[FS-A08] QA: 20.3s, -14.4 LUFS
+[FS-A08] done in 89.2 min

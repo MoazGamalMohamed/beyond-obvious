@@ -187,3 +187,72 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | مكتوب؟!@0.00 | من@0.63 | أرب
 l5 cut 0.08s flow=live nbad=0 pauses=0 | أكتر@0.00 | من@0.43 | حوالي@0.67 | أربع@1.23 | تلاف@1.57 | وخمسميت@1.92 | سنة.@2.47
 l6 cut 0.28s flow=gentle nbad=0 pauses=0 | والهرم@0.00 | ده@0.54 | فضل@0.80 | أعلى@1.08 | مبنى@1.48 | في@1.80 | الدنيا@1.88 | حوالي@2.36 | تلات@2.82 | تلاف@3.16 | وتمنميت@3.50 | سنة.@4.04
 l7 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | احكيلي@0.16 | الحكاية@0.52 | من@0.96 | الأول!@1.14
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12166.98it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12653.99it/s]
+[7] E/Mariam: طب احكيلي الحكاية من الأول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32917.20it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 36871.17it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=21.4
+     take 2: bad=1 [('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=23.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=22.1
+     take 4: bad=1 [('الأَوِّل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=19.6
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=25.0
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: طَب اِحْكِيلِي الحكاية مِن الأول!
+      heard: طب احكيلي الحكاية من الأول
+      phones: t ɔ b ɛ ħ k iː l i l ħ ɛ ɡ aɪ j a m i n i l aʊ w l
+TOTAL dur 22.13 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38212.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 51373.80it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | هو@0.00 | الهرم@0.23 | ده@0.67 | اتبنى@0.89 | إزاي@1.21 | أصلًا؟@1.45
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | أكيد@0.00 | فضائيين@0.44 | نزلوا@0.96 | بنوه@1.24 | في@1.48 | ليلة!@1.56
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | لأ@0.00 | خالص@0.28 | ده@0.77 | اتبنى@1.15 | بإيدين@1.67 | مصريين.@1.99
+l3 cut 0.00s flow=edges nbad=0 pauses=1 | وعندنا@0.00 | دليل@0.48 | مكتوب@0.80 | بإيد@1.28 | واحد@2.20 | من@2.70 | اللي@2.90 | نقلوا@3.14 | الحجر@3.52 | بنَفْسُه.@3.82
+l4 cut 0.00s flow=tight nbad=2 pauses=0 | مكتوب؟!@0.00 | من@0.63 | أربع@0.85 | تلاف@1.05 | سنة؟@1.25
+l5 cut 0.08s flow=tight nbad=0 pauses=0 | أكتر@0.00 | من@0.39 | حوالي@0.65 | أربع@1.23 | تلاف@1.57 | وخمسميت@1.92 | سنة.@2.47
+l6 cut 0.28s flow=gentle nbad=0 pauses=0 | والهرم@0.00 | ده@0.54 | فضل@0.80 | أعلى@1.08 | مبنى@1.48 | في@1.80 | الدنيا@1.88 | حوالي@2.36 | تلات@2.82 | تلاف@3.16 | وتمنميت@3.50 | سنة.@4.04
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | احكيلي@0.20 | الحكاية@0.62 | من@1.08 | الأول!@1.26
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13774.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12610.24it/s]
+[3] P/Mohammed: وعندنا دليل مكتوب… بإيد واحد من اللي نقلوا الحجر بنَفْسُه.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37871.01it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 50001.56it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=11.9
+     take 2: bad=2 [('نَقَلُوا', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 1.25 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.77)'])] whisper=0.000 unheard=[] lively=10.9
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=11.5
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: وِعَنْدِنَا دَلِيل مَكْتُوب، بِإِيد وَاحِد مِن اللِّي نَقَلُوا الحَجَر بِنَفْسُه.
+      heard: وعندنا دليل مكتوب بإيد واحد من اللي نقلوا الحجر بنفسه
+      phones: w a n d i n ɛ d e l iː l m a k t uː p b i ʔ iː d w ɛ h e d m i n i l l iː n a a n u l ħ a ɡ a r b i n a f s u
+[4] E/Mariam: مكتوب؟! من أربع تلاف سنة؟
+     take 1: bad=1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.75 vs 0.82)'])] whisper=0.000 unheard=[] lively=21.5
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=16.9
+     take 3: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.69 vs 0.91)'])] whisper=0.000 unheard=[] lively=23.0
+     take 4: bad=2 [('تَلَاف', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Karim (the other sex) more than Mariam (0.56 vs 0.89)'])] whisper=0.000 unheard=[] lively=31.2
+     take 5: bad=1 [('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.64 vs 0.87)'])] whisper=0.000 unheard=[] lively=22.6
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=23.9
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: مَكْتُوب؟ مِن أربع تلاف سنة؟
+      heard: مكتوب من 4000 سنة؟
+      phones: m ɛ k t uː p m i n ɔ r b a t a l ɛ f s a n a
+TOTAL dur 22.86 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40604.25it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 50478.91it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | هو@0.00 | الهرم@0.23 | ده@0.67 | اتبنى@0.89 | إزاي@1.21 | أصلًا؟@1.45
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | أكيد@0.00 | فضائيين@0.44 | نزلوا@0.96 | بنوه@1.24 | في@1.48 | ليلة!@1.56
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | لأ@0.00 | خالص@0.28 | ده@0.77 | اتبنى@1.15 | بإيدين@1.67 | مصريين.@1.99
+l3 cut 0.46s flow=tight nbad=0 pauses=0 | وعندنا@0.00 | دليل@0.47 | مكتوب@0.95 | بإيد@1.47 | واحد@1.88 | من@2.20 | اللي@2.42 | نقلوا@2.76 | الحجر@3.09 | بنَفْسُه.@3.37
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | مكتوب؟!@0.00 | من@0.61 | أربع@0.95 | تلاف@1.11 | سنة؟@1.27
+l5 cut 0.08s flow=tight nbad=0 pauses=0 | أكتر@0.00 | من@0.39 | حوالي@0.65 | أربع@1.23 | تلاف@1.57 | وخمسميت@1.92 | سنة.@2.47
+l6 cut 0.28s flow=gentle nbad=0 pauses=0 | والهرم@0.00 | ده@0.54 | فضل@0.80 | أعلى@1.08 | مبنى@1.48 | في@1.80 | الدنيا@1.88 | حوالي@2.36 | تلات@2.82 | تلاف@3.16 | وتمنميت@3.50 | سنة.@4.04
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | احكيلي@0.20 | الحكاية@0.62 | من@1.08 | الأول!@1.26

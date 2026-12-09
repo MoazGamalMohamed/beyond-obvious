@@ -312,3 +312,135 @@ l4 cut 0.26s flow=live nbad=0 pauses=0 | وكمان@0.00 | الموتور@0.42 |
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هدخل@0.63 | أنام@1.05 | في@1.27 | التلاجة@1.35 | جنب@1.69 | الجبنة!@1.91
 [FS/FS-A40] 21.21s 1272 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A40/FS-A40.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7231.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6249.24it/s]
+[0] E/Mariam: حر نار! هفتح التلاجة وأبرّد الأوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15071.95it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32890.68it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.76 vs 0.83)'])] whisper=0.031 unheard=[] lively=23.9
+     take 2: bad=0 [] whisper=0.094 unheard=[] lively=22.4
+     take 3: bad=2 [('الأُوضَة', ['article il- not said (ال dropped)']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.74 vs 0.80)'])] whisper=0.000 unheard=[] lively=23.3
+     take 4: bad=3 [('نَار', ['A->U']), ('هَفْتَح', ['dropped A']), ('voice', ['third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.88)'])] whisper=0.000 unheard=[] lively=21.7
+     take 5: bad=1 [('voice', ['third voice at 1.25 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.84)'])] whisper=0.000 unheard=[] lively=14.6
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=20.9
+   => BEST bad=0 [] whisper=0.094 (6 takes)
+      say: حَرّ نَار! هَفْتَح التَّلَّاجَة وِأَبَرَّد الأُوضَة!
+      heard: هار نعر هفتح التلاجة وأبرد القوضة
+      phones: ħ a r n a r h a f t a ħ e t a l l e ɡ ɔ ʔ a b a r d u l uː d a
+TOTAL dur 18.53 s | lines with vowel issues: 0 | worst whisper 0.094
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14933.24it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 47546.77it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=1 pauses=0 | حر@0.00 | نار!@0.20 | هفتح@0.55 | التلاجة@0.99 | وأبرّد@1.41 | الأوضة!@1.77
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | هتبرد@0.00 | حبة@0.43 | وبعدين@0.75 | هتسخن@1.36 | أكتر!@1.76
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | التلاجة@0.00 | مش@0.64 | بتعمل@0.84 | برد@1.42 | بتاخد@1.55 | الحرارة@2.21 | من@2.73 | الأكل@2.87 | وترميها@3.25 | من@3.83 | ورا!@3.97
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | التلاجة@0.28 | بتسخن@0.74 | الأوضة@1.10 | وهي@1.42 | بتبرد@1.70 | الأكل؟!@2.12
+l4 cut 0.43s flow=tight nbad=0 pauses=0 | وكمان@0.00 | الموتور@0.42 | بيشتغل@0.90 | زيادة@1.38 | فبيطلع@1.84 | حرارة@2.49 | فوق@2.93 | الحرارة!@3.17
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هدخل@0.47 | أنام@0.89 | في@1.11 | التلاجة@1.19 | جنب@1.53 | الجبنة!@1.75
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8161.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6042.13it/s]
+[0] E/Mariam: حر نار! هفتح التلاجة وأبرّد الأوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40716.74it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20763.49it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('حَرّ', ['extra vowel U']), ('وِأَبَرَّد', ['A->U']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.71 vs 0.83)'])] whisper=0.031 unheard=[] lively=23.1
+     take 2: bad=2 [('وِأَبَرَّد', ['A->U']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.74 vs 0.86)'])] whisper=0.000 unheard=[] lively=23.3
+     take 3: bad=3 [('حَرّ', ['extra vowel O']), ('التَّلَّاجَة', ['shadda not held (doubled consonant said single) (0.69 vs moaz 1.7)']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.78 vs 0.79)'])] whisper=0.000 unheard=[] lively=25.2
+     take 4: bad=2 [('وِأَبَرَّد', ['A->U']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.69 vs 0.93)'])] whisper=0.031 unheard=[] lively=20.8
+     take 5: bad=2 [('حَرّ', ['A->U']), ('هَفْتَح', ['dropped A'])] whisper=0.000 unheard=[] lively=23.7
+     take 6: bad=1 [('الأُوضَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.5
+     take 7: bad=2 [('وِأَبَرَّد', ['A->U']), ('voice', ['third voice at 1.25 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.79)'])] whisper=0.000 unheard=[] lively=25.0
+     take 8: bad=3 [('هَفْتَح', ['dropped A']), ('الأُوضَة', ['article il- not said (ال dropped)']), ('voice', ['third voice at 1.25 s: sounds like Ramy (the other sex) more than Mariam (0.83 vs 0.94)'])] whisper=0.031 unheard=[] lively=17.2
+   => BEST bad=1 [(5, 'الأُوضَة', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حَرّ نار! هَفْتَح التَّلَّاجَة وِأَبَرَّد الأُوضَة!
+      heard: حر نار هفتح التلاجة وأبرد القوضة
+      phones: a r r ɔ n ɔ r h a f t a ħ e t e l l ɛ ɡ ɔ ɔ b a r ɔ b l u d a
+TOTAL dur 17.71 s | lines with vowel issues: 1 | worst whisper 0.037
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7385.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6297.32it/s]
+[0] E/Mariam: حر نار! هفتح التلاجة وأبرّد الأوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45963.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17461.77it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('حَرّ', ['extra vowel U']), ('التَّلَّاجَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.3
+     take 2: bad=1 [('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.65 vs 0.91)'])] whisper=0.000 unheard=[] lively=19.6
+     take 3: bad=2 [('حَرّ', ['extra vowel O']), ('التَّلَّاجَة', ['A->O', 'article il- not said (ال dropped)'])] whisper=0.031 unheard=[] lively=13.2
+     take 4: bad=3 [('هَفْتَح', ['dropped A']), ('التَّلَّاجَة', ['article il- not said (ال dropped)']), ('وِأَبَرَّد', ['A->U'])] whisper=0.000 unheard=[] lively=22.1
+     take 5: bad=1 [('وِأَبَرَّد', ['A->U'])] whisper=0.031 unheard=[] lively=24.5
+     take 6: bad=2 [('هَفْتَح', ['dropped A']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.75 vs 0.83)'])] whisper=0.000 unheard=[] lively=19.0
+     take 7: bad=5 [('حَرّ', ['extra vowel O']), ('هَفْتَح', ['dropped A']), ('التَّلَّاجَة', ['dropped A']), ('وِأَبَرَّد', ['A->U']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.73 vs 0.80)'])] whisper=0.000 unheard=[] lively=23.7
+     take 8: bad=1 [('نَار', ['extra vowel O'])] whisper=0.000 unheard=[] lively=23.0
+   => BEST bad=1 [(4, 'وِأَبَرَّد', ['A->U'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: حر نَار! هفتح التلاجة وأبرد الأوضة!
+      heard: حر نار هفتح التلاجة وبرد القوضة
+      phones: ħ a r y n ɔ r h a f t a ħ e t ɛ l ɛ ɡ ɔ ɔ b a r u d u l uː d ɔ
+TOTAL dur 17.73 s | lines with vowel issues: 1 | worst whisper 0.037
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8474.44it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6577.41it/s]
+[0] E/Mariam: حر نار! هفتح التلاجة وأبرّد الأوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45163.04it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24320.64it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('هَفْتَح', ['dropped A']), ('الأُوضَة', ['A->U']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.72 vs 0.91)'])] whisper=0.000 unheard=[] lively=20.1
+     take 2: bad=2 [('هَفْتَح', ['dropped A']), ('voice', ['third voice at 1.25 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.95)'])] whisper=0.000 unheard=[] lively=20.3
+     take 3: bad=1 [('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.71 vs 0.83)'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=1 [('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.69 vs 0.86)'])] whisper=0.000 unheard=[] lively=18.2
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=19.6
+     take 6: bad=2 [('الأُوضَة', ['article il- not said (ال dropped)']), ('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.68 vs 0.91)'])] whisper=0.031 unheard=[] lively=21.6
+     take 7: bad=1 [('voice', ['third voice at 1.25 s: sounds like Hassan (the other sex) more than Mariam (0.77 vs 0.83)'])] whisper=0.000 unheard=[] lively=23.1
+     take 8: bad=1 [('حَرّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=19.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: حر نار! هَفْتَح التلاجة وِأَبَرَّد الأوضة!
+      heard: حر نار هفتح التلاجة وأبرد القوضة
+      phones: ħ a r y n ɔ r h a s p ɛ ħ e t e l e ɡ ɔ ɔ b a r ɔ d ə l uː d a
+TOTAL dur 17.73 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39666.87it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23172.95it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=1 pauses=0 | حر@0.00 | نار!@0.26 | هفتح@0.66 | التلاجة@1.06 | وأبرّد@1.44 | الأوضة!@1.84
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | هتبرد@0.00 | حبة@0.43 | وبعدين@0.75 | هتسخن@1.36 | أكتر!@1.76
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | التلاجة@0.00 | مش@0.64 | بتعمل@0.84 | برد@1.42 | بتاخد@1.55 | الحرارة@2.21 | من@2.73 | الأكل@2.87 | وترميها@3.25 | من@3.83 | ورا!@3.97
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | التلاجة@0.28 | بتسخن@0.74 | الأوضة@1.10 | وهي@1.42 | بتبرد@1.70 | الأكل؟!@2.12
+l4 cut 0.43s flow=tight nbad=0 pauses=0 | وكمان@0.00 | الموتور@0.42 | بيشتغل@0.90 | زيادة@1.38 | فبيطلع@1.84 | حرارة@2.49 | فوق@2.93 | الحرارة!@3.17
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هدخل@0.47 | أنام@0.89 | في@1.11 | التلاجة@1.19 | جنب@1.53 | الجبنة!@1.75
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7049.78it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6186.79it/s]
+[0] E/Mariam: حر نار! هفتح التلاجة وأبرّد الأوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43102.96it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 41205.68it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=20.7
+     take 2: bad=0 [] whisper=0.031 unheard=[] lively=24.3
+   => BEST bad=0 [] whisper=0.031 (2 takes)
+      say: حَرّ نَار! هَفْتَح التَّلَّاجَة وِأَبَرَّد الأُوضَة!
+      heard: هر نار هفتح التلاجة وأبرد القوضة
+      phones: h a r r y n ɔ h a f t a ħ e t e l ɛ ɡ ɔ a b a r ɔ d ə l uː d a
+TOTAL dur 17.67 s | lines with vowel issues: 0 | worst whisper 0.037
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21525.13it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 46137.00it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | حر@0.00 | نار!@0.24 | هفتح@0.70 | التلاجة@1.00 | وأبرّد@1.38 | الأوضة!@1.74
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | هتبرد@0.00 | حبة@0.43 | وبعدين@0.75 | هتسخن@1.36 | أكتر!@1.76
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | التلاجة@0.00 | مش@0.64 | بتعمل@0.84 | برد@1.42 | بتاخد@1.55 | الحرارة@2.21 | من@2.73 | الأكل@2.87 | وترميها@3.25 | من@3.83 | ورا!@3.97
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | التلاجة@0.28 | بتسخن@0.74 | الأوضة@1.10 | وهي@1.42 | بتبرد@1.70 | الأكل؟!@2.12
+l4 cut 0.43s flow=tight nbad=0 pauses=0 | وكمان@0.00 | الموتور@0.42 | بيشتغل@0.90 | زيادة@1.38 | فبيطلع@1.84 | حرارة@2.49 | فوق@2.93 | الحرارة!@3.17
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | هدخل@0.47 | أنام@0.89 | في@1.11 | التلاجة@1.19 | جنب@1.53 | الجبنة!@1.75
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 47697.19it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A40] 20.45s 1227 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A40/FS-A40.mp4

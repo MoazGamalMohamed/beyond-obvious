@@ -134,3 +134,215 @@ l4 cut 0.44s flow=live nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغي�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
 [FS/FS-A31] 20.29s 1217 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/FS-A31.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5441.19it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 407/527 [00:00<00:00, 4068.58it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5012.80it/s]
+[2] P/Mohammed: والحشرات كبرت أوي… فيه حشرة طيارة جناحها زي جناح الحمامة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14827.04it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18580.81it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.036 unheard=[] lively=16.4
+     take 2: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.018 unheard=[] lively=11.9
+     take 3: bad=2 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('الحَمَامَة', ['article il- not said (ال dropped)'])] whisper=0.036 unheard=[] lively=15.2
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=16.1
+     take 5: bad=1 [('جِنَاح', ['dropped I*'])] whisper=0.018 unheard=[] lively=13.5
+     take 6: bad=1 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.018 unheard=[] lively=13.1
+     take 7: bad=2 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('voice', ['third voice at 3.00 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.80)'])] whisper=0.018 unheard=[] lively=13.6
+     take 8: bad=2 [('جِنَاحْهَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('جِنَاح', ['dropped A'])] whisper=0.036 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِالحَشَرَات كِبْرِت أَوِي، فِيه حَشَرَة طَيَّارَة جناحها زَيّ جناح الحمامة!
+      heard: والحشرات كبرت قوي فيه حشرة طيارة جناحها زي جناح الحمامة
+      phones: w a l x ɑ ʃ ɑ r o t k i b r i t a i f iː h ɑ ʃ ɑ r ɑ t ɑ j oː r ɑ ɡ n a ħ a z a iː j i ɡ n e ħ e l ħ a m e m
+TOTAL dur 17.94 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19336.37it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25528.79it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الأكسجين@0.25 | زاد@0.63 | هنتنفس@0.95 | أحسن@1.39 | ومش@1.65 | هنتعب@1.83 | أبدًا!@2.17
+l1 cut 0.36s flow=tight nbad=0 pauses=0 | حصل@0.00 | فعلًا@0.37 | من@0.75 | تلتمية@0.99 | مليون@1.27 | سنة.@1.69
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | والحشرات@0.00 | كبرت@0.50 | أوي@0.86 | فيه@1.16 | حشرة@1.39 | طيارة@1.81 | جناحها@2.29 | زي@2.75 | جناح@3.13 | الحمامة!@3.51
+l3 cut 0.00s flow=tight nbad=1 pauses=0 | حشرة@0.00 | أكبر@0.42 | من@0.74 | الحمامة؟!@0.86 | أنا@1.59 | مش@1.75 | نازلة@1.93 | من@2.21 | البيت!@2.33
+l4 cut 0.44s flow=tight nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغيرة@0.70 | كانت@1.18 | بتولع@1.60 | حتى@2.00 | الشجر@2.26 | المبلول!@2.64
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5049.16it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 395/527 [00:00<00:00, 3947.11it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4876.85it/s]
+[3] E/Mariam: حشرة أكبر من الحمامة؟! أنا مش نازلة من البيت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13717.87it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 16788.83it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('حَشَرَة', ['A->I']), ('مِن', ['dropped I'])] whisper=0.024 unheard=[] lively=19.4
+     take 2: bad=2 [('الحَمَامَة', ['article l not said (ال dropped)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=22.0
+     take 3: bad=2 [('الحَمَامَة', ['article il- not said (ال dropped)']), ('مِن', ['dropped I'])] whisper=0.024 unheard=[] lively=17.3
+     take 4: bad=1 [('الحَمَامَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.3
+     take 5: bad=4 [('أَكْبَر', ['dropped A*']), ('مِن', ['dropped I']), ('الحَمَامَة', ['article l not said (ال dropped)']), ('البِيت', ['article il- not said (ال dropped)'])] whisper=0.024 unheard=[] lively=17.0
+     take 6: bad=1 [('حَشَرَة', ['dropped A*'])] whisper=0.024 unheard=[] lively=17.4
+     take 7: bad=1 [('أَكْبَر', ['dropped A*'])] whisper=0.024 unheard=[] lively=20.2
+     take 8: bad=2 [('حَشَرَة', ['A->U']), ('البِيت', ['extra vowel A'])] whisper=0.131 unheard=[] lively=18.2
+   => BEST bad=1 [(1, 'أَكْبَر', ['dropped A*'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: حشرة أكبر مِن الحمامة؟ أَنَا مِش نَازْلَة مِن البيت!
+      heard: حشرة أكبر من الحماية أنا مش نازلة من البيت
+      phones: ħ a ʃ ɔ r a ɡ b a r m i n e l ħ a m eː a n n i ʃ n a z l a m i n i l b iː t
+TOTAL dur 17.28 s | lines with vowel issues: 1 | worst whisper 0.024
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4873.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 391/527 [00:00<00:00, 3909.42it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4982.09it/s]
+[3] E/Mariam: حشرة أكبر من الحمامة؟! أنا مش نازلة من البيت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24126.78it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25036.13it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('حَشَرَة', ['dropped A*', 'A->I']), ('voice', ["third voice at 1.00 s: not Mariam's voice (0.64 to the locked print)"])] whisper=0.000 unheard=[] lively=17.9
+     take 2: bad=1 [('حَشَرَة', ['dropped A*'])] whisper=0.024 unheard=[] lively=19.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.0
+     take 4: bad=2 [('حَشَرَة', ['dropped A*']), ('الحَمَامَة', ['A->I'])] whisper=0.000 unheard=[] lively=17.0
+     take 5: bad=0 [] whisper=0.024 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.024 (5 takes)
+      say: حشرة أكبر مِن الحمامة؟ أَنَا مِش نَازْلَة مِن البِيت!
+      heard: حشرة أكبر من الحماية أنا مش نازلة من البيت
+      phones: ħ a ʃ o r a ʔ a ɡ b a r m i n e l ħ a m eː j a a n a m i ʃ n a z n a m i n i l b iː t
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.024
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25636.96it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12011.59it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الأكسجين@0.25 | زاد@0.63 | هنتنفس@0.95 | أحسن@1.39 | ومش@1.65 | هنتعب@1.83 | أبدًا!@2.17
+l1 cut 0.36s flow=tight nbad=0 pauses=0 | حصل@0.00 | فعلًا@0.37 | من@0.75 | تلتمية@0.99 | مليون@1.27 | سنة.@1.69
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | والحشرات@0.00 | كبرت@0.50 | أوي@0.86 | فيه@1.16 | حشرة@1.39 | طيارة@1.81 | جناحها@2.29 | زي@2.75 | جناح@3.13 | الحمامة!@3.51
+l3 cut 0.00s flow=tight nbad=1 pauses=0 | حشرة@0.00 | أكبر@0.42 | من@0.72 | الحمامة؟!@0.88 | أنا@1.56 | مش@1.84 | نازلة@2.02 | من@2.30 | البيت!@2.40
+l4 cut 0.44s flow=tight nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغيرة@0.70 | كانت@1.18 | بتولع@1.60 | حتى@2.00 | الشجر@2.26 | المبلول!@2.64
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5065.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 420/527 [00:00<00:00, 4194.62it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4660.66it/s]
+[3] E/Mariam: حشرة أكبر من الحمامة؟! أنا مش نازلة من البيت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18829.45it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18154.80it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الحَمَامَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.1
+     take 2: bad=0 [] whisper=0.024 unheard=[] lively=21.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=19.6
+   => BEST bad=0 [] whisper=0.024 (3 takes)
+      say: حَشَرَة أَكْبَر مِن الحمامة؟ أَنَا مِش نَازْلَة مِن البِيت!
+      heard: حشرة أكبر من الحماية أنا مش نازلة من البيت
+      phones: h a ʃ a r a a ɡ b a r m i n n e l ħ a m eː a n m i ʃ n a z l m i n i l b iː t
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.024
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10945.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24297.86it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الأكسجين@0.25 | زاد@0.63 | هنتنفس@0.95 | أحسن@1.39 | ومش@1.65 | هنتعب@1.83 | أبدًا!@2.17
+l1 cut 0.36s flow=tight nbad=0 pauses=0 | حصل@0.00 | فعلًا@0.37 | من@0.75 | تلتمية@0.99 | مليون@1.27 | سنة.@1.69
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | والحشرات@0.00 | كبرت@0.50 | أوي@0.86 | فيه@1.16 | حشرة@1.39 | طيارة@1.81 | جناحها@2.29 | زي@2.75 | جناح@3.13 | الحمامة!@3.51
+l3 cut 0.00s flow=tight nbad=2 pauses=0 | حشرة@0.00 | أكبر@0.34 | من@0.64 | الحمامة؟!@0.82 | أنا@1.54 | مش@1.66 | نازلة@1.80 | من@2.12 | البيت!@2.38
+l4 cut 0.44s flow=tight nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغيرة@0.70 | كانت@1.18 | بتولع@1.60 | حتى@2.00 | الشجر@2.26 | المبلول!@2.64
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7916.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7307.03it/s]
+[3] E/Mariam: حشرة أطول من الحمامة؟! أنا مش نازلة من البيت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37014.98it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42712.18it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('أَنَا', ['dropped A']), ('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.0
+     take 2: bad=3 [('أَطْوَل', ['extra vowel A']), ('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.024 unheard=[] lively=15.0
+     take 3: bad=2 [('أَطْوَل', ['extra vowel A']), ('البِيت', ['extra vowel A'])] whisper=0.024 unheard=[] lively=20.4
+     take 4: bad=3 [('أَنَا', ['A->I']), ('مِش', ['dropped I']), ('مِن', ['dropped I'])] whisper=0.108 unheard=[] lively=20.6
+     take 5: bad=4 [('أَطْوَل', ['extra vowel A']), ('الحَمَامَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('مِش', ['dropped I']), ('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=18.1
+     take 6: bad=2 [('أَنَا', ['dropped A']), ('مِن', ['dropped I'])] whisper=0.024 unheard=[] lively=19.6
+     take 7: bad=2 [('حَشَرَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('الحَمَامَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=3 [('الحَمَامَة', ['article il- not said (ال dropped)']), ('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.024 unheard=[] lively=22.3
+   => BEST bad=2 [(1, 'أَطْوَل', ['extra vowel A']), (8, 'البِيت', ['extra vowel A'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: حشرة أطول من الحمامة؟ أنا مِش نازلة مِن البيت!
+      heard: حشرة أطول من الحمام أنا مش نازلة من البيت
+      phones: ħ a ʃ r a ʔ a t w a a l m i n a l ħ a m eː m ʔ a n a m i ʃ n a z l a m i n n i a l b iː t
+TOTAL dur 17.28 s | lines with vowel issues: 1 | worst whisper 0.024
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9064.10it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7264.79it/s]
+[3] E/Mariam: حشرة أطول من الحمامة؟! أنا مش نازلة من البيت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23792.38it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22745.41it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('أَطْوَل', ['dropped A*', 'extra vowel A']), ('الحَمَامَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('مِش', ['dropped I']), ('البِيت', ['extra vowel A', 'extra vowel A'])] whisper=0.048 unheard=[] lively=17.6
+     take 2: bad=4 [('أَطْوَل', ['dropped A*']), ('الحَمَامَة', ['article l not said (ال dropped)']), ('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.048 unheard=[] lively=21.4
+     take 3: bad=1 [('أَطْوَل', ['extra vowel A'])] whisper=0.024 unheard=[] lively=17.2
+     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.024 unheard=[] lively=25.4
+     take 5: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=18.1
+     take 6: bad=2 [('أَنَا', ['dropped A']), ('مِش', ['dropped I'])] whisper=0.048 unheard=[] lively=20.0
+     take 7: bad=3 [('أَطْوَل', ['dropped A*', 'extra vowel A']), ('الحَمَامَة', ['article l not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=16.1
+     take 8: bad=2 [('حَشَرَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('الحَمَامَة', ['article il- not said (ال dropped)'])] whisper=0.024 unheard=[] lively=22.6
+   => BEST bad=1 [(5, 'مِش', ['dropped I'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: حَشَرَة أطول من الحمامة؟ أنا مش نازلة مِن البيت!
+      heard: حشرة أطول من الحماية أنا مش نازلة من البيت
+      phones: ħ a ʃ ɑ r ʔ a t w a l m e a l ħ a m eː j a a n m ʃ n a s l e m i n n i l b iː t
+TOTAL dur 17.28 s | lines with vowel issues: 1 | worst whisper 0.024
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9193.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7367.75it/s]
+[3] E/Mariam: حشرة أطول من الحمامة؟! أنا مش نازلة من البيت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19636.12it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 41424.46it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('أَطْوَل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=23.1
+     take 2: bad=0 [] whisper=0.024 unheard=[] lively=20.7
+     take 3: bad=1 [('الحَمَامَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.7
+     take 4: bad=2 [('الحَمَامَة', ['article l not said (ال dropped)']), ('أَنَا', ['dropped A'])] whisper=0.024 unheard=[] lively=20.0
+     take 5: bad=0 [] whisper=0.048 unheard=[] lively=20.2
+   => BEST bad=0 [] whisper=0.024 (5 takes)
+      say: حَشَرَة أطول مِن الحَمَامَة؟ أَنَا مِش نَازْلَة مِن البِيت!
+      heard: حشرة أطول من الحمامة أنا مش نزلة من البيت
+      phones: ħ a ʃ a r ʔ a t w a l m i n a l ħ a m eː m ʔ a n m i ʃ n a z l a m i n i l b iː d
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.024
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40526.52it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24361.00it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الأكسجين@0.25 | زاد@0.63 | هنتنفس@0.95 | أحسن@1.39 | ومش@1.67 | هنتعب@1.83 | أبدًا!@2.17
+l1 cut 0.36s flow=tight nbad=0 pauses=0 | حصل@0.00 | فعلًا@0.37 | من@0.75 | تلتمية@0.99 | مليون@1.27 | سنة.@1.69
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | والحشرات@0.00 | كبرت@0.50 | أوي@0.86 | فيه@1.16 | حشرة@1.49 | طيارة@1.83 | جناحها@2.29 | زي@2.77 | جناح@3.13 | الحمامة!@3.51
+l3 cut 0.00s flow=tight nbad=1 pauses=0 | حشرة@0.00 | أطول@0.36 | من@0.66 | الحمامة؟!@0.80 | أنا@1.47 | مش@1.73 | نازلة@1.91 | من@2.19 | البيت!@2.31
+l4 cut 0.44s flow=tight nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغيرة@0.70 | كانت@1.20 | بتولع@1.60 | حتى@2.00 | الشجر@2.26 | المبلول!@2.64
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8174.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6998.78it/s]
+[3] E/Mariam: حشرة أطول من الحمامة؟! أنا مش نازلة من البيت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42614.42it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43288.90it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('حَشَرَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('أَطْوَل', ['dropped A*']), ('مِن', ['dropped I']), ('الحَمَامَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.0
+     take 2: bad=0 [] whisper=0.048 unheard=[] lively=19.5
+     take 3: bad=3 [('أَطْوَل', ['dropped A*']), ('الحَمَامَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=15.7
+     take 4: bad=2 [('أَطْوَل', ['extra vowel A']), ('الحَمَامَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.6
+     take 5: bad=3 [('أَطْوَل', ['extra vowel A']), ('الحَمَامَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('البِيت', ['extra vowel A'])] whisper=0.108 unheard=[] lively=22.0
+     take 6: bad=3 [('حَشَرَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('أَطْوَل', ['extra vowel A']), ('الحَمَامَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.3
+     take 7: bad=3 [('حَشَرَة', ['A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('الحَمَامَة', ['article l not said (ال dropped)']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=12.6
+     take 8: bad=1 [('حَشَرَة', ['A->U'])] whisper=0.000 unheard=[] lively=20.1
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: حشرة أطول من الحمامة؟ أَنَا مِش نَازْلَة مِن البِيت!
+      heard: حشرة أطول من الحماه أنا مش نزلة من البيت
+      phones: ħ a ʃ r ʔ a t w a l m i n a l ħ a m eː h ʔ a n m i ʃ n a z l a m i n i l b iː d
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.048
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40244.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22446.58it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | الأكسجين@0.25 | زاد@0.63 | هنتنفس@0.95 | أحسن@1.39 | ومش@1.67 | هنتعب@1.83 | أبدًا!@2.17
+l1 cut 0.36s flow=tight nbad=0 pauses=0 | حصل@0.00 | فعلًا@0.37 | من@0.75 | تلتمية@0.99 | مليون@1.27 | سنة.@1.69
+l2 cut 0.33s flow=tight nbad=0 pauses=0 | والحشرات@0.00 | كبرت@0.50 | أوي@0.86 | فيه@1.16 | حشرة@1.49 | طيارة@1.83 | جناحها@2.29 | زي@2.77 | جناح@3.13 | الحمامة!@3.51
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | حشرة@0.00 | أطول@0.34 | من@0.60 | الحمامة؟!@0.76 | أنا@1.38 | مش@1.76 | نازلة@1.96 | من@2.24 | البيت!@2.38
+l4 cut 0.44s flow=tight nbad=0 pauses=0 | وأي@0.00 | شرارة@0.30 | صغيرة@0.70 | كانت@1.20 | بتولع@1.60 | حتى@2.00 | الشجر@2.26 | المبلول!@2.64
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | سيبوا@0.24 | الأكسجين@0.44 | زي@0.80 | ما@1.00 | هو@1.14 | أحسن!@1.45
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21496.82it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A31] 19.94s 1196 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/FS-A31.mp4

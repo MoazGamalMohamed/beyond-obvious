@@ -361,3 +361,117 @@ l4 cut 0.53s flow=tight nbad=0 pauses=0 | عشان@0.00 | طعم@0.40 | الطم
 l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | هاخد@0.48 | طماطم@0.94 | في@1.26 | الشنطة!@1.36
 [FS/FS-B40] 21.10s 1265 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B40/FS-B40.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13320.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13586.48it/s]
+[2] P/Mohammed: الهوا هناك ناشف والضغط واطي… فطعم الملح والسكر بيضعف حوالي التلت!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30602.19it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31906.79it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('نَاشِف', ['dropped I']), ('بِيِضْعَف', ['dropped I*']), ('voice', ['third voice at 3.50 s: sounds like Yara (the other sex) more than Mohammed (0.72 vs 0.77)'])] whisper=0.060 unheard=[] lively=17.7
+     take 2: bad=0 [] whisper=0.060 unheard=[] lively=13.1
+     take 3: bad=1 [('بِيِضْعَف', ['I->O (unclear)'])] whisper=0.060 unheard=[] lively=17.1
+     take 4: bad=4 [('وِالضَّغْط', ['A->U']), ('فَطَعْم', ['extra vowel A']), ('بِيِضْعَف', ['I->U (unclear)']), ('التِّلْت', ['extra vowel I'])] whisper=0.060 unheard=[] lively=15.1
+     take 5: bad=2 [('وِالسُّكَّر', ['dropped A*']), ('بِيِضْعَف', ['I->O (unclear)'])] whisper=0.060 unheard=[] lively=16.2
+     take 6: bad=2 [('نَاشِف', ['dropped I']), ('voice', ['third voice at 4.00 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.81)'])] whisper=0.060 unheard=[] lively=14.2
+     take 7: bad=0 [] whisper=0.060 unheard=[] lively=12.7
+   => BEST bad=0 [] whisper=0.06 (7 takes)
+      say: الهَوَا هِنَاك ناشف وِالضَّغْط وَاطِي، فَطَعْم المَلْح وِالسُّكَّر بيضعف حَوَالِي التِّلْت!
+      heard: الهوى هناك ناشف والضغط واطي فطعم الملح والسكر بيضعف حوالي التلت
+      phones: i l h aʊ w h i n eː k n eː ʃ i f uː d a x t uː oː t i f a t aː m i l m ɛ l ħ e u s s u k a r b i j d aː f a ħ a w e l i t i l t
+[3] E/Mariam: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+     take 1: bad=2 [('طَعْمَهَا', ['dropped A*', 'dropped A*']), ('voice', ["voice drift 0.58-0.99 s at 137 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.58 vs 0.88)'])] whisper=0.000 unheard=[] lively=26.6
+     take 2: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.51 vs 0.86)'])] whisper=0.000 unheard=[] lively=23.3
+     take 3: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ["voice drift 0.17-0.65 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.45 vs 0.86)'])] whisper=0.027 unheard=[] lively=29.6
+     take 4: bad=1 [('وِالطَّمَاطِم', ['dropped I'])] whisper=0.129 unheard=[] lively=20.5
+     take 5: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.70 vs 0.79)'])] whisper=0.000 unheard=[] lively=19.7
+     take 6: bad=1 [('voice', ["voice drift 0.19-0.85 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.50 vs 0.86)'])] whisper=0.000 unheard=[] lively=24.2
+     take 7: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.78)'])] whisper=0.000 unheard=[] lively=20.1
+     take 8: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ["voice drift 0.18-0.70 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.55 vs 0.89)'])] whisper=0.210 unheard=['ليه'] lively=17.2
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.19-0.85 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.50 vs 0.86)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: طَب والطماطم؟ ليه طَعْمَهَا أحلى في الطَّيَّارَة؟
+      heard: طب والطماطم ليه طعمها أحلى في الطيارة؟
+      phones: d a b u t a m ɔ t ə m l ɪ t a m a h ɛ ʔ a ħ l a f ə t̪ a j ɔ r a
+[5] E/Mariam: خلاص… هاخد طماطم في الشنطة!
+     take 1: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.67 vs 0.87)'])] whisper=0.040 unheard=[] lively=11.6
+     take 2: bad=1 [('voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.85)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.80)'])] whisper=0.000 unheard=[] lively=17.7
+     take 3: bad=2 [('طَمَاطِم', ['dropped I']), ('voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.79)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.86)'])] whisper=0.040 unheard=[] lively=22.0
+     take 4: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.74)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.90)'])] whisper=0.000 unheard=[] lively=18.1
+     take 5: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.64 vs 0.65)', 'third voice at 1.00 s: sounds like Karim (the other sex) more than Mariam (0.70 vs 0.83)'])] whisper=0.000 unheard=[] lively=22.2
+     take 6: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.76)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.88)'])] whisper=0.000 unheard=[] lively=17.2
+     take 7: bad=2 [('طَمَاطِم', ['dropped A*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.79)'])] whisper=0.000 unheard=[] lively=20.3
+     take 8: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.59 vs 0.86)'])] whisper=1.260 unheard=['خلاص', 'هاخد', 'طماطم'] lively=18.5
+   => BEST bad=1 [(-1, 'voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.64 vs 0.65)', 'third voice at 1.00 s: sounds like Karim (the other sex) more than Mariam (0.70 vs 0.83)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خلاص، هاخد طماطم في الشَّنْطَة!
+      heard: خلاص هاخد طماطم في الشنطة
+      phones: x a l ɔ s h a x u t[ o m a t i m f e ʃ a n t[ a
+TOTAL dur 19.05 s | lines with vowel issues: 2 | worst whisper 0.161
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13734.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13679.48it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52439.62it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30023.00it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('طَعْمَهَا', ['dropped A*']), ('أَحْلَى', ['extra vowel A where the script has a sukun']), ('voice', ["voice drift 0.18-0.81 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.44 vs 0.84)'])] whisper=0.000 unheard=[] lively=27.5
+     take 2: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ["voice drift 0.18-0.80 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.48 vs 0.89)'])] whisper=0.027 unheard=[] lively=27.4
+     take 3: bad=2 [('طَعْمَهَا', ['dropped A*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.74)'])] whisper=0.000 unheard=[] lively=16.8
+     take 4: bad=1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.57 vs 0.88)'])] whisper=0.210 unheard=['ليه'] lively=29.4
+     take 5: bad=3 [('طَعْمَهَا', ['dropped A*']), ('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.86)'])] whisper=0.000 unheard=[] lively=21.8
+     take 6: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ["voice drift 0.36-0.79 s at 127 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.50 vs 0.84)'])] whisper=0.027 unheard=[] lively=23.5
+     take 7: bad=3 [('طَعْمَهَا', ['dropped A*']), ('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.49 vs 0.83)'])] whisper=0.000 unheard=[] lively=19.5
+     take 8: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.49 vs 0.84)'])] whisper=0.000 unheard=[] lively=10.8
+   => BEST bad=1 [(-1, 'voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.49 vs 0.84)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: طب وِالطَّمَاطِم؟ ليه طَعْمَهَا أحلى في الطَّيَّارَة؟
+      heard: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+      phones: t a b u t a m ɔ t ə m l i t a m a h a a ħ l a s u tː a j ɔ r a
+[5] E/Mariam: خلاص… هاخد طماطم في الشنطة!
+     take 1: bad=1 [('voice', ["voice drift 0.23-0.44 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.66-1.29 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.50 vs 0.89)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.66 vs 0.88)'])] whisper=0.195 unheard=[] lively=21.6
+     take 2: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.65 vs 0.74)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.87)'])] whisper=0.000 unheard=[] lively=21.8
+     take 3: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.83)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.88)'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=1 [('voice', ["voice drift 1.64-1.91 s at 529 Hz = 2.59x Mariam's normal pitch (squeal)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.69 vs 0.87)'])] whisper=0.000 unheard=[] lively=29.6
+     take 5: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.79)'])] whisper=0.000 unheard=[] lively=14.2
+     take 6: bad=0 [] whisper=0.350 unheard=['هاخد', 'طماطم'] lively=21.6
+     take 7: bad=1 [('voice', ["voice drift 1.43-1.91 s at 131 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.62 vs 0.66)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.89)'])] whisper=0.000 unheard=[] lively=18.4
+     take 8: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.63 vs 0.67)'])] whisper=0.000 unheard=[] lively=16.8
+   => BEST bad=0 [] whisper=0.35 (8 takes)  <-- CHECK
+      say: خَلَاص، هَاخُد طَمَاطِم فِي الشَّنْطَة!
+      heard: خلاص هاي خطط ماطن في الشنطة
+      phones: x a l ɔ s h ɛ x ʊ b a m ɔ t ə m v ə ʃ ɔ n t a
+TOTAL dur 18.84 s | lines with vowel issues: 1 | worst whisper 0.35
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 19425.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13129.23it/s]
+[3] E/Mariam: طب والطماطم؟ ليه طعمها أحلى في الطيارة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41069.35it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31536.12it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('وِالطَّمَاطِم', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.47 vs 0.77)'])] whisper=0.000 unheard=[] lively=26.5
+     take 2: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ["voice drift 0.19-0.94 s at 113 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.49 vs 0.89)'])] whisper=0.027 unheard=[] lively=31.0
+     take 3: bad=3 [('وِالطَّمَاطِم', ['dropped I']), ('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.52 vs 0.85)'])] whisper=0.027 unheard=[] lively=24.6
+     take 4: bad=1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.53 vs 0.86)'])] whisper=0.000 unheard=[] lively=23.9
+     take 5: bad=1 [('voice', ["voice drift 0.19-0.88 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.62 vs 0.82)'])] whisper=0.000 unheard=[] lively=25.4
+     take 6: bad=1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.62 vs 0.92)'])] whisper=0.000 unheard=[] lively=22.1
+     take 7: bad=2 [('أَحْلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.52 vs 0.91)'])] whisper=0.000 unheard=[] lively=23.2
+     take 8: bad=1 [('أَحْلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=21.4
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.19-0.88 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.62 vs 0.82)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: طَب وِالطَّمَاطِم؟ ليه طَعْمَهَا أَحْلَى فِي الطَّيَّارَة؟
+      heard: طب والطماطم ليه طعمها أحلى في الطيارة؟
+      phones: t a b uː t a m a t ə l i t a m a h a ʔ a ħ l a f a t̪ a j ɔ r a
+[5] E/Mariam: خلاص… هاخد طماطم في الشنطة!
+     take 1: bad=1 [('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.70 vs 0.83)'])] whisper=0.390 unheard=['هاخد', 'طماطم'] lively=15.1
+     take 2: bad=2 [('طَمَاطِم', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.84)'])] whisper=0.040 unheard=[] lively=25.0
+     take 3: bad=1 [('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.86)'])] whisper=0.390 unheard=['طماطم'] lively=18.7
+     take 4: bad=1 [('voice', ["voice drift 0.25-0.43 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.52 vs 0.66)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.79)'])] whisper=0.000 unheard=[] lively=23.2
+     take 5: bad=1 [('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.74)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.86)'])] whisper=0.000 unheard=[] lively=25.9
+     take 6: bad=1 [('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.91)'])] whisper=0.000 unheard=[] lively=21.5
+     take 7: bad=1 [('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.78)'])] whisper=0.080 unheard=[] lively=19.1
+     take 8: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.79)'])] whisper=0.000 unheard=[] lively=18.9
+   => BEST bad=1 [(-1, 'voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.74)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.86)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خلاص، هاخد طماطم فِي الشَّنْطَة!
+      heard: خلاص هاخد طماطم في الشنطة
+      phones: x a l o s h ɛ x u t[ ɑ m o t[ i m f e ʃ ɑ n t[ a
+TOTAL dur 19.05 s | lines with vowel issues: 2 | worst whisper 0.161

@@ -1,26 +1,20 @@
   [FS-B46] line 5: slip-prone word 'أذاكره' (failed 81% of 36 takes) - consider rewording
 [FS-B46] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39878.57it/s]
-[FS-B46] re-voicing only lines [1]
-  $ fisabil_vo.py FS-B46 8 1
-   line 0 E: vowels OK | words 0.0 | lively 24.6 | 2.4s
-   line 1 P: vowels OK | words 0.0 | lively 15.3 | 6.71s
-   line 2 P: vowels OK | words 0.022 | lively 18.8 | 4.05s
-   line 3 E: vowels OK | words 0.0 | lively 27.3 | 1.97s
-   line 4 P: vowels OK | words 0.0 | lively 16.2 | 2.9s
-   line 5 E: vowels OK | words 0.034 | lively 21.3 | 2.12s
-  $ fs_words.py FS-B46
-[FS-B46] lines [4] fail on the shipped (trimmed) audio -> new takes
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39361.34it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 35654.00it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS-B46] re-voicing only lines [4]
   $ fisabil_vo.py FS-B46 8 4
-   line 0 E: vowels OK | words 0.0 | lively 24.6 | 2.21s
+   line 0 E: vowels OK | words 0.0 | lively 24.6 | 2.4s
    line 1 P: vowels OK | words 0.0 | lively 15.3 | 5.51s
    line 2 P: vowels OK | words 0.022 | lively 18.8 | 3.44s
    line 3 E: vowels OK | words 0.0 | lively 27.3 | 1.69s
-   line 4 P: vowels OK | words 0.0 | lively 18.7 | 2.85s
-   line 5 E: vowels OK | words 0.034 | lively 21.3 | 2.16s
+   line 4 P: vowels OK | words 0.069 | lively 14.6 | 2.57s
+   line 5 E: vowels OK | words 0.034 | lively 23.3 | 2.07s
   $ fs_words.py FS-B46
   $ fs_story.py FS-B46 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B46/FS-B46.mp4
   $ fs_story.py FS-B46 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B46/cover.png
   $ fs_story.py FS-B46 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B46/qa_sheet.png
-[FS-B46] QA: 20.3s, -14.6 LUFS
-[FS-B46] done in 50.1 min
+[FS-B46] QA: 20.1s, -14.5 LUFS
+[FS-B46] done in 27.5 min

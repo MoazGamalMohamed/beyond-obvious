@@ -196,3 +196,31 @@ l0 cut 0.00s flow=tight nbad=0 pauses=0 | أنا@0.00 | الصبح@0.17 | أطو
 l1 cut 0.18s flow=tight nbad=0 pauses=0 | أيوه@0.00 | الجاذبية@0.41 | بتكبس@1.11 | على@1.55 | الضهر@1.71 | طول@2.19 | اليوم!@2.39
 [FS/FS-U02] 6.46s 387 frames @60
 OK -> /home/user/beyond-obvious/fisabil/out/FS-U02/FS-U02.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4849.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 453/527 [00:00<00:00, 4511.62it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4523.19it/s]
+[0] E/Mariam: أنا الصبح أطول؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25665.82it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23469.33it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الصُّبْح', ['dropped U'])] whisper=0.000 unheard=[] lively=13.0
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=26.5
+     take 3: bad=1 [('أَطْوَل', ['A->U'])] whisper=0.000 unheard=[] lively=24.1
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=22.4
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: أَنَا الصبح أطول؟
+      heard: أنا الصبح أطول
+      phones: a n a s u b ʔ a t a l
+TOTAL dur 4.71 s | lines with vowel issues: 0 | worst whisper 0.051
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17070.97it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14025.30it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.15s flow=tight nbad=0 pauses=0 | أنا@0.00 | الصبح@0.18 | أطول؟!@0.66
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | أيوه@0.00 | الجاذبية@0.57 | بتكبس@1.27 | على@1.71 | الضهر@1.87 | طول@2.35 | اليوم!@2.73
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25432.19it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-U02] 6.71s 402 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U02/FS-U02.mp4

@@ -476,3 +476,140 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أر�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
 [FS/FS-A51] 20.07s 1204 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A51/FS-A51.mp4
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43878.24it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30514.88it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.02 | ريت@0.00 | عيني@0.50 | تكون@0.74 | زي@1.00 | عين@1.32 | الصقر!@1.54
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=tight nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.53 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=raw nbad=1 pauses=0 | يا@0.00 | سلام!@0.28 | يعني@0.94 | هقرا@1.60 | الكتاب@1.88 | من@2.14 | البيت@2.26 | اللي@2.52 | جنبنا؟@2.64
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.22
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9533.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7449.24it/s]
+[3] E/Mariam: يا سلام! يعني هقرا الكتاب من البيت اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45070.33it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22178.41it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('voice', ["voice drift 0.16-0.76 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.63 vs 0.91)'])] whisper=0.023 unheard=[] lively=19.0
+     take 2: bad=2 [('اللِّي', ['extra vowel A']), ('voice', ["voice drift 0.18-0.66 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.65 vs 0.84)'])] whisper=0.107 unheard=[] lively=25.2
+     take 3: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.17-0.60 s at 101 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.64 vs 0.77)'])] whisper=0.023 unheard=[] lively=23.0
+     take 4: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.23-0.73 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.87)'])] whisper=0.000 unheard=[] lively=21.0
+     take 5: bad=1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.48 vs 0.86)'])] whisper=0.107 unheard=[] lively=21.0
+     take 6: bad=2 [('اللِّي', ['extra vowel A']), ('voice', ["voice drift 0.25-0.70 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.58 vs 0.79)'])] whisper=0.107 unheard=[] lively=22.0
+     take 7: bad=3 [('هَقْرَا', ['dropped A*']), ('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.27-0.72 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.63 vs 0.87)'])] whisper=0.000 unheard=[] lively=24.7
+     take 8: bad=2 [('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=17.3
+   => BEST bad=1 [(-1, 'voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.48 vs 0.86)'])] whisper=0.107 (8 takes)  <-- CHECK
+      say: يا سَلَام! يَعْنِي هقرا الكِتَاب مِن البيت اللِّي جنبنا؟
+      heard: يا سلام يعني هقرأ كتاب من البيت اللي جنبنا؟
+      phones: j a s a l a m j aː n i h a ʔ ɹ a k i t a b m i n n a l b i t a l l i ɡ a m b i n a
+TOTAL dur 17.28 s | lines with vowel issues: 1 | worst whisper 0.107
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9175.73it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7485.77it/s]
+[3] E/Mariam: يا سلام! يعني هقرا الكتاب من البيت اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22871.94it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 53226.70it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('اللِّي', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.17-0.60 s at 111 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.62 vs 0.71)'])] whisper=0.047 unheard=[] lively=17.5
+     take 2: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.18-0.51 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.58 vs 0.63)'])] whisper=0.246 unheard=['سلام'] lively=18.9
+     take 3: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.18-0.64 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.57 vs 0.92)'])] whisper=0.246 unheard=['سلام'] lively=20.5
+     take 4: bad=3 [('مِن', ['I->A (unclear)']), ('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.16-0.63 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.63 vs 0.76)'])] whisper=0.023 unheard=[] lively=19.9
+     take 5: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.17-0.50 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.59 vs 0.84)'])] whisper=0.000 unheard=[] lively=22.8
+     take 6: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.25-0.64 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.85)'])] whisper=0.000 unheard=[] lively=19.8
+     take 7: bad=1 [('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 unheard=[] lively=10.6
+     take 8: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.74 vs 0.78)'])] whisper=0.000 unheard=[] lively=21.6
+   => BEST bad=1 [(8, 'جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.023 (8 takes)  <-- CHECK
+      say: يا سَلَام! يَعْنِي هقرا الكتاب مِن البِيت اللِّي جَنْبِنَا؟
+      heard: سيا سلام يعني هقرأ الكتاب من البيت اللي جنبنا
+      phones: s i j a s e l eː m j aː n i h a ʔ r a k i t e b m i n i l b i t i l i dʒ a m b i n a
+TOTAL dur 17.18 s | lines with vowel issues: 1 | worst whisper 0.034
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7050.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6260.51it/s]
+[3] E/Mariam: يا سلام! يعني هقرا الكتاب من البيت اللي جنبنا؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43696.03it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20460.77it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.20-0.36 s at 115 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.60 vs 0.78)'])] whisper=0.047 unheard=[] lively=20.1
+     take 2: bad=1 [('اللِّي', ['extra vowel A'])] whisper=0.107 unheard=[] lively=21.9
+     take 3: bad=1 [('voice', ["voice drift 0.17-0.65 s at 105 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.64 vs 0.82)'])] whisper=0.000 unheard=[] lively=20.0
+     take 4: bad=3 [('الكِتَاب', ['extra vowel I']), ('البِيت', ['extra vowel A']), ('voice', ['third voice at 0.00 s: sounds like Yehia (the other sex) more than Mariam (0.48 vs 0.75)'])] whisper=0.000 unheard=[] lively=27.4
+     take 5: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.18-0.60 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.56 vs 0.89)'])] whisper=0.023 unheard=[] lively=21.2
+     take 6: bad=3 [('البِيت', ['extra vowel A']), ('اللِّي', ['extra vowel A']), ('voice', ["voice drift 0.24-0.72 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.90)'])] whisper=0.000 unheard=[] lively=20.6
+     take 7: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.22-0.69 s at 103 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.56 vs 0.77)'])] whisper=0.000 unheard=[] lively=21.5
+     take 8: bad=2 [('البِيت', ['extra vowel A']), ('voice', ["voice drift 0.18-0.68 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.63 vs 0.85)'])] whisper=0.353 unheard=['سلام'] lively=18.7
+   => BEST bad=1 [(7, 'اللِّي', ['extra vowel A'])] whisper=0.107 (8 takes)  <-- CHECK
+      say: يَا سَلَام! يَعْنِي هقرا الكِتَاب مِن البيت اللِّي جَنْبِنَا؟
+      heard: يا سلام يعني هقرأ كتاب من البيت اللي جنبنا
+      phones: j a s l eː m j aː n i h a ʔ r a k i t a b m i n a l b iː t i a l i ɡ a m b i n a
+TOTAL dur 17.28 s | lines with vowel issues: 1 | worst whisper 0.107
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34601.62it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 44851.65it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.02 | ريت@0.00 | عيني@0.50 | تكون@0.74 | زي@1.00 | عين@1.32 | الصقر!@1.54
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=tight nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.53 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=tight nbad=1 pauses=0 | يا@0.00 | سلام!@0.12 | يعني@0.64 | هقرا@1.22 | الكتاب@1.50 | من@1.74 | البيت@1.90 | اللي@2.24 | جنبنا؟@2.42
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.22
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8393.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6344.70it/s]
+[3] E/Mariam: يعني هقرا الكتاب من البيت اللي جنبنا؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22281.90it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22898.06it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.029 unheard=[] lively=13.4
+     take 2: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.132 unheard=[] lively=20.3
+     take 3: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.7
+     take 4: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.132 unheard=[] lively=19.5
+     take 5: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.8
+     take 6: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.132 unheard=[] lively=17.1
+     take 7: bad=1 [('البِيت', ['extra vowel I'])] whisper=0.132 unheard=[] lively=15.7
+     take 8: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.8
+   => BEST bad=1 [(4, 'البِيت', ['extra vowel A'])] whisper=0.132 (8 takes)  <-- CHECK
+      say: يَعْنِي هقرا الكِتَاب مِن البيت اللِّي جنبنا؟
+      heard: يعني هقرأ كتاب من البيت اللي جنبنا
+      phones: j aː n i h a ʔ r a k i t a b m i n n i a l b i t a l l i ɡ a m b i n a
+TOTAL dur 16.74 s | lines with vowel issues: 1 | worst whisper 0.132
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8528.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7021.93it/s]
+[3] E/Mariam: يعني هقرا الكتاب من البيت اللي جنبنا؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25214.23it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 40941.06it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=12.2
+     take 2: bad=2 [('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=20.0
+     take 3: bad=0 [] whisper=0.132 unheard=[] lively=18.9
+     take 4: bad=1 [('يَعْنِي', ['dropped A'])] whisper=0.000 unheard=[] lively=18.8
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: يعني هقرا الكِتَاب من البيت اللِّي جنبنا؟
+      heard: يعني هقرأ الكتاب من البيت اللي جنبنا
+      phones: j a n i h a ʔ r i l k i t ɛ b m i n i l b i t i l l iː ɡ a m b i n a
+TOTAL dur 16.69 s | lines with vowel issues: 0 | worst whisper 0.034
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22337.59it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27829.51it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.02 | ريت@0.00 | عيني@0.50 | تكون@0.74 | زي@1.00 | عين@1.32 | الصقر!@1.54
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=tight nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.55 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هقرا@0.26 | الكتاب@0.58 | من@0.94 | البيت@1.08 | اللي@1.38 | جنبنا؟!@1.56
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.24
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31587.91it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A51] 19.16s 1149 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A51/FS-A51.mp4
