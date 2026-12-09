@@ -466,3 +466,66 @@ l2 cut 0.04s flow=tight nbad=0 pauses=0 | بالكتير@0.00 | الرمل@0.47 
 l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | يبقى@0.18 | أشد@0.40 | رجلي@0.64 | وأطلع@0.96 | بسرعة!@1.34
 l4 cut 0.19s flow=tight nbad=2 pauses=0 | اسحبي@0.00 | رجلِك@0.46 | بالراحة@0.88 | لو@1.48 | شديتي@1.76 | مرة@2.22 | واحدة،@2.54 | الرمل@2.83 | هيبقى@3.37 | تقيل@3.75 | زي@3.99 | عربية!@4.17
 l5 cut 0.00s flow=raw nbad=0 pauses=0 | خلاص@0.00 | أنا@0.44 | قاعدة@0.70 | هنا،@1.00 | هاتولي@1.18 | مخدة!@1.62
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8198.19it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7298.32it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي بسرعة، الرمل بيشد أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42562.40it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22564.16it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)', 'extra vowel A']), ('بِيْشِدّ', ['dropped I']), ('أَكْتَر', ['extra vowel A'])] whisper=0.099 unheard=[] lively=13.4
+     take 2: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('بِيْشِدّ', ['dropped I']), ('أَكْتَر', ['extra vowel O'])] whisper=0.000 unheard=[] lively=13.2
+     take 3: bad=1 [('بِيْشِدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=13.0
+     take 4: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('أَكْتَر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=20.1
+     take 5: bad=1 [('بِيْشِدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=15.3
+     take 6: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('الرَّمْل', ['extra vowel I'])] whisper=0.020 unheard=[] lively=14.3
+     take 7: bad=2 [('شَدِّيتِي', ['A->I']), ('الرَّمْل', ['extra vowel I'])] whisper=0.020 unheard=[] lively=14.3
+     take 8: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('أَكْتَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.2
+   => BEST bad=1 [(7, 'بِيْشِدّ', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لَو شَدِّيتِي بِسُرْعَة، الرمل بيشد أكتر!
+      heard: اسحبي رجلك بالراحة لو شديتي بسرعة الرمل بيشد أكتر
+      phones: i s h a b iː r e ɡ l i k b r oː x a l aʊ ʃ a d iː t i p s uː r a e r r o m l y b i ʃ y d d o a k t o r
+TOTAL dur 17.13 s | lines with vowel issues: 1 | worst whisper 0.147
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8043.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7552.32it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي بسرعة، الرمل بيشد أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27895.36it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27182.65it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('بِيْشِدّ', ['dropped I']), ('أَكْتَر', ['extra vowel A'])] whisper=0.020 unheard=[] lively=16.2
+     take 2: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('بِيْشِدّ', ['dropped I']), ('أَكْتَر', ['dropped A*'])] whisper=0.157 unheard=[] lively=14.8
+     take 3: bad=3 [('لَو', ['dropped A']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('بِيْشِدّ', ['dropped I'])] whisper=0.020 unheard=[] lively=13.7
+     take 4: bad=3 [('شَدِّيتِي', ['A->I']), ('بِسُرْعَة', ['I->U (unclear)']), ('الرَّمْل', ['article il- not said (ال dropped)'])] whisper=0.041 unheard=[] lively=16.2
+     take 5: bad=3 [('شَدِّيتِي', ['A->I']), ('بِيْشِدّ', ['dropped I']), ('أَكْتَر', ['extra vowel A'])] whisper=0.020 unheard=[] lively=13.5
+     take 6: bad=1 [('بِيْشِدّ', ['dropped I'])] whisper=0.000 unheard=[] lively=14.1
+     take 7: bad=4 [('بِسُرْعَة', ['I->U (unclear)']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('بِيْشِدّ', ['dropped I']), ('أَكْتَر', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.0
+     take 8: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.6
+   => BEST bad=1 [(5, 'بِسُرْعَة', ['I->U (unclear)'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بالراحة، لو شديتي بِسُرْعَة، الرمل بيشد أكتر!
+      heard: اسحبي رجلك بالراحة لو شدتي بسرعة الرمل بيشد اكتر
+      phones: e s h a b i r e ɡ l i k b r r ɔ a l aʊ ʃ e d i t iː b u s oː r aː e r r o m l i b i ʃ e d d u a k t a r
+TOTAL dur 16.91 s | lines with vowel issues: 1 | worst whisper 0.147
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7407.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6182.15it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي بسرعة، الرمل بيشد أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44263.76it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45722.92it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('بِسُرْعَة', ['I->U (unclear)']), ('بِيْشِدّ', ['dropped I']), ('أَكْتَر', ['extra vowel A']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.84)'])] whisper=0.078 unheard=[] lively=16.1
+     take 2: bad=3 [('لَو', ['dropped A']), ('الرَّمْل', ['extra vowel e']), ('بِيْشِدّ', ['dropped I', 'extra vowel O'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=3 [('شَدِّيتِي', ['A->I']), ('الرَّمْل', ['extra vowel I']), ('بِيْشِدّ', ['dropped I'])] whisper=0.099 unheard=[] lively=16.9
+     take 4: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('بِيْشِدّ', ['dropped I'])] whisper=0.078 unheard=[] lively=14.0
+     take 5: bad=1 [('بِيْشِدّ', ['dropped I'])] whisper=0.020 unheard=[] lively=36.6
+     take 6: bad=1 [('لَو', ['dropped A'])] whisper=0.020 unheard=[] lively=12.4
+     take 7: bad=3 [('لَو', ['dropped A']), ('شَدِّيتِي', ['A->I']), ('أَكْتَر', ['dropped A*'])] whisper=0.020 unheard=[] lively=13.0
+     take 8: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=17.6
+   => BEST bad=1 [(7, 'بِيْشِدّ', ['dropped I'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بالراحة، لَو شَدِّيتِي بسرعة، الرَّمْل بيشد أَكْتَر!
+      heard: اسحبي رجلك بالروحة لو شديتي بسرعة الرمل بيشد أكتر
+      phones: i s h a b iː r ɪ ɡ l i k b r r ɔ h a l aʊ ʃ e d iː t i p s oː r a a r r a m l i b i ʃ y d d a k t o r
+TOTAL dur 17.11 s | lines with vowel issues: 1 | worst whisper 0.147
