@@ -559,3 +559,57 @@ l2 cut 0.34s flow=tight nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه
 l3 cut 0.00s flow=tight nbad=1 pauses=0 | يا@0.00 | سلام!@0.12 | يعني@0.64 | هقرا@1.22 | الكتاب@1.50 | من@1.74 | البيت@1.90 | اللي@2.24 | جنبنا؟@2.42
 l4 cut 0.00s flow=tight nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.22
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8393.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6344.70it/s]
+[3] E/Mariam: يعني هقرا الكتاب من البيت اللي جنبنا؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22281.90it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22898.06it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)']), ('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.029 unheard=[] lively=13.4
+     take 2: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.132 unheard=[] lively=20.3
+     take 3: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.7
+     take 4: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.132 unheard=[] lively=19.5
+     take 5: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.8
+     take 6: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.132 unheard=[] lively=17.1
+     take 7: bad=1 [('البِيت', ['extra vowel I'])] whisper=0.132 unheard=[] lively=15.7
+     take 8: bad=1 [('البِيت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.8
+   => BEST bad=1 [(4, 'البِيت', ['extra vowel A'])] whisper=0.132 (8 takes)  <-- CHECK
+      say: يَعْنِي هقرا الكِتَاب مِن البيت اللِّي جنبنا؟
+      heard: يعني هقرأ كتاب من البيت اللي جنبنا
+      phones: j aː n i h a ʔ r a k i t a b m i n n i a l b i t a l l i ɡ a m b i n a
+TOTAL dur 16.74 s | lines with vowel issues: 1 | worst whisper 0.132
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8528.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7021.93it/s]
+[3] E/Mariam: يعني هقرا الكتاب من البيت اللي جنبنا؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25214.23it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 40941.06it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('هَقْرَا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=12.2
+     take 2: bad=2 [('البِيت', ['extra vowel A']), ('جَنْبِنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=20.0
+     take 3: bad=0 [] whisper=0.132 unheard=[] lively=18.9
+     take 4: bad=1 [('يَعْنِي', ['dropped A'])] whisper=0.000 unheard=[] lively=18.8
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: يعني هقرا الكِتَاب من البيت اللِّي جنبنا؟
+      heard: يعني هقرأ الكتاب من البيت اللي جنبنا
+      phones: j a n i h a ʔ r i l k i t ɛ b m i n i l b i t i l l iː ɡ a m b i n a
+TOTAL dur 16.69 s | lines with vowel issues: 0 | worst whisper 0.034
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22337.59it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27829.51it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | يا@0.02 | ريت@0.00 | عيني@0.50 | تكون@0.74 | زي@1.00 | عين@1.32 | الصقر!@1.54
+l1 cut 0.35s flow=tight nbad=0 pauses=0 | ده@0.00 | بيشوف@0.17 | أوضح@0.45 | من@0.77 | البني@0.91 | آدم@1.25 | بأربع@1.63 | مرات!@2.10
+l2 cut 0.34s flow=tight nbad=0 pauses=0 | لو@0.00 | عندِك@0.19 | عينه@0.55 | هتشوفي@0.97 | نملة@1.55 | من@1.87 | فوق@2.01 | عمارة@2.25 | عشر@2.65 | أدوار!@2.91
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هقرا@0.26 | الكتاب@0.58 | من@0.94 | البيت@1.08 | اللي@1.38 | جنبنا؟!@1.56
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ويقدر@0.00 | يشوف@0.44 | أرنب@0.76 | من@1.20 | على@1.38 | بعد@1.54 | تلاتة@1.88 | كيلو!@2.24
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | تلاتة@0.00 | كيلو؟!@0.30 | وأنا@0.86 | مش@1.28 | شايفة@1.42 | الريموت@1.70 | اللي@2.08 | قدامي!@2.28
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31587.91it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A51] 19.16s 1149 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A51/FS-A51.mp4
