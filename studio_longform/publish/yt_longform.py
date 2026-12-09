@@ -7,6 +7,12 @@ for the brand lives outside the repo ($LF_TOKENS, default /mnt/project-files/stu
 checked against the record's youtube_channel before anything is uploaded, and the personal channel is refused.
 Idempotent: the video id is written back into the record (youtube_id / youtube_url), so a re-run only refreshes
 the thumbnail / captions / status check.
+
+Premieres (moaz, Dec 9 2026: every long video from now on premieres). The YouTube Data API has no writable field
+that makes an upload a Premiere, so records with "premiere": true are still uploaded private + publishAt (a safety
+net: if the Studio step is missed, the film simply goes public on time) and the script prints the one Studio step
+that turns the scheduled upload into a Premiere. yt_premiere_check.py re-reads every such film and records
+premiere_state = set / todo from the API (snippet.liveBroadcastContent == "upcoming" + a scheduled start time).
 """
 import os, sys, json, datetime
 os.environ.setdefault("OAUTHLIB_RELAX_TOKEN_SCOPE", "1")
@@ -71,6 +77,26 @@ def main(stem, film_dir):
     v = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     log("STATUS", v["privacyStatus"], "publishAt", v.get("publishAt"), "madeForKids", v.get("madeForKids"))
     log("URL https://youtu.be/" + vid)
+    if film.get("premiere"):
+        state = premiere_state(yt, vid)
+        if film.get("premiere_state") != state:
+            film["premiere_state"] = state
+            json.dump(sched, open(SCHED, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        log("PREMIERE", state if state == "set" else "TODO (Studio step): " + studio_steps(film, vid))
+
+
+def premiere_state(yt, vid):
+    """'set' once YouTube treats the upload as a scheduled Premiere (upcoming watch page with a start time).
+    The Data API cannot create a Premiere; the switch is made in YouTube Studio (see studio_steps)."""
+    it = yt.videos().list(part="snippet,liveStreamingDetails", id=vid).execute()["items"][0]
+    up = it["snippet"].get("liveBroadcastContent") == "upcoming"
+    return "set" if up and it.get("liveStreamingDetails", {}).get("scheduledStartTime") else "todo"
+
+
+def studio_steps(film, vid):
+    t = datetime.datetime.fromisoformat(film["publish_at"].replace("Z", "+00:00")) - datetime.timedelta(hours=6)
+    return (f"https://studio.youtube.com/video/{vid}/edit -> Visibility -> Schedule "
+            f"{t:%b %d} {t:%I:%M %p} CST (already filled in) -> tick 'Set as Premiere' -> Schedule")
 
 
 if __name__ == "__main__":
