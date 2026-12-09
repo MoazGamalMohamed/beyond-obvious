@@ -373,3 +373,64 @@ l4 cut 0.47s flow=live nbad=0 pauses=0 | ولما@0.00 | بص@0.34 | على@0.74
 l5 cut 0.00s flow=live nbad=0 pauses=0 | ستين@0.00 | سنة؟!@0.29 | ده@0.81 | صبور@1.21 | أوي!@1.43
 [FS/FS-B18] 17.84s 1070 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/FS-B18.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7331.14it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7312.69it/s]
+[2] E/Mariam: طب والخشونة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27634.84it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28119.18it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.94)'])] whisper=0.000 unheard=[] lively=8.3
+     take 2: bad=1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.45 vs 0.78)'])] whisper=0.000 unheard=[] lively=26.6
+     take 3: bad=1 [('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.72)'])] whisper=0.000 unheard=[] lively=20.8
+     take 4: bad=1 [('voice', ["voice drift 0.25-0.40 s at 102 Hz = 0.50x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.44 vs 0.70)'])] whisper=0.000 unheard=[] lively=26.2
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=27.5
+     take 6: bad=1 [('وِالخُشُونَة', ['dropped U'])] whisper=0.000 unheard=[] lively=22.8
+     take 7: bad=0 [] whisper=0.091 unheard=[] lively=17.3
+   => BEST bad=0 [] whisper=0.091 (7 takes)
+      say: طب والخشونة؟
+      heard: طب الخشونة
+      phones: t̪ a b u l χ u ʃ uː n a
+[3] P/Mohammed: فيه دكتور طقطق صوابع إيد واحدة بس… ستين سنة.
+     take 1: bad=1 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)', 'said light (1.01 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.048 unheard=[] lively=16.8
+     take 2: bad=1 [('voice', ['third voice at 0.25 s: sounds like Hadeer (the other sex) more than Mohammed (0.70 vs 0.91)'])] whisper=0.024 unheard=[] lively=15.3
+     take 3: bad=2 [('طَقْطَق', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.85)'])] whisper=0.131 unheard=[] lively=12.6
+     take 4: bad=1 [('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.71)'])] whisper=0.048 unheard=[] lively=34.9
+     take 5: bad=1 [('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.72 vs 0.85)'])] whisper=0.071 unheard=[] lively=18.8
+     take 6: bad=0 [] whisper=0.024 unheard=[] lively=15.4
+     take 7: bad=0 [] whisper=0.210 unheard=['طاطا'] lively=14.4
+     take 8: bad=1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.75)'])] whisper=0.024 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.024 (8 takes)
+      say: فِيه دكتور طَءْطَء صوابع إِيد وَاحْدَة بَسّ، سِتِّين سَنَة.
+      heard: فيه دكتور تقطأ صوابع ايد واحدة بس ستين سنة
+      phones: f iː d u k t uː r t o t ɔ s aʊ o b ɛ iː d w a ħ d a b a s s i t iː n s e n
+[5] E/Mariam: ستين سنة؟! ده صبور أوي!
+     take 1: bad=0 [] whisper=0.567 unheard=['صبور'] lively=18.1
+     take 2: bad=1 [('voice', ["voice drift 0.20-0.72 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.95)'])] whisper=0.250 unheard=['صبور'] lively=27.0
+     take 3: bad=3 [('دَه', ['dropped A']), ('صَبُور', ['dropped A*']), ('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.91)'])] whisper=0.000 unheard=[] lively=18.0
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=21.0
+     take 5: bad=2 [('سَنَة', ['dropped A']), ('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.93)'])] whisper=0.050 unheard=[] lively=20.5
+     take 6: bad=1 [('صَبُور', ['dropped U'])] whisper=0.150 unheard=[] lively=30.2
+     take 7: bad=0 [] whisper=0.567 unheard=['صبور'] lively=18.5
+     take 8: bad=0 [] whisper=0.500 unheard=['صبور'] lively=16.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: ستين سنة؟ دَه صَبُور أوي!
+      heard: 60 سنة ده صبور قوي
+      phones: s i t i n s a n a d a s ɔ b uː r a i
+TOTAL dur 15.88 s | lines with vowel issues: 0 | worst whisper 0.091
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40098.87it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28745.13it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | بفرقع@0.00 | صوابعي@0.35 | كتير@0.77 | كده@1.05 | هيجيلي@1.31 | خشونة؟@1.65
+l1 cut 0.18s flow=gentle nbad=0 pauses=0 | الصوت@0.00 | ده@0.42 | فقاعة@0.62 | صغيرة@1.12 | بتبان@1.62 | فجأة@2.14 | في@2.48 | المفصل.@2.56
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | والخشونة؟@0.22
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | فيه@0.00 | دكتور@0.40 | طقطق@0.80 | صوابع@1.26 | إيد@1.74 | واحدة@1.92 | بس@2.20 | ستين@2.46 | سنة.@3.06
+l4 cut 0.47s flow=tight nbad=0 pauses=0 | ولما@0.00 | بص@0.34 | على@0.72 | الإيدين@0.90 | الاتنين@1.32 | كانوا@1.88 | زي@2.32 | بعض@2.56 | بالظبط.@2.92
+l5 cut 0.17s flow=tight nbad=0 pauses=0 | ستين@0.00 | سنة؟!@0.28 | ده@0.93 | صبور@0.93 | أوي!@1.44
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 40144.10it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B18] 18.34s 1100 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B18/FS-B18.mp4
