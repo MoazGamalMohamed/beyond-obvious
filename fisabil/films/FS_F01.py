@@ -203,7 +203,26 @@ PYR_LOW = "File:Giza Great Pyramid of Khufu (9793885004).jpg"
 PYR_AIR = "File:Giza-pyramids.JPG"
 PYR_NIGHT = "File:Pyramid of Giza at night - panoramio (2).jpg"
 TITLE_PHOTO = PYR_NIGHT
+GREAT2 = "File:The Great Pyramid of Giza (Pyramid of Cheops or Khufu) (14797814994).jpg"
+LOC_AIR = "File:Egypt. Pyramids. The The Pyramids of Gizeh, air LOC matpc.23055.tif"
+KHUFU = "File:Ivory Statuette of Pharaoh Khufu — JE 36143, Egyptian Museum (55579591236).jpg"
+GALLERY = "File:Looking upwards, along the Grand Gallery, inside the Great Pyramid 1984 (50535456558).jpg"
+HIERATIC = "File:Letter written in hieratic script on papyrus MET DP234741.jpg"
+FLOOD = "File:Cairo and district, Egypt. Pyramids at sunset. Shlhouette effect showing the flood time of the Nile LOC matpc.16331.tif"
+NILE_SAT = "File:Nile River (MODIS 2022-01-26).jpg"
+LINCOLN = "File:Lincoln Cathedral (72086).jpg"
+FELUCCA = "File:Felucca on the Nile (53709847874).jpg"
+ISS_EGYPT = "File:ISS036-E-48650 - View of Egypt.jpg"
+TURA = "File:The Nile, from the quarries of Joura, RP-F-F25403-O.jpg"
+CAIRO_MOSQ = "File:Al-Rifa'i & Sultan Hassan Mosques.jpg"
+ASWAN = "File:Assuan 09.jpg"
+CHISEL = "File:Model chisel MET 01.4.37 EGDP011642.jpg"
+ANKHHAF = "File:Ankhhaf Bust.jpg"
+CASING = "File:KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg"
 MUSIC = ["Investigations"]
+# one spec object = one continuous picture across consecutive lines (no crossfade)
+OBELISK = dict(kind="photo", photo=ASWAN, move="in")                 # swap to the unfinished obelisk once fetched
+WALL = dict(kind="ramp", ramp="sledge", style="wall", statue=True, crew=14)
 # c5 lines 6-7: the Hatnub quarry ramp (found 2018); line 7 carries the drawing on and lights up the post holes
 HATNUB6 = dict(kind="ramp", ramp="hatnub", labels=[("٢٠١٨", "ألفين", 1560, 130)])
 HATNUB7 = dict(kind="ramp", ramp="hatnub", cont=True, holes_on="وخروم", labels=[("٢٠١٨", None, 1560, 130), ("سلالم", "سلالم", 860, 450)])
@@ -217,6 +236,120 @@ VIS = {
     ("cold", 5): dict(kind="number", text="٤٥٠٠ سنة", on="أربع", photo=PYR_CAMELS),
     ("cold", 6): dict(kind="number", text="٣٨٠٠ سنة", on="تلات", photo=PYR_LOW, blur=0),
     ("cold", 7): dict(kind="duo", mood_E="happy", arms_E="cheer"),
+    # c1: two million stones
+    ("c1", 0): dict(kind="photo", photo=GREAT2, move="in"),
+    ("c1", 1): dict(kind="number", text="٢ مليون حجر", on="مليون", photo=PYR_CAMELS),
+    ("c1", 2): dict(kind="duo", mood_E="shock", props=[("1f51f", "لعشرة", 960, 250, 200)]),
+    ("c1", 3): dict(kind="duo", mood_P="smug", props=[("1f697", "عربيتين", 880, 260, 190), ("1f697", "عربيتين", 1060, 260, 190)]),
+    ("c1", 4): dict(kind="number", text="٧ ملاعب كورة", on="سبع", photo=PYR_AIR),
+    ("c1", 5): dict(kind="duo", mood_E="shock", props=[("26bd", "ملعب", 960, 250, 190)]),
+    ("c1", 6): dict(kind="number", text="أتقل من ٢٠ عربية", on="عشرين", photo=GALLERY),
+    ("c1", 7): dict(kind="duo", mood_E="smug", props=[("23f3", "قد", 960, 250, 190)]),
+    ("c1", 8): dict(kind="number", text="٢٠ سنة", on="عشرين", photo=PYR_LOW),
+    ("c1", 9): dict(kind="number", text="١٠ ساعات", on="عشر"),
+    ("c1", 10): dict(kind="number", text="حجر كل دقيقتين", on="دقيقتين", photo=GREAT2),
+    ("c1", 11): dict(kind="duo", mood_E="shock", props=[("1f3d7", "ونش", 960, 250, 210), ("274c", "ونش", 960, 250, 190)]),
+    ("c1", 12): dict(kind="duo", mood_P="smug", props=[("1f6de", "عجلة", 960, 260, 210), ("274c", "عجلة", 960, 260, 190)]),
+    ("c1", 13): dict(kind="duo", mood_E="shock", arms_E="up"),
+    ("c1", 14): dict(kind="photo", photo=LOC_AIR, move="out"),
+    # c2: where the stone came from
+    ("c2", 0): dict(kind="photo", photo=LOC_AIR, move="in", focus=(0.5, 0.6)),
+    ("c2", 1): dict(kind="photo", photo=PYR_AIR, move="left"),
+    ("c2", 2): dict(kind="duo", mood_E="happy"),
+    ("c2", 3): dict(kind="photo", photo=CASING, move="in"),
+    ("c2", 4): dict(kind="photo", photo=TURA, move="right"),
+    ("c2", 5): dict(kind="duo", mood_E="shock", props=[("1f455", "هدوم", 960, 250, 200)]),
+    ("c2", 6): dict(kind="duo", mood_P="smug", props=[("2728", "بيلمع", 960, 240, 200)]),
+    ("c2", 7): dict(kind="duo", mood_E="shock"),
+    ("c2", 8): dict(kind="photo", photo=CAIRO_MOSQ, move="in"),
+    ("c2", 9): dict(kind="photo", photo=ASWAN, move="left"),
+    ("c2", 10): dict(kind="duo", mood_E="shock", props=[("1f5fa", "بعيدة", 960, 250, 200)]),
+    ("c2", 11): dict(kind="number", text="٨٠٠ كيلو", on="تمنميت", photo=NILE_SAT),
+    ("c2", 12): dict(kind="duo", mood_P="smug", props=[("1faa8", "الجرانيت", 960, 260, 200)]),
+    ("c2", 13): dict(kind="duo", mood_E="smug", props=[("1fa9a", "بالمنشار", 960, 250, 200)]),
+    ("c2", 14): dict(kind="photo", photo=CHISEL, move="in", blur=0),
+    ("c2", 15): OBELISK,
+    ("c2", 16): OBELISK,
+    ("c2", 17): dict(kind="duo", mood_E="cry"),
+    ("c2", 18): dict(kind="duo", mood_E="smug", props=[("26f5", "مركب", 960, 250, 210)]),
+    ("c2", 19): dict(kind="photo", photo=ISS_EGYPT, move="in"),
+    # c3: Merer's diary
+    ("c3", 0): dict(kind="number", text="٢٠١٣", on="ألفين", photo=ISS_EGYPT),
+    ("c3", 1): dict(kind="duo", mood_P="smug", props=[("1f4dc", "بردي", 960, 250, 230)]),
+    ("c3", 2): dict(kind="duo", mood_P="smug", props=[("1f4dc", 0, 960, 250, 230)]),
+    ("c3", 3): dict(kind="duo", mood_E="happy", props=[("1f4d3", "الكشكول", 960, 250, 200)]),
+    ("c3", 4): dict(kind="photo", photo=HIERATIC, move="in"),
+    ("c3", 5): dict(kind="number", text="٤٠ راجل", on="أربعين"),
+    ("c3", 6): dict(kind="photo", photo=ANKHHAF, move="in", focus=(0.5, 0.35)),
+    ("c3", 7): dict(kind="duo", mood_E="happy"),
+    ("c3", 8): dict(kind="duo", mood_P="smug", props=[("1f35e", "الأكل", 960, 250, 200)]),
+    ("c3", 9): dict(kind="photo", photo=FELUCCA, move="right"),
+    ("c3", 10): dict(kind="duo", mood_E="smug"),
+    ("c3", 11): dict(kind="photo", photo=HIERATIC, move="left", focus=(0.3, 0.5)),
+    ("c3", 12): dict(kind="photo", photo=PYR_NIGHT, move="in", focus=(0.5, 0.85)),
+    ("c3", 13): dict(kind="photo", photo=FLOOD, move="in"),
+    ("c3", 14): dict(kind="duo", mood_E="shock", props=[("26f5", "بالمركب", 960, 250, 210)]),
+    ("c3", 15): dict(kind="photo", photo=NILE_SAT, move="out"),
+    ("c3", 16): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f5ff", "تمثال", 960, 250, 200)]),
+    ("c3", 17): dict(kind="duo", mood_P="smug"),
+    ("c3", 18): dict(kind="ramp", ramp="sledge", crew=6),
+    # c4: the wet-sand secret
+    ("c4", 0): dict(kind="ramp", ramp="sledge", crew=6),
+    ("c4", 1): dict(kind="duo", mood_E="shock"),
+    ("c4", 2): dict(kind="ramp", ramp="sledge", crew=6, water="مَيَّة"),
+    ("c4", 3): dict(kind="duo", mood_E="disgust", props=[("1f4a7", "طين", 960, 250, 180)]),
+    ("c4", 4): dict(kind="ramp", ramp="sledge", crew=6, water=True),
+    ("c4", 5): dict(kind="number", text="٢٠١٤", on="ألفين", labels=[("هولندا", "هولندا", 960, 760)]),
+    ("c4", 6): dict(kind="ramp", ramp="bars"),
+    ("c4", 7): dict(kind="duo", mood_E="happy"),
+    ("c4", 8): dict(kind="duo", mood_P="smug"),
+    ("c4", 9): WALL,
+    ("c4", 10): dict(WALL, water="بيصب"),
+    ("c4", 11): dict(WALL, water=True, labels=[("٦٠ طن", "ستين", 420, 170)]),
+    ("c4", 12): dict(WALL, water=True, labels=[("١٧٠ راجل", "مِيَّة", 1350, 300)]),
+    ("c4", 13): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f389", "فرح", 960, 250, 200)]),
+    ("c4", 14): dict(kind="duo", mood_E="shock"),
+    ("c4", 15): dict(kind="duo", mood_P="smug"),
+    # c6: who built it
+    ("c6", 0): dict(kind="duo", mood_E="cry"),
+    ("c6", 1): dict(kind="duo", mood_P="smug", props=[("274c", "الخرافات", 960, 250, 200)]),
+    ("c6", 2): dict(kind="photo", photo=LOC_AIR, move="in", focus=(0.6, 0.6)),
+    ("c6", 3): dict(kind="duo", mood_P="smug", props=[("1f35e", "عيش", 820, 250, 170), ("1f404", "بقر", 960, 250, 170), ("1f411", "غنم", 1100, 250, 170)]),
+    ("c6", 4): dict(kind="duo", mood_E="happy", props=[("1f356", "لحمة", 960, 250, 190)]),
+    ("c6", 5): dict(kind="duo", mood_P="smug", props=[("1f9b4", "عضم", 880, 250, 180), ("1fa79", "علاج", 1050, 250, 180)]),
+    ("c6", 6): dict(kind="photo", photo=PYR_LOW, move="out"),
+    ("c6", 7): dict(kind="photo", photo=KHUFU, move="in", focus=(0.5, 0.35), blur=0),
+    ("c6", 8): dict(kind="duo", mood_E="smug"),
+    ("c6", 9): dict(kind="duo", mood_P="smug", props=[("1f477", "آلاف", 820, 250, 170), ("1f477", "فرق", 960, 250, 170), ("1f477", "اسم", 1100, 250, 170)]),
+    ("c6", 10): dict(kind="duo", mood_P="smug", props=[("1f33e", "فلاحين", 960, 250, 200)]),
+    ("c6", 11): dict(kind="photo", photo=FLOOD, move="in"),
+    ("c6", 12): dict(kind="duo", mood_E="happy"),
+    ("c6", 13): dict(kind="number", text="أصحاب خوفو", on="أصحاب", photo=CASING),
+    ("c6", 14): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("26bd", "الكورة", 960, 250, 190)]),
+    ("c6", 15): dict(kind="duo", mood_P="smug", props=[("1f3c6", "أحسن", 960, 250, 200)]),
+    # c7: frightening precision
+    ("c7", 0): dict(kind="photo", photo=GREAT2, move="out"),
+    ("c7", 1): dict(kind="ramp", ramp="compass", labels=[("الشمال", "للشمال", 960, 110), ("الجنوب", "والجنوب", 960, 830),
+                                                        ("الشرق", "والشرق", 1500, 470), ("الغرب", "والغرب", 420, 470)]),
+    ("c7", 2): dict(kind="ramp", ramp="compass", cont=True, labels=[("الشمال", None, 960, 110), ("الجنوب", None, 960, 830),
+                                                                    ("الشرق", None, 1500, 470), ("الغرب", None, 420, 470)]),
+    ("c7", 3): dict(kind="duo", mood_E="shock", props=[("1f9ed", "بوصلة", 960, 250, 210), ("274c", "بوصلة", 960, 250, 190)]),
+    ("c7", 4): dict(kind="photo", photo=PYR_NIGHT, move="in", focus=(0.5, 0.85)),
+    ("c7", 5): dict(kind="number", text="٢ سم", on="سانتيين", photo=PYR_AIR),
+    ("c7", 6): dict(kind="number", text="١٤٦ متر", on="مِيَّة", photo=PYR_LOW),
+    ("c7", 7): dict(kind="photo", photo=LINCOLN, move="in"),
+    ("c7", 8): dict(kind="number", text="٣٨٠٠ سنة", on="تلات", photo=PYR_NIGHT),
+    ("c7", 9): dict(kind="duo", mood_E="shock", props=[("1f3e2", "العمارة", 960, 250, 200)]),
+    ("c7", 10): dict(kind="photo", photo=GALLERY, move="in", blur=0),
+    ("c7", 11): dict(kind="number", text="٤٧ متر", on="سبعة", photo=GALLERY),
+    ("c7", 12): dict(kind="number", text="٢٠١٧", on="ألفين", photo=GREAT2),
+    ("c7", 13): dict(kind="number", text="٢٠٢٣", on="ألفين", photo=PYR_LOW),
+    ("c7", 14): dict(kind="photo", photo=PYR_NIGHT, move="out", focus=(0.5, 0.85)),
+    # end
+    ("end", 0): dict(kind="duo", mood_E="smug", props=[("1f6f8", "فضائيين", 960, 250, 210), ("274c", "خالص", 960, 250, 190)]),
+    ("end", 1): dict(kind="duo", mood_P="happy", props=[("1f4a7", "بمَيَّة", 760, 250, 160), ("1faa2", "وحبال", 960, 250, 160), ("1f9e0", "وعقل", 1160, 250, 160)]),
+    ("end", 2): dict(kind="number", text="٢٠ سنة صبر", on="عشرين", photo=PYR_NIGHT),
+    ("end", 3): dict(kind="duo", mood_E="happy", arms_E="cheer"),
     # c5: how the blocks went up (drawn diagrams: fs_film.paint_ramp)
     ("c5", 0): dict(kind="photo", photo=PYR_LOW, move="in", focus=(0.5, 0.2)),
     ("c5", 1): dict(kind="duo", mood_P="smug"),
@@ -226,7 +359,7 @@ VIS = {
     ("c5", 5): dict(kind="duo", mood_E="shock"),
     ("c5", 6): HATNUB6,
     ("c5", 7): HATNUB7,
-    ("c5", 8): dict(kind="photo", photo="File:Ivory Statuette of Pharaoh Khufu — JE 36143, Egyptian Museum (55579591236).jpg", move="in", focus=(0.5, 0.35), blur=0),
+    ("c5", 8): dict(kind="photo", photo=KHUFU, move="in", focus=(0.5, 0.35), blur=0),
     ("c5", 9): dict(kind="duo", mood_E="smug", props=[("1f3d7", "الونش", 960, 250, 220)]),
     ("c5", 10): dict(kind="duo", mood_P="smug", props=[("1f6de", "عجلة", 960, 260, 210), ("274c", "عجلة", 960, 260, 190)]),
     ("c5", 11): dict(kind="ramp", ramp="place"),
