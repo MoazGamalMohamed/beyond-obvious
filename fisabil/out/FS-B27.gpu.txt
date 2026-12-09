@@ -1,0 +1,32 @@
+[FS-B27] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1092.60it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11748.98it/s]
+   rescore line 0: 0 -> 2 [('الصُّبَاع', ['said light (0.96 x plain a, needs <= 0.92): heavy letter not heard']), ('الوُسْطَانِي', ['article il- not said (ال dropped)'])]
+   rescore line 1: 0 -> 2 [('الصُّبَاع', ['article il- not said (ال dropped)', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard']), ('الكِبِير', ['article il- not said (ال dropped)'])]
+   rescore line 2: 0 -> 1 [('البِنْصِر', ['article il- not said (ال dropped)'])]
+[FS-B27] re-voicing only lines [0, 1, 2, 3, 4]
+  $ fisabil_vo.py FS-B27 12 0,1,2,3,4
+   line 0 E: vowels [[6, 'الوُسْطَانِي', ['article il- not said (ال dropped)']]] | words 0.021 | lively 22.7 | 3.24s
+   line 1 E: vowels [[1, 'الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']], [2, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.029 | lively 29.2 | 2.47s
+   line 2 E: vowels [[2, 'البِنْصِر', ['article il- not said (ال dropped)']]] | words 0.0 | lively 26.1 | 2.28s
+   line 3 P: vowels [[2, 'البِنْصِر', ['I->O (unclear)', 'I->O (unclear)']]] | words 0.019 | lively 18.3 | 4.73s
+   line 4 P: vowels [[2, 'يِتْطِوِي', ['I->A (unclear)']], [3, 'البِنْصِر', ['I->O (unclear)', 'I->U (unclear)']]] | words 0.053 | lively 12.3 | 3.55s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [0, 1, 2, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B27 12 0,1,2,3,4
+   line 0 E: vowels [[6, 'الوُسْطَانِي', ['article il- not said (ال dropped)']]] | words 0.021 | lively 21.4 | 3.23s
+   line 1 E: vowels [[1, 'الصُّبَاع', ['dropped U', 'article il- not said (ال dropped)']], [2, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.029 | lively 21.9 | 2.48s
+   line 2 E: vowels [[2, 'البِنْصِر', ['I->O (unclear)', 'article il- not said (ال dropped)']]] | words 0.0 | lively 24.6 | 2.27s
+   line 3 P: vowels [[2, 'البِنْصِر', ['dropped I', 'I->U (unclear)']]] | words 0.019 | lively 15.4 | 4.71s
+   line 4 P: vowels [[2, 'يِتْطِوِي', ['dropped I']], [3, 'البِنْصِر', ['I->A (unclear)', 'I->O (unclear)']]] | words 0.026 | lively 14.8 | 3.33s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [0, 1, 2, 3, 4] not clean yet -> another round
+  $ fisabil_vo.py FS-B27 12 0,1,2,3,4
+   line 0 E: vowels [[5, 'الصُّبَاع', ['said light (1.00 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.021 | lively 18.7 | 3.24s
+   line 1 E: vowels [[1, 'الصُّبَاع', ['article il- not said (ال dropped)']], [2, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.163 | lively 12.2 | 2.32s
+   line 2 E: vowels [[2, 'البِنْصِر', ['dropped I', 'article il- not said (ال dropped)']]] | words 0.031 | lively 24.0 | 2.27s
+   line 3 P: vowels [[4, 'مَرْبُوطِين', ['dropped I']]] | words 0.019 | lively 15.1 | 4.5s
+   line 4 P: vowels [[2, 'يِتْطِوِي', ['I->A (unclear)']], [3, 'البِنْصِر', ['dropped I', 'dropped I', 'article il- not said (ال dropped)']]] | words 0.0 | lively 18.5 | 3.56s
+   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
+[FS-B27] lines [0, 1, 2, 3, 4] not clean yet -> stop
+[FS-B27] lines [0, 1, 2, 3, 4] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B27 fix

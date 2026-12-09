@@ -1,197 +1,226 @@
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 36/313 [00:00<00:01, 202.32it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 1496.33it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7259.01it/s]
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1219.58it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:52,  5.94it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 285.72it/s]Loading weights:  40%|███▉      | 125/313 [00:00<00:00, 416.60it/s]Loading weights:  59%|█████▉    | 184/313 [00:00<00:00, 471.99it/s]Loading weights:  79%|███████▉  | 248/313 [00:00<00:00, 524.98it/s]Loading weights:  97%|█████████▋| 304/313 [00:00<00:00, 530.40it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 455.26it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1058.90it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1285.00it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1082.65it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1048.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1622.02it/s]Loading weights:  68%|██████▊   | 359/527 [00:00<00:00, 1459.33it/s]Loading weights:  96%|█████████▌| 505/527 [00:00<00:00, 1375.04it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1416.27it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 795.47it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1182.56it/s]
 [0] E/Mariam: امسك مناخيرك وحط حتة حلاوة في بُقك…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41035.23it/s]
-     take 1: bad=2 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)', 'dropped A*']), ('حَلَاوَة', ['A->O'])] whisper=0.061 unheard=[] lively=13.9
-     take 2: bad=3 [('وِحُطّ', ['extra vowel A']), ('حَلَاوَة', ['interdental th/dh (not Egyptian)']), ('بُقَّك', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.030 unheard=[] lively=13.5
-     take 3: bad=2 [('وِحُطّ', ['U->A (unclear)']), ('حَلَاوَة', ['dropped A'])] whisper=0.061 unheard=[] lively=15.1
-     take 4: bad=2 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('وِحُطّ', ['extra vowel U'])] whisper=0.061 unheard=[] lively=15.6
-     take 5: bad=4 [('مَنَاخِيرَك', ['dropped A*']), ('وِحُطّ', ['extra vowel A']), ('حِتَّة', ['A->I']), ('حَلَاوَة', ['dropped A'])] whisper=0.030 unheard=[] lively=27.0
-     take 6: bad=3 [('حَلَاوَة', ['dropped A']), ('فِي', ['interdental th/dh (not Egyptian)']), ('بُقَّك', ['dropped U'])] whisper=0.091 unheard=[] lively=17.8
-     take 7: bad=4 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('وِحُطّ', ['dropped U']), ('حَلَاوَة', ['A->O']), ('بُقَّك', ['dropped A*'])] whisper=0.091 unheard=[] lively=24.1
-     take 8: bad=2 [('وِحُطّ', ['dropped U']), ('حَلَاوَة', ['dropped A'])] whisper=0.061 unheard=[] lively=17.1
-   => BEST bad=2 [(2, 'وِحُطّ', ['dropped U']), (4, 'حَلَاوَة', ['dropped A'])] whisper=0.061 (8 takes)  <-- CHECK
-      say: امسك مناخيرك وحط حتة حَلَاوَة في بقك.
-      heard: امسك منخيرك وحط حتة حلاوة في بؤك
-      phones: ʔ i m s i k m a n a f iː r a k u a t ħ e t ħ a l w v b u ʔ a k
-[1] E/Mariam: مش حاسة غير إنها مسكّرة… فين الطعم؟
-     take 1: bad=2 [('مِش', ['dropped I']), ('مِسَكَّرَة', ['dropped I'])] whisper=0.000 unheard=[] lively=30.8
-     take 2: bad=2 [('مِش', ['dropped I']), ('مِسَكَّرَة', ['dropped I'])] whisper=0.000 unheard=[] lively=24.2
-     take 3: bad=3 [('مِش', ['dropped I']), ('إِنَّهَا', ['dropped A']), ('مِسَكَّرَة', ['dropped I'])] whisper=0.000 unheard=[] lively=16.3
-     take 4: bad=2 [('مِش', ['dropped I']), ('غِير', ['dropped I'])] whisper=0.125 unheard=[] lively=19.7
-     take 5: bad=1 [('مِسَكَّرَة', ['dropped I'])] whisper=0.031 unheard=[] lively=29.9
-     take 6: bad=2 [('مِش', ['dropped I']), ('مِسَكَّرَة', ['dropped I'])] whisper=0.000 unheard=[] lively=24.9
-     take 7: bad=0 [] whisper=0.000 unheard=[] lively=22.8
-     take 8: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=26.8
-   => BEST bad=0 [] whisper=0.0 (8 takes)
-      say: مش حاسة غِير إِنَّهَا مِسَكَّرَة. فِين الطَّعْم؟
-      heard: مش حاسة غير إنها مسكرة فين الطعم؟
-      phones: m i ʃ ħ a s t a v iː r i n n a m i s a k a r a f iː n ə d a m
-[2] P/Mohammed: طب سيبي مناخيرِك وخدي نَفَس بالراحة.
-     take 1: bad=0 [] whisper=0.031 unheard=[] lively=12.3
-     take 2: bad=1 [('مَنَاخِيرِك', ['dropped A*'])] whisper=0.169 unheard=[] lively=35.2
-     take 3: bad=1 [('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.031 unheard=[] lively=13.3
-     take 4: bad=1 [('وِخُدِي', ['U->A (unclear)'])] whisper=0.338 unheard=[] lively=23.8
-     take 5: bad=1 [('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.169 unheard=[] lively=13.4
-     take 6: bad=1 [('وِخُدِي', ['U->A (unclear)'])] whisper=0.169 unheard=[] lively=17.5
-     take 7: bad=1 [('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.031 unheard=[] lively=11.5
-     take 8: bad=1 [('وِخُدِي', ['U->A (unclear)'])] whisper=0.169 unheard=[] lively=15.9
-   => BEST bad=0 [] whisper=0.031 (8 takes)
-      say: طَب سِيبِي مَنَاخِيرِك وِخُدِي نَفَس بِالرَّاحَة.
-      heard: طب سيبي منخيرك وخدي نفس بالراحة
-      phones: t a b s iː b i m e n a x iː r i k u x u d i n a f a s b r r ɔ x a
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1158.11it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9068.63it/s]
+     take 1: bad=2 [('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said']), ('حَلَاوَة', ['dropped A'])] whisper=0.030 unheard=[] lively=13.3
+     take 2: bad=2 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.221 unheard=[] lively=14.8
+     take 3: bad=2 [('وِحُطّ', ['extra vowel A']), ('حَلَاوَة', ['dropped A'])] whisper=0.030 unheard=[] lively=20.7
+     take 4: bad=2 [('وِحُطّ', ['extra vowel A']), ('حَلَاوَة', ['A->O'])] whisper=0.061 unheard=[] lively=17.5
+     take 5: bad=3 [('مَنَاخِيرَك', ['A->I', 'dropped A*']), ('وِحُطّ', ['extra vowel O']), ('voice', ["voice drift 0.17-1.17 s at 131 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.594 unheard=['امسك', 'مناخيرك'] lively=19.1
+     take 6: bad=4 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('وِحُطّ', ['extra vowel O']), ('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حَلَاوَة', ['A->O'])] whisper=0.030 unheard=[] lively=26.1
+     take 7: bad=1 [('وِحُطّ', ['U->A (unclear)'])] whisper=0.091 unheard=[] lively=22.9
+     take 8: bad=4 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('وِحُطّ', ['extra vowel A']), ('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حَلَاوَة', ['A->O'])] whisper=0.091 unheard=[] lively=15.0
+     take 9: bad=3 [('مَنَاخِيرَك', ['A->I', 'interdental th/dh (not Egyptian)']), ('وِحُطّ', ['U->A (unclear)']), ('حَلَاوَة', ['dropped A'])] whisper=0.030 unheard=[] lively=21.3
+     take 10: bad=1 [('وِحُطّ', ['dropped U'])] whisper=0.030 unheard=[] lively=23.7
+     take 11: bad=2 [('وِحُطّ', ['extra vowel U']), ('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.061 unheard=[] lively=23.4
+     take 12: bad=2 [('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حَلَاوَة', ['A->O'])] whisper=0.061 unheard=[] lively=18.5
+   => BEST bad=1 [(2, 'وِحُطّ', ['dropped U'])] whisper=0.03 (12 takes)  <-- CHECK
+      say: امسك مناخيرك وحط حِتِّت حلاوة في بُقَّك.
+      heard: امسك مناخيرك وحط حتة حلاوة في بؤك
+      phones: ɪ m s i k m ɛ n a f iː r a k h a t h ɛ t ə t h a l ə v b u ʔ a k
 [3] E/Mariam: يا خبر! الطعم رجع… فراولة!
-     take 1: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=25.4
-     take 2: bad=3 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)']), ('فَرَاوْلَة', ['extra vowel U'])] whisper=0.691 unheard=['فراوله'] lively=16.5
-     take 3: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.9
-     take 4: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.237 unheard=[] lively=28.9
-     take 5: bad=0 [] whisper=0.454 unheard=['الطعم', 'رجع'] lively=25.2
-     take 6: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.237 unheard=[] lively=24.5
-     take 7: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=1.039 unheard=['الطعم', 'رجع', 'فراوله'] lively=17.4
-     take 8: bad=2 [('رِجِع', ['dropped I*']), ('فَرَاوْلَة', ['dropped A*'])] whisper=0.498 unheard=['فراوله'] lively=27.2
-   => BEST bad=0 [] whisper=0.454 (8 takes)  <-- CHECK
-      say: يَا خَبَر! الطعم رجع. فَرَاوْلَة!
-      heard: يا خبر تامريك فراولة
-      phones: d j a x a b a r i t a m r i ɡ e f ɔ r a u l a
+     take 1: bad=1 [('الطَّعْم', ['article il- not said (ال dropped)'])] whisper=0.324 unheard=['رجع'] lively=17.5
+     take 2: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.1
+     take 3: bad=4 [('يَا', ['A->O']), ('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.73-1.19 s at 134 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.411 unheard=['رجع'] lively=34.6
+     take 4: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.043 unheard=[] lively=23.0
+     take 5: bad=1 [('رِجِع', ['dropped I*'])] whisper=0.000 unheard=[] lively=30.5
+     take 6: bad=3 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 1.44-1.84 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=31.4
+     take 7: bad=3 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('فَرَاوْلَة', ['dropped A*'])] whisper=0.237 unheard=[] lively=26.4
+     take 8: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=29.3
+     take 9: bad=2 [('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.20-0.49 s at 105 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=27.9
+     take 10: bad=3 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)']), ('فَرَاوْلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=26.5
+     take 11: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=29.8
+     take 12: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=28.6
+   => BEST bad=1 [(3, 'رِجِع', ['dropped I*'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: يا خبر! الطعم رجع. فراولة!
+      heard: يا خبر الطعم رجع فراولة
+      phones: j a x ɔ b ɔ r ə t a m r ɨ ɡ a θ r aʊ l a
 [4] P/Mohammed: لسانِك بيعرف الحلو والمالح بس… والنكهة بتشمها مناخيرِك من ورا!
-     take 1: bad=3 [('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=10.5
-     take 2: bad=3 [('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I', 'dropped A'])] whisper=0.035 unheard=[] lively=13.3
-     take 3: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.035 unheard=[] lively=14.3
-     take 4: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مِن', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.0
-     take 5: bad=4 [('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['dropped I'])] whisper=0.000 unheard=[] lively=15.4
-     take 6: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*'])] whisper=0.053 unheard=[] lively=13.9
-     take 7: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('بِتْشِمَّهَا', ['dropped I'])] whisper=0.000 unheard=[] lively=14.9
-     take 8: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.035 unheard=[] lively=15.7
-   => BEST bad=3 [(0, 'لِسَانِك', ['I->A (unclear)']), (1, 'بِيِعْرَف', ['I->A (unclear)']), (6, 'بِتْشِمَّهَا', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: لسانك بِيِعْرَف الحلو وِالمَالِح بس. والنكهة بِتْشِمَّهَا مَنَاخِيرِك من ورا!
-      heard: لسانك بيعرف الحلو والمالح بس والنكهة بتشمها مناخيرك من وراء
-      phones: l i s a n a ɡ b i j aː r ɔ f e l h e l uː l m e l e b a s w i n n e k h ɛ b i tʃ y m ɛ h ɛ m e n e x iː r i k m ə n w a r a
+     take 1: bad=3 [('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)'])] whisper=0.095 unheard=[] lively=14.5
+     take 2: bad=3 [('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('الحِلْو', ['article il- not said (ال dropped)']), ('بِتْشِمَّهَا', ['dropped A'])] whisper=0.018 unheard=[] lively=11.0
+     take 3: bad=6 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('وِالنَّكْهَة', ['A->I']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'dropped A*', 'dropped I'])] whisper=0.035 unheard=[] lively=11.8
+     take 4: bad=7 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بَسّ', ['extra vowel A']), ('وِالنَّكْهَة', ['A->I']), ('بِتْشِمَّهَا', ['dropped I', 'dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.088 unheard=[] lively=14.0
+     take 5: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.8
+     take 6: bad=4 [('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('وِالنَّكْهَة', ['A->I']), ('مَنَاخِيرِك', ['dropped A*', 'I->A (unclear)'])] whisper=0.035 unheard=[] lively=12.5
+     take 7: bad=3 [('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=12.1
+     take 8: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.5
+     take 9: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=14.1
+     take 10: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['A->I', 'dropped I*']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=12.2
+     take 11: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=15.8
+     take 12: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.095 unheard=[] lively=14.8
+   => BEST bad=3 [(1, 'بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), (3, 'وِالمَالِح', ['dropped I*']), (6, 'بِتْشِمَّهَا', ['I->A (unclear)'])] whisper=0.095 (12 takes)  <-- CHECK
+      say: لِسَانِك بِيِعْرَف الحِلْو وِالمَالِح بَسّ. وِالنَّكْهَة بِتْشِمَّهَا مَنَاخِيرِك مِن وَرَا!
+      heard: لسانك بيعرف الحل والمالح بس وإنكها بتشمها مناخيرك من وراء
+      phones: l i s eː n i k b i j aː r f a l h e l uː i l m eː l h b a s w u n a k a b i tʃ a m e h aː m e n e x iː r i k m i n w a r o
 [5] E/Mariam: عشان كده لما باخد برد… مبحسش بطعم الأكل!
-     take 1: bad=2 [('مَبَحِسِّش', ['dropped A', 'I->U (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.218 unheard=['باخد', 'برد'] lively=23.4
-     take 2: bad=2 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A', 'dropped I*'])] whisper=0.079 unheard=[] lively=16.4
-     take 3: bad=2 [('لَمَّا', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=23.2
-     take 4: bad=1 [('مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.079 unheard=[] lively=22.7
-     take 5: bad=2 [('مَبَحِسِّش', ['I->A (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=21.1
-     take 6: bad=2 [('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=13.5
-     take 7: bad=3 [('عَشَان', ['A->O']), ('مَبَحِسِّش', ['dropped A', 'dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=13.3
-     take 8: bad=3 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['I->U (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=12.7
-   => BEST bad=1 [(5, 'مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.079 (8 takes)  <-- CHECK
-      say: عَشَان كده لَمَّا باخد برد. مبحسش بطعم الأكل!
+     take 1: bad=4 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)']), ('الأَكْل', ['article il- not said (ال dropped)'])] whisper=0.053 unheard=[] lively=16.1
+     take 2: bad=3 [('عَشَان', ['A->U']), ('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.210 unheard=['باخد'] lively=15.9
+     take 3: bad=2 [('مَبَحِسِّش', ['dropped A', 'I->A (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=21.6
+     take 4: bad=1 [('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=18.3
+     take 5: bad=2 [('مَبَحِسِّش', ['dropped A', 'dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=18.7
+     take 6: bad=1 [('مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.210 unheard=['مبحسش'] lively=17.2
+     take 7: bad=1 [('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=16.4
+     take 8: bad=2 [('مَبَحِسِّش', ['dropped A', 'I->A (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.026 unheard=[] lively=25.3
+     take 9: bad=1 [('مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.053 unheard=[] lively=23.5
+     take 10: bad=3 [('بَرْد', ['extra vowel I']), ('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=24.3
+     take 11: bad=1 [('مَبَحِسِّش', ['dropped A'])] whisper=0.210 unheard=['بطعم'] lively=16.6
+     take 12: bad=3 [('بَرْد', ['extra vowel I']), ('مَبَحِسِّش', ['I->U (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=17.8
+   => BEST bad=1 [(5, 'مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.053 (12 takes)  <-- CHECK
+      say: عشان كده لما بَاخُد بَرْد. مبحسش بطعم الأَكْل!
+      heard: عشان كده لما باخد برد بحسش بتعم الأكل
+      phones: a ʃ e n k i d a l a m a b ɛ x u d b a r d b a ħ e s s u p t aː m i l ʔ a k
+TOTAL dur 16.91 s | lines with vowel issues: 4 | worst whisper 0.095
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1236.47it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:12, 24.13it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 285.16it/s]Loading weights:  41%|████      | 128/313 [00:00<00:00, 424.37it/s]Loading weights:  62%|██████▏   | 193/313 [00:00<00:00, 502.76it/s]Loading weights:  80%|███████▉  | 249/313 [00:00<00:00, 518.95it/s]Loading weights:  97%|█████████▋| 304/313 [00:00<00:00, 507.59it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 449.39it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 777.96it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 511.88it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 425.60it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 687.93it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1908.52it/s]Loading weights:  73%|███████▎  | 387/527 [00:00<00:00, 1481.08it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1482.53it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 694.28it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 806.30it/s]
+[0] E/Mariam: امسك مناخيرك وحط حتة حلاوة في بُقك…
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 544.82it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9062.80it/s]
+     take 1: bad=2 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('حَلَاوَة', ['dropped A', 'interdental th/dh (not Egyptian)'])] whisper=0.061 unheard=[] lively=14.6
+     take 2: bad=2 [('وِحُطّ', ['extra vowel A']), ('فِي', ['I->U'])] whisper=0.061 unheard=[] lively=16.2
+     take 3: bad=2 [('وِحُطّ', ['dropped U']), ('بُقَّك', ['dropped A*'])] whisper=0.210 unheard=['باك'] lively=13.8
+     take 4: bad=2 [('وِحُطّ', ['extra vowel A']), ('حَلَاوَة', ['dropped A'])] whisper=0.061 unheard=[] lively=15.2
+     take 5: bad=3 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('وِحُطّ', ['U->A (unclear)']), ('حَلَاوَة', ['dropped A'])] whisper=0.061 unheard=[] lively=16.9
+     take 6: bad=2 [('وِحُطّ', ['U->A (unclear)', 'extra vowel A']), ('حِتِّت', ['dropped I*'])] whisper=0.061 unheard=[] lively=14.9
+     take 7: bad=2 [('وِحُطّ', ['U->A (unclear)']), ('حَلَاوَة', ['dropped A'])] whisper=0.091 unheard=[] lively=17.4
+     take 8: bad=0 [] whisper=0.061 unheard=[] lively=13.4
+     take 9: bad=3 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('حِتِّت', ['dropped I*']), ('حَلَاوَة', ['dropped A'])] whisper=0.030 unheard=[] lively=25.4
+     take 10: bad=2 [('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('حَلَاوَة', ['dropped A'])] whisper=0.061 unheard=[] lively=17.7
+     take 11: bad=3 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('حِتِّت', ['I->A (unclear)']), ('حَلَاوَة', ['A->O', 'A->O'])] whisper=0.121 unheard=[] lively=21.4
+     take 12: bad=3 [('وِحُطّ', ['U->A (unclear)']), ('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said']), ('حَلَاوَة', ['dropped A'])] whisper=0.000 unheard=[] lively=16.3
+   => BEST bad=0 [] whisper=0.061 (12 takes)
+      say: امسك مَنَاخِيرَك وِحُطّ حِتِّت حَلَاوَة في بُءَّك.
+      heard: امسك منخيرك وحط حتة حلاوة في بؤك
+      phones: ʔ i m s i k m a n a f iː r a k u ħ o t ħ e t i t h a l a v b u ʔ a
+[3] E/Mariam: يا خبر! الطعم رجع… فراولة!
+     take 1: bad=2 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)'])] whisper=0.237 unheard=[] lively=26.2
+     take 2: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=19.1
+     take 3: bad=4 [('يَا', ['A->O']), ('رِجِع', ['dropped I*']), ('فَرَاوْلَة', ['dropped A*']), ('voice', ["voice drift 0.21-0.61 s at 126 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.778 unheard=['الطعم', 'رجع', 'فراوله'] lively=26.3
+     take 4: bad=2 [('رِجِع', ['I->A (unclear)']), ('فَرَاوْلَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=29.2
+     take 5: bad=3 [('رِجِع', ['I->A (unclear)']), ('فَرَاوْلَة', ['dropped A*']), ('voice', ["voice drift 0.18-0.64 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.3
+     take 6: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.043 unheard=[] lively=24.1
+     take 7: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=23.5
+     take 8: bad=3 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.21-0.60 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.79-1.17 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.237 unheard=[] lively=33.4
+     take 9: bad=3 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.17-0.60 s at 548 Hz = 2.69x Mariam's normal pitch (squeal)"])] whisper=0.280 unheard=[] lively=30.8
+     take 10: bad=2 [('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.18-0.52 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=27.6
+     take 11: bad=3 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.18-0.73 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.304 unheard=['خبر'] lively=22.4
+     take 12: bad=2 [('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 1.43-1.78 s at 511 Hz = 2.50x Mariam's normal pitch (squeal)"])] whisper=0.000 unheard=[] lively=28.7
+   => BEST bad=1 [(3, 'رِجِع', ['I->A (unclear)'])] whisper=0.043 (12 takes)  <-- CHECK
+      say: يا خَبَر! الطَّعْم رجع. فراولة!
+      heard: يا خبر الطعم رجع فرولة؟
+      phones: j a x ɔ b ɔ r ə t a m r ɨ ɡ a f ɔ r aʊ l a
+[4] P/Mohammed: لسانِك بيعرف الحلو والمالح بس… والنكهة بتشمها مناخيرِك من ورا!
+     take 1: bad=2 [('بِيِعْرَف', ['I->A (unclear)']), ('بِتْشِمَّهَا', ['I->A (unclear)'])] whisper=0.035 unheard=[] lively=11.8
+     take 2: bad=2 [('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*'])] whisper=0.018 unheard=[] lively=11.2
+     take 3: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I', 'dropped A'])] whisper=0.113 unheard=[] lively=11.7
+     take 4: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.018 unheard=[] lively=13.0
+     take 5: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.173 unheard=[] lively=17.2
+     take 6: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped A'])] whisper=0.018 unheard=[] lively=16.8
+     take 7: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.035 unheard=[] lively=18.9
+     take 8: bad=5 [('لِسَانِك', ['I->A (unclear)', 'I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('الحِلْو', ['article il- not said (ال dropped)']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.035 unheard=[] lively=11.6
+     take 9: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.9
+     take 10: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)'])] whisper=0.078 unheard=[] lively=11.9
+     take 11: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('الحِلْو', ['article il- not said (ال dropped)']), ('وِالمَالِح', ['dropped I*'])] whisper=0.035 unheard=[] lively=14.3
+     take 12: bad=2 [('بِيِعْرَف', ['I->A (unclear)']), ('بِتْشِمَّهَا', ['dropped A'])] whisper=0.035 unheard=[] lively=12.2
+   => BEST bad=2 [(1, 'بِيِعْرَف', ['I->A (unclear)']), (6, 'بِتْشِمَّهَا', ['dropped A'])] whisper=0.035 (12 takes)  <-- CHECK
+      say: لسانك بِيِعْرَف الحلو والمالح بس. وِالنَّكْهَة بتشمها مَنَاخِيرِك مِن وَرَا!
+      heard: لسانك بيعرف الحل والمالش بس والنكه بتشمها مناخيرك من وراء
+      phones: l i s eː n e k b i aː r o f e l h e l uː h l m e l ɛ ʃ b a s w i n n a k b i tʃ ɪ m h e m ɛ n e x iː d i k m ɪ n w a r oː
+[5] E/Mariam: عشان كده لما باخد برد… مبحسش بطعم الأكل!
+     take 1: bad=2 [('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=14.9
+     take 2: bad=3 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A', 'dropped A', 'dropped I*']), ('الأَكْل', ['article il- not said (ال dropped)'])] whisper=0.079 unheard=[] lively=19.0
+     take 3: bad=3 [('بَرْد', ['dropped A*']), ('مَبَحِسِّش', ['dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.210 unheard=['برد'] lively=21.8
+     take 4: bad=2 [('مَبَحِسِّش', ['dropped A', 'dropped I*']), ('الأَكْل', ['article il- not said (ال dropped)'])] whisper=0.364 unheard=['مبحسش', 'بطعم'] lively=15.7
+     take 5: bad=2 [('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.026 unheard=[] lively=22.0
+     take 6: bad=2 [('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=19.3
+     take 7: bad=1 [('مَبَحِسِّش', ['dropped A', 'dropped A', 'dropped I*'])] whisper=0.079 unheard=[] lively=19.2
+     take 8: bad=2 [('بَاخُد', ['dropped A*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=12.7
+     take 9: bad=1 [('مَبَحِسِّش', ['dropped I*'])] whisper=0.053 unheard=[] lively=17.9
+     take 10: bad=1 [('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=14.6
+     take 11: bad=2 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.053 unheard=[] lively=16.9
+     take 12: bad=3 [('كِدَه', ['A->U']), ('مَبَحِسِّش', ['I->U (unclear)']), ('الأَكْل', ['article il- not said (ال dropped)'])] whisper=0.278 unheard=['بطعم'] lively=15.8
+   => BEST bad=1 [(5, 'مَبَحِسِّش', ['dropped A', 'dropped A', 'dropped I*'])] whisper=0.079 (12 takes)  <-- CHECK
+      say: عَشَان كِدَه لما بَاخُد برد. مبحسش بِطَعْم الأَكْل!
       heard: عشان كده لما باخد برد ما بحسش بتعم الأكل
-      phones: a ʃ a n k i d a l a m b a x u d b a r d m a p h ɛ s u t̪ aː m i l a k
-TOTAL dur 16.98 s | lines with vowel issues: 3 | worst whisper 0.454
+      phones: a ʃ a n k i d a l a m a b eː x u d b a r d d m b ħ e s ʃ b t aː m i l ʔ a k l
+TOTAL dur 16.68 s | lines with vowel issues: 3 | worst whisper 0.079
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8981.87it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7072.17it/s]
-[0] E/Mariam: امسك مناخيرك وحط حتة حلاوة في بُقك…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33491.24it/s]
-     take 1: bad=2 [('حَلَاوَة', ['dropped A']), ('فِي', ['interdental th/dh (not Egyptian)'])] whisper=0.061 unheard=[] lively=15.2
-     take 2: bad=4 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('وِحُطّ', ['extra vowel O']), ('حَلَاوَة', ['A->O', 'A->O']), ('بُقَّك', ['dropped A*'])] whisper=0.030 unheard=[] lively=20.1
-     take 3: bad=2 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('حَلَاوَة', ['dropped A'])] whisper=0.210 unheard=['حته'] lively=21.6
-     take 4: bad=3 [('حَلَاوَة', ['dropped A']), ('فِي', ['interdental th/dh (not Egyptian)']), ('بُقَّك', ['U->A (unclear)'])] whisper=0.030 unheard=[] lively=14.0
-     take 5: bad=1 [('وِحُطّ', ['extra vowel U'])] whisper=0.061 unheard=[] lively=24.5
-     take 6: bad=2 [('وِحُطّ', ['U->A (unclear)']), ('حَلَاوَة', ['dropped A'])] whisper=0.000 unheard=[] lively=21.7
-     take 7: bad=1 [('حَلَاوَة', ['A->O'])] whisper=0.091 unheard=[] lively=14.1
-     take 8: bad=1 [('حَلَاوَة', ['dropped A', 'dropped A'])] whisper=0.210 unheard=['حته'] lively=26.0
-   => BEST bad=1 [(2, 'وِحُطّ', ['extra vowel U'])] whisper=0.061 (8 takes)  <-- CHECK
-      say: اِمْسِك مناخيرك وِحُطّ حتة حَلَاوَة في بُقَّك.
-      heard: امسك منخيرك وحط حتة حلاوة في بؤك
-      phones: i m s i k m a n a s iː r a k u ħ o t u ħ i t a t ħ a l a w v b u ʔ a k
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 777.52it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:33,  9.33it/s]Loading weights:  18%|█▊        | 57/313 [00:00<00:00, 322.00it/s]Loading weights:  38%|███▊      | 118/313 [00:00<00:00, 446.33it/s]Loading weights:  58%|█████▊    | 180/313 [00:00<00:00, 512.86it/s]Loading weights:  76%|███████▋  | 239/313 [00:00<00:00, 538.83it/s]Loading weights:  96%|█████████▋| 302/313 [00:00<00:00, 565.97it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 497.78it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1134.03it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1143.57it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1109.71it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1124.12it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1771.92it/s]Loading weights:  71%|███████   | 374/527 [00:00<00:00, 1414.92it/s]Loading weights:  99%|█████████▊| 520/527 [00:00<00:00, 1368.67it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1418.24it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 922.64it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1194.02it/s]
 [3] E/Mariam: يا خبر! الطعم رجع… فراولة!
-     take 1: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.8
-     take 2: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=28.8
-     take 3: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=28.4
-     take 4: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.237 unheard=[] lively=27.5
-     take 5: bad=2 [('رِجِع', ['dropped I*']), ('فَرَاوْلَة', ['dropped A*'])] whisper=0.454 unheard=['فراوله'] lively=25.0
-     take 6: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.237 unheard=[] lively=27.2
-     take 7: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=20.1
-     take 8: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.517 unheard=[] lively=25.4
-   => BEST bad=1 [(3, 'رِجِع', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: يَا خَبَر! الطَّعْم رجع. فَرَاوْلَة!
-      heard: يا خبر الطعم رجع فراولة
-      phones: j a x ɔ b ɔ r t a m r ɨ ɡ a f a r ɔ l a
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 635.42it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11154.57it/s]
+     take 1: bad=3 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.17-0.62 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.735 unheard=['الطعم', 'رجع'] lively=26.2
+     take 2: bad=4 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('فَرَاوْلَة', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.18-0.51 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.237 unheard=[] lively=30.8
+     take 3: bad=3 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.22-0.70 s at 111 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 1.53-1.88 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=18.7
+     take 4: bad=3 [('يَا', ['A->O']), ('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)'])] whisper=1.039 unheard=['الطعم', 'رجع', 'فراوله'] lively=15.9
+     take 5: bad=2 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)'])] whisper=0.237 unheard=[] lively=21.6
+     take 6: bad=3 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.16-1.10 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=30.9
+     take 7: bad=4 [('يَا', ['A->O']), ('خَبَر', ['dropped A*']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.17-0.57 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.585 unheard=['خبر'] lively=22.9
+     take 8: bad=2 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)'])] whisper=0.367 unheard=['رجع'] lively=26.4
+     take 9: bad=3 [('يَا', ['A->O']), ('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.8
+     take 10: bad=2 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.237 unheard=[] lively=25.9
+     take 11: bad=3 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.18-0.57 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=30.1
+     take 12: bad=2 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)'])] whisper=0.043 unheard=[] lively=30.2
+   => BEST bad=2 [(2, 'الطَّعْم', ['article il- not said (ال dropped)']), (3, 'رِجِع', ['I->A (unclear)'])] whisper=0.043 (12 takes)  <-- CHECK
+      say: يا خبر! الطعم رِجِع. فَرَاوْلَة!
+      heard: يا خبر الطعم راجع فراولة
+      phones: j a x ɔ b ɔ r t a m r i ɡ a f ɔ r ɔ l a
 [4] P/Mohammed: لسانِك بيعرف الحلو والمالح بس… والنكهة بتشمها مناخيرِك من ورا!
-     take 1: bad=3 [('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)'])] whisper=0.131 unheard=[] lively=12.4
-     take 2: bad=1 [('بِيِعْرَف', ['dropped I*', 'I->A (unclear)'])] whisper=0.078 unheard=[] lively=12.5
-     take 3: bad=2 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=13.6
-     take 4: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*'])] whisper=0.078 unheard=[] lively=15.7
-     take 5: bad=2 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)'])] whisper=0.018 unheard=[] lively=12.1
-     take 6: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('الحِلْو', ['extra vowel A']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I'])] whisper=0.000 unheard=[] lively=16.0
-     take 7: bad=6 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('وِالنَّكْهَة', ['A->I']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.035 unheard=[] lively=12.0
-     take 8: bad=6 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('الحِلْو', ['extra vowel A']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.8
-   => BEST bad=1 [(1, 'بِيِعْرَف', ['dropped I*', 'I->A (unclear)'])] whisper=0.078 (8 takes)  <-- CHECK
-      say: لِسَانِك بيعرف الحِلْو والمالح بَسّ. وِالنَّكْهَة بتشمها مَنَاخِيرِك مِن وَرَا!
-      heard: لسانك بيعرف الحلو والمالح بس وإنك بتشمها مناخيرك من وراء
-      phones: l i s eː n ɪ k b j a r a f a l h e l uː l m ɛ l e h e b a s w u l n ɛ k b i tʃ ʃ i m ɛ h ɛ m ɛ n e x iː r i k m i n w oː r a
+     take 1: bad=3 [('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)', 'extra vowel A'])] whisper=0.018 unheard=[] lively=12.4
+     take 2: bad=4 [('لِسَانِك', ['I->E']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped A'])] whisper=0.018 unheard=[] lively=12.2
+     take 3: bad=3 [('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('مَنَاخِيرِك', ['dropped A*', 'I->A (unclear)'])] whisper=0.035 unheard=[] lively=12.7
+     take 4: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->U (unclear)'])] whisper=0.035 unheard=[] lively=13.3
+     take 5: bad=7 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('الحِلْو', ['extra vowel A']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)']), ('مِن', ['I->U (unclear)'])] whisper=0.018 unheard=[] lively=15.2
+     take 6: bad=4 [('لِسَانِك', ['I->E']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('مِن', ['I->U (unclear)'])] whisper=0.018 unheard=[] lively=15.2
+     take 7: bad=4 [('لِسَانِك', ['dropped I']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالنَّكْهَة', ['A->I']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.113 unheard=[] lively=12.6
+     take 8: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I'])] whisper=0.018 unheard=[] lively=14.0
+     take 9: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I']), ('مَنَاخِيرِك', ['A->I', 'I->A (unclear)'])] whisper=0.053 unheard=[] lively=13.4
+     take 10: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I', 'dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.035 unheard=[] lively=12.3
+     take 11: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped A']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.035 unheard=[] lively=10.8
+     take 12: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('مَنَاخِيرِك', ['dropped A*', 'I->A (unclear)'])] whisper=0.035 unheard=[] lively=11.8
+   => BEST bad=3 [(1, 'بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), (3, 'وِالمَالِح', ['dropped I*']), (7, 'مَنَاخِيرِك', ['dropped A*', 'I->A (unclear)'])] whisper=0.035 (12 takes)  <-- CHECK
+      say: لِسَانِك بيعرف الحِلْو وِالمَالِح بس. والنكهة بِتْشِمَّهَا مناخيرك مِن وَرَا!
+      heard: لسانك بيعرف الحل والمالح بس والنكهة بتشمها منخيرك من وراء
+      phones: l i s eː n ɪ ɡ b i j aː r f a l h e l l uː a l m e l h b a s w uː n n a k h a b i tʃ e m ɛ h m e n x iː r a k m i n w a r
 [5] E/Mariam: عشان كده لما باخد برد… مبحسش بطعم الأكل!
-     take 1: bad=2 [('مَبَحِسِّش', ['dropped I*', 'extra vowel U']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=16.8
-     take 2: bad=1 [('مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.079 unheard=[] lively=15.2
-     take 3: bad=2 [('مَبَحِسِّش', ['dropped A', 'I->U (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.210 unheard=['برد'] lively=13.1
-     take 4: bad=2 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A', 'I->U (unclear)'])] whisper=0.053 unheard=[] lively=16.3
-     take 5: bad=1 [('مَبَحِسِّش', ['dropped A', 'dropped I*'])] whisper=0.304 unheard=['بطعم'] lively=23.4
-     take 6: bad=2 [('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.278 unheard=['بطعم'] lively=12.8
-     take 7: bad=2 [('مَبَحِسِّش', ['dropped A', 'dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=21.9
-     take 8: bad=1 [('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=16.5
-   => BEST bad=1 [(6, 'بِطَعْم', ['I->U (unclear)'])] whisper=0.053 (8 takes)  <-- CHECK
-      say: عَشَان كِدَه لما بَاخُد بَرْد. مَبَحِسِّش بطعم الأَكْل!
+     take 1: bad=1 [('مَبَحِسِّش', ['interdental th/dh (not Egyptian)', 'dropped A'])] whisper=0.278 unheard=['بطعم'] lively=16.4
+     take 2: bad=2 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A', 'dropped I*', 'dropped I*'])] whisper=0.053 unheard=[] lively=22.2
+     take 3: bad=2 [('مَبَحِسِّش', ['I->U (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=12.9
+     take 4: bad=2 [('بَاخُد', ['dropped A*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=22.0
+     take 5: bad=1 [('مَبَحِسِّش', ['dropped A', 'dropped I*'])] whisper=0.079 unheard=[] lively=21.1
+     take 6: bad=3 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=14.9
+     take 7: bad=3 [('كِدَه', ['dropped A']), ('مَبَحِسِّش', ['dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=20.7
+     take 8: bad=3 [('لَمَّا', ['dropped A']), ('مَبَحِسِّش', ['dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=19.1
+     take 9: bad=1 [('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=21.4
+     take 10: bad=2 [('مَبَحِسِّش', ['dropped A', 'dropped A']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=18.9
+     take 11: bad=2 [('لَمَّا', ['dropped A']), ('مَبَحِسِّش', ['dropped A', 'dropped A', 'I->U (unclear)'])] whisper=0.053 unheard=[] lively=24.3
+     take 12: bad=2 [('لَمَّا', ['dropped A']), ('مَبَحِسِّش', ['dropped A', 'dropped I*'])] whisper=0.079 unheard=[] lively=23.5
+   => BEST bad=1 [(6, 'بِطَعْم', ['I->U (unclear)'])] whisper=0.053 (12 takes)  <-- CHECK
+      say: عشان كِدَه لما بَاخُد برد. مَبَحِسِّش بِطَعْم الأكل!
       heard: عشان كده لما باخد برد ما بحسش بطعم الأكل
-      phones: a ʃ a n k i d e l e m a b e x u d b a r d m a b a ħ e s i ʃ b u t a m i l ʔ a k
-TOTAL dur 16.75 s | lines with vowel issues: 4 | worst whisper 0.078
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8206.29it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7313.82it/s]
-[0] E/Mariam: امسك مناخيرك وحط حتة حلاوة في بُقك…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39375.29it/s]
-     take 1: bad=4 [('مَنَاخِيرَك', ['dropped A*']), ('حَلَاوَة', ['dropped A']), ('فِي', ['I->U']), ('بُقَّك', ['dropped A*'])] whisper=0.061 unheard=[] lively=12.7
-     take 2: bad=0 [] whisper=0.091 unheard=[] lively=14.9
-     take 3: bad=3 [('مَنَاخِيرَك', ['interdental th/dh (not Egyptian)']), ('وِحُطّ', ['extra vowel A']), ('بُقَّك', ['dropped A*'])] whisper=0.061 unheard=[] lively=15.3
-     take 4: bad=2 [('وِحُطّ', ['U->A (unclear)']), ('حَلَاوَة', ['dropped A'])] whisper=0.030 unheard=[] lively=20.2
-     take 5: bad=3 [('مَنَاخِيرَك', ['dropped A*']), ('حِتَّة', ['I->A (unclear)']), ('فِي', ['I->U'])] whisper=0.000 unheard=[] lively=32.2
-     take 6: bad=1 [('حَلَاوَة', ['dropped A'])] whisper=0.000 unheard=[] lively=15.8
-     take 7: bad=2 [('وِحُطّ', ['extra vowel A']), ('حَلَاوَة', ['A->O'])] whisper=0.061 unheard=[] lively=14.0
-     take 8: bad=2 [('وِحُطّ', ['dropped U']), ('حَلَاوَة', ['A->O'])] whisper=0.030 unheard=[] lively=23.9
-   => BEST bad=0 [] whisper=0.091 (8 takes)
-      say: اِمْسِك مناخيرك وِحُطّ حِتَّة حلاوة في بقك.
-      heard: انسك منخيرك وحط حتة حلاوة في بؤك
-      phones: i m s i k m a n a χ i r a k w u h o t ħ e t a ħ a l aʊ v b u a k
-[3] E/Mariam: يا خبر! الطعم رجع… فراولة!
-     take 1: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.280 unheard=[] lively=26.4
-     take 2: bad=2 [('خَبَر', ['dropped A*']), ('رِجِع', ['I->A (unclear)'])] whisper=0.691 unheard=['فراوله'] lively=17.9
-     take 3: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.237 unheard=[] lively=12.1
-     take 4: bad=2 [('رِجِع', ['dropped I*']), ('فَرَاوْلَة', ['extra vowel e'])] whisper=0.498 unheard=['فراوله'] lively=26.0
-     take 5: bad=1 [('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=35.5
-     take 6: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=1.039 unheard=['الطعم', 'رجع', 'فراوله'] lively=27.0
-     take 7: bad=2 [('يَا', ['A->O']), ('رِجِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=28.1
-     take 8: bad=2 [('رِجِع', ['I->A (unclear)']), ('فَرَاوْلَة', ['dropped A*'])] whisper=0.411 unheard=['رجع'] lively=24.7
-   => BEST bad=1 [(3, 'رِجِع', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: يَا خبر! الطَّعْم رِجِع. فراولة!
-      heard: يا خبر الطعم رجع فراولة
-      phones: j a x ɔ b ɔ r t a m r e ɡ a f ɔ r a u l a
-[4] P/Mohammed: لسانِك بيعرف الحلو والمالح بس… والنكهة بتشمها مناخيرِك من ورا!
-     take 1: bad=3 [('بِيِعْرَف', ['I->A (unclear)']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)', 'dropped A'])] whisper=0.053 unheard=[] lively=11.3
-     take 2: bad=3 [('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('الحِلْو', ['extra vowel A']), ('بِتْشِمَّهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=12.0
-     take 3: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['dropped I']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.7
-     take 4: bad=6 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالمَالِح', ['I->A (unclear)']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['dropped A*', 'I->A (unclear)']), ('مِن', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=12.7
-     take 5: bad=5 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('وِالنَّكْهَة', ['A->I']), ('بِتْشِمَّهَا', ['dropped I'])] whisper=0.000 unheard=[] lively=13.7
-     take 6: bad=6 [('لِسَانِك', ['I->J (vowel heard as consonant)', 'I->A (unclear)', 'extra vowel A']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), ('وِالمَالِح', ['dropped I*']), ('بِتْشِمَّهَا', ['I->A (unclear)']), ('مَنَاخِيرِك', ['A->U', 'I->A (unclear)']), ('مِن', ['I->U (unclear)'])] whisper=0.035 unheard=[] lively=11.3
-     take 7: bad=3 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['I->A (unclear)', 'dropped A*']), ('بِتْشِمَّهَا', ['I->A (unclear)'])] whisper=0.018 unheard=[] lively=11.6
-     take 8: bad=4 [('لِسَانِك', ['I->A (unclear)']), ('بِيِعْرَف', ['dropped I*', 'I->A (unclear)']), ('وِالنَّكْهَة', ['A->I']), ('مَنَاخِيرِك', ['I->A (unclear)'])] whisper=0.035 unheard=[] lively=16.3
-   => BEST bad=3 [(1, 'بِيِعْرَف', ['dropped I*', 'I->A (unclear)', 'dropped A*']), (2, 'الحِلْو', ['extra vowel A']), (6, 'بِتْشِمَّهَا', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: لِسَانِك بيعرف الحِلْو والمالح بَسّ. وِالنَّكْهَة بتشمها مَنَاخِيرِك مِن وَرَا!
-      heard: لسانك بيعرف الحلو والمالح بس والنكهة بتشمها مناخيرك من ورا
-      phones: l i s ɛ n i k b j a r f i a l h e l l uː u l m ɛ l ħ e b a s w u l n a k h a b tʃ i m h a m ə n a x iː r i k m ə n uː w a r
-[5] E/Mariam: عشان كده لما باخد برد… مبحسش بطعم الأكل!
-     take 1: bad=2 [('مَبَحِسِّش', ['dropped A', 'dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.079 unheard=[] lively=18.4
-     take 2: bad=3 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped A', 'dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.026 unheard=[] lively=17.5
-     take 3: bad=1 [('مَبَحِسِّش', ['A->U', 'dropped I*'])] whisper=0.210 unheard=['مبحسش'] lively=26.5
-     take 4: bad=3 [('لَمَّا', ['dropped A']), ('مَبَحِسِّش', ['I->U (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=20.5
-     take 5: bad=3 [('بَاخُد', ['dropped A*']), ('مَبَحِسِّش', ['dropped I*']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=14.1
-     take 6: bad=4 [('كِدَه', ['dropped I']), ('لَمَّا', ['dropped A']), ('مَبَحِسِّش', ['dropped A', 'I->A (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=19.4
-     take 7: bad=1 [('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=17.2
-     take 8: bad=2 [('مَبَحِسِّش', ['I->U (unclear)']), ('بِطَعْم', ['I->U (unclear)'])] whisper=0.053 unheard=[] lively=17.6
-   => BEST bad=1 [(6, 'بِطَعْم', ['I->U (unclear)'])] whisper=0.053 (8 takes)  <-- CHECK
-      say: عشان كده لما بَاخُد برد. مَبَحِسِّش بِطَعْم الأَكْل!
-      heard: عشان كده لما باخد برد ما بحسش بطعم الأكل
-      phones: a ʃ a n k i d ɛ l ɛ m ɛ b ɛ x u d b a r d m a b ɛ ħ e s i ʒ b u t a m i l a k
-TOTAL dur 16.83 s | lines with vowel issues: 3 | worst whisper 0.091
+      phones: a ʃ a n k i d e l e m a b e x u d b a r d m e b a h e s t e ʃ b u t a m e l a k
+TOTAL dur 16.75 s | lines with vowel issues: 3 | worst whisper 0.061

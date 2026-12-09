@@ -1,132 +1,87 @@
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 41074.31it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7568.33it/s]
-[0] E/Mariam: شفت البرق؟ عد بسرعة… واحد، اتنين، تلاتة…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22132.43it/s]
-     take 1: bad=3 [('عِدّ', ['dropped I*']), ('بِسُرْعَة', ['dropped U']), ('وَاحِد', ['dropped I*'])] whisper=0.346 unheard=['بسرعه'] lively=24.8
-     take 2: bad=1 [('عِدّ', ['I->A (unclear)', 'extra vowel A'])] whisper=0.210 unheard=['بسرعه'] lively=22.4
-     take 3: bad=1 [('عِدّ', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.9
-     take 4: bad=2 [('عِدّ', ['dropped I*']), ('بِسُرْعَة', ['U->W (vowel heard as consonant)'])] whisper=0.650 unheard=['بسرعه'] lively=23.2
-     take 5: bad=2 [('عِدّ', ['dropped I*']), ('بِسُرْعَة', ['U->W (vowel heard as consonant)'])] whisper=0.650 unheard=['بسرعه'] lively=21.7
-     take 6: bad=1 [('عِدّ', ['I->A (unclear)'])] whisper=0.057 unheard=[] lively=22.2
-     take 7: bad=1 [('عِدّ', ['I->A (unclear)', 'extra vowel U'])] whisper=0.000 unheard=[] lively=13.3
-     take 8: bad=2 [('عِدّ', ['I->A (unclear)']), ('تَلَاتَة', ['A->I'])] whisper=0.111 unheard=[] lively=18.1
-   => BEST bad=1 [(2, 'عِدّ', ['I->A (unclear)'])] whisper=0.057 (8 takes)  <-- CHECK
-      say: شُفْت البَرْق؟ عِدّ بِسُرْعَة. وَاحِد، اِتْنِين، تَلَاتَة.
-      heard: شفت البر قعد بسرعة واحد اتنين تلاتة
-      phones: ʃ o f t e l b a r æ d e v s o r a w a ħ e t i d n iː t a l e t
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 880.57it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:51,  6.04it/s]Loading weights:  18%|█▊        | 55/313 [00:00<00:01, 249.79it/s]Loading weights:  34%|███▍      | 107/313 [00:00<00:00, 350.94it/s]Loading weights:  51%|█████     | 159/313 [00:00<00:00, 397.10it/s]Loading weights:  68%|██████▊   | 213/313 [00:00<00:00, 432.50it/s]Loading weights:  84%|████████▍ | 263/313 [00:00<00:00, 453.72it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 396.42it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1011.37it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 675.74it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 776.92it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 658.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 201/527 [00:00<00:00, 2008.66it/s]Loading weights:  76%|███████▋  | 402/527 [00:00<00:00, 1549.29it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1554.97it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 730.68it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 808.42it/s]
+[0] E/Mariam: شفت البرق؟ يلا بسرعة… واحد، اتنين، تلاتة…
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 911.57it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12977.50it/s]
+     take 1: bad=0 [] whisper=0.028 unheard=[] lively=20.1
+     take 2: bad=0 [] whisper=0.053 unheard=[] lively=17.7
+   => BEST bad=0 [] whisper=0.028 (2 takes)
+      say: شُفْت البَرْق؟ يَلَّا بِسُرْعَة. وَاحِد، اِتْنِين، تَلَاتَة.
+      heard: شفت البر يلا بسرعة واحد اتنين تلاتة
+      phones: tʃ u f t e l b ɔ r j ɛ l l e b e s u r a w ɛ h e d i t n iː n t e l eː t a
 [1] E/Mariam: الرعد وصل! طب ده معناه إيه؟
-     take 1: bad=1 [('وِصِل', ['dropped I'])] whisper=0.270 unheard=[] lively=16.7
-     take 2: bad=2 [('وِصِل', ['dropped I']), ('مَعْنَاه', ['dropped A'])] whisper=0.230 unheard=[] lively=13.7
-     take 3: bad=0 [] whisper=0.000 unheard=[] lively=21.0
-     take 4: bad=1 [('وِصِل', ['dropped I'])] whisper=0.230 unheard=[] lively=22.4
-     take 5: bad=3 [('وِصِل', ['I->A (unclear)']), ('دَه', ['dropped A']), ('مَعْنَاه', ['dropped A'])] whisper=0.230 unheard=[] lively=21.8
-     take 6: bad=1 [('وِصِل', ['dropped I'])] whisper=0.000 unheard=[] lively=26.8
-     take 7: bad=1 [('وِصِل', ['I->A (unclear)'])] whisper=0.460 unheard=[] lively=14.8
-     take 8: bad=1 [('وِصِل', ['dropped I'])] whisper=0.230 unheard=[] lively=21.6
-   => BEST bad=0 [] whisper=0.0 (8 takes)
-      say: الرعد وِصِل! طب ده معناه إيه؟
-      heard: الرعد وصل طب ده معناه ايه؟
-      phones: r a d w s ə l t a b d a m a n a iː
-[2] P/Mohammed: اقسم العدد على تلاتة… والناتج هو المسافة!
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=16.7
-     take 2: bad=1 [('اِقْسِم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['تلاته'] lively=15.6
-     take 3: bad=3 [('اِقْسِم', ['I->U']), ('تَلَاتَة', ['A->I']), ('المَسَافَة', ['A->I'])] whisper=0.000 unheard=[] lively=14.5
-     take 4: bad=0 [] whisper=0.000 unheard=[] lively=17.9
-   => BEST bad=0 [] whisper=0.0 (4 takes)
-      say: اِءْسِم العدد على تَلَاتَة. والناتج هو المسافة!
-      heard: اقسم العدد على 3 والناتج هو المسافة
-      phones: ɪ s ɪ m i l aː d ə d a l ɛ t e l ɛ t w u n m e t i ɡ h uː a l m a s eː f ə
+     take 1: bad=2 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I'])] whisper=0.000 unheard=[] lively=14.7
+     take 2: bad=4 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I']), ('طَب', ['dropped A*']), ('voice', ["voice drift 0.18-0.59 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.660 unheard=['وصل'] lively=18.4
+     take 3: bad=2 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I'])] whisper=0.000 unheard=[] lively=14.1
+     take 4: bad=3 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I']), ('دَه', ['dropped A'])] whisper=0.460 unheard=[] lively=19.3
+     take 5: bad=2 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I'])] whisper=0.470 unheard=['وصل'] lively=13.6
+     take 6: bad=2 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I'])] whisper=0.000 unheard=[] lively=14.8
+     take 7: bad=0 [] whisper=0.080 unheard=[] lively=20.8
+     take 8: bad=3 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I']), ('voice', ["voice drift 0.17-0.58 s at 126 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.580 unheard=[] lively=24.9
+     take 9: bad=3 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['I->A (unclear)']), ('voice', ["voice drift 0.20-0.84 s at 107 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.160 unheard=[] lively=32.1
+     take 10: bad=5 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I']), ('طَب', ['dropped A*']), ('دَه', ['dropped A']), ('مَعْنَاه', ['dropped A'])] whisper=0.320 unheard=[] lively=18.9
+     take 11: bad=4 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I']), ('طَب', ['dropped A*']), ('مَعْنَاه', ['dropped A'])] whisper=0.270 unheard=[] lively=18.2
+     take 12: bad=2 [('الرَّعْد', ['article il- not said (ال dropped)']), ('وِصِل', ['dropped I'])] whisper=0.000 unheard=[] lively=10.7
+   => BEST bad=0 [] whisper=0.08 (12 takes)
+      say: الرَّعْد وِصِل! طب دَه معناه إِيه؟
+      heard: الرعد وصل قد ده معناه إيه؟
+      phones: ə r a d w i s ə l q a b d a m a n ɛ i
 [3] E/Mariam: طب إزاي الحسبة دي بتطلع صح؟
-     take 1: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=18.0
-     take 2: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.7
-     take 3: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=20.9
-     take 4: bad=3 [('إِزَّاي', ['A->I']), ('بِتِطْلَع', ['I->A (unclear)']), ('صَحّ', ['extra vowel A'])] whisper=0.077 unheard=[] lively=18.6
-     take 5: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=17.2
-     take 6: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=21.1
-     take 7: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=21.8
-     take 8: bad=2 [('بِتِطْلَع', ['I->A (unclear)']), ('صَحّ', ['dropped A*'])] whisper=0.038 unheard=[] lively=25.5
-   => BEST bad=1 [(4, 'بِتِطْلَع', ['I->A (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
-      say: طب إزاي الحسبة دي بتطلع صَحّ؟
-      heard: طب إزاي الحسبة دي بتطلع صح؟
-      phones: d a b ɪ z z eː j ə n h ɛ s b a d iː p t a t l a s a x
-[4] P/Mohammed: النور بيوصلِك على طول… والصوت بيمشي كيلو كل تلات لحظات.
-     take 1: bad=0 [] whisper=0.043 unheard=[] lively=14.6
-     take 2: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=14.6
-     take 3: bad=0 [] whisper=0.000 unheard=[] lively=14.5
-   => BEST bad=0 [] whisper=0.043 (3 takes)
-      say: النُّور بِيُوصَلِّك عَلَى طُول. وِالصُّوت بِيِمْشِي كِيلُو كُلّ تَلَات لَحَظَات.
-      heard: النور بيوصل لك على طول والصوت بيمشي كيلو كل 3 لحظات
-      phones: e n n uː r b i uː s o n l e k a l a t uː l v u s uː b iː m ʃ i k iː l u k u l l i t e l e t l a x a z oː t
-[5] E/Mariam: يبقى لو عدّيت ستة… البرق بعيد اتنين كيلو، والحمد لله!
-     take 1: bad=1 [('بِعِيد', ['I->A (unclear)'])] whisper=0.026 unheard=[] lively=22.5
-     take 2: bad=1 [('بِعِيد', ['I->A (unclear)', 'dropped I*'])] whisper=0.026 unheard=[] lively=13.5
-     take 3: bad=4 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('لَو', ['dropped A']), ('عَدِّيت', ['dropped A']), ('بِعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=18.6
-     take 4: bad=4 [('يِبْقَى', ['I->A (unclear)']), ('لَو', ['dropped A']), ('بِعِيد', ['I->A (unclear)']), ('لِلَّه', ['extra vowel A'])] whisper=0.026 unheard=[] lively=20.8
-     take 5: bad=2 [('البَرْق', ['extra vowel I']), ('بِعِيد', ['I->A (unclear)'])] whisper=0.079 unheard=[] lively=14.3
-     take 6: bad=3 [('يِبْقَى', ['I->U (unclear)']), ('عَدِّيت', ['dropped A']), ('بِعِيد', ['I->A (unclear)'])] whisper=0.026 unheard=[] lively=18.3
-     take 7: bad=2 [('البَرْق', ['dropped A*']), ('بِعِيد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.5
-     take 8: bad=3 [('البَرْق', ['extra vowel A']), ('كِيلُو', ['dropped I']), ('لِلَّه', ['I->U (unclear)'])] whisper=0.210 unheard=['كيلو'] lively=22.5
-   => BEST bad=1 [(5, 'بِعِيد', ['I->A (unclear)'])] whisper=0.026 (8 takes)  <-- CHECK
-      say: يِبْقَى لَو عَدِّيت سِتَّة. البَرْق بِعِيد اِتْنِين كِيلُو، وِالحَمْد لِلَّه!
-      heard: يبقى لو عديت ستة البرق بعيدة 2 كيلو والحمد لله
-      phones: j e b a l a w aː d i s e t a l b a r v æ d i t n iː n k iː l u w i l ħ a m d i l i l l e
-TOTAL dur 17.52 s | lines with vowel issues: 3 | worst whisper 0.057
-loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8159.31it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7276.58it/s]
-[0] E/Mariam: شفت البرق؟ عد بسرعة… واحد، اتنين، تلاتة…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41718.70it/s]
-     take 1: bad=1 [('عِدّ', ['I->A (unclear)'])] whisper=0.111 unheard=[] lively=19.5
-     take 2: bad=1 [('عِدّ', ['I->A (unclear)'])] whisper=0.057 unheard=[] lively=29.1
-     take 3: bad=2 [('عِدّ', ['dropped I*']), ('بِسُرْعَة', ['U->W (vowel heard as consonant)'])] whisper=0.650 unheard=['بسرعه'] lively=22.4
-     take 4: bad=1 [('عِدّ', ['extra vowel U'])] whisper=0.029 unheard=[] lively=18.5
-     take 5: bad=2 [('عِدّ', ['dropped I*']), ('بِسُرْعَة', ['dropped U'])] whisper=0.650 unheard=['بسرعه'] lively=25.0
-     take 6: bad=1 [('عِدّ', ['I->A (unclear)'])] whisper=0.706 unheard=['شفت', 'البرا'] lively=24.7
-     take 7: bad=1 [('عِدّ', ['I->A (unclear)', 'extra vowel A'])] whisper=0.057 unheard=[] lively=22.7
-     take 8: bad=2 [('البَرْق', ['MSA q (Egyptian says a glottal stop)']), ('عِدّ', ['I->A (unclear)', 'extra vowel I'])] whisper=0.086 unheard=[] lively=21.8
-   => BEST bad=1 [(2, 'عِدّ', ['I->A (unclear)'])] whisper=0.057 (8 takes)  <-- CHECK
-      say: شُفْت البَرْق؟ عد بِسُرْعَة. وَاحِد، اِتْنِين، تَلَاتَة.
-      heard: شفت البر عدس بسرعة واحد اتنين تلاتة
-      phones: ʃ oː f t e l b a r a d v e s u r a w a ħ e d i t n iː t a l eː t a
-[3] E/Mariam: طب إزاي الحسبة دي بتطلع صح؟
-     take 1: bad=0 [] whisper=0.038 unheard=[] lively=11.7
-     take 2: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=18.0
-     take 3: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.177 unheard=[] lively=12.0
-     take 4: bad=0 [] whisper=0.038 unheard=[] lively=20.0
-   => BEST bad=0 [] whisper=0.038 (4 takes)
-      say: طَب إِزَّاي الحِسْبَة دي بِتِطْلَع صح؟
+     take 1: bad=2 [('الحِسْبَة', ['article l not said (ال dropped)']), ('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.215 unheard=[] lively=15.8
+     take 2: bad=2 [('الحِسْبَة', ['article l not said (ال dropped)']), ('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=17.1
+     take 3: bad=1 [('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.038 unheard=[] lively=18.6
+     take 4: bad=2 [('بِتِطْلَع', ['I->A (unclear)']), ('صَحّ', ['extra vowel A'])] whisper=0.038 unheard=[] lively=15.9
+     take 5: bad=2 [('الحِسْبَة', ['article l not said (ال dropped)']), ('بِتِطْلَع', ['I->O (unclear)'])] whisper=0.038 unheard=[] lively=22.7
+     take 6: bad=2 [('بِتِطْلَع', ['I->A (unclear)']), ('صَحّ', ['dropped A*'])] whisper=0.038 unheard=[] lively=17.6
+     take 7: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=13.2
+     take 8: bad=1 [('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=17.6
+     take 9: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.038 unheard=[] lively=15.7
+     take 10: bad=2 [('الحِسْبَة', ['article l not said (ال dropped)']), ('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.038 unheard=[] lively=15.4
+     take 11: bad=1 [('إِزَّاي', ['dropped I'])] whisper=0.038 unheard=[] lively=14.1
+     take 12: bad=2 [('الحِسْبَة', ['article l not said (ال dropped)']), ('بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.038 unheard=[] lively=14.3
+   => BEST bad=1 [(4, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.038 (12 takes)  <-- CHECK
+      say: طَب إزاي الحِسْبَة دِي بِتِطْلَع صح؟
       heard: طب إزاي الحزبة دي بتطلع صح؟
-      phones: t a p i z eː h ɛ z m a dʒ i b ə t ə t l a s a x
-[5] E/Mariam: يبقى لو عدّيت ستة… البرق بعيد اتنين كيلو، والحمد لله!
-     take 1: bad=3 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('عَدِّيت', ['dropped A']), ('بِعِيد', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.8
-     take 2: bad=1 [('بِعِيد', ['I->A (unclear)'])] whisper=0.026 unheard=[] lively=16.5
-     take 3: bad=0 [] whisper=0.053 unheard=[] lively=19.1
-     take 4: bad=1 [('بِعِيد', ['I->A (unclear)', 'dropped I*'])] whisper=0.026 unheard=[] lively=24.2
-     take 5: bad=1 [('بِعِيد', ['I->A (unclear)', 'dropped I*'])] whisper=0.053 unheard=[] lively=20.9
-     take 6: bad=2 [('البَرْق', ['extra vowel I']), ('بِعِيد', ['I->A (unclear)'])] whisper=0.105 unheard=[] lively=17.3
-     take 7: bad=3 [('لَو', ['A->O']), ('البَرْق', ['extra vowel I']), ('بِعِيد', ['I->A (unclear)'])] whisper=0.021 unheard=[] lively=15.2
-     take 8: bad=1 [('بِعِيد', ['I->A (unclear)', 'dropped I*'])] whisper=0.026 unheard=[] lively=19.7
-   => BEST bad=0 [] whisper=0.053 (8 takes)
-      say: يبقى لَو عديت سِتَّة. البرق بِعِيد اتنين كِيلُو، وِالحَمْد لِلَّه!
-      heard: يبقى لو عدت ستة البرق بعيدة 2 كيلو والحمد لله
-      phones: j i b ɛ l a a d i s i t a e l b a r i b i d i t n i n k iː l u u a l ħ a m d i l i l l a
-TOTAL dur 17.51 s | lines with vowel issues: 1 | worst whisper 0.057
+      phones: t a b i z z e j l ħ e z b a d i b u t u t l a s a ħ
+TOTAL dur 17.6 s | lines with vowel issues: 1 | worst whisper 0.08
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7388.29it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7308.43it/s]
-[0] E/Mariam: شفت البرق؟ عد بسرعة… واحد، اتنين، تلاتة…
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40599.61it/s]
-     take 1: bad=2 [('عِدّ', ['dropped I*']), ('بِسُرْعَة', ['U->W (vowel heard as consonant)'])] whisper=0.706 unheard=['بسرعه'] lively=17.8
-     take 2: bad=3 [('شُفْت', ['extra vowel I']), ('بِسُرْعَة', ['dropped U']), ('وَاحِد', ['dropped I*'])] whisper=0.317 unheard=['بسرعه'] lively=23.9
-     take 3: bad=2 [('عِدّ', ['dropped I*']), ('بِسُرْعَة', ['U->W (vowel heard as consonant)'])] whisper=0.317 unheard=['بسرعه'] lively=25.8
-     take 4: bad=1 [('عِدّ', ['I->A (unclear)', 'extra vowel E'])] whisper=0.029 unheard=[] lively=15.6
-     take 5: bad=2 [('عِدّ', ['I->A (unclear)']), ('وَاحِد', ['dropped I*'])] whisper=0.029 unheard=[] lively=23.1
-     take 6: bad=4 [('عِدّ', ['I->A (unclear)']), ('وَاحِد', ['dropped I*']), ('اِتْنِين', ['dropped I']), ('تَلَاتَة', ['dropped A'])] whisper=0.434 unheard=['واحد', 'اتنين'] lively=27.6
-     take 7: bad=2 [('عِدّ', ['I->A (unclear)']), ('تَلَاتَة', ['A->I'])] whisper=0.210 unheard=['بسرعه'] lively=20.7
-     take 8: bad=1 [('عِدّ', ['I->A (unclear)'])] whisper=0.029 unheard=[] lively=16.1
-   => BEST bad=1 [(2, 'عِدّ', ['I->A (unclear)'])] whisper=0.029 (8 takes)  <-- CHECK
-      say: شفت البَرْق؟ عد بِسُرْعَة. واحد، اِتْنِين، تلاتة.
-      heard: شفت البرق عاد بسرعة واحد اتنين تلاتة
-      phones: ʃ u f t i l b a r a d b i s u r a w ɛ h e d i t n iː n t a l eː t a
-TOTAL dur 17.51 s | lines with vowel issues: 1 | worst whisper 0.053
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1095.97it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 2/313 [00:00<00:18, 16.46it/s]Loading weights:  17%|█▋        | 52/313 [00:00<00:00, 272.13it/s]Loading weights:  32%|███▏      | 101/313 [00:00<00:00, 364.78it/s]Loading weights:  48%|████▊     | 151/313 [00:00<00:00, 411.40it/s]Loading weights:  64%|██████▎   | 199/313 [00:00<00:00, 432.97it/s]Loading weights:  79%|███████▉  | 248/313 [00:00<00:00, 444.20it/s]Loading weights:  97%|█████████▋| 303/313 [00:00<00:00, 461.48it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 414.91it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 620.12it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1055.20it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 799.05it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 664.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 195/527 [00:00<00:00, 1714.63it/s]Loading weights:  70%|██████▉   | 367/527 [00:00<00:00, 1480.43it/s]Loading weights:  98%|█████████▊| 517/527 [00:00<00:00, 1363.59it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1420.55it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1002.55it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1253.98it/s]
+[3] E/Mariam: طب إزاي الحسبة دي بتطلع صح؟
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 565.32it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14566.90it/s]
+     take 1: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.038 unheard=[] lively=15.9
+     take 2: bad=0 [] whisper=0.038 unheard=[] lively=19.6
+     take 3: bad=4 [('إِزَّاي', ['dropped A']), ('الحِسْبَة', ['article l not said (ال dropped)']), ('بِتِطْلَع', ['dropped I*', 'extra vowel A']), ('صَحّ', ['extra vowel A'])] whisper=0.038 unheard=[] lively=18.8
+     take 4: bad=1 [('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.038 unheard=[] lively=17.9
+     take 5: bad=2 [('إِزَّاي', ['dropped I']), ('بِتِطْلَع', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=13.4
+     take 6: bad=2 [('الحِسْبَة', ['article l not said (ال dropped)']), ('بِتِطْلَع', ['I->U (unclear)'])] whisper=0.038 unheard=[] lively=20.6
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.038 (7 takes)
+      say: طَب إِزَّاي الحِسْبَة دِي بتطلع صَحّ؟
+      heard: طب إزاي الحزبة دي بتطلع صح؟
+      phones: d ɔ b ɪ z z ɛ j ə l h ɛ s b ɛ d iː p t ə t l a s a x
+TOTAL dur 17.6 s | lines with vowel issues: 0 | worst whisper 0.08
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 937.20it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 8815.63it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | شفت@0.00 | البرق؟@0.30 | يلا@0.72 | بسرعة@1.02 | واحد،@1.60 | اتنين،@2.00 | تلاتة@2.28
+l1 cut 0.00s flow=live nbad=0 pauses=0 | الرعد@0.00 | وصل!@0.34 | طب@0.81 | ده@1.25 | معناه@1.35 | إيه؟@1.63
+l2 cut 0.00s flow=live nbad=0 pauses=0 | اقسم@0.00 | العدد@0.34 | على@0.70 | تلاتة@0.84 | والناتج@1.28 | هو@2.14 | المسافة!@2.42
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | إزاي@0.18 | الحسبة@0.54 | دي@0.90 | بتطلع@1.04 | صح؟@1.44
+l4 cut 0.07s flow=live nbad=0 pauses=0 | النور@0.00 | بيوصلِك@0.41 | على@1.07 | طول@1.23 | والصوت@1.72 | بيمشي@2.34 | كيلو@2.74 | كل@3.10 | تلات@3.33 | لحظات.@3.63
+l5 cut 0.00s flow=gentle nbad=0 pauses=0 | يبقى@0.00 | لو@0.21 | عدّيت@0.31 | ستة@0.61 | البرق@1.10 | بعيد@1.52 | اتنين@1.76 | كيلو،@1.98 | والحمد@2.36 | لله!@2.82

@@ -1,0 +1,31 @@
+[FS-B29] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 950.55it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10984.26it/s]
+   rescore line 0: 0 -> 1 [('حِتِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said'])]
+   rescore line 3: 1 -> 3 [('الطَّعْم', ['article il- not said (ال dropped)']), ('رِجِع', ['I->A (unclear)']), ('voice', ["voice drift 0.18-0.64 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.86-1.24 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])]
+[FS-B29] re-voicing only lines [0, 3, 4, 5]
+  $ fisabil_vo.py FS-B29 12 0,3,4,5
+   line 0 E: vowels [[2, 'وِحُطّ', ['dropped U']]] | words 0.03 | lively 23.7 | 2.24s
+   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
+   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
+   line 3 E: vowels [[3, 'رِجِع', ['dropped I*']]] | words 0.0 | lively 30.5 | 1.99s
+   line 4 P: vowels [[1, 'بِيِعْرَف', ['I->A (unclear)', 'dropped A*']], [3, 'وِالمَالِح', ['dropped I*']], [6, 'بِتْشِمَّهَا', ['I->A (unclear)']]] | words 0.095 | lively 14.5 | 5.07s
+   line 5 E: vowels [[5, 'مَبَحِسِّش', ['dropped A', 'I->U (unclear)']]] | words 0.053 | lively 23.5 | 2.56s
+[FS-B29] lines [0, 3, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B29 12 0,3,4,5
+   line 0 E: vowels OK | words 0.061 | lively 13.4 | 2.22s
+   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
+   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
+   line 3 E: vowels [[3, 'رِجِع', ['I->A (unclear)']]] | words 0.043 | lively 24.1 | 2.0s
+   line 4 P: vowels [[1, 'بِيِعْرَف', ['I->A (unclear)']], [6, 'بِتْشِمَّهَا', ['dropped A']]] | words 0.035 | lively 12.2 | 4.85s
+   line 5 E: vowels [[5, 'مَبَحِسِّش', ['dropped A', 'dropped A', 'dropped I*']]] | words 0.079 | lively 19.2 | 2.56s
+[FS-B29] lines [3, 4, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-B29 12 3,4,5
+   line 0 E: vowels OK | words 0.061 | lively 13.4 | 2.22s
+   line 1 E: vowels OK | words 0.0 | lively 22.8 | 2.2s
+   line 2 P: vowels OK | words 0.031 | lively 12.3 | 2.85s
+   line 3 E: vowels [[2, 'الطَّعْم', ['article il- not said (ال dropped)']], [3, 'رِجِع', ['I->A (unclear)']]] | words 0.043 | lively 30.2 | 1.99s
+   line 4 P: vowels [[1, 'بِيِعْرَف', ['I->A (unclear)', 'dropped A*']], [3, 'وِالمَالِح', ['dropped I*']], [7, 'مَنَاخِيرِك', ['dropped A*', 'I->A (unclear)']]] | words 0.035 | lively 12.7 | 4.93s
+   line 5 E: vowels [[6, 'بِطَعْم', ['I->U (unclear)']]] | words 0.053 | lively 21.4 | 2.56s
+[FS-B29] lines [3, 4, 5] not clean yet -> stop
+[FS-B29] lines [3, 4, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B29 fix

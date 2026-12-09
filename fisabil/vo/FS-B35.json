@@ -8,24 +8,17 @@
   "dur": 2.16,
   "sr": 24000,
   "score": 0.0,
-  "nbad": 1,
-  "bad": [
-   [
-    3,
-    "أَنَا",
-    [
-     "dropped A"
-    ]
-   ]
-  ],
-  "heard": "دخلت المطبخ ونسيت أنا جاية ليه؟",
-  "phones": "d a x a l i t ə m m a d b a x w u n i s i t n a ɡ a j a l iː",
+  "nbad": 0,
+  "bad": [],
+  "heard": "دخلت المطبخ ونسيت أنا جاية ليه",
+  "phones": "d a x a l i t ə l m ɔ d b a x w u n i s iː t ɛ n a ɡ a j a l iː",
   "voice": "Mariam",
-  "tries": 8,
-  "live": 24.7,
+  "tries": 12,
+  "live": 17.0,
   "lexsig": "75868045d4d1",
   "unheard": [],
   "listener": "large-v3-turbo",
+  "heavy": "heavy1",
   "id": "l0"
  },
  {
@@ -68,7 +61,8 @@
   "lexsig": "567694805b65",
   "unheard": [],
   "listener": "large-v3-turbo",
-  "id": "l2"
+  "id": "l2",
+  "heavy": "heavy1"
  },
  {
   "i": 3,
@@ -76,19 +70,29 @@
   "text": "يعني الباب ده بيمسح الذاكرة؟!",
   "spoken": "يَعْنِي البَاب دَه بِيِمْسَح الذَّاكْرَة؟",
   "wav": "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo/FS-B35_03.wav",
-  "dur": 2.05,
+  "dur": 1.92,
   "sr": 24000,
-  "score": 0.037,
-  "nbad": 0,
-  "bad": [],
-  "heard": "يعني الباب ده بيمسح الزكرة",
-  "phones": "j aː n i a l b a b d a b iː j m s ħ a z z a k ɹ a",
+  "score": 0.174,
+  "nbad": 1,
+  "bad": [
+   [
+    3,
+    "بِيِمْسَح",
+    [
+     "dropped I*",
+     "dropped A"
+    ]
+   ]
+  ],
+  "heard": "يعني الباب ده بيمسح الذكرى؟",
+  "phones": "j aː n i a l b a b d a b m s ħ a z z a k",
   "voice": "Mariam",
-  "tries": 2,
-  "live": 19.8,
+  "tries": 12,
+  "live": 23.1,
   "lexsig": "ab9309d69700",
   "unheard": [],
   "listener": "large-v3-turbo",
+  "heavy": "heavy1",
   "id": "l3"
  },
  {
@@ -110,37 +114,44 @@
   "lexsig": "33dcb1028578",
   "unheard": [],
   "listener": "large-v3-turbo",
-  "id": "l4"
+  "id": "l4",
+  "heavy": "heavy1"
  },
  {
   "i": 5,
   "who": "E",
   "text": "أيوه! كنت جاية أشرب مَيَّة!",
-  "spoken": "أَيْوَه! كنت جاية أَشْرَب مَيَّة!",
+  "spoken": "أيوه! كُنْت جَايَّة أَشْرَب مية!",
   "wav": "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo/FS-B35_05.wav",
-  "dur": 1.96,
+  "dur": 1.93,
   "sr": 24000,
-  "score": 0.327,
-  "nbad": 1,
+  "score": 0.091,
+  "nbad": 2,
   "bad": [
    [
     0,
     "أَيْوَه",
     [
-     "A->O"
+     "dropped A"
+    ]
+   ],
+   [
+    -1,
+    "voice",
+    [
+     "voice drift 0.24-0.44 s at 93 Hz = 0.46x Mariam's normal pitch (sounds like another, deeper speaker)"
     ]
    ]
   ],
-  "heard": "كنت جاية أشرب مية",
-  "phones": "a j w ɔ k u n t i ɡ a j a a s r ɔ b m a a",
+  "heard": "أيو كنت جاي أشرب مية",
+  "phones": "aɪ k ʊ n t e ɡ aɪ j a ɔ ʃ r ɔ b m a j a",
   "voice": "Mariam",
-  "tries": 8,
-  "live": 26.6,
+  "tries": 12,
+  "live": 31.7,
   "lexsig": "4c13908c163e",
-  "unheard": [
-   "ايوه"
-  ],
+  "unheard": [],
   "listener": "large-v3-turbo",
+  "heavy": "heavy1",
   "id": "l5"
  }
 ]

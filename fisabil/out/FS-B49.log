@@ -1,0 +1,146 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 719.33it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:09, 34.30it/s]Loading weights:  18%|█▊        | 55/313 [00:00<00:00, 296.02it/s]Loading weights:  34%|███▎      | 105/313 [00:00<00:00, 381.04it/s]Loading weights:  50%|████▉     | 155/313 [00:00<00:00, 423.11it/s]Loading weights:  65%|██████▌   | 204/313 [00:00<00:00, 445.68it/s]Loading weights:  83%|████████▎ | 259/313 [00:00<00:00, 479.87it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 434.29it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1001.71it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 704.96it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 783.58it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 713.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 197/527 [00:00<00:00, 1830.31it/s]Loading weights:  72%|███████▏  | 381/527 [00:00<00:00, 1311.63it/s]Loading weights:  99%|█████████▉| 521/527 [00:00<00:00, 1214.75it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1291.25it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 746.02it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 836.98it/s]
+[0] E/Mariam: وقفت على الميزان في الأسانسير… وزني زاد فجأة!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1199.69it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12952.74it/s]
+     take 1: bad=0 [] whisper=0.210 unheard=['زاد'] lively=21.8
+     take 2: bad=1 [('وِقْفِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['زاد'] lively=20.6
+     take 3: bad=1 [('وِقْفِت', ['dropped I'])] whisper=0.210 unheard=['وافت'] lively=15.1
+     take 4: bad=1 [('عَلَى', ['dropped A'])] whisper=0.210 unheard=['وزني', 'زاد'] lively=22.6
+     take 5: bad=0 [] whisper=0.023 unheard=[] lively=20.9
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=20.2
+   => BEST bad=0 [] whisper=0.023 (6 takes)
+      say: وِقْفِت عَلَى الميزان فِي الأسانسير. وَزْنِي زَاد فجأة!
+      heard: وقفت على الميزان في الأسانسير وزني ذات فجأة
+      phones: w uː f ɪ t a l ə l m iː z ɛ n f ə l ɛ s ɛ n s iː r w ɛ z n iː z ɛ t f a ɡ a
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+     take 1: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.2
+     take 2: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=15.1
+     take 3: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=15.8
+     take 4: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=15.3
+     take 5: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=18.1
+     take 6: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.2
+     take 7: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=24.8
+     take 8: bad=2 [('يِبْدَأ', ['dropped A']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.0
+     take 9: bad=2 [('يِطْلَع', ['I->O (unclear)', 'extra vowel e']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.8
+     take 10: bad=3 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)', 'extra vowel U']), ('عَلَى', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.3
+     take 11: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.1
+     take 12: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=17.0
+   => BEST bad=1 [(5, 'بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.02 (12 takes)  <-- CHECK
+      say: لَمَّا الأَسَانْسِير يبدأ يطلع. رِجْلِك بِتِضْغَط على المِيزَان أَكْتَر!
+      heard: لما الأسنسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
+      phones: l e m m e l e s e n s iː r i e b d e j y t l a r i ɡ l i ɡ b u t u d ʁ a t a l e l m i z e n a k t a r
+[2] P/Mohammed: ولما يبدأ ينزل بسرعة… وزنِك يبان أخف!
+     take 1: bad=1 [('يِبْدَأ', ['dropped A'])] whisper=0.059 unheard=[] lively=16.4
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=17.2
+     take 3: bad=1 [('يِبْدَأ', ['dropped A'])] whisper=0.000 unheard=[] lively=15.3
+     take 4: bad=3 [('يِنْزِل', ['extra vowel A']), ('بِسُرْعَة', ['I->A (unclear)']), ('أَخَفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.3
+     take 5: bad=3 [('يِنْزِل', ['extra vowel A']), ('بِسُرْعَة', ['I->A (unclear)']), ('وَزْنِك', ['I->A (unclear)'])] whisper=0.138 unheard=[] lively=12.7
+     take 6: bad=4 [('يِنْزِل', ['extra vowel A']), ('بِسُرْعَة', ['I->U (unclear)']), ('وَزْنِك', ['I->A (unclear)']), ('أَخَفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.0
+     take 7: bad=2 [('وَزْنِك', ['I->E']), ('أَخَفّ', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.1
+     take 8: bad=0 [] whisper=0.029 unheard=[] lively=16.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِلَمَّا يبدأ يِنْزِل بِسُرْعَة. وَزْنِك يِبَان أَخَفّ!
+      heard: ولما يبدأ ينزل بسرعة وزنك يبان أخف
+      phones: w i l ɛ m m a j i b d a j i n z i l b s uː r a w a z n i k iː b ɛ n ɛ x a f
+[3] E/Mariam: يعني الكيلوهات الزيادة دي كدابة؟!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=17.1
+     take 2: bad=1 [('الزِّيَادَة', ['dropped A'])] whisper=0.165 unheard=[] lively=21.2
+     take 3: bad=0 [] whisper=0.165 unheard=[] lively=17.5
+   => BEST bad=0 [] whisper=0.165 (3 takes)
+      say: يَعْنِي الكِيلُوهَات الزيادة دِي كَدَّابَة؟
+      heard: يعني كيلوهات الزيادة دي كدابة
+      phones: j a n i k i l u h ɛ t i z i j e d a d i k a d e b a
+[4] P/Mohammed: وزنِك زي ما هو… الأسانسير هو اللي بيلخبط الميزان!
+     take 1: bad=0 [] whisper=0.022 unheard=[] lively=15.5
+     take 2: bad=0 [] whisper=0.044 unheard=[] lively=15.7
+   => BEST bad=0 [] whisper=0.044 (2 takes)
+      say: وَزْنِك زَيّ مَا هُوَّ. الأَسَانْسِير هُوَّ اللِّي بِيْلَخْبَط المِيزَان!
+      heard: وزنك زي ما هو الأسنسير هو اللي بيلغبط الميزان
+      phones: w a z n i ɡ z a m a h uː ʔ i l ʔ a s a n s iː r h uː w a l l iː b iː l a χ b a t a l m i z e n
+[5] E/Mariam: خلاص… هوزن نَفْسي وهو نازل بس!
+     take 1: bad=0 [] whisper=0.154 unheard=[] lively=17.4
+     take 2: bad=1 [('voice', ["voice drift 0.22-0.37 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.342 unheard=['نفسي'] lively=15.1
+     take 3: bad=2 [('خَلَاص', ['dropped A*']), ('نَازِل', ['dropped I'])] whisper=0.458 unheard=['خلاص', 'هوزن'] lively=10.9
+     take 4: bad=0 [] whisper=0.210 unheard=['وهو'] lively=17.1
+     take 5: bad=0 [] whisper=0.458 unheard=['هوزن', 'وهو'] lively=16.1
+     take 6: bad=1 [('هَوْزِن', ['extra vowel A'])] whisper=0.229 unheard=['خلاص'] lively=11.7
+     take 7: bad=0 [] whisper=0.229 unheard=['هوزن'] lively=14.3
+     take 8: bad=1 [('هَوْزِن', ['dropped A'])] whisper=0.152 unheard=[] lively=11.0
+     take 9: bad=2 [('هَوْزِن', ['dropped I']), ('voice', ["voice drift 0.22-0.39 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.154 unheard=[] lively=19.0
+     take 10: bad=3 [('خَلَاص', ['dropped A*']), ('هَوْزِن', ['dropped A', 'dropped I']), ('نَازِل', ['I->A (unclear)', 'extra vowel A'])] whisper=0.573 unheard=['خلاص', 'هوزن'] lively=23.3
+     take 11: bad=3 [('خَلَاص', ['dropped A*']), ('هَوْزِن', ['dropped A']), ('نَازِل', ['extra vowel A'])] whisper=0.038 unheard=[] lively=11.8
+     take 12: bad=2 [('هَوْزِن', ['dropped A']), ('voice', ["voice drift 0.20-0.39 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.038 unheard=[] lively=16.8
+   => BEST bad=0 [] whisper=0.154 (12 takes)
+      say: خَلَاص. هَوْزِن نَفْسِي وِهُوَّ نَازِل بَسّ!
+      heard: خلاص هوزي النفسي وهو نزل بس
+      phones: k ɔ l ɔ s h aʊ z i n n a f s i h uː w a n a z i l b a s
+TOTAL dur 18.73 s | lines with vowel issues: 1 | worst whisper 0.165
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 804.42it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   4%|▍         | 14/313 [00:00<00:02, 136.38it/s]Loading weights:  23%|██▎       | 73/313 [00:00<00:00, 399.88it/s]Loading weights:  45%|████▍     | 140/313 [00:00<00:00, 518.39it/s]Loading weights:  65%|██████▌   | 205/313 [00:00<00:00, 564.60it/s]Loading weights:  86%|████████▋ | 270/313 [00:00<00:00, 589.13it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 540.71it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 573.42it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 742.15it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 825.77it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 716.31it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 194/527 [00:00<00:00, 1731.30it/s]Loading weights:  70%|██████▉   | 368/527 [00:00<00:00, 1283.49it/s]Loading weights:  95%|█████████▌| 503/527 [00:00<00:00, 1179.37it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1234.52it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 797.06it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 694.69it/s]
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 724.99it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11928.74it/s]
+     take 1: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.4
+     take 2: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=13.5
+     take 3: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)', 'extra vowel U'])] whisper=0.000 unheard=[] lively=33.7
+     take 4: bad=2 [('يِبْدَأ', ['dropped A']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.4
+     take 5: bad=2 [('يِطْلَع', ['I->O (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.4
+     take 6: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.0
+     take 7: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.1
+     take 8: bad=2 [('الأَسَانْسِير', ['A->U']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.0
+     take 9: bad=2 [('رِجْلِك', ['I->E']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=17.0
+     take 10: bad=3 [('يِطْلَع', ['extra vowel O']), ('رِجْلِك', ['I->A (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.000 unheard=[] lively=14.6
+     take 11: bad=2 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)']), ('عَلَى', ['extra vowel A'])] whisper=0.020 unheard=[] lively=14.5
+     take 12: bad=3 [('يِطْلَع', ['extra vowel e']), ('رِجْلِك', ['I->E']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.020 unheard=[] lively=15.6
+   => BEST bad=1 [(5, 'بِتِضْغَط', ['I->U (unclear)'])] whisper=0.02 (12 takes)  <-- CHECK
+      say: لَمَّا الأسانسير يِبْدَأ يطلع. رجلك بتضغط عَلَى المِيزَان أَكْتَر!
+      heard: لما الأسنسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
+      phones: l a m m e l a s a n s iː r j e b d e j i t l a r e ɡ l e k b e t u d r a t a l e l m iː z e n a k t o r
+TOTAL dur 18.72 s | lines with vowel issues: 1 | worst whisper 0.165
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 832.42it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:08, 35.16it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 342.37it/s]Loading weights:  41%|████      | 127/313 [00:00<00:00, 473.60it/s]Loading weights:  59%|█████▉    | 185/313 [00:00<00:00, 511.55it/s]Loading weights:  76%|███████▌  | 237/313 [00:00<00:00, 500.16it/s]Loading weights:  94%|█████████▎| 293/313 [00:00<00:00, 519.50it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 476.63it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 664.42it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 775.30it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 821.06it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 760.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 198/527 [00:00<00:00, 1949.67it/s]Loading weights:  75%|███████▍  | 393/527 [00:00<00:00, 1376.25it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1349.62it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 755.17it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 881.78it/s]
+[1] P/Mohammed: لما الأسانسير يبدأ يطلع… رجلِك بتضغط على الميزان أكتر!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 987.24it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11774.34it/s]
+     take 1: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.6
+     take 2: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.7
+     take 3: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.4
+     take 4: bad=3 [('يِطْلَع', ['I->U (unclear)']), ('رِجْلِك', ['I->A (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.039 unheard=[] lively=16.9
+     take 5: bad=1 [('بِتِضْغَط', ['I->U (unclear)', 'I->O (unclear)'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->O (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.4
+     take 7: bad=1 [('بِتِضْغَط', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=11.8
+     take 8: bad=2 [('يِطْلَع', ['I->U (unclear)']), ('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.8
+     take 9: bad=2 [('بِتِضْغَط', ['I->U (unclear)', 'I->U (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=35.1
+     take 10: bad=1 [('بِتِضْغَط', ['I->A (unclear)', 'I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.7
+     take 11: bad=1 [('بِتِضْغَط', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=16.0
+     take 12: bad=4 [('الأَسَانْسِير', ['article l not said (ال dropped)']), ('رِجْلِك', ['I->E']), ('بِتِضْغَط', ['I->U (unclear)']), ('المِيزَان', ['A->O'])] whisper=0.020 unheard=[] lively=35.0
+   => BEST bad=1 [(5, 'بِتِضْغَط', ['I->O (unclear)'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: لَمَّا الأَسَانْسِير يِبْدَأ يطلع. رِجْلِك بِتِضْغَط عَلَى الميزان أَكْتَر!
+      heard: لما الأسانسير يبدأ يطلع رجلك بتضغط على الميزان أكتر
+      phones: l ɛ m m e l e s e n s i r j e b d a ɪ t l a r ɪ ɡ l i k b e t o d o t a l e l m i z e n a k t o r
+TOTAL dur 18.54 s | lines with vowel issues: 1 | worst whisper 0.165

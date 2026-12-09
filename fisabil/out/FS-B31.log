@@ -1,104 +1,146 @@
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6088.77it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4026.93it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4768.65it/s]
-[0] E/Mariam: السيراميك ساقع تلج… والسجادة دافية!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11330.54it/s]
-     take 1: bad=0 [] whisper=0.210 unheard=['ساع', 'تلج'] lively=21.5
-     take 2: bad=2 [('تَلْج', ['dropped A']), ('وِالسِّجَّادَة', ['A->O'])] whisper=0.194 unheard=[] lively=22.7
-     take 3: bad=0 [] whisper=0.256 unheard=['تلج'] lively=23.9
-     take 4: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.031 unheard=[] lively=22.4
-     take 5: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.194 unheard=[] lively=16.6
-     take 6: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.031 unheard=[] lively=22.1
-     take 7: bad=1 [('سَاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.162 unheard=[] lively=22.1
-     take 8: bad=1 [('سَاقِع', ['dropped I*'])] whisper=0.319 unheard=['ساع'] lively=14.8
-   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
-      say: السِّيرَامِيك سَاقِع تَلْج. وِالسِّجَّادَة دَافْيَة!
-      heard: السيراميك سائعتك والسجادة دافية
-      phones: ɪ s s iː r ɔ m iː k s e ɛ t a w y s i ɡ ɛ d ə d a f j a
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1259.13it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:51,  6.02it/s]Loading weights:  20%|█▉        | 62/313 [00:00<00:00, 282.93it/s]Loading weights:  40%|███▉      | 124/313 [00:00<00:00, 413.80it/s]Loading weights:  59%|█████▉    | 184/313 [00:00<00:00, 473.03it/s]Loading weights:  79%|███████▉  | 247/313 [00:00<00:00, 523.33it/s]Loading weights:  98%|█████████▊| 308/313 [00:00<00:00, 550.46it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 459.08it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1132.72it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1252.08it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1108.21it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1021.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 184/527 [00:00<00:00, 1828.70it/s]Loading weights:  70%|██████▉   | 367/527 [00:00<00:00, 1314.00it/s]Loading weights:  96%|█████████▌| 507/527 [00:00<00:00, 1330.69it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1368.95it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 764.65it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 668.40it/s]
+[0] E/Mariam: السيراميك بارد زي التلج… والسجادة دافية!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 679.72it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13930.42it/s]
+     take 1: bad=2 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بَارِد', ['dropped I'])] whisper=0.139 unheard=[] lively=18.6
+     take 2: bad=0 [] whisper=0.210 unheard=['بارد'] lively=16.8
+     take 3: bad=0 [] whisper=0.026 unheard=[] lively=16.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.026 (4 takes)
+      say: السيراميك بَارِد زَيّ التَّلْج. وِالسِّجَّادَة دَافْيَة!
+      heard: السيراميك بارت زي التلج والسجادة دافية
+      phones: e s e r ɔ m i ɡ b a r i d z a j i t a l ɡ w y s i ɡ a d a d a f j a
 [1] P/Mohammed: الاتنين حرارتهم واحدة بالظبط… زي حرارة الأوضة.
-     take 1: bad=1 [('حَرَارِتْهُم', ['dropped A*'])] whisper=0.045 unheard=[] lively=15.9
-     take 2: bad=1 [('حَرَارَة', ['dropped A*'])] whisper=0.023 unheard=[] lively=16.6
-     take 3: bad=0 [] whisper=0.045 unheard=[] lively=13.9
-     take 4: bad=1 [('حَرَارِتْهُم', ['dropped A*'])] whisper=0.023 unheard=[] lively=11.9
-     take 5: bad=0 [] whisper=0.095 unheard=[] lively=13.2
-   => BEST bad=0 [] whisper=0.045 (5 takes)
-      say: الاِتْنِين حرارتهم وَاحْدَة بِالظَّبْط. زي حرارة الأوضة.
-      heard: الاثنين حرارتهم واحدة بالزبط زي حرارة القوضة
-      phones: i l i t ɲ iː n h a r ɔ r ɪ t u m w a ħ e d e b a l z ɔ p t z a j iː h a r oː r ə t ə m uː d a
-[2] E/Mariam: إزاي؟ رجلي بتقول حاجة تانية!
-     take 1: bad=0 [] whisper=0.000 unheard=[] lively=22.8
-     take 2: bad=0 [] whisper=0.000 unheard=[] lively=19.5
-   => BEST bad=0 [] whisper=0.0 (2 takes)
-      say: إِزَّاي؟ رِجْلِي بِتْقُول حَاجَة تَانْيَة!
-      heard: إزاي؟ رجلي بتقول حاجة تانية
-      phones: ə z z e r ɪ ɡ l i b i t uː l ħ a ɡ a t a n j a
-[3] P/Mohammed: السيراميك بياخد الدفا من رجلِك بسرعة… فبتحسي بالبرد.
-     take 1: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.6
-     take 2: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.6
-     take 3: bad=2 [('رِجْلِك', ['I->E']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=12.3
-     take 4: bad=2 [('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=18.9
-     take 5: bad=3 [('السِّيرَامِيك', ['dropped I']), ('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.210 unheard=['السيراميك'] lively=16.5
-     take 6: bad=3 [('السِّيرَامِيك', ['A->U']), ('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.104 unheard=[] lively=14.5
-     take 7: bad=0 [] whisper=0.000 unheard=[] lively=14.9
-     take 8: bad=3 [('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->O (unclear)']), ('بِالبَرْد', ['extra vowel U'])] whisper=0.020 unheard=[] lively=14.6
-   => BEST bad=0 [] whisper=0.0 (8 takes)
-      say: السيراميك بياخد الدفا من رِجْلِك بسرعة. فبتحسي بِالبَرْد.
-      heard: السيراميك بياخد الدفا من رجلك بسرعة فبتحسي بالبرد
-      phones: e s t i r e m iː ɡ b i j ɛ x u d i d d ɛ f ɛ m i n r e ɡ l i ɡ b s oː r a f a b e t h e s t iː b i l b a r t
-[4] P/Mohammed: والسجادة فيها هوا محبوس… بيحمي رجلِك من البرد.
-     take 1: bad=1 [('مَحْبُوس', ['dropped A'])] whisper=0.048 unheard=[] lively=12.5
-     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.8
-     take 3: bad=0 [] whisper=0.024 unheard=[] lively=13.7
-   => BEST bad=0 [] whisper=0.0 (3 takes)
-      say: وِالسِّجَّادَة فِيهَا هَوَا محبوس. بِيِحْمِي رِجْلِك مِن البَرْد.
-      heard: والسجادة فيها هوا محبوس بيحمي رجلك من البرد
-      phones: w u s s i ɡ e d a f iː h ɛ h a o m a a b uː s b e ħ m i r i ɡ l i k a m i n i l b a r d
+     take 1: bad=2 [('الاِتْنِين', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الأُوضَة', ['article l not said (ال dropped)'])] whisper=0.095 unheard=[] lively=15.7
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=17.3
+     take 3: bad=1 [('الأُوضَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.1
+     take 4: bad=0 [] whisper=0.095 unheard=[] lively=14.9
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: الاتنين حَرَارِتْهُم وَاحْدَة بِالظَّبْط. زَيّ حَرَارِت الأوضة.
+      heard: الاتنين حرارتهم واحدة بالضبط زي حرارة القوضة
+      phones: i l l i k n i n h a r ɔ r ɪ t u m w e h e d a b u z a p t z a ħ a r ɔ r e t u l oː d
 [5] E/Mariam: يعني رجلي هي اللي بتبرد… مش الأرض؟!
-     take 1: bad=1 [('بِتِبْرَد', ['dropped I'])] whisper=0.000 unheard=[] lively=17.8
-     take 2: bad=1 [('بِتِبْرَد', ['dropped I'])] whisper=0.000 unheard=[] lively=19.6
-     take 3: bad=0 [] whisper=0.000 unheard=[] lively=21.8
-     take 4: bad=1 [('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=23.5
-     take 5: bad=1 [('بِتِبْرَد', ['I->A (unclear)', 'I->E'])] whisper=0.065 unheard=[] lively=13.9
-     take 6: bad=1 [('بِتِبْرَد', ['I->U (unclear)'])] whisper=0.032 unheard=[] lively=14.4
-     take 7: bad=0 [] whisper=0.000 unheard=[] lively=21.8
-   => BEST bad=0 [] whisper=0.0 (7 takes)
-      say: يَعْنِي رِجْلِي هِيَّ اللي بِتِبْرَد. مش الأَرْض؟
+     take 1: bad=1 [('بِتِبْرَد', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.3
+     take 2: bad=2 [('بِتِبْرَد', ['dropped I']), ('الأَرْض', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=20.2
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=27.4
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=15.4
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: يَعْنِي رِجْلِي هِيَّ اللي بِتِبْرَد. مِش الأرض؟
       heard: يعني رجلي هي اللي بتبرد مش الأرض
-      phones: j aː n i r i ɡ l i h i e l i b e t e b r a t m i ʃ y l a r
-TOTAL dur 18.38 s | lines with vowel issues: 0 | worst whisper 0.21
+      phones: j a n j i r i ɡ l i h iː j ɛ l e p t e b r ɔ d m i ʃ u l a r
+TOTAL dur 18.67 s | lines with vowel issues: 0 | worst whisper 0.026
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 688.21it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16513.01it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | السيراميك@0.00 | بارد@0.50 | زي@0.76 | التلج@0.98 | والسجادة@1.58 | دافية!@2.14
+l1 cut 0.19s flow=live nbad=0 pauses=0 | الاتنين@0.00 | حرارتهم@0.42 | واحدة@1.04 | بالظبط@1.43 | زي@1.98 | حرارة@2.36 | الأوضة.@3.06
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | إزاي؟@0.00 | رجلي@0.85 | بتقول@1.09 | حاجة@1.39 | تانية!@1.75
+l3 cut 0.00s flow=raw nbad=0 pauses=1 | السيراميك@0.00 | بياخد@0.72 | الدفا@1.08 | من@1.38 | رجلِك@1.54 | بسرعة@1.84 | فبتحسي@2.34 | بالبرد.@3.66
+l4 cut 0.06s flow=live nbad=0 pauses=0 | والسجادة@0.00 | فيها@0.64 | هوا@0.90 | محبوس@1.10 | بيحمي@1.79 | رجلِك@2.49 | من@2.73 | البرد.@2.91
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | رجلي@0.32 | هي@0.58 | اللي@0.72 | بتبرد@0.88 | مش@1.40 | الأرض؟!@1.62
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5350.55it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 426/527 [00:00<00:00, 4228.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4737.46it/s]
-[0] E/Mariam: السيراميك ساقع تلج… والسجادة دافية!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11762.35it/s]
-     take 1: bad=1 [('سَاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.210 unheard=['تلج'] lively=25.5
-     take 2: bad=3 [('السِّيرَامِيك', ['dropped I']), ('سَاقِع', ['I->A (unclear)']), ('تَلْج', ['A->I'])] whisper=0.287 unheard=['ساع'] lively=21.0
-     take 3: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.210 unheard=['تلج'] lively=14.4
-     take 4: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.356 unheard=[] lively=15.0
-     take 5: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.350 unheard=['تلج'] lively=14.9
-     take 6: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.210 unheard=['تلج'] lively=18.1
-     take 7: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.319 unheard=['ساع', 'تلج'] lively=27.0
-     take 8: bad=2 [('سَاقِع', ['I->A (unclear)']), ('وِالسِّجَّادَة', ['A->O'])] whisper=0.287 unheard=['ساع', 'تلج'] lively=23.6
-   => BEST bad=1 [(1, 'سَاقِع', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)'])] whisper=0.21 (8 takes)  <-- CHECK
-      say: السِّيرَامِيك سَاقِع تَلْج. وِالسِّجَّادَة دَافْيَة!
-      heard: السيراميك ساقطة والسجادة دافية
-      phones: s i r a m iː k s a q a t a l u s s i ɡ ɛ d a d a f iː a
-TOTAL dur 18.34 s | lines with vowel issues: 1 | worst whisper 0.21
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 789.29it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/313 [00:00<00:02, 119.22it/s]Loading weights:  23%|██▎       | 73/313 [00:00<00:00, 397.44it/s]Loading weights:  43%|████▎     | 136/313 [00:00<00:00, 501.41it/s]Loading weights:  62%|██████▏   | 195/313 [00:00<00:00, 535.70it/s]Loading weights:  83%|████████▎ | 260/313 [00:00<00:00, 569.81it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 531.33it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 604.42it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 822.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 974.88it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 916.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1763.02it/s]Loading weights:  71%|███████   | 373/527 [00:00<00:00, 1278.33it/s]Loading weights:  96%|█████████▋| 508/527 [00:00<00:00, 1208.32it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1253.06it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 726.55it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 791.87it/s]
+[3] P/Mohammed: السيراميك بياخد الدفا من رجلِك بسرعة… فبتحسي بالبرد.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 615.20it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13110.87it/s]
+     take 1: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('فَبِتْحِسِّي', ['dropped I*'])] whisper=0.020 unheard=[] lively=15.5
+     take 2: bad=3 [('بِيَاخُد', ['dropped A*']), ('رِجْلِك', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.041 unheard=[] lively=15.3
+     take 3: bad=2 [('السِّيرَامِيك', ['I->U (unclear)', 'article il- not said (ال dropped)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.084 unheard=[] lively=15.4
+     take 4: bad=3 [('السِّيرَامِيك', ['dropped I', 'article il- not said (ال dropped)']), ('بِسُرْعَة', ['I->U (unclear)']), ('بِالبَرْد', ['extra vowel U'])] whisper=0.020 unheard=[] lively=16.1
+     take 5: bad=2 [('بِيَاخُد', ['dropped A*']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.082 unheard=[] lively=14.0
+     take 6: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.7
+     take 7: bad=2 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.082 unheard=[] lively=15.9
+     take 8: bad=4 [('السِّيرَامِيك', ['I->U (unclear)', 'article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped A*']), ('رِجْلِك', ['I->E']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.5
+     take 9: bad=1 [('بِيَاخُد', ['dropped I'])] whisper=0.041 unheard=[] lively=13.9
+     take 10: bad=3 [('رِجْلِك', ['I->A (unclear)']), ('بِسُرْعَة', ['I->A (unclear)']), ('فَبِتْحِسِّي', ['dropped I*'])] whisper=0.000 unheard=[] lively=19.0
+     take 11: bad=2 [('رِجْلِك', ['I->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.7
+     take 12: bad=2 [('رِجْلِك', ['I->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+   => BEST bad=1 [(1, 'بِيَاخُد', ['dropped I'])] whisper=0.041 (12 takes)  <-- CHECK
+      say: السيراميك بياخد الدفا مِن رجلك بِسُرْعَة. فبتحسي بالبرد.
+      heard: السيراميج بياخد الدفع من رجلك بسرعة فبتحسي بالبرد
+      phones: e s t ə r a m ɪ ɡ b j eː x u d i d ɛ f ɛ m i n r i ɡ l e ɡ b ə s oː r a f a b i t h ɛ s t iː b i l b ɛ r d
+TOTAL dur 18.47 s | lines with vowel issues: 1 | worst whisper 0.041
 loading VoiceTut + Whisper large-v3-turbo + phoneme model...
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5053.22it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 432/527 [00:00<00:00, 4315.13it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4547.29it/s]
-[0] E/Mariam: السيراميك ساقع تلج… والسجادة دافية!
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18439.56it/s]
-     take 1: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.4
-     take 2: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.210 unheard=['تلج'] lively=13.5
-     take 3: bad=2 [('سَاقِع', ['I->A (unclear)']), ('دَافْيَة', ['extra vowel I'])] whisper=0.319 unheard=['ساع', 'تلج'] lively=22.7
-     take 4: bad=2 [('السِّيرَامِيك', ['dropped I']), ('سَاقِع', ['I->A (unclear)'])] whisper=0.512 unheard=['ساع', 'تلج'] lively=23.4
-     take 5: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.031 unheard=[] lively=23.8
-     take 6: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.031 unheard=[] lively=27.5
-     take 7: bad=1 [('سَاقِع', ['I->A (unclear)'])] whisper=0.287 unheard=['ساع'] lively=21.5
-     take 8: bad=2 [('السِّيرَامِيك', ['dropped I']), ('سَاقِع', ['I->A (unclear)'])] whisper=0.031 unheard=[] lively=21.9
-   => BEST bad=1 [(1, 'سَاقِع', ['I->A (unclear)'])] whisper=0.031 (8 takes)  <-- CHECK
-      say: السيراميك سَاءِع تلج. وِالسِّجَّادَة دافية!
-      heard: السيراميك سائع تلج والسجادة دافية
-      phones: s i r a m i k s e a t a l dʒ ʊ s e ɡ a d a d a f j a
-TOTAL dur 18.37 s | lines with vowel issues: 1 | worst whisper 0.045
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 765.23it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:08, 36.06it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 345.82it/s]Loading weights:  41%|████      | 127/313 [00:00<00:00, 467.02it/s]Loading weights:  62%|██████▏   | 193/313 [00:00<00:00, 538.13it/s]Loading weights:  81%|████████  | 254/313 [00:00<00:00, 563.17it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 510.84it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 601.64it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 828.51it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 647.66it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 588.97it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 175/527 [00:00<00:00, 1698.65it/s]Loading weights:  65%|██████▌   | 345/527 [00:00<00:00, 1178.31it/s]Loading weights:  90%|████████▉ | 472/527 [00:00<00:00, 1162.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1180.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 749.52it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1084.86it/s]
+[3] P/Mohammed: السيراميك بياخد الدفا من رجلِك بسرعة… فبتحسي بالبرد.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 957.60it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13265.59it/s]
+     take 1: bad=1 [('السِّيرَامِيك', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=1 [('السِّيرَامِيك', ['dropped I'])] whisper=0.000 unheard=[] lively=13.6
+     take 3: bad=1 [('بِيَاخُد', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=3 [('السِّيرَامِيك', ['dropped I', 'article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped A*']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.084 unheard=[] lively=16.7
+     take 5: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.2
+     take 6: bad=1 [('السِّيرَامِيك', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=18.2
+     take 7: bad=2 [('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.0
+     take 8: bad=4 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('رِجْلِك', ['I->E']), ('بِسُرْعَة', ['I->U (unclear)']), ('فَبِتْحِسِّي', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.3
+     take 9: bad=4 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped A*']), ('رِجْلِك', ['I->E']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.1
+     take 10: bad=3 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped A*']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=14.9
+     take 11: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.6
+     take 12: bad=3 [('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)']), ('بِالبَرْد', ['A->U', 'extra vowel U'])] whisper=0.000 unheard=[] lively=14.0
+   => BEST bad=1 [(0, 'السِّيرَامِيك', ['article il- not said (ال dropped)'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: السيراميك بِيَاخُد الدَّفَا مِن رِجْلِك بِسُرْعَة. فَبِتْحِسِّي بِالبَرْد.
+      heard: السيراميك بياخد الدفا من رجلك بسرعة فبتحسي بالبرد
+      phones: s e r ɔ m ɪ k b i ɛ x u d ɪ d d ɛ f a m ɪ n r ɪ ɡ l ɪ k b ə s oː r a f a b e t h e s ɪ b i l b ɔ r d
+TOTAL dur 18.67 s | lines with vowel issues: 1 | worst whisper 0.026
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 843.63it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 2/313 [00:00<00:25, 12.10it/s]Loading weights:  20%|█▉        | 62/313 [00:00<00:00, 284.08it/s]Loading weights:  39%|███▉      | 123/313 [00:00<00:00, 410.19it/s]Loading weights:  58%|█████▊    | 183/313 [00:00<00:00, 471.74it/s]Loading weights:  78%|███████▊  | 245/313 [00:00<00:00, 518.99it/s]Loading weights:  97%|█████████▋| 303/313 [00:00<00:00, 538.31it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 454.66it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 806.51it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 949.52it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 974.65it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 702.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 249/527 [00:00<00:00, 2479.33it/s]Loading weights:  94%|█████████▍| 497/527 [00:00<00:00, 1537.84it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1608.07it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 657.40it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 821.58it/s]
+[3] P/Mohammed: السيراميك بياخد الدفا من رجلِك بسرعة… فبتحسي بالبرد.
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 871.06it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13254.71it/s]
+     take 1: bad=2 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped I'])] whisper=0.000 unheard=[] lively=14.2
+     take 2: bad=3 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped A*']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.6
+     take 3: bad=2 [('السِّيرَامِيك', ['dropped I', 'article il- not said (ال dropped)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=15.8
+     take 4: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.6
+     take 5: bad=3 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('رِجْلِك', ['I->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=13.6
+     take 6: bad=3 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.1
+     take 7: bad=2 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=14.7
+     take 8: bad=2 [('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.1
+     take 9: bad=2 [('السِّيرَامِيك', ['I->U (unclear)']), ('بِسُرْعَة', ['I->A (unclear)'])] whisper=0.041 unheard=[] lively=17.3
+     take 10: bad=4 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('الدَّفَا', ['article il- not said (ال dropped)']), ('رِجْلِك', ['I->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.020 unheard=[] lively=23.9
+     take 11: bad=3 [('السِّيرَامِيك', ['article il- not said (ال dropped)']), ('بِيَاخُد', ['dropped I']), ('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.1
+     take 12: bad=1 [('السِّيرَامِيك', ['I->U (unclear)', 'article il- not said (ال dropped)'])] whisper=0.210 unheard=['رجلك'] lively=17.5
+   => BEST bad=1 [(5, 'بِسُرْعَة', ['I->U (unclear)'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: السِّيرَامِيك بِيَاخُد الدفا مِن رِجْلِك بِسُرْعَة. فَبِتْحِسِّي بِالبَرْد.
+      heard: السيراميك بياخد الدفا من رجلك بسرعة فبتحسي بالبرد
+      phones: i s s iː r e m iː ɡ b i j eː x u d i d d e f ə m i n r ɪ ɡ l ɪ ɡ b u s oː r a f a b i t h eː s s iː b i l b ɔ r d
+TOTAL dur 18.71 s | lines with vowel issues: 1 | worst whisper 0.026
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 694.15it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11964.38it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | السيراميك@0.00 | بارد@0.50 | زي@0.76 | التلج@0.98 | والسجادة@1.58 | دافية!@2.14
+l1 cut 0.19s flow=live nbad=0 pauses=0 | الاتنين@0.00 | حرارتهم@0.42 | واحدة@1.04 | بالظبط@1.43 | زي@1.98 | حرارة@2.36 | الأوضة.@3.06
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | إزاي؟@0.00 | رجلي@0.85 | بتقول@1.09 | حاجة@1.39 | تانية!@1.75
+l3 cut 0.37s flow=live nbad=1 pauses=0 | السيراميك@0.00 | بياخد@0.64 | الدفا@1.18 | من@1.58 | رجلِك@1.72 | بسرعة@2.02 | فبتحسي@2.55 | بالبرد.@3.29
+l4 cut 0.06s flow=live nbad=0 pauses=0 | والسجادة@0.00 | فيها@0.64 | هوا@0.90 | محبوس@1.10 | بيحمي@1.79 | رجلِك@2.49 | من@2.73 | البرد.@2.91
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | رجلي@0.32 | هي@0.58 | اللي@0.72 | بتبرد@0.88 | مش@1.40 | الأرض؟!@1.62

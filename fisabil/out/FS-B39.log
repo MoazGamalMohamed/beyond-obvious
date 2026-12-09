@@ -1,0 +1,154 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 882.79it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:09, 34.32it/s]Loading weights:  16%|█▋        | 51/313 [00:00<00:00, 265.61it/s]Loading weights:  32%|███▏      | 100/313 [00:00<00:00, 362.34it/s]Loading weights:  47%|████▋     | 147/313 [00:00<00:00, 395.48it/s]Loading weights:  64%|██████▍   | 201/313 [00:00<00:00, 444.74it/s]Loading weights:  80%|███████▉  | 250/313 [00:00<00:00, 457.83it/s]Loading weights:  97%|█████████▋| 304/313 [00:00<00:00, 478.72it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 420.84it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 649.33it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 643.00it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 695.72it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 697.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 198/527 [00:00<00:00, 1953.38it/s]Loading weights:  75%|███████▍  | 394/527 [00:00<00:00, 1483.13it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1466.30it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 888.04it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 742.53it/s]
+[0] E/Mariam: عندي زغطة! ومش راضية تخلص!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 843.36it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 6768.25it/s]
+     take 1: bad=1 [('وِمِش', ['dropped I'])] whisper=0.000 unheard=[] lively=24.7
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=21.6
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=25.6
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: عَنْدِي زُغْطَة! ومش رَاضْيَة تِخْلَص!
+      heard: عندي زغطة ومش راضية تخلص
+      phones: a n d iː z uː x t a u m i ʃ r ɔ t j a t e x l a s
+[1] P/Mohammed: فيه راجل الزغطة فضلت معاه تمانية وستين سنة!
+     take 1: bad=1 [('مَعَاه', ['dropped A'])] whisper=0.000 unheard=[] lively=14.6
+     take 2: bad=4 [('رَاجِل', ['dropped I']), ('فِضْلِت', ['I->U (unclear)', 'I->U (unclear)']), ('مَعَاه', ['dropped A']), ('تَمَانْيَة', ['extra vowel I'])] whisper=0.069 unheard=[] lively=15.3
+     take 3: bad=0 [] whisper=0.069 unheard=[] lively=11.6
+     take 4: bad=1 [('فِضْلِت', ['I->U (unclear)'])] whisper=0.103 unheard=[] lively=12.2
+     take 5: bad=2 [('رَاجِل', ['dropped I']), ('فِضْلِت', ['I->E'])] whisper=0.069 unheard=[] lively=13.2
+     take 6: bad=1 [('مَعَاه', ['dropped A'])] whisper=0.069 unheard=[] lively=13.1
+     take 7: bad=3 [('رَاجِل', ['dropped I']), ('فِضْلِت', ['I->U (unclear)', 'I->U (unclear)']), ('تَمَانْيَة', ['extra vowel e'])] whisper=0.103 unheard=[] lively=12.2
+     take 8: bad=1 [('مَعَاه', ['dropped A'])] whisper=0.069 unheard=[] lively=15.2
+     take 9: bad=0 [] whisper=0.069 unheard=[] lively=13.5
+   => BEST bad=0 [] whisper=0.069 (9 takes)
+      say: فيه راجل الزُّغْطَة فضلت معاه تمانية وِسِتِّين سَنَة!
+      heard: فيه رجل الزخطة فضلت معاه 68 سنة
+      phones: f iː r ɔ ɡ ə l ʊ z uː x t a f y d l ə t m a aɪ d ɛ m ɛ n j a s iː t iː n s ɛ n ə
+[2] E/Mariam: تمانية وستين سنة؟! وكان بينام إزاي؟
+     take 1: bad=0 [] whisper=0.411 unheard=['وكان', 'بينام'] lively=17.2
+     take 2: bad=0 [] whisper=0.031 unheard=[] lively=22.5
+     take 3: bad=0 [] whisper=0.053 unheard=[] lively=24.3
+   => BEST bad=0 [] whisper=0.053 (3 takes)
+      say: تَمَانْيَة وِسِتِّين سَنَة؟ وكان بينام إِزَّاي؟
+      heard: 68 سنة وكان بنام إزاي
+      phones: d a m a n i uː s ə t ɪ n s a n a u k a m b i n a m i z z e
+[3] P/Mohammed: عاش حياته عادي… واتجوز مرتين وخلّف تمن عيال!
+     take 1: bad=2 [('وِاتْجَوِّز', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=15.9
+     take 2: bad=3 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=13.5
+     take 3: bad=4 [('حَيَاتُه', ['dropped A', 'dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=15.7
+     take 4: bad=4 [('حَيَاتُه', ['dropped A', 'U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=14.6
+     take 5: bad=4 [('حَيَاتُه', ['dropped A']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=14.9
+     take 6: bad=4 [('حَيَاتُه', ['U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)', 'dropped A'])] whisper=0.000 unheard=[] lively=13.7
+     take 7: bad=4 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=15.0
+     take 8: bad=2 [('وِاتْجَوِّز', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=14.1
+     take 9: bad=3 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=13.5
+     take 10: bad=4 [('حَيَاتُه', ['dropped A']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.2
+     take 11: bad=4 [('حَيَاتُه', ['dropped A', 'U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=21.0
+     take 12: bad=4 [('حَيَاتُه', ['U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=11.9
+   => BEST bad=2 [(3, 'وِاتْجَوِّز', ['dropped I']), (7, 'عِيَال', ['I->A (unclear)'])] whisper=0.054 (12 takes)  <-- CHECK
+      say: عَاش حَيَاتُه عَادِي. وِاتْجَوِّز مَرِّتِين وِخَلِّف تَمَن عِيَال!
+      heard: عاش حياته عادي ويتجوز مرتين ويخلف 8 عيال
+      phones: a ʃ h a j e t oː a d i w y d ɡ aʊ u z m a r r i t iː n uː x ɛ n l ɪ f t e m ə n a j e l
+[4] P/Mohammed: وفي سنة من السنين… الزغطة وقفت لوحدها!
+     take 1: bad=1 [('الزُّغْطَة', ['article il- not said (ال dropped)'])] whisper=0.056 unheard=[] lively=14.3
+     take 2: bad=3 [('الزُّغْطَة', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('وِقْفِت', ['MSA q (Egyptian says a glottal stop)']), ('لِوَحْدَهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.4
+     take 3: bad=2 [('الزُّغْطَة', ['article il- not said (ال dropped)']), ('لِوَحْدَهَا', ['dropped I*', 'extra vowel A'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=2 [('وِقْفِت', ['dropped I']), ('لِوَحْدَهَا', ['dropped I*'])] whisper=0.131 unheard=[] lively=14.9
+     take 5: bad=1 [('لِوَحْدَهَا', ['dropped I*', 'extra vowel A'])] whisper=0.000 unheard=[] lively=12.7
+     take 6: bad=1 [('لِوَحْدَهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.2
+     take 7: bad=2 [('الزُّغْطَة', ['article il- not said (ال dropped)']), ('لِوَحْدَهَا', ['I->U (unclear)'])] whisper=0.028 unheard=[] lively=13.4
+     take 8: bad=1 [('وِقْفِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.9
+     take 9: bad=0 [] whisper=0.000 unheard=[] lively=31.6
+     take 10: bad=3 [('الزُّغْطَة', ['article il- not said (ال dropped)']), ('وِقْفِت', ['dropped I']), ('لِوَحْدَهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=14.1
+     take 11: bad=1 [('الزُّغْطَة', ['said light (1.26 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.3
+     take 12: bad=1 [('لِوَحْدَهَا', ['dropped I*'])] whisper=0.000 unheard=[] lively=16.5
+   => BEST bad=0 [] whisper=0.0 (12 takes)
+      say: وِفِي سَنَة مِن السنين. الزغطة وقفت لوحدها!
+      heard: وفي سنة من السنين الزغطة وقفت لوحدها
+      phones: w y f iː s æ n ɛ m ɪ n ə s i n iː ə z z ɔ x t aʊ w ɪ f t e l w a ħ a d ɛ
+[5] E/Mariam: يعني أستنى تمانية وستين سنة؟! هاتولي مَيَّة!
+     take 1: bad=0 [] whisper=0.286 unheard=[] lively=18.0
+     take 2: bad=0 [] whisper=0.238 unheard=[] lively=18.2
+     take 3: bad=1 [('أَسْتَنَّى', ['dropped A'])] whisper=0.238 unheard=[] lively=16.2
+     take 4: bad=1 [('أَسْتَنَّى', ['A->I'])] whisper=0.238 unheard=[] lively=24.5
+     take 5: bad=1 [('أَسْتَنَّى', ['dropped A'])] whisper=0.048 unheard=[] lively=19.1
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=25.7
+     take 7: bad=2 [('تَمَانْيَة', ['dropped A']), ('مَيَّة', ['said light (1.12 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.048 unheard=[] lively=17.9
+     take 8: bad=2 [('تَمَانْيَة', ['dropped A']), ('هَاتُولِي', ['dropped A'])] whisper=0.245 unheard=[] lively=18.6
+     take 9: bad=2 [('تَمَانْيَة', ['dropped A']), ('مَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.238 unheard=[] lively=16.0
+     take 10: bad=1 [('تَمَانْيَة', ['dropped A'])] whisper=0.340 unheard=['استني'] lively=22.5
+     take 11: bad=1 [('أَسْتَنَّى', ['dropped A'])] whisper=0.238 unheard=[] lively=22.9
+     take 12: bad=2 [('وِسِتِّين', ['dropped I']), ('voice', ["voice drift 1.64-2.52 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.190 unheard=[] lively=18.1
+   => BEST bad=0 [] whisper=0.0 (12 takes)
+      say: يَعْنِي أستنى تَمَانْيَة وِسِتِّين سَنَة؟ هَاتُولِي مية!
+      heard: يعني أستنى 68 سنة هاتولي مية
+      phones: j a n i a s t a n a t a m a n j eː s i t iː n s a n h a t uː r i m a a
+TOTAL dur 17.2 s | lines with vowel issues: 1 | worst whisper 0.069
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 863.07it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 2/313 [00:00<00:22, 13.72it/s]Loading weights:  20%|██        | 64/313 [00:00<00:00, 312.41it/s]Loading weights:  41%|████      | 129/313 [00:00<00:00, 445.63it/s]Loading weights:  62%|██████▏   | 194/313 [00:00<00:00, 516.74it/s]Loading weights:  81%|████████  | 254/313 [00:00<00:00, 544.29it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 484.76it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 883.97it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 970.86it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 767.43it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 747.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 183/527 [00:00<00:00, 1824.65it/s]Loading weights:  69%|██████▉   | 366/527 [00:00<00:00, 1127.25it/s]Loading weights:  94%|█████████▎| 494/527 [00:00<00:00, 1166.04it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1207.21it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 717.53it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 615.17it/s]
+[3] P/Mohammed: عاش حياته عادي… واتجوز مرتين وخلّف تمن عيال!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 709.48it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7309.67it/s]
+     take 1: bad=4 [('حَيَاتُه', ['dropped A', 'U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['I->Y (unclear)']), ('مَرِّتِين', ['I->Y (unclear)']), ('عِيَال', ['I->A (unclear)', 'dropped A'])] whisper=0.054 unheard=[] lively=13.7
+     take 2: bad=4 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=13.0
+     take 3: bad=4 [('حَيَاتُه', ['U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['A->U', 'I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.0
+     take 4: bad=4 [('حَيَاتُه', ['A->O']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.2
+     take 5: bad=4 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=14.1
+     take 6: bad=4 [('حَيَاتُه', ['dropped A', 'dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['A->U', 'I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=13.4
+     take 7: bad=3 [('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['A->U', 'dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=11.5
+     take 8: bad=4 [('حَيَاتُه', ['dropped A']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=16.0
+     take 9: bad=4 [('حَيَاتُه', ['dropped A', 'dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.0
+     take 10: bad=4 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['A->U']), ('عِيَال', ['I->A (unclear)', 'dropped A'])] whisper=0.054 unheard=[] lively=14.8
+     take 11: bad=3 [('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.2
+     take 12: bad=4 [('حَيَاتُه', ['U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['A->U', 'I->U (unclear)']), ('عِيَال', ['I->A (unclear)', 'dropped A'])] whisper=0.027 unheard=[] lively=14.2
+   => BEST bad=3 [(3, 'وِاتْجَوِّز', ['dropped I']), (4, 'مَرِّتِين', ['I->U (unclear)']), (7, 'عِيَال', ['I->A (unclear)'])] whisper=0.0 (12 takes)  <-- CHECK
+      say: عَاش حياته عادي. واتجوز مرتين وخلف تمن عِيَال!
+      heard: عاش حياته عادي واتجوز مرتين وخلف 8 عيال
+      phones: a ʃ h a j e t o a d i w u ɡ a u z m o r u t i n u x ɛ l i f t a m e n a j e l
+TOTAL dur 17.09 s | lines with vowel issues: 1 | worst whisper 0.069
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files: 100%|██████████| 27/27 [00:00<00:00, 1039.64it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:51,  6.08it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 284.97it/s]Loading weights:  41%|████      | 127/313 [00:00<00:00, 420.87it/s]Loading weights:  60%|█████▉    | 187/313 [00:00<00:00, 484.07it/s]Loading weights:  79%|███████▉  | 248/313 [00:00<00:00, 526.12it/s]Loading weights:  97%|█████████▋| 304/313 [00:00<00:00, 498.21it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 440.00it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 689.29it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 461.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 990.98it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 655.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 189/527 [00:00<00:00, 1851.27it/s]Loading weights:  71%|███████   | 375/527 [00:00<00:00, 1183.36it/s]Loading weights:  96%|█████████▌| 507/527 [00:00<00:00, 1199.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1243.89it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 707.57it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 642.06it/s]
+[3] P/Mohammed: عاش حياته عادي… واتجوز مرتين وخلّف تمن عيال!
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 636.59it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7425.03it/s]
+     take 1: bad=4 [('حَيَاتُه', ['dropped A', 'dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->Y (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=14.4
+     take 2: bad=4 [('حَيَاتُه', ['dropped A']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=14.8
+     take 3: bad=3 [('حَيَاتُه', ['dropped A']), ('وِاتْجَوِّز', ['dropped A', 'dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.108 unheard=[] lively=21.1
+     take 4: bad=4 [('حَيَاتُه', ['dropped A', 'U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->Y (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=21.1
+     take 5: bad=3 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['I->Y (unclear)']), ('عِيَال', ['I->A (unclear)', 'dropped A'])] whisper=0.027 unheard=[] lively=12.6
+     take 6: bad=3 [('وِاتْجَوِّز', ['I->Y (unclear)']), ('مَرِّتِين', ['dropped I']), ('عِيَال', ['I->A (unclear)'])] whisper=0.054 unheard=[] lively=12.6
+     take 7: bad=4 [('حَيَاتُه', ['U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.0
+     take 8: bad=3 [('وِاتْجَوِّز', ['dropped I', 'extra vowel A']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=13.6
+     take 9: bad=3 [('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=13.9
+     take 10: bad=4 [('حَيَاتُه', ['U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)', 'dropped A'])] whisper=0.054 unheard=[] lively=18.0
+     take 11: bad=4 [('حَيَاتُه', ['dropped A', 'U->W (vowel heard as consonant)']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)', 'dropped A'])] whisper=0.000 unheard=[] lively=11.3
+     take 12: bad=4 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped I']), ('مَرِّتِين', ['I->U (unclear)']), ('عِيَال', ['I->A (unclear)'])] whisper=0.027 unheard=[] lively=15.6
+   => BEST bad=3 [(1, 'حَيَاتُه', ['dropped A']), (3, 'وِاتْجَوِّز', ['dropped A', 'dropped I']), (7, 'عِيَال', ['I->A (unclear)'])] whisper=0.108 (12 takes)  <-- CHECK
+      say: عاش حَيَاتُه عَادِي. واتجوز مرتين وخلف تمن عِيَال!
+      heard: عاش حياته عادي وتجوز مرتين وخلي في 8 عيال
+      phones: a ʃ h aɪ j t oː aɪ d iː w ʊ d ɡ ɔ ʊ z m oː r ə t iː n uː x ɛ l l ɪ f t a m ə n aɪ eː r
+TOTAL dur 17.17 s | lines with vowel issues: 1 | worst whisper 0.108

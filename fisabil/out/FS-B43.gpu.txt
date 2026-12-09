@@ -1,0 +1,27 @@
+[FS-B43] check OK (6 lines)
+[FS-B43] re-voicing only lines [0, 1, 2, 3, 4, 5]
+  $ fisabil_vo.py FS-B43 12 0,1,2,3,4,5
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.33s
+   line 1 P: vowels [[6, 'بِتِتْقِسِم', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'extra vowel U']]] | words 0.0 | lively 17.6 | 5.16s
+   line 2 P: vowels [[3, 'اِتْنَاشَر', ['A->U', 'extra vowel O']], [4, 'عُقْلَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.038 | lively 16.5 | 4.55s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.6s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.63s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.44s
+[FS-B43] lines [1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-B43 12 1,2
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.33s
+   line 1 P: vowels [[2, 'بِيْعِدُّوا', ['dropped I*']], [6, 'بِتِتْقِسِم', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'extra vowel U']]] | words 0.019 | lively 16.9 | 5.1s
+   line 2 P: vowels [[0, 'وِبِيْعِدُّوا', ['I->A (unclear)', 'U->W (vowel heard as consonant)']], [1, 'عَلَى', ['dropped A']], [4, 'عُقْلَة', ['MSA q (Egyptian says a glottal stop)']]] | words 0.025 | lively 37.4 | 4.77s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.6s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.63s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.44s
+[FS-B43] lines [1, 2] not clean yet -> another round
+  $ fisabil_vo.py FS-B43 12 1,2
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.33s
+   line 1 P: vowels [[2, 'بِيْعِدُّوا', ['I->A (unclear)']], [7, 'بِسُهُولَة', ['dropped U']]] | words 0.0 | lively 18.9 | 4.86s
+   line 2 P: vowels [[0, 'وِبِيْعِدُّوا', ['I->A (unclear)']], [4, 'عُقْلَة', ['MSA q (Egyptian says a glottal stop)']], [6, 'إِيد', ['dropped I']]] | words 0.025 | lively 19.1 | 4.37s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.6s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.63s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.44s
+[FS-B43] lines [1, 2] not clean yet -> stop
+[FS-B43] lines [1, 2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B43 fix

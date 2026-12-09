@@ -1,0 +1,23 @@
+[FS-B33] check OK (6 lines)
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 904.20it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15709.56it/s]
+   rescore line 1: 0 -> 1 [('الرَّعْد', ['article il- not said (ال dropped)'])]
+   rescore line 3: 0 -> 1 [('الحِسْبَة', ['article l not said (ال dropped)'])]
+[FS-B33] re-voicing only lines [0, 1, 3]
+  $ fisabil_vo.py FS-B33 12 0,1,3
+   line 0 E: vowels OK | words 0.028 | lively 20.1 | 2.56s
+   line 1 E: vowels OK | words 0.08 | lively 20.8 | 2.04s
+   line 2 P: vowels OK | words 0.0 | lively 17.9 | 3.19s
+   line 3 E: vowels [[4, 'بِتِطْلَع', ['I->U (unclear)', 'I->U (unclear)']]] | words 0.038 | lively 18.6 | 2.04s
+   line 4 P: vowels OK | words 0.043 | lively 14.6 | 4.5s
+   line 5 E: vowels OK | words 0.053 | lively 19.1 | 3.27s
+[FS-B33] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-B33 12 3
+   line 0 E: vowels OK | words 0.028 | lively 20.1 | 2.56s
+   line 1 E: vowels OK | words 0.08 | lively 20.8 | 2.04s
+   line 2 P: vowels OK | words 0.0 | lively 17.9 | 3.19s
+   line 3 E: vowels OK | words 0.038 | lively 19.6 | 2.04s
+   line 4 P: vowels OK | words 0.043 | lively 14.6 | 4.5s
+   line 5 E: vowels OK | words 0.053 | lively 19.1 | 3.27s
+  $ fs_words.py FS-B33
+[FS-B33] voice verified (all lines pass the gate) in 23.1 min
