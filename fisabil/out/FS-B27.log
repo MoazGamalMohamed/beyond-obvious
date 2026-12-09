@@ -572,3 +572,50 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ارفع كبير سهل والصغير سهل
       phones: ø r f a k ɨ b iː r s ɛ h l uː s ʊ r ɔ j ɔ r s a h n
 TOTAL dur 17.5 s | lines with vowel issues: 1 | worst whisper 0.174
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15390.41it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13769.46it/s]
+[1] E/Mariam: ارفع ده… سهل. وده… سهل.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42569.54it/s]
+     take 1: bad=1 [('سَهْل', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=18.7
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=23.6
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: اِرْفَع دَه، سَهْل. وِدَه، سهل.
+      heard: ارفع ده سهل وده سهل
+      phones: i r f a d a s a h l w i d a s a l
+TOTAL dur 17.29 s | lines with vowel issues: 0 | worst whisper 0.15
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35932.77it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حط@0.00 | إيدك@0.25 | على@0.51 | الترابيزة@0.65 | واطوي@1.19 | الوسطاني@1.65 | تحت.@2.07
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ارفع@0.00 | ده@0.38 | سهل.@0.66 | وده@1.21 | سهل.@1.59
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | وبعدين@0.00 | ارفع@0.42 | البنصر@0.76 | مش@1.30 | راضي@1.50 | يتحرك!@1.76
+l3 cut 0.19s flow=live nbad=0 pauses=0 | عشان@0.00 | أوتار@0.42 | البنصر@0.82 | والوسطاني@1.24 | مربوطين@1.84 | ببعض@2.48 | من@3.00 | تحت@3.25 | الجلد.@3.57
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | الوسطاني@0.62 | ينزل@1.12 | البنصر@1.60 | بينزل@2.26 | معاه!@2.72
+l5 cut 0.00s flow=live nbad=1 pauses=0 | يعني@0.00 | صباعي@0.24 | متكتف؟@0.54 | لازم@1.18 | أحرره@1.46 | حالًا!@1.92
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15251.84it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12824.01it/s]
+[5] E/Mariam: يعني صباعي متكتف؟ لازم أحرره حالًا!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35081.47it/s]
+     take 1: bad=1 [('مِتْكَتِّف', ['interdental th/dh (not Egyptian)'])] whisper=0.032 unheard=[] lively=14.2
+     take 2: bad=1 [('voice', ["voice drift 0.15-0.92 s at 134 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.125 unheard=[] lively=16.5
+     take 3: bad=2 [('مِتْكَتِّف', ['I->U (unclear)', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('لَازِم', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=26.7
+     take 4: bad=1 [('مِتْكَتِّف', ['dropped I'])] whisper=0.314 unheard=['صباعي', 'متكتف'] lively=13.5
+     take 5: bad=2 [('صُبَاعِي', ['dropped U']), ('أَحَرَّرُه', ['dropped A*'])] whisper=0.210 unheard=['صباعي'] lively=25.0
+     take 6: bad=1 [('مِتْكَتِّف', ['I->A (unclear)'])] whisper=0.210 unheard=['صباعي'] lively=25.1
+     take 7: bad=0 [] whisper=0.032 unheard=[] lively=16.6
+     take 8: bad=0 [] whisper=0.032 unheard=[] lively=26.5
+   => BEST bad=0 [] whisper=0.032 (8 takes)
+      say: يَعْنِي صُبَاعِي مِتْكَتِّف؟ لازم أَحَرَّرُه حالا!
+      heard: يعني صباي متكتف لازم أحرره حالا
+      phones: j a n iː s u b a n i d ɡ ɛ t i f l e z m a x a r r ɔ r oː h eː l a n
+TOTAL dur 17.12 s | lines with vowel issues: 0 | worst whisper 0.15
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28917.77it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | حط@0.00 | إيدك@0.25 | على@0.51 | الترابيزة@0.65 | واطوي@1.19 | الوسطاني@1.65 | تحت.@2.07
+l1 cut 0.00s flow=live nbad=0 pauses=0 | ارفع@0.00 | ده@0.38 | سهل.@0.66 | وده@1.21 | سهل.@1.59
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | وبعدين@0.00 | ارفع@0.42 | البنصر@0.76 | مش@1.30 | راضي@1.50 | يتحرك!@1.76
+l3 cut 0.19s flow=live nbad=0 pauses=0 | عشان@0.00 | أوتار@0.42 | البنصر@0.82 | والوسطاني@1.24 | مربوطين@1.84 | ببعض@2.48 | من@3.00 | تحت@3.25 | الجلد.@3.57
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | ولما@0.00 | الوسطاني@0.62 | ينزل@1.12 | البنصر@1.60 | بينزل@2.26 | معاه!@2.72
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | صباعي@0.26 | متكتف؟@0.54 | لازم@1.13 | أحرره@1.45 | حالًا!@1.83
+[FS/FS-B27] 19.75s 1185 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B27/FS-B27.mp4

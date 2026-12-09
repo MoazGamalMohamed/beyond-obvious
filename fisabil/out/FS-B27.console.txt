@@ -4,32 +4,27 @@
   [FS-B27] line 4: slip-prone word 'البنصر' (failed 94% of 54 takes) - consider rewording
   [FS-B27] line 4: slip-prone word 'معاه' (failed 87% of 60 takes) - consider rewording
 [FS-B27] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37732.81it/s]
-   rescore line 4 words: 0.21 -> 0.103
-   line 4: not heard ['يتطوي']
-[FS-B27] re-voicing only lines [0, 1, 4]
-  $ fisabil_vo.py FS-B27 8 0,1,4
-   line 0 E: vowels OK | words 0.15 | lively 19.2 | 2.8s
-   line 1 E: vowels [[1, 'الكِبِير', ['article il- not said (ال dropped)']], [3, 'وِالصُّغَيَّر', ['dropped A*', 'said light (1.19 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 18.2 | 2.12s
-   line 2 E: vowels OK | words 0.0 | lively 21.4 | 2.28s
-   line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.7s
-   line 4 P: vowels [[5, 'مَعَاه', ['dropped A']]] | words 0.028 | lively 15.7 | 3.36s
-   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
-[FS-B27] lines [1, 4] not clean yet -> another round
-  $ fisabil_vo.py FS-B27 8 1,4
-   line 0 E: vowels OK | words 0.15 | lively 19.2 | 2.8s
-   line 1 E: vowels [[1, 'الكِبِير', ['article il- not said (ال dropped)']], [3, 'وِالصُّغَيَّر', ['dropped U', 'dropped A*']]] | words 0.174 | lively 27.0 | 2.08s
-   line 2 E: vowels OK | words 0.0 | lively 21.4 | 2.28s
-   line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.7s
-   line 4 P: vowels OK | words 0.028 | lively 14.5 | 3.35s
-   line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
-[FS-B27] lines [1] not clean yet -> another round
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 57350.60it/s]
+[FS-B27] re-voicing only lines [1]
   $ fisabil_vo.py FS-B27 8 1
    line 0 E: vowels OK | words 0.15 | lively 19.2 | 2.8s
-   line 1 E: vowels [[1, 'الكِبِير', ['article il- not said (ال dropped)']]] | words 0.174 | lively 17.6 | 2.09s
+   line 1 E: vowels OK | words 0.0 | lively 23.6 | 1.88s
    line 2 E: vowels OK | words 0.0 | lively 21.4 | 2.28s
    line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.7s
    line 4 P: vowels OK | words 0.028 | lively 14.5 | 3.35s
    line 5 E: vowels OK | words 0.0 | lively 22.5 | 2.28s
-[FS-B27] lines [1] not clean yet -> stop
-[FS-B27] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B27 fix
+  $ fs_words.py FS-B27
+[FS-B27] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B27 8 5
+   line 0 E: vowels OK | words 0.15 | lively 19.2 | 2.68s
+   line 1 E: vowels OK | words 0.0 | lively 23.6 | 2.15s
+   line 2 E: vowels OK | words 0.0 | lively 21.4 | 2.36s
+   line 3 P: vowels OK | words 0.019 | lively 13.5 | 4.3s
+   line 4 P: vowels OK | words 0.028 | lively 14.5 | 3.35s
+   line 5 E: vowels OK | words 0.032 | lively 26.5 | 2.28s
+  $ fs_words.py FS-B27
+  $ fs_story.py FS-B27 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B27/FS-B27.mp4
+  $ fs_story.py FS-B27 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B27/cover.png
+  $ fs_story.py FS-B27 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B27/qa_sheet.png
+[FS-B27] QA: 19.8s, -14.3 LUFS
+[FS-B27] done in 22.6 min
