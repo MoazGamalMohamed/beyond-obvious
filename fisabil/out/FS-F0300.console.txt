@@ -1,0 +1,30 @@
+  [FS-F0300] line 0: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
+  [FS-F0300] line 4: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
+  [FS-F0300] line 5: slip-prone word 'طلعت' (failed 100% of 36 takes) - consider rewording
+  [FS-F0300] line 5: slip-prone word 'لحد' (failed 86% of 88 takes) - consider rewording
+[FS-F0300] check OK (6 lines)
+  $ fisabil_vo.py FS-F0300 8
+   line 0 E: vowels [[2, 'إِنِّنَا', ['dropped I']]] | words 0.086 | lively 12.5 | 3.06s
+   line 1 P: vowels [[4, 'اللِّي', ['article il- not said (ال dropped)']], [6, 'مِصَدَّقَاهَا', ['I->A (unclear)']]] | words 0.0 | lively 14.6 | 4.0s
+   line 2 E: vowels [[1, 'دَه', ['interdental th/dh (not Egyptian)', 'dropped A']], [5, 'فِيلْم', ['dropped I']]] | words 0.12 | lively 24.3 | 2.01s
+   line 3 P: vowels OK | words 0.0 | lively 15.3 | 3.44s
+   line 4 P: vowels OK | words 0.107 | lively 15.4 | 2.4s
+   line 5 E: vowels [[1, 'بَسّ', ['dropped A']], [-1, 'voice', ["voice drift 0.15-0.37 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.21 | lively 26.4 | 2.84s
+[FS-F0300] lines [0, 1, 2, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-F0300 8 0,1,2,5
+   line 0 E: vowels [[1, 'عَارْفَة', ['dropped A*']]] | words 0.086 | lively 14.7 | 3.05s
+   line 1 P: vowels [[6, 'مِصَدَّقَاهَا', ['I->U (unclear)']]] | words 0.0 | lively 16.9 | 3.76s
+   line 2 E: vowels OK | words 0.0 | lively 25.4 | 2.04s
+   line 3 P: vowels OK | words 0.0 | lively 15.3 | 3.44s
+   line 4 P: vowels OK | words 0.107 | lively 15.4 | 2.4s
+   line 5 E: vowels OK | words 0.21 | lively 30.7 | 2.84s
+[FS-F0300] lines [0, 1, 5] not clean yet -> another round
+  $ fisabil_vo.py FS-F0300 8 0,1,5
+   line 0 E: vowels OK | words 0.086 | lively 12.5 | 3.06s
+   line 1 P: vowels [[3, 'الحَاجَات', ['article il- not said (ال dropped)']], [6, 'مِصَدَّقَاهَا', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.023 | lively 16.9 | 3.84s
+   line 2 E: vowels OK | words 0.0 | lively 25.4 | 2.04s
+   line 3 P: vowels OK | words 0.0 | lively 15.3 | 3.44s
+   line 4 P: vowels OK | words 0.107 | lively 15.4 | 2.4s
+   line 5 E: vowels [[-1, 'voice', ["voice drift 0.16-0.47 s at 104 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.21 | lively 28.1 | 2.84s
+[FS-F0300] lines [1, 5] not clean yet -> stop
+[FS-F0300] lines [1, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0300 fix
