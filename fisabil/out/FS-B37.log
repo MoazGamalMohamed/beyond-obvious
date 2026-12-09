@@ -176,3 +176,30 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: البرد لمس سقف البق فالعروق اتقفلت واتفتحت بسرعة
       phones: ɛ l b a r d ə l ɛ m a s s ɛ f a l b a f a l oː r uː ɪ t ɛ f l ɪ t y t f ɛ t a h ɛ t b u s oː r a
 TOTAL dur 16.76 s | lines with vowel issues: 1 | worst whisper 0.059
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7657.32it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7325.89it/s]
+[1] P/Mohammed: البرد لمس سقف بُقِك… فالعروق اتقفلت واتفتحت مرة واحدة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40921.92it/s]
+     take 1: bad=1 [('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.3
+     take 2: bad=1 [('بُقِّك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.2
+     take 3: bad=3 [('بُقِّك', ['I->A (unclear)']), ('اِتْقَفَلِت', ['A->I']), ('وِاتْفَتَحِت', ['dropped A'])] whisper=0.000 unheard=[] lively=20.1
+     take 4: bad=1 [('اِتْقَفَلِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=18.1
+     take 5: bad=2 [('فَالعُرُوق', ['extra vowel A']), ('وِاتْفَتَحِت', ['dropped A', 'I->A (unclear)', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.041 unheard=[] lively=15.8
+     take 6: bad=0 [] whisper=0.210 unheard=['واحده'] lively=18.4
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=15.6
+     take 8: bad=2 [('بُقِّك', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)']), ('وِاتْفَتَحِت', ['dropped A'])] whisper=0.102 unheard=[] lively=21.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: البَرْد لَمَس سَقْف بُقِّك، فالعروق اتقفلت وِاتْفَتَحِت مَرَّة واحدة.
+      heard: البرد لمس سقف بقك فالعروق اتقفلت واتفتحت مرة واحدة
+      phones: i l b ɔ r d ə l ɛ m a s s ɛ f a b uː ɪ k f a l ɔ r uː i t ɛ f ɛ l ɪ t uː i t f ɛ t a h ɛ t m a r r ɔ a ħ d
+TOTAL dur 17.08 s | lines with vowel issues: 0 | worst whisper 0.059
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23666.36it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | آه@0.00 | يا@0.00 | دماغي!@0.28 | الآيس@1.10 | كريم@1.40 | ده@1.64 | كان@1.74 | غلطة!@1.84
+l1 cut 0.32s flow=live nbad=0 pauses=0 | البرد@0.00 | لمس@0.41 | سقف@0.73 | بُقِك@1.03 | فالعروق@1.43 | اتقفلت@2.05 | واتفتحت@2.55 | مرة@3.03 | واحدة.@3.37
+l2 cut 0.26s flow=live nbad=0 pauses=0 | والمخ@0.00 | بيفهمها@0.37 | غلط@0.89 | كأنه@1.27 | وجع@1.81 | في@2.03 | الدماغ.@2.15
+l3 cut 0.23s flow=live nbad=0 pauses=0 | طب@0.00 | أعمل@0.32 | إيه؟@0.42 | مش@0.80 | قادرة!@1.06
+l4 cut 0.12s flow=live nbad=0 pauses=0 | حطي@0.00 | لسانِك@0.32 | على@0.68 | سقف@0.80 | بُقِك@1.08 | هيدفيه@1.44 | بسرعة.@2.06
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يا@0.00 | سلام!@0.20 | الوجع@0.72 | راح@1.04 | هات@1.30 | الآيس@1.60 | كريم@1.86 | بقى!@2.06
+[FS/FS-B37] 18.40s 1104 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B37/FS-B37.mp4
