@@ -3,18 +3,55 @@
   [FS-B38] line 5: slip-prone word 'والقمر' (failed 67% of 72 takes) - consider rewording
   [FS-B38] line 5: slip-prone word 'بيضحك' (failed 69% of 36 takes) - consider rewording
 [FS-B38] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22387.93it/s]
-[FS-B38] re-voicing only lines [0]
-  $ fisabil_vo.py FS-B38 8 0
-   line 0 E: vowels OK | words 0.033 | lively 23.4 | 2.16s
-   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.73s
-   line 2 P: vowels OK | words 0.08 | lively 16.8 | 4.26s
-   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.16s
-   line 4 P: vowels OK | words 0.027 | lively 13.5 | 3.13s
-   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.2s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27321.52it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21916.14it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 2: 0 -> 1 [('بِتِنْقِز', ['q not said (moaz: بتنقذ = bitinqiz)'])]
+[FS-B38] re-voicing only lines [0, 2]
+  $ fisabil_vo.py FS-B38 8 0,2
+   line 0 E: vowels OK | words 0.032 | lively 21.1 | 2.14s
+   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.46s
+   line 2 P: vowels [[5, 'بِتِنْقِز', ['dropped I', 'I->A (unclear)', 'extra vowel O']]] | words 0.021 | lively 13.5 | 4.24s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.03s
+   line 4 P: vowels OK | words 0.027 | lively 13.5 | 2.93s
+   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.29s
+[FS-B38] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B38 8 2
+   line 0 E: vowels OK | words 0.032 | lively 21.1 | 2.14s
+   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.46s
+   line 2 P: vowels OK | words 0.0 | lively 15.7 | 4.24s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.03s
+   line 4 P: vowels OK | words 0.027 | lively 13.5 | 2.93s
+   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.29s
+  $ fs_words.py FS-B38
+[FS-B38] lines [2] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B38 8 2
+   line 0 E: vowels OK | words 0.032 | lively 21.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.46s
+   line 2 P: vowels [[2, 'الوُشُوش', ['U->A (unclear)']], [7, 'أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.0 | lively 14.3 | 4.2s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.03s
+   line 4 P: vowels OK | words 0.027 | lively 13.5 | 2.93s
+   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.29s
+[FS-B38] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B38 8 2
+   line 0 E: vowels OK | words 0.032 | lively 21.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.46s
+   line 2 P: vowels [[5, 'بِتِنْقِز', ['dropped I']]] | words 0.021 | lively 16.1 | 4.25s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.03s
+   line 4 P: vowels OK | words 0.027 | lively 13.5 | 2.93s
+   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.29s
+[FS-B38] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B38 8 2
+   line 0 E: vowels OK | words 0.032 | lively 21.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.5 | 3.46s
+   line 2 P: vowels OK | words 0.021 | lively 17.7 | 4.2s
+   line 3 E: vowels OK | words 0.0 | lively 17.3 | 2.03s
+   line 4 P: vowels OK | words 0.027 | lively 13.5 | 2.93s
+   line 5 E: vowels OK | words 0.031 | lively 20.8 | 2.29s
   $ fs_words.py FS-B38
   $ fs_story.py FS-B38 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/FS-B38.mp4
   $ fs_story.py FS-B38 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/cover.png
   $ fs_story.py FS-B38 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/qa_sheet.png
-[FS-B38] QA: 19.2s, -14.5 LUFS
-[FS-B38] done in 22.2 min
+[FS-B38] QA: 19.4s, -14.5 LUFS
+[FS-B38] done in 101.5 min

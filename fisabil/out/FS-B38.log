@@ -338,3 +338,141 @@ l4 cut 0.00s flow=gentle nbad=0 pauses=0 | حتى@0.00 | البيبي@0.39 | ب�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | والقمر؟@0.18 | أنا@0.83 | شايفة@1.09 | فيه@1.35 | وش@1.51 | بيضحك!@1.65
 [FS/FS-B38] 19.17s 1150 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/FS-B38.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6716.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6047.49it/s]
+[0] E/Mariam: الحيطة دي ليها وش… وشكلها مخضوضة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14775.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31511.18it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.032 unheard=[] lively=21.1
+     take 2: bad=1 [('الحِيطَة', ['article il- not said (ال dropped)'])] whisper=0.129 unheard=[] lively=23.9
+     take 3: bad=0 [] whisper=0.032 unheard=[] lively=17.3
+   => BEST bad=0 [] whisper=0.032 (3 takes)
+      say: الحِيطَة دِي لِيهَا وِشّ، وِشَكْلَهَا مَخْضُوضَة!
+      heard: الحيطة دي لها وش وشكلها مخضوضة
+      phones: e l ħ e t a d i l i h e w i s u s a k l aː m a x d u d a
+[2] P/Mohammed: عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا.
+     take 1: bad=2 [('بِتِنْقِز', ['dropped I', 'I->Y (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=1 [('بِتِنْقِز', ['dropped I', 'I->A (unclear)', 'extra vowel O'])] whisper=0.021 unheard=[] lively=13.5
+     take 3: bad=2 [('بِتِنْقِز', ['dropped I']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=15.7
+     take 4: bad=2 [('بِتِنْقِز', ['I->O (unclear)', 'I->A (unclear)', 'extra vowel A']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=13.4
+     take 5: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'I->U (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.6
+     take 6: bad=4 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['I->O (unclear)', 'extra vowel O']), ('حَيَات', ['dropped A']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=13.9
+     take 7: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['I->A (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=34.2
+     take 8: bad=4 [('الوُشُوش', ['extra vowel A']), ('بِسُرْعَة', ['I->U (unclear)']), ('حَيَات', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=13.1
+   => BEST bad=1 [(5, 'بِتِنْقِز', ['dropped I', 'I->A (unclear)', 'extra vowel O'])] whisper=0.021 (8 takes)  <-- CHECK
+      say: عَشَان مَعْرِفِت الوُشُوش بِسُرْعَة، كَانِت بتنقز حَيَات أجدادنا.
+      heard: عشان معرفة الوشوش بسرعة كانت بتنقص حياة أجدادنا
+      phones: a ʃ e n m aː r i f i t i l uː ʃ uː ʃ b e s oː r a k ɛ n ɪ b y t n o q a s h a j ɛ t e ɡ d ɛ d n e
+TOTAL dur 17.09 s | lines with vowel issues: 1 | worst whisper 0.032
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6220.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6092.47it/s]
+[2] P/Mohammed: عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22862.53it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21776.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+     take 2: bad=2 [('بِتِنْقِز', ['dropped I']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=16.1
+     take 3: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'I->A (unclear)', 'extra vowel O']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=14.3
+     take 4: bad=2 [('بِسُرْعَة', ['I->U (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=17.2
+     take 5: bad=4 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'I->A (unclear)']), ('حَيَات', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=16.7
+     take 6: bad=3 [('الوُشُوش', ['U->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I'])] whisper=0.000 unheard=[] lively=19.9
+     take 7: bad=4 [('الوُشُوش', ['extra vowel A']), ('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'I->A (unclear)', 'extra vowel O']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=16.5
+     take 8: bad=1 [('بِسُرْعَة', ['I->U (unclear)'])] whisper=0.021 unheard=[] lively=15.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: عَشَان مَعْرِفِت الوُشُوش بِسُرْعَة، كَانِت بِتِنْقِز حَيَات أَجْدَادْنَا.
+      heard: عشان معرفة الوشوش بسرعة كانت بتنقذ حياة أجدادنا
+      phones: a ʃ e n m aː r i f i t e l uː ʃ uː ʃ b y s oː r a k ɛ n ɪ k b y t e m q e z h a j ɛ t ɛ ɡ d ɛ d n
+TOTAL dur 17.09 s | lines with vowel issues: 0 | worst whisper 0.032
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30842.08it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22891.01it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | الحيطة@0.00 | دي@0.44 | ليها@0.56 | وش@0.72 | وشكلها@1.06 | مخضوضة!@1.44
+l1 cut 0.08s flow=tight nbad=0 pauses=0 | المخ@0.00 | بيدور@0.35 | على@0.81 | الوشوش@1.01 | في@1.51 | كل@1.65 | حتة@1.89 | حتى@2.31 | في@2.73 | البريزة!@2.83
+l2 cut 0.00s flow=edges nbad=0 pauses=1 | عشان@0.00 | معرفة@0.39 | الوشوش@0.83 | بسرعة@1.23 | كانت@1.69 | بتنقذ@2.37 | حياة@2.97 | أجدادنا.@3.35
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.30 | الشنطة@0.50 | دي@0.92 | شكلها@1.08 | زعلانة؟@1.42
+l4 cut 0.00s flow=gentle nbad=0 pauses=0 | حتى@0.00 | البيبي@0.37 | بيبص@0.81 | للوش@1.53 | قبل@1.87 | أي@2.11 | حاجة@2.19 | تانية.@2.43
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | والقمر؟@0.18 | أنا@0.83 | شايفة@1.09 | فيه@1.35 | وش@1.51 | بيضحك!@1.65
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6875.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6049.19it/s]
+[2] P/Mohammed: عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23836.70it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32853.88it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'I->U (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=4 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['I->U (unclear)', 'I->A (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('voice', ['third voice at 3.25 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.79)'])] whisper=0.021 unheard=[] lively=13.0
+     take 3: bad=3 [('الوُشُوش', ['U->A (unclear)']), ('بِتِنْقِز', ['I->O (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=21.7
+     take 4: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'I->A (unclear)', 'extra vowel A']), ('voice', ["third voice at 2.75 s: not Mohammed's voice (0.65 to the locked print)"])] whisper=0.000 unheard=[] lively=16.4
+     take 5: bad=4 [('مَعْرِفِت', ['I->O (unclear)']), ('الوُشُوش', ['U->A (unclear)', 'article l not said (ال dropped)']), ('بِتِنْقِز', ['I->Y (unclear)', 'I->A (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.2
+     take 6: bad=5 [('الوُشُوش', ['extra vowel A']), ('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'q not said (moaz: بتنقذ = bitinqiz)', 'dropped I']), ('حَيَات', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=15.8
+     take 7: bad=4 [('الوُشُوش', ['U->A (unclear)']), ('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['dropped I', 'I->A (unclear)', 'extra vowel O']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=16.3
+     take 8: bad=2 [('الوُشُوش', ['U->A (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=2 [(2, 'الوُشُوش', ['U->A (unclear)']), (7, 'أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: عشان معرفت الوشوش بسرعة، كَانِت بِتِنْقِز حَيَات أجدادنا.
+      heard: عشان معرفة الوشوش بسرعة كانت بتنقذ حياة أجدادنا
+      phones: a ʃ a n m a r ɪ f t ɪ l w a ʃ uː ʒ b ə s oː r a k ɛ n ɪ d b y t ə n q ə z h a j ɛ t ɛ ɡ d ɛ d n
+TOTAL dur 16.97 s | lines with vowel issues: 1 | worst whisper 0.032
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7068.19it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5878.62it/s]
+[2] P/Mohammed: عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31486.43it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31820.34it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بِتِنْقِز', ['dropped I', 'I->U (unclear)'])] whisper=0.021 unheard=[] lively=14.4
+     take 2: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['I->U (unclear)', 'dropped I', 'I->U (unclear)', 'extra vowel O']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=17.2
+     take 3: bad=3 [('الوُشُوش', ['U->A (unclear)']), ('بِتِنْقِز', ['q not said (moaz: بتنقذ = bitinqiz)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=14.0
+     take 4: bad=1 [('بِتِنْقِز', ['I->U (unclear)', 'I->A (unclear)', 'I->A (unclear)'])] whisper=0.021 unheard=[] lively=13.6
+     take 5: bad=1 [('بِتِنْقِز', ['dropped I'])] whisper=0.021 unheard=[] lively=16.1
+     take 6: bad=2 [('بِتِنْقِز', ['I->O (unclear)']), ('voice', ['third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.81)'])] whisper=0.021 unheard=[] lively=14.0
+     take 7: bad=1 [('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=15.4
+     take 8: bad=3 [('بِسُرْعَة', ['I->U (unclear)']), ('بِتِنْقِز', ['q not said (moaz: بتنقذ = bitinqiz)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.021 unheard=[] lively=15.8
+   => BEST bad=1 [(5, 'بِتِنْقِز', ['dropped I'])] whisper=0.021 (8 takes)  <-- CHECK
+      say: عَشَان معرفت الوُشُوش بِسُرْعَة، كَانِت بِتِنْقِز حيات أَجْدَادْنَا.
+      heard: عشان معرفة الوشوش بسرعة كانت بتنقص حياة أجدادنا
+      phones: a ʃ ɛ n m a r ɪ f t i l uː uː ʃ uː ʃ b ə s oː r a k ɛ n ɪ d b i t y n q ə s h a j ɛ t ɛ ɡ d ɛ d n
+TOTAL dur 17.02 s | lines with vowel issues: 1 | worst whisper 0.032
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7661.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6072.86it/s]
+[2] P/Mohammed: عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31385.85it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32547.18it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('بِتِنْقِز', ['dropped I', 'I->U (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=15.3
+     take 2: bad=2 [('بِتِنْقِز', ['I->U (unclear)', 'I->A (unclear)', 'I->Y (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=17.2
+     take 3: bad=1 [('بِتِنْقِز', ['dropped I'])] whisper=0.000 unheard=[] lively=28.9
+     take 4: bad=2 [('بِتِنْقِز', ['I->A (unclear)']), ('أَجْدَادْنَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=19.3
+     take 5: bad=3 [('بِتِنْقِز', ['I->A (unclear)']), ('حَيَات', ['dropped A']), ('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.85)'])] whisper=0.021 unheard=[] lively=15.6
+     take 6: bad=1 [('بِتِنْقِز', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.0
+     take 7: bad=1 [('بِتِنْقِز', ['dropped I', 'dropped I', 'extra vowel A'])] whisper=0.021 unheard=[] lively=16.3
+     take 8: bad=0 [] whisper=0.021 unheard=[] lively=17.7
+   => BEST bad=0 [] whisper=0.021 (8 takes)
+      say: عشان مَعْرِفِت الوُشُوش بِسُرْعَة، كَانِت بِتِنْقِز حيات أَجْدَادْنَا.
+      heard: عشان معرفة الوشوش بسرعة كانت بتنقص حياة أجدادنا
+      phones: a ʃ a n m a r ə f ɪ t ɪ l uː ʃ uː ʃ b ə s oː r a k ɛ ə n ɪ t b ɪ t ɪ n q ə s h aɪ ə t ɛ ɡ d ɛ d n ə
+TOTAL dur 16.97 s | lines with vowel issues: 0 | worst whisper 0.032
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17726.59it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19486.92it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | الحيطة@0.00 | دي@0.44 | ليها@0.56 | وش@0.72 | وشكلها@1.06 | مخضوضة!@1.44
+l1 cut 0.08s flow=tight nbad=0 pauses=0 | المخ@0.00 | بيدور@0.35 | على@0.81 | الوشوش@1.01 | في@1.51 | كل@1.65 | حتة@1.89 | حتى@2.31 | في@2.73 | البريزة!@2.83
+l2 cut 0.07s flow=tight nbad=0 pauses=0 | عشان@0.00 | معرفة@0.30 | الوشوش@0.74 | بسرعة@1.18 | كانت@1.64 | بتنقذ@2.30 | حياة@2.97 | أجدادنا.@3.33
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.30 | الشنطة@0.50 | دي@0.92 | شكلها@1.08 | زعلانة؟@1.42
+l4 cut 0.00s flow=gentle nbad=0 pauses=0 | حتى@0.00 | البيبي@0.37 | بيبص@0.81 | للوش@1.53 | قبل@1.87 | أي@2.11 | حاجة@2.19 | تانية.@2.43
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | والقمر؟@0.18 | أنا@0.83 | شايفة@1.09 | فيه@1.35 | وش@1.51 | بيضحك!@1.65
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 29098.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B38] 19.37s 1162 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B38/FS-B38.mp4
