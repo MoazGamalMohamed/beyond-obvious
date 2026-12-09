@@ -72,3 +72,24 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: الصرصار ممكن يعيش سبع أيام من غير رأسه
       phones: s t uː r s o r m ʊ m k i n j e h eː ʃ s a b a e j ø m i n v iː r r o s ʊ
 TOTAL dur 5.88 s | lines with vowel issues: 1 | worst whisper 0.0
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13775.63it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13283.40it/s]
+[0] P/Mohammed: ده الصرصار ممكن يعيش سبع أيام من غير راسه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44694.27it/s]
+     take 1: bad=1 [('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=11.5
+     take 2: bad=1 [('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 3: bad=2 [('مُمْكِن', ['extra vowel U where the script has a sukun']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.8
+     take 4: bad=2 [('دَه', ['dropped A']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.1
+     take 5: bad=2 [('دَه', ['dropped A']), ('يِعِيش', ['I->A (unclear)'])] whisper=0.125 unheard=[] lively=10.1
+     take 6: bad=1 [('يِعِيش', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=10.9
+     take 7: bad=2 [('يِعِيش', ['I->A (unclear)']), ('رَاسُه', ['dropped U'])] whisper=0.000 unheard=[] lively=11.1
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=11.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: دَه الصرصار ممكن يِعِيش سَبَع أَيَّام مِن غير راسه!
+      heard: ده الصرصار ممكن يعيش سبع أيام من غير راسه
+      phones: d a s ɔ r s ɔ r m ʊ ŋ k ə ɲ iː ʃ s a b a a j e m ɪ n r i r r oː s ʊ
+TOTAL dur 5.67 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42219.86it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | ده@0.00 | الصرصار@0.22 | ممكن@0.56 | يعيش@0.80 | سبع@1.22 | أيام@1.66 | من@2.04 | غير@2.22 | راسه!@2.52
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | من@0.00 | غير@0.14 | راسه؟!@0.32 | ده@0.82 | أنا@1.20 | من@1.28 | غير@1.42 | موبايلي@1.60 | هموت!@1.92
