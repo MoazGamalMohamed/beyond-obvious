@@ -146,6 +146,61 @@ def mix(dia_clips, sfx_clips, bed, total, path="mix.wav"):
 
 
 # ------------------------------------------------------------------ encode
+def lufs(path):
+    """Integrated loudness (EBU R128) of an audio/video file, via ffmpeg's ebur128."""
+    import re
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", path, "-vn", "-af", "ebur128",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.search(r"I:\s+(-?[\d.]+) LUFS", r[r.rfind("Summary:"):])
+    return float(m.group(1)) if m else None
+
+
+def limit(x, ceil_db=-2.5, win=0.020, sr=SR):
+    """Transparent look-ahead peak limiter: gain never above what keeps |x| <= ceiling,
+    with symmetric ~win ramps (hold-min then moving average, both centred, at 1 ms
+    resolution), so short speech peaks are caught without clicks or pumping."""
+    L = 10 ** (ceil_db / 20)
+    h = max(1, int(0.001 * sr)); m = -(-len(x) // h)
+    xp = np.zeros(m * h, np.float32); xp[:len(x)] = np.abs(x)
+    pk = xp.reshape(m, h).max(axis=1)
+    r = np.minimum(1.0, L / np.maximum(pk, 1e-9))
+    if r.min() >= 1.0:
+        return x
+    k = max(1, int(win / 0.001))
+    from numpy.lib.stride_tricks import sliding_window_view as swv
+    rp = np.pad(r, (k + 1, k + 1), constant_values=1.0)
+    g1 = swv(rp, 2 * k + 3).min(axis=1)                       # hold-min, +-(k+1) frames
+    c = np.concatenate([[0.0], np.cumsum(np.pad(g1, (k, k), constant_values=1.0))])
+    g = (c[2 * k + 1:] - c[:-2 * k - 1]) / (2 * k + 1)          # centred mean, +-k frames
+    g = np.minimum(g[:m], r)                                   # hard guarantee per frame
+    gs = np.repeat(g, h)[:len(x)]
+    # smooth the 1 ms steps; the hard clip below only catches tiny residual overs
+    kk = h
+    cc = np.concatenate([[0.0], np.cumsum(np.pad(gs, (kk, kk), mode="edge"))])
+    sm = (cc[2 * kk + 1:] - cc[:-2 * kk - 1]) / (2 * kk + 1)
+    gs = sm[:len(x)]
+    out = x * gs
+    over = np.abs(out) > L
+    if np.any(over):
+        out[over] = np.sign(out[over]) * L
+    return out.astype(np.float32)
+
+
+def master(wav, target=-14.0, ceil_db=-2.5):
+    """Gain to the target loudness, then peak-limit to ceil_db (sample peak; leaves
+    ~1 dB for AAC/inter-sample overshoot under the -1 dBTP delivery spec)."""
+    x, sr = sf.read(wav, dtype="float32")
+    out = os.path.splitext(wav)[0] + "_master.wav"
+    for _ in range(3):
+        sf.write(out, x, sr, subtype="FLOAT")
+        i = lufs(out)
+        if i is None or abs(i - target) < 0.15:
+            break
+        x = limit(x * 10 ** ((target - i) / 20), ceil_db, sr=sr)
+    sf.write(out, x, sr, subtype="FLOAT")
+    return out
+
+
 def encode(frames_iter, wav, out_mp4, w=W, h=H, fps=FPS):
     """Pipe raw BGRA frames to ffmpeg; H.264 High + yuv420p, AAC, -14 LUFS."""
     crf = os.environ.get("LF_CRF", "19")
@@ -160,18 +215,12 @@ def encode(frames_iter, wav, out_mp4, w=W, h=H, fps=FPS):
         p.stdin.write(fr)
     p.stdin.close()
     assert p.wait() == 0, "video encode failed"
-    # two-pass EBU R128 loudness to -14 LUFS (YouTube reference), linear (no pumping)
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af",
-                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                       capture_output=True, text=True).stderr
-    try:
-        m = json.loads(r[r.rindex("{"): r.rindex("}") + 1])
-        af = ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
-              f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
-              f"measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample=48000")
-    except Exception:
-        af = "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", wav, "-af", af,
+    # -14 LUFS with a true-peak ceiling, done in numpy (master()) so it doesn't depend on
+    # the runner's ffmpeg version. Old path: ffmpeg loudnorm silently fell back to its
+    # DYNAMIC mode (gain riding + limiter) whenever linear gain would clip; ffmpeg 8 then
+    # overshot to +0.8 dBTP (render 48190040019, Dec 9 2026).
+    mwav = master(wav)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", mwav, "-af", "aresample=48000",
            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
            "-shortest", "-movflags", "+faststart", out_mp4]
     subprocess.run(cmd, check=True)

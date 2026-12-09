@@ -194,6 +194,23 @@ jobs:
             else python publish/audio_qa.py "$f"; fi
           done
 
+      # If the gate rejects the mix, keep the picture + the raw mix so the audio can be
+      # re-mastered and remuxed without re-rendering every frame.
+      - name: Keep rejected render for an audio-only fix
+        if: failure() && steps.q.outputs.mode != 'qa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: longform-${{ steps.q.outputs.topic }}-rejected
+          path: |
+            studio_longform/out/*.mp4
+            studio_longform/out/*.srt
+            studio_longform/out/mix.wav
+            studio_longform/out/*_upload.txt
+            studio_longform/out/*_thumb.png
+            studio_longform/out/*_CREDITS.txt
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Upload artifact
         if: steps.q.outputs.mode != 'qa'
         uses: actions/upload-artifact@v4
