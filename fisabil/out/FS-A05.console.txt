@@ -1,34 +1,14 @@
   [FS-A05] line 4: slip-prone word 'تشربي' (failed 75% of 24 takes) - consider rewording
-  [FS-A05] line 5: slip-prone word 'العطش' (failed 65% of 40 takes) - consider rewording
+  [FS-A05] line 4: slip-prone word 'كباية' (failed 150% of 24 takes) - consider rewording
+  [FS-A05] line 5: slip-prone word 'العطش' (failed 67% of 88 takes) - consider rewording
 [FS-A05] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25209.94it/s]
-[FS-A05] re-voicing only lines [1]
-  $ fisabil_vo.py FS-A05 8 1
-   line 0 E: vowels OK | words 0.029 | lively 16.3 | 2.46s
-   line 1 P: vowels [[4, 'مَيَّة', ['said light (1.12 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.062 | lively 19.1 | 1.87s
-   line 2 E: vowels OK | words 0.083 | lively 20.3 | 2.02s
-   line 3 P: vowels OK | words 0.0 | lively 15.5 | 4.14s
-   line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.76s
-   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.36s
-[FS-A05] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A05 8 1
-   line 0 E: vowels OK | words 0.029 | lively 16.3 | 2.46s
-   line 1 P: vowels [[3, 'مِش', ['dropped I']]] | words 0.0 | lively 13.8 | 1.91s
-   line 2 E: vowels OK | words 0.083 | lively 20.3 | 2.02s
-   line 3 P: vowels OK | words 0.0 | lively 15.5 | 4.14s
-   line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.76s
-   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.36s
-[FS-A05] lines [1] not clean yet -> another round
-  $ fisabil_vo.py FS-A05 8 1
-   line 0 E: vowels OK | words 0.029 | lively 16.3 | 2.46s
-   line 1 P: vowels OK | words 0.0 | lively 19.6 | 1.85s
-   line 2 E: vowels OK | words 0.083 | lively 20.3 | 2.02s
-   line 3 P: vowels OK | words 0.0 | lively 15.5 | 4.14s
-   line 4 P: vowels OK | words 0.031 | lively 14.6 | 2.76s
-   line 5 E: vowels OK | words 0.0 | lively 23.2 | 2.36s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18332.16it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12466.17it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
   $ fs_words.py FS-A05
   $ fs_story.py FS-A05 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/FS-A05.mp4
   $ fs_story.py FS-A05 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/cover.png
   $ fs_story.py FS-A05 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A05/qa_sheet.png
-[FS-A05] QA: 18.4s, -14.8 LUFS
-[FS-A05] done in 70.1 min
+[FS-A05] QA: 17.6s, -14.6 LUFS
+[FS-A05] done in 9.0 min
