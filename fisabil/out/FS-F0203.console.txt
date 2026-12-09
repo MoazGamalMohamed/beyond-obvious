@@ -1,0 +1,21 @@
+  [FS-F0203] line 7: slip-prone word 'أول' (failed 68% of 84 takes) - consider rewording
+  [FS-F0203] line 10: slip-prone word 'أول' (failed 68% of 84 takes) - consider rewording
+  [FS-F0203] line 12: slip-prone word 'أول' (failed 68% of 84 takes) - consider rewording
+[FS-F0203] check OK (14 lines)
+  $ fisabil_vo.py FS-F0203 8
+   line 0 E: vowels OK | words 0.033 | lively 16.9 | 2.12s
+   line 1 P: vowels OK | words 0.065 | lively 17.0 | 2.56s
+   line 2 P: vowels OK | words 0.0 | lively 14.2 | 3.81s
+   line 3 E: vowels OK | words 0.0 | lively 21.9 | 2.08s
+   line 4 P: vowels OK | words 0.069 | lively 13.1 | 2.57s
+   line 5 P: vowels OK | words 0.129 | lively 13.1 | 4.52s
+   line 6 P: vowels [[5, 'العَمِيق', ['article il- not said (ال dropped)']]] | words 0.0 | lively 13.6 | 2.32s
+   line 7 P: vowels [[5, 'صِحْيُوا', ['I->A (unclear)']]] | words 0.0 | lively 13.8 | 2.4s
+   line 8 E: vowels OK | words 0.107 | lively 27.6 | 2.08s
+   line 9 P: vowels [[4, 'جِهَاز', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.035 | lively 12.4 | 4.82s
+   line 10 P: vowels OK | words 0.0 | lively 15.4 | 3.9s
+   line 11 P: vowels [[2, 'بِيِفْضَل', ['dropped I', 'I->O (unclear)']]] | words 0.043 | lively 35.3 | 3.93s
+   line 12 E: vowels OK | words 0.237 | lively 17.6 | 2.48s
+   line 13 P: vowels [[1, 'الطُّيُور', ['dropped U']]] | words 0.026 | lively 17.0 | 3.39s
+[FS-F0203] lines [6, 7, 9, 11, 13] not clean yet -> another round
+  $ fisabil_vo.py FS-F0203 8 6,7,9,11,13
