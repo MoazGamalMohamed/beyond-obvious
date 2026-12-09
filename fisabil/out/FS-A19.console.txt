@@ -1,1 +1,30 @@
-[FS-A19] voiced on the Kaggle GPU (gpu_claims.json): this CPU job leaves it alone
+  [FS-A19] line 2: slip-prone word 'وبيبقى' (failed 68% of 22 takes) - consider rewording
+[FS-A19] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18314.42it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18082.12it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+  $ fs_words.py FS-A19
+[FS-A19] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A19 8 5
+   line 0 E: vowels OK | words 0.0 | lively 23.2 | 2.03s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.98s
+   line 3 P: vowels OK | words 0.024 | lively 15.5 | 3.25s
+   line 4 P: vowels OK | words 0.02 | lively 13.3 | 4.35s
+   line 5 E: vowels OK | words 0.0 | lively 22.2 | 2.28s
+  $ fs_words.py FS-A19
+[FS-A19] lines [5] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A19 8 5
+   line 0 E: vowels OK | words 0.0 | lively 23.2 | 2.03s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 2.87s
+   line 2 E: vowels OK | words 0.0 | lively 21.0 | 1.98s
+   line 3 P: vowels OK | words 0.024 | lively 15.5 | 3.25s
+   line 4 P: vowels OK | words 0.02 | lively 13.3 | 4.35s
+   line 5 E: vowels OK | words 0.0 | lively 20.8 | 2.28s
+  $ fs_words.py FS-A19
+  $ fs_story.py FS-A19 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A19/FS-A19.mp4
+  $ fs_story.py FS-A19 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A19/cover.png
+  $ fs_story.py FS-A19 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A19/qa_sheet.png
+[FS-A19] QA: 19.6s, -14.5 LUFS
+[FS-A19] done in 47.9 min
