@@ -1,24 +1,14 @@
 [FS-A31] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24316.14it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12770.09it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36590.78it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22968.77it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
-   rescore line 2: 0 -> 1 [('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.79)'])]
-[FS-A31] re-voicing only lines [2]
-  $ fisabil_vo.py FS-A31 8 2
-   line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.7s
-   line 1 P: vowels OK | words 0.0 | lively 16.3 | 2.11s
-   line 2 P: vowels OK | words 0.0 | lively 16.1 | 4.65s
-   line 3 E: vowels OK | words 0.0 | lively 19.4 | 2.96s
-   line 4 P: vowels OK | words 0.0 | lively 35.6 | 3.42s
-   line 5 E: vowels OK | words 0.0 | lively 20.5 | 2.1s
-  $ fs_words.py FS-A31
-[FS-A31] lines [3] fail on the shipped (trimmed) audio -> new takes
+[FS-A31] re-voicing only lines [3]
   $ fisabil_vo.py FS-A31 8 3
    line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.7s
    line 1 P: vowels OK | words 0.0 | lively 16.3 | 2.11s
    line 2 P: vowels OK | words 0.0 | lively 16.1 | 4.15s
-   line 3 E: vowels [[1, 'أَكْبَر', ['dropped A*']]] | words 0.024 | lively 20.2 | 2.8s
+   line 3 E: vowels [[1, 'أَطْوَل', ['extra vowel A']], [8, 'البِيت', ['extra vowel A']]] | words 0.024 | lively 20.4 | 2.8s
    line 4 P: vowels OK | words 0.0 | lively 35.6 | 3.42s
    line 5 E: vowels OK | words 0.0 | lively 20.5 | 2.1s
 [FS-A31] lines [3] not clean yet -> another round
@@ -26,7 +16,15 @@
    line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.7s
    line 1 P: vowels OK | words 0.0 | lively 16.3 | 2.11s
    line 2 P: vowels OK | words 0.0 | lively 16.1 | 4.15s
-   line 3 E: vowels OK | words 0.024 | lively 14.6 | 2.8s
+   line 3 E: vowels [[5, 'مِش', ['dropped I']]] | words 0.024 | lively 25.4 | 2.8s
+   line 4 P: vowels OK | words 0.0 | lively 35.6 | 3.42s
+   line 5 E: vowels OK | words 0.0 | lively 20.5 | 2.1s
+[FS-A31] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A31 8 3
+   line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.7s
+   line 1 P: vowels OK | words 0.0 | lively 16.3 | 2.11s
+   line 2 P: vowels OK | words 0.0 | lively 16.1 | 4.15s
+   line 3 E: vowels OK | words 0.024 | lively 20.7 | 2.8s
    line 4 P: vowels OK | words 0.0 | lively 35.6 | 3.42s
    line 5 E: vowels OK | words 0.0 | lively 20.5 | 2.1s
   $ fs_words.py FS-A31
@@ -35,8 +33,12 @@
    line 0 E: vowels OK | words 0.0 | lively 19.2 | 2.7s
    line 1 P: vowels OK | words 0.0 | lively 16.3 | 2.11s
    line 2 P: vowels OK | words 0.0 | lively 16.1 | 4.15s
-   line 3 E: vowels OK | words 0.024 | lively 21.8 | 2.8s
+   line 3 E: vowels OK | words 0.048 | lively 19.5 | 2.8s
    line 4 P: vowels OK | words 0.0 | lively 35.6 | 3.42s
    line 5 E: vowels OK | words 0.0 | lively 20.5 | 2.1s
   $ fs_words.py FS-A31
-[FS-A31] REFUSING TO RENDER: line 3: pronunciation after tightening: [['حَشَرَة', ['dropped A*']], ['مِش', ['dropped I']]]
+  $ fs_story.py FS-A31 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/FS-A31.mp4
+  $ fs_story.py FS-A31 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/cover.png
+  $ fs_story.py FS-A31 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A31/qa_sheet.png
+[FS-A31] QA: 19.9s, -14.3 LUFS
+[FS-A31] done in 70.7 min
