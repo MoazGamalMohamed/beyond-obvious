@@ -1,8 +1,20 @@
 [FS-B50] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36779.20it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34183.93it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25490.88it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+  $ fs_words.py FS-B50
+[FS-B50] lines [0] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-B50 8 0
+   line 0 E: vowels OK | words 0.0 | lively 24.1 | 2.64s
+   line 1 P: vowels OK | words 0.0 | lively 14.1 | 3.19s
+   line 2 P: vowels OK | words 0.0 | lively 17.7 | 2.61s
+   line 3 E: vowels OK | words 0.0 | lively 19.3 | 1.88s
+   line 4 P: vowels OK | words 0.091 | lively 18.2 | 1.56s
+   line 5 E: vowels OK | words 0.0 | lively 19.1 | 3.09s
   $ fs_words.py FS-B50
   $ fs_story.py FS-B50 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B50/FS-B50.mp4
   $ fs_story.py FS-B50 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B50/cover.png
   $ fs_story.py FS-B50 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B50/qa_sheet.png
-[FS-B50] QA: 17.3s, -14.6 LUFS
-[FS-B50] done in 7.2 min
+[FS-B50] QA: 17.6s, -14.5 LUFS
+[FS-B50] done in 15.5 min
