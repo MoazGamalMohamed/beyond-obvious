@@ -518,3 +518,66 @@ l5 cut 0.03s flow=live nbad=0 pauses=0 | تمانية@0.00 | مليار@0.32 | �
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | هنموت@0.37 | كلنا@0.69 | من@0.99 | الزحمة؟!@1.13
 [FS/FS-A08] 20.46s 1227 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A08/FS-A08.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 167/313 [00:00<00:00, 537.06it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 923.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7130.66it/s]
+[4] P/Mohammed: الأرض أتقل مننا بكتير أوي… المصيبة بقى بعد النطة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22965.57it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23614.88it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('أَتْقَل', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('المُصِيبَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.5
+     take 2: bad=2 [('بَقَى', ['dropped A*']), ('النَّطَّة', ['A->U', 'article il- not said (ال dropped)', 'shadda not held (doubled consonant said single) (0.25 vs moaz 1.27)'])] whisper=0.000 unheard=[] lively=16.0
+     take 3: bad=4 [('أَتْقَل', ['A->I']), ('المُصِيبَة', ['article il- not said (ال dropped)']), ('النَّطَّة', ['A->U']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.78)'])] whisper=0.043 unheard=[] lively=15.2
+     take 4: bad=3 [('أَتْقَل', ['dropped A*']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('النَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.022 unheard=[] lively=16.5
+     take 5: bad=3 [('المُصِيبَة', ['article il- not said (ال dropped)']), ('بَقَى', ['dropped A*']), ('النَّطَّة', ['A->U', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.4
+     take 6: bad=1 [('بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.022 unheard=[] lively=15.6
+     take 7: bad=2 [('المُصِيبَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('النَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.125 unheard=[] lively=14.8
+     take 8: bad=4 [('المُصِيبَة', ['article il- not said (ال dropped)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('النَّطَّة', ['A->U', 'article il- not said (ال dropped)']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.81)'])] whisper=0.000 unheard=[] lively=16.7
+   => BEST bad=1 [(6, 'بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.022 (8 takes)  <-- CHECK
+      say: الأرض أَتْأَل مِنَّا بِكْتِير أَوِي، المُصِيبَة بَقَى بعد النَّطَّة.
+      heard: الأرض أتقل منه بكتير قوي المصيبة بقى بعد النطة
+      phones: e l a r d e ɛ t e l m i n n e v i k t iː r aʊ i e l m u s iː b a b a q a b aː d a n o tː a
+TOTAL dur 17.86 s | lines with vowel issues: 1 | worst whisper 0.04
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8491.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7257.92it/s]
+[4] P/Mohammed: الأرض أتقل مننا بكتير أوي… المصيبة بقى بعد النطة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34214.18it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28805.99it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('أَتْقَل', ['MSA q (Egyptian says a glottal stop)']), ('المُصِيبَة', ['article il- not said (ال dropped)']), ('بَقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.8
+     take 2: bad=1 [('النَّطَّة', ['A->U'])] whisper=0.022 unheard=[] lively=14.8
+     take 3: bad=2 [('المُصِيبَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('النَّطَّة', ['A->U'])] whisper=0.125 unheard=[] lively=19.5
+     take 4: bad=3 [('الأَرْض', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بَقَى', ['dropped A*']), ('النَّطَّة', ['article il- not said (ال dropped)'])] whisper=0.229 unheard=['اتال'] lively=16.4
+     take 5: bad=2 [('المُصِيبَة', ['article il- not said (ال dropped)']), ('النَّطَّة', ['A->U', 'article il- not said (ال dropped)'])] whisper=0.022 unheard=[] lively=13.5
+     take 6: bad=1 [('voice', ["third voice at 1.75 s: not Mohammed's voice (0.62 to the locked print)"])] whisper=0.022 unheard=[] lively=33.3
+     take 7: bad=4 [('المُصِيبَة', ['article il- not said (ال dropped)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('النَّطَّة', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.82)'])] whisper=0.000 unheard=[] lively=15.7
+     take 8: bad=4 [('المُصِيبَة', ['article il- not said (ال dropped)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('النَّطَّة', ['A->U']), ('voice', ['third voice at 1.00 s: sounds like Yehia, not Mohammed (0.61 vs 0.77)'])] whisper=0.022 unheard=[] lively=15.4
+   => BEST bad=1 [(-1, 'voice', ["third voice at 1.75 s: not Mohammed's voice (0.62 to the locked print)"])] whisper=0.022 (8 takes)  <-- CHECK
+      say: الأَرْض أَتْقَل منا بِكْتِير أَوِي، المُصِيبَة بَقَى بعد النَّطَّة.
+      heard: الأرض أتقل منه بكتير قوي المصيبة بقى بعد النطة
+      phones: e l ɔ r d a t a l m i n n e b i k t iː r aʊ i e l m u s iː b a b a a b aː d u n o tː
+TOTAL dur 17.56 s | lines with vowel issues: 1 | worst whisper 0.04
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7205.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7716.74it/s]
+[4] P/Mohammed: الأرض أتقل مننا بكتير أوي… المصيبة بقى بعد النطة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22394.41it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23810.42it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=5 [('أَتْقَل', ['MSA q (Egyptian says a glottal stop)']), ('المُصِيبَة', ['article il- not said (ال dropped)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('النَّطَّة', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('voice', ['third voice at 1.25 s: sounds like Sarah (the other sex) more than Mohammed (0.77 vs 0.79)'])] whisper=0.210 unheard=['اتال'] lively=16.2
+     take 2: bad=2 [('بَقَى', ['dropped A*']), ('النَّطَّة', ['A->U'])] whisper=0.043 unheard=[] lively=17.8
+     take 3: bad=2 [('النَّطَّة', ['A->U', 'article il- not said (ال dropped)']), ('voice', ['third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.84)'])] whisper=0.022 unheard=[] lively=15.2
+     take 4: bad=3 [('المُصِيبَة', ['article il- not said (ال dropped)']), ('النَّطَّة', ['A->U', 'article il- not said (ال dropped)']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.82)'])] whisper=0.022 unheard=[] lively=34.2
+     take 5: bad=3 [('أَتْقَل', ['MSA q (Egyptian says a glottal stop)']), ('المُصِيبَة', ['article il- not said (ال dropped)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['اتال'] lively=14.7
+     take 6: bad=2 [('مِنَّا', ['dropped I']), ('المُصِيبَة', ['article il- not said (ال dropped)'])] whisper=0.022 unheard=[] lively=33.8
+     take 7: bad=3 [('المُصِيبَة', ['article il- not said (ال dropped)']), ('النَّطَّة', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.81)'])] whisper=0.000 unheard=[] lively=16.3
+     take 8: bad=4 [('أَتْقَل', ['MSA q (Egyptian says a glottal stop)']), ('بَقَى', ['MSA q (Egyptian says a glottal stop)']), ('النَّطَّة', ['A->U']), ('voice', ['third voice at 1.25 s: sounds like Karim, not Mohammed (0.76 vs 0.93)'])] whisper=0.022 unheard=[] lively=15.6
+   => BEST bad=2 [(2, 'مِنَّا', ['dropped I']), (5, 'المُصِيبَة', ['article il- not said (ال dropped)'])] whisper=0.022 (8 takes)  <-- CHECK
+      say: الأرض أَتْءَل منا بِكْتِير أَوِي، المصيبة بَقَى بعد النَّطَّة.
+      heard: الأرض أتقل منه بكتير قوي المصيبة بقى بعد النطة
+      phones: a l a r d ɛ t ɛ l m y n n e b i k t iː r ɛ w iː l m u s iː b a b a ʔ a b aː d a n a tː
+TOTAL dur 17.91 s | lines with vowel issues: 1 | worst whisper 0.04

@@ -280,3 +280,68 @@ l4 cut 0.00s flow=live nbad=0 pauses=0 | جربي@0.00 | كوباية@0.38 | ف�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | كل@0.22 | كوباية@0.36 | فيها@0.78 | بحر@1.04 | صغير؟!@1.28
 [FS/FS-B30] 17.86s 1071 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/FS-B30.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14164.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13313.17it/s]
+[1] P/Mohammed: لأ، مش البحر… ده صوت الأوضة اللي إنتي فيها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44146.18it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 64375.10it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('فِيهَا', ['dropped I'])] whisper=0.026 unheard=[] lively=17.0
+     take 2: bad=3 [('صُوت', ['dropped U']), ('الأُوضَة', ['article il- not said (ال dropped)']), ('voice', ['third voice at 1.00 s: sounds like Rana (the other sex) more than Mohammed (0.28 vs 0.29)'])] whisper=0.077 unheard=[] lively=12.4
+     take 3: bad=1 [('الأُوضَة', ['article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=16.6
+     take 4: bad=1 [('البَحْر', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=24.5
+     take 5: bad=1 [('البَحْر', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=17.0
+     take 6: bad=4 [('لَأ', ['dropped A']), ('البَحْر', ['extra vowel A']), ('الأُوضَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('voice', ["third voice at 1.00 s: not Mohammed's voice (0.62 to the locked print)"])] whisper=0.026 unheard=[] lively=14.7
+     take 7: bad=2 [('البَحْر', ['article il- not said (ال dropped)']), ('الأُوضَة', ['article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=14.8
+     take 8: bad=1 [('مِش', ['dropped I'])] whisper=0.026 unheard=[] lively=16.4
+   => BEST bad=1 [(2, 'البَحْر', ['article il- not said (ال dropped)'])] whisper=0.026 (8 takes)  <-- CHECK
+      say: لأ، مِش البَحْر، ده صوت الأوضة اللِّي إِنْتِي فيها.
+      heard: لا مش البحر ده صوت القوضة اللي انت فيها
+      phones: n a m i ʃ l b a χ r d a s uː t a l uː d a l iː ʔ i n t iː f iː h
+[3] E/Mariam: مستحيل! ده صوت موج بجد.
+     take 1: bad=1 [('voice', ["voice drift 0.35-0.61 s at 117 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.73 vs 0.91)'])] whisper=0.714 unheard=['صوت', 'موج', 'بجد'] lively=24.1
+     take 2: bad=2 [('بِجَدّ', ['dropped I']), ('voice', ["voice drift 0.47-0.72 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.65 vs 0.84)'])] whisper=0.238 unheard=['صوت', 'موج'] lively=26.1
+     take 3: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.94)'])] whisper=0.143 unheard=[] lively=19.2
+     take 4: bad=1 [('بِجَدّ', ['dropped I'])] whisper=0.238 unheard=['صوت', 'موج'] lively=20.8
+     take 5: bad=1 [('voice', ["voice drift 0.15-0.60 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.75)'])] whisper=0.210 unheard=['موج'] lively=28.2
+     take 6: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.54 vs 0.93)'])] whisper=0.238 unheard=['صوت'] lively=27.8
+     take 7: bad=0 [] whisper=0.048 unheard=[] lively=19.4
+     take 8: bad=1 [('voice', ["voice drift 0.20-0.74 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.66 vs 0.90)'])] whisper=0.238 unheard=['صوت', 'موج'] lively=28.4
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: مُسْتَحِيل! ده صوت موج بِجَدّ.
+      heard: مستحيل ده صوت موك بجد
+      phones: m u s t a h iː l d a s u t m u ɡ b i ɡ a
+TOTAL dur 15.7 s | lines with vowel issues: 1 | worst whisper 0.154
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15159.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11775.41it/s]
+[1] P/Mohammed: لأ، مش البحر… ده صوت الأوضة اللي إنتي فيها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44275.88it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 37184.54it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ['third voice at 0.00 s: sounds like Sarah (the other sex) more than Mohammed (0.75 vs 0.77)'])] whisper=0.026 unheard=[] lively=14.3
+     take 2: bad=0 [] whisper=0.026 unheard=[] lively=15.8
+     take 3: bad=0 [] whisper=0.026 unheard=[] lively=16.4
+   => BEST bad=0 [] whisper=0.026 (3 takes)
+      say: لَأ، مِش البَحْر، دَه صُوت الأُوضَة اللِّي إِنْتِي فِيهَا.
+      heard: لا مش البحر ده صوت القوضة اللي انت فيها
+      phones: l a m i ʃ a l b a ħ r d aː s uː t a l ʔ uː d a l iː ʔ i n t i f iː h
+TOTAL dur 15.88 s | lines with vowel issues: 0 | worst whisper 0.154
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36481.94it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48075.36it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | حطيت@0.00 | الصَّدَفَة@0.30 | على@0.76 | ودني@0.86 | سامعة@1.19 | البحر!@1.61
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | لأ،@0.00 | مش@0.36 | البحر@0.62 | ده@1.06 | صوت@1.48 | الأوضة@1.92 | اللي@2.32 | إنتي@2.56 | فيها.@2.92
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | الصَّدَفَة@0.00 | بتمسك@0.98 | الدوشة@1.46 | اللي@1.84 | حواليكي@1.96 | وتكبرها.@2.50
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | مستحيل!@0.00 | ده@0.73 | صوت@1.09 | موج@1.23 | بجد.@1.39
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | جربي@0.00 | كوباية@0.40 | فاضية@0.74 | هتسمعي@1.10 | نَفْس@1.76 | الموج.@2.00
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | كل@0.22 | كوباية@0.36 | فيها@0.78 | بحر@1.04 | صغير؟!@1.28
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48852.13it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B30] 18.51s 1110 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B30/FS-B30.mp4

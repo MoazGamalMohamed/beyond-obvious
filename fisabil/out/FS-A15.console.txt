@@ -1,10 +1,38 @@
   [FS-A15] line 0: slip-prone word 'لأعمق' (failed 70% of 92 takes) - consider rewording
   [FS-A15] line 5: slip-prone word 'هعوم' (failed 89% of 53 takes) - consider rewording
 [FS-A15] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41270.45it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44557.65it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42902.71it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 5: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.59 vs 0.83)'])]
+[FS-A15] re-voicing only lines [5]
+  $ fisabil_vo.py FS-A15 8 5
+   line 0 E: vowels OK | words 0.0 | lively 21.2 | 2.07s
+   line 1 P: vowels OK | words 0.0 | lively 19.8 | 3.26s
+   line 2 E: vowels OK | words 0.0 | lively 14.2 | 2.02s
+   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.32s
+   line 4 P: vowels OK | words 0.1 | lively 14.3 | 3.79s
+   line 5 E: vowels [[-1, 'voice', ["voice drift 0.21-0.44 s at 121 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.63 vs 0.79)']]] | words 0.087 | lively 23.8 | 2.0s
+[FS-A15] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A15 8 5
+   line 0 E: vowels OK | words 0.0 | lively 21.2 | 2.07s
+   line 1 P: vowels OK | words 0.0 | lively 19.8 | 3.26s
+   line 2 E: vowels OK | words 0.0 | lively 14.2 | 2.02s
+   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.32s
+   line 4 P: vowels OK | words 0.1 | lively 14.3 | 3.79s
+   line 5 E: vowels [[-1, 'voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.74)']]] | words 0.187 | lively 23.8 | 2.0s
+[FS-A15] lines [5] not clean yet -> another round
+  $ fisabil_vo.py FS-A15 8 5
+   line 0 E: vowels OK | words 0.0 | lively 21.2 | 2.07s
+   line 1 P: vowels OK | words 0.0 | lively 19.8 | 3.26s
+   line 2 E: vowels OK | words 0.0 | lively 14.2 | 2.02s
+   line 3 P: vowels OK | words 0.114 | lively 13.2 | 3.32s
+   line 4 P: vowels OK | words 0.1 | lively 14.3 | 3.79s
+   line 5 E: vowels OK | words 0.043 | lively 20.7 | 2.0s
   $ fs_words.py FS-A15
   $ fs_story.py FS-A15 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/FS-A15.mp4
   $ fs_story.py FS-A15 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/cover.png
   $ fs_story.py FS-A15 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A15/qa_sheet.png
-[FS-A15] QA: 19.0s, -14.5 LUFS
-[FS-A15] done in 7.1 min
+[FS-A15] QA: 18.9s, -14.3 LUFS
+[FS-A15] done in 31.9 min

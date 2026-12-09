@@ -719,3 +719,100 @@ l5 cut 0.23s flow=tight nbad=0 pauses=0 | غاب@0.00 | عن@0.29 | الوعي@0
 l6 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.16 | بيفور؟!@1.50
 [FS/FS-A09] 21.66s 1299 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/FS-A09.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4668.49it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 419/527 [00:00<00:00, 4171.34it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4881.78it/s]
+[3] P/Mohammed: هتكون صاحي كام لحظة بس… وريقك هيغلي على لسانك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12465.64it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26575.31it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('صَاحِي', ['said light (1.04 x plain a, needs <= 0.92): heavy letter not heard']), ('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.068 unheard=[] lively=16.3
+     take 2: bad=3 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('وِرِيقَك', ['MSA q (Egyptian says a glottal stop)']), ('لِسَانَك', ['dropped A'])] whisper=0.000 unheard=[] lively=16.3
+     take 3: bad=0 [] whisper=0.068 unheard=[] lively=15.3
+     take 4: bad=2 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('voice', ['third voice at 1.00 s: sounds like Yehia, not Mohammed (0.66 vs 0.82)'])] whisper=0.045 unheard=[] lively=12.4
+     take 5: bad=2 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لِسَانَك', ['dropped A'])] whisper=0.045 unheard=[] lively=15.4
+     take 6: bad=1 [('voice', ["third voice at 1.00 s: not Mohammed's voice (0.61 to the locked print)"])] whisper=0.068 unheard=[] lively=11.4
+     take 7: bad=3 [('وِرِيقَك', ['dropped A*']), ('هَيِغْلِي', ['dropped A*']), ('لِسَانَك', ['-ak heard as -ek (gender)'])] whisper=0.210 unheard=['ورياك'] lively=13.9
+     take 8: bad=2 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لِسَانَك', ['dropped A'])] whisper=0.023 unheard=[] lively=19.0
+   => BEST bad=0 [] whisper=0.068 (8 takes)
+      say: هَتْكُون صاحي كام لَحْظَة بَسّ، وريقك هيغلي على لسانك.
+      heard: هتكون صحي كم لحظة بس وريئك هيغلي على لسانك
+      phones: h a t k u n s ɔ ħ i k a m l a x z a b ɛ s w a r iː a k a j iː r l i a l ɛ l s eː m ɛ k
+TOTAL dur 19.28 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25367.09it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26980.19it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | هخرج@0.00 | من@0.36 | السفينة@0.50 | كده@0.88 | من@1.12 | غير@1.30 | بدلة!@1.50
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.17 | زي@0.64 | ما@1.14 | بيقولوا@1.32 | في@1.74 | الأفلام.@1.80
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.36 | هموت؟!@1.02
+l3 cut 0.00s flow=raw nbad=0 pauses=2 | هتكون@0.00 | صاحي@0.62 | كام@0.92 | لحظة@1.08 | بس@1.46 | وريقك@1.92 | هيغلي@2.66 | على@3.08 | لسانك.@3.22
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.64 | واحد@2.16 | خرج@2.52 | منها@2.78 | الهوا.@3.06
+l5 cut 0.23s flow=tight nbad=0 pauses=0 | غاب@0.00 | عن@0.29 | الوعي@0.49 | ولما@0.86 | الهوا@1.40 | دخل@1.70 | البدلة،@2.00 | الوعي@2.40 | رجع!@2.98
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.18 | بيفور؟!@1.50
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5725.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 433/527 [00:00<00:00, 4328.11it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5072.97it/s]
+[3] P/Mohammed: هتكون صاحي كام لحظة بس… وريقك هيغلي على لسانك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11186.92it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14207.30it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('وِرِيقَك', ['MSA q (Egyptian says a glottal stop)']), ('لِسَانَك', ['-ak heard as -ek (gender)'])] whisper=0.045 unheard=[] lively=14.2
+     take 2: bad=1 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.023 unheard=[] lively=14.3
+     take 3: bad=1 [('voice', ['third voice at 2.00 s: sounds like Yehia, not Mohammed (0.74 vs 0.90)'])] whisper=0.045 unheard=[] lively=13.9
+     take 4: bad=0 [] whisper=0.045 unheard=[] lively=13.0
+     take 5: bad=0 [] whisper=0.045 unheard=[] lively=12.7
+   => BEST bad=0 [] whisper=0.045 (5 takes)
+      say: هتكون صَاحِي كام لَحْظَة بس، وريقك هَيِغْلِي عَلَى لسانك.
+      heard: هتكون صحي كام لحظة بس ورئك هيغلي على لسانك
+      phones: h a d k u n s o ħ i k e m l a ħ z o b a s w a r iː ʔ a k a i v l j aː l e l s eː n a k
+TOTAL dur 19.22 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11164.45it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12290.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | هخرج@0.00 | من@0.36 | السفينة@0.50 | كده@0.88 | من@1.12 | غير@1.30 | بدلة!@1.50
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.17 | زي@0.64 | ما@1.14 | بيقولوا@1.32 | في@1.74 | الأفلام.@1.80
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.36 | هموت؟!@1.02
+l3 cut 0.00s flow=raw nbad=0 pauses=1 | هتكون@0.00 | صاحي@0.66 | كام@1.02 | لحظة@1.18 | بس@1.54 | وريقك@1.82 | هيغلي@2.66 | على@3.06 | لسانك.@3.22
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.64 | واحد@2.16 | خرج@2.52 | منها@2.78 | الهوا.@3.06
+l5 cut 0.23s flow=tight nbad=0 pauses=0 | غاب@0.00 | عن@0.29 | الوعي@0.49 | ولما@0.86 | الهوا@1.40 | دخل@1.70 | البدلة،@2.00 | الوعي@2.40 | رجع!@2.98
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.18 | بيفور؟!@1.50
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5408.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 420/527 [00:00<00:00, 4195.91it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4691.69it/s]
+[3] P/Mohammed: هتكون صاحي كام لحظة بس… وريقك هيغلي على لسانك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24841.59it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18637.93it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.023 unheard=[] lively=12.6
+     take 2: bad=0 [] whisper=0.045 unheard=[] lively=14.7
+     take 3: bad=3 [('صَاحِي', ['said light (1.32 x plain a, needs <= 0.92): heavy letter not heard']), ('لَحْظَة', ['A->U', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لِسَانَك', ['-ak heard as -ek (gender)'])] whisper=0.023 unheard=[] lively=13.8
+     take 4: bad=3 [('لَحْظَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('لِسَانَك', ['dropped A']), ('voice', ["third voice at 1.50 s: not Mohammed's voice (0.57 to the locked print)"])] whisper=0.023 unheard=[] lively=13.5
+     take 5: bad=1 [('صَاحِي', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.045 unheard=[] lively=14.0
+     take 6: bad=1 [('لِسَانَك', ['dropped A'])] whisper=0.045 unheard=[] lively=14.8
+     take 7: bad=0 [] whisper=0.068 unheard=[] lively=15.3
+   => BEST bad=0 [] whisper=0.045 (7 takes)
+      say: هَتْكُون صَاحِي كَام لحظة بَسّ، وِرِيقَك هَيِغْلِي عَلَى لِسَانَك.
+      heard: هتكون صاحي كم لحظة بس وريئك هيغلي على لسانك
+      phones: h ɛ t k uː n s ɔ h eː k a m l a h z ɔ b a s w u r iː ɔ k aɪ j eː r l j a n ə l i s eː n ə k
+TOTAL dur 19.21 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13277.77it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14567.74it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | هخرج@0.00 | من@0.36 | السفينة@0.50 | كده@0.88 | من@1.12 | غير@1.30 | بدلة!@1.50
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | مش@0.00 | هتنفجر@0.17 | زي@0.64 | ما@1.14 | بيقولوا@1.32 | في@1.74 | الأفلام.@1.80
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | وبعدين؟@0.36 | هموت؟!@1.02
+l3 cut 0.20s flow=tight nbad=0 pauses=0 | هتكون@0.00 | صاحي@0.38 | كام@0.70 | لحظة@0.84 | بس@1.10 | وريقك@1.44 | هيغلي@2.04 | على@2.44 | لسانك.@2.58
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | ده@0.00 | حصل@0.24 | في@0.58 | تجربة@0.76 | بجد@1.24 | بدلة@1.64 | واحد@2.16 | خرج@2.52 | منها@2.78 | الهوا.@3.06
+l5 cut 0.23s flow=tight nbad=0 pauses=0 | غاب@0.00 | عن@0.29 | الوعي@0.49 | ولما@0.86 | الهوا@1.40 | دخل@1.70 | البدلة،@2.00 | الوعي@2.40 | رجع!@2.98
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | آخر@0.18 | حاجة@0.34 | في@0.56 | حياتي@0.66 | ريقي@1.18 | بيفور؟!@1.50
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26909.91it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A09] 21.53s 1291 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/FS-A09.mp4

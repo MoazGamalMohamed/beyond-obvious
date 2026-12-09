@@ -140,3 +140,37 @@ l4 cut 0.30s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.38 | البح�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | يبقى@0.00 | أنا@0.28 | هاخد@0.42 | شوية@0.74 | للفشار!@1.06
 [FS/FS-A34] 19.99s 1199 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A34/FS-A34.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6381.08it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6086.37it/s]
+[1] P/Mohammed: وهيفضل الملح اللي كان فيها…
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17134.12it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31078.44it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('وِهَيِفْضَل', ['I->U (unclear)', 'A->U', 'said light (0.99 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=11.6
+     take 2: bad=0 [] whisper=0.040 unheard=[] lively=15.3
+     take 3: bad=1 [('المَلْح', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.6
+     take 4: bad=2 [('وِهَيِفْضَل', ['I->J (vowel heard as consonant)', 'extra vowel A']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.75)'])] whisper=0.000 unheard=[] lively=12.1
+     take 5: bad=1 [('وِهَيِفْضَل', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=18.8
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=12.6
+   => BEST bad=0 [] whisper=0.04 (6 takes)
+      say: وهيفضل المَلْح اللِّي كَان فِيهَا،
+      heard: وهيفضل الملح اللي كان فيه
+      phones: w a h uɨ v d a l i l m a l ħ e l l iː k a n f iː h
+TOTAL dur 17.67 s | lines with vowel issues: 0 | worst whisper 0.083
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19896.68it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19793.23it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | المحيطات@0.18 | نشفت@0.66 | هنمشي@1.06 | في@1.54 | البحر@1.58 | برجلينا!@1.86
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | وهيفضل@0.00 | الملح@0.53 | اللي@0.97 | كان@1.19 | فيها@1.35
+l2 cut 0.22s flow=tight nbad=0 pauses=0 | لو@0.00 | فرشناه@0.18 | على@0.68 | اليابسة@0.92 | كلها@1.40 | هيعَلّيها@1.78 | أكتر@2.52 | من@2.96 | مِيَّة@3.14 | وستين@3.44 | متر!@3.88
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | مِيَّة@0.00 | وستين@0.22 | متر@0.60 | ملح؟!@0.84 | ده@1.40 | جبل!@1.68
+l4 cut 0.30s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.38 | البحر@0.68 | مالح@1.06 | والأنهار@1.46 | بتجيبله@2.10 | ملح@2.60 | من@3.00 | الصخور@3.14 | كل@3.64 | يوم.@3.92
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | يبقى@0.00 | أنا@0.36 | هاخد@0.52 | شوية@0.84 | للفشار!@1.16
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 34457.05it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A34] 19.94s 1196 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A34/FS-A34.mp4
