@@ -131,3 +131,28 @@ l2 cut 0.00s flow=tight nbad=0 pauses=0 | ومخك@0.00 | كل@0.46 | ليلة@0
 l3 cut 0.00s flow=live nbad=1 pauses=0 | بيغسل@0.00 | نَفْسُه؟!@0.51 | بمَيَّة@1.13 | وصابون؟@1.41
 l4 cut 0.40s flow=live nbad=0 pauses=0 | تقريبًا@0.00 | وده@0.72 | واحد@0.94 | من@1.28 | سبع@1.42 | حاجات@1.72 | بتحصل@2.04 | وإنتي@2.60 | نايمة.@2.98
 l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | احكيلي@0.18 | بس@0.58 | متخلينيش@0.96 | أنام!@1.48
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9034.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7174.01it/s]
+[3] E/Mariam: بيغسل نَفْسُه؟! مَيَّة وصابون؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21843.46it/s]
+     take 1: bad=0 [] whisper=0.338 unheard=['ميه'] lively=21.2
+     take 2: bad=1 [('مَيَّة', ['said light (0.90 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.290 unheard=['ميه'] lively=22.2
+     take 3: bad=0 [] whisper=0.338 unheard=['ميه'] lively=23.2
+     take 4: bad=2 [('نَفْسُه', ['dropped U']), ('مَيَّة', ['said light (0.88 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.048 unheard=[] lively=23.6
+     take 5: bad=1 [('مَيَّة', ['said light (1.21 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.210 unheard=['ميه'] lively=27.0
+     take 6: bad=0 [] whisper=0.048 unheard=[] lively=18.7
+     take 7: bad=0 [] whisper=0.290 unheard=['ميه'] lively=24.6
+     take 8: bad=0 [] whisper=0.338 unheard=['ميه', 'وصابون'] lively=11.4
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: بِيِغْسِل نَفْسُه؟ ميه وصابون؟
+      heard: بيغسل نفسه مياه وصابون
+      phones: b i ʔ i r s e n a f s u q m a j a s a b uː n
+TOTAL dur 14.78 s | lines with vowel issues: 0 | worst whisper 0.077
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24610.24it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | أنا@0.00 | بنام@0.14 | عشان@0.38 | أرتاح@0.58 | جسمي@0.94 | بيقفل@1.34 | خالص!@1.72
+l1 cut 0.13s flow=tight nbad=0 pauses=0 | بالعكس@0.00 | وإنتي@0.61 | نايمة،@1.11 | جسمِك@1.40 | شغال@1.88 | وردية@2.22 | ليل.@2.72
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | ومخك@0.00 | كل@0.48 | ليلة@0.68 | بيغسل@1.08 | نَفْسُه!@1.40
+l3 cut 0.00s flow=live nbad=0 pauses=0 | بيغسل@0.00 | نَفْسُه؟!@0.56 | مَيَّة@1.03 | وصابون؟@1.47
+l4 cut 0.40s flow=live nbad=0 pauses=0 | تقريبًا@0.00 | وده@0.72 | واحد@0.94 | من@1.28 | سبع@1.42 | حاجات@1.72 | بتحصل@2.04 | وإنتي@2.60 | نايمة.@2.98
+l5 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | احكيلي@0.18 | بس@0.58 | متخلينيش@0.96 | أنام!@1.48
