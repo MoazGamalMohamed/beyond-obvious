@@ -1,0 +1,29 @@
+[FS-B43] check OK (6 lines)
+   rescore line 1: 2 -> 1 [('بِيْعِدُّوا', ['I->A (unclear)'])]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37411.33it/s]
+[FS-B43] re-voicing only lines [1, 2]
+  $ fisabil_vo.py FS-B43 8 1,2
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.33s
+   line 1 P: vowels OK | words 0.0 | lively 17.7 | 4.88s
+   line 2 P: vowels [[0, 'وِبِيْعِدُّوا', ['U->W (vowel heard as consonant)', 'extra vowel A']], [1, 'عَلَى', ['dropped A']], [4, 'عُقْلَة', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)']], [9, 'التَّانْيَة', ['extra vowel I', 'extra vowel I where the script has a sukun']]] | words 0.025 | lively 18.0 | 4.74s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.6s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.63s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.44s
+[FS-B43] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B43 8 2
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.33s
+   line 1 P: vowels OK | words 0.0 | lively 17.7 | 4.88s
+   line 2 P: vowels [[0, 'وِبِيْعِدُّوا', ['I->A (unclear)', 'U->W (vowel heard as consonant)']], [1, 'عَلَى', ['dropped A']], [4, 'عُقْلَة', ['U->W (vowel heard as consonant)']], [6, 'إِيد', ['dropped I']]] | words 0.0 | lively 19.4 | 4.69s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.6s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.63s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.44s
+[FS-B43] lines [2] not clean yet -> another round
+  $ fisabil_vo.py FS-B43 8 2
+   line 0 E: vowels OK | words 0.159 | lively 23.6 | 2.33s
+   line 1 P: vowels OK | words 0.0 | lively 17.7 | 4.88s
+   line 2 P: vowels [[0, 'وِبِيْعِدُّوا', ['I->A (unclear)', 'U->W (vowel heard as consonant)']], [1, 'عَلَى', ['dropped A']], [4, 'عُقْلَة', ['U->W (vowel heard as consonant)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 17.5 | 4.56s
+   line 3 E: vowels OK | words 0.0 | lively 27.8 | 2.6s
+   line 4 P: vowels OK | words 0.0 | lively 13.2 | 3.63s
+   line 5 E: vowels OK | words 0.0 | lively 18.2 | 2.44s
+[FS-B43] lines [2] not clean yet -> stop
+[FS-B43] lines [2] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B43 fix
