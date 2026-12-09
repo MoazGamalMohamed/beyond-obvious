@@ -158,3 +158,44 @@ l2 cut 0.21s flow=tight nbad=1 pauses=0 | اقسم@0.00 | العدد@0.30 | عل
 l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | إزاي@0.18 | الحسبة@0.54 | دي@0.90 | بتطلع@1.04 | صح؟@1.44
 l4 cut 0.21s flow=live nbad=0 pauses=0 | النور@0.00 | بيوصلِك@0.41 | على@1.07 | طول@1.23 | والصوت@1.61 | بيمشي@2.09 | كيلو@2.49 | كل@2.85 | تلات@3.08 | لحظات.@3.38
 l5 cut 0.07s flow=tight nbad=0 pauses=0 | يبقى@0.00 | لو@0.21 | عدّيت@0.31 | ستة@0.61 | البرق@0.92 | بعيد@1.34 | اتنين@1.64 | كيلو،@1.76 | والحمد@2.18 | لله!@2.64
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8496.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7109.38it/s]
+[2] P/Mohammed: اقسم العدد على تلاتة… والناتج يبقى المسافة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38976.59it/s]
+     take 1: bad=3 [('اِقْسِم', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَسَافَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.2
+     take 2: bad=2 [('اِقْسِم', ['I->U', 'MSA q (Egyptian says a glottal stop)']), ('العَدَد', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.5
+     take 3: bad=1 [('اِقْسِم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.7
+     take 4: bad=2 [('اِقْسِم', ['I->U', 'MSA q (Egyptian says a glottal stop)']), ('المَسَافَة', ['A->I'])] whisper=0.000 unheard=[] lively=16.8
+     take 5: bad=2 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَسَافَة', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.4
+     take 6: bad=1 [('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.5
+     take 7: bad=2 [('العَدَد', ['A->O']), ('تَلَاتَة', ['A->I'])] whisper=0.000 unheard=[] lively=15.0
+     take 8: bad=2 [('اِقْسِم', ['MSA q (Egyptian says a glottal stop)']), ('عَلَى', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=1 [(0, 'اِقْسِم', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اِقْسِم العَدَد على تَلَاتَة، وِالنَّاتِج يبقى المسافة!
+      heard: اقسم العدد على 3 والناتج يبقى المسافة
+      phones: y q s ɪ m ɪ l a d a d a n ɛ t ɛ l eː t ə w y n n eː t ɪ ɡ iː b ɛ l m ɛ s eː f ə
+TOTAL dur 17.39 s | lines with vowel issues: 1 | worst whisper 0.08
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8103.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7447.78it/s]
+[2] P/Mohammed: اقسم العدد على تلاتة… والناتج يبقى المسافة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40653.44it/s]
+     take 1: bad=2 [('اِقْسِم', ['MSA q (Egyptian says a glottal stop)']), ('يِبْقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.1
+     take 2: bad=1 [('اِقْسِم', ['I->U', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.4
+     take 3: bad=0 [] whisper=0.091 unheard=[] lively=14.2
+     take 4: bad=0 [] whisper=0.030 unheard=[] lively=15.1
+   => BEST bad=0 [] whisper=0.03 (4 takes)
+      say: اِءْسِم العدد عَلَى تَلَاتَة، وِالنَّاتِج يبقى المَسَافَة!
+      heard: اقسم العدد على 3 والنتج يبقى المسافة
+      phones: ɪ s i m i l aː d a d a l e t e l eː t ə w u n n e t i ɡ iː b e l m a s e f e
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.08
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18957.31it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | شفت@0.00 | البرق؟@0.28 | يلا@0.72 | بسرعة@1.02 | واحد،@1.44 | اتنين،@1.84 | تلاتة@2.12
+l1 cut 0.00s flow=live nbad=0 pauses=0 | الرعد@0.00 | وصل!@0.32 | طب@0.81 | ده@1.25 | معناه@1.35 | إيه؟@1.63
+l2 cut 0.24s flow=live nbad=0 pauses=0 | اقسم@0.00 | العدد@0.36 | على@0.80 | تلاتة@0.96 | والناتج@1.31 | يبقى@2.21 | المسافة!@2.49
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | إزاي@0.18 | الحسبة@0.54 | دي@0.90 | بتطلع@1.04 | صح؟@1.44
+l4 cut 0.21s flow=live nbad=0 pauses=0 | النور@0.00 | بيوصلِك@0.41 | على@1.07 | طول@1.23 | والصوت@1.61 | بيمشي@2.09 | كيلو@2.49 | كل@2.85 | تلات@3.08 | لحظات.@3.38
+l5 cut 0.07s flow=tight nbad=0 pauses=0 | يبقى@0.00 | لو@0.21 | عدّيت@0.31 | ستة@0.61 | البرق@0.92 | بعيد@1.34 | اتنين@1.64 | كيلو،@1.76 | والحمد@2.18 | لله!@2.62
+[FS/FS-B33] 19.62s 1177 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B33/FS-B33.mp4
