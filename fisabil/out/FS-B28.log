@@ -401,3 +401,43 @@ l4 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ليه@0.22 | أنا@0.46 
 l5 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | المخ@0.62 | بيرسم@0.96 | مكانه@1.42 | على@1.78 | طول!@1.90
 [FS/FS-B28] 21.10s 1265 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B28/FS-B28.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4864.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 378/527 [00:00<00:00, 3778.83it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4607.42it/s]
+[1] E/Mariam: قرّب الموبايل من وشك بالراحة… فين النقطة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14773.95it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11150.27it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('قَرَّب', ['MSA q (Egyptian says a glottal stop)']), ('النُّقْطَة', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=19.7
+     take 2: bad=1 [('النُّقْطَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.3
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.2
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=19.2
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: قرب المُوبَايِل مِن وِشَّك بِالرَّاحَة، فين النُّءْطَة؟
+      heard: قرب الموبايل من وشك بالراحة فين النقطة؟
+      phones: a r a b i l m u b a j i l m e n w e ʃ s a ɡ b r r ɔ x a f i n ɯ n uː t[ a
+[3] P/Mohammed: في الحتة دي العصب بيخرج من العين… ومفيش هناك أي خلايا شايفة.
+     take 1: bad=0 [] whisper=0.072 unheard=[] lively=18.5
+     take 2: bad=1 [('العَصَب', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.1
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: فِي الحِتَّة دِي العصب بِيُخْرُج مِن العِين، وِمَفِيش هِنَاك أَيّ خَلَايَا شَايْفَة.
+      heard: في الحتة دي العصب بيخرج من العين ومفيش هناك أي خلايا شايفة
+      phones: f ɛ l h ɛ t a d iː l a s ɔ b d b j ʊ x r ʊ ɡ m ɪ n ə l aɪ iː n w uɨ m ɛ f iː ʃ h ɪ n ɛ k aɪ j iː x a l eː ɛ ʃ aɪ f ə
+TOTAL dur 18.74 s | lines with vowel issues: 0 | worst whisper 0.104
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12468.52it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27150.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | غمّض@0.00 | عينك@0.50 | الشمال@0.82 | وبص@1.28 | على@1.76 | الزائد@1.94 | بالعين@2.20 | التانية.@2.52
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | قرّب@0.00 | الموبايل@0.21 | من@0.67 | وشك@0.81 | بالراحة@1.11 | فين@1.57 | النقطة؟!@1.85
+l2 cut 0.40s flow=tight nbad=0 pauses=0 | كل@0.00 | عين@0.26 | فيها@0.50 | حتة@0.72 | مابتشوفش@1.19 | اسمها@1.73 | البقعة@2.28 | العمياء.@2.66
+l3 cut 0.31s flow=tight nbad=0 pauses=0 | في@0.00 | الحتة@0.12 | دي@0.42 | العصب@0.54 | بيخرج@0.98 | من@1.54 | العين@1.80 | ومفيش@2.57 | هناك@2.85 | أي@3.15 | خلايا@3.35 | شايفة.@3.71
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | ليه@0.22 | أنا@0.46 | مش@0.56 | شايفة@0.78 | خرم@1.08 | في@1.40 | الدنيا؟@1.54
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | المخ@0.62 | بيرسم@0.96 | مكانه@1.42 | على@1.78 | طول!@1.90
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26127.84it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-B28] 20.56s 1233 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B28/FS-B28.mp4

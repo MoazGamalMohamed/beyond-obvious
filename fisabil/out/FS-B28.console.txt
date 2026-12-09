@@ -3,34 +3,23 @@
   [FS-B28] line 3: slip-prone word 'بيخرج' (failed 67% of 36 takes) - consider rewording
   [FS-B28] line 3: slip-prone word 'العين' (failed 92% of 36 takes) - consider rewording
 [FS-B28] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37533.71it/s]
-[FS-B28] re-voicing only lines [0]
-  $ fisabil_vo.py FS-B28 8 0
-   line 0 E: vowels [[6, 'بِالعِين', ['extra vowel A', 'extra vowel A where the script has a sukun']]] | words 0.127 | lively 16.8 | 3.08s
-   line 1 E: vowels OK | words 0.153 | lively 20.0 | 2.49s
-   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.69s
-   line 3 P: vowels OK | words 0.0 | lively 15.8 | 5.19s
-   line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.08s
-   line 5 P: vowels OK | words 0.0 | lively 16.3 | 2.59s
-[FS-B28] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-B28 8 0
-   line 0 E: vowels [[6, 'بِالعِين', ['extra vowel A']]] | words 0.171 | lively 17.3 | 3.08s
-   line 1 E: vowels OK | words 0.153 | lively 20.0 | 2.49s
-   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.69s
-   line 3 P: vowels OK | words 0.0 | lively 15.8 | 5.19s
-   line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.08s
-   line 5 P: vowels OK | words 0.0 | lively 16.3 | 2.59s
-[FS-B28] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-B28 8 0
-   line 0 E: vowels OK | words 0.104 | lively 16.1 | 3.08s
-   line 1 E: vowels OK | words 0.153 | lively 20.0 | 2.49s
-   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.69s
-   line 3 P: vowels OK | words 0.0 | lively 15.8 | 5.19s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23296.50it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11235.61it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 1: 0 -> 1 [('voice', ['third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.83 vs 0.94)'])]
+   rescore line 3: 0 -> 1 [('voice', ['third voice at 3.00 s: sounds like Yehia, not Mohammed (0.73 vs 0.88)'])]
+[FS-B28] re-voicing only lines [1, 3]
+  $ fisabil_vo.py FS-B28 8 1,3
+   line 0 E: vowels OK | words 0.104 | lively 16.1 | 3.07s
+   line 1 E: vowels OK | words 0.0 | lively 19.2 | 2.61s
+   line 2 P: vowels OK | words 0.045 | lively 15.4 | 3.4s
+   line 3 P: vowels OK | words 0.0 | lively 16.2 | 4.99s
    line 4 E: vowels OK | words 0.0 | lively 19.0 | 2.08s
    line 5 P: vowels OK | words 0.0 | lively 16.3 | 2.59s
   $ fs_words.py FS-B28
   $ fs_story.py FS-B28 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B28/FS-B28.mp4
   $ fs_story.py FS-B28 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B28/cover.png
   $ fs_story.py FS-B28 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B28/qa_sheet.png
-[FS-B28] QA: 21.1s, -14.2 LUFS
-[FS-B28] done in 57.9 min
+[FS-B28] QA: 20.6s, -14.3 LUFS
+[FS-B28] done in 30.9 min
