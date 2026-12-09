@@ -1,9 +1,30 @@
   [FS-B56] line 3: slip-prone word 'فاكر' (failed 82% of 17 takes) - consider rewording
 [FS-B56] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18237.79it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33797.39it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32004.73it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 2: 0 -> 1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.66 vs 0.73)'])]
+   rescore line 3: 0 -> 1 [('voice', ["third voice at 0.50 s: not Mariam's voice (0.63 to the locked print)"])]
+[FS-B56] re-voicing only lines [2, 3]
+  $ fisabil_vo.py FS-B56 8 2,3
+   line 0 E: vowels OK | words 0.036 | lively 19.3 | 2.09s
+   line 1 P: vowels OK | words 0.038 | lively 11.9 | 2.14s
+   line 2 P: vowels OK | words 0.037 | lively 13.3 | 2.42s
+   line 3 E: vowels [[2, 'فَاكِر', ['dropped I']]] | words 0.0 | lively 23.1 | 2.0s
+   line 4 P: vowels OK | words 0.049 | lively 14.2 | 3.17s
+   line 5 E: vowels OK | words 0.0 | lively 18.9 | 1.93s
+[FS-B56] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-B56 8 3
+   line 0 E: vowels OK | words 0.036 | lively 19.3 | 2.09s
+   line 1 P: vowels OK | words 0.038 | lively 11.9 | 2.14s
+   line 2 P: vowels OK | words 0.037 | lively 13.3 | 2.42s
+   line 3 E: vowels OK | words 0.043 | lively 19.7 | 1.96s
+   line 4 P: vowels OK | words 0.049 | lively 14.2 | 3.17s
+   line 5 E: vowels OK | words 0.0 | lively 18.9 | 1.93s
   $ fs_words.py FS-B56
   $ fs_story.py FS-B56 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B56/FS-B56.mp4
   $ fs_story.py FS-B56 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B56/cover.png
   $ fs_story.py FS-B56 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B56/qa_sheet.png
-[FS-B56] QA: 16.1s, -14.7 LUFS
-[FS-B56] done in 7.8 min
+[FS-B56] QA: 16.0s, -14.5 LUFS
+[FS-B56] done in 34.0 min
