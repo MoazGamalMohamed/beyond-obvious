@@ -12,7 +12,7 @@ EP = dict(code="FS-A39", kind="لو", title="لو التلج مكانش بيعو
     ("P", "لكن المَيَّة لما بتجمد… حجمها بيزيد فبتخف!"),
     ("E", "ولو كان التلج بيغرق؟ إيه المشكلة؟"),
     ("P", "البحيرات كانت هتتجمد من تحت لفوق… والسمك هيتحبس في التلج!"),
-    ("E", "يعني التلج اللي في الكوباية… بينقذ السمك؟!"),
+    ("E", "يعني التلج… هو اللي بيحمي السمك؟!"),
 ))
 HEADER = "لو التلج بيغرق؟"
 TAIL = 1.4
@@ -29,7 +29,7 @@ BEATS = [
          props=[P("1f9ca", w="التلج", x=820, y=560, size=210, anim="drop")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f9ca", w="هتتجمد", x=360, y=720, size=260, anim="grow"),
          P("1f41f", w="والسمك", x=780, y=720, size=240, anim="shake")], arrow=("لفوق", 540, 520, 540, 900)),
-    dict(shot="react", who="E", mood="happy", arms="point", bg="burst3", sticker=("بينقذ السمك!", "بينقذ"),
+    dict(shot="react", who="E", mood="happy", arms="point", bg="burst3", sticker=("بيحمي السمك!", "بيحمي"),
          props=[P("1f41f", w="السمك", x=820, y=560, size=220, anim="swing")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
