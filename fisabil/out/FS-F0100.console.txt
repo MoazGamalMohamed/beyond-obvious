@@ -1,18 +1,30 @@
   [FS-F0100] line 7: slip-prone word 'الأول' (failed 78% of 60 takes) - consider rewording
 [FS-F0100] check OK (8 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27820.30it/s]
-   rescore line 5 words: 0.42 -> 0.0
-   rescore line 6 words: 0.21 -> 0.0
-  $ fs_words.py FS-F0100
-[FS-F0100] lines [2] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-F0100 8 2
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38235.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45797.99it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 7: 0 -> 1 [('voice', ["third voice at 0.25 s: not Mariam's voice (0.62 to the locked print)"])]
+[FS-F0100] re-voicing only lines [7]
+  $ fisabil_vo.py FS-F0100 8 7
    line 0 E: vowels OK | words 0.037 | lively 20.3 | 1.97s
    line 1 E: vowels OK | words 0.036 | lively 20.8 | 1.9s
-   line 2 P: vowels OK | words 0.0 | lively 15.2 | 2.74s
+   line 2 P: vowels OK | words 0.0 | lively 15.2 | 2.79s
    line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.05s
    line 4 E: vowels OK | words 0.0 | lively 25.8 | 1.89s
    line 5 P: vowels OK | words 0.0 | lively 13.0 | 2.89s
    line 6 P: vowels OK | words 0.0 | lively 15.1 | 4.56s
-   line 7 E: vowels OK | words 0.0 | lively 30.0 | 1.83s
+   line 7 E: vowels OK | words 0.0 | lively 22.1 | 2.08s
   $ fs_words.py FS-F0100
-[FS-F0100] voice verified (all lines pass the gate) in 24.9 min
+[FS-F0100] lines [3, 4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0100 8 3,4
+   line 0 E: vowels OK | words 0.037 | lively 20.3 | 1.97s
+   line 1 E: vowels OK | words 0.036 | lively 20.8 | 2.1s
+   line 2 P: vowels OK | words 0.0 | lively 15.2 | 2.79s
+   line 3 P: vowels OK | words 0.0 | lively 11.9 | 4.67s
+   line 4 E: vowels OK | words 0.0 | lively 23.9 | 1.96s
+   line 5 P: vowels OK | words 0.0 | lively 13.0 | 2.89s
+   line 6 P: vowels OK | words 0.0 | lively 15.1 | 4.56s
+   line 7 E: vowels OK | words 0.0 | lively 22.1 | 1.92s
+  $ fs_words.py FS-F0100
+[FS-F0100] voice verified (all lines pass the gate) in 20.8 min
