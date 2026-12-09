@@ -1,10 +1,32 @@
   [FS-B52] line 0: slip-prone word 'الموبايل' (failed 63% of 107 takes) - consider rewording
   [FS-B52] line 0: slip-prone word 'معايا' (failed 94% of 84 takes) - consider rewording
 [FS-B52] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37730.40it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28690.57it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14726.76it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 1: 0 -> 1 [('voice', ["third voice at 1.50 s: not Mohammed's voice (0.55 to the locked print)"])]
+   rescore line 4: 0 -> 1 [('voice', ['third voice at 1.25 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.79)'])]
+   rescore line 5: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.72)'])]
+[FS-B52] re-voicing only lines [1, 4, 5]
+  $ fisabil_vo.py FS-B52 8 1,4,5
+   line 0 E: vowels OK | words 0.095 | lively 21.1 | 3.0s
+   line 1 P: vowels OK | words 0.0 | lively 16.8 | 3.29s
+   line 2 P: vowels OK | words 0.036 | lively 17.7 | 4.18s
+   line 3 E: vowels OK | words 0.0 | lively 16.6 | 1.69s
+   line 4 P: vowels [[-1, 'voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.63 vs 0.73)']]] | words 0.021 | lively 14.6 | 4.23s
+   line 5 E: vowels OK | words 0.0 | lively 23.9 | 2.12s
+[FS-B52] lines [4] not clean yet -> another round
+  $ fisabil_vo.py FS-B52 8 4
+   line 0 E: vowels OK | words 0.095 | lively 21.1 | 3.0s
+   line 1 P: vowels OK | words 0.0 | lively 16.8 | 3.29s
+   line 2 P: vowels OK | words 0.036 | lively 17.7 | 4.18s
+   line 3 E: vowels OK | words 0.0 | lively 16.6 | 1.69s
+   line 4 P: vowels OK | words 0.021 | lively 16.0 | 4.23s
+   line 5 E: vowels OK | words 0.0 | lively 23.9 | 2.12s
   $ fs_words.py FS-B52
   $ fs_story.py FS-B52 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B52/FS-B52.mp4
   $ fs_story.py FS-B52 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B52/cover.png
   $ fs_story.py FS-B52 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B52/qa_sheet.png
-[FS-B52] QA: 20.1s, -14.4 LUFS
-[FS-B52] done in 6.8 min
+[FS-B52] QA: 20.5s, -14.3 LUFS
+[FS-B52] done in 61.3 min
