@@ -72,6 +72,9 @@ CLIPS = {
     # NASA (public domain)
     "earthnight": dict(file="File:Five Minutes in Orbit (154728).webm"),
     "reentry":    nasa("art001m1203451716", t=30),
+    "centrifuge": dict(url=NASAV + "HD 049 Mercury_Gemini_Apollo_Resource Reel 1/HD 049 Mercury_Gemini_Apollo_Resource Reel 1~large.mp4",
+                       ss=3127.3, t=11.5, crop="iw*0.75:ih*0.75:iw*0.125:ih*0.125",   # 4:3 film, pillarboxed
+                       credit="Mercury, Gemini and Apollo resource reel: astronaut centrifuge, NASA (public domain)"),
     "saturn":     nasa("Ultimate Saturn V Launch w Enhanced Sound", ss=136, t=28),   # launch and climb only (no interview, no black tail)
     "plane":      dict(url=NASAV + "GSFC_20151113_OLYMPEX_m12060_DC8_Chase/GSFC_20151113_OLYMPEX_m12060_DC8_Chase~orig.mp4",
                        credit="NASA (public domain)"),   # NASA DC-8 airliner in flight (279 s)
@@ -86,7 +89,7 @@ CLIPS = {
     "rooster":    dict(file="File:2022-06-15 ŠMARJE GALLIFORMES Gallus gallus domesticus DOMAČA KOKOŠ.webm"),
     "boil":       dict(file="File:Boiling water - 2025 jan 9.webm"),
     "mountains":  dict(file="File:The Himalayan - Mt.Everest Base Camp trek HD Time Lapse.webm", ss=10, t=90),
-    "weights":    dict(file="File:Power Lifting Competition (989710).webm"),
+    # (Commons powerlifting clip dropped: burned-in "TOKYO" mark + brand logos on clothing)
     "bridge":     dict(file="File:Golden Gate Bridge Timelapse.webm"),
     "highjump":   dict(file="File:Saut en hauteur par un athlète américain (Schonfield) (1900).webm"),
     "albatross":  dict(file="File:Laysan albatross takes off (54765778696).webm"),
@@ -125,10 +128,10 @@ SCRIPT = [
     S("hour", "chapter", "", idx=1, hold=2.4),
     S("hour", "shot",
       "You'd feel it instantly. Every part of you suddenly weighs twice as much: your arms, your head, the blood in your veins.",
-      imgs=["clip:weights@3"]),
+      cap="A NASA centrifuge, 1960s", imgs=["clip:centrifuge@0*0.6"]),
     S("hour", "stat",
       "If you weigh seventy kilos today, you'd feel like a hundred and forty. Getting up from a chair would be like standing up with another person on your back.",
-      num=2, suffix="x", title="your weight", sub="70 kg feels like 140 kg", imgs=["clip:weights@12"]),
+      num=2, suffix="x", title="your weight", sub="70 kg feels like 140 kg", imgs=["clip:centrifuge@5.5*0.55"]),
     S("hour", "shot",
       "Your heart would have to push blood up to your brain against twice the pull. Stand up too fast, and the world would go grey. Some people would faint, the way fighter pilots can black out in hard turns.",
       cap="Twice the pull on your blood", imgs=["clip:jet@2"]),
