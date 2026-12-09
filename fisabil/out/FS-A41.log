@@ -352,3 +352,117 @@ l4 cut 0.47s flow=live nbad=0 pauses=0 | اسحبي@0.00 | رجلِك@0.42 | ب�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | أنا@0.33 | قاعدة@0.59 | هنا،@0.91 | هاتولي@1.07 | مخدة!@1.53
 [FS/FS-A41] 19.93s 1195 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A41/FS-A41.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 57/313 [00:00<00:01, 227.75it/s]Loading weights:  37%|███▋      | 115/313 [00:00<00:00, 355.35it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 819.01it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 431/527 [00:00<00:00, 4294.16it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4976.95it/s]
+[2] P/Mohammed: بالكتير الرمل هيغطي نص جسمِك… مش أكتر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16628.97it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28321.91it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('نُصّ', ['extra vowel U']), ('جِسْمِك', ['I->E'])] whisper=0.000 unheard=[] lively=34.4
+     take 2: bad=1 [('جِسْمِك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.1
+     take 3: bad=1 [('الرَّمْل', ['extra vowel e'])] whisper=0.029 unheard=[] lively=14.4
+     take 4: bad=1 [('نُصّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=18.3
+     take 5: bad=1 [('جِسْمِك', ['I->E'])] whisper=0.000 unheard=[] lively=15.9
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+     take 7: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('مِش', ['dropped I'])] whisper=0.000 unheard=[] lively=17.0
+     take 8: bad=2 [('بِالكِتِير', ['dropped I']), ('الرَّمْل', ['extra vowel O'])] whisper=0.000 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: بالكتير الرمل هَيْغَطِّي نُصّ جِسْمِك، مِش أَكْتَر!
+      heard: بالكتير الرمل هيغطي نص جسمك مش اكتر
+      phones: b i l k i t iː r ə r r ɔ m l a h aɪ r ɔ t iː n ʊ s s u ɡ ɪ s m ɪ k m ɪ ʃ a k t ɔ r
+TOTAL dur 17.59 s | lines with vowel issues: 0 | worst whisper 0.208
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10925.62it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17779.56it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.08s flow=tight nbad=1 pauses=0 | إلحقني!@0.00 | أنا@0.66 | في@0.78 | رمال@0.78 | متحركة@1.08 | هغرق!@1.48
+l1 cut 0.10s flow=tight nbad=0 pauses=0 | متخافيش@0.09 | جسمِك@0.65 | أخف@1.18 | من@1.50 | الرمل@1.68 | ده،@2.00 | فهتعومي@2.22 | زي@2.83 | الكورة!@3.01
+l2 cut 0.04s flow=tight nbad=0 pauses=0 | بالكتير@0.00 | الرمل@0.47 | هيغطي@0.79 | نص@1.29 | جسمِك@1.49 | مش@2.01 | أكتر!@2.27
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | يبقى@0.18 | أشد@0.40 | رجلي@0.64 | وأطلع@0.96 | بسرعة!@1.34
+l4 cut 0.00s flow=edges nbad=0 pauses=2 | اسحبي@0.00 | رجلِك@0.42 | بالراحة@0.74 | لو@1.26 | شديتي@1.80 | مرة@2.24 | واحدة،@2.52 | الرمل@2.92 | هيبقى@3.52 | تقيل@3.92 | زي@4.14 | عربية!@4.32
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | خلاص@0.00 | أنا@0.44 | قاعدة@0.70 | هنا،@1.00 | هاتولي@1.18 | مخدة!@1.62
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5448.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 426/527 [00:00<00:00, 4247.75it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4535.02it/s]
+[0] E/Mariam: إلحقني! أنا في رمال متحركة… هغرق!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12807.31it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26925.50it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('اِلْحَقْنِي', ['MSA q (Egyptian says a glottal stop)']), ('فِي', ['interdental th/dh (not Egyptian)']), ('هَغْرَق', ['dropped A*'])] whisper=0.000 unheard=[] lively=19.1
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=24.1
+     take 3: bad=1 [('هَغْرَق', ['dropped A*'])] whisper=0.033 unheard=[] lively=26.1
+     take 4: bad=1 [('هَغْرَق', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=20.2
+     take 5: bad=0 [] whisper=0.033 unheard=[] lively=10.5
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: الحقني! أَنَا في رِمَال مِتْحَرَّكَة، هغرق!
+      heard: الحقني أنا في رمال متحركة هغرق
+      phones: a n iː a n a f r i m ɛ l m ə t a r r a k a h eː s r a
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!
+     take 1: bad=4 [('رِجْلِك', ['dropped I']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.6
+     take 2: bad=3 [('رِجْلِك', ['I->A (unclear)']), ('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=13.7
+     take 3: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 unheard=[] lively=11.7
+     take 4: bad=2 [('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 unheard=[] lively=15.0
+     take 5: bad=4 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.4
+     take 6: bad=3 [('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.8
+     take 7: bad=2 [('هَيِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O'])] whisper=0.016 unheard=[] lively=15.6
+     take 8: bad=3 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.2
+   => BEST bad=2 [(8, 'هَيِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), (9, 'تِقِيل', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O'])] whisper=0.016 (8 takes)  <-- CHECK
+      say: اسحبي رِجْلِك بالراحة، لَو شَدِّيتِي مَرَّة وَاحْدَة، الرَّمْل هَيِبْقَى تِقِيل زي عَرَبِيَّة!
+      heard: اسحب رجلك بالراحة لو شديتي مرة واحدة الرمل هيبقى تقيل زي عربية
+      phones: e s h a b i r i ɡ l i ɡ b r r a x o l aʊ ʃ e d iː t iː m o r n a w a ħ d e r r o m l h a j u p q a t o q i iː l z a j a r o b i j
+TOTAL dur 18.19 s | lines with vowel issues: 1 | worst whisper 0.147
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5198.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 432/527 [00:00<00:00, 4314.61it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4651.02it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12194.33it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18419.76it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.3
+     take 2: bad=1 [('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=11.9
+     take 3: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.016 unheard=[] lively=14.3
+     take 4: bad=3 [('هَيِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.2
+     take 5: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['I->J (vowel heard as consonant)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel U']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.9
+     take 6: bad=4 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('voice', ["third voice at 1.00 s: not Mohammed's voice (0.62 to the locked print)"])] whisper=0.000 unheard=[] lively=15.2
+     take 7: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)', 'extra vowel I']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.9
+     take 8: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=12.6
+   => BEST bad=1 [(9, 'تِقِيل', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لَو شَدِّيتِي مَرَّة وَاحْدَة، الرمل هيبقى تقيل زَيّ عَرَبِيَّة!
+      heard: اسحبي رجلك بالراحة لو شديتي مرة واحدة الرمل هيبقى تقيل زي عربية
+      phones: e s h a b i r i ɡ l i ɡ b r r ɔ h a l a ʃ a d d iː t i m a r n a w a ħ d e r r o m l a h i m e t iː l z a j a a r o b iː j e
+TOTAL dur 18.26 s | lines with vowel issues: 1 | worst whisper 0.147
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5436.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 384/527 [00:00<00:00, 3831.33it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4953.07it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20384.27it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17741.39it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.016 unheard=[] lively=13.3
+     take 2: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=11.6
+     take 3: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.0
+     take 4: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.0
+     take 5: bad=2 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.7
+     take 6: bad=3 [('هَيِبْقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.6
+     take 7: bad=4 [('هَيِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*']), ('voice', ['third voice at 0.00 s: sounds like Yehia, not Mohammed (0.66 vs 0.81)', 'third voice at 2.25 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.79)'])] whisper=0.016 unheard=[] lively=14.0
+     take 8: bad=3 [('لَو', ['dropped A']), ('هَيِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 unheard=[] lively=12.2
+   => BEST bad=2 [(7, 'الرَّمْل', ['article il- not said (ال dropped)']), (11, 'عَرَبِيَّة', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لَو شَدِّيتِي مَرَّة واحدة، الرَّمْل هيبقى تِءِيل زي عربية!
+      heard: اسحبي رجلك بالراحة لو شديتي مرة واحدة الرمل هيبقى تقيل زي عربية
+      phones: ɪ s h a b iː r ɪ ɡ l ɪ k b ə r r ɔ x a l aʊ ʃ e d iː t iː m ɔ r r a l a x d r r ɔ m l h aɪ p ɛ t i iː l z aɪ j a r b ø j
+TOTAL dur 17.97 s | lines with vowel issues: 1 | worst whisper 0.147
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14068.72it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25046.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | إلحقني!@0.00 | أنا@0.49 | في@0.71 | رمال@0.89 | متحركة@1.15 | هغرق!@1.72
+l1 cut 0.10s flow=tight nbad=0 pauses=0 | متخافيش@0.09 | جسمِك@0.65 | أخف@1.18 | من@1.50 | الرمل@1.68 | ده،@2.00 | فهتعومي@2.22 | زي@2.83 | الكورة!@3.01
+l2 cut 0.04s flow=tight nbad=0 pauses=0 | بالكتير@0.00 | الرمل@0.47 | هيغطي@0.79 | نص@1.29 | جسمِك@1.49 | مش@2.01 | أكتر!@2.27
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | يبقى@0.18 | أشد@0.40 | رجلي@0.64 | وأطلع@0.96 | بسرعة!@1.34
+l4 cut 0.19s flow=tight nbad=2 pauses=0 | اسحبي@0.00 | رجلِك@0.46 | بالراحة@0.88 | لو@1.48 | شديتي@1.76 | مرة@2.22 | واحدة،@2.54 | الرمل@2.83 | هيبقى@3.37 | تقيل@3.75 | زي@3.99 | عربية!@4.17
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | خلاص@0.00 | أنا@0.44 | قاعدة@0.70 | هنا،@1.00 | هاتولي@1.18 | مخدة!@1.62
