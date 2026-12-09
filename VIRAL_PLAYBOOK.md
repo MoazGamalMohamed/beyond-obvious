@@ -63,6 +63,29 @@ walked in on, not a title card.
 - Already-rendered, already-scheduled videos keep their covers unless re-rendered;
   retitling their captions (unposted items only) is safe and reversible.
 
+## DEFAULT SPINE: how every video is built, every brand (moaz, Dec 9 2026)
+Source: a viral TikTok moaz shared (https://www.tiktok.com/t/ZPNwTrN2P, reference only, not re-posted). His words:
+"look at the catchy start, going to the topic with unusual information then we go with visual illustration that goes
+to the point and its adding value and information that interest a lot of people as well. just keep these in mind so I
+don't have to send it for every single video." This is the DEFAULT structure for every short, ultra-short and
+long-form chapter on every brand (BO, WL, IZ, FS). The formats in rotation below are variations on it, not exceptions.
+Already-built videos are not changed.
+1. **Catchy start (0-1 s).** Open on the hook: a strange claim, question or image that stops the scroll (A1-A4).
+2. **Straight into the topic with unusual information (by ~3 s).** No setup, no "did you know", no context lecture:
+   the first spoken line already gives the surprising fact or points at the odd detail, something most people have
+   never heard and want to know.
+3. **A visual illustration that goes right to the point.** One clear picture or animation shows the mechanism
+   (cutaway, diagram, side-by-side comparison, a number made visible). Narration and picture say the same thing at
+   the same moment; no decorative B-roll in that beat.
+4. **Real added value that interests a lot of people.** The viewer leaves knowing something true and useful about a
+   broad-interest subject (the body, everyday life, nature, space, history, how things work). Prefer broad appeal
+   over niche trivia.
+Then the usual ending (D1-D3).
+**Topic selection:** when picking or ranking new topics, keep the ones where (a) the unusual fact fits in the first
+spoken line and (b) one visual can explain it. A topic that needs a long setup, or has no clear visual, gets a new
+angle or is dropped. IZ keeps its sung format: the gag is the catchy start, the literal-vs-real meaning is the
+unusual information, Bruno's staging is the illustration.
+
 ## 4. ✅ VIRAL CRITERIA: hard pass/fail gate for every episode, every brand
 > The canonical, always-current list lives in `/mnt/project-files/studio/VIRAL_PLAYBOOK.md` (it has since gained A1 red-arrow covers, B5 tension and C3 creative-angle items). Production checks that copy; this one is a snapshot.
 Standing rule from moaz (Dec 5 2026), so he never has to repeat it. Every episode of every brand must pass
@@ -74,6 +97,7 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 - [ ] A2. The hook (question, claim or gag) is on screen by 1.0 s; first spoken word by 1.0 s (Idiom Zoo: first sung word by 2.5 s, gag moving from frame 0).
 - [ ] A3. The answer is withheld: not in the title, the cover, or the first 3 s.
 - [ ] A4. Front-load the hottest moment (moaz, Dec 5, from MrBeast): the single most engaging, payoff-adjacent beat plays in the first ~2 s, with no slow build-up or ramp; only the final twist is held back for the loop ending. Extends A1-A3 (cold open, no intro). Pair it with best-in-class graphics in every beat to hold >70% viewed.
+- [ ] A5. Spine step 2: the first spoken line goes straight into the topic with the unusual fact or odd detail (no setup, no generic intro). See DEFAULT SPINE.
 
 **B. Pace and dynamism (never monotonic)**
 - [ ] B1. No dead air: no silent gap over 0.8 s, no instrumental intro/outro tail (Idiom Zoo: `trim_dead_air.py` ran).
@@ -84,6 +108,7 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 **C. Substance (real added value)**
 - [ ] C1. One complete, self-contained idea: question, surprising payoff, then why it works in one plain line. Never a bare factoid.
 - [ ] C2. The claim is true and checkable; source noted in the episode file (IZ: meaning and example correct).
+- [ ] C4. Spine step 3: the key explanation is shown by one visual that goes straight to the point, timed with the narration (no decorative B-roll in that beat), on a subject that interests a lot of people. See DEFAULT SPINE.
 
 **D. Ending**
 - [ ] D1. Loopable: the last line or pose flows back into frame 0 (the kicker re-asks the hook or matches the opening).
