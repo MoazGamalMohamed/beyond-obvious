@@ -566,14 +566,82 @@ def draw_frame(ctx, t):
 NUDGE_DEFAULT = "Next experiment drops tomorrow"
 
 
-def follow_nudge(ctx, t):
+def endcard_on():
+    """End card (Dec 8, moaz; every batch from February 2027 on, and anything rebuilt): ep.ENDCARD =
+    dict(follow=..., tease=..., label=...). Micros (ep.NUDGE_LEN) and ep.NUDGE == '' keep the old path."""
+    return bool(getattr(_EP, "ENDCARD", None)) and not hasattr(_EP, "NUDGE_LEN") and getattr(_EP, "NUDGE", "x") != ""
+
+
+def end_t():
+    """End card start: just after the last narrated line, so always after the payoff."""
+    return _TL.lines[-1]["end"] + 0.08
+
+
+def _wrap(ctx, s, size, maxw):
+    out = [""]
+    for w in s.split():
+        c = (out[-1] + " " + w).strip()
+        if not out[-1] or tw(ctx, c, size) <= maxw:
+            out[-1] = c
+        else:
+            out.append(w)
+    return out
+
+
+def tease_card(ctx, t, t0, text, label, y=CAP_Y + 40):
+    """Open loop: a white lab card with the next episode's question under a Watt-yellow
+    'UP NEXT' tab; a little bulb blinks beside it. Stays on the last frame."""
+    k = ease_out_back(prog(t, t0, t0 + 0.4), 1.8)
+    if k < 0.03:                                             # scale(0) guard
+        return
+    size = 62; ls = _wrap(ctx, text, size, 820)
+    if len(ls) > 2:
+        size = 52; ls = _wrap(ctx, text, size, 880)
+    w = max(560, max(tw(ctx, x, size) for x in ls) + 110)
+    lh = size * 1.2; h = len(ls) * lh + 78
+    bob = 7 * math.sin((t - t0) * 5.0)
+    ctx.save(); ctx.translate(W / 2, y + bob); ctx.scale(k, k); ctx.rotate(-0.015)
+    rrect(ctx, -w / 2 + 10, -h / 2 + 12, w, h, 36); ctx.set_source_rgba(0, 0, 0, 0.3); ctx.fill()
+    rrect(ctx, -w / 2, -h / 2, w, h, 36); ctx.set_source_rgb(*WHITE); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(8); ctx.stroke()
+    for j, x in enumerate(ls):
+        txt(ctx, x, 0, -h / 2 + 48 + lh * (j + 0.5), size, INK, shadow=False, sw=0.1)
+    lw = tw(ctx, label, 42) + 44
+    ctx.save(); ctx.translate(-w / 2 + 40 + lw / 2, -h / 2 - 4); ctx.rotate(-0.05)
+    rrect(ctx, -lw / 2, -30, lw, 60, 30); ctx.set_source_rgb(*YEL); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+    txt(ctx, label, 0, 2, 42, INK, shadow=False, sw=0.1)
+    ctx.restore()
+    on = (t - t0) % 0.9 < 0.6                                # blinking bulb on the card's corner
+    bx, by = w / 2 - 6, -h / 2 + 4
+    ctx.arc(bx, by, 30, 0, 2 * math.pi); ctx.set_source_rgb(*(YEL if on else (0.85, 0.82, 0.70))); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+    ctx.rectangle(bx - 12, by + 26, 24, 14); ctx.fill()
+    ctx.restore()
+
+
+def end_card(ctx, t):
+    te = end_t()
+    if t < te:
+        return
+    ec = _EP.ENDCARD
+    follow_nudge(ctx, t, txt_s=ec.get("follow", "Follow: new experiments every day"), t0=te, t1=_TL.duration + 1.0)
+    tease_card(ctx, t, te + 0.55, ec.get("tease") or "Next experiment drops tomorrow", ec.get("label", "UP NEXT"))
+
+
+def follow_nudge(ctx, t, txt_s=None, t0=None, t1=None):
     """Indirect follow reminder: a chip with a winking Watt-yellow bulb dot and a pulsing
-    red follow button, in the last ~3 s. Text per episode via ep.NUDGE ('' turns it off)."""
-    txt_s = getattr(_EP, "NUDGE", NUDGE_DEFAULT)
+    red follow button, in the last ~3 s. Text per episode via ep.NUDGE ('' turns it off).
+    With ep.ENDCARD set, end_card() calls it with its own text and window instead."""
+    if txt_s is None:
+        if endcard_on():
+            return end_card(ctx, t)
+        txt_s = getattr(_EP, "NUDGE", NUDGE_DEFAULT)
     # episodes: last 3.3 s at the top; 6-7 s micros (Feb 2027 on): ep.NUDGE_LEN ~1.5 s right after
     # the payoff, at ep.NUDGE_Y (the caption line, empty by then), scaled by ep.NUDGE_K
-    t0 = _TL.duration - getattr(_EP, "NUDGE_LEN", 3.3)
-    t1 = _TL.duration - getattr(_EP, "NUDGE_GAP", 0.3)
+    if t0 is None:
+        t0 = _TL.duration - getattr(_EP, "NUDGE_LEN", 3.3)
+        t1 = _TL.duration - getattr(_EP, "NUDGE_GAP", 0.3)
     if not txt_s or not (t0 <= t < t1):
         return
     a = ease_out_back(prog(t, t0, t0 + 0.35), 2.0)
@@ -810,7 +878,62 @@ def _beat_grid(m, dur):
     return per, ph
 
 
+_CLEAN_SIDE = None
+
+
+def _mca():
+    sys.path.insert(0, os.environ.get("MICRO_TESTS", "/mnt/project-files/studio/micro_tests"))
+    import micro_clean_audio
+    return micro_clean_audio
+
+
+def mix_clean(tl, meta, sfx_list, wav):
+    """Feb 2027 micros (ep.CLEAN_MIX): the long-form clean mix. Tonal SFX only, no swish on
+    every cut, slow side-chain duck, bed band-limited and set -15/-24 dB re the voice."""
+    global _CLEAN_SIDE
+    C = _mca()
+    n = int(tl.duration * SR)
+    V = np.zeros(n, np.float32)
+    spans = []
+    for ln in tl.lines:
+        i = int(ln["start"] * SR); a = ln["audio"]; a = C.edge_fade(a / (np.max(np.abs(a)) + 1e-9) * 0.9, SR)
+        V[i:i + len(a)] += a[: n - i]
+        spans.append(C.active_span(a, SR, ln["start"]))
+    F = np.zeros(n, np.float32); acc = []
+    for (when, name, g) in sfx_list:
+        if callable(name):
+            name = name(tl)
+        s = C.sfx(name, SR)
+        if s is None:                                          # wl_fun tonal one-shots (boing, sparkle, zap)
+            import wl_fun
+            s = wl_fun.sfx(name) if name not in ("zap",) else sfx(name)
+            if s is None:
+                s = np.zeros(10, np.float32)
+        if name == "riser":
+            i = int((tl.s(when) - len(s) / SR) * SR)
+        elif name in ("whoosh", "rewind"):
+            i = int((tl.s(when) - 0.24) * SR)
+        else:
+            i = int(tl.s(when) * SR)
+        i = max(0, i)
+        F[i:i + len(s)] += (s * g)[: n - i]
+        if np.any(s):
+            acc.append(C.accent_span(i / SR, s, SR))
+    peak_t = tl.s(meta["peak"])
+    M = _music_aligned(os.path.join(MUSIC, meta["music"]), tl.duration, peak_t)[:n]
+    tl.beat = _beat_grid(M, tl.duration)
+    tl.beat_times = np.arange(tl.beat[1], tl.duration, tl.beat[0])
+    _CUTS.clear()
+    last = max(b for a, b in spans) if spans else tl.duration
+    out = C.clean_mix(V, F, M, SR, tail_t=last + 0.15)
+    _CLEAN_SIDE = (spans, acc)
+    sf.write(wav, out, SR)
+    return wav
+
+
 def mix(tl, meta, sfx_list, wav):
+    if getattr(_EP, "CLEAN_MIX", False):
+        return mix_clean(tl, meta, sfx_list, wav)
     n = int(tl.duration * SR)
     V = np.zeros(n, np.float32)
     for ln in tl.lines:
@@ -862,7 +985,11 @@ def load(ep):
 
 def render(ep, out_mp4, workers=int(os.environ.get("WL_WORKERS", "4"))):
     tl = load(ep)
-    wav = mix(tl, ep.META, ep.SFX, out_mp4 + ".mix.wav")
+    sfx_list = list(ep.SFX)
+    if endcard_on():                                          # end card: pop on the follow chip, ding on the tease
+        te = end_t()
+        sfx_list += [(te, "pop", 0.6), (te + 0.55, "ding", 0.5)]
+    wav = mix(tl, ep.META, sfx_list, out_mp4 + ".mix.wav")
     if use_newbar():
         fps = NEWBAR["fps"]; n = int(tl.duration * fps)
         with mp.get_context("fork").Pool(workers) as pool:
@@ -873,6 +1000,10 @@ def render(ep, out_mp4, workers=int(os.environ.get("WL_WORKERS", "4"))):
             core.encode(pool.imap(_frame, range(n), chunksize=4), wav, out_mp4)
     os.remove(wav)
     print(f"OK  {tl.duration:5.1f}s  {n} frames -> {out_mp4}")
+    if getattr(_EP, "CLEAN_MIX", False) and _CLEAN_SIDE:      # independent check of the final file
+        C = _mca(); lines = os.path.splitext(out_mp4)[0] + ".lines.json"
+        C.write_lines(lines, *_CLEAN_SIDE)
+        C.gate(out_mp4, lines)
 
 
 def cover(ep, t, path):

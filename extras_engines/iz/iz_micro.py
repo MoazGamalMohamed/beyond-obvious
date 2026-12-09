@@ -94,7 +94,43 @@ def micro_captions(ctx, t):                     # no leftover caption from the v
 E.draw_captions = micro_captions
 # audio: song + the engine's own SFX layer, cut to the window with tiny fades
 song, ssr = sf.read(os.path.join(ep_dir, "master.wav"), dtype="float32", always_2d=True)
-fx = E.sfx_track(len(song), ssr)
+CLEAN = os.environ.get("IZ_CLEAN", "1") != "0"     # Feb 2027 on (moaz, Dec 9): tonal SFX + audio gate
+if CLEAN:
+    sys.path.insert(0, os.environ.get("MICRO_TESTS", "/mnt/project-files/studio/micro_tests"))
+    import micro_clean_audio as MCA
+
+
+def clean_sfx_track(n, sr):
+    """E.sfx_track with the same cues, but the band-passed white-noise whoosh on each act
+    change is replaced by a tonal swoosh (the pop and ding were already tonal)."""
+    out = np.zeros(n, dtype=np.float32)
+
+    def add(sig, t):
+        i = int(t * sr)
+        if 0 <= i < n:
+            j = min(n, i + len(sig)); out[i:j] += sig[: j - i]
+    whoosh = MCA.whoosh(sr, 0.42, 1.0)
+    whoosh *= 0.16 / (np.abs(whoosh).max() + 1e-9)
+    Lp = int(0.07 * sr); tp = np.arange(Lp) / sr
+    pop = (np.sin(2 * np.pi * (900 - 6000 * tp) * tp) * np.exp(-tp * 55)).astype(np.float32) * 0.16
+    Ld = int(0.7 * sr); td = np.arange(Ld) / sr
+    ding = ((np.sin(2 * np.pi * 1320 * td) + 0.5 * np.sin(2 * np.pi * 1980 * td)) * np.exp(-td * 6)).astype(np.float32) * 0.10
+    TL = E._TL
+    for act, t0, t1 in TL.spans[1:]:
+        add(whoosh, t0 - 0.21)
+    starts = {sp[1] for sp in TL.spans}
+    for t0, t1, act, name, tilt in TL.shots:
+        if act in ("gag", "explain") and all(abs(t0 - s0) > 0.05 for s0 in starts):
+            add(pop, t0)
+    add(ding, TL.payoff0 + 0.1)
+    return out
+
+
+if CLEAN:
+    fx = clean_sfx_track(len(song), ssr)
+    MCA.assert_tonal(fx, ssr, what="IZ SFX layer")
+else:
+    fx = E.sfx_track(len(song), ssr)
 mix = song + fx[:, None]
 over = np.abs(mix) > 0.9
 mix[over] = np.sign(mix[over]) * (0.9 + 0.1 * np.tanh((np.abs(mix[over]) - 0.9) / 0.1))
@@ -111,3 +147,5 @@ import multiprocessing as mp
 with mp.get_context("fork").Pool(4) as pool:
     E.core.encode(pool.imap(E.frame_bytes_newbar, range(i0, i0 + n), chunksize=2), wav, out_mp4, fps=fps)
 print(f"OK {TB - TA:.2f}s window {TA:.2f}-{TB:.2f} of {dur:.1f}s -> {out_mp4}")
+if CLEAN:                                          # independent check of the final file (sung mode)
+    MCA.gate(out_mp4)

@@ -326,6 +326,70 @@ def follow_nudge(ctx, t, tl, txt_s, span=3.3, end_gap=0.3, y=178, k=1.0):
     ctx.restore()
 
 
+# ==================================================================== end card (Dec 8, moaz)
+# Growth change for every batch from February 2027 on (and anything rebuilt): after the LAST spoken
+# line (so always after the payoff) comes a ~2 s end card: Pip's follow chip ("a new one every
+# day") pops first, then the open loop, a TOMORROW card with a one-line tease of the next BO
+# episode, which stays on the last frame. META keys: "next_tease" (the tease, no answer in it),
+# "follow" (chip text), "endcard" (False = old 3.3 s nudge). 6-7 s micros (META nudge_len) keep
+# their own short nudge.
+END_TAIL = 2.1
+FOLLOW_BO = "Follow: a new one every day"
+TEASE_BO = "Tomorrow's is even weirder."
+
+
+def endcard_on(meta):
+    return meta.get("endcard", "nudge_len" not in meta)
+
+
+def end_t(tl):
+    """End card start: just after the last spoken line."""
+    return tl.lines[-1].end + 0.08
+
+
+def _wrap(ctx, s, size, maxw):
+    D.font(ctx, size); out = [""]
+    for w in s.split():
+        c = (out[-1] + " " + w).strip()
+        if not out[-1] or D.text_w(ctx, c) <= maxw:
+            out[-1] = c
+        else:
+            out.append(w)
+    return out
+
+
+def tease_card(ctx, t, t0, text, y, label="TOMORROW"):
+    """Open-loop card: GOLD 'TOMORROW' tab on a white card with the tease; a red arrow points in."""
+    k = ease_out_back(prog(t, t0, t0 + 0.4), 1.8)
+    if k < 0.03:                                           # scale(0) guard
+        return
+    size = 60; lines = _wrap(ctx, text, size, 820)
+    if len(lines) > 2:
+        size = 50; lines = _wrap(ctx, text, size, 880)
+    D.font(ctx, size)
+    w = max(560, max(D.text_w(ctx, s) for s in lines) + 110)
+    lh = size * 1.18; h = len(lines) * lh + 76
+    bob = 7 * math.sin((t - t0) * 5.0)
+    ctx.save(); ctx.translate(W / 2, y + bob); ctx.scale(k, k); ctx.rotate(0.015)
+    D.rrect(ctx, -w / 2 + 10, -h / 2 + 12, w, h, 40); ctx.set_source_rgba(0, 0, 0, 0.32); ctx.fill()
+    D.rrect(ctx, -w / 2, -h / 2, w, h, 40); ctx.set_source_rgb(*WHITE); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(8); ctx.stroke()
+    for j, s in enumerate(lines):
+        D.text(ctx, s, 0, -h / 2 + 46 + lh * (j + 0.5), size, INK)
+    ctx.save(); ctx.translate(-w / 2 + 150, -h / 2 - 4); ctx.rotate(-0.05)
+    D.label(ctx, label, 0, 0, size=40, fg=INK, bg=GOLD); ctx.restore()
+    ctx.restore()
+    red_arrow(ctx, W / 2 + w * 0.22 * k, y + bob + h / 2 * k + 8, math.radians(75), t, L=150, a=min(1.0, k))
+
+
+def end_card(ctx, t, tl, meta):
+    te = end_t(tl)
+    if t < te:
+        return
+    follow_nudge(ctx, t, tl, meta.get("follow", FOLLOW_BO), span=tl.duration - te, end_gap=-1.0)
+    tease_card(ctx, t, te + 0.55, meta.get("next_tease") or TEASE_BO, meta.get("tease_y", 1440))
+
+
 def bo_brand_tag(ctx):
     D.font(ctx, 34); s = "BEYOND OBVIOUS"; w = D.text_w(ctx, s) + 92
     D.rrect(ctx, 40, H - 92, w, 56, 28); ctx.set_source_rgba(*INK, 0.80); ctx.fill()
@@ -347,6 +411,9 @@ def bo_hud(ctx, t, tl, meta):
         if a > 0.03:
             ctx.save(); ctx.translate(W / 2, meta.get("cta_y", 1520)); ctx.scale(a, a)
             D.label(ctx, no_emoji(meta["comment"]), 0, 0, size=46, fg=INK, bg=YELLOW); ctx.restore()
+    if endcard_on(meta):
+        end_card(ctx, t, tl, meta)
+        return
     follow_nudge(ctx, t, tl, meta.get("nudge", "Tomorrow's is even weirder."),
                  span=meta.get("nudge_len", 3.3), end_gap=meta.get("nudge_gap", 0.3),
                  y=meta.get("nudge_y", 178), k=meta.get("nudge_k", 1.0))
@@ -477,7 +544,10 @@ def _setup():
     for name, tex in getattr(EP, "EQS", {}).items():
         EQ[name] = eq_png(tex, EP.META["id"] + "_" + name)
     _META = dict(EP.META)
-    _TL = core.Timeline(EP.SCRIPT, lead_in=EP.META.get("lead_in", 0.3), default_gap=0.14, tail=EP.META.get("tail", 0.9))
+    tail = EP.META.get("tail", 0.9)
+    if endcard_on(EP.META):
+        tail = max(tail, END_TAIL)                          # room for the end card after the last line
+    _TL = core.Timeline(EP.SCRIPT, lead_in=EP.META.get("lead_in", 0.3), default_gap=0.14, tail=tail)
     if _META.get("cta_mark") in _TL.marks:
         _META["cta_t"] = _TL.s(_META["cta_mark"])
     if hasattr(EP, "setup"):
@@ -489,19 +559,70 @@ def build(mode, out_mp4):
     global _CFG
     _CFG = PRESETS[mode]; core.FPS = _CFG["fps"]; _setup()
     peak_t = _TL.s(_META["peak"]) if _META.get("peak") in _TL.marks else _TL.duration * 0.6
-    bed = M.bed(_TL.duration, peak_t, bpm=_META.get("bpm", 100))
-    gen = {"whoosh": M.whoosh(), "ding": M.ding(), "pop": M.pop(), "riser": M.riser(1.4), "ding_hi": M.ding(1760)}
+    clean = bool(_META.get("clean_audio"))                  # Feb 2027 micros: clean mix + audio gate
+    if clean:
+        C = _clean_mod()
+        bed = _clean_bed(_TL.duration, peak_t, _META.get("bpm", 100), C)
+        gen = {k: C.sfx(k, core.SR) for k in ("whoosh", "ding", "pop", "riser", "ding_hi")}
+        end_fx = (C.pop(core.SR), C.ding(core.SR, 1320.0))
+    else:
+        bed = M.bed(_TL.duration, peak_t, bpm=_META.get("bpm", 100))
+        gen = {"whoosh": M.whoosh(), "ding": M.ding(), "pop": M.pop(), "riser": M.riser(1.4), "ding_hi": M.ding(1760)}
+        end_fx = (M.pop(), M.ding(1320))
     from wl_kit import _mix
     sfx = []
     for ev in EP.SFX:
         w, nm = ev[0], ev[1]; off = ev[2] if len(ev) > 2 else 0.0
-        sfx.append(((_TL.s(w) if w in _TL.marks else float(w)) + off, gen.get(nm, M.pop()), 0.9))
-    wav = _mix(_TL, bed, sfx, out_mp4 + ".mix.wav")
+        sfx.append(((_TL.s(w) if w in _TL.marks else float(w)) + off, gen.get(nm, gen["pop"]), 0.9))
+    if endcard_on(_META):                                   # end card: pop on the chip, ding on the tease
+        te = end_t(_TL)
+        sfx += [(te, end_fx[0], 0.6), (te + 0.55, end_fx[1], 0.55)]
+    wav = (_clean_mix if clean else _mix)(_TL, bed, sfx, out_mp4 + ".mix.wav")
     n = int(_TL.duration * _CFG["fps"]); os.environ["WL_CRF"] = _CFG["crf"]
     print(f"[{_META['id']}/{mode}] {_TL.duration:.1f}s {n}f @{_CFG['fps']}", flush=True)
     with mp.get_context("fork").Pool(int(os.environ.get("WK", "4"))) as pool:
         core.encode(pool.imap(_frame_q, range(n), chunksize=2), wav, out_mp4, fps=_CFG["fps"])
     os.remove(wav); print("OK ->", out_mp4, flush=True)
+    if clean:                                               # independent check of the final file
+        lines = os.path.splitext(out_mp4)[0] + ".lines.json"
+        C.write_lines(lines, [C.active_span(ln.audio, core.SR, ln.start) for ln in _TL.lines],
+                      [C.accent_span(tt, arr, core.SR) for tt, arr, g in sfx])
+        C.gate(out_mp4, lines)
+
+
+# ---------------------------------------------------------------- clean audio (micros, Feb 2027)
+def _clean_mod():
+    sys.path.insert(0, os.environ.get("MICRO_TESTS", "/mnt/project-files/studio/micro_tests"))
+    import micro_clean_audio
+    return micro_clean_audio
+
+
+def _clean_bed(dur, peak_t, bpm, C):
+    """The same procedural bed, with its noise riser and 45-120 Hz kick swapped for tonal ones."""
+    old = M.riser, M.kick
+    M.riser = lambda dur=2.0, gain=0.5: C.riser(core.SR, dur, gain)
+    M.kick = lambda dur=0.22, gain=0.9: C.kick(core.SR, 0.18, gain)
+    try:
+        return M.bed(dur, peak_t, bpm=bpm)
+    finally:
+        M.riser, M.kick = old
+
+
+def _clean_mix(tl, bed, sfx_events, wav):
+    import soundfile as sf
+    C = _clean_mod(); sr = core.SR
+    n = int(tl.duration * sr) + sr
+    dia = np.zeros(n, np.float32)
+    for ln in tl.lines:
+        i = int(ln.start * sr); seg = C.edge_fade(ln.audio, sr)[: n - i]; dia[i:i + len(seg)] += seg
+    fx = np.zeros(n, np.float32)
+    for (tt, arr, g) in sfx_events:
+        i = max(0, int(tt * sr)); seg = (arr * g)[: n - i]; fx[i:i + len(seg)] += seg
+    mb = np.zeros(n, np.float32); mb[: min(n, len(bed))] = bed[:n]
+    last = max(ln.end for ln in tl.lines)
+    out = C.clean_mix(dia, fx, mb, sr, tail_t=last + 0.15)[: int(tl.duration * sr)]
+    sf.write(wav, out, sr)
+    return wav
 
 
 def timeline_only():

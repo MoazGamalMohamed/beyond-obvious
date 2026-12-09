@@ -546,6 +546,10 @@ def main():
     with mp.get_context("fork").Pool(4) as pool:
         core.encode(pool.imap(_fb, range(n), chunksize=4), a.audio, a.out, fps=_FPS)
     print(f"OK {DUR:.1f}s ({n} frames @ {_FPS}) -> {a.out}")
+    if not a.draft:                                   # clean-audio gate on the final file (moaz, Dec 9)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import micro_clean_audio as MCA
+        MCA.gate(a.out)
 
 
 if __name__ == "__main__":

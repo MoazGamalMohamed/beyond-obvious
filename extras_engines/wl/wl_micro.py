@@ -307,6 +307,7 @@ def render(epid, out="/home/user/wl_micro"):
         ep.NUDGE = sp.get("nudge") or "New experiment every day"   # or a tease of the next micro
         ep.NUDGE_LEN, ep.NUDGE_GAP, ep.NUDGE_Y, ep.NUDGE_K = 1.5, 0.1, P.CAP_Y, 1.3
         ep.TAIL = 1.3
+        ep.CLEAN_MIX = True                 # clean mix + audio_qa_micro gate (moaz, Dec 9)
     mp4 = os.path.join(out, item["file"])
     P.render(ep, mp4)
     cov = mp4.replace(".mp4", "_cover.jpg")
