@@ -1,0 +1,43 @@
+  [FS-F0301] line 0: slip-prone word 'أول' (failed 68% of 84 takes) - consider rewording
+  [FS-F0301] line 0: slip-prone word 'قبل' (failed 61% of 126 takes) - consider rewording
+  [FS-F0301] line 3: slip-prone word 'رجعوا' (failed 100% of 24 takes) - consider rewording
+  [FS-F0301] line 3: slip-prone word 'فاكر' (failed 82% of 17 takes) - consider rewording
+  [FS-F0301] line 4: slip-prone word 'إحنا' (failed 65% of 136 takes) - consider rewording
+[FS-F0301] check OK (10 lines)
+  $ fisabil_vo.py FS-F0301 8
+   line 0 E: vowels [[8, 'تِلِفّ', ['extra vowel A']], [12, 'الحُوض', ['article l not said (ال dropped)']]] | words 0.074 | lively 19.0 | 4.15s
+   line 1 P: vowels [[0, 'خَالِص', ['dropped I']]] | words 0.0 | lively 14.5 | 2.84s
+   line 2 P: vowels OK | words 0.0 | lively 11.5 | 4.44s
+   line 3 P: vowels OK | words 0.037 | lively 15.9 | 2.49s
+   line 4 P: vowels OK | words 0.019 | lively 13.3 | 4.36s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 2.6s
+   line 6 E: vowels OK | words 0.118 | lively 13.2 | 2.4s
+   line 7 P: vowels OK | words 0.0 | lively 13.0 | 3.67s
+   line 8 E: vowels OK | words 0.036 | lively 20.1 | 2.12s
+   line 9 P: vowels OK | words 0.0 | lively 34.8 | 1.56s
+[FS-F0301] lines [0, 1] not clean yet -> another round
+  $ fisabil_vo.py FS-F0301 8 0,1
+   line 0 E: vowels [[12, 'الحُوض', ['article l not said (ال dropped)']]] | words 0.078 | lively 16.3 | 4.16s
+   line 1 P: vowels OK | words 0.125 | lively 15.6 | 2.96s
+   line 2 P: vowels OK | words 0.0 | lively 11.5 | 4.44s
+   line 3 P: vowels OK | words 0.037 | lively 15.9 | 2.49s
+   line 4 P: vowels OK | words 0.019 | lively 13.3 | 4.36s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 2.6s
+   line 6 E: vowels OK | words 0.118 | lively 13.2 | 2.4s
+   line 7 P: vowels OK | words 0.0 | lively 13.0 | 3.67s
+   line 8 E: vowels OK | words 0.036 | lively 20.1 | 2.12s
+   line 9 P: vowels OK | words 0.0 | lively 34.8 | 1.56s
+[FS-F0301] lines [0] not clean yet -> another round
+  $ fisabil_vo.py FS-F0301 8 0
+   line 0 E: vowels [[0, 'أَوِّل', ['I->A (unclear)']], [8, 'تِلِفّ', ['I->J (vowel heard as consonant)', 'I->A (unclear)']]] | words 0.0 | lively 21.7 | 4.15s
+   line 1 P: vowels OK | words 0.125 | lively 15.6 | 2.96s
+   line 2 P: vowels OK | words 0.0 | lively 11.5 | 4.44s
+   line 3 P: vowels OK | words 0.037 | lively 15.9 | 2.49s
+   line 4 P: vowels OK | words 0.019 | lively 13.3 | 4.36s
+   line 5 P: vowels OK | words 0.0 | lively 15.7 | 2.6s
+   line 6 E: vowels OK | words 0.118 | lively 13.2 | 2.4s
+   line 7 P: vowels OK | words 0.0 | lively 13.0 | 3.67s
+   line 8 E: vowels OK | words 0.036 | lively 20.1 | 2.12s
+   line 9 P: vowels OK | words 0.0 | lively 34.8 | 1.56s
+[FS-F0301] lines [0] not clean yet -> stop
+[FS-F0301] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0301 fix
