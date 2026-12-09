@@ -222,4 +222,10 @@ ERRORS = [
     ("2026-12-09", "F0200 cold L3 («بيغسل نَفْسُه؟! بمَيَّة وصابون؟»: extra vowel in بيغسل after tightening; بمية fails 97% of takes)",
      "reworded: «بيغسل نَفْسُه؟! مَيَّة وصابون؟» (drops the slip-prone بمية; his words)",
      "films/FS_F02 (cold)"),
+    ("2026-12-09", "F0103 c3 L12 («وبكره نوصل عند الهرم… ونبات هناك.»: each take broke a different word: وبكره U->A, نوصل light ص, هناك A->I)",
+     "reworded: «وبكره نوصل الهرم.» (his words, fewer risky ones)",
+     "films/FS_F01 (c3)"),
+    ("2026-12-09", "F0103 c3 L13 («ووقت الفيضان… المَيَّة كانت بتوصل لقنوات قريبة من الهرم.»: MSA q in وقت, لقنوات, قريبة every take)",
+     "reworded: «وفي الفيضان… النيل كان بيوصل جنب الهرم.» (no ق; his words)",
+     "films/FS_F01 (c3)"),
 ]
