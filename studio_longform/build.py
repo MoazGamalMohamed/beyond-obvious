@@ -183,6 +183,8 @@ def draw_scene(c, seg, lt):
     if scene == "statement":
         if d.get("title") or d.get("sub"):
             if photo:
+                if d.get("dim"):     # bright footage: darken the whole frame first
+                    c.set_source_rgba(0, 0, 0, d["dim"]); c.paint()
                 _center_band(c)      # legibility band behind centered title on a photo
             else:
                 sc.vignette(c, 0.22)

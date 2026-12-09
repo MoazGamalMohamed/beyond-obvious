@@ -94,7 +94,7 @@ SCRIPT = [
     # ==================== COLD OPEN ====================
     S("cold", "statement",
       "In the time it takes me to say this sentence, you will go blind about ten times. And you won't notice a thing.",
-      title="YOU'RE ABOUT TO GO BLIND. 10 TIMES.", imgs=["clip:eye@0*0.8"]),
+      title="YOU'LL GO BLIND 10 TIMES", dim=0.38, imgs=["clip:eye@0*0.8"]),
     S("cold", "shot",
       "Your eyes are jumping right now, about three times a second. And during every jump, your brain throws away what you see, then stitches the pieces back together so smoothly that you never suspect a thing.",
       viz="gaze"),
@@ -209,7 +209,7 @@ SCRIPT = [
     # ==================== 5. THE PAINTED WORLD ====================
     S("k1000", "shot",
       "So why don't you notice it with both eyes open? Because the two blind spots fall on different parts of the scene, and each eye covers the other's gap. Close one eye, and the hole is there all day. You still never see it.",
-      cap="Each eye covers the other's gap", imgs=["clip:park@10"]),
+      cap="Each eye covers the other's gap", imgs=["clip:street2@2"]),
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "statement",
       "One more test. Hold your thumb out at arm's length, and look at the nail.",
@@ -237,7 +237,7 @@ SCRIPT = [
       cap="More than half never noticed", imgs=["clip:street@63*0.8"]),
     S("million", "statement",
       "It's called change blindness. Your brain doesn't record the world like a camera. It keeps a rough sketch, and fills in the details when you look.",
-      title="YOUR BRAIN KEEPS A SKETCH, NOT A VIDEO", imgs=["clip:park@20"]),
+      title="A SKETCH, NOT A VIDEO", imgs=["clip:park@48"]),
 
     # ==================== 6. SO WHAT ARE YOU SEEING? ====================
     S("payoff", "chapter", "", idx=6, hold=2.4),
@@ -258,7 +258,7 @@ SCRIPT = [
       imgs=["clip:retina@4*0.7"]),
     S("payoff", "shot",
       "And that's not a flaw. If you saw every smear, every blink and every hole, the world would be an unwatchable mess. The edit is what lets you see at all.",
-      imgs=["clip:park@40"]),
+      imgs=["clip:park@36"]),
     S("payoff", "statement",
       "So the next time you look in a mirror and your eyes seem perfectly still, remember: they aren't. You're watching your brain's final cut.",
       title="YOU'RE WATCHING THE FINAL CUT", imgs=["bo vision eye closeup"]),

@@ -203,7 +203,7 @@ SCRIPT = [
       imgs=["clip:ship@2", "clip:cranes@10"]),
     S("year", "shot",
       "In 2017, a cyberattack wiped the computers of Maersk, one of the world's biggest shipping companies. Its port terminals around the world slowed to a crawl.",
-      cap="Maersk, June 2017", imgs=["clip:portnight@4"]),
+      cap="NotPetya cyberattack, June 2017", imgs=["clip:portnight@22"]),
     S("year", "stat",
       "It took about ten days to reinstall four thousand servers and forty-five thousand computers. That was one company. Now imagine every company, at once.",
       num=45000, suffix="", title="computers reinstalled", sub="plus 4,000 servers, in about ten days", imgs=["clip:cranes@30"]),
