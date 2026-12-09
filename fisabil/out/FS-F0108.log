@@ -1,0 +1,82 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6341.93it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5294.33it/s]
+[0] E/Mariam: يعني مش فضائيين خالص؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14684.05it/s]
+     take 1: bad=3 [('يَعْنِي', ['extra vowel A']), ('فَضَائِيِّين', ['dropped I']), ('خَالِص', ['dropped I'])] whisper=0.056 unheard=[] lively=18.3
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=18.1
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: يعني مِش فضائيين خالص؟
+      heard: يعني مش فضائيين خالص
+      phones: j a n i m ɪ ʃ f ɔ d ɔ i j iː n x ɔ l ə s
+[1] P/Mohammed: لأ… ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.
+     take 1: bad=2 [('بِمَيَّة', ['dropped A*']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=10.7
+     take 2: bad=1 [('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=9.8
+     take 3: bad=1 [('بِمَيَّة', ['said light (0.90 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.7
+     take 4: bad=4 [('لَأ', ['dropped A']), ('بِمَيَّة', ['I->A (unclear)', 'dropped A*']), ('وِرَمْل', ['extra vowel A']), ('وِحِبَال', ['I->A (unclear)'])] whisper=0.029 unheard=[] lively=9.1
+     take 5: bad=2 [('بِمَيَّة', ['dropped A*', 'shadda not held (doubled consonant said single) (0.59 vs moaz 1.48)']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.057 unheard=[] lively=13.7
+     take 6: bad=3 [('بِمَيَّة', ['said light (0.96 x plain a, needs <= 0.85): heavy letter not heard']), ('وِرَمْل', ['extra vowel A']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=12.3
+     take 7: bad=2 [('زَيِّي', ['dropped A']), ('وِرَمْل', ['extra vowel A'])] whisper=0.029 unheard=[] lively=10.0
+     take 8: bad=2 [('بِمَيَّة', ['dropped A*']), ('وِحِبَال', ['I->A (unclear)'])] whisper=0.029 unheard=[] lively=19.5
+   => BEST bad=1 [(4, 'بِمَيَّة', ['said light (0.90 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَأ، نَاس زَيِّي وِزَيَّك، بِمَيَّة وِرَمْل وحبال وِعَءْل.
+      heard: لا ناس زي وزيك بمية ورمل وحبال وعقل
+      phones: l a n e z z a j uː z a j a k b i m a j a w r a m l uː ħ b a l w aː ʔ l
+[2] P/Mohammed: وعشرين سنة صبر.
+     take 1: bad=0 [] whisper=0.071 unheard=[] lively=13.6
+     take 2: bad=0 [] whisper=0.286 unheard=[] lively=15.0
+     take 3: bad=1 [('سَنَة', ['A->O', 'taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.286 unheard=[] lively=14.5
+     take 4: bad=1 [('سَنَة', ['A->O'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=1 [('سَنَة', ['A->O'])] whisper=0.286 unheard=[] lively=14.9
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=18.1
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: وِعِشْرِين سنة صَبْر.
+      heard: وعشرين سنة صبر
+      phones: w ɛ ʃ r iː n s a n a s ɔ b r
+[3] E/Mariam: أنا هروح الهرم بكره… وأقول للحجر: شكرًا يا ميرر!
+     take 1: bad=3 [('وِأَقُول', ['dropped U']), ('لِلْحَجَر', ['dropped A*', 'dropped A*']), ('شُكْرًا', ['dropped A*'])] whisper=0.344 unheard=['واول', 'لحجر'] lively=26.6
+     take 2: bad=1 [('لِلْحَجَر', ['I->A (unclear)', 'dropped A*'])] whisper=0.000 unheard=[] lively=23.7
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=18.4
+     take 4: bad=0 [] whisper=0.024 unheard=[] lively=29.3
+   => BEST bad=0 [] whisper=0.024 (4 takes)
+      say: أَنَا هَرُوح الهَرَم بُكْرَة، وِأَقُول لِلْحَجَر: شُكْرًا يَا مِيرِر!
+      heard: أنا هروح الهرم بكرة وأقول الحجر شكرا يا ميرر
+      phones: ʔ a n a h a r uː ħ e l h a r a m b u k r a w i j a u l i a l ħ a ɡ a r ʃ o k ɹ a n a m i r r
+TOTAL dur 9.73 s | lines with vowel issues: 1 | worst whisper 0.024
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4823.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5275.22it/s]
+[1] P/Mohammed: لأ… ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26798.65it/s]
+     take 1: bad=2 [('بِمَيَّة', ['dropped A*']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=17.3
+     take 2: bad=2 [('بِمَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard']), ('وِرَمْل', ['A->U'])] whisper=0.000 unheard=[] lively=11.0
+     take 3: bad=1 [('بِمَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=10.8
+     take 4: bad=2 [('بِمَيَّة', ['dropped A*']), ('وِرَمْل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=11.0
+     take 5: bad=3 [('وِزَيَّك', ['shadda not held (doubled consonant said single) (0.58 vs moaz 1.32)']), ('بِمَيَّة', ['dropped A*']), ('وِرَمْل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=3 [('وِزَيَّك', ['shadda not held (doubled consonant said single) (0.3 vs moaz 1.32)']), ('بِمَيَّة', ['said light (1.06 x plain a, needs <= 0.85): heavy letter not heard']), ('وِرَمْل', ['extra vowel A', 'extra vowel A'])] whisper=0.057 unheard=[] lively=10.0
+     take 7: bad=4 [('وِزَيَّك', ['shadda not held (doubled consonant said single) (0.28 vs moaz 1.32)']), ('بِمَيَّة', ['dropped A*', 'said light (0.99 x plain a, needs <= 0.85): heavy letter not heard']), ('وِرَمْل', ['extra vowel A']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=11.4
+     take 8: bad=1 [('وِرَمْل', ['extra vowel A', 'extra vowel A'])] whisper=0.210 unheard=['ناس'] lively=13.7
+   => BEST bad=1 [(4, 'بِمَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لَأ، نَاس زَيِّي وزيك، بِمَيَّة وِرَمْل وحبال وعقل.
+      heard: لا ناس زي وزيك بمية ورمل وحبال وعقل
+      phones: l a n e z z aɪ j uː z iː k ɡ m aɪ aʊ r a m l uː ħ b ɛ l w aː
+TOTAL dur 9.73 s | lines with vowel issues: 1 | worst whisper 0.024
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5485.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▎| 494/527 [00:00<00:00, 4939.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5185.22it/s]
+[1] P/Mohammed: لأ… ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14951.20it/s]
+     take 1: bad=2 [('بِمَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=8.9
+     take 2: bad=1 [('بِمَيَّة', ['said light (0.91 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=27.1
+     take 3: bad=2 [('بِمَيَّة', ['dropped A*']), ('وِرَمْل', ['extra vowel A'])] whisper=0.029 unheard=[] lively=9.0
+     take 4: bad=3 [('بِمَيَّة', ['dropped A*', 'said light (0.91 x plain a, needs <= 0.85): heavy letter not heard']), ('وِرَمْل', ['extra vowel A']), ('وِحِبَال', ['I->A (unclear)'])] whisper=0.029 unheard=[] lively=9.4
+     take 5: bad=3 [('بِمَيَّة', ['A->I']), ('وِحِبَال', ['I->A (unclear)']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.086 unheard=[] lively=27.9
+     take 6: bad=4 [('زَيِّي', ['dropped A']), ('بِمَيَّة', ['said light (1.00 x plain a, needs <= 0.85): heavy letter not heard']), ('وِحِبَال', ['I->A (unclear)']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=10.7
+     take 7: bad=2 [('بِمَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard', 'shadda not held (doubled consonant said single) (0.29 vs moaz 1.48)']), ('وِعَقْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.029 unheard=[] lively=14.4
+     take 8: bad=0 [] whisper=0.210 unheard=['ناس'] lively=10.8
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: لَأ، ناس زيي وزيك، بِمَيَّة ورمل وِحِبَال وعقل.
+      heard: لا نزي وزيك بمية ورمال وحبال وعقل
+      phones: l a n a z a j uː z iː ɡ b i m a j oː r n a l ħ b a l w aː l
+TOTAL dur 9.57 s | lines with vowel issues: 0 | worst whisper 0.21
