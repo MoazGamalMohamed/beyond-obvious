@@ -265,13 +265,13 @@ def paint_line(ctx, s, t):
 def paint_title(ctx, s, t, photo):
     k = prog(t, s["start"], s["end"])
     if photo:
-        paint_photo(ctx, photo, k, "in", dark=0.35)
+        paint_photo(ctx, photo, k, "in", dark=0.12)
     else:
         bg_studio(ctx, t)
     q = back(prog(t, s["start"] + 0.1, s["start"] + 0.6))
-    C.ar_draw(ctx, "فيلم", W / 2, H * 0.3, 54, CYAN, 6, INK, scale=max(0.05, q))
+    C.ar_draw(ctx, "فيلم", W / 2, H * 0.2, 54, CYAN, 6, INK, scale=max(0.05, q))
     fit = min(1.0, (W - 160) / C.ar_surf(s["title"], 120, GOLD, 12, INK)[1])
-    C.ar_draw(ctx, s["title"], W / 2, H * 0.47, 120, GOLD, 12, INK, scale=max(0.05, q * fit))
+    C.ar_draw(ctx, s["title"], W / 2, H * 0.36, 120, GOLD, 12, INK, scale=max(0.05, q * fit))
     if t < s["start"] + 0.15:
         ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(1, 1, 1, 0.8 * (1 - prog(t, s["start"], s["start"] + 0.15))); ctx.fill()
 
@@ -340,7 +340,8 @@ def chunks_of(ws):
         out, cur, wsum = [], [], 0.0
         for k, (w, a, b) in enumerate(ws):
             ww = C.ar_surf(C.cap_text(w), CAP_PX, WHITE, 7, INK)[1] + CAP_PX * 0.3
-            if cur and (len(cur) >= 6 or wsum + ww > 1250 or (cur and ws[cur[-1]][0].endswith(("…", "،", ".", "؟", "!")))):
+            pause = cur and a - ws[cur[-1]][2] > 0.28            # a breath in the voice starts a new caption
+            if cur and (len(cur) >= 6 or wsum + ww > 1250 or pause or ws[cur[-1]][0].endswith(("…", "،", ".", "؟", "!"))):
                 out.append(cur); cur, wsum = [], 0.0
             cur.append(k); wsum += ww
         if cur:
