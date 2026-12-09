@@ -213,4 +213,7 @@ ERRORS = [
     ("2026-12-09", "film chunk F0108 L1 («ناس» glued to «زيي» and unheard; بمَيَّة light in 2 of 3 takes)",
      "reworded: «لأ… كانوا ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.» (a word before ناس so it stands alone; his words)",
      "films/FS_F01 (end)"),
+    ("2026-12-09", "B27 L1 again («ارفع الكبير»: il- dropped after ع every take; والصغير heavy/vowels)",
+     "reworded: «ارفع ده… سهل. وده… سهل.» (the thumb and the little finger pop up on «ده» / «وده»; his words)",
+     "eps/FS_B27"),
 ]

@@ -9,7 +9,7 @@ _m, _c = music("Quirky_Dog")
 EP = dict(code="FS-B27", kind="جرّب", title="حط إيدك على الترابيزة كده… وارفع البنصر ✋", hook="البنصر مش هيرفع!",
           music=_m, credit=_c, lines=lines(
     ("E", "حط إيدك على الترابيزة… واطوي الوسطاني تحت."),
-    ("E", "ارفع الكبير… سهل. والصغير… سهل."),
+    ("E", "ارفع ده… سهل. وده… سهل."),
     ("E", "وبعدين ارفع البنصر… مش راضي يتحرك!"),
     ("P", "عشان أوتار البنصر والوسطاني مربوطين ببعض… من تحت الجلد."),
     ("P", "ولما الوسطاني ينزل… البنصر بينزل معاه!"),
@@ -22,8 +22,8 @@ PIN = "رفعت البنصر؟ لو رفعته قولنا إزاي 😅👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("جرّب!", "حط"),
          props=[P("270b", w=0, x=820, y=560, size=250, anim="drop")]),
-    dict(shot="scene", bg="sky", who="E", props=[P("1f44d", w="الكبير", x=360, y=720, size=240, anim="pop"),
-         P("1f919", w="والصغير", x=760, y=720, size=240, anim="pop")], labels=[("سهل!", "سهل", 540, 380)]),
+    dict(shot="scene", bg="sky", who="E", props=[P("1f44d", w=1, x=360, y=720, size=240, anim="pop"),
+         P("1f919", w=3, x=760, y=720, size=240, anim="pop")], labels=[("سهل!", "سهل", 540, 380)]),
     dict(shot="react", who="E", mood="angry", bg="burst2", sticker=("مش راضي!", "راضي"),
          props=[P("1f48d", w="البنصر", x=820, y=560, size=220, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f590_fe0f", w="أوتار", x=540, y=720, size=380, anim="pop"),

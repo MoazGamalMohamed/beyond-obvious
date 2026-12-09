@@ -84,6 +84,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-09 | B27 L0/L1 (il- of الصباع/الوسطاني/الكبير dropped after a consonant), B27 L4 (يتطوي I->A, بيتكتف shadda), ultra U08 L0 again (القمر: MSA q every take) failed every take | reworded: «حط إيدك على الترابيزة… واطوي الوسطاني تحت.», «ارفع الكبير… سهل. والصغير… سهل.» (as «ارفع البنصر», which passes), «ولما الوسطاني ينزل… البنصر بينزل معاه!», «ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!» (القمر stays in the header, title and picture) (his words) | `eps/FS_B27, U08` |
 | 2026-12-09 | film chunk F0104 L6 (لِلنُّصّ: I->U / extra U) and L8 (القُدَام: MSA q every take) failed every take | reworded: «ولقوا إن الرمل المبلول… بيقلل الشد النص تقريبًا!», «بالظبط… والمصريين زمان رسموا ده بنَفْسُهم.» (his words) | `films/FS_F01 (c4)` |
 | 2026-12-09 | film chunk F0108 L1 («ناس» glued to «زيي» and unheard; بمَيَّة light in 2 of 3 takes) | reworded: «لأ… كانوا ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.» (a word before ناس so it stands alone; his words) | `films/FS_F01 (end)` |
+| 2026-12-09 | B27 L1 again («ارفع الكبير»: il- dropped after ع every take; والصغير heavy/vowels) | reworded: «ارفع ده… سهل. وده… سهل.» (the thumb and the little finger pop up on «ده» / «وده»; his words) | `eps/FS_B27` |
 
 ## moaz's own corrections (25 words, never overridden)
 
