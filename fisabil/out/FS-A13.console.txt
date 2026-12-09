@@ -3,10 +3,47 @@
   [FS-A13] line 4: slip-prone word 'وقع' (failed 71% of 48 takes) - consider rewording
   [FS-A13] line 5: slip-prone word 'العاشر' (failed 64% of 14 takes) - consider rewording
 [FS-A13] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52796.13it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47597.49it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 44011.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 0: 0 -> 1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.95)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.95)'])]
+[FS-A13] re-voicing only lines [0]
+  $ fisabil_vo.py FS-A13 8 0
+   line 0 E: vowels OK | words 0.03 | lively 19.3 | 2.24s
+   line 1 P: vowels OK | words 0.0 | lively 18.0 | 2.64s
+   line 2 E: vowels OK | words 0.05 | lively 23.6 | 1.86s
+   line 3 P: vowels OK | words 0.08 | lively 17.8 | 4.47s
+   line 4 P: vowels OK | words 0.053 | lively 13.1 | 3.02s
+   line 5 E: vowels OK | words 0.018 | lively 14.4 | 3.6s
+  $ fs_words.py FS-A13
+[FS-A13] lines [3] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A13 8 3
+   line 0 E: vowels OK | words 0.03 | lively 19.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 18.0 | 2.35s
+   line 2 E: vowels OK | words 0.05 | lively 23.6 | 1.86s
+   line 3 P: vowels [[5, 'فَبِتِنْزِل', ['extra vowel A']]] | words 0.098 | lively 16.6 | 4.82s
+   line 4 P: vowels OK | words 0.053 | lively 13.1 | 3.02s
+   line 5 E: vowels OK | words 0.018 | lively 14.4 | 3.45s
+[FS-A13] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A13 8 3
+   line 0 E: vowels OK | words 0.03 | lively 19.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 18.0 | 2.35s
+   line 2 E: vowels OK | words 0.05 | lively 23.6 | 1.86s
+   line 3 P: vowels [[3, 'الصُّغَيَّرَة', ['article il- not said (ال dropped)']], [4, 'قَوِي', ['MSA q (Egyptian says a glottal stop)']]] | words 0.08 | lively 17.0 | 4.89s
+   line 4 P: vowels OK | words 0.053 | lively 13.1 | 3.02s
+   line 5 E: vowels OK | words 0.018 | lively 14.4 | 3.45s
+[FS-A13] lines [3] not clean yet -> another round
+  $ fisabil_vo.py FS-A13 8 3
+   line 0 E: vowels OK | words 0.03 | lively 19.3 | 2.32s
+   line 1 P: vowels OK | words 0.0 | lively 18.0 | 2.35s
+   line 2 E: vowels OK | words 0.05 | lively 23.6 | 1.86s
+   line 3 P: vowels OK | words 0.098 | lively 15.7 | 4.99s
+   line 4 P: vowels OK | words 0.053 | lively 13.1 | 3.02s
+   line 5 E: vowels OK | words 0.018 | lively 14.4 | 3.45s
   $ fs_words.py FS-A13
   $ fs_story.py FS-A13 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A13/FS-A13.mp4
   $ fs_story.py FS-A13 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A13/cover.png
   $ fs_story.py FS-A13 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A13/qa_sheet.png
-[FS-A13] QA: 19.8s, -14.4 LUFS
-[FS-A13] done in 4.7 min
+[FS-A13] QA: 20.1s, -14.4 LUFS
+[FS-A13] done in 52.9 min
