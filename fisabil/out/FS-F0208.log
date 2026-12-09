@@ -1,0 +1,112 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6430.24it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 443/527 [00:00<00:00, 4429.41it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5095.58it/s]
+[0] E/Mariam: يعني أنا وأنا نايمة… بكبر، وبذاكر، وبتنضف؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16474.15it/s]
+     take 1: bad=1 [('وِبَتْنَضَّف', ['dropped A*', 'shadda not held (doubled consonant said single) (0.4 vs moaz 1.68)'])] whisper=0.271 unheard=['وبتندف'] lively=10.2
+     take 2: bad=4 [('أَنَا', ['dropped A']), ('نَايْمَة', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('بَكْبَر', ['dropped A*']), ('وِبَتْنَضَّف', ['dropped A*', 'dropped A*', 'extra vowel U', 'extra vowel U where the script has a sukun', 'shadda not held (doubled consonant said single) (0.38 vs moaz 1.68)'])] whisper=0.000 unheard=[] lively=23.7
+     take 3: bad=1 [('وِبَذَاكِر', ['dropped A*', 'dropped A*'])] whisper=0.244 unheard=['وبزاكر'] lively=10.5
+     take 4: bad=1 [('وِبَتْنَضَّف', ['dropped A*'])] whisper=0.026 unheard=[] lively=12.7
+     take 5: bad=1 [('أَنَا', ['dropped A'])] whisper=0.000 unheard=[] lively=16.0
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=12.0
+     take 7: bad=3 [('أَنَا', ['dropped A']), ('بَكْبَر', ['dropped A*']), ('وِبَذَاكِر', ['dropped A*', 'dropped A*'])] whisper=0.271 unheard=['وبزاكر'] lively=17.9
+     take 8: bad=2 [('وِأَنَا', ['dropped A']), ('وِبَذَاكِر', ['dropped A*'])] whisper=0.026 unheard=[] lively=20.4
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يَعْنِي أَنَا وأنا نَايْمَة، بكبر، وِبَذَاكِر، وِبَتْنَضَّف؟
+      heard: يعني أنا وأنا نايمة بكبر وبذاكر وبتنظف
+      phones: j aː ʕ n i ʔ a n w a n a n a iː m a b a ɡ b a r w b a z e k r uː b a t n a d a f
+[1] P/Mohammed: وبتحلمي… وجسمِك بيحرسِك.
+     take 1: bad=1 [('بِيُحْرُسِك', ['dropped U'])] whisper=0.050 unheard=[] lively=11.1
+     take 2: bad=1 [('بِيُحْرُسِك', ['dropped U', 'I->A (unclear)', 'extra vowel E where the script has a sukun'])] whisper=0.000 unheard=[] lively=14.0
+     take 3: bad=3 [('وِبِتِحْلَمِي', ['extra vowel e where the script has a sukun']), ('وِجِسْمِك', ['I->A (unclear)']), ('بِيُحْرُسِك', ['dropped U'])] whisper=0.100 unheard=[] lively=16.4
+     take 4: bad=1 [('بِيُحْرُسِك', ['dropped U'])] whisper=0.050 unheard=[] lively=12.5
+     take 5: bad=2 [('وِجِسْمِك', ['I->A (unclear)']), ('بِيُحْرُسِك', ['dropped U', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.2
+     take 6: bad=2 [('وِجِسْمِك', ['I->A (unclear)', 'I->A (unclear)']), ('بِيُحْرُسِك', ['dropped U', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=17.9
+     take 7: bad=2 [('وِجِسْمِك', ['dropped I', 'I->A (unclear)']), ('بِيُحْرُسِك', ['extra vowel E where the script has a sukun'])] whisper=0.050 unheard=[] lively=13.4
+     take 8: bad=3 [('وِبِتِحْلَمِي', ['extra vowel e where the script has a sukun']), ('وِجِسْمِك', ['I->A (unclear)']), ('بِيُحْرُسِك', ['dropped U'])] whisper=0.050 unheard=[] lively=15.5
+   => BEST bad=1 [(2, 'بِيُحْرُسِك', ['dropped U', 'I->A (unclear)', 'extra vowel E where the script has a sukun'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِبِتِحْلَمِي، وِجِسْمِك بيحرسك.
+      heard: وبتحلمي وجسمك بيحرسك
+      phones: w u b t e l a m i w u ɡ i s m i ɡ b i h ɛ r s a k
+[2] E/Mariam: خلاص… من النهارده النوم ده شغلي!
+     take 1: bad=0 [] whisper=0.033 unheard=[] lively=19.2
+     take 2: bad=1 [('النَّهَارْدَه', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.033 unheard=[] lively=16.0
+     take 3: bad=1 [('النَّهَارْدَه', ['article il- not said (ال dropped)'])] whisper=0.175 unheard=[] lively=19.7
+     take 4: bad=0 [] whisper=0.033 unheard=[] lively=24.8
+   => BEST bad=0 [] whisper=0.033 (4 takes)
+      say: خَلَاص، من النَّهَارْدَه النوم دَه شُغْلِي!
+      heard: خلاص من النهار ده النوم ده شغلي
+      phones: x ɑ l ɑ s m i n e n n ɑ h ɑ r d a n u m d a ʃ uː ɣ l i
+[3] P/Mohammed: وبكره الصبح لما تصحي… افتكري إن جسمِك كان شغال طول الليل عشانِك.
+     take 1: bad=6 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.25 vs moaz 1.05)']), ('اللِّيل', ['article il- not said (ال dropped)']), ('عَشَانِك', ['A->U'])] whisper=0.000 unheard=[] lively=12.1
+     take 2: bad=5 [('وِبُكْرَة', ['U->A (unclear)']), ('تِصْحِي', ['I->A (unclear)']), ('جِسْمِك', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('اللِّيل', ['article il- not said (ال dropped)']), ('عَشَانِك', ['dropped I*'])] whisper=0.017 unheard=[] lively=16.7
+     take 3: bad=5 [('الصُّبْح', ['extra vowel e']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.27 vs moaz 1.05)']), ('اللِّيل', ['article il- not said (ال dropped)'])] whisper=0.017 unheard=[] lively=16.0
+     take 4: bad=4 [('لَمَّا', ['dropped A']), ('تِصْحِي', ['I->O (unclear)']), ('جِسْمِك', ['I->E']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.210 unheard=['لما', 'تصحي'] lively=12.8
+     take 5: bad=5 [('وِبُكْرَة', ['U->e (unclear)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)']), ('جِسْمِك', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('عَشَانِك', ['dropped A'])] whisper=0.017 unheard=[] lively=15.2
+     take 6: bad=5 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)']), ('جِسْمِك', ['I->E']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.000 unheard=[] lively=17.2
+     take 7: bad=4 [('وِبُكْرَة', ['dropped U']), ('تِصْحِي', ['I->U (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)']), ('عَشَانِك', ['dropped A', 'dropped I*'])] whisper=0.000 unheard=[] lively=15.2
+     take 8: bad=3 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('تِصْحِي', ['I->O (unclear)', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.25 vs moaz 1.05)'])] whisper=0.000 unheard=[] lively=15.6
+   => BEST bad=3 [(0, 'وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), (3, 'تِصْحِي', ['I->O (unclear)', 'extra vowel A', 'extra vowel A where the script has a sukun']), (8, 'شَغَّال', ['shadda not held (doubled consonant said single) (0.25 vs moaz 1.05)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِبُكْرَة الصبح لَمَّا تصحي، اِفْتِكْرِي إِنّ جِسْمِك كَان شغال طُول اللِّيل عَشَانِك.
+      heard: وبكرة الصبح لما تصحي افتكري ان جسمك كان شغال طول الليل عشانك
+      phones: uː b u k r o t u s s oː p h e l e m m a t o s a h h iː i f t i k r i ɪ n n e ɡ ɪ s m i k eː n ʃ a v e l t uː l e l i l aː ʃ e n i k
+[4] E/Mariam: تصبح على خير!
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=18.3
+     take 2: bad=1 [('تِصْبَح', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=24.5
+     take 3: bad=1 [('تِصْبَح', ['I->O (unclear)', 'said light (1.14 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=21.3
+     take 4: bad=1 [('تِصْبَح', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=22.4
+     take 5: bad=1 [('تِصْبَح', ['I->O (unclear)', 'said light (1.16 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=24.4
+     take 6: bad=1 [('تِصْبَح', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=29.1
+     take 7: bad=1 [('تِصْبَح', ['I->O (unclear)', 'said light (1.12 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=24.2
+     take 8: bad=1 [('تِصْبَح', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=21.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: تِصْبَح عَلَى خِير!
+      heard: تصبح على خير
+      phones: t ɪ z b ɔ x a l a x iː r
+TOTAL dur 13.69 s | lines with vowel issues: 2 | worst whisper 0.033
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5456.54it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 414/527 [00:00<00:00, 4138.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5035.79it/s]
+[1] P/Mohammed: وبتحلمي… وجسمِك بيحرسِك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12980.63it/s]
+     take 1: bad=1 [('بِيُحْرُسِك', ['dropped U'])] whisper=0.250 unheard=[] lively=14.2
+     take 2: bad=1 [('بِيُحْرُسِك', ['dropped U', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.7
+     take 3: bad=3 [('وِبِتِحْلَمِي', ['extra vowel e', 'extra vowel e where the script has a sukun']), ('وِجِسْمِك', ['I->A (unclear)']), ('بِيُحْرُسِك', ['dropped U'])] whisper=0.100 unheard=[] lively=12.7
+     take 4: bad=0 [] whisper=0.050 unheard=[] lively=13.9
+     take 5: bad=0 [] whisper=0.100 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.1 (5 takes)
+      say: وِبِتِحْلَمِي، وِجِسْمِك بِيُحْرُسِك.
+      heard: وابتحلمي وجسمك بيحروسك
+      phones: u p t e h l a m iː u ɡ i s m i ɡ b y j o h r u s i k
+[3] P/Mohammed: وبكره الصبح لما تصحي… افتكري إن جسمِك كان شغال طول الليل عشانِك.
+     take 1: bad=1 [('تِصْحِي', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.1
+     take 2: bad=2 [('لَمَّا', ['A->O']), ('تِصْحِي', ['I->O (unclear)', 'extra vowel O'])] whisper=0.000 unheard=[] lively=16.5
+     take 3: bad=2 [('تِصْحِي', ['I->A (unclear)', 'extra vowel A']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.27 vs moaz 1.05)'])] whisper=0.000 unheard=[] lively=14.2
+     take 4: bad=2 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('تِصْحِي', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.8
+     take 5: bad=3 [('وِبُكْرَة', ['U->I (unclear)']), ('تِصْحِي', ['I->O (unclear)', 'extra vowel A']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.000 unheard=[] lively=15.1
+     take 6: bad=3 [('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.000 unheard=[] lively=13.8
+     take 7: bad=3 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('تِصْحِي', ['I->U (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=4 [('وِبُكْرَة', ['U->A (unclear)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->A (unclear)', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.25 vs moaz 1.05)'])] whisper=0.017 unheard=[] lively=14.2
+   => BEST bad=1 [(3, 'تِصْحِي', ['I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِبُكْرَة الصُّبْح لَمَّا تِصْحِي، اِفْتِكْرِي إِنّ جِسْمِك كَان شَغَّال طُول اللِّيل عَشَانِك.
+      heard: وبكرة الصبح لما تصحي افتكري إن جسمك كان شغال طول الليل عشانك
+      phones: w i b u k r o s s o b h l a m a t u s h iː i f t i k r iː i n n e ɡ i s m i k e n ʃ e ʁ a l t uː l i l i l aː ʃ e n i k
+TOTAL dur 13.53 s | lines with vowel issues: 1 | worst whisper 0.1
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5076.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 421/527 [00:00<00:00, 4204.15it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4698.62it/s]
+[3] P/Mohammed: وبكره الصبح لما تصحي… افتكري إن جسمِك كان شغال طول الليل عشانِك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27039.87it/s]
+     take 1: bad=4 [('وِبُكْرَة', ['A->U', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->O (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.000 unheard=[] lively=16.2
+     take 2: bad=4 [('وِبُكْرَة', ['U->A (unclear)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->A (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.017 unheard=[] lively=13.8
+     take 3: bad=2 [('تِصْحِي', ['I->O (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.071 unheard=[] lively=13.3
+     take 4: bad=2 [('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.9
+     take 5: bad=4 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)']), ('اللِّيل', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['طول', 'اليل'] lively=15.0
+     take 6: bad=2 [('وِبُكْرَة', ['U->I (unclear)']), ('تِصْحِي', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.2
+     take 7: bad=4 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('لَمَّا', ['A->O']), ('تِصْحِي', ['I->U (unclear)']), ('شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.017 unheard=[] lively=15.9
+     take 8: bad=3 [('وِبُكْرَة', ['U->I (unclear)']), ('لَمَّا', ['A->O', 'A->O']), ('تِصْحِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=14.5
+   => BEST bad=2 [(3, 'تِصْحِي', ['I->O (unclear)']), (8, 'شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)'])] whisper=0.071 (8 takes)  <-- CHECK
+      say: وِبُكْرَة الصُّبْح لما تصحي، افتكري إِنّ جِسْمِك كان شَغَّال طول اللِّيل عَشَانِك.
+      heard: وبكرة الصبح لما تصحيق تكري إن جسمك كان شغال طول الليل عشانك
+      phones: w i b u k r o s s oː b h e l a m a t o s h aɪ i f t i k r iː i n n e ɡ i s m i k e n ʃ e v e l t uː l i l iː l aː ʃ e n i k
+TOTAL dur 13.41 s | lines with vowel issues: 1 | worst whisper 0.1
