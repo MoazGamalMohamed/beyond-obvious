@@ -245,3 +245,108 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       phones: f iː h a a f r ɔ n aɪ ʃ w aː d m oː b ɔ a r uː r ɛ n ə m k i t iː r
 [5] P/Mohammed: وكتير… ولقوا عضم كان مكسور واتجبر، يعني كان فيه علاج.
      take 1: bad=3 [('وِلَقُوا', ['MSA q (Egyptian says a glottal stop)']), ('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=13.3
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5297.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 464/527 [00:00<00:00, 4639.30it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4777.73it/s]
+[3] P/Mohammed: فيها أفران عيش… وعضم بقر وغنم كتير.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25928.51it/s]
+     take 1: bad=2 [('عِيش', ['I->A (unclear)']), ('بَقَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.7
+     take 2: bad=1 [('بَقَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.9
+     take 3: bad=1 [('وِعَضْم', ['extra vowel U'])] whisper=0.000 unheard=[] lively=11.4
+     take 4: bad=1 [('بَقَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.3
+     take 5: bad=1 [('بَقَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=36.7
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=14.0
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=13.2
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: فِيهَا أَفْرَان عِيش، وِعَضْم بَءَر وغنم كِتِير.
+      heard: فيها أفران عيش وعظم بقر وغنم كتير
+      phones: f iː h a a f r ɔ n a iː ʃ w a a d m b ɔ a r uː r a n ə m i k t iː r
+[5] P/Mohammed: وكتير… ولقوا عضم كان مكسور واتجبر، يعني كان فيه علاج.
+     take 1: bad=2 [('وِاتْجَبَر', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=16.4
+     take 2: bad=2 [('وِاتْجَبَر', ['dropped A*', 'extra vowel I', 'extra vowel I where the script has a sukun']), ('عِلَاج', ['dropped I*'])] whisper=0.101 unheard=[] lively=12.1
+     take 3: bad=2 [('وِلَقُوا', ['dropped A*']), ('فِيه', ['I->J (vowel heard as consonant)'])] whisper=0.020 unheard=[] lively=13.5
+     take 4: bad=2 [('وِلَقُوا', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=13.8
+     take 5: bad=2 [('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.041 unheard=[] lively=14.7
+     take 6: bad=3 [('وِلَقُوا', ['dropped A*']), ('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped A'])] whisper=0.020 unheard=[] lively=14.3
+     take 7: bad=3 [('عَضْم', ['dropped A*']), ('مَكْسُور', ['A->U']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=17.4
+     take 8: bad=4 [('عَضْم', ['dropped A*']), ('مَكْسُور', ['A->U']), ('وِاتْجَبَر', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.041 unheard=[] lively=14.1
+   => BEST bad=2 [(5, 'وِاتْجَبَر', ['dropped A*']), (9, 'عِلَاج', ['dropped I*'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: وِكِتِير، وِلَقُوا عَضْم كَان مَكْسُور وِاتْجَبَر، يَعْنِي كَان فِيه عِلَاج.
+      heard: وكتير ولقوا عظم كان مكسور وتجبر يعني كان فيه علاج
+      phones: w y k ɪ t iː r w ø l ə oː a d m ʊ k ɛ n m ɔ k s uː r uː d ɡ a b r j a h n iː k ɛ n f iː aɪ l ɛ ɡ
+[11] P/Mohammed: وقت الفيضان، أرضهم بتبقى تحت المَيَّة… فييجوا يشتغلوا في الهرم.
+     take 1: bad=2 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (0.85 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.019 unheard=[] lively=18.1
+     take 2: bad=1 [('المَيَّة', ['said light (1.05 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=18.6
+     take 3: bad=3 [('الفَيَضَان', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.20 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.080 unheard=[] lively=16.4
+     take 4: bad=2 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.17 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=1 [('المَيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.1
+     take 6: bad=2 [('المَيَّة', ['said light (1.31 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['A->U'])] whisper=0.019 unheard=[] lively=16.3
+     take 7: bad=2 [('المَيَّة', ['said light (1.22 x plain a, needs <= 0.85): heavy letter not heard']), ('فَيِيجُوا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=19.9
+     take 8: bad=2 [('المَيَّة', ['said light (1.05 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.9
+   => BEST bad=1 [(5, 'المَيَّة', ['said light (1.05 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وقت الفَيَضَان، أَرْضُهُم بِتِبْقَى تَحْت الميه، فَيِيجُوا يِشْتَغَلُوا فِي الهَرَم.
+      heard: وقت الفيضان أرضهم بتبقى تحت المية فييجوا يشتغلوا في الهرم
+      phones: w a t e l f o j o d o n a r d u h u m b i t i p a t a x t e l m o a f e j iː ɡ u i s t e z a l u f e l h a r o m
+TOTAL dur 46.1 s | lines with vowel issues: 2 | worst whisper 0.156
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4870.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 420/527 [00:00<00:00, 4185.94it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4938.70it/s]
+[5] P/Mohammed: وكتير… ولقوا عضم كان مكسور واتجبر، يعني كان فيه علاج.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23845.01it/s]
+     take 1: bad=3 [('عَضْم', ['dropped A*']), ('مَكْسُور', ['A->U']), ('عِلَاج', ['dropped I*'])] whisper=0.041 unheard=[] lively=12.3
+     take 2: bad=2 [('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=14.0
+     take 3: bad=3 [('وِلَقُوا', ['dropped A*']), ('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.041 unheard=[] lively=15.9
+     take 4: bad=1 [('عَضْم', ['dropped A*'])] whisper=0.020 unheard=[] lively=15.9
+     take 5: bad=4 [('وِلَقُوا', ['dropped A*']), ('عَضْم', ['dropped A*']), ('وِاتْجَبَر', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=16.1
+     take 6: bad=3 [('عَضْم', ['dropped A*']), ('وِاتْجَبَر', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.101 unheard=[] lively=13.1
+     take 7: bad=4 [('وِلَقُوا', ['dropped U']), ('عَضْم', ['dropped A*']), ('مَكْسُور', ['A->U']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=11.5
+     take 8: bad=2 [('عَضْم', ['dropped A*']), ('وِاتْجَبَر', ['dropped A*', 'extra vowel e', 'extra vowel e where the script has a sukun'])] whisper=0.041 unheard=[] lively=13.7
+   => BEST bad=1 [(2, 'عَضْم', ['dropped A*'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: وكتير، وِلَقُوا عَضْم كَان مكسور وِاتْجَبَر، يَعْنِي كَان فِيه علاج.
+      heard: وكتير ولقوا عظم كان مكسور وتجبر يعني كان فيه علاج
+      phones: u k t iː r w y l ə oː a d m ə k ɛ n m a k s uː r u d ɡ ɔ b ɔ r r j a n i k ɛ n f iː h ɛ l ɛ ɡ
+[11] P/Mohammed: وقت الفيضان، أرضهم بتبقى تحت المَيَّة… فييجوا يشتغلوا في الهرم.
+     take 1: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (0.85 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=1 [('المَيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.8
+     take 3: bad=4 [('الفَيَضَان', ['article il- not said (ال dropped)']), ('أَرْضُهُم', ['said light (1.27 x plain a, needs <= 0.92): heavy letter not heard']), ('المَيَّة', ['said light (1.04 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=17.3
+     take 4: bad=3 [('الفَيَضَان', ['A->U']), ('بِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=1 [('المَيَّة', ['said light (1.02 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.4
+     take 6: bad=1 [('المَيَّة', ['said light (1.09 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=23.2
+     take 7: bad=1 [('الفَيَضَان', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.2
+     take 8: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['article l not said (ال dropped)']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=17.5
+   => BEST bad=1 [(5, 'المَيَّة', ['said light (1.09 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وقت الفيضان، أَرْضُهُم بتبقى تَحْت المية، فييجوا يِشْتَغَلُوا فِي الهَرَم.
+      heard: وقت الفيضان أرضهم بتبقى تحت المية فييجوا يشتغلوا في الهرم
+      phones: w a t e l f o j a d o n a r d o h u m b i t i a t a x t e l m a f a j iː ɡ u j i ʃ t a z a l u f l h ɑ r
+TOTAL dur 46.31 s | lines with vowel issues: 2 | worst whisper 0.156
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5483.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 445/527 [00:00<00:00, 4442.88it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4630.52it/s]
+[5] P/Mohammed: وكتير… ولقوا عضم كان مكسور واتجبر، يعني كان فيه علاج.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25049.09it/s]
+     take 1: bad=2 [('وِلَقُوا', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.1
+     take 2: bad=3 [('عَضْم', ['dropped A*']), ('وِاتْجَبَر', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.121 unheard=[] lively=18.2
+     take 3: bad=4 [('وِلَقُوا', ['dropped A*']), ('عَضْم', ['dropped A*']), ('وِاتْجَبَر', ['dropped A*', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('عِلَاج', ['dropped I*'])] whisper=0.101 unheard=[] lively=15.1
+     take 4: bad=2 [('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=16.3
+     take 5: bad=3 [('وِلَقُوا', ['dropped U']), ('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.041 unheard=[] lively=15.2
+     take 6: bad=2 [('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.041 unheard=[] lively=15.3
+     take 7: bad=2 [('عَضْم', ['dropped A*']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=14.9
+     take 8: bad=3 [('عَضْم', ['dropped A*']), ('فِيه', ['dropped I']), ('عِلَاج', ['dropped I*'])] whisper=0.020 unheard=[] lively=13.0
+   => BEST bad=2 [(2, 'عَضْم', ['dropped A*']), (9, 'عِلَاج', ['dropped I*'])] whisper=0.02 (8 takes)  <-- CHECK
+      say: وكتير، وِلَقُوا عضم كَان مَكْسُور وِاتْجَبَر، يَعْنِي كَان فِيه علاج.
+      heard: وكتير ولقوا عظم كان مكسور والجبر يعني كان فيه علاج
+      phones: u k t iː r w y l ɜ oː a d m ə k ɛ n m a k s uː r u d ɡ a b ɔ r j aː n ɪ k k eː n f eː aɪ l eː ɡ
+[11] P/Mohammed: وقت الفيضان، أرضهم بتبقى تحت المَيَّة… فييجوا يشتغلوا في الهرم.
+     take 1: bad=2 [('بِتِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['dropped A*', 'said light (1.14 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.0
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+     take 3: bad=3 [('وَقْت', ['MSA q (Egyptian says a glottal stop)']), ('المَيَّة', ['said light (1.11 x plain a, needs <= 0.85): heavy letter not heard']), ('فَيِيجُوا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=14.5
+     take 4: bad=1 [('المَيَّة', ['said light (0.96 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.7
+     take 5: bad=2 [('المَيَّة', ['said light (1.01 x plain a, needs <= 0.85): heavy letter not heard']), ('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=17.6
+     take 6: bad=1 [('المَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.9
+     take 7: bad=1 [('المَيَّة', ['said light (0.89 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.7
+     take 8: bad=2 [('أَرْضُهُم', ['said light (1.67 x plain a, needs <= 0.92): heavy letter not heard']), ('المَيَّة', ['said light (1.03 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وَقْت الفَيَضَان، أَرْضُهُم بتبقى تَحْت الميه، فَيِيجُوا يِشْتَغَلُوا فِي الهَرَم.
+      heard: وقت الفيضان أرضهم بتبقى تحت المية فييجوا يشتغلوا في الهرم
+      phones: w a t a l f a j a d o n a r d u h u m b e t i b a t a ħ t e l m a a f e h iː ɡ uː i ʃ t e z a l uː f i l h a r a m
+TOTAL dur 46.28 s | lines with vowel issues: 1 | worst whisper 0.156
