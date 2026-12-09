@@ -253,4 +253,12 @@ ERRORS = [
      "stretch of every take must be identified as its own speaker among all 20 voices the model knows, on every take "
      "and on the shipped audio; no pitch reshaping after the take (identity-safe flow)",
      "eg_voicelock.py, fisabil_tts.full_check, fs_words"),
+    ("2026-12-09", "film chunks failing after 3 voicing rounds: F0300 L1 (مصدقاها unclear), L5 (يلا unheard + drift); "
+     "F0302 L0 (بيتجنن dropped i), L5 (قماشة/زرقا MSA q); F0101 L3/L4 (قد MSA q, المتوسط), L12 (عجلة dropped a); "
+     "F0106 L5 (عضم/علاج dropped vowels)",
+     "reworded with words from moaz's film reading: «ناس كتير مصدقة الكلام ده… وهو غلط.», «بس لو طلعت أنا غلطانة "
+     "في كله… متقولش لحد!», «طب والتور؟ بيهجم على اللون الأحمر!», «جربوا يحركوا قماشة لونها تاني… هجم عليهم بنَفْس "
+     "الطريقة.», «والحجر الواحد وزنه تقريبًا… زي عربيتين.», «والأرض اللي تحته… زي سبع ملاعب كورة تقريبًا.», «من غير "
+     "ونش… ولا حتى عربية.», «وكتير… وكان فيه علاج للعمال.»",
+     "films/FS_F01 (c1, c6), films/FS_F03 (cold, c2)"),
 ]
