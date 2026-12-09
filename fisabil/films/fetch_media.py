@@ -124,10 +124,15 @@ def get(title, focus=None):
 def film(fid):
     sys.path.insert(0, HERE)
     mod = importlib.import_module("FS_" + fid)
-    for key, v in sorted(getattr(mod, "VIS", {}).items()):
-        for spec in (v if isinstance(v, list) else [v]):
-            if spec.get("photo"):
-                get(spec["photo"], spec.get("focus"))
+    want = list(getattr(mod, "PHOTO_POOL", [])) + [getattr(mod, "TITLE_PHOTO", None)]
+    want += [v.get("photo") for v in getattr(mod, "VIS", {}).values()]
+    import time
+    for title in dict.fromkeys(w for w in want if w):
+        try:
+            get(title)
+        except SystemExit as e:
+            print("SKIPPED", title, e)
+        time.sleep(2)
 
 
 if __name__ == "__main__":

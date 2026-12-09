@@ -193,3 +193,43 @@ SCRIPT = [
     ("end", "P", "وعشرين سنة صبر.", ""),
     ("end", "E", "أنا هروح الهرم بكره… وأقول للحجر: شكرًا يا ميرر!", "Mariam waving at the pyramid"),
 ]
+
+# ---------------- picture (films/fs_film.py) ----------------
+# Real photos: Wikimedia Commons files under PD / CC0 / CC BY only (films/fetch_media.py re-checks each licence and
+# writes the credits). No free photo of Merer's papyrus exists, so his diary is drawn (📜), never shown as another
+# papyrus. Lines with no entry are cast scenes.
+PYR_CAMELS = "File:The Great Pyramid of Giza (Pyramid of Cheops or Khufu) (14823042753).jpg"
+PYR_LOW = "File:Giza Great Pyramid of Khufu (9793885004).jpg"
+PYR_AIR = "File:Giza-pyramids.JPG"
+PYR_NIGHT = "File:Pyramid of Giza at night - panoramio (2).jpg"
+TITLE_PHOTO = PYR_NIGHT
+MUSIC = ["Investigations"]
+VIS = {
+    ("cold", 0): dict(kind="photo", photo=PYR_CAMELS, move="in"),
+    ("cold", 1): dict(kind="duo", mood_E="smug", props=[("1f6f8", "فضائيين", 960, 250, 210)]),
+    ("cold", 2): dict(kind="photo", photo=PYR_AIR, move="out"),
+    ("cold", 3): dict(kind="duo", mood_P="smug", props=[("1f4dc", "مكتوب", 960, 260, 230)]),
+    ("cold", 4): dict(kind="number", text="٤٠٠٠ سنة؟", on="أربع", photo=PYR_CAMELS),
+    ("cold", 5): dict(kind="number", text="٤٥٠٠ سنة", on="أربع", photo=PYR_CAMELS),
+    ("cold", 6): dict(kind="number", text="٣٨٠٠ سنة", on="تلات", photo=PYR_LOW, blur=0),
+    ("cold", 7): dict(kind="duo", mood_E="happy", arms_E="cheer"),
+}
+# every photo picked for this film (fetched in one runner pass; VIS entries for c1-c7 follow once those chunks pass)
+PHOTO_POOL = [PYR_CAMELS, PYR_LOW, PYR_AIR, PYR_NIGHT,
+              "File:The Great Pyramid of Giza (Pyramid of Cheops or Khufu) (14797814994).jpg",
+              "File:Egypt. Pyramids. The The Pyramids of Gizeh, air LOC matpc.23055.tif",
+              "File:Ivory Statuette of Pharaoh Khufu — JE 36143, Egyptian Museum (55579591236).jpg",
+              "File:Looking upwards, along the Grand Gallery, inside the Great Pyramid 1984 (50535456558).jpg",
+              "File:Letter written in hieratic script on papyrus MET DP234741.jpg",
+              "File:Cairo and district, Egypt. Pyramids at sunset. Shlhouette effect showing the flood time of the Nile LOC matpc.16331.tif",
+              "File:Nile River (MODIS 2022-01-26).jpg",
+              "File:Lincoln Cathedral (72086).jpg",
+              "File:Felucca on the Nile (53709847874).jpg",
+              "File:ISS036-E-48650 - View of Egypt.jpg",
+              "File:The Nile, from the quarries of Joura, RP-F-F25403-O.jpg",
+              "File:Al-Rifa'i & Sultan Hassan Mosques.jpg",
+              "File:Assuan 09.jpg",
+              "File:Unfinished Obelisk - Aswan - Egypt (4058823772).jpg",
+              "File:Model chisel MET 01.4.37 EGDP011642.jpg",
+              "File:Ankhhaf Bust.jpg",
+              "File:KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg"]

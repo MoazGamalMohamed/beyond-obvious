@@ -228,7 +228,8 @@ def paint_line(ctx, s, t):
         badge(ctx, s, t)
     elif kind == "number":
         if sp.get("photo"):
-            paint_photo(ctx, sp["photo"], k, "in", sp.get("focus", (0.5, 0.5)), blur=6, dark=0.45)
+            paint_photo(ctx, sp["photo"], k, "in", sp.get("focus", (0.5, 0.5)), blur=sp.get("blur", 6),
+                        dark=0.45 if sp.get("blur", 6) else 0.25)
         else:
             bg_studio(ctx, t)
         t0 = word_t(s, sp.get("on", 0))
