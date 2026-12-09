@@ -179,4 +179,6 @@ ERRORS = [
      "مشيتي للحرف… هتحسي إنك طالعة جبل!», «نملة؟! يعني هقرا الكتاب من البيت اللي جنبنا؟» (his words)", "eps/FS_A45, A47, A51"),
     ("2026-12-09", "A53 L0 فجأة: the voice put a vowel inside fag'a (sukun) in every take", "dropped the word: «لو الاحتكاك "
      "اختفى… هنتزحلق كلنا على الأرض!»", "eps/FS_A53"),
+    ("2026-12-09", "A51 L3: the opening «نملة؟!» kept dropping into a deeper voice (drift) or نَمْلَة A->I", "opening changed to "
+     "«يا سلام!» (his words)", "eps/FS_A51"),
 ]
