@@ -1,11 +1,7 @@
   [FS-U05] line 1: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
 [FS-U05] check OK (2 lines)
-  $ fisabil_vo.py FS-U05 8
-   line 0 P: vowels [[5, 'دِينَاصُور', ['said light (1.13 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.163 | lively 18.4 | 3.12s
-   line 1 E: vowels OK | words 0.174 | lively 29.6 | 2.12s
-[FS-U05] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-U05 8 0
-   line 0 P: vowels OK | words 0.163 | lively 16.3 | 3.27s
-   line 1 E: vowels OK | words 0.174 | lively 29.6 | 2.12s
-  $ fs_words.py FS-U05
-[FS-U05] voice verified (all lines pass the gate) in 31.7 min
+  $ fs_story.py FS-U05 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U05/FS-U05.mp4
+  $ fs_story.py FS-U05 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U05/cover.png
+  $ fs_story.py FS-U05 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U05/qa_sheet.png
+[FS-U05] QA: 6.7s, -14.6 LUFS
+[FS-U05] done in 1.5 min
