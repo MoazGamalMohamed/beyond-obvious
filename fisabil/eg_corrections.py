@@ -202,4 +202,9 @@ ERRORS = [
      "«مش بيمسحها… بس ارجعي الأوضة تاني، وهتفتكري على طول!», «فيه مَيَّة قليلة أوي… فأي بكتيريا بتموت عطشانة!», «أيوه… "
      "الجاذبية بتكبس على الضهر طول اليوم!» (+١ سم stays on screen), «الهرم ده فضل أعلى مبنى في الدنيا… آلاف السنين!» "
      "(٣٨٠٠ stays on screen and in the caption; no spoken compound numbers) (his words)", "eps/FS_B35, B41, U02, U04"),
+    ("2026-12-09", "B27 L0/L1 (il- of الصباع/الوسطاني/الكبير dropped after a consonant), B27 L4 (يتطوي I->A, بيتكتف "
+     "shadda), ultra U08 L0 again (القمر: MSA q every take) failed every take", "reworded: «حط إيدك على الترابيزة… واطوي "
+     "الوسطاني تحت.», «ارفع الكبير… سهل. والصغير… سهل.» (as «ارفع البنصر», which passes), «ولما الوسطاني ينزل… البنصر "
+     "بينزل معاه!», «ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!» (القمر stays in the header, "
+     "title and picture) (his words)", "eps/FS_B27, U08"),
 ]
