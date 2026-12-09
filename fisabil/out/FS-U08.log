@@ -117,3 +117,40 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ده القمر بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
       phones: d a l q o m o r b iː l e f f a h a w a l iː n n a f s u f iː n a f s i i l w a q t i l l iː b iː l e f f iː h aʊ w a l iː n u l o r t
 TOTAL dur 7.64 s | lines with vowel issues: 1 | worst whisper 0.0
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5823.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5694.86it/s]
+[0] P/Mohammed: ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33612.78it/s]
+     take 1: bad=3 [('بِيْلِفّ', ['extra vowel A']), ('الوَقْت', ['MSA q (Egyptian says a glottal stop)']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.5
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=13.2
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: دَه بيلف حَوَالِين نَفْسُه، فِي نَفْس الوقت اللِّي بيلف فِيه حَوَالِين الأَرْض!
+      heard: ده بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
+      phones: d a b iː l i f ħ a w a l iː n n a f s uː f iː n a f s i l w aː ʔ t i l iː b iː l i f f iː ħ a w a l i m a l ʔ a r t
+TOTAL dur 7.17 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20981.17it/s]
+l0 cut 0.00s flow=raw nbad=0 pauses=1 | ده@0.00 | بيلف@0.38 | حوالين@0.72 | نَفْسُه@1.24 | في@1.70 | نَفْس@2.28 | الوقت@2.62 | اللي@3.02 | بيلف@3.22 | فيه@3.60 | حوالين@3.86 | الأرض!@4.32
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.26 | إحنا@0.60 | دايمًا@0.90 | شايفين@1.18 | وشه!@1.46
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6684.17it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6142.21it/s]
+[0] P/Mohammed: ده بيلف حوالين نَفْسُه… في نَفْس الوقت اللي بيلف فيه حوالين الأرض!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19328.80it/s]
+     take 1: bad=1 [('الوَقْت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.017 unheard=[] lively=13.3
+     take 2: bad=3 [('بِيْلِفّ', ['dropped I']), ('بِيْلِفّ', ['dropped I']), ('الأَرْض', ['extra vowel A'])] whisper=0.017 unheard=[] lively=13.1
+     take 3: bad=3 [('بِيْلِفّ', ['extra vowel E']), ('الوَقْت', ['extra vowel U']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=17.8
+     take 4: bad=3 [('بِيْلِفّ', ['I->E', 'extra vowel A']), ('الوَقْت', ['extra vowel I']), ('بِيْلِفّ', ['extra vowel I'])] whisper=0.017 unheard=[] lively=19.3
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=14.4
+     take 6: bad=1 [('بِيْلِفّ', ['dropped I'])] whisper=0.000 unheard=[] lively=13.8
+     take 7: bad=1 [('الوَقْت', ['extra vowel U'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=2 [('الوَقْت', ['MSA q (Egyptian says a glottal stop)']), ('فِيه', ['I->J (vowel heard as consonant)'])] whisper=0.017 unheard=[] lively=16.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: ده بيلف حوالين نَفْسُه، فِي نَفْس الوَأْت اللي بيلف فيه حوالين الأرض!
+      heard: ده بيلف حوالين نفسه في نفس الوقت اللي بيلف فيه حوالين الأرض
+      phones: d a b iː l ɪ f f ɛ ħ aʊ a l iː n n ɛ f s uː f iː m ɛ f s i l w ɛ t e l b iː l ɪ f f iː ħ aʊ w a l i n ə l ɔ r d
+TOTAL dur 7.02 s | lines with vowel issues: 0 | worst whisper 0.0
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18140.68it/s]
+l0 cut 0.28s flow=tight nbad=0 pauses=0 | ده@0.00 | بيلف@0.18 | حوالين@0.54 | نَفْسُه@1.04 | في@1.48 | نَفْس@1.74 | الوقت@2.06 | اللي@2.42 | بيلف@2.54 | فيه@2.86 | حوالين@3.12 | الأرض!@3.50
+l1 cut 0.00s flow=live nbad=0 pauses=0 | عشان@0.00 | كده@0.26 | إحنا@0.60 | دايمًا@0.90 | شايفين@1.18 | وشه!@1.46
