@@ -444,10 +444,10 @@ GRADE = (
     "[0:v]tmix=frames=2,"
     "eq=contrast=1.04:saturation=1.03,"
     "curves=b='0/0.02 1/0.94',"
-    "unsharp=5:5:0.4,split[base][bh];"
+    "unsharp=5:5:0.4,format=gbrp,split[base][bh];"          # gbrp: blend MUST run in RGB (screen in YUV ruins colour)
     "[bh]gblur=sigma=18,curves=all='0/0 0.78/0 1/1'[bloom];"
     "[base][bloom]blend=all_mode=screen:all_opacity=0.26,"
-    "noise=alls=5:allf=t+u,vignette=PI/5.5,format=yuv420p[v]"
+    "noise=alls=5:allf=t+u,vignette=PI/5.5,scale=out_color_matrix=bt709,format=yuv420p[v]"
 )
 
 
@@ -461,6 +461,7 @@ def render(out):
            f"afade=t=out:st={max(0,total-1.6):.2f}:d=1.6[a]",
            "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
            "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p",
+           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
     print("[cine] total ≈ %.1fs ; encoding -> %s" % (total, out))
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
