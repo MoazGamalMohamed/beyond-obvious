@@ -1,0 +1,14 @@
+[FS-U01] check OK (2 lines)
+  $ fisabil_vo.py FS-U01 8
+   line 0 P: vowels OK | words 0.0 | lively 12.4 | 2.25s
+   line 1 E: vowels OK | words 0.395 | lively 17.9 | 1.75s
+[FS-U01] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-U01 8 1
+   line 0 P: vowels OK | words 0.0 | lively 12.4 | 2.25s
+   line 1 E: vowels OK | words 0.395 | lively 17.0 | 1.96s
+[FS-U01] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-U01 8 1
+   line 0 P: vowels OK | words 0.0 | lively 12.4 | 2.25s
+   line 1 E: vowels OK | words 0.395 | lively 19.6 | 1.88s
+[FS-U01] lines [1] not clean yet -> stop
+[FS-U01] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-U01 fix
