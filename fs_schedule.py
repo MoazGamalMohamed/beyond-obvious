@@ -33,6 +33,8 @@ def plan():
             continue
         p = json.load(open(pub, encoding="utf-8"))
         s, n = code[3], int(code[4:])
+        if s not in SLOT:                          # other lanes (U = ultra-shorts) have their own calendar
+            continue
         day = FIRST_DAY + datetime.timedelta(days=n - 2)
         when = datetime.datetime(day.year, day.month, day.day, SLOT[s])
         rows.append(dict(code=code, mp4=mp4, pub=p, when=when, set=s,

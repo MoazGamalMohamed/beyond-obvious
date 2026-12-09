@@ -73,6 +73,7 @@ def _load():
             for w, t0, t1 in hw:
                 if "ج" in w:
                     his_ph.setdefault(plain(w), []).append(_phones_in(hph, t0, t1))
+        _IDX.pop("strict", None)
         _IDX.update(mt=st, d=d, by_text={e["text"]: e for e in d["lines"].values()}, his_jeem=his_ph,
                     by_tg={tuple(e.get("targets", [])): e for e in d["lines"].values()},
                     by_word=by_word, seen=seen)
@@ -84,6 +85,15 @@ def uncovered(text):
     this for all words" - a reworded line is covered word by word by the lines he did read."""
     seen = _load()["seen"]
     return [w for w in text.split() if plain(w) and plain(w) not in seen]
+
+
+def uncovered_strict(text):
+    """like uncovered(), but a word counts only if it is in the SCRIPT text of a line he read (not a word Whisper
+    heard him add): the ultra-short rule, where every word must have his own reading behind it."""
+    ix = _load()
+    if "strict" not in ix:
+        ix["strict"] = {plain(w) for e in ix["d"]["lines"].values() for w in e["text"].split()} - {""}
+    return [w for w in text.split() if plain(w) and plain(w) not in ix["strict"]]
 
 
 def entry(text):
