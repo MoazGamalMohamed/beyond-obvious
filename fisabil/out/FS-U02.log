@@ -173,3 +173,24 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: أيوة بحوالي صمتي الجذبية بتجبس على الظهر طول اليوم
       phones: aɪ w a b ħ a w ɛ l i s ɑ̃ t i e ɡ a z b iː j a b i t i ɡ b i s a n a d a h r t uː l e l j uː m
 TOTAL dur 6.13 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5194.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 466/527 [00:00<00:00, 4659.36it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5135.03it/s]
+[1] P/Mohammed: أيوه… الجاذبية بتكبس على الضهر طول اليوم!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19593.29it/s]
+     take 1: bad=2 [('أَيْوَه', ['dropped A']), ('الجَاذْبِيَّة', ['article il- not said (ال dropped)'])] whisper=0.214 unheard=['ايوه'] lively=15.0
+     take 2: bad=2 [('أَيْوَه', ['dropped A']), ('الضُّهْر', ['extra vowel A'])] whisper=0.210 unheard=['ايوه'] lively=15.9
+     take 3: bad=0 [] whisper=0.214 unheard=['ايوه'] lively=13.6
+     take 4: bad=2 [('أَيْوَه', ['dropped A']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.265 unheard=['ايوه'] lively=13.0
+     take 5: bad=0 [] whisper=0.051 unheard=[] lively=16.0
+     take 6: bad=2 [('الضُّهْر', ['extra vowel A']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.077 unheard=[] lively=14.9
+     take 7: bad=1 [('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=16.2
+     take 8: bad=2 [('الضُّهْر', ['extra vowel A']), ('اليُوم', ['article il- not said (ال dropped)'])] whisper=0.051 unheard=[] lively=12.3
+   => BEST bad=0 [] whisper=0.051 (8 takes)
+      say: أَيْوَه، الجَاذْبِيَّة بِتِكْبِس على الضهر طول اليوم!
+      heard: أيوة الجذبية بتجبس على الظهر طول اليوم
+      phones: a j w a e l ɡ a s b iː a b i t i ɡ b i s a n a d u h r t uː l i l j uː m
+TOTAL dur 4.82 s | lines with vowel issues: 0 | worst whisper 0.051
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25025.47it/s]
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أنا@0.00 | الصبح@0.17 | أطول؟!@0.71
+l1 cut 0.18s flow=tight nbad=0 pauses=0 | أيوه@0.00 | الجاذبية@0.41 | بتكبس@1.11 | على@1.55 | الضهر@1.71 | طول@2.19 | اليوم!@2.39
