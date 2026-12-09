@@ -219,3 +219,57 @@ l2 cut 0.52s flow=protect nbad=0 pauses=0 | والنعناعة@0.00 | دي@0.58 
 l3 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | لو@0.30 | شربت@0.46 | كولا@0.88 | وكلت@1.08 | نعناعة؟@1.52
 l4 cut 0.00s flow=gentle nbad=0 pauses=0 | متخافيش@0.12 | مش@0.64 | هتنفجري،@1.08 | بس@1.64 | بطنِك@1.90 | هتتنفخ@2.28 | شوية!@2.74
 l5 cut 0.00s flow=live nbad=1 pauses=0 | خلاص@0.00 | هعمل@0.43 | النافورة@0.91 | في@1.23 | الجنينة@1.35 | بس!@1.65
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14322.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13156.82it/s]
+[5] E/Mariam: خلاص… هعمل النافورة في الجنينة بس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43131.18it/s]
+     take 1: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.210 unheard=['النافوره'] lively=18.6
+     take 2: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.031 unheard=[] lively=21.0
+     take 3: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('الجِنِينَة', ['dropped I'])] whisper=0.031 unheard=[] lively=12.9
+     take 4: bad=3 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('النَّافُورَة', ['article il- not said (ال dropped)']), ('الجِنِينَة', ['dropped I'])] whisper=0.138 unheard=[] lively=23.2
+     take 5: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('الجِنِينَة', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.031 unheard=[] lively=12.7
+     take 6: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('النَّافُورَة', ['article il- not said (ال dropped)'])] whisper=0.169 unheard=[] lively=24.6
+     take 7: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.031 unheard=[] lively=20.6
+     take 8: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('النَّافُورَة', ['article il- not said (ال dropped)'])] whisper=0.138 unheard=[] lively=19.8
+   => BEST bad=1 [(1, 'هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: خَلَاص، هعمل النافورة فِي الجِنِينَة بَسّ!
+      heard: خلاص هعمل النفورة في الجنينة بس
+      phones: x a l o s h a m i l i n a f u r f i ɡ i n iː n a b a s
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.186
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14549.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12743.87it/s]
+[5] E/Mariam: خلاص… هعمل النافورة في الجنينة بس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40471.19it/s]
+     take 1: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.031 unheard=[] lively=20.1
+     take 2: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.138 unheard=[] lively=11.6
+     take 3: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('الجِنِينَة', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.062 unheard=[] lively=23.3
+     take 4: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.062 unheard=[] lively=15.0
+     take 5: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('الجِنِينَة', ['dropped I'])] whisper=0.031 unheard=[] lively=25.4
+     take 6: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('الجِنِينَة', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.031 unheard=[] lively=11.1
+     take 7: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.138 unheard=[] lively=14.6
+     take 8: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.031 unheard=[] lively=15.0
+   => BEST bad=1 [(1, 'هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: خَلَاص، هَعْمِل النَّافُورَة فِي الجِنِينَة بَسّ!
+      heard: خلاص هعمل النفورة في الجنينة بس
+      phones: x a l o s h aː m i l i n n a f u r a f i ɡ i n iː n a b a s
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.186
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11736.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12695.34it/s]
+[5] E/Mariam: خلاص… هعمل النافورة في الجنينة بس!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 49633.96it/s]
+     take 1: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.169 unheard=[] lively=18.6
+     take 2: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('الجِنِينَة', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.138 unheard=[] lively=13.7
+     take 3: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.138 unheard=[] lively=21.0
+     take 4: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.062 unheard=[] lively=12.0
+     take 5: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.138 unheard=[] lively=13.0
+     take 6: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('النَّافُورَة', ['article il- not said (ال dropped)'])] whisper=0.169 unheard=[] lively=19.2
+     take 7: bad=1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.031 unheard=[] lively=17.2
+     take 8: bad=2 [('هَعْمِل', ['extra vowel A where the script has a sukun']), ('voice', ["voice drift 0.17-0.40 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.031 unheard=[] lively=27.0
+   => BEST bad=1 [(1, 'هَعْمِل', ['extra vowel A where the script has a sukun'])] whisper=0.138 (8 takes)  <-- CHECK
+      say: خلاص، هَعْمِل النافورة في الجنينة بس!
+      heard: خلاص هعمل النفرة في الجنينة بس
+      phones: x a l o s h a m i l i n o f u r a f i ɡ i n iː n a b e s
+TOTAL dur 17.33 s | lines with vowel issues: 1 | worst whisper 0.186
