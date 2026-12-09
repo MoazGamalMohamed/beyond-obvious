@@ -203,6 +203,31 @@ def bg_desert(ctx, t, night=0.0):
         ctx.line_to(W + 100, H); ctx.close_path(); ctx.set_source_rgb(*mix(SAND, SAND_D, i * 0.3)); ctx.fill()
 
 
+def bg_bedroom(ctx, t):
+    """night bedroom: moonlit window, bed, lamp glow (film 2, sleep)."""
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, 0.12, 0.13, 0.32); g.add_color_stop_rgb(1, 0.2, 0.2, 0.42)
+    ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+    ctx.rectangle(0, 860, W, H - 860); ctx.set_source_rgb(0.33, 0.22, 0.2); ctx.fill()                  # wooden floor
+    for x in range(0, W, 160):
+        ctx.move_to(x, 860); ctx.line_to(x - 60, H); ctx.set_source_rgba(0, 0, 0, 0.2); ctx.set_line_width(3); ctx.stroke()
+    rrect(ctx, 150, 120, 380, 330, 26); ctx.set_source_rgb(0.05, 0.07, 0.2); ctx.fill_preserve()       # window
+    ctx.set_source_rgb(0.85, 0.8, 0.7); ctx.set_line_width(16); ctx.stroke()
+    for j in range(12):
+        x = 180 + (j * 83) % 320; y = 150 + (j * 47) % 260
+        ctx.arc(x, y, 3 + (j % 2), 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 0.85, 0.5 + 0.5 * math.sin(t * 3 + j)); ctx.fill()
+    glow(ctx, 430, 210, 120, (1, 0.95, 0.7), 0.35); A.emoji(ctx, "1f319", 430, 210, 110, t)
+    ctx.move_to(340, 120); ctx.line_to(340, 450); ctx.move_to(150, 285); ctx.line_to(530, 285)
+    ctx.set_source_rgb(0.85, 0.8, 0.7); ctx.set_line_width(10); ctx.stroke()
+    rrect(ctx, 1480, 640, 460, 230, 30); ctx.set_source_rgb(0.55, 0.38, 0.3); ctx.fill()                # bed
+    rrect(ctx, 1500, 600, 440, 120, 40); ctx.set_source_rgb(0.4, 0.55, 0.95); ctx.fill()                 # blanket
+    rrect(ctx, 1520, 560, 150, 70, 30); ctx.set_source_rgb(0.95, 0.95, 1.0); ctx.fill()                  # pillow
+    glow(ctx, 1380, 560, 160, (1, 0.85, 0.5), 0.3)                                                       # lamp
+    ctx.move_to(1340, 860); ctx.line_to(1420, 860); ctx.line_to(1395, 700); ctx.line_to(1365, 700); ctx.close_path()
+    ctx.set_source_rgb(0.3, 0.25, 0.3); ctx.fill()
+    ctx.move_to(1320, 600); ctx.line_to(1440, 600); ctx.line_to(1410, 520); ctx.line_to(1350, 520); ctx.close_path()
+    ctx.set_source_rgb(1.0, 0.85, 0.55); ctx.fill()
+
+
 def bg_studio(ctx, t, c1=NAVY, c2=NAVY_D):
     g = cairo.RadialGradient(W / 2, H * 0.42, 50, W / 2, H * 0.42, W * 0.75)
     g.add_color_stop_rgb(0, *mix(c1, (0.2, 0.3, 0.6), 0.5)); g.add_color_stop_rgb(1, *c2)
@@ -486,6 +511,10 @@ def paint_ramp(ctx, s, t, sp):
                 glow(ctx, 1000, 520, 170, RED, 0.6 * ek * (0.8 + 0.2 * math.sin(t * 7)))
                 lk = ease(prog(t, word_t(s, sp.get("logic_on", 0)) - 0.05, word_t(s, sp.get("logic_on", 0)) + 0.4)) if sp.get("logic_on") else 0.0
                 ellipse(ctx, 760, 400, 130, 110); ctx.set_source_rgba(0.1, 0.12, 0.3, 0.55 * lk); ctx.fill()
+            elif mode == "glow":                                     # a scan: every part of it is working
+                for j in range(14):
+                    x = 720 + (j * 151) % 480; y = 330 + (j * 97) % 300
+                    glow(ctx, x, y, 90, [GOLD, RED, (0.4, 0.8, 1.0)][j % 3], 0.35 + 0.3 * math.sin(t * 3 + j * 1.3))
             elif mode == "replay":                                   # the same cells fire again in the same order
                 pts = [(700 + 75 * j, 470 + 70 * math.sin(j * 0.9)) for j in range(8)]
                 ph = ((t - s["start"]) % 1.6) / 1.6
@@ -508,6 +537,51 @@ def paint_ramp(ctx, s, t, sp):
                 ctx.set_source_rgba(0.35, 0.7, 1.0, 0.35 * kk)
                 for r in range(3):
                     ctx.rectangle(960 - 2.5 * (90 + gap), 470 + (r - 1) * (90 + gap) + 45, 5 * (90 + gap), gap - 6); ctx.fill()
+    elif v == "tongue":                                              # the tongue-map myth, then taste buds everywhere
+        bg_studio(ctx, t, (0.5, 0.2, 0.35), (0.18, 0.05, 0.14))
+        def tongue_path():
+            ctx.move_to(700, 180); ctx.curve_to(690, 520, 760, 860, 960, 880); ctx.curve_to(1160, 860, 1230, 520, 1220, 180)
+            ctx.curve_to(1100, 140, 820, 140, 700, 180); ctx.close_path()
+        tongue_path(); ctx.set_source_rgb(0.95, 0.5, 0.55); ctx.fill()
+        mode = sp.get("mode", "map")
+        if mode == "map":
+            ctx.save(); tongue_path(); ctx.clip()
+            for (x, y, w_, h_, col) in ((960, 790, 300, 180, (1.0, 0.85, 0.3)), (960, 240, 520, 170, (0.4, 0.75, 0.4)),
+                                        (760, 520, 130, 300, (0.4, 0.6, 1.0)), (1160, 520, 130, 300, (1.0, 0.6, 0.3))):
+                ellipse(ctx, x, y, w_ / 2, h_ / 2); ctx.set_source_rgba(*col, 0.85); ctx.fill()
+            ctx.restore()
+            xk = ease(prog(t, word_t(s, sp["x_on"]) - 0.05, word_t(s, sp["x_on"]) + 0.3)) if sp.get("x_on") else 0.0
+            if xk > 0:
+                ctx.set_source_rgba(*RED, 0.95); ctx.set_line_width(40 * xk); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+                ctx.move_to(720, 220); ctx.line_to(720 + 480 * xk, 220 + 620 * xk); ctx.stroke()
+                ctx.move_to(1200, 220); ctx.line_to(1200 - 480 * xk, 220 + 620 * xk); ctx.stroke()
+        else:                                                        # buds: little dots light up all over
+            n = int(120 * (ease(prog(t, s["start"] + 0.1, s["start"] + 1.8)) if not sp.get("cont") else 1.0))
+            for j in range(n):
+                x = 730 + (j * 61) % 460; y = 210 + (j * 37) % 620
+                if abs(x - 960) > 230 - 0.12 * max(0, y - 600):
+                    continue
+                tw = 0.6 + 0.4 * math.sin(t * 4 + j)
+                ctx.arc(x, y, 9, 0, 2 * math.pi); ctx.set_source_rgba(1, 0.9, 0.92, tw); ctx.fill()
+        ctx.move_to(960, 230); ctx.curve_to(950, 450, 970, 600, 960, 760); ctx.set_source_rgba(0.7, 0.25, 0.32, 0.8); ctx.set_line_width(8); ctx.stroke()
+        tongue_path(); ctx.set_source_rgb(*INK); ctx.set_line_width(7); ctx.stroke()
+    elif v == "skin":                                                # why veins look blue: red goes deep, blue bounces back
+        ctx.rectangle(0, 0, W, H); ctx.set_source_rgb(0.08, 0.1, 0.2); ctx.fill()
+        ctx.rectangle(0, 420, W, 520); ctx.set_source_rgb(0.95, 0.78, 0.66); ctx.fill()           # skin
+        ctx.rectangle(0, 420, W, 26); ctx.set_source_rgb(0.85, 0.62, 0.5); ctx.fill()
+        ellipse(ctx, 1000, 760, 420, 70); ctx.set_source_rgb(0.45, 0.05, 0.12); ctx.fill()       # the vein, dark red inside
+        A.emoji(ctx, "1f441", 300, 220, 150, t)
+        kk = ease(prog(t, s["start"] + 0.2, s["start"] + 1.6)) if not sp.get("cont") else 1.0
+        rk = ease(prog(t, word_t(s, sp.get("red_on", 0)) - 0.05, word_t(s, sp.get("red_on", 0)) + 0.6)) if sp.get("red_on") else kk
+        bk = ease(prog(t, word_t(s, sp.get("blue_on", 0)) - 0.05, word_t(s, sp.get("blue_on", 0)) + 0.6)) if sp.get("blue_on") else kk
+        ctx.set_line_width(16); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(1500, 120); ctx.line_to(1500 - 420 * rk, 120 + 600 * rk); ctx.set_source_rgb(1.0, 0.25, 0.25); ctx.stroke()
+        if bk > 0:                                                   # blue in, bounces near the surface back to the eye
+            ctx.move_to(1300, 120); ctx.line_to(1300 - 300 * min(1, 2 * bk), 120 + 380 * min(1, 2 * bk))
+            ctx.set_source_rgb(0.3, 0.6, 1.0); ctx.stroke()
+            if bk > 0.5:
+                f = (bk - 0.5) * 2
+                ctx.move_to(1000, 500); ctx.line_to(1000 - 620 * f, 500 - 240 * f); ctx.stroke()
     for lb, w, x, y in sp.get("labels", []):                       # w None: already on screen (carried over)
         kk = 1.0 if w is None else back(prog(t, word_t(s, w) - 0.04, word_t(s, w) + 0.25))
         if kk > 0.03:
@@ -574,7 +648,13 @@ def paint_line(ctx, s, t):
     else:                                                            # duo: the cast in the set
         z = 1.0 + 0.04 * k
         ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2)
-        (bg_studio if sp.get("set") == "studio" else bg_desert)(ctx, t, **({"night": 1.0} if sp.get("set") == "night" else {}))
+        st = sp.get("set")
+        if st == "studio":
+            bg_studio(ctx, t)
+        elif st == "bedroom":
+            bg_bedroom(ctx, t)
+        else:
+            bg_desert(ctx, t, **({"night": 1.0} if st == "night" else {}))
         for code, w, x, y, size in sp.get("props", []):
             q = prog(t, word_t(s, w) - 0.05, word_t(s, w) + 0.3)
             if q > 0:                       # loop the first half of the animation (some emoji fly out of frame later)

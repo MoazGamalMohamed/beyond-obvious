@@ -163,3 +163,133 @@ SCRIPT = [
     ("end", "P", "وبكره الصبح لما تصحي… افتكري إن جسمِك كان شغال طول الليل عشانِك.", ""),
     ("end", "E", "تصبح على خير!", "lights off"),
 ]
+
+
+# ---- pictures (fs_film.py): VIS[(chapter, line)] -------------------------------------------------------------
+SMOKE = "File:Smoke detector on the stretch ceiling (01).jpg"
+DUCK = "File:Sleeping duck on the grass.jpg"
+MICE = "File:Lab mice 436262.jpg"
+MILKY = "File:Beneath the Milky Way.jpg"
+NEURON = "File:Cultured Rat Hippocampal Neuron (24327909026).jpg"
+TITLE_PHOTO = MILKY
+MUSIC = ["Wallpaper"]
+PHOTO_POOL = [SMOKE, DUCK, MICE, MILKY, NEURON]
+
+
+def _n(**kw):
+    """a duo in the bedroom set."""
+    return dict(kind="duo", set="bedroom", **kw)
+
+
+STAGES = [("نوم خفيف", "خفيف", 1680, 450), ("نوم عميق", "عميق", 1680, 720), ("نوم الأحلام", "الأحلام", 1680, 270)]
+STAGES_ON = [(a, None, x, y) for a, _w, x, y in STAGES]
+EMO = dict(kind="ramp", ramp="brain", mode="emo", emo_on="بالمشاعر", labels=[("المشاعر", "بالمشاعر", 1150, 760)])
+WASH = dict(kind="ramp", ramp="brain", mode="wash")
+
+VIS = {
+    ("cold", 0): _n(mood_E="happy", props=[("1f634", "بنام", 960, 240, 200)]),
+    ("cold", 1): _n(mood_P="smug", props=[("2699", "شغال", 960, 240, 200)]),
+    ("cold", 2): WASH,
+    ("cold", 3): _n(mood_E="shock", props=[("1f4a7", "بمَيَّة", 860, 240, 170), ("1f9fc", "وصابون", 1060, 240, 170)]),
+    ("cold", 4): dict(kind="number", text="٧ حاجات", on="سبع", photo=MILKY),
+    ("cold", 5): _n(mood_E="happy", arms_E="cheer"),
+    ("c1", 0): dict(kind="number", text="تلت عمرِك", on="تلت", photo=MILKY),
+    ("c1", 1): _n(mood_E="shock"),
+    ("c1", 2): dict(kind="number", text="٢٥ سنة نوم", on="وعشرين"),
+    ("c1", 3): _n(mood_E="shock", props=[("1f6cf", "المخدة", 960, 240, 210)]),
+    ("c1", 4): dict(kind="ramp", ramp="hypno"),
+    ("c1", 5): dict(kind="ramp", ramp="hypno", cont=True, labels=[("ساعة ونص", "ساعة", 870, 160)]),
+    ("c1", 6): dict(kind="ramp", ramp="hypno", cont=True, labels=[("٤ أو ٥ دورات", "أربع", 870, 160)]),
+    ("c1", 7): dict(kind="ramp", ramp="hypno", cont=True, labels=STAGES),
+    ("c1", 8): _n(mood_E="happy", props=[("1f4fa", "المسلسل", 960, 240, 200)]),
+    ("c1", 9): dict(kind="ramp", ramp="hypno", cont=True, hi="deep", labels=STAGES_ON),
+    ("c1", 10): dict(kind="ramp", ramp="hypno", cont=True, hi="rem", labels=STAGES_ON),
+    ("c1", 11): _n(mood_E="happy", props=[("23f0", "المنبه", 960, 240, 200)]),
+    ("c1", 12): dict(kind="number", text="الميلاتونين", on="الميلاتونين", photo=MILKY),
+    ("c1", 13): _n(mood_P="smug", props=[("1f634", "ننام", 960, 240, 200)]),
+    ("c1", 14): _n(mood_E="smug", props=[("1f4f1", "والموبايل", 960, 240, 200)]),
+    ("c1", 15): _n(mood_P="smug", props=[("1f4f1", "نوره", 860, 240, 170), ("1f305", "الفجر", 1060, 240, 170)]),
+    ("c1", 16): _n(mood_E="happy"),
+    ("c2", 0): _n(mood_P="smug", props=[("1f321", "حرارة", 900, 240, 190), ("2b07", "بتنزل", 1030, 240, 150)]),
+    ("c2", 1): dict(kind="number", text="١ درجة", on="درجة"),
+    ("c2", 2): _n(mood_P="smug", props=[("2764", "وقلبِك", 860, 240, 170), ("1fac1", "ونَفَسِك", 1060, 240, 170)]),
+    ("c2", 3): _n(mood_P="smug", props=[("1fa78", "الدم", 860, 240, 170), ("1f3d6", "إجازة", 1060, 240, 170)]),
+    ("c2", 4): _n(mood_P="smug", props=[("1f6bd", "البول", 960, 240, 190)]),
+    ("c2", 5): _n(mood_E="happy"),
+    ("c2", 6): _n(mood_E="smug", props=[("1f976", "البطانية", 960, 240, 200)]),
+    ("c2", 7): dict(kind="ramp", ramp="hypno", cont=True, hi="deep", labels=[("نوم عميق", None, 1680, 720)]),
+    ("c2", 8): dict(kind="number", text="هرمون النمو", on="النمو"),
+    ("c2", 9): _n(mood_E="shock", props=[("1f4cf", "بكبر", 960, 240, 200)]),
+    ("c2", 10): _n(mood_P="smug", props=[("1f476", "العيال", 860, 240, 170), ("1f4aa", "عضلاتهم", 1060, 240, 170)]),
+    ("c2", 11): _n(mood_E="happy", props=[("1f6aa", "الباب", 960, 240, 200)]),
+    ("c2", 12): _n(mood_P="smug", props=[("1f527", "الإصلاح", 960, 240, 190)]),
+    ("c3", 0): _n(mood_E="smug"),
+    ("c3", 1): _n(mood_P="smug", props=[("1f442", "ودنِك", 960, 240, 200)]),
+    ("c3", 2): _n(mood_P="smug", props=[("1f4e3", "نادى", 960, 240, 200)]),
+    ("c3", 3): _n(mood_E="happy"),
+    ("c3", 4): _n(mood_P="smug", props=[("1f443", "مناخيرِك", 900, 240, 180), ("1f634", "نايمة", 1040, 240, 160)]),
+    ("c3", 5): dict(kind="number", text="٢٠٠٤", on="ألفين"),
+    ("c3", 6): _n(mood_P="smug", props=[("1f4a4", "صحي", 960, 240, 200)]),
+    ("c3", 7): _n(mood_P="smug", props=[("1f514", "صوت", 960, 240, 200)]),
+    ("c3", 8): _n(mood_E="shock", props=[("1f4a8", "دخان", 960, 240, 200)]),
+    ("c3", 9): dict(kind="photo", photo=SMOKE, move="in"),
+    ("c3", 10): _n(mood_P="smug", props=[("1f9f3", "جديد", 960, 240, 200)]),
+    ("c3", 11): dict(kind="ramp", ramp="brain", mode="half"),
+    ("c3", 12): _n(mood_E="happy", props=[("1f475", "تيتة", 960, 240, 200)]),
+    ("c3", 13): dict(kind="photo", photo=DUCK, move="in"),
+    ("c4", 0): dict(kind="ramp", ramp="brain", mode="replay"),
+    ("c4", 1): _n(mood_E="happy", props=[("1f4da", "الكتاب", 960, 240, 200)]),
+    ("c4", 2): _n(mood_P="smug", props=[("270f", "تذاكري", 960, 240, 190)]),
+    ("c4", 3): dict(kind="ramp", ramp="brain", mode="replay", cont=True),
+    ("c4", 4): dict(kind="photo", photo=MICE, move="in"),
+    ("c4", 5): _n(mood_P="smug", props=[("1f510", "أأمن", 960, 240, 200)]),
+    ("c4", 6): _n(mood_E="shock", props=[("1f4dd", "الامتحان", 960, 240, 200)]),
+    ("c4", 7): _n(mood_P="smug", props=[("1f634", "بينام", 880, 240, 170), ("1f9e0", "بيفتكر", 1050, 240, 170)]),
+    ("c4", 8): dict(kind="ramp", ramp="bars", bars=[("ناموا", 1.0, (0.2, 0.75, 0.45)), ("صاحيين", 0.39, (0.98, 0.3, 0.3))]),
+    ("c4", 9): _n(mood_E="shock", props=[("1f4a1", "الحل", 960, 240, 200)]),
+    ("c4", 10): dict(kind="photo", photo=NEURON, move="in"),
+    ("c5", 0): dict(kind="ramp", ramp="hypno", cont=True, hi="rem", labels=[("نوم الأحلام", None, 1680, 270)]),
+    ("c5", 1): _n(mood_P="smug", props=[("1f440", "عينِك", 960, 240, 200)]),
+    ("c5", 2): _n(mood_E="smug", props=[("1f3c3", "بجري", 960, 240, 200)]),
+    ("c5", 3): _n(mood_P="smug"),
+    ("c5", 4): _n(mood_P="smug", props=[("1f512", "بيقفل", 880, 240, 170), ("1f441", "العين", 1050, 240, 170)]),
+    ("c5", 5): _n(mood_P="smug", props=[("1f94a", "تضربي", 960, 240, 190)]),
+    ("c5", 6): _n(mood_E="shock", props=[("26d3", "متكتفة", 960, 240, 190)]),
+    ("c5", 7): _n(mood_P="smug", props=[("1f6e1", "بيحميكي", 960, 240, 200)]),
+    ("c5", 8): EMO,
+    ("c5", 9): dict(EMO, emo_on=0, logic_on="بالمنطق", labels=[("المشاعر", None, 1150, 760), ("المنطق", "بالمنطق", 700, 230)]),
+    ("c5", 10): _n(mood_E="happy", props=[("1f54a", "بطير", 960, 240, 200)]),
+    ("c5", 11): _n(mood_P="smug", props=[("2753", "بيسأل", 960, 240, 190)]),
+    ("c6", 0): _n(mood_P="smug"),
+    ("c6", 1): _n(mood_P="smug", mood_E="shock"),
+    ("c6", 2): _n(mood_E="panic"),
+    ("c6", 3): dict(kind="number", text="١ من كل ١٢", on="واحد"),
+    ("c6", 4): _n(mood_P="smug", props=[("23f1", "لحظات", 960, 240, 190)]),
+    ("c6", 5): _n(mood_E="smug", props=[("2601", "والأحلام", 960, 240, 200)]),
+    ("c6", 6): dict(kind="ramp", ramp="hypno", cont=True, hi="rem", labels=[("نوم الأحلام", None, 1680, 270)]),
+    ("c6", 7): _n(mood_P="smug", props=[("1f4a8", "بتتنسي", 960, 240, 190)]),
+    ("c6", 8): _n(mood_P="smug", props=[("1f3a5", "بيسجل", 960, 240, 200), ("274c", "بيسجل", 960, 240, 180)]),
+    ("c6", 9): _n(mood_E="smug"),
+    ("c6", 10): _n(mood_P="smug", props=[("1f4d3", "كشكول", 880, 240, 170), ("270f", "واكتبيه", 1050, 240, 160)]),
+    ("c6", 11): _n(mood_P="smug", props=[("1f3b5", "بالأصوات", 800, 240, 150), ("1f443", "والريحة", 960, 240, 150), ("270b", "واللمس", 1120, 240, 150)]),
+    ("c6", 12): _n(mood_E="happy"),
+    ("c7", 0): WASH,
+    ("c7", 1): dict(kind="ramp", ramp="brain", mode="trash"),
+    ("c7", 2): dict(kind="number", text="٢٠١٣", on="ألفين", photo=MICE),
+    ("c7", 3): dict(kind="ramp", ramp="brain", mode="space", labels=[("+٦٠٪", "ستين", 960, 200)]),
+    ("c7", 4): WASH,
+    ("c7", 5): _n(mood_E="shock", props=[("1f9f9", "تنضيف", 960, 240, 200)]),
+    ("c7", 6): dict(WASH, cont=True),
+    ("c7", 7): dict(WASH, cont=True, labels=[("كل تلت دقيقة", "تلت", 960, 180)]),
+    ("c7", 8): _n(mood_E="dizzy"),
+    ("c7", 9): _n(mood_P="smug", props=[("1f527", "صيانة", 960, 240, 200)]),
+    ("c7", 10): dict(kind="ramp", ramp="brain", mode="trash"),
+    ("c7", 11): dict(kind="ramp", ramp="brain", mode="trash", cont=True),
+    ("c7", 12): _n(mood_E="shock", props=[("1f5d1", "الزبالة", 960, 240, 200)]),
+    ("c7", 13): dict(kind="number", text="٧ لـ ٩ ساعات", on="سبع", photo=MILKY),
+    ("end", 0): _n(mood_E="happy", props=[("1f4cf", "بكبر", 800, 240, 150), ("1f4da", "وبذاكر", 960, 240, 150), ("1f9f9", "وبتنضف", 1120, 240, 150)]),
+    ("end", 1): _n(mood_P="happy", props=[("1f6e1", "بيحرسِك", 960, 240, 200)]),
+    ("end", 2): _n(mood_E="happy", arms_E="cheer"),
+    ("end", 3): _n(mood_P="smug", props=[("1f305", "الصبح", 960, 240, 200)]),
+    ("end", 4): _n(mood_E="happy", props=[("1f634", "خير", 960, 240, 200)]),
+}

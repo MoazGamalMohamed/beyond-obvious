@@ -154,3 +154,135 @@ SCRIPT = [
     ("end", "P", "وكل ما نسأل… نكتشف إن الحقيقة أغرب من الخرافة.", ""),
     ("end", "E", "خلاص… أنا هروح أقول للسمكة الدهبي إنها شاطرة!", "Mariam at the fish bowl"),
 ]
+
+
+# ---- pictures (fs_film.py): VIS[(chapter, line)] -------------------------------------------------------------
+GOLD_W = "File:Carassius wild golden fish 2013 G1.jpg"
+GOLD_D = "File:Carassius auratus auratus (goldfish) 2.jpg"
+BULL = "File:Ronda Bull.jpg"
+MULETA = "File:El Juli con muleta (6276799389).jpg"
+VEINS = "File:Skin ^ veins - Flickr - Stiller Beobachter.jpg"
+OCTO = "File:Octopus vulgaris Merculiano.jpg"
+CAMEL = "File:Dromedary Arabian camel (8455362102).jpg"
+CAMELS = "File:Dromedaries in the Agafay Desert, Morocco, 20250125 1751 7271.jpg"
+WALL = "File:Great Wall of China July 2006.JPG"
+EARTHRISE = "File:NASA-Apollo8-Dec24-Earthrise.jpg"
+MARBLE = "File:The Earth seen from Apollo 17.jpg"
+CAIRO_NIGHT = "File:Cairo, Egypt, pictured at night from space (iss074e0790404).jpg"
+ISS_EGYPT = "File:ISS036-E-48650 - View of Egypt.jpg"
+PURKINJE = "File:Neurons (Purkinje cells).jpg"
+TITLE_PHOTO = GOLD_D
+MUSIC = ["Sneaky_Snitch"]
+PHOTO_POOL = [GOLD_W, GOLD_D, BULL, MULETA, VEINS, OCTO, CAMEL, CAMELS, WALL, EARTHRISE, MARBLE, CAIRO_NIGHT, ISS_EGYPT, PURKINJE]
+
+
+def _s(**kw):
+    """a duo in the studio set (myth-busting)."""
+    return dict(kind="duo", set="studio", **kw)
+
+
+TMAP = [("الحلو", "الحلو", 1420, 790), ("المر", "والمر", 1420, 240)]
+WEIGHT = dict(kind="ramp", ramp="bars", bars=[("وزنه ٢٪", 0.1, (0.3, 0.75, 0.95)), ("طاقتِك ٢٠٪", 1.0, (0.98, 0.75, 0.2))])
+GLOWB = dict(kind="ramp", ramp="brain", mode="glow")
+
+VIS = {
+    ("cold", 0): dict(kind="number", text="١٠٪", on="عشرة"),
+    ("cold", 1): _s(mood_P="smug", props=[("274c", "غلط", 960, 240, 200)]),
+    ("cold", 2): _s(mood_E="shock", props=[("1f3ac", "فيلم", 960, 240, 200)]),
+    ("cold", 3): _s(mood_P="smug", props=[("1f41f", "ست", 800, 240, 150), ("1f402", "حاجات", 960, 240, 150), ("1f42a", "تانية", 1120, 240, 150)]),
+    ("cold", 4): _s(mood_P="smug", props=[("1f50d", "هنكشفهم", 960, 240, 200)]),
+    ("cold", 5): _s(mood_E="happy", props=[("1f92b", "لحد", 960, 240, 190)]),
+    ("c1", 0): dict(kind="photo", photo=GOLD_W, move="in"),
+    ("c1", 1): dict(kind="number", text="شهور", on="لشهور", photo=GOLD_D),
+    ("c1", 2): _s(mood_P="smug", props=[("1f41f", "سمك", 880, 240, 170), ("1f518", "يضغط", 1050, 240, 150)]),
+    ("c1", 3): _s(mood_P="smug", props=[("1f9e0", "فاكر", 960, 240, 200)]),
+    ("c1", 4): _s(mood_P="smug", props=[("1f308", "ألوان", 960, 240, 210)]),
+    ("c1", 5): dict(kind="number", text="فوق البنفسجي", on="البنفسجي", photo=GOLD_D),
+    ("c1", 6): _s(mood_E="shock", props=[("1f308", "بألوان", 960, 240, 200)]),
+    ("c1", 7): _s(mood_P="smug", props=[("1f514", "صوت", 880, 240, 170), ("1f41f", "الأكل", 1050, 240, 170)]),
+    ("c1", 8): _s(mood_E="cry"),
+    ("c1", 9): _s(mood_P="deadpan"),
+    ("c2", 0): dict(kind="photo", photo=BULL, move="in"),
+    ("c2", 1): _s(mood_P="smug", props=[("1f402", "التور", 880, 240, 180), ("1f7e5", "الأحمر", 1050, 240, 150)]),
+    ("c2", 2): _s(mood_P="smug", props=[("1f7e5", "الأحمر", 880, 240, 150), ("1f7e9", "والأخضر", 1040, 240, 150)]),
+    ("c2", 3): _s(mood_E="smug"),
+    ("c2", 4): _s(mood_P="smug", props=[("1f402", "بتتحرك", 900, 240, 180), ("1f4a8", "بتتحرك", 1060, 240, 150)]),
+    ("c2", 5): _s(mood_P="smug", props=[("1f7e6", "زرقا", 820, 240, 140), ("2b1c", "وبيضا", 960, 240, 140), ("1f402", "هجم", 1110, 240, 170)]),
+    ("c2", 6): _s(mood_P="smug", props=[("1f7e5", "حمرا", 880, 240, 150), ("1f634", "مهتمش", 1050, 240, 160)]),
+    ("c2", 7): dict(kind="photo", photo=MULETA, move="in"),
+    ("c2", 8): _s(mood_E="smug"),
+    ("c2", 9): _s(mood_P="smug", props=[("1f44f", "الجمهور", 960, 240, 190)]),
+    ("c2", 10): _s(mood_P="smug"),
+    ("c2", 11): _s(mood_E="happy", props=[("1f457", "ألبس", 960, 240, 200)]),
+    ("c2", 12): _s(mood_P="smug", props=[("1f3c3", "متجريش", 960, 240, 190), ("274c", "متجريش", 960, 240, 170)]),
+    ("c3", 0): dict(kind="photo", photo=VEINS, move="in"),
+    ("c3", 1): _s(mood_P="smug", props=[("274c", "أزرق", 960, 240, 200)]),
+    ("c3", 2): dict(kind="ramp", ramp="bars", bars=[("أحمر فاتح", 1.0, (0.95, 0.15, 0.2)), ("أحمر غامق", 1.0, (0.5, 0.02, 0.08))]),
+    ("c3", 3): dict(kind="photo", photo=VEINS, move="left"),
+    ("c3", 4): dict(kind="ramp", ramp="skin"),
+    ("c3", 5): dict(kind="ramp", ramp="skin", cont=True, red_on="الأحمر", blue_on="والأزرق"),
+    ("c3", 6): dict(kind="photo", photo=VEINS, move="out"),
+    ("c3", 7): _s(mood_E="shock"),
+    ("c3", 8): _s(mood_P="smug", props=[("1f419", "حيوانات", 960, 240, 210)]),
+    ("c3", 9): dict(kind="photo", photo=OCTO, move="in", blur=0),
+    ("c3", 10): _s(mood_E="happy", props=[("1f451", "ملوك", 960, 240, 200)]),
+    ("c4", 0): dict(kind="ramp", ramp="tongue", labels=TMAP),
+    ("c4", 1): dict(kind="ramp", ramp="tongue", x_on="غلطة", labels=[(a, None, x, y) for a, _w, x, y in TMAP]),
+    ("c4", 2): dict(kind="number", text="١٩٠١", on="ألف"),
+    ("c4", 3): dict(kind="ramp", ramp="tongue", labels=[(a, None, x, y) for a, _w, x, y in TMAP]),
+    ("c4", 4): dict(kind="ramp", ramp="tongue", mode="buds"),
+    ("c4", 5): dict(kind="ramp", ramp="tongue", mode="buds", cont=True, labels=[("كل أسبوعين", "أسبوعين", 1450, 500)]),
+    ("c4", 6): _s(mood_E="cry", props=[("1f375", "الشاي", 960, 240, 200)]),
+    ("c4", 7): _s(mood_P="smug", props=[("1f372", "المرقة", 880, 240, 170), ("1f9c0", "والجبنة", 1050, 240, 170)]),
+    ("c4", 8): _s(mood_E="smug", props=[("1f36c", "سكر", 960, 240, 190)]),
+    ("c4", 9): _s(mood_P="smug"),
+    ("c4", 10): _s(mood_E="happy", arms_E="cheer", props=[("1f4da", "الكتب", 960, 240, 190)]),
+    ("c4", 11): _s(mood_P="smug", props=[("1f9fb", "بمنديل", 880, 240, 170), ("1f36c", "سكر", 1050, 240, 160)]),
+    ("c4", 12): _s(mood_P="smug", props=[("1f4a7", "ريق", 960, 240, 190)]),
+    ("c4", 13): _s(mood_E="happy"),
+    ("c5", 0): dict(kind="photo", photo=CAMEL, move="in"),
+    ("c5", 1): dict(kind="number", text="دهون", on="دهون", photo=CAMEL),
+    ("c5", 2): dict(kind="number", text="٣٥ كيلو", on="خمسة", photo=CAMEL),
+    ("c5", 3): dict(kind="photo", photo=CAMELS, move="left"),
+    ("c5", 4): _s(mood_E="smug", props=[("1f975", "العطش", 960, 240, 200)]),
+    ("c5", 5): _s(mood_P="smug", props=[("1f4a7", "نقطة", 960, 240, 190)]),
+    ("c5", 6): dict(kind="number", text="١٠٠ لتر", on="مِيت", photo=CAMELS, labels=[("في ١٠ دقايق", "عشر", 960, 720)]),
+    ("c5", 7): dict(kind="photo", photo=CAMELS, move="in"),
+    ("c5", 8): _s(mood_P="smug", props=[("26a0", "خطر", 960, 240, 200)]),
+    ("c5", 9): _s(mood_P="smug", props=[("1f95a", "بيضاوي", 960, 240, 190)]),
+    ("c5", 10): dict(kind="photo", photo=CAMEL, move="in", focus=(0.3, 0.3)),
+    ("c5", 11): _s(mood_E="shock"),
+    ("c5", 12): _s(mood_E="dizzy", props=[("1f95b", "كوباية", 960, 240, 190)]),
+    ("c6", 0): dict(kind="photo", photo=WALL, move="in"),
+    ("c6", 1): dict(kind="photo", photo=EARTHRISE, move="in"),
+    ("c6", 2): dict(kind="photo", photo=MARBLE, move="out"),
+    ("c6", 3): _s(mood_E="smug", props=[("1f680", "الفضاء", 960, 240, 200)]),
+    ("c6", 4): dict(kind="photo", photo=ISS_EGYPT, move="in"),
+    ("c6", 5): dict(kind="photo", photo=WALL, move="left"),
+    ("c6", 6): dict(kind="number", text="٢١ ألف كيلو", on="ألف", photo=WALL),
+    ("c6", 7): _s(mood_E="shock", props=[("1f5fa", "أمريكا", 960, 240, 200)]),
+    ("c6", 8): _s(mood_P="smug", props=[("1f680", "رائد", 880, 240, 170), ("1f50d", "دور", 1050, 240, 160)]),
+    ("c6", 9): _s(mood_E="shock"),
+    ("c6", 10): dict(kind="photo", photo=CAIRO_NIGHT, move="in"),
+    ("c6", 11): _s(mood_P="smug", props=[("1f4f7", "بالكاميرا", 960, 240, 200)]),
+    ("c7", 0): dict(kind="number", text="١٠٪", on="العشرة"),
+    ("c7", 1): _s(mood_P="smug", props=[("1f9e0", "المخ", 960, 240, 200)]),
+    ("c7", 2): _s(mood_P="smug", props=[("1f5e3", "الكلام", 800, 240, 150), ("1f3c3", "الحركة", 960, 240, 150), ("1f441", "النظر", 1120, 240, 150)]),
+    ("c7", 3): GLOWB,
+    ("c7", 4): dict(GLOWB, cont=True),
+    ("c7", 5): WEIGHT,
+    ("c7", 6): WEIGHT,
+    ("c7", 7): _s(mood_P="smug", props=[("1f4dc", "قديم", 960, 240, 200)]),
+    ("c7", 8): dict(kind="number", text="١٠٪", on="عشرة"),
+    ("c7", 9): dict(kind="number", text="٨٦ مليار", on="وتمانين", photo=PURKINJE),
+    ("c7", 10): _s(mood_E="dizzy", props=[("1f511", "المفاتيح", 960, 240, 190)]),
+    ("c7", 11): _s(mood_P="smug", props=[("1f915", "بالوجع", 960, 240, 190), ("274c", "مبيحسش", 960, 240, 170)]),
+    ("c7", 12): _s(mood_P="smug", props=[("1f3e5", "عمليات", 960, 240, 200)]),
+    ("c7", 13): _s(mood_E="panic", props=[("1f489", "الحقنة", 960, 240, 190)]),
+    ("c7", 14): dict(kind="number", text="١٠٠٪", on="مِيَّة"),
+    ("c7", 15): dict(GLOWB, cont=True),
+    ("end", 0): _s(mood_E="cry"),
+    ("end", 1): _s(mood_P="happy", props=[("2753", "نسأل", 960, 240, 190)]),
+    ("end", 2): dict(kind="photo", photo=EARTHRISE, move="out"),
+    ("end", 3): _s(mood_E="happy", arms_E="cheer", props=[("1f41f", "للسمكة", 960, 240, 200)]),
+}
