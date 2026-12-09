@@ -76,6 +76,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-09 | A45 L2 (بيعصر dropped i, الكربون il- dropped), A47 L4 (5 s line: من/النص/ولو/للحرف slips) and A51 L3 (voice drift, السبورة shadda not held) failed every CPU take | reworded: «هناك ضغط رهيب… بيخلي الكربون ألماظ!», «لو مشيتي للحرف… هتحسي إنك طالعة جبل!», «نملة؟! يعني هقرا الكتاب من البيت اللي جنبنا؟» (his words) | `eps/FS_A45, A47, A51` |
 | 2026-12-09 | A53 L0 فجأة: the voice put a vowel inside fag'a (sukun) in every take | dropped the word: «لو الاحتكاك اختفى… هنتزحلق كلنا على الأرض!» | `eps/FS_A53` |
 | 2026-12-09 | A51 L3: the opening «نملة؟!» kept dropping into a deeper voice (drift) or نَمْلَة A->I | opening changed to «يا سلام!» (his words) | `eps/FS_A51` |
+| 2026-12-09 | A53 L2 (هتتفك extra vowel where the script has a sukun, لوحدها dropped i), B55 L5 (هعمل extra vowel in every take) and B33 L2 (هو: shadda not held on the trimmed audio, 0.33 vs moaz 1.36) failed again | reworded: «ومفيش فيونكة تمسك… والمسامير هتخرج من الحيطان!», «خلاص… النافورة في الجنينة بس!», «اقسم العدد على تلاتة… والناتج يبقى المسافة!» (his words) | `eps/FS_A53, B55, B33` |
 
 ## moaz's own corrections (25 words, never overridden)
 
@@ -167,7 +168,7 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
 
-## Construct state (iḍāfa): 50 pairs said with -it, 128 pairs kept -a
+## Construct state (iḍāfa): 50 pairs said with -it, 129 pairs kept -a
 
 Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حياة أجدادنا، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، سرعة النور، سرعة ضوافرك، سكة الدم، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية سنة، مية كيلو، ناحية الشرق، نقطة مية، وربعمية كيلو
 

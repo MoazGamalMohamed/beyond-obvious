@@ -181,4 +181,8 @@ ERRORS = [
      "اختفى… هنتزحلق كلنا على الأرض!»", "eps/FS_A53"),
     ("2026-12-09", "A51 L3: the opening «نملة؟!» kept dropping into a deeper voice (drift) or نَمْلَة A->I", "opening changed to "
      "«يا سلام!» (his words)", "eps/FS_A51"),
+    ("2026-12-09", "A53 L2 (هتتفك extra vowel where the script has a sukun, لوحدها dropped i), B55 L5 (هعمل extra vowel in "
+     "every take) and B33 L2 (هو: shadda not held on the trimmed audio, 0.33 vs moaz 1.36) failed again", "reworded: «ومفيش "
+     "فيونكة تمسك… والمسامير هتخرج من الحيطان!», «خلاص… النافورة في الجنينة بس!», «اقسم العدد على تلاتة… والناتج يبقى "
+     "المسافة!» (his words)", "eps/FS_A53, B55, B33"),
 ]
