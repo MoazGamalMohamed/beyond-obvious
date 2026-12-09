@@ -1,19 +1,43 @@
   [FS-A09] line 5: slip-prone word 'رجع' (failed 98% of 48 takes) - consider rewording
   [FS-A09] line 6: slip-prone word 'آخر' (failed 67% of 88 takes) - consider rewording
 [FS-A09] check OK (7 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38908.37it/s]
-[FS-A09] re-voicing only lines [5]
-  $ fisabil_vo.py FS-A09 8 5
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23183.83it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25067.63it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 3: 0 -> 1 [('voice', ['third voice at 1.25 s: sounds like Yehia, not Mohammed (0.57 vs 0.73)'])]
+[FS-A09] re-voicing only lines [3]
+  $ fisabil_vo.py FS-A09 8 3
    line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.06s
    line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
    line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
-   line 3 P: vowels OK | words 0.045 | lively 15.1 | 3.42s
+   line 3 P: vowels OK | words 0.068 | lively 15.3 | 3.92s
    line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.54s
-   line 5 P: vowels OK | words 0.107 | lively 13.2 | 3.92s
+   line 5 P: vowels OK | words 0.107 | lively 13.2 | 3.52s
+   line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
+  $ fs_words.py FS-A09
+[FS-A09] lines [3] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A09 8 3
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
+   line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
+   line 3 P: vowels OK | words 0.045 | lively 13.0 | 3.86s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.54s
+   line 5 P: vowels OK | words 0.107 | lively 13.2 | 3.52s
+   line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
+  $ fs_words.py FS-A09
+[FS-A09] lines [3] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-A09 8 3
+   line 0 E: vowels OK | words 0.0 | lively 27.1 | 2.06s
+   line 1 P: vowels OK | words 0.0 | lively 16.7 | 2.42s
+   line 2 E: vowels OK | words 0.143 | lively 23.9 | 1.7s
+   line 3 P: vowels OK | words 0.045 | lively 14.7 | 3.85s
+   line 4 P: vowels OK | words 0.13 | lively 13.6 | 3.54s
+   line 5 P: vowels OK | words 0.107 | lively 13.2 | 3.52s
    line 6 E: vowels OK | words 0.136 | lively 23.7 | 2.12s
   $ fs_words.py FS-A09
   $ fs_story.py FS-A09 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/FS-A09.mp4
   $ fs_story.py FS-A09 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/cover.png
   $ fs_story.py FS-A09 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A09/qa_sheet.png
-[FS-A09] QA: 21.6s, -14.5 LUFS
-[FS-A09] done in 16.1 min
+[FS-A09] QA: 21.5s, -14.5 LUFS
+[FS-A09] done in 83.1 min
