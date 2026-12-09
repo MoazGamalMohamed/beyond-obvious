@@ -733,7 +733,7 @@ def nudge(ctx, text, k, y=None):
     """ultra-shorts: the follow nudge after the payoff (growth rules, Dec 8): a cyan pill that pops in (k: 0 -> 1)."""
     if k <= 0:
         return
-    y = H * 0.62 if y is None else y
+    y = H * 0.79 if y is None else y      # the caption band: empty after the last line, keeps the faces clear
     s, w, h = ar_surf(text, 70, WHITE, 6, INK)
     bw = w + 80; bh = h + 36
     fit = min(1.0, (W - 80) / bw)
