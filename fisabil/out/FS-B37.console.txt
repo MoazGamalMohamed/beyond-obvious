@@ -1,3 +1,29 @@
+  [FS-B37] line 1: slip-prone word 'البق' (failed 65% of 48 takes) - consider rewording
 [FS-B37] check OK (6 lines)
-[FS-B37] re-voicing only lines [0, 1, 2, 3, 4, 5]
-  $ fisabil_vo.py FS-B37 8 0,1,2,3,4,5
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25426.93it/s]
+[FS-B37] re-voicing only lines [1]
+  $ fisabil_vo.py FS-B37 8 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
+   line 1 P: vowels [[3, 'البُقّ', ['U->A (unclear)', 'MSA q (Egyptian says a glottal stop)']], [7, 'بِسُرْعَة', ['I->U (unclear)']]] | words 0.109 | lively 36.6 | 4.04s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+[FS-B37] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B37 8 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
+   line 1 P: vowels [[3, 'البُقّ', ['MSA q (Egyptian says a glottal stop)']], [6, 'وِاتْفَتَحِت', ['extra vowel E', 'extra vowel E where the script has a sukun']]] | words 0.109 | lively 14.5 | 4.18s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+[FS-B37] lines [1] not clean yet -> another round
+  $ fisabil_vo.py FS-B37 8 1
+   line 0 E: vowels OK | words 0.0 | lively 26.0 | 2.27s
+   line 1 P: vowels [[3, 'البُقّ', ['U->A (unclear)']], [7, 'بِسُرْعَة', ['I->U (unclear)']]] | words 0.0 | lively 36.9 | 4.06s
+   line 2 P: vowels OK | words 0.0 | lively 14.5 | 3.28s
+   line 3 E: vowels OK | words 0.0 | lively 20.0 | 1.77s
+   line 4 P: vowels OK | words 0.059 | lively 17.0 | 2.95s
+   line 5 E: vowels OK | words 0.0 | lively 15.3 | 2.43s
+[FS-B37] lines [1] not clean yet -> stop
+[FS-B37] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-B37 fix
