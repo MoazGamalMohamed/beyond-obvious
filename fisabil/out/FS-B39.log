@@ -152,3 +152,30 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: عاش حياته عادي وتجوز مرتين وخلي في 8 عيال
       phones: a ʃ h aɪ j t oː aɪ d iː w ʊ d ɡ ɔ ʊ z m oː r ə t iː n uː x ɛ l l ɪ f t a m ə n aɪ eː r
 TOTAL dur 17.17 s | lines with vowel issues: 1 | worst whisper 0.108
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7433.76it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7432.31it/s]
+[3] P/Mohammed: عاش حياته عادي… واتجوز مرتين وخلّف تمن عيال!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41297.28it/s]
+     take 1: bad=1 [('وِاتْجَوِّز', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.049 unheard=[] lively=12.5
+     take 2: bad=1 [('حَيَاتُه', ['A->O'])] whisper=0.049 unheard=[] lively=17.0
+     take 3: bad=3 [('حَيَاتُه', ['dropped U']), ('وِاتْجَوِّز', ['dropped A']), ('عِيَال', ['dropped A'])] whisper=0.000 unheard=[] lively=13.2
+     take 4: bad=2 [('حَيَاتُه', ['A->O', 'U->W (vowel heard as consonant)']), ('مَرِّتِين', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.9
+     take 5: bad=1 [('حَيَاتُه', ['dropped U'])] whisper=0.027 unheard=[] lively=12.9
+     take 6: bad=3 [('حَيَاتُه', ['U->W (vowel heard as consonant)']), ('وِخَلِّف', ['dropped I']), ('عِيَال', ['dropped A'])] whisper=0.027 unheard=[] lively=16.0
+     take 7: bad=1 [('مَرِّتِين', ['I->U (unclear)'])] whisper=0.054 unheard=[] lively=12.0
+     take 8: bad=0 [] whisper=0.027 unheard=[] lively=12.8
+   => BEST bad=0 [] whisper=0.027 (8 takes)
+      say: عاش حياته عَادِي، وِاتْجَوِّز مَرِّتِين وخلف تمن عِيَال!
+      heard: عاش حياته عادي وتجوز مرتين وخلف 8 عيال
+      phones: a ʃ ħ a j t u a d iː w u ɡ aʊ z m a r r t iː n u x e l l i f t a m a n a j e l
+TOTAL dur 17.28 s | lines with vowel issues: 0 | worst whisper 0.069
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25727.83it/s]
+l0 cut 0.00s flow=live nbad=0 pauses=0 | عندي@0.00 | زغطة!@0.28 | ومش@0.76 | راضية@1.08 | تخلص!@1.32
+l1 cut 0.23s flow=live nbad=0 pauses=0 | فيه@0.00 | راجل@0.26 | الزغطة@0.50 | فضلت@0.96 | معاه@1.36 | تمانية@1.80 | وستين@1.88 | سنة!@2.15
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | تمانية@0.00 | وستين@0.33 | سنة؟!@0.71 | وكان@1.50 | بينام@1.74 | إزاي؟@1.98
+l3 cut 0.00s flow=live nbad=0 pauses=0 | عاش@0.00 | حياته@0.28 | عادي@0.70 | واتجوز@1.08 | مرتين@1.68 | وخلّف@2.16 | تمن@2.64 | عيال!@2.86
+l4 cut 0.28s flow=live nbad=0 pauses=0 | وفي@0.00 | سنة@0.24 | من@0.50 | السنين@0.64 | الزغطة@1.16 | وقفت@1.72 | لوحدها!@2.00
+l5 cut 0.00s flow=live nbad=0 pauses=0 | يعني@0.00 | أستنى@0.36 | تمانية@0.64 | وستين@0.84 | سنة؟!@1.02 | هاتولي@1.73 | مَيَّة!@2.19
+[FS/FS-B39] 19.10s 1146 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B39/FS-B39.mp4

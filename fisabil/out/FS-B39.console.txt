@@ -1,0 +1,19 @@
+  [FS-B39] line 1: slip-prone word 'معاه' (failed 87% of 60 takes) - consider rewording
+  [FS-B39] line 4: slip-prone word 'لوحدها' (failed 85% of 72 takes) - consider rewording
+[FS-B39] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37868.59it/s]
+   rescore line 3: 3 -> 1 [('وِاتْجَوِّز', ['dropped A'])]
+[FS-B39] re-voicing only lines [3]
+  $ fisabil_vo.py FS-B39 8 3
+   line 0 E: vowels OK | words 0.0 | lively 25.6 | 2.04s
+   line 1 P: vowels OK | words 0.069 | lively 13.5 | 3.54s
+   line 2 E: vowels OK | words 0.053 | lively 24.3 | 2.28s
+   line 3 P: vowels OK | words 0.027 | lively 12.8 | 3.68s
+   line 4 P: vowels OK | words 0.0 | lively 31.6 | 3.1s
+   line 5 E: vowels OK | words 0.0 | lively 25.7 | 2.64s
+  $ fs_words.py FS-B39
+  $ fs_story.py FS-B39 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B39/FS-B39.mp4
+  $ fs_story.py FS-B39 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B39/cover.png
+  $ fs_story.py FS-B39 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B39/qa_sheet.png
+[FS-B39] QA: 19.1s, -14.4 LUFS
+[FS-B39] done in 27.7 min
