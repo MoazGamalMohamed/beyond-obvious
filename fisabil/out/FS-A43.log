@@ -308,3 +308,99 @@ l4 cut 0.16s flow=live nbad=0 pauses=0 | هو@0.00 | قريبه@0.20 | فعلً�
 l5 cut 0.00s flow=live nbad=0 pauses=0 | ألفين@0.00 | سنة@0.22 | ومستخبي؟!@0.48 | ده@1.22 | بطل@1.48 | الاستغماية!@1.72
 [FS/FS-A43] 19.52s 1171 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A43/FS-A43.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9562.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7717.90it/s]
+[5] E/Mariam: ألفين سنة ومستخبي؟! ده بطل الاستغماية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43572.91it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43676.98it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ["voice drift 0.22-0.73 s at 128 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.89-1.08 s at 85 Hz = 0.41x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.90)'])] whisper=0.029 unheard=[] lively=23.3
+     take 2: bad=2 [('وِمِسْتَخَبِّي', ['dropped I']), ('voice', ["voice drift 0.18-0.71 s at 128 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.94)'])] whisper=0.034 unheard=[] lively=30.2
+     take 3: bad=2 [('وِمِسْتَخَبِّي', ['dropped I']), ('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)'])] whisper=0.034 unheard=[] lively=26.6
+     take 4: bad=2 [('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.22-0.82 s at 130 Hz = 0.64x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.57 vs 0.93)'])] whisper=0.000 unheard=[] lively=34.5
+     take 5: bad=4 [('وِمِسْتَخَبِّي', ['shadda not held (doubled consonant said single) (0.37 vs moaz 1.13)']), ('دَه', ['dropped A']), ('بَطَل', ['dropped A*', 'dropped A*']), ('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.357 unheard=['بطل'] lively=21.8
+     take 6: bad=1 [('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)'])] whisper=0.157 unheard=[] lively=25.9
+     take 7: bad=0 [] whisper=0.029 unheard=[] lively=24.5
+     take 8: bad=1 [('voice', ["voice drift 0.18-0.73 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.96)'])] whisper=0.057 unheard=[] lively=30.3
+   => BEST bad=0 [] whisper=0.029 (8 takes)
+      say: أَلْفِين سنة وِمِسْتَخَبِّي؟ ده بَطَل الاستغماية!
+      heard: ألفين سنة ومستخبي ده بطل الاستغمية
+      phones: a l f iː n s a n a u m i s t a x a b i d a b ɔ t ɔ l i l i s t e r m e j a
+TOTAL dur 16.8 s | lines with vowel issues: 0 | worst whisper 0.029
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22901.98it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20667.72it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | أكبر@0.00 | كائن@0.48 | حي@0.74 | على@0.92 | الأرض@1.06 | أكيد@1.38 | الحوت@1.74 | الأزرق!@2.00
+l1 cut 0.25s flow=tight nbad=0 pauses=0 | لأ@0.00 | أكبر@0.18 | منه@0.69 | كائن@1.07 | عايش@1.39 | تحت@1.75 | الأرض@2.01 | في@2.35 | أمريكا!@2.47
+l2 cut 0.20s flow=tight nbad=0 pauses=0 | خيوطه@0.00 | ممتدة@0.44 | تحت@0.86 | الغابة@1.08 | مساحتها@1.50 | أكبر@2.08 | من@2.46 | ألف@2.62 | ملعب@2.90 | كورة!@3.30
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | تحت@0.00 | الأرض؟!@0.24 | زي@0.63 | اللي@1.11 | في@1.31 | البيتزا؟@1.41
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | هو@0.00 | قريبه@0.20 | فعلًا@0.58 | وعمره@0.94 | أكتر@1.66 | من@1.96 | ألفين@2.08 | سنة!@2.36
+l5 cut 0.00s flow=tight nbad=1 pauses=0 | ألفين@0.00 | سنة@0.32 | ومستخبي؟!@0.54 | ده@1.36 | بطل@1.54 | الاستغماية!@1.78
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8114.03it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7045.52it/s]
+[4] P/Mohammed: هو قريبه فعلًا… وعمره أكتر من ألفين سنة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42650.19it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20655.09it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('قَرِيبُه', ['MSA q (Egyptian says a glottal stop)']), ('وِعُمْرُه', ['U->W (vowel heard as consonant)'])] whisper=0.054 unheard=[] lively=15.7
+     take 2: bad=0 [] whisper=0.027 unheard=[] lively=17.0
+     take 3: bad=3 [('قَرِيبُه', ['extra vowel U']), ('فِعْلًا', ['extra vowel U']), ('أَكْتَر', ['A->U'])] whisper=0.081 unheard=[] lively=34.0
+     take 4: bad=0 [] whisper=0.027 unheard=[] lively=15.0
+   => BEST bad=0 [] whisper=0.027 (4 takes)
+      say: هُوَّ قريبه فِعْلًا، وعمره أَكْتَر مِن أَلْفِين سَنَة!
+      heard: هو قريب فعلا وعمره أكتر من ألفين سنة
+      phones: h oː w a r a iː b uː f ɛ l ə n w ɔ m b r ʔ a k t a r m i n ʔ a l f iː n s a n ə
+[5] E/Mariam: ألفين سنة ومستخبي؟! ده بطل الاستغماية!
+     take 1: bad=2 [('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.35-1.70 s at 142 Hz = 0.70x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.92)'])] whisper=0.157 unheard=[] lively=24.7
+     take 2: bad=3 [('وِمِسْتَخَبِّي', ['dropped I']), ('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.87-1.06 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.84 vs 0.95)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.64 vs 0.88)'])] whisper=0.000 unheard=[] lively=16.7
+     take 3: bad=3 [('وِمِسْتَخَبِّي', ['I->U (unclear)']), ('دَه', ['A->O']), ('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['بطل'] lively=17.0
+     take 4: bad=1 [('وِمِسْتَخَبِّي', ['dropped I', 'shadda not held (doubled consonant said single) (0.38 vs moaz 1.13)'])] whisper=0.069 unheard=[] lively=19.8
+     take 5: bad=2 [('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-1.11 s at 109 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.67 vs 0.92)'])] whisper=0.219 unheard=[] lively=30.7
+     take 6: bad=2 [('دَه', ['A->O']), ('الاِسْتِغْمَايَة', ['A->I'])] whisper=0.034 unheard=[] lively=16.1
+     take 7: bad=3 [('وِمِسْتَخَبِّي', ['dropped I']), ('دَه', ['A->O']), ('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)'])] whisper=0.210 unheard=['بطل'] lively=26.2
+     take 8: bad=3 [('وِمِسْتَخَبِّي', ['dropped I', 'shadda not held (doubled consonant said single) (0.47 vs moaz 1.13)']), ('بَطَل', ['dropped A*']), ('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)'])] whisper=0.414 unheard=['ومستخبي', 'بطل'] lively=21.5
+   => BEST bad=1 [(2, 'وِمِسْتَخَبِّي', ['dropped I', 'shadda not held (doubled consonant said single) (0.38 vs moaz 1.13)'])] whisper=0.069 (8 takes)  <-- CHECK
+      say: ألفين سَنَة ومستخبي؟ دَه بَطَل الاِسْتِغْمَايَة!
+      heard: 2000 سنة واستخبي ده بطال الاستغماية
+      phones: a l f i n s a n uː s t a x a b d a b ɔ t a l i l i s t e r m eː j a
+TOTAL dur 17.19 s | lines with vowel issues: 1 | worst whisper 0.069
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8434.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7652.44it/s]
+[5] E/Mariam: ألفين سنة ومستخبي؟! ده بطل الاستغماية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27141.38it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 34215.07it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.18-0.71 s at 127 Hz = 0.62x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.84-1.72 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 1.84-2.31 s at 137 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.95)', 'third voice at 1.00 s: sounds like Mahmoud (the other sex) more than Mariam (0.63 vs 0.87)'])] whisper=0.157 unheard=[] lively=17.9
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=25.1
+     take 3: bad=1 [('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=0 [] whisper=0.771 unheard=['بطل', 'الاستغمايه'] lively=20.1
+     take 5: bad=2 [('دَه', ['A->O']), ('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)'])] whisper=0.157 unheard=[] lively=26.4
+     take 6: bad=2 [('الاِسْتِغْمَايَة', ['article il- not said (ال dropped)']), ('voice', ["voice drift 0.21-1.65 s at 136 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.63 vs 0.93)'])] whisper=0.157 unheard=[] lively=31.0
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=25.5
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: ألفين سَنَة وِمِسْتَخَبِّي؟ ده بَطَل الاستغماية!
+      heard: ألفين سنة ومستخبي ده بطل الاستغماية
+      phones: a l f i n s a n a u m i s t a x a b i d a b o t o l e l i s t e r m eː j a
+TOTAL dur 17.19 s | lines with vowel issues: 0 | worst whisper 0.027
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23958.09it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31485.39it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | أكبر@0.00 | كائن@0.48 | حي@0.74 | على@0.92 | الأرض@1.06 | أكيد@1.38 | الحوت@1.74 | الأزرق!@2.00
+l1 cut 0.25s flow=tight nbad=0 pauses=0 | لأ@0.00 | أكبر@0.18 | منه@0.69 | كائن@1.07 | عايش@1.39 | تحت@1.75 | الأرض@2.01 | في@2.35 | أمريكا!@2.47
+l2 cut 0.20s flow=tight nbad=0 pauses=0 | خيوطه@0.00 | ممتدة@0.44 | تحت@0.86 | الغابة@1.08 | مساحتها@1.50 | أكبر@2.08 | من@2.46 | ألف@2.62 | ملعب@2.90 | كورة!@3.30
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | تحت@0.00 | الأرض؟!@0.24 | زي@0.63 | اللي@1.11 | في@1.31 | البيتزا؟@1.41
+l4 cut 0.22s flow=tight nbad=0 pauses=0 | هو@0.00 | قريبه@0.22 | فعلًا@0.58 | وعمره@0.98 | أكتر@1.54 | من@1.76 | ألفين@1.88 | سنة!@2.18
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | ألفين@0.00 | سنة@0.26 | ومستخبي؟!@0.48 | ده@1.37 | بطل@1.59 | الاستغماية!@1.83
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31738.87it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A43] 19.61s 1176 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A43/FS-A43.mp4
