@@ -16,7 +16,7 @@ CAPTION = "القمر بيلف حوالين نفسه في ٢٧ يوم… نفس 
 PIN = "تفتكر الوش التاني للقمر شكله إيه؟ 🌑👇"
 BEATS = [
     dict(shot="scene", bg="space", who="P", props=[P("1f30d", w=0, x=540, y=760, size=260, anim="pulse"),
-         P("1f31d", w="بيلف", x=820, y=560, size=180, anim="spin")], labels=[("لفة = لفة", "الوقت", 540, 380)]),
+         P("1f31d", w=0, x=820, y=560, size=180, anim="spin")], labels=[("لفة = لفة", "الوقت", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="point", bg="burst2", sticker=("دايمًا وشه!", "وشه"),
          props=[P("1f31d", w="وشه", x=820, y=560, size=220, anim="pop")], end_sfx="boing"),
 ]
