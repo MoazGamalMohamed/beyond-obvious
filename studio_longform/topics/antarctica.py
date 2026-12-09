@@ -196,8 +196,8 @@ SCRIPT = [
       "The biggest is Lake Vostok. It is about 250 kilometres long, up to around 900 metres deep, and buried under nearly four kilometres of ice.",
       cap="Lake Vostok", viz="vostok"),
     S("week", "shot",
-      "Russia built a research station right on top of it in 1957. It took until the 1990s for scientists to confirm that a lake almost the size of Lake Ontario lay underneath.",
-      cap="Vostok Station, 1957", imgs=["antarctica vostok station"]),
+      "The Soviet Union built a research station right on top of it in 1957. It took until the 1990s for scientists to confirm that a lake almost the size of Lake Ontario lay underneath.",
+      cap="Vostok Station", imgs=["antarctica vostok station"]),   # photo is a later NSF shot (Russian, French + US flags: the joint ice-core era), not 1957
     S("week", "shot",
       "In February 2012, after decades of drilling, the Russian team finally broke through to the water, 3,769 metres down.",
       cap="February 2012 · 3,769 m down", viz="vostok"),
