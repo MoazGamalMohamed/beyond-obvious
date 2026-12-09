@@ -1,0 +1,7 @@
+  [FS-B55] line 0: slip-prone word 'عملت' (failed 79% of 28 takes) - consider rewording
+  [FS-B55] line 4: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
+[FS-B55] check OK (6 lines)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40466.58it/s]
+   rescore line 5: 0 -> 1 [('هَعْمِل', ['extra vowel A where the script has a sukun'])]
+  $ fs_words.py FS-B55
+[FS-B55] REFUSING TO RENDER: line 5: pronunciation: [[1, 'هَعْمِل', ['extra vowel A where the script has a sukun']]]
