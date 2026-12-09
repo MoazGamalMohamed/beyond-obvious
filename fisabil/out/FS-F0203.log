@@ -186,3 +186,204 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
      take 2: bad=1 [('أَوِّل', ['I->A (unclear)'])] whisper=0.210 unheard=['شغلوا'] lively=12.9
      take 3: bad=1 [('شَغَّلُوا', ['A->U', 'dropped A*'])] whisper=0.000 unheard=[] lively=16.7
      take 4: bad=0 [] whisper=0.042 unheard=[] lively=15.6
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4726.73it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 436/527 [00:00<00:00, 4332.22it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5007.37it/s]
+[6] P/Mohammed: ولا واحد صحي من النوم العميق!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19506.04it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26827.73it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('وَاحِد', ['I->A (unclear)']), ('العَمِيق', ['article il- not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=12.2
+     take 2: bad=2 [('وَاحِد', ['I->A (unclear)']), ('العَمِيق', ['article il- not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=11.4
+     take 3: bad=1 [('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.88)'])] whisper=0.210 unheard=['ولا'] lively=13.5
+     take 4: bad=1 [('وَاحِد', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.0
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=9.2
+     take 6: bad=4 [('وَاحِد', ['I->A (unclear)']), ('صِحِي', ['dropped I*']), ('النُّوم', ['article il- not said (ال dropped)']), ('العَمِيق', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=10.3
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: وَلَّا واحد صحي مِن النُّوم العَمِيأ!
+      heard: ولا واحد صحي من النوم العميء
+      phones: w a n l aʊ w ħ ɛ ts uː ħ iː m i n i n n uː m i l aː m eː j d
+[7] P/Mohammed: لكن أول ما شغلوا صوت… صحيوا.
+     take 1: bad=1 [('صِحْيُوا', ['I->A (unclear)'])] whisper=0.042 unheard=[] lively=14.0
+     take 2: bad=2 [('أَوِّل', ['I->A (unclear)']), ('صِحْيُوا', ['I->A (unclear)'])] whisper=0.042 unheard=[] lively=12.6
+     take 3: bad=1 [('صِحْيُوا', ['I->A (unclear)'])] whisper=0.042 unheard=[] lively=17.1
+     take 4: bad=2 [('أَوِّل', ['I->U (unclear)']), ('شَغَّلُوا', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.1
+     take 5: bad=2 [('شَغَّلُوا', ['dropped A*', 'dropped A*']), ('صِحْيُوا', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.1
+     take 6: bad=2 [('أَوِّل', ['extra vowel A']), ('صِحْيُوا', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.5
+     take 7: bad=1 [('صِحْيُوا', ['I->A (unclear)'])] whisper=0.042 unheard=[] lively=15.2
+     take 8: bad=0 [] whisper=0.042 unheard=[] lively=19.1
+   => BEST bad=0 [] whisper=0.042 (8 takes)
+      say: لكن أول ما شَغَّلُوا صوت، صِحْيُوا.
+      heard: لكن أول ما شغله صوت صحي
+      phones: l e k e n a ə n m a ʃ a z a l ʊ s uː t s e h j uː
+[9] P/Mohammed: ممكن متصحيش… عشان كده جهاز إنذار الحريق بيصفر، مش بيطلع ريحة.
+     take 1: bad=1 [('الحَرِيق', ['article il- not said (ال dropped)'])] whisper=0.070 unheard=[] lively=15.3
+     take 2: bad=4 [('مَتِصْحِيش', ['said light (1.28 x plain a, needs <= 0.92): heavy letter not heard']), ('كِدَه', ['A->U']), ('الحَرِيق', ['article l not said (ال dropped)']), ('بِيْصَفَّر', ['dropped I'])] whisper=0.053 unheard=[] lively=14.4
+     take 3: bad=4 [('مُمْكِن', ['extra vowel U where the script has a sukun']), ('مَتِصْحِيش', ['said light (1.69 x plain a, needs <= 0.92): heavy letter not heard']), ('جِهَاز', ['dropped I']), ('الحَرِيق', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.2
+     take 4: bad=3 [('مَتِصْحِيش', ['A->U']), ('كِدَه', ['A->U']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.8
+     take 5: bad=2 [('مَتِصْحِيش', ['said light (1.44 x plain a, needs <= 0.92): heavy letter not heard']), ('جِهَاز', ['dropped I'])] whisper=0.035 unheard=[] lively=13.8
+     take 6: bad=3 [('مَتِصْحِيش', ['extra vowel A', 'extra vowel I', 'extra vowel A where the script has a sukun']), ('كِدَه', ['A->U']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.035 unheard=[] lively=15.1
+     take 7: bad=4 [('مَتِصْحِيش', ['said light (1.32 x plain a, needs <= 0.92): heavy letter not heard']), ('جِهَاز', ['dropped I']), ('الحَرِيق', ['article il- not said (ال dropped)']), ('voice', ["third voice at 3.25 s: not Mohammed's voice (0.57 to the locked print)"])] whisper=0.053 unheard=[] lively=13.6
+     take 8: bad=4 [('مَتِصْحِيش', ['A->U']), ('كِدَه', ['A->U']), ('جِهَاز', ['dropped I']), ('إِنْذَار', ['interdental th/dh (not Egyptian)'])] whisper=0.018 unheard=[] lively=15.6
+   => BEST bad=1 [(6, 'الحَرِيق', ['article il- not said (ال dropped)'])] whisper=0.07 (8 takes)  <-- CHECK
+      say: مُمْكِن مَتِصْحِيش، عَشَان كِدَه جِهَاز إِنْذَار الحَرِيق بِيْصَفَّر، مِش بِيِطْلَع رِيحَة.
+      heard: ممكن ما تصحيش عشان كده وجهاز انظار الحريق بيصفر مش بيطلع ريحة
+      phones: m o m k i n m o t o s h iː ʃ a ʃ a ŋ k i d aʊ ɡ e h e z i n z o r l h a r iː b i s o f f o r m i ʃ b iː t l aː r iː h a
+[11] P/Mohammed: نُص مخك بيفضل صاحي أكتر من النُّص التاني… كإنه حارس.
+     take 1: bad=2 [('النُّصّ', ['article il- not said (ال dropped)']), ('حَارِس', ['dropped I*'])] whisper=0.085 unheard=[] lively=13.5
+     take 2: bad=2 [('بِيِفْضَل', ['I->U (unclear)']), ('حَارِس', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.2
+     take 3: bad=2 [('بِيِفْضَل', ['dropped I']), ('التَّانِي', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.1
+     take 4: bad=1 [('النُّصّ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.6
+     take 5: bad=2 [('نُصّ', ['extra vowel U']), ('بِيِفْضَل', ['I->O (unclear)'])] whisper=0.021 unheard=[] lively=16.8
+     take 6: bad=0 [] whisper=0.021 unheard=[] lively=12.6
+     take 7: bad=2 [('بِيِفْضَل', ['dropped I']), ('النُّصّ', ['extra vowel U'])] whisper=0.021 unheard=[] lively=11.3
+     take 8: bad=5 [('نُصّ', ['extra vowel U']), ('بِيِفْضَل', ['dropped I']), ('صَاحِي', ['said light (1.00 x plain a, needs <= 0.92): heavy letter not heard']), ('مِن', ['I->U (unclear)']), ('voice', ['third voice at 1.25 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.86)'])] whisper=0.000 unheard=[] lively=32.5
+   => BEST bad=0 [] whisper=0.021 (8 takes)
+      say: نص مُخَّك بيفضل صاحي أَكْتَر من النص التَّانِي، كَإِنُّه حَارِس.
+      heard: نص مخك بيفضل صحي أكتر من النص التاني كأنه حارس
+      phones: n u s s u m u x a k b i j e v d a l s a h i a k t a r m i n a l n u s i t e ŋ i k e i n n u h eː r i s
+[13] P/Mohammed: زي الطيور اللي بتنام بنُص مخ… وعين مفتوحة.
+     take 1: bad=1 [('الطُّيُور', ['dropped U'])] whisper=0.000 unheard=[] lively=13.8
+     take 2: bad=1 [('اللِّي', ['article il- not said (ال dropped)'])] whisper=0.026 unheard=[] lively=11.7
+     take 3: bad=1 [('الطُّيُور', ['dropped U'])] whisper=0.026 unheard=[] lively=13.8
+     take 4: bad=1 [('وِعِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.1
+     take 5: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('وِعِين', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=1 [('voice', ["third voice at 1.75 s: not Mohammed's voice (0.62 to the locked print)"])] whisper=0.026 unheard=[] lively=14.3
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=15.0
+     take 8: bad=2 [('بِنُصّ', ['I->U (unclear)']), ('وِعِين', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: زَيّ الطُّيُور اللي بِتْنَام بِنُصّ مُخّ، وِعِين مَفْتُوحَة.
+      heard: زي الطيور اللي بتنام بنص مخ وعين مفتوحة
+      phones: z a j u t u j uː r a l i b i k n ɛ m b e n u s s u m u x w e iː n m a f t uː x a
+TOTAL dur 43.32 s | lines with vowel issues: 1 | worst whisper 0.237
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5578.20it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 468/527 [00:00<00:00, 4678.88it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5114.72it/s]
+[9] P/Mohammed: ممكن متصحيش… عشان كده جهاز إنذار الحريق بيصفر، مش بيطلع ريحة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19980.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27362.65it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('مَتِصْحِيش', ['dropped I*', 'said light (1.31 x plain a, needs <= 0.92): heavy letter not heard']), ('كِدَه', ['A->U']), ('جِهَاز', ['dropped I', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.035 unheard=[] lively=12.1
+     take 2: bad=2 [('مَتِصْحِيش', ['A->U']), ('جِهَاز', ['dropped I'])] whisper=0.000 unheard=[] lively=14.7
+     take 3: bad=4 [('مُمْكِن', ['extra vowel U where the script has a sukun']), ('مَتِصْحِيش', ['said light (1.39 x plain a, needs <= 0.92): heavy letter not heard']), ('إِنْذَار', ['dropped I']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.035 unheard=[] lively=15.4
+     take 4: bad=4 [('مُمْكِن', ['extra vowel U where the script has a sukun']), ('جِهَاز', ['dropped I']), ('مِش', ['dropped I']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.035 unheard=[] lively=34.0
+     take 5: bad=3 [('مَتِصْحِيش', ['said light (1.48 x plain a, needs <= 0.92): heavy letter not heard']), ('مِش', ['dropped I']), ('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.70 vs 0.79)'])] whisper=0.018 unheard=[] lively=15.6
+     take 6: bad=2 [('مَتِصْحِيش', ['A->U']), ('الحَرِيق', ['article il- not said (ال dropped)'])] whisper=0.053 unheard=[] lively=14.3
+     take 7: bad=1 [('مَتِصْحِيش', ['said light (1.41 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=11.8
+     take 8: bad=2 [('مَتِصْحِيش', ['dropped I*', 'said light (1.15 x plain a, needs <= 0.92): heavy letter not heard']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.035 unheard=[] lively=17.0
+   => BEST bad=1 [(1, 'مَتِصْحِيش', ['said light (1.41 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: ممكن متصحيش، عَشَان كده جِهَاز إِنْذَار الحَرِيء بيصفر، مِش بِيِطْلَع رِيحَة.
+      heard: ممكن متصحيش عشان كده جهاز انزار الحريق بيصفر مش بيطلع ريحة
+      phones: ʊ ŋ k ə m m o ts a h iː ʃ a ʃ ɛ n k e d a ɡ eː h ɛ z ɪ n z ɔ r ə l h a r ɪ b i s ɔ f o r m i ʃ b i j ø t l a r iː h a
+TOTAL dur 43.18 s | lines with vowel issues: 1 | worst whisper 0.237
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5377.33it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 449/527 [00:00<00:00, 4488.98it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5098.08it/s]
+[9] P/Mohammed: ممكن متصحيش… عشان كده جهاز إنذار الحريق بيصفر، مش بيطلع ريحة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16109.58it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27212.49it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('جِهَاز', ['dropped I']), ('الحَرِيق', ['article l not said (ال dropped)']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.070 unheard=[] lively=13.8
+     take 2: bad=3 [('كِدَه', ['A->U']), ('الحَرِيق', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('بِيِطْلَع', ['dropped I*', 'said light (1.02 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.053 unheard=[] lively=12.7
+     take 3: bad=0 [] whisper=0.053 unheard=[] lively=14.6
+     take 4: bad=1 [('إِنْذَار', ['dropped I'])] whisper=0.053 unheard=[] lively=35.7
+     take 5: bad=1 [('جِهَاز', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.035 unheard=[] lively=12.2
+     take 6: bad=3 [('جِهَاز', ['dropped I']), ('الحَرِيق', ['article il- not said (ال dropped)']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.053 unheard=[] lively=15.6
+     take 7: bad=3 [('مَتِصْحِيش', ['said light (1.29 x plain a, needs <= 0.92): heavy letter not heard']), ('الحَرِيق', ['article il- not said (ال dropped)']), ('بِيِطْلَع', ['dropped I*'])] whisper=0.053 unheard=[] lively=13.0
+     take 8: bad=3 [('مُمْكِن', ['I->U (unclear)', 'extra vowel U where the script has a sukun']), ('مَتِصْحِيش', ['A->U']), ('الحَرِيق', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.4
+   => BEST bad=0 [] whisper=0.053 (8 takes)
+      say: مُمْكِن مَتِصْحِيش، عشان كده جِهَاز إنذار الحَرِيء بيصفر، مش بِيِطْلَع ريحة.
+      heard: ممكن ما تصحيش عشان كده جهاز انظار الحريق بيصفر مش بيطلع ريحة
+      phones: m ʊ m k ə n m ɔ t ʊ s h eː ʃ a ʃ ɛ ŋ k ɪ d ɛ ɡ ə h ɛ z ɪ n z oː r ə l h a r iː b iː s ɔ f f ɔ r m ɪ ʃ b iː t l a r iː h a
+TOTAL dur 43.33 s | lines with vowel issues: 0 | worst whisper 0.237
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22374.97it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11581.54it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | لو@0.30 | حصلت@0.30 | حاجة@0.68 | وأنا@0.88 | نايمة@1.10 | هحس؟@1.48
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | ودنِك@0.00 | نُص@0.36 | صاحية@0.64 | بتسمع@1.13 | وإنتي@1.53 | نايمة.@1.81
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | ولو@0.00 | حد@0.32 | نادى@0.58 | اسمِك@0.90 | مخك@1.28 | بيرد@1.82 | أسرع@2.22 | من@2.56 | أي@2.66 | كلمة@2.82 | تانية.@3.16
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.37 | ماما@0.67 | بتصحيني@0.95 | باسمي!@1.43
+l4 cut 0.00s flow=raw nbad=1 pauses=0 | بس@0.00 | مناخيرِك@0.46 | بقى@1.04 | نايمة@1.40 | أكتر@1.78 | منك.@2.12
+l5 cut 0.00s flow=raw nbad=0 pauses=1 | سنة@0.00 | ألفين@0.50 | وأربعة@0.79 | علماء@1.20 | حطوا@2.18 | ريحة@2.54 | قوية@2.98 | جنب@3.34 | ناس@3.70 | نايمين.@3.92
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | ولا@0.00 | واحد@0.24 | صحي@0.62 | من@1.10 | النوم@1.26 | العميق!@1.66
+l7 cut 0.05s flow=tight nbad=0 pauses=0 | لكن@0.00 | أول@0.25 | ما@0.53 | شغلوا@0.63 | صوت@0.95 | صحيوا.@1.27
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لو@0.40 | في@0.56 | ريحة@0.92 | دخان@0.92 | مش@1.37 | هصحى؟!@1.59
+l9 cut 0.40s flow=tight nbad=0 pauses=0 | ممكن@0.00 | متصحيش@0.46 | عشان@1.00 | كده@1.40 | جهاز@1.62 | إنذار@1.94 | الحريق@2.28 | بيصفر،@2.64 | مش@3.22 | بيطلع@3.58 | ريحة.@4.02
+l10 cut 0.18s flow=tight nbad=0 pauses=0 | وفي@0.00 | حاجة@0.31 | أغرب@0.63 | لما@1.09 | تنامي@1.43 | في@1.89 | مكان@2.09 | جديد@2.41 | أول@2.79 | ليلة.@3.09
+l11 cut 0.00s flow=tight nbad=0 pauses=0 | نُص@0.00 | مخك@0.26 | بيفضل@0.74 | صاحي@1.18 | أكتر@1.52 | من@1.84 | النُّص@1.98 | التاني@2.26 | كإنه@2.68 | حارس.@3.14
+l12 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.26 | مبعرفش@0.58 | أنام@1.02 | عند@1.22 | تيتة@1.32 | أول@1.60 | يوم!@1.88
+l13 cut 0.22s flow=tight nbad=0 pauses=0 | زي@0.00 | الطيور@0.30 | اللي@0.66 | بتنام@0.80 | بنُص@1.08 | مخ@1.34 | وعين@1.72 | مفتوحة.@2.26
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7067.58it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  95%|█████████▍| 499/527 [00:00<00:00, 4988.38it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5198.72it/s]
+[4] P/Mohammed: بس مناخيرِك بقى… نايمة أكتر منك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13042.03it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20418.46it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بَقَى', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.303 unheard=[] lively=13.7
+     take 2: bad=1 [('voice', ['third voice at 0.00 s: sounds like Rana (the other sex) more than Mohammed (0.68 vs 0.69)'])] whisper=0.069 unheard=[] lively=14.1
+     take 3: bad=0 [] whisper=0.034 unheard=[] lively=13.4
+     take 4: bad=0 [] whisper=0.169 unheard=[] lively=17.6
+   => BEST bad=0 [] whisper=0.034 (4 takes)
+      say: بس مَنَاخِيرِك بقى، نَايْمَة أَكْتَر مِنَّك.
+      heard: بس منخيرك بقى نايمة أكتر منك
+      phones: d a s s i m ɛ n ɛ x iː d ɪ ɡ b ɛ ɛ n aɪ m a a k t ɔ r m ɪ n n a k
+[5] P/Mohammed: سنة ألفين وأربعة… علماء حطوا ريحة قوية جنب ناس نايمين.
+     take 1: bad=3 [('قَوِيَّة', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('جَنْب', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('نَايْمِين', ['dropped A'])] whisper=0.156 unheard=[] lively=14.9
+     take 2: bad=2 [('وِأَرْبَعَة', ['dropped A*']), ('قَوِيَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.129 unheard=[] lively=12.2
+     take 3: bad=3 [('عُلَمَا', ['dropped A']), ('رِيحَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('نَاس', ['A->I'])] whisper=0.000 unheard=[] lively=13.0
+     take 4: bad=2 [('رِيحَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('قَوِيَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.129 unheard=[] lively=16.6
+     take 5: bad=1 [('قَوِيَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.129 unheard=[] lively=15.5
+     take 6: bad=3 [('عُلَمَا', ['dropped A']), ('حَطُّوا', ['said light (0.94 x plain a, needs <= 0.92): heavy letter not heard']), ('قَوِيَّة', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.129 unheard=[] lively=14.1
+     take 7: bad=2 [('أَلْفِين', ['dropped A']), ('وِأَرْبَعَة', ['dropped A*'])] whisper=0.129 unheard=[] lively=13.4
+     take 8: bad=3 [('سَنِت', ['A->I']), ('عُلَمَا', ['dropped A']), ('حَطُّوا', ['said light (1.29 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.0
+   => BEST bad=1 [(6, 'قَوِيَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.129 (8 takes)  <-- CHECK
+      say: سَنِت ألفين وِأَرْبَعَة، عُلَمَا حطوا رِيحَة قَوِيَّة جَنْب ناس نَايْمِين.
+      heard: سنة 2004 علامة حطوا ريحة قوية جنب ناس نايمين
+      phones: s a n i t e l f iː n w ʔ o r b aː o l a m ħ a p t u r iː ħ a q aʊ w iː a ɡ a m b e n e s n a m iː n
+TOTAL dur 40.57 s | lines with vowel issues: 1 | worst whisper 0.237
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5360.47it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 449/527 [00:00<00:00, 4480.57it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4637.98it/s]
+[5] P/Mohammed: سنة ألفين وأربعة… علماء حطوا ريحة قوية جنب ناس نايمين.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14934.50it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26742.21it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('قَوِيَّة', ['MSA q (Egyptian says a glottal stop)']), ('جَنْب', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.027 unheard=[] lively=12.6
+     take 2: bad=2 [('وِأَرْبَعَة', ['dropped A*']), ('قَوِيَّة', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.129 unheard=[] lively=13.6
+     take 3: bad=2 [('عُلَمَا', ['dropped A']), ('جَنْب', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.027 unheard=[] lively=13.8
+     take 4: bad=2 [('وِأَرْبَعَة', ['dropped A*']), ('قَوِيَّة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.156 unheard=[] lively=14.4
+     take 5: bad=2 [('عُلَمَا', ['dropped A']), ('قَوِيَّة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.9
+     take 6: bad=0 [] whisper=0.129 unheard=[] lively=14.8
+     take 7: bad=2 [('رِيحَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('voice', ["third voice at 1.25 s: not Mohammed's voice (0.59 to the locked print)"])] whisper=0.258 unheard=[] lively=12.7
+     take 8: bad=1 [('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.65 vs 0.68)'])] whisper=0.129 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.129 (8 takes)
+      say: سَنِت أَلْفِين وِأَرْبَعَة، عُلَمَا حَطُّوا ريحة ءَوِيَّة جنب ناس نَايْمِين.
+      heard: سنة 2004 علامة حطه ريحة قوية جنب ناس نايمين
+      phones: s a n i t e l f iː n uː a r b aː o l a m a ħ a t uː r iː ħ e a w iː j a ɡ a m b i n e s n a m iː
+TOTAL dur 40.55 s | lines with vowel issues: 0 | worst whisper 0.237
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12892.08it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26933.30it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | لو@0.30 | حصلت@0.30 | حاجة@0.68 | وأنا@0.88 | نايمة@1.10 | هحس؟@1.48
+l1 cut 0.07s flow=tight nbad=0 pauses=0 | ودنِك@0.00 | نُص@0.36 | صاحية@0.64 | بتسمع@1.13 | وإنتي@1.53 | نايمة.@1.81
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | ولو@0.00 | حد@0.32 | نادى@0.58 | اسمِك@0.90 | مخك@1.28 | بيرد@1.82 | أسرع@2.22 | من@2.56 | أي@2.66 | كلمة@2.82 | تانية.@3.16
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.37 | ماما@0.67 | بتصحيني@0.95 | باسمي!@1.43
+l4 cut 0.10s flow=tight nbad=0 pauses=0 | بس@0.00 | مناخيرِك@0.25 | بقى@0.89 | نايمة@1.23 | أكتر@1.51 | منك.@1.85
+l5 cut 0.27s flow=tight nbad=0 pauses=0 | سنة@0.00 | ألفين@0.38 | وأربعة@0.64 | علماء@1.02 | حطوا@1.81 | ريحة@2.09 | قوية@2.59 | جنب@3.01 | ناس@3.37 | نايمين.@3.57
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | ولا@0.00 | واحد@0.24 | صحي@0.62 | من@1.10 | النوم@1.26 | العميق!@1.66
+l7 cut 0.05s flow=tight nbad=0 pauses=0 | لكن@0.00 | أول@0.25 | ما@0.53 | شغلوا@0.63 | صوت@0.95 | صحيوا.@1.27
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لو@0.40 | في@0.56 | ريحة@0.92 | دخان@0.92 | مش@1.37 | هصحى؟!@1.59
+l9 cut 0.40s flow=tight nbad=0 pauses=0 | ممكن@0.00 | متصحيش@0.46 | عشان@1.00 | كده@1.40 | جهاز@1.62 | إنذار@1.94 | الحريق@2.28 | بيصفر،@2.64 | مش@3.22 | بيطلع@3.58 | ريحة.@4.02
+l10 cut 0.18s flow=tight nbad=0 pauses=0 | وفي@0.00 | حاجة@0.31 | أغرب@0.63 | لما@1.09 | تنامي@1.43 | في@1.89 | مكان@2.09 | جديد@2.41 | أول@2.79 | ليلة.@3.09
+l11 cut 0.00s flow=tight nbad=0 pauses=0 | نُص@0.00 | مخك@0.26 | بيفضل@0.74 | صاحي@1.18 | أكتر@1.52 | من@1.84 | النُّص@1.98 | التاني@2.26 | كإنه@2.68 | حارس.@3.14
+l12 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.26 | مبعرفش@0.58 | أنام@1.02 | عند@1.22 | تيتة@1.32 | أول@1.60 | يوم!@1.88
+l13 cut 0.22s flow=tight nbad=0 pauses=0 | زي@0.00 | الطيور@0.30 | اللي@0.66 | بتنام@0.80 | بنُص@1.08 | مخ@1.34 | وعين@1.72 | مفتوحة.@2.26
