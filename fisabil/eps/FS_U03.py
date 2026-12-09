@@ -6,7 +6,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-U03", kind="معلومة", title="الصرصار بيعيش أسبوع من غير راسه؟! 🪳", hook="من غير راسه؟!",
           music=_m, credit=_c, lines=lines(
-    ("P", "الصرصار ممكن يعيش سبع أيام من غير راسه!"),
+    ("P", "ده الصرصار ممكن يعيش سبع أيام من غير راسه!"),
     ("E", "من غير راسه؟! ده أنا من غير موبايلي هموت!"),
 ))
 HEADER = "الصرصار يعيش من غير راس!"
