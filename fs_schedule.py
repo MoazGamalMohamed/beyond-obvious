@@ -20,7 +20,11 @@ OUT = os.path.join(HERE, "fisabil", "out")
 YT_DIR = os.environ.get("FS_AUTOPOST", "/mnt/project-files/studio/autopost")
 FIRST_DAY = datetime.date(2026, 12, 8)          # episode number 02 -> this day
 SLOT = {"A": 17, "B": 20}                        # UTC hour
-CAIRO = {"A": "7 PM", "B": "10 PM"}
+CAIRO = {"A": "7 PM", "B": "10 PM", "U": "5 PM"}
+# Ultra-shorts (FS-Uxx, ~7 s, moaz Dec 8-9): their own calendar, Mon + Thu 15:00Z = 5 PM Cairo, from Jan 4 2027
+ULTRA_HOUR = 15
+ULTRA_DAY = {n: datetime.date(2027, 1, d) for n, d in
+             {1: 4, 2: 7, 3: 11, 4: 14, 5: 18, 6: 21, 7: 25, 8: 28}.items()}
 TAGS = ["فى سبيل العلم", "علوم", "معلومات", "هل تعلم", "فيزياء", "مصر", "تعلم", "علوم بالمصري", "shorts"]
 
 
@@ -33,10 +37,15 @@ def plan():
             continue
         p = json.load(open(pub, encoding="utf-8"))
         s, n = code[3], int(code[4:])
-        if s not in SLOT:                          # other lanes (U = ultra-shorts) have their own calendar
+        if s == "U":                               # ultra-shorts: their own calendar (ULTRA_DAY)
+            if n not in ULTRA_DAY:
+                continue
+            day, hour = ULTRA_DAY[n], ULTRA_HOUR
+        elif s in SLOT:
+            day, hour = FIRST_DAY + datetime.timedelta(days=n - 2), SLOT[s]
+        else:
             continue
-        day = FIRST_DAY + datetime.timedelta(days=n - 2)
-        when = datetime.datetime(day.year, day.month, day.day, SLOT[s])
+        when = datetime.datetime(day.year, day.month, day.day, hour)
         rows.append(dict(code=code, mp4=mp4, pub=p, when=when, set=s,
                          note="%s %s Cairo" % (day.strftime("%a %b %d"), CAIRO[s])))
     rows.sort(key=lambda r: r["when"])
