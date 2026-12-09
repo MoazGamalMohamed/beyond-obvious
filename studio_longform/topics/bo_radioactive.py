@@ -91,7 +91,7 @@ CLIPS = {
 
 
 # outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
-NEXT = dict(when="Next Friday", topic="bo_sponge", clip="sponge3d", at="2*0.8", title="THE MOST CROWDED PLACE IN YOUR HOME",
+NEXT = dict(when="Next Friday", topic="bo_sponge", clip="sponge3d", at="2*0.8", title="THE MOST CROWDED SPOT AT HOME",
             line="Next Friday: the most crowded place in your home. It sits right next to your sink, and in places it's as packed with bacteria as poop.",
             card="Next Friday: The Most Crowded Place in Your Home")
 COMMENT = "Your weight in kilograms times about a hundred: that's roughly how many atoms go off inside you every second. What's your number? 👇"

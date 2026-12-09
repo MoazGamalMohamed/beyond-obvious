@@ -97,11 +97,15 @@ def doc_caption(c, s, key, lt):
 def lower_text(c, d, key, lt, y=812):
     acc = sc.pal(key)[1]
     fy = math.sin(lt * 0.9) * 5           # gentle continuous float so held text breathes
+    # a title that wraps grows upward and pushes the sub down, so the two never overlap
+    extra = 0.0
     if d.get("title"):
-        sc.kinetic(c, sc.caps(d["title"]), W / 2, y + fy, 112, lt, acc, sc.DISP, maxw=1640)
+        nl = len(sc.wrap(c, sc.caps(d["title"]), 112, sc.DISP, 1640, True))
+        extra = (nl - 1) * 112 * 1.08
+        sc.kinetic(c, sc.caps(d["title"]), W / 2, y - extra / 2 + fy, 112, lt, acc, sc.DISP, maxw=1640)
     if d.get("sub"):
         a = ease_out(prog(lt, 0.35, 0.95))
-        sc.block(c, d["sub"], W / 2, y + 112 + fy, 46, sc.BODY, (*sc.INK, 0.92 * a),
+        sc.block(c, d["sub"], W / 2, y + 112 + extra / 2 + fy, 46, sc.BODY, (*sc.INK, 0.92 * a),
                  maxw=1400, align="c", bold=True)
 
 # ---------------------------------------------------------------- scene dispatch
