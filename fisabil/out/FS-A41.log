@@ -291,3 +291,64 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: اسحبي رجلك بالروحة لو شدتي بسرعة هتحتاجي قوة شيل عربية
       phones: i s ħ a b i r i ɡ l i ɡ b a r o h a l aʊ ʃ e d i t i b u s u r aː h a t e ħ t a ɡ i q uː w a tʃ iː l a r ɑ b iː
 TOTAL dur 18.39 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5957.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7458.31it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23494.40it/s]
+     take 1: bad=4 [('لَو', ['dropped A']), ('هَيِبْقَى', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=3 [('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['dropped I']), ('عَرَبِيَّة', ['I->U (unclear)'])] whisper=0.016 unheard=[] lively=13.9
+     take 3: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.065 unheard=[] lively=14.2
+     take 4: bad=1 [('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 unheard=[] lively=15.4
+     take 5: bad=2 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=12.8
+     take 6: bad=4 [('الرَّمْل', ['extra vowel I']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.000 unheard=[] lively=18.1
+     take 7: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=17.2
+     take 8: bad=2 [('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=16.1
+   => BEST bad=1 [(9, 'تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لو شَدِّيتِي مَرَّة واحدة، الرمل هيبقى تِقِيل زي عَرَبِيَّة!
+      heard: اسحبي رجلك بالراحة لو شديتي مرة واحدة الرملة هيبقى تقيل زي عربية
+      phones: e s h a b i r i ɡ l i k b r r ɔ h a l aʊ ʃ e d iː t iː m ɔ r r a l a ħ d e r r o m l a h iː b a t u q iː l z a j aː r ɔ b iː
+TOTAL dur 18.7 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7434.22it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7614.40it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25792.76it/s]
+     take 1: bad=2 [('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.9
+     take 2: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=15.8
+     take 3: bad=3 [('لَو', ['dropped A']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('تِقِيل', ['dropped I'])] whisper=0.081 unheard=[] lively=18.0
+     take 4: bad=3 [('شَدِّيتِي', ['A->I']), ('تِقِيل', ['dropped I']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.048 unheard=[] lively=16.0
+     take 5: bad=5 [('لَو', ['dropped A']), ('الرَّمْل', ['extra vowel I']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['I->O (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('عَرَبِيَّة', ['dropped A*', 'I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.5
+     take 6: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('هَيِبْقَى', ['dropped A*']), ('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 unheard=[] lively=15.4
+     take 7: bad=1 [('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 unheard=[] lively=16.0
+     take 8: bad=3 [('شَدِّيتِي', ['A->I']), ('هَيِبْقَى', ['MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['dropped I'])] whisper=0.000 unheard=[] lively=14.5
+   => BEST bad=1 [(9, 'تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.016 (8 takes)  <-- CHECK
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لو شديتي مرة وَاحْدَة، الرَّمْل هيبقى تِقِيل زي عَرَبِيَّة!
+      heard: اسحبي رجلك بالراحة لو شدتي مرة واحدة الرمل هيبقى تقيل زي عربية
+      phones: e s h a b i r i ɡ l i ɡ b r r oː x a l aʊ ʃ e d i t i m a r oː a ħ d e a r r o m l h a b a t q iː l z a a a r ɔ b iː j e
+TOTAL dur 18.62 s | lines with vowel issues: 1 | worst whisper 0.208
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8420.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7691.31it/s]
+[4] P/Mohammed: اسحبي رجلِك بالراحة… لو شديتي مرة واحدة، الرمل هيبقى تقيل زي عربية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20556.99it/s]
+     take 1: bad=2 [('هَيِبْقَى', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('تِقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.065 unheard=[] lively=16.3
+     take 2: bad=3 [('الرَّمْل', ['article il- not said (ال dropped)']), ('تِقِيل', ['dropped I']), ('عَرَبِيَّة', ['dropped A*'])] whisper=0.016 unheard=[] lively=16.5
+     take 3: bad=1 [('عَرَبِيَّة', ['I->U (unclear)'])] whisper=0.016 unheard=[] lively=17.2
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=15.0
+     take 5: bad=1 [('الرَّمْل', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.3
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.0 (6 takes)
+      say: اِسْحَبِي رِجْلِك بِالرَّاحَة، لَو شَدِّيتِي مَرَّة واحدة، الرمل هيبقى تِءِيل زي عَرَبِيَّة!
+      heard: اسحبي رجلك بالراحة لو شديتي مرة واحدة الرمل هيبقى تقيل زي عربية
+      phones: e s h a b i r i ɡ l i ɡ b r r ɔ x a l aʊ ʃ a d iː t i m o r r a v a x d e e r o m l e h b e t i iː l z a j a r o b i j e
+TOTAL dur 18.58 s | lines with vowel issues: 0 | worst whisper 0.208
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39509.13it/s]
+l0 cut 0.00s flow=protect_live nbad=0 pauses=0 | إلحقني!@0.00 | أنا@0.66 | في@0.78 | رمال@0.78 | متحركة@1.08 | هغرق!@1.48
+l1 cut 0.10s flow=live nbad=0 pauses=0 | متخافيش@0.09 | جسمِك@0.65 | أخف@1.18 | من@1.50 | الرمل@1.68 | ده،@2.00 | فهتعومي@2.22 | زي@2.83 | الكورة!@3.01
+l2 cut 0.00s flow=live nbad=0 pauses=0 | بالكتير@0.00 | الرمل@0.43 | هيغطي@0.83 | نص@1.39 | جسمِك@1.61 | مش@2.07 | أكتر!@2.25
+l3 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | يبقى@0.18 | أشد@0.40 | رجلي@0.64 | وأطلع@0.96 | بسرعة!@1.36
+l4 cut 0.47s flow=live nbad=0 pauses=0 | اسحبي@0.00 | رجلِك@0.42 | بالراحة@0.74 | لو@1.28 | شديتي@1.53 | مرة@1.97 | واحدة،@2.25 | الرمل@2.67 | هيبقى@3.05 | تقيل@3.45 | زي@3.67 | عربية!@3.85
+l5 cut 0.00s flow=live nbad=0 pauses=0 | خلاص@0.00 | أنا@0.33 | قاعدة@0.59 | هنا،@0.91 | هاتولي@1.07 | مخدة!@1.53
+[FS/FS-A41] 19.93s 1195 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A41/FS-A41.mp4
