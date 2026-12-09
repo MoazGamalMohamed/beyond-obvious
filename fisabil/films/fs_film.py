@@ -412,6 +412,102 @@ def paint_ramp(ctx, s, t, sp):
             ctx.set_dash([20, 14]); ctx.move_to(cx + dx * (a + 20), cy + dy * (a + 20)); ctx.line_to(cx + dx * (a + 150), cy + dy * (a + 150))
             ctx.stroke()
         ctx.set_dash([])
+    elif v == "hypno":                                               # one night of sleep: 5 cycles (hypnogram)
+        bg_studio(ctx, t, (0.12, 0.14, 0.32), (0.03, 0.04, 0.12))
+        L1, YD, YR, x0, x1 = 450, 720, 270, 300, 1440
+        ctx.set_source_rgba(1, 1, 1, 0.12); ctx.set_line_width(2)
+        for y in (YR, L1, YD):
+            ctx.move_to(x0, y); ctx.line_to(x1, y); ctx.stroke()
+        A.emoji(ctx, "1f319", x0 + 20, 150, 110, t); A.emoji(ctx, "1f305", x1 - 20, 150, 110, t)
+        Lc = (x1 - x0) / 5.0
+        segs_ = []                                                   # (xa, ya, xb, yb, kind)
+        for c in range(5):
+            d = [1.0, 0.8, 0.4, 0.15, 0.0][c]; wr = [0.1, 0.18, 0.26, 0.34, 0.42][c]
+            yd = L1 + (YD - L1) * d; b = 0.2; c_ = b + 0.4 * d; e = c_ + 0.1; r0 = 1 - wr
+            pts = [(0, L1, "l"), (0.1, L1, "l"), (b, yd, "d"), (c_, yd, "d"), (e, L1, "l"), (r0 - 0.02, L1, "l"), (r0, YR, "r"), (1.0, YR, "r")]
+            for (fa, ya, _), (fb, yb, kb) in zip(pts, pts[1:]):
+                segs_.append((x0 + (c + fa) * Lc, ya, x0 + (c + fb) * Lc, yb, kb if ya == yb else "l"))
+        kk = ease(prog(t, s["start"] + 0.2, s["start"] + 2.2)) if not sp.get("cont") else 1.0
+        xe = x0 + (x1 - x0) * kk
+        cols = {"l": (0.85, 0.88, 0.95), "d": (0.3, 0.6, 1.0), "r": (1.0, 0.35, 0.4)}
+        hi = sp.get("hi")
+        for xa, ya, xb, yb, kd in segs_:
+            if xa >= xe:
+                break
+            f = min(1.0, (xe - xa) / max(1e-6, xb - xa))
+            ctx.move_to(xa, ya); ctx.line_to(xa + (xb - xa) * f, ya + (yb - ya) * f)
+            lw = 10 if kd == "l" else 16
+            if hi and ((hi == "deep" and kd == "d" and xa < x0 + 2 * Lc) or (hi == "rem" and kd == "r" and xa > x0 + 3 * Lc)):
+                lw = 26 + 6 * math.sin(t * 6)
+            ctx.set_source_rgb(*cols[kd]); ctx.set_line_width(lw); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    elif v == "brain":                                               # cartoon brain: wash / trash / half / emo / replay / space
+        mode = sp.get("mode", "wash")
+        bg_studio(ctx, t, (0.12, 0.14, 0.32), (0.03, 0.04, 0.12))
+        kk = ease(prog(t, s["start"] + 0.1, s["start"] + 1.8)) if not sp.get("cont") else 1.0
+        pink, pink_d = (0.98, 0.62, 0.68), (0.85, 0.42, 0.5)
+        if mode == "half":                                           # seen from above: two halves, one keeps watch
+            for side in (-1, 1):
+                awake = side == -1
+                ellipse(ctx, 960 + side * 175, 480, 165, 260)
+                col = pink if awake else mix(pink_d, (0.2, 0.2, 0.35), 0.55 * kk)
+                fill_ink(ctx, col, lw=7)
+                for j in range(5):
+                    ctx.move_to(960 + side * 60, 300 + j * 75)
+                    ctx.curve_to(960 + side * 140, 280 + j * 75, 960 + side * 200, 350 + j * 75, 960 + side * 290, 320 + j * 75)
+                    ctx.set_source_rgba(*INK, 0.45); ctx.set_line_width(5); ctx.stroke()
+                if awake:
+                    glow(ctx, 960 + side * 175, 480, 300, GOLD, 0.25 + 0.1 * math.sin(t * 4))
+            A.emoji(ctx, "1f441", 785, 230, 110, t)
+        elif mode != "space":                                        # side view
+            ctx.save(); ctx.translate(960, 470)
+            for ex, ey, rx, ry in ((-120, -40, 260, 200), (120, -60, 240, 190), (0, -120, 260, 150), (60, 90, 230, 120)):
+                ellipse(ctx, ex, ey, rx, ry); ctx.set_source_rgb(*pink); ctx.fill()
+            ctx.restore()
+            ellipse(ctx, 1050, 640, 120, 70); ctx.set_source_rgb(*pink_d); ctx.fill()                       # cerebellum
+            ctx.move_to(930, 600); ctx.curve_to(940, 700, 960, 760, 950, 820); ctx.set_source_rgb(*pink_d); ctx.set_line_width(60); ctx.stroke()
+            for j in range(9):                                       # folds
+                a0 = j * 0.7
+                ctx.move_to(700 + 70 * j, 330 + 60 * math.sin(a0)); ctx.curve_to(740 + 70 * j, 400, 680 + 70 * j, 470, 730 + 70 * j, 560 + 40 * math.cos(a0))
+                ctx.set_source_rgba(*pink_d, 0.9); ctx.set_line_width(6); ctx.stroke()
+            if mode in ("wash", "trash"):
+                rnd = [((j * 137) % 560 + 680, (j * 89) % 300 + 330) for j in range(28)]
+                wave = (t % 3.0) / 3.0 if mode == "wash" else -1.0
+                for j, (x, y) in enumerate(rnd):
+                    clean = mode == "wash" and x < 640 + 720 * wave
+                    a_ = (0.0 if clean else 0.9) * (kk if mode == "trash" else 1.0)
+                    ctx.arc(x, y, 9, 0, 2 * math.pi); ctx.set_source_rgba(0.42, 0.33, 0.2, a_); ctx.fill()
+                if mode == "wash":
+                    xw = 640 + 720 * wave
+                    g = cairo.LinearGradient(xw - 160, 0, xw + 40, 0)
+                    g.add_color_stop_rgba(0, 0.3, 0.65, 1.0, 0); g.add_color_stop_rgba(0.8, 0.4, 0.75, 1.0, 0.55); g.add_color_stop_rgba(1, 0.4, 0.75, 1.0, 0)
+                    ctx.rectangle(xw - 160, 250, 200, 450); ctx.set_source(g); ctx.fill()
+            elif mode == "emo":                                      # feelings loud, logic quiet
+                ek = ease(prog(t, word_t(s, sp.get("emo_on", 0)) - 0.05, word_t(s, sp.get("emo_on", 0)) + 0.4))
+                glow(ctx, 1000, 520, 170, RED, 0.6 * ek * (0.8 + 0.2 * math.sin(t * 7)))
+                lk = ease(prog(t, word_t(s, sp.get("logic_on", 0)) - 0.05, word_t(s, sp.get("logic_on", 0)) + 0.4)) if sp.get("logic_on") else 0.0
+                ellipse(ctx, 760, 400, 130, 110); ctx.set_source_rgba(0.1, 0.12, 0.3, 0.55 * lk); ctx.fill()
+            elif mode == "replay":                                   # the same cells fire again in the same order
+                pts = [(700 + 75 * j, 470 + 70 * math.sin(j * 0.9)) for j in range(8)]
+                ph = ((t - s["start"]) % 1.6) / 1.6
+                for j, (x, y) in enumerate(pts):
+                    on = abs(ph * 8 - j) < 0.8
+                    if j:
+                        ctx.move_to(*pts[j - 1]); ctx.line_to(x, y); ctx.set_source_rgba(1, 1, 1, 0.5); ctx.set_line_width(4); ctx.stroke()
+                    if on:
+                        glow(ctx, x, y, 60, GOLD, 0.8)
+                    ctx.arc(x, y, 20, 0, 2 * math.pi); ctx.set_source_rgb(*(GOLD if on else WHITE)); ctx.fill_preserve()
+                    ctx.set_source_rgb(*INK); ctx.set_line_width(4); ctx.stroke()
+        if mode == "space":                                          # close-up: the gaps between cells open up (~60%)
+            gap = 14 + 22 * kk
+            for r in range(3):
+                for c in range(5):
+                    x = 960 + (c - 2) * (90 + gap); y = 470 + (r - 1) * (90 + gap)
+                    ctx.arc(x, y, 42, 0, 2 * math.pi); ctx.set_source_rgb(*mix(pink, WHITE, 0.3)); ctx.fill_preserve()
+                    ctx.set_source_rgb(*INK); ctx.set_line_width(4); ctx.stroke()
+            if kk > 0.5:
+                ctx.set_source_rgba(0.35, 0.7, 1.0, 0.35 * kk)
+                for r in range(3):
+                    ctx.rectangle(960 - 2.5 * (90 + gap), 470 + (r - 1) * (90 + gap) + 45, 5 * (90 + gap), gap - 6); ctx.fill()
     for lb, w, x, y in sp.get("labels", []):                       # w None: already on screen (carried over)
         kk = 1.0 if w is None else back(prog(t, word_t(s, w) - 0.04, word_t(s, w) + 0.25))
         if kk > 0.03:
