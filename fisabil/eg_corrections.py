@@ -278,4 +278,7 @@ ERRORS = [
      "A23 «مفيش حاجة بتكبس على ضهرهم…», A39 «يعني التلج… هو اللي بيحمي السمك؟!», B46 «أيوه… وكل سنة، ريحته بتحلى أكتر!», "
      "A31 «حشرة أطول من الحمامة؟!». Rule for new scripts: don't open a Mariam line on a one-word exclamation.",
      "eps/FS_A28 A51 B40 B41 A23 A39 B46 A31"),
+    ("2026-12-09", "F0101 c1 L12 «ولا حتى عربية.»: عربية dropped a in every take for 3 rounds",
+     "reworded with words from moaz's reading: «من غير ونش… بالحبال بس.» (rope picture)",
+     "films/FS_F01 (c1)"),
 ]

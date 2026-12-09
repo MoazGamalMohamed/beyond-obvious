@@ -78,7 +78,7 @@ SCRIPT = [
     ("c1", "P", "يعني لو اشتغلوا عشر ساعات كل يوم…", "clock spinning"),
     ("c1", "P", "لازم يحطوا حجر كل دقيقتين تقريبًا!", "one block every 2 minutes"),
     ("c1", "E", "كل دقيقتين؟! ومن غير ونش؟!", "crane crossed out"),
-    ("c1", "P", "من غير ونش… ولا حتى عربية.", "wheel crossed out"),
+    ("c1", "P", "من غير ونش… بالحبال بس.", "ropes only"),
     ("c1", "E", "أمال عملوها إزاي؟!", ""),
     ("c1", "P", "عشان نعرف… لازم نعرف الأول الحجر ده جه منين.", "map of Egypt"),
     # ---------------- 2 ----------------
@@ -250,7 +250,7 @@ VIS = {
     ("c1", 9): dict(kind="number", text="١٠ ساعات", on="عشر"),
     ("c1", 10): dict(kind="number", text="حجر كل دقيقتين", on="دقيقتين", photo=GREAT2),
     ("c1", 11): dict(kind="duo", mood_E="shock", props=[("1f3d7", "ونش", 960, 250, 210), ("274c", "ونش", 960, 250, 190)]),
-    ("c1", 12): dict(kind="duo", mood_P="smug", props=[("1f6de", "عربية", 960, 260, 210), ("274c", "عربية", 960, 260, 190)]),
+    ("c1", 12): dict(kind="duo", mood_P="smug", props=[("1faa2", "بالحبال", 960, 260, 230)]),
     ("c1", 13): dict(kind="duo", mood_E="shock", arms_E="up"),
     ("c1", 14): dict(kind="photo", photo=LOC_AIR, move="out"),
     # c2: where the stone came from
