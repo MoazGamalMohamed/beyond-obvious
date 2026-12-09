@@ -1,0 +1,465 @@
+# -*- coding: utf-8 -*-
+"""فى سبيل العلم — long-form FILM renderer (16:9, 1920x1080).
+
+SOUND FIRST: a film is rendered only from chapter chunks (FS-F<film><chapter>, films/chunks.py) whose every line
+passes the same gate as the shorts (vo_gate: listener, vowels, pauses, voice drift, moaz's reading). Nothing here
+voices or edits audio.
+
+Picture: each line gets a scene from the film module's VIS table, keyed (chapter, line index):
+  dict(kind="photo", photo="File:....jpg", move="in"|"out"|"left"|"right", focus=(fx, fy))   real image, slow camera
+  dict(kind="number", text="٤٥٠٠ سنة", on="وخمسميت", photo=...)   big number slams in on a word (photo = blurred bg)
+  dict(kind="duo", set="desert"|"night", mood_E=..., mood_P=..., props=[(emoji, word, x, y, size)])
+  a line with no entry is a duo shot of the cast. Photos are Wikimedia Commons files under PD / CC0 / CC BY only
+  (films/fetch_media.py checks the licence and writes films/media/credits.json for the description).
+Cold open -> title card -> chapter cards (CHAPTERS) -> lines -> after the last line the follow NUDGE, then the NEXT
+card (open loop). Karaoke captions with the word being spoken in gold, the cast talks on the voice envelope, music
+ducked under the voice, -14 LUFS.
+
+  python films/fs_film.py F01 render out.mp4 [FS-F0100 ...]   # whole film, or only the named chunks (look-test)
+  python films/fs_film.py F01 frame <t> out.png [chunks...]
+  python films/fs_film.py F01 sheet out.png [chunks...]       # 2 frames per line
+"""
+import os, sys, json, math, importlib, subprocess
+import numpy as np, cairo, soundfile as sf
+from PIL import Image, ImageFilter
+
+FILMS = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(FILMS)
+sys.path[:0] = [HERE, FILMS]
+import fs_cartoon as C
+from fs_cartoon import (INK, WHITE, GOLD, GOLD_D, GOLD_L, CYAN, CYAN_D, NAVY, NAVY_D, RED, SAND, SAND_D,
+                        prog, ease, ease_out, back, mix, rrect, fill_ink, ellipse)
+from fs_shots import char, glow, cloud
+import fs_auto as A
+from fs_story import turn_gap, _finish, _music, MUSIC_DIR, SR
+from chunks import chunks
+import fisabil_tts as FT
+from fisabil_eps import VOICE
+import fisabil_masri as MS
+from fetch_media import MEDIA, slug
+
+W, H = 1920, 1080
+FPS = int(os.environ.get("FILM_FPS", "30"))
+CARD_TITLE, CARD_CH, END_NUDGE, END_NEXT = 3.6, 2.3, 2.6, 4.0
+GROUND = 905                 # duo shots: feet line (captions sit in the band below)
+CAP_Y, CAP_PX = H - 92, 60
+XFADE = 0.28
+
+
+# ============================================================ timeline
+def _wav(path):
+    p = path if os.path.exists(path) else os.path.join(HERE, "vo", os.path.basename(path))
+    a, sr = sf.read(p)
+    return (a.mean(1) if a.ndim > 1 else a).astype(np.float32), sr
+
+
+def build(fid, only=None):
+    mod = importlib.import_module("FS_" + fid)
+    ch = chunks()
+    vis = getattr(mod, "VIS", {})
+    segs, t = [], 0.35
+    for k, (chap, title) in enumerate(mod.CHAPTERS):
+        code = f"FS-{fid}{k:02d}"
+        if only and code not in only:
+            continue
+        ep = ch[code].EP
+        meta = json.load(open(os.path.join(HERE, "vo", code + ".json"), encoding="utf-8"))
+        bad = FT.vo_gate(ep, meta, VOICE)
+        if bad:
+            raise SystemExit(f"[{code}] REFUSING TO RENDER, voice not verified:\n  " +
+                             "\n  ".join(f"line {i}: {r}" for i, r in sorted(bad.items())))
+        words = json.load(open(os.path.join(HERE, "vo", code + "_words.json"), encoding="utf-8"))
+        if title:
+            segs.append(dict(kind="chapter", n=k, title=title, start=t, end=t + CARD_CH)); t += CARD_CH
+        for i, ((who, text, o), m, ws) in enumerate(zip(ep["lines"], meta, words)):
+            a, sr = _wav(m["wav"])
+            n = max(1, int(sr * 0.03)); pad = (-len(a)) % n
+            env = np.pad(np.abs(a), (0, pad)).reshape(-1, n).mean(1); env = env / (env.max() + 1e-6)
+            spec = vis.get((chap, i)) or dict(kind="duo")
+            segs.append(dict(kind="line", who=who, text=text, start=t, end=t + m["dur"], audio=a, sr=sr, env=env,
+                             step=n / sr, words=[(w, t + x, t + y) for w, x, y in ws], chap=chap, title=title,
+                             spec=spec, key=(chap, i)))
+            t += m["dur"] + turn_gap(text, 0.16)
+        if chap == "cold":
+            segs.append(dict(kind="title", title=mod.TITLE, start=t, end=t + CARD_TITLE)); t += CARD_TITLE
+    last = max(s["end"] for s in segs if s["kind"] == "line")
+    if not only or f"FS-{fid}{len(mod.CHAPTERS) - 1:02d}" in only:
+        segs.append(dict(kind="nudge", text=mod.NUDGE, start=last + 0.15, end=last + 0.15 + END_NUDGE))
+        segs.append(dict(kind="next", text=mod.NEXT, start=last + 0.15 + END_NUDGE, end=last + 0.15 + END_NUDGE + END_NEXT))
+        t = last + 0.15 + END_NUDGE + END_NEXT
+    lint(mod, segs)
+    return mod, segs, t
+
+
+def lint(mod, segs):
+    """every word on screen is clean Egyptian (same lint as the shorts)."""
+    txt = [mod.TITLE, mod.NUDGE, mod.NEXT] + [s["title"] for s in segs if s["kind"] == "chapter"]
+    for s in segs:
+        if s["kind"] == "line":
+            txt.append(s["spec"].get("text", "")); txt += [p[1] for p in s["spec"].get("labels", [])]
+    probs = [f"'{x}': {p}" for x in txt if x for p in MS.lint(x)]
+    if probs:
+        raise SystemExit("on-screen text not clean masri:\n  " + "\n  ".join(probs))
+
+
+class F:
+    """the film being rendered (module-level so forked workers share it)."""
+    mod = segs = None; dur = 0.0
+
+
+def mouth(who, t):
+    for s in F.segs:
+        if s["kind"] == "line" and s["who"] == who and s["start"] <= t < s["end"]:
+            i = int((t - s["start"]) / s["step"])
+            return min(1.0, s["env"][i] * 1.4) if 0 <= i < len(s["env"]) else 0.0
+    return 0.0
+
+
+def seg_at(t):
+    cur = F.segs[0]
+    for s in F.segs:
+        if s["kind"] in ("nudge",):
+            continue
+        if t >= s["start"] - 1e-4:
+            cur = s
+    return cur
+
+
+def span(s):
+    """a line's scene lasts until the next segment starts."""
+    later = [x["start"] for x in F.segs if x["start"] > s["start"] + 1e-4 and x["kind"] != "nudge"]
+    return (min(later) if later else F.dur) - s["start"]
+
+
+def word_t(s, w):
+    """absolute time of the first word of line s that contains w (a word index works too)."""
+    if isinstance(w, int):
+        return s["words"][min(w, len(s["words"]) - 1)][1]
+    for x, a, _b in s["words"]:
+        if w in x:
+            return a
+    return s["start"] + 0.2
+
+
+# ============================================================ painters
+_IMG = {}
+def photo_surf(title, blur=0):
+    key = (title, blur)
+    if key not in _IMG:
+        p = os.path.join(MEDIA, slug(title) + ".jpg")
+        im = Image.open(p).convert("RGB")
+        if blur:
+            im = im.resize((im.width // 4, im.height // 4)).filter(ImageFilter.GaussianBlur(blur)).resize(im.size)
+        a = np.asarray(im.convert("RGBA"))[..., [2, 1, 0, 3]].copy()
+        s = cairo.ImageSurface.create_for_data(memoryview(a), cairo.FORMAT_ARGB32, im.width, im.height, im.width * 4)
+        _IMG[key] = (s, a, im.width, im.height)
+    return _IMG[key]
+
+
+def paint_photo(ctx, title, k, move="in", focus=(0.5, 0.5), blur=0, dark=0.0):
+    s, _a, iw, ih = photo_surf(title, blur)
+    z = {"in": 1.0 + 0.09 * k, "out": 1.09 - 0.09 * k}.get(move, 1.05)
+    sc = max(W / iw, H / ih) * z
+    dx = {"left": 1, "right": -1}.get(move, 0) * (k - 0.5) * (iw * sc - W) * 0.8
+    cx = W / 2 + (0.5 - focus[0]) * (iw * sc - W) * 0.5 + dx
+    cy = H / 2 + (0.5 - focus[1]) * (ih * sc - H) * 0.5
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc)
+    ctx.set_source_surface(s, -iw / 2, -ih / 2); ctx.get_source().set_filter(cairo.FILTER_GOOD); ctx.paint(); ctx.restore()
+    g = cairo.LinearGradient(0, H * 0.55, 0, H)                     # caption band stays readable on any photo
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55)
+    ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+    if dark:
+        ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(0.02, 0.03, 0.08, dark); ctx.fill()
+
+
+def bg_desert(ctx, t, night=0.0):
+    g = cairo.LinearGradient(0, 0, 0, H)
+    g.add_color_stop_rgb(0, *mix((0.98, 0.58, 0.32), (0.08, 0.1, 0.28), night))
+    g.add_color_stop_rgb(0.6, *mix((1.0, 0.86, 0.52), (0.2, 0.2, 0.42), night)); g.add_color_stop_rgb(1, *SAND)
+    ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+    if night < 0.5:
+        glow(ctx, 1560, 230, 260, (1, 0.95, 0.7), 0.55); C.cartoon_sun(ctx, 1560, 230, 85, t, 1.0, "happy")
+    for i in range(4):
+        x = (300 + i * 520 + t * (12 + 4 * i)) % (W + 400) - 200
+        cloud(ctx, x, 150 + 70 * (i % 2), 1.1, 0.7 * (1 - night))
+    for px, base, hgt, col, side in ((420, 700, 400, (0.9, 0.66, 0.38), (0.78, 0.52, 0.3)),
+                                     (960, 980, 560, (0.95, 0.73, 0.43), (0.8, 0.55, 0.3)),
+                                     (1460, 560, 300, (0.88, 0.64, 0.36), (0.75, 0.5, 0.28))):
+        gy = 760
+        ctx.move_to(px - base / 2, gy); ctx.line_to(px, gy - hgt); ctx.line_to(px + base / 2, gy); ctx.close_path()
+        ctx.set_source_rgb(*mix(col, (0.35, 0.32, 0.5), night * 0.6)); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+        ctx.move_to(px, gy - hgt); ctx.line_to(px + base / 2, gy); ctx.line_to(px + base * 0.12, gy); ctx.close_path()
+        ctx.set_source_rgba(*mix(side, (0.2, 0.2, 0.35), night * 0.6), 0.9); ctx.fill()
+    for i in range(3):
+        yb = 760 + i * 90
+        ctx.move_to(-50, H); ctx.line_to(-50, yb)
+        for xx in range(-50, W + 100, 60):
+            ctx.line_to(xx, yb + 22 * math.sin(xx * 0.004 + i * 2 + 0.05 * t))
+        ctx.line_to(W + 100, H); ctx.close_path(); ctx.set_source_rgb(*mix(SAND, SAND_D, i * 0.3)); ctx.fill()
+
+
+def bg_studio(ctx, t, c1=NAVY, c2=NAVY_D):
+    g = cairo.RadialGradient(W / 2, H * 0.42, 50, W / 2, H * 0.42, W * 0.75)
+    g.add_color_stop_rgb(0, *mix(c1, (0.2, 0.3, 0.6), 0.5)); g.add_color_stop_rgb(1, *c2)
+    ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+    ctx.save(); ctx.translate(W / 2, H * 0.42); ctx.rotate(0.05 * t)
+    for i in range(24):
+        a0 = i * 2 * math.pi / 24
+        ctx.move_to(0, 0); ctx.arc(0, 0, W, a0, a0 + math.pi / 48); ctx.close_path()
+        ctx.set_source_rgba(1, 1, 1, 0.035); ctx.fill()
+    ctx.restore()
+
+
+def badge(ctx, s, t):
+    """the speaking character, small, in a lower corner over photos/numbers (P left, E right)."""
+    who = s["who"]
+    if who == "P":
+        char(ctx, "P", 190, H - 18, s=0.92, t=t, mood="smug", talk=mouth("P", t), arms="point", look=(0.6, -0.4))
+    else:
+        char(ctx, "E", W - 190, H - 18, s=1.0, t=t, mood="shock", talk=mouth("E", t), arms="up", flip=True, look=(-0.5, -0.4))
+
+
+def paint_line(ctx, s, t):
+    sp, k = s["spec"], ease(prog(t, s["start"], s["start"] + span(s)))
+    kind = sp.get("kind", "duo")
+    if kind == "photo":
+        paint_photo(ctx, sp["photo"], k, sp.get("move", "in"), sp.get("focus", (0.5, 0.5)))
+        badge(ctx, s, t)
+    elif kind == "number":
+        if sp.get("photo"):
+            paint_photo(ctx, sp["photo"], k, "in", sp.get("focus", (0.5, 0.5)), blur=6, dark=0.45)
+        else:
+            bg_studio(ctx, t)
+        t0 = word_t(s, sp.get("on", 0))
+        q = prog(t, t0 - 0.05, t0 + 0.3)
+        if q > 0:
+            sc = 1.0 + 1.3 * (1 - back(q)) if q < 1 else 1.0 + 0.025 * math.sin(t * 5)
+            glow(ctx, W / 2, H * 0.42, 420, GOLD, 0.35 * q)
+            C.ar_draw(ctx, sp["text"], W / 2, H * 0.42, 190, GOLD, 12, INK, scale=max(0.05, sc), rot=-0.03)
+        for lb, w, x, y in sp.get("labels", []):
+            kk = back(prog(t, word_t(s, w) - 0.04, word_t(s, w) + 0.25))
+            if kk > 0.03:
+                C.ar_draw(ctx, lb, x, y, 70, WHITE, 8, INK, scale=kk)
+        badge(ctx, s, t)
+    else:                                                            # duo: the cast in the set
+        z = 1.0 + 0.04 * k
+        ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2)
+        (bg_studio if sp.get("set") == "studio" else bg_desert)(ctx, t, **({"night": 1.0} if sp.get("set") == "night" else {}))
+        for code, w, x, y, size in sp.get("props", []):
+            q = prog(t, word_t(s, w) - 0.05, word_t(s, w) + 0.3)
+            if q > 0:                       # loop the first half of the animation (some emoji fly out of frame later)
+                tot = A._frames(code)[2] / 1000.0
+                A.emoji(ctx, code, x, y + 8 * math.sin(t * 3), size * back(q), (t - word_t(s, w)) % (0.45 * tot))
+        e_talk, p_talk = mouth("E", t), mouth("P", t)
+        char(ctx, "E", 640, GROUND, s=1.25, t=t, mood=sp.get("mood_E", "shock" if s["who"] == "E" else "neutral"),
+             talk=e_talk, arms=sp.get("arms_E", "up" if s["who"] == "E" else None), look=(0.5, -0.1))
+        char(ctx, "P", 1290, GROUND, s=1.25, t=t, mood=sp.get("mood_P", "smug" if s["who"] == "P" else "deadpan"),
+             talk=p_talk, arms=sp.get("arms_P", "point" if s["who"] == "P" else "hold"),
+             item={"tea": C.tea_glass, None: None}[sp.get("item_P", "tea" if s["who"] != "P" else None)],
+             flip=True, look=(-0.5, -0.1))
+        ctx.restore()
+
+
+def paint_title(ctx, s, t, photo):
+    k = prog(t, s["start"], s["end"])
+    if photo:
+        paint_photo(ctx, photo, k, "in", dark=0.35)
+    else:
+        bg_studio(ctx, t)
+    q = back(prog(t, s["start"] + 0.1, s["start"] + 0.6))
+    C.ar_draw(ctx, "فيلم", W / 2, H * 0.3, 54, CYAN, 6, INK, scale=max(0.05, q))
+    fit = min(1.0, (W - 160) / C.ar_surf(s["title"], 120, GOLD, 12, INK)[1])
+    C.ar_draw(ctx, s["title"], W / 2, H * 0.47, 120, GOLD, 12, INK, scale=max(0.05, q * fit))
+    if t < s["start"] + 0.15:
+        ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(1, 1, 1, 0.8 * (1 - prog(t, s["start"], s["start"] + 0.15))); ctx.fill()
+
+
+AR_DIG = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+def paint_chapter(ctx, s, t):
+    bg_studio(ctx, t, (0.12, 0.2, 0.45))
+    q = back(prog(t, s["start"] + 0.05, s["start"] + 0.5))
+    ctx.save(); ctx.translate(W / 2, H * 0.36); ctx.scale(max(0.05, q), max(0.05, q))
+    ctx.arc(0, 0, 110, 0, 2 * math.pi); fill_ink(ctx, GOLD, lw=10)
+    C.ar_draw(ctx, str(s["n"]).translate(AR_DIG), 0, 6, 120, INK)
+    ctx.restore()
+    q2 = back(prog(t, s["start"] + 0.25, s["start"] + 0.7))
+    C.ar_draw(ctx, s["title"], W / 2, H * 0.62, 104, WHITE, 10, INK, scale=max(0.05, q2))
+
+
+def paint_next(ctx, s, t):
+    bg_studio(ctx, t, (0.1, 0.16, 0.38))
+    q = back(prog(t, s["start"] + 0.05, s["start"] + 0.5))
+    fit = min(1.0, (W - 160) / C.ar_surf(s["text"], 88, GOLD, 10, INK)[1])
+    C.ar_draw(ctx, s["text"], W / 2, H * 0.45, 88, GOLD, 10, INK, scale=max(0.05, q * fit))
+    char(ctx, "E", 560, H - 40, s=0.9, t=t, mood="happy", talk=0, arms="cheer")
+    char(ctx, "P", 1360, H - 40, s=0.9, t=t, mood="smug", talk=0, arms="point", flip=True)
+
+
+def paint(ctx, t):
+    s = seg_at(t)
+    title_photo = getattr(F.mod, "TITLE_PHOTO", None)
+    if s["kind"] == "line":
+        prev = [x for x in F.segs if x["kind"] == "line" and x["end"] <= s["start"] + 1e-4]
+        if prev and prev[-1]["spec"] is not s["spec"] and t < s["start"] + XFADE and seg_at(prev[-1]["start"]) is prev[-1] \
+                and abs(prev[-1]["start"] + span(prev[-1]) - s["start"]) < 1e-3:
+            paint_line(ctx, prev[-1], t)                            # cross-fade from the previous scene
+            ctx.push_group(); paint_line(ctx, s, t); ctx.pop_group_to_source()
+            ctx.paint_with_alpha(ease(prog(t, s["start"], s["start"] + XFADE)))
+        else:
+            paint_line(ctx, s, t)
+    elif s["kind"] == "title":
+        paint_title(ctx, s, t, title_photo)
+    elif s["kind"] == "chapter":
+        paint_chapter(ctx, s, t)
+    elif s["kind"] == "next":
+        paint_next(ctx, s, t)
+
+
+# ============================================================ HUD (crisp, after the grade)
+def caption(ctx, words, active, k_in):
+    surfs = [C.ar_surf(C.cap_text(w), CAP_PX, GOLD if i == active else WHITE, 7, INK) for i, w in enumerate(words)]
+    space = CAP_PX * 0.3
+    tw = sum(x[1] for x in surfs) + space * (len(surfs) - 1)
+    x = W / 2 + tw / 2
+    sc = back(k_in, 2.0)
+    for i, (srf, w, h) in enumerate(surfs):
+        ctx.save(); ctx.translate(W / 2, CAP_Y); ctx.scale(sc, sc); ctx.translate(-W / 2, -CAP_Y)
+        ctx.translate(x - w / 2, CAP_Y - (6 if i == active else 0))
+        if i == active:
+            ctx.scale(1.12, 1.12)
+        ctx.set_source_surface(srf, -w / 2, -h / 2); ctx.paint(); ctx.restore()
+        x -= w + space
+
+
+_CH = {}
+def chunks_of(ws):
+    key = tuple(w for w, _, _ in ws)
+    if key not in _CH:
+        out, cur, wsum = [], [], 0.0
+        for k, (w, a, b) in enumerate(ws):
+            ww = C.ar_surf(C.cap_text(w), CAP_PX, WHITE, 7, INK)[1] + CAP_PX * 0.3
+            if cur and (len(cur) >= 6 or wsum + ww > 1250 or (cur and ws[cur[-1]][0].endswith(("…", "،", ".", "؟", "!")))):
+                out.append(cur); cur, wsum = [], 0.0
+            cur.append(k); wsum += ww
+        if cur:
+            out.append(cur)
+        _CH[key] = out
+    return _CH[key]
+
+
+def hud(ctx, t):
+    for s in F.segs:
+        if s["kind"] == "line" and s["start"] - 0.05 <= t < s["end"] + 0.3:
+            ws = s["words"]; chs = chunks_of(ws)
+            for j, ch in enumerate(chs):
+                a = ws[ch[0]][1]; b = ws[chs[j + 1][0]][1] if j + 1 < len(chs) else s["end"] + 0.3
+                if a - 0.06 <= t < b or (j == 0 and t < a):
+                    active = max([k for k in ch if ws[k][1] <= t + 0.02] or [ch[0]])
+                    caption(ctx, [ws[k][0] for k in ch], ch.index(active), max(0.05, prog(t, a - 0.06, a + 0.1)))
+                    break
+            if s["title"] and s["chap"] not in ("cold", "end"):
+                C.ar_draw(ctx, s["title"], W - 40 - C.ar_surf(s["title"], 34, GOLD_L, 4, INK)[1] / 2, 50, 34, GOLD_L, 4, INK, alpha=0.85)
+            break
+    for s in F.segs:
+        if s["kind"] == "nudge" and s["start"] <= t < s["end"]:
+            k = prog(t, s["start"], s["start"] + 0.3) * (1 - prog(t, s["end"] - 0.25, s["end"]))
+            srf, w, h = C.ar_surf(s["text"], 64, WHITE, 6, INK)
+            bw, bh = w + 80, h + 34
+            ctx.save(); ctx.translate(W / 2, H * 0.2); ctx.scale(back(min(1, k)) if k < 1 else 1, back(min(1, k)) if k < 1 else 1)
+            rrect(ctx, -bw / 2, -bh / 2, bw, bh, 32); fill_ink(ctx, CYAN, lw=8)
+            ctx.set_source_surface(srf, -w / 2, -h / 2); ctx.paint(); ctx.restore()
+    srf, w, h = C.ar_surf("فى سبيل العلم", 30, GOLD_L, 4, INK)
+    ctx.arc(46, 50, 10, 0, 2 * math.pi); ctx.set_source_rgba(*GOLD, 0.9); ctx.fill()     # top-left: the lower corners
+    ctx.set_source_surface(srf, 64, 50 - h / 2); ctx.paint_with_alpha(0.8)                 # belong to the speaking badge
+
+
+# ============================================================ frames, audio, encode
+def frame(i):
+    t = i / FPS
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
+    paint(ctx, t); surf.flush()
+    a = np.ascontiguousarray(np.frombuffer(surf.get_data(), np.uint8).reshape(H, W, 4))
+    g = _finish(a)
+    surf2 = cairo.ImageSurface.create_for_data(memoryview(g), cairo.FORMAT_ARGB32, W, H, W * 4)
+    ctx2 = cairo.Context(surf2); hud(ctx2, t); surf2.flush()
+    return g.tobytes()
+
+
+def audio(out_wav):
+    n = int(F.dur * SR) + SR // 2; mix_ = np.zeros(n, np.float32)
+    tracks = getattr(F.mod, "MUSIC", ["Investigations"])
+    trk = _music(os.path.join(MUSIC_DIR, tracks[0] + ".mp3"), n)
+    voice = np.zeros(n, np.float32)
+    for s in F.segs:
+        if s["kind"] == "line":
+            voice[int(s["start"] * SR): min(n, int((s["end"] + 0.15) * SR))] = 1.0
+    k = int(0.25 * SR); voice = np.convolve(voice, np.ones(k, np.float32) / k, mode="same")
+    g = 0.16 * (1.0 - 0.75 * np.clip(voice, 0, 1))
+    fi, fo = int(1.0 * SR), int(2.5 * SR); g[:fi] *= np.linspace(0.2, 1, fi); g[-fo:] *= np.linspace(1, 0, fo)
+    mix_ += trk * g
+    for s in F.segs:
+        if s["kind"] == "line":
+            a = s["audio"]
+            if s["sr"] != SR:
+                x = np.arange(0, len(a), s["sr"] / SR); a = np.interp(x, np.arange(len(a)), a).astype(np.float32)
+            st = int(s["start"] * SR); e = min(n, st + len(a)); mix_[st:e] += a[:e - st]
+        elif s["kind"] in ("chapter", "title", "next"):
+            fx = C.sfx_whoosh() if s["kind"] != "title" else C.sfx_thud()
+            st = int(s["start"] * SR); e = min(n, st + len(fx)); mix_[st:e] += 0.35 * fx[:e - st]
+    mix_ = mix_ / max(1e-3, np.abs(mix_).max()) * 0.95
+    sf.write(out_wav, mix_, SR)
+    return out_wav
+
+
+def encode(frames, wav, out_mp4):
+    tmp_v = out_mp4 + ".v.mp4"
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                          "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp_v], stdin=subprocess.PIPE)
+    for fr in frames:
+        p.stdin.write(fr)
+    p.stdin.close(); assert p.wait() == 0
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(r[r.rindex("{"): r.rindex("}") + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp_v, "-i", wav, "-af", ln + ",aresample=48000", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", out_mp4],
+                   check=True)
+    os.remove(tmp_v)
+
+
+def setup(fid, only=None):
+    F.mod, F.segs, F.dur = build(fid, only)
+
+
+def png(i, out):
+    Image.fromarray(np.frombuffer(frame(i), np.uint8).reshape(H, W, 4)[..., [2, 1, 0]], "RGB").save(out)
+
+
+if __name__ == "__main__":
+    fid, mode = sys.argv[1], sys.argv[2]
+    if mode == "render":
+        out, only = sys.argv[3], sys.argv[4:] or None
+        setup(fid, only)
+        import multiprocessing as mp
+        wav = audio(out + ".mix.wav"); n = int(F.dur * FPS)
+        print(f"[film {fid}] {F.dur:.1f}s {n} frames @{FPS}", flush=True)
+        with mp.get_context("fork").Pool(int(os.environ.get("WK", "4"))) as pool:
+            encode(pool.imap(frame, range(n), chunksize=4), wav, out)
+        os.remove(wav); print("OK ->", out)
+    elif mode == "frame":
+        setup(fid, sys.argv[5:] or None); png(int(float(sys.argv[3]) * FPS), sys.argv[4])
+    elif mode == "sheet":
+        setup(fid, sys.argv[4:] or None)
+        ims = []
+        for s in F.segs:
+            for f in ((0.15, 0.85) if s["kind"] == "line" else (0.6,)):
+                i = int((s["start"] + f * (s["end"] - s["start"])) * FPS)
+                ims.append(Image.fromarray(np.frombuffer(frame(i), np.uint8).reshape(H, W, 4)[..., [2, 1, 0]], "RGB").resize((480, 270)))
+        cols = 4; S = Image.new("RGB", (cols * 480, ((len(ims) + cols - 1) // cols) * 270), "white")
+        for k, im in enumerate(ims):
+            S.paste(im, ((k % cols) * 480, (k // cols) * 270))
+        S.save(sys.argv[3]); print("dur", round(F.dur, 1))
