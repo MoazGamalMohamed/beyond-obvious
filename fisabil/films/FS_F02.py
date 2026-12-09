@@ -30,6 +30,10 @@ TITLE = "جسمك بيعمل إيه وإنت نايم؟"
 SLOT = "2027-01-22T18:00:00Z"
 NEXT = "الجمعة الجاية: سبع حاجات صدقناها طول عمرنا… وطلعت غلط"
 COMMENT = "إنت بتفتكر أحلامك الصبح ولا بتنساها على طول؟ 👇"
+# Growth pattern (moaz Dec 9, "whatever is best to get more attraction"): NO spoken subscribe line mid-film (it costs
+# retention). On screen only: NUDGE right after the payoff (the last line), then the NEXT open loop; COMMENT is the
+# pinned first comment (a question, never a link).
+NUDGE = "تابعنا… فيلم جديد كل جمعة"
 
 CHAPTERS = [
     ("cold", ""),

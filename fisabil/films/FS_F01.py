@@ -37,6 +37,10 @@ TITLE = "الهرم الأكبر اتبنى إزاي بجد؟"
 SLOT = "2027-01-15T18:00:00Z"
 NEXT = "الجمعة الجاية: جسمك بيعمل إيه وإنت نايم؟"
 COMMENT = "لو كنت عايش أيام خوفو… كنت هتبقى في فرقة ميرر ولا بتشد الزحافة؟ 👇"
+# Growth pattern (moaz Dec 9, "whatever is best to get more attraction"): NO spoken subscribe line mid-film (it costs
+# retention). On screen only: NUDGE right after the payoff (the last line), then the NEXT open loop; COMMENT is the
+# pinned first comment (a question, never a link).
+NUDGE = "تابعنا… فيلم جديد كل جمعة"
 
 CHAPTERS = [
     ("cold", ""),

@@ -27,6 +27,10 @@ TITLE = "سبع حاجات صدقناها طول عمرنا… وطلعت غلط
 SLOT = "2027-01-29T18:00:00Z"
 NEXT = "الجمعة الجاية: جوه جسمك كائنات أكتر من ناس الأرض"
 COMMENT = "أنهي واحدة فيهم كنت مصدقها لحد النهارده؟ 👇"
+# Growth pattern (moaz Dec 9, "whatever is best to get more attraction"): NO spoken subscribe line mid-film (it costs
+# retention). On screen only: NUDGE right after the payoff (the last line), then the NEXT open loop; COMMENT is the
+# pinned first comment (a question, never a link).
+NUDGE = "تابعنا… فيلم جديد كل جمعة"
 
 CHAPTERS = [
     ("cold", ""),
