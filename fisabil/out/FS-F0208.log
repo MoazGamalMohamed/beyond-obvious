@@ -110,3 +110,42 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وبكرة الصبح لما تصحيق تكري إن جسمك كان شغال طول الليل عشانك
       phones: w i b u k r o s s oː b h e l a m a t o s h aɪ i f t i k r iː i n n e ɡ i s m i k e n ʃ e v e l t uː l i l iː l aː ʃ e n i k
 TOTAL dur 13.41 s | lines with vowel issues: 1 | worst whisper 0.1
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 10261.19it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7331.70it/s]
+[3] P/Mohammed: وبكره الصبح… افتكري إن جسمِك كان بيشتغل طول الليل عشانِك.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40361.88it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25543.99it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.000 unheard=[] lively=12.1
+     take 2: bad=1 [('وِبُكْرَة', ['U->A (unclear)'])] whisper=0.019 unheard=[] lively=18.5
+     take 3: bad=2 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('voice', ["third voice at 0.50 s: not Mohammed's voice (0.65 to the locked print)"])] whisper=0.000 unheard=[] lively=16.0
+     take 4: bad=1 [('voice', ["third voice at 0.50 s: not Mohammed's voice (0.62 to the locked print)"])] whisper=0.000 unheard=[] lively=14.4
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+     take 6: bad=2 [('وِبُكْرَة', ['U->I (unclear)']), ('voice', ["third voice at 0.75 s: not Mohammed's voice (0.57 to the locked print)"])] whisper=0.000 unheard=[] lively=13.8
+     take 7: bad=1 [('وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.019 unheard=[] lively=15.1
+     take 8: bad=2 [('عَشَانِك', ['dropped A']), ('voice', ['third voice at 2.75 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.83)'])] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وبكرة الصُّبْح، اِفْتِكْرِي إِنّ جِسْمِك كَان بِيِشْتَغَل طُول اللِّيل عَشَانِك.
+      heard: وبكرة الصبح افتكري ان جسمك كان بيشتغل طول الليل عشانك
+      phones: uː b ə k r ɔ s oː p ɪ f t ɪ k r iː ɪ n n ɛ ɡ ɪ s m ɪ k ɛ n b ɪ ʃ t ɛ r a l d uː l ə l ɪ l a ʃ ɛ n ɪ k
+TOTAL dur 13.05 s | lines with vowel issues: 0 | worst whisper 0.1
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46981.35it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 39739.44it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | أنا@0.31 | وأنا@0.47 | نايمة@0.69 | بكبر،@1.09 | وبذاكر،@1.47 | وبتنضف؟@1.97
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | وبتحلمي@0.00 | وجسمِك@0.62 | بيحرسِك.@1.10
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | من@0.43 | النهارده@0.61 | النوم@1.11 | ده@1.31 | شغلي!@1.49
+l3 cut 0.14s flow=tight nbad=0 pauses=0 | وبكره@0.00 | الصبح@0.38 | افتكري@0.74 | إن@1.34 | جسمِك@1.58 | كان@2.14 | بيشتغل@2.34 | طول@2.92 | الليل@3.20 | عشانِك.@3.42
+l4 cut 0.09s flow=tight nbad=0 pauses=0 | تصبح@0.00 | على@0.46 | خير!@0.75
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46211.02it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 36319.05it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | أنا@0.31 | وأنا@0.47 | نايمة@0.69 | بكبر،@1.09 | وبذاكر،@1.47 | وبتنضف؟@1.97
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | وبتحلمي@0.00 | وجسمِك@0.62 | بيحرسِك.@1.10
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | خلاص@0.00 | من@0.45 | النهارده@0.61 | النوم@1.11 | ده@1.31 | شغلي!@1.49
+l3 cut 0.14s flow=tight nbad=0 pauses=0 | وبكره@0.00 | الصبح@0.38 | افتكري@0.76 | إن@1.34 | جسمِك@1.58 | كان@2.14 | بيشتغل@2.34 | طول@2.92 | الليل@3.20 | عشانِك.@3.42
+l4 cut 0.09s flow=tight nbad=0 pauses=0 | تصبح@0.00 | على@0.46 | خير!@0.75

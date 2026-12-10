@@ -210,3 +210,150 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: أول وحدة سهلة، السمكة الذهب بتنسى على طول
       phones: ʔ a w l w a ħ d a s a h l a s s a m a k a d d a h a b i b i t i n s a ʕ a l a t uː l
 TOTAL dur 29.24 s | lines with vowel issues: 1 | worst whisper 0.131
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13461.06it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12909.09it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52874.62it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 53497.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('أَوِّل', ['extra vowel A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A'])] whisper=0.024 unheard=[] lively=14.5
+     take 2: bad=2 [('أَوِّل', ['I->A (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=18.7
+     take 3: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.071 unheard=[] lively=23.7
+     take 4: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A'])] whisper=0.263 unheard=[] lively=13.3
+     take 5: bad=2 [('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=18.4
+     take 6: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=20.6
+     take 7: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=2 [('عَلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.94)'])] whisper=0.048 unheard=[] lively=20.1
+   => BEST bad=2 [(3, 'السَّمَكَة', ['article il- not said (ال dropped)']), (6, 'عَلَى', ['dropped A'])] whisper=0.131 (8 takes)  <-- CHECK
+      say: أَوِّل واحدة سَهْلَة: السمكة الدَّهَبِي بِتِنْسَى على طُول!
+      heard: أول وحدة سهلة، السمكة الذهبة بتنسى على طول
+      phones: ʔ a w u l w a ħ d a s a h l a s s a m a k a d d a h a b i b i t i n s aː l a t uː l
+TOTAL dur 29.47 s | lines with vowel issues: 1 | worst whisper 0.131
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15468.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12992.56it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34803.41it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48453.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('أَوِّل', ['extra vowel A']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A']), ('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.83 vs 0.95)'])] whisper=0.155 unheard=[] lively=19.3
+     take 2: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=16.8
+     take 3: bad=3 [('أَوِّل', ['I->A (unclear)', 'extra vowel A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A'])] whisper=0.131 unheard=[] lively=22.0
+     take 4: bad=4 [('أَوِّل', ['extra vowel A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.215 unheard=[] lively=15.0
+     take 5: bad=3 [('أَوِّل', ['I->A (unclear)']), ('بِتِنْسَى', ['I->A (unclear)']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=18.9
+     take 6: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.215 unheard=[] lively=16.6
+     take 7: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('voice', ["voice drift 0.18-0.94 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.63 vs 0.92)'])] whisper=0.131 unheard=[] lively=26.7
+     take 8: bad=1 [('عَلَى', ['dropped A'])] whisper=0.000 unheard=[] lively=12.8
+   => BEST bad=1 [(6, 'عَلَى', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: أول واحدة سهلة: السَّمَكَة الدَّهَبِي بِتِنْسَى عَلَى طُول!
+      heard: أول واحدة سهلة السمكة الدهبي بتنسى على طول
+      phones: a w u l w a ħ d a s a h l a i s s a m a k a d d a h a v i t i n s aː l a t uː l
+TOTAL dur 29.48 s | lines with vowel issues: 1 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14507.39it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13417.74it/s]
+[0] E/Mariam: أول واحدة سهلة: السمكة الدهبي بتنسى على طول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 53543.23it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42022.03it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=14.1
+     take 2: bad=3 [('أَوِّل', ['extra vowel A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=11.6
+     take 3: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('عَلَى', ['dropped A', 'A->O'])] whisper=0.287 unheard=['سهله'] lively=18.1
+     take 4: bad=1 [('عَلَى', ['dropped A'])] whisper=0.048 unheard=[] lively=16.4
+     take 5: bad=1 [('voice', ["voice drift 0.22-1.05 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.91)'])] whisper=0.000 unheard=[] lively=22.5
+     take 6: bad=2 [('عَلَى', ['dropped A']), ('voice', ["voice drift 0.22-0.88 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.000 unheard=[] lively=25.6
+     take 7: bad=4 [('أَوِّل', ['I->A (unclear)']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('عَلَى', ['dropped A'])] whisper=0.131 unheard=[] lively=17.0
+     take 8: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.215 unheard=[] lively=18.9
+   => BEST bad=1 [(-1, 'voice', ["voice drift 0.22-1.05 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.91)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: أول وَاحْدَة سهلة: السَّمَكَة الدَّهَبِي بتنسى عَلَى طول!
+      heard: أول واحدة سهلة السمكة الدهبي بتنسى على طول
+      phones: a u l w a h d a s a l i s s a m a k a d a h a v i b t i n s s aː l a t uː l
+TOTAL dur 29.4 s | lines with vowel issues: 1 | worst whisper 0.125
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7937.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7765.02it/s]
+[0] E/Mariam: السمكة الدهبي بتنسى بسرعة… صح؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41791.25it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 46257.51it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('صَحّ', ['dropped A*'])] whisper=0.400 unheard=[] lively=14.2
+     take 2: bad=0 [] whisper=0.036 unheard=[] lively=13.7
+     take 3: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.293 unheard=[] lively=18.2
+     take 4: bad=1 [('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.293 unheard=[] lively=21.7
+     take 5: bad=3 [('السَّمَكَة', ['dropped A']), ('الدَّهَبِي', ['dropped A']), ('صَحّ', ['dropped A*'])] whisper=0.214 unheard=[] lively=16.2
+     take 6: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('voice', ["voice drift 1.32-1.53 s at 121 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.364 unheard=[] lively=17.1
+     take 7: bad=3 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A']), ('voice', ["voice drift 1.30-1.50 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.293 unheard=[] lively=17.8
+     take 8: bad=2 [('السَّمَكَة', ['article il- not said (ال dropped)']), ('الدَّهَبِي', ['dropped A'])] whisper=0.071 unheard=[] lively=22.4
+   => BEST bad=0 [] whisper=0.036 (8 takes)
+      say: السمكة الدَّهَبِي بِتِنْسَى بِسُرْعَة، صح؟
+      heard: السمك الدهبي بتنسى بسرعة صح؟
+      phones: e s t a m a k a d a h a b i b t i n s a b s uː r aː s a x
+TOTAL dur 28.72 s | lines with vowel issues: 0 | worst whisper 0.125
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34401.49it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21913.13it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | السمكة@0.00 | الدهبي@0.40 | بتنسى@0.72 | بسرعة@1.14 | صح؟@1.58
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | خالص@0.00 | السمكة@0.46 | الدهبي@1.14 | بتفتكر@1.54 | لشهور.@2.12
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | العلماء@0.00 | علموا@0.66 | سمك@1.02 | إنه@1.34 | يضغط@1.70 | على@2.08 | حتة@2.28 | معينة@2.70 | عشان@3.26 | ينزل@3.56 | أكل.@3.92
+l3 cut 0.11s flow=tight nbad=0 pauses=0 | ولما@0.00 | رجعوا@0.26 | بعد@0.56 | شهور@0.70 | لسه@1.14 | فاكر!@1.61
+l4 cut 0.00s flow=raw nbad=0 pauses=1 | ومش@0.00 | بس@0.42 | كده@0.64 | السمكة@0.92 | الدهبي@1.60 | بتشوف@1.98 | ألوان@2.44 | إحنا@2.88 | مش@3.48 | بنشوفها.@3.64
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | عينها@0.00 | بتشوف@0.68 | ضوء@1.14 | فوق@1.46 | البنفسجي.@1.74
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | هي@0.50 | شايفاني@0.72 | بألوان@1.26 | أنا@1.62 | معرفهاش؟!@1.62
+l7 cut 0.25s flow=tight nbad=0 pauses=0 | وفي@0.00 | سمك@0.22 | بيتعلم@0.58 | إن@1.08 | صوت@1.28 | معين@1.60 | معناه@1.94 | إن@2.13 | الأكل@2.47 | جاي.@2.81
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | السمكة@0.42 | ذاكرتها@0.80 | أحسن@1.20 | مني؟@1.56
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | مش@0.00 | هعلق@0.20 | على@0.78 | دي.@0.98
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7321.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7270.47it/s]
+[4] P/Mohammed: ومش بس كده… السمكة الدهبي بتشوف ألوان إحنا مش بنشوفها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40776.49it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 28328.38it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('وِمِش', ['dropped I'])] whisper=0.000 unheard=[] lively=12.7
+     take 2: bad=2 [('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.7
+     take 3: bad=3 [('وِمِش', ['dropped I']), ('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.7
+     take 4: bad=0 [] whisper=0.019 unheard=[] lively=13.8
+     take 5: bad=2 [('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)'])] whisper=0.098 unheard=[] lively=12.9
+     take 6: bad=2 [('وِمِش', ['dropped I']), ('كِدَه', ['dropped A'])] whisper=0.098 unheard=[] lively=14.2
+     take 7: bad=4 [('وِمِش', ['dropped I']), ('بَسّ', ['extra vowel I']), ('كِدَه', ['dropped A']), ('أَلْوَان', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=5 [('وِمِش', ['dropped I']), ('بَسّ', ['extra vowel A']), ('كِدَه', ['dropped A']), ('السَّمَكَة', ['article il- not said (ال dropped)']), ('إِحْنَا', ['dropped I*'])] whisper=0.019 unheard=[] lively=15.4
+   => BEST bad=0 [] whisper=0.019 (8 takes)
+      say: وِمِش بس كِدَه، السَّمَكَة الدَّهَبِي بِتْشُوف أَلْوَان إِحْنَا مِش بِنْشُوفْهَا.
+      heard: ومش بس كده السمكة الذهبي بتشوف ألوان إحنا مش بنشوفها
+      phones: w u m i ʃ b a s t i k i d a i s s a m ɛ k a d ɛ h a b iː b i tʃ uː f ʔ e l w a j n e ħ n a m i ʃ b i n ʃ oː f a
+TOTAL dur 27.77 s | lines with vowel issues: 0 | worst whisper 0.125
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40864.56it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21657.90it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | السمكة@0.00 | الدهبي@0.40 | بتنسى@0.72 | بسرعة@1.14 | صح؟@1.58
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | خالص@0.00 | السمكة@0.46 | الدهبي@1.14 | بتفتكر@1.54 | لشهور.@2.12
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | العلماء@0.00 | علموا@0.66 | سمك@1.02 | إنه@1.34 | يضغط@1.70 | على@2.08 | حتة@2.28 | معينة@2.70 | عشان@3.26 | ينزل@3.56 | أكل.@3.92
+l3 cut 0.11s flow=tight nbad=0 pauses=0 | ولما@0.00 | رجعوا@0.26 | بعد@0.56 | شهور@0.70 | لسه@1.14 | فاكر!@1.61
+l4 cut 0.16s flow=tight nbad=0 pauses=0 | ومش@0.00 | بس@0.28 | كده@0.52 | السمكة@0.84 | الدهبي@1.62 | بتشوف@1.92 | ألوان@2.26 | إحنا@2.74 | مش@3.16 | بنشوفها.@3.40
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | عينها@0.00 | بتشوف@0.68 | ضوء@1.14 | فوق@1.46 | البنفسجي.@1.74
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | هي@0.50 | شايفاني@0.72 | بألوان@1.26 | أنا@1.62 | معرفهاش؟!@1.62
+l7 cut 0.25s flow=tight nbad=0 pauses=0 | وفي@0.00 | سمك@0.22 | بيتعلم@0.58 | إن@1.08 | صوت@1.28 | معين@1.60 | معناه@1.94 | إن@2.13 | الأكل@2.47 | جاي.@2.81
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | السمكة@0.42 | ذاكرتها@0.80 | أحسن@1.20 | مني؟@1.56
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | مش@0.00 | هعلق@0.20 | على@0.78 | دي.@0.98
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39988.87it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45610.76it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | السمكة@0.00 | الدهبي@0.40 | بتنسى@0.72 | بسرعة@1.14 | صح؟@1.58
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | خالص@0.00 | السمكة@0.46 | الدهبي@1.14 | بتفتكر@1.54 | لشهور.@2.12
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | العلماء@0.00 | علموا@0.66 | سمك@1.02 | إنه@1.34 | يضغط@1.70 | على@2.08 | حتة@2.28 | معينة@2.70 | عشان@3.26 | ينزل@3.56 | أكل.@3.92
+l3 cut 0.11s flow=tight nbad=0 pauses=0 | ولما@0.00 | رجعوا@0.26 | بعد@0.56 | شهور@0.70 | لسه@1.14 | فاكر!@1.61
+l4 cut 0.16s flow=tight nbad=0 pauses=0 | ومش@0.00 | بس@0.28 | كده@0.52 | السمكة@0.84 | الدهبي@1.62 | بتشوف@1.92 | ألوان@2.26 | إحنا@2.74 | مش@3.16 | بنشوفها.@3.40
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | عينها@0.00 | بتشوف@0.68 | ضوء@1.14 | فوق@1.46 | البنفسجي.@1.74
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | هي@0.50 | شايفاني@0.72 | بألوان@1.26 | أنا@1.62 | معرفهاش؟!@1.62
+l7 cut 0.25s flow=tight nbad=0 pauses=0 | وفي@0.00 | سمك@0.22 | بيتعلم@0.58 | إن@1.08 | صوت@1.28 | معين@1.60 | معناه@1.94 | إن@2.13 | الأكل@2.47 | جاي.@2.81
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | السمكة@0.42 | ذاكرتها@0.80 | أحسن@1.20 | مني؟@1.56
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | مش@0.00 | هعلق@0.20 | على@0.78 | دي.@0.98

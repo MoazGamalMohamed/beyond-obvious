@@ -355,3 +355,118 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
      take 5: bad=5 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('أَغْلَبْهُم', ['dropped A*']), ('وِالكُبَار', ['U->A (unclear)']), ('بِيْصَلَّحُوا', ['dropped A*', 'U->W (vowel heard as consonant)'])] whisper=0.036 unheard=[] lively=16.0
      take 6: bad=2 [('العِيَال', ['dropped I*']), ('وِالكُبَار', ['U->A (unclear)'])] whisper=0.036 unheard=[] lively=15.9
      take 7: bad=2 [('بِيِكْبَرُوا', ['dropped I']), ('أَغْلَبْهُم', ['dropped A*'])] whisper=0.036 unheard=[] lively=14.2
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14081.64it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12660.44it/s]
+[4] P/Mohammed: وكليتِك بتقلل البول بالليل… عشان متصحيش.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31420.78it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 46824.40it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بِتْقَلِّل', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.057 unheard=[] lively=16.4
+     take 2: bad=3 [('البُول', ['article il- not said (ال dropped)']), ('عَشَان', ['A->O']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.83)'])] whisper=0.086 unheard=[] lively=13.8
+     take 3: bad=2 [('وِكِلْيِتِك', ['I->A (unclear)', 'I->A (unclear)']), ('مَتِصْحِيش', ['A->U'])] whisper=0.000 unheard=[] lively=15.6
+     take 4: bad=0 [] whisper=0.057 unheard=[] lively=16.5
+     take 5: bad=1 [('voice', ['third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.83)'])] whisper=0.057 unheard=[] lively=17.3
+     take 6: bad=1 [('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.77)'])] whisper=0.057 unheard=[] lively=18.0
+     take 7: bad=2 [('وِكِلْيِتِك', ['I->A (unclear)', 'I->A (unclear)']), ('مَتِصْحِيش', ['A->U'])] whisper=0.000 unheard=[] lively=14.2
+     take 8: bad=2 [('بِتْقَلِّل', ['MSA q (Egyptian says a glottal stop)']), ('مَتِصْحِيش', ['A->U'])] whisper=0.000 unheard=[] lively=15.1
+   => BEST bad=0 [] whisper=0.057 (8 takes)
+      say: وِكِلْيِتِك بتقلل البول بِاللِّيل، عَشَان مَتِصْحِيش.
+      heard: وكليتك بتقلل البول بالليل عشان ما تصحيش
+      phones: u k i l j e t i ɡ b i t ɛ l l i l i l b oː l b i l l i l a ʃ a m a q s h iː ʃ
+[10] P/Mohammed: العيال بيكبروا وهما نايمين… والكبار بيصلحوا عضلاتهم.
+     take 1: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.042 unheard=[] lively=16.6
+     take 2: bad=1 [('العِيَال', ['I->A (unclear)'])] whisper=0.042 unheard=[] lively=12.1
+     take 3: bad=2 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['dropped I'])] whisper=0.021 unheard=[] lively=15.1
+     take 4: bad=3 [('العِيَال', ['I->A (unclear)', 'article il- not said (ال dropped)']), ('بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('بِيْصَلَّحُوا', ['A->U', 'U->W (vowel heard as consonant)'])] whisper=0.042 unheard=[] lively=14.3
+     take 5: bad=2 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['dropped I', 'extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.126 unheard=[] lively=15.1
+     take 6: bad=3 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['dropped I']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.77)'])] whisper=0.062 unheard=[] lively=16.3
+     take 7: bad=4 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['dropped I', 'extra vowel A where the script has a sukun']), ('بِيْصَلَّحُوا', ['U->W (vowel heard as consonant)']), ('voice', ['third voice at 1.50 s: sounds like Yehia, not Mohammed (0.61 vs 0.80)'])] whisper=0.042 unheard=[] lively=15.1
+     take 8: bad=3 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['extra vowel A where the script has a sukun']), ('بِيْصَلَّحُوا', ['U->W (vowel heard as consonant)'])] whisper=0.126 unheard=[] lively=15.2
+   => BEST bad=1 [(0, 'العِيَال', ['I->A (unclear)'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: العِيَال بِيِكْبَرُوا وِهُمَّا نَايْمِين، وِالكُبَار بِيْصَلَّحُوا عَضَلَاتْهُم.
+      heard: العيال بيجبروا وهم نايمين والكبار بيصلحوا عضلاتهم
+      phones: ʔ i l ʔ a j aː l b i ɡ b a r uː h u m m a n a n iː n w u a l k u b a r b i s a n l a ħ u a d a l a t u m
+[12] P/Mohammed: لأ… بس لو منمتيش كويس، ده كله مش هيكمل.
+     take 1: bad=2 [('لَو', ['dropped A']), ('هَيِكْمَل', ['dropped A'])] whisper=0.056 unheard=[] lively=10.0
+     take 2: bad=5 [('بَسّ', ['extra vowel e']), ('لَو', ['dropped A']), ('دَه', ['interdental th/dh (not Egyptian)']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.056 unheard=[] lively=20.2
+     take 3: bad=5 [('لَو', ['dropped A']), ('مَنِمْتِيش', ['A->I', 'extra vowel I where the script has a sukun']), ('كُوَيِّس', ['dropped A']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.028 unheard=[] lively=15.9
+     take 4: bad=1 [('هَيِكْمَل', ['extra vowel A where the script has a sukun'])] whisper=0.056 unheard=[] lively=15.2
+     take 5: bad=1 [('مِش', ['dropped I'])] whisper=0.056 unheard=[] lively=15.7
+     take 6: bad=2 [('لَو', ['dropped A']), ('هَيِكْمَل', ['extra vowel A where the script has a sukun'])] whisper=0.056 unheard=[] lively=16.0
+     take 7: bad=5 [('لَو', ['dropped A']), ('مَنِمْتِيش', ['dropped A']), ('دَه', ['interdental th/dh (not Egyptian)']), ('مِش', ['dropped I']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.79)'])] whisper=0.028 unheard=[] lively=16.2
+     take 8: bad=4 [('بَسّ', ['extra vowel e']), ('مَنِمْتِيش', ['dropped A', 'extra vowel I', 'extra vowel I where the script has a sukun']), ('كُوَيِّس', ['dropped A']), ('هَيِكْمَل', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.028 unheard=[] lively=19.4
+   => BEST bad=1 [(7, 'مِش', ['dropped I'])] whisper=0.056 (8 takes)  <-- CHECK
+      say: لأ، بس لو مَنِمْتِيش كويس، دَه كله مش هَيِكْمَل.
+      heard: لا بس لو ما نمتيش كويس ده كله مش هيكمل
+      phones: l a b a s s i l aʊ m ɛ n i n t iː ʃ k w a s d a k u l ʊ m ʃ aɪ e k m ɛ l
+TOTAL dur 37.66 s | lines with vowel issues: 2 | worst whisper 0.057
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13244.86it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12103.41it/s]
+[10] P/Mohammed: العيال بيكبروا وهما نايمين… والكبار بيصلحوا عضلاتهم.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36559.93it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31463.19it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['A->U']), ('voice', ["third voice at 2.00 s: not Mohammed's voice (0.64 to the locked print)"])] whisper=0.062 unheard=[] lively=14.6
+     take 2: bad=3 [('العِيَال', ['I->A (unclear)', 'article il- not said (ال dropped)']), ('بِيِكْبَرُوا', ['extra vowel A where the script has a sukun']), ('بِيْصَلَّحُوا', ['U->W (vowel heard as consonant)'])] whisper=0.126 unheard=[] lively=16.7
+     take 3: bad=2 [('العِيَال', ['article il- not said (ال dropped)']), ('بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.042 unheard=[] lively=17.0
+     take 4: bad=2 [('العِيَال', ['dropped I*']), ('وِالكُبَار', ['U->A (unclear)'])] whisper=0.062 unheard=[] lively=13.6
+     take 5: bad=2 [('العِيَال', ['I->A (unclear)', 'article il- not said (ال dropped)']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.80)'])] whisper=0.042 unheard=[] lively=14.5
+     take 6: bad=2 [('العِيَال', ['I->A (unclear)', 'article il- not said (ال dropped)']), ('بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.042 unheard=[] lively=12.9
+     take 7: bad=2 [('العِيَال', ['I->A (unclear)']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.81)'])] whisper=0.042 unheard=[] lively=13.3
+     take 8: bad=3 [('العِيَال', ['I->A (unclear)']), ('بِيْصَلَّحُوا', ['dropped A*']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.84)'])] whisper=0.042 unheard=[] lively=17.5
+   => BEST bad=2 [(0, 'العِيَال', ['article il- not said (ال dropped)']), (1, 'بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: العيال بيكبروا وهما نَايْمِين، والكبار بيصلحوا عضلاتهم.
+      heard: العيال بيكبروا وهم نايمين والكبار بيصلحوا عضلتهم
+      phones: l e h e l b i k a b o r uː h u m e n aɪ m iː n u l k u b ɔ r r b i s a l l a x uː aː d a l o t u m
+[12] P/Mohammed: لأ… بس لو منمتيش كويس، ده كله مش هيكمل.
+     take 1: bad=1 [('كُوَيِّس', ['dropped A'])] whisper=0.056 unheard=[] lively=14.7
+     take 2: bad=1 [('كُوَيِّس', ['U->W (vowel heard as consonant)', 'dropped A'])] whisper=0.056 unheard=[] lively=17.0
+     take 3: bad=3 [('بَسّ', ['extra vowel e']), ('لَو', ['dropped A']), ('مَنِمْتِيش', ['A->I', 'extra vowel I where the script has a sukun'])] whisper=0.000 unheard=[] lively=12.6
+     take 4: bad=3 [('بَسّ', ['extra vowel I']), ('مَنِمْتِيش', ['extra vowel I', 'extra vowel I where the script has a sukun']), ('هَيِكْمَل', ['dropped A'])] whisper=0.183 unheard=[] lively=15.8
+     take 5: bad=5 [('بَسّ', ['extra vowel e']), ('لَو', ['dropped A']), ('مَنِمْتِيش', ['A->U']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.056 unheard=[] lively=18.5
+     take 6: bad=3 [('كُوَيِّس', ['dropped A']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.056 unheard=[] lively=19.7
+     take 7: bad=3 [('مَنِمْتِيش', ['A->I', 'dropped I', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=15.3
+     take 8: bad=4 [('بَسّ', ['extra vowel e']), ('لَو', ['dropped A']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['dropped A', 'extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.056 unheard=[] lively=16.0
+   => BEST bad=1 [(4, 'كُوَيِّس', ['U->W (vowel heard as consonant)', 'dropped A'])] whisper=0.056 (8 takes)  <-- CHECK
+      say: لَأ، بَسّ لَو مَنِمْتِيش كويس، دَه كُلُّه مِش هَيِكْمَل.
+      heard: لا بس لو ما نمتيش كويس ده كله مش هيكمل
+      phones: l a b a s s e l aʊ uː m ə n ɪ ŋ t iː ʃ k w ɔ s d a k ʊ l l ʊ m ə ʃ h aɪ k m ə
+TOTAL dur 37.92 s | lines with vowel issues: 2 | worst whisper 0.057
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11754.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12272.42it/s]
+[10] P/Mohammed: العيال بيكبروا وهما نايمين… والكبار بيصلحوا عضلاتهم.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39459.16it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32404.44it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['dropped I']), ('عَضَلَاتْهُم', ['dropped U']), ('voice', ['third voice at 1.75 s: sounds like Yehia, not Mohammed (0.57 vs 0.75)'])] whisper=0.105 unheard=[] lively=15.7
+     take 2: bad=3 [('العِيَال', ['dropped I*', 'article il- not said (ال dropped)']), ('بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('voice', ['third voice at 2.25 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.79)'])] whisper=0.126 unheard=[] lively=17.2
+     take 3: bad=2 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.105 unheard=[] lively=16.2
+     take 4: bad=2 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.105 unheard=[] lively=15.6
+     take 5: bad=3 [('العِيَال', ['I->A (unclear)', 'article il- not said (ال dropped)']), ('بِيِكْبَرُوا', ['extra vowel A where the script has a sukun']), ('voice', ['third voice at 1.50 s: sounds like Mariam (the other sex) more than Mohammed (0.44 vs 0.60)'])] whisper=0.105 unheard=[] lively=13.3
+     take 6: bad=2 [('العِيَال', ['I->A (unclear)', 'article il- not said (ال dropped)']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.78)'])] whisper=0.042 unheard=[] lively=16.6
+     take 7: bad=2 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['dropped I'])] whisper=0.042 unheard=[] lively=14.1
+     take 8: bad=3 [('العِيَال', ['I->A (unclear)']), ('بِيِكْبَرُوا', ['dropped I']), ('voice', ['third voice at 1.50 s: sounds like Yehia, not Mohammed (0.58 vs 0.75)'])] whisper=0.042 unheard=[] lively=14.9
+   => BEST bad=2 [(0, 'العِيَال', ['I->A (unclear)', 'article il- not said (ال dropped)']), (-1, 'voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.78)'])] whisper=0.042 (8 takes)  <-- CHECK
+      say: العيال بيكبروا وِهُمَّا نَايْمِين، وِالكُبَار بِيْصَلَّحُوا عضلاتهم.
+      heard: العيال بيكبروا وهم نايمين والكبار بيصلحوا عضلتهم
+      phones: l a j e l b i k b a r uː h u m m e n aɪ m iː n w u l k u b o r b i s a l l a χ a d a l a t u m
+[12] P/Mohammed: لأ… بس لو منمتيش كويس، ده كله مش هيكمل.
+     take 1: bad=2 [('بَسّ', ['extra vowel E']), ('لَو', ['dropped A'])] whisper=0.056 unheard=[] lively=20.9
+     take 2: bad=1 [('لَو', ['dropped A'])] whisper=0.056 unheard=[] lively=13.4
+     take 3: bad=2 [('مَنِمْتِيش', ['dropped I', 'extra vowel A', 'extra vowel A where the script has a sukun']), ('هَيِكْمَل', ['dropped A'])] whisper=0.028 unheard=[] lively=16.8
+     take 4: bad=5 [('لَو', ['dropped A']), ('كُوَيِّس', ['dropped A']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.85)'])] whisper=0.139 unheard=[] lively=14.7
+     take 5: bad=4 [('بَسّ', ['extra vowel e']), ('لَو', ['dropped A']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['dropped A', 'extra vowel I', 'extra vowel A where the script has a sukun'])] whisper=0.056 unheard=[] lively=15.7
+     take 6: bad=4 [('مَنِمْتِيش', ['dropped A', 'extra vowel I', 'extra vowel I where the script has a sukun']), ('كُوَيِّس', ['dropped A']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.028 unheard=[] lively=17.0
+     take 7: bad=6 [('لَو', ['dropped A']), ('مَنِمْتِيش', ['dropped A']), ('كُوَيِّس', ['dropped A']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.67 vs 0.79)'])] whisper=0.000 unheard=[] lively=16.4
+     take 8: bad=5 [('لَو', ['dropped A']), ('دَه', ['interdental th/dh (not Egyptian)']), ('مِش', ['dropped I']), ('هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.85)'])] whisper=0.056 unheard=[] lively=14.8
+   => BEST bad=1 [(2, 'لَو', ['dropped A'])] whisper=0.056 (8 takes)  <-- CHECK
+      say: لَأ، بس لو مَنِمْتِيش كُوَيِّس، دَه كُلُّه مِش هَيِكْمَل.
+      heard: لا بس لو ما نمتيش كويس ده كله مش هيكمل
+      phones: l a b a s s e l oː m e n i ŋ t i ʃ k u w a j iː s d e k u l l u m i ʃ h a j i k m a l
+TOTAL dur 37.91 s | lines with vowel issues: 2 | worst whisper 0.057

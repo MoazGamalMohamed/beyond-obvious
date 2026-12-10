@@ -190,3 +190,236 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
      take 2: bad=3 [('تَذَوُّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.26 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=16.7
      take 3: bad=2 [('إِنّ', ['extra vowel U']), ('بِكُلّ', ['extra vowel U'])] whisper=0.210 unheard=['بتحس'] lively=11.5
      take 4: bad=4 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('بَرَاعِم', ['I->A (unclear)']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.29 vs moaz 0.8)']), ('الطُّعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=14.1
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9832.88it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7218.50it/s]
+[0] E/Mariam: خريطة اللسان! الحلو في الأول، والمر في الآخر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23814.68it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24860.40it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=23.7
+     take 2: bad=4 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('فِي', ['interdental th/dh (not Egyptian)']), ('الآخِر', ['interdental th/dh (not Egyptian)']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.64 vs 0.90)'])] whisper=0.000 unheard=[] lively=27.2
+     take 3: bad=4 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('اللِّسَان', ['dropped A']), ('الأَوِّل', ['dropped I']), ('الآخِر', ['dropped A*', 'interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=25.6
+     take 4: bad=2 [('الأَوِّل', ['I->A (unclear)']), ('الآخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.024 unheard=[] lively=26.4
+     take 5: bad=2 [('الحِلْو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الأَوِّل', ['dropped I'])] whisper=0.123 unheard=[] lively=21.7
+     take 6: bad=2 [('خَرِيطِت', ['I->E']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=28.9
+     take 7: bad=3 [('اللِّسَان', ['article il- not said (no vowel between the construct t and the sun letter)']), ('الحِلْو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الآخِر', ['dropped A*'])] whisper=0.049 unheard=[] lively=22.8
+     take 8: bad=2 [('الحِلْو', ['article l not said (ال dropped)']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=26.5
+   => BEST bad=1 [(4, 'الأَوِّل', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خَرِيطِت اللِّسَان! الحِلْو فِي الأَوِّل، وِالمُرّ فِي الآخِر.
+      heard: خريطة اللسان الحلو في الأول والمر في الآخر
+      phones: x ɔ r iː d ə d i l ɪ s eː n ə l h ɛ l uː v ɛ l aʊ l uː l m uː r f ə l eː x ə r
+[4] P/Mohammed: والحقيقة إن كل حتة في لسانِك فيها براعم تذوق… بتحس بكل الطعوم.
+     take 1: bad=2 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)'])] whisper=0.000 unheard=[] lively=14.3
+     take 2: bad=3 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)']), ('تَذَوُّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('بِكُلّ', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.8
+     take 3: bad=3 [('إِنّ', ['extra vowel U']), ('بَرَاعِم', ['dropped A*']), ('voice', ['third voice at 0.00 s: sounds like Sarah (the other sex) more than Mohammed (0.73 vs 0.74)'])] whisper=0.000 unheard=[] lively=18.5
+     take 4: bad=4 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=18.9
+     take 5: bad=3 [('بَرَاعِم', ['I->A (unclear)']), ('تَذَوُّق', ['A->U', 'dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('voice', ["third voice at 2.75 s: not Mohammed's voice (0.62 to the locked print)"])] whisper=0.000 unheard=[] lively=14.5
+     take 6: bad=3 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)']), ('الطُّعُوم', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=17.5
+     take 7: bad=4 [('تَذَوُّق', ['dropped A*', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['dropped U']), ('voice', ['third voice at 4.00 s: sounds like Yara (the other sex) more than Mohammed (0.72 vs 0.78)'])] whisper=0.017 unheard=[] lively=14.1
+     take 8: bad=2 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('بِكُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=16.1
+   => BEST bad=2 [(0, 'وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), (10, 'بِكُلّ', ['extra vowel U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِالحَقِيقَة إِنّ كل حِتَّة فِي لِسَانِك فِيهَا براعم تَذَوُّء، بِتْحِسّ بِكُلّ الطُّعُوم.
+      heard: والحقيقة إن كل حتة في لسانك فيها براعم تزوق بتحس بكل الطعوم
+      phones: w u a l ħ a q i l q a ʔ i n n a k u l l e ħ e t a f i l i s e n i k a f iː h a b o r aː m t a z a w u m e d h e s s i b u k u n l u t u uː m
+TOTAL dur 45.95 s | lines with vowel issues: 2 | worst whisper 0.158
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9575.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7501.93it/s]
+[0] E/Mariam: خريطة اللسان! الحلو في الأول، والمر في الآخر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23118.13it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 44338.31it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الأَوِّل', ['dropped I']), ('الآخِر', ['dropped A*'])] whisper=0.049 unheard=[] lively=22.0
+     take 2: bad=3 [('خَرِيطِت', ['I->E']), ('اللِّسَان', ['dropped I']), ('الأَوِّل', ['dropped I'])] whisper=0.049 unheard=[] lively=23.0
+     take 3: bad=1 [('وِالمُرّ', ['U->A (unclear)'])] whisper=0.024 unheard=[] lively=22.2
+     take 4: bad=3 [('خَرِيطِت', ['I->E']), ('الأَوِّل', ['dropped I']), ('الآخِر', ['dropped A*'])] whisper=0.466 unheard=['الحلو', 'الاول'] lively=27.2
+     take 5: bad=3 [('خَرِيطِت', ['construct: final t not said']), ('الأَوِّل', ['dropped I']), ('وِالمُرّ', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=22.0
+     take 6: bad=2 [('خَرِيطِت', ['I->E']), ('الأَوِّل', ['dropped I'])] whisper=0.024 unheard=[] lively=21.4
+     take 7: bad=4 [('خَرِيطِت', ['I->O (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الحِلْو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الأَوِّل', ['I->E']), ('الآخِر', ['article l not said (ال dropped)'])] whisper=0.024 unheard=[] lively=21.8
+     take 8: bad=3 [('اللِّسَان', ['dropped I', 'article il- not said (no vowel between the construct t and the sun letter)']), ('الأَوِّل', ['dropped I']), ('وِالمُرّ', ['U->A (unclear)'])] whisper=0.024 unheard=[] lively=22.6
+   => BEST bad=1 [(5, 'وِالمُرّ', ['U->A (unclear)'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: خَرِيطِت اللِّسَان! الحلو في الأَوِّل، والمر فِي الآخر.
+      heard: خريطة اللسان الحلو في الأول والمرة في الآخر
+      phones: x ɔ r iː d d ɛ l l iː s eː n ɛ l h ɛ l uː f ə l a w i l w ʊ n m a r ə f ə l ɛ x r
+[4] P/Mohammed: والحقيقة إن كل حتة في لسانِك فيها براعم تذوق… بتحس بكل الطعوم.
+     take 1: bad=5 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('بَرَاعِم', ['dropped A*']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.26 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=13.2
+     take 2: bad=4 [('وِالحَقِيقَة', ['dropped A*']), ('كُلّ', ['extra vowel e']), ('تَذَوُّق', ['dropped A*', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)']), ('الطُّعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=14.9
+     take 3: bad=3 [('بَرَاعِم', ['I->A (unclear)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['U->A (unclear)', 'U->W (vowel heard as consonant)'])] whisper=0.017 unheard=[] lively=14.5
+     take 4: bad=3 [('بَرَاعِم', ['dropped A*']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)']), ('بِكُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=28.2
+     take 5: bad=3 [('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)']), ('الطُّعُوم', ['dropped U']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.69 vs 0.80)'])] whisper=0.000 unheard=[] lively=16.9
+     take 6: bad=3 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('تَذَوُّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)']), ('الطُّعُوم', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=17.2
+     take 7: bad=2 [('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.000 unheard=[] lively=12.4
+     take 8: bad=2 [('بَرَاعِم', ['extra vowel U']), ('الطُّعُوم', ['U->A (unclear)', 'U->W (vowel heard as consonant)'])] whisper=0.000 unheard=[] lively=15.4
+   => BEST bad=2 [(7, 'بَرَاعِم', ['extra vowel U']), (11, 'الطُّعُوم', ['U->A (unclear)', 'U->W (vowel heard as consonant)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: والحقيقة إن كل حتة فِي لِسَانِك فِيهَا براعم تَذَوُّء، بتحس بكل الطعوم.
+      heard: والحقيقة ان كل حتة في لسانك فيها براعم تزوق بتحس بكل الطعوم
+      phones: w u a l a iː a n n u k u n l ħ e t a f iː l i s e n i k f iː h a b a r uː a m t a z aʊ b e t h e s s u b k u l u t aʊ m
+TOTAL dur 45.81 s | lines with vowel issues: 2 | worst whisper 0.158
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8680.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7452.93it/s]
+[0] E/Mariam: خريطة اللسان! الحلو في الأول، والمر في الآخر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44375.31it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45700.44it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('خَرِيطِت', ['construct: final t not said']), ('الحِلْو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الأَوِّل', ['dropped I'])] whisper=0.123 unheard=[] lively=19.9
+     take 2: bad=3 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الحِلْو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('voice', ['third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.86)'])] whisper=0.099 unheard=[] lively=21.6
+     take 3: bad=3 [('اللِّسَان', ['article il- not said (no vowel between the construct t and the sun letter)']), ('الأَوِّل', ['dropped I']), ('الآخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=22.7
+     take 4: bad=1 [('خَرِيطِت', ['construct: final t not said'])] whisper=0.024 unheard=[] lively=22.9
+     take 5: bad=4 [('اللِّسَان', ['dropped I']), ('الحِلْو', ['article l not said (ال dropped)']), ('الأَوِّل', ['dropped A', 'dropped I', 'article l not said (ال dropped)']), ('وِالمُرّ', ['U->A (unclear)'])] whisper=0.318 unheard=['الاول'] lively=25.6
+     take 6: bad=2 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الحِلْو', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=23.1
+     take 7: bad=3 [('اللِّسَان', ['dropped I']), ('الحِلْو', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=29.0
+     take 8: bad=4 [('خَرِيطِت', ['I->E']), ('اللِّسَان', ['dropped I', 'article il- not said (no vowel between the construct t and the sun letter)']), ('الأَوِّل', ['dropped I']), ('الآخِر', ['dropped A*'])] whisper=0.024 unheard=[] lively=26.6
+   => BEST bad=1 [(0, 'خَرِيطِت', ['construct: final t not said'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: خَرِيطِت اللسان! الحلو فِي الأَوِّل، والمر في الآخر.
+      heard: خريط اللسان الحلو في الأول والمر في الآخر
+      phones: x ɔ r iː d ə l ə s eː n ɛ a l h ɛ l uː f ə l aʊ ɪ l w u l m ɔ r r ə f ɪ l eː x
+[4] P/Mohammed: والحقيقة إن كل حتة في لسانِك فيها براعم تذوق… بتحس بكل الطعوم.
+     take 1: bad=5 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('كُلّ', ['extra vowel U']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=13.4
+     take 2: bad=1 [('تَذَوُّق', ['interdental th/dh (not Egyptian)', 'dropped A*', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)'])] whisper=0.000 unheard=[] lively=13.2
+     take 3: bad=3 [('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['dropped U']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.79)', 'third voice at 3.00 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.81)'])] whisper=0.000 unheard=[] lively=18.6
+     take 4: bad=4 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('بَرَاعِم', ['dropped A*']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=17.7
+     take 5: bad=4 [('حِتَّة', ['dropped I*']), ('تَذَوُّق', ['U->W (vowel heard as consonant)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.000 unheard=[] lively=16.4
+     take 6: bad=4 [('بَرَاعِم', ['dropped A*', 'I->A (unclear)']), ('تَذَوُّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('الطُّعُوم', ['U->A (unclear)']), ('voice', ['third voice at 4.00 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.87)'])] whisper=0.000 unheard=[] lively=15.6
+     take 7: bad=4 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)']), ('بَرَاعِم', ['I->A (unclear)']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=14.8
+     take 8: bad=1 [('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.7
+   => BEST bad=1 [(8, 'تَذَوُّق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: والحقيقة إِنّ كُلّ حتة في لِسَانِك فيها براعم تَذَوُّق، بِتْحِسّ بكل الطعوم.
+      heard: والحقيقة إن كل حتة في لسانك فيها براعم تزوق بتحس بكل الطعوم
+      phones: w u a l ħ a iː a ʔ i n n a k u l l ħ e t a f i l i s e n i k i f iː h a b a r aː h i m t a z a u q b e t ħ i s s i b k u l u t u uː m
+TOTAL dur 45.84 s | lines with vowel issues: 2 | worst whisper 0.158
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5866.21it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11636.92it/s]
+[0] E/Mariam: خريطة اللسان! الحلو في الأول، والمر في الآخر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30233.84it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 39270.85it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الأَوِّل', ['dropped I']), ('وِالمُرّ', ['U->A (unclear)'])] whisper=0.024 unheard=[] lively=20.7
+     take 2: bad=2 [('اللِّسَان', ['I->E']), ('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=21.0
+     take 3: bad=3 [('اللِّسَان', ['article il- not said (no vowel between the construct t and the sun letter)']), ('الأَوِّل', ['dropped I', 'article l not said (ال dropped)']), ('الآخِر', ['dropped A*'])] whisper=0.270 unheard=['الاول'] lively=23.3
+     take 4: bad=3 [('خَرِيطِت', ['construct: final t not said']), ('الأَوِّل', ['I->A (unclear)']), ('voice', ["voice drift 0.22-0.93 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.58 vs 0.91)'])] whisper=0.049 unheard=[] lively=29.9
+     take 5: bad=1 [('الحِلْو', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=22.2
+     take 6: bad=2 [('الحِلْو', ['article il- not said (ال dropped)']), ('الآخِر', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=16.5
+     take 7: bad=3 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('اللِّسَان', ['dropped I']), ('الحِلْو', ['dropped I*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.123 unheard=[] lively=21.2
+     take 8: bad=3 [('خَرِيطِت', ['construct: final t not said']), ('الأَوِّل', ['dropped I']), ('الآخِر', ['I->J (vowel heard as consonant)', 'article l not said (ال dropped)', 'extra vowel e'])] whisper=0.000 unheard=[] lively=22.3
+   => BEST bad=1 [(2, 'الحِلْو', ['article il- not said (ال dropped)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خريطت اللسان! الحِلْو في الأَوِّل، وِالمُرّ في الآخر.
+      heard: خريطة اللسان الحلو في الأول والمر في الآخر
+      phones: ɔ r iː t ə d ə l iː s eː n l h ɛ n ʊ f i l aʊ w ə l w u l m oː r r ə f a l eː x ə
+[4] P/Mohammed: والحقيقة إن كل حتة في لسانِك فيها براعم تذوق… بتحس بكل الطعوم.
+     take 1: bad=6 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)']), ('كُلّ', ['extra vowel A']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)']), ('بِتْحِسّ', ['dropped I*']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=13.4
+     take 2: bad=1 [('تَذَوُّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)'])] whisper=0.000 unheard=[] lively=16.6
+     take 3: bad=3 [('وِالحَقِيقَة', ['extra vowel A where the script has a sukun']), ('لِسَانِك', ['A->U']), ('voice', ['third voice at 3.00 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.82)'])] whisper=0.000 unheard=[] lively=16.5
+     take 4: bad=5 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('إِنّ', ['extra vowel U']), ('لِسَانِك', ['I->A (unclear)']), ('بِكُلّ', ['I->U (unclear)']), ('الطُّعُوم', ['dropped U'])] whisper=0.000 unheard=[] lively=17.1
+     take 5: bad=1 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.2
+     take 6: bad=2 [('تَذَوُّق', ['shadda not held (doubled consonant said single) (0.26 vs moaz 0.8)']), ('بِكُلّ', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.6
+     take 7: bad=2 [('تَذَوُّق', ['U->A (unclear)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('بِكُلّ', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=17.3
+     take 8: bad=4 [('بَرَاعِم', ['dropped A*']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('بِتْحِسّ', ['extra vowel U']), ('الطُّعُوم', ['dropped U'])] whisper=0.017 unheard=[] lively=16.4
+   => BEST bad=1 [(8, 'تَذَوُّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.28 vs moaz 0.8)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: والحقيقة إِنّ كل حِتَّة فِي لِسَانِك فِيهَا بَرَاعِم تذوق، بتحس بكل الطعوم.
+      heard: والحقيقة إن كل حتة في لسانك فيها براعم تزوق بتحس بكل الطعوم
+      phones: w u l h a j i n l a k u l l e h e t a f iː l i s a n i k a f iː h a b a r aː n t a z uː q ɡ a t h e s s i b k u n l u t oː uː m
+TOTAL dur 45.61 s | lines with vowel issues: 2 | worst whisper 0.158
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12814.72it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11206.64it/s]
+[0] E/Mariam: خريطة اللسان! الحلو في الأول، والمر في الآخر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36395.33it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 36330.88it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('الأَوِّل', ['dropped I'])] whisper=0.024 unheard=[] lively=22.0
+     take 2: bad=2 [('الأَوِّل', ['I->E']), ('الآخِر', ['dropped A*'])] whisper=0.024 unheard=[] lively=23.3
+     take 3: bad=2 [('الأَوِّل', ['dropped I']), ('الآخِر', ['dropped A*'])] whisper=0.024 unheard=[] lively=17.7
+     take 4: bad=2 [('اللِّسَان', ['dropped I']), ('الأَوِّل', ['dropped I'])] whisper=0.024 unheard=[] lively=23.2
+     take 5: bad=1 [('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=21.4
+     take 6: bad=3 [('اللِّسَان', ['I->E']), ('الحِلْو', ['article l not said (ال dropped)']), ('الأَوِّل', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=21.7
+     take 7: bad=1 [('وِالمُرّ', ['U->A (unclear)'])] whisper=0.024 unheard=[] lively=20.5
+     take 8: bad=3 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('اللِّسَان', ['dropped I']), ('الأَوِّل', ['I->A (unclear)'])] whisper=0.049 unheard=[] lively=27.0
+   => BEST bad=1 [(4, 'الأَوِّل', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: خَرِيطِت اللسان! الحلو في الأَوِّل، والمر فِي الآخِر.
+      heard: خريطة اللسان الحلو في الأول والمر في الآخر
+      phones: x ɔ r iː d ə d ɛ l l i s eː n ɛ l h ɛ l f a l aʊ l w u l m ɔ r f ɪ l eː x ə r
+[4] P/Mohammed: والحقيقة إن كل حتة في لسانِك فيها براعم تذوق… بتحس بكل الطعوم.
+     take 1: bad=3 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=18.2
+     take 2: bad=4 [('إِنّ', ['extra vowel A']), ('تَذَوُّق', ['interdental th/dh (not Egyptian)', 'dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U']), ('الطُّعُوم', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=13.2
+     take 3: bad=4 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('بَرَاعِم', ['I->A (unclear)']), ('تَذَوُّق', ['interdental th/dh (not Egyptian)', 'shadda not held (doubled consonant said single) (0.26 vs moaz 0.8)']), ('الطُّعُوم', ['dropped U'])] whisper=0.210 unheard=['حته'] lively=14.1
+     take 4: bad=5 [('كُلّ', ['extra vowel E']), ('حِتَّة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('بَرَاعِم', ['dropped A*']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)']), ('الطُّعُوم', ['dropped U', 'article il- not said (ال dropped)'])] whisper=0.084 unheard=[] lively=16.4
+     take 5: bad=3 [('إِنّ', ['I->J (vowel heard as consonant)']), ('تَذَوُّق', ['MSA q (Egyptian says a glottal stop)']), ('بِكُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=13.3
+     take 6: bad=4 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)']), ('إِنّ', ['extra vowel A']), ('تَذَوُّق', ['dropped A*', 'MSA q (Egyptian says a glottal stop)', 'shadda not held (doubled consonant said single) (0.27 vs moaz 0.8)']), ('بِكُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=16.0
+     take 7: bad=3 [('وِالحَقِيقَة', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('حِتَّة', ['extra vowel I']), ('الطُّعُوم', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=16.0
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: والحقيقة إن كل حِتَّة في لِسَانِك فِيهَا براعم تَذَوُّء، بِتْحِسّ بِكُلّ الطعوم.
+      heard: والحقيقة أن كل حتة في لسانك فيها براعم تزوق بتحس بكل الطعوم
+      phones: w u a l ħ a iː e n k u l l h e t a f i l i s eː n i k f iː h a b a r aː m t a z aʊ b i t h e s s i b i k u n n u t oː uː m
+TOTAL dur 45.64 s | lines with vowel issues: 1 | worst whisper 0.158
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15787.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11850.41it/s]
+[0] E/Mariam: خريطة اللسان! الحلو في الأول، والمر في الآخر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52763.24it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 34784.71it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الأَوِّل', ['dropped I'])] whisper=0.000 unheard=[] lively=20.5
+     take 2: bad=3 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('اللِّسَان', ['article il- not said (no vowel between the construct t and the sun letter)']), ('الأَوِّل', ['dropped I'])] whisper=0.024 unheard=[] lively=18.8
+     take 3: bad=5 [('خَرِيطِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('اللِّسَان', ['dropped I']), ('الأَوِّل', ['dropped I']), ('وِالمُرّ', ['U->A (unclear)']), ('الآخِر', ['dropped A*'])] whisper=0.000 unheard=[] lively=24.0
+     take 4: bad=3 [('اللِّسَان', ['dropped I', 'article il- not said (no vowel between the construct t and the sun letter)']), ('الأَوِّل', ['dropped I']), ('وِالمُرّ', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=23.5
+     take 5: bad=3 [('خَرِيطِت', ['construct: final t not said']), ('وِالمُرّ', ['U->A (unclear)']), ('الآخِر', ['dropped A*', 'extra vowel E'])] whisper=0.024 unheard=[] lively=22.3
+     take 6: bad=2 [('الأَوِّل', ['dropped I']), ('الآخِر', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=21.6
+     take 7: bad=4 [('خَرِيطِت', ['I->E']), ('اللِّسَان', ['article il- not said (no vowel between the construct t and the sun letter)']), ('الأَوِّل', ['dropped I']), ('الآخِر', ['dropped A*'])] whisper=0.024 unheard=[] lively=23.9
+     take 8: bad=0 [] whisper=0.024 unheard=[] lively=13.5
+   => BEST bad=0 [] whisper=0.024 (8 takes)
+      say: خَرِيطِت اللِّسَان! الحِلْو في الأول، وِالمُرّ في الآخِر.
+      heard: خريطة اللسان الحلو في الأول والمرو في الآخر
+      phones: x a r iː t ə d ə l l ɪ s ɛ n ɛ l h ɛ l ʊ f ə l aʊ ə l w uː l m oː r ʊ f ə l ɛ ç ə r
+TOTAL dur 45.57 s | lines with vowel issues: 0 | worst whisper 0.158
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35057.96it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27379.44it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | خريطة@0.00 | اللسان!@0.54 | الحلو@1.13 | في@1.63 | الأول،@1.71 | والمر@2.01 | في@2.37 | الآخر.@2.47
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | الخريطة@0.00 | دي@0.72 | غلطة@0.82 | في@1.24 | ترجمة.@1.34
+l2 cut 0.44s flow=tight nbad=1 pauses=0 | سنة@0.00 | ألف@0.41 | وتسعميه@0.73 | وواحد@1.37 | عالم@1.85 | ألماني@2.50 | قال@2.88 | إن@3.02 | في@3.22 | أماكن@3.38 | أحس@3.74 | شوية@4.02 | من@4.36 | أماكن.@4.49
+l3 cut 0.00s flow=edges nbad=0 pauses=1 | وبعدها@0.00 | بأربعين@0.38 | سنة@0.84 | حد@1.18 | فهمها@1.84 | غلط@2.28 | ورسمها@2.60 | خريطة.@3.06
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | والحقيقة@0.00 | إن@0.50 | كل@0.66 | حتة@0.92 | في@1.26 | لسانِك@1.32 | فيها@1.82 | براعم@2.14 | تذوق@2.48 | بتحس@2.98 | بكل@3.50 | الطعوم.@3.90
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | وفي@0.00 | لسانِك@0.46 | آلاف@0.96 | البراعم@1.20 | دي@1.64 | وبتتجدد@1.84 | كل@2.64 | حوالي@2.94 | أسبوعين.@3.50
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.32 | لساني@0.56 | بيرجع@0.88 | لما@1.22 | بيتحرق@1.48 | من@1.90 | الشاي!@2.04
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | وفي@0.00 | طعم@0.32 | خامس@0.62 | اسمه@0.98 | أومامي@1.26 | طعم@1.80 | المرقة@2.18 | والجبنة.@2.58
+l8 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لو@0.26 | حطيت@0.40 | سكر@0.68 | في@1.00 | آخر@1.12 | لساني@1.32 | هحس@1.74 | إنه@2.00 | حلو؟@2.22
+l9 cut 0.07s flow=tight nbad=0 pauses=0 | جربي@0.00 | بنَفْسِك.@0.44
+l10 cut 0.00s flow=tight nbad=1 pauses=0 | حلو!@0.00 | الكتب@0.57 | كدبت@1.01 | عليا!@1.37
+l11 cut 0.00s flow=edges nbad=0 pauses=1 | وجربي@0.00 | حاجة@0.42 | كمان:@0.72 | نشفي@1.06 | لسانِك@1.80 | بمنديل@2.10 | وحطي@2.60 | سكر.@3.08
+l12 cut 0.39s flow=tight nbad=0 pauses=0 | مش@0.00 | هتحسي@0.15 | بالطعم@0.65 | على@1.05 | طول@1.21 | لأن@1.61 | الطعم@2.06 | محتاج@2.44 | ريق@2.84 | يدوب@3.12 | فيه.@3.38
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | الريق@0.00 | طلع@0.54 | له@0.82 | لازمة!@0.96
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13211.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11010.76it/s]
+[2] P/Mohammed: سنة ألف وتسعميه وواحد… عالم ألماني قال إن في أماكن أحس شوية من أماكن.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43866.33it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30648.16it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('قَال', ['MSA q (Egyptian says a glottal stop)']), ('أَحَسّ', ['dropped A'])] whisper=0.021 unheard=[] lively=13.5
+     take 2: bad=2 [('وِوَاحِد', ['dropped A']), ('قَال', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.021 unheard=[] lively=15.2
+     take 3: bad=2 [('وِتُسْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)']), ('أَحَسّ', ['A->I'])] whisper=0.000 unheard=[] lively=12.6
+     take 4: bad=1 [('وِتُسْعُمِيَّة', ['U->W (vowel heard as consonant)', 'extra vowel A'])] whisper=0.042 unheard=[] lively=11.1
+     take 5: bad=1 [('وِتُسْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)'])] whisper=0.021 unheard=[] lively=15.5
+     take 6: bad=1 [('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.80)'])] whisper=0.000 unheard=[] lively=15.0
+     take 7: bad=4 [('سَنِت', ['A->I']), ('أَلْمَانِي', ['A->I']), ('أَمَاكِن', ['I->A (unclear)']), ('أَحَسّ', ['dropped A'])] whisper=0.042 unheard=[] lively=11.7
+     take 8: bad=2 [('وِتُسْعُمِيَّة', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('قَال', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.042 unheard=[] lively=13.9
+   => BEST bad=1 [(2, 'وِتُسْعُمِيَّة', ['U->A (unclear)', 'U->A (unclear)'])] whisper=0.021 (8 takes)  <-- CHECK
+      say: سَنِت أَلْف وتسعمية وواحد، عالم ألماني ءَال إن فِي أماكن أَحَسّ شوية مِن أَمَاكِن.
+      heard: سنة 1901 عالم ألماني قال إن فيه أماكن أحس شوية من أماكن
+      phones: s aɪ n ɪ t ɛ l f uː d a s a m iː ə w ɛ h ɪ d aɪ l ə m ɛ l m eː n iː ɛ l ɪ n f iː ɛ m ɛ k ə n a h a s s a ʃ w eː m ɪ n ɛ m eː k ə n
+[3] P/Mohammed: وبعدها بأربعين سنة… حد فهمها غلط ورسمها خريطة.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+     take 2: bad=3 [('بِأَرْبِعِين', ['I->A (unclear)']), ('حَدّ', ['extra vowel I']), ('فِهِمْهَا', ['dropped I'])] whisper=0.000 unheard=[] lively=12.6
+     take 3: bad=2 [('بِأَرْبِعِين', ['I->A (unclear)', 'dropped I*']), ('خَرِيطَة', ['said light (1.26 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.9

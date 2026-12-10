@@ -35,6 +35,15 @@ LONG_ABS = 1.2
 GEM_MIN = 0.45
 GEM_ABS = 1.0
 HIS_MAX = 4.0
+# Two stops with a sukun between them inside a word (ت+ط, ط+ت, د+ض: بِتْطُول, هَتْطُول, وِتْطُول) share one place
+# of articulation, so the listener writes one t for both and cannot tell «بتطول» (bitṭūl) from «بطول» (biṭūl).
+# Held, the pair is ONE LONG closure (or a released t then ط); said as a single stop the word loses its t
+# (moaz, Dec 10: A04 «وهي بتطول» came out «بطول»). Measured as time like a shadda (both stops' frames together,
+# divided by the line's mean phone): moaz's reading of بِتْطُول 2.06-3.09 (4 tokens, A04:5, B51:1, B51:2);
+# the shipped A04 take he heard as «بطول» 1.25; a single stop is ~1.0-1.3 of the line's mean phone.
+CLUSTER_ABS = 1.6
+# words moaz himself says with the pair merged (his reading measured below CLUSTER_ABS): not judged
+CLUSTER_NATIVE_MERGE = {"هَتْطِير": "moaz A32:2 1.42", "هَتْطِيرِي": "moaz A32:1 0.57"}
 _EM = {}
 
 
@@ -203,6 +212,32 @@ def ratios(path, words_diac, word_times=None):
         elif k == "CC" and n + 1 < len(ms) and ms[n + 1][0] == wi:     # not word-final (often released short)
             out[(wi, ui)] = ("CC", d / rate)
     return out
+
+
+def cluster_units(word):
+    """unit indexes i where units i and i+1 are the SAME consonant written apart (a sukun between them, no shadda):
+    a homorganic pair the phoneme listener hears as one."""
+    us = units(word)
+    return [i for i in range(len(us) - 1) if us[i][1] == "C" and us[i + 1][1] == "C" and us[i][0] == us[i + 1][0]]
+
+
+def clusters(path, words_diac):
+    """homorganic pairs (cluster_units) said as ONE short consonant -> [(word index, word, problem, ratio)]"""
+    want = [(wi, ui) for wi, w in enumerate(words_diac) for ui in cluster_units(w) if w not in CLUSTER_NATIVE_MERGE]
+    if not want:
+        return []
+    ms = measure(path, words_diac)
+    if not ms:
+        return []
+    rate = sum(x[4] for x in ms) / len(ms)
+    dur = {(x[0], x[1]): x[4] for x in ms}
+    bad = []
+    for wi, ui in want:
+        r = (dur.get((wi, ui), 0.0) + dur.get((wi, ui + 1), 0.0)) / rate
+        if r < CLUSTER_ABS:
+            bad.append((wi, words_diac[wi], "two consonants said as one (the t before ط dropped: «بطول» for «بتطول»)",
+                        round(r, 2)))
+    return bad
 
 
 def compare(our_wav, our_words, words_diac, his, his_words=None, gate_long=False):

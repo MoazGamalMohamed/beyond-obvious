@@ -1,48 +1,8 @@
   [FS-F0302] line 4: slip-prone word 'بتتحرك' (failed 89% of 36 takes) - consider rewording
 [FS-F0302] check OK (13 lines)
-  $ fisabil_vo.py FS-F0302 8
-   line 0 E: vowels [[5, 'الأَحْمَر', ['article il- not said (ال dropped)']]] | words 0.069 | lively 21.7 | 2.17s
-   line 1 P: vowels [[2, 'مِش', ['I->U (unclear)']]] | words 0.032 | lively 17.2 | 2.62s
-   line 2 P: vowels OK | words 0.065 | lively 16.3 | 2.59s
-   line 3 E: vowels OK | words 0.0 | lively 18.7 | 2.01s
-   line 4 P: vowels OK | words 0.0 | lively 16.5 | 2.29s
-   line 5 P: vowels [[2, 'قُمَاشَة', ['MSA q (Egyptian says a glottal stop)']], [3, 'زَرْقَا', ['MSA q (Egyptian says a glottal stop)']]] | words 0.041 | lively 14.8 | 4.61s
-   line 6 P: vowels OK | words 0.047 | lively 11.4 | 3.74s
-   line 7 P: vowels [[0, 'وِأَوِّل', ['dropped I']]] | words 0.028 | lively 16.3 | 6.01s
-   line 8 E: vowels OK | words 0.229 | lively 29.4 | 1.96s
-   line 9 P: vowels OK | words 0.0 | lively 15.4 | 4.0s
-   line 10 P: vowels OK | words 0.045 | lively 17.2 | 2.24s
-   line 11 E: vowels OK | words 0.0 | lively 12.0 | 2.4s
-   line 12 P: vowels OK | words 0.143 | lively 16.3 | 1.83s
-[FS-F0302] lines [0, 1, 5, 7, 8] not clean yet -> another round
-  $ fisabil_vo.py FS-F0302 8 0,1,5,7,8
-   line 0 E: vowels [[2, 'بِيِتْجَنِّن', ['dropped I']]] | words 0.0 | lively 20.0 | 2.2s
-   line 1 P: vowels OK | words 0.032 | lively 16.8 | 2.84s
-   line 2 P: vowels OK | words 0.065 | lively 16.3 | 2.59s
-   line 3 E: vowels OK | words 0.0 | lively 18.7 | 2.01s
-   line 4 P: vowels OK | words 0.0 | lively 16.5 | 2.29s
-   line 5 P: vowels [[3, 'زَرْقَا', ['MSA q (Egyptian says a glottal stop)']]] | words 0.041 | lively 12.6 | 4.54s
-   line 6 P: vowels OK | words 0.047 | lively 11.4 | 3.74s
-   line 7 P: vowels OK | words 0.07 | lively 15.0 | 6.14s
-   line 8 E: vowels OK | words 0.038 | lively 21.0 | 1.96s
-   line 9 P: vowels OK | words 0.0 | lively 15.4 | 4.0s
-   line 10 P: vowels OK | words 0.045 | lively 17.2 | 2.24s
-   line 11 E: vowels OK | words 0.0 | lively 12.0 | 2.4s
-   line 12 P: vowels OK | words 0.143 | lively 16.3 | 1.83s
-[FS-F0302] lines [0, 5] not clean yet -> another round
-  $ fisabil_vo.py FS-F0302 8 0,5
-   line 0 E: vowels [[2, 'بِيِتْجَنِّن', ['dropped I']]] | words 0.0 | lively 25.2 | 2.14s
-   line 1 P: vowels OK | words 0.032 | lively 16.8 | 2.84s
-   line 2 P: vowels OK | words 0.065 | lively 16.3 | 2.59s
-   line 3 E: vowels OK | words 0.0 | lively 18.7 | 2.01s
-   line 4 P: vowels OK | words 0.0 | lively 16.5 | 2.29s
-   line 5 P: vowels [[2, 'قُمَاشَة', ['A->I']]] | words 0.02 | lively 16.3 | 4.67s
-   line 6 P: vowels OK | words 0.047 | lively 11.4 | 3.74s
-   line 7 P: vowels OK | words 0.07 | lively 15.0 | 6.14s
-   line 8 E: vowels OK | words 0.038 | lively 21.0 | 1.96s
-   line 9 P: vowels OK | words 0.0 | lively 15.4 | 4.0s
-   line 10 P: vowels OK | words 0.045 | lively 17.2 | 2.24s
-   line 11 E: vowels OK | words 0.0 | lively 12.0 | 2.4s
-   line 12 P: vowels OK | words 0.143 | lively 16.3 | 1.83s
-[FS-F0302] lines [0, 5] not clean yet -> stop
-[FS-F0302] lines [0, 5] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0302 fix
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 57295.17it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 34497.54it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+  $ fs_words.py FS-F0302
+[FS-F0302] voice verified (all lines pass the gate) in 3.1 min

@@ -38,3 +38,117 @@ Traceback (most recent call last):
     ...<4 lines>...
     )
 OSError: Can't load feature extractor for 'microsoft/wavlm-base-plus-sv'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'microsoft/wavlm-base-plus-sv' is the correct path to a directory containing a preprocessor_config.json file
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 40342.24it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11722.58it/s]
+[0] E/Mariam: يعني أنا كنت غلطانة في السبعة؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33723.69it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 33842.47it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.219 unheard=[] lively=23.1
+     take 2: bad=0 [] whisper=0.219 unheard=[] lively=15.5
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=20.2
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=12.2
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: يَعْنِي أَنَا كُنْت غَلْطَانَة فِي السَّبْعَة؟
+      heard: يعني أنا كنت غلطانة في السبعة
+      phones: j a h n i ʔ ɛ n a k u n t ə q ɣ a l t ɔ n ɑ f i s s a b a
+[1] P/Mohammed: كلنا كنا غلطانين… المهم إننا نسأل.
+     take 1: bad=2 [('إِنِّنَا', ['dropped I']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.74)'])] whisper=0.000 unheard=[] lively=15.3
+     take 2: bad=2 [('كُلِّنَا', ['extra vowel A']), ('غَلْطَانِين', ['A->U'])] whisper=0.000 unheard=[] lively=14.1
+     take 3: bad=2 [('المُهِمّ', ['I->U (unclear)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('إِنِّنَا', ['dropped I'])] whisper=0.000 unheard=[] lively=15.3
+     take 4: bad=1 [('غَلْطَانِين', ['A->U'])] whisper=0.000 unheard=[] lively=13.8
+     take 5: bad=2 [('إِنِّنَا', ['dropped I']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.68 vs 0.72)'])] whisper=0.000 unheard=[] lively=14.4
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=14.4
+     take 7: bad=1 [('voice', ['third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.76)'])] whisper=0.000 unheard=[] lively=14.2
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: كُلِّنَا كنا غلطانين، المهم إِنِّنَا نِسْأَل.
+      heard: كلنا كنا غلطانين المهم اننا نسأل
+      phones: k u l i n a k u n n a q a l t̪ n iː ʔ i l m u h i m m ʔ i n i n a n i s ʔ a l
+[2] P/Mohammed: وكل ما نسأل… نكتشف إن الحقيقة أغرب من الخرافة.
+     take 1: bad=2 [('الحَقِيقَة', ['extra vowel A']), ('الخُرَافَة', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=19.9
+     take 2: bad=2 [('أَغْرَب', ['dropped A*']), ('الخُرَافَة', ['dropped U'])] whisper=0.000 unheard=[] lively=16.8
+     take 3: bad=2 [('الحَقِيقَة', ['extra vowel A']), ('الخُرَافَة', ['dropped U'])] whisper=0.000 unheard=[] lively=16.0
+     take 4: bad=2 [('مِن', ['I->U (unclear)']), ('الخُرَافَة', ['dropped U'])] whisper=0.000 unheard=[] lively=16.2
+     take 5: bad=3 [('الحَقِيقَة', ['article l not said (ال dropped)']), ('أَغْرَب', ['interdental th/dh (not Egyptian)']), ('الخُرَافَة', ['dropped U'])] whisper=0.000 unheard=[] lively=30.3
+     take 6: bad=2 [('وِكُلّ', ['extra vowel U']), ('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=29.6
+     take 7: bad=3 [('الحَقِيقَة', ['extra vowel A']), ('أَغْرَب', ['interdental th/dh (not Egyptian)']), ('الخُرَافَة', ['dropped U'])] whisper=0.000 unheard=[] lively=28.4
+     take 8: bad=2 [('نِسْأَل', ['extra vowel I']), ('الحَقِيقَة', ['extra vowel A'])] whisper=0.000 unheard=[] lively=31.6
+   => BEST bad=2 [(2, 'نِسْأَل', ['extra vowel I']), (5, 'الحَقِيقَة', ['extra vowel A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وكل ما نِسْأَل، نِكْتِشِف إن الحقيقة أَغْرَب مِن الخُرَافَة.
+      heard: وكل ما نسأل نكتشف إن الحقيقة أغرب من الخرافة
+      phones: w a k u l l e m e n i s i s a l n i k t e ʃ e f e n n e a l ħ a iː ʔ a a z r o b m i n i l x u r o f
+[3] E/Mariam: خلاص… أنا هروح أقول للسمكة الدهبي إنها شاطرة!
+     take 1: bad=1 [('لِلسَّمَكَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)'])] whisper=0.024 unheard=[] lively=19.8
+     take 2: bad=0 [] whisper=0.221 unheard=['خلاص'] lively=23.5
+     take 3: bad=2 [('هَرُوح', ['dropped A*', 'dropped U']), ('شَاطْرَة', ['dropped A*'])] whisper=0.024 unheard=[] lively=14.7
+     take 4: bad=2 [('الدَّهَبِي', ['dropped A', 'dropped A']), ('voice', ["voice drift 0.21-0.39 s at 114 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.295 unheard=['خلاص'] lively=18.3
+     take 5: bad=3 [('هَرُوح', ['dropped U']), ('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I'])] whisper=0.049 unheard=[] lively=11.8
+     take 6: bad=4 [('هَرُوح', ['dropped A*']), ('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I']), ('شَاطْرَة', ['dropped A*'])] whisper=0.210 unheard=['شاطره'] lively=15.3
+     take 7: bad=2 [('لِلسَّمَكَة', ['extra vowel A']), ('الدَّهَبِي', ['dropped A', 'dropped A'])] whisper=0.049 unheard=[] lively=15.1
+     take 8: bad=4 [('لِلسَّمَكَة', ['I->A (unclear)', 'dropped A']), ('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.81)'])] whisper=0.122 unheard=[] lively=11.9
+   => BEST bad=0 [] whisper=0.221 (8 takes)  <-- CHECK
+      say: خَلَاص، أَنَا هَرُوح أَقُول للسمكة الدَّهَبِي إِنَّهَا شَاطْرَة!
+      heard: أنا هروح أقول السمكة الدهبي إنها شطرة
+      phones: f a l u s ʔ a n a h a r u ħ a uː l i s s a m a k a d a h a b i ʔ i n n a h a ʃ a t ɹ a
+TOTAL dur 11.64 s | lines with vowel issues: 1 | worst whisper 0.221
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12804.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11495.67it/s]
+[2] P/Mohammed: وكل ما نسأل… نكتشف إن الحقيقة أغرب من الخرافة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41925.24it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22583.34it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الخُرَافَة', ['dropped U'])] whisper=0.000 unheard=[] lively=15.5
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.3
+     take 3: bad=2 [('الخُرَافَة', ['dropped U']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.87)'])] whisper=0.000 unheard=[] lively=21.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=17.3
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: وِكُلّ مَا نِسْأَل، نِكْتِشِف إِنّ الحَقِيقَة أَغْرَب مِن الخُرَافَة.
+      heard: وكل ما نسأل نكتشف إن الحقيقة أغرب من الخرافة
+      phones: w u k u l l u m a n i s e l n i k t i ʃ i f i n n a l h a q iː q a a ɣ r o b m i n a l x u r o f
+[3] E/Mariam: خلاص… أنا هروح أقول للسمكة الدهبي إنها شاطرة!
+     take 1: bad=1 [('هَرُوح', ['dropped U'])] whisper=0.024 unheard=[] lively=12.6
+     take 2: bad=4 [('هَرُوح', ['dropped A*', 'dropped U']), ('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I']), ('شَاطْرَة', ['dropped A*'])] whisper=0.049 unheard=[] lively=12.1
+     take 3: bad=4 [('أَقُول', ['dropped A*']), ('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I']), ('voice', ["voice drift 0.21-0.37 s at 99 Hz = 0.48x Mariam's normal pitch (sounds like another, deeper speaker)"])] whisper=0.295 unheard=['خلاص'] lively=20.7
+     take 4: bad=3 [('هَرُوح', ['dropped A*']), ('إِنَّهَا', ['dropped I']), ('شَاطْرَة', ['dropped A*'])] whisper=0.024 unheard=[] lively=13.1
+     take 5: bad=3 [('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I']), ('شَاطْرَة', ['dropped A*'])] whisper=0.049 unheard=[] lively=13.9
+     take 6: bad=1 [('الدَّهَبِي', ['dropped A'])] whisper=0.049 unheard=[] lively=19.7
+     take 7: bad=3 [('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I']), ('شَاطْرَة', ['dropped A*'])] whisper=0.049 unheard=[] lively=15.3
+     take 8: bad=2 [('هَرُوح', ['dropped A*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.92)'])] whisper=0.210 unheard=['خلاص'] lively=23.6
+   => BEST bad=1 [(5, 'الدَّهَبِي', ['dropped A'])] whisper=0.049 (8 takes)  <-- CHECK
+      say: خَلَاص، أنا هَرُوح أَقُول لِلسَّمَكَة الدهبي إِنَّهَا شاطرة!
+      heard: خلاص أنا هروح أقول للسمكة الدهب إنها شطرة
+      phones: χ a l uː s ʔ a n a h ɑ r uː ħ a ʔ u l l i s s a m a k a d a h b ʔ i n a ʃ a t r a
+TOTAL dur 11.59 s | lines with vowel issues: 1 | worst whisper 0.049
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12004.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6888.27it/s]
+[3] E/Mariam: خلاص… أنا هروح أقول للسمكة الدهبي إنها شاطرة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47320.12it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 47369.12it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['I->A (unclear)', 'dropped A'])] whisper=0.049 unheard=[] lively=11.3
+     take 2: bad=3 [('هَرُوح', ['dropped A*']), ('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I'])] whisper=0.024 unheard=[] lively=19.3
+     take 3: bad=4 [('هَرُوح', ['dropped U']), ('أَقُول', ['dropped A*']), ('الدَّهَبِي', ['dropped A']), ('إِنَّهَا', ['dropped I'])] whisper=0.210 unheard=['شاطره'] lively=18.8
+     take 4: bad=0 [] whisper=0.024 unheard=[] lively=14.5
+     take 5: bad=5 [('خَلَاص', ['dropped A*']), ('هَرُوح', ['dropped U']), ('الدَّهَبِي', ['dropped A']), ('شَاطْرَة', ['dropped A*']), ('voice', ["voice drift 0.21-0.40 s at 106 Hz = 0.52x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.69 vs 0.71)'])] whisper=0.210 unheard=['خلاص'] lively=27.2
+     take 6: bad=1 [('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.83)'])] whisper=0.024 unheard=[] lively=14.6
+     take 7: bad=0 [] whisper=0.049 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.024 (7 takes)
+      say: خَلَاص، أَنَا هروح أَقُول للسمكة الدهبي إِنَّهَا شاطرة!
+      heard: خلاص أنا هروح أقول للسمكة الدهبي إنها شطرة
+      phones: x a l ɑ s ʔ a n h a r uː ħ a ʔ u l l i s a m a k a d a h a b i ʔ i n n a h a ʃ a t r a
+TOTAL dur 11.63 s | lines with vowel issues: 0 | worst whisper 0.024
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29512.84it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 31025.72it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | أنا@0.37 | كنت@0.53 | غلطانة@0.83 | في@1.27 | السبعة؟@1.35
+l1 cut 0.03s flow=tight nbad=0 pauses=0 | كلنا@0.00 | كنا@0.30 | غلطانين@0.52 | المهم@1.04 | إننا@1.57 | نسأل.@1.97
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | وكل@0.00 | ما@0.34 | نسأل@0.50 | نكتشف@0.92 | إن@1.54 | الحقيقة@1.74 | أغرب@2.32 | من@2.68 | الخرافة.@2.84
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | خلاص@0.00 | أنا@0.48 | هروح@0.80 | أقول@1.10 | للسمكة@1.28 | الدهبي@1.78 | إنها@2.12 | شاطرة!@2.42

@@ -198,3 +198,129 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
      take 4: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->A (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=17.9
      take 5: bad=2 [('الأُخْطُبُوط', ['U->A (unclear)']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said'])] whisper=0.302 unheard=['ازرا'] lively=20.6
      take 6: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.030 unheard=[] lively=15.2
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5037.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 460/527 [00:00<00:00, 4598.37it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4638.10it/s]
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23890.18it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 13498.09it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.84)'])] whisper=0.302 unheard=['ازرا'] lively=22.7
+     take 2: bad=4 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*', 'extra vowel e', 'extra vowel e where the script has a sukun']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.227 unheard=['ازرا'] lively=28.0
+     take 3: bad=5 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)']), ('voice', ["voice drift 0.43-1.16 s at 141 Hz = 0.69x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.48 vs 0.90)'])] whisper=0.332 unheard=['ازرا'] lively=27.9
+     take 4: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.196 unheard=[] lively=13.2
+     take 5: bad=4 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->I (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.93)'])] whisper=0.210 unheard=['ازرا'] lively=17.9
+     take 6: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->A (unclear)'])] whisper=0.257 unheard=['ازرا'] lively=15.5
+     take 7: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.91)'])] whisper=0.332 unheard=['ازرا', 'عيله'] lively=21.2
+     take 8: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Karim (the other sex) more than Mariam (0.68 vs 0.90)'])] whisper=0.332 unheard=['ازرا'] lively=21.0
+   => BEST bad=3 [(0, 'الأُخْطُبُوط', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), (2, 'أَزْرَق', ['dropped A*']), (5, 'عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.196 (8 takes)  <-- CHECK
+      say: الأُخْطُبُوط دَمُّه أَزْرَأ؟ دَه مِن عيلت مُلُوك!
+      heard: اختبوت دمه أزرق ده من عيلة ملوك
+      phones: u x t u b u d a m u h ʔ a z ɹ d aː m i n a t m u l uː k
+TOTAL dur 32.99 s | lines with vowel issues: 1 | worst whisper 0.196
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5148.24it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5286.24it/s]
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13346.33it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17629.53it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)', 'article l not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.82 vs 0.92)'])] whisper=0.453 unheard=['ازرا'] lively=20.2
+     take 2: bad=2 [('الأُخْطُبُوط', ['U->A (unclear)']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.210 unheard=['ازرا'] lively=18.6
+     take 3: bad=3 [('الأُخْطُبُوط', ['U->W (vowel heard as consonant)', 'article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.86)'])] whisper=0.332 unheard=['ازرا'] lively=24.0
+     take 4: bad=2 [('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.82)'])] whisper=0.227 unheard=['ازرا'] lively=19.9
+     take 5: bad=5 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->e (unclear)'])] whisper=0.030 unheard=[] lively=24.6
+     take 6: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said'])] whisper=0.210 unheard=['ازرا'] lively=14.4
+     take 7: bad=4 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.83)'])] whisper=0.210 unheard=['ازرا'] lively=22.8
+     take 8: bad=5 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*', 'dropped A*']), ('عِيلِت', ['dropped I*']), ('مُلُوك', ['U->A (unclear)']), ('voice', ["voice drift 0.50-1.04 s at 138 Hz = 0.68x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Karim (the other sex) more than Mariam (0.54 vs 0.79)'])] whisper=0.091 unheard=[] lively=27.8
+   => BEST bad=2 [(0, 'الأُخْطُبُوط', ['U->A (unclear)']), (5, 'عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: الأخطبوط دَمُّه أزرق؟ دَه مِن عيلت مُلُوك!
+      heard: الأخطبوط ده مؤزرق ده من عيلة ملوك
+      phones: e l a x t u b u d d a m m u ʔ a z r a d a m i n aː l t m u l uː k
+TOTAL dur 33.09 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5362.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 427/527 [00:00<00:00, 4269.76it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5064.73it/s]
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14011.08it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26231.04it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('الأُخْطُبُوط', ['U->W (vowel heard as consonant)', 'article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('voice', ["voice drift 0.17-1.00 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.53 vs 0.88)'])] whisper=0.227 unheard=['ازرا'] lively=24.2
+     take 2: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)']), ('دَمُّه', ['dropped A']), ('عِيلِت', ['I->A (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=20.9
+     take 3: bad=5 [('الأُخْطُبُوط', ['U->A (unclear)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.80)'])] whisper=0.302 unheard=['ازرا'] lively=23.4
+     take 4: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.302 unheard=['ازرا', 'عيله'] lively=15.8
+     take 5: bad=5 [('الأُخْطُبُوط', ['U->W (vowel heard as consonant)', 'article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*', 'dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.82)'])] whisper=0.257 unheard=['ازرا'] lively=19.8
+     take 6: bad=2 [('مِن', ['I->A (unclear)']), ('عِيلِت', ['dropped I*', 'construct: final t not said'])] whisper=0.227 unheard=['ازرا'] lively=19.4
+     take 7: bad=3 [('دَه', ['dropped A']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.81 vs 0.93)'])] whisper=0.210 unheard=['ازرا'] lively=19.3
+     take 8: bad=2 [('الأُخْطُبُوط', ['U->A (unclear)']), ('عِيلِت', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=24.4
+   => BEST bad=2 [(0, 'الأُخْطُبُوط', ['U->A (unclear)']), (5, 'عِيلِت', ['I->A (unclear)'])] whisper=0.152 (8 takes)  <-- CHECK
+      say: الأخطبوط دمه أَزْرَق؟ ده من عِيلِت مُلُوك!
+      heard: الأخطبوط ده مؤزة زرق ده من عيلة ملوك
+      phones: e l a x t u b u t a m u ʔ a z a z r a d e m e n aː l i t m u l uː k
+TOTAL dur 33.06 s | lines with vowel issues: 1 | worst whisper 0.152
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9048.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7658.93it/s]
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39154.22it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26906.02it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.73 vs 0.81)'])] whisper=0.210 unheard=['ازرا'] lively=16.6
+     take 2: bad=2 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)'])] whisper=0.302 unheard=['ازرا', 'عيله'] lively=18.2
+     take 3: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*', 'dropped A*']), ('عِيلِت', ['construct: final t not said', 'extra vowel A']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.92)'])] whisper=0.257 unheard=['ازرا'] lively=11.4
+     take 4: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Karim (the other sex) more than Mariam (0.73 vs 0.79)'])] whisper=0.332 unheard=['ازرا'] lively=24.0
+     take 5: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said'])] whisper=0.210 unheard=['ازرا'] lively=14.8
+     take 6: bad=4 [('الأُخْطُبُوط', ['U->A (unclear)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.90)'])] whisper=0.210 unheard=['ازرا'] lively=17.5
+     take 7: bad=6 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*', 'dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('مُلُوك', ['U->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.96)'])] whisper=0.152 unheard=[] lively=18.3
+     take 8: bad=3 [('عِيلِت', ['dropped I*']), ('مُلُوك', ['U->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.90)'])] whisper=0.210 unheard=['ازرا'] lively=22.2
+   => BEST bad=2 [(0, 'الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), (5, 'عِيلِت', ['I->A (unclear)'])] whisper=0.302 (8 takes)  <-- CHECK
+      say: الأخطبوط دَمُّه أزرق؟ دَه مِن عِيلِت مُلُوك!
+      heard: الأخطبوط ده مؤزرق ده من علية ملوك
+      phones: l a x t u d u d a m u ʔ a z r a d a m i n aː l i t m u l uː k
+TOTAL dur 33.09 s | lines with vowel issues: 1 | worst whisper 0.302
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7939.96it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7331.80it/s]
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38859.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 38875.39it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=5 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)']), ('voice', ["third voice at 0.50 s: not Mariam's voice (0.55 to the locked print)"])] whisper=0.210 unheard=['ازرا'] lively=19.4
+     take 2: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['dropped I*', 'dropped I*'])] whisper=0.210 unheard=['ازرا'] lively=17.8
+     take 3: bad=5 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*', 'dropped A*']), ('مِن', ['dropped I']), ('مُلُوك', ['U->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.47 vs 0.86)'])] whisper=0.227 unheard=[] lively=35.0
+     take 4: bad=5 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.61 vs 0.91)'])] whisper=0.136 unheard=[] lively=27.6
+     take 5: bad=4 [('أَزْرَق', ['MSA q (Egyptian says a glottal stop)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->A (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=18.8
+     take 6: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['dropped I*', 'dropped I*']), ('voice', ['third voice at 0.25 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.81)'])] whisper=0.210 unheard=['ازرا'] lively=22.2
+     take 7: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.332 unheard=['ازرا', 'عيله'] lively=12.9
+     take 8: bad=5 [('الأُخْطُبُوط', ['U->A (unclear)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.80 vs 0.94)'])] whisper=0.210 unheard=['ازرا'] lively=18.4
+   => BEST bad=3 [(0, 'الأُخْطُبُوط', ['U->A (unclear)']), (2, 'أَزْرَق', ['dropped A*']), (5, 'عِيلِت', ['dropped I*', 'dropped I*'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: الأخطبوط دَمُّه أزرق؟ دَه من عيلت مُلُوك!
+      heard: الأخطبوط ده مؤزرق ده من عائلة ملوك
+      phones: e l a x t b u d a m u ʔ a z r d a m i n l t m u l uː
+TOTAL dur 32.91 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9127.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7487.93it/s]
+[10] E/Mariam: الأخطبوط دمه أزرق؟! ده من عيلة ملوك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39352.63it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23883.82it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.72 vs 0.84)'])] whisper=0.210 unheard=['ازرا'] lively=22.2
+     take 2: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.47 vs 0.90)'])] whisper=0.210 unheard=['ازرا'] lively=13.7
+     take 3: bad=5 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)']), ('مُلُوك', ['U->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.96)'])] whisper=0.227 unheard=['دمه', 'ازرا'] lively=21.7
+     take 4: bad=3 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('عِيلِت', ['dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.91)'])] whisper=0.332 unheard=['ازرا'] lively=18.0
+     take 5: bad=3 [('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.81 vs 0.93)'])] whisper=0.210 unheard=['ازرا'] lively=29.0
+     take 6: bad=4 [('الأُخْطُبُوط', ['U->A (unclear)']), ('أَزْرَق', ['dropped A*']), ('عِيلِت', ['I->A (unclear)', 'construct: final t not said']), ('مُلُوك', ['U->E (unclear)'])] whisper=0.210 unheard=['ازرا'] lively=18.1
+     take 7: bad=4 [('الأُخْطُبُوط', ['article il- not said (ال dropped)']), ('أَزْرَق', ['dropped A*']), ('مِن', ['dropped I']), ('عِيلِت', ['I->A (unclear)', 'dropped I*'])] whisper=0.136 unheard=[] lively=27.8
+     take 8: bad=3 [('الأُخْطُبُوط', ['U->A (unclear)', 'article il- not said (ال dropped)']), ('عِيلِت', ['I->A (unclear)', 'dropped I*']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.76 vs 0.91)'])] whisper=0.392 unheard=['ازرا'] lively=18.3
+   => BEST bad=3 [(0, 'الأُخْطُبُوط', ['U->A (unclear)']), (5, 'عِيلِت', ['I->A (unclear)', 'dropped I*']), (-1, 'voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.47 vs 0.90)'])] whisper=0.21 (8 takes)  <-- CHECK
+      say: الأخطبوط دَمُّه أزرق؟ دَه مِن عيلت مُلُوك!
+      heard: الأخطبوط ده مؤزرة ده من عيلة ملوك
+      phones: e l a x t o b u d d a m m u ʔ a z r a d a m e n a l t m u l uː k
+TOTAL dur 33.09 s | lines with vowel issues: 1 | worst whisper 0.21

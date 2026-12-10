@@ -300,4 +300,42 @@ ERRORS = [
      "shorter, words from moaz's reading: «لأ… شوية مَيَّة بس بتمسك الرمل في بعضه.», «وكتير… وكان فيه دكتور للعمال.», "
      "«وفي الفيضان… كانوا شغالين في الهرم.»",
      "films/FS_F01 (c4, c6)"),
+    ("2026-12-10", "«وهي بتطول» (A04) came out «بطول»: the t before ط dropped. The phoneme listener writes one t for "
+     "ت+ط, so a dropped t looks like a heard one, and the shadda timing only measured written shaddas",
+     "eg_timing.clusters: a sukun pair of the same consonant (بِتْطُول, هَتْطُول, وِتْطُول) must be held as one long "
+     "closure (>= 1.6 x the line's mean phone; moaz's reading 2.1-3.1, the take he heard 1.25); held-t spellings "
+     "بِتِّطُول / بِتِطُول offered to the voice. Same measure flagged A07 «هتطول» (0.99) and «وتطول», B51 «بتطول» (1.52): re-voiced",
+     "eg_timing.clusters, fisabil_tts.full_check, eg_lexicon.ALTS; and the listener must WRITE the t: "
+     "fisabil_tts.unheard fails a ت+ط word that Whisper hears without it («بطول», «هطول», «بالطول»; it writes the t "
+     "on all of moaz's readings except his own merged «هتطير»). Same rule caught A33 L0 «تطلع» heard «اطلع»"),
+    ("2026-12-10", "«وعدّيتني» (B05) said with a doubled d and a long ii; moaz says «وعدتني» (wʕadetni: 'you passed it to "
+     "me', the contagious Form I like مُعْدِي, no shadda, short e). His reading measured short on both (d 0.43, ii 0.43), but length "
+     "from his reading is too noisy to gate (forced alignment)",
+     "script and sticker «وعدتني», LEX وِعَدِتْنِي (source moaz)", "eps/FS_B05.py, eg_lexicon.LEX"),
+    ("2026-12-10", "A07 L1 «هتطول»: in 3 rounds the voice either dropped the t («هطول») or put a vowel in the t+ط pair",
+     "line reworded from moaz's own words: «قبل ما تدخل… جسمك بيطول زي المكرونة.» (بيطول has no t+ط pair)",
+     "eps/FS_A07.py"),
+    ("2026-12-10", "F01 c2: «طب ده سهل… قطعوه وزقوه شوية!» (وزقوه with MSA q in 3 rounds) and «ولحد النهارده في أسوان… "
+     "مسلة ناقصة لسه نايمة في المحجر.» (failed on a different word each round: too long)",
+     "shorter, words from moaz's reading: «ده سهل… قطعوه وجابوه!», «وفي أسوان… لسه فيه مسلة نايمة في المحجر.»",
+     "films/FS_F01 (c2)"),
+    ("2026-12-10", "F02 c2 L4/L10/L12 failed on a different word each round (too long: متصحيش light, أغلبهم, الإصلاح)",
+     "shorter, words from moaz's reading: «وكليتِك بتقلل البول بالليل… عشان متصحيش.», «العيال بيكبروا وهما نايمين… "
+     "والكبار بيصلحوا عضلاتهم.», «لأ… بس لو منمتيش كويس، ده كله مش هيكمل.»", "films/FS_F02 (c2)"),
+    ("2026-12-10", "A04 L5 «وهي بتطول» (moaz: said «بطول»): with the t+ط checks on, the voice could not hold the t "
+     "reliably (A07 «هتطول» failed 3 rounds the same way); A04 airs the same day",
+     "line shortened to moaz's own words: «بنَفْس سرعة ضوافرك!» (the next line «طب القمر بيهرب من ضوافري؟!» carries it)",
+     "eps/FS_A04.py"),
+    ("2026-12-10", "F03 c1 L0 «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!»: على dropped its a, and Mariam slid into "
+     "Ramy on the opening word", "«السمكة الدهبي بتنسى بسرعة… صح؟» (moaz's words, no opening exclamation)",
+     "films/FS_F03 (c1)"),
+    ("2026-12-10", "A07 L2 «… أكتر من راسك بكتير… وتطول وتطول!»: راسك lost its a / -ak in 3 rounds; وتطول has the t+ط pair",
+     "shorter, moaz's words: «الجاذبية بتشد رجليك أكتر من الراس بكتير!» (L1 already says the body stretches)",
+     "eps/FS_A07.py"),
+    ("2026-12-10", "F01 c2 «يا سلام! أمال راح فين؟» (Mariam): extra vowel in سلام on the shipped audio, 3 rounds",
+     "«أمال الحجر ده راح فين؟» (no opening exclamation; moaz's words)", "films/FS_F01 (c2)"),
+    ("2026-12-10", "F02 c2/c5/c6/c7 and F03 c0/c3/c4/c5: lines that failed 3 rounds (العيال, عينِك, المنطق, قادرة, مبنامش, "
+     "مصدقة, الأخطبوط/عيلة ملوك, خريطة اللسان, براعم تذوق, مَيَّة in construct/long lines)",
+     "shortened with moaz's words (17 lines); construct «ربع مَيَّة جسمه» -> «ربع المَيَّة اللي في جسمه»",
+     "films/FS_F02, films/FS_F03"),
 ]

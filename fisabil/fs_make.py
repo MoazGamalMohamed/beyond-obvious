@@ -185,7 +185,8 @@ def rescore(code):
         _t, tg, cons, brk = FT.line_targets(m["text"])
         st = FT.strict_set(toks) | FT.hard_set(toks)
         nb, rep = check_line(tg, m["phones"], st, FT.hard_set(toks), cons, brk)
-        if FT.heavy_words(m["text"]):            # heavy letters (eg_emph) need the audio of the take itself
+        import eg_timing as TM                   # heavy letters (eg_emph) and t+ط pairs (eg_timing.clusters)
+        if FT.heavy_words(m["text"]) or any(TM.cluster_units(w) for w in tg):   # need the take's own audio
             raw = m.get("raw_wav", m["wav"])
             raw = raw if os.path.exists(raw) else os.path.join(HERE, "vo", os.path.basename(raw))
             if os.path.exists(raw):

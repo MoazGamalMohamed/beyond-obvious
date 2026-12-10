@@ -2,49 +2,19 @@
   [FS-F0306] line 7: slip-prone word 'أبعد' (failed 67% of 12 takes) - consider rewording
   [FS-F0306] line 8: slip-prone word 'عليه' (failed 90% of 48 takes) - consider rewording
 [FS-F0306] check OK (12 lines)
-  $ fisabil_vo.py FS-F0306 8
-weights: 100%|██████████| 313/313 [00:00<00:00, 10370.05it/s]
-
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7464.71it/s]
-[0] E/Mariam: طب دي أكيدة: سور الصين بيبان من القمر!
-
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42156.81it/s]
-Traceback (most recent call last):
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_vo.py", line 53, in <module>
-    r = FT.synth_best(tts, wm, text, spk, params, out, n=N, log=lambda s: print(s, flush=True), ref=ref,
-                      min_pass=int(os.environ.get(f"FS_MINPASS_{who}", os.environ.get("FS_MINPASS", "2"))))
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_tts.py", line 432, in synth_best
-    nbad, rep, ph = full_check(p, targets, strict, hard_set(toks), cons, breaks, speaker)
-                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/fisabil_tts.py", line 79, in full_check
-    drift = VID.check(wav, voice)
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voiceid.py", line 71, in check
-    bad += eg_voicelock.check(wav, voice)
-           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 182, in check
-    for t, o, x, xn, s, sn in measure(wav, voice):
-                              ~~~~~~~^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 161, in measure
-    S = _embed([s for _, s in W]) @ P.T
-        ~~~~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 96, in _embed
-    M = _model()
-  File "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/eg_voicelock.py", line 67, in _model
-    _M["fe"] = AutoFeatureExtractor.from_pretrained(MODEL)
-               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/transformers/models/auto/feature_extraction_auto.py", line 365, in from_pretrained
-    config_dict, _ = FeatureExtractionMixin.get_feature_extractor_dict(
-                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        pretrained_model_name_or_path, **hub_kwargs
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/transformers/feature_extraction_utils.py", line 545, in get_feature_extractor_dict
-    raise OSError(
-    ...<4 lines>...
-    )
-OSError: Can't load feature extractor for 'microsoft/wavlm-base-plus-sv'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'microsoft/wavlm-base-plus-sv' is the correct path to a directory containing a preprocessor_config.json file
-
-step failed (fisabil_vo.py FS-F0306), see /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-F0306.log
+[FS-F0306] re-voicing only lines [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  $ fisabil_vo.py FS-F0306 8 0,1,2,3,4,5,6,7,8,9,10,11
+   line 0 E: vowels [[4, 'الصِّين', ['article il- not said (ال dropped)']], [7, 'القَمَر', ['MSA q (Egyptian says a glottal stop)']]] | words 0.139 | lively 19.4 | 2.41s
+   line 1 P: vowels OK | words 0.0 | lively 16.0 | 1.96s
+   line 2 P: vowels OK | words 0.0 | lively 13.3 | 3.3s
+   line 3 E: vowels [[3, 'القَرِيب', ['MSA q (Egyptian says a glottal stop)', 'I->J (vowel heard as consonant)', 'article l not said (ال dropped)']]] | words 0.261 | lively 21.2 | 1.84s
+   line 4 P: vowels OK | words 0.094 | lively 12.7 | 2.84s
+   line 5 P: vowels [[0, 'السُّور', ['article il- not said (ال dropped)']]] | words 0.035 | lively 17.0 | 4.71s
+   line 6 P: vowels OK | words 0.0 | lively 12.1 | 3.97s
+   line 7 E: vowels OK | words 0.0 | lively 18.4 | 2.43s
+   line 8 P: vowels [[8, 'وِمَلَقَاهُوش', ['dropped A*']]] | words 0.21 | lively 34.9 | 3.82s
+   line 9 E: vowels OK | words 0.065 | lively 10.7 | 2.32s
+   line 10 P: vowels OK | words 0.0 | lively 10.2 | 3.55s
+   line 11 P: vowels [[4, 'صَوَّرُوا', ['dropped U']]] | words 0.035 | lively 16.4 | 5.19s
+[FS-F0306] lines [0, 3, 5, 8, 11] not clean yet -> another round
+  $ fisabil_vo.py FS-F0306 8 0,3,5,8,11

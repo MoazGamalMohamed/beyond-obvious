@@ -4,19 +4,9 @@
   [FS-F0305] line 8: slip-prone word 'أقل' (failed 82% of 120 takes) - consider rewording
   [FS-F0305] line 10: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
 [FS-F0305] check OK (13 lines)
-  $ fisabil_vo.py FS-F0305 8
-   line 0 E: vowels [[0, 'الجَمَل', ['A->U']], [1, 'بِيْخَزِّن', ['dropped A*', 'dropped I', 'shadda not held (doubled consonant said single) (0.62 vs moaz 1.44)']]] | words 0.0 | lively 20.7 | 2.04s
-   line 1 P: vowels OK | words 0.048 | lively 15.3 | 2.1s
-   line 2 P: vowels OK | words 0.042 | lively 13.8 | 3.41s
-   line 3 P: vowels OK | words 0.107 | lively 20.6 | 2.48s
-   line 4 E: vowels OK | words 0.0 | lively 24.2 | 1.93s
-   line 5 P: vowels [[1, 'بِيْحَافِظ', ['said light (1.83 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 14.4 | 2.34s
-   line 6 P: vowels [[1, 'يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']], [10, 'دَقَايِق', ['MSA q (Egyptian says a glottal stop)', 'I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 13.0 | 4.34s
-   line 7 P: vowels [[5, 'مَيِّت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'construct: final t not said']]] | words 0.0 | lively 15.2 | 3.85s
-   line 8 P: vowels [[2, 'خِسِر', ['I->A (unclear)', 'I->A (unclear)']], [3, 'أَقَلّ', ['MSA q (Egyptian says a glottal stop)']]] | words 0.023 | lively 23.9 | 3.58s
-   line 9 P: vowels [[0, 'وِكُوَر', ['dropped A*']]] | words 0.101 | lively 16.3 | 4.68s
-   line 10 P: vowels [[5, 'المَيَّة', ['said light (1.01 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.047 | lively 12.8 | 3.85s
-   line 11 E: vowels OK | words 0.0 | lively 17.7 | 1.69s
-   line 12 E: vowels OK | words 0.036 | lively 15.0 | 2.16s
-[FS-F0305] lines [0, 5, 6, 7, 8, 9, 10] not clean yet -> another round
-  $ fisabil_vo.py FS-F0305 8 0,5,6,7,8,9,10
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37462.55it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 50453.80it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS-F0305] re-voicing only lines [0, 5, 6, 7, 10]
+  $ fisabil_vo.py FS-F0305 8 0,5,6,7,10

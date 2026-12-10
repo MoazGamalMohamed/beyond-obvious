@@ -982,3 +982,291 @@ l5 cut 0.00s flow=live nbad=0 pauses=0 | بنَفْس@0.00 | سرعة@0.39 | ض�
 l6 cut 0.00s flow=live nbad=0 pauses=0 | طب@0.00 | القمر@0.18 | بيهرب@0.54 | من@0.98 | ضوافري؟!@1.14
 [FS/FS-A04] 20.42s 1225 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/FS-A04.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4584.07it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 432/527 [00:00<00:00, 4307.29it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4633.39it/s]
+[5] P/Mohammed: بنَفْس سرعة ضوافرك وهي بتطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19632.01it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11137.69it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['extra vowel O where the script has a sukun']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=15.3
+     take 2: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.077 unheard=[] lively=12.9
+     take 3: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.267 unheard=[] lively=14.7
+     take 4: bad=1 [('سُرْعِت', ['extra vowel A', 'extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.2
+     take 5: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*'])] whisper=0.190 unheard=[] lively=12.5
+     take 6: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.306 unheard=[] lively=10.8
+     take 7: bad=1 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.152 unheard=[] lively=13.3
+     take 8: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.267 unheard=[] lively=13.7
+   => BEST bad=1 [(1, 'سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.152 (8 takes)  <-- CHECK
+      say: بنفس سرعت ضوافرك وِهِيَّ بِتْطُول!
+      heard: بنفس سرعة ضوافرك وهي بالطول
+      phones: b e n a f s e s oː r aː d aʊ ɔ f r a k u h e a d o t uː l
+TOTAL dur 17.62 s | lines with vowel issues: 1 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5221.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 398/527 [00:00<00:00, 3979.09it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4994.65it/s]
+[5] P/Mohammed: بنَفْس سرعة ضوافرك وهي بتطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21770.45it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19639.57it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('سُرْعِت', ['extra vowel A']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=14.6
+     take 2: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.038 unheard=[] lively=13.4
+     take 3: bad=1 [('سُرْعِت', ['extra vowel A'])] whisper=0.152 unheard=[] lively=12.7
+     take 4: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=15.9
+     take 5: bad=1 [('بِتْطُول', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=13.1
+     take 6: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.229 unheard=[] lively=12.9
+     take 7: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=13.7
+     take 8: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=13.0
+   => BEST bad=1 [(4, 'بِتْطُول', ['I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: بنفس سرعت ضوافرك وهي بِتِطُول!
+      heard: بنفس سرعة ضوافرك وهي بتطول
+      phones: b e n a f s u s oː r ɛ d d aʊ oː f r a k w a h iː a b ʊ t u t uː l
+TOTAL dur 17.63 s | lines with vowel issues: 1 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5196.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 418/527 [00:00<00:00, 4155.63it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4731.18it/s]
+[5] P/Mohammed: بنَفْس سرعة ضوافرك وهي بتطول!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27281.70it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 13263.33it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('وِهِيَّ', ['A->O']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.152 unheard=[] lively=15.8
+     take 2: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*'])] whisper=0.342 unheard=['دوافرك'] lively=12.9
+     take 3: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*']), ('بِتْطُول', ['I->A (unclear)'])] whisper=0.190 unheard=[] lively=15.1
+     take 4: bad=0 [] whisper=0.152 unheard=[] lively=13.5
+     take 5: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->A (unclear)'])] whisper=0.190 unheard=[] lively=13.2
+     take 6: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=12.9
+     take 7: bad=3 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('وِهِيَّ', ['shadda not held (doubled consonant said single) (0.35 vs moaz 1.41)']), ('بِتْطُول', ['I->U (unclear)'])] whisper=0.190 unheard=[] lively=13.0
+     take 8: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('بِتْطُول', ['I->A (unclear)'])] whisper=0.152 unheard=[] lively=14.0
+   => BEST bad=0 [] whisper=0.152 (8 takes)
+      say: بِنَفْس سرعت ضوافرك وِهِيَّ بِتِّطُول!
+      heard: بنفس سرعة ضوافرك وهي بالتطول
+      phones: m i n a f s s oː r ɛ d d ɔ ɔ f r a k uː h iː ə b ə tː u t uː l
+TOTAL dur 17.62 s | lines with vowel issues: 0 | worst whisper 0.211
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13222.98it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11277.97it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.02s flow=tight nbad=0 pauses=0 | بيقولوا@0.00 | إني@0.32 | زي@0.52 | القمر@0.70 | طب@1.06 | لو@1.34 | القمر@1.44 | اختفى؟!@1.72
+l1 cut 0.15s flow=tight nbad=0 pauses=0 | مش@0.00 | دي@0.20 | المشكلة@0.34 | المد@0.69 | هيخف@1.23 | أوي.@1.67
+l2 cut 0.00s flow=raw nbad=0 pauses=1 | والليل@0.00 | هيبقى@0.66 | كله@1.06 | ضلمة@1.36 | ومحور@1.76 | الأرض@2.48 | ممكن@2.84 | يتلخبط.@3.20
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | هو@0.16 | ممكن@0.32 | يختفي@0.70 | بجد؟@1.14
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | هو@0.00 | أصلًا@0.16 | بيهرب@0.46 | مننا@0.78 | حوالي@1.16 | أربعة@2.00 | سانتي@2.32 | كل@2.64 | سنة.@2.84
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | بنَفْس@0.00 | سرعة@0.30 | ضوافرك@0.64 | وهي@1.14 | بتطول!@1.46
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | القمر@0.30 | بيهرب@0.66 | من@1.10 | ضوافري؟!@1.26
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5475.52it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 415/527 [00:00<00:00, 4146.32it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4802.45it/s]
+[2] P/Mohammed: والليل هيبقى كله ضلمة… ومحور الأرض ممكن يتلخبط.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14101.41it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25370.31it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.023 unheard=[] lively=14.8
+     take 2: bad=0 [] whisper=0.023 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.023 (2 takes)
+      say: وِاللِّيل هَيِبْقَى كُلُّه ضَلْمَة، وِمِحْوَر الأَرْض مُمْكِن يِتْلَخْبَط.
+      heard: والليل هيبقى كله ظلمة ومحور الأرض ممكن يطلخبط
+      phones: w i l l iː l h a j i b a k u n l l u d a l m a w i m e ħ w a r a l a r tː m u m k i n iː t l a x b a t
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+     take 1: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.048 unheard=[] lively=16.4
+     take 2: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=19.8
+     take 3: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=15.1
+     take 4: bad=2 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=11.5
+     take 5: bad=2 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=12.7
+     take 6: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=13.6
+     take 7: bad=1 [('بِيِهْرَب', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=14.9
+     take 8: bad=2 [('أَصْلًا', ['A->U', 'said light (1.35 x plain a, needs <= 0.92): heavy letter not heard']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=26.1
+   => BEST bad=1 [(1, 'أَصْلًا', ['A->U'])] whisper=0.048 (8 takes)  <-- CHECK
+      say: هُوَّ أَصْلًا بِيِهْرَب مِنَّا، حَوَالِي أَرْبَعَة صَانْتِي كُلّ سَنَة.
+      heard: هو أصلاً بيهرب منه حوالي أربعة سنتي كل سنة
+      phones: h uː w a ʔ a s t l u m b iː h r a b m i n ħ a w a l ʔ a r b aː s a n t i k u l l u s e n
+TOTAL dur 17.57 s | lines with vowel issues: 1 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5026.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4020.28it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4667.74it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25057.56it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18672.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel U'])] whisper=0.210 unheard=['سانتي'] lively=13.6
+     take 2: bad=2 [('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.210 unheard=['سانتي'] lively=13.9
+     take 3: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=13.0
+     take 4: bad=0 [] whisper=0.210 unheard=['سانتي'] lively=16.4
+     take 5: bad=2 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=12.5
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5257.58it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 393/527 [00:00<00:00, 3928.80it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4991.43it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13298.72it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25832.02it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.210 unheard=['سانتي'] lively=16.6
+     take 2: bad=2 [('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=13.8
+     take 3: bad=2 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=22.0
+     take 4: bad=0 [] whisper=0.048 unheard=[] lively=22.0
+     take 5: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=17.5
+     take 6: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=17.0
+     take 7: bad=0 [] whisper=0.210 unheard=['سانتي'] lively=14.3
+     take 8: bad=3 [('أَصْلًا', ['A->U']), ('بِيِهْرَب', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.210 unheard=['سانتي'] lively=14.4
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: هو أصلا بِيِهْرَب منا، حَوَالِي أَرْبَعَة صَنْتِى كل سَنَة.
+      heard: هو أصلاً بيهرب منه حوالي أربعة سنتي كل سنة
+      phones: h uː ʔ a s t a m b e h r o d m i n n a ħ a w e l i ʔ a r b aː s o n t i k u l l i s e n
+[5] P/Mohammed: بنَفْس سرعة ضوافرك!
+     take 1: bad=1 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.225 unheard=[] lively=12.2
+     take 2: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*'])] whisper=0.062 unheard=[] lively=13.1
+     take 3: bad=1 [('سُرْعِت', ['extra vowel A'])] whisper=0.000 unheard=[] lively=11.6
+     take 4: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.7
+     take 5: bad=1 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=18.5
+     take 6: bad=1 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)', 'extra vowel U'])] whisper=0.000 unheard=[] lively=14.3
+     take 7: bad=1 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.000 unheard=[] lively=12.4
+     take 8: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=13.2
+   => BEST bad=1 [(1, 'سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: بنفس سُرْعِت ضوافرك!
+      heard: بنفس سرعة ضوافرك
+      phones: b ɪ n ɛ f s y s oː r a j t d aʊ ɔ f r ɔ k
+TOTAL dur 17.12 s | lines with vowel issues: 1 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5107.58it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 438/527 [00:00<00:00, 4378.38it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5072.99it/s]
+[5] P/Mohammed: بنَفْس سرعة ضوافرك!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13972.01it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24868.15it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('سُرْعِت', ['construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('ضَوَافْرَك', ['dropped A*', 'dropped A*'])] whisper=0.475 unheard=['دوافرك'] lively=12.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.4
+     take 3: bad=1 [('ضَوَافْرَك', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.9
+     take 4: bad=0 [] whisper=0.062 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: بِنَفْس سرعت ضوافرك!
+      heard: بنفس سرعة ضوافرك
+      phones: m i n a f s ʊ s oː r ə h ɛ d d oː ɔ f r a k
+TOTAL dur 16.82 s | lines with vowel issues: 0 | worst whisper 0.211
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18876.02it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12946.58it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.02s flow=tight nbad=0 pauses=0 | بيقولوا@0.00 | إني@0.32 | زي@0.52 | القمر@0.70 | طب@1.06 | لو@1.34 | القمر@1.44 | اختفى؟!@1.72
+l1 cut 0.15s flow=tight nbad=0 pauses=0 | مش@0.00 | دي@0.20 | المشكلة@0.34 | المد@0.69 | هيخف@1.23 | أوي.@1.67
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | والليل@0.00 | هيبقى@0.56 | كله@0.92 | ضلمة@1.22 | ومحور@1.58 | الأرض@2.20 | ممكن@2.58 | يتلخبط.@2.98
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | هو@0.16 | ممكن@0.32 | يختفي@0.70 | بجد؟@1.14
+l4 cut 0.00s flow=tight nbad=1 pauses=0 | هو@0.00 | أصلًا@0.17 | بيهرب@0.53 | مننا@0.77 | حوالي@1.17 | أربعة@1.63 | سانتي@2.03 | كل@2.41 | سنة.@2.59
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | بنَفْس@0.00 | سرعة@0.32 | ضوافرك!@0.68
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | القمر@0.30 | بيهرب@0.66 | من@1.10 | ضوافري؟!@1.26
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4860.45it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 404/527 [00:00<00:00, 4036.33it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4708.46it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12706.38it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21644.45it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U']), ('سَنَة', ['dropped A'])] whisper=0.210 unheard=['سانتي'] lively=14.8
+     take 2: bad=2 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.024 unheard=[] lively=15.4
+     take 3: bad=2 [('بِيِهْرَب', ['dropped A*']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=21.4
+     take 4: bad=1 [('صَانْتِي', ['dropped A*'])] whisper=0.048 unheard=[] lively=11.9
+     take 5: bad=3 [('أَصْلًا', ['A->U']), ('بِيِهْرَب', ['dropped I']), ('كُلّ', ['extra vowel I'])] whisper=0.210 unheard=['سانتي'] lively=15.8
+     take 6: bad=2 [('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=13.5
+     take 7: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=11.6
+     take 8: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=24.5
+   => BEST bad=1 [(6, 'صَانْتِي', ['dropped A*'])] whisper=0.048 (8 takes)  <-- CHECK
+      say: هو أصلا بِيِهْرَب منا، حَوَالِي أَرْبَعَة صَنْتِى كُلّ سنة.
+      heard: هو أصلاً بيهرب منه حوالي أربعة سنتي كل سنة
+      phones: h uː w ʔ a s t l a ŋ b iː h r o b m i ħ a eː l i ʔ a r b aː s n t iː k u l l u s e n
+TOTAL dur 16.87 s | lines with vowel issues: 1 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4892.53it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 458/527 [00:00<00:00, 4577.00it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5057.76it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14122.57it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27879.58it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.84)'])] whisper=0.048 unheard=[] lively=14.5
+     take 2: bad=4 [('هُوَّ', ['dropped U']), ('أَصْلًا', ['interdental th/dh (not Egyptian)', 'A->U']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel A'])] whisper=0.048 unheard=[] lively=11.4
+     take 3: bad=3 [('أَصْلًا', ['A->U']), ('بِيِهْرَب', ['dropped A*']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=13.8
+     take 4: bad=3 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.024 unheard=[] lively=14.2
+     take 5: bad=4 [('أَصْلًا', ['A->U', 'said light (0.97 x plain a, needs <= 0.92): heavy letter not heard']), ('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.210 unheard=['سانتي'] lively=14.5
+     take 6: bad=0 [] whisper=0.210 unheard=['سانتي'] lively=13.5
+     take 7: bad=0 [] whisper=0.048 unheard=[] lively=17.9
+     take 8: bad=2 [('بِيِهْرَب', ['dropped I']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=14.0
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: هو أصلا بيهرب مِنَّا، حَوَالِي أَرْبَعَة صانتي كل سنة.
+      heard: هو أصلاً بيهرب منه حوالي أربعة سنتي كل سنة
+      phones: h o w a ʔ a s l a m b iː h r o b m i n n ħ a w a l i a r b aː s ɔ n t iː k u l l i s a n
+TOTAL dur 17.0 s | lines with vowel issues: 0 | worst whisper 0.211
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25236.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11554.08it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.02s flow=tight nbad=0 pauses=0 | بيقولوا@0.00 | إني@0.32 | زي@0.52 | القمر@0.70 | طب@1.06 | لو@1.34 | القمر@1.44 | اختفى؟!@1.72
+l1 cut 0.15s flow=tight nbad=0 pauses=0 | مش@0.00 | دي@0.20 | المشكلة@0.34 | المد@0.69 | هيخف@1.23 | أوي.@1.67
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | والليل@0.00 | هيبقى@0.56 | كله@0.92 | ضلمة@1.22 | ومحور@1.58 | الأرض@2.20 | ممكن@2.58 | يتلخبط.@2.98
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | هو@0.16 | ممكن@0.32 | يختفي@0.70 | بجد؟@1.14
+l4 cut 0.00s flow=raw nbad=0 pauses=2 | هو@0.00 | أصلًا@0.32 | بيهرب@0.70 | مننا@0.94 | حوالي@1.26 | أربعة@2.14 | سانتي@2.44 | كل@2.82 | سنة.@3.26
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | بنَفْس@0.00 | سرعة@0.32 | ضوافرك!@0.68
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | القمر@0.30 | بيهرب@0.66 | من@1.10 | ضوافري؟!@1.26
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5111.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 485/527 [00:00<00:00, 4849.36it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5174.93it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13486.51it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26103.39it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel A'])] whisper=0.210 unheard=['سانتي'] lively=19.6
+     take 2: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.024 unheard=[] lively=17.9
+     take 3: bad=2 [('صَانْتِي', ['A->U']), ('كُلّ', ['extra vowel U'])] whisper=0.048 unheard=[] lively=37.2
+     take 4: bad=2 [('بِيِهْرَب', ['I->U (unclear)', 'extra vowel U where the script has a sukun']), ('صَانْتِي', ['said light (1.17 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.024 unheard=[] lively=13.6
+     take 5: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=13.2
+     take 6: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=14.5
+     take 7: bad=2 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=16.4
+     take 8: bad=0 [] whisper=0.210 unheard=['سانتي'] lively=26.1
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: هو أَصْلًا بيهرب منا، حَوَالِي أربعة صَانْتِي كُلّ سَنَة.
+      heard: هو أصلاً بيهرب منه حوالي أربعة سنطي كل سنة
+      phones: h u w a ʔ a s t l a m b eː h r o b m i n ħ a w eː l iː a r b aː s ɑ̃ t i k u l l u s ɛ n
+TOTAL dur 16.99 s | lines with vowel issues: 0 | worst whisper 0.211
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5449.68it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 411/527 [00:00<00:00, 4109.37it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5029.82it/s]
+[4] P/Mohammed: هو أصلًا بيهرب مننا… حوالي أربعة سانتي كل سنة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23616.07it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19415.37it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.024 unheard=[] lively=14.0
+     take 2: bad=2 [('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=16.1
+     take 3: bad=2 [('أَصْلًا', ['A->U']), ('بِيِهْرَب', ['dropped A*'])] whisper=0.210 unheard=['سانتي'] lively=13.7
+     take 4: bad=1 [('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=14.5
+     take 5: bad=1 [('أَصْلًا', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=14.3
+     take 6: bad=3 [('أَصْلًا', ['A->U']), ('بِيِهْرَب', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.048 unheard=[] lively=11.6
+     take 7: bad=3 [('هُوَّ', ['U->W (vowel heard as consonant)', 'extra vowel A']), ('أَصْلًا', ['A->U']), ('صَانْتِي', ['A->U'])] whisper=0.210 unheard=['سانتي'] lively=15.3
+     take 8: bad=2 [('أَصْلًا', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.048 unheard=[] lively=37.6
+   => BEST bad=0 [] whisper=0.024 (8 takes)
+      say: هُوَّ أَصْلًا بِيِهْرَب مِنَّا، حَوَالِي أَرْبَعَة صَانْتِي كُلّ سَنَة.
+      heard: هو أصلا بيهرب منا حوالي أربعة سنتي كل سنة
+      phones: h uː w a ʔ a s t l a m b iː h r o b m i n n a ħ a w e l i ʔ a r b aː s o n t i k u l l e s e n
+TOTAL dur 16.97 s | lines with vowel issues: 0 | worst whisper 0.211
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24573.51it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26272.43it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.02s flow=tight nbad=0 pauses=0 | بيقولوا@0.00 | إني@0.32 | زي@0.52 | القمر@0.70 | طب@1.06 | لو@1.34 | القمر@1.44 | اختفى؟!@1.72
+l1 cut 0.15s flow=tight nbad=0 pauses=0 | مش@0.00 | دي@0.20 | المشكلة@0.34 | المد@0.69 | هيخف@1.23 | أوي.@1.67
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | والليل@0.00 | هيبقى@0.56 | كله@0.92 | ضلمة@1.22 | ومحور@1.58 | الأرض@2.20 | ممكن@2.58 | يتلخبط.@2.98
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | هو@0.16 | ممكن@0.32 | يختفي@0.70 | بجد؟@1.14
+l4 cut 0.00s flow=edges nbad=0 pauses=1 | هو@0.00 | أصلًا@0.24 | بيهرب@0.58 | مننا@0.98 | حوالي@1.26 | أربعة@2.04 | سانتي@2.40 | كل@2.78 | سنة.@2.98
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | بنَفْس@0.00 | سرعة@0.32 | ضوافرك!@0.68
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | القمر@0.30 | بيهرب@0.66 | من@1.10 | ضوافري؟!@1.26
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 37510.84it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A04] 19.44s 1166 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A04/FS-A04.mp4
