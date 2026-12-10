@@ -1,12 +1,59 @@
   [FS-F0305] line 4: slip-prone word 'العطش' (failed 67% of 88 takes) - consider rewording
+  [FS-F0305] line 5: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
   [FS-F0305] line 6: slip-prone word 'دقايق' (failed 94% of 36 takes) - consider rewording
   [FS-F0305] line 7: slip-prone word 'ربع' (failed 88% of 24 takes) - consider rewording
+  [FS-F0305] line 7: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
   [FS-F0305] line 8: slip-prone word 'أقل' (failed 82% of 120 takes) - consider rewording
-  [FS-F0305] line 10: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
+  [FS-F0305] line 10: slip-prone word 'شوية' (failed 69% of 386 takes) - consider rewording
 [FS-F0305] check OK (13 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37462.55it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 50453.80it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43723.97it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 37510.84it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
 [FS-F0305] re-voicing only lines [0, 5, 6, 7, 10]
   $ fisabil_vo.py FS-F0305 8 0,5,6,7,10
+   line 0 E: vowels [[2, 'مَيَّة', ['said light (1.05 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 19.5 | 2.04s
+   line 1 P: vowels OK | words 0.048 | lively 15.3 | 2.1s
+   line 2 P: vowels OK | words 0.042 | lively 13.8 | 3.41s
+   line 3 P: vowels OK | words 0.107 | lively 20.6 | 2.48s
+   line 4 E: vowels OK | words 0.0 | lively 24.2 | 1.93s
+   line 5 P: vowels [[4, 'المَيَّة', ['said light (1.28 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 17.3 | 2.54s
+   line 6 P: vowels [[6, 'لِتْر', ['I->U (unclear)']]] | words 0.0 | lively 16.2 | 3.68s
+   line 7 P: vowels OK | words 0.042 | lively 12.8 | 4.0s
+   line 8 P: vowels OK | words 0.023 | lively 37.3 | 3.58s
+   line 9 P: vowels OK | words 0.158 | lively 14.0 | 4.5s
+   line 10 P: vowels [[2, 'بِتْرَجَّع', ['dropped A*', 'extra vowel e']], [3, 'شُوَيِّت', ['dropped A']]] | words 0.029 | lively 14.9 | 3.06s
+   line 11 E: vowels OK | words 0.0 | lively 17.7 | 1.69s
+   line 12 E: vowels OK | words 0.036 | lively 15.0 | 2.16s
+[FS-F0305] lines [0, 5, 6, 10] not clean yet -> another round
+  $ fisabil_vo.py FS-F0305 8 0,5,6,10
+   line 0 E: vowels OK | words 0.0 | lively 16.5 | 2.04s
+   line 1 P: vowels OK | words 0.048 | lively 15.3 | 2.1s
+   line 2 P: vowels OK | words 0.042 | lively 13.8 | 3.41s
+   line 3 P: vowels OK | words 0.107 | lively 20.6 | 2.48s
+   line 4 E: vowels OK | words 0.0 | lively 24.2 | 1.93s
+   line 5 P: vowels [[4, 'المَيَّة', ['said light (0.94 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 15.0 | 2.89s
+   line 6 P: vowels [[2, 'مَيَّة', ['said light (1.10 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 14.0 | 3.88s
+   line 7 P: vowels OK | words 0.042 | lively 12.8 | 4.0s
+   line 8 P: vowels OK | words 0.023 | lively 37.3 | 3.58s
+   line 9 P: vowels OK | words 0.158 | lively 14.0 | 4.5s
+   line 10 P: vowels [[4, 'مَيَّة', ['said light (1.13 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.029 | lively 13.7 | 3.09s
+   line 11 E: vowels OK | words 0.0 | lively 17.7 | 1.69s
+   line 12 E: vowels OK | words 0.036 | lively 15.0 | 2.16s
+[FS-F0305] lines [5, 6, 10] not clean yet -> another round
+  $ fisabil_vo.py FS-F0305 8 5,6,10
+   line 0 E: vowels OK | words 0.0 | lively 16.5 | 2.04s
+   line 1 P: vowels OK | words 0.048 | lively 15.3 | 2.1s
+   line 2 P: vowels OK | words 0.042 | lively 13.8 | 3.41s
+   line 3 P: vowels OK | words 0.107 | lively 20.6 | 2.48s
+   line 4 E: vowels OK | words 0.0 | lively 24.2 | 1.93s
+   line 5 P: vowels [[4, 'المَيَّة', ['said light (1.12 x plain a, needs <= 0.85): heavy letter not heard']]] | words 0.0 | lively 15.6 | 2.79s
+   line 6 P: vowels [[1, 'يِلَاقِي', ['MSA q (Egyptian says a glottal stop)']]] | words 0.031 | lively 12.2 | 4.0s
+   line 7 P: vowels OK | words 0.042 | lively 12.8 | 4.0s
+   line 8 P: vowels OK | words 0.023 | lively 37.3 | 3.58s
+   line 9 P: vowels OK | words 0.158 | lively 14.0 | 4.5s
+   line 10 P: vowels [[2, 'بِتْرَجَّع', ['dropped A*', 'extra vowel I']], [3, 'شُوَيِّت', ['dropped U']]] | words 0.0 | lively 14.6 | 3.06s
+   line 11 E: vowels OK | words 0.0 | lively 17.7 | 1.69s
+   line 12 E: vowels OK | words 0.036 | lively 15.0 | 2.16s
+[FS-F0305] lines [5, 6, 10] not clean yet -> stop
+[FS-F0305] lines [5, 6, 10] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0305 fix
