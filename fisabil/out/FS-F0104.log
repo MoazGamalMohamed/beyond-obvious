@@ -708,3 +708,44 @@ l12 cut 0.03s flow=tight nbad=0 pauses=0 | وفي@0.00 | الرسمة@0.28 | ح�
 l13 cut 0.00s flow=tight nbad=0 pauses=0 | مِيَّة@0.00 | وسبعين@0.30 | راجل؟!@0.66 | ده@1.15 | فرح!@1.43
 l14 cut 0.09s flow=tight nbad=0 pauses=0 | يعني@0.00 | الحل@0.34 | كان@0.62 | مرسوم@0.72 | قدامنا@1.10 | طول@1.36 | الوقت؟!@1.50
 l15 cut 0.00s flow=tight nbad=0 pauses=0 | طول@0.00 | الوقت@0.37 | بس@0.71 | محدش@1.07 | فهمه@1.45 | غير@1.87 | من@2.07 | كام@2.21 | سنة.@2.45
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8434.69it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7531.89it/s]
+[4] P/Mohammed: لأ… شوية مَيَّة بس بتمسك الرمل في بعضه.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44154.95it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27151.56it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('بَسّ', ['extra vowel e']), ('الرَّمْل', ['article il- not said (ال dropped)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.77)', 'third voice at 1.25 s: sounds like Yara (the other sex) more than Mohammed (0.65 vs 0.77)'])] whisper=0.000 unheard=[] lively=11.2
+     take 2: bad=0 [] whisper=0.210 unheard=['بتمسك'] lively=13.5
+     take 3: bad=2 [('شُوَيِّت', ['dropped U', 'dropped A']), ('بَعْضُه', ['dropped U'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=1 [('شُوَيِّت', ['dropped U'])] whisper=0.000 unheard=[] lively=12.7
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=17.0
+     take 6: bad=2 [('شُوَيِّت', ['dropped U']), ('مَيَّة', ['said light (1.07 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=10.7
+     take 7: bad=2 [('الرَّمْل', ['article il- not said (ال dropped)']), ('بَعْضُه', ['dropped U'])] whisper=0.088 unheard=[] lively=12.4
+     take 8: bad=2 [('شُوَيِّت', ['dropped U', 'dropped A']), ('فِي', ['I->O'])] whisper=0.000 unheard=[] lively=12.6
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: لأ، شُوَيِّت مَيَّة بس بتمسك الرمل فِي بعضه.
+      heard: لأ شوية مية بس بتمسك الرمل في بعضه
+      phones: l a ʃ u a i t m aɪ e b a s s y t i m s i k a r r o m l i f a b aː d u
+TOTAL dur 46.19 s | lines with vowel issues: 0 | worst whisper 0.132
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 39499.48it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24032.50it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | الحجر@0.00 | كان@0.54 | بيتحط@0.78 | على@1.38 | زحافة@1.58 | خشب@2.40 | والناس@2.93 | بتشدها@3.35 | بالحبال.@3.79
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | على@0.00 | الرمل؟!@0.20 | الزحافة@0.76 | هتغرز!@1.34
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | صح@0.00 | عشان@0.04 | كده@0.72 | كان@1.04 | فيه@1.30 | حد@1.54 | بيرش@1.82 | مَيَّة@2.28 | قدامها.@2.54
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | مَيَّة؟!@0.00 | ده@0.70 | هيعمل@1.00 | طين!@1.32
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | لأ@0.00 | شوية@0.42 | مَيَّة@0.86 | بس@1.20 | بتمسك@1.44 | الرمل@1.90 | في@2.20 | بعضه.@2.34
+l5 cut 0.25s flow=tight nbad=0 pauses=0 | سنة@0.00 | ألفين@0.36 | وأربعتاشر@0.67 | علماء@1.24 | في@2.07 | هولندا@2.19 | جربوها@2.61 | في@3.15 | المعمل.@3.27
+l6 cut 0.00s flow=raw nbad=0 pauses=0 | طلع@0.00 | إن@0.48 | الرمل@0.68 | المبلول@1.00 | بيخلي@1.50 | الشد@2.10 | النص@2.42 | تقريبًا!@2.76
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | نص@0.37 | الناس@0.61 | كفاية؟!@0.89
+l8 cut 0.12s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | وده@0.52 | كان@0.84 | مرسوم@0.98 | من@1.40 | زمان.@1.58
+l9 cut 0.15s flow=tight nbad=0 pauses=0 | في@0.00 | مقبرة@0.14 | عمرها@0.56 | حوالي@1.08 | أربع@1.64 | تلاف@1.82 | سنة@2.00 | في@2.74 | رسمة@2.93 | لتمثال@3.41 | ضخم@3.77 | على@4.09 | زحافة.@4.21
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | وواحد@0.00 | واقف@0.69 | قدامها@1.07 | بيصب@1.51 | مَيَّة@2.01 | على@2.29 | الرمل!@2.45
+l11 cut 0.26s flow=tight nbad=0 pauses=0 | والتمثال@0.00 | ده@0.55 | وزنه@0.77 | حوالي@1.13 | ستين@1.49 | طن.@1.71
+l12 cut 0.03s flow=tight nbad=0 pauses=0 | وفي@0.00 | الرسمة@0.28 | حوالي@0.76 | مِيَّة@1.33 | وسبعين@1.46 | راجل@1.69 | بيشدوه.@2.51
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | مِيَّة@0.00 | وسبعين@0.08 | راجل؟!@0.46 | ده@1.13 | فرح!@1.47
+l14 cut 0.09s flow=tight nbad=0 pauses=0 | يعني@0.00 | الحل@0.34 | كان@0.62 | مرسوم@0.72 | قدامنا@1.10 | طول@1.36 | الوقت؟!@1.50
+l15 cut 0.00s flow=tight nbad=0 pauses=0 | طول@0.00 | الوقت@0.37 | بس@0.71 | محدش@0.95 | فهمه@1.45 | غير@1.87 | من@2.07 | كام@2.21 | سنة.@2.45
