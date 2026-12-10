@@ -572,3 +572,123 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: لا بس من غير نوم ده كله مش هيكمل
       phones: l ɛ b a s s i m i n r iː r n uː m d a k u n l u m ʃ a k a m m l
 TOTAL dur 34.86 s | lines with vowel issues: 2 | worst whisper 0.057
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4895.74it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 418/527 [00:00<00:00, 4163.48it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4756.85it/s]
+[10] P/Mohammed: وفي الوقت ده… الجسم بيكبر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14595.83it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26500.20it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الجِسْم', ['article il- not said (ال dropped)']), ('بِيِكْبَر', ['dropped I'])] whisper=0.000 unheard=[] lively=17.2
+     take 2: bad=3 [('الوَقْت', ['MSA q (Egyptian says a glottal stop)']), ('الجِسْم', ['article il- not said (ال dropped)']), ('بِيِكْبَر', ['A->U'])] whisper=0.000 unheard=[] lively=15.2
+     take 3: bad=1 [('بِيِكْبَر', ['dropped I'])] whisper=0.000 unheard=[] lively=14.8
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=20.1
+     take 5: bad=0 [] whisper=0.042 unheard=[] lively=14.1
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: وفي الوقت دَه، الجِسْم بِيِكْبَر!
+      heard: وفي الوقت ده الجسم بيكبر
+      phones: ɔ f l w a t ə d a i ɡ ɪ s m a b ɪ ɡ b ɔ r
+[12] P/Mohammed: لأ… بس من غير نوم، مفيش ده كله.
+     take 1: bad=1 [('voice', ['third voice at 0.25 s: sounds like Mahmoud, not Mohammed (0.80 vs 0.95)', 'third voice at 1.00 s: sounds like Sarah (the other sex) more than Mohammed (0.75 vs 0.77)'])] whisper=0.000 unheard=[] lively=13.3
+     take 2: bad=1 [('voice', ['third voice at 1.25 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.84)'])] whisper=0.036 unheard=[] lively=14.3
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=16.2
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=13.5
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: لأ، بَسّ مِن غِير نُوم، مَفِيش دَه كُلُّه.
+      heard: لا بس من غير نوم مفيش ده كله
+      phones: l aː b a s s i m i n r iː r n uː m a f iː dʒ d a k u n l u
+TOTAL dur 34.84 s | lines with vowel issues: 0 | worst whisper 0.057
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19171.07it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 13943.27it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أول@0.00 | ما@0.26 | تنامي@0.36 | حرارة@0.77 | جسمِك@1.17 | بتنزل.@1.51
+l1 cut 0.28s flow=tight nbad=0 pauses=0 | بتقل@0.00 | حوالي@0.34 | درجة@0.70 | وأقل@1.02 | حاجة@1.40 | بتبقى@1.64 | قرب@2.18 | الفجر.@2.40
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | وقلبِك@0.00 | بيهدى@0.47 | ونَفَسِك@0.91 | بيبطأ.@1.41
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | وضغط@0.00 | الدم@0.48 | بيقل@0.74 | كإن@1.20 | جسمِك@1.72 | واخد@2.14 | إجازة@2.40 | صغيرة.@2.72
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | وكليتِك@0.00 | بتقلل@0.62 | البول@1.18 | بالليل@1.52 | عشان@2.00 | متصحيش.@2.44
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | جسمي@0.00 | عامل@0.38 | حسابه@0.68 | في@1.08 | كل@1.16 | حاجة!@1.36
+l6 cut 0.00s flow=protect nbad=0 pauses=0 | عشان@0.00 | كده@0.30 | بتلفف@0.52 | في@1.06 | البطانية؟@1.22
+l7 cut 0.00s flow=raw nbad=0 pauses=1 | يمكن@0.00 | وفي@0.50 | النوم@1.42 | العميق@1.68 | بيحصل@2.04 | حاجة@2.38 | أغرب.@2.64
+l8 cut 0.38s flow=tight nbad=0 pauses=0 | جسمِك@0.00 | بيطلع@0.41 | أكبر@0.91 | كمية@1.23 | في@1.75 | اليوم@1.89 | من@2.19 | هرمون@2.33 | النمو.@2.73
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | بكبر@0.55 | وأنا@0.91 | نايمة؟!@1.17
+l10 cut 0.28s flow=tight nbad=0 pauses=0 | وفي@0.00 | الوقت@0.19 | ده@0.49 | الجسم@0.73 | بيكبر!@1.19
+l11 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لو@0.44 | نمت@0.60 | كتير@0.82 | هبقى@1.08 | أطول@1.36 | من@1.58 | الباب؟@1.72
+l12 cut 0.12s flow=tight nbad=0 pauses=0 | لأ@0.00 | بس@0.17 | من@0.43 | غير@0.61 | نوم،@0.87 | مفيش@1.17 | ده@1.55 | كله.@1.65
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5111.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 412/527 [00:00<00:00, 4119.43it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5029.13it/s]
+[7] P/Mohammed: يمكن… وفي النوم العميق بيحصل حاجة أغرب.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19389.07it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25769.96it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('بِيِحْصَل', ['extra vowel A']), ('أَغْرَب', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=2 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)']), ('بِيِحْصَل', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.1
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=16.3
+     take 4: bad=2 [('العَمِيق', ['article il- not said (ال dropped)']), ('بِيِحْصَل', ['dropped I*'])] whisper=0.000 unheard=[] lively=13.3
+     take 5: bad=2 [('بِيِحْصَل', ['dropped I*', 'extra vowel A', 'said light (1.26 x plain a, needs <= 0.92): heavy letter not heard']), ('أَغْرَب', ['A->U'])] whisper=0.210 unheard=['يمكن'] lively=15.2
+     take 6: bad=1 [('بِيِحْصَل', ['dropped I*'])] whisper=0.000 unheard=[] lively=17.8
+     take 7: bad=2 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('بِيِحْصَل', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.7
+     take 8: bad=1 [('العَمِيق', ['article il- not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=17.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يِمْكِن، وِفِي النوم العَمِيق بيحصل حاجة أغرب.
+      heard: يمكن وفي النوم العميق بيحصل حاجة أغرب
+      phones: j e m k ɪ n w ɪ f f iː n n uː m ə l a m iː b iː s a l ħ a ɡ a a ʁ r ɔ p
+TOTAL dur 31.99 s | lines with vowel issues: 0 | worst whisper 0.057
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14360.81it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12684.00it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أول@0.00 | ما@0.26 | تنامي@0.36 | حرارة@0.77 | جسمِك@1.17 | بتنزل.@1.51
+l1 cut 0.28s flow=tight nbad=0 pauses=0 | بتقل@0.00 | حوالي@0.34 | درجة@0.70 | وأقل@1.02 | حاجة@1.40 | بتبقى@1.64 | قرب@2.18 | الفجر.@2.40
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | وقلبِك@0.00 | بيهدى@0.47 | ونَفَسِك@0.91 | بيبطأ.@1.41
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | وضغط@0.00 | الدم@0.48 | بيقل@0.74 | كإن@1.20 | جسمِك@1.72 | واخد@2.14 | إجازة@2.40 | صغيرة.@2.72
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | وكليتِك@0.00 | بتقلل@0.62 | البول@1.18 | بالليل@1.52 | عشان@2.00 | متصحيش.@2.44
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | جسمي@0.00 | عامل@0.38 | حسابه@0.68 | في@1.08 | كل@1.16 | حاجة!@1.36
+l6 cut 0.00s flow=protect nbad=0 pauses=0 | عشان@0.00 | كده@0.30 | بتلفف@0.52 | في@1.06 | البطانية؟@1.22
+l7 cut 0.00s flow=raw nbad=0 pauses=1 | يمكن@0.00 | وفي@0.54 | النوم@1.36 | العميق@1.64 | بيحصل@2.02 | حاجة@2.38 | أغرب.@2.60
+l8 cut 0.38s flow=tight nbad=0 pauses=0 | جسمِك@0.00 | بيطلع@0.41 | أكبر@0.91 | كمية@1.23 | في@1.75 | اليوم@1.89 | من@2.19 | هرمون@2.33 | النمو.@2.73
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | بكبر@0.55 | وأنا@0.91 | نايمة؟!@1.17
+l10 cut 0.28s flow=tight nbad=0 pauses=0 | وفي@0.00 | الوقت@0.19 | ده@0.49 | الجسم@0.73 | بيكبر!@1.19
+l11 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لو@0.44 | نمت@0.60 | كتير@0.82 | هبقى@1.08 | أطول@1.36 | من@1.58 | الباب؟@1.72
+l12 cut 0.12s flow=tight nbad=0 pauses=0 | لأ@0.00 | بس@0.17 | من@0.43 | غير@0.61 | نوم،@0.87 | مفيش@1.17 | ده@1.55 | كله.@1.65
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5226.97it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 436/527 [00:00<00:00, 4358.14it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4725.35it/s]
+[7] P/Mohammed: يمكن… وفي النوم العميق بيحصل حاجة أغرب.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 17266.21it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14444.58it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)']), ('بِيِحْصَل', ['dropped I*']), ('أَغْرَب', ['interdental th/dh (not Egyptian)', 'A->U'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=4 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)']), ('بِيِحْصَل', ['dropped I*']), ('أَغْرَب', ['A->U']), ('voice', ['third voice at 0.00 s: sounds like Ali, not Mohammed (0.66 vs 0.86)'])] whisper=0.000 unheard=[] lively=15.9
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=18.4
+     take 4: bad=3 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)']), ('بِيِحْصَل', ['dropped I*', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard']), ('أَغْرَب', ['interdental th/dh (not Egyptian)'])] whisper=0.000 unheard=[] lively=17.5
+     take 5: bad=1 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.5
+     take 6: bad=2 [('العَمِيق', ['extra vowel A']), ('بِيِحْصَل', ['dropped I*', 'said light (0.98 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=16.7
+     take 7: bad=3 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)']), ('بِيِحْصَل', ['dropped I*', 'said light (1.21 x plain a, needs <= 0.92): heavy letter not heard']), ('أَغْرَب', ['A->U'])] whisper=0.000 unheard=[] lively=14.5
+     take 8: bad=3 [('العَمِيق', ['MSA q (Egyptian says a glottal stop)']), ('بِيِحْصَل', ['dropped I*']), ('أَغْرَب', ['A->U'])] whisper=0.000 unheard=[] lively=15.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يمكن، وِفِي النوم العَمِيق بيحصل حَاجَة أَغْرَب.
+      heard: يمكن وفي النوم العميق بيحصل حاجة أغرب
+      phones: j iː m k i n w ɪ f iː n uː m ə l aː m iː b eː s a l h a ɡ ə t a z r ɔ d
+TOTAL dur 31.87 s | lines with vowel issues: 0 | worst whisper 0.057
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13376.75it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18848.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | أول@0.00 | ما@0.26 | تنامي@0.36 | حرارة@0.77 | جسمِك@1.17 | بتنزل.@1.51
+l1 cut 0.28s flow=tight nbad=0 pauses=0 | بتقل@0.00 | حوالي@0.34 | درجة@0.70 | وأقل@1.02 | حاجة@1.40 | بتبقى@1.64 | قرب@2.18 | الفجر.@2.40
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | وقلبِك@0.00 | بيهدى@0.47 | ونَفَسِك@0.91 | بيبطأ.@1.41
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | وضغط@0.00 | الدم@0.48 | بيقل@0.74 | كإن@1.20 | جسمِك@1.72 | واخد@2.14 | إجازة@2.40 | صغيرة.@2.72
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | وكليتِك@0.00 | بتقلل@0.62 | البول@1.18 | بالليل@1.52 | عشان@2.00 | متصحيش.@2.44
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | جسمي@0.00 | عامل@0.38 | حسابه@0.68 | في@1.08 | كل@1.16 | حاجة!@1.36
+l6 cut 0.00s flow=protect nbad=0 pauses=0 | عشان@0.00 | كده@0.30 | بتلفف@0.52 | في@1.06 | البطانية؟@1.22
+l7 cut 0.00s flow=raw nbad=0 pauses=0 | يمكن@0.00 | وفي@0.50 | النوم@1.04 | العميق@1.24 | بيحصل@1.60 | حاجة@2.02 | أغرب.@2.46
+l8 cut 0.38s flow=tight nbad=0 pauses=0 | جسمِك@0.00 | بيطلع@0.41 | أكبر@0.91 | كمية@1.23 | في@1.75 | اليوم@1.89 | من@2.19 | هرمون@2.33 | النمو.@2.73
+l9 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | بكبر@0.55 | وأنا@0.91 | نايمة؟!@1.17
+l10 cut 0.28s flow=tight nbad=0 pauses=0 | وفي@0.00 | الوقت@0.19 | ده@0.49 | الجسم@0.73 | بيكبر!@1.19
+l11 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | لو@0.44 | نمت@0.60 | كتير@0.82 | هبقى@1.08 | أطول@1.36 | من@1.58 | الباب؟@1.72
+l12 cut 0.12s flow=tight nbad=0 pauses=0 | لأ@0.00 | بس@0.17 | من@0.43 | غير@0.61 | نوم،@0.87 | مفيش@1.17 | ده@1.55 | كله.@1.65

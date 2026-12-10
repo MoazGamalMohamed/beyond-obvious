@@ -2,8 +2,8 @@
   [FS-F0202] line 4: slip-prone word 'وكليتك' (failed 62% of 24 takes) - consider rewording
   [FS-F0202] line 7: slip-prone word 'بيحصل' (failed 100% of 36 takes) - consider rewording
 [FS-F0202] check OK (13 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40450.01it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23663.46it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23973.59it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12639.60it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
 [FS-F0202] re-voicing only lines [10, 12]
@@ -18,38 +18,40 @@
    line 7 P: vowels OK | words 0.0 | lively 15.2 | 3.2s
    line 8 P: vowels OK | words 0.0 | lively 17.0 | 3.88s
    line 9 E: vowels OK | words 0.0 | lively 22.5 | 1.89s
-   line 10 P: vowels [[3, 'العِيَال', ['I->A (unclear)']]] | words 0.0 | lively 14.8 | 2.1s
+   line 10 P: vowels OK | words 0.0 | lively 20.1 | 2.25s
    line 11 E: vowels OK | words 0.0 | lively 18.6 | 2.23s
-   line 12 P: vowels [[7, 'مِش', ['dropped I']], [8, 'هَيِكْمَل', ['extra vowel I', 'extra vowel A where the script has a sukun']]] | words 0.094 | lively 16.9 | 2.76s
-[FS-F0202] lines [10, 12] not clean yet -> another round
-  $ fisabil_vo.py FS-F0202 8 10,12
-   line 0 P: vowels OK | words 0.0 | lively 16.8 | 2.38s
-   line 1 P: vowels OK | words 0.0 | lively 29.6 | 3.63s
-   line 2 P: vowels OK | words 0.0 | lively 25.1 | 2.24s
+   line 12 P: vowels OK | words 0.0 | lively 16.2 | 2.39s
+  $ fs_words.py FS-F0202
+[FS-F0202] lines [7] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0202 8 7
+   line 0 P: vowels OK | words 0.0 | lively 16.8 | 2.21s
+   line 1 P: vowels OK | words 0.0 | lively 29.6 | 3.03s
+   line 2 P: vowels OK | words 0.0 | lively 25.1 | 2.09s
    line 3 P: vowels OK | words 0.0 | lively 17.6 | 3.32s
-   line 4 P: vowels OK | words 0.057 | lively 16.5 | 3.33s
-   line 5 E: vowels OK | words 0.0 | lively 25.2 | 2.02s
-   line 6 E: vowels OK | words 0.0 | lively 18.0 | 2.08s
-   line 7 P: vowels OK | words 0.0 | lively 15.2 | 3.2s
-   line 8 P: vowels OK | words 0.0 | lively 17.0 | 3.88s
-   line 9 E: vowels OK | words 0.0 | lively 22.5 | 1.89s
-   line 10 P: vowels [[3, 'العِيَال', ['I->A (unclear)']]] | words 0.154 | lively 15.6 | 2.13s
+   line 4 P: vowels OK | words 0.057 | lively 16.5 | 3.13s
+   line 5 E: vowels OK | words 0.0 | lively 25.2 | 1.86s
+   line 6 E: vowels OK | words 0.0 | lively 18.0 | 1.96s
+   line 7 P: vowels OK | words 0.0 | lively 16.3 | 3.25s
+   line 8 P: vowels OK | words 0.0 | lively 17.0 | 3.32s
+   line 9 E: vowels OK | words 0.0 | lively 22.5 | 1.68s
+   line 10 P: vowels OK | words 0.0 | lively 20.1 | 1.82s
    line 11 E: vowels OK | words 0.0 | lively 18.6 | 2.23s
-   line 12 P: vowels [[1, 'بَسّ', ['extra vowel e']]] | words 0.0 | lively 15.2 | 2.74s
-[FS-F0202] lines [10, 12] not clean yet -> another round
-  $ fisabil_vo.py FS-F0202 8 10,12
-   line 0 P: vowels OK | words 0.0 | lively 16.8 | 2.38s
-   line 1 P: vowels OK | words 0.0 | lively 29.6 | 3.63s
-   line 2 P: vowels OK | words 0.0 | lively 25.1 | 2.24s
+   line 12 P: vowels OK | words 0.0 | lively 16.2 | 2.09s
+  $ fs_words.py FS-F0202
+[FS-F0202] lines [7] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0202 8 7
+   line 0 P: vowels OK | words 0.0 | lively 16.8 | 2.21s
+   line 1 P: vowels OK | words 0.0 | lively 29.6 | 3.03s
+   line 2 P: vowels OK | words 0.0 | lively 25.1 | 2.09s
    line 3 P: vowels OK | words 0.0 | lively 17.6 | 3.32s
-   line 4 P: vowels OK | words 0.057 | lively 16.5 | 3.33s
-   line 5 E: vowels OK | words 0.0 | lively 25.2 | 2.02s
-   line 6 E: vowels OK | words 0.0 | lively 18.0 | 2.08s
-   line 7 P: vowels OK | words 0.0 | lively 15.2 | 3.2s
-   line 8 P: vowels OK | words 0.0 | lively 17.0 | 3.88s
-   line 9 E: vowels OK | words 0.0 | lively 22.5 | 1.89s
-   line 10 P: vowels [[3, 'العِيَال', ['I->A (unclear)']]] | words 0.038 | lively 17.2 | 1.91s
+   line 4 P: vowels OK | words 0.057 | lively 16.5 | 3.13s
+   line 5 E: vowels OK | words 0.0 | lively 25.2 | 1.86s
+   line 6 E: vowels OK | words 0.0 | lively 18.0 | 1.96s
+   line 7 P: vowels OK | words 0.0 | lively 18.4 | 3.13s
+   line 8 P: vowels OK | words 0.0 | lively 17.0 | 3.32s
+   line 9 E: vowels OK | words 0.0 | lively 22.5 | 1.68s
+   line 10 P: vowels OK | words 0.0 | lively 20.1 | 1.82s
    line 11 E: vowels OK | words 0.0 | lively 18.6 | 2.23s
-   line 12 P: vowels [[7, 'مِش', ['dropped I']], [8, 'هَيِكْمَل', ['extra vowel A where the script has a sukun']]] | words 0.0 | lively 20.7 | 2.75s
-[FS-F0202] lines [10, 12] not clean yet -> stop
-[FS-F0202] lines [10, 12] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0202 fix
+   line 12 P: vowels OK | words 0.0 | lively 16.2 | 2.09s
+  $ fs_words.py FS-F0202
+[FS-F0202] voice verified (all lines pass the gate) in 90.8 min
