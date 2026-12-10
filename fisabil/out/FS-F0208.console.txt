@@ -1,24 +1,15 @@
   [FS-F0208] line 2: slip-prone word 'النهارده' (failed 60% of 68 takes) - consider rewording
 [FS-F0208] check OK (5 lines)
-  $ fisabil_vo.py FS-F0208 8
-   line 0 E: vowels OK | words 0.0 | lively 12.0 | 2.64s
-   line 1 P: vowels [[2, 'بِيُحْرُسِك', ['dropped U', 'I->A (unclear)', 'extra vowel E where the script has a sukun']]] | words 0.0 | lively 14.0 | 2.12s
-   line 2 E: vowels OK | words 0.033 | lively 24.8 | 2.16s
-   line 3 P: vowels [[0, 'وِبُكْرَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']], [3, 'تِصْحِي', ['I->O (unclear)', 'extra vowel A', 'extra vowel A where the script has a sukun']], [8, 'شَغَّال', ['shadda not held (doubled consonant said single) (0.25 vs moaz 1.05)']]] | words 0.0 | lively 15.6 | 5.17s
-   line 4 E: vowels OK | words 0.0 | lively 18.3 | 1.6s
-[FS-F0208] lines [1, 3] not clean yet -> another round
-  $ fisabil_vo.py FS-F0208 8 1,3
-   line 0 E: vowels OK | words 0.0 | lively 12.0 | 2.64s
-   line 1 P: vowels OK | words 0.1 | lively 17.0 | 2.11s
-   line 2 E: vowels OK | words 0.033 | lively 24.8 | 2.16s
-   line 3 P: vowels [[3, 'تِصْحِي', ['I->U (unclear)']]] | words 0.0 | lively 15.1 | 5.02s
-   line 4 E: vowels OK | words 0.0 | lively 18.3 | 1.6s
-[FS-F0208] lines [3] not clean yet -> another round
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44303.45it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 38560.98it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS-F0208] re-voicing only lines [3]
   $ fisabil_vo.py FS-F0208 8 3
    line 0 E: vowels OK | words 0.0 | lively 12.0 | 2.64s
    line 1 P: vowels OK | words 0.1 | lively 17.0 | 2.11s
    line 2 E: vowels OK | words 0.033 | lively 24.8 | 2.16s
-   line 3 P: vowels [[3, 'تِصْحِي', ['I->O (unclear)']], [8, 'شَغَّال', ['shadda not held (doubled consonant said single) (0.26 vs moaz 1.05)']]] | words 0.071 | lively 13.3 | 4.9s
+   line 3 P: vowels OK | words 0.0 | lively 15.7 | 4.54s
    line 4 E: vowels OK | words 0.0 | lively 18.3 | 1.6s
-[FS-F0208] lines [3] not clean yet -> stop
-[FS-F0208] lines [3] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0208 fix
+  $ fs_words.py FS-F0208
+[FS-F0208] voice verified (all lines pass the gate) in 15.3 min
