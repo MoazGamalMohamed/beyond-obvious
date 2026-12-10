@@ -190,3 +190,109 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: تفتح عينك ومش قادرة تتحرك
       phones: d ə f t a h ɛ n ɪ k uː m ə ʃ ɔ d r ɔ t t a r a k
 TOTAL dur 40.11 s | lines with vowel issues: 1 | worst whisper 0.104
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5022.58it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5278.87it/s]
+[1] P/Mohammed: تفتحي عينِك… ومش قادرة تتحركي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21126.73it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14104.56it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('عِينِك', ['dropped I*']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=15.2
+     take 2: bad=1 [('عِينِك', ['I->A (unclear)', 'I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.5
+     take 3: bad=1 [('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=17.2
+     take 4: bad=3 [('عِينِك', ['I->A (unclear)']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=14.6
+     take 5: bad=2 [('عِينِك', ['dropped I*']), ('voice', ['third voice at 1.25 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.86)'])] whisper=0.000 unheard=[] lively=36.2
+     take 6: bad=3 [('عِينِك', ['I->A (unclear)']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->A (unclear)', 'A->U'])] whisper=0.040 unheard=[] lively=15.1
+     take 7: bad=3 [('تِفْتَحِي', ['I->A (unclear)']), ('عِينِك', ['dropped I*']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.040 unheard=[] lively=16.3
+     take 8: bad=3 [('تِفْتَحِي', ['dropped I*']), ('عِينِك', ['I->A (unclear)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.080 unheard=[] lively=14.4
+   => BEST bad=1 [(4, 'تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تفتحي عِينِك، ومش قادرة تتحركي.
+      heard: تفتحي عينك ومش قادرة تتحركي
+      phones: d ɪ f t a h eː a iː n ɪ k ʊ m ʃ a d r ɔ d ɔ t h a r m a k
+[3] P/Mohammed: ده اسمه شلل النوم… وبيحصل لحوالي واحد من كل اتناشر.
+     take 1: bad=1 [('وِبِيِحْصَل', ['dropped I*'])] whisper=0.112 unheard=[] lively=12.8
+     take 2: bad=3 [('وِبِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('اِتْنَاشَر', ['extra vowel I']), ('voice', ['third voice at 1.75 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.82)', 'third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.77)'])] whisper=0.021 unheard=[] lively=13.2
+     take 3: bad=3 [('شَلَل', ['dropped A']), ('وِبِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('اِتْنَاشَر', ['extra vowel O', 'extra vowel O where the script has a sukun'])] whisper=0.021 unheard=[] lively=11.3
+     take 4: bad=3 [('شَلَل', ['dropped A']), ('وِبِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('لِحَوَالِي', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.5
+     take 5: bad=2 [('وِبِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('اِتْنَاشَر', ['extra vowel I'])] whisper=0.021 unheard=[] lively=13.6
+     take 6: bad=2 [('وِبِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('voice', ['third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.80)'])] whisper=0.000 unheard=[] lively=14.4
+     take 7: bad=3 [('وِبِيِحْصَل', ['dropped I*', 'I->A (unclear)']), ('اِتْنَاشَر', ['extra vowel U', 'extra vowel A where the script has a sukun']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.74)'])] whisper=0.092 unheard=[] lively=12.6
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: ده اِسْمُه شَلَل النُّوم، وِبِيِحْصَل لحوالي واحد مِن كُلّ اِتْنَاشَر.
+      heard: ده اسمه شلل النوم وبيحصل لحوالي واحد من كل اتناشر
+      phones: d a ɪ s m uː ʃ a l ɛ l i m m uː m w e b eː x s ɔ l n ɛ h a w ɛ l i w ɛ h ɛ d m iː ŋ k u l l t n oː ʃ ɔ r r
+[7] P/Mohammed: بس أغلب الأحلام بتتنسي في دقايق من ساعة ما نصحى.
+     take 1: bad=2 [('دَقَايِق', ['MSA q (Egyptian says a glottal stop)', 'MSA q (Egyptian says a glottal stop)']), ('نِصْحَى', ['said light (1.07 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.117 unheard=[] lively=15.1
+     take 2: bad=3 [('الأَحْلَام', ['extra vowel A where the script has a sukun']), ('سَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.86)'])] whisper=0.067 unheard=[] lively=31.9
+     take 3: bad=2 [('سَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('مَا', ['A->U'])] whisper=0.117 unheard=[] lively=17.1
+     take 4: bad=1 [('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.79)'])] whisper=0.139 unheard=[] lively=14.0
+     take 5: bad=0 [] whisper=0.139 unheard=[] lively=12.6
+     take 6: bad=2 [('سَاعِت', ['I->A (unclear)', 'construct -it said as -a (the taa must be said: سرعة الصاروخ = surʕit)']), ('voice', ['third voice at 0.00 s: sounds like Sarah (the other sex) more than Mohammed (0.75 vs 0.78)'])] whisper=0.139 unheard=[] lively=21.4
+     take 7: bad=3 [('مَا', ['A->U']), ('نِصْحَى', ['said light (0.98 x plain a, needs <= 0.92): heavy letter not heard']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.77)'])] whisper=0.139 unheard=[] lively=24.4
+     take 8: bad=1 [('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.86)'])] whisper=0.139 unheard=[] lively=11.9
+   => BEST bad=0 [] whisper=0.139 (8 takes)
+      say: بَسّ أغلب الأحلام بتتنسي فِي دقايق مِن ساعت ما نِصْحَى.
+      heard: بس أغلب الأحلام بتتنسي فيه دقايق من ساعة منصحة
+      phones: b a s s e ʔ a v l a b i l a l ɛ m b i t i k n iː s iː f iː d e ʔ eː j m i n s aː t m a n u s ħ a
+[10] P/Mohammed: حطي كشكول جنب السرير… واكتبيه أول ما تصحي.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.7
+     take 2: bad=1 [('مَا', ['A->O'])] whisper=0.000 unheard=[] lively=17.2
+     take 3: bad=0 [] whisper=0.025 unheard=[] lively=14.5
+   => BEST bad=0 [] whisper=0.025 (3 takes)
+      say: حُطِّي كَشْكُول جَنْب السِّرِير، وِاكْتِبِيه أَوِّل ما تِصْحِي.
+      heard: حطي كشكول جنب السرير واجتبيه اول ما تصحي
+      phones: h o t i k a ʃ k uː l ɡ a m b i s s i r iː r w u k t i b iː h e aʊ l m a t u s h aɪ
+[11] P/Mohammed: وحتى اللي اتولدوا مش بيشوفوا… بيحلموا بالأصوات والريحة واللمس.
+     take 1: bad=1 [('مِش', ['dropped I'])] whisper=0.018 unheard=[] lively=20.1
+     take 2: bad=1 [('voice', ["third voice at 2.25 s: not Mohammed's voice (0.61 to the locked print)"])] whisper=0.018 unheard=[] lively=14.7
+     take 3: bad=0 [] whisper=0.055 unheard=[] lively=12.3
+     take 4: bad=0 [] whisper=0.018 unheard=[] lively=15.6
+   => BEST bad=0 [] whisper=0.055 (4 takes)
+      say: وحتى اللِّي اِتْوَلَدُوا مش بِيْشُوفُوا، بِيِحْلَمُوا بِالأَصْوَات وِالرِّيحَة وِاللَّمْس.
+      heard: وحتى الليه اتولدوا ومش بيشوفوا بيحلموا بالأصوات والريحة والحمس
+      phones: w a ħ a t a l iː ʔ i t a l a d uː m i ʃ b iː ʃ uː f u b i ħ l a m u b i a l ʔ a s w a t uː r r i ħ a w i l ħ a m s
+TOTAL dur 40.66 s | lines with vowel issues: 1 | worst whisper 0.139
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5465.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 420/527 [00:00<00:00, 4198.82it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5038.68it/s]
+[1] P/Mohammed: تفتحي عينِك… ومش قادرة تتحركي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13012.35it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25580.89it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('عِينِك', ['dropped I*']), ('تِتْحَرَّكِي', ['I->A (unclear)']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.81)'])] whisper=0.000 unheard=[] lively=16.4
+     take 2: bad=4 [('عِينِك', ['I->A (unclear)']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->O (unclear)']), ('voice', ["third voice at 0.75 s: not Mohammed's voice (0.59 to the locked print)"])] whisper=0.040 unheard=[] lively=19.4
+     take 3: bad=3 [('عِينِك', ['I->A (unclear)']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=3 [('عِينِك', ['dropped I*']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.080 unheard=[] lively=14.3
+     take 5: bad=2 [('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=15.4
+     take 6: bad=3 [('عِينِك', ['dropped I*', 'I->A (unclear)']), ('تِتْحَرَّكِي', ['I->O (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.67 vs 0.79)'])] whisper=0.000 unheard=[] lively=12.5
+     take 7: bad=5 [('تِفْتَحِي', ['dropped I*']), ('عِينِك', ['dropped I*', 'I->A (unclear)']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.69 vs 0.79)'])] whisper=0.000 unheard=[] lively=13.9
+     take 8: bad=3 [('عِينِك', ['I->A (unclear)', 'I->A (unclear)']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=2 [(3, 'قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), (4, 'تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تِفْتَحِي عِينِك، وِمِش قَادْرَة تتحركي.
+      heard: تفتحي عينك ومش قدرة تتحركي
+      phones: d ɪ f t a h iː a iː n ə k uː m ʃ q ɔ d r ɔ t ɔ t h a r r ɔ k
+TOTAL dur 40.56 s | lines with vowel issues: 1 | worst whisper 0.139
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4989.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 392/527 [00:00<00:00, 3918.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4986.82it/s]
+[1] P/Mohammed: تفتحي عينِك… ومش قادرة تتحركي.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18879.62it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23273.50it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('عِينِك', ['dropped I*']), ('تِتْحَرَّكِي', ['I->A (unclear)'])] whisper=0.080 unheard=[] lively=18.6
+     take 2: bad=2 [('عِينِك', ['I->A (unclear)', 'I->A (unclear)']), ('voice', ["third voice at 0.75 s: not Mohammed's voice (0.63 to the locked print)"])] whisper=0.000 unheard=[] lively=16.1
+     take 3: bad=2 [('عِينِك', ['dropped I*']), ('تِتْحَرَّكِي', ['I->O (unclear)', 'A->U'])] whisper=0.080 unheard=[] lively=14.5
+     take 4: bad=2 [('عِينِك', ['dropped I*']), ('تِتْحَرَّكِي', ['A->U'])] whisper=0.000 unheard=[] lively=16.1
+     take 5: bad=2 [('عِينِك', ['dropped I*', 'I->A (unclear)']), ('تِتْحَرَّكِي', ['I->A (unclear)'])] whisper=0.040 unheard=[] lively=13.0
+     take 6: bad=2 [('عِينِك', ['I->A (unclear)']), ('تِتْحَرَّكِي', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=15.6
+     take 7: bad=3 [('عِينِك', ['I->A (unclear)']), ('قَادْرَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.87)'])] whisper=0.000 unheard=[] lively=18.4
+     take 8: bad=3 [('عِينِك', ['I->A (unclear)']), ('تِتْحَرَّكِي', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.82)'])] whisper=0.000 unheard=[] lively=16.0
+   => BEST bad=2 [(1, 'عِينِك', ['dropped I*']), (4, 'تِتْحَرَّكِي', ['I->A (unclear)'])] whisper=0.08 (8 takes)  <-- CHECK
+      say: تِفْتَحِي عِينِك، وِمِش قَادْرَة تِتْحَرَّكِي.
+      heard: تفتح عينك ومش قدرة تتحرك
+      phones: d ɪ f t a h eː n ɪ k uɨ m ɪ ʃ ɔ d r ɔ d a t h ɔ r ɔ k
+TOTAL dur 40.62 s | lines with vowel issues: 1 | worst whisper 0.139
