@@ -312,4 +312,7 @@ ERRORS = [
      "me', the contagious Form I like مُعْدِي, no shadda, short e). His reading measured short on both (d 0.43, ii 0.43), but length "
      "from his reading is too noisy to gate (forced alignment)",
      "script and sticker «وعدتني», LEX وِعَدِتْنِي (source moaz)", "eps/FS_B05.py, eg_lexicon.LEX"),
+    ("2026-12-10", "A07 L1 «هتطول»: in 3 rounds the voice either dropped the t («هطول») or put a vowel in the t+ط pair",
+     "line reworded from moaz's own words: «قبل ما تدخل… جسمك بيطول زي المكرونة.» (بيطول has no t+ط pair)",
+     "eps/FS_A07.py"),
 ]
