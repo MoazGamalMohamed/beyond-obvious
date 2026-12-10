@@ -461,3 +461,106 @@ l7 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | جلدي@0.53 | بيع
 l8 cut 0.00s flow=tight nbad=0 pauses=0 | بس@0.00 | في@0.22 | حيوانات@0.38 | دمها@0.88 | أزرق@1.28 | بجد!@1.66
 l9 cut 0.12s flow=tight nbad=1 pauses=0 | زي@0.00 | الأخطبوط@0.26 | دمه@0.90 | فيه@1.38 | نحاس@1.64 | بدل@2.02 | الحديد،@2.30 | فبيبقى@2.84 | أزرق.@3.38
 l10 cut 0.08s flow=tight nbad=0 pauses=0 | يعني@0.00 | دمه@0.46 | أزرق؟!@0.68
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7787.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  81%|████████  | 427/527 [00:00<00:00, 4269.46it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5060.40it/s]
+[2] P/Mohammed: الدم اللي فيه أكسجين أحمر فاتح، واللي من غير أكسجين أحمر غامق.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26326.55it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27247.05it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('فَاتِح', ['dropped I*']), ('غَامِق', ['dropped I', 'MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.77)'])] whisper=0.017 unheard=[] lively=13.0
+     take 2: bad=1 [('غَامِق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.1
+     take 3: bad=1 [('الدَّمّ', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.0
+     take 4: bad=2 [('أُكْسِجِين', ['dropped U']), ('voice', ['third voice at 3.25 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.78)'])] whisper=0.000 unheard=[] lively=15.0
+     take 5: bad=1 [('فَاتِح', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.0
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=14.8
+     take 7: bad=1 [('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.89)', 'third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.79)'])] whisper=0.000 unheard=[] lively=15.8
+     take 8: bad=0 [] whisper=0.052 unheard=[] lively=19.0
+   => BEST bad=0 [] whisper=0.052 (8 takes)
+      say: الدَّمّ اللي فيه أكسجين أَحْمَر فَاتِح، واللي مِن غِير أُكْسِجِين أحمر غَامِء.
+      heard: الدم اللي فيه اكسيجين احمر فتح واللي من غير اكسيجين احمر غامق
+      phones: ɪ d a m m ɪ l i f iː ʊ k s i ɡ iː n a x m a r f a t e h w u l l ɪ m ɪ n r iː r ʊ k s i ɡ iː n a x m a r r ɛ m ɪ
+[9] P/Mohammed: زي الأخطبوط… دمه فيه نحاس بدل الحديد.
+     take 1: bad=1 [('voice', ['third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.83)'])] whisper=0.000 unheard=[] lively=15.9
+     take 2: bad=1 [('الأُخْطُبُوط', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=24.7
+     take 3: bad=1 [('الأُخْطُبُوط', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.69 vs 0.80)'])] whisper=0.029 unheard=[] lively=14.8
+     take 5: bad=3 [('الأُخْطُبُوط', ['article l not said (ال dropped)']), ('نَحَاس', ['dropped A']), ('voice', ['third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.82)'])] whisper=0.057 unheard=[] lively=13.2
+     take 6: bad=1 [('نَحَاس', ['dropped A'])] whisper=0.029 unheard=[] lively=15.2
+     take 7: bad=1 [('الأُخْطُبُوط', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=13.6
+     take 8: bad=1 [('voice', ["third voice at 0.25 s: not Mohammed's voice (0.61 to the locked print)"])] whisper=0.000 unheard=[] lively=35.7
+   => BEST bad=1 [(-1, 'voice', ["third voice at 0.25 s: not Mohammed's voice (0.61 to the locked print)"])] whisper=0.0 (8 takes)  <-- CHECK
+      say: زَيّ الأُخْطُبُوط، دَمُّه فِيه نَحَاس بَدَل الحَدِيد.
+      heard: زي الأخطبوط دمه فيه نحاس بدل الحديد
+      phones: z aɪ i l x t b uː t d a m u f iː n a h ɛ s b a d a l e l a d iː d
+TOTAL dur 29.93 s | lines with vowel issues: 1 | worst whisper 0.148
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5187.77it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 406/527 [00:00<00:00, 4056.92it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5018.20it/s]
+[9] P/Mohammed: زي الأخطبوط… دمه فيه نحاس بدل الحديد.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13455.08it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 18134.14it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.029 unheard=[] lively=15.4
+     take 2: bad=2 [('نَحَاس', ['dropped A']), ('الحَدِيد', ['article il- not said (ال dropped)'])] whisper=0.186 unheard=[] lively=27.2
+     take 3: bad=1 [('نَحَاس', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 4: bad=1 [('نَحَاس', ['dropped A'])] whisper=0.029 unheard=[] lively=12.8
+     take 5: bad=1 [('نَحَاس', ['dropped A'])] whisper=0.000 unheard=[] lively=20.4
+     take 6: bad=0 [] whisper=0.029 unheard=[] lively=13.0
+   => BEST bad=0 [] whisper=0.029 (6 takes)
+      say: زَيّ الأُخْطُبُوط، دَمُّه فِيه نَحَاس بَدَل الحَدِيد.
+      heard: زي الأخطبوط دمه فيه لحاس بدل الحديد
+      phones: z a l u x t b uː t d a m u f i n a h a z b a d e l a l ħ a d iː d
+TOTAL dur 29.82 s | lines with vowel issues: 0 | worst whisper 0.148
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15086.40it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19257.53it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | دي@0.00 | أنا@0.27 | متأكدة@0.35 | منها:@0.81 | الدم@1.13 | جوه@1.53 | العروق@1.77 | أزرق!@2.05
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | الدم@0.00 | عمره@0.50 | ما@0.86 | بيبقى@1.00 | أزرق.@1.36
+l2 cut 0.00s flow=raw nbad=0 pauses=2 | الدم@0.00 | اللي@0.52 | فيه@0.72 | أكسجين@0.88 | أحمر@1.36 | فاتح،@1.72 | واللي@2.08 | من@2.66 | غير@2.76 | أكسجين@3.02 | أحمر@3.64 | غامق.@4.28
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | أمال@0.00 | العروق@0.32 | شكلها@0.64 | أزرق@1.06 | ليه؟@1.44
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | النور@0.54 | وهو@0.86 | داخل@1.14 | جلدِك@1.50 | وخارج@1.86 | منه@2.24 | بيتلخبط.@2.54
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | اللون@0.00 | الأحمر@0.30 | بيدخل@0.76 | جوه@1.32 | أكتر@1.58 | والأزرق@1.96 | بيرجع@2.72 | لعينِك.@3.16
+l6 cut 0.00s flow=protect nbad=0 pauses=0 | فتشوفي@0.00 | العرق@0.40 | أزرق@0.80 | وهو@1.24 | جواه@1.82 | دم@2.10 | أحمر.@2.32
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | جلدي@0.53 | بيعمل@0.83 | فلتر؟!@1.17
+l8 cut 0.00s flow=tight nbad=0 pauses=0 | بس@0.00 | في@0.24 | حيوانات@0.38 | دمها@0.88 | أزرق@1.28 | بجد!@1.66
+l9 cut 0.10s flow=tight nbad=0 pauses=0 | زي@0.00 | الأخطبوط@0.20 | دمه@0.78 | فيه@1.22 | نحاس@1.40 | بدل@1.76 | الحديد.@2.04
+l10 cut 0.08s flow=tight nbad=0 pauses=0 | يعني@0.00 | دمه@0.46 | أزرق؟!@0.68
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5223.17it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  76%|███████▋  | 402/527 [00:00<00:00, 4016.34it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4809.69it/s]
+[2] P/Mohammed: الدم اللي فيه أكسجين أحمر فاتح، واللي من غير أكسجين أحمر غامق.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14882.75it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23124.92it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الدَّمّ', ['article il- not said (ال dropped)']), ('غَامِق', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.0
+     take 2: bad=1 [('غَامِق', ['dropped I', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.017 unheard=[] lively=13.1
+     take 3: bad=2 [('أُكْسِجِين', ['dropped U']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.78)', "third voice at 2.00 s: not Mohammed's voice (0.40 to the locked print)"])] whisper=0.017 unheard=[] lively=13.5
+     take 4: bad=2 [('أُكْسِجِين', ['dropped I']), ('أُكْسِجِين', ['dropped I'])] whisper=0.017 unheard=[] lively=15.1
+     take 5: bad=1 [('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.80)'])] whisper=0.017 unheard=[] lively=17.1
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=14.0
+     take 7: bad=0 [] whisper=0.017 unheard=[] lively=12.7
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: الدم اللِّي فِيه أُكْسِجِين أَحْمَر فَاتِح، وِاللِّي مِن غير أكسجين أَحْمَر غَامِء.
+      heard: الدم اللي فيه اكسجين احمر فاتح واللي من غير اكسجين احمر غامق
+      phones: i d e m m e l iː f iː u k s i dʒ iː n a x m a r f ɛ t e h w i l l iː m i n r ə r u k s i dʒ iː n a x m a r r ɛ m i
+TOTAL dur 29.81 s | lines with vowel issues: 0 | worst whisper 0.148
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 18578.26it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26565.82it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | دي@0.00 | أنا@0.27 | متأكدة@0.35 | منها:@0.81 | الدم@1.13 | جوه@1.53 | العروق@1.77 | أزرق!@2.05
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | الدم@0.00 | عمره@0.50 | ما@0.86 | بيبقى@1.00 | أزرق.@1.36
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | الدم@0.00 | اللي@0.62 | فيه@0.84 | أكسجين@1.14 | أحمر@1.70 | فاتح،@2.06 | واللي@2.50 | من@2.96 | غير@3.08 | أكسجين@3.28 | أحمر@3.86 | غامق.@4.30
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | أمال@0.00 | العروق@0.32 | شكلها@0.64 | أزرق@1.06 | ليه؟@1.44
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | النور@0.54 | وهو@0.86 | داخل@1.14 | جلدِك@1.50 | وخارج@1.86 | منه@2.24 | بيتلخبط.@2.54
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | اللون@0.00 | الأحمر@0.30 | بيدخل@0.76 | جوه@1.32 | أكتر@1.58 | والأزرق@1.96 | بيرجع@2.72 | لعينِك.@3.16
+l6 cut 0.00s flow=protect nbad=0 pauses=0 | فتشوفي@0.00 | العرق@0.40 | أزرق@0.80 | وهو@1.24 | جواه@1.82 | دم@2.10 | أحمر.@2.32
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | جلدي@0.53 | بيعمل@0.83 | فلتر؟!@1.17
+l8 cut 0.00s flow=tight nbad=0 pauses=0 | بس@0.00 | في@0.24 | حيوانات@0.38 | دمها@0.88 | أزرق@1.28 | بجد!@1.66
+l9 cut 0.10s flow=tight nbad=0 pauses=0 | زي@0.00 | الأخطبوط@0.20 | دمه@0.78 | فيه@1.22 | نحاس@1.40 | بدل@1.76 | الحديد.@2.04
+l10 cut 0.08s flow=tight nbad=0 pauses=0 | يعني@0.00 | دمه@0.46 | أزرق؟!@0.68
