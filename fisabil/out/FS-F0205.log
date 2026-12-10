@@ -519,3 +519,86 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: عينك بتتحرك بسرعة ومخك شغال كأنك صحية
       phones: a iː n ɪ ɡ b y t a t a r a d b u s uː r a uː m u x i k ʃ a dʒ ɛ l k e ɪ n n e k s a h j
 TOTAL dur 32.91 s | lines with vowel issues: 1 | worst whisper 0.117
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7228.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6225.25it/s]
+[1] P/Mohammed: عينِك بتلف بسرعة… ومخك شغال كإنِك صاحية.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44764.02it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43776.38it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.028 unheard=[] lively=16.3
+     take 2: bad=2 [('عِينِك', ['I->A (unclear)']), ('كَإِنِّك', ['I->A (unclear)'])] whisper=0.028 unheard=[] lively=13.1
+     take 3: bad=3 [('عِينِك', ['I->A (unclear)', 'I->A (unclear)']), ('كَإِنِّك', ['I->A (unclear)']), ('صَاحْيَة', ['extra vowel A where the script has a sukun'])] whisper=0.098 unheard=[] lively=13.7
+     take 4: bad=1 [('كَإِنِّك', ['I->A (unclear)'])] whisper=0.028 unheard=[] lively=25.9
+     take 5: bad=2 [('عِينِك', ['I->A (unclear)']), ('بِتْلِفّ', ['extra vowel I'])] whisper=0.126 unheard=[] lively=13.5
+     take 6: bad=1 [('عِينِك', ['I->A (unclear)'])] whisper=0.056 unheard=[] lively=14.7
+     take 7: bad=3 [('عِينِك', ['I->A (unclear)']), ('بِتْلِفّ', ['extra vowel U']), ('صَاحْيَة', ['said light (1.04 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.028 unheard=[] lively=13.9
+     take 8: bad=2 [('عِينِك', ['I->A (unclear)', 'I->A (unclear)']), ('كَإِنِّك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=16.2
+   => BEST bad=0 [] whisper=0.028 (8 takes)
+      say: عِينِك بِتْلِفّ بِسُرْعَة، وِمُخِّك شَغَّال كَإِنِّك صَاحْيَة.
+      heard: عينك بتلف بسرعة ومخك شغال كإنك صحية
+      phones: a h iː n ɪ ɡ b ɪ t l ɪ f y b ə s ʊ r a w y m ʊ x ɪ k ʃ a v ɛ l k ɛ ɪ n m ə k s a x iː a
+TOTAL dur 32.74 s | lines with vowel issues: 0 | worst whisper 0.117
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43480.23it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43403.42it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | وبعدين@0.00 | بييجي@0.48 | نوم@1.16 | الأحلام.@1.28
+l1 cut 0.03s flow=tight nbad=0 pauses=0 | عينِك@0.00 | بتلف@0.35 | بسرعة@0.73 | ومخك@1.17 | شغال@1.70 | كإنِك@2.08 | صاحية.@2.52
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | لو@0.18 | حلمت@0.30 | إني@0.64 | بجري@0.82 | رجلي@1.14 | هتجري؟@1.44
+l3 cut 0.10s flow=tight nbad=0 pauses=0 | لأ@0.00 | عشان@0.24 | جسمِك@0.88 | بيعمل@1.24 | حاجة@1.56 | عبقرية.@1.80
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | بيقفل@0.00 | كل@0.70 | العضلات@0.90 | تقريبًا@1.38 | ماعدا@2.04 | النَّفَس.@2.36
+l5 cut 0.17s flow=tight nbad=0 pauses=0 | عشان@0.00 | متقوميش@0.39 | تجري@0.73 | وإنتي@1.07 | بتحلمي!@1.48
+l6 cut 0.00s flow=tight nbad=1 pauses=0 | يعني@0.00 | أنا@0.33 | كل@0.45 | ليلة@0.75 | متكتفة؟!@1.11
+l7 cut 0.45s flow=tight nbad=0 pauses=0 | في@0.00 | كل@0.10 | مرة@0.32 | بتحلمي@0.58 | فيها@0.96 | وده@1.36 | اللي@1.77 | بيحميكي.@1.85
+l8 cut 0.00s flow=raw nbad=0 pauses=1 | وفي@0.00 | نوم@0.38 | الأحلام@0.54 | الجزء@0.98 | اللي@1.80 | بيحس@2.02 | بالمشاعر@2.50 | شغال@3.20 | جامد.@3.62
+l9 cut 0.12s flow=tight nbad=0 pauses=0 | والجزء@0.00 | اللي@0.42 | بيفكر@0.52 | نايم.@1.02
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.27 | بحلم@0.49 | إني@0.79 | بطير@1.01 | ومش@1.38 | بستغرب!@1.60
+l11 cut 0.24s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | المخ@0.40 | مش@0.86 | بيسأل:@1.02 | إزاي@1.31 | ده@1.79 | حصل؟@1.93
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8180.57it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 6266.22it/s]
+[6] E/Mariam: يعني أنا كل ليلة… متكتفة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20088.39it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20446.52it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=21.6
+     take 2: bad=2 [('أَنَا', ['dropped A']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=23.6
+     take 3: bad=1 [('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=23.9
+     take 4: bad=1 [('كُلّ', ['extra vowel A', 'extra vowel A'])] whisper=0.000 unheard=[] lively=23.8
+     take 5: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=12.5
+     take 6: bad=1 [('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.237 unheard=[] lively=22.9
+     take 7: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.280 unheard=[] lively=14.9
+     take 8: bad=2 [('أَنَا', ['dropped A']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=15.5
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: يَعْنِي أَنَا كُلّ لِيلَة، مِتْكَتِّفَة؟
+      heard: يعني أنا كل ليلة متكتفة؟
+      phones: j a n i ɛ n a k u l l iː l a m i k a t i f a
+[8] P/Mohammed: وفي نوم الأحلام… الجزء اللي بيحس بالمشاعر شغال جامد.
+     take 1: bad=2 [('الجُزْء', ['article il- not said (ال dropped)']), ('بِالمَشَاعِر', ['dropped I*'])] whisper=0.091 unheard=[] lively=13.6
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=15.7
+     take 3: bad=2 [('الأَحْلَام', ['article il- not said (ال dropped)']), ('بِالمَشَاعِر', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: وِفِي نُوم الأَحْلَام، الجزء اللِّي بِيْحِسّ بالمشاعر شَغَّال جَامِد.
+      heard: وفي نوم الأحلام الجزء اللي بيحس بالمشاعر شغال جامد
+      phones: w u f iː n uː m i l a l e m i l ɡ u z i l l iː b i h e s s i b i l l m a ʃ eː æ r ʃ a x e l ɡ eː m i d
+TOTAL dur 30.14 s | lines with vowel issues: 0 | worst whisper 0.117
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45495.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42940.68it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | وبعدين@0.00 | بييجي@0.48 | نوم@1.16 | الأحلام.@1.28
+l1 cut 0.03s flow=tight nbad=0 pauses=0 | عينِك@0.00 | بتلف@0.35 | بسرعة@0.73 | ومخك@1.17 | شغال@1.70 | كإنِك@2.08 | صاحية.@2.52
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | لو@0.18 | حلمت@0.30 | إني@0.64 | بجري@0.82 | رجلي@1.14 | هتجري؟@1.44
+l3 cut 0.10s flow=tight nbad=0 pauses=0 | لأ@0.00 | عشان@0.24 | جسمِك@0.88 | بيعمل@1.24 | حاجة@1.56 | عبقرية.@1.80
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | بيقفل@0.00 | كل@0.70 | العضلات@0.90 | تقريبًا@1.38 | ماعدا@2.04 | النَّفَس.@2.36
+l5 cut 0.17s flow=tight nbad=0 pauses=0 | عشان@0.00 | متقوميش@0.39 | تجري@0.73 | وإنتي@1.07 | بتحلمي!@1.48
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | أنا@0.26 | كل@0.38 | ليلة@0.64 | متكتفة؟!@1.00
+l7 cut 0.45s flow=tight nbad=0 pauses=0 | في@0.00 | كل@0.10 | مرة@0.32 | بتحلمي@0.58 | فيها@0.96 | وده@1.36 | اللي@1.77 | بيحميكي.@1.85
+l8 cut 0.00s flow=tight nbad=0 pauses=0 | وفي@0.00 | نوم@0.30 | الأحلام@0.52 | الجزء@1.12 | اللي@1.82 | بيحس@2.10 | بالمشاعر@2.60 | شغال@3.36 | جامد.@3.76
+l9 cut 0.12s flow=tight nbad=0 pauses=0 | والجزء@0.00 | اللي@0.42 | بيفكر@0.52 | نايم.@1.02
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.27 | بحلم@0.49 | إني@0.79 | بطير@1.01 | ومش@1.38 | بستغرب!@1.60
+l11 cut 0.24s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | المخ@0.40 | مش@0.86 | بيسأل:@1.02 | إزاي@1.31 | ده@1.79 | حصل؟@1.93
