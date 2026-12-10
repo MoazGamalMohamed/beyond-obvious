@@ -225,3 +225,170 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
      take 1: bad=3 [('قَال', ['MSA q (Egyptian says a glottal stop)']), ('دَوَّر', ['dropped A*']), ('وِمَلَقَاهُوش', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.131 unheard=[] lively=11.8
      take 2: bad=6 [('وِأَوِّل', ['I->A (unclear)']), ('فَضَا', ['A->U']), ('صِينِي', ['dropped I']), ('قَال', ['MSA q (Egyptian says a glottal stop)']), ('دَوَّر', ['dropped A*']), ('وِمَلَقَاهُوش', ['dropped A*', 'dropped A*'])] whisper=0.024 unheard=[] lively=14.8
      take 3: bad=1 [('قَال', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.048 unheard=[] lively=18.3
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13175.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12218.90it/s]
+[0] E/Mariam: سور الصين بيبان من القمر… دي أكيدة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 30176.90it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 35192.89it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.061 unheard=[] lively=22.9
+     take 2: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['article il- not said (ال dropped)'])] whisper=0.061 unheard=[] lively=15.6
+     take 3: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['I->A (unclear)'])] whisper=0.061 unheard=[] lively=15.3
+     take 4: bad=3 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.152 unheard=[] lively=23.7
+     take 5: bad=3 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.091 unheard=[] lively=20.1
+     take 6: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.061 unheard=[] lively=14.9
+     take 7: bad=3 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.030 unheard=[] lively=22.2
+     take 8: bad=3 [('الصِّين', ['interdental th/dh (not Egyptian)', 'article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('القَمَر', ['dropped A*', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.362 unheard=['بيبان'] lively=14.2
+   => BEST bad=2 [(1, 'الصِّين', ['article il- not said (ال dropped)']), (4, 'القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.061 (8 takes)  <-- CHECK
+      say: سُور الصِّين بِيْبَان مِن القَمَر، دِي أَكِيدَة!
+      heard: سور الصن بيبن من القمر دي أكيدة
+      phones: s u r s s i b iː b a m i n l q a m a r d i ʔ a k iː d a
+[3] E/Mariam: ومن الفضاء القريب؟
+     take 1: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=22.9
+     take 2: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.338 unheard=[] lively=24.1
+     take 3: bad=0 [] whisper=0.338 unheard=[] lively=19.6
+     take 4: bad=2 [('وِمِن', ['dropped I']), ('الفَضَا', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.338 unheard=[] lively=22.7
+     take 5: bad=1 [('الفَضَا', ['dropped A*', 'extra vowel A'])] whisper=0.338 unheard=[] lively=26.2
+     take 6: bad=2 [('وِمِن', ['dropped I']), ('القَرِيب', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=18.2
+     take 7: bad=2 [('الفَضَا', ['A->U']), ('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.338 unheard=[] lively=27.3
+     take 8: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=23.3
+   => BEST bad=0 [] whisper=0.338 (8 takes)  <-- CHECK
+      say: وِمِن الفضا الءَرِيب؟
+      heard: ومن الفضل قريب
+      phones: w iː m i n a l f a d a l ʔ a ɹ iː b
+[5] P/Mohammed: السور طويل أوي… بس عرضه كام متر بس، ولونه قريب من لون الأرض.
+     take 1: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('قُرَيِّب', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.120 unheard=[] lively=13.8
+     take 2: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('عَرْضُه', ['extra vowel A']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=13.2
+     take 3: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('طَوِيل', ['dropped I']), ('بَسّ', ['extra vowel A'])] whisper=0.035 unheard=[] lively=15.0
+     take 4: bad=1 [('السُّور', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=14.3
+     take 5: bad=1 [('السُّور', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=13.4
+     take 6: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('طَوِيل', ['said light (1.88 x plain a, needs <= 0.92): heavy letter not heard']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=14.8
+     take 7: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('عَرْضُه', ['extra vowel A']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.120 unheard=[] lively=14.5
+     take 8: bad=2 [('السُّور', ['article il- not said (ال dropped)']), ('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.74 vs 0.75)'])] whisper=0.053 unheard=[] lively=17.7
+   => BEST bad=1 [(0, 'السُّور', ['article il- not said (ال dropped)'])] whisper=0.035 (8 takes)  <-- CHECK
+      say: السُّور طويل أَوِي، بَسّ عَرْضُه كام مِتْر بَسّ، وِلُونُه قريب مِن لون الأَرْض.
+      heard: الصور طويل قوي بس عرضه كان متر بس ولونه قريب من لون الأرض
+      phones: s u r t a iː l aʊ i b a s s a h a r d u k e m m e t r b e s w u l uː n u o r ɔ e b m i l l u n u l a r d
+[8] P/Mohammed: وأول رائد فضاء صيني قال إنه دور عليه… وملقاهوش.
+     take 1: bad=2 [('قَال', ['MSA q (Egyptian says a glottal stop)']), ('وِمَلَقَاهُوش', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.155 unheard=[] lively=13.4
+     take 2: bad=5 [('وِأَوِّل', ['extra vowel A']), ('رَائِد', ['A->U']), ('قَال', ['MSA q (Egyptian says a glottal stop)']), ('دَوَّر', ['dropped A*']), ('وِمَلَقَاهُوش', ['dropped A*'])] whisper=0.024 unheard=[] lively=16.5
+     take 3: bad=3 [('وِأَوِّل', ['I->A (unclear)']), ('دَوَّر', ['dropped A*', 'dropped A*', 'shadda not held (doubled consonant said single) (0.57 vs moaz 1.85)']), ('وِمَلَقَاهُوش', ['dropped A*', 'dropped A*'])] whisper=0.210 unheard=['رايد'] lively=13.5
+     take 4: bad=0 [] whisper=0.048 unheard=[] lively=11.9
+     take 5: bad=1 [('وِمَلَقَاهُوش', ['dropped A*'])] whisper=0.210 unheard=['رايد', 'فدا'] lively=34.0
+     take 6: bad=1 [('وِأَوِّل', ['extra vowel A'])] whisper=0.210 unheard=['فدا'] lively=15.2
+     take 7: bad=2 [('وِأَوِّل', ['I->A (unclear)']), ('وِمَلَقَاهُوش', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.131 unheard=[] lively=13.3
+     take 8: bad=1 [('وِمَلَقَاهُوش', ['dropped A*'])] whisper=0.024 unheard=[] lively=13.8
+   => BEST bad=0 [] whisper=0.048 (8 takes)
+      say: وِأَوِّل رَائِد فَضَا صيني ءَال إنه دَوَّر عَلِيه، وِمَلَأَاهُوش.
+      heard: وأول رائط فضى صيني قال أنه دور عليه وملأهوش
+      phones: w aʊ l r ɔ ʔ i t f ɔ d ɔ s iː n i ɛ l i n n u d aʊ w a r a l eː w u m ɛ l ɛ ɛ h uː ʃ
+[11] P/Mohammed: والطريف إن رواد الفضاء صوروا أهرامات الجيزة من فوق… بالكاميرا.
+     take 1: bad=2 [('فُوق', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.50 s: sounds like Mahmoud, not Mohammed (0.79 vs 0.94)', 'third voice at 2.75 s: sounds like Yehia, not Mohammed (0.67 vs 0.83)'])] whisper=0.018 unheard=[] lively=16.2
+     take 2: bad=2 [('أَهْرَامَات', ['extra vowel A where the script has a sukun']), ('فُوق', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.078 unheard=[] lively=15.9
+     take 3: bad=1 [('بِالكَامِيرَا', ['dropped I'])] whisper=0.000 unheard=[] lively=13.2
+     take 4: bad=3 [('صَوَّرُوا', ['dropped U']), ('فُوق', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["third voice at 3.25 s: not Mohammed's voice (0.56 to the locked print)"])] whisper=0.035 unheard=[] lively=13.3
+     take 5: bad=3 [('وِالطَّرِيف', ['said light (1.55 x plain a, needs <= 0.92): heavy letter not heard']), ('فُوق', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.81)'])] whisper=0.000 unheard=[] lively=15.3
+     take 6: bad=0 [] whisper=0.095 unheard=[] lively=15.4
+     take 7: bad=2 [('أَهْرَامَات', ['A->U']), ('voice', ["third voice at 3.25 s: not Mohammed's voice (0.60 to the locked print)"])] whisper=0.018 unheard=[] lively=15.5
+     take 8: bad=1 [('أَهْرَامَات', ['extra vowel A where the script has a sukun'])] whisper=0.095 unheard=[] lively=15.9
+   => BEST bad=0 [] whisper=0.095 (8 takes)
+      say: والطريف إن رُوَّاد الفضا صَوَّرُوا أَهْرَامَات الجيزة من فُوء، بِالكَامِيرَا.
+      heard: والطريف ان رواد الفضى صوروا اهرامات الجيزة من فوق بالكميرة
+      phones: w o t o r iː f i n n u r uː w a d e l f a d a s aʊ w a r uː a h r a m e t e l ɡ iː z e m i n f uː p b i l k a m iː r e
+TOTAL dur 37.74 s | lines with vowel issues: 2 | worst whisper 0.338
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 16341.38it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12703.80it/s]
+[0] E/Mariam: سور الصين بيبان من القمر… دي أكيدة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45150.42it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42042.61it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.061 unheard=[] lively=17.7
+     take 2: bad=1 [('الصِّين', ['article il- not said (ال dropped)'])] whisper=0.061 unheard=[] lively=15.9
+     take 3: bad=3 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['I->A (unclear)']), ('القَمَر', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=24.3
+     take 4: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['dropped A*', 'article il- not said (ال dropped)', 'article l not said (ال dropped)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.061 unheard=[] lively=15.6
+     take 5: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['dropped I'])] whisper=0.030 unheard=[] lively=21.9
+     take 6: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.061 unheard=[] lively=16.5
+     take 7: bad=3 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('القَمَر', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.061 unheard=[] lively=24.5
+     take 8: bad=3 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['dropped I']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'article l not said (ال dropped)'])] whisper=0.166 unheard=[] lively=16.4
+   => BEST bad=1 [(1, 'الصِّين', ['article il- not said (ال dropped)'])] whisper=0.061 (8 takes)  <-- CHECK
+      say: سُور الصين بِيْبَان مِن القمر، دِي أَكِيدَة!
+      heard: صور الصين بيبن من الأمر دي أكيدة
+      phones: s uː r s s iː n b i b a n m i n a l ʔ a m a r dʒ i ʔ a k iː d a
+[3] E/Mariam: ومن الفضاء القريب؟
+     take 1: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 unheard=[] lively=29.0
+     take 2: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 unheard=[] lively=26.8
+     take 3: bad=1 [('وِمِن', ['dropped I'])] whisper=0.338 unheard=[] lively=25.7
+     take 4: bad=0 [] whisper=0.338 unheard=[] lively=17.6
+     take 5: bad=1 [('الفَضَا', ['article il- not said (ال dropped)'])] whisper=0.613 unheard=[] lively=18.3
+     take 6: bad=2 [('وِمِن', ['dropped I']), ('الفَضَا', ['dropped A*', 'article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=24.1
+     take 7: bad=2 [('وِمِن', ['dropped I']), ('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 unheard=[] lively=22.2
+     take 8: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)', 'dropped A*', 'article l not said (ال dropped)'])] whisper=0.338 unheard=[] lively=26.6
+   => BEST bad=0 [] whisper=0.338 (8 takes)  <-- CHECK
+      say: ومن الفَضَا الءَرِيب؟
+      heard: ومن الفضل قريب
+      phones: w u m i n i a l f a d a l ʔ a ɹ iː b
+[5] P/Mohammed: السور طويل أوي… بس عرضه كام متر بس، ولونه قريب من لون الأرض.
+     take 1: bad=2 [('السُّور', ['article il- not said (ال dropped)']), ('قُرَيِّب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.035 unheard=[] lively=11.2
+     take 2: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('قُرَيِّب', ['dropped A*']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=12.1
+     take 3: bad=2 [('السُّور', ['article il- not said (ال dropped)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.053 unheard=[] lively=13.9
+     take 4: bad=2 [('السُّور', ['article il- not said (ال dropped)']), ('عَرْضُه', ['extra vowel A'])] whisper=0.035 unheard=[] lively=14.3
+     take 5: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('طَوِيل', ['said light (1.15 x plain a, needs <= 0.92): heavy letter not heard']), ('عَرْضُه', ['extra vowel A'])] whisper=0.035 unheard=[] lively=14.6
+     take 6: bad=4 [('السُّور', ['article il- not said (ال dropped)']), ('طَوِيل', ['said light (1.61 x plain a, needs <= 0.92): heavy letter not heard']), ('عَرْضُه', ['extra vowel A']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.018 unheard=[] lively=12.4
+     take 7: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('عَرْضُه', ['extra vowel A']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.120 unheard=[] lively=14.5
+     take 8: bad=2 [('السُّور', ['article il- not said (ال dropped)']), ('عَرْضُه', ['extra vowel A'])] whisper=0.035 unheard=[] lively=15.6
+   => BEST bad=2 [(0, 'السُّور', ['article il- not said (ال dropped)']), (4, 'عَرْضُه', ['extra vowel A'])] whisper=0.035 (8 takes)  <-- CHECK
+      say: السور طَوِيل أَوِي، بَسّ عَرْضُه كَام مِتْر بَسّ، ولونه ءُرَيِّب من لُون الأَرْض.
+      heard: الصور طويل قوي بس عرضه كان متر بس ولونه قريب من لون الأرض
+      phones: s uː r t a w i l a iː b a s a a r d u k e m e t r b e s w u l uː n u o r a b m e n l u n u l a r d
+TOTAL dur 37.82 s | lines with vowel issues: 2 | worst whisper 0.338
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13920.09it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11878.18it/s]
+[0] E/Mariam: سور الصين بيبان من القمر… دي أكيدة!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 50074.19it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26451.19it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['بيبان'] lively=17.7
+     take 2: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['article il- not said (ال dropped)'])] whisper=0.061 unheard=[] lively=24.5
+     take 3: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=16.9
+     take 4: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['dropped A*', 'extra vowel A'])] whisper=0.061 unheard=[] lively=23.1
+     take 5: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.030 unheard=[] lively=27.1
+     take 6: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('أَكِيدَة', ['dropped A'])] whisper=0.210 unheard=['بيبان'] lively=21.6
+     take 7: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('مِن', ['dropped I'])] whisper=0.030 unheard=[] lively=22.8
+     take 8: bad=2 [('الصِّين', ['article il- not said (ال dropped)']), ('القَمَر', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.091 unheard=[] lively=21.4
+   => BEST bad=2 [(1, 'الصِّين', ['article il- not said (ال dropped)']), (4, 'القَمَر', ['MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)'])] whisper=0.03 (8 takes)  <-- CHECK
+      say: سور الصِّين بِيْبَان من القَمَر، دي أَكِيدَة!
+      heard: سور الصين بيبن من القمر دي أكيدة
+      phones: s uː r s s i n b iː b a n m ə n l q a m a r dʒ i ʔ a k iː d a
+[3] E/Mariam: ومن الفضاء القريب؟
+     take 1: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.338 unheard=[] lively=23.2
+     take 2: bad=2 [('الفَضَا', ['dropped A*']), ('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 unheard=[] lively=28.6
+     take 3: bad=3 [('وِمِن', ['dropped I']), ('الفَضَا', ['extra vowel A']), ('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=26.0
+     take 4: bad=3 [('وِمِن', ['dropped I']), ('الفَضَا', ['dropped A*', 'article l not said (ال dropped)']), ('القَرِيب', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.062 unheard=[] lively=18.2
+     take 5: bad=3 [('وِمِن', ['dropped I']), ('الفَضَا', ['dropped A*']), ('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 unheard=[] lively=20.9
+     take 6: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 unheard=[] lively=16.6
+     take 7: bad=1 [('القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.338 unheard=[] lively=18.4
+     take 8: bad=2 [('وِمِن', ['dropped I']), ('الفَضَا', ['dropped A*', 'said light (0.95 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.338 unheard=[] lively=23.3
+   => BEST bad=1 [(2, 'القَرِيب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.062 (8 takes)  <-- CHECK
+      say: ومن الفضا القَرِيب؟
+      heard: ومن الفضل القريب
+      phones: w u m i n i l f ɑ d a l q a r iː b
+[5] P/Mohammed: السور طويل أوي… بس عرضه كام متر بس، ولونه قريب من لون الأرض.
+     take 1: bad=4 [('السُّور', ['article il- not said (ال dropped)']), ('عَرْضُه', ['extra vowel A']), ('قُرَيِّب', ['MSA q (Egyptian says a glottal stop)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=12.8
+     take 2: bad=2 [('السُّور', ['article il- not said (ال dropped)']), ('قُرَيِّب', ['dropped A*'])] whisper=0.053 unheard=[] lively=14.6
+     take 3: bad=2 [('السُّور', ['article il- not said (ال dropped)']), ('طَوِيل', ['said light (1.63 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.035 unheard=[] lively=13.9
+     take 4: bad=4 [('السُّور', ['article il- not said (ال dropped)']), ('طَوِيل', ['said light (1.89 x plain a, needs <= 0.92): heavy letter not heard']), ('مِن', ['I->A (unclear)']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=13.2
+     take 5: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('عَرْضُه', ['extra vowel A']), ('قُرَيِّب', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.035 unheard=[] lively=14.5
+     take 6: bad=1 [('السُّور', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=14.8
+     take 7: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('مِتْر', ['extra vowel e']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.035 unheard=[] lively=14.5
+     take 8: bad=3 [('السُّور', ['article il- not said (ال dropped)']), ('بَسّ', ['extra vowel A']), ('قُرَيِّب', ['dropped A*'])] whisper=0.035 unheard=[] lively=19.9
+   => BEST bad=1 [(0, 'السُّور', ['article il- not said (ال dropped)'])] whisper=0.035 (8 takes)  <-- CHECK
+      say: السور طَوِيل أَوِي، بس عَرْضُه كام مِتْر بَسّ، وِلُونُه قريب من لُون الأَرْض.
+      heard: الصور طويل قوي بس عرضه كان متر بس ولونه قريب من لون الأرض
+      phones: s u r t aʊ iː l aʊ i b a s aː r d uː k ɛ m m e t r b a s w i l uː n u r a j iː b m e l uː n ə l a r d
+TOTAL dur 37.64 s | lines with vowel issues: 3 | worst whisper 0.095
