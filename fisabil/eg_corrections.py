@@ -355,4 +355,6 @@ ERRORS = [
     ("2026-12-10", "F03 c6: الصين/القمر/القريب/السور lost the article or took MSA q in 3 rounds; c5 «بتاخد المَيَّة» light",
      "«سور الصين بيبان من القمر!», «ومن الفضاء؟», «هو طويل أوي…», «بتاخد مَيَّة من نَفَسه» (bare مَيَّة passes)",
      "films/FS_F03 (c5, c6)"),
+    ("2026-12-10", "F03 c4 L3 failed on different words each round (بأربعين, خريطة, then وبعدها, غلط)",
+     "shortened to «حد فهمها غلط… ورسمها خريطة.»", "films/FS_F03 (c4)"),
 ]
