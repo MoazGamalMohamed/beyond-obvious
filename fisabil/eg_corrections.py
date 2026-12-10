@@ -346,4 +346,10 @@ ERRORS = [
     ("2026-12-10", "film pictures timed to a word that a reword removed (7 props/labels in F02/F03) fell back to the line "
      "start, out of sync with the voice", "fs_film.anchor_problems: the render refuses any anchor word not in its line",
      "films/fs_film.py lint"),
+    ("2026-12-10", "F02 c5 «بتتحرك بسرعة» (I->A, I->U); F03 «أحمر فاتح… واللي» (dead air after …), «فبيبقى أزرق» "
+     "(MSA q), «بأربعين»/«خريطة» light, «وحطي» (I->U), «كل المَيَّة اللي فيه» light, «يلاقي» (MSA q), "
+     "«بترجع شوية» (dropped vowels): 3 rounds each",
+     "«عينِك بتلف بسرعة…», comma for …, «…بدل الحديد.», «وبعدها حد فهمها غلط… ورسمها خريطة.», "
+     "«…وبعدين حطي سكر.», «جسمه بيحافظ على كل نقطة.», «ولما يشرب… يشرب…», «بتاخد المَيَّة من نَفَسه»",
+     "films/FS_F02 (c5), films/FS_F03 (c3-c5)"),
 ]
