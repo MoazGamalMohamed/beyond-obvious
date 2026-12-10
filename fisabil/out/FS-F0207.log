@@ -495,3 +495,66 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: يعني مخي بيعمل تنظيف كل ليلة
       phones: j a h n i m u χ i b j aː m a t a n d i f k u l l i l iː l a
 TOTAL dur 49.39 s | lines with vowel issues: 1 | worst whisper 0.137
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6708.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 437/527 [00:00<00:00, 4353.66it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5023.40it/s]
+[5] E/Mariam: يعني ده تنضيف كل ليلة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33266.33it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11680.12it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('دَه', ['dropped A']), ('تَنْضِيف', ['A->U']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.095 unheard=[] lively=19.5
+     take 2: bad=2 [('يَعْنِي', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('تَنْضِيف', ['dropped A*'])] whisper=0.000 unheard=[] lively=25.0
+     take 3: bad=2 [('تَنْضِيف', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=17.6
+     take 4: bad=1 [('تَنْضِيف', ['dropped A*'])] whisper=0.000 unheard=[] lively=22.5
+     take 5: bad=1 [('تَنْضِيف', ['A->U'])] whisper=0.000 unheard=[] lively=23.3
+     take 6: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.4
+     take 7: bad=1 [('تَنْضِيف', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.3
+     take 8: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=20.5
+   => BEST bad=1 [(2, 'تَنْضِيف', ['A->U'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يعني ده تنضيف كل ليلة؟
+      heard: يعني ده تنظيف كل ليلة
+      phones: j a n i d a t u n d i f k u l l i l iː l a
+TOTAL dur 49.15 s | lines with vowel issues: 1 | worst whisper 0.137
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6944.25it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5518.93it/s]
+[5] E/Mariam: يعني ده تنضيف كل ليلة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34201.02it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30918.24it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=18.2
+     take 2: bad=3 [('دَه', ['dropped A']), ('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.143 unheard=[] lively=21.1
+     take 3: bad=1 [('تَنْضِيف', ['A->U'])] whisper=0.000 unheard=[] lively=20.3
+     take 4: bad=1 [('تَنْضِيف', ['dropped A*'])] whisper=0.000 unheard=[] lively=20.8
+     take 5: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=16.1
+     take 6: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=16.6
+     take 7: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=21.4
+     take 8: bad=3 [('دَه', ['dropped A']), ('تَنْضِيف', ['A->U']), ('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=14.1
+   => BEST bad=1 [(2, 'تَنْضِيف', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يعني ده تنضيف كُلّ ليلة؟
+      heard: يعني ده تنظيف كل ليلة؟
+      phones: j a n i d a t m z i f k u l l i l iː l a
+TOTAL dur 49.18 s | lines with vowel issues: 1 | worst whisper 0.137
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7062.30it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5404.05it/s]
+[5] E/Mariam: يعني ده تنضيف كل ليلة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31284.81it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32585.21it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('دَه', ['A->O']), ('تَنْضِيف', ['A->U'])] whisper=0.000 unheard=[] lively=20.9
+     take 2: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=22.8
+     take 3: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=18.4
+     take 4: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=22.7
+     take 5: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=21.0
+     take 6: bad=2 [('يَعْنِي', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('تَنْضِيف', ['dropped A*'])] whisper=0.048 unheard=[] lively=13.9
+     take 7: bad=2 [('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=21.0
+     take 8: bad=1 [('تَنْضِيف', ['dropped A*'])] whisper=0.000 unheard=[] lively=24.4
+   => BEST bad=1 [(2, 'تَنْضِيف', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يعني دَه تَنْضِيف كل ليلة؟
+      heard: يعني ده تنظيف كل ليلة
+      phones: j a n i d a t m dʒ iː s k u l l i l iː l a
+TOTAL dur 49.17 s | lines with vowel issues: 1 | worst whisper 0.137
