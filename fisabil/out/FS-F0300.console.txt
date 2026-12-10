@@ -3,17 +3,14 @@
   [FS-F0300] line 5: slip-prone word 'طلعت' (failed 100% of 36 takes) - consider rewording
   [FS-F0300] line 5: slip-prone word 'لحد' (failed 86% of 88 takes) - consider rewording
 [FS-F0300] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 32626.13it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43981.74it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33216.63it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21248.31it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
-   rescore line 1: 2 -> 3 [('الحَاجَات', ['article il- not said (ال dropped)']), ('مِصَدَّقَاهَا', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.75 s: sounds like Hassan, not Mohammed (0.79 vs 0.94)'])]
-   rescore line 5 words: 0.21 -> 0.14
-   line 5: not heard ['يلا']
-[FS-F0300] re-voicing only lines [1, 5]
-  $ fisabil_vo.py FS-F0300 8 1,5
+[FS-F0300] re-voicing only lines [1]
+  $ fisabil_vo.py FS-F0300 8 1
    line 0 E: vowels OK | words 0.086 | lively 12.5 | 3.06s
-   line 1 P: vowels [[2, 'مِصَدَّقَة', ['I->U (unclear)']]] | words 0.0 | lively 16.7 | 2.8s
+   line 1 P: vowels [[2, 'مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'taa marbuta said as -at (البلحة -> il-balaḥat)']]] | words 0.0 | lively 14.6 | 2.87s
    line 2 E: vowels OK | words 0.0 | lively 25.4 | 2.04s
    line 3 P: vowels OK | words 0.0 | lively 15.3 | 3.44s
    line 4 P: vowels OK | words 0.107 | lively 15.4 | 2.4s
@@ -21,7 +18,7 @@
 [FS-F0300] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-F0300 8 1
    line 0 E: vowels OK | words 0.086 | lively 12.5 | 3.06s
-   line 1 P: vowels [[2, 'مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 16.1 | 2.81s
+   line 1 P: vowels [[2, 'مِصَدَّقَة', ['I->U (unclear)']]] | words 0.0 | lively 18.2 | 2.88s
    line 2 E: vowels OK | words 0.0 | lively 25.4 | 2.04s
    line 3 P: vowels OK | words 0.0 | lively 15.3 | 3.44s
    line 4 P: vowels OK | words 0.107 | lively 15.4 | 2.4s
@@ -29,7 +26,7 @@
 [FS-F0300] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-F0300 8 1
    line 0 E: vowels OK | words 0.086 | lively 12.5 | 3.06s
-   line 1 P: vowels [[2, 'مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']]] | words 0.0 | lively 13.4 | 2.88s
+   line 1 P: vowels [[2, 'مِصَدَّقَة', ['I->O (unclear)', 'dropped A*', 'MSA q (Egyptian says a glottal stop)']]] | words 0.031 | lively 14.7 | 2.88s
    line 2 E: vowels OK | words 0.0 | lively 25.4 | 2.04s
    line 3 P: vowels OK | words 0.0 | lively 15.3 | 3.44s
    line 4 P: vowels OK | words 0.107 | lively 15.4 | 2.4s
