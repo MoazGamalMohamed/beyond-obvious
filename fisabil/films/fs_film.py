@@ -18,6 +18,7 @@ ducked under the voice, -14 LUFS.
   python films/fs_film.py F01 render out.mp4 [FS-F0100 ...]   # whole film, or only the named chunks (look-test)
   python films/fs_film.py F01 frame <t> out.png [chunks...]
   python films/fs_film.py F01 sheet out.png [chunks...]       # 2 frames per line
+  python films/fs_film.py F01 qa out.mp4|- [chunks...]        # pauses between/inside lines + loudness (exit 1 on a weird pause)
 """
 import os, sys, json, math, importlib, subprocess
 import numpy as np, cairo, soundfile as sf
@@ -869,6 +870,43 @@ def setup(fid, only=None):
     F.mod, F.segs, F.dur = build(fid, only)
 
 
+def qa(mp4=None):
+    """the film's sound as a listener meets it: pauses between lines inside a chapter, the longest silence inside
+    any line, and the loudness of the finished file. Exits non-zero on anything a listener would call a weird pause."""
+    probs, gaps, inner = [], [], []
+    lines = [s for s in F.segs if s["kind"] == "line"]
+    for a, b in zip(lines, lines[1:]):
+        if a["chap"] == b["chap"]:
+            gaps.append((round(b["start"] - a["end"], 2), a["key"], a["text"][-24:]))
+    for s in lines:
+        a = np.abs(s["audio"]); n = max(1, int(s["sr"] * 0.01))
+        e = np.pad(a, (0, (-len(a)) % n)).reshape(-1, n).max(1)
+        loud = e > 0.04 * (e.max() + 1e-6)
+        idx = np.flatnonzero(loud)
+        if len(idx) < 2:
+            probs.append(f"{s['key']}: no voice"); continue
+        q = loud[idx[0]:idx[-1] + 1]; run = best = 0
+        for v in q:
+            run = 0 if v else run + 1; best = max(best, run)
+        inner.append((round(best * 0.01, 2), s["key"], s["text"][:40]))
+    gaps.sort(reverse=True); inner.sort(reverse=True)
+    print(f"[qa] {len(lines)} lines, {F.dur / 60:.1f} min")
+    print("[qa] longest pauses BETWEEN lines (same chapter):", *[f"{g:.2f}s after {k} «…{t}»" for g, k, t in gaps[:5]], sep="\n    ")
+    print("[qa] longest silence INSIDE a line:", *[f"{g:.2f}s in {k} «{t}…»" for g, k, t in inner[:5]], sep="\n    ")
+    probs += [f"pause {g:.2f}s after {k}" for g, k, _t in gaps if g > 1.0 or g < 0.05]
+    probs += [f"silence {g:.2f}s inside {k}" for g, k, _t in inner if g > 0.8]
+    if mp4:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        m = json.loads(r[r.rindex("{"): r.rindex("}") + 1])
+        print(f"[qa] loudness {float(m['input_i']):.1f} LUFS, true peak {float(m['input_tp']):.1f} dBTP")
+        if abs(float(m["input_i"]) + 14) > 1.5 or float(m["input_tp"]) > -0.5:
+            probs.append(f"loudness {m['input_i']} LUFS / peak {m['input_tp']} dBTP (want -14 / <= -1)")
+    if probs:
+        raise SystemExit("[qa] FAIL:\n  " + "\n  ".join(probs))
+    print("[qa] OK")
+
+
 def png(i, out):
     Image.fromarray(np.frombuffer(frame(i), np.uint8).reshape(H, W, 4)[..., [2, 1, 0]], "RGB").save(out)
 
@@ -884,6 +922,8 @@ if __name__ == "__main__":
         with mp.get_context("fork").Pool(int(os.environ.get("WK", "4"))) as pool:
             encode(pool.imap(frame, range(n), chunksize=4), wav, out)
         os.remove(wav); print("OK ->", out)
+    elif mode == "qa":
+        setup(fid, sys.argv[4:] or None); qa(sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "-" else None)
     elif mode == "frame":
         setup(fid, sys.argv[5:] or None); png(int(float(sys.argv[3]) * FPS), sys.argv[4])
     elif mode == "sheet":
