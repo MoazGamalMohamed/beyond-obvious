@@ -33,14 +33,26 @@ def log(*a):
     print(datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%S"), *a, flush=True)
 
 
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube",
+          "https://www.googleapis.com/auth/youtube.force-ssl"]     # force-ssl = captions
+
+
+def client(brand):
+    """API client for a brand. The token files are shared with the shorts uploaders, which refresh them with a
+    narrower scope list (no youtube.force-ssl -> captions.insert 403). The grant itself includes all three, so
+    refresh with the full list whenever the stored token lacks one."""
+    tok = os.path.join(TOKENS, TOKEN[brand])
+    info = json.load(open(tok))
+    creds = Credentials.from_authorized_user_info(info, SCOPES)
+    if not creds.valid or not set(SCOPES) <= set(info.get("scopes") or []):
+        creds.refresh(Request()); open(tok, "w").write(creds.to_json())
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
 def main(stem, film_dir):
     sched = json.load(open(SCHED, encoding="utf-8"))
     film = next(f for f in sched["films"] if f["stem"] == stem)
-    tok = os.path.join(TOKENS, TOKEN[film["brand"]])
-    creds = Credentials.from_authorized_user_file(tok)
-    if not creds.valid:
-        creds.refresh(Request()); open(tok, "w").write(creds.to_json())
-    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    yt = client(film["brand"])
     ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]
     log("channel:", ch["snippet"]["title"], ch["id"])
     if ch["id"] == FORBIDDEN or ch["id"] != film["youtube_channel"]:

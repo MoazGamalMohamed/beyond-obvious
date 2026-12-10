@@ -7,19 +7,10 @@ records premiere_state: "set" (upcoming watch page with a scheduled start = Prem
 Prints the Studio step for every film still to do. Uses the same brand tokens + channel check as yt_longform.py.
 """
 import json, datetime
-from google.oauth2.credentials import Credentials
-from google.auth.transport.requests import Request
-from googleapiclient.discovery import build
-import os
 import yt_longform as Y
 
 
-def client(brand):
-    tok = os.path.join(Y.TOKENS, Y.TOKEN[brand])
-    creds = Credentials.from_authorized_user_file(tok)
-    if not creds.valid:
-        creds.refresh(Request()); open(tok, "w").write(creds.to_json())
-    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+client = Y.client
 
 
 def main():
