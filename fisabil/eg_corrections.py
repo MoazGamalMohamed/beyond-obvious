@@ -357,4 +357,8 @@ ERRORS = [
      "films/FS_F03 (c5, c6)"),
     ("2026-12-10", "F03 c4 L3 failed on different words each round (بأربعين, خريطة, then وبعدها, غلط)",
      "shortened to «حد فهمها غلط… ورسمها خريطة.»", "films/FS_F03 (c4)"),
+    ("2026-12-10", "F03 c4 L3 still failed (ورسمها dropped a); c7: «بس…حتة» extra vowel, «عالم قديم… قال» MSA q, "
+     "Mariam «صاحي؟! ده أنا…» slid into Ramy on the one-word opening",
+     "«وبعدين حد فهمها غلط.», «أي حتة صغيرة تتأذي… بتأثر على الكلام، أو الحركة، أو النظر.», "
+     "«والخرافة دي جت من كلام… محدش فهمه صح.», «ده أنا بخاف من الحقنة!»", "films/FS_F03 (c4, c7)"),
 ]
