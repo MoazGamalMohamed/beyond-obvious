@@ -4,8 +4,8 @@
   [FS-F0304] line 8: slip-prone word 'آخر' (failed 67% of 88 takes) - consider rewording
   [FS-F0304] line 10: slip-prone word 'عليا' (failed 81% of 88 takes) - consider rewording
 [FS-F0304] check OK (14 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43303.42it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 40259.99it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23360.15it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14208.02it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
 [FS-F0304] re-voicing only lines [3]
@@ -13,7 +13,7 @@
    line 0 E: vowels OK | words 0.0 | lively 25.2 | 2.27s
    line 1 P: vowels OK | words 0.0 | lively 16.9 | 1.96s
    line 2 P: vowels OK | words 0.021 | lively 15.4 | 5.37s
-   line 3 P: vowels [[4, 'خَرِيطَة', ['said light (1.26 x plain a, needs <= 0.92): heavy letter not heard']]] | words 0.0 | lively 12.3 | 2.36s
+   line 3 P: vowels OK | words 0.0 | lively 14.5 | 1.96s
    line 4 P: vowels OK | words 0.0 | lively 18.9 | 3.8s
    line 5 P: vowels OK | words 0.0 | lively 15.1 | 4.25s
    line 6 E: vowels OK | words 0.05 | lively 20.3 | 2.56s
@@ -24,12 +24,13 @@
    line 11 P: vowels OK | words 0.031 | lively 12.0 | 2.83s
    line 12 P: vowels OK | words 0.0 | lively 16.9 | 3.81s
    line 13 E: vowels OK | words 0.056 | lively 19.3 | 1.58s
-[FS-F0304] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-F0304 8 3
+  $ fs_words.py FS-F0304
+[FS-F0304] lines [11] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0304 8 11
    line 0 E: vowels OK | words 0.0 | lively 25.2 | 2.27s
    line 1 P: vowels OK | words 0.0 | lively 16.9 | 1.96s
    line 2 P: vowels OK | words 0.021 | lively 15.4 | 5.37s
-   line 3 P: vowels [[1, 'فِهِمْهَا', ['dropped I']]] | words 0.0 | lively 10.7 | 2.36s
+   line 3 P: vowels OK | words 0.0 | lively 14.5 | 1.81s
    line 4 P: vowels OK | words 0.0 | lively 18.9 | 3.8s
    line 5 P: vowels OK | words 0.0 | lively 15.1 | 4.25s
    line 6 E: vowels OK | words 0.05 | lively 20.3 | 2.56s
@@ -37,15 +38,15 @@
    line 8 E: vowels OK | words 0.0 | lively 17.3 | 2.62s
    line 9 P: vowels OK | words 0.1 | lively 11.4 | 1.08s
    line 10 E: vowels OK | words 0.105 | lively 24.2 | 1.94s
-   line 11 P: vowels OK | words 0.031 | lively 12.0 | 2.83s
+   line 11 P: vowels [[5, 'سُكَّر', ['dropped A*']]] | words 0.031 | lively 18.4 | 2.96s
    line 12 P: vowels OK | words 0.0 | lively 16.9 | 3.81s
    line 13 E: vowels OK | words 0.056 | lively 19.3 | 1.58s
-[FS-F0304] lines [3] not clean yet -> another round
-  $ fisabil_vo.py FS-F0304 8 3
+[FS-F0304] lines [11] not clean yet -> another round
+  $ fisabil_vo.py FS-F0304 8 11
    line 0 E: vowels OK | words 0.0 | lively 25.2 | 2.27s
    line 1 P: vowels OK | words 0.0 | lively 16.9 | 1.96s
    line 2 P: vowels OK | words 0.021 | lively 15.4 | 5.37s
-   line 3 P: vowels [[3, 'وِرَسَمْهَا', ['dropped A*']]] | words 0.0 | lively 14.8 | 2.26s
+   line 3 P: vowels OK | words 0.0 | lively 14.5 | 1.81s
    line 4 P: vowels OK | words 0.0 | lively 18.9 | 3.8s
    line 5 P: vowels OK | words 0.0 | lively 15.1 | 4.25s
    line 6 E: vowels OK | words 0.05 | lively 20.3 | 2.56s
@@ -53,8 +54,8 @@
    line 8 E: vowels OK | words 0.0 | lively 17.3 | 2.62s
    line 9 P: vowels OK | words 0.1 | lively 11.4 | 1.08s
    line 10 E: vowels OK | words 0.105 | lively 24.2 | 1.94s
-   line 11 P: vowels OK | words 0.031 | lively 12.0 | 2.83s
+   line 11 P: vowels OK | words 0.031 | lively 13.6 | 2.92s
    line 12 P: vowels OK | words 0.0 | lively 16.9 | 3.81s
    line 13 E: vowels OK | words 0.056 | lively 19.3 | 1.58s
-[FS-F0304] lines [3] not clean yet -> stop
-[FS-F0304] lines [3] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0304 fix
+  $ fs_words.py FS-F0304
+[FS-F0304] voice verified (all lines pass the gate) in 70.2 min

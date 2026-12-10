@@ -735,3 +735,97 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: حد فهمها غلط ورسمها خريطة
       phones: h a d e f h e m h a h o n o t u r a s m aː x o r iː t o
 TOTAL dur 39.52 s | lines with vowel issues: 1 | worst whisper 0.105
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5535.95it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 393/527 [00:00<00:00, 3904.21it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4805.09it/s]
+[3] P/Mohammed: وبعدين حد فهمها غلط.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26256.20it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26735.80it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=14.5
+     take 2: bad=1 [('وِبَعْدِين', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.7
+     take 3: bad=1 [('غَلَط', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.8
+     take 4: bad=2 [('فِهِمْهَا', ['I->A (unclear)']), ('غَلَط', ['dropped A*'])] whisper=0.000 unheard=[] lively=15.4
+     take 5: bad=2 [('فِهِمْهَا', ['I->A (unclear)', 'dropped I']), ('غَلَط', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.4
+     take 6: bad=1 [('غَلَط', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=14.7
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: وِبَعْدِين حَدّ فِهِمْهَا غَلَط.
+      heard: وبعدين حد فهمها غلط
+      phones: w u b a d iː n ħ a d i f h i m h a ʁ a l a t
+TOTAL dur 39.22 s | lines with vowel issues: 0 | worst whisper 0.105
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15923.22it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 19862.29it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | الحلو@0.00 | في@0.36 | أول@0.44 | اللسان@0.68 | والمر@1.16 | في@1.54 | الآخر!@1.72
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | الخريطة@0.00 | دي@0.72 | غلطة@0.82 | في@1.24 | ترجمة.@1.34
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | سنة@0.00 | ألف@0.52 | وتسعميه@0.80 | وواحد@1.35 | عالم@1.76 | ألماني@2.44 | قال@2.86 | إن@3.02 | في@3.20 | أماكن@3.36 | أحس@3.74 | شوية@4.04 | من@4.46 | أماكن.@4.64
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | وبعدين@0.00 | حد@0.53 | فهمها@0.79 | غلط.@1.23
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | والحقيقة@0.00 | إن@0.68 | كل@0.92 | حتة@1.22 | في@1.58 | لسانِك@1.68 | بتحس@2.18 | بكل@2.84 | الطعوم.@3.20
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | وفي@0.00 | لسانِك@0.46 | آلاف@0.96 | البراعم@1.20 | دي@1.64 | وبتتجدد@1.84 | كل@2.64 | حوالي@2.90 | أسبوعين.@3.50
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.32 | لساني@0.56 | بيرجع@0.88 | لما@1.22 | بيتحرق@1.48 | من@1.90 | الشاي!@2.04
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | وفي@0.00 | طعم@0.32 | خامس@0.62 | اسمه@0.98 | أومامي@1.26 | طعم@1.80 | المرقة@2.18 | والجبنة.@2.60
+l8 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لو@0.26 | حطيت@0.40 | سكر@0.68 | في@1.00 | آخر@1.14 | لساني@1.32 | هحس@1.74 | إنه@2.00 | حلو؟@2.22
+l9 cut 0.07s flow=tight nbad=0 pauses=0 | جربي@0.00 | بنَفْسِك.@0.44
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | حلو!@0.00 | الكتب@0.64 | كدبت@1.02 | عليا!@1.36
+l11 cut 0.00s flow=tight nbad=1 pauses=0 | نشفي@0.00 | لسانِك@0.52 | بمنديل@0.86 | وبعدين@1.40 | حطي@1.86 | سكر.@2.16
+l12 cut 0.39s flow=tight nbad=0 pauses=0 | مش@0.00 | هتحسي@0.15 | بالطعم@0.65 | على@1.05 | طول@1.21 | لأن@1.59 | الطعم@2.08 | محتاج@2.44 | ريق@2.84 | يدوب@3.12 | فيه.@3.38
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | الريق@0.00 | طلع@0.54 | له@0.80 | لازمة!@0.96
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6157.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 407/527 [00:00<00:00, 4069.64it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5005.69it/s]
+[11] P/Mohammed: نشفي لسانِك بمنديل… وبعدين حطي سكر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12147.11it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11652.79it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('سُكَّر', ['dropped A*'])] whisper=0.031 unheard=[] lively=18.4
+     take 2: bad=3 [('بِمَنْدِيل', ['I->U (unclear)']), ('حُطِّي', ['I->U']), ('سُكَّر', ['dropped A*'])] whisper=0.031 unheard=[] lively=13.2
+     take 3: bad=2 [('لِسَانِك', ['I->E']), ('سُكَّر', ['dropped A*'])] whisper=0.062 unheard=[] lively=14.9
+     take 4: bad=3 [('نَشَّفِي', ['dropped A']), ('وِبَعْدِين', ['extra vowel A']), ('حُطِّي', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=14.8
+     take 5: bad=2 [('لِسَانِك', ['I->E']), ('حُطِّي', ['U->A (unclear)', 'I->U'])] whisper=0.062 unheard=[] lively=12.7
+     take 6: bad=2 [('نَشَّفِي', ['dropped A']), ('حُطِّي', ['I->U'])] whisper=0.000 unheard=[] lively=14.6
+     take 7: bad=2 [('لِسَانِك', ['I->E']), ('حُطِّي', ['I->U'])] whisper=0.031 unheard=[] lively=14.3
+     take 8: bad=2 [('نَشَّفِي', ['dropped A']), ('بِمَنْدِيل', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.4
+   => BEST bad=1 [(5, 'سُكَّر', ['dropped A*'])] whisper=0.031 (8 takes)  <-- CHECK
+      say: نَشَّفِي لِسَانِك بِمَنْدِيل، وِبَعْدِين حُطِّي سُكَّر.
+      heard: نشافي لسانك بمنديل وبعدين حطي سكر
+      phones: a ʃ a f i l s ɛ n i k ɡ b y m ɛ n d iː l u b aː d iː n h o t y s o k r
+TOTAL dur 39.2 s | lines with vowel issues: 1 | worst whisper 0.105
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4965.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 395/527 [00:00<00:00, 3947.15it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4994.63it/s]
+[11] P/Mohammed: نشفي لسانِك بمنديل… وبعدين حطي سكر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15203.77it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14111.34it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('حُطِّي', ['I->U'])] whisper=0.031 unheard=[] lively=13.2
+     take 2: bad=0 [] whisper=0.031 unheard=[] lively=13.6
+     take 3: bad=1 [('حُطِّي', ['U->A (unclear)'])] whisper=0.210 unheard=['نشفي'] lively=12.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+   => BEST bad=0 [] whisper=0.031 (4 takes)
+      say: نَشَّفِي لِسَانِك بِمَنْدِيل، وِبَعْدِين حطي سُكَّر.
+      heard: نشافي لسانك بمنديل وبعدين حطي سكر
+      phones: n a ʃ ʃ a f i l i s ɛ n i k b i m ɛ n d iː l u b aː d iː n h ɔ t i s o k a r
+TOTAL dur 39.16 s | lines with vowel issues: 0 | worst whisper 0.105
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 15632.92it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14970.21it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | الحلو@0.00 | في@0.36 | أول@0.44 | اللسان@0.68 | والمر@1.16 | في@1.54 | الآخر!@1.72
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | الخريطة@0.00 | دي@0.72 | غلطة@0.82 | في@1.24 | ترجمة.@1.34
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | سنة@0.00 | ألف@0.52 | وتسعميه@0.80 | وواحد@1.35 | عالم@1.76 | ألماني@2.44 | قال@2.86 | إن@3.02 | في@3.20 | أماكن@3.36 | أحس@3.74 | شوية@4.04 | من@4.46 | أماكن.@4.64
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | وبعدين@0.00 | حد@0.53 | فهمها@0.79 | غلط.@1.23
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | والحقيقة@0.00 | إن@0.68 | كل@0.92 | حتة@1.22 | في@1.58 | لسانِك@1.68 | بتحس@2.18 | بكل@2.84 | الطعوم.@3.20
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | وفي@0.00 | لسانِك@0.46 | آلاف@0.96 | البراعم@1.20 | دي@1.64 | وبتتجدد@1.84 | كل@2.64 | حوالي@2.90 | أسبوعين.@3.50
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | عشان@0.00 | كده@0.32 | لساني@0.56 | بيرجع@0.88 | لما@1.22 | بيتحرق@1.48 | من@1.90 | الشاي!@2.04
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | وفي@0.00 | طعم@0.32 | خامس@0.62 | اسمه@0.98 | أومامي@1.26 | طعم@1.80 | المرقة@2.18 | والجبنة.@2.60
+l8 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | لو@0.26 | حطيت@0.40 | سكر@0.68 | في@1.00 | آخر@1.14 | لساني@1.32 | هحس@1.74 | إنه@2.00 | حلو؟@2.22
+l9 cut 0.07s flow=tight nbad=0 pauses=0 | جربي@0.00 | بنَفْسِك.@0.44
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | حلو!@0.00 | الكتب@0.64 | كدبت@1.02 | عليا!@1.36
+l11 cut 0.08s flow=tight nbad=0 pauses=0 | نشفي@0.00 | لسانِك@0.44 | بمنديل@0.78 | وبعدين@1.32 | حطي@1.84 | سكر.@2.12
+l12 cut 0.39s flow=tight nbad=0 pauses=0 | مش@0.00 | هتحسي@0.15 | بالطعم@0.65 | على@1.05 | طول@1.21 | لأن@1.59 | الطعم@2.08 | محتاج@2.44 | ريق@2.84 | يدوب@3.12 | فيه.@3.38
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | الريق@0.00 | طلع@0.54 | له@0.80 | لازمة!@0.96
