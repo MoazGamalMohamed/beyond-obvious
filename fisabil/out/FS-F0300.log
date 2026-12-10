@@ -178,3 +178,79 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: بس لو طلعت أنا غلطانة في كله ما تقولش لحد
       phones: j a l w e s t e l a u t u l a t a n a q a l t a n a f i k u l l u m a t u l ʃ e l ħ a d
 TOTAL dur 17.62 s | lines with vowel issues: 2 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9079.65it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7573.41it/s]
+[1] P/Mohammed: ناس كتير مصدقة الكلام ده… وهو غلط.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 27553.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45270.23it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('مِصَدَّقَة', ['I->U (unclear)', 'dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('غَلَط', ['A->U'])] whisper=0.000 unheard=[] lively=16.8
+     take 2: bad=2 [('مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('غَلَط', ['A->U'])] whisper=0.000 unheard=[] lively=16.3
+     take 3: bad=2 [('مِصَدَّقَة', ['I->U (unclear)']), ('غَلَط', ['A->U'])] whisper=0.031 unheard=[] lively=16.9
+     take 4: bad=2 [('مِصَدَّقَة', ['I->U (unclear)', 'dropped A*']), ('غَلَط', ['dropped A*'])] whisper=0.031 unheard=[] lively=12.0
+     take 5: bad=1 [('مِصَدَّقَة', ['I->U (unclear)'])] whisper=0.031 unheard=[] lively=13.8
+     take 6: bad=2 [('مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('غَلَط', ['A->U', 'dropped A*'])] whisper=0.000 unheard=[] lively=13.4
+     take 7: bad=3 [('مِصَدَّقَة', ['I->U (unclear)']), ('الكَلَام', ['dropped A']), ('غَلَط', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=14.3
+     take 8: bad=1 [('مِصَدَّقَة', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=16.7
+   => BEST bad=1 [(2, 'مِصَدَّقَة', ['I->U (unclear)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: نَاس كِتِير مِصَدَّقَة الكلام ده، وهو غَلَط.
+      heard: ناس كتير مصدقة الكلام ده وهو غلط
+      phones: n e s k i t iː r m u s a d a ʔ a k a n a m d a h o w ʁ a l a t
+[5] E/Mariam: بس لو طلعت أنا غلطانة في كله… متقولش لحد!
+     take 1: bad=1 [('بَسّ', ['extra vowel E'])] whisper=0.077 unheard=[] lively=22.4
+     take 2: bad=0 [] whisper=0.077 unheard=[] lively=24.8
+     take 3: bad=2 [('بَسّ', ['extra vowel e']), ('طِلْعِت', ['dropped I*'])] whisper=0.077 unheard=[] lively=18.8
+     take 4: bad=1 [('لِحَدّ', ['I->A (unclear)'])] whisper=0.077 unheard=[] lively=15.4
+     take 5: bad=2 [('غَلْطَانَة', ['dropped A*']), ('مَتْقُولْش', ['dropped A*'])] whisper=0.077 unheard=[] lively=12.8
+     take 6: bad=4 [('بَسّ', ['extra vowel e']), ('لَو', ['dropped A']), ('طِلْعِت', ['dropped I*']), ('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.89)'])] whisper=0.077 unheard=[] lively=18.7
+     take 7: bad=1 [('لَو', ['dropped A'])] whisper=0.051 unheard=[] lively=25.2
+     take 8: bad=2 [('طِلْعِت', ['dropped I*', 'dropped I*']), ('voice', ['third voice at 0.75 s: sounds like Ramy (the other sex) more than Mariam (0.79 vs 0.92)'])] whisper=0.103 unheard=[] lively=18.7
+   => BEST bad=0 [] whisper=0.077 (8 takes)
+      say: بس لَو طِلْعِت أَنَا غَلْطَانَة فِي كُلُّه، مَتْقُولْش لِحَدّ!
+      heard: بس لو طلعت أنا غلطانة في كله ما تقولش لحده
+      phones: d a s ɛ l aʊ t ɔ l aɪ t a n a r ɔ l t ɔ n a s iː k ʊ l ʊ m a t ʊ l ʃ l h a d d
+TOTAL dur 16.34 s | lines with vowel issues: 1 | worst whisper 0.107
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9345.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7746.70it/s]
+[1] P/Mohammed: ناس كتير مصدقة الكلام ده… وهو غلط.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26270.55it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43114.92it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=16.1
+     take 2: bad=2 [('مِصَدَّقَة', ['I->U (unclear)', 'dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('غَلَط', ['dropped A*'])] whisper=0.031 unheard=[] lively=12.8
+     take 3: bad=3 [('مِصَدَّقَة', ['I->U (unclear)']), ('دَه', ['dropped A']), ('غَلَط', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.0
+     take 4: bad=2 [('مِصَدَّقَة', ['dropped I']), ('غَلَط', ['dropped A*'])] whisper=0.387 unheard=['ناس', 'كتير'] lively=15.3
+     take 5: bad=2 [('مِصَدَّقَة', ['I->U (unclear)', 'A->U', 'MSA q (Egyptian says a glottal stop)']), ('غَلَط', ['dropped A*'])] whisper=0.031 unheard=[] lively=13.8
+     take 6: bad=3 [('مِصَدَّقَة', ['I->U (unclear)']), ('الكَلَام', ['A->I']), ('غَلَط', ['dropped A*'])] whisper=0.031 unheard=[] lively=13.8
+     take 7: bad=3 [('مِصَدَّقَة', ['I->U (unclear)']), ('دَه', ['dropped A']), ('غَلَط', ['A->U'])] whisper=0.000 unheard=[] lively=15.9
+     take 8: bad=3 [('مِصَدَّقَة', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('الكَلَام', ['dropped A']), ('غَلَط', ['A->U'])] whisper=0.000 unheard=[] lively=14.6
+   => BEST bad=1 [(2, 'مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: نَاس كِتِير مِصَدَّقَة الكَلَام دَه، وِهُوَّ غَلَط.
+      heard: ناس كتير مصدقة الكلام ده وهو غلط
+      phones: n a s k i t iː r m u s a b a q a l k e l a m d e w u h uː w a h ɑ l o t[
+TOTAL dur 16.35 s | lines with vowel issues: 1 | worst whisper 0.107
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8288.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7164.89it/s]
+[1] P/Mohammed: ناس كتير مصدقة الكلام ده… وهو غلط.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 20744.50it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30434.13it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('مِصَدَّقَة', ['I->U (unclear)'])] whisper=0.031 unheard=[] lively=13.2
+     take 2: bad=3 [('مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('غَلَط', ['A->U']), ('voice', ["third voice at 1.50 s: not Mohammed's voice (0.61 to the locked print)"])] whisper=0.000 unheard=[] lively=20.8
+     take 3: bad=2 [('مِصَدَّقَة', ['I->U (unclear)']), ('دَه', ['dropped A'])] whisper=0.000 unheard=[] lively=14.9
+     take 4: bad=2 [('مِصَدَّقَة', ['I->U (unclear)']), ('غَلَط', ['dropped A*'])] whisper=0.031 unheard=[] lively=15.6
+     take 5: bad=2 [('مِصَدَّقَة', ['I->U (unclear)', 'taa marbuta said as -at (البلحة -> il-balaḥat)', 'MSA q (Egyptian says a glottal stop)']), ('غَلَط', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.4
+     take 6: bad=1 [('مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=13.4
+     take 7: bad=2 [('مِصَدَّقَة', ['I->U (unclear)']), ('voice', ['third voice at 1.50 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.75)'])] whisper=0.000 unheard=[] lively=15.7
+     take 8: bad=2 [('مِصَدَّقَة', ['I->U (unclear)']), ('غَلَط', ['A->U'])] whisper=0.000 unheard=[] lively=15.3
+   => BEST bad=1 [(2, 'مِصَدَّقَة', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: ناس كِتِير مصدقة الكلام ده، وِهُوَّ غلط.
+      heard: ناس كتير مصدقة الكلام ده وهو غلط
+      phones: n ɛ s k i t iː r m u s ɔ d ɔ q k e r e m d e w u h oː l o ʁ a l a t
+TOTAL dur 16.42 s | lines with vowel issues: 1 | worst whisper 0.107
