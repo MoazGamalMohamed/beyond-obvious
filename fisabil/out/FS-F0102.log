@@ -585,3 +585,105 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: طب ده سهل أتعوز أو شوية
       phones: t a b d a s a h l ʔ a t a z a ʔ u ʃ w a j a
 [15] P/Mohammed: ولحد النهارده في أسوان… مسلة ناقصة لسه نايمة في المحجر.
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 13864.81it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11716.62it/s]
+[2] E/Mariam: طب ده سهل… قطعوه وزقوه شوية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42344.51it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 46009.52it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.19-0.68 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.62 vs 0.91)'])] whisper=0.508 unheard=['اطعوه', 'وزاوه'] lively=22.4
+     take 2: bad=2 [('قَطَعُوه', ['dropped A*', 'dropped U', 'said light (1.11 x plain a, needs <= 0.92): heavy letter not heard']), ('voice', ["voice drift 0.20-1.79 s at 142 Hz = 0.70x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.59 vs 0.90)'])] whisper=0.469 unheard=['اطعوه'] lively=25.7
+     take 3: bad=1 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.546 unheard=['اطعوه', 'وزاوه'] lively=18.7
+     take 4: bad=2 [('قَطَعُوه', ['dropped U']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.469 unheard=['اطعوه', 'وزاوه'] lively=15.5
+     take 5: bad=2 [('قَطَعُوه', ['MSA q (Egyptian says a glottal stop)', 'dropped U']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.369 unheard=[] lively=32.9
+     take 6: bad=2 [('قَطَعُوه', ['dropped A*', 'MSA q (Egyptian says a glottal stop)']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.469 unheard=['اطعوه', 'وزاوه'] lively=18.3
+     take 7: bad=2 [('قَطَعُوه', ['MSA q (Egyptian says a glottal stop)']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.192 unheard=[] lively=21.5
+     take 8: bad=2 [('قَطَعُوه', ['dropped U']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.508 unheard=['اطعوه', 'وزاوه'] lively=15.0
+   => BEST bad=1 [(4, 'وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.546 (8 takes)  <-- CHECK
+      say: طب دَه سهل، ءَطَعُوه وِزَقُّوه شُوَيَّة!
+      heard: تبدأ سهل؟ أتعوزق شوية
+      phones: t a b d a s a χ l a t a uː z a q u ʃ w a j
+[15] P/Mohammed: ولحد النهارده في أسوان… مسلة ناقصة لسه نايمة في المحجر.
+     take 1: bad=1 [('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 unheard=[] lively=13.3
+     take 2: bad=2 [('النَّهَارْدَه', ['A->U']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.019 unheard=[] lively=12.9
+     take 3: bad=3 [('النَّهَارْدَه', ['dropped A*']), ('أَسْوَان', ['dropped A']), ('مِسَلَّة', ['dropped A', 'shadda not held (doubled consonant said single) (0.55 vs moaz 2.07)'])] whisper=0.101 unheard=[] lively=12.5
+     take 4: bad=3 [('النَّهَارْدَه', ['A->U']), ('مِسَلَّة', ['dropped A', 'A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['مسله'] lively=16.8
+     take 5: bad=5 [('النَّهَارْدَه', ['dropped A*']), ('أَسْوَان', ['A->O', 'A->O']), ('مِسَلَّة', ['dropped A', 'A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 2.75 s: sounds like Yara (the other sex) more than Mohammed (0.66 vs 0.80)'])] whisper=0.077 unheard=[] lively=15.0
+     take 6: bad=4 [('أَسْوَان', ['A->O']), ('مِسَلَّة', ['shadda not held (doubled consonant said single) (0.86 vs moaz 2.07)']), ('المَحْجَر', ['extra vowel A']), ('voice', ["third voice at 1.00 s: not Mohammed's voice (0.64 to the locked print)"])] whisper=0.038 unheard=[] lively=15.9
+     take 7: bad=3 [('النَّهَارْدَه', ['article il- not said (ال dropped)']), ('أَسْوَان', ['dropped A']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.000 unheard=[] lively=13.1
+     take 8: bad=1 [('النَّهَارْدَه', ['dropped A*'])] whisper=0.019 unheard=[] lively=14.8
+   => BEST bad=1 [(1, 'النَّهَارْدَه', ['dropped A*'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: ولحد النهارده في أَسْوَان، مِسَلَّة نَاءْصَة لِسَّه نَايْمَة في المحجر.
+      heard: ولحد النهاردة في أسوان مثالة ناقصة لسه نايمة في المحجر
+      phones: w i l ħ a d u m h a r d a f ʔ a s w e n m i s a l l a n o s o l i s s e n a m a f i a l m a χ ɡ a r
+TOTAL dur 59.6 s | lines with vowel issues: 2 | worst whisper 0.546
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14519.42it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12300.15it/s]
+[2] E/Mariam: طب ده سهل… قطعوه وزقوه شوية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 44468.52it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45465.78it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=4 [('سَهْل', ['interdental th/dh (not Egyptian)']), ('قَطَعُوه', ['MSA q (Egyptian says a glottal stop)']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.20-0.60 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.98-1.82 s at 135 Hz = 0.66x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Mahmoud (the other sex) more than Mariam (0.60 vs 0.90)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.55 vs 0.88)'])] whisper=0.154 unheard=[] lively=14.6
+     take 2: bad=2 [('قَطَعُوه', ['dropped U']), ('voice', ["voice drift 0.21-0.64 s at 119 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.60 vs 0.92)'])] whisper=0.469 unheard=['اطعوه'] lively=20.1
+     take 3: bad=2 [('قَطَعُوه', ['dropped U']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.469 unheard=[] lively=15.1
+     take 4: bad=2 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.18-0.62 s at 116 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.94)'])] whisper=0.431 unheard=['اطعوه'] lively=23.0
+     take 5: bad=2 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.25-0.73 s at 129 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 0.86-1.86 s at 137 Hz = 0.67x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.93)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.88)'])] whisper=0.585 unheard=['اطعوه', 'وزاوه'] lively=16.6
+     take 6: bad=2 [('قَطَعُوه', ['dropped A*']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.585 unheard=['اطعوه', 'وزاوه'] lively=12.7
+     take 7: bad=1 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.585 unheard=['اطعوه', 'وزاوه'] lively=14.2
+     take 8: bad=2 [('قَطَعُوه', ['dropped A*']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.623 unheard=['اطعوه', 'وزاوه'] lively=14.5
+   => BEST bad=1 [(4, 'وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.585 (8 takes)  <-- CHECK
+      say: طب دَه سَهْل، قَطَعُوه وِزَقُّوه شُوَيَّة!
+      heard: تبدأ سهل أتعوزك شوية
+      phones: t a b d a s a h l ʔ a t a uː z a q u ʃ w a j a
+[15] P/Mohammed: ولحد النهارده في أسوان… مسلة ناقصة لسه نايمة في المحجر.
+     take 1: bad=1 [('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=14.6
+     take 2: bad=2 [('النَّهَارْدَه', ['dropped A*']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.019 unheard=[] lively=14.2
+     take 3: bad=1 [('مِسَلَّة', ['dropped A'])] whisper=0.120 unheard=[] lively=13.8
+     take 4: bad=3 [('النَّهَارْدَه', ['dropped A*', 'article il- not said (ال dropped)']), ('أَسْوَان', ['A->U']), ('مِسَلَّة', ['shadda not held (doubled consonant said single) (0.78 vs moaz 2.07)'])] whisper=0.077 unheard=[] lively=14.3
+     take 5: bad=3 [('النَّهَارْدَه', ['dropped A*', 'article il- not said (ال dropped)']), ('أَسْوَان', ['A->U']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 unheard=[] lively=12.2
+     take 6: bad=3 [('النَّهَارْدَه', ['dropped A*']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.75 vs 0.83)'])] whisper=0.019 unheard=[] lively=15.0
+     take 7: bad=4 [('النَّهَارْدَه', ['dropped A*', 'article il- not said (ال dropped)']), ('مِسَلَّة', ['dropped A', 'taa marbuta said as -at (البلحة -> il-balaḥat)', 'shadda not held (doubled consonant said single) (0.55 vs moaz 2.07)']), ('المَحْجَر', ['extra vowel O']), ('voice', ['third voice at 2.25 s: sounds like Yara (the other sex) more than Mohammed (0.59 vs 0.75)'])] whisper=0.210 unheard=['مسله'] lively=14.8
+     take 8: bad=3 [('النَّهَارْدَه', ['dropped A*']), ('أَسْوَان', ['A->O']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.038 unheard=[] lively=14.1
+   => BEST bad=1 [(5, 'نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.019 (8 takes)  <-- CHECK
+      say: وِلِحَدّ النَّهَارْدَه فِي أَسْوَان، مِسَلَّة نَاقْصَة لِسَّه نَايْمَة فِي المَحْجَر.
+      heard: ولحد النهاردة في أسوان مثالة نقصة لسه نايمة في المحجر
+      phones: w i l h a d ə n a h a r d a f iː a s w eː n m i s ɛ l l a n a q s a l i s s e h n aɪ m e f e l m a ħ ɡ ɔ r
+TOTAL dur 59.49 s | lines with vowel issues: 2 | worst whisper 0.585
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14274.56it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12381.87it/s]
+[2] E/Mariam: طب ده سهل… قطعوه وزقوه شوية!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34045.20it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 44632.75it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('قَطَعُوه', ['dropped A*']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.508 unheard=['اطعوه', 'وزاوه'] lively=20.5
+     take 2: bad=1 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.585 unheard=['اطعوه', 'وزاوه'] lively=17.0
+     take 3: bad=2 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.58 vs 0.90)'])] whisper=0.585 unheard=['اطعوه', 'وزاوه'] lively=22.1
+     take 4: bad=1 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.623 unheard=['اطعوه', 'وزاوه'] lively=11.3
+     take 5: bad=2 [('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ["voice drift 0.19-0.65 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.59 vs 0.91)'])] whisper=0.431 unheard=['اطعوه'] lively=25.1
+     take 6: bad=2 [('قَطَعُوه', ['MSA q (Egyptian says a glottal stop)']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.546 unheard=['وزاوه'] lively=14.9
+     take 7: bad=3 [('قَطَعُوه', ['MSA q (Egyptian says a glottal stop)', 'dropped U']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.65 vs 0.87)'])] whisper=0.254 unheard=[] lively=14.2
+     take 8: bad=2 [('قَطَعُوه', ['dropped A*']), ('وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.546 unheard=['اطعوه', 'وزاوه'] lively=12.8
+   => BEST bad=1 [(4, 'وِزَقُّوه', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.585 (8 takes)  <-- CHECK
+      say: طَب دَه سَهْل، قطعوه وزقوه شُوَيَّة!
+      heard: تبدأ سهل أتعوزك شوية
+      phones: t ɔ b d a s a h n ʔ a t a uː z a k uː ʃ a j a
+[15] P/Mohammed: ولحد النهارده في أسوان… مسلة ناقصة لسه نايمة في المحجر.
+     take 1: bad=1 [('النَّهَارْدَه', ['A->U'])] whisper=0.038 unheard=[] lively=14.5
+     take 2: bad=4 [('أَسْوَان', ['A->U']), ('مِسَلَّة', ['taa marbuta said as -at (البلحة -> il-balaḥat)']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)']), ('لِسَّه', ['A->U'])] whisper=0.210 unheard=['نايمه'] lively=12.9
+     take 3: bad=3 [('أَسْوَان', ['dropped A']), ('مِسَلَّة', ['dropped A', 'A->I', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.210 unheard=['مسله'] lively=14.7
+     take 4: bad=2 [('النَّهَارْدَه', ['dropped A*']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=13.8
+     take 5: bad=3 [('النَّهَارْدَه', ['dropped A*', 'A->U']), ('أَسْوَان', ['dropped A']), ('مِسَلَّة', ['dropped A'])] whisper=0.038 unheard=[] lively=14.7
+     take 6: bad=4 [('أَسْوَان', ['dropped A']), ('مِسَلَّة', ['dropped A', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 2.50 s: sounds like Sarah (the other sex) more than Mohammed (0.78 vs 0.82)'])] whisper=0.210 unheard=['مسله'] lively=14.2
+     take 7: bad=2 [('النَّهَارْدَه', ['dropped A*']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.019 unheard=[] lively=19.3
+     take 8: bad=3 [('النَّهَارْدَه', ['dropped A*', 'A->U']), ('مِسَلَّة', ['dropped A', 'taa marbuta said as -at (البلحة -> il-balaḥat)']), ('نَاقْصَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel U'])] whisper=0.210 unheard=['مسله'] lively=14.3
+   => BEST bad=1 [(1, 'النَّهَارْدَه', ['A->U'])] whisper=0.038 (8 takes)  <-- CHECK
+      say: وِلِحَدّ النَّهَارْدَه فِي أَسْوَان، مِسَلَّة نَاقْصَة لِسَّه نَايْمَة فِي المَحْجَر.
+      heard: ولحد النهارده فيه اسوان مثلص نقصة لسه نايمة في المحجر
+      phones: u l h a d ə n n a h a r d uː f iː e s w eː n m i s a n l l a s n a s a l ɪ s s e n aɪ m a f ɛ a l m a x ɡ a r
+TOTAL dur 59.47 s | lines with vowel issues: 2 | worst whisper 0.585
