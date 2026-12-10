@@ -672,3 +672,66 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وبعدها حد فهمها غلط ورسمها خريطة
       phones: u b a d a ħ a d i f h i m h a ɣ o n t w u r a s a m h a χ o r iː d
 TOTAL dur 40.01 s | lines with vowel issues: 1 | worst whisper 0.105
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15924.90it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11117.03it/s]
+[3] P/Mohammed: حد فهمها غلط… ورسمها خريطة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43899.90it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 42347.41it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('غَلَط', ['dropped A*']), ('وِرَسَمْهَا', ['dropped A*']), ('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.9
+     take 2: bad=3 [('حَدّ', ['extra vowel I']), ('وِرَسَمْهَا', ['A->I']), ('خَرِيطَة', ['said light (1.20 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.2
+     take 3: bad=1 [('وِرَسَمْهَا', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=10.4
+     take 4: bad=2 [('غَلَط', ['A->U']), ('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.3
+     take 5: bad=1 [('خَرِيطَة', ['said light (1.26 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=12.3
+     take 6: bad=3 [('فِهِمْهَا', ['dropped I']), ('غَلَط', ['dropped A*']), ('وِرَسَمْهَا', ['dropped A*'])] whisper=0.210 unheard=['فهمها'] lively=15.1
+     take 7: bad=3 [('غَلَط', ['dropped A*']), ('وِرَسَمْهَا', ['dropped A*']), ('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.0
+     take 8: bad=3 [('فِهِمْهَا', ['dropped I', 'extra vowel A where the script has a sukun']), ('غَلَط', ['dropped A*']), ('خَرِيطَة', ['dropped A*'])] whisper=0.210 unheard=['فهمها'] lively=13.2
+   => BEST bad=1 [(4, 'خَرِيطَة', ['said light (1.26 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حد فِهِمْهَا غَلَط، وِرَسَمْهَا خريطة.
+      heard: حد فهمها غلط ورسمها خريطة
+      phones: ħ a d f h i m h a q a l a t w u r a s a m h a χ a r iː t u
+TOTAL dur 39.62 s | lines with vowel issues: 1 | worst whisper 0.105
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12610.03it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11843.75it/s]
+[3] P/Mohammed: حد فهمها غلط… ورسمها خريطة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42276.06it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45281.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('غَلَط', ['dropped A*']), ('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.9
+     take 2: bad=3 [('حَدّ', ['extra vowel I']), ('فِهِمْهَا', ['dropped I']), ('غَلَط', ['dropped A*'])] whisper=0.000 unheard=[] lively=12.9
+     take 3: bad=4 [('فِهِمْهَا', ['extra vowel A where the script has a sukun']), ('غَلَط', ['dropped A*', 'dropped A*']), ('وِرَسَمْهَا', ['dropped A*', 'A->I']), ('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.3
+     take 4: bad=1 [('فِهِمْهَا', ['dropped I'])] whisper=0.000 unheard=[] lively=10.7
+     take 5: bad=2 [('غَلَط', ['dropped A*']), ('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.3
+     take 6: bad=3 [('فِهِمْهَا', ['dropped I']), ('غَلَط', ['dropped A*']), ('خَرِيطَة', ['dropped A*'])] whisper=0.040 unheard=[] lively=13.3
+     take 7: bad=4 [('فِهِمْهَا', ['dropped I']), ('غَلَط', ['dropped A*']), ('وِرَسَمْهَا', ['dropped A*']), ('خَرِيطَة', ['said light (1.18 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.040 unheard=[] lively=12.8
+     take 8: bad=4 [('حَدّ', ['extra vowel e']), ('غَلَط', ['A->U']), ('وِرَسَمْهَا', ['dropped A*']), ('خَرِيطَة', ['said light (1.21 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.000 unheard=[] lively=13.9
+   => BEST bad=1 [(1, 'فِهِمْهَا', ['dropped I'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حد فهمها غَلَط، وِرَسَمْهَا خريطة.
+      heard: حد فهمها غلط ورسمها خريطة
+      phones: ħ a d f e m h a q a l a t w u r a s a m h a χ ɑ r iː t
+TOTAL dur 39.62 s | lines with vowel issues: 1 | worst whisper 0.105
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 14218.75it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 12032.13it/s]
+[3] P/Mohammed: حد فهمها غلط… ورسمها خريطة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45149.28it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48156.29it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('وِرَسَمْهَا', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.8
+     take 2: bad=2 [('حَدّ', ['extra vowel I']), ('وِرَسَمْهَا', ['dropped A*', 'dropped A*'])] whisper=0.000 unheard=[] lively=12.7
+     take 3: bad=1 [('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=10.2
+     take 4: bad=1 [('وِرَسَمْهَا', ['dropped A*', 'A->U'])] whisper=0.000 unheard=[] lively=11.7
+     take 5: bad=3 [('غَلَط', ['dropped A*']), ('وِرَسَمْهَا', ['dropped A*']), ('خَرِيطَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.5
+     take 6: bad=2 [('غَلَط', ['dropped A*']), ('وِرَسَمْهَا', ['dropped A*'])] whisper=0.000 unheard=[] lively=11.6
+     take 7: bad=1 [('وِرَسَمْهَا', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.8
+     take 8: bad=1 [('فِهِمْهَا', ['dropped I'])] whisper=0.040 unheard=[] lively=12.4
+   => BEST bad=1 [(3, 'وِرَسَمْهَا', ['dropped A*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: حد فهمها غَلَط، ورسمها خَرِيطَة.
+      heard: حد فهمها غلط ورسمها خريطة
+      phones: h a d e f h e m h a h o n o t u r a s m aː x o r iː t o
+TOTAL dur 39.52 s | lines with vowel issues: 1 | worst whisper 0.105
