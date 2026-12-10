@@ -338,4 +338,12 @@ ERRORS = [
      "مصدقة, الأخطبوط/عيلة ملوك, خريطة اللسان, براعم تذوق, مَيَّة in construct/long lines)",
      "shortened with moaz's words (17 lines); construct «ربع مَيَّة جسمه» -> «ربع المَيَّة اللي في جسمه»",
      "films/FS_F02, films/FS_F03"),
+    ("2026-12-10", "F01 c2 «ده سهل…» (Mariam slid into Ramy on the opening) and «أمال» (U->A); F02 «العيال» (I->A), "
+     "«مش هيكمل» (extra vowel), «بيعمل»/«تنضيف» (dropped vowel); F03 c6 Mariam lines opening on «طب»",
+     "«يعني قطعوه من جنبه وخلاص!», «والحجر ده راح فين؟», «وفي الوقت ده… الجسم بيكبر!», «مفيش ده كله», "
+     "«يعني ده كل ليلة؟!», «سور الصين بيبان من القمر… دي أكيدة!», «ومن الفضاء القريب؟»",
+     "films/FS_F01, films/FS_F02, films/FS_F03"),
+    ("2026-12-10", "film pictures timed to a word that a reword removed (7 props/labels in F02/F03) fell back to the line "
+     "start, out of sync with the voice", "fs_film.anchor_problems: the render refuses any anchor word not in its line",
+     "films/fs_film.py lint"),
 ]

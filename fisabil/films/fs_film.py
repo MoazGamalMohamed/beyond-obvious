@@ -95,8 +95,32 @@ def build(fid, only=None):
     return mod, segs, t
 
 
+ANCHOR_KEYS = ("on", "water")
+
+
+def anchor_problems(mod):
+    """every word a picture waits for must still be in its line: after a reword a lost anchor silently falls back
+    to the line start and the picture lands out of sync with the voice."""
+    lines, n = {}, {}
+    for row in mod.SCRIPT:
+        chap, text = row[0], row[2]
+        lines[(chap, n.get(chap, 0))] = text; n[chap] = n.get(chap, 0) + 1
+    out = []
+    for key, sp in getattr(mod, "VIS", {}).items():
+        if key not in lines:
+            out.append(f"{key}: no such line"); continue
+        toks = lines[key].split()
+        want = [v for k, v in sp.items() if (k in ANCHOR_KEYS or k.endswith("_on")) and isinstance(v, str)]
+        want += [p[1] for p in sp.get("labels", []) + sp.get("props", []) if isinstance(p[1], str)]
+        out += [f"{key} «{lines[key]}»: anchor '{w}' not in the line" for w in want if not any(w in x for x in toks)]
+    return out
+
+
 def lint(mod, segs):
-    """every word on screen is clean Egyptian (same lint as the shorts)."""
+    """every word on screen is clean Egyptian (same lint as the shorts), and every picture's anchor word is spoken."""
+    ap = anchor_problems(mod)
+    if ap:
+        raise SystemExit("picture anchors lost after a reword:\n  " + "\n  ".join(ap))
     txt = [mod.TITLE, mod.NUDGE, mod.NEXT] + [s["title"] for s in segs if s["kind"] == "chapter"]
     for s in segs:
         if s["kind"] == "line":
