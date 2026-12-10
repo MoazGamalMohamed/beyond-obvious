@@ -452,3 +452,97 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وقت الفيضان أرضهم بتبقى تحت المية فييجوا يشتغلوا في الهرم
       phones: w a t a l f o j a d oː n a r d uː h m b i t i b a t a ħ t e l m aɪ f e j iː ɡ uː j iː ʃ t a r a l u f a l h a r o m
 TOTAL dur 44.44 s | lines with vowel issues: 2 | worst whisper 0.156
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 15366.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11242.09it/s]
+[5] P/Mohammed: وكتير… وكان فيه دكتور للعمال.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 45799.25it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48982.96it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('لِلْعُمَّال', ['dropped A'])] whisper=0.000 unheard=[] lively=14.6
+     take 2: bad=0 [] whisper=0.038 unheard=[] lively=19.1
+     take 3: bad=0 [] whisper=0.038 unheard=[] lively=13.3
+   => BEST bad=0 [] whisper=0.038 (3 takes)
+      say: وِكِتِير، وِكَان فِيه دُكْتُور للعمال.
+      heard: وكتير وكان فيه دكتور للأعمال
+      phones: w iː k t iː r w iː k ɛ n f iː d ʊ k t ʊ r l ə l a m eː l
+[11] P/Mohammed: وفي الفيضان… كانوا شغالين في الهرم.
+     take 1: bad=0 [] whisper=0.031 unheard=[] lively=14.6
+     take 2: bad=2 [('الفَيَضَان', ['A->U', 'article l not said (ال dropped)']), ('الهَرَم', ['article l not said (ال dropped)'])] whisper=0.031 unheard=[] lively=15.7
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=17.0
+   => BEST bad=0 [] whisper=0.031 (3 takes)
+      say: وِفِي الفَيَضَان، كَانُوا شَغَّالِين فِي الهَرَم.
+      heard: وفي الفيضون كانوا شغالين في الهرم
+      phones: w uɨ f i l f ɔ j ɔ d ŋ k eː n ʊ ʃ a h a l iː n f ə l h a r ɔ m
+TOTAL dur 42.23 s | lines with vowel issues: 0 | worst whisper 0.156
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35439.41it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48575.62it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | الناس@0.32 | اللي@0.64 | بنوه@0.84 | كانوا@1.10 | عبيد؟@1.44
+l1 cut 0.00s flow=tight nbad=1 pauses=0 | دي@0.00 | من@0.31 | أشهر@0.43 | الخرافات.@0.99
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | جنب@0.00 | الهرم@0.48 | لقوا@0.88 | مدينة@1.30 | كاملة@1.62 | للعمال.@2.00
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | فيها@0.00 | أفران@0.30 | عيش@0.70 | وعضم@1.10 | بقر@1.70 | وغنم@2.02 | كتير.@2.32
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | كانوا@0.40 | بياكلوا@0.66 | لحمة؟!@1.08
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | وكتير@0.00 | وكان@0.76 | فيه@1.22 | دكتور@1.44 | للعمال.@1.74
+l6 cut 0.00s flow=protect nbad=0 pauses=0 | والأهم@0.00 | إنهم@0.50 | اندفنوا@1.12 | في@1.72 | مقابر@1.84 | جنب@2.44 | الهرم.@2.76
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | ومكانش@0.22 | حد@0.54 | هيدفن@0.82 | عبيد@1.32 | جنب@1.66 | المَلِك.@1.96
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | كانوا@0.32 | كام@0.66 | واحد؟@0.86
+l9 cut 0.09s flow=tight nbad=0 pauses=0 | آلاف@0.00 | شغالين@0.47 | في@0.96 | فرق،@1.10 | وكل@1.44 | فرقة@1.96 | ليها@2.26 | اسم.@2.48
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | ويمكن@0.00 | كتير@0.42 | منهم@0.80 | كانوا@1.14 | فلاحين.@1.36
+l11 cut 0.00s flow=raw nbad=0 pauses=1 | وفي@0.00 | الفيضان@0.38 | كانوا@0.84 | شغالين@1.48 | في@1.98 | الهرم.@2.14
+l12 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | بدل@0.32 | ما@0.56 | يقعدوا@0.64 | في@0.88 | البيت@0.96 | بنوا@1.36 | الهرم!@1.70
+l13 cut 0.26s flow=protect nbad=0 pauses=0 | ولقوا@0.00 | أسماء@0.36 | مكتوبة@0.68 | على@1.00 | الحجر@1.40 | زي@1.84 | "أصحاب@2.30 | خوفو".@2.70
+l14 cut 0.00s flow=tight nbad=0 pauses=0 | زي@0.00 | فرق@0.37 | الكورة!@0.79
+l15 cut 0.30s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | ويمكن@0.54 | كانوا@1.20 | بيتنافسوا@1.66 | مين@2.30 | يشتغل@2.50 | أحسن.@2.86
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 12795.61it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11875.75it/s]
+[1] P/Mohammed: دي من أشهر الخرافات.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43641.35it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45007.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('الخُرَافَات', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=17.1
+     take 2: bad=0 [] whisper=0.053 unheard=[] lively=17.6
+     take 3: bad=1 [('الخُرَافَات', ['dropped U', 'dropped A*'])] whisper=0.053 unheard=[] lively=14.1
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.0 (4 takes)
+      say: دِي مِن أَشْهَر الخُرَافَات.
+      heard: دي من أشهر الخرافات
+      phones: d iː m ɪ n a ʃ h a d ə l x ʊ r ɔ f eː t
+[11] P/Mohammed: وفي الفيضان… كانوا شغالين في الهرم.
+     take 1: bad=1 [('الهَرَم', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.0
+     take 2: bad=1 [('الهَرَم', ['A->U'])] whisper=0.000 unheard=[] lively=15.8
+     take 3: bad=3 [('الفَيَضَان', ['A->U']), ('شَغَّالِين', ['interdental th/dh (not Egyptian)']), ('الهَرَم', ['dropped A*'])] whisper=0.000 unheard=[] lively=14.6
+     take 4: bad=1 [('voice', ["voice drift 1.08-1.40 s at 184 Hz = 1.69x Mohammed's normal pitch (a man's voice in the woman's range: sounds like a third speaker)"])] whisper=0.000 unheard=[] lively=20.9
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=15.3
+     take 6: bad=2 [('الفَيَضَان', ['A->U']), ('فِي', ['I->A'])] whisper=0.000 unheard=[] lively=14.9
+     take 7: bad=1 [('الهَرَم', ['dropped A*'])] whisper=0.031 unheard=[] lively=16.2
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=14.1
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِفِي الفيضان، كَانُوا شغالين في الهرم.
+      heard: وفي الفيضان كانوا شغالين في الهرم
+      phones: w i f i a l f a j a d o n k eː n u ʃ e q e l iː m f e a l h a r a m
+TOTAL dur 39.87 s | lines with vowel issues: 0 | worst whisper 0.156
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37249.90it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 48550.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | الناس@0.32 | اللي@0.64 | بنوه@0.84 | كانوا@1.10 | عبيد؟@1.44
+l1 cut 0.00s flow=raw nbad=0 pauses=0 | دي@0.00 | من@0.42 | أشهر@0.54 | الخرافات.@0.98
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | جنب@0.00 | الهرم@0.48 | لقوا@0.88 | مدينة@1.30 | كاملة@1.62 | للعمال.@2.00
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | فيها@0.00 | أفران@0.30 | عيش@0.70 | وعضم@1.10 | بقر@1.70 | وغنم@2.02 | كتير.@2.32
+l4 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | كانوا@0.40 | بياكلوا@0.66 | لحمة؟!@1.08
+l5 cut 0.00s flow=raw nbad=0 pauses=0 | وكتير@0.00 | وكان@0.76 | فيه@1.22 | دكتور@1.44 | للعمال.@1.74
+l6 cut 0.00s flow=protect nbad=0 pauses=0 | والأهم@0.00 | إنهم@0.50 | اندفنوا@1.12 | في@1.72 | مقابر@1.84 | جنب@2.44 | الهرم.@2.76
+l7 cut 0.00s flow=tight nbad=0 pauses=0 | ومكانش@0.22 | حد@0.54 | هيدفن@0.82 | عبيد@1.32 | جنب@1.66 | المَلِك.@1.96
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | طب@0.00 | كانوا@0.32 | كام@0.66 | واحد؟@0.86
+l9 cut 0.09s flow=tight nbad=0 pauses=0 | آلاف@0.00 | شغالين@0.47 | في@0.96 | فرق،@1.10 | وكل@1.44 | فرقة@1.96 | ليها@2.26 | اسم.@2.48
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | ويمكن@0.00 | كتير@0.42 | منهم@0.80 | كانوا@1.14 | فلاحين.@1.36
+l11 cut 0.47s flow=tight nbad=0 pauses=0 | وفي@0.00 | الفيضان@0.26 | كانوا@0.82 | شغالين@1.31 | في@1.65 | الهرم.@1.77
+l12 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | بدل@0.32 | ما@0.56 | يقعدوا@0.64 | في@0.88 | البيت@0.96 | بنوا@1.36 | الهرم!@1.70
+l13 cut 0.26s flow=protect nbad=0 pauses=0 | ولقوا@0.00 | أسماء@0.36 | مكتوبة@0.68 | على@1.00 | الحجر@1.40 | زي@1.84 | "أصحاب@2.30 | خوفو".@2.70
+l14 cut 0.00s flow=tight nbad=0 pauses=0 | زي@0.00 | فرق@0.37 | الكورة!@0.79
+l15 cut 0.30s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | ويمكن@0.54 | كانوا@1.20 | بيتنافسوا@1.66 | مين@2.30 | يشتغل@2.50 | أحسن.@2.86
