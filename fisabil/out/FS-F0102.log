@@ -687,3 +687,212 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: ولحد النهارده فيه اسوان مثلص نقصة لسه نايمة في المحجر
       phones: u l h a d ə n n a h a r d uː f iː e s w eː n m i s a n l l a s n a s a l ɪ s s e n aɪ m a f ɛ a l m a x ɡ a r
 TOTAL dur 59.47 s | lines with vowel issues: 2 | worst whisper 0.585
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8817.60it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7190.11it/s]
+[2] E/Mariam: ده سهل… قطعوه وجابوه!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26097.84it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43999.09it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('قَطَعُوه', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.65 vs 0.92)'])] whisper=0.984 unheard=['اطعوه', 'وجابوه'] lively=28.3
+     take 2: bad=0 [] whisper=0.361 unheard=[] lively=18.2
+     take 3: bad=0 [] whisper=0.361 unheard=[] lively=19.5
+     take 4: bad=0 [] whisper=0.563 unheard=[] lively=16.9
+     take 5: bad=1 [('voice', ['third voice at 0.50 s: sounds like Ramy (the other sex) more than Mariam (0.77 vs 0.83)'])] whisper=0.255 unheard=[] lively=22.0
+     take 6: bad=1 [('voice', ["voice drift 0.16-0.49 s at 110 Hz = 0.54x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.89)'])] whisper=0.308 unheard=[] lively=28.1
+     take 7: bad=0 [] whisper=0.105 unheard=[] lively=20.8
+     take 8: bad=0 [] whisper=0.511 unheard=[] lively=16.6
+   => BEST bad=0 [] whisper=0.105 (8 takes)
+      say: ده سَهْل، قطعوه وجابوه!
+      heard: ده سهل اطعوا جابوه
+      phones: d a s a h l ʔ t a uː ɡ a b uː
+[15] P/Mohammed: وفي أسوان… لسه فيه مسلة نايمة في المحجر.
+     take 1: bad=1 [('لِسَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=14.2
+     take 2: bad=1 [('وِفِي', ['interdental th/dh (not Egyptian)'])] whisper=0.180 unheard=[] lively=31.4
+     take 3: bad=1 [('أَسْوَان', ['A->U'])] whisper=0.079 unheard=[] lively=14.7
+     take 4: bad=1 [('لِسَّه', ['dropped A'])] whisper=0.026 unheard=[] lively=13.3
+     take 5: bad=1 [('أَسْوَان', ['A->O', 'A->O'])] whisper=0.180 unheard=[] lively=14.0
+     take 6: bad=1 [('أَسْوَان', ['A->U'])] whisper=0.154 unheard=[] lively=15.9
+     take 7: bad=2 [('أَسْوَان', ['A->O', 'A->O']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.82)'])] whisper=0.053 unheard=[] lively=15.3
+     take 8: bad=3 [('أَسْوَان', ['dropped A']), ('نَايْمَة', ['dropped A']), ('المَحْجَر', ['extra vowel O'])] whisper=0.154 unheard=[] lively=12.7
+   => BEST bad=1 [(0, 'وِفِي', ['interdental th/dh (not Egyptian)'])] whisper=0.18 (8 takes)  <-- CHECK
+      say: وِفِي أَسْوَان، لسه فِيه مِسَلَّة نَايْمَة فِي المَحْجَر.
+      heard: وفي أسوان لسه في مثال لنايمة في المحجر
+      phones: w uɨ θ iː a s w ɛ n l ɪ s t ɛ f iː m ɪ s ɛ l l ɛ n aɪ m ə f ɛ l m a x ɡ ɔ r
+TOTAL dur 58.01 s | lines with vowel issues: 1 | worst whisper 0.2
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8131.82it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7522.02it/s]
+[15] P/Mohammed: وفي أسوان… لسه فيه مسلة نايمة في المحجر.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 26910.16it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27240.40it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('لِسَّه', ['A->U'])] whisper=0.000 unheard=[] lively=12.7
+     take 2: bad=1 [('مِسَلَّة', ['dropped I'])] whisper=0.154 unheard=[] lively=13.8
+     take 3: bad=2 [('لِسَّه', ['dropped A']), ('مِسَلَّة', ['dropped A'])] whisper=0.128 unheard=[] lively=32.0
+     take 4: bad=1 [('أَسْوَان', ['A->O', 'A->O'])] whisper=0.026 unheard=[] lively=18.0
+     take 5: bad=2 [('مِسَلَّة', ['dropped I']), ('نَايْمَة', ['A->I'])] whisper=0.154 unheard=[] lively=31.9
+     take 6: bad=0 [] whisper=0.026 unheard=[] lively=14.2
+     take 7: bad=0 [] whisper=0.000 unheard=[] lively=14.7
+   => BEST bad=0 [] whisper=0.0 (7 takes)
+      say: وفي أَسْوَان، لسه فِيه مِسَلَّة نَايْمَة في المَحْجَر.
+      heard: وفي أسوان لسه فيه مثلة نايمة في المحجر
+      phones: w uː f iː a s w ɛ n l ɪ s t ɛ f iː m i s ɛ l l a n aɪ m ə f ɛ l m a x ɡ ɔ r
+TOTAL dur 57.92 s | lines with vowel issues: 0 | worst whisper 0.2
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38417.51it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24393.49it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | أغلب@0.00 | الحجر@0.60 | اتقطع@1.00 | من@1.64 | جنب@1.76 | الهرم@2.02 | على@2.34 | طول.@2.48
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ولحد@0.00 | النهارده@0.70 | تقدري@1.31 | تشوفي@1.77 | مكان@2.31 | المحجر@2.59 | جنبه.@3.05
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | ده@0.00 | سهل@0.32 | قطعوه@0.62 | وجابوه!@1.20
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | بس@0.00 | الحجر@0.38 | الأبيض@0.86 | اللي@1.36 | كان@1.72 | لابسه@1.96 | الهرم@2.56 | من@2.88 | برا@3.04
+l4 cut 0.17s flow=tight nbad=0 pauses=0 | جه@0.00 | من@0.30 | طرة@0.30 | على@0.70 | الناحية@1.02 | التانية@1.42 | من@1.82 | النيل.@2.09
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | لابسه؟!@0.00 | هو@0.76 | الهرم@0.94 | كان@1.28 | لابس@1.42 | هدوم؟@1.68
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | كان@0.00 | متغطي@0.16 | بحجر@0.58 | أبيض@0.96 | ناعم@1.36 | بيلمع@1.70 | في@2.18 | الشمس.@2.28
+l7 cut 0.00s flow=tight nbad=1 pauses=0 | يا@0.00 | سلام!@0.18 | أمال@0.91 | راح@1.25 | فين؟@1.25
+l8 cut 0.32s flow=tight nbad=0 pauses=0 | اتشال@0.00 | على@0.39 | مر@0.55 | السنين@0.81 | واتبنى@1.33 | بيه@2.03 | في@2.17 | القاهرة.@2.25
+l9 cut 0.00s flow=gentle nbad=1 pauses=1 | وحجر@0.00 | الجرانيت@0.45 | التقيل@0.89 | اللي@1.33 | جوه@1.53 | جه@1.85 | من@2.29 | أسوان.@2.43
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | أسوان؟!@0.00 | دي@0.64 | بعيدة@1.12 | أوي!@1.42
+l11 cut 0.26s flow=tight nbad=0 pauses=0 | حوالي@0.00 | تمنميت@0.56 | كيلو@0.86 | في@1.32 | النيل.@1.50
+l12 cut 0.00s flow=tight nbad=0 pauses=0 | والجرانيت@0.00 | ده@0.65 | أصلب@0.83 | من@1.19 | الحجر@1.35 | العادي@1.93 | بكتير.@2.45
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | قطعوه@0.20 | بإيه؟@0.64 | بالمنشار؟@1.02
+l14 cut 0.00s flow=edges nbad=0 pauses=1 | بأدوات@0.00 | من@0.48 | النحاس@0.64 | وكور@1.14 | من@1.76 | حجر@1.88 | أصلب@2.24 | منه@2.62 | بيدقوا@2.96 | بيها.@3.70
+l15 cut 0.14s flow=tight nbad=0 pauses=0 | وفي@0.00 | أسوان@0.22 | لسه@0.68 | فيه@1.22 | مسلة@1.40 | نايمة@1.72 | في@2.08 | المحجر.@2.16
+l16 cut 0.18s flow=tight nbad=0 pauses=0 | اتشرخت@0.00 | وهما@0.47 | بيقطعوها@0.81 | فسابوها@1.45 | مكانها.@2.09
+l17 cut 0.00s flow=tight nbad=0 pauses=0 | يا@0.00 | حرام@0.20 | شغل@0.64 | سنين@1.04 | وراح!@1.26
+l18 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | جابوه@0.50 | في@0.82 | مركب؟@1.04
+l19 cut 0.32s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | والدليل@0.48 | كان@1.24 | مستخبي@1.46 | في@2.06 | كهف@2.20 | جنب@2.62 | البحر@2.98 | الأحمر.@3.30
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 9036.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7255.94it/s]
+[7] E/Mariam: يا سلام! أمال راح فين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 23814.68it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 34853.17it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=3 [('أُمَّال', ['dropped U']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.16-0.64 s at 113 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.57 vs 0.73)'])] whisper=0.210 unheard=['راح'] lively=27.7
+     take 2: bad=1 [('أُمَّال', ['U->A (unclear)'])] whisper=0.300 unheard=['امال'] lively=23.8
+     take 3: bad=2 [('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.42-0.85 s at 124 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.89)'])] whisper=0.100 unheard=[] lively=30.2
+     take 4: bad=2 [('سَلَام', ['A->I']), ('voice', ["third voice at 0.50 s: not Mariam's voice (0.64 to the locked print)"])] whisper=0.400 unheard=['امال', 'راح'] lively=22.6
+     take 5: bad=1 [('سَلَام', ['extra vowel e'])] whisper=0.250 unheard=['امال'] lively=21.7
+     take 6: bad=3 [('أُمَّال', ['U->A (unclear)']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.23-1.26 s at 132 Hz = 0.65x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.71 vs 0.88)'])] whisper=0.210 unheard=['راح'] lively=26.7
+     take 7: bad=3 [('أُمَّال', ['dropped U']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.16-0.68 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.57 vs 0.92)'])] whisper=0.210 unheard=['راح'] lively=19.1
+     take 8: bad=3 [('سَلَام', ['extra vowel e']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.16-0.63 s at 115 Hz = 0.56x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.64 vs 0.83)'])] whisper=0.350 unheard=['امال', 'راح'] lively=27.2
+   => BEST bad=1 [(1, 'سَلَام', ['extra vowel e'])] whisper=0.25 (8 takes)  <-- CHECK
+      say: يا سلام! أمال راح فين؟
+      heard: يا سلام أمر راح فين
+      phones: j a s a l eː m a m ɔ r r a χ f iː n
+[9] P/Mohammed: وحجر الجرانيت التقيل اللي جوه… جه من أسوان.
+     take 1: bad=4 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('التِّقِيل', ['dropped I']), ('اللِّي', ['article il- not said (ال dropped)']), ('جُوَّه', ['dropped A'])] whisper=0.025 unheard=[] lively=12.7
+     take 2: bad=3 [('الجَرَانِيت', ['A->U']), ('التِّقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'extra vowel A']), ('جُوَّه', ['dropped A'])] whisper=0.150 unheard=[] lively=15.4
+     take 3: bad=4 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('التِّقِيل', ['dropped I', 'MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('جُوَّه', ['dropped A']), ('أَسْوَان', ['dropped A'])] whisper=0.000 unheard=[] lively=14.4
+     take 4: bad=3 [('التِّقِيل', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('جُوَّه', ['dropped A']), ('أَسْوَان', ['A->O'])] whisper=0.025 unheard=[] lively=17.0
+     take 5: bad=2 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('اللِّي', ['I->U'])] whisper=0.000 unheard=[] lively=13.8
+     take 6: bad=2 [('الجَرَانِيت', ['extra vowel A']), ('جُوَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=12.3
+     take 7: bad=3 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('التِّقِيل', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('اللِّي', ['I->U'])] whisper=0.050 unheard=[] lively=14.0
+     take 8: bad=2 [('اللِّي', ['article il- not said (ال dropped)']), ('جُوَّه', ['dropped A'])] whisper=0.025 unheard=[] lively=19.1
+   => BEST bad=2 [(3, 'اللِّي', ['article il- not said (ال dropped)']), (4, 'جُوَّه', ['dropped A'])] whisper=0.025 (8 takes)  <-- CHECK
+      say: وحجر الجَرَانِيت التقيل اللي جوه، جِه مِن أَسْوَان.
+      heard: وحجر الجرانيت التقيل اللي جوه جي من أسوان
+      phones: w a ħ a ɡ a r a l ɡ a r ɔ n iː t i l t i ʔ iː l l l ɡ uː w ɡ i m i n a s w e n
+[14] P/Mohammed: بأدوات من النحاس… وكور من حجر أصلب منه بيدقوا بيها.
+     take 1: bad=1 [('بِيْدُقُّوا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=14.0
+     take 2: bad=2 [('بِأَدَوَات', ['dropped A']), ('وِكُوَر', ['dropped U'])] whisper=0.000 unheard=[] lively=15.9
+     take 3: bad=2 [('النَّحَاس', ['dropped A']), ('بِيْدُقُّوا', ['dropped U', 'shadda not held (doubled consonant said single) (0.28 vs moaz 1.98)'])] whisper=0.000 unheard=[] lively=14.3
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=14.9
+     take 5: bad=0 [] whisper=0.092 unheard=[] lively=13.9
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: بأدوات مِن النَّحَاس، وِكُوَر من حَجَر أَصْلَب منه بِيْدُءُّوا بيها.
+      heard: بأدوات من النحاس وكور من حجر أصلب منه بيدقوا بيها
+      phones: b e e d a eː t m i n i n n a h aɪ s w e k uː ɔ r m ə n h a ɡ ɔ r a s t l a b m i n n uː b iː d u u b iː h e
+TOTAL dur 54.44 s | lines with vowel issues: 2 | worst whisper 0.25
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8654.66it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7766.30it/s]
+[7] E/Mariam: يا سلام! أمال راح فين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22630.94it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26399.87it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ["voice drift 0.21-1.22 s at 103 Hz = 0.51x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.88)'])] whisper=0.210 unheard=['راح'] lively=17.3
+     take 2: bad=2 [('أُمَّال', ['dropped U']), ('voice', ["voice drift 0.21-0.69 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.60 vs 0.95)'])] whisper=0.210 unheard=['راح'] lively=34.7
+     take 3: bad=2 [('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.70 vs 0.87)'])] whisper=0.050 unheard=[] lively=29.3
+     take 4: bad=2 [('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.15-0.60 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.64 vs 0.79)'])] whisper=0.800 unheard=['امال', 'راح', 'فين'] lively=24.2
+     take 5: bad=2 [('سَلَام', ['A->I']), ('فِين', ['interdental th/dh (not Egyptian)'])] whisper=0.210 unheard=['راح'] lively=21.6
+     take 6: bad=0 [] whisper=0.210 unheard=['راح'] lively=17.0
+     take 7: bad=3 [('أُمَّال', ['dropped U']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.15-0.70 s at 107 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Tareq (the other sex) more than Mariam (0.55 vs 0.89)'])] whisper=0.800 unheard=['امال', 'راح', 'فين'] lively=28.2
+     take 8: bad=1 [('أُمَّال', ['U->A (unclear)'])] whisper=0.000 unheard=[] lively=13.6
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: يَا سلام! أُمَّال راح فِين؟
+      heard: يا سلام أم الرحفين
+      phones: j a s l aː m ʔ u m a ɹ a f iː n
+[9] P/Mohammed: وحجر الجرانيت التقيل اللي جوه… جه من أسوان.
+     take 1: bad=4 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('التِّقِيل', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('اللِّي', ['article il- not said (ال dropped)']), ('جُوَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=12.3
+     take 2: bad=3 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('اللِّي', ['I->U', 'article il- not said (ال dropped)']), ('جُوَّه', ['dropped A'])] whisper=0.025 unheard=[] lively=17.3
+     take 3: bad=1 [('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.82)'])] whisper=0.000 unheard=[] lively=14.0
+     take 4: bad=1 [('جُوَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=19.6
+     take 5: bad=1 [('جُوَّه', ['dropped A'])] whisper=0.025 unheard=[] lively=14.4
+     take 6: bad=1 [('الجَرَانِيت', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.3
+     take 7: bad=3 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('التِّقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)', 'article il- not said (ال dropped)']), ('جُوَّه', ['dropped A'])] whisper=0.000 unheard=[] lively=14.1
+     take 8: bad=3 [('الجَرَانِيت', ['dropped I']), ('التِّقِيل', ['I->A (unclear)', 'MSA q (Egyptian says a glottal stop)']), ('اللِّي', ['I->U'])] whisper=0.125 unheard=[] lively=13.2
+   => BEST bad=1 [(4, 'جُوَّه', ['dropped A'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِحَجَر الجَرَانِيت التقيل اللي جوه، جه مِن أَسْوَان.
+      heard: وحجر الجرانيت التقيل اللي جوه جه من أسوان
+      phones: w u h a ɡ a r ə l ɡ a r ɔ n iː t i t i iː l e l ə ɡ oː ɡ e h m i n a s w e n
+TOTAL dur 54.36 s | lines with vowel issues: 1 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7666.80it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7295.14it/s]
+[7] E/Mariam: يا سلام! أمال راح فين؟
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24937.74it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 46011.42it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ["voice drift 0.20-0.63 s at 100 Hz = 0.49x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.89)'])] whisper=0.800 unheard=['امال', 'راح', 'فين'] lively=27.1
+     take 2: bad=3 [('أُمَّال', ['U->A (unclear)']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.16-0.72 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.72 vs 0.85)'])] whisper=0.250 unheard=['راح'] lively=15.5
+     take 3: bad=4 [('سَلَام', ['extra vowel I']), ('أُمَّال', ['dropped U']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.17-0.68 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.68 vs 0.78)'])] whisper=0.300 unheard=[] lively=33.5
+     take 4: bad=2 [('أُمَّال', ['dropped U']), ('voice', ["third voice at 0.00 s: not Mariam's voice (0.64 to the locked print)"])] whisper=0.210 unheard=['راح'] lively=25.9
+     take 5: bad=3 [('أُمَّال', ['dropped U']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.21-0.70 s at 115 Hz = 0.57x Mariam's normal pitch (sounds like another, deeper speaker)", "voice drift 1.54-1.73 s at 125 Hz = 0.61x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.63 vs 0.76)'])] whisper=0.800 unheard=['امال', 'راح', 'فين'] lively=20.2
+     take 6: bad=3 [('أُمَّال', ['U->A (unclear)']), ('فِين', ['interdental th/dh (not Egyptian)']), ('voice', ["voice drift 0.17-0.62 s at 108 Hz = 0.53x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.47 vs 0.81)'])] whisper=0.300 unheard=['امال'] lively=29.0
+     take 7: bad=3 [('يَا', ['extra vowel I']), ('سَلَام', ['extra vowel A']), ('voice', ["voice drift 0.23-1.31 s at 122 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.70 vs 0.90)'])] whisper=0.250 unheard=['راح'] lively=32.0
+     take 8: bad=0 [] whisper=0.250 unheard=['امال'] lively=16.5
+   => BEST bad=0 [] whisper=0.25 (8 takes)  <-- CHECK
+      say: يا سَلَام! أُمَّال رَاح فين؟
+      heard: يا سلام أم راح فين
+      phones: j a s l a m ʔ u m a ɹ a ħ f iː d
+[9] P/Mohammed: وحجر الجرانيت التقيل اللي جوه… جه من أسوان.
+     take 1: bad=2 [('الجَرَانِيت', ['article il- not said (ال dropped)']), ('التِّقِيل', ['I->U (unclear)', 'MSA q (Egyptian says a glottal stop)'])] whisper=0.025 unheard=[] lively=17.8
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+     take 3: bad=0 [] whisper=0.000 unheard=[] lively=12.9
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: وِحَجَر الجرانيت التقيل اللِّي جُوَّه، جِه مِن أَسْوَان.
+      heard: وحجر الجرانيت التقيل اللي جوه جه من أسوان
+      phones: w a ħ a ɡ ɔ r ə ɡ ɔ r ɔ n i t i t i iː l i l iː ɡ oː w a ɡ e h m i n a s w eː n
+TOTAL dur 54.54 s | lines with vowel issues: 0 | worst whisper 0.25
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 43711.07it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 47490.10it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=0 pauses=0 | أغلب@0.00 | الحجر@0.60 | اتقطع@1.00 | من@1.64 | جنب@1.76 | الهرم@2.02 | على@2.34 | طول.@2.48
+l1 cut 0.00s flow=tight nbad=0 pauses=0 | ولحد@0.00 | النهارده@0.70 | تقدري@1.31 | تشوفي@1.77 | مكان@2.31 | المحجر@2.59 | جنبه.@3.05
+l2 cut 0.00s flow=raw nbad=0 pauses=0 | ده@0.00 | سهل@0.32 | قطعوه@0.62 | وجابوه!@1.20
+l3 cut 0.00s flow=raw nbad=0 pauses=0 | بس@0.00 | الحجر@0.38 | الأبيض@0.86 | اللي@1.36 | كان@1.72 | لابسه@1.96 | الهرم@2.56 | من@2.88 | برا@3.04
+l4 cut 0.17s flow=tight nbad=0 pauses=0 | جه@0.00 | من@0.30 | طرة@0.30 | على@0.70 | الناحية@1.02 | التانية@1.42 | من@1.82 | النيل.@2.09
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | لابسه؟!@0.00 | هو@0.76 | الهرم@0.94 | كان@1.28 | لابس@1.42 | هدوم؟@1.68
+l6 cut 0.00s flow=tight nbad=0 pauses=0 | كان@0.00 | متغطي@0.16 | بحجر@0.58 | أبيض@0.96 | ناعم@1.36 | بيلمع@1.70 | في@2.18 | الشمس.@2.28
+l7 cut 0.07s flow=tight nbad=1 pauses=0 | يا@0.00 | سلام!@0.12 | أمال@0.59 | راح@1.12 | فين؟@1.36
+l8 cut 0.32s flow=tight nbad=0 pauses=0 | اتشال@0.00 | على@0.39 | مر@0.55 | السنين@0.81 | واتبنى@1.33 | بيه@2.03 | في@2.17 | القاهرة.@2.25
+l9 cut 0.34s flow=tight nbad=0 pauses=0 | وحجر@0.00 | الجرانيت@0.38 | التقيل@0.84 | اللي@1.24 | جوه@1.42 | جه@1.84 | من@2.10 | أسوان.@2.24
+l10 cut 0.00s flow=tight nbad=0 pauses=0 | أسوان؟!@0.00 | دي@0.64 | بعيدة@1.12 | أوي!@1.42
+l11 cut 0.26s flow=tight nbad=0 pauses=0 | حوالي@0.00 | تمنميت@0.56 | كيلو@0.86 | في@1.32 | النيل.@1.50
+l12 cut 0.00s flow=tight nbad=0 pauses=0 | والجرانيت@0.00 | ده@0.65 | أصلب@0.83 | من@1.19 | الحجر@1.35 | العادي@1.93 | بكتير.@2.45
+l13 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | قطعوه@0.20 | بإيه؟@0.64 | بالمنشار؟@1.02
+l14 cut 0.00s flow=tight nbad=0 pauses=0 | بأدوات@0.00 | من@0.49 | النحاس@0.67 | وكور@1.21 | من@1.73 | حجر@1.89 | أصلب@2.29 | منه@2.73 | بيدقوا@3.07 | بيها.@3.65
+l15 cut 0.14s flow=tight nbad=0 pauses=0 | وفي@0.00 | أسوان@0.22 | لسه@0.68 | فيه@1.22 | مسلة@1.40 | نايمة@1.72 | في@2.08 | المحجر.@2.16
+l16 cut 0.18s flow=tight nbad=0 pauses=0 | اتشرخت@0.00 | وهما@0.47 | بيقطعوها@0.81 | فسابوها@1.45 | مكانها.@2.09
+l17 cut 0.00s flow=tight nbad=0 pauses=0 | يا@0.00 | حرام@0.20 | شغل@0.64 | سنين@1.04 | وراح!@1.26
+l18 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | جابوه@0.50 | في@0.82 | مركب؟@1.04
+l19 cut 0.32s flow=tight nbad=0 pauses=0 | بالظبط@0.00 | والدليل@0.48 | كان@1.24 | مستخبي@1.46 | في@2.06 | كهف@2.20 | جنب@2.62 | البحر@2.98 | الأحمر.@3.30
