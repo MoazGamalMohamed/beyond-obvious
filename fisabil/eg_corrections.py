@@ -322,4 +322,8 @@ ERRORS = [
     ("2026-12-10", "F02 c2 L4/L10/L12 failed on a different word each round (too long: متصحيش light, أغلبهم, الإصلاح)",
      "shorter, words from moaz's reading: «وكليتِك بتقلل البول بالليل… عشان متصحيش.», «العيال بيكبروا وهما نايمين… "
      "والكبار بيصلحوا عضلاتهم.», «لأ… بس لو منمتيش كويس، ده كله مش هيكمل.»", "films/FS_F02 (c2)"),
+    ("2026-12-10", "A04 L5 «وهي بتطول» (moaz: said «بطول»): with the t+ط checks on, the voice could not hold the t "
+     "reliably (A07 «هتطول» failed 3 rounds the same way); A04 airs the same day",
+     "line shortened to moaz's own words: «بنَفْس سرعة ضوافرك!» (the next line «طب القمر بيهرب من ضوافري؟!» carries it)",
+     "eps/FS_A04.py"),
 ]
