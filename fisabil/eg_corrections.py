@@ -319,4 +319,7 @@ ERRORS = [
      "مسلة ناقصة لسه نايمة في المحجر.» (failed on a different word each round: too long)",
      "shorter, words from moaz's reading: «ده سهل… قطعوه وجابوه!», «وفي أسوان… لسه فيه مسلة نايمة في المحجر.»",
      "films/FS_F01 (c2)"),
+    ("2026-12-10", "F02 c2 L4/L10/L12 failed on a different word each round (too long: متصحيش light, أغلبهم, الإصلاح)",
+     "shorter, words from moaz's reading: «وكليتِك بتقلل البول بالليل… عشان متصحيش.», «العيال بيكبروا وهما نايمين… "
+     "والكبار بيصلحوا عضلاتهم.», «لأ… بس لو منمتيش كويس، ده كله مش هيكمل.»", "films/FS_F02 (c2)"),
 ]
