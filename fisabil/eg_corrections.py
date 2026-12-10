@@ -332,4 +332,10 @@ ERRORS = [
     ("2026-12-10", "A07 L2 «… أكتر من راسك بكتير… وتطول وتطول!»: راسك lost its a / -ak in 3 rounds; وتطول has the t+ط pair",
      "shorter, moaz's words: «الجاذبية بتشد رجليك أكتر من الراس بكتير!» (L1 already says the body stretches)",
      "eps/FS_A07.py"),
+    ("2026-12-10", "F01 c2 «يا سلام! أمال راح فين؟» (Mariam): extra vowel in سلام on the shipped audio, 3 rounds",
+     "«أمال الحجر ده راح فين؟» (no opening exclamation; moaz's words)", "films/FS_F01 (c2)"),
+    ("2026-12-10", "F02 c2/c5/c6/c7 and F03 c0/c3/c4/c5: lines that failed 3 rounds (العيال, عينِك, المنطق, قادرة, مبنامش, "
+     "مصدقة, الأخطبوط/عيلة ملوك, خريطة اللسان, براعم تذوق, مَيَّة in construct/long lines)",
+     "shortened with moaz's words (17 lines); construct «ربع مَيَّة جسمه» -> «ربع المَيَّة اللي في جسمه»",
+     "films/FS_F02, films/FS_F03"),
 ]
