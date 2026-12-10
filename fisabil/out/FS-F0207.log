@@ -184,3 +184,165 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
      take 4: bad=2 [('بِيِعْمِل', ['dropped I*', 'dropped I*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.7
      take 5: bad=1 [('بِيِعْمِل', ['dropped I*', 'dropped I*'])] whisper=0.000 unheard=[] lively=15.1
      take 6: bad=1 [('كُلّ', ['extra vowel I'])] whisper=0.000 unheard=[] lively=13.5
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6685.87it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5826.70it/s]
+[2] P/Mohammed: سنة ألفين وتلاتاشر… علماء كانوا بيراقبوا مخ الفيران وهي نايمة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29185.43it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20727.23it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('عُلَمَا', ['U->A (unclear)'])] whisper=0.024 unheard=[] lively=15.3
+     take 2: bad=3 [('عُلَمَا', ['U->A (unclear)', 'dropped A']), ('بِيْرَاقْبُوا', ['MSA q (Egyptian says a glottal stop)']), ('نَايْمَة', ['A->I'])] whisper=0.024 unheard=[] lively=13.1
+     take 3: bad=3 [('وِتَلَتَّاشَر', ['A->I', 'shadda not held (doubled consonant said single) (0.53 vs moaz 1.74)']), ('بِيْرَاقْبُوا', ['extra vowel e']), ('مُخّ', ['dropped U'])] whisper=0.024 unheard=[] lively=14.5
+     take 4: bad=3 [('عُلَمَا', ['U->E (unclear)', 'dropped A']), ('بِيْرَاقْبُوا', ['I->J (vowel heard as consonant)', 'MSA q (Egyptian says a glottal stop)']), ('مُخّ', ['dropped U'])] whisper=0.024 unheard=[] lively=16.8
+     take 5: bad=3 [('وِتَلَتَّاشَر', ['shadda not held (doubled consonant said single) (0.27 vs moaz 1.74)']), ('بِيْرَاقْبُوا', ['MSA q (Egyptian says a glottal stop)']), ('الفِيرَان', ['article il- not said (ال dropped)'])] whisper=0.158 unheard=[] lively=15.9
+     take 6: bad=1 [('بِيْرَاقْبُوا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.024 unheard=[] lively=14.2
+     take 7: bad=1 [('عُلَمَا', ['U->E (unclear)', 'dropped A'])] whisper=0.024 unheard=[] lively=14.3
+     take 8: bad=2 [('وِتَلَتَّاشَر', ['A->I']), ('نَايْمَة', ['A->I'])] whisper=0.024 unheard=[] lively=12.9
+   => BEST bad=1 [(3, 'عُلَمَا', ['U->A (unclear)'])] whisper=0.024 (8 takes)  <-- CHECK
+      say: سَنِت أَلْفِين وِتَلَتَّاشَر، عُلَمَا كَانُوا بِيْرَاقْبُوا مُخّ الفِيرَان وِهِيَّ نَايْمَة.
+      heard: سنة 2013 علما كانوا بيرقبوا مخ الفران وهي نايمة
+      phones: s a n i t e l f iː n uː t a l a t o ʃ o r ɑ l ɛ m ɛ k e n u b i r a b u m u x i l f i r r eː n w i h iː a n aɪ m
+[5] E/Mariam: يعني مخي بيعمل تنضيف كل ليلة؟!
+     take 1: bad=3 [('بِيِعْمِل', ['dropped I*']), ('تَنْضِيف', ['A->U']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=17.2
+     take 2: bad=1 [('بِيِعْمِل', ['dropped I*'])] whisper=0.000 unheard=[] lively=11.1
+     take 3: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.0
+     take 4: bad=2 [('بِيِعْمِل', ['dropped I*']), ('لِيلَة', ['A->I'])] whisper=0.036 unheard=[] lively=18.1
+     take 5: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=10.0
+     take 6: bad=1 [('بِيِعْمِل', ['dropped I*'])] whisper=0.000 unheard=[] lively=20.8
+     take 7: bad=3 [('بِيِعْمِل', ['dropped I*', 'dropped I*']), ('تَنْضِيف', ['A->U']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=16.1
+     take 8: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel U'])] whisper=0.000 unheard=[] lively=14.4
+   => BEST bad=1 [(2, 'بِيِعْمِل', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي مُخِّي بيعمل تنضيف كُلّ ليلة؟
+      heard: يعني مخي بيعمل تنظيف كل ليلة
+      phones: j a n i m u x i d j a m ə t a n d i f k u l l l i l a
+[8] E/Mariam: عشان كده لما مبنامش… بحس إن دماغي مليانة!
+     take 1: bad=3 [('مَبَنَامْش', ['A->I']), ('إِنّ', ['extra vowel A']), ('مَلْيَانَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.051 unheard=[] lively=18.4
+     take 2: bad=3 [('مَبَنَامْش', ['dropped A']), ('بَحِسّ', ['dropped A']), ('مَلْيَانَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.051 unheard=[] lively=13.4
+     take 3: bad=2 [('لَمَّا', ['A->O']), ('مَبَنَامْش', ['dropped A', 'dropped A'])] whisper=0.210 unheard=['دماغي'] lively=15.7
+     take 4: bad=3 [('مَبَنَامْش', ['dropped A']), ('دِمَاغِي', ['interdental th/dh (not Egyptian)']), ('مَلْيَانَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.051 unheard=[] lively=21.7
+     take 5: bad=2 [('دِمَاغِي', ['extra vowel A']), ('مَلْيَانَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.051 unheard=[] lively=17.8
+     take 6: bad=1 [('إِنّ', ['extra vowel I'])] whisper=0.051 unheard=[] lively=12.7
+     take 7: bad=4 [('بَحِسّ', ['dropped A']), ('إِنّ', ['extra vowel A']), ('دِمَاغِي', ['dropped I']), ('voice', ["third voice at 0.75 s: not Mariam's voice (0.62 to the locked print)"])] whisper=0.051 unheard=[] lively=15.1
+     take 8: bad=3 [('مَبَنَامْش', ['dropped A']), ('بَحِسّ', ['dropped A']), ('مَلْيَانَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.051 unheard=[] lively=19.3
+   => BEST bad=1 [(5, 'إِنّ', ['extra vowel I'])] whisper=0.051 (8 takes)  <-- CHECK
+      say: عَشَان كده لَمَّا مَبَنَامْش، بَحِسّ إن دِمَاغِي مليانة!
+      heard: عشان كده لما ما بنامش بحس إن دماغي مليانة
+      phones: a ʃ a n k ə d ɛ l a m m a m a b a n ɛ m ʃ b a ħ e s ə n i d i m a r iː m a l j eː n a
+[9] P/Mohammed: بالظبط… النوم مش راحة بس، ده صيانة.
+     take 1: bad=2 [('صِيَانَة', ['dropped I']), ('voice', ['third voice at 1.75 s: sounds like Yehia, not Mohammed (0.61 vs 0.80)'])] whisper=0.138 unheard=[] lively=13.9
+     take 2: bad=1 [('دَه', ['A->O'])] whisper=0.210 unheard=['النوم'] lively=12.4
+     take 3: bad=1 [('مِش', ['I->U (unclear)'])] whisper=0.210 unheard=['النوم'] lively=13.9
+     take 4: bad=4 [('مِش', ['I->U (unclear)']), ('دَه', ['A->O']), ('صِيَانَة', ['dropped I']), ('voice', ['third voice at 1.50 s: sounds like Yehia, not Mohammed (0.65 vs 0.84)'])] whisper=0.210 unheard=['النوم'] lively=12.7
+     take 5: bad=1 [('صِيَانَة', ['dropped I'])] whisper=0.000 unheard=[] lively=18.5
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=15.2
+     take 7: bad=2 [('دَه', ['A->O']), ('صِيَانَة', ['dropped I'])] whisper=0.210 unheard=['النوم'] lively=12.0
+     take 8: bad=2 [('مِش', ['I->U (unclear)']), ('صِيَانَة', ['I->U (unclear)'])] whisper=0.210 unheard=['النوم'] lively=14.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: بِالظَّبْط، النوم مش رَاحَة بَسّ، دَه صيانة.
+      heard: بالضبط النوم مش راحة بس ده صيانة
+      phones: b z z a p t i n uː m m i ʃ r a ħ a b e s d a s iː oː n a
+[10] P/Mohammed: ومن الزبالة دي… بروتين له علاقة بمرض الزهايمر.
+     take 1: bad=1 [('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O'])] whisper=0.000 unheard=[] lively=12.6
+     take 2: bad=3 [('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('الزَّهَايْمَر', ['A->U']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.85)'])] whisper=0.023 unheard=[] lively=14.8
+     take 3: bad=3 [('لُه', ['U->A (unclear)']), ('بِمَرَض', ['I->U (unclear)']), ('الزَّهَايْمَر', ['dropped A*', 'dropped A*', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=14.4
+     take 4: bad=2 [('عَلَاقَة', ['taa marbuta said as -at (البلحة -> il-balaḥat)', 'MSA q (Egyptian says a glottal stop)']), ('الزَّهَايْمَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=16.3
+     take 5: bad=2 [('لُه', ['U->A (unclear)']), ('الزَّهَايْمَر', ['dropped A*', 'article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.1
+     take 6: bad=5 [('بْرُوتِين', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('بِمَرَض', ['I->O (unclear)']), ('الزَّهَايْمَر', ['dropped A*', 'dropped A*', 'article il- not said (ال dropped)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.82)'])] whisper=0.023 unheard=[] lively=15.7
+     take 7: bad=3 [('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('الزَّهَايْمَر', ['dropped A*', 'dropped A*', 'dropped A*']), ('voice', ["voice drift 1.28-1.77 s at 183 Hz = 1.68x Mohammed's normal pitch (a man's voice in the woman's range: sounds like a third speaker)"])] whisper=0.000 unheard=[] lively=20.8
+     take 8: bad=2 [('بْرُوتِين', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.000 unheard=[] lively=15.0
+   => BEST bad=1 [(5, 'عَلَاقَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: وِمِن الزِّبَالَة دِي، بْرُوتِين لُه عَلَاقَة بِمَرَض الزَّهَايْمَر.
+      heard: ومن الزبالة دي بروتين له علاقة بمرض الزهايمر
+      phones: w y m i n i z z i b eː l e d i b r u t iː n l o h o a l a q a b e m o r d a z z a h a m a r
+TOTAL dur 49.82 s | lines with vowel issues: 4 | worst whisper 0.137
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 6001.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5845.60it/s]
+[2] P/Mohammed: سنة ألفين وتلاتاشر… علماء كانوا بيراقبوا مخ الفيران وهي نايمة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28648.51it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30616.20it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=0 [] whisper=0.133 unheard=[] lively=18.6
+     take 2: bad=1 [('بِيْرَاقْبُوا', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.109 unheard=[] lively=13.9
+     take 3: bad=0 [] whisper=0.049 unheard=[] lively=14.8
+   => BEST bad=0 [] whisper=0.049 (3 takes)
+      say: سَنِت أَلْفِين وِتَلَتَّاشَر، عُلَمَا كَانُوا بيراقبوا مُخّ الفِيرَان وِهِيَّ نَايْمَة.
+      heard: سنة 2013 علماء كانوا بيرأبوا مخ الفران وهي نيمة
+      phones: s e n i t e l f iː n uː t e l a t o ʃ o r r o l e m e k e n u b iː r e b u m u x i l f i r e n u h iː j a n aɪ m
+[5] E/Mariam: يعني مخي بيعمل تنضيف كل ليلة؟!
+     take 1: bad=1 [('بِيِعْمِل', ['dropped I*'])] whisper=0.000 unheard=[] lively=20.0
+     take 2: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.1
+     take 3: bad=3 [('بِيِعْمِل', ['dropped I*']), ('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.1
+     take 4: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=15.8
+     take 5: bad=2 [('بِيِعْمِل', ['dropped I*', 'dropped I*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.0
+     take 6: bad=3 [('بِيِعْمِل', ['dropped I*']), ('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.8
+     take 7: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=15.8
+     take 8: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=15.3
+   => BEST bad=1 [(2, 'بِيِعْمِل', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي مُخِّي بِيِعْمِل تَنْضِيف كُلّ لِيلَة؟
+      heard: يعني مخي بيعمل تنظيف كل ليلة؟
+      phones: j a n i m u χ i d j aː m a t a n d i f k u l l i l i l a
+[8] E/Mariam: عشان كده لما مبنامش… بحس إن دماغي مليانة!
+     take 1: bad=1 [('دِمَاغِي', ['interdental th/dh (not Egyptian)'])] whisper=0.210 unheard=['دماغي'] lively=16.6
+     take 2: bad=3 [('مَبَنَامْش', ['dropped A']), ('إِنّ', ['extra vowel A']), ('دِمَاغِي', ['dropped I'])] whisper=0.051 unheard=[] lively=15.7
+     take 3: bad=4 [('مَبَنَامْش', ['dropped A']), ('إِنّ', ['dropped I', 'extra vowel A']), ('دِمَاغِي', ['dropped I']), ('مَلْيَانَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.051 unheard=[] lively=21.1
+     take 4: bad=1 [('إِنّ', ['dropped I', 'extra vowel A'])] whisper=0.152 unheard=[] lively=11.5
+     take 5: bad=2 [('بَحِسّ', ['dropped A']), ('إِنّ', ['dropped I'])] whisper=0.077 unheard=[] lively=14.3
+     take 6: bad=3 [('مَبَنَامْش', ['dropped A']), ('إِنّ', ['extra vowel I']), ('مَلْيَانَة', ['extra vowel I', 'extra vowel I where the script has a sukun'])] whisper=0.051 unheard=[] lively=18.6
+     take 7: bad=3 [('كِدَه', ['A->U']), ('مَبَنَامْش', ['dropped A']), ('إِنّ', ['dropped I', 'extra vowel A'])] whisper=0.026 unheard=[] lively=13.8
+     take 8: bad=1 [('مَبَنَامْش', ['dropped A'])] whisper=0.051 unheard=[] lively=20.9
+   => BEST bad=1 [(3, 'مَبَنَامْش', ['dropped A'])] whisper=0.051 (8 takes)  <-- CHECK
+      say: عشان كده لما مبنامش، بحس إن دماغي مَلْيَانَة!
+      heard: عشان كده لما ما بنامش بحس إن دماغي مليانة
+      phones: a ʃ a n k i d e l a m a m a b n e m s p a ħ e s e n i d m a ɣ iː m a l j eː n a
+[10] P/Mohammed: ومن الزبالة دي… بروتين له علاقة بمرض الزهايمر.
+     take 1: bad=4 [('بْرُوتِين', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('الزَّهَايْمَر', ['A->U', 'article il- not said (ال dropped)']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.81)', 'third voice at 1.00 s: sounds like Sarah (the other sex) more than Mohammed (0.65 vs 0.68)'])] whisper=0.000 unheard=[] lively=16.2
+     take 2: bad=2 [('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('الزَّهَايْمَر', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.0
+     take 3: bad=2 [('لُه', ['extra vowel A']), ('عَلَاقَة', ['dropped A*'])] whisper=0.000 unheard=[] lively=17.8
+     take 4: bad=5 [('لُه', ['extra vowel A']), ('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)']), ('بِمَرَض', ['I->U (unclear)']), ('الزَّهَايْمَر', ['A->U']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.80)'])] whisper=0.000 unheard=[] lively=13.5
+     take 5: bad=2 [('عَلَاقَة', ['MSA q (Egyptian says a glottal stop)', 'extra vowel O']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.78 vs 0.79)'])] whisper=0.000 unheard=[] lively=13.0
+     take 6: bad=0 [] whisper=0.000 unheard=[] lively=18.0
+     take 7: bad=2 [('بْرُوتِين', ['extra vowel U', 'extra vowel U where the script has a sukun']), ('الزَّهَايْمَر', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.2
+     take 8: bad=1 [('بِمَرَض', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=14.9
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: وِمِن الزِّبَالَة دِي، بروتين لُه عَلَاءَة بمرض الزَّهَايْمَر.
+      heard: ومن الزبالة دي بروتين له علاقة بمرض الزهايمر
+      phones: w i m i n i z z i b eː l e d i p r u t iː n l o h a l e e b ə m a r ɔ d e z z a h aɪ m a r
+TOTAL dur 49.36 s | lines with vowel issues: 2 | worst whisper 0.137
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8978.55it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5861.18it/s]
+[5] E/Mariam: يعني مخي بيعمل تنضيف كل ليلة؟!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 28258.83it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 27616.65it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بِيِعْمِل', ['dropped I*'])] whisper=0.000 unheard=[] lively=15.9
+     take 2: bad=3 [('بِيِعْمِل', ['dropped I*']), ('تَنْضِيف', ['A->U']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=21.8
+     take 3: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.3
+     take 4: bad=1 [('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=11.1
+     take 5: bad=3 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A', 'extra vowel I']), ('voice', ["voice drift 0.19-1.95 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.55 vs 0.77)', 'third voice at 1.00 s: sounds like Ramy (the other sex) more than Mariam (0.75 vs 0.90)'])] whisper=0.000 unheard=[] lively=11.1
+     take 6: bad=3 [('بِيِعْمِل', ['dropped I*']), ('تَنْضِيف', ['dropped A*']), ('كُلّ', ['extra vowel A', 'extra vowel I'])] whisper=0.000 unheard=[] lively=13.1
+     take 7: bad=2 [('بِيِعْمِل', ['dropped I*']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=13.0
+     take 8: bad=3 [('بِيِعْمِل', ['dropped I*']), ('تَنْضِيف', ['A->U']), ('كُلّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=18.6
+   => BEST bad=1 [(2, 'بِيِعْمِل', ['dropped I*'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: يَعْنِي مُخِّي بِيِعْمِل تَنْضِيف كُلّ لِيلَة؟
+      heard: يعني مخي بيعمل تنظيف كل ليلة
+      phones: j aː n i m u χ i b j aː m a l t a m d i f k u l l l iː l a
+[8] E/Mariam: عشان كده لما مبنامش… بحس إن دماغي مليانة!
+     take 1: bad=3 [('مَبَنَامْش', ['dropped A']), ('بَحِسّ', ['dropped A']), ('إِنّ', ['dropped I', 'extra vowel A'])] whisper=0.051 unheard=[] lively=11.9
+     take 2: bad=2 [('مَبَنَامْش', ['dropped A']), ('إِنّ', ['extra vowel I'])] whisper=0.051 unheard=[] lively=12.4
+     take 3: bad=3 [('بَحِسّ', ['dropped I*']), ('إِنّ', ['extra vowel A']), ('دِمَاغِي', ['dropped I'])] whisper=0.077 unheard=[] lively=13.3
+     take 4: bad=2 [('مَبَنَامْش', ['dropped A']), ('بَحِسّ', ['dropped A'])] whisper=0.103 unheard=[] lively=22.8
+     take 5: bad=3 [('مَبَنَامْش', ['dropped A']), ('إِنّ', ['extra vowel A']), ('دِمَاغِي', ['dropped I'])] whisper=0.051 unheard=[] lively=18.0
+     take 6: bad=2 [('إِنّ', ['extra vowel A']), ('دِمَاغِي', ['dropped I'])] whisper=0.051 unheard=[] lively=21.4
+     take 7: bad=5 [('كِدَه', ['A->U']), ('مَبَنَامْش', ['dropped A']), ('بَحِسّ', ['dropped A']), ('إِنّ', ['extra vowel A']), ('دِمَاغِي', ['dropped I'])] whisper=0.051 unheard=[] lively=16.9
+     take 8: bad=2 [('بَحِسّ', ['dropped A']), ('دِمَاغِي', ['A->I'])] whisper=0.051 unheard=[] lively=17.0
+   => BEST bad=2 [(3, 'مَبَنَامْش', ['dropped A']), (4, 'بَحِسّ', ['dropped A'])] whisper=0.103 (8 takes)  <-- CHECK
+      say: عَشَان كِدَه لما مبنامش، بحس إن دماغي مليانة!
+      heard: عشان كده لما ما بنامش بحس ان الدماغي مليانة
+      phones: a ʃ a n k i d a l e m a m a b n e m s b h e s ə d e d m a k i m a l i e n a
+TOTAL dur 49.53 s | lines with vowel issues: 2 | worst whisper 0.137
