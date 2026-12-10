@@ -326,4 +326,7 @@ ERRORS = [
      "reliably (A07 «هتطول» failed 3 rounds the same way); A04 airs the same day",
      "line shortened to moaz's own words: «بنَفْس سرعة ضوافرك!» (the next line «طب القمر بيهرب من ضوافري؟!» carries it)",
      "eps/FS_A04.py"),
+    ("2026-12-10", "F03 c1 L0 «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!»: على dropped its a, and Mariam slid into "
+     "Ramy on the opening word", "«السمكة الدهبي بتنسى بسرعة… صح؟» (moaz's words, no opening exclamation)",
+     "films/FS_F03 (c1)"),
 ]
