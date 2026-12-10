@@ -1,34 +1,35 @@
   [FS-A07] line 1: slip-prone word 'قبل' (failed 61% of 126 takes) - consider rewording
   [FS-A07] line 4: slip-prone word 'وقع' (failed 71% of 48 takes) - consider rewording
 [FS-A07] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42892.96it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37814.64it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 39845.89it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   rescore line 1: 0 -> 1 [('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (0.58 < 1.6)'])]
+   rescore line 2: 0 -> 1 [('voice', ["third voice at 3.00 s: not Mohammed's voice (0.51 to the locked print)"])]
 [FS-A07] re-voicing only lines [1, 2]
   $ fisabil_vo.py FS-A07 8 1,2
-   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.58s
-   line 1 P: vowels OK | words 0.21 | lively 14.6 | 2.66s
-   line 2 P: vowels OK | words 0.193 | lively 14.6 | 4.43s
-   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.05s
-   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.28s
-   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.48s
+   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.51s
+   line 1 P: vowels [[3, 'هَتْطُول', ['extra vowel A']]] | words 0.169 | lively 16.4 | 2.46s
+   line 2 P: vowels OK | words 0.153 | lively 17.7 | 4.6s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 1.89s
+   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.06s
+   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.32s
 [FS-A07] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A07 8 1
-   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.58s
-   line 1 P: vowels OK | words 0.21 | lively 15.0 | 2.57s
-   line 2 P: vowels OK | words 0.193 | lively 14.6 | 4.43s
-   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.05s
-   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.28s
-   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.48s
+   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.51s
+   line 1 P: vowels [[5, 'المَكَرُونَة', ['article l not said (ال dropped)']]] | words 0.034 | lively 22.1 | 2.53s
+   line 2 P: vowels OK | words 0.153 | lively 17.7 | 4.6s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 1.89s
+   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.06s
+   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.32s
 [FS-A07] lines [1] not clean yet -> another round
   $ fisabil_vo.py FS-A07 8 1
-   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.58s
-   line 1 P: vowels OK | words 0.069 | lively 18.4 | 2.48s
-   line 2 P: vowels OK | words 0.193 | lively 14.6 | 4.43s
-   line 3 E: vowels OK | words 0.04 | lively 22.0 | 2.05s
-   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.28s
-   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.48s
-  $ fs_words.py FS-A07
-  $ fs_story.py FS-A07 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/FS-A07.mp4
-  $ fs_story.py FS-A07 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/cover.png
-  $ fs_story.py FS-A07 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/qa_sheet.png
-[FS-A07] QA: 20.3s, -14.4 LUFS
-[FS-A07] done in 68.7 min
+   line 0 E: vowels OK | words 0.026 | lively 20.3 | 2.51s
+   line 1 P: vowels [[3, 'هَتْطُول', ['extra vowel A']]] | words 0.034 | lively 13.9 | 2.53s
+   line 2 P: vowels OK | words 0.153 | lively 17.7 | 4.6s
+   line 3 E: vowels OK | words 0.04 | lively 22.0 | 1.89s
+   line 4 P: vowels OK | words 0.057 | lively 13.1 | 4.06s
+   line 5 E: vowels OK | words 0.0 | lively 17.2 | 3.32s
+[FS-A07] lines [1] not clean yet -> stop
+[FS-A07] lines [1] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-A07 fix

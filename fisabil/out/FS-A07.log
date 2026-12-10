@@ -728,3 +728,74 @@ l4 cut 0.42s flow=tight nbad=0 pauses=0 | هيشوف@0.00 | اللي@0.38 | وق
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هفضل@0.36 | واقفة@0.74 | على@1.12 | الباب@1.22 | زي@1.60 | الضيف@1.84 | اللي@2.10 | مش@2.30 | عايز@2.44 | يمشي!@2.74
 [FS/FS-A07] 20.29s 1217 frames @60
 OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/FS-A07.mp4
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 165/313 [00:00<00:00, 1555.18it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 2271.62it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7305.31it/s]
+[1] P/Mohammed: قبل ما تدخل… هتطول زي المكرونة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 41992.56it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26555.07it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.71 vs 0.78)'])] whisper=0.210 unheard=['هتطول'] lively=27.8
+     take 2: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (0.88 < 1.6)'])] whisper=0.203 unheard=[] lively=13.0
+     take 3: bad=2 [('قَبْل', ['extra vowel I']), ('هَتْطُول', ['extra vowel A'])] whisper=0.169 unheard=[] lively=13.9
+     take 4: bad=2 [('قَبْل', ['extra vowel I']), ('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.069 unheard=[] lively=16.2
+     take 5: bad=2 [('قَبْل', ['extra vowel I']), ('تِدْخُل', ['dropped U'])] whisper=0.169 unheard=[] lively=16.3
+     take 6: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (1.37 < 1.6)'])] whisper=0.407 unheard=['هتطول'] lively=15.4
+     take 7: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('هَتْطُول', ['extra vowel U', 'two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (0.8 < 1.6)']), ('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.069 unheard=[] lively=14.7
+     take 8: bad=1 [('هَتْطُول', ['extra vowel A'])] whisper=0.169 unheard=[] lively=16.4
+   => BEST bad=1 [(3, 'هَتْطُول', ['extra vowel A'])] whisper=0.169 (8 takes)  <-- CHECK
+      say: ءَبْل ما تدخل، هَتِّطُول زَيّ المَكَرُونَة.
+      heard: قبل ما تدخل هتطول زي المكارون
+      phones: a b l ɪ m ɛ t ɪ t x u l h a tː a t uː l z ɛ j ɪ l m a k a r uː n
+[2] P/Mohammed: الجاذبية بتسحب رجليك أكتر من راسك بكتير… وتطول وتطول!
+     take 1: bad=0 [] whisper=0.173 unheard=[] lively=17.3
+     take 2: bad=3 [('الجَاذْبِيَّة', ['dropped I', 'soft ج (j): Egyptian says a hard g, as moaz does']), ('مِن', ['dropped I']), ('voice', ['third voice at 1.25 s: sounds like Sarah (the other sex) more than Mohammed (0.77 vs 0.84)'])] whisper=0.173 unheard=[] lively=18.7
+     take 3: bad=0 [] whisper=0.153 unheard=[] lively=17.7
+   => BEST bad=0 [] whisper=0.153 (3 takes)
+      say: الجاذبية بِتِسْحَب رِجْلِيك أَكْتَر من رَاسَك بِكْتِير، وِتْطُول وِتْطُول!
+      heard: الجاذبية بتسحب رجليك أكتر من رأسك بكتير والطول والطول
+      phones: e l ɡ e z i b eː b i t e s h a b r i ɡ l iː k a k t a r m ə n r ɔ s a ɡ b i k t iː r w oː t uː l u t uː l
+TOTAL dur 18.84 s | lines with vowel issues: 1 | worst whisper 0.169
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7911.25it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7517.44it/s]
+[1] P/Mohammed: قبل ما تدخل… هتطول زي المكرونة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29349.19it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 44246.87it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (1.46 < 1.6)']), ('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['هتطول'] lively=15.5
+     take 2: bad=1 [('قَبْل', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.338 unheard=['هتطول'] lively=17.1
+     take 3: bad=1 [('هَتْطُول', ['extra vowel U'])] whisper=0.034 unheard=[] lively=16.0
+     take 4: bad=1 [('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.034 unheard=[] lively=22.1
+     take 5: bad=2 [('قَبْل', ['extra vowel I']), ('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.034 unheard=[] lively=16.2
+     take 6: bad=2 [('هَتْطُول', ['extra vowel U']), ('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.169 unheard=[] lively=15.6
+     take 7: bad=2 [('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (1.2 < 1.6)']), ('المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.210 unheard=['هتطول'] lively=12.9
+     take 8: bad=3 [('تِدْخُل', ['dropped U']), ('هَتْطُول', ['said light (1.25 x plain a, needs <= 0.92): heavy letter not heard', 'two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (1.53 < 1.6)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.81)'])] whisper=0.069 unheard=[] lively=17.0
+   => BEST bad=1 [(5, 'المَكَرُونَة', ['article l not said (ال dropped)'])] whisper=0.034 (8 takes)  <-- CHECK
+      say: قبل ما تِدْخُل، هَتِطُول زَيّ المكرونة.
+      heard: قبل ما تدخل هتطول زي المكرون
+      phones: ɛ b l ɪ m a t ɪ t x ʊ l h a t t uː l z ɛ n m a k a r uː n
+TOTAL dur 18.91 s | lines with vowel issues: 1 | worst whisper 0.153
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8191.44it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7328.06it/s]
+[1] P/Mohammed: قبل ما تدخل… هتطول زي المكرونة.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 29586.98it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 37307.64it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (1.22 < 1.6)'])] whisper=0.210 unheard=['هتطول'] lively=16.6
+     take 2: bad=1 [('هَتْطُول', ['extra vowel A'])] whisper=0.210 unheard=['هتطول'] lively=15.9
+     take 3: bad=1 [('هَتْطُول', ['extra vowel A'])] whisper=0.034 unheard=[] lively=13.9
+     take 4: bad=2 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (0.82 < 1.6)'])] whisper=0.169 unheard=[] lively=15.0
+     take 5: bad=3 [('قَبْل', ['extra vowel I']), ('هَتْطُول', ['said light (1.32 x plain a, needs <= 0.92): heavy letter not heard', 'two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (1.48 < 1.6)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.79 vs 0.79)'])] whisper=0.210 unheard=['هتطول'] lively=14.7
+     take 6: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِدْخُل', ['extra vowel A']), ('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (0.98 < 1.6)'])] whisper=0.238 unheard=['هتطول'] lively=13.6
+     take 7: bad=2 [('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (1.45 < 1.6)']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.79)'])] whisper=0.338 unheard=['هتطول'] lively=13.6
+     take 8: bad=3 [('قَبْل', ['MSA q (Egyptian says a glottal stop)']), ('تِدْخُل', ['I->A (unclear)']), ('هَتْطُول', ['two consonants said as one (the t before ط dropped: «بطول» for «بتطول») (0.52 < 1.6)'])] whisper=0.210 unheard=['هتطول'] lively=16.0
+   => BEST bad=1 [(3, 'هَتْطُول', ['extra vowel A'])] whisper=0.034 (8 takes)  <-- CHECK
+      say: قبل مَا تدخل، هَتِّطُول زي المَكَرُونَة.
+      heard: قبل ما تدخل هتطول زي المكارونة
+      phones: a b l i m a t i t x u l h a tː a t uː l z e l m a k a r uː n
+TOTAL dur 18.91 s | lines with vowel issues: 1 | worst whisper 0.153
