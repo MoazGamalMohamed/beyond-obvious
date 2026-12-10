@@ -305,7 +305,9 @@ ERRORS = [
      "eg_timing.clusters: a sukun pair of the same consonant (بِتْطُول, هَتْطُول, وِتْطُول) must be held as one long "
      "closure (>= 1.6 x the line's mean phone; moaz's reading 2.1-3.1, the take he heard 1.25); held-t spellings "
      "بِتِّطُول / بِتِطُول offered to the voice. Same measure flagged A07 «هتطول» (0.99) and «وتطول», B51 «بتطول» (1.52): re-voiced",
-     "eg_timing.clusters, fisabil_tts.full_check, eg_lexicon.ALTS"),
+     "eg_timing.clusters, fisabil_tts.full_check, eg_lexicon.ALTS; and the listener must WRITE the t: "
+     "fisabil_tts.unheard fails a ت+ط word that Whisper hears without it («بطول», «هطول», «بالطول»; it writes the t "
+     "on all of moaz's readings except his own merged «هتطير»). Same rule caught A33 L0 «تطلع» heard «اطلع»"),
     ("2026-12-10", "«وعدّيتني» (B05) said with a doubled d and a long ii; moaz says «وعدتني» (wʕadetni: 'you passed it to "
      "me', the contagious Form I like مُعْدِي, no shadda, short e). His reading measured short on both (d 0.43, ii 0.43), but length "
      "from his reading is too noisy to gate (forced alignment)",

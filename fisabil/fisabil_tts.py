@@ -272,6 +272,13 @@ def _wforms(w):
 _INTERJ = {fold(w) for w in "هاه آه اه أوه هه".split()}     # breath sounds Whisper never writes
 
 
+# moaz, Dec 10: A04 «وهي بتطول» came out «بطول». The listener heard it too (Whisper wrote «بطول»; A07 «هطول»,
+# «والطول»; B51 «بالطول»), while on moaz's own reading it writes the t every time (بتطول x4, وتطول x2, بتطلع, هتطيري).
+# So a script word with ت+ط must come back from the listener WITH the t. Not required where moaz himself merges it
+# (his «هتطير», A32:2, heard «هطير»).
+TT_MERGE = {"هتطير"}
+
+
 def unheard(intended, heard):
     """content words of the script that the listener did not hear (±1 letter, ±2 for words of 6+ letters, or glued
     to a neighbour). Function words (_STOP) and, when Whisper wrote digits, the number words are not required."""
@@ -288,6 +295,10 @@ def unheard(intended, heard):
         if len(w) < 3 or w in _STOP or w in _INTERJ or (digits and any(f in _NUMW or (f[:1] == "و" and f[1:] in _NUMW) for f in wf)):
             continue
         tol = 1 if len(w) <= 5 else 2
+        if "تط" in w and w not in TT_MERGE:              # the t before ط must be heard (A04 «بتطول» heard «بطول»)
+            if not any("تط" in h and _lev(f, h) <= tol for f in wf for h in hf):
+                out.append(w)
+            continue
         if any(f in bj for f in wf if len(f) >= 3) or any(_lev(f, h) <= tol for f in wf for h in hf):
             continue
         out.append(w)
