@@ -260,3 +260,113 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: جربوا يحرقوا قماشة زرق وبيضا هجم عليهم بنفس الطريقة
       phones: ɡ a r r ɑ b uː ħ a r a q u m i ʃ a z a r ʔ a b iː d o h ɛ ɡ a m a l i h u m b e n a f s u t r iː a
 TOTAL dur 38.85 s | lines with vowel issues: 2 | worst whisper 0.143
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7334.99it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7164.54it/s]
+[0] E/Mariam: طب والتور؟ بيهجم على اللون الأحمر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 31141.82it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43484.62it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('voice', ["voice drift 0.18-0.41 s at 120 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.59 vs 0.94)'])] whisper=0.032 unheard=[] lively=26.5
+     take 2: bad=2 [('بِيِهْجِم', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.78 vs 0.90)'])] whisper=0.065 unheard=[] lively=25.0
+     take 3: bad=2 [('بِيِهْجِم', ['dropped I']), ('الأَحْمَر', ['article il- not said (ال dropped)'])] whisper=0.301 unheard=['بيهجم'] lively=20.8
+     take 4: bad=2 [('بِيِهْجِم', ['dropped I']), ('voice', ["voice drift 0.18-0.38 s at 123 Hz = 0.60x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.53 vs 0.91)'])] whisper=0.065 unheard=[] lively=17.6
+     take 5: bad=0 [] whisper=0.032 unheard=[] lively=16.2
+     take 6: bad=1 [('voice', ['third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.53 vs 0.89)'])] whisper=0.032 unheard=[] lively=16.3
+     take 7: bad=2 [('بِيِهْجِم', ['I->A (unclear)']), ('voice', ['third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.89)'])] whisper=0.032 unheard=[] lively=20.8
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=22.2
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: طب وِالتُّور؟ بِيِهْجِم عَلَى اللون الأحمر!
+      heard: طب والتور بيهجم على اللون الأحمر
+      phones: t a b u t uː r b e h e ɡ i m a l e l u n e l a x m a r
+[5] P/Mohammed: جربوا يحركوا قماشة لونها تاني… هجم عليهم بنَفْس الطريقة.
+     take 1: bad=2 [('قُمَاشَة', ['MSA q (Egyptian says a glottal stop)']), ('الطَّرِيقَة', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.020 unheard=[] lively=14.5
+     take 2: bad=0 [] whisper=0.020 unheard=[] lively=13.8
+     take 3: bad=2 [('قُمَاشَة', ['MSA q (Egyptian says a glottal stop)']), ('voice', ['third voice at 3.25 s: sounds like Yara (the other sex) more than Mohammed (0.80 vs 0.80)'])] whisper=0.020 unheard=[] lively=15.7
+     take 4: bad=0 [] whisper=0.020 unheard=[] lively=12.8
+   => BEST bad=0 [] whisper=0.02 (4 takes)
+      say: جَرَّبُوا يِحَرَّكُوا قماشة لُونْهَا تَانِي، هَجَم عَلِيهُم بِنَفْس الطريقة.
+      heard: جربوا يحركوا قماشا لونها تاني هجم عليهم بنفس الطريقة
+      phones: ɡ a r r o b uː j ħ ɑ r r o k u q ɑ m eː ʃ e l u n h e t eː n i h e ɡ a m a l i h u m b e n a f s u t ɑ r iː ɑ
+[7] P/Mohammed: وأول قماشة الماتادور بيستخدمها… لونها بمبي وأصفر، والتور بيهجم عليها برضه!
+     take 1: bad=2 [('وِأَوِّل', ['extra vowel A']), ('قُمَاشِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.084 unheard=[] lively=14.8
+     take 2: bad=1 [('وِأَوِّل', ['dropped I'])] whisper=0.210 unheard=['اماشه'] lively=13.8
+     take 3: bad=2 [('وِأَوِّل', ['dropped I']), ('قُمَاشِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.070 unheard=[] lively=14.1
+     take 4: bad=2 [('وِأَوِّل', ['dropped I']), ('قُمَاشِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.210 unheard=['الماتادور'] lively=13.7
+     take 5: bad=1 [('قُمَاشِت', ['MSA q (Egyptian says a glottal stop)'])] whisper=0.042 unheard=[] lively=17.2
+     take 6: bad=0 [] whisper=0.028 unheard=[] lively=16.5
+     take 7: bad=0 [] whisper=0.028 unheard=[] lively=15.6
+   => BEST bad=0 [] whisper=0.028 (7 takes)
+      say: وِأَوِّل ءُمَاشِت الماتادور بيستخدمها، لُونْهَا بَمْبِي وِأَصْفَر، وِالتُّور بِيِهْجِم عَلِيهَا بَرْضُه!
+      heard: وأول قماشة المتادور بيستخدمها لونها بمبي وأصفر والطور بيهجم عليها برضو
+      phones: w e ʔ aʊ w i l u m e ʃ e t e l m a t o d u r b i s t a q d i m h e l u n h e b e m b j o s f o r w u t uː r b i h ɡ i m a l iː h a b ɑ r d u
+TOTAL dur 39.05 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40204.94it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 30196.08it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=raw nbad=2 pauses=0 | طب@0.00 | والتور؟@0.30 | بيهجم@0.87 | على@1.47 | اللون@1.57 | الأحمر!@1.77
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | التور@0.00 | أصلًا@0.40 | مش@0.82 | بيشوف@1.02 | الأحمر@1.30 | زينا.@1.82
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | عينه@0.00 | مبتفرقش@0.34 | بين@0.88 | الأحمر@1.04 | والأخضر.@1.60
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | أمال@0.00 | بيجري@0.28 | ورا@0.62 | القماشة@0.90 | ليه؟@1.44
+l4 cut 0.00s flow=protect nbad=0 pauses=1 | عشان@0.00 | بتتحرك@0.23 | مش@0.81 | عشان@1.37 | لونها.@1.63
+l5 cut 0.07s flow=tight nbad=0 pauses=0 | جربوا@0.00 | يحركوا@0.46 | قماشة@0.98 | لونها@1.54 | تاني@1.82 | هجم@2.20 | عليهم@2.63 | بنَفْس@3.07 | الطريقة.@3.47
+l6 cut 0.00s flow=gentle nbad=0 pauses=0 | ولما@0.00 | وقفوا@0.34 | قماشة@0.68 | حمرا@1.00 | من@1.38 | غير@1.72 | حركة@1.94 | مهتمش@2.38 | بيها.@3.04
+l7 cut 0.43s flow=tight nbad=0 pauses=0 | وأول@0.00 | قماشة@0.54 | الماتادور@1.00 | بيستخدمها@1.48 | لونها@2.16 | بمبي@2.75 | وأصفر،@3.11 | والتور@3.61 | بيهجم@4.13 | عليها@4.65 | برضه!@5.05
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | أمال@0.00 | ليه@0.68 | القماشة@0.68 | حمرا@1.04 | أصلًا؟@1.36
+l9 cut 0.43s flow=tight nbad=0 pauses=0 | عشان@0.00 | تداري@0.33 | الدم@0.77 | وعشان@1.07 | شكلها@1.53 | حلو@1.87 | قدام@2.19 | الجمهور.@2.66
+l10 cut 0.14s flow=tight nbad=0 pauses=0 | يعني@0.00 | اللون@0.31 | للناس@0.61 | مش@1.07 | للتور.@1.37
+l11 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | ممكن@0.32 | ألبس@0.58 | أحمر@0.90 | في@1.22 | المزرعة@1.34 | عادي؟@1.82
+l12 cut 0.16s flow=tight nbad=0 pauses=0 | عادي@0.00 | بس@0.40 | متجريش.@0.82
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 7272.78it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7349.89it/s]
+[0] E/Mariam: طب والتور؟ بيهجم على اللون الأحمر!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37626.63it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 43319.16it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=2 [('بِيِهْجِم', ['dropped I']), ('الأَحْمَر', ['article il- not said (ال dropped)', 'article l not said (ال dropped)'])] whisper=0.065 unheard=[] lively=18.0
+     take 2: bad=1 [('بِيِهْجِم', ['I->A (unclear)'])] whisper=0.032 unheard=[] lively=16.3
+     take 3: bad=3 [('بِيِهْجِم', ['dropped I']), ('الأَحْمَر', ['extra vowel A']), ('voice', ["voice drift 0.19-0.68 s at 128 Hz = 0.63x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Hassan (the other sex) more than Mariam (0.56 vs 0.91)'])] whisper=0.210 unheard=['بيهجم'] lively=24.5
+     take 4: bad=1 [('بِيِهْجِم', ['I->A (unclear)'])] whisper=0.032 unheard=[] lively=22.8
+     take 5: bad=2 [('بِيِهْجِم', ['dropped I']), ('عَلَى', ['dropped A'])] whisper=0.161 unheard=[] lively=21.9
+     take 6: bad=0 [] whisper=0.032 unheard=[] lively=18.9
+     take 7: bad=1 [('بِيِهْجِم', ['dropped I'])] whisper=0.269 unheard=['بيهجم'] lively=22.8
+     take 8: bad=1 [('بِيِهْجِم', ['dropped I', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=19.9
+   => BEST bad=0 [] whisper=0.032 (8 takes)
+      say: طب وِالتُّور؟ بِيِهْجِم على اللُّون الأَحْمَر!
+      heard: طب والتور بياجم على اللون الأحمر
+      phones: t a b u t uː r b i j e ɡ e m aː l a l u n e l a x m a r
+[4] P/Mohammed: عشان بتتحرك… مش عشان لونها.
+     take 1: bad=1 [('بِتِتْحَرَّك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=13.7
+     take 2: bad=0 [] whisper=0.000 unheard=[] lively=13.6
+     take 3: bad=1 [('بِتِتْحَرَّك', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=15.9
+     take 4: bad=1 [('بِتِتْحَرَّك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=12.8
+     take 5: bad=1 [('بِتِتْحَرَّك', ['I->U (unclear)', 'I->A (unclear)', 'shadda not held (doubled consonant said single) (0.85 vs moaz 1.95)'])] whisper=0.000 unheard=[] lively=15.9
+     take 6: bad=1 [('بِتِتْحَرَّك', ['I->A (unclear)'])] whisper=0.000 unheard=[] lively=15.2
+     take 7: bad=1 [('voice', ["third voice at 0.75 s: not Mohammed's voice (0.63 to the locked print)"])] whisper=0.000 unheard=[] lively=13.2
+     take 8: bad=0 [] whisper=0.000 unheard=[] lively=37.3
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: عَشَان بتتحرك، مش عَشَان لُونْهَا.
+      heard: عشان بتتحرك مش عشان لونها
+      phones: a ʃ e n b ə t t a r r a k m i ʃ a ʃ e n l uː n h e
+TOTAL dur 36.06 s | lines with vowel issues: 0 | worst whisper 0.143
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37049.69it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22995.75it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | والتور؟@0.18 | بيهجم@0.79 | على@1.35 | اللون@1.47 | الأحمر!@1.71
+l1 cut 0.19s flow=tight nbad=0 pauses=0 | التور@0.00 | أصلًا@0.40 | مش@0.82 | بيشوف@1.02 | الأحمر@1.30 | زينا.@1.82
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | عينه@0.00 | مبتفرقش@0.34 | بين@0.88 | الأحمر@1.04 | والأخضر.@1.60
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | أمال@0.00 | بيجري@0.28 | ورا@0.62 | القماشة@0.90 | ليه؟@1.44
+l4 cut 0.00s flow=raw nbad=0 pauses=0 | عشان@0.00 | بتتحرك@0.50 | مش@1.16 | عشان@1.48 | لونها.@1.78
+l5 cut 0.07s flow=tight nbad=0 pauses=0 | جربوا@0.00 | يحركوا@0.46 | قماشة@0.98 | لونها@1.54 | تاني@1.82 | هجم@2.20 | عليهم@2.63 | بنَفْس@3.07 | الطريقة.@3.47
+l6 cut 0.00s flow=gentle nbad=0 pauses=0 | ولما@0.00 | وقفوا@0.34 | قماشة@0.68 | حمرا@1.00 | من@1.38 | غير@1.72 | حركة@1.94 | مهتمش@2.38 | بيها.@3.04
+l7 cut 0.43s flow=tight nbad=0 pauses=0 | وأول@0.00 | قماشة@0.54 | الماتادور@1.00 | بيستخدمها@1.48 | لونها@2.16 | بمبي@2.75 | وأصفر،@3.11 | والتور@3.61 | بيهجم@4.13 | عليها@4.65 | برضه!@5.05
+l8 cut 0.00s flow=raw nbad=0 pauses=0 | أمال@0.00 | ليه@0.68 | القماشة@0.68 | حمرا@1.04 | أصلًا؟@1.36
+l9 cut 0.43s flow=tight nbad=0 pauses=0 | عشان@0.00 | تداري@0.33 | الدم@0.77 | وعشان@1.07 | شكلها@1.53 | حلو@1.87 | قدام@2.19 | الجمهور.@2.66
+l10 cut 0.14s flow=tight nbad=0 pauses=0 | يعني@0.00 | اللون@0.31 | للناس@0.61 | مش@1.07 | للتور.@1.37
+l11 cut 0.00s flow=raw nbad=0 pauses=0 | يعني@0.00 | ممكن@0.32 | ألبس@0.58 | أحمر@0.90 | في@1.22 | المزرعة@1.34 | عادي؟@1.82
+l12 cut 0.16s flow=tight nbad=0 pauses=0 | عادي@0.00 | بس@0.40 | متجريش.@0.82
