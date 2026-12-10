@@ -81,7 +81,7 @@ def main(stem, film_dir):
     log("thumbnail set")
     caps = yt.captions().list(part="snippet", videoId=vid).execute().get("items", [])
     srt = os.path.join(film_dir, stem + ".en.srt")
-    if os.path.exists(srt) and not any(c["snippet"]["language"] == "en" for c in caps):
+    if os.path.exists(srt) and not any(c["snippet"]["language"] == "en" and c["snippet"].get("trackKind") != "asr" for c in caps):
         yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": "en", "name": "English",
                                                                "isDraft": False}},
                              media_body=MediaFileUpload(srt, mimetype="application/octet-stream")).execute()
