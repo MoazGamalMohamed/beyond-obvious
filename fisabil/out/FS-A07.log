@@ -913,3 +913,60 @@ l2 cut 0.00s flow=tight nbad=2 pauses=0 | الجاذبية@0.00 | بتسحب@0.6
 l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | واللي@0.27 | واقف@0.53 | برّه@0.83 | هيشوف@1.11 | إيه؟@1.51
 l4 cut 0.42s flow=tight nbad=0 pauses=0 | هيشوف@0.00 | اللي@0.38 | وقع@0.66 | بيهدّي@0.96 | ويبهت@1.38 | عند@1.80 | الحافة@1.98 | ومش@2.52 | هيعدّيها@2.92 | أبدًا.@3.52
 l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هفضل@0.34 | واقفة@0.74 | على@1.12 | الباب@1.22 | زي@1.60 | الضيف@1.84 | اللي@2.10 | مش@2.30 | عايز@2.44 | يمشي!@2.74
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4972.92it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 436/527 [00:00<00:00, 4356.61it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4839.75it/s]
+[2] P/Mohammed: الجاذبية بتشد رجليك أكتر من الراس بكتير!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 25663.97it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 21753.76it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بِتْشِدّ', ['extra vowel e'])] whisper=0.026 unheard=[] lively=14.8
+     take 2: bad=1 [('الجَاذْبِيَّة', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.210 unheard=['الراس'] lively=13.0
+     take 3: bad=1 [('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=11.5
+     take 4: bad=1 [('الجَاذْبِيَّة', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.210 unheard=['الراس'] lively=13.8
+     take 5: bad=2 [('الجَاذْبِيَّة', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=13.3
+     take 6: bad=0 [] whisper=0.210 unheard=['الراس'] lively=15.6
+     take 7: bad=1 [('الرَّاس', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.8
+     take 8: bad=2 [('الجَاذْبِيَّة', ['article il- not said (ال dropped)']), ('بِتْشِدّ', ['dropped I'])] whisper=0.210 unheard=['الراس'] lively=13.7
+   => BEST bad=0 [] whisper=0.21 (8 takes)  <-- CHECK
+      say: الجاذبية بِتْشِدّ رِجْلِيك أَكْتَر مِن الرَّاس بِكْتِير!
+      heard: الجاذبية بتشد رجليك أكتر من الرصب كتير
+      phones: e l ɡ e z e b eː b tʃ i d d i r i ɡ l iː k a k t ɔ r m ɪ n n ə r r oː s b i k t iː r
+TOTAL dur 17.67 s | lines with vowel issues: 0 | worst whisper 0.21
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 5353.67it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 437/527 [00:00<00:00, 4353.75it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 4690.83it/s]
+[2] P/Mohammed: الجاذبية بتشد رجليك أكتر من الراس بكتير!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13609.32it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 16109.58it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بِتْشِدّ', ['extra vowel I'])] whisper=0.026 unheard=[] lively=13.4
+     take 2: bad=2 [('الجَاذْبِيَّة', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=13.6
+     take 3: bad=1 [('مِن', ['dropped I'])] whisper=0.000 unheard=[] lively=15.1
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=14.3
+     take 5: bad=1 [('بِتْشِدّ', ['extra vowel A'])] whisper=0.000 unheard=[] lively=14.7
+     take 6: bad=1 [('بِتْشِدّ', ['I->E'])] whisper=0.210 unheard=['الراس'] lively=13.6
+     take 7: bad=1 [('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=14.1
+     take 8: bad=2 [('بِتْشِدّ', ['extra vowel I']), ('مِن', ['dropped I'])] whisper=0.026 unheard=[] lively=13.7
+   => BEST bad=0 [] whisper=0.0 (8 takes)
+      say: الجاذبية بِتْشِدّ رِجْلِيك أَكْتَر مِن الرَّاس بِكْتِير!
+      heard: الجاذبية بتشد رجليك أكتر من الراس بكتير
+      phones: ɛ l ɡ a z i b eː ɛ b i tʃ ɪ d d y r ɪ ɡ l iː k ɔ k t ɔ r m ɪ n ə r r ɔ s b ɪ k t iː r
+TOTAL dur 17.71 s | lines with vowel issues: 0 | worst whisper 0.057
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 21637.22it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25858.96it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+l0 cut 0.00s flow=tight nbad=0 pauses=0 | لو@0.00 | نطيت@0.22 | في@0.58 | الحفرة@0.68 | السودا@1.02 | دي@1.40 | هيجرالي@1.56 | إيه؟@2.20
+l1 cut 0.05s flow=tight nbad=0 pauses=0 | قبل@0.00 | ما@0.21 | تدخل@0.31 | جسمك@0.69 | بيطول@1.24 | زي@1.60 | المكرونة.@1.78
+l2 cut 0.00s flow=tight nbad=0 pauses=0 | الجاذبية@0.00 | بتشد@0.76 | رجليك@1.16 | أكتر@1.58 | من@1.92 | الراس@2.14 | بكتير!@2.50
+l3 cut 0.00s flow=tight nbad=0 pauses=0 | طب@0.00 | واللي@0.27 | واقف@0.53 | برّه@0.83 | هيشوف@1.11 | إيه؟@1.51
+l4 cut 0.42s flow=tight nbad=0 pauses=0 | هيشوف@0.00 | اللي@0.38 | وقع@0.66 | بيهدّي@0.96 | ويبهت@1.38 | عند@1.80 | الحافة@1.98 | ومش@2.52 | هيعدّيها@2.92 | أبدًا.@3.52
+l5 cut 0.00s flow=tight nbad=0 pauses=0 | يعني@0.00 | هفضل@0.34 | واقفة@0.74 | على@1.12 | الباب@1.22 | زي@1.60 | الضيف@1.84 | اللي@2.10 | مش@2.30 | عايز@2.44 | يمشي!@2.74
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26405.49it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS/FS-A07] 20.25s 1215 frames @60
+OK -> /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-A07/FS-A07.mp4
