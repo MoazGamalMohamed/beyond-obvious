@@ -1,15 +1,14 @@
-  [FS-F0301] line 0: slip-prone word 'أول' (failed 68% of 84 takes) - consider rewording
   [FS-F0301] line 3: slip-prone word 'رجعوا' (failed 100% of 24 takes) - consider rewording
   [FS-F0301] line 3: slip-prone word 'فاكر' (failed 82% of 17 takes) - consider rewording
   [FS-F0301] line 4: slip-prone word 'إحنا' (failed 65% of 136 takes) - consider rewording
 [FS-F0301] check OK (10 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52243.97it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 29127.87it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34736.12it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 22549.11it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
 [FS-F0301] re-voicing only lines [0]
   $ fisabil_vo.py FS-F0301 8 0
-   line 0 E: vowels [[3, 'السَّمَكَة', ['article il- not said (ال dropped)']], [6, 'عَلَى', ['dropped A']]] | words 0.131 | lively 20.6 | 2.87s
+   line 0 E: vowels OK | words 0.036 | lively 13.7 | 2.12s
    line 1 P: vowels OK | words 0.125 | lively 15.6 | 2.96s
    line 2 P: vowels OK | words 0.0 | lively 11.5 | 4.44s
    line 3 P: vowels OK | words 0.037 | lively 15.9 | 2.49s
@@ -19,29 +18,18 @@
    line 7 P: vowels OK | words 0.0 | lively 13.0 | 3.67s
    line 8 E: vowels OK | words 0.036 | lively 20.1 | 2.12s
    line 9 P: vowels OK | words 0.0 | lively 34.8 | 1.56s
-[FS-F0301] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-F0301 8 0
-   line 0 E: vowels [[6, 'عَلَى', ['dropped A']]] | words 0.0 | lively 12.8 | 2.88s
-   line 1 P: vowels OK | words 0.125 | lively 15.6 | 2.96s
+  $ fs_words.py FS-F0301
+[FS-F0301] lines [4] fail on the shipped (trimmed) audio -> new takes
+  $ fisabil_vo.py FS-F0301 8 4
+   line 0 E: vowels OK | words 0.036 | lively 13.7 | 2.05s
+   line 1 P: vowels OK | words 0.125 | lively 15.6 | 2.82s
    line 2 P: vowels OK | words 0.0 | lively 11.5 | 4.44s
-   line 3 P: vowels OK | words 0.037 | lively 15.9 | 2.49s
-   line 4 P: vowels OK | words 0.019 | lively 13.3 | 4.36s
+   line 3 P: vowels OK | words 0.037 | lively 15.9 | 2.18s
+   line 4 P: vowels OK | words 0.019 | lively 13.8 | 4.6s
    line 5 P: vowels OK | words 0.0 | lively 15.7 | 2.6s
    line 6 E: vowels OK | words 0.118 | lively 13.2 | 2.4s
-   line 7 P: vowels OK | words 0.0 | lively 13.0 | 3.67s
+   line 7 P: vowels OK | words 0.0 | lively 13.0 | 3.2s
    line 8 E: vowels OK | words 0.036 | lively 20.1 | 2.12s
-   line 9 P: vowels OK | words 0.0 | lively 34.8 | 1.56s
-[FS-F0301] lines [0] not clean yet -> another round
-  $ fisabil_vo.py FS-F0301 8 0
-   line 0 E: vowels [[-1, 'voice', ["voice drift 0.22-1.05 s at 112 Hz = 0.55x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.74 vs 0.91)']]] | words 0.0 | lively 22.5 | 2.8s
-   line 1 P: vowels OK | words 0.125 | lively 15.6 | 2.96s
-   line 2 P: vowels OK | words 0.0 | lively 11.5 | 4.44s
-   line 3 P: vowels OK | words 0.037 | lively 15.9 | 2.49s
-   line 4 P: vowels OK | words 0.019 | lively 13.3 | 4.36s
-   line 5 P: vowels OK | words 0.0 | lively 15.7 | 2.6s
-   line 6 E: vowels OK | words 0.118 | lively 13.2 | 2.4s
-   line 7 P: vowels OK | words 0.0 | lively 13.0 | 3.67s
-   line 8 E: vowels OK | words 0.036 | lively 20.1 | 2.12s
-   line 9 P: vowels OK | words 0.0 | lively 34.8 | 1.56s
-[FS-F0301] lines [0] not clean yet -> stop
-[FS-F0301] lines [0] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0301 fix
+   line 9 P: vowels OK | words 0.0 | lively 34.8 | 1.36s
+  $ fs_words.py FS-F0301
+[FS-F0301] voice verified (all lines pass the gate) in 48.0 min
