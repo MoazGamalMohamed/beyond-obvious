@@ -1,15 +1,14 @@
   [FS-B05] line 0: slip-prone word 'بتتاوب' (failed 85% of 48 takes) - consider rewording
   [FS-B05] line 4: slip-prone word 'بيتعدي' (failed 92% of 24 takes) - consider rewording
 [FS-B05] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 33410.70it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 32169.92it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47440.04it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 46394.08it/s]
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   warnings.warn(
-  $ fs_words.py FS-B05
-[FS-B05] lines [1] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-B05 8 1
-   line 0 E: vowels OK | words 0.074 | lively 17.6 | 1.99s
-   line 1 P: vowels OK | words 0.062 | lively 16.0 | 1.98s
+[FS-B05] re-voicing only lines [0]
+  $ fisabil_vo.py FS-B05 8 0
+   line 0 E: vowels OK | words 0.038 | lively 21.9 | 2.08s
+   line 1 P: vowels OK | words 0.062 | lively 16.0 | 1.62s
    line 2 P: vowels OK | words 0.019 | lively 19.0 | 4.19s
    line 3 E: vowels OK | words 0.1 | lively 24.2 | 1.23s
    line 4 P: vowels OK | words 0.121 | lively 11.8 | 2.6s
@@ -19,4 +18,4 @@
   $ fs_story.py FS-B05 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/cover.png
   $ fs_story.py FS-B05 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B05/qa_sheet.png
 [FS-B05] QA: 16.2s, -14.5 LUFS
-[FS-B05] done in 13.9 min
+[FS-B05] done in 11.5 min
