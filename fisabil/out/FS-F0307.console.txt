@@ -6,5 +6,63 @@
   [FS-F0307] line 8: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
   [FS-F0307] line 14: slip-prone word 'المية' (failed 86% of 104 takes) - consider rewording
 [FS-F0307] check OK (16 lines)
-[FS-F0307] re-voicing only lines [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-  $ fisabil_vo.py FS-F0307 8 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40382.96it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 26801.95it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[FS-F0307] re-voicing only lines [0, 2, 3, 7, 8, 9, 13, 14, 15]
+  $ fisabil_vo.py FS-F0307 8 0,2,3,7,8,9,13,14,15
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.8s
+   line 1 P: vowels OK | words 0.057 | lively 13.8 | 5.48s
+   line 2 P: vowels [[2, 'حِتَّة', ['A->U']], [5, 'بِتْأَثَّر', ['I->U (unclear)']]] | words 0.016 | lively 14.7 | 5.16s
+   line 3 P: vowels OK | words 0.0 | lively 16.1 | 5.34s
+   line 4 P: vowels OK | words 0.133 | lively 16.3 | 1.84s
+   line 5 P: vowels OK | words 0.111 | lively 15.8 | 3.44s
+   line 6 P: vowels OK | words 0.13 | lively 15.1 | 3.16s
+   line 7 P: vowels [[6, 'قَدِيم', ['MSA q (Egyptian says a glottal stop)']], [7, 'قَال', ['MSA q (Egyptian says a glottal stop)']]] | words 0.017 | lively 14.1 | 4.85s
+   line 8 P: vowels [[1, 'حَوِّلِتْهَا', ['extra vowel A where the script has a sukun']]] | words 0.19 | lively 15.3 | 2.8s
+   line 9 P: vowels OK | words 0.0 | lively 13.2 | 3.84s
+   line 10 E: vowels OK | words 0.048 | lively 23.4 | 2.8s
+   line 11 P: vowels OK | words 0.059 | lively 12.7 | 3.09s
+   line 12 P: vowels OK | words 0.0 | lively 12.8 | 4.02s
+   line 13 E: vowels [[5, 'الحُقْنَة', ['article il- not said (ال dropped)']], [-1, 'voice', ['third voice at 0.00 s: sounds like Ali (the other sex) more than Mariam (0.58 vs 0.61)']]] | words 0.115 | lively 24.1 | 2.03s
+   line 14 E: vowels OK | words 0.188 | lively 22.7 | 2.04s
+   line 15 P: vowels OK | words 0.0 | lively 18.7 | 4.3s
+[FS-F0307] lines [2, 7, 8, 13] not clean yet -> another round
+  $ fisabil_vo.py FS-F0307 8 2,7,8,13
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.8s
+   line 1 P: vowels OK | words 0.057 | lively 13.8 | 5.48s
+   line 2 P: vowels [[5, 'بِتْأَثَّر', ['interdental th/dh (not Egyptian)']]] | words 0.0 | lively 17.0 | 5.4s
+   line 3 P: vowels OK | words 0.0 | lively 16.1 | 5.34s
+   line 4 P: vowels OK | words 0.133 | lively 16.3 | 1.84s
+   line 5 P: vowels OK | words 0.111 | lively 15.8 | 3.44s
+   line 6 P: vowels OK | words 0.13 | lively 15.1 | 3.16s
+   line 7 P: vowels [[2, 'جَت', ['soft ج (j): Egyptian says a hard g, as moaz does']], [9, 'مِش', ['dropped I']]] | words 0.034 | lively 14.5 | 4.52s
+   line 8 P: vowels [[2, 'لِرَقَم', ['MSA q (Egyptian says a glottal stop)']]] | words 0.143 | lively 14.0 | 2.92s
+   line 9 P: vowels OK | words 0.0 | lively 13.2 | 3.84s
+   line 10 E: vowels OK | words 0.048 | lively 23.4 | 2.8s
+   line 11 P: vowels OK | words 0.059 | lively 12.7 | 3.09s
+   line 12 P: vowels OK | words 0.0 | lively 12.8 | 4.02s
+   line 13 E: vowels [[5, 'الحُقْنَة', ['article l not said (ال dropped)']]] | words 0.038 | lively 24.7 | 2.04s
+   line 14 E: vowels OK | words 0.188 | lively 22.7 | 2.04s
+   line 15 P: vowels OK | words 0.0 | lively 18.7 | 4.3s
+[FS-F0307] lines [2, 7, 8, 13] not clean yet -> another round
+  $ fisabil_vo.py FS-F0307 8 2,7,8,13
+   line 0 E: vowels OK | words 0.0 | lively 17.1 | 2.8s
+   line 1 P: vowels OK | words 0.057 | lively 13.8 | 5.48s
+   line 2 P: vowels [[0, 'بَسّ', ['extra vowel e']], [2, 'حِتَّة', ['A->I']]] | words 0.0 | lively 16.4 | 5.29s
+   line 3 P: vowels OK | words 0.0 | lively 16.1 | 5.34s
+   line 4 P: vowels OK | words 0.133 | lively 16.3 | 1.84s
+   line 5 P: vowels OK | words 0.111 | lively 15.8 | 3.44s
+   line 6 P: vowels OK | words 0.13 | lively 15.1 | 3.16s
+   line 7 P: vowels [[5, 'عَالِم', ['I->A (unclear)']], [6, 'قَدِيم', ['MSA q (Egyptian says a glottal stop)']], [7, 'قَال', ['MSA q (Egyptian says a glottal stop)']]] | words 0.017 | lively 18.6 | 4.98s
+   line 8 P: vowels OK | words 0.143 | lively 16.3 | 2.79s
+   line 9 P: vowels OK | words 0.0 | lively 13.2 | 3.84s
+   line 10 E: vowels OK | words 0.048 | lively 23.4 | 2.8s
+   line 11 P: vowels OK | words 0.059 | lively 12.7 | 3.09s
+   line 12 P: vowels OK | words 0.0 | lively 12.8 | 4.02s
+   line 13 E: vowels [[-1, 'voice', ["voice drift 0.24-0.51 s at 118 Hz = 0.58x Mariam's normal pitch (sounds like another, deeper speaker)", 'third voice at 0.00 s: sounds like Ramy (the other sex) more than Mariam (0.70 vs 0.74)']]] | words 0.077 | lively 26.0 | 2.02s
+   line 14 E: vowels OK | words 0.188 | lively 22.7 | 2.04s
+   line 15 P: vowels OK | words 0.0 | lively 18.7 | 4.3s
+[FS-F0307] lines [2, 7, 13] not clean yet -> stop
+[FS-F0307] lines [2, 7, 13] still fail the pronunciation/word check: reword them or add an ALTS spelling in eg_lexicon, then: python -I fs_make.py FS-F0307 fix
