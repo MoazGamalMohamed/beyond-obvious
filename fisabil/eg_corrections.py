@@ -315,4 +315,8 @@ ERRORS = [
     ("2026-12-10", "A07 L1 «هتطول»: in 3 rounds the voice either dropped the t («هطول») or put a vowel in the t+ط pair",
      "line reworded from moaz's own words: «قبل ما تدخل… جسمك بيطول زي المكرونة.» (بيطول has no t+ط pair)",
      "eps/FS_A07.py"),
+    ("2026-12-10", "F01 c2: «طب ده سهل… قطعوه وزقوه شوية!» (وزقوه with MSA q in 3 rounds) and «ولحد النهارده في أسوان… "
+     "مسلة ناقصة لسه نايمة في المحجر.» (failed on a different word each round: too long)",
+     "shorter, words from moaz's reading: «ده سهل… قطعوه وجابوه!», «وفي أسوان… لسه فيه مسلة نايمة في المحجر.»",
+     "films/FS_F01 (c2)"),
 ]
