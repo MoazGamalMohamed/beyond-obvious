@@ -462,3 +462,16 @@ loading VoiceTut + Whisper large-v3-turbo + phoneme model...
       heard: وحتى منخيره بترجع جزء من المية اللي في نفسه
       phones: w a ħ a t a m e n e f iː r uː b e t r a ɡ aː ɡ u z m i n e l m iː a l l iː f i n a f a s uː
 TOTAL dur 38.12 s | lines with vowel issues: 5 | worst whisper 0.158
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 22035.27it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 13150.87it/s]
+[0] E/Mariam: الجمل بيخزن مَيَّة في السنام!
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 46547.27it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 45523.29it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('بِيْخَزِّن', ['dropped I'])] whisper=0.000 unheard=[] lively=16.0
+     take 2: bad=2 [('الجَمَل', ['article il- not said (ال dropped)']), ('بِيْخَزِّن', ['dropped I'])] whisper=0.160 unheard=[] lively=19.5
+     take 3: bad=3 [('الجَمَل', ['extra vowel A']), ('بِيْخَزِّن', ['dropped A*', 'dropped I']), ('مَيَّة', ['said light (1.17 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=17.6
+     take 4: bad=3 [('الجَمَل', ['extra vowel A']), ('بِيْخَزِّن', ['dropped I']), ('مَيَّة', ['said light (1.22 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.040 unheard=[] lively=16.3
+     take 5: bad=3 [('الجَمَل', ['article il- not said (ال dropped)', 'extra vowel A']), ('بِيْخَزِّن', ['dropped A*', 'dropped I']), ('مَيَّة', ['said light (1.18 x plain a, needs <= 0.85): heavy letter not heard'])] whisper=0.000 unheard=[] lively=18.4
