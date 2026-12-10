@@ -67,6 +67,14 @@ def full_check(wav, targets, strict, hard, cons, breaks, voice):
                 byw.setdefault(wi, (w, []))[1].append(f"{why} ({r} vs moaz {h})")
             rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
             nbad = len(rep)
+    if os.environ.get("FS_CLUSTER", "1") != "0":                 # بِتْطُول not «بطول» (moaz, Dec 10: A04)
+        import eg_timing as TM
+        if any(TM.cluster_units(w) for w in targets):
+            byw = {wi: (w, list(y)) for wi, w, y in rep}
+            for wi, w, why, r in TM.clusters(wav, targets):
+                byw.setdefault(wi, (w, []))[1].append(f"{why} ({r} < {TM.CLUSTER_ABS})")
+            rep = [(wi, w, y) for wi, (w, y) in sorted(byw.items())]
+            nbad = len(rep)
     if os.environ.get("FS_JEEM", "1") != "0":                    # ج = hard g (A10 «والجيب» said with j, Dec 8)
         jr = NREF.jeem_take(targets, ph)
         if jr:

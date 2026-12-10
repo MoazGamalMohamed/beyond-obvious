@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-B05", kind="ليه", title="حاول متتاوبش وإنت بتتفرج على الفيديو ده 🥱",
           hook="التاوب مُعدي؟", music=_m, credit=_c, lines=lines(
-    ("E", "شوفتك بتتاوب… وعدّيتني على طول!"),
+    ("E", "شوفتك بتتاوب… وعدتني على طول!"),
     ("P", "عادي… التاوب مُعْدِي."),
     ("P", "مجرد إنك تشوف التاوب، أو تسمع صوته… ممكن يخليك تعمل زيه."),
     ("E", "حتى الكلاب؟"),
@@ -19,7 +19,7 @@ TAIL = 1.4
 CAPTION = "التحدي: متتاوبش لحد آخر الفيديو 🥱\n#فى_سبيل_العلم #تحدي #علوم #هل_تعلم"
 PIN = "اتاوبت ولا صمدت للآخر؟ 🥱👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="shock", sticker=("عدّيتني!", "وعدّيتني"),
+    dict(shot="hook", who="E", mood="shock", sticker=("عدتني!", "وعدتني"),
          props=[P("1f971", w=0, x=800, y=560, size=240, anim="pulse")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f971", w="التاوب", x=380, y=680, size=260, anim="bob"),
          P("1f971", w="معدي", x=720, y=680, size=260, anim="bob")], labels=[("مُعدي!", "معدي", 540, 380)]),

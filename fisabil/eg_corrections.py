@@ -300,4 +300,14 @@ ERRORS = [
      "shorter, words from moaz's reading: «لأ… شوية مَيَّة بس بتمسك الرمل في بعضه.», «وكتير… وكان فيه دكتور للعمال.», "
      "«وفي الفيضان… كانوا شغالين في الهرم.»",
      "films/FS_F01 (c4, c6)"),
+    ("2026-12-10", "«وهي بتطول» (A04) came out «بطول»: the t before ط dropped. The phoneme listener writes one t for "
+     "ت+ط, so a dropped t looks like a heard one, and the shadda timing only measured written shaddas",
+     "eg_timing.clusters: a sukun pair of the same consonant (بِتْطُول, هَتْطُول, وِتْطُول) must be held as one long "
+     "closure (>= 1.6 x the line's mean phone; moaz's reading 2.1-3.1, the take he heard 1.25); held-t spellings "
+     "بِتِّطُول / بِتِطُول offered to the voice. Same measure flagged A07 «هتطول» (0.99) and «وتطول», B51 «بتطول» (1.52): re-voiced",
+     "eg_timing.clusters, fisabil_tts.full_check, eg_lexicon.ALTS"),
+    ("2026-12-10", "«وعدّيتني» (B05) said with a doubled d and a long ii; moaz says «وعدتني» (wʕadetni: 'you passed it to "
+     "me', the contagious Form I like مُعْدِي, no shadda, short e). His reading measured short on both (d 0.43, ii 0.43), but length "
+     "from his reading is too noisy to gate (forced alignment)",
+     "script and sticker «وعدتني», LEX وِعَدِتْنِي (source moaz)", "eps/FS_B05.py, eg_lexicon.LEX"),
 ]
