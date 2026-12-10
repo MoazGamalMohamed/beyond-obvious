@@ -1,0 +1,77 @@
+name: Long-form — keep film artifacts until Facebook scheduling
+
+# Render artifacts expire (IZ renders keep 14 days, BO/WL 30), but a film can only be scheduled on Facebook
+# within 27 days of its publish date. Films listed in studio_longform/publish/keep_queue.json {"stems": [...]}
+# are copied from their render artifact into one artifact "longform-keep" kept 90 days, and their records are
+# pointed at it (render_run / render_artifact) so longform_fb_sched.yml downloads them from there.
+# Push-triggered (a new workflow can't be dispatched until it is on the default branch): edit the queue and push.
+on:
+  push:
+    branches: [claude/project-thread-10eaga]
+    paths: [studio_longform/publish/keep_queue.json]
+
+concurrency:
+  group: lf-keep
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  keep:
+    if: github.ref == 'refs/heads/claude/project-thread-10eaga'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-10eaga
+      - name: Copy films out of their render artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p keep
+          python3 - <<'PY' > todo.txt
+          import json
+          stems = set(json.load(open("studio_longform/publish/keep_queue.json"))["stems"])
+          for f in json.load(open("studio_longform/publish/longform_schedule.json"))["films"]:
+              if f["stem"] in stems and f.get("render_artifact") != "longform-keep":
+                  print(f["render_run"], f["render_artifact"], f["stem"])
+          PY
+          cat todo.txt
+          while read run art stem; do
+            [ -z "$run" ] && continue
+            gh run download "$run" -n "$art" -D "tmp/$stem" -R "${{ github.repository }}"
+            mv "tmp/$stem/$stem"* keep/
+          done < todo.txt
+          ls -la keep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longform-keep
+          path: keep/
+          retention-days: 90
+          compression-level: 0
+      - name: Point the records at the kept copy
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = "studio_longform/publish/longform_schedule.json"
+          kept = {l.split()[2] for l in open("todo.txt") if l.strip()}
+          d = json.load(open(p))
+          for f in d["films"]:
+              if f["stem"] in kept and any(n.startswith(f["stem"] + ".mp4") for n in os.listdir("keep")):
+                  f["render_run_original"] = f["render_run"]
+                  f["render_run"], f["render_artifact"] = int(os.environ["GITHUB_RUN_ID"]), "longform-keep"
+                  print("kept", f["stem"])
+          json.dump(d, open(p, "w"), indent=1, ensure_ascii=False); open(p, "a").write("\n")
+          PY
+          git config user.name "longform-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add studio_longform/publish/longform_schedule.json
+          git commit -m "long-form: films kept 90 days for Facebook scheduling (run $GITHUB_RUN_ID)" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin claude/project-thread-10eaga && git push -q origin HEAD:claude/project-thread-10eaga && exit 0
+            sleep $((i*3))
+          done
+          echo "ERROR: push failed"; exit 1

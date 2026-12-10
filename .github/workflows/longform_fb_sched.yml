@@ -53,11 +53,13 @@ jobs:
           mkdir -p film
           if [ -n "$MODE" ] && [ "$MODE" != "schedule" ]; then echo "mode $MODE: no download"; exit 0; fi
           python - <<'PY' > pending.txt
-          import json, os
+          import json, os, datetime as D
           only = os.environ.get("FILM", "").strip()
+          horizon = D.datetime.now(D.timezone.utc) + D.timedelta(days=int(os.environ.get("FB_MAX_DAYS", "27")) + 1)
           for f in json.load(open("studio_longform/publish/longform_schedule.json"))["films"]:
-              if f.get("fb") and not f["fb"].get("facebook_video_id") and (not only or f["stem"] == only):
-                  print(f["render_run"], f["render_artifact"], f["stem"])
+              soon = D.datetime.fromisoformat(f["publish_at"].replace("Z", "+00:00")) <= horizon
+              if f.get("fb") and not f["fb"].get("facebook_video_id") and (f["stem"] == only if only else soon):
+                  print(f["render_run"], f["render_artifact"], f["stem"])   # only films Facebook will accept now
           PY
           cat pending.txt
           while read run art stem; do
