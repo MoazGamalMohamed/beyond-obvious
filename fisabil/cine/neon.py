@@ -730,6 +730,19 @@ def score(out):
             i = int((b + d) * SR); k = np.arange(int(0.16 * SR)) / SR
             m[i:i + len(k)] += (0.26 if d == 0 else 0.17) * np.exp(-k / 0.05) * np.sin(2 * np.pi * 58 * k)
         b += lerp(0.78, 0.40, seg(b, B0, B0 + 3.3))
+    # driving bass ostinato from the very first frame (eighth notes, 120 bpm): the hook has a pulse at once
+    pat = [55.0, 55.0, 110.0, 55.0, 65.41, 55.0, 110.0, 82.41]; tt = 0.0; n = 0
+    while tt < C0:
+        _pluck(m, tt, pat[n % 8], 0.17 if n % 4 == 0 else 0.11, 0.16); tt += 0.25; n += 1
+    # a cold, catchy four-note figure over the "instinct" beat, getting louder
+    fig = [440.0, 523.25, 659.25, 622.25]; tt = B0 + 0.25; n = 0
+    while tt < B0 + 3.3:
+        _pluck(m, tt, fig[n % 4], 0.05 + 0.07 * seg(tt, B0, B0 + 3.3), 0.3); tt += 0.5; n += 1
+    # tonal risers into the two big hits (a sine sweep, not noise)
+    for at, ln in ((T_STRIKE, 0.8), (B0 + 3.35, 1.4)):
+        i0 = int(max(0, at - ln) * SR); i1 = int(at * SR); k = np.arange(i1 - i0) / SR; r = k / max(1e-6, k[-1])
+        ph = 2 * np.pi * np.cumsum(180 + 720 * r ** 2) / SR
+        m[i0:i1] += 0.13 * r ** 2 * (np.sin(ph) + 0.5 * np.sin(2 * ph))
     _hit(m, T_STRIKE, 46, 0.9, 0.5, 110)
     _hit(m, B0 + 3.35, 41, 0.7, 0.45, 77.78)
     _hit(m, C0 + 0.9, 48, 0.45, 0.4, 130.81)
@@ -737,9 +750,8 @@ def score(out):
     beat = 60 / 104 / 2; seqC = [174.61, 261.63, 349.23, 261.63]; seqE = [130.81, 196.0, 261.63, 329.63]
     tt = C0 + 1.3; n = 0
     while tt < END - 1.2:
-        if not (D0 <= tt < E0):
-            sq = seqC if tt < D0 else seqE
-            _pluck(m, tt, sq[n % 4], 0.075 if tt < F0 else 0.10, 0.22)
+        sq = seqC if tt < D0 else ([110.0, 164.81, 220.0, 164.81] if tt < E0 else seqE)
+        _pluck(m, tt, sq[n % 4], 0.085 if tt < F0 else 0.11, 0.22)
         tt += beat; n += 1
     for (ts, _), f in zip(STEPS, (523.25, 587.33, 659.25, 783.99)):
         _pluck(m, ts, f, 0.2, 0.5); _pluck(m, ts, f / 2, 0.12, 0.5)
