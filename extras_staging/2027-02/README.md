@@ -8,7 +8,7 @@ file into the brand's video folder under its code, add the schedule entries from
 | Folder | Lane | Count | Codes | Slot (UTC) | Manifest |
 |---|---|---|---|---|---|
 | BO/ | ultra-short (6-7 s) | 8 | BO-E22..E29 | 17:00, Tue + Sat, Feb 2 - Feb 27 (no Fridays: BO film teaser) | BO/manifest_february.json |
-| IZ/ (IZ-U-*) | ultra-short (sung chorus, 4-7.5 s loop) | 8 | IZ-E31..E38 | 18:15, Thu + Sat, Feb 4 - Feb 27 (no Wednesdays: IZ long-form) | IZ/manifest_february.json |
+| IZ/ (IZ-U-*) | ultra-short (sung chorus, 4-7.5 s loop) | 8 | IZ-E35..E42 | 18:15, Thu + Sat, Feb 4 - Feb 27 (no Wednesdays: IZ long-form) | IZ/manifest_february.json |
 | WL/ | ultra-short (neon look, 6.5-7.5 s loop) + cover jpg | 8 | WL-E22..E29 | 18:00, Tue + Fri, Feb 2 - Feb 26 (no Sundays: WL long-form) | WL/manifest_february.json |
 
 Platforms for every entry: YouTube, Instagram, Facebook, TikTok, Threads. Not made for kids.
