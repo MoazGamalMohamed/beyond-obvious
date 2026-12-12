@@ -167,3 +167,17 @@ def sound_flags(words, syms, native):
             oo = "dropped" if o == "drop" else o[0] + ("-long" if o[1] else "")
             fl.append((t["wi"], words[t["wi"]], "vowel_rare", f"{t['q']}{'-long' if t['long'] else ''} heard {oo}: {100 * p:.0f}% of his {n}"))
     return fl, unref
+
+
+def geem_flags(words, ipa):
+    """Egyptian ج is the plain light [g] (moaz, Dec 12: "why geem is intense, its a light geem"). Heard on the IPA
+    listener (phonemes.py): his own reading gives ɡ every time; the voice slipped to ʒ / dʒ / ɡʒ (the formal
+    'thirsty' geem) or a doubled ɡɡ. Line-level: returns [(word, kind, detail)] on every ج-word when one is heard."""
+    gw = [w for w in words if "ج" in HARAKAT.sub("", w)]
+    if not gw: return []
+    t = ipa.split(); out = []
+    if any(x.strip("ː") in ("ʒ", "dʒ") for x in t):
+        out.append("thirsty geem [ʒ/dʒ] heard")
+    dbl = any(a.strip("ː") == "ɡ" and b.strip("ː") == "ɡ" for a, b in zip(t, t[1:])) or "ɡː" in t
+    if dbl and not any("جّ" in w for w in gw): out.append("doubled geem [ɡɡ] heard")
+    return [(w, "geem", d) for d in out for w in gw]

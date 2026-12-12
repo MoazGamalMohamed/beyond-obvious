@@ -10,7 +10,7 @@ EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 el
 tts=VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
 ear=fs_ear.Ear(); S=fs_sound.Sound(); NAT=fs_gate.Native()
 LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
-HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft")
+HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
 def word_times(p,text):
     a=ear.load16(p)
@@ -26,6 +26,7 @@ for i in idx:
     # Egyptian glottal stop from the voice's own native prior, and the gate still checks its vowels
     for j,t in enumerate(toks):
         bw=FT.bare(t)
+        if "ج" in bw and bw not in FT.AMBIG and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"   # same pull to the formal sound as ق
         if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
@@ -41,6 +42,7 @@ for i in idx:
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]
         syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
+        gfl=fs_gate.geem_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
         r=ear.judge(p,text)
         same=[]
         if LREF and str(i) in LREF:          # moaz read THIS line: each word against his rendering in the same sentence
@@ -49,11 +51,11 @@ for i in idx:
             same=[x for x in same if x[1]>=1.0]
         score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+2*len(pz)+5*bool(voice_bad)+len(same)
         cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,
-                          unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),words=wv,say=say))
+                          unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} same={same}",flush=True)
         os.remove(raw)
         if score==0: break
-        badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}
+        badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if x[1]>=1.3}
         for j,t in enumerate(toks):
             if fs_ear.norm(t) in badw or fs_ear.norm(tg[j]) in badw: modes[j]=FT.next_mode(modes[j],FT.lex_key(t))
     best=min(cands,key=lambda c:(c["score"],c["k"]))
