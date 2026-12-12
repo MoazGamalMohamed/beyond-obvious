@@ -319,7 +319,7 @@ def shot(c, i, u, d, t):
             kk = seg(u, wa, wa + 0.4); hand = (lerp(hx - 20, ear[0] + 8, kk), lerp(FL - 130, ear[1] + 26, kk))
             person(c, hx, t, facing=-1, hands=(None, hand))
             ph_ = skia.Path(); ph_.addRoundRect(skia.Rect.MakeLTRB(hand[0] - 12, hand[1] - 36, hand[0] + 12, hand[1] + 16), 6, 6); fill(c, ph_, (16, 17, 22)); stroke(c, ph_, CYAN, 4, 1.0, glow=0.8)
-            w2 = wt(22, "مية", wa + 0.8); k = seg(u, w2, w2 + 0.3); tx(c, ar_num(123), 1250, 400, 130, GREEN, k, k, maxw=500)
+            w2 = wt(22, "مية", wa + 0.8); k = seg(u, w2, w2 + 0.3); tx(c, ar_num(123), 1000, 370, 120, GREEN, k, k, maxw=500)
     elif i in (23, 24):                          # the heater lives outside the bathroom, with a flue to the outside
         cam(c, lerp(0.85, 0.88, seg(u, 0, d)), CX + 200, 600, t=t)
         c.drawPaint(skia.Paint(Color=BG)); bathroom(c, t, heat_on=0.6)
