@@ -141,5 +141,15 @@ name); the name is shown big on screen at that moment.
 
 - `fisabil/cine/neon.py` — the engine and episode 1.
 - `fisabil/cine/NEON_METHOD.md` — this file.
-- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v10_voiced.mp4` (+ `_frames.png`).
+- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v11_voiced.mp4` (+ `_frames.png`).
 - Older attempts (`mg.py`, `poll_story.py`, `cine_sample.py`, stills folders) are kept only as history.
+
+## 10. Long films (16:9) — January 2027 "Physics of Danger" films
+- Owner's rule (Dec 12): films already built stay as they are; NEW cinematic films are built for January in this neon look, ONE narrator.
+- One file per film: `neon_j01.py` (film 1, "your car fell into the water", 37 lines, 1:49). It imports `neon.py` (rig, car, strokes, text) and `neon_film.py` (16:9 setup: W,H=1920x1080, G=880, `cam`, `cap`, `big`, `sky`).
+- Script first (`films/J01_car_in_water.md`), sent to the sound thread; it returns `voice_J01_gate/` (FS-F9002_NN.wav, `_words.json`, `_lines.json`). Captions follow `_lines.json`.
+- Timing: `load()` lays the lines end to end (0.28 s gap, +0.27 s at chapter starts). `shot(c, i, u, d, t)` draws ONE shot per line (u = seconds into the shot); cuts inside a line use `wt(i, word, default)` = the word's start time. Never use fixed seconds.
+- Rule kept: a new view every line, no view over 3 s (long lines cut on a word), 2-frame light flash on each cut, numbers count up on the word that says them.
+- Set pieces to reuse: `carat` (car anywhere, tilted, water inside), `water`, `bubbles`, `splash`, `xsec` (car cross-section with pressure arrows), `cube`, `buckle`, `bigwin` + `cracks`, `phone`, `hammer`, `ring` (clock), `arrow`.
+- Score: `mix()` = one pedal note per chapter, eighth-note bass, a tick-tock clock all the way, heartbeat under water, risers into the hits, voice ducking, -14 LUFS.
+- Commands: `python neon_j01.py sheet VO_DIR out.png [first last]` to check frames, `render VO_DIR OUT.mp4` (about 11 min locally).
