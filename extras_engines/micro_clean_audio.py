@@ -26,7 +26,7 @@ BED_GAP_DB = -15.0
 BED_DUCK_DB = -9.0
 TAIL_LIFT_DB = 6.0
 BED_BAND = (140.0, 7000.0)
-SFX_GAIN = 0.2            # SFX bus (long-form 0.5): micro accents sit in the short gaps, ~6 dB under the voice
+SFX_GAIN = 0.14           # SFX bus (long-form 0.5): micro accents sit in the short gaps, >= 6 dB under the voice
 
 
 # ------------------------------------------------------------------ filters / envelopes
@@ -245,9 +245,33 @@ def active_span(audio, sr, start, floor_db=-40.0):
     return start + idx[0] / sr, start + (idx[-1] + 1) / sr
 
 
+def fix_loudness(mp4, target=-14.0, tol=0.5, ceiling=0.84):
+    """core.encode's one-shot loudnorm lands 1-2 LU low on 6-7 s clips (short gated window).
+    Measure the final file (EBU R128) and, if it is off by more than `tol`, apply one linear gain
+    (limited to `ceiling` = -1.5 dBFS sample peak) to the audio track only; the video is copied."""
+    import os, re, subprocess
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", mp4, "-vn", "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    m = re.search(r"I:\s+(-?[\d.]+) LUFS", r[r.rfind("Summary:"):])
+    if not m:
+        return None
+    lufs = float(m.group(1))
+    if abs(lufs - target) <= tol:
+        return lufs
+    tmp = mp4 + ".lufs.mp4"
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", mp4, "-c:v", "copy",
+                    "-af", f"volume={target - lufs:.2f}dB,alimiter=limit={ceiling}:level=disabled",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, mp4)
+    print(f"   loudness {lufs:.1f} -> {target:.1f} LUFS (gain {target - lufs:+.1f} dB)", flush=True)
+    return target
+
+
 def gate(mp4, lines=None, warn_only=False):
-    """Run audio_qa_micro.py on the FINAL file in its own process; raise on a fail."""
+    """Bring the final file to -14 LUFS if needed, then run audio_qa_micro.py on it in its own
+    process; raise on a fail."""
     import os, subprocess, sys
+    fix_loudness(mp4)
     here = os.path.dirname(os.path.abspath(__file__))
     cmd = [sys.executable, os.path.join(here, "audio_qa_micro.py"), mp4]
     if lines:

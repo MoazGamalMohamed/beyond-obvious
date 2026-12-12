@@ -24,10 +24,11 @@ import core
 core.ROOT = os.environ.get("BO_ROOT", "/root/studio_m2/studio")          # holds models/kokoro-*
 HERE = os.environ.get("BO_WORK", "/home/user/bowork")
 core.CACHE = os.path.join(HERE, "tts_cache")
-import draw as D
+sys.path.insert(1, os.path.dirname(os.path.abspath(__file__)))
+import bo_draw as D          # BO's own draw: pipeline draw.py + typeset maths, glyph guard, label wrap (Dec 12)
 import music_wl as M
 from core import W, H, prog, ease, ease_out, ease_out_back, clamp, lerp
-from draw import INK, WHITE, GOLD, TEAL, CORAL, CREAM, YELLOW, SKY
+from bo_draw import INK, WHITE, GOLD, TEAL, CORAL, CREAM, YELLOW, SKY
 
 RED = (0.93, 0.16, 0.22)
 GREEN = (0.20, 0.78, 0.38)
