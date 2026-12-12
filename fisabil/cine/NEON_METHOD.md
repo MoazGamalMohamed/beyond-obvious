@@ -87,12 +87,30 @@ cut off, the cloud never crosses the caption, the character is fully visible.
 - Practical value the viewer can use (the steps).
 - Ends with a follow line tied to a reason and an open loop to the next episode.
 
-## 7. Episode 1 — lightning hits your car (v6)
+## 6b. Shots and angles (owner asked for "more angles, like an animation", Dec 12)
 
-Timeline (s): hook 0–4.4 (strike at 0.8, cut to his face, "get out or stay in?", 300 million volts) ·
-instinct 4.4–10 (ghost reaches for the car, red path, "fatal mistake") · why 10–17 (second strike, current
-around the metal, Faraday cage) · myth 17–21.2 (not the tyres) · right way 21.2–31 (pull over + hazards,
-close windows, hands off metal, wait 30 min after last thunder) · out 31–35.6.
+Reference level he named: Kk.3D "The Boesmansgat tragedy" (TikTok, 941K likes): a real story told in 3D
+scenes, a gold title on frame 0, a tiny figure in a big dark space lit by one light beam, a new view every
+few seconds. We cannot play TikTok past the first seconds from the cloud (login and birthday wall; never
+enter one), so this is read from the opening frames and the page data.
+
+What we take from it, inside the neon style:
+- Every beat gets its own VIEW, not just a zoom on the same side view. Views built so far:
+  `pov()` driver's eyes (windshield, wipers, road rushing at the viewer, hands on the wheel, the two dot eyes
+  in the rear-view mirror), `car()` side view, `front_car()` head-on view, plus hard-cut close-ups.
+- Light as a subject: headlight beams, glow pools, the flash, coloured light for meaning.
+- Depth: three layers that move at different speeds (hills, poles, road).
+- For each new episode plan at least 5 different views before animating, and never hold one view more than
+  about 3 s. A new view is a new drawing function that takes `(c, t, …)`; draw it in screen space like `pov()`
+  or in world space like `front_car()`.
+
+## 7. Episode 1 — lightning hits your car (v7)
+
+Timeline (s): hook 0–4.9 (driver's view, bolt lands on the hood at 0.8; cut outside, current wraps the car;
+cut to his face; "get out or stay in?", 300 million volts) · instinct 4.9–10.5 (ghost reaches for the car,
+close on the hand, red path, "fatal mistake") · why 10.5–18.1 (wide second strike, head-on view with current
+running down both sides, Faraday cage) · myth 18.1–22.3 (not the tyres) · right way 22.3–32.1 (pull over +
+hazards, close windows, hands off metal, wait 30 min after last thunder) · out 32.1–36.7.
 
 Facts used: a bolt is about 300 million volts and about five times hotter than the Sun's surface; a
 hard-topped metal vehicle protects because current flows through the metal shell to the ground, not because
@@ -124,5 +142,5 @@ time in the timeline to the line timings, lower the music under the voice (duck 
 
 - `fisabil/cine/neon.py` — the engine and episode 1.
 - `fisabil/cine/NEON_METHOD.md` — this file.
-- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v6_neon.mp4` (+ `_frames.png`).
+- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v7_neon.mp4` (+ `_frames.png`).
 - Older attempts (`mg.py`, `poll_story.py`, `cine_sample.py`, stills folders) are kept only as history.

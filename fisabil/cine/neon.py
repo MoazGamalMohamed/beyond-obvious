@@ -249,6 +249,11 @@ def car(c, x, t, spin=0.0, a=1.0, color=WHITE, charge=0.0, hazard=0.0, glass=0.0
     stroke(c, line((-22, -196), (-26, -72)), color, 3, a * 0.45, glow=0.2)
     stroke(c, line((150, -192), (158, -72)), color, 3, a * 0.45, glow=0.2)
     stroke(c, line((20, -170), (58, -170)), color, 5, a * 0.8, glow=0.4)            # door handle
+    # headlight beam cutting through the rain
+    bm = skia.Path(); bm.moveTo(332, -162); bm.lineTo(900, -300); bm.lineTo(900, -20); bm.lineTo(332, -138); bm.close()
+    c.drawPath(bm, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(
+        [(332, 0), (900, 0)], [col(YEL, 0.26 * a), col(YEL, 0.0)]),
+        MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14)))
     # lights
     glow_blob(c, 332, -150, 90, YEL, 0.55 * a); c.drawCircle(326, -150, 9, skia.Paint(AntiAlias=True, Color=col(YEL, a)))
     glow_blob(c, -328, -160, 60, RED, 0.45 * a); c.drawCircle(-324, -160, 7, skia.Paint(AntiAlias=True, Color=col(RED, a)))
@@ -323,6 +328,12 @@ def bolt(c, x0, y0, x1, y1, grow, a, seed=3, color=YEL, w=11):
     stroke(c, b2, color, w * 0.5, a * 0.8 * seg(grow, 0.5, 1), glow=1.2, trim=(0, seg(grow, 0.45, 1)))
 
 def ground(c, t, speed=0.0, a=1.0):
+    ho = t * speed * 0.10                           # far hills: slowest layer
+    hp = skia.Path(); hp.moveTo(-80, G + 4)
+    for xx in range(-80, W + 121, 40):
+        hp.lineTo(xx, G - 150 - 70 * math.sin((xx + ho) * 0.006) - 40 * math.sin((xx + ho) * 0.017 + 1.3))
+    hp.lineTo(W + 120, G + 4); hp.close()
+    fill(c, hp, (27, 29, 37), a)
     off = (t * speed * 0.32) % 560                  # far telephone poles: slow parallax layer behind the car
     for i in range(-1, 4):
         xx = W + 300 - (i * 560 + off + (0 if speed else 180))
@@ -350,9 +361,121 @@ def check(c, x, y, r, k, a=1.0, w=12):
     stroke(c, line((x - r, y), (x - r * 0.25, y + r * 0.7), (x + r, y - r * 0.7)), GREEN, w, a, glow=1.3, trim=(0, k))
 
 
+# ------------------------------------------------------------------ SHOT: driver's point of view (the hook)
+def pov(c, t):
+    hit = t >= T_STRIKE
+    sh = 24 * max(0.0, 1 - (t - T_STRIKE) / 0.4) if hit else 2.0 * abs(math.sin(t * 13))
+    c.save(); c.translate(math.sin(t * 83) * sh, math.cos(t * 71) * sh)
+    vx, vy, yb = 540, 940, 1480
+    glow_blob(c, vx, vy, 760, (70, 84, 120), 0.40)
+    stroke(c, line((-60, vy), (W + 60, vy)), DIM, 3, 0.45, glow=0.2, core=False)
+    cone = skia.Path(); cone.moveTo(vx - 50, vy + 30); cone.lineTo(vx + 50, vy + 30); cone.lineTo(1010, yb); cone.lineTo(70, yb); cone.close()
+    c.drawPath(cone, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(
+        [(0, yb), (0, vy)], [col(YEL, 0.24), col(YEL, 0.0)]), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 26)))
+    for sg in (-1, 1):
+        stroke(c, line((vx + sg * 16, vy), (vx + sg * 820, yb)), DIM, 5, 0.75, glow=0.3, core=False)
+        for k in range(4):                                  # poles rushing past
+            p = ((k / 4 + t * 0.9) % 1.0); q = p ** 2.4
+            x = vx + sg * (70 + 760 * q); by = vy + (yb - vy) * q * 0.8
+            stroke(c, line((x, by), (x, by - 60 - 620 * q)), DIM, 2 + 7 * q, 0.6 * min(1, p * 4), glow=0.2, core=False)
+    for k in range(6):                                      # centre dashes rushing at the viewer
+        p = ((k / 6 + t * 1.8) % 1.0)
+        y0 = vy + (yb - vy) * p ** 2.3; y1 = vy + (yb - vy) * min(1.0, p + 0.06) ** 2.3
+        stroke(c, line((vx, y0), (vx, y1)), WHITE, 3 + 16 * p, 0.85 * min(1, p * 3), glow=0.4)
+    CLOUD_A[0] = 1.0
+    fl = max(0.0, 1 - abs(t - T_STRIKE) / 0.2)
+    cloud(c, 540, 790, t, s=1.0, flick=max(fl, 0.7 * (math.sin(t * 11) > 0.9)))
+    rain(c, t, 1.0, top=600)
+    if T_STRIKE - 0.18 <= t:
+        bolt(c, 530, 880, 545, 1380, eout(seg(t, T_STRIKE - 0.18, T_STRIKE)), 1 - seg(t, T_STRIKE + 0.2, T_STRIKE + 0.45),
+             seed=int(t * 15) % 3 + 2, w=20)
+    for px0 in (240, 660):                                  # wipers
+        ang = math.radians(-18 - 72 * (0.5 + 0.5 * math.sin(t * 7.5)))
+        stroke(c, line((px0, 1400), (px0 + 440 * math.cos(ang), 1400 + 440 * math.sin(ang))), WHITE, 7, 0.9, glow=0.4)
+    # cabin: everything outside the windshield is dark
+    win = skia.Path(); win.addRoundRect(skia.Rect.MakeLTRB(56, 452, 1024, 1404), 96, 96)
+    mask = skia.Path(); mask.addRect(skia.Rect.MakeLTRB(-80, -80, W + 80, H + 80)); mask.addPath(win)
+    mask.setFillType(skia.PathFillType.kEvenOdd)
+    fill(c, mask, (11, 12, 16), 1.0)
+    stroke(c, win, WHITE, 8, 1.0)
+    if hit:
+        stroke(c, win, CYAN, 13, 1 - seg(t, T_STRIKE + 0.1, POV_END + 0.3) * 0.3, glow=1.6, dash=(60, 80), phase=-t * 900)
+    # rear-view mirror: the only face we ever see is two dots
+    mr = skia.Path(); mr.addRoundRect(skia.Rect.MakeLTRB(392, 500, 688, 610), 30, 30)
+    fill(c, mr, (22, 24, 31), 1.0)
+    c.save(); c.clipPath(mr, True)
+    jit = (math.sin(t * 61) * 5) if hit else 0
+    c.drawCircle(540 + jit, 666, 110, skia.Paint(AntiAlias=True, Color=col(WHITE, 1)))
+    er = 9 + (7 * eout(seg(t, T_STRIKE, T_STRIKE + 0.1)) if hit else 0)
+    for ex in (-34, 34):
+        c.drawCircle(540 + ex + jit, 582, er, skia.Paint(AntiAlias=True, Color=skia.Color(24, 26, 32)))
+    c.restore()
+    stroke(c, mr, WHITE, 5, 1.0, glow=0.7)
+    stroke(c, line((540, 456), (540, 500)), WHITE, 5, 0.9, glow=0.4)
+    # dashboard, wheel, hands
+    db = skia.Path(); db.moveTo(-80, 1416); db.quadTo(540, 1330, W + 80, 1416); db.lineTo(W + 80, H + 80); db.lineTo(-80, H + 80); db.close()
+    fill(c, db, (15, 16, 21), 1.0)
+    dl = skia.Path(); dl.moveTo(-80, 1416); dl.quadTo(540, 1330, W + 80, 1416)
+    stroke(c, dl, WHITE, 6, 0.9, glow=0.6)
+    ga = skia.Path(); ga.addArc(skia.Rect.MakeLTRB(770, 1450, 950, 1630), 180, 180)
+    stroke(c, ga, CYAN, 5, 0.8, glow=0.9)
+    na = math.radians(200 + 60 * (1 - smooth(seg(t, T_STRIKE, POV_END))) + 8 * math.sin(t * 5))
+    stroke(c, line((860, 1540), (860 + 70 * math.cos(na), 1540 + 70 * math.sin(na))), RED, 5, 0.9, glow=0.9)
+    wc = (540, 1790)
+    stroke(c, circle(wc[0], wc[1], 330), WHITE, 16, 1.0, glow=0.7)
+    stroke(c, line((wc[0] - 320, wc[1] - 40), (wc[0] + 320, wc[1] - 40)), WHITE, 9, 0.5, glow=0.3)
+    tr = 7 if hit else 0
+    for deg in (-128, -52):
+        hx = wc[0] + 330 * math.cos(math.radians(deg)) + math.sin(t * 57 + deg) * tr
+        hy = wc[1] + 330 * math.sin(math.radians(deg)) + math.cos(t * 49 + deg) * tr
+        ap = line((hx, hy), (hx + (-90 if deg < -90 else 90), hy + 420))
+        c.drawPath(ap, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=78,
+                                  StrokeCap=skia.Paint.kRound_Cap, Color=col(WHITE, 1)))
+        c.drawCircle(hx, hy, 56, skia.Paint(AntiAlias=True, Color=col(WHITE, 1)))
+    c.restore()
+
+
+# ------------------------------------------------------------------ SHOT: the car head-on (the Faraday picture)
+def front_outline(x):
+    b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(x - 268, G - 232, x + 268, G - 50), 44, 44)
+    k = skia.Path(); k.moveTo(x - 226, G - 210); k.lineTo(x - 176, G - 372); k.quadTo(x - 168, G - 396, x - 140, G - 396)
+    k.lineTo(x + 140, G - 396); k.quadTo(x + 168, G - 396, x + 176, G - 372); k.lineTo(x + 226, G - 210); k.close()
+    return skia.Op(b, k, skia.kUnion_PathOp)
+
+def front_car(c, x, t, a=1.0, charge=0.0, safe=0.0, fear=0.0):
+    c.save(); c.translate(x, G); c.scale(1, 0.16); glow_blob(c, 0, 0, 520, WHITE, 0.2 * a); c.restore()
+    out = front_outline(x)
+    for sg in (-1, 1):                                       # tyres
+        ty = skia.Path(); ty.addRoundRect(skia.Rect.MakeLTRB(x + sg * 232 - 34, G - 92, x + sg * 232 + 34, G), 16, 16)
+        fill(c, ty, (14, 15, 20), a); stroke(c, ty, WHITE, 6, a)
+    fill(c, out, (13, 14, 19), a)
+    if safe > 0:
+        c.save(); c.clipPath(out, True); glow_blob(c, x, G - 250, 330, GREEN, 0.36 * safe * a); c.restore()
+    ws = skia.Path(); ws.moveTo(x - 196, G - 236); ws.lineTo(x - 156, G - 366); ws.lineTo(x + 156, G - 366); ws.lineTo(x + 196, G - 236); ws.close()
+    c.save(); c.clipPath(ws, True)
+    stroke(c, circle(x + 84, G - 226, 46), DIM, 5, 0.6 * a, glow=0.3)
+    character(c, x + 84, G - 126, 0.86, t, a, fear=fear, legs=False, blink_seed=0.4)
+    c.restore()
+    stroke(c, out, WHITE, 7, a); stroke(c, ws, WHITE, 4.5, 0.9 * a, glow=0.6)
+    stroke(c, line((x - 120, G - 120), (x + 120, G - 120)), WHITE, 4, 0.6 * a, glow=0.3)
+    stroke(c, line((x - 120, G - 98), (x + 120, G - 98)), WHITE, 4, 0.6 * a, glow=0.3)
+    for sg in (-1, 1):
+        glow_blob(c, x + sg * 200, G - 150, 150, YEL, 0.5 * a)
+        stroke(c, circle(x + sg * 200, G - 150, 30), YEL, 6, a, glow=1.2)
+        stroke(c, line((x + sg * 226, G - 250), (x + sg * 280, G - 262)), WHITE, 6, a, glow=0.5)   # mirrors
+    if charge > 0:
+        stroke(c, out, CYAN, 12, charge * a, glow=1.6, dash=(50, 64), phase=-t * 640)
+        stroke(c, out, CYAN, 6, 0.6 * charge * a, glow=1.0, dash=(14, 140), phase=t * 400)
+        for sg in (-1, 1):
+            for k in range(3):
+                ph = (t * 1.6 + k / 3) % 1.0; d = 40 + 240 * ph
+                stroke(c, line((x + sg * (232 + d), G + 6), (x + sg * (232 + d + 46), G + 6)), CYAN, 5, charge * (1 - ph) * a, glow=1.2)
+
+
 # ------------------------------------------------------------------ timeline
 T_STRIKE = 0.8
-A0, B0, C0, D0, E0, F0, END = 0.0, 4.4, 10.0, 17.0, 21.2, 31.0, 35.6
+POV_END = 1.2                 # the film opens on the driver's point of view; the bolt lands at T_STRIKE
+A0, B0, C0, D0, E0, F0, END = 0.0, 4.9, 10.5, 18.1, 22.3, 32.1, 36.7
 STEPS = [(E0 + 0.9, "اركن على جنب وشغّل الانتظار"), (E0 + 3.1, "اقفل كل الشبابيك"),
          (E0 + 5.3, "إيدك بعيد عن أي معدن"), (E0 + 7.5, "استنى ٣٠ دقيقة بعد آخر رعد")]
 
@@ -372,8 +495,8 @@ def frame(t):
     zoom = 1.0 + 0.02 * math.sin(t * 0.5); px, py = CX, G - 200
     HEAD = (CX + 48 * CS, G - 236 * CS)            # the occupant's head on screen
     if t < B0:
-        cu0, cu1 = T_STRIKE + 0.42, T_STRIKE + 1.55          # hard cut to his face right after the hit
-        if t < cu0:   zoom *= lerp(0.86, 0.93, seg(t, 0, cu0)); py = G - 330
+        cu0, cu1 = T_STRIKE + 1.25, T_STRIKE + 2.1          # hard cut to his face right after the hit
+        if t < cu0:   zoom *= lerp(0.88, 0.96, seg(t, POV_END, cu0)); py = G - 330
         elif t < cu1: zoom *= lerp(2.5, 2.9, seg(t, cu0, cu1)); px, py = HEAD[0] - 20, HEAD[1] - 20
         else:         zoom *= lerp(1.12, 1.0, eout(seg(t, cu1, cu1 + 0.5))) + 0.04 * seg(t, cu1, B0)
     elif t < C0:
@@ -384,7 +507,8 @@ def frame(t):
     elif t < D0:
         u = t - C0
         if u < 1.7: zoom *= lerp(0.84, 0.90, seg(u, 0, 1.7)); py = G - 340   # wide for the second strike
-        else:       zoom *= lerp(1.0, 1.24, smooth(seg(u, 1.7, 3.2))) + 0.04 * seg(u, 3.2, D0 - C0)
+        elif u < 4.9: zoom *= lerp(1.25, 1.42, seg(u, 1.7, 4.9)); py = G - 215     # head-on, slow push
+        else:       zoom *= lerp(1.12, 1.22, eout(seg(u, 4.9, 5.6))) + 0.03 * seg(u, 5.6, D0 - C0)
     elif t < E0:
         k = smooth(seg(t, D0, D0 + 0.5)) * (1 - smooth(seg(t, E0 - 0.5, E0)))
         zoom *= lerp(1.2, 1.75, k); px = lerp(CX, CX + 205 * CS, k); py = lerp(G - 200, G - 90, k)
@@ -395,7 +519,8 @@ def frame(t):
             zoom *= lerp(1.08, 1.45, k); px = lerp(CX, CX + 10, k); py = lerp(G - 200, G - 158, k)
         else: zoom *= 1.08 + 0.02 * seg(u, 0, 9)
     else:             zoom *= lerp(1.08, 0.98, smooth(seg(t, F0, F0 + 1.5)))
-    CLOUD_A[0] = 1 - smooth(seg(zoom, 1.3, 1.55))
+    CLOUD_A[0] = 1 - smooth(seg(zoom, 1.16, 1.36))
+    if t < POV_END: shake = 0
     c.save()
     c.translate(CX + math.sin(t * 83) * shake, (G - 200) + math.cos(t * 71) * shake)
     c.scale(zoom, zoom); c.translate(-px, -py)
@@ -403,16 +528,18 @@ def frame(t):
     storm = 1 - smooth(seg(t, F0 + 0.2, F0 + 1.8))
     carx = CX
 
-    # ---------- A: HOOK — driving in the storm, the bolt hits the car
-    if t < B0:
+    # ---------- A: HOOK — driver's point of view, then outside as the current wraps the car
+    if t < POV_END:
+        c.restore(); pov(c, t); c.save()
+    elif t < B0:
         v = 1 - smooth(seg(t, T_STRIKE + 0.5, B0 - 0.6))               # brakes after the hit
         dist = t if t < T_STRIKE + 0.5 else (T_STRIKE + 0.5) + (t - T_STRIKE - 0.5) * (0.5 + 0.5 * v)
         ground(c, dist, 900)
         cloud(c, CX - 30, 690, t, flick=max(flash, 0.6 * (math.sin(t * 9) > 0.93)))
         rain(c, t)
         hit = t >= T_STRIKE
-        ch = (1 - seg(t, T_STRIKE + 1.6, T_STRIKE + 2.6)) if hit else 0
-        car(c, carx, t, spin=dist * 14, charge=ch, fear=1.0 * (1 - seg(t, T_STRIKE, B0)) if hit else 0.0,
+        ch = (1 - seg(t, T_STRIKE + 2.4, T_STRIKE + 3.3)) if hit else 0
+        car(c, carx, t, spin=dist * 14, charge=ch, fear=1.0 * (1 - seg(t, T_STRIKE + 1.0, B0)) if hit else 0.0,
             duck=eout(seg(t, T_STRIKE, T_STRIKE + 0.12)) * (1 - smooth(seg(t, T_STRIKE + 0.3, T_STRIKE + 0.42))) if hit else 0,
             look=0.4, bounce=abs(math.sin(t * 13)) * 3 * v + (10 * max(0, 1 - (t - T_STRIKE) / 0.3) if hit else 0))
         if T_STRIKE - 0.16 <= t < T_STRIKE + 0.75:
@@ -449,8 +576,9 @@ def frame(t):
         if 0.72 <= u < 1.5:
             bolt(c, CX - 10, 772, carx - 30 * CS, G - 300 * CS, eout(seg(u, 0.72, 0.9)), 1 - seg(u, 1.1, 1.5), seed=4)
         ch = smooth(seg(u, 0.85, 1.2))
-        car(c, carx, t, charge=ch, safe=smooth(seg(u, 2.4, 3.4)), fear=0.25 * (1 - seg(u, 2.0, 3.5)), look=0.2)
-        k = smooth(seg(u, 3.6, 4.2))
+        if 1.7 <= u < 4.9: front_car(c, carx, t, charge=ch, safe=smooth(seg(u, 2.5, 3.4)), fear=0.25 * (1 - seg(u, 2.0, 3.5)))
+        else: car(c, carx, t, charge=ch, safe=float(u > 4.9), fear=0.25 * (u < 1.7), look=0.2)
+        k = smooth(seg(u, 5.3, 5.8))
         if k > 0:
             text(c, "أمان", carx + 52 * CS, G - 330 * CS - 78, 58, GREEN, k, 0.8 + 0.2 * back(k))
             stroke(c, line((carx + 52 * CS, G - 330 * CS - 44), (carx + 52 * CS, G - 292 * CS)), GREEN, 4, k, glow=1)
@@ -510,9 +638,9 @@ def frame(t):
     # ---------- captions (top) + data line (below the ground)
     Y2 = 1560
     if t < B0:
-        cu1 = T_STRIKE + 1.55
-        if t < T_STRIKE + 0.42: text(c, "صاعقة ضربت عربيتك", CX, 345, 104, WHITE, 1.0, 1.0 + 0.04 * back(seg(t, 0, 0.25)))
-        caption(c, "وانت جوّاها", t, T_STRIKE + 0.42, cu1 - 0.05, color=YEL, px=124)
+        cu1 = T_STRIKE + 2.1
+        if t < POV_END: text(c, "صاعقة ضربت عربيتك", CX, 345, 104, WHITE, 1.0, 1.0 + 0.04 * back(seg(t, 0, 0.25)))
+        caption(c, "وانت جوّاها", t, POV_END, cu1 - 0.05, color=YEL, px=124)
         caption(c, "تخرج ولا تفضل جوّه؟", t, cu1, B0 - 0.15, px=100)
         k = seg(t, cu1 + 0.1, cu1 + 1.0)
         if k > 0:
@@ -529,7 +657,7 @@ def frame(t):
     elif t < D0:
         caption(c, "خليك جوّه", t, C0 + 0.15, C0 + 2.3, color=GREEN, px=120)
         caption(c, "الكهربا بتلفّ على المعدن من برّه", t, C0 + 2.45, C0 + 4.7, px=84)
-        caption(c, "قفص فاراداي", t, C0 + 4.85, D0 - 0.15, color=CYAN, px=132)
+        caption(c, "قفص فاراداي", t, C0 + 4.95, D0 - 0.15, color=CYAN, px=132)
         a = smooth(seg(t, C0 + 5.2, C0 + 5.5)) * (1 - seg(t, D0 - 0.35, D0 - 0.15))
         text(c, "جوّه القفص الكهربا متوصلكش", CX, Y2, 58, WHITE, a, wt="Bold")
     elif t < E0:
@@ -646,7 +774,7 @@ if __name__ == "__main__":
     if cmd == "render": render(sys.argv[2])
     elif cmd == "frame": Image.fromarray(frame(float(sys.argv[2]))).save(sys.argv[3])
     elif cmd == "sheet":
-        ts = [0.0, 0.82, 1.6, 3.4, 7.0, 8.3, 10.95, 15.6, 18.9, 24.9, 27.2, 34.6]
+        ts = [0.0, 0.86, 1.6, 2.5, 3.9, 7.4, 8.8, 11.4, 13.6, 16.8, 28.3, 35.6]
         ims = [Image.fromarray(frame(x)).resize((360, 640)) for x in ts]
         sh = Image.new("RGB", (360 * 6, 640 * 2))
         for i, im in enumerate(ims): sh.paste(im, ((i % 6) * 360, (i // 6) * 640))
