@@ -41,9 +41,14 @@ def chunks():
                                               PIN=getattr(film, "COMMENT", film.TITLE), SHOTS=shots, TRANS=trans,
                                               SFX=sfx, SCREEN_TEXT=screen, FILM=n, CHAPTER=ch)
     try:                                               # cinematic line: sound-only chunks FS-F90nn (films/cine_voice.py)
-        from cine_voice import CINE
-        for k, c in sorted(CINE.items()):
-            code = f"FS-F90{k:02d}"
+        import cine_voice
+        CINE = cine_voice.CINE
+        # FS-F91nn = the same lines again for a GPU fast-lane run (cine_voice.GPU_COPY), so a slow CPU run of
+        # FS-F90nn and the GPU run never write the same files; whichever verifies first is used
+        todo = [(f"FS-F90{k:02d}", c) for k, c in sorted(CINE.items())] + \
+               [(f"FS-F91{k:02d}", CINE[k]) for k in getattr(cine_voice, "GPU_COPY", []) if k in CINE]
+        for code, c in todo:
+            k = int(code[-2:])
             _m, _c = music("Investigations")
             ep = dict(code=code, kind="سينما", title=c["title"], hook=c["title"], music=_m, credit=_c,
                       lines=lines(*[("P", t) for t in c["lines"]]))

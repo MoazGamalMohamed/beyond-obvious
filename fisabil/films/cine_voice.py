@@ -27,3 +27,6 @@ CINE = {
             "تابعنا… المرة الجاية: ليه البرق بيختار أطول حاجة؟",
         ]),
 }
+
+# episodes voiced a second time on the Kaggle GPU fast lane under the code FS-F91nn (see chunks.py)
+GPU_COPY = [1]

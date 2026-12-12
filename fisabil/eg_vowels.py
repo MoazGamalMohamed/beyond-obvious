@@ -342,7 +342,9 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
             # word-final vowels: Cairene fronting (-a ~ [e], -i ~ [e]) is fine, but a final -a heard as a clear [i]
             # (حتة -> حتي) or a final -i heard as [a] changes the word (Dec 7 re-listen) -> flagged
             add(wi, pos, f"{cls.strip('*')}->{heard[hj][1]}")
-    _context_rules(words_diac, target, heard, path, strict, construct, breaks, bad)
+    # context rules on EVERY word, whatever the strict set (Dec 12 fast lane): on moaz's own reading of 999 lines they
+    # are almost silent (article 0, construct 17 lines, ق 47), so a flag there is a real slip, unlike a "dropped" vowel
+    _context_rules(words_diac, target, heard, path, set(range(len(words_diac))), construct, breaks, bad)
     last = lastpos = None                                            # stray vowels INSIDE a strict word
     for k, (ti, hj) in enumerate(path):
         if ti is not None:

@@ -21,7 +21,9 @@ ERRORS = [
     ("2026-12-05", "Blanket MSA-to-Egyptian letter swaps (ق→ء, ذ→ز on every word) made new errors",
      "removed; only per-word spellings, ق kept where moaz said so (مستقيم, عميق)", "eg_lexicon, eg_vowels.QFREE"),
     ("2026-12-05", "آخرك said ʕal-oxrak (dropped / wrong vowel on an ordinary word)",
-     "every vowel of every word is strict: dropped, extra or unclear = new take", "FS_STRICT=all, eg_vowels"),
+     "every vowel of every word is strict: dropped, extra or unclear = new take (Dec 12: on the words moaz "
+     "corrected and the minimal pairs; on other words it ranks the takes, see the Dec 12 entry)",
+     "fisabil_tts.strict_set, eg_vowels"),
     ("2026-12-05", "Pauses inside a sentence (after بعد, inside لسه في السكة)",
      "mid-phrase silences cut; the shipped audio is audited for gaps", "fs_prosody.tighten, fs_pause_audit"),
     ("2026-12-06", "Words the voice cannot say in any spelling (هتضلم, عيّط, اتاوب, لحد...)",
@@ -363,4 +365,11 @@ ERRORS = [
      "«والخرافة دي جت من كلام… محدش فهمه صح.», «ده أنا بخاف من الحقنة!»", "films/FS_F03 (c4, c7)"),
     ("2026-12-10", "F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held", "comma for …; "
      "«وأول رائد فضاء صيني… ملقاش السور.»", "films/FS_F03 (c5, c6)"),
+    ("2026-12-12", "moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of "
+     "moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 "
+     "rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image)",
+     "FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal "
+     "pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every "
+     "word; the listeners run on the GPU and the CPU hears each kept take again",
+     "fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py"),
 ]

@@ -60,6 +60,7 @@ for i, (who, text, opts) in enumerate(EP["lines"]):
                      nbad=r["nbad"], bad=r["rep"], heard=r["heard"], phones=r["phones"], voice=spk,
                      tries=r["tries"], live=r.get("live"), lexsig=FT.lex_sig(text, spk), unheard=r["unheard"],
                      listener=r["listener"], heavy=r.get("heavy"), ident=r.get("ident"), lock=r.get("lock"),
+                     soft=r.get("soft") or [], strict=r.get("strict"),
                      **({"phones_dev": r["phones_dev"]} if r.get("phones_dev") else {}), **opts))
     json.dump(meta + [old[j] for j in sorted(old) if j > i], open(JS, "w"), ensure_ascii=False, indent=1)  # save as we go
 json.dump(meta, open(JS, "w"), ensure_ascii=False, indent=1)

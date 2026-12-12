@@ -244,7 +244,32 @@ PH_DEVICE = os.environ.get("FS_PHONEME_DEVICE", "cpu")   # phonemes heard on the
 LISTENER = LISTENER_MODEL if LISTENER_DEVICE == "cpu" else f"{LISTENER_MODEL}@{LISTENER_DEVICE}"
 
 
+class _TorchWhisper:
+    """the same Whisper model through torch (transformers) instead of CTranslate2. Dec 12: on Kaggle's CUDA 13 image
+    the ctranslate2 wheel wants CUDA 12 libraries ("libcublas.so.12 is not found"), so the Dec 7-8 GPU waves kept both
+    listeners on 4 CPU cores and a short still took an hour. Screening only: the CPU listener hears every kept take
+    again (fs_make rescore) before anything can pass the gate."""
+
+    def __init__(self, name, device):
+        import torch
+        from transformers import WhisperForConditionalGeneration, WhisperProcessor
+        rid = name if "/" in name else "openai/whisper-" + name
+        self.t, self.dev = torch, device
+        self.proc = WhisperProcessor.from_pretrained(rid)
+        self.model = WhisperForConditionalGeneration.from_pretrained(rid, torch_dtype=torch.float16).to(device).eval()
+
+    def transcribe(self, audio, language="ar", beam_size=5, **_kw):
+        import types
+        feats = self.proc(audio, sampling_rate=16000, return_tensors="pt").input_features
+        with self.t.inference_mode():
+            ids = self.model.generate(feats.to(self.dev, self.t.float16), language=language, task="transcribe",
+                                      num_beams=beam_size, max_new_tokens=224)
+        return [types.SimpleNamespace(text=self.proc.batch_decode(ids, skip_special_tokens=True)[0])], None
+
+
 def load_listener():
+    if LISTENER_DEVICE != "cpu" and os.environ.get("FS_LISTENER_IMPL", "ct2") == "torch":
+        return _TorchWhisper(LISTENER_MODEL, LISTENER_DEVICE)
     from faster_whisper import WhisperModel
     if LISTENER_DEVICE == "cpu":
         return WhisperModel(LISTENER_MODEL, device="cpu", compute_type="int8")
@@ -313,12 +338,31 @@ def hear(whisper, wav_path):
     return " ".join(x.text.strip() for x in segs)
 
 
+# FAST LANE (moaz, Dec 12: "this arabic part is taking forever ... make it more efficient, easy to produce").
+# Measured on moaz's OWN reading of 999 script lines (native/index.json, checker run with no waivers): with every word
+# strict ("all") the vowel checker flags 28% of his words and rejects 88% of his lines; with only his corrected words
+# and the minimal pairs strict ("moaz") it flags 6.9% of his words. A rule that a native fails nine lines in ten
+# cannot decide a take: under "all" a line needed 6.4 takes on average, 23% of lines failed all 36 takes on the GPU
+# waves (most on "dropped vowel" / "vowel swapped") and 129 rewords were committed in six days, while moaz still
+# heard mistakes afterwards. So from Dec 12 a dropped / extra / unclear short vowel BLOCKS a take only on a word moaz
+# corrected or a minimal pair (hard_set); on every other word it RANKS the passing takes (fewest such flags wins,
+# synth_best "soft"). Everything else blocks on every word as before: a word the listener does not hear, a clear
+# vowel swap, ال dropped, the construct -it, MSA ق, th/dh, heavy letters, t+ط, shadda and ج against moaz's reading,
+# the voice lock and the pauses. FS_STRICT=all brings the old gate back.
+STRICT_DEFAULT = "moaz"
+# words moaz reported by ear whose lexicon entry carries another source: strict as before (every vowel), so nothing
+# he already caught can come back through the fast lane. Add a word here (or give it source "moaz") on every report.
+MOAZ_HEARD = set("""قبل حباية واحدة تمانية بتطول تطلع هتطول وتطول القمر ناحية بسرعة الصاروخ البلحة الناشفة سرعة
+ضوافرك الشرق ست شهور بتتاوب آخر عدتني عديتني وعديتني نفسها""".split())
+
+
 def strict_set(toks):
     """words whose every vowel is checked hard (dropped / extra / unclear = error). Default ALL words: moaz's bar
     is zero harakat slips, and a slip on a non-flagged word (آخُرك) is exactly what got through in round 7."""
-    if os.environ.get("FS_STRICT", "all") == "all":
+    if os.environ.get("FS_STRICT", STRICT_DEFAULT) == "all":
         return set(range(len(toks)))
-    return {i for i, t in enumerate(toks) if bare(t) in AMBIG or LEX[lex_key(t)][2] == "moaz"}
+    return {i for i, t in enumerate(toks) if bare(t) in AMBIG or LEX[lex_key(t)][2] == "moaz"
+            or bare(t) in MOAZ_HEARD or lex_key(t) in MOAZ_HEARD}
 
 
 def hard_set(toks):
@@ -441,14 +485,22 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
     # first input form: tashkeel, except words the voice only says right from another spelling (FIRST_MODE)
     modes = {i: FIRST_MODE.get(lex_key(t), "diac") for i, t in enumerate(toks)}
     cand = []
+    import time as _time
+    every = set(range(len(toks)))
     for k in range(n):
         say = build_input(text, modes)
         p = f"{out}.c{k}.wav"
+        _t0 = _time.time()
         if ref:
             tts.synthesize(say, ref_audio=ref[0], ref_text=ref[1], output=p, params=params, normalize=False)
         else:
             tts.synthesize(say, speaker=speaker, output=p, params=params, normalize=False)
+        _t1 = _time.time()
         nbad, rep, ph = full_check(p, targets, strict, hard_set(toks), cons, breaks, speaker)
+        # soft flags: what the every-word vowel check would add on the words that are not strict (ranking only)
+        blocked = {wi for wi, _w, _y in rep}
+        soft = [(w, y) for wi, w, y in check_line(targets, ph, every, hard_set(toks), cons, breaks)[1]
+                if wi not in blocked] if strict != every else []
         h = hear(whisper, p); ws = wscore(text, h); uh = unheard(text, h)
         if uh:                                                 # a content word the careful listener did not hear
             ws = max(ws, wgood + 0.01)                         # can never pass, whatever the letter score says
@@ -456,9 +508,9 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
         # voice lock (moaz, Dec 9): among the takes that pass, keep the one closest to the LOCKED identity
         ident = VL.score(p, speaker) if nbad == 0 and ws <= wgood else -9.0
         cand.append(dict(path=p, nbad=nbad, rep=rep, ws=ws, heard=h, phones=ph, say=say, live=live, unheard=uh,
-                         ident=ident))
+                         ident=ident, soft=soft))
         log(f"     take {k + 1}: bad={nbad} {[(w, y) for _i, w, y in rep]} whisper={ws:.3f} unheard={uh} "
-            f"lively={live:.1f}")
+            f"lively={live:.1f} soft={len(soft)} | voice {_t1 - _t0:.1f}s checks {_time.time() - _t1:.1f}s")
         if sum(1 for c in cand if c["nbad"] == 0 and c["ws"] <= wgood) >= min_pass:
             break
         if nbad == 0 and ws <= wgood:
@@ -476,8 +528,10 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
                         modes[j] = "bare" if modes[j] == "diac" else "diac"
     # passing takes first; then the most surely-its-own-speaker take (identity margin in 0.05 steps), then the
     # liveliest of those (a lively take that drifts was the A02 «ست شهور ليل» failure, Dec 7)
+    # Dec 12: before those two, the take with the fewest soft vowel flags (the old every-word rule, now a ranking).
     cand.sort(key=lambda c: (c["nbad"], c["ws"] > wgood,
-                             (-round(c["ident"] / 0.05), -c["live"]) if c["ws"] <= wgood else (0, c["ws"])))
+                             (len(c["soft"]), -round(c["ident"] / 0.05), -c["live"]) if c["ws"] <= wgood
+                             else (0, 0, c["ws"])))
     best = cand[0]
     shutil.move(best["path"], out)
     for c in cand[1:]:
@@ -486,5 +540,6 @@ def synth_best(tts, whisper, text, speaker, params, out, n=8, wgood=0.20, log=pr
     return dict(path=out, nbad=best["nbad"], rep=best["rep"], score=round(best["ws"], 3), heard=best["heard"],
                 unheard=best["unheard"], listener=LISTENER, heavy=EMPH.VERSION,
                 phones=best["phones"], spoken=best["say"], tries=len(cand), live=round(best["live"], 1),
-                ident=round(best["ident"], 3), lock=VL.VERSION,
+                ident=round(best["ident"], 3), lock=VL.VERSION, soft=best["soft"],
+                strict=os.environ.get("FS_STRICT", STRICT_DEFAULT),
                 **({"phones_dev": PH_DEVICE} if PH_DEVICE != "cpu" else {}))
