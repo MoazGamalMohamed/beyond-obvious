@@ -73,12 +73,34 @@ def setup_preview(key, fast=True):
     S._TL = PreviewTL(S._EP, getattr(S._MOD, "TAIL", 1.4))
 
 
+def render_silent(out_mp4):
+    """a SILENT motion preview (synthetic timing) so the staging + animation can be judged before the voice exists.
+    Encodes the video directly and muxes a silent track (no loudnorm — it fails on pure silence)."""
+    import multiprocessing as mp, subprocess
+    fps = S._CFG["fps"]; n = int(S._TL.duration * fps); tmp_v = out_mp4 + ".v.mp4"
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
+                          "-s", f"{S.W}x{S.H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "slow",
+                          "-tune", "animation", "-crf", S._CFG["crf"], "-pix_fmt", "yuv420p",
+                          "-movflags", "+faststart", tmp_v], stdin=subprocess.PIPE)
+    with mp.get_context("fork").Pool(int(os.environ.get("WK", "4"))) as pool:
+        for fr in pool.imap(S._frame, range(n), chunksize=2):
+            p.stdin.write(fr)
+    p.stdin.close(); assert p.wait() == 0
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp_v, "-f", "lavfi",
+                    "-i", "anullsrc=r=48000:cl=stereo", "-c:v", "copy", "-c:a", "aac", "-b:a", "64k",
+                    "-shortest", "-movflags", "+faststart", out_mp4], check=True)
+    os.remove(tmp_v)
+    print(f"[silent preview] {S._TL.duration:.1f}s {n} frames -> {out_mp4}")
+
+
 def main():
     key, outdir = sys.argv[1], sys.argv[2]
     os.makedirs(outdir, exist_ok=True)
     setup_preview(key, fast=not os.environ.get("HQ"))
     S.frame_png(0.0, os.path.join(outdir, "cover.png"))
     S.sheet(os.path.join(outdir, "sheet.png"))
+    if os.environ.get("MP4"):
+        render_silent(os.path.join(outdir, key + "_silent.mp4"))
     print(f"[{key}] preview -> {outdir}  dur~{S._TL.duration:.1f}s  lines={len(S._TL.lines)}")
 
 
