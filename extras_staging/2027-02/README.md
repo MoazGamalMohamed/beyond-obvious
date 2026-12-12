@@ -9,15 +9,22 @@ file into the brand's video folder under its code, add the schedule entries from
 |---|---|---|---|---|---|
 | BO/ | ultra-short (6-7 s) | 8 | BO-E22..E29 | 17:00, Tue + Sat, Feb 2 - Feb 27 (no Fridays: BO film teaser) | BO/manifest_february.json |
 | IZ/ (IZ-U-*) | ultra-short (sung chorus, 4-7.5 s loop) | 8 | IZ-E31..E38 | 18:15, Thu + Sat, Feb 4 - Feb 27 (no Wednesdays: IZ long-form) | IZ/manifest_february.json |
+| WL/ | ultra-short (neon look, 6.5-7.5 s loop) + cover jpg | 8 | WL-E22..E29 | 18:00, Tue + Fri, Feb 2 - Feb 26 (no Sundays: WL long-form) | WL/manifest_february.json |
 
 Platforms for every entry: YouTube, Instagram, Facebook, TikTok, Threads. Not made for kids.
 
 New from February (moaz, Dec 8): a ~1.5 s follow nudge after the payoff, `first_comment` = a question (never a
 link), and the clean-audio mix checked by `audio_qa_micro.py` on every final file (`*.audioqa.json`, all pass).
 
-Still to come in this folder: 4 IZ Sunday motivational songs (Feb 7/14/21/28, 22:00Z). What If Lab February
-ultras wait for the reworked WL look/voice/music. Fi Sabil February ultras (FS-U09..U16) are voiced on the
-Fi Sabil branch and stay unpublished while FS is on hold.
+What If Lab February ultras are the first batch in the new neon look moaz approved on Dec 12 ("what if lab perfect"):
+faceless Watt on a midnight-blue stage, to-scale line art, Kokoro am_michael voice, a synthesised score (no stock music,
+so no music credit in the captions). Frame 0 is the cover; `*_cover.jpg` is that frame.
+
+Still to come in this folder: 4 IZ Sunday motivational songs (Feb 7/14/21/28, 22:00Z). Fi Sabil February ultras
+(FS-U09..U16) are voiced on the Fi Sabil branch and stay unpublished while FS is on hold.
 
 Rebuild: BO = `extras_engines/bo/bo_micro_20..23.py` and `bo_micro_25..28.py` (bo_nb.py + bo_micro_kit.py + bo_draw.py);
 IZ = `extras_engines/iz/iz_micro.py IZ/_source/<IZ0NN>` + the episode's `songs_idiomzoo_v2/<slug>.wav` as master.wav.
+WL = `extras_engines/wl_neon/ultras/wlu_02..09.py` (system python3 with skia-python + kokoro-onnx; Whisper word times in a
+faster-whisper venv; `MICRO_TESTS=extras_engines` for the audio gate): `voice`, then `sheet out.png` (look at it), then
+`render out.mp4`. Method and lessons: `extras_engines/wl_neon/WL_NEON_METHOD.md`.

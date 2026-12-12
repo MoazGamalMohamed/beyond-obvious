@@ -32,21 +32,46 @@ MEANING = cfg["meaning"]
 PHRASE = cfg["idiom"].upper()
 
 
+PHRASE_SIZE = 70
+MAX_PILL_W = 1080 - 110                         # pill incl. padding must clear both edges (rotated -0.03)
+
+
+def phrase_lines(ctx):
+    """One pill if it fits, else the most balanced two-line split; returns (lines, extra y)."""
+    one = f'"{PHRASE}"'
+    D.font(ctx, PHRASE_SIZE)
+    if D.text_w(ctx, one) + 36 <= MAX_PILL_W:
+        return [one], 0
+    words = PHRASE.split()
+    best = None
+    for k in range(1, len(words)):
+        a, b = '"' + " ".join(words[:k]), " ".join(words[k:]) + '"'
+        wmax = max(D.text_w(ctx, a), D.text_w(ctx, b))
+        if best is None or wmax < best[0]:
+            best = (wmax, [a, b])
+    assert best[0] + 36 <= MAX_PILL_W, f"phrase too long even on two lines: {PHRASE}"
+    return best[1], 44
+
+
 def micro_hud(ctx, t, vignette=True):
     tt = t - TA
     _izc = sys.modules.get("iz_pack_common")
     if _izc is not None and hasattr(_izc, "draw_fixed"):
         _izc.draw_fixed(ctx, t)
-    # top: the phrase, fully on screen at frame 0 (no pop-in), with the question under it
-    ctx.save(); ctx.translate(W / 2, 230); ctx.rotate(-0.03)
-    D.label(ctx, f'"{PHRASE}"', 0, 0, 70, INK, IZ.BELLY)
-    ctx.restore()
+    # top: the phrase, fully on screen at frame 0 (no pop-in), with the question under it.
+    # A phrase too wide for one pill (e.g. "BITE OFF MORE THAN YOU CAN CHEW") wraps onto two
+    # balanced lines and pushes the question / meaning down (Feb 2027 fix: it was cut at both edges).
+    lines, dy = phrase_lines(ctx)
+    for i, s in enumerate(lines):
+        ctx.save(); ctx.translate(W / 2, 230 - (len(lines) - 1) * 44 + i * 88); ctx.rotate(-0.03)
+        D.label(ctx, s, 0, 0, PHRASE_SIZE, INK, IZ.BELLY)
+        ctx.restore()
     kq = 1 - ease(prog(t, TM - 0.1, TM + 0.2))
     if kq > 0.03:
-        D.label(ctx, "WHAT DOES IT MEAN?", W / 2, 345, 46, WHITE, INK, alpha=kq)
+        D.label(ctx, "WHAT DOES IT MEAN?", W / 2, 345 + dy, 46, WHITE, INK, alpha=kq)
     km = ease_out_back(prog(t, TM + 0.05, TM + 0.4))
     if km > 0.03:
-        ctx.save(); ctx.translate(W / 2, 352); ctx.scale(km, km); ctx.rotate(0.02)
+        ctx.save(); ctx.translate(W / 2, 352 + dy); ctx.scale(km, km); ctx.rotate(0.02)
         D.label(ctx, "= " + MEANING.lower(), 0, 0, 56, INK, (1.0, 0.86, 0.25))
         ctx.restore()
     follow_chip(ctx, t)

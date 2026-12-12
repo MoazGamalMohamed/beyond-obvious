@@ -1,0 +1,75 @@
+# What If Lab neon method (locked Dec 12 2026)
+
+moaz on WL-N01 (gold cube), Dec 12 05:06Z: "what if lab perfect, keep it up and make sure all of this documented
+and we keep going up each time so we have the best quality virality possible."
+This is the bar for every new What If Lab short. The old POP look, the Chatterbox narrator and the Kevin MacLeod
+tracks are retired for new work (moaz, Dec 12 04:05Z: music annoying, voice wrong, video not attractive).
+Already built or published videos are not re-rendered.
+
+## Files
+- `wl_neon.py`  engine + the WL-N01 episode (scenes, score, render, contact sheet)
+- `neon.py`     shared neon primitives and the faceless character (from the Fi Sabil cinematic engine)
+- `wl_voice.py` narration (Kokoro), writes `vo/<voice>.wav` + `.json` (line spans)
+- needs: `pip install skia-python kokoro-onnx faster-whisper pyloudnorm librosa soundfile`,
+  `apt-get install libegl1 libgl1 libraqm0`, ffmpeg, Inter Display fonts
+
+## Build order (about 10 minutes per short on 4 CPU cores)
+1. Write the lines (see Script). `python wl_voice.py am_michael 1.14`.
+2. Word timings: faster-whisper large-v3-turbo with `word_timestamps=True` on a 16 kHz numpy array
+   -> `vo/<voice>.words.json`. Check the transcript reads back the script.
+3. Scenes read their cue times from the words (`wt("mountain")`), never from guessed seconds.
+4. `python wl_neon.py sheet out/sheet.png` and LOOK at it: no caption overlap, nothing off-frame, frame 0 complete.
+5. `python wl_neon.py render out/NAME.mp4` (60 fps, CRF 17).
+6. Audio gate must pass: `audio_qa_micro.py NAME.mp4 --lines NAME.lines.json` (in studio/micro_tests).
+   The render's limiter can leave the mix quiet: re-normalise the mix to -14 LUFS and remux if loudness fails.
+
+## Look
+- Midnight-blue gradient stage, drifting stars, soft vignette. Gold = the subject, cyan = the comparison,
+  red only for "wrong", white for the character and neutral lines.
+- Watt = the white faceless character (round head, two dot eyes, bell body) with a warm bulb halo, three light
+  rays and a small bolt on the chest. No face, no mouth.
+- Glowing neon line art only. No photos, no AI stills, no emoji props, no comic stickers.
+- One keyword caption at the top (Inter Display Black, two lines at y 300 and 428, second line coloured),
+  popping in on the spoken word. Small labels sit next to the object they name.
+- Brand tag "WHAT IF LAB" small at the top.
+
+## Motion and camera (what keeps people watching)
+- Something moves in every frame: dashes march, lights sweep, Watt breathes and looks.
+- A new camera angle every 2 to 4 seconds by HARD CUT (wide -> close-up -> macro), each with a 2-frame flash
+  and a small shake on impacts. WL-N01 has 11 angles in 30 s.
+- Frame 0 already shows the scene and the full hook caption (it is the cover).
+- Things are drawn TO SCALE when size is the point, with a person for reference and measured arrows.
+- The last second fades back to frame 0 so the short loops.
+
+## Script
+- Hook names one concrete, almost unbelievable fact in the first sentence; the size or number is held back.
+- Then: unusual number -> the wrong guesses -> "not even close" -> reveal with one to-scale picture -> why ->
+  one more surprising number -> follow nudge tied to a reason ("a new what if every day").
+- 70 to 85 words, 27 to 30 s. Every number checked against a primary source and noted in the file header.
+
+## Voice
+- Kokoro `am_michael`, speed 1.14 (about 165 wpm), lines joined with 0.22 to 0.38 s gaps. No time-stretching.
+- Beyond Obvious uses `am_puck` / `af_heart`; keep WL on its own voice.
+
+## Music and sound (all synthesised in `score()`, nothing licensed)
+- Soft pad chords + pizzicato eighth notes at 108 bpm, chord changes on scene changes, bright chord on the reveal.
+- Accents are tonal only: bells, plucks, short thumps at 118 Hz or higher, a pure rising tone into the reveal.
+  No white-noise whooshes, risers or drumrolls.
+- Voice on top: bed about 21 dB under the voice and ducked slowly under each line; accents about 13 dB under.
+- Final mix -14 LUFS, true peak under -1 dB.
+
+## Raising the bar each time
+After every short, write one line here: what was new, and what the numbers said once it is posted
+(retention at 3 s and at the end, replays, follows). Keep what works, drop what does not.
+- WL-N01 gold cube (Dec 12): first neon short. To try next: a second character for scale gags, a hand-drawn
+  "write-on" for numbers, per-word caption highlight, a stronger first-second motion (camera already moving).
+- February ultras WL-E22..E29 (Dec 12, files `ultras/wl_neon_kit.py` + `ultras/wlu_02..09.py`): the neon look in a
+  6-8 s loop. New: the claim sits on frame 0 (it is the cover) and the end fades back to it; one to-scale picture per
+  short (Moon as a tennis ball 7 m away, 2 m of DNA next to Watt, 499 gold dots + 1 cyan dot for the Sun's 99.8%);
+  live counters that run in real time (3.8 million new cells a second from frame 0). Sound fixes now in the kit:
+  bed high-passed at 125 Hz (an F-chord root read as rumble), bed 22.5 dB under the voice (21 sat on the gap limit),
+  and a gain + look-ahead limiter loop that lands every mix at -14 LUFS with true peak under -1 dB (one-shot
+  normalising landed 1-2 LU low because the limiter ate the peaks). Lessons: keep the payoff caption on a word
+  BEFORE the last word, or the FOLLOW pill covers it after 0.2 s; keep ultras at 13-16 words (Kokoro at 1.14 runs
+  190+ wpm on 18 words); grep the full WL caption list by meaning, not one keyword (two early picks repeated WL-136
+  and WL-E19). To try next: per-word caption highlight, a second character for scale gags.
