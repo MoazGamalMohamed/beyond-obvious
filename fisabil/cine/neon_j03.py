@@ -18,6 +18,18 @@ from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky
 from neon_j01 import arrow, ring, tx, wt, carat, phone
+from rig import figure, point, LEG, EAR
+
+PS = 0.9                                         # a person next to the car (car ~1.5 m tall)
+def man(c, x, t, a=1.0, y=None, s=PS, walk=0.0, **kw):
+    y = G if y is None else y
+    kw.setdefault("arm_len", 52)
+    feet = kw.pop("feet", (None, None))
+    if walk > 0:
+        ph = t * 7.0
+        feet = ((x + 22 * s * math.sin(ph) * walk, y - 10 * s * max(0, math.cos(ph)) * walk),
+                (x - 22 * s * math.sin(ph) * walk, y - 10 * s * max(0, -math.cos(ph)) * walk))
+    figure(c, (x, y - LEG * s), s, t, a, feet=feet, **kw)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRE = "FS-F9004"; SCRIPT = os.path.join(HERE, "films", "J03_power_line.md")
@@ -89,7 +101,7 @@ def legs_view(c, x, t, gap, a=1.0, live=0.0, s=1.6, cy=G):
 def hand_on_car(c, t, live=0.0, a=1.0):
     """The person outside: one hand on the car, feet on the ground; the current runs through the body."""
     x = CARX - 470
-    character(c, x, G, 1.0, t, a, look=0.9, fear=live, arm=(CARX - 330, G - 230))
+    man(c, x, t, a, facing=1, fear=live, tremble=0.8 * live, hands=((CARX - 340, G - 214), (CARX - 330, G - 230)))
     if live > 0:
         p = skia.Path(); p.moveTo(CARX - 330, G - 230); p.lineTo(x + 20, G - 150); p.lineTo(x, G - 6)
         stroke(c, p, YEL, 9, live * a, glow=1.5, dash=(28, 40), phase=-t * 520)
@@ -136,8 +148,11 @@ def shot(c, i, u, d, t):
         k = smooth(seg(u, 0.3, d - 0.2))
         cam(c, lerp(1.7, 1.9, seg(u, 0, d)), CARX - 120, G - 160, t=t)
         sky(c, t, 0.5); road(c, t); carat(c, CARX, G, t, occupant=False); pole_wire_front(c, t, 0.0)
-        x = CARX - 300 - 220 * k
-        character(c, x, G - 60 * (1 - k), 1.0, t, look=-0.8, arm=(CARX - 200, G - 200), walk=0.6 * k)
+        dp = skia.Path(); dp.moveTo(CARX + 170, G - 235); dp.lineTo(CARX + 330, G - 205); dp.lineTo(CARX + 330, G - 30); dp.lineTo(CARX + 170, G - 60); dp.close()
+        fill(c, dp, (22, 23, 30), 1.0); stroke(c, dp, WHITE, 6, 1.0, glow=0.5)        # the open driver's door
+        x = CARX + 60 - 30 * k                   # stepping out: one foot still on the sill, the other going down to the road
+        man(c, x, t, y=G - 40 * (1 - k), facing=-1, gaze=-0.4, feet=((x + 30, G - 50), (lerp(x - 10, x - 50, k), lerp(G - 50, G + 14, k))),
+            hands=(None, (CARX + 160, G - 236)))
     # ---------------- 3 the last step of your life
     elif i == 3:
         cam(c, lerp(2.4, 2.6, seg(u, 0, d)), CARX - 620, G - 120, t=t)
@@ -168,7 +183,7 @@ def shot(c, i, u, d, t):
         bx = skia.Path(); bx.addRoundRect(skia.Rect.MakeLTRB(560, 300, 1360, 820), 40, 40); stroke(c, bx, CYAN, 8, 1.0)
         stroke(c, bx, CYAN, 10, 1.0, glow=1.5, dash=(46, 62), phase=-t * 620)
         glow_blob(c, 960, 600, 330, GREEN, 0.25)
-        character(c, 960, 780, 1.25, t, look=0.0)
+        man(c, 960, t, y=780, s=1.1, facing=0)
         for xx, yy in ((720, 470), (1200, 470), (960, 360)): tx(c, "١٠٠٠", xx, yy, 84, YEL, seg(u, 0.4, 0.7), 1, maxw=300)
     elif i == 11:
         cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); sky(c, t, 0.0)
@@ -249,14 +264,15 @@ def shot(c, i, u, d, t):
         phone(c, CX, 560, 1.05, t, ringing=1.0); tx(c, "١٢٢", CX, 560, 110, WHITE, seg(u, 0.4, 0.6), 1, maxw=200)
     elif i == 27:
         wide(lerp(1.05, 0.95, seg(u, 0, d)), CX + 100, G - 280, fear=0.1, look=-0.9, hands=0.0)
-        for j, x0 in enumerate((CARX - 900, CARX + 1150)):
+        for j, x0 in enumerate((CARX - 820, CARX + 760)):
             k = smooth(seg(u, 0.3, d - 0.2)); sg = -1 if j == 0 else 1
-            character(c, x0 + sg * 140 * k, G, 0.8, t, look=-sg * 0.9, walk=t * 7 * (k < 1), blink_seed=j)
+            man(c, x0 + sg * 140 * k, t, s=PS * 0.85, facing=sg, gaze=sg, walk=1.0 * (k < 1), fear=0.3)
         tape(c, CARX - 1000, CARX - 400, G - 330, "١٠ متر", seg(u, 0.6, 0.9))
     elif i == 28:
         wide(lerp(1.4, 1.5, seg(u, 0, d)), CARX - 220, G - 230, fear=0.2, look=-0.9)
         k = smooth(seg(u, 0.1, 0.8))
-        character(c, CARX - 650 + 90 * k, G, 1.0, t, look=0.9, walk=t * 7 * (k < 1), arm=(CARX - 470 + 50 * k, G - 230))
+        x = CARX - 650 + 90 * k; rr = smooth(seg(u, 0.45, 0.8))
+        man(c, x, t, facing=1, walk=1.0 * (k < 1), hands=(None, (lerp(x + 30, CARX - 380, rr), lerp(G - 100, G - 220, rr))))
         xmark(c, CARX - 430, G - 300, 70, seg(u, 0.7, 1.0), 1.0, w=15)
     # ---------------- 29 what if the car catches fire   30 only then, get out
     elif i in (29, 30):
@@ -276,13 +292,15 @@ def shot(c, i, u, d, t):
         sky(c, t, 0.4); road(c, t); carat(c, CARX, G, t, occupant=False, charge=1.0); flame(c, CARX + 300, G - 180, 1.4, t)
         rings(c, CARX + 420, t, 0.6, n=6)
         if i == 34:
-            x = CARX - 420; character(c, x, G, 1.0, t, look=0.9, fear=1.0, arm=(CARX - 330, G - 230)); stroke(c, line((CARX - 330, G - 230), (x, G - 10)), YEL, 9, 1.0, glow=1.5, dash=(28, 40), phase=-t * 520)
-            xmark(c, x + 40, G - 170, 120, seg(u, 0.3, 0.6), 1.0, w=20)
+            x = CARX - 440; man(c, x, t, facing=1, fear=1.0, feet=((x - 30, G), (x + 30, G)), hands=(None, (CARX - 330, G - 230)))
+            stroke(c, line((CARX - 330, G - 230), (x, G - 10)), YEL, 9, 1.0, glow=1.5, dash=(28, 40), phase=-t * 520)
+            xmark(c, CARX - 330, G - 300, 60, seg(u, 0.3, 0.6), 1.0, w=14)
         else:
             x = lerp(CARX - 400, CARX - 640, k); y = G - 70 * (1 - k) - 230 * math.sin(k * math.pi) * (i == 32)
-            c.save(); c.translate(x, y); c.scale(1, 1)
-            character(c, 0, 0, 1.0, t, look=-0.6, squash=0.3 * (i == 33) * max(0, 1 - u / 0.4), arm=(-80, -250))
-            c.restore()
+            sq = 0.3 * (i == 33) * max(0, 1 - u / 0.4) + 0.25 * (i == 32) * (1 - seg(k, 0.0, 0.15))   # knees bend to jump / to land
+            hip = (x, y - LEG * PS * (1 - sq))
+            figure(c, hip, PS, t, 1.0, facing=-1, gaze=-1, fear=0.5, arm_len=46, feet=((x - 8, y), (x + 8, y)), knee=(1, 1),
+                   hands=(point(hip, PS, -1, 0, 30, -110), point(hip, PS, -1, 0, 36, -100)))
             stroke(c, line((x - 13, y - 4), (x + 13, y - 4)), GREEN, 6, 1.0, glow=1.3)
             if i == 33: stroke(c, circle(x, G - 4, 70 + 10 * math.sin(t * 8)), GREEN, 5, 1.0, glow=1.2)
     # ---------------- 35 then do not walk, do not run   36 shuffle, feet glued   37 tiny steps, out to 10 m
@@ -315,7 +333,7 @@ def shot(c, i, u, d, t):
         p = skia.Path(); p.moveTo(160, 220); p.cubicTo(700, 220, 520, 700, 1000, 700); p.cubicTo(1300, 700, 1300, 900, 1760, 900)
         stroke(c, p, DIM, 5, 0.6, glow=0.3, core=False); stroke(c, p, YEL, 9, 1.0, glow=1.5, dash=(30, 46), phase=-t * 500)
         stroke(c, line((120, 960), (1800, 960)), DIM, 4, 0.6, glow=0.2, core=False)
-        character(c, 1000, 960, 1.1, t, look=-0.5, fear=0.4 if i == 40 else 0.0)
+        man(c, 1000, t, y=960, s=1.25, facing=-1, gaze=-0.5, fear=0.4 if i == 40 else 0.0, tremble=0.0)
         if i == 41:
             q = skia.Path(); q.moveTo(1000, 700); q.lineTo(1000, 960); stroke(c, q, RED, 7, 1.0, glow=1.2)
             xmark(c, 1000, 820, 90, seg(u, 0.25, 0.55), 1.0, w=18)
