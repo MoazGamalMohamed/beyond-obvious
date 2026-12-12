@@ -134,6 +134,15 @@ def line_targets(text):
     return toks, tg, cons, breaks
 
 
+SAY_AS = {}
+try:
+    import json as _json
+    _p = os.path.join(os.environ.get("FS_NATIVE_PRIVATE", "/mnt/project-files/studio/fisabil_native_private/"), "say_as.json")
+    if os.path.exists(_p): SAY_AS = _json.load(open(_p, encoding="utf-8"))
+except Exception:
+    SAY_AS = {}
+
+
 def build_input(text, modes):
     """modes[i] in {'bare','diac'} per word index -> exact string the voice reads."""
     cons = line_targets(text)[2]
@@ -152,6 +161,8 @@ def build_input(text, modes):
         t = m.group(0); k = lex_key(t); diac = LEX[k][0]
         fix = EC.as_construct if i in cons else (lambda x: x)     # construct head: the taa is said (-it)
         mode = modes.get(i, "diac")
+        if k in SAY_AS and not mode.startswith("alt"):       # spelling learned from moaz's own rendering (fs_learn)
+            return SAY_AS[k] if not HAR.search(SAY_AS[k]) else fix(SAY_AS[k])
         if mode.startswith("alt") and alts(k):
             a = alts(k)[int(mode[3:]) % len(alts(k))]
             if not HAR.search(a):                            # plain spelling, as Egyptians write it: the voice's

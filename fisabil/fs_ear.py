@@ -150,7 +150,7 @@ class Ear:
         words = []
         for wi, w in enumerate(sw):
             ok = {k: per[k][wi][0] for k in per}
-            passed = ok.get("C", False) or (ok.get("W", False) and ok.get("E", False))
+            passed = sum(bool(v) for v in ok.values()) >= min(2, len(ok))   # 2 of 3 (Dec 12: «عربيتكك» passed on C alone)
             words.append(dict(w=w, ok=passed, by={k: (v, per[k][wi][1]) for k, v in ok.items()}))
         return dict(heard=heard, words=words, bad=[x["w"] for x in words if not x["ok"]])
 

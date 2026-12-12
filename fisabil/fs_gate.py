@@ -28,6 +28,7 @@ WORD_MAX = 0.8          # word distance to his nearest rendering that counts as 
 RARE = 0.04             # an outcome seen in fewer than 4% of his vowels of that kind and position
 HARAKAT = re.compile("[\u064b-\u0652]")
 QKEEP = {"قوة", "قوت", "طاقة", "قطب", "موسيقى", "قانون", "قرن", "قارة"}   # educated words whose q Egyptians keep
+QSAY = {"قوة", "قوت", "قوتك", "قوتهم"}   # words moaz says with a real q
 MIN_REF = 2             # a word needs this many of his renderings to be judged against them
 _V = lambda x: set(x) <= set("aiu")
 EMPH = set("صضطظقخغر"); PHAR = set("عح")
@@ -146,7 +147,11 @@ def sound_flags(words, syms, native):
         if b in EV.QREQ:
             if not heard_q and per[wi]: fl.append((wi, w, "qaf_soft", "q not heard where Egyptians keep it"))
             continue
-        if b in EV.QFREE or b.lstrip("وبلف").lstrip("ال") in QKEEP: continue
+        core = b.lstrip("وبلف").lstrip("ال")
+        if core in QSAY:                       # moaz keeps the q here (his own reading, Dec 12: il-quwwa)
+            if not heard_q and per[wi]: fl.append((wi, w, "qaf_soft", "q not heard where moaz keeps it"))
+            continue
+        if b in EV.QFREE or core in QKEEP: continue
         rs = native.bank.get(w, [])
         if rs and sum(1 for r in rs if any(x in ("q", "qq") for x in r)) * 2 >= len(rs): continue   # he keeps the q in most of his renderings
         if heard_q: fl.append((wi, w, "qaf_hard", f"hard q heard [{' '.join(per[wi])}]"))
@@ -232,3 +237,11 @@ def run_on_fix(wav, words, target=0.15, max_rate=1.6):
     if pos == 0: return [list(w) for w in words]
     add(a[pos:]); sf.write(wav, np.concatenate(out), sr)
     return words
+
+
+def ipa_q_flags(words, ipa):
+    """second listener for the hard q: the IPA recogniser hears [q] (بتغرق said with a formal q, missed by the first)"""
+    qw = [w for w in words if "ق" in HARAKAT.sub("", w)]
+    keep = [w for w in qw if HARAKAT.sub("", w) in EV.QFREE | EV.QREQ or HARAKAT.sub("", w).lstrip("وبلف").lstrip("ال") in QKEEP | QSAY]
+    if not qw or keep or "q" not in [x.strip("ː") for x in ipa.split()]: return []
+    return [(w, "qaf_hard", "hard q heard (IPA listener)") for w in qw]

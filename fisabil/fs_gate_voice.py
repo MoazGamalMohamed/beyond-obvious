@@ -27,7 +27,10 @@ for i in idx:
     for j,t in enumerate(toks):
         bw=FT.bare(t)
         if "ج" in bw and bw not in FT.AMBIG and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"   # same pull to the formal sound as ق
+        if "ق" in bw and bw.lstrip("وبلف").lstrip("ال") in fs_gate.QSAY: modes[j]="diac"; continue
         if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
+    for j,t in enumerate(toks):
+        if FT.lex_key(t) in FT.SAY_AS: modes[j]="diac"      # learned spelling wins over every default
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
     for k in range(K):
@@ -45,7 +48,7 @@ for i in idx:
         voice_bad=[y for _i,w,y in rep if w=="voice"]
         syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
         hes=fs_gate.run_on_flags(p,wv)
-        gfl=fs_gate.geem_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
+        gfl=fs_gate.geem_flags(tg,ph)+fs_gate.ipa_q_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
         r=ear.judge(p,text)
         same=[]
         if LREF and str(i) in LREF:          # moaz read THIS line: each word against his rendering in the same sentence
