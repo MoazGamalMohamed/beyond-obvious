@@ -31,7 +31,7 @@ def variants(key):
     return seen
 
 
-def learn(tts, S, NAT, spk, prm, line, key, extra=(), takes=2, tmp="/tmp/fs_learn", his_clip=None):
+def learn(tts, S, NAT, spk, prm, line, key, extra=(), takes=int(os.environ.get("FS_LEARN_TAKES", "2")), tmp="/tmp/fs_learn", his_clip=None):
     os.makedirs(tmp, exist_ok=True)
     toks, tg, cons, brk = FT.line_targets(line)
     wi = next(j for j, t in enumerate(toks) if FT.lex_key(t) == key); target = tg[wi]
@@ -69,6 +69,8 @@ if __name__ == "__main__":
         line, key, extra = job[:3]; clip = job[3] if len(job) > 3 else None
         print("WORD", key, "| moaz:", [" ".join(r) for r in NAT.bank.get(FT.line_targets(line)[1][[FT.lex_key(t) for t in FT.line_targets(line)[0]].index(key)], [])[:6]], flush=True)
         best, res = learn(tts, S, NAT, VOICE["P"], prm, line, key, extra, his_clip=clip)
+        if best and key in FT.FIRST_MODE:
+            print("SKIP", key, "- moaz already ruled on this word (FIRST_MODE)"); continue
         if best:
             table[key] = best[1]; json.dump(table, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
             print("BEST", key, "->", best[1], best[0], flush=True)

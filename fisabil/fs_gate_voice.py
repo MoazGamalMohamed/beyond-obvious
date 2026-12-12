@@ -30,7 +30,7 @@ for i in idx:
         if "ق" in bw and bw.lstrip("وبلف").lstrip("ال") in fs_gate.QSAY: modes[j]="diac"; continue
         if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
     for j,t in enumerate(toks):
-        if FT.lex_key(t) in FT.SAY_AS: modes[j]="diac"      # learned spelling wins over every default
+        if FT.lex_key(t) in FT.SAY_AS and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="diac"      # learned spelling wins over every default
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
     for k in range(K):
@@ -46,6 +46,7 @@ for i in idx:
         pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]
+        heavy_bad=[(w,y) for _i,w,y in rep if w!="voice" and any("said light" in r for r in y)]   # moaz Dec 7: water مَيَّة = HEAVY meem
         syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
         hes=fs_gate.run_on_flags(p,wv)
         gfl=fs_gate.geem_flags(tg,ph)+fs_gate.ipa_q_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
@@ -55,10 +56,10 @@ for i in idx:
             perV,_=fs_gate.split_words(tg,syms)
             same=[(tg[j],round(fs_gate.dist(fs_gate.vsig(perV[j]),fs_gate.vsig(h)),1)) for j,h in enumerate(LREF[str(i)]["he"]) if j<len(perV)]
             same=[x for x in same if x[1]>=1.0]
-        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+len(same)
-        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,hes=[h[2] for h in hes],
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+3*len(heavy_bad)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+len(same)
+        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,heavy_bad=[w for w,_ in heavy_bad],hes=[h[2] for h in hes],
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
-        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
+        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
         os.remove(raw)
         if score==0: break
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if x[1]>=1.3}

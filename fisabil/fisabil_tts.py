@@ -161,7 +161,7 @@ def build_input(text, modes):
         t = m.group(0); k = lex_key(t); diac = LEX[k][0]
         fix = EC.as_construct if i in cons else (lambda x: x)     # construct head: the taa is said (-it)
         mode = modes.get(i, "diac")
-        if k in SAY_AS and not mode.startswith("alt"):       # spelling learned from moaz's own rendering (fs_learn)
+        if k in SAY_AS and k not in FIRST_MODE and not mode.startswith("alt"):       # spelling learned from moaz's own rendering (fs_learn)
             return SAY_AS[k] if not HAR.search(SAY_AS[k]) else fix(SAY_AS[k])
         if mode.startswith("alt") and alts(k):
             a = alts(k)[int(mode[3:]) % len(alts(k))]
