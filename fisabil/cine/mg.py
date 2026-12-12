@@ -186,8 +186,8 @@ def out_rgb(base, cam=(0, 0)):
 
 
 # ============================================================ TENSION ARC
-STRIKE_SCENE = 2       # sc_strike is index 2
-STRIKE_LOCAL = 1.0     # the bolt lands 1.0 s into sc_strike
+STRIKE_SCENE = 3       # the interior "struck" face (sc_struck) is index 3
+STRIKE_LOCAL = 0.12    # the blinding flash on his face lands 0.12 s into sc_struck
 
 def sc_calm(t, dur):
     """Driver inside the car, worried; a storm closing in. Distant lightning flickers. Tension opens."""
@@ -210,21 +210,28 @@ def sc_scared(t, dur):
     return out_rgb(base, shake(int(3 * fl)))
 
 def sc_strike(t, dur):
-    """THE STRIKE: the bolt hits the car — white flash + hard shake. Peak tension."""
-    strike = STRIKE_LOCAL; flash = max(0.0, 1 - abs(t - strike) / 0.14)
-    base = still_cam("strike", t, dur, 1.2, 1.04, dx=0, settle=0.12)
+    """Exterior wide: the bolt tears down onto the car. Builds to the impact that cuts to his face."""
+    land = dur - 0.12                      # the bolt reaches the car just before we cut inside
+    base = still_cam("strike", t, dur, 1.12, 1.03, dx=0, settle=0.10)
     base = rain(base, t, 70)
-    if t >= strike - 0.03:
-        base = bolt(base, W // 2, int(H * 0.03), W // 2, int(H * 0.45), 5, clamp(1 - (t - strike) / 0.4), 13)
-    base = flashwin(base, flash)
-    # no caption — the strike speaks for itself
-    return out_rgb(base, shake(int(20 * flash + 2)))
+    if t >= land - 0.5:                    # the bolt descends over the last half-second
+        prog = clamp((t - (land - 0.5)) / 0.5)
+        y1 = int(H * (0.06 + 0.40 * prog))
+        base = bolt(base, int(W * 0.5), int(H * 0.02), int(W * 0.52), y1, 6, 0.5 + 0.5 * prog, 11)
+    base = flashwin(base, clamp((t - (land - 0.35)) / 0.35) * 0.85)   # glow swells into the cut
+    return out_rgb(base, shake(int(3 + 9 * clamp((t - (land - 0.4)) / 0.4))))
 
-def sc_brace(t, dur):
-    """He braces, lit by the strike (reuses the scared shot under a decaying flash). Held beat, no words."""
-    base = still_cam("scared", t, dur, 1.18, 1.10, dx=10)
-    base = flashwin(base, max(0.0, 0.9 - t / 0.9) + (abs(math.sin(t * 20)) > 0.9) * 0.15)
-    return out_rgb(base, shake(int(10 * max(0.0, 1 - t / 0.7))))
+def sc_struck(t, dur):
+    """INSIDE the car at the moment of impact: the man flinches, a blinding flash fills the cabin, hard shake.
+    Reuses the frightened in-car shot so the person reacting is on screen exactly as the bolt lands."""
+    base = still_cam("scared", t, dur, 1.26, 1.10, dx=8, settle=0.06)
+    base = rain(base, t, 55)
+    if t < 0.4:                            # the bolt rips across the windshield in front of him
+        base = bolt(base, int(W * 0.12), int(H * 0.30), int(W * 0.9), int(H * 0.26),
+                    6, clamp(1 - t / 0.4), 12)
+    flash = max(0.0, 1.0 - t / 0.55) + (abs(math.sin(t * 22)) > 0.9) * 0.18   # blinding, then decaying
+    base = flashwin(base, min(1.0, flash))
+    return out_rgb(base, shake(int(22 * clamp(1 - t / 0.6) + 2)))
 
 def sc_relief(t, dur):
     """He opens his eyes — unharmed. The turn is shown, not told."""
@@ -235,17 +242,17 @@ def sc_cage(t, dur):
     """THE WHY: the car's metal shell is a Faraday cage — charge races around the OUTSIDE. Serious, factual."""
     base = still_cam("cage", t, dur, 1.04, 1.15, dx=16, settle=0.05)
     fl = smooth(seg(t, 0.35, 1.1))
-    if fl > 0:   # a soft cyan charge glow + a few short arcs skating along the car's upper edge (lower third)
-        cy = int(H * 0.60); xs = int(W * 0.5)
+    if fl > 0:   # a cyan charge glow wrapping the metal shell + one bright arc skating across its upper edge
+        cy = int(H * 0.585); xs = int(W * 0.5)
         glo = layer(); dg = ImageDraw.Draw(glo)
-        dg.ellipse([xs - int(W * 0.4), cy - int(H * 0.09), xs + int(W * 0.4), cy + int(H * 0.12)],
-                   fill=(ELEC[0], ELEC[1], ELEC[2], int(60 * fl)))
-        base = Image.alpha_composite(base.convert("RGBA"), glo.filter(ImageFilter.GaussianBlur(40)))
-        rng = np.random.default_rng(int(t * FPS) % 7)
-        for a in range(3):
-            x0 = xs + rng.uniform(-W * 0.33, -W * 0.05); x1 = xs + rng.uniform(W * 0.05, W * 0.33)
-            yy = cy + rng.uniform(-H * 0.02, H * 0.03)
-            base = bolt(base, int(x0), int(yy), int(x1), int(yy + rng.uniform(-20, 20)), 11 + a * 7, fl * 0.75, 5)
+        dg.ellipse([xs - int(W * 0.42), cy - int(H * 0.085), xs + int(W * 0.42), cy + int(H * 0.11)],
+                   fill=(ELEC[0], ELEC[1], ELEC[2], int(78 * fl)))
+        base = Image.alpha_composite(base.convert("RGBA"), glo.filter(ImageFilter.GaussianBlur(46)))
+        sweep = (t * 0.9) % 1.0            # a single bright arc travels left->right along the shell
+        cx = int(W * (0.16 + 0.68 * sweep)); span = int(W * 0.16)
+        yy = cy - int(H * 0.012 * math.sin(sweep * math.pi))
+        base = bolt(base, cx - span, yy + 6, cx + span, yy - 6, 9, fl * 0.9, 6)
+        base = bolt(base, cx - span // 2, yy, cx + span, yy + 8, 5, fl * 0.55, 5)
     base = scrim(base, 0.0, 0.2, 150, invert=True)
     base = scrim(base, 0.58, 1.0, 216)
     base = kinetic(base, "جسم العربية المعدني بيمرّر الشحنة على السطح برّه", int(H * 0.72), t, 0.4, 50, hold=99)
@@ -285,8 +292,8 @@ def sc_outro(t, dur):
     return out_rgb(base)
 
 
-SCENES = [(sc_calm, 3.2), (sc_scared, 2.4), (sc_strike, 3.2), (sc_brace, 1.8),
-          (sc_relief, 2.7), (sc_cage, 4.3), (sc_right, 4.4), (sc_outro, 3.4)]
+SCENES = [(sc_calm, 3.0), (sc_scared, 2.2), (sc_strike, 1.7), (sc_struck, 2.4),
+          (sc_relief, 2.6), (sc_cage, 4.3), (sc_right, 4.4), (sc_outro, 3.4)]
 CF = 6
 
 GRADE = ("[0:v]tmix=frames=2,eq=contrast=1.05:saturation=1.06,unsharp=5:5:0.4,format=gbrp,split[a][b];"
