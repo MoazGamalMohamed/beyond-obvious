@@ -147,7 +147,8 @@ def sound_flags(words, syms, native):
             if not heard_q and per[wi]: fl.append((wi, w, "qaf_soft", "q not heard where Egyptians keep it"))
             continue
         if b in EV.QFREE or b.lstrip("وبلف").lstrip("ال") in QKEEP: continue
-        if any(x in ("q", "qq") for r in native.bank.get(w, []) for x in r): continue
+        rs = native.bank.get(w, [])
+        if rs and sum(1 for r in rs if any(x in ("q", "qq") for x in r)) * 2 >= len(rs): continue   # he keeps the q in most of his renderings
         if heard_q: fl.append((wi, w, "qaf_hard", f"hard q heard [{' '.join(per[wi])}]"))
     ref = {}
     for wi, w in enumerate(words):

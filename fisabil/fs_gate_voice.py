@@ -9,6 +9,7 @@ code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=
 EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
 tts=VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
 ear=fs_ear.Ear(); S=fs_sound.Sound(); NAT=fs_gate.Native()
+LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
 HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft")
 PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
 def word_times(p,text):
@@ -41,10 +42,15 @@ for i in idx:
         voice_bad=[y for _i,w,y in rep if w=="voice"]
         syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
         r=ear.judge(p,text)
-        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+2*len(pz)+5*bool(voice_bad)
-        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,
+        same=[]
+        if LREF and str(i) in LREF:          # moaz read THIS line: each word against his rendering in the same sentence
+            perV,_=fs_gate.split_words(tg,syms)
+            same=[(tg[j],round(fs_gate.dist(fs_gate.vsig(perV[j]),fs_gate.vsig(h)),1)) for j,h in enumerate(LREF[str(i)]["he"]) if j<len(perV)]
+            same=[x for x in same if x[1]>=1.0]
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+2*len(pz)+5*bool(voice_bad)+len(same)
+        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),words=wv,say=say))
-        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'}",flush=True)
+        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} same={same}",flush=True)
         os.remove(raw)
         if score==0: break
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}
