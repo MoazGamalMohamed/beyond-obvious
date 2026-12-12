@@ -33,7 +33,21 @@ from voicetut_tts import VoiceTutTTS, GenerationParams
 import fs_prosody as PR
 print(f"loading VoiceTut + Whisper {FT.LISTENER} + phoneme model...", flush=True)
 DEVICE = os.environ.get("FS_DEVICE", "cpu")             # "cuda" on the free Kaggle GPU: same model, same float32 math
-tts = VoiceTutTTS.from_pretrained(device=DEVICE, dtype="float32", language="arz")
+# Dec 12 (moaz: "voice rendering taking forever"): on a CPU with AMX bf16 units the voice runs in bfloat16, same
+# 32 steps: 22 s a take instead of 50 s (measured on this container, same checks, same pass rate on a small test).
+# Elsewhere (GPU, or a CPU without AMX where bf16 is slower) it stays float32. FS_VOICE_DTYPE overrides.
+def _voice_dtype():
+    if os.environ.get("FS_VOICE_DTYPE"):
+        return os.environ["FS_VOICE_DTYPE"]
+    try:
+        amx = "amx_bf16" in open("/proc/cpuinfo").read()
+    except OSError:
+        amx = False
+    return "bfloat16" if DEVICE == "cpu" and amx else "float32"
+
+
+tts = VoiceTutTTS.from_pretrained(device=DEVICE, dtype=_voice_dtype(), language="arz")
+print("voice dtype", _voice_dtype(), "on", DEVICE, flush=True)
 wm = FT.load_listener()                                  # the careful listener (large-v3-turbo)
 params = GenerationParams(num_step=32, guidance_scale=2.2, speed=1.0)
 

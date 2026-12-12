@@ -165,6 +165,7 @@ def heard_classes(phones):
     return out
 
 
+HEAVY = set("صضطظ")
 VCOST = {  # (target, heard) -> cost ; target A* = fatha next to an emphatic/uvular (backed in Egyptian)
     ("A", "A"): 0, ("A", "E"): .2, ("A", "e"): .5, ("A", "O"): .9, ("A", "U"): .9, ("A", "I"): .9,
     ("A*", "A"): 0, ("A*", "E"): .2, ("A*", "e"): .5, ("A*", "O"): .3, ("A*", "U"): .9, ("A*", "I"): .9,
@@ -338,12 +339,17 @@ def check_line(words_diac, phones, strict=(), hard=None, construct=None, breaks=
             add(wi, pos, "-ik heard as -ak (gender)")
         elif heard[hj][0] == "V" and _sub(("V", cls), heard[hj]) >= 0.8 and not (pos == L - 1 and cls.startswith("A") and heard[hj][1] in ("e", "E")) \
                 and not (pos == L - 1 and cls.startswith("I") and heard[hj][1] in ("E", "e")) \
-                and not (pos == L - 1 and cls.startswith("A") and wi in construct and heard[hj][1] in ("I", "e", "E")):
+                and not (pos == L - 1 and cls.startswith("A") and wi in construct and heard[hj][1] in ("I", "e", "E")) \
+                and not (wi not in strict and cls[0] in "IA" and heard[hj][1] in ("U", "O") and HEAVY & set(words_diac[wi])):
+            # Dec 12: a kasra/fatha heard backed ([u]/[o]) in a word with a heavy letter is emphasis spreading, the normal
+            # Egyptian sound: on moaz's own reading this flag fires 1.7x more often in such words (38 of the 53 swaps there
+            # are exactly this), so outside his own words it only ranks takes (the every-word pass still reports it)
             # word-final vowels: Cairene fronting (-a ~ [e], -i ~ [e]) is fine, but a final -a heard as a clear [i]
             # (حتة -> حتي) or a final -i heard as [a] changes the word (Dec 7 re-listen) -> flagged
             add(wi, pos, f"{cls.strip('*')}->{heard[hj][1]}")
     # context rules on EVERY word, whatever the strict set (Dec 12 fast lane): on moaz's own reading of 999 lines they
-    # are almost silent (article 0, construct 17 lines, ق 47), so a flag there is a real slip, unlike a "dropped" vowel
+    # are much quieter than the vowel rule (article 170 flags, ق 47, construct 17 lines, against 28% of all words for the
+    # vowel rule), so a flag there is far more often a real slip than a "dropped" vowel is
     _context_rules(words_diac, target, heard, path, set(range(len(words_diac))), construct, breaks, bad)
     last = lastpos = None                                            # stray vowels INSIDE a strict word
     for k, (ti, hj) in enumerate(path):
