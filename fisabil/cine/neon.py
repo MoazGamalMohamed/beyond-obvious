@@ -289,7 +289,9 @@ def cloud_path(x, y, s=1.0):
     q = skia.Path(); q.addRoundRect(skia.Rect.MakeLTRB(x - 205 * s, y + 10 * s, x + 228 * s, y + 80 * s), 36 * s, 36 * s)
     return skia.Op(p, q, skia.kUnion_PathOp)
 
+CLOUD_A = [1.0]
 def cloud(c, x, y, t, a=1.0, s=1.0, flick=0.0):
+    a *= CLOUD_A[0]
     p = cloud_path(x, y + math.sin(t * 0.9) * 6, s)
     fill(c, p, (34, 37, 46), a)
     if flick > 0: fill(c, p, YEL, 0.35 * flick * a, blur=30)
@@ -321,6 +323,16 @@ def bolt(c, x0, y0, x1, y1, grow, a, seed=3, color=YEL, w=11):
     stroke(c, b2, color, w * 0.5, a * 0.8 * seg(grow, 0.5, 1), glow=1.2, trim=(0, seg(grow, 0.45, 1)))
 
 def ground(c, t, speed=0.0, a=1.0):
+    off = (t * speed * 0.32) % 560                  # far telephone poles: slow parallax layer behind the car
+    for i in range(-1, 4):
+        xx = W + 300 - (i * 560 + off + (0 if speed else 180))
+        stroke(c, line((xx, G + 4), (xx, G - 430)), DIM, 4, 0.22 * a, glow=0.15, core=False)
+        stroke(c, line((xx - 46, G - 392), (xx + 46, G - 392)), DIM, 4, 0.22 * a, glow=0.15, core=False)
+    wr = skia.Path(); wr.moveTo(-60, G - 380)
+    for i in range(-1, 4):
+        xx = W + 300 - (i * 560 + off + (0 if speed else 180))
+        wr.moveTo(xx, G - 392); wr.quadTo(xx - 280, G - 330, xx - 560, G - 392)
+    stroke(c, wr, DIM, 2, 0.16 * a, glow=0, core=False)
     stroke(c, line((-40, G + 6), (W + 40, G + 6)), DIM, 3, 0.55 * a, glow=0.3, core=False)
     if speed:                                   # road dashes sliding under the car
         off = (t * speed) % 240
@@ -339,7 +351,7 @@ def check(c, x, y, r, k, a=1.0, w=12):
 
 
 # ------------------------------------------------------------------ timeline
-T_STRIKE = 1.35
+T_STRIKE = 0.8
 A0, B0, C0, D0, E0, F0, END = 0.0, 4.4, 10.0, 17.0, 21.2, 31.0, 35.6
 STEPS = [(E0 + 0.9, "اركن على جنب وشغّل الانتظار"), (E0 + 3.1, "اقفل كل الشبابيك"),
          (E0 + 5.3, "إيدك بعيد عن أي معدن"), (E0 + 7.5, "استنى ٣٠ دقيقة بعد آخر رعد")]
@@ -358,14 +370,32 @@ def frame(t):
 
     # camera: slow breathing push + scene-specific framing, so the frame is never still
     zoom = 1.0 + 0.02 * math.sin(t * 0.5); px, py = CX, G - 200
-    if t < B0:    zoom *= lerp(1.10, 1.0, eout(seg(t, 0, 1.2))) + 0.05 * smooth(seg(t, T_STRIKE, B0))
-    elif t < C0:  zoom *= 1.05 + 0.05 * smooth(seg(t, B0, C0))
-    elif t < D0:  zoom *= lerp(1.10, 1.22, smooth(seg(t, C0, C0 + 1.2))) + 0.04 * seg(t, C0, D0)
+    HEAD = (CX + 48 * CS, G - 236 * CS)            # the occupant's head on screen
+    if t < B0:
+        cu0, cu1 = T_STRIKE + 0.42, T_STRIKE + 1.55          # hard cut to his face right after the hit
+        if t < cu0:   zoom *= lerp(0.86, 0.93, seg(t, 0, cu0)); py = G - 330
+        elif t < cu1: zoom *= lerp(2.5, 2.9, seg(t, cu0, cu1)); px, py = HEAD[0] - 20, HEAD[1] - 20
+        else:         zoom *= lerp(1.12, 1.0, eout(seg(t, cu1, cu1 + 0.5))) + 0.04 * seg(t, cu1, B0)
+    elif t < C0:
+        u = t - B0
+        if 1.9 <= u < 3.35:                                   # close on the hand reaching for the metal
+            zoom *= lerp(1.9, 2.3, seg(u, 1.9, 3.35)); px = CX - 150 * CS + 30; py = G - 240 * CS
+        else: zoom *= (1.04 + 0.04 * seg(u, 0, 1.9)) if u < 1.9 else lerp(1.16, 1.06, eout(seg(u, 3.35, 3.8)))
+    elif t < D0:
+        u = t - C0
+        if u < 1.7: zoom *= lerp(0.84, 0.90, seg(u, 0, 1.7)); py = G - 340   # wide for the second strike
+        else:       zoom *= lerp(1.0, 1.24, smooth(seg(u, 1.7, 3.2))) + 0.04 * seg(u, 3.2, D0 - C0)
     elif t < E0:
-        k = smooth(seg(t, D0, D0 + 0.7)) * (1 - smooth(seg(t, E0 - 0.6, E0)))
+        k = smooth(seg(t, D0, D0 + 0.5)) * (1 - smooth(seg(t, E0 - 0.5, E0)))
         zoom *= lerp(1.2, 1.75, k); px = lerp(CX, CX + 205 * CS, k); py = lerp(G - 200, G - 90, k)
-    elif t < F0:  zoom *= 1.08 + 0.03 * seg(t, E0, F0)
-    else:         zoom *= lerp(1.08, 0.98, smooth(seg(t, F0, F0 + 1.5)))
+    elif t < F0:
+        u = t - E0; s3 = STEPS[2][0] - E0; s2 = STEPS[1][0] - E0
+        if s2 <= u < s2 + 2.2 or s3 <= u < s3 + 2.2:          # punch in on the cabin for windows + hands
+            k = smooth(seg(u, s2, s2 + 0.35)) * (1 - smooth(seg(u, s3 + 1.85, s3 + 2.2)))
+            zoom *= lerp(1.08, 1.45, k); px = lerp(CX, CX + 10, k); py = lerp(G - 200, G - 158, k)
+        else: zoom *= 1.08 + 0.02 * seg(u, 0, 9)
+    else:             zoom *= lerp(1.08, 0.98, smooth(seg(t, F0, F0 + 1.5)))
+    CLOUD_A[0] = 1 - smooth(seg(zoom, 1.3, 1.55))
     c.save()
     c.translate(CX + math.sin(t * 83) * shake, (G - 200) + math.cos(t * 71) * shake)
     c.scale(zoom, zoom); c.translate(-px, -py)
@@ -383,7 +413,7 @@ def frame(t):
         hit = t >= T_STRIKE
         ch = (1 - seg(t, T_STRIKE + 1.6, T_STRIKE + 2.6)) if hit else 0
         car(c, carx, t, spin=dist * 14, charge=ch, fear=1.0 * (1 - seg(t, T_STRIKE, B0)) if hit else 0.0,
-            duck=eout(seg(t, T_STRIKE, T_STRIKE + 0.12)) * (1 - smooth(seg(t, T_STRIKE + 1.2, B0))) if hit else 0,
+            duck=eout(seg(t, T_STRIKE, T_STRIKE + 0.12)) * (1 - smooth(seg(t, T_STRIKE + 0.3, T_STRIKE + 0.42))) if hit else 0,
             look=0.4, bounce=abs(math.sin(t * 13)) * 3 * v + (10 * max(0, 1 - (t - T_STRIKE) / 0.3) if hit else 0))
         if T_STRIKE - 0.16 <= t < T_STRIKE + 0.75:
             bolt(c, CX - 10, 772, carx - 30 * CS, G - 300 * CS, eout(seg(t, T_STRIKE - 0.16, T_STRIKE)),
@@ -480,17 +510,19 @@ def frame(t):
     # ---------- captions (top) + data line (below the ground)
     Y2 = 1560
     if t < B0:
-        caption(c, "صاعقة ضربت عربيتك", t, 0.12, T_STRIKE - 0.05)
-        caption(c, "وانت جوّاها", t, T_STRIKE + 0.25, B0 - 0.15, color=YEL, px=120)
-        k = seg(t, T_STRIKE + 0.5, T_STRIKE + 1.5)
+        cu1 = T_STRIKE + 1.55
+        if t < T_STRIKE + 0.42: text(c, "صاعقة ضربت عربيتك", CX, 345, 104, WHITE, 1.0, 1.0 + 0.04 * back(seg(t, 0, 0.25)))
+        caption(c, "وانت جوّاها", t, T_STRIKE + 0.42, cu1 - 0.05, color=YEL, px=124)
+        caption(c, "تخرج ولا تفضل جوّه؟", t, cu1, B0 - 0.15, px=100)
+        k = seg(t, cu1 + 0.1, cu1 + 1.0)
         if k > 0:
-            a = smooth(seg(t, T_STRIKE + 0.5, T_STRIKE + 0.7)) * (1 - seg(t, B0 - 0.3, B0 - 0.1))
+            a = smooth(seg(t, cu1 + 0.1, cu1 + 0.3)) * (1 - seg(t, B0 - 0.3, B0 - 0.1))
             text(c, ar_num(round(300 * eout(k) / 10) * 10) + " مليون فولت", CX, Y2, 96, YEL, a, 0.9 + 0.1 * back(k))
-            text(c, "أسخن من سطح الشمس ٥ مرات", CX, Y2 + 120, 50, WHITE, a * seg(t, T_STRIKE + 1.4, T_STRIKE + 1.7), wt="Bold")
+            text(c, "أسخن من سطح الشمس ٥ مرات", CX, Y2 + 120, 50, WHITE, a * seg(t, cu1 + 1.0, cu1 + 1.3), wt="Bold")
     elif t < C0:
         caption(c, "غريزتك بتقول: اخرج", t, B0 + 0.15, B0 + 3.25)
         caption(c, "دي الغلطة القاتلة", t, B0 + 3.45, C0 - 0.15, color=RED, px=112)
-        a0 = smooth(seg(t, B0 + 1.2, B0 + 1.5)) * (1 - seg(t, B0 + 3.2, B0 + 3.4))
+        a0 = smooth(seg(t, B0 + 0.5, B0 + 0.8)) * (1 - seg(t, B0 + 1.75, B0 + 1.9))
         text(c, "تفتح الباب وتجري بعيد عن العربية", CX, Y2, 54, WHITE, a0, wt="Bold")
         a = smooth(seg(t, B0 + 3.9, B0 + 4.2)) * (1 - seg(t, C0 - 0.35, C0 - 0.15))
         text(c, "معدن العربية + الأرض = الكهربا تعدّي فيك", CX, Y2, 54, WHITE, a, wt="Bold")
@@ -517,14 +549,14 @@ def frame(t):
             check(c, W - 96, yy, 22, seg(t, ts + 0.15, ts + 0.5), a)
     else:
         caption(c, "فيزياء الخطر", t, F0 + 0.5, END, color=YEL, px=128, y=400)
-        text(c, "معلومة ممكن تنقذ حياتك", CX, 530, 58, WHITE, smooth(seg(t, F0 + 1.1, F0 + 1.5)), wt="Bold")
+        text(c, "تابعنا — خطر جديد كل أسبوع", CX, 530, 58, WHITE, smooth(seg(t, F0 + 1.1, F0 + 1.5)), wt="Bold")
         text(c, "المرة الجاية: ليه الصاعقة بتختار أطول حاجة؟", CX, Y2, 50, CYAN,
              smooth(seg(t, F0 + 2.6, F0 + 3.0)), wt="Bold")
 
     # vignette + fade in/out
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(
         (CX, H / 2), 1250, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 150)])))
-    fade = 1 - seg(t, 0, 0.12) + seg(t, END - 0.5, END)
+    fade = seg(t, END - 0.5, END)
     if fade > 0: c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, int(255 * clamp(fade)))))
     return surf.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
 
@@ -614,7 +646,7 @@ if __name__ == "__main__":
     if cmd == "render": render(sys.argv[2])
     elif cmd == "frame": Image.fromarray(frame(float(sys.argv[2]))).save(sys.argv[3])
     elif cmd == "sheet":
-        ts = [0.9, 1.37, 2.6, 5.6, 8.3, 11.6, 15.6, 18.9, 23.0, 27.2, 30.0, 34.6]
+        ts = [0.0, 0.82, 1.6, 3.4, 7.0, 8.3, 10.95, 15.6, 18.9, 24.9, 27.2, 34.6]
         ims = [Image.fromarray(frame(x)).resize((360, 640)) for x in ts]
         sh = Image.new("RGB", (360 * 6, 640 * 2))
         for i, im in enumerate(ims): sh.paste(im, ((i % 6) * 360, (i // 6) * 640))
