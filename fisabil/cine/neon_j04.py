@@ -15,6 +15,7 @@ from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky
 from neon_j01 import arrow, ring, tx, wt, phone, bubbles
+from rig import figure, point, LEG, EAR, forearm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRE = "FS-F9005"; SCRIPT = os.path.join(HERE, "films", "J04_grease_fire.md")
@@ -22,19 +23,31 @@ SECTION = {3, 6, 14, 16, 21, 25, 28}
 TOP = 700                     # worktop height (y) in the kitchen views
 PX = 1080                     # pan centre (x)
 _FR = np.random.default_rng(9).random((40, 4))
+KNOBY = TOP + 80              # the stove knobs on the front of the worktop
+CS = 2.0                      # a person behind the worktop (legs hidden by it)
+def chef(c, x, t, a=1.0, **kw):
+    kw.setdefault("arm_len", 56)
+    figure(c, (x, TOP - 20), CS, t, a, **kw)
+def handle_end(x, y, tilt, s=1.0):
+    th = math.radians(tilt); hx, hy = 440 * s, -92 * s
+    return (x + hx * math.cos(th) - hy * math.sin(th), y + hx * math.sin(th) + hy * math.cos(th))
+def lid_rim(lid, x=PX, y=TOP - 20):
+    return (x - 214, y + lerp(-420, -84, eout(lid)))
+def mix(p, q, k): return (lerp(p[0], q[0], k), lerp(p[1], q[1], k))
 
 
 # ------------------------------------------------------------------ set pieces
-def kitchen(c, t, a=1.0, burner=1.0):
+def kitchen(c, t, a=1.0, burner=1.0, who=None):
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, H)], [skia.Color(20, 21, 28), skia.Color(10, 10, 14)])))
     for k in range(9): stroke(c, line((-400 + k * 330, 120), (-400 + k * 330, TOP - 40)), DIM, 2, 0.18 * a, glow=0, core=False)   # tiles
     for k in range(4): stroke(c, line((-400, 120 + k * 140), (W + 400, 120 + k * 140)), DIM, 2, 0.18 * a, glow=0, core=False)
     hood = skia.Path(); hood.moveTo(PX - 330, 80); hood.lineTo(PX + 330, 80); hood.lineTo(PX + 230, -200); hood.lineTo(PX - 230, -200); hood.close()
     stroke(c, hood, DIM, 5, 0.7 * a, glow=0.3)
+    if who: who(c)                                 # a person standing behind the worktop
     top_ = skia.Path(); top_.addRect(skia.Rect.MakeLTRB(-400, TOP, W + 400, TOP + 40)); fill(c, top_, (30, 31, 40), a); stroke(c, top_, WHITE, 5, 0.8 * a, glow=0.5)
     cab = skia.Path(); cab.addRect(skia.Rect.MakeLTRB(-400, TOP + 40, W + 400, H + 400)); fill(c, cab, (16, 17, 22), a)
     for xx in (PX - 380, PX + 380, 300, 1700): stroke(c, line((xx, TOP + 60), (xx, H + 200)), DIM, 3, 0.4 * a, glow=0, core=False)
-    stroke(c, circle(PX - 120, TOP + 110, 22), WHITE, 5, 0.8 * a); stroke(c, circle(PX + 120, TOP + 110, 22), WHITE, 5, 0.8 * a)
+    stroke(c, circle(PX - 120, KNOBY, 22), WHITE, 5, 0.8 * a); stroke(c, circle(PX + 120, KNOBY, 22), WHITE, 5, 0.8 * a)
     if burner > 0:
         for k in range(9):
             fx = PX - 120 + k * 30
@@ -124,28 +137,32 @@ def shot(c, i, u, d, t):
     elif i == 2:
         wa = wt(2, "هي", 2.0)
         if u < wa:
-            cam(c, lerp(1.55, 1.75, seg(u, 0, wa)), 760, TOP - 150, t=t)
-            kitchen(c, t); pan(c, t); fire(c, PX, TOP - 66, 340, 380, t)
-            character(c, 600, TOP + 250, 1.1, t, look=0.9, fear=0.8, legs=False, arm=(780, TOP - 90 + 20 * math.sin(t * 7)))
+            k = smooth(seg(u, 0.2 * wa, 0.8 * wa))
+            cam(c, lerp(1.35, 1.45, seg(u, 0, wa)), 800, 450, t=t)
+            kitchen(c, t, who=lambda c_: chef(c_, 640, t, facing=1, fear=0.8, lean=8 * k, hands=(None, mix((690, 560), (850, 520 + 20 * math.sin(t * 7)), k))))
+            pan(c, t); fire(c, PX, TOP - 66, 340, 380, t)
         else:
             v = u - wa
             cam(c, lerp(1.15, 1.0, eout(seg(v, 0, 0.5))), PX, 400, shake=10 * max(0, 1 - v / 0.4), t=t)
             kitchen(c, t, 0.7); pan(c, t); fire(c, PX, TOP - 66, 900, 640, t, 0.9)
     elif i in (3, 4):
         if i == 3:
-            cam(c, lerp(1.5, 1.6, seg(u, 0, d)), 520, TOP - 220, t=t)
-            kitchen(c, t); fire(c, PX, TOP - 66, 340, 520, t, 0.7)
+            cam(c, lerp(1.45, 1.55, seg(u, 0, d)), 560, 420, t=t)
+            kitchen(c, t, who=lambda c_: chef(c_, 480, t, facing=-1, fear=0.6, gaze=-1, hands=((330, TOP - 300), (414, TOP - 80))))
+            fire(c, PX, TOP - 66, 340, 520, t, 0.7)
             stroke(c, line((300, TOP - 330), (300, TOP - 220), (360, TOP - 220)), WHITE, 9, 1.0)       # tap
             for j in range(8):
                 ph = (t * 3 + j / 8) % 1.0
                 c.drawCircle(360, TOP - 210 + 190 * ph, 6, skia.Paint(AntiAlias=True, Color=col(CYAN, 1.0)))
             glass(c, 360, TOP, 0.9, t, fill_=smooth(seg(u, 0.3, d - 0.2)))
-            character(c, 640, TOP + 260, 1.3, t, look=-0.9, fear=0.6, legs=False, arm=(420, TOP - 80))
+            stroke(c, circle(330, TOP - 330, 14), WHITE, 5, 1.0)
         else:
             k = seg(u, 0.1, 0.9)
-            cam(c, lerp(1.4, 1.3, seg(u, 0, d)), PX - 120, TOP - 220, t=t)
-            kitchen(c, t); pan(c, t); fire(c, PX, TOP - 66, 340, 520, t)
-            glass(c, lerp(700, PX - 200, k), lerp(TOP - 200, TOP - 380, k), 0.9, t, tilt=lerp(0, 120, k))
+            cam(c, lerp(1.38, 1.3, seg(u, 0, d)), PX - 140, 450, t=t)
+            gx, gy = lerp(700, PX - 200, k), lerp(TOP - 200, TOP - 380, k)
+            kitchen(c, t, who=lambda c_: chef(c_, 700, t, facing=1, fear=0.5, lean=10 * k, arm_len=62, hands=((gx - 30, gy - 60), (gx, gy - 70))))
+            pan(c, t); fire(c, PX, TOP - 66, 340, 520, t)
+            glass(c, gx, gy, 0.9, t, tilt=lerp(0, 120, k))
             if k > 0.6:
                 for j in range(12):
                     ph = seg(k, 0.6 + j * 0.02, 1.0)
@@ -195,40 +212,55 @@ def shot(c, i, u, d, t):
         triangle(c, CX, 600, 280, t, k=seg(u, 0.1, d - 0.3) if i == 14 else 1.0, cut=(2 if (i == 15 and u > 0.8) else -1))
         if i == 15 and u <= 0.8: fire(c, CX, 640, 120, 170, t)
     elif i in (16, 17, 18, 19, 20):
-        z = {16: 1.6, 17: 1.4, 18: 1.6, 19: 1.4, 20: 1.4}[i]
-        cam(c, lerp(z, z + 0.1, seg(u, 0, d)), PX - 160 * (i == 16), TOP - 200 + 100 * (i == 16), t=t)
-        kitchen(c, t, burner=(1 - seg(u, 0.4, 0.8)) if i == 16 else 0.0)
-        lid = 0.0 if i == 16 else (seg(u, 0.3, 1.1) if i == 17 else 1.0)
+        z = {16: 1.8, 17: 1.4, 18: 1.5, 19: 1.4, 20: 1.4}[i]
+        cam(c, lerp(z, z + 0.08, seg(u, 0, d)), PX - 160 * (i == 16) - 120 * (i in (17, 19, 20)), 700 if i == 16 else 450, t=t)
+        lid = 0.0 if i == 16 else (smooth(seg(u, 0.15 * d, 0.6 * d)) if i == 17 else 1.0)
+        lidv = lid if i != 20 else lerp(1.0, 0.1, smooth(seg(u, 0.25 * d, 0.6 * d)))
+        kk = smooth(seg(u, 0.1 * d, 0.4 * d))
+        def who(c_):
+            if i in (17, 20): chef(c_, 720, t, facing=1, arm_len=64, fear=0.3, hands=(None, lid_rim(lidv)))
+            elif i == 19: chef(c_, 640, t, facing=1, gaze=1, hands=(None, None))
+        kitchen(c, t, burner=(1 - seg(u, 0.4 * d, 0.6 * d)) if i == 16 else 0.0, who=who if i not in (16, 18) else None)
         fh = 300 if i in (16, 17) and lid < 0.8 else (300 * (1 - seg(u, 0.0, 1.5)) if i == 18 else 0)
         if i == 17: fh = 300 * (1 - seg(lid, 0.8, 1.0))
-        pan(c, t, lid=lid if i != 20 else lerp(1.0, 0.0, seg(u, 0.3, 0.9))); fire(c, PX, TOP - 66, 330, fh, t)
+        pan(c, t, lid=lidv); fire(c, PX, TOP - 66, 330, fh, t)
         if i == 16:
-            hx, hy = PX - 120, TOP + 110
-            character(c, PX - 470, TOP + 300, 1.0, t, look=0.8, legs=False, arm=(hx - 20, hy))
-            stroke(c, circle(hx, hy, 40), GREEN, 6, seg(u, 0.3, 0.6), glow=1.2)
+            kn = PX - 120; rot = 90 * smooth(seg(u, 0.35 * d, 0.55 * d))    # close on the knob: a hand turns it off
+            stroke(c, line((kn, KNOBY), (kn + 22 * math.cos(math.radians(-90 + rot)), KNOBY + 22 * math.sin(math.radians(-90 + rot)))), YEL, 6, 1.0, glow=0.8)
+            wr = mix((kn - 420, KNOBY + 260), (kn - 70, KNOBY + 14), kk)
+            forearm(c, (wr[0] - 300, wr[1] + 200), wr, 1.0, cup=0.6)
+            stroke(c, circle(kn, KNOBY, 40), GREEN, 6, seg(u, 0.55 * d, 0.7 * d), glow=1.2)
         if i == 18:
             for j in range(6):
                 ph = (t * 1.3 + j / 6) % 1.0
                 arrow(c, PX - 420 + 840 * (j % 2), TOP - 300 - 60 * j % 180, PX - 250 + 500 * (j % 2), TOP - 200 - 60 * j % 180, CYAN, 5, 0.6 * (1 - seg(u, 0.5, 1.0)))
             xmark(c, PX + 400, TOP - 300, 50, seg(u, 0.5, 0.8), 1.0, w=12)
         if i == 19: ring(c, PX + 460, TOP - 330, 90, seg(u, 0, d), "", CYAN, 1.0)
-        if i == 20: fire(c, PX, TOP - 66, 330, 300 * seg(u, 0.7, 1.2), t)
-    elif i in (21, 22):
-        k = seg(u, 0.2, 1.0) if i == 21 else 1.0
-        cam(c, 1.3, PX - 200, TOP - 140, t=t); kitchen(c, t, burner=0.0)
-        pan(c, t, x=lerp(PX, PX - 280, k), y=TOP - 20 - 110 * k, tilt=lerp(0, -18, k)); fire(c, lerp(PX, PX - 280, k), TOP - 86 - 110 * k, 280, 240, t)
+        if i == 20: fire(c, PX, TOP - 66, 330, 300 * seg(u, 0.45 * d, 0.7 * d), t); xmark(c, PX + 420, TOP - 330, 60, seg(u, 0.7 * d, 0.85 * d), 1.0, w=13)
+    elif i in (21, 22):                          # he picks the burning pan up by its handle; oil spills on him
+        k = smooth(seg(u, 0.15 * d, 0.6 * d)) if i == 21 else 1.0
+        px_, py_, tl = lerp(PX, PX + 160, k), TOP - 20 - 120 * k, lerp(0, -8, k) + (6 * math.sin(t * 5) if i == 22 else 0)
+        hd = handle_end(px_, py_, tl)
+        cam(c, 1.3, PX + 260, 470, t=t)
+        kitchen(c, t, burner=0.0, who=lambda c_: chef(c_, 1740, t, facing=-1, fear=0.8, gaze=-1, arm_len=58, red=0.5 * (i == 22), hands=((hd[0] + 30, hd[1] + 10), hd)))
+        pan(c, t, x=px_, y=py_, tilt=tl); fire(c, px_, py_ - 66, 280, 240, t)
         if i == 22:
-            for j in range(10):
-                ph = seg(u, 0.1 + j * 0.05, 0.8 + j * 0.05)
-                c.drawCircle(PX - 470 - 30 * j, TOP - 260 + 520 * ph * ph, 10, skia.Paint(AntiAlias=True, Color=col(ORANGE, 1 - seg(ph, 0.9, 1))))
-        xmark(c, PX - 280, TOP - 260, 90, seg(u, 0.5, 0.8) if i == 21 else 0.0, 1.0, w=16)
-        character(c, PX - 640, TOP + 230, 1.1, t, look=0.8, fear=0.8, legs=False, arm=(PX - 450 + 170 * (1 - k), TOP - 90 - 110 * k))
+            for j in range(12):
+                ph = (t * 0.9 + j / 12) % 1.0; x0 = lerp(px_ + 190, hd[0], ph if j % 2 else 0.3)
+                c.drawCircle(x0 + 6 * math.sin(j), lerp(py_ - 60, TOP + 340, ph * ph), 9, skia.Paint(AntiAlias=True, Color=col(ORANGE, math.sin(ph * math.pi))))
+            glow_blob(c, hd[0], hd[1], 90, RED, 0.5 + 0.2 * math.sin(t * 9))
+        xmark(c, px_, py_ - 260, 90, seg(u, 0.6, 0.85) if i == 21 else 0.0, 1.0, w=16)
     elif i in (23, 24):
-        cam(c, 1.3, PX - 100, TOP - 220, t=t); kitchen(c, t, burner=0.0); pan(c, t)
+        lift_ = smooth(seg(u, 0.1 * d, 0.4 * d)) if i == 23 else 0.0
+        by_ = TOP - 150 - 80 * lift_
+        sx_, sy_ = PX - 260, TOP - 260
+        if i == 23: who = lambda c_: chef(c_, 400, t, facing=1, fear=0.5, arm_len=60, hands=((PX - 530, by_ + 20), (PX - 520, by_ - 30)))
+        else: who = lambda c_: chef(c_, 540, t, facing=1, arm_len=66, hands=((sx_ - 70, sy_ - 40), (sx_ - 60, sy_ - 120)))
+        cam(c, 1.3, PX - 100, 450, t=t); kitchen(c, t, burner=0.0, who=who); pan(c, t)
         if i == 23:
             fire(c, PX, TOP - 66, 330, 330, t)
-            b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(PX - 520, TOP - 260, PX - 360, TOP - 40), 20, 20); stroke(c, b, WHITE, 6, 1.0)
-            text(c, "دقيق", PX - 440, TOP - 150, 50, WHITE, 1.0, maxw=140); xmark(c, PX - 440, TOP - 150, 120, seg(u, 0.3, 0.6), 1.0, w=16)
+            b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(PX - 520, by_ - 110, PX - 360, by_ + 110), 20, 20); fill(c, b, (24, 26, 32), 1.0); stroke(c, b, WHITE, 6, 1.0)
+            text(c, "دقيق", PX - 440, by_, 50, WHITE, 1.0, maxw=140); xmark(c, PX - 440, by_, 120, seg(u, 0.45, 0.7), 1.0, w=16)
         else:
             fh = 160 * (1 - seg(u, 1.0, 2.2)); fire(c, PX, TOP - 66, 200, fh, t)
             soda(c, PX - 260, TOP - 260, t, tilt=-60 * seg(u, 0.3, 0.7), pour=seg(u, 0.6, 0.8) * (1 - seg(u, 2.2, 2.5)))
@@ -241,10 +273,22 @@ def shot(c, i, u, d, t):
         glow_blob(c, 1300, 560, 400, ORANGE, 0.35 * (1 - k))
         dr = skia.Path(); dr.addRect(skia.Rect.MakeLTRB(860, 220, 1160, 920)); stroke(c, dr, WHITE, 7, 1.0)
         c.save(); c.translate(860, 0); c.scale(lerp(0.15, 1.0, k), 1); door = skia.Path(); door.addRect(skia.Rect.MakeLTRB(0, 220, 300, 920)); fill(c, door, (26, 27, 34), 1.0); stroke(c, door, WHITE, 7, 1.0); c.restore()
-        character(c, lerp(1000, 520, seg(u, 0, 0.8)), 920, 1.1, t, look=-0.8, walk=t * 9 * (u < 0.8))
+        wk = smooth(seg(u, 0, 0.45 * d)); x = lerp(1060, 660, wk); hold = (860 + 300 * lerp(0.15, 1.0, k), 600)
+        ph = t * 7.0; fk = 1.0 if wk < 1 else 0.0
+        figure(c, (x, 920 - LEG * 1.6), 1.6, t, 1.0, facing=-1 if wk < 1 else 1, gaze=-1 if wk < 1 else 1, arm_len=56 if wk >= 1 else 52,
+               feet=((x + 35 * math.sin(ph) * fk, 920 - 16 * max(0, math.cos(ph)) * fk), (x - 35 * math.sin(ph) * fk, 920 - 16 * max(0, -math.cos(ph)) * fk)),
+               hands=(None, hold if wk >= 1 else None))
     elif i == 27:
         cam(c, lerp(1.0, 1.08, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(12, 12, 16)))
-        phone(c, CX, 560, 1.05, t, ringing=1.0); tx(c, "١٨٠", CX, 560, 110, WHITE, seg(u, 0.4, 0.6), 1, maxw=200)
+        stroke(c, line((-100, 960), (W + 100, 960)), DIM, 4, 0.7, glow=0.3, core=False)
+        dr = skia.Path(); dr.addRect(skia.Rect.MakeLTRB(1180, 260, 1480, 960)); fill(c, dr, (26, 27, 34), 1.0); stroke(c, dr, WHITE, 7, 1.0)
+        glow_blob(c, 1330, 600, 300, ORANGE, 0.2 + 0.06 * math.sin(t * 7))
+        k = smooth(seg(u, 0.05 * d, 0.3 * d)); hip = (760, 960 - LEG * 1.6); ear = point(hip, 1.6, 1, 0, *EAR)
+        hd = mix(point(hip, 1.6, 1, 0, 24, -8), (ear[0] - 4, ear[1] + 26), k)
+        figure(c, hip, 1.6, t, 1.0, facing=1, gaze=1, hands=(None, hd), arm_len=52)
+        ph_ = skia.Path(); ph_.addRoundRect(skia.Rect.MakeLTRB(hd[0] - 12, hd[1] - 36, hd[0] + 12, hd[1] + 16), 6, 6); fill(c, ph_, (16, 17, 22)); stroke(c, ph_, CYAN, 3, 1.0, glow=0.8)
+        bub = skia.Path(); bub.addRoundRect(skia.Rect.MakeLTRB(840, 280, 1100, 420), 30, 30); stroke(c, bub, YEL, 5, seg(u, 0.35, 0.5), glow=0.6)
+        tx(c, "١٨٠", 970, 350, 90, YEL, seg(u, 0.35, 0.5), 1, maxw=220)
     elif i in (28, 29):
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(12, 12, 16)))
         stroke(c, line((120, 900), (W - 120, 900)), DIM, 4, 0.5, glow=0.2, core=False)
@@ -284,7 +328,8 @@ def shot(c, i, u, d, t):
                 ph = (t * 0.4 + j / 6) % 1.0
                 p = skia.Path(); p.moveTo(560 + 700 * ph, 900 - 160 * j % 500); p.quadTo(620 + 700 * ph, 860 - 160 * j % 500, 680 + 700 * ph, 900 - 160 * j % 500)
                 stroke(c, p, GREEN, 4, 0.5 * math.sin(ph * math.pi), glow=0.8, core=False)
-            character(c, 1240, 980, 1.1, t, look=-0.9, arm=(1100, 600 - 20 * seg(v, 0.5, 1.5)))
+            kk = smooth(seg(v, 0.3, 1.4)); hip = (1260, 980 - LEG * 1.6)
+            figure(c, hip, 1.6, t, 1.0, facing=-1, gaze=-1, fear=0.3, arm_len=56, hands=(None, mix(point(hip, 1.6, -1, 0, 24, -8), (1100, 610), kk)))
     c.restore()
 
     # ================= words =================
@@ -333,7 +378,7 @@ def shot(c, i, u, d, t):
             wq = wt(31, "ليه", 3.0)
             C("المرة الجاية: ريحة غاز في البيت", wa, d - 0.2, px=84)
             C("ليه أول حاجة هتعملها ممكن تفجره؟", wq, d + 9, color=YEL, px=90, y=215)
-            tx(c, "فيلم جديد كل أسبوع", CX, 1010, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
+            tx(c, "فيلم جديد كل أسبوع", CX, 1045, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
 
 
 def ring_temp(c, x, y, deg, u):
