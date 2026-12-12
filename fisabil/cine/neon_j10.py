@@ -15,6 +15,8 @@ import neon_j01 as K
 from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp, seg, smooth, eout, ein, back, lerp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky
+import rig as R
+from rig import figure, point, LEG
 from neon_j01 import arrow, ring, tx, wt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -133,26 +135,82 @@ def fill_lines(c, t, k, a=1.0):
         tx(c, lab, PX + 520, y, 64, cc, a, 1, maxw=260)
 
 
+# ------------------------------------------------------------------ the kitchen with a person (people-scale shots)
+KX, KFL, KS, KP = 1180, 1040, 2.0, 0.42         # pot centre x, floor, person scale, pot scale
+KTOP = KFL - 250                                # counter top
+KW, KH = 240 * KP, 300 * KP
+KY0 = KTOP - 8 - KH                             # top of the pot body
+HANDLE = (KX - (KW + 200 * KP) + 14, KY0 - 40 * KP)   # end of the long lid handle (it points toward the cook)
+VALVE = (KX + 0.15 * KW, KY0 - 52 * KP - 30 * KP)
+KNOB = (KX - 60, KTOP + 52)
+COOK = (KX - 470, KFL - LEG * KS)               # the cook's hip
+
+
+def kitchen(c, t, flame=0.0, a=1.0, **potkw):
+    c.drawPaint(skia.Paint(Color=BG))
+    glow_blob(c, KX - 200, KTOP - 200, 800, (40, 44, 60), 0.5 * a)
+    stroke(c, line((-200, KFL), (W + 200, KFL)), DIM, 6, a, glow=0.2)
+    ct = skia.Path(); ct.addRect(skia.Rect.MakeLTRB(KX - 330, KTOP, W + 100, KFL)); fill(c, ct, (16, 17, 22), a)
+    stroke(c, line((KX - 330, KTOP), (W + 100, KTOP)), WHITE, 7, a, glow=0.3); stroke(c, line((KX - 330, KTOP), (KX - 330, KFL)), WHITE, 5, a, glow=0.2)
+    stroke(c, circle(KNOB[0], KNOB[1], 18), WHITE, 5, a, glow=0.4)
+    stroke(c, line((KX - 160, KTOP - 4), (KX + 160, KTOP - 4)), DIM, 9, a, glow=0.2)
+    for j in range(5):
+        if flame <= 0: break
+        fx = KX - 100 + j * 50; hh = (18 + 5 * math.sin(t * 11 + j * 1.3)) * flame
+        fl = skia.Path(); fl.moveTo(fx - 9, KTOP - 8); fl.quadTo(fx, KTOP - 8 - hh, fx + 9, KTOP - 8); fill(c, fl, CYAN, a * flame)
+        glow_blob(c, fx, KTOP - 16, 20, CYAN, 0.35 * a * flame)
+    c.save(); c.translate(KX, 0); c.scale(-1, 1); c.translate(-PX, 0)          # mirrored: the handle points to the cook
+    potkw.setdefault("bottom", KTOP - 8)
+    pot(c, t, a, KP, **potkw)
+    c.restore()
+
+
+def cook(c, t, hands=(None, None), lean=0.0, fear=0.0, red=0.0, dx=0.0, a=1.0, **kw):
+    figure(c, (COOK[0] + dx, COOK[1]), KS, t, a, facing=1, lean=lean, hands=hands, fear=fear, red=red, arm_len=50, **kw)
+
+
+def burst(c, t, k, a=1.0, toward=None):
+    """Steam + bits of food blasting up out of the open pot (k = time since it blew, 0..1)."""
+    y0 = KY0
+    for j in range(22):
+        ph = clamp(k * 1.4 - (j % 5) * 0.06); sp = 0.6 + (j * 0.37) % 0.6
+        ang = math.radians(-90 - 35 + (j * 23) % 70)
+        x = KX + math.cos(ang) * 520 * ph * sp; y = y0 + math.sin(ang) * 520 * ph * sp + 260 * ph * ph
+        if j % 3 == 0: c.drawCircle(x, y, 10, skia.Paint(AntiAlias=True, Color=col(ORANGE, a * (1 - ph) * (ph > 0))))
+        else: glow_blob(c, x, y, 40 + 50 * ph, WHITE, 0.6 * a * (1 - ph) * (ph > 0))
+
+
+def booklet(c, x, y, a=1.0):
+    bk = skia.Path(); bk.addRoundRect(skia.Rect.MakeLTRB(x - 40, y - 54, x + 40, y + 54), 6, 6)
+    fill(c, bk, (30, 28, 14), a); stroke(c, bk, YEL, 4, a, glow=0.5)
+    for j in range(4): stroke(c, line((x - 26, y - 30 + j * 20), (x + 26, y - 30 + j * 20)), YEL, 2, a, glow=0)
+
+
 def shot(c, i, u, d, t):
     def C(s, t0=0.0, t1=None, color=WHITE, px=96, y=112): cap(c, s, u, t0, (d - 0.22) if t1 is None else t1, color, px, y)
     c.save()
-    if i == 0:                                   # in a hurry, the cooker still on
-        cam(c, lerp(1.0, 1.08, seg(u, 0, d)), CX, 600, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
-        pot(c, t, whistle=0.6); character(c, 400, TOPY, 1.2, t, look=0.6)
+    if i == 0:                                   # food's done, in a hurry: checks the watch, foot tapping
+        cam(c, lerp(1.0, 1.1, seg(u, 0, d)), KX - 220, 640, t=t); kitchen(c, t, whistle=0.6)
+        wr = point(COOK, KS, 1, 0, 56, -112)
+        tap = (COOK[0] + 34, KFL - 14 * max(0, math.sin(t * 8)))
+        cook(c, t, hands=(None, wr), feet=(None, tap), head_tilt=26)
     elif i == 1:                                 # still whistling
         cam(c, lerp(1.4, 1.5, seg(u, 0, d)), PX - 40, TOPY - 420, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
         pot(c, t, whistle=1.0)
-    elif i == 2:                                 # forcing the lid
-        cam(c, lerp(1.05, 1.1, seg(u, 0, d)), PX - 160, TOPY - 330, shake=2 * seg(u, 0.4, d), t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
-        rot = 6 * math.sin(t * 9) * seg(u, 0.3, d)
-        pot(c, t, whistle=0.8, lid_rot=rot)
-        character(c, 460, TOPY, 1.2, t, look=0.8, fear=0.2, arm=(PX - 250, TOPY - 450))
-    elif i == 3:                                 # the lid flies
-        k = seg(u, wt(3, "الغطا", 0.6), wt(3, "الغطا", 0.6) + 0.5)
-        cam(c, lerp(1.0, 1.1, seg(u, 0, d)), CX, 560, shake=18 * (k > 0) * (1 - seg(u, 1.2, 2.0)), t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
-        pot(c, t, lid_off=(300 * eout(k), -700 * eout(k)), lid_rot=-90 * k)
-        if k > 0: fountain(c, t, k)
-        character(c, 460 - 120 * eout(k), TOPY, 1.2, t, look=0.8, fear=1.0 * (k > 0))
+    elif i == 2:                                 # forcing the lid: both hands on the handle, straining
+        cam(c, lerp(1.45, 1.55, seg(u, 0, d)), KX - 260, KY0 - 40, shake=2 * seg(u, 0.4, d), t=t)
+        jerk = math.sin(t * 9) * seg(u, 0.2, d)
+        kitchen(c, t, whistle=0.9, lid_rot=-4 * jerk)
+        h = (HANDLE[0], HANDLE[1] + 10 * jerk)
+        cook(c, t, hands=((h[0] + 40, h[1]), h), lean=14 + 4 * jerk, fear=0.15, tremble=0.6, fist=(True, True))
+    elif i == 3:                                 # the lid flies, the cook is thrown back
+        w0 = wt(3, "الغطا", 0.6); k = seg(u, w0, w0 + 0.5); kb = seg(u, w0, w0 + 1.2)
+        cam(c, lerp(1.05, 1.12, seg(u, 0, d)), KX - 200, 600, shake=18 * (k > 0) * (1 - seg(u, w0 + 0.6, w0 + 1.4)), t=t)
+        kitchen(c, t, lid_off=(-260 * eout(k), -620 * eout(k)), lid_rot=-120 * k, lid=k < 1)
+        if k > 0: burst(c, t, kb)
+        hk = eout(kb)
+        hands = ((HANDLE[0] + 40, HANDLE[1]), HANDLE) if k <= 0 else (point(COOK, KS, 1, -20 * hk, 30, -200), point(COOK, KS, 1, -20 * hk, 50, -170))
+        cook(c, t, hands=hands, lean=14 - 34 * hk, fear=1.0 * (k > 0), dx=-90 * hk, red=0.5 * hk)
         if 0 < k < 0.2: c.drawPaint(skia.Paint(Color=skia.Color(255, 255, 255, int(160 * (1 - k / 0.2)))))
     elif i in (4, 5):                            # an open pot boils at 100 and stays there
         cam(c, lerp(1.0, 1.04, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=1.0 + 0.6 * (i == 5) * seg(u, 0.3, 1.0))
@@ -192,42 +250,78 @@ def shot(c, i, u, d, t):
         if i == 13: pot(c, t, s=1.5, inside=True, boil=0.15, temp=120, p=0.5 * (1 - k), lid_off=(0, -60 * k), lid_rot=-8 * k)
         else: pot(c, t, s=1.5, inside=True, boil=1.0, temp=120, lid=False)
         if i == 13: arrow(c, PX + 560, 380, PX + 560, 700, RED, 12, k, head=34); tx(c, "ضغط", PX + 700, 540, 60, RED, k, 1, maxw=240)
-    elif i in (15, 16):                          # flashes to steam, a fountain with the food, at 120
+    elif i == 15:                                # flashes to steam, a fountain with the food, at 120
         cam(c, lerp(1.0, 1.06, seg(u, 0, d)), CX, 540, shake=8, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
         pot(c, t, s=1.4, inside=True, boil=1.0, lid=False, level=0.4)
         fountain(c, t, 1.0)
-        if i == 16:
-            character(c, 460, TOPY, 1.2, t, look=0.8, fear=1.0)
-            tx(c, deg(120), PX + 680, 420, 140, RED, seg(u, 0.4, 0.7), seg(u, 0.4, 0.8), maxw=420)
-    elif i == 17:                                # 1: never open it while it whistles
-        cam(c, lerp(1.05, 1.1, seg(u, 0, d)), PX - 160, TOPY - 330, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
-        pot(c, t, whistle=1.0); character(c, 460, TOPY, 1.2, t, look=0.8, arm=(PX - 250, TOPY - 450))
-        xmark(c, PX + 120, TOPY - 470, 120, seg(u, 0.5, 0.8), 1.0, w=16)
-    elif i == 18:                                # 2: heat off, let it calm
-        cam(c, lerp(1.0, 1.04, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
-        stove(c, t, flame=1.0 - seg(u, 0.4, 0.8)); pot(c, t, whistle=1.0 - seg(u, 0.8, d))
-        ring(c, PX + 680, 480, 110, seg(u, 0.9, d), "", CYAN, 1.0)
-    elif i == 19:                                # or release through the valve, as the manual says
-        cam(c, lerp(1.25, 1.3, seg(u, 0, d)), PX, TOPY - 400, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
-        pot(c, t, whistle=1.0)
-        bk = skia.Path(); bk.addRoundRect(skia.Rect.MakeLTRB(PX + 420, TOPY - 700, PX + 600, TOPY - 480), 10, 10)
-        stroke(c, bk, YEL, 6, seg(u, 0.6, 0.9), glow=0.6)
-        for j in range(4): stroke(c, line((PX + 450, TOPY - 660 + j * 44), (PX + 570, TOPY - 660 + j * 44)), YEL, 3, seg(u, 0.6, 0.9), glow=0.2)
-    elif i in (20, 21):                          # 3: when the pressure is gone the lid comes off easily; if it resists, wait
-        cam(c, lerp(1.05, 1.1, seg(u, 0, d)), PX - 160, TOPY - 330, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
-        if i == 20:
-            k = smooth(seg(u, 0.5, d - 0.3)); pot(c, t, lid_off=(0, -140 * k), lid_rot=-8 * k)
-            character(c, 460, TOPY, 1.2, t, look=0.8, arm=(PX - 250, TOPY - 450 - 140 * k)); check(c, PX + 640, 330, 50, seg(u, d - 0.8, d - 0.4))
-        else:
-            pot(c, t, lid_rot=1.5 * math.sin(t * 20) * (1 - seg(u, 0.8, 1.2)), p=0.3)
-            character(c, 460 - 80 * seg(u, 1.0, 1.6), TOPY, 1.2, t, look=0.8, arm=(PX - 250, TOPY - 450) if u < 1.0 else None)
-            ring(c, PX + 540, 330, 90, seg(u, 1.2, d), "", YEL, 1.0)
-    elif i == 22:                                # clean the valve every time
+    elif i == 16:                                # ...onto your face and hands, at 120
+        k = seg(u, 0.15 * d, 0.9 * d)
+        cam(c, lerp(1.45, 1.55, seg(u, 0, d)), KX - 380, KY0 - 100, shake=6 * (1 - k), t=t)
+        kitchen(c, t, lid=False)
+        burst(c, t, 0.35 + 0.5 * k)
+        hk = eout(seg(u, 0.1 * d, 0.5 * d))
+        face = point(COOK, KS, 1, 20 - 40 * hk, 44, -180)
+        hands = (point(COOK, KS, 1, 20 - 40 * hk, 70, -190), point(COOK, KS, 1, 20 - 40 * hk, 64, -150))
+        for hp in hands + (face,): glow_blob(c, hp[0], hp[1], 70, RED, 0.6 * hk)
+        cook(c, t, hands=hands, lean=20 - 40 * hk, fear=1.0, red=hk, dx=-60 * hk, eyes=0.2)
+        tx(c, deg(120), KX + 260, KY0 - 150, 110, RED, seg(u, 0.4 * d, 0.7 * d), seg(u, 0.4 * d, 0.8 * d), maxw=400)
+    elif i == 17:                                # 1: never open it while it whistles: the hand stops
+        cam(c, lerp(1.35, 1.42, seg(u, 0, d)), KX - 260, KY0 - 60, t=t); kitchen(c, t, whistle=1.0)
+        k = smooth(seg(u, 0.1 * d, 0.45 * d)); back_ = smooth(seg(u, 0.65 * d, 1.0 * d))
+        rest = point(COOK, KS, 1, 0, 30, -40)
+        h = (lerp(rest[0], HANDLE[0], k * (1 - back_)), lerp(rest[1], HANDLE[1] - 20, k * (1 - back_)))
+        cook(c, t, hands=(None, h), lean=10 * k * (1 - back_))
+        xmark(c, HANDLE[0] + 20, HANDLE[1] - 60, 70, seg(u, 0.4 * d, 0.6 * d), 1.0, w=12)
+    elif i == 18:                                # 2: turns the heat off, steps back, lets it calm
+        cam(c, lerp(1.2, 1.26, seg(u, 0, d)), KX - 280, 700, t=t)
+        turn = seg(u, 0.3 * d, 0.6 * d); off = seg(u, 0.45 * d, 0.7 * d); step = smooth(seg(u, 0.75 * d, 1.3 * d))
+        kitchen(c, t, flame=1.0 - off, whistle=1.0 - seg(u, 0.9, d))
+        rest = point(COOK, KS, 1, 0, 30, -40)
+        k = smooth(seg(u, 0.05 * d, 0.3 * d)) * (1 - step)
+        h = (lerp(rest[0], KNOB[0], k), lerp(rest[1], KNOB[1], k))
+        cook(c, t, hands=(None, h), lean=24 * k, dx=-120 * step, feet=((COOK[0] - 120 * step - 10, KFL), (COOK[0] - 120 * step + 14, KFL)) if step > 0 else (None, None))
+        if turn > 0: stroke(c, line(KNOB, (KNOB[0] + 18 * math.cos(math.radians(-90 + 90 * turn)), KNOB[1] + 18 * math.sin(math.radians(-90 + 90 * turn)))), YEL, 5, 1.0, glow=0.8)
+        ring(c, KX + 330, 380, 80, seg(u, 1.0, d + 1), "", CYAN, seg(u, 0.9 * d, 1.2 * d))
+    elif i == 19:                                # or lets the steam out through the valve, manual in the other hand
+        cam(c, lerp(1.5, 1.58, seg(u, 0, d)), KX - 200, KY0 - 80, t=t)
+        k = seg(u, 0.3 * d, 0.6 * d)
+        kitchen(c, t, whistle=0.3 + 0.7 * k)
+        vt = (VALVE[0] - 6, VALVE[1] - 14 - 10 * k)
+        bkp = point(COOK, KS, 1, 8, 60, -110)
+        cook(c, t, hands=(bkp, vt), lean=10)
+        booklet(c, bkp[0] + 20, bkp[1] - 30, seg(u, 0.0 * d, 0.2 * d))
+        for j in range(5):                          # the jet goes up and away from the hand
+            ph = (t * 2.2 + j / 5) % 1.0
+            glow_blob(c, VALVE[0] + 30 + 160 * ph, VALVE[1] - 40 - 200 * ph, 30 + 40 * ph, WHITE, 0.6 * k * (1 - ph))
+    elif i == 20:                                # 3: pressure gone: the lid turns and lifts off easily
+        cam(c, lerp(1.4, 1.46, seg(u, 0, d)), KX - 260, KY0 - 80, t=t)
+        k = smooth(seg(u, 0.45, d - 0.4)); tw = smooth(seg(u, 0.2 * d, 0.45 * d))
+        kitchen(c, t, lid_off=(-60 * k, -150 * k), lid_rot=-8 * tw)
+        h = (HANDLE[0] - 60 * k, HANDLE[1] - 150 * k)
+        cook(c, t, hands=((h[0] + 40, h[1]), h), lean=12 - 6 * k)
+        check(c, KX + 300, KY0 - 260, 44, seg(u, d - 0.8, d - 0.4))
+    elif i == 21:                                # still tight? there's still pressure: let go and wait
+        cam(c, lerp(1.4, 1.46, seg(u, 0, d)), KX - 260, KY0 - 80, t=t)
+        tug = seg(u, 0.1 * d, 0.55 * d); let = smooth(seg(u, 0.6 * d, 0.9 * d))
+        kitchen(c, t, lid_rot=-1.2 * math.sin(t * 24) * tug * (1 - let), p=0.3)
+        rest = point(COOK, KS, 1, 0, 30, -40)
+        h = (lerp(HANDLE[0], rest[0], let), lerp(HANDLE[1] + 4 * math.sin(t * 24) * (1 - let), rest[1], let))
+        cook(c, t, hands=((h[0] + 40, h[1]) if let < 0.5 else None, h), lean=16 * (1 - let), tremble=0.4 * tug * (1 - let), fist=(True, True))
+        ring(c, KX + 300, KY0 - 240, 80, seg(u, 1.0, d), "", YEL, seg(u, 0.9 * d, 1.2 * d))
+    elif i == 22:                                # clean the valve every time: a hand scrubs it with a small brush
         cam(c, lerp(1.9, 2.0, seg(u, 0, d)), PX - 40, TOPY - 470, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
         k = seg(u, 0.4, d - 0.4); pot(c, t, valve_dirt=1.0 - k)
         vx, vy = PX - 0.15 * 336, TOPY - 10 - 420 - 52 * 1.4
-        bx = vx + 20 * math.sin(t * 12) * (0 < k < 1); stroke(c, line((bx, vy - 40), (bx + 90, vy - 150)), GREEN, 10, 1.0 if 0 < k < 1 else 0.0, glow=0.6)
-        check(c, vx + 150, vy - 90, 30, seg(u, d - 0.6, d - 0.3))
+        sc = 12 * math.sin(t * 14) * (0 < k < 1)
+        bx, by = vx + 26 + sc, vy - 70
+        bx, by = vx + 30 + sc, vy - 10
+        stroke(c, line((bx, by), (bx + 190, by + 40)), GREEN, 9, 1.0, glow=0.5)
+        for q in range(5): stroke(c, line((bx - 2, by - 14 + 7 * q), (bx - 22, by - 16 + 7 * q)), GREEN, 3, 1.0, glow=0.4)
+        R.palm(c, bx + 170, by + 36, 0.9, 1.0, ang=190)
+        for j in range(4):
+            ph = (t * 1.5 + j / 4) % 1.0
+            c.drawCircle(vx - 10 + 14 * j, vy - 20 + 140 * ph, 5, skia.Paint(AntiAlias=True, Color=col((120, 90, 60), (1 - ph) * (0 < k < 1))))
+        check(c, vx - 110, vy - 30, 30, seg(u, d - 0.6, d - 0.3))
     elif i in (23, 24):                          # two thirds; half for beans and rice
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t, flame=0.0)
         fill_lines(c, t, seg(u, 0.2, 1.2) if i == 23 else 1.0)
@@ -239,20 +333,19 @@ def shot(c, i, u, d, t):
         cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG)); stove(c, t)
         pot(c, t, s=1.5, inside=True, boil=0.5, temp=120, p=0.6 if i == 26 else 0.3)
         if i == 26: glow_blob(c, PX, TOPY - 200, 420, RED, 0.25 + 0.1 * math.sin(t * 4))
-    elif i == 27:                                # off, wait, it opens on its own
-        cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
+    elif i == 27:                                # off. wait. open when it opens by itself
         ws = [wt(27, "اطفي", 0.1), wt(27, "استنى", 0.8), wt(27, "افتح", 1.6)]
-        for j, (xx, wa) in enumerate(zip((1480, 960, 440), ws)):
-            k = seg(u, wa, wa + 0.3)
-            if j == 0:
-                for q in range(3): fl = skia.Path(); fx = xx - 60 + q * 60; fl.moveTo(fx - 18, 700); fl.quadTo(fx, 600, fx + 18, 700); stroke(c, fl, CYAN, 6, k, glow=0.8)
-                xmark(c, xx, 650, 90, seg(u, wa + 0.2, wa + 0.5), 1.0, w=12)
-            elif j == 1: ring(c, xx, 650, 100, seg(u, wa, wa + 1.0), "", YEL, k)
-            else:
-                ld = skia.Path(); ld.moveTo(xx - 120, 720); ld.quadTo(xx, 620, xx + 120, 720); ld.close()
-                c.save(); c.translate(0, -60 * k); stroke(c, ld, WHITE, 6, k); c.restore()
-                stroke(c, line((xx - 130, 740), (xx + 130, 740)), WHITE, 6, k)
-            check(c, xx, 880, 40, seg(u, wa + 0.3, wa + 0.6))
+        ph = 0 if u < ws[1] else (1 if u < ws[2] else 2)
+        cam(c, 1.3, KX - 260, 700, t=t)
+        rest = point(COOK, KS, 1, 0, 30, -40)
+        if ph == 0:
+            kitchen(c, t, flame=1.0 - seg(u, ws[0] + 0.3, ws[0] + 0.6)); cook(c, t, hands=(None, KNOB), lean=24)
+        elif ph == 1:
+            kitchen(c, t); cook(c, t, hands=(None, None), dx=-100); ring(c, KX + 300, 420, 80, seg(u, ws[1], ws[2]), "", YEL, 1.0)
+        else:
+            k = smooth(seg(u, ws[2] + 0.3, ws[2] + 1.0)); kitchen(c, t, lid_off=(-60 * k, -150 * k))
+            h = (HANDLE[0] - 60 * k, HANDLE[1] - 150 * k); cook(c, t, hands=((h[0] + 40, h[1]), h), lean=12)
+        for j, wa in enumerate(ws): check(c, 1450 + 0 * j, 300 + 0 * j, 0.0001, 0.0)
     else:
         wa = wt(28, "المرة", 1.5)
         if u < wa:
@@ -261,9 +354,9 @@ def shot(c, i, u, d, t):
             v = u - wa; cam(c, lerp(1.2, 1.05, eout(seg(v, 0, 1.4))), CX, 600, t=t); c.drawPaint(skia.Paint(Color=BG))
             stroke(c, line((300, 760), (1300, 760)), WHITE, 8, 1.0, glow=0.3)
             for lx in (380, 1220): stroke(c, line((lx, 760), (lx, 960)), WHITE, 6, 1.0)
-            character(c, 760, 960, 1.3, t, look=0.4, fear=1.0, arm=(760 + 10, 960 - 1.3 * 170))
-            character(c, 1500, 960, 1.3, t, look=-0.8)
-            text(c, "؟", 1500, 520, 140, YEL, 0.5 + 0.5 * math.sin(t * 4), maxw=200)
+            hip = (760, 960 - LEG * 1.3); th = point(hip, 1.3, 1, 8, *R.THROAT)
+            figure(c, hip, 1.3, t, facing=1, lean=8, head_tilt=-14, hands=((th[0] - 4, th[1] + 4), (th[0] + 8, th[1] + 10)), fear=1.0, red=1.0)
+            figure(c, (1500, 960 - LEG * 1.3), 1.3, t, facing=-1, lean=-6, fear=0.5)
     c.restore()
 
     # ================= words =================
