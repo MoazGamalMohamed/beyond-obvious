@@ -1,0 +1,93 @@
+loading VoiceTut + Whisper large-v3-turbo + phoneme model...
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8420.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7326.23it/s]
+[0] P/Mohammed: البرق ضرب عربيتك وانت جواها.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 47011.15it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 25073.26it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+     take 1: bad=1 [('البَرْق', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.037 unheard=[] lively=15.9
+     take 2: bad=2 [('البَرْق', ['article il- not said (ال dropped)']), ('عَرَبِيتَك', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=1 [('البَرْق', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=15.5
+     take 4: bad=1 [('عَرَبِيتَك', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.6
+     take 5: bad=2 [('البَرْق', ['dropped A*']), ('جُوَّاهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=13.6
+     take 6: bad=1 [('عَرَبِيتَك', ['-ak heard as -ek (gender)', 'extra vowel I'])] whisper=0.037 unheard=[] lively=14.7
+     take 7: bad=1 [('البَرْق', ['article l not said (ال dropped)'])] whisper=0.000 unheard=[] lively=13.9
+     take 8: bad=1 [('البَرْق', ['article il- not said (ال dropped)'])] whisper=0.037 unheard=[] lively=12.8
+   => BEST bad=1 [(0, 'البَرْق', ['MSA q (Egyptian says a glottal stop)', 'article l not said (ال dropped)'])] whisper=0.037 (8 takes)  <-- CHECK
+      say: البَرْق ضَرَب عَرَبِيتَك وِانْتَ جُوَّاهَا.
+      heard: البرق ضرب عربيتك وانت جواه
+      phones: ɛ n b ɔ r q ɔ d ɔ r ɔ b a r ɔ b iː t a k i n t a ɡ ʊ w ɛ
+[1] P/Mohammed: تلتميت مليون فولت… تطلع ولا تفضل جواها؟
+     take 1: bad=2 [('تِطْلَع', ['I->U (unclear)']), ('تِفْضَل', ['I->U (unclear)'])] whisper=0.000 unheard=[] lively=15.3
+     take 2: bad=2 [('تِطْلَع', ['I->O (unclear)', 'extra vowel A']), ('تِفْضَل', ['dropped I'])] whisper=0.000 unheard=[] lively=16.0
+     take 3: bad=2 [('تِطْلَع', ['I->U (unclear)']), ('voice', ['third voice at 2.00 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.82)'])] whisper=0.000 unheard=[] lively=16.2
+     take 4: bad=5 [('تُلْتُمِيت', ['U->E (unclear)', 'U->E (unclear)']), ('تِطْلَع', ['I->O (unclear)']), ('وَلَّا', ['A->O']), ('تِفْضَل', ['I->U (unclear)']), ('جُوَّاهَا', ['dropped A'])] whisper=0.000 unheard=[] lively=14.4
+     take 5: bad=2 [('تِطْلَع', ['I->U (unclear)']), ('تِفْضَل', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=13.3
+     take 6: bad=2 [('تِطْلَع', ['I->O (unclear)']), ('جُوَّاهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.042 unheard=[] lively=15.2
+     take 7: bad=2 [('تِطْلَع', ['dropped I*']), ('تِفْضَل', ['I->O (unclear)'])] whisper=0.000 unheard=[] lively=13.4
+     take 8: bad=1 [('وَلَّا', ['A->O'])] whisper=0.000 unheard=[] lively=15.8
+   => BEST bad=1 [(4, 'وَلَّا', ['A->O'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: تُلْتُمِيت مليون فُولْت، تِطْلَع ولا تِفْضَل جُوَّاهَا؟
+      heard: 300 مليون فولت تطلع ولا تفضل جواها
+      phones: t ʊ l t ʊ m iː t m ɪ l j oː n f ɔ n t t ə t l ɑː w a l ɔ t ə v d a l ɡ ʊ w ɛ h ə
+[2] P/Mohammed: مخك بيقولك اطلع واجري.
+     take 1: bad=0 [] whisper=0.000 unheard=[] lively=30.1
+     take 2: bad=2 [('بِيْقُولَّك', ['MSA q (Egyptian says a glottal stop)']), ('وِاجْرِي', ['extra vowel I', 'extra vowel I where the script has a sukun', 'soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.048 unheard=[] lively=12.9
+     take 3: bad=0 [] whisper=0.048 unheard=[] lively=13.5
+   => BEST bad=0 [] whisper=0.0 (3 takes)
+      say: مُخَّك بِيْقُولَّك اِطْلَع وِاجْرِي.
+      heard: مخك بيقولك اطلع واجري
+      phones: m ʊ x ɔ ɡ b i ʊ n n a k ə t l aʊ w ɪ ɡ r i
+[3] P/Mohammed: ودي الغلطة اللي ممكن تموتك.
+     take 1: bad=1 [('تِمَوِّتَك', ['dropped I', 'dropped I'])] whisper=0.000 unheard=[] lively=13.2
+     take 2: bad=1 [('تِمَوِّتَك', ['I->E', 'dropped A', 'dropped I'])] whisper=0.000 unheard=[] lively=12.4
+     take 3: bad=3 [('مُمْكِن', ['extra vowel U where the script has a sukun']), ('تِمَوِّتَك', ['dropped I']), ('voice', ['third voice at 0.25 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.79)'])] whisper=0.000 unheard=[] lively=13.5
+     take 4: bad=0 [] whisper=0.000 unheard=[] lively=15.9
+     take 5: bad=0 [] whisper=0.000 unheard=[] lively=13.4
+   => BEST bad=0 [] whisper=0.0 (5 takes)
+      say: ودي الغَلْطَة اللي ممكن تِمَوِّتَك.
+      heard: ودي الغلطة اللي ممكن تموتك
+      phones: w y d iː l r ɔ l t a l ə m ʊ m k ɪ n t i m aʊ w ɪ t ɛ k
+[4] P/Mohammed: لو لمست المعدن ورجلك على الأرض… الكهربا هَتْعَدِّي من جسمك.
+     take 1: bad=2 [('وِرِجْلَك', ['-ak heard as -ek (gender)', 'extra vowel A where the script has a sukun']), ('الكَهْرَبَا', ['article il- not said (ال dropped)'])] whisper=0.000 unheard=[] lively=12.8
+     take 2: bad=2 [('وِرِجْلَك', ['-ak heard as -ek (gender)', 'extra vowel A where the script has a sukun']), ('الكَهْرَبَا', ['dropped A*'])] whisper=0.000 unheard=[] lively=13.9
+     take 3: bad=2 [('لَمَسْت', ['dropped A']), ('وِرِجْلَك', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=12.0
+     take 4: bad=1 [('وِرِجْلَك', ['-ak heard as -ek (gender)', 'extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=12.8
+     take 5: bad=1 [('وِرِجْلَك', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=18.0
+     take 6: bad=2 [('وِرِجْلَك', ['extra vowel A where the script has a sukun']), ('هَتْعَدِّي', ['extra vowel A'])] whisper=0.000 unheard=[] lively=16.5
+     take 7: bad=2 [('وِرِجْلَك', ['-ak heard as -ek (gender)', 'extra vowel A where the script has a sukun']), ('هَتْعَدِّي', ['extra vowel A'])] whisper=0.000 unheard=[] lively=12.8
+     take 8: bad=1 [('وِرِجْلَك', ['extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.1
+   => BEST bad=1 [(3, 'وِرِجْلَك', ['extra vowel A where the script has a sukun'])] whisper=0.0 (8 takes)  <-- CHECK
+      say: لو لمست المَعْدَن وِرِجْلَك على الأرض، الكَهْرَبَا هَتْعَدِّي مِن جِسْمَك.
+      heard: لو لمست المعدن ورجلك على الأرض الكهرباء هتعدي من جسمك
+      phones: l aʊ l e m e s t e l m aː d e n uː u r i ɡ l a k a l o l o r d e k o h r o b a h e t a d d i m i ŋ ɡ i s m a k
+[5] P/Mohammed: خليك جواها… الكهربا بتمشي على الحديد من برا وتنزل الأرض.
+     take 1: bad=2 [('الكَهْرَبَا', ['dropped A*', 'extra vowel O', 'extra vowel O where the script has a sukun']), ('voice', ['third voice at 0.50 s: sounds like Yara (the other sex) more than Mohammed (0.76 vs 0.80)', 'third voice at 1.00 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.80)'])] whisper=0.037 unheard=[] lively=14.2
+     take 2: bad=2 [('وِتِنْزِل', ['dropped I']), ('الأَرْض', ['article il- not said (ال dropped)'])] whisper=0.019 unheard=[] lively=13.5
+     take 3: bad=2 [('عَلَى', ['dropped A']), ('voice', ['third voice at 0.00 s: sounds like Yara (the other sex) more than Mohammed (0.66 vs 0.90)'])] whisper=0.019 unheard=[] lively=14.4
+     take 4: bad=1 [('voice', ['third voice at 2.50 s: sounds like Yara (the other sex) more than Mohammed (0.77 vs 0.87)'])] whisper=0.019 unheard=[] lively=14.5
+     take 5: bad=2 [('جُوَّاهَا', ['soft ج (j): Egyptian says a hard g, as moaz does']), ('الحَدِيد', ['article l not said (ال dropped)'])] whisper=0.019 unheard=[] lively=15.9
+     take 6: bad=3 [('الكَهْرَبَا', ['extra vowel A', 'extra vowel A where the script has a sukun']), ('مِن', ['dropped I']), ('voice', ['third voice at 0.75 s: sounds like Yara (the other sex) more than Mohammed (0.73 vs 0.77)'])] whisper=0.019 unheard=[] lively=17.8
+     take 7: bad=0 [] whisper=0.037 unheard=[] lively=14.4
+     take 8: bad=1 [('جُوَّاهَا', ['soft ج (j): Egyptian says a hard g, as moaz does'])] whisper=0.000 unheard=[] lively=19.3
+   => BEST bad=0 [] whisper=0.037 (8 takes)
+      say: خَلِّيك جُوَّاهَا، الكهربا بِتِمْشِي عَلَى الحديد مِن بَرَّا وِتِنْزِل الأَرْض.
+      heard: خليت جواها الكهرباء بتمشي على الحديد من برة وتنزل الأرض
+      phones: x a l iː ɡ uː w e h e e l k ɔ h r ɔ b ɑ b i t i m ʃ i a l a l ħ a d iː d m e n b ɔ r r a u t e n z e l a l o r d
+[6] P/Mohammed: ده اسمه قفص فاراداي.
+     take 1: bad=0 [] whisper=0.413 unheard=[] lively=16.6
+     take 2: bad=1 [('قَفَص', ['MSA q (Egyptian says a glottal stop)', 'said light (1.11 x plain a, needs <= 0.92): heavy letter not heard'])] whisper=0.308 unheard=[] lively=10.5
+     take 3: bad=1 [('اِسْمُه', ['dropped U'])] whisper=0.361 unheard=['فاراداي'] lively=23.5
+     take 4: bad=3 [('دَه', ['interdental th/dh (not Egyptian)']), ('قَفَص', ['A->U']), ('فَارَادَاي', ['dropped A*'])] whisper=0.255 unheard=[] lively=16.3
+     take 5: bad=3 [('دَه', ['dropped A']), ('قَفَص', ['MSA q (Egyptian says a glottal stop)']), ('فَارَادَاي', ['dropped A*'])] whisper=0.255 unheard=[] lively=15.2
+     take 6: bad=1 [('فَارَادَاي', ['dropped A*'])] whisper=0.308 unheard=['فاراداي'] lively=13.5
+     take 7: bad=0 [] whisper=0.361 unheard=['فاراداي'] lively=16.2
+     take 8: bad=1 [('فَارَادَاي', ['dropped A*'])] whisper=0.616 unheard=[] lively=15.1
+   => BEST bad=0 [] whisper=0.361 (8 takes)  <-- CHECK
+      say: ده اسمه قفص فَارَادَاي.
+      heard: دا اسمه أفص فردي
+      phones: d ɛ ɪ s m ʊ a f ɔ s ə f ɔ r a d eː
+[7] P/Mohammed: ومش الكاوتش اللي بيحميك… المعدن هو اللي بيحميك.
+     take 1: bad=2 [('الكَاوِتْش', ['I->U (unclear)']), ('بِيِحْمِيك', ['I->A (unclear)', 'extra vowel A where the script has a sukun'])] whisper=0.000 unheard=[] lively=13.7
+     take 2: bad=1 [('الكَاوِتْش', ['dropped I', 'article il- not said (ال dropped)'])] whisper=0.023 unheard=[] lively=10.2
