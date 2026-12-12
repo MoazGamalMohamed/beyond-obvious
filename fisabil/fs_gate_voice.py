@@ -9,6 +9,12 @@ code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=
 EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
 tts=VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
 ear=fs_ear.Ear(); S=fs_sound.Sound(); NAT=fs_gate.Native()
+TREF=json.load(open(os.environ["FS_TWIN_REF"])) if os.environ.get("FS_TWIN_REF") else None
+if TREF:
+    import fs_twin; TWIN=fs_twin.Twin(S)
+ABANK=None
+if os.environ.get("FS_AUDIO_BANK"):          # moaz's own word recordings (private): the vowel listener judges against them
+    import fs_formant; _b=json.load(open(os.environ["FS_AUDIO_BANK"])); ABANK=fs_formant.Listener(_b["bank"],_b["stats"])
 LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
 HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
@@ -31,6 +37,9 @@ for i in idx:
         if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
     for j,t in enumerate(toks):
         if FT.lex_key(t) in FT.SAY_AS and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="diac"      # learned spelling wins over every default
+    if ABANK:
+        for j,t in enumerate(toks):
+            if FT.bare(t) in ("مية","المية","والمية","بمية","للمية"): modes[j]="alt0"   # bare «مية» came out mīya (hundred) in 3 of 8 takes; «مَيْيَة» matched his recording
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
     for k in range(K):
@@ -52,17 +61,27 @@ for i in idx:
         gfl=fs_gate.geem_flags(tg,ph)+fs_gate.ipa_q_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
         r=ear.judge(p,text)
         same=[]
-        if LREF and str(i) in LREF:          # moaz read THIS line: each word against his rendering in the same sentence
+        if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
+            tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
+            same=[(tg[j],x["top"]) for j,x in enumerate(tw) if j<len(tg) and x["d"] is not None and (x["d"]>=0.14 or x["top"]>=0.38)]
+            heavy_bad=[]                                   # his own recording is the judge of heavy/light here
+            sfl=[f for f in sfl if f[2] not in ("not_like_moaz","vowel_rare")]   # the twin replaces the word-bank guesses
+        elif LREF and str(i) in LREF:
             perV,_=fs_gate.split_words(tg,syms)
             same=[(tg[j],round(fs_gate.dist(fs_gate.vsig(perV[j]),fs_gate.vsig(h)),1)) for j,h in enumerate(LREF[str(i)]["he"]) if j<len(perV)]
             same=[x for x in same if x[1]>=1.0]
-        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+3*len(heavy_bad)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+len(same)
-        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,heavy_bad=[w for w,_ in heavy_bad],hes=[h[2] for h in hes],
+        fd=[]
+        if ABANK:                            # vowel listener: each word's resonance track against his recordings of that word
+            fd=[(tg[j],ABANK.word(p,wv[j][1],wv[j][2],toks[j])) for j in range(min(len(tg),len(wv)))]
+            fdt=[toks[j] for j,x in enumerate(fd) if x[1] is not None]; fd=[x for x in fd if x[1] is not None]
+            same=same+[x for x,t in zip(fd,fdt) if x[1]>=ABANK.limit(t)]
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+3*len(heavy_bad)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+(2 if (TREF or ABANK) else 1)*len(same)+(round(sum(x[1] for x in fd)/max(1,len(fd)),2) if fd else 0)
+        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,vowel=fd,heavy_bad=[w for w,_ in heavy_bad],hes=[h[2] for h in hes],
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
         os.remove(raw)
-        if score==0: break
-        badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if x[1]>=1.3}
+        if score<2: break
+        badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if (TREF or ABANK or x[1]>=1.3)}|{fs_ear.norm(w) for w,_ in heavy_bad}
         for j,t in enumerate(toks):
             if fs_ear.norm(t) in badw or fs_ear.norm(tg[j]) in badw: modes[j]=FT.next_mode(modes[j],FT.lex_key(t))
     best=min(cands,key=lambda c:(c["score"],c["k"]))
