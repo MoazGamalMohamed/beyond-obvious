@@ -15,6 +15,17 @@ Rules learnt the hard way:
 # source "egref": vowels corrected against native Egyptian speech (speech-conditioned tashkeel of ~97k
 # utterances, HF Rabe3/egyptian-arabic-tts-diacritized), Dec 7 audit (fs_ref_audit.py)
 LEX = {
+    # cinematic line, episode 1 (lightning + car), Dec 12 2026: words outside the shorts' vocabulary
+    "عربيتك": ("عَرَبِيتَك", "your car", "author"), "وانت": ("وِانْتَ", "while you", "author"), "تلتميت": ("تُلْتُمِيت", "300 (before a noun)", "author"),
+    "فولت": ("فُولْت", "volt", "author"), "تفضل": ("تِفْضَل", "stay", "author"), "اطلع": ("اِطْلَع", "get out!", "author"),
+    "واجري": ("وِاجْرِي", "and run!", "author"), "الغلطة": ("الغَلْطَة", "the mistake", "author"), "تموتك": ("تِمَوِّتَك", "kill you", "author"),
+    "لمست": ("لَمَسْت", "you touched", "author"), "المعدن": ("المَعْدَن", "the metal", "author"), "ورجلك": ("وِرِجْلَك", "and your foot", "author"),
+    "هتعدي": ("هَتْعَدِّي", "will pass through", "author"), "خليك": ("خَلِّيك", "stay", "author"), "جسم": ("جِسْم", "body", "author"),
+    "وتنزل": ("وِتِنْزِل", "and goes down", "author"), "قفص": ("قَفَص", "cage", "author"), "فاراداي": ("فَارَادَاي", "Faraday", "author"),
+    "بيحميك": ("بِيِحْمِيك", "protects you (m)", "author"), "اركن": ("اِرْكِن", "park!", "author"), "وشغل": ("وِشَغَّل", "and switch on", "author"),
+    "الانتظار": ("الاِنْتِظَار", "the hazard lights", "author"), "اقفل": ("اِقْفِل", "close!", "author"), "وابعد": ("وِابْعِد", "and keep away", "author"),
+    "واستنى": ("وِاسْتَنَّى", "and wait", "author"), "رعد": ("رَعْد", "thunder", "author"), "تابعنا": ("تَابِعْنَا", "follow us", "author"),
+    "بيختار": ("بِيِخْتَار", "chooses", "author"),
     "مخضوضة": ("مَخْضُوضَة", "", "moaz"),   # moaz Dec 9: B38 «وشكلها مخضوضة» (not متخضة); natives: مَخْضُوض
     "هنموت": ("هَنْمُوت", "we will die (of)", "author"),
     "هكسب": ("هَكْسَب", "I will gain", "author"), "هسكن": ("هَسْكُن", "I will live (reside)", "author"),

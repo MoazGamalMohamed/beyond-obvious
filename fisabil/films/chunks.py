@@ -40,4 +40,18 @@ def chunks():
             out[code] = types.SimpleNamespace(EP=ep, HEADER=title or film.TITLE, TAIL=0.5, CAPTION=film.TITLE,
                                               PIN=getattr(film, "COMMENT", film.TITLE), SHOTS=shots, TRANS=trans,
                                               SFX=sfx, SCREEN_TEXT=screen, FILM=n, CHAPTER=ch)
+    try:                                               # cinematic line: sound-only chunks FS-F90nn (films/cine_voice.py)
+        from cine_voice import CINE
+        for k, c in sorted(CINE.items()):
+            code = f"FS-F90{k:02d}"
+            _m, _c = music("Investigations")
+            ep = dict(code=code, kind="سينما", title=c["title"], hook=c["title"], music=_m, credit=_c,
+                      lines=lines(*[("P", t) for t in c["lines"]]))
+            beats = [dict(shot="scene", bg="sky", who="P") for _ in c["lines"]]
+            shots, trans, sfx, screen = build(ep, beats)
+            out[code] = types.SimpleNamespace(EP=ep, HEADER=c["title"], TAIL=0.5, CAPTION=c["title"],
+                                              PIN=c.get("comment", c["title"]), SHOTS=shots, TRANS=trans,
+                                              SFX=sfx, SCREEN_TEXT=screen, FILM=90, CHAPTER=f"cine{k}")
+    except Exception as e:                             # a broken cine script must never stop the films
+        print("cine voice chunks not loaded:", e)
     return out
