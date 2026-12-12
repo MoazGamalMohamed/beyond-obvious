@@ -363,7 +363,7 @@ def hear(whisper, wav_path):
 STRICT_DEFAULT = "moaz"
 # words moaz reported by ear whose lexicon entry carries another source: strict as before (every vowel), so nothing
 # he already caught can come back through the fast lane. Add a word here (or give it source "moaz") on every report.
-MOAZ_HEARD = set("""قبل حباية واحدة تمانية بتطول تطلع هتطول وتطول القمر ناحية بسرعة الصاروخ البلحة الناشفة سرعة
+MOAZ_HEARD = set("""سايل الباليه حرارة قبل حباية واحدة تمانية بتطول تطلع هتطول وتطول القمر ناحية بسرعة الصاروخ البلحة الناشفة سرعة
 ضوافرك الشرق ست شهور بتتاوب آخر عدتني عديتني وعديتني نفسها""".split())
 
 
