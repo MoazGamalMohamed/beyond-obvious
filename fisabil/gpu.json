@@ -1,6 +1,6 @@
 {
  "_comment": "Fi Sabil GPU voicing: mode push = build wave `wave` (one dataset + `shards` Kaggle sessions of 2 x T4, `per_gpu` workers per GPU, listeners on the GPU when the image allows) and then manage; mode manage = only run the manager over `waves`.",
- "mode": "push",
+ "mode": "manage",
  "wave": "fast1",
  "episodes": [
   "FS-F9101",
@@ -17,8 +17,8 @@
  "takes": 12,
  "parallel": 4,
  "accelerator": "",
- "wait_min": 100,
- "_note": "Dec 12 04:55Z: FAST LANE test (voice + both listeners on the GPU, fisabil_tts.STRICT_DEFAULT moaz): the cinematic chunk as FS-F9101 (GPU copy of FS-F9001) + the 8 February ultra-shorts U09-U16.",
+ "wait_min": 90,
+ "_note": "Dec 12 06:35Z: wave fast1 sat QUEUED on Kaggle for the whole first 100 min (never got a GPU session); manage again to see if it starts.",
  "waves": [
   "fast1"
  ],
