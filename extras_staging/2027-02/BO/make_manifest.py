@@ -2,21 +2,21 @@ import json, subprocess, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 TAIL = "\n\nAnimated science explainer. Narration is AI-generated."
 R = [
- ("2027-02-02", "BO-E22", "BO-M17_cloud-weight.mp4", "A fluffy cloud weighs about 500 tonnes",
-  "How Heavy Is a Cloud? ☁️ #shorts",
-  "A fair-weather cloud about 1 km across holds roughly half a gram of water in every cubic metre. Add it up and that fluffy cloud weighs about 500 tonnes: as much as 100 elephants, floating over your head. ☁️🐘",
-  "USGS Water Science School, 'How much does a cloud weigh?'; UCAR/NCAR (Peggy LeMone): a typical cumulus ~500 t, about 100 elephants.", "#science #weather",
-  "Guess first: how many elephants would YOUR cloud weigh? ☁️🐘"),
- ("2027-02-06", "BO-E23", "BO-M18_moon-leaving.mp4", "The Moon drifts ~3.8 cm farther away every year",
-  "Is the Moon Leaving Us? 🌕 #shorts",
-  "Laser beams bounced off mirrors the Apollo astronauts left on the Moon show it drifting away from Earth by about 3.8 cm a year, roughly as fast as your fingernails grow. Earth's tides slowly push it outward. 🌕",
-  "NASA lunar laser ranging (Apollo 11/14/15 retroreflectors): recession ~3.8 cm per year.", "#space #science",
-  "If the Moon keeps drifting, what changes first here on Earth? 🌊👇"),
- ("2027-02-09", "BO-E24", "BO-M19_blood-vessels.mp4", "Your blood vessels are about 100,000 km long",
-  "How Long Are Your Blood Vessels? ❤️ #shorts",
-  "Laid end to end, an adult's arteries, veins and tiny capillaries add up to roughly 100,000 km: about two and a half times around the Earth. Most of that length is capillaries thinner than a hair. ❤️🌍",
-  "The Franklin Institute, 'The Heart: Blood Vessels' (~60,000 miles in an adult); Earth's equator 40,075 km.", "#science #body",
-  "Which surprised you more: the length or how thin they are? ❤️👇"),
+ ("2027-02-02", "BO-E22", "BO-M25_raindrop-shape.mp4", "A falling raindrop is shaped like a hamburger bun, not a tear",
+  "What Shape Is a Raindrop Really? 💧 #shorts",
+  "Everyone draws raindrops as teardrops, but no falling drop looks like that. Small drops are round. Bigger ones get pushed flat underneath by the air they fall through, so they look like the top of a hamburger bun. Drops bigger than about 4.5 mm break apart. 💧🍔",
+  "USGS Water Science School, 'The Shape of a Raindrop'; Villermaux & Bossa, Nature Physics 5, 697 (2009).", "#science #weather",
+  "Be honest: how did YOU draw raindrops as a kid? 💧👇"),
+ ("2027-02-06", "BO-E23", "BO-M26_butterfly-feet.mp4", "Butterflies taste with their feet",
+  "How Do Butterflies Taste Their Food? 🦋 #shorts",
+  "Butterflies have taste sensors on their legs. When a female lands on a leaf she drums it with her front feet to taste whether it's the right plant to lay her eggs on. 🦋🌿",
+  "Ozaki K. et al., Nature Communications 2, 542 (2011): a gustatory receptor on swallowtail forelegs used to recognise host plants; Smithsonian Institution, 'Butterflies'.", "#science #animals",
+  "If you tasted with your feet, what's the first thing you'd step on? 🦶👇"),
+ ("2027-02-09", "BO-E24", "BO-M27_giraffe-neck.mp4", "A giraffe's neck has 7 bones, the same as yours",
+  "How Many Bones Are in a Giraffe's Neck? 🦒 #shorts",
+  "A giraffe's neck has seven bones, exactly as many as yours. Almost every mammal has seven. The giraffe's are just much longer: each one can be up to about 25 cm. 🦒",
+  "Smithsonian's National Zoo, 'Giraffe'; Badlangana, Adams & Manger, Journal of Anatomy 214 (2009): the giraffe cervical vertebral column.", "#science #animals",
+  "Guess: which mammal has the most neck bones? (Hint: it's slow) 🦥👇"),
  ("2027-02-13", "BO-E25", "BO-M20_ice-floats.mp4", "Water grows about 9% when it freezes",
   "Why Does Ice Float? 🧊 #shorts",
   "When water freezes, its molecules lock into an open hexagon pattern that takes up about 9% more space. Same weight, more space, so ice is lighter than the water around it and floats, with about 90% of it under the surface. That's also why frozen pipes burst. 🧊",
@@ -37,11 +37,11 @@ R = [
   "Dolphins have to choose every breath, so they can't fully switch off. Instead one half of the brain sleeps while the other half stays awake to surface for air and watch for danger, often with one eye open. Then they swap. 🐬",
   "Mukhametov et al., Brain Research 134, 581 (1977); Rattenborg, Amlaner & Lima, Neurosci. Biobehav. Rev. 24, 817 (2000).", "#science #animals",
   "Would you want half-brain sleep? What would you do with the awake half? 🐬👇"),
- ("2027-02-27", "BO-E29", "BO-M24_pacific-moons.mp4", "The Pacific is wider than five Moons",
-  "How Wide Is the Pacific Ocean? 🌊 #shorts",
-  "At its widest, from Indonesia to Colombia, the Pacific stretches about 19,800 km. The Moon is 3,474 km across, so more than five Moons fit side by side. The Pacific covers about a third of Earth's whole surface. 🌊🌕",
-  "Encyclopaedia Britannica / NOAA, 'Pacific Ocean' (greatest width ~19,800 km, area ~165 million km²); NASA Moon fact sheet (diameter 3,474.8 km).", "#geography #space",
-  "Guess: how many Earths would fit across the Pacific? 🌍👇"),
+ ("2027-02-27", "BO-E29", "BO-M28_polar-bear-skin.mp4", "A polar bear's skin is black and its hairs are clear",
+  "What Colour Is a Polar Bear's Skin? 🐻‍❄️ #shorts",
+  "Under all that fur, a polar bear's skin is black, which soaks up sunlight. And the fur isn't really white: each hair is clear and hollow, and only looks white because it scatters light, the same way snow does. 🐻‍❄️",
+  "Polar Bears International, 'Are polar bears white?'; Stirling I., Polar Bears: The Natural History of a Threatened Species (2011).", "#science #animals",
+  "What other 'white' thing do you think is secretly see-through? ❄️👇"),
 ]
 ents = []
 for date, code, f, topic, yt, body, src, tags, fc in R:
@@ -54,8 +54,8 @@ for date, code, f, topic, yt, body, src, tags, fc in R:
                                    bed_gaps_db=qa.get("bed_gaps_db"), worst_noise_burst_db=qa.get("worst_noise_burst_db"))))
 man = dict(batch="BO-february-extras", brand="BO", created="2026-12-12",
            notes=("Eight Beyond Obvious ultra-shorts for February 2027, 17:00Z Tuesdays and Saturdays (Feb 2 - Feb 27), no Fridays "
-                  "(BO film teaser). No topic repeats a BO episode, December/January micro or another brand's caption (grep of all "
-                  "schedules on main). New for February (moaz, Dec 8): 1.5 s follow nudge 'New weird fact every day' after the payoff, "
+                  "(BO film teaser). No topic repeats a BO episode, a December/January micro or a What If Lab / Idiom Zoo caption (keyword grep of "
+                  "every schedule and manifest on main, Dec 12). New for February (moaz, Dec 8): 1.5 s follow nudge 'New weird fact every day' after the payoff, "
                   "first_comment = a question (never a link), and the clean-audio mix (tonal SFX, music -15/-24 dB under the voice) "
                   "checked by audio_qa_micro.py on each final file (all pass, -14 LUFS). Narration checked with Whisper small.en."),
            count=len(ents), entries=ents)

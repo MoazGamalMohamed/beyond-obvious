@@ -19,5 +19,5 @@ Still to come in this folder: 4 IZ Sunday motivational songs (Feb 7/14/21/28, 22
 ultras wait for the reworked WL look/voice/music. Fi Sabil February ultras (FS-U09..U16) are voiced on the
 Fi Sabil branch and stay unpublished while FS is on hold.
 
-Rebuild: BO = `extras_engines/bo/bo_micro_17..24.py` (bo_nb.py + bo_micro_kit.py + bo_draw.py);
+Rebuild: BO = `extras_engines/bo/bo_micro_20..23.py` and `bo_micro_25..28.py` (bo_nb.py + bo_micro_kit.py + bo_draw.py);
 IZ = `extras_engines/iz/iz_micro.py IZ/_source/<IZ0NN>` + the episode's `songs_idiomzoo_v2/<slug>.wav` as master.wav.
