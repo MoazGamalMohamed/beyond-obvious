@@ -25,12 +25,37 @@ PRE = "FS-F9002"
 CUT = 0.15                                  # a shot starts this long before its line
 SECTION = {3, 7, 12, 17, 20, 25, 30, 33, 36}
 LINES, WORDS, T, END = [], [], [], 0.0
+HAVE_VO = False
 
 
-def load(vo):
-    global LINES, WORDS, T, END
-    LINES = json.load(open(os.path.join(vo, PRE + "_lines.json"), encoding="utf-8"))
-    WORDS = json.load(open(os.path.join(vo, PRE + "_words.json"), encoding="utf-8"))
+def _script_lines(path):
+    import re
+    out = []
+    for ln in open(path, encoding="utf-8"):
+        m = re.match(r"^(\d+)\. (.+)$", ln.strip())
+        if m: out.append(m.group(2))
+    return out
+
+def load(vo, pre=None, script=None, section=None):
+    """Timing from the voice package when it exists; otherwise estimated from the script alone (same shots, same
+    captions), so the pictures are finished before the voice arrives and only move when it does."""
+    global LINES, WORDS, T, END, PRE, SECTION, HAVE_VO
+    if pre: PRE = pre
+    if section is not None: SECTION = set(section)
+    lj = os.path.join(vo, PRE + "_lines.json") if vo else ""
+    HAVE_VO = bool(vo) and os.path.exists(lj)
+    if HAVE_VO:
+        LINES = json.load(open(lj, encoding="utf-8"))
+        WORDS = json.load(open(os.path.join(vo, PRE + "_words.json"), encoding="utf-8"))
+    else:
+        LINES, WORDS = [], []
+        for i, tx_ in enumerate(_script_lines(script)):
+            ws = tx_.split(); d = 0.31 * len(ws) + 0.22 * sum(tx_.count(ch) for ch in "…،.:؟") + 0.3
+            LINES.append({"i": i, "text": tx_, "dur": round(d, 2)})
+            tot = sum(len(w) + 2 for w in ws); acc = 0.0; row = []
+            for w in ws:
+                dd = (d - 0.2) * (len(w) + 2) / tot; row.append([w, round(acc, 3), round(acc + dd, 3)]); acc += dd
+            WORDS.append(row)
     T = []; t = 0.25
     for i, l in enumerate(LINES):
         if i in SECTION: t += 0.27
@@ -701,14 +726,14 @@ def shot(c, i, u, d, t):
             tx(c, "تابع — فيلم جديد كل أسبوع", CX, 990, 56, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
 
 
-def frame(t):
+def frame(t, shotfn=None):
     surf = skia.Surface(W, H); c = surf.getCanvas(); N.CLOUD_A[0] = 1.0
     i = 0
     for k in range(len(T)):
         if t >= T[k] - CUT: i = k
-    s0 = T[i] - CUT if i else 0.0; nx = (T[i + 1] - CUT) if i + 1 < len(T) else END
+    nx = (T[i + 1] - CUT) if i + 1 < len(T) else END
     u = max(0.0, t - (T[i] - CUT)); d = nx - (T[i] - CUT)
-    shot(c, i, u, d, t)
+    (shotfn or shot)(c, i, u, d, t)
     fl = max((0.0,) + tuple(1 - abs(t - (x - CUT)) / 0.07 for x in T[1:]))      # a 2-frame light cut between shots
     if fl > 0: c.drawPaint(skia.Paint(Color=skia.Color(255, 250, 235, int(55 * fl))))
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(
@@ -720,39 +745,47 @@ def frame(t):
 
 # ------------------------------------------------------------------ sound: voice + score
 SR = 44100
-def mix(vo, out):
+A1, C2, D2, E2, F1, G1 = 55.0, 65.41, 73.42, 82.41, 43.65, 49.0
+
+def j01_cfg():
+    return dict(roots=[A1, A1, F1, D2 / 2, A1, C2, D2 / 2, E2 / 2, F1, A1], clock=(0, 4, 7, 8), quiet=(T[15], T[17]),
+                bright=[(T[20], T[25]), (T[33], END)], open_hit=T[0] - CUT + 0.62,
+                hits=(T[4], T[10] + 1.2, T[16] + 1.7, T[29] + 0.3, T[35] + 1.6), chimes=(T[20], T[21], T[23]),
+                risers=((T[2], T[2] + 2.0), (T[9] + 2.2, T[10] + 1.2), (T[28], T[29] + 0.3)))
+
+def mix(vo, out, cfg=None):
+    """Score = one pedal note per chapter, eighth-note bass, a tick-tock clock, a returning motif, risers into the hits.
+    cfg: roots (per chapter), clock (chapters where the clock is loud), quiet (a,b) = pulse drops to a heartbeat,
+    bright [(a,b)] = motif answers a fifth higher, open_hit, hits, chimes, risers [(a,b)]."""
+    cfg = cfg or j01_cfg()
     n = int((END + 0.2) * SR); t = np.arange(n) / SR; m = np.zeros(n)
-    A1, C2, D2, E2, F1, G1 = 55.0, 65.41, 73.42, 82.41, 43.65, 49.0
     def env(a, b, r=0.6): return np.clip((t - a) / r, 0, 1) * np.clip((b - t) / r, 0, 1)
-    sec = [T[0] - 0.25, T[3], T[7], T[12], T[17], T[20], T[25], T[30], T[33], T[36], END]
-    roots = [A1, A1, F1, D2 / 2, A1, C2, D2 / 2 * 1.0, E2 / 2, F1, A1]            # one pedal note per chapter
-    for k in range(10):
+    sec = [T[0] - 0.25] + [T[k] for k in sorted(SECTION) if k < len(T)] + [END]; nch = len(sec) - 1
+    roots = [cfg["roots"][k % len(cfg["roots"])] for k in range(nch)]
+    qa, qb = cfg.get("quiet", (1e9, 1e9)); bright = cfg.get("bright", [])
+    for k in range(nch):
         e = env(sec[k] - 0.3, sec[k + 1] + 0.3); r = roots[k]
         m += (N._tone(r, t) + 0.6 * N._tone(r * 2, t) + 0.35 * N._tone(r * 3, t)) * 0.30 * e
-    # driving eighth-note bass + a clock: tick-tock the whole way, louder where the film talks about time
     tt = 0.0; k = 0
     while tt < END - 0.8:
-        ch = max(j for j in range(10) if tt >= sec[j] - 0.01) if tt >= sec[0] else 0
-        r = roots[ch] * 2
-        quiet = ch == 3 and tt > T[15]                              # under water: the pulse drops to a heartbeat
+        ch = max(j for j in range(nch) if tt >= sec[j] - 0.01) if tt >= sec[0] else 0
+        r = roots[ch] * 2; quiet = qa < tt < qb
         if not quiet: N._pluck(m, tt, r * (1.5 if k % 8 == 6 else 1.0), 0.15 if k % 4 == 0 else 0.09, 0.16)
-        if k % 2 == 0:
-            loud = 0.075 if ch in (0, 4, 7, 8) else 0.035
-            N._pluck(m, tt, 1760 if k % 4 == 0 else 1320, loud, 0.035)
+        if k % 2 == 0: N._pluck(m, tt, 1760 if k % 4 == 0 else 1320, 0.075 if ch in cfg.get("clock", ()) else 0.035, 0.035)
         if quiet and k % 4 in (0, 1): N._hit(m, tt, 46, 0.22, 0.16, 62)
         tt += 0.25; k += 1
-    # a short falling motif that keeps coming back (A minor), answered higher in the steps chapter
     mot = [659.26, 587.33, 523.25, 493.88, 440.0, 0, 493.88, 0]
-    tt = T[3]; k = 0
+    tt = sec[1] if nch > 1 else 2.0; k = 0
     while tt < END - 1.5:
-        f = mot[k % 8]; up = 1.5 if T[20] <= tt < T[25] or tt >= T[33] else 1.0
-        if f and not (T[15] < tt < T[17]): N._pluck(m, tt, f * up / 2, 0.07, 0.4); N._pluck(m, tt, f * up, 0.03, 0.3)
+        f = mot[k % 8]; up = 1.5 if any(a <= tt < b for a, b in bright) else 1.0
+        if f and not (qa < tt < qb): N._pluck(m, tt, f * up / 2, 0.07, 0.4); N._pluck(m, tt, f * up, 0.03, 0.3)
         tt += 0.5; k += 1
-    N._hit(m, 0.0, 55, 0.5, 0.35, 110); N._hit(m, T[0] - CUT + 0.62, 38, 0.95, 0.7, 73.4)      # the splash
+    N._hit(m, 0.0, 55, 0.5, 0.35, 110)
+    if cfg.get("open_hit") is not None: N._hit(m, cfg["open_hit"], 38, 0.95, 0.7, 73.4)
     for x in sec[1:-1]: N._hit(m, x - CUT, 42, 0.55, 0.5, 110)
-    for x in (T[4], T[10] + 1.2, T[16] + 1.7, T[29] + 0.3, T[35] + 1.6): N._hit(m, x, 40, 0.6, 0.5, 98)
-    for x in (T[20], T[21], T[23]): N._pluck(m, x, 880, 0.16, 0.5); N._pluck(m, x, 1318.5, 0.10, 0.5)
-    for a, b in ((T[2], T[2] + 2.0), (T[9] + 2.2, T[10] + 1.2), (T[28], T[29] + 0.3)):          # tonal risers into the hits
+    for x in cfg.get("hits", ()): N._hit(m, x, 40, 0.6, 0.5, 98)
+    for x in cfg.get("chimes", ()): N._pluck(m, x, 880, 0.16, 0.5); N._pluck(m, x, 1318.5, 0.10, 0.5)
+    for a, b in cfg.get("risers", ()):
         sel = (t >= a) & (t < b); x = (t[sel] - a) / (b - a)
         m[sel] += 0.16 * x ** 2 * np.sin(2 * np.pi * np.cumsum(110 * 2 ** (x * 1.6)) / SR)
     rev = np.zeros(n)
@@ -761,21 +794,22 @@ def mix(vo, out):
     m = (m + 0.4 * rev) * np.clip(t / 0.03, 0, 1) * np.clip((END + 0.1 - t) / 1.2, 0, 1)
     m = np.tanh(m * 1.1); m = m / np.abs(m).max() * 0.9
     v = np.zeros(n)
-    for i, at in enumerate(T):
-        with wave.open(os.path.join(vo, "%s_%02d.wav" % (PRE, i))) as w:
-            x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768.0; sr = w.getframerate()
-            if w.getnchannels() > 1: x = x.reshape(-1, w.getnchannels()).mean(1)
-        x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
-        x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.16
-        j = int(at * SR); x = x[:max(0, n - j)]; v[j:j + len(x)] += x
+    if HAVE_VO:
+        for i, at in enumerate(T):
+            with wave.open(os.path.join(vo, "%s_%02d.wav" % (PRE, i))) as w:
+                x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768.0; sr = w.getframerate()
+                if w.getnchannels() > 1: x = x.reshape(-1, w.getnchannels()).mean(1)
+            x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
+            x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.16
+            j = int(at * SR); x = x[:max(0, n - j)]; v[j:j + len(x)] += x
     kk = int(0.18 * SR); e = np.clip(np.convolve(np.abs(v), np.ones(kk) / kk, "same") / 0.05, 0, 1)
     m = m * (0.60 - 0.42 * e) + np.clip(v, -0.98, 0.98); m = m / np.abs(m).max() * 0.92
     with wave.open(out, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype(np.int16).tobytes())
 
 
-def render(vo, out):
-    wav = out + ".wav"; mix(vo, wav)
+def render(vo, out, shotfn=None, cfg=None, tag="film"):
+    wav = out + ".wav"; mix(vo, wav, cfg)
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS),
          "-i", "-", "-i", wav, "-vf", "noise=alls=3:allf=t,scale=out_color_matrix=bt709,format=yuv420p",
@@ -784,22 +818,28 @@ def render(vo, out):
          "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     n = int(END * FPS)
     for k in range(n):
-        ff.stdin.write(np.ascontiguousarray(frame(k / FPS)).tobytes())
-        if k % 300 == 0: print("[j01] frame %d/%d" % (k, n), flush=True)
-    ff.stdin.close(); ff.wait(); os.remove(wav); print("[j01] wrote", out, "%.1fs" % END)
+        ff.stdin.write(np.ascontiguousarray(frame(k / FPS, shotfn)).tobytes())
+        if k % 300 == 0: print("[%s] frame %d/%d" % (tag, k, n), flush=True)
+    ff.stdin.close(); ff.wait(); os.remove(wav); print("[%s] wrote" % tag, out, "%.1fs" % END, "voice" if HAVE_VO else "NO VOICE (script timing)")
+
+
+def sheet(out, a=0, b=None, shotfn=None, cols=4):
+    b = len(T) - 1 if b is None else b; ts = []
+    for i in range(a, b + 1):
+        nx = T[i + 1] if i + 1 < len(T) else END - 0.8
+        ts += [T[i] + 0.3 * (nx - T[i]), T[i] + 0.85 * (nx - T[i])]
+    rows = (len(ts) + cols - 1) // cols; sh = Image.new("RGB", (480 * cols, 270 * rows))
+    for k, x in enumerate(ts): sh.paste(Image.fromarray(frame(x, shotfn)).resize((480, 270)), ((k % cols) * 480, (k // cols) * 270))
+    sh.save(out)
+
+
+def cli(argv, shotfn=None, cfgfn=None, pre=None, script=None, section=None, tag="film"):
+    """render VO_DIR OUT.mp4 | sheet VO_DIR OUT.png [first last] | frame VO_DIR T OUT.png   (VO_DIR may be '-': script timing)"""
+    load("" if argv[2] == "-" else argv[2], pre, script, section)
+    if argv[1] == "render": render(argv[2], argv[3], shotfn, cfgfn() if cfgfn else None, tag)
+    elif argv[1] == "frame": Image.fromarray(frame(float(argv[3]), shotfn)).save(argv[4])
+    elif argv[1] == "sheet": sheet(argv[3], int(argv[4]) if len(argv) > 4 else 0, int(argv[5]) if len(argv) > 5 else None, shotfn)
 
 
 if __name__ == "__main__":
-    load(sys.argv[2])
-    if sys.argv[1] == "render": render(sys.argv[2], sys.argv[3])
-    elif sys.argv[1] == "frame": Image.fromarray(frame(float(sys.argv[3]))).save(sys.argv[4])
-    elif sys.argv[1] == "sheet":
-        a = int(sys.argv[4]) if len(sys.argv) > 4 else 0; b = int(sys.argv[5]) if len(sys.argv) > 5 else len(T) - 1
-        ts = []
-        for i in range(a, b + 1):
-            nx = T[i + 1] if i + 1 < len(T) else END - 0.8
-            ts += [T[i] + 0.3 * (nx - T[i]), T[i] + 0.85 * (nx - T[i])]
-        cols = 4; rows = (len(ts) + cols - 1) // cols
-        sh = Image.new("RGB", (480 * cols, 270 * rows))
-        for k, x in enumerate(ts): sh.paste(Image.fromarray(frame(x)).resize((480, 270)), ((k % cols) * 480, (k // cols) * 270))
-        sh.save(sys.argv[3])
+    cli(sys.argv, tag="j01")
