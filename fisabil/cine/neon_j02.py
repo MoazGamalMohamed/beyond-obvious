@@ -19,6 +19,7 @@ from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky, SAND
 from neon_j01 import water, bubbles, splash, arrow, ring, tx, wt, carat
+from rig import figure, point, LEG
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRE = "FS-F9003"; SCRIPT = os.path.join(HERE, "films", "J02_rip_current.md")
@@ -49,18 +50,31 @@ def beach_side(c, t, shore=420.0, a=1.0, tower=True, umb=True):
         fill(c, fl, RED, 0.8 * a); stroke(c, fl, RED, 4, a)
 
 def swimmer_side(c, x, t, a=1.0, look=-0.9, fear=0.0, stroke_=0.0, arm_up=False, s=0.95, rise=70):
-    """Upright in the water; the head centre sits `rise` (x scale) above the surface. stroke_ > 0 = arms windmilling."""
-    y = SEA + (192 - rise) * s + 6 * math.sin(t * 2.6)
-    arm = None
-    if arm_up: arm = (x + 70 * s, y - 330 * s + 16 * math.sin(t * 11))
+    """Upright in the water (posable rig); the head centre sits `rise` (x scale) above the surface.
+    stroke_ > 0 = arms windmilling towards where he looks; arm_up = waving for help."""
+    f = -1 if look < 0 else 1
+    hip = (x, SEA - rise * s + 193 * s + 6 * math.sin(t * 2.6))
+    sh = point(hip, s, f, 0, 6, -92); hands = (None, None)
+    if arm_up: hands = (None, (sh[0] + (34 + 18 * math.sin(t * 9)) * s * f, sh[1] - 118 * s))
     elif stroke_ > 0:
-        ph = t * 9 * stroke_; arm = (x + math.copysign(110, look) * s * (0.6 + 0.4 * math.cos(ph)), y - 235 * s - 50 * s * math.sin(ph))
-    character(c, x, y, s, t, a, look=look, fear=fear, legs=False, arm=arm)
+        ph = t * 9 * stroke_; R_ = 84 * s
+        hands = tuple((sh[0] + f * R_ * math.cos(ph + k * math.pi), sh[1] - R_ * math.sin(ph + k * math.pi)) for k in (1, 0))
+    figure(c, hip, s, t, a, facing=f, gaze=look, fear=fear, hands=hands, arm_len=62 if arm_up else 48, feet=(None, None) if rise > 150 else ((x - 10 * s, hip[1] + 56 * s), (x + 14 * s, hip[1] + 50 * s)))
 
 def floater(c, x, t, a=1.0, s=0.9):
-    """Lying on the back on the surface: the rig turned on its side."""
-    c.save(); c.translate(x, SEA + 14 + 5 * math.sin(t * 2.2)); c.rotate(-84 + 3 * math.sin(t * 1.7))
-    character(c, 0, 120 * s, s, t, a, look=0.0, legs=True, blink_seed=0.3); c.restore()
+    """Lying on the back on the surface, arms and legs spread, face to the sky."""
+    y = SEA + 10 + 5 * math.sin(t * 2.2)
+    figure(c, (x + 40 * s, y), s, t, a, facing=1, lean=-90, gaze=0.0, arm_len=50, leg_len=36,
+           feet=((x + 150 * s, y + 10 * s), (x + 146 * s, y + 2 * s)), hands=((x - 70 * s, y + 26 * s), (x - 40 * s, y + 34 * s)))
+
+def walker(c, x, y, t, s=1.0, a=1.0, walk=0.0, **kw):
+    kw.setdefault("arm_len", 52)
+    feet = kw.pop("feet", (None, None))
+    if walk > 0:
+        ph = t * 7.0
+        feet = ((x + 22 * s * math.sin(ph) * walk, y - 10 * s * max(0, math.cos(ph)) * walk),
+                (x - 22 * s * math.sin(ph) * walk, y - 10 * s * max(0, -math.cos(ph)) * walk))
+    figure(c, (x, y - LEG * s), s, t, a, feet=feet, **kw)
 
 def wavy(x0, x1, y, t, amp=7, k=0.02, sp=3.0):
     p = skia.Path()
@@ -180,7 +194,7 @@ def shot(c, i, u, d, t):
         sx = lerp(900, 1180, k); shore = lerp(520, -900, ein(k) * 0.5 + 0.5 * k)
         cam(c, lerp(1.25, 1.12, seg(u, 0, d)) if i == 0 else lerp(1.5, 1.05, eout(k)), sx - 150 + 240 * (i == 0) * 0 , SEA - 110, t=t)
         side(shore)
-        swimmer_side(c, sx, t, look=-0.9, fear=0.8 * k, rise=lerp(150, 70, k))
+        swimmer_side(c, sx, t, look=-0.9, fear=0.8 * k, rise=lerp(195, 70, k))
         water(c, SEA, t, amp=6 + 8 * k)
         if i == 1:
             for j in range(3):
@@ -336,7 +350,9 @@ def shot(c, i, u, d, t):
     elif i == 33:
         cam(c, lerp(1.3, 1.45, seg(u, 0, d)), 560, SEA - 190, t=t)
         side(900, tower=False)
-        character(c, 440, SEA - 74, 1.0, t, look=0.9); water(c, SEA, t, amp=8)
+        hip = (440, SEA - 74 - LEG)
+        walker(c, 440, SEA - 74, t, facing=1, gaze=1, hands=(None, point(hip, 1.0, 1, 0, 34, -196)))   # shading his eyes, watching the sea
+        water(c, SEA, t, amp=8)
     # ---------------- 34 a patch where waves do not break is not a safe patch   35 it is the current   36 dark and calm, white around it
     elif i in (34, 35, 36):
         cam(c, lerp(1.0, 1.12, seg(u, 0, d)) if i == 34 else (lerp(1.25, 1.4, seg(u, 0, d)) if i == 35 else lerp(1.1, 1.0, seg(u, 0, d))), CX, 560 if i != 35 else 600, t=t)
@@ -347,17 +363,20 @@ def shot(c, i, u, d, t):
     elif i == 37:
         cam(c, lerp(1.15, 1.25, seg(u, 0, d)), CX - 150, SEA - 130, t=t)
         side(700, tower=False)
-        px = 520 + 90 * smooth(seg(u, 0.2, 1.0))
-        character(c, px, SEA - 50, 1.0, t, look=0.9, fear=0.5, walk=t * 8 * (u < 1.0), arm=(px + 90, SEA - 250))
+        wk = smooth(seg(u, 0.1 * d, 0.5 * d)); px = 520 + 120 * wk
+        walker(c, px, SEA - 50 - 10 * wk, t, facing=1, gaze=1, fear=0.6, walk=1.0 * (wk < 1), hands=(None, (px + 100, SEA - 210)))
         swimmer_side(c, 1500, t, look=-0.9, fear=0.9, arm_up=True, s=0.7); water(c, SEA, t, amp=10)
-        xmark(c, px + 160, SEA - 170, 80, seg(u, 0.9, 1.2), 1.0, w=16)
+        xmark(c, px + 230, SEA - 120, 80, seg(u, 0.5 * d, 0.7 * d), 1.0, w=16)
     # ---------------- 38 throw anything that floats, call the lifeguard
     elif i == 38:
         k = seg(u, 0.3, 1.3)
         cam(c, lerp(1.2, 1.1, k), CX - 100, SEA - 150, t=t)
         side(700)
-        character(c, 560, SEA - 46, 1.0, t, look=0.9, arm=(640 + 30 * (k > 0), SEA - 300 + 60 * (k > 0)))
-        bx = lerp(640, 1380, k); by = lerp(SEA - 300, SEA - 6, k) - 300 * math.sin(k * math.pi)
+        bx = lerp(630, 1380, k); by = lerp(SEA - 290, SEA - 6, k) - 300 * math.sin(k * math.pi)
+        wind = smooth(seg(u, 0.0, 0.3)) * (k <= 0)          # winds back, then throws
+        hd = (lerp(630, 560, wind), lerp(SEA - 290, SEA - 260, wind)) if k <= 0 else (lerp(630, 700, seg(k, 0, 0.2)), lerp(SEA - 290, SEA - 230, seg(k, 0, 0.2)))
+        if k <= 0: bx, by = hd
+        walker(c, 560, SEA - 46, t, facing=1, gaze=1, arm_len=64, hands=((600, SEA - 190), hd))
         swimmer_side(c, 1470, t, look=-0.9, fear=0.5 * (1 - k), arm_up=k < 1, s=0.75)
         buoy(c, bx, by, 46, t); water(c, SEA, t, amp=9)
     # ---------------- 39 not against it: sideways   40 the sea is stronger, you are smarter
@@ -371,7 +390,7 @@ def shot(c, i, u, d, t):
         k = smooth(seg(u, 0, d))
         cam(c, lerp(1.35, 1.2, k), 620, SEA - 170, t=t)
         side(900, tower=False); glow_blob(c, 600, SEA - 200, 420, GREEN, 0.12)
-        px = lerp(980, 560, k); character(c, px, lerp(SEA + 60, SEA - 62, seg(k, 0, 0.7)), 1.0, t, look=-0.8, walk=t * 6 * (k < 1)); water(c, SEA, t, amp=8)
+        px = lerp(980, 560, k); walker(c, px, lerp(SEA + 60, SEA - 62, seg(k, 0, 0.7)), t, facing=-1, gaze=-1, walk=1.0 * (k < 1)); water(c, SEA, t, amp=8)
     # ---------------- 41 brand + open loop (next: the fallen power line)
     else:
         wa = wt(41, "المرة", 1.5)
