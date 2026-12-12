@@ -181,3 +181,54 @@ def geem_flags(words, ipa):
     dbl = any(a.strip("ː") == "ɡ" and b.strip("ː") == "ɡ" for a, b in zip(t, t[1:])) or "ɡː" in t
     if dbl and not any("جّ" in w for w in gw): out.append("doubled geem [ɡɡ] heard")
     return [(w, "geem", d) for d in out for w in gw]
+
+
+RUN_ON = {"اللي", "واللي", "باللي", "للي"}     # words that lean on the next word: no breath, no drag
+
+
+def run_on_flags(wav, words):
+    """moaz (Dec 12): "why there is a pause after اللي". He says «اللي» in ~0.14 s and runs straight into the next
+    word; the voice dragged it to 0.20-0.26 s with a 50 ms dip before the next word. words = [[w, t0, t1], ...]."""
+    import soundfile as sf
+    a, sr = sf.read(wav); a = a.mean(1) if a.ndim > 1 else a
+    h = int(0.01 * sr); e = np.array([np.sqrt((a[k:k + h] ** 2).mean()) for k in range(0, len(a) - h, h)])
+    e = e / (np.percentile(e, 95) + 1e-9); out = []
+    for k, (w, t0, t1) in enumerate(words[:-1]):
+        if HARAKAT.sub("", w).strip("،.؟!…:") not in RUN_ON: continue
+        lo = e[int(max(0, t1 - 0.10) * 100):int((words[k + 1][1] + 0.10) * 100)] < 0.20
+        run = best = 0
+        for x in lo:
+            run = run + 1 if x else 0; best = max(best, run)
+        if t1 - t0 > 0.22 or best >= 6:
+            out.append((w, "hesitation", f"«{w}» {t1 - t0:.2f}s, dip {best * 10} ms before the next word (he: ~0.14 s, no dip)"))
+    return out
+
+
+def run_on_fix(wav, words, target=0.15, max_rate=1.6):
+    """shorten a dragged «اللي» to moaz's pace: time-compress only that word (ffmpeg atempo, pitch kept), splice with
+    8 ms crossfades; returns the new word times. The checks run on the result."""
+    import soundfile as sf, subprocess, tempfile
+    a, sr = sf.read(wav); a = a.mean(1) if a.ndim > 1 else a
+    words = [list(w) for w in words]; shift = 0.0; out = []; pos = 0; xf = int(0.008 * sr)
+    def add(seg):
+        nonlocal out
+        seg = np.asarray(seg, dtype=np.float64)
+        if out and len(out[-1]) > xf and len(seg) > xf:
+            r = np.linspace(0, 1, xf); out[-1][-xf:] = out[-1][-xf:] * (1 - r) + seg[:xf] * r; seg = seg[xf:]
+        out.append(seg.copy())
+    for k, (w, t0, t1) in enumerate(words):
+        b = HARAKAT.sub("", w).strip("،.؟!…:")
+        if b in RUN_ON and k < len(words) - 1 and t1 - t0 > 0.21:
+            rate = min(max_rate, (t1 - t0) / target); i0, i1 = int(t0 * sr), int(t1 * sr)
+            with tempfile.TemporaryDirectory() as td:
+                sf.write(td + "/i.wav", a[i0:i1], sr)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", td + "/i.wav", "-filter:a", f"atempo={rate:.3f}", td + "/o.wav"], check=True)
+                seg, _ = sf.read(td + "/o.wav")
+            add(a[pos:i0]); add(seg); pos = i1
+            cut = (i1 - i0 - len(seg)) / sr + 2 * xf / sr
+            words[k][1] = round(t0 - shift, 3); words[k][2] = round(t1 - shift - cut, 3); shift += cut
+        else:
+            words[k][1] = round(t0 - shift, 3); words[k][2] = round(t1 - shift, 3)
+    if pos == 0: return [list(w) for w in words]
+    add(a[pos:]); sf.write(wav, np.concatenate(out), sr)
+    return words

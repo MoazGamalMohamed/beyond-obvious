@@ -38,10 +38,13 @@ for i in idx:
             wt=word_times(raw,btext); wv,cut=P.tighten(raw,p,[list(x) for x in wt],btext,beats=FW.script_beats(btext),min_gap=0.12)
         except Exception as e:
             import shutil; shutil.copy(raw,p); wv=word_times(p,btext)
+        try: wv=fs_gate.run_on_fix(p,wv)          # «اللي» at moaz's pace (Dec 12)
+        except Exception as e: print("run_on_fix:",e)
         pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]
         syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
+        hes=fs_gate.run_on_flags(p,wv)
         gfl=fs_gate.geem_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
         r=ear.judge(p,text)
         same=[]
@@ -49,10 +52,10 @@ for i in idx:
             perV,_=fs_gate.split_words(tg,syms)
             same=[(tg[j],round(fs_gate.dist(fs_gate.vsig(perV[j]),fs_gate.vsig(h)),1)) for j,h in enumerate(LREF[str(i)]["he"]) if j<len(perV)]
             same=[x for x in same if x[1]>=1.0]
-        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+2*len(pz)+5*bool(voice_bad)+len(same)
-        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+len(same)
+        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,hes=[h[2] for h in hes],
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
-        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} same={same}",flush=True)
+        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
         os.remove(raw)
         if score==0: break
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if x[1]>=1.3}
