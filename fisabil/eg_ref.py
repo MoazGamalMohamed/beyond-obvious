@@ -21,6 +21,9 @@ _IDX = {}
 
 # kept after review (Dec 7). word key -> why our form stays
 REVIEWED = {
+    # J01 car in water (Dec 12)
+    "هتعملها": "Egyptian ti3mil (hatiʕmilha); the corpus tagger writes the MSA taʕmal",
+    "فك": "imperative fukk (undo the belt); the corpus has the noun/past fakk",
     # homographs: the corpus mostly has the other sense (moaz, Dec 8: بيعدي = contagious, not passes)
     "معدي": "muʕdi = contagious (the corpus's maʕaddi = passing is the other sense)",
     # Egyptian -it / -ik / ʕand- forms; the corpus tagger writes the MSA -at / -ak
