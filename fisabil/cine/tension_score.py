@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Procedural SUSPENSE score for the «فيزياء الخطر» tension edit — free, synthesised with numpy, written as a WAV.
-It is timed to the edit: a low drone swells, a riser sweeps up into the lightning STRIKE, a boom/impact lands on the
-strike, then a warm pad resolves (relief) under rain hiss. build(duration, strike_time, out) writes the WAV.
+"""Clean, serious, cinematic SUSPENSE cue for «فيزياء الخطر» — free, synthesised with numpy, written as a WAV.
+No noise/hiss (the earlier rain-hiss + white-noise crack read as "noisy"): everything here is harmonic.
+A low minor-key string drone swells, a tense high line rises into the lightning STRIKE, a clean sub-boom + tonal
+stab land on it, then a grave string pad resolves. Timed to the edit via build(duration, strike_time, out).
 
     python fisabil/cine/tension_score.py OUT.wav DURATION STRIKE_TIME
 """
@@ -11,79 +12,73 @@ import numpy as np
 SR = 44100
 
 
+def _string(f0, t, detune=0.004, nharm=6):
+    """A warm string/cello-like tone: a few detuned voices, harmonics rolled off 1/h. Purely harmonic (no noise)."""
+    s = np.zeros_like(t)
+    for v in (-detune, 0.0, detune):
+        f = f0 * (1 + v)
+        for h in range(1, nharm + 1):
+            s += (1.0 / h) * np.sin(2 * np.pi * f * h * t)
+    return s / (3 * nharm)
+
+
 def _norm(x, peak=0.89):
-    m = np.max(np.abs(x)) + 1e-9
-    return x / m * peak
-
-
-def _sweep(t, f0, f1, t0, t1):
-    """phase-continuous sine sweep f0->f1 over [t0,t1], silent outside."""
-    out = np.zeros_like(t)
-    m = (t >= t0) & (t < t1)
-    if not m.any():
-        return out
-    tt = t[m]; u = (tt - t0) / (t1 - t0)
-    freq = f0 * (f1 / f0) ** u
-    dt = 1.0 / SR
-    phase = 2 * np.pi * np.cumsum(freq) * dt
-    out[m] = np.sin(phase)
-    return out
+    return x / (np.max(np.abs(x)) + 1e-9) * peak
 
 
 def build(duration, strike, out):
-    N = int(duration * SR); t = np.arange(N) / SR
-    mix = np.zeros(N)
+    N = int(duration * SR); t = np.arange(N) / SR; mix = np.zeros(N)
 
-    # 1) low detuned drone, swelling toward the strike, then pulled down after it
-    swell = np.clip(t / max(0.1, strike), 0, 1) ** 1.6
-    after = np.clip(1 - (t - strike) / 1.2, 0.25, 1); after[t < strike] = 1
-    drone = (np.sin(2 * np.pi * 55.0 * t) + np.sin(2 * np.pi * 55.4 * t) + 0.5 * np.sin(2 * np.pi * 110.0 * t))
-    mix += drone * (0.07 + 0.20 * swell) * after
+    # 1) low minor-key drone (A minor: A1 55, C2 65.4, E2 82.4), swelling toward the strike, cut on it
+    swell = np.clip(t / max(0.1, strike), 0, 1) ** 1.8
+    # drone dips sharply on the strike but keeps a soft sustain (floor 0.18) so the music never vanishes
+    gate = np.where(t < strike, 1.0, 0.18 + 0.82 * np.exp(-(t - strike) / 0.3))
+    drone = _string(55.0, t) + 0.6 * _string(82.41, t) + 0.5 * _string(65.41, t)
+    mix += drone * (0.06 + 0.30 * swell) * gate
 
-    # 2) a soft ticking pulse that accelerates toward the strike (unease)
-    pulse = np.zeros(N); b = strike
-    while b > 0.3:
-        i = int(b * SR); L = int(0.05 * SR)
+    # 2) a tense high string line rising in the last ~3 s before the strike (dread, musical not noisy)
+    r0 = max(0.0, strike - 3.0)
+    tense = _string(220.0, t) + 0.7 * _string(233.08, t)       # A3 + a tense minor-2nd Bb3
+    tenv = np.clip((t - r0) / max(0.1, strike - r0), 0, 1) ** 2 * (t < strike)
+    mix += tense * tenv * 0.10
+
+    # 3) a slow, soft heartbeat pulse accelerating toward the strike (clean sine thuds)
+    b = strike
+    while b > 0.4:
+        i = int(b * SR); L = int(0.14 * SR); k = np.arange(min(L, N - i))
         if 0 <= i < N:
-            seg = np.exp(-np.arange(min(L, N - i)) / (0.012 * SR)) * np.sin(2 * np.pi * 150 * np.arange(min(L, N - i)) / SR)
-            mix[i:i + len(seg)] += 0.18 * seg
-        b -= max(0.22, (b / strike) * 0.7)   # intervals shorten as we approach
+            mix[i:i + len(k)] += 0.14 * np.exp(-k / (0.05 * SR)) * np.sin(2 * np.pi * 60 * k / SR)
+        b -= max(0.30, (b / strike) * 0.8)
 
-    # 3) riser sweep into the strike (200 Hz -> 2.2 kHz over 2.4 s), volume rising
-    r0 = max(0.0, strike - 2.4)
-    riser = _sweep(t, 200, 2200, r0, strike)
-    renv = np.clip((t - r0) / max(0.1, strike - r0), 0, 1) ** 2; renv[t >= strike] = 0
-    mix += riser * renv * 0.22
-
-    # 4) IMPACT on the strike: sub boom + bright noise crack + tail
+    # 4) clean IMPACT on the strike: sub-boom + a low tonal brass-like stab (no white noise)
     si = int(strike * SR)
     if si < N:
-        L = N - si; k = np.arange(L)
-        boom = np.exp(-k / (0.25 * SR)) * np.sin(2 * np.pi * 42 * k / SR)                 # sub thud
-        crack = np.exp(-k / (0.03 * SR)) * np.random.uniform(-1, 1, L)                     # transient crack
-        tail = np.exp(-k / (0.9 * SR)) * np.sin(2 * np.pi * 70 * k / SR)                    # low tail
-        mix[si:] += 0.6 * boom + 0.33 * crack + 0.2 * tail
+        k = np.arange(N - si)
+        boom = np.exp(-k / (0.38 * SR)) * np.sin(2 * np.pi * 48 * k / SR)
+        stab = np.exp(-k / (0.13 * SR)) * (np.sin(2 * np.pi * 110 * k / SR) + 0.5 * np.sin(2 * np.pi * 220 * k / SR))
+        mix[si:] += 0.55 * boom + 0.28 * stab
 
-    # 5) relief pad after the strike: warm major triad fading in, gentle
+    # 5) grave resolving string pad after the strike (A minor, higher octave), slow and serious, present
     p0 = strike + 0.25
-    penv = np.clip((t - p0) / 1.4, 0, 1) * np.clip(1 - (t - (duration - 1.6)) / 1.6, 0, 1)
-    pad = sum(np.sin(2 * np.pi * f * t) for f in (196.0, 246.9, 293.7))                    # G major-ish
-    mix += pad * penv * 0.07
+    penv = np.clip((t - p0) / 1.3, 0, 1) * np.clip((duration - t) / 1.6, 0, 1)
+    pad = _string(110.0, t) + 0.7 * _string(130.81, t) + 0.6 * _string(164.81, t)
+    mix += pad * penv * 0.19
 
-    # 6) rain hiss bed (band-limited noise), quiet, present throughout
-    noise = np.random.uniform(-1, 1, N)
-    kern = np.ones(40) / 40
-    hiss = np.convolve(noise, kern, "same") - np.convolve(noise, np.ones(400) / 400, "same")
-    mix += hiss * 0.05
+    # 6) light clean reverb (a few decaying taps — space, no hiss)
+    rev = np.zeros(N)
+    for d_ms, g in [(37, 0.30), (53, 0.24), (79, 0.18), (113, 0.13), (170, 0.09)]:
+        d = int(d_ms / 1000 * SR)
+        if d < N: rev[d:] += g * mix[:N - d]
+    mix = mix + 0.34 * rev
 
-    # gentle global fade in/out
-    fin = np.clip(t / 0.6, 0, 1); fout = np.clip((duration - t) / 1.2, 0, 1)
+    # gentle global fades, normalise
+    fin = np.clip(t / 0.8, 0, 1); fout = np.clip((duration - t) / 1.3, 0, 1)
     mix = _norm(mix * fin * fout)
 
     pcm = (mix * 32767).astype(np.int16)
     with wave.open(out, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    print("[score] wrote %s  dur=%.1fs strike=%.2fs" % (out, duration, strike))
+    print("[score] wrote %s  dur=%.1fs strike=%.2fs (clean, no-noise)" % (out, duration, strike))
 
 
 if __name__ == "__main__":

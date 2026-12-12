@@ -196,18 +196,17 @@ def sc_calm(t, dur):
     base = rain(base, t, 60)
     base = flashwin(base, fl * 0.5)
     base = scrim(base, 0.0, 0.2, 150, invert=True)
-    base = scrim(base, 0.66, 1.0, 210)
-    base = kinetic(base, "الصاعقة بتقرّب من عربيتك", int(H * 0.76), t, 0.4, 64, hold=99)
+    base = scrim(base, 0.70, 1.0, 200)
+    # one quiet, serious framing line only — the acting carries the feeling
+    base = kinetic(base, "الصاعقة ممكن تضرب عربيتك في أي لحظة", int(H * 0.80), t, 0.5, 50,
+                   weight="Bold", hold=dur - 0.8)
     return out_rgb(base, shake(int(2 * fl)))
 
 def sc_scared(t, dur):
-    """Close on his face — the stakes question."""
+    """Close on his face as the storm bears down — no words; the performance carries it."""
     base = still_cam("scared", t, dur, 1.05, 1.16, dx=-18)
     fl = (abs(math.sin(t * 6)) > 0.8) * 0.5 * (0.4 + 0.6 * seg(t, 0, dur))
     base = flashwin(base, fl * 0.45)
-    base = scrim(base, 0.0, 0.2, 150, invert=True)
-    base = scrim(base, 0.64, 1.0, 215)
-    base = kinetic(base, "وانت جوّه… تعمل إيه؟", int(H * 0.74), t, 0.5, 86, accent=GOLD + (255,))
     return out_rgb(base, shake(int(3 * fl)))
 
 def sc_strike(t, dur):
@@ -218,37 +217,39 @@ def sc_strike(t, dur):
     if t >= strike - 0.03:
         base = bolt(base, W // 2, int(H * 0.03), W // 2, int(H * 0.45), 5, clamp(1 - (t - strike) / 0.4), 13)
     base = flashwin(base, flash)
-    if t > strike + 0.25:
-        base = scrim(base, 0.6, 1.0, 215)
-        base = kinetic(base, "الصاعقة ضربتها!", int(H * 0.74), t, strike + 0.3, 104, accent=PAPER + (255,))
+    # no caption — the strike speaks for itself
     return out_rgb(base, shake(int(20 * flash + 2)))
 
 def sc_brace(t, dur):
-    """He braces, lit by the strike (reuses the scared shot under a decaying flash). Held beat."""
+    """He braces, lit by the strike (reuses the scared shot under a decaying flash). Held beat, no words."""
     base = still_cam("scared", t, dur, 1.18, 1.10, dx=10)
     base = flashwin(base, max(0.0, 0.9 - t / 0.9) + (abs(math.sin(t * 20)) > 0.9) * 0.15)
-    base = scrim(base, 0.66, 1.0, 205)
-    base = kinetic(base, "القلب وقف…", int(H * 0.76), t, 0.3, 72, accent=PAPER + (255,))
     return out_rgb(base, shake(int(10 * max(0.0, 1 - t / 0.7))))
 
 def sc_relief(t, dur):
-    """He opens his eyes — safe. The turn."""
+    """He opens his eyes — unharmed. The turn is shown, not told."""
     base = still_cam("relief", t, dur, 1.05, 1.15, dx=20)
-    base = scrim(base, 0.0, 0.2, 140, invert=True)
-    base = scrim(base, 0.62, 1.0, 212)
-    base = kinetic(base, "بس مَحصلّوش أي حاجة", int(H * 0.72), t, 0.35, 76, accent=GREEN + (255,))
-    base = kinetic(base, "إزاي؟", int(H * 0.72) + 140, t, 1.5, 100, accent=GOLD + (255,))
     return out_rgb(base)
 
 def sc_cage(t, dur):
-    """THE WHY: the car's metal shell is a Faraday cage — charge races around the OUTSIDE."""
+    """THE WHY: the car's metal shell is a Faraday cage — charge races around the OUTSIDE. Serious, factual."""
     base = still_cam("cage", t, dur, 1.04, 1.15, dx=16, settle=0.05)
-    base = current(base, int(W * 0.5), int(H * 0.5), int(W * 0.42), int(H * 0.2), t, smooth(seg(t, 0.4, 1.2)))
+    fl = smooth(seg(t, 0.35, 1.1))
+    if fl > 0:   # a soft cyan charge glow + a few short arcs skating along the car's upper edge (lower third)
+        cy = int(H * 0.60); xs = int(W * 0.5)
+        glo = layer(); dg = ImageDraw.Draw(glo)
+        dg.ellipse([xs - int(W * 0.4), cy - int(H * 0.09), xs + int(W * 0.4), cy + int(H * 0.12)],
+                   fill=(ELEC[0], ELEC[1], ELEC[2], int(60 * fl)))
+        base = Image.alpha_composite(base.convert("RGBA"), glo.filter(ImageFilter.GaussianBlur(40)))
+        rng = np.random.default_rng(int(t * FPS) % 7)
+        for a in range(3):
+            x0 = xs + rng.uniform(-W * 0.33, -W * 0.05); x1 = xs + rng.uniform(W * 0.05, W * 0.33)
+            yy = cy + rng.uniform(-H * 0.02, H * 0.03)
+            base = bolt(base, int(x0), int(yy), int(x1), int(yy + rng.uniform(-20, 20)), 11 + a * 7, fl * 0.75, 5)
     base = scrim(base, 0.0, 0.2, 150, invert=True)
-    base = scrim(base, 0.6, 1.0, 215)
-    base = pill(base, "اللي حماك", int(H * 0.13), t, 0.1, ELEC)
-    base = kinetic(base, "جسم العربية المعدني بيلف الشحنة حواليك", int(H * 0.72), t, 0.4, 52, hold=99)
-    base = kinetic(base, "قفص فاراداي", int(H * 0.79) + 20, t, 1.6, 92, accent=GOLD + (255,))
+    base = scrim(base, 0.58, 1.0, 216)
+    base = kinetic(base, "جسم العربية المعدني بيمرّر الشحنة على السطح برّه", int(H * 0.72), t, 0.4, 50, hold=99)
+    base = kinetic(base, "قفص فاراداي", int(H * 0.80) + 10, t, 1.6, 88, accent=ELEC + (255,))
     return out_rgb(base, shake(int(2 * math.sin(t * 18))))
 
 def sc_right(t, dur):
@@ -284,8 +285,8 @@ def sc_outro(t, dur):
     return out_rgb(base)
 
 
-SCENES = [(sc_calm, 3.3), (sc_scared, 3.1), (sc_strike, 3.4), (sc_brace, 2.4),
-          (sc_relief, 3.4), (sc_cage, 4.5), (sc_right, 4.5), (sc_outro, 3.5)]
+SCENES = [(sc_calm, 3.2), (sc_scared, 2.4), (sc_strike, 3.2), (sc_brace, 1.8),
+          (sc_relief, 2.7), (sc_cage, 4.3), (sc_right, 4.4), (sc_outro, 3.4)]
 CF = 6
 
 GRADE = ("[0:v]tmix=frames=2,eq=contrast=1.05:saturation=1.06,unsharp=5:5:0.4,format=gbrp,split[a][b];"

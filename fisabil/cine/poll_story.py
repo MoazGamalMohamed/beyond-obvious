@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""v3 character-driven TENSION story stills for «فيزياء الخطر» (lightning / Faraday cage), via Pollinations.ai
-(free, no key, no quota, in-container). Reference = @physicsofdanger: a stakes scenario with a CHARACTER inside the
-car and the lightning striking them — not an empty car with captions. Beats follow a tension arc:
-calm → scared → STRIKE → brace → relief/safe → the cage.  VO added later through the locked voice gate.
+"""v4 character-driven TENSION story stills for «فيزياء الخطر» — a SERIOUS, locked, reusable main character.
+
+Reference = @physicsofdanger (serious, cinematic 3D, stakes scenario). The character is an adult everyman (not a
+cute kid — the kid + jokey captions read as comedy) rendered semi-realistic/cinematic, kept consistent by an
+identical description + a fixed seed so he can recur across the whole line. Beats follow the tension arc:
+calm → scared → STRIKE → (brace reuses scared) → relief → safe → the cage. VO added later via the locked gate.
 
     python fisabil/cine/poll_story.py            # any missing still
     python fisabil/cine/poll_story.py --force
@@ -14,25 +16,26 @@ import poll_gen as PG
 
 OUT = os.path.join(HERE, "stills_story")
 
-MAN = "a cute friendly 3D cartoon man character, Pixar animation style, simple rounded face, short hair"
+# The LOCKED character — identical wording everywhere so he stays the same man shot to shot (reusable mascot).
+HERO = ("the same man, early 30s, short black hair, light stubble beard, wearing a dark grey zip jacket, "
+        "semi-realistic 3D cinematic render, filmic lighting")
+CSEED = 77
 
-# sid, prompt, seed
 BEATS = [
-    ("calm",   "interior shot from the passenger seat, " + MAN + " driving a car at night in heavy rain, both hands "
-               "on the steering wheel, slightly worried, soft blue lightning flashing far away through the wet "
-               "windshield, warm dashboard glow, cinematic, octane render", 42),
-    ("scared", "close-up of " + MAN + " face inside a car at night, wide scared nervous eyes, a bright blue-white "
-               "lightning flash lighting his face, rain running down the window behind him, cinematic, dramatic", 42),
-    ("strike", "exterior wide cinematic shot, a cute cartoon car on a dark wet road at night, a huge brilliant "
-               "blue-white lightning bolt striking down onto the car roof, bright flash, electric sparks, dramatic "
-               "stormy sky, octane render, Pixar style", 42),
-    ("relief", MAN + " with short dark hair driving, inside his car slowly opening his eyes, relieved and safe, "
-               "calm faint smile, warm cabin light, soft rain on the windows, cinematic, Pixar style, octane render", 42),
-    ("safe",   MAN + " with short dark hair sitting calm and safe inside his car during a storm, gentle reassuring "
-               "smile, warm interior light, both hands on the wheel, rain on the windows, cinematic, Pixar style", 42),
-    ("cage",   "exterior night shot of a cute cartoon car on a wet road, glowing blue electric energy and sparks "
-               "racing all around the OUTSIDE of its metal body, the driver safe and visible inside through the "
-               "window, dark stormy background, cinematic, Pixar style, octane render", 42),
+    ("calm",   "cinematic interior car shot at night, " + HERO + ", driving with both hands on the wheel, tense "
+               "serious worried expression, heavy rain on the windshield, distant lightning, moody blue, "
+               "dramatic", CSEED),
+    ("scared", "cinematic close-up, " + HERO + ", frightened tense expression looking up, a blue-white lightning "
+               "flash lighting his face, rain running down the car window behind him, dramatic, dark", CSEED),
+    ("relief", "cinematic close shot, " + HERO + ", inside the car exhaling with relief, unharmed, eyes calm, "
+               "serious relieved expression, warm cabin light, soft rain on the windows", CSEED),
+    ("safe",   "cinematic shot, " + HERO + ", inside his car composed and safe, calm serious expression, both "
+               "hands resting on the wheel, rain on the windows at night, filmic", CSEED),
+    ("strike", "exterior wide cinematic shot, a car on a dark wet road at night, a powerful blue-white lightning "
+               "bolt striking down onto the car, bright flash, electric arcs, dramatic stormy sky, semi-realistic "
+               "3D render, octane", 42),
+    ("cage",   "exterior night shot of a car on a wet reflective road, glowing blue electric energy flowing all "
+               "around the OUTSIDE of its metal body, dark stormy background, semi-realistic 3D cinematic render", 42),
 ]
 
 
@@ -45,7 +48,7 @@ def main(force=False):
         if os.path.exists(dst) and not force:
             print("[story] keep", sid); continue
         if not first:
-            time.sleep(8)                       # space requests so Pollinations doesn't 402-rate-limit
+            time.sleep(8)
         first = False
         print("[story] gen", sid)
         im = PG._cover(PG._dewatermark(PG._fetch(prompt, seed)), PG.W, PG.H)
