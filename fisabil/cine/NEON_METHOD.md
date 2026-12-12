@@ -141,5 +141,5 @@ name); the name is shown big on screen at that moment.
 
 - `fisabil/cine/neon.py` — the engine and episode 1.
 - `fisabil/cine/NEON_METHOD.md` — this file.
-- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v8_voiced.mp4` (+ `_frames.png`).
+- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v9_voiced.mp4` (+ `_frames.png`).
 - Older attempts (`mg.py`, `poll_story.py`, `cine_sample.py`, stills folders) are kept only as history.
