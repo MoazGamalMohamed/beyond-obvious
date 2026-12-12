@@ -21,6 +21,10 @@ _IDX = {}
 
 # kept after review (Dec 7). word key -> why our form stays
 REVIEWED = {
+    # J02/J03 (Dec 12)
+    "سرعته": "Egyptian construct -it + -u (surʕitu); the corpus tagger writes MSA surʕatuhu",
+    "ضم": "imperative ḍumm (put your feet together); the corpus has the past/noun ḍamm",
+    "ونط": "imperative w-nuṭṭ (and jump); the corpus has the past naṭṭ",
     # J01 car in water (Dec 12)
     "هتعملها": "Egyptian ti3mil (hatiʕmilha); the corpus tagger writes the MSA taʕmal",
     "فك": "imperative fukk (undo the belt); the corpus has the noun/past fakk",
