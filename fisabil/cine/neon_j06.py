@@ -12,6 +12,8 @@ import neon_j01 as K
 from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp, seg, smooth, eout, ein, back, lerp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky
+import rig as R
+from rig import figure, point, LEG, EAR
 from neon_j01 import arrow, ring, tx, wt, phone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +34,24 @@ def shaft(c, t, off=0.0, a=1.0, rails=1.0, floors=True):
             y = (k * 480 + off) % (480 * 6) - 600
             for sg in (-1, 1): stroke(c, line((SX + sg * SW / 2, y), (SX + sg * (SW / 2 + 400), y)), DIM, 8, 0.6 * a, glow=0.2)
 
-def lift(c, cy, t, a=1.0, fear=0.0, pose="stand", brake=0.0, ropes=4, cut=0, alarm=0.0, look=0.0, door=0.0, lamp=1.0):
+PS = 1.2                                      # a person inside the car (car ~2.2 m tall)
+
+
+def sit_wall(c, R_, B_, t, a=1.0, fear=0.0, breathe=0.0, eyes=1.0):
+    """Sitting on the floor, back against the right wall, knees up, facing left."""
+    x = R_ - 60; hip = (x, B_ - 12)
+    figure(c, hip, PS, t, a, facing=-1, lean=-10 + 3 * breathe, feet=((x - 100, B_ - 4), (x - 86, B_ - 4)), knee=(-1, -1),
+           hands=((x - 80, B_ - 70), (x - 94, B_ - 62)), fear=fear, eyes=eyes, arm_len=50, leg_len=40)
+
+
+def lie_floor(c, B_, t, a=1.0, fear=0.0):
+    """Lying flat on the floor, face up."""
+    hip = (SX + 76, B_ - 24)
+    figure(c, hip, PS * 0.92, t, a, facing=1, lean=-90, feet=((SX + 176, B_ - 12), (SX + 172, B_ - 20)), hands=((SX + 0, B_ - 10), (SX + 20, B_ - 14)),
+           fear=fear, arm_len=50, leg_len=40)
+
+
+def lift(c, cy, t, a=1.0, fear=0.0, pose="stand", brake=0.0, ropes=4, cut=0, alarm=0.0, look=0.0, door=0.0, lamp=1.0, act=None):
     """The car, its top at y = cy - CH. pose: stand / lie / sit."""
     L, R, T_, B = SX - CW / 2, SX + CW / 2, cy - CH, cy
     for k in range(ropes):
@@ -41,11 +60,10 @@ def lift(c, cy, t, a=1.0, fear=0.0, pose="stand", brake=0.0, ropes=4, cut=0, ala
     box = skia.Path(); box.addRect(skia.Rect.MakeLTRB(L, T_, R, B)); fill(c, box, (16, 17, 22), a)
     if lamp > 0: glow_blob(c, SX, T_ + 40, 220, WHITE, 0.16 * lamp * a)
     c.save(); c.clipPath(box, True)
-    if pose == "stand": character(c, SX - 40, B - 6, 0.95, t, a, fear=fear, look=look)
-    elif pose == "sit":
-        c.save(); c.translate(R - 70, B - 6); character(c, 0, 0, 0.85, t, a, fear=fear, look=-0.6, legs=False); c.restore()
-    elif pose == "lie":
-        c.save(); c.translate(SX, B - 40); c.rotate(-88); character(c, 0, 120, 0.85, t, a, fear=fear, legs=True); c.restore()
+    if act is not None: act(c, L, R, T_, B)
+    elif pose == "stand": figure(c, (SX - 40, B - 6 - LEG * PS), PS, t, a, facing=1 if look >= 0 else -1, fear=fear, arm_len=50)
+    elif pose == "sit": sit_wall(c, R, B, t, a, fear=fear)
+    elif pose == "lie": lie_floor(c, B, t, a, fear=fear)
     c.restore()
     stroke(c, box, WHITE, 7, a)
     if door > 0:
@@ -76,18 +94,32 @@ def shot(c, i, u, d, t):
     def C(s, t0=0.0, t1=None, color=WHITE, px=92, y=112): cap(c, s, u, t0, (d - 0.22) if t1 is None else t1, color, px, y)
     def out(a=1.0): return a * (1 - seg(u, d - 0.25, d - 0.05))
     c.save()
-    if i == 0:
-        sh_ = 14 * max(0, 1 - abs(u - 0.5) / 0.4)
+    if i == 0:                                   # the car jolts, the light dies: he grabs the wall
+        sh_ = 14 * max(0, 1 - abs(u - 0.5) / 0.4); jk = seg(u, 0.3, 0.6)
         cam(c, lerp(1.6, 1.45, eout(seg(u, 0, d))), SX, 560, shake=sh_, t=t); shaft(c, t)
-        lift(c, 760, t, fear=seg(u, 0.4, 0.8), look=0.6 * math.sin(t * 6), lamp=1.0 if u < 0.6 or (u > 0.8 and (t * 9) % 1 < 0.25) else 0.0)
+        def act(c, L, R_, T_, B):
+            hip = (SX - 30 - 20 * jk, B - 6 - LEG * PS)
+            figure(c, hip, PS, t, 1.0, facing=-1 if jk > 0 else 1, lean=12 * jk, fear=jk, hands=((L + 8, T_ + 200), (L + 8, T_ + 240)) if jk > 0 else (None, None), arm_len=50)
+        lift(c, 760, t, act=act, lamp=1.0 if u < 0.6 or (u > 0.8 and (t * 9) % 1 < 0.25) else 0.0)
         if u > 0.6: c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, 150)))
-    elif i == 1:
+    elif i == 1:                                 # the drop: arms fly up, feet leave the floor
         v = seg(u, 0.2, d); cam(c, lerp(1.3, 1.5, v), SX, 560, shake=6, t=t); shaft(c, t, off=-2400 * v * v)
-        lift(c, 760, t, fear=1.0, look=0.3 * math.sin(t * 9), lamp=0.0); c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, 110)))
+        def act(c, L, R_, T_, B):
+            fl = 26 * v; hip = (SX - 30, B - 6 - LEG * PS - fl)
+            sh = point(hip, PS, 1, 0, 0, -92)
+            figure(c, hip, PS, t, 1.0, facing=0, fear=1.0, hands=((sh[0] - 90, sh[1] - 70), (sh[0] + 90, sh[1] - 70)), feet=((hip[0] - 14, hip[1] + 70), (hip[0] + 14, hip[1] + 66)), arm_len=50)
+        lift(c, 760, t, act=act, lamp=0.0); c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, 90)))
         for k in range(8): stroke(c, line((SX - 600 + k * 170, 100 + (t * 1600 + k * 90) % 900), (SX - 600 + k * 170, 160 + (t * 1600 + k * 90) % 900)), WHITE, 3, 0.4, glow=0.5, core=False)
-    elif i == 2:
-        cam(c, lerp(2.6, 3.0, seg(u, 0, d)), SX - 40, 760 - 230, t=t); shaft(c, t); lift(c, 760, t, fear=0.9, look=0.0, lamp=0.4)
-        k = (u * 1.6) % 1.0; arrow(c, SX + 60, 640, SX + 60, 640 - 120 * eout(k), YEL, 7, 1.0, head=18)
+    elif i == 2:                                 # he crouches, ready to jump at the last moment
+        cam(c, lerp(1.9, 2.1, seg(u, 0, d)), SX - 20, 640, t=t); shaft(c, t)
+        cr = smooth(seg(u, 0.2, 0.8))
+        def act(c, L, R_, T_, B):
+            hip = (SX - 30, B - 6 - LEG * PS + 26 * cr)
+            sh = point(hip, PS, 1, 20 * cr, 0, -92)
+            figure(c, hip, PS, t, 1.0, facing=1, lean=20 * cr, fear=0.8, feet=((hip[0] + 10, B - 6), (hip[0] - 10, B - 6)), knee=(1, 1),
+                   hands=((sh[0] - 60, sh[1] + 70), (sh[0] - 40, sh[1] + 80)), arm_len=50)
+        lift(c, 760, t, act=act, lamp=0.4)
+        k = (u * 1.6) % 1.0; arrow(c, SX + 90, 640, SX + 90, 640 - 120 * eout(k), YEL, 7, 1.0, head=18)
     elif i in (3, 4):
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
         for j in range(3):
@@ -124,42 +156,83 @@ def shot(c, i, u, d, t):
                 glow_blob(c, x, 300, 40, GREEN, 0.5 * kk); check(c, x, 220, 14, kk, 1.0, w=5)
         if i == 16:
             tx(c, "١٨٥٣", CX + 560, 560, 140, YEL, seg(u, 0.3, 0.6), seg(u, 0.3, 0.7), maxw=500)
-    elif 17 <= i <= 20:
-        cam(c, lerp(1.2, 1.3, seg(u, 0, d)), SX, 560, t=t); shaft(c, t)
-        cy = 820 + 0 if i < 20 else 820 + 220 * ein(seg(u, 0.3, 1.0))
-        lift(c, cy, t, fear=0.5, pose="none" if i in (18, 19) else "stand", door=1.0, lamp=1.0)
-        stroke(c, line((SX - SW / 2 - 400, 600), (SX - SW / 2, 600)), WHITE, 10, 1.0, glow=0.4)        # the floor outside, half way
-        if i in (18, 19):
-            k = smooth(seg(u, 0.3, d - 0.2)) if i == 19 else 0.0
-            character(c, lerp(SX - 40, SX - 330, k), lerp(814, 594, k), 0.95, t, look=-0.8, arm=(SX - CW / 2 + 20, 600))
-        if i == 20: xmark(c, SX - 300, 500, 100, seg(u, 0.4, 0.7), 1.0, w=18)
-    elif i in (21, 22):
-        cam(c, lerp(1.6, 1.75, seg(u, 0, d)), SX, 560, t=t); shaft(c, t); lift(c, 800, t, fear=0.1, pose="sit", lamp=1.0)
+    elif 17 <= i <= 20:                          # stuck between floors: he forces the doors and climbs out
+        cam(c, lerp(1.2, 1.3, seg(u, 0, d)), SX - 100, 600, t=t); shaft(c, t)
+        cy = 820 if i < 20 else 820 + 220 * ein(seg(u, 0.3, 1.0))
+        pry = smooth(seg(u, 0.2 * d, 0.8 * d)) if i == 18 else (1.0 if i > 18 else 0.0)
+        climb = smooth(seg(u, 0.25 * d, 0.85 * d)) if i == 19 else 0.0
+        def act(c, L, R_, T_, B):
+            if i == 17: figure(c, (SX - 30, B - 6 - LEG * PS), PS, t, 1.0, facing=-1, fear=0.4, arm_len=50); return
+            if i == 18:
+                hip = (L + 110, B - 6 - LEG * PS)
+                figure(c, hip, PS, t, 1.0, facing=-1, lean=8, hands=((L + 20 - 10 * pry, T_ + 190), (L + 20 - 10 * pry, T_ + 220)), tremble=0.5, fist=(True, True), arm_len=50)
+        lift(c, cy, t, act=act if i in (17, 18) else (lambda *a_: None), fear=0.5, door=pry, lamp=1.0)
+        stroke(c, line((SX - SW / 2 - 400, 600), (SX - SW / 2, 600)), WHITE, 10, 1.0, glow=0.4)        # the floor outside, half way up
+        if pry > 0:
+            gp = skia.Path(); gp.addRect(skia.Rect.MakeLTRB(SX - CW / 2 - 8 - 60 * pry, cy - CH + 30, SX - CW / 2 + 4, cy - 10)); stroke(c, gp, CYAN, 4, 0.6 * pry, glow=0.4)
+        if i == 19:                              # climbing up to the floor outside: hands on the ledge, then he hops out
+            x = lerp(SX - CW / 2 + 70, SX - SW / 2 - 140, climb); y = lerp(820 - 6, 600 - 6, smooth(seg(climb, 0.0, 0.6)))
+            hip = (x, y - LEG * PS)
+            ledge = (SX - SW / 2 - 20, 596)
+            hands = (ledge, (ledge[0] - 30, ledge[1])) if climb < 0.6 else (None, None)
+            figure(c, hip, PS, t, 1.0, facing=-1, lean=25 * (1 - climb), hands=hands, arm_len=50,
+                   feet=((x + 10, y - 40 * math.sin(math.pi * climb)), (x - 10, y - 30 * math.sin(math.pi * climb))) if 0 < climb < 1 else (None, None))
+        if i == 20:
+            figure(c, (SX - SW / 2 - 140, 600 - 6 - LEG * PS), PS, t, 1.0, facing=1, fear=0.6, arm_len=50)
+            xmark(c, SX - 300, 470, 100, seg(u, 0.4, 0.7), 1.0, w=18)
+    elif i in (21, 22):                          # calm down: he sits, breathes slowly; air comes through the vents
+        cam(c, lerp(1.6, 1.75, seg(u, 0, d)), SX, 600, t=t); shaft(c, t)
+        br = math.sin(t * 1.2)
+        lift(c, 800, t, act=lambda c_, L, R_, T_, B: sit_wall(c_, R_, B, t, breathe=br, eyes=0.2 if i == 21 else 1.0), lamp=1.0)
         if i == 22:
             for k in range(6):
                 ph = (t * 0.6 + k / 6) % 1.0; x = SX - CW / 2 - 60 + (CW + 120) * ph
                 stroke(c, line((x, 450 + 20 * k % 300), (x + 40, 450 + 20 * k % 300)), CYAN, 4, math.sin(ph * math.pi), glow=1.0)
             for yy in (420, 520, 620): stroke(c, line((SX + CW / 2 - 8, yy), (SX + CW / 2 + 8, yy)), CYAN, 6, 1.0, glow=1.0)
-    elif i == 23:
-        cam(c, lerp(1.9, 2.05, seg(u, 0, d)), SX + CW / 2 - 60, 800 - CH + 330, t=t); shaft(c, t); lift(c, 800, t, fear=0.2, alarm=seg(u, 0.4, 0.5), pose="stand", look=0.8)
-    elif i == 24:
-        cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
-        phone(c, CX - 250, 560, 1.0, t, ringing=1.0)
-        tx(c, "الدور " + ar_num(4) + "–" + ar_num(5), CX + 330, 560, 110, YEL, seg(u, 0.6, 0.9), seg(u, 0.6, 1.0), maxw=600)
-    elif i in (25, 26):
-        cam(c, lerp(1.6, 1.75, seg(u, 0, d)) if i == 25 else lerp(1.25, 1.3, seg(u, 0, d)), SX, 560, t=t); shaft(c, t); lift(c, 800, t, fear=0.2, pose="stand", door=1.0, look=0.0)
-        if i == 25:
-            xmark(c, SX, 600, 90, seg(u, 0.3, 0.6), 1.0, w=16)
-        else:
-            k = smooth(seg(u, 0.4, d)); character(c, lerp(SX - SW / 2 - 500, SX - SW / 2 - 140, k), 600, 0.9, t, look=0.9, walk=t * 7 * (k < 1))
-            stroke(c, line((SX - SW / 2 - 600, 600), (SX - SW / 2, 600)), WHITE, 8, 1.0, glow=0.3)
-            check(c, SX + 420, 300, 50, seg(u, d - 0.8, d - 0.4))
-    elif i in (27, 28, 29):
-        pose = "stand" if i == 27 else ("lie" if i == 28 and u > wt(28, "أو", 1.0) else ("sit" if i == 28 else "lie"))
-        cam(c, lerp(1.5, 1.6, seg(u, 0, d)), SX, 600, shake=5 * (i == 27), t=t); shaft(c, t, off=-1000 * u if i < 29 else 0.0)
-        lift(c, 820, t, fear=0.8, pose=pose, lamp=0.6)
+    elif i == 23:                                # he presses the alarm button
+        cam(c, lerp(1.7, 1.8, seg(u, 0, d)), SX + 60, 620, t=t); shaft(c, t)
+        k = smooth(seg(u, 0.1, 0.4))
+        def act(c, L, R_, T_, B):
+            hip = (SX + 30, B - 6 - LEG * PS); rest = point(hip, PS, 1, 0, 30, -40)
+            figure(c, hip, PS, t, 1.0, facing=1, hands=(None, (lerp(rest[0], R_ - 46, k), lerp(rest[1], T_ + 244, k))), arm_len=56)
+        lift(c, 800, t, act=act, alarm=seg(u, 0.4, 0.5))
+    elif i == 24:                                # he phones someone outside and tells them the floor
+        cam(c, lerp(1.6, 1.7, seg(u, 0, d)), SX + 120, 600, t=t); shaft(c, t)
+        k = smooth(seg(u, 0.05, 0.35))
+        def act(c, L, R_, T_, B):
+            hip = (SX - 20, B - 6 - LEG * PS); ear = point(hip, PS, 1, 0, *EAR); rest = point(hip, PS, 1, 0, 30, -40)
+            hd = (lerp(rest[0], ear[0] - 4, k), lerp(rest[1], ear[1] + 22, k))
+            figure(c, hip, PS, t, 1.0, facing=1, hands=(None, hd), arm_len=50)
+            ph_ = skia.Path(); ph_.addRoundRect(skia.Rect.MakeLTRB(hd[0] - 10, hd[1] - 30, hd[0] + 10, hd[1] + 14), 5, 5); fill(c, ph_, (16, 17, 22)); stroke(c, ph_, CYAN, 3, 1.0, glow=0.8)
+        lift(c, 800, t, act=act)
+        tx(c, "الدور " + ar_num(4) + "–" + ar_num(5), SX + 400, 700, 60, YEL, seg(u, 0.6, 0.9), seg(u, 0.6, 1.0), maxw=400)
+    elif i == 25:                                # don't force the doors, don't climb out of the roof hatch
+        cam(c, lerp(1.35, 1.42, seg(u, 0, d)), SX - 40, 520, t=t); shaft(c, t)
+        def act(c, L, R_, T_, B):
+            hip = (L + 110, B - 6 - LEG * PS)
+            figure(c, hip, PS, t, 1.0, facing=-1, lean=8, hands=((L + 20, T_ + 190), (L + 20, T_ + 220)), fist=(True, True), arm_len=50)
+        lift(c, 800, t, act=act, door=0.3)
+        xmark(c, SX - CW / 2 - 70, 700, 70, seg(u, 0.2, 0.45), 1.0, w=14)
+        hx = skia.Path(); hx.addRect(skia.Rect.MakeLTRB(SX - 60, 800 - CH - 6, SX + 60, 800 - CH + 6)); stroke(c, hx, DIM, 4, 1.0)
+        xmark(c, SX, 800 - CH - 50, 50, seg(u, 0.55, 0.8), 1.0, w=12)
+    elif i == 26:                                # wait for the technician: he cuts the power first
+        cam(c, lerp(1.3, 1.35, seg(u, 0, d)), SX - 240, 500, t=t); shaft(c, t)
+        lift(c, 800, t, act=lambda c_, L, R_, T_, B: sit_wall(c_, R_, B, t, eyes=0.8), door=1.0)
+        stroke(c, line((SX - SW / 2 - 600, 600), (SX - SW / 2, 600)), WHITE, 8, 1.0, glow=0.3)
+        k = smooth(seg(u, 0.3, d - 0.4)); x = lerp(SX - SW / 2 - 560, SX - SW / 2 - 140, k)
+        figure(c, (x, 594 - LEG * PS), PS, t, 1.0, facing=1, feet=((x + 20 * math.sin(t * 7), 594), (x - 20 * math.sin(t * 7), 594)) if 0 < k < 1 else (None, None), arm_len=50)
+        bx_ = skia.Path(); bx_.addRoundRect(skia.Rect.MakeLTRB(x - 10 - 40 * 0, 560, x + 34, 584), 4, 4)
+        check(c, SX + 420, 300, 50, seg(u, d - 0.8, d - 0.4))
+    elif i in (27, 28, 29):                      # if it really falls: lie flat, or sit with your back to the wall
+        if i == 27: pose = "stand"
+        elif i == 28: pose = "lie" if u > wt(28, "أو", 1.0) else "lieA"
+        else: pose = "lie"
+        cam(c, lerp(1.5, 1.6, seg(u, 0, d)) if i == 27 else lerp(2.0, 2.1, seg(u, 0, d)), SX, 640 if i == 27 else 650, shake=5 * (i == 27), t=t); shaft(c, t, off=-1000 * u if i < 29 else 0.0)
+        if pose == "lieA": lift(c, 820, t, act=lambda c_, L, R_, T_, B: lie_floor(c_, B, t, fear=0.6), lamp=0.6)
+        elif pose == "lie": lift(c, 820, t, act=lambda c_, L, R_, T_, B: sit_wall(c_, R_, B, t, fear=0.5), lamp=0.6) if i == 28 else lift(c, 820, t, act=lambda c_, L, R_, T_, B: lie_floor(c_, B, t, fear=0.4), lamp=0.6)
+        else: lift(c, 820, t, fear=0.8, pose="stand", lamp=0.6)
         if i == 29:
-            for k in range(7): arrow(c, SX - 160 + k * 52, 680, SX - 160 + k * 52, 760, YEL, 5, 0.9, head=14)
+            for k in range(7): arrow(c, SX - 175 + k * 45, 640, SX - 175 + k * 45, 690, YEL, 4, 0.9 * seg(u, 0.2 + 0.05 * k, 0.4 + 0.05 * k), head=12)
     elif i == 30:
         cam(c, lerp(1.1, 1.0, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
         fr = skia.Path(); fr.addRect(skia.Rect.MakeLTRB(560, 260, 1360, 820)); stroke(c, fr, DIM, 6, 1.0)
