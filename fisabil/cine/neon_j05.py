@@ -14,6 +14,7 @@ from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp,
 from neon_film import W, H, G, CX, cam, cap, big, sky
 from neon_j01 import arrow, ring, tx, wt, phone
 from neon_j04 import fireball
+from rig import figure, point, LEG, MOUTH, EAR, forearm, palm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRE = "FS-F9006"; SCRIPT = os.path.join(HERE, "films", "J05_gas_leak.md")
@@ -90,40 +91,89 @@ def valve(c, x, y, k, t, a=1.0):
     c.drawCircle(x, y, 26, skia.Paint(AntiAlias=True, Color=col(WHITE, a)))
 
 
+PS = 1.6                                         # a person in the room (door ~2.1 m)
+SWITCH = (505, 570)                              # the light switch beside the door
+def feetw(x, t, k, y=FL, s=PS):
+    if k <= 0: return (None, None)
+    ph = t * 7.0
+    return ((x + 22 * s * math.sin(ph) * k, y - 10 * s * max(0, math.cos(ph)) * k),
+            (x - 22 * s * math.sin(ph) * k, y - 10 * s * max(0, -math.cos(ph)) * k))
+
+def man(c, x, t, a=1.0, y=FL, s=PS, walk=0.0, **kw):
+    kw.setdefault("arm_len", 52)
+    feet = kw.pop("feet", (None, None))
+    if walk > 0: feet = feetw(x, t, walk, y, s)
+    figure(c, (x, y - LEG * s), s, t, a, feet=feet, **kw)
+
+def rest(x, f=1, y=FL, s=PS): return point((x, y - LEG * s), s, f, 0, 24, -8)
+def nose(x, f=1, y=FL, s=PS): return point((x, y - LEG * s), s, f, 0, 40, -158)
+def mix(p, q, k): return (lerp(p[0], q[0], k), lerp(p[1], q[1], k))
+
+def bell_icon(c, x, y, a=1.0):
+    b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(x - 60, y - 90, x + 60, y + 90), 16, 16); stroke(c, b, WHITE, 6, a)
+    stroke(c, circle(x, y + 10, 30), YEL, 6, a, glow=0.8)
+
+def lighter_icon(c, x, y, t, a=1.0):
+    b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(x - 40, y - 40, x + 40, y + 100), 12, 12); stroke(c, b, WHITE, 6, a)
+    fl = skia.Path(); fl.moveTo(x, y - 140 - 8 * math.sin(t * 13)); fl.quadTo(x + 34, y - 80, x, y - 50); fl.quadTo(x - 34, y - 80, x, y - 140 - 8 * math.sin(t * 13))
+    fill(c, fl, ORANGE, 0.8 * a); stroke(c, fl, YEL, 4, a, glow=1.0)
+
+def phone_icon(c, x, y, a=1.0):
+    b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(x - 55, y - 100, x + 55, y + 100), 16, 16); fill(c, b, (16, 17, 22), a); stroke(c, b, CYAN, 6, a, glow=0.8)
+    c.drawCircle(x, y + 76, 8, skia.Paint(AntiAlias=True, Color=col(WHITE, a)))
+
+
 def shot(c, i, u, d, t):
     def C(s, t0=0.0, t1=None, color=WHITE, px=92, y=112): cap(c, s, u, t0, (d - 0.22) if t1 is None else t1, color, px, y)
     def out(a=1.0): return a * (1 - seg(u, d - 0.25, d - 0.05))
     c.save()
-    if i == 0:
-        k = smooth(seg(u, 0, d)); cam(c, lerp(1.3, 1.1, k), lerp(280, 700, k), 560, t=t)
-        room(c, t, door_open=1.0 - 0.0 * k); haze(c, t, 0.9)
-        character(c, lerp(300, 520, k), FL, 1.0, t, look=0.6, walk=t * 7 * (k < 1))
-    elif i == 1:
-        cam(c, lerp(1.0, 1.06, seg(u, 0, d)), CX, 560, t=t); room(c, t, door_open=1.0); haze(c, t, 1.0)
-        character(c, 560, FL, 1.0, t, look=0.2 * math.sin(t * 2), fear=0.3)
-        c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, 90)))
-    elif i == 2:
+    if i == 0:                                   # walks in through the door and smells the gas
+        k = smooth(seg(u, 0, 0.6 * d)); x = lerp(260, 700, k); sn = smooth(seg(u, 0.62 * d, 0.8 * d))
+        cam(c, lerp(1.5, 1.35, smooth(seg(u, 0, d))), lerp(380, 640, k), 600, t=t)
+        room(c, t, door_open=1.0); haze(c, t, 0.9)
+        man(c, x, t, walk=1.0 * (k < 1), facing=1, head_tilt=-10 * sn, fear=0.35 * sn, hands=(None, mix(rest(x), nose(x), sn)))
+    elif i == 1:                                 # stands in the dark, looks around
+        cam(c, lerp(1.35, 1.42, seg(u, 0, d)), 640, 600, t=t); room(c, t, door_open=1.0); haze(c, t, 1.0)
+        man(c, 700, t, facing=1, gaze=math.sin(t * 1.6), fear=0.45, hands=(None, nose(700)))
+        c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, 110)))
+    elif i == 2:                                 # the hand goes to the switch... then the blast
         wa = wt(2, "ممكن", 2.0)
         if u < wa:
-            cam(c, lerp(2.4, 2.8, seg(u, 0, wa)), 520, 520, t=t); room(c, t, door_open=1.0); haze(c, t, 1.0)
-            character(c, 600, FL, 1.0, t, look=-0.7, arm=(lerp(560, 505, seg(u, 0.3, wa)), lerp(640, 570, seg(u, 0.3, wa))))
+            k = smooth(seg(u, 0.25 * wa, 0.95 * wa))
+            cam(c, lerp(1.6, 1.75, seg(u, 0, wa)), 600, 540, t=t); room(c, t, door_open=1.0); haze(c, t, 1.0)
+            man(c, 640, t, facing=-1, gaze=-1, fear=0.3, hands=(None, mix(rest(640, -1), (SWITCH[0] + 14, SWITCH[1] + 6), k)))
         else:
             v = u - wa; cam(c, 1.0, CX, 560, shake=22 * max(0, 1 - v / 0.6), t=t); room(c, t, 0.5); fireball(c, 900, FL - 100, seg(v, 0.0, 1.4), t)
             if v < 0.12: c.drawPaint(skia.Paint(Color=skia.Color(255, 230, 160, 210)))
     elif i in (3, 4, 5):
-        cam(c, lerp(2.2, 2.4, seg(u, 0, d)) if i != 4 else 1.4, 505 if i != 4 else 700, 570 if i != 4 else 560, t=t)
-        room(c, t, door_open=1.0); haze(c, t, 1.0)
-        reach = smooth(seg(u, 0.1, d - 0.2)) if i == 3 else (1.0 if i == 4 else 0.85)
-        character(c, 620, FL, 1.0, t, look=-0.7 if i != 4 else 0.6 * math.sin(t * 2), arm=(lerp(590, 512, reach), lerp(700, 575, reach)))
-        if i == 5: xmark(c, 505, 570, 90, seg(u, 0.2, 0.5), 1.0, w=16)
-        if i == 4:
+        room_ = lambda: (room(c, t, door_open=1.0), haze(c, t, 1.0))
+        if i == 3:                               # the hand rises to the switch on its own
+            k = smooth(seg(u, 0.1 * d, 0.85 * d))
+            cam(c, lerp(1.6, 1.75, seg(u, 0, d)), 600, 540, t=t); room_()
+            man(c, 640, t, facing=-1, gaze=1.0 - 2 * k, hands=(None, mix(rest(640, -1), (SWITCH[0] + 14, SWITCH[1] + 6), k)))
+        elif i == 4:                             # ...to see where the gas comes from: he looks round the room
+            cam(c, lerp(1.3, 1.36, seg(u, 0, d)), 760, 600, t=t); room_()
             for x0 in (850, 1070): glow_blob(c, x0, FL - 290, 130, GAS, 0.3 + 0.1 * math.sin(t * 3))
+            man(c, 640, t, facing=-1, gaze=0.9 * math.sin(t * 1.8), fear=0.3, hands=(None, (SWITCH[0] + 14, SWITCH[1] + 6)))
+            text(c, "؟", 560, 400, 90, YEL, 0.5 + 0.5 * seg(u, 0.3, 0.6), maxw=100)
+        else:                                    # exactly what you must not do: the hand freezes and pulls back
+            k = smooth(seg(u, 0.45 * d, 0.8 * d))
+            cam(c, lerp(1.7, 1.76, seg(u, 0, d)), 600, 540, t=t); room_()
+            man(c, 640, t, facing=-1, gaze=-1, fear=0.6, hands=(None, mix((SWITCH[0] + 14, SWITCH[1] + 6), rest(640, -1), k)))
+            xmark(c, SWITCH[0] - 10, SWITCH[1], 55, seg(u, 0.15, 0.4), 1.0, w=13)
     elif 6 <= i <= 10:
         cam(c, lerp(1.0, 1.06, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
         press = 0.0 if i == 6 else (seg(u, 0.3, d - 0.2) * 0.6 if i == 7 else (0.75 if i in (8, 9) else 0.75))
         switch_close(c, CX, 560, t, press=press, spark=(1.0 if i in (8, 9) else (1.0 if i == 10 else 0.0)) * (0.6 + 0.4 * math.sin(t * 40)))
         if i == 10: haze(c, t, 0.7); glow_blob(c, CX, 560, 420 * seg(u, 0.5, d), ORANGE, 0.4 * seg(u, 0.5, d))
-    elif 11 <= i <= 16:
+    elif i == 16:                                # in the room the mix is different from place to place: where are you?
+        cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); room(c, t, door_open=1.0); haze(c, t, 1.0)
+        for j, (xx, yy, v) in enumerate(((330, 260, 3), (960, 380, 10), (1500, 760, 18), (620, 760, 8))):
+            k = seg(u, 0.1 + 0.15 * j, 0.3 + 0.15 * j); cc = ORANGE if 5 <= v <= 15 else GAS
+            glow_blob(c, xx, yy, 110, cc, 0.3 * k); tx(c, ar_num(v) + "٪", xx, yy, 100, cc, k, k, maxw=260)
+        man(c, 1180, t, facing=-1, gaze=math.sin(t * 2.2), fear=0.6)
+        text(c, "؟", 1180, 330, 110, YEL, seg(u, 0.6, 0.8), maxw=120)
+    elif 11 <= i <= 15:
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
         if i in (11, 12):
             ch = skia.Path(); ch.addRoundRect(skia.Rect.MakeLTRB(560, 260, 1360, 760), 30, 30); stroke(c, ch, WHITE, 6, 1.0)
@@ -141,10 +191,7 @@ def shot(c, i, u, d, t):
             if i == 13: xmark(c, lerp(300, 1620, 3 / 20), 380, 60, seg(u, 0.6, 0.9), 1.0, w=12)
             if i == 14: xmark(c, lerp(300, 1620, 18 / 20), 380, 60, seg(u, 0.6, 0.9), 1.0, w=12)
             if i == 15: fireball(c, CX, 1000, seg(u, 0.9, d + 0.6), t, 0.7)
-            if i == 16:
-                for j, xx in enumerate((500, 900, 1300)):
-                    character(c, xx, 960, 0.5, t, look=0.0, fear=0.6, blink_seed=j)
-                    text(c, "؟", xx + 50, 760, 90, YEL, 0.8, maxw=100)
+            if i == 16: pass
     elif i in (17, 18, 19):
         cam(c, lerp(1.0, 1.06, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
         stroke(c, line((-100, 560), (W + 100, 560)), YEL, 40, 0.9, glow=0.5, core=False)
@@ -153,8 +200,16 @@ def shot(c, i, u, d, t):
             ph = (t * 0.3 + j / 8) % 1.0; x = -100 + 2100 * ph
             c.drawCircle(x, 560, 10, skia.Paint(AntiAlias=True, Color=col(CYAN, 0.9)))
             if add > 0: c.drawCircle(x + 30, 560, 10 * add, skia.Paint(AntiAlias=True, Color=col(GAS, 1.0)))
+        sm = 0.0 if i == 17 else (smooth(seg(u, 0.5 * d, 0.8 * d)) if i == 18 else 1.0)
+        man(c, 1500, t, y=1040, s=1.3, facing=-1, head_tilt=-10, fear=0.6 * sm, hands=(None, nose(1500, -1, 1040, 1.3)))
         if i == 17:
-            tx(c, "ملوش ريحة", CX, 820, 90, DIM, seg(u, 0.4, 0.7), 1, maxw=800)
+            tx(c, "ملوش ريحة", 700, 820, 90, DIM, seg(u, 0.4, 0.7), 1, maxw=800); text(c, "؟", 1500, 560, 90, YEL, seg(u, 0.5, 0.7), maxw=100)
+        if sm > 0:
+            for j in range(5):
+                ph = (t * 0.6 + j / 5) % 1.0; x0 = lerp(1200, 1450, ph); y0 = lerp(600, 760, ph) - 20 * j
+                p = skia.Path(); p.moveTo(x0, y0)
+                for m in range(1, 5): p.lineTo(x0 + m * 16, y0 - 10 * math.sin(m * 1.8 + t * 3))
+                stroke(c, p, GAS, 5, sm * math.sin(ph * math.pi), glow=1.0, core=False)
         if add > 0:
             for j in range(4):
                 ph = (t * 0.5 + j / 4) % 1.0
@@ -162,28 +217,41 @@ def shot(c, i, u, d, t):
                 for m in range(1, 6): p.lineTo(700 + 160 * j + m * 18, 520 - 300 * ph - 10 * math.sin(m * 1.8 + t * 3))
                 stroke(c, p, GAS, 5, add * math.sin(ph * math.pi), glow=1.0, core=False)
         if i == 19:
-            glow_blob(c, CX, 820, 260, RED, 0.25 + 0.15 * math.sin(t * 8)); tx(c, "إنذار", CX, 840, 130, RED, seg(u, 0.2, 0.4), seg(u, 0.2, 0.5), maxw=600)
-    elif i in (20, 21):
-        cam(c, lerp(1.6, 1.7, seg(u, 0, d)), 640, 560, t=t); room(c, t, door_open=1.0); haze(c, t, 1.0)
-        character(c, 720, FL, 1.0, t, look=-0.4, arm=(650, 760) if i == 20 else None)
-        xmark(c, 505, 570, 70, seg(u, 0.2, 0.5), 1.0, w=13)
-        if i == 21:
-            for j, xx in enumerate((300, 640, 980)):
-                k = seg(u, 0.2 + 0.4 * j, 0.5 + 0.4 * j); xmark(c, xx, 470, 40, k, 1.0, w=9)
-            text(c, "جرس", 300, 405, 44, WHITE, 0.9, maxw=200); text(c, "ولاعة", 640, 405, 44, WHITE, 0.9, maxw=200); text(c, "تليفون", 980, 405, 44, WHITE, 0.9, maxw=200)
-    elif i == 22:
+            glow_blob(c, 700, 820, 260, RED, 0.25 + 0.15 * math.sin(t * 8)); tx(c, "إنذار", 700, 840, 130, RED, seg(u, 0.2, 0.4), seg(u, 0.2, 0.5), maxw=600)
+    elif i == 20:                                # the hand comes up to the switch... and stops
+        k = smooth(seg(u, 0.1 * d, 0.45 * d)); b = smooth(seg(u, 0.55 * d, 0.85 * d))
+        cam(c, lerp(1.7, 1.76, seg(u, 0, d)), 600, 540, t=t); room(c, t, door_open=1.0); haze(c, t, 1.0)
+        tgt = mix(rest(640, -1), (SWITCH[0] + 40, SWITCH[1] + 10), k)
+        man(c, 640, t, facing=-1, gaze=-1, fear=0.3, hands=(None, mix(tgt, rest(640, -1), b)))
+        xmark(c, SWITCH[0] - 10, SWITCH[1], 55, seg(u, 0.45, 0.65), 1.0, w=13)
+    elif i == 21:                                # no doorbell, no lighter, no phone inside
+        cam(c, lerp(1.0, 1.04, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14))); haze(c, t, 0.6)
+        ws = [wt(21, "جرس", 0.3), wt(21, "ولاعة", 1.0), wt(21, "تليفون", 1.7)]
+        for j, xx in enumerate((1440, 960, 480)):
+            k = back(seg(u, ws[j], ws[j] + 0.3))
+            if k <= 0: continue
+            c.save(); c.translate(xx, 560); c.scale(k, k); c.translate(-xx, -560)
+            (bell_icon(c, xx, 560) if j == 0 else (lighter_icon(c, xx, 580, t) if j == 1 else phone_icon(c, xx, 560)))
+            c.restore()
+            xmark(c, xx, 560, 120, seg(u, ws[j] + 0.25, ws[j] + 0.5), 1.0, w=16)
+            tx(c, ("جرس الباب", "ولاعة", "تليفون")[j], xx, 820, 70, WHITE, clamp(k), 1, maxw=400)
+    elif i == 22:                                # a hand turns the gas valve a quarter turn: closed
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
-        valve(c, CX, 560, smooth(seg(u, 0.4, 1.2)), t)
-        hd = (CX + 110 * math.cos(math.radians(90 * smooth(seg(u, 0.4, 1.2)))), 560 + 110 * math.sin(math.radians(90 * smooth(seg(u, 0.4, 1.2)))))
-        character(c, CX - 420, 1000, 1.4, t, look=0.8, legs=False, arm=hd)
+        k = smooth(seg(u, 0.3 * d, 0.7 * d)); vx, vy = CX - 100, 520
+        valve(c, vx, vy, k, t)
+        tip = (vx + 110 * math.cos(math.radians(90 * k)), vy + 110 * math.sin(math.radians(90 * k)))
+        forearm(c, (vx + 520, 1180), tip, 2.2); palm(c, tip[0], tip[1], 2.2, ang=-50 + 70 * k)
         for j in range(5):
             ph = (t * 1.4 + j / 5) % 1.0
-            c.drawCircle(CX + 320 + 500 * ph, 560, 10, skia.Paint(AntiAlias=True, Color=col(GAS, (1 - seg(u, 0.8, 1.4)) * math.sin(ph * math.pi))))
+            c.drawCircle(vx - 320 - 500 * ph, vy, 10, skia.Paint(AntiAlias=True, Color=col(GAS, (1 - k) * math.sin(ph * math.pi))))
+        if k > 0.95: check(c, vx - 420, 360, 60, seg(u, 0.75 * d, 0.9 * d))
     elif i in (23, 24):
         k = smooth(seg(u, 0.2, 1.0)) if i == 23 else 1.0
         cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); room(c, t, door_open=1.0, win=k)
         haze(c, t, 1.0 - 0.7 * (seg(u, 0.2, d) if i == 24 else 0.0))
-        character(c, 1300, FL, 1.0, t, look=0.8, arm=(1400, 460) if i == 23 else None)
+        hw_ = (380 / 2) * (1 - 0.9 * k)
+        if i == 23: man(c, 1450, t, facing=1, arm_len=60, hands=((1380 + hw_ - 6, 470), (1760 - hw_ + 6, 470)))
+        else: man(c, 1300, t, facing=1, gaze=-0.6, hands=(None, None))
         if i == 24:
             for j in range(6):
                 ph = (t * 0.8 + j / 6) % 1.0
@@ -191,22 +259,29 @@ def shot(c, i, u, d, t):
             meter(c, 300, 1100, 200, t, val=lerp(10, 2, seg(u, 0.2, d)), band=1.0, a=0.9)
     elif i == 25:
         k = smooth(seg(u, 0.1, d - 0.2)); cam(c, lerp(1.1, 1.0, k), CX - 200, 560, t=t); room(c, t, door_open=1.0, win=1.0); haze(c, t, 0.3)
-        for j in range(3): character(c, lerp(900 + j * 160, 120 - j * 120, k), FL, 1.0 - 0.25 * j, t, look=-0.9, walk=t * 9, blink_seed=j)
+        for j, (sz, x0) in enumerate(((PS, 900), (PS * 0.9, 1080), (PS * 0.6, 1230))):
+            x = lerp(x0, 140 + 150 * j - 520, k)
+            man(c, x, t, a=clamp((x - 160) / 120), s=sz, walk=1.0, facing=-1, gaze=-1, fear=0.2)
     elif i == 26:
         cam(c, lerp(1.0, 1.08, seg(u, 0, d)), CX, 560, t=t); sky(c, t)
         b = skia.Path(); b.addRect(skia.Rect.MakeLTRB(980, 200, 1700, 980)); stroke(c, b, WHITE, 6, 1.0)
         for r in range(3):
             for q in range(3): stroke(c, skia.Path().addRect(skia.Rect.MakeLTRB(1040 + q * 220, 260 + r * 220, 1180 + q * 220, 380 + r * 220)), CYAN, 4, 0.5)
         stroke(c, line((-100, 980), (W + 100, 980)), DIM, 4, 0.7, glow=0.3, core=False)
-        character(c, 520, 980, 1.1, t, look=0.6, arm=(600, 700)); phone(c, 640, 640, 0.6, t, ringing=1.0)
-        tx(c, "١٢٩", 640, 640, 70, WHITE, seg(u, 0.3, 0.5), 1, maxw=160)
+        k = smooth(seg(u, 0.1 * d, 0.35 * d)); ear = point((560, 980 - LEG * PS), PS, 1, 0, *EAR)
+        hd = mix(rest(560, 1, 980), (ear[0] - 4, ear[1] + 26), k)
+        man(c, 560, t, y=980, facing=1, gaze=1, hands=(None, hd))
+        ph_ = skia.Path(); ph_.addRoundRect(skia.Rect.MakeLTRB(hd[0] - 12, hd[1] - 36, hd[0] + 12, hd[1] + 16), 6, 6); fill(c, ph_, (16, 17, 22)); stroke(c, ph_, CYAN, 3, 1.0, glow=0.8)
+        bub = skia.Path(); bub.addRoundRect(skia.Rect.MakeLTRB(640, 300, 900, 440), 30, 30); stroke(c, bub, YEL, 5, seg(u, 0.35, 0.5), glow=0.6)
+        tx(c, "١٢٩", 770, 370, 90, YEL, seg(u, 0.35, 0.5), 1, maxw=220)
     elif i in (27, 28):
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
         if i == 27:
             haze(c, t, 0.8); check(c, CX, 560, 90, 0.0); tx(c, "الغاز", CX, 560, 200, GAS, 1.0, 1, maxw=800)
             xmark(c, CX, 560, 200, seg(u, 0.6, 1.0), 1.0, w=20)
         else:
-            switch_close(c, CX, 600, t, press=0.75, spark=0.6 + 0.4 * math.sin(t * 40))
+            switch_close(c, CX, 600, t, press=0.75, spark=0.6 + 0.4 * math.sin(t * 40)); haze(c, t, 0.6)
+            glow_blob(c, CX, 600, 700 * seg(u, 0.55 * d, d), ORANGE, 0.5 * seg(u, 0.55 * d, d))
     elif i == 29:
         ws = [wt(29, "تلمسش", 0.4), wt(29, "افتح", 1.0), wt(29, "اطلع", 1.6)]
         cam(c, 1.0, CX, 540, t=t); c.drawPaint(skia.Paint(Color=skia.Color(10, 10, 14)))
@@ -219,7 +294,7 @@ def shot(c, i, u, d, t):
             elif j == 1:
                 for sg in (-1, 1): stroke(c, skia.Path().addRect(skia.Rect.MakeLTRB(xx + min(0, sg * 110) * k, 420, xx + max(0, sg * 110) * k, 580)), CYAN, 6, 1.0)
             else:
-                character(c, xx - 20, 600, 0.6, t, look=-0.8, walk=t * 9); arrow(c, xx + 60, 500, xx - 120, 500, GREEN, 8, 1.0)
+                man(c, xx + 10, t, y=640, s=0.75, walk=1.0, facing=-1, gaze=-1); arrow(c, xx + 150, 610, xx - 90, 610, GREEN, 8, 1.0)
             text(c, ar_num(j + 1), xx + 170, 320, 96, YEL, clamp(k), maxw=200); tx(c, lab, xx, 820, 100, WHITE, clamp(k), 1, maxw=440)
     else:
         wa = wt(30, "المرة", 1.5)
@@ -230,7 +305,7 @@ def shot(c, i, u, d, t):
             sh = skia.Path(); sh.addRect(skia.Rect.MakeLTRB(760, 120, 1160, 1000)); stroke(c, sh, DIM, 5, 0.7)
             for j in range(4): stroke(c, line((760, 200 + j * 220), (1160, 200 + j * 220)), DIM, 3, 0.4)
             car_ = skia.Path(); y0 = lerp(200, 640, ein(seg(v, 0.3, 1.6))); car_.addRect(skia.Rect.MakeLTRB(800, y0, 1120, y0 + 260)); fill(c, car_, (22, 23, 30), 1.0); stroke(c, car_, WHITE, 7, 1.0)
-            character(c, 960, y0 + 250, 0.8, t, look=0.0, fear=1.0, legs=True)
+            man(c, 960, t, y=y0 + 250, s=0.62, facing=0, fear=1.0, hands=((900, y0 + 40), (1020, y0 + 40)))
             for sg in (-1, 1): stroke(c, line((960 + sg * 60, 120), (960 + sg * 60, y0)), WHITE, 3, 0.6 * (1 - seg(v, 0.2, 0.3)))
     c.restore()
 
@@ -242,7 +317,7 @@ def shot(c, i, u, d, t):
         if u >= wa: k = seg(u, wa, wa + 0.25); big(c, "ممكن تفجر البيت", 300, 160, RED, out(k), k)
     elif i == 3: C("إيدك هتروح على مفتاح النور", 0.0)
     elif i == 4: C("عشان تشوف الغاز جاي منين", 0.0, color=GAS)
-    elif i == 5: C("ودي بالظبط اللي ما ينفعش تعمله", 0.0, color=RED, px=88)
+    elif i == 5: C("وده بالظبط اللي ما ينفعش تعمله", 0.0, color=RED, px=88)
     elif i == 6: C("جوه مفتاح النور… حتتين معدن", 0.0, color=CYAN)
     elif i == 7: C("لما تدوس… بيقربوا من بعض", 0.0)
     elif i == 8: C("الكهربا بتنط بينهم في الهوا", 0.0, color=YEL)
@@ -274,7 +349,7 @@ def shot(c, i, u, d, t):
             wq = wt(30, "ينفع", 3.0)
             C("المرة الجاية: الأسانسير وقع بيك", wa, d - 0.2, px=84)
             C("ينفع تنط في آخر لحظة؟", wq, d + 9, color=YEL, px=96, y=215)
-            tx(c, "فيلم جديد كل أسبوع", CX, 1010, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
+            tx(c, "فيلم جديد كل أسبوع", CX, 1045, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
 
 
 def cfg():
