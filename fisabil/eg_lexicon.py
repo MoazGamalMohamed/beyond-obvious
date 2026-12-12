@@ -1094,13 +1094,14 @@ LEX = {
     "أقول": ("أَقُول", "", "author"), "للسمكة": ("لِلسَّمَكَة", "", "author"), "شاطرة": ("شَاطْرَة", "", "author"),
 }
 
-AMBIG = {"نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
+AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
    # مية: mayya (water) / miyya (hundred, percent)   # must be written with tashkeel to pick the sense
 
 
 # Spoken-only alternate spellings, tried automatically when a word keeps failing the listener in both its
 # diacritized and bare forms (captions never change). Grown once per stubborn word -> every future script inherits it.
-ALTS = {"فاراداي": ["فَارَادَيْ", "فَرَدَاي", "فارادي"], "حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"], "هي": ["هِيْيَ"], "وهي": ["وِهِيْيَ"], "هو": ["هُوْوَ"], "وهو": ["وِهُوْوَ"], "لفت": ["لَفْفِت"], "الذرات": ["الزَّرَّات"],   # shadda the voice drops: doubled letter (Dec 8)
+ALTS = {"تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
+        "فاراداي": ["فَارَادَيْ", "فَرَدَاي", "فارادي"], "حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"], "هي": ["هِيْيَ"], "وهي": ["وِهِيْيَ"], "هو": ["هُوْوَ"], "وهو": ["وِهُوْوَ"], "لفت": ["لَفْفِت"], "الذرات": ["الزَّرَّات"],   # shadda the voice drops: doubled letter (Dec 8)
     "آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
     "هتضلم": ["هَتِيضْلَم", "هَتْ اِضْلَم"],   # the voice backs the kasra next to ض into a damma; a long/forced i holds it
     "تضلم": ["تِيضْلَم", "تْ اِضْلَم"],
@@ -1118,7 +1119,7 @@ ALTS = {"فاراداي": ["فَارَادَيْ", "فَرَدَاي", "فارا
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
-FIRST_MODE = {"مَيَّة": "alt0", "المَيَّة": "alt0", "بمية": "bare"}
+FIRST_MODE = {"تموتك": "alt0", "هتموتك": "alt0", "مَيَّة": "alt0", "المَيَّة": "alt0", "بمية": "bare"}
 
 # Words and patterns moaz has ruled out of the scripts (fs_make check refuses them, via fisabil_tts.missing_words)
 BANNED = {"الكاوتش": "moaz, Dec 12: in Egyptian it is «كوتش»", "كاوتش": "moaz, Dec 12: say «كوتش»", "لهوي": "moaz, Dec 8: never use «يا لهوي»; say «يا خبر!» or «يا نهار أبيض!»"}
