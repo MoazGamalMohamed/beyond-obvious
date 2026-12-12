@@ -19,6 +19,7 @@ import neon_film as F
 from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp, seg, smooth, eout, ein, back, lerp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, FPS, G, CX, cam, cap, big, sky
+import rig
 
 CS = N.CS
 PRE = "FS-F9002"
@@ -427,7 +428,9 @@ def shot(c, i, u, d, t):
         wa = wt(20, "فك", 0.6)
         cam(c, lerp(1.0, 1.12, seg(u, 0, d)), CX, 600, shake=8 * (u > wa) * max(0, 1 - (u - wa) / 0.25), t=t)
         sky(c, t, 0.0); buckle(c, CX + 120, 620, seg(u, wa, wa + 0.35), t)
-        if u < wa + 0.1: c.drawCircle(CX + 340, 620 + 70 - 60 * eout(seg(u, 0.1, wa)), 34, skia.Paint(AntiAlias=True, Color=col(WHITE)))
+        pr = eout(seg(u, 0.1, wa)) * (1 - seg(u, wa + 0.2, wa + 0.6))      # a thumb presses the red button, then lets go
+        wr = (CX + 395 + 70 * (1 - pr), 680 + 70 * (1 - pr))
+        rig.forearm(c, (wr[0] + 300, wr[1] + 300), wr, 1.5, cup=0.3)
     # ---------------- 21 two: open the window, not the door
     elif i == 21:
         wa = wt(21, "افتح", 0.6); wb = wt(21, "مش", 1.6); x, y = CX, 840
@@ -583,7 +586,9 @@ def shot(c, i, u, d, t):
         if u < wb:
             cam(c, lerp(1.5, 1.35, eout(seg(u, 0, wb))), CX, 520, t=t)
             sky(c, t); glow_blob(c, CX, 560, 420, GREEN, 0.14)
-            character(c, CX, 720 + 10 * math.sin(t * 2.4), 1.15, t, look=0.2, legs=False, arm=(CX + 110, 380 + 10 * math.sin(t * 3)))
+            hip = (CX, 600 + 120 + 10 * math.sin(t * 2.4)); sh = rig.point(hip, 1.15, 1, 0, 6, -92)   # out of the car: head up, breathing, waving
+            rig.figure(c, hip, 1.15, t, 1.0, facing=1, gaze=0.2, arm_len=60, feet=((CX - 14, hip[1] + 62), (CX + 16, hip[1] + 56)),
+                       hands=((sh[0] - 70, sh[1] + 40 + 10 * math.sin(t * 4)), (sh[0] + 60 + 16 * math.sin(t * 8), sh[1] - 105)))
             water(c, 600, t, amp=12)
         else:
             v = u - wb; dd = d - wb
@@ -604,7 +609,9 @@ def shot(c, i, u, d, t):
             bch = skia.Path(); bch.moveTo(-300, 640); bch.quadTo(200, 650, 520, 760); bch.lineTo(520, H + 300); bch.lineTo(-300, H + 300); bch.close()
             fill(c, bch, (40, 34, 24)); stroke(c, line((-300, 640), (200, 650), (520, 760)), F.SAND, 6, 0.9, glow=0.7)
             sx = lerp(900, 1380, smooth(seg(v, 0.3, d - wa)))
-            character(c, sx, 800 + 8 * math.sin(t * 3), 0.9, t, look=-0.9, legs=False, fear=0.7, arm=(sx - 120, 640 + 14 * math.sin(t * 10)))
+            hip = (sx, 690 + 120 + 8 * math.sin(t * 3)); sh = rig.point(hip, 0.9, -1, 0, 6, -92); ph = t * 9
+            rig.figure(c, hip, 0.9, t, 1.0, facing=-1, gaze=-1, fear=0.7, arm_len=48, feet=((sx - 10, hip[1] + 50), (sx + 12, hip[1] + 46)),
+                       hands=tuple((sh[0] - 76 * math.cos(ph + k * math.pi), sh[1] - 76 * math.sin(ph + k * math.pi)) for k in (1, 0)))
             water(c, 690, t, amp=14)
             for k in range(4):
                 ph = (t * 0.9 + k / 4) % 1.0
