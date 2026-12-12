@@ -267,7 +267,7 @@ def sun_car(c, t, k, a=1.0):
     lv = lerp(780, 470, k); f = skia.Path(); f.addRoundRect(skia.Rect.MakeLTRB(1372, lv, 1408, 808), 16, 16)
     fill(c, f, heat_col(k), a); glow_blob(c, 1390, 850, 60, heat_col(k), a)
     c.drawCircle(1390, 850, 46, skia.Paint(AntiAlias=True, Color=col(heat_col(k), a)))
-    tx(c, ar_num(round(lerp(30, 60, k))) + "°", 1250, lv, 80, heat_col(k), a, 1, maxw=260)
+    tx(c, "°" + ar_num(round(lerp(30, 60, k))), 1250, lv, 80, heat_col(k), a, 1, maxw=260)
 
 
 def shot(c, i, u, d, t):
@@ -309,7 +309,7 @@ def shot(c, i, u, d, t):
     elif i == 6:                                 # past 500 degrees
         cam(c, lerp(1.15, 1.0, eout(seg(u, 0, 0.8))), CX, 560, shake=3, t=t); c.drawPaint(skia.Paint(Color=BG))
         disc(c, 650, 600, 240, 0.85 + 0.15 * seg(u, 0.3, 1.0), t * 4)
-        k = seg(u, 0.3, 0.7); tx(c, ar_num(500) + "°", 1380, 600, 230, RED, k, k, maxw=700)
+        k = seg(u, 0.3, 0.7); tx(c, "°" + ar_num(500), 1380, 600, 230, RED, k, k, maxw=700)
     elif i == 7:                                 # brake fade: the pedal goes down, the car keeps going
         wa = wt(7, "ده", 1.6)
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))

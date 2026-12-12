@@ -345,7 +345,7 @@ def ring_temp(c, x, y, deg, u):
     c.drawCircle(x, y + top + 50, 52, skia.Paint(AntiAlias=True, Color=col(cc, 0.8)))
     h = top * v / 360.0
     f = skia.Path(); f.addRoundRect(skia.Rect.MakeLTRB(x - 20, y + top - h, x + 20, y + top + 20), 20, 20); fill(c, f, cc, 0.8); stroke(c, f, cc, 4, 1.0, glow=1.0)
-    tx(c, ar_num(int(round(v / 10) * 10)) + "°", x - 180, y + top - h, 110, cc, 1.0, 1, maxw=320)
+    tx(c, "°" + ar_num(int(round(v / 10) * 10)), x - 180, y + top - h, 110, cc, 1.0, 1, maxw=320)
     return v
 
 
