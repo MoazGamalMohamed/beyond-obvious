@@ -46,7 +46,7 @@ def _limb(c, p0, p1, p2, w, color, a, outline=True):
 
 def figure(c, hip, s=1.0, t=0.0, a=1.0, facing=1, lean=0.0, head_tilt=0.0, hands=(None, None), feet=(None, None),
            fear=0.0, eyes=1.0, fist=(False, False), glow=True, red=0.0, tremble=None, bend=(1, 1), knee=(-1, -1),
-           head_off=(0.0, 0.0), parts="all", arm_len=46, gaze=None):
+           head_off=(0.0, 0.0), parts="all", arm_len=46, gaze=None, leg_len=32):
     """Draw an adult. hands/feet = screen targets or None (hang / stand). hands[0] is the far arm, hands[1] the near one.
     red = 0..1 red glow on the face (choking). eyes = 1 open .. 0 closed.
     parts: "all", "back" (everything except the near arm) or "front" (the near arm only) - to wrap an arm round
@@ -64,7 +64,7 @@ def figure(c, hip, s=1.0, t=0.0, a=1.0, facing=1, lean=0.0, head_tilt=0.0, hands
         off = (-13 * s if k == 0 else 13 * s) * (0.35 if f else 1.0)
         top = (hx + off, hy - 4 * s)
         tgt = feet[k] if feet[k] is not None else (hx + off, hy + LEG * s)
-        kn, ft = ik(top[0], top[1], tgt[0], tgt[1], 32 * s, 32 * s, knee[k] * (f if f else 1))
+        kn, ft = ik(top[0], top[1], tgt[0], tgt[1], leg_len * s, leg_len * s, knee[k] * (f if f else 1))
         _limb(c, top, kn, ft, 11 * s, FAR if (k == 0 and f) else WHITE, a, outline=bool(f))
     # ---- far arm (behind the body)
     sh_local = (6 * s * (f if f else 1), -92 * s)

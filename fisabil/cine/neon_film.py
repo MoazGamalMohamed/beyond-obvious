@@ -152,6 +152,11 @@ def big(c, s, y, px, color, a=1.0, k=1.0):
 def cap(c, s, t, t0, t1, color=WHITE, px=84, y=118):
     if t < t0 or t > t1 + 0.25: return
     k = back(seg(t, t0, t0 + 0.28)); a = seg(t, t0, t0 + 0.12) * (1 - seg(t, t1, t1 + 0.2))
+    if y < 400:                                   # soft dark band so the caption never sits on bright art
+        c.save(); c.resetMatrix()
+        sh = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, y + px * 1.1)],
+                                            [skia.Color(10, 10, 14, int(170 * a)), skia.Color(10, 10, 14, 0)])
+        c.drawRect(skia.Rect.MakeLTRB(0, 0, W, y + px * 1.1), skia.Paint(Shader=sh)); c.restore()
     text(c, s, CX, y + (1 - eout(seg(t, t0, t0 + 0.3))) * 20, px, color, a, 0.72 + 0.28 * k, maxw=W * 0.8)
 
 

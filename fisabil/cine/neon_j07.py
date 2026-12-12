@@ -14,6 +14,8 @@ import neon_j01 as K
 from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp, seg, smooth, eout, ein, back, lerp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky
+import rig as R
+from rig import figure, point
 from neon_j01 import arrow, ring, tx, wt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -270,6 +272,60 @@ def sun_car(c, t, k, a=1.0):
     tx(c, "°" + ar_num(round(lerp(30, 60, k))), 1250, lv, 80, heat_col(k), a, 1, maxw=260)
 
 
+# ------------------------------------------------------------------ inside the car: the driver acts
+DHIP, DS = (650, 776), 2.0
+WHL = (820, 560)                              # steering wheel centre
+GRIP = (806, 500)
+KEYP = (858, 640)
+HAZ = (900, 498)
+PEDAL = (800, 868)
+GEAR_BASE, GEAR_KNOB = (850, 900), (826, 742)
+HB_PIV = (690, 890)
+
+
+def cabin(c, t, speed=1.0, a=1.0, press=0.0, key_k=0.0, haz=0.0, gear_off=0.0, hb=0.0, hands=None, fear=0.0, lean=-6,
+          feet=None, lock=0.0, wheel_rot=0.0):
+    """Side cut of the car interior, driver facing right. press 0..1 pushes the brake pedal down; key_k turns the key;
+    haz blinks the hazard button; gear_off moves the gear knob (-1 back .. 1 forward); hb lifts the handbrake lever."""
+    c.drawPaint(skia.Paint(Color=BG))
+    sh = skia.Path(); sh.moveTo(360, 900); sh.lineTo(360, 330); sh.quadTo(380, 250, 520, 240); sh.lineTo(1000, 240)
+    sh.lineTo(1290, 470); sh.quadTo(1420, 500, 1460, 600); sh.lineTo(1460, 900); sh.close()
+    fill(c, sh, (14, 15, 20), a); stroke(c, sh, WHITE, 6, a, glow=0.3)
+    ws = skia.Path(); ws.moveTo(1000, 250); ws.lineTo(1280, 470); ws.lineTo(1000, 470); ws.close()
+    c.save(); c.clipPath(ws, True); fill(c, ws, (14, 30, 44), a)
+    for j in range(6):                                                     # the road streaming past
+        ph = (t * (0.4 + 1.2 * speed) + j / 6) % 1.0; x = lerp(1300, 980, ph)
+        stroke(c, line((x, 420 + 30 * ph), (x - 60, 425 + 30 * ph)), YEL, 6, a * 0.8, glow=0.8)
+    c.restore(); stroke(c, ws, CYAN, 5, a, glow=0.6)
+    stroke(c, line((360, 900), (1460, 900)), DIM, 8, a, glow=0.2)
+    st = skia.Path(); st.moveTo(520, 790); st.lineTo(760, 790); st.lineTo(760, 830); st.lineTo(540, 840); st.lineTo(500, 420); st.lineTo(540, 410); st.close()
+    fill(c, st, (24, 24, 30), a); stroke(c, st, DIM, 5, a, glow=0.3)
+    dsh = skia.Path(); dsh.moveTo(900, 480); dsh.quadTo(1100, 460, 1290, 480); dsh.lineTo(1300, 640); dsh.lineTo(940, 660); dsh.close()
+    fill(c, dsh, (22, 22, 28), a); stroke(c, dsh, WHITE, 5, a, glow=0.3)
+    stroke(c, line(WHL, (960, 610)), DIM, 14, a, glow=0.2)                                 # column
+    hb_ = (haz > 0) and (math.sin(t * 9) > 0)
+    tri = skia.Path(); tri.moveTo(HAZ[0], HAZ[1] - 18); tri.lineTo(HAZ[0] + 18, HAZ[1] + 14); tri.lineTo(HAZ[0] - 18, HAZ[1] + 14); tri.close()
+    fill(c, tri, ORANGE if hb_ else (60, 40, 20), a); stroke(c, tri, ORANGE, 3, a, glow=0.8 if hb_ else 0.2)
+    if hb_: glow_blob(c, HAZ[0], HAZ[1], 60, ORANGE, 0.6 * a)
+    stroke(c, circle(KEYP[0], KEYP[1], 20), DIM, 4, a)
+    c.save(); c.rotate(lerp(0, -90, smooth(key_k)), KEYP[0], KEYP[1]); stroke(c, line(KEYP, (KEYP[0] + 30, KEYP[1])), YEL, 8, a, glow=0.6)
+    stroke(c, circle(KEYP[0] + 46, KEYP[1], 16), YEL, 6, a, glow=0.6); c.restore()
+    kn = (GEAR_KNOB[0] + 40 * gear_off, GEAR_KNOB[1] + 4 * abs(gear_off))
+    an = math.radians(lerp(-6, -32, hb)); he = (HB_PIV[0] + 190 * math.cos(an), HB_PIV[1] + 190 * math.sin(an))
+    pv = (PEDAL[0] + 40, 700); pe = (lerp(PEDAL[0] - 10, PEDAL[0] + 30, press), lerp(PEDAL[1] - 40, PEDAL[1] + 12, press))
+    stroke(c, line(pv, pe), WHITE, 7, a, glow=0.3); stroke(c, line((pe[0] - 6, pe[1] - 24), (pe[0] + 6, pe[1] + 24)), WHITE, 11, a)
+    figure(c, DHIP, DS, t, a, facing=1, lean=lean, hands=hands or (GRIP, GRIP), feet=feet or ((pe[0] - 14, pe[1] + 6), (pe[0] - 40, 896)), knee=(1, 1),
+           fear=fear, arm_len=60, leg_len=46, fist=(True, True))
+    stroke(c, line(GEAR_BASE, kn), WHITE, 9, a, glow=0.3); c.drawCircle(kn[0], kn[1], 16, skia.Paint(AntiAlias=True, Color=col(WHITE, a)))
+    stroke(c, line(HB_PIV, he), GREEN if hb > 0 else DIM, 12, a, glow=0.5)
+    if hands is not None and hands[1] is not None and (abs(hands[1][0] - kn[0]) < 30 or abs(hands[1][0] - he[0]) < 30):
+        figure(c, DHIP, DS, t, a, facing=1, lean=lean, hands=hands, arm_len=60, fist=(True, True), parts="front")
+    # wheel rim
+    c.save(); c.translate(*WHL); c.rotate(-18 + wheel_rot)
+    rim = skia.Path(); rim.addOval(skia.Rect.MakeLTRB(-26, -110, 26, 110)); stroke(c, rim, RED if lock > 0.5 else WHITE, 10, a, glow=0.5); c.restore()
+    return pe, kn, he
+
+
 def shot(c, i, u, d, t):
     def C(s, t0=0.0, t1=None, color=WHITE, px=96, y=112): cap(c, s, u, t0, (d - 0.22) if t1 is None else t1, color, px, y)
     c.save()
@@ -279,9 +335,10 @@ def shot(c, i, u, d, t):
         speed_lines(c, t, CX - 320, road_y(CX - 120) - 80, 0.6)
     elif i == 1:
         wa = wt(1, "والعربية", 1.4)
-        if u < wa:                               # foot on the pedal: it sinks, nothing happens
-            cam(c, lerp(1.0, 1.08, seg(u, 0, wa)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
-            pedal(c, CX + 100, 620, eout(seg(u, 0.1, wa - 0.1)), t)
+        if u < wa:                               # he stamps on the brake: it sinks, nothing happens
+            pr = eout(seg(u, 0.1, wa - 0.1))
+            cam(c, lerp(1.25, 1.35, seg(u, 0, wa)), 820, 600, t=t)
+            cabin(c, t, speed=1.0, press=pr, fear=0.4 * pr, lean=-6 - 6 * pr)
         else:
             cam(c, 1.25, CX, 560, shake=6, t=t); mountain(c, t, 2200 * u)
             car_at(c, CX - 60, RY, t, spin=t * 16, fear=1.0, look=-0.4)
@@ -316,12 +373,14 @@ def shot(c, i, u, d, t):
         disc(c, 520, 600, 190, 1.0, t * 6)
         pedal(c, 1380, 620, 0.5 + 0.5 * math.sin(clamp(u / 1.2) * math.pi / 2), t, 1.0, RED)
         if u > wa: k = seg(u, wa, wa + 0.3); tx(c, "فرامل سخنت", 960, 980, 70, RED, k, k, maxw=700)
-    elif i == 8:                                 # the instinct: switch the engine off
-        cam(c, lerp(1.25, 1.4, seg(u, 0, d)), CX, 600, shake=3, t=t); c.drawPaint(skia.Paint(Color=BG))
-        key(c, CX, 640, seg(u, 0.5, 1.3))
-    elif i == 9:
-        cam(c, 1.4, CX, 600, t=t); c.drawPaint(skia.Paint(Color=BG))
-        key(c, CX, 640, 1.0, 0.5, RED); xmark(c, CX, 640, 180, seg(u, 0.1, 0.45), 1.0, w=22)
+    elif i == 8:                                 # the instinct: his hand goes to the key to switch off
+        k = smooth(seg(u, 0.15 * d, 0.55 * d)); kk = seg(u, 0.55 * d, 0.8 * d)
+        cam(c, lerp(1.3, 1.4, seg(u, 0, d)), 840, 590, shake=3, t=t)
+        cabin(c, t, speed=1.2, key_k=kk, fear=0.6, hands=(GRIP, (lerp(GRIP[0], KEYP[0] + 20, k), lerp(GRIP[1], KEYP[1], k))))
+    elif i == 9:                                 # a big mistake
+        cam(c, 1.4, 840, 590, t=t)
+        cabin(c, t, speed=1.2, key_k=0.3 * (1 - seg(u, 0.4, 0.8)), fear=0.6, hands=(GRIP, (KEYP[0] + 20, KEYP[1])))
+        xmark(c, KEYP[0] + 20, KEYP[1], 70, seg(u, 0.1, 0.45), 1.0, w=12)
     elif i == 10:                                # steering lock
         wa = wt(10, "ومش", 1.4)
         cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); dash(c, t, 4.0, 0.6)
@@ -330,44 +389,64 @@ def shot(c, i, u, d, t):
         if u > wa:
             for sg in (-1, 1): arrow(c, CX - 120 + sg * 420, 520, CX - 120 + sg * 560, 600, RED, 8, seg(u, wa, wa + 0.2), head=22)
     elif i in (11, 12):                          # pump the pedal; pressure comes back
-        cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
         pump = 0.5 + 0.5 * math.sin(u * 2 * math.pi * 1.6 - math.pi / 2)
-        pedal(c, CX - 260, 620, pump * (1.0 if i == 11 else lerp(1.0, 0.55, seg(u, 0, d))), t)
-        if i == 12:
-            k = seg(u, 0.2, d); ebar(c, 1480, 560, 0.2 + 0.7 * k, 1.0, "ضغط الفرامل", GREEN, 420)
+        if i == 11:
+            cam(c, 2.2, 820, 860, t=t)
+            cabin(c, t, speed=1.0, press=pump, lean=-6 - 4 * pump)
+            n = min(5, int(u * 1.6) + 1); tx(c, "× " + ar_num(n), 930, 760, 40, YEL, 1.0, 1, maxw=160)
         else:
-            tx(c, "١", 1700, 300, 260, YEL, seg(u, 0, 0.12), seg(u, 0, 0.3), maxw=300)
-    elif i == 13:                                # shift down, one gear at a time
-        cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
+            cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
+            pedal(c, CX - 260, 620, pump * lerp(1.0, 0.55, seg(u, 0, d)), t)
+            k = seg(u, 0.2, d); ebar(c, 1480, 560, 0.2 + 0.7 * k, 1.0, "ضغط الفرامل", GREEN, 420)
+    elif i == 13:                                # shift down, one gear at a time: his hand on the stick
         n = d / 3.0; g = 5 - min(3, int(u / n)); f = (u % n) / n
-        gear(c, CX - 120, 600, 1.5, g, max(2, g - 1), seg(f, 0.15, 0.75) if g > 2 else 1.0)
-        gauge(c, 1500, 640, 170, lerp(120, 70, seg(u, 0.4, d)))
+        k = seg(f, 0.15, 0.75) if g > 2 else 1.0
+        cam(c, lerp(1.3, 1.38, seg(u, 0, d)), 760, 610, t=t)
+        go = -math.sin(math.pi * k) * 0.8
+        kn_x = GEAR_KNOB[0] + 40 * go
+        cabin(c, t, speed=lerp(1.0, 0.5, seg(u, 0, d)), gear_off=go, hands=(GRIP, (kn_x, GEAR_KNOB[1] - 6)))
+        c.restore(); c.save()
+        gear(c, 1560, 560, 0.85, g, max(2, g - 1), k)
+        gauge(c, 1560, 900, 110, lerp(120, 70, seg(u, 0.4, d)), label=False)
     elif i == 14:                                # the engine itself brakes
         cam(c, lerp(1.0, 1.06, seg(u, 0, d)), CX, 560, t=t); mountain(c, t, 900 * (1 - 0.5 * seg(u, 0, d)) * u)
         car_at(c, CX - 260, RY, t, spin=t * 8, look=0.2)
         k = seg(u, 0.3, 0.8); arrow(c, CX + 140, road_y(CX + 140) - 200, CX - 60, road_y(CX - 60) - 200, GREEN, 14, k, head=34)
         gauge(c, 1560, 760, 150, lerp(110, 60, seg(u, 0.3, d)))
-    elif i in (15, 16):                          # handbrake: slowly, not all at once
+    elif i == 15:                                # handbrake: pulled up slowly by his hand
+        k = smooth(seg(u, 0.35 * d, d - 0.2))
+        cam(c, lerp(1.3, 1.38, seg(u, 0, d)), 760, 610, t=t)
+        an = math.radians(lerp(-6, -32, k)); he = (HB_PIV[0] + 190 * math.cos(an), HB_PIV[1] + 190 * math.sin(an))
+        cabin(c, t, speed=lerp(1.0, 0.6, k), hb=k, hands=(GRIP, (he[0] - 4, he[1] - 6)))
+        c.restore(); c.save()
+        gauge(c, 1560, 640, 150, lerp(95, 55, seg(u, 0.4 * d, d)))
+    elif i == 16:                                # not all at once: yanked, the wheels lock and the car spins
         cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
-        if i == 15:
-            hbrake(c, 640, 760, smooth(seg(u, 0.4, d - 0.2)), 1.0, GREEN)
-            gauge(c, 1420, 620, 170, lerp(95, 55, seg(u, 0.4, d)))
+        wa = wt(16, "عشان", 1.0)
+        hbrake(c, 420, 800, seg(u, 0.1, 0.25), 1.0, RED)
+        stroke(c, line((820, 220), (820, 1000)), DIM, 4, 0.5, glow=0)
+        stroke(c, line((900, 300), (1900, 300)), DIM, 4, 0.6, glow=0); stroke(c, line((900, 900), (1900, 900)), DIM, 4, 0.6, glow=0)
+        sp = 300 * ein(seg(u, wa, d - 0.3)); car_top(c, lerp(1150, 1500, seg(u, wa, d)), 600, sp, 1.0, WHITE, 0.9)
+        for j in range(4): stroke(c, line((lerp(1000, 1450, seg(u, wa, d)) - 140 * j, 560 + 40 * math.sin(j + sp / 50)), (lerp(1000, 1450, seg(u, wa, d)) - 140 * j - 90, 560 + 40 * math.sin(j + 1 + sp / 50))), DIM, 6, 0.7 * seg(u, wa, wa + 0.3), glow=0)
+        xmark(c, 1420, 600, 200, seg(u, d - 0.9, d - 0.5), 1.0, w=20)
+    elif i == 17:                                # hazards on, then the palm on the horn; then outside: blinking + sound
+        wa = wt(17, "واضرب", 1.5)
+        if u < wa + 0.6:
+            cam(c, 1.35, 860, 590, t=t)
+            k = smooth(seg(u, 0.1, 0.5)); hz = seg(u, 0.5, 0.6); hk = smooth(seg(u, wa - 0.3, wa))
+            hand = (lerp(GRIP[0], HAZ[0], k * (1 - hk)), lerp(GRIP[1], HAZ[1] + 6, k * (1 - hk)))
+            hand = (lerp(hand[0], WHL[0], hk), lerp(hand[1], WHL[1], hk))
+            cabin(c, t, haz=hz, hands=(GRIP, hand))
+            if hk >= 1:
+                for j in range(3):
+                    ph = (t * 1.6 + j / 3) % 1.0; stroke(c, circle(WHL[0], WHL[1], 40 + 120 * ph), YEL, 5, 1 - ph, glow=0.8)
         else:
-            wa = wt(16, "عشان", 1.0)
-            hbrake(c, 420, 800, seg(u, 0.1, 0.25), 1.0, RED)
-            stroke(c, line((820, 220), (820, 1000)), DIM, 4, 0.5, glow=0)
-            stroke(c, line((900, 300), (1900, 300)), DIM, 4, 0.6, glow=0); stroke(c, line((900, 900), (1900, 900)), DIM, 4, 0.6, glow=0)
-            sp = 300 * ein(seg(u, wa, d - 0.3)); car_top(c, lerp(1150, 1500, seg(u, wa, d)), 600, sp, 1.0, WHITE, 0.9)
-            for j in range(4): stroke(c, line((lerp(1000, 1450, seg(u, wa, d)) - 140 * j, 560 + 40 * math.sin(j + sp / 50)), (lerp(1000, 1450, seg(u, wa, d)) - 140 * j - 90, 560 + 40 * math.sin(j + 1 + sp / 50))), DIM, 6, 0.7 * seg(u, wa, wa + 0.3), glow=0)
-            xmark(c, 1420, 600, 200, seg(u, d - 0.9, d - 0.5), 1.0, w=20)
-    elif i == 17:                                # hazards + horn
-        cam(c, lerp(1.2, 1.3, seg(u, 0, d)), CX, 560, t=t); mountain(c, t, 600 * u)
-        car_at(c, CX - 80, RY, t, spin=t * 8, hazard=1.0, look=0.4)
-        k = seg(u, wt(17, "واضرب", 1.5), wt(17, "واضرب", 1.5) + 0.2)
-        for j in range(3):
-            ph = (t * 1.4 + j / 3) % 1.0; r = 60 + 260 * ph
-            arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(CX + 300 - r, road_y(CX + 300) - 200 - r, CX + 300 + r, road_y(CX + 300) - 200 + r), -50, 100)
-            stroke(c, arc, YEL, 6, k * (1 - ph), glow=0.8)
+            cam(c, lerp(1.2, 1.3, seg(u, 0, d)), CX, 560, t=t); mountain(c, t, 600 * u)
+            car_at(c, CX - 80, RY, t, spin=t * 8, hazard=1.0, look=0.4)
+            for j in range(3):
+                ph = (t * 1.4 + j / 3) % 1.0; r = 60 + 260 * ph
+                arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(CX + 300 - r, road_y(CX + 300) - 200 - r, CX + 300 + r, road_y(CX + 300) - 200 + r), -50, 100)
+                stroke(c, arc, YEL, 6, 1 - ph, glow=0.8)
     elif i in (18, 19):                          # escape ramp / uphill / sand
         cam(c, 1.0, CX, 540, t=t)
         k = lerp(0.0, 0.5, seg(u, 0, d)) if i == 18 else lerp(0.5, 1.0, seg(u, 0, d - 0.3))
