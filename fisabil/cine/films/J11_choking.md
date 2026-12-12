@@ -1,4 +1,4 @@
-# فيزياء الخطر — فيلم 11: «حد اتشرق قدامك»
+# فيزياء الخطر — فيلم 11: «حد شرق قدامك»
 Slot: Fri Mar 26 2027 (held). Neon faceless, 16:9, ONE narrator. ~2 min. Serious.
 Facts (Red Cross / AHA choking first aid, adult): if the person can cough or speak, let them cough; if they cannot
 breathe, speak or cough (hands at the throat): call the ambulance and give 5 back blows between the shoulder blades,
@@ -36,7 +36,7 @@ ambulance 123. Keep the numbers.
 22. واسحب لجوه ولفوق، بسرعة. خمس مرات.
 23. وكمل، خمسة وخمسة، لحد ما اللقمة تطلع.
 ## 4 If you are alone
-24. ولو انت اللي اتشرقت، ومفيش حد؟
+24. ولو انت اللي شرقت، ومفيش حد؟
 25. اسند بطنك على ضهر كرسي، وزق نفسك عليه بقوة.
 ## 5 Babies are different
 26. ولو طفل أقل من سنة؟
