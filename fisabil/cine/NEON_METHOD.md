@@ -153,3 +153,33 @@ name); the name is shown big on screen at that moment.
 - Set pieces to reuse: `carat` (car anywhere, tilted, water inside), `water`, `bubbles`, `splash`, `xsec` (car cross-section with pressure arrows), `cube`, `buckle`, `bigwin` + `cracks`, `phone`, `hammer`, `ring` (clock), `arrow`.
 - Score: `mix()` = one pedal note per chapter, eighth-note bass, a tick-tock clock all the way, heartbeat under water, risers into the hits, voice ducking, -14 LUFS.
 - Commands: `python neon_j01.py sheet VO_DIR out.png [first last]` to check frames, `render VO_DIR OUT.mp4` (about 11 min locally).
+
+## 11. All films built before the voice (Dec 12, owner: "get everything ready")
+- Every film now works WITHOUT a voice package: `neon_j01.load(vo, pre, script, section)` falls back to SCRIPT TIMING
+  (0.31 s per word + 0.22 s per punctuation mark + 0.3 s) when `VO_DIR` is `-`. `render - OUT.mp4` gives a full
+  picture-and-music version; when the voice package arrives, `render VO_DIR OUT.mp4` retimes every shot to the real
+  word times (cuts are keyed with `wt()`, never fixed seconds). Nothing else changes.
+- Per-film entry: `K.cli(sys.argv, shot, cfg, PRE, SCRIPT, SECTION, tag)`; `cfg()` returns the score settings for
+  `mix()` (pedal roots per chapter, clock / quiet / bright ranges, hits, chimes, risers, all keyed to line times `K.T`).
+- Films (one file each, script in `films/`, voice id = PRE):
+  | file | film | slot | PRE |
+  |---|---|---|---|
+  | neon_j01.py | car in water | Jan 15 | FS-F9002 |
+  | neon_j02.py | rip current | Jan 22 | FS-F9003 |
+  | neon_j03.py | fallen power line / step voltage | Jan 29 | FS-F9004 |
+  | neon_j04.py | grease fire | Feb 5 | FS-F9005 |
+  | neon_j05.py | gas leak | Feb 12 | FS-F9006 |
+  | neon_j06.py | elevator falling | Feb 19 | FS-F9007 |
+  | neon_j07.py | brake failure downhill | Feb 26 | FS-F9008 |
+  | neon_j08.py | child in a hot car (greenhouse) | Mar 5 | FS-F9009 |
+  | neon_j09.py | carbon monoxide / gas water heater | Mar 12 | FS-F9010 |
+  | neon_j10.py | pressure cooker (boiling point vs pressure) | Mar 19 | FS-F9011 |
+  | neon_j11.py | choking (residual air + diaphragm) | Mar 26 | FS-F9012 |
+- Checking rule: render a sheet of every line (`sheet - out.png a b`) and look at it before rendering. The recurring
+  faults were: captions (y = 112) crossed by art or a zoomed camera, things cropped at the frame edge, labels on top of
+  each other, a character drawn twice, and tiny props. Fix them all before the render.
+- Arabic text rules found on the way: no tatweel («لـ», «بـ») — Tajawal draws it badly, rephrase; decimals with "."
+  («٢.٥»); a degree sign must come FIRST in the string ("°" + ar_num(35)) so it shows as ٣٥° right-to-left; a "+"
+  likewise goes last ("°" + ar_num(10) + "+") to show +١٠°; arrows like "↓" are missing from the font, draw them.
+- Output: picture versions in `studio/fisabil_cine/january_films/` (J02, J03) and `films_feb_mar/` (J04-J11),
+  named `*_picture_v1.mp4`. The voiced versions replace them (delete the picture file when the voiced one exists).
