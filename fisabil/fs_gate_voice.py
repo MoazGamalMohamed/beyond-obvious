@@ -1,0 +1,54 @@
+"""voice an episode through fs_gate: python voice.py CODE K OUTDIR [lines]"""
+import sys, os, json, time
+FS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,FS); os.chdir(FS)
+import numpy as np, soundfile as sf, torch; torch.set_num_threads(4)
+from fisabil_eps import EPS, VOICE
+import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
+from voicetut_tts import VoiceTutTTS, GenerationParams
+code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
+EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
+tts=VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
+ear=fs_ear.Ear(); S=fs_sound.Sound(); NAT=fs_gate.Native()
+PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
+def word_times(p,text):
+    a=ear.load16(p)
+    segs,_=ear.m["W"].transcribe(a,language="ar",word_timestamps=True,beam_size=5)
+    heard=[(w.word.strip(),w.start,w.end) for s in segs for w in (s.words or [])]
+    sw=FW.script_words(text); tms=FW.fill(sw,FW.align_words(sw,heard),0.02,len(a)/16000-0.05)
+    return [[w,round(s,3),round(e,3)] for w,(s,e) in zip(sw,tms)]
+for i in idx:
+    who,text,_=EP["lines"][i]; spk=VOICE[who]; btext=text.replace(":","،")
+    toks,tg,cons,brk=FT.line_targets(text)
+    modes={j:FT.FIRST_MODE.get(FT.lex_key(t),"diac") for j,t in enumerate(toks)}
+    st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
+    cands=[]; t0=time.time()
+    for k in range(K):
+        say=FT.build_input(text,modes); raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
+        tts.synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
+        # pauses first: close in-phrase gaps, then every check runs on the audio that ships
+        try:
+            wt=word_times(raw,btext); wv,cut=P.tighten(raw,p,[list(x) for x in wt],btext,beats=FW.script_beats(btext),min_gap=0.12)
+        except Exception as e:
+            import shutil; shutil.copy(raw,p); wv=word_times(p,btext)
+        pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
+        nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
+        voice_bad=[y for _i,w,y in rep if w=="voice"]
+        syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
+        r=ear.judge(p,text)
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in("heavy_light","light_heavy"))+sum(1 for f in sfl if f[2] not in("heavy_light","light_heavy"))+2*len(pz)+5*bool(voice_bad)
+        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,
+                          unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),words=wv,say=say))
+        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'}",flush=True)
+        os.remove(raw)
+        if score==0: break
+        badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}
+        for j,t in enumerate(toks):
+            if fs_ear.norm(t) in badw or fs_ear.norm(tg[j]) in badw: modes[j]=FT.next_mode(modes[j],FT.lex_key(t))
+    best=min(cands,key=lambda c:(c["score"],c["k"]))
+    os.replace(best["path"],f"{OUT}/L{i:02d}.wav")
+    for c in cands:
+        if os.path.exists(c["path"]): os.remove(c["path"])
+    best.update(i=i,text=text,takes=len(cands),sec=round(time.time()-t0),all_scores=[c["score"] for c in cands])
+    json.dump(best,open(f"{OUT}/L{i:02d}.json","w"),ensure_ascii=False,indent=1)
+    print(f"   => line {i}: score={best['score']} takes={len(cands)} {best['sec']}s unref={best['unref']}",flush=True)
+print("VOICEDONE",flush=True)
