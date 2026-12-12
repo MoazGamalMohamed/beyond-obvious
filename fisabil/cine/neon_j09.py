@@ -14,6 +14,8 @@ import neon_j01 as K
 from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp, seg, smooth, eout, ein, back, lerp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky
+import rig as R
+from rig import figure, point, LEG, EAR
 from neon_j01 import arrow, ring, tx, wt, phone
 from neon_j08 import kid
 
@@ -59,7 +61,7 @@ def bathroom(c, t, a=1.0, steam=0.0, door=0.0, win=0.0, heat_on=1.0, lack=0.0, f
         vr = skia.Path(); vr.addRect(skia.Rect.MakeLTRB(dx - 34, FL - 170, dx + 34, FL - 30)); stroke(c, vr, GREEN, 5, a, glow=0.6)
         for j in range(6): stroke(c, line((dx - 26, FL - 152 + j * 22), (dx + 26, FL - 152 + j * 22)), GREEN, 4, a, glow=0.6)
     # window high on the back wall
-    wx0, wx1, wy0, wy1 = 760, 1000, TOP + 50, TOP + 210
+    wx0, wx1, wy0, wy1 = 760, 1000, TOP + 140, TOP + 300
     wp = skia.Path(); wp.addRect(skia.Rect.MakeLTRB(wx0, wy0, wx1, wy1)); stroke(c, wp, CYAN, 6, a, glow=0.6)
     stroke(c, line((wx0, wy0), (wx0 + (wx1 - wx0) * (1 - 0.8 * win), wy0 + 40 * win)), CYAN, 5, a, glow=0.5)
     stroke(c, line(((wx0 + wx1) / 2, wy0), ((wx0 + wx1) / 2, wy1)), CYAN, 4, 0.6 * a * (1 - win), glow=0.3)
@@ -155,21 +157,49 @@ def cooker(c, x, y, s, t, a=1.0):
         fx = x - 120 * s + j * 60 * s; fl = skia.Path(); fl.moveTo(fx - 14 * s, y + 30 * s); fl.quadTo(fx, y - 10 * s - 6 * math.sin(t * 9 + j), fx + 14 * s, y + 30 * s); fill(c, fl, CYAN, a)
 
 
+PS = 1.2                                          # a person in the bathroom (door ~2 m)
+KNOB = (HX0 + 44, HY1 - 44)                       # the heater's gas knob (low on its front)
+def hipx(x): return (x, FL - LEG * PS)
+
+
+def person(c, x, t, a=1.0, **kw):
+    kw.setdefault("arm_len", 52)
+    figure(c, hipx(x), PS, t, a, **kw)
+
+
+def head_pts(x, lean=0.0, f=1):
+    hip = hipx(x); return point(hip, PS, f, lean, -30, -196), point(hip, PS, f, lean, 40, -196)
+
+
+def seated_floor(c, x, t, a=1.0, droop=0.0, **kw):
+    """Sitting on the floor against the wall, knees up; droop 0..1 lets the head and body sag."""
+    hip = (x, FL - 10)
+    figure(c, hip, PS, t, a, facing=1, lean=-8 + 26 * droop, head_tilt=30 * droop, feet=((x + 90, FL), (x + 76, FL)), knee=(-1, -1),
+           hands=((x + 70, FL - 60), (x + 84, FL - 50)), eyes=1.0 - 0.9 * droop, arm_len=52, **kw)
+
+
 def shot(c, i, u, d, t):
     def C(s, t0=0.0, t1=None, color=WHITE, px=96, y=112): cap(c, s, u, t0, (d - 0.22) if t1 is None else t1, color, px, y)
     c.save()
-    if i == 0:                                   # closed bathroom, heater on, warm water
+    if i == 0:                                   # closed bathroom, heater on, warm water: he showers
         cam(c, lerp(1.0, 1.08, seg(u, 0, d)), CX, 610, t=t); bathroom(c, t, steam=0.6 + 0.4 * seg(u, 0, d))
-        character(c, L_ + 290, FL, 1.0, t, look=0.4)
+        sc = 10 * math.sin(t * 7); hl, hr = head_pts(L_ + 290)
+        person(c, L_ + 290, t, facing=0, hands=((hl[0] + sc, hl[1]), (hr[0] - sc, hr[1])), eyes=0.15)
     elif i in (1, 2, 3):                         # dizzy, headache, sleepy: the camera sways with him
-        sw = 0.6 + 0.4 * seg(u, 0, d) if i > 1 else seg(u, 0.2, d)
+        sw = 0.6 + 0.4 * seg(u, 0, d) if i > 1 else seg(u, 0.2 * d, d)
         c.translate(CX, H / 2); c.rotate(3 * math.sin(t * 1.3) * sw); c.translate(-CX, -H / 2)
-        z = {1: 1.6, 2: 2.0, 3: 1.2}[i]
-        cam(c, lerp(z, z + 0.1, seg(u, 0, d)), L_ + 290 if i < 3 else CX, FL - 130 if i < 3 else 610, t=t)
-        bathroom(c, t, steam=1.0, lack=0.6); character(c, L_ + 290, FL, 1.0, t, look=0.3 * math.sin(t * 2), fear=0.4 * sw)
+        z = {1: 1.5, 2: 1.65, 3: 1.2}[i]
+        cam(c, lerp(z, z + 0.1, seg(u, 0, d)), L_ + 290 if i < 3 else CX, FL - 210 if i < 3 else 610, t=t)
+        bathroom(c, t, steam=1.0, lack=0.6)
+        ln = 8 * math.sin(t * 1.7) * sw; hl, hr = head_pts(L_ + 290, ln)
+        if i == 1: hands = ((L_ + 20, FL - 260), hr)                       # one hand finds the wall, one to the head
+        else: hands = (hl, hr)
+        yawn = 0.5 + 0.5 * math.sin(t * 1.1)
+        person(c, L_ + 290, t, facing=1 if i == 1 else 0, lean=ln, hands=hands, fear=0.3 * sw, eyes=lerp(1.0, 0.25, sw * (yawn if i == 2 else 0.6)),
+               head_tilt=12 * math.sin(t * 1.3) * sw)
         if i == 2:
             for j in range(3):
-                ph = (t * 0.9 + j / 3) % 1.0; stroke(c, circle(L_ + 290, FL - 168, 40 + 50 * ph), RED, 4, (1 - ph), glow=0.8)
+                ph = (t * 0.9 + j / 3) % 1.0; stroke(c, circle(L_ + 290, FL - LEG * PS - 205 * PS, 40 + 50 * ph), RED, 4, (1 - ph), glow=0.8)
         c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, int(80 * sw))))
         if i == 3: co_dots(c, t, seg(u, 0.4, d), 1.0, label=True)
     elif i == 4:                                 # a flame needs lots of oxygen
@@ -226,40 +256,70 @@ def shot(c, i, u, d, t):
     elif i == 15:                                # brain and heart start to suffocate
         cam(c, lerp(1.0, 1.06, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
         head_heart(c, t, seg(u, 0.2, d), y=1060, s=2.3)
-    elif i in (16, 17, 18):                      # it makes you sleepy, so you sit down
+    elif i in (16, 17, 18):                      # it makes you sleepy, so instead of leaving you sit down
         cam(c, lerp(1.2, 1.3, seg(u, 0, d)), CX - 200, 640, t=t); bathroom(c, t, lack=1.0, steam=0.6)
         co_dots(c, t, 0.6, 0.8)
-        if i == 16: character(c, L_ + 290, FL, 1.0, t, look=0.0, squash=0.2 * seg(u, 0, d))
+        if i == 16:
+            k = seg(u, 0.1 * d, d)
+            person(c, L_ + 290, t, facing=1, lean=6 * k, head_tilt=22 * k, eyes=1.0 - 0.8 * k, hands=(None, None))
         else:
-            k = smooth(seg(u, 0.2, 1.4)) if i == 17 else 1.0
-            c.save(); c.translate(L_ + 290, lerp(FL, FL + 40, k)); character(c, 0, 0, 1.0, t, legs=k < 0.5); c.restore()
-            if i == 17: arrow(c, L_ + 400, FL - 120, L_ + 60, FL - 120, GREEN, 8, 0.6 * (1 - seg(u, 0.6, 1.0)), head=22)
+            k = smooth(seg(u, 0.15 * d, 0.6 * d)) if i == 17 else 1.0
+            if k < 1:                            # slides down the wall
+                hip = (L_ + 290, lerp(FL - LEG * PS, FL - 10, k))
+                figure(c, hip, PS, t, 1.0, facing=1, lean=-8 * k, feet=((L_ + 290 + 90 * k, FL), (L_ + 290 + 76 * k, FL)), knee=(-1, -1), eyes=0.4, arm_len=52)
+            else:
+                seated_floor(c, L_ + 290, t, droop=0.4 + (0.6 * seg(u, 0.2 * d, d) if i == 18 else 0.0))
+            if i == 17:
+                arrow(c, L_ + 200, FL - 300, L_ + 20, FL - 300, GREEN, 8, 0.6 * (1 - seg(u, 0.6 * d, d)), head=22)
+                xmark(c, L_ + 110, FL - 300, 50, seg(u, 0.5 * d, 0.7 * d), 1.0, w=10)
         if i >= 17:
             for j in range(3):
                 ph = (t * 0.5 + j / 3) % 1.0
-                text(c, "z", L_ + 340 + 50 * ph, FL - 220 - 120 * ph, 40 + 14 * j, CYAN, math.sin(ph * math.pi), wt="Bold", maxw=80)
-        if i == 18: c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, int(140 * seg(u, 0.3, d)))))
-    elif i == 19:                                # step 1: get out at once
-        cam(c, 1.0, CX, 610, t=t); bathroom(c, t, lack=1.0, door=smooth(seg(u, 0.4, 1.0)))
-        k = smooth(seg(u, 0.8, d - 0.3)); character(c, lerp(L_ + 290, L_ - 300, k), FL, 1.0, t, look=-0.8, walk=t * 7 if 0 < k < 1 else 0.0)
+                text(c, "z", L_ + 360 + 50 * ph, FL - 260 - 120 * ph, 40 + 14 * j, CYAN, math.sin(ph * math.pi), wt="Bold", maxw=80)
+        if i == 18: c.drawPaint(skia.Paint(Color=skia.Color(0, 0, 0, int(140 * seg(u, 0.3 * d, d)))))
+    elif i == 19:                                # step 1: dizzy + headache + heater on -> straight out
+        cam(c, 1.0, CX, 610, t=t)
+        op = smooth(seg(u, 0.45 * d, 0.6 * d)); bathroom(c, t, lack=1.0, door=op)
+        k = smooth(seg(u, 0.0, 0.45 * d)); k2 = smooth(seg(u, 0.6 * d, d - 0.2))
+        x = lerp(L_ + 290, L_ + 90, k); x = lerp(x, L_ - 320, k2)
+        hl, hr = head_pts(x, 0, -1)
+        hands = (hl, (L_ + 10, FL - 190)) if 0.4 * d < u < 0.62 * d else (hl, None)
+        person(c, x, t, facing=-1, hands=hands, feet=(R.ik and (None, None)) if (k in (0, 1) and k2 in (0, 1)) else
+               ((x + 22 * PS * math.sin(t * 7), FL - 10 * PS * max(0, math.cos(t * 7))), (x - 22 * PS * math.sin(t * 7), FL - 10 * PS * max(0, -math.cos(t * 7)))), fear=0.3)
         co_dots(c, t, 0.5, 0.7)
-    elif i == 20:                                # step 2: open the windows
-        cam(c, lerp(1.2, 1.3, seg(u, 0, d)), 880, 520, t=t); bathroom(c, t, lack=1.0, door=1.0, win=smooth(seg(u, 0.3, 0.9)))
-        co_dots(c, t, 0.5 * (1 - seg(u, 0.6, d)), 0.7)
-    elif i == 21:                                # step 3: turn the heater off
-        cam(c, lerp(1.5, 1.6, seg(u, 0, d)), (HX0 + HX1) / 2, (HY0 + HY1) / 2 + 40, t=t)
-        bathroom(c, t, lack=1.0, door=1.0, win=1.0, heat_on=1.0 - seg(u, 0.5, 0.8))
-        kx, ky = HX1 - 50, HY0 + 60; stroke(c, circle(kx, ky, 26), WHITE, 6, 1.0)
-        an = math.radians(-90 + 90 * seg(u, 0.4, 0.7)); stroke(c, line((kx, ky), (kx + 22 * math.cos(an), ky + 22 * math.sin(an))), YEL, 6, 1.0, glow=0.8)
-    elif i == 22:                                # step 4: get them to air, call 123
+    elif i == 20:                                # step 2: he opens the window
+        cam(c, lerp(1.2, 1.3, seg(u, 0, d)), 880, 560, t=t)
+        k = smooth(seg(u, 0.3 * d, 0.8 * d))
+        bathroom(c, t, lack=1.0, door=1.0, win=k)
+        hand = (lerp(870, 990 - 190 * k, smooth(seg(u, 0.1 * d, 0.3 * d))), 605)
+        person(c, 860, t, facing=1, hands=(None, hand), arm_len=58, head_tilt=-20)
+        co_dots(c, t, 0.5 * (1 - seg(u, 0.6 * d, d)), 0.7)
+    elif i == 21:                                # step 3: turns the heater off at its knob
+        cam(c, lerp(1.5, 1.6, seg(u, 0, d)), HX0 - 60, HY1 - 60, t=t)
+        off = seg(u, 0.5 * d, 0.8 * d)
+        bathroom(c, t, lack=1.0, door=1.0, win=1.0, heat_on=1.0 - off)
+        stroke(c, circle(KNOB[0], KNOB[1], 22), WHITE, 6, 1.0)
+        an = math.radians(-90 + 90 * seg(u, 0.4 * d, 0.7 * d)); stroke(c, line(KNOB, (KNOB[0] + 18 * math.cos(an), KNOB[1] + 18 * math.sin(an))), YEL, 6, 1.0, glow=0.8)
+        k = smooth(seg(u, 0.05 * d, 0.35 * d))
+        person(c, 1240, t, facing=1, lean=10 * k, hands=(None, (lerp(1270, KNOB[0] - 6, k), lerp(FL - 140, KNOB[1] + 4, k))), arm_len=60)
+    elif i == 22:                                # step 4: drag them out to the air, then call 123
         wa = wt(22, "واتصل", 2.6)
         if u < wa:
-            cam(c, 1.0, CX, 610, t=t); bathroom(c, t, heat_on=0.0, door=1.0, win=1.0)
-            k = smooth(seg(u, 0.3, wa - 0.2)); character(c, lerp(L_ + 200, L_ - 200, k), FL, 1.0, t, look=-0.8, walk=t * 6 if 0 < k < 1 else 0.0)
-            c.save(); c.translate(lerp(L_ + 330, L_ - 70, k), FL - 30); c.rotate(-80); character(c, 0, 0, 0.9, t, legs=True); c.restore()
+            cam(c, 1.1, 620, 640, t=t); bathroom(c, t, heat_on=0.0, door=1.0, win=1.0)
+            k = smooth(seg(u, 0.15 * wa, wa - 0.2)); vx = lerp(L_ + 300, L_ - 260, k)
+            vh = (vx, FL - 30)
+            figure(c, vh, PS, t, 1.0, facing=1, lean=-62, head_tilt=30, feet=((vx + 150, FL), (vx + 130, FL)), knee=(-1, -1), eyes=0.12, arm_len=52)
+            arm_pits = (point(vh, PS, 1, -62, -10, -96), point(vh, PS, 1, -62, 6, -96))
+            hx = vx - 150; walk = (0 < k < 1)
+            person(c, hx, t, facing=1, lean=34, hands=arm_pits, feet=((hx + 18 * math.sin(t * 6), FL), (hx - 18 * math.sin(t * 6), FL)) if walk else (None, None))
         else:
-            cam(c, 1.0, CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG)); phone(c, CX - 300, 600, 1.2, t, ringing=1.0)
-            k = seg(u, wt(22, "مية", wa + 0.8), wt(22, "مية", wa + 0.8) + 0.3); tx(c, ar_num(123), CX + 300, 600, 220, GREEN, k, k, maxw=600)
+            cam(c, 1.2, 700, 640, t=t); bathroom(c, t, heat_on=0.0, door=1.0, win=1.0)
+            seated_floor(c, L_ - 330, t, droop=0.3)
+            hx = L_ - 90; ear = point(hipx(hx), PS, -1, 0, *EAR)
+            kk = seg(u, wa, wa + 0.4); hand = (lerp(hx - 20, ear[0] + 8, kk), lerp(FL - 130, ear[1] + 26, kk))
+            person(c, hx, t, facing=-1, hands=(None, hand))
+            ph_ = skia.Path(); ph_.addRoundRect(skia.Rect.MakeLTRB(hand[0] - 12, hand[1] - 36, hand[0] + 12, hand[1] + 16), 6, 6); fill(c, ph_, (16, 17, 22)); stroke(c, ph_, CYAN, 4, 1.0, glow=0.8)
+            w2 = wt(22, "مية", wa + 0.8); k = seg(u, w2, w2 + 0.3); tx(c, ar_num(123), 1250, 400, 130, GREEN, k, k, maxw=500)
     elif i in (23, 24):                          # the heater lives outside the bathroom, with a flue to the outside
         cam(c, lerp(0.85, 0.88, seg(u, 0, d)), CX + 200, 600, t=t)
         c.drawPaint(skia.Paint(Color=BG)); bathroom(c, t, heat_on=0.6)
