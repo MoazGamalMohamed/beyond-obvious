@@ -378,8 +378,8 @@ def shot(c, i, u, d, t):
         if u > wb + 0.5: C("بتدور على طريق", wb + 0.5, color=YEL, px=110)
     elif i == 41: k = seg(u, 0.15, 0.4); big(c, "ما تبقاش انت الطريق", 260, 170, RED, out(k), k)
     else:
-        k = seg(u, 0.05, 0.35); big(c, "فيزياء الخطر", 520, 240, YEL, k, k)
-        C("تابعنا… فيلم جديد كل أسبوع", wt(42, "تابعنا", 1.2), d + 9, color=WHITE, px=80, y=840)
+        k = seg(u, 0.05, 0.35); K.endcard(c, u, len(K.T) - 1, 470, 1.0)
+        C("فيلم جديد كل أسبوع", wt(42, "فيلم", 3.4), d + 9, color=WHITE, px=80, y=840)
 
 
 def pole_wire_front(c, t, live):

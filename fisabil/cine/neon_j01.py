@@ -718,13 +718,40 @@ def shot(c, i, u, d, t):
     else:
         wa = wt(36, "المرة", 1.5)
         if u < wa:
-            k = seg(u, 0.05, 0.35); big(c, "فيزياء الخطر", 520, 240, YEL, k * (1 - seg(u, wa - 0.2, wa - 0.02)), k)
+            k = seg(u, 0.05, 0.35); endcard(c, u, len(T) - 1, 470, 1 - seg(u, wa - 0.2, wa - 0.02))
         else:
             C("المرة الجاية: لو الموجة سحبتك جوه البحر", wa, d - 0.2, color=WHITE, px=80)
             wq = wt(36, "ليه", 3.5)
             C("ليه العوم ناحية الشط غلط؟", wq, d + 9, color=YEL, px=96, y=250)
-            tx(c, "تابع — فيلم جديد كل أسبوع", CX, 990, 56, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
+            tx(c, "فيلم جديد كل أسبوع", CX, 990, 56, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
 
+
+
+def endcard(c, u, i, y=470, a=1.0):
+    """Closing invitation (replaces the old title card): a red subscribe button that gets pressed, a ringing bell,
+    and the reason under it, timed to the words of line i."""
+    if a <= 0.003: return
+    k = seg(u, 0.05, 0.35); sc = 0.8 + 0.2 * back(k)
+    press = math.exp(-((u - 0.9) / 0.09) ** 2)                      # the tap
+    sc *= 1 - 0.07 * press
+    bw, bh = 300 * sc, 76 * sc
+    # dark band behind the card so the next-film art under it never fights the text
+    y0, y1 = y - 170, y + 240
+    al = int(235 * a * k)
+    sh = skia.GradientShader.MakeLinear([skia.Point(0, y0), skia.Point(0, y1)],
+                                         [skia.Color(10, 10, 14, 0), skia.Color(10, 10, 14, al), skia.Color(10, 10, 14, al), skia.Color(10, 10, 14, 0)],
+                                         [0.0, 0.18, 0.82, 1.0])
+    c.drawRect(skia.Rect.MakeLTRB(-W, y0, 2 * W, y1), skia.Paint(Shader=sh))
+    pill = skia.Path(); pill.addRoundRect(skia.Rect.MakeLTRB(CX - bw, y - bh, CX + bw, y + bh), bh, bh)
+    glow_blob(c, CX, y, 420 * sc, RED, 0.35 * a * k); fill(c, pill, RED, a * k)
+    text(c, "اشترك", CX + 30 * sc, y + 4, 104 * sc, WHITE, a * k, maxw=420)
+    bx, by = CX - bw + 92 * sc, y - 4                                 # bell, swinging after the tap
+    c.save(); c.translate(bx, by - 30 * sc); c.rotate(22 * math.sin(u * 14) * math.exp(-1.5 * max(0, u - 0.9)) * (u > 0.9))
+    bl = skia.Path(); bl.moveTo(-30 * sc, 40 * sc); bl.quadTo(-26 * sc, -24 * sc, 0, -26 * sc); bl.quadTo(26 * sc, -24 * sc, 30 * sc, 40 * sc); bl.close()
+    fill(c, bl, WHITE, a * k); c.drawCircle(0, 50 * sc, 9 * sc, skia.Paint(AntiAlias=True, Color=col(WHITE, a * k)))
+    c.restore()
+    w = wt(i, "المعلومة", 0.6); k2 = seg(u, w, w + 0.3)
+    tx(c, "المعلومة الجاية ممكن تنقذ حد بتحبه", CX, y + 150, 66, WHITE, a * k2, k2, maxw=W * 0.8)
 
 def frame(t, shotfn=None):
     surf = skia.Surface(W, H); c = surf.getCanvas(); N.CLOUD_A[0] = 1.0

@@ -269,12 +269,12 @@ def shot(c, i, u, d, t):
     elif i == 29: pass
     else:
         wa = wt(30, "المرة", 1.5)
-        if u < wa: k = seg(u, 0.05, 0.35); big(c, "فيزياء الخطر", 520, 240, YEL, k * (1 - seg(u, wa - 0.2, wa - 0.02)), k)
+        if u < wa: k = seg(u, 0.05, 0.35); K.endcard(c, u, len(K.T) - 1, 470, 1 - seg(u, wa - 0.2, wa - 0.02))
         else:
             wq = wt(30, "ينفع", 3.0)
             C("المرة الجاية: الأسانسير وقع بيك", wa, d - 0.2, px=84)
             C("ينفع تنط في آخر لحظة؟", wq, d + 9, color=YEL, px=96, y=215)
-            tx(c, "تابع — فيلم جديد كل أسبوع", CX, 1010, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
+            tx(c, "فيلم جديد كل أسبوع", CX, 1010, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
 
 
 def cfg():

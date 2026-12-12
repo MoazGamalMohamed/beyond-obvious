@@ -328,12 +328,12 @@ def shot(c, i, u, d, t):
     elif i == 30: pass
     else:
         wa = wt(31, "المرة", 1.5)
-        if u < wa: k = seg(u, 0.05, 0.35); big(c, "فيزياء الخطر", 520, 240, YEL, k * (1 - seg(u, wa - 0.2, wa - 0.02)), k)
+        if u < wa: k = seg(u, 0.05, 0.35); K.endcard(c, u, len(K.T) - 1, 470, 1 - seg(u, wa - 0.2, wa - 0.02))
         else:
             wq = wt(31, "ليه", 3.0)
             C("المرة الجاية: ريحة غاز في البيت", wa, d - 0.2, px=84)
             C("ليه أول حاجة هتعملها ممكن تفجره؟", wq, d + 9, color=YEL, px=90, y=215)
-            tx(c, "تابع — فيلم جديد كل أسبوع", CX, 1010, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
+            tx(c, "فيلم جديد كل أسبوع", CX, 1010, 52, DIM, seg(u, wq + 0.6, wq + 0.9), 1)
 
 
 def ring_temp(c, x, y, deg, u):

@@ -1,4 +1,4 @@
-# فيزياء الخطر — فيلم 11: «حد اتشردق قدامك»
+# فيزياء الخطر — فيلم 11: «حد اتشرق قدامك»
 Slot: Fri Mar 26 2027 (held). Neon faceless, 16:9, ONE narrator. ~2 min. Serious.
 Facts (Red Cross / AHA choking first aid, adult): if the person can cough or speak, let them cough; if they cannot
 breathe, speak or cough (hands at the throat): call the ambulance and give 5 back blows between the shoulder blades,
@@ -36,7 +36,7 @@ ambulance 123. Keep the numbers.
 22. واسحب لجوه ولفوق، بسرعة. خمس مرات.
 23. وكمل، خمسة وخمسة، لحد ما اللقمة تطلع.
 ## 4 If you are alone
-24. ولو انت اللي اتشردقت، ومفيش حد؟
+24. ولو انت اللي اتشرقت، ومفيش حد؟
 25. اسند بطنك على ضهر كرسي، وزق نفسك عليه بقوة.
 ## 5 Babies are different
 26. ولو طفل أقل من سنة؟
@@ -46,4 +46,4 @@ ambulance 123. Keep the numbers.
 29. الهوا اللي في صدره… هو اللي هينقذه.
 30. انت بس محتاج تزقه في الاتجاه الصح.
 31. خمسة على الضهر. خمسة على البطن.
-32. فيزياء الخطر. تابعنا، فيلم جديد كل أسبوع.
+32. اشترك، المعلومة الجاية ممكن تنقذ حد بتحبه. فيلم جديد كل أسبوع.
