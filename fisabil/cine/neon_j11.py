@@ -496,7 +496,7 @@ def shot(c, i, u, d, t):
             lift = 1 - (1 - lift)
             hk = seg(u, 0.46 * d, 0.52 * d)
             hx, hy = bp[0] - 30, bp[1] - 40 - 150 * (1 - seg(ph, 0.5, 0.7) * (1 - seg(ph, 0.8, 1.0))) - 300 * (1 - hk)
-            R.forearm(c, (hx - 520, hy - 260), (hx - 70, hy - 4), 1.25, hk, cup=0.0); R.palm(c, hx - 50, hy, 1.25, hk, ang=12)
+            R.forearm(c, (hx - 560, hy - 90), (hx - 70, hy - 4), 1.25, hk, cup=0.0); R.palm(c, hx - 50, hy, 1.25, hk, ang=12)
             if n > 0 and 0.62 < ph < 0.95: impact(c, (bp[0], bp[1] - 10), 1 - seg(ph, 0.62, 0.95), CYAN, 0.8)
             if n > 0: tx(c, ar_num(n) + " / " + ar_num(5), 1560, 330, 70, CYAN, 1.0, 1, maxw=300)
     elif i in (29, 30):                          # the air in his chest saves him; push it the right way
