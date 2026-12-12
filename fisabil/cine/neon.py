@@ -681,11 +681,11 @@ def frame(t):
         a = smooth(seg(t, C0 + 5.2, C0 + 5.5)) * (1 - seg(t, D0 - 0.35, D0 - 0.15))
         text(c, "جوّه القفص الكهربا متوصلكش", CX, Y2, 58, WHITE, a, wt="Bold")
     elif t < E0:
-        caption(c, "مش الكاوتش اللي بيحميك", t, D0 + 0.15, D0 + 1.9, px=92)
+        caption(c, "مش الكوتش اللي بيحميك", t, D0 + 0.15, D0 + 1.9, px=92)
         caption(c, "المعدن هو اللي بيحميك", t, D0 + 2.05, E0 - 0.15, color=CYAN, px=96)
         a = smooth(seg(t, D0 + 0.9, D0 + 1.2)) * (1 - seg(t, E0 - 0.35, E0 - 0.15))
         text(c, "البرق عدّى كيلومترات من الهوا", CX, Y2, 54, WHITE, a, wt="Bold")
-        text(c, "شوية كاوتش مش هيوقفوه", CX, Y2 + 96, 54, WHITE, a * seg(t, D0 + 1.6, D0 + 1.9), wt="Bold")
+        text(c, "شوية كوتش مش هيوقفوه", CX, Y2 + 96, 54, WHITE, a * seg(t, D0 + 1.6, D0 + 1.9), wt="Bold")
     elif t < F0:
         caption(c, "الصح تعمل إيه؟", t, E0 + 0.1, F0 - 0.2, color=YEL, px=112)
         for i, (ts, s) in enumerate(STEPS):

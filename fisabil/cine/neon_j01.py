@@ -38,11 +38,13 @@ def load(vo):
     END = t + 1.6
 
 
+def _bare(x): return "".join(ch for ch in x if not ("\u064b" <= ch <= "\u0652"))
+
 def wt(i, key, default):
     """Time (seconds into shot i) at which the word containing `key` starts."""
     try:
         for w in WORDS[i]:
-            if key in w[0]: return float(w[1]) + CUT
+            if key in _bare(w[0]): return float(w[1]) + CUT
     except Exception: pass
     return default
 
@@ -588,7 +590,7 @@ def shot(c, i, u, d, t):
 
     # ================= words on screen (screen space) =================
     A = lambda n: ar_num(n)
-    if i == 0: C("عربيتك وقعت في المَيَّة", -1.0, px=104)
+    if i == 0: C("عربيتك وقعت في المية", -1.0, px=104)
     elif i == 1:
         C("قدامك دقيقة واحدة بس", 0.0, color=YEL, px=100)
         ring(c, 1560, 600, 170, 1 - u / 60.0, A(60 - int(u * 1.0)), YEL, seg(u, 0, 0.2))
@@ -599,24 +601,24 @@ def shot(c, i, u, d, t):
     elif i == 3: C("هتزق الباب", 0.5, px=104)
     elif i == 4: C("والباب مش هيفتح", 0.0, color=RED, px=104)
     elif i == 5: C("الباب مش بايظ", 0.0)
-    elif i == 6: C("المَيَّة اللي برّه بتزق عليه", 0.0, color=CYAN)
+    elif i == 6: C("المية اللي بره بتزق عليه", 0.0, color=CYAN)
     elif i == 7:
         wb = wt(7, "طن", 2.3); wm = wt(7, "متر", 1.1)
-        C("المَيَّة تقيلة", 0.0, wm - 0.1)
+        C("المية تقيلة", 0.0, wm - 0.1)
         tx(c, "١ متر مكعب", 1520, 300, 96, CYAN, seg(u, wm, wm + 0.15) * (1 - seg(u, d - 0.25, d - 0.05)), seg(u, wm, wm + 0.3), maxw=700)
         tx(c, "= ١ طن", 1520, 440, 150, YEL, seg(u, wb, wb + 0.12) * (1 - seg(u, d - 0.25, d - 0.05)), seg(u, wb, wb + 0.3), maxw=700)
     elif i == 8:
-        C("المَيَّة تعلى… الضغط يزيد", 0.0, color=CYAN)
+        C("المية تعلى… الضغط يزيد", 0.0, color=CYAN)
     elif i == 9:
         wa = wt(9, "بقوة", 3.0)
-        C("المَيَّة عند نص الباب", 0.2, wa - 0.1)
+        C("المية عند نص الباب", 0.2, wa - 0.1)
         if u >= wa:
             n = int(round(180 * eout(seg(u, wa, wa + 0.9)) / 5) * 5); k = seg(u, wa, wa + 0.25)
             tx(c, A(n) + " كيلو", 470, 320, 190, YEL, clamp(k) * (1 - seg(u, d - 0.25, d - 0.05)), k, maxw=700)
             tx(c, "على الباب", 470, 470, 80, WHITE, seg(u, wa + 0.5, wa + 0.7) * (1 - seg(u, d - 0.25, d - 0.05)), 1, maxw=700)
     elif i == 10:
         wa = wt(10, "القوة", 1.2)
-        C("المَيَّة عند الشباك", 0.0, wa - 0.1)
+        C("المية عند الشباك", 0.0, wa - 0.1)
         n = int(round(lerp(180, 500, eout(seg(u, wa, wa + 0.8))) / 10) * 10); done = u > wa + 0.8
         tx(c, ("+" if done else "") + A(n) + " كيلو", 470, 250, 180, RED if done else YEL, 1 - seg(u, d - 0.25, d - 0.05), 1, maxw=700)
         if done: tx(c, "أكتر من نص طن", 470, 375, 80, RED, seg(u, wa + 0.8, wa + 1.0) * (1 - seg(u, d - 0.25, d - 0.05)), seg(u, wa + 0.8, wa + 1.1), maxw=800)
@@ -634,8 +636,8 @@ def shot(c, i, u, d, t):
     elif i == 15:
         wa = wt(15, "لازم", 1.4)
         C("بس عشان ده يحصل…", 0.0, wa - 0.15)
-        C("من غير نَفَس… تحت المَيَّة", wa, color=CYAN)
-        if u >= wa: ring(c, 1600, 600, 130, 1 - seg(u, wa, d + 2.5), "نَفَس", RED, seg(u, wa, wa + 0.2), px=70)
+        C("من غير نفس… تحت المية", wa, color=CYAN)
+        if u >= wa: ring(c, 1600, 600, 130, 1 - seg(u, wa, d + 2.5), "نفس", RED, seg(u, wa, wa + 0.2), px=70)
     elif i == 16:
         wa = wt(16, "أغلب", 1.7)
         C("في الضلمة… ومع الخوف", 0.0, wa - 0.15, color=DIM)
@@ -675,7 +677,7 @@ def shot(c, i, u, d, t):
     elif i == 30: C("ما تمسكش التليفون", 0.0, color=RED, px=104)
     elif i == 31: C("ما تتصلش بحد", 0.0, color=RED, px=104)
     elif i == 32:
-        C("كل لحظة… المَيَّة بتعلى", 0.0, color=CYAN)
+        C("كل لحظة… المية بتعلى", 0.0, color=CYAN)
         ring(c, 1600, 600, 140, 0.45 - 0.2 * seg(u, 0, d), "", RED, 1.0)
     elif i == 33:
         ws_ = [wt(33, "الحزام", 0.2), wt(33, "الشباك", 0.9), wt(33, "اطلع", 1.6)]
