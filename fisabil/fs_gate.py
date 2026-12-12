@@ -21,10 +21,13 @@ import os, sys, json, re, collections
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fs_sound as SD
+import eg_vowels as EV
 
 PRIV = os.environ.get("FS_NATIVE_PRIVATE", "/mnt/project-files/studio/fisabil_native_private/")
 WORD_MAX = 0.8          # word distance to his nearest rendering that counts as "not how he says it"
 RARE = 0.04             # an outcome seen in fewer than 4% of his vowels of that kind and position
+HARAKAT = re.compile("[\u064b-\u0652]")
+QKEEP = {"قوة", "قوت", "طاقة", "قطب", "موسيقى", "قانون", "قرن", "قارة"}   # educated words whose q Egyptians keep
 MIN_REF = 2             # a word needs this many of his renderings to be judged against them
 _V = lambda x: set(x) <= set("aiu")
 EMPH = set("صضطظقخغر"); PHAR = set("عح")
@@ -126,7 +129,26 @@ def sound_flags(words, syms, native):
     """B + C on one take -> (flags [(wi, word, kind, detail)], unreferenced word indexes)"""
     per, obs = split_words(words, syms); fl = []; unref = []
     for wi, k, d in SD.flags_of(words, " ".join(syms)):
-        if k in ("heavy_light", "light_heavy"): fl.append((wi, words[wi], k, d))
+        if k not in ("heavy_light", "light_heavy"): continue
+        if k == "heavy_light":
+            # the standard is moaz: where this recogniser hears HIS reading of the same word light on that letter in
+            # half of his renderings or more (الضغط: his ض is [dd] in 4 of 4), a light hearing is not a slip
+            rs = native.bank.get(words[wi], []); hv = SD.HEAVY.get(d[0])
+            if len(rs) >= MIN_REF and hv and sum(1 for r in rs if not any(x.strip(hv) == "" for x in r)) * 2 >= len(rs):
+                continue
+        fl.append((wi, words[wi], k, d))
+    # Egyptian ق is a glottal stop. A heard hard [q] is the formal-Arabic sound (تبقى said "tibqa", Dec 12), unless the
+    # word keeps its q in Egyptian (eg_vowels.QFREE/QREQ, قوة) or moaz himself says q in one of his renderings of it.
+    for wi, w in enumerate(words):
+        b = HARAKAT.sub("", w)
+        if "ق" not in b: continue
+        heard_q = any(x in ("q", "qq") for x in per[wi])
+        if b in EV.QREQ:
+            if not heard_q and per[wi]: fl.append((wi, w, "qaf_soft", "q not heard where Egyptians keep it"))
+            continue
+        if b in EV.QFREE or b.lstrip("وبلف").lstrip("ال") in QKEEP: continue
+        if any(x in ("q", "qq") for r in native.bank.get(w, []) for x in r): continue
+        if heard_q: fl.append((wi, w, "qaf_hard", f"hard q heard [{' '.join(per[wi])}]"))
     ref = {}
     for wi, w in enumerate(words):
         rs = native.bank.get(w, [])

@@ -9,6 +9,7 @@ code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=
 EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
 tts=VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
 ear=fs_ear.Ear(); S=fs_sound.Sound(); NAT=fs_gate.Native()
+HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft")
 PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
 def word_times(p,text):
     a=ear.load16(p)
@@ -20,6 +21,11 @@ for i in idx:
     who,text,_=EP["lines"][i]; spk=VOICE[who]; btext=text.replace(":","،")
     toks,tg,cons,brk=FT.line_targets(text)
     modes={j:FT.FIRST_MODE.get(FT.lex_key(t),"diac") for j,t in enumerate(toks)}
+    # a vowelled ق-word pulls the voice to the formal hard q (Dec 12: تبقى, بتزق, دقيقة); the plain spelling gets the
+    # Egyptian glottal stop from the voice's own native prior, and the gate still checks its vowels
+    for j,t in enumerate(toks):
+        bw=FT.bare(t)
+        if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
     for k in range(K):
@@ -35,7 +41,7 @@ for i in idx:
         voice_bad=[y for _i,w,y in rep if w=="voice"]
         syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
         r=ear.judge(p,text)
-        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in("heavy_light","light_heavy"))+sum(1 for f in sfl if f[2] not in("heavy_light","light_heavy"))+2*len(pz)+5*bool(voice_bad)
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+2*len(pz)+5*bool(voice_bad)
         cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),words=wv,say=say))
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'}",flush=True)
