@@ -475,9 +475,22 @@ def front_car(c, x, t, a=1.0, charge=0.0, safe=0.0, fear=0.0):
 # ------------------------------------------------------------------ timeline
 T_STRIKE = 0.8
 POV_END = 1.2                 # the film opens on the driver's point of view; the bolt lands at T_STRIKE
-A0, B0, C0, D0, E0, F0, END = 0.0, 4.9, 10.5, 18.1, 22.3, 32.1, 36.7
-STEPS = [(E0 + 0.9, "اركن على جنب وشغّل الانتظار"), (E0 + 3.1, "اقفل كل الشبابيك"),
-         (E0 + 5.3, "إيدك بعيد عن أي معدن"), (E0 + 7.5, "استنى ٣٠ دقيقة بعد آخر رعد")]
+A0, B0, C0, D0, E0, F0, END = 0.0, 5.95, 15.8, 22.5, 26.7, 34.65, 39.9
+RED_T = B0 + 2.75             # the "fatal mistake" hit
+# narration: one wav per line (voiced + verified by the Fi Sabil sound pipeline), placed on the timeline here
+VO_DIR = os.environ.get("NEON_VO", os.path.join(HERE, "voice", "F9001"))
+VO = [(0, 0.15), (1, 2.6), (2, B0 + 0.1), (3, B0 + 2.6), (4, B0 + 5.08), (5, C0 + 0.3), (6, C0 + 4.75),
+      (7, D0 + 0.15), (8, E0 + 0.5), (9, E0 + 2.85), (10, E0 + 5.6), (11, F0 + 0.9)]
+VO4T = B0 + 5.08
+def _word_t(line, word, default):
+    try:
+        import json
+        for w, a, b in json.load(open(os.path.join(VO_DIR, "FS-F9001_words.json"), encoding="utf-8"))[line]:
+            if word in w: return a
+    except Exception: pass
+    return default
+STEPS = [(E0 + 0.5, "اركن على جنب وشغّل الانتظار"), (E0 + 2.85, "اقفل الشباك"),
+         (E0 + 2.85 + _word_t(9, "وابعد", 1.0), "ابعد إيدك عن أي معدن"), (E0 + 5.6, "استنى نص ساعة بعد آخر رعد")]
 
 
 def frame(t):
@@ -488,22 +501,25 @@ def frame(t):
 
     flash = max(0.0, 1 - abs(t - T_STRIKE) / 0.11) + 0.5 * max(0.0, 1 - abs(t - T_STRIKE - 0.23) / 0.07)
     shake = 26 * max(0.0, 1 - (t - T_STRIKE) / 0.55) if t >= T_STRIKE else 0.0
-    red_hit = B0 + 3.35
+    red_hit = RED_T
     shake += 14 * max(0.0, 1 - (t - red_hit) / 0.4) if t >= red_hit else 0.0
 
     # camera: slow breathing push + scene-specific framing, so the frame is never still
     zoom = 1.0 + 0.02 * math.sin(t * 0.5); px, py = CX, G - 200
     HEAD = (CX + 48 * CS, G - 236 * CS)            # the occupant's head on screen
     if t < B0:
-        cu0, cu1 = T_STRIKE + 1.25, T_STRIKE + 2.1          # hard cut to his face right after the hit
+        cu0, cu1 = 2.05, 3.76          # hard cut to his face right after the hit
         if t < cu0:   zoom *= lerp(0.88, 0.96, seg(t, POV_END, cu0)); py = G - 330
         elif t < cu1: zoom *= lerp(2.5, 2.9, seg(t, cu0, cu1)); px, py = HEAD[0] - 20, HEAD[1] - 20
         else:         zoom *= lerp(1.12, 1.0, eout(seg(t, cu1, cu1 + 0.5))) + 0.04 * seg(t, cu1, B0)
     elif t < C0:
-        u = t - B0
+        u = t - B0 + 0.6
         if 1.9 <= u < 3.35:                                   # close on the hand reaching for the metal
             zoom *= lerp(1.9, 2.3, seg(u, 1.9, 3.35)); px = CX - 150 * CS + 30; py = G - 240 * CS
         else: zoom *= (1.04 + 0.04 * seg(u, 0, 1.9)) if u < 1.9 else lerp(1.16, 1.06, eout(seg(u, 3.35, 3.8)))
+        if t >= VO4T:                                         # push in on him while the path is explained
+            k = smooth(seg(t, VO4T, VO4T + 0.9)); zoom *= lerp(1.0, 1.42, k) + 0.05 * seg(t, VO4T, C0)
+            px = lerp(CX, CX - 150 * CS + 90, k); py = lerp(G - 200, G - 215, k)
     elif t < D0:
         u = t - C0
         if u < 1.7: zoom *= lerp(0.84, 0.90, seg(u, 0, 1.7)); py = G - 340   # wide for the second strike
@@ -538,7 +554,7 @@ def frame(t):
         cloud(c, CX - 30, 690, t, flick=max(flash, 0.6 * (math.sin(t * 9) > 0.93)))
         rain(c, t)
         hit = t >= T_STRIKE
-        ch = (1 - seg(t, T_STRIKE + 2.4, T_STRIKE + 3.3)) if hit else 0
+        ch = (1 - seg(t, B0 - 1.2, B0 - 0.4)) if hit else 0
         car(c, carx, t, spin=dist * 14, charge=ch, fear=1.0 * (1 - seg(t, T_STRIKE + 1.0, B0)) if hit else 0.0,
             duck=eout(seg(t, T_STRIKE, T_STRIKE + 0.12)) * (1 - smooth(seg(t, T_STRIKE + 0.3, T_STRIKE + 0.42))) if hit else 0,
             look=0.4, bounce=abs(math.sin(t * 13)) * 3 * v + (10 * max(0, 1 - (t - T_STRIKE) / 0.3) if hit else 0))
@@ -547,10 +563,10 @@ def frame(t):
                  1 - seg(t, T_STRIKE + 0.35, T_STRIKE + 0.75), seed=int(t * 15) % 3 + 2, w=13)
     # ---------- B: INSTINCT — "get out!" … the fatal mistake
     elif t < C0:
-        u = t - B0
+        u = t - B0 + 0.6
         ground(c, t); cloud(c, CX - 30, 690, t, flick=0.7 * (math.sin(t * 7) > 0.95)); rain(c, t)
         car(c, carx, t, fear=0.55, look=-0.7 * smooth(seg(u, 0.3, 1.0)), hazard=0)
-        ga = smooth(seg(u, 1.0, 1.7)) * (1 - seg(u, 5.2, 5.6))
+        ga = smooth(seg(u, 1.0, 1.7)) * (1 - seg(t, C0 - 0.35, C0 - 0.05))
         gx = carx - 150 * CS; hand = (gx + 46, G - 296 * CS)
         if ga > 0:
             reach = smooth(seg(u, 1.9, 3.1))
@@ -560,7 +576,7 @@ def frame(t):
             if k > 0:                               # the path the current would take: metal → arm → body → ground
                 rp = skia.Path(); rp.moveTo(hand[0] + 30, hand[1] - 6); rp.lineTo(*hand)
                 rp.quadTo(gx + 40, G - 210, gx + 4, G - 150); rp.lineTo(gx, G - 20); rp.lineTo(gx, G + 6)
-                pa = 1 - seg(u, 5.0, 5.5)
+                pa = 1 - seg(t, C0 - 0.5, C0 - 0.1)
                 stroke(c, rp, RED, 12, pa, glow=1.8, trim=(0, eout(k)))
                 stroke(c, rp, RED, 8, pa * k, glow=1.0, dash=(22, 40), phase=-t * 500)
                 for j in range(3):
@@ -568,7 +584,12 @@ def frame(t):
                     if u > 3.6:
                         c.save(); c.translate(gx, G + 6); c.scale(1, 0.22)
                         stroke(c, circle(0, 0, 40 + 260 * ph), RED, 7, (1 - ph) * pa, glow=1.2); c.restore()
-                xmark(c, gx, G - 150, 120, seg(u, 3.9, 4.3), pa, w=22)
+                xmark(c, gx, G - 150, 120, seg(u, 3.9, 4.3), pa * (1 - seg(t, VO4T - 0.1, VO4T + 0.3)), w=22)
+                for (rx, ry), t0 in ((hand, VO4T + 0.5), ((gx, G + 4), VO4T + 1.5)):   # "touch the metal… foot on the ground"
+                    if t >= t0:
+                        for j in range(2):
+                            ph = ((t - t0) * 1.4 + j / 2) % 1.0
+                            stroke(c, circle(rx, ry, 26 + 70 * ph), YEL, 7, (1 - ph) * pa, glow=1.4)
     # ---------- C: WHY — the shell carries the current around you (Faraday cage)
     elif t < D0:
         u = t - C0
@@ -638,34 +659,33 @@ def frame(t):
     # ---------- captions (top) + data line (below the ground)
     Y2 = 1560
     if t < B0:
-        cu1 = T_STRIKE + 2.1
-        if t < POV_END: text(c, "صاعقة ضربت عربيتك", CX, 345, 104, WHITE, 1.0, 1.0 + 0.04 * back(seg(t, 0, 0.25)))
+        cu1 = 3.76
+        if t < POV_END: text(c, "البرق ضرب عربيتك", CX, 345, 104, WHITE, 1.0, 1.0 + 0.04 * back(seg(t, 0, 0.25)))
         caption(c, "وانت جوّاها", t, POV_END, cu1 - 0.05, color=YEL, px=124)
-        caption(c, "تخرج ولا تفضل جوّه؟", t, cu1, B0 - 0.15, px=100)
-        k = seg(t, cu1 + 0.1, cu1 + 1.0)
+        caption(c, "تهرب ولا تفضل جوّاها؟", t, cu1, B0 - 0.15, px=100)
+        k = seg(t, 2.6, 3.4)
         if k > 0:
-            a = smooth(seg(t, cu1 + 0.1, cu1 + 0.3)) * (1 - seg(t, B0 - 0.3, B0 - 0.1))
+            a = smooth(seg(t, 2.6, 2.8)) * (1 - seg(t, B0 - 0.3, B0 - 0.1))
             text(c, ar_num(round(300 * eout(k) / 10) * 10) + " مليون فولت", CX, Y2, 96, YEL, a, 0.9 + 0.1 * back(k))
-            text(c, "أسخن من سطح الشمس ٥ مرات", CX, Y2 + 120, 50, WHITE, a * seg(t, cu1 + 1.0, cu1 + 1.3), wt="Bold")
+            text(c, "أسخن من سطح الشمس ٥ مرات", CX, Y2 + 120, 50, WHITE, a * seg(t, 3.9, 4.2), wt="Bold")
     elif t < C0:
-        caption(c, "غريزتك بتقول: اخرج", t, B0 + 0.15, B0 + 3.25)
-        caption(c, "دي الغلطة القاتلة", t, B0 + 3.45, C0 - 0.15, color=RED, px=112)
-        a0 = smooth(seg(t, B0 + 0.5, B0 + 0.8)) * (1 - seg(t, B0 + 1.75, B0 + 1.9))
-        text(c, "تفتح الباب وتجري بعيد عن العربية", CX, Y2, 54, WHITE, a0, wt="Bold")
-        a = smooth(seg(t, B0 + 3.9, B0 + 4.2)) * (1 - seg(t, C0 - 0.35, C0 - 0.15))
-        text(c, "معدن العربية + الأرض = الكهربا تعدّي فيك", CX, Y2, 54, WHITE, a, wt="Bold")
+        caption(c, "مخك بيقولك: اطلع واجري", t, B0 + 0.15, RED_T - 0.1, px=92)
+        caption(c, "دي الغلطة القاتلة", t, RED_T + 0.1, VO4T - 0.1, color=RED, px=112)
+        caption(c, "الكهربا هتعدّي من جسمك", t, VO4T + 1.9, C0 - 0.15, color=RED, px=92)
+        a = smooth(seg(t, VO4T + 0.2, VO4T + 0.5)) * (1 - seg(t, C0 - 0.35, C0 - 0.15))
+        text(c, "لمست المعدن + رجلك على الأرض", CX, Y2 + 130, 56, YEL, a, wt="Bold")
     elif t < D0:
-        caption(c, "خليك جوّه", t, C0 + 0.15, C0 + 2.3, color=GREEN, px=120)
-        caption(c, "الكهربا بتلفّ على المعدن من برّه", t, C0 + 2.45, C0 + 4.7, px=84)
+        caption(c, "خليك جوّاها", t, C0 + 0.3, C0 + 1.3, color=GREEN, px=120)
+        caption(c, "الكهربا بتمشي على الحديد من برّا", t, C0 + 1.45, C0 + 4.6, px=84)
         caption(c, "قفص فاراداي", t, C0 + 4.95, D0 - 0.15, color=CYAN, px=132)
         a = smooth(seg(t, C0 + 5.2, C0 + 5.5)) * (1 - seg(t, D0 - 0.35, D0 - 0.15))
         text(c, "جوّه القفص الكهربا متوصلكش", CX, Y2, 58, WHITE, a, wt="Bold")
     elif t < E0:
-        caption(c, "مش الكاوتش اللي بيحميك", t, D0 + 0.15, D0 + 2.2, px=92)
-        caption(c, "المعدن هو اللي بيحميك", t, D0 + 2.35, E0 - 0.15, color=CYAN, px=96)
+        caption(c, "مش الكاوتش اللي بيحميك", t, D0 + 0.15, D0 + 1.9, px=92)
+        caption(c, "المعدن هو اللي بيحميك", t, D0 + 2.05, E0 - 0.15, color=CYAN, px=96)
         a = smooth(seg(t, D0 + 0.9, D0 + 1.2)) * (1 - seg(t, E0 - 0.35, E0 - 0.15))
-        text(c, "الصاعقة عدّت كيلومترات من الهوا", CX, Y2, 54, WHITE, a, wt="Bold")
-        text(c, "شوية كاوتش مش هيوقفوها", CX, Y2 + 96, 54, WHITE, a * seg(t, D0 + 1.6, D0 + 1.9), wt="Bold")
+        text(c, "البرق عدّى كيلومترات من الهوا", CX, Y2, 54, WHITE, a, wt="Bold")
+        text(c, "شوية كاوتش مش هيوقفوه", CX, Y2 + 96, 54, WHITE, a * seg(t, D0 + 1.6, D0 + 1.9), wt="Bold")
     elif t < F0:
         caption(c, "الصح تعمل إيه؟", t, E0 + 0.1, F0 - 0.2, color=YEL, px=112)
         for i, (ts, s) in enumerate(STEPS):
@@ -677,9 +697,9 @@ def frame(t):
             check(c, W - 96, yy, 22, seg(t, ts + 0.15, ts + 0.5), a)
     else:
         caption(c, "فيزياء الخطر", t, F0 + 0.5, END, color=YEL, px=128, y=400)
-        text(c, "تابعنا — خطر جديد كل أسبوع", CX, 530, 58, WHITE, smooth(seg(t, F0 + 1.1, F0 + 1.5)), wt="Bold")
-        text(c, "المرة الجاية: ليه الصاعقة بتختار أطول حاجة؟", CX, Y2, 50, CYAN,
-             smooth(seg(t, F0 + 2.6, F0 + 3.0)), wt="Bold")
+        text(c, "تابعنا — خطر جديد كل أسبوع", CX, 530, 58, WHITE, smooth(seg(t, F0 + 0.9, F0 + 1.3)), wt="Bold")
+        text(c, "المرة الجاية: ليه البرق بيختار أطول حاجة؟", CX, Y2, 50, CYAN,
+             smooth(seg(t, F0 + 2.0, F0 + 2.4)), wt="Bold")
 
     # vignette + fade in/out
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(
@@ -722,29 +742,29 @@ def score(out):
     m += (_tone(C2, t) + .6 * _tone(98.0, t) + .45 * _tone(130.81, t)) * 0.28 * env(E0, F0 + 0.3)
     m += (_tone(C2, t) + .6 * _tone(98.0, t) + .5 * _tone(164.81, t) + .3 * _tone(261.63, t, 3)) * 0.34 * env(F0, END + 1, 0.9)
     # tense minor-second strings while "instinct" plays out
-    m += (_tone(220, t) + .7 * _tone(233.08, t)) * 0.11 * np.clip((t - B0) / 3.3, 0, 1) ** 2 * (t < B0 + 3.35)
+    m += (_tone(220, t) + .7 * _tone(233.08, t)) * 0.11 * np.clip((t - B0) / (RED_T - B0), 0, 1) ** 2 * (t < RED_T)
     # heartbeat, speeding up into the fatal-mistake hit
     b = B0 + 0.3
-    while b < B0 + 3.3:
+    while b < RED_T:
         for d in (0, 0.16):
             i = int((b + d) * SR); k = np.arange(int(0.16 * SR)) / SR
             m[i:i + len(k)] += (0.26 if d == 0 else 0.17) * np.exp(-k / 0.05) * np.sin(2 * np.pi * 58 * k)
-        b += lerp(0.78, 0.40, seg(b, B0, B0 + 3.3))
+        b += lerp(0.78, 0.40, seg(b, B0, RED_T))
     # driving bass ostinato from the very first frame (eighth notes, 120 bpm): the hook has a pulse at once
     pat = [55.0, 55.0, 110.0, 55.0, 65.41, 55.0, 110.0, 82.41]; tt = 0.0; n = 0
     while tt < C0:
         _pluck(m, tt, pat[n % 8], 0.17 if n % 4 == 0 else 0.11, 0.16); tt += 0.25; n += 1
     # a cold, catchy four-note figure over the "instinct" beat, getting louder
     fig = [440.0, 523.25, 659.25, 622.25]; tt = B0 + 0.25; n = 0
-    while tt < B0 + 3.3:
-        _pluck(m, tt, fig[n % 4], 0.05 + 0.07 * seg(tt, B0, B0 + 3.3), 0.3); tt += 0.5; n += 1
+    while tt < RED_T:
+        _pluck(m, tt, fig[n % 4], 0.05 + 0.07 * seg(tt, B0, RED_T), 0.3); tt += 0.5; n += 1
     # tonal risers into the two big hits (a sine sweep, not noise)
-    for at, ln in ((T_STRIKE, 0.8), (B0 + 3.35, 1.4)):
+    for at, ln in ((T_STRIKE, 0.8), (RED_T, 1.4)):
         i0 = int(max(0, at - ln) * SR); i1 = int(at * SR); k = np.arange(i1 - i0) / SR; r = k / max(1e-6, k[-1])
         ph = 2 * np.pi * np.cumsum(180 + 720 * r ** 2) / SR
         m[i0:i1] += 0.13 * r ** 2 * (np.sin(ph) + 0.5 * np.sin(2 * ph))
     _hit(m, T_STRIKE, 46, 0.9, 0.5, 110)
-    _hit(m, B0 + 3.35, 41, 0.7, 0.45, 77.78)
+    _hit(m, RED_T, 41, 0.7, 0.45, 77.78)
     _hit(m, C0 + 0.9, 48, 0.45, 0.4, 130.81)
     # a steady musical pulse (eighth notes, 104 bpm) from the answer on — gives it drive
     beat = 60 / 104 / 2; seqC = [174.61, 261.63, 349.23, 261.63]; seqE = [130.81, 196.0, 261.63, 329.63]
@@ -761,6 +781,22 @@ def score(out):
         d = int(d_ms / 1000 * SR); rev[d:] += g * m[:N - d]
     m = (m + 0.4 * rev) * np.clip(t / 0.15, 0, 1) * np.clip((END + 0.1 - t) / 1.2, 0, 1)
     m = np.tanh(m * 1.15); m = m / np.abs(m).max() * 0.9
+    # narration on top; the music ducks under every spoken line and comes back up in the gaps
+    v = np.zeros(N)
+    for i, at in VO:
+        p = os.path.join(VO_DIR, "FS-F9001_%02d.wav" % i)
+        if not os.path.exists(p): continue
+        with wave.open(p) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768.0
+            if w.getnchannels() == 2: x = x.reshape(-1, 2).mean(1)
+            sr = w.getframerate()
+        x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
+        x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.16
+        j = int(at * SR); x = x[:max(0, N - j)]; v[j:j + len(x)] += x
+    if np.abs(v).max() > 0:
+        k = int(0.18 * SR); e = np.convolve(np.abs(v), np.ones(k) / k, "same"); e = np.clip(e / 0.05, 0, 1)
+        m = m * (0.62 - 0.40 * e) + np.clip(v, -0.98, 0.98)
+        m = m / np.abs(m).max() * 0.92
     with wave.open(out, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype(np.int16).tobytes())
 
@@ -786,7 +822,7 @@ if __name__ == "__main__":
     if cmd == "render": render(sys.argv[2])
     elif cmd == "frame": Image.fromarray(frame(float(sys.argv[2]))).save(sys.argv[3])
     elif cmd == "sheet":
-        ts = [0.0, 0.86, 1.6, 2.5, 3.9, 7.4, 8.8, 11.4, 13.6, 16.8, 28.3, 35.6]
+        ts = [0.0, 0.86, 1.6, 3.0, 4.6, 7.9, 9.2, 13.0, 18.6, 21.4, 31.5, 38.6]
         ims = [Image.fromarray(frame(x)).resize((360, 640)) for x in ts]
         sh = Image.new("RGB", (360 * 6, 640 * 2))
         for i, im in enumerate(ims): sh.paste(im, ((i % 6) * 360, (i // 6) * 640))

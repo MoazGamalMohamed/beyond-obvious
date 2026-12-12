@@ -104,43 +104,42 @@ What we take from it, inside the neon style:
   about 3 s. A new view is a new drawing function that takes `(c, t, …)`; draw it in screen space like `pov()`
   or in world space like `front_car()`.
 
-## 7. Episode 1 — lightning hits your car (v7)
+## 7. Episode 1 — lightning hits your car (v8, with voice)
 
-Timeline (s): hook 0–4.9 (driver's view, bolt lands on the hood at 0.8; cut outside, current wraps the car;
-cut to his face; "get out or stay in?", 300 million volts) · instinct 4.9–10.5 (ghost reaches for the car,
-close on the hand, red path, "fatal mistake") · why 10.5–18.1 (wide second strike, head-on view with current
-running down both sides, Faraday cage) · myth 18.1–22.3 (not the tyres) · right way 22.3–32.1 (pull over +
-hazards, close windows, hands off metal, wait 30 min after last thunder) · out 32.1–36.7.
+Timeline (s), set from the narration: hook 0–5.95 (driver's view, bolt at 0.8; outside; his face; question +
+300 million volts) · instinct 5.95–15.8 (ghost reaches, red hit at RED_T = 8.7, then a push-in while the path
+metal → body → ground is explained) · why 15.8–22.5 (second strike, head-on view, Faraday cage) · myth
+22.5–26.7 · right way 26.7–34.65 (4 steps) · out 34.65–39.9.
 
 Facts used: a bolt is about 300 million volts and about five times hotter than the Sun's surface; a
 hard-topped metal vehicle protects because current flows through the metal shell to the ground, not because
-of rubber tyres; do not touch metal parts; wait 30 minutes after the last thunder (NWS).
+of rubber tyres; do not touch metal parts; wait 30 minutes after the last thunder (US National Weather Service).
 
-Narration draft (Egyptian, single narrator Mohammed; NOT voiced yet):
-1. صاعقة ضربت عربيتك وانت جوّاها.
-2. تلتميت مليون فولت. تخرج ولا تفضل جوّه؟
-3. غريزتك بتقول اخرج واجري.
-4. ودي الغلطة اللي ممكن تموّتك.
-5. لو لمست المعدن ورجلك على الأرض، الكهربا هتعدّي من جسمك.
-6. خليك جوّه. الكهربا بتمشي على جسم العربية من برّه وتنزل الأرض.
-7. ده اسمه قفص فاراداي.
-8. ومش الكاوتش اللي بيحميك. المعدن هو اللي بيحميك.
-9. الصح: اركن وشغّل الانتظار، اقفل الشبابيك، وابعد إيدك عن أي معدن.
-10. واستنى نص ساعة بعد آخر رعد.
-11. تابعنا. المرة الجاية: ليه الصاعقة بتختار أطول حاجة؟
+Narration as voiced (Mohammed, files in `fisabil/cine/voice/F9001/`, `FS-F9001_lines.json` has the exact text,
+`FS-F9001_words.json` the word times). The sound pipeline changed some words so they pass its checks
+(«البرق» for «الصاعقة», «مخك بيقولك اطلع واجري», «الحديد», «اقفل الشباك»). On-screen captions were changed
+to match what is spoken. Line 6 «ده اسمه قفص فاراداي» is the one line the checker could not verify (foreign
+name); the name is shown big on screen at that moment.
 
-## 8. Voice
+## 8. Voice: how it is done and how to retime
 
-Do not voice from this thread. The Fi Sabil sound is owned by the thread "Build viral sample per channel"
-(branch `claude/project-thread-xrdc6n`): locked two-voice gate; as of Dec 12 it is testing conversion of
-moaz's own reading into the locked voice. That thread checks every word against his reading, voices the
-lines and returns wavs with word timings. Rules it gave: Egyptian only, short lines, no pause over 1.0 s
-between lines, no «يا لهوي», vowel marks on look-alike verbs. When the audio arrives: set each scene's start
-time in the timeline to the line timings, lower the music under the voice (duck about 8 dB), render again.
+- Never voice from this thread. Send the script to the thread "Build viral sample per channel" (branch
+  `claude/project-thread-xrdc6n`, existing locked voice Mohammed; one voice only, owner's choice Dec 12). It
+  checks every word, voices, verifies and returns one wav per line + word times + final text. Expect it to
+  reword lines; accept its wording and change the captions.
+- Its rules: Egyptian only, short lines, no pause over 1.0 s between lines, no «يا لهوي», vowel marks on
+  look-alike verbs.
+- Retiming: put the wavs in `voice/<code>/`, then in `neon.py` set `VO = [(line, start_time), …]` and the scene
+  starts `B0…END` so each scene begins about 0.1–0.3 s before its line and the gap after a line is 0.3–0.45 s.
+  Tie visual hits to words (strike on «ضرب», red hit on «الغلطة», each step tick at its phrase; `_word_t`
+  reads a word's time). `score()` mixes the voice over the music and ducks the music under speech; output
+  is -15 LUFS.
+- Music rule from the owner: it must grab attention. The score has a bass pulse from frame 0, tonal risers
+  into both hits, a cold four-note figure in the tension part, and a lift to major for the answer.
 
 ## 9. Files
 
 - `fisabil/cine/neon.py` — the engine and episode 1.
 - `fisabil/cine/NEON_METHOD.md` — this file.
-- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v7_neon.mp4` (+ `_frames.png`).
+- Deliverables: `/mnt/project-files/studio/fisabil_cine/physics_of_danger_v8_voiced.mp4` (+ `_frames.png`).
 - Older attempts (`mg.py`, `poll_story.py`, `cine_sample.py`, stills folders) are kept only as history.
