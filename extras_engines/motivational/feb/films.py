@@ -46,7 +46,7 @@ FILMS = {
     S("iss035e017673", 0, focus=[0.5, 0.5]),
     S("iss064e053494", "line:1", "rise", focus=[0.5, 0.45]),
     S("iss063e002730", "line:2", "pan_r", focus=[0.5, 0.5]),
-    S("iss038e000649", "line:3", focus=[0.5, 0.4]),
+    S("iss046e017198", "line:3", focus=[0.6, 0.35]),          # ISS zinnia: nearly died, then bloomed ("every tree has winters")
     S("iss023e057948", "line:4", focus=[0.5, 0.5]),
     S("iss054e022260", "line:5", "pull", focus=[0.45, 0.6]),
     S("vid:artemis2sunset", "line:6", vs=2, speed=1, focus=[0.55, 0.6]),

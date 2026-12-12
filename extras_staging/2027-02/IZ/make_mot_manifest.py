@@ -2,6 +2,7 @@
 import json, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 CREDIT = "Music and vocals are AI-generated. Photos and footage: NASA (public domain)."
+COVER_STILL = {"IZ-910"}  # vocal starts at 0 s: frame 0 shows a lyric, so the cover is a designed still (song_cover.py)
 CODES = {"IZ-909": "IZ-E43", "IZ-910": "IZ-E44", "IZ-911": "IZ-E45", "IZ-912": "IZ-E46"}  # after the IZ ultras IZ-E35..E42 (PR 143)
 E = [
  ("2027-02-07", "IZ-MOT09_your-own-pace", "IZ-909",
@@ -34,7 +35,7 @@ for date, stem, src, title, msg, tags, fc in E:
     qa = json.load(open(os.path.join(HERE, stem + ".audioqa.json")))
     assert qa["pass"], (f, qa.get("fails"))
     d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
-    ents.append(dict(brand="IZ", code=CODES[src], file=f, cover=stem + "_cover.jpg", lane="motivational", source=src, duration_s=round(d, 2),
+    ents.append(dict(brand="IZ", code=CODES[src], file=f, cover=stem + "_cover.jpg", cover_from=("designed still: frame-0 picture + title (frame 0 shows a lyric)" if src in COVER_STILL else "frame 0"), lane="motivational", source=src, duration_s=round(d, 2),
                      youtube_title=title, caption=f"{msg}\n\n{tags}\n\n{CREDIT}", first_comment=fc,
                      publishAt=f"{date}T22:00:00Z", made_for_kids=False, platforms=["yt", "ig", "fb", "tiktok", "threads"],
                      audio_qa=dict(passed=True, mode="sung", lufs=qa["lufs"], true_peak_dbtp=qa["true_peak_dbtp"])))
