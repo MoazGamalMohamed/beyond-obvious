@@ -21,10 +21,10 @@ CAPTION = "ليه البطاطس بتخضرّ؟ 🥔\nتابع «فى سبيل �
 PIN = "خمّن الأول: ليه البطاطس بتخضرّ؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("البطاطس في المطبخ", "البطاطس"), props=[P("1f954", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f954", w="البطاطس", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", kick="مرة", number=("مُرّة", "مرة", 540, 380, 120), props=[P("1f954", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f954", w="البطاطس", x=380, y=720, size=230, anim="bob"), P("1f333", w="الشجر", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", kick="مرة", number=("مُرّة", "مرة", 540, 380, 120), props=[P("1f954", w=0, x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("يعني أرميها", "يعني"), props=[P("1f954", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f954", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f954", w=0, x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("مفهوم", "يعني"), confetti="يعني", props=[P("1f954", w="البطاطس", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

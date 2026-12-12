@@ -18,6 +18,6 @@ CAPTION = "قمة إفرست كانت قاع بحر! 🏔️\nتابع «فى س
 PIN = "قمة إفرست كانت قاع بحر… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="P", mood="smug", arms="point", sticker=("قمة إفرست كانت", "قمة"), props=[P("1f3d4_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("كان تحت البحر", "يعني"), confetti="يعني", props=[P("1f3d4_fe0f", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("كان تحت البحر", "يعني"), confetti="يعني", props=[P("1f30a", w="البحر", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

@@ -21,10 +21,10 @@ CAPTION = "جسمك بيعمل ملايين كرات دم كل ثانية 🩸\n
 PIN = "جسمك بيعمل ملايين كرات دم… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الدم ده بيتعمل", "الدم"), props=[P("1fa78", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="اتنين", number=("اتنين مليون", "اتنين", 540, 380, 120), props=[P("1fa78", w="دم", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("وبيروحوا فين دول", "كل"), props=[P("1fa78", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1fa78", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1fa78", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("اتعمل ملايين جداد", "اتعمل", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", kick="اتنين", number=("اتنين مليون", "اتنين", 540, 380, 120), props=[P("1fa78", w="دم", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("وبيروحوا فين دول", "كل"), props=[P("23f1_fe0f", w="ثانية", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1fa78", w=0, x=540, y=720, size=250, anim="spin")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1fa78", w=0, x=540, y=720, size=250, anim="bob")], labels=[("اتعمل ملايين جداد", "اتعمل", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("غير إجازة", "أنا"), confetti="أنا", props=[P("1fa78", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

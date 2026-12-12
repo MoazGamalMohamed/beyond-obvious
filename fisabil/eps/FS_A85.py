@@ -21,10 +21,10 @@ CAPTION = "عاصفة على المشتري أكبر من الأرض… ومخل
 PIN = "عاصفة على المشتري أكبر من الأرض… ومخلصتش من قرنين… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("عاصفة أكبر من", "عاصفة"), props=[P("1f300", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", kick="ميتين", number=("مِيتين", "ميتين", 540, 380, 120), props=[P("1f7e0", w="المشتري", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f30d", w="الأرض", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", kick="ميتين", number=("مِيتين سنة", "ميتين", 830, 470, 96), props=[P("1f7e0", w="المشتري", x=380, y=720, size=230, anim="bob"), P("1f32a_fe0f", w="عاصفة", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f30d", w="الأرض", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("سريع قد إيه", "والهوا"), props=[P("1f4a8", w="والهوا", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f300", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("عشان شوية تراب", "وإحنا"), confetti="وإحنا", props=[P("1f300", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f4c6", w="يوم", x=540, y=720, size=250, anim="spin")]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("عشان شوية تراب", "وإحنا"), confetti="وإحنا", props=[P("1fab4", w="تراب", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

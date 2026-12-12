@@ -20,11 +20,11 @@ NUDGE = "تابع «فى سبيل العلم» — معلومة غريبة كل 
 CAPTION = "البحر الأحمر بيوسع كل سنة! 🌊\nتابع «فى سبيل العلم» — معلومة غريبة كل يوم ✨\n#فى_سبيل_العلم #الطبيعة #أرض"
 PIN = "البحر الأحمر بيوسع كل سنة… تخيّل! 👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="smug", arms="point", sticker=("البحر الأحمر بيتحرك؟", "البحر"), props=[P("1f30a", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f697", w="العربية", x=380, y=720, size=250, anim="pulse")], labels=[("والبحر الأحمر في النص", "والبحر", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", kick="ونص", number=("ونص", "ونص", 540, 380, 120), props=[P("1f30a", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("ده ولا حاجة", "سنتي"), props=[P("1f30a", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f30a", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("ممكن يبقى محيط جديد", "ممكن", 540, 380)]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("المحيط؟ أنا موافقة", "يعني"), confetti="يعني", props=[P("1f30a", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="hook", who="E", mood="smug", arms="point", sticker=("البحر الأحمر بيتحرك", "البحر"), props=[P("1f30a", w=0, x=820, y=520, size=230, anim="pop")]),
+    dict(shot="scene", who="P", bg="sky", kick="النص", number=("النص", "النص", 830, 470, 96), props=[P("1f697", w="العربية", x=380, y=720, size=230, anim="bob"), P("1f30a", w="والبحر", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f4c5", w="سنة", x=540, y=720, size=250, anim="bob")], labels=[("ببطء شديد", "ببطء", 540, 380)]),
+    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("ده ولا حاجة", "سنتي"), props=[P("1f4c5", w="السنة", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f30a", w=0, x=540, y=720, size=250, anim="bob")], labels=[("ممكن يبقى محيط جديد", "ممكن", 540, 380)]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("المحيط أنا موافقة", "يعني"), confetti="يعني", props=[P("1f30a", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

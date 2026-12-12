@@ -20,11 +20,11 @@ NUDGE = "تابع «فى سبيل العلم» — معلومة غريبة كل 
 CAPTION = "رملة بتغنّي في الصحرا! 🏜️\nتابع «فى سبيل العلم» — معلومة غريبة كل يوم ✨\n#فى_سبيل_العلم #جسمك #صحة"
 PIN = "رملة بتغنّي في الصحرا… تخيّل! 👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="smug", arms="point", sticker=("رملة بتغنّي؟", "رملة"), props=[P("1f3dc_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f3dc_fe0f", w="الرملة", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f50a", w="الصوت", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="hook", who="E", mood="smug", arms="point", sticker=("رملة بتغنّي", "رملة"), props=[P("1f3dc_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f3dc_fe0f", w="الرملة", x=380, y=720, size=230, anim="bob"), P("1f50a", w="صوت", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f50a", w="الصوت", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("منين الصوت ده", "وجاي"), props=[P("1f50a", w="الصوت", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", kick="ملايين", number=("ملايين", "ملايين", 540, 380, 120), props=[P("1f4a8", w="نفس", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", kick="ملايين", number=("ملايين", "ملايين", 830, 470, 96), props=[P("1f4a8", w="نفس", x=380, y=720, size=230, anim="bob"), P("1f50a", w="صوت", x=720, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("الصحرا عندها كورال", "يعني"), confetti="يعني", props=[P("1f3dc_fe0f", w="الصحرا", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

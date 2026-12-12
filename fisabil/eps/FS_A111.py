@@ -20,11 +20,11 @@ NUDGE = "تابع «فى سبيل العلم» — معلومة غريبة كل 
 CAPTION = "الأخطبوط عنده تلات قلوب! 🐙\nتابع «فى سبيل العلم» — معلومة غريبة كل يوم ✨\n#فى_سبيل_العلم #جسمك #صحة"
 PIN = "الأخطبوط عنده تلات قلوب… تخيّل! 👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="shock", arms="point", sticker=("تلات قلوب؟ ده", "تلات"), props=[P("1f419", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1fa78", w="الدم", x=380, y=720, size=250, anim="pulse")], labels=[("وقلب تالت لباقي الجسم", "وقلب", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("2764_fe0f", w="القلب", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("أمال عايش إزاي", "يقف؟!"), props=[P("1f419", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f419", w="الأخطبوط", x=380, y=720, size=250, anim="pulse")], labels=[("العوم بيتعبه", "العوم", 540, 380)]),
+    dict(shot="hook", who="E", mood="shock", arms="point", sticker=("تلات قلوب ده", "تلات"), props=[P("1f419", w=0, x=820, y=520, size=230, anim="pop")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("2764_fe0f", w="قلبين", x=450, y=740, size=250, anim="bob"), P("2764_fe0f", w="قلبين", x=630, y=740, size=250, anim="bob")], labels=[("وقلب تالت لباقي الجسم", "وقلب", 540, 1180)]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("2764_fe0f", w="القلب", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("أمال عايش إزاي", "يقف"), props=[P("1f419", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f419", w="الأخطبوط", x=540, y=720, size=250, anim="bob")], labels=[("العوم بيتعبه", "العوم", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("بالظبط في المصيف", "يعني"), confetti="يعني", props=[P("1f419", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

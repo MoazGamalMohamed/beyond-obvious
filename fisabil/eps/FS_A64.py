@@ -21,10 +21,10 @@ CAPTION = "النجمة اللي بتشوفها… ممكن تكون ماتت! �
 PIN = "النجمة اللي بتشوفها… ممكن تكون ماتت… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("النجوم دي موجودة", "النجوم"), props=[P("2728", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f4a1", w="النور", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="نجوم", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f441_fe0f", w="عينك", x=380, y=720, size=230, anim="bob"), P("1f4a1", w="النور", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="نجوم", x=380, y=720, size=230, anim="bob"), P("1f680", w="الفضاء", x=720, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("صورة قديمة", "يعني"), props=[P("2728", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="النجمة", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="النجمة", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("ألبوم صور قديم", "يعني"), confetti="يعني", props=[P("2728", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

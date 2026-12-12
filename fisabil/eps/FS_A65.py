@@ -21,10 +21,10 @@ CAPTION = "الصخرة اللي موّتت الديناصورات… كانت �
 PIN = "خمّن الأول: الصخرة اللي موّتت الديناصورات… كانت قد إيه؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الصخرة دي كانت", "الصخرة"), props=[P("2604_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="عشرة", number=("عشرة", "عشرة", 540, 380, 120), props=[P("2604_fe0f", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f30d", w="الأرض", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("يموّت كل الديناصورات", "وده"), props=[P("2604_fe0f", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1fab4", w="التراب", x=380, y=720, size=250, anim="pulse")], labels=[("واللي بياكله مات", "واللي", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", kick="عشرة", number=("عشرة كيلو", "عشرة", 540, 380, 120), props=[P("1f3d9_fe0f", w="مدينة", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f30d", w="الأرض", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("يموّت كل الديناصورات", "وده"), props=[P("1f996", w="الديناصورات", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1fab4", w="التراب", x=380, y=720, size=230, anim="bob"), P("2600_fe0f", w="الشمس", x=720, y=740, size=210, anim="bob")], labels=[("واللي بياكله مات", "واللي", 540, 1180)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("مش من الخبطة", "يعني"), confetti="يعني", props=[P("2604_fe0f", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

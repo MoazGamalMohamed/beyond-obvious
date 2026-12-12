@@ -21,10 +21,10 @@ CAPTION = "القنديل اللي مابيموتش! 🪼\nتابع «فى سب�
 PIN = "القنديل اللي مابيموتش… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("في حاجة بتعيش", "في"), props=[P("1fabc", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1fabc", w="قنديل", x=380, y=720, size=250, anim="pulse")], labels=[("بيرجع صغير تاني", "بيرجع", 540, 380)]),
-    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("صغير؟ إزاي يعني", "يرجع"), props=[P("1fabc", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1fabc", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1fabc", w="القنديل", x=380, y=720, size=250, anim="pulse")], labels=[("بس برضه ممكن يتاكل", "بس", 540, 380)]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("احترس من السمك", "يعني"), confetti="يعني", props=[P("1fabc", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1fabc", w="قنديل", x=380, y=720, size=230, anim="grow"), P("1f30a", w="بحر", x=720, y=740, size=210, anim="grow")], labels=[("بيرجع صغير تاني", "بيرجع", 540, 1180)]),
+    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("صغير إزاي يعني", "يرجع"), props=[P("1fabc", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1fabc", w=0, x=540, y=720, size=250, anim="spin")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f52c", w="العلماء", x=380, y=720, size=230, anim="bob"), P("1fabc", w="القنديل", x=720, y=740, size=210, anim="bob")], labels=[("بس برضه ممكن يتاكل", "بس", 540, 1180)]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("احترس من السمك", "يعني"), confetti="يعني", props=[P("1f41f", w="السمك", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

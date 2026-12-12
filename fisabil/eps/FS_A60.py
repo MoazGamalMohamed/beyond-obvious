@@ -21,10 +21,10 @@ CAPTION = "معلقة واحدة من نجم… توزن قد جبل! ⭐\nتا�
 PIN = "معلقة واحدة من نجم… توزن قد جبل… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("معلقة توزن قد", "معلقة"), props=[P("2b50", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("2b50", w="نجوم", x=380, y=720, size=250, anim="pulse")], labels=[("اسمها النجوم النيوترونية", "اسمها", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", kick="مليار", number=("مليار", "مليار", 540, 380, 120), props=[P("1f375", w="شاي", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("2b50", w="نجوم", x=380, y=720, size=230, anim="bob"), P("1f3d9_fe0f", w="مدينة", x=720, y=740, size=210, anim="bob")], labels=[("اسمها النجوم النيوترونية", "اسمها", 540, 1180)]),
+    dict(shot="scene", who="P", bg="burst2", kick="مليار", number=("مليار طن", "مليار", 830, 470, 96), props=[P("1f944", w="معلقة", x=540, y=430, size=150, anim="bob"), P("1f375", w="شاي", x=540, y=860, size=220, anim="bob")]),
     dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("عربيات مصر", "مليار"), props=[P("1f697", w="عربيات", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2b50", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("مفيش أي فراغ جواها", "مفيش", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("2b50", w=0, x=540, y=720, size=250, anim="bob")], labels=[("مفيش أي فراغ جواها", "مفيش", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("الشاي بالمعلقة دي", "يبقى"), confetti="يبقى", props=[P("1f375", w="الشاي", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

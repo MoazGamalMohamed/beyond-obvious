@@ -21,10 +21,10 @@ CAPTION = "ليه البحر مالح والنيل لأ؟ 🌊\nتابع «فى 
 PIN = "خمّن الأول: ليه البحر مالح والنيل لأ؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("النيل بيصب في", "النيل"), props=[P("1f30a", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="المية", number=("المَيَّة", "المية", 540, 380, 120), props=[P("1f4a7", w="المية", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f30a", w="البحر", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", kick="المية", number=("المَيَّة", "المية", 540, 380, 120), props=[P("1f4a7", w="المية", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f30a", w="البحر", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("والمَيَّة بتروح فين", "والمَيَّة"), props=[P("1f4a7", w="والمية", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2600_fe0f", w="الشمس", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("البحر؟ يا خاين", "يعني"), confetti="يعني", props=[P("1f30a", w="النيل", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2600_fe0f", w="الشمس", x=380, y=720, size=230, anim="bob"), P("1f327_fe0f", w="مطر", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("البحر يا خاين", "يعني"), confetti="يعني", props=[P("1f30a", w="النيل", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

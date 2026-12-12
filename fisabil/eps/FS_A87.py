@@ -21,10 +21,10 @@ CAPTION = "عينك تقدر تشوف شمعة من بعيد قد إيه؟ 🕯�
 PIN = "خمّن الأول: عينك تقدر تشوف شمعة من بعيد قد إيه؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("لو في ضلمة", "لو"), props=[P("1f56f_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="اتنين", number=("اتنين كيلو", "اتنين", 540, 380, 120), props=[P("1f56f_fe0f", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("كيلو؟ بشمعة واحدة", "اتنين"), props=[P("1f56f_fe0f", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f441_fe0f", w="عينك", x=380, y=720, size=250, anim="pulse")], labels=[("بتحس بنور ضعيف أوي", "بتحس", 540, 380)]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f311", w="الضلمة", x=380, y=720, size=250, anim="pulse")], labels=[("عينِك بتاخد وقت تتعود", "عينِك", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", kick="اتنين", number=("اتنين كيلو ونص", "اتنين", 540, 380, 120), props=[P("1f56f_fe0f", w=0, x=540, y=720, size=250, anim="bob")]),
+    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("كيلو بشمعة واحدة", "اتنين"), props=[P("1f56f_fe0f", w="بشمعة", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f441_fe0f", w="عينك", x=380, y=720, size=230, anim="bob"), P("1f311", w="الضلمة", x=720, y=740, size=210, anim="bob")], labels=[("بتحس بنور ضعيف أوي", "بتحس", 540, 1180)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f441_fe0f", w="عينك", x=380, y=720, size=230, anim="drop"), P("23f3", w="وقت", x=720, y=740, size=210, anim="bob")], labels=[("عينِك بتاخد وقت تتعود", "عينِك", 540, 1180)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("أنا نسر", "يعني"), confetti="يعني", props=[P("1f4a1", w="النور", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

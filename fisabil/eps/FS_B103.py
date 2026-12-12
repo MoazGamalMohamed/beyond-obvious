@@ -21,10 +21,10 @@ CAPTION = "ليه بنقول \"آه\" لما نتخبط؟ 🤕\nتابع «فى 
 PIN = "خمّن الأول: ليه بنقول \"آه\" لما نتخبط؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("اتخبطت في الترابيزة", "اتخبطت"), props=[P("1f915", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f915", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f50a", w="الصوت", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f465", w="الناس", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f9e0", w="للمخ", x=380, y=720, size=230, anim="bob"), P("1f50a", w="الصوت", x=720, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("آه دي مسكّن", "يعني"), props=[P("1f915", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f915", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("وجاهز في أي وقت", "وجاهز", 540, 380)]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("العلاج يبقى أقوى", "يبقى"), confetti="يبقى", props=[P("1f915", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("23f3", w="وقت", x=540, y=720, size=250, anim="bob")], labels=[("وجاهز في أي وقت", "وجاهز", 540, 380)]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("العلاج يبقى أقوى", "يبقى"), confetti="يبقى", props=[P("1f50a", w="بصوت", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

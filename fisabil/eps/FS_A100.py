@@ -21,10 +21,10 @@ CAPTION = "شجرة عايشة من قبل الهرم الأكبر! 🌲\nتاب
 PIN = "شجرة عايشة من قبل الهرم الأكبر… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("أكبر شجرة سنًا", "أكبر"), props=[P("1f332", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="وتمنمية", number=("وتمنمية", "وتمنمية", 540, 380, 120), props=[P("1f332", w="شجرة", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", kick="وتمنمية", number=("وتمنمية سنة", "وتمنمية", 540, 380, 120), props=[P("1f332", w="شجرة", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("عاشت وقت الفراعنة", "يعني"), props=[P("23f3", w="وقت", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f4c5", w="سنة", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f332", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("عشان محدش يأذيها", "عشان", 540, 380)]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f53a", w="الهرم", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f332", w=0, x=540, y=720, size=250, anim="bob")], labels=[("عشان محدش يأذيها", "عشان", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("ده أنا معنديش", "شجرة"), confetti="شجرة", props=[P("1f332", w="شجرة", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

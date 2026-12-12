@@ -21,10 +21,10 @@ CAPTION = "أعلى جبل في المجموعة الشمسية… قد إفرس
 PIN = "أعلى جبل في المجموعة الشمسية… قد إفرست تلات مرات… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("في جبل أعلى", "في"), props=[P("1f534", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", kick="اتنين", number=("اتنين وعشرين", "اتنين", 540, 380, 120), props=[P("1f534", w="المريخ", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f534", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", kick="اتنين", number=("اتنين وعشرين كيلو", "اتنين", 830, 470, 96), props=[P("1f534", w="المريخ", x=380, y=720, size=230, anim="bob"), P("1f30b", w="بركان", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f534", w=0, x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("عرضه قد إيه", "والبركان"), props=[P("1f30b", w="والبركان", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f534", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("26f0_fe0f", w="جبل", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("إنه مايبانش جبل", "جبل"), confetti="جبل", props=[P("26f0_fe0f", w="جبل", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

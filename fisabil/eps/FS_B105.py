@@ -21,10 +21,10 @@ CAPTION = "ليه التفاحة بتسمّر لما تتقطع؟ 🍎\nتابع
 PIN = "خمّن الأول: ليه التفاحة بتسمّر لما تتقطع؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("قطعت تفاحة", "قطعت"), props=[P("1f34e", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f34e", w="التفاحة", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f3a8", w="لون", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f34e", w="التفاحة", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f3a8", w="لون", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("وأمنعه إزاي", "وأمنعه"), props=[P("1f34e", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f34e", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("الحامض بيوقف التفاعل ده", "الحامض", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f34b", w="ليمون", x=540, y=720, size=250, anim="bob")], labels=[("الحامض بيوقف التفاعل ده", "الحامض", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("بطل المطبخ كله", "يعني"), confetti="يعني", props=[P("1f34b", w="الليمون", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

@@ -21,10 +21,10 @@ CAPTION = "ليه بيطلع بخار من بقك في البرد؟ 🌬️\nت�
 PIN = "خمّن الأول: ليه بيطلع بخار من بقك في البرد؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("الصبح في البرد", "الصبح"), props=[P("1f32c_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f4a8", w="النفس", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f4a8", w="للهوا", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", kick="مية", number=("مَيَّة", "مية", 830, 470, 96), props=[P("1f525", w="سخن", x=380, y=720, size=230, anim="bob"), P("1f4a7", w="مية", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f4a8", w="للهوا", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("ده سحاب صغير", "يعني"), props=[P("2601_fe0f", w="سحاب", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2601_fe0f", w="سحابة", x=380, y=720, size=250, anim="pulse")], labels=[("سحابة صغيرة بتعمليها بنفسِك", "سحابة", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("2601_fe0f", w="سحابة", x=540, y=720, size=250, anim="bob")], labels=[("سحابة صغيرة بتعمليها بنفسِك", "سحابة", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("مصنع سحاب متنقّل", "يعني"), confetti="يعني", props=[P("2601_fe0f", w="سحاب", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

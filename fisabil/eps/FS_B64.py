@@ -21,10 +21,10 @@ CAPTION = "ليه البصل بيحلى لما يتحمّر؟ 🧅\nتابع «�
 PIN = "خمّن الأول: ليه البصل بيحلى لما يتحمّر؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("البصل لاذع", "البصل"), props=[P("1f9c5", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f9c5", w="البصل", x=380, y=720, size=250, anim="pulse")], labels=[("بس الطعم الحامي مغطّيه", "بس", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f525", w="النار", x=380, y=720, size=250, anim="pulse")], labels=[("والسكر بيتحمّر ويبقى كراميل", "والسكر", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f9c5", w="البصل", x=540, y=720, size=250, anim="bob")], labels=[("بس الطعم الحامي مغطّيه", "بس", 540, 380)]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f525", w="النار", x=540, y=720, size=250, anim="fly")], labels=[("والسكر بيتحمّر ويبقى كراميل", "والسكر", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("البصل المحمّر حلويات", "يعني"), props=[P("1f9c5", w="البصل", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f9c5", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f339", w="الوردة", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("سره في الكراميل", "يا"), confetti="يا", props=[P("1f9c5", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

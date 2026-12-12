@@ -21,10 +21,10 @@ CAPTION = "ليه القمر بيبان كبير وهو طالع؟ 🌕\nتاب�
 PIN = "خمّن الأول: ليه القمر بيبان كبير وهو طالع؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("القمر وهو طالع", "القمر"), props=[P("1f315", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f315", w="القمر", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f315", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("مخِّك بيحسبه أكبر", "مخِّك", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f315", w="القمر", x=380, y=720, size=230, anim="grow"), P("1f4a8", w="نفس", x=720, y=740, size=210, anim="grow")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f3e0", w="البيوت", x=380, y=720, size=230, anim="bob"), P("1f333", w="والشجر", x=720, y=740, size=210, anim="bob")], labels=[("مخِّك بيحسبه أكبر", "مخِّك", 540, 1180)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("عيني بتكدب عليا", "يعني"), props=[P("1f315", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f315", w="القمر", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f52c", w="العلماء", x=380, y=720, size=230, anim="bob"), P("1f315", w="القمر", x=720, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("هو اللي بيكبّر", "يعني"), confetti="يعني", props=[P("1f315", w="القمر", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

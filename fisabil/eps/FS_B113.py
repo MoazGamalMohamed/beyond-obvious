@@ -21,10 +21,10 @@ CAPTION = "ليه الكلب بيلف حوالين نفسه قبل ما ينام
 PIN = "خمّن الأول: ليه الكلب بيلف حوالين؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الكلب بيلف ويلف", "الكلب"), props=[P("1f415", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f415", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f4a8", w="الهوا", x=380, y=720, size=250, anim="pulse")], labels=[("وبيعرف الهوا جاي منين", "وبيعرف", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f52c", w="العلماء", x=540, y=720, size=250, anim="spin")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f4a8", w="الهوا", x=540, y=720, size=250, anim="bob")], labels=[("وبيعرف الهوا جاي منين", "وبيعرف", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("نايم على كنبة", "وهو"), props=[P("1f415", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f415", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("جاية من آلاف السنين", "جاية", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f415", w=0, x=540, y=720, size=250, anim="bob")], labels=[("جاية من آلاف السنين", "جاية", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("الكنبة كل ليلة", "يعني"), confetti="يعني", props=[P("1f415", w="الكلب", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

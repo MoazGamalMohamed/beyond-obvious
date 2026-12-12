@@ -21,10 +21,10 @@ CAPTION = "إنت بتقضي نص ساعة كل يوم وعينك مقفولة�
 PIN = "إنت بتقضي نص ساعة كل يوم وعينك مقفولة… وإنت صاحي… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("أنا صاحية", "أنا"), props=[P("1f441_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="مرة", number=("مرة", "مرة", 540, 380, 120), props=[P("1f441_fe0f", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f441_fe0f", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("بس لو جمعناهم", "بس", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", kick="مرة", number=("مرة", "مرة", 540, 380, 120), props=[P("23f1_fe0f", w="الدقيقة", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("23f1_fe0f", w="الثانية", x=540, y=720, size=250, anim="bob")], labels=[("بس لو جمعناهم", "بس", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("يطلعوا قد إيه", "لو"), props=[P("1f441_fe0f", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("23f0", w="ساعة", x=380, y=720, size=250, anim="pulse")], labels=[("عينِك مقفولة وإنتِ صاحية", "عينِك", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f441_fe0f", w="عينك", x=540, y=720, size=250, anim="bob")], labels=[("عينِك مقفولة وإنتِ صاحية", "عينِك", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("ساعة من اليوم", "يعني"), confetti="يعني", props=[P("23f0", w="ساعة", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

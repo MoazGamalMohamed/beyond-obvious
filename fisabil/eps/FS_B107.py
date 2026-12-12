@@ -21,10 +21,10 @@ CAPTION = "ليه القهوة بتصحّيك؟ ☕\nتابع «فى سبيل ا
 PIN = "خمّن الأول: ليه القهوة بتصحّيك؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("فنجان قهوة", "فنجان"), props=[P("2615", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f4c6", w="اليوم", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("2615", w="القهوة", x=380, y=720, size=250, anim="pulse")], labels=[("فمخِّك مايحسش بالتعب", "فمخِّك", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f4c6", w="اليوم", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("2615", w="القهوة", x=540, y=720, size=250, anim="drop")], labels=[("فمخِّك مايحسش بالتعب", "فمخِّك", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("التعب لسه موجود", "يعني"), props=[P("2615", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", kick="مرة", number=("مرة", "مرة", 540, 380, 120), props=[P("2615", w="القهوة", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", kick="مرة", number=("مرة", "مرة", 540, 380, 120), props=[P("2615", w="القهوة", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("بعد العصر بقع", "عشان"), confetti="عشان", props=[P("2615", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

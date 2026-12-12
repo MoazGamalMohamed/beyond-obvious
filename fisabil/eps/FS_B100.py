@@ -21,10 +21,10 @@ CAPTION = "ليه الوقت بيجري لما نكبر؟ ⏳ ✨\nتابع «ف
 PIN = "ليه الوقت بيجري لما نكبر؟ ⏳… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("الصيف وأنا صغيرة", "الصيف"), props=[P("2728", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f9e0", w="والمخ", x=380, y=720, size=250, anim="pulse")], labels=[("والمخ بيسجّل تفاصيل كتير", "والمخ", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f9e0", w="والمخ", x=380, y=720, size=250, anim="pulse")], labels=[("والمخ بيسجّل أقل", "والمخ", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f9e0", w="والمخ", x=540, y=720, size=250, anim="bob")], labels=[("والمخ بيسجّل تفاصيل كتير", "والمخ", 540, 380)]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f9e0", w="والمخ", x=540, y=720, size=250, anim="bob")], labels=[("والمخ بيسجّل أقل", "والمخ", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("الأيام مش أقصر", "يعني"), props=[P("2728", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2728", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("فبتحسيها خلصت بسرعة", "فبتحسيها", 540, 380)]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("عشان اليوم يطول", "يبقى"), confetti="يبقى", props=[P("1f4c6", w="اليوم", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2728", w=0, x=540, y=720, size=250, anim="bob")], labels=[("فبتحسيها خلصت بسرعة", "فبتحسيها", 540, 380)]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("عشان اليوم يطول", "يبقى"), confetti="يبقى", props=[P("1f4c6", w="يوم", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

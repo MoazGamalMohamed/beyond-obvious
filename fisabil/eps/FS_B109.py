@@ -21,10 +21,10 @@ CAPTION = "ليه الكبريت بيولّع لما تحكّه؟ 🔥\nتابع
 PIN = "خمّن الأول: ليه الكبريت بيولّع لما تحكّه؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("عود صغير", "عود"), props=[P("1f525", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f525", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f525", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("فتولّع الشرارة", "فتولّع", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f525", w=0, x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f525", w=0, x=540, y=720, size=250, anim="bob")], labels=[("فتولّع الشرارة", "فتولّع", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("الحرارة من إيدي", "يعني"), props=[P("1f321_fe0f", w="الحرارة", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f525", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("بس أقوى بكتير", "بس", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f525", w=0, x=540, y=720, size=250, anim="bob")], labels=[("بس أقوى بكتير", "بس", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("بيحب الدفا زيي", "يعني"), confetti="يعني", props=[P("1f525", w="الكبريت", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

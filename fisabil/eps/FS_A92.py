@@ -21,10 +21,10 @@ CAPTION = "البيبي عنده عضم أكتر منك! 👶\nتابع «فى �
 PIN = "البيبي عنده عضم أكتر منك… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("البيبي صغير", "البيبي"), props=[P("1f476", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="تلتمية", number=("تلتمية", "تلتمية", 540, 380, 120), props=[P("1f476", w="البيبي", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f476", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", kick="تلتمية", number=("تلتمية", "تلتمية", 830, 470, 96), props=[P("1f476", w="البيبي", x=380, y=720, size=230, anim="bob"), P("1f9b4", w="عضمة", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f476", w=0, x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("والباقي راح فين", "والباقي"), props=[P("1f476", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f9b4", w="عضم", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f9b4", w="عضم", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("وبعدين اتلمّيت", "يعني"), confetti="يعني", props=[P("1f476", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

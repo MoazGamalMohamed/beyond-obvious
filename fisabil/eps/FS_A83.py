@@ -21,10 +21,10 @@ CAPTION = "الصحرا الكبيرة كانت خضرا! 🌿\nتابع «فى 
 PIN = "الصحرا الكبيرة كانت خضرا… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الصحرا طول عمرها", "الصحرا"), props=[P("1f33f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="عشرة", number=("عشرة", "عشرة", 540, 380, 120), props=[P("1f3dc_fe0f", w="الصحرا", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f3dc_fe0f", w="صحرا", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("نص الصحرا", "بيعوموا؟"), props=[P("1f33f", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f33f", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("والناس رسموا اللي شافوه", "والناس", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", kick="عشرة", number=("عشرة", "عشرة", 540, 380, 120), props=[P("1f3dc_fe0f", w="الصحرا", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f3dc_fe0f", w="صحرا", x=380, y=720, size=230, anim="bob"), P("1f465", w="ناس", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("نص الصحرا", "بيعوموا"), props=[P("1f3dc_fe0f", w="الصحرا", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f465", w="والناس", x=540, y=720, size=250, anim="bob")], labels=[("والناس رسموا اللي شافوه", "والناس", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("كان عنده مصيف", "يعني"), confetti="يعني", props=[P("1f33f", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

@@ -21,10 +21,10 @@ CAPTION = "الغراب بيفتكر وشك… وبيقول لصحابه! 🐦�
 PIN = "الغراب بيفتكر وشك… وبيقول لصحابه! 🐦‍… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الغراب ده بيبصلي", "الغراب"), props=[P("2b1b", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("2b1b", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("2b1b", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("وبعدين سابوهم", "وبعدين", 540, 380)]),
-    dict(shot="scene", who="P", bg="space", props=[P("2b1b", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("حتى الغربان اللي ماشافتهوش", "حتى", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f426", w="الغربان", x=380, y=720, size=230, anim="bob"), P("1f465", w="الناس", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f52c", w="علماء", x=380, y=720, size=230, anim="bob"), P("1f426", w="غربان", x=720, y=740, size=210, anim="bob")], labels=[("وبعدين سابوهم", "وبعدين", 540, 1180)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f426", w="الغربان", x=540, y=720, size=250, anim="bob")], labels=[("حتى الغربان اللي ماشافتهوش", "حتى", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("بيعمل قايمة سودا", "يعني"), props=[P("1f426", w="الغراب", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("الغراب كل يوم", "خلاص…"), confetti="خلاص…", props=[P("1f426", w="الغراب", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("الغراب كل يوم", "خلاص"), confetti="خلاص", props=[P("1f426", w="الغراب", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

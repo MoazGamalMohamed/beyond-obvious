@@ -21,10 +21,10 @@ CAPTION = "ليه الطابور اللي جنبك دايمًا أسرع؟ 🛒\
 PIN = "خمّن الأول: ليه الطابور اللي جنبك دايمًا أسرع؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("أختار أي طابور", "أختار"), props=[P("1f6d2", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="تلات", number=("تلات", "تلات", 540, 380, 120), props=[P("1f6d2", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f6d2", w="طابور", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", kick="تلات", number=("تلات", "تلات", 830, 470, 96), props=[P("1f6d2", w="طوابير", x=388, y=740, size=210, anim="bob"), P("1f6d2", w="طوابير", x=540, y=740, size=210, anim="bob"), P("1f6d2", w="طوابير", x=691, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f6d2", w="طابور", x=388, y=740, size=210, anim="bob"), P("1f6d2", w="طابور", x=540, y=740, size=210, anim="bob"), P("1f6d2", w="طابور", x=691, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("أنا مش منحوسة", "يعني"), props=[P("1f6d2", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f6d2", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f6d2", w=0, x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("هي اللي منحوسة", "يبقى"), confetti="يبقى", props=[P("1f6d2", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

@@ -21,10 +21,10 @@ CAPTION = "البرق بيضرب الأرض أربعين مرة كل ثانية 
 PIN = "البرق بيضرب الأرض أربعين مرة… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("البرق نادر", "البرق"), props=[P("26a1", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", kick="لخمسين", number=("خمسين مرة", "لخمسين", 540, 380, 120), props=[P("26a1", w="البرق", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("26a1", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="sky", kick="أربعين", number=("أربعين لخمسين مرة", "أربعين", 540, 380, 120), props=[P("26a1", w="البرق", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f30a", w="البحر", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("ليه مش شايفاه", "طب"), props=[P("26a1", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f30d", w="الأرض", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f30d", w="الأرض", x=380, y=720, size=230, anim="bob"), P("26a1", w="برق", x=720, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("مش بيحب مصر", "يعني"), confetti="يعني", props=[P("26a1", w="البرق", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

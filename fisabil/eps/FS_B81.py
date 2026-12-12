@@ -21,10 +21,10 @@ CAPTION = "ليه الصرصار بيموت على ضهره؟ 🪳\nتابع «�
 PIN = "خمّن الأول: ليه الصرصار بيموت على ضهره؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("ليه كل صرصار", "ليه"), props=[P("1fab3", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1fab3", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("فسهل يتقلب", "فسهل", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1fab3", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("مايقدرش يتعدل تاني", "مايقدرش", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1fab3", w=0, x=540, y=720, size=250, anim="bob")], labels=[("فسهل يتقلب", "فسهل", 540, 380)]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1fab3", w=0, x=540, y=720, size=250, anim="bob")], labels=[("مايقدرش يتعدل تاني", "مايقدرش", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("وهو لسه عايش", "يعني"), props=[P("1fab3", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1fab3", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("مش هزعل عليه", "مسكين…"), confetti="مسكين…", props=[P("1fab3", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1fab3", w=0, x=540, y=720, size=250, anim="bob")]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("مش هزعل عليه", "مسكين"), confetti="مسكين", props=[P("1fab3", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

@@ -21,10 +21,10 @@ CAPTION = "ليه الشباك بيبقى مراية بالليل؟ 🪟\nتاب
 PIN = "خمّن الأول: ليه الشباك بيبقى مراية بالليل؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("بالنهار بشوف الشارع", "بالنهار"), props=[P("1fa9f", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f4a1", w="النور", x=380, y=720, size=250, anim="pulse")], labels=[("ليل ونهار", "ليل", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f4a1", w="نور", x=380, y=720, size=250, anim="pulse")], labels=[("فبيغطّي على الانعكاس", "فبيغطّي", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f4a1", w="النور", x=540, y=720, size=250, anim="bob")], labels=[("ليل ونهار", "ليل", 540, 380)]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f4a1", w="نور", x=540, y=720, size=250, anim="bob")], labels=[("فبيغطّي على الانعكاس", "فبيغطّي", 540, 380)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("هي اللي منوّرة", "وبالليل"), props=[P("1fa9f", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1fa9f", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("واللي برّه بيشوفوكِ كويس", "واللي", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1fa9f", w=0, x=540, y=720, size=250, anim="bob")], labels=[("واللي برّه بيشوفوكِ كويس", "واللي", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("حالًا", "يعني"), confetti="يعني", props=[P("1fa9f", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

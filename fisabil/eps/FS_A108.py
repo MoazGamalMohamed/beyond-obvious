@@ -21,10 +21,10 @@ CAPTION = "أسرع هوا في المجموعة الشمسية… على نبت
 PIN = "أسرع هوا في المجموعة الشمسية… على نبتون… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="smug", arms="point", sticker=("أقوى هوا شفته", "أقوى"), props=[P("1f4a8", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1fa90", w="كوكب", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f4a8", w=0, x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1fa90", w="كوكب", x=380, y=720, size=230, anim="bob"), P("1f535", w="نبتون", x=720, y=740, size=210, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("2708_fe0f", w="الطيارة", x=540, y=720, size=250, anim="bob")]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("الطاقة دي منين", "وده"), props=[P("1fa90", w="كوكب", x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f321_fe0f", w="حرارة", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f52c", w="العلماء", x=380, y=720, size=230, anim="bob"), P("1fa90", w="الكوكب", x=720, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("عندنا نسمة لطيفة", "يعني"), confetti="يعني", props=[P("1f4a8", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

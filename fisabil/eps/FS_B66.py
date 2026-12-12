@@ -21,10 +21,10 @@ CAPTION = "ليه بنحط ملح في مَيَّة المكرونة؟ 🍝\nت�
 PIN = "خمّن الأول: ليه بنحط ملح في مَيَّة المكرونة؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الملح بيخلي المَيَّة", "الملح"), props=[P("1f35d", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f9c2", w="الملح", x=380, y=720, size=250, anim="pulse")], labels=[("مش بيسرّعها", "مش", 540, 380)]),
-    dict(shot="scene", who="P", bg="burst2", props=[P("1f9c2", w="الملح", x=380, y=720, size=250, anim="pulse")], labels=[("المكرونة بتشربه وهي بتستوي", "المكرونة", 540, 380)]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f9c2", w="الملح", x=540, y=720, size=250, anim="bob")], labels=[("مش بيسرّعها", "مش", 540, 380)]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f9c2", w="الملح", x=380, y=720, size=230, anim="bob"), P("1f35d", w="المكرونة", x=720, y=740, size=210, anim="bob")], labels=[("المكرونة بتشربه وهي بتستوي", "المكرونة", 540, 1180)]),
     dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("ليه لما أحطه", "أمال"), props=[P("1f35d", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("1f4a8", w="البخار", x=380, y=720, size=250, anim="pulse")], labels=[("ففقاعات كتير للحظة وبس", "ففقاعات", 540, 380)]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f4a8", w="البخار", x=540, y=720, size=250, anim="bob")], labels=[("ففقاعات كتير للحظة وبس", "ففقاعات", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("شو على الفاضي", "يعني"), confetti="يعني", props=[P("1f9c2", w="الملح", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

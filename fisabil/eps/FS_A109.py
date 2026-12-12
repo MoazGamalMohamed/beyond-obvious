@@ -21,10 +21,10 @@ CAPTION = "نجم يساع مليارات الشموس! ⭐\nتابع «فى س�
 PIN = "نجم يساع مليارات الشموس… تخيّل! 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الشمس ضخمة", "الشمس"), props=[P("2b50", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="نجوم", x=380, y=720, size=250, anim="pulse")], labels=[("هتوصل لحد المشتري", "هتوصل", 540, 380)]),
-    dict(shot="scene", who="P", bg="space", kick="مليارات", number=("مليارات", "مليارات", 540, 380, 120), props=[P("2b50", w=0, x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("ده كله", "مليارات؟!"), props=[P("2b50", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2600_fe0f", w="والشمس", x=380, y=720, size=250, anim="pulse")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="نجوم", x=380, y=720, size=230, anim="bob"), P("2600_fe0f", w="الشمس", x=720, y=740, size=210, anim="bob")], labels=[("هتوصل لحد المشتري", "هتوصل", 540, 1180)]),
+    dict(shot="scene", who="P", bg="space", kick="مليارات", number=("مليارات", "مليارات", 540, 380, 120), props=[P("2b50", w=0, x=540, y=720, size=250, anim="bob")]),
+    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("ده كله", "مليارات"), props=[P("2b50", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2600_fe0f", w="والشمس", x=380, y=720, size=230, anim="bob"), P("1f30d", w="أرض", x=720, y=740, size=210, anim="bob")]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("جوال رز", "يعني"), confetti="يعني", props=[P("2b50", w=0, x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

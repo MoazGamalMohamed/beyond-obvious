@@ -21,10 +21,10 @@ CAPTION = "ليه النجوم بترعش والكواكب لأ؟ ✨\nتابع 
 PIN = "خمّن الأول: ليه النجوم بترعش والكواكب لأ؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="point", sticker=("النجوم بترعش كده", "النجوم"), props=[P("2728", w=0, x=820, y=520, size=230, anim="pop")]),
-    dict(shot="scene", who="P", bg="sky", props=[P("1f4a8", w="هوا", x=380, y=720, size=250, anim="pulse")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="النجمة", x=380, y=720, size=250, anim="pulse")], labels=[("والهوا بيهزّه بسهولة", "والهوا", 540, 380)]),
-    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("والكواكب", "والكواكب؟"), props=[P("2728", w=0, x=820, y=560, size=200, anim="pop")]),
-    dict(shot="scene", who="P", bg="space", props=[P("2728", w=0, x=380, y=720, size=250, anim="pulse")], labels=[("وتبان ثابتة", "وتبان", 540, 380)]),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("كده بقيت فلكية", "يبقى"), confetti="يبقى", props=[P("2728", w=0, x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f4a8", w="هوا", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2b50", w="النجمة", x=380, y=720, size=230, anim="bob"), P("1f4a8", w="والهوا", x=720, y=740, size=210, anim="bob")], labels=[("والهوا بيهزّه بسهولة", "والهوا", 540, 1180)]),
+    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("والكواكب", "والكواكب"), props=[P("1fa90", w="والكواكب", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("2728", w=0, x=540, y=720, size=250, anim="bob")], labels=[("وتبان ثابتة", "وتبان", 540, 380)]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("كده بقيت فلكية", "يبقى"), confetti="يبقى", props=[P("2b50", w="نجمة", x=820, y=560, size=200, anim="pop")]),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
