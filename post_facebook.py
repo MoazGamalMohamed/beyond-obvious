@@ -136,6 +136,11 @@ def main():
         when = datetime.datetime.fromtimestamp(pub, datetime.timezone.utc)
         if not PUBLISH_NOW and when < now + datetime.timedelta(minutes=20):
             M.log("skip (go-live too soon/past):", key); continue
+        if not PUBLISH_NOW and when > now + datetime.timedelta(days=29):
+            # Facebook refuses schedule times past ~29 days, but only at the "finish" step,
+            # after the whole video was uploaded. Skipping here saves that wasted upload
+            # (each one counts toward the Page's posting rate limit, code 368).
+            M.log("skip (beyond FB's ~29-day scheduling window; a later run will catch it):", key); continue
         hit = already_on_page(it, existing)
         if hit:
             state["posted"][key] = hit
