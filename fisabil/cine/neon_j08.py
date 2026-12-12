@@ -15,6 +15,8 @@ from neon import (stroke, fill, circle, line, glow_blob, text, character, clamp,
                   col, ar_num, xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 from neon_film import W, H, G, CX, cam, cap, big, sky
 from neon_j01 import arrow, ring, tx, wt, phone
+import rig as R
+from rig import figure, point, LEG, EAR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRE = "FS-F9009"; SCRIPT = os.path.join(HERE, "films", "J08_hot_car.md")
@@ -160,13 +162,57 @@ def street(c, t, a=1.0):
         x = 120 + j * 360; b = skia.Path(); b.addRect(skia.Rect.MakeLTRB(x, 380, x + 300, CARY)); stroke(c, b, DIM, 4, 0.5 * a, glow=0.2)
 
 
+SA = 2.5                                      # adult scale next to the cut-away car (car ~0.83 of a person's height)
+def stand(x, s=SA): return (x, CARY - LEG * s)
+
+
+def walkf(x, s, t, k):
+    if k <= 0: return (None, None)
+    ph = t * 7.0
+    return ((x + 22 * s * math.sin(ph), CARY - 10 * s * max(0, math.cos(ph))), (x - 22 * s * math.sin(ph), CARY - 10 * s * max(0, -math.cos(ph))))
+
+
+def bag(c, x, y, s=1.0, a=1.0):
+    b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(x - 46 * s, y - 30 * s, x + 46 * s, y + 34 * s), 10 * s, 10 * s)
+    fill(c, b, (40, 30, 16), a); stroke(c, b, ORANGE, 5, a, glow=0.6)
+    hd = skia.Path(); hd.moveTo(x - 22 * s, y - 30 * s); hd.quadTo(x, y - 66 * s, x + 22 * s, y - 30 * s); stroke(c, hd, ORANGE, 5, a, glow=0.4)
+
+
+def small_car(c, x, t, sc=0.55, blink=0.0):
+    c.save(); c.translate(x, CARY); c.scale(sc, sc); c.translate(0, -G); N.car(c, 0, t, occupant=False); c.restore()
+    if blink > 0:
+        for bx in (x - 300 * sc, x + 300 * sc): glow_blob(c, bx, CARY - 120 * sc, 90 * sc, ORANGE, 0.9 * blink)
+
+
+def driver(c, t, look=1.0, a=1.0, reach=None):
+    """The parent in the driver's seat (inside the cut-away car, in car units); look 1 = ahead, -1 = turned back."""
+    c.save(); c.translate(CARX, CARY); c.scale(CZ, CZ)
+    hip = (55, -96); wheel = (138, -182)
+    figure(c, hip, 0.5, t, a, facing=1, lean=-4 + 6 * (1 - look) / 2, head_tilt=-10 * (1 - look) / 2, head_off=(-6 * (1 - look) / 2, 0),
+           feet=((150, -66), (140, -66)), knee=(1, 1), hands=(wheel, wheel if reach is None else reach), glow=False, gaze=look)
+    c.restore()
+
+
+def cracks(c, x, y, k, a=1.0):
+    for j in range(7):
+        an = j * 0.9 + 0.4; r = 40 + 120 * k * (0.6 + 0.4 * ((j * 0.37) % 1))
+        p = line((x, y), (x + r * 0.5 * math.cos(an + 0.3), y + r * 0.5 * math.sin(an + 0.3)), (x + r * math.cos(an), y + r * math.sin(an)))
+        stroke(c, p, CYAN, 3, a * k, glow=0.6)
+
+
 def shot(c, i, u, d, t):
     def C(s, t0=0.0, t1=None, color=WHITE, px=96, y=112): cap(c, s, u, t0, (d - 0.22) if t1 is None else t1, color, px, y)
     c.save()
-    if i == 0:                                   # the parent walks off, the car stays in the sun
-        cam(c, lerp(1.0, 1.08, seg(u, 0, d)), CX, 560, t=t); street(c, t); sun(c, t, 0.8)
-        c.save(); c.translate(CX - 340, CARY); c.scale(0.55, 0.55); c.translate(0, -G); N.car(c, 0, t, occupant=False); c.restore()
-        k = seg(u, 0.3, d); character(c, lerp(CX + 60, CX + 640, k), CARY, 0.9, t, look=0.6, walk=t * 7 if 0 < k < 1 else 0.0)
+    if i == 0:                                   # parks, locks the car (blinkers), walks off to the shop
+        cam(c, lerp(1.05, 1.15, seg(u, 0, d)), CX, 600, t=t); street(c, t); sun(c, t, 0.8)
+        lock = seg(u, 0.25 * d, 0.45 * d); blink = (abs(math.sin(t * 9)) if 0 < lock < 1 else 0.0)
+        small_car(c, CX - 340, t, 0.55, blink)
+        k = smooth(seg(u, 0.45 * d, d)); x = lerp(CX - 60, CX + 520, k); hip = stand(x, 1.4)
+        fob = (x - 90, hip[1] - 110) if lock < 1 else None
+        figure(c, hip, 1.4, t, facing=1 if lock >= 1 else -1, hands=(None, fob), feet=walkf(x, 1.4, t, 1.0 if 0 < k < 1 else 0.0))
+        if 0 < lock < 1:
+            for j in range(2):
+                ph = (t * 2 + j / 2) % 1.0; stroke(c, circle(fob[0], fob[1], 20 + 40 * ph), CYAN, 4, 1 - ph, glow=0.8)
         tx(c, ar_num(10) + ":" + ar_num(0) + ar_num(0), 260, 300, 90, WHITE, seg(u, 0.6, 0.9), seg(u, 0.6, 1.0), maxw=400)
     elif i == 1:                                 # close on the back window: the child asleep
         cam(c, lerp(2.3, 2.45, seg(u, 0, d)), P(-100, -170)[0], P(-100, -170)[1], t=t); c.drawPaint(skia.Paint(Color=BG)); cutaway(c, t)
@@ -174,9 +220,15 @@ def shot(c, i, u, d, t):
         cam(c, lerp(1.0, 1.04, seg(u, 0, d)), CX, 560, t=t); street(c, t); sun(c, t)
         cutaway(c, t, heat=0.1 * seg(u, 0, d))
         rays_in(c, t, seg(u, 0.3, 0.8))
-    elif i == 3:                                 # ten minutes that can be the last
-        cam(c, lerp(1.1, 1.0, eout(seg(u, 0, 0.8))), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
-        ring(c, CX, 600, 250, 1 - seg(u, 0.2, d), ar_num(10) + " د", RED, 1.0, px=120)
+    elif i == 3:                                 # ten minutes that can be the last: close on him, the heat rising
+        cam(c, lerp(2.2, 2.4, seg(u, 0, d)), P(-110, -170)[0], P(-110, -170)[1], t=t); c.drawPaint(skia.Paint(Color=BG))
+        cutaway(c, t, heat=0.2 + 0.4 * seg(u, 0, d))
+        kx, ky = P(-120, -220)
+        for j in range(4):
+            ph = (t * 0.5 + j / 4) % 1.0; x = kx - 60 + j * 40
+            stroke(c, wavy(x, ky + 40 - 80 * ph, x, ky - 20 - 80 * ph, 6, 2), RED, 3, math.sin(ph * math.pi) * 0.8, glow=1.0)
+        c.restore(); c.save()
+        ring(c, 1660, 760, 130, 1 - seg(u, 0.2, d + 2), ar_num(10) + " د", RED, 1.0, px=70)
     elif i in (4, 5):                            # light goes in through the glass, warms everything
         cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG)); sun(c, t)
         hs = 0.0 if i == 4 else seg(u, 0.2, d)
@@ -205,8 +257,14 @@ def shot(c, i, u, d, t):
         k = seg(u, wt(12, "جوه", 1.6) - 0.2, d - 0.3)
         thermo(c, 1260, 820, 520, lerp(0.45, 0.95, k), "جوه °" + ar_num(round(lerp(35, 55, k))), heat_col(0.3 + 0.7 * k))
     elif i in (13, 14, 15):                      # a cracked window barely helps
-        cam(c, lerp(1.04, 1.1, seg(u, 0, d)), P(-20, -160)[0], 640, t=t); c.drawPaint(skia.Paint(Color=BG))
-        cutaway(c, t, heat=0.55, hot_seats=1.0, gap=1.0)
+        gk = seg(u, 0.3, 0.8) if i == 13 else 1.0
+        cam(c, lerp(1.04, 1.1, seg(u, 0, d)) if i > 13 else 0.9, P(-20, -160)[0] - (0 if i > 13 else 120), 640 - (0 if i > 13 else 60), t=t); c.drawPaint(skia.Paint(Color=BG))
+        if i == 13: stroke(c, line((-200, CARY), (W + 200, CARY)), WHITE, 6, 1.0, glow=0.3)
+        cutaway(c, t, heat=0.55 if i > 13 else 0.3, hot_seats=1.0 if i > 13 else 0.4, gap=gk)
+        if i == 13:                              # the parent pushes the window down a crack
+            wx, wy = P(-120, -262); hip = stand(380)
+            hand = (lerp(wx - 40, wx - 40, gk), lerp(wy - 30, wy - 4, gk))
+            figure(c, hip, SA, t, facing=1, lean=14, hands=(None, hand))
         gx, gy = P(-120, -268)
         for j in range(2):
             ph = (t * 0.8 + j / 2) % 1.0; stroke(c, line((gx - 40 + 50 * j, gy + 10 - 60 * ph), (gx - 10 + 50 * j, gy - 30 - 60 * ph)), CYAN, 4, (1 - ph), glow=0.8)
@@ -233,36 +291,63 @@ def shot(c, i, u, d, t):
                 c.drawCircle(x, 640 + 120 * ph, 9, skia.Paint(AntiAlias=True, Color=col(CYAN, 1 - ph)))
             ph = (t * 0.8) % 1.0; c.drawCircle(1000, 760 + 60 * ph, 6, skia.Paint(AntiAlias=True, Color=col(CYAN, 0.6 * (1 - ph))))
             xmark(c, 1000, 620, 70, seg(u, 0.6, 0.9), 0.9, w=12)
-    elif i == 19:                                # 40 degrees
-        cam(c, lerp(1.1, 1.0, eout(seg(u, 0, 0.8))), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
-        k = seg(u, 0.2, d - 0.4); thermo(c, 760, 900, 620, lerp(0.4, 0.95, k), "", heat_col(0.4 + 0.6 * k))
-        tx(c, "°" + ar_num(round(lerp(37, 40, k))), 1180, 560, 220, heat_col(0.4 + 0.6 * k), 1.0, 1, maxw=600)
+    elif i == 19:                                # body at 40 degrees: the child limp, glowing red
+        cam(c, lerp(2.1, 2.25, seg(u, 0, d)), P(-60, -170)[0], P(-60, -170)[1], t=t); c.drawPaint(skia.Paint(Color=BG))
+        k = seg(u, 0.2, d - 0.4)
+        cutaway(c, t, heat=0.7 + 0.3 * k, hot_seats=1.0)
+        kx, ky = P(-120, -150); glow_blob(c, kx, ky, 140, RED, 0.3 + 0.5 * k * (0.8 + 0.2 * math.sin(t * 6)))
+        c.restore(); c.save()
+        thermo(c, 1500, 900, 560, lerp(0.4, 0.95, k), "", heat_col(0.4 + 0.6 * k))
+        tx(c, "°" + ar_num(round(lerp(37, 40, k))), 1720, 520, 120, heat_col(0.4 + 0.6 * k), 1.0, 1, maxw=400)
     elif i == 20:                                # never, not one minute
         cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); street(c, t)
         cutaway(c, t, heat=0.2)
         xmark(c, CX, 560, 260, seg(u, 0.5, 0.9), 1.0, w=22)
-    elif i in (21, 22):                          # put something you need in the back seat
-        cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); street(c, t)
+    elif i == 21:                                # put your bag in the back seat (the parent reaches in at the rear door)
+        cam(c, lerp(0.95, 1.0, seg(u, 0, d)), CX - 80, 600, t=t); street(c, t)
         cutaway(c, t, kid_on=True)
-        if i == 21:
-            k = smooth(seg(u, 0.6, d - 0.3)); px, py = lerp(P(150, -130)[0], P(-160, -130)[0], k), lerp(P(150, -130)[1], P(-160, -130)[1], k) - 120 * math.sin(k * math.pi)
-            phone(c, px, py, 0.4, t)
-        else:
-            phone(c, P(-160, -130)[0], P(-160, -130)[1], 0.4, t)
-            character(c, CX + 820, CARY, 1.0, t, look=-1.0)
-            check(c, CX + 820, 450, 50, seg(u, 0.6, 1.0))
-    elif i == 23:                                # call 123
-        cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG))
-        phone(c, CX - 300, 600, 1.2, t, ringing=seg(u, 0.4, 0.6))
-        k = seg(u, wt(23, "على", 2.6), wt(23, "على", 2.6) + 0.3); tx(c, ar_num(123), CX + 300, 600, 220, GREEN, k, k, maxw=600)
+        k = smooth(seg(u, 0.5 * d, 0.85 * d)); seat = P(-78, -92)
+        hip = stand(330); start = (330 + 120, hip[1] - 120)
+        hand = (lerp(start[0], seat[0], k), lerp(start[1], seat[1] - 20, k) - 60 * math.sin(math.pi * k))
+        figure(c, hip, SA, t, facing=1, lean=6 + 22 * k, hands=(None, hand))
+        bag(c, hand[0], hand[1] + 26, 1.0)
+    elif i == 22:                                # so you have to look back before you get out
+        cam(c, lerp(1.6, 1.7, seg(u, 0, d)), P(-40, -170)[0], P(-40, -170)[1], t=t); c.drawPaint(skia.Paint(Color=BG))
+        w = wt(22, "تبص", 0.6); lk = seg(u, w, w + 0.3)
+        cutaway(c, t, kid_on=True)
+        sp = P(-78, -112); bag(c, sp[0], sp[1], 0.7)
+        c.save(); c.translate(CARX, CARY); c.scale(CZ, CZ); c.clipPath(N.CAR, True); c.restore()
+        driver(c, t, look=1.0 - 2.0 * lk)
+        if lk >= 1: check(c, P(-110, -250)[0], P(-110, -250)[1], 40, seg(u, w + 0.5, w + 0.9))
+    elif i == 23:                                # a child alone in a locked car? a passer-by calls 123
+        cam(c, lerp(0.95, 1.0, seg(u, 0, d)), CX - 80, 600, t=t); street(c, t); sun(c, t, 0.6)
+        cutaway(c, t, heat=0.5, kid_on=True)
+        k = smooth(seg(u, 0.0, 0.3 * d)); x = lerp(-100, 380, k); hip = stand(x)
+        ph_k = seg(u, 0.45 * d, 0.6 * d); ear = point(hip, SA, 1, 0, *EAR)
+        hand = (lerp(x + 40, ear[0] - 10, ph_k), lerp(hip[1] - 40, ear[1] + 30, ph_k)) if ph_k > 0 else None
+        figure(c, hip, SA, t, facing=1, hands=(None, hand), feet=walkf(x, SA, t, 1.0 if 0 < k < 1 else 0.0), fear=0.3 * seg(u, 0.3 * d, 0.4 * d))
+        if hand:
+            ph_ = skia.Path(); ph_.addRoundRect(skia.Rect.MakeLTRB(hand[0] - 16, hand[1] - 46, hand[0] + 16, hand[1] + 20), 8, 8); fill(c, ph_, (16, 17, 22)); stroke(c, ph_, CYAN, 4, 1.0, glow=0.8)
+        if 0.3 * d < u < 0.45 * d: text(c, "!", x + 40, hip[1] - 640, 110, YEL, 1.0, maxw=100)
+        w = wt(23, "مية", 2.6); kk = seg(u, w, w + 0.3); tx(c, ar_num(123), CX + 200, 330, 130, GREEN, kk, kk, maxw=400)
         tx(c, "٣", 1700, 300, 260, YEL, seg(u, 0, 0.12), seg(u, 0, 0.3), maxw=300)
-    elif i == 24:                                # get them out
-        cam(c, lerp(1.0, 1.05, seg(u, 0, d)), CX, 560, t=t); street(c, t)
-        k = smooth(seg(u, 0.3, d - 0.3))
-        c.save(); c.translate(CX - 420, CARY); c.scale(0.55, 0.55); c.translate(0, -G); N.car(c, 0, t, occupant=False); c.restore()
-        character(c, CX + 140, CARY, 1.1, t, look=-0.6)
-        kid(c, lerp(CX - 420, CX + 360, k), lerp(CARY - 140, CARY, k) - 60 * math.sin(k * math.pi), 0.8, t, 1.0, sleep=k < 0.9)
-        check(c, CX + 640, 420, 50, seg(u, d - 0.8, d - 0.4))
+    elif i == 24:                                # bad state: break the window, lift the child out
+        cam(c, lerp(0.95, 1.0, seg(u, 0, d)), CX - 80, 600, t=t); street(c, t)
+        hit = seg(u, 0.25 * d, 0.32 * d); lift = smooth(seg(u, 0.45 * d, 0.85 * d))
+        cutaway(c, t, heat=0.5, kid_on=lift <= 0)
+        wn = P(-120, -235)
+        if hit < 1:
+            wind = smooth(seg(u, 0.0, 0.25 * d)); hand = (lerp(470, wn[0] - 70, ein(hit)) if hit > 0 else 470, lerp(560 - 120 * wind, wn[1], ein(hit)) if hit > 0 else 560 - 120 * wind)
+        else:
+            kp = P(-120, -150); chest = (440 + 110, stand(380)[1] - 150)
+            hand = (lerp(kp[0], chest[0], lift), lerp(kp[1], chest[1], lift))
+        if hit > 0: cracks(c, wn[0], wn[1], hit, 1.0 - seg(u, 0.35 * d, 0.42 * d) * 0.6)
+        if hit >= 1 and u < 0.42 * d: R.figure  # glass gone below
+        hip = stand(380)
+        figure(c, hip, SA, t, facing=1, lean=10 + 10 * hit * (1 - lift), hands=(hand if lift > 0 else None, hand), fist=(False, hit < 1))
+        if lift > 0:
+            kid(c, hand[0] + 10, hand[1] + 40, 1.25, t, 1.0, sleep=lift < 0.9)
+        check(c, 1300, 420, 50, seg(u, d - 0.8, d - 0.4))
     elif i == 25:                                # recap: light in, heat trapped
         cam(c, lerp(1.0, 1.04, seg(u, 0, d)), CX, 560, t=t); c.drawPaint(skia.Paint(Color=BG)); sun(c, t)
         cutaway(c, t, heat=0.6, hot_seats=1.0, kid_on=False); rays_in(c, t, 1.0); ir_trapped(c, t, 1.0)

@@ -46,7 +46,7 @@ def _limb(c, p0, p1, p2, w, color, a, outline=True):
 
 def figure(c, hip, s=1.0, t=0.0, a=1.0, facing=1, lean=0.0, head_tilt=0.0, hands=(None, None), feet=(None, None),
            fear=0.0, eyes=1.0, fist=(False, False), glow=True, red=0.0, tremble=None, bend=(1, 1), knee=(-1, -1),
-           head_off=(0.0, 0.0), parts="all", arm_len=46):
+           head_off=(0.0, 0.0), parts="all", arm_len=46, gaze=None):
     """Draw an adult. hands/feet = screen targets or None (hang / stand). hands[0] is the far arm, hands[1] the near one.
     red = 0..1 red glow on the face (choking). eyes = 1 open .. 0 closed.
     parts: "all", "back" (everything except the near arm) or "front" (the near arm only) - to wrap an arm round
@@ -102,7 +102,8 @@ def figure(c, hip, s=1.0, t=0.0, a=1.0, facing=1, lean=0.0, head_tilt=0.0, hands
     c.drawCircle(0, 0, hr, skia.Paint(AntiAlias=True, Color=col(hc, a)))
     er = (5.6 + 2.4 * fear) * s; bl = max(0.12, eyes) if ((t * 0.9) % 3.4) > 0.11 else 0.12
     for off in (-15 * s, 15 * s):
-        ex = off * (1 - 0.45 * abs(f)) + f * 14 * s; ey = 3 * s
+        g = f if gaze is None else gaze
+        ex = off * (1 - 0.45 * abs(g)) + g * 14 * s; ey = 3 * s
         c.drawOval(skia.Rect.MakeLTRB(ex - er, ey - er * bl, ex + er, ey + er * bl), skia.Paint(AntiAlias=True, Color=skia.Color(24, 26, 32, int(255 * a))))
     c.restore(); c.restore()
     # ---- near arm (in front)
