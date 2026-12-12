@@ -1100,7 +1100,7 @@ AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب",
 
 # Spoken-only alternate spellings, tried automatically when a word keeps failing the listener in both its
 # diacritized and bare forms (captions never change). Grown once per stubborn word -> every future script inherits it.
-ALTS = {"وقعت": ["وِءَعَت"], "تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
+ALTS = {"وقعت": ["وِءَعِت", "وِءَعَت"], "تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
         "فاراداي": ["فَارَادَيْ", "فَرَدَاي", "فارادي"], "حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"], "هي": ["هِيْيَ"], "وهي": ["وِهِيْيَ"], "هو": ["هُوْوَ"], "وهو": ["وِهُوْوَ"], "لفت": ["لَفْفِت"], "الذرات": ["الزَّرَّات"],   # shadda the voice drops: doubled letter (Dec 8)
     "آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
     "هتضلم": ["هَتِيضْلَم", "هَتْ اِضْلَم"],   # the voice backs the kasra next to ض into a damma; a long/forced i holds it
@@ -1108,7 +1108,7 @@ ALTS = {"وقعت": ["وِءَعَت"], "تموتك": ["تِمَوْوِتَك"]
     # water: fed WITH tashkeel the voice says a light meem (moaz, Dec 7; every December take measured light by
     # eg_emph, 0.89-1.13 x plain a). The plain Egyptian spelling brings out the native heavy meem (Dec 7 test:
     # Mohammed 0.59-0.81, Mariam 0.65-0.70). The vowel check still makes sure it is mayya, never miyya (hundred).
-    "مَيَّة": ["مية", "ميه", "مَيْيَة"], "المَيَّة": ["المَيَّا", "المية", "الميه", "المَيْيَة"],
+    "مَيَّة": ["مية", "ميه", "مَيْيَة"], "المَيَّة": ["الما يَّه", "المَيَّا", "المية", "الميه", "المَيْيَة"],
     # moaz: سانتي / تخسري with a ص-like s. Fed «صَانْتِي» the voice says ṣunti (rounded): short-a spellings to try
     "سانتي": ["صَنْتِي", "صَنْتِى"], "تخسري": ["تِخْصْرِي", "تخصري"],
     # بتتاوب (moaz's line, B05): the voice drops the long aa (bitit-wib); a written long aa / split tt
