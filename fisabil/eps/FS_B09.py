@@ -9,7 +9,7 @@ EP = dict(code="FS-B09", kind="ليه", title="ليه وشك بيحمر لما �
           hook="ليه وشك بيحمر؟", music=_m, credit=_c, lines=lines(
     ("E", "ليه وشي بيحمر كده… لما حد يمدحني؟"),
     ("P", "ده الأدرينالين… بيخلّي دمك يجري في وشك."),
-    ("E", "طب اشمعنى وشي؟!"),
+    ("E", "طب اشمعنا وشي؟!"),   # Dec 13: final ى read as ي by the letter check; Egyptian spelling with ا
     ("P", "الأدرينالين بيفتح سكة الدم في وشك… وفي باقي جسمك العكس."),
     ("P", "والغريبة إن الإنسان هو الكائن الوحيد اللي بيحمر من الكسوف."),
     ("E", "القطة اللي كسرت الكوباية… مش مكسوفة خالص؟!"),
@@ -23,7 +23,7 @@ BEATS = [
          props=[P("1f633", w="بيحمر", x=820, y=560, size=220, anim="pulse")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f633", w="وشك", x=420, y=680, size=300, anim="pulse"),
          P("2764_fe0f", w="دمك", x=780, y=640, size=200, anim="pulse")], labels=[("أدرينالين", "الأدرينالين", 540, 360)]),
-    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("اشمعنى وشي؟", "اشمعنى"),
+    dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("اشمعنا وشي؟", "اشمعنا"),
          props=[P("1f914", w=0, x=820, y=560, size=200, anim="bob")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f633", w="وشك", x=360, y=660, size=260, anim="pulse"),
          P("1f9cd", w="باقي", x=760, y=700, size=260, anim="pop")],
