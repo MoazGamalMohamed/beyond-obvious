@@ -19,10 +19,14 @@ jobs:
         run: |
           [ -n "$MODAL_TOKEN_ID" ] && echo "MODAL_TOKEN_ID set" || echo "MODAL_TOKEN_ID MISSING"
           [ -n "$MODAL_TOKEN_SECRET" ] && echo "MODAL_TOKEN_SECRET set" || echo "MODAL_TOKEN_SECRET MISSING"
+          # shape only (never the value): Modal ids start ak-, secrets as-
+          for v in MODAL_TOKEN_ID MODAL_TOKEN_SECRET; do x="${!v}"; t="$(printf %s "$x" | tr -d '[:space:]')"; echo "$v: starts ${t:0:3} length ${#t} (raw ${#x}, whitespace $(( ${#x} - ${#t} )))"; done
       - name: Run a tiny GPU function on Modal
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           pip install -q modal
+          export MODAL_TOKEN_ID="$(printf %s "$MODAL_TOKEN_ID" | tr -d '[:space:]')" MODAL_TOKEN_SECRET="$(printf %s "$MODAL_TOKEN_SECRET" | tr -d '[:space:]')"
+          case "$MODAL_TOKEN_ID" in as-*) t="$MODAL_TOKEN_ID"; MODAL_TOKEN_ID="$MODAL_TOKEN_SECRET"; MODAL_TOKEN_SECRET="$t"; echo "the two secrets were swapped: using them the right way round";; esac
           modal run modal_assets/modal_probe.py
