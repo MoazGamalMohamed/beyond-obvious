@@ -1,0 +1,85 @@
+name: Fi Sabil - move the private voice bundle into a PRIVATE Kaggle dataset
+
+# Fi Sabil (FS) ONLY. The retrained voice (LoRA adapters r1..r5) and moaz's line clips are private: they never go in
+# this repo or any artifact. This job is the only way they reach his private Kaggle dataset, with a key handshake:
+#   1. the runner makes a one-time RSA key pair and publishes ONLY the public key (artifact "fs-pubkey");
+#   2. the bundle is AES-256 encrypted elsewhere with a random key (_xfer/bundle.part*, unreadable without it); that
+#      key is then encrypted to this public key and pushed as _xfer/key.enc (moaz chose this route, Dec 13);
+#   3. the runner decrypts with its private key (which never leaves the runner), uploads the plain bundle as a
+#      private Kaggle dataset <user>/fisabil-voice-private, and wipes everything. _xfer/ is removed from the branch after.
+# Requires repo secrets KAGGLE_API_TOKEN (+ KAGGLE_USERNAME) or KAGGLE_USERNAME + KAGGLE_KEY.
+
+on:
+  push:
+    branches: ["claude/project-thread-xrdc6n"]
+    paths: ["fisabil/private_ds.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/private_ds.json
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - name: One-time key pair
+        run: |
+          mkdir -p "$RUNNER_TEMP/k" && cd "$RUNNER_TEMP/k"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out priv.pem 2>/dev/null
+          openssl pkey -in priv.pem -pubout -out pub.pem
+          mkdir -p "$RUNNER_TEMP/pub" && cp pub.pem "$RUNNER_TEMP/pub/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fs-pubkey
+          path: ${{ runner.temp }}/pub/pub.pem
+          retention-days: 1
+      - name: Wait for the encrypted key (_xfer/key.enc on this branch)
+        run: |
+          for i in $(seq 1 100); do
+            git fetch -q origin "$GITHUB_REF_NAME" && git show "FETCH_HEAD:_xfer/key.enc" > /dev/null 2>&1 && { echo ready; exit 0; }
+            sleep 30
+          done
+          echo "no key arrived"; exit 1
+      - name: Decrypt
+        run: |
+          set -e
+          W="$GITHUB_WORKSPACE"; cd "$RUNNER_TEMP/k"; mkdir -p "$RUNNER_TEMP/ds"
+          git -C "$W" show FETCH_HEAD:_xfer/key.enc > key.enc
+          git -C "$W" show FETCH_HEAD:_xfer/plain.sha256 > plain.sha256
+          openssl pkeyutl -decrypt -inkey priv.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out key.bin
+          for f in $(git -C "$W" ls-tree --name-only FETCH_HEAD _xfer/ | grep bundle.part | sort); do
+            git -C "$W" show "FETCH_HEAD:$f"
+          done | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin > "$RUNNER_TEMP/ds/fs_private.tar"
+          echo "$(cat plain.sha256)  $RUNNER_TEMP/ds/fs_private.tar" | sha256sum -c -
+          rm -f key.bin key.enc priv.pem
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kaggle six
+      - name: Upload as a PRIVATE Kaggle dataset
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          set -e
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          cd "$RUNNER_TEMP/ds"
+          printf '{"title":"fisabil voice private","id":"%s/fisabil-voice-private","licenses":[{"name":"other"}],"isPrivate":true}' "$KAGGLE_USERNAME" > dataset-metadata.json
+          if kaggle datasets status "$KAGGLE_USERNAME/fisabil-voice-private" 2>&1 | grep -qi ready; then
+            kaggle datasets version -p . -m "voice bundle"
+          else
+            kaggle datasets create -p .
+          fi
+          for i in $(seq 1 60); do
+            s=$(kaggle datasets status "$KAGGLE_USERNAME/fisabil-voice-private" 2>&1 || true); echo "$s"
+            echo "$s" | grep -qi ready && break; sleep 20
+          done
+          rm -rf "$RUNNER_TEMP/ds" ~/.kaggle

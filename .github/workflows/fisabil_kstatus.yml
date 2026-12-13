@@ -34,6 +34,12 @@ jobs:
           for w in dec jan; do for i in 1 2 3 4; do kaggle kernels status "$KAGGLE_USERNAME/fs-voice-$w-$i" 2>/dev/null || true; done; done
           kaggle datasets status "$KAGGLE_USERNAME/fisabil-voice-src" || true
           kaggle kernels list --mine --page-size 10 || true
+          for k in $(python -c "import json;print(' '.join(json.load(open('fisabil/kstatus.json')).get('kernels',[])))"); do
+            echo "== $k"; kaggle kernels status "$KAGGLE_USERNAME/$k" || true
+          done
+          LK=$(python -c "import json;print(json.load(open('fisabil/kstatus.json')).get('log_kernel',''))")
+          if [ -n "$LK" ]; then mkdir -p lk && kaggle kernels output "$KAGGLE_USERNAME/$LK" -p lk || true
+            for f in lk/*.log lk/*.json; do [ -f "$f" ] && { echo "==== $f"; tail -c 8000 "$f"; echo; }; done || true; fi
           [ "$(python -c "import json;print(json.load(open('fisabil/kstatus.json')).get('log',False))" 2>/dev/null)" = "True" ] || exit 0
           mkdir -p out && kaggle kernels output "$K" -p out || true
           ls -la out || true

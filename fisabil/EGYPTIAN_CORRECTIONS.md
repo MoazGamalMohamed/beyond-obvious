@@ -18,7 +18,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-05 | Harakat stripped by the voice: VoiceTut ignored all incoming tashkeel | the voice is fed our own vocalized string (normalize=False) | `fisabil_tts.build_input` |
 | 2026-12-05 | نَفَس said نَفْس; تِضلم said تُضلم; مُستعمل said مِستعمل; لَفِّت said لفّات | moaz's vocalizations locked in the lexicon; every vowel of every take is checked by ear (phoneme model) | `eg_lexicon (source moaz) + eg_vowels.check_line` |
 | 2026-12-05 | Blanket MSA-to-Egyptian letter swaps (ق→ء, ذ→ز on every word) made new errors | removed; only per-word spellings, ق kept where moaz said so (مستقيم, عميق) | `eg_lexicon, eg_vowels.QFREE` |
-| 2026-12-05 | آخرك said ʕal-oxrak (dropped / wrong vowel on an ordinary word) | every vowel of every word is strict: dropped, extra or unclear = new take | `FS_STRICT=all, eg_vowels` |
+| 2026-12-05 | آخرك said ʕal-oxrak (dropped / wrong vowel on an ordinary word) | every vowel of every word is strict: dropped, extra or unclear = new take (Dec 12: on the words moaz corrected and the minimal pairs; on other words it ranks the takes, see the Dec 12 entry) | `fisabil_tts.strict_set, eg_vowels` |
 | 2026-12-05 | Pauses inside a sentence (after بعد, inside لسه في السكة) | mid-phrase silences cut; the shipped audio is audited for gaps | `fs_prosody.tighten, fs_pause_audit` |
 | 2026-12-06 | Words the voice cannot say in any spelling (هتضلم, عيّط, اتاوب, لحد...) | slip statistics from every take; check warns before voicing; line reworded | `fs_slips, fs_make check` |
 | 2026-12-06 | مية read as hundred instead of water (and the reverse); ولا read as walla 'or' | مية/المية must carry tashkeel (AMBIG); never write ولا for 'not even' | `eg_lexicon.AMBIG, fs_make check` |
@@ -85,15 +85,59 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-09 | film chunk F0104 L6 (لِلنُّصّ: I->U / extra U) and L8 (القُدَام: MSA q every take) failed every take | reworded: «ولقوا إن الرمل المبلول… بيقلل الشد النص تقريبًا!», «بالظبط… والمصريين زمان رسموا ده بنَفْسُهم.» (his words) | `films/FS_F01 (c4)` |
 | 2026-12-09 | film chunk F0108 L1 («ناس» glued to «زيي» and unheard; بمَيَّة light in 2 of 3 takes) | reworded: «لأ… كانوا ناس زيي وزيك، بمَيَّة ورمل وحبال وعقل.» (a word before ناس so it stands alone; his words) | `films/FS_F01 (end)` |
 | 2026-12-09 | B27 L1 again («ارفع الكبير»: il- dropped after ع every take; والصغير heavy/vowels) | reworded: «ارفع ده… سهل. وده… سهل.» (the thumb and the little finger pop up on «ده» / «وده»; his words) | `eps/FS_B27` |
+| 2026-12-09 | F0108 end L1 («بمَيَّة… وعقل»: MSA q in وعقل, dropped A in بمية (97% slip), I->A in وحبال; each take broke a different word) | reworded: «لأ… كانوا ناس زيي وزيك… استخدموا مَيَّة ورمل وحبال.» (his words; the brain stays in the next line's «صبر») | `films/FS_F01 (end)` |
+| 2026-12-09 | F0200 cold L3 («بيغسل نَفْسُه؟! بمَيَّة وصابون؟»: extra vowel in بيغسل after tightening; بمية fails 97% of takes) | reworded: «بيغسل نَفْسُه؟! مَيَّة وصابون؟» (drops the slip-prone بمية; his words) | `films/FS_F02 (cold)` |
+| 2026-12-09 | F0103 c3 L12 («وبكره نوصل عند الهرم… ونبات هناك.»: each take broke a different word: وبكره U->A, نوصل light ص, هناك A->I) | reworded: «وبكره نوصل الهرم.» (his words, fewer risky ones) | `films/FS_F01 (c3)` |
+| 2026-12-09 | F0103 c3 L13 («ووقت الفيضان… المَيَّة كانت بتوصل لقنوات قريبة من الهرم.»: MSA q in وقت, لقنوات, قريبة every take) | reworded: «وفي الفيضان… النيل كان بيوصل جنب الهرم.» (no ق; his words) | `films/FS_F01 (c3)` |
+| 2026-12-09 | F0204 c4 L8 (16 words; فضلوا vowel wrong in every take, plus رياضة / من / صاحيين) | reworded: «وفي تجربة… اللي ناموا لقوا حل لغز رياضة… أكتر من ضعف اللي كانوا صاحيين.» (no فضلوا, a breath mid-line; his words) | `films/FS_F02 (c4)` |
+| 2026-12-09 | F0104 c4 L6 («ولقوا إن الرمل المبلول… بيقلل الشد…»: ولقوا broke in every take (MSA q / dropped vowels), بيقلل MSA q) | reworded: «طلع إن الرمل المبلول… بيخلي الشد النص تقريبًا!» (no ق; his words) | `films/FS_F01 (c4)` |
+| 2026-12-09 | F0104 c4 L8 («والمصريين زمان…»: heavy ص not heard in every take) | reworded: «بالظبط… وده كان مرسوم من زمان.» (leads into the 4,000-year-old tomb painting; his words) | `films/FS_F01 (c4)` |
+| 2026-12-09 | F0301 c1 L0 (13 words; il- of الحوض dropped after في, extra vowel in تلف) | reworded: «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!» (states the myth in his words) | `films/FS_F03 (c1)` |
+| 2026-12-09 | moaz: B38 (Jan 13) «وشكلها متخضة» is wrong, the word is مخضوضة (he also said مخضوضة in his reading) | B38 L0 + its sticker now «مخضوضة»; LEX مخضوضة = مَخْضُوضَة (source moaz; natives write مَخْضُوض) | `eps/FS_B38.py, eg_lexicon.LEX` |
+| 2026-12-09 | moaz: «بتنقذ» said with a hamza (bitin'iz); it must keep ق (his reading: bitinqiz, binqiz, binqizni) | eg_vowels.QREQ: ق must be heard as q in بتنقذ/بينقذ/بينقذني/ينقذك (glottal or dropped = error); no hamza spellings for them (fisabil_tts.alts); LEX spoken ذ->ز as he says it, source moaz. Re-voiced B38 L2, A39 L5, B25 L5 | `eg_vowels.QREQ, fisabil_tts.alts, eg_lexicon.LEX` |
+| 2026-12-09 | moaz: a THIRD voice still heard (Titan short A38 and maybe others): the voice model slides into the timbre of one of its OTHER built-in speakers for a phrase (A02 «ست شهور ليل» = Hassan, A10 «بلية صغيرة» = Ali) | eg_voicelock: Mohammed and Mariam are LOCKED before voicing (fixed reference clips + identity profile); every stretch of every take must be identified as its own speaker among all 20 voices the model knows, on every take and on the shipped audio; no pitch reshaping after the take (identity-safe flow) | `eg_voicelock.py, fisabil_tts.full_check, fs_words` |
+| 2026-12-09 | film chunks failing after 3 voicing rounds: F0300 L1 (مصدقاها unclear), L5 (يلا unheard + drift); F0302 L0 (بيتجنن dropped i), L5 (قماشة/زرقا MSA q); F0101 L3/L4 (قد MSA q, المتوسط), L12 (عجلة dropped a); F0106 L5 (عضم/علاج dropped vowels) | reworded with words from moaz's film reading: «ناس كتير مصدقة الكلام ده… وهو غلط.», «بس لو طلعت أنا غلطانة في كله… متقولش لحد!», «طب والتور؟ بيهجم على اللون الأحمر!», «جربوا يحركوا قماشة لونها تاني… هجم عليهم بنَفْس الطريقة.», «والحجر الواحد وزنه تقريبًا… زي عربيتين.», «والأرض اللي تحته… زي سبع ملاعب كورة تقريبًا.», «من غير ونش… ولا حتى عربية.», «وكتير… وكان فيه علاج للعمال.» | `films/FS_F01 (c1, c6), films/FS_F03 (cold, c2)` |
+| 2026-12-09 | F0208 end L3 failed 3 rounds: تصحي vowel unclear (I->O/U), شغال shadda not held (0.26 vs moaz 1.05) | reworded with words from moaz's reading: «وبكره الصبح… افتكري إن جسمِك كان بيشتغل طول الليل عشانِك.» | `films/FS_F02 (end)` |
+| 2026-12-09 | A08 L4 failed 3 voice-lock rounds, a different word each time (بقى MSA q, a third-voice window, مننا/المصيبة) | dropped بقى (words from moaz's reading): «الأرض أتقل مننا بكتير أوي… بس المصيبة بعد النطة.» | `eps/FS_A08` |
+| 2026-12-09 | A28 L2 «حلو أوي!» slid into a male voice (Ramy/Hassan) in every take for 3 rounds (voice lock) | reworded with words from moaz's reading: «يا سلام! هصوره على طول.» | `eps/FS_A28` |
+| 2026-12-09 | Mariam lines that OPEN on a short exclamation («يا سلام!», «طب…», «خلاص…») slid into a male speaker in the first second (A28 L2, A51 L3, B40 L3/L5, Titan «خلاص»); other lines failed 3 rounds on one word (A23 جاذبية soft ج, A39 بينقذ/التلج, B46 يقدم MSA q, A31 أكبر, B41 عسل/المطبخ) | reworded with words from moaz's reading: A28 «أنا هصوره على طول!», A51 «يعني هقرا الكتاب من البيت اللي جنبنا؟!», B40 «والطماطم؟ ليه طعمها أحلى في الطيارة؟» + «يبقى هاخد طماطم في الشنطة!», B41 «يعني العسل ده… عمره ما بيبوظ؟», A23 «مفيش حاجة بتكبس على ضهرهم…», A39 «يعني التلج… هو اللي بيحمي السمك؟!», B46 «أيوه… وكل سنة، ريحته بتحلى أكتر!», A31 «حشرة أطول من الحمامة؟!». Rule for new scripts: don't open a Mariam line on a one-word exclamation. | `eps/FS_A28 A51 B40 B41 A23 A39 B46 A31` |
+| 2026-12-09 | F0101 c1 L12 «ولا حتى عربية.»: عربية dropped a in every take for 3 rounds | reworded with words from moaz's reading: «من غير ونش… بالحبال بس.» (rope picture) | `films/FS_F01 (c1)` |
+| 2026-12-09 | second-round failures: A28 L2 still slid to a male voice (Ramy) with «يا سلام!» and «أنا هصوره على طول!»; A23 بتكبس extra vowel; A41 L4 (5.4 s) failed on a different word each round (هيبقى/تقيل MSA q, الرمل, عربية); A42 النهارده dropped a, بزهق heard with q | A28 «ده أحلى من القمر بكتير!», A23 «مفيش وزن على ضهرهم… فالفقرات بتتمدد.», A41 «اسحبي رجلِك بالراحة… لو شديتي بسرعة، الرمل بيشد أكتر!», A42 «بقت بعيدة أوي… أي رسالة نبعتها، بتوصل بعد يوم كامل!» + «يوم كامل؟! ده عايز صبر!» (all words from moaz's reading) | `eps/FS_A28 A23 A41 A42` |
+| 2026-12-09 | third-round failures, a different word each round on long lines (A23 فالفقرات/ضهرهم, A41 بيشد/بسرعة, A39 لفوق MSA q, A53 هتتزحلق/كل, A56 أبرد every take, A42 L3 male-voice drift, F0201 حلقات/قبل MSA q) | shorter lines, words from moaz's reading: A23 «ضهرهم بيطول… عشان مفيش وزن عليه.», A41 «اسحبي رجلِك بالراحة خالص!», A42 «ده أنا مش بعرف أستنى!», A39 «البحيرات كانت هتتجمد كلها… والسمك هيتحبس في التلج!», A53 «مش هتعرف تمشي خالص!», A56 «الفضا برد أوي… بس فيه مكان على الأرض برد أكتر منه!», F0201 «زي المسلسل؟» + «عشان كده بحلم أحلى أحلام الصبح!». Rule: a line that fails 3 rounds on DIFFERENT words is too long; cut it rather than swap one word. | `eps/FS_A23 A41 A42 A39 A53 A56, films/FS_F02 (c1)` |
+| 2026-12-09 | film 1 chunks failing 3 rounds on long lines: F0104 c4 L4 (قدها/بيبقى MSA q, a male-voice window), F0106 c6 L5 (علاج dropped i), c6 L11 (فييجوا soft ج, المَيَّة light) | shorter, words from moaz's reading: «لأ… شوية مَيَّة بس بتمسك الرمل في بعضه.», «وكتير… وكان فيه دكتور للعمال.», «وفي الفيضان… كانوا شغالين في الهرم.» | `films/FS_F01 (c4, c6)` |
+| 2026-12-10 | «وهي بتطول» (A04) came out «بطول»: the t before ط dropped. The phoneme listener writes one t for ت+ط, so a dropped t looks like a heard one, and the shadda timing only measured written shaddas | eg_timing.clusters: a sukun pair of the same consonant (بِتْطُول, هَتْطُول, وِتْطُول) must be held as one long closure (>= 1.6 x the line's mean phone; moaz's reading 2.1-3.1, the take he heard 1.25); held-t spellings بِتِّطُول / بِتِطُول offered to the voice. Same measure flagged A07 «هتطول» (0.99) and «وتطول», B51 «بتطول» (1.52): re-voiced | `eg_timing.clusters, fisabil_tts.full_check, eg_lexicon.ALTS; and the listener must WRITE the t: fisabil_tts.unheard fails a ت+ط word that Whisper hears without it («بطول», «هطول», «بالطول»; it writes the t on all of moaz's readings except his own merged «هتطير»). Same rule caught A33 L0 «تطلع» heard «اطلع»` |
+| 2026-12-10 | «وعدّيتني» (B05) said with a doubled d and a long ii; moaz says «وعدتني» (wʕadetni: 'you passed it to me', the contagious Form I like مُعْدِي, no shadda, short e). His reading measured short on both (d 0.43, ii 0.43), but length from his reading is too noisy to gate (forced alignment) | script and sticker «وعدتني», LEX وِعَدِتْنِي (source moaz) | `eps/FS_B05.py, eg_lexicon.LEX` |
+| 2026-12-10 | A07 L1 «هتطول»: in 3 rounds the voice either dropped the t («هطول») or put a vowel in the t+ط pair | line reworded from moaz's own words: «قبل ما تدخل… جسمك بيطول زي المكرونة.» (بيطول has no t+ط pair) | `eps/FS_A07.py` |
+| 2026-12-10 | F01 c2: «طب ده سهل… قطعوه وزقوه شوية!» (وزقوه with MSA q in 3 rounds) and «ولحد النهارده في أسوان… مسلة ناقصة لسه نايمة في المحجر.» (failed on a different word each round: too long) | shorter, words from moaz's reading: «ده سهل… قطعوه وجابوه!», «وفي أسوان… لسه فيه مسلة نايمة في المحجر.» | `films/FS_F01 (c2)` |
+| 2026-12-10 | F02 c2 L4/L10/L12 failed on a different word each round (too long: متصحيش light, أغلبهم, الإصلاح) | shorter, words from moaz's reading: «وكليتِك بتقلل البول بالليل… عشان متصحيش.», «العيال بيكبروا وهما نايمين… والكبار بيصلحوا عضلاتهم.», «لأ… بس لو منمتيش كويس، ده كله مش هيكمل.» | `films/FS_F02 (c2)` |
+| 2026-12-10 | A04 L5 «وهي بتطول» (moaz: said «بطول»): with the t+ط checks on, the voice could not hold the t reliably (A07 «هتطول» failed 3 rounds the same way); A04 airs the same day | line shortened to moaz's own words: «بنَفْس سرعة ضوافرك!» (the next line «طب القمر بيهرب من ضوافري؟!» carries it) | `eps/FS_A04.py` |
+| 2026-12-10 | F03 c1 L0 «أول واحدة سهلة: السمكة الدهبي بتنسى على طول!»: على dropped its a, and Mariam slid into Ramy on the opening word | «السمكة الدهبي بتنسى بسرعة… صح؟» (moaz's words, no opening exclamation) | `films/FS_F03 (c1)` |
+| 2026-12-10 | A07 L2 «… أكتر من راسك بكتير… وتطول وتطول!»: راسك lost its a / -ak in 3 rounds; وتطول has the t+ط pair | shorter, moaz's words: «الجاذبية بتشد رجليك أكتر من الراس بكتير!» (L1 already says the body stretches) | `eps/FS_A07.py` |
+| 2026-12-10 | F01 c2 «يا سلام! أمال راح فين؟» (Mariam): extra vowel in سلام on the shipped audio, 3 rounds | «أمال الحجر ده راح فين؟» (no opening exclamation; moaz's words) | `films/FS_F01 (c2)` |
+| 2026-12-10 | F02 c2/c5/c6/c7 and F03 c0/c3/c4/c5: lines that failed 3 rounds (العيال, عينِك, المنطق, قادرة, مبنامش, مصدقة, الأخطبوط/عيلة ملوك, خريطة اللسان, براعم تذوق, مَيَّة in construct/long lines) | shortened with moaz's words (17 lines); construct «ربع مَيَّة جسمه» -> «ربع المَيَّة اللي في جسمه» | `films/FS_F02, films/FS_F03` |
+| 2026-12-10 | F01 c2 «ده سهل…» (Mariam slid into Ramy on the opening) and «أمال» (U->A); F02 «العيال» (I->A), «مش هيكمل» (extra vowel), «بيعمل»/«تنضيف» (dropped vowel); F03 c6 Mariam lines opening on «طب» | «يعني قطعوه من جنبه وخلاص!», «والحجر ده راح فين؟», «وفي الوقت ده… الجسم بيكبر!», «مفيش ده كله», «يعني ده كل ليلة؟!», «سور الصين بيبان من القمر… دي أكيدة!», «ومن الفضاء القريب؟» | `films/FS_F01, films/FS_F02, films/FS_F03` |
+| 2026-12-10 | film pictures timed to a word that a reword removed (7 props/labels in F02/F03) fell back to the line start, out of sync with the voice | fs_film.anchor_problems: the render refuses any anchor word not in its line | `films/fs_film.py lint` |
+| 2026-12-10 | F02 c5 «بتتحرك بسرعة» (I->A, I->U); F03 «أحمر فاتح… واللي» (dead air after …), «فبيبقى أزرق» (MSA q), «بأربعين»/«خريطة» light, «وحطي» (I->U), «كل المَيَّة اللي فيه» light, «يلاقي» (MSA q), «بترجع شوية» (dropped vowels): 3 rounds each | «عينِك بتلف بسرعة…», comma for …, «…بدل الحديد.», «وبعدها حد فهمها غلط… ورسمها خريطة.», «…وبعدين حطي سكر.», «جسمه بيحافظ على كل نقطة.», «ولما يشرب… يشرب…», «بتاخد المَيَّة من نَفَسه» | `films/FS_F02 (c5), films/FS_F03 (c3-c5)` |
+| 2026-12-10 | F03 c6: الصين/القمر/القريب/السور lost the article or took MSA q in 3 rounds; c5 «بتاخد المَيَّة» light | «سور الصين بيبان من القمر!», «ومن الفضاء؟», «هو طويل أوي…», «بتاخد مَيَّة من نَفَسه» (bare مَيَّة passes) | `films/FS_F03 (c5, c6)` |
+| 2026-12-10 | F03 c4 L3 failed on different words each round (بأربعين, خريطة, then وبعدها, غلط) | shortened to «حد فهمها غلط… ورسمها خريطة.» | `films/FS_F03 (c4)` |
+| 2026-12-10 | F03 c4 L3 still failed (ورسمها dropped a); c7: «بس…حتة» extra vowel, «عالم قديم… قال» MSA q, Mariam «صاحي؟! ده أنا…» slid into Ramy on the one-word opening | «وبعدين حد فهمها غلط.», «أي حتة صغيرة تتأذي… بتأثر على الكلام، أو الحركة، أو النظر.», «والخرافة دي جت من كلام… محدش فهمه صح.», «ده أنا بخاف من الحقنة!» | `films/FS_F03 (c4, c7)` |
+| 2026-12-10 | F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held | comma for …; «وأول رائد فضاء صيني… ملقاش السور.» | `films/FS_F03 (c5, c6)` |
+| 2026-12-12 | moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image) | FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every word; the listeners run on the GPU and the CPU hears each kept take again | `fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py` |
 
-## moaz's own corrections (25 words, never overridden)
+## moaz's own corrections (39 words, never overridden)
 
 | Word | Say it | Note |
 |---|---|---|
 | آخرك | آخْرَك | your limit, على آخرك = ʕala ʔaaxrak: the آ is a clear long FATHA (aa), never ʔuxrak/ʔoxrak (moaz r7) |
 | أربعمية | رُبْعُمِيَّة |  |
+| الباليه | البَالِيه |  |
+| الكوتش | الكَوِتْش | tyre: moaz Dec 12, he says kawitsh with a SHORT a (his Dec 12 recording), never kaawitsh / kuutsh |
 | النَّفَس | النَّفَس | the breath |
+| باليه | بَالِيه |  |
+| بتنقذ | بِتِنْقِز |  |
 | بيخبط | بِيِخْبَط |  |
+| بينقذ | بِيِنْقِز |  |
+| بينقذني | بِيِنْقِزْنِي |  |
 | بِتِعْدِي | بِتِعْدِي | is contagious (f.) |
 | بِيِعْدِي | بِيِعْدِي | is contagious (moaz, Dec 8) |
 | تخسري | تِخْصَرِي |  |
@@ -101,10 +145,15 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | تلت | تِلْت |  |
 | ربعمية | رُبْعُمِيَّة |  |
 | سانتي | صَانْتِي |  |
+| سايل | سَايِل |  |
+| شرق | شِرِق |  |
+| شرقت | شِرْقِت |  |
 | شوفتك | شُفْتَك |  |
 | عميق | عَمِيق | deep (keep ق) |
+| كوتش | كَوِتْش |  |
 | لفت | لَفِّت | went around (not laffaat) |
 | لفّت | لَفِّت | went around (not laffaat) |
+| مخضوضة | مَخْضُوضَة |  |
 | مستعمل | مُسْتَعْمَل | used / second-hand (damma) |
 | مستقيم | مُسْتَقِيم | straight (keep ق) |
 | نَفَس | نَفَس | breath |
@@ -112,8 +161,11 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | هيحصلنا | هَيِحْصَلِّنَا |  |
 | هيخبط | هَيِخْبَط |  |
 | وأربعمية | وِرُبْعُمِيَّة |  |
+| واحدة | وَاحْدَة |  |
 | وربعمية | وِرُبْعُمِيَّة |  |
-| وعديتني | وِعَدِّيتْنِي |  |
+| وعدتني | وِعَدِتْنِي |  |
+| وقعت | وِقَعِت |  |
+| ينقذك | يِنْقِزَك |  |
 | يِعْدِي | يِعْدِي | infects (subj.) |
 
 ## Corrected against native Egyptian speech (21 words)
@@ -150,35 +202,42 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 |---|---|---|
 | آخرك | ءَاخْرَك / أَاخْرَك | tashkeel |
 | الذرات | الزَّرَّات | tashkeel |
-| المَيَّة | المية / الميه / المَيْيَة | alt0 |
+| المَيَّة | الما يَّه / المَيَّا / المية / الميه / المَيْيَة | bare |
 | بتتاوب | بِتِتَّآوِب / بِتِتْتَاوِب | tashkeel |
+| بتطول | بِتِّطُول / بِتِطُول | tashkeel |
 | بكتيريا | بَكْتِرْيَا | tashkeel |
 | تخسري | تِخْصْرِي / تخصري | tashkeel |
 | تضلم | تِيضْلَم / تْ اِضْلَم | tashkeel |
+| تموتك | تِمَوْوِتَك | alt0 |
 | حباية | حَبْبَايَة / حَبْبَايِت | tashkeel |
 | دقايق | دَآيِئ / دَأَايِأ | tashkeel |
 | سانتي | صَنْتِي / صَنْتِى | tashkeel |
+| فاراداي | فَارَادَيْ / فَرَدَاي / فارادي | tashkeel |
 | لفت | لَفْفِت | tashkeel |
 | مخي | مُخْخِي | tashkeel |
-| مَيَّة | مية / ميه / مَيْيَة | alt0 |
+| مَيَّة | مية / ميه / مَيْيَة | bare |
 | هتضلم | هَتِيضْلَم / هَتْ اِضْلَم | tashkeel |
+| هتطول | هَتِّطُول / هَتِطُول | tashkeel |
+| هتموتك | هَتْمَوْوِتَك | alt0 |
 | هو | هُوْوَ | tashkeel |
 | هي | هِيْيَ | tashkeel |
 | والحباية | وِالحَبْبَايَة | tashkeel |
 | والدبور | وِالدَّبْبُور | tashkeel |
+| وتطول | وِتِّطُول / وِتِطُول | tashkeel |
 | وشي | وِشْشِي | tashkeel |
 | وصحوني | وِصَحْحُونِي | tashkeel |
 | وصحّوني | وِصَحْحُونِي | tashkeel |
+| وقعت | وِءَعِت / وِءَعَت | alt0 |
 | وهو | وِهُوْوَ | tashkeel |
 | وهي | وِهِيْيَ | tashkeel |
 
 ## Words that must always carry tashkeel (two meanings)
 
-الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هيعدي، يعدي
+الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، تموتك، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هتموتك، هيعدي، يعدي
 
-## Construct state (iḍāfa): 64 pairs said with -it, 181 pairs kept -a
+## Construct state (iḍāfa): 67 pairs said with -it, 205 pairs kept -a
 
-Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بتاعة المخ، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة حلاوة، حرارة آلاف، حرارة الأوضة، حرارة جسمك، حياة أجدادنا، خريطة اللسان، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة دخان، زحافة خشب، ساعة ما، سرعة النور، سرعة ضوافرك، سكة الدم، سنة ألف، سنة ألفين، سنة المريخ، شعرة الحاجب، شعرة الراس، علامة الزائد، عيلة ملوك، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، قماشة الماتادور، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية جسمه، مية سنة، مية كيلو، ناحية الشرق، نقطة مية، وربعمية كيلو، وردية ليل، وسنة ألفين
+Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بتاعة المخ، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، بقوة مية، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة أمان، حتة الموج، حتة حلاوة، حياة أجدادنا، خريطة اللسان، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة دخان، زحافة خشب، ساعة ما، سرعة النور، سرعة ضوافرك، سكة الدم، سنة ألف، سنة ألفين، سنة المريخ، شعرة الحاجب، شعرة الراس، شوية مية، علامة الزائد، عيلة ملوك، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، قماشة الماتادور، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية جسمه، مية سنة، مية كيلو، ناحية الشرق، ناحية الشط، نقطة ضعف، نقطة مية، وربعمية كيلو، وردية ليل، وسنة ألفين
 
 ## Heavy letters
 
@@ -258,7 +317,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | ولعت | وَلَّعِت | 4 | dropped I* @6 |
 | ولف | وِلِفّ | 2 | none: natives pass, so the voice must too |
 
-## Reviewed differences from the native corpus (107 words kept on purpose)
+## Reviewed differences from the native corpus (113 words kept on purpose)
 
 | Word | Why ours stays |
 |---|---|
@@ -317,8 +376,10 @@ When the check rejects a word, real native speakers saying the same word are run
 | رجعت | Cairene rigʕit |
 | رجلك | fem. -ik |
 | زبالة | final -a (tagger writes ـه) |
+| سرعته | Egyptian construct -it + -u (surʕitu); the corpus tagger writes MSA surʕatuhu |
 | سنته | his year |
 | شعرة | a hair (not his hair) |
+| ضم | imperative ḍumm (put your feet together); the corpus has the past/noun ḍamm |
 | طلعت | Egyptian ṭilʕit |
 | عالم | ʕālim = scientist (A14) |
 | عقلة | knuckle |
@@ -327,6 +388,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | عندك | fem. form (P talks to E) |
 | عيلة | final -a; construct decided in eg_context |
 | غيرت | Egyptian -it |
+| فك | imperative fukk (undo the belt); the corpus has the noun/past fakk |
 | فلوس | Cairene filūs |
 | فهمها | Egyptian fihimha |
 | قريب | Cairene ʔurayyib |
@@ -351,6 +413,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | نفسك | fem. -ik |
 | نفسي | AMBIG nafsi/nifsi, written with tashkeel |
 | نية | raw (nayya) |
+| هتعملها | Egyptian ti3mil (hatiʕmilha); the corpus tagger writes the MSA taʕmal |
 | هيروحوا | rawwaḥ = go home |
 | هيكمل | intransitive hayikmal (won't be completed), not haykammil |
 | وأقف | and I stand (not wāʔif) |
@@ -366,6 +429,8 @@ When the check rejects a word, real native speakers saying the same word are run
 | ولف | imperative liff |
 | ونجح | nigiḥ |
 | ونسيت | nisīt |
+| ونط | imperative w-nuṭṭ (and jump); the corpus has the past naṭṭ |
 | ووصلت | Egyptian -it |
+| يتكسرش | moaz reads it yitkisirsh (Dec 12 recording), not the corpus yitkassarsh |
 | يسرع | yisarraʕ |
 | يقدم | yiʔdam |

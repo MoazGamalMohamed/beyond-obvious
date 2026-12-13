@@ -1,0 +1,110 @@
+"""voice an episode through fs_gate: python voice.py CODE K OUTDIR [lines]"""
+import sys, os, json, time
+FS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,FS); os.chdir(FS)
+import numpy as np, soundfile as sf, torch; torch.set_num_threads(int(os.environ.get("FS_THREADS","4")))
+from fisabil_eps import EPS, VOICE
+import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
+from voicetut_tts import VoiceTutTTS, GenerationParams
+code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
+EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
+MODEL=os.environ.get("FS_VOICE_MODEL")       # retrained voice (private, see VOICE_FIX_ROUTE.md); None = stock VoiceTut
+DEV=os.environ.get("FS_DEVICE","cpu"); DT="float32" if DEV=="cuda" else "bfloat16"     # Kaggle T4: no fast bf16
+tts=VoiceTutTTS.from_pretrained(MODEL,device=DEV,dtype=DT,language="arz") if MODEL else VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz")
+PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
+SSL=None
+if os.environ.get("FS_SSL_REF")=="1":          # moaz's reading of this exact line (private native index): per-word SSL distance
+    import fs_ssl; SSL=fs_ssl.Judge()
+ear=fs_ear.Ear(); S=fs_sound.Sound(); NAT=fs_gate.Native()
+TREF=json.load(open(os.environ["FS_TWIN_REF"])) if os.environ.get("FS_TWIN_REF") else None
+if TREF:
+    import fs_twin; TWIN=fs_twin.Twin(S)
+ABANK=None
+if os.environ.get("FS_AUDIO_BANK"):          # moaz's own word recordings (private): the vowel listener judges against them
+    import fs_formant; _b=json.load(open(os.environ["FS_AUDIO_BANK"])); ABANK=fs_formant.Listener(_b["bank"],_b["stats"])
+LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
+HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
+PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
+def word_times(p,text):
+    a=ear.load16(p)
+    segs,_=ear.m["W"].transcribe(a,language="ar",word_timestamps=True,beam_size=5)
+    heard=[(w.word.strip(),w.start,w.end) for s in segs for w in (s.words or [])]
+    sw=FW.script_words(text); tms=FW.fill(sw,FW.align_words(sw,heard),0.02,len(a)/16000-0.05)
+    return [[w,round(s,3),round(e,3)] for w,(s,e) in zip(sw,tms)]
+for i in idx:
+    who,text,_=EP["lines"][i]; spk=VOICE[who]; btext=text.replace(":","،")
+    toks,tg,cons,brk=FT.line_targets(text)
+    modes={j:FT.FIRST_MODE.get(FT.lex_key(t),"diac") for j,t in enumerate(toks)}
+    # a vowelled ق-word pulls the voice to the formal hard q (Dec 12: تبقى, بتزق, دقيقة); the plain spelling gets the
+    # Egyptian glottal stop from the voice's own native prior, and the gate still checks its vowels
+    for j,t in enumerate(toks):
+        bw=FT.bare(t)
+        if "ج" in bw and bw not in FT.AMBIG and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"   # same pull to the formal sound as ق
+        if "ق" in bw and bw.lstrip("وبلف").lstrip("ال") in fs_gate.QSAY: modes[j]="diac"; continue
+        if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
+    for j,t in enumerate(toks):
+        if FT.lex_key(t) in FT.SAY_AS and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="diac"      # learned spelling wins over every default
+    if ABANK:
+        for j,t in enumerate(toks):
+            if FT.bare(t) in ("مية","المية","والمية","بمية","للمية"): modes[j]="alt0"   # bare «مية» came out mīya (hundred) in 3 of 8 takes; «مَيْيَة» matched his recording
+    if PLAIN:
+        modes={j:("diac" if FT.LEX.get(FT.lex_key(t),("","",""))[2]=="moaz" else "bare") for j,t in enumerate(toks)}
+    st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
+    cands=[]; t0=time.time()
+    KL=max(K,6) if "واحدة" in FT.bare(text) else K     # a take that drops the alif of واحدة can never ship: allow more rolls
+    for k in range(KL):
+        say=FT.build_input(text,modes); raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
+        tts.synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
+        # pauses first: close in-phrase gaps, then every check runs on the audio that ships
+        try:
+            wt=word_times(raw,btext); wv,cut=P.tighten(raw,p,[list(x) for x in wt],btext,beats=FW.script_beats(btext),min_gap=0.12)
+        except Exception as e:
+            import shutil; shutil.copy(raw,p); wv=word_times(p,btext)
+        try: wv=fs_gate.run_on_fix(p,wv)          # «اللي» at moaz's pace (Dec 12)
+        except Exception as e: print("run_on_fix:",e)
+        pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
+        nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
+        voice_bad=[y for _i,w,y in rep if w=="voice"]
+        heavy_bad=[(w,y) for _i,w,y in rep if w!="voice" and any("said light" in r for r in y)]   # moaz Dec 7: water مَيَّة = HEAVY meem
+        syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
+        hes=fs_gate.run_on_flags(p,wv)
+        gfl=fs_gate.geem_flags(tg,ph)+fs_gate.ipa_q_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
+        r=ear.judge(p,text)
+        if "واحدة" in FT.bare(text) and any("واحد" not in h for h in r["heard"].values()):   # moaz: واحدة WITH its alif
+            r["bad"]=list(r["bad"])+["واحدة"]
+        same=[]
+        if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
+            tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
+            same=[(tg[j],x["top"]) for j,x in enumerate(tw) if j<len(tg) and x["d"] is not None and (x["d"]>=0.14 or x["top"]>=0.38)]
+            heavy_bad=[]                                   # his own recording is the judge of heavy/light here
+            sfl=[f for f in sfl if f[2] not in ("not_like_moaz","vowel_rare")]   # the twin replaces the word-bank guesses
+        elif LREF and str(i) in LREF:
+            perV,_=fs_gate.split_words(tg,syms)
+            same=[(tg[j],round(fs_gate.dist(fs_gate.vsig(perV[j]),fs_gate.vsig(h)),1)) for j,h in enumerate(LREF[str(i)]["he"]) if j<len(perV)]
+            same=[x for x in same if x[1]>=1.0]
+        fd=[]
+        if ABANK:                            # vowel listener: each word's resonance track against his recordings of that word
+            fd=[(tg[j],ABANK.word(p,wv[j][1],wv[j][2],toks[j])) for j in range(min(len(tg),len(wv)))]
+            fdt=[toks[j] for j,x in enumerate(fd) if x[1] is not None]; fd=[x for x in fd if x[1] is not None]
+            same=same+[x for x,t in zip(fd,fdt) if x[1]>=ABANK.limit(t)]
+        if SSL:
+            sd=SSL.line(code,i,p,wv)
+            if sd is not None: same=same+[(w,d) for w,d in sd if d>=SSL.LIMIT]
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+3*len(heavy_bad)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+(2 if (TREF or ABANK or SSL) else 1)*len(same)+(round(sum(x[1] for x in fd)/max(1,len(fd)),2) if fd else 0)
+        cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,vowel=fd,heavy_bad=[w for w,_ in heavy_bad],hes=[h[2] for h in hes],
+                          unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
+        print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
+        os.remove(raw)
+        if score<2: break
+        badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if (TREF or ABANK or x[1]>=1.3)}|{fs_ear.norm(w) for w,_ in heavy_bad}
+        for j,t in enumerate(toks):
+            if PLAIN: break
+            if FT.lex_key(t) in FT.FIRST_MODE: continue      # moaz ruled on this spelling: re-roll the take, never respell (Dec 13: a flip fed «وَاحْدَة» and lost the alif)
+            if fs_ear.norm(t) in badw or fs_ear.norm(tg[j]) in badw: modes[j]=FT.next_mode(modes[j],FT.lex_key(t))
+    best=min(cands,key=lambda c:(c["score"],c["k"]))
+    os.replace(best["path"],f"{OUT}/L{i:02d}.wav")
+    for c in cands:
+        if os.path.exists(c["path"]): os.remove(c["path"])
+    best.update(i=i,text=text,takes=len(cands),sec=round(time.time()-t0),all_scores=[c["score"] for c in cands])
+    json.dump(best,open(f"{OUT}/L{i:02d}.json","w"),ensure_ascii=False,indent=1)
+    print(f"   => line {i}: score={best['score']} takes={len(cands)} {best['sec']}s unref={best['unref']}",flush=True)
+print("VOICEDONE",flush=True)

@@ -44,6 +44,13 @@ CLAIMS = os.path.join(FS, "gpu_claims.json")
 N_SHARDS = int(CFG.get("shards", 2))
 TAKES = int(CFG.get("takes", 12))
 PER_GPU = int(CFG.get("per_gpu", 1))
+# Dec 13 (moaz): route "r5" = the retrained voice + fs_gate_batch.py (VOICE_FIX_ROUTE.md). Its kernel also mounts the
+# PRIVATE dataset <user>/fisabil-voice-private (fisabil_private_ds.yml) and returns takes/<CODE>/L*.wav|json, which
+# harvest puts in fisabil/gpu_takes/ (packaged into vo/ + rendered as a separate step).
+ROUTE = CFG.get("route", "")
+if ROUTE == "r5":
+    TPL = os.path.join(HERE, "kaggle_assets", "fs_r5_kernel.py")
+TAKES_DIR = os.path.join(FS, "gpu_takes")
 
 
 def log(*a):
@@ -84,11 +91,16 @@ def pack_dataset(user, codes, nonce):
     shutil.rmtree(DS_DIR, ignore_errors=True); os.makedirs(DS_DIR)
     open(os.path.join(FS, "NONCE"), "w").write(nonce)
     with tarfile.open(os.path.join(DS_DIR, "fs_src.tar.gz"), "w:gz") as tf:
-        data = [os.path.join(FS, f) for f in ("egref_index.json.gz", "slip_stats.json") if os.path.exists(os.path.join(FS, f))]
-        for p in glob.glob(os.path.join(FS, "*.py")) + data + [os.path.join(FS, "NONCE"), os.path.join(FS, "eps"),
-                                                                os.path.join(FS, "assets")]:
+        # Dec 12: + the locked voice identities (voice_lock.json), moaz's reading as text (native/index.json: words,
+        # phonemes, timings, no audio) and the film / cinematic scripts (films/*.py), so a GPU wave judges a take
+        # exactly as the CPU build does and can voice FS-F chunks
+        data = [os.path.join(FS, f) for f in ("egref_index.json.gz", "slip_stats.json", "voice_lock.json",
+                                              os.path.join("native", "index.json"))
+                if os.path.exists(os.path.join(FS, f))]
+        for p in glob.glob(os.path.join(FS, "*.py")) + glob.glob(os.path.join(FS, "films", "*.py")) + data + [
+                os.path.join(FS, "NONCE"), os.path.join(FS, "eps"), os.path.join(FS, "assets")]:
             tf.add(p, arcname=os.path.relpath(p, HERE), filter=lambda t: None if "__pycache__" in t.name else t)
-        for c in codes:
+        for c in ([] if ROUTE == "r5" else codes):          # r5 voices from scratch: no old takes needed
             for p in [q for q in glob.glob(os.path.join(VO, c + "*")) if ".wav.c" not in q]:
                 if p.endswith(".json"):          # takes are referenced by absolute path: point them at the kernel's copy
                     import io
@@ -130,7 +142,7 @@ def push_kernel(user, ds, codes, nonce, slug):
     open(os.path.join(K_DIR, "fs_voice_kernel.py"), "w").write(body)
     json.dump({"id": f"{user}/{slug}", "title": slug.replace("-", " "), "code_file": "fs_voice_kernel.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "dataset_sources": [ds], **({"machine_shape": ACC} if ACC else {})},
+               "dataset_sources": [ds] + ([f"{user}/fisabil-voice-private"] if ROUTE == "r5" else []), **({"machine_shape": ACC} if ACC else {})},
               open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
     # accelerator "" = Idiom Zoo's working config (enable_gpu only, Kaggle picks the GPU)
     r, out = run(["kaggle", "kernels", "push", "-p", K_DIR] + (["--accelerator", ACC] if ACC else []))
@@ -234,15 +246,37 @@ def harvest(user, slug, sh, nonce):
     if os.path.exists(sp):
         summ = json.load(open(sp))
         log(slug, "GPU:", summ.get("gpu"), "torch", summ.get("torch"), "error:", summ.get("error"))
-        log(slug, "listeners on:", summ.get("listen_device"))
+        log(slug, "listeners on:", summ.get("listen_device"), summ.get("listen_impl"))
+        for c, v in summ.get("codes", {}).items():
+            if v.get("takes"):
+                log(f"   {c}: {v['takes']} takes, voice {v['voice_s']} s + checks {v['checks_s']} s "
+                    f"= {round((v['voice_s'] + v['checks_s']) / v['takes'], 1)} s per take")
     if summ.get("nonce") not in (None, nonce):
         log("ERROR:", slug, "output belongs to another version"); return [], summ
     done = []
+    tk = os.path.join(dl, "fs_takes.tar.gz")
+    if os.path.exists(tk):                                   # route r5
+        with tarfile.open(tk) as tf:
+            for m in tf.getmembers():
+                if m.isfile() and re.match(r"^takes/(FS-[A-Z]\d+/(L\d\d\.(wav|json)|FIXED)|FS-[A-Z]\d+\.log)$", m.name):
+                    m.name = m.name[len("takes/"):]; tf.extract(m, TAKES_DIR)
+        for c, v in summ.get("codes", {}).items():
+            log(f"--- {c}: {v.get('min')} min, fixed {v.get('fixed')}, scores {v.get('scores')}")
+            if v.get("fixed"):
+                done.append(c)
+    if ROUTE == "r5":
+        log(slug, "summary error:", summ.get("error"), "| model:", summ.get("model"))
+        os.makedirs(TAKES_DIR, exist_ok=True)
+        for f in glob.glob(os.path.join(dl, "*.log")):       # the kernel's own log, kept with the takes
+            shutil.copy(f, os.path.join(TAKES_DIR, f"{slug}.kernel.log"))
+            if summ.get("error") or not done:
+                log("----- tail of", os.path.basename(f), "-----"); log(open(f, errors="replace").read()[-4000:])
+        return done, summ
     tb = os.path.join(dl, "fs_vo.tar.gz")
     if os.path.exists(tb):
         with tarfile.open(tb) as tf:
             for m in tf.getmembers():
-                if m.isfile() and re.match(r"^(vo|out)/FS-[AB]\d\d[^/]*$", m.name) and ".wav.c" not in m.name:
+                if m.isfile() and re.match(r"^(vo|out)/FS-[A-Z]\d+[^/]*$", m.name) and ".wav.c" not in m.name:
                     tf.extract(m, FS)
         for c in summ.get("codes", {}):
             js = os.path.join(VO, c + ".json")
@@ -287,14 +321,19 @@ def commit(msg, paths):
 
 
 def dispatch_render(codes):
-    """render (and re-check) the harvested episodes in the normal build workflow, right away"""
+    """render (and re-check) the harvested episodes in the normal build workflow, right away. Sound-only chunks
+    (FS-F...: films, cinematic line) get `soundfix`: the CPU listener hears every kept take again, no picture."""
     if not codes or not os.environ.get("GITHUB_ACTIONS"):
         return
     repo, ref = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF_NAME")
-    r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/fisabil_build.yml/dispatches",
-                        "-f", f"ref={ref}", "-f", f"inputs[episodes]={json.dumps(codes)}", "-f", "inputs[mode]=render",
-                        "-f", f"inputs[parallel]={CFG.get('parallel', 8)}"], capture_output=True, text=True)
-    log("render dispatched for", codes, "" if r.returncode == 0 else "FAILED: " + (r.stdout + r.stderr)[-300:])
+    for mode, part in (("render", [c for c in codes if not c.startswith("FS-F")]),
+                       ("soundfix", [c for c in codes if c.startswith("FS-F")])):
+        if not part:
+            continue
+        r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/fisabil_build.yml/dispatches",
+                            "-f", f"ref={ref}", "-f", f"inputs[episodes]={json.dumps(part)}", "-f", f"inputs[mode]={mode}",
+                            "-f", f"inputs[parallel]={CFG.get('parallel', 8)}"], capture_output=True, text=True)
+        log(mode, "dispatched for", part, "" if r.returncode == 0 else "FAILED: " + (r.stdout + r.stderr)[-300:])
 
 
 def manage(user):
@@ -331,15 +370,20 @@ def manage(user):
                     done, summ = harvest(user, slug, v, st["nonce"])
                     v.update(harvested=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), status=word,
                              verified=sorted(done, key=posting_key),
-                             minutes={c: x.get("min") for c, x in summ.get("codes", {}).items()})
+                             minutes={c: x.get("min") for c, x in summ.get("codes", {}).items()},
+                             listeners=f"{summ.get('listen_device')}/{summ.get('listen_impl')}",
+                             takes={c: [x.get("takes"), x.get("voice_s"), x.get("checks_s")]
+                                    for c, x in summ.get("codes", {}).items() if x.get("takes")})
                     json.dump(st, open(STATE, "w"), indent=1)
-                    paths = [f"fisabil/gpu_state_{w}.json"]
+                    write_claims(drop=v["codes"])           # harvested: the CPU jobs may touch these codes again
+                    paths = [f"fisabil/gpu_state_{w}.json", "fisabil/gpu_claims.json", "fisabil/gpu_takes"]
                     for c in v["codes"]:
                         paths += [os.path.relpath(q, HERE) for q in glob.glob(os.path.join(VO, c + "*"))
                                   if ".wav.c" not in q]
                         paths += [f"fisabil/out/{c}.log", f"fisabil/out/{c}.gpu.txt"]
                     commit(f"fisabil GPU voice: {slug} ({len(done)}/{len(v['codes'])} verified)", paths)
-                    dispatch_render(sorted(done, key=posting_key))
+                    if ROUTE != "r5":
+                        dispatch_render(sorted(done, key=posting_key))
                     open_shards -= 1
                     changed = True
             if changed:

@@ -113,6 +113,9 @@ def _kind(why):
     return why.split("(")[0].strip()
 
 
+PROCLITICS = ("وِ", "وَ", "فَ", "فِ")
+
+
 def waive(words_diac, wi, why):
     """True when the vowel checker raises the same kind of flag on the same word in moaz's reading of the line.
     For a line he did not read (reworded later), the same word in his other lines decides: waived when he gets
@@ -122,6 +125,11 @@ def waive(words_diac, wi, why):
     if e:
         return any(f[0] == wi and _kind(f[1]) == _kind(why) for f in e.get("flags", []))
     s = d["by_word"].get(words_diac[wi]) if wi < len(words_diac) else None
+    if not s and wi < len(words_diac):          # Dec 12: «وِرِجْلَك» is «رِجْلَك» with "and" in front: his reading of the
+        for pre in PROCLITICS:                  # bare word decides (he says rig(i)lak with the helping vowel too)
+            if words_diac[wi].startswith(pre) and len(words_diac[wi]) > len(pre) + 3:
+                s = d["by_word"].get(words_diac[wi][len(pre):])
+                if s: break
     return bool(s) and 2 * s["kinds"].get(_kind(why), 0) >= s["n"]
 
 

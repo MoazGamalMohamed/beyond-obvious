@@ -18,7 +18,7 @@ on:
         required: false
         default: ''
       mode:
-        description: 'fix | render | rerender (empty = build.json)'
+        description: 'fix | soundfix | render | rerender | film (codes F01/F02/F03) (empty = build.json)'
         required: false
         default: ''
       parallel:
@@ -151,9 +151,27 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out
+          if [ "${{ needs.plan.outputs.mode }}" = "film" ]; then
+            # long-form film (code = F01/F02/F03): fs_film refuses any chunk failing the voice gate, a picture whose
+            # cue word a reword removed, or an unfetched photo; qa fails on a weird pause or off-target loudness.
+            # Nothing is committed or published: the film + QA go to the run's artifact for review.
+            mkdir -p out/film
+            python -I films/fs_film.py "${{ matrix.code }}" render "out/film/FS-${{ matrix.code }}.mp4" 2>&1 | tee out/film/render.txt
+            python -I films/fs_film.py "${{ matrix.code }}" sheet "out/film/FS-${{ matrix.code }}_sheet.png" 2>&1 | tail -2
+            python -I films/fs_film.py "${{ matrix.code }}" qa "out/film/FS-${{ matrix.code }}.mp4" 2>&1 | tee out/film/qa.txt
+            exit 0
+          fi
           python -I fs_make.py "${{ matrix.code }}" "${{ needs.plan.outputs.mode }}" 2>&1 | tee "out/${{ matrix.code }}.console.txt"
+      - name: Upload the film + its QA
+        if: always() && needs.plan.outputs.mode == 'film'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fisabil-film-${{ matrix.code }}   # not fs-*: the save job below must never copy a film into the tree
+          if-no-files-found: ignore
+          retention-days: 30
+          path: fisabil/out/film/
       - name: Upload results
-        if: always()
+        if: always() && needs.plan.outputs.mode != 'film'
         uses: actions/upload-artifact@v4
         with:
           name: fs-${{ matrix.code }}
@@ -166,7 +184,7 @@ jobs:
             fisabil/out/${{ matrix.code }}.console.txt
       - name: Commit this episode's results to the branch
         # as soon as the episode is done (not at the end of the run): a later run sees its takes at once
-        if: always()
+        if: always() && needs.plan.outputs.mode != 'film'
         run: |
           git config user.name "fisabil-bot"
           git config user.email "actions@users.noreply.github.com"

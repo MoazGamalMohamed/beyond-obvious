@@ -68,17 +68,40 @@ os.makedirs(os.path.join(W, "logs"), exist_ok=True)
 sh(f"cd {fs} && FS_DEVICE=cuda python -c \"import sys; sys.path.insert(0, '.'); import fisabil_tts as FT; FT.load_listener(); "
    f"from voicetut_tts import VoiceTutTTS; VoiceTutTTS.from_pretrained(device='cuda', dtype='float32', language='arz'); "
    f"import phonemes; phonemes._load()\" || true")
-# the listeners (Whisper + the phoneme model) on the GPU too, if this image can run them there: a probe in its own
-# process (a missing cuDNN aborts faster-whisper outright); otherwise they stay on the CPU as before
-LISTEN_DEV = "cuda" if sh(
-    f"cd {fs} && FS_LISTENER_DEVICE=cuda FS_PHONEME_DEVICE=cuda python -c \"import sys; sys.path.insert(0, '.'); "
-    f"import numpy as np, soundfile as sf; sf.write('/tmp/fs_probe.wav', (np.random.randn(32000) * 0.01).astype('float32'), 16000); "
-    f"import fisabil_tts as FT; m = FT.load_listener(); print('probe heard', repr(FT.hear(m, '/tmp/fs_probe.wav'))); "
-    f"import phonemes; print('probe phones', repr(phonemes.phones('/tmp/fs_probe.wav')))\"") == 0 else "cpu"
+# The listeners (Whisper + the phoneme model) on the GPU too. Dec 7-8 they stayed on the CPU ("Library libcublas.so.12
+# is not found": the ctranslate2 wheel wants CUDA 12, this image has CUDA 13), so a short still took an hour.
+# Dec 12: (1) the CUDA 12 cuBLAS + cuDNN wheels go into their OWN folder (never over torch's CUDA 13 files) and on
+# LD_LIBRARY_PATH; (2) if faster-whisper still cannot run there, the same Whisper model runs through torch
+# (FS_LISTENER_IMPL=torch); (3) only if both probes fail do the listeners stay on the CPU. Each probe is its own
+# process, because a missing library aborts faster-whisper outright.
+CU12 = os.path.join(T, "cu12")
+sh(f"pip install -q --no-deps --target {CU12} nvidia-cublas-cu12 'nvidia-cudnn-cu12==9.*' || true")
+CU12_LIBS = ":".join(sorted(glob.glob(os.path.join(CU12, "nvidia", "*", "lib"))))
+# the probe is the real combination in one process: the voice on the GPU, then both listeners, then the voice again
+PROBE = ("import sys, time; sys.path.insert(0, '.'); import numpy as np, soundfile as sf; "
+         "from voicetut_tts import VoiceTutTTS, GenerationParams; "
+         "tts = VoiceTutTTS.from_pretrained(device='cuda', dtype='float32', language='arz'); "
+         "gp = GenerationParams(num_step=32, guidance_scale=2.2, speed=1.0); "
+         "tts.synthesize('البرق ضرب عربيتك', speaker='Mohammed', output='/tmp/fs_probe.wav', params=gp, normalize=False); "
+         "import fisabil_tts as FT; m = FT.load_listener(); t = time.time(); "
+         "print('probe heard', repr(FT.hear(m, '/tmp/fs_probe.wav')), round(time.time() - t, 2), 's'); "
+         "import phonemes; t = time.time(); print('probe phones', repr(phonemes.phones('/tmp/fs_probe.wav')), round(time.time() - t, 2), 's'); "
+         "t = time.time(); tts.synthesize('تطلع ولا تفضل جواها', speaker='Mohammed', output='/tmp/fs_probe2.wav', params=gp, normalize=False); "
+         "print('probe voice again', round(time.time() - t, 2), 's')")
+LISTEN_DEV, LISTEN_IMPL, LISTEN_ENV = "cpu", "ct2", {}
+for impl, extra in (("ct2", {"LD_LIBRARY_PATH": CU12_LIBS + ":" + os.environ.get("LD_LIBRARY_PATH", "")}),
+                    ("torch", {"FS_LISTENER_IMPL": "torch"})):
+    r = subprocess.run([sys.executable, "-c", PROBE], cwd=fs,
+                       env=dict(os.environ, FS_LISTENER_DEVICE="cuda", FS_PHONEME_DEVICE="cuda", **extra))
+    print("probe", impl, "rc", r.returncode, flush=True)
+    if r.returncode == 0:
+        LISTEN_DEV, LISTEN_IMPL, LISTEN_ENV = "cuda", impl, extra
+        break
 summary["listen_device"] = LISTEN_DEV
+summary["listen_impl"] = LISTEN_IMPL if LISTEN_DEV == "cuda" else "cpu"
 if LISTEN_DEV == "cpu":
     PER_GPU = 1                                    # the CPU listeners are the limit then: more workers only queue on 4 vCPU
-print("listeners on", LISTEN_DEV, "| workers per GPU", PER_GPU, flush=True)
+print("listeners on", LISTEN_DEV, f"({summary['listen_impl']})", "| workers per GPU", PER_GPU, flush=True)
 
 todo = queue.Queue()
 for c in CODES:
@@ -102,7 +125,9 @@ def worker(w):
     env = dict(os.environ, FS_DEVICE="cuda", CUDA_VISIBLE_DEVICES=str(gpu), FS_NO_RENDER="1", FS_ROUNDS="3",
                FS_LISTENER_DEVICE=LISTEN_DEV, FS_PHONEME_DEVICE=LISTEN_DEV,
                FS_TAKES=TAKES, FS_STAGE="", PYTHONUNBUFFERED="1", WK="2", OMP_NUM_THREADS=cpu_per_worker,
-               MKL_NUM_THREADS=cpu_per_worker)
+               MKL_NUM_THREADS=cpu_per_worker, **LISTEN_ENV)
+    if LISTEN_DEV == "cuda":
+        env.setdefault("FS_MINPASS", "3")          # takes cost seconds here: keep the best of three passing takes
     while True:
         try:
             code = todo.get_nowait()
@@ -111,7 +136,9 @@ def worker(w):
         t0 = time.time()
         log = os.path.join(W, "logs", code + ".txt")
         with open(log, "w") as f:
-            r = subprocess.run([sys.executable, "-I", "fs_make.py", code, "fix"], cwd=fs, env=env,
+            # film / cinematic chunks (FS-F...) are sound-only: `soundfix` = the same fix pass without a picture
+            mode = "soundfix" if code.startswith("FS-F") else "fix"
+            r = subprocess.run([sys.executable, "-I", "fs_make.py", code, mode], cwd=fs, env=env,
                                stdout=f, stderr=subprocess.STDOUT)
         text = open(log, errors="replace").read()
         tail = text.splitlines()[-25:]
@@ -126,8 +153,14 @@ def worker(w):
             time.sleep(60)
             continue
         with lock:
+            import re
+            vlog = os.path.join(fs, "out", code + ".log")
+            takes = re.findall(r"take \d+: .*?\| voice ([0-9.]+)s checks ([0-9.]+)s",
+                               open(vlog, errors="replace").read()) if os.path.exists(vlog) else []
             summary["codes"][code] = {"rc": r.returncode, "min": round((time.time() - t0) / 60, 1), "gpu": gpu,
-                                      "tail": tail}
+                                      "tail": tail, "takes": len(takes),
+                                      "voice_s": round(sum(float(a) for a, _ in takes), 1),
+                                      "checks_s": round(sum(float(b) for _, b in takes), 1)}
             print(code, "gpu", gpu, "rc", r.returncode, f"{(time.time() - t0) / 60:.1f} min", flush=True)
             print("\n".join(tail[-6:]), flush=True)
             pack()
