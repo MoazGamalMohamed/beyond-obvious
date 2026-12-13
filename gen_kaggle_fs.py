@@ -264,6 +264,13 @@ def harvest(user, slug, sh, nonce):
             log(f"--- {c}: {v.get('min')} min, fixed {v.get('fixed')}, scores {v.get('scores')}")
             if v.get("fixed"):
                 done.append(c)
+    if ROUTE == "r5":
+        log(slug, "summary error:", summ.get("error"), "| model:", summ.get("model"))
+        os.makedirs(TAKES_DIR, exist_ok=True)
+        for f in glob.glob(os.path.join(dl, "*.log")):       # the kernel's own log, kept with the takes
+            shutil.copy(f, os.path.join(TAKES_DIR, f"{slug}.kernel.log"))
+            if summ.get("error") or not done:
+                log("----- tail of", os.path.basename(f), "-----"); log(open(f, errors="replace").read()[-4000:])
         return done, summ
     tb = os.path.join(dl, "fs_vo.tar.gz")
     if os.path.exists(tb):
