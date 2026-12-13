@@ -13,7 +13,7 @@ EP = dict(code="FS-B07", kind="ليه", title="ليه فيه حباية فشار
     ("P", "وبعدين… تفرقع، والنشا ينفش زي الإسفنج."),
     ("E", "طب والحباية اللي مبتفرقعش؟"),
     ("P", "فيها شرخ… البخار هرب منها بدري."),
-    ("E", "يعني فضفضت بدري… وارتاحت!"),
+    ("E", "يعني نفّست بدري… وارتاحت!"),   # Dec 13: «فضفضت» unheard by every listener in 16 takes
 ))
 HEADER = "ليه الفشار بيفرقع؟"
 TAIL = 1.4
@@ -34,7 +34,7 @@ BEATS = [
          props=[P("1f33d", w="مبتفرقعش", x=820, y=560, size=200, anim="bob")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f33d", w=0, x=480, y=680, size=300, anim="shake"),
          P("1f4a8", w="البخار", x=780, y=560, size=200, anim="fly")], labels=[("فيها شرخ", "شرخ", 480, 400)]),
-    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("فضفضت بدري!", "فضفضت"),
+    dict(shot="react", who="E", mood="happy", bg="burst3", sticker=("نفّست بدري!", "نفّست"),
          props=[P("1f37f", w=0, x=820, y=560, size=200, anim="bob")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
