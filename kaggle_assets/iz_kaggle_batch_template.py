@@ -28,10 +28,12 @@ os.environ.setdefault("HF_HOME", os.path.join(SCRATCH, "hf_home"))
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 SPACE_REPO = "https://huggingface.co/spaces/victor/ace-step-jam"
 
-# Style v2 (Nov 28, after moaz asked for a more exciting, natural sound): genre, mood, 2-3 concrete
-# instruments, vocal type, production style (ACE-Step 1.5 tag order, 5-12 keywords; no "kids" tags:
-# Idiom Zoo is for a general audience). BPM appended per episode.
-BASE_TAGS = ("upbeat pop, energetic, feel-good, punchy drums, groovy bass guitar, bright synth, hand claps, expressive natural female vocals, catchy chorus, polished, wide stereo")
+# Style v3 (Dec 12): moaz picked the KID RAP direction (sample IZ-902 "Go bananas", seed 1337) as the Idiom Zoo
+# house style: Bruno raps the gag over a bouncy hip-hop beat, the idiom chorus is sung. These are the exact tags of
+# that sample (they shape only the music; the channel stays general-audience, not made for kids). ~96 BPM.
+# A songsrc entry may set its own "tags" (e.g. the motivational lane) and "duration" (seconds; rap songs ~32).
+# BPM appended per episode. Earlier styles: v2 (Nov 28) upbeat pop, female vocal; v1 indie pop.
+BASE_TAGS = ("upbeat hip hop, kids rap, bouncy drums, funky bass, playful male rap vocal, clear enunciation, catchy sung chorus, hand claps, polished, wide stereo")
 
 # ---- episodes injected by the orchestrator (base64 JSON, quote-safe) ----
 EPISODES = json.loads(base64.b64decode("__EPISODES_B64__").decode("utf-8"))
@@ -112,13 +114,13 @@ def main():
     for ep in EPISODES:
         slug = ep["slug"]
         seed = int(ep.get("seed", 1337))
-        tags = f"{BASE_TAGS}, {int(ep['bpm'])} BPM"
+        tags = f"{ep.get('tags') or BASE_TAGS}, {int(ep['bpm'])} BPM"
         print(f"=== generating {ep.get('episode', slug)} ({slug}) seed={seed} ===", flush=True)
         try:
             result = handler.generate_music(
                 captions=tags,
                 lyrics=ep["lyrics"],
-                audio_duration=58.0,
+                audio_duration=float(ep.get("duration", 58.0)),
                 inference_steps=8,
                 guidance_scale=7.0,
                 use_random_seed=False,
