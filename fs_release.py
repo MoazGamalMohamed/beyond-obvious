@@ -49,6 +49,9 @@ ROUTE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--route=")),
 # --late-ok (moaz Dec 13: "its fine if we upload it a bit late"): a verified short whose slot has passed gets a new
 # slot today instead of being skipped: now + 1 h, then every 90 min, never on top of another FS slot
 LATE_OK = "--late-ok" in sys.argv
+# moaz Dec 13 19:36Z: "the old version was actually better" (popcorn B07; A07's earlier version already went live on
+# YouTube at 17:00Z). These keep the earlier render on every platform and their earlier YouTube upload.
+KEEP_OLD = {"FS-B07", "FS-A07"}
 
 
 def verify(code):
@@ -124,7 +127,8 @@ def main():
         for x in keep:
             if x["episode"] == c:
                 x.update(publishAt=at, local_time_note=r["note"])
-        shutil.copyfile(r["mp4"], os.path.join(HERE, "videos_fisabil", c + ".mp4"))
+        if c not in KEEP_OLD:
+            shutil.copyfile(r["mp4"], os.path.join(HERE, "videos_fisabil", c + ".mp4"))
         it = next((x for x in keep if x["episode"] == c), None)
         if it is None:
             it = dict(episode=c, video_file=c + ".mp4", publishAt=at, local_time_note=r["note"], thumb_offset_ms=0)
@@ -161,6 +165,8 @@ def release_youtube(ver, now, only=None):
     import fs_schedule as S
     n = 0
     for c, r in sorted(ver.items(), key=lambda kv: kv[1]["when"]):
+        if c in KEEP_OLD:                               # moaz kept the earlier upload: never replaced
+            continue
         if only and c not in only:                      # not this pass (YouTube upload cap): left as it is
             continue
         if r["when"] <= now + datetime.timedelta(minutes=30):
