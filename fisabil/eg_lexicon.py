@@ -1101,7 +1101,7 @@ AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب",
 
 # Spoken-only alternate spellings, tried automatically when a word keeps failing the listener in both its
 # diacritized and bare forms (captions never change). Grown once per stubborn word -> every future script inherits it.
-ALTS = {"وقعت": ["وِءَعِت", "وِءَعَت"], "تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
+ALTS = {"أعطس": ["أَعْطُس", "أعْطَسْ"], "وقعت": ["وِءَعِت", "وِءَعَت"], "تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
         "فاراداي": ["فَارَادَيْ", "فَرَدَاي", "فارادي"], "حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"], "هي": ["هِيْيَ"], "وهي": ["وِهِيْيَ"], "هو": ["هُوْوَ"], "وهو": ["وِهُوْوَ"], "لفت": ["لَفْفِت"], "الذرات": ["الزَّرَّات"],   # shadda the voice drops: doubled letter (Dec 8)
     "آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
     "هتضلم": ["هَتِيضْلَم", "هَتْ اِضْلَم"],   # the voice backs the kasra next to ض into a damma; a long/forced i holds it
