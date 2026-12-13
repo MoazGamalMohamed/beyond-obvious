@@ -67,6 +67,8 @@ for i in idx:
         hes=fs_gate.run_on_flags(p,wv)
         gfl=fs_gate.geem_flags(tg,ph)+fs_gate.ipa_q_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
         r=ear.judge(p,text)
+        if "واحدة" in FT.bare(text) and any("واحد" not in h for h in r["heard"].values()):   # moaz: واحدة WITH its alif
+            r["bad"]=list(r["bad"])+["واحدة"]
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)

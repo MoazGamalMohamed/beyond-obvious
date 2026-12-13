@@ -1120,7 +1120,8 @@ ALTS = {"وقعت": ["وِءَعِت", "وِءَعَت"], "تموتك": ["تِم
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
-FIRST_MODE = {"وقعت": "alt0", "تموتك": "alt0", "هتموتك": "alt0", "مَيَّة": "alt0", "المَيَّة": "alt0", "بمية": "bare"}
+FIRST_MODE = {"واحدة": "bare",   # moaz Dec 13: vowelled «وَاحْدَة» lost its alif (heard وحدة); bare keeps it in 3/3 takes
+    "وقعت": "alt0", "تموتك": "alt0", "هتموتك": "alt0", "مَيَّة": "alt0", "المَيَّة": "alt0", "بمية": "bare"}
 
 # Words and patterns moaz has ruled out of the scripts (fs_make check refuses them, via fisabil_tts.missing_words)
 BANNED = {"شردقت": "moaz, Dec 12: choking is «شرقت», no د", "اتشردق": "moaz, Dec 12: say «شِرِق»", "شردقة": "moaz, Dec 12: say «شَرْقَة»", "بيشردق": "moaz, Dec 12: say «بيِشْرَق»", "الكاوتش": "moaz, Dec 12: in Egyptian it is «كوتش»", "كاوتش": "moaz, Dec 12: say «كوتش»", "لهوي": "moaz, Dec 8: never use «يا لهوي»; say «يا خبر!» or «يا نهار أبيض!»"}
