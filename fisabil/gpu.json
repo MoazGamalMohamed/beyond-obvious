@@ -2,7 +2,7 @@
  "_comment": "Fi Sabil GPU voicing. route r5 (Dec 13, moaz chose his private Kaggle GPU): retrained voice r1..r5 from the private dataset fisabil-voice-private + fs_gate_batch.py; takes come back to fisabil/gpu_takes/<CODE>/.",
  "mode": "push",
  "route": "r5",
- "wave": "r5b",
+ "wave": "r5a",
  "episodes": [
   "FS-A12",
   "FS-B12",
@@ -109,8 +109,8 @@
  "accelerator": "",
  "wait_min": 330,
  "waves": [
-  "r5b"
+  "r5a"
  ],
  "per_gpu": 1,
- "_note": "r5a: merge r1 failed on Kaggle (no detail captured); r5b pins the base snapshot + records the merge error."
+ "_note": "r5a try 1: merge r1 failed (no detail). r5b: Kaggle refused a NEW dataset (403 StartBlobUpload) -> new version of the r5a dataset instead, kernel pins the base snapshot + records merge errors."
 }
