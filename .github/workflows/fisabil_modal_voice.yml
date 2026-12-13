@@ -1,0 +1,51 @@
+name: Fi Sabil - voice on Modal (private volume)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-xrdc6n]
+    paths: [modal_assets/voice_job.json]
+concurrency: {group: fs-modal-voice, cancel-in-progress: false}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Modal + Kaggle clients
+        run: pip install -q modal kaggle
+      - name: Private voice files -> private Modal volume (once; from moaz's private Kaggle dataset, never to the repo)
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          id="$(printf %s "$MODAL_TOKEN_ID" | tr -d '[:space:]')"; sec="$(printf %s "$MODAL_TOKEN_SECRET" | tr -d '[:space:]')"
+          case "$sec" in -*) sec="as$sec";; esac
+          echo "MODAL_TOKEN_ID=$id" >> $GITHUB_ENV; echo "MODAL_TOKEN_SECRET=$sec" >> $GITHUB_ENV
+          export MODAL_TOKEN_ID="$id" MODAL_TOKEN_SECRET="$sec"
+          modal volume create fs-voice-private 2>/dev/null || true
+          if modal volume ls fs-voice-private / 2>/dev/null | grep -q fs_private.tar; then echo "volume already has the private files"; exit 0; fi
+          mkdir -p /tmp/pd && cd /tmp/pd
+          kaggle datasets download -d "$KAGGLE_USERNAME/fisabil-voice-private" -p . --unzip -q || kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-private" -p . --unzip
+          if [ ! -f fs_private.tar ]; then r=$(dirname "$(find . -path '*voice_lora/r5/adapter_config.json' | head -1)")/../..; tar -cf fs_private.tar -C "$r" voice_lora native priv; fi
+          ls -la fs_private.tar
+          modal volume put fs-voice-private fs_private.tar /fs_private.tar
+          cd / && rm -rf /tmp/pd
+      - name: Voice on Modal
+        run: |
+          codes=$(python3 -c "import json;print(','.join(json.load(open('modal_assets/voice_job.json'))['codes']))")
+          echo "codes: $codes"
+          modal run modal_assets/fs_modal_voice.py --codes "$codes" 2>&1 | tee /tmp/modal.log | grep -vE "^\s*$" | tail -200
+      - name: Commit takes
+        if: always()
+        run: |
+          git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
+          git add fisabil/gpu_takes 2>/dev/null || true
+          git commit -qm "Fi Sabil: Modal takes $(python3 -c "import json;print(' '.join(json.load(open('modal_assets/voice_job.json'))['codes']))")" || { echo "nothing new"; exit 0; }
+          for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin claude/project-thread-xrdc6n && git push -q origin HEAD:claude/project-thread-xrdc6n && exit 0; sleep 10; done; exit 1
