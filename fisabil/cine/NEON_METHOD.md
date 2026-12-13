@@ -183,3 +183,22 @@ name); the name is shown big on screen at that moment.
   likewise goes last ("°" + ar_num(10) + "+") to show +١٠°; arrows like "↓" are missing from the font, draw them.
 - Output: picture versions in `studio/fisabil_cine/january_films/` (J02, J03) and `films_feb_mar/` (J04-J11),
   named `*_picture_v1.mp4`. The voiced versions replace them (delete the picture file when the voiced one exists).
+
+## 12. Act out every line (owner, Dec 12 22:35Z: "not like a presentation")
+Rule: every shot shows the RIGHT person doing the RIGHT action on the RIGHT object for its line. A caption plus an
+icon is not enough when the line describes an action (e.g. "flip the infant" must show the flip).
+- `rig.py` is the posable person: `figure(c, hip, s, t, facing, lean, hands=(far, near), feet=..., gaze, fear, red,
+  arm_len, leg_len, parts)`. Hands/feet are screen targets (two-bone IK). `point(hip, s, facing, lean, lx, ly)` gives
+  body landmarks (THROAT, MOUTH, EAR, CHEST, BELLY, UPPER_BACK). `parts="back"/"front"` wraps an arm round someone
+  or over a worktop. Close-ups: `forearm(c, elbow, wrist, s, cup)`, `palm()`, infant `infant_hold()`.
+- Scale the person to the set (door ~2 m): kitchen worktop CS 2.0 (person stands behind the worktop, legs hidden),
+  rooms 1.2-1.6, street next to a car 0.9. Small hand actions (knob, valve, belt button) = forearm close-up.
+- Check every film with `sheet - OUT.png a b` (frames at 0.3 and 0.85 of each line): head not under the caption,
+  nothing covering a face, hand really on the object.
+- Camera: `cam(c, z, cx, cy)` - a LARGER cy moves the scene UP on screen.
+- Captions above y 400 get a dark band (`cap()` in neon_film.py), so art behind them stays readable.
+- End card (all films): `K.endcard(c, u, i, y, a)` = red «اشترك» pill + bell + «المعلومة الجاية ممكن تنقذ حد بتحبه»
+  (owner Dec 12 23:01Z: invite people to subscribe, no «فيزياء الخطر» title). Teaser subline at y 1045.
+- Spelling: «شرق / شرقت» (choking), never شردق.
+- GitHub: `neon_films.yml` renders the films named on a `films: j08 j11` line in neon_films_run.txt (no line = all
+  ten picture films). J01 has its voice package (project files voice_J01_gate) and renders locally.

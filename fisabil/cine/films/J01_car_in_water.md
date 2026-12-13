@@ -1,4 +1,4 @@
-# فيزياء الخطر — فيلم يناير 1: «عربيتك وقعت في المية»
+# فيزياء الخطر — فيلم يناير 1: «عربيتك وقعت جوه المية»
 Slot: Fri Jan 15 2027 (held). Look: neon faceless (neon.py / neon_film.py), 16:9. Voice: ONE narrator (Mohammed).
 Length target: ~3.5 min. Tone: serious. Pictures keyed to word times from the voice package.
 Facts: vehicle-submersion guidance (Giesbrecht, Univ. of Manitoba, "Seatbelts, Windows, Out, Children first");
@@ -7,7 +7,7 @@ a car floats roughly 30-120 s; hydrostatic force on a door F = rho*g*w*h^2/2 (w 
 The sound thread may reword minimally to words its ear can verify; captions follow the voiced text.
 
 ## 0 Cold open (hook)
-0. عربيتك وقعت في المية.
+0. عربيتك وقعت جوه المية.
 1. قدامك دقيقة واحدة بس.
 2. وأول حاجة مخك هيقولك تعملها… هي اللي هتموتك.
 ## 1 The instinct

@@ -622,7 +622,7 @@ def shot(c, i, u, d, t):
 
     # ================= words on screen (screen space) =================
     A = lambda n: ar_num(n)
-    if i == 0: C("عربيتك وقعت في المية", -1.0, px=104)
+    if i == 0: C("عربيتك وقعت جوه المية", -1.0, px=104)
     elif i == 1:
         C("قدامك دقيقة واحدة بس", 0.0, color=YEL, px=100)
         ring(c, 1560, 600, 170, 1 - u / 60.0, A(60 - int(u * 1.0)), YEL, seg(u, 0, 0.2))
