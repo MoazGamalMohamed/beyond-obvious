@@ -214,6 +214,32 @@ def release_youtube(ver, now, only=None):
                 held.setdefault(c, {})["replaced_by"] = vid
                 held[c]["sha"] = shas[c]
         json.dump(held, open(hp, "w"), indent=1)
+        unschedule_old(held, state)
+
+
+def unschedule_old(held, state):
+    """Dec 13 (moaz: "repeated videos on the arabic channel"): a replaced upload kept its publishAt, so the old and the
+    new copy were both set to go live at the same slot. Every upload of a short that is not its current one is made
+    private with no publishAt (never deleted). private->private can leave publishAt in place: pass through unlisted."""
+    import time
+    sys.path.insert(0, YT_DIR)
+    import fs_yt_hold
+    y = fs_yt_hold.yt()
+    for c, h in held.items():
+        cur = h.get("replaced_by") or state["uploaded"].get(c + ".mp4")
+        olds = {x for x in [h.get("id")] + h.get("superseded", []) if x and x != cur}
+        if not cur or not olds:
+            continue
+        for it in y.videos().list(part="status", id=",".join(sorted(olds))).execute().get("items", []):
+            s = it["status"]
+            if s.get("privacyStatus") != "private" or not s.get("publishAt"):
+                continue                                   # live already (kept) or not scheduled
+            b = {"id": it["id"], "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False,
+                                            "embeddable": s.get("embeddable", True), "license": s.get("license", "youtube"),
+                                            "publicStatsViewable": s.get("publicStatsViewable", True)}}
+            y.videos().update(part="status", body=b).execute(); time.sleep(4)
+            b["status"]["privacyStatus"] = "private"; y.videos().update(part="status", body=b).execute()
+            print(c, it["id"], "older copy unscheduled (current", cur + ")")
 
 
 if __name__ == "__main__":
