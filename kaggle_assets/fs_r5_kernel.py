@@ -78,12 +78,15 @@ if not n_gpu:
 
 # --- merge r1..r5 onto the stock VoiceTut snapshot
 from huggingface_hub import snapshot_download
-base = snapshot_download("mohammedaly22/VoiceTut-TTS")
+base = snapshot_download("mohammedaly22/VoiceTut-TTS", revision="b36bdf4416864d84f47ca77ce3decf34f6ab16cc")   # the snapshot r1 was trained on
 prev = base
 for r in ("r1", "r2", "r3", "r4", "r5"):
     out = os.path.join("/kaggle/temp_m", r)
-    if sh(f"python -m omnivoice.cli.merge_lora --base_model {prev} --lora_adapter {P}/voice_lora/{r} --output_dir {out}"):
-        fail(f"merge {r} failed", 6)
+    m = subprocess.run([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", prev,
+                        "--lora_adapter", f"{P}/voice_lora/{r}", "--output_dir", out], capture_output=True, text=True)
+    print(m.stdout[-3000:], m.stderr[-3000:], flush=True)
+    if m.returncode:
+        fail(f"merge {r} failed: " + (m.stdout + m.stderr)[-1500:], 6)
     shutil.copytree(os.path.join(base, "reference_speakers"), os.path.join(out, "reference_speakers"), dirs_exist_ok=True)
     if prev != base:
         shutil.rmtree(prev, ignore_errors=True)        # keep the disk small: only the last merge is needed
