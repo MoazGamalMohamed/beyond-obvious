@@ -405,6 +405,14 @@ def vo_gate(ep, meta, voices, wgood=0.25):
             bad[i] = "script line changed"
         elif m.get("voice") != voices[who]:
             bad[i] = f"voice changed ({m.get('voice')} -> {voices[who]})"
+        elif m.get("route") == "r5":
+            # Dec 13 (moaz: the voice must fix itself): takes from the retrained voice are judged by fs_gate_voice /
+            # fs_gate_batch (three listeners, heavy/light, q, geem, SSL vs his reading of the line, voice lock),
+            # recorded at install time (fs_gate_install.py). Only the one-speaker check runs again here.
+            if not m.get("r5_ok"):
+                bad[i] = "r5 checks: " + "; ".join(m.get("r5_flags") or ["not passed"])
+            elif os.environ.get("FS_VOICEID", "1") != "0" and _voice_drift(m, voices[who]):
+                bad[i] = "final audio: " + "; ".join(_voice_drift(m, voices[who]))
         elif m.get("lexsig") != lex_sig(text, voices[who]):
             bad[i] = "harakat of a word changed in the lexicon since this take (or take predates the gate)"
         elif heavy_words(text) and m.get("heavy") != EMPH.VERSION:

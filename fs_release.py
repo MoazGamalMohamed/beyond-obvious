@@ -45,6 +45,10 @@ def voice_unchanged_since(mp4, code):
 
 
 VERIFY_ONLY = ("native_final", "native_bad", "native_info")
+ROUTE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--route=")), "")
+# --late-ok (moaz Dec 13: "its fine if we upload it a bit late"): a verified short whose slot has passed gets a new
+# slot today instead of being skipped: now + 1 h, then every 90 min, never on top of another FS slot
+LATE_OK = "--late-ok" in sys.argv
 
 
 def verify(code):
@@ -57,7 +61,11 @@ def verify(code):
     if not (os.path.exists(js) and os.path.exists(mp4) and os.path.exists(os.path.join(FS, "out", code, "publish.json"))):
         return "not built"
     import fs_make
-    g = FT.vo_gate(ep, json.load(open(js, encoding="utf-8")), fisabil_eps.VOICE, fs_make.WGOOD)
+    meta = json.load(open(js, encoding="utf-8"))
+    if ROUTE and any(m.get("route") != ROUTE for m in meta):
+        # Dec 13: after the Jan 19/20 catches only shorts re-voiced through the retrained voice (route r5) go out
+        return f"not re-voiced with route {ROUTE} yet"
+    g = FT.vo_gate(ep, meta, fisabil_eps.VOICE, fs_make.WGOOD)
     if g:
         return "gate: " + "; ".join(f"line {i}: {r[:90]}" for i, r in sorted(g.items()))
     if commit_time(mp4) < commit_time(js) and not voice_unchanged_since(mp4, code):
@@ -95,12 +103,23 @@ def main():
     igs = os.path.join(HERE, "state_fisabil_ig.json")
     posted = json.load(open(igs)).get("posted", {}) if os.path.exists(igs) else {}
     late = {c for c, r in ver.items() if r["when"] < now - datetime.timedelta(minutes=30) and c + ".mp4" not in posted}
-    for c in sorted(late):                                  # its slot passed while it was held: the slot is skipped
-        print(c, "verified after its slot passed: slot skipped, not posted")
-        ver.pop(c)
+    taken = {r["when"] for c, r in ver.items() if c not in late}
+    t = (now + datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+    for c in sorted(late, key=lambda c: ver[c]["when"]):
+        if not LATE_OK:                                     # its slot passed while it was held: the slot is skipped
+            print(c, "verified after its slot passed: slot skipped, not posted")
+            ver.pop(c); continue
+        while any(abs((t - w).total_seconds()) < 5400 for w in taken):
+            t += datetime.timedelta(minutes=90)
+        print(c, "verified after its slot passed: new slot", t.strftime("%a %b %d %H:%MZ"))
+        ver[c] = dict(ver[c], when=t, note=t.strftime("%a %b %d %H:%MZ") + " (late)")
+        taken.add(t); t += datetime.timedelta(minutes=90)
     keep = [it for it in keep if it["episode"] in ver]
     for c, r in ver.items():
         p, at = r["pub"], r["when"].strftime("%Y-%m-%dT%H:%M:%SZ")
+        for x in keep:
+            if x["episode"] == c:
+                x.update(publishAt=at, local_time_note=r["note"])
         shutil.copyfile(r["mp4"], os.path.join(HERE, "videos_fisabil", c + ".mp4"))
         it = next((x for x in keep if x["episode"] == c), None)
         if it is None:
