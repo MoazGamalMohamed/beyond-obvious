@@ -112,5 +112,5 @@
   "r5a"
  ],
  "per_gpu": 1,
- "_note": "r5a try 1: merge r1 failed (no detail). r5b: Kaggle refused a NEW dataset (403 StartBlobUpload) -> new version of the r5a dataset instead, kernel pins the base snapshot + records merge errors. 15:10Z: old r5a-3/4 kernels sat QUEUED on Kaggle holding both GPU slots; manager restarted to push the fixed shards as slots free."
+ "_note": "r5a: PyPI omnivoice 0.2.1 has no cli.merge_lora -> kernel installs the git commit used locally (4d5ed0f). Old queued r5a-3/4 kernels hold the 2 GPU slots until they run and fail."
 }

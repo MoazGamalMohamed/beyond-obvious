@@ -67,7 +67,7 @@ for d in ("voice_lora/r5", "native", "priv"):
 
 sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
 sh("(command -v pkg-config && pkg-config --exists cairo) || (apt-get update -qq && apt-get install -y -qq libcairo2-dev pkg-config)")
-sh("pip install -q voicetut-tts==0.1.1 omnivoice==0.2.1 peft==0.22.0 faster-whisper==1.2.1 ctranslate2==4.9.2 "
+sh("pip install -q voicetut-tts==0.1.1 'omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553' peft==0.22.0 faster-whisper==1.2.1 ctranslate2==4.9.2 "
    "transformers==5.26.0 accelerate==1.16.0 huggingface_hub==2.6.0 praat-parselmouth==0.4.7 pyloudnorm==0.2.0 "
    "librosa==0.11.0 soundfile==0.14.0 soxr==1.2.0 pycairo pydub tensorboardx webdataset")
 import torch
