@@ -22,8 +22,9 @@ PIP = ["voicetut-tts==0.1.1", "omnivoice @ git+https://github.com/k2-fsa/OmniVoi
        "soxr==1.2.0", "pycairo", "pydub", "tensorboardx", "webdataset"]
 img = (modal.Image.debian_slim(python_version="3.11")
        .apt_install("git", "ffmpeg", "libcairo2-dev", "pkg-config", "build-essential")
-       .pip_install("torch==2.5.1", "torchaudio==2.5.1", extra_index_url="https://download.pytorch.org/whl/cpu")
        .pip_install(*PIP)
+       # same torch as the local voicer; newer torchaudio needs torchcodec to load wavs (first Modal run, Dec 13)
+       .pip_install("torch==2.6.0", "torchaudio==2.6.0", index_url="https://download.pytorch.org/whl/cpu")
        .add_local_dir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fisabil"), "/src/fisabil",
                       ignore=["out/**", "vo/**", "videos/**", "gpu_takes/**", "**/*.mp4", "assets/**"]))
 SNAP = "b36bdf4416864d84f47ca77ce3decf34f6ab16cc"
