@@ -7,7 +7,12 @@ import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_au
 from voicetut_tts import VoiceTutTTS, GenerationParams
 code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
 EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
-tts=VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
+MODEL=os.environ.get("FS_VOICE_MODEL")       # retrained voice (private, see VOICE_FIX_ROUTE.md); None = stock VoiceTut
+tts=VoiceTutTTS.from_pretrained(MODEL,device="cpu",dtype="bfloat16",language="arz") if MODEL else VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
+PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
+SSL=None
+if os.environ.get("FS_SSL_REF")=="1":          # moaz's reading of this exact line (private native index): per-word SSL distance
+    import fs_ssl; SSL=fs_ssl.Judge()
 ear=fs_ear.Ear(); S=fs_sound.Sound(); NAT=fs_gate.Native()
 TREF=json.load(open(os.environ["FS_TWIN_REF"])) if os.environ.get("FS_TWIN_REF") else None
 if TREF:
@@ -40,6 +45,8 @@ for i in idx:
     if ABANK:
         for j,t in enumerate(toks):
             if FT.bare(t) in ("مية","المية","والمية","بمية","للمية"): modes[j]="alt0"   # bare «مية» came out mīya (hundred) in 3 of 8 takes; «مَيْيَة» matched his recording
+    if PLAIN:
+        modes={j:("diac" if FT.LEX.get(FT.lex_key(t),("","",""))[2]=="moaz" else "bare") for j,t in enumerate(toks)}
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
     for k in range(K):
@@ -75,7 +82,10 @@ for i in idx:
             fd=[(tg[j],ABANK.word(p,wv[j][1],wv[j][2],toks[j])) for j in range(min(len(tg),len(wv)))]
             fdt=[toks[j] for j,x in enumerate(fd) if x[1] is not None]; fd=[x for x in fd if x[1] is not None]
             same=same+[x for x,t in zip(fd,fdt) if x[1]>=ABANK.limit(t)]
-        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+3*len(heavy_bad)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+(2 if (TREF or ABANK) else 1)*len(same)+(round(sum(x[1] for x in fd)/max(1,len(fd)),2) if fd else 0)
+        if SSL:
+            sd=SSL.line(code,i,p,wv)
+            if sd is not None: same=same+[(w,d) for w,d in sd if d>=SSL.LIMIT]
+        score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+3*len(heavy_bad)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+(2 if (TREF or ABANK or SSL) else 1)*len(same)+(round(sum(x[1] for x in fd)/max(1,len(fd)),2) if fd else 0)
         cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,vowel=fd,heavy_bad=[w for w,_ in heavy_bad],hes=[h[2] for h in hes],
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
@@ -83,6 +93,7 @@ for i in idx:
         if score<2: break
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if (TREF or ABANK or x[1]>=1.3)}|{fs_ear.norm(w) for w,_ in heavy_bad}
         for j,t in enumerate(toks):
+            if PLAIN: break
             if fs_ear.norm(t) in badw or fs_ear.norm(tg[j]) in badw: modes[j]=FT.next_mode(modes[j],FT.lex_key(t))
     best=min(cands,key=lambda c:(c["score"],c["k"]))
     os.replace(best["path"],f"{OUT}/L{i:02d}.wav")
