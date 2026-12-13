@@ -106,6 +106,10 @@ def main():
     taken = {r["when"] for c, r in ver.items() if c not in late}
     t = (now + datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
     for c in sorted(late, key=lambda c: ver[c]["when"]):
+        old = next((x for x in keep if x["episode"] == c and "(late)" in x.get("local_time_note", "")), None)
+        if LATE_OK and old:                                 # already given a late slot by an earlier run: keep it
+            w = datetime.datetime.strptime(old["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
+            ver[c] = dict(ver[c], when=w, note=old["local_time_note"]); taken.add(w); continue
         if not LATE_OK:                                     # its slot passed while it was held: the slot is skipped
             print(c, "verified after its slot passed: slot skipped, not posted")
             ver.pop(c); continue
