@@ -1,5 +1,5 @@
 """voice an episode through fs_gate: python voice.py CODE K OUTDIR [lines]"""
-import sys, os, json, time
+import sys, os, json, time, re
 FS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,FS); os.chdir(FS)
 import numpy as np, soundfile as sf, torch; torch.set_num_threads(int(os.environ.get("FS_THREADS","4")))
 from fisabil_eps import EPS, VOICE
@@ -76,6 +76,13 @@ for i in idx:
         r=ear.judge(p,text)
         if "واحدة" in FT.bare(text) and any("واحد" not in h for h in r["heard"].values()):   # moaz: واحدة WITH its alif
             r["bad"]=list(r["bad"])+["واحدة"]
+        # moaz Dec 13 20:50Z: «واحدة» skimmed (0.22 s in A08 L0, natural 0.34-0.38 s) and «بس؟» said "bassa/bassah"
+        for w,a,b in wv:
+            if FT.bare(w).strip("؟!.،…") in ("واحدة","وواحدة") and b-a<0.30: r["bad"]=list(r["bad"])+["واحدة (rushed %.2fs)"%(b-a)]
+        _per,_=fs_gate.split_words(tg,syms)
+        for j,t in enumerate(toks):
+            if FT.bare(t).strip("؟!.،…")=="بس" and j<len(_per) and _per[j] and re.fullmatch(r"[aiueoAIUEO]+",_per[j][-1]):
+                r["bad"]=list(r["bad"])+["بس (vowel/h after s: %s)"%" ".join(_per[j])]
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
