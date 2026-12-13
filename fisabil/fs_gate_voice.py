@@ -83,6 +83,9 @@ for i in idx:
         for j,t in enumerate(toks):
             if FT.bare(t).strip("؟!.،…")=="بس" and j<len(_per) and _per[j] and re.fullmatch(r"[aiueoAIUEO]+",_per[j][-1]):
                 r["bad"]=list(r["bad"])+["بس (vowel/h after s: %s)"%" ".join(_per[j])]
+            # moaz Dec 13 21:39Z: «بعد النطة.» sounded like an added letter = final taa marbuta said as a long, heavy aa
+            if FT.bare(t).strip("؟!.،…").endswith("ة") and j<len(_per) and _per[j] and _per[j][-1] in ("aa","AA"):
+                r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]; print("   final ة long:",FT.bare(t)," ".join(_per[j]),flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
