@@ -28,5 +28,7 @@ jobs:
         run: |
           pip install -q modal
           export MODAL_TOKEN_ID="$(printf %s "$MODAL_TOKEN_ID" | tr -d '[:space:]')" MODAL_TOKEN_SECRET="$(printf %s "$MODAL_TOKEN_SECRET" | tr -d '[:space:]')"
+          case "$MODAL_TOKEN_SECRET" in -*) MODAL_TOKEN_SECRET="as$MODAL_TOKEN_SECRET"; echo "secret was missing its leading as: added";; esac
+          case "$MODAL_TOKEN_ID" in -*) MODAL_TOKEN_ID="ak$MODAL_TOKEN_ID";; esac
           case "$MODAL_TOKEN_ID" in as-*) t="$MODAL_TOKEN_ID"; MODAL_TOKEN_ID="$MODAL_TOKEN_SECRET"; MODAL_TOKEN_SECRET="$t"; echo "the two secrets were swapped: using them the right way round";; esac
           modal run modal_assets/modal_probe.py
