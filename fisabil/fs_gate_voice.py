@@ -49,7 +49,8 @@ for i in idx:
         modes={j:("diac" if FT.LEX.get(FT.lex_key(t),("","",""))[2]=="moaz" else "bare") for j,t in enumerate(toks)}
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
-    for k in range(K):
+    KL=max(K,6) if "واحدة" in FT.bare(text) else K     # a take that drops the alif of واحدة can never ship: allow more rolls
+    for k in range(KL):
         say=FT.build_input(text,modes); raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
         tts.synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
         # pauses first: close in-phrase gaps, then every check runs on the audio that ships
@@ -96,6 +97,7 @@ for i in idx:
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if (TREF or ABANK or x[1]>=1.3)}|{fs_ear.norm(w) for w,_ in heavy_bad}
         for j,t in enumerate(toks):
             if PLAIN: break
+            if FT.lex_key(t) in FT.FIRST_MODE: continue      # moaz ruled on this spelling: re-roll the take, never respell (Dec 13: a flip fed «وَاحْدَة» and lost the alif)
             if fs_ear.norm(t) in badw or fs_ear.norm(tg[j]) in badw: modes[j]=FT.next_mode(modes[j],FT.lex_key(t))
     best=min(cands,key=lambda c:(c["score"],c["k"]))
     os.replace(best["path"],f"{OUT}/L{i:02d}.wav")
