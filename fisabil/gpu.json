@@ -1,6 +1,6 @@
 {
  "_comment": "Fi Sabil GPU voicing. route r5 (Dec 13, moaz chose his private Kaggle GPU): retrained voice r1..r5 from the private dataset fisabil-voice-private + fs_gate_batch.py; takes come back to fisabil/gpu_takes/<CODE>/.",
- "mode": "manage",
+ "mode": "push",
  "route": "r5",
  "wave": "r5a",
  "episodes": [
@@ -112,5 +112,5 @@
   "r5a"
  ],
  "per_gpu": 1,
- "_note": "r5a: PyPI omnivoice 0.2.1 has no cli.merge_lora -> kernel installs the git commit used locally (4d5ed0f). Old queued r5a-3/4 kernels hold the 2 GPU slots until they run and fail."
+ "_note": "r5a re-push 17:55Z: Mariam lines on the stock voice (r5 drifted her deeper in 61% of takes), third pass in fs_gate_batch, OmniVoice from git."
 }

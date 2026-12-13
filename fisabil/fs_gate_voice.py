@@ -10,6 +10,11 @@ EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 el
 MODEL=os.environ.get("FS_VOICE_MODEL")       # retrained voice (private, see VOICE_FIX_ROUTE.md); None = stock VoiceTut
 DEV=os.environ.get("FS_DEVICE","cpu"); DT="float32" if DEV=="cuda" else "bfloat16"     # Kaggle T4: no fast bf16
 tts=VoiceTutTTS.from_pretrained(MODEL,device=DEV,dtype=DT,language="arz") if MODEL else VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz")
+# Dec 13: with r5 Mariam slid to a deeper voice in 61% of takes (Mohammed 10%; stock VoiceTut 0 of 4 on the same line):
+# the retraining on moaz's (male) reading pulled the female speaker down. FS_VOICE_MODEL_E=stock voices Mariam's lines
+# with the stock model (the one his accepted B03 «المية» take came from); Mohammed keeps the retrained voice.
+ME=os.environ.get("FS_VOICE_MODEL_E")
+TTS_E=tts if not ME or ME==MODEL else (VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz") if ME=="stock" else VoiceTutTTS.from_pretrained(ME,device=DEV,dtype=DT,language="arz"))
 PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
 SSL=None
 if os.environ.get("FS_SSL_REF")=="1":          # moaz's reading of this exact line (private native index): per-word SSL distance
@@ -53,7 +58,7 @@ for i in idx:
     KL=max(K,6) if "واحدة" in FT.bare(text) else K     # a take that drops the alif of واحدة can never ship: allow more rolls
     for k in range(KL):
         say=FT.build_input(text,modes); raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
-        tts.synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
+        (TTS_E if who=="E" else tts).synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
         # pauses first: close in-phrase gaps, then every check runs on the audio that ships
         try:
             wt=word_times(raw,btext); wv,cut=P.tighten(raw,p,[list(x) for x in wt],btext,beats=FW.script_beats(btext),min_gap=0.12)

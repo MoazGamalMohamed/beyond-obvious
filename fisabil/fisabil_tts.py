@@ -168,6 +168,8 @@ def build_input(text, modes):
             if not HAR.search(a):                            # plain spelling, as Egyptians write it: the voice's
                 return a                                     # native prior adds the construct -it itself (Dec 7
             return fix(a)                                    # test: «مية البحر» -> mɔyyit il-baḥr, heavy)
+        if mode == "bare" and k in FIRST_MODE and FIRST_MODE[k] == "bare":
+            return bare(t)                                   # moaz-accepted plain spelling (B03 «المية»), even for AMBIG words
         if bare(t) in AMBIG or mode == "diac":
             return fix(diac)
         if i in cons:
