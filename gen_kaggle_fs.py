@@ -44,6 +44,13 @@ CLAIMS = os.path.join(FS, "gpu_claims.json")
 N_SHARDS = int(CFG.get("shards", 2))
 TAKES = int(CFG.get("takes", 12))
 PER_GPU = int(CFG.get("per_gpu", 1))
+# Dec 13 (moaz): route "r5" = the retrained voice + fs_gate_batch.py (VOICE_FIX_ROUTE.md). Its kernel also mounts the
+# PRIVATE dataset <user>/fisabil-voice-private (fisabil_private_ds.yml) and returns takes/<CODE>/L*.wav|json, which
+# harvest puts in fisabil/gpu_takes/ (packaged into vo/ + rendered as a separate step).
+ROUTE = CFG.get("route", "")
+if ROUTE == "r5":
+    TPL = os.path.join(HERE, "kaggle_assets", "fs_r5_kernel.py")
+TAKES_DIR = os.path.join(FS, "gpu_takes")
 
 
 def log(*a):
@@ -93,7 +100,7 @@ def pack_dataset(user, codes, nonce):
         for p in glob.glob(os.path.join(FS, "*.py")) + glob.glob(os.path.join(FS, "films", "*.py")) + data + [
                 os.path.join(FS, "NONCE"), os.path.join(FS, "eps"), os.path.join(FS, "assets")]:
             tf.add(p, arcname=os.path.relpath(p, HERE), filter=lambda t: None if "__pycache__" in t.name else t)
-        for c in codes:
+        for c in ([] if ROUTE == "r5" else codes):          # r5 voices from scratch: no old takes needed
             for p in [q for q in glob.glob(os.path.join(VO, c + "*")) if ".wav.c" not in q]:
                 if p.endswith(".json"):          # takes are referenced by absolute path: point them at the kernel's copy
                     import io
@@ -135,7 +142,7 @@ def push_kernel(user, ds, codes, nonce, slug):
     open(os.path.join(K_DIR, "fs_voice_kernel.py"), "w").write(body)
     json.dump({"id": f"{user}/{slug}", "title": slug.replace("-", " "), "code_file": "fs_voice_kernel.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "dataset_sources": [ds], **({"machine_shape": ACC} if ACC else {})},
+               "dataset_sources": [ds] + ([f"{user}/fisabil-voice-private"] if ROUTE == "r5" else []), **({"machine_shape": ACC} if ACC else {})},
               open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
     # accelerator "" = Idiom Zoo's working config (enable_gpu only, Kaggle picks the GPU)
     r, out = run(["kaggle", "kernels", "push", "-p", K_DIR] + (["--accelerator", ACC] if ACC else []))
@@ -247,6 +254,17 @@ def harvest(user, slug, sh, nonce):
     if summ.get("nonce") not in (None, nonce):
         log("ERROR:", slug, "output belongs to another version"); return [], summ
     done = []
+    tk = os.path.join(dl, "fs_takes.tar.gz")
+    if os.path.exists(tk):                                   # route r5
+        with tarfile.open(tk) as tf:
+            for m in tf.getmembers():
+                if m.isfile() and re.match(r"^takes/(FS-[A-Z]\d+/(L\d\d\.(wav|json)|FIXED)|FS-[A-Z]\d+\.log)$", m.name):
+                    m.name = m.name[len("takes/"):]; tf.extract(m, TAKES_DIR)
+        for c, v in summ.get("codes", {}).items():
+            log(f"--- {c}: {v.get('min')} min, fixed {v.get('fixed')}, scores {v.get('scores')}")
+            if v.get("fixed"):
+                done.append(c)
+        return done, summ
     tb = os.path.join(dl, "fs_vo.tar.gz")
     if os.path.exists(tb):
         with tarfile.open(tb) as tf:
@@ -351,13 +369,14 @@ def manage(user):
                                     for c, x in summ.get("codes", {}).items() if x.get("takes")})
                     json.dump(st, open(STATE, "w"), indent=1)
                     write_claims(drop=v["codes"])           # harvested: the CPU jobs may touch these codes again
-                    paths = [f"fisabil/gpu_state_{w}.json", "fisabil/gpu_claims.json"]
+                    paths = [f"fisabil/gpu_state_{w}.json", "fisabil/gpu_claims.json", "fisabil/gpu_takes"]
                     for c in v["codes"]:
                         paths += [os.path.relpath(q, HERE) for q in glob.glob(os.path.join(VO, c + "*"))
                                   if ".wav.c" not in q]
                         paths += [f"fisabil/out/{c}.log", f"fisabil/out/{c}.gpu.txt"]
                     commit(f"fisabil GPU voice: {slug} ({len(done)}/{len(v['codes'])} verified)", paths)
-                    dispatch_render(sorted(done, key=posting_key))
+                    if ROUTE != "r5":
+                        dispatch_render(sorted(done, key=posting_key))
                     open_shards -= 1
                     changed = True
             if changed:

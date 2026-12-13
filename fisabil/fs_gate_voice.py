@@ -1,14 +1,15 @@
 """voice an episode through fs_gate: python voice.py CODE K OUTDIR [lines]"""
 import sys, os, json, time
 FS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,FS); os.chdir(FS)
-import numpy as np, soundfile as sf, torch; torch.set_num_threads(4)
+import numpy as np, soundfile as sf, torch; torch.set_num_threads(int(os.environ.get("FS_THREADS","4")))
 from fisabil_eps import EPS, VOICE
 import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
 from voicetut_tts import VoiceTutTTS, GenerationParams
 code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
 EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
 MODEL=os.environ.get("FS_VOICE_MODEL")       # retrained voice (private, see VOICE_FIX_ROUTE.md); None = stock VoiceTut
-tts=VoiceTutTTS.from_pretrained(MODEL,device="cpu",dtype="bfloat16",language="arz") if MODEL else VoiceTutTTS.from_pretrained(device="cpu",dtype="bfloat16",language="arz")
+DEV=os.environ.get("FS_DEVICE","cpu"); DT="float32" if DEV=="cuda" else "bfloat16"     # Kaggle T4: no fast bf16
+tts=VoiceTutTTS.from_pretrained(MODEL,device=DEV,dtype=DT,language="arz") if MODEL else VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz")
 PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
 SSL=None
 if os.environ.get("FS_SSL_REF")=="1":          # moaz's reading of this exact line (private native index): per-word SSL distance
