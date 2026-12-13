@@ -9,7 +9,7 @@ Private inputs live ONLY in the private Modal volume "fs-voice-private" (fs_priv
 dataset by the workflow). Returned: synthetic takes + check reports -> fisabil/gpu_takes/<CODE>/ (installed + rendered by
 the voice thread, never published straight from here).
 
-  modal run modal_assets/fs_modal_voice.py --codes FS-A14,FS-B14 [--gpu]
+  modal run modal_assets/fs_modal_voice.py --codes FS-A14,FS-B14
 """
 import io, os, sys, json, glob, tarfile, subprocess, shutil, time
 import modal
@@ -80,14 +80,9 @@ def voice_cpu(code):
     return _voice(code, "cpu")
 
 
-@app.function(image=img, volumes={"/vol": vol}, gpu="T4", memory=24576, timeout=4 * 3600)
-def voice_gpu(code):
-    return _voice(code, "cuda")
-
-
 @app.local_entrypoint()
-def main(codes: str, gpu: bool = False):
-    fn = voice_gpu if gpu else voice_cpu
+def main(codes: str):
+    fn = voice_cpu        # GPU needs a card on the Modal account (moaz chose CPU, no card)
     dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fisabil", "gpu_takes")
     for res in fn.map(codes.split(","), return_exceptions=True):
         if isinstance(res, Exception):

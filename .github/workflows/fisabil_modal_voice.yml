@@ -41,7 +41,7 @@ jobs:
         run: |
           codes=$(python3 -c "import json;print(','.join(json.load(open('modal_assets/voice_job.json'))['codes']))")
           echo "codes: $codes"
-          modal run modal_assets/fs_modal_voice.py --codes "$codes" 2>&1 | tee /tmp/modal.log | grep -vE "^\s*$" | tail -200
+          set -o pipefail; modal run modal_assets/fs_modal_voice.py --codes "$codes" 2>&1 | tee /tmp/modal.log | grep -vE "^\s*$" | grep -vE "Downloading|Collecting|Installing|Requirement" | tail -200
       - name: Commit takes
         if: always()
         run: |
