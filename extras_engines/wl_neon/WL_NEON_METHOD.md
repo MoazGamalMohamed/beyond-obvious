@@ -58,6 +58,30 @@ Already built or published videos are not re-rendered.
 - Voice on top: bed about 21 dB under the voice and ducked slowly under each line; accents about 13 dB under.
 - Final mix -14 LUFS, true peak under -1 dB.
 
+## Episode template: one file, one command (added Dec 12, for the February batch on)
+
+Folder `kit/`: `wl_kit.py` (everything shared: look, text, stage, Watt, drawing parts, voice, word times, score, mix,
+render, gate), `neon.py` (primitives), `wl_make.py` (the command), `episodes/WL-N01_gold-cube.py` (the approved
+sample, written as the template).
+
+1. Copy `episodes/WL-N01_gold-cube.py` to `episodes/WL-NNN_slug.py`. Fill `SPEC`: `id`, `slug`, `title`, `lines`
+   (last line = the follow nudge), `gaps`, `speed`, `sources` (every number with its source and check date) and
+   `next_tease`.
+2. `python wl_make.py episodes/WL-NNN_slug.py voice` makes the narration and the word times and prints what was
+   heard and the pace (keep 160-175 wpm; change `speed`, never time-stretch).
+3. Write the cue words with `wt("word", after_seconds)` (the moment that word is spoken), then the scenes
+   `sc_*(c, t)` and `SCENES = [(start, scene), ...]`, then `cues()` (every sound accent: open, pick, cut, ask, ask2,
+   no, land, ding, ding2, drop, follow) and `K.register(...)` (chords per stretch, riser, hush, sheet times).
+   Every visual beat hangs on a cue word, never on a typed number of seconds.
+4. `python wl_make.py episodes/WL-NNN_slug.py sheet`, LOOK at `out/WL-NNN_slug.sheet.png`, fix overlaps.
+5. `python wl_make.py episodes/WL-NNN_slug.py` builds everything and ends with the audio gate. Exit code 1 = gate
+   failed = not publishable. Output: `out/WL-NNN_<slug>.mp4` + `.lines.json` (publish_wl.py and the gate read it).
+
+UP NEXT end card: set `next_tease` (60 characters at most; a question or a claim, never the answer; A teases the
+same day's B, B teases the next day's A). It cuts in 0.55 s after the follow line with its own chime and holds 1.9 s
+as the last frame. With `next_tease: None` the film loops back to its hook frame as WL-N01 does.
+Checked Dec 12: the template file gives frames identical to the approved WL-N01 and its mix passes the gate.
+
 ## Raising the bar each time
 After every short, write one line here: what was new, and what the numbers said once it is posted
 (retention at 3 s and at the end, replays, follows). Keep what works, drop what does not.
@@ -73,3 +97,12 @@ After every short, write one line here: what was new, and what the numbers said 
   BEFORE the last word, or the FOLLOW pill covers it after 0.2 s; keep ultras at 13-16 words (Kokoro at 1.14 runs
   190+ wpm on 18 words); grep the full WL caption list by meaning, not one keyword (two early picks repeated WL-136
   and WL-E19). To try next: per-word caption highlight, a second character for scale gags.
+- March ultras WL-E30..E38 (Dec 14, `ultras/wlu_10..18.py`): new kinds of to-scale picture: a size swap on the
+  same Watt (Earth crushed to a 1.8 cm marble, his hair counter running to 100,000), a cutaway at true thickness
+  (half of Earth's air 0.035 mm next to one 0.07 mm hair on an apple-sized Earth), a 100-block scale that recolours
+  into 60/36/4, all 68 digits of 52! on screen, a 30 m gold line beside buses drawn at 30 px per metre, and a
+  pull-back from a candle to a pinprick 2.6 km away. Lessons: Inter Display has no card-suit glyphs (they render
+  as boxes), so use rank letters; labels that sit near the top caption (y < 420) collide with it and the FOLLOW pill,
+  so put scene labels under the picture; on 5.5-6.5 s clips the kit's loudness loop landed 1-1.5 LU low (-15.3), so
+  check `lufs` in each .audioqa.json and relevel with `ultras/relevel.sh` (gain + limiter on the audio only, video
+  copied, then re-run the gate). To try next: per-word caption highlight, a second character for scale gags.

@@ -53,6 +53,27 @@ def phrase_lines(ctx):
     return best[1], 44
 
 
+MEANING_SIZE = 56
+
+
+def meaning_lines(ctx):
+    """The "= meaning" card: one pill if it fits, else two balanced pills (March 2027 fix: long
+    meanings such as "be upset about something you can't change" ran off both edges)."""
+    one = "= " + MEANING.lower()
+    D.font(ctx, MEANING_SIZE)
+    if D.text_w(ctx, one) + 36 <= MAX_PILL_W:
+        return [one]
+    words = one.split()
+    best = None
+    for k in range(2, len(words)):
+        a, b = " ".join(words[:k]), " ".join(words[k:])
+        wmax = max(D.text_w(ctx, a), D.text_w(ctx, b))
+        if best is None or wmax < best[0]:
+            best = (wmax, [a, b])
+    assert best[0] + 36 <= MAX_PILL_W, f"meaning too long even on two lines: {MEANING}"
+    return best[1]
+
+
 def micro_hud(ctx, t, vignette=True):
     tt = t - TA
     _izc = sys.modules.get("iz_pack_common")
@@ -71,9 +92,11 @@ def micro_hud(ctx, t, vignette=True):
         D.label(ctx, "WHAT DOES IT MEAN?", W / 2, 345 + dy, 46, WHITE, INK, alpha=kq)
     km = ease_out_back(prog(t, TM + 0.05, TM + 0.4))
     if km > 0.03:
-        ctx.save(); ctx.translate(W / 2, 352 + dy); ctx.scale(km, km); ctx.rotate(0.02)
-        D.label(ctx, "= " + MEANING.lower(), 0, 0, 56, INK, (1.0, 0.86, 0.25))
-        ctx.restore()
+        mlines = meaning_lines(ctx)
+        for i, s in enumerate(mlines):
+            ctx.save(); ctx.translate(W / 2, 352 + dy + i * 70); ctx.scale(km, km); ctx.rotate(0.02)
+            D.label(ctx, s, 0, 0, MEANING_SIZE, INK, (1.0, 0.86, 0.25))
+            ctx.restore()
     follow_chip(ctx, t)
     IZ.iz_tag(ctx)
 
