@@ -118,7 +118,7 @@ jobs:
           export FS_VOICE_MODEL=/tmp/m/merged860 FS_VOICE_MODEL_E=/tmp/m/mergedM3 FS_SSL_REF=1 FS_DEVICE=cpu FS_THREADS=4 \
                  FS_NATIVE_DIR=$FS_PRIV/native FS_NATIVE_PRIVATE=$FS_PRIV/priv/ PYTHONUNBUFFERED=1
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
-          T0=$(date +%s); NF=0
+          set +e; set +o pipefail; T0=$(date +%s); NF=0
           for c in $CODES; do
             [ $(( $(date +%s) - T0 )) -gt 17400 ] && { echo "out of time before $c"; break; }
             rm -rf /tmp/chk && mkdir -p /tmp/chk && git fetch -q origin "$GITHUB_REF_NAME" && \
