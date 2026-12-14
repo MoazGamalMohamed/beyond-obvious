@@ -55,7 +55,17 @@ PAL = {
 }
 
 CLIPS = {
-    # filled from the WL SPIN NASA footage search (Earth turning / storms / oceans / sky); clip:key@seconds
+    # NASA public domain: DSCOVR EPIC whole-Earth views (cropped past the corner logo), ISS views of Hurricane Helene,
+    # a P-3 over the Atlantic, Operation IceBridge sea ice. clip:key@seconds
+    "earthA": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=0.5, t=7.5, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
+    "earthB": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=15.0, t=8.5, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
+    "earthC": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=34.0, t=4.0, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
+    "earthD": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=53.5, t=10.0, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
+    "storm":  dict(url="http://images-assets.nasa.gov/video/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station~orig.mp4", credit="NASA Johnson Space Center, International Space Station (public domain)", ss=110.0, t=110.0),
+    "limb":   dict(url="http://images-assets.nasa.gov/video/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station~orig.mp4", credit="NASA Johnson Space Center, International Space Station (public domain)", ss=0.0, t=58.0),
+    "ocean":  dict(url="http://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll06/GSFC_20160913_ORACLES_m12372_broll06~orig.mp4", credit="NASA Goddard, ORACLES campaign (public domain)", ss=5.0, t=34.0),
+    "ice":    dict(url="http://images-assets.nasa.gov/video/GSFC_20140731_OIB_m11621_Across_the_Ross/GSFC_20140731_OIB_m11621_Across_the_Ross~orig.mp4", credit="NASA Goddard, Operation IceBridge (public domain)", ss=70.0, t=14.0),
+    "ice2":   dict(url="http://images-assets.nasa.gov/video/GSFC_20140731_OIB_m11621_Across_the_Ross/GSFC_20140731_OIB_m11621_Across_the_Ross~orig.mp4", credit="NASA Goddard, Operation IceBridge (public domain)", ss=96.0, t=12.0),
 }
 
 NEXT = dict(when="Next Sunday", title="WHAT IF YOU DROVE INTO A FLOODED ROAD?",
@@ -73,10 +83,10 @@ SCRIPT = [
     # ==================== COLD OPEN ====================
     S("cold", "statement",
       "Right now, as you watch this, you are moving faster than a jet airliner. You can't feel it, because everything around you is moving with you.",
-      title="YOU'RE MOVING RIGHT NOW", imgs=["clip:earth@2"]),
+      title="YOU'RE MOVING RIGHT NOW", imgs=["clip:earthA@0"]),
     S("cold", "shot",
       "The ground, the air, the oceans, all of it is riding along on a planet that turns once a day.",
-      imgs=["clip:earth@8"]),
+      imgs=["clip:limb@4"]),
     S("cold", "shot",
       "So what if, right now, the planet stopped? Not slowed down. Stopped. The ground stands still, and Earth keeps circling the Sun as usual.",
       viz="spinspeed"),
@@ -104,16 +114,16 @@ SCRIPT = [
       viz="flyeast"),
     S("hour", "shot",
       "We've only been able to watch this spin directly since eighteen fifty-one. Léon Foucault hung a heavy pendulum from the dome of the Panthéon in Paris, and as the hours passed, the line of its swing slowly turned. The pendulum wasn't turning. The floor was.",
-      imgs=["clip:earth@38"]),
+      imgs=["clip:earthC@0"]),
     S("hour", "statement",
       "The safest place on Earth in that first second would be standing right on the North or South Pole.",
-      title="BEST SEAT: THE POLES", imgs=["clip:ice@2"]),
+      title="BEST SEAT: THE POLES", imgs=["clip:ice@0"]),
 
     # ==================== 2. THE WIND ====================
     S("week", "chapter", "", idx=2, hold=2.4),
     S("week", "shot",
       "But the ground isn't the only thing that was moving. The whole atmosphere was turning with it. And air isn't bolted to anything.",
-      imgs=["clip:storm@2"]),
+      imgs=["clip:storm@0"]),
     S("week", "shot",
       "A strong hurricane has winds of about three hundred kilometres an hour. The fastest gust ever measured on Earth, during a cyclone in Australia in nineteen ninety-six, was four hundred and eight.",
       viz="windbar", vopt={"upto": 2}),
@@ -122,19 +132,19 @@ SCRIPT = [
       viz="windbar"),
     S("week", "shot",
       "A wall of air sweeping the whole planet, eastward, faster than sound. Buildings, forests and topsoil would be scoured away, and friction with the ground would heat the air as it slowed down.",
-      imgs=["clip:storm@8"]),
+      imgs=["clip:storm@20"]),
     S("week", "shot",
       "The oceans would do the same. Water piling up against every coastline that faces east, in surges far bigger than any tsunami.",
-      imgs=["clip:ocean@2"]),
+      imgs=["clip:ocean@0"]),
     S("week", "statement",
       "In the first day, the wind and the water would do more damage than any disaster in human history.",
-      title="THE WHOLE PLANET, ONE STORM", imgs=["clip:storm@14"]),
+      title="THE WHOLE PLANET, ONE STORM", imgs=["clip:storm@40"]),
 
     # ==================== 3. A DAY THAT LASTS A YEAR ====================
     S("year", "chapter", "", idx=3, hold=2.4),
     S("year", "shot",
       "Let's say the air finally calms down. What's life like on a planet that doesn't turn?",
-      imgs=["clip:sunrise@2"]),
+      imgs=["clip:limb@10"]),
     S("year", "shot",
       "Earth still goes around the Sun, so the Sun still moves across your sky. But now it takes a whole year to do it. One day lasts a year.",
       viz="yearday"),
@@ -143,10 +153,10 @@ SCRIPT = [
       viz="yearday"),
     S("year", "shot",
       "The day side would bake for months on end. The night side would get colder and colder, like the long polar winter, but everywhere.",
-      imgs=["clip:sky@2"]),
+      imgs=["clip:ice2@0"]),
     S("year", "shot",
       "Life would be thrown off too. Flowers that open every morning, birds that sing at dawn, your own sleep: almost every living clock on Earth is set to a twenty-four hour day. Now the morning comes once a year.",
-      imgs=["clip:sunrise@14"]),
+      imgs=["clip:limb@44"]),
     S("year", "shot",
       "And the weather would change completely. Today, Earth's spin bends every big wind into a curve. That's why storms spin.",
       viz="nocyclone"),
@@ -158,7 +168,7 @@ SCRIPT = [
       viz="nocyclone", vopt={"off": True}),
     S("year", "statement",
       "No spin, no hurricanes. Every storm you've ever seen on a weather map is Earth's rotation, made visible.",
-      title="STORMS SPIN BECAUSE EARTH SPINS", imgs=["clip:storm@20"]),
+      title="STORMS SPIN BECAUSE EARTH SPINS", imgs=["clip:storm@60"]),
 
     # ==================== 4. THE OCEANS MOVE ====================
     S("k1000", "chapter", "", idx=4, hold=2.4),
@@ -179,7 +189,7 @@ SCRIPT = [
       viz="newmap"),
     S("k1000", "shot",
       "On that model, the highest ground, in the Andes, would stand about twelve kilometres above the new sea level, higher than Everest stands today.",
-      imgs=["clip:earth@14"]),
+      imgs=["clip:earthB@0"]),
     S("k1000", "statement",
       "Earth's spin decides where its oceans are. Stop it, and the map of the world redraws itself.",
       title="A NEW MAP OF THE WORLD", viz="newmap"),
@@ -188,7 +198,7 @@ SCRIPT = [
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "Here's the part that sounds like science fiction but isn't. Earth really is slowing down, right now.",
-      imgs=["clip:sky@8"]),
+      imgs=["clip:earthA@3"]),
     S("million", "shot",
       "The Moon pulls the oceans into tides, and the tides rub against the sea floor like a brake. Every century, the day gets about two thousandths of a second longer.",
       viz="daygrow"),
@@ -200,19 +210,19 @@ SCRIPT = [
       viz="daygrow"),
     S("million", "shot",
       "If you like this kind of what-if, follow What If Lab. There's a new film like this every Sunday.",
-      title="FOLLOW: A NEW FILM EVERY SUNDAY", imgs=["clip:earth@20"]),
+      title="FOLLOW: A NEW FILM EVERY SUNDAY", imgs=["clip:earthD@0"]),
     S("million", "statement",
       "Earth is stopping. Just not today. And not for a very, very long time.",
-      title="IT'S ALREADY HAPPENING", imgs=["clip:ocean@8"]),
+      title="IT'S ALREADY HAPPENING", imgs=["clip:ocean@14"]),
 
     # ==================== 6. WHY IT WON'T STOP ====================
     S("payoff", "chapter", "", idx=6, hold=2.4),
     S("payoff", "shot",
       "So could Earth ever stop the way we imagined? No. A spinning planet keeps spinning unless something pushes back on it, and there's nothing out there that could stop it in a second.",
-      imgs=["clip:earth@26"]),
+      imgs=["clip:earthB@2"]),
     S("payoff", "shot",
       "At the rate the tides work, Earth would need far longer than the Sun has left to slow to a stop. The Sun will swell into a red giant long before that.",
-      imgs=["clip:sunrise@8"]),
+      imgs=["clip:limb@30"]),
     S("payoff", "shot",
       "And some things we never think about depend on that spin. Weather satellites hang over one spot because they circle once a day, exactly as fast as the ground turns. On a stopped Earth, they'd sweep across the sky.",
       viz="geosat"),
@@ -227,7 +237,7 @@ SCRIPT = [
       viz="spinrecap"),
     S("payoff", "statement",
       "You're riding a planet at over a thousand kilometres an hour. The best thing about it is that it never, ever stops.",
-      title="ENJOY THE RIDE", imgs=["clip:earth@32"]),
+      title="ENJOY THE RIDE", imgs=["clip:earthD@1"]),
     S("payoff", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=4.0),
 ]
 
@@ -240,7 +250,7 @@ Sources: Esri (W. Fraczek, 2010, "Why the Earth would be a different place if it
 TAGS = "#whatif #earth #science #physics #whatiflab"
 
 THUMB = {
-    "img": "clip:earth@2",
+    "img": "clip:earthA@2",
     "lines": [("WHAT IF EARTH", "F4F7FB"), ("STOPPED SPINNING?", "FFB347")],
     "sub": "You'd keep going east at 1,670 km/h.",
     "size": 112,
