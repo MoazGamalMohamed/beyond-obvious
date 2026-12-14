@@ -27,7 +27,7 @@ NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي"
 VOWEL_LETTERS = set("اويء")            # long-vowel letters + a hamza seat: spelled by ear, never a consonant slip
 # (script letter, heard letter) pairs that are the SAME sound in Egyptian speech
 EQUIV = {("ق", "ء"), ("ق", "ا"), ("ء", "ا"), ("ء", "ق"),
-         ("ث", "ت"), ("ث", "س"), ("ذ", "د"), ("ذ", "ز"), ("ظ", "ض"), ("ظ", "ز"),
+         ("ث", "ت"), ("ث", "س"), ("ذ", "د"), ("ذ", "ز"), ("ظ", "ض"), ("ظ", "ز"), ("ض", "ظ"),   # ض heard ظ = MSA spelling of the same sound (نضف/نظف)
          ("ه", "ة"), ("ا", "ه"), ("ه", "ا")}   # final -a written ا or ه/ة (برا / بره)
 CONS_PAIRS_HEAVY = {("ص", "س"), ("س", "ص"), ("ط", "ت"), ("ت", "ط"), ("ض", "د"), ("د", "ض"), ("ح", "ه"), ("ه", "ح"),
                     ("ع", "ء"), ("ع", "ا"), ("خ", "ه"), ("ق", "ك"), ("ك", "ق"), ("ظ", "ذ")}
