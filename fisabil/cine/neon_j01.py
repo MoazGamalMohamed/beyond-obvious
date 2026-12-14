@@ -862,8 +862,9 @@ def sheet(out, a=0, b=None, shotfn=None, cols=4):
     for i in range(a, b + 1):
         nx = T[i + 1] if i + 1 < len(T) else END - 0.8
         ts += [T[i] + 0.3 * (nx - T[i]), T[i] + 0.85 * (nx - T[i])]
-    rows = (len(ts) + cols - 1) // cols; sh = Image.new("RGB", (480 * cols, 270 * rows))
-    for k, x in enumerate(ts): sh.paste(Image.fromarray(frame(x, shotfn)).resize((480, 270)), ((k % cols) * 480, (k // cols) * 270))
+    tw, th = W // 4, H // 4
+    rows = (len(ts) + cols - 1) // cols; sh = Image.new("RGB", (tw * cols, th * rows))
+    for k, x in enumerate(ts): sh.paste(Image.fromarray(frame(x, shotfn)).resize((tw, th)), ((k % cols) * tw, (k // cols) * th))
     sh.save(out)
 
 

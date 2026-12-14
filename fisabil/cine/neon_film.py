@@ -18,8 +18,9 @@ from neon import (stroke, fill, circle, line, glow_blob, text, caption, characte
                   back, lerp, col, ar_num, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
 
 W, H, FPS = 1920, 1080, 30
+if os.environ.get("NEON_VERTICAL") == "1": W, H = 1080, 1920     # 9:16 shorts (neon_short.py sets this before importing)
 N.W, N.H, N.CX = W, H, W / 2
-G = N.G = 880
+G = N.G = 880 if W > H else 1300
 CX = W / 2
 SAND = (236, 200, 132); PINK = (255, 120, 170)
 
