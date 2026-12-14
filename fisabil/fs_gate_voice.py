@@ -117,6 +117,14 @@ for i in idx:
             # moaz Dec 14 14:52Z: «بيوصّل» (conveys) needs the doubled ص
             if "وصّ" in t and j<len(_per) and not any(x in ("SS","ss") for x in _per[j]):
                 r["bad"]=list(r["bad"])+[bt]; print("   ص shadda missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 16:42Z: «قالي» = qal-li, shadda on the lam (B11 said qaa-lii)
+            if bt in ("قالي","ومحدش قالي") and j<len(_per) and not any(x in ("ll","LL") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   ل shadda missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 16:42Z: «العضم» has a fatha on ع (B11 line 4 said ʕuDm)
+            if "عضم" in bt and j<len(_per) and "E" in _per[j]:
+                _k=_per[j].index("E")
+                if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","aa","AA"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   عضم fatha missing:",bt," ".join(_per[j]),flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
