@@ -20,7 +20,12 @@ OUT = os.path.join(HERE, "fisabil", "out")
 YT_DIR = os.environ.get("FS_AUTOPOST", "/mnt/project-files/studio/autopost")
 FIRST_DAY = datetime.date(2026, 12, 8)          # episode number 02 -> this day
 SLOT = {"A": 17, "B": 20}                        # UTC hour
-CAIRO = {"A": "7 PM", "B": "10 PM", "U": "5 PM"}
+CAIRO = {"A": "7 PM", "B": "10 PM", "U": "5 PM", "P": "3 PM"}
+# Physics of Danger daily shorts (FS-Pxxx, cine thread pictures, moaz Dec 14: start Dec 15): one a day at 13:00Z
+# = 3 PM Cairo (clear of A 17:00Z, B 20:00Z, U 15:00Z). Mixing cleaners (P013) opens, then P012, then P014 on.
+POD_HOUR = 13
+POD_FIRST = datetime.date(2026, 12, 15)
+POD_ORDER = [13, 12] + list(range(14, 100))
 # Ultra-shorts (FS-Uxx, ~7 s, moaz Dec 8-9): their own calendar, Mon + Thu 15:00Z = 5 PM Cairo, from Jan 4 2027
 ULTRA_HOUR = 15
 ULTRA_DAY = {n: datetime.date(2027, 1, d) for n, d in
@@ -41,6 +46,10 @@ def plan():
             if n not in ULTRA_DAY:
                 continue
             day, hour = ULTRA_DAY[n], ULTRA_HOUR
+        elif s == "P":
+            if n not in POD_ORDER:
+                continue
+            day, hour = POD_FIRST + datetime.timedelta(days=POD_ORDER.index(n)), POD_HOUR
         elif s in SLOT:
             day, hour = FIRST_DAY + datetime.timedelta(days=n - 2), SLOT[s]
         else:
