@@ -502,12 +502,13 @@ def lerp3(a, b, k): return tuple(lerp(a[i], b[i], k) for i in range(3))
 def endcard(c, u):
     N.text(c, "حصل فعلاً", CX, 560, 150, PAPER, smooth(seg(u, 0.2, 0.9)), 0.84 + 0.16 * back(seg(u, 0.2, 1.0)), wt="Black")
     soft_rect(c, CX - 150, 650, CX + 150, 656, GOLD, smooth(seg(u, 0.6, 1.1)))
+    N.text(c, "أغرب من الخيال", CX, 744, 74, GOLD, smooth(seg(u, 0.7, 1.25)), wt="ExtraBold")   # closing line (moaz)
     # follow nudge (after the payoff), tied to a reason
     af = smooth(seg(u, 1.3, 1.8))
     if af > 0.01:
         c.drawRoundRect(skia.RRect.MakeOval(skia.Rect.MakeLTRB(CX - 300, 900, CX + 300, 1010)) if False else skia.Rect.MakeLTRB(CX - 320, 900, CX + 320, 1012), 54, 54,
                         skia.Paint(AntiAlias=True, Color=col((214, 70, 64), 0.92 * af)))
-        N.text(c, "تابِع — كل يوم قصة حقيقية متتصدّقش", CX, 956, 46, PAPER, af, wt="ExtraBold", maxw=560)
+        N.text(c, "تابِع — قصة جديدة كل يوم", CX, 956, 48, PAPER, af, wt="ExtraBold", maxw=560)
     # open loop -> tomorrow's story (Harrison Okene)
     al = smooth(seg(u, 2.3, 2.8))
     if al > 0.01:
@@ -576,44 +577,62 @@ def _chord(t, roots, amp=0.2, det=0.004):
 
 
 def score(out):
-    n = int(DUR * SR); tt = np.arange(n) / SR; mix = np.zeros(n)
-    A = 55.0; C = 65.41; E = 82.41; G = 98.0; F = 87.31; D = 73.42       # low notes (Hz)
-    # section pads (A-minor tension -> C-major resolve)
-    segs = [(A0, C0, [A, C, E], 0.16), (C0, D0, [A, C, E], 0.2), (D0, F0, [A, D, F], 0.18),
-            (F0, G0, [A, C, E], 0.16), (G0, DUR, [C, E, G], 0.2)]
-    for (s0, s1, roots, amp) in segs:
-        i0, i1 = int(s0 * SR), int(s1 * SR)
-        seg_t = tt[i0:i1]
-        env = _env(len(seg_t), 0.6, 0.2, 0.9, 0.6)
-        mix[i0:i1] += _chord(seg_t, roots, amp) * env
-    # heartbeat from the storm, quickening into the fall
-    def thump(at, f=52, amp=0.5, dec=0.22):
-        i = int(at * SR); k = int(dec * SR); e = np.exp(-np.linspace(0, 6, k))
-        mix[i:i + k] += amp * np.sin(2 * np.pi * f * np.arange(k) / SR) * e
-    bt = B0; step = 0.9
-    while bt < D0 + 2.5:
-        thump(bt); step = max(0.42, step - 0.05); bt += step
-    # riser + boom into the lightning strike
-    ri0, ri1 = int((C0 - 0.8) * SR), int((C0 + 0.1) * SR)
-    rt = np.arange(ri1 - ri0) / SR
-    mix[ri0:ri1] += 0.25 * np.sin(2 * np.pi * (300 + 900 * (rt / max(rt[-1], 1e-3))) * rt) * np.linspace(0, 1, len(rt)) ** 2
-    thump(C0 + 0.08, f=44, amp=0.9, dec=0.6)
-    thump(D0, f=40, amp=0.8, dec=0.5)
-    # gentle plucked arpeggio over the resolve (rescue + payoff)
-    def pluck(at, f, amp=0.14, dec=0.5):
-        i = int(at * SR); k = int(dec * SR)
-        if i + k > n: k = n - i
-        e = np.exp(-np.linspace(0, 5, k))
-        mix[i:i + k] += amp * (np.sin(2 * np.pi * f * np.arange(k) / SR) + 0.3 * np.sin(4 * np.pi * f * np.arange(k) / SR)) * e
-    arp = [C * 4, E * 4, G * 4, C * 8, G * 4, E * 4]
-    at = G0
-    for i in range(14):
-        pluck(at, arp[i % len(arp)]); at += 0.42
-    # soft resolve chime at the very end
-    pluck(END0 + 0.2, C * 8, 0.18, 1.2); pluck(END0 + 0.2, E * 8, 0.12, 1.2); pluck(END0 + 0.2, G * 8, 0.1, 1.2)
+    """Serious, attention-holding cinematic bed: a deep drone, a cold minor 'hook' ostinato, a quickening
+    heartbeat, riser+booms at the hits, and a somber (not cheery) resolve. Energy kept low / mid-low so a
+    narrator sits clearly on top (the engine ducks it further under the voice when the package arrives)."""
+    n = int(DUR * SR); mix = np.zeros(n); tt = np.arange(n) / SR
+    A1, A2, A3 = 55.0, 110.0, 220.0
+    C4, D4, E4, B3 = 261.63, 293.66, 329.63, 246.94
 
-    mix = np.tanh(mix * 1.1)
-    mix = (mix / max(1e-3, np.max(np.abs(mix))) * 0.92 * 32767).astype(np.int16)
+    def note(at, dur, f, amp, harms=((1, 1.0), (2, 0.3), (3, 0.1)), atk=0.015, decay=2.2):
+        i = int(at * SR); k = int(dur * SR)
+        if i >= n or k <= 0: return
+        k = min(k, n - i); t = np.arange(k) / SR
+        env = np.exp(-decay * t / max(dur, 1e-3)); ai = min(int(atk * SR), k)
+        if ai: env[:ai] *= np.linspace(0, 1, ai)
+        o = np.zeros(k)
+        for h, ha in harms: o += ha * np.sin(2 * np.pi * f * h * t)
+        mix[i:i + k] += amp * o * env
+
+    def thud(at, f=44, amp=0.6, dec=0.6):
+        i = int(at * SR); k = min(int(dec * SR), n - i)
+        if k <= 0: return
+        t = np.arange(k) / SR
+        mix[i:i + k] += amp * np.sin(2 * np.pi * f * t * (1 - 0.25 * t / max(dec, 1e-3))) * np.exp(-5 * t / dec)
+
+    # deep serious drone (sub + octave), slow swell, present throughout
+    drone = np.sin(2 * np.pi * A1 * tt) + 0.6 * np.sin(2 * np.pi * A2 * tt) + 0.22 * np.sin(2 * np.pi * A3 * tt)
+    mix += 0.11 * drone * (0.55 + 0.45 * np.sin(2 * np.pi * 0.05 * tt - 1.3))
+
+    # the HOOK: a cold minor ostinato (A-C-B-A), repeats to hold attention, fades before the resolve
+    motif = [A3, C4, B3, A3]; mi = 0; mt = 1.3
+    while mt < G0 - 0.4:
+        note(mt, 0.5, motif[mi % 4], 0.095 if mt < D0 else 0.055, harms=((1, 1.0), (2, 0.22))); mi += 1; mt += 0.52
+
+    # heartbeat, quickening from the storm into the fall
+    bt = B0; step = 0.86
+    while bt < D0 + 2.2:
+        thud(bt, f=50, amp=0.3, dec=0.42); step = max(0.4, step - 0.045); bt += step
+
+    # riser + deep booms into the strike and the fall
+    ri0, ri1 = int((C0 - 0.9) * SR), int((C0 + 0.05) * SR); rt = np.arange(ri1 - ri0) / SR
+    mix[ri0:ri1] += 0.17 * np.sin(2 * np.pi * (120 + 480 * rt / max(rt[-1], 1e-3)) * rt) * np.linspace(0, 1, len(rt)) ** 2
+    thud(C0 + 0.05, f=38, amp=0.9, dec=0.9); thud(D0, f=34, amp=0.8, dec=0.8)
+    note(D0, E0 - D0, A2, 0.09, harms=((1, 1.0), (2, 0.18)), atk=0.1)        # tense pedal under the fall
+
+    # alone / walk: sparse and lonely — a distant high note over the drone
+    for at in (E0 + 0.4, F0 + 0.8, F0 + 3.2):
+        note(at, 2.6, E4, 0.045, harms=((1, 1.0), (2, 0.12)), atk=0.5, decay=1.4)
+
+    # payoff + rescue: somber resolve (NOT cheery) — a sustained low chord + a slow, heavy 3-note line
+    for f, a in ((A1, 0.13), (C4, 0.055), (E4, 0.045)):
+        note(G0, DUR - G0, f, a, harms=((1, 1.0), (2, 0.2)), atk=0.7, decay=0.8)
+    for f, at in ((E4, G0 + 0.5), (D4, G0 + 1.7), (C4, G0 + 3.0)):
+        note(at, 1.3, f, 0.07, atk=0.02, decay=1.8)
+    note(END0 + 0.3, DUR - END0 - 0.3, A2, 0.1, harms=((1, 1.0), (2, 0.2)), atk=0.5, decay=0.9)   # final low resolve
+
+    mix = np.tanh(mix * 1.15)
+    mix = (mix / max(1e-3, np.max(np.abs(mix))) * 0.9 * 32767).astype(np.int16)
     with wave.open(out, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())
 
@@ -628,7 +647,7 @@ def render(out):
          # light STATIC grain (no allf=t) keeps the film look but stays compressible (temporal grain bloats the file)
          "-vf", "noise=alls=4,eq=contrast=1.06:saturation=1.1,scale=out_color_matrix=bt709,format=yuv420p",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-colorspace", "bt709", "-color_primaries", "bt709",
-         "-color_trc", "bt709", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k",
+         "-color_trc", "bt709", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k",
          "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for i in range(n):
         ff.stdin.write(np.ascontiguousarray(frame(i / FPS)).tobytes())
