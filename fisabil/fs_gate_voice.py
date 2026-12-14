@@ -40,6 +40,7 @@ PAUSE_AFTER={"بجد":0.18}
 PAUSE_PAIR={("غاز","سام"):0.07}
 LOCKED={"الكوباية","كوباية"}   # words whose accepted spoken form must never be swapped by the retry cycle
 MOAZ_VOWEL={"فراخ":("r",("aa","a","ae")),"سبعمية":("s",("u","U","uu")),"نشف":("$$",("i","I","ii")),"بتدمع":("d",("a","A","aa")),"تنقذ":("t",("i","I","ii")),"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
+MOAZ_VOWEL2={"فراخ":("f",("i","I"))}   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
@@ -155,7 +156,7 @@ for i in idx:
                 if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","aa","AA"):
                     r["bad"]=list(r["bad"])+[bt]; print("   عضم fatha missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 17:06Z: vowel after a given consonant (phone) of a word: «تخنق» tu-, «تخلطش» -li-
-            for _w,(_c,_v) in MOAZ_VOWEL.items():
+            for _w,(_c,_v) in list(MOAZ_VOWEL.items())+list(MOAZ_VOWEL2.items()):
                 if bt.endswith(_w) and j<len(_per) and _c in _per[j]:
                     _k=_per[j].index(_c)
                     if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
