@@ -24,7 +24,9 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, lfilter
 
-RENDER_KIT = os.environ.get("IZ_RENDER_KIT", "/mnt/project-files/studio/concepts/render_kit")
+_KIT_LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "render_kit")   # Dec 14: canonical copy
+RENDER_KIT = os.environ.get("IZ_RENDER_KIT") or (_KIT_LOCAL if os.path.isdir(_KIT_LOCAL)
+                                                 else "/mnt/project-files/studio/concepts/render_kit")
 sys.path.insert(0, RENDER_KIT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core, draw as D, idiomzoo as IZ
@@ -268,6 +270,11 @@ def sfx_track(n, sr):
         if act in ("gag", "explain") and all(abs(t0 - s0) > 0.05 for s0 in starts):
             add(pop, t0)
     add(ding, _TL.payoff0 + 0.1)
+    if endcard_on():                       # end card: pop on the follow chip, a two-note chime on the tease
+        te = end_t()
+        add(pop * 0.8, te); add(ding * 0.7, te + 0.55)
+        hi = ((np.sin(2 * np.pi * 1760 * td) + 0.5 * np.sin(2 * np.pi * 2640 * td)) * np.exp(-td * 5)).astype(np.float32) * 0.07
+        add(hi, te + 0.8)
     return out
 
 
@@ -548,12 +555,120 @@ def draw_hud(ctx, t, vignette=True):
 NUDGE_DEFAULT = "Tomorrow: Bruno gets a NEW one wrong"
 
 
-def follow_nudge(ctx, t):
+# ---- end card (Dec 8, moaz): every batch from February 2027 on, and anything rebuilt ----
+# After the LAST sung word (so always after the payoff) the song's ~2.8 s instrumental tail
+# carries a short end card: the open loop pops first (a TOMORROW card with the next episode's
+# question), then the follow chip with the reason to follow ("Follow for the answer!"), both
+# held on the last frame. (Dec 14: order swapped so the chip reads as the answer to the tease.)
+# config: "next_tease" (no meaning in it), "follow" (chip text), "endcard": false = old nudge.
+FOLLOW_IZ = "Follow: a new song every day"
+ENDCARD_LEN = 1.9      # the video ends this long after the end card starts (the song has faded by then)
+_BANK = None
+
+
+def endcard_on():
+    return _CFG.get("endcard", True) and _CFG.get("nudge", "x") != ""
+
+
+def end_t():
+    """End card start: 0.15 s after the last sung word, leaving at least 1.6 s."""
+    last = max(ln["t1"] for ln in _TL.lines) if _TL.lines else _TL.dur - 2.0
+    return min(last + 0.15, _TL.dur - 1.6)
+
+
+def _plain(s):
+    return " ".join("".join(c for c in s if ord(c) < 0x2190).split())
+
+
+def next_tease():
+    """config next_tease, else the next bank entry's title question (before the quoted phrase)."""
+    global _BANK
+    if _CFG.get("next_tease"):
+        return _CFG["next_tease"]
+    try:
+        if _BANK is None:
+            here = os.path.dirname(os.path.abspath(__file__))
+            for p in (os.path.join(here, "idiom_bank.json"),
+                      "/mnt/project-files/studio/idiomzoo/pipeline/idiom_bank.json"):
+                if os.path.exists(p):
+                    _BANK = json.load(open(p))["queue"]; break
+        n = int(_CFG["id"].split("-")[1]) + 1
+        nxt = next(x for x in _BANK if x.get("id") == f"IZ-{n:03d}")
+        q = _plain(nxt["title"].split('"')[0])
+        return q or f'"{nxt["idiom"]}"'
+    except Exception:
+        return NUDGE_DEFAULT
+
+
+def _wrap(ctx, s, size, maxw):
+    D.font(ctx, size); out = [""]
+    for w in s.split():
+        c = (out[-1] + " " + w).strip()
+        if not out[-1] or D.text_w(ctx, c) <= maxw:
+            out[-1] = c
+        else:
+            out.append(w)
+    return out
+
+
+def tease_card(ctx, t, t0, text, y=1560):
+    """Open loop: a cream card with the tease under Kiki's teal TOMORROW tab."""
+    k = ease_out_back(prog(t, t0, t0 + 0.4))
+    if k < 0.03:  # scale(0) guard
+        return
+    size = 60; ls = _wrap(ctx, text, size, 820)
+    if len(ls) > 2:
+        size = 50; ls = _wrap(ctx, text, size, 880)
+    D.font(ctx, size)
+    w = max(560, max(D.text_w(ctx, x) for x in ls) + 110)
+    lh = size * 1.2; h = len(ls) * lh + 76
+    bob = 7 * math.sin((t - t0) * 5.0)
+    ctx.save(); ctx.translate(W / 2, y + bob); ctx.scale(k, k); ctx.rotate(0.015)
+    D.rrect(ctx, -w / 2 + 10, -h / 2 + 12, w, h, 40); ctx.set_source_rgba(0, 0, 0, 0.28); ctx.fill()
+    D.rrect(ctx, -w / 2, -h / 2, w, h, 40); ctx.set_source_rgb(*IZ.CREAM); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(8); ctx.stroke()
+    for j, x in enumerate(ls):
+        D.text(ctx, x, 0, -h / 2 + 46 + lh * (j + 0.5), size, INK)
+    D.font(ctx, 40); lw = D.text_w(ctx, "TOMORROW") + 40
+    ctx.save(); ctx.translate(-w / 2 + 40 + lw / 2, -h / 2 - 4); ctx.rotate(-0.05)
+    D.label(ctx, "TOMORROW", 0, 0, 40, WHITE, IZ.TEAL)
+    ctx.restore(); ctx.restore()
+
+
+FOLLOW_ANSWER = "Follow for the answer!"
+
+
+def follow_text(tease):
+    """Dec 14 (moaz: "smartly add follow or subscribe"): the follow chip gives a reason. When
+    tomorrow's tease is a question the chip promises its answer, so following closes the loop;
+    otherwise it falls back to the daily-song promise. config "follow" overrides both."""
+    if _CFG.get("follow"):
+        return _CFG["follow"]
+    return FOLLOW_ANSWER if tease.rstrip().endswith("?") else FOLLOW_IZ
+
+
+def end_card(ctx, t):
+    """Open loop first, then the reason to follow: the TOMORROW question pops right after the
+    last sung word, and 0.45 s later the follow chip answers why to follow (about 1.2-1.5 s on
+    screen, held on the last frame)."""
+    te = end_t()
+    if t < te:
+        return
+    tz = next_tease()
+    tease_card(ctx, t, te, tz)
+    follow_nudge(ctx, t, follow_text(tz), te + 0.45, _TL.dur + 1.0)
+
+
+def follow_nudge(ctx, t, txt=None, t0=None, t1=None):
     """Indirect follow cue (VIRAL CRITERIA #11): an on-brand 'come back tomorrow' chip with a
     winking + button over the last ~3 s. It clears 0.3 s before the end so the loop back to
-    the cover stays clean. Text per episode via config "nudge"; "nudge": "" turns it off."""
-    txt = _CFG.get("nudge", NUDGE_DEFAULT)
-    t0, t1 = _TL.dur - 3.3, _TL.dur - 0.3
+    the cover stays clean. Text per episode via config "nudge"; "nudge": "" turns it off.
+    With the end card on (default since Dec 8) end_card() calls it after the last sung word."""
+    if txt is None:
+        if endcard_on():
+            return end_card(ctx, t)
+        txt = _CFG.get("nudge", NUDGE_DEFAULT)
+        t0, t1 = _TL.dur - 3.3, _TL.dur - 0.3
     if not txt or not (t0 <= t < t1):
         return
     a = ease_out_back(prog(t, t0, t0 + 0.35))
@@ -739,6 +854,8 @@ def build(audio_path, aligned_path, cfg, out_dir):
     env = vocal_env(a)
     lines = build_lines(json.load(open(aligned_path)), cfg["hook_phrase"])
     _TL = TLbox(env, dur, lines, cfg.get("bpm", 112), cfg)
+    if endcard_on():                       # cut the silent end of the song's tail: no dead air under the card
+        dur = _TL.dur = min(dur, end_t() + ENDCARD_LEN)
     os.makedirs(out_dir, exist_ok=True)
     n = int(dur * FPS)
     # v2: lay the SFX (whoosh / pop / ding) under the song, soft-limit, then encode (-14 LUFS there)
@@ -778,6 +895,8 @@ def setup_only(audio_path, aligned_path, cfg):
     env = vocal_env(a)
     lines = build_lines(json.load(open(aligned_path)), cfg["hook_phrase"])
     _TL = TLbox(env, dur, lines, cfg.get("bpm", 112), cfg)
+    if endcard_on():                       # cut the silent end of the song's tail: no dead air under the card
+        dur = _TL.dur = min(dur, end_t() + ENDCARD_LEN)
     return dur
 
 
