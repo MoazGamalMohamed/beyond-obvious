@@ -699,6 +699,8 @@ CAP_COL = {"kiki": (0.34, 0.90, 0.78), "bruno": (0.98, 0.80, 0.42), "both": (1.0
 
 
 def draw_captions(ctx, t):
+    if _TL is not None and _TL.lines and t >= end_t():
+        return                                  # the end card owns the screen (a cut-off last chant keeps no caption)
     ln = active_line(t)
     if not ln:
         return
