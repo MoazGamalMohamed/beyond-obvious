@@ -19,8 +19,8 @@ import neon as N
 import neon_j01 as K
 from neon import (stroke, fill, circle, line, glow_blob, text, clamp, seg, smooth, eout, ein, back, lerp, col, ar_num,
                   xmark, check, WHITE, YEL, CYAN, RED, GREEN, ORANGE, DIM)
-from neon_film import W, H, G, CX, cam, cap, big, sky
-from neon_j01 import arrow, ring, tx, wt, water, bubbles
+from neon_film import W, H, G, CX, cam, cap, big, sky, SAND
+from neon_j01 import arrow, ring, tx, wt, water, bubbles, splash
 from rig import figure, point, LEG, EAR, MOUTH, THROAT, CHEST, forearm, palm
 
 assert W == 1080 and H == 1920
@@ -73,11 +73,42 @@ def outro(c, u, d, i, t, teaser=None):
     K.endcard(c, u, i, 900, 1.0)
     if teaser: tx(c, teaser, CX, 1260, 60, DIM, seg(u, 1.2, 1.5), 1, maxw=W * 0.86)
 
-def cfg_default():
+# Each short gets its own key and motif so the daily feed never sounds the same (picked by mood=).
+MOODS = {
+    "tense":  dict(roots=[K.A1, K.F1, K.C2, K.E2 / 2], motif=[659.26, 587.33, 523.25, 493.88, 440.0, 0, 493.88, 0]),
+    "urgent": dict(roots=[K.D2 / 2, K.D2 / 2, K.A1, K.C2], motif=[587.33, 0, 587.33, 698.46, 659.26, 0, 523.25, 587.33], motif_step=0.25),
+    "dark":   dict(roots=[K.E2 / 2, K.C2, K.G1, K.D2 / 2], motif=[493.88, 0, 523.25, 493.88, 392.0, 0, 440.0, 0]),
+    "drive":  dict(roots=[K.G1, K.G1, K.E2 / 2, K.D2 / 2], motif=[392.0, 466.16, 523.25, 0, 587.33, 523.25, 466.16, 0], motif_step=0.375),
+    "water":  dict(roots=[K.F1, K.C2, K.A1, K.G1], motif=[523.25, 0, 698.46, 0, 659.26, 587.33, 0, 523.25]),
+    "quake":  dict(roots=[K.C2, K.C2, K.G1, K.A1], motif=[523.25, 466.16, 392.0, 0, 349.23, 392.0, 0, 0]),
+}
+
+def when(i, f):
+    """Clock time at fraction f of shot i (shots start CUT before their line)."""
+    T = K.T; a = T[i] - K.CUT; b = (T[i + 1] - K.CUT) if i + 1 < len(T) else K.END
+    return a + f * (b - a)
+
+def cfg_default(mood="tense", sfx=()):
+    """Score config. sfx = [(time, kind, amp), ...] on top of the cut whooshes (see neon_j01.sfx)."""
     T = K.T; n = len(T)
-    return dict(roots=[K.A1, K.F1, K.C2, K.E2 / 2], clock=(0, 2), quiet=(1e9, 1e9),
-                bright=[(T[max(0, n - 4)], K.END)], open_hit=T[0] - K.CUT + 0.5,
-                hits=(T[2],), chimes=tuple(T[k] for k in range(max(0, n - 4), n - 1)), risers=((T[0], T[2]),))
+    c = dict(clock=(0, 2), quiet=(1e9, 1e9), bright=[(T[max(0, n - 4)], K.END)], open_hit=T[0] - K.CUT + 0.5,
+             hits=(T[2],), chimes=tuple(T[k] for k in range(max(0, n - 4), n - 1)), risers=((T[0], T[2]),),
+             cut_whoosh=0.05, sfx=list(sfx))
+    c.update(MOODS[mood]); return c
+
+
+# Picture polish shared by every short: a punch-in at each cut and slow dust in the light (depth).
+_DUST = __import__("numpy").random.default_rng(7).random((40, 4))
+
+def polish(shotfn):
+    def f(c, i, u, d, t):
+        z = 1.0 + 0.06 * (1 - eout(seg(u, 0.0, 0.35)))       # cut punch-in
+        c.save(); c.translate(CX, H / 2); c.scale(z, z); c.translate(-CX, -H / 2)
+        shotfn(c, i, u, d, t); c.restore()
+        for q in _DUST:
+            x = (q[0] * W + 18 * t * (q[2] - 0.5) * 4) % W; y = (q[1] * H - 14 * t * (0.3 + q[3])) % H
+            c.drawCircle(x, y, 1.5 + 2.5 * q[2], skia.Paint(AntiAlias=True, Color=col(WHITE, 0.10 + 0.10 * math.sin(t * 1.3 + q[0] * 9) ** 2)))
+    return f
 
 def run(argv, shot, script, pre, section, tag, cfg=cfg_default):
-    K.cli(argv, shot, cfg, pre, script, section, tag=tag)
+    K.cli(argv, polish(shot), cfg, pre, script, section, tag=tag)

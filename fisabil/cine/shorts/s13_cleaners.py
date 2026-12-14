@@ -208,5 +208,10 @@ def shot(c, i, u, d, t):
     elif i == 9: step(c, u, 3); C("النفس تقيل؟ الطوارئ", 0.3, color=YEL, px=96)
 
 
+def cfg():
+    return cfg_default("tense", sfx=[(when(0, 0.6), "drop", 0.10), (when(1, 0.1), "rise", 0.08), (when(4, 0.2), "crackle", 0.06),
+                                      (when(5, 0.6), "boom", 0.08), (when(8, 0.1), "click", 0.12), (when(9, 0.4), "alarm", 0.06)])
+
+
 if __name__ == "__main__":
-    run(sys.argv, shot, SCRIPT, PRE, SECTION, tag="s13")
+    run(sys.argv, shot, SCRIPT, PRE, SECTION, tag="s13", cfg=cfg)

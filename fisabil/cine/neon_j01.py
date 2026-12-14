@@ -787,6 +787,29 @@ def j01_cfg():
                 hits=(T[4], T[10] + 1.2, T[16] + 1.7, T[29] + 0.3, T[35] + 1.6), chimes=(T[20], T[21], T[23]),
                 risers=((T[2], T[2] + 2.0), (T[9] + 2.2, T[10] + 1.2), (T[28], T[29] + 0.3)))
 
+def sfx(m, t, at, kind, amp=0.12):
+    """Clean, tonal sound effects (no white noise: moaz hears hiss as noise).
+    whoosh = falling sweep; rise = short rising sweep; drop = water plip; click = knob/switch; tick = clock;
+    boom = low impact; crackle = sparse pitched pops for ~0.9 s (oil, sparks); alarm = two-tone pulse 1 s."""
+    i = int(at * SR)
+    if i < 0 or i >= len(m): return
+    def sweep(f0, f1, dur, a, shape=1.0):
+        k = np.arange(min(len(m) - i, int(dur * SR))) / SR; x = k / dur
+        f = f0 * (f1 / f0) ** x; ph = 2 * np.pi * np.cumsum(f) / SR
+        e = np.sin(np.pi * np.clip(x, 0, 1)) ** shape
+        m[i:i + len(k)] += a * e * (np.sin(ph) + 0.3 * np.sin(2 * ph))
+    if kind == "whoosh": sweep(1400, 160, 0.38, amp, 2.0); sweep(700, 90, 0.38, amp * 0.6, 2.0)
+    elif kind == "rise": sweep(180, 1200, 0.5, amp, 1.5)
+    elif kind == "drop": sweep(700, 1700, 0.07, amp, 1.0)
+    elif kind == "click": N._pluck(m, at, 2400, amp, 0.012); N._pluck(m, at + 0.03, 1600, amp * 0.6, 0.012)
+    elif kind == "tick": N._pluck(m, at, 2000, amp, 0.02)
+    elif kind == "boom": N._hit(m, at, 36, amp * 4, 0.6, 70)
+    elif kind == "crackle":
+        r = np.random.default_rng(int(at * 1000))
+        for x in np.sort(r.random(26)) * 0.9: N._pluck(m, at + x, 1800 + 2600 * r.random(), amp * (0.4 + 0.6 * r.random()), 0.008)
+    elif kind == "alarm":
+        for k in range(4): N._pluck(m, at + k * 0.25, 988 if k % 2 == 0 else 784, amp, 0.12)
+
 def mix(vo, out, cfg=None):
     """Score = one pedal note per chapter, eighth-note bass, a tick-tock clock, a returning motif, risers into the hits.
     cfg: roots (per chapter), clock (chapters where the clock is loud), quiet (a,b) = pulse drops to a heartbeat,
@@ -808,12 +831,12 @@ def mix(vo, out, cfg=None):
         if k % 2 == 0: N._pluck(m, tt, 1760 if k % 4 == 0 else 1320, 0.075 if ch in cfg.get("clock", ()) else 0.035, 0.035)
         if quiet and k % 4 in (0, 1): N._hit(m, tt, 46, 0.22, 0.16, 62)
         tt += 0.25; k += 1
-    mot = [659.26, 587.33, 523.25, 493.88, 440.0, 0, 493.88, 0]
+    mot = cfg.get("motif", [659.26, 587.33, 523.25, 493.88, 440.0, 0, 493.88, 0])
     tt = sec[1] if nch > 1 else 2.0; k = 0
     while tt < END - 1.5:
-        f = mot[k % 8]; up = 1.5 if any(a <= tt < b for a, b in bright) else 1.0
+        f = mot[k % len(mot)]; up = 1.5 if any(a <= tt < b for a, b in bright) else 1.0
         if f and not (qa < tt < qb): N._pluck(m, tt, f * up / 2, 0.07, 0.4); N._pluck(m, tt, f * up, 0.03, 0.3)
-        tt += 0.5; k += 1
+        tt += cfg.get("motif_step", 0.5); k += 1
     N._hit(m, 0.0, 55, 0.5, 0.35, 110)
     if cfg.get("open_hit") is not None: N._hit(m, cfg["open_hit"], 38, 0.95, 0.7, 73.4)
     for x in sec[1:-1]: N._hit(m, x - CUT, 42, 0.55, 0.5, 110)
@@ -822,6 +845,8 @@ def mix(vo, out, cfg=None):
     for a, b in cfg.get("risers", ()):
         sel = (t >= a) & (t < b); x = (t[sel] - a) / (b - a)
         m[sel] += 0.16 * x ** 2 * np.sin(2 * np.pi * np.cumsum(110 * 2 ** (x * 1.6)) / SR)
+    for x in (T[1:] if cfg.get("cut_whoosh", 0) > 0 else ()): sfx(m, t, x - CUT - 0.12, "whoosh", cfg["cut_whoosh"])
+    for ev in cfg.get("sfx", ()): sfx(m, t, *ev)
     rev = np.zeros(n)
     for d_ms, g in ((41, .30), (67, .22), (97, .17), (149, .12), (211, .08)):
         dd = int(d_ms / 1000 * SR); rev[dd:] += g * m[:n - dd]
