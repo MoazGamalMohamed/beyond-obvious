@@ -63,6 +63,15 @@ def word_times(p,text):
     return [[w,round(s,3),round(e,3)] for w,(s,e) in zip(sw,tms)]
 for i in idx:
     who,text,_=EP["lines"][i]; spk=VOICE[who]; btext=text.replace(":","،")
+    # a line moaz already approved word for word (FS_REUSE_DIR/<md5 of text>.json+.wav, same speaker and model) is reused
+    # as is: the Physics of Danger closing line is identical in every short (moaz OK'd it in P013, Dec 14)
+    _rd=os.environ.get("FS_REUSE_DIR") or ("/tmp/gate/pod/reuse" if code.startswith("FS-P") else "")
+    if _rd:
+        import hashlib, shutil as _sh
+        _h=os.path.join(_rd,hashlib.md5(text.encode()).hexdigest())
+        if os.path.exists(_h+".json") and json.load(open(_h+".json")).get("model")==(ME if who=="E" else MODEL):
+            _sh.copy(_h+".json",f"{OUT}/L{i:02d}.json"); _sh.copy(_h+".wav",f"{OUT}/L{i:02d}.wav")
+            print(f"   => line {i}: reused approved take {_h}",flush=True); continue
     toks,tg,cons,brk=FT.line_targets(text)
     modes={j:FT.FIRST_MODE.get(FT.lex_key(t),"diac") for j,t in enumerate(toks)}
     # a vowelled ق-word pulls the voice to the formal hard q (Dec 12: تبقى, بتزق, دقيقة); the plain spelling gets the
