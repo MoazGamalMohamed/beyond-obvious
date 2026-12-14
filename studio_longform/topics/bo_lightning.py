@@ -64,7 +64,14 @@ PAL = {   # Beyond Obvious: storm navy, electric blue, signature yellow
 LF3D = "https://github.com/moazgamalmohamed/beyond-obvious/releases/download/lf-3d/"
 B3D = "3D animation rendered in Blender for this film (procedural, no third-party assets)"
 CLIPS = {
-    # filled from the lf-candidates contact sheets (Commons PD / CC0 / CC BY, NASA / NOAA public domain)
+    # Wikimedia Commons lightning footage (CC0 / CC BY), whole clips; moments picked with clip:key@seconds
+    "tokyo":    dict(file="File:Heat lightning - tokyo area - Aug 30 2021.webm"),                          # CC BY 4.0, 46 s
+    "myanmar":  dict(file="File:လျှပ်စီးလက် မိုးချုန်းသည်.webm"),   # CC0, 147 s
+    "lille":    dict(file="File:Éclairs orage de canicule soir 20 juin 2026 Lille a2.ogg"),                # CC BY 4.0, 66 s
+    "lille2":   dict(file="File:Éclairs orage de canicule soir 20 juin 2026 Lille.ogg"),                   # CC BY 4.0, 123 s
+    "slowmo":   dict(file="File:Lightning strikes in slow motion (240fps) in Muurame, Finland.webm"),          # CC BY 3.0, portrait 8 s
+    "skysq":    dict(file="File:Sky Lightning Phenomenon.webm"),                                                # CC BY 4.0, square 14 s
+    "carrain":  dict(file="File:The nighttime attack of freezing rain rattled the front windows of the car..webm"),  # CC BY 4.0, 11 s
 }
 
 # outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
