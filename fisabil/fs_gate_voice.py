@@ -8,6 +8,10 @@ from voicetut_tts import VoiceTutTTS, GenerationParams
 code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
 EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
 MODEL=os.environ.get("FS_VOICE_MODEL")       # retrained voice (private, see VOICE_FIX_ROUTE.md); None = stock VoiceTut
+# moaz Dec 14 17:01Z "are you sure this is a trained voice": never voice on the stock model by accident, and log it
+if not MODEL and not os.environ.get("FS_ALLOW_STOCK"):
+    sys.exit("FS_VOICE_MODEL is not set: refusing to voice with the stock model (set FS_ALLOW_STOCK=1 to override)")
+print("VOICE MODEL P:", MODEL, "| E:", os.environ.get("FS_VOICE_MODEL_E"), flush=True)
 DEV=os.environ.get("FS_DEVICE","cpu"); DT="float32" if DEV=="cuda" else "bfloat16"     # Kaggle T4: no fast bf16
 tts=VoiceTutTTS.from_pretrained(MODEL,device=DEV,dtype=DT,language="arz") if MODEL else VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz")
 # Dec 13: with r5 Mariam slid to a deeper voice in 61% of takes (Mohammed 10%; stock VoiceTut 0 of 4 on the same line):
