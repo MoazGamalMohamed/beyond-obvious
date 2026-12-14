@@ -191,7 +191,10 @@ def fix_paths(obj, to=VO):
 
 def posting_key(code):
     m = re.match(r"FS-([AB])(\d+)$", code)
-    return (int(m.group(2)), m.group(1)) if m else (999, code)
+    if m:
+        return (int(m.group(2)), m.group(1))
+    m = re.match(r"FS-P(\d+)$", code)                   # Physics of Danger daily (from Dec 15): P(n) posts with A(n-3)
+    return (int(m.group(1)) - 3, "C") if m else (999, code)
 
 
 def deal(codes, n):
@@ -392,7 +395,21 @@ def manage(user):
         if not open_shards:
             log("every shard harvested"); return 0
         time.sleep(POLL)
-    log("time is up: push gpu.json (mode manage) again to keep managing")
+    log("time is up: handing over to a fresh manager run")
+    # Dec 14: the runner's 6 h limit used to leave started shards unharvested for hours (nobody re-pushed gpu.json).
+    # Now the manager switches gpu.json to mode "manage" and dispatches the next run itself (GITHUB_TOKEN dispatch).
+    if os.environ.get("GITHUB_ACTIONS"):
+        gp = os.path.join(FS, "gpu.json")
+        g = json.load(open(gp))
+        if g.get("mode") != "manage":
+            g["mode"] = "manage"
+            json.dump(g, open(gp, "w"), ensure_ascii=False, indent=1)
+            commit("fisabil GPU: manager hand-over (mode manage)", ["fisabil/gpu.json"])
+        ref = os.environ.get("GITHUB_REF_NAME", "claude/project-thread-xrdc6n")
+        r = subprocess.run(["gh", "api", "-X", "POST",
+                            f"repos/{os.environ.get('GITHUB_REPOSITORY')}/actions/workflows/fisabil_gpu.yml/dispatches",
+                            "-f", f"ref={ref}"], capture_output=True, text=True)
+        log("next manager dispatched" if r.returncode == 0 else "dispatch failed: " + (r.stdout + r.stderr)[-300:])
     return 0
 
 
