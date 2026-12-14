@@ -3,7 +3,7 @@
 
 Premise: you fall into a black hole. Which one you pick decides everything: a small one tears you apart long
 before its edge; a giant one lets you cross the edge without feeling a thing, and then there's no way back.
-Visuals: NASA public-domain visualizations, lf_hole.py drawings (viz=..., options in vopt={...}).
+Visuals: NASA Goddard SVS public-domain visualizations (svs.gsfc.nasa.gov 14619, 14620, 14576), lf_hole.py drawings (viz=..., options in vopt={...}).
 
 Fact notes (checked Dec 14 2026; computed from r_s = 2GM/c^2 and rounded on screen):
 - Schwarzschild radius r_s = 2GM/c^2: about 2.95 km per solar mass. Earth's mass -> ~9 mm; the Sun -> ~3 km;
@@ -63,12 +63,27 @@ PAL = {   # (deep bg tint, accent, accent2): space black, disk orange, violet
 NASAV = "https://images-assets.nasa.gov/video/"
 
 
+SVS = "https://svs.gsfc.nasa.gov/vis/a010000/"
+GSFC = "NASA Goddard Space Flight Center / J. Schnittman and B. Powell (public domain)"
+
+
 def nasa(i, kind="~large", **kw):
     return dict(url=NASAV + i + "/" + i + kind + ".mp4", credit="NASA (public domain)", **kw)
 
 
 CLIPS = {
-    # filled from the WL HOLE footage search (NASA visualizations, PD)
+    # NASA Goddard Scientific Visualization Studio (public domain), fetched straight from svs.gsfc.nasa.gov;
+    # visualizations by J. Schnittman and B. Powell. All frames checked Dec 14: no text, logos or title cards.
+    "appr":   dict(url=SVS + "a014600/a014619/1-Approaching_a_black_hole-HD.mp4", credit=GSFC),      # 15 s
+    "orbit":  dict(url=SVS + "a014600/a014619/2-Orbiting_a_black_hole-HD.mp4", credit=GSFC),         # 15 s
+    "pull":   dict(url=SVS + "a014600/a014619/3-Pulling_back_from_a_black_hole-HD.mp4", credit=GSFC), # 23 s
+    "close":  dict(url=SVS + "a014600/a014619/4-Black_hole_up_close-HD.mp4", credit=GSFC),           # 15 s
+    "bare":   dict(url=SVS + "a014600/a014620/2-Approaching_a_bare_black_hole-HD.mp4", credit=GSFC), # 15 s, horizon fills frame
+    "tde":    dict(url=SVS + "a014600/a014620/3-Tidal_disruption_by_black_hole-HD.mp4", credit=GSFC),# 20 s, a star torn apart
+    "plunge": dict(url=SVS + "a014500/a014576/14576_BH_Plunge_Rectilinear_2160x1080_30.mp4", credit=GSFC,
+                   crop="iw*0.8889:ih:iw*0.0556:0"),                                                  # 58 s, falling in
+    "flyby":  dict(url=SVS + "a014500/a014576/14576_BH_FlyBy_Rectilinear_2160x1080_30.mp4", credit=GSFC,
+                   crop="iw*0.8889:ih:iw*0.0556:0"),                                                  # 66 s
 }
 
 NEXT = dict(when="Next Sunday", title="WHAT IF EARTH STOPPED SPINNING?",
@@ -86,16 +101,16 @@ SCRIPT = [
     # ==================== COLD OPEN ====================
     S("cold", "statement",
       "You're falling into a black hole. There's no rocket, no rope, no way to turn around. Just you, and the dark.",
-      title="YOU'RE FALLING INTO A BLACK HOLE", imgs=["clip:bhviz@2*0.8"]),
+      title="YOU'RE FALLING INTO A BLACK HOLE", imgs=["clip:appr@1*0.8"]),
     S("cold", "shot",
       "Ahead of you, a disk of gas glows white hot, swirling around a perfect circle of nothing.",
       viz="hole", vopt={"spin": True}),
     S("cold", "shot",
       "What happens next depends on one choice you made before you jumped. Not how fast you were going, not what you were wearing. Which black hole you picked.",
-      imgs=["clip:bhviz@10*0.8"]),
+      imgs=["clip:appr@6*0.8"]),
     S("cold", "statement",
       "Pick a small one, and you die long before the edge. Pick a giant, and you won't feel a thing. At first.",
-      title="SMALL OR GIANT?", imgs=["clip:sgra@2*0.8"]),
+      title="SMALL OR GIANT?", imgs=["clip:orbit@2*0.8"]),
     S("cold", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=3.2),
 
     # ==================== 1. PICK YOUR BLACK HOLE ====================
@@ -120,13 +135,13 @@ SCRIPT = [
       viz="sizes", vopt={"upto": 4}),
     S("hour", "shot",
       "In twenty twenty two, the Event Horizon Telescope, a network of radio dishes spread across the planet, released its picture: a glowing ring around a dark shadow.",
-      imgs=["clip:sgra@10*0.8"]),
+      viz="hole", vopt={"names": True}),
     S("hour", "shot",
       "Three years earlier, the same telescope had photographed an even bigger one, in the galaxy M eighty seven. Six and a half billion Suns. Its edge would reach about four times farther out than Neptune.",
       viz="sizes"),
     S("hour", "statement",
       "Same physics, very different fates. Let's start small.",
-      title="SAME PHYSICS, DIFFERENT FATES", imgs=["clip:bhviz@18*0.8"]),
+      title="SAME PHYSICS, DIFFERENT FATES", imgs=["clip:orbit@7*0.8"]),
 
     # ==================== 2. SPAGHETTI ====================
     S("week", "chapter", "", idx=2, hold=2.4),
@@ -147,10 +162,10 @@ SCRIPT = [
       viz="tear"),
     S("week", "shot",
       "The same thing happens to whole stars that wander too close to a black hole. Astronomers see them ripped into long streams of gas that flare up as they swirl in.",
-      imgs=["clip:tde@2*0.8"]),
+      imgs=["clip:tde@5*0.8"]),
     S("week", "statement",
       "A small black hole never lets you reach its edge in one piece.",
-      title="NEVER IN ONE PIECE", imgs=["clip:tde@10*0.8"]),
+      title="NEVER IN ONE PIECE", imgs=["clip:tde@12*0.8"]),
 
     # ==================== 3. THE GENTLE GIANT ====================
     S("year", "chapter", "", idx=3, hold=2.4),
@@ -168,13 +183,13 @@ SCRIPT = [
       viz="hole", vopt={"names": True}),
     S("year", "shot",
       "At one and a half times the radius of the edge, light itself can travel in a circle around the black hole. That thin ring is what made the bright circle in those famous pictures.",
-      imgs=["clip:bhviz@26*0.8"]),
+      imgs=["clip:close@2*0.8"]),
     S("year", "shot",
       "And then you cross the event horizon. No bump, no flash, no warning sign. Locally, nothing marks the moment at all.",
-      imgs=["clip:sgra@18*0.8"]),
+      imgs=["clip:bare@3*0.8"]),
     S("year", "statement",
       "You've just crossed the point of no return, and you didn't even notice.",
-      title="YOU DIDN'T EVEN NOTICE", imgs=["clip:bhviz@34*0.8"]),
+      title="YOU DIDN'T EVEN NOTICE", imgs=["clip:bare@8*0.8"]),
 
     # ==================== 4. FROZEN AT THE EDGE ====================
     S("k1000", "chapter", "", idx=4, hold=2.4),
@@ -189,37 +204,37 @@ SCRIPT = [
       viz="clocks"),
     S("k1000", "shot",
       "From their point of view, you never quite fall in. From yours, you crossed long ago. Both are right. That's relativity.",
-      imgs=["clip:merger@2*0.8"]),
+      imgs=["clip:flyby@14*0.8"]),
     S("k1000", "shot",
       "If you like your end of the universe served with real science, follow What If Lab. There's a new what if every Sunday.",
-      title="FOLLOW: A NEW WHAT IF EVERY SUNDAY", imgs=["clip:merger@10*0.8"]),
+      title="FOLLOW: A NEW WHAT IF EVERY SUNDAY", imgs=["clip:flyby@40*0.8"]),
     S("k1000", "statement",
       "To the outside world, you're frozen at the edge forever.",
-      title="FROZEN AT THE EDGE", imgs=["clip:bhviz@42*0.8"]),
+      title="FROZEN AT THE EDGE", imgs=["clip:close@7*0.8"]),
 
     # ==================== 5. INSIDE ====================
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "Inside the edge, something deeply strange has happened. Space and time have, in a sense, swapped roles.",
-      imgs=["clip:merger@18*0.8"]),
+      imgs=["clip:plunge@20*0.8"]),
     S("million", "shot",
       "Out here, you can stand still, but you can't stop moving forward in time. In there, you can't stop moving toward the centre. The centre isn't a place in front of you. It's your future.",
       viz="hole", vopt={"spin": True}),
     S("million", "shot",
       "Fire your rockets in any direction, and you just get there sooner. Every path you could take ends in the same place.",
-      imgs=["clip:sgra@26*0.8"]),
+      imgs=["clip:plunge@33*0.8"]),
     S("million", "shot",
       "How long do you have? For the small black hole, less than a thousandth of a second. For Sagittarius A star, about a minute. For the true monster, M eighty seven star, six and a half billion Suns, about a day.",
       viz="inside"),
     S("million", "shot",
       "What happens at the very centre, nobody knows. Our best theory of gravity predicts infinite density there, which really means the theory has run out. That's one of the biggest open questions in physics.",
-      imgs=["clip:bhviz@50*0.8"]),
+      imgs=["clip:plunge@44*0.8"]),
     S("million", "shot",
       "And even black holes don't last forever. In nineteen seventy four, Stephen Hawking showed they should leak a faint glow and very slowly shrink. For one the size of a dying star, that takes far, far longer than the universe has existed.",
-      imgs=["clip:merger@26*0.8"]),
+      imgs=["clip:pull@2*0.8"]),
     S("million", "statement",
       "Inside a black hole, the centre isn't a place. It's a moment you can't avoid.",
-      title="THE CENTRE IS A MOMENT", imgs=["clip:sgra@34*0.8"]),
+      title="THE CENTRE IS A MOMENT", imgs=["clip:plunge@50*0.8"]),
 
     # ==================== 6. SHOULD YOU WORRY? ====================
     S("payoff", "chapter", "", idx=6, hold=2.4),
@@ -243,7 +258,7 @@ SCRIPT = [
       viz="recap"),
     S("payoff", "statement",
       "Choose your black hole wisely. It's the last choice you'll ever make.",
-      title="CHOOSE WISELY", imgs=["clip:bhviz@58*0.8"]),
+      title="CHOOSE WISELY", imgs=["clip:appr@8*0.8"]),
     S("payoff", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=4.0),
 ]
 
@@ -256,7 +271,7 @@ Sources: Event Horizon Telescope (M87* 2019, Sgr A* 2022); El-Badry et al. 2022 
 TAGS = "#blackhole #space #physics #whatif #whatiflab"
 
 THUMB = {
-    "img": "clip:bhviz@2",
+    "img": "clip:appr@12",
     "lines": [("WHAT IF YOU FELL", "F4F7FB"), ("INTO A BLACK HOLE?", "FFB347")],
     "sub": "Pick the wrong one and you're spaghetti.",
     "size": 112,
