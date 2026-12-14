@@ -64,8 +64,8 @@ CLIPS = {
     "storm":  dict(url="http://images-assets.nasa.gov/video/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station~orig.mp4", credit="NASA Johnson Space Center, International Space Station (public domain)", ss=110.0, t=110.0),
     "limb":   dict(url="http://images-assets.nasa.gov/video/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station/jsc2024m000168-Additional_Views_of_Hurricane_Helene_from_the_International_Space_Station~orig.mp4", credit="NASA Johnson Space Center, International Space Station (public domain)", ss=0.0, t=58.0),
     "ocean":  dict(url="http://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll06/GSFC_20160913_ORACLES_m12372_broll06~orig.mp4", credit="NASA Goddard, ORACLES campaign (public domain)", ss=5.0, t=34.0),
-    "ice":    dict(url="http://images-assets.nasa.gov/video/GSFC_20140731_OIB_m11621_Across_the_Ross/GSFC_20140731_OIB_m11621_Across_the_Ross~orig.mp4", credit="NASA Goddard, Operation IceBridge (public domain)", ss=70.0, t=14.0),
-    "ice2":   dict(url="http://images-assets.nasa.gov/video/GSFC_20140731_OIB_m11621_Across_the_Ross/GSFC_20140731_OIB_m11621_Across_the_Ross~orig.mp4", credit="NASA Goddard, Operation IceBridge (public domain)", ss=96.0, t=12.0),
+    "ice":    dict(url="http://images-assets.nasa.gov/video/GSFC_20140731_OIB_m11621_Across_the_Ross/GSFC_20140731_OIB_m11621_Across_the_Ross~orig.mov", credit="NASA Goddard, Operation IceBridge (public domain)", ss=70.0, t=14.0),
+    "ice2":   dict(url="http://images-assets.nasa.gov/video/GSFC_20140731_OIB_m11621_Across_the_Ross/GSFC_20140731_OIB_m11621_Across_the_Ross~orig.mov", credit="NASA Goddard, Operation IceBridge (public domain)", ss=96.0, t=12.0),
 }
 
 NEXT = dict(when="Next Sunday", title="WHAT IF YOU DROVE INTO A FLOODED ROAD?",
