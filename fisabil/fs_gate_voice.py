@@ -33,13 +33,18 @@ if os.environ.get("FS_AUDIO_BANK"):          # moaz's own word recordings (priva
 LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
 HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 PAUSE_AFTER={"بجد":0.18}
+# moaz Dec 14 17:06Z: «غاز سام» = a tiny gap between the two words (no punctuation in the script)
+PAUSE_PAIR={("غاز","سام"):0.07}
+MOAZ_VOWEL={"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
     for k,(w,t0,t1) in enumerate(wv):
         t0+=shift; t1+=shift; out.append([w,round(t0,3),round(t1,3)])
         need=PAUSE_AFTER.get(FT.bare(w).strip("؟!.،…"))
-        if need and k+1<len(wv) and k<len(tw) and tw[k].endswith(("…","،")):
+        pair=PAUSE_PAIR.get((FT.bare(w).strip("؟!.،…"),FT.bare(wv[k+1][0]).strip("؟!.،…"))) if k+1<len(wv) else None
+        if pair: need=pair
+        if need and k+1<len(wv) and k<len(tw) and (pair or tw[k].endswith(("…","،"))):
             gap=wv[k+1][1]-wv[k][2]
             if gap<need:
                 cut=int((wv[k][2]+max(0,gap)/2)*sr); pieces.append(a[last:cut]); pieces.append(np.zeros(int((need-gap)*sr),dtype=a.dtype)); last=cut; shift+=need-gap
@@ -129,6 +134,12 @@ for i in idx:
                 _k=_per[j].index("E")
                 if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","aa","AA"):
                     r["bad"]=list(r["bad"])+[bt]; print("   عضم fatha missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 17:06Z: vowel after a given consonant (phone) of a word: «تخنق» tu-, «تخلطش» -li-
+            for _w,(_c,_v) in MOAZ_VOWEL.items():
+                if bt.endswith(_w) and j<len(_per) and _c in _per[j]:
+                    _k=_per[j].index(_c)
+                    if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
+                        r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
