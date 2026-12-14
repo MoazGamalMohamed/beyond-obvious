@@ -28,6 +28,20 @@ if os.environ.get("FS_AUDIO_BANK"):          # moaz's own word recordings (priva
     import fs_formant; _b=json.load(open(os.environ["FS_AUDIO_BANK"])); ABANK=fs_formant.Listener(_b["bank"],_b["stats"])
 LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
 HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
+PAUSE_AFTER={"بجد":0.18}
+def pause_after(p,wv,text):
+    """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
+    tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
+    for k,(w,t0,t1) in enumerate(wv):
+        t0+=shift; t1+=shift; out.append([w,round(t0,3),round(t1,3)])
+        need=PAUSE_AFTER.get(FT.bare(w).strip("؟!.،…"))
+        if need and k+1<len(wv) and k<len(tw) and tw[k].endswith(("…","،")):
+            gap=wv[k+1][1]-wv[k][2]
+            if gap<need:
+                cut=int((wv[k][2]+max(0,gap)/2)*sr); pieces.append(a[last:cut]); pieces.append(np.zeros(int((need-gap)*sr),dtype=a.dtype)); last=cut; shift+=need-gap
+    if not pieces: return wv
+    pieces.append(a[last:]); sf.write(p,np.concatenate(pieces),sr)
+    return out
 PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
 def word_times(p,text):
     a=ear.load16(p)
@@ -66,6 +80,8 @@ for i in idx:
             import shutil; shutil.copy(raw,p); wv=word_times(p,btext)
         try: wv=fs_gate.run_on_fix(p,wv)          # «اللي» at moaz's pace (Dec 12)
         except Exception as e: print("run_on_fix:",e)
+        try: wv=pause_after(p,wv,text)          # moaz Dec 13 23:36Z: a tiny pause after «بجد…»
+        except Exception as e: print("pause_after:",e)
         pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]
@@ -80,6 +96,14 @@ for i in idx:
         for w,a,b in wv:
             if FT.bare(w).strip("؟!.،…") in ("واحدة","وواحدة") and b-a<0.30: r["bad"]=list(r["bad"])+["واحدة (rushed %.2fs)"%(b-a)]
         _per,_=fs_gate.split_words(tg,syms)
+        # moaz Dec 13 23:36Z: «كده» is keda (one d), never kedda
+        for j,t in enumerate(toks):
+            if FT.bare(t).strip("؟!.،…") in ("كده","وكده") and j<len(_per) and (any(x=="dd" for x in _per[j]) or "d" not in _per[j]):
+                r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]; print("   كده not clear keda:"," ".join(_per[j]),flush=True)
+        # moaz: no pause after «لحظة» inside a phrase (A09 «كام لحظة بس»): a stretched or paused لحظة costs points
+        for k,(w,a,b) in enumerate(wv):
+            if FT.bare(w).strip("؟!.،…")=="لحظة" and not w.endswith(("…","،",".","؟","!")) and k+1<len(wv) and (b-a>0.40 or wv[k+1][1]-b>0.05):
+                hes=list(hes)+[(k,w,"لحظة stretched/paused %.2fs gap %.2fs"%(b-a,wv[k+1][1]-b))]
         for j,t in enumerate(toks):
             if FT.bare(t).strip("؟!.،…")=="بس" and j<len(_per) and _per[j] and re.fullmatch(r"[aiueoAIUEO]+",_per[j][-1]):
                 r["bad"]=list(r["bad"])+["بس (vowel/h after s: %s)"%" ".join(_per[j])]
