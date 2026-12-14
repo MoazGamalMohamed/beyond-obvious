@@ -60,7 +60,8 @@ def _model(p):
 def _voice(code, device):
     p = _private(); model = _model(p)
     out = "/tmp/takes"; os.makedirs(out, exist_ok=True)
-    env = dict(os.environ, FS_DEVICE=device, FS_VOICE_MODEL=model, FS_VOICE_MODEL_E="stock", FS_SSL_REF="1",
+    env = dict(os.environ, FS_DEVICE=device, FS_VOICE_MODEL=model, FS_VOICE_MODEL_E="stock", FS_ALLOW_STOCK="1",  # Mariam stock here = stamped, refused at install, re-voiced locally with her trained model
+        FS_SSL_REF="1",
                FS_NATIVE_DIR=p + "/native", FS_NATIVE_PRIVATE=p + "/priv/", FS_THREADS=str(os.cpu_count() or 8),
                PYTHONUNBUFFERED="1")
     t0 = time.time()

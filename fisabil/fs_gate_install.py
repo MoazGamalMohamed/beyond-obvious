@@ -19,6 +19,10 @@ for i, (who, text, _o) in enumerate(ep["lines"]):
     if j["text"] != text:
         raise SystemExit(f"{code} line {i}: take is for another text")
     flags = []
+    # moaz Dec 14 17:09Z: only trained voices. Mariam's lines must carry the stamp of her trained model (mergedM*);
+    # a take with no stamp or a stock stamp is refused (Kaggle/Modal still voice her with stock: re-voice locally)
+    if who == "E" and "mergedM" not in str(j.get("model", "")) and not os.environ.get("FS_ALLOW_STOCK"):
+        flags.append("Mariam take not from her trained model (%s)" % j.get("model", "no stamp"))
     if j["voice_bad"]: flags.append("voice slip")
     if j["ear_bad"]: flags.append("not heard: " + ", ".join(j["ear_bad"]))
     if j.get("heavy_bad"): flags.append("heavy/light: " + ", ".join(j["heavy_bad"]))

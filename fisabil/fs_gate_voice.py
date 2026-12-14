@@ -6,14 +6,21 @@ from fisabil_eps import EPS, VOICE
 import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
 from voicetut_tts import VoiceTutTTS, GenerationParams
 code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
-EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
+EP=EPS[code]; idx=[int(x) for a in sys.argv[4:] for x in a.split(",") if x.strip()] if len(sys.argv)>4 else range(len(EP["lines"]))   # "1,2" or "1 2"
 MODEL=os.environ.get("FS_VOICE_MODEL")       # retrained voice (private, see VOICE_FIX_ROUTE.md); None = stock VoiceTut
+# moaz Dec 14 17:01Z "are you sure this is a trained voice": never voice on the stock model by accident, and log it
+if not MODEL and not os.environ.get("FS_ALLOW_STOCK"):
+    sys.exit("FS_VOICE_MODEL is not set: refusing to voice with the stock model (set FS_ALLOW_STOCK=1 to override)")
+print("VOICE MODEL P:", MODEL, "| E:", os.environ.get("FS_VOICE_MODEL_E"), flush=True)
 DEV=os.environ.get("FS_DEVICE","cpu"); DT="float32" if DEV=="cuda" else "bfloat16"     # Kaggle T4: no fast bf16
 tts=VoiceTutTTS.from_pretrained(MODEL,device=DEV,dtype=DT,language="arz") if MODEL else VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz")
 # Dec 13: with r5 Mariam slid to a deeper voice in 61% of takes (Mohammed 10%; stock VoiceTut 0 of 4 on the same line):
 # the retraining on moaz's (male) reading pulled the female speaker down. FS_VOICE_MODEL_E=stock voices Mariam's lines
 # with the stock model (the one his accepted B03 «المية» take came from); Mohammed keeps the retrained voice.
 ME=os.environ.get("FS_VOICE_MODEL_E")
+# moaz Dec 14 17:09Z: ONLY the trained, corrected voices, everywhere. Mariam = her pronunciation-trained model (mergedM*)
+if (not ME or ME=="stock" or ME==MODEL) and not os.environ.get("FS_ALLOW_STOCK"):
+    sys.exit("FS_VOICE_MODEL_E must be Mariam's trained model (mergedM3); stock or unset is refused")
 TTS_E=tts if not ME or ME==MODEL else (VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz") if ME=="stock" else VoiceTutTTS.from_pretrained(ME,device=DEV,dtype=DT,language="arz"))
 PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
 SSL=None
@@ -29,13 +36,18 @@ if os.environ.get("FS_AUDIO_BANK"):          # moaz's own word recordings (priva
 LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
 HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 PAUSE_AFTER={"بجد":0.18}
+# moaz Dec 14 17:06Z: «غاز سام» = a tiny gap between the two words (no punctuation in the script)
+PAUSE_PAIR={("غاز","سام"):0.07}
+MOAZ_VOWEL={"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
     for k,(w,t0,t1) in enumerate(wv):
         t0+=shift; t1+=shift; out.append([w,round(t0,3),round(t1,3)])
         need=PAUSE_AFTER.get(FT.bare(w).strip("؟!.،…"))
-        if need and k+1<len(wv) and k<len(tw) and tw[k].endswith(("…","،")):
+        pair=PAUSE_PAIR.get((FT.bare(w).strip("؟!.،…"),FT.bare(wv[k+1][0]).strip("؟!.،…"))) if k+1<len(wv) else None
+        if pair: need=pair
+        if need and k+1<len(wv) and k<len(tw) and (pair or tw[k].endswith(("…","،"))):
             gap=wv[k+1][1]-wv[k][2]
             if gap<need:
                 cut=int((wv[k][2]+max(0,gap)/2)*sr); pieces.append(a[last:cut]); pieces.append(np.zeros(int((need-gap)*sr),dtype=a.dtype)); last=cut; shift+=need-gap
@@ -117,6 +129,20 @@ for i in idx:
             # moaz Dec 14 14:52Z: «بيوصّل» (conveys) needs the doubled ص
             if "وصّ" in t and j<len(_per) and not any(x in ("SS","ss") for x in _per[j]):
                 r["bad"]=list(r["bad"])+[bt]; print("   ص shadda missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 16:42Z: «قالي» = qal-li, shadda on the lam (B11 said qaa-lii)
+            if bt in ("قالي","ومحدش قالي") and j<len(_per) and not any(x in ("ll","LL") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   ل shadda missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 16:42Z: «العضم» has a fatha on ع (B11 line 4 said ʕuDm)
+            if "عضم" in bt and j<len(_per) and "E" in _per[j]:
+                _k=_per[j].index("E")
+                if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","aa","AA"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   عضم fatha missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 17:06Z: vowel after a given consonant (phone) of a word: «تخنق» tu-, «تخلطش» -li-
+            for _w,(_c,_v) in MOAZ_VOWEL.items():
+                if bt.endswith(_w) and j<len(_per) and _c in _per[j]:
+                    _k=_per[j].index(_c)
+                    if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
+                        r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
@@ -151,6 +177,7 @@ for i in idx:
     for c in cands:
         if os.path.exists(c["path"]): os.remove(c["path"])
     best.update(i=i,text=text,takes=len(cands),sec=round(time.time()-t0),all_scores=[c["score"] for c in cands])
+    best["model"]=(ME if who=="E" else MODEL) or "stock"   # provenance: which voice model made this take
     json.dump(best,open(f"{OUT}/L{i:02d}.json","w"),ensure_ascii=False,indent=1)
     print(f"   => line {i}: score={best['score']} takes={len(cands)} {best['sec']}s unref={best['unref']}",flush=True)
 print("VOICEDONE",flush=True)

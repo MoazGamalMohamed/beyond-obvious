@@ -114,7 +114,8 @@ def pack():
 
 
 def worker(g):
-    env = dict(os.environ, FS_DEVICE="cuda", CUDA_VISIBLE_DEVICES=str(g), FS_VOICE_MODEL=MODEL, FS_VOICE_MODEL_E="stock", FS_SSL_REF="1",
+    env = dict(os.environ, FS_DEVICE="cuda", CUDA_VISIBLE_DEVICES=str(g), FS_VOICE_MODEL=MODEL, FS_VOICE_MODEL_E="stock", FS_ALLOW_STOCK="1",  # Mariam stock here = stamped, refused at install, re-voiced locally with her trained model
+        FS_SSL_REF="1",
                FS_NATIVE_DIR=os.path.join(P, "native"), FS_NATIVE_PRIVATE=os.path.join(P, "priv") + "/",
                FS_THREADS=threads_per, OMP_NUM_THREADS=threads_per, PYTHONUNBUFFERED="1")
     while True:

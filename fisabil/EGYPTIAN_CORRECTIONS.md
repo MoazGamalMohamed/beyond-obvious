@@ -434,3 +434,5 @@ When the check rejects a word, real native speakers saying the same word are run
 | يتكسرش | moaz reads it yitkisirsh (Dec 12 recording), not the corpus yitkassarsh |
 | يسرع | yisarraʕ |
 | يقدم | yiʔdam |
+
+- moaz Dec 14 16:42Z: «العضم / عضم / عضمة» = fatha on ع (ʕaḍm), never ʕuḍm (B11 line 4 slipped). «قالي» = qal-li: shadda on the lam AND the final ya heard. Both checked on every take (fs_gate_voice.py).
