@@ -427,6 +427,10 @@ PINNED = {
     "yellowstone biscuit basin after explosion": {"file": "Biscuit Basin Hydrothermal Explosion- post explosion (53877823532).jpg", "creator": "Yellowstone National Park (NPS)", "license": "Public domain", "license_url": ""},
     "yellowstone old faithful sunset": {"file": "Sunset eruption of Old Faithful (33756993516).jpg", "creator": "Yellowstone National Park (NPS)", "license": "Public domain", "license_url": ""},
     "yellowstone lake geneva storm": {"file": "François Diday, Orage sur le Léman, 1839.tif", "creator": "François Diday (1839)", "license": "Public domain", "license_url": ""},
+    # BO Feb 26 sleep paralysis
+    "sleep fuseli nightmare": {"file": "John Henry Fuseli - The Nightmare.JPG", "creator": "Henry Fuseli (1781), Detroit Institute of Arts", "license": "Public domain", "license_url": "",
+                               "box": [0.0, 0.0, 1.0, 0.75]},          # keeps the incubus and the horse in frame
+    "sleep iss crew quarters": {"nasa": "iss054e022260", "title": "View inside the crew quarters (ISS Expedition 54)", "creator": "NASA"},
     # WL Jan 17 Antarctica (picked from lf-candidates contact sheets, Dec 8)
     "antarctica icebridge aircraft over ice": {"nasa": "GSFC_20171208_Archive_e001869", "title": "Amundsen Sea (Operation IceBridge)", "creator": "NASA"},
     "antarctica ellsworth range aerial": {"nasa": "GSFC_20171208_Archive_e001603", "title": "Ellsworth Range (Operation IceBridge)", "creator": "NASA"},
