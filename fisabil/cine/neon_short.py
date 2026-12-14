@@ -67,6 +67,14 @@ def floor(c, y=FL, a=1.0):
         stroke(c, line((CX + k * 90, y), (CX + k * 420, y + 1400)), DIM, 2, 0.12 * a, glow=0, core=False)
     stroke(c, line((-600, y), (W + 600, y)), DIM, 4, 0.8 * a, glow=0.3, core=False)
 
+def hospital(c, x0=640, a=1.0):
+    """Emergency entrance standing on the floor line, left edge at x0."""
+    hd = skia.Path(); hd.addRect(skia.Rect.MakeLTRB(x0, FL - 560, x0 + 360, FL)); stroke(c, hd, WHITE, 7, a)
+    dr = skia.Path(); dr.addRect(skia.Rect.MakeLTRB(x0 + 100, FL - 330, x0 + 260, FL)); fill(c, dr, (22, 30, 26), a); stroke(c, dr, GREEN, 5, a, glow=0.8)
+    cx = x0 + 180
+    stroke(c, line((cx, FL - 530), (cx, FL - 430)), RED, 22, a, glow=1.0); stroke(c, line((cx - 50, FL - 480), (cx + 50, FL - 480)), RED, 22, a, glow=1.0)
+    text(c, "طوارئ", cx, FL - 395, 56, WHITE, a, maxw=300)
+
 def outro(c, u, d, i, t, teaser=None):
     """Last line: the subscribe card (and, when given, a one-line teaser for tomorrow)."""
     dark(c); sky(c, t, 0.6)
@@ -102,9 +110,16 @@ _DUST = __import__("numpy").random.default_rng(7).random((40, 4))
 
 def polish(shotfn):
     def f(c, i, u, d, t):
-        z = 1.0 + 0.06 * (1 - eout(seg(u, 0.0, 0.35)))       # cut punch-in
+        z = (1.0 + 0.06 * (1 - eout(seg(u, 0.0, 0.35)))) * (1.0 + 0.025 * smooth(seg(u, 0.0, d)))   # punch-in, then a slow push
         c.save(); c.translate(CX, H / 2); c.scale(z, z); c.translate(-CX, -H / 2)
         shotfn(c, i, u, d, t); c.restore()
+        sec = sorted(K.SECTION); n = len(K.T)
+        tint = None
+        if i < sec[0]: tint, ta = RED, 0.16 + 0.08 * math.sin(t * 5.0)          # danger: a red pulse at the edges
+        elif len(sec) > 1 and sec[1] <= i < n - 1: tint, ta = GREEN, 0.10        # the right move: a calm green rim
+        if tint is not None:
+            ta *= seg(u, 0.0, 0.3)
+            c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((CX, H / 2), 1150, [col(tint, 0), col(tint, 0), col(tint, ta)], [0.0, 0.62, 1.0])))
         for q in _DUST:
             x = (q[0] * W + 18 * t * (q[2] - 0.5) * 4) % W; y = (q[1] * H - 14 * t * (0.3 + q[3])) % H
             c.drawCircle(x, y, 1.5 + 2.5 * q[2], skia.Paint(AntiAlias=True, Color=col(WHITE, 0.10 + 0.10 * math.sin(t * 1.3 + q[0] * 9) ** 2)))
