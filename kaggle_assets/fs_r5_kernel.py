@@ -94,6 +94,25 @@ for r in ("r1", "r2", "r3", "r4", "r5"):
 MODEL = prev
 summary["model"] = "VoiceTut + r1..r5"
 
+# --- Mariam (E lines): her pronunciation-trained round-3 adapter (moaz Dec 14: trained voices only, her own sound),
+# merged onto the same stock snapshot, from the private dataset <user>/fisabil-voice-mariam
+mtar = glob.glob("/kaggle/input/**/fs_mariam.tar", recursive=True)
+if mtar:
+    with tarfile.open(mtar[0]) as tf:
+        tf.extractall(P)
+mad = glob.glob(f"{P}/voice_lora/mariam_m3/adapter_config.json") or \
+      glob.glob("/kaggle/input/**/voice_lora/mariam_m3/adapter_config.json", recursive=True)
+if not mad:
+    fail("Mariam round-3 adapter (fisabil-voice-mariam) not mounted", 4)
+MODEL_E = "/kaggle/temp_m/mergedM3"
+m = subprocess.run([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", base,
+                    "--lora_adapter", os.path.dirname(mad[0]), "--output_dir", MODEL_E], capture_output=True, text=True)
+print(m.stdout[-2000:], m.stderr[-2000:], flush=True)
+if m.returncode:
+    fail("merge mariam_m3 failed: " + (m.stdout + m.stderr)[-1500:], 6)
+shutil.copytree(os.path.join(base, "reference_speakers"), os.path.join(MODEL_E, "reference_speakers"), dirs_exist_ok=True)
+summary["model_e"] = "VoiceTut + mariam_m3"
+
 todo = queue.Queue()
 for c in CODES:
     todo.put(c)
@@ -114,7 +133,7 @@ def pack():
 
 
 def worker(g):
-    env = dict(os.environ, FS_DEVICE="cuda", CUDA_VISIBLE_DEVICES=str(g), FS_VOICE_MODEL=MODEL, FS_VOICE_MODEL_E="stock", FS_ALLOW_STOCK="1",  # Mariam stock here = stamped, refused at install, re-voiced locally with her trained model
+    env = dict(os.environ, FS_DEVICE="cuda", CUDA_VISIBLE_DEVICES=str(g), FS_VOICE_MODEL=MODEL, FS_VOICE_MODEL_E=MODEL_E,  # both trained voices; no stock fallback
         FS_SSL_REF="1",
                FS_NATIVE_DIR=os.path.join(P, "native"), FS_NATIVE_PRIVATE=os.path.join(P, "priv") + "/",
                FS_THREADS=threads_per, OMP_NUM_THREADS=threads_per, PYTHONUNBUFFERED="1")

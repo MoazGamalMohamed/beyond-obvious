@@ -142,7 +142,7 @@ def push_kernel(user, ds, codes, nonce, slug):
     open(os.path.join(K_DIR, "fs_voice_kernel.py"), "w").write(body)
     json.dump({"id": f"{user}/{slug}", "title": slug.replace("-", " "), "code_file": "fs_voice_kernel.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "dataset_sources": [ds] + ([f"{user}/fisabil-voice-private"] if ROUTE == "r5" else []), **({"machine_shape": ACC} if ACC else {})},
+               "dataset_sources": [ds] + ([f"{user}/fisabil-voice-private", f"{user}/fisabil-voice-mariam"] if ROUTE == "r5" else []), **({"machine_shape": ACC} if ACC else {})},
               open(os.path.join(K_DIR, "kernel-metadata.json"), "w"), indent=1)
     # accelerator "" = Idiom Zoo's working config (enable_gpu only, Kaggle picks the GPU)
     r, out = run(["kaggle", "kernels", "push", "-p", K_DIR] + (["--accelerator", ACC] if ACC else []))
