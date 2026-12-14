@@ -130,7 +130,7 @@ jobs:
             mkdir -p gpu_takes/$c && rm -f gpu_takes/$c/L*
             cp /tmp/takes/$c/L??.json /tmp/takes/$c/L??.wav /tmp/takes/$c/FIXED gpu_takes/$c/
             grep -vE "/home/runner|FS_PRIV|native/" /tmp/takes_$c.log | tail -400 > gpu_takes/$c.log
-            git add gpu_takes/$c gpu_takes/$c.log
+            git add --sparse gpu_takes/$c gpu_takes/$c.log
             git commit -qm "Fi Sabil: CPU takes $c (shard $SHARD, run $GITHUB_RUN_ID)" || continue
             for i in 1 2 3 4 5 6 7 8; do
               git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
