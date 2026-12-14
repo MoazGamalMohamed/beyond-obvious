@@ -1095,6 +1095,8 @@ LEX = {
     "أقول": ("أَقُول", "", "author"), "للسمكة": ("لِلسَّمَكَة", "", "author"), "شاطرة": ("شَاطْرَة", "", "author"),
 }
 
+from eg_lexicon_pod import POD as _POD   # Physics of Danger daily shorts
+LEX.update({k: v for k, v in _POD.items() if k not in LEX})
 AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
    # مية: mayya (water) / miyya (hundred, percent)   # must be written with tashkeel to pick the sense
 
