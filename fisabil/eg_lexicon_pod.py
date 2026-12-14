@@ -2,6 +2,17 @@
 # Egyptian vocalizations for the Physics of Danger daily shorts (FS-P0xx). Same format as eg_lexicon.LEX:
 # word -> (spoken vocalization, note, source). "author" = written by hand in Egyptian, not MSA.
 POD = {
+    # «حصل فعلاً» FS-T001 (Dec 14)
+    "بنت": ("بِنْت", "", "author"), "وعاشت": ("وِعَاشِت", "", "author"), "الكريسماس": ("الكْرِيسْمَاس", "", "author"),
+    "وتسعين": ("وِتِسْعِين", "", "author"), "عاصفة": ("عَاصْفَة", "", "author"), "الأمازون": ("الأَمَازُون", "", "author"),
+    "برق": ("بَرْق", "", "author"), "مسكت": ("مِسْكِت", "", "author"), "والطيارة": ("وِالطَّيَّارَة", "", "author"),
+    "اتفككت": ("اِتْفَكِّكِت", "", "author"), "يوليانه": ("يُولْيَانَا", "name Juliane", "author"),
+    "متربطة": ("مِتْرَبْطَة", "", "author"), "كرسيها": ("كُرْسِيهَا", "", "author"), "كتفها": ("كِتْفَهَا", "", "author"),
+    "افتكرت": ("اِفْتَكَرِت", "", "author"), "أبوها": ("أَبُوهَا", "", "author"), "لقيتي": ("لَقِيتِي", "", "author"),
+    "هتوصلك": ("هَتْوَصَّلِك", "", "author"), "مشيت": ("مِشْيِت", "", "author"), "أكلها": ("أَكْلَهَا", "", "author"),
+    "وجروحها": ("وِجْرُوحْهَا", "", "author"), "اتعفنت": ("اِتْعَفِّنِت", "", "author"), "كوخ": ("كُوخ", "", "author"),
+    "واتنقذت": ("وِاتْنَقَزِت", "", "author"), "غرقانة": ("غَرْقَانَة", "", "author"),
+    "قاع": ("قَاع", "", "author"),
     # Feb/Mar slate (Dec 14): hair = shaʕr (never poetry ʃiʕr), self = nafs (never breath nafas)
     "شعر": ("شَعْر", "hair", "author"), "الشعر": ("الشَّعْر", "hair", "author"), "شعره": ("شَعْرُه", "", "author"),
     "شعري": ("شَعْرِي", "", "author"), "شعيرات": ("شُعَيْرَات", "", "author"), "نفسي": ("نَفْسِي", "self", "author"),
