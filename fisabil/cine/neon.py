@@ -45,7 +45,7 @@ def stroke(c, path, color, w=7, a=1.0, glow=1.0, dash=None, phase=0.0, trim=None
     if dash: pe = skia.DashPathEffect.Make(list(dash), phase)
     if trim is not None:
         tp = skia.TrimPathEffect.Make(clamp(trim[0]), clamp(trim[1]))
-        pe = tp if pe is None else skia.PathEffect.MakeCompose(pe, tp)
+        if tp is not None: pe = tp if pe is None else skia.PathEffect.MakeCompose(pe, tp)   # (0,1) trim = no effect
 
     def P(width, alpha, blur):
         p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=width, Color=col(color, alpha),

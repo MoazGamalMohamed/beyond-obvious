@@ -790,7 +790,7 @@ def j01_cfg():
 def sfx(m, t, at, kind, amp=0.12):
     """Clean, tonal sound effects (no white noise: moaz hears hiss as noise).
     whoosh = falling sweep; rise = short rising sweep; drop = water plip; click = knob/switch; tick = clock;
-    boom = low impact; crackle = sparse pitched pops for ~0.9 s (oil, sparks); alarm = two-tone pulse 1 s."""
+    boom = low impact; heart = lub-dub heartbeat; crackle = sparse pitched pops for ~0.9 s (oil, sparks); alarm = two-tone pulse 1 s."""
     i = int(at * SR)
     if i < 0 or i >= len(m): return
     def sweep(f0, f1, dur, a, shape=1.0):
@@ -809,6 +809,8 @@ def sfx(m, t, at, kind, amp=0.12):
         for x in np.sort(r.random(26)) * 0.9: N._pluck(m, at + x, 1800 + 2600 * r.random(), amp * (0.4 + 0.6 * r.random()), 0.008)
     elif kind == "alarm":
         for k in range(4): N._pluck(m, at + k * 0.25, 988 if k % 2 == 0 else 784, amp, 0.12)
+    elif kind == "heart":                                  # lub-dub: a low double thump (tension under the hook)
+        N._hit(m, at, 52, amp * 2.5, 0.10, 80); N._hit(m, at + 0.24, 47, amp * 1.6, 0.10, 70)
 
 def mix(vo, out, cfg=None):
     """Score = one pedal note per chapter, eighth-note bass, a tick-tock clock, a returning motif, risers into the hits.

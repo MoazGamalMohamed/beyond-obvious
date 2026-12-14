@@ -96,13 +96,26 @@ def when(i, f):
     T = K.T; a = T[i] - K.CUT; b = (T[i + 1] - K.CUT) if i + 1 < len(T) else K.END
     return a + f * (b - a)
 
-def cfg_default(mood="tense", sfx=()):
+def cfg_default(mood="tense", sfx=(), story=True):
     """Score config. sfx = [(time, kind, amp), ...] on top of the cut whooshes (see neon_j01.sfx)."""
     T = K.T; n = len(T)
     c = dict(clock=(0, 2), quiet=(1e9, 1e9), bright=[(T[max(0, n - 4)], K.END)], open_hit=T[0] - K.CUT + 0.5,
              hits=(T[2],), chimes=tuple(T[k] for k in range(max(0, n - 4), n - 1)), risers=((T[0], T[2]),),
-             cut_whoosh=0.05, sfx=list(sfx))
+             cut_whoosh=0.05, sfx=list(sfx) + (story_sfx() if story else []))
     c.update(MOODS[mood]); return c
+
+def story_sfx():
+    """Sound that follows the story shape of every short (week 3 on): a heartbeat under the hook that speeds up,
+    a low hit when the physics starts, a rise into the safe moves, a click on each numbered step."""
+    sec = sorted(K.SECTION); n = len(K.T); out = []
+    a, b = when(0, 0.05), when(sec[0], 0.0) - 0.3
+    x, gap = a, 0.95
+    while x < b: out.append((x, "heart", 0.05)); x += gap; gap = max(0.62, gap * 0.95)
+    out.append((when(sec[0], 0.0) + 0.02, "boom", 0.07))
+    if len(sec) > 1:
+        out.append((when(sec[1], 0.0) - 0.5, "rise", 0.07))
+        for j in range(sec[1], min(sec[1] + 3, n - 1)): out.append((when(j, 0.0) + 0.15, "click", 0.07))
+    return out
 
 
 # Picture polish shared by every short: a punch-in at each cut and slow dust in the light (depth).
@@ -111,8 +124,12 @@ _DUST = __import__("numpy").random.default_rng(7).random((40, 4))
 def polish(shotfn):
     def f(c, i, u, d, t):
         z = (1.0 + 0.06 * (1 - eout(seg(u, 0.0, 0.35)))) * (1.0 + 0.025 * smooth(seg(u, 0.0, d)))   # punch-in, then a slow push
-        c.save(); c.translate(CX, H / 2); c.scale(z, z); c.translate(-CX, -H / 2)
+        dx = 7 * math.sin(t * 0.71 + 1.7 * i); dy = 6 * math.sin(t * 0.53 + 2.3 * i)                 # handheld drift
+        rot = 0.35 * math.sin(t * 0.41 + i)
+        c.save(); c.translate(CX + dx, H / 2 + dy); c.rotate(rot); c.scale(z, z); c.translate(-CX, -H / 2)
         shotfn(c, i, u, d, t); c.restore()
+        # lens vignette: depth on every shot
+        c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((CX, H * 0.52), 1250, [col(BG, 0), col(BG, 0), col((0, 0, 0), 0.45)], [0.0, 0.55, 1.0])))
         sec = sorted(K.SECTION); n = len(K.T)
         tint = None
         if i < sec[0]: tint, ta = RED, 0.16 + 0.08 * math.sin(t * 5.0)          # danger: a red pulse at the edges
@@ -120,6 +137,9 @@ def polish(shotfn):
         if tint is not None:
             ta *= seg(u, 0.0, 0.3)
             c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((CX, H / 2), 1150, [col(tint, 0), col(tint, 0), col(tint, ta)], [0.0, 0.62, 1.0])))
+        if i in K.SECTION and i < n - 1:                                       # chapter change: a short light flash
+            fl = 0.30 * (1 - seg(u, 0.0, 0.18))
+            if fl > 0: c.drawPaint(skia.Paint(Color=col(WHITE, fl)))
         for q in _DUST:
             x = (q[0] * W + 18 * t * (q[2] - 0.5) * 4) % W; y = (q[1] * H - 14 * t * (0.3 + q[3])) % H
             c.drawCircle(x, y, 1.5 + 2.5 * q[2], skia.Paint(AntiAlias=True, Color=col(WHITE, 0.10 + 0.10 * math.sin(t * 1.3 + q[0] * 9) ** 2)))
