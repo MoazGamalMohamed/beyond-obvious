@@ -12,15 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TAGS = "#فى_سبيل_العلم #فيزياء_الخطر #سلامة #علوم"
 # «حصل فعلاً» true-story shorts (FS-Txxx, story thread; slot fs_schedule STORY_HOUR = 11:00Z, from Dec 15)
 TAGS_T = "#فى_سبيل_العلم #حصل_فعلا #قصة_حقيقية #نجاة"
-CREDIT_T = "🎵 Music: Darkest Child by Kevin MacLeod (incompetech.com), CC BY 4.0"
+CREDIT_T = '🎵 Music: "Darkest Child" by Kevin MacLeod (incompetech.com), CC BY 4.0'
 # code: (title, description hook, pinned first comment). Titles: curiosity gap, one emoji (VIRAL_PLAYBOOK).
 META = {
     "FS-P013": ("خلطت منظفين في الحمام… ليه ده ممكن يموّتك؟ ⚠️",
                 "كلور + منظف تاني في حمام مقفول = غاز سام. اعرف تعمل إيه في ثواني ⚠️",
                 "كنت تعرف إن الكلور مايتخلطش بأي منظف تاني؟ 👇"),
-    "FS-T001": ("بنت وقعت من طيارة من فوق السحاب… وعاشت إزاي؟ ✈️",
-                "قصة حقيقية: ليلة الكريسماس ١٩٧١، ٩٢ واحد على الطيارة… واحدة بس اللي عاشت.",
-                "لو كنت مكانها، كنت هتعمل إيه أول ما تصحى لوحدك في الغابة؟ 👇"),
+    "FS-T001": ("وقعت من طيارة ٣ كيلومتر فوق الأمازون… وعاشت ✈️",
+                "بنت عندها ١٧ سنة وقعت من طيارة من فوق السحاب… وعاشت",
+                "لو كنت لوحدك في الغابة ١١ يوم، كنت هتعمل إيه عشان تعيش؟ 👇"),
 }
 
 
