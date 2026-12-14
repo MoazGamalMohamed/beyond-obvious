@@ -55,7 +55,14 @@ PAL = {   # Beyond Obvious: deep night, signal orange, signature yellow
 }
 
 CLIPS = {
-    # filled from the BO CRASH NASA footage search (crash tests / sled / roads / g); clip:key@seconds
+    # NASA public domain only (no real accidents): Langley crash tests, Glenn drop tower. Short windows, slowed in use.
+    "crash":      dict(url="http://images-assets.nasa.gov/video/LRC_2018_B701_V_LATL_Ep02_8973_033018_720/LRC_2018_B701_V_LATL_Ep02_8973_033018_720~orig.mp4", credit="NASA Langley Research Center, Landing and Impact Research Facility (public domain)", ss=9.5, t=2.8),
+    "plane":      dict(url="http://images-assets.nasa.gov/video/LRC_2018_B701_V_LATL_Ep02_8973_033018_720/LRC_2018_B701_V_LATL_Ep02_8973_033018_720~orig.mp4", credit="NASA Langley Research Center, Landing and Impact Research Facility (public domain)", ss=0.0, t=1.6),
+    "cabin":      dict(url="http://images-assets.nasa.gov/video/LRC_2018_B701_V_LATL_Ep02_8973_033018_720/LRC_2018_B701_V_LATL_Ep02_8973_033018_720~orig.mp4", credit="NASA Langley Research Center, Landing and Impact Research Facility (public domain)", ss=108.6, t=1.6),
+    "heli":       dict(url="http://images-assets.nasa.gov/video/LRC_2018_B701_V_LATL_Ep02_8973_033018_720/LRC_2018_B701_V_LATL_Ep02_8973_033018_720~orig.mp4", credit="NASA Langley Research Center, Landing and Impact Research Facility (public domain)", ss=110.4, t=2.6),
+    "dummy":      dict(url="http://images-assets.nasa.gov/video/LRC_2018_B701_V_LATL_Ep02_8973_033018_720/LRC_2018_B701_V_LATL_Ep02_8973_033018_720~orig.mp4", credit="NASA Langley Research Center, Landing and Impact Research Facility (public domain)", ss=76.6, t=2.3),
+    "dropshaft":  dict(url="http://images-assets.nasa.gov/video/GRC-2024-CM-0121.1/GRC-2024-CM-0121.1~orig.mp4", credit="NASA Glenn Research Center, Zero Gravity Research Facility (public domain)", ss=136.2, t=3.6, crop="iw*0.84:ih*0.84:iw*0.08:ih*0.08"),
+    "dropsplash": dict(url="http://images-assets.nasa.gov/video/GRC-2024-CM-0121.1/GRC-2024-CM-0121.1~orig.mp4", credit="NASA Glenn Research Center, Zero Gravity Research Facility (public domain)", ss=142.8, t=3.4, crop="iw*0.84:ih*0.84:iw*0.08:ih*0.08"),
 }
 
 NEXT = dict(when="Next Friday", title="SEE YOU NEXT FRIDAY",
@@ -73,7 +80,7 @@ SCRIPT = [
     # ==================== COLD OPEN ====================
     S("cold", "statement",
       "Fifty kilometres an hour. Thirty miles an hour. It's the speed limit through most towns on Earth, and it feels slow. Bikes do it downhill.",
-      title="FIFTY FEELS SLOW", imgs=["clip:traffic@2"]),
+      title="FIFTY FEELS SLOW", imgs=["clip:crash@0*0.35"]),
     S("cold", "shot",
       "Now imagine standing at a third-floor window, and stepping out.",
       viz="drop10"),
@@ -82,17 +89,17 @@ SCRIPT = [
       title="SAME HIT", viz="drop10"),
     S("cold", "shot",
       "That's not a scare slogan. It falls straight out of one line of school physics, and once you see it, you'll never look at a speedometer the same way.",
-      imgs=["clip:crash@2"]),
+      imgs=["clip:heli@0*0.4"]),
     S("cold", "shot",
       "And the same physics explains the rest of the story: why a crash is really three crashes, why the fastest stop ever survived was on a rocket sled, and why every safety feature in your car is quietly buying you centimetres.",
-      imgs=["clip:sled@2"]),
+      imgs=["clip:dropsplash@0*0.5"]),
     S("cold", "chapter", "", card="BEYOND OBVIOUS", sub=TITLE, hold=3.2),
 
     # ==================== 1. THE FALL HIDING IN YOUR SPEED ====================
     S("hour", "chapter", "", idx=1, hold=2.4),
     S("hour", "shot",
       "Drop something and gravity speeds it up by about ten metres per second, every second. The higher you drop it from, the faster it's going when it lands.",
-      imgs=["clip:drop@2"]),
+      imgs=["clip:dropshaft@0*0.6"]),
     S("hour", "shot",
       "Flip that around and every speed has a height hiding inside it: the height you'd have to fall from to be going that fast when you hit the ground.",
       viz="vsquare"),
@@ -101,7 +108,7 @@ SCRIPT = [
       viz="vsquare"),
     S("hour", "shot",
       "When the car stops dead, your body has to lose all of that speed, just like a body landing on the pavement. Physics doesn't care whether the speed came from an engine or from gravity.",
-      imgs=["clip:crash@6"]),
+      imgs=["clip:cabin@0*0.35"]),
     S("hour", "shot",
       "Here's the part that surprises people. Because the speed is squared, the height doesn't grow evenly. Thirty kilometres an hour is a fall of about three and a half metres. One storey.",
       viz="storeys", vopt={"upto": 1}),
@@ -113,13 +120,13 @@ SCRIPT = [
       viz="storeys"),
     S("hour", "statement",
       "Speed feels like a straight line. The danger is a curve.",
-      title="DOUBLE THE SPEED, FOUR TIMES THE FALL", imgs=["clip:road@4"]),
+      title="DOUBLE THE SPEED, FOUR TIMES THE FALL", viz="storeys"),
 
     # ==================== 2. A TENTH OF A SECOND ====================
     S("week", "chapter", "", idx=2, hold=2.4),
     S("week", "shot",
-      "So how long does a crash last? Less time than a blink. In a crash test at fifty, the car goes from full speed to standing still in about a tenth of a second.",
-      imgs=["clip:crash@10"]),
+      "So how long does a crash last? Test labs like this one at NASA, which crashes aircraft on purpose, time it in thousandths of a second. In a car crash test at fifty, the car goes from full speed to standing still in about a tenth of a second. Less time than a blink.",
+      imgs=["clip:crash@0*0.25"]),
     S("week", "shot",
       "Slow it down and you can watch it happen. The bumper touches the wall, and the front of the car folds up like an accordion, maybe sixty centimetres of it.",
       viz="crumple"),
@@ -140,7 +147,7 @@ SCRIPT = [
       viz="gscale"),
     S("week", "statement",
       "Same speed. Same crash. The only difference is how many centimetres you get to stop in.",
-      title="IT'S NOT THE SPEED, IT'S THE STOP", imgs=["clip:dummy@2"]),
+      title="IT'S NOT THE SPEED, IT'S THE STOP", imgs=["clip:dummy@0*0.4"]),
 
     # ==================== 3. THREE CRASHES, NOT ONE ====================
     S("year", "chapter", "", idx=3, hold=2.4),
@@ -155,7 +162,7 @@ SCRIPT = [
       viz="threehits"),
     S("year", "shot",
       "Everything in crash safety is about the second and third crashes. You can't stop the car hitting the wall. You can change how you meet the car.",
-      imgs=["clip:dummy@6"]),
+      imgs=["clip:cabin@0.3*0.3"]),
     S("year", "shot",
       "Which brings us to the back seat. Plenty of people buckle up in front and don't bother in the back. It feels safer back there, behind a whole row of seats.",
       viz="backseat"),
@@ -167,16 +174,16 @@ SCRIPT = [
       viz="backseat"),
     S("year", "statement",
       "Your seat belt isn't only for you. It's for whoever is sitting in front of you.",
-      title="THE BELT PROTECTS THEM TOO", imgs=["clip:dummy@10"]),
+      title="THE BELT PROTECTS THEM TOO", imgs=["clip:dummy@1*0.4"]),
 
     # ==================== 4. THE FASTEST MAN TO STOP ====================
     S("k1000", "chapter", "", idx=4, hold=2.4),
     S("k1000", "shot",
       "So how much can a human body take, if it's held properly? In the nineteen fifties, one man decided to find out on himself.",
-      imgs=["clip:sled@6"]),
+      imgs=["clip:dummy@0.4*0.3"]),
     S("k1000", "shot",
       "John Paul Stapp was a United States Air Force doctor. Pilots were dying in crashes that the planes survived, and nobody knew how hard a stop a strapped-in person could live through.",
-      imgs=["clip:sled@10"]),
+      imgs=["clip:plane@0*0.35"]),
     S("k1000", "shot",
       "On the tenth of December, nineteen fifty-four, Stapp strapped himself into a rocket sled in New Mexico. Nine rockets pushed him to one thousand and seventeen kilometres an hour, faster than a bullet from a pistol.",
       viz="sledrun"),
@@ -188,10 +195,10 @@ SCRIPT = [
       viz="gscale"),
     S("k1000", "shot",
       "And one more thing came out of those sled tests. A few years earlier, an engineer on the project, Captain Edward Murphy, grumbled about a sensor that had been wired wrong. Stapp turned his complaint into a rule: anything that can go wrong, will go wrong.",
-      imgs=["clip:centrifuge@2"]),
+      imgs=["clip:cabin@0*0.3"]),
     S("k1000", "statement",
       "Murphy's law was born on a crash-test track. Stapp spent the rest of his life asking carmakers to put seat belts in every car.",
-      title="MURPHY'S LAW", imgs=["clip:sled@14"]),
+      title="MURPHY'S LAW", imgs=["clip:dropsplash@0*0.4"]),
 
     # ==================== 5. BUYING CENTIMETRES ====================
     S("million", "chapter", "", idx=5, hold=2.4),
@@ -203,25 +210,25 @@ SCRIPT = [
       viz="stretch"),
     S("million", "shot",
       "In nineteen fifty-nine a Volvo engineer, Nils Bohlin, designed the three-point belt you still use today. Volvo left the patent open, so every carmaker could use it for free.",
-      imgs=["clip:crash@14"]),
+      imgs=["clip:cabin@0.5*0.35"]),
     S("million", "shot",
       "The airbag fills in a few hundredths of a second, faster than you can blink, and catches your head over a soft cushion instead of a hard wheel.",
-      imgs=["clip:dummy@14"]),
+      imgs=["clip:dummy@0.8*0.35"]),
     S("million", "shot",
       "Put together, the World Health Organization says seat belts alone cut the risk of dying in a crash by up to half.",
       viz="stretch"),
     S("million", "shot",
       "If this changed how you think about fifty, follow Beyond Obvious. There's a new film like this every Friday.",
-      title="FOLLOW: A NEW FILM EVERY FRIDAY", imgs=["clip:road@10"]),
+      title="FOLLOW: A NEW FILM EVERY FRIDAY", imgs=["clip:heli@0*0.35"]),
     S("million", "statement",
       "A car can't make the crash softer. It can only make the stop longer.",
-      title="SAFETY IS DISTANCE", imgs=["clip:crash@18"]),
+      title="SAFETY IS DISTANCE", imgs=["clip:crash@0.5*0.3"]),
 
     # ==================== 6. WHY THIRTY BEATS FIFTY ====================
     S("payoff", "chapter", "", idx=6, hold=2.4),
     S("payoff", "shot",
       "Now think about the person outside the car. A pedestrian has no crumple zone, no belt, no airbag. Just the front of the car.",
-      imgs=["clip:traffic@8"]),
+      imgs=["clip:dropshaft@0*0.5"]),
     S("payoff", "shot",
       "The World Health Organization says that between fifty and sixty-five kilometres an hour, a pedestrian's risk of being killed by a car front goes up about four and a half times.",
       viz="pedrisk"),
@@ -239,7 +246,7 @@ SCRIPT = [
       viz="crecap"),
     S("payoff", "statement",
       "Next time fifty feels slow, picture the third-floor window. Then buckle up, and ease off a little.",
-      title="PICTURE THE WINDOW", imgs=["clip:road@16"]),
+      title="PICTURE THE WINDOW", imgs=["clip:crash@0*0.3"]),
     S("payoff", "chapter", "", card="BEYOND OBVIOUS", sub=TITLE, hold=4.0),
 ]
 
@@ -247,12 +254,12 @@ DESC = """Fifty kilometres an hour feels slow. But the speed you hit something a
 
 Inside: the one line of physics behind it (h = v^2/2g), why double the speed means four times the fall, the tenth of a second a crash lasts, the three collisions in every crash, why the unbelted back-seat passenger hits with about three tonnes, John Paul Stapp's 1,017 km/h rocket-sled stop (and how Murphy's law was born), and why every safety feature is really a way to buy centimetres.
 
-Sources: WHO road traffic injuries fact sheet; Montana DOT Vision Zero ("three collisions"); US Air Force history of John Paul Stapp (Sonic Wind No. 1, 1954); Volvo (Nils Bohlin, 1959). Figures are rounded; g values are averages from a = v^2/2d."""
+Sources: WHO road traffic injuries fact sheet; Montana DOT Vision Zero ("three collisions"); US Air Force history of John Paul Stapp (Sonic Wind No. 1, 1954); Volvo (Nils Bohlin, 1959). Figures are rounded; g values are averages from a = v^2/2d. Footage: NASA Langley Landing and Impact Research Facility and NASA Glenn Zero Gravity Research Facility test drops (public domain); no real accidents are shown."""
 
 TAGS = "#physics #science #carsafety #seatbelt #beyondobvious"
 
 THUMB = {
-    "img": "clip:crash@2",
+    "img": "clip:crash@1.6",
     "lines": [("50 KM/H =", "F4F7FB"), ("A 10 M FALL", "FFC23D")],
     "sub": "One line of physics.",
     "size": 118,
