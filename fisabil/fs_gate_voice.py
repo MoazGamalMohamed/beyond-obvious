@@ -38,7 +38,7 @@ HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 PAUSE_AFTER={"بجد":0.18}
 # moaz Dec 14 17:06Z: «غاز سام» = a tiny gap between the two words (no punctuation in the script)
 PAUSE_PAIR={("غاز","سام"):0.07}
-MOAZ_VOWEL={"تنقذ":("t",("i","I","ii")),"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
+MOAZ_VOWEL={"بتدمع":("d",("a","A","aa")),"تنقذ":("t",("i","I","ii")),"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
@@ -143,6 +143,9 @@ for i in idx:
                     _k=_per[j].index(_c)
                     if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
                         r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)
+            # «تنقذ» ends in z (tin-qiz), never s/S
+            if bt.endswith("نقذ") and j<len(_per) and _per[j] and _per[j][-1] not in ("z","Z","zz"):
+                r["bad"]=list(r["bad"])+[bt]; print("   final z missing:",bt," ".join(_per[j]),flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
