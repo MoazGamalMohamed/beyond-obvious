@@ -55,9 +55,39 @@ def bottle(c, x, y, s, color, label, tilt=0.0, a=1.0):
     text(c, label, 0, -95, 34, color, a, maxw=90)
     c.restore()
 
-def pour(c, x0, y0, x1, y1, t, color, a=1.0):
-    p = skia.Path(); p.moveTo(x0, y0); p.quadTo(x0 + 20, (y0 + y1) / 2, x1, y1)
-    stroke(c, p, color, 8, a, glow=1.0, dash=(18, 10), phase=-t * 300)
+def held_bottle(c, cx, cy, s, color, label, tilt=0.0, a=1.0):
+    """The same bottle, turned about its middle (where a hand holds it). Returns (spout, middle, lower grip)."""
+    bottle(c, cx, cy + 95 * s, s, color, label, a=a) if tilt == 0 else None
+    if tilt != 0:
+        c.save(); c.translate(cx, cy); c.rotate(tilt); c.translate(0, 95 * s); c.scale(s, s)
+        b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(-50, -190, 50, 0), 16, 16); fill(c, b, (20, 22, 30), a); stroke(c, b, color, 6, a, glow=0.8)
+        n = skia.Path(); n.addRect(skia.Rect.MakeLTRB(-18, -240, 18, -190)); stroke(c, n, color, 5, a)
+        text(c, label, 0, -95, 34, color, a, maxw=90)
+        c.restore()
+    r = math.radians(tilt)
+    P = lambda lx, ly: (cx + lx * math.cos(r) - ly * math.sin(r), cy + lx * math.sin(r) + ly * math.cos(r))
+    return P(0, -145 * s), P(0, 0), P(0, 70 * s)
+
+def pour(c, x0, y0, y1, t, color, k, a=1.0):
+    """Liquid leaving the spout at (x0, y0) and falling under gravity onto the surface y1. k 0..1 = how far the
+    first of it has fallen; the stream narrows as it speeds up and splashes where it lands."""
+    if k <= 0 or a <= 0: return
+    vx = 15.0                                               # a little forward speed from the tipped bottle
+    yend = lerp(y0, y1, k)
+    p = skia.Path(); p.moveTo(x0, y0); n = 14
+    fall = lambda y: (y - y0) / max(1.0, y1 - y0)
+    for m in range(1, n + 1):
+        y = lerp(y0, yend, m / n); p.lineTo(x0 + vx * math.sqrt(fall(y)) + 2 * math.sin(t * 20 + m), y)
+    stroke(c, p, color, 11, a, glow=1.0)
+    stroke(c, p, WHITE, 3, 0.5 * a, glow=0.0)
+    if k >= 1.0:
+        xs = x0 + vx
+        for j in range(5):
+            ph = (t * 2.2 + j * 0.2) % 1.0; ang = math.radians(-150 + 30 * j)
+            c.drawCircle(xs + 60 * ph * math.cos(ang), y1 + 60 * ph * math.sin(ang) + 120 * ph * ph, 5, skia.Paint(AntiAlias=True, Color=col(color, a * (1 - ph))))
+        for j in range(2):
+            ph = (t * 1.3 + j * 0.5) % 1.0
+            c.drawOval(skia.Rect.MakeLTRB(xs - 70 * ph, y1 - 10 * ph, xs + 70 * ph, y1 + 10 * ph), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=col(color, a * (1 - ph))))
 
 def gas(c, t, k, x=BUCKET[0], y=BUCKET[1] - 150, a=1.0, top=None):
     """Chlorine rising from (x, y) and spreading; k 0..1 = how much has come out."""
@@ -101,10 +131,13 @@ def shot(c, i, u, d, t):
         cam(c, lerp(1.5, 1.35, smooth(seg(u, 0, d))), 560, 1250, t=t)
         bathroom(c, t); gas(c, t, 0.4 * g)
         bottle(c, 820, FL, 0.9, ACID, "حمض")
-        bx, by = 600 + 70 * k, FL - 360 + 40 * k                  # the bleach bottle in his hand, tipping over the bucket
-        man(c, 400, t, facing=1, lean=14 * k, gaze=0.6, arm_len=60, hands=((bx - 30, by - 90), (bx - 10, by - 140)))
-        bottle(c, bx, by, 0.9, BLEACH, "كلور", tilt=110 * k)
-        if k > 0.6: pour(c, bx + 150, by - 40, BUCKET[0], FL - 110, t, BLEACH, seg(k, 0.6, 0.8) * (1 - g))
+        tl = 125 * k                                              # the bleach bottle in his hands, tipped over the bucket
+        cx_, cy_ = lerp(470, 555, k), lerp(FL - 300, FL - 300, k)
+        man(c, 320, t, facing=1, lean=10 * k, gaze=0.6, arm_len=60, parts="back",
+            hands=((cx_, cy_), None))
+        sp, mid, low = held_bottle(c, cx_, cy_, 0.9, BLEACH, "كلور", tilt=tl)
+        man(c, 320, t, facing=1, lean=10 * k, gaze=0.6, arm_len=60, parts="front", hands=(None, low))
+        pour(c, sp[0], sp[1], BUCKET[1] - 90, t, BLEACH, seg(u, 0.42 * d, 0.55 * d), 1 - g)
     elif i == 1:                                 # the smell hits: hand to the mouth, eyes streaming
         cam(c, lerp(2.3, 2.5, seg(u, 0, d)), 470, 1040, t=t)
         bathroom(c, t); gas(c, t, 0.8)
