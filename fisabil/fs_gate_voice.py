@@ -110,6 +110,13 @@ for i in idx:
             # moaz Dec 13 21:39Z: «بعد النطة.» sounded like an added letter = final taa marbuta said as a long, heavy aa
             if FT.bare(t).strip("؟!.،…").endswith("ة") and j<len(_per) and _per[j] and _per[j][-1] in ("aa","AA"):
                 r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]; print("   final ة long:",FT.bare(t)," ".join(_per[j]),flush=True)
+            # moaz Dec 14 14:53Z: «قالي» at the end of B11 lost its final ya; a word ending in ي must end on its i
+            bt=FT.bare(t).strip("؟!.،…")
+            if bt in ("قالي","ومحدش قالي") and j<len(_per) and _per[j] and not re.fullmatch(r"[iIy]+|ii|ij|j",_per[j][-1]):
+                r["bad"]=list(r["bad"])+[bt]; print("   final ي missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 14:52Z: «بيوصّل» (conveys) needs the doubled ص
+            if "وصّ" in t and j<len(_per) and not any(x in ("SS","ss") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   ص shadda missing:",bt," ".join(_per[j]),flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
