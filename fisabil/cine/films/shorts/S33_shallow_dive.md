@@ -1,4 +1,4 @@
-# فيزياء الخطر — شورت يومي J33: «نط براسه في مية مش عميقة»
+# فيزياء الخطر — شورت يومي J33: «نط براسه والمية مش عميقة»
 Slot: Feb 2 2027 (held). Vertical 9:16, ~35 s, one narrator (Mohammed). Serious.
 Facts (American Red Cross; spinal-injury research): diving head first into shallow or murky water is a leading cause of
 cervical spinal-cord injury in young men. The head stops on the bottom while the body keeps moving, the neck bends
@@ -7,7 +7,7 @@ least about 2.7-3 m deep and marked safe; enter feet first the first time; if so
 head still and call for help.
 
 ## 0 Hook
-0. نطيت براسك في مية مش عميقة.
+0. نطيت براسك، والمية مش عميقة.
 1. والقاع كان أقرب بكتير من ما كنت فاكر.
 2. رقبتك هي اللي استلمت الخبطة كلها.
 ## 1 The physics

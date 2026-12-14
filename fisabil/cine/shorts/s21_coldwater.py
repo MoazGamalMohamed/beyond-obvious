@@ -157,7 +157,7 @@ def shot(c, i, u, d, t):
         outro(c, u, d, i, t, teaser="بكره: خطر جديد")
     c.restore()
 
-    if i == 0: C("وقعت في مية ساقعة", -1.0, px=100)
+    if i == 0: C("وقعت جوه مية ساقعة", -1.0, px=100)
     elif i == 1: C("شهقة… غصب عنك", 0.0, color=COLD, px=104)
     elif i == 2: C("الشهقة بتسحب مية لرئتك", 0.0, color=RED, px=90)
     elif i == 3: C("البرد بيصدم جسمك", 0.0, color=COLD, px=100)

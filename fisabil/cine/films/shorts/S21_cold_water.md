@@ -1,4 +1,4 @@
-# فيزياء الخطر — شورت يومي J21: «وقعت في مية ساقعة»
+# فيزياء الخطر — شورت يومي J21: «وقعت جوه مية ساقعة»
 Slot: Jan 21 2027 (held). Vertical 9:16, ~35 s, one narrator (Mohammed). Serious.
 Facts (RNLI "Float to Live", cold-water-shock research, Tipton): sudden immersion in cold water triggers an involuntary
 gasp and then fast uncontrolled breathing for about a minute; a gasp underwater inhales water, and panicked swimming
@@ -6,7 +6,7 @@ makes it worse. The shock passes in roughly 60-90 seconds. Advice: lean back, sp
 the breathing first, then swim to safety or call for help.
 
 ## 0 Hook
-0. اتزحلقت من على المركب، ووقعت في مية ساقعة.
+0. اتزحلقت من على المركب، ووقعت جوه مية ساقعة.
 1. أول حاجة بتحصل: شهقة كبيرة غصب عنك.
 2. ولو راسك تحت المية… الشهقة دي بتسحب مية لرئتك.
 ## 1 The physics
