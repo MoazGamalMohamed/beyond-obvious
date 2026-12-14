@@ -38,7 +38,7 @@ HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 PAUSE_AFTER={"بجد":0.18}
 # moaz Dec 14 17:06Z: «غاز سام» = a tiny gap between the two words (no punctuation in the script)
 PAUSE_PAIR={("غاز","سام"):0.07}
-MOAZ_VOWEL={"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
+MOAZ_VOWEL={"تنقذ":("t",("i","I","ii")),"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
