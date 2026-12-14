@@ -163,6 +163,8 @@ SEGMENTS = [
         K("True! And don't worry, it's a lovely warm bath.", "happy", act="stamp", verdict="TRUE", pad=0.9),
         K("So when you break out in a cold sweat, you suddenly feel very afraid or worried.", "wise", act="idiom",
           idiom=("break out in a cold sweat", "to suddenly feel very afraid or worried")),
+        K("Enjoying the quiz? Follow Idiom Zoo, because there's a brand new film every Wednesday.", "happy", act="follow",
+          chip="FOLLOW: NEW FILM EVERY WEDNESDAY", pad=0.2),
         A("out", 0.9),
     ]),
     dict(key="sleep", set="room", music="Investigations", n=6, chapter="6. Never wake a sleepwalker",

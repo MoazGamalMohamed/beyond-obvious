@@ -138,6 +138,9 @@ SCRIPT = [
     S("hour", "statement",
       "But we stay. Same orbit, same day and night spin. Just no Sun.",
       title="SAME ORBIT. NO SUN.", imgs=["clip:arch@12*0.8"]),
+    S("hour", "statement",
+      "If you like your end of the world served with real science, follow What If Lab. There's a new what if every Sunday.",
+      title="FOLLOW: A NEW WHAT IF EVERY SUNDAY", imgs=["clip:arch@20*0.8"]),
 
     # ==================== 2. THE FIRST WEEK ====================
     S("week", "chapter", "", idx=2, hold=2.4),

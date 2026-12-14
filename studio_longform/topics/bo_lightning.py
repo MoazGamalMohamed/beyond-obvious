@@ -167,6 +167,9 @@ SCRIPT = [
     S("week", "statement",
       "It's not the rubber under you. It's the metal around you.",
       title="THE METAL AROUND YOU", imgs=["clip:storm@26*0.8"]),
+    S("week", "statement",
+      "If that one surprised you, follow Beyond Obvious. There's a new film like this every Friday.",
+      title="FOLLOW: A NEW FILM EVERY FRIDAY", imgs=["clip:storm@30*0.8"]),
 
     # ==================== 3. METAL CAGES IN THE SKY ====================
     S("year", "chapter", "", idx=3, hold=2.4),
