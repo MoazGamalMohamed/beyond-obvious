@@ -30,6 +30,7 @@ jobs:
             fisabil/gpu.json
             fisabil/gpu_state_*.json
             fisabil/cpu_voice.json
+            fisabil/fs_takes_ok.py
             fisabil/gpu_takes/
           sparse-checkout-cone-mode: false
       - name: Check and restart
@@ -63,7 +64,8 @@ jobs:
             left=$(python3 -c "
           import json,os
           c=json.load(open('fisabil/cpu_voice.json'))['codes']
-          print(sum(1 for x in c if not os.path.exists(f'fisabil/gpu_takes/{x}/FIXED')))")
+          import subprocess
+          print(sum(1 for x in c if subprocess.run(['python3','-I','fisabil/fs_takes_ok.py',x,f'fisabil/gpu_takes/{x}']).returncode))")
             ca=$(active fisabil_cpu_voice.yml)
             echo "CPU: $left episodes left, $ca runs active" | tee -a "$GITHUB_STEP_SUMMARY"
             if [ "$left" -gt 0 ] && [ "$ca" -eq 0 ]; then
