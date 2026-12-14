@@ -847,6 +847,7 @@ def mix(vo, out, cfg=None):
     for a, b in cfg.get("risers", ()):
         sel = (t >= a) & (t < b); x = (t[sel] - a) / (b - a)
         m[sel] += 0.16 * x ** 2 * np.sin(2 * np.pi * np.cumsum(110 * 2 ** (x * 1.6)) / SR)
+    if cfg.get("music_fn"): m = cfg["music_fn"](t)           # a whole other score (neon_short.pulse_score)
     for x in (T[1:] if cfg.get("cut_whoosh", 0) > 0 else ()): sfx(m, t, x - CUT - 0.12, "whoosh", cfg["cut_whoosh"])
     for ev in cfg.get("sfx", ()): sfx(m, t, *ev)
     rev = np.zeros(n)

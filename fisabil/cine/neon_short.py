@@ -147,3 +147,104 @@ def polish(shotfn):
 
 def run(argv, shot, script, pre, section, tag, cfg=cfg_default):
     K.cli(argv, polish(shot), cfg, pre, script, section, tag=tag)
+
+
+# ------------------------------------------------------------------ "pulse" score (Dec 14, moaz: more captivating music)
+# What keeps people watching (music research, Dec 14): full energy from the first frame (no slow intro), a short
+# signature motif the ear recognises from the first second (series identity), a driving pulse under the voice,
+# hits that land on the cuts, one drop to silence before the turn, and a lift to hope at the safe moves.
+# Built from clean tones only (no noise, moaz hears hiss as noise). Tempo 100 BPM; E minor.
+import numpy as _np
+_E = dict(E2=82.41, F2=87.31, G2=98.0, A2=110.0, B2=123.47, C3=130.81, D3=146.83)
+PULSE_CH = [                      # chords per chapter (2 beats each, looping): root (bass), pad tones (Hz)
+    [("E2", (164.8, 196.0, 246.9)), ("E2", (164.8, 196.0, 246.9)), ("C3", (130.8, 164.8, 196.0)), ("B2", (123.5, 155.6, 185.0))],
+    [("A2", (220.0, 261.6, 329.6)), ("E2", (164.8, 196.0, 246.9)), ("F2", (174.6, 220.0, 261.6)), ("B2", (123.5, 155.6, 185.0))],
+    [("C3", (196.0, 261.6, 329.6)), ("G2", (196.0, 246.9, 293.7)), ("D3", (220.0, 293.7, 370.0)), ("E2", (196.0, 246.9, 329.6))],
+    [("C3", (196.0, 261.6, 329.6)), ("D3", (220.0, 293.7, 370.0)), ("G2", (196.0, 246.9, 293.7)), ("G2", (196.0, 246.9, 293.7))],
+]
+THEME = [(659.26, 0.45), (783.99, 0.45), (739.99, 0.3), (493.88, 0.9)]     # the Physics of Danger signature
+
+def _saw(m, t0, f, amp, dec, sr=K.SR, nh=9):
+    i = int(t0 * sr)
+    if i < 0 or i >= len(m): return
+    k = _np.arange(min(len(m) - i, int(min(1.5, dec * 7) * sr))) / sr
+    x = sum(_np.sin(2 * _np.pi * f * h * k) / h * _np.exp(-k * h / (dec * 6)) for h in range(1, nh + 1))
+    m[i:i + len(k)] += amp * _np.exp(-k / dec) * _np.clip(k / 0.004, 0, 1) * x
+
+def _bell(m, t0, f, amp, sr=K.SR):
+    i = int(t0 * sr)
+    if i < 0 or i >= len(m): return
+    k = _np.arange(min(len(m) - i, int(2.5 * sr))) / sr
+    m[i:i + len(k)] += amp * _np.clip(k / 0.003, 0, 1) * (_np.exp(-k / 0.9) * _np.sin(2 * _np.pi * f * k)
+                       + 0.35 * _np.exp(-k / 0.35) * _np.sin(2 * _np.pi * f * 2.76 * k) + 0.2 * _np.exp(-k / 0.2) * _np.sin(2 * _np.pi * f * 5.4 * k))
+
+def _drum(m, t0, amp, f0=95, f1=44, dec=0.28, sr=K.SR):
+    i = int(t0 * sr)
+    if i < 0 or i >= len(m): return
+    k = _np.arange(min(len(m) - i, int(1.2 * sr))) / sr
+    f = f1 + (f0 - f1) * _np.exp(-k / 0.04)
+    m[i:i + len(k)] += amp * _np.exp(-k / dec) * _np.sin(2 * _np.pi * _np.cumsum(f) / sr)
+
+def _braam(m, t0, f, amp, dur=1.8, sr=K.SR):
+    i = int(t0 * sr)
+    if i < 0 or i >= len(m): return
+    k = _np.arange(min(len(m) - i, int(dur * sr))) / sr
+    e = _np.clip(k / 0.06, 0, 1) * _np.exp(-k / (dur * 0.45))
+    x = sum(_np.sin(2 * _np.pi * f * (1 + d) * h * k) / h ** 1.2 for d in (-0.006, 0, 0.006) for h in range(1, 12))
+    m[i:i + len(k)] += amp * e * x / 3
+
+def pulse_score(t):
+    sr = K.SR; m = _np.zeros(len(t)); T = K.T; END = K.END
+    beat = 0.6; s16 = beat / 4
+    sec = [0.0] + [T[k] - K.CUT for k in sorted(K.SECTION) if k < len(T)] + [END]
+    drop_at = sec[2] if len(sec) > 3 else None                 # silence, then the safe moves land
+    def chap(x): return max(j for j in range(len(sec) - 1) if x >= sec[j] - 1e-6)
+    pad = _np.zeros(len(t))
+    for j in range(len(sec) - 1):                               # pads: one chord per 2 beats, cross-faded
+        x = sec[j]; n = 0
+        while x < sec[j + 1]:
+            root, tones = PULSE_CH[min(j, 3)][n % 4]; x1 = min(x + 2 * beat, sec[j + 1])
+            e = _np.clip((t - x) / 0.25, 0, 1) * _np.clip((x1 + 0.25 - t) / 0.25, 0, 1)
+            sel = e > 0
+            for f in tones: pad[sel] += e[sel] * K.N._tone(f, t[sel], nh=4, det=0.005)
+            x = x1; n += 1
+    if drop_at is not None: pad *= 1 - 0.75 * ((t >= drop_at - 1.2) & (t < drop_at))
+    m += 0.55 * pad
+    x = 0.0; n = 0                                              # driving 16th-note bass ostinato
+    while x < END - 0.9:
+        j = chap(x); root = _E[PULSE_CH[min(j, 3)][int((x - sec[j]) / (2 * beat)) % 4][0]]
+        quiet = drop_at is not None and drop_at - 1.2 <= x < drop_at
+        last = j == len(sec) - 2
+        patt = (1, 1, 2, 1, 1, 2, 1.5, 1) if j < 2 else (1, 2, 1.5, 2, 1, 2, 1.5, 2)
+        if not quiet and not last:
+            _saw(m, x, root * patt[n % 8], 0.16 if n % 4 == 0 else 0.10, 0.09)
+        if not quiet and n % 2 == 1 and j < len(sec) - 2:       # clean off-beat tick (no noise)
+            K.N._pluck(m, x, 4200, 0.022 if j == 1 else 0.014, 0.012)
+        if n % 4 == 0 and not quiet:                             # low drums: 1 and 3 in the hook, every beat in the physics
+            b = int(round((x - sec[j]) / beat))
+            if (j == 1) or (j in (0, 2) and b % 2 == 0): _drum(m, x, 0.55 if j == 1 else 0.42)
+        x += s16; n += 1
+    _braam(m, 0.0, 41.2, 0.55)                                  # frame 0: a low brass hit + the theme
+    tt = 0.15
+    for f, dlen in THEME: _bell(m, tt, f, 0.16); tt += dlen
+    if len(sec) > 2:
+        _braam(m, sec[1], 43.65, 0.5)                           # into the physics: lower, darker
+        tt = sec[1] + 0.1
+        for f, dlen in THEME: _bell(m, tt, f / 2, 0.14); tt += dlen
+    if drop_at is not None:                                     # rise through the silence, hit on the safe moves
+        sel = (t >= drop_at - 1.2) & (t < drop_at); u = (t[sel] - (drop_at - 1.2)) / 1.2
+        m[sel] += 0.12 * u ** 2 * _np.sin(2 * _np.pi * _np.cumsum(220 * 2 ** (u * 2)) / sr)
+        _drum(m, drop_at, 0.6, 120, 50, 0.4); _bell(m, drop_at, 987.77, 0.10)
+    if len(sec) > 4:                                            # the end card: theme once more, resolved up
+        tt = sec[-2] + 0.15
+        for f, dlen in THEME[:3] + [(987.77, 1.2)]: _bell(m, tt, f, 0.15); tt += dlen
+    for a in T[1:]:                                             # soft low hit on every cut
+        _drum(m, a - K.CUT, 0.18, 80, 50, 0.18)
+    return m
+
+def cfg_pulse(sfx=(), story=True):
+    """cfg_default with the pulse score; the heartbeat is dropped (the bass pulse carries the tension)."""
+    c = cfg_default("tense", sfx=sfx, story=story)
+    c["sfx"] = [e for e in c["sfx"] if e[1] not in ("heart", "boom", "rise")]
+    c["music_fn"] = pulse_score; c["cut_whoosh"] = 0.03
+    return c
