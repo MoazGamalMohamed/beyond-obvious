@@ -326,6 +326,43 @@ def water_ribbon(c, t, y, color=(120, 160, 160)):
         blob(c, x, y + 30 + 30 * math.sin(x * 0.006 + t * 0.4), 40, 3, (210, 235, 235), 0.5, blur=4, add=True)
 
 
+def creek(c, t):
+    """A creek winding up to a vanishing point by the tree line, she on the NEAR (right) bank.
+    Water fills the left/foreground as a receding ribbon; the right side is solid dark land with a bright
+    wet shoreline — so the character clearly walks ALONG the water on land, never on top of it."""
+    vpx, vpy = W * 0.585, 1120                              # vanishing point near the trees
+    def wig(y, amp=11): return amp * math.sin(y * 0.01 + t * 0.5)
+    # right (near) bank edge = the shoreline, top (far) -> bottom (near)
+    right = [(vpx + 10, vpy), (W * 0.50, 1205), (W * 0.45, 1320), (W * 0.42, 1470), (W * 0.40, H + 20)]
+    # water polygon: down the far-left edge, across the bottom, up the shoreline
+    path = skia.Path(); path.moveTo(vpx - 12, vpy)
+    for x, y in [(W * 0.40, 1205), (W * 0.20, 1330), (-60, 1500), (-60, H + 20)]:
+        path.lineTo(x + wig(y), y)
+    for x, y in reversed(right): path.lineTo(x + wig(y), y)
+    path.close()
+    sh = skia.GradientShader.MakeLinear([(0, vpy - 20), (0, H)],
+            [col((150, 206, 196), 0.95), col((40, 86, 88), 0.96), col((12, 28, 30), 0.98)], [0.0, 0.52, 1.0])
+    c.drawPath(path, skia.Paint(AntiAlias=True, Shader=sh))
+    c.save(); c.clipPath(path, doAntiAlias=True)            # shimmer + a dusk glint, only on the water
+    for i in range(16):
+        x = (i * 71 + 15) % W; yy = 1150 + (i * 57 % 780)
+        a = 0.12 + 0.10 * (0.5 + 0.5 * math.sin(x * 0.02 + t * 1.3))
+        blob(c, x, yy, 24, 90, (214, 240, 232), a, blur=11, add=True)
+    for k in range(11):
+        yy = vpy + k * 78
+        blob(c, lerp(vpx - 20, W * 0.10, k / 10) + wig(yy, 18), yy, 26 + k * 5, 9, (236, 248, 236), 0.38, blur=6, add=True)
+    c.restore()
+    land = skia.Path(); land.moveTo(vpx + 10, vpy)          # the right bank = solid dark land she walks on
+    for x, y in right[1:]: land.lineTo(x + wig(y), y)
+    land.lineTo(W + 60, H + 20); land.lineTo(W + 60, vpy); land.close()
+    c.drawPath(land, skia.Paint(AntiAlias=True, Color=col((9, 20, 16), 0.99)))
+    edge = skia.Path(); edge.moveTo(vpx + 10, vpy)          # bright wet shoreline where land meets water
+    for x, y in right[1:]: edge.lineTo(x + wig(y), y)
+    c.drawPath(edge, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=5,
+               StrokeCap=skia.Paint.kRound_Cap, Color=col((206, 234, 216), 0.5),
+               ImageFilter=skia.ImageFilters.Blur(5, 5)))
+
+
 def hut(c, x, y, s):
     def draw(cc):
         body = skia.Path(); body.addRect(skia.Rect.MakeLTRB(x - 120 * s, y - 120 * s, x + 120 * s, y + 20 * s))
@@ -486,20 +523,18 @@ def scene(c, t):
         pose_curl_wrap(c, (CX - 20, 1298), 0.82, t, rise=smooth(seg(u, 2.2, 4.1)))
         ferns(c, t, 1476, n=4, color=(3, 10, 8), seed=7)               # nearest foreground
 
-    # -------- F the long walk ALONG the creek — she is on the bank, the water runs parallel in front
+    # -------- F the long walk ALONG the creek — she follows a winding creek on the near (right) bank
     elif t < G0:
         u = t - F0
         sky(c, SKY_RIVER)
-        mist(c, t, 800, (66, 120, 110), 0.2)
-        rays(c, W * 0.3, -160, (150, 220, 170), 0.14, t)
-        forest_trees(c, t, pan=t * 70,                  # forest slides by => she is walking
-                     rows=[(10, 150, 1250, 28, (14, 40, 34), 0.45, 11), (6, 220, 1270, 56, (8, 22, 19), 0.9, 22)])
-        soft_rect(c, 0, 1250, W, 1412, (10, 24, 19), 0.98)             # the bank she walks on
-        soft_rect(c, 0, 1240, W, 1268, (24, 54, 40), 0.6, blur=10)
-        fireflies(c, t, 14, (255, 216, 130), 900, 1230, seed=17)
-        silo(c, lambda cc: pose_walk(cc, (CX - 40, 1182), 0.66, t, facing=1), rim=AMBER, rim_a=0.5)
-        water_ribbon(c, t, 1432, color=(96, 156, 150))                 # the creek, PARALLEL, in the foreground
-        reeds(c, t, 1452, n=12, color=(4, 12, 10), seed=23)            # reeds at the water's edge
+        mist(c, t, 820, (66, 120, 110), 0.18)
+        forest_trees(c, t, pan=t * 60,                  # tree line slides by => she is walking
+                     rows=[(11, 150, 1130, 24, (16, 44, 38), 0.4, 11), (6, 120, 1150, 44, (9, 24, 20), 0.85, 22)])
+        rays(c, W * 0.5, -160, (150, 220, 170), 0.13, t)
+        creek(c, t)                                                    # the winding creek + right-bank land + shoreline
+        silo(c, lambda cc: pose_walk(cc, (W * 0.66, 1232), 0.62, t, facing=-1, cadence=4.2), rim=AMBER, rim_a=0.5)
+        fireflies(c, t, 13, (255, 216, 130), 820, 1120, seed=17)
+        reeds(c, t, 1500, n=10, color=(4, 12, 10), seed=23)           # foreground reeds at the near water's edge
 
     # -------- G rescue: she reaches the loggers' hut at dawn
     elif t < Hh:
@@ -647,16 +682,31 @@ BED_START = 0.0          # seconds into the track to start the DUR-long excerpt
 
 
 def score(out):
-    """Write the music bed: a DUR-long excerpt of the real licensed track BED, mono, with a short fade
-    in/out. No synthesis — a mastered recording never reads as 'noise'. render() loudness-normalizes it
-    to -16 LUFS afterward so a narrator sits on top (the voice package ducks it further later)."""
+    """Write the music bed: a DUR-long excerpt of the real licensed track BED, mono, shaped by a
+    story-beat VOLUME ENVELOPE so the cue breathes with the film — present at the hook, pulls back for
+    the setup, SWELLS at the strike and the fall, DROPS low and intimate for the lonely forest/creek,
+    lifts for the rescue, PEAKS on the 92->1 reveal, then settles under the endcard. No synthesis (a
+    mastered recording never reads as 'noise'); render() loudness-normalizes afterward and LRA=11 keeps
+    the swells. When the voice package lands, sidechain-duck this under the narration too."""
+    import wave
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), BED)
+    tmp = out + ".raw.wav"
     fo = max(0.0, DUR - 2.7)                    # start the 2.7 s tail fade so it lands on the endcard
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-ss", "%.3f" % BED_START, "-t", "%.3f" % DUR, "-i", src,
          "-af", "afade=t=in:st=0:d=0.9,afade=t=out:st=%.2f:d=2.7" % fo,
-         "-ar", str(SR), "-ac", "1", out],
-        check=True)
+         "-ar", str(SR), "-ac", "1", tmp], check=True)
+    with wave.open(tmp) as w:
+        sr = w.getframerate()
+        data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+    tt = np.arange(len(data)) / sr
+    # (time -> gain) breakpoints keyed to the scene boundaries; np.interp ramps smoothly between them
+    xs = [0.0,  B0,   C0 - 0.6, C0,  D0,  D0 + 1.6, E0,   F0 + 2, G0 - 0.6, G0,   Hh,   Hh + 3, END0, DUR]
+    ys = [0.82, 0.66, 0.80,     1.0, 1.0, 0.90,     0.44, 0.44,   0.60,     0.80, 0.95, 1.0,    0.70, 0.60]
+    data = np.clip(data * np.interp(tt, xs, ys), -32768, 32767).astype(np.int16)
+    with wave.open(out, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(data.tobytes())
+    os.remove(tmp)
 
 
 # ================================================================== render / CLI
