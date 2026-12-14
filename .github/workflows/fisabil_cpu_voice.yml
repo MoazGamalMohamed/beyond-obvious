@@ -118,13 +118,13 @@ jobs:
           export FS_VOICE_MODEL=/tmp/m/merged860 FS_VOICE_MODEL_E=/tmp/m/mergedM3 FS_SSL_REF=1 FS_DEVICE=cpu FS_THREADS=4 \
                  FS_NATIVE_DIR=$FS_PRIV/native FS_NATIVE_PRIVATE=$FS_PRIV/priv/ PYTHONUNBUFFERED=1
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
-          T0=$(date +%s)
+          T0=$(date +%s); NF=0
           for c in $CODES; do
             [ $(( $(date +%s) - T0 )) -gt 17400 ] && { echo "out of time before $c"; break; }
             git fetch -q origin "$GITHUB_REF_NAME" && git show "FETCH_HEAD:fisabil/gpu_takes/$c/FIXED" > /dev/null 2>&1 && { echo "$c already voiced"; continue; }
             timeout $(( 20400 - ( $(date +%s) - T0 ) )) python3 -I fs_gate_batch.py /tmp/takes $c > /tmp/takes_$c.log 2>&1 || echo "$c rc=$?"
             grep -E "=>|VOICE MODEL" /tmp/takes_$c.log | tail -12
-            [ -f /tmp/takes/$c/FIXED ] || { echo "$c not finished"; continue; }
+            [ -f /tmp/takes/$c/FIXED ] || { echo "$c not finished"; tail -25 /tmp/takes_$c.log | grep -vE "/home/runner/work/_temp/priv"; NF=$((NF+1)); [ $NF -ge 2 ] && [ $(( $(date +%s) - T0 )) -lt 900 ] && { echo "voicer is failing at once: stopping this shard"; exit 1; }; continue; }
             mkdir -p gpu_takes/$c && rm -f gpu_takes/$c/L*
             cp /tmp/takes/$c/L??.json /tmp/takes/$c/L??.wav /tmp/takes/$c/FIXED gpu_takes/$c/
             grep -vE "/home/runner|FS_PRIV|native/" /tmp/takes_$c.log | tail -400 > gpu_takes/$c.log
