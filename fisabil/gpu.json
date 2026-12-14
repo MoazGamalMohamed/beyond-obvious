@@ -1,6 +1,6 @@
 {
  "_comment": "Fi Sabil GPU voicing. route r5 (Dec 13, moaz chose his private Kaggle GPU): retrained voice r1..r5 from the private dataset fisabil-voice-private + fs_gate_batch.py; takes come back to fisabil/gpu_takes/<CODE>/.",
- "mode": "push",
+ "mode": "manage",
  "route": "r5",
  "wave": "m3b",
  "episodes": [
@@ -139,9 +139,8 @@
  "wait_min": 330,
  "waves": [
   "r5b",
-  "m3a",
-  "m3b"
+  "m3a"
  ],
  "per_gpu": 1,
- "_note": "m3b Dec 14 21:1xZ (moaz card: merge PR 145, voice Feb+Mar): 118 Feb/Mar shorts + ultras U17-U25, both trained voices, after m3a in priority. Spoken fixes: جدًا→أوي, time-unit ثانية, B106 تاني; lexicon شَعْر/نَفْس."
+ "_note": "m3b Dec 14 21:1xZ (moaz card: merge PR 145, voice Feb+Mar): 118 Feb/Mar shorts + ultras U17-U25, both trained voices, after m3a in priority. Spoken fixes: جدًا→أوي, time-unit ثانية, B106 تاني; lexicon شَعْر/نَفْس. | 21:3xZ: Feb/Mar (m3b) moved to GitHub CPU runners; Kaggle = m3a shards 1-4."
 }

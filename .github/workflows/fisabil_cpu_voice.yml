@@ -1,0 +1,137 @@
+name: Fi Sabil - voice on GitHub CPU runners (parallel to Kaggle)
+
+# Dec 14 (moaz: "use kaggle to speed things up, we don't wanna wait forever"): the same voicer the Kaggle kernel runs
+# (fs_gate_batch.py: Mohammed = VoiceTut + r1..r5, Mariam = VoiceTut + round-3 mariam_m3, every word rule and listener),
+# split over many CPU runners at once. The private adapters and moaz's reference clips come from his PRIVATE Kaggle
+# datasets, live only inside the runner, and never go to the repo, a log or an artifact. Only the takes (TTS output)
+# are committed, to fisabil/gpu_takes/<CODE>/, the same layout the Kaggle harvest writes (then install + render).
+# Start: push fisabil/cpu_voice.json {"tag": "c1", "codes": [...], "shards": 16}.
+
+on:
+  push:
+    branches: ["claude/project-thread-xrdc6n"]
+    paths: ["fisabil/cpu_voice.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/cpu_voice.json
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - id: p
+        run: echo "shards=$(python3 -c "import json;n=json.load(open('fisabil/cpu_voice.json')).get('shards',16);print(json.dumps(list(range(n))))")" >> "$GITHUB_OUTPUT"
+
+  voice:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /fisabil/
+            !/fisabil/out/
+            !/fisabil/vo/
+            !/fisabil/videos/
+            !/fisabil/docs/
+            !/fisabil/gpu_takes/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Voicer dependencies (same pins as the Kaggle kernel; CPU torch)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voicetut-tts==0.1.1 'omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553' peft==0.22.0 faster-whisper==1.2.1 ctranslate2==4.9.2 \
+            transformers==5.26.0 accelerate==1.16.0 huggingface_hub==2.6.0 praat-parselmouth==0.4.7 pyloudnorm==0.2.0 \
+            librosa==0.11.0 soundfile==0.14.0 soxr==1.2.0 pycairo pydub tensorboardx webdataset kaggle six
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu   # keep the CPU build if a dep pulled another
+      - name: Private voice files (moaz's private Kaggle datasets; runner only)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          P=$RUNNER_TEMP/priv; mkdir -p $P/dl && cd $P/dl
+          for ds in fisabil-voice-private fisabil-voice-mariam; do
+            kaggle datasets download -d "$KAGGLE_USERNAME/$ds" -p . --unzip -q > /dev/null 2>&1 || kaggle datasets download "$KAGGLE_USERNAME/$ds" -p . --unzip > /dev/null
+          done
+          for t in fs_private.tar fs_mariam.tar; do f=$(find . -name $t | head -1); [ -n "$f" ] && tar -xf "$f" -C $P; done
+          for d in voice_lora native priv; do [ -d $P/$d ] || { r=$(dirname "$(find . -path "*$d" -type d | head -1)"); cp -r "$r/$d" $P/ 2>/dev/null || true; }; done
+          [ -d $P/voice_lora/mariam_m3 ] || cp -r "$(find . -path '*voice_lora/mariam_m3' -type d | head -1)" $P/voice_lora/
+          cd / && rm -rf $P/dl ~/.kaggle
+          ls $P/voice_lora
+          test -f $P/voice_lora/r5/adapter_config.json && test -f $P/voice_lora/mariam_m3/adapter_config.json && test -d $P/native
+          echo "FS_PRIV=$P" >> $GITHUB_ENV
+      - name: Merge the trained voices (Mohammed r1..r5, Mariam round 3) onto the same stock snapshot
+        run: |
+          python3 - <<'EOF'
+          import os, shutil, subprocess, sys
+          from huggingface_hub import snapshot_download
+          P = os.environ["FS_PRIV"]
+          base = snapshot_download("mohammedaly22/VoiceTut-TTS", revision="b36bdf4416864d84f47ca77ce3decf34f6ab16cc")
+          def merge(b, a, o):
+              r = subprocess.run([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", b, "--lora_adapter", a,
+                                  "--output_dir", o], capture_output=True, text=True)
+              if r.returncode: print((r.stdout + r.stderr)[-1500:]); sys.exit(1)
+              shutil.copytree(os.path.join(base, "reference_speakers"), os.path.join(o, "reference_speakers"), dirs_exist_ok=True)
+          prev = base
+          for r in ("r1", "r2", "r3", "r4", "r5"):
+              out = f"/tmp/m/{r}"; merge(prev, f"{P}/voice_lora/{r}", out)
+              if prev != base: shutil.rmtree(prev, ignore_errors=True)
+              prev = out
+          os.rename(prev, "/tmp/m/merged860")
+          merge(base, f"{P}/voice_lora/mariam_m3", "/tmp/m/mergedM3")
+          print("merged")
+          EOF
+      - name: Voice this shard (one episode at a time, committed as it finishes)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          cd fisabil
+          CODES=$(python3 -c "
+          import json,os;c=json.load(open('cpu_voice.json'));n=c.get('shards',16);s=int(os.environ['SHARD'])
+          print(' '.join(c['codes'][s::n]))")
+          echo "shard $SHARD: $CODES"
+          export FS_VOICE_MODEL=/tmp/m/merged860 FS_VOICE_MODEL_E=/tmp/m/mergedM3 FS_SSL_REF=1 FS_DEVICE=cpu FS_THREADS=4 \
+                 FS_NATIVE_DIR=$FS_PRIV/native FS_NATIVE_PRIVATE=$FS_PRIV/priv/ PYTHONUNBUFFERED=1
+          git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
+          T0=$(date +%s)
+          for c in $CODES; do
+            [ $(( $(date +%s) - T0 )) -gt 17400 ] && { echo "out of time before $c"; break; }
+            git fetch -q origin "$GITHUB_REF_NAME" && git show "FETCH_HEAD:fisabil/gpu_takes/$c/FIXED" > /dev/null 2>&1 && { echo "$c already voiced"; continue; }
+            timeout $(( 20400 - ( $(date +%s) - T0 ) )) python3 -I fs_gate_batch.py /tmp/takes $c > /tmp/takes_$c.log 2>&1 || echo "$c rc=$?"
+            grep -E "=>|VOICE MODEL" /tmp/takes_$c.log | tail -12
+            [ -f /tmp/takes/$c/FIXED ] || { echo "$c not finished"; continue; }
+            mkdir -p gpu_takes/$c && rm -f gpu_takes/$c/L*
+            cp /tmp/takes/$c/L??.json /tmp/takes/$c/L??.wav /tmp/takes/$c/FIXED gpu_takes/$c/
+            grep -vE "/home/runner|FS_PRIV|native/" /tmp/takes_$c.log | tail -400 > gpu_takes/$c.log
+            git add gpu_takes/$c gpu_takes/$c.log
+            git commit -qm "Fi Sabil: CPU takes $c (shard $SHARD, run $GITHUB_RUN_ID)" || continue
+            for i in 1 2 3 4 5 6 7 8; do
+              git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+              git rebase --abort 2>/dev/null || true; sleep $(( i * 5 + RANDOM % 9 ))
+            done
+          done
