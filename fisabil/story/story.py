@@ -449,15 +449,23 @@ DUR = 47.0
 A0, B0, C0, D0, E0, F0, G0, Hh, END0 = 0.0, 5.0, 9.6, 14.2, 19.2, 24.2, 30.2, 35.6, 41.2
 BOUNDS = [B0, C0, D0, E0, F0, G0, Hh, END0]   # scene boundaries (for the transition light-leaks)
 
-CAP_A  = "سقطت من فوق السحاب... وعاشت"
+# On-screen captions, keyed to the voiced lines (FS-T001), NO harakat. Numbers kept as digits.
 SUB_A  = "قصة حقيقية — حصلت فعلاً"
-CAP_B  = "ليلة الكريسماس ١٩٧١ — طيارة دخلت وسط عاصفة رعدية"
-CAP_C  = "صاعقة ضربت الجناح، ولعت فيه نار... والطيارة اتفككت في الهوا"
-CAP_D  = "يوليانه، ١٧ سنة، لسه مربوطة في كرسيها — وقعت ٣ كيلومتر"
-CAP_E  = "صحيت جوه الأمازون... لوحدها، ومكسورة"
-CAP_F  = "فاكرة إن المية بتوصّل للناس — مشيت ورا الغدير أيام"
-CAP_G  = "بعد ١١ يوم... لقت كوخ صيادين، واتنقذت"
-CAP_H  = "من ٩٢ شخص... نجا واحد بس"
+CAP_A  = "بنت عندها ١٧ سنة وقعت من طيارة من فوق السحاب... وعاشت"
+CAP_B  = "ليلة الكريسماس ١٩٧١ — طيارة فيها ٩٢ راكب في عاصفة فوق الأمازون"
+CAP_C  = "برق ضرب جناح الطيارة، والنار مسكت فيه — والطيارة اتفككت"
+CAP_D  = "يوليانه، ١٧ سنة، متربطة في كرسيها — وقعت ٣ كيلومتر لتحت"
+CAP_E  = "صحيت جوه الغابة... لوحدها، ومكسورة"
+CAP_E2 = "افتكرت كلام أبوها: امشي جنب المية، هتوصلك للناس"
+CAP_F  = "مشيت جنب المية أيام — أكلها خلص وجروحها اتعفنت"
+CAP_G  = "بعد ١١ يوم... لقت كوخ خشب، واتنقذت"
+CAP_H  = "من ٩٢ راكب... عاشت واحدة بس... هي"
+
+# Line-driven timeline (used when a voice package is loaded): one caption + one beat per spoken line.
+CAPS      = [CAP_A, CAP_B, CAP_C, CAP_D, CAP_E, CAP_E2, CAP_F, CAP_G, CAP_H, None]  # None=endcard draws itself
+LINE_BEAT = ["A", "B", "C", "D", "E", "E", "F", "G", "H", "Z"]                      # Z = endcard
+FLOOR     = {"A": 4.8, "B": 3.8, "C": 3.9, "D": 4.7, "E": 4.6, "F": 4.3, "G": 4.8, "H": 5.2, "Z": 5.6}
+VO        = None            # set by load_vo(): {"path","lst","ldur","n"}
 
 
 def scene(c, t):
@@ -628,7 +636,7 @@ def endcard(c, u):
         glow(c, CX, 1320, 150, CYANW, 0.25 * al)
         blob(c, CX, 1320, 90, 90, (20, 40, 60), 0.9 * al)         # an air bubble underwater
         blob(c, CX - 18, 1298, 26, 26, CYANW, 0.5 * al, add=True)
-        N.text(c, "بكرة: راجل عاش ٣ أيام محبوس تحت المية", CX, 1500, 48, GOLD, al, wt="Bold", maxw=W * 0.82)
+        N.text(c, "بكرة: راجل فضل ٣ أيام جوه مركب غرقانة في قاع البحر", CX, 1500, 46, GOLD, al, wt="Bold", maxw=W * 0.84)
 
 
 # ================================================================== frame
@@ -659,8 +667,10 @@ def frame(t):
     grade(c, t, fade_in=1 - seg(t, 0, 0.5), fade_out=seg(t, DUR - 0.6, DUR))
     transition(c, t)                              # colorful light-leak at each scene change
 
-    # captions (screen space)
-    if t < B0:       bigcap(c, CAP_A, t, 0.6, B0 - 0.2, sub=SUB_A, y=1120)
+    # captions (screen space) — line-driven and synced to the narration when a voice package is loaded
+    if VO:
+        cap_vo(c, t)
+    elif t < B0:     bigcap(c, CAP_A, t, 0.6, B0 - 0.2, sub=SUB_A, y=1120)
     elif t < C0:     caption(c, CAP_B, t, B0 + 0.3, C0 - 0.2)
     elif t < D0:     (caption(c, CAP_C, t, C0 + 0.3, D0 - 0.2), tag(c, "٩٢ راكب وطاقم", t, C0 + 1.9))
     elif t < E0:     caption(c, CAP_D, t, D0 + 0.4, E0 - 0.2)
@@ -672,6 +682,23 @@ def frame(t):
     return surf.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
 
 
+def cap_vo(c, t):
+    """Draw each spoken line's caption over its own time window (so captions change with the voice).
+    Line 0 is the big hook card; line 8 sits low under the 92->1 grid; line 9 is the endcard (skipped)."""
+    lst = VO["lst"]; n = VO["n"]
+    for i in range(n - 1):                         # 0..8 (line 9 = endcard, drawn by its scene)
+        t0 = 0.0 if i == 0 else lst[i] - 0.1
+        t1 = lst[i + 1] - 0.15
+        if t < t0 - 0.05 or t > t1 + 0.5: continue
+        if i == 0:
+            bigcap(c, CAP_A, t, 0.0, t1, sub=SUB_A, y=1120)
+        elif i == 8:
+            caption(c, CAPS[i], t, t0, t1, y=1520, px=78)
+        else:
+            caption(c, CAPS[i], t, t0, t1)
+            if i == 1: tag(c, "٩٢ راكب وطاقم", t, lst[1] + 0.9)
+
+
 # ================================================================== score (real licensed cinematic track)
 SR = 44100
 # Music bed = a REAL, clean, royalty-free cinematic track (no synthesis). "Darkest Child" by Kevin MacLeod
@@ -679,6 +706,45 @@ SR = 44100
 # Swap BED (and BED_START) to re-theme a story. Attribution lives in fisabil/story/CREDITS.md.
 BED = "../music/Darkest_Child.mp3"
 BED_START = 0.0          # seconds into the track to start the DUR-long excerpt
+
+
+def load_vo(pkgdir, pre):
+    """Load a voice package (per-line wavs FS-<pre>_NN.wav) and drive the WHOLE timeline from it:
+    place every spoken line in its own beat window (honoring FLOOR minimums so the animations never
+    rush), assemble a narration wav at those exact offsets, and set the module timeline globals. The
+    scene, the captions and the music envelope all retime themselves to the narration automatically."""
+    import wave
+    global VO, DUR, A0, B0, C0, D0, E0, F0, G0, Hh, END0, BOUNDS
+    HEAD, GAP, TAIL = 0.5, 0.30, 0.35
+    segs = []; sr = SR
+    for i in range(len(LINE_BEAT)):
+        with wave.open(os.path.join(pkgdir, "%s_%02d.wav" % (pre, i))) as w:
+            sr = w.getframerate(); nch = w.getnchannels()
+            a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+        segs.append(a.reshape(-1, 2).mean(axis=1) if nch == 2 else a)
+    lst = [0.0] * len(segs); ldur = [len(a) / sr for a in segs]
+    bstart = {}; cur = HEAD; bs = 0.0
+    for b in ["A", "B", "C", "D", "E", "F", "G", "H", "Z"]:
+        bstart[b] = bs; cur = max(cur, bs)
+        for j, i in enumerate([k for k in range(len(LINE_BEAT)) if LINE_BEAT[k] == b]):
+            if j: cur += GAP
+            lst[i] = cur; cur += ldur[i]
+        bs = max(cur + TAIL, bs + FLOOR[b]); cur = bs
+    DUR = bs
+    A0, B0, C0, D0 = bstart["A"], bstart["B"], bstart["C"], bstart["D"]
+    E0, F0, G0, Hh, END0 = bstart["E"], bstart["F"], bstart["G"], bstart["H"], bstart["Z"]
+    BOUNDS = [B0, C0, D0, E0, F0, G0, Hh, END0]
+    buf = np.zeros(int(DUR * sr) + sr, dtype=np.float32)
+    for i, a in enumerate(segs):
+        s = int(lst[i] * sr); buf[s:s + len(a)] += a
+    buf = np.clip(buf / (float(np.max(np.abs(buf))) or 1.0) * 0.97, -1, 1)
+    narr = os.path.join(pkgdir, "_narration_built.wav")
+    with wave.open(narr, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((buf * 32767).astype(np.int16).tobytes())
+    VO = {"path": narr, "lst": lst, "ldur": ldur, "n": len(segs)}
+    print("[story] voice loaded: %d lines, DUR=%.2fs" % (len(segs), DUR))
+    return VO
 
 
 def score(out):
@@ -710,34 +776,51 @@ def score(out):
 
 
 # ================================================================== render / CLI
-def render(out):
-    wav = out + ".wav"; score(wav)
+VF = "noise=alls=4,eq=contrast=1.07:saturation=1.2,scale=out_color_matrix=bt709,format=yuv420p"
+
+
+def render(out, pkgdir=None, pre=None):
+    """Render the film. With a voice package (pkgdir, pre) the timeline retimes to the narration and the
+    music is sidechain-ducked under the voice; without one it renders the silent picture-and-music cut."""
+    if pkgdir: load_vo(pkgdir, pre)
+    music = out + ".music.wav"; score(music)
     n = int(DUR * FPS)
-    ff = subprocess.Popen(
-        ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS),
-         "-i", "-", "-i", wav,
-         # light STATIC grain (no allf=t) keeps the film look but stays compressible (temporal grain bloats the file)
-         "-vf", "noise=alls=4,eq=contrast=1.07:saturation=1.2,scale=out_color_matrix=bt709,format=yuv420p",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-colorspace", "bt709", "-color_primaries", "bt709",
-         "-color_trc", "bt709", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k",
-         "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    head = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-"]
+    tail = ["-c:v", "libx264", "-preset", "medium", "-crf", "20",
+            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out]
+    if VO:   # video + music (ducked under the voice) + narration
+        fc = ("[0:v]" + VF + "[v];"
+              "[2:a]apad,atrim=0:%.3f,volume=1.1,asplit=2[vo1][vo2];" % DUR +
+              "[1:a][vo1]sidechaincompress=threshold=0.05:ratio=6:attack=25:release=350[duck];"
+              "[duck][vo2]amix=inputs=2:normalize=0:dropout_transition=0,"
+              "loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+        cmd = head + ["-i", music, "-i", VO["path"], "-filter_complex", fc, "-map", "[v]", "-map", "[a]"] + tail
+    else:    # video + music only
+        cmd = head + ["-i", music, "-vf", VF, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                      "-map", "0:v", "-map", "1:a"] + tail
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n):
         ff.stdin.write(np.ascontiguousarray(frame(i / FPS)).tobytes())
         if i % 120 == 0: print("[story] frame %d/%d" % (i, n), flush=True)
-    ff.stdin.close(); ff.wait(); os.remove(wav); print("[story] wrote", out)
+    ff.stdin.close(); ff.wait(); os.remove(music); print("[story] wrote", out)
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if cmd == "render":
-        render(sys.argv[2])
-    elif cmd == "frame":
-        Image.fromarray(frame(float(sys.argv[2]))).save(sys.argv[3])
-    elif cmd == "sheet":
-        a = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
-        b = float(sys.argv[4]) if len(sys.argv) > 4 else DUR - 0.5
-        ts = [lerp(a, b, i / 11) for i in range(12)]
-        ims = [Image.fromarray(frame(x)).resize((360, 640)) for x in ts]
-        sh = Image.new("RGB", (360 * 6, 640 * 2))
-        for i, im in enumerate(ims): sh.paste(im, ((i % 6) * 360, (i // 6) * 640))
-        sh.save(sys.argv[2]); print("sheet", [round(x, 1) for x in ts])
+    if cmd == "render":                       # render OUT [PKGDIR PRE]
+        render(*sys.argv[2:5]) if len(sys.argv) > 4 else render(sys.argv[2])
+    else:
+        if len(sys.argv) > 4 and cmd in ("frame", "sheet") and os.path.isdir(sys.argv[-2]):
+            load_vo(sys.argv[-2], sys.argv[-1]); del sys.argv[-2:]
+        if cmd == "frame":
+            Image.fromarray(frame(float(sys.argv[2]))).save(sys.argv[3])
+        elif cmd == "sheet":
+            a = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+            b = float(sys.argv[4]) if len(sys.argv) > 4 else DUR - 0.5
+            ts = [lerp(a, b, i / 11) for i in range(12)]
+            ims = [Image.fromarray(frame(x)).resize((360, 640)) for x in ts]
+            sh = Image.new("RGB", (360 * 6, 640 * 2))
+            for i, im in enumerate(ims): sh.paste(im, ((i % 6) * 360, (i // 6) * 640))
+            sh.save(sys.argv[2]); print("sheet", [round(x, 1) for x in ts])
