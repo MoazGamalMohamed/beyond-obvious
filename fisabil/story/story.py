@@ -46,8 +46,8 @@ LEAF   = (150, 206, 120)         # forest light
 SKY_DUSK  = [(0.0, (30, 36, 70)), (0.42, (78, 72, 108)), (0.72, (214, 120, 74)), (1.0, (250, 188, 120))]
 SKY_STORM = [(0.0, (8, 10, 20)),  (0.5, (24, 26, 42)),   (0.82, (46, 40, 58)),   (1.0, (62, 50, 66))]
 SKY_FALL  = [(0.0, (60, 66, 96)), (0.5, (120, 120, 140)),(0.8, (176, 150, 150)), (1.0, (210, 180, 160))]
-SKY_JUNG  = [(0.0, (30, 60, 48)), (0.46, (22, 48, 38)),  (0.8, (12, 28, 24)),    (1.0, (7, 16, 14))]
-SKY_RIVER = [(0.0, (36, 66, 72)), (0.5, (26, 52, 56)),   (0.82, (16, 34, 38)),   (1.0, (10, 22, 24))]
+SKY_JUNG  = [(0.0, (42, 90, 62)), (0.44, (26, 64, 46)),  (0.8, (14, 34, 27)),    (1.0, (8, 18, 15))]
+SKY_RIVER = [(0.0, (46, 96, 98)), (0.5, (30, 66, 70)),   (0.82, (18, 40, 44)),   (1.0, (10, 24, 26))]
 SKY_DAWN  = [(0.0, (42, 46, 82)), (0.5, (150, 110, 120)),(0.8, (236, 150, 96)),  (1.0, (255, 200, 128))]
 SKY_VOID  = [(0.0, (12, 14, 22)), (0.6, (9, 10, 16)),    (1.0, (5, 6, 10))]
 
@@ -338,10 +338,79 @@ def hut(c, x, y, s):
     soft_rect(c, x - 26 * s, y - 86 * s, x + 26 * s, y - 34 * s, GOLD, 0.9)
 
 
+def forest_trees(c, t, pan, rows):
+    """Layered tree trunks with atmospheric perspective (far=thin/hazy, near=thick/dark) — a real forest.
+    rows: list of (n, ytop, ybot, wmax, color, speed, seed)."""
+    for (n, ytop, ybot, wmax, color, spd, seed) in rows:
+        rr = np.random.RandomState(seed); xs = rr.uniform(-120, W + 120, n); ws = rr.uniform(wmax * 0.5, wmax, n)
+        for i in range(n):
+            x = (xs[i] - pan * spd) % (W + 240) - 120; w = ws[i]
+            soft_rect(c, x - w / 2, ytop, x + w / 2, ybot, color, 0.95)
+            soft_rect(c, x - w / 2, ytop, x - w / 2 + w * 0.26, ybot, lerp3(color, (210, 235, 190), 0.22), 0.5)   # rim light
+            for ky in range(int(ytop) + 80, int(ybot), 220):                                                      # branches
+                c.drawLine(x, ky, x + (18 + w) * (1 if i % 2 else -1), ky - 90,
+                           skia.Paint(AntiAlias=True, StrokeWidth=max(3, w * 0.3), Color=col(color, 0.9), StrokeCap=skia.Paint.kRound_Cap))
+
+
+def ferns(c, t, basey, n=6, color=(5, 14, 10), seed=9):
+    """Foreground undergrowth fans (dark silhouettes) for depth."""
+    rr = np.random.RandomState(seed)
+    for i in range(n):
+        x = rr.uniform(-40, W + 40); s = rr.uniform(0.85, 1.6); sway = 9 * math.sin(t * 0.9 + i)
+        for ang in range(-62, 63, 18):
+            a = math.radians(ang) + sway * 0.004; L = rr.uniform(130, 240) * s
+            p = skia.Path(); p.moveTo(x, basey)
+            p.quadTo(x + math.sin(a) * L * 0.5, basey - math.cos(a) * L * 0.62, x + math.sin(a) * L, basey - math.cos(a) * L)
+            c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=7 * s, StrokeCap=skia.Paint.kRound_Cap, Color=col(color)))
+
+
+def reeds(c, t, basey, n=12, color=(5, 12, 10), seed=5):
+    rr = np.random.RandomState(seed)
+    for i in range(n):
+        x = rr.uniform(-20, W + 20); h = rr.uniform(130, 330); sway = 18 * math.sin(t * 1.1 + x * 0.012 + i)
+        p = skia.Path(); p.moveTo(x, basey); p.quadTo(x + sway * 0.5, basey - h * 0.6, x + sway, basey - h)
+        c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=rr.uniform(5, 11),
+                                 StrokeCap=skia.Paint.kRound_Cap, Color=col(color)))
+
+
+def mist(c, t, y, color, a, h=120):
+    for i in range(3):
+        yy = y + i * 46 + 22 * math.sin(t * 0.3 + i)
+        soft_rect(c, 0, yy - h, W, yy + h, color, a * (0.5 + 0.3 * math.sin(t * 0.4 + i)), blur=42)
+
+
+def fireflies(c, t, n, color, y0, y1, seed=1):
+    rr = np.random.RandomState(seed); xs = rr.uniform(0, W, n); ys = rr.uniform(y0, y1, n); ph = rr.uniform(0, 7, n)
+    for i in range(n):
+        x = (xs[i] + 44 * math.sin(t * 0.6 + ph[i])) % W; y = ys[i] + 30 * math.cos(t * 0.5 + ph[i] * 1.7)
+        a = 0.25 + 0.75 * (0.5 + 0.5 * math.sin(t * 2.3 + ph[i] * 3))
+        glow(c, x, y, 13, color, 0.5 * a); blob(c, x, y, 2.6, 2.6, (255, 255, 230), 0.85 * a, add=True)
+
+
+# colorful light-leak transition at every scene boundary
+BOUNDS = None   # set after the timeline constants below
+LEAK = [(255, 210, 150), (150, 212, 255), (255, 180, 120), (180, 232, 200),
+        (255, 222, 160), (140, 220, 235), (255, 200, 150), (205, 185, 255)]
+
+
+def transition(c, t):
+    for bi, b in enumerate(BOUNDS):
+        d = abs(t - b)
+        if d < 0.22:
+            k = 1 - d / 0.22; color = LEAK[bi % len(LEAK)]
+            cx = lerp(-260, W + 260, (t - (b - 0.22)) / 0.44)
+            pt = skia.Paint(AntiAlias=True); pt.setBlendMode(skia.BlendMode.kPlus)
+            pt.setShader(skia.GradientShader.MakeLinear([(cx - 340, 0), (cx + 340, 0)],
+                         [col(color, 0), col(color, 0.6 * k), col(color, 0)], [0, 0.5, 1]))
+            c.drawRect(skia.Rect.MakeLTRB(0, 0, W, H), pt)
+            c.drawPaint(skia.Paint(Color=col(color, 0.1 * k)))
+
+
 # ================================================================== the episode (timeline + captions)
 # Captions carry NO harakat (voice package gets the diacritics later). ta-marbuta kept.
 DUR = 47.0
 A0, B0, C0, D0, E0, F0, G0, Hh, END0 = 0.0, 5.0, 9.6, 14.2, 19.2, 24.2, 30.2, 35.6, 41.2
+BOUNDS = [B0, C0, D0, E0, F0, G0, Hh, END0]   # scene boundaries (for the transition light-leaks)
 
 CAP_A  = "سقطت من فوق السحاب... وعاشت"
 SUB_A  = "قصة حقيقية — حصلت فعلاً"
@@ -401,27 +470,36 @@ def scene(c, t):
         silo(c, lambda cc: pose_seat(cc, (CX + 30 * math.sin(u * 0.9), lerp(260, 1240, eout(seg(u, 0.1, 4.4)))), 0.72, t, rot=38 * math.sin(u * 1.5) + u * 40), rim_a=0.45)
         motes(c, t, 70, (235, 225, 215), 0.6, speed=-220, seed=11)
 
-    # -------- E alone in the jungle, injured
+    # -------- E she wakes in a real forest, injured, alone
     elif t < F0:
         u = t - E0
         sky(c, SKY_JUNG)
-        rays(c, W * 0.66, -120, LEAF, 0.16, t)
-        canopy(c, t, pan=0)
-        glow(c, W * 0.66, 160, 300, (210, 240, 170), 0.3)
-        soft_rect(c, 0, 1300, W, H, (6, 13, 11), 0.97)                 # forest floor
-        soft_rect(c, 0, 1288, W, 1316, (16, 34, 26), 0.6, blur=10)
-        pose_curl_wrap(c, (CX - 20, 1296), 0.78, t, rise=smooth(seg(u, 2.6, 4.2)))
-        motes(c, t, 46, (200, 240, 170), 0.5, speed=10, seed=13)
+        mist(c, t, 720, (56, 108, 78), 0.22)
+        rays(c, W * 0.6, -120, (195, 238, 150), 0.2, t)
+        forest_trees(c, t, pan=5 * math.sin(t * 0.1),
+                     rows=[(9, 110, 1250, 26, (18, 46, 36), 0.0, 31), (5, 170, 1280, 58, (9, 24, 20), 0.0, 32)])
+        glow(c, W * 0.6, 170, 340, (220, 246, 170), 0.32)
+        soft_rect(c, 0, 1300, W, H, (6, 14, 11), 0.97)                 # forest floor
+        soft_rect(c, 0, 1288, W, 1318, (20, 44, 32), 0.6, blur=10)
+        ferns(c, t, 1372, n=6, color=(5, 15, 11), seed=3)
+        fireflies(c, t, 16, (255, 212, 120), 680, 1250, seed=4)        # warm forest life + colour
+        pose_curl_wrap(c, (CX - 20, 1298), 0.82, t, rise=smooth(seg(u, 2.2, 4.1)))
+        ferns(c, t, 1476, n=4, color=(3, 10, 8), seed=7)               # nearest foreground
 
-    # -------- F the long walk along the creek
+    # -------- F the long walk ALONG the creek — she is on the bank, the water runs parallel in front
     elif t < G0:
         u = t - F0
         sky(c, SKY_RIVER)
-        rays(c, W * 0.3, -160, LEAF, 0.12, t)
-        canopy(c, t, pan=t * 2.2)                       # jungle slides by => she is moving
-        water_ribbon(c, t, 1180)
-        silo(c, lambda cc: pose_walk(cc, (CX - 40, 1150), 0.66, t, facing=1), rim=AMBER, rim_a=0.5)
-        motes(c, t, 40, (210, 235, 210), 0.45, speed=8, seed=17)
+        mist(c, t, 800, (66, 120, 110), 0.2)
+        rays(c, W * 0.3, -160, (150, 220, 170), 0.14, t)
+        forest_trees(c, t, pan=t * 70,                  # forest slides by => she is walking
+                     rows=[(10, 150, 1250, 28, (14, 40, 34), 0.45, 11), (6, 220, 1270, 56, (8, 22, 19), 0.9, 22)])
+        soft_rect(c, 0, 1250, W, 1412, (10, 24, 19), 0.98)             # the bank she walks on
+        soft_rect(c, 0, 1240, W, 1268, (24, 54, 40), 0.6, blur=10)
+        fireflies(c, t, 14, (255, 216, 130), 900, 1230, seed=17)
+        silo(c, lambda cc: pose_walk(cc, (CX - 40, 1182), 0.66, t, facing=1), rim=AMBER, rim_a=0.5)
+        water_ribbon(c, t, 1432, color=(96, 156, 150))                 # the creek, PARALLEL, in the foreground
+        reeds(c, t, 1452, n=12, color=(4, 12, 10), seed=23)            # reeds at the water's edge
 
     # -------- G rescue: she reaches the loggers' hut at dawn
     elif t < Hh:
@@ -544,6 +622,7 @@ def frame(t):
     if abs(t - D0) < 0.07:         flash(c, 1 - abs(t - D0) / 0.07, (255, 255, 255))
 
     grade(c, t, fade_in=1 - seg(t, 0, 0.5), fade_out=seg(t, DUR - 0.6, DUR))
+    transition(c, t)                              # colorful light-leak at each scene change
 
     # captions (screen space)
     if t < B0:       bigcap(c, CAP_A, t, 0.6, B0 - 0.2, sub=SUB_A, y=1120)
@@ -577,62 +656,77 @@ def _chord(t, roots, amp=0.2, det=0.004):
 
 
 def score(out):
-    """Serious, attention-holding cinematic bed: a deep drone, a cold minor 'hook' ostinato, a quickening
-    heartbeat, riser+booms at the hits, and a somber (not cheery) resolve. Energy kept low / mid-low so a
-    narrator sits clearly on top (the engine ducks it further under the voice when the package arrives)."""
-    n = int(DUR * SR); mix = np.zeros(n); tt = np.arange(n) / SR
-    A1, A2, A3 = 55.0, 110.0, 220.0
-    C4, D4, E4, B3 = 261.63, 293.66, 329.63, 246.94
+    """Clean, engaging, serious cinematic bed. NO noise sources: pure harmonic sines, every note has an
+    attack + release (no clicks), no soft-clip distortion, no sub-40 Hz rumble, no frequency-sweep 'riser'.
+    Drive comes from a steady trailer PULSE + a memorable minor THEME; hits are clean low booms. Kept low
+    in the mix so a narrator sits on top (the voice package ducks it further later)."""
+    n = int(DUR * SR); mix = np.zeros(n)
+    A2, B2, A3, B3, C4, D4, E4, F4, G4 = 110.0, 123.47, 220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0
 
-    def note(at, dur, f, amp, harms=((1, 1.0), (2, 0.3), (3, 0.1)), atk=0.015, decay=2.2):
+    def note(at, dur, f, amp, harms=((1, 1.0), (2, 0.28), (3, 0.08)), atk=0.02, decay=2.0):
         i = int(at * SR); k = int(dur * SR)
         if i >= n or k <= 0: return
         k = min(k, n - i); t = np.arange(k) / SR
-        env = np.exp(-decay * t / max(dur, 1e-3)); ai = min(int(atk * SR), k)
-        if ai: env[:ai] *= np.linspace(0, 1, ai)
+        env = np.exp(-decay * t / max(dur, 1e-3))
+        ai = max(3, min(int(atk * SR), k // 2)); env[:ai] *= np.linspace(0, 1, ai)   # attack (no click)
+        ri = min(int(0.025 * SR), k // 2); env[-ri:] *= np.linspace(1, 0, ri)        # release (no click)
         o = np.zeros(k)
         for h, ha in harms: o += ha * np.sin(2 * np.pi * f * h * t)
         mix[i:i + k] += amp * o * env
 
-    def thud(at, f=44, amp=0.6, dec=0.6):
-        i = int(at * SR); k = min(int(dec * SR), n - i)
-        if k <= 0: return
-        t = np.arange(k) / SR
-        mix[i:i + k] += amp * np.sin(2 * np.pi * f * t * (1 - 0.25 * t / max(dec, 1e-3))) * np.exp(-5 * t / dec)
+    def pad(s0, s1, roots, amp):     # warm sustained chord bed (lowest note A2, so no rumble)
+        for f in roots:
+            note(s0, s1 - s0, f, amp / len(roots), harms=((1, 1.0), (2, 0.3), (3, 0.1), (4, 0.04)), atk=0.5, decay=0.5)
 
-    # deep serious drone (sub + octave), slow swell, present throughout
-    drone = np.sin(2 * np.pi * A1 * tt) + 0.6 * np.sin(2 * np.pi * A2 * tt) + 0.22 * np.sin(2 * np.pi * A3 * tt)
-    mix += 0.11 * drone * (0.55 + 0.45 * np.sin(2 * np.pi * 0.05 * tt - 1.3))
+    def pulse(at, f=A2, amp=0.2, dec=0.28):   # muted trailer pulse = engaging, steady drive
+        note(at, dec, f, amp, harms=((1, 1.0), (2, 0.35), (3, 0.14)), atk=0.006, decay=4.0)
 
-    # the HOOK: a cold minor ostinato (A-C-B-A), repeats to hold attention, fades before the resolve
-    motif = [A3, C4, B3, A3]; mi = 0; mt = 1.3
-    while mt < G0 - 0.4:
-        note(mt, 0.5, motif[mi % 4], 0.095 if mt < D0 else 0.055, harms=((1, 1.0), (2, 0.22))); mi += 1; mt += 0.52
+    def boom(at, amp=0.6, f=49, dec=0.85):    # clean low hit (49 Hz, not sub-rumble)
+        note(at, dec, f, amp, harms=((1, 1.0), (2, 0.45), (3, 0.16)), atk=0.004, decay=3.0)
 
-    # heartbeat, quickening from the storm into the fall
-    bt = B0; step = 0.86
-    while bt < D0 + 2.2:
-        thud(bt, f=50, amp=0.3, dec=0.42); step = max(0.4, step - 0.045); bt += step
+    # chord bed (A-minor tension through, a touch warmer at the resolve)
+    pad(A0, C0, [A2, C4, E4], 0.085)
+    pad(C0, D0, [A2, C4, E4], 0.095)
+    pad(D0, F0, [A2, D4, F4], 0.085)
+    pad(F0, G0, [A2, C4, E4], 0.08)
+    pad(G0, DUR, [A2, C4, E4, G4], 0.085)
 
-    # riser + deep booms into the strike and the fall
-    ri0, ri1 = int((C0 - 0.9) * SR), int((C0 + 0.05) * SR); rt = np.arange(ri1 - ri0) / SR
-    mix[ri0:ri1] += 0.17 * np.sin(2 * np.pi * (120 + 480 * rt / max(rt[-1], 1e-3)) * rt) * np.linspace(0, 1, len(rt)) ** 2
-    thud(C0 + 0.05, f=38, amp=0.9, dec=0.9); thud(D0, f=34, amp=0.8, dec=0.8)
-    note(D0, E0 - D0, A2, 0.09, harms=((1, 1.0), (2, 0.18)), atk=0.1)        # tense pedal under the fall
+    # ENGAGING steady pulse on the beat through the build, subtly quickening into the fall
+    beat = 0.5; pt = B0
+    while pt < D0 + 1.2:
+        pulse(pt, A2, 0.2); pt += beat
+        if pt < D0: beat = max(0.33, beat - 0.012)
 
-    # alone / walk: sparse and lonely — a distant high note over the drone
-    for at in (E0 + 0.4, F0 + 0.8, F0 + 3.2):
-        note(at, 2.6, E4, 0.045, harms=((1, 1.0), (2, 0.12)), atk=0.5, decay=1.4)
+    # the THEME (memorable cold minor line), the hook that holds attention
+    theme = [A3, C4, B3, E4, D4, C4, B3, A3]; mi = 0; mt = 2.0
+    while mt < G0 - 0.5:
+        note(mt, 0.5, theme[mi % len(theme)], 0.08 if mt < D0 else 0.05, harms=((1, 1.0), (2, 0.22))); mi += 1; mt += 0.5
 
-    # payoff + rescue: somber resolve (NOT cheery) — a sustained low chord + a slow, heavy 3-note line
-    for f, a in ((A1, 0.13), (C4, 0.055), (E4, 0.045)):
-        note(G0, DUR - G0, f, a, harms=((1, 1.0), (2, 0.2)), atk=0.7, decay=0.8)
-    for f, at in ((E4, G0 + 0.5), (D4, G0 + 1.7), (C4, G0 + 3.0)):
-        note(at, 1.3, f, 0.07, atk=0.02, decay=1.8)
-    note(END0 + 0.3, DUR - END0 - 0.3, A2, 0.1, harms=((1, 1.0), (2, 0.2)), atk=0.5, decay=0.9)   # final low resolve
+    # lead into the strike with an ACCELERATING pulse (replaces the old 'waa' sweep), then a clean boom
+    for j, at in enumerate([C0 - 0.6, C0 - 0.4, C0 - 0.24, C0 - 0.12, C0 - 0.04]):
+        pulse(at, A2, 0.1 + 0.035 * j, dec=0.16)
+    boom(C0 + 0.04, amp=0.7, f=52, dec=0.95)
+    for j, at in enumerate([D0 - 0.28, D0 - 0.16, D0 - 0.07]):
+        pulse(at, A2, 0.11 + 0.03 * j, dec=0.15)
+    boom(D0, amp=0.6, f=48, dec=0.85)
+    note(D0, E0 - D0, A2, 0.07, harms=((1, 1.0), (2, 0.2)), atk=0.12)        # tense pedal under the fall
 
-    mix = np.tanh(mix * 1.15)
-    mix = (mix / max(1e-3, np.max(np.abs(mix))) * 0.9 * 32767).astype(np.int16)
+    # alone / walk: lonely sustained high note (clean, no backing noise)
+    for at in (E0 + 0.5, F0 + 1.2, F0 + 3.4):
+        note(at, 2.6, E4, 0.04, harms=((1, 1.0), (2, 0.1)), atk=0.6, decay=1.2)
+
+    # payoff + rescue: slow heavy 3-note theme + a soft resolve pulse (serious, not cheery)
+    for f, at in ((E4, G0 + 0.5), (D4, G0 + 1.8), (C4, G0 + 3.1)):
+        note(at, 1.5, f, 0.065, atk=0.03, decay=1.5)
+    pt = G0 + 0.5
+    while pt < DUR - 0.5:
+        pulse(pt, A2, 0.09, dec=0.34); pt += 0.75
+    note(END0 + 0.3, DUR - END0 - 0.3, A2, 0.085, harms=((1, 1.0), (2, 0.2)), atk=0.5, decay=0.9)
+
+    # CLEAN finalize: normalize to headroom, gentle peak cap (no tanh fuzz)
+    peak = float(np.max(np.abs(mix))) or 1.0
+    mix = np.clip(mix / peak * 0.85, -0.97, 0.97)
+    mix = (mix * 32767).astype(np.int16)
     with wave.open(out, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())
 
@@ -645,7 +739,7 @@ def render(out):
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS),
          "-i", "-", "-i", wav,
          # light STATIC grain (no allf=t) keeps the film look but stays compressible (temporal grain bloats the file)
-         "-vf", "noise=alls=4,eq=contrast=1.06:saturation=1.1,scale=out_color_matrix=bt709,format=yuv420p",
+         "-vf", "noise=alls=4,eq=contrast=1.07:saturation=1.2,scale=out_color_matrix=bt709,format=yuv420p",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-colorspace", "bt709", "-color_primaries", "bt709",
          "-color_trc", "bt709", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k",
          "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
