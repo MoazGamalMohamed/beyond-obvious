@@ -157,7 +157,7 @@ def shot(c, i, u, d, t):
     elif i == 4: C("دراعاته بتزق المية لتحت", 0.0, color=CYAN, px=90)
     elif i == 5: C("تقريبا دقيقة", 0.0, color=RED, px=110)
     elif i == 6: step(c, u, 1); C("اعرف الشكل", 0.3, color=GREEN, px=110)
-    elif i == 7: step(c, u, 2); C("ما ردش؟ تحرك", 0.3, color=GREEN, px=104)
+    elif i == 7: step(c, u, 2); C("ما ردش؟ اتحرك", 0.3, color=GREEN, px=104)
     elif i == 8: step(c, u, 3); C("ارمي له حاجة بتعوم", 0.3, color=GREEN, px=96)
     elif i == 9: C("اللي بيغرق… ساكت", 0.0, color=RED, px=104)
 
