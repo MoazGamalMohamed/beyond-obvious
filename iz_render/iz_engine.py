@@ -644,7 +644,7 @@ def follow_text(tease):
     otherwise it falls back to the daily-song promise. config "follow" overrides both."""
     if _CFG.get("follow"):
         return _CFG["follow"]
-    return FOLLOW_ANSWER if tease.rstrip().endswith("?") else FOLLOW_IZ
+    return FOLLOW_ANSWER if tease.rstrip().rstrip("!").endswith("?") else FOLLOW_IZ
 
 
 def end_card(ctx, t):
