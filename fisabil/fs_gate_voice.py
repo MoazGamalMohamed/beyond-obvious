@@ -6,7 +6,7 @@ from fisabil_eps import EPS, VOICE
 import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
 from voicetut_tts import VoiceTutTTS, GenerationParams
 code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
-EP=EPS[code]; idx=[int(x) for x in sys.argv[4].split(",")] if len(sys.argv)>4 else range(len(EP["lines"]))
+EP=EPS[code]; idx=[int(x) for a in sys.argv[4:] for x in a.split(",") if x.strip()] if len(sys.argv)>4 else range(len(EP["lines"]))   # "1,2" or "1 2"
 MODEL=os.environ.get("FS_VOICE_MODEL")       # retrained voice (private, see VOICE_FIX_ROUTE.md); None = stock VoiceTut
 # moaz Dec 14 17:01Z "are you sure this is a trained voice": never voice on the stock model by accident, and log it
 if not MODEL and not os.environ.get("FS_ALLOW_STOCK"):
