@@ -18,7 +18,7 @@ story in on-screen Arabic captions; when the voice package arrives, beats retime
 Pilot episode: Juliane Koepcke / LANSA 508 (24 Dec 1971) — verified true (92 aboard, 91 died, sole survivor;
 fell ~3 km strapped to her seat after the plane broke up; 11 days alone in the Amazon, found by loggers).
 """
-import math, os, subprocess, sys, wave
+import math, os, subprocess, sys
 import numpy as np
 import skia
 from PIL import Image
@@ -637,98 +637,26 @@ def frame(t):
     return surf.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
 
 
-# ================================================================== score (cinematic, clean, no noise)
+# ================================================================== score (real licensed cinematic track)
 SR = 44100
-def _env(n, a, d, s, r, sus=0.8):
-    e = np.ones(n) * sus; ai = int(a * SR); di = int(d * SR); ri = int(r * SR)
-    if ai: e[:ai] = np.linspace(0, 1, ai)
-    if di: e[ai:ai + di] = np.linspace(1, sus, di)
-    if ri: e[-ri:] = np.linspace(sus, 0, ri)
-    return e
-
-
-def _chord(t, roots, amp=0.2, det=0.004):
-    o = np.zeros_like(t)
-    for f in roots:
-        for h, ha in ((1, 1.0), (2, 0.4), (3, 0.18)):
-            o += ha * np.sin(2 * np.pi * f * h * (1 + det * (h - 1)) * t)
-    return o * amp / len(roots)
+# Music bed = a REAL, clean, royalty-free cinematic track (no synthesis). "Darkest Child" by Kevin MacLeod
+# (incompetech.com), licensed CC BY 4.0 — the same build-and-brood cue viral true-story channels use.
+# Swap BED (and BED_START) to re-theme a story. Attribution lives in fisabil/story/CREDITS.md.
+BED = "../music/Darkest_Child.mp3"
+BED_START = 0.0          # seconds into the track to start the DUR-long excerpt
 
 
 def score(out):
-    """Clean, engaging, serious cinematic bed. NO noise sources: pure harmonic sines, every note has an
-    attack + release (no clicks), no soft-clip distortion, no sub-40 Hz rumble, no frequency-sweep 'riser'.
-    Drive comes from a steady trailer PULSE + a memorable minor THEME; hits are clean low booms. Kept low
-    in the mix so a narrator sits on top (the voice package ducks it further later)."""
-    n = int(DUR * SR); mix = np.zeros(n)
-    A2, B2, A3, B3, C4, D4, E4, F4, G4 = 110.0, 123.47, 220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0
-
-    def note(at, dur, f, amp, harms=((1, 1.0), (2, 0.28), (3, 0.08)), atk=0.02, decay=2.0):
-        i = int(at * SR); k = int(dur * SR)
-        if i >= n or k <= 0: return
-        k = min(k, n - i); t = np.arange(k) / SR
-        env = np.exp(-decay * t / max(dur, 1e-3))
-        ai = max(3, min(int(atk * SR), k // 2)); env[:ai] *= np.linspace(0, 1, ai)   # attack (no click)
-        ri = min(int(0.025 * SR), k // 2); env[-ri:] *= np.linspace(1, 0, ri)        # release (no click)
-        o = np.zeros(k)
-        for h, ha in harms: o += ha * np.sin(2 * np.pi * f * h * t)
-        mix[i:i + k] += amp * o * env
-
-    def pad(s0, s1, roots, amp):     # warm sustained chord bed (lowest note A2, so no rumble)
-        for f in roots:
-            note(s0, s1 - s0, f, amp / len(roots), harms=((1, 1.0), (2, 0.3), (3, 0.1), (4, 0.04)), atk=0.5, decay=0.5)
-
-    def pulse(at, f=A2, amp=0.2, dec=0.28):   # muted trailer pulse = engaging, steady drive
-        note(at, dec, f, amp, harms=((1, 1.0), (2, 0.35), (3, 0.14)), atk=0.006, decay=4.0)
-
-    def boom(at, amp=0.6, f=49, dec=0.85):    # clean low hit (49 Hz, not sub-rumble)
-        note(at, dec, f, amp, harms=((1, 1.0), (2, 0.45), (3, 0.16)), atk=0.004, decay=3.0)
-
-    # chord bed (A-minor tension through, a touch warmer at the resolve)
-    pad(A0, C0, [A2, C4, E4], 0.085)
-    pad(C0, D0, [A2, C4, E4], 0.095)
-    pad(D0, F0, [A2, D4, F4], 0.085)
-    pad(F0, G0, [A2, C4, E4], 0.08)
-    pad(G0, DUR, [A2, C4, E4, G4], 0.085)
-
-    # ENGAGING steady pulse on the beat through the build, subtly quickening into the fall
-    beat = 0.5; pt = B0
-    while pt < D0 + 1.2:
-        pulse(pt, A2, 0.2); pt += beat
-        if pt < D0: beat = max(0.33, beat - 0.012)
-
-    # the THEME (memorable cold minor line), the hook that holds attention
-    theme = [A3, C4, B3, E4, D4, C4, B3, A3]; mi = 0; mt = 2.0
-    while mt < G0 - 0.5:
-        note(mt, 0.5, theme[mi % len(theme)], 0.08 if mt < D0 else 0.05, harms=((1, 1.0), (2, 0.22))); mi += 1; mt += 0.5
-
-    # lead into the strike with an ACCELERATING pulse (replaces the old 'waa' sweep), then a clean boom
-    for j, at in enumerate([C0 - 0.6, C0 - 0.4, C0 - 0.24, C0 - 0.12, C0 - 0.04]):
-        pulse(at, A2, 0.1 + 0.035 * j, dec=0.16)
-    boom(C0 + 0.04, amp=0.7, f=52, dec=0.95)
-    for j, at in enumerate([D0 - 0.28, D0 - 0.16, D0 - 0.07]):
-        pulse(at, A2, 0.11 + 0.03 * j, dec=0.15)
-    boom(D0, amp=0.6, f=48, dec=0.85)
-    note(D0, E0 - D0, A2, 0.07, harms=((1, 1.0), (2, 0.2)), atk=0.12)        # tense pedal under the fall
-
-    # alone / walk: lonely sustained high note (clean, no backing noise)
-    for at in (E0 + 0.5, F0 + 1.2, F0 + 3.4):
-        note(at, 2.6, E4, 0.04, harms=((1, 1.0), (2, 0.1)), atk=0.6, decay=1.2)
-
-    # payoff + rescue: slow heavy 3-note theme + a soft resolve pulse (serious, not cheery)
-    for f, at in ((E4, G0 + 0.5), (D4, G0 + 1.8), (C4, G0 + 3.1)):
-        note(at, 1.5, f, 0.065, atk=0.03, decay=1.5)
-    pt = G0 + 0.5
-    while pt < DUR - 0.5:
-        pulse(pt, A2, 0.09, dec=0.34); pt += 0.75
-    note(END0 + 0.3, DUR - END0 - 0.3, A2, 0.085, harms=((1, 1.0), (2, 0.2)), atk=0.5, decay=0.9)
-
-    # CLEAN finalize: normalize to headroom, gentle peak cap (no tanh fuzz)
-    peak = float(np.max(np.abs(mix))) or 1.0
-    mix = np.clip(mix / peak * 0.85, -0.97, 0.97)
-    mix = (mix * 32767).astype(np.int16)
-    with wave.open(out, "w") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())
+    """Write the music bed: a DUR-long excerpt of the real licensed track BED, mono, with a short fade
+    in/out. No synthesis — a mastered recording never reads as 'noise'. render() loudness-normalizes it
+    to -16 LUFS afterward so a narrator sits on top (the voice package ducks it further later)."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), BED)
+    fo = max(0.0, DUR - 2.7)                    # start the 2.7 s tail fade so it lands on the endcard
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-ss", "%.3f" % BED_START, "-t", "%.3f" % DUR, "-i", src,
+         "-af", "afade=t=in:st=0:d=0.9,afade=t=out:st=%.2f:d=2.7" % fo,
+         "-ar", str(SR), "-ac", "1", out],
+        check=True)
 
 
 # ================================================================== render / CLI
