@@ -621,22 +621,22 @@ def lerp3(a, b, k): return tuple(lerp(a[i], b[i], k) for i in range(3))
 
 
 def endcard(c, u):
-    N.text(c, "حصل فعلاً", CX, 560, 150, PAPER, smooth(seg(u, 0.2, 0.9)), 0.84 + 0.16 * back(seg(u, 0.2, 1.0)), wt="Black")
-    soft_rect(c, CX - 150, 650, CX + 150, 656, GOLD, smooth(seg(u, 0.6, 1.1)))
-    N.text(c, "أغرب من الخيال", CX, 744, 74, GOLD, smooth(seg(u, 0.7, 1.25)), wt="ExtraBold")   # closing line (moaz)
-    # follow nudge (after the payoff), tied to a reason
-    af = smooth(seg(u, 1.3, 1.8))
+    # beats of the spoken closing line «تابِعنا، كل يوم قصة حقيقية أغرب من الخيال. وبكرة...»:
+    # the follow pill lands on «تابِعنا», the series line on «أغرب من الخيال», the loop on «وبكرة».
+    af = smooth(seg(u, 0.2, 0.7))                          # follow nudge FIRST, tied to a reason (top)
     if af > 0.01:
-        c.drawRoundRect(skia.RRect.MakeOval(skia.Rect.MakeLTRB(CX - 300, 900, CX + 300, 1010)) if False else skia.Rect.MakeLTRB(CX - 320, 900, CX + 320, 1012), 54, 54,
-                        skia.Paint(AntiAlias=True, Color=col((214, 70, 64), 0.92 * af)))
-        N.text(c, "تابِع — قصة جديدة كل يوم", CX, 956, 48, PAPER, af, wt="ExtraBold", maxw=560)
-    # open loop -> tomorrow's story (Harrison Okene)
-    al = smooth(seg(u, 2.3, 2.8))
+        c.drawRoundRect(skia.Rect.MakeLTRB(CX - 330, 300, CX + 330, 414), 56, 56,
+                        skia.Paint(AntiAlias=True, Color=col((214, 70, 64), 0.94 * af)))
+        N.text(c, "تابِعنا — كل يوم قصة جديدة", CX, 358, 46, PAPER, af, wt="ExtraBold", maxw=600)
+    N.text(c, "حصل فعلاً", CX, 700, 150, PAPER, smooth(seg(u, 0.9, 1.5)), 0.84 + 0.16 * back(seg(u, 0.9, 1.6)), wt="Black")
+    soft_rect(c, CX - 150, 790, CX + 150, 796, GOLD, smooth(seg(u, 1.2, 1.7)))
+    N.text(c, "أغرب من الخيال", CX, 884, 74, GOLD, smooth(seg(u, 1.5, 2.1)), wt="ExtraBold")       # closing line (moaz)
+    al = smooth(seg(u, 2.4, 2.9))                          # open loop -> tomorrow's story (Harrison Okene)
     if al > 0.01:
-        glow(c, CX, 1320, 150, CYANW, 0.25 * al)
-        blob(c, CX, 1320, 90, 90, (20, 40, 60), 0.9 * al)         # an air bubble underwater
-        blob(c, CX - 18, 1298, 26, 26, CYANW, 0.5 * al, add=True)
-        N.text(c, "بكرة: راجل فضل ٣ أيام جوه مركب غرقانة في قاع البحر", CX, 1500, 46, GOLD, al, wt="Bold", maxw=W * 0.84)
+        glow(c, CX, 1300, 150, CYANW, 0.25 * al)
+        blob(c, CX, 1300, 90, 90, (20, 40, 60), 0.9 * al)         # an air bubble underwater
+        blob(c, CX - 18, 1278, 26, 26, CYANW, 0.5 * al, add=True)
+        N.text(c, "بكرة: راجل فضل ٣ أيام جوه مركب غرقانة في قاع البحر", CX, 1480, 46, GOLD, al, wt="Bold", maxw=W * 0.84)
 
 
 # ================================================================== frame
