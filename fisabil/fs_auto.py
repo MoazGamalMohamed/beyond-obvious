@@ -184,7 +184,30 @@ def _arrow(ctx, s, spec):
     ctx.restore()
 
 
+def _rig(ctx, s, b):
+    """draw a thin strand from an anchor point to each prop, so a prop reads as HANGING/attached (e.g. elephants
+    on a hair, a weight on a thread). spec rig=(anchor_x, anchor_y, word)."""
+    ax, ay, w = b["rig"][:3]
+    k = ease_out(prog(s.lt, s.w(w) - 0.02, s.w(w) + 0.35))
+    if k <= 0:
+        return
+    ctx.save(); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for p in b.get("props", []):
+        px = p["x"]
+        py = p["y"] if p["anim"] in ("fly", "drop") else max(p["y"], HUD_FLOOR + 0.5 * p["size"])
+        ty = py - 0.32 * p["size"]                                     # top of the prop
+        ex = px + (ax - px) * (1 - k)                                  # strand grows from the anchor down to the prop
+        ey = ty + (ay - ty) * (1 - k)
+        for col, lw in ((INK, 12), (GOLD, 6)):
+            ctx.move_to(ax, ay)
+            ctx.curve_to(ax, (ay + ey) / 2, ex, (ay + ey) / 2, ex, ey)
+            ctx.set_source_rgb(*col); ctx.set_line_width(lw); ctx.stroke()
+    ctx.restore()
+
+
 RENDER_VERSION = "hud2"   # bump on any layout change (hud1: text below the header, hud2: long headers fit); fs_release posts only current renders
+# NB: the rig/tether (_rig) is ADDITIVE — only episodes that set a "rig" beat use it, so existing hud2 renders are
+# unchanged and RENDER_VERSION stays "hud2".
 HUD_FLOOR = 340   # the hook header (fs_story.draw_hud: y=245, px=74) ends at ~325 px; text and props stay below it
 
 
@@ -198,10 +221,12 @@ def _number(ctx, s, spec):
     txt, w = spec[0], spec[1]
     x, y, px = (spec[2], spec[3], spec[4]) if len(spec) > 4 else (540, 470, 120)
     y = _below_hud(txt, y, px, GOLD, 10)
+    tw = C.ar_surf(txt, px, GOLD, 10, INK)[1]                          # keep the slam inside the frame near its edge
+    fit = min(1.0, (2 * min(x, W - x) - 40) / max(tw, 1))
     k = prog(s.lt, s.w(w) - 0.04, s.w(w) + 0.25)
     if k <= 0:
         return
-    sc = 1.0 + 1.4 * (1 - back(k)) if k < 1 else 1.0 + 0.04 * math.sin(s.t * 7)
+    sc = fit * (1.0 + 1.4 * (1 - back(k)) if k < 1 else 1.0 + 0.04 * math.sin(s.t * 7))
     glow(ctx, x, y, 260, GOLD, 0.35 * k)
     C.ar_draw(ctx, txt, x, y, px, GOLD, 10, INK, scale=max(0.05, sc), rot=-0.04)
 
@@ -235,6 +260,8 @@ def _shot(b):
                 1.0 + 0.05 * ease(prog(lt, 0, s.span))
             ctx.save(); camera(ctx, t, z, 540, 960, shake=b.get("shake", 0.0) * (1 - prog(lt, 0, 0.6)))
             _bg(ctx, b.get("bg", "sky"), t)
+            if b.get("rig"):
+                _rig(ctx, s, b)
             for p in b.get("props", []):
                 _prop(ctx, s, p)
             if kind == "duo":
@@ -283,7 +310,7 @@ def _resolve(text, w):
 def _resolve_beat(text, b):
     b = dict(b)
     b["props"] = [dict(p, w=_resolve(text, p["w"]), until=_resolve(text, p.get("until"))) for p in b.get("props", [])]
-    for key, pos in (("sticker", 1), ("number", 1), ("arrow", 0)):
+    for key, pos in (("sticker", 1), ("number", 1), ("arrow", 0), ("rig", 2)):
         if b.get(key):
             v = list(b[key]); v[pos] = _resolve(text, v[pos]); b[key] = tuple(v)
     b["labels"] = [(lb[0], _resolve(text, lb[1])) + tuple(lb[2:]) for lb in b.get("labels", [])]

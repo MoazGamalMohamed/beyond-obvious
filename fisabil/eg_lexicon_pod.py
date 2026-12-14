@@ -2,6 +2,10 @@
 # Egyptian vocalizations for the Physics of Danger daily shorts (FS-P0xx). Same format as eg_lexicon.LEX:
 # word -> (spoken vocalization, note, source). "author" = written by hand in Egyptian, not MSA.
 POD = {
+    # Feb/Mar slate (Dec 14): hair = shaʕr (never poetry ʃiʕr), self = nafs (never breath nafas)
+    "شعر": ("شَعْر", "hair", "author"), "الشعر": ("الشَّعْر", "hair", "author"), "شعره": ("شَعْرُه", "", "author"),
+    "شعري": ("شَعْرِي", "", "author"), "شعيرات": ("شُعَيْرَات", "", "author"), "نفسي": ("نَفْسِي", "self", "author"),
+    "نفسهم": ("نَفْسُهُم", "self", "author"),
     "بتنضف": ("بِتْنَضَّف", "", "author"), "الحمام": ("الحَمَّام", "bathroom", "author"), "وحطيت": ("وِحَطِّيت", "", "author"),
     "كلور": ("كْلُور", "", "author"), "الكلور": ("الكْلُور", "", "author"), "منظف": ("مُنَظِّف", "", "author"),
     "منظفات": ("مُنَظِّفَات", "", "author"), "منظفين": ("مُنَظِّفِين", "", "author"), "تخنق": ("تِخْنُق", "", "author"),
@@ -14,7 +18,7 @@ POD = {
     "معلومة": ("مَعْلُومَة", "", "author"), "تنقذ": ("تِنْقِز", "moaz says n-q-z (QREQ family)", "author"),
     "بتحبه": ("بِتْحِبُّه", "", "author"), "النَّفَس": ("النَّفَس", "breath", "author"),
     "نزّلت": ("نَزِّلْت", "", "author"),
-    "فراخ": ("فِرَاخ", "light raa (moaz Dec 14)", "moaz"),
+    "فراخ": ("فِرَاخ", "kasra on ف (short fi) + light raa (moaz Dec 14)", "moaz"),
     "الفراخ": ("الفِرَاخ", "", "author"),
     "متلجة": ("مِتَلِّجَة", "", "author"),
     "الزيت": ("الزِّيت", "", "author"),

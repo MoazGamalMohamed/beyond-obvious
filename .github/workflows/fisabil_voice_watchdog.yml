@@ -1,0 +1,72 @@
+name: Fi Sabil - voicing watchdog (keeps Kaggle + CPU voicing running)
+
+# Dec 14 (moaz: "just make sure its running and not stuck on something"). Every 2 hours:
+#  - Kaggle: if any wave in gpu.json "waves" still has unharvested shards and no Kaggle manager run is active,
+#    switch gpu.json to mode "manage" and dispatch fisabil_gpu.yml (never re-pushes a wave).
+#  - CPU runners: if fisabil/cpu_voice.json still lists episodes without takes (gpu_takes/<CODE>/FIXED) and no CPU
+#    voicing run is active, dispatch fisabil_cpu_voice.yml again (finished episodes are skipped).
+# Writes a one-line status to the job summary.
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  watch:
+    if: github.ref_name == 'claude/project-thread-xrdc6n' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-xrdc6n
+          filter: blob:none
+          sparse-checkout: |
+            fisabil/gpu.json
+            fisabil/gpu_state_*.json
+            fisabil/cpu_voice.json
+            fisabil/gpu_takes/
+          sparse-checkout-cone-mode: false
+      - name: Check and restart
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: claude/project-thread-xrdc6n
+        run: |
+          R="$GITHUB_REPOSITORY"
+          active(){ gh api "repos/$R/actions/workflows/$1/runs?branch=$REF&per_page=5" --jq '[.workflow_runs[]|select(.status=="in_progress" or .status=="queued")]|length'; }
+          # Kaggle
+          open=$(python3 -c "
+          import json,os
+          g=json.load(open('fisabil/gpu.json')); n=0
+          for w in g.get('waves',[g.get('wave')]):
+              p=f'fisabil/gpu_state_{w}.json'
+              if os.path.exists(p): n+=sum(1 for v in json.load(open(p))['shards'].values() if not v.get('harvested'))
+          print(n)")
+          ka=$(active fisabil_gpu.yml)
+          echo "Kaggle: $open open shards, $ka manager runs active" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$open" -gt 0 ] && [ "$ka" -eq 0 ]; then
+            if [ "$(jq -r .mode fisabil/gpu.json)" != "manage" ]; then
+              jq '.mode="manage"' fisabil/gpu.json > /tmp/g.json && mv /tmp/g.json fisabil/gpu.json
+              git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
+              git add fisabil/gpu.json && git commit -qm "fisabil GPU watchdog: mode manage" && \
+                for i in 1 2 3 4; do git pull -q --rebase origin "$REF" && git push -q origin "HEAD:$REF" && break; sleep 7; done
+            fi
+            gh api -X POST "repos/$R/actions/workflows/fisabil_gpu.yml/dispatches" -f ref="$REF" && echo "Kaggle manager restarted" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          # CPU runners
+          if [ -f fisabil/cpu_voice.json ]; then
+            left=$(python3 -c "
+          import json,os
+          c=json.load(open('fisabil/cpu_voice.json'))['codes']
+          print(sum(1 for x in c if not os.path.exists(f'fisabil/gpu_takes/{x}/FIXED')))")
+            ca=$(active fisabil_cpu_voice.yml)
+            echo "CPU: $left episodes left, $ca runs active" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$left" -gt 0 ] && [ "$ca" -eq 0 ]; then
+              gh api -X POST "repos/$R/actions/workflows/fisabil_cpu_voice.yml/dispatches" -f ref="$REF" && echo "CPU voicing restarted" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi

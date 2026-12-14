@@ -54,8 +54,8 @@ jobs:
           openssl pkeyutl -decrypt -inkey priv.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out key.bin
           for f in $(git -C "$W" ls-tree --name-only FETCH_HEAD _xfer/ | grep bundle.part | sort); do
             git -C "$W" show "FETCH_HEAD:$f"
-          done | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin > "$RUNNER_TEMP/ds/fs_private.tar"
-          echo "$(cat plain.sha256)  $RUNNER_TEMP/ds/fs_private.tar" | sha256sum -c -
+          done | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin > "$RUNNER_TEMP/ds/$(jq -r '.file // "fs_private.tar"' "$W/fisabil/private_ds.json")"
+          echo "$(cat plain.sha256)  $RUNNER_TEMP/ds/$(jq -r '.file // "fs_private.tar"' "$W/fisabil/private_ds.json")" | sha256sum -c -
           rm -f key.bin key.enc priv.pem
       - uses: actions/setup-python@v5
         with:
@@ -71,15 +71,16 @@ jobs:
           mkdir -p ~/.kaggle
           if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
           else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          DS=$(jq -r '.dataset // "fisabil-voice-private"' "$GITHUB_WORKSPACE/fisabil/private_ds.json")
           cd "$RUNNER_TEMP/ds"
-          printf '{"title":"fisabil voice private","id":"%s/fisabil-voice-private","licenses":[{"name":"other"}],"isPrivate":true}' "$KAGGLE_USERNAME" > dataset-metadata.json
-          if kaggle datasets status "$KAGGLE_USERNAME/fisabil-voice-private" 2>&1 | grep -qi ready; then
+          printf '{"title":"%s","id":"%s/%s","licenses":[{"name":"other"}],"isPrivate":true}' "$DS" "$KAGGLE_USERNAME" "$DS" > dataset-metadata.json
+          if kaggle datasets status "$KAGGLE_USERNAME/$DS" 2>&1 | grep -qi ready; then
             kaggle datasets version -p . -m "voice bundle"
           else
             kaggle datasets create -p .
           fi
           for i in $(seq 1 60); do
-            s=$(kaggle datasets status "$KAGGLE_USERNAME/fisabil-voice-private" 2>&1 || true); echo "$s"
+            s=$(kaggle datasets status "$KAGGLE_USERNAME/$DS" 2>&1 || true); echo "$s"
             echo "$s" | grep -qi ready && break; sleep 20
           done
           rm -rf "$RUNNER_TEMP/ds" ~/.kaggle
