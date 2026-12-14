@@ -72,6 +72,14 @@ CLIPS = {
     "slowmo":   dict(file="File:Lightning strikes in slow motion (240fps) in Muurame, Finland.webm"),          # CC BY 3.0, portrait 8 s
     "skysq":    dict(file="File:Sky Lightning Phenomenon.webm"),                                                # CC BY 4.0, square 14 s
     "carrain":  dict(file="File:The nighttime attack of freezing rain rattled the front windows of the car..webm"),  # CC BY 4.0, 11 s
+    # driving / rain / flying / open ground (BOLT2 search, Dec 14)
+    "highway":  dict(file="File:Dest-20220814 170517.ogv"),                                                     # CC0, 15 s, wet road through windscreen
+    "road2":    dict(file="File:October 2021 California rainstorm - Sonoma - 2021-10-24 - Sarah Stierch 12.ogg"),  # CC BY 4.0, 8 s, 4K
+    "plane":    dict(file="File:Takeoff From Oakland International Airport (OAK).webm"),                       # CC0, 314 s, window view
+    "field":    dict(file="File:Leon Golf & Country Club, Leon Iowa.. Drone flyover holes 1 thru 9.webm"),     # CC BY 3.0, 291 s
+    "tree":     dict(file="File:Centre Frame of a Faculty of Geography Tree, One.webm"),                       # CC BY 4.0, 28 s
+    "sat":      dict(file="File:Lightning Flashes From Line of Thunderstorms at Night (CIRA 2026-03-16 - nolabels).webm",
+                     crop="iw*0.84:ih*0.84:0:0"),                                                               # PD (NOAA/CIRA), logos cropped off
 }
 
 # outro (lf_topic._outro): follow line after the payoff, then a tease of the next film; pinned-comment text
