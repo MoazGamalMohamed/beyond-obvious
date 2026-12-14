@@ -38,7 +38,8 @@ HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 PAUSE_AFTER={"بجد":0.18}
 # moaz Dec 14 17:06Z: «غاز سام» = a tiny gap between the two words (no punctuation in the script)
 PAUSE_PAIR={("غاز","سام"):0.07}
-MOAZ_VOWEL={"بتدمع":("d",("a","A","aa")),"تنقذ":("t",("i","I","ii")),"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
+LOCKED={"الكوباية","كوباية"}   # words whose accepted spoken form must never be swapped by the retry cycle
+MOAZ_VOWEL={"فراخ":("r",("aa","a","ae")),"سبعمية":("s",("u","U","uu")),"نشف":("$$",("i","I","ii")),"بتدمع":("d",("a","A","aa")),"تنقذ":("t",("i","I","ii")),"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
@@ -117,6 +118,13 @@ for i in idx:
         for w,a,b in wv:
             if FT.bare(w).strip("؟!.،…") in ("واحدة","وواحدة") and b-a<0.30: r["bad"]=list(r["bad"])+["واحدة (rushed %.2fs)"%(b-a)]
         _per,_=fs_gate.split_words(tg,syms)
+        # moaz Dec 14 20:13Z «الوحيد اللي بيحمر من الكسوف» rushed: no word may run much faster than the line's own pace
+        try:
+            _rates=[(len(_per[k])/max(0.05,b-a),k,w) for k,(w,a,b) in enumerate(wv) if k<len(_per) and len(_per[k])>=2]
+            _med=float(np.median([x[0] for x in _rates])) if len(_rates)>=3 else 0
+            for _r,k,w in _rates:
+                if _med and _r>1.6*_med: hes=list(hes)+[(k,w,"rushed: %.0f phones/s vs line %.0f"%(_r,_med))]
+        except Exception as e: print("pace check:",e)
         # moaz Dec 13 23:36Z: «كده» is keda (one d), never kedda
         for j,t in enumerate(toks):
             if FT.bare(t).strip("؟!.،…") in ("كده","وكده") and j<len(_per) and (any(x=="dd" for x in _per[j]) or "d" not in _per[j]):
@@ -152,6 +160,9 @@ for i in idx:
                     _k=_per[j].index(_c)
                     if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
                         r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 19:41Z: hundred before a counted noun = mīt (construct t heard), never mīya
+            if j<len(tg) and FT.bare(tg[j]).endswith("ميت") and j<len(_per) and _per[j] and "t" not in _per[j]:
+                r["bad"]=list(r["bad"])+[bt]; print("   construct t missing:",bt," ".join(_per[j]),flush=True)
             # «تنقذ» ends in z (tin-qiz), never s/S
             if bt.endswith("نقذ") and j<len(_per) and _per[j] and _per[j][-1] not in ("z","Z","zz"):
                 r["bad"]=list(r["bad"])+[bt]; print("   final z missing:",bt," ".join(_per[j]),flush=True)
@@ -183,6 +194,7 @@ for i in idx:
         for j,t in enumerate(toks):
             if PLAIN: break
             if FT.lex_key(t) in FT.FIRST_MODE: continue      # moaz ruled on this spelling: re-roll the take, never respell (Dec 13: a flip fed «وَاحْدَة» and lost the alif)
+            if FT.lex_key(t) in LOCKED: continue      # moaz-accepted spelling: never cycled (Dec 14: «الكوباية» went weird when it was)
             if fs_ear.norm(t) in badw or fs_ear.norm(tg[j]) in badw: modes[j]=FT.next_mode(modes[j],FT.lex_key(t))
     best=min(cands,key=lambda c:(c["score"],c["k"]))
     os.replace(best["path"],f"{OUT}/L{i:02d}.wav")
