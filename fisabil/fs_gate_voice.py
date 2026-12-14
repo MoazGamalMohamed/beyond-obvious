@@ -18,6 +18,9 @@ tts=VoiceTutTTS.from_pretrained(MODEL,device=DEV,dtype=DT,language="arz") if MOD
 # the retraining on moaz's (male) reading pulled the female speaker down. FS_VOICE_MODEL_E=stock voices Mariam's lines
 # with the stock model (the one his accepted B03 «المية» take came from); Mohammed keeps the retrained voice.
 ME=os.environ.get("FS_VOICE_MODEL_E")
+# moaz Dec 14 17:09Z: ONLY the trained, corrected voices, everywhere. Mariam = her pronunciation-trained model (mergedM*)
+if (not ME or ME=="stock" or ME==MODEL) and not os.environ.get("FS_ALLOW_STOCK"):
+    sys.exit("FS_VOICE_MODEL_E must be Mariam's trained model (mergedM3); stock or unset is refused")
 TTS_E=tts if not ME or ME==MODEL else (VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz") if ME=="stock" else VoiceTutTTS.from_pretrained(ME,device=DEV,dtype=DT,language="arz"))
 PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
 SSL=None
@@ -174,6 +177,7 @@ for i in idx:
     for c in cands:
         if os.path.exists(c["path"]): os.remove(c["path"])
     best.update(i=i,text=text,takes=len(cands),sec=round(time.time()-t0),all_scores=[c["score"] for c in cands])
+    best["model"]=(ME if who=="E" else MODEL) or "stock"   # provenance: which voice model made this take
     json.dump(best,open(f"{OUT}/L{i:02d}.json","w"),ensure_ascii=False,indent=1)
     print(f"   => line {i}: score={best['score']} takes={len(cands)} {best['sec']}s unref={best['unref']}",flush=True)
 print("VOICEDONE",flush=True)

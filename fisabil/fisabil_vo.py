@@ -46,6 +46,8 @@ def _voice_dtype():
     return "bfloat16" if DEVICE == "cpu" and amx else "float32"
 
 
+if not os.environ.get("FS_ALLOW_STOCK"):   # moaz Dec 14 17:09Z: only trained voices; this old voicer is stock-only
+    sys.exit("fisabil_vo.py voices with the stock model: retired. Use fs_gate_voice.py with the trained models.")
 tts = VoiceTutTTS.from_pretrained(device=DEVICE, dtype=_voice_dtype(), language="arz")
 print("voice dtype", _voice_dtype(), "on", DEVICE, flush=True)
 wm = FT.load_listener()                                  # the careful listener (large-v3-turbo)
