@@ -209,7 +209,7 @@ def run_on_flags(wav, words):
     return out
 
 
-def run_on_fix(wav, words, target=0.15, max_rate=1.6):
+def run_on_fix(wav, words, target=0.18, max_rate=1.4):   # Dec 14: 0.15/1.6 made «اللي» sound rushed
     """shorten a dragged «اللي» to moaz's pace: time-compress only that word (ffmpeg atempo, pitch kept), splice with
     8 ms crossfades; returns the new word times. The checks run on the result."""
     import soundfile as sf, subprocess, tempfile
