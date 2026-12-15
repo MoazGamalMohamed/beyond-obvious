@@ -72,7 +72,7 @@ CLIPS = {
     # NASA (public domain): Solar Dynamics Observatory, picked from the lf-candidates sheets (no title cards used)
     "sunfull":    nasa("GSFC_20160426_SDO_m12224_SolarFlare_4K", ss=2, t=40),
     "arch":       nasa("GSFC_20150630_SDO_m11908_ArchingEruption", ss=2, t=40),
-    "trio":       nasa("GSFC_20170403_Trio_m12563_SolarFlares", ss=2, t=40),
+    "trio":       nasa("GSFC_20170403_Trio_m12563_SolarFlares", ss=12, t=40),
     "flare":      nasa("GSFC_20140404_SDO_m11517_Flare", ss=2, t=30),
     "flake":      nasa("GSFC_20170217_GPM_m12507_Snowflake_Formation", ss=1, t=12),
     "nightglobe": nasa(NIGHT, ss=14.0, t=2.8, crop=NCROP),         # Earth at night (logo bug cropped)

@@ -77,7 +77,7 @@ CLIPS = {
     # magnetosphere animation (no people, no captions in these windows).
     "sunfull": nasa("GSFC_20160426_SDO_m12224_SolarFlare_4K", ss=2, t=40),
     "arch":    nasa("GSFC_20150630_SDO_m11908_ArchingEruption", ss=2, t=40),
-    "trio":    nasa("GSFC_20170403_Trio_m12563_SolarFlares", ss=2, t=40),
+    "trio":    nasa("GSFC_20170403_Trio_m12563_SolarFlares", ss=12, t=40),
     "night":   dict(url=NASAV + "GSFC_20180124_m12825_ISS_Airglow/GSFC_20180124_m12825_ISS_Airglow~orig.mp4", credit="NASA Goddard / ISS (public domain)", ss=0.5, t=12.0),
     "auroraiss": dict(url=NASAV + NL + "/" + NL + "~orig.mp4", credit="NASA (public domain)", ss=12.0, t=2.2),
     "cme":     dict(url=NASAV + NL + "/" + NL + "~orig.mp4", credit="NASA (public domain)", ss=14.8, t=2.0),

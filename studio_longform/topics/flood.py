@@ -231,9 +231,9 @@ SCRIPT = [
     S("payoff", "shot",
       "And if you're ever in the water: seatbelt, window, out, children first. Don't wait for the door.",
       viz="flrecap"),
-    S("payoff", "statement",
+    S("payoff", "shot",
       "It looked like a puddle. That's exactly why it's dangerous. Turn around.",
-      title="TURN AROUND", viz="turnaround"),
+      viz="turnaround"),
     S("payoff", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=4.0),
 ]
 

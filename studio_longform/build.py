@@ -187,6 +187,8 @@ def draw_scene(c, seg, lt):
                     c.set_source_rgba(0, 0, 0, d["dim"]); c.paint()
                 _center_band(c)      # legibility band behind centered title on a photo
             else:
+                if d.get("viz"):     # a drawing sits behind the title: push it back so text never collides
+                    c.set_source_rgba(0, 0, 0, d.get("dim", 0.62)); c.paint()
                 sc.vignette(c, 0.22)
             lower_text(c, d, key, lt, y=H * 0.44)
     elif scene == "shot":
