@@ -84,9 +84,9 @@ CLIPS = {
     "magneto": dict(url=NASAV + NL + "/" + NL + "~orig.mp4", credit="NASA (public domain)", ss=17.4, t=4.8),
 }
 
-NEXT = dict(when="Next Sunday", title="WHAT IF YOU SWAM IN A POOL OF MERCURY?",
-            line="Next Sunday: what if you jumped into a swimming pool full of mercury? Spoiler: you wouldn't sink.",
-            card="Next Sunday: What If You Swam in a Pool of Mercury?")
+NEXT = dict(when="Next Sunday", title="WHAT IF YOU FELL INTO A POOL OF MERCURY?",
+            line="Next Sunday: what if you fell into a pool of mercury? Spoiler: you wouldn't sink.",
+            card="Next Sunday: What If You Fell Into a Pool of Mercury?")
 COMMENT = "If the auroras showed up over your town tonight, would you wake everyone up or keep them to yourself? 👇"
 
 
