@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Physics of Danger daily short J62: opening a pressure cooker while it is still under pressure. Inside, the water sits
+"""Physics of Danger daily short J10 (9:16 short of film J10): opening a pressure cooker while it is still under pressure. Inside, the water sits
 near 120 C without boiling because the pressure is high; open the lid and the pressure falls at once, the hot water
 flashes to steam and throws the boiling food out.
 Rules: turn off and let the pressure fall by itself, vent with the valve pointed away from you, open only when the valve
 pin has dropped (never force the lid), fill no more than two thirds.
-    python fisabil/cine/shorts/s62_pressure.py sheet - OUT.png [a b] | render - OUT.mp4 | render VO_DIR OUT.mp4
+    python fisabil/cine/shorts/s10_pressure.py sheet - OUT.png [a b] | render - OUT.mp4 | render VO_DIR OUT.mp4
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -12,8 +12,8 @@ from neon_short import *                                   # noqa: F401,F403
 import numpy as np
 from s48_microwave import counter, wisp, lerp_col, TOPY
 
-SCRIPT = os.path.join(HERE, "films", "shorts", "S62_pressure_cooker.md")
-PRE = "FS-P062"; SECTION = {3, 6, 10}
+SCRIPT = os.path.join(HERE, "films", "shorts", "S10_pressure_cooker.md")
+PRE = "FS-P010"; SECTION = {3, 6, 10}
 PX = 660                                                    # pot centre on the stove
 FOOD = (230, 150, 60)
 _R = np.random.default_rng(62).random((120, 4))
@@ -231,4 +231,4 @@ def cfg():
 
 
 if __name__ == "__main__":
-    run(sys.argv, shot, SCRIPT, PRE, SECTION, tag="s62", cfg=cfg)
+    run(sys.argv, shot, SCRIPT, PRE, SECTION, tag="s10", cfg=cfg)

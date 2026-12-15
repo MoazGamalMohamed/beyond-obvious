@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from neon_short import *                                   # noqa: F401,F403
 import numpy as np
 from neon_j07 import car_top
-from s62_pressure import gauge
+from s10_pressure import gauge
 from s82_sungaze import pov
 
 SCRIPT = os.path.join(HERE, "films", "shorts", "S87_high_beams.md")

@@ -1,5 +1,5 @@
-# فيزياء الخطر — شورت يومي J62: «فتحت الحلة البريستو وهي لسه سخنة»
-Slot: Mar 3 2027 (held; swaps 'hair spray near a flame', close to J28's aerosol). Vertical 9:16, ~35 s.
+# فيزياء الخطر — شورت يومي J10: «فتحت الحلة البريستو وهي لسه سخنة»
+Slot: Jan 10 2027 (9:16 short of film J10). Vertical 9:16, ~35 s.
 Facts (pressure-cooker makers' manuals, burn-care bodies): under pressure the water inside is above 100°C (about 120°C)
 without boiling; open the lid while it is still pressurised and that water flashes to steam at once and throws boiling
 food out. Turn it off, let the pressure drop (or vent it away from you), wait until the valve drops, never force the

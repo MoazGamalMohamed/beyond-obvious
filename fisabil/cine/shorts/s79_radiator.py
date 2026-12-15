@@ -12,7 +12,7 @@ from neon_short import *                                   # noqa: F401,F403
 import numpy as np
 from s14_jumpstart import car_side
 from s48_microwave import wisp
-from s62_pressure import gauge
+from s10_pressure import gauge
 from s13_cleaners import held_bottle, pour
 
 SCRIPT = os.path.join(HERE, "films", "shorts", "S79_radiator.md")

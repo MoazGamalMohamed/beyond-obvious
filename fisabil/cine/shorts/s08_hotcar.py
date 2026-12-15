@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Physics of Danger daily short J77: a child left in a parked car in the sun. Sunlight passes through the glass and
+"""Physics of Danger daily short J08 (9:16 short of film J08): a child left in a parked car in the sun. Sunlight passes through the glass and
 heats the seats and dashboard; that heat is trapped inside, so the cabin warms about 10 degrees C in the first 10
 minutes, and a window left open a little barely changes it (McLaren et al., Pediatrics 2005); a child's body heats far
 faster than an adult's.
 Rules: never leave a child alone in the car, not even a minute; check the back seat before locking; a child shut in a
 car in the sun -> call the ambulance at once; keep the car locked so children can't get in to play.
-    python fisabil/cine/shorts/s77_hotcar.py sheet - OUT.png [a b] | render - OUT.mp4 | render VO_DIR OUT.mp4
+    python fisabil/cine/shorts/s08_hotcar.py sheet - OUT.png [a b] | render - OUT.mp4 | render VO_DIR OUT.mp4
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -15,8 +15,8 @@ from s49_drowsy import face
 from neon_j01 import phone
 from s39_balcony import kid, KS
 
-SCRIPT = os.path.join(HERE, "films", "shorts", "S77_hot_car.md")
-PRE = "FS-P077"; SECTION = {3, 6, 10}
+SCRIPT = os.path.join(HERE, "films", "shorts", "S08_hot_car.md")
+PRE = "FS-P008"; SECTION = {3, 6, 10}
 CXX, CSS_ = 560, 1.0                                        # car position and scale
 K = CSS_ * 1.16
 
@@ -152,4 +152,4 @@ def cfg():
 
 
 if __name__ == "__main__":
-    run(sys.argv, shot, SCRIPT, PRE, SECTION, tag="s77", cfg=cfg)
+    run(sys.argv, shot, SCRIPT, PRE, SECTION, tag="s08", cfg=cfg)

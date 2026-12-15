@@ -1,5 +1,5 @@
-# فيزياء الخطر — شورت يومي J77: «خمس دقايق في العربية»
-Slot: Mar 18 2027 (held; swaps 'hypothermia in cold water', a repeat of J21). Vertical 9:16, ~35 s, one narrator (Mohammed). Serious.
+# فيزياء الخطر — شورت يومي J08: «خمس دقايق في العربية»
+Slot: Jan 8 2027 (9:16 short of film J08). Vertical 9:16, ~35 s, one narrator (Mohammed). Serious.
 Facts: sunlight passes the glass and heats the seats and dashboard; the heat is trapped, so the cabin rises about 10 degrees C in the first 10 minutes, and a cracked window barely changes it (McLaren et al., Pediatrics 2005); a child's body heats several times faster than an adult's. Never leave a child alone in a car, check the back seat before locking, call the ambulance for a child trapped in a hot car, keep cars locked.
 
 ## 0 Hook
