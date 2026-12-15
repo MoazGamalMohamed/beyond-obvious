@@ -1,0 +1,358 @@
+# -*- coding: utf-8 -*-
+"""«حصل فعلاً» — shared engine for the daily true-story shorts (line 4).
+
+T001 (story.py) and T002 (story_t002.py) proved the look as bespoke files. For the full Dec 15 → Mar 31
+slate (107 stories) the machinery is extracted here ONCE, and every episode becomes a small spec file
+`st_tNNN.py` that only declares its beats, captions, palette, music and a few scene closures. All the
+low-level drawing (skies, god-rays, haze, the lit-SILHOUETTE compositor + IK figure, captions, film grade,
+the colour light-leak transitions) is reused from story.py — identical house look, no duplication.
+
+A story file does:
+
+    import story_engine as E
+    SPEC = { ... }                 # beats / captions / line_beat / floor / music / payoff / tease
+    @E.scene("desert")             # register the scenes SPEC names
+    def _desert(c, t, u, p): ...
+    E.run(SPEC)                    # CLI: frame T OUT | sheet OUT [a b] | render OUT [pkgdir pre]
+
+Timeline is driven by the voice package when present (each spoken line gets its own beat window, honouring
+FLOOR minimums); without a package it lays the beats out from FLOOR so the silent picture-and-music cut
+still renders. Music is the real licensed bed, shaped by a beat-keyed envelope and sidechain-ducked under
+the narration — all exactly as story.py. Free stack only (skia, Pillow, numpy, ffmpeg); renders locally.
+"""
+import math, os, subprocess, sys, wave
+import numpy as np
+import skia
+from PIL import Image
+
+import story as S            # reuse EVERY primitive + the look (sky, rays, silo, rig poses, grade, captions…)
+from story import (W, H, FPS, CX, CY, INK, INK2, PAPER, AMBER, GOLD, CYANW, LEAF,
+                   col, clamp, seg, smooth, eout, ein, back, lerp, ar_num, lerp3)
+
+SR = 44100
+SKIES = {"DUSK": S.SKY_DUSK, "STORM": S.SKY_STORM, "FALL": S.SKY_FALL, "JUNG": S.SKY_JUNG,
+         "RIVER": S.SKY_RIVER, "DAWN": S.SKY_DAWN, "VOID": S.SKY_VOID}
+
+# audio gain per beat "mood" (music envelope breakpoints); the bed breathes with the story
+AUDIO_GAIN = {"hook": 0.82, "calm": 0.64, "build": 0.82, "strike": 1.0, "fall": 0.95,
+              "quiet": 0.46, "rise": 0.74, "peak": 0.96, "warm": 0.70, "end": 0.62}
+
+SCENES = {}                  # name -> fn(c, t, u, params); story files fill this
+
+
+def scene(name):
+    """Decorator to register a scene drawing function under `name`."""
+    def deco(fn):
+        SCENES[name] = fn
+        return fn
+    return deco
+
+
+# ============================================================ reusable stage + actor helpers
+def stage(c, sky_key, ground_y=None, ground_col=INK, edge=None, haze=None, t=0.0):
+    """Sky + optional ground silhouette + optional bright ground edge + optional haze band — the base
+    most scenes build on. Keeps every episode in the same atmospheric register."""
+    S.sky(c, SKIES[sky_key])
+    if haze:
+        S.mist(c, t, haze[0], haze[1], haze[2])
+    if ground_y is not None:
+        S.soft_rect(c, 0, ground_y, W, H, ground_col, 0.98)
+        S.soft_rect(c, 0, ground_y - 14, W, ground_y + 16, lerp3(ground_col, (60, 70, 90), 0.5), 0.5, blur=12)
+        if edge:
+            S.soft_rect(c, 0, ground_y - 4, W, ground_y + 4, edge, 0.5, blur=6)
+
+
+# figure pose presets drawn in WHITE inside a silo() callback (recoloured to a lit silhouette)
+def _stand(cc, hip, s, t, facing=1, arms_up=0.0, fear=0.0):
+    hx, hy = hip
+    br = 5 * math.sin(t * 1.4)
+    if arms_up > 0:
+        hands = ((hx - 70 * s, hy - (150 + 120 * arms_up) * s), (hx + 70 * s, hy - (150 + 120 * arms_up) * s))
+    else:
+        hands = ((hx - 54 * s, hy - 30 * s + br), (hx + 54 * s, hy - 26 * s - br))
+    S.rig.figure(cc, hip, s=s, t=t, facing=facing, glow=False, lean=4,
+                 hands=hands, feet=((hx - 40 * s, hy + 150 * s), (hx + 44 * s, hy + 150 * s)), fear=fear)
+
+
+def _reach(cc, hip, s, t, facing=1):
+    hx, hy = hip
+    r = 0.5 + 0.5 * math.sin(t * 1.1)
+    S.rig.figure(cc, hip, s=s, t=t, facing=facing, glow=False, lean=18,
+                 hands=((hx + facing * (120 + 40 * r) * s, hy - 120 * s), (hx - facing * 20 * s, hy - 40 * s)),
+                 feet=((hx - 40 * s, hy + 150 * s), (hx + 50 * s, hy + 150 * s)), fear=0.3)
+
+
+def _kneel(cc, hip, s, t, facing=1, head=0.0):
+    hx, hy = hip
+    S.rig.figure(cc, (hx, hy + 40 * s), s=s * 0.9, t=t, facing=facing, glow=False, lean=34, head_tilt=lerp(28, 6, head),
+                 hands=((hx - 40 * s, hy + 20 * s), (hx + 30 * s, hy + 30 * s)),
+                 feet=((hx + 70 * s, hy + 120 * s), (hx + 96 * s, hy + 118 * s)), fear=0.2)
+
+
+def actor(c, pose, hip, s=0.8, t=0.0, facing=1, rim=AMBER, rim_a=0.5, a=1.0, **kw):
+    """Draw a lit silhouette figure in one of the shared poses. pose in
+    {stand, walk, crawl, reach, fall, curl, kneel}."""
+    if pose == "walk":
+        S.silo(c, lambda cc: S.pose_walk(cc, hip, s, t, facing=facing, cadence=kw.get("cadence", 4.2),
+                                         reach=kw.get("reach", 0.0)), a=a, rim=rim, rim_a=rim_a)
+    elif pose == "curl":
+        S.silo(c, lambda cc: S.pose_curl(cc, hip, s, t), a=a, rim=rim, rim_a=rim_a)
+    elif pose == "fall":
+        S.silo(c, lambda cc: S.pose_fall(cc, hip, s, t, rot=kw.get("rot", 0.0)), a=a, rim=rim, rim_a=rim_a)
+    elif pose == "reach":
+        S.silo(c, lambda cc: _reach(cc, hip, s, t, facing), a=a, rim=rim, rim_a=rim_a)
+    elif pose == "kneel":
+        S.silo(c, lambda cc: _kneel(cc, hip, s, t, facing, kw.get("head", 0.0)), a=a, rim=rim, rim_a=rim_a)
+    else:  # stand
+        S.silo(c, lambda cc: _stand(cc, hip, s, t, facing, kw.get("arms_up", 0.0), kw.get("fear", 0.0)),
+               a=a, rim=rim, rim_a=rim_a)
+
+
+# ============================================================ shared payoff + endcard scenes
+def count_grid(c, u, total, survived, label=None, name=None, lit_color=GOLD):
+    """Generic 'N people → only `survived` lived' reveal: a grid of tiny figures, the doomed ones fade and
+    drop, the survivor(s) stay lit; a counter ticks up to N then collapses to `survived`."""
+    cols = 12
+    rows = max(1, math.ceil(total / cols))
+    gw, gh = 760, min(940, rows * 120)
+    x0, y0 = CX - gw / 2, 560
+    survivor = total // 2
+    for i in range(total):
+        cx = x0 + (i % cols) * (gw / (cols - 1))
+        cy = y0 + (i // cols) * (gh / max(1, rows - 1))
+        appear = seg(u, 0.2 + (i % cols) * 0.02, 0.8 + (i % cols) * 0.02)
+        is_surv = (i >= survivor) and (i < survivor + survived)
+        if is_surv:
+            lit = smooth(seg(u, 2.4, 3.4))
+            S.glow(c, cx, cy - 10, 60 + 20 * lit, lit_color, 0.5 * lit * appear)
+            S._mini(c, cx, cy, appear, color=lerp3(PAPER, lit_color, lit), rim=lit_color)
+        else:
+            fall = smooth(seg(u, 2.2 + i * 0.004, 3.1 + i * 0.004))
+            S._mini(c, cx, cy + 24 * fall, appear * (1 - 0.86 * fall), color=(70, 74, 92), rim=(90, 96, 120))
+    n = int(lerp(0, total, eout(seg(u, 0.2, 1.6)))) if u < 2.2 else survived
+    S.N.text(c, ar_num(n), CX, 360, 150, lit_color if u > 2.4 else PAPER, seg(u, 0.1, 0.5), wt="Black")
+    if name and u > 3.2:
+        S.N.text(c, name, CX, 1480, 64, lit_color, smooth(seg(u, 3.2, 3.9)), wt="ExtraBold", maxw=W * 0.8)
+    elif label:
+        S.tag(c, label, u, 1.9)
+
+
+@scene("count")
+def _sc_count(c, t, u, p):
+    stage(c, p.get("sky", "VOID"))
+    S.glow(c, CX, CY + 120, 520, p.get("glow", (40, 46, 70)), 0.5)
+    count_grid(c, u, p["total"], p.get("survived", 1), p.get("label"), p.get("name"), p.get("lit", GOLD))
+
+
+@scene("endcard")
+def _sc_endcard(c, t, u, p):
+    stage(c, "VOID")
+    S.glow(c, CX, CY, 560, (46, 40, 60), 0.5)
+    af = smooth(seg(u, 0.2, 0.7))
+    if af > 0.01:
+        c.drawRoundRect(skia.Rect.MakeLTRB(CX - 330, 300, CX + 330, 414), 56, 56,
+                        skia.Paint(AntiAlias=True, Color=col((214, 70, 64), 0.94 * af)))
+        S.N.text(c, "تابِعنا — كل يوم حكاية جديدة", CX, 358, 46, PAPER, af, wt="ExtraBold", maxw=600)
+    S.N.text(c, "حصل فعلاً", CX, 700, 150, PAPER, smooth(seg(u, 0.9, 1.5)),
+             0.84 + 0.16 * back(seg(u, 0.9, 1.6)), wt="Black")
+    S.soft_rect(c, CX - 150, 790, CX + 150, 796, GOLD, smooth(seg(u, 1.2, 1.7)))
+    S.N.text(c, "أغرب من الخيال", CX, 884, 74, GOLD, smooth(seg(u, 1.5, 2.1)), wt="ExtraBold")
+    al = smooth(seg(u, 2.4, 2.9))
+    if al > 0.01 and p.get("tease"):
+        mot = p.get("motif", "spark")
+        if mot == "bubble":
+            S.blob(c, CX, 1300, 90, 90, (20, 40, 60), 0.9 * al); S.blob(c, CX - 18, 1278, 26, 26, CYANW, 0.5 * al, add=True)
+        elif mot == "flash":
+            S.glow(c, CX, 1300, 170, CYANW, 0.4 * al)
+        else:
+            S.glow(c, CX, 1300, 150, GOLD, 0.3 * al)
+        S.N.text(c, p["tease"], CX, 1480, 46, GOLD, al, wt="Bold", maxw=W * 0.84)
+
+
+# ============================================================ timeline (voice-driven, or FLOOR default)
+SPEC = None; BEATS = []; BEAT_T = {}; BOUNDS = []; DUR = 0.0; VO = None
+
+
+def _layout_default():
+    """Lay the beats out back-to-back from FLOOR (silent picture cut)."""
+    global BEATS, BEAT_T, BOUNDS, DUR
+    BEATS = list(dict.fromkeys(SPEC["line_beat"]))
+    t = 0.0; BEAT_T = {}
+    for b in BEATS:
+        BEAT_T[b] = t; t += SPEC["floor"][b]
+    DUR = t
+    BOUNDS = [BEAT_T[b] for b in BEATS[1:]]
+    S.BOUNDS = BOUNDS
+
+
+def load_vo(pkgdir, pre):
+    """Place every spoken line in its own beat window (honouring FLOOR), build the narration wav, and set
+    the timeline globals — generalised over whatever beat set this story uses."""
+    global VO, DUR, BEATS, BEAT_T, BOUNDS
+    HEAD, GAP, TAIL = 0.5, 0.30, 0.35
+    lb = SPEC["line_beat"]; BEATS = list(dict.fromkeys(lb))
+    segs = []; sr = SR
+    for i in range(len(lb)):
+        with wave.open(os.path.join(pkgdir, "%s_%02d.wav" % (pre, i))) as w:
+            sr = w.getframerate(); nch = w.getnchannels()
+            a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+        segs.append(a.reshape(-1, 2).mean(axis=1) if nch == 2 else a)
+    lst = [0.0] * len(segs); ldur = [len(a) / sr for a in segs]
+    BEAT_T = {}; cur = HEAD; bs = 0.0
+    for b in BEATS:
+        BEAT_T[b] = bs; cur = max(cur, bs)
+        for j, i in enumerate([k for k in range(len(lb)) if lb[k] == b]):
+            if j: cur += GAP
+            lst[i] = cur; cur += ldur[i]
+        bs = max(cur + TAIL, bs + SPEC["floor"][b]); cur = bs
+    DUR = bs
+    BOUNDS = [BEAT_T[b] for b in BEATS[1:]]; S.BOUNDS = BOUNDS
+    buf = np.zeros(int(DUR * sr) + sr, dtype=np.float32)
+    for i, a in enumerate(segs):
+        s = int(lst[i] * sr); buf[s:s + len(a)] += a
+    buf = np.clip(buf / (float(np.max(np.abs(buf))) or 1.0) * 0.97, -1, 1)
+    narr = os.path.join(pkgdir, "_narration_built.wav")
+    with wave.open(narr, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((buf * 32767).astype(np.int16).tobytes())
+    VO = {"path": narr, "lst": lst, "ldur": ldur, "n": len(segs)}
+    print("[engine] voice loaded: %d lines, DUR=%.2fs" % (len(segs), DUR))
+    return VO
+
+
+def _active_beat(t):
+    b = BEATS[0]
+    for x in BEATS:
+        if t >= BEAT_T[x] - 1e-6:
+            b = x
+    return b
+
+
+# ============================================================ captions
+def _draw_caps(c, t):
+    caps = SPEC["caps"]; lb = SPEC["line_beat"]
+    if VO:
+        lst = VO["lst"]; n = VO["n"]
+        for i in range(n):
+            if caps[i] is None:
+                continue
+            t0 = 0.0 if i == 0 else lst[i] - 0.1
+            t1 = (lst[i + 1] - 0.15) if i + 1 < n else DUR
+            if t < t0 - 0.05 or t > t1 + 0.5:
+                continue
+            if i == 0:
+                S.bigcap(c, caps[0], t, 0.0, t1, sub=SPEC.get("sub"), y=1120)
+            elif lb[i] == SPEC.get("low_beat"):
+                S.caption(c, caps[i], t, t0, t1, y=1520, px=78)
+            else:
+                S.caption(c, caps[i], t, t0, t1)
+    else:
+        # silent cut: one caption per beat window (first caption of each beat)
+        for bi, b in enumerate(BEATS):
+            t0 = BEAT_T[b]; t1 = (BOUNDS[bi] if bi < len(BOUNDS) else DUR)
+            idx = lb.index(b)
+            if caps[idx] is None:
+                continue
+            if bi == 0:
+                S.bigcap(c, caps[0], t, 0.6, t1 - 0.2, sub=SPEC.get("sub"), y=1120)
+            else:
+                S.caption(c, caps[idx], t, t0 + 0.3, t1 - 0.2,
+                          y=1520 if b == SPEC.get("low_beat") else 1500,
+                          px=78 if b == SPEC.get("low_beat") else 72)
+
+
+# ============================================================ frame
+def frame(t):
+    surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(col(INK))
+    b = _active_beat(t); u = t - BEAT_T[b]
+    beat = SPEC["beats"][b]
+    bi = BEATS.index(b)
+    bend = (BOUNDS[bi] if bi < len(BOUNDS) else DUR)
+    bdur = max(0.5, bend - BEAT_T[b])
+    c.save()
+    z = beat.get("z0", 1.05) + beat.get("zk", 0.08) * eout(seg(u, 0, bdur))
+    cx, cy = beat.get("cam", (CX, 900))
+    sh = beat.get("shake", 0.0)
+    if sh and "shake_at" in beat:
+        sh *= max(0.0, 1 - abs(u - beat["shake_at"]) / 0.5)
+    S.cam(c, z, cx, cy, shake=sh, t=t)
+    SCENES[beat["scene"]](c, t, u, beat)
+    c.restore()
+    for fa in beat.get("flash", []):
+        if abs(u - fa) < 0.08:
+            S.flash(c, 1 - abs(u - fa) / 0.08, CYANW)
+    S.grade(c, t, fade_in=1 - seg(t, 0, 0.5), fade_out=seg(t, DUR - 0.6, DUR))
+    S.transition(c, t)
+    _draw_caps(c, t)
+    return surf.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
+
+
+# ============================================================ score + render (identical pipeline to story.py)
+def score(out):
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), SPEC.get("bed", "../music/Darkest_Child.mp3"))
+    tmp = out + ".raw.wav"; fo = max(0.0, DUR - 2.7)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "%.3f" % SPEC.get("bed_start", 0.0),
+                    "-t", "%.3f" % DUR, "-i", src,
+                    "-af", "afade=t=in:st=0:d=0.9,afade=t=out:st=%.2f:d=2.7" % fo,
+                    "-ar", str(SR), "-ac", "1", tmp], check=True)
+    with wave.open(tmp) as w:
+        sr = w.getframerate(); data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+    tt = np.arange(len(data)) / sr
+    xs = [0.0]; ys = [AUDIO_GAIN.get(SPEC["beats"][BEATS[0]].get("audio", "calm"), 0.75)]
+    for b in BEATS:
+        xs.append(BEAT_T[b]); ys.append(AUDIO_GAIN.get(SPEC["beats"][b].get("audio", "calm"), 0.75))
+    xs.append(DUR); ys.append(ys[-1] * 0.9)
+    data = np.clip(data * np.interp(tt, xs, ys), -32768, 32767).astype(np.int16)
+    with wave.open(out, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(data.tobytes())
+    os.remove(tmp)
+
+
+def render(out, pkgdir=None, pre=None):
+    if pkgdir and pkgdir != "-":
+        load_vo(pkgdir, pre)
+    music = out + ".music.wav"; score(music)
+    n = int(DUR * FPS)
+    head = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-"]
+    tail = ["-c:v", "libx264", "-preset", "medium", "-crf", "20",
+            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out]
+    if VO:
+        fc = ("[0:v]" + S.VF + "[v];"
+              "[2:a]apad,atrim=0:%.3f,volume=1.1,asplit=2[vo1][vo2];" % DUR +
+              "[1:a][vo1]sidechaincompress=threshold=0.05:ratio=6:attack=25:release=350[duck];"
+              "[duck][vo2]amix=inputs=2:normalize=0:dropout_transition=0,"
+              "loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+        cmd = head + ["-i", music, "-i", VO["path"], "-filter_complex", fc, "-map", "[v]", "-map", "[a]"] + tail
+    else:
+        cmd = head + ["-i", music, "-vf", S.VF, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                      "-map", "0:v", "-map", "1:a"] + tail
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for i in range(n):
+        ff.stdin.write(np.ascontiguousarray(frame(i / FPS)).tobytes())
+        if i % 120 == 0: print("[engine] frame %d/%d" % (i, n), flush=True)
+    ff.stdin.close(); ff.wait(); os.remove(music); print("[engine] wrote", out)
+
+
+def run(spec):
+    """Entry point for a story file: set the spec, lay out the default timeline, run the CLI."""
+    global SPEC
+    SPEC = spec
+    _layout_default()
+    cmd = sys.argv[1]
+    if cmd == "render":
+        render(*sys.argv[2:5]) if len(sys.argv) > 4 else render(sys.argv[2])
+        return
+    if len(sys.argv) > 4 and cmd in ("frame", "sheet") and os.path.isdir(sys.argv[-2]):
+        load_vo(sys.argv[-2], sys.argv[-1]); del sys.argv[-2:]
+    if cmd == "frame":
+        Image.fromarray(frame(float(sys.argv[2]))).save(sys.argv[3])
+    elif cmd == "sheet":
+        a = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+        b = float(sys.argv[4]) if len(sys.argv) > 4 else DUR - 0.5
+        ts = [lerp(a, b, i / 11) for i in range(12)]
+        ims = [Image.fromarray(frame(x)).resize((360, 640)) for x in ts]
+        sh = Image.new("RGB", (360 * 6, 640 * 2))
+        for i, im in enumerate(ims): sh.paste(im, ((i % 6) * 360, (i // 6) * 640))
+        sh.save(sys.argv[2]); print("sheet", [round(x, 1) for x in ts])
