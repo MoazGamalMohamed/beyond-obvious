@@ -2,6 +2,9 @@
 # Egyptian vocalizations for the Physics of Danger daily shorts (FS-P0xx). Same format as eg_lexicon.LEX:
 # word -> (spoken vocalization, note, source). "author" = written by hand in Egyptian, not MSA.
 POD = {
+    # moaz Dec 14 23:51Z (FS-T001): «وتم انقاذها» replaces «واتنقذت»; وِسط kasra on waw; ق in انقاذ = q (QREQ family)
+    "وتم": ("وِتَمّ", "", "moaz"), "تم": ("تَمّ", "", "moaz"), "انقاذها": ("اِنْقَازْهَا", "", "moaz"), "وسط": ("وِسْط", "", "moaz"),
+    "راكب": ("رَاكِب", "", "author"),
     # «حصل فعلاً» FS-T002 (Dec 14)
     "غرقت": ("غِرْقِت", "", "author"), "الغطاسين": ("الغَطَّاسِين", "", "author"), "لاقوا": ("لَاقُوا", "", "author"),
     "وتلتاشر": ("وِتَلَتْتَاشَر", "", "author"), "قلبت": ("قَلَبِت", "", "author"), "شط": ("شَطّ", "", "author"),

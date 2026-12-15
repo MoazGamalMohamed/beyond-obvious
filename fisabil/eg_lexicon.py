@@ -756,7 +756,7 @@ LEX = {
     "نلم": ("نِلِمّ", "", "author"),
     "الألماظ": ("الأَلْمَاظ", "", "author"),
     "بينزل": ("بِيِنْزِل", "", "author"),
-    "وسط": ("وَسْط", "", "author"),
+    "وسط": ("وِسْط", "moaz Dec 14: kasra on waw", "moaz"),
     "الدرجات": ("الدَّرَجَات", "", "author"),
     "الخاتم": ("الخَاتِم", "", "author"),
     "الفالصو": ("الفَالْصُو", "", "author"),
@@ -1106,7 +1106,8 @@ AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب",
 # Spoken-only alternate spellings, tried automatically when a word keeps failing the listener in both its
 # diacritized and bare forms (captions never change). Grown once per stubborn word -> every future script inherits it.
 ALTS = {"كده": ["كِدَا", "كدا"], "قالي": ["قالّي", "قَالِّي", "قَالْلِي", "قالي"], "تنقذ": ["تِنْقِز", "تنقز"], "تخنق": ["تُخْنُق"], "فراخ": ["فِرَاخْ", "فِرَاخ", "فِرَااخ"], "بتدمع": ["بِتْدَمَع", "بتدَمع", "بِتِدَمَع"], "تخلطش": ["تِخْلِطْش"], "والعضم": ["وِالعَضْم", "والعَضم"], "بيوصّل": ["بِيْوَصَّل", "بيوصّل"],   # moaz Dec 14: «قالي» final ya must be heard; «بيوصّل» (conveys) shadda on ص
-    "النطة": ["النطة", "النَّطَّه"], "أعطس": ["أَعْطُس", "أعْطَسْ"], "وقعت": ["وِءَعِت", "وِءَعَت"], "تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
+    "النطة": ["النطة", "النَّطَّه"], "أعطس": ["أَعْطُس", "أعْطَسْ"], "وقعت": ["وِءَعِت", "وِءَعَت"], "لقت": ["لَئِت", "لَءِت", "لئت"], "وسط": ["ويسط"],   # moaz Dec 14: wisT; «وِسْط» came out wasT in 20/20 takes   # Dec 15: bare «لقت» came out hard laqit in 6/6 takes (T001 L7)
+    "تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
         "فاراداي": ["فَارَادَيْ", "فَرَدَاي", "فارادي"], "حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"], "هي": ["هِيْيَ"], "وهي": ["وِهِيْيَ"], "هو": ["هُوْوَ"], "وهو": ["وِهُوْوَ"], "لفت": ["لَفْفِت"], "الذرات": ["الزَّرَّات"],   # shadda the voice drops: doubled letter (Dec 8)
     "آخرك": ["ءَاخْرَك", "أَاخْرَك"], "بكتيريا": ["بَكْتِرْيَا"], "دقايق": ["دَآيِئ", "دَأَايِأ"], 
     "هتضلم": ["هَتِيضْلَم", "هَتْ اِضْلَم"],   # the voice backs the kasra next to ض into a damma; a long/forced i holds it
@@ -1125,7 +1126,7 @@ ALTS = {"كده": ["كِدَا", "كدا"], "قالي": ["قالّي", "قَال
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
-FIRST_MODE = {"واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
+FIRST_MODE = {"وسط": "alt0", "لقت": "alt0", "واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
    # moaz Dec 13 20:50Z: «بس؟» came out bassa(h); feed plain بس
    # moaz Dec 13: vowelled «وَاحْدَة» lost its alif (heard وحدة); bare keeps it in 3/3 takes
     "وقعت": "alt0", "تموتك": "alt0", "هتموتك": "alt0", "مَيَّة": "bare", "المَيَّة": "bare", "بمية": "bare"}
