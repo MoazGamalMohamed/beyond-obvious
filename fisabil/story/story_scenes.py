@@ -125,6 +125,32 @@ def sea_raft(c, t, u, p):
     _actor(c, t, u, a)
 
 
+@E.scene("water_plane")
+def water_plane(c, t, u, p):
+    """An airliner floating on water (ditching), optional figures standing out on the wing."""
+    E.stage(c, p.get("sky", "DUSK"), t=t)
+    S.glow(c, W * 0.5, 460, 300, p.get("glow", (150, 170, 210)), 0.22)
+    for k, (yb, clr, amp, sp) in enumerate([(1300, (16, 30, 42), 20, 0.5), (1480, (8, 18, 28), 34, 0.8)]):
+        path = skia.Path(); path.moveTo(-40, H)
+        for x in range(-40, W + 60, 36): path.lineTo(x, yb + amp * math.sin(x * 0.006 + t * sp + k))
+        path.lineTo(W + 40, H); path.close()
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color=col(clr, 0.97)))
+    px = p.get("plane_x", 0.5) * W; py = 1300 + 10 * math.sin(t * 0.6)
+    def jet(cc):                                                       # fuselage + swept wing + tail
+        cc.drawOval(skia.Rect.MakeLTRB(px - 420, py - 56, px + 300, py + 30), skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+        cc.drawRect(skia.Rect.MakeLTRB(px - 470, py - 18, px - 400, py + 14), skia.Paint(Color=col(S.N.WHITE)))  # nose
+        wing = skia.Path(); wing.moveTo(px - 60, py - 30); wing.lineTo(px + 230, py - 70)                        # swept wing
+        wing.lineTo(px + 250, py - 50); wing.lineTo(px - 40, py + 6); wing.close()
+        cc.drawPath(wing, skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+        tail = skia.Path(); tail.moveTo(px + 240, py - 20); tail.lineTo(px + 300, py - 150); tail.lineTo(px + 340, py - 150)
+        tail.lineTo(px + 320, py - 10); tail.close()
+        cc.drawPath(tail, skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+    S.silo(c, jet, rim=AMBER, rim_a=0.4, tint=INK2)
+    for wx in p.get("on_wing", []):                                   # evacuees standing on the wing
+        S._mini(c, px + wx * 260, py - 70, 0.52, color=(40, 44, 60), rim=(120, 150, 200))
+    _actor(c, t, u, p.get("actor"))
+
+
 @E.scene("underwater")
 def underwater(c, t, u, p):
     S.sky(c, [(0.0, (10, 40, 56)), (0.5, (6, 26, 40)), (1.0, (2, 10, 18))])
@@ -346,6 +372,54 @@ def plane_air(c, t, u, p):
     px = p.get("px", 0.5); py = p.get("py", 760)
     S.airplane(c, px * W if px <= 2 else px, py, p.get("ps", 0.62), bank=p.get("bank", -8), u=u, broken=p.get("broken", 0.0))
     _actor(c, t, u, p.get("actor"))
+
+
+# ============================================================ animals
+@E.scene("beast")
+def beast(c, t, u, p):
+    """A dangerous animal menacing the lit human. kind 'bear' (bulky) or 'cat' (lean); rear in [0,1] rises on
+    the hind legs; give `to` (and optional `from`) as W-fractions to charge toward the figure, else `bx`."""
+    kind = p.get("kind", "bear")
+    E.stage(c, p.get("sky", "JUNG" if kind == "cat" else "DUSK"), ground_y=p.get("ground", 1400),
+            ground_col=p.get("gcol", INK), t=t)
+    if p.get("rays"): S.rays(c, W * 0.6, -120, (180, 220, 150), 0.14, t)
+    _actor(c, t, u, p.get("actor"))                                    # the human (drawn behind)
+    gy = p.get("ground", 1400)
+    bx = lerp(p.get("from", 1.05) * W, p["to"] * W, eout(seg(u, 0.2, p.get("span", 2.0)))) if "to" in p else p.get("bx", 0.68) * W
+    s = p.get("bscale", 1.0); rear = p.get("rear", 0.0); face = p.get("bface", -1)
+    gait = 10 * math.sin(t * 7) * (1 - rear)
+    def body(cc):
+        cc.save(); cc.translate(bx, gy - 20); cc.scale(s * face, s); cc.rotate(-26 * rear)
+        bw, bh = (150, 92) if kind == "bear" else (150, 60)
+        cc.drawOval(skia.Rect.MakeLTRB(-bw, -bh - 150, bw * 0.35, -150 + bh), skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+        cc.drawOval(skia.Rect.MakeLTRB(-bw - 70, -150 - bh - 40, -bw + 40, -150 + 30),                  # shoulders / hump
+                    skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+        hx, hy = -bw - 40, -150 - (bh if kind == "bear" else bh + 10)                                   # head
+        cc.drawOval(skia.Rect.MakeLTRB(hx - 70, hy - 54, hx + 30, hy + 46), skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+        cc.drawRect(skia.Rect.MakeLTRB(hx - 96, hy - 14, hx - 56, hy + 30), skia.Paint(Color=col(S.N.WHITE)))  # snout
+        for ex in ((hx - 50, -28), (hx - 14, -22)) if not kind == "bear" else ((hx - 44, -40), (hx - 8, -40)):  # ears
+            cc.drawOval(skia.Rect.MakeLTRB(ex[0] - 18, hy + ex[1] - 18, ex[0] + 18, hy + ex[1] + 18), skia.Paint(Color=col(S.N.WHITE)))
+        legw = 40 if kind == "bear" else 28                                                            # four bent legs
+        lp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=legw,
+                        StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join, Color=col(S.N.WHITE))
+        for i, lx in enumerate((-bw - 10, -bw + 44, bw * 0.02, bw * 0.16)):
+            top = -150 + bh - 24
+            if rear and i < 2:                                                                          # raised forepaws
+                lg = skia.Path(); lg.moveTo(lx, top); lg.lineTo(lx - 54, top - 70); cc.drawPath(lg, lp); continue
+            drop = (150 if i % 2 else 172) + (gait if i % 2 else -gait); sw = 22 * (-1 if i % 2 else 1)
+            lg = skia.Path(); lg.moveTo(lx, top); lg.lineTo(lx + sw, top + drop * 0.55)                 # upper
+            lg.lineTo(lx + sw * 0.2, top + drop); cc.drawPath(lg, lp)                                   # lower + paw
+        if kind == "cat":                                                                               # tail
+            tp = skia.Path(); tp.moveTo(bw * 0.3, -150); tp.quadTo(bw * 0.9, -150 - 90 + 30 * math.sin(t * 4), bw * 1.1, -150 + 40)
+            cc.drawPath(tp, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=26, StrokeCap=skia.Paint.kRound_Cap, Color=col(S.N.WHITE)))
+        cc.restore()
+    S.silo(c, body, rim=p.get("brim", (235, 120, 90)), rim_a=0.5, tint=(8, 7, 10))
+    S.glow(c, bx - (bw := 150) * face - 20 * face, gy - 170 - (p.get("rear", 0) * 120), 20, (240, 90, 70), 0.5 + 0.3 * rear)  # eye-shine
+    if p.get("fire"):                                                                                   # a campfire to scare it off
+        fx, fy = p["fire"][0] * W, gy - 10
+        S.glow(c, fx, fy - 40, 150 + 30 * math.sin(t * 9), (255, 160, 70), 0.6)
+        for i in range(8):
+            S.blob(c, fx + 20 * math.sin(t * 6 + i), fy - 30 - (i * 10 + t * 120) % 90, 10, 16, (255, 180, 90), 0.6, add=True)
 
 
 # ============================================================ plain fallbacks

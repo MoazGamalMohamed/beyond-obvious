@@ -114,9 +114,10 @@ def count_grid(c, u, total, survived, label=None, name=None, lit_color=GOLD):
     drop, the survivor(s) stay lit; a counter ticks up to N then collapses to `survived`."""
     cols = 12
     rows = max(1, math.ceil(total / cols))
-    gw, gh = 760, min(940, rows * 120)
-    x0, y0 = CX - gw / 2, 560
-    survivor = total // 2
+    gw, gh = 760, min(760, rows * 120)
+    x0, y0 = CX - gw / 2, 540
+    survivor = (total - survived) // 2                                 # centre the surviving band (so all-survived = all lit)
+    msz = 1.0 if total <= 60 else max(0.55, 60.0 / total)              # shrink icons for big crowds
     for i in range(total):
         cx = x0 + (i % cols) * (gw / (cols - 1))
         cy = y0 + (i // cols) * (gh / max(1, rows - 1))
@@ -124,15 +125,15 @@ def count_grid(c, u, total, survived, label=None, name=None, lit_color=GOLD):
         is_surv = (i >= survivor) and (i < survivor + survived)
         if is_surv:
             lit = smooth(seg(u, 2.4, 3.4))
-            S.glow(c, cx, cy - 10, 60 + 20 * lit, lit_color, 0.5 * lit * appear)
+            S.glow(c, cx, cy - 10, (60 + 20 * lit) * msz, lit_color, 0.5 * lit * appear)
             S._mini(c, cx, cy, appear, color=lerp3(PAPER, lit_color, lit), rim=lit_color)
         else:
             fall = smooth(seg(u, 2.2 + i * 0.004, 3.1 + i * 0.004))
             S._mini(c, cx, cy + 24 * fall, appear * (1 - 0.86 * fall), color=(70, 74, 92), rim=(90, 96, 120))
     n = int(lerp(0, total, eout(seg(u, 0.2, 1.6)))) if u < 2.2 else survived
     S.N.text(c, ar_num(n), CX, 360, 150, lit_color if u > 2.4 else PAPER, seg(u, 0.1, 0.5), wt="Black")
-    if name and u > 3.2:
-        S.N.text(c, name, CX, 1480, 64, lit_color, smooth(seg(u, 3.2, 3.9)), wt="ExtraBold", maxw=W * 0.8)
+    if name and u > 3.2 and rows <= 6:
+        S.N.text(c, name, CX, 1380, 64, lit_color, smooth(seg(u, 3.2, 3.9)), wt="ExtraBold", maxw=W * 0.8)
     elif label:
         S.tag(c, label, u, 1.9)
 
