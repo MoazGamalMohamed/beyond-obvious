@@ -2,37 +2,9 @@
 """FS-T027 — ستانيسلاف بيتروف: the Soviet duty officer who, on 26 Sep 1983, judged a missile-attack alert to be a
 false alarm and did not report it up the chain, averting a possible nuclear exchange. Verified. Custom war-room
 scene + stand_look. `python st_t027.py sheet OUT.png`."""
-import math
-import skia
 import story_engine as E
-import story_scenes  # noqa: F401
-from story_engine import S, W, H, CX, GOLD, INK2, col, seg, smooth
-
-
-@E.scene("warroom")
-def warroom(c, t, u, p):
-    """A dark early-warning control room: a wide wall screen with a sweep line, console desks, and (on alert)
-    pulsing red warning panels. `alert` in [0,1] floods the room red; `blips` adds launch marks on the screen."""
-    S.sky(c, [(0.0, (12, 14, 22)), (1.0, (4, 5, 10))])
-    al = p.get("alert", 0.0); pulse = 0.5 + 0.5 * math.sin(t * 6)
-    sx0, sx1, sy0, sy1 = W * 0.14, W * 0.86, 360, 820                  # wall screen
-    S.soft_rect(c, sx0, sy0, sx1, sy1, (26, 40, 62), 0.9)
-    S.soft_rect(c, sx0, sy0, sx1, sy1, (90, 130, 190), 0.16, blur=18)
-    c.drawRect(skia.Rect.MakeLTRB(sx0, sy0, sx1, sy1), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style,
-               StrokeWidth=4, Color=col((120, 160, 210), 0.5)))
-    sweep = (u * 0.18) % 1.0                                           # radar sweep line
-    c.drawLine(sx0 + sweep * (sx1 - sx0), sy0, sx0 + sweep * (sx1 - sx0), sy1,
-               skia.Paint(AntiAlias=True, StrokeWidth=3, Color=col((140, 200, 160), 0.4)))
-    for bx, by in p.get("blips", []):                                 # red launch marks
-        S.glow(c, sx0 + bx * (sx1 - sx0), sy0 + by * (sy1 - sy0), 40, (240, 80, 70), 0.7 * (0.5 + 0.5 * pulse))
-    for gx in (0.2, 0.5, 0.8) if al > 0.01 else []:                   # red alarm strips
-        S.soft_rect(c, gx * W - 90, 880, gx * W + 90, 912, (230, 60, 56), (0.3 + 0.5 * pulse) * al, blur=10)
-    S.soft_rect(c, 0, 0, W, H, (180, 30, 26), 0.12 * al * pulse)       # red room flood
-    S.soft_rect(c, 0, 1200, W, 1320, (20, 26, 40), 0.95)              # console desk
-    S.glow(c, CX, 1230, 120, (90, 150, 210), 0.3)                     # console light
-    a = p.get("actor") or {"pose": "stand", "x": 0.5, "y": 1360, "s": 0.54, "rim": "COLD"}
-    story_scenes._actor(c, t, u, a)
-
+import story_scenes  # noqa: F401  (registers the warroom scene via the shared library)
+from story_engine import CX
 
 SPEC = {
     "pre": "FS-T027", "title": "Stanislav Petrov — 1983", "sub": "قصة حقيقية — حصلت فعلاً", "low_beat": "F",

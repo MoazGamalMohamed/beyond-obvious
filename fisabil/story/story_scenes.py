@@ -514,3 +514,27 @@ def volcano(c, t, u, p):
         pf = eout(seg(u, 0.2, 2.2))                                                                             # pyroclastic sweep down the slope
         S.soft_rect(c, cx - 520, lerp(560, H, pf) - 80, cx + 560, lerp(560, H, pf) + 80, (90, 40, 30), 0.5 * erupt, blur=24)
     _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("warroom")
+def warroom(c, t, u, p):
+    """A dark early-warning / command control room: a wide wall screen with a radar sweep, console desks, and (on
+    alert) pulsing red warning strips. `alert` in [0,1] floods the room red; `blips` adds launch marks."""
+    S.sky(c, [(0.0, (12, 14, 22)), (1.0, (4, 5, 10))])
+    al = p.get("alert", 0.0); pulse = 0.5 + 0.5 * math.sin(t * 6)
+    sx0, sx1, sy0, sy1 = W * 0.14, W * 0.86, 360, 820                  # wall screen
+    S.soft_rect(c, sx0, sy0, sx1, sy1, (26, 40, 62), 0.9)
+    S.soft_rect(c, sx0, sy0, sx1, sy1, (90, 130, 190), 0.16, blur=18)
+    c.drawRect(skia.Rect.MakeLTRB(sx0, sy0, sx1, sy1), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style,
+               StrokeWidth=4, Color=col((120, 160, 210), 0.5)))
+    sweep = (u * 0.18) % 1.0                                           # radar sweep line
+    c.drawLine(sx0 + sweep * (sx1 - sx0), sy0, sx0 + sweep * (sx1 - sx0), sy1,
+               skia.Paint(AntiAlias=True, StrokeWidth=3, Color=col((140, 200, 160), 0.4)))
+    for bx, by in p.get("blips", []):                                 # red launch marks
+        S.glow(c, sx0 + bx * (sx1 - sx0), sy0 + by * (sy1 - sy0), 40, (240, 80, 70), 0.7 * (0.5 + 0.5 * pulse))
+    for gx in (0.2, 0.5, 0.8) if al > 0.01 else []:                   # red alarm strips
+        S.soft_rect(c, gx * W - 90, 880, gx * W + 90, 912, (230, 60, 56), (0.3 + 0.5 * pulse) * al, blur=10)
+    S.soft_rect(c, 0, 0, W, H, (180, 30, 26), 0.12 * al * pulse)       # red room flood
+    S.soft_rect(c, 0, 1200, W, 1320, (20, 26, 40), 0.95)              # console desk
+    S.glow(c, CX, 1230, 120, (90, 150, 210), 0.3)                     # console light
+    _actor(c, t, u, p.get("actor") or {"pose": "stand", "x": 0.5, "y": 1360, "s": 0.54, "rim": "COLD"})
