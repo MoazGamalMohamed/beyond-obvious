@@ -1,0 +1,65 @@
+name: Fi Sabil - Physics of Danger daily shorts (picture + music, parallel)
+
+# Renders the listed daily shorts (fisabil/cine/shorts/sNN_*.py) in parallel, one job each, with SCRIPT TIMING ("render -"), so the pictures,
+# captions and score are ready before the voice packages exist. Edit fisabil/cine/neon_shorts_run.txt to re-run.
+# Each film is its own job and its own artifact: pod-short-<name> (mp4 + a frame sheet).
+on:
+  push:
+    branches: ["claude/project-thread-1tvy7r"]
+    paths: ["fisabil/cine/neon_shorts_run.txt", ".github/workflows/neon_shorts.yml"]
+  workflow_dispatch:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      films: ${{ steps.p.outputs.films }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/cine/neon_shorts_run.txt
+          sparse-checkout-cone-mode: false
+      - id: p
+        # first line "films: s40_rip s41_shisha" lists the short files to render (fisabil/cine/shorts/<name>.py)
+        run: |
+          L=$(grep -m1 '^films:' fisabil/cine/neon_shorts_run.txt | cut -d: -f2 || true)
+          [ -z "$L" ] && { echo "no films line"; exit 1; }
+          echo "films=$(printf '%s\n' $L | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        film: ${{ fromJson(needs.plan.outputs.films) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/cine
+            fisabil/assets/fonts
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: System deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libegl1 libgl1
+      - name: Python deps
+        run: |
+          pip install --quiet skia-python numpy pillow
+          python -c "from PIL import features; print('raqm:', features.check('raqm'))"
+      - name: Render ${{ matrix.film }}
+        working-directory: fisabil/cine/shorts
+        run: |
+          python ${{ matrix.film }}.py sheet - ../../../${{ matrix.film }}_sheet.png
+          python ${{ matrix.film }}.py render - ../../../${{ matrix.film }}_picture.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 ../../../${{ matrix.film }}_picture.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pod-short-${{ matrix.film }}
+          path: |
+            ${{ matrix.film }}_picture.mp4
+            ${{ matrix.film }}_sheet.png
+          if-no-files-found: error
+          retention-days: 14
