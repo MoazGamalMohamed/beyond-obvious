@@ -119,10 +119,10 @@ def sea_raft(c, t, u, p):
         c.drawPath(tri, skia.Paint(AntiAlias=True, Color=col((4, 9, 14), 0.98)))
         c.drawPath(tri, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4,   # wet edge
                    Color=col((150, 195, 225), 0.5), ImageFilter=skia.ImageFilters.Blur(3, 3)))
-    a = p.get("actor")
-    if a:
+    acts = p.get("actors") or ([p["actor"]] if p.get("actor") else [])
+    for a in acts:
         a = dict(a); a.setdefault("y", ry - 6); a.setdefault("x", p.get("raft_x", 0.5))
-    _actor(c, t, u, a)
+        _actor(c, t, u, a)
 
 
 @E.scene("water_plane")
@@ -435,5 +435,8 @@ def walk_land(c, t, u, p):
 def stand_look(c, t, u, p):
     E.stage(c, p.get("sky", "DUSK"), ground_y=p.get("ground", 1380), ground_col=p.get("gcol", INK), t=t)
     if p.get("rays"): S.rays(c, W * 0.68, -120, p.get("ray_c", GOLD), 0.14, t)
-    a = p.get("actor") or {"pose": "stand", "x": 0.5, "y": p.get("ground", 1380) - 30, "s": 0.6}
-    _actor(c, t, u, a)
+    gy = p.get("ground", 1380) - 30
+    acts = p.get("actors") or [p.get("actor") or {"pose": "stand", "x": 0.5, "s": 0.6}]
+    for a in acts:
+        a = dict(a); a.setdefault("y", gy); a.setdefault("pose", "stand")
+        _actor(c, t, u, a)
