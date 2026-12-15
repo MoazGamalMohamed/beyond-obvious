@@ -241,7 +241,7 @@ SEGMENTS = [
     ]),
     dict(key="paint", set="day", music="Carefree", n=9, chapter="9. Paint the town red",
          saying="'PAINT THE TOWN RED' COMES FROM A LORD WHO PAINTED A TOWN", verdict="MOSTLY_MYTH",
-         board="'Paint the town red' came from a lord's 1837 spree", beats=[
+         board="'Paint the town red': an 1837 spree", beats=[
         A("in", 0.8),
         K("And saying number nine. Paint the town red comes from a lord who really painted a town red. True, or myth?",
           "sly", act="card", pad=0.1),

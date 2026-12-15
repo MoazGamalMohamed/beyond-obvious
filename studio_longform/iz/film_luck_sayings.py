@@ -115,7 +115,7 @@ SEGMENTS = [
     ]),
     dict(key="knock", set="forest", music="Wallpaper", n=3, chapter="3. Knock on wood",
          saying="'KNOCK ON WOOD' COMES FROM WAKING TREE SPIRITS", verdict="MOSTLY_MYTH",
-         board="'Knock on wood' comes from waking tree spirits", beats=[
+         board="'Knock on wood' comes from tree spirits", beats=[
         A("in", 0.8),
         K("Saying number three. Knock on wood comes from knocking on trees to wake up helpful spirits. True, or myth?",
           "sly", act="card", pad=0.1),
