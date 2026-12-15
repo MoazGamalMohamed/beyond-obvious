@@ -1,0 +1,38 @@
+{
+ "started": 1797373728.0588574,
+ "cfg": {
+  "speaker": "E",
+  "out": "round7e",
+  "asr_run": 49574072017,
+  "train": true,
+  "evals": [
+   "r7a",
+   "r7b"
+  ],
+  "maxmin": 30,
+  "cap_lect": 1.0,
+  "cap_egy": 1.5,
+  "lr": 2e-05,
+  "steps_a": 300,
+  "steps_b": 600,
+  "k": 4,
+  "_comment": "Dec 15 22:2xZ: Mariam round 7 in the resumable workflow (takes saved for moaz's before/after sample; she stays female: every take passes the voice lock). From mergedM3, gentle lr."
+ },
+ "found_h": {
+  "lectures": 0.9,
+  "egy": 3.24
+ },
+ "used_h": {
+  "lectures": 0.9,
+  "egy": 1.5
+ },
+ "tok_min": 26.0,
+ "speaker": "E",
+ "train_min": 58.7,
+ "train_tail": [
+  "Training: 100%|██████████| 600/600 [58:13<00:00,  5.13s/it, loss=3.4706, lr=0.00e+00]",
+  "Training: 100%|██████████| 600/600 [58:13<00:00,  5.13s/it, loss=3.4706, lr=0.00e+00]",
+  "Training: 100%|██████████| 600/600 [58:37<00:00,  5.86s/it, loss=3.4706, lr=0.00e+00]"
+ ],
+ "ended": 1797378963.7292619
+}
