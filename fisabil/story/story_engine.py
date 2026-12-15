@@ -145,6 +145,24 @@ def _sc_count(c, t, u, p):
     count_grid(c, u, p["total"], p.get("survived", 1), p.get("label"), p.get("name"), p.get("lit", GOLD))
 
 
+@scene("bignum")
+def _sc_bignum(c, t, u, p):
+    """A huge count that is too large to place one icon each (e.g. 669 / 2500 / 2.4M saved): a big gold number
+    over a symbolic crowd of lit figures. `num` = pre-formatted string, `label` = caption under the crowd."""
+    stage(c, "VOID")
+    S.glow(c, CX, CY + 60, 560, (46, 42, 60), 0.5)
+    rise = smooth(seg(u, 1.3, 2.4))
+    cols, rws = 16, 4
+    for i in range(cols * rws):                                        # symbolic crowd of the saved
+        gx = CX + ((i % cols) - (cols - 1) / 2) * 60
+        gy = 980 + (i // cols) * 86
+        ap = seg(u, 0.2 + (i % cols) * 0.02, 0.8 + (i % cols) * 0.02)
+        S._mini(c, gx, gy, ap * 0.72, color=lerp3(PAPER, p.get("lit", GOLD), rise), rim=p.get("lit", GOLD))
+    S.N.text(c, p["num"], CX, 500, 200, p.get("lit", GOLD), smooth(seg(u, 0.2, 0.8)), wt="Black")
+    if p.get("label"):
+        S.N.text(c, p["label"], CX, 1440, 54, PAPER, smooth(seg(u, 1.6, 2.3)), wt="ExtraBold", maxw=W * 0.84)
+
+
 @scene("endcard")
 def _sc_endcard(c, t, u, p):
     stage(c, "VOID")
