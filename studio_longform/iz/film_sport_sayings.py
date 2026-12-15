@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Idiom Zoo long-form (Wed Mar 3 2027) - "Was Anyone Really 'Saved by the Bell'? Sport Sayings Put to the Test"
+"""Idiom Zoo long-form (Wed Mar 3 2027) - "Why Is a Marathon 42 km? Sport Sayings Put to the Test"
 (1920x1080, 30 fps). Bruno has a headband, a whistle and big plans to be Champion Bruno; Kiki tests nine sayings
 from sport while he trains for everything at once. It ends with Bruno hanging up his headband.
 (Dec 15: "throw in the towel" swapped for "jump the gun", because an IZ daily short covers the towel on Mar 7.)
@@ -10,9 +10,10 @@ Facts used (kept conservative; checked Dec 2026):
  1 "Jump the gun" comes from running races: starting before the starter's pistol, a false start; in print from the
    early 1900s (Merriam-Webster; Phrase Finder). World Athletics counts a push-off less than 0.100 s after the gun,
    measured by sensors in the blocks, as a false start.                                                         -> TRUE
- 2 "Saved by the bell" came from coffins with bells for people buried alive: "safety coffins" with bells were patented
-   in the 1800s, but there is no record of anyone saved by one; the phrase is boxing slang from the late 1800s, for a
-   fighter rescued by the bell that ends the round (Merriam-Webster; Snopes).                                -> MYTH
+ 2 "On the ropes" comes from boxing: a beaten boxer is driven back against the ring ropes; figurative "close to
+   defeat" from the 1920s (Merriam-Webster). Early prize fights (Broughton's rules, 1743) used a circle/"ring" of
+   spectators; the London Prize Ring rules (1838) set a 24-foot square ring with ropes.                       -> TRUE
+   (Dec 15: replaces "saved by the bell", already tested in the Dec 30 phrase-origins film.)
  3 "Hat trick" comes from cricket: in 1858 H. H. Stephenson took three wickets with three balls, and fans collected
    money to buy him a hat (ICC; Merriam-Webster).                                                              -> TRUE
  4 The marathon is 42 km because that's how far the messenger ran from Marathon to Athens: the legend's road is about
@@ -89,25 +90,26 @@ SEGMENTS = [
           idiom=("jump the gun", "act too soon")),
         A("out", 0.9),
     ]),
-    dict(key="bell", set="town", music="Investigations", n=2, chapter="2. Saved by the bell",
-         saying="'SAVED BY THE BELL' CAME FROM COFFINS WITH BELLS", verdict="MYTH", beats=[
+    dict(key="bell", set="town", music="Investigations", n=2, chapter="2. On the ropes",
+         saying="'ON THE ROPES' COMES FROM BOXING", verdict="TRUE", board="'On the ropes' comes from boxing", beats=[
         A("in", 0.8),
-        K("Saying number two. Saved by the bell came from coffins with bells, for people buried by mistake. True, or myth?",
-          "sly", act="card", pad=0.1),
+        K("Saying number two. On the ropes comes from boxing. True, or myth?", "sly", act="card", pad=0.1),
         A("guess", GUESS),
-        B("True! That's a very spooky bell. I'm glad I'm not ringing it.", "shock", act="ring", pad=0.2),
-        K("People really did worry about this. In the eighteen hundreds, inventors even patented coffins with bells.",
-          "wise", act="patent", chip="BELL COFFINS: REAL PATENTS"),
-        K("But nobody has found a single record of anyone being saved by one.", "wise",
-          act="norecord", chip="NOBODY SAVED"),
-        K("The saying comes from boxing. A fighter who's in trouble can be saved when the bell rings to end the round.",
-          "happy", act="round", chip="BOXING: THE END-OF-ROUND BELL"),
-        K("It was boxing slang by the late eighteen hundreds, and the coffin story was added much later.", "sly",
-          chip="THE COFFIN TALE CAME LATER"),
-        B("Phew. I prefer the boxing bell.", "happy", act="relief", pad=0.2),
-        K("Myth!", "happy", act="stamp", verdict="MYTH", pad=0.9),
-        K("So if you're saved by the bell, you're rescued at the very last moment.", "wise", act="idiom",
-          idiom=("saved by the bell", "rescued at the last moment")),
+        B("Myth! Ropes are for skipping. I skip every morning. Nearly.", "excited", act="ring", pad=0.2),
+        K("A boxing ring has ropes all the way round it, so the fighters can't tumble out.", "wise",
+          act="patent", chip="ROPES ALL ROUND THE RING"),
+        K("A boxer who's losing gets pushed back and back, until they're leaning on the ropes, with nowhere left to go.",
+          "sly", act="norecord", chip="BACK ON THE ROPES"),
+        K("About a hundred years ago, people started saying on the ropes about anyone close to losing, in the ring or out of it.",
+          "wise", chip="NOW: CLOSE TO LOSING"),
+        K("And here's a twist. A boxing ring is square. In the seventeen hundreds, fighters fought inside a circle on the ground, with a ring of people watching.",
+          "happy", act="round", chip="A SQUARE 'RING'"),
+        K("Ropes and a square came in eighteen thirty eight. The name ring just stayed.", "sly",
+          chip="1838: SQUARE, WITH ROPES"),
+        B("Then I'll stay right in the middle. Far away from those ropes.", "happy", act="relief", pad=0.2),
+        K("True!", "happy", act="stamp", verdict="TRUE", pad=0.9),
+        K("So if someone is on the ropes, they're in big trouble and close to losing.", "wise", act="idiom",
+          idiom=("on the ropes", "close to losing")),
         A("out", 0.9),
     ]),
     dict(key="hattrick", set="meadow", music="Monkeys_Spinning_Monkeys", n=3, chapter="3. Hat trick",
@@ -279,8 +281,8 @@ CUES = {
     "montage": [("whoosh", 0.73 * i, 0.35) for i in range(6)], "title": [("ding", 0.1, None)],
     "guess": [("tick", float(i), None) for i in range(3)] + [("ding", 3.0, None)], "stamp": [("stamp", 0.0, 0.6)],
     "hop": [("boing", 0.1, 0.5)], "start": [("bump", 0.4, None)], "early": [("whoosh", 0.3, 0.35)],
-    "print": [("ding", 0.3, None)], "blocks": [("tick", 0.3 + 0.4 * i, None) for i in range(3)], "wait": [("sparkle", 0.2, 0.5)], "ring": [("bell", 0.2, None)], "patent": [("ding", 0.3, None)],
-    "norecord": [("dundun", 0.0, None)], "round": [("bell", 0.4, None)], "relief": [("sparkle", 0.2, 0.5)],
+    "print": [("ding", 0.3, None)], "blocks": [("tick", 0.3 + 0.4 * i, None) for i in range(3)], "wait": [("sparkle", 0.2, 0.5)], "ring": [("boing", 0.2, 0.5)], "patent": [("ding", 0.3, None)],
+    "norecord": [("whoosh", 0.2, 0.35)], "round": [("ding", 0.4, None)], "relief": [("sparkle", 0.2, 0.5)],
     "magic": [("sparkle", 0.3, 0.6)], "wicket": [("tock", 0.6, None)], "three": [("tock", 0.3 + 0.5 * i, None) for i in range(3)],
     "newhat": [("boing", 0.3, 0.5)], "jog": [("tick2", 0.2 + 0.3 * i, None) for i in range(4)],
     "london": [("ding", 0.3, None)], "bow": [("sparkle", 0.2, 0.5)], "tossin": [("whoosh", 0.3, 0.35)],
@@ -563,10 +565,9 @@ def _w_bell(c, s):
     t = s.t; T = s.T
     rg, rl = B_(s, "ring"), B_(s, "relief")
     bob = dog_bob(s, mouth(s, "bruno"))
-    shake = 6 * math.sin(T * 40) if rg["t0"] <= t < rg["t1"] else 0
-    bruno(c, s, BX + shake, look=(-1, 0), pose="both_up" if rg["t0"] <= t < rg["t1"] else None)
-    if t >= rl["t0"]:
-        bell(c, BX + 170, GY - 260 + bob, 0.7 * pop(s, "relief"), swing=0.25 * math.sin(T * 9))
+    shake = 0
+    hopp = 40 * abs(math.sin(T * 7)) if rg["t0"] <= t < rg["t1"] else 0
+    bruno(c, s, BX, look=(-1, 0), pose="both_up" if rg["t0"] <= t < rg["t1"] else None, jump=hopp)
     band_on(c, s, bob, BX + shake)
     kiki(c, s, KX, look=(1, 0))
 
@@ -576,23 +577,34 @@ def bell_overlay(c, s):
     if not (pt["t0"] <= t < rd["t1"] + 2.6): return
     a = win(s, "patent", "round", e1=2.6)
     x0, y0, w, h = 1180, 250, 660, 440
-    panel(c, x0, y0, w, h, a, tag="WHERE THE BELL REALLY RANG")
+    panel(c, x0, y0, w, h, a, tag="IN THE BOXING RING")
     if t < rd["t0"]:
         q = ease(prog(t, pt["t0"] + 0.2, pt["t0"] + 0.8))
-        coffin_bell(c, x0 + 220, y0 + 390, 1.0, a=a * q, swing=0.2 * math.sin(T * 5))
-        label(c, "1800s PATENTS", x0 + 500, y0 + 170, 36, a=a * q)
-        if t >= nr["t0"]:
-            q2 = ease(prog(t, nr["t0"] + 0.2, nr["t0"] + 0.8))
-            label(c, "SAVED:", x0 + 500, y0 + 250, 36, a=a * q2)
-            label(c, "NOBODY", x0 + 500, y0 + 310, 56, a=a * q2, col=RED)
-    else:
-        q = ease(prog(t, rd["t0"] + 0.2, rd["t0"] + 0.8))
         c.save(); rrect(c, x0, y0, w, h, 30); c.clip()
-        ring_ropes(c, x0 + 60, x0 + w - 60, y0 + 400, a * q)
+        ring_ropes(c, x0 + 60, x0 + w - 60, y0 + 380, a * q)
         c.restore()
-        bell(c, x0 + 470, y0 + 190, 1.1, a=a * q, swing=0.3 * math.sin(T * 9))
-        label(c, "DING!", x0 + 470, y0 + 330, 52, a=a * q, col=RED)
-        label(c, "END OF THE ROUND", x0 + 200, y0 + 190, 32, a=a * q)
+        if t < nr["t0"]:
+            label(c, "ROPES ALL ROUND", x0 + w / 2, y0 + 130, 40, a=a * q)
+        else:
+            q2 = ease(prog(t, nr["t0"] + 0.2, nr["t0"] + 1.0))
+            gx = x0 + w / 2 + 120 * q2                       # a pair of gloves pushed back to the ropes
+            for dy in (0, 70):
+                c.arc(gx + 140, y0 + 250 + dy, 34, 0, 2 * math.pi); c.set_source_rgba(*RED, a); c.fill_preserve()
+                c.set_source_rgba(*INK, a); c.set_line_width(4); c.stroke()
+            arrow(c, x0 + 120, y0 + 285, gx + 80, y0 + 285, a=a * q2)
+            label(c, "PUSHED BACK", x0 + 220, y0 + 150, 40, a=a * q2, col=RED)
+    else:
+        q = ease(prog(t, rd["t0"] + 0.2, rd["t0"] + 1.0))
+        cx, cy = x0 + 200, y0 + 260
+        c.arc(cx, cy, 110, 0, 2 * math.pi); c.set_source_rgba(*INK, a * q); c.set_line_width(6); c.stroke()
+        label(c, "1700s: A CIRCLE", cx, y0 + 420, 30, a=a * q)
+        q2 = ease(prog(t, rd["t0"] + 1.4, rd["t0"] + 2.2))
+        sx = x0 + 480
+        rrect(c, sx - 110, cy - 110, 220, 220, 8); c.set_source_rgba(*RED, a * q2); c.set_line_width(6); c.stroke()
+        for k in range(3):
+            c.move_to(sx - 110, cy - 70 + 50 * k); c.line_to(sx + 110, cy - 70 + 50 * k)
+            c.set_source_rgba(0.95, 0.95, 0.95, a * q2); c.set_line_width(4); c.stroke()
+        label(c, "1838: A SQUARE", sx, y0 + 420, 30, a=a * q2, col=RED)
 
 # ---------- 3 hat trick (meadow)
 def w_hattrick(c, s):
@@ -931,7 +943,7 @@ def no_filter(surf, c, s):
 
 # ================================================================== thumbnail
 def thumbnail(env):
-    """Bruno in a headband behind boxing-ring ropes, a giant ringing bell: SAVED BY THE BELL?!"""
+    """Bruno in a headband with a giant 42 medal: WHY 42 KM?!"""
     T = 1.0
     s = E.make_state(0.5, env)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
@@ -939,14 +951,13 @@ def thumbnail(env):
     for nm in ("sky", "far", "mid", "ground"): E.paint_layer(c, "room", nm, camx, zoom)
     c.save(); E.char_xform(c, camx, zoom)
     bx = 1200
-    ring_ropes(c, bx - 420, bx + 520, GY + 10)
     IZ.dog(c, bx, GY, s=1.0, t=T, mood="excited", look=(1, -0.2), pose="both_up")
     headband(c, bx + 6, GY - 330, 0.62)
-    bell(c, bx + 330, GY - 470, 1.3, swing=0.35)
+    medal(c, bx + 420, GY - 360, 2.8, txt="42")
     c.restore()
     E.paint_layer(c, "room", "front", camx, zoom)
-    big_text(c, "SAVED BY", 480, 290, 170, fill=(1, 1, 1), sw=20)
-    big_text(c, "THE BELL?!", 500, 470, 170, fill=GOLD, sw=20)
+    big_text(c, "WHY", 460, 290, 170, fill=(1, 1, 1), sw=20)
+    big_text(c, "42 KM?!", 480, 470, 170, fill=GOLD, sw=20)
     c.save(); c.translate(520, 600); c.rotate(math.radians(-4))
     big_text(c, "9 SPORT SAYINGS TESTED", 0, 0, 60, fill=(1, 0.45, 0.45), sw=10); c.restore()
     surf.write_to_png(os.path.join(E.BUILD, SLUG + "_thumb.png"))
@@ -958,8 +969,8 @@ E.QUIZ = QUIZ
 E.CUES = CUES
 E.sfx = sfx
 E.WORLD = WORLD
-E.MONTAGE = [("SAVED BY THE BELL?", "bell"), ("JUMP THE GUN?", "gun"), ("HAT TRICK?", "hat"),
-             ("WHY 42 KM?", "marathon"), ("LUCKY SOCKS?", "charm"), ("HANDS DOWN?", "hands")]
+E.MONTAGE = [("WHY 42 KM?", "marathon"), ("JUMP THE GUN?", "gun"), ("HAT TRICK?", "hat"),
+             ("ON THE ROPES?", "bell"), ("LUCKY SOCKS?", "charm"), ("HANDS DOWN?", "hands")]
 E.MONTAGE_ART = montage_sport
 E.TITLE_SUB = "Sport sayings put to the test"
 E.BOARD_END = "last"
@@ -974,19 +985,19 @@ E.QA_ACTS = ("open", "band", "whistle", "montage", "title", "card", "guess", "ho
              "pant", "hard", "easy", "catch", "burst", "trousers", "rules", "line", "foul", "safe", "board_fill",
              "decide", "toss", "end")
 E.TEXTS = dict(
-    title="Was Anyone Really \"Saved by the Bell\"? Sport Sayings Put to the Test 🥊",
-    hook=("Was anyone really saved by the bell? Where does jump the gun come from? Why is a marathon 42 kilometres? "
+    title="Why Is a Marathon 42 km? Sport Sayings Put to the Test 🏅",
+    hook=("Why is a marathon 42 kilometres? Where does jump the gun come from? What does on the ropes have to do with boxing? "
           "Kiki and Champion Bruno put nine sayings from sport to the test, and learn what each one really means. "
           "Guess along and keep score: how many will you get right?"),
-    facts=("Every fact is checked: false starts and jumping the gun (Merriam-Webster; World Athletics), bell coffins and the "
-           "boxing bell (Snopes; Merriam-Webster), H. H. Stephenson's hat trick in 1858 (ICC), the 1908 London marathon "
+    facts=("Every fact is checked: false starts and jumping the gun (Merriam-Webster; World Athletics), on the ropes and the "
+           "London Prize Ring rules of 1838 (Merriam-Webster), H. H. Stephenson's hat trick in 1858 (ICC), the 1908 London marathon "
            "and the 42.195 km standard of 1921 (World Athletics), throwing your hat in the ring and Theodore Roosevelt in "
            "1912, the 'lucky ball' golf study (Damisch et al. 2010) and the bigger repeat that found no effect "
            "(Calin-Jageman & Caldwell 2014), jockeys winning hands down, the second wind (Britannica), and boxing's rule "
            "against punches below the belt."),
     hashtags="#IdiomZoo #idioms #learnenglish #mythbusting #funfacts #sport",
     tags=["idiom zoo", "sport sayings", "idioms", "english idioms", "learn english", "jump the gun",
-          "saved by the bell", "hat trick", "marathon distance", "throw your hat in the ring", "lucky charm",
+          "on the ropes", "hat trick", "marathon distance", "throw your hat in the ring", "lucky charm",
           "win hands down", "second wind", "below the belt", "myth busting", "sports facts"])
 
 if __name__ == "__main__":
