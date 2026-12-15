@@ -219,8 +219,10 @@ def encode(frames_iter, wav, out_mp4, w=W, h=H, fps=FPS):
     # the runner's ffmpeg version. Old path: ffmpeg loudnorm silently fell back to its
     # DYNAMIC mode (gain riding + limiter) whenever linear gain would clip; ffmpeg 8 then
     # overshot to +0.8 dBTP (render 48190040019, Dec 9 2026).
+    # lowpass: the 24 kHz mix has hard content at 11-12 kHz that the AAC encoder turned into
+    # single-sample overshoots past full scale (bo_coin, run 49445013153); nothing useful lives up there.
     mwav = master(wav)
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", mwav, "-af", "aresample=48000",
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", mwav, "-af", "aresample=48000,lowpass=f=11000:p=2",
            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
            "-shortest", "-movflags", "+faststart", out_mp4]
     subprocess.run(cmd, check=True)
