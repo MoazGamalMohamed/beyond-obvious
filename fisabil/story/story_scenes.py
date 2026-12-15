@@ -1,0 +1,293 @@
+# -*- coding: utf-8 -*-
+"""Shared SCENE LIBRARY for the daily true-story shorts.
+
+Register the environments that recur across the Dec→Mar slate (desert, snow, sea/raft, jungle, cave,
+rubble, crowd, interior, flood, ship, space, lightning, hospital, plain walk/stand) once, so most
+episodes are a pure SPEC — beats + captions + a scene name + params — with little or no custom drawing.
+Each scene reads an optional `actor` dict from its beat params to place the lit silhouette figure, so the
+same environment serves many stories just by moving the character and swapping the sky.
+
+    import story_engine as E
+    import story_scenes            # registers the library into E.SCENES
+"""
+import math
+import numpy as np
+import skia
+import story_engine as E
+from story_engine import S, W, H, CX, CY, col, seg, smooth, eout, ein, lerp, GOLD, AMBER, PAPER, CYANW, INK, INK2
+
+RIMS = {"AMBER": AMBER, "GOLD": GOLD, "CYANW": CYANW, "RED": (235, 120, 90), "COLD": (150, 200, 235), "PAPER": PAPER}
+
+
+def _actor(c, t, u, a):
+    """Place the figure described by a beat's `actor` dict (x is a fraction of W, or absolute if >2)."""
+    if not a:
+        return
+    rim = a.get("rim", AMBER); rim = RIMS.get(rim, rim) if isinstance(rim, str) else rim
+    if "walk_in" in a:
+        x = lerp(a["walk_in"][0] * W, a["walk_in"][1] * W, eout(seg(u, 0, a.get("span", 4.0))))
+    else:
+        x = a.get("x", 0.5); x = x * W if x <= 2 else x
+    kw = {k: a[k] for k in ("cadence", "arms_up", "fear", "reach", "head") if k in a}
+    E.actor(c, a.get("pose", "stand"), (x, a.get("y", 1340)), a.get("s", 0.6), t,
+            facing=a.get("facing", 1), rim=rim, rim_a=a.get("rim_a", 0.5), **kw)
+
+
+# ============================================================ land / weather
+@E.scene("desert")
+def desert(c, t, u, p):
+    E.stage(c, p.get("sky", "DUSK"), t=t)
+    sun = p.get("sun", (W * 0.7, 420))
+    S.glow(c, sun[0], sun[1], 360, (255, 190, 120), 0.5); S.glow(c, sun[0], sun[1], 150, (255, 230, 180), 0.8)
+    ridges = [(1180, (54, 40, 54), 0.0036, 70), (1320, (30, 22, 34), 0.0026, 58), (1500, (14, 10, 18), 0.0019, 48)]
+    for base, clr, freq, amp in ridges:                                 # smooth rolling dunes (two sines)
+        path = skia.Path(); path.moveTo(-40, H)
+        for x in range(-40, W + 60, 24):
+            path.lineTo(x, base + amp * math.sin(x * freq + base) + amp * 0.4 * math.sin(x * freq * 2.3 + base))
+        path.lineTo(W + 40, H); path.close()
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color=col(clr, 0.98)))
+    S.soft_rect(c, 0, 1120, W, 1240, (120, 90, 70), 0.12, blur=60)       # heat haze
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("sandstorm")
+def sandstorm(c, t, u, p):
+    E.stage(c, "STORM", t=t)
+    S.soft_rect(c, 0, 0, W, H, (120, 92, 64), 0.5)                       # ochre veil
+    S.glow(c, W * 0.5, 520, 300, (210, 170, 120), 0.3)
+    r = np.random.RandomState(4)
+    for i in range(80):                                                 # driving sand streaks
+        y = (r.uniform(0, H) + t * 900) % H
+        x = (r.uniform(0, W) + t * 1300) % (W + 400) - 200
+        S.blob(c, x, y, 70, 3, (200, 170, 130), 0.25, blur=4, add=True)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("snow")
+def snow(c, t, u, p):
+    E.stage(c, p.get("sky", "STORM"), t=t)
+    S.glow(c, W * 0.5, 300, 420, (150, 180, 220), 0.18)
+    peaks = [(980, (60, 72, 104), 320), (1180, (34, 44, 70), 220), (1420, (16, 22, 40), 150)]
+    for base, clr, amp in peaks:                                        # jagged snow ridges
+        path = skia.Path(); path.moveTo(-40, H); x = -40
+        r = np.random.RandomState(int(base))
+        while x < W + 60:
+            path.lineTo(x, base - amp * abs(math.sin(x * 0.004 + base)) * r.uniform(0.6, 1.0)); x += 120
+        path.lineTo(W + 40, H); path.close()
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color=col(clr, 0.98)))
+        S.soft_rect(c, 0, base - 10, W, base + 6, (200, 220, 245), 0.18, blur=10)   # snow rim
+    r = np.random.RandomState(9)                                        # falling snow
+    for i in range(70):
+        x = (r.uniform(0, W) + 30 * math.sin(t + i)) % W; y = (r.uniform(0, H) + t * 140 * r.uniform(0.5, 1.4)) % H
+        S.blob(c, x, y, r.uniform(2, 4), r.uniform(2, 4), (235, 242, 255), 0.6, add=True)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("lightning_storm")
+def lightning_storm(c, t, u, p):
+    E.stage(c, "STORM", ground_y=p.get("ground", 1420), ground_col=INK, t=t)
+    S.clouds_layer(c, t, 0, (16, 18, 30), 0.95, [(420, 2.4, 8, 5, 31), (760, 3.0, 12, 5, 41)])
+    if (u * 2) % p.get("period", 2.6) < 0.12:
+        S.flash(c, 0.3, CYANW)
+        S.lightning(c, W * p.get("bx", 0.3), 60, W * p.get("bx", 0.3) + 90, p.get("ground", 1420) - 120,
+                    1.0, seed=int(u * 5) + 1)
+    _actor(c, t, u, p.get("actor"))
+
+
+# ============================================================ water
+@E.scene("sea_raft")
+def sea_raft(c, t, u, p):
+    E.stage(c, p.get("sky", "STORM"), t=t)
+    S.glow(c, W * 0.5, 480, 260, p.get("glow", (120, 130, 170)), 0.22)
+    for k, (yb, clr, amp, sp) in enumerate([(1180, (18, 34, 44), 26, 0.5), (1360, (10, 22, 30), 40, 0.8),
+                                            (1560, (5, 12, 18), 60, 1.1)]):   # ocean swells
+        path = skia.Path(); path.moveTo(-40, H)
+        for x in range(-40, W + 60, 36):
+            path.lineTo(x, yb + amp * math.sin(x * 0.006 + t * sp + k))
+        path.lineTo(W + 40, H); path.close()
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color=col(clr, 0.97)))
+    rx = p.get("raft_x", 0.5) * W; ry = 1340 + 24 * math.sin(t * 0.8)
+    def draw(cc):                                                       # small raft
+        cc.drawPath(skia.Path().addRoundRect(skia.Rect.MakeLTRB(rx - 140, ry, rx + 140, ry + 34), 16, 16) or skia.Path(),
+                    skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+    S.silo(c, draw, rim=AMBER, rim_a=0.4, tint=INK2)
+    for fin in p.get("fins", []):                                      # optional shark fins
+        fx = ((fin + t * 0.04) % 1.0) * W
+        tri = skia.Path(); tri.moveTo(fx, 1430); tri.lineTo(fx + 34, 1470); tri.lineTo(fx - 10, 1470); tri.close()
+        c.drawPath(tri, skia.Paint(AntiAlias=True, Color=col((6, 14, 20))))
+    a = p.get("actor")
+    if a:
+        a = dict(a); a.setdefault("y", ry - 6); a.setdefault("x", p.get("raft_x", 0.5))
+    _actor(c, t, u, a)
+
+
+@E.scene("underwater")
+def underwater(c, t, u, p):
+    S.sky(c, [(0.0, (10, 40, 56)), (0.5, (6, 26, 40)), (1.0, (2, 10, 18))])
+    for tx, ta in p.get("torches", [(0.5, 0.5)]):                      # cold light cones from above
+        S.glow(c, tx * W, 120, 420, (150, 210, 235), 0.2 * ta)
+    r = np.random.RandomState(3)                                       # rising bubbles
+    for i in range(26):
+        x = (r.uniform(0, W) + 20 * math.sin(t + i)) % W; y = (H - (t * 90 * r.uniform(0.5, 1.5) + i * 70) % H)
+        S.blob(c, x, y, r.uniform(3, 8), r.uniform(3, 8), (180, 220, 240), 0.3, add=True)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("flood")
+def flood(c, t, u, p):
+    E.stage(c, p.get("sky", "DUSK"), ground_y=1480, ground_col=(16, 14, 12), t=t)
+    for x in (W * 0.16, W * 0.84):                                     # street buildings
+        S.soft_rect(c, x - 120, 1480 - 520, x + 120, 1480, (10, 11, 17), 0.96)
+    wx = lerp(-300, W * 0.62, eout(seg(u, 0.3, p.get("hit", 2.8))))     # a wall of fluid sweeps in from the left
+    fluid = p.get("fluid", (60, 36, 16)); crest = 760
+    wave = skia.Path(); wave.moveTo(-60, H); wave.lineTo(-60, 820)
+    xs = list(range(-60, int(wx), 30))
+    for x in xs:                                                         # receding body behind the front
+        wave.lineTo(x, 820 - 60 * math.sin(x * 0.01 + t * 2))
+    wave.lineTo(wx, crest)                                               # the leading crest
+    wave.quadTo(wx + 120, crest + 40, wx + 60, 1040)                     # curling lip plunging to the street
+    wave.lineTo(wx + 30, H); wave.close()
+    c.drawPath(wave, skia.Paint(AntiAlias=True, Color=col(fluid, 0.97)))
+    c.drawPath(wave, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=7,   # sticky crest rim
+               Color=col(E.lerp3(fluid, (200, 150, 90), 0.6), 0.55), ImageFilter=skia.ImageFilters.Blur(5, 5)))
+    for i in range(5):                                                  # tumbling debris on the front
+        dy = crest + 60 + (i * 70 + t * 160) % 320
+        S.blob(c, wx - 20 + 26 * math.sin(t * 2 + i), dy, 16, 11, E.lerp3(fluid, (0, 0, 0), 0.3), 0.9)
+    _actor(c, t, u, p.get("actor"))
+
+
+# ============================================================ places
+@E.scene("jungle")
+def jungle(c, t, u, p):
+    E.stage(c, "JUNG", t=t)
+    S.mist(c, t, 720, (56, 108, 78), 0.2)
+    S.rays(c, W * 0.6, -120, (195, 238, 150), 0.18, t)
+    S.forest_trees(c, t, pan=p.get("pan", 0.0) * t,
+                   rows=[(10, 110, 1250, 26, (18, 46, 36), 0.4 if p.get("pan") else 0.0, 31),
+                         (5, 170, 1280, 58, (9, 24, 20), 0.85 if p.get("pan") else 0.0, 32)])
+    S.soft_rect(c, 0, 1300, W, H, (6, 14, 11), 0.97)
+    S.ferns(c, t, 1372, n=6, color=(5, 15, 11), seed=3)
+    S.fireflies(c, t, 14, (255, 212, 120), 680, 1250, seed=4)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("cave")
+def cave(c, t, u, p):
+    S.sky(c, [(0.0, (8, 10, 16)), (1.0, (3, 4, 8))])
+    rock = skia.Path(); rock.moveTo(0, 0); rock.lineTo(W, 0)           # jagged ceiling
+    r = np.random.RandomState(6); x = W
+    while x > 0:
+        rock.lineTo(x, r.uniform(140, 360)); x -= 120
+    rock.lineTo(0, 0); rock.close()
+    c.drawPath(rock, skia.Paint(AntiAlias=True, Color=col((5, 6, 10))))
+    S.soft_rect(c, 0, 1360, W, H, (4, 5, 9), 0.98)                     # cave floor / water
+    S.glow(c, p.get("lamp", 0.5) * W, 1200, 260, (255, 220, 150), 0.4)  # head-lamp pool
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("rubble")
+def rubble(c, t, u, p):
+    E.stage(c, "STORM", t=t)
+    S.soft_rect(c, 0, 0, W, H, (40, 34, 30), 0.35)                     # dust
+    r = np.random.RandomState(7)
+    for i in range(10):                                               # tilted slabs
+        x = r.uniform(0, W); y = r.uniform(700, 1500); w = r.uniform(180, 420); h = r.uniform(40, 120)
+        c.save(); c.translate(x, y); c.rotate(r.uniform(-25, 25))
+        c.drawRect(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, h / 2), skia.Paint(AntiAlias=True, Color=col((9, 10, 14), 0.97)))
+        c.restore()
+    S.glow(c, p.get("beam", 0.5) * W, 480, 300, (200, 220, 255), 0.22 * seg(u, 1.5, 3.0))  # rescue light from above
+    S.motes(c, t, 40, (150, 140, 130), 0.3, speed=18, seed=9)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("crowd")
+def crowd(c, t, u, p):
+    E.stage(c, p.get("sky", "DUSK"), ground_y=1440, ground_col=(12, 12, 18), t=t)
+    for x in (W * 0.12, W * 0.3, W * 0.7, W * 0.88):                   # town-square facades
+        hh = 360 + (hash(int(x)) % 180)
+        S.soft_rect(c, x - 90, 1440 - hh, x + 90, 1440, (10, 11, 17), 0.96)
+        S.soft_rect(c, x - 40, 1440 - hh + 60, x - 10, 1440 - hh + 110, GOLD, 0.3)   # lit window
+    r = np.random.RandomState(p.get("seed", 2))                       # many small figures
+    jig = p.get("jig", 0.0)
+    for i in range(p.get("n", 18)):
+        bx = 120 + (i % 9) * (W - 240) / 8; by = 1380 - (i // 9) * 70
+        off = jig * 30 * math.sin(t * 6 + i)
+        S._mini(c, bx + off, by + abs(off) * 0.4, 0.8, color=(60, 64, 82), rim=(84, 90, 112))
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("interior")
+def interior(c, t, u, p):
+    E.stage(c, "VOID", ground_y=p.get("floor", 1440), ground_col=INK2, t=t)
+    wx = p.get("win", 0.76)
+    S.soft_rect(c, wx * W - 180, 520, wx * W + 180, 1040, (40, 52, 80), 0.6)
+    S.soft_rect(c, wx * W - 180, 520, wx * W + 180, 1040, (120, 150, 200), 0.22, blur=20)
+    for g in p.get("glows", []):                                      # e.g. a monitor / lamp
+        S.glow(c, g[0] * W, g[1], g[2], g[3] if len(g) > 3 else GOLD, 0.5)
+    for a in p.get("actors", []):
+        _actor(c, t, u, a)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("hospital")
+def hospital(c, t, u, p):
+    E.stage(c, "VOID", ground_y=1480, ground_col=INK2, t=t)
+    bx, by = CX, 1240
+    def bed(cc):                                                      # a bed silhouette
+        cc.drawRect(skia.Rect.MakeLTRB(bx - 260, by, bx + 260, by + 40), skia.Paint(Color=col(S.N.WHITE)))
+        cc.drawRect(skia.Rect.MakeLTRB(bx - 260, by - 160, bx - 240, by + 120), skia.Paint(Color=col(S.N.WHITE)))
+    S.silo(c, bed, rim=(150, 200, 235), rim_a=0.4, tint=INK2)
+    S.rig.figure  # (figure lying is drawn by actor with pose 'curl' low on the bed)
+    beep = 0.4 + 0.4 * (math.sin(t * 3) > 0.9)                        # monitor blip
+    S.glow(c, bx + 300, 980, 70, (120, 240, 160), 0.4 * beep)
+    a = p.get("actor") or {"pose": "curl", "x": 0.5, "y": by - 10, "s": 0.7, "rim": "COLD"}
+    _actor(c, t, u, a)
+
+
+@E.scene("ship_deck")
+def ship_deck(c, t, u, p):
+    E.stage(c, p.get("sky", "STORM"), t=t)
+    for k, (yb, clr, amp, sp) in enumerate([(1360, (10, 22, 30), 40, 0.8), (1560, (5, 12, 18), 60, 1.1)]):
+        path = skia.Path(); path.moveTo(-40, H)
+        for x in range(-40, W + 60, 36): path.lineTo(x, yb + amp * math.sin(x * 0.006 + t * sp + k))
+        path.lineTo(W + 40, H); path.close()
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color=col(clr, 0.97)))
+    sx = p.get("ship_x", 0.5) * W; tilt = p.get("tilt", 8) * math.sin(t * 0.6)
+    def hull(cc):
+        cc.save(); cc.translate(sx, 1300); cc.rotate(tilt)
+        hp = skia.Path(); hp.moveTo(-320, 0); hp.lineTo(320, 0); hp.lineTo(260, 90); hp.lineTo(-260, 90); hp.close()
+        cc.drawPath(hp, skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+        cc.drawRect(skia.Rect.MakeLTRB(-40, -260, 40, 0), skia.Paint(Color=col(S.N.WHITE)))   # mast
+        cc.restore()
+    S.silo(c, hull, rim=AMBER, rim_a=0.4, tint=INK2)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("space")
+def space(c, t, u, p):
+    S.sky(c, [(0.0, (4, 5, 12)), (1.0, (1, 1, 4))])
+    r = np.random.RandomState(1)
+    for i in range(120):
+        S.blob(c, r.uniform(0, W), r.uniform(0, H), r.uniform(1, 2.6), r.uniform(1, 2.6), (235, 240, 255), r.uniform(0.3, 0.9), add=True)
+    ex, ey, er = p.get("earth", (0.5, 1.7, 0.9))                       # Earth limb
+    S.glow(c, ex * W, ey * H, er * W, (60, 110, 180), 0.5)
+    S.blob(c, ex * W, ey * H, er * W * 0.8, er * W * 0.8, (30, 70, 130), 0.9)
+    S.soft_rect(c, 0, int(ey * H - er * W * 0.8) - 20, W, int(ey * H - er * W * 0.8) + 30, (150, 200, 255), 0.3, blur=30)
+    _actor(c, t, u, p.get("actor"))
+
+
+# ============================================================ plain fallbacks
+@E.scene("walk_land")
+def walk_land(c, t, u, p):
+    E.stage(c, p.get("sky", "DUSK"), ground_y=p.get("ground", 1380), ground_col=p.get("gcol", INK), t=t)
+    if p.get("rays"): S.rays(c, W * 0.7, -120, GOLD, 0.14, t)
+    a = p.get("actor") or {"pose": "walk", "walk_in": [0.25, 0.55], "y": p.get("ground", 1380) - 30, "s": 0.58}
+    _actor(c, t, u, a)
+
+
+@E.scene("stand_look")
+def stand_look(c, t, u, p):
+    E.stage(c, p.get("sky", "DUSK"), ground_y=p.get("ground", 1380), ground_col=p.get("gcol", INK), t=t)
+    if p.get("rays"): S.rays(c, W * 0.68, -120, p.get("ray_c", GOLD), 0.14, t)
+    a = p.get("actor") or {"pose": "stand", "x": 0.5, "y": p.get("ground", 1380) - 30, "s": 0.6}
+    _actor(c, t, u, a)
