@@ -458,8 +458,8 @@ CAP_D  = "يوليانه، ١٧ سنة، متربطة في كرسيها — وق
 CAP_E  = "صحيت لوحدها في نص الغابة... كتفها مكسور"
 CAP_E2 = "افتكرت كلام أبوها: امشي جنب المية، هتوصلك للناس"
 CAP_F  = "مشيت جنب المية أيام — أكلها خلص وجروحها اتعفنت"
-CAP_G  = "بعد ١١ يوم... لقت كوخ خشب، تم انقاذها"
-CAP_H  = "من ٩٢ راكب... عاشت واحدة بس... هي"
+CAP_G  = "بعد ١١ يوم... لقت كوخ خشب، وأصحاب الكوخ انقذوها"
+CAP_H  = "من ٩٢ راكب... عاشت واحدة بس... كانت هي"
 
 # Line-driven timeline (used when a voice package is loaded): one caption + one beat per spoken line.
 CAPS      = [CAP_A, CAP_B, CAP_C, CAP_D, CAP_E, CAP_E2, CAP_F, CAP_G, CAP_H, None]  # None=endcard draws itself
