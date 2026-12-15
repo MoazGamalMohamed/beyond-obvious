@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Idiom Zoo long-form (Wed Mar 3 2027) - "Why Do Boxers 'Throw In the Towel'? Sport Sayings Put to the Test"
+"""Idiom Zoo long-form (Wed Mar 3 2027) - "Was Anyone Really 'Saved by the Bell'? Sport Sayings Put to the Test"
 (1920x1080, 30 fps). Bruno has a headband, a whistle and big plans to be Champion Bruno; Kiki tests nine sayings
-from sport while he trains for everything at once. It ends with Bruno throwing in a real towel.
+from sport while he trains for everything at once. It ends with Bruno hanging up his headband.
+(Dec 15: "throw in the towel" swapped for "jump the gun", because an IZ daily short covers the towel on Mar 7.)
 
 Same engine and look as the other Idiom Zoo films (film_animal_sayings.py); shared props from film_body_sayings.py.
 
 Facts used (kept conservative; checked Dec 2026):
- 1 "Throw in the towel" comes from boxing: a boxer's corner throws a towel into the ring to stop the fight; the older
-   form was "throw up the sponge" (1860s), the towel version from the early 1900s (Merriam-Webster; Phrase Finder). -> TRUE
+ 1 "Jump the gun" comes from running races: starting before the starter's pistol, a false start; in print from the
+   early 1900s (Merriam-Webster; Phrase Finder). World Athletics counts a push-off less than 0.100 s after the gun,
+   measured by sensors in the blocks, as a false start.                                                         -> TRUE
  2 "Saved by the bell" came from coffins with bells for people buried alive: "safety coffins" with bells were patented
    in the 1800s, but there is no record of anyone saved by one; the phrase is boxing slang from the late 1800s, for a
    fighter rescued by the bell that ends the round (Merriam-Webster; Snopes).                                -> MYTH
@@ -67,25 +69,24 @@ SEGMENTS = [
         K("Some are true. Some are total myths. Guess along, and keep score!", "happy", pad=0.2),
         A("title", 2.9),
     ]),
-    dict(key="towel", set="room", music="Life_of_Riley", n=1, chapter="1. Throw in the towel",
-         saying="'THROW IN THE TOWEL' COMES FROM BOXING", verdict="TRUE", beats=[
+    dict(key="gun", set="room", music="Life_of_Riley", n=1, chapter="1. Jump the gun",
+         saying="'JUMP THE GUN' COMES FROM RUNNING RACES", verdict="TRUE", beats=[
         A("in", 0.8),
-        K("Saying number one. Throw in the towel comes from boxing. True, or myth?", "sly", act="card", pad=0.1),
+        K("Saying number one. Jump the gun comes from running races. True, or myth?", "sly", act="card", pad=0.1),
         A("guess", GUESS),
-        B("Myth! It comes from bath time. When I'm done, I throw my towel on the floor.", "happy", act="bath", pad=0.2),
-        K("Every boxer has helpers in their corner of the ring, called seconds. They carry water, a sponge, and a towel.",
-          "wise", act="corner", chip="THE BOXER'S CORNER"),
-        K("If their boxer is getting badly hurt, the corner can stop the fight. They throw the towel into the ring.",
-          "wise", act="throw", chip="TOWEL IN = FIGHT OVER"),
-        K("Long ago they threw up the sponge instead. The towel took over about a hundred years ago.", "happy",
-          act="sponge", chip="FIRST IT WAS A SPONGE"),
-        K("It's a way of saying: we give up, before anyone gets hurt any more.", "wise", chip="WE GIVE UP"),
-        K("Today the referee usually makes the final call. But everyone still knows what a flying towel means.", "sly",
-          chip="A FLYING TOWEL = STOP"),
-        B("I'll keep my towel, just in case.", "happy", act="keep", pad=0.2),
+        B("Myth! It comes from my garden. I jump over the hose all the time.", "happy", act="hop", pad=0.2),
+        K("A running race starts with a loud bang from the starter's pistol. Every runner has to wait for that sound.",
+          "wise", act="start", chip="WAIT FOR THE BANG"),
+        K("A runner who leaves before the bang has jumped the gun. That's called a false start.",
+          "wise", act="early", chip="TOO EARLY = FALSE START"),
+        K("The saying comes from those races. It shows up in print about a hundred years ago.", "happy",
+          act="print", chip="IN PRINT: EARLY 1900s"),
+        K("Today, top sprinters stand on blocks with sensors. If you push off less than a tenth of a second after the bang, "
+          "it counts as a false start, because nobody can react that fast.", "sly", act="blocks", chip="FASTER THAN 0.1 S = TOO EARLY"),
+        B("So if I go before the bang, I'm not fast. I'm just early.", "happy", act="wait", pad=0.2),
         K("True!", "happy", act="stamp", verdict="TRUE", pad=0.9),
-        K("So when someone throws in the towel, they give up.", "wise", act="idiom",
-          idiom=("throw in the towel", "give up")),
+        K("So when someone jumps the gun, they do something too soon.", "wise", act="idiom",
+          idiom=("jump the gun", "act too soon")),
         A("out", 0.9),
     ]),
     dict(key="bell", set="town", music="Investigations", n=2, chapter="2. Saved by the bell",
@@ -267,7 +268,7 @@ SEGMENTS = [
         A("last", 0.6),
         B("Kiki, I've trained all day, I've tried every sport, and I've decided something.", "happy", act="decide"),
         K("That you're a champion?", "happy", pad=0.1),
-        B("That I'm throwing in the towel. Literally. Catch!", "excited", act="toss", pad=0.3),
+        B("That I'm hanging up my headband. Champions need a nap. Catch!", "excited", act="toss", pad=0.3),
         A("end", 3.6),
     ]),
 ]
@@ -277,8 +278,8 @@ CUES = {
     "open": [("chirp", 0.3, None)], "band": [("boing", 0.1, 0.5)], "whistle": [("whistle", 0.2, None)],
     "montage": [("whoosh", 0.73 * i, 0.35) for i in range(6)], "title": [("ding", 0.1, None)],
     "guess": [("tick", float(i), None) for i in range(3)] + [("ding", 3.0, None)], "stamp": [("stamp", 0.0, 0.6)],
-    "bath": [("swish", 0.2, None)], "throw": [("whoosh", 0.3, 0.35)], "sponge": [("plop", 0.3, None)],
-    "keep": [("sparkle", 0.2, 0.5)], "ring": [("bell", 0.2, None)], "patent": [("ding", 0.3, None)],
+    "hop": [("boing", 0.1, 0.5)], "start": [("bump", 0.4, None)], "early": [("whoosh", 0.3, 0.35)],
+    "print": [("ding", 0.3, None)], "blocks": [("tick", 0.3 + 0.4 * i, None) for i in range(3)], "wait": [("sparkle", 0.2, 0.5)], "ring": [("bell", 0.2, None)], "patent": [("ding", 0.3, None)],
     "norecord": [("dundun", 0.0, None)], "round": [("bell", 0.4, None)], "relief": [("sparkle", 0.2, 0.5)],
     "magic": [("sparkle", 0.3, 0.6)], "wicket": [("tock", 0.6, None)], "three": [("tock", 0.3 + 0.5 * i, None) for i in range(3)],
     "newhat": [("boing", 0.3, 0.5)], "jog": [("tick2", 0.2 + 0.3 * i, None) for i in range(4)],
@@ -480,9 +481,8 @@ def _w_intro(c, s):
     kiki(c, s, KX, look=(1, 0))
 
 def montage_sport(c, who, T):
-    if who == "towel":
-        ring_ropes(c, W / 2 - 420, W / 2 + 420, 900)
-        towel(c, W / 2, 620 + 40 * math.sin(T * 3), 1.8, ang=0.3 * math.sin(T * 2), flutter=math.sin(T * 6))
+    if who == "gun":
+        _bang(c, W / 2, 700, 230 + 20 * math.sin(T * 6), 1.0)
     elif who == "bell":
         bell(c, W / 2, 700, 2.6, swing=0.3 * math.sin(T * 8))
     elif who == "hat":
@@ -495,52 +495,64 @@ def montage_sport(c, who, T):
     else:
         horse_rider(c, W / 2 - 60, 960, 1.6, T=T)
 
-# ---------- 1 throw in the towel (room)
-def w_towel(c, s):
+# ---------- 1 jump the gun (room)
+def w_gun(c, s):
     camx, zoom = cam_base(s, 0, 1.0)
-    return camx, zoom, lambda: _w_towel(c, s)
+    return camx, zoom, lambda: _w_gun(c, s)
 
-def _w_towel(c, s):
-    t = s.t; T = s.T
-    bt, kp = B_(s, "bath"), B_(s, "keep")
+def _w_gun(c, s):
+    t = s.t
+    hp, ea = B_(s, "hop"), B_(s, "early")
     bob = dog_bob(s, mouth(s, "bruno"))
-    bruno(c, s, BX, look=(-1, 0), pose="present" if bt["t0"] <= t < bt["t1"] + 0.6 or t >= kp["t0"] else None)
-    if bt["t0"] <= t < kp["t0"]:                           # bath-time towel flops to the floor
-        q = ease(prog(t, bt["t0"] + 0.6, bt["t0"] + 1.3))
-        towel(c, BX + 150 + 60 * q, lerp(GY - 230 + bob, GY - 20, q), 0.7, ang=1.2 * q)
-    if t >= kp["t0"]:
-        towel(c, BX + 120, GY - 230 + bob, 0.7 * pop(s, "keep"), ang=-0.2)
-    band_on(c, s, bob)
+    dash = 0.0
+    if ea["t0"] <= t < ea["t1"]:                            # Bruno dashes off early, then sheepishly walks back
+        q = prog(t, ea["t0"] + 0.2, ea["t1"])
+        dash = 140 * math.sin(math.pi * q)
+    bruno(c, s, BX + dash, look=(1, 0) if dash > 5 else (-1, 0), jump=bounce(s, "hop", h=90, d=0.6),
+          pose="present" if hp["t0"] <= t < hp["t1"] + 0.6 else None)
+    band_on(c, s, bob, BX + dash)
     kiki(c, s, KX, look=(1, 0))
 
-def towel_overlay(c, s):
-    t = s.t; T = s.T
-    co, th, sp = B_(s, "corner"), B_(s, "throw"), B_(s, "sponge")
-    if not (co["t0"] <= t < sp["t1"] + 2.0): return
-    a = win(s, "corner", "sponge", e1=2.0)
-    x0, y0, w, h = 1180, 250, 660, 440
-    panel(c, x0, y0, w, h, a, tag="THE BOXER'S CORNER")
-    c.save(); rrect(c, x0, y0, w, h, 30); c.clip()
-    ring_ropes(c, x0 + 60, x0 + w - 60, y0 + 380, a)
+def _bang(c, x, y, r, a):
+    c.save(); c.translate(x, y); c.new_path()
+    for k in range(24):
+        rr = r if k % 2 == 0 else r * 0.62; ang = k * math.pi / 12
+        (c.move_to if k == 0 else c.line_to)(rr * math.cos(ang), rr * math.sin(ang))
+    c.close_path(); c.set_source_rgba(*GOLD, a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
     c.restore()
-    if t < th["t0"]:
-        q = ease(prog(t, co["t0"] + 0.3, co["t0"] + 0.9))
-        towel(c, x0 + 120, y0 + 200, 0.6, a=a * q); sponge(c, x0 + 240, y0 + 210, 0.7, a=a * q)
-        label(c, "TOWEL", x0 + 120, y0 + 300, 30, a=a * q); label(c, "SPONGE", x0 + 240, y0 + 300, 30, a=a * q)
+    label(c, "BANG!", x, y + 16, 46, a=a, col=RED)
+
+def gun_overlay(c, s):
+    t = s.t
+    st, ea, pr, bl = B_(s, "start"), B_(s, "early"), B_(s, "print"), B_(s, "blocks")
+    if not (st["t0"] <= t < bl["t1"] + 1.5): return
+    a = win(s, "start", "blocks", e1=1.5)
+    x0, y0, w, h = 1180, 250, 660, 440
+    panel(c, x0, y0, w, h, a, tag="THE START OF A RACE")
+    lx = x0 + 250                                             # the start line
+    c.set_source_rgba(*INK, a); c.rectangle(lx - 4, y0 + 90, 8, 300); c.fill()
+    lanes = [y0 + 150, y0 + 240, y0 + 330]
+    if t < pr["t0"]:
+        q = ease(prog(t, st["t0"] + 0.3, st["t0"] + 0.9))
+        for k, ly in enumerate(lanes):
+            ahead = 0.0
+            if t >= ea["t0"] and k == 1:
+                ahead = 160 * ease(prog(t, ea["t0"] + 0.2, ea["t0"] + 1.0))
+            c.arc(lx - 50 + ahead, ly, 26, 0, 2 * math.pi); c.set_source_rgba(*(RED if (k == 1 and ahead > 0) else IZ.TEAL), a * q); c.fill()
+        if t < ea["t0"]:
+            _bang(c, x0 + 520, y0 + 170, 90 * ease(prog(t, st["t0"] + 1.6, st["t0"] + 2.0)), a)
+        else:
+            q2 = ease(prog(t, ea["t0"] + 1.0, ea["t0"] + 1.4))
+            label(c, "FALSE START", x0 + 480, y0 + 120, 44, a=a * q2, col=RED)
+            label(c, "NO BANG YET", x0 + 480, y0 + 170, 28, a=a * q2)
+    elif t < bl["t0"]:
+        q = ease(prog(t, pr["t0"] + 0.2, pr["t0"] + 0.8))
+        label(c, "EARLY 1900s", x0 + w / 2, y0 + 230, 80, a=a * q, col=GOLD)
+        label(c, "'JUMP THE GUN' IN PRINT", x0 + w / 2, y0 + 300, 34, a=a * q)
     else:
-        q = ease(prog(t, th["t0"] + 0.2, th["t0"] + 1.4))
-        tx = lerp(x0 + 110, x0 + 430, q); ty = y0 + 230 - 170 * math.sin(math.pi * q)
-        towel(c, tx, ty, 0.6, a=a, ang=4 * q, flutter=math.sin(T * 8))
-        if q >= 1:
-            q2 = ease(prog(t, th["t0"] + 1.4, th["t0"] + 1.9))
-            label(c, "STOP THE FIGHT", x0 + 430, y0 + 120, 44, a=a * q2, col=RED)
-    if t >= sp["t0"]:
-        q = ease(prog(t, sp["t0"] + 0.2, sp["t0"] + 0.8))
-        rrect(c, x0 + 40, y0 + 64, 250, 110, 16); c.set_source_rgba(1, 1, 1, a * q); c.fill_preserve()
-        c.set_source_rgba(*INK, a * q); c.set_line_width(3); c.stroke()
-        sponge(c, x0 + 100, y0 + 120, 0.6, a=a * q)
-        label(c, "1860s", x0 + 210, y0 + 112, 34, a=a * q)
-        label(c, "TOWEL: 1900s", x0 + 210, y0 + 154, 24, a=a * q)
+        q = ease(prog(t, bl["t0"] + 0.2, bl["t0"] + 0.8))
+        label(c, "0.1 S", x0 + w / 2, y0 + 220, 110, a=a * q, col=RED)
+        label(c, "FASTER THAN THIS = FALSE START", x0 + w / 2, y0 + 300, 32, a=a * q)
 
 # ---------- 2 saved by the bell (town)
 def w_bell(c, s):
@@ -883,13 +895,12 @@ def _w_outro(c, s):
     ts = B_(s, "toss")
     bob = dog_bob(s, mouth(s, "bruno"))
     bruno(c, s, BX, look=(-1, 0), pose="up" if ts["t0"] + 0.6 <= t < ts["t1"] + 0.4 else None)
-    if t >= B_(s, "decide")["t0"] and t < ts["t0"] + 0.9:
-        towel(c, BX + 120, GY - 230 + bob, 0.7, ang=-0.2)
-    if t >= ts["t0"] + 0.9:                                   # the towel sails over to Kiki
+    if t >= ts["t0"] + 0.9:                                   # the headband sails over to Kiki
         q = ease(prog(t, ts["t0"] + 0.9, ts["t0"] + 1.9))
-        towel(c, lerp(BX + 120, KX + 20, q), GY - 230 - 260 * math.sin(math.pi * q) + 40 * q, 0.7, ang=-0.2 + 5 * q,
-              flutter=math.sin(T * 8))
-    band_on(c, s, bob)
+        c.save(); c.translate(lerp(BX + 6, KX + 10, q), GY - 330 + bob - 260 * math.sin(math.pi * q) + 60 * q)
+        c.rotate(5 * q); headband(c, 0, 0, 0.62); c.restore()
+    else:
+        band_on(c, s, bob)
     kiki(c, s, KX, look=(1, 0), pose="both_up" if t >= ts["t0"] + 1.6 else None)
 
 def end_card(c, s):
@@ -906,11 +917,11 @@ def end_card(c, s):
     c.move_to(W / 2 - ext.x_advance / 2, 460); c.set_source_rgba(1, 1, 1, fa); show(c, txt)
     sub_text(c, NEXT_TEASE, W / 2, 580, 54, a=ease(prog(s.t, bt["t0"] + 1.0, bt["t0"] + 1.5)), fill=GOLD)
 
-WORLD = {"intro": w_intro, "towel": w_towel, "bell": w_bell, "hattrick": w_hattrick, "marathon": w_marathon,
+WORLD = {"intro": w_intro, "gun": w_gun, "bell": w_bell, "hattrick": w_hattrick, "marathon": w_marathon,
          "hatring": w_hatring, "charm": w_charm, "hands": w_hands, "wind": w_wind, "belt": w_belt, "outro": w_outro}
 
 def sport_overlays(c, s):
-    f = {"towel": towel_overlay, "bell": bell_overlay, "hattrick": hattrick_overlay, "marathon": marathon_overlay,
+    f = {"gun": gun_overlay, "bell": bell_overlay, "hattrick": hattrick_overlay, "marathon": marathon_overlay,
          "hatring": hatring_overlay, "charm": charm_overlay, "hands": hands_overlay, "wind": wind_overlay,
          "belt": belt_overlay}.get(s.seg["key"])
     if f: f(c, s)
@@ -920,7 +931,7 @@ def no_filter(surf, c, s):
 
 # ================================================================== thumbnail
 def thumbnail(env):
-    """Bruno in a headband mid-throw, a towel flying over boxing-ring ropes: THROW IN THE TOWEL?!"""
+    """Bruno in a headband behind boxing-ring ropes, a giant ringing bell: SAVED BY THE BELL?!"""
     T = 1.0
     s = E.make_state(0.5, env)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
@@ -931,11 +942,11 @@ def thumbnail(env):
     ring_ropes(c, bx - 420, bx + 520, GY + 10)
     IZ.dog(c, bx, GY, s=1.0, t=T, mood="excited", look=(1, -0.2), pose="both_up")
     headband(c, bx + 6, GY - 330, 0.62)
-    towel(c, bx + 300, GY - 470, 0.9, ang=0.5, flutter=0.6)
+    bell(c, bx + 330, GY - 470, 1.3, swing=0.35)
     c.restore()
     E.paint_layer(c, "room", "front", camx, zoom)
-    big_text(c, "THROW IN", 480, 290, 170, fill=(1, 1, 1), sw=20)
-    big_text(c, "THE TOWEL?!", 520, 470, 170, fill=GOLD, sw=20)
+    big_text(c, "SAVED BY", 480, 290, 170, fill=(1, 1, 1), sw=20)
+    big_text(c, "THE BELL?!", 500, 470, 170, fill=GOLD, sw=20)
     c.save(); c.translate(520, 600); c.rotate(math.radians(-4))
     big_text(c, "9 SPORT SAYINGS TESTED", 0, 0, 60, fill=(1, 0.45, 0.45), sw=10); c.restore()
     surf.write_to_png(os.path.join(E.BUILD, SLUG + "_thumb.png"))
@@ -947,7 +958,7 @@ E.QUIZ = QUIZ
 E.CUES = CUES
 E.sfx = sfx
 E.WORLD = WORLD
-E.MONTAGE = [("THROW IN THE TOWEL?", "towel"), ("SAVED BY THE BELL?", "bell"), ("HAT TRICK?", "hat"),
+E.MONTAGE = [("SAVED BY THE BELL?", "bell"), ("JUMP THE GUN?", "gun"), ("HAT TRICK?", "hat"),
              ("WHY 42 KM?", "marathon"), ("LUCKY SOCKS?", "charm"), ("HANDS DOWN?", "hands")]
 E.MONTAGE_ART = montage_sport
 E.TITLE_SUB = "Sport sayings put to the test"
@@ -956,25 +967,25 @@ E.EXTRA_OVERLAYS = sport_overlays
 E.FRAME_FILTER = no_filter
 E.end_card = end_card
 E.thumbnail = thumbnail
-E.QA_ACTS = ("open", "band", "whistle", "montage", "title", "card", "guess", "bath", "corner", "throw", "sponge", "keep",
+E.QA_ACTS = ("open", "band", "whistle", "montage", "title", "card", "guess", "hop", "start", "early", "print", "blocks", "wait",
              "stamp", "idiom", "ring", "patent", "norecord", "round", "relief", "magic", "wicket", "three", "newhat",
              "wanthat", "jog", "legend", "varied", "london", "official", "bow", "clutch", "tossin", "tr", "bandin",
              "follow", "sock", "athletes", "study", "repeat", "calm", "sadsock", "handsup", "reins", "drop", "handsdown",
              "pant", "hard", "easy", "catch", "burst", "trousers", "rules", "line", "foul", "safe", "board_fill",
              "decide", "toss", "end")
 E.TEXTS = dict(
-    title="Why Do Boxers \"Throw In the Towel\"? Sport Sayings Put to the Test 🥊",
-    hook=("Why do boxers throw in the towel? Was anyone really saved by the bell? Why is a marathon 42 kilometres? "
+    title="Was Anyone Really \"Saved by the Bell\"? Sport Sayings Put to the Test 🥊",
+    hook=("Was anyone really saved by the bell? Where does jump the gun come from? Why is a marathon 42 kilometres? "
           "Kiki and Champion Bruno put nine sayings from sport to the test, and learn what each one really means. "
           "Guess along and keep score: how many will you get right?"),
-    facts=("Every fact is checked: the boxer's corner, the sponge and the towel (Merriam-Webster), bell coffins and the "
+    facts=("Every fact is checked: false starts and jumping the gun (Merriam-Webster; World Athletics), bell coffins and the "
            "boxing bell (Snopes; Merriam-Webster), H. H. Stephenson's hat trick in 1858 (ICC), the 1908 London marathon "
            "and the 42.195 km standard of 1921 (World Athletics), throwing your hat in the ring and Theodore Roosevelt in "
            "1912, the 'lucky ball' golf study (Damisch et al. 2010) and the bigger repeat that found no effect "
            "(Calin-Jageman & Caldwell 2014), jockeys winning hands down, the second wind (Britannica), and boxing's rule "
            "against punches below the belt."),
     hashtags="#IdiomZoo #idioms #learnenglish #mythbusting #funfacts #sport",
-    tags=["idiom zoo", "sport sayings", "idioms", "english idioms", "learn english", "throw in the towel",
+    tags=["idiom zoo", "sport sayings", "idioms", "english idioms", "learn english", "jump the gun",
           "saved by the bell", "hat trick", "marathon distance", "throw your hat in the ring", "lucky charm",
           "win hands down", "second wind", "below the belt", "myth busting", "sports facts"])
 
