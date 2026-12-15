@@ -43,7 +43,9 @@ MOAZ_VOWEL={"فراخ":("r",("aa","a","ae")),"سبعمية":("s",("u","U","uu"))
 MOAZ_VOWEL2={"فراخ":("f",("i","I")),
              # moaz Dec 14 23:51Z (FS-T001): فيه/فيها kasra on ف (never fee-), وِسط, خِلِص (never khallas), بُكرة
              "فيها":("f",("i","I","ii")),"فيه":("f",("i","I","ii")),"وسط":("w",("i","I")),"خلص":("x",("i","I")),
-             "بكرة":("b",("u","U")),"افتكرت":("k",("a","A","aa","AA"))}   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
+             "بكرة":("b",("u","U")),"افتكرت":("k",("a","A","aa","AA"))}
+MOAZ_VOWEL3={"عاصفة":("S",("i","I","ii","II")),"صحيت":("H",("y","j","J")),"افتكرت":("r",("i","I"))}   # moaz Dec 15 02:19Z
+EXACT_VOWEL={"خلص","فيه","فيها","وسط"}   # whole word only: «بيخلص» (yikhlas) and «تلافيه» are other words   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
@@ -165,8 +167,8 @@ for i in idx:
                 if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","aa","AA"):
                     r["bad"]=list(r["bad"])+[bt]; print("   عضم fatha missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 17:06Z: vowel after a given consonant (phone) of a word: «تخنق» tu-, «تخلطش» -li-
-            for _w,(_c,_v) in list(MOAZ_VOWEL.items())+list(MOAZ_VOWEL2.items()):
-                if bt.endswith(_w) and j<len(_per) and _c in _per[j]:
+            for _w,(_c,_v) in list(MOAZ_VOWEL.items())+list(MOAZ_VOWEL2.items())+list(MOAZ_VOWEL3.items()):
+                if (bt in (_w,"و"+_w) if _w in EXACT_VOWEL else bt.endswith(_w)) and j<len(_per) and _c in _per[j]:
                     _k=_per[j].index(_c)
                     if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
                         r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)

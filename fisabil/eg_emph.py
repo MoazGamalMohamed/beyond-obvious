@@ -25,7 +25,7 @@ WATER = {"مية", "المية", "والمية", "بالمية", "للمية", "
 # words moaz marked heavy with no emphatic letter (Dec 14 23:51Z, FS-T001): الكريسماس heavy meem (strict limit),
 # افتكرت heavy kaf (the backed fatha of -kar-; normal limit)
 HEAVY_HARD = {"الكريسماس", "كريسماس"}
-HEAVY_SOFT = {"افتكرت", "وافتكرت"}
+HEAVY_SOFT = set()   # افتكرت removed Dec 15: moaz wants the kasra on ر (iftakarit); those takes never back the fatha
 # F2 of a heavy word's most backed fatha / F2 of the same voice's plain /a/ must be at or below these.
 # Calibration (Dec 7, all 297 shipped December lines): fatha in real ص/ض/ط/ظ words = 0.64-0.66 x plain (median),
 # every water مَيَّة shipped = 0.89-1.13 (moaz: "light meem"), سانتي 1.02-1.09 and تخسري 1.05 (moaz: needs ص);
