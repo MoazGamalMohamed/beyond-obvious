@@ -1,0 +1,195 @@
+# Fi Sabil (FS) ONLY: voice training round 7 on GitHub CPU runners (Kaggle weekly GPU quota was used up on Dec 15).
+# Same recipe as fs_r7_kernel.py, split in two stages (.github/workflows/fisabil_round7_cpu.yml):
+#   asr   SHARD N AUDIO OUT.jsonl  : faster-whisper (Arabic, VAD, word timestamps) on this shard's files (first MAXMIN
+#                                    minutes of each), cut 3-12 s spans at word gaps, keep only confident pure-Arabic
+#                                    spans with a quiet background. Writes TEXT + times only (no audio).
+#   train AUDIO ASR_DIR PRIV FSDIR : cut the kept spans from the private audio, LoRA on merged860 (r1..r5), checkpoints
+#                                    A/B, evaluate both on the T002 story with the production gate; writes
+#                                    $OUT/r7_summary.json, $OUT/r7_eval_takes.tar.gz, $OUT/r7_adapters.tar.
+import os, sys, json, glob, re, subprocess, tarfile, time, shutil
+import numpy as np
+
+CFG = json.load(open(os.environ.get("R7_CFG", "fisabil/round7.json")))
+AUDIO_EXT = (".opus", ".m4a", ".webm", ".mp3", ".wav")
+AR = re.compile(r"^[ء-ي٠-٩ٮ-ۓ\s،؟.,!?…-]+$")
+SR = 24000
+
+
+def audio_files(root):
+    fs = []
+    for b in ("lectures", "egy"):
+        fs += sorted(p for p in glob.glob(f"{root}/**/{b}/**/*", recursive=True) if p.lower().endswith(AUDIO_EXT))
+    return [f for f in fs if "_UmoLcP5LR4" not in f]
+
+
+def bucket(p):
+    return "lectures" if "/lectures/" in p else "egy"
+
+
+def load(p, sr, maxmin=None):
+    import librosa
+    y, _ = librosa.load(p, sr=sr, mono=True, duration=maxmin * 60 if maxmin else None)
+    return y
+
+
+def snr_db(seg):
+    fr = seg[: len(seg) // 480 * 480].reshape(-1, 480)
+    lv = np.sort(20 * np.log10(np.sqrt((fr * fr).mean(1)) + 1e-9))
+    return float(np.median(lv) - np.mean(lv[: max(1, len(lv) // 10)]))
+
+
+def asr(shard, n, root, out):
+    from faster_whisper import WhisperModel
+    m = WhisperModel(CFG.get("asr_model", "large-v3-turbo"), device="cpu", compute_type="int8", cpu_threads=4)
+    files = audio_files(root)[shard::n]
+    rel = lambda p: p[p.index("/lectures/") + 1:] if "/lectures/" in p else p[p.index("/egy/") + 1:]
+    print("shard", shard, "files", len(files), flush=True)
+    with open(out, "w") as fo:
+        for src in files:
+            t0 = time.time()
+            y16 = load(src, 16000, CFG.get("maxmin", 25))
+            segs, _ = m.transcribe(y16, language="ar", vad_filter=True, vad_parameters={"min_silence_duration_ms": 300},
+                                   word_timestamps=True, condition_on_previous_text=False, beam_size=1)
+            words = [w for s in segs if s.no_speech_prob < 0.4 and s.compression_ratio < 2.4 for w in s.words]
+            kept = 0
+
+            def flush(cur):
+                nonlocal kept
+                if len(cur) < 4:
+                    return
+                a, b = max(0.0, cur[0].start - 0.08), cur[-1].end + 0.12
+                if not 3.0 <= b - a <= 12.0:
+                    return
+                text = " ".join(w.word.strip() for w in cur).strip()
+                pr = [w.probability for w in cur]
+                if not AR.match(text) or min(pr) < 0.45 or float(np.mean(pr)) < 0.80:
+                    return
+                seg = y16[int(a * 16000): int(b * 16000)]
+                s = snr_db(seg)
+                if s < 22 or np.abs(seg).max() > 0.99:
+                    return
+                kept += 1
+                fo.write(json.dumps({"src": rel(src), "t0": round(a, 3), "t1": round(b, 3), "text": text,
+                                     "q": round(float(np.mean(pr)) + s / 200, 4)}, ensure_ascii=False) + "\n")
+            cur = []
+            for w in words:
+                if cur and ((w.start - cur[-1].end >= 0.25 and cur[-1].end - cur[0].start >= 3.0) or w.end - cur[0].start > 12.0):
+                    flush(cur); cur = []
+                cur.append(w)
+            flush(cur); fo.flush()
+            print(f"{rel(src)}: {kept} spans, {time.time() - t0:.0f}s", flush=True)
+
+
+def sh(cmd, **kw):
+    print("+", " ".join(cmd), flush=True)
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def train(root, asr_dir, priv, fsdir):
+    import soundfile as sf
+    OUT = os.environ.get("R7_OUT", "/tmp/r7out"); W = "/tmp/r7"; os.makedirs(OUT, exist_ok=True); os.makedirs(W, exist_ok=True)
+    S = {"started": time.time(), "cfg": CFG}
+    save = lambda: json.dump(S, open(f"{OUT}/r7_summary.json", "w"), ensure_ascii=False, indent=1)
+    by_rel = {}
+    for p in audio_files(root):
+        r = p[p.index("/lectures/") + 1:] if "/lectures/" in p else p[p.index("/egy/") + 1:]
+        by_rel[r] = p
+    rows = [json.loads(l) for f in glob.glob(f"{asr_dir}/**/*.jsonl", recursive=True) for l in open(f) if l.strip()]
+    keep, S["found_h"], S["used_h"] = [], {}, {}
+    for b in ("lectures", "egy"):
+        rb = sorted([r for r in rows if r["src"].startswith(b + "/")], key=lambda r: -r["q"])
+        S["found_h"][b] = round(sum(r["t1"] - r["t0"] for r in rb) / 3600, 2)
+        tot, cap = 0.0, float(CFG.get("cap_lect" if b == "lectures" else "cap_egy", 2)) * 3600
+        for r in rb:
+            if tot >= cap:
+                break
+            keep.append(r); tot += r["t1"] - r["t0"]
+        S["used_h"][b] = round(tot / 3600, 2)
+    print("found", S["found_h"], "used", S["used_h"], flush=True); save()
+    if sum(S["used_h"].values()) < 0.3:
+        S["error"] = "too little clean speech"; save(); sys.exit(7)
+    clips = f"{W}/clips"; os.makedirs(clips, exist_ok=True)
+    cache = {}
+    with open(f"{W}/r7.jsonl", "w") as f:
+        for i, r in enumerate(sorted(keep, key=lambda r: r["src"])):
+            if r["src"] not in cache:
+                cache.clear(); cache[r["src"]] = load(by_rel[r["src"]], SR, CFG.get("maxmin", 25))
+            seg = cache[r["src"]][int(r["t0"] * SR): int(r["t1"] * SR)]
+            p = f"{clips}/c{i:06d}.wav"
+            sf.write(p, seg / max(1e-3, float(np.abs(seg).max())) * 0.9, SR)
+            f.write(json.dumps({"id": f"r7_{i:06d}", "audio_path": p, "text": r["text"], "language_id": "arz"},
+                               ensure_ascii=False) + "\n")
+    cache.clear()
+    t0 = time.time()
+    x = sh([sys.executable, "-m", "omnivoice.scripts.extract_audio_tokens", "--input_jsonl", f"{W}/r7.jsonl",
+            "--tar_output_pattern", f"{W}/tok/audios/shard-%06d.tar", "--jsonl_output_pattern", f"{W}/tok/txts/shard-%06d.jsonl"])
+    lst = glob.glob(f"{W}/tok/**/data.lst", recursive=True)
+    S["tok_min"] = round((time.time() - t0) / 60, 1)
+    if x.returncode or not lst:
+        S["error"] = "tokens: " + (x.stdout + x.stderr)[-1500:]; save(); sys.exit(8)
+    shutil.rmtree(clips, ignore_errors=True)
+    M860, ME = "/tmp/m/merged860", "/tmp/m/mergedM3"
+    A, B = int(CFG.get("steps_a", 300)), int(CFG.get("steps_b", 600))
+    json.dump({"train": [{"language_id": "arz", "manifest_path": [lst[0]], "repeat": 1}],
+               "dev": [{"language_id": "arz", "manifest_path": [lst[0]], "repeat": 1}]}, open(f"{W}/data.json", "w"))
+    json.dump({"init_from_checkpoint": M860, "use_lora": True, "lora_r": 16, "lora_alpha": 32,
+               "learning_rate": float(CFG.get("lr", 3e-5)), "steps": B, "warmup_type": "steps", "warmup_steps": 10,
+               "batch_tokens": 1000, "max_batch_size": 4, "gradient_accumulation_steps": 1, "num_workers": 1,
+               "mixed_precision": "no", "allow_tf32": False, "attn_implementation": "sdpa", "max_sample_tokens": 450,
+               "min_sample_tokens": 20, "logging_steps": 10, "eval_steps": 100000, "save_steps": A,
+               "keep_last_n_checkpoints": 3, "language_ratio": 1.0, "instruct_ratio": 0.0, "use_pinyin_ratio": 0.0},
+              open(f"{W}/train.json", "w"))
+    t0 = time.time()
+    tr = sh([sys.executable, "-m", "omnivoice.cli.train", "--train_config", f"{W}/train.json", "--data_config",
+             f"{W}/data.json", "--output_dir", f"{W}/out"])
+    S["train_min"] = round((time.time() - t0) / 60, 1)
+    S["train_tail"] = [l for l in (tr.stdout + tr.stderr).replace("\r", "\n").splitlines() if "loss" in l][-3:]
+    ck = {"r7a": f"{W}/out/checkpoint-{A}", "r7b": f"{W}/out/checkpoint-{B}"}
+    if tr.returncode or not all(os.path.exists(c) for c in ck.values()):
+        S["error"] = "train: " + (tr.stdout + tr.stderr)[-2000:]; save(); sys.exit(9)
+    with tarfile.open(f"{OUT}/r7_adapters.tar", "w") as tf:
+        for tag, c in ck.items():
+            for a in glob.glob(f"{c}/adapter_*"):
+                tf.add(a, arcname=f"voice_lora/{tag}/{os.path.basename(a)}")
+    save()
+    TAKE = re.compile(r"^\[(\d+)\] take \d+: score=(\d+) ear=(\[.*?\]) sound=(\[.*?\]) .*?voice=(\S+)")
+    K = str(CFG.get("k", 6))
+    for tag in ("r7b", "r7a"):
+        mdir = f"/tmp/m/merged_{tag}"
+        m = sh([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", M860, "--lora_adapter", ck[tag], "--output_dir", mdir])
+        if m.returncode:
+            S["error"] = f"merge {tag}: " + (m.stdout + m.stderr)[-1500:]; save(); sys.exit(6)
+        shutil.copytree(f"{M860}/reference_speakers", f"{mdir}/reference_speakers", dirs_exist_ok=True)
+        d = f"{W}/eval/{tag}"
+        env = dict(os.environ, FS_DEVICE="cpu", FS_THREADS="4", FS_VOICE_MODEL=mdir, FS_VOICE_MODEL_E=ME, FS_SSL_REF="1",
+                   FS_NATIVE_DIR=f"{priv}/native", FS_NATIVE_PRIVATE=f"{priv}/priv/", PYTHONUNBUFFERED="1")
+        t0 = time.time()
+        r = subprocess.run([sys.executable, "-I", "fs_gate_voice.py", "FS-T002", K, d, "0,1,2,3,4,5,6,7,8,9"], cwd=fsdir,
+                           env=env, capture_output=True, text=True)
+        log = (r.stdout + r.stderr).replace("\r", "\n")
+        open(d + ".log", "w").write("\n".join(l for l in log.splitlines() if "Loading weights" not in l and priv not in l))
+        takes = [mm.groups() for mm in map(TAKE.match, log.splitlines()) if mm]
+        best = {}
+        for ln, sc, ear, snd, voice in takes:
+            if voice == "OK":
+                best[ln] = min(best.get(ln, 99), int(sc))
+        S.setdefault("eval", {})[tag] = {
+            "min": round((time.time() - t0) / 60, 1), "takes": len(takes), "drift": sum(t[4] != "OK" for t in takes),
+            "clean_takes": sum(int(t[1]) <= 2 and t[4] == "OK" and t[2] == "[]" for t in takes),
+            "lines_clean": sum(b <= 2 for b in best.values()), "best": best,
+            "mean_best": round(sum(best.get(str(i), 30) for i in range(10)) / 10, 2), "rc": r.returncode}
+        print("EVAL", tag, S["eval"][tag], flush=True); save()
+        shutil.rmtree(mdir, ignore_errors=True)
+    with tarfile.open(f"{OUT}/r7_eval_takes.tar.gz", "w:gz") as tf:
+        for tag in ("r7a", "r7b"):
+            for p in sorted(glob.glob(f"{W}/eval/{tag}/L??.wav") + glob.glob(f"{W}/eval/{tag}/L??.json")) + [f"{W}/eval/{tag}.log"]:
+                if os.path.exists(p):
+                    tf.add(p, arcname=os.path.relpath(p, f"{W}/eval"))
+    S["ended"] = time.time(); save()
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "asr":
+        asr(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5])
+    else:
+        train(*sys.argv[2:6])
