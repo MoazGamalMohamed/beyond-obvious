@@ -37,6 +37,7 @@ CHAPTERS = [
     ("c4", "النجمة اللي عملت النتيجة"),
     ("c5", "مسطرة جوه النيل"),
     ("c6", "السد اللي وقّف الفيضان"),
+    ("c8", "تماسيح البحيرة"),
     ("c7", "هبة النيل"),
     ("end", ""),
 ]
@@ -185,6 +186,27 @@ SCRIPT = [
     ("c6", "P", "الطمي بقى بيقعد ورا السد… ومبيوصلش الأرض.", ""),
     ("c6", "P", "فالفلاحين بقوا محتاجين سماد يشتروه.", "fertiliser"),
     ("c6", "E", "يعني الهدية بتاعة كل سنة… خلصت.", "Mariam sad"),
+    ("c8", "P", "بس بحيرة ناصر اللي ورا السد… فيها سكان مش متوقعاهم.", "Lake Nasser"),
+    ("c8", "E", "سكان؟! مين؟", ""),
+    ("c8", "P", "تماسيح… تماسيح النيل.", "crocodile"),
+    ("c8", "E", "تماسيح؟! في مصر؟!", "Mariam shocked"),
+    ("c8", "P", "زمان كانت التماسيح عايشة في النيل كله… لحد الدلتا.", "delta"),
+    ("c8", "P", "النهارده أغلبها عايش جنوب السد… في البحيرة.", "Lake Nasser"),
+    ("c8", "P", "والتمساح الكبير ممكن يوصل لأكتر من أربعة متر.", "number 4 m"),
+    ("c8", "E", "أربعة متر؟! ده أطول من أوضتي!", ""),
+    ("c8", "P", "والمصريين القدام كانوا بيخافوا منه… وبيحترموه في نَفْس الوقت.", "crocodile figure"),
+    ("c8", "P", "وكان عندهم إله على شكل تمساح… اسمه سوبك.", "Sobek"),
+    ("c8", "P", "وفي كوم أمبو جنب أسوان… فيه معبد لسوبك.", "Kom Ombo"),
+    ("c8", "P", "وجنبه متحف صغير… فيه تماسيح محنطة!", "crocodile mummy"),
+    ("c8", "E", "تماسيح محنطة؟! هما حنطوا التماسيح كمان؟", ""),
+    ("c8", "P", "آه… ولقوا مومياوات تماسيح كتير في مصر… صغيرة وكبيرة.", "crocodile mummy"),
+    ("c8", "P", "والبحيرة فيها كمان سمك ضخم… اسمه قشر البياض.", "fish"),
+    ("c8", "E", "ده اللي بناكله؟", ""),
+    ("c8", "P", "هو ده… وساعات الصيادين بيطلعوا سمكة وزنها أكتر من مِيَّة كيلو!", "number 100 kg"),
+    ("c8", "E", "مِيَّة كيلو؟! دي سمكة ولا عجل؟!", ""),
+    ("c8", "P", "وعشان كده فيه ناس بتيجي من بلاد بعيدة… مخصوص تصطاد في بحيرة ناصر.", "fishing"),
+    ("c8", "E", "يعني السد عمل بحيرة… والبحيرة عملت دنيا جديدة!", ""),
+    ("c8", "P", "بالظبط… والنيل لسه بيفاجئنا.", "Nile"),
     # ---------------- 7 ----------------
     ("c7", "P", "النهارده… مصر فيها أكتر من مِيَّة مليون إنسان.", "number 100 million"),
     ("c7", "P", "وأغلبهم عايشين على حتة صغيرة أوي من الأرض… جنب النيل.", "delta at night"),
@@ -229,6 +251,10 @@ ABU = "MET:261806"                    # Abu Simbel, the great temple's colossi (
 ABU2 = "MET:283145"
 TITLE_PHOTO = N_NIGHT
 MUSIC = ["Investigations"]
+CROC = "MET:544910"
+CROC2 = "MET:551362"
+SOBEK = "MET:561595"
+CROCMUMMY = "MET:570752"
 
 VIS = {
     ("cold", 0): dict(kind="photo", photo=LIMB, move="in"),
@@ -327,6 +353,24 @@ VIS = {
     ("end", 1): dict(kind="photo", photo=VALLEY, move="in"),
     ("end", 3): dict(kind="duo", mood_P="happy", props=[("1f4c5", "نتيجة", 860, 250, 170), ("1f3db", "حضارة", 1060, 250, 170)]),
     ("end", 4): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f6b0", "الكوباية", 960, 250, 200)]),
+    ("c8", 0): dict(kind="photo", photo=NASSER, move="in"),
+    ("c8", 2): dict(kind="photo", photo=CROC2, move="in"),
+    ("c8", 3): dict(kind="duo", mood_E="shock", arms_E="up", props=[("1f40a", "تماسيح", 960, 250, 220)]),
+    ("c8", 4): dict(kind="photo", photo=DELTA, move="in"),
+    ("c8", 5): dict(kind="photo", photo=NASSER, move="right"),
+    ("c8", 6): dict(kind="number", text="+٤ متر", on="أربعة", photo=CROC2),
+    ("c8", 7): dict(kind="duo", mood_E="shock", props=[("1f40a", "أطول", 960, 250, 220)]),
+    ("c8", 8): dict(kind="photo", photo=CROC, move="in"),
+    ("c8", 9): dict(kind="photo", photo=SOBEK, move="in"),
+    ("c8", 10): dict(kind="photo", photo=SOBEK, move="out"),
+    ("c8", 11): dict(kind="photo", photo=CROCMUMMY, move="right"),
+    ("c8", 12): dict(kind="duo", mood_E="disgust", props=[("1f40a", "محنطة", 960, 250, 210)]),
+    ("c8", 13): dict(kind="photo", photo=CROCMUMMY, move="in"),
+    ("c8", 14): dict(kind="duo", mood_P="smug", props=[("1f41f", "سمك", 960, 250, 210)]),
+    ("c8", 16): dict(kind="number", text="+١٠٠ كيلو", on="مِيَّة"),
+    ("c8", 17): dict(kind="duo", mood_E="shock", props=[("1f404", "عجل", 960, 250, 210)]),
+    ("c8", 18): dict(kind="duo", mood_P="smug", props=[("1f3a3", "تصطاد", 960, 250, 210)]),
+    ("c8", 20): dict(kind="photo", photo=N_NIGHT, move="out"),
 }
 PHOTO_POOL = [N_NIGHT, DELTA_NIGHT, DELTA, LIMB, SAHARA, VALLEY, KHARTOUM, VICTORIA, NASSER, DAM, SHADUF, GARDEN,
-              HARVEST, WEAVE, NILEVIEW, BOAT, ABU, ABU2]
+              HARVEST, WEAVE, NILEVIEW, BOAT, ABU, ABU2, CROC, CROC2, SOBEK, CROCMUMMY]

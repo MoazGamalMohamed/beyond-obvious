@@ -35,6 +35,7 @@ CHAPTERS = [
     ("c4", "سبع درجات"),
     ("c5", "خمس تلاف استاد"),
     ("c6", "قرّب قد إيه؟"),
+    ("c8", "وبعدين… القمر"),
     ("c7", "الأرض كورة… وده مقاسها"),
     ("end", ""),
 ]
@@ -161,6 +162,27 @@ SCRIPT = [
     ("c6", "P", "وده أهم درس في العِلْم… الطريقة الصح أهم من الأدوات.", "lesson"),
     ("c6", "E", "يعني مش لازم يبقى معاك معمل كبير؟", ""),
     ("c6", "P", "ساعات عصاية وعقل… يكفوا.", "stick and brain"),
+    ("c8", "P", "وبمقاس الأرض في إيديهم… العلماء بصوا للقمر.", "Moon"),
+    ("c8", "E", "هيقيسوا القمر كمان؟! من الأرض؟", ""),
+    ("c8", "P", "قبل إراتوستينس بشوية… عالم يوناني اسمه أريستارخوس… راقب خسوف القمر.", "lunar eclipse"),
+    ("c8", "P", "فاكرة ضل الأرض المدور على القمر؟", "eclipse"),
+    ("c8", "E", "أيوة… الضل اللي بيقول إن الأرض كورة!", ""),
+    ("c8", "P", "هو ده… وشاف إن ضل الأرض أعرض من القمر بكتير.", "eclipse"),
+    ("c8", "P", "وطلعله إن القمر حوالي تلت الأرض… أو أقل شوية.", "number 1/3"),
+    ("c8", "E", "تلت الأرض؟ والحقيقة؟", ""),
+    ("c8", "P", "الحقيقة حوالي ربع الأرض… يعني كان قريب.", "number 1/4"),
+    ("c8", "P", "ولما إراتوستينس جاب مقاس الأرض… بقى سهل نعرف مقاس القمر بالكيلو.", ""),
+    ("c8", "P", "ربع الأربعين ألف… يعني حوالي عشرة آلاف كيلو حوالين القمر.", "number 10,000 km"),
+    ("c8", "E", "عشرة آلاف بس؟ ده أصغر مما كنت فاكرة!", ""),
+    ("c8", "P", "وبعدهم عالم تاني اسمه هيبارخوس… حسب القمر بعيد عننا قد إيه.", ""),
+    ("c8", "P", "وطلعله إن القمر بعيد حوالي ستين مرة نص قطر الأرض.", "number 60"),
+    ("c8", "E", "نص قطر إيه؟!", ""),
+    ("c8", "P", "يعني المسافة من قلب الأرض لسطحها… حوالي ستة آلاف وأربعمية كيلو.", "number 6,400 km"),
+    ("c8", "P", "اضربيها في ستين… تطلع حوالي أربعمية ألف كيلو.", "number 400,000 km"),
+    ("c8", "E", "أربعمية ألف كيلو؟! والحقيقة؟", ""),
+    ("c8", "P", "الحقيقة حوالي تلتمية خمسة وتمانين ألف كيلو… يعني تقريبًا مظبوط!", "number 385,000 km"),
+    ("c8", "E", "من غير صواريخ… ولا تليسكوب!", ""),
+    ("c8", "P", "ولا حاجة غير عصاية… وضل… وعقل بيسأل.", ""),
     # ---------------- 7 ----------------
     ("c7", "P", "وبعده بحوالي ألفين سنة… الناس لفت حوالين الأرض في مراكب.", "old ship"),
     ("c7", "P", "ولما اتصورت الأرض من الفضا… طلعت كورة فعلًا.", "Earth from space"),
@@ -203,6 +225,7 @@ SUNRISE = "NASA:s43-22-011"                    # sunrise over the Earth's edge
 
 TITLE_PHOTO = OBELISK
 MUSIC = ["Investigations"]
+FULLMOON = "NASA:KSC-20170809-PH_KLS02_0009"
 
 VIS = {
     ("cold", 0): dict(kind="photo", photo=EARTH, move="in"),
@@ -293,6 +316,19 @@ VIS = {
     ("end", 1): dict(kind="photo", photo=EARTH, move="out"),
     ("end", 2): dict(kind="photo", photo=ALEX, move="in"),
     ("end", 3): dict(kind="duo", set="desert", mood_E="happy", arms_E="cheer"),
+    ("c8", 0): dict(kind="photo", photo=FULLMOON, move="in"),
+    ("c8", 2): dict(kind="photo", photo=ECLIPSE, move="in"),
+    ("c8", 3): dict(kind="photo", photo=ECLIPSE, move="out"),
+    ("c8", 5): dict(kind="duo", set="night", mood_P="smug", props=[("1f315", "القمر", 960, 220, 200)]),
+    ("c8", 6): dict(kind="number", text="القمر ≈ ١/٣ الأرض", on="تلت"),
+    ("c8", 8): dict(kind="number", text="الحقيقة ≈ ١/٤", on="ربع"),
+    ("c8", 10): dict(kind="number", text="≈ ١٠٬٠٠٠ كيلو", on="عشرة", photo=FULLMOON),
+    ("c8", 13): dict(kind="number", text="≈ ٦٠ × نص قطر الأرض", on="ستين"),
+    ("c8", 15): dict(kind="number", text="≈ ٦٤٠٠ كيلو", on="ستة", photo=EARTH),
+    ("c8", 16): dict(kind="number", text="≈ ٤٠٠٬٠٠٠ كيلو", on="أربعمية"),
+    ("c8", 18): dict(kind="number", text="≈ ٣٨٥٬٠٠٠ كيلو", on="تلتمية", photo=FULLMOON),
+    ("c8", 19): dict(kind="duo", mood_E="shock", props=[("1f680", "صواريخ", 960, 250, 210)]),
+    ("c8", 20): dict(kind="photo", photo=OBELISK, move="in"),
 }
 
-PHOTO_POOL = [EARTH, LIMB, ALEX, ALEX_NIGHT, NILE, ASWAN, OBELISK, ECLIPSE, PAPYRUS, BOAT, SUNRISE]
+PHOTO_POOL = [EARTH, LIMB, ALEX, ALEX_NIGHT, NILE, ASWAN, OBELISK, ECLIPSE, PAPYRUS, BOAT, SUNRISE, FULLMOON]

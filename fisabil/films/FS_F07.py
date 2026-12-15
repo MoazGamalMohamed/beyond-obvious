@@ -39,6 +39,7 @@ CHAPTERS = [
     ("c5", "حيوانات غلبت الصحرا"),
     ("c6", "تلج من الليل"),
     ("c7", "ليلة في الصحرا البيضا"),
+    ("c8", "خريطة في السما"),
     ("end", ""),
 ]
 
@@ -176,6 +177,38 @@ SCRIPT = [
     ("c7", "P", "واقعدي جنب النار… والنار برضه بتطلع حرارة زي ما اتكلمنا.", "campfire"),
     ("c7", "P", "ولو الليلة غيمت… هتلاقيها أدفى.", "clouds"),
     ("c7", "E", "عشان البطانية رجعت!", ""),
+    ("c8", "P", "بس في الليلة الصافية… السما دي مش بس حلوة… دي خريطة.", "starry sky"),
+    ("c8", "E", "خريطة؟! خريطة لإيه؟", ""),
+    ("c8", "P", "لأهل الصحرا زمان… مكانش فيه طرق ولا علامات.", "desert"),
+    ("c8", "P", "والرمل بيتحرك… وتلال الرمل بتغير شكلها مع الريح.", "dunes"),
+    ("c8", "P", "فكانوا ساعات بيمشوا بالليل… ويعرفوا طريقهم من النجوم.", "caravan at night"),
+    ("c8", "E", "ليه بالليل؟", ""),
+    ("c8", "P", "عشان الجو أبرد… والجمل يتعب أقل… والنجوم باينة.", "camel"),
+    ("c8", "P", "وأهم نجمة… نجمة الشمال.", "North Star"),
+    ("c8", "P", "كل النجوم بتلف في السما طول الليل… إلا هي… تقريبًا واقفة مكانها.", "star trails"),
+    ("c8", "E", "نجمة مبتتحركش؟! إزاي؟", ""),
+    ("c8", "P", "عشان هي تقريبًا فوق محور الأرض بالظبط… فالأرض بتلف… وهي تفضل في النص.", "axis"),
+    ("c8", "E", "زي نص المروحة… الأطراف بتلف والنص ثابت!", "fan"),
+    ("c8", "P", "تشبيه حلو! فلو بصيتي عليها… يبقى قدامك الشمال.", "compass"),
+    ("c8", "P", "وكمان… علوها في السما بيقولك إنتي فين.", ""),
+    ("c8", "P", "في القاهرة… بتبقى عالية حوالي تلاتين درجة.", "number 30 degrees"),
+    ("c8", "P", "ولو رحتي أبو سمبل في الجنوب… تنزل لحوالي اتنين وعشرين درجة.", "number 22 degrees"),
+    ("c8", "E", "يعني النجمة دي جي بي إس قديم!", "GPS"),
+    ("c8", "P", "بالظبط… والبحارة العرب كانوا بيقيسوا علوها بإيديهم… بعرض الصوابع.", "fingers"),
+    ("c8", "P", "ولسه فيه حاجة هتفاجئك… أسامي النجوم.", ""),
+    ("c8", "P", "نجوم كتير أوي في الكتب الإنجليزي… أساميها أصلها عربي!", "star names"),
+    ("c8", "E", "بجد؟! زي إيه؟", ""),
+    ("c8", "P", "فيه نجمة حمرا لامعة اسمها بالإنجليزي ألدبران… أصلها الدبران.", "Aldebaran"),
+    ("c8", "P", "ونجمة تانية اسمها فيجا… أصلها النسر الواقع.", "Vega"),
+    ("c8", "P", "ونجمة اسمها ألتير… أصلها النسر الطاير.", "Altair"),
+    ("c8", "E", "يعني العرب سموا النجوم… والدنيا كلها لسه بتنادي عليها بأساميهم!", ""),
+    ("c8", "P", "وفيه عالم فلك اسمه عبد الرحمن الصوفي… من أكتر من ألف سنة… عمل كتاب كبير للنجوم.", "manuscript"),
+    ("c8", "P", "رسم فيه النجوم وكتب أساميها… وحتى لاحظ سحابة صغيرة باهتة في السما.", "faint smudge"),
+    ("c8", "P", "السحابة دي طلعت مجرة تانية كاملة… جارة درب التبانة.", "Andromeda galaxy"),
+    ("c8", "E", "شاف مجرة تانية… بعينه بس؟!", ""),
+    ("c8", "P", "بعينه… في ليلة صافية… من غير نور مدن.", "dark sky"),
+    ("c8", "P", "زي ليلة الصحرا البيضا اللي اتكلمنا عنها.", ""),
+    ("c8", "E", "خلاص… بطانية… وشورت… وخريطة نجوم!", "Mariam happy"),
     # ---------------- end ----------------
     ("end", "P", "يعني الصحرا مش نار وبس…", "desert at noon"),
     ("end", "P", "هي نار من غير غطا… وبتسقع من غير غطا.", "desert at night"),
@@ -195,6 +228,8 @@ CAMEL = "MET:287668"             # a riding camel (19th-century photograph)
 
 TITLE_PHOTO = MILKY
 MUSIC = ["Investigations"]
+TRAILS = "NASA:jsc2012e051505_alt"
+ANDROMEDA = "NASA:PIA04921"
 
 VIS = {
     ("cold", 0): dict(kind="duo", set="desert", mood_E="happy", props=[("1f9f3", "رحلة", 960, 250, 210)]),
@@ -279,6 +314,30 @@ VIS = {
     ("end", 1): dict(kind="photo", photo=MILKY, move="out"),
     ("end", 2): dict(kind="duo", set="night", mood_E="happy", arms_E="cheer", props=[("1f6cf", "البطانية", 960, 250, 210)]),
     ("end", 4): dict(kind="duo", set="night", mood_E="happy", props=[("1fa73", "والشورت", 960, 250, 200)]),
+    ("c8", 0): dict(kind="photo", photo=MILKY, move="in"),
+    ("c8", 2): dict(kind="photo", photo=DUNES, move="right"),
+    ("c8", 4): dict(kind="photo", photo=CAMEL, move="in"),
+    ("c8", 6): dict(kind="duo", set="night", mood_P="smug", props=[("1f42a", "والجمل", 960, 250, 210)]),
+    ("c8", 7): dict(kind="duo", set="night", mood_P="smug", props=[("2b50", "نجمة", 960, 200, 220)]),
+    ("c8", 8): dict(kind="photo", photo=TRAILS, move="in"),
+    ("c8", 10): dict(kind="photo", photo=TRAILS, move="out"),
+    ("c8", 11): dict(kind="duo", set="night", mood_E="happy", props=[("1f300", "المروحة", 960, 230, 210)]),
+    ("c8", 12): dict(kind="duo", set="night", mood_P="smug", props=[("1f9ed", "الشمال", 960, 250, 210)]),
+    ("c8", 14): dict(kind="number", text="≈ ٣٠°", on="تلاتين", photo=MILKY),
+    ("c8", 15): dict(kind="number", text="≈ ٢٢°", on="اتنين", photo=MILKY),
+    ("c8", 16): dict(kind="duo", set="night", mood_E="happy", props=[("1f6f0", "إس", 960, 230, 200)]),
+    ("c8", 17): dict(kind="duo", set="night", mood_P="smug", props=[("270b", "بإيديهم", 960, 250, 200)]),
+    ("c8", 19): dict(kind="duo", set="night", mood_P="smug", props=[("1f4d6", "الكتب", 960, 250, 200)]),
+    ("c8", 21): dict(kind="number", text="الدبران", on="الدبران", photo=MILKY),
+    ("c8", 22): dict(kind="number", text="النسر الواقع", on="الواقع", photo=MILKY),
+    ("c8", 23): dict(kind="number", text="النسر الطاير", on="الطاير", photo=MILKY),
+    ("c8", 24): dict(kind="duo", set="night", mood_E="happy", arms_E="cheer", props=[("2728", "النجوم", 960, 210, 220)]),
+    ("c8", 25): dict(kind="duo", set="night", mood_P="smug", props=[("1f4dc", "كتاب", 960, 250, 210)]),
+    ("c8", 26): dict(kind="photo", photo=MILKY, move="in", focus=(0.6, 0.4)),
+    ("c8", 27): dict(kind="photo", photo=ANDROMEDA, move="in"),
+    ("c8", 28): dict(kind="photo", photo=ANDROMEDA, move="out"),
+    ("c8", 29): dict(kind="photo", photo=AIRGLOW, move="in"),
+    ("c8", 31): dict(kind="duo", set="night", mood_E="happy", arms_E="cheer", props=[("1f6cf", "بطانية", 860, 250, 170), ("2b50", "نجوم", 1060, 220, 170)]),
 }
 
-PHOTO_POOL = [DUNES, REDSAND, MILKY, AIRGLOW, MED, TENT, CAMEL]
+PHOTO_POOL = [DUNES, REDSAND, MILKY, AIRGLOW, MED, TENT, CAMEL, TRAILS, ANDROMEDA]
