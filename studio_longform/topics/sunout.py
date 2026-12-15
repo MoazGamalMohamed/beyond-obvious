@@ -197,10 +197,10 @@ SCRIPT = [
       viz="refuge", vopt={"upto": 1}),
     S("k1000", "shot",
       "On the ocean floor, hot springs called hydrothermal vents pour out mineral-rich water. Bacteria there turn those chemicals into food, and whole communities of animals feed on them.",
-      imgs=["clip:vent1@1"]),
+      imgs=["clip:vent2@0*0.5"]),   # vent1 never fetched (Commons throttle); vent2 clean 0-9.5 s (arm enters ~10 s)
     S("k1000", "shot",
       "Not all of it would last. Many vent animals still breathe oxygen that was made by sunlight. But the microbes at the base of that food chain could keep going for a very long time.",
-      imgs=["clip:vent2@1"]),
+      viz="refuge", vopt={"upto": 1}),
     S("k1000", "shot",
       "And people? It would be brutal, but not quite hopeless. We'd need two things: heat and food. And the only big source of heat left is the Earth itself.",
       imgs=["clip:nightglobe@1"]),
