@@ -28,7 +28,7 @@ def _actor(c, t, u, a):
         x = lerp(a["walk_in"][0] * W, a["walk_in"][1] * W, eout(seg(u, 0, a.get("span", 4.0))))
     else:
         x = a.get("x", 0.5); x = x * W if x <= 2 else x
-    kw = {k: a[k] for k in ("cadence", "arms_up", "fear", "reach", "head") if k in a}
+    kw = {k: a[k] for k in ("cadence", "arms_up", "fear", "reach", "head", "rot") if k in a}
     E.actor(c, a.get("pose", "stand"), (x, a.get("y", 1340)), a.get("s", 0.6), t,
             facing=a.get("facing", 1), rim=rim, rim_a=a.get("rim_a", 0.5), **kw)
 
@@ -111,10 +111,14 @@ def sea_raft(c, t, u, p):
         cc.drawPath(skia.Path().addRoundRect(skia.Rect.MakeLTRB(rx - 140, ry, rx + 140, ry + 34), 16, 16) or skia.Path(),
                     skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
     S.silo(c, draw, rim=AMBER, rim_a=0.4, tint=INK2)
-    for fin in p.get("fins", []):                                      # optional shark fins
-        fx = ((fin + t * 0.04) % 1.0) * W
-        tri = skia.Path(); tri.moveTo(fx, 1430); tri.lineTo(fx + 34, 1470); tri.lineTo(fx - 10, 1470); tri.close()
-        c.drawPath(tri, skia.Paint(AntiAlias=True, Color=col((6, 14, 20))))
+    for fin in p.get("fins", []):                                      # optional shark fins (dorsal + wake)
+        fx = ((fin + t * 0.04) % 1.0) * W; fy = 1452 + 10 * math.sin(t * 1.3 + fin * 9)
+        S.soft_rect(c, fx - 60, fy + 18, fx + 60, fy + 40, (120, 150, 175), 0.22, blur=14)   # pale wake
+        tri = skia.Path(); tri.moveTo(fx, fy - 56); tri.quadTo(fx + 30, fy - 20, fx + 44, fy)
+        tri.lineTo(fx - 18, fy); tri.close()
+        c.drawPath(tri, skia.Paint(AntiAlias=True, Color=col((4, 9, 14), 0.98)))
+        c.drawPath(tri, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4,   # wet edge
+                   Color=col((150, 195, 225), 0.5), ImageFilter=skia.ImageFilters.Blur(3, 3)))
     a = p.get("actor")
     if a:
         a = dict(a); a.setdefault("y", ry - 6); a.setdefault("x", p.get("raft_x", 0.5))
@@ -269,10 +273,78 @@ def space(c, t, u, p):
     r = np.random.RandomState(1)
     for i in range(120):
         S.blob(c, r.uniform(0, W), r.uniform(0, H), r.uniform(1, 2.6), r.uniform(1, 2.6), (235, 240, 255), r.uniform(0.3, 0.9), add=True)
+    if p.get("moon"):                                                  # pale cratered moon
+        mx, my, mr = p["moon"]
+        S.glow(c, mx * W, my * H, mr * W * 1.3, (200, 205, 220), 0.18)
+        S.blob(c, mx * W, my * H, mr * W, mr * W, (176, 180, 196), 0.95)
+        rr = np.random.RandomState(8)
+        for i in range(7):
+            cx = mx * W + rr.uniform(-mr * W * 0.7, mr * W * 0.7); cy = my * H + rr.uniform(-mr * W * 0.7, mr * W * 0.7)
+            if (cx - mx * W) ** 2 + (cy - my * H) ** 2 < (mr * W * 0.82) ** 2:
+                S.blob(c, cx, cy, rr.uniform(8, 22), rr.uniform(8, 22), (150, 154, 170), 0.5)
     ex, ey, er = p.get("earth", (0.5, 1.7, 0.9))                       # Earth limb
     S.glow(c, ex * W, ey * H, er * W, (60, 110, 180), 0.5)
     S.blob(c, ex * W, ey * H, er * W * 0.8, er * W * 0.8, (30, 70, 130), 0.9)
     S.soft_rect(c, 0, int(ey * H - er * W * 0.8) - 20, W, int(ey * H - er * W * 0.8) + 30, (150, 200, 255), 0.3, blur=30)
+    cr = p.get("craft")                                               # command + service module
+    if cr:
+        cx, cy, cs = cr; cx *= W; cy *= H; brk = p.get("broken", 0.0)
+        c.save(); c.translate(cx, cy); c.rotate(14 + 6 * math.sin(t * 0.5) + brk * 40 * math.sin(t * 9)); c.scale(cs, cs)
+        def ship(cc):
+            cone = skia.Path(); cone.moveTo(0, -120); cone.lineTo(70, 40); cone.lineTo(-70, 40); cone.close()  # capsule
+            cc.drawPath(cone, skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))
+            cc.drawRect(skia.Rect.MakeLTRB(-70, 40, 70, 320), skia.Paint(Color=col(S.N.WHITE)))               # service module
+            cc.drawRect(skia.Rect.MakeLTRB(-150, 150, -70, 230), skia.Paint(Color=col(S.N.WHITE)))            # dish
+        S.silo(c, ship, rim=AMBER, rim_a=0.5, tint=INK2)
+        S.glow(c, 0, -40, 26, (255, 220, 160), 0.6)                   # cabin window
+        if brk > 0.3:                                                  # venting debris on the explosion
+            for i in range(9):
+                a = i * 0.7 + t * 2; d = 60 + (t * 220 + i * 40) % 300
+                S.blob(c, 60 + d * math.cos(a), 220 + d * math.sin(a), 7, 5, (230, 200, 150), 0.7 * brk, add=True)
+        c.restore()
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("canyon")
+def canyon(c, t, u, p):
+    S.sky(c, [(0.0, (120, 110, 150)), (0.3, (70, 54, 74)), (1.0, (20, 14, 22))])   # bright sky sliver up top
+    S.glow(c, CX, 120, 300, (255, 220, 170), 0.3)
+    gap = p.get("gap", 0.22)
+    lw = skia.Path(); lw.moveTo(0, 0); lw.lineTo(W * (0.5 - gap), 0)             # left canyon wall
+    lw.lineTo(W * (0.5 - gap * 0.5), 560); lw.lineTo(W * (0.5 - gap * 0.9), 1100); lw.lineTo(W * 0.42, H); lw.lineTo(0, H); lw.close()
+    rw = skia.Path(); rw.moveTo(W, 0); rw.lineTo(W * (0.5 + gap), 0)             # right canyon wall
+    rw.lineTo(W * (0.5 + gap * 0.5), 560); rw.lineTo(W * (0.5 + gap * 0.9), 1100); rw.lineTo(W * 0.58, H); rw.lineTo(W, H); rw.close()
+    for wall, rim_x in ((lw, 1), (rw, -1)):
+        c.drawPath(wall, skia.Paint(AntiAlias=True, Color=col((12, 11, 16), 0.99)))
+    S.soft_rect(c, W * (0.5 - gap), 0, W * (0.5 - gap) + 10, 1100, (150, 130, 120), 0.3, blur=8)
+    if p.get("boulder"):
+        bx, by = p.get("bpos", (0.42 * W, 1180))
+        S.blob(c, bx, by, 150, 120, (8, 9, 13), 0.99); S.blob(c, bx - 40, by - 40, 60, 40, (40, 36, 42), 0.4, blur=14)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("crevasse")
+def crevasse(c, t, u, p):
+    S.sky(c, [(0.0, (120, 150, 190)), (0.25, (50, 80, 120)), (1.0, (6, 14, 26))])
+    S.glow(c, CX, 60, 320, (200, 225, 255), 0.3)                                # light from the surface opening
+    for side in (-1, 1):                                                        # blue-ice walls
+        w = skia.Path(); w.moveTo(CX + side * 120, 0)
+        w.lineTo(CX + side * 360, 520); w.lineTo(CX + side * 300, 1200); w.lineTo(CX + side * 520, H)
+        w.lineTo(CX + side * W, H); w.lineTo(CX + side * W, 0); w.close()
+        c.drawPath(w, skia.Paint(AntiAlias=True, Color=col((14, 26, 44), 0.98)))
+        S.soft_rect(c, CX + side * 118, 0, CX + side * 128, 1200, (150, 200, 240), 0.25, blur=10)
+    S.motes(c, t, 26, (200, 225, 255), 0.3, speed=-40, seed=3)                  # drifting ice crystals
+    a = p.get("actor") or {"pose": "curl", "x": 0.5, "y": 1360, "s": 0.6, "rim": "COLD"}
+    _actor(c, t, u, a)
+
+
+@E.scene("plane_air")
+def plane_air(c, t, u, p):
+    E.stage(c, p.get("sky", "STORM"), t=t)
+    if p.get("clouds"):
+        S.clouds_layer(c, t, 0, p.get("ccol", (18, 20, 34)), 0.9, [(520, 2.6, 8, 5, 31), (900, 3.2, 12, 5, 41)])
+    px = p.get("px", 0.5); py = p.get("py", 760)
+    S.airplane(c, px * W if px <= 2 else px, py, p.get("ps", 0.62), bank=p.get("bank", -8), u=u, broken=p.get("broken", 0.0))
     _actor(c, t, u, p.get("actor"))
 
 
