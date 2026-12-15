@@ -22,7 +22,7 @@ PX = 430                                                    # pot centre on the 
 PW, PH = 110, 55                                           # pot half-width, height
 HOT = (255, 120, 60)
 KT = 1.6
-KX = 150                                                    # the child
+KX = 95                                                    # the child
 _R = np.random.default_rng(83).random((60, 4))
 
 
@@ -53,13 +53,13 @@ def pot(c, t, tilt=0.0, x=PX, level=0.75, handle_in=0.0, boil=1.0, a=1.0):
             stroke(c, circle(x - PW + 20 + q[2] * (2 * PW - 40), lerp(STY - 20, wl + 10, ph), 6 + 6 * q[3]), WHITE, 3, a * boil, glow=0.3)
     hl = lerp(-1, 1, smooth(handle_in))
     hy = STY - PH * 1.1
-    stroke(c, line((x + hl * PW, hy), (x + hl * (PW + 120), hy)), YEL, 16, a, glow=0.5)
+    stroke(c, line((x + hl * PW, hy), (x + hl * (PW + 165), hy)), YEL, 16, a, glow=0.5)
     c.restore()
     r = math.radians(tilt)
     def P(px, py):
         dx, dy = px - pv[0], py - pv[1]
         return (pv[0] + dx * math.cos(r) - dy * math.sin(r), pv[1] + dx * math.sin(r) + dy * math.cos(r))
-    return P(x + hl * (PW + 115), hy), P(x - PW, STY - PH * 2)
+    return P(x + hl * (PW + 160), hy), P(x - PW, STY - PH * 2)
 
 
 def spill(c, lip, t, k, ground=FL, a=1.0):
@@ -119,17 +119,17 @@ def shot(c, i, u, d, t):
         cam(c, lerp(1.35, 1.5, k), 480, FL - 260, t=t); dark(c); floor(c)
         cooker(c); flame(c, PX, t); pot(c, t)
         wisp(c, PX, STY - 2 * PH - 10, t, h=200, n=4)
-        glow_blob(c, PX - PW - 120, STY - PH * 1.1, 60, YEL, 0.5 * (0.5 + 0.5 * math.sin(t * 6)))
+        glow_blob(c, PX - PW - 165, STY - PH * 1.1, 60, YEL, 0.5 * (0.5 + 0.5 * math.sin(t * 6)))
     elif i == 1:                                 # your little one saw the handle and reached up
         k = smooth(seg(u, 0.4 * d, 0.9 * d))
-        cam(c, 1.35, 400, FL - 230, t=t); dark(c); floor(c)
+        cam(c, 1.35, 340, FL - 230, t=t); dark(c); floor(c)
         cooker(c); flame(c, PX, t); hend, lip = pot(c, t)
         wisp(c, PX, STY - 2 * PH - 10, t, h=200, n=4)
         x = lerp(60, KX, smooth(seg(u, 0.0, 0.4 * d)))
         toddler(c, t, x=x, hand=mix((x + 20, FL - 120), hend, k) if u > 0.4 * d else None)
     elif i == 2:                                 # and pulled the pot, and the boiling water fell on him
         k = smooth(seg(u, 0.0, 0.3 * d))
-        cam(c, 1.3, 400, FL - 260, t=t, shake=0.8 * k); dark(c); floor(c)
+        cam(c, 1.3, 340, FL - 260, t=t, shake=0.8 * k); dark(c); floor(c)
         cooker(c); flame(c, PX, t)
         hend, lip = pot(c, t, tilt=-70 * k, level=0.75 * (1 - k))
         spill(c, lip, t, seg(u, 0.15 * d, 0.3 * d))
