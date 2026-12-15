@@ -404,7 +404,7 @@ def clover(c, x, y, s=1.0, a=1.0):
     c.save(); c.translate(x, y); c.scale(s, s)
     for k in range(4):
         ang = k * math.pi / 2 + math.pi / 4
-        c.save(); c.rotate(ang); c.translate(0, -26); heart(c, 0, 0, 28, GREEN, a); c.restore()
+        c.save(); c.rotate(ang); c.translate(0, -26); heart(c, 0, 0, 28, GREEN, a=a); c.restore()
     c.move_to(0, 0); c.curve_to(6, 30, 18, 50, 10, 70); c.set_source_rgba(*GREEN, a); c.set_line_width(6); c.stroke()
     c.restore()
 
