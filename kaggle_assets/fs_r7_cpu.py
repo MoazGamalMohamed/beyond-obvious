@@ -189,6 +189,8 @@ def train(root, asr_dir, priv, fsdir):
             for a in glob.glob(f"{c}/adapter_*"):
                 tf.add(a, arcname=f"voice_lora/{tag}/{os.path.basename(a)}")
     save()
+    if os.environ.get("R7_TRAIN_ONLY"):            # eval runs as separate resumable jobs (evalone)
+        S["ended"] = time.time(); save(); return
     K = str(CFG.get("k", 6))
     for tag in ("r7b", "r7a"):
         mdir = f"/tmp/m/merged_{tag}"
@@ -208,7 +210,22 @@ def train(root, asr_dir, priv, fsdir):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "evalbase":                 # baseline: the production model of speaker argv[2]
+    if sys.argv[1] == "evalone":                  # evalone TAG ADAPTER_DIR PRIV FSDIR OUT.json: merge one checkpoint, gate-test it
+        tag, ad, priv, fsdir, out = sys.argv[2:7]
+        spk = os.environ.get("R7_SPEAKER", "P")
+        base = "/tmp/m/merged860" if spk == "P" else "/tmp/m/mergedM3"
+        mdir = f"/tmp/m/merged_{tag}"
+        m = sh([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", base, "--lora_adapter", ad, "--output_dir", mdir])
+        if m.returncode:
+            print((m.stdout + m.stderr)[-1500:]); sys.exit(6)
+        shutil.copytree("/tmp/m/merged860/reference_speakers", f"{mdir}/reference_speakers", dirs_exist_ok=True)
+        res = evaluate(mdir, f"/tmp/r7eval/{tag}", priv, fsdir, spk, CFG.get("k", 6))
+        res["speaker"] = spk; json.dump(res, open(out, "w"), indent=1); print("EVAL", tag, res)
+        with tarfile.open(out.replace(".json", "_takes.tar.gz"), "w:gz") as tf:
+            for q in sorted(glob.glob(f"/tmp/r7eval/{tag}/**/L??.wav", recursive=True) + glob.glob(f"/tmp/r7eval/{tag}/**/L??.json", recursive=True)) + [f"/tmp/r7eval/{tag}.log"]:
+                if os.path.exists(q):
+                    tf.add(q, arcname=os.path.relpath(q, "/tmp/r7eval"))
+    elif sys.argv[1] == "evalbase":                 # baseline: the production model of speaker argv[2]
         spk, priv, fsdir, out = sys.argv[2:6]
         res = evaluate("/tmp/m/merged860" if spk == "P" else "/tmp/m/mergedM3", "/tmp/r7base", priv, fsdir, spk,
                        CFG.get("k", 6))
