@@ -450,6 +450,7 @@ def make_thumb(path):
             import lf_viz
             fs = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); fc = cairo.Context(fs)
             name, opts = th["viz"]
+            sc.backdrop(fc, "cold", 6.0)                    # drawn scenes are transparent: give them the film's night backdrop
             lf_viz.draw(fc, name, 6.0, 10.0, "cold", quiet=True, **opts)
             c.save(); c.scale(TW / W, TH / H); c.set_source_surface(fs, 0, 0); c.paint(); c.restore()
         elif not _thumb_photo(c, th.get("img", ""), TW, TH):
