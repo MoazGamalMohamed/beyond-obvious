@@ -57,7 +57,7 @@ def _outro():
     line, title, sub = getattr(T, "FOLLOW", None) or _FOLLOW.get(getattr(T, "BRAND", ""), _FOLLOW["WHAT IF LAB"])
     keep = {k: last[k] for k in ("imgs", "img") if last.get(k)}
     if not keep and last.get("viz"):
-        keep = {"viz": last["viz"], "vopt": last.get("vopt")}
+        keep = {"viz": last["viz"], "vopt": last.get("vopt") or {}}
     follow = dict(chapter=ch, scene="statement", text=line, title=title, sub=sub, **keep)
     nt = None
     if nx.get("topic"):

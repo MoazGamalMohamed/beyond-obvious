@@ -175,7 +175,7 @@ def draw_scene(c, seg, lt):
             sc.moon(c, lt)
         if d.get("viz"):                     # explainer drawings (atom, repel, foil) -> lf_viz.py
             import lf_viz
-            lf_viz.draw(c, d["viz"], lt, dur, key, quiet=scene in ("equation", "statement"), **d.get("vopt", {}))
+            lf_viz.draw(c, d["viz"], lt, dur, key, quiet=scene in ("equation", "statement"), **(d.get("vopt") or {}))
         c.restore()
 
     acc = sc.pal(key)[1]
