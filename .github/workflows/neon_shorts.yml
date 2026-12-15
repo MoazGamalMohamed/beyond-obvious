@@ -44,7 +44,10 @@ jobs:
         with:
           python-version: "3.11"
       - name: System deps
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libegl1 libgl1
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq ffmpeg libraqm0 libegl1 libgl1
       - name: Python deps
         run: |
           pip install --quiet skia-python numpy pillow
