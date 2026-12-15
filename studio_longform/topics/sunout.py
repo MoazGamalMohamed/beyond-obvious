@@ -80,7 +80,6 @@ CLIPS = {
     # Wikimedia Commons (CC BY)
     "ross":       dict(file="File:Ross Ice Shelf, Antarctica 2.webm", ss=0, t=120),                    # CC BY 3.0
     "drop":       dict(file="File:Frozen drop.webm"),                                                   # CC BY 4.0
-    "vent1":      dict(file="File:Cheminées hydrothermales sur le site Lucky Strike durant la campagne MOMARSAT 2026 (Ifremer 01096-120768 - 518760).webm"),  # CC BY 4.0
     "vent2":      dict(file="File:Cheminées hydrothermales sur le site Lucky Strike durant la campagne MOMARSAT 2026 (Ifremer 01096-120768 - 518752).webm"),  # CC BY 4.0
 }
 
