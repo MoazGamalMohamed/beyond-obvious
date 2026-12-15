@@ -68,8 +68,6 @@ CLIPS = {
     "robo2":    dict(url="http://images-assets.nasa.gov/video/ksc_082710_robonaut/ksc_082710_robonaut~orig.mp4",
                      credit="NASA Kennedy Space Center, Robonaut 2 (public domain)", ss=86.0, t=7.0),
     "ape":      dict(file="File:2023-08-18 ZOO LJUBLJANA - Pan troglodytes.webm"),
-    "brain":    dict(file="File:7 Tesla MRI of the ex vivo human brain at 100 micron resolution (axial, coronal, sagittal and descriptive summary).webm", ss=10, t=30),
-    "boxing":   dict(file="File:AFN Bavaria - Get Fit- USAG Bavaria Hosts 2026 Halloween Boxing Championship (1029202).webm"),
 }
 
 NEXT = dict(when="Next Friday", title="SEE YOU NEXT FRIDAY",
@@ -96,7 +94,7 @@ SCRIPT = [
       imgs=["clip:ape@2"]),
     S("cold", "statement",
       "Your skin can't tell the difference. Your brain can, and it does it before the touch even lands.",
-      title="YOUR BRAIN GETS THERE FIRST", imgs=["clip:brain@2"]),
+      title="YOUR BRAIN GETS THERE FIRST", viz="loop", vopt={"who": "self"}),
     S("cold", "shot",
       "The trick it uses runs every second of your life. It's why the world doesn't jump when your eyes move, and it's why playground fights always get worse. Let's take it apart.",
       viz="loop", vopt={"who": "self"}),
@@ -157,7 +155,7 @@ SCRIPT = [
       viz="brain", vopt={"who": "self"}),
     S("week", "statement",
       "So a tickle isn't in your skin. It's in the gap between what you expect and what you get.",
-      title="A TICKLE IS A GAP", imgs=["clip:brain@2"]),
+      title="A TICKLE IS A GAP", viz="brain", vopt={"who": "self"}),
 
     # ==================== 3. WHY TICKLING EXISTS ====================
     S("year", "chapter", "", idx=3, hold=2.4),
@@ -202,7 +200,7 @@ SCRIPT = [
       viz="loop", vopt={"who": "broken"}),
     S("k1000", "shot",
       "People who heard voices, or felt that their movements were being controlled from outside, could tickle themselves. Their own touch felt as ticklish as the experimenter's.",
-      imgs=["clip:brain@8"]),
+      viz="brain", vopt={"who": "self"}),
     S("k1000", "shot",
       "Healthy volunteers, in the same test, couldn't do it at all. For them, self-tickling stayed as flat as ever.",
       viz="loop", vopt={"who": "self"}),
@@ -211,13 +209,13 @@ SCRIPT = [
       viz="loop", vopt={"who": "broken"}),
     S("k1000", "statement",
       "The quiet little prediction that stops you tickling yourself is also part of how you know you're you.",
-      title="HOW YOU KNOW YOU'RE YOU", imgs=["clip:brain@14"]),
+      title="HOW YOU KNOW YOU'RE YOU", viz="loop", vopt={"who": "self"}),
 
     # ==================== 5. THE FIGHT NOBODY STARTED ====================
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "There's a side effect of this trick that you've definitely seen. If your own touch feels weaker, then your own push feels weaker too.",
-      imgs=["clip:boxing@2"]),
+      imgs=["clip:ape@14"]),
     S("million", "shot",
       "In two thousand and three, the same lab put pairs of people face to face. One pressed down on the other's finger. The other had to press back with exactly the same force. Then they took turns.",
       viz="escalate"),
@@ -226,7 +224,7 @@ SCRIPT = [
       viz="escalate"),
     S("million", "shot",
       "Because your brain dims your own force, you always press a bit harder to make it feel equal. And so does the other person.",
-      imgs=["clip:boxing@20"]),
+      viz="escalate"),
     S("million", "shot",
       "Then the researchers gave people a joystick instead, so they set the force with a lever and not with their own finger. Suddenly they matched almost perfectly. No prediction to dim it, no escalation.",
       viz="escalate"),
@@ -235,10 +233,10 @@ SCRIPT = [
       title="FOLLOW: A NEW FILM EVERY FRIDAY", imgs=["clip:ape@26"]),
     S("million", "shot",
       "So the next time two kids are shoving each other, and both swear the other one hit harder, they might both be telling the truth. As far as their brains can tell.",
-      imgs=["clip:boxing@8"]),
+      imgs=["clip:ape@22"]),
     S("million", "statement",
       "Nobody started it. Their brains did.",
-      title="NOBODY STARTED IT", imgs=["clip:boxing@14"]),
+      title="NOBODY STARTED IT", viz="escalate"),
 
     # ==================== 6. WHAT YOU NEVER NOTICE ====================
     S("payoff", "chapter", "", idx=6, hold=2.4),
@@ -259,7 +257,7 @@ SCRIPT = [
       viz="loop", vopt={"who": "self"}),
     S("payoff", "statement",
       "You can't surprise yourself. And that's exactly why you can't tickle yourself.",
-      title="YOU CAN'T SURPRISE YOURSELF", imgs=["clip:brain@20"]),
+      title="YOU CAN'T SURPRISE YOURSELF", viz="loop", vopt={"who": "self"}),
     S("payoff", "chapter", "", card="BEYOND OBVIOUS", sub=TITLE, hold=4.0),
 ]
 

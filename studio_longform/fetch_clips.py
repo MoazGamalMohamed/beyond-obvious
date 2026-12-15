@@ -225,6 +225,13 @@ def main():
     print("clips: %d ok, %d missing" % (len(clips) - bad, bad))
     if bad and os.environ.get("LF_STRICT"):
         raise SystemExit("STRICT: %d clip(s) missing - not rendering a film with blank shots" % bad)
+    # a beat that names a clip key the topic never defines also renders blank (bo_lightning, Dec 15)
+    src = open(T.__file__, encoding="utf-8").read()
+    undefined = sorted(set(re.findall(r"clip:([A-Za-z0-9_]+)", src)) - set(clips) - {"key"})
+    if undefined:
+        print("UNDEFINED clip keys:", ", ".join(undefined))
+        if os.environ.get("LF_STRICT"):
+            raise SystemExit("STRICT: beats use undefined clip keys " + ", ".join(undefined))
 
 
 if __name__ == "__main__":
