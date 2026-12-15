@@ -70,7 +70,8 @@ CLIPS = {
 
 NEXT = dict(when="Next Sunday", title="WHAT IF YOU DROVE INTO A FLOODED ROAD?",
             line="Next Sunday: what if you drove into a flooded road? How little water it takes to float a car, and how to get out.",
-            card="Next Sunday: What If You Drove Into a Flooded Road?")
+            card="Next Sunday: What If You Drove Into a Flooded Road?",
+            imgs=["clip:limb@2*0.7"])
 COMMENT = "Earth stops for one second, then starts again. Where on Earth would you want to be standing? 👇"
 
 
@@ -237,7 +238,7 @@ SCRIPT = [
       viz="spinrecap"),
     S("payoff", "statement",
       "You're riding a planet at over a thousand kilometres an hour. The best thing about it is that it never, ever stops.",
-      title="ENJOY THE RIDE", imgs=["clip:earthD@1"]),
+      title="ENJOY THE RIDE", imgs=["clip:earthD@0*0.6"]),
     S("payoff", "chapter", "", card="WHAT IF LAB", sub=TITLE, hold=4.0),
 ]
 
