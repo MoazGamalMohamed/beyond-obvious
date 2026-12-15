@@ -195,7 +195,7 @@ SCRIPT = [
       imgs=["clip:plane@10"]),
     S("year", "shot",
       "Those rules came at a cost. In 1963, Pan Am Flight 214 was hit by lightning over Maryland. A spark ignited fuel vapour in a tank, and the plane went down. It's the last US airliner crash blamed on lightning.",
-      imgs=["clip:lille@34*0.8"]),
+      imgs=["clip:myanmar@108*0.8"]),
     S("year", "statement",
       "A car on the road and a plane in the sky survive lightning the same way. Not by blocking it, but by giving it a path around you.",
       title="A PATH AROUND YOU", imgs=["clip:skysq@0*0.8"]),
@@ -252,7 +252,7 @@ SCRIPT = [
       imgs=["clip:carrain@4"]),
     S("million", "statement",
       "Lightning isn't rare and random. It's predictable. And that means it's beatable.",
-      title="PREDICTABLE, SO BEATABLE", imgs=["clip:myanmar@109*0.8"]),
+      title="PREDICTABLE, SO BEATABLE", imgs=["clip:skysq@6*0.8"]),
 
     # ==================== 6. HOW TO STAY ALIVE ====================
     S("payoff", "chapter", "", idx=6, hold=2.4),
