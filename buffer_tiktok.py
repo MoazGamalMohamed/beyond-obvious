@@ -124,13 +124,14 @@ def queued_posts(key, org_id, channel_id, direction="asc"):
              e["node"].get("text")) for e in edges]
 
 
-def covered_dates(key, channel_id):
+def covered_dates(key, channel_id, ignore_ids=()):
     """UTC dates (YYYY-MM-DD) that already have a Buffer post on this channel in
     a window around now (any status). Reads with a dueAt window and cursor
     pagination so the 50-post API cap cannot hide upcoming scheduled days,
     whatever order the API returns. Returns a set on success, or None if the
     channel/posts could not be read (so the caller can refuse to post rather
-    than risk a double-post)."""
+    than risk a double-post). ignore_ids: Buffer post ids that do not count as
+    covering a day (our own extras, see own_extra_ids)."""
     ch = next((c for c in channels(key) if c.get("id") == channel_id), None)
     if ch is None:
         log("top-up: channel", channel_id, "not found while reading existing posts."); return None
@@ -143,7 +144,7 @@ def covered_dates(key, channel_id):
         after = (", after: %s" % gstr(cursor)) if cursor else ""
         q = ("query { posts(first: 50%s, input: { organizationId: %s, filter: { "
              "channelIds: [%s], dueAt: { start: %s, end: %s } } }) { "
-             "pageInfo { hasNextPage endCursor } edges { node { dueAt } } } }"
+             "pageInfo { hasNextPage endCursor } edges { node { id dueAt } } } }"
              % (after, gstr(ch["org"]), gstr(channel_id), gstr(start_iso), gstr(end_iso)))
         st, j = gql(key, q)
         posts = ((j.get("data") or {}).get("posts")) or {}
@@ -152,8 +153,9 @@ def covered_dates(key, channel_id):
             log("top-up: covered-days query failed (HTTP %s): %s" % (st, str(j)[:300]))
             return None
         for e in edges:
-            due = (e.get("node") or {}).get("dueAt")
-            if due:
+            node = e.get("node") or {}
+            due = node.get("dueAt")
+            if due and node.get("id") not in ignore_ids:
                 days.add(due[:10])
         pi = posts.get("pageInfo") or {}
         if not pi.get("hasNextPage"):
@@ -314,6 +316,16 @@ def is_extra(it):
     return "-E" in ep and ep.rsplit("-E", 1)[-1].isdigit()
 
 
+def own_extra_ids(state):
+    """Buffer post ids of the extras this job queued itself (IZ-E04 etc.). An extra
+    shares its day with the regular daily post, so it must not make the top-up
+    think that day is covered: on Dec 16 the IZ-E04 teaser went into Buffer one
+    run before IZ-021, and IZ-021 was then skipped as \"day already has a post\".
+    Real duplicates are still blocked by the posted-fingerprint guard."""
+    return {v.get("buffer_post_id") for v in state["posted"].values()
+            if v.get("buffer_post_id") and is_extra({"episode": v.get("episode", "")})}
+
+
 def plan(sched, state, start, skip_dates=None):
     """Items still to hand to Buffer: [(publish_time, item, due_at_or_None)].
     Future slots are pre-scheduled inside Buffer (it publishes them on time even
@@ -385,7 +397,7 @@ def main():
         if TOPUP_ONLY_EMPTY:
             cid = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
             if cid:
-                got = covered_dates(key, cid)
+                got = covered_dates(key, cid, own_extra_ids(state))
                 if got is None:
                     log("top-up mode ON: could NOT read existing posts (post mode would refuse)")
                 else:
@@ -515,7 +527,7 @@ def main():
     # ---- post mode ----
     if TOPUP_ONLY_EMPTY:
         cid = tiktok_channel(key)
-        skip = covered_dates(key, cid)
+        skip = covered_dates(key, cid, own_extra_ids(state))
         if skip is None:
             log("top-up: could not read existing Buffer posts for the channel; refusing to "
                 "hand over anything to avoid double-posting. Re-run once Buffer is reachable.")
