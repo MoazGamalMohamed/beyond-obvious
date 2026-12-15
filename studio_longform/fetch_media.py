@@ -431,6 +431,11 @@ PINNED = {
     "sleep fuseli nightmare": {"file": "John Henry Fuseli - The Nightmare.JPG", "creator": "Henry Fuseli (1781), Detroit Institute of Arts", "license": "Public domain", "license_url": "",
                                "box": [0.0, 0.0, 1.0, 0.75]},          # keeps the incubus and the horse in frame
     "sleep iss crew quarters": {"nasa": "iss054e022260", "title": "View inside the crew quarters (ISS Expedition 54)", "creator": "NASA"},
+    "stars crab nebula": {"nasa": "PIA03606", "title": "The Crab Nebula, remnant of the supernova of 1054 (Hubble)", "creator": "NASA, ESA, J. Hester and A. Loll (Arizona State University)"},
+    "stars cassiopeia a": {"nasa": "GSFC_20171208_Archive_e002183", "title": "Cassiopeia A supernova remnant (Chandra, Hubble, Spitzer)", "creator": "NASA/CXC/SAO, NASA/STScI, NASA/JPL-Caltech"},
+    "stars sn 1987a": {"nasa": "stsci-h-p1708c-m-2000x2000", "title": "Supernova 1987A (Hubble)", "creator": "NASA, ESA, R. Kirshner and M. Mutchler (STScI)"},
+    "stars helix nebula": {"nasa": "PIA18164", "title": "The Helix Nebula, a dying Sun-like star (Hubble)", "creator": "NASA, ESA, STScI"},
+    "stars pillars of creation": {"nasa": "GSFC_20171208_Archive_e000842", "title": "The Pillars of Creation in infrared (Hubble)", "creator": "NASA, ESA, Hubble Heritage Team (STScI/AURA)"},
     # WL Jan 17 Antarctica (picked from lf-candidates contact sheets, Dec 8)
     "antarctica icebridge aircraft over ice": {"nasa": "GSFC_20171208_Archive_e001869", "title": "Amundsen Sea (Operation IceBridge)", "creator": "NASA"},
     "antarctica ellsworth range aerial": {"nasa": "GSFC_20171208_Archive_e001603", "title": "Ellsworth Range (Operation IceBridge)", "creator": "NASA"},
