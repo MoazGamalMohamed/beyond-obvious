@@ -97,7 +97,7 @@ def shot(c, i, u, d, t):
         cam(c, 1.0, CX, 1150, t=t); dark(c)
         items = [(300, 950, "sw"), (780, 950, "bell"), (300, 1420, "lighter"), (780, 1420, "phone")]
         for j, (x, y, kind) in enumerate(items):
-            a = seg(u, 0.05 * d + 0.15 * j * d, 0.15 * d + 0.15 * j * d)
+            a = seg(u, 0.15 * j * d, 0.06 * d + 0.15 * j * d) if j else 1.0
             if kind == "sw":
                 sw = skia.Path(); sw.addRoundRect(skia.Rect.MakeLTRB(x - 60, y - 90, x + 60, y + 90), 14, 14); stroke(c, sw, WHITE, 6, a)
                 stroke(c, line((x, y - 40), (x, y + 40)), WHITE, 12, a)
