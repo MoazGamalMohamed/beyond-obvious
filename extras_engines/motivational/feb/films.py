@@ -1,4 +1,4 @@
-"""February 2027 IZ motivational film specs (shots per sung line). make_film(ep, words, take) writes film.json."""
+"""February + March 2027 IZ motivational film specs (shots per sung line). make_film(ep, words, take) writes film.json."""
 import json, os
 
 def S(src, at, move="push", **kw):
@@ -70,6 +70,71 @@ FILMS = {
     S("vid:artemis1launch", "line:10", vs=324, speed=1, focus=[0.5, 0.5]),
     S("vid:kscsunrise", "line:11", vs=441, speed=1, focus=[0.62, 0.5]),
     S("KSC-20260410-PH-JNV01_0002", 51.0, "pull", focus=[0.5, 0.4]),        # outro: parachutes, coming home
+ ]),
+
+ # ---- March 2027 (Sundays Mar 7/14/21/28). Fresh NASA PD shots, none used in Dec-Feb films; no logos or name text.
+ "IZ913": dict(title="One More Try", bpm=108, next="Not Alone", shots=[
+    S("iss071e581260_alt", 0, "pull", focus=[0.57, 0.32]),            # intro: the Sun over the horizon, quiet before the fall
+    S("JSC2001-00006", "line:0", focus=[0.62, 0.6]),                  # bailout drill: the fall into the water
+    S("iss015e11769", "line:1", focus=[0.4, 0.45]),                   # a closed hatch, from the inside (ID strip cropped off)
+    S("SSC-20101110-S02327", "line:2", "pan_r", focus=[0.6, 0.45]),   # engine test firing: practice, again and again
+    S("NHQ201907120007", "line:3", "rise", focus=[0.68, 0.4]),        # silhouette climbing into the jet
+    S("KSC-20240525-PH-RKL01_0006", "line:4", "pull", focus=[0.5, 0.55]),
+    S("iss074e0604606", "line:5", "rise", focus=[0.4, 0.5]),           # crew looking up through the cupola
+    S("NHQ201812200007", "line:6", focus=[0.5, 0.55]),                 # parachute down in the snow
+    S("iss038e020224", "line:7", "pull", focus=[0.55, 0.5]),           # spacewalk over Earth
+    S("NHQ20261001_admin_0011", "line:8", "rise", focus=[0.48, 0.4]),  # booster coming back to land
+    S("iss038e020281", "line:9", focus=[0.45, 0.45]),
+    S("s93-50705", "line:10", "pull", focus=[0.5, 0.5]),               # back up out of the water
+    S("vid:artemis1launch", "line:11", vs=320.5, speed=1, focus=[0.5, 0.5]),   # ignition and liftoff
+ ]),
+ "IZ914": dict(title="Not Alone", bpm=84, next="Begin Again", shots=[
+    # take s12914 sings from 0.4 s, so the first lyric shot opens the film (title_mode "end", designed cover)
+    S("iss072e518461", 0, "pull", focus=[0.5, 0.45]),                  # an empty suit, alone in the airlock
+    S("iss070e091704", "line:1", "pan_r", focus=[0.5, 0.5]),           # heavy snow-covered ranges
+    S("iss074e0002581", "line:2", focus=[0.5, 0.55]),                  # the Himalayas resting on the land below
+    S("iss074e0381633", "line:3", focus=[0.3, 0.45]),
+    S("iss073e0420899", "line:4", "pull", focus=[0.5, 0.5]),           # eleven crew members together
+    S("iss040e091208", "line:5", focus=[0.55, 0.5]),                   # city lights at night
+    S("s120e008853", "line:6", "push", focus=[0.45, 0.45]),            # two crews' commanders holding hands through the hatch
+    S("iss055e074781", "line:7", focus=[0.4, 0.45]),                   # a visiting ship arriving
+    S("KSC-2011-2128", "line:8", focus=[0.32, 0.55]),                  # a hug on the runway
+    S("KSC-20230727-PH-FMX01_0004", "line:9", "pull", focus=[0.6, 0.55]),  # the recovery team holding on
+    S("iss073e0575226", "line:10", "rise", focus=[0.63, 0.5]),         # the station's robot hand (framed right of the arm's wordmark)
+    S("iss056e097867", "line:11", "pull", focus=[0.45, 0.5]),          # sunrise on the station's wings
+ ]),
+ "IZ915": dict(title="Begin Again", bpm=100, next="Little Wins", shots=[
+    S("iss038e000649", 0, "rise", focus=[0.55, 0.42]),                 # intro: the Moon over the dark limb, before dawn
+    S("iss010e15457", "line:0", focus=[0.5, 0.5]),                     # winter: colourless snow
+    S("iss072e617674", "line:1", "pull", focus=[0.55, 0.5]),           # storm clouds
+    S("iss032e009123", "line:2", "pan_r", focus=[0.4, 0.5]),           # green fields at the desert's edge (Nile valley)
+    S("as10-34-5013", "line:3", "pull", focus=[0.5, 0.5]),             # the whole Earth
+    S("iss073e1068530", "line:4", focus=[0.35, 0.45]),                 # orbital sunrise
+    S("iss053e023965", "line:5", "pan_l", focus=[0.55, 0.5]),          # aurora
+    S("iss040e069192", "line:6", focus=[0.3, 0.6]),
+    S("KSC-20181127-PH_JBS01_0005", "line:7", "rise", focus=[0.5, 0.45]),  # zinnias grown from seeds flown in space
+    S("KSC-07pd1307", "line:8", "pull", focus=[0.6, 0.5]),             # launch pad at dawn
+    S("iss052e004913", "line:9", focus=[0.4, 0.5]),
+    S("iss073e0490038", "line:10", focus=[0.3, 0.4]),
+    S("KSC-20181127-PH_JBS01_0013", "line:11", "pull", focus=[0.5, 0.5]),
+    S("iss073e0299808", 51.0, "push", focus=[0.5, 0.42]),               # outro: an orbital sunrise through the window
+ ]),
+ "IZ916": dict(title="Little Wins", bpm=112, next=None, shots=[
+    S("as17-140-21355", 0, focus=[0.6, 0.5]),                          # intro: a still, grey lunar plain
+    S("iss072e001650", "line:0", "pan_r", focus=[0.4, 0.5]),           # "the day felt grey": solid cloud cover
+    S("iss044e045825", "line:1", focus=[0.45, 0.45]),                  # sharing the first space-grown lettuce
+    S("PIA24648", "line:2", focus=[0.48, 0.45]),                       # a tiny helicopter, alone on Mars
+    S("as11-40-5880", "line:3", "pull", focus=[0.5, 0.6]),             # a footprint
+    S("iss073e0510684", "line:4", focus=[0.42, 0.45]),                 # thumbs up
+    S("iss069e036839", "line:5", focus=[0.7, 0.45]),
+    S("iss063e087668", "line:6", "pull", focus=[0.4, 0.45]),
+    S("KSC-20170808-PH_CSH01_0080", "line:7", "rise", focus=[0.45, 0.62]),  # a plant grown in orbit
+    S("iss016e013184", 35.6, "pull", focus=[0.48, 0.5]),                 # instrumental break: floating, smiling
+    S("iss060e006131", 39.4, "rise", focus=[0.45, 0.5]),                 # instrumental break: lettuce growing under red light
+    S("6900937", "line:8", "rise", focus=[0.4, 0.55]),                 # one step off the ladder
+    S("6975432", "line:9", "rise", focus=[0.5, 0.5]),                  # liftoff
+    S("iss073e0917010", "line:10", focus=[0.6, 0.5]),
+    S("2010-3378", "line:11", "pull", focus=[0.6, 0.45]),              # applause
  ]),
 }
 
