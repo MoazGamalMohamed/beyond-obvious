@@ -1126,7 +1126,7 @@ ALTS = {"كده": ["كِدَا", "كدا"], "قالي": ["قالّي", "قَال
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
-FIRST_MODE = {"وسط": "alt0", "لقت": "alt0", "واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
+FIRST_MODE = {"قنبلتين": "alt0", "وسط": "alt0", "لقت": "alt0", "واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
    # moaz Dec 13 20:50Z: «بس؟» came out bassa(h); feed plain بس
    # moaz Dec 13: vowelled «وَاحْدَة» lost its alif (heard وحدة); bare keeps it in 3/3 takes
     "وقعت": "alt0", "تموتك": "alt0", "هتموتك": "alt0", "مَيَّة": "bare", "المَيَّة": "bare", "بمية": "bare"}
