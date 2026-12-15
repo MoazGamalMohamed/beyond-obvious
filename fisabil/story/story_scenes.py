@@ -538,3 +538,29 @@ def warroom(c, t, u, p):
     S.soft_rect(c, 0, 1200, W, 1320, (20, 26, 40), 0.95)              # console desk
     S.glow(c, CX, 1230, 120, (90, 150, 210), 0.3)                     # console light
     _actor(c, t, u, p.get("actor") or {"pose": "stand", "x": 0.5, "y": 1360, "s": 0.54, "rim": "COLD"})
+
+
+@E.scene("tower")
+def tower(c, t, u, p):
+    """A dignified, non-graphic skyscraper-emergency backdrop for the 9/11 rescuer stories: two tall tower
+    silhouettes at dusk with scattered warm windows and smoke drifting high up. It NEVER depicts an impact
+    or a collapse in progress — only the standing towers, haze, and rising smoke. `smoke` in [0,1] sets how
+    much smoke drifts from the upper floors; the beat `actor` (a small rescuer/evacuee) can stand at the foot."""
+    S.sky(c, [(0.0, (48, 42, 54)), (0.5, (30, 28, 40)), (1.0, (13, 12, 18))])
+    sm = p.get("smoke", 0.0)
+    body = skia.Paint(AntiAlias=True, Color=col((10, 10, 15), 0.98))
+    win = skia.Paint(AntiAlias=True, Color=col((214, 182, 120), 0.13))
+    for bx, bw, top, sd in ((0.40, 148, 230, 11), (0.60, 148, 160, 23)):
+        x = bx * W
+        c.drawRect(skia.Rect.MakeLTRB(x - bw / 2, top, x + bw / 2, H), body)
+        for i in range(26):                                                    # faint warm windows (deterministic)
+            wy = top + 50 + (hash((sd, i)) % 100000) / 100000 * (H - 140 - top)
+            wx = x - bw / 2 + 16 + (hash((sd, i, 9)) % 100000) / 100000 * (bw - 46)
+            c.drawRect(skia.Rect.MakeLTRB(wx, wy, wx + 15, wy + 21), win)
+    if sm > 0.02:                                                              # smoke drifting high up only
+        for i in range(int(16 * sm)):
+            sx = 0.5 * W + (hash(i * 7) % 240 - 120)
+            sy = 250 - (i * 18 + t * 42) % 280
+            S.blob(c, sx, sy, 58, 70, (62, 60, 68), 0.26 * sm)
+        S.soft_rect(c, 0.34 * W, 150, 0.68 * W, 330, (52, 50, 58), 0.30 * sm, blur=40)
+    _actor(c, t, u, p.get("actor"))
