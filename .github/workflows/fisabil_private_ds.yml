@@ -52,6 +52,7 @@ jobs:
           git -C "$W" show FETCH_HEAD:_xfer/key.enc > key.enc
           git -C "$W" show FETCH_HEAD:_xfer/plain.sha256 > plain.sha256
           openssl pkeyutl -decrypt -inkey priv.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out key.bin
+          tr -d '\r\n' < key.bin > key.tmp && mv key.tmp key.bin     # a key written on Windows may end in CRLF
           for f in $(git -C "$W" ls-tree --name-only FETCH_HEAD _xfer/ | grep bundle.part | sort); do
             git -C "$W" show "FETCH_HEAD:$f"
           done | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin > "$RUNNER_TEMP/ds/$(jq -r '.file // "fs_private.tar"' "$W/fisabil/private_ds.json")"
