@@ -12,10 +12,10 @@ Facts used (kept conservative; checked Dec 2026):
  2 Ships' speed is measured in knots because sailors counted knots in a rope: the chip log, a weighted wooden board on
    a line knotted at regular spaces, was thrown over the stern and the knots running out were counted while a small
    sand glass ran (about 28-30 s); one knot = one nautical mile per hour = 1.852 km/h (NOAA).            -> TRUE
- 3 "Red sky at night, sailor's delight; red sky in the morning, sailor's warning" works: in the mid-latitudes weather
-   mostly moves from west to east, so a red evening sky (sunlight through clear, dry air to the west) often means
-   fair weather is coming, and a red morning sky (clear to the east) can mean the clear spell is passing and cloud is
-   on its way. Not reliable everywhere (Met Office; NOAA). An old saying (Matthew 16).                 -> MOSTLY TRUE
+ 3 "Pipe down" came from a ship's whistle: the boatswain's call ("pipe") gave orders by tune; "piping down the
+   hammocks" ended the day (crew below, lights out, quiet); figurative "be quiet" from the late 1800s (Etymonline;
+   Royal Navy / Royal Museums Greenwich).                                                                    -> TRUE
+   (Dec 15: replaces "red sky at night", already tested in the Dec 23 weather film.)
  4 The sea is blue because it reflects the sky: reflection adds some blue at the surface, but water itself absorbs
    red light a little, so a deep body of water looks blue even under cloud; C. V. Raman studied this on a voyage in
    1921, work that led to the Raman effect and his 1930 Nobel Prize (NOAA Ocean Service; Nobel Prize).  -> MOSTLY MYTH
@@ -29,8 +29,10 @@ Facts used (kept conservative; checked Dec 2026):
  8 "By and large" is a sailing term: sailing "by" = close to the wind; "large" = with the wind from behind or the side;
    a ship that handled well by and large handled well on every course; recorded from the 1660s (Etymonline).
                                                                                                               -> TRUE
- 9 "Feeling blue" comes from ships flying blue flags when the captain died: no record supports it; blue has meant
-   "sad" in English for more than 600 years, since Chaucer's time, late 1300s (Etymonline).                -> MYTH
+ 9 "A square meal" comes from sailors' square plates: a popular ship-tour story with no evidence; "square" = fair,
+   honest, proper since the 1500s ("square deal"); "square meal" appears in US restaurant adverts in the 1850s
+   (Etymonline; Phrase Finder; Royal Museums Greenwich).                                                       -> MYTH
+   (Dec 15: replaces "feeling blue", tested in the Mar 10 colour film.)
 No voiced grunts or interjections: every line is a real sentence; splashes, flaps and bells are SFX.
 
   python film_sea_sayings.py prep | render I N | assemble N | stills t1,t2 | qa | thumb
@@ -111,27 +113,25 @@ SEGMENTS = [
           idiom=("at a rate of knots", "very fast")),
         A("out", 0.9),
     ]),
-    dict(key="redsky", set="dusk", music="Fluffing_a_Duck", n=3, chapter="3. Red sky",
-         saying="RED SKY AT NIGHT, SAILOR'S DELIGHT", verdict="MOSTLY_TRUE", beats=[
+    dict(key="redsky", set="dusk", music="Fluffing_a_Duck", n=3, chapter="3. Pipe down",
+         saying="'PIPE DOWN' CAME FROM A SHIP'S WHISTLE", verdict="TRUE", board="'Pipe down' came from a ship's whistle", beats=[
         A("in", 0.8),
-        K("Saying number three. Red sky at night, sailor's delight. Red sky in the morning, sailor's warning. Does it work?",
+        K("Saying number three. When someone tells you to pipe down, that comes from a whistle on old sailing ships. True, or myth?",
           "sly", act="card", pad=0.1),
         A("guess", GUESS),
-        B("Myth! The sky is red because the Sun is embarrassed about going to bed.", "happy", act="blush", pad=0.2),
-        K("In many places, like Europe and North America, the weather mostly travels from west to east.", "wise",
-          act="westeast", chip="WEATHER MOVES WEST TO EAST"),
-        K("At sunset, the Sun is in the west. If the sky glows red, the air out west is clear and dry.", "wise",
-          act="evening", chip="RED EVENING: CLEAR WEST"),
-        K("And since the weather comes from the west, that clear air is heading your way. Good sailing tomorrow!", "happy",
-          chip="FAIR WEATHER COMING"),
-        K("A red sunrise means the clear sky has already passed to the east, and clouds may be coming next.", "wise",
-          act="morning", chip="RED MORNING: CLOUDS NEXT?"),
-        K("It works quite often, but not every time, and not everywhere on Earth. So it's mostly true.", "sly",
-          chip="OFTEN, NOT ALWAYS"),
-        B("I'll wear my sunglasses, just in case.", "happy", act="shades", pad=0.2),
-        K("Mostly true!", "happy", act="stamp", verdict="MOSTLY_TRUE", pad=0.9),
-        K("So red sky at night, sailor's delight means a red sunset often brings good weather.", "wise", act="idiom",
-          idiom=("red sky at night, sailor's delight", "a red sunset often brings good weather")),
+        B("Myth! Pipe down is what you say when I sing in the bath.", "happy", act="blush", pad=0.2),
+        K("On big sailing ships, orders were given with a special whistle called a bosun's call. Sailors called it a pipe.", "wise",
+          act="westeast", chip="THE BOSUN'S PIPE"),
+        K("Different tunes meant different orders. One meant all hands on deck. Another meant time to eat.", "happy",
+          act="evening", chip="EVERY TUNE = AN ORDER"),
+        K("And at the end of the day, the bosun piped down: the signal for the crew to go below, climb into their hammocks, and be quiet.",
+          "wise", act="morning", chip="PIPED DOWN: LIGHTS OUT"),
+        K("On land, pipe down soon came to mean be quiet. Navies still use the bosun's call today.", "sly",
+          chip="NOW: BE QUIET"),
+        B("Then I'll be very quiet. Starting tomorrow.", "happy", act="shades", pad=0.2),
+        K("True!", "happy", act="stamp", verdict="TRUE", pad=0.9),
+        K("So if someone tells you to pipe down, they want you to be quieter.", "wise", act="idiom",
+          idiom=("pipe down", "be quieter")),
         A("out", 0.9),
     ]),
     dict(key="blue", set="river", music="Sneaky_Snitch", n=4, chapter="4. The deep blue sea",
@@ -241,30 +241,32 @@ SEGMENTS = [
           idiom=("by and large", "on the whole, mostly")),
         A("out", 0.9),
     ]),
-    dict(key="feelblue", set="kitchen", music="Carefree", n=9, chapter="9. Feeling blue",
-         saying="'FEELING BLUE' CAME FROM SHIPS FLYING BLUE FLAGS", verdict="MYTH", beats=[
+    dict(key="feelblue", set="kitchen", music="Carefree", n=9, chapter="9. A square meal",
+         saying="'A SQUARE MEAL' COMES FROM SAILORS' SQUARE PLATES", verdict="MYTH", board="'A square meal' comes from square plates", beats=[
         A("in", 0.8),
-        K("And saying number nine. Feeling blue comes from ships that flew a blue flag when their captain died. True, or myth?",
+        K("And saying number nine. A square meal comes from sailors, who ate their dinner off square wooden plates. True, or myth?",
           "sly", act="card", pad=0.1),
         A("guess", GUESS),
-        B("True! I'm a captain. I don't want a blue flag.", "sad", act="flag", pad=0.2),
-        K("It's a sad and lovely story. But there's no record of ships doing it.", "wise",
-          act="noflag", chip="NO RECORD OF BLUE FLAGS"),
-        K("And people were already using blue to mean sad more than six hundred years ago, in poems from the thirteen hundreds.",
-          "wise", act="poem", chip="BLUE = SAD: 1300s"),
-        K("That's long before most of the ships in the story. Nobody knows exactly why blue became the sad colour.", "happy",
-          chip="NOBODY KNOWS WHY"),
-        B("Good. I feel much less blue now.", "happy", act="cheer", pad=0.2),
+        B("True! Square plates are better. The peas can't roll off the corners.", "happy", act="flag", pad=0.2),
+        K("You'll hear this story on lots of ship tours. Some sailors did eat from wooden boards. But nobody has found any link to the saying.",
+          "wise", act="noflag", chip="SQUARE PLATES: NO LINK"),
+        K("For hundreds of years, square has also meant fair and proper, like a square deal.", "wise",
+          act="poem", chip="SQUARE = FAIR AND PROPER"),
+        K("A square meal turns up in the eighteen fifties, in American restaurant adverts promising a proper, filling dinner.",
+          "happy", chip="1850s: RESTAURANT ADS"),
+        K("Real sailors' dinners weren't very square anyway. Mostly hard ship's biscuits and salted meat, kept in barrels for months.",
+          "sly", chip="SHIP'S BISCUITS + SALT MEAT"),
+        B("A proper, filling dinner. That's my favourite shape.", "happy", act="cheer", pad=0.2),
         K("Myth!", "happy", act="stamp", verdict="MYTH", pad=0.9),
-        K("So if you're feeling blue, you're feeling sad.", "wise", act="idiom",
-          idiom=("feeling blue", "feeling sad")),
+        K("So a square meal is a proper, filling meal.", "wise", act="idiom",
+          idiom=("a square meal", "a proper, filling meal")),
         A("out", 0.9),
     ]),
     dict(key="outro", set="day", music="Carefree", chapter="The scoreboard", beats=[
         A("in", 0.8),
         K("So, let's count them up!", "happy", act="board", pad=0.1),
         A("board_fill", 6.2),
-        K("That's four true, one mostly true, two mostly myths, and two myths. How many did you get right? Tell us in the comments!",
+        K("That's five true, two mostly myths, and two myths. How many did you get right? Tell us in the comments!",
           "happy", act="cta", pad=0.3),
         B("I got all of them right!", "excited"),
         K("Bruno. You got one of them.", "sly", pad=0.3),
@@ -289,7 +291,7 @@ CUES = {
     "walk": [("tick2", 0.2 + 0.35 * i, None) for i in range(4)], "hop": [("boing", 0.2, 0.5)],
     "earring": [("sparkle", 0.3, 0.5)], "norecord": [("dundun", 0.0, None)], "pose": [("sparkle", 0.2, 0.5)],
     "sway": [("waves", 0.0, 1.4)], "wave": [("swish", 0.2, None)], "by": [("flap", 0.2, 0.8)], "salute": [("ding", 0.3, None)],
-    "flag": [("flap", 0.2, 0.8)], "cheer": [("sparkle", 0.2, 0.6)],
+    "flag": [("boing", 0.2, 0.4)], "cheer": [("sparkle", 0.2, 0.6)],
     "board_fill": [("ding", 0.25 + 0.62 * i, None) for i in range(9)], "dry": [("sparkle", 0.3, 0.6)],
     "sway2": [("waves", 0.0, 1.2)], "end": [("ding", 0.2, None)],
 }
@@ -443,8 +445,7 @@ def montage_sea(c, who, T):
     elif who == "knots":
         rope_coil(c, W / 2 - 140, 760, 2.0, knots=6); sand_timer(c, W / 2 + 260, 640, 1.6, q=(T * 0.3) % 1)
     elif who == "red":
-        c.arc(W / 2, 760, 190, math.pi, 2 * math.pi); c.set_source_rgba(*SUNSET, 1); c.fill()
-        waves_row(c, 0, W, 760, T, col=SEA_D, amp=14)
+        bosun_pipe(c, W / 2, 700, 3.2)
     elif who == "blue":
         bucket(c, W / 2, 760, 2.2)
     elif who == "plank":
@@ -553,16 +554,30 @@ def w_redsky(c, s):
     camx, zoom = cam_base(s, 0, 1.0)
     return camx, zoom, lambda: _w_redsky(c, s)
 
+def bosun_pipe(c, x, y, s=1.0, a=1.0):
+    """A boatswain's call: a thin curved tube with a ball (the 'buoy') at one end."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.set_line_cap(1)
+    c.move_to(-90, -10); c.curve_to(-30, -40, 40, -40, 80, 0)
+    c.set_source_rgba(*INK, a); c.set_line_width(20); c.stroke_preserve()
+    c.set_source_rgba(0.80, 0.66, 0.30, a); c.set_line_width(12); c.stroke()
+    c.move_to(-40, -30); c.line_to(-40, 40); c.set_source_rgba(*INK, a); c.set_line_width(8); c.stroke()
+    c.arc(90, 8, 26, 0, 2 * math.pi); c.set_source_rgba(0.80, 0.66, 0.30, a); c.fill_preserve()
+    c.set_source_rgba(*INK, a); c.set_line_width(4); c.stroke()
+    c.restore()
+
+def _note(c, x, y, a=1.0):
+    c.arc(x, y, 12, 0, 2 * math.pi); c.set_source_rgba(*INK, a); c.fill()
+    c.move_to(x + 11, y); c.line_to(x + 11, y - 46); c.line_to(x + 30, y - 34); c.set_line_width(5); c.stroke()
+
 def _w_redsky(c, s):
     t = s.t; T = s.T
-    bl, sh = B_(s, "blush"), B_(s, "shades")
+    bl = B_(s, "blush")
     bob = dog_bob(s, mouth(s, "bruno"))
     bruno(c, s, BX, look=(-1, 0))
     if bl["t0"] <= t < bl["t1"] + 0.5:
-        for sx in (-1, 1):
-            ell(c, BX + sx * 60, GY - 230 + bob, 22, 12); c.set_source_rgba(1.0, 0.45, 0.45, 0.6); c.fill()
-    if t >= sh["t0"]:
-        sunglasses(c, BX + 10, GY - 268 + bob - 120 * (1 - ease(prog(t, sh["t0"], sh["t0"] + 0.4))), 0.9)
+        for k in range(3):
+            _note(c, BX + 90 + 50 * k, GY - 360 + bob - 20 * math.sin(T * 5 + k), a=0.8)
     hat_on(c, s, bob)
     kiki(c, s, KX, look=(1, 0))
 
@@ -572,30 +587,27 @@ def redsky_overlay(c, s):
     if not (we["t0"] <= t < mo["t1"] + 2.0): return
     a = win(s, "westeast", "morning", e1=2.0)
     x0, y0, w, h = 1180, 250, 660, 440
-    panel(c, x0, y0, w, h, a, tag="WHY IT OFTEN WORKS")
-    c.save(); rrect(c, x0 + 20, y0 + 60, w - 40, h - 80, 20); c.clip()
-    morning = t >= mo["t0"]
-    g = cairo.LinearGradient(x0, 0, x0 + w, 0)
-    if morning:
-        g.add_color_stop_rgba(0, 0.55, 0.60, 0.70, a); g.add_color_stop_rgba(1, *SUNSET, a)
+    panel(c, x0, y0, w, h, a, tag="THE BOSUN'S CALL")
+    if t < mo["t0"]:
+        q = ease(prog(t, we["t0"] + 0.2, we["t0"] + 0.8))
+        bosun_pipe(c, x0 + 190, y0 + 260, 1.4, a=a * q)
+        if t >= ev["t0"]:
+            q2 = ease(prog(t, ev["t0"] + 0.2, ev["t0"] + 0.8))
+            for k, txt in enumerate(("ALL HANDS ON DECK", "TIME TO EAT", "LIGHTS OUT")):
+                _note(c, x0 + 380, y0 + 150 + 90 * k, a=a * q2)
+                label(c, txt, x0 + 530, y0 + 140 + 90 * k, 26, a=a * q2)
+        else:
+            label(c, "A 'PIPE'", x0 + 500, y0 + 250, 44, a=a * q)
     else:
-        g.add_color_stop_rgba(0, *SUNSET, a); g.add_color_stop_rgba(1, 0.20, 0.25, 0.45, a)
-    c.set_source(g); c.paint()
-    sx = x0 + (w - 90 if morning else 90)
-    c.arc(sx, y0 + 330, 60, math.pi, 2 * math.pi); c.set_source_rgba(1.0, 0.85, 0.40, a); c.fill()
-    if morning:                                            # clouds arriving from the west
-        q = ease(prog(t, mo["t0"] + 0.3, mo["t0"] + 2.0))
-        for k in range(3):
-            cx = x0 + 60 + 90 * k + 120 * q
-            for j in range(3): c.arc(cx + 30 * j, y0 + 160 + 10 * math.sin(k + j), 32, 0, 2 * math.pi)
-            c.set_source_rgba(0.45, 0.48, 0.55, a); c.fill()
-    waves_row(c, x0, x0 + w, y0 + 340, T, a=a, col=SEA_D, amp=5, depth=h - 340)
-    c.restore()
-    q = ease(prog(t, we["t0"] + 0.3, we["t0"] + 0.9))
-    arrow(c, x0 + 160, y0 + 110, x0 + 500, y0 + 110, a=a * q, col=(1, 1, 1), lw=7)
-    label(c, "WEST", x0 + 90, y0 + 122, 32, a=a * q, col=(1, 1, 1))
-    label(c, "EAST", x0 + 575, y0 + 122, 32, a=a * q, col=(1, 1, 1))
-    label(c, "WEATHER MOVES THIS WAY", x0 + w / 2, y0 + 410, 30, a=a * q, col=(1, 1, 1))
+        q = ease(prog(t, mo["t0"] + 0.2, mo["t0"] + 0.8))
+        for k in range(3):                                 # hammocks below deck
+            hx = x0 + 130 + 200 * k; hy = y0 + 230
+            c.move_to(hx - 80, hy - 40); c.curve_to(hx - 40, hy + 30, hx + 40, hy + 30, hx + 80, hy - 40)
+            c.set_source_rgba(0.85, 0.80, 0.68, a * q); c.set_line_width(16); c.stroke()
+        c.set_source_rgba(0.10, 0.12, 0.25, 0.45 * a * ease(prog(t, mo["t0"] + 1.0, mo["t0"] + 2.0)))
+        rrect(c, x0 + 20, y0 + 60, w - 40, h - 80, 20); c.fill()
+        label(c, "PIPED DOWN", x0 + w / 2, y0 + 360, 52, a=a * q, col=RED)
+        label(c, "go below, be quiet", x0 + w / 2, y0 + 405, 28, a=a * q)
 
 # ---------- 4 the deep blue sea (river)
 def w_blue(c, s):
@@ -811,37 +823,44 @@ def w_feelblue(c, s):
     camx, zoom = cam_base(s, 0, 1.0)
     return camx, zoom, lambda: _w_feelblue(c, s)
 
+def square_plate(c, x, y, s=1.0, a=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rrect(c, -70, -70, 140, 140, 10); c.set_source_rgba(0.70, 0.50, 0.30, a); c.fill_preserve()
+    c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
+    for k in range(5):
+        c.arc(-30 + 15 * k, -10 + 8 * (k % 2), 10, 0, 2 * math.pi); c.set_source_rgba(0.40, 0.75, 0.35, a); c.fill()
+    c.restore()
+
 def _w_feelblue(c, s):
     t = s.t; T = s.T
     fl, ch = B_(s, "flag"), B_(s, "cheer")
     bob = dog_bob(s, mouth(s, "bruno"))
-    if fl["t0"] <= t < ch["t0"] + 0.6:
-        flag(c, BX + 150, GY, 0.6, a=1 - ease(prog(t, ch["t0"], ch["t0"] + 0.6)), T=T)
     jump = -50 * math.sin(math.pi * prog(t, ch["t0"], ch["t0"] + 0.5)) if ch["t0"] <= t < ch["t0"] + 0.5 else 0
     bruno(c, s, BX, look=(-1, 0), jump=jump)
+    if fl["t0"] <= t < fl["t1"] + 0.8 or ch["t0"] <= t < ch["t1"] + 0.6:
+        square_plate(c, BX + 150, GY - 200 + bob + jump, 0.8)
     hat_on(c, s, bob)
     kiki(c, s, KX, look=(1, 0))
 
 def feelblue_overlay(c, s):
     t = s.t; T = s.T
     nf, pm = B_(s, "noflag"), B_(s, "poem")
-    if not (nf["t0"] <= t < pm["t1"] + 2.0): return
-    a = win(s, "noflag", "poem", e1=2.0)
+    if not (nf["t0"] <= t < pm["t1"] + 4.0): return
+    a = win(s, "noflag", "poem", e1=4.0)
     x0, y0, w, h = 1180, 250, 660, 440
-    panel(c, x0, y0, w, h, a, tag="WHEN DID BLUE MEAN SAD?")
+    panel(c, x0, y0, w, h, a, tag="WHERE 'SQUARE MEAL' CAME FROM")
     ly = y0 + 250
-    c.move_to(x0 + 60, ly); c.line_to(x0 + w - 60, ly); c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
     q = ease(prog(t, nf["t0"] + 0.2, nf["t0"] + 0.8))
-    flag(c, x0 + 470, ly - 20, 0.45, a=a * q, T=T)
-    c.move_to(x0 + 440, ly - 150); c.line_to(x0 + 560, ly - 40); c.set_source_rgba(*RED, a * q); c.set_line_width(8); c.stroke()
-    label(c, "BLUE FLAGS: NO RECORD", x0 + 480, ly + 60, 28, a=a * q, col=RED)
+    square_plate(c, x0 + 480, ly - 60, 1.0, a=a * q)
+    c.move_to(x0 + 400, ly - 140); c.line_to(x0 + 560, ly + 20); c.set_source_rgba(*RED, a * q); c.set_line_width(8); c.stroke()
+    label(c, "NO LINK FOUND", x0 + 480, ly + 80, 28, a=a * q, col=RED)
     if t >= pm["t0"]:
         q2 = ease(prog(t, pm["t0"] + 0.2, pm["t0"] + 0.8))
-        x = x0 + 150
-        c.arc(x, ly, 14, 0, 2 * math.pi); c.set_source_rgba(*BLUE, a * q2); c.fill()
-        label(c, "1300s", x, ly - 40, 44, a=a * q2)
-        label(c, "BLUE = SAD", x, ly + 60, 32, a=a * q2, col=BLUE)
-        label(c, "IN POEMS", x, ly + 100, 26, a=a * q2)
+        x = x0 + 170
+        label(c, "SQUARE =", x, ly - 70, 40, a=a * q2)
+        label(c, "FAIR, PROPER", x, ly - 20, 34, a=a * q2, col=BLUE)
+        label(c, "1850s ADS:", x, ly + 60, 30, a=a * q2)
+        label(c, "'SQUARE MEALS'", x, ly + 100, 30, a=a * q2, col=RED)
 
 # ---------- outro (day)
 def w_outro(c, s):
@@ -915,7 +934,7 @@ E.QUIZ = QUIZ
 E.CUES = CUES
 E.sfx = sfx
 E.WORLD = WORLD
-E.MONTAGE = [("THREE SHEETS?", "sheets"), ("COUNTING KNOTS?", "knots"), ("RED SKY AT NIGHT?", "red"),
+E.MONTAGE = [("THREE SHEETS?", "sheets"), ("COUNTING KNOTS?", "knots"), ("PIPE DOWN?", "red"),
              ("WHY IS THE SEA BLUE?", "blue"), ("WALK THE PLANK?", "plank"), ("SEA LEGS?", "legs")]
 E.MONTAGE_ART = montage_sea
 E.TITLE_SUB = "Sea sayings put to the test"
@@ -931,18 +950,18 @@ E.QA_ACTS = ("open", "cap", "boat", "montage", "title", "card", "guess", "bedshe
              "by", "large", "both", "salute", "flag", "noflag", "poem", "cheer", "board_fill", "dry", "sway2", "end")
 E.TEXTS = dict(
     title="Were Sailors Really \"Three Sheets to the Wind\"? Sea Sayings Put to the Test ⚓",
-    hook=("Is a ship's speed really counted in knots of rope? Does red sky at night really mean good weather? Why is the "
+    hook=("Is a ship's speed really counted in knots of rope? Where does pipe down come from? Why is the "
           "sea blue? Kiki and Captain Bruno put nine sayings from the sea to the test, and learn what each one really "
           "means. Guess along and keep score: how many will you get right?"),
     facts=("Every fact is checked: what a 'sheet' is on a sailing ship and the 1821 first printing (Phrase Finder), the "
-           "chip log and the knot (NOAA), why red sky at night often works (Met Office), why deep water looks blue "
+           "chip log and the knot (NOAA), the bosun's pipe and piping down (Royal Museums Greenwich), why deep water looks blue "
            "(NOAA; C. V. Raman, 1921), how rarely anyone walked the plank (Royal Museums Greenwich), the earring "
-           "funeral story (no record), sea legs and land sickness (NIH), 'by and large' (Etymonline, 1660s), and blue "
-           "meaning sad since the 1300s (Etymonline)."),
+           "funeral story (no record), sea legs and land sickness (NIH), 'by and large' (Etymonline, 1660s), and the "
+           "square-plate story behind 'a square meal' (Etymonline; Phrase Finder)."),
     hashtags="#IdiomZoo #idioms #learnenglish #mythbusting #funfacts #sea",
     tags=["idiom zoo", "sea sayings", "idioms", "english idioms", "learn english", "three sheets to the wind",
-          "rate of knots", "red sky at night", "deep blue sea", "walk the plank", "learn the ropes", "sea legs",
-          "by and large", "feeling blue", "myth busting", "sailing facts"])
+          "rate of knots", "pipe down", "deep blue sea", "walk the plank", "learn the ropes", "sea legs",
+          "by and large", "square meal", "myth busting", "sailing facts"])
 
 if __name__ == "__main__":
     E.main(sys.argv)
