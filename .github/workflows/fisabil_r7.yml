@@ -152,11 +152,7 @@ jobs:
           for i in $(seq 1 30); do kaggle datasets status "$KAGGLE_USERNAME/$DS" 2>&1 | grep -qi ready && break; sleep 20; done
           rm -rf ~/.kaggle /tmp/ds
           mkdir -p fisabil/$OUTD; cp /tmp/r7out/r7_summary.json fisabil/$OUTD/
-          openssl rand -hex 32 | tr -d '\r\n' > key.bin
-          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin -in /tmp/r7out/r7_adapters.tar -out fisabil/$OUTD/r7_adapters.enc
-          openssl pkeyutl -encrypt -pubin -inkey fisabil/round7_pub.pem -pkeyopt rsa_padding_mode:oaep -in key.bin -out fisabil/$OUTD/key.enc
-          sha256sum /tmp/r7out/r7_adapters.tar | cut -d' ' -f1 > fisabil/$OUTD/r7_adapters.sha256
-          rm -f key.bin
+          sha256sum /tmp/r7out/r7_adapters.tar | cut -d' ' -f1 > fisabil/$OUTD/r7_adapters.sha256   # adapters (~200 MB) live only in the private Kaggle dataset
           MSG="Fi Sabil: $OUTD trained adapters saved"
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
           git add --sparse "fisabil/$OUTD" && git commit -qm "$MSG (run $GITHUB_RUN_ID)"

@@ -213,6 +213,13 @@ if __name__ == "__main__":
     if sys.argv[1] == "evalone":                  # evalone TAG ADAPTER_DIR PRIV FSDIR OUT.json: merge one checkpoint, gate-test it
         tag, ad, priv, fsdir, out = sys.argv[2:7]
         spk = os.environ.get("R7_SPEAKER", "P")
+        if tag.endswith("m") and not os.path.exists(ad):   # r7m = weight average of the A and B checkpoints
+            from safetensors.torch import load_file, save_file
+            root = os.path.dirname(ad); a, b = f"{root}/{tag[:-1]}a", f"{root}/{tag[:-1]}b"
+            os.makedirs(ad, exist_ok=True); shutil.copy(f"{a}/adapter_config.json", ad)
+            ta, tb = load_file(f"{a}/adapter_model.safetensors"), load_file(f"{b}/adapter_model.safetensors")
+            save_file({k: (ta[k].float() + tb[k].float()).div(2).to(ta[k].dtype) for k in ta}, f"{ad}/adapter_model.safetensors")
+            print("averaged", a, b)
         base = "/tmp/m/merged860" if spk == "P" else "/tmp/m/mergedM3"
         mdir = f"/tmp/m/merged_{tag}"
         m = sh([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", base, "--lora_adapter", ad, "--output_dir", mdir])
