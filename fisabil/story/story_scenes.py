@@ -440,3 +440,77 @@ def stand_look(c, t, u, p):
     for a in acts:
         a = dict(a); a.setdefault("y", gy); a.setdefault("pose", "stand")
         _actor(c, t, u, a)
+
+
+# ============================================================ added for Feb/Mar
+@E.scene("crocodile")
+def crocodile(c, t, u, p):
+    """A swamp/river at dusk; a long crocodile silhouette with a ridged back and long snout. `roll` in [0,1]
+    spins it (the death roll); `cx` river position; the victim is the beat `actor`."""
+    E.stage(c, p.get("sky", "DUSK"), t=t)
+    S.glow(c, W * 0.5, 480, 280, p.get("glow", (120, 130, 100)), 0.2)
+    for k, (yb, clr, amp, sp) in enumerate([(1200, (18, 34, 30), 20, 0.5), (1380, (10, 24, 20), 34, 0.8),
+                                            (1560, (5, 14, 11), 54, 1.1)]):   # river swells
+        path = skia.Path(); path.moveTo(-40, H)
+        for x in range(-40, W + 60, 36):
+            path.lineTo(x, yb + amp * math.sin(x * 0.006 + t * sp + k))
+        path.lineTo(W + 40, H); path.close()
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color=col(clr, 0.97)))
+    _actor(c, t, u, p.get("actor"))
+    cx = p.get("cx", 0.5) * W; cy = 1300 + 10 * math.sin(t * 0.7); roll = p.get("roll", 0.0)
+    def croc(cc):
+        cc.save(); cc.translate(cx, cy); cc.rotate(40 * roll * math.sin(t * 5))   # death-roll spin
+        cc.drawOval(skia.Rect.MakeLTRB(-260, -36, 160, 48), skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))   # body
+        cc.drawRect(skia.Rect.MakeLTRB(150, -26, 330, 10), skia.Paint(Color=col(S.N.WHITE)))                    # long snout
+        cc.drawPath(skia.Path().addPoly([skia.Point(-260, -30), skia.Point(-420, -4), skia.Point(-260, 20)], True) or skia.Path(),
+                    skia.Paint(AntiAlias=True, Color=col(S.N.WHITE)))                                            # tail
+        rp = skia.Path(); rp.moveTo(-200, -36)                                                                  # ridged back
+        for i in range(8): rp.lineTo(-200 + i * 44, -36 - (16 if i % 2 else 4))
+        cc.drawPath(rp, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=10, Color=col(S.N.WHITE)))
+        cc.restore()
+    S.silo(c, croc, rim=p.get("brim", (235, 120, 90)), rim_a=0.5, tint=(9, 11, 8))
+    S.glow(c, cx + 140, cy - 24, 14, (240, 90, 70), 0.6)                                                        # eye-shine
+    for i in range(5):
+        S.blob(c, cx - 40 + 50 * math.sin(t * 3 + i), cy + 60 + 16 * math.sin(t * 4 + i), 12, 8, (170, 180, 175), 0.3 * (roll + 0.3), add=True)
+
+
+@E.scene("waterfall")
+def waterfall(c, t, u, p):
+    """A tall cascade plunging down the frame with mist below and dark cliffs at the sides. `fall` in [0,1] drops
+    the actor over the lip (set the beat `actor` with pose 'fall')."""
+    S.sky(c, [(0.0, (30, 40, 58)), (1.0, (12, 18, 30))])
+    for x in (W * 0.1, W * 0.9):                                                                                # cliff walls
+        S.soft_rect(c, x - 180, 0, x + 180, H, (8, 12, 18), 0.97)
+    lip = p.get("lip", 420)
+    S.soft_rect(c, W * 0.24, lip - 30, W * 0.76, lip, (20, 30, 44), 0.9)                                        # top ledge
+    r = np.random.RandomState(7)
+    for i in range(44):                                                                                        # falling water columns
+        wx = W * 0.26 + (i / 44.0) * (W * 0.48) + 6 * math.sin(t * 2 + i)
+        yy = (lip + (t * 900 + i * 90) % (H - lip))
+        S.soft_rect(c, wx - 9, yy, wx + 9, yy + 150, (150, 185, 215), 0.22, blur=6)
+    S.soft_rect(c, W * 0.24, lip, W * 0.76, H, (110, 150, 185), 0.14, blur=22)                                  # sheet haze
+    for i in range(16):                                                                                        # mist at the base
+        S.blob(c, W * 0.5 + r.uniform(-420, 420), H - 160 + 40 * math.sin(t * 1.5 + i), r.uniform(60, 120), r.uniform(30, 60),
+               (200, 220, 240), 0.1, add=True)
+    _actor(c, t, u, p.get("actor"))
+
+
+@E.scene("volcano")
+def volcano(c, t, u, p):
+    """A volcanic cone against an ash sky, glowing crater, falling embers. `erupt` in [0,1] throws a bright
+    column + pyroclastic glow; the beat `actor` (a villager) can stand at the foot or be omitted."""
+    S.sky(c, [(0.0, (40, 22, 20)), (0.55, (26, 16, 18)), (1.0, (10, 8, 10))])
+    erupt = p.get("erupt", 0.0)
+    cone = skia.Path(); cx = p.get("cx", 0.52) * W
+    cone.moveTo(cx - 520, H); cone.lineTo(cx - 130, 560); cone.lineTo(cx + 110, 560); cone.lineTo(cx + 560, H); cone.close()
+    c.drawPath(cone, skia.Paint(AntiAlias=True, Color=col((12, 9, 10), 0.98)))
+    S.glow(c, cx - 10, 560, 150 + 60 * erupt + 20 * math.sin(t * 8), (255, 110, 50), 0.4 + 0.4 * erupt)         # crater glow
+    if erupt > 0.05:
+        S.soft_rect(c, cx - 70, 180, cx + 50, 580, (255, 140, 60), 0.3 * erupt, blur=30)                        # eruption column
+        S.glow(c, cx, 420, 320 * erupt, (240, 90, 40), 0.35 * erupt)
+        for i in range(int(26 * erupt)):                                                                        # embers
+            ex = cx + (hash(i) % 700 - 350) * erupt; ey = 560 - (i * 20 + t * 240) % 520
+            S.blob(c, ex, ey, 6, 9, (255, 170, 90), 0.7, add=True)
+        pf = eout(seg(u, 0.2, 2.2))                                                                             # pyroclastic sweep down the slope
+        S.soft_rect(c, cx - 520, lerp(560, H, pf) - 80, cx + 560, lerp(560, H, pf) + 80, (90, 40, 30), 0.5 * erupt, blur=24)
+    _actor(c, t, u, p.get("actor"))
