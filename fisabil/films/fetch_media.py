@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Real photos for the Fi Sabil films: Wikimedia Commons only, licences that allow commercial use and changes
+"""Real photos for the Fi Sabil films: Wikimedia Commons, Met Open Access (MET:<id>, CC0) and NASA (NASA:<id>, PD), licences that allow commercial use and changes
 WITHOUT share-alike (public domain, CC0, CC BY). Monetised YouTube needs exactly that; watermarked or SA images are
 never used.
 
@@ -13,6 +13,7 @@ its credit (title, author, licence, page URL) goes to films/media/credits.json, 
 import hashlib, html, io, json, os, re, sys, importlib
 import requests
 from PIL import Image, ImageDraw, ImageFont
+Image.MAX_IMAGE_PIXELS = 400_000_000          # NASA originals are big; the files are trusted (NASA / Met only)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEDIA = os.path.join(HERE, "media")
@@ -96,6 +97,25 @@ def cand(q, out_png, n=8):
         S.save(out_png)
 
 
+def open_source(title):
+    """MET:<objectID> (Met Museum Open Access, must be isPublicDomain = CC0) or NASA:<nasa_id> (NASA images, public
+    domain) -> (image url, credit dict). Both APIs are open and unthrottled; licence re-checked here."""
+    kind, oid = title.split(":", 1)
+    if kind == "MET":
+        d = SESS.get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}", timeout=30).json()
+        if not d.get("isPublicDomain") or not d.get("primaryImage"):
+            raise SystemExit(f"{title}: not Open Access (CC0) or no image")
+        return d["primaryImage"], dict(author=f"The Metropolitan Museum of Art, {d.get('title', '')[:80]}",
+                                       license="CC0", page=d.get("objectURL"))
+    if kind == "NASA":
+        items = SESS.get(f"https://images-api.nasa.gov/asset/{oid}", timeout=30).json()["collection"]["items"]
+        hrefs = [i["href"] for i in items if i["href"].lower().endswith((".jpg", ".jpeg", ".png", ".tif"))]
+        pick = next((h for h in hrefs if "~orig" in h), None) or next((h for h in hrefs if "~large" in h), hrefs[0])
+        return pick.replace("http://", "https://"), dict(author="NASA", license="Public domain",
+                                                         page=f"https://images.nasa.gov/details/{oid}")
+    raise SystemExit(f"{title}: unknown source")
+
+
 def get(title, focus=None):
     """download one Commons file (licence re-checked), cover-crop to FWxFH; focus=(fx, fy) in 0..1 keeps that point."""
     os.makedirs(MEDIA, exist_ok=True)
@@ -103,12 +123,16 @@ def get(title, focus=None):
     cr = json.load(open(CREDITS, encoding="utf-8")) if os.path.exists(CREDITS) else {}
     if os.path.exists(path) and title in cr:
         return path
-    r = _api(dict(action="query", format="json", titles=title, prop="imageinfo", iiprop="url|size|extmetadata",
-                  iiurlwidth=3000))
-    ii = next(iter(r["query"]["pages"].values()))["imageinfo"][0]
-    m = _meta(ii)
-    if not licence_ok(m):
-        raise SystemExit(f"{title}: licence not usable ({m['license']})")
+    if title.startswith(("MET:", "NASA:")):            # Met Open Access (CC0) / NASA (public domain), films F04+
+        url, m = open_source(title)
+        ii = dict(url=url, descriptionurl=m["page"])
+    else:
+        r = _api(dict(action="query", format="json", titles=title, prop="imageinfo", iiprop="url|size|extmetadata",
+                      iiurlwidth=3000))
+        ii = next(iter(r["query"]["pages"].values()))["imageinfo"][0]
+        m = _meta(ii)
+        if not licence_ok(m):
+            raise SystemExit(f"{title}: licence not usable ({m['license']})")
     im = None
     for k in range(4):                                   # polite retries: a throttled thumbnail comes back as HTML
         try:
