@@ -80,6 +80,40 @@ def asr(shard, n, root, out):
             print(f"{rel(src)}: {kept} spans, {time.time() - t0:.0f}s", flush=True)
 
 
+TAKE = re.compile(r"^\[(\d+)\] take \d+: score=(\d+) ear=(\[.*?\]) sound=(\[.*?\]) .*?voice=(\S+)")
+# unseen lines per speaker: Mohammed = the T002 story; Mariam = her held-out E lines (mtrain/eval.sh set)
+EVAL_SET = {"P": [("FS-T002", "0,1,2,3,4,5,6,7,8,9")],
+            "E": [("FS-B09", "0"), ("FS-A10", "2"), ("FS-A14", "0"), ("FS-A15", "5"), ("FS-B17", "0"), ("FS-B18", "0"),
+                  ("FS-A19", "0,2"), ("FS-A20", "0,5"), ("FS-A21", "2"), ("FS-B21", "5")]}
+
+
+def evaluate(model, d, priv, fsdir, spk, K):
+    """Voice the speaker's unseen lines with `model` (the other speaker stays on its production model) through the
+    production gate; count per-line best score, clean takes and voice drift."""
+    M860, ME = "/tmp/m/merged860", "/tmp/m/mergedM3"
+    env = dict(os.environ, FS_DEVICE="cpu", FS_THREADS="4", FS_VOICE_MODEL=model if spk == "P" else M860,
+               FS_VOICE_MODEL_E=model if spk == "E" else ME, FS_SSL_REF="1", FS_NATIVE_DIR=f"{priv}/native",
+               FS_NATIVE_PRIVATE=f"{priv}/priv/", PYTHONUNBUFFERED="1")
+    t0, takes, logs, rc = time.time(), [], [], 0
+    for code, lines in EVAL_SET[spk]:
+        r = subprocess.run([sys.executable, "-I", "fs_gate_voice.py", code, str(K), f"{d}/{code}", lines], cwd=fsdir,
+                           env=env, capture_output=True, text=True)
+        rc |= r.returncode
+        log = (r.stdout + r.stderr).replace("\r", "\n")
+        logs += [l for l in log.splitlines() if "Loading weights" not in l and priv not in l]
+        takes += [(code + ":" + m.group(1),) + m.groups()[1:] for m in map(TAKE.match, log.splitlines()) if m]
+    open(d + ".log", "w").write("\n".join(logs))
+    best = {}
+    for ln, sc, ear, snd, voice in takes:
+        if voice == "OK":
+            best[ln] = min(best.get(ln, 99), int(sc))
+    n = sum(len(l.split(",")) for _, l in EVAL_SET[spk])
+    return {"min": round((time.time() - t0) / 60, 1), "lines": n, "takes": len(takes), "drift": sum(t[4] != "OK" for t in takes),
+            "clean_takes": sum(int(t[1]) <= 2 and t[4] == "OK" and t[2] == "[]" for t in takes),
+            "lines_clean": sum(b <= 2 for b in best.values()), "best": best,
+            "mean_best": round((sum(best.values()) + 30 * (n - len(best))) / n, 2), "rc": rc}
+
+
 def sh(cmd, **kw):
     print("+", " ".join(cmd), flush=True)
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -129,10 +163,13 @@ def train(root, asr_dir, priv, fsdir):
         S["error"] = "tokens: " + (x.stdout + x.stderr)[-1500:]; save(); sys.exit(8)
     shutil.rmtree(clips, ignore_errors=True)
     M860, ME = "/tmp/m/merged860", "/tmp/m/mergedM3"
+    SPK = os.environ.get("R7_SPEAKER", "P")          # P = Mohammed (from merged860), E = Mariam (from mergedM3)
+    BASE = M860 if SPK == "P" else ME
+    S["speaker"] = SPK
     A, B = int(CFG.get("steps_a", 300)), int(CFG.get("steps_b", 600))
     json.dump({"train": [{"language_id": "arz", "manifest_path": [lst[0]], "repeat": 1}],
                "dev": [{"language_id": "arz", "manifest_path": [lst[0]], "repeat": 1}]}, open(f"{W}/data.json", "w"))
-    json.dump({"init_from_checkpoint": M860, "use_lora": True, "lora_r": 16, "lora_alpha": 32,
+    json.dump({"init_from_checkpoint": BASE, "use_lora": True, "lora_r": 16, "lora_alpha": 32,
                "learning_rate": float(CFG.get("lr", 3e-5)), "steps": B, "warmup_type": "steps", "warmup_steps": 10,
                "batch_tokens": 1000, "max_batch_size": 4, "gradient_accumulation_steps": 1, "num_workers": 1,
                "mixed_precision": "no", "allow_tf32": False, "attn_implementation": "sdpa", "max_sample_tokens": 450,
@@ -152,44 +189,31 @@ def train(root, asr_dir, priv, fsdir):
             for a in glob.glob(f"{c}/adapter_*"):
                 tf.add(a, arcname=f"voice_lora/{tag}/{os.path.basename(a)}")
     save()
-    TAKE = re.compile(r"^\[(\d+)\] take \d+: score=(\d+) ear=(\[.*?\]) sound=(\[.*?\]) .*?voice=(\S+)")
     K = str(CFG.get("k", 6))
     for tag in ("r7b", "r7a"):
         mdir = f"/tmp/m/merged_{tag}"
-        m = sh([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", M860, "--lora_adapter", ck[tag], "--output_dir", mdir])
+        m = sh([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", BASE, "--lora_adapter", ck[tag], "--output_dir", mdir])
         if m.returncode:
             S["error"] = f"merge {tag}: " + (m.stdout + m.stderr)[-1500:]; save(); sys.exit(6)
         shutil.copytree(f"{M860}/reference_speakers", f"{mdir}/reference_speakers", dirs_exist_ok=True)
-        d = f"{W}/eval/{tag}"
-        env = dict(os.environ, FS_DEVICE="cpu", FS_THREADS="4", FS_VOICE_MODEL=mdir, FS_VOICE_MODEL_E=ME, FS_SSL_REF="1",
-                   FS_NATIVE_DIR=f"{priv}/native", FS_NATIVE_PRIVATE=f"{priv}/priv/", PYTHONUNBUFFERED="1")
-        t0 = time.time()
-        r = subprocess.run([sys.executable, "-I", "fs_gate_voice.py", "FS-T002", K, d, "0,1,2,3,4,5,6,7,8,9"], cwd=fsdir,
-                           env=env, capture_output=True, text=True)
-        log = (r.stdout + r.stderr).replace("\r", "\n")
-        open(d + ".log", "w").write("\n".join(l for l in log.splitlines() if "Loading weights" not in l and priv not in l))
-        takes = [mm.groups() for mm in map(TAKE.match, log.splitlines()) if mm]
-        best = {}
-        for ln, sc, ear, snd, voice in takes:
-            if voice == "OK":
-                best[ln] = min(best.get(ln, 99), int(sc))
-        S.setdefault("eval", {})[tag] = {
-            "min": round((time.time() - t0) / 60, 1), "takes": len(takes), "drift": sum(t[4] != "OK" for t in takes),
-            "clean_takes": sum(int(t[1]) <= 2 and t[4] == "OK" and t[2] == "[]" for t in takes),
-            "lines_clean": sum(b <= 2 for b in best.values()), "best": best,
-            "mean_best": round(sum(best.get(str(i), 30) for i in range(10)) / 10, 2), "rc": r.returncode}
+        S.setdefault("eval", {})[tag] = evaluate(mdir, f"{W}/eval/{tag}", priv, fsdir, SPK, K)
         print("EVAL", tag, S["eval"][tag], flush=True); save()
         shutil.rmtree(mdir, ignore_errors=True)
     with tarfile.open(f"{OUT}/r7_eval_takes.tar.gz", "w:gz") as tf:
         for tag in ("r7a", "r7b"):
-            for p in sorted(glob.glob(f"{W}/eval/{tag}/L??.wav") + glob.glob(f"{W}/eval/{tag}/L??.json")) + [f"{W}/eval/{tag}.log"]:
+            for p in sorted(glob.glob(f"{W}/eval/{tag}/**/L??.wav", recursive=True) + glob.glob(f"{W}/eval/{tag}/**/L??.json", recursive=True)) + [f"{W}/eval/{tag}.log"]:
                 if os.path.exists(p):
                     tf.add(p, arcname=os.path.relpath(p, f"{W}/eval"))
     S["ended"] = time.time(); save()
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "asr":
+    if sys.argv[1] == "evalbase":                 # baseline: the production model of speaker argv[2]
+        spk, priv, fsdir, out = sys.argv[2:6]
+        res = evaluate("/tmp/m/merged860" if spk == "P" else "/tmp/m/mergedM3", "/tmp/r7base", priv, fsdir, spk,
+                       CFG.get("k", 6))
+        json.dump(res, open(out, "w"), indent=1); print("BASE", res)
+    elif sys.argv[1] == "asr":
         asr(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5])
     else:
         train(*sys.argv[2:6])
