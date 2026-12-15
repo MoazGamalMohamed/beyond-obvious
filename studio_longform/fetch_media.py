@@ -436,6 +436,7 @@ PINNED = {
     "stars sn 1987a": {"nasa": "stsci-h-p1708c-m-2000x2000", "title": "Supernova 1987A (Hubble)", "creator": "NASA, ESA, R. Kirshner and M. Mutchler (STScI)"},
     "stars helix nebula": {"nasa": "PIA18164", "title": "The Helix Nebula, a dying Sun-like star (Hubble)", "creator": "NASA, ESA, STScI"},
     "stars pillars of creation": {"nasa": "GSFC_20171208_Archive_e000842", "title": "The Pillars of Creation in infrared (Hubble)", "creator": "NASA, ESA, Hubble Heritage Team (STScI/AURA)"},
+    "asteroid dart didymos": {"nasa": "PIA25329", "title": "Illustration of DART approaching the Didymos system", "creator": "NASA/Johns Hopkins APL/Steve Gribben"},
     # WL Jan 17 Antarctica (picked from lf-candidates contact sheets, Dec 8)
     "antarctica icebridge aircraft over ice": {"nasa": "GSFC_20171208_Archive_e001869", "title": "Amundsen Sea (Operation IceBridge)", "creator": "NASA"},
     "antarctica ellsworth range aerial": {"nasa": "GSFC_20171208_Archive_e001603", "title": "Ellsworth Range (Operation IceBridge)", "creator": "NASA"},
