@@ -59,9 +59,9 @@ SCRIPT = [
     ("c1", "P", "بس الكهنة في المعابد كان لازم يعرفوا الوقت بالليل… عشان الصلوات.", "temple at night"),
     ("c1", "P", "فبصوا للسما… ولاحظوا إن فيه مجموعات نجوم بتطلع ورا بعض.", "stars rising"),
     ("c1", "P", "واحدة تطلع… وبعد شوية اللي بعدها… وهكذا طول الليل.", ""),
+    ("c1", "E", "زي الطابور!", ""),
     ("c1", "P", "وكل عشر أيام تقريبًا… مجموعة جديدة تبدأ الليل.", ""),
     ("c1", "E", "يعني النجوم بتغير الشيفت!", ""),
-    ("c1", "E", "زي الطابور!", ""),
     ("c1", "P", "طابور نجوم… وكانوا عاملين منه ستة وتلاتين مجموعة على السنة كلها.", "number 36"),
     ("c1", "P", "وفي الليلة الواحدة… كانوا بيعدوا اتناشر مجموعة منهم.", "number 12"),
     ("c1", "P", "يبقى الليل اتناشر ساعة.", "12 night hours"),
@@ -165,3 +165,99 @@ SCRIPT = [
     ("end", "P", "والستين من بابل… والثانية من ذرة.", ""),
     ("end", "E", "وأنا كل ده بقول: خمس دقايق كمان وأصحى!", "Mariam sleeping"),
 ]
+
+# ---------------------------------------------------------------- pictures (Met Open Access CC0 + NASA public domain)
+CEILING = "MET:549070"     # star-clock ceiling painting, tomb chapel of Senenmut (Thebes)
+SHADOW = "MET:576278"      # ancient Egyptian shadow clock
+WATERCLK = "MET:549190"    # ancient Egyptian water clock (clepsydra) with a baboon
+JAZARI = "MET:451402"      # al-Jazari's "Elephant Clock", manuscript page
+JAZARI2 = "MET:451302"     # al-Jazari's "Water Clock of the Peacocks", manuscript page
+TABLET = "MET:321878"      # Babylonian cuneiform school tablet
+GEARS = "MET:238025"       # early mechanical clock movement (gears and weights)
+ATOMIC = "NASA:PIA24573"   # NASA's Deep Space Atomic Clock
+MOONSET = "NASA:sts070-701-070"   # the Moon over the Earth's edge from the shuttle
+EARTHRISE = "NASA:as11-44-6552"   # the Earth rising over the Moon (Apollo 11)
+
+TITLE_PHOTO = CEILING
+MUSIC = ["Investigations"]
+
+VIS = {
+    ("cold", 0): dict(kind="duo", mood_E="disgust", props=[("1f55b", "ساعة", 960, 250, 210)]),
+    ("cold", 2): dict(kind="photo", photo=CEILING, move="in"),
+    ("cold", 3): dict(kind="duo", mood_E="happy", arms_E="cheer"),
+    ("cold", 4): dict(kind="number", text="١٢ + ١٢", on="اتناشر", photo=CEILING),
+    ("cold", 5): dict(kind="photo", photo=TABLET, move="in"),
+    ("cold", 6): dict(kind="photo", photo=SHADOW, move="in"),
+    ("c1", 0): dict(kind="duo", mood_P="smug", props=[("231a", "ساعات", 960, 250, 200)]),
+    ("c1", 1): dict(kind="duo", set="night", mood_P="smug", props=[("2600", "الشمس", 860, 220, 170), ("1f319", "بالليل", 1060, 220, 170)]),
+    ("c1", 2): dict(kind="duo", set="night", mood_E="smug", props=[("1f634", "ينام", 960, 250, 200)]),
+    ("c1", 4): dict(kind="duo", set="night", mood_P="smug", props=[("2728", "نجوم", 960, 220, 220)]),
+    ("c1", 6): dict(kind="duo", set="night", mood_E="happy", props=[("2b50", "الطابور", 960, 220, 200)]),
+    ("c1", 9): dict(kind="number", text="٣٦ مجموعة نجوم", on="ستة", photo=CEILING),
+    ("c1", 10): dict(kind="number", text="١٢ بالليل", on="اتناشر", photo=CEILING),
+    ("c1", 11): dict(kind="duo", set="night", mood_P="smug", props=[("1f55b", "اتناشر", 960, 230, 200)]),
+    ("c1", 12): dict(kind="duo", set="night", mood_E="happy", arms_E="cheer", props=[("2b50", "نجمة", 960, 220, 220)]),
+    ("c1", 13): dict(kind="photo", photo=CEILING, move="right"),
+    ("c1", 14): dict(kind="photo", photo=CEILING, move="in", focus=(0.45, 0.35)),
+    ("c1", 15): dict(kind="duo", set="bedroom", mood_E="happy", props=[("2728", "سقف", 960, 220, 210)]),
+    ("c2", 0): dict(kind="duo", set="desert", mood_P="smug", props=[("2600", "الشمس", 960, 200, 210)]),
+    ("c2", 3): dict(kind="duo", set="desert", mood_E="happy", props=[("1f9cd", "عملاق", 960, 250, 210)]),
+    ("c2", 4): dict(kind="photo", photo=SHADOW, move="in"),
+    ("c2", 5): dict(kind="photo", photo=SHADOW, move="right"),
+    ("c2", 6): dict(kind="number", text="١٠ + ٢", on="عشر", photo=SHADOW),
+    ("c2", 7): dict(kind="number", text="١٢", on="اتناشر"),
+    ("c2", 9): dict(kind="number", text="٢٤", on="وعشرين"),
+    ("c2", 10): dict(kind="duo", mood_P="smug", props=[("1f570", "النهارده", 960, 250, 210)]),
+    ("c2", 13): dict(kind="duo", mood_P="smug", props=[("1f355", "نص", 960, 250, 210)]),
+    ("c3", 0): dict(kind="duo", set="night", mood_E="shock", props=[("2601", "غيمت", 960, 220, 220)]),
+    ("c3", 1): dict(kind="photo", photo=WATERCLK, move="in"),
+    ("c3", 2): dict(kind="photo", photo=WATERCLK, move="out"),
+    ("c3", 3): dict(kind="duo", mood_P="smug", props=[("1f4a7", "المَيَّة", 960, 250, 200)]),
+    ("c3", 5): dict(kind="duo", mood_E="happy", props=[("23f3", "الرملية", 960, 250, 210)]),
+    ("c3", 7): dict(kind="duo", mood_P="smug", props=[("1f3fa", "الإناء", 960, 250, 210)]),
+    ("c3", 8): dict(kind="number", text="+٣٠٠٠ سنة", on="آلاف"),
+    ("c3", 10): dict(kind="number", text="≈ ٣٤٠٠ سنة", on="آلاف"),
+    ("c3", 12): dict(kind="duo", mood_P="smug", props=[("1f3db", "المتحف", 960, 250, 210)]),
+    ("c3", 13): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f570", "ساعاتية", 960, 250, 210)]),
+    ("c4", 1): dict(kind="photo", photo=TABLET, move="in"),
+    ("c4", 2): dict(kind="number", text="٦٠", on="بالستين", photo=TABLET),
+    ("c4", 3): dict(kind="duo", mood_E="dizzy", props=[("1f590", "صوابعي", 960, 250, 210)]),
+    ("c4", 5): dict(kind="number", text="١٢", on="اتناشر"),
+    ("c4", 6): dict(kind="number", text="٥ × ١٢ = ٦٠", on="ستين"),
+    ("c4", 7): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f590", "جربتها", 960, 250, 210)]),
+    ("c4", 9): dict(kind="number", text="الساعة ٦٠ دقيقة… والدقيقة ٦٠", on="ستين"),
+    ("c4", 11): dict(kind="number", text="٣٦٠°", on="تلتمية"),
+    ("c5", 3): dict(kind="duo", mood_P="smug", props=[("2600", "الصيف", 860, 250, 170), ("2744", "الشتا", 1060, 250, 170)]),
+    ("c5", 5): dict(kind="duo", mood_E="happy", props=[("1fae7", "اللبان", 960, 250, 200)]),
+    ("c5", 7): dict(kind="photo", photo=GEARS, move="in"),
+    ("c5", 8): dict(kind="photo", photo=GEARS, move="out", focus=(0.5, 0.45)),
+    ("c5", 11): dict(kind="photo", photo=JAZARI, move="in"),
+    ("c5", 12): dict(kind="photo", photo=JAZARI2, move="in"),
+    ("c5", 13): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f3ad", "مسرح", 960, 250, 210)]),
+    ("c6", 1): dict(kind="duo", mood_E="smug", props=[("1f30d", "اليوم", 960, 250, 210)]),
+    ("c6", 2): dict(kind="number", text="٢٣ ساعة و٥٦ دقيقة", on="وعشرين"),
+    ("c6", 4): dict(kind="photo", photo=EARTHRISE, move="in"),
+    ("c6", 7): dict(kind="photo", photo=MOONSET, move="in"),
+    ("c6", 8): dict(kind="duo", mood_P="smug", props=[("1f315", "القمر", 860, 220, 170), ("1f30a", "البحار", 1060, 250, 170)]),
+    ("c6", 9): dict(kind="number", text="≈ ٢ من الألف من الثانية", on="الألف"),
+    ("c6", 12): dict(kind="duo", mood_P="smug", props=[("1f996", "الديناصورات", 960, 250, 220)]),
+    ("c6", 13): dict(kind="number", text="≈ ٣٧٢ يوم", on="تلتمية"),
+    ("c6", 14): dict(kind="duo", mood_E="shock", props=[("1f995", "الديناصور", 960, 250, 210)]),
+    ("c6", 16): dict(kind="duo", mood_E="happy", props=[("1f4c5", "الكبيسة", 960, 250, 200)]),
+    ("c7", 1): dict(kind="number", text="١٩٦٧", on="ألف"),
+    ("c7", 2): dict(kind="duo", mood_E="shock", props=[("269b", "بالذرة", 960, 250, 210)]),
+    ("c7", 3): dict(kind="photo", photo=ATOMIC, move="in"),
+    ("c7", 4): dict(kind="number", text="٩٬١٩٢٬٦٣١٬٧٧٠", on="مليار"),
+    ("c7", 5): dict(kind="duo", mood_E="happy", props=[("1f4f1", "تليفون", 960, 250, 200)]),
+    ("c7", 7): dict(kind="duo", mood_P="smug", props=[("1f6f0", "الساعات", 960, 250, 210)]),
+    ("c7", 9): dict(kind="duo", mood_E="shock", props=[("1f5fa", "أتوه", 960, 250, 210)]),
+    ("c7", 10): dict(kind="number", text="١٨٨٤", on="ألف"),
+    ("c7", 11): dict(kind="duo", mood_P="smug", props=[("1f310", "لمناطق", 960, 250, 210)]),
+    ("c7", 12): dict(kind="duo", mood_E="happy", props=[("1f30e", "أمريكا", 960, 250, 210)]),
+    ("end", 0): dict(kind="duo", mood_E="smug", props=[("1f570", "ساعة", 960, 250, 210)]),
+    ("end", 1): dict(kind="photo", photo=CEILING, move="in"),
+    ("end", 2): dict(kind="photo", photo=TABLET, move="out"),
+    ("end", 3): dict(kind="duo", set="bedroom", mood_E="happy", props=[("23f0", "وأصحى", 960, 250, 210)]),
+}
+
+PHOTO_POOL = [CEILING, SHADOW, WATERCLK, JAZARI, JAZARI2, TABLET, GEARS, ATOMIC, MOONSET, EARTHRISE]

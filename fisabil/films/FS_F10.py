@@ -166,3 +166,98 @@ SCRIPT = [
     ("end", "P", "رشي بس… بحساب.", ""),
     ("end", "E", "بحساب… زي الدهب!", "gold"),
 ]
+
+# ---------------------------------------------------------------- pictures (Met Open Access CC0 + NASA public domain)
+NATRON = "MET:587568"        # bag of natron from Tutankhamun's embalming cache
+BANDAGE = "MET:548838"       # linen bandage from the same cache
+CARAVAN = "MET:441358"       # "Halt of Caravans" (19th-century painting): camels in the desert
+SALTFLAT = "NASA:iss043e182395"   # white salt lakes and flats in the Western Desert, from the ISS
+DEADSEA = "NASA:sts077-732-093"   # the Dead Sea rift from the shuttle
+NIGER = "NASA:PIA12305"           # the Niger near Timbuktu (ASTER)
+SAHARA = "NASA:iss066e137392"     # Saharan dune sea from the ISS
+
+TITLE_PHOTO = NATRON
+MUSIC = ["Investigations"]
+
+VIS = {
+    ("cold", 0): dict(kind="duo", mood_E="disgust", props=[("1f957", "الأكل", 960, 250, 210)]),
+    ("cold", 1): dict(kind="duo", mood_P="smug", props=[("1f9c2", "ملح", 960, 250, 220)]),
+    ("cold", 2): dict(kind="duo", mood_E="shock", props=[("1f957", "السلطة", 960, 250, 200)]),
+    ("cold", 3): dict(kind="duo", mood_P="smug", props=[("1f493", "قلبك", 960, 250, 210)]),
+    ("cold", 4): dict(kind="duo", mood_P="smug", props=[("1f9c2", "الملح", 860, 250, 170), ("1fa99", "بالدهب", 1060, 250, 170)]),
+    ("cold", 5): dict(kind="duo", mood_E="shock", arms_E="up"),
+    ("cold", 6): dict(kind="photo", photo=CARAVAN, move="right"),
+    ("c1", 0): dict(kind="duo", mood_P="smug", props=[("1f9c2", "الملح", 960, 250, 210)]),
+    ("c1", 3): dict(kind="duo", mood_P="smug", props=[("1f9e0", "مخك", 860, 250, 170), ("270b", "لإيدك", 1060, 250, 170)]),
+    ("c1", 4): dict(kind="duo", mood_P="smug", props=[("1f6aa", "أبواب", 960, 250, 200)]),
+    ("c1", 5): dict(kind="duo", mood_P="smug", props=[("26a1", "شرارة", 960, 250, 210)]),
+    ("c1", 6): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("26a1", "الكهربا", 960, 250, 210)]),
+    ("c1", 7): dict(kind="duo", mood_P="smug", props=[("1f493", "القلب", 960, 250, 210)]),
+    ("c1", 8): dict(kind="number", text="≈ ٢٠٠ جرام", on="ميتين"),
+    ("c1", 10): dict(kind="duo", mood_P="smug", props=[("1f4a7", "الدموع", 960, 250, 200)]),
+    ("c1", 12): dict(kind="duo", mood_E="happy", props=[("1f30a", "بحر", 960, 250, 210)]),
+    ("c1", 15): dict(kind="duo", mood_P="smug", props=[("1f468_200d_2695_fe0f", "والدكتور", 960, 250, 210)]),
+    ("c2", 1): dict(kind="duo", mood_P="smug", props=[("1f9ca", "تلاجات", 960, 250, 200)]),
+    ("c2", 3): dict(kind="duo", mood_E="disgust", props=[("1f9a0", "الميكروبات", 960, 250, 200)]),
+    ("c2", 5): dict(kind="duo", mood_P="smug", props=[("1f9c2", "الملح", 860, 250, 170), ("1f4a7", "المَيَّة", 1060, 250, 170)]),
+    ("c2", 7): dict(kind="duo", mood_E="shock", props=[("1f9a0", "الميكروب", 960, 250, 200)]),
+    ("c2", 9): dict(kind="duo", mood_P="smug", props=[("1f952", "خيارة", 960, 250, 210)]),
+    ("c2", 10): dict(kind="duo", mood_E="happy", props=[("1f345", "الطماطم", 960, 250, 210)]),
+    ("c2", 11): dict(kind="duo", mood_P="smug", props=[("1f952", "المخلل", 760, 250, 160), ("1f9c0", "والجبنة", 960, 250, 160), ("1f41f", "والفسيخ", 1160, 250, 160)]),
+    ("c2", 12): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f41f", "الفسيخ", 960, 250, 210)]),
+    ("c2", 15): dict(kind="number", text="آلاف السنين", on="بآلاف"),
+    ("c3", 0): dict(kind="photo", photo=BANDAGE, move="right"),
+    ("c3", 3): dict(kind="photo", photo=NATRON, move="in"),
+    ("c3", 4): dict(kind="photo", photo=SALTFLAT, move="in"),
+    ("c3", 5): dict(kind="duo", mood_E="happy", props=[("1f5fa", "إسكندرية", 960, 250, 200)]),
+    ("c3", 6): dict(kind="number", text="≈ ٤٠ يوم", on="أربعين", photo=NATRON),
+    ("c3", 8): dict(kind="duo", mood_E="happy", props=[("1f41f", "الفسيخ", 960, 250, 200)]),
+    ("c3", 10): dict(kind="photo", photo=BANDAGE, move="in"),
+    ("c3", 11): dict(kind="photo", photo=NATRON, move="in"),
+    ("c3", 13): dict(kind="number", text="+٣٠٠٠ سنة", on="آلاف", photo=NATRON),
+    ("c4", 0): dict(kind="duo", set="desert", mood_P="smug", props=[("1f3d8", "مدينة", 960, 250, 210)]),
+    ("c4", 1): dict(kind="duo", set="desert", mood_E="shock", arms_E="up"),
+    ("c4", 2): dict(kind="duo", set="desert", mood_P="smug", props=[("1f334", "سيوة", 960, 250, 210)]),
+    ("c4", 3): dict(kind="photo", photo=SALTFLAT, move="right"),
+    ("c4", 4): dict(kind="duo", set="desert", mood_P="smug", props=[("1f9f1", "طوب", 960, 250, 200)]),
+    ("c4", 7): dict(kind="duo", set="desert", mood_P="smug", props=[("2600", "مبتمطرش", 960, 200, 200)]),
+    ("c4", 8): dict(kind="duo", set="desert", mood_E="shock", props=[("1f327", "مطر", 960, 220, 220)]),
+    ("c4", 9): dict(kind="duo", set="desert", mood_E="cry"),
+    ("c4", 11): dict(kind="photo", photo=SALTFLAT, move="in"),
+    ("c4", 13): dict(kind="duo", mood_P="smug", props=[("1f3ca", "لفوق", 960, 250, 210)]),
+    ("c4", 14): dict(kind="photo", photo=DEADSEA, move="in"),
+    ("c4", 15): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f6cf", "السرير", 960, 250, 200)]),
+    ("c5", 0): dict(kind="photo", photo=SAHARA, move="in"),
+    ("c5", 1): dict(kind="duo", set="desert", mood_P="smug", props=[("26cf", "مناجم", 960, 250, 210)]),
+    ("c5", 2): dict(kind="photo", photo=CARAVAN, move="in"),
+    ("c5", 3): dict(kind="duo", set="desert", mood_E="shock", props=[("1f9c2", "ملح", 960, 250, 200)]),
+    ("c5", 4): dict(kind="number", text="آلاف الجمال", on="آلاف", photo=CARAVAN),
+    ("c5", 5): dict(kind="duo", set="desert", mood_E="shock", props=[("1f42a", "طابور", 960, 250, 210)]),
+    ("c5", 7): dict(kind="photo", photo=NIGER, move="in"),
+    ("c5", 8): dict(kind="duo", set="desert", mood_E="happy", arms_E="cheer", props=[("1f9c2", "ملح", 860, 250, 170), ("1fa99", "دهب", 1060, 250, 170)]),
+    ("c5", 9): dict(kind="duo", set="desert", mood_P="smug", props=[("1f9ed", "الرحالة", 960, 250, 200)]),
+    ("c5", 10): dict(kind="duo", set="desert", mood_P="smug", props=[("1f54c", "والجامع", 960, 250, 200)]),
+    ("c5", 12): dict(kind="duo", mood_P="smug", props=[("26cf", "منجم", 960, 250, 200)]),
+    ("c5", 13): dict(kind="duo", mood_P="smug", props=[("1f48e", "بلورات", 960, 250, 210)]),
+    ("c6", 1): dict(kind="duo", mood_P="smug", props=[("1f4b0", "المرتب", 960, 250, 210)]),
+    ("c6", 3): dict(kind="duo", mood_P="smug", props=[("2753", "دليل", 960, 250, 200)]),
+    ("c6", 5): dict(kind="duo", mood_P="smug", props=[("1f957", "سلطة", 960, 250, 210)]),
+    ("c6", 7): dict(kind="duo", mood_P="smug", props=[("1f96c", "الخضرة", 960, 250, 210)]),
+    ("c6", 9): dict(kind="duo", mood_P="smug", props=[("1f35e", "عيش", 860, 250, 170), ("1f9c2", "وملح", 1060, 250, 170)]),
+    ("c6", 11): dict(kind="duo", mood_E="happy", arms_E="cheer"),
+    ("c6", 12): dict(kind="duo", mood_P="smug", props=[("1f91d", "والثقة", 960, 250, 210)]),
+    ("c7", 1): dict(kind="duo", mood_P="smug", props=[("1f30a", "البحر", 960, 250, 210)]),
+    ("c7", 2): dict(kind="number", text="≈ ٣٥ جرام / لتر", on="وتلاتين"),
+    ("c7", 3): dict(kind="duo", mood_E="shock", props=[("1f30a", "البحر", 960, 250, 210)]),
+    ("c7", 6): dict(kind="number", text="مئات الملايين من الأطنان", on="مئات"),
+    ("c7", 7): dict(kind="duo", mood_P="smug", props=[("1f3ed", "للمصانع", 860, 250, 170), ("2744", "التلج", 1060, 250, 170)]),
+    ("c7", 8): dict(kind="duo", mood_E="shock", props=[("1f6e3", "الشارع", 960, 250, 200)]),
+    ("c7", 11): dict(kind="number", text="أقل من ٥ جرام / يوم", on="خمسة"),
+    ("c7", 12): dict(kind="duo", mood_P="smug", props=[("1f944", "معلقة", 960, 250, 210)]),
+    ("c7", 13): dict(kind="duo", mood_E="shock", props=[("1f35f", "الشيبسي", 960, 250, 210)]),
+    ("end", 0): dict(kind="duo", mood_P="smug", props=[("1f9c2", "الرشة", 960, 250, 220)]),
+    ("end", 1): dict(kind="photo", photo=NATRON, move="out"),
+    ("end", 4): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1fa99", "الدهب", 960, 250, 210)]),
+}
+
+PHOTO_POOL = [NATRON, BANDAGE, CARAVAN, SALTFLAT, DEADSEA, NIGER, SAHARA]

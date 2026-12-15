@@ -110,7 +110,9 @@ def open_source(title):
     if kind == "NASA":
         items = SESS.get(f"https://images-api.nasa.gov/asset/{oid}", timeout=30).json()["collection"]["items"]
         hrefs = [i["href"] for i in items if i["href"].lower().endswith((".jpg", ".jpeg", ".png", ".tif"))]
-        pick = next((h for h in hrefs if "~orig" in h), None) or next((h for h in hrefs if "~large" in h), hrefs[0])
+        jpg = [h for h in hrefs if h.lower().endswith((".jpg", ".jpeg"))]
+        pick = (next((h for h in jpg if "~orig" in h), None) or next((h for h in jpg if "~large" in h), None)
+                or (jpg or hrefs)[0])
         return pick.replace("http://", "https://"), dict(author="NASA", license="Public domain",
                                                          page=f"https://images.nasa.gov/details/{oid}")
     raise SystemExit(f"{title}: unknown source")

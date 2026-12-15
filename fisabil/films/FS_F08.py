@@ -50,7 +50,9 @@ SCRIPT = [
     ("cold", "E", "في القاهرة؟! مين ده؟", "title card"),
     # ---------------- 1 ----------------
     ("c1", "P", "اسمه ابن الهيثم.", "name card"),
-    ("c1", "P", "جه القاهرة… وكتب كتاب اسمه كتاب المناظر.", "manuscript"),
+    ("c1", "P", "اتعلم في البصرة في العراق… وبعدين جه مصر.", "map Basra - Cairo"),
+    ("c1", "E", "يعني جه القاهرة من بعيد… عشان العِلْم!", ""),
+    ("c1", "P", "وفي القاهرة… كتب كتاب اسمه كتاب المناظر.", "manuscript"),
     ("c1", "P", "كتاب عن النور… وإزاي العين بتشوف.", ""),
     ("c1", "E", "وقبله الناس كانت فاكرة إيه؟", ""),
     ("c1", "P", "ناس كتير كانت فاكرة إن العين بتطلع شعاع… زي الكشاف.", "eye beams"),
@@ -59,8 +61,6 @@ SCRIPT = [
     ("c1", "P", "ابن الهيثم قال: لأ… النور هو اللي بييجي من الحاجة ويدخل العين.", "light into the eye"),
     ("c1", "P", "ومقالهاش وخلاص… عمل تجارب.", "experiment"),
     ("c1", "P", "أشهرها… الأوضة الضلمة.", "dark room"),
-    ("c1", "P", "وابن الهيثم اتعلم في البصرة في العراق… وبعدين جه مصر.", "map Basra - Cairo"),
-    ("c1", "E", "يعني جه القاهرة من بعيد… عشان العِلْم!", ""),
     ("c1", "P", "أوضة مقفولة كلها… وفيها خرم صغير في الحيطة.", "pinhole"),
     ("c1", "P", "النور اللي برا يدخل من الخرم… ويرسم صورة الشارع على الحيطة اللي قصاده.", "camera obscura image"),
     ("c1", "E", "صورة من غير كاميرا؟!", ""),
@@ -115,10 +115,10 @@ SCRIPT = [
     ("c4", "P", "نوع للأحمر… ونوع للأخضر… ونوع للأزرق تقريبًا.", "red green blue"),
     ("c4", "E", "وباقي الألوان؟", ""),
     ("c4", "P", "المخ بيخلطهم… زي ما الشاشة بتخلط تلات ألوان وتطلع كل الألوان.", "screen pixels"),
+    ("c4", "E", "يعني موبايلي بيشتغل زي عيني!", ""),
     ("c4", "P", "وفيه ناس عندها نوع من المخاريط دي ضعيف… فمبيفرقوش كويس بين الأحمر والأخضر.", "colour test"),
     ("c4", "P", "ودي اسمها عمى الألوان… وبيحصل عند الرجالة أكتر بكتير.", ""),
     ("c4", "E", "عشان كده أخويا لابس شراب أحمر وشراب أخضر!", "socks"),
-    ("c4", "E", "يعني موبايلي بيشتغل زي عيني!", ""),
     # ---------------- 5 ----------------
     ("c5", "P", "وفي كل عين… حتة صغيرة مفيهاش خلايا خالص.", "blind spot"),
     ("c5", "P", "المكان اللي العصب بيخرج منه للمخ.", "optic nerve"),
@@ -138,8 +138,6 @@ SCRIPT = [
     ("c6", "P", "إجابة مشهورة… بس غلط.", "cross"),
     ("c6", "E", "غلط؟! أمال ليه؟", ""),
     ("c6", "P", "فاكرة إن نور الشمس فيه كل الألوان؟", "white light"),
-    ("c6", "P", "والحكاية دي شرحها عالم إنجليزي اسمه رايلي… فبقت اسمها تشتت رايلي.", "Lord Rayleigh"),
-    ("c6", "E", "رايلي… حفظتها!", ""),
     ("c6", "P", "وهو داخل الهوا… بيخبط في حبيبات صغيرة أوي من الهوا نَفْسُه.", "air molecules"),
     ("c6", "P", "والحبيبات دي بتطيّر الأزرق في كل ناحية… أكتر من الأحمر بكتير.", "blue scattering"),
     ("c6", "P", "الأزرق بيتشتت حوالي خمس أو ست مرات أكتر من الأحمر.", "number 5-6 times"),
@@ -147,6 +145,8 @@ SCRIPT = [
     ("c6", "P", "بالظبط… فمن أي ناحية تبصي… يجيلك أزرق.", "blue from all directions"),
     ("c6", "E", "طب ليه مش بنفسجي؟ ده أقصر منه!", ""),
     ("c6", "P", "سؤال ذكي… نور الشمس فيه بنفسجي أقل… وعينك مش حساسة له أوي.", "violet"),
+    ("c6", "P", "والحكاية دي شرحها عالم إنجليزي اسمه رايلي… فبقت اسمها تشتت رايلي.", "Lord Rayleigh"),
+    ("c6", "E", "رايلي… حفظتها!", ""),
     ("c6", "P", "ولو مفيش هوا خالص… السما تبقى سودا حتى بالنهار.", "Moon black sky"),
     ("c6", "P", "زي صور القمر… شمس ونهار… والسما سودا.", "astronaut on the Moon"),
     ("c6", "E", "عشان القمر مفيهوش هوا!", ""),
@@ -170,3 +170,97 @@ SCRIPT = [
     ("end", "P", "نور جاي من الشمس في تمن دقايق… داخل من خرم صغير… مقلوب… ومخك بيعدله.", "eye and sun"),
     ("end", "E", "وشكرًا لابن الهيثم… اللي فهم الحكاية من ألف سنة!", "manuscript"),
 ]
+
+# ---------------------------------------------------------------- pictures (Met Open Access CC0 + NASA public domain)
+SUN = "NASA:GSFC_20171208_Archive_e001517"   # the Sun (SDO, one year in one image)
+EYE = "MET:566845"                           # turquoise wedjat-eye amulet
+CAMOBS = "MET:631211"                        # a 19th-century camera obscura box
+MANU = "MET:451400"                          # Arabic manuscript page, 13th century
+CAIRO = "MET:261838"                         # medieval Cairo (1850s photograph)
+RAINBOW = "NASA:KSC-314D-0491_0010"          # a rainbow over a flat field
+MOON = "NASA:as12-46-6813"                   # Apollo 12 on the Moon: full sunlight, black sky
+SUNSET = "NASA:iss067e141213"                # the Sun setting over the Earth's edge (ISS)
+LIMB = "NASA:iss067e141214"                  # the thin blue air layer on the Earth's edge (ISS)
+
+TITLE_PHOTO = EYE
+MUSIC = ["Investigations"]
+
+VIS = {
+    ("cold", 0): dict(kind="photo", photo=EYE, move="in"),
+    ("cold", 1): dict(kind="duo", mood_E="shock", arms_E="up"),
+    ("cold", 2): dict(kind="duo", mood_P="smug", props=[("1f4a1", "نور", 960, 250, 210)]),
+    ("cold", 4): dict(kind="duo", set="night", mood_P="smug", props=[("1f311", "طفى", 960, 230, 200)]),
+    ("cold", 5): dict(kind="photo", photo=CAIRO, move="in"),
+    ("cold", 6): dict(kind="duo", mood_E="shock", arms_E="cheer"),
+    ("c1", 0): dict(kind="photo", photo=MANU, move="in"),
+    ("c1", 1): dict(kind="duo", mood_P="smug", props=[("1f5fa", "البصرة", 960, 250, 200)]),
+    ("c1", 3): dict(kind="photo", photo=MANU, move="right", focus=(0.5, 0.6)),
+    ("c1", 4): dict(kind="photo", photo=EYE, move="out"),
+    ("c1", 6): dict(kind="duo", mood_P="smug", props=[("1f526", "الكشاف", 960, 250, 210)]),
+    ("c1", 8): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f9b8", "سوبرمان", 960, 250, 210)]),
+    ("c1", 10): dict(kind="duo", mood_P="smug", props=[("1f9ea", "تجارب", 960, 250, 210)]),
+    ("c1", 11): dict(kind="duo", set="night", mood_P="smug", props=[("1f6aa", "الأوضة", 960, 250, 200)]),
+    ("c1", 12): dict(kind="duo", set="night", mood_P="smug", props=[("1f573", "خرم", 960, 250, 160)]),
+    ("c1", 14): dict(kind="duo", set="night", mood_E="shock", props=[("1f4f7", "كاميرا", 960, 250, 200)]),
+    ("c1", 15): dict(kind="photo", photo=CAMOBS, move="in"),
+    ("c1", 16): dict(kind="duo", set="night", mood_E="dizzy", props=[("1f643", "بالمقلوب", 960, 250, 210)]),
+    ("c2", 0): dict(kind="photo", photo=SUN, move="in"),
+    ("c2", 1): dict(kind="number", text="≈ ١٥٠ مليون كيلو", on="وخمسين", photo=SUN),
+    ("c2", 3): dict(kind="number", text="≈ ٣٠٠٬٠٠٠ كيلو في الثانية", on="ألف"),
+    ("c2", 4): dict(kind="duo", mood_P="smug", props=[("1f30d", "الأرض", 960, 250, 210)]),
+    ("c2", 5): dict(kind="duo", mood_E="shock", props=[("1f440", "عيني", 960, 250, 200)]),
+    ("c2", 6): dict(kind="number", text="≈ ٨ دقايق", on="تمن", photo=SUN),
+    ("c2", 8): dict(kind="duo", mood_P="smug", props=[("23f0", "دقايق", 960, 250, 210)]),
+    ("c2", 9): dict(kind="photo", photo=SUN, move="out"),
+    ("c2", 11): dict(kind="duo", mood_P="smug", props=[("1f308", "الألوان", 960, 250, 210)]),
+    ("c2", 12): dict(kind="duo", mood_P="smug", props=[("1f48e", "إزاز", 860, 250, 170), ("1f308", "قزح", 1060, 250, 170)]),
+    ("c2", 13): dict(kind="photo", photo=RAINBOW, move="right"),
+    ("c2", 14): dict(kind="duo", mood_P="smug", props=[("1f4a7", "المطر", 960, 250, 200)]),
+    ("c3", 0): dict(kind="photo", photo=EYE, move="in"),
+    ("c3", 1): dict(kind="duo", set="night", mood_P="smug", props=[("1f441", "العين", 960, 250, 210)]),
+    ("c3", 2): dict(kind="duo", mood_P="smug", props=[("1f441", "النني", 960, 250, 230)]),
+    ("c3", 6): dict(kind="duo", mood_E="disgust", props=[("1f3ac", "السينما", 960, 250, 200)]),
+    ("c3", 8): dict(kind="duo", mood_E="shock", props=[("1fa9f", "ستارة", 960, 250, 210)]),
+    ("c3", 10): dict(kind="duo", mood_P="smug", props=[("1f50d", "عدسة", 960, 250, 210)]),
+    ("c3", 13): dict(kind="duo", mood_E="dizzy", props=[("1f643", "بالمقلوب", 960, 250, 210)]),
+    ("c3", 15): dict(kind="duo", mood_P="smug", props=[("1f9e0", "المخ", 960, 250, 210)]),
+    ("c3", 16): dict(kind="duo", mood_E="happy", props=[("1f3ac", "مونتاج", 960, 250, 210)]),
+    ("c4", 3): dict(kind="duo", mood_P="smug", props=[("1f52c", "الميكروسكوب", 960, 250, 210)]),
+    ("c4", 4): dict(kind="number", text="≈ ١٢٠ مليون عصاية", on="وعشرين"),
+    ("c4", 6): dict(kind="duo", set="night", mood_E="shock", props=[("1f311", "بالليل", 960, 230, 190)]),
+    ("c4", 7): dict(kind="number", text="≈ ٦ مليون مخروط", on="ستة"),
+    ("c4", 9): dict(kind="duo", mood_P="smug", props=[("1f534", "للأحمر", 840, 250, 150), ("1f7e2", "للأخضر", 960, 250, 150), ("1f535", "للأزرق", 1080, 250, 150)]),
+    ("c4", 11): dict(kind="duo", mood_P="smug", props=[("1f4fa", "الشاشة", 960, 250, 210)]),
+    ("c4", 12): dict(kind="duo", mood_E="happy", props=[("1f4f1", "موبايلي", 960, 250, 210)]),
+    ("c4", 15): dict(kind="duo", mood_E="happy", props=[("1f9e6", "شراب", 960, 250, 210)]),
+    ("c5", 1): dict(kind="duo", mood_P="smug", props=[("1f9e0", "للمخ", 960, 250, 210)]),
+    ("c5", 3): dict(kind="duo", mood_E="shock", props=[("1f573", "خرم", 960, 250, 160)]),
+    ("c5", 5): dict(kind="duo", mood_P="smug", props=[("1f4fa", "الشاشة", 960, 250, 200)]),
+    ("c5", 6): dict(kind="number", text="٠", on="الزائد", labels=[("+", "الزائد", 300, 453)]),   # blind-spot card: + left, dot right
+    ("c5", 7): dict(kind="number", text="٠", on="وقربي", labels=[("+", "وقربي", 300, 453)]),
+    ("c5", 8): dict(kind="number", text="٠", on="النقطة", labels=[("+", "النقطة", 300, 453)]),
+    ("c5", 9): dict(kind="duo", mood_E="shock", arms_E="up"),
+    ("c5", 11): dict(kind="duo", mood_E="happy", props=[("1f9e0", "مخي", 960, 250, 200)]),
+    ("c6", 0): dict(kind="photo", photo=LIMB, move="in"),
+    ("c6", 1): dict(kind="duo", mood_E="smug", props=[("1f30a", "البحر", 960, 250, 210)]),
+    ("c6", 2): dict(kind="duo", mood_P="smug", props=[("274c", "غلط", 960, 250, 200)]),
+    ("c6", 4): dict(kind="photo", photo=SUN, move="in"),
+    ("c6", 5): dict(kind="photo", photo=LIMB, move="right"),
+    ("c6", 7): dict(kind="number", text="الأزرق × ٥–٦", on="خمس"),
+    ("c6", 9): dict(kind="duo", mood_P="smug", props=[("1f535", "أزرق", 960, 250, 210)]),
+    ("c6", 10): dict(kind="duo", mood_E="smug", props=[("1f7e3", "بنفسجي", 960, 250, 200)]),
+    ("c6", 14): dict(kind="photo", photo=MOON, move="in"),
+    ("c6", 15): dict(kind="photo", photo=MOON, move="out"),
+    ("c7", 0): dict(kind="photo", photo=SUNSET, move="in"),
+    ("c7", 1): dict(kind="duo", set="desert", mood_P="smug", props=[("1f305", "الأفق", 960, 260, 220)]),
+    ("c7", 3): dict(kind="number", text="عشرات المرات", on="بعشرات"),
+    ("c7", 5): dict(kind="photo", photo=SUNSET, move="out"),
+    ("c7", 7): dict(kind="duo", set="desert", mood_P="smug", props=[("1f32b", "والتراب", 960, 240, 210)]),
+    ("c7", 10): dict(kind="photo", photo=LIMB, move="left"),
+    ("c7", 11): dict(kind="number", text="≈ ١٦ غروب / يوم", on="ستاشر", photo=SUNSET),
+    ("c7", 12): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f468_200d_1f680", "رائدة", 960, 250, 210)]),
+    ("end", 2): dict(kind="photo", photo=SUN, move="out"),
+    ("end", 3): dict(kind="photo", photo=MANU, move="in"),
+}
+
+PHOTO_POOL = [SUN, EYE, CAMOBS, MANU, CAIRO, RAINBOW, MOON, SUNSET, LIMB]
