@@ -97,7 +97,7 @@ def shot(c, i, u, d, t):
         x = lerp(420, 360, k); hp = hip(x); arm = point(hp, PS, -1, 0, 60, -140)
         man(c, x, t, facing=-1, walk=2.0 * (1 - k), fear=0.8, hands=(None, arm))
         fire(c, arm[0] + 10, arm[1] + 10, 70, lerp(160, 120, k), t, lean=0.6 * (1 - k))
-        xmark(c, 700, 900, 45, seg(u, 0.6 * d, 0.8 * d))
+        check(c, 700, 900, 45, seg(u, 0.6 * d, 0.8 * d))
     elif i == 7:                                 # two: get down on the floor and cover your face with your hands
         k = smooth(seg(u, 0.05 * d, 0.6 * d))
         cam(c, 1.3, 420, 1250, t=t); kitchen(c, t)
