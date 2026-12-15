@@ -1,0 +1,83 @@
+name: Fi Sabil - voice training round 7 on the free Kaggle GPU
+
+# Fi Sabil (FS) ONLY. Pushes kaggle_assets/fs_r7_kernel.py as a PRIVATE GPU kernel that reads three private datasets
+# (fisabil-voice-native-audio, fisabil-voice-private, fisabil-voice-mariam), transcribes + filters the Egyptian audio,
+# trains LoRA round 7 on top of the production Mohammed voice (merged860) and evaluates it against merged860 with the
+# production gate. Then brings back: r7_summary.json + the synthetic eval takes (committed to fisabil/round7/) and the
+# adapters, ENCRYPTED to fisabil/round7_pub.pem (private key is not in this repo) as fisabil/round7/r7_adapters.enc.
+# Start: push fisabil/round7.json {"mode": "push"|"harvest", "cap_lect": 4, "cap_egy": 3, "lr": 2e-5,
+# "steps_a": 400, "steps_b": 800, "k": 6}. harvest = only collect an already-finished kernel.
+# Requires repo secrets KAGGLE_API_TOKEN (+ KAGGLE_USERNAME), same as fisabil_gpu.yml.
+
+on:
+  push:
+    branches: ["claude/project-thread-xrdc6n"]
+    paths: ["fisabil/round7.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  r7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout: |
+            fisabil/round7.json
+            fisabil/round7_pub.pem
+            kaggle_assets/fs_r7_kernel.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kaggle six
+      - name: Push, wait, harvest
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          set +e
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          C=fisabil/round7.json; U="$KAGGLE_USERNAME"; KID="$U/fs-voice-round7"
+          MODE=$(jq -r '.mode // "push"' $C)
+          if [ "$MODE" = push ]; then
+            mkdir -p k
+            sed -e "s/__NONCE__/$GITHUB_SHA/" -e "s/__CAP_LECT__/$(jq -r '.cap_lect // 4' $C)/" -e "s/__CAP_EGY__/$(jq -r '.cap_egy // 3' $C)/" \
+                -e "s/__LR__/$(jq -r '.lr // 2e-5' $C)/" -e "s/__STEPS_A__/$(jq -r '.steps_a // 400' $C)/" \
+                -e "s/__STEPS_B__/$(jq -r '.steps_b // 800' $C)/" -e "s/__K__/$(jq -r '.k // 6' $C)/" \
+                kaggle_assets/fs_r7_kernel.py > k/fs_r7_kernel.py
+            printf '{"id":"%s","title":"fs voice round7","code_file":"fs_r7_kernel.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":["%s/fisabil-voice-native-audio","%s/fisabil-voice-private","%s/fisabil-voice-mariam"]}' \
+              "$KID" "$U" "$U" "$U" > k/kernel-metadata.json
+            kaggle kernels push -p k || exit 1
+          fi
+          for i in $(seq 1 330); do
+            s=$(kaggle kernels status "$KID" 2>&1 | tr 'A-Z' 'a-z')
+            echo "$(date -u +%H:%M) $s" | tail -c 200
+            echo "$s" | grep -qE 'complete|error|cancel' && break
+            sleep 60
+          done
+          echo "$s" | grep -q complete || { echo "kernel not complete: $s"; kaggle kernels output "$KID" -p out >/dev/null 2>&1; cat out/r7_summary.json 2>/dev/null | head -c 3000; exit 1; }
+          rm -rf out; kaggle kernels output "$KID" -p out || exit 1
+          mkdir -p fisabil/round7
+          cp out/r7_summary.json fisabil/round7/ ; cp out/r7_eval_takes.tar.gz fisabil/round7/ 2>/dev/null
+          if [ -f out/r7_adapters.tar ]; then
+            openssl rand -hex 32 > key.bin
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin -in out/r7_adapters.tar -out fisabil/round7/r7_adapters.enc
+            openssl pkeyutl -encrypt -pubin -inkey fisabil/round7_pub.pem -pkeyopt rsa_padding_mode:oaep -in key.bin -out fisabil/round7/key.enc
+            sha256sum out/r7_adapters.tar | cut -d' ' -f1 > fisabil/round7/r7_adapters.sha256
+            rm -f key.bin out/r7_adapters.tar
+          fi
+          rm -rf ~/.kaggle out
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git sparse-checkout add fisabil/round7
+          git add fisabil/round7
+          git commit -m "fs: voice round 7 results (summary, eval takes, encrypted adapters)"
+          for t in 1 2 3 4; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((t*10)); done
+          cat fisabil/round7/r7_summary.json | head -c 4000
