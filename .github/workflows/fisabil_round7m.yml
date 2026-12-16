@@ -1,0 +1,198 @@
+name: Fi Sabil - Mariam voice training round 7 on GitHub CPU runners
+
+# Fi Sabil (FS) ONLY. Same as fisabil_round7_cpu.yml but for Mariam (E): LoRA on top of the production Mariam voice
+# (stock VoiceTut + mariam_m3), evaluated on her held-out E lines against mergedM3 (job base). Pronunciation only, never
+# her sound (moaz's hard rule): adopted only if drift does not rise. Reuses the transcripts of a round-7 ASR run.
+# Start: push fisabil/round7m.json (round7 keys + "asr_run": <run id of fisabil_round7_cpu.yml>).
+
+on:
+  push:
+    branches: ["claude/project-thread-xrdc6n"]
+    paths: ["fisabil/round7m.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  R7_CFG: fisabil/round7m.json
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /fisabil/
+            !/fisabil/out/
+            !/fisabil/vo/
+            !/fisabil/videos/
+            !/fisabil/docs/
+            !/fisabil/gpu_takes/
+            /kaggle_assets/fs_r7_cpu.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Dependencies (same pins as the voicer; CPU torch)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voicetut-tts==0.1.1 'omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553' peft==0.22.0 faster-whisper==1.2.1 ctranslate2==4.9.2 \
+            transformers==5.26.0 accelerate==1.16.0 huggingface_hub==2.6.0 praat-parselmouth==0.4.7 pyloudnorm==0.2.0 \
+            librosa==0.11.0 soundfile==0.14.0 soxr==1.2.0 pycairo pydub tensorboardx webdataset kaggle six
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Transcripts from the round-7 ASR run (text + times only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$(jq -r .asr_run $R7_CFG)" -R "$GITHUB_REPOSITORY" -p 'r7asr-*' -D r7asr
+      - name: Private files (runner only)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          P=$RUNNER_TEMP/priv; A=$RUNNER_TEMP/audio; mkdir -p $P/dl $A
+          cd $P/dl
+          for ds in fisabil-voice-private fisabil-voice-mariam; do kaggle datasets download "$KAGGLE_USERNAME/$ds" -p . --unzip > /dev/null; done
+          for t in fs_private.tar fs_mariam.tar; do f=$(find . -name $t | head -1); [ -n "$f" ] && tar -xf "$f" -C $P; done
+          for d in voice_lora native priv; do [ -d $P/$d ] || { r=$(dirname "$(find . -path "*$d" -type d | head -1)"); cp -r "$r/$d" $P/ 2>/dev/null || true; }; done
+          [ -d $P/voice_lora/mariam_m3 ] || cp -r "$(find . -path '*voice_lora/mariam_m3' -type d | head -1)" $P/voice_lora/
+          cd $A && rm -rf $P/dl
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio" -p . --unzip > /dev/null
+          f=$(find . -name fs_native_audio.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          rm -rf ~/.kaggle
+          test -f $P/voice_lora/r5/adapter_config.json && test -f $P/voice_lora/mariam_m3/adapter_config.json
+          echo "FS_PRIV=$P" >> $GITHUB_ENV; echo "R7_AUDIO=$A" >> $GITHUB_ENV
+      - name: Merge merged860 + mergedM3
+        run: |
+          python3 - <<'EOF'
+          import os, shutil, subprocess, sys
+          from huggingface_hub import snapshot_download
+          P = os.environ["FS_PRIV"]
+          base = snapshot_download("mohammedaly22/VoiceTut-TTS", revision="b36bdf4416864d84f47ca77ce3decf34f6ab16cc")
+          def merge(b, a, o):
+              r = subprocess.run([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", b, "--lora_adapter", a,
+                                  "--output_dir", o], capture_output=True, text=True)
+              if r.returncode: print((r.stdout + r.stderr)[-1500:]); sys.exit(1)
+              shutil.copytree(os.path.join(base, "reference_speakers"), os.path.join(o, "reference_speakers"), dirs_exist_ok=True)
+          prev = base
+          for r in ("r1", "r2", "r3", "r4", "r5"):
+              out = f"/tmp/m/{r}"; merge(prev, f"{P}/voice_lora/{r}", out)
+              if prev != base: shutil.rmtree(prev, ignore_errors=True)
+              prev = out
+          os.rename(prev, "/tmp/m/merged860")
+          merge(base, f"{P}/voice_lora/mariam_m3", "/tmp/m/mergedM3")
+          print("merged")
+          EOF
+      - name: Clips, LoRA, gated evaluation
+        env:
+          R7_OUT: /tmp/r7out
+          R7_SPEAKER: E
+        run: |
+          set +e
+          python3 -I kaggle_assets/fs_r7_cpu.py train "$R7_AUDIO" r7asr "$FS_PRIV" "$PWD/fisabil" 2>&1 | grep -vE "Loading weights|$FS_PRIV" | tail -60
+          rm -rf "$R7_AUDIO"
+          mkdir -p fisabil/round7m
+          cp /tmp/r7out/r7_summary.json fisabil/round7m/ 2>/dev/null; cp /tmp/r7out/r7_eval_takes.tar.gz fisabil/round7m/ 2>/dev/null
+          if [ -f /tmp/r7out/r7_adapters.tar ]; then
+            openssl rand -hex 32 | tr -d '\r\n' > key.bin
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin -in /tmp/r7out/r7_adapters.tar -out fisabil/round7m/r7_adapters.enc
+            openssl pkeyutl -encrypt -pubin -inkey fisabil/round7_pub.pem -pkeyopt rsa_padding_mode:oaep -in key.bin -out fisabil/round7m/key.enc
+            sha256sum /tmp/r7out/r7_adapters.tar | cut -d' ' -f1 > fisabil/round7m/r7_adapters.sha256
+            rm -f key.bin /tmp/r7out/r7_adapters.tar
+          fi
+          cat fisabil/round7m/r7_summary.json | head -c 4000
+          git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse fisabil/round7m && git commit -qm "Fi Sabil: Mariam round 7 results (CPU run $GITHUB_RUN_ID)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git rebase --abort 2>/dev/null; sleep $((i*7)); done
+
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /fisabil/
+            !/fisabil/out/
+            !/fisabil/vo/
+            !/fisabil/videos/
+            !/fisabil/docs/
+            !/fisabil/gpu_takes/
+            /kaggle_assets/fs_r7_cpu.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Dependencies (same pins as the voicer; CPU torch)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voicetut-tts==0.1.1 'omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553' peft==0.22.0 faster-whisper==1.2.1 ctranslate2==4.9.2 \
+            transformers==5.26.0 accelerate==1.16.0 huggingface_hub==2.6.0 praat-parselmouth==0.4.7 pyloudnorm==0.2.0 \
+            librosa==0.11.0 soundfile==0.14.0 soxr==1.2.0 pycairo pydub tensorboardx webdataset kaggle six
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Private files (runner only)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          P=$RUNNER_TEMP/priv; A=$RUNNER_TEMP/audio; mkdir -p $P/dl $A
+          cd $P/dl
+          for ds in fisabil-voice-private fisabil-voice-mariam; do kaggle datasets download "$KAGGLE_USERNAME/$ds" -p . --unzip > /dev/null; done
+          for t in fs_private.tar fs_mariam.tar; do f=$(find . -name $t | head -1); [ -n "$f" ] && tar -xf "$f" -C $P; done
+          for d in voice_lora native priv; do [ -d $P/$d ] || { r=$(dirname "$(find . -path "*$d" -type d | head -1)"); cp -r "$r/$d" $P/ 2>/dev/null || true; }; done
+          [ -d $P/voice_lora/mariam_m3 ] || cp -r "$(find . -path '*voice_lora/mariam_m3' -type d | head -1)" $P/voice_lora/
+          cd $A && rm -rf $P/dl
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio" -p . --unzip > /dev/null
+          f=$(find . -name fs_native_audio.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          rm -rf ~/.kaggle
+          test -f $P/voice_lora/r5/adapter_config.json && test -f $P/voice_lora/mariam_m3/adapter_config.json
+          echo "FS_PRIV=$P" >> $GITHUB_ENV; echo "R7_AUDIO=$A" >> $GITHUB_ENV
+      - name: Merge merged860 + mergedM3
+        run: |
+          python3 - <<'EOF'
+          import os, shutil, subprocess, sys
+          from huggingface_hub import snapshot_download
+          P = os.environ["FS_PRIV"]
+          base = snapshot_download("mohammedaly22/VoiceTut-TTS", revision="b36bdf4416864d84f47ca77ce3decf34f6ab16cc")
+          def merge(b, a, o):
+              r = subprocess.run([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", b, "--lora_adapter", a,
+                                  "--output_dir", o], capture_output=True, text=True)
+              if r.returncode: print((r.stdout + r.stderr)[-1500:]); sys.exit(1)
+              shutil.copytree(os.path.join(base, "reference_speakers"), os.path.join(o, "reference_speakers"), dirs_exist_ok=True)
+          prev = base
+          for r in ("r1", "r2", "r3", "r4", "r5"):
+              out = f"/tmp/m/{r}"; merge(prev, f"{P}/voice_lora/{r}", out)
+              if prev != base: shutil.rmtree(prev, ignore_errors=True)
+              prev = out
+          os.rename(prev, "/tmp/m/merged860")
+          merge(base, f"{P}/voice_lora/mariam_m3", "/tmp/m/mergedM3")
+          print("merged")
+          EOF
+      - name: Baseline (production Mariam round 3) on the same unseen lines
+        run: |
+          set +e
+          python3 -I kaggle_assets/fs_r7_cpu.py evalbase E "$FS_PRIV" "$PWD/fisabil" /tmp/base.json 2>&1 | grep -vE "Loading weights|$FS_PRIV" | tail -5
+          rm -rf "$R7_AUDIO"; mkdir -p fisabil/round7m && cp /tmp/base.json fisabil/round7m/base_m3.json
+          git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse fisabil/round7m && git commit -qm "Fi Sabil: Mariam round 7 baseline (run $GITHUB_RUN_ID)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git rebase --abort 2>/dev/null; sleep $((i*7)); done

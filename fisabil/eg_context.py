@@ -133,6 +133,8 @@ def as_construct(diac):
     """verified vocalization of a ة-noun -> its construct form: سُرْعَة -> سُرْعِت, مَيَّة -> مَيِّت,
     حَيَاة -> حَيَات, hundreds مِيَّة / رُبْعُمِيَّة -> مِيت / رُبْعُمِيت (mīt sana)."""
     b = HAR.sub("", diac)
+    if b in ("سنة", "وسنة"):                 # moaz Dec 16 17:18Z: «سنة ألفين» = sanat, fatha on ن (never sanit)
+        return diac[:diac.rfind("ة")].rstrip("\u064e") + "\u064eت"
     k = diac.rfind("م")
     if b.endswith("مية") and k >= 0 and diac[k + 1:k + 2] == "\u0650":     # mi-yya (hundred), not ma-yya (water)
         return diac[:k] + "مِيت"

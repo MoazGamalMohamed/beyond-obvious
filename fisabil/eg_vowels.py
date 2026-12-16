@@ -23,11 +23,11 @@ EMPH = set("ضطصظقخغر")
 
 # words where ق may stay a real /q/ (moaz: مستقيم, عميق are fine as written) -- any other ق must be the
 # Egyptian glottal stop: a heard MSA /q/ there is an error (e.g. دقايق = da'aayi', never daqaayiq)
-QFREE = {"مستقيم", "عميق", "قرآن", "القرآن", "قانون", "دقيق", "حقيقي", "الحقيقة", "تقريبا", "قارة"}
+QFREE = {"القصة", "الإرهاق", "عملاق", "القرن", "مستقيم", "عميق", "قرآن", "القرآن", "قانون", "دقيق", "حقيقي", "الحقيقة", "تقريبا", "قارة"}
 # words where ق MUST be a real /q/ (moaz, Dec 9: «بتنقذ» with ق, not a hamza; his own reading of B38/A39/B25 says
 # n-q-z: bitinqiz, binqiz, binqizni). A glottal stop or a dropped ق there is an error. Spoken forms write ذ as ز,
 # as he says it, so both spellings are listed.
-QREQ = {"انقذوها", "انقزوها", "أنقزوها", "أنقذوها", "انقاذها", "انقازها", "تنقذ", "تنقز", "هتنقذ", "ينقذ", "بتنقذ", "بينقذ", "بينقذني", "ينقذك", "هتنقذك", "بتنقز", "بينقز", "بينقزني", "ينقزك", "هتنقزك"}
+QREQ = {"والقنبلة", "للقنبلتين", "الإنقاذ", "الإنقاز", "أنقذت", "أنقزت", "أنقذ", "أنقز", "قنبلتين", "قنبلة", "القنبلة", "قنابل", "انقذوها", "انقزوها", "أنقزوها", "أنقذوها", "انقاذها", "انقازها", "تنقذ", "تنقز", "هتنقذ", "ينقذ", "بتنقذ", "بينقذ", "بينقذني", "ينقذك", "هتنقذك", "بتنقز", "بينقز", "بينقزني", "ينقزك", "هتنقزك"}
 HARAKAT_RE = re.compile("[\u064B-\u0652\u0670]")
 
 

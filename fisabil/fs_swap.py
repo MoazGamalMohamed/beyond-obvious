@@ -1,0 +1,141 @@
+# -*- coding: utf-8 -*-
+"""Replace ONE word (or a few adjacent words) in an approved take, and nothing else (moaz Dec 16: "only change the one
+I told you"; "if I correct a word later, replace it with ease and get the final video immediately").
+
+  python -I fs_swap.py BASE_DIR CODE LINE WORD[,WORD2..] [K]
+    BASE_DIR  folder with the approved takes L00.wav + L00.json (fs_gate_voice output); edited in place (backup kept)
+    WORD      the word(s) as written in the script line (adjacent words: give them all, comma-separated)
+    K         donor takes to voice (default 6)
+
+1 voices K donor takes of that line with the CURRENT lexicon/rules (fs_gate_voice, FS_KEEP_CANDS=1);
+2 picks the donor whose named word(s) pass every check (ear, vowel rules, sound flags) and sit closest to moaz's own
+  reading (SSL distance), ties broken by the whole-take score;
+3 splices only those words into the approved take: cuts at PHONE boundaries (phonemes.phones_timed; word times left a
+  doubled «ب» in المركب and ate the t of مسكت, moaz Dec 16), then the quietest point within 15 ms, 20 ms equal-power
+  crossfades, loudness
+  matched to the words it replaces, then 12 ms fades into every silent cut (no hard steps, no added noise);
+4 updates the word times in L??.json; every other sample of the take is untouched.
+"""
+import json, os, shutil, subprocess, sys
+import numpy as np, soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def rms(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
+
+
+def quiet(a, sr, t, win=0.04):
+    """move a cut to the quietest 10 ms frame within +-win of t"""
+    n = int(0.010 * sr); best, bv = t, 1e9
+    for c in np.arange(max(0, t - win), min(len(a) / sr, t + win), 0.005):
+        i = int(c * sr); seg = a[max(0, i - n // 2):i + n // 2]
+        if len(seg) and rms(seg) < bv: bv, best = rms(seg), c
+    return best
+
+
+def xjoin(parts, sr, xf=0.02):
+    n = int(xf * sr); out = parts[0]
+    for p in parts[1:]:
+        k = min(n, len(out), len(p))
+        if k < 2: out = np.concatenate([out, p]); continue
+        t = np.linspace(0, np.pi / 2, k)
+        out = np.concatenate([out[:-k], out[-k:] * np.cos(t) + p[:k] * np.sin(t), p[k:]])
+    return out
+
+
+def smooth_cuts(a, sr, f=0.012):
+    a = a.copy(); n = int(f * sr)
+    z = (np.abs(a) < 1e-6).astype(np.int8); d = np.diff(np.r_[0, z, 0])
+    for s, e in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
+        if e - s < 0.008 * sr: continue
+        k = min(n, s); a[s - k:s] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+        k = min(n, len(a) - e); a[e:e + k] *= np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+    return a
+
+
+def snap(ph, t, win=0.06):
+    """nearest phone onset to a word-time edge t (phone boundaries are where a cut cannot split a sound)"""
+    on = [x for _p, x in ph if abs(x - t) <= win]
+    return min(on, key=lambda x: abs(x - t)) if on else t
+
+
+def join_check(path, po, pn, os_, oe, ns, ne, m=0.12):
+    """listen across the joins: the result must have the phones of (old before the cut) + (donor word) + (old after
+    the cut), no more, no fewer. moaz's «المركب» had an extra «k i» left from the old word (…r k i p k i…); a dropped
+    t in «مسكت» is the opposite case. A difference of 2+ phones = failed join (returns the problem, empty = clean)."""
+    from phonemes import phones_timed
+    ph = phones_timed(path); d = ne - ns
+    exp = [p for p, x in po if os_ - m <= x < os_] + [p for p, x in pn if ns <= x < ne] + [p for p, x in po if oe <= x < oe + m]
+    got = [p for p, x in ph if os_ - m <= x < os_ + d + m]
+    return [] if abs(len(got) - len(exp)) < 2 else [f"heard {' '.join(got)} | expected {' '.join(exp)}"]
+
+
+def bare(w):
+    import re
+    return re.sub(r"[\u064B-\u0652\u0670.،؟!:؛…\"]", "", w)
+
+
+def find(words, names):
+    ws = [bare(w) for w, _a, _b in words]; nb = [bare(x) for x in names]
+    for j in range(len(ws) - len(nb) + 1):
+        if ws[j:j + len(nb)] == nb: return j, j + len(nb) - 1
+    raise SystemExit(f"word(s) {names} not found in {ws}")
+
+
+def main(base, code, line, names, K=6):
+    names = names.split(","); L = int(line)
+    donor = f"/tmp/fs_swap/{code}_L{L:02d}"; shutil.rmtree(donor, ignore_errors=True)
+    env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE="1")
+    subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
+                   env=env, check=True, cwd=HERE)
+    cands = []
+    for f in sorted(os.listdir(donor)):
+        if not (f.startswith(f"L{L:02d}.c") and f.endswith(".json")): continue
+        c = json.load(open(os.path.join(donor, f))); c["path"] = os.path.join(donor, f[:-5] + ".wav")
+        if os.path.exists(c["path"]): cands.append(c)
+    best = os.path.join(donor, f"L{L:02d}.json")
+    if os.path.exists(best):
+        b = json.load(open(best)); b["path"] = os.path.join(donor, f"L{L:02d}.wav"); cands.append(b)
+    nb = {bare(x) for x in names}
+
+    def word_bad(c):
+        flagged = {bare(w.split(" (")[0]) for w in c.get("ear_bad", [])} | {bare(x[0]) for x in c.get("sound", [])} \
+                  | {bare(w) for w in c.get("heavy_bad", [])}
+        same = sum(d for w, d in c.get("same", []) if bare(w) in nb)
+        return (len(flagged & nb), same, c["score"])
+    cands.sort(key=word_bad)
+    pick = cands[0]
+    print("donor takes (word flags, distance to moaz, take score):", [word_bad(c) for c in cands])
+    oa, sr = sf.read(os.path.join(base, f"L{L:02d}.wav")); oj = json.load(open(os.path.join(base, f"L{L:02d}.json")))
+    na, sr2 = sf.read(pick["path"]); assert sr == sr2
+    i0, i1 = find(oj["words"], names); j0, j1 = find(pick["words"], names)
+    from phonemes import phones_timed
+    po, pn = phones_timed(os.path.join(base, f"L{L:02d}.wav")), phones_timed(pick["path"])
+    os_, oe = quiet(oa, sr, snap(po, oj["words"][i0][1]), 0.015), quiet(oa, sr, snap(po, oj["words"][i1][2]), 0.015)
+    ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1]), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2]), 0.015)
+    pad = 0.015
+    seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
+    seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
+    parts = ([oa[:int((os_ + pad) * sr)]] if os_ > pad else []) + [seg, oa[int(max(0, oe - pad) * sr):]]
+    out = smooth_cuts(xjoin(parts, sr), sr)
+    bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
+    for ext in ("wav", "json"):
+        shutil.copy(os.path.join(base, f"L{L:02d}.{ext}"), os.path.join(bk, f"L{L:02d}.{ext}"))
+    sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
+    probs = join_check(os.path.join(base, f"L{L:02d}.wav"), po, pn, os_, oe, ns, ne)
+    if probs:
+        print("JOIN CHECK FAILED:", probs, "-> restoring the approved take; splice by hand at phone boundaries")
+        for ext in ("wav", "json"):
+            shutil.copy(os.path.join(bk, f"L{L:02d}.{ext}"), os.path.join(base, f"L{L:02d}.{ext}"))
+        raise SystemExit(1)
+    d = (ne - ns) - (oe - os_); w = oj["words"]
+    new = [list(x) for x in w[:i0]] + [[x[0], x[1] - ns + os_, x[2] - ns + os_] for x in pick["words"][j0:j1 + 1]] \
+          + [[x[0], x[1] + d, x[2] + d] for x in w[i1 + 1:]]
+    oj["words"] = new; oj.setdefault("swaps", []).append({"words": names, "donor": pick["path"], "say": pick.get("say")})
+    json.dump(oj, open(os.path.join(base, f"L{L:02d}.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"L{L}: {names} replaced ({os_:.2f}-{oe:.2f} s <- donor {ns:.2f}-{ne:.2f} s); rest of the take untouched")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 6)

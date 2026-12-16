@@ -20,7 +20,7 @@ permissions:
 jobs:
   move:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,7 +40,7 @@ jobs:
           retention-days: 1
       - name: Wait for the encrypted key (_xfer/key.enc on this branch)
         run: |
-          for i in $(seq 1 100); do
+          for i in $(seq 1 220); do
             git fetch -q origin "$GITHUB_REF_NAME" && git show "FETCH_HEAD:_xfer/key.enc" > /dev/null 2>&1 && { echo ready; exit 0; }
             sleep 30
           done
@@ -52,6 +52,7 @@ jobs:
           git -C "$W" show FETCH_HEAD:_xfer/key.enc > key.enc
           git -C "$W" show FETCH_HEAD:_xfer/plain.sha256 > plain.sha256
           openssl pkeyutl -decrypt -inkey priv.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out key.bin
+          tr -d '\r\n' < key.bin > key.tmp && mv key.tmp key.bin     # a key written on Windows may end in CRLF
           for f in $(git -C "$W" ls-tree --name-only FETCH_HEAD _xfer/ | grep bundle.part | sort); do
             git -C "$W" show "FETCH_HEAD:$f"
           done | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:key.bin > "$RUNNER_TEMP/ds/$(jq -r '.file // "fs_private.tar"' "$W/fisabil/private_ds.json")"

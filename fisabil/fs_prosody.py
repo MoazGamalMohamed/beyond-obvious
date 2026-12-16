@@ -162,10 +162,10 @@ def _beat_after(word):
     return 0.05                                                     # inside a phrase: no audible pause
 
 
-def silences(a, sr, min_len=0.07):   # tighten uses 0.12 s: a stop closure (glottal ʔ in دقايق) is never cut
+def silences(a, sr, min_len=0.07, rel=0.06):   # tighten uses 0.12 s: a stop closure (glottal ʔ in دقايق) is never cut
     hop = int(sr * 0.01)
     fr = np.sqrt(np.convolve(a ** 2, np.ones(hop * 3) / (hop * 3), "same")[::hop])
-    thr = max(1e-4, 0.06 * np.percentile(fr, 95))
+    thr = max(1e-4, rel * np.percentile(fr, 95))
     sil = fr < thr; out = []; i = 0
     while i < len(sil):
         if sil[i]:
@@ -188,7 +188,9 @@ def tighten(wav_in, wav_out, words, text, beats=None, min_gap=0.12, protect=()):
     a = a.astype(np.float32)
     # which word ends right before each silence -> allowed pause length
     cuts = []
-    for s0, s1 in silences(a, sr, min_len=min_gap):
+    # moaz Dec 16 22:30Z «فيها» not clear: at 6 % a soft word tail (breathy ه + weak final vowel, ~-24 dB) counted as
+    # silence and was cut mid-sound. Only true silence (2 %, ~-34 dB) may be shortened, with a 25 ms fade.
+    for s0, s1 in silences(a, sr, min_len=min_gap, rel=0.02):
         prev = [k for k, w in enumerate(words) if w[2] <= s0 + 0.12]
         if prev:
             k = prev[-1]
@@ -203,7 +205,7 @@ def tighten(wav_in, wav_out, words, text, beats=None, min_gap=0.12, protect=()):
     if not cuts:
         sf.write(wav_out, a, sr); nw, cut = _finish_tighten(wav_out, words, [])
         return ensure_beats(wav_out, nw, beats), cut
-    out = []; pos = 0; removed = []; fade = int(sr * 0.008)
+    out = []; pos = 0; removed = []; fade = int(sr * 0.025)
     for keep_a, keep_b, s0, s1 in cuts:
         # keep audio up to s0 + allow/2, drop the middle of the silence, resume at s1 - allow/2
         allow = keep_b - keep_a
@@ -264,3 +266,16 @@ def liven(wav_in, wav_out, who):
     if who == "E" and cfg["k"] < 1.15:
         cfg["shift"] = 0.0
     return widen(wav_in, wav_out, **cfg)
+
+
+def smooth_cuts(path, f=0.012):
+    """moaz Dec 16: "weird noise… a sharp change after مركب" = tighten()'s silence cuts land while a word still sounds
+    (a hard step to digital zero). Fade 12 ms into and out of every run of digital silence; timing is unchanged."""
+    import numpy as np, soundfile as sf
+    a, sr = sf.read(path); n = int(f * sr)
+    z = (np.abs(a) < 1e-6).astype(np.int8); d = np.diff(np.r_[0, z, 0])
+    for s, e in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
+        if e - s < 0.008 * sr: continue
+        k = min(n, s); a[s - k:s] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+        k = min(n, len(a) - e); a[e:e + k] *= np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+    sf.write(path, a, sr)
