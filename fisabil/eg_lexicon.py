@@ -1108,6 +1108,9 @@ LEX.update({"قدام": ("قُدَّام", "ق = hamza", "moaz"), "الساقع�
             "وَلَا": ("وَلَا", "nor: no shadda (ولا alone = wallа, or)", "moaz"), "متر": ("مِتْر", "sukun on ت", "moaz"),
             "لقى": ("لِقِي", "moaz Dec 16 18:47Z: لقى not لاقى", "moaz"), "لقوا": ("لِقْيُوا", "moaz Dec 16 18:47Z: لقوا not لاقوا", "moaz"),
             "وتلاتاشر": ("وِتَلَاتَاشَر", "moaz Dec 16 18:47Z spelling", "moaz"),
+            "تَلَت": ("تَلَت", "moaz Dec 16 19:58Z: «تلت أيام» = talat (not tlaat; تلت alone = tilt, a third)", "moaz"),
+            "اِضَّرَب": ("اِضَّرَب", "moaz Dec 16 19:58Z: was hit (passive)", "moaz"), "قصاده": ("قُصَادُه", "ق = hamza", "moaz"),
+            "مد": ("مَدّ", "moaz Dec 16 20:02Z: fatha on م", "moaz"),
             "مركب": ("مَرْكِب", "kasra on ك", "moaz"), "المركب": ("المَرْكِب", "kasra on ك", "moaz")})
 AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
    # مية: mayya (water) / miyya (hundred, percent)   # must be written with tashkeel to pick the sense
@@ -1136,7 +1139,7 @@ ALTS = {"قدام": ["أُدَّام", "ءُدَّام"], "الساقعة": ["ا
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
-FIRST_MODE = {"قدام": "alt0", "الساقعة": "alt0", "ساقعة": "alt0", "هاريسون": "diac", "ماتفوتش": "diac", "مركب": "diac", "المركب": "diac", "يِطَلَّعُوا": "diac",   # moaz Dec 16 15:33Z (قنبلتين left this list: heavy ق, eg_vowels.QREQ)
+FIRST_MODE = {"قصاده": "alt0", "قدام": "alt0", "الساقعة": "alt0", "ساقعة": "alt0", "هاريسون": "diac", "ماتفوتش": "diac", "مركب": "diac", "المركب": "diac", "يِطَلَّعُوا": "diac",   # moaz Dec 16 15:33Z (قنبلتين left this list: heavy ق, eg_vowels.QREQ)
     "وسط": "alt0", "لقت": "alt0", "واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
    # moaz Dec 13 20:50Z: «بس؟» came out bassa(h); feed plain بس
    # moaz Dec 13: vowelled «وَاحْدَة» lost its alif (heard وحدة); bare keeps it in 3/3 takes

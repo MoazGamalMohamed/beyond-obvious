@@ -122,9 +122,24 @@ def missing_words(text):
     return out
 
 
+def ctx_spell(text):
+    """moaz Dec 16 (T002): context spellings every script inherits. «تلات» before a word = «تَلَت» (talat ayyaam,
+    never tlaat); «ولا» = «وَلَا» (nor, no shadda) unless it is the question «or» (X ولا Y؟, ولا لأ, ولا لسه)."""
+    text = re.sub(r"(?<![\u0621-\u064A])(و?)تلات(?=\s+[\u0621-\u064A])", lambda m: m.group(1) + "تَلَت", text)
+    def _wala(m):
+        rest = text[m.end():]
+        q = rest.split("؟")[0] if "؟" in rest else None
+        if re.match(r"\s*(لأ|لسه)", rest) or (q is not None and "." not in q and "…" not in q
+                                              and not re.match(r"\s*(حاجة|حتى)", rest)):
+            return m.group(0)
+        return m.group(1) + "وَلَا"
+    return re.sub(r"(^|(?<=\s))()ولا(?=\s)", _wala, text)
+
+
 def line_targets(text):
     """(tokens, verified targets IN CONTEXT, construct heads, phrase breaks) of a script line: a construct head
     (eg_context: سرعة الصاروخ) is said and checked in its -it form (سُرْعِت)."""
+    text = ctx_spell(text)
     toks = TOK.findall(text)
     tg = [LEX[lex_key(t)][0] for t in toks]
     _t, breaks = EC.split(text)
@@ -145,6 +160,7 @@ except Exception:
 
 def build_input(text, modes):
     """modes[i] in {'bare','diac'} per word index -> exact string the voice reads."""
+    text = ctx_spell(text)
     cons = line_targets(text)[2]
     # moaz (Dec 8): no pauses between words, only after a full sentence or a question. A … used to be read as a
     # full stop (". "): a pause plus a falling, sentence-final tune in the middle of a sentence. Now it is a comma,
