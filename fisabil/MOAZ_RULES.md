@@ -27,3 +27,11 @@ GATE = `fs_gate_voice.py` listener check (a take that breaks it is rejected), QR
 
 Pace: moaz Dec 16 "letters were skimmed" -> rushed takes (gate "rushed") are re-voiced with FS_SPEED=0.9.
 Reference: moaz's own reading (Dec 16 recording, 743 lines) is the per-word yardstick (FS_SSL_REF=1).
+
+## Dec 16 22:30Z
+- T002 line 8 word is «فيها» (not «فيه»), clearly heard. Root cause of "not clear": fs_prosody.tighten treated the soft
+  ه + final vowel as silence (threshold 6 % of peak) and cut it. Now only true silence (2 %) is shortened, 25 ms fades.
+  Applies to every future take.
+- T003-T007: 143 new words added to LEX (Egyptian forms checked against his reading). ق kept as q (QREQ): والقنبلة,
+  للقنبلتين, الإنقاذ, أنقذت, أنقذ. q allowed (QFREE, as he read them): القصة, الإرهاق, عملاق, القرن.
+- Numbers: «مية» meaning hundred is written «مِيَّة» in scripts (T006 L6) so it is never read as water.
