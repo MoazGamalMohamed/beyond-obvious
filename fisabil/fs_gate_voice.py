@@ -121,6 +121,8 @@ for i in idx:
          except Exception as e: print("run_on_fix:",e)
          try: wv=pause_after(p,wv,text)          # moaz Dec 13 23:36Z: a tiny pause after «بجد…»
          except Exception as e: print("pause_after:",e)
+         try: P.smooth_cuts(p)                    # moaz Dec 16 21:40Z: no hard step into the trimmed silences
+         except Exception as e: print("smooth_cuts:",e)
         pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]

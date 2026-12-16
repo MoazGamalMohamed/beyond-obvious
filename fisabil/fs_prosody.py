@@ -264,3 +264,16 @@ def liven(wav_in, wav_out, who):
     if who == "E" and cfg["k"] < 1.15:
         cfg["shift"] = 0.0
     return widen(wav_in, wav_out, **cfg)
+
+
+def smooth_cuts(path, f=0.012):
+    """moaz Dec 16: "weird noise… a sharp change after مركب" = tighten()'s silence cuts land while a word still sounds
+    (a hard step to digital zero). Fade 12 ms into and out of every run of digital silence; timing is unchanged."""
+    import numpy as np, soundfile as sf
+    a, sr = sf.read(path); n = int(f * sr)
+    z = (np.abs(a) < 1e-6).astype(np.int8); d = np.diff(np.r_[0, z, 0])
+    for s, e in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
+        if e - s < 0.008 * sr: continue
+        k = min(n, s); a[s - k:s] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+        k = min(n, len(a) - e); a[e:e + k] *= np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+    sf.write(path, a, sr)
