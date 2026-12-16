@@ -122,7 +122,7 @@ jobs:
           N=$(jq -r .prep_shards $R7_CFG)
           python3 -I kaggle_assets/fs_r7_cpu.py prep ${{ matrix.shard }} $N "$R7_AUDIO" r7asr "$PWD/fisabil" 2>&1 | grep -vE "Loading weights|$FS_PRIV" | tail -30
           rm -rf "$R7_AUDIO" "$FS_PRIV"
-          test -f /tmp/r7tok/p$(printf %02d ${{ matrix.shard }})/prep.json
+          jq -e '.min and .r7' /tmp/r7tok/p$(printf %02d ${{ matrix.shard }})/prep.json > /dev/null   # fails unless the tokens were really made
       - name: Encrypt the tokens (derived from private audio; only these runners hold the key)
         env:
           R7_PASS: ${{ secrets.KAGGLE_API_TOKEN }}${{ secrets.KAGGLE_KEY }}

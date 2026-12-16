@@ -34,11 +34,11 @@ def relp(p):
     raise ValueError(p)
 
 
-def hf_parquets():
+def hf_parquets(dsets=None):
     """Public Egyptian speech sets on Hugging Face (train files only), as (dataset, "p", index, url)."""
     import urllib.request
     out = []
-    for d in CFG.get("hf", []):
+    for d in ([{"ds": x} for x in dsets] if dsets else CFG.get("hf", [])):
         tree = json.load(urllib.request.urlopen(f"https://huggingface.co/api/datasets/{d['ds']}/tree/main/data?recursive=true"))
         fs = sorted(x["path"] for x in tree if x["path"].endswith(".parquet") and "test" not in x["path"].lower())
         out += [(d["ds"], "p", i, f"https://huggingface.co/datasets/{d['ds']}/resolve/main/{f}") for i, f in enumerate(fs)]
@@ -273,7 +273,8 @@ def make_clips(root, asr_dir, S, save, W, shard=0, n=1, fsdir=None):
             _, slug, part, fn = r["src"].split("/")
             need.setdefault((slug, part), set()).add(int(fn[:-4]))
     if need:
-        urls = {(ds.replace("/", "__"), f"{sp}_{i}"): (ds, sp, i, u) for ds, sp, i, u in hf_parquets()}
+        urls = {(ds.replace("/", "__"), f"{sp}_{i}"): (ds, sp, i, u)
+                for ds, sp, i, u in hf_parquets(sorted({k[0].replace("__", "/", 1) for k in need}))}
         for key, rs in need.items():
             hf_materialize(*urls[key], root, rows=rs)
         by_rel = {relp(p): p for p in audio_files(root)}
