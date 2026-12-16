@@ -10,7 +10,9 @@ I told you"; "if I correct a word later, replace it with ease and get the final 
 1 voices K donor takes of that line with the CURRENT lexicon/rules (fs_gate_voice, FS_KEEP_CANDS=1);
 2 picks the donor whose named word(s) pass every check (ear, vowel rules, sound flags) and sit closest to moaz's own
   reading (SSL distance), ties broken by the whole-take score;
-3 splices only those words into the approved take: cuts at the quietest point, 20 ms equal-power crossfades, loudness
+3 splices only those words into the approved take: cuts at PHONE boundaries (phonemes.phones_timed; word times left a
+  doubled «ب» in المركب and ate the t of مسكت, moaz Dec 16), then the quietest point within 15 ms, 20 ms equal-power
+  crossfades, loudness
   matched to the words it replaces, then 12 ms fades into every silent cut (no hard steps, no added noise);
 4 updates the word times in L??.json; every other sample of the take is untouched.
 """
@@ -52,6 +54,23 @@ def smooth_cuts(a, sr, f=0.012):
     return a
 
 
+def snap(ph, t, win=0.06):
+    """nearest phone onset to a word-time edge t (phone boundaries are where a cut cannot split a sound)"""
+    on = [x for _p, x in ph if abs(x - t) <= win]
+    return min(on, key=lambda x: abs(x - t)) if on else t
+
+
+def join_check(path, po, pn, os_, oe, ns, ne, m=0.12):
+    """listen across the joins: the result must have the phones of (old before the cut) + (donor word) + (old after
+    the cut), no more, no fewer. moaz's «المركب» had an extra «k i» left from the old word (…r k i p k i…); a dropped
+    t in «مسكت» is the opposite case. A difference of 2+ phones = failed join (returns the problem, empty = clean)."""
+    from phonemes import phones_timed
+    ph = phones_timed(path); d = ne - ns
+    exp = [p for p, x in po if os_ - m <= x < os_] + [p for p, x in pn if ns <= x < ne] + [p for p, x in po if oe <= x < oe + m]
+    got = [p for p, x in ph if os_ - m <= x < os_ + d + m]
+    return [] if abs(len(got) - len(exp)) < 2 else [f"heard {' '.join(got)} | expected {' '.join(exp)}"]
+
+
 def bare(w):
     import re
     return re.sub(r"[\u064B-\u0652\u0670.،؟!:؛…\"]", "", w)
@@ -91,8 +110,10 @@ def main(base, code, line, names, K=6):
     oa, sr = sf.read(os.path.join(base, f"L{L:02d}.wav")); oj = json.load(open(os.path.join(base, f"L{L:02d}.json")))
     na, sr2 = sf.read(pick["path"]); assert sr == sr2
     i0, i1 = find(oj["words"], names); j0, j1 = find(pick["words"], names)
-    os_, oe = quiet(oa, sr, oj["words"][i0][1]), quiet(oa, sr, oj["words"][i1][2])
-    ns, ne = quiet(na, sr, pick["words"][j0][1]), quiet(na, sr, pick["words"][j1][2])
+    from phonemes import phones_timed
+    po, pn = phones_timed(os.path.join(base, f"L{L:02d}.wav")), phones_timed(pick["path"])
+    os_, oe = quiet(oa, sr, snap(po, oj["words"][i0][1]), 0.015), quiet(oa, sr, snap(po, oj["words"][i1][2]), 0.015)
+    ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1]), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2]), 0.015)
     pad = 0.015
     seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
     seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
@@ -102,6 +123,12 @@ def main(base, code, line, names, K=6):
     for ext in ("wav", "json"):
         shutil.copy(os.path.join(base, f"L{L:02d}.{ext}"), os.path.join(bk, f"L{L:02d}.{ext}"))
     sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
+    probs = join_check(os.path.join(base, f"L{L:02d}.wav"), po, pn, os_, oe, ns, ne)
+    if probs:
+        print("JOIN CHECK FAILED:", probs, "-> restoring the approved take; splice by hand at phone boundaries")
+        for ext in ("wav", "json"):
+            shutil.copy(os.path.join(bk, f"L{L:02d}.{ext}"), os.path.join(base, f"L{L:02d}.{ext}"))
+        raise SystemExit(1)
     d = (ne - ns) - (oe - os_); w = oj["words"]
     new = [list(x) for x in w[:i0]] + [[x[0], x[1] - ns + os_, x[2] - ns + os_] for x in pick["words"][j0:j1 + 1]] \
           + [[x[0], x[1] + d, x[2] + d] for x in w[i1 + 1:]]
