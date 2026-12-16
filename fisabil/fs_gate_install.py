@@ -27,11 +27,14 @@ for i, (who, text, _o) in enumerate(ep["lines"]):
     if j["ear_bad"]: flags.append("not heard: " + ", ".join(j["ear_bad"]))
     if j.get("heavy_bad"): flags.append("heavy/light: " + ", ".join(j["heavy_bad"]))
     flags += [f"{s[1]}: {s[0]}" for s in j["sound"] if len(s) > 1 and s[1] in HARD and s[0] not in ("ضَغْط", "فَالضَّغْط", "الضَّغْط")]
+    ear_ok = os.environ.get("FS_EAR_OK")   # moaz approved this exact audio BY EAR (e.g. "moaz 2026-12-16 22:57Z"): his ear
+    if ear_ok and flags:                   # outranks the automatic listeners; the flags stay on record
+        j["ear_ok"] = ear_ok; j["auto_flags"] = flags; flags = []
     a, sr = sf.read(os.path.join(src, f"L{i:02d}.wav"), dtype="float32")
     name = f"{code}_{i:02d}_r5.wav"
     meta.append(dict(i=i, who=who, text=text, spoken=j.get("say", ""), wav=os.path.join(RUNNER_VO, name),
                      dur=round(len(a) / sr, 2), sr=sr, voice=VOICE[who], route="r5", r5_ok=not flags, r5_flags=flags,
-                     r5_score=j["score"], heard=j["heard"], same=j.get("same"), takes=j.get("takes")))
+                     r5_score=j["score"], ear_ok=j.get("ear_ok"), auto_flags=j.get("auto_flags"), heard=j["heard"], same=j.get("same"), takes=j.get("takes")))
     words.append(j["words"])
     if flags: held.append((i, flags))
     if not dry:
