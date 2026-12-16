@@ -41,7 +41,11 @@ def snr_db(seg):
 def asr(shard, n, root, out):
     from faster_whisper import WhisperModel
     m = WhisperModel(CFG.get("asr_model", "large-v3-turbo"), device="cpu", compute_type="int8", cpu_threads=4)
-    files = audio_files(root)[shard::n]
+    only = CFG.get("only")                         # e.g. "lectures": transcribe one bucket only
+    files = [f for f in audio_files(root) if not only or bucket(f) == only][shard::n]
+    LAT = re.compile(r"[A-Za-z]")
+    relax = CFG.get("relax", {})                  # per-bucket thresholds, e.g. {"lectures": {"min_p":0.35,"mean_p":0.75,"snr":16}}
+    fw = open(out[:-6] + ".words", "w")           # every word with time + confidence, for later re-filtering / word mining
     rel = lambda p: p[p.index("/lectures/") + 1:] if "/lectures/" in p else p[p.index("/egy/") + 1:]
     print("shard", shard, "files", len(files), flush=True)
     with open(out, "w") as fo:
@@ -52,6 +56,9 @@ def asr(shard, n, root, out):
                                    word_timestamps=True, condition_on_previous_text=False, beam_size=1)
             words = [w for s in segs if s.no_speech_prob < 0.4 and s.compression_ratio < 2.4 for w in s.words]
             kept = 0
+            th = {"min_p": 0.45, "mean_p": 0.80, "snr": 22, **relax.get(bucket(src), {})}
+            fw.write(json.dumps({"src": rel(src), "w": [[round(w.start, 2), round(w.end, 2), w.word.strip(),
+                                 round(w.probability, 3)] for w in words]}, ensure_ascii=False) + "\n"); fw.flush()
 
             def flush(cur):
                 nonlocal kept
@@ -62,17 +69,20 @@ def asr(shard, n, root, out):
                     return
                 text = " ".join(w.word.strip() for w in cur).strip()
                 pr = [w.probability for w in cur]
-                if not AR.match(text) or min(pr) < 0.45 or float(np.mean(pr)) < 0.80:
+                if not AR.match(text) or min(pr) < th["min_p"] or float(np.mean(pr)) < th["mean_p"]:
                     return
                 seg = y16[int(a * 16000): int(b * 16000)]
                 s = snr_db(seg)
-                if s < 22 or np.abs(seg).max() > 0.99:
+                if s < th["snr"] or np.abs(seg).max() > 0.99:
                     return
                 kept += 1
                 fo.write(json.dumps({"src": rel(src), "t0": round(a, 3), "t1": round(b, 3), "text": text,
                                      "q": round(float(np.mean(pr)) + s / 200, 4)}, ensure_ascii=False) + "\n")
             cur = []
             for w in words:
+                if relax.get(bucket(src), {}).get("cut_latin") and LAT.search(w.word):
+                    flush(cur); cur = []                  # drop just the English word, keep the Arabic on both sides
+                    continue
                 if cur and ((w.start - cur[-1].end >= 0.25 and cur[-1].end - cur[0].start >= 3.0) or w.end - cur[0].start > 12.0):
                     flush(cur); cur = []
                 cur.append(w)
@@ -128,7 +138,15 @@ def train(root, asr_dir, priv, fsdir):
     for p in audio_files(root):
         r = p[p.index("/lectures/") + 1:] if "/lectures/" in p else p[p.index("/egy/") + 1:]
         by_rel[r] = p
-    rows = [json.loads(l) for f in glob.glob(f"{asr_dir}/**/*.jsonl", recursive=True) for l in open(f) if l.strip()]
+    ab = CFG.get("asr_buckets")                     # {"<asr run id>": ["egy"], ...}: which buckets to take from which run
+    rows = []
+    for f in glob.glob(f"{asr_dir}/**/*.jsonl", recursive=True):
+        run = os.path.relpath(f, asr_dir).split(os.sep)[0]
+        for l in open(f):
+            if l.strip():
+                r = json.loads(l)
+                if not ab or r["src"].split("/")[0] in ab.get(run, []):
+                    rows.append(r)
     keep, S["found_h"], S["used_h"] = [], {}, {}
     for b in ("lectures", "egy"):
         rb = sorted([r for r in rows if r["src"].startswith(b + "/")], key=lambda r: -r["q"])
@@ -144,6 +162,10 @@ def train(root, asr_dir, priv, fsdir):
         S["error"] = "too little clean speech"; save(); sys.exit(7)
     clips = f"{W}/clips"; os.makedirs(clips, exist_ok=True)
     cache = {}
+    norm = lambda t: re.sub(r"[\u064b-\u0652]", "", t).translate(str.maketrans("أإآةى", "اااهي"))
+    BW = [norm(w) for w in CFG.get("boost_words", [])]; BOOST_X = int(CFG.get("boost_x", 1))
+    boosted = lambda t: bool(BW) and any(b in norm(t).split() or any(x.endswith(b) for x in norm(t).split() if len(b) > 3) for b in BW)
+    nb = 0
     with open(f"{W}/r7.jsonl", "w") as f:
         for i, r in enumerate(sorted(keep, key=lambda r: r["src"])):
             if r["src"] not in cache:
@@ -151,9 +173,12 @@ def train(root, asr_dir, priv, fsdir):
             seg = cache[r["src"]][int(r["t0"] * SR): int(r["t1"] * SR)]
             p = f"{clips}/c{i:06d}.wav"
             sf.write(p, seg / max(1e-3, float(np.abs(seg).max())) * 0.9, SR)
-            f.write(json.dumps({"id": f"r7_{i:06d}", "audio_path": p, "text": r["text"], "language_id": "arz"},
-                               ensure_ascii=False) + "\n")
-    cache.clear()
+            rep = BOOST_X if boosted(r["text"]) else 1      # clips with a native saying a word the voice gets wrong
+            nb += rep > 1
+            for k in range(rep):
+                f.write(json.dumps({"id": f"r7_{i:06d}_{k}", "audio_path": p, "text": r["text"], "language_id": "arz"},
+                                   ensure_ascii=False) + "\n")
+    cache.clear(); S["boosted_clips"] = nb; save(); print("boosted clips", nb, flush=True)
     t0 = time.time()
     x = sh([sys.executable, "-m", "omnivoice.scripts.extract_audio_tokens", "--input_jsonl", f"{W}/r7.jsonl",
             "--tar_output_pattern", f"{W}/tok/audios/shard-%06d.tar", "--jsonl_output_pattern", f"{W}/tok/txts/shard-%06d.jsonl"])

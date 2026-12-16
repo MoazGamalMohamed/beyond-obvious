@@ -1,2 +1,3 @@
-{"shards": 20, "pass": 2, "maxmin": 240, "asr_model": "large-v3-turbo",
- "_comment": "Dec 16: FULL-length transcription of all 64 files (~68 h; the first pass read only the first 30 min of each). ASR only; training = fisabil_r7.yml with asr_run = this run's id."}
+{"shards": 14, "pass": 3, "maxmin": 240, "asr_model": "large-v3-turbo", "only": "lectures",
+ "relax": {"lectures": {"min_p": 0.35, "mean_p": 0.72, "snr": 15, "cut_latin": true}},
+ "_comment": "Dec 16 03:4xZ: moaz 'increase the sample size, train with better data': re-read ONLY his lectures (his own native voice) with a relaxed filter: English words are cut out instead of dropping the whole span, slightly lower confidence/SNR bars. Also dumps every word (.words) for word mining. 14 shards leave runner slots for the round7f/fe evals."}

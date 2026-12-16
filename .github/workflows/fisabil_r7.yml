@@ -124,7 +124,11 @@ jobs:
       - name: Transcripts from the ASR run (text + times only)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "$(jq -r .asr_run $R7_CFG)" -R "$GITHUB_REPOSITORY" -p 'r7asr-*' -D r7asr
+        run: |
+          # asr_run = one run id or a list; each run's shards go to r7asr/<id>/ (asr_buckets picks buckets per run)
+          for id in $(jq -r '[.asr_run] | flatten | .[]' $R7_CFG); do
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'r7asr-*' -D "r7asr/$id"
+          done
       - name: Clips + LoRA (no eval here)
         env:
           R7_OUT: /tmp/r7out
