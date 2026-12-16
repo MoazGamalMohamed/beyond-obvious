@@ -1106,7 +1106,7 @@ LEX.update({"قدام": ("قُدَّام", "ق = hamza", "moaz"), "الساقع�
             "ماتفوتش": ("مَاتْفَوِّتْش", "shadda on و", "moaz"), "متفوتش": ("مَتْفَوِّتْش", "shadda on و", "moaz"),
             "هاريسون": ("هَارِيسُن", "quick damma, no madd", "moaz"), "قنبلتين": ("قُنْبُلْتِين", "heavy ق", "moaz"),
             "وَلَا": ("وَلَا", "nor: no shadda (ولا alone = wallа, or)", "moaz"), "متر": ("مِتْر", "sukun on ت", "moaz"),
-            "لقى": ("لِقِي", "moaz Dec 16 18:47Z: لقى not لاقى", "moaz"), "لقوا": ("لِقْيُوا", "moaz Dec 16 18:47Z: لقوا not لاقوا", "moaz"),
+            "لقى": ("لِقِي", "moaz Dec 16 18:47Z: لقى not لاقى", "moaz"), "لقوا": ("لِقْيُوا", "moaz Dec 16 18:47Z: لقوا not لاقوا", "moaz"), "لقيوا": ("لِقْيُوا", "moaz Dec 16 21:15Z: kasra on ل", "moaz"),
             "وتلاتاشر": ("وِتَلَاتَاشَر", "moaz Dec 16 18:47Z spelling", "moaz"),
             "تَلَت": ("تَلَت", "moaz Dec 16 19:58Z: «تلت أيام» = talat (not tlaat; تلت alone = tilt, a third)", "moaz"),
             "اِضَّرَب": ("اِضَّرَب", "moaz Dec 16 19:58Z: was hit (passive)", "moaz"), "قصاده": ("قُصَادُه", "ق = hamza", "moaz"),
