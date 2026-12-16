@@ -44,7 +44,8 @@ MOAZ_VOWEL2={"فراخ":("f",("i","I")),
              # moaz Dec 14 23:51Z (FS-T001): فيه/فيها kasra on ف (never fee-), وِسط, خِلِص (never khallas), بُكرة
              "فيها":("f",("i","I","ii")),"فيه":("f",("i","I","ii")),"وسط":("w",("i","I")),"خلص":("x",("i","I")),
              "بكرة":("b",("u","U")),"افتكرت":("k",("a","A","aa","AA"))}
-MOAZ_VOWEL3={"عاصفة":("S",("i","I","ii","II")),"صحيت":("H",("y","j","J")),"افتكرت":("r",("i","I"))}   # moaz Dec 15 02:19Z
+MOAZ_VOWEL3={"عاصفة":("S",("i","I","ii","II")),"صحيت":("H",("y","j","J")),"افتكرت":("r",("i","I")),
+             "مركب":("k",("i","I")),"هاريسون":("s",("u","U")),"تفوتش":("f",("a","A","ae"))}   # moaz Dec 16 15:33Z: mar-kib (kasra on ك), Harisun (short damma), mat-faw-witsh   # moaz Dec 15 02:19Z
 EXACT_VOWEL={"خلص","فيه","فيها","وسط"}   # whole word only: «بيخلص» (yikhlas) and «تلافيه» are other words   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
@@ -172,6 +173,16 @@ for i in idx:
                     _k=_per[j].index(_c)
                     if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
                         r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 16 15:33Z: «قدام»/«ساقعة» ق = light, like a hamza (a heard q is wrong); «متفوتش» shadda on و;
+            # «يطلّعوا» (bring up) fatha on ط
+            if (bt.endswith("قدام") or bt.endswith("ساقعة")) and j<len(_per) and ("q" in _per[j] or "Q" in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   ق must be light (hamza):",bt," ".join(_per[j]),flush=True)
+            if bt.endswith("تفوتش") and j<len(_per) and _per[j] and not any(x in ("ww","WW","w","W") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   و shadda missing:",bt," ".join(_per[j]),flush=True)
+            if j<len(tg) and "طَلَّع" in tg[j] and j<len(_per) and "T" in _per[j]:
+                _k=_per[j].index("T")
+                if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","ae"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   ط fatha missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 19:41Z: hundred before a counted noun = mīt (construct t heard), never mīya
             if j<len(tg) and FT.bare(tg[j]).endswith("ميت") and j<len(_per) and _per[j] and "t" not in _per[j]:
                 r["bad"]=list(r["bad"])+[bt]; print("   construct t missing:",bt," ".join(_per[j]),flush=True)

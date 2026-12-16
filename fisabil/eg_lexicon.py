@@ -1099,13 +1099,20 @@ from eg_lexicon_pod import POD as _POD   # Physics of Danger daily shorts
 LEX.update({k: v for k, v in _POD.items() if k not in LEX})
 from eg_lexicon_slate import SLATE as _SLATE   # Feb/Mar slate (Dec 14)
 LEX.update({k: v for k, v in _SLATE.items() if k not in LEX})
+# moaz Dec 16 15:33Z (FS-T002): ق in قدام/ساقعة light like a hamza; يطلّعوا (bring up) fatha on ط; متفوتش shadda on و;
+# هاريسون quick damma (no long uu); قنبلتين heavy ق; مركب kasra on ك
+LEX.update({"قدام": ("قُدَّام", "ق = hamza", "moaz"), "الساقعة": ("السَّاقْعَة", "ق = hamza", "moaz"), "ساقعة": ("سَاقْعَة", "ق = hamza", "moaz"),
+            "يِطَلَّعُوا": ("يِطَلَّعُوا", "bring up; يطلعوا alone = yitla3u (go up)", "moaz"),
+            "ماتفوتش": ("مَاتْفَوِّتْش", "shadda on و", "moaz"), "متفوتش": ("مَتْفَوِّتْش", "shadda on و", "moaz"),
+            "هاريسون": ("هَارِيسُن", "quick damma, no madd", "moaz"), "قنبلتين": ("قُنْبُلْتِين", "heavy ق", "moaz"),
+            "مركب": ("مَرْكِب", "kasra on ك", "moaz"), "المركب": ("المَرْكِب", "kasra on ك", "moaz")})
 AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
    # مية: mayya (water) / miyya (hundred, percent)   # must be written with tashkeel to pick the sense
 
 
 # Spoken-only alternate spellings, tried automatically when a word keeps failing the listener in both its
 # diacritized and bare forms (captions never change). Grown once per stubborn word -> every future script inherits it.
-ALTS = {"كده": ["كِدَا", "كدا"], "قالي": ["قالّي", "قَالِّي", "قَالْلِي", "قالي"], "تنقذ": ["تِنْقِز", "تنقز"], "تخنق": ["تُخْنُق"], "فراخ": ["فِرَاخْ", "فِرَاخ", "فِرَااخ"], "بتدمع": ["بِتْدَمَع", "بتدَمع", "بِتِدَمَع"], "تخلطش": ["تِخْلِطْش"], "والعضم": ["وِالعَضْم", "والعَضم"], "بيوصّل": ["بِيْوَصَّل", "بيوصّل"],   # moaz Dec 14: «قالي» final ya must be heard; «بيوصّل» (conveys) shadda on ص
+ALTS = {"قدام": ["أُدَّام", "ءُدَّام"], "الساقعة": ["السَّأْعَة", "السَّاءْعَة"], "ساقعة": ["سَأْعَة", "سَاءْعَة"], "كده": ["كِدَا", "كدا"], "قالي": ["قالّي", "قَالِّي", "قَالْلِي", "قالي"], "تنقذ": ["تِنْقِز", "تنقز"], "تخنق": ["تُخْنُق"], "فراخ": ["فِرَاخْ", "فِرَاخ", "فِرَااخ"], "بتدمع": ["بِتْدَمَع", "بتدَمع", "بِتِدَمَع"], "تخلطش": ["تِخْلِطْش"], "والعضم": ["وِالعَضْم", "والعَضم"], "بيوصّل": ["بِيْوَصَّل", "بيوصّل"],   # moaz Dec 14: «قالي» final ya must be heard; «بيوصّل» (conveys) shadda on ص
     "النطة": ["النطة", "النَّطَّه"], "أعطس": ["أَعْطُس", "أعْطَسْ"], "وقعت": ["وِءَعِت", "وِءَعَت"], "لقت": ["لَئِت", "لَءِت", "لئت"], "وسط": ["ويسط"],   # moaz Dec 14: wisT; «وِسْط» came out wasT in 20/20 takes   # Dec 15: bare «لقت» came out hard laqit in 6/6 takes (T001 L7)
     "تموتك": ["تِمَوْوِتَك"], "هتموتك": ["هَتْمَوْوِتَك"],   # the voice drops this shadda (timawitak); moaz says timawwitak (Dec 12)
         "فاراداي": ["فَارَادَيْ", "فَرَدَاي", "فارادي"], "حباية": ["حَبْبَايَة", "حَبْبَايِت"], "والحباية": ["وِالحَبْبَايَة"], "وشي": ["وِشْشِي"], "مخي": ["مُخْخِي"], "والدبور": ["وِالدَّبْبُور"], "وصحوني": ["وِصَحْحُونِي"], "وصحّوني": ["وِصَحْحُونِي"], "هي": ["هِيْيَ"], "وهي": ["وِهِيْيَ"], "هو": ["هُوْوَ"], "وهو": ["وِهُوْوَ"], "لفت": ["لَفْفِت"], "الذرات": ["الزَّرَّات"],   # shadda the voice drops: doubled letter (Dec 8)
@@ -1126,7 +1133,8 @@ ALTS = {"كده": ["كِدَا", "كدا"], "قالي": ["قالّي", "قَال
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
-FIRST_MODE = {"قنبلتين": "alt0", "وسط": "alt0", "لقت": "alt0", "واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
+FIRST_MODE = {"قدام": "alt0", "الساقعة": "alt0", "ساقعة": "alt0", "هاريسون": "diac", "ماتفوتش": "diac", "مركب": "diac", "المركب": "diac", "يِطَلَّعُوا": "diac",   # moaz Dec 16 15:33Z (قنبلتين left this list: heavy ق, eg_vowels.QREQ)
+    "وسط": "alt0", "لقت": "alt0", "واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
    # moaz Dec 13 20:50Z: «بس؟» came out bassa(h); feed plain بس
    # moaz Dec 13: vowelled «وَاحْدَة» lost its alif (heard وحدة); bare keeps it in 3/3 takes
     "وقعت": "alt0", "تموتك": "alt0", "هتموتك": "alt0", "مَيَّة": "bare", "المَيَّة": "bare", "بمية": "bare"}
