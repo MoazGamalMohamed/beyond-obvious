@@ -17,13 +17,59 @@ SR = 24000
 
 def audio_files(root):
     fs = []
-    for b in ("lectures", "egy"):
+    for b in ("lectures", "egy", "hf"):
         fs += sorted(p for p in glob.glob(f"{root}/**/{b}/**/*", recursive=True) if p.lower().endswith(AUDIO_EXT))
     return [f for f in fs if "_UmoLcP5LR4" not in f]
 
 
 def bucket(p):
-    return "lectures" if "/lectures/" in p else "egy"
+    p = "/" + p
+    return "lectures" if "/lectures/" in p else "hf" if "/hf/" in p else "egy"
+
+
+def relp(p):
+    for b in ("/lectures/", "/hf/", "/egy/"):
+        if b in p:
+            return p[p.index(b) + 1:]
+    raise ValueError(p)
+
+
+def hf_parquets():
+    """Public Egyptian speech sets on Hugging Face (train files only), as (dataset, "p", index, url)."""
+    import urllib.request
+    out = []
+    for d in CFG.get("hf", []):
+        tree = json.load(urllib.request.urlopen(f"https://huggingface.co/api/datasets/{d['ds']}/tree/main/data?recursive=true"))
+        fs = sorted(x["path"] for x in tree if x["path"].endswith(".parquet") and "test" not in x["path"].lower())
+        out += [(d["ds"], "p", i, f"https://huggingface.co/datasets/{d['ds']}/resolve/main/{f}") for i, f in enumerate(fs)]
+    return out
+
+
+def hf_materialize(ds, sp, i, url, root, rows=None):
+    """Write the parquet's clips as root/hf/<slug>/<split>_<i>/<row>.wav (only `rows` if given)."""
+    import urllib.request, io, pyarrow.parquet as pq, soundfile as sf
+    d = f"{root}/hf/{ds.replace('/', '__')}/{sp}_{i}"; os.makedirs(d, exist_ok=True)
+    tmp = f"/tmp/hf_{os.getpid()}.parquet"
+    for k in range(4):
+        try:
+            urllib.request.urlretrieve(url, tmp); break
+        except Exception as e:
+            print("hf retry", url, e, flush=True); time.sleep(20)
+    else:
+        return 0
+    t = pq.read_table(tmp)
+    col = [c for c in t.column_names if c == "audio"][0]
+    n = 0
+    for r, a in enumerate(t.column(col).to_pylist()):
+        if rows is not None and r not in rows:
+            continue
+        try:
+            y, sr = sf.read(io.BytesIO(a["bytes"]), dtype="float32", always_2d=True)
+            sf.write(f"{d}/{r:06d}.wav", y.mean(1), sr); n += 1
+        except Exception as e:
+            print("hf skip", r, e)
+    os.remove(tmp)
+    return n
 
 
 def load(p, sr, maxmin=None):
@@ -41,12 +87,17 @@ def snr_db(seg):
 def asr(shard, n, root, out):
     from faster_whisper import WhisperModel
     m = WhisperModel(CFG.get("asr_model", "large-v3-turbo"), device="cpu", compute_type="int8", cpu_threads=4)
-    only = CFG.get("only")                         # e.g. "lectures": transcribe one bucket only
-    files = [f for f in audio_files(root) if not only or bucket(f) == only][shard::n]
+    only = CFG.get("only")                         # e.g. "lectures" / "hf": transcribe one bucket only
+    if CFG.get("hf"):                                # each shard fetches its own share of the public parquet files
+        for ds, sp, i, u in hf_parquets()[shard::n]:
+            print("hf", ds, sp, i, hf_materialize(ds, sp, i, u, root), "clips", flush=True)
+        hf_mine = {f"hf/{ds.replace('/', '__')}/{sp}_{i}/" for ds, sp, i, u in hf_parquets()[shard::n]}
+    files = [f for f in audio_files(root) if not only or bucket(f) == only]
+    files = [f for f in files if any(h in f for h in hf_mine)] if only == "hf" else files[shard::n]
     LAT = re.compile(r"[A-Za-z]")
     relax = CFG.get("relax", {})                  # per-bucket thresholds, e.g. {"lectures": {"min_p":0.35,"mean_p":0.75,"snr":16}}
     fw = open(out[:-6] + ".words", "w")           # every word with time + confidence, for later re-filtering / word mining
-    rel = lambda p: p[p.index("/lectures/") + 1:] if "/lectures/" in p else p[p.index("/egy/") + 1:]
+    rel = relp
     print("shard", shard, "files", len(files), flush=True)
     with open(out, "w") as fo:
         for src in files:
@@ -134,10 +185,7 @@ def train(root, asr_dir, priv, fsdir):
     OUT = os.environ.get("R7_OUT", "/tmp/r7out"); W = "/tmp/r7"; os.makedirs(OUT, exist_ok=True); os.makedirs(W, exist_ok=True)
     S = {"started": time.time(), "cfg": CFG}
     save = lambda: json.dump(S, open(f"{OUT}/r7_summary.json", "w"), ensure_ascii=False, indent=1)
-    by_rel = {}
-    for p in audio_files(root):
-        r = p[p.index("/lectures/") + 1:] if "/lectures/" in p else p[p.index("/egy/") + 1:]
-        by_rel[r] = p
+    by_rel = {relp(p): p for p in audio_files(root)}
     ab = CFG.get("asr_buckets")                     # {"<asr run id>": ["egy"], ...}: which buckets to take from which run
     rows = []
     for f in glob.glob(f"{asr_dir}/**/*.jsonl", recursive=True):
@@ -148,7 +196,7 @@ def train(root, asr_dir, priv, fsdir):
                 if not ab or r["src"].split("/")[0] in ab.get(run, []):
                     rows.append(r)
     keep, S["found_h"], S["used_h"] = [], {}, {}
-    for b in ("lectures", "egy"):
+    for b in ("lectures", "egy", "hf"):
         rb = sorted([r for r in rows if r["src"].startswith(b + "/")], key=lambda r: -r["q"])
         S["found_h"][b] = round(sum(r["t1"] - r["t0"] for r in rb) / 3600, 2)
         tot, cap = 0.0, float(CFG.get("cap_lect" if b == "lectures" else "cap_egy", 2)) * 3600
@@ -160,6 +208,16 @@ def train(root, asr_dir, priv, fsdir):
     print("found", S["found_h"], "used", S["used_h"], flush=True); save()
     if sum(S["used_h"].values()) < 0.3:
         S["error"] = "too little clean speech"; save(); sys.exit(7)
+    need = {}                                        # public HF clips: fetch only the parquet rows that were kept
+    for r in keep:
+        if r["src"].startswith("hf/"):
+            _, slug, part, fn = r["src"].split("/")
+            need.setdefault((slug, part), set()).add(int(fn[:-4]))
+    if need:
+        urls = {(ds.replace("/", "__"), f"{sp}_{i}"): (ds, sp, i, u) for ds, sp, i, u in hf_parquets()}
+        for key, rs in need.items():
+            hf_materialize(*urls[key], root, rows=rs)
+        by_rel = {relp(p): p for p in audio_files(root)}
     clips = f"{W}/clips"; os.makedirs(clips, exist_ok=True)
     cache = {}
     norm = lambda t: re.sub(r"[\u064b-\u0652]", "", t).translate(str.maketrans("أإآةى", "اااهي"))
