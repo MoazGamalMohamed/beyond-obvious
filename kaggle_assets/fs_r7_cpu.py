@@ -181,6 +181,17 @@ def sh(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
+def clip_f0(seg):
+    """Median pitch (Hz) of the voiced, louder half of a 24 kHz clip."""
+    import librosa
+    y = librosa.resample(seg.astype(np.float32), orig_sr=SR, target_sr=8000)
+    f0 = librosa.yin(y, fmin=60, fmax=400, sr=8000, frame_length=1024, hop_length=256)
+    rms = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0][: len(f0)]
+    f0 = f0[: len(rms)][rms >= np.median(rms)]
+    f0 = f0[(f0 > 65) & (f0 < 390)]
+    return float(np.median(f0)) if len(f0) else 0.0
+
+
 _LEXMOD = []
 
 
@@ -268,19 +279,26 @@ def make_clips(root, asr_dir, S, save, W, shard=0, n=1, fsdir=None):
         by_rel = {relp(p): p for p in audio_files(root)}
     clips = f"{W}/clips"; os.makedirs(clips, exist_ok=True)
     cache = {}
-    nb = 0
+    nb = nskip = 0
+    f0r = CFG.get("f0_range")                        # e.g. [70, 155] for Mohammed, [175, 330] for Mariam
     with open(f"{W}/r7.jsonl", "w") as f, open(f"{W}/r7b.jsonl", "w") as fb:
         for i, r in enumerate(keep):
             if r["src"] not in cache:
                 cache.clear(); cache[r["src"]] = load(by_rel[r["src"]], SR, CFG.get("maxmin", 25))
             seg = cache[r["src"]][int(r["t0"] * SR): int(r["t1"] * SR)]
+            if f0r:                                  # moaz Dec 16: never mix male and female sound -> each voice
+                f0 = clip_f0(seg)                    # trains only on speakers of its own gender (median pitch)
+                if not f0r[0] <= f0 <= f0r[1]:
+                    nskip += 1
+                    continue
             p = f"{clips}/c{shard:02d}_{i:06d}.wav"
             sf.write(p, seg / max(1e-3, float(np.abs(seg).max())) * 0.9, SR)
             bo = boosted(r["text"])         # a native saying a word the voice gets wrong -> own manifest, repeated
             nb += bo
             (fb if bo else f).write(json.dumps({"id": f"r7_{shard:02d}_{i:06d}", "audio_path": p, "text": tts_form(r["text"], i, fsdir),
                                                 "language_id": "arz"}, ensure_ascii=False) + "\n")
-    cache.clear(); S["boosted_clips"] = nb; save(); print("boosted clips", nb, flush=True)
+    cache.clear(); S["boosted_clips"] = nb; S["pitch_skipped"] = nskip; S["clips"] = len(keep) - nskip
+    save(); print("boosted clips", nb, "skipped by pitch", nskip, "of", len(keep), flush=True)
     return clips
 
 
@@ -319,6 +337,7 @@ def train(root, asr_dir, priv, fsdir):
         boost = sorted(glob.glob(f"{T}/p*/tok_r7b/**/data.lst", recursive=True))
         for f in sorted(glob.glob(f"{T}/p*/prep.json")):
             pj = json.load(open(f)); S["boosted_clips"] = S.get("boosted_clips", 0) + pj.get("boosted_clips", 0)
+            S["pitch_skipped"] = S.get("pitch_skipped", 0) + pj.get("pitch_skipped", 0); S["clips"] = S.get("clips", 0) + pj.get("clips", 0)
             S["found_h"], S["used_h"] = pj.get("found_h"), pj.get("used_h")
         S["prep_shards"] = len(main)
     else:
