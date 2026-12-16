@@ -181,11 +181,10 @@ def sh(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
-def train(root, asr_dir, priv, fsdir):
+def make_clips(root, asr_dir, S, save, W, shard=0, n=1):
+    """Pick the best spans (same choice in every shard), cut this shard's clips: W/r7.jsonl + W/r7b.jsonl (boosted)."""
     import soundfile as sf
-    OUT = os.environ.get("R7_OUT", "/tmp/r7out"); W = "/tmp/r7"; os.makedirs(OUT, exist_ok=True); os.makedirs(W, exist_ok=True)
-    S = {"started": time.time(), "cfg": CFG}
-    save = lambda: json.dump(S, open(f"{OUT}/r7_summary.json", "w"), ensure_ascii=False, indent=1)
+    os.makedirs(W, exist_ok=True)
     by_rel = {relp(p): p for p in audio_files(root)}
     ab = CFG.get("asr_buckets")                     # {"<asr run id>": ["egy"], ...}: which buckets to take from which run
     rows = []
@@ -200,15 +199,28 @@ def train(root, asr_dir, priv, fsdir):
     for b in ("lectures", "egy", "hf"):
         rb = sorted([r for r in rows if r["src"].startswith(b + "/")], key=lambda r: -r["q"])
         S["found_h"][b] = round(sum(r["t1"] - r["t0"] for r in rb) / 3600, 2)
-        tot, cap = 0.0, float(CFG.get("cap_lect" if b == "lectures" else "cap_egy", 2)) * 3600
+        tot, cap = 0.0, float(CFG.get({"lectures": "cap_lect", "egy": "cap_egy", "hf": "cap_hf"}[b], 2)) * 3600
         for r in rb:
             if tot >= cap:
                 break
             keep.append(r); tot += r["t1"] - r["t0"]
         S["used_h"][b] = round(tot / 3600, 2)
+    norm = lambda t: re.sub(r"[\u064b-\u0652]", "", t).translate(str.maketrans("أإآةى", "اااهي"))
+    BW = [norm(w) for w in CFG.get("boost_words", [])]
+    boosted = lambda t: bool(BW) and any(b in norm(t).split() or any(x.endswith(b) for x in norm(t).split() if len(b) > 3) for b in BW)
+    if BW:                                           # every clean span with a failing word, even past the caps
+        have = {(r["src"], r["t0"]) for r in keep}
+        extra = [r for r in sorted(rows, key=lambda r: -r["q"]) if (r["src"], r["t0"]) not in have and boosted(r["text"])]
+        tot, cap = 0.0, float(CFG.get("cap_boost", 3)) * 3600
+        for r in extra:
+            if tot >= cap:
+                break
+            keep.append(r); tot += r["t1"] - r["t0"]
+        S["used_h"]["boost_extra"] = round(tot / 3600, 2)
     print("found", S["found_h"], "used", S["used_h"], flush=True); save()
     if sum(S["used_h"].values()) < 0.3:
         S["error"] = "too little clean speech"; save(); sys.exit(7)
+    keep = sorted(keep, key=lambda r: (r["src"], r["t0"]))[shard::n]
     need = {}                                        # public HF clips: fetch only the parquet rows that were kept
     for r in keep:
         if r["src"].startswith("hf/"):
@@ -221,38 +233,80 @@ def train(root, asr_dir, priv, fsdir):
         by_rel = {relp(p): p for p in audio_files(root)}
     clips = f"{W}/clips"; os.makedirs(clips, exist_ok=True)
     cache = {}
-    norm = lambda t: re.sub(r"[\u064b-\u0652]", "", t).translate(str.maketrans("أإآةى", "اااهي"))
-    BW = [norm(w) for w in CFG.get("boost_words", [])]; BOOST_X = int(CFG.get("boost_x", 1))
-    boosted = lambda t: bool(BW) and any(b in norm(t).split() or any(x.endswith(b) for x in norm(t).split() if len(b) > 3) for b in BW)
     nb = 0
-    with open(f"{W}/r7.jsonl", "w") as f:
-        for i, r in enumerate(sorted(keep, key=lambda r: r["src"])):
+    with open(f"{W}/r7.jsonl", "w") as f, open(f"{W}/r7b.jsonl", "w") as fb:
+        for i, r in enumerate(keep):
             if r["src"] not in cache:
                 cache.clear(); cache[r["src"]] = load(by_rel[r["src"]], SR, CFG.get("maxmin", 25))
             seg = cache[r["src"]][int(r["t0"] * SR): int(r["t1"] * SR)]
-            p = f"{clips}/c{i:06d}.wav"
+            p = f"{clips}/c{shard:02d}_{i:06d}.wav"
             sf.write(p, seg / max(1e-3, float(np.abs(seg).max())) * 0.9, SR)
-            rep = BOOST_X if boosted(r["text"]) else 1      # clips with a native saying a word the voice gets wrong
-            nb += rep > 1
-            for k in range(rep):
-                f.write(json.dumps({"id": f"r7_{i:06d}_{k}", "audio_path": p, "text": r["text"], "language_id": "arz"},
-                                   ensure_ascii=False) + "\n")
+            bo = boosted(r["text"])         # a native saying a word the voice gets wrong -> own manifest, repeated
+            nb += bo
+            (fb if bo else f).write(json.dumps({"id": f"r7_{shard:02d}_{i:06d}", "audio_path": p, "text": r["text"],
+                                                "language_id": "arz"}, ensure_ascii=False) + "\n")
     cache.clear(); S["boosted_clips"] = nb; save(); print("boosted clips", nb, flush=True)
-    t0 = time.time()
-    x = sh([sys.executable, "-m", "omnivoice.scripts.extract_audio_tokens", "--input_jsonl", f"{W}/r7.jsonl",
-            "--tar_output_pattern", f"{W}/tok/audios/shard-%06d.tar", "--jsonl_output_pattern", f"{W}/tok/txts/shard-%06d.jsonl"])
-    lst = glob.glob(f"{W}/tok/**/data.lst", recursive=True)
-    S["tok_min"] = round((time.time() - t0) / 60, 1)
+    return clips
+
+
+def tokens(W, tag):
+    """OmniVoice audio tokens for W/<tag>.jsonl -> W/tok_<tag>/ ; returns its data.lst (None if the list is empty)."""
+    if not os.path.getsize(f"{W}/{tag}.jsonl"):
+        return None
+    x = sh([sys.executable, "-m", "omnivoice.scripts.extract_audio_tokens", "--input_jsonl", f"{W}/{tag}.jsonl",
+            "--tar_output_pattern", f"{W}/tok_{tag}/audios/shard-%06d.tar", "--jsonl_output_pattern", f"{W}/tok_{tag}/txts/shard-%06d.jsonl"])
+    lst = glob.glob(f"{W}/tok_{tag}/**/data.lst", recursive=True)
     if x.returncode or not lst:
-        S["error"] = "tokens: " + (x.stdout + x.stderr)[-1500:]; save(); sys.exit(8)
+        raise RuntimeError("tokens: " + (x.stdout + x.stderr)[-1500:])
+    return lst[0]
+
+
+def prep(shard, n, root, asr_dir):
+    """One parallel token shard (the data is too big for one 6 h job): /tmp/r7tok/p<shard>/tok_r7{,b}/."""
+    W = f"/tmp/r7tok/p{shard:02d}"; S = {"shard": shard}
+    os.makedirs(W, exist_ok=True)
+    save = lambda: json.dump(S, open(f"{W}/prep.json", "w"), ensure_ascii=False, indent=1)
+    t0 = time.time(); clips = make_clips(root, asr_dir, S, save, W, shard, n)
+    for tag in ("r7", "r7b"):
+        S[tag] = tokens(W, tag)
     shutil.rmtree(clips, ignore_errors=True)
+    S["min"] = round((time.time() - t0) / 60, 1); save(); print(S, flush=True)
+
+
+def train(root, asr_dir, priv, fsdir):
+    OUT = os.environ.get("R7_OUT", "/tmp/r7out"); W = "/tmp/r7"; os.makedirs(OUT, exist_ok=True); os.makedirs(W, exist_ok=True)
+    S = {"started": time.time(), "cfg": CFG}
+    save = lambda: json.dump(S, open(f"{OUT}/r7_summary.json", "w"), ensure_ascii=False, indent=1)
+    t0 = time.time()
+    if os.environ.get("R7_TOK_DIR"):               # tokens made by the parallel prep jobs
+        T = os.environ["R7_TOK_DIR"]
+        main = sorted(glob.glob(f"{T}/p*/tok_r7/**/data.lst", recursive=True))
+        boost = sorted(glob.glob(f"{T}/p*/tok_r7b/**/data.lst", recursive=True))
+        for f in sorted(glob.glob(f"{T}/p*/prep.json")):
+            pj = json.load(open(f)); S["boosted_clips"] = S.get("boosted_clips", 0) + pj.get("boosted_clips", 0)
+            S["found_h"], S["used_h"] = pj.get("found_h"), pj.get("used_h")
+        S["prep_shards"] = len(main)
+    else:
+        clips = make_clips(root, asr_dir, S, save, W)
+        try:
+            main, boost = [tokens(W, "r7")], [x for x in [tokens(W, "r7b")] if x]
+        except RuntimeError as e:
+            S["error"] = str(e); save(); sys.exit(8)
+        shutil.rmtree(clips, ignore_errors=True)
+    S["tok_min"] = round((time.time() - t0) / 60, 1); save()
+    if not main or None in main:
+        S["error"] = "no tokens"; save(); sys.exit(8)
+    BOOST_X = int(CFG.get("boost_x", 1))
     M860, ME = "/tmp/m/merged860", "/tmp/m/mergedM3"
     SPK = os.environ.get("R7_SPEAKER", "P")          # P = Mohammed (from merged860), E = Mariam (from mergedM3)
     BASE = M860 if SPK == "P" else ME
     S["speaker"] = SPK
     A, B = int(CFG.get("steps_a", 300)), int(CFG.get("steps_b", 600))
-    json.dump({"train": [{"language_id": "arz", "manifest_path": [lst[0]], "repeat": 1}],
-               "dev": [{"language_id": "arz", "manifest_path": [lst[0]], "repeat": 1}]}, open(f"{W}/data.json", "w"))
+    tr_sets = [{"language_id": "arz", "manifest_path": main, "repeat": 1}]
+    if boost:
+        tr_sets.append({"language_id": "arz", "manifest_path": boost, "repeat": BOOST_X})
+    json.dump({"train": tr_sets, "dev": [{"language_id": "arz", "manifest_path": main[:1], "repeat": 1}]},
+              open(f"{W}/data.json", "w"))
     json.dump({"init_from_checkpoint": BASE, "use_lora": True, "lora_r": 16, "lora_alpha": 32,
                "learning_rate": float(CFG.get("lr", 3e-5)), "steps": B, "warmup_type": "steps", "warmup_steps": 10,
                "batch_tokens": 1000, "max_batch_size": 4, "gradient_accumulation_steps": 1, "num_workers": 1,
@@ -321,6 +375,8 @@ if __name__ == "__main__":
         res = evaluate("/tmp/m/merged860" if spk == "P" else "/tmp/m/mergedM3", "/tmp/r7base", priv, fsdir, spk,
                        CFG.get("k", 6))
         json.dump(res, open(out, "w"), indent=1); print("BASE", res)
+    elif sys.argv[1] == "prep":                     # prep SHARD N AUDIO ASR_DIR
+        prep(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5])
     elif sys.argv[1] == "asr":
         asr(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5])
     else:

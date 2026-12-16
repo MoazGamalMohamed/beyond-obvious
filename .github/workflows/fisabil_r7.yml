@@ -28,6 +28,7 @@ jobs:
     outputs:
       train: ${{ steps.p.outputs.train }}
       evals: ${{ steps.p.outputs.evals }}
+      prep: ${{ steps.p.outputs.prep }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,11 +46,98 @@ jobs:
           todo = [t for t in c.get("evals", ["r7a", "r7b"]) if not os.path.exists(f"fisabil/{o}/eval_{t}.json")]
           print("train=" + ("true" if c.get("train", True) else "false"))
           print("evals=" + json.dumps(todo))
+          n = int(c.get("prep_shards", 0)) if c.get("train", True) else 0
+          print("prep=" + json.dumps(list(range(n))))     # parallel token jobs when the data is too big for one job
           EOF
 
-  train:
+  prep:
     needs: plan
-    if: needs.plan.outputs.train == 'true'
+    if: needs.plan.outputs.prep != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.prep) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /fisabil/
+            !/fisabil/out/
+            !/fisabil/vo/
+            !/fisabil/videos/
+            !/fisabil/docs/
+            !/fisabil/gpu_takes/
+            /kaggle_assets/fs_r7_cpu.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Dependencies (same pins as the voicer; CPU torch)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voicetut-tts==0.1.1 'omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553' peft==0.22.0 faster-whisper==1.2.1 ctranslate2==4.9.2 \
+            transformers==5.26.0 accelerate==1.16.0 huggingface_hub==2.6.0 praat-parselmouth==0.4.7 pyloudnorm==0.2.0 \
+            librosa==0.11.0 soundfile==0.14.0 soxr==1.2.0 pycairo pydub tensorboardx webdataset pyarrow kaggle six
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Private files (runner only)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          P=$RUNNER_TEMP/priv; A=$RUNNER_TEMP/audio; mkdir -p $P/dl $A
+          cd $P/dl
+          for ds in fisabil-voice-private fisabil-voice-mariam; do kaggle datasets download "$KAGGLE_USERNAME/$ds" -p . --unzip > /dev/null; done
+          for t in fs_private.tar fs_mariam.tar; do f=$(find . -name $t | head -1); [ -n "$f" ] && tar -xf "$f" -C $P; done
+          for d in voice_lora native priv; do [ -d $P/$d ] || { r=$(dirname "$(find . -path "*$d" -type d | head -1)"); cp -r "$r/$d" $P/ 2>/dev/null || true; }; done
+          [ -d $P/voice_lora/mariam_m3 ] || cp -r "$(find . -path '*voice_lora/mariam_m3' -type d | head -1)" $P/voice_lora/
+          cd $A && rm -rf $P/dl
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio" -p . --unzip > /dev/null
+          f=$(find . -name fs_native_audio.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          # round-2 podcasts (Dec 16, 24 kHz): second private dataset, same egy/<show>/ layout; skipped if absent
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio2" -p . --unzip > /dev/null 2>&1 || true
+          f=$(find . -name fs_egy2.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          rm -rf ~/.kaggle
+          test -f $P/voice_lora/r5/adapter_config.json && test -f $P/voice_lora/mariam_m3/adapter_config.json
+          echo "FS_PRIV=$P" >> $GITHUB_ENV; echo "R7_AUDIO=$A" >> $GITHUB_ENV
+      - name: Transcripts from the ASR runs (text + times only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(jq -r '[.asr_run] | flatten | .[]' $R7_CFG); do
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'r7asr-*' -D "r7asr/$id"
+          done
+      - name: Clips + audio tokens for this shard
+        run: |
+          N=$(jq -r .prep_shards $R7_CFG)
+          python3 -I kaggle_assets/fs_r7_cpu.py prep ${{ matrix.shard }} $N "$R7_AUDIO" r7asr 2>&1 | grep -vE "Loading weights|$FS_PRIV" | tail -30
+          rm -rf "$R7_AUDIO" "$FS_PRIV"
+          test -f /tmp/r7tok/p$(printf %02d ${{ matrix.shard }})/prep.json
+      - name: Encrypt the tokens (derived from private audio; only these runners hold the key)
+        env:
+          R7_PASS: ${{ secrets.KAGGLE_API_TOKEN }}${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p tokx && tar -cf - /tmp/r7tok | openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -pass env:R7_PASS -out tokx/tok_${{ matrix.shard }}.enc
+          ls -la tokx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r7tok-${{ matrix.shard }}
+          path: tokx/
+          retention-days: 2
+
+  train:
+    needs: [plan, prep]
+    if: always() && needs.plan.outputs.train == 'true' && (needs.prep.result == 'success' || needs.prep.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -132,6 +220,15 @@ jobs:
           for id in $(jq -r '[.asr_run] | flatten | .[]' $R7_CFG); do
             gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'r7asr-*' -D "r7asr/$id"
           done
+      - name: Tokens from the prep jobs (if any)
+        if: needs.plan.outputs.prep != '[]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R7_PASS: ${{ secrets.KAGGLE_API_TOKEN }}${{ secrets.KAGGLE_KEY }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'r7tok-*' -D tokx
+          for f in tokx/*/*.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass env:R7_PASS -in "$f" | tar -xf - -C /; done
+          rm -rf tokx; ls /tmp/r7tok; echo "R7_TOK_DIR=/tmp/r7tok" >> $GITHUB_ENV
       - name: Clips + LoRA (no eval here)
         env:
           R7_OUT: /tmp/r7out
