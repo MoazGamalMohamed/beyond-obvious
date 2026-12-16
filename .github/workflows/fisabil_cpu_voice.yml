@@ -50,6 +50,7 @@ jobs:
             !/fisabil/videos/
             !/fisabil/docs/
             !/fisabil/gpu_takes/
+            !/fisabil/gpu_takes_d16/
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -115,6 +116,7 @@ jobs:
           import json,os;c=json.load(open('cpu_voice.json'));n=c.get('shards',16);s=int(os.environ['SHARD'])
           print(' '.join(c['codes'][s::n]))")
           echo "shard $SHARD: $CODES"
+          TD=$(python3 -c "import json;print(json.load(open('cpu_voice.json')).get('dir','gpu_takes'))")   # Dec 16: re-voice with today's rules into a fresh dir
           export FS_VOICE_MODEL=/tmp/m/merged860 FS_VOICE_MODEL_E=/tmp/m/mergedM3 FS_SSL_REF=1 FS_DEVICE=cpu FS_THREADS=4 \
                  FS_NATIVE_DIR=$FS_PRIV/native FS_NATIVE_PRIVATE=$FS_PRIV/priv/ PYTHONUNBUFFERED=1
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
@@ -122,15 +124,15 @@ jobs:
           for c in $CODES; do
             [ $(( $(date +%s) - T0 )) -gt 17400 ] && { echo "out of time before $c"; break; }
             rm -rf /tmp/chk && mkdir -p /tmp/chk && git fetch -q origin "$GITHUB_REF_NAME" && \
-              (git archive FETCH_HEAD "fisabil/gpu_takes/$c" 2>/dev/null | tar -x -C /tmp/chk 2>/dev/null); \
-              python3 -I fs_takes_ok.py $c /tmp/chk/fisabil/gpu_takes/$c && { echo "$c already voiced with the trained voices"; continue; }
+              (git archive FETCH_HEAD "fisabil/$TD/$c" 2>/dev/null | tar -x -C /tmp/chk 2>/dev/null); \
+              python3 -I fs_takes_ok.py $c /tmp/chk/fisabil/$TD/$c && { echo "$c already voiced with the trained voices"; continue; }
             timeout $(( 20400 - ( $(date +%s) - T0 ) )) python3 -I fs_gate_batch.py /tmp/takes $c > /tmp/takes_$c.log 2>&1 || echo "$c rc=$?"
             grep -E "=>|VOICE MODEL" /tmp/takes_$c.log | tail -12
             [ -f /tmp/takes/$c/FIXED ] || { echo "$c not finished"; tail -25 /tmp/takes_$c.log | grep -vE "/home/runner/work/_temp/priv"; NF=$((NF+1)); [ $NF -ge 2 ] && [ $(( $(date +%s) - T0 )) -lt 900 ] && { echo "voicer is failing at once: stopping this shard"; exit 1; }; continue; }
-            mkdir -p gpu_takes/$c && rm -f gpu_takes/$c/L*
-            cp /tmp/takes/$c/L??.json /tmp/takes/$c/L??.wav /tmp/takes/$c/FIXED gpu_takes/$c/
-            grep -vE "/home/runner|FS_PRIV|native/" /tmp/takes_$c.log | tail -400 > gpu_takes/$c.log
-            git add --sparse gpu_takes/$c gpu_takes/$c.log
+            mkdir -p $TD/$c && rm -f $TD/$c/L*
+            cp /tmp/takes/$c/L??.json /tmp/takes/$c/L??.wav /tmp/takes/$c/FIXED $TD/$c/
+            grep -vE "/home/runner|FS_PRIV|native/" /tmp/takes_$c.log | tail -400 > $TD/$c.log
+            git add --sparse $TD/$c $TD/$c.log
             git commit -qm "Fi Sabil: CPU takes $c (shard $SHARD, run $GITHUB_RUN_ID)" || continue
             for i in 1 2 3 4 5 6 7 8; do
               git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
