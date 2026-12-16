@@ -236,7 +236,7 @@ for i in idx:
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
         if os.path.exists(raw): os.remove(raw)
-        if score<2: break
+        if score<2 and not os.environ.get("FS_KEEP_CANDS"): break
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if (TREF or ABANK or x[1]>=1.3)}|{fs_ear.norm(w) for w,_ in heavy_bad}
         for j,t in enumerate(toks):
             if PLAIN: break
@@ -246,6 +246,8 @@ for i in idx:
     best=min(cands,key=lambda c:(c["score"],c["k"]))
     os.replace(best["path"],f"{OUT}/L{i:02d}.wav")
     for c in cands:
+        if os.environ.get("FS_KEEP_CANDS") and os.path.exists(c["path"]):      # fs_swap: keep every take + its checks
+            json.dump({k:v for k,v in c.items()},open(c["path"].replace(".wav",".json"),"w"),ensure_ascii=False,indent=0); continue
         if os.path.exists(c["path"]): os.remove(c["path"])
     best.update(i=i,text=text,takes=len(cands),sec=round(time.time()-t0),all_scores=[c["score"] for c in cands])
     best["model"]=(ME if who=="E" else MODEL) or "stock"   # provenance: which voice model made this take
