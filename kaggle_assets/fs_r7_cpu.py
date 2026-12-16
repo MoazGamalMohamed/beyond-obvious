@@ -207,8 +207,8 @@ def tts_form(text, i, fsdir):
 
     def one(m):
         w = m.group(0); k = key(har.sub("", w))
-        if not k:
-            return w
+        if not k or k in E.AMBIG or har.sub("", w) in E.AMBIG:
+            return w                                 # unknown, or a look-alike word whose reading the audio decides
         mode = E.FIRST_MODE.get(k, "diac")
         out = (har.sub("", w) if mode == "bare" else
                E.ALTS[k][int(mode[3:]) % len(E.ALTS[k])] if mode.startswith("alt") and E.ALTS.get(k) else E.LEX[k][0])
