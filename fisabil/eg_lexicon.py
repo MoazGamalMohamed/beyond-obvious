@@ -1106,6 +1106,8 @@ LEX.update({"قدام": ("قُدَّام", "ق = hamza", "moaz"), "الساقع�
             "ماتفوتش": ("مَاتْفَوِّتْش", "shadda on و", "moaz"), "متفوتش": ("مَتْفَوِّتْش", "shadda on و", "moaz"),
             "هاريسون": ("هَارِيسُن", "quick damma, no madd", "moaz"), "قنبلتين": ("قُنْبُلْتِين", "heavy ق", "moaz"),
             "وَلَا": ("وَلَا", "nor: no shadda (ولا alone = wallа, or)", "moaz"), "متر": ("مِتْر", "sukun on ت", "moaz"),
+            "لقى": ("لِقِي", "moaz Dec 16 18:47Z: لقى not لاقى", "moaz"), "لقوا": ("لِقْيُوا", "moaz Dec 16 18:47Z: لقوا not لاقوا", "moaz"),
+            "وتلاتاشر": ("وِتَلَاتَاشَر", "moaz Dec 16 18:47Z spelling", "moaz"),
             "مركب": ("مَرْكِب", "kasra on ك", "moaz"), "المركب": ("المَرْكِب", "kasra on ك", "moaz")})
 AMBIG = {"تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
    # مية: mayya (water) / miyya (hundred, percent)   # must be written with tashkeel to pick the sense

@@ -22,6 +22,7 @@ ME=os.environ.get("FS_VOICE_MODEL_E")
 if (not ME or ME=="stock" or ME==MODEL) and not os.environ.get("FS_ALLOW_STOCK"):
     sys.exit("FS_VOICE_MODEL_E must be Mariam's trained model (mergedM3); stock or unset is refused")
 TTS_E=tts if not ME or ME==MODEL else (VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz") if ME=="stock" else VoiceTutTTS.from_pretrained(ME,device=DEV,dtype=DT,language="arz"))
+VARIANTS=json.load(open(os.environ["FS_VARIANTS"])) if os.environ.get("FS_VARIANTS") else {}
 PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
 SSL=None
 if os.environ.get("FS_SSL_REF")=="1":          # moaz's reading of this exact line (private native index): per-word SSL distance
@@ -100,7 +101,10 @@ for i in idx:
     cands=[]; t0=time.time()
     KL=1 if os.environ.get("FS_JUDGE_DIR") else (max(K,6) if "واحدة" in FT.bare(text) else K)     # a take that drops the alif of واحدة can never ship: allow more rolls
     for k in range(KL):
-        say=FT.build_input(text,modes); raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
+        say=FT.build_input(text,modes)
+        for _d,_vs in VARIANTS.items():           # FS_VARIANTS: spelling search, take k reads variant k % n (best take wins)
+            if _d in say: say=say.replace(_d,_vs[k%len(_vs)])
+        raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
         _jd=os.environ.get("FS_JUDGE_DIR")    # judge an existing take as is (e.g. a word spliced into an approved take)
         if _jd:
             import shutil; shutil.copy(f"{_jd}/L{i:02d}.wav",p); wv=word_times(p,btext)
