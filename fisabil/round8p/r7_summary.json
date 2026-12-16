@@ -1,0 +1,94 @@
+{
+ "started": 1797419231.2919989,
+ "cfg": {
+  "speaker": "P",
+  "out": "round8p",
+  "asr_run": [
+   49684713160,
+   49711680957
+  ],
+  "asr_buckets": {
+   "49684713160": [
+    "lectures",
+    "egy"
+   ],
+   "49711680957": [
+    "hf"
+   ]
+  },
+  "train": true,
+  "evals": [
+   "r7a",
+   "r7b"
+  ],
+  "maxmin": 240,
+  "cap_lect": 1.0,
+  "cap_egy": 3.0,
+  "cap_hf": 0.6,
+  "cap_boost": 1.5,
+  "boost_x": 4,
+  "prep_shards": 4,
+  "tts_form": true,
+  "f0_range": [
+   70,
+   150
+  ],
+  "lr": 0.0001,
+  "steps_a": 200,
+  "steps_b": 400,
+  "k": 3,
+  "boost_words": [
+   "المية",
+   "مية",
+   "راجل",
+   "تلتاشر",
+   "اتناشر",
+   "تلاتين",
+   "اوضة",
+   "شط",
+   "موجة",
+   "ايام",
+   "صغير",
+   "مركب",
+   "عليه",
+   "راكب",
+   "غطاسين",
+   "غطاس",
+   "عاصفة",
+   "افتكرت",
+   "خلص",
+   "بكرة",
+   "سنة",
+   "نص",
+   "صحيت",
+   "لقت",
+   "مسكت"
+  ],
+  "try": 2,
+  "_comment": "Dec 16 09:5xZ PILOT (moaz: track progress along the way; fix the training weaknesses): Mohammed, training text in the voicer's own tashkeel form, lr 1e-4 like r1..r5, male-pitch clips only, clips with failing words x4. Small on purpose: sample in ~2.5 h, then go/stop for the full run."
+ },
+ "boosted_clips": 272,
+ "pitch_skipped": 849,
+ "clips": 1855,
+ "found_h": {
+  "lectures": 1.28,
+  "egy": 6.62,
+  "hf": 7.9
+ },
+ "used_h": {
+  "lectures": 1.0,
+  "egy": 3.0,
+  "hf": 0.6,
+  "boost_extra": 0.87
+ },
+ "prep_shards": 4,
+ "tok_min": 0.0,
+ "speaker": "P",
+ "train_min": 40.9,
+ "train_tail": [
+  "Training: 100%|██████████| 400/400 [40:24<00:00,  5.99s/it, loss=4.0178, lr=0.00e+00]",
+  "Training: 100%|██████████| 400/400 [40:24<00:00,  5.99s/it, loss=4.0178, lr=0.00e+00]",
+  "Training: 100%|██████████| 400/400 [40:48<00:00,  6.12s/it, loss=4.0178, lr=0.00e+00]"
+ ],
+ "ended": 1797421684.6660836
+}
