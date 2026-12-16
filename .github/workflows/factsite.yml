@@ -1,0 +1,43 @@
+name: Fact site (one page per public video, per brand)
+# Adds each brand's newly public YouTube videos to its own section of the GitHub Pages
+# site (docs/facts = Beyond Obvious, docs/whatif = What If Lab, docs/idioms = Idiom Zoo)
+# from the channels' public RSS feeds. No keys needed. Upcoming Premieres are skipped
+# until they air. See factsite/build.py.
+
+on:
+  schedule:
+    - cron: "40 7 * * *"    # 07:40 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: factsite
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Add new videos and rebuild the pages
+        run: python factsite/build.py --rss
+      - name: Save
+        run: |
+          git config user.name "factsite-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A factsite/data docs/facts docs/whatif docs/idioms
+          git commit -m "Fact site: add new public videos" || { echo "no changes"; exit 0; }
+          for __i in 1 2 3 4 5 6; do
+            git fetch -q origin main || true
+            git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
+            sleep $(( (RANDOM % 4) + 2 ))
+          done
+          echo "push failed"; exit 1
