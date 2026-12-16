@@ -69,6 +69,9 @@ jobs:
           A=$RUNNER_TEMP/audio; mkdir -p $A && cd $A
           kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio" -p . --unzip > /dev/null
           f=$(find . -name fs_native_audio.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          # round-2 podcasts (Dec 16, 24 kHz): second private dataset, same egy/<show>/ layout; skipped if absent
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio2" -p . --unzip > /dev/null 2>&1 || true
+          f=$(find . -name fs_egy2.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
           rm -rf ~/.kaggle; find . -name "*.opus" | wc -l
           echo "R7_AUDIO=$A" >> $GITHUB_ENV
       - name: Transcribe + filter this shard

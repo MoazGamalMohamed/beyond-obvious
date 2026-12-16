@@ -97,6 +97,9 @@ jobs:
           cd $A && rm -rf $P/dl
           kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio" -p . --unzip > /dev/null
           f=$(find . -name fs_native_audio.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          # round-2 podcasts (Dec 16, 24 kHz): second private dataset, same egy/<show>/ layout; skipped if absent
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio2" -p . --unzip > /dev/null 2>&1 || true
+          f=$(find . -name fs_egy2.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
           rm -rf ~/.kaggle
           test -f $P/voice_lora/r5/adapter_config.json && test -f $P/voice_lora/mariam_m3/adapter_config.json
           echo "FS_PRIV=$P" >> $GITHUB_ENV; echo "R7_AUDIO=$A" >> $GITHUB_ENV
@@ -216,6 +219,9 @@ jobs:
           cd $A && rm -rf $P/dl
           kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio" -p . --unzip > /dev/null
           f=$(find . -name fs_native_audio.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          # round-2 podcasts (Dec 16, 24 kHz): second private dataset, same egy/<show>/ layout; skipped if absent
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio2" -p . --unzip > /dev/null 2>&1 || true
+          f=$(find . -name fs_egy2.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
           rm -rf ~/.kaggle
           test -f $P/voice_lora/r5/adapter_config.json && test -f $P/voice_lora/mariam_m3/adapter_config.json
           echo "FS_PRIV=$P" >> $GITHUB_ENV; echo "R7_AUDIO=$A" >> $GITHUB_ENV
