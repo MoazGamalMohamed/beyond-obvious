@@ -724,14 +724,14 @@ def draw_captions(ctx, t):
     disp = [ww for ww, _, _ in chunk]
     size, y = 76, 1545
     D.font(ctx, size)
-    space = size * 0.32
     widths = [D.text_w(ctx, ww) for ww in disp]
+    space = size * 0.32 + 0.05 * max(widths)    # Dec 16: the active word grows x1.1; keep its gaps open ("abookworm")
     total = sum(widths) + space * (len(disp) - 1)
     if total > 960:
         size = int(size * 960 / total)
         D.font(ctx, size)
-        space = size * 0.32
         widths = [D.text_w(ctx, ww) for ww in disp]
+        space = size * 0.32 + 0.05 * max(widths)
         total = sum(widths) + space * (len(disp) - 1)
     ph = size * 1.7
     D.rrect(ctx, W / 2 - total / 2 - 40, y - ph * 0.6, total + 80, ph, ph / 2)
