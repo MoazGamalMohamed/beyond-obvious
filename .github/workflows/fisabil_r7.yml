@@ -120,7 +120,7 @@ jobs:
       - name: Clips + audio tokens for this shard
         run: |
           N=$(jq -r .prep_shards $R7_CFG)
-          python3 -I kaggle_assets/fs_r7_cpu.py prep ${{ matrix.shard }} $N "$R7_AUDIO" r7asr 2>&1 | grep -vE "Loading weights|$FS_PRIV" | tail -30
+          python3 -I kaggle_assets/fs_r7_cpu.py prep ${{ matrix.shard }} $N "$R7_AUDIO" r7asr "$PWD/fisabil" 2>&1 | grep -vE "Loading weights|$FS_PRIV" | tail -30
           rm -rf "$R7_AUDIO" "$FS_PRIV"
           test -f /tmp/r7tok/p$(printf %02d ${{ matrix.shard }})/prep.json
       - name: Encrypt the tokens (derived from private audio; only these runners hold the key)

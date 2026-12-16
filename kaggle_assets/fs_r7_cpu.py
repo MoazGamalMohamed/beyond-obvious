@@ -181,7 +181,42 @@ def sh(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
-def make_clips(root, asr_dir, S, save, W, shard=0, n=1):
+_LEXMOD = []
+
+
+def tts_form(text, i, fsdir):
+    """Training text in the SAME form the voicer feeds at synthesis (fisabil_tts.build_input): known words get their
+    lexicon tashkeel / first-mode spelling, with the Egyptian consonants (ق -> ء ...). Mixed with plain text
+    (the voicer re-rolls bare spellings too), so the LoRA learns the Egyptian sound of exactly what it will read."""
+    if not CFG.get("tts_form") or not fsdir:
+        return text
+    if not _LEXMOD:
+        sys.path.insert(0, fsdir)
+        import eg_lexicon as E, fisabil_masri as MS
+        _LEXMOD.extend([E, MS])
+    E, MS = _LEXMOD
+    har = re.compile(r"[\u064b-\u0652\u0670]")
+    v = i % 4                                        # 0,1: tashkeel  2: tashkeel + masri consonants  3: plain
+    if v == 3:
+        return text
+
+    def key(w):
+        for c in (w, w[:-1] + "ة" if w.endswith("ه") else w, w.replace("أ", "ا"), "أ" + w[1:] if w[:1] == "ا" else w):
+            if c in E.LEX:
+                return c
+
+    def one(m):
+        w = m.group(0); k = key(har.sub("", w))
+        if not k:
+            return w
+        mode = E.FIRST_MODE.get(k, "diac")
+        out = (har.sub("", w) if mode == "bare" else
+               E.ALTS[k][int(mode[3:]) % len(E.ALTS[k])] if mode.startswith("alt") and E.ALTS.get(k) else E.LEX[k][0])
+        return MS.masri_consonants(out) if v == 2 else out
+    return re.sub(r"[\u0621-\u064a\u064b-\u0652\u0670]+", one, text)
+
+
+def make_clips(root, asr_dir, S, save, W, shard=0, n=1, fsdir=None):
     """Pick the best spans (same choice in every shard), cut this shard's clips: W/r7.jsonl + W/r7b.jsonl (boosted)."""
     import soundfile as sf
     os.makedirs(W, exist_ok=True)
@@ -243,7 +278,7 @@ def make_clips(root, asr_dir, S, save, W, shard=0, n=1):
             sf.write(p, seg / max(1e-3, float(np.abs(seg).max())) * 0.9, SR)
             bo = boosted(r["text"])         # a native saying a word the voice gets wrong -> own manifest, repeated
             nb += bo
-            (fb if bo else f).write(json.dumps({"id": f"r7_{shard:02d}_{i:06d}", "audio_path": p, "text": r["text"],
+            (fb if bo else f).write(json.dumps({"id": f"r7_{shard:02d}_{i:06d}", "audio_path": p, "text": tts_form(r["text"], i, fsdir),
                                                 "language_id": "arz"}, ensure_ascii=False) + "\n")
     cache.clear(); S["boosted_clips"] = nb; save(); print("boosted clips", nb, flush=True)
     return clips
@@ -261,12 +296,12 @@ def tokens(W, tag):
     return lst[0]
 
 
-def prep(shard, n, root, asr_dir):
+def prep(shard, n, root, asr_dir, fsdir=None):
     """One parallel token shard (the data is too big for one 6 h job): /tmp/r7tok/p<shard>/tok_r7{,b}/."""
     W = f"/tmp/r7tok/p{shard:02d}"; S = {"shard": shard}
     os.makedirs(W, exist_ok=True)
     save = lambda: json.dump(S, open(f"{W}/prep.json", "w"), ensure_ascii=False, indent=1)
-    t0 = time.time(); clips = make_clips(root, asr_dir, S, save, W, shard, n)
+    t0 = time.time(); clips = make_clips(root, asr_dir, S, save, W, shard, n, fsdir)
     for tag in ("r7", "r7b"):
         S[tag] = tokens(W, tag)
     shutil.rmtree(clips, ignore_errors=True)
@@ -287,7 +322,7 @@ def train(root, asr_dir, priv, fsdir):
             S["found_h"], S["used_h"] = pj.get("found_h"), pj.get("used_h")
         S["prep_shards"] = len(main)
     else:
-        clips = make_clips(root, asr_dir, S, save, W)
+        clips = make_clips(root, asr_dir, S, save, W, fsdir=fsdir)
         try:
             main, boost = [tokens(W, "r7")], [x for x in [tokens(W, "r7b")] if x]
         except RuntimeError as e:
@@ -376,7 +411,7 @@ if __name__ == "__main__":
                        CFG.get("k", 6))
         json.dump(res, open(out, "w"), indent=1); print("BASE", res)
     elif sys.argv[1] == "prep":                     # prep SHARD N AUDIO ASR_DIR
-        prep(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5])
+        prep(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6] if len(sys.argv) > 6 else None)
     elif sys.argv[1] == "asr":
         asr(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5])
     else:
