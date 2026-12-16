@@ -63,7 +63,7 @@ def pause_after(p,wv,text):
     if not pieces: return wv
     pieces.append(a[last:]); sf.write(p,np.concatenate(pieces),sr)
     return out
-PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
+PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=float(os.environ.get("FS_SPEED","1.0")))   # moaz Dec 16 20:39Z: letters skimmed -> try 0.9
 def word_times(p,text):
     a=ear.load16(p)
     segs,_=ear.m["W"].transcribe(a,language="ar",word_timestamps=True,beam_size=5)
@@ -192,6 +192,10 @@ for i in idx:
                     r["bad"]=list(r["bad"])+[bt]; print("   سنة fatha missing:",bt," ".join(_per[j]),flush=True)
             if j<len(tg) and tg[j]=="وَلَا" and j<len(_per) and any(x in ("ll","LL") for x in _per[j]):
                 r["bad"]=list(r["bad"])+[bt]; print("   ولا shadda heard:",bt," ".join(_per[j]),flush=True)
+            if FT.bare(bt).endswith("خلص") and FT.bare(bt).startswith("بي") and j<len(_per) and any(x in ("ll","LL") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   بيخلص shadda heard:",bt," ".join(_per[j]),flush=True)
+            if FT.bare(bt)=="اضرب" and j<len(_per) and _per[j] and not any(x in ("DD","dd") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   اضرب ض shadda missing:",bt," ".join(_per[j]),flush=True)
             if bt.endswith("تفوتش") and j<len(_per) and _per[j] and not any(x in ("ww","WW","w","W") for x in _per[j]):
                 r["bad"]=list(r["bad"])+[bt]; print("   و shadda missing:",bt," ".join(_per[j]),flush=True)
             if j<len(tg) and "طَلَّع" in tg[j] and j<len(_per) and "T" in _per[j]:

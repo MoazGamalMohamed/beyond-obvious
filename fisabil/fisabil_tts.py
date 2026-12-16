@@ -133,6 +133,8 @@ def ctx_spell(text):
                                               and not re.match(r"\s*(حاجة|حتى)", rest)):
             return m.group(0)
         return m.group(1) + "وَلَا"
+    # moaz Dec 16 20:39Z: «شوية هوا» = shuwayyit hawa (construct: the taa is heard); «شوية شوية» stays shuwayya
+    text = re.sub(r"(?<![\u0621-\u064A])شوية(?=\s+(?!شوية)[\u0621-\u064A])", "شُوَيِّت", text)
     return re.sub(r"(^|(?<=\s))()ولا(?=\s)", _wala, text)
 
 
