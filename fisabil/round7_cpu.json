@@ -1,4 +1,3 @@
-{"shards": 15, "pass": 4, "maxmin": 240, "asr_model": "large-v3-turbo", "only": "hf",
- "hf": [{"ds": "fabhaus/masri_audio_transcription"}, {"ds": "ismaeeelxd/Egyptian-Arabic-Lectures"}],
- "relax": {"hf": {"cut_latin": true}},
- "_comment": "Dec 16 03:4xZ: moaz picked 'Both' (online sets now + more YouTube podcasts via his PC). This pass: the two MIT-labelled Egyptian sets on Hugging Face (~20 h everyday Egyptian clips + ~30 h Egyptian university lectures), same strict pure-Arabic/confidence/SNR filter; English words are cut out, not the whole span."}
+{"shards": 20, "pass": 5, "maxmin": 240, "asr_model": "large-v3-turbo", "only": "egy",
+ "exclude_dirs": ["Ahmad_Youness", "Al_Ashqiya", "Haitham_Borai_AlQadiya", "Istgwab", "Podcast_El_Masyada"],
+ "_comment": "Dec 16 09:0xZ: round-2 Egyptian studio podcasts (5 shows, ~36 h, 24 kHz; private dataset fisabil-voice-native-audio2, moaz 'yes' 08:30Z + key confirm 08:41Z). Full-length transcription + the usual strict filter; the round-1 shows are excluded (already done in run 49684713160)."}

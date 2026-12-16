@@ -93,6 +93,7 @@ def asr(shard, n, root, out):
             print("hf", ds, sp, i, hf_materialize(ds, sp, i, u, root), "clips", flush=True)
         hf_mine = {f"hf/{ds.replace('/', '__')}/{sp}_{i}/" for ds, sp, i, u in hf_parquets()[shard::n]}
     files = [f for f in audio_files(root) if not only or bucket(f) == only]
+    files = [f for f in files if not any(f"/{d}/" in f for d in CFG.get("exclude_dirs", []))]   # already transcribed
     files = [f for f in files if any(h in f for h in hf_mine)] if only == "hf" else files[shard::n]
     LAT = re.compile(r"[A-Za-z]")
     relax = CFG.get("relax", {})                  # per-bucket thresholds, e.g. {"lectures": {"min_p":0.35,"mean_p":0.75,"snr":16}}
