@@ -177,6 +177,17 @@ for i in idx:
             # «يطلّعوا» (bring up) fatha on ط
             if (bt.endswith("قدام") or bt.endswith("ساقعة")) and j<len(_per) and ("q" in _per[j] or "Q" in _per[j]):
                 r["bad"]=list(r["bad"])+[bt]; print("   ق must be light (hamza):",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 16 17:18Z: «متر» sukun on ت (mitr, never mitar); «سنة ألفين» fatha on ن; «وَلَا» (nor) no shadda
+            if FT.bare(bt) in ("متر","المتر") and j<len(_per) and "t" in _per[j]:
+                _k=_per[j].index("t")
+                if _k+1<len(_per[j]) and _per[j][_k+1] not in ("r","rr","R"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   متر sukun missing:",bt," ".join(_per[j]),flush=True)
+            if FT.bare(bt) in ("سنة","وسنة") and j<len(tg) and tg[j].endswith("ت") and j<len(_per) and "n" in _per[j]:
+                _k=_per[j].index("n")
+                if _k+1<len(_per[j]) and _per[j][_k+1] in ("i","I","ii"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   سنة fatha missing:",bt," ".join(_per[j]),flush=True)
+            if j<len(tg) and tg[j]=="وَلَا" and j<len(_per) and any(x in ("ll","LL") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   ولا shadda heard:",bt," ".join(_per[j]),flush=True)
             if bt.endswith("تفوتش") and j<len(_per) and _per[j] and not any(x in ("ww","WW","w","W") for x in _per[j]):
                 r["bad"]=list(r["bad"])+[bt]; print("   و shadda missing:",bt," ".join(_per[j]),flush=True)
             if j<len(tg) and "طَلَّع" in tg[j] and j<len(_per) and "T" in _per[j]:
