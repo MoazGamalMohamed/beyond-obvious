@@ -34,7 +34,7 @@ for d in sorted(glob.glob(sys.argv[1] + "/FS-*")):
         for k, t in enumerate(toks):
             if k >= len(per): break
             for p in WR.check(t, tg[k], per[k]): out.append((code, L, FT.bare(t), p + " | " + " ".join(per[k])))
-            if FT.bare(tg[k]).endswith("ميت") and (WR.HUND.match(FT.bare(t)) or FT.bare(t) in ("مية", "بمية", "ومية")) and per[k] and "t" not in per[k] and "T" not in per[k]:
+            if FT.bare(tg[k]).endswith("ت") and (k in cons or (FT.bare(tg[k]).endswith("ميت") and (WR.HUND.match(FT.bare(t)) or FT.bare(t) in ("مية", "بمية", "ومية")))) and per[k] and "t" not in per[k] and "T" not in per[k]:
                 out.append((code, L, FT.bare(t), "construct t missing | " + " ".join(per[k])))
 for o in out: print(*o)
 print(len(out), "findings", file=sys.stderr)

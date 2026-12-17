@@ -11,7 +11,7 @@ import json, os, subprocess, sys
 
 cfg = json.load(open("swap_jobs.json", encoding="utf-8"))
 jobs = cfg["jobs"]
-groups = sorted({(j["base"], int(j["line"])) for j in jobs})
+groups = list(dict.fromkeys((j["base"], int(j["line"])) for j in jobs))   # job order = priority (matrix starts in order)
 n = max(1, min(len(groups), int(cfg.get("shards", 12))))
 if "--plan" in sys.argv:
     print(json.dumps(list(range(n)))); sys.exit(0)
