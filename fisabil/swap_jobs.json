@@ -1,68 +1,78 @@
 {
- "_comment": "Sweep retry: 7 words whose first donor batch had no clean take (HARD heavy/light flag left) -> 12 donor takes each.",
+ "_comment": "moaz Dec 17 07:05Z T003 v2 notes, made general: وقعت/ووقعت ق sukun (was fed «وِءَعِت»), تلتمية damma, «من كل اللي» clear from one slower take; every other voiced وقعت swapped too.",
  "shards": 12,
  "jobs": [
   {
-   "code": "FS-A29",
-   "base": "gpu_takes_d16/FS-A29",
-   "line": 5,
-   "words": "طب",
-   "k": 12,
-   "why": "hard heavy_light ط heard light [t]",
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 2,
+   "words": "وقعت",
+   "k": 8,
    "min_clean": 2
   },
   {
-   "code": "FS-A42",
-   "base": "gpu_takes_d16/FS-A42",
-   "line": 5,
-   "words": "هيسمع",
-   "k": 12,
-   "why": "hard light_heavy س heard heavy [S]",
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 6,
+   "words": "وقعت",
+   "k": 8,
    "min_clean": 2
   },
   {
-   "code": "FS-B05",
-   "base": "gpu_takes_d16/FS-B05",
-   "line": 0,
-   "words": "شوفتك",
-   "k": 12,
-   "why": "hard light_heavy ت heard heavy [T]",
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 8,
+   "words": "من,كل,اللي",
+   "k": 8,
+   "min_clean": 2,
+   "speed": 0.9
+  },
+  {
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 9,
+   "words": "تلتمية",
+   "k": 8,
    "min_clean": 2
   },
   {
-   "code": "FS-B73",
-   "base": "gpu_takes_d16/FS-B73",
-   "line": 4,
-   "words": "بيعطسوا",
-   "k": 12,
-   "why": "hard heavy_light ط heard light [t]",
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 9,
+   "words": "وقعت",
+   "k": 8,
    "min_clean": 2
   },
   {
-   "code": "FS-B75",
-   "base": "gpu_takes_d16/FS-B75",
-   "line": 0,
-   "words": "ضوافر",
-   "k": 12,
-   "why": "hard heavy_light ض heard light [d]",
+   "code": "FS-P037",
+   "base": "gpu_takes_d16/FS-P037",
+   "line": 2,
+   "words": "وقعت",
+   "k": 8,
    "min_clean": 2
   },
   {
-   "code": "FS-B81",
-   "base": "gpu_takes_d16/FS-B81",
-   "line": 0,
-   "words": "صرصار",
-   "k": 12,
-   "why": "hard heavy_light ص heard light [s]",
-   "min_clean": 2
-  },
-  {
-   "code": "FS-U09",
-   "base": "gpu_takes_d16/FS-U09",
+   "code": "FS-U04",
+   "base": "gpu_takes_d16/FS-U04",
    "line": 1,
-   "words": "الأخطبوط",
-   "k": 12,
-   "why": "hard heavy_light ط heard light [t]",
+   "words": "وقعت",
+   "k": 8,
+   "min_clean": 2
+  },
+  {
+   "code": "FS-P021",
+   "base": "gpu_takes_d16/FS-P021",
+   "line": 0,
+   "words": "ووقعت",
+   "k": 8,
+   "min_clean": 2
+  },
+  {
+   "code": "FS-P022",
+   "base": "gpu_takes_d16/FS-P022",
+   "line": 2,
+   "words": "ووقعت",
+   "k": 8,
    "min_clean": 2
   }
  ]

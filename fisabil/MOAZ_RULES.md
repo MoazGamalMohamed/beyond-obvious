@@ -59,3 +59,12 @@ Reference: moaz's own reading (Dec 16 recording, 743 lines) is the per-word yard
 | «الهيدروجين» | ج = English-style [dʒ], like «نيجيريا» (loanword) | eg_lexicon.DJ_LOAN + ALTS (رودجين); fs_gate.geem_flags REQUIRES dʒ there, refuses it elsewhere |
 | «آخر» / «وآخر» | alif with fatha: aakhir, never «oxer» | ALTS «أَاخِر»; fs_gate.akhir_flags on the IPA listener (the Arabic phone set missed it) |
 Also: the Physics of Danger outro is ONE approved take (fisabil/reuse/<md5>), reused in every PoD short.
+
+## moaz Dec 17 07:05Z (T003 v2) — and why two of these came back
+| word | ruling | how it is enforced now |
+|---|---|---|
+| وقعت / ووقعت | ق with sukun (wiʔʕit) | ROOT CAUSE: FIRST_MODE fed ALTS[0] «وِءَعِت» (fatha) although LEX had his sukun. ALTS now «وِءْعِت», ووقعت LEX «وِوِقْعِت»; gate SUKUN_AFTER rejects a vowel heard after ق/ء; fs_rules_check.py makes the voicer refuse to run while any fed spelling contradicts a moaz word |
+| تلتمية | damma on ت (tult-) | LEX already «تُلْتُمِيَّة»; the voice still said talt- → gate MOAZ_VOWEL3 «تلتمية»: t must be followed by u |
+| من كل اللي | each word clear, not run together | swapped as one unit from a slower donor take (speed 0.9), no seam at the line start |
+| (after عاش) | no odd transition | the old كل splice left a blip + overlap at the start of T003 L8 → whole «من كل اللي» from one take |
+Proof (local listener, Dec 17): the new checks reject every old وقعت take (T003 L2/L6, P026, P037, U04, P021, P022, T001 L0/L3) and T003 L9 تلتمية; they pass T004 L0 «tultumiyya».

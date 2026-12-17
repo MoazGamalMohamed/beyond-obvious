@@ -61,6 +61,8 @@ for j in jobs:
     seen.add(key)
     if j.get("min_clean"):
         env["FS_SWAP_MIN_CLEAN"] = str(j["min_clean"])
+    if j.get("speed"):                     # slower donor takes for words moaz hears run together (T003 «من كل اللي»)
+        env["FS_SPEED"] = str(j["speed"])
     if j.get("donor"):                     # a finished take (any line) with the same word clean, e.g. ".../L01"
         env["FS_SWAP_DONOR"] = j["donor"]
     rc = subprocess.run(cmd, env=env).returncode

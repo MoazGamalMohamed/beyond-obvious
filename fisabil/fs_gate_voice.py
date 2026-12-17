@@ -36,6 +36,11 @@ if os.environ.get("FS_AUDIO_BANK"):          # moaz's own word recordings (priva
     import fs_formant; _b=json.load(open(os.environ["FS_AUDIO_BANK"])); ABANK=fs_formant.Listener(_b["bank"],_b["stats"])
 LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
 HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
+# moaz Dec 17 07:05Z: «وقعت» was fed as ALTS «وِءَعِت» (fatha) although LEX had his sukun -> never voice while any
+# spelling the voice can be fed contradicts one of his rulings
+import fs_rules_check as _RC
+if _RC.check(True) and not os.environ.get("FS_ALLOW_RULE_CONFLICT"):
+    raise SystemExit("spellings contradict moaz's rulings: run fs_rules_check.py --moaz")
 PAUSE_AFTER={"بجد":0.18}
 # moaz Dec 14 17:06Z: «غاز سام» = a tiny gap between the two words (no punctuation in the script)
 PAUSE_PAIR={("غاز","سام"):0.07}
@@ -47,7 +52,10 @@ MOAZ_VOWEL2={"فراخ":("f",("i","I")),
              "بكرة":("b",("u","U")),"افتكرت":("k",("a","A","aa","AA"))}
 LIGHT_S={"رسمي","ورسمي","رسميا"}   # moaz Dec17: light seen, reject ص (S)
 MOAZ_VOWEL3={"عاصفة":("S",("i","I","ii","II")),"صحيت":("H",("y","j","J")),"افتكرت":("r",("i","I")),
-             "مركب":("k",("i","I")),"هاريسون":("s",("u","U")),"تفوتش":("f",("a","A","ae")),"مد":("m",("a","A","ae"))}   # moaz Dec 16 15:33Z: mar-kib (kasra on ك), Harisun (short damma), mat-faw-witsh   # moaz Dec 15 02:19Z
+             "مركب":("k",("i","I")),"هاريسون":("s",("u","U")),"تفوتش":("f",("a","A","ae")),"مد":("m",("a","A","ae")),
+             "تلتمية":("t",("u","U","uu","UU","o","O"))}   # moaz Dec 17 07:05Z: «تلتمية» damma on ت (tult-, never tilt/talt)
+SUKUN_AFTER={"وقعت":("q","Q","<","'","?"),"ووقعت":("q","Q","<","'","?")}   # moaz Dec 17 07:05Z: «وقعت» ق with sukun (wiqʕit / wiʔʕit): no vowel after it
+PH_VOWELS={"a","A","aa","AA","ae","i","I","ii","II","u","U","uu","UU","e","ee","o","O","oo"}   # moaz Dec 16 15:33Z: mar-kib (kasra on ك), Harisun (short damma), mat-faw-witsh   # moaz Dec 15 02:19Z
 EXACT_VOWEL={"مد","خلص","فيه","فيها","وسط"}   # whole word only: «بيخلص» (yikhlas) and «تلافيه» are other words   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
@@ -192,6 +200,11 @@ for i in idx:
                     _k=_per[j].index(_c)
                     if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
                         r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 17 07:05Z (T003): «وقعت» ق carries a sukun; a vowel heard right after it is wrong
+            if FT.bare(bt).strip("؟!.،…") in SUKUN_AFTER and j<len(_per) and _per[j]:
+                _qs=[_k for _k,_x in enumerate(_per[j]) if _x in SUKUN_AFTER[FT.bare(bt).strip("؟!.،…")]]
+                if _qs and _qs[0]+1<len(_per[j]) and _per[j][_qs[0]+1] in PH_VOWELS:
+                    r["bad"]=list(r["bad"])+[bt]; print("   ق sukun missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 16 15:33Z: «قدام»/«ساقعة» ق = light, like a hamza (a heard q is wrong); «متفوتش» shadda on و;
             # «يطلّعوا» (bring up) fatha on ط
             if (bt.endswith("قدام") or bt.endswith("ساقعة")) and j<len(_per) and ("q" in _per[j] or "Q" in _per[j]):
