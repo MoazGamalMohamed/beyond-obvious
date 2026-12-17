@@ -99,7 +99,10 @@ for i in idx:
     if PLAIN:
         modes={j:("diac" if FT.LEX.get(FT.lex_key(t),("","",""))[2]=="moaz" else "bare") for j,t in enumerate(toks)}
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
-    cands=[]; t0=time.time()
+    cands=[]; t0=time.time(); nclean=0
+    # fs_swap (Dec 17, "minutes not hours"): FS_SWAP_WORDS = the word(s) being swapped; stop voicing donor takes as
+    # soon as FS_SWAP_MIN_CLEAN takes say them clean (only those words are spliced, the rest of the take is unused)
+    SWAPW={FT.bare(w) for w in os.environ.get("FS_SWAP_WORDS","").split(",") if w.strip()}
     KL=1 if os.environ.get("FS_JUDGE_DIR") else (max(K,6) if "واحدة" in FT.bare(text) else K)     # a take that drops the alif of واحدة can never ship: allow more rolls
     for k in range(KL):
         say=FT.build_input(text,modes)
@@ -242,6 +245,13 @@ for i in idx:
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
         if os.path.exists(raw): os.remove(raw)
         if score<2 and not os.environ.get("FS_KEEP_CANDS"): break
+        if SWAPW:
+            _fl={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(w) for w,_ in heavy_bad}
+            _sw=[j for j,t in enumerate(toks) if FT.bare(t) in SWAPW]
+            if _sw and not any(fs_ear.norm(toks[j]) in _fl or fs_ear.norm(tg[j]) in _fl for j in _sw):
+                nclean+=1
+                if nclean>=int(os.environ.get("FS_SWAP_MIN_CLEAN","1")):
+                    print(f"[{i}] swap word(s) said clean in take {k}: no more donor takes needed",flush=True); break
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if (TREF or ABANK or x[1]>=1.3)}|{fs_ear.norm(w) for w,_ in heavy_bad}
         for j,t in enumerate(toks):
             if PLAIN: break

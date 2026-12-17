@@ -42,7 +42,9 @@ for j in jobs:
         continue
     cmd = [sys.executable, "-I", "fs_swap.py", j["base"], j["code"], str(j["line"]), j["words"], str(j.get("k", 6))]
     print("=== SWAP", j["code"], "L" + str(j["line"]), "[" + j["words"] + "] ===", flush=True)
-    env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0"); seen.add(key)
+    env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0", FS_SWAP_LINE_WORDS=",".join(
+        w for x in jobs if (x["base"], int(x["line"])) == key and not x.get("donor") for w in x["words"].split(",")))
+    seen.add(key)
     if j.get("donor"):                     # a finished take (any line) with the same word clean, e.g. ".../L01"
         env["FS_SWAP_DONOR"] = j["donor"]
     rc = subprocess.run(cmd, env=env).returncode

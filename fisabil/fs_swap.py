@@ -96,7 +96,8 @@ def main(base, code, line, names, K=6):
         reuse = True                               # from line 3's «المركب»); no voicing at all
     if not reuse:
         shutil.rmtree(donor, ignore_errors=True)
-        env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"))
+        env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"),
+                   FS_SWAP_WORDS=os.environ.get("FS_SWAP_LINE_WORDS") or ",".join(names))   # stop at the first take that says them clean
         subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
                        env=env, check=True, cwd=HERE)
     else:
