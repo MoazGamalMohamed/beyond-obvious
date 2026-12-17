@@ -394,6 +394,18 @@ def main(base, code, line, names, K=6):
         if not probs and os.environ.get("FS_SWAP_PACE_CHECK", "1") == "1":
             probs = pace_check(base, L, os.path.join(bk, f"L{L:02d}.wav"), here, os_, os_ + (ne - ns), os_, oe)
         if not probs:
+            # moaz Dec 17 20:48Z (T003 L08 «something after اللي… weird»): no stray sliver of sound and no pause after a
+            # run-on word («اللي») at the joins
+            import fs_gate
+            jl = [os_, os_ + (ne - ns)]
+            sl = [b_ for b_ in fs_gate.blips(here) if any(abs(b_[0] - x) < 0.3 for x in jl)]
+            nw_ = [list(x) for x in oj["words"][:i0]] + [[x[0], x[1] - ns + os_, x[2] - ns + os_] for x in pick["words"][j0:j1 + 1]] \
+                + [[x[0], x[1] + (ne - ns) - (oe - os_), x[2] + (ne - ns) - (oe - os_)] for x in oj["words"][i1 + 1:]]
+            near = {k for k, x in enumerate(nw_) if any(abs(x[2] - y) < 0.3 or abs(x[1] - y) < 0.3 for y in jl)}
+            ro = [r for k, r in enumerate(fs_gate.run_on_flags(here, nw_)) if "dip" in r[2] and not r[2].split("dip ")[1].startswith("0 ")]
+            ro = [r for r in ro if any(bare(nw_[k][0]) == bare(r[0]) for k in near)]
+            probs = ([f"stray sound slivers next to a join: {sl}"] if sl else []) + [f"pause after «{r[0]}»: {r[2]}" for r in ro]
+        if not probs:
             break
         print(f"JOIN CHECK FAILED with donor {n_try + 1}:", probs)
     else:
