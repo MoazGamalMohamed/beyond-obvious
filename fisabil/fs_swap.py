@@ -158,7 +158,8 @@ def main(base, code, line, names, K=6):
                   | {bare(x[0]) for x in c.get("sound", []) if x[1] in HARD or (bare(x[0]), x[1]) not in soft_ok}
         soft = sum(1 for x in c.get("sound", []) if bare(x[0]) in nb)
         same = sum(d for w, d in c.get("same", []) if bare(w) in nb)
-        return (len(flagged & nb), soft, same, c["score"])
+        # a donor whose voice slipped (voice lock: third voice) is never spliced in, whatever its words say
+        return (len(flagged & nb) + (len(nb) if c.get("voice_bad") else 0), soft, same, c["score"])
     cands.sort(key=word_bad)
     pick = cands[0]
     print("donor takes (word flags, soft flags, distance to moaz, take score):", [word_bad(c) for c in cands])

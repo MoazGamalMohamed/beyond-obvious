@@ -259,7 +259,7 @@ for i in idx:
             _ok={(fs_ear.norm(x.rsplit(":",1)[0]),x.rsplit(":",1)[1]) for x in os.environ.get("FS_SWAP_SOFT_OK","").split("|") if ":" in x}
             _fl={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl if f[2] in HARD or (fs_ear.norm(f[1]),f[2]) not in _ok}|{fs_ear.norm(w) for w,_ in heavy_bad}
             _sw=[j for j,t in enumerate(toks) if FT.bare(t) in SWAPW]
-            if _sw and not any(fs_ear.norm(toks[j]) in _fl or fs_ear.norm(tg[j]) in _fl for j in _sw):
+            if _sw and not voice_bad and not any(fs_ear.norm(toks[j]) in _fl or fs_ear.norm(tg[j]) in _fl for j in _sw):
                 nclean+=1
                 if nclean>=int(os.environ.get("FS_SWAP_MIN_CLEAN","1")):
                     print(f"[{i}] swap word(s) said clean in take {k}: no more donor takes needed",flush=True); break
