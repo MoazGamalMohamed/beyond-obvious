@@ -39,6 +39,22 @@ AUDIO_GAIN = {"hook": 0.82, "calm": 0.64, "build": 0.82, "strike": 1.0, "fall": 
 
 SCENES = {}                  # name -> fn(c, t, u, params); story files fill this
 
+# Global exposure lift: a gamma (<1) that brightens mid-tones while keeping blacks black, so the darker
+# atmospheric scenes (dusk desert, night crowd, deep water) read clearly on a phone feed without washing
+# out the brighter ones. Per-story override via SPEC["exposure"]. Applied to every frame + still so the
+# previews match the delivered MP4.
+EXPOSURE = 0.82
+_LUT_CACHE = {}
+def _expose(arr):
+    g = SPEC.get("exposure", EXPOSURE) if SPEC else EXPOSURE
+    if g == 1.0:
+        return arr
+    lut = _LUT_CACHE.get(g)
+    if lut is None:
+        lut = np.clip(255.0 * (np.arange(256) / 255.0) ** g, 0, 255).astype(np.uint8)
+        _LUT_CACHE[g] = lut
+    return lut[arr]
+
 
 def scene(name):
     """Decorator to register a scene drawing function under `name`."""
@@ -247,6 +263,57 @@ def _active_beat(t):
     return b
 
 
+# ============================================================ captions (wrapped + large: no shrink-to-tiny)
+def _wrap2(s, px, wt, maxw):
+    """Wrap to at most two lines so each fits maxw at px, splitting at the word boundary that balances the
+    two line widths. Keeps captions BIG instead of letting the shaper shrink a long line to one tiny run."""
+    if S.N.text_img(s, px, PAPER, wt)[1] - px * 1.2 <= maxw:
+        return [s]
+    words = s.split(" ")
+    if len(words) < 2:
+        return [s]
+    best = None
+    for i in range(1, len(words)):
+        a = " ".join(words[:i]); b = " ".join(words[i:])
+        m = max(S.N.text_img(a, px, PAPER, wt)[1], S.N.text_img(b, px, PAPER, wt)[1])
+        if best is None or m < best[0]:
+            best = (m, [a, b])
+    return best[1]
+
+
+def bigcap(c, s, t, t0, t1, sub=None, y=940, px=96):
+    """The hook caption — large, up to two lines, stating the impossible fact. Pops in with overshoot."""
+    if t < t0 or t > t1 + 0.5:
+        return
+    a = seg(t, t0, t0 + 0.5) * (1 - seg(t, t1, t1 + 0.4))
+    if a <= 0.003:
+        return
+    k = back(seg(t, t0, t0 + 0.6)); sc = 0.82 + 0.18 * k
+    lines = _wrap2(s, px, "Black", W * 0.9)
+    step = px * 1.22; top = y - (len(lines) - 1) * step / 2
+    S._band(c, y, a, int(120 + len(lines) * px * 0.62 + (70 if sub else 0)))
+    for i, ln in enumerate(lines):
+        S.N.text(c, ln, CX, top + i * step, px, PAPER, a, sc, wt="Black", maxw=W * 0.9)
+    if sub:
+        S.N.text(c, sub, CX, top + len(lines) * step + 4, 50, GOLD,
+                 a * seg(t, t0 + 0.25, t0 + 0.7), wt="Bold", maxw=W * 0.82)
+
+
+def caption(c, s, t, t0, t1, y=1500, px=74, color=PAPER):
+    """A mid-film caption — up to two lines, readable on a phone, with a soft legibility band."""
+    if t < t0 or t > t1 + 0.45:
+        return
+    a = seg(t, t0, t0 + 0.42) * (1 - seg(t, t1, t1 + 0.38))
+    if a <= 0.003:
+        return
+    rise = (1 - eout(seg(t, t0, t0 + 0.55))) * 22
+    lines = _wrap2(s, px, "Black", W * 0.9)
+    step = px * 1.2; top = y - (len(lines) - 1) * step / 2 + rise
+    S._band(c, y + rise, a, int(95 + len(lines) * px * 0.62))
+    for i, ln in enumerate(lines):
+        S.N.text(c, ln, CX, top + i * step, px, color, a, wt="Black", maxw=W * 0.9)
+
+
 # ============================================================ captions
 def _draw_caps(c, t):
     caps = SPEC["caps"]; lb = SPEC["line_beat"]
@@ -260,11 +327,11 @@ def _draw_caps(c, t):
             if t < t0 - 0.05 or t > t1 + 0.5:
                 continue
             if i == 0:
-                S.bigcap(c, caps[0], t, 0.0, t1, sub=SPEC.get("sub"), y=1120)
+                bigcap(c, caps[0], t, 0.0, t1, sub=SPEC.get("sub"), y=940)
             elif lb[i] == SPEC.get("low_beat"):
-                S.caption(c, caps[i], t, t0, t1, y=1520, px=78)
+                caption(c, caps[i], t, t0, t1, y=1510, px=80)
             else:
-                S.caption(c, caps[i], t, t0, t1)
+                caption(c, caps[i], t, t0, t1, px=74)
     else:
         # silent cut: one caption per beat window (first caption of each beat)
         for bi, b in enumerate(BEATS):
@@ -273,11 +340,11 @@ def _draw_caps(c, t):
             if caps[idx] is None:
                 continue
             if bi == 0:
-                S.bigcap(c, caps[0], t, 0.6, t1 - 0.2, sub=SPEC.get("sub"), y=1120)
+                bigcap(c, caps[0], t, 0.6, t1 - 0.2, sub=SPEC.get("sub"), y=940)
             else:
-                S.caption(c, caps[idx], t, t0 + 0.3, t1 - 0.2,
-                          y=1520 if b == SPEC.get("low_beat") else 1500,
-                          px=78 if b == SPEC.get("low_beat") else 72)
+                caption(c, caps[idx], t, t0 + 0.3, t1 - 0.2,
+                        y=1510 if b == SPEC.get("low_beat") else 1500,
+                        px=80 if b == SPEC.get("low_beat") else 74)
 
 
 # ============================================================ frame
@@ -300,10 +367,11 @@ def frame(t):
     for fa in beat.get("flash", []):
         if abs(u - fa) < 0.08:
             S.flash(c, 1 - abs(u - fa) / 0.08, CYANW)
-    S.grade(c, t, fade_in=1 - seg(t, 0, 0.5), fade_out=seg(t, DUR - 0.6, DUR))
+    # No fade-from-black at the open: frame 0 is the bright hook scene (it is the feed's first/thumbnail frame).
+    S.grade(c, t, fade_in=0.0, fade_out=seg(t, DUR - 0.6, DUR))
     S.transition(c, t)
     _draw_caps(c, t)
-    return surf.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
+    return _expose(surf.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3])
 
 
 # ============================================================ score + render (identical pipeline to story.py)
