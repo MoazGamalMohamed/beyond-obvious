@@ -45,6 +45,16 @@ SCENES = {}                  # name -> fn(c, t, u, params); story files fill thi
 # previews match the delivered MP4.
 EXPOSURE = 0.82
 _LUT_CACHE = {}
+
+# Hook hero: on the first beat, the main figure is rendered LARGE and close in the foreground (a recognisable
+# subject in the first seconds, not a small central shape). The engine boosts the FIRST actor drawn on beat 0
+# — no per-scene edits — and a story can opt out with SPEC["hero"]=False (e.g. a pure-landscape hook).
+HERO_SCALE = 1.9        # multiply the hook figure's scale by this…
+HERO_SMAX = 1.3         # …capped here (absolute)
+HERO_SMIN = 1.05        # …and never smaller than this on the hook
+HERO_FEET = 1500        # bring the hook figure's feet down to at least here (foreground presence)
+_HERO_HOOK = False
+_HERO_USED = False
 def _expose(arr):
     g = SPEC.get("exposure", EXPOSURE) if SPEC else EXPOSURE
     if g == 1.0:
@@ -108,6 +118,11 @@ def _kneel(cc, hip, s, t, facing=1, head=0.0):
 def actor(c, pose, hip, s=0.8, t=0.0, facing=1, rim=AMBER, rim_a=0.5, a=1.0, **kw):
     """Draw a lit silhouette figure in one of the shared poses. pose in
     {stand, walk, crawl, reach, fall, curl, kneel}."""
+    global _HERO_USED
+    if _HERO_HOOK and not _HERO_USED and a > 0.5:
+        _HERO_USED = True
+        s = min(max(s * HERO_SCALE, HERO_SMIN), HERO_SMAX)
+        hip = (hip[0], max(hip[1], HERO_FEET))
     if pose == "walk":
         S.silo(c, lambda cc: S.pose_walk(cc, hip, s, t, facing=facing, cadence=kw.get("cadence", 4.2),
                                          reach=kw.get("reach", 0.0)), a=a, rim=rim, rim_a=rim_a)
@@ -281,14 +296,17 @@ def _wrap2(s, px, wt, maxw):
     return best[1]
 
 
-def bigcap(c, s, t, t0, t1, sub=None, y=940, px=96):
-    """The hook caption — large, up to two lines, stating the impossible fact. Pops in with overshoot."""
+def bigcap(c, s, t, t0, t1, sub=None, y=600, px=96):
+    """The hook caption — large, up to two lines, stating the impossible fact. When it anchors frame 0
+    (t0<=0) it is fully up at t=0 so the feed thumbnail shows scene + hook; otherwise it pops in."""
     if t < t0 or t > t1 + 0.5:
         return
-    a = seg(t, t0, t0 + 0.5) * (1 - seg(t, t1, t1 + 0.4))
+    hook0 = t0 <= 0.001
+    inn = 1.0 if hook0 else seg(t, t0, t0 + 0.5)
+    a = inn * (1 - seg(t, t1, t1 + 0.4))
     if a <= 0.003:
         return
-    k = back(seg(t, t0, t0 + 0.6)); sc = 0.82 + 0.18 * k
+    k = 1.0 if hook0 else back(seg(t, t0, t0 + 0.6)); sc = 0.82 + 0.18 * k
     lines = _wrap2(s, px, "Black", W * 0.9)
     step = px * 1.22; top = y - (len(lines) - 1) * step / 2
     S._band(c, y, a, int(120 + len(lines) * px * 0.62 + (70 if sub else 0)))
@@ -327,7 +345,7 @@ def _draw_caps(c, t):
             if t < t0 - 0.05 or t > t1 + 0.5:
                 continue
             if i == 0:
-                bigcap(c, caps[0], t, 0.0, t1, sub=SPEC.get("sub"), y=940)
+                bigcap(c, caps[0], t, 0.0, t1, sub=SPEC.get("sub"), y=600)
             elif lb[i] == SPEC.get("low_beat"):
                 caption(c, caps[i], t, t0, t1, y=1510, px=80)
             else:
@@ -340,7 +358,7 @@ def _draw_caps(c, t):
             if caps[idx] is None:
                 continue
             if bi == 0:
-                bigcap(c, caps[0], t, 0.6, t1 - 0.2, sub=SPEC.get("sub"), y=940)
+                bigcap(c, caps[0], t, 0.0, t1 - 0.2, sub=SPEC.get("sub"), y=600)
             else:
                 caption(c, caps[idx], t, t0 + 0.3, t1 - 0.2,
                         y=1510 if b == SPEC.get("low_beat") else 1500,
@@ -362,6 +380,8 @@ def frame(t):
     if sh and "shake_at" in beat:
         sh *= max(0.0, 1 - abs(u - beat["shake_at"]) / 0.5)
     S.cam(c, z, cx, cy, shake=sh, t=t)
+    global _HERO_HOOK, _HERO_USED
+    _HERO_HOOK = (bi == 0 and SPEC.get("hero", True)); _HERO_USED = False
     SCENES[beat["scene"]](c, t, u, beat)
     c.restore()
     for fa in beat.get("flash", []):
