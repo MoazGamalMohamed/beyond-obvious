@@ -1,8 +1,7 @@
 name: Fi Sabil - word swap (surgical one-word fixes)
 # moaz Dec 16: "if I correct a word later, replace it with ease and get the final video immediately."
 # Push fisabil/swap_jobs.json {"jobs":[{"code","base","line","words","k"}]}. Each job re-voices donor takes of the
-# line with today's rules, splices ONLY the named word(s) into the approved base take (phone-boundary cut, crossfade,
-# loudness match, join check), and commits the corrected base back. Nothing else in the take changes.
+# line with today's rules, splices ONLY the named word(s) into the approved base take, commits the corrected base.
 on:
   push:
     branches: ["**"]
@@ -12,24 +11,6 @@ jobs:
   swap:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: fisabil/cpu_voice.json
-          sparse-checkout-cone-mode: false
-          filter: blob:none
-      - id: p
-        run: echo "shards=$(python3 -c "import json;n=json.load(open('fisabil/cpu_voice.json')).get('shards',16);print(json.dumps(list(range(n))))")" >> "$GITHUB_OUTPUT"
-
-  voice:
-    needs: plan
-    runs-on: ubuntu-latest
-    timeout-minutes: 355
-    strategy:
-      fail-fast: false
-      max-parallel: 16
-      matrix:
-        shard: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
         with:
