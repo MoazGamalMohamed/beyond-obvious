@@ -58,6 +58,26 @@ def smooth_cuts(a, sr, f=0.012):
     return a
 
 
+def joins(parts, sr, xf=0.02):
+    """sample positions of the joins xjoin makes (each join overlaps the parts by xf)"""
+    k = int(xf * sr); out = []; pos = len(parts[0])
+    for p in parts[1:]:
+        pos -= min(k, pos, len(p)); out.append(pos); pos += len(p)
+    return out
+
+
+def smooth_near(a, sr, at, win=0.15, f=0.012):
+    """smooth_cuts only on the silences next to the new joins. Dec 17 A31 L1: fading EVERY silent cut of the line again
+    (the voicer had already faded them) thinned «فعلًا» two words before the splice («f i E l a m a n» -> «… m a»).
+    Everything else stays the very same samples as the approved take."""
+    sm = smooth_cuts(a, sr, f); out = a.copy(); n = int(f * sr)
+    z = (np.abs(a) < 1e-6).astype(np.int8); d = np.diff(np.r_[0, z, 0])
+    for s0, e0 in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
+        if any(s0 - win * sr <= j <= e0 + win * sr for j in at):
+            lo, hi = max(0, s0 - n), min(len(a), e0 + n); out[lo:hi] = sm[lo:hi]
+    return out
+
+
 def snap(ph, t, win=0.06, side=0, slack=0.015):
     """nearest phone onset to a word-time edge t (phone boundaries are where a cut cannot split a sound).
     side=-1: t is where the swapped word STARTS -> never snap more than 15 ms earlier, into the previous word;
@@ -364,7 +384,7 @@ def main(base, code, line, names, K=6):
         seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
         seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
         parts = ([oa[:int((os_ + pad) * sr)]] if os_ > pad else []) + [seg, oa[int(max(0, oe - pad) * sr):]]
-        out = smooth_cuts(xjoin(parts, sr), sr)
+        out = smooth_near(xjoin(parts, sr), sr, joins(parts, sr))
         sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
         here = os.path.join(base, f"L{L:02d}.wav")
         probs = join_check(here, po, pn, os_, oe, ns, ne)
