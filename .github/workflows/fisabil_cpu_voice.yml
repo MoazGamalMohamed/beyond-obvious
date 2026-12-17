@@ -124,8 +124,8 @@ jobs:
           for c in $CODES; do
             [ $(( $(date +%s) - T0 )) -gt 17400 ] && { echo "out of time before $c"; break; }
             rm -rf /tmp/chk && mkdir -p /tmp/chk && git fetch -q origin "$GITHUB_REF_NAME" && \
-              (git archive FETCH_HEAD "fisabil/$TD/$c" 2>/dev/null | tar -x -C /tmp/chk 2>/dev/null); \
-              python3 -I fs_takes_ok.py $c /tmp/chk/fisabil/$TD/$c && { echo "$c already voiced with the trained voices"; continue; }
+              (git archive FETCH_HEAD "$TD/$c" 2>/dev/null | tar -x -C /tmp/chk 2>/dev/null); \
+              python3 -I fs_takes_ok.py $c /tmp/chk/$TD/$c && { echo "$c already voiced with the trained voices"; continue; }
             timeout $(( 20400 - ( $(date +%s) - T0 ) )) python3 -I fs_gate_batch.py /tmp/takes $c > /tmp/takes_$c.log 2>&1 || echo "$c rc=$?"
             grep -E "=>|VOICE MODEL" /tmp/takes_$c.log | tail -12
             [ -f /tmp/takes/$c/FIXED ] || { echo "$c not finished"; tail -25 /tmp/takes_$c.log | grep -vE "/home/runner/work/_temp/priv"; NF=$((NF+1)); [ $NF -ge 2 ] && [ $(( $(date +%s) - T0 )) -lt 900 ] && { echo "voicer is failing at once: stopping this shard"; exit 1; }; continue; }

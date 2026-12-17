@@ -89,13 +89,21 @@ jobs:
           export FS_VOICE_MODEL=/tmp/m/merged860 FS_VOICE_MODEL_E=/tmp/m/mergedM3 FS_DEVICE=cpu FS_THREADS=4 \
                  FS_NATIVE_DIR=$FS_PRIV/native FS_NATIVE_PRIVATE=$FS_PRIV/priv/ PYTHONUNBUFFERED=1
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
-          python3 -I fs_swap_jobs.py
-          echo "=== results ==="; cat swap_results.txt
+          git fetch -q origin "$GITHUB_REF_NAME"
           BASES=$(python3 -c "import json;print(' '.join(sorted({j['base'] for j in json.load(open('swap_jobs.json'))['jobs']})))")
-          for d in $BASES; do git add "$d"; done
-          git add swap_results.txt
+          # bases outside the sparse checkout (e.g. gpu_takes_d16/<CODE>) are materialised from the branch tip
+          for d in $BASES; do
+            [ -f "$d/L00.json" ] && continue
+            rm -rf /tmp/b && mkdir -p /tmp/b && git archive FETCH_HEAD "$d" | tar -x -C /tmp/b
+            mkdir -p "$(dirname "$d")" && rm -rf "$d" && cp -r "/tmp/b/$d" "$d"
+          done
+          python3 -I fs_swap_jobs.py
+          mkdir -p swap_logs && cp swap_results.txt "swap_logs/$GITHUB_RUN_ID.txt" && echo "=== results ===" && cat swap_results.txt
+          git checkout -- swap_results.txt 2>/dev/null || rm -f swap_results.txt
+          for d in $BASES; do git add --sparse "$d"; done
+          git add --sparse "swap_logs/$GITHUB_RUN_ID.txt"
           git commit -qm "FS: word swaps (run $GITHUB_RUN_ID)" || { echo "nothing to commit"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do
-            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+            git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
             git rebase --abort 2>/dev/null || true; sleep $(( i * 5 + RANDOM % 7 ))
           done
