@@ -75,7 +75,9 @@ for i in idx:
     who,text,_=EP["lines"][i]; spk=VOICE[who]; btext=text.replace(":","،")
     # a line moaz already approved word for word (FS_REUSE_DIR/<md5 of text>.json+.wav, same speaker and model) is reused
     # as is: the Physics of Danger closing line is identical in every short (moaz OK'd it in P013, Dec 14)
-    _rd=os.environ.get("FS_REUSE_DIR") or ("/tmp/gate/pod/reuse" if code.startswith("FS-P") else "")
+    # Dec 17: the approved takes live IN THE REPO (fisabil/reuse/) so GitHub runners reuse them too (before, the dir was
+    # only on one container, so every runner re-voiced the outro and lost the ق of «تنقذ» in 8 PoD shorts)
+    _rd=os.environ.get("FS_REUSE_DIR") or (os.path.join(FS,"reuse") if code.startswith("FS-P") else "")
     if _rd:
         import hashlib, shutil as _sh
         _h=os.path.join(_rd,hashlib.md5(text.encode()).hexdigest())

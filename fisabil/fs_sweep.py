@@ -118,10 +118,21 @@ def main():
                 tj = json.loads(git("show", f"{a.ref}:fisabil/{base}/L{i:02d}.json"))
             except subprocess.CalledProcessError:
                 continue
+            import hashlib
+            rp = os.path.join("reuse", hashlib.md5(tj.get("text", "").encode()).hexdigest())
+            if c.startswith("FS-P") and os.path.exists(os.path.join(HERE, rp + ".json")):
+                if not tj.get("reused_from"):      # identical sentence with an approved take: use it whole
+                    report.append(f"{c} L{i:02d} [whole line] -> approved take {rp}")
+                    jobs.append({"code": c, "base": base, "line": i, "words": "", "reuse": rp, "why": "approved take"})
+                continue
+            # words already swapped in from a clean donor no longer carry the take's old flags
+            fixed = {w for sw in tj.get("swaps", []) if sw.get("donor_flags", 0) in (0, None) for w in sw.get("words", [])}
             for w, kind, msg in tj.get("sound", []):
                 if kind not in HARD:
                     continue
-                hit = [j for j, g in enumerate(row["tg"] or []) if g == w]
+                hit = [j for j, g in enumerate(row["tg"] or []) if g == w and row["raw"][j] not in fixed]
+                if not hit and any(g == w for g in (row["tg"] or [])):
+                    continue
                 if not hit:
                     report.append(f"{c} L{i:02d} HARD {w} ({kind}) not found in targets"); continue
                 for j in hit:

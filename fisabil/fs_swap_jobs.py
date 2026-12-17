@@ -48,6 +48,12 @@ for j in jobs:
     if key not in mine:
         continue
     ensure(j["base"]); ensure(os.path.dirname(j.get("donor", "")))
+    if j.get("reuse"):                     # whole line = an approved take of the identical sentence (fisabil/reuse/<md5>)
+        import shutil
+        for ext in ("wav", "json"):
+            shutil.copy(f'{j["reuse"]}.{ext}', os.path.join(j["base"], f'L{int(j["line"]):02d}.{ext}'))
+        res.append(f'{j["code"]} L{j["line"]} [whole line] OK (approved take {os.path.basename(j["reuse"])})')
+        print(res[-1], flush=True); commit(j, res[-1]); continue
     cmd = [sys.executable, "-I", "fs_swap.py", j["base"], j["code"], str(j["line"]), j["words"], str(j.get("k", 6))]
     print("=== SWAP", j["code"], "L" + str(j["line"]), "[" + j["words"] + "] ===", flush=True)
     env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0", FS_SWAP_LINE_WORDS=",".join(
