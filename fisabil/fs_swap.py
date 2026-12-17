@@ -84,26 +84,76 @@ def join_check(path, po, pn, os_, oe, ns, ne, m=0.12):
 _SOUND = []
 
 
+_EMPH = {"T": "t", "S": "s", "D": "d", "Z": "z"}
+
+
+def _cons(per):
+    """consonant skeleton of heard phones: vowels dropped, a geminate symbol (rr) as one consonant, emphatics plain
+    (the listener's own noise on the SAME audio: «ستراسبورج» s/S, «طن» nn/n; heavy-light is judged by the gate)."""
+    import fs_gate
+    out = []
+    for s in per:
+        if fs_gate._V(s.lower()):
+            continue
+        s = s[0] if len(s) == 2 and s[0] == s[1] else s
+        out.append(_EMPH.get(s, s))
+    return out
+
+
+def _vows(per):
+    import fs_gate
+    return [s.lower() for s in per if fs_gate._V(s.lower())]
+
+
+def _eaten(vb, va, edge):
+    """a neighbour's vowels after the splice vs before: lengthening or one extra vowel at the edge that touches the
+    splice is the listener's noise; a vowel that got SHORTER, went missing or changed is an eaten sound (the «بيه»
+    case: «b ii» -> «b i»). edge = -1: the splice is after this word (its end), +1: before it (its start)."""
+    if vb == va:
+        return False
+    if len(va) == len(vb) + 1:                           # one extra vowel, only at the splice side
+        va = va[:-1] if edge < 0 else va[1:]
+    if len(va) != len(vb):
+        return True
+    return any(not (y == x or (y[0] == x[0] and len(y) >= len(x))) for x, y in zip(vb, va))
+
+
 def words_check(before, after, donor, text, i0, i1):
-    """listen to the whole line before and after the splice (the gate's own listener + word split): the words next to
-    the swapped ones must sound exactly as they did (no eaten vowel, no doubled consonant), and the swapped words as
-    they did in the donor take. Returns the problems (empty = clean). moaz Dec 17 17:45Z: «بيه» was heard «b ii» before
-    the «رسمي» swap and «b i» after it, and he heard it as missing."""
-    import fisabil_tts as FT, fs_gate, fs_sound
+    """listen to the whole line before and after the splice (the gate's own listener + word split).
+    Neighbours (the words left and right of the swap): no consonant lost or added, no vowel shortened, lost or changed
+    (moaz Dec 17 17:45Z: «بيه» was heard «b ii» before the «رسمي» swap and «b i» after it, and he heard it as missing).
+    Swapped words: the same consonants as in the donor (one may move across the word edge in the listener's split),
+    and the rule the swap is for must still hold in the spliced line (fs_word_rules + construct t).
+    Dec 17 18:3xZ: the first version compared every heard phone exactly and refused 3 good splices on listener noise
+    (T004 «بدو» uu/u, T005 «ستراسبورج» s/S, A89 «مَيَّة» a/aa). Returns (problems, heard phones of the result)."""
+    import fisabil_tts as FT, fs_gate, fs_sound, fs_word_rules as WR
     if not _SOUND:
         _SOUND.append(fs_sound.Sound())
     S = _SOUND[0]
-    toks, tg, _c, _b = FT.line_targets(text.replace(":", "،"))
-    per = {k: fs_gate.split_words(tg, fs_gate.hear_t(S, p))[0] for k, p in (("b", before), ("a", after), ("d", donor))}
-    sig = lambda x: " ".join(fs_gate.vsig(x))
+    toks, tg, cons, _b = FT.line_targets(text.replace(":", "،"))
+    heard = {k: fs_gate.hear_t(S, p) for k, p in (("b", before), ("a", after), ("d", donor))}
+    per = {k: fs_gate.split_words(tg, h)[0] for k, h in heard.items()}
+    n = len(toks)
+    lo, hi = max(0, i0 - 1), min(n - 1, i1 + 1)
+    g = lambda k, x: per[k][x] if x < len(per[k]) else []
     probs = []
-    for k in (i0 - 1, i1 + 1):
-        if 0 <= k < len(toks) and sig(per["b"][k]) != sig(per["a"][k]):
-            probs.append(f"neighbour «{toks[k]}» was «{sig(per['b'][k])}», now «{sig(per['a'][k])}»")
-    for k in range(i0, i1 + 1):
-        if k < len(toks) and sig(per["d"][k]) != sig(per["a"][k]):
-            probs.append(f"swapped «{toks[k]}» was «{sig(per['d'][k])}» in the donor, now «{sig(per['a'][k])}»")
-    return probs
+    exp = sum((g("b", x) if (x < i0 or x > i1) else g("d", x) for x in range(lo, hi + 1)), [])
+    got = sum((g("a", x) for x in range(lo, hi + 1)), [])
+    ce, cg = _cons(exp), _cons(got)
+    # equal, or ONE extra consonant (the donor's split gave the swapped word's last sound to its next word: T005
+    # «ستراسبورج» g); a consonant that went MISSING is never the listener's split -> refused (moaz's «مسكت» lost t)
+    if not (cg == ce or (len(cg) == len(ce) + 1 and any(cg[:x] + cg[x + 1:] == ce for x in range(len(cg))))):
+        probs.append(f"consonants around the swap: expected «{' '.join(ce)}», heard «{' '.join(cg)}»")
+    for k, edge in ((i0 - 1, -1), (i1 + 1, +1)):
+        if 0 <= k < n and g("b", k) and _eaten(_vows(g("b", k)), _vows(g("a", k)), edge):
+            probs.append(f"neighbour «{toks[k]}» was «{' '.join(g('b', k))}», now «{' '.join(g('a', k))}»")
+    for k in range(i0, min(i1 + 1, n)):
+        for p in WR.check(toks[k], tg[k], g("a", k)):
+            probs.append(f"swapped «{toks[k]}»: {p} ({' '.join(g('a', k))})")
+        b = FT.bare(tg[k])
+        if b.endswith("ت") and k in cons and g("a", k) and not {"t", "T", "tt", "TT"} & set(g("a", k)):
+            probs.append(f"swapped «{toks[k]}»: construct t missing ({' '.join(g('a', k))})")
+    return probs, " ".join(heard["a"])
 
 
 def pace_check(base, L, before, after, t0, t1, t0_old, t1_old):
@@ -297,7 +347,9 @@ def main(base, code, line, names, K=6):
         na, sr2 = sf.read(pick["path"]); assert sr == sr2
         j0, j1 = find(pick["words"], names)
         pn = phones_timed(pick["path"])
-        ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1], side=-1), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2], side=1), 0.015)
+        # donor cut: the swapped word is taken WHOLE -> its start may move earlier but not later, its end later but not
+        # earlier (Dec 17 T004 «بدو»: the old side rule cut the donor's final uu short = a cut ending)
+        ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1], side=1), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2], side=-1), 0.015)
         pad = 0.015
         seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
         seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
@@ -306,8 +358,9 @@ def main(base, code, line, names, K=6):
         sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
         here = os.path.join(base, f"L{L:02d}.wav")
         probs = join_check(here, po, pn, os_, oe, ns, ne)
+        heard_after = None
         if not probs and os.environ.get("FS_SWAP_WORDS_CHECK", "1") == "1":
-            probs = words_check(os.path.join(bk, f"L{L:02d}.wav"), here, pick["path"], oj["text"], i0, i1)
+            probs, heard_after = words_check(os.path.join(bk, f"L{L:02d}.wav"), here, pick["path"], oj["text"], i0, i1)
         if not probs and os.environ.get("FS_SWAP_PACE_CHECK", "1") == "1":
             probs = pace_check(base, L, os.path.join(bk, f"L{L:02d}.wav"), here, os_, os_ + (ne - ns), os_, oe)
         if not probs:
@@ -328,6 +381,8 @@ def main(base, code, line, names, K=6):
             + [x for x in pick.get("sound", []) if bare(x[0]) in nb]       # soft flags the donor word still carries
         oj["ear_bad"] = [w for w in oj.get("ear_bad", []) if bare(w.split(" (")[0]) not in nb]
         oj["heavy_bad"] = [w for w in oj.get("heavy_bad", []) if bare(w) not in nb]
+    if heard_after:                # the gate listener's phones of the NEW audio: fs_rule_sweep re-judges from these
+        oj["phones"] = heard_after
     json.dump(oj, open(os.path.join(base, f"L{L:02d}.json"), "w"), ensure_ascii=False, indent=1)
     print(f"L{L}: {names} replaced ({os_:.2f}-{oe:.2f} s <- donor {ns:.2f}-{ne:.2f} s); rest of the take untouched")
 
