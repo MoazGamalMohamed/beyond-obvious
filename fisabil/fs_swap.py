@@ -23,6 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)   # so local imports (phonemes, fisabil_tts...) work when run with -I from any cwd
 
 
+HARD = ("heavy_light", "light_heavy", "qaf_hard", "qaf_soft", "geem")   # same as fs_gate_voice.HARD
+
+
 def rms(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 
 
@@ -114,7 +117,9 @@ def main(base, code, line, names, K=6):
         shutil.rmtree(donor, ignore_errors=True)
         env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"),
                    FS_SWAP_WORDS=os.environ.get("FS_SWAP_LINE_WORDS") or ",".join(names),   # stop once takes say them clean:
-                   FS_SWAP_MIN_CLEAN=os.environ.get("FS_SWAP_MIN_CLEAN", "2"))     # 2 = a spare donor if a join fails
+                   FS_SWAP_MIN_CLEAN=os.environ.get("FS_SWAP_MIN_CLEAN", "2"),     # 2 = a spare donor if a join fails
+                   FS_SWAP_SOFT_OK="|".join(f"{x[0]}:{x[1]}" for x in json.load(open(os.path.join(base, f"L{L:02d}.json"))).get("sound", [])
+                                            if x[1] not in HARD))   # soft flags the take already has (see word_bad)
         subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
                        env=env, check=True, cwd=HERE)
     else:
@@ -141,14 +146,22 @@ def main(base, code, line, names, K=6):
     except Exception as e:
         print("note: spoken forms not matched:", e)
 
+    # P014 L0 (Dec 17): every donor of «بطارية عربيتك» carried the soft word-bank flag (عربيتك 'not_like_moaz') that the
+    # approved take ALSO carries and moaz never named -> no donor was "clean" and the seam he heard stayed. A soft flag
+    # (not in HARD) only counts against a donor when the take being fixed does NOT already have it on that word:
+    # a donor must never be worse than the take, but it need not beat guesses moaz did not ask about.
+    soft_ok = {(bare(x[0]), x[1]) for x in json.load(open(os.path.join(base, f"L{L:02d}.json"))).get("sound", [])
+               if x[1] not in HARD}
+
     def word_bad(c):
-        flagged = {bare(w.split(" (")[0]) for w in c.get("ear_bad", [])} | {bare(x[0]) for x in c.get("sound", [])} \
-                  | {bare(w) for w in c.get("heavy_bad", [])}
+        flagged = {bare(w.split(" (")[0]) for w in c.get("ear_bad", [])} | {bare(w) for w in c.get("heavy_bad", [])} \
+                  | {bare(x[0]) for x in c.get("sound", []) if x[1] in HARD or (bare(x[0]), x[1]) not in soft_ok}
+        soft = sum(1 for x in c.get("sound", []) if bare(x[0]) in nb)
         same = sum(d for w, d in c.get("same", []) if bare(w) in nb)
-        return (len(flagged & nb), same, c["score"])
+        return (len(flagged & nb), soft, same, c["score"])
     cands.sort(key=word_bad)
     pick = cands[0]
-    print("donor takes (word flags, distance to moaz, take score):", [word_bad(c) for c in cands])
+    print("donor takes (word flags, soft flags, distance to moaz, take score):", [word_bad(c) for c in cands])
     if word_bad(pick)[0] and os.environ.get("FS_SWAP_FORCE") != "1":
         # P014 L8 (Dec 17): all 8 donors still had the light ط -> a blind swap changes nothing for the better.
         # Keep the take, say so; the caller tries a donor from another line (FS_SWAP_DONOR) or more takes.
@@ -191,7 +204,8 @@ def main(base, code, line, names, K=6):
     oj["words"] = new; oj.setdefault("swaps", []).append({"words": names, "donor": pick["path"], "say": pick.get("say"),
                                                           "donor_flags": word_bad(pick)[0]})
     if not word_bad(pick)[0]:      # the swapped-in word passed every check: its old flags no longer describe the take
-        oj["sound"] = [x for x in oj.get("sound", []) if bare(x[0]) not in nb]
+        oj["sound"] = [x for x in oj.get("sound", []) if bare(x[0]) not in nb] \
+            + [x for x in pick.get("sound", []) if bare(x[0]) in nb]       # soft flags the donor word still carries
         oj["ear_bad"] = [w for w in oj.get("ear_bad", []) if bare(w.split(" (")[0]) not in nb]
         oj["heavy_bad"] = [w for w in oj.get("heavy_bad", []) if bare(w) not in nb]
     json.dump(oj, open(os.path.join(base, f"L{L:02d}.json"), "w"), ensure_ascii=False, indent=1)
