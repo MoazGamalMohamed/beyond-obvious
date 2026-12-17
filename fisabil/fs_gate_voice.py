@@ -64,8 +64,10 @@ LIGHT_R={"رسمي","ورسمي","رسميا"}|__import__("fs_word_rules").LIGHT
 LIGHT_MIN=float(os.environ.get("FS_LIGHT_MIN","0.78"))   # heavy ر fathas measured 0.60-0.76 (رسمي T003 v3 0.61, راجل, مرة, اتعرضوا)
 # moaz Dec 17 23:00Z (P015) «بيغرق has light raa»: the whole غرق family (غرق، بيغرق، بيغرّق، غرّقت، اتغرق…) with a
 # fatha after ر: that fatha (the word's last fatha next to ر) must reach LIGHT_MIN. P015 L2 «بيغرّق» measured 0.67.
-GHARQ_R=re.compile("غ[\u064E-\u0652]*ر\u0651?\u064E|غ[\u064E-\u0652]*ر\u064E\u0651")
-def light_r_word(t,tgw): return FT.bare(t).strip("؟!.،…") in LIGHT_R or bool(GHARQ_R.search(tgw or ""))
+GHARQ_R=re.compile("غ[\u064B-\u0652]*ر([\u064B-\u0652]*)ق")   # the root غ-ر-ق only («الغراب» is not in it)
+def light_r_word(t,tgw):
+    m=GHARQ_R.search(tgw or "")
+    return FT.bare(t).strip("؟!.،…") in LIGHT_R or bool(m and "\u064E" in m.group(1))
 # moaz Dec 16 20:02Z + Dec 17 23:00Z (P015 L7, said twice): «مَدّ» = FATHA on م, an open a. The voice said «medd»
 # (vowel heard E, ipa «m ɛ d d»); the phone listener still wrote «a», so the vowel class of eg_emph.vowel_f2 decides.
 OPEN_A={"مد","ومد","فمد","مدّ","ومدّ"}
