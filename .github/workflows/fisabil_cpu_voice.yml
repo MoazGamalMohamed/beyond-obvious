@@ -126,7 +126,11 @@ jobs:
             rm -rf /tmp/chk && mkdir -p /tmp/chk && git fetch -q origin "$GITHUB_REF_NAME" && \
               (git archive FETCH_HEAD "$TD/$c" 2>/dev/null | tar -x -C /tmp/chk 2>/dev/null); \
               python3 -I fs_takes_ok.py $c /tmp/chk/$TD/$c && { echo "$c already voiced with the trained voices"; continue; }
-            timeout $(( 20400 - ( $(date +%s) - T0 ) )) python3 -I fs_gate_batch.py /tmp/takes $c > /tmp/takes_$c.log 2>&1 || echo "$c rc=$?"
+            for att in 1 2 3 4; do   # Dec 17: parallel runners share one IP; Hugging Face answers 429 -> wait it out, retry
+              timeout $(( 20400 - ( $(date +%s) - T0 ) )) python3 -I fs_gate_batch.py /tmp/takes $c > /tmp/takes_$c.log 2>&1 || echo "$c rc=$?"
+              grep -q "429 Too Many Requests" /tmp/takes_$c.log && [ ! -f /tmp/takes/$c/FIXED ] || break
+              echo "$c: Hugging Face rate limit, retry $att in $((att*90)) s"; sleep $((att*90))
+            done
             grep -E "=>|VOICE MODEL" /tmp/takes_$c.log | tail -12
             [ -f /tmp/takes/$c/FIXED ] || { echo "$c not finished"; tail -25 /tmp/takes_$c.log | grep -vE "/home/runner/work/_temp/priv"; NF=$((NF+1)); [ $NF -ge 2 ] && [ $(( $(date +%s) - T0 )) -lt 900 ] && { echo "voicer is failing at once: stopping this shard"; exit 1; }; continue; }
             mkdir -p $TD/$c && rm -f $TD/$c/L*
