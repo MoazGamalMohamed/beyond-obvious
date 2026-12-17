@@ -10,7 +10,7 @@ import json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAGS = "#فى_سبيل_العلم #فيزياء_الخطر #سلامة #علوم"
-# «حصل فعلاً» true-story shorts (FS-Txxx, story thread; slot fs_schedule STORY_HOUR = 11:00Z, from Dec 15)
+# «حصل فعلاً» true-story shorts (FS-Txxx, story thread; slot fs_schedule STORY_HOUR = 18:30Z = 8:30 PM Cairo since Dec 17 (was 11:00Z))
 TAGS_T = "#فى_سبيل_العلم #حصل_فعلا #قصة_حقيقية #نجاة"
 CREDIT_T = '🎵 Music: "Darkest Child" by Kevin MacLeod (incompetech.com), CC BY 4.0'
 # code: (title, description hook, pinned first comment). Titles: curiosity gap, one emoji (VIRAL_PLAYBOOK).
