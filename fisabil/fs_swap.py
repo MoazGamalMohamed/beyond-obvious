@@ -139,8 +139,12 @@ def words_check(before, after, donor, text, i0, i1):
     lo, hi = max(0, i0 - 1), min(n - 1, i1 + 1)
     g = lambda k, x: per[k][x] if x < len(per[k]) else []
     probs = []
-    exp = sum((g("b", x) if (x < i0 or x > i1) else g("d", x) for x in range(lo, hi + 1)), [])
-    got = sum((g("a", x) for x in range(lo, hi + 1)), [])
+    # only the sounds NEXT TO the cuts are compared in the neighbours (their last / first 2 phones): the rest of a
+    # neighbour is untouched audio, and its differences are the listener's (T004 L7 «ووصل» heard «b i w i S l» before,
+    # «u i w i S l» after: its first w, far from the cut)
+    side = lambda k, x: (g(k, x)[-2:] if x < i0 else g(k, x)[:2]) if (x < i0 or x > i1) else g(k, x)
+    exp = sum((side("b", x) if (x < i0 or x > i1) else g("d", x) for x in range(lo, hi + 1)), [])
+    got = sum((side("a", x) for x in range(lo, hi + 1)), [])
     ce, cg = _cons(exp), _cons(got)
     # equal, or ONE extra consonant that a word split moved across a word edge (T005 «ستراسبورج»: the donor's split
     # gave its final g to the next word); any other extra consonant is a doubled sound or a trace of the old word
@@ -151,7 +155,7 @@ def words_check(before, after, donor, text, i0, i1):
                          and any(cg[:x] + cg[x + 1:] == ce and cg[x] in spill for x in range(len(cg))))):
         probs.append(f"consonants around the swap: expected «{' '.join(ce)}», heard «{' '.join(cg)}»")
     for k, edge in ((i0 - 1, -1), (i1 + 1, +1)):
-        if 0 <= k < n and g("b", k) and _eaten(_vows(g("b", k)), _vows(g("a", k)), edge):
+        if 0 <= k < n and g("b", k) and _eaten(_vows(side("b", k)), _vows(side("a", k)), edge):
             probs.append(f"neighbour «{toks[k]}» was «{' '.join(g('b', k))}», now «{' '.join(g('a', k))}»")
     for k in range(i0, min(i1 + 1, n)):
         for p in WR.check(toks[k], tg[k], g("a", k)):
