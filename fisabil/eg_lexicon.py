@@ -1154,6 +1154,7 @@ LEX.update({k: v for k, v in {"بتسخّن": ("بِتْسَخَّن", "the scri
 LEX.update({k: v for k, v in {
     "يقدروا": ("يِقْدَرُوا", "", "author"),
     "يبطّلوا": ("يِبَطَّلُوا", "", "author"),
+    "رقصوا": ("رَقَصُوا", "Dec 17 22:2xZ: «فضلوا يرقصوا» said light in 16/16 takes (ص needs heavy vowels; damma u stays light) -> «رقصوا», fatha makes the ص heavy like «رقصت» L2", "author"),
 }.items() if k not in LEX})
 
 AMBIG = {"غرقت", "تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)

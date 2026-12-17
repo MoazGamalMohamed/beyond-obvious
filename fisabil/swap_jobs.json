@@ -1,138 +1,61 @@
 {
- "_comment": "Dec 17 21:4xZ: whole-line re-voices for the marked verbs the word swap could not place (P015 first: Dec 18 PoD), T005 L9 غرقت, T004 L7, T006 L0 retry; A89/A87 re-queued after cancelling the old run with the stale T005 hook text.",
- "shards": 12,
+ "_comment": "Dec 17 22:3xZ: retries with wider spans where the one-word join failed (T004 L0, A49 L2), T006 L0 three named words instead of the whole long line, T005 L0 reworded hook, T006 L3 construct.",
+ "shards": 5,
  "jobs": [
   {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
-   "line": 2,
-   "words": "*",
-   "k": 16,
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 0,
+   "words": "ومشي,في",
+   "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "Dec 18 PoD 7 AM CST: «بيغرّق» word swap failed twice (pace +19%, shadda not heard) -> whole line"
+   "why": "Dec 19 story: «ومشي» kasra (CiCi rule); one-word swap failed at the right join («في» f ii -> f i f) -> swap «ومشي في» together"
   },
   {
    "code": "FS-T005",
    "base": "gpu_takes_d16/FS-T005",
-   "line": 9,
+   "line": 0,
    "words": "*",
    "k": 16,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 17:52Z «غرقت» shadda on ر; word swap failed at the join -> whole line (موجة fatha rule must hold)"
-  },
-  {
-   "code": "FS-P020",
-   "base": "gpu_takes_d16/FS-P020",
-   "line": 7,
-   "words": "*",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "marked verb «يرجّع» was voiced bare; word swap refused by neighbour vowels -> whole line"
-  },
-  {
-   "code": "FS-P025",
-   "base": "gpu_takes_d16/FS-P025",
-   "line": 5,
-   "words": "*",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "marked verb «بتسخّن» voiced bare -> whole line"
-  },
-  {
-   "code": "FS-P025",
-   "base": "gpu_takes_d16/FS-P025",
-   "line": 9,
-   "words": "*",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "marked verb «بطّل» voiced bare -> whole line"
-  },
-  {
-   "code": "FS-P029",
-   "base": "gpu_takes_d16/FS-P029",
-   "line": 3,
-   "words": "*",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "marked verb «بيبرّد» voiced bare -> whole line"
-  },
-  {
-   "code": "FS-B64",
-   "base": "gpu_takes_d16/FS-B64",
-   "line": 2,
-   "words": "*",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "marked verb «بتطيّر» voiced bare -> whole line"
-  },
-  {
-   "code": "FS-B70",
-   "base": "gpu_takes_d16/FS-B70",
-   "line": 1,
-   "words": "*",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "marked verb «بتسخّن» voiced bare -> whole line"
-  },
-  {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
-   "line": 7,
-   "words": "*",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "«الجزاير» light ج: no clean donor twice as a word swap -> whole line"
+   "why": "new true-to-scale hook reworded «فضلوا يرقصوا» -> «رقصوا»: «يُرْقُصُوا» was said light in 16/16 takes"
   },
   {
    "code": "FS-T006",
    "base": "gpu_takes_d16/FS-T006",
    "line": 0,
-   "words": "*",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "و after the hundreds: no clean donor at k8 -> k16"
-  },
-  {
-   "code": "FS-A89",
-   "base": "gpu_takes_d16/FS-A89",
-   "line": 1,
-   "words": "خمسمية",
+   "words": "تسعمية,وتسعتاشر,موجة",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "re-queued (old run cancelled: it carried the stale T005 L0 text)"
+   "why": "whole line found no clean take twice (long line); swap only the three words moaz named: تسعمية damma, و after the hundreds, موجة fatha"
   },
   {
-   "code": "FS-A87",
-   "base": "gpu_takes_d16/FS-A87",
-   "line": 0,
-   "words": "ضلمة",
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 3,
+   "words": "بسرعة",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "re-queued (old run cancelled)"
+   "why": "construct t missing (rule sweep): «بسرعة ستين» = bi-surʕit"
+  },
+  {
+   "code": "FS-A49",
+   "base": "gpu_takes_d16/FS-A49",
+   "line": 2,
+   "words": "ألف,وربعمية",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "one-word swap lost the l of «ألف» at the join -> swap «ألف وربعمية» together"
   }
  ]
 }
