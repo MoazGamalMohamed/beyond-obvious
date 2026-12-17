@@ -1143,6 +1143,17 @@ ALTS = {"قدام": ["أُدَّام", "ءُدَّام"], "الساقعة": ["ا
 }
 
 # First input form of a word, when the tashkeel form is known to come out wrong (default: "diac").
+# moaz Dec 17 (P014): «الهيدروجين» = ج like in «نيجيريا»: the English-style [dʒ] of a loanword, not the Egyptian [g].
+# DJ_LOAN = words whose ج is [dʒ]; fs_gate.geem_flags then REQUIRES dʒ there (and still refuses it everywhere else).
+DJ_LOAN = {"نيجيريا", "هيدروجين", "الهيدروجين", "والهيدروجين", "بالهيدروجين", "للهيدروجين"}
+for _w in ("هيدروجين", "الهيدروجين", "والهيدروجين", "بالهيدروجين", "للهيدروجين"):
+    if _w in LEX:
+        ALTS.setdefault(_w, [])
+        ALTS[_w] = [x for x in (LEX[_w][0].replace("رُوجِين", "رُودْجِين"), _w.replace("روجين", "رودجين")) if x not in ALTS[_w]] + ALTS[_w]
+# moaz Dec 17 (P014): «آخر» (last) = alif with FATHA, aakhir; the voice drifted to «oxer». Alternates spell the long a out.
+for _w, _a in (("آخر", ["أَاخِر", "أاخر"]), ("وآخر", ["وِأَاخِر", "وأاخر"])):
+    if _w in LEX:
+        ALTS[_w] = _a + [x for x in ALTS.get(_w, []) if x not in _a]
 FIRST_MODE = {"نيجيريا": "diac", "اِضَّرَب": "diac", "بيخلص": "diac", "شُوَيِّت": "diac", "قصاده": "alt0", "قدام": "alt0", "الساقعة": "alt0", "ساقعة": "alt0", "هاريسون": "diac", "ماتفوتش": "diac", "مركب": "diac", "المركب": "diac", "يِطَلَّعُوا": "diac",   # moaz Dec 16 15:33Z (قنبلتين left this list: heavy ق, eg_vowels.QREQ)
     "وسط": "alt0", "لقت": "alt0", "واحدة": "bare", "بس": "bare", "بيحمر": "diac", "يحمر": "diac",   # moaz Dec 13 23:38Z: shadda on the meem
    # moaz Dec 13 20:50Z: «بس؟» came out bassa(h); feed plain بس

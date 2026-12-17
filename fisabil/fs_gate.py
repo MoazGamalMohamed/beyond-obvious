@@ -180,12 +180,47 @@ def geem_flags(words, ipa):
     'thirsty' geem) or a doubled ɡɡ. Line-level: returns [(word, kind, detail)] on every ج-word when one is heard."""
     gw = [w for w in words if "ج" in HARAKAT.sub("", w)]
     if not gw: return []
-    t = ipa.split(); out = []
-    if any(x.strip("ː") in ("ʒ", "dʒ") for x in t):
+    # moaz Dec 17 (P014): loanwords in eg_lexicon.DJ_LOAN («نيجيريا», «الهيدروجين») keep the English-style [dʒ]:
+    # there dʒ is REQUIRED, and a plain [g] is the error. Every other ج stays the light Egyptian [g].
+    try:
+        from eg_lexicon import DJ_LOAN
+    except Exception:
+        DJ_LOAN = set()
+    dj = [w for w in gw if HARAKAT.sub("", w).replace("ّ", "") in DJ_LOAN]
+    nat = [w for w in gw if w not in dj]
+    t = ipa.split(); res = []
+    ndj = sum(1 for x in t if x.strip("ː") in ("ʒ", "dʒ"))
+    if dj and ndj < len(dj):
+        res += [(w, "geem", "English-style [dʒ] not heard (like «نيجيريا», moaz Dec 17)") for w in dj]
+    out = []
+    if nat and ndj > len(dj):
         out.append("thirsty geem [ʒ/dʒ] heard")
     dbl = any(a.strip("ː") == "ɡ" and b.strip("ː") == "ɡ" for a, b in zip(t, t[1:])) or "ɡː" in t
-    if dbl and not any("جّ" in w for w in gw): out.append("doubled geem [ɡɡ] heard")
-    return [(w, "geem", d) for d in out for w in gw]
+    if nat and dbl and not any("جّ" in w for w in nat): out.append("doubled geem [ɡɡ] heard")
+    return res + [(w, "geem", d) for d in out for w in nat]
+
+
+AKHIR = {"آخر", "وآخر"}     # moaz Dec 17 (P014): «آخر» = alif with fatha (aakhir); the voice said «oxer»
+
+
+def akhir_flags(words, ipa):
+    """[(word, detail)] for each «آخر» whose vowel before خ is not an a-sound on the IPA listener. The k-th خ of the
+    line's words is matched to the k-th [x]/[χ] heard; a line where the counts differ is not judged."""
+    t = ipa.split(); xs = [i for i, x in enumerate(t) if x.strip("ː") in ("x", "χ")]
+    k, out = 0, []
+    for w in words:
+        b = HARAKAT.sub("", w).replace("ّ", "")
+        for ch in b:
+            if ch != "خ": continue
+            if b in AKHIR or b.replace("أا", "آ") in AKHIR:
+                if len(xs) == sum(HARAKAT.sub("", x).count("خ") for x in words) and k < len(xs):
+                    i = xs[k] - 1
+                    while i >= 0 and t[i].strip("ː") in ("ʔ",): i -= 1
+                    v = t[i].strip("ː") if i >= 0 else ""
+                    if v not in ("a", "ɑ", "æ", "ä", "ɐ"):
+                        out.append((w, f"vowel before خ heard [{v}], not a (aakhir)"))
+            k += 1
+    return out
 
 
 RUN_ON = {"اللي", "واللي", "باللي", "للي"}     # words that lean on the next word: no breath, no drag

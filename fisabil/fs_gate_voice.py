@@ -179,6 +179,12 @@ for i in idx:
                 _k=_per[j].index("E")
                 if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","aa","AA"):
                     r["bad"]=list(r["bad"])+[bt]; print("   عضم fatha missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 17 (P014): «آخر» alif with fatha; judged on the IPA listener (the Arabic phone set heard aa
+            # where moaz heard «oxer»)
+            if j==0:
+                for _w,_d in fs_gate.akhir_flags(tg,ph):
+                    _bw=toks[tg.index(_w)] if _w in tg else _w
+                    r["bad"]=list(r["bad"])+[_bw]; print("   آخر fatha:",_bw,_d,flush=True)
             # moaz Dec 14 17:06Z: vowel after a given consonant (phone) of a word: «تخنق» tu-, «تخلطش» -li-
             for _w,(_c,_v) in list(MOAZ_VOWEL.items())+list(MOAZ_VOWEL2.items())+list(MOAZ_VOWEL3.items()):
                 if (bt in (_w,"و"+_w) if _w in EXACT_VOWEL else bt.endswith(_w)) and j<len(_per) and _c in _per[j]:

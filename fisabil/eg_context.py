@@ -41,7 +41,7 @@ CONSTRUCT = {
     ("حباية", "رمل"), ("حباية", "فشار"), ("نقطة", "مية"), ("كوباية", "لبن"), ("كوباية", "شاي"), ("فقاعة", "غاز"),
     ("فرقة", "موسيقى"), ("حتة", "حلاوة"), ("سرعة", "ضوافرك"), ("رمشة", "عيني"), ("حياة", "أجدادنا"),
     ("أنبوبة", "إزاز"), ("أسطوانة", "دهب"), ("خوذة", "حد"), ("لدرجة", "إنها"),
-    ("بسرعة", "ألف"), ("بسرعة", "مية"), ("بقوة", "مية"), ("نقطة", "ضعف"), ("حتة", "الموج"), ("حتة", "أمان"), ("ناحية", "الشط"), ("مية", "سنة"), ("مية", "ألف"), ("مية", "كيلو"), ("تلتمية", "مليون"), ("وربعمية", "كيلو"), ("رحلة", "شغل"), ("تلتمية", "كيلو"),  # moaz Dec17 T003: iḍāfa, taa said (-it)
+    ("بسرعة", "ألف"), ("بسرعة", "مية"), ("بقوة", "مية"), ("نقطة", "ضعف"), ("حتة", "الموج"), ("حتة", "أمان"), ("ناحية", "الشط"), ("مية", "سنة"), ("مية", "ألف"), ("مية", "كيلو"), ("تلتمية", "مليون"), ("وربعمية", "كيلو"), ("رحلة", "شغل"), ("تلتمية", "كيلو"), ("بطارية", "عربيتك"),  # moaz Dec17 T003/P014: iḍāfa, taa said (-it)
 }
 # not construct (the taa stays silent: -a)
 PLAIN = {
@@ -113,10 +113,21 @@ def pairs(text):
     return out
 
 
+def _possessed(n):
+    """moaz Dec 17 (P014 «بطارية عربيتك», "the thousandth time"): a ة-noun followed by a POSSESSED noun (your car, my
+    hand) is always a construct: battariyyit ʕarabiitak. Known from the lexicon gloss (your/my/his/her/our/their X)."""
+    try:
+        from eg_lexicon import LEX
+    except Exception:
+        return False
+    e = LEX.get(n)
+    return bool(e) and bool(re.match(r"(your|my|his|her|our|their) ", e[1] or ""))
+
+
 def construct_set(text):
     out = set()
     for i, h, n in pairs(text):
-        if (h, n) in CONSTRUCT:
+        if (h, n) in CONSTRUCT or ((h, n) not in PLAIN and _possessed(n)):
             out.add(i)
         elif (h, n) not in PLAIN and n.startswith("ال") and h not in NUMBERS:
             out.add(i)                              # undecided pair (fs_make check refuses these): iḍāfa default
