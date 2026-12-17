@@ -105,6 +105,38 @@ def lex_key(tok):
     return tok if tok in LEX else bare(tok)
 
 
+def _marks(s):
+    """[(letter, its marks)] of a (partly) vowelled word"""
+    out = []
+    for ch in s:
+        if HAR.match(ch):
+            if out:
+                out[-1][1] += ch
+        else:
+            out.append([ch, ""])
+    return out
+
+
+def mark_conflict(tok):
+    """a script word carries marks that its lexicon entry contradicts (Dec 17: «بيغرّق» = he drowns SOMEONE was voiced
+    «بِيِغْرَق» = he drowns, because lex_key fell back to the bare word and the writer's shadda was dropped; 46 such
+    forms in the scripts: طلّع/طلع, نزّل/نزل, موّت/مات, وصّل/وصل...). Returns the letter that differs, or None."""
+    if tok in LEX or not HAR.search(tok) or bare(tok) not in LEX:
+        return None
+    a, b = _marks(re.sub(r"[^ء-يً-ْ]", "", tok)), _marks(LEX[bare(tok)][0])
+    if [x for x, _ in a] != [x for x, _ in b]:
+        return None
+    for (l, m), (_l, m2) in zip(a, b):
+        if not m:
+            continue
+        if ("ّ" in m) != ("ّ" in m2):
+            return l
+        v, v2 = m.replace("ّ", ""), m2.replace("ّ", "")
+        if v and v != v2 and not (v == "ْ" and not v2):
+            return l
+    return None
+
+
 def missing_words(text):
     out = []
     toks = TOK.findall(text)
@@ -117,6 +149,8 @@ def missing_words(text):
             out.append(f"{t} {toks[i + 1]} (Egyptian says {EL.SHORT_NUM[bare(t)]} {bare(toks[i + 1])})")
         if k not in LEX:
             out.append(t)
+        elif mark_conflict(t):
+            out.append(t + f" (its marks on {mark_conflict(t)} differ from the lexicon: add the marked form)")
         elif bare(t) in AMBIG and not HAR.search(t):
             out.append(t + " (ambiguous: write its tashkeel)")
     return out
