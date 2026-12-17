@@ -1,12 +1,68 @@
 {
- "_comment": "T003 L1 رحلة شغل on a fresh runner (hedge: run 49982940146 is on a slow runner; L3 already landed).",
+ "_comment": "Sweep retry: 7 words whose first donor batch had no clean take (HARD heavy/light flag left) -> 12 donor takes each.",
+ "shards": 12,
  "jobs": [
   {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
+   "code": "FS-A29",
+   "base": "gpu_takes_d16/FS-A29",
+   "line": 5,
+   "words": "طب",
+   "k": 12,
+   "why": "hard heavy_light ط heard light [t]",
+   "min_clean": 2
+  },
+  {
+   "code": "FS-A42",
+   "base": "gpu_takes_d16/FS-A42",
+   "line": 5,
+   "words": "هيسمع",
+   "k": 12,
+   "why": "hard light_heavy س heard heavy [S]",
+   "min_clean": 2
+  },
+  {
+   "code": "FS-B05",
+   "base": "gpu_takes_d16/FS-B05",
+   "line": 0,
+   "words": "شوفتك",
+   "k": 12,
+   "why": "hard light_heavy ت heard heavy [T]",
+   "min_clean": 2
+  },
+  {
+   "code": "FS-B73",
+   "base": "gpu_takes_d16/FS-B73",
+   "line": 4,
+   "words": "بيعطسوا",
+   "k": 12,
+   "why": "hard heavy_light ط heard light [t]",
+   "min_clean": 2
+  },
+  {
+   "code": "FS-B75",
+   "base": "gpu_takes_d16/FS-B75",
+   "line": 0,
+   "words": "ضوافر",
+   "k": 12,
+   "why": "hard heavy_light ض heard light [d]",
+   "min_clean": 2
+  },
+  {
+   "code": "FS-B81",
+   "base": "gpu_takes_d16/FS-B81",
+   "line": 0,
+   "words": "صرصار",
+   "k": 12,
+   "why": "hard heavy_light ص heard light [s]",
+   "min_clean": 2
+  },
+  {
+   "code": "FS-U09",
+   "base": "gpu_takes_d16/FS-U09",
    "line": 1,
-   "words": "رحلة,شغل",
-   "k": 6,
+   "words": "الأخطبوط",
+   "k": 12,
+   "why": "hard heavy_light ط heard light [t]",
    "min_clean": 2
   }
  ]
