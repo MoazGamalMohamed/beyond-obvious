@@ -51,3 +51,11 @@ Reference: moaz's own reading (Dec 16 recording, 743 lines) is the per-word yard
 1. **Construct-state taa before a noun** not decided → it defaulted to silent -a. Fix: every ة-noun+noun pair is decided (eg_context), and the story lane (T-codes) now runs the SAME gate as the A/B shorts, so no pair is ever left undecided.
 2. **An emphatic letter pulls a neighbour heavy** (ر→ص in رسمي; the old ق/ج "formal pull"). Fix: light-letter guards in the gate (LIGHT_S; q/Q light-ق checks).
 3. **Look-alike words** told apart only by context (بعد = after vs distance). Fix: context rules in ctx_spell, never a blind global respell.
+
+## Dec 17 04:46Z (P014 — three words, all general)
+| word | rule | where enforced |
+|---|---|---|
+| «بطارية عربيتك» | ة-noun + possessed noun (your car, my hand…) = construct, taa heard: battariyyit | eg_context._possessed (lexicon gloss your/my/his/…) + CONSTRUCT pair; gate "construct t missing" |
+| «الهيدروجين» | ج = English-style [dʒ], like «نيجيريا» (loanword) | eg_lexicon.DJ_LOAN + ALTS (رودجين); fs_gate.geem_flags REQUIRES dʒ there, refuses it elsewhere |
+| «آخر» / «وآخر» | alif with fatha: aakhir, never «oxer» | ALTS «أَاخِر»; fs_gate.akhir_flags on the IPA listener (the Arabic phone set missed it) |
+Also: the Physics of Danger outro is ONE approved take (fisabil/reuse/<md5>), reused in every PoD short.
