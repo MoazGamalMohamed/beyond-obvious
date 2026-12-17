@@ -16,7 +16,7 @@ I told you"; "if I correct a word later, replace it with ease and get the final 
   matched to the words it replaces, then 12 ms fades into every silent cut (no hard steps, no added noise);
 4 updates the word times in L??.json; every other sample of the take is untouched.
 """
-import json, os, shutil, subprocess, sys
+import time, json, os, shutil, subprocess, sys
 import numpy as np, soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -120,8 +120,20 @@ def main(base, code, line, names, K=6):
                    FS_SWAP_MIN_CLEAN=os.environ.get("FS_SWAP_MIN_CLEAN", "2"),     # 2 = a spare donor if a join fails
                    FS_SWAP_SOFT_OK="|".join(f"{x[0]}:{x[1]}" for x in json.load(open(os.path.join(base, f"L{L:02d}.json"))).get("sound", [])
                                             if x[1] not in HARD))   # soft flags the take already has (see word_bad)
-        subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
-                       env=env, check=True, cwd=HERE)
+        # Dec 17: many parallel runners share one IP and Hugging Face answered 429 (rate limit) while the voicer loaded
+        # its models -> the swap failed in 2 minutes. Wait the window out and try again (up to 4 times).
+        for attempt in range(4):
+            pr = subprocess.Popen([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
+                                  env=env, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            seen429 = False
+            for ln in pr.stdout:
+                print(ln, end="", flush=True); seen429 = seen429 or "429 Too Many Requests" in ln
+            if pr.wait() == 0:
+                break
+            if not seen429 or attempt == 3:
+                raise subprocess.CalledProcessError(pr.returncode, "fs_gate_voice.py")
+            print(f"Hugging Face rate limit: waiting {90 * (attempt + 1)} s, then voicing again", flush=True)
+            time.sleep(90 * (attempt + 1)); shutil.rmtree(donor, ignore_errors=True)
     else:
         print("reusing donor takes of this line:", donor)
     cands = []
