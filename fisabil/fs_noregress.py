@@ -28,7 +28,7 @@ def word_flags(S, path, text):
     out = {}
     for k, t in enumerate(toks):
         p = per[k] if k < len(per) else []
-        bad = list(WR.check(t, tg[k], p))
+        bad = list(WR.check(t, tg[k], p, k in _b))
         if FT.bare(tg[k]).endswith("ت") and k in cons and p and not {"t", "T", "tt", "TT"} & set(p):
             bad.append("construct t missing")
         out[k] = (t, p, bad)

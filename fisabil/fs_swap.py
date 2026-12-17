@@ -178,7 +178,7 @@ def words_check(before, after, donor, text, i0, i1):
         if 0 <= k < n and g("b", k) and _eaten(_vows(side("b", k)), _vows(side("a", k)), edge):
             probs.append(f"neighbour «{toks[k]}» was «{' '.join(g('b', k))}», now «{' '.join(g('a', k))}»")
     for k in range(i0, min(i1 + 1, n)):
-        for p in WR.check(toks[k], tg[k], g("a", k)):
+        for p in WR.check(toks[k], tg[k], g("a", k), k in _b):
             probs.append(f"swapped «{toks[k]}»: {p} ({' '.join(g('a', k))})")
         b = FT.bare(tg[k])
         if b.endswith("ت") and k in cons and g("a", k) and not {"t", "T", "tt", "TT"} & set(g("a", k)):

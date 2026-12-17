@@ -62,6 +62,13 @@ LIGHT_S={"رسمي","ورسمي","رسميا"}   # moaz Dec17: light seen, rejec
 # plain /a/ in the rejected take; light ر + fatha in this voice: 0.9, e.g. «الكبرى»): the fatha must reach LIGHT_MIN
 LIGHT_R={"رسمي","ورسمي","رسميا"}|__import__("fs_word_rules").LIGHT_WORDS   # + الجزاير (moaz 17:52Z "light"): every fatha of the word
 LIGHT_MIN=float(os.environ.get("FS_LIGHT_MIN","0.78"))   # heavy ر fathas measured 0.60-0.76 (رسمي T003 v3 0.61, راجل, مرة, اتعرضوا)
+# moaz Dec 17 23:00Z (P015) «بيغرق has light raa»: the whole غرق family (غرق، بيغرق، بيغرّق، غرّقت، اتغرق…) with a
+# fatha after ر: that fatha (the word's last fatha next to ر) must reach LIGHT_MIN. P015 L2 «بيغرّق» measured 0.67.
+GHARQ_R=re.compile("غ[\u064E-\u0652]*ر\u0651?\u064E|غ[\u064E-\u0652]*ر\u064E\u0651")
+def light_r_word(t,tgw): return FT.bare(t).strip("؟!.،…") in LIGHT_R or bool(GHARQ_R.search(tgw or ""))
+# moaz Dec 16 20:02Z + Dec 17 23:00Z (P015 L7, said twice): «مَدّ» = FATHA on م, an open a. The voice said «medd»
+# (vowel heard E, ipa «m ɛ d d»); the phone listener still wrote «a», so the vowel class of eg_emph.vowel_f2 decides.
+OPEN_A={"مد","ومد","فمد","مدّ","ومدّ"}
 # moaz Dec 17 15:41Z: «كل اللي» = kull | illi, the ل of كل must not run into اللي. A real break (glottal onset or
 # short silence) shows as an energy dip at the word boundary: min 10 ms RMS / the line's median speech RMS
 SEP_PAIR={("كل","اللي"),("كل","إللي")}
@@ -203,7 +210,7 @@ for i in idx:
             # moaz Dec 17 17:52Z ("why the mistakes keep repeating"): his rulings as FAMILY rules (fs_word_rules):
             # hundreds damma (تسعمية came back after تلتمية was fixed), بدو fatha, موجة fatha on ج, غرّق shadda, ماراثون ث
             if j<len(_per) and j<len(tg):
-                for _wp in _WR.check(t,tg[j],_per[j]):
+                for _wp in _WR.check(t,tg[j],_per[j],j in brk):
                     r["bad"]=list(r["bad"])+[bt]; print("   word rule:",bt,_wp," ".join(_per[j]),flush=True)
             if bt in ("قالي","ومحدش قالي") and j<len(_per) and _per[j] and not re.fullmatch(r"[iIy]+|ii|ij|j",_per[j][-1]):
                 r["bad"]=list(r["bad"])+[bt]; print("   final ي missing:",bt," ".join(_per[j]),flush=True)
@@ -278,14 +285,19 @@ for i in idx:
                 _d=sep_dip(p,wv,k2)
                 if _d>SEP_MAX:
                     r["bad"]=list(r["bad"])+[FT.bare(wv[k2+1][0])]; print(f"   no break between {wv[k2][0]} and {wv[k2+1][0]} (dip {_d:.2f} > {SEP_MAX})",flush=True)
-        if any(FT.bare(t).strip("؟!.،…") in LIGHT_R for t in toks):
+        if any(light_r_word(t,tg[j] if j<len(tg) else "") or FT.bare(t).strip("؟!.،…") in OPEN_A for j,t in enumerate(toks)):
             try:
                 import eg_emph as _E
                 _fv=_E.vowel_f2(p,tg,who=="E"); _ref=_E.VOICE_REF["Mariam" if who=="E" else "Mohammed"]
                 for j,t in enumerate(toks):
-                    if FT.bare(t).strip("؟!.،…") not in LIGHT_R: continue
+                    if FT.bare(t).strip("؟!.،…") in OPEN_A:
+                        _hc=[hc for wi,cls,hc,f,nb in _fv if wi==j and cls=="A"]
+                        if not _hc or _hc[0]!="A":
+                            r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]; print("   «مَدّ» fatha not open:",t,_hc,flush=True)
+                    if not light_r_word(t,tg[j] if j<len(tg) else ""): continue
                     _fs=[f for wi,cls,hc,f,nb in _fv if wi==j and cls=="A" and f]
-                    if _fs and FT.bare(t).strip("؟!.،…") not in ("رسمي","ورسمي","رسميا"): _fs=[min(_fs)]   # الجزاير: the weakest fatha decides
+                    if FT.bare(t).strip("؟!.،…") not in LIGHT_R: _fs=[f for wi,cls,hc,f,nb in _fv if wi==j and cls=="A" and f and "R" in nb][-1:]   # غرق: the fatha after ر
+                    elif _fs and FT.bare(t).strip("؟!.،…") not in ("رسمي","ورسمي","رسميا"): _fs=[min(_fs)]   # الجزاير: the weakest fatha decides
                     if not _fs or _fs[0]/_ref<LIGHT_MIN:
                         r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]
                         print("   light ر said heavy:",t,(round(_fs[0]/_ref,2) if _fs else "no fatha"),"<",LIGHT_MIN,flush=True)

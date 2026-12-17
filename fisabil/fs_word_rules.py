@@ -52,8 +52,9 @@ def hundreds(per, stem):
     return out
 
 
-def check(tok, tg, per):
-    """problems of ONE word: tok = script token, tg = its spoken target, per = phones heard for it (list)"""
+def check(tok, tg, per, pause=False):
+    """problems of ONE word: tok = script token, tg = its spoken target, per = phones heard for it (list),
+    pause = a punctuation break follows the word (FT.line_targets brk)"""
     b = bare(tok); g = bare(tg); out = []
     if not per:
         return out
@@ -98,6 +99,13 @@ def check(tok, tg, per):
             ({q[f - 2]} if f >= 2 and q[f - 1] in SHORT else set())     # «zabaṭ»: an echo vowel inside the cluster
         if not near & {"b", "bb", "B"}:
             out.append(f"{b}: the ب before the final stop not heard ({' '.join(per)})")
+    if pause and b.endswith("ت"):
+        # moaz Dec 17 23:00Z «حتى لو هي انت make sure the last taa is clear»: P015 L3 ended «ʔ i n», the t of «انت»
+        # gone. A word that ends in ت right before a pause (end of line, comma, …) has no next word to hide its t
+        # under: the t must be heard among the word's last two consonants (انت، بنت، وقت، تحت، وقعت، …).
+        q = [x for x in per if x not in VOW]
+        if not any(x in ("t", "T", "tt", "TT", "^") for x in q[-2:]):      # ^ = θ, the listener's t/θ class
+            out.append(f"{b}: final ت before the pause not heard ({' '.join(per)})")
     return out
 
 

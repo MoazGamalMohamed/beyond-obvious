@@ -1157,6 +1157,9 @@ LEX.update({k: v for k, v in {
     "رقصوا": ("رَقَصُوا", "Dec 17 22:2xZ: «فضلوا يرقصوا» said light in 16/16 takes (ص needs heavy vowels; damma u stays light) -> «رقصوا», fatha makes the ص heavy like «رقصت» L2", "author"),
 }.items() if k not in LEX})
 
+# moaz Dec 17 23:00Z P015 L1: «نط instead of انط»: the imperative is written «نُطّ» in the script (plain «نط» = نَطّ, past/noun)
+LEX.update({k: v for k, v in {"نُطّ": ("نُطّ", "imperative jump! (moaz Dec 17 23:00Z: نط not انط)", "moaz")}.items() if k not in LEX})
+
 AMBIG = {"غرقت", "تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
    # مية: mayya (water) / miyya (hundred, percent)   # must be written with tashkeel to pick the sense
 
@@ -1197,6 +1200,13 @@ for _w in [w for w in LEX if w.replace("ال", "", 1).lstrip("وبل") in ("أك
     DJ_LOAN.add(_w)
     ALTS.setdefault(_w, [])
     ALTS[_w] = [x for x in (LEX[_w][0].replace("جِين", "دْجِين"), _w.replace("جين", "دجين")) if x not in ALTS[_w]] + ALTS[_w]
+# moaz Dec 17 23:00Z (P015 L8) «جركن عطش الجيم»: the jerrycan is a loanword like hydrogen -> English-style [dʒ]
+# («djerkin»), never the Egyptian g the voice said (ipa «ɡ ɛ r k ə n»). Same family/mechanism as DJ_LOAN above.
+for _w in ("جركن", "الجركن", "والجركن", "بالجركن", "جراكن", "الجراكن", "جركنات"):
+    DJ_LOAN.add(_w)
+    if _w in LEX:
+        ALTS.setdefault(_w, [])
+        ALTS[_w] = [x for x in (LEX[_w][0].replace("جِ", "دْجِ", 1), _w.replace("ج", "دج", 1)) if x not in ALTS[_w]] + ALTS[_w]
 # moaz Dec 17 (P014): «آخر» (last) = alif with FATHA, aakhir; the voice drifted to «oxer». Alternates spell the long a out.
 for _w, _a in (("آخر", ["أَاخِر", "أاخر"]), ("وآخر", ["وِأَاخِر", "وأاخر"])):
     if _w in LEX:

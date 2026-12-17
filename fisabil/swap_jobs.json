@@ -1,17 +1,61 @@
 {
- "_comment": "Dec 17 22:5xZ: T004 L7 retry that keeps near-misses + listener transcripts.",
- "shards": 1,
+ "_comment": "Dec 17 23:2xZ: moaz's P015 notes (Dec 18 7 AM CST): نط, بيغرق light ر, انت final ت, مد fatha, جركن dʒ. Rules proven on the take he heard (all 5 rejected).",
+ "shards": 5,
  "jobs": [
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
-   "line": 7,
+   "code": "FS-P015",
+   "base": "gpu_takes_d16/FS-P015",
+   "line": 1,
    "words": "*",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "moaz 23:00Z «نط instead of انط»: script now «نُطّ وراه» -> whole line (short)"
+  },
+  {
+   "code": "FS-P015",
+   "base": "gpu_takes_d16/FS-P015",
+   "line": 2,
+   "words": "*",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "moaz 23:00Z «بيغرق has light raa»: «بيغرّق» fatha after ر measured 0.67 < 0.78 (heavy) -> whole line, light-ر gate"
+  },
+  {
+   "code": "FS-P015",
+   "base": "gpu_takes_d16/FS-P015",
+   "line": 3,
+   "words": "*",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "moaz 23:00Z: «بيغرق» light ر (no fatha heard) + «انت» final ت not heard («ʔ i n») -> whole line"
+  },
+  {
+   "code": "FS-P015",
+   "base": "gpu_takes_d16/FS-P015",
+   "line": 7,
+   "words": "مد,له",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "Dec 19 story: «الجزاير» failed the listeners in 16/16 takes while the old take passed; keep the 3 near-misses with what each listener wrote (_cands/) to tell a listener spelling from a real slip"
+   "why": "moaz 23:00Z (and Dec 16): «مَدّ» fatha on م; voice said «medd» (vowel heard E)"
+  },
+  {
+   "code": "FS-P015",
+   "base": "gpu_takes_d16/FS-P015",
+   "line": 8,
+   "words": "جركن",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "moaz 23:00Z «جركن عطش الجيم»: English-style dʒ (loanword family, like الهيدروجين); voice said g"
   }
  ]
 }
