@@ -258,8 +258,8 @@ def whole_line(base, code, L, K):
         near = sorted([c for c in cands if not c.get("voice_bad") and pace(c) <= fs_pace.TOL], key=lambda c: c["score"])[:3]
         if near:
             cd = os.path.join(base, "_cands"); os.makedirs(cd, exist_ok=True)
-            for c in near:
-                stem = f"L{L:02d}_k{c.get('k')}"
+            for n_, c in enumerate(near):
+                stem = f"L{L:02d}_c{n_}"
                 shutil.copy(c["path"], os.path.join(cd, stem + ".wav"))
                 json.dump({k: v for k, v in c.items() if k != "path"}, open(os.path.join(cd, stem + ".json"), "w"),
                           ensure_ascii=False, indent=1)

@@ -40,6 +40,10 @@ MODELS = {
 
 def norm(s):
     s = HAR.sub("", s).translate(NORM)
+    # Dec 17: Egyptian writes ي where MSA puts the hamza seat ئ after a long a («الجزاير» = MSA «الجزائر»): two general
+    # Whisper listeners wrote «الجزائر» for a correct «il-gazaayir» (T004 L7, 16/16 takes rejected; the Egyptian
+    # listener wrote «الجزاير»). Same word, same sound for this check -> medial ا+ء(ئ) reads as ا+ي.
+    s = re.sub(r"اء(?=[\u0621-\u064A])", "اي", s)
     s = re.sub(r"[^ء-ي ]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 

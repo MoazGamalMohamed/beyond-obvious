@@ -1,28 +1,17 @@
 {
- "_comment": "Dec 17 23:4xZ: P015 L7/L8 reworded (recommended option on moaz's card), whole lines.",
- "shards": 2,
+ "_comment": "Dec 17 23:5xZ: T004 L7 after the ear spelling fix.",
+ "shards": 1,
  "jobs": [
   {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
    "line": 7,
    "words": "*",
-   "k": 16,
+   "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "reworded «مد له» -> «ناوله» (voice said «medd» in 12/12; card to moaz, recommended option)"
-  },
-  {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
-   "line": 8,
-   "words": "*",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "reworded «جركن» -> «جالون» (voice never said English-style ج in 12/12; card to moaz, recommended option)"
+   "why": "«الجزاير» was rejected 16/16 only because two general listeners spell it MSA «الجزائر» (near-miss proved: Egyptian listener wrote الجزاير, fatha F2 1.23 light); fs_ear now reads medial ائ as اي"
   }
  ]
 }
