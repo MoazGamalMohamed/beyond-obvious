@@ -115,7 +115,7 @@ for i in idx:
         if _jd:
             import shutil; shutil.copy(f"{_jd}/L{i:02d}.wav",p); wv=word_times(p,btext)
         else:
-          (TTS_E if who=="E" else tts).synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
+          _t0=time.time(); (TTS_E if who=="E" else tts).synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False); _ts=time.time()-_t0
         # pauses first: close in-phrase gaps, then every check runs on the audio that ships
         if _jd: pass
         else:
@@ -129,6 +129,7 @@ for i in idx:
          except Exception as e: print("pause_after:",e)
          try: P.smooth_cuts(p)                    # moaz Dec 16 21:40Z: no hard step into the trimmed silences
          except Exception as e: print("smooth_cuts:",e)
+        _t1=time.time()
         pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]
@@ -250,6 +251,7 @@ for i in idx:
         score=3*len(r["bad"])+3*sum(1 for f in sfl if f[2] in HARD)+sum(1 for f in sfl if f[2] not in HARD)+3*len(heavy_bad)+2*len(pz)+2*len(hes)+5*bool(voice_bad)+(2 if (TREF or ABANK or SSL) else 1)*len(same)+(round(sum(x[1] for x in fd)/max(1,len(fd)),2) if fd else 0)
         cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,vowel=fd,heavy_bad=[w for w,_ in heavy_bad],hes=[h[2] for h in hes],
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
+        if not _jd: print(f"   time: synth {_ts:.0f} s, trim {_t1-_t0-_ts:.0f} s, checks {time.time()-_t1:.0f} s",flush=True)   # T003 L1/L3/L6 took 18 min a take on GH (Dec 17): find where
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
         if os.path.exists(raw): os.remove(raw)
         if score<2 and not os.environ.get("FS_KEEP_CANDS"): break
