@@ -1150,6 +1150,12 @@ for _w in ("هيدروجين", "الهيدروجين", "والهيدروجين",
     if _w in LEX:
         ALTS.setdefault(_w, [])
         ALTS[_w] = [x for x in (LEX[_w][0].replace("رُوجِين", "رُودْجِين"), _w.replace("روجين", "رودجين")) if x not in ALTS[_w]] + ALTS[_w]
+# the same rule for the other gas names (general, moaz Dec 17: "generalize these rules"): oxygen and nitrogen are
+# loanwords like hydrogen -> English-style dʒ, never the Egyptian g and never a French ʒ
+for _w in [w for w in LEX if w.replace("ال", "", 1).lstrip("وبل") in ("أكسجين", "اكسجين", "نيتروجين")]:
+    DJ_LOAN.add(_w)
+    ALTS.setdefault(_w, [])
+    ALTS[_w] = [x for x in (LEX[_w][0].replace("جِين", "دْجِين"), _w.replace("جين", "دجين")) if x not in ALTS[_w]] + ALTS[_w]
 # moaz Dec 17 (P014): «آخر» (last) = alif with FATHA, aakhir; the voice drifted to «oxer». Alternates spell the long a out.
 for _w, _a in (("آخر", ["أَاخِر", "أاخر"]), ("وآخر", ["وِأَاخِر", "وأاخر"])):
     if _w in LEX:

@@ -68,3 +68,4 @@ Also: the Physics of Danger outro is ONE approved take (fisabil/reuse/<md5>), re
 | من كل اللي | each word clear, not run together | swapped as one unit from a slower donor take (speed 0.9), no seam at the line start |
 | (after عاش) | no odd transition | the old كل splice left a blip + overlap at the start of T003 L8 → whole «من كل اللي» from one take |
 Proof (local listener, Dec 17): the new checks reject every old وقعت take (T003 L2/L6, P026, P037, U04, P021, P022, T001 L0/L3) and T003 L9 تلتمية; they pass T004 L0 «tultumiyya».
+| الأكسجين / النيتروجين | same as الهيدروجين: loanword ج = English dʒ (general rule, Dec 17) | eg_lexicon DJ_LOAN + ALTS «…سِدْجِين»; gate requires dʒ |
