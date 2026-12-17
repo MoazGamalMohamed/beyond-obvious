@@ -45,6 +45,7 @@ MOAZ_VOWEL2={"فراخ":("f",("i","I")),
              # moaz Dec 14 23:51Z (FS-T001): فيه/فيها kasra on ف (never fee-), وِسط, خِلِص (never khallas), بُكرة
              "فيها":("f",("i","I","ii")),"فيه":("f",("i","I","ii")),"وسط":("w",("i","I")),"خلص":("x",("i","I")),
              "بكرة":("b",("u","U")),"افتكرت":("k",("a","A","aa","AA"))}
+LIGHT_S={"رسمي","ورسمي","رسميا"}   # moaz Dec17: light seen, reject ص (S)
 MOAZ_VOWEL3={"عاصفة":("S",("i","I","ii","II")),"صحيت":("H",("y","j","J")),"افتكرت":("r",("i","I")),
              "مركب":("k",("i","I")),"هاريسون":("s",("u","U")),"تفوتش":("f",("a","A","ae")),"مد":("m",("a","A","ae"))}   # moaz Dec 16 15:33Z: mar-kib (kasra on ك), Harisun (short damma), mat-faw-witsh   # moaz Dec 15 02:19Z
 EXACT_VOWEL={"مد","خلص","فيه","فيها","وسط"}   # whole word only: «بيخلص» (yikhlas) and «تلافيه» are other words   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
@@ -213,6 +214,9 @@ for i in idx:
             # «تنقذ» ends in z (tin-qiz), never s/S
             if bt.endswith("نقذ") and j<len(_per) and _per[j] and _per[j][-1] not in ("z","Z","zz"):
                 r["bad"]=list(r["bad"])+[bt]; print("   final z missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 17 (T003): رسمي is a LIGHT seen; the ر must not pull it to ص (reject phone S)
+            if FT.bare(bt) in LIGHT_S and j<len(_per) and "S" in _per[j]:
+                r["bad"]=list(r["bad"])+[bt]; print("   emphatic ص in light-س word:",bt," ".join(_per[j]),flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)

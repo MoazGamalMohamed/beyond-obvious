@@ -135,6 +135,9 @@ def ctx_spell(text):
         return m.group(1) + "وَلَا"
     # moaz Dec 16 20:39Z: «شوية هوا» = shuwayyit hawa (construct: the taa is heard); «شوية شوية» stays shuwayya
     text = re.sub(r"(?<![\u0621-\u064A])شوية(?=\s+(?!شوية)[\u0621-\u064A])", "شُوَيِّت", text)
+    # moaz Dec 17 (T003): «على بعد X» = distance, buʕd (damma on ب), not baʕd (after); «من كل اللي» = kil (kasra on ك)
+    text = re.sub(r"على\s+بعد(?=\s+[\u0621-\u064A])", "على بُعْد", text)
+    text = re.sub(r"من\s+كل\s+اللي", "من كِل اللي", text)
     return re.sub(r"(^|(?<=\s))()ولا(?=\s)", _wala, text)
 
 

@@ -35,3 +35,19 @@ Reference: moaz's own reading (Dec 16 recording, 743 lines) is the per-word yard
 - T003-T007: 143 new words added to LEX (Egyptian forms checked against his reading). ق kept as q (QREQ): والقنبلة,
   للقنبلتين, الإنقاذ, أنقذت, أنقذ. q allowed (QFREE, as he read them): القصة, الإرهاق, عملاق, القرن.
 - Numbers: «مية» meaning hundred is written «مِيَّة» in scripts (T006 L6) so it is never read as water.
+
+## Dec 17 (T003 — eight words moaz flagged, each made a general rule)
+| Word (context) | Ruling | Where enforced |
+|---|---|---|
+| رحلة شغل, تلتمية كيلو | construct: the taa is SAID (-it): رِحْلِت شغل، تُلْتُمِيت كيلو | eg_context.CONSTRUCT + as_construct |
+| على بعد (X) | distance = بُعْد (damma on ب), not بَعْد (after). «بعد تلات أيام» still = after | fisabil_tts.ctx_spell |
+| ورجع | رِجِع: kasra, NO shadda on ج | LEX (already رِجِع) + story now runs the gate |
+| وقعت | وِقْعِت: NO doubled ق | LEX |
+| من كل اللي | كِل: kasra on ك (not kull). Only the phrase «من كل اللي» | fisabil_tts.ctx_spell |
+| (ال/لل)قنبلتين | kasra on ب: قُنْبِلْتِين (ق stays heavy) | LEX |
+| رسمي | LIGHT seen — the ر must not pull it to ص | LEX رَسْمِي + gate LIGHT_S (reject phone S) |
+
+**Root causes (the recurring origins, so these never come back):**
+1. **Construct-state taa before a noun** not decided → it defaulted to silent -a. Fix: every ة-noun+noun pair is decided (eg_context), and the story lane (T-codes) now runs the SAME gate as the A/B shorts, so no pair is ever left undecided.
+2. **An emphatic letter pulls a neighbour heavy** (ر→ص in رسمي; the old ق/ج "formal pull"). Fix: light-letter guards in the gate (LIGHT_S; q/Q light-ق checks).
+3. **Look-alike words** told apart only by context (بعد = after vs distance). Fix: context rules in ctx_spell, never a blind global respell.
