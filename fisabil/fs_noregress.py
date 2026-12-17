@@ -34,6 +34,21 @@ def word_flags(S, path, text):
     return out
 
 
+def changed_span(ow, nw):
+    """(t0, t1) in the OLD take's time where the audio differs; outside it the samples are identical, so any word
+    there is the same sound and a different reading of it is listener noise (P038 L0: «على» 3 words before the cut)."""
+    import soundfile as sf
+    a, sr = sf.read(ow, dtype="float32"); b, sr2 = sf.read(nw, dtype="float32")
+    if sr != sr2:
+        return 0.0, len(a) / sr
+    n = min(len(a), len(b))
+    d = (abs(a[:n] - b[:n]) > 0.01).nonzero()[0]          # 1-LSB re-quantisation is not a change
+    i0 = int(d[0]) if len(d) else n
+    e = (abs(a[::-1][:n] - b[::-1][:n]) > 0.01).nonzero()[0]
+    j = int(e[0]) if len(e) else n
+    return i0 / sr, (len(a) - j) / sr
+
+
 def main(old, new):
     import fs_sound, fs_pace, fs_swap
     S = fs_sound.Sound()
@@ -53,12 +68,18 @@ def main(old, new):
         swapped = {fs_swap.bare(w) for x in nj.get("swaps", []) if json.dumps(x, ensure_ascii=False, sort_keys=True) not in done
                    for w in x.get("words", [])}
         whole = "*" in swapped
+        c0, c1 = changed_span(ow, nw)
+        ow_words = oj.get("words") or []
+        same = {k for k, w in enumerate(ow_words)
+                if not whole and (w[2] <= c0 - 0.03 or w[1] >= c1 + 0.03)}     # the very same samples as before
         if whole:     # the line was voiced again: every word must have passed the gate in the new take
             hard = [x for x in nj.get("sound", []) if x[1] in fs_swap.HARD] + nj.get("ear_bad", []) + nj.get("heavy_bad", [])
             if hard or nj.get("voice_bad"):
                 print(f"{L} STEP BACK  re-voiced line carries gate flags: {hard or nj.get('voice_bad')}"); step_back += 1
         for k, (t, p_old, bad_old) in a.items():
             _t, p_new, bad_new = b[k]
+            if k in same and len(ow_words) == len(a):
+                continue      # identical audio: nothing changed in this word
             if bad_old and not bad_new:
                 print(f"{L} FIXED      «{t}»: {bad_old} -> clean ({' '.join(p_new)})")
             elif bad_new and not bad_old:
