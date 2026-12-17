@@ -10,9 +10,30 @@ on:
 permissions:
   contents: write
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /fisabil/swap_jobs.json
+            /fisabil/fs_swap_jobs.py
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: cd fisabil && echo "shards=$(python3 -I fs_swap_jobs.py --plan)" >> "$GITHUB_OUTPUT"
   swap:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      SWAP_SHARD: ${{ matrix.shard }}
+      SWAP_SHARDS: ${{ strategy.job-total }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -90,7 +111,7 @@ jobs:
                  FS_NATIVE_DIR=$FS_PRIV/native FS_NATIVE_PRIVATE=$FS_PRIV/priv/ PYTHONUNBUFFERED=1
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
           git fetch -q origin "$GITHUB_REF_NAME"
-          BASES=$(python3 -c "import json;print(' '.join(sorted({j['base'] for j in json.load(open('swap_jobs.json'))['jobs']})))")
+          BASES=$(python3 -I fs_swap_jobs.py --bases)
           # bases outside the sparse checkout (e.g. gpu_takes_d16/<CODE>) are materialised from the branch tip
           for d in $BASES; do
             [ -f "$d/L00.json" ] && continue
@@ -98,11 +119,11 @@ jobs:
             mkdir -p "$(dirname "$d")" && rm -rf "$d" && cp -r "/tmp/b/$d" "$d"
           done
           python3 -I fs_swap_jobs.py
-          mkdir -p swap_logs && cp swap_results.txt "swap_logs/$GITHUB_RUN_ID.txt" && echo "=== results ===" && cat swap_results.txt
+          mkdir -p swap_logs && cp swap_results.txt "swap_logs/${GITHUB_RUN_ID}_$SWAP_SHARD.txt" && echo "=== results ===" && cat swap_results.txt
           git checkout -- swap_results.txt 2>/dev/null || rm -f swap_results.txt
           for d in $BASES; do git add --sparse "$d"; done
-          git add --sparse "swap_logs/$GITHUB_RUN_ID.txt"
-          git commit -qm "FS: word swaps (run $GITHUB_RUN_ID)" || { echo "nothing to commit"; exit 0; }
+          git add --sparse "swap_logs/${GITHUB_RUN_ID}_$SWAP_SHARD.txt"
+          git commit -qm "FS: word swaps (run $GITHUB_RUN_ID shard $SWAP_SHARD)" || { echo "nothing to commit"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do
             git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
             git rebase --abort 2>/dev/null || true; sleep $(( i * 5 + RANDOM % 7 ))
