@@ -178,7 +178,7 @@ def shot(c, i, u, d, t):
     elif i == 4: C("بيطلع فوقك… ويغطسك", 0.0, color=RED, px=96)
     elif i == 5: C("الطين والحشايش تحت", 0.0, color=WEED, px=96)
     elif i == 6: step(c, u, 1); C("نادي… ونام جنب الحافة", 0.3, color=GREEN, px=90)
-    elif i == 7: step(c, u, 2); C("مد له حاجة طويلة", 0.3, color=GREEN, px=96)
+    elif i == 7: step(c, u, 2); C("ناوله حاجة طويلة", 0.3, color=GREEN, px=96)
     elif i == 8: step(c, u, 3); C("ارمي له حاجة بتعوم", 0.3, color=JER, px=96)
     elif i == 9: C("حاجة بتعوم بينك وبينه", 0.3, color=GREEN, px=90)
 
