@@ -86,6 +86,22 @@ def find(words, names):
 
 def main(base, code, line, names, K=6):
     names = names.split(","); L = int(line)
+    # moaz Dec 17 05:30Z (P014 «بطارية عربيتك»: "traces from the previous recording"): a construct head is said
+    # linked into the next word (battariyyit-ʕarabiitak), so swapping the head alone leaves a seam. Take the pair.
+    try:
+        import fisabil_tts as FT
+        _txt = json.load(open(os.path.join(base, f"L{L:02d}.json")))["text"].replace(":", "،")
+        _toks, _tg, _cons, _brk = FT.line_targets(_txt)
+        _b = [bare(t) for t in _toks]; _nb = [bare(x) for x in names]
+        for j in range(len(_b) - len(_nb) + 1):
+            if _b[j:j + len(_nb)] == _nb:
+                end = j + len(_nb) - 1
+                if end in _cons and end + 1 < len(_toks) and end not in _brk:
+                    names = names + [_toks[end + 1]]
+                    print("construct head: swapping it together with the next word:", names)
+                break
+    except Exception as e:
+        print("note: construct pairing not checked:", e)
     donor = f"/tmp/fs_swap/{code}_L{L:02d}"
     # several words on one line share ONE donor voicing (FS_SWAP_REUSE=1, set by fs_swap_jobs for the 2nd+ word of a
     # line in the same run): voicing K takes is the slow part, the splice per word takes seconds
