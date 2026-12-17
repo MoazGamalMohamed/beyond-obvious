@@ -41,7 +41,7 @@ CONSTRUCT = {
     ("حباية", "رمل"), ("حباية", "فشار"), ("نقطة", "مية"), ("كوباية", "لبن"), ("كوباية", "شاي"), ("فقاعة", "غاز"),
     ("فرقة", "موسيقى"), ("حتة", "حلاوة"), ("سرعة", "ضوافرك"), ("رمشة", "عيني"), ("حياة", "أجدادنا"),
     ("أنبوبة", "إزاز"), ("أسطوانة", "دهب"), ("خوذة", "حد"), ("لدرجة", "إنها"),
-    ("بسرعة", "ألف"), ("بسرعة", "مية"), ("بقوة", "مية"), ("نقطة", "ضعف"), ("حتة", "الموج"), ("حتة", "أمان"), ("ناحية", "الشط"), ("مية", "سنة"), ("مية", "ألف"), ("مية", "كيلو"), ("تلتمية", "مليون"), ("وربعمية", "كيلو"), ("رحلة", "شغل"), ("تلتمية", "كيلو"), ("بطارية", "عربيتك"),  # moaz Dec17 T003/P014: iḍāfa, taa said (-it)
+    ("بسرعة", "ألف"), ("بسرعة", "مية"), ("سرعة", "مية"), ("سرعة", "ألف"), ("بقوة", "مية"), ("نقطة", "ضعف"), ("حتة", "الموج"), ("حتة", "أمان"), ("ناحية", "الشط"), ("مية", "سنة"), ("مية", "ألف"), ("مية", "كيلو"), ("تلتمية", "مليون"), ("وربعمية", "كيلو"), ("رحلة", "شغل"), ("تلتمية", "كيلو"), ("بطارية", "عربيتك"),  # moaz Dec17 T003/P014: iḍāfa, taa said (-it)
 }
 # not construct (the taa stays silent: -a)
 PLAIN = {
@@ -124,10 +124,32 @@ def _possessed(n):
     return bool(e) and bool(re.match(r"(your|my|his|her|our|their) ", e[1] or ""))
 
 
+_HUND = re.compile(r"^[وبلف]?(تلت|ربع|أربع|اربع|خمس|ست|سبع|تمن|تسع)?مية$")
+_NUMW = set(("واحد واحدة اتنين تلاتة تلات أربعة أربع خمسة خمس ستة ست سبعة سبع تمانية تمان تسعة تسع عشرة عشر حداشر "
+             "اتناشر تلتاشر أربعتاشر خمستاشر ستاشر سبعتاشر تمنتاشر تسعتاشر عشرين تلاتين أربعين خمسين ستين سبعين "
+             "تمانين تسعين ونص وربع").split())
+
+
+def _hundred_head(tok, h, n):
+    """moaz Dec 17 17:52Z (T005 «ربعمية شخص» = rubʕumiit šaxṣ, "with taa"): ANY hundreds word before the counted noun
+    is a construct (-mīt), not only the pairs listed in CONSTRUCT. Before another number (وتمنتاشر) it stays -miyya.
+    Plain «مية» counts only when vowelled as the number (مِيَّة); «مَيَّة» is water."""
+    m = _HUND.match(h)
+    if not m or n in FUNC:
+        return False
+    if not m.group(1) and "ِ" not in tok:
+        return False
+    nb = n[1:] if n.startswith("و") else n
+    return n not in _NUMW and nb not in _NUMW and n not in ("ألف", "ألفين", "مليون")  # «مية ألف» is in CONSTRUCT already
+
+
 def construct_set(text):
     out = set()
+    toks, _br = split(text)
     for i, h, n in pairs(text):
-        if (h, n) in CONSTRUCT or ((h, n) not in PLAIN and _possessed(n)):
+        if _hundred_head(toks[i], h, n) and (h, n) not in PLAIN:
+            out.add(i)
+        elif (h, n) in CONSTRUCT or ((h, n) not in PLAIN and _possessed(n)):
             out.add(i)
         elif (h, n) not in PLAIN and n.startswith("ال") and h not in NUMBERS:
             out.add(i)                              # undecided pair (fs_make check refuses these): iḍāfa default

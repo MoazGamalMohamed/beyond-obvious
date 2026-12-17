@@ -134,7 +134,62 @@ def find(words, names):
     raise SystemExit(f"word(s) {names} not found in {ws}")
 
 
+def whole_line(base, code, L, K):
+    """WORDS = "*": the script line itself changed (moaz Dec 17 17:52Z: «خمسمية و…», a reworded line), so no word of
+    the old take can be kept. Voice K takes of the line with the current script and rules, keep only takes in which
+    EVERY word passed every check (and the voice held), and install the one closest to the episode's pace (fs_pace),
+    ties broken by the take score. The approved take is backed up in _before_swap/ as for word swaps."""
+    import fs_pace
+    donor = f"/tmp/fs_swap/{code}_L{L:02d}_line"
+    shutil.rmtree(donor, ignore_errors=True)
+    env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"),
+               HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"))
+    env.pop("FS_SWAP_WORDS", None); env.pop("FS_SPEED", None)
+    for attempt in range(4):
+        pr = subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
+                            env=env, cwd=HERE)
+        if pr.returncode == 0:
+            break
+        if attempt == 3:
+            raise SystemExit(f"voicing failed rc={pr.returncode}")
+        time.sleep(90 * (attempt + 1)); shutil.rmtree(donor, ignore_errors=True)
+    cands = []
+    for f in sorted(os.listdir(donor)):
+        if f.startswith(f"L{L:02d}") and f.endswith(".json"):
+            c = json.load(open(os.path.join(donor, f))); c["path"] = os.path.join(donor, f[:-5] + ".wav")
+            if os.path.exists(c["path"]) and "k" in c:
+                cands.append(c)
+    clean = [c for c in cands if not c.get("ear_bad") and not c.get("heavy_bad") and not c.get("voice_bad")
+             and not any(x[1] in HARD for x in c.get("sound", []))]
+    others = [p for p in fs_pace.takes(base) if not p.endswith(f"L{L:02d}.wav")]
+    med = fs_pace.median_rate(others) if others else None
+    def pace(c):
+        if not med:
+            return 0.0
+        d = [fs_pace.off(v, med) for a, b, v in fs_pace.runs(c["path"]) if b - a >= fs_pace.MIN_RUN]
+        return max(map(abs, d)) if d else 0.0
+    print("whole-line takes (score, clean, pace dev):", [(c["score"], c in clean, round(pace(c), 2)) for c in cands])
+    ok = [c for c in clean if pace(c) <= fs_pace.TOL]
+    if not ok:
+        print(f"NO CLEAN TAKE: none of {len(cands)} takes of L{L} passed every word check at a natural pace; take kept")
+        raise SystemExit(3)
+    pick = min(ok, key=lambda c: (round(pace(c), 2) > 0.10, c["score"], pace(c)))
+    bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
+    for ext in ("wav", "json"):
+        if os.path.exists(os.path.join(base, f"L{L:02d}.{ext}")):
+            shutil.copy(os.path.join(base, f"L{L:02d}.{ext}"), os.path.join(bk, f"L{L:02d}.{ext}"))
+    shutil.copy(pick["path"], os.path.join(base, f"L{L:02d}.wav"))
+    j = {k: v for k, v in pick.items() if k != "path"}
+    j.setdefault("text", json.load(open(os.path.join(donor, f"L{L:02d}.json"))).get("text"))
+    j["model"] = json.load(open(os.path.join(donor, f"L{L:02d}.json"))).get("model")
+    j.setdefault("swaps", []).append({"words": ["*"], "donor": pick["path"], "say": pick.get("say"), "pace": round(pace(pick), 2)})
+    json.dump(j, open(os.path.join(base, f"L{L:02d}.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"L{L}: whole line re-voiced (take k={pick['k']}, score {pick['score']}, pace {pace(pick):+.0%})")
+
+
 def main(base, code, line, names, K=6):
+    if names == "*":
+        return whole_line(base, code, int(line), K)
     names = names.split(","); L = int(line)
     # moaz Dec 17 05:30Z (P014 «بطارية عربيتك»: "traces from the previous recording"): a construct head is said
     # linked into the next word (battariyyit-ʕarabiitak), so swapping the head alone leaves a seam. Take the pair.

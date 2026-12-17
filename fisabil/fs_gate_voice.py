@@ -45,6 +45,7 @@ HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
 # moaz Dec 17 07:05Z: «وقعت» was fed as ALTS «وِءَعِت» (fatha) although LEX had his sukun -> never voice while any
 # spelling the voice can be fed contradicts one of his rulings
 import fs_rules_check as _RC
+import fs_word_rules as _WR
 if _RC.check(True) and not os.environ.get("FS_ALLOW_RULE_CONFLICT"):
     raise SystemExit("spellings contradict moaz's rulings: run fs_rules_check.py --moaz")
 PAUSE_AFTER={"بجد":0.18}
@@ -59,7 +60,7 @@ MOAZ_VOWEL2={"فراخ":("f",("i","I")),
 LIGHT_S={"رسمي","ورسمي","رسميا"}   # moaz Dec17: light seen, reject ص (S)
 # moaz Dec 17 15:41Z (T003): the ر of «رسمي» is LIGHT. A heavy ر backs the fatha after it (F2 0.6 x the voice's
 # plain /a/ in the rejected take; light ر + fatha in this voice: 0.9, e.g. «الكبرى»): the fatha must reach LIGHT_MIN
-LIGHT_R={"رسمي","ورسمي","رسميا"}
+LIGHT_R={"رسمي","ورسمي","رسميا"}|__import__("fs_word_rules").LIGHT_WORDS   # + الجزاير (moaz 17:52Z "light"): every fatha of the word
 LIGHT_MIN=float(os.environ.get("FS_LIGHT_MIN","0.78"))   # heavy ر fathas measured 0.60-0.76 (رسمي T003 v3 0.61, راجل, مرة, اتعرضوا)
 # moaz Dec 17 15:41Z: «كل اللي» = kull | illi, the ل of كل must not run into اللي. A real break (glottal onset or
 # short silence) shows as an energy dip at the word boundary: min 10 ms RMS / the line's median speech RMS
@@ -195,6 +196,11 @@ for i in idx:
                 r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]; print("   final ة long:",FT.bare(t)," ".join(_per[j]),flush=True)
             # moaz Dec 14 14:53Z: «قالي» at the end of B11 lost its final ya; a word ending in ي must end on its i
             bt=FT.bare(t).strip("؟!.،…")
+            # moaz Dec 17 17:52Z ("why the mistakes keep repeating"): his rulings as FAMILY rules (fs_word_rules):
+            # hundreds damma (تسعمية came back after تلتمية was fixed), بدو fatha, موجة fatha on ج, غرّق shadda, ماراثون ث
+            if j<len(_per) and j<len(tg):
+                for _wp in _WR.check(t,tg[j],_per[j]):
+                    r["bad"]=list(r["bad"])+[bt]; print("   word rule:",bt,_wp," ".join(_per[j]),flush=True)
             if bt in ("قالي","ومحدش قالي") and j<len(_per) and _per[j] and not re.fullmatch(r"[iIy]+|ii|ij|j",_per[j][-1]):
                 r["bad"]=list(r["bad"])+[bt]; print("   final ي missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 14:52Z: «بيوصّل» (conveys) needs the doubled ص
@@ -275,6 +281,7 @@ for i in idx:
                 for j,t in enumerate(toks):
                     if FT.bare(t).strip("؟!.،…") not in LIGHT_R: continue
                     _fs=[f for wi,cls,hc,f,nb in _fv if wi==j and cls=="A" and f]
+                    if _fs and FT.bare(t).strip("؟!.،…") not in ("رسمي","ورسمي","رسميا"): _fs=[min(_fs)]   # الجزاير: the weakest fatha decides
                     if not _fs or _fs[0]/_ref<LIGHT_MIN:
                         r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]
                         print("   light ر said heavy:",t,(round(_fs[0]/_ref,2) if _fs else "no fatha"),"<",LIGHT_MIN,flush=True)

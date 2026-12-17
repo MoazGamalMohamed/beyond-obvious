@@ -511,7 +511,9 @@ _VD = {}
 
 def next_mode(m, k):
     """cycle the spoken form of a failing word: diacritized -> bare (native prior) -> spoken alternates (ALTS)."""
-    seq = ["diac"] + (["bare"] if bare(k) not in AMBIG else []) + [f"alt{j}" for j in range(len(alts(k)))]
+    # moaz Dec 17 17:52Z: bare «تسعمية» was read tas-ʕa-miyya (MSA prior) -> the hundreds family is never fed bare
+    nobare = bare(k) in AMBIG or bool(re.match(r"^[وبلف]?(تلت|ربع|أربع|اربع|خمس|ست|سبع|تمن|تسع)مي[ةت]$", bare(k)))
+    seq = ["diac"] + ([] if nobare else ["bare"]) + [f"alt{j}" for j in range(len(alts(k)))]
     return seq[(seq.index(m) + 1) % len(seq)] if m in seq else "diac"
 
 
