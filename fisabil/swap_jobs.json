@@ -1,6 +1,6 @@
 {
- "_comment": "Dec 17 19:0xZ: one swap run on the final checker (cuts compared only next to the splice): P015 (Dec 18 PoD) first, then T004/T005 samples, the 11 marked verbs, A87/A89/A60/T006.",
- "shards": 20,
+ "_comment": "Dec 17 19:0xZ: one swap run on the final checker (cuts compared only next to the splice): P015 (Dec 18 PoD) first, then T004/T005 samples, the 11 marked verbs, A87/A89/A60/T006. + T005 L0 whole line with 16 takes (8 gave no clean take at pace).",
+ "shards": 21,
  "jobs": [
   {
    "code": "FS-P015",
@@ -9,6 +9,14 @@
    "words": "بيغرّق",
    "k": 12,
    "strict_pace": false
+  },
+  {
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 0,
+   "words": "*",
+   "k": 16,
+   "strict_pace": true
   },
   {
    "code": "FS-T004",
