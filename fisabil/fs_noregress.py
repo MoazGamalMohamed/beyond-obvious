@@ -12,6 +12,7 @@ Before a new sample goes out:
 Prints FIXED (flagged before, clean now), STEP BACK (clean before, flagged now) per word; exit 1 on any step back.
 """
 import glob
+import re
 import json
 import os
 import sys
@@ -65,7 +66,8 @@ def main(old, new):
         a, b = word_flags(S, ow, text), word_flags(S, nw, text)
         oj, nj = json.load(open(ow[:-4] + ".json")), json.load(open(nw[:-4] + ".json"))
         done = {json.dumps(x, ensure_ascii=False, sort_keys=True) for x in oj.get("swaps", [])}
-        swapped = {fs_swap.bare(w) for x in nj.get("swaps", []) if json.dumps(x, ensure_ascii=False, sort_keys=True) not in done
+        norm = lambda w: re.sub("[أإآ]", "ا", fs_swap.bare(w))       # «اللي» in a swap = the token «إِللِّي»
+        swapped = {norm(w) for x in nj.get("swaps", []) if json.dumps(x, ensure_ascii=False, sort_keys=True) not in done
                    for w in x.get("words", [])}
         whole = "*" in swapped
         c0, c1 = changed_span(ow, nw)
@@ -84,7 +86,7 @@ def main(old, new):
                 print(f"{L} FIXED      «{t}»: {bad_old} -> clean ({' '.join(p_new)})")
             elif bad_new and not bad_old:
                 print(f"{L} STEP BACK  «{t}»: clean -> {bad_new} ({' '.join(p_new)})"); step_back += 1
-            elif whole or fs_swap.bare(t) in swapped or not (p_old and p_new):
+            elif whole or norm(t) in swapped or not (p_old and p_new):
                 continue      # new audio for this word: judged by the rules above and the gate, not sound by sound
             elif len(fs_swap._cons(p_new)) < len(fs_swap._cons(p_old)) or \
                     (fs_swap._eaten(fs_swap._vows(p_old), fs_swap._vows(p_new), -1)

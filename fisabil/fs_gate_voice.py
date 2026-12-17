@@ -158,6 +158,10 @@ for i in idx:
          except Exception as e: print("pause_after:",e)
          try: P.smooth_cuts(p)                    # moaz Dec 16 21:40Z: no hard step into the trimmed silences
          except Exception as e: print("smooth_cuts:",e)
+         try:                                     # Dec 17: a trim must never cut a word in two (T003 L01 «وخمسة» = «wa | xamsa»)
+            _sy,_ts=fs_gate.hear_tf(S,p); _cw=fs_gate.cut_words(p,tg,_sy,_ts,brk=brk)
+            if _cw: wv=fs_gate.close_cuts(p,_cw,wv); print("closed silences inside words:",[(toks[w],ms) for w,ms,_ in _cw],flush=True)
+         except Exception as e: print("cut_words:",e)
         _t1=time.time()
         pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)

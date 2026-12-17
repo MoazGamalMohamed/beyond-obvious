@@ -34,6 +34,83 @@ _V = lambda x: set(x) <= set("aiu")
 EMPH = set("صضطظقخغر"); PHAR = set("عح")
 
 
+def hear_tf(S, path):
+    """hear_t + the time (s) where each symbol starts (wav2vec2 frames are 20 ms)"""
+    import torch, soundfile as sf, librosa
+    a, sr = sf.read(path, dtype="float32"); a = a.mean(1) if a.ndim > 1 else a
+    if sr != 16000: a = librosa.resample(a, orig_sr=sr, target_sr=16000)
+    x = S.proc(a, sampling_rate=16000, return_tensors="pt")
+    with torch.no_grad(): ids = S.model(**x).logits.argmax(-1)[0].tolist()
+    out, ts = [], []; prev = None
+    for f, i in enumerate(ids):
+        s = S.id2[i]
+        if i != prev and s not in ("[PAD]", "[UNK]", "<s>", "</s>", "|", "sil"): out.append(s); ts.append(f * 0.02)
+        prev = i
+    return out, ts
+
+
+def cut_words(path, words, syms, ts, min_ms=40, brk=()):
+    """a word cut in two by DIGITAL silence (exact zeros = our own trims/fades, never the voice): T003 L01 «وخمسة»
+    came out «wa | xamsa» with 80 ms of zeros inside it, because the aligner's word times were off and the trim put the
+    pause there. Only symbols the alignment tied to a target sound bound a word. Returns [(word index, ms, at s)]."""
+    import soundfile as sf
+    a, sr = sf.read(path, dtype="float32"); a = a.mean(1) if a.ndim > 1 else a
+    z = np.abs(a) < 1e-4; runs = []; i = 0; n = len(z)
+    while i < n:
+        if z[i]:
+            j = i
+            while j < n and z[j]: j += 1
+            if (j - i) / sr * 1000 >= min_ms and i > 0 and j < n: runs.append((i / sr, j / sr))
+            i = j
+        else: i += 1
+    if not runs: return []
+    T = _targets(words); heard = SD.parse_heard(" ".join(syms)); path_ = SD.align(T, heard)
+    tied = [(ts[hj], T[ti]) for ti, hj in enumerate(path_) if hj is not None]
+    out = []
+    for s0, s1 in runs:
+        before = [t for x, t in tied if x <= s0 + 0.01]; after = [t for x, t in tied if x > s0 + 0.01]   # a stop is stamped inside its hold
+        if not before or not after or before[-1]["wi"] != after[0]["wi"]:
+            continue                                   # between two words: a pause, judged elsewhere
+        wi = after[0]["wi"]
+        if wi in brk or wi - 1 in brk:
+            continue                                   # at a comma pause the alignment is loose (T005 L2 «كامل،»)
+        nxt = after[0]
+        if nxt["t"] == "C" and nxt.get("l") in STOPS:
+            continue                                   # the hold of a stop (ستة, أغسطس, اعترفت): the voice's own silence
+        out.append((nxt["wi"], round((s1 - s0) * 1000), round(s0, 2)))
+    return out
+
+
+STOPS = set("تطدضكقبجأإءؤئآة")
+
+
+def close_cuts(path, cuts, words=None, keep=0.004):   # 10-30 ms still read as «wal xamsa»; 4 ms = «wa xamsa»
+    """close each silence that cut a word in two (cut_words) down to `keep` s; the fades on both sides stay, so the
+    join is the voice's own two halves meeting. Rewrites the wav; returns the word times shifted to match."""
+    import soundfile as sf
+    a, sr = sf.read(path); a = a.mean(1) if a.ndim > 1 else a
+    z = np.abs(a) < 1e-4; drop = []
+    for _wi, ms, at in cuts:
+        i = int(at * sr); lo = max(1, i - int(0.005 * sr)); need = int(0.8 * ms / 1000 * sr)
+        while lo < min(len(z), i + int(0.01 * sr)) and not z[lo:lo + need].all(): lo += 1     # the run itself, not a zero crossing
+        if not z[lo:lo + need].all(): continue
+        j = lo
+        while j < len(z) and z[j]: j += 1
+        if (j - lo) / sr > keep: drop.append((lo + int(keep * sr), j))
+    if not drop: return words
+    keepm = np.ones(len(a), bool)
+    for x, y in drop: keepm[x:y] = False
+    sf.write(path, a[keepm], sr)
+    if not words: return words
+    out = []
+    for w in words:
+        w = list(w)
+        for k in (1, 2):
+            t = w[k]; w[k] = round(t - sum((y - x) / sr for x, y in drop if x / sr < t), 3)
+        out.append(w)
+    return out
+
+
 def hear_t(S, path):
     """phoneme symbols with frame index"""
     import torch, soundfile as sf, librosa
