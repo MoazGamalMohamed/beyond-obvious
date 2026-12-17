@@ -97,7 +97,8 @@ def main(base, code, line, names, K=6):
     if not reuse:
         shutil.rmtree(donor, ignore_errors=True)
         env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"),
-                   FS_SWAP_WORDS=os.environ.get("FS_SWAP_LINE_WORDS") or ",".join(names))   # stop at the first take that says them clean
+                   FS_SWAP_WORDS=os.environ.get("FS_SWAP_LINE_WORDS") or ",".join(names),   # stop once takes say them clean:
+                   FS_SWAP_MIN_CLEAN=os.environ.get("FS_SWAP_MIN_CLEAN", "2"))     # 2 = a spare donor if a join fails
         subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
                        env=env, check=True, cwd=HERE)
     else:
@@ -138,24 +139,33 @@ def main(base, code, line, names, K=6):
         print(f"NO CLEAN DONOR: every donor take still fails {names}; the take is left as it was")
         raise SystemExit(3)
     oa, sr = sf.read(os.path.join(base, f"L{L:02d}.wav")); oj = json.load(open(os.path.join(base, f"L{L:02d}.json")))
-    na, sr2 = sf.read(pick["path"]); assert sr == sr2
-    i0, i1 = find(oj["words"], names); j0, j1 = find(pick["words"], names)
     from phonemes import phones_timed
-    po, pn = phones_timed(os.path.join(base, f"L{L:02d}.wav")), phones_timed(pick["path"])
+    po = phones_timed(os.path.join(base, f"L{L:02d}.wav"))
+    i0, i1 = find(oj["words"], names)
     os_, oe = quiet(oa, sr, snap(po, oj["words"][i0][1]), 0.015), quiet(oa, sr, snap(po, oj["words"][i1][2]), 0.015)
-    ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1]), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2]), 0.015)
-    pad = 0.015
-    seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
-    seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
-    parts = ([oa[:int((os_ + pad) * sr)]] if os_ > pad else []) + [seg, oa[int(max(0, oe - pad) * sr):]]
-    out = smooth_cuts(xjoin(parts, sr), sr)
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         shutil.copy(os.path.join(base, f"L{L:02d}.{ext}"), os.path.join(bk, f"L{L:02d}.{ext}"))
-    sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
-    probs = join_check(os.path.join(base, f"L{L:02d}.wav"), po, pn, os_, oe, ns, ne)
-    if probs:
-        print("JOIN CHECK FAILED:", probs, "-> restoring the approved take; splice by hand at phone boundaries")
+    # T003 L8 (Dec 17): the best donor's join failed while 3 other clean donors were unused -> try each clean donor
+    # (best first) until one joins without a doubled or missing sound
+    clean = [c for c in cands if not word_bad(c)[0]] or [pick]
+    for n_try, pick in enumerate(clean[:int(os.environ.get("FS_SWAP_TRIES", "4"))]):
+        na, sr2 = sf.read(pick["path"]); assert sr == sr2
+        j0, j1 = find(pick["words"], names)
+        pn = phones_timed(pick["path"])
+        ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1]), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2]), 0.015)
+        pad = 0.015
+        seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
+        seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
+        parts = ([oa[:int((os_ + pad) * sr)]] if os_ > pad else []) + [seg, oa[int(max(0, oe - pad) * sr):]]
+        out = smooth_cuts(xjoin(parts, sr), sr)
+        sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
+        probs = join_check(os.path.join(base, f"L{L:02d}.wav"), po, pn, os_, oe, ns, ne)
+        if not probs:
+            break
+        print(f"JOIN CHECK FAILED with donor {n_try + 1}:", probs)
+    else:
+        print("JOIN CHECK FAILED with every clean donor -> restoring the approved take")
         for ext in ("wav", "json"):
             shutil.copy(os.path.join(bk, f"L{L:02d}.{ext}"), os.path.join(base, f"L{L:02d}.{ext}"))
         raise SystemExit(1)
