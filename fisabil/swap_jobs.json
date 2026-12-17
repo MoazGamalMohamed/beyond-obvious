@@ -1,2 +1,326 @@
-{"_comment": "P014 L0 retry, moaz 05:30Z: the first two words felt weird (traces of the old take at the join). The construct «بطارية عربيتك» comes from ONE take; donors may carry the soft flag the approved take already has (عربيتك not_like_moaz).",
- "jobs": [{"code": "FS-P014", "base": "gpu_takes_d16/FS-P014", "line": 0, "words": "بطارية,عربيتك", "k": 10, "min_clean": 2}]}
+{
+ "_comment": "Sweep Dec 17 05:5xZ of the 113 finished episodes of voice run 49936164789 (rules dcbc3724): Dec 17 rule drift (بعد, وقعت, آخر) + HARD heavy/light/qaf flags left on finished takes + PoD outro = moaz-approved take. P014 excluded (fixed by hand).",
+ "jobs": [
+  {
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16",
+   "line": 3,
+   "words": "بعد",
+   "k": 6,
+   "why": "drift بَعْد->بُعْد"
+  },
+  {
+   "code": "FS-A22",
+   "base": "gpu_takes_d16/FS-A22",
+   "line": 0,
+   "words": "آخر",
+   "k": 6,
+   "why": "drift آخِر->آخِر"
+  },
+  {
+   "code": "FS-A29",
+   "base": "gpu_takes_d16/FS-A29",
+   "line": 5,
+   "words": "طب",
+   "k": 8,
+   "why": "hard heavy_light ط heard light [t]"
+  },
+  {
+   "code": "FS-A32",
+   "base": "gpu_takes_d16/FS-A32",
+   "line": 2,
+   "words": "عند",
+   "k": 8,
+   "why": "hard light_heavy د heard heavy [D]"
+  },
+  {
+   "code": "FS-A42",
+   "base": "gpu_takes_d16/FS-A42",
+   "line": 5,
+   "words": "هيسمع",
+   "k": 8,
+   "why": "hard light_heavy س heard heavy [S]"
+  },
+  {
+   "code": "FS-A55",
+   "base": "gpu_takes_d16/FS-A55",
+   "line": 2,
+   "words": "بعد",
+   "k": 6,
+   "why": "drift بَعْد->بُعْد"
+  },
+  {
+   "code": "FS-B05",
+   "base": "gpu_takes_d16/FS-B05",
+   "line": 0,
+   "words": "شوفتك",
+   "k": 8,
+   "why": "hard light_heavy ت heard heavy [T]"
+  },
+  {
+   "code": "FS-B05",
+   "base": "gpu_takes_d16/FS-B05",
+   "line": 2,
+   "words": "صوته",
+   "k": 8,
+   "why": "hard heavy_light ص heard light [s]"
+  },
+  {
+   "code": "FS-B21",
+   "base": "gpu_takes_d16/FS-B21",
+   "line": 0,
+   "words": "قرصتني",
+   "k": 8,
+   "why": "hard heavy_light ص heard light [s]"
+  },
+  {
+   "code": "FS-B21",
+   "base": "gpu_takes_d16/FS-B21",
+   "line": 4,
+   "words": "فيقرصك",
+   "k": 8,
+   "why": "hard heavy_light ص heard light [s]"
+  },
+  {
+   "code": "FS-B21",
+   "base": "gpu_takes_d16/FS-B21",
+   "line": 4,
+   "words": "يقرصك",
+   "k": 8,
+   "why": "hard qaf_hard hard q heard [y < a r S A q]"
+  },
+  {
+   "code": "FS-B33",
+   "base": "gpu_takes_d16/FS-B33",
+   "line": 0,
+   "words": "شفت",
+   "k": 8,
+   "why": "hard light_heavy ت heard heavy [T]"
+  },
+  {
+   "code": "FS-B73",
+   "base": "gpu_takes_d16/FS-B73",
+   "line": 0,
+   "words": "أعطس",
+   "k": 8,
+   "why": "hard heavy_light ط heard light [t]"
+  },
+  {
+   "code": "FS-B73",
+   "base": "gpu_takes_d16/FS-B73",
+   "line": 4,
+   "words": "بيعطسوا",
+   "k": 8,
+   "why": "hard heavy_light ط heard light [t]"
+  },
+  {
+   "code": "FS-B75",
+   "base": "gpu_takes_d16/FS-B75",
+   "line": 0,
+   "words": "ضوافر",
+   "k": 8,
+   "why": "hard heavy_light ض heard light [d]"
+  },
+  {
+   "code": "FS-B81",
+   "base": "gpu_takes_d16/FS-B81",
+   "line": 0,
+   "words": "صرصار",
+   "k": 8,
+   "why": "hard heavy_light ص heard light [s]"
+  },
+  {
+   "code": "FS-P016",
+   "base": "gpu_takes_d16/FS-P016",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 8,
+   "words": "بشريط",
+   "k": 8,
+   "why": "hard heavy_light ط heard light [t]"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P021",
+   "base": "gpu_takes_d16/FS-P021",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P022",
+   "base": "gpu_takes_d16/FS-P022",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P024",
+   "base": "gpu_takes_d16/FS-P024",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 4,
+   "words": "تضغط",
+   "k": 8,
+   "why": "hard heavy_light ط heard light [t]"
+  },
+  {
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 9,
+   "words": "وقعت",
+   "k": 6,
+   "why": "drift وِقَعِت->وِقْعِت"
+  },
+  {
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P028",
+   "base": "gpu_takes_d16/FS-P028",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P029",
+   "base": "gpu_takes_d16/FS-P029",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P030",
+   "base": "gpu_takes_d16/FS-P030",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P032",
+   "base": "gpu_takes_d16/FS-P032",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P033",
+   "base": "gpu_takes_d16/FS-P033",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P034",
+   "base": "gpu_takes_d16/FS-P034",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P036",
+   "base": "gpu_takes_d16/FS-P036",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-P037",
+   "base": "gpu_takes_d16/FS-P037",
+   "line": 2,
+   "words": "وقعت",
+   "k": 6,
+   "why": "drift وِقَعِت->وِقْعِت"
+  },
+  {
+   "code": "FS-P037",
+   "base": "gpu_takes_d16/FS-P037",
+   "line": 10,
+   "words": "",
+   "reuse": "reuse/823630e55181cca47f180c628913d083",
+   "why": "approved take"
+  },
+  {
+   "code": "FS-U04",
+   "base": "gpu_takes_d16/FS-U04",
+   "line": 1,
+   "words": "وقعت",
+   "k": 6,
+   "why": "drift وِقَعِت->وِقْعِت"
+  },
+  {
+   "code": "FS-U09",
+   "base": "gpu_takes_d16/FS-U09",
+   "line": 1,
+   "words": "الأخطبوط",
+   "k": 8,
+   "why": "hard heavy_light ط heard light [t]"
+  },
+  {
+   "code": "FS-U17",
+   "base": "gpu_takes_d16/FS-U17",
+   "line": 0,
+   "words": "ضعيف",
+   "k": 8,
+   "why": "hard heavy_light ض heard light [d]"
+  }
+ ],
+ "shards": 12
+}

@@ -139,6 +139,8 @@ def main():
                     want.setdefault(j, f"hard {kind} {msg}")
             for j in sorted(want):
                 word = row["raw"][j]
+                if want[j].startswith("drift") and word in fixed:    # already swapped from a donor voiced with the new rules
+                    continue
                 report.append(f"{c} L{i:02d} [{word}] {want[j]}")
                 jobs.append({"code": c, "base": base, "line": i, "words": word,
                              "k": a.k_hard if want[j].startswith("hard") else a.k, "why": want[j]})
