@@ -159,7 +159,7 @@ for i in idx:
          try: P.smooth_cuts(p)                    # moaz Dec 16 21:40Z: no hard step into the trimmed silences
          except Exception as e: print("smooth_cuts:",e)
          try:                                     # Dec 17: a trim must never cut a word in two (T003 L01 «وخمسة» = «wa | xamsa»)
-            _sy,_ts=fs_gate.hear_tf(S,p); _cw=fs_gate.cut_words(p,tg,_sy,_ts,brk=brk)
+            _cs,_ct=fs_gate.hear_tf(S,p); _cw=fs_gate.cut_words(p,tg,_cs,_ct,brk=brk)    # NOT _ts: that is the synth time printed below
             if _cw: wv=fs_gate.close_cuts(p,_cw,wv); print("closed silences inside words:",[(toks[w],ms) for w,ms,_ in _cw],flush=True)
          except Exception as e: print("cut_words:",e)
         _t1=time.time()
