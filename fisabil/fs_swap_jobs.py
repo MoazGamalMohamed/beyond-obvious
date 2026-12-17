@@ -61,8 +61,16 @@ for j in jobs:
     seen.add(key)
     if j.get("min_clean"):
         env["FS_SWAP_MIN_CLEAN"] = str(j["min_clean"])
-    if j.get("speed"):                     # slower donor takes for words moaz hears run together (T003 «من كل اللي»)
-        env["FS_SPEED"] = str(j["speed"])
+    if j.get("speed"):
+        # moaz Dec 17 17:45Z ("why some parts are slow and others are fast? keep it natural"): a 0.9-speed donor
+        # spliced into a 1.0-speed take made half of T003 L8 slow. Donors are ALWAYS voiced at the take's own speed;
+        # words that run together are separated by the spelling (ctx_spell) and the SEP_PAIR gate, never by tempo.
+        print(f'note: job key "speed" ({j["speed"]}) ignored: donors keep the take\'s speed', flush=True)
+    env.pop("FS_SPEED", None)
+    if j.get("strict_pace"):               # the run must END UP within fs_pace.TOL of the episode (fixing a pace fault)
+        env["FS_SWAP_PACE_STRICT"] = "1"
+    if j.get("tries"):                     # clean donors to try in turn before giving up
+        env["FS_SWAP_TRIES"] = str(j["tries"])
     if j.get("donor"):                     # a finished take (any line) with the same word clean, e.g. ".../L01"
         env["FS_SWAP_DONOR"] = j["donor"]
     rc = subprocess.run(cmd, env=env).returncode

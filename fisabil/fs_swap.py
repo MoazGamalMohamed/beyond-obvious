@@ -58,9 +58,15 @@ def smooth_cuts(a, sr, f=0.012):
     return a
 
 
-def snap(ph, t, win=0.06):
-    """nearest phone onset to a word-time edge t (phone boundaries are where a cut cannot split a sound)"""
-    on = [x for _p, x in ph if abs(x - t) <= win]
+def snap(ph, t, win=0.06, side=0, slack=0.015):
+    """nearest phone onset to a word-time edge t (phone boundaries are where a cut cannot split a sound).
+    side=-1: t is where the swapped word STARTS -> never snap more than 15 ms earlier, into the previous word;
+    side=+1: t is where it ENDS -> never snap more than 15 ms later, into the next word.
+    moaz Dec 17 17:45Z (T003 L8 «اعترفت بيه رسمي»: "the second word is not even there"): the start of «رسمي» snapped
+    46 ms back to the onset of the long ii of «بيه» -> the splice cut «بيه» down to its b. A cut that lands a little
+    late leaves a doubled sound, which join_check and words_check hear; one that lands early silently eats a word."""
+    lo, hi = (t - slack, t + win) if side < 0 else (t - win, t + slack) if side > 0 else (t - win, t + win)
+    on = [x for _p, x in ph if lo <= x <= hi]
     return min(on, key=lambda x: abs(x - t)) if on else t
 
 
@@ -73,6 +79,47 @@ def join_check(path, po, pn, os_, oe, ns, ne, m=0.12):
     exp = [p for p, x in po if os_ - m <= x < os_] + [p for p, x in pn if ns <= x < ne] + [p for p, x in po if oe <= x < oe + m]
     got = [p for p, x in ph if os_ - m <= x < os_ + d + m]
     return [] if abs(len(got) - len(exp)) < 2 else [f"heard {' '.join(got)} | expected {' '.join(exp)}"]
+
+
+_SOUND = []
+
+
+def words_check(before, after, donor, text, i0, i1):
+    """listen to the whole line before and after the splice (the gate's own listener + word split): the words next to
+    the swapped ones must sound exactly as they did (no eaten vowel, no doubled consonant), and the swapped words as
+    they did in the donor take. Returns the problems (empty = clean). moaz Dec 17 17:45Z: «بيه» was heard «b ii» before
+    the «رسمي» swap and «b i» after it, and he heard it as missing."""
+    import fisabil_tts as FT, fs_gate, fs_sound
+    if not _SOUND:
+        _SOUND.append(fs_sound.Sound())
+    S = _SOUND[0]
+    toks, tg, _c, _b = FT.line_targets(text.replace(":", "،"))
+    per = {k: fs_gate.split_words(tg, fs_gate.hear_t(S, p))[0] for k, p in (("b", before), ("a", after), ("d", donor))}
+    sig = lambda x: " ".join(fs_gate.vsig(x))
+    probs = []
+    for k in (i0 - 1, i1 + 1):
+        if 0 <= k < len(toks) and sig(per["b"][k]) != sig(per["a"][k]):
+            probs.append(f"neighbour «{toks[k]}» was «{sig(per['b'][k])}», now «{sig(per['a'][k])}»")
+    for k in range(i0, i1 + 1):
+        if k < len(toks) and sig(per["d"][k]) != sig(per["a"][k]):
+            probs.append(f"swapped «{toks[k]}» was «{sig(per['d'][k])}» in the donor, now «{sig(per['a'][k])}»")
+    return probs
+
+
+def pace_check(base, L, before, after, t0, t1, t0_old, t1_old):
+    """the swapped words must keep the pace of the take (fs_pace): the speech run they sit in may not end up more
+    than 18 % off the episode's pace, unless it already was before the swap (then it may not get worse).
+    moaz Dec 17 17:45Z: "why some parts are slow and others are fast? keep it natural"."""
+    import fs_pace
+    others = [p for p in fs_pace.takes(base) if not p.endswith(f"L{L:02d}.wav")]
+    med = fs_pace.median_rate(others + [after])
+    if not med:
+        return []
+    da, db = fs_pace.span_dev(after, t0, t1, med), fs_pace.span_dev(before, t0_old, t1_old, med)
+    lim = fs_pace.TOL if os.environ.get("FS_SWAP_PACE_STRICT") == "1" else max(fs_pace.TOL, abs(db) + 0.02)
+    if abs(da) > lim:
+        return [f"pace {da:+.0%} against the episode ({med:.1f} phones/s; before the swap {db:+.0%})"]
+    return []
 
 
 def bare(w):
@@ -184,7 +231,7 @@ def main(base, code, line, names, K=6):
     from phonemes import phones_timed
     po = phones_timed(os.path.join(base, f"L{L:02d}.wav"))
     i0, i1 = find(oj["words"], names)
-    os_, oe = quiet(oa, sr, snap(po, oj["words"][i0][1]), 0.015), quiet(oa, sr, snap(po, oj["words"][i1][2]), 0.015)
+    os_, oe = quiet(oa, sr, snap(po, oj["words"][i0][1], side=-1), 0.015), quiet(oa, sr, snap(po, oj["words"][i1][2], side=1), 0.015)
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         shutil.copy(os.path.join(base, f"L{L:02d}.{ext}"), os.path.join(bk, f"L{L:02d}.{ext}"))
@@ -195,14 +242,19 @@ def main(base, code, line, names, K=6):
         na, sr2 = sf.read(pick["path"]); assert sr == sr2
         j0, j1 = find(pick["words"], names)
         pn = phones_timed(pick["path"])
-        ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1]), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2]), 0.015)
+        ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1], side=-1), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2], side=1), 0.015)
         pad = 0.015
         seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
         seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
         parts = ([oa[:int((os_ + pad) * sr)]] if os_ > pad else []) + [seg, oa[int(max(0, oe - pad) * sr):]]
         out = smooth_cuts(xjoin(parts, sr), sr)
         sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
-        probs = join_check(os.path.join(base, f"L{L:02d}.wav"), po, pn, os_, oe, ns, ne)
+        here = os.path.join(base, f"L{L:02d}.wav")
+        probs = join_check(here, po, pn, os_, oe, ns, ne)
+        if not probs and os.environ.get("FS_SWAP_WORDS_CHECK", "1") == "1":
+            probs = words_check(os.path.join(bk, f"L{L:02d}.wav"), here, pick["path"], oj["text"], i0, i1)
+        if not probs and os.environ.get("FS_SWAP_PACE_CHECK", "1") == "1":
+            probs = pace_check(base, L, os.path.join(bk, f"L{L:02d}.wav"), here, os_, os_ + (ne - ns), os_, oe)
         if not probs:
             break
         print(f"JOIN CHECK FAILED with donor {n_try + 1}:", probs)
