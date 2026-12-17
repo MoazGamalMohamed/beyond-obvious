@@ -252,6 +252,19 @@ def whole_line(base, code, L, K):
     ok = [c for c in clean if pace(c) <= fs_pace.TOL]
     if not ok:
         print(f"NO CLEAN TAKE: none of {len(cands)} takes of L{L} passed every word check at a natural pace; take kept")
+        # Dec 17: keep the 3 best near-misses (voice held, natural pace) with what each listener wrote, so a word that
+        # fails in every take (T004 L7 «الجزاير» 16/16) can be judged: a listener spelling (الجزائر) or a real slip?
+        # They are NOT installed; moaz's ear can pick one (fs_gate_install FS_EAR_OK) or they show what to fix.
+        near = sorted([c for c in cands if not c.get("voice_bad") and pace(c) <= fs_pace.TOL], key=lambda c: c["score"])[:3]
+        if near:
+            cd = os.path.join(base, "_cands"); os.makedirs(cd, exist_ok=True)
+            for c in near:
+                stem = f"L{L:02d}_k{c.get('k')}"
+                shutil.copy(c["path"], os.path.join(cd, stem + ".wav"))
+                json.dump({k: v for k, v in c.items() if k != "path"}, open(os.path.join(cd, stem + ".json"), "w"),
+                          ensure_ascii=False, indent=1)
+                print("near-miss", stem, "score", c["score"], "ear", c.get("ear_bad"), "heavy", c.get("heavy_bad"),
+                      "heard", json.dumps(c.get("heard"), ensure_ascii=False))
         raise SystemExit(3)
     pick = min(ok, key=lambda c: (round(pace(c), 2) > 0.10, c["score"], pace(c)))
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)

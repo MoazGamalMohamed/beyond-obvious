@@ -1,61 +1,17 @@
 {
- "_comment": "Dec 17 22:3xZ: retries with wider spans where the one-word join failed (T004 L0, A49 L2), T006 L0 three named words instead of the whole long line, T005 L0 reworded hook, T006 L3 construct.",
- "shards": 5,
+ "_comment": "Dec 17 22:5xZ: T004 L7 retry that keeps near-misses + listener transcripts.",
+ "shards": 1,
  "jobs": [
   {
    "code": "FS-T004",
    "base": "gpu_takes_d16/FS-T004",
-   "line": 0,
-   "words": "ومشي,في",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "Dec 19 story: «ومشي» kasra (CiCi rule); one-word swap failed at the right join («في» f ii -> f i f) -> swap «ومشي في» together"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 0,
+   "line": 7,
    "words": "*",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "new true-to-scale hook reworded «فضلوا يرقصوا» -> «رقصوا»: «يُرْقُصُوا» was said light in 16/16 takes"
-  },
-  {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 0,
-   "words": "تسعمية,وتسعتاشر,موجة",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "whole line found no clean take twice (long line); swap only the three words moaz named: تسعمية damma, و after the hundreds, موجة fatha"
-  },
-  {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 3,
-   "words": "بسرعة",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "construct t missing (rule sweep): «بسرعة ستين» = bi-surʕit"
-  },
-  {
-   "code": "FS-A49",
-   "base": "gpu_takes_d16/FS-A49",
-   "line": 2,
-   "words": "ألف,وربعمية",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "one-word swap lost the l of «ألف» at the join -> swap «ألف وربعمية» together"
+   "why": "Dec 19 story: «الجزاير» failed the listeners in 16/16 takes while the old take passed; keep the 3 near-misses with what each listener wrote (_cands/) to tell a listener spelling from a real slip"
   }
  ]
 }
