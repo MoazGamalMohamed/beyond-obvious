@@ -205,8 +205,9 @@ for i in idx:
                 _k=_per[j].index("T")
                 if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","ae"):
                     r["bad"]=list(r["bad"])+[bt]; print("   ط fatha missing:",bt," ".join(_per[j]),flush=True)
-            # moaz Dec 14 19:41Z: hundred before a counted noun = mīt (construct t heard), never mīya
-            if j<len(tg) and FT.bare(tg[j]).endswith("ميت") and j<len(_per) and _per[j] and "t" not in _per[j]:
+            # construct head: the taa is SAID (-it). hundreds (ميت) always; and any construct-set head ending ت
+            # (moaz Dec 17: «رحلة شغل»=رِحْلِت, «تلتمية كيلو»=تُلْتُمِيت) — the ت must be heard
+            if j<len(tg) and j<len(_per) and _per[j] and FT.bare(tg[j]).endswith("ت") and (FT.bare(tg[j]).endswith("ميت") or j in cons) and "t" not in _per[j] and "T" not in _per[j]:
                 r["bad"]=list(r["bad"])+[bt]; print("   construct t missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 23:53Z: «سنة» before a year/number = sanat (taa heard), never sana
             if FT.bare(bt) in ("سنة","وسنة") and j+1<len(tg) and FT.bare(tg[j+1]) in ("واحد","ألفين","ألف") and j<len(_per) and _per[j] and not ({"t","T"} & set(_per[j][-2:])):
