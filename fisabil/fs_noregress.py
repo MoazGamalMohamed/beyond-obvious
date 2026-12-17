@@ -50,6 +50,23 @@ def changed_span(ow, nw):
     return i0 / sr, (len(a) - j) / sr
 
 
+def same_audio(a, b, sr, t0, t1, reach=0.5):
+    """the OLD word [t0, t1] is in the new take as the very same samples (at any shift: an edit earlier in the line
+    moves everything after it). True means nothing about this word changed."""
+    import numpy as np
+    i0, i1 = int(t0 * sr), int(t1 * sr)
+    if i1 - i0 < 64 or i1 > len(a): return False
+    m = (i0 + i1) // 2; anc = a[m - 16:m + 16]
+    lo, hi = max(0, m - 16 - int(reach * sr)), min(len(b) - 32, m - 16 + int(reach * sr))
+    if hi <= lo: return False
+    win = np.lib.stride_tricks.sliding_window_view(b[lo:hi + 32], 32)
+    for k in np.where(np.abs(win - anc).max(1) < 0.01)[0]:
+        off = lo + k - (m - 16)
+        if 0 <= i0 + off and i1 + off <= len(b) and np.abs(b[i0 + off:i1 + off] - a[i0:i1]).max() < 0.01:
+            return True
+    return False
+
+
 def main(old, new):
     import fs_sound, fs_pace, fs_swap
     S = fs_sound.Sound()
@@ -70,10 +87,11 @@ def main(old, new):
         swapped = {norm(w) for x in nj.get("swaps", []) if json.dumps(x, ensure_ascii=False, sort_keys=True) not in done
                    for w in x.get("words", [])}
         whole = "*" in swapped
-        c0, c1 = changed_span(ow, nw)
+        import soundfile as sf
+        oa_, osr = sf.read(ow, dtype="float32"); na_, _ = sf.read(nw, dtype="float32")
         ow_words = oj.get("words") or []
         same = {k for k, w in enumerate(ow_words)
-                if not whole and (w[2] <= c0 - 0.03 or w[1] >= c1 + 0.03)}     # the very same samples as before
+                if not whole and same_audio(oa_, na_, osr, w[1] + 0.01, w[2] - 0.01)}    # the very same samples as before
         if whole:     # the line was voiced again: every word must have passed the gate in the new take
             hard = [x for x in nj.get("sound", []) if x[1] in fs_swap.HARD] + nj.get("ear_bad", []) + nj.get("heavy_bad", [])
             if hard or nj.get("voice_bad"):

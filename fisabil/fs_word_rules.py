@@ -76,7 +76,34 @@ def check(tok, tg, per):
     if b.endswith("ماراثون"):
         if not any(x in ("^", "^^", "th", "v") for x in per):
             out.append("ماراثون: ث (θ) not heard")
+    m_c = CICI.match(b)
+    if m_c and re.search(r"^(?:[وف][\u064E\u0650])?[^\u064B-\u0652\u0670]ِ", tg):
+        # moaz Dec 17 20:48Z «ومشي has kasra on meem not fatha»: the Egyptian CiCi past verbs (مِشِي نِسِي بِقِي لِقِي
+        # جِرِي صِحِي, + و/ف/ب) carry KASRA after their first letter; fed bare the voice reads MSA «masha»
+        cons = [i for i, x in enumerate(per) if x not in VOW]
+        k = 1 if m_c.group(1) else 0                  # و/ف before the verb: its first letter is the 2nd consonant
+        if len(cons) > k and (cons[k] + 1 >= len(per) or per[cons[k] + 1] not in I):
+            out.append(f"{b}: kasra after the verb's first letter (Egyptian {tg})")
+    if re.search(r"بْ[طتدكق]$", tg):
+        # moaz Dec 17 20:48Z «منه بالظبط needs to be clear»: «بالظبط» came out «bil-zzaṭ», the ب of the final «bṭ» gone.
+        # A word that ends in ب + a stop (ظَبْط, ضَبْط, سَبْت, خَبْط) must let the ب be heard: a b held into the stop
+        # vanishes. (All final clusters were tried on 1,500 stored lines: the listener files many final sounds under
+        # the next word, too noisy to gate on; the b+stop family is the one moaz heard.)
+        q = list(per)
+        while q and q[-1] in VOW:
+            q.pop()                                  # an echo vowel after the word
+        q = [x for i, x in enumerate(q) if i == 0 or x != q[i - 1]]      # «T T» = one held T
+        f = max((i for i, x in enumerate(q) if x not in VOW), default=None)
+        near = set() if f is None else {q[f]} | ({q[f - 1]} if f >= 1 else set()) | \
+            ({q[f - 2]} if f >= 2 and q[f - 1] in SHORT else set())     # «zabaṭ»: an echo vowel inside the cluster
+        if not near & {"b", "bb", "B"}:
+            out.append(f"{b}: the ب before the final stop not heard ({' '.join(per)})")
     return out
+
+
+CICI = re.compile(r"^([وف])?(مشي|نسي|بقي|لقي|جري|صحي|رضي)(ت|تي|نا|تم|وا)?$")    # Egyptian CiCi past verbs
+I = {"i", "I", "ii", "II", "e", "ee"}
+SHORT = {"a", "A", "i", "I", "u", "U", "e", "o"}
 
 
 def hundreds_waw(text):

@@ -84,6 +84,64 @@ def cut_words(path, words, syms, ts, min_ms=40, brk=()):
 STOPS = set("تطدضكقبجأإءؤئآة")
 
 
+def blips(path, max_ms=40, min_gap_ms=15):
+    """a sliver of sound alone between two digital silences = a leftover of a trim or a splice, not speech (T003 L08:
+    a 20 ms tick between «اللي» and «اتعرضوا», moaz Dec 17 20:48Z "something after اللي… weird"). [(t0, t1)] in s."""
+    import soundfile as sf
+    a, sr = sf.read(path); a = a.mean(1) if a.ndim > 1 else a
+    z = np.abs(a) < 1e-4; d = np.diff(np.r_[0, z.astype(np.int8), 0])
+    runs = [(s0, e0) for s0, e0 in zip(np.where(d == 1)[0], np.where(d == -1)[0]) if e0 - s0 >= min_gap_ms / 1000 * sr]
+    out = []
+    for (s0, e0), (s1, e1) in zip(runs, runs[1:]):
+        if 0.002 * sr <= s1 - e0 <= max_ms / 1000 * sr:
+            out.append((round(e0 / sr, 3), round(s1 / sr, 3)))
+    return out
+
+
+def run_on_close(path, words, target=0.02):
+    """moaz Dec 12 + Dec 17 20:48Z: «اللي» runs straight into the next word. Shrinks the quiet stretch after each
+    RUN_ON word (and any sliver of sound stranded inside it) to `target` s, 6 ms crossfade; returns shifted word times."""
+    import soundfile as sf
+    a, sr = sf.read(path); a = a.mean(1) if a.ndim > 1 else a
+    h = int(0.005 * sr); e = np.array([np.sqrt((a[k:k + h] ** 2).mean()) for k in range(0, len(a) - h, h)])
+    e = e / (np.percentile(e, 95) + 1e-9); cuts = []
+    for k, (w, t0, t1) in enumerate(words[:-1]):
+        if HARAKAT.sub("", w).strip("،.؟!…:") not in RUN_ON: continue
+        lo, hi = int(max(0, t1 - 0.10) / 0.005), int((words[k + 1][1] + 0.10) / 0.005)
+        q = e[lo:hi] < 0.20
+        best = (0, 0); run = 0
+        for i, x in enumerate(q):
+            run = run + 1 if x else 0
+            if run > best[1] - best[0]: best = (i - run + 1, i + 1)
+        # a stranded sliver (< 40 ms) between two quiet stretches belongs to the gap
+        i0, i1 = best
+        while i1 + 8 < len(q) and q[i1 + 8 - 1] and not q[i1:i1 + 8].all() and q[i1 + 8:i1 + 9].all():
+            j = i1 + 8
+            while j < len(q) and q[j]: j += 1
+            i1 = j
+        gap = (i1 - i0) * 0.005
+        if gap > target + 0.01:
+            cuts.append((int((lo + i0) * h + target / 2 * sr), int((lo + i1) * h - target / 2 * sr)))
+    if not cuts: return words
+    xf = int(0.006 * sr); out = []; pos = 0
+    for c0, c1 in cuts:
+        seg = a[pos:c0].copy()
+        if out and len(seg) > xf:
+            r = np.linspace(0, 1, xf); out[-1][-xf:] = out[-1][-xf:] * (1 - r) + seg[:xf] * r; seg = seg[xf:]
+        out.append(seg); pos = c1
+    seg = a[pos:].copy()
+    if len(seg) > xf:
+        r = np.linspace(0, 1, xf); out[-1][-xf:] = out[-1][-xf:] * (1 - r) + seg[:xf] * r; seg = seg[xf:]
+    out.append(seg); sf.write(path, np.concatenate(out), sr)
+    new = []
+    for w in words:
+        w = list(w)
+        for i in (1, 2):
+            w[i] = round(w[i] - sum((c1 - c0 + xf) / sr for c0, c1 in cuts if c0 / sr < w[i]), 3)
+        new.append(w)
+    return new
+
+
 def close_cuts(path, cuts, words=None, keep=0.004):   # 10-30 ms still read as «wal xamsa»; 4 ms = «wa xamsa»
     """close each silence that cut a word in two (cut_words) down to `keep` s; the fades on both sides stay, so the
     join is the voice's own two halves meeting. Rewrites the wav; returns the word times shifted to match."""
