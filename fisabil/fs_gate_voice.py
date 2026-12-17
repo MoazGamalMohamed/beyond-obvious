@@ -2,6 +2,12 @@
 import sys, os, json, time, re
 FS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,FS); os.chdir(FS)
 import numpy as np, soundfile as sf, torch; torch.set_num_threads(int(os.environ.get("FS_THREADS","4")))
+# Dec 17: on some GitHub runners one synthesis took 780-1400 s instead of 50-80 s (same code, same line). Subnormal
+# floats are a classic 10-30x CPU slowdown on some processors: flush them, and log the CPU so slow runners can be told apart
+torch.set_flush_denormal(True)
+try:
+    print("CPU:", next(l.split(":",1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "| cores", os.cpu_count(), "| threads", torch.get_num_threads(), flush=True)
+except Exception: pass
 from fisabil_eps import EPS, VOICE
 import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
 from voicetut_tts import VoiceTutTTS, GenerationParams

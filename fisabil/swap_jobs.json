@@ -1,5 +1,5 @@
 {
- "_comment": "Hedge: T003 L2/L6 وقعت + L9 تلتمية on fresh runners (run 49998275190 shards are on slow runners). Whichever lands first is kept.",
+ "_comment": "T003 L2 وقعت + L9 تلتمية (previous runners synthesised 15-25x slower; voicer now flushes denormals and logs the CPU); P022/P026 join-check retries with 4 clean donors.",
  "shards": 12,
  "jobs": [
   {
@@ -7,15 +7,7 @@
    "base": "gpu_takes_local/FS-T003",
    "line": 2,
    "words": "وقعت",
-   "k": 8,
-   "min_clean": 2
-  },
-  {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 6,
-   "words": "وقعت",
-   "k": 8,
+   "k": 10,
    "min_clean": 2
   },
   {
@@ -23,8 +15,24 @@
    "base": "gpu_takes_local/FS-T003",
    "line": 9,
    "words": "تلتمية",
-   "k": 8,
+   "k": 10,
    "min_clean": 2
+  },
+  {
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 9,
+   "words": "وقعت",
+   "k": 10,
+   "min_clean": 4
+  },
+  {
+   "code": "FS-P022",
+   "base": "gpu_takes_d16/FS-P022",
+   "line": 2,
+   "words": "ووقعت",
+   "k": 10,
+   "min_clean": 4
   }
  ]
 }
