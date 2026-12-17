@@ -1,0 +1,83 @@
+# -*- coding: utf-8 -*-
+"""No step back (moaz Dec 17 18:56Z: "always improve please, we don't wanna take step back").
+
+    python fs_noregress.py OLD_DIR NEW_DIR      # OLD = the takes of the last sample moaz heard, NEW = the next sample
+
+Before a new sample goes out:
+  * a line whose audio did not change is identical (nothing to judge);
+  * a changed line is heard by the gate's own listener, old and new, word by word: every word that passed the word
+    rules (fs_word_rules: hundreds damma, بدو, موجة, غرّق, ماراثون...) and the construct t in the old take must still
+    pass in the new one, and no word may lose consonants or vowels it had (an eaten / cut word);
+  * the changed line keeps the episode's pace (fs_pace, the same tolerance the swaps use).
+Prints FIXED (flagged before, clean now), STEP BACK (clean before, flagged now) per word; exit 1 on any step back.
+"""
+import glob
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+
+def word_flags(S, path, text):
+    import fisabil_tts as FT, fs_gate, fs_word_rules as WR
+    toks, tg, cons, _b = FT.line_targets(text.replace(":", "،"))
+    per = fs_gate.split_words(tg, fs_gate.hear_t(S, path))[0]
+    out = {}
+    for k, t in enumerate(toks):
+        p = per[k] if k < len(per) else []
+        bad = list(WR.check(t, tg[k], p))
+        if FT.bare(tg[k]).endswith("ت") and k in cons and p and not {"t", "T", "tt", "TT"} & set(p):
+            bad.append("construct t missing")
+        out[k] = (t, p, bad)
+    return out
+
+
+def main(old, new):
+    import fs_sound, fs_pace, fs_swap
+    S = fs_sound.Sound()
+    med = fs_pace.median_rate(fs_pace.takes(new))
+    step_back = 0
+    for nw in sorted(glob.glob(os.path.join(new, "L??.wav"))):
+        L = os.path.basename(nw)[:3]
+        ow = os.path.join(old, L + ".wav")
+        if os.path.exists(ow) and open(ow, "rb").read() == open(nw, "rb").read():
+            continue
+        text = json.load(open(nw[:-4] + ".json"))["text"]
+        if not os.path.exists(ow):
+            print(f"{L}: new line (no old take)"); continue
+        a, b = word_flags(S, ow, text), word_flags(S, nw, text)
+        oj, nj = json.load(open(ow[:-4] + ".json")), json.load(open(nw[:-4] + ".json"))
+        done = {json.dumps(x, ensure_ascii=False, sort_keys=True) for x in oj.get("swaps", [])}
+        swapped = {fs_swap.bare(w) for x in nj.get("swaps", []) if json.dumps(x, ensure_ascii=False, sort_keys=True) not in done
+                   for w in x.get("words", [])}
+        whole = "*" in swapped
+        if whole:     # the line was voiced again: every word must have passed the gate in the new take
+            hard = [x for x in nj.get("sound", []) if x[1] in fs_swap.HARD] + nj.get("ear_bad", []) + nj.get("heavy_bad", [])
+            if hard or nj.get("voice_bad"):
+                print(f"{L} STEP BACK  re-voiced line carries gate flags: {hard or nj.get('voice_bad')}"); step_back += 1
+        for k, (t, p_old, bad_old) in a.items():
+            _t, p_new, bad_new = b[k]
+            if bad_old and not bad_new:
+                print(f"{L} FIXED      «{t}»: {bad_old} -> clean ({' '.join(p_new)})")
+            elif bad_new and not bad_old:
+                print(f"{L} STEP BACK  «{t}»: clean -> {bad_new} ({' '.join(p_new)})"); step_back += 1
+            elif whole or fs_swap.bare(t) in swapped or not (p_old and p_new):
+                continue      # new audio for this word: judged by the rules above and the gate, not sound by sound
+            elif len(fs_swap._cons(p_new)) < len(fs_swap._cons(p_old)) or \
+                    (fs_swap._eaten(fs_swap._vows(p_old), fs_swap._vows(p_new), -1)
+                     and fs_swap._eaten(fs_swap._vows(p_old), fs_swap._vows(p_new), +1)):
+                # the SAME audio around a splice: a shorter or missing sound is an eaten word (T003 «بيه» b ii -> b i)
+                print(f"{L} STEP BACK  «{t}» lost a sound: «{' '.join(p_old)}» -> «{' '.join(p_new)}»"); step_back += 1
+        if med:
+            d = max((abs(fs_pace.off(r, med)) for t0, t1, r in fs_pace.runs(nw) if t1 - t0 >= fs_pace.MIN_RUN), default=0)
+            if d > fs_pace.TOL:
+                print(f"{L} STEP BACK  pace {d:+.0%} off the episode ({med:.1f} phones/s)"); step_back += 1
+        print(f"{L}: changed, judged")
+    print("NO STEP BACK" if not step_back else f"{step_back} STEP BACK(S): do not send")
+    return 1 if step_back else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], sys.argv[2]))
