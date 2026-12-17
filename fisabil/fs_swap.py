@@ -91,6 +91,9 @@ def main(base, code, line, names, K=6):
     # line in the same run): voicing K takes is the slow part, the splice per word takes seconds
     reuse = os.environ.get("FS_SWAP_REUSE") == "1" and os.path.isdir(donor) and \
         any(f.startswith(f"L{L:02d}.c") and f.endswith(".json") for f in os.listdir(donor))
+    ready = os.environ.get("FS_SWAP_DONOR")       # e.g. gpu_takes_d16/FS-P014/L01: a finished take (any line) whose
+    if ready:                                      # same word passed every check (moaz Dec 16: the first «مركب» came
+        reuse = True                               # from line 3's «المركب»); no voicing at all
     if not reuse:
         shutil.rmtree(donor, ignore_errors=True)
         env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"))
@@ -99,12 +102,16 @@ def main(base, code, line, names, K=6):
     else:
         print("reusing donor takes of this line:", donor)
     cands = []
-    for f in sorted(os.listdir(donor)):
+    if ready:
+        c = json.load(open(ready + ".json")); c["path"] = ready + ".wav"; c["sound"] = [x for x in c.get("sound", [])
+            if bare(x[0]) not in {bare(n) for n in names}] if c.get("swaps") else c.get("sound", [])
+        cands.append(c)
+    for f in (sorted(os.listdir(donor)) if not ready else []):
         if not (f.startswith(f"L{L:02d}.c") and f.endswith(".json")): continue
         c = json.load(open(os.path.join(donor, f))); c["path"] = os.path.join(donor, f[:-5] + ".wav")
         if os.path.exists(c["path"]): cands.append(c)
     best = os.path.join(donor, f"L{L:02d}.json")
-    if os.path.exists(best):
+    if not ready and os.path.exists(best):
         b = json.load(open(best)); b["path"] = os.path.join(donor, f"L{L:02d}.wav"); cands.append(b)
     nb = {bare(x) for x in names}
 
@@ -116,6 +123,11 @@ def main(base, code, line, names, K=6):
     cands.sort(key=word_bad)
     pick = cands[0]
     print("donor takes (word flags, distance to moaz, take score):", [word_bad(c) for c in cands])
+    if word_bad(pick)[0] and os.environ.get("FS_SWAP_FORCE") != "1":
+        # P014 L8 (Dec 17): all 8 donors still had the light ط -> a blind swap changes nothing for the better.
+        # Keep the take, say so; the caller tries a donor from another line (FS_SWAP_DONOR) or more takes.
+        print(f"NO CLEAN DONOR: every donor take still fails {names}; the take is left as it was")
+        raise SystemExit(3)
     oa, sr = sf.read(os.path.join(base, f"L{L:02d}.wav")); oj = json.load(open(os.path.join(base, f"L{L:02d}.json")))
     na, sr2 = sf.read(pick["path"]); assert sr == sr2
     i0, i1 = find(oj["words"], names); j0, j1 = find(pick["words"], names)
@@ -141,7 +153,12 @@ def main(base, code, line, names, K=6):
     d = (ne - ns) - (oe - os_); w = oj["words"]
     new = [list(x) for x in w[:i0]] + [[x[0], x[1] - ns + os_, x[2] - ns + os_] for x in pick["words"][j0:j1 + 1]] \
           + [[x[0], x[1] + d, x[2] + d] for x in w[i1 + 1:]]
-    oj["words"] = new; oj.setdefault("swaps", []).append({"words": names, "donor": pick["path"], "say": pick.get("say")})
+    oj["words"] = new; oj.setdefault("swaps", []).append({"words": names, "donor": pick["path"], "say": pick.get("say"),
+                                                          "donor_flags": word_bad(pick)[0]})
+    if not word_bad(pick)[0]:      # the swapped-in word passed every check: its old flags no longer describe the take
+        oj["sound"] = [x for x in oj.get("sound", []) if bare(x[0]) not in nb]
+        oj["ear_bad"] = [w for w in oj.get("ear_bad", []) if bare(w.split(" (")[0]) not in nb]
+        oj["heavy_bad"] = [w for w in oj.get("heavy_bad", []) if bare(w) not in nb]
     json.dump(oj, open(os.path.join(base, f"L{L:02d}.json"), "w"), ensure_ascii=False, indent=1)
     print(f"L{L}: {names} replaced ({os_:.2f}-{oe:.2f} s <- donor {ns:.2f}-{ne:.2f} s); rest of the take untouched")
 

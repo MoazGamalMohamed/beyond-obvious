@@ -18,7 +18,9 @@ if "--plan" in sys.argv:
 shard, nsh = int(os.environ.get("SWAP_SHARD", "0")), int(os.environ.get("SWAP_SHARDS", "1"))
 mine = set(groups[shard::nsh])
 if "--bases" in sys.argv:
-    print(" ".join(sorted({b for b, _ in mine}))); sys.exit(0)
+    dirs = {b for b, _ in mine} | {os.path.dirname(j["donor"]) for j in jobs
+                                    if j.get("donor") and (j["base"], int(j["line"])) in mine}
+    print(" ".join(sorted(dirs))); sys.exit(0)
 
 def commit(j, line):
     """SWAP_COMMIT=1 (GitHub): push each fixed line as soon as it is done, so progress is visible and nothing is lost
@@ -41,8 +43,10 @@ for j in jobs:
     cmd = [sys.executable, "-I", "fs_swap.py", j["base"], j["code"], str(j["line"]), j["words"], str(j.get("k", 6))]
     print("=== SWAP", j["code"], "L" + str(j["line"]), "[" + j["words"] + "] ===", flush=True)
     env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0"); seen.add(key)
+    if j.get("donor"):                     # a finished take (any line) with the same word clean, e.g. ".../L01"
+        env["FS_SWAP_DONOR"] = j["donor"]
     rc = subprocess.run(cmd, env=env).returncode
-    res.append(f'{j["code"]} L{j["line"]} [{j["words"]}] ' + ("OK" if rc == 0 else f"FAIL rc={rc}"))
+    res.append(f'{j["code"]} L{j["line"]} [{j["words"]}] ' + ("OK" if rc == 0 else "NO CLEAN DONOR (take kept)" if rc == 3 else f"FAIL rc={rc}"))
     print(res[-1], flush=True)
     commit(j, res[-1])
 
