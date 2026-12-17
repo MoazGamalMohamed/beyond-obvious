@@ -168,11 +168,11 @@ def shot(c, i, u, d, t):
     elif i == 1: C("قلت لسه الفتيل طويل", 0.0, px=98)
     elif i == 2: C("وانفجر في إيدك", 0.0, color=RED, px=110)
     elif i == 3: C("الفتيل ممكن يجري مرة واحدة", 0.0, color=YEL, px=86)
-    elif i == 4: C("البارود بيتحول غاز سخن جدا", 0.0, color=YEL, px=86)
+    elif i == 4: C("البارود بيتحول غاز سخن أوي", 0.0, color=YEL, px=86)
     elif i == 5: C("الغاز بيتمدد مرة واحدة… وبيفرقع", 0.0, color=RED, px=78)
     elif i == 6: step(c, u, 1); C("عمرك ما تمسكه وانت بتولعه", 0.3, color=GREEN, px=84)
     elif i == 7: step(c, u, 2); C("على الأرض… دراعك ممدود… وابعد", 0.3, color=GREEN, px=78)
-    elif i == 8: step(c, u, 3); C("ما فرقعش؟ استنى… واغرقه بالمية", 0.3, color=GREEN, px=80)
+    elif i == 8: step(c, u, 3); C("ما فرقعش؟ استنى… وغرقه بالمية", 0.3, color=GREEN, px=80)
     elif i == 9: C("العيال… مع كبير جنبهم", 0.0, color=CYAN, px=96)
 
 
