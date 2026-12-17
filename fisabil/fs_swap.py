@@ -20,6 +20,7 @@ import json, os, shutil, subprocess, sys
 import numpy as np, soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)   # so local imports (phonemes, fisabil_tts...) work when run with -I from any cwd
 
 
 def rms(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
