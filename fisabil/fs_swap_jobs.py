@@ -35,11 +35,19 @@ def commit(j, line):
     subprocess.run(["bash", "-c", sh])
 
 
+def ensure(d):
+    """bases outside the sparse checkout (gpu_takes_d16/<CODE>) vanish from the working tree whenever a commit()
+    rebases (git re-applies the sparse patterns): bring the committed version back before the next swap uses it"""
+    if d and not os.path.exists(os.path.join(d, "L00.json")):
+        subprocess.run(["bash", "-c", f'mkdir -p "{d}" && git archive HEAD "{d}" | tar -x'], check=False)
+
+
 res, seen = [], set()
 for j in jobs:
     key = (j["base"], int(j["line"]))
     if key not in mine:
         continue
+    ensure(j["base"]); ensure(os.path.dirname(j.get("donor", "")))
     cmd = [sys.executable, "-I", "fs_swap.py", j["base"], j["code"], str(j["line"]), j["words"], str(j.get("k", 6))]
     print("=== SWAP", j["code"], "L" + str(j["line"]), "[" + j["words"] + "] ===", flush=True)
     env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0", FS_SWAP_LINE_WORDS=",".join(
