@@ -42,7 +42,7 @@ SPEC = {
         "I": {"scene": "stand_look", "audio": "peak", "cam": (CX, 1120), "sky": "DAWN", "rays": True, "ground": 1380,
               "actor": {"pose": "stand", "x": 0.5, "y": 1350, "s": 0.6, "rim": "GOLD"}},
         "Z": {"scene": "endcard", "audio": "end", "motif": "spark",
-              "tease": "بكرة: أربع رجال وست راحوا جزيرة متجمدة، رجعت هي بس"},
+              "tease": "بكرة: أربع رجالة وست راحوا جزيرة متجمدة، رجعت هي بس"},
     },
 }
 if __name__ == "__main__":
