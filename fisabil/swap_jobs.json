@@ -1,30 +1,32 @@
 {
- "_comment": "moaz Dec 17 15:41Z (T003 v3): «كل اللي» kull with damma + kept apart (glottal onset), «رسمي» light ر. Gate rules added (MOAZ_VOWEL3 كل, SEP_PAIR, LIGHT_R) and proven to reject the v3 take. B71 L5 رسمي fails the same light-ر check (sweep).",
+ "_comment": "Dec 17 16:2xZ: cross-line donors for 3 words that found no clean donor at k12/k16 (same voice, same word passed every check in another finished take; no voicing). The other 10 stay flagged for moaz's ear.",
  "jobs": [
   {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 8,
-   "words": "كل,اللي",
-   "k": 12,
-   "speed": 0.9,
-   "why": "moaz 15:41Z: كُلّ damma, ل of كل must not run into اللي"
-  },
-  {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 8,
-   "words": "رسمي",
-   "k": 16,
-   "why": "moaz 15:41Z: ر light (v3 fatha F2 0.61)"
-  },
-  {
-   "code": "FS-B71",
-   "base": "gpu_takes_d16/FS-B71",
+   "code": "FS-A29",
+   "base": "gpu_takes_d16/FS-A29",
    "line": 5,
-   "words": "رسمي",
-   "k": 16,
-   "why": "sweep: light-ر check fails (0.69)"
+   "words": "طب",
+   "donor": "gpu_takes_d16/FS-A88/L03",
+   "k": 1,
+   "why": "ط heard light in every own take; A88 L3 «طب» line-initial, clean"
+  },
+  {
+   "code": "FS-A110",
+   "base": "gpu_takes_d16/FS-A110",
+   "line": 3,
+   "words": "ساعة",
+   "donor": "gpu_takes_d16/FS-A68/L04",
+   "k": 1,
+   "why": "س heard heavy in every own take; A68 L4 «نص ساعة» same left context, clean"
+  },
+  {
+   "code": "FS-A45",
+   "base": "gpu_takes_d16/FS-A45",
+   "line": 2,
+   "words": "ضغط",
+   "donor": "gpu_takes_d16/FS-B88/L01",
+   "k": 1,
+   "why": "ط heard light in every own take; B88 L1 «ضغط», clean"
   }
  ]
 }
