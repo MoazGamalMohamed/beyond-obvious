@@ -57,12 +57,26 @@ MOAZ_VOWEL2={"فراخ":("f",("i","I")),
              "فيها":("f",("i","I","ii")),"فيه":("f",("i","I","ii")),"وسط":("w",("i","I")),"خلص":("x",("i","I")),
              "بكرة":("b",("u","U")),"افتكرت":("k",("a","A","aa","AA"))}
 LIGHT_S={"رسمي","ورسمي","رسميا"}   # moaz Dec17: light seen, reject ص (S)
+# moaz Dec 17 15:41Z (T003): the ر of «رسمي» is LIGHT. A heavy ر backs the fatha after it (F2 0.6 x the voice's
+# plain /a/ in the rejected take; light ر + fatha in this voice: 0.9, e.g. «الكبرى»): the fatha must reach LIGHT_MIN
+LIGHT_R={"رسمي","ورسمي","رسميا"}
+LIGHT_MIN=float(os.environ.get("FS_LIGHT_MIN","0.78"))   # heavy ر fathas measured 0.60-0.76 (رسمي T003 v3 0.61, راجل, مرة, اتعرضوا)
+# moaz Dec 17 15:41Z: «كل اللي» = kull | illi, the ل of كل must not run into اللي. A real break (glottal onset or
+# short silence) shows as an energy dip at the word boundary: min 10 ms RMS / the line's median speech RMS
+SEP_PAIR={("كل","اللي"),("كل","إللي")}
+SEP_MAX=float(os.environ.get("FS_SEP_MAX","0.30"))
+def sep_dip(p,wv,k,win=0.06):
+    a,sr=sf.read(p); a=a.mean(1) if a.ndim>1 else a
+    h=int(0.01*sr); fr=np.sqrt(np.convolve(a**2,np.ones(h)/h,"same")); sp=np.median(fr[fr>0.02*fr.max()])
+    b=(wv[k][2]+wv[k+1][1])/2; seg=fr[max(0,int((b-win)*sr)):int((b+win)*sr)]
+    return float(seg.min()/sp) if len(seg) else 1.0
 MOAZ_VOWEL3={"عاصفة":("S",("i","I","ii","II")),"صحيت":("H",("y","j","J")),"افتكرت":("r",("i","I")),
              "مركب":("k",("i","I")),"هاريسون":("s",("u","U")),"تفوتش":("f",("a","A","ae")),"مد":("m",("a","A","ae")),
-             "تلتمية":("t",("u","U","uu","UU","o","O"))}   # moaz Dec 17 07:05Z: «تلتمية» damma on ت (tult-, never tilt/talt)
+             "تلتمية":("t",("u","U","uu","UU","o","O")),
+             "كل":("k",("u","U","uu","UU","o","O"))}   # moaz Dec 17 15:41Z: «كل» = kull, DAMMA on ك (replaces his 00:19Z kasra note)   # moaz Dec 17 07:05Z: «تلتمية» damma on ت (tult-, never tilt/talt)
 SUKUN_AFTER={"وقعت":("q","Q","<","'","?"),"ووقعت":("q","Q","<","'","?")}   # moaz Dec 17 07:05Z: «وقعت» ق with sukun (wiqʕit / wiʔʕit): no vowel after it
 PH_VOWELS={"a","A","aa","AA","ae","i","I","ii","II","u","U","uu","UU","e","ee","o","O","oo"}   # moaz Dec 16 15:33Z: mar-kib (kasra on ك), Harisun (short damma), mat-faw-witsh   # moaz Dec 15 02:19Z
-EXACT_VOWEL={"مد","خلص","فيه","فيها","وسط"}   # whole word only: «بيخلص» (yikhlas) and «تلافيه» are other words   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
+EXACT_VOWEL={"مد","خلص","فيه","فيها","وسط","كل"}   # whole word only: «بيخلص» (yikhlas) and «تلافيه» are other words   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
@@ -249,6 +263,22 @@ for i in idx:
             # moaz Dec 17 (T003): رسمي is a LIGHT seen; the ر must not pull it to ص (reject phone S)
             if FT.bare(bt) in LIGHT_S and j<len(_per) and "S" in _per[j]:
                 r["bad"]=list(r["bad"])+[bt]; print("   emphatic ص in light-س word:",bt," ".join(_per[j]),flush=True)
+        for k2 in range(len(wv)-1):
+            if (FT.bare(wv[k2][0]).strip("؟!.،…"),FT.bare(wv[k2+1][0]).strip("؟!.،…")) in SEP_PAIR:
+                _d=sep_dip(p,wv,k2)
+                if _d>SEP_MAX:
+                    r["bad"]=list(r["bad"])+[FT.bare(wv[k2+1][0])]; print(f"   no break between {wv[k2][0]} and {wv[k2+1][0]} (dip {_d:.2f} > {SEP_MAX})",flush=True)
+        if any(FT.bare(t).strip("؟!.،…") in LIGHT_R for t in toks):
+            try:
+                import eg_emph as _E
+                _fv=_E.vowel_f2(p,tg,who=="E"); _ref=_E.VOICE_REF["Mariam" if who=="E" else "Mohammed"]
+                for j,t in enumerate(toks):
+                    if FT.bare(t).strip("؟!.،…") not in LIGHT_R: continue
+                    _fs=[f for wi,cls,hc,f,nb in _fv if wi==j and cls=="A" and f]
+                    if not _fs or _fs[0]/_ref<LIGHT_MIN:
+                        r["bad"]=list(r["bad"])+[FT.bare(t).strip("؟!.،…")]
+                        print("   light ر said heavy:",t,(round(_fs[0]/_ref,2) if _fs else "no fatha"),"<",LIGHT_MIN,flush=True)
+            except Exception as e: print("light_r:",e,flush=True)
         same=[]
         if TREF and str(i) in TREF:          # the critical listener: every word against moaz's recording of this line
             tw=TWIN.compare(TREF[str(i)]["clip"],TREF[str(i)]["words"],p)
@@ -277,7 +307,7 @@ for i in idx:
         if SWAPW:
             _ok={(fs_ear.norm(x.rsplit(":",1)[0]),x.rsplit(":",1)[1]) for x in os.environ.get("FS_SWAP_SOFT_OK","").split("|") if ":" in x}
             _fl={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl if f[2] in HARD or (fs_ear.norm(f[1]),f[2]) not in _ok}|{fs_ear.norm(w) for w,_ in heavy_bad}
-            _sw=[j for j,t in enumerate(toks) if FT.bare(t) in SWAPW]
+            _sw=[j for j,t in enumerate(toks) if fs_ear.norm(FT.bare(t).strip("؟!.،…")) in {fs_ear.norm(x) for x in SWAPW}]   # ctx spellings (إِللِّي) still match the named word
             if _sw and not voice_bad and not any(fs_ear.norm(toks[j]) in _fl or fs_ear.norm(tg[j]) in _fl for j in _sw):
                 nclean+=1
                 if nclean>=int(os.environ.get("FS_SWAP_MIN_CLEAN","1")):

@@ -135,9 +135,11 @@ def ctx_spell(text):
         return m.group(1) + "وَلَا"
     # moaz Dec 16 20:39Z: «شوية هوا» = shuwayyit hawa (construct: the taa is heard); «شوية شوية» stays shuwayya
     text = re.sub(r"(?<![\u0621-\u064A])شوية(?=\s+(?!شوية)[\u0621-\u064A])", "شُوَيِّت", text)
-    # moaz Dec 17 (T003): «على بعد X» = distance, buʕd (damma on ب), not baʕd (after); «من كل اللي» = kil (kasra on ك)
+    # moaz Dec 17 (T003): «على بعد X» = distance, buʕd (damma on ب), not baʕd (after)
     text = re.sub(r"على\s+بعد(?=\s+[\u0621-\u064A])", "على بُعْد", text)
-    text = re.sub(r"من\s+كل\s+اللي", "من كِل اللي", text)
+    # moaz Dec 17 15:41Z (T003, replaces his 00:19Z kasra note): «كل اللي» = kull (DAMMA on ك) and the ل of كل
+    # must not run into اللي (kul-lilli): fed with a glottal onset «إِللِّي» so the two words stay apart
+    text = re.sub(r"(?<![\u0621-\u064A])كل\s+اللي(?![\u0621-\u064A])", "كُلّ إِللِّي", text)
     return re.sub(r"(^|(?<=\s))()ولا(?=\s)", _wala, text)
 
 

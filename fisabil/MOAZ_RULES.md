@@ -43,7 +43,7 @@ Reference: moaz's own reading (Dec 16 recording, 743 lines) is the per-word yard
 | على بعد (X) | distance = بُعْد (damma on ب), not بَعْد (after). «بعد تلات أيام» still = after | fisabil_tts.ctx_spell |
 | ورجع | رِجِع: kasra, NO shadda on ج | LEX (already رِجِع) + story now runs the gate |
 | وقعت | وِقْعِت: NO doubled ق | LEX |
-| من كل اللي | كِل: kasra on ك (not kull). Only the phrase «من كل اللي» | fisabil_tts.ctx_spell |
+| من كل اللي | ~~كِل kasra~~ REPLACED Dec 17 15:41Z: see the table below | fisabil_tts.ctx_spell |
 | (ال/لل)قنبلتين | kasra on ب: قُنْبِلْتِين (ق stays heavy) | LEX |
 | رسمي | LIGHT seen — the ر must not pull it to ص | LEX رَسْمِي + gate LIGHT_S (reject phone S) |
 
@@ -69,3 +69,12 @@ Also: the Physics of Danger outro is ONE approved take (fisabil/reuse/<md5>), re
 | (after عاش) | no odd transition | the old كل splice left a blip + overlap at the start of T003 L8 → whole «من كل اللي» from one take |
 Proof (local listener, Dec 17): the new checks reject every old وقعت take (T003 L2/L6, P026, P037, U04, P021, P022, T001 L0/L3) and T003 L9 تلتمية; they pass T004 L0 «tultumiyya».
 | الأكسجين / النيتروجين | same as الهيدروجين: loanword ج = English dʒ (general rule, Dec 17) | eg_lexicon DJ_LOAN + ALTS «…سِدْجِين»; gate requires dʒ |
+
+## Dec 17 15:41Z (T003 v3 → v4)
+| Word | His ruling | Rule (general) | Gate proof |
+|---|---|---|---|
+| كل | kull: DAMMA on ك (replaces the kasra note) | LEX كُلّ; ctx_spell no longer writes كِل | MOAZ_VOWEL3 «كل» k→u (whole word): v3 «k i l» REJECTED; A04/A102/A103/A114 «k u ll» pass |
+| كل اللي | the ل of كل must not run into اللي (kul-lilli) | ctx_spell feeds «كُلّ إِللِّي» (glottal onset keeps them apart) | SEP_PAIR: energy dip at the boundary ≤ 0.30 of speech level; v3 = 1.31 (no break) REJECTED |
+| رسمي | ر LIGHT, not heavy | LIGHT_R: the fatha after ر must keep its brightness | F2 of that fatha ≥ 0.78 × the voice's plain /a/ (heavy ر measured 0.60-0.76: T003 v3 رسمي 0.61, راجل, مرة; light ر in «الكبرى» 0.90). v3 REJECTED (0.61), B71 L5 rejected (0.69), A73 L5 passes (0.80) |
+Root cause (رسمي): the phone listener has one symbol for ر and cannot hear heavy vs light; the old guard only
+caught a ص. Heaviness is now measured on the vowel (same method as the heavy-letter check, eg_emph).

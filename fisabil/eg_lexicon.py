@@ -60,7 +60,7 @@ LEX = {
     "دلوقتي": ("دِلْوَقْتِي", "now", "calima"), "على": ("عَلَى", "on", "calima"), "طول": ("طُول", "right away", "calima"),
     "يلا": ("يَلَّا", "let's go", "calima"), "بسرعة": ("بِسُرْعَة", "quickly", "calima"),
     "هنحس": ("هَنْحِسّ", "we will feel", "calima"), "بحاجة": ("بِحَاجَة", "anything (with a thing)", "calima"),
-    "الدنيا": ("الدُّنْيَا", "the world", "calima"), "مش": ("مِش", "not", "calima"), "بعد": ("بَعْد", "after", "calima"), "بُعْد": ("بُعْد", "distance, على بعد (moaz Dec17)", "moaz"), "كِل": ("كِل", "every/all, kasra on ك (moaz Dec17 T003)", "moaz"), "رسمي": ("رَسْمِي", "official, LIGHT seen not sad (moaz Dec17)", "moaz"),
+    "الدنيا": ("الدُّنْيَا", "the world", "calima"), "مش": ("مِش", "not", "calima"), "بعد": ("بَعْد", "after", "calima"), "بُعْد": ("بُعْد", "distance, على بعد (moaz Dec17)", "moaz"), "إِللِّي": ("إِللِّي", "illi after كل, glottal onset: kull | illi, never kul-lilli (moaz Dec17 15:41Z)", "moaz"), "رسمي": ("رَسْمِي", "official, LIGHT seen not sad (moaz Dec17)", "moaz"),
     "دقايق": ("دَقَايِق", "minutes", "calima"), "غير": ("غِير", "except", "calima"), "فين": ("فِين", "where", "calima"),
     "عشان": ("عَشَان", "because", "calima"), "لسه": ("لِسَّه", "still", "calima"), "في": ("فِي", "in", "calima"),
     "مدارها": ("مَدَارْهَا", "its orbit", "calima"), "تسيب": ("تِسِيب", "leaves", "calima"), "بعيد": ("بِعِيد", "far", "calima"),
