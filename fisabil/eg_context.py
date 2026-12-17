@@ -190,7 +190,8 @@ def construct_set(text):
 def undecided(text):
     """pairs a writer must decide (fs_make check fails on them)."""
     return [(h, n) for i, h, n in pairs(text)
-            if (h, n) not in CONSTRUCT and (h, n) not in PLAIN and n not in FUNC and h not in NUMBERS]
+            if (h, n) not in CONSTRUCT and (h, n) not in PLAIN and n not in FUNC and h not in NUMBERS
+            and not _HUND.match(h)]          # hundreds are decided by _hundred_head (-miyya before a number, -mīt before a noun)
 
 
 def as_construct(diac):
