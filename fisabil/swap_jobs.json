@@ -1,237 +1,138 @@
 {
- "_comment": "Dec 17 21:1xZ: moaz T003 v5 notes first (L6 منه بالظبط, L9 ومشي), T005 L0 new hook, then retries + the new family-rule finds. Splicer refuses slivers/pauses after اللي at joins. | 21:4xZ re-pushed after the voicer fix (run 50156017095 crashed: _ts overwritten).",
- "shards": 21,
+ "_comment": "Dec 17 21:4xZ: whole-line re-voices for the marked verbs the word swap could not place (P015 first: Dec 18 PoD), T005 L9 غرقت, T004 L7, T006 L0 retry; A89/A87 re-queued after cancelling the old run with the stale T005 hook text.",
+ "shards": 12,
  "jobs": [
   {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 6,
-   "words": "منه,بالظبط",
-   "k": 12,
+   "code": "FS-P015",
+   "base": "gpu_takes_d16/FS-P015",
+   "line": 2,
+   "words": "*",
+   "k": 16,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 20:48Z «منه بالظبط needs to be clear»: ب of «بالظبط» must be heard"
-  },
-  {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 9,
-   "words": "ومشي",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz 20:48Z «ومشي» kasra on م (was fed bare: wa-masha)"
-  },
-  {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
-   "line": 0,
-   "words": "ومشي",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "same family as T003 L9 (heard w i m $ ii)"
+   "why": "Dec 18 PoD 7 AM CST: «بيغرّق» word swap failed twice (pace +19%, shadda not heard) -> whole line"
   },
   {
    "code": "FS-T005",
    "base": "gpu_takes_d16/FS-T005",
-   "line": 0,
+   "line": 9,
    "words": "*",
    "k": 16,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "hook made true to scale: مِيَّات الناس في مدينة واحدة"
+   "why": "moaz 17:52Z «غرقت» shadda on ر; word swap failed at the join -> whole line (موجة fatha rule must hold)"
   },
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 7,
+   "words": "*",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "marked verb «يرجّع» was voiced bare; word swap refused by neighbour vowels -> whole line"
+  },
+  {
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
    "line": 5,
    "words": "*",
-   "k": 16,
+   "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "retry: NO CLEAN DONOR at k12"
+   "why": "marked verb «بتسخّن» voiced bare -> whole line"
   },
   {
-   "code": "FS-P019",
-   "base": "gpu_takes_d16/FS-P019",
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
+   "line": 9,
+   "words": "*",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "marked verb «بطّل» voiced bare -> whole line"
+  },
+  {
+   "code": "FS-P029",
+   "base": "gpu_takes_d16/FS-P029",
    "line": 3,
    "words": "*",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "word splice of «بتوصّل» doubled a sound at the join twice: whole line"
+   "why": "marked verb «بيبرّد» voiced bare -> whole line"
   },
   {
-   "code": "FS-A49",
-   "base": "gpu_takes_d16/FS-A49",
+   "code": "FS-B64",
+   "base": "gpu_takes_d16/FS-B64",
    "line": 2,
-   "words": "وربعمية",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "old-code run cancelled"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017",
-   "line": 0,
-   "words": "ريحة",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "old-code run cancelled"
-  },
-  {
-   "code": "FS-P025",
-   "base": "gpu_takes_d16/FS-P025",
-   "line": 1,
-   "words": "ريحة",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "old-code run cancelled"
-  },
-  {
-   "code": "FS-T009",
-   "base": "gpu_takes_d16/FS-T009",
-   "line": 9,
    "words": "*",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "old-code run cancelled"
+   "why": "marked verb «بتطيّر» voiced bare -> whole line"
   },
   {
-   "code": "FS-U15",
-   "base": "gpu_takes_d16/FS-U15",
-   "line": 0,
-   "words": "ريحة",
+   "code": "FS-B70",
+   "base": "gpu_takes_d16/FS-B70",
+   "line": 1,
+   "words": "*",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "old-code run cancelled"
+   "why": "marked verb «بتسخّن» voiced bare -> whole line"
   },
   {
-   "code": "FS-A42",
-   "base": "gpu_takes_d16/FS-A42",
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 7,
+   "words": "*",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "«الجزاير» light ج: no clean donor twice as a word swap -> whole line"
+  },
+  {
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
    "line": 0,
-   "words": "حاجة",
+   "words": "*",
    "k": 16,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "retry"
-  },
-  {
-   "code": "FS-T009",
-   "base": "gpu_takes_d16/FS-T009",
-   "line": 6,
-   "words": "عضمة",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "retry"
+   "why": "و after the hundreds: no clean donor at k8 -> k16"
   },
   {
    "code": "FS-A89",
    "base": "gpu_takes_d16/FS-A89",
-   "line": 2,
+   "line": 1,
    "words": "خمسمية",
-   "k": 16,
+   "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "retry"
+   "why": "re-queued (old run cancelled: it carried the stale T005 L0 text)"
   },
   {
-   "code": "FS-A110",
-   "base": "gpu_takes_d16/FS-A110",
+   "code": "FS-A87",
+   "base": "gpu_takes_d16/FS-A87",
    "line": 0,
-   "words": "*",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "retry"
-  },
-  {
-   "code": "FS-P031",
-   "base": "gpu_takes_d16/FS-P031",
-   "line": 5,
-   "words": "بسرعة",
+   "words": "ضلمة",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "retry on the new splicer"
-  },
-  {
-   "code": "FS-B94",
-   "base": "gpu_takes_d16/FS-B94",
-   "line": 5,
-   "words": "بقيت",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "CiCi verb family: kasra after ب"
-  },
-  {
-   "code": "FS-B35",
-   "base": "gpu_takes_d16/FS-B35",
-   "line": 0,
-   "words": "ونسيت",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "CiCi verb family: kasra after ن"
-  },
-  {
-   "code": "FS-A101",
-   "base": "gpu_takes_d16/FS-A101",
-   "line": 4,
-   "words": "بالظبط",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "ب of «بالظبط» not heard"
-  },
-  {
-   "code": "FS-B80",
-   "base": "gpu_takes_d16/FS-B80",
-   "line": 4,
-   "words": "بالظبط",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "ب of «بالظبط» not heard"
-  },
-  {
-   "code": "FS-U18",
-   "base": "gpu_takes_d16/FS-U18",
-   "line": 0,
-   "words": "بالظبط",
-   "k": 12,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "ب of «بالظبط» not heard"
+   "why": "re-queued (old run cancelled)"
   }
  ]
 }
