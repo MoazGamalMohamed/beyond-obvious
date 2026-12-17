@@ -3,13 +3,7 @@
  "path": "/tmp/takes/FS-A65/L03.c2.wav",
  "score": 1,
  "ear_bad": [],
- "sound": [
-  [
-   "يِمُوت",
-   "vowel_rare",
-   "i heard i-long: 3% of his 741"
-  ]
- ],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -26,7 +20,7 @@
   "E": "وده كفايه يموت كل الديناصرات",
   "C": "ودا كفاية يموت كل الديناصورات"
  },
- "phones": "w ii * aa k i f aa y a < ii m u d k u ll i dd ii n A S U r aa t",
+ "phones": "w i * aa k i f a y < i m a ww i d u k u ll a dd i n A S U r aa t",
  "ipa": "w i d e k i s æ j e j i m u t k u l l i d i n a s u r a t",
  "words": [
   [
@@ -41,18 +35,18 @@
   ],
   [
    "يموّت",
-   0.68,
-   0.96
+   0.66,
+   1.06
   ],
   [
    "كل",
-   0.96,
-   1.18
+   1.0750000000000002,
+   1.295
   ],
   [
    "الديناصورات؟",
-   1.18,
-   1.86
+   1.295,
+   1.975
   ]
  ],
  "say": "وِدَه كِفَايَة يِمُوت كُلّ الدِّينَاصُورَات؟",
@@ -65,5 +59,15 @@
   9,
   1
  ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "يموّت"
+   ],
+   "donor": "/tmp/fs_swap/FS-A65_L03/L03.wav",
+   "say": "وِدَه كِفَايَة يْمَوِّت كُلّ الديناصورات؟",
+   "donor_flags": 0
+  }
+ ]
 }
