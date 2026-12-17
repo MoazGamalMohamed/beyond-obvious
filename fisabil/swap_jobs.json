@@ -1,7 +1,27 @@
 {
- "_comment": "Dec 17 19:0xZ: one swap run on the final checker (cuts compared only next to the splice): P015 (Dec 18 PoD) first, then T004/T005 samples, the 11 marked verbs, A87/A89/A60/T006. + T005 L0 whole line with 16 takes (8 gave no clean take at pace).",
- "shards": 21,
+ "_comment": "Dec 17 19:2xZ: T003 L8/L7 hedge (first copy on a slow runner since 17:53Z) + P015, T005 L0 (16 takes), T004/T005, marked verbs, A87/A89/A60/T006 on the final checker.",
+ "shards": 24,
  "jobs": [
+  {
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 8,
+   "words": "من,كل,اللي",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true
+  },
+  {
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 7,
+   "words": "ومرة,تانية,عاش",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true
+  },
   {
    "code": "FS-P015",
    "base": "gpu_takes_d16/FS-P015",
