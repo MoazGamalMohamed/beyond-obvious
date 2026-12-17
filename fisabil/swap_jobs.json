@@ -1,61 +1,248 @@
 {
- "_comment": "Dec 17 23:2xZ: moaz's P015 notes (Dec 18 7 AM CST): نط, بيغرق light ر, انت final ت, مد fatha, جركن dʒ. Rules proven on the take he heard (all 5 rejected).",
- "shards": 5,
+ "_comment": "Dec 17 23:2xZ: T003 L9 / T004 L0 retried with joins in pauses, then the sweep of moaz's P015 family rules over every voiced line not yet posted (final ت before a pause, غرق light ر, مَدّ, جركن).",
+ "shards": 22,
  "jobs": [
   {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 9,
+   "words": "راجل,تاه,تسع,أيام,في,الصحرا,ومشي,تلتمية,كيلو,غلط",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "T003 airs Dec 18 12:30 PM CST: «ومشي» one-word swap failed at tight joins 3x (الصحرا|ومشي|تلتمية) -> swap the clause after «وبكرة،» so both joins sit in pauses"
+  },
+  {
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 0,
+   "words": "ومشي,في,الاتجاه,الغلط,تلتمية,كيلو",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "T004 Dec 19: «ومشي في» failed at the joins -> clause between the two pauses («أيام،» … «كيلو…»)"
+  },
+  {
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 9,
+   "words": "الموت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 5,
+   "words": "تغرق",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "light ر in the غرق family (moaz Dec 17 23:00Z «بيغرق has light raa»): fatha 0.66"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 0,
+   "words": "الريموت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
    "line": 1,
-   "words": "*",
-   "k": 16,
+   "words": "حصلت",
+   "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 23:00Z «نط instead of انط»: script now «نُطّ وراه» -> whole line (short)"
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
   },
   {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 5,
+   "words": "موجات",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-P027",
+   "base": "gpu_takes_d16/FS-P027",
+   "line": 9,
+   "words": "ساكت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-P040",
+   "base": "gpu_takes_d16/FS-P040",
    "line": 2,
-   "words": "*",
-   "k": 16,
+   "words": "كملت",
+   "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 23:00Z «بيغرق has light raa»: «بيغرّق» fatha after ر measured 0.67 < 0.78 (heavy) -> whole line, light-ر gate"
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
   },
   {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
-   "line": 3,
-   "words": "*",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz 23:00Z: «بيغرق» light ر (no fatha heard) + «انت» final ت not heard («ʔ i n») -> whole line"
-  },
-  {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
+   "code": "FS-P046",
+   "base": "gpu_takes_d16/FS-P046",
    "line": 7,
    "words": "مد,له",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 23:00Z (and Dec 16): «مَدّ» fatha on م; voice said «medd» (vowel heard E)"
+   "why": "«مَدّ» open fatha (moaz Dec 16 + Dec 17): heard E"
   },
   {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
+   "code": "FS-P046",
+   "base": "gpu_takes_d16/FS-P046",
    "line": 8,
    "words": "جركن",
    "k": 12,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 23:00Z «جركن عطش الجيم»: English-style dʒ (loanword family, like الهيدروجين); voice said g"
+   "why": "«جركن» English-style dʒ (moaz Dec 17 23:00Z): heard g"
+  },
+  {
+   "code": "FS-P050",
+   "base": "gpu_takes_d16/FS-P050",
+   "line": 8,
+   "words": "لتحت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 0,
+   "words": "عاشت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_d16/FS-T014",
+   "line": 3,
+   "words": "وغرّقه",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "light ر in the غرق family (moaz Dec 17 23:00Z «بيغرق has light raa»): fatha 0.63"
+  },
+  {
+   "code": "FS-A39",
+   "base": "gpu_takes_d16/FS-A39",
+   "line": 3,
+   "words": "بيغرق",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "light ر in the غرق family (moaz Dec 17 23:00Z «بيغرق has light raa»): no fatha heard"
+  },
+  {
+   "code": "FS-A41",
+   "base": "gpu_takes_d16/FS-A41",
+   "line": 0,
+   "words": "هغرق",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "light ر in the غرق family (moaz Dec 17 23:00Z «بيغرق has light raa»): no fatha heard"
+  },
+  {
+   "code": "FS-A53",
+   "base": "gpu_takes_d16/FS-A53",
+   "line": 5,
+   "words": "الوقت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-B40",
+   "base": "gpu_takes_d16/FS-B40",
+   "line": 2,
+   "words": "التلت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-B45",
+   "base": "gpu_takes_d16/FS-B45",
+   "line": 0,
+   "words": "مرات",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-B77",
+   "base": "gpu_takes_d16/FS-B77",
+   "line": 5,
+   "words": "كسبت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-B103",
+   "base": "gpu_takes_d16/FS-B103",
+   "line": 4,
+   "words": "وقت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
+  },
+  {
+   "code": "FS-B110",
+   "base": "gpu_takes_d16/FS-B110",
+   "line": 1,
+   "words": "الزيت",
+   "k": 12,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "final ت before a pause not heard (moaz Dec 17 23:00Z «انت» rule, family)"
   }
  ]
 }
