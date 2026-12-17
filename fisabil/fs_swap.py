@@ -84,7 +84,9 @@ def join_check(path, po, pn, os_, oe, ns, ne, m=0.12):
 _SOUND = []
 
 
-_EMPH = {"T": "t", "S": "s", "D": "d", "Z": "z"}
+# the listener's own confusions on UNCHANGED audio (T005 L9: the same «متر» heard «m i ^ r» before the splice and
+# «m i t a r» after it; «ستراسبورج» s/S): one class each. What a splice can really do is ADD or DROP a sound.
+_EMPH = {"T": "t", "^": "t", "S": "s", "D": "d", "*": "d", "Z": "z", "j": "g"}
 
 
 def _cons(per):
@@ -140,9 +142,13 @@ def words_check(before, after, donor, text, i0, i1):
     exp = sum((g("b", x) if (x < i0 or x > i1) else g("d", x) for x in range(lo, hi + 1)), [])
     got = sum((g("a", x) for x in range(lo, hi + 1)), [])
     ce, cg = _cons(exp), _cons(got)
-    # equal, or ONE extra consonant (the donor's split gave the swapped word's last sound to its next word: T005
-    # «ستراسبورج» g); a consonant that went MISSING is never the listener's split -> refused (moaz's «مسكت» lost t)
-    if not (cg == ce or (len(cg) == len(ce) + 1 and any(cg[:x] + cg[x + 1:] == ce for x in range(len(cg))))):
+    # equal, or ONE extra consonant that a word split moved across a word edge (T005 «ستراسبورج»: the donor's split
+    # gave its final g to the next word); any other extra consonant is a doubled sound or a trace of the old word
+    # (T005 L9 «m uu g a r a», «m i t a r t a r»), and a MISSING one is never the split -> refused (moaz's «مسكت»)
+    end_c = lambda p, i: (_cons(p) or [None])[i]
+    spill = {end_c(g("d", i1 + 1), 0), end_c(g("d", i0 - 1) if i0 else [], -1), end_c(g("b", i1), -1), end_c(g("b", i0), 0)}
+    if not (cg == ce or (len(cg) == len(ce) + 1
+                         and any(cg[:x] + cg[x + 1:] == ce and cg[x] in spill for x in range(len(cg))))):
         probs.append(f"consonants around the swap: expected «{' '.join(ce)}», heard «{' '.join(cg)}»")
     for k, edge in ((i0 - 1, -1), (i1 + 1, +1)):
         if 0 <= k < n and g("b", k) and _eaten(_vows(g("b", k)), _vows(g("a", k)), edge):
