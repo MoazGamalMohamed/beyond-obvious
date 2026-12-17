@@ -317,18 +317,25 @@ def geem_flags(words, ipa):
     if not gw: return []
     # moaz Dec 17 (P014): loanwords in eg_lexicon.DJ_LOAN («نيجيريا», «الهيدروجين») keep the English-style [dʒ]:
     # there dʒ is REQUIRED, and a plain [g] is the error. Every other ج stays the light Egyptian [g].
+    # DJ_SOFT («جركن», moaz Dec 17 23:36Z "fine... try your best to make like G"): dʒ or g, neither flagged.
     try:
         from eg_lexicon import DJ_LOAN
     except Exception:
         DJ_LOAN = set()
-    dj = [w for w in gw if HARAKAT.sub("", w).replace("ّ", "") in DJ_LOAN]
-    nat = [w for w in gw if w not in dj]
+    try:
+        from eg_lexicon import DJ_SOFT
+    except Exception:
+        DJ_SOFT = set()
+    key = lambda w: HARAKAT.sub("", w).replace("ّ", "")
+    dj = [w for w in gw if key(w) in DJ_LOAN]
+    soft = [w for w in gw if key(w) in DJ_SOFT]
+    nat = [w for w in gw if w not in dj and w not in soft]
     t = ipa.split(); res = []
     ndj = sum(1 for x in t if x.strip("ː") in ("ʒ", "dʒ"))
     if dj and ndj < len(dj):
         res += [(w, "geem", "English-style [dʒ] not heard (like «نيجيريا», moaz Dec 17)") for w in dj]
     out = []
-    if nat and ndj > len(dj):
+    if nat and ndj > len(dj) + len(soft):
         out.append("thirsty geem [ʒ/dʒ] heard")
     dbl = any(a.strip("ː") == "ɡ" and b.strip("ː") == "ɡ" for a, b in zip(t, t[1:])) or "ɡː" in t
     if nat and dbl and not any("جّ" in w for w in nat): out.append("doubled geem [ɡɡ] heard")

@@ -1160,8 +1160,8 @@ LEX.update({k: v for k, v in {
 # moaz Dec 17 23:00Z P015 L1: «نط instead of انط»: the imperative is written «نُطّ» in the script (plain «نط» = نَطّ, past/noun)
 LEX.update({k: v for k, v in {"نُطّ": ("نُطّ", "imperative jump! (moaz Dec 17 23:00Z: نط not انط)", "moaz")}.items() if k not in LEX})
 
-# Dec 17 23:4xZ P015: the voice said «مَدّ» as «medd» and «جركن» with a hard g in 12/12 takes each -> reworded
-# (moaz's card): «ناوله عصاية» (hand him a stick), «جالون فاضي» (an empty jug, Egyptian g)
+# Dec 17 23:4xZ P015: the voice said «مَدّ» as «medd» in 12/12 takes -> reworded (moaz's card 23:36Z): «ناوله عصاية»
+# (hand him a stick). «جالون» was the jerrycan reword; moaz then kept «جركن» (see DJ_SOFT below)
 LEX.update({k: v for k, v in {"ناوله": ("نَاوِلُه", "imperative: hand him", "author"), "جالون": ("جَالُون", "jug, Egyptian g", "author")}.items() if k not in LEX})
 
 AMBIG = {"غرقت", "تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
@@ -1204,10 +1204,12 @@ for _w in [w for w in LEX if w.replace("ال", "", 1).lstrip("وبل") in ("أك
     DJ_LOAN.add(_w)
     ALTS.setdefault(_w, [])
     ALTS[_w] = [x for x in (LEX[_w][0].replace("جِين", "دْجِين"), _w.replace("جين", "دجين")) if x not in ALTS[_w]] + ALTS[_w]
-# moaz Dec 17 23:00Z (P015 L8) «جركن عطش الجيم»: the jerrycan is a loanword like hydrogen -> English-style [dʒ]
-# («djerkin»), never the Egyptian g the voice said (ipa «ɡ ɛ r k ə n»). Same family/mechanism as DJ_LOAN above.
+# moaz Dec 17 23:00Z (P015 L8) «جركن عطش الجيم», then 23:36Z: «جركن is fine, no need to repeat that, just try your
+# best to make like G». So the jerrycan family is DJ_SOFT: [dʒ] preferred (the dʒ spellings are tried when the word
+# keeps failing), the plain g he heard in P015 is accepted; neither is flagged. The voice gave g in 12/12 takes.
+DJ_SOFT = set()
 for _w in ("جركن", "الجركن", "والجركن", "بالجركن", "جراكن", "الجراكن", "جركنات"):
-    DJ_LOAN.add(_w)
+    DJ_SOFT.add(_w)
     if _w in LEX:
         ALTS.setdefault(_w, [])
         ALTS[_w] = [x for x in (LEX[_w][0].replace("جِ", "دْجِ", 1), _w.replace("ج", "دج", 1)) if x not in ALTS[_w]] + ALTS[_w]
