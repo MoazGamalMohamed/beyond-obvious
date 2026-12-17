@@ -3,7 +3,13 @@
  "path": "/tmp/takes/FS-A29_r/L05.c1.wav",
  "score": 5,
  "ear_bad": [],
- "sound": [],
+ "sound": [
+  [
+   "طَب",
+   "heavy_light",
+   "ط heard light [t]"
+  ]
+ ],
  "pauses": [],
  "voice_bad": [],
  "same": [
@@ -30,32 +36,32 @@
   [
    "طب",
    0.0,
-   0.24
+   0.14
   ],
   [
    "نصيبي",
-   0.22500000000000003,
-   0.585
+   0.14,
+   0.5
   ],
   [
    "فين؟",
-   0.585,
-   0.9850000000000001
+   0.5,
+   0.9
   ],
   [
    "أنا",
-   1.085,
-   1.365
+   1.0,
+   1.28
   ],
   [
    "عايزاه",
-   1.365,
-   1.685
+   1.28,
+   1.6
   ],
   [
    "النهارده!",
-   1.685,
-   2.085
+   1.6,
+   2.0
   ]
  ],
  "say": "طب نَصِيبِي فِين؟ أَنَا عَايْزَاه النَّهَارْدَه!",
@@ -72,14 +78,14 @@
   11
  ],
  "model": "/tmp/m/mergedM3",
- "swaps": [
+ "f2_cleared": [
   {
-   "words": [
-    "طب"
+   "word": "طب",
+   "kinds": [
+    "heavy_light"
    ],
-   "donor": "gpu_takes_d16/FS-A88/L03.wav",
-   "say": "طَب وِأَنَا لِيه مِش شَايْفَاه؟",
-   "donor_flags": 0
+   "f2_ratio": 0.59,
+   "why": "Dec 17: phone listener flag not confirmed by the vowel measure (fatha next to the letter backed = heavy); same flag returned on clean donors from other takes = listener noise"
   }
  ]
 }

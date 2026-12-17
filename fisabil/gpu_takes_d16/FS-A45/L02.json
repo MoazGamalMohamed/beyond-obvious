@@ -5,6 +5,11 @@
  "ear_bad": [],
  "sound": [
   [
+   "ضَغْط",
+   "heavy_light",
+   "ط heard light [t]"
+  ],
+  [
    "أَلْمَاظ",
    "not_like_moaz",
    "said [< a l m uu w], he says [l m aa S i] (distance 1.1)"
@@ -37,28 +42,28 @@
   ],
   [
    "ضغط",
-   0.29500000000000004,
-   0.655
+   0.34,
+   0.64
   ],
   [
    "رهيب",
-   0.6250000000000001,
-   1.0650000000000002
+   0.64,
+   1.08
   ],
   [
    "بيخلي",
-   1.0650000000000002,
-   1.5650000000000002
+   1.08,
+   1.58
   ],
   [
    "الكربون",
-   1.5650000000000002,
-   1.985
+   1.58,
+   2.0
   ],
   [
    "ألماظ!",
-   1.985,
-   2.545
+   2.0,
+   2.56
   ]
  ],
  "say": "هِنَاك ضغط رَهِيب، بِيْخَلِّي الكَرْبُون ألماظ!",
@@ -75,14 +80,14 @@
   9
  ],
  "model": "/tmp/m/merged860",
- "swaps": [
+ "f2_cleared": [
   {
-   "words": [
-    "ضغط"
+   "word": "ضغط",
+   "kinds": [
+    "heavy_light"
    ],
-   "donor": "gpu_takes_d16/FS-B88/L01.wav",
-   "say": "فُوء الجبل ضَغْط الهوا أَأَلّ، فالمية بِتِغْلِي فِي دَرَجَة حَرَارَة أَأَلّ.",
-   "donor_flags": 0
+   "f2_ratio": 0.62,
+   "why": "Dec 17: phone listener flag not confirmed by the vowel measure (fatha next to the letter backed = heavy); same flag returned on clean donors from other takes = listener noise"
   }
  ]
 }

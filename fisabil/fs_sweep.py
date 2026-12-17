@@ -127,6 +127,9 @@ def main():
                 continue
             # words already swapped in from a clean donor no longer carry the take's old flags
             fixed = {w for sw in tj.get("swaps", []) if sw.get("donor_flags", 0) in (0, None) for w in sw.get("words", [])}
+            # Dec 17: a heavy/light flag of the phone listener that the vowel measure (F2) does not confirm, and that came
+            # back on clean donors from other takes, is listener noise: recorded in the take as f2_cleared, never re-swapped
+            fixed |= {x["word"] for x in tj.get("f2_cleared", [])}
             for w, kind, msg in tj.get("sound", []):
                 if kind not in HARD:
                     continue
