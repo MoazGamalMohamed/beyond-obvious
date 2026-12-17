@@ -2,7 +2,7 @@
 # voice only: Mohammed. Spoken wording = Egyptian (numbers as words); captions follow these lines.
 # Voice thread Dec 17: numbers spelled out; Egyptian forms (list sent to the story thread).
 EP = dict(code='FS-T032', kind="story", title='حصل فعلاً — شافارش كاراباتيان (saved 20 from a sunken bus, 1976)', hook="", music="", credit="", lines=[
-    ("P", 'بطل سباحة غطس أربعين مرة في مَيَّة متجمدة، وطلّع عشرين شخص من أتوبيس غرقان.', {}),
+    ("P", 'بطل سباحة غطس أربعين مرة جوه مَيَّة متجمدة، وطلّع عشرين شخص من أتوبيس غرقان.', {}),
     ("P", 'سنة ألف تسعمية ستة وسبعين، شافارش، بطل العالم في السباحة، كان بيجري جنب بحيرة في أرمينيا.', {}),
     ("P", 'فجأة، أتوبيس فيه ركاب خرج عن الطريق ووقع في البحيرة.', {}),
     ("P", 'الأتوبيس غرق بسرعة، على عمق عشرة متر، والناس محبوسين جوّه.', {}),
