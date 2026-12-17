@@ -20,15 +20,31 @@ mine = set(groups[shard::nsh])
 if "--bases" in sys.argv:
     print(" ".join(sorted({b for b, _ in mine}))); sys.exit(0)
 
-res = []
+def commit(j, line):
+    """SWAP_COMMIT=1 (GitHub): push each fixed line as soon as it is done, so progress is visible and nothing is lost
+    if a later swap hangs. Logs go to swap_logs/<run>_<shard>.txt."""
+    if os.environ.get("SWAP_COMMIT") != "1":
+        return
+    log = f'swap_logs/{os.environ.get("GITHUB_RUN_ID", "local")}_{shard}.txt'
+    os.makedirs("swap_logs", exist_ok=True); open(log, "a", encoding="utf-8").write(line + "\n")
+    sh = (f'git add --sparse "{j["base"]}" "{log}" && git commit -qm "FS swap: {line}" && '
+          'for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && '
+          'git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git rebase --abort 2>/dev/null; sleep $((i*5+RANDOM%7)); done')
+    subprocess.run(["bash", "-c", sh])
+
+
+res, seen = [], set()
 for j in jobs:
-    if (j["base"], int(j["line"])) not in mine:
+    key = (j["base"], int(j["line"]))
+    if key not in mine:
         continue
     cmd = [sys.executable, "-I", "fs_swap.py", j["base"], j["code"], str(j["line"]), j["words"], str(j.get("k", 6))]
     print("=== SWAP", j["code"], "L" + str(j["line"]), "[" + j["words"] + "] ===", flush=True)
-    rc = subprocess.run(cmd).returncode
+    env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0"); seen.add(key)
+    rc = subprocess.run(cmd, env=env).returncode
     res.append(f'{j["code"]} L{j["line"]} [{j["words"]}] ' + ("OK" if rc == 0 else f"FAIL rc={rc}"))
     print(res[-1], flush=True)
+    commit(j, res[-1])
 
 open("swap_results.txt", "w", encoding="utf-8").write("\n".join(res) + "\n")
 print("\n".join(res))

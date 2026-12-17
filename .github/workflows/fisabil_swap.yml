@@ -118,7 +118,7 @@ jobs:
             rm -rf /tmp/b && mkdir -p /tmp/b && git archive FETCH_HEAD "$d" | tar -x -C /tmp/b
             mkdir -p "$(dirname "$d")" && rm -rf "$d" && cp -r "/tmp/b/$d" "$d"
           done
-          python3 -I fs_swap_jobs.py
+          SWAP_COMMIT=1 python3 -I fs_swap_jobs.py
           mkdir -p swap_logs && cp swap_results.txt "swap_logs/${GITHUB_RUN_ID}_$SWAP_SHARD.txt" && echo "=== results ===" && cat swap_results.txt
           git checkout -- swap_results.txt 2>/dev/null || rm -f swap_results.txt
           for d in $BASES; do git add --sparse "$d"; done

@@ -86,10 +86,18 @@ def find(words, names):
 
 def main(base, code, line, names, K=6):
     names = names.split(","); L = int(line)
-    donor = f"/tmp/fs_swap/{code}_L{L:02d}"; shutil.rmtree(donor, ignore_errors=True)
-    env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"))
-    subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
-                   env=env, check=True, cwd=HERE)
+    donor = f"/tmp/fs_swap/{code}_L{L:02d}"
+    # several words on one line share ONE donor voicing (FS_SWAP_REUSE=1, set by fs_swap_jobs for the 2nd+ word of a
+    # line in the same run): voicing K takes is the slow part, the splice per word takes seconds
+    reuse = os.environ.get("FS_SWAP_REUSE") == "1" and os.path.isdir(donor) and \
+        any(f.startswith(f"L{L:02d}.c") and f.endswith(".json") for f in os.listdir(donor))
+    if not reuse:
+        shutil.rmtree(donor, ignore_errors=True)
+        env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"), HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"))
+        subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
+                       env=env, check=True, cwd=HERE)
+    else:
+        print("reusing donor takes of this line:", donor)
     cands = []
     for f in sorted(os.listdir(donor)):
         if not (f.startswith(f"L{L:02d}.c") and f.endswith(".json")): continue
