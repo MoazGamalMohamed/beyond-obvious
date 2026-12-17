@@ -3,13 +3,7 @@
  "path": "/tmp/takes/FS-B79/L00.c1.wav",
  "score": 1,
  "ear_bad": [],
- "sound": [
-  [
-   "بِيِطْلَع",
-   "not_like_moaz",
-   "said [b I T l a], he says [b i < i T l a E] (distance 0.9)"
-  ]
- ],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -28,7 +22,7 @@
   "E": "الكلب بيطلع لسانه وهو بيجري بيترايق علينا",
   "C": "الكلب بيطلع لسنه وهو بيجري بيتريق علينا"
  },
- "phones": "k a l b a b I T l a l i s aa n u w u h u w a b i y a j r ii b i t w a y < a E a l ii n a",
+ "phones": "k a l b a b b I T A ll a E a l i s a n u w u h u w a b i y a j r ii b i t r a y < a E a l ii n a",
  "ipa": "k a l b ə b i t l aː l i s e n uː h uː w a b j e ɡ r i b i t a j aː l iː n a",
  "words": [
   [
@@ -38,33 +32,33 @@
   ],
   [
    "بيطلّع",
-   0.32,
-   0.58
+   0.33,
+   0.73
   ],
   [
    "لسانه",
-   0.58,
-   0.94
+   0.7575000000000001,
+   1.1175
   ],
   [
    "وهو",
-   0.94,
-   1.24
+   1.1175,
+   1.4175
   ],
   [
    "بيجري",
-   1.24,
-   1.62
+   1.4175,
+   1.7975
   ],
   [
    "بيتريق",
-   1.7,
-   2.18
+   1.8775,
+   2.3575000000000004
   ],
   [
    "علينا؟",
-   2.18,
-   2.54
+   2.3575000000000004,
+   2.7175000000000002
   ]
  ],
  "say": "الكلب بيطلع لِسَانُه وِهُوَّ بيجري، بِيِتْرَيَّء عَلِينَا؟",
@@ -76,5 +70,15 @@
   8,
   1
  ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "بيطلّع"
+   ],
+   "donor": "/tmp/fs_swap/FS-B79_L00/L00.wav",
+   "say": "الكَلْب بِيْطَلَّع لِسَانُه وِهُوَّ بيجري، بِيِتْرَيَّء عَلِينَا؟",
+   "donor_flags": 0
+  }
+ ]
 }
