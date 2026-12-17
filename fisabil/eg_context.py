@@ -187,6 +187,9 @@ def construct_set(text):
     return out
 
 
+# Dec 17 23:2xZ P015 L1 «كل حاجة جواك بتقولك»: «جواك» (inside you) is an adverb, not a possessed noun -> plain «حاجة»
+PLAIN |= {("حاجة", "جواك"), ("حاجة", "قدامه"), ("حاجة", "طويلة"), ("إزازة", "مقفولة"), ("معلومة", "ممكن")}   # all plain (adverb / adjective / verb)
+
 def undecided(text):
     """pairs a writer must decide (fs_make check fails on them)."""
     return [(h, n) for i, h, n in pairs(text)
