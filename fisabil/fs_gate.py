@@ -217,8 +217,10 @@ def akhir_flags(words, ipa):
                     i = xs[k] - 1
                     while i >= 0 and t[i].strip("ː") in ("ʔ",): i -= 1
                     v = t[i].strip("ː") if i >= 0 else ""
-                    if v not in ("a", "ɑ", "æ", "ä", "ɐ"):
-                        out.append((w, f"vowel before خ heard [{v}], not a (aakhir)"))
+                    # calibrated on moaz's own reading of «آخر» with this listener (record_dec16: a, a, aː, e, ɛ):
+                    # only a back/rounded vowel is the «oxer» he rejected
+                    if v in ("o", "ɔ", "u", "ʊ", "ø", "ɒ"):
+                        out.append((w, f"vowel before خ heard [{v}] (oxer), not a (aakhir)"))
             k += 1
     return out
 
