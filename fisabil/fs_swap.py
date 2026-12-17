@@ -115,6 +115,14 @@ def main(base, code, line, names, K=6):
     if not ready and os.path.exists(best):
         b = json.load(open(best)); b["path"] = os.path.join(donor, f"L{L:02d}.wav"); cands.append(b)
     nb = {bare(x) for x in names}
+    # flags name the word in its SPOKEN target form (تنقذ is checked as «تِنْقِز»): match those too, or a donor that
+    # still fails a respelled word looks clean (P014 L10, Dec 17: «تنقذ» swapped for another take with no ق)
+    try:
+        import fisabil_tts as FT
+        _toks, _tg, _c, _b = FT.line_targets(json.load(open(os.path.join(base, f"L{L:02d}.json")))["text"].replace(":", "،"))
+        nb |= {bare(g) for t, g in zip(_toks, _tg) if bare(t) in nb}
+    except Exception as e:
+        print("note: spoken forms not matched:", e)
 
     def word_bad(c):
         flagged = {bare(w.split(" (")[0]) for w in c.get("ear_bad", [])} | {bare(x[0]) for x in c.get("sound", [])} \
