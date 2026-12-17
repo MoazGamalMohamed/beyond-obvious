@@ -1160,6 +1160,10 @@ LEX.update({k: v for k, v in {
 # moaz Dec 17 23:00Z P015 L1: «نط instead of انط»: the imperative is written «نُطّ» in the script (plain «نط» = نَطّ, past/noun)
 LEX.update({k: v for k, v in {"نُطّ": ("نُطّ", "imperative jump! (moaz Dec 17 23:00Z: نط not انط)", "moaz")}.items() if k not in LEX})
 
+# Dec 17 23:4xZ P015: the voice said «مَدّ» as «medd» and «جركن» with a hard g in 12/12 takes each -> reworded
+# (moaz's card): «ناوله عصاية» (hand him a stick), «جالون فاضي» (an empty jug, Egyptian g)
+LEX.update({k: v for k, v in {"ناوله": ("نَاوِلُه", "imperative: hand him", "author"), "جالون": ("جَالُون", "jug, Egyptian g", "author")}.items() if k not in LEX})
+
 AMBIG = {"غرقت", "تموتك", "هتموتك", "نفس", "النفس", "علم", "حب", "شعر", "ملك", "مية", "المية", "الصدفة", "صدفة", "نية", "الزهرة", "نفسي", "بيعدي", "بتعدي", "يعدي", "تعدي", "هيعدي", "هتعدي", "معدي", "بلعت"}   # عدى يِعْدِي = infect (contagious) vs عدّى يِعَدِّي = pass (moaz, Dec 8)
    # مية: mayya (water) / miyya (hundred, percent)   # must be written with tashkeel to pick the sense
 
