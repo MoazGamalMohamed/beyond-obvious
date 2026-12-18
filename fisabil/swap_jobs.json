@@ -1,6 +1,6 @@
 {
- "_comment": "Dec 18 17:4xZ: T004 L9 again: the 6-word splice failed its join check at رقصوا|أيام (an extra l heard), so «أيام» comes from the same donor too and the join moves to أيام|لحد.",
- "shards": 1,
+ "_comment": "Dec 18 18:0xZ: cross-line donors (T004 L9 from T005 L0, A17 L3 «بس» from A78 L2) with the words check fixed for donors from another line.",
+ "shards": 2,
  "jobs": [
   {
    "code": "FS-T004",
@@ -8,7 +8,15 @@
    "line": 9,
    "words": "مِيَّات,الناس,في,مدينة,واحدة,رقصوا,أيام",
    "donor": "gpu_takes_d16/FS-T005/L00",
-   "why": "teaser true to scale; 7 words from T005 L0's clean take (same story opening)"
+   "why": "teaser true to scale; 7 words from T005 L0's clean take; words check now splits a cross-line donor by its own text"
+  },
+  {
+   "code": "FS-A17",
+   "base": "gpu_takes_d16/FS-A17",
+   "line": 3,
+   "words": "بس",
+   "donor": "gpu_takes_d16/FS-A78/L02",
+   "why": "«بس» came out «bassa» (vowel after س) in 16 donor takes; A78 L2 opens with a clean «بس» (same voice, after a pause like «آه…»)"
   }
  ]
 }

@@ -193,7 +193,7 @@ def _eaten(vb, va, edge):
     return any(not (y == x or (y[0] == x[0] and len(y) >= len(x))) for x, y in zip(vb, va))
 
 
-def words_check(before, after, donor, text, i0, i1):
+def words_check(before, after, donor, text, i0, i1, donor_text=None, j0=None):
     """listen to the whole line before and after the splice (the gate's own listener + word split).
     Neighbours (the words left and right of the swap): no consonant lost or added, no vowel shortened, lost or changed
     (moaz Dec 17 17:45Z: «بيه» was heard «b ii» before the «رسمي» swap and «b i» after it, and he heard it as missing).
@@ -210,7 +210,15 @@ def words_check(before, after, donor, text, i0, i1):
     per = {k: fs_gate.split_words(tg, h)[0] for k, h in heard.items()}
     n = len(toks)
     lo, hi = max(0, i0 - 1), min(n - 1, i1 + 1)
-    g = lambda k, x: per[k][x] if x < len(per[k]) else []
+    g0 = lambda k, x: per[k][x] if 0 <= x < len(per[k]) else []
+    g = g0
+    # Dec 18 (T004 L9 teaser from T005 L0): a donor from ANOTHER line is split by ITS OWN text; its word j0 + m stands
+    # for the line's word i0 + m (before, the donor was split by this line's text and the check expected the donor
+    # line's next words, «من غير ما يقدروا», after a splice that correctly kept this line's «لحد»)
+    if donor_text and j0 is not None and donor_text.replace(":", "،") != text.replace(":", "،"):
+        _dt = FT.line_targets(donor_text.replace(":", "،"))[1]
+        _pd = fs_gate.split_words(_dt, heard["d"])[0]
+        g = lambda k, x: ((_pd[j0 + x - i0] if 0 <= j0 + x - i0 < len(_pd) else []) if k == "d" else g0(k, x))
     probs = []
     # only the sounds NEXT TO the cuts are compared in the neighbours (their last / first 2 phones): the rest of a
     # neighbour is untouched audio, and its differences are the listener's (T004 L7 «ووصل» heard «b i w i S l» before,
@@ -492,7 +500,8 @@ def main(base, code, line, names, K=6):
                 probs.append(f"the pause at {_ot:.2f} s ({_oq:.0f} ms) got filled with sound at the join")
         heard_after = None
         if not probs and os.environ.get("FS_SWAP_WORDS_CHECK", "1") == "1":
-            probs, heard_after = words_check(os.path.join(bk, f"L{L:02d}.wav"), here, pick["path"], oj["text"], i0, i1)
+            probs, heard_after = words_check(os.path.join(bk, f"L{L:02d}.wav"), here, pick["path"], oj["text"], i0, i1,
+                                             donor_text=pick.get("text"), j0=j0)
         if not probs and os.environ.get("FS_SWAP_PACE_CHECK", "1") == "1":
             probs = pace_check(base, L, os.path.join(bk, f"L{L:02d}.wav"), here, os_, os_ + (ne - ns), os_, oe)
         if not probs:
