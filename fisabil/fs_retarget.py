@@ -52,6 +52,12 @@ def main(d, line, old, new, text):
     j.setdefault("retarget", []).append({"old_text": j["text"], "old": ow, "new": nw})
     j["words"] = j["words"][:i] + rep + j["words"][i + len(ob):]
     j["text"] = text
+    # the replaced words are gone from the line: their listener / sound flags must not hold the new take (A22 L4 Dec 18:
+    # «القضبان» -> «السكة» spliced clean, but the install gate still read "not heard: القضبان" from the old flags)
+    _b = lambda w: re.sub(r"[\u064B-\u0652\u0640]", "", w).strip("؟!.،…")
+    _gone = {_b(x) for x in ow} - {_b(x) for x in nw}
+    j["ear_bad"] = [x for x in j.get("ear_bad", []) if _b(str(x)) not in _gone]
+    j["sound"] = [x for x in j.get("sound", []) if _b(str(x[0])) not in _gone]
     json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("L%02d retargeted: %s -> %s (%.2f-%.2f s)" % (int(line), " ".join(ow), " ".join(nw), t0, t1))
 
