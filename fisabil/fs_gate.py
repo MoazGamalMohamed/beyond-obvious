@@ -430,7 +430,10 @@ def b_release_bursts(path, ws, we, nxt=None):
     سَبْت, خَبْط) has the ب audible only when it is RELEASED: after the last vowel the high band shows two bursts, the
     b then the stop (B88, A78, U18 takes: a thin b transient, a gap, the ṭ burst). A b held into the stop leaves one
     burst only (T003 v5 and v6 L06, both heard without ب; the phone listener still wrote «b»). Returns the number of
-    bursts after the word's last vowel (None when no vowel is found)."""
+    bursts after the word's last vowel (None when no vowel is found).
+    Dec 18 10:xZ CHECK AGAINST MOAZ'S OWN VOICE: his 24 readings of «بالظبط» (native index, Dec 8 + Dec 16
+    recordings) give 2 bursts in only 3; 21 give 0 or 1. A rule that refuses his own reading is wrong, so this
+    count is an EAR NOTE only (fs_gate_voice ear_note, fs_swap prints it), never a reject."""
     import soundfile as sf
     from scipy.signal import butter, sosfilt
     a, sr = sf.read(path, dtype="float32")

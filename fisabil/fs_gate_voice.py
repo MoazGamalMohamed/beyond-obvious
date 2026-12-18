@@ -219,8 +219,11 @@ for i in idx:
             if j<len(tg) and re.search(r"بْ[طتدكق]$",tg[j]) and len(wv)==len(toks):
                 try:
                     _nb=fs_gate.b_release_bursts(p,wv[j][1],wv[j][2],wv[j+1][1] if j+1<len(wv) else None)
+                    # Dec 18 10:xZ: NOT a reject any more. moaz's own readings of «بالظبط» show 1 burst in 21 of 24
+                    # (the b is held into the stop when HE says it too), so the count cannot tell his b from a missing
+                    # one. The word goes to his ear instead (ear_note), never to the hard gate.
                     if _nb is not None and _nb<2:
-                        r["bad"]=list(r["bad"])+[bt]; print("   b not released before the final stop:",bt,"bursts",_nb,flush=True)
+                        r["ear_note"]=list(r.get("ear_note",[]))+[bt]; print("   ear note (b before the final stop, bursts",_nb,"):",bt,flush=True)
                 except Exception as _e: print("   b release check failed:",_e,flush=True)
             if bt in ("قالي","ومحدش قالي") and j<len(_per) and _per[j] and not re.fullmatch(r"[iIy]+|ii|ij|j",_per[j][-1]):
                 r["bad"]=list(r["bad"])+[bt]; print("   final ي missing:",bt," ".join(_per[j]),flush=True)

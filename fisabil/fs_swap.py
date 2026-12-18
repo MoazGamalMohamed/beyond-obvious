@@ -503,8 +503,8 @@ def main(base, code, line, names, K=6):
             for k in range(i0, i1 + 1):
                 if k < len(_tgs) and len(nw_) == len(_tk) and re.search(r"بْ[طتدكق]$", _tgs[k]):
                     _nb = fs_gate.b_release_bursts(here, nw_[k][1], nw_[k][2], nw_[k + 1][1] if k + 1 < len(nw_) else None)
-                    if _nb is not None and _nb < 2:
-                        probs.append(f"swapped «{_tk[k]}»: the ب before the final stop is not released ({_nb} burst)")
+                    if _nb is not None and _nb < 2:      # ear note only: moaz's own «بالظبط» has 1 burst in 21/24
+                        print(f"ear note: swapped «{_tk[k]}» shows {_nb} burst after its last vowel (moaz to listen)")
         if not probs:
             break
         print(f"JOIN CHECK FAILED with donor {n_try + 1}:", probs)
