@@ -39,7 +39,7 @@ SPEC = {
               "actor": {"pose": "walk", "walk_in": [0.3, 0.56], "y": 1360, "s": 0.52, "rim": "COLD"}},
         "I": {"scene": "count", "audio": "peak", "cam": (CX, 1000), "total": 45, "survived": 16, "name": "١٦ عاشوا", "lit": GOLD},
         "Z": {"scene": "endcard", "audio": "end", "motif": "spark",
-              "tease": "بكرة: راجل هاجمه دب وسابوه يموت، فزحف مئات الكيلومترات عشان يعيش"},
+              "tease": "بكرة: راجل هاجمه دب وسابوه يموت، فزحف ميّات الكيلومترات عشان يعيش"},
     },
 }
 if __name__ == "__main__":
