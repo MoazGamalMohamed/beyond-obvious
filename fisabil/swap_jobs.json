@@ -1,15 +1,17 @@
 {
- "_comment": "Dec 18 18:3xZ: T004 L9 again: the donor's stamp sat 150 ms early (T005 «وتمنتاشر،» tail came along as a 20 ms sliver) -> fs_swap starts a donor whose stamp is early after its real silence; the take json's first new word now sits in the old pause (2.55-2.69 s).",
+ "_comment": "Dec 18 18:3xZ: T006 L4 «والناس اتحبسوا» voiced fresh (reworded line), two words so the left join sits in the comma pause after «اترمت،» (the one-word cut inside the linked «والناس اتحبسوا» clipped the س).",
  "shards": 1,
  "jobs": [
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
-   "line": 9,
-   "words": "مِيَّات,الناس,في,مدينة,واحدة,رقصوا,أيام",
-   "donor": "gpu_takes_d16/FS-T005/L00",
-   "words_check": false,
-   "why": "teaser true to scale; 7 words from T005 L0; joins in silence (left) and at أيام|لحد (right, heard right in run 50353375288)"
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 4,
+   "words": "والناس,اتحبسوا",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "reword after 3 failed «غرقت» splices; join moved into the pause after «اترمت،»"
   }
  ]
 }
