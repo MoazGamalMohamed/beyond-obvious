@@ -1,105 +1,39 @@
 {
- "_comment": "Dec 18 19:0xZ: December sweep lines whose joins failed, again with today's fs_swap fixes (a tick the old take had near a join is cleared; donors whose stamp is early start after their silence); 3 clean donors each.",
- "shards": 5,
+ "_comment": "Dec 18 19:3xZ: week Dec 26-31 lines the install gate held (B21 L0 «قرصتني» not heard + heavy/light, B21 L5 «واحدة» rushed 0.24 s < 0.30, A22 L4 «القضبان» not heard). Fresh voicings of just these words, spliced into the approved takes.",
+ "shards": 3,
  "jobs": [
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
-   "line": 1,
-   "words": "وأربعة,ماراثون",
+   "code": "FS-B21",
+   "base": "gpu_takes_d16/FS-B21",
+   "line": 0,
+   "words": "قرصتني",
    "k": 16,
    "min_clean": 3,
-   "tries": 6,
+   "tries": 8,
    "strict_pace": true,
-   "why": "drift أَرْبَعَة->وِأَرْبَعَة + drift مَارَاتُون->مَارَاثُون | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+   "why": "install gate: not heard قرصتني + heavy_light قَرَصِتْنِي"
   },
   {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 3,
-   "words": "بسرعة",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "drift بِسُرْعَة->بِسُرْعِت + construct t missing | b i s u r E a | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
-  },
-  {
-   "code": "FS-P019",
-   "base": "gpu_takes_d16/FS-P019",
-   "line": 3,
-   "words": "بتوصّل",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "drift بِتِوْصَل->بِتْوَصَّل | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
-  },
-  {
-   "code": "FS-P020",
-   "base": "gpu_takes_d16/FS-P020",
-   "line": 1,
-   "words": "حصلت",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "حصلت: final ت before the pause not heard (H A S A l) | H A S A l | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
-  },
-  {
-   "code": "FS-P020",
-   "base": "gpu_takes_d16/FS-P020",
-   "line": 7,
-   "words": "يرجّع",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "drift يِرْجَع->يْرَجَّع | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
-  },
-  {
-   "code": "FS-P025",
-   "base": "gpu_takes_d16/FS-P025",
-   "line": 1,
-   "words": "ريحة",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "drift رِيحَة->رِيحِت + construct t missing | r ii H a | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
-  },
-  {
-   "code": "FS-P025",
-   "base": "gpu_takes_d16/FS-P025",
-   "line": 9,
-   "words": "بطّل",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "drift بَطَل->بَطَّل | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
-  },
-  {
-   "code": "FS-P026",
-   "base": "gpu_takes_d16/FS-P026",
+   "code": "FS-B21",
+   "base": "gpu_takes_d16/FS-B21",
    "line": 5,
-   "words": "موجات",
+   "words": "واحدة",
    "k": 16,
    "min_clean": 3,
-   "tries": 6,
+   "tries": 8,
    "strict_pace": true,
-   "why": "موجات: final ت before the pause not heard (m a w g aa d) | m a w g aa d | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+   "why": "install gate: «واحدة» rushed 0.24 s (rule ≥ 0.30 s); local donors A49/A66 failed the join (ص of «قرصة» lost)"
   },
   {
-   "code": "FS-P027",
-   "base": "gpu_takes_d16/FS-P027",
-   "line": 9,
-   "words": "ساكت",
+   "code": "FS-A22",
+   "base": "gpu_takes_d16/FS-A22",
+   "line": 4,
+   "words": "القضبان",
    "k": 16,
    "min_clean": 3,
-   "tries": 6,
+   "tries": 8,
    "strict_pace": true,
-   "why": "ساكت: final ت before the pause not heard (s aa k i d) | s aa k i d | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+   "why": "take ear_bad «القضبان» (not heard); sweep found no clean donor"
   }
  ]
 }
