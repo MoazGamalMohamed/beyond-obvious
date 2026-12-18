@@ -124,48 +124,105 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-10 | F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held | comma for …; «وأول رائد فضاء صيني… ملقاش السور.» | `films/FS_F03 (c5, c6)` |
 | 2026-12-12 | moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image) | FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every word; the listeners run on the GPU and the CPU hears each kept take again | `fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py` |
 
-## moaz's own corrections (39 words, never overridden)
+## moaz's own corrections (96 words, never overridden)
 
 | Word | Say it | Note |
 |---|---|---|
 | آخرك | آخْرَك | your limit, على آخرك = ʕala ʔaaxrak: the آ is a clear long FATHA (aa), never ʔuxrak/ʔoxrak (moaz r7) |
 | أربعمية | رُبْعُمِيَّة |  |
+| إزاي | ازَّاي |  |
+| إِللِّي | إِللِّي | illi after كل, glottal onset: kull | illi, never kul-lilli (moaz Dec17 15:41Z) |
 | الباليه | البَالِيه |  |
+| الساقعة | السَّاقْعَة | ق = hamza |
+| العضم | العَضْم |  |
 | الكوتش | الكَوِتْش | tyre: moaz Dec 12, he says kawitsh with a SHORT a (his Dec 12 recording), never kaawitsh / kuutsh |
+| المركب | المَرْكِب | kasra on ك |
 | النَّفَس | النَّفَس | the breath |
+| انقاذها | اِنْقَازْهَا |  |
+| انقذوها | أَنْقَزُوهَا |  |
+| اِضَّرَب | اِضَّرَب | moaz Dec 16 19:58Z: was hit (passive) |
 | باليه | بَالِيه |  |
+| بتدمع | بِتْدَمَع | fatha on dal (moaz Dec 14 18:23Z) |
 | بتنقذ | بِتِنْقِز |  |
+| بس | بَس |  |
+| بيحمر | بِيِحْمَرّ |  |
 | بيخبط | بِيِخْبَط |  |
+| بيخلص | بِيِخْلَص | moaz Dec 16 20:39Z: no shadda on ل, fatha |
 | بينقذ | بِيِنْقِز |  |
 | بينقذني | بِيِنْقِزْنِي |  |
+| بيوصّل | بِيْوَصَّل |  |
+| بيوصّلها | بِيْوَصَّلْهَا |  |
+| بُعْد | بُعْد | distance, على بعد (moaz Dec17) |
 | بِتِعْدِي | بِتِعْدِي | is contagious (f.) |
 | بِيِعْدِي | بِيِعْدِي | is contagious (moaz, Dec 8) |
 | تخسري | تِخْصَرِي |  |
+| تخلطش | تِخْلِطْش |  |
+| تخنق | تُخْنُق |  |
 | تضلم | تِضْلَم | gets dark |
 | تلت | تِلْت |  |
+| تم | تَمّ |  |
+| تنقذ | تِنْقِز | heavy q (moaz Dec 14) |
+| تَلَت | تَلَت | moaz Dec 16 19:58Z: «تلت أيام» = talat (not tlaat; تلت alone = tilt, a third) |
 | ربعمية | رُبْعُمِيَّة |  |
+| رسمي | رَسْمِي | official, LIGHT seen not sad (moaz Dec17) |
+| ساقعة | سَاقْعَة | ق = hamza |
 | سانتي | صَانْتِي |  |
 | سايل | سَايِل |  |
+| سبعمية | سُبْعُمِيَّة | damma on sin (moaz Dec 14) |
 | شرق | شِرِق |  |
 | شرقت | شِرْقِت |  |
 | شوفتك | شُفْتَك |  |
+| شُوَيِّت | شُوَيِّت | شوية + noun = shuwayyit (taa heard) |
+| صحيت | صِحْيِت | moaz Dec 15: sukun on ح |
+| عضم | عَضْم |  |
 | عميق | عَمِيق | deep (keep ق) |
+| غَرَّقِت | غَرَّقِت | she flooded/drowned (something): shadda on ر, moaz Dec 17 |
+| فراخ | فِرَاخ | kasra on ف (short fi) + light raa (moaz Dec 14) |
+| قالي | قَالِّي |  |
+| قدام | قُدَّام | ق = hamza |
+| قصاده | قُصَادُه | ق = hamza |
+| قنبلتين | قُنْبِلْتِين | heavy ق, kasra ب (moaz Dec17) |
 | كوتش | كَوِتْش |  |
 | لفت | لَفِّت | went around (not laffaat) |
 | لفّت | لَفِّت | went around (not laffaat) |
+| لقوا | لِقْيُوا | moaz Dec 16 18:47Z: لقوا not لاقوا |
+| لقى | لِقِي | moaz Dec 16 18:47Z: لقى not لاقى |
+| لقيوا | لِقْيُوا | moaz Dec 16 21:15Z: kasra on ل |
+| للقنبلتين | لِلْقُنْبِلْتِين | kasra ب (moaz Dec17) |
+| ماتفوتش | مَاتْفَوِّتْش | shadda on و |
+| ماراثون | مَارَاثُون | marathon: with ث (θ), moaz Dec 17 |
+| متر | مِتْر | sukun on ت |
+| متفوتش | مَتْفَوِّتْش | shadda on و |
 | مخضوضة | مَخْضُوضَة |  |
+| مد | مَدّ | moaz Dec 16 20:02Z: fatha on م |
+| مركب | مَرْكِب | kasra on ك |
 | مستعمل | مُسْتَعْمَل | used / second-hand (damma) |
 | مستقيم | مُسْتَقِيم | straight (keep ق) |
+| مسكتها | مِسْكِتْهَا | moaz Dec 16 22:43Z: T002 L7 «مسكتها» replaces «مسكت فيها» |
+| نشف | نَشِّف | kasra on shin (moaz Dec 14) |
+| نيجيريا | نَايْجِيرْيَا | moaz Dec 16 20:39Z: English-style, nai-, ج = G |
 | نَفَس | نَفَس | breath |
+| نُطّ | نُطّ | imperative jump! (moaz Dec 17 23:00Z: نط not انط) |
+| هاريسون | هَارِيسُن | quick damma, no madd |
 | هتضلم | هَتِضْلَم | will get dark (kasra on ت) |
 | هيحصلنا | هَيِحْصَلِّنَا |  |
 | هيخبط | هَيِخْبَط |  |
 | وأربعمية | وِرُبْعُمِيَّة |  |
+| وأصحاب | وِأَصْحَاب |  |
 | واحدة | وَاحْدَة |  |
+| والعضم | وِالعَضْم |  |
+| وتلاتاشر | وِتَلَاتَاشَر | moaz Dec 16 18:47Z spelling |
+| وتم | وِتَمّ |  |
 | وربعمية | وِرُبْعُمِيَّة |  |
+| وسبعمية | وِسُبْعُمِيَّة | damma on sin (moaz Dec 14) |
+| وسط | وِسْط | moaz Dec 14: kasra on waw |
 | وعدتني | وِعَدِتْنِي |  |
-| وقعت | وِقَعِت |  |
+| وقعت | وِقْعِت | no doubled ق (moaz Dec17) |
+| ووقعت | وِوِقْعِت | ق sukun like وقعت (moaz Dec 17) |
+| وَلَا | وَلَا | nor: no shadda (ولا alone = wallа, or) |
+| يحمر | يِحْمَرّ |  |
 | ينقذك | يِنْقِزَك |  |
+| يِطَلَّعُوا | يِطَلَّعُوا | bring up; يطلعوا alone = yitla3u (go up) |
 | يِعْدِي | يِعْدِي | infects (subj.) |
 
 ## Corrected against native Egyptian speech (21 words)
@@ -200,20 +257,39 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 | Word | Fed as (tried in order) | First take |
 |---|---|---|
+| آخر | أَاخِر / أاخر | tashkeel |
 | آخرك | ءَاخْرَك / أَاخْرَك | tashkeel |
+| أعطس | أَعْطُس / أعْطَسْ | tashkeel |
+| أكسجين | أُكْسِدْجِين / أكسدجين | tashkeel |
+| الأكسجين | الأُكْسِدْجِين / الأكسدجين | tashkeel |
 | الذرات | الزَّرَّات | tashkeel |
+| الساقعة | السَّأْعَة / السَّاءْعَة | alt0 |
 | المَيَّة | الما يَّه / المَيَّا / المية / الميه / المَيْيَة | bare |
+| النطة | النطة / النَّطَّه | tashkeel |
+| الهيدروجين | الهِيدْرُودْجِين / الهيدرودجين | tashkeel |
 | بتتاوب | بِتِتَّآوِب / بِتِتْتَاوِب | tashkeel |
+| بتدمع | بِتْدَمَع / بتدَمع | tashkeel |
 | بتطول | بِتِّطُول / بِتِطُول | tashkeel |
 | بكتيريا | بَكْتِرْيَا | tashkeel |
-| تخسري | تِخْصْرِي / تخصري | tashkeel |
+| بيوصّل | بِيْوَصَّل / بيوصّل | tashkeel |
+| تخسري | تِخْصَرِي / تخصري | tashkeel |
+| تخلطش | تِخْلِطْش | tashkeel |
+| تخنق | تُخْنُق | tashkeel |
 | تضلم | تِيضْلَم / تْ اِضْلَم | tashkeel |
 | تموتك | تِمَوْوِتَك | alt0 |
+| تنقذ | تِنْقِز / تنقز | tashkeel |
+| جركن | دْجِرْكِن / دجركن | tashkeel |
 | حباية | حَبْبَايَة / حَبْبَايِت | tashkeel |
 | دقايق | دَآيِئ / دَأَايِأ | tashkeel |
+| ساقعة | سَأْعَة / سَاءْعَة | alt0 |
 | سانتي | صَنْتِي / صَنْتِى | tashkeel |
 | فاراداي | فَارَادَيْ / فَرَدَاي / فارادي | tashkeel |
+| فراخ | فِرَاخْ / فِرَاخ / فِرَااخ | tashkeel |
+| قالي | قالّي / قَالِّي / قَالْلِي / قالي | tashkeel |
+| قدام | أُدَّام / ءُدَّام | alt0 |
+| كده | كِدَا / كدا | tashkeel |
 | لفت | لَفْفِت | tashkeel |
+| لقت | لَئِت / لَءِت / لئت | alt0 |
 | مخي | مُخْخِي | tashkeel |
 | مَيَّة | مية / ميه / مَيْيَة | bare |
 | هتضلم | هَتِيضْلَم / هَتْ اِضْلَم | tashkeel |
@@ -221,23 +297,27 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 | هتموتك | هَتْمَوْوِتَك | alt0 |
 | هو | هُوْوَ | tashkeel |
 | هي | هِيْيَ | tashkeel |
+| وآخر | وِأَاخِر / وأاخر | tashkeel |
+| والأكسجين | وِالأُكْسِدْجِين / والأكسدجين | tashkeel |
 | والحباية | وِالحَبْبَايَة | tashkeel |
 | والدبور | وِالدَّبْبُور | tashkeel |
+| والعضم | وِالعَضْم / والعَضم | tashkeel |
 | وتطول | وِتِّطُول / وِتِطُول | tashkeel |
+| وسط | ويسط | alt0 |
 | وشي | وِشْشِي | tashkeel |
 | وصحوني | وِصَحْحُونِي | tashkeel |
 | وصحّوني | وِصَحْحُونِي | tashkeel |
-| وقعت | وِءَعِت / وِءَعَت | alt0 |
+| وقعت | وِءْعِت / وِقْعِت | alt0 |
 | وهو | وِهُوْوَ | tashkeel |
 | وهي | وِهِيْيَ | tashkeel |
 
 ## Words that must always carry tashkeel (two meanings)
 
-الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، تموتك، حب، شعر، صدفة، علم، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هتموتك، هيعدي، يعدي
+الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، تموتك، حب، شعر، صدفة، علم، غرقت، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هتموتك، هيعدي، يعدي
 
-## Construct state (iḍāfa): 67 pairs said with -it, 205 pairs kept -a
+## Construct state (iḍāfa): 195 pairs said with -it, 216 pairs kept -a
 
-Said with -it: أسطوانة دهب، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، بتاعة المخ، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة مية، بطلة الكسل، بقوة مية، تلتمية مليون، حاجة الإنسان، حباية رمل، حباية فشار، حتة أمان، حتة الموج، حتة حلاوة، حياة أجدادنا، خريطة اللسان، خوذة حد، دودة الودن، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة دخان، زحافة خشب، ساعة ما، سرعة النور، سرعة ضوافرك، سكة الدم، سنة ألف، سنة ألفين، سنة المريخ، شعرة الحاجب، شعرة الراس، شوية مية، علامة الزائد، عيلة ملوك، فاتورة الكهربا، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، قلة النوم، قماشة الماتادور، كوباية شاي، كوباية لبن، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، محطة الفضاء، معرفة الوشوش، مية ألف، مية الأرض، مية البحر، مية جسمه، مية سنة، مية كيلو، ناحية الشرق، ناحية الشط، نقطة ضعف، نقطة مية، وربعمية كيلو، وردية ليل، وسنة ألفين
+Said with -it: أسطوانة دهب، أغطية توابيت، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، إزازة حاجة، إزازة شرب، بتاعة المخ، بحاجة خشب، بحيرة فيكتوريا، بحيرة ناصر، بردية إيبرس، برية أمريكا، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة خمسة، بسرعة ستين، بسرعة عربية، بسرعة مية، بطارية عربيتك، بطلة الكسل، بعاصفة تلج، بقوة أضعاف، بقوة مية، بمحطة كهربا، تلتمية كيلو، تلتمية مليون، جارة درب، جايزة نوبل، حاجة الإنسان، حالة رعب، حباية رمل، حباية فشار، حتة أمان، حتة إزاز، حتة الموج، حتة حلاوة، حتة خشب، حتة صحرا، حتة ملح، حرارة تلاتاشر، حلة شوربة، حمولة عربية، حياة أجدادنا، حياة ملايين، خريطة اللسان، خوذة حد، خيمة بدو، دودة الودن، رائدة فضا، رحلة استكشاف، رحلة رعب، رحلة شغل، رحلة صيد، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة حريق، ريحة دخان، ريحة غاز، زحافة خشب، ساعة جسمك، ساعة حيطة، ساعة سماع، ساعة ضل، ساعة ما، ساعة مشي، ساعة مية، سبعمية مرة، سترة نجاة، سحابة نار، سرعة ألف، سرعة النور، سرعة خمسين، سرعة ضوافرك، سرعة مية، سفينة أولمبيك، سفينة إنقاذ، سفينة استكشاف، سفينة بريتانيك، سفينة شحن، سفينة صيد، سكة الدم، سكة حديد، سنة ألف، سنة ألفين، سنة اتنين، سنة المريخ، سنة تلاتة، سنة واحد، شبكة جواسيس، شرارة كهربا، شعرة الحاجب، شعرة الراس، شوية عدة، شوية غلطات، شوية مية، شوية هوا، صورة مصر، ضلمة كحل، طاقة حركة، طبقة تلج، طبقة رملة، طرمبة عضلات، طريقة شوفك، طيارة إنقاذ، طيارة بحث، طيارة ركاب، طيارة عيلته، عاصفة تلج، عدسة عينك، عربية نقل، عضلة رجلك، عضمة دراعه، علامة الزائد، عملية زرع، عيلة روبرتسون، عيلة ملوك، غابة سيبيريا، غابة شجر، فاتورة الكهربا، فرقة إعدام، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، فلينة إزازة، قبضة إيدك، قلة النوم، قماشة الماتادور، قمة إيفرست، قمة جبل، كبسولة حديد، كلمة بقرة، كلمة جغرافيا، كلمة ملح، كوباية شاي، كوباية لبن، كوباية مية، كورة نار، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، مجموعة جنود، محطة الفضاء، محطة صيد، مدينة ستراسبورج، مدينة نيويورك، مركبة أبولو، مركبة فضا، مزرعة عيلته، مساحة رجلك، مضيفة طيران، معجزة نهر، معرفة الوشوش، معلقة شاي، مقبرة سننموت، منطقة حرب، موجة تسونامي، مية ألف، مية الأرض، مية البحر، مية جسمه، مية جنيه، مية درجة، مية سنة، مية كيلو، مية متر، مية مرة، مية مليون، ناحية الشرق، ناحية الشط، ناحية رجليك، ناحية وشك، نتيجة تلتمية، نتيجة نجوم، نضارة كسوف، نقطة دم، نقطة ضعف، نقطة مية، واحة سيوة، وحدة طول، وحرارة جسمها، وخريطة نجوم، وربعمية كيلو، وردية ليل، وسبعمية مرة، وسنة ألفين، وشوية حساب، وشوية مية، وطبلة ودنه، وكلمة سلطة، ومعادلة أينشتاين
 
 ## Heavy letters
 
@@ -249,73 +329,6 @@ When the check rejects a word, real native speakers saying the same word are run
 
 | Word | Target | Natives heard | Same as natives (waived) |
 |---|---|---|---|
-| اربعه | أَرْبَعَة | 6 | none: natives pass, so the voice must too |
-| اكتر | أَكْتَر | 5 | none: natives pass, so the voice must too |
-| الاستوا | الاِسْتِوَا | 0 | none: natives pass, so the voice must too |
-| البلحه | البَلَحَة | 0 | none: natives pass, so the voice must too |
-| البنصر | البِنْصِر | 0 | none: natives pass, so the voice must too |
-| الجلد | الجِلْد | 4 | none: natives pass, so the voice must too |
-| الحلو | الحِلْو | 7 | none: natives pass, so the voice must too |
-| العين | العِين | 4 | none: natives pass, so the voice must too |
-| القطه | القُطَّة | 5 | none: natives pass, so the voice must too |
-| اللف | اللَّفّ | 6 | none: natives pass, so the voice must too |
-| المتهم | المُتَّهَم | 7 | none: natives pass, so the voice must too |
-| المحيط | المُحِيط | 8 | none: natives pass, so the voice must too |
-| المريخ | المَرِّيخ | 2 | none: natives pass, so the voice must too |
-| المنبه | المُنَبِّه | 3 | none: natives pass, so the voice must too |
-| النهارده | النَّهَارْدَه | 3 | none: natives pass, so the voice must too |
-| ان | إِنّ | 4 | none: natives pass, so the voice must too |
-| انا | أَنَا | 6 | none: natives pass, so the voice must too |
-| ايوه | أَيْوَه | 0 | none: natives pass, so the voice must too |
-| بالعين | بِالعِين | 3 | none: natives pass, so the voice must too |
-| بتتكون | بِتِتْكَوِّن | 2 | none: natives pass, so the voice must too |
-| بتسمعه | بِتِسْمَعُه | 3 | none: natives pass, so the voice must too |
-| بتطلع | بِتِطْلَع | 8 | I->A (unclear) @3 |
-| بسرعه | بِسُرْعَة | 8 | none: natives pass, so the voice must too |
-| بطعم | بِطَعْم | 2 | none: natives pass, so the voice must too |
-| بعض | بَعْض | 8 | none: natives pass, so the voice must too |
-| بيدق | بِيْدُقّ | 1 | none: natives pass, so the voice must too |
-| بيرسم | بِيِرْسِم | 5 | none: natives pass, so the voice must too |
-| بيطلع | بِيِطْلَع | 8 | none: natives pass, so the voice must too |
-| بيعرف | بِيِعْرَف | 7 | dropped I* @1, I->A (unclear) @3 |
-| بيعيد | بِيْعِيد | 5 | none: natives pass, so the voice must too |
-| بيلف | بِيْلِفّ | 8 | none: natives pass, so the voice must too |
-| بينقذني | بِيِنْقِذْنِي | 1 | none: natives pass, so the voice must too |
-| تطول | تِطُول | 1 | none: natives pass, so the voice must too |
-| تعمل | تِعْمِل | 8 | I->A (unclear) @1 |
-| تمانيه | تَمَانْيَة | 7 | none: natives pass, so the voice must too |
-| جرام | جِرَام | 4 | dropped I @1 |
-| حد | حَدّ | 8 | extra vowel I @2 |
-| حركه | حَرَكَة | 8 | none: natives pass, so the voice must too |
-| حيوان | حَيَوَان | 7 | dropped A @3 |
-| خلص | خِلِص | 3 | none: natives pass, so the voice must too |
-| دراعك | دِرَاعَك | 2 | none: natives pass, so the voice must too |
-| ده | دَه | 8 | none: natives pass, so the voice must too |
-| ديناصور | دِينَاصُور | 0 | none: natives pass, so the voice must too |
-| رجع | رِجِع | 3 | none: natives pass, so the voice must too |
-| رجعت | رِجْعِت | 3 | none: natives pass, so the voice must too |
-| ساقع | سَاقِع | 1 | none: natives pass, so the voice must too |
-| شويه | شُوَيَّة | 4 | dropped U @1 |
-| صغيره | صُغَيَّرَة | 5 | none: natives pass, so the voice must too |
-| ضايع | ضَايِع | 3 | none: natives pass, so the voice must too |
-| طلعناه | طَلَّعْنَاه | 1 | none: natives pass, so the voice must too |
-| عد | عِدّ | 1 | none: natives pass, so the voice must too |
-| عطشانه | عَطْشَانَة | 2 | none: natives pass, so the voice must too |
-| عقارب | عَقَارِب | 4 | none: natives pass, so the voice must too |
-| عيد | عِيد | 8 | none: natives pass, so the voice must too |
-| فاضيه | فَاضْيَة | 6 | none: natives pass, so the voice must too |
-| لوحدها | لِوَحْدَهَا | 3 | none: natives pass, so the voice must too |
-| معانا | مَعَانَا | 7 | dropped A @3 |
-| من | مِن | 8 | none: natives pass, so the voice must too |
-| هتطلع | هَتِطْلَع | 8 | none: natives pass, so the voice must too |
-| هعيش | هَعِيش | 2 | none: natives pass, so the voice must too |
-| هلبس | هَلْبِس | 2 | none: natives pass, so the voice must too |
-| هيصدقه | هَيْصَدَّقُه | 0 | none: natives pass, so the voice must too |
-| وجوه | وِجُوَّه | 2 | none: natives pass, so the voice must too |
-| وربع | وِرُبْع | 4 | extra vowel A @4 |
-| وسبعين | وِسَبْعِين | 0 | none: natives pass, so the voice must too |
-| ولعت | وَلَّعِت | 4 | dropped I* @6 |
-| ولف | وِلِفّ | 2 | none: natives pass, so the voice must too |
 
 ## Reviewed differences from the native corpus (113 words kept on purpose)
 
@@ -434,5 +447,3 @@ When the check rejects a word, real native speakers saying the same word are run
 | يتكسرش | moaz reads it yitkisirsh (Dec 12 recording), not the corpus yitkassarsh |
 | يسرع | yisarraʕ |
 | يقدم | yiʔdam |
-
-- moaz Dec 14 16:42Z: «العضم / عضم / عضمة» = fatha on ع (ʕaḍm), never ʕuḍm (B11 line 4 slipped). «قالي» = qal-li: shadda on the lam AND the final ya heard. Both checked on every take (fs_gate_voice.py).
