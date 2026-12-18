@@ -12,7 +12,7 @@ SPEC = {
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
     "speed": 1.00,
     "sources": ['Solid Earth tide: vertical displacement up to ~30 cm (range ~55 cm at low latitudes); Agnew, Treatise on Geophysics', 'Two bulges from the tidal force (differential lunar gravity) -> semidiurnal cycle', 'IERS Conventions: GNSS station positions are corrected for solid Earth tides'],
-    "next_tease": "WHAT IF YOU COULD SEE WI-FI?",
+    "next_tease": "WHAT IF YOU TRIED TO SURF A TSUNAMI?",
 }
 
 import os, sys, math

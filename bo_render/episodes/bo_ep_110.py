@@ -19,7 +19,7 @@ from bo_nb import D, W, H, prog, ease, ease_out, ease_out_back, lerp, clamp, INK
 
 META = dict(id="BO-110", hook="YOUR COMPASS ISN'T\nPOINTING *NORTH*", hook_out=2.0, hook_y=250, bpm=108, peak="slam",
             cta_mark="why", comment="Does your compass point to the real pole? 👇", cap_y=1330, cta_y=1200,
-            next_tease="Cross two fingers and touch your nose. How many noses?")
+            next_tease="Why does water dance on a hot pan instead of boiling?")
 
 SCRIPT = [
     ("noodle", "A compass points north. Straight at the North Pole, right?", {"id": "claim"}),
