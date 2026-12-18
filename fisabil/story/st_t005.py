@@ -39,7 +39,7 @@ SPEC = {
         "I": {"scene": "stand_look", "audio": "rise", "cam": (CX, 1120), "sky": "VOID", "ground": 1440, "gcol": (10, 11, 17),
               "actor": {"pose": "stand", "x": 0.5, "y": 1410, "s": 0.62, "rim": "GOLD"}},
         "Z": {"scene": "endcard", "audio": "end", "motif": "spark",
-              "tease": "بكرة: موجة من العسل الأسود طولها ٨ متر غرقت حي كامل"},
+              "tease": "بكرة: موجة من العسل الأسود طولها ٨ متر اكتسحت حي كامل"},
     },
 }
 
