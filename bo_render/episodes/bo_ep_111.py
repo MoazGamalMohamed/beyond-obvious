@@ -1,34 +1,36 @@
-"""BO-111 (Mon Mar 15 2027): self-experiment. Cross two fingers, touch your nose (or a pea) with both tips and
-you feel two (Aristotle's illusion).
+"""BO-111 (Mon Mar 15 2027): the Leidenfrost effect. Flick water on a very hot pan and the drops skate around for
+up to a minute; on a merely hot pan they boil off in about a second.
 
-Claim: with the middle finger crossed over the index finger, one small object between the tips feels like two.
-Reason: crossing puts the two OUTER skin surfaces of the fingers next to each other. In the normal posture those
-surfaces face away from each other, so they can only be touched at the same time by two separate objects. The
-brain's touch map keeps assuming the usual finger positions, so it reports two objects. Described by Aristotle
-(Metaphysics / On Dreams), 4th century BC.
-Sources: Benedetti, Perception 14, 63 (1985) (tactile diplopia with crossed fingers); Aristotle, De Insomniis 460b.
-Cover style: unfinished sentence + highlighted word + red arrow at the crossed fingers (A1).
+Claim: a water drop survives far LONGER on a pan above ~200 C than on a ~150 C pan.
+Reason: above the Leidenfrost point the underside of the drop vaporises at once and the drop levitates on a thin
+(~0.1 mm) cushion of its own steam. Steam conducts heat about 25x worse than liquid water, so the cushion insulates
+the drop and it evaporates slowly; with no contact it also glides with almost no friction. Below that point the
+drop wets the metal and boils violently (nucleate boiling), which removes heat fastest.
+Described by J. G. Leidenfrost (1756). Lifetime-vs-temperature curve: Gottfried, Lee & Bell, Int. J. Heat Mass
+Transfer 9, 1167 (1966). Review: Quere, Annu. Rev. Fluid Mech. 45, 197 (2013); Biance, Clanet & Quere,
+Phys. Fluids 15, 1632 (2003).
+Cover style: contradiction claim + highlighted word + red arrow at the floating drop (A1).
 """
 import math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bo_nb as B
 from bo_nb import D, W, H, prog, ease, ease_out, ease_out_back, lerp, clamp, INK, WHITE, GOLD, TEAL, CORAL, YELLOW, RED
 
-META = dict(id="BO-111", hook="CROSS YOUR FINGERS,\nFEEL *TWO* NOSES", hook_out=2.0, hook_y=250, bpm=112, peak="slam",
-            cta_mark="why", comment="How many noses did you feel? 👇", cap_y=1330, cta_y=1200,
+META = dict(id="BO-111", hook="HOTTER PAN,\nWATER LASTS *LONGER*", hook_out=2.0, hook_y=250, bpm=112, peak="slam",
+            cta_mark="why", comment="Have you seen water dance on a pan? 👇", cap_y=1330, cta_y=1200,
             next_tease="How does a swing climb higher when nobody pushes it?")
 
 SCRIPT = [
-    ("noodle", "Cross two fingers, and touch the tip of your nose with both.", {"id": "claim"}),
-    ("pip", "Most people feel two noses. Your brain reports a second nose that isn't there.", {"id": "fact"}),
-    ("noodle", "Two noses? I've only got one!", {"id": "shock"}),
-    ("pip", "Close your eyes and roll a pea between the crossed fingertips. Same trick.", {"id": "test"}),
-    ("pip", "Normally, the outer sides of those two fingers face away from each other.", {"id": "build"}),
-    ("noodle", "So they never touch the same thing?", {"id": "ask"}),
-    ("pip", "Right. One thing can't touch both outer sides at once. So your brain decides it must be two.", {"id": "slam"}),
-    ("noodle", "My brain is using an old map of my hand!", {"id": "wow"}),
-    ("pip", "It's the Aristotle illusion, over two thousand years old. Your brain trusts where your fingers usually are.", {"id": "why", "caption": "The Aristotle illusion."}),
-    ("noodle", "Wait. So which nose is the real one?", {"id": "loop"}),
+    ("noodle", "I flicked water on a hot pan, and it didn't boil. It danced around!", {"id": "claim"}),
+    ("pip", "On a really hot pan, a drop can last a whole minute. On a cooler pan, it's gone in a second.", {"id": "fact"}),
+    ("noodle", "Hotter pan, slower boiling? That's backwards!", {"id": "shock"}),
+    ("pip", "Look closely. The drop isn't touching the pan at all. It's floating.", {"id": "test"}),
+    ("pip", "The bottom of the drop boils instantly and makes a thin cushion of steam underneath.", {"id": "build"}),
+    ("noodle", "So it rides on its own steam, like a tiny hovercraft?", {"id": "ask"}),
+    ("pip", "Exactly. And steam carries heat badly, so the cushion shields the drop from the pan.", {"id": "slam"}),
+    ("noodle", "The steam is a heat shield made of water!", {"id": "wow"}),
+    ("pip", "It's called the Leidenfrost effect. It kicks in above about two hundred degrees Celsius.", {"id": "why", "caption": "The Leidenfrost effect."}),
+    ("noodle", "Wait. So the hotter my pan, the longer my water survives?", {"id": "loop"}),
 ]
 SFX = [("fact", "pop"), ("shock", "pop"), ("test", "pop"), ("build", "whoosh"), ("ask", "pop"),
        ("slam", "ding_hi", 0.4), ("wow", "pop"), ("why", "whoosh"), ("loop", "ding")]
@@ -50,9 +52,9 @@ def _wt(key, fb):
 
 def events(tl):
     s = tl.s
-    return [_wt(("fact", "two"), s("fact") + 1.4), _wt(("test", "roll"), s("test") + 1.8),
-            _wt(("build", "outer"), s("build") + 1.4), _wt(("slam", "two"), s("slam") + 4.2),
-            _wt(("why", "aristotle"), s("why") + 0.8)]
+    return [_wt(("fact", "minute"), s("fact") + 1.6), _wt(("test", "floating"), s("test") + 3.2),
+            _wt(("build", "cushion"), s("build") + 3.2), _wt(("slam", "badly"), s("slam") + 1.8),
+            _wt(("why", "leidenfrost"), s("why") + 0.8)]
 
 
 def cam(tl):
@@ -92,121 +94,186 @@ def cast(t, tl):
 
 
 def background(ctx, t, tl):
-    D.vgrad(ctx, (0.90, 0.95, 0.86), (0.97, 0.99, 0.94), 0, H)
+    D.vgrad(ctx, (0.99, 0.93, 0.85), (1.0, 0.97, 0.92), 0, H)
 
 
 def back(ctx, t, tl):
-    ctx.rectangle(-400, B.FEET - 16, 1900, 900); ctx.set_source_rgb(0.72, 0.82, 0.62); ctx.fill()
+    ctx.rectangle(-400, B.FEET - 16, 1900, 900); ctx.set_source_rgb(0.86, 0.72, 0.56); ctx.fill()
 
 
 def front(ctx, t, tl):
-    if t < 2.0:
-        B.red_arrow(ctx, 690, 610, -2.4, t, L=95)
+    pass
 
 
-SKIN = (1.0, 0.82, 0.68)
-HL = (0.95, 0.25, 0.35)
+STEEL = (0.55, 0.58, 0.64)
+WATER = (0.35, 0.65, 0.95)
+STEAM = (0.80, 0.86, 0.92)
+HOT = (1.0, 0.45, 0.20)
 
 
-def _finger(ctx, x0, y0, x1, y1, w=58, outer_side=0, hl=0.0):
-    """A finger from base (x0,y0) to tip (x1,y1); outer_side=+1/-1 marks which long side is the OUTER one
-    (drawn as a red stripe with strength hl)."""
-    ang = math.atan2(y1 - y0, x1 - x0); L = math.hypot(x1 - x0, y1 - y0)
-    ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang)
-    D.rrect(ctx, 0, -w / 2, L, w, w / 2); D.fill_stroke(ctx, SKIN, lw=6)
-    ctx.save(); ctx.translate(L - 34, 0); ctx.scale(1, 0.75); ctx.arc(0, 0, 18, 0, 2 * math.pi); ctx.restore()
-    ctx.set_source_rgba(1, 0.93, 0.88, 1); ctx.fill()                         # nail
-    if outer_side and hl > 0.02:
-        yy = outer_side * (w / 2 - 6)
-        ctx.move_to(L * 0.45, yy); ctx.line_to(L - 10, yy); ctx.set_source_rgba(*HL, hl); ctx.set_line_width(12); ctx.set_line_cap(1); ctx.stroke()
-    ctx.restore()
+def _flame(ctx, x, y, t, s=1.0):
+    for i, dx in enumerate((-40, 0, 40)):
+        h = (46 + 10 * math.sin(t * 13 + i * 2.1)) * s
+        ctx.move_to(x + dx * s - 16 * s, y); ctx.curve_to(x + dx * s - 18 * s, y - h * 0.5, x + dx * s, y - h * 0.8, x + dx * s, y - h)
+        ctx.curve_to(x + dx * s, y - h * 0.8, x + dx * s + 18 * s, y - h * 0.5, x + dx * s + 16 * s, y); ctx.close_path()
+        ctx.set_source_rgb(*HOT); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.stroke()
 
 
-def _hand(ctx, crossed, hl=0.0):
-    """A hand from below: palm + index and middle fingers, either side by side or crossed (middle over index)."""
-    D.rrect(ctx, -120, 120, 240, 200, 70); D.fill_stroke(ctx, SKIN, lw=6)     # palm
-    if not crossed:
-        _finger(ctx, -45, 150, -60, -140, outer_side=-1, hl=hl)               # index: outer = left
-        _finger(ctx, 45, 150, 60, -150, outer_side=1, hl=hl)                  # middle: outer = right
-    else:
-        _finger(ctx, -45, 150, 30, -140, outer_side=-1, hl=hl)                # index leans right
-        _finger(ctx, 45, 150, -30, -150, outer_side=1, hl=hl)                 # middle crosses over to the left
+def _pan(ctx, x, y, w, t, temp, hot=1.0):
+    """side view of a pan, cooking surface at height y, centred at x; temp label below"""
+    D.rrect(ctx, x - w / 2, y, w, 34, 10); D.fill_stroke(ctx, STEEL, lw=6)
+    ctx.move_to(x + w / 2, y + 12); ctx.line_to(x + w / 2 + 110, y - 6); ctx.set_line_width(22); ctx.set_source_rgb(*INK)
+    ctx.set_line_cap(1); ctx.stroke()
+    ctx.move_to(x - w / 2 + 12, y + 34); ctx.line_to(x + w / 2 - 12, y + 34); ctx.set_line_width(6)
+    ctx.set_source_rgba(*HOT, 0.5 + 0.5 * hot); ctx.stroke()
+    _flame(ctx, x, y + 120, t, 0.9)
+    D.label(ctx, temp, x, y + 170, size=40, fg=WHITE, bg=CORAL if hot > 0.5 else GOLD)
 
 
-def nose_card(ctx, t, tl, a):
-    """Crossed fingertips on a nose; a ghost second nose appears."""
+def _drop(ctx, x, yb, r, squash=0.0, a=1.0):
+    """a water bead whose bottom sits at yb; squash flattens it into a puddle"""
+    rx, ry = r * (1 + 0.9 * squash), r * (1 - 0.55 * squash)
+    ctx.save(); ctx.translate(x, yb - ry); ctx.scale(rx / r, ry / r); ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgba(*WATER, a); ctx.fill_preserve(); ctx.set_source_rgba(*INK, a); ctx.set_line_width(5); ctx.stroke()
+    ctx.arc(x - rx * 0.35, yb - ry * 1.35, r * 0.18, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.8 * a); ctx.fill()
+
+
+def _puff(ctx, x, y, t, i):
+    k = (t * 1.3 + i * 0.37) % 1.0
+    ctx.arc(x + 14 * math.sin(i * 2.3 + t * 3), y - 90 * k, 10 + 14 * k, 0, 2 * math.pi)
+    ctx.set_source_rgba(*STEAM, 0.85 * (1 - k)); ctx.fill()
+
+
+def pans_card(ctx, t, tl, a):
+    """two pans: ~150 C drop flat and boiling (gone in ~1 s); ~250 C drop round and hovering (lasts ~1 min)"""
     if a < 0.03:
         return
     s = tl.s
-    kg = ease(prog(t, _wt(("fact", "two"), s("fact") + 1.4) - 0.2, _wt(("fact", "two"), s("fact") + 1.4) + 0.4))
+    tm = _wt(("fact", "minute"), s("fact") + 1.6)
+    tsec = _wt(("fact", "second"), s("fact") + 4.0)
     ctx.save(); ctx.translate(540, 640); ctx.scale(a, a)
     D.rrect(ctx, -440, -360, 880, 720, 40); D.fill_stroke(ctx, WHITE, lw=8)
-    ctx.save(); ctx.translate(0, -360)                                        # lower half of a face, nose at the fingertips
-    ctx.arc(0, 0, 330, 0.05 * math.pi, 0.95 * math.pi); ctx.close_path(); D.fill_stroke(ctx, SKIN, lw=7)
-    for gx, al in ((0, 1.0), (95 * kg, 0.5 * kg)):
-        if al < 0.02:
-            continue
-        ctx.move_to(gx - 22, 120); ctx.curve_to(gx - 30, 200, gx - 70, 250, gx - 60, 275)
-        ctx.curve_to(gx - 40, 300, gx + 40, 300, gx + 60, 275); ctx.curve_to(gx + 70, 250, gx + 30, 200, gx + 22, 120)
-        ctx.set_source_rgba(1.0, 0.76, 0.62, al); ctx.fill_preserve(); ctx.set_source_rgba(*INK, al); ctx.set_line_width(6); ctx.stroke()
-        for nx in (-24, 24):
-            ctx.save(); ctx.translate(gx + nx, 282); ctx.scale(1.4, 0.7); ctx.arc(0, 0, 9, 0, 2 * math.pi); ctx.restore()
-            ctx.set_source_rgba(0.45, 0.25, 0.20, al); ctx.fill()
-    ctx.restore()
-    ctx.save(); ctx.translate(0, 45); ctx.scale(0.7, 0.7); _hand(ctx, True); ctx.restore()
-    if kg > 0.05:
-        D.label(ctx, "FEELS LIKE TWO", 220, -300, size=40, fg=WHITE, bg=CORAL, alpha=kg)
-    ctx.restore()
-
-
-def outer_card(ctx, t, tl, a):
-    """Uncrossed: the outer sides (red) face away; only two separate objects can touch both."""
-    if a < 0.03:
-        return
-    s = tl.s
-    kh = ease(prog(t, _wt(("build", "outer"), s("build") + 1.4) - 0.2, _wt(("build", "outer"), s("build") + 1.4) + 0.3))
-    ctx.save(); ctx.translate(540, 680); ctx.scale(a, a)
-    D.rrect(ctx, -440, -400, 880, 720, 40); D.fill_stroke(ctx, WHITE, lw=8)
-    ctx.save(); ctx.translate(0, 0); ctx.scale(0.95, 0.95); _hand(ctx, False, kh); ctx.restore()
-    k2 = ease(prog(t, s("ask"), s("ask") + 0.4))
-    for x in (-150, 150):
-        ctx.arc(x, -120, 26, 0, 2 * math.pi); ctx.set_source_rgba(0.35, 0.70, 0.40, k2); ctx.fill()
-    D.label(ctx, "OUTER SIDES FACE AWAY", 0, -350, size=38, fg=WHITE, bg=HL, alpha=kh)
+    ctx.move_to(0, -320); ctx.line_to(0, 330); ctx.set_source_rgba(*INK, 0.25); ctx.set_line_width(4); ctx.stroke()
+    # left: about 150 C, the drop wets the pan and boils away
+    _pan(ctx, -220, 60, 300, t, "≈150 °C", hot=0.0)
+    _drop(ctx, -220, 60, 46, squash=0.85)
+    for i in range(5):
+        _puff(ctx, -260 + 20 * i, 20, t, i)
+    # right: about 250 C, the drop sits on a gap and skates
+    hx = 220 + 50 * math.sin(t * 2.6)
+    _pan(ctx, 220, 60, 300, t, "≈250 °C", hot=1.0)
+    _drop(ctx, hx, 46, 46, squash=0.05)
+    k1 = ease(prog(t, tsec - 0.2, tsec + 0.2)); k2 = ease(prog(t, tm - 0.2, tm + 0.2))
+    if k1 > 0.05:
+        D.label(ctx, "GONE IN ~1 s", -220, -230, size=40, fg=INK, bg=YELLOW, alpha=k1)
     if k2 > 0.05:
-        D.label(ctx, "= TWO SEPARATE THINGS", 0, 270, size=36, fg=INK, bg=YELLOW, alpha=k2)
+        D.label(ctx, "LASTS ~1 min", 220, -230, size=40, fg=WHITE, bg=TEAL, alpha=k2)
     ctx.restore()
 
 
-def crossed_card(ctx, t, tl, a):
-    """Crossed: ONE pea touches both outer sides -> the brain counts two."""
+def cushion_card(ctx, t, tl, a):
+    """close-up: the drop floats on a thin steam layer; the steam escapes sideways"""
     if a < 0.03:
         return
     s = tl.s
-    k2 = ease(prog(t, _wt(("slam", "two"), s("slam") + 4.2) - 0.3, _wt(("slam", "two"), s("slam") + 4.2) + 0.3))
+    tf = _wt(("test", "floating"), s("test") + 3.2)
+    tc = _wt(("build", "cushion"), s("build") + 3.2)
     ctx.save(); ctx.translate(540, 680); ctx.scale(a, a)
     D.rrect(ctx, -440, -400, 880, 720, 40); D.fill_stroke(ctx, WHITE, lw=8)
-    ctx.save(); ctx.translate(-120, 30); ctx.scale(0.8, 0.8); _hand(ctx, True, 1.0)
-    ctx.arc(0, -150, 24, 0, 2 * math.pi); ctx.set_source_rgb(0.35, 0.70, 0.40); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(4); ctx.stroke()
+    D.rrect(ctx, -400, 150, 800, 70, 14); D.fill_stroke(ctx, STEEL, lw=6)
+    D.text(ctx, "HOT PAN", 0, 196, 36, WHITE)
+    lift = 34 * ease(prog(t, tf - 0.3, tf + 0.3))
+    ks = ease(prog(t, tc - 0.4, tc + 0.3))
+    if ks > 0.03:                                            # steam layer + sideways jets
+        ctx.rectangle(-230, 150 - lift, 460, lift); ctx.set_source_rgba(*STEAM, 0.9 * ks); ctx.fill()
+        for side in (-1, 1):
+            for j in range(3):
+                ph = (t * 1.6 + j / 3) % 1.0
+                xx = side * (240 + 130 * ph)
+                ctx.arc(xx, 150 - lift * 0.5 - 6 * j, 8 + 10 * ph, 0, 2 * math.pi); ctx.set_source_rgba(*STEAM, ks * (1 - ph)); ctx.fill()
+    ctx.save(); ctx.translate(0, 150 - lift); ctx.scale(1.0, 0.82)
+    ctx.arc(0, -200, 220, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(*WATER); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(7); ctx.stroke()
+    ctx.arc(-80, 150 - lift - 280, 34, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.8); ctx.fill()
+    if lift > 4:
+        D.label(ctx, "NOT TOUCHING", 0, -340, size=40, fg=WHITE, bg=CORAL, alpha=ease(prog(t, tf - 0.1, tf + 0.3)))
+    if ks > 0.05:
+        D.label(ctx, "STEAM CUSHION ~0.1 mm", 0, 270, size=38, fg=INK, bg=YELLOW, alpha=ks)
     ctx.restore()
-    D.text(ctx, "one pea", -120, 300, 34, INK)
-    # thought bubble: the brain's verdict
-    for (bx, by, r) in ((80, -150, 14), (120, -190, 20)):
-        ctx.arc(bx, by, r, 0, 2 * math.pi); D.fill_stroke(ctx, WHITE, lw=4)
-    ctx.save(); ctx.translate(270, -230); ctx.scale(1.4, 1.0); ctx.arc(0, 0, 100, 0, 2 * math.pi); ctx.restore()
-    D.fill_stroke(ctx, WHITE, lw=5)
-    for x in (230, 310):
-        ctx.arc(x, -230, 26, 0, 2 * math.pi); ctx.set_source_rgba(0.35, 0.70, 0.40, k2); ctx.fill()
-    D.text(ctx, "brain:", 270, -290, 30, INK)
-    D.label(ctx, "BRAIN COUNTS TWO", 200, 230, size=38, fg=WHITE, bg=CORAL, alpha=k2)
+
+
+def shield_card(ctx, t, tl, a):
+    """heat arrows rise from the pan and stall in the steam layer"""
+    if a < 0.03:
+        return
+    s = tl.s
+    tb = _wt(("slam", "badly"), s("slam") + 1.8)
+    kb = ease(prog(t, tb - 0.3, tb + 0.3))
+    ctx.save(); ctx.translate(540, 680); ctx.scale(a, a)
+    D.rrect(ctx, -440, -400, 880, 720, 40); D.fill_stroke(ctx, WHITE, lw=8)
+    D.rrect(ctx, -400, 150, 800, 70, 14); D.fill_stroke(ctx, STEEL, lw=6)
+    ctx.rectangle(-230, 116, 460, 34); ctx.set_source_rgba(*STEAM, 0.95); ctx.fill()
+    ctx.save(); ctx.translate(0, 116); ctx.scale(1.0, 0.82); ctx.arc(0, -200, 220, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(*WATER); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(7); ctx.stroke()
+    for i, x in enumerate((-160, -60, 40, 140)):              # heat arrows: full length outside, cut short under the drop
+        ph = (t * 1.4 + i * 0.27) % 1.0
+        top = 150 - lerp(10, 40, kb) * 1.0 - (1 - kb) * 160 * ph
+        ctx.move_to(x, 230); ctx.line_to(x, max(top, 120))
+        ctx.set_source_rgba(*HOT, 0.9); ctx.set_line_width(10); ctx.set_line_cap(1); ctx.stroke()
+        if kb > 0.3:
+            ctx.move_to(x - 16, 140); ctx.line_to(x + 16, 108); ctx.move_to(x + 16, 140); ctx.line_to(x - 16, 108)
+            ctx.set_source_rgba(*RED, kb); ctx.set_line_width(6); ctx.stroke()
+    if kb > 0.05:
+        D.label(ctx, "STEAM BLOCKS HEAT", 0, -340, size=42, fg=WHITE, bg=CORAL, alpha=kb)
+        D.label(ctx, "DROP STAYS ~100 °C", 0, 280, size=38, fg=INK, bg=YELLOW, alpha=kb)
+    ctx.restore()
+
+
+def curve_card(ctx, t, tl, a):
+    """drop lifetime vs pan temperature: falls to a minimum, then jumps up past the Leidenfrost point"""
+    if a < 0.03:
+        return
+    s = tl.s
+    tl_ = _wt(("why", "leidenfrost"), s("why") + 0.8)
+    k = ease(prog(t, s("why"), tl_ + 1.2))
+    kp = ease(prog(t, tl_ + 0.8, tl_ + 1.3))
+    ctx.save(); ctx.translate(540, 680); ctx.scale(a, a)
+    D.rrect(ctx, -440, -400, 880, 720, 40); D.fill_stroke(ctx, WHITE, lw=8)
+    x0, x1, y0, y1 = -330, 380, 200, -260                     # plot box
+    ctx.move_to(x0, y1); ctx.line_to(x0, y0); ctx.line_to(x1, y0); ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+    D.text(ctx, "pan temperature (°C)", (x0 + x1) / 2, y0 + 78, 34, INK)
+    ctx.save(); ctx.translate(x0 - 50, (y0 + y1) / 2); ctx.rotate(-math.pi / 2); D.text(ctx, "drop lifetime", 0, 0, 34, INK); ctx.restore()
+    for T, lab in ((100, "100"), (200, "200"), (300, "300")):
+        X = lerp(x0, x1, (T - 60) / 270.0)
+        ctx.move_to(X, y0); ctx.line_to(X, y0 + 14); ctx.stroke(); D.text(ctx, lab, X, y0 + 38, 30, INK)
+
+    def life(T):                                              # schematic shape after Gottfried et al. (1966)
+        if T < 100: return 0.95
+        if T < 150: return lerp(0.95, 0.04, ((T - 100) / 50) ** 0.7)
+        if T < 200: return lerp(0.04, 0.85, ((T - 150) / 50) ** 2)
+        return 0.85 - 0.25 * (T - 200) / 130
+    n = 120; m = int(n * k)
+    for i in range(m + 1):
+        T = 60 + 270 * i / n; X = lerp(x0, x1, (T - 60) / 270.0); Y = lerp(y0, y1, life(T))
+        (ctx.move_to if i == 0 else ctx.line_to)(X, Y)
+    ctx.set_source_rgb(*TEAL); ctx.set_line_width(9); ctx.stroke()
+    if kp > 0.05:
+        X = lerp(x0, x1, (200 - 60) / 270.0)
+        ctx.move_to(X, y0); ctx.line_to(X, y1 + 10); ctx.set_dash([14, 10]); ctx.set_source_rgba(*CORAL, kp); ctx.set_line_width(5); ctx.stroke(); ctx.set_dash([])
+        D.label(ctx, "LEIDENFROST POINT ≈200 °C", 40, -340, size=38, fg=WHITE, bg=CORAL, alpha=kp)
+        D.label(ctx, "boils fastest", lerp(x0, x1, 90 / 270.0), 130, size=28, fg=INK, bg=YELLOW, alpha=kp)
+        D.label(ctx, "floats", lerp(x0, x1, 230 / 270.0), -240, size=28, fg=WHITE, bg=TEAL, alpha=kp)
     ctx.restore()
 
 
 def screen(ctx, t, tl):
     s = tl.s
-    nose_card(ctx, t, tl, ease_out_back(prog(t, 0.0, 0.35)) * (1 - ease(prog(t, s("build") - 0.1, s("build") + 0.2))))
-    outer_card(ctx, t, tl, ease_out_back(prog(t, s("build"), s("build") + 0.35)) * (1 - ease(prog(t, s("slam") - 0.1, s("slam") + 0.2))))
-    crossed_card(ctx, t, tl, ease_out_back(prog(t, s("slam"), s("slam") + 0.35)) * (1 - ease(prog(t, s("why") - 0.1, s("why") + 0.2))))
-    nose_card(ctx, t, tl, ease_out_back(prog(t, s("why"), s("why") + 0.35)) * (1 - ease(prog(t, s("loop") + 0.5, s("loop") + 0.8))))
+    pans_card(ctx, t, tl, ease_out_back(prog(t, 0.0, 0.35)) * (1 - ease(prog(t, s("test") - 0.1, s("test") + 0.2))))
+    cushion_card(ctx, t, tl, ease_out_back(prog(t, s("test"), s("test") + 0.35)) * (1 - ease(prog(t, s("slam") - 0.1, s("slam") + 0.2))))
+    shield_card(ctx, t, tl, ease_out_back(prog(t, s("slam"), s("slam") + 0.35)) * (1 - ease(prog(t, s("why") - 0.1, s("why") + 0.2))))
+    curve_card(ctx, t, tl, ease_out_back(prog(t, s("why"), s("why") + 0.35)) * (1 - ease(prog(t, s("loop") + 0.5, s("loop") + 0.8))))
+    if t < 2.0:                                               # cover arrow at the floating drop (screen coords, over the card)
+        B.red_arrow(ctx, 760 + 50 * math.sin(t * 2.6), 530, -1.15, t, L=110)
 
 
 def hud(ctx, t, tl):
