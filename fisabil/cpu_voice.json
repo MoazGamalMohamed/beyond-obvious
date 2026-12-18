@@ -1,36 +1,14 @@
 {
  "tag": "d16",
  "dir": "gpu_takes_d16",
- "shards": 4,
+ "shards": 2,
  "codes": [
-  "FS-T008",
-  "FS-T010",
-  "FS-T015",
-  "FS-T016",
-  "FS-T021",
-  "FS-T038",
-  "FS-T040",
-  "FS-P051",
-  "FS-T044",
-  "FS-T046",
-  "FS-P057",
-  "FS-T053",
-  "FS-P067",
-  "FS-F0806",
-  "FS-F1100",
-  "FS-T060",
-  "FS-T065",
-  "FS-T070",
-  "FS-F0700",
-  "FS-P080",
-  "FS-T073",
-  "FS-A77",
-  "FS-T078",
-  "FS-F0800",
-  "FS-T081",
-  "FS-T086",
-  "FS-B93",
-  "FS-F0903"
+  "FS-A24",
+  "FS-B59",
+  "FS-A59",
+  "FS-B69",
+  "FS-A111",
+  "FS-B83"
  ],
  "codes_all": [
   "FS-A01",
@@ -353,6 +331,6 @@
   "FS-P089",
   "FS-P090"
  ],
- "_comment": "Dec 18 17:4xZ: THIRD run (first with resume: a runner that hits its time limit saves its finished lines to gpu_takes_part/ and the next run continues from them). Codes = the 15 that runners of 50272302300 lost to the time limit (December stories first: T008 T010 T015 T016), then the last code of each running shard of that run (unlikely to be reached). Shards of the older runs skip anything this run voiced first (fs_takes_ok).",
+ "_comment": "Dec 18 19:3xZ: FOURTH run (resume on): the A/B shorts that were never voiced into d16 and are in no other run. A24 first (airs Wed Dec 30). Earlier runs: 50272302300, 50344573558, 50347384815.",
  "_note_restore": "after the stories (re-pushed 18:3xZ with construct pairs): set codes = codes_all, shards = 16 before the next A/B/P/U chain"
 }
