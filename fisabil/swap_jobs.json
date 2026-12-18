@@ -1,17 +1,105 @@
 {
- "_comment": "Dec 18 18:3xZ: T006 L4 «والناس اتحبسوا» voiced fresh (reworded line), two words so the left join sits in the comma pause after «اترمت،» (the one-word cut inside the linked «والناس اتحبسوا» clipped the س).",
- "shards": 1,
+ "_comment": "Dec 18 19:0xZ: December sweep lines whose joins failed, again with today's fs_swap fixes (a tick the old take had near a join is cleared; donors whose stamp is early start after their silence); 3 clean donors each.",
+ "shards": 5,
  "jobs": [
   {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 4,
-   "words": "والناس,اتحبسوا",
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 1,
+   "words": "وأربعة,ماراثون",
    "k": 16,
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "reword after 3 failed «غرقت» splices; join moved into the pause after «اترمت،»"
+   "why": "drift أَرْبَعَة->وِأَرْبَعَة + drift مَارَاتُون->مَارَاثُون | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 3,
+   "words": "بسرعة",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift بِسُرْعَة->بِسُرْعِت + construct t missing | b i s u r E a | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-P019",
+   "base": "gpu_takes_d16/FS-P019",
+   "line": 3,
+   "words": "بتوصّل",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift بِتِوْصَل->بِتْوَصَّل | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 1,
+   "words": "حصلت",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "حصلت: final ت before the pause not heard (H A S A l) | H A S A l | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 7,
+   "words": "يرجّع",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift يِرْجَع->يْرَجَّع | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
+   "line": 1,
+   "words": "ريحة",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift رِيحَة->رِيحِت + construct t missing | r ii H a | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
+   "line": 9,
+   "words": "بطّل",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift بَطَل->بَطَّل | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 5,
+   "words": "موجات",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "موجات: final ت before the pause not heard (m a w g aa d) | m a w g aa d | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
+  },
+  {
+   "code": "FS-P027",
+   "base": "gpu_takes_d16/FS-P027",
+   "line": 9,
+   "words": "ساكت",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "ساكت: final ت before the pause not heard (s aa k i d) | s aa k i d | retry with fs_swap fixes (old-take ticks cleared, early donor stamps, cross-line split)"
   }
  ]
 }
