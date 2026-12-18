@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""WL-340 "What If You Tried to Surf a Tsunami?" -- Mar 28 2027, A slot. Neon kit episode.
+"""WL-340 "What If You Tried to Surf a Tsunami?" -- Mar 28 2027, B slot. Neon kit episode.
 
 Spine: hook (out at sea you would not even notice it) -> size (about a meter tall, over a hundred km long)
 -> speed (shallow-water wave speed sqrt(g*d): ~700 km/h over 4 km deep ocean, jet speed) -> shoaling (near shore

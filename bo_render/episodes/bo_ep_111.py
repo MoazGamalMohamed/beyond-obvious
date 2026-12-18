@@ -268,7 +268,7 @@ def curve_card(ctx, t, tl, a):
 
 def screen(ctx, t, tl):
     s = tl.s
-    pans_card(ctx, t, tl, ease_out_back(prog(t, 0.0, 0.35)) * (1 - ease(prog(t, s("test") - 0.1, s("test") + 0.2))))
+    pans_card(ctx, t, tl, 1.0 * (1 - ease(prog(t, s("test") - 0.1, s("test") + 0.2))))
     cushion_card(ctx, t, tl, ease_out_back(prog(t, s("test"), s("test") + 0.35)) * (1 - ease(prog(t, s("slam") - 0.1, s("slam") + 0.2))))
     shield_card(ctx, t, tl, ease_out_back(prog(t, s("slam"), s("slam") + 0.35)) * (1 - ease(prog(t, s("why") - 0.1, s("why") + 0.2))))
     curve_card(ctx, t, tl, ease_out_back(prog(t, s("why"), s("why") + 0.35)) * (1 - ease(prog(t, s("loop") + 0.5, s("loop") + 0.8))))
