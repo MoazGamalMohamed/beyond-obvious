@@ -11,7 +11,7 @@
 import datetime as dt, importlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lab_kit import build, THEMES
-import lab_slate_jan, lab_slate_feb, lab_slate_mar
+import lab_slate_jan, lab_slate_feb, lab_slate_mar, lab_slate_apr
 
 AIR_SHIFT = dt.timedelta(days=-14)
 FIRST = dt.date(2026, 12, 19)
@@ -21,7 +21,7 @@ CREDIT = ("🎵 Music: {track} by Kevin MacLeod (incompetech.com), CC BY 4.0\n"
           "🎨 Emoji art: Twemoji, CC BY 4.0")
 
 def all_specs():
-    specs = lab_slate_jan.S + lab_slate_feb.S + lab_slate_mar.S
+    specs = lab_slate_jan.S + lab_slate_feb.S + lab_slate_mar.S + lab_slate_apr.S
     specs.sort(key=lambda s: s["date"])
     for s in specs:
         # moaz Dec 18 21:21Z "start tomorrow": the slate (written Jan 2 - Mar 31) airs 14 days earlier,
