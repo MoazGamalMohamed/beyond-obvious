@@ -1,6 +1,6 @@
 {
- "_comment": "Dec 18 05:3xZ: P015 L2 reworded «بيغرّق اتنين» -> «بيخلّي اتنين يغرقوا» (two 180-min runs: the voice never said «بيغرّق» with both the shadda and a light ر, F2 0.64-0.72 < 0.78). Whole line; «بالظبط» must also release its ب (new rule).",
- "shards": 1,
+ "_comment": "Dec 18 06:5xZ: second, parallel attempt (unseeded voice = new takes) for the two lines due today: P015 L2 reword (7 AM CST) and T003 L06 (12:30 PM CST). Whichever run lands first wins; the other is cancelled.",
+ "shards": 2,
  "jobs": [
   {
    "code": "FS-P015",
@@ -8,10 +8,21 @@
    "line": 2,
    "words": "*",
    "k": 16,
-   "min_clean": 3,
+   "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 23:00Z «بيغرق has light raa»: causative «بيغرّق» never light in ~100 takes -> plain «يغرقوا» (L3 «بيغرق» light 0.96)"
+   "why": "moaz picked the reword card 05:24Z"
+  },
+  {
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 6,
+   "words": "منه,بالظبط",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "moaz 04:31Z: sound after مسافة + بالظبط missing ب"
   }
  ]
 }
