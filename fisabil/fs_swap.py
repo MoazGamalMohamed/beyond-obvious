@@ -519,7 +519,9 @@ def main(base, code, line, names, K=6):
     d = (ne - ns) - (oe - os_); w = oj["words"]
     new = [list(x) for x in w[:i0]] + [[x[0], x[1] - ns + os_, x[2] - ns + os_] for x in pick["words"][j0:j1 + 1]] \
           + [[x[0], x[1] + d, x[2] + d] for x in w[i1 + 1:]]
-    oj["words"] = new; oj.setdefault("swaps", []).append({"words": names, "donor": pick["path"], "say": pick.get("say"),
+    oj["words"] = new; oj.setdefault("swaps", []).append({"run": os.environ.get("GITHUB_RUN_ID", "local"),
+                                                          "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                                          "words": names, "donor": pick["path"], "say": pick.get("say"),
                                                           "donor_flags": word_bad(pick)[0]})
     if not word_bad(pick)[0]:      # the swapped-in word passed every check: its old flags no longer describe the take
         oj["sound"] = [x for x in oj.get("sound", []) if bare(x[0]) not in nb] \

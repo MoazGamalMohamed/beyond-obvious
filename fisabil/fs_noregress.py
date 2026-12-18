@@ -87,6 +87,12 @@ def main(old, new):
         swapped = {norm(w) for x in nj.get("swaps", []) if json.dumps(x, ensure_ascii=False, sort_keys=True) not in done
                    for w in x.get("words", [])}
         whole = "*" in swapped
+        # Dec 18 (T003 v7): a re-swap of the same words from the same base writes a swap record identical to the
+        # one the old take had (same words, donor path, say), so it was not seen as new and the fresh «بالظبط» was
+        # judged sound by sound against the old one ("lost" the stray I after the final ṭ). A word named in any swap
+        # of the new take whose audio is not the same samples is new audio.
+        swapped |= {norm(w) for x in nj.get("swaps", []) for w in x.get("words", [])
+                    if json.dumps(x, ensure_ascii=False, sort_keys=True) in done} - {"*"}
         import soundfile as sf
         oa_, osr = sf.read(ow, dtype="float32"); na_, _ = sf.read(nw, dtype="float32")
         ow_words = oj.get("words") or []
