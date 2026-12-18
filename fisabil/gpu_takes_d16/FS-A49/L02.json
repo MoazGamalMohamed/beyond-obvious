@@ -5,14 +5,14 @@
  "ear_bad": [],
  "sound": [
   [
-   "وِرُبْعُمِيت",
-   "not_like_moaz",
-   "said [w a r b a E m i t], he says [uu r u b a m i] (distance 1.6)"
-  ],
-  [
    "مَرِّتِين",
    "not_like_moaz",
    "said [m a rr A T], he says [m a rr i T] (distance 1.0)"
+  ],
+  [
+   "وِرُبْعُمِيت",
+   "not_like_moaz",
+   "said [uu r u b E u m i t], he says [uu r u b a m i] (distance 1.6)"
   ]
  ],
  "pauses": [],
@@ -29,7 +29,7 @@
   "E": "قطرها حوالي الف واربعمية كيلو والامر اكبر منها مرتين ونص",
   "C": "قطرها حوالي ألف وأربعمية كيلو والقمر أكبر منها مرتين ونص"
  },
- "phones": "q U T r a h aa H a w aa l i < a l f w a r b a E m i t k ii l uu w a l < a m r a < a k b a r u m i n h aa m a rr A T w a n U",
+ "phones": "q U T r a h aa H a w aa l i < a l f u r u b E u m i t k ii l u w a l < a m r a < a k b a r u m i n h aa m a rr a t w a n U",
  "ipa": "x u t r a h a ħ a w e l i e l f uː r b aː m i t k iː l u w u l a m a r a ɡ b a r m i n h a m a r u t i n w u n u s",
  "words": [
   [
@@ -44,43 +44,43 @@
   ],
   [
    "ألف",
-   0.92,
-   1.1
+   0.9325,
+   1.1125
   ],
   [
    "وربعمية",
-   1.1,
-   1.46
+   1.1125,
+   1.4725
   ],
   [
    "كيلو",
-   1.46,
-   2.12
+   1.4725,
+   2.1525
   ],
   [
    "والقمر",
-   2.12,
-   2.64
+   2.1525,
+   2.6725000000000003
   ],
   [
    "أكبر",
-   2.64,
-   3.0
+   2.6725000000000003,
+   3.0324999999999998
   ],
   [
    "منها",
-   3.0,
-   3.26
+   3.0324999999999998,
+   3.2924999999999995
   ],
   [
    "مرتين",
-   3.26,
-   3.68
+   3.2924999999999995,
+   3.7125000000000004
   ],
   [
    "ونص!",
-   3.68,
-   4.04
+   3.7125000000000004,
+   4.0725
   ]
  ],
  "say": "قُطْرَهَا حَوَالِي أَلْف وربعميت كِيلُو، وِالأَمَر أَكْبَر مِنْهَا مرتين وِنُصّ!",
@@ -100,5 +100,17 @@
   13,
   19
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "ألف",
+    "وربعمية",
+    "كيلو"
+   ],
+   "donor": "/tmp/fs_swap/FS-A49_L02/L02.c5.wav",
+   "say": "قطرها حَوَالِي أَلْف وِرُبْعُمِيت كِيلُو، وِالءَمَر أَكْبَر مِنْهَا مَرِّتِين وِنُصّ!",
+   "donor_flags": 0
+  }
+ ]
 }
