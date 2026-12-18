@@ -13,7 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lab_kit import build, THEMES
 import lab_slate_jan, lab_slate_feb, lab_slate_mar
 
-FIRST = dt.date(2027, 1, 2)
+AIR_SHIFT = dt.timedelta(days=-14)
+FIRST = dt.date(2026, 12, 19)
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 HASH = "#فى_سبيل_العلم #طازة_من_المعمل #علوم #بحث_علمي"
 CREDIT = ("🎵 Music: {track} by Kevin MacLeod (incompetech.com), CC BY 4.0\n"
@@ -23,6 +24,10 @@ def all_specs():
     specs = lab_slate_jan.S + lab_slate_feb.S + lab_slate_mar.S
     specs.sort(key=lambda s: s["date"])
     for s in specs:
+        # moaz Dec 18 21:21Z "start tomorrow": the slate (written Jan 2 - Mar 31) airs 14 days earlier,
+        # Sat Dec 19 2026 - Wed Mar 17 2027. Same weekdays, so themes and music are unchanged.
+        s.setdefault("slate_date", s["date"])
+        s["date"] = str(dt.date.fromisoformat(s["slate_date"]) + AIR_SHIFT)
         d = dt.date.fromisoformat(s["date"])
         s["n"] = (d - FIRST).days + 1
         s["code"] = f"FS-L{s['n']:03d}"
@@ -45,7 +50,7 @@ def publish(s):
     theme, _, track = THEMES[s["day"]]
     cite, url = s["src"]
     return {
-        "code": s["code"], "date": s["date"], "slot_utc": "15:00", "theme": theme,
+        "code": s["code"], "date": s["date"], "slot_utc": "15:00", "publishAt": s["date"] + "T15:00:00Z", "theme": theme,
         "title": s["title"],
         "caption": f"{s['hook']}\n{HASH}\n\n📄 {cite}\n{url}\n\n" + CREDIT.format(track=track[:-4].replace('_', ' ')),
         "first_comment": s["pin"], "badge": s["badge"],
