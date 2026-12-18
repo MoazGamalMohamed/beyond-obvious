@@ -107,7 +107,7 @@ def shot(c, i, u, d, t):
         wave_line(c, 80, 1000, 1000, t, lerp(0.07, 0.015, k), lerp(120, 50, k), lerp_c(RED, GREEN, k))
         ring(c, CX, 1450, 170, k, "", YEL, 1.0)
         tx(c, ar_num(round(60 * k)) + " ث", CX, 1450, 80, YEL, 1.0, 1, maxw=300)
-        text(c, "النفس", 150, 820, 50, WHITE, 1.0, maxw=200)
+        text(c, "نفسك", 150, 820, 50, WHITE, 1.0, maxw=200)
     elif i == 5:                                 # thrashing burns you out and you sink sooner
         k = smooth(seg(u, 0.1 * d, 0.95 * d))
         cam(c, 1.15, 520, 1000, t=t); sea(c, t)
@@ -121,7 +121,7 @@ def shot(c, i, u, d, t):
         bx0, by = 220, 1640
         b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(bx0, by - 40, bx0 + 640, by + 40), 20, 20); stroke(c, b, WHITE, 5, 1.0)
         c.drawRect(skia.Rect.MakeLTRB(bx0 + 10, by - 30, bx0 + 10 + 620 * (1 - k), by + 30), skia.Paint(Color=col(lerp_c(GREEN, RED, k), 0.8)))
-        text(c, "طاقة", bx0 + 320, by + 90, 46, WHITE, 1.0, maxw=200)
+        text(c, "بتتعب", bx0 + 320, by + 90, 46, WHITE, 1.0, maxw=200)
     elif i == 6:                                 # one: don't swim. Lie back, arms and legs spread
         k = smooth(seg(u, 0.15 * d, 0.8 * d))
         cam(c, 1.4, 560, 1050, t=t); sea(c, t)
@@ -164,7 +164,7 @@ def shot(c, i, u, d, t):
     elif i == 4: C("نفس سريع… دقيقة تقريبا", 0.0, color=YEL, px=92)
     elif i == 5: C("العوم بعنف = تغرق أسرع", 0.0, color=RED, px=92)
     elif i == 6: step(c, u, 1); C("نام على ضهرك… وافرد", 0.3, color=GREEN, px=92)
-    elif i == 7: step(c, u, 2); C("اطفو… ونفسك يهدى", 0.3, color=GREEN, px=96)
+    elif i == 7: step(c, u, 2); C("جسمك يطفو… ونفسك يهدى", 0.3, color=GREEN, px=96)
     elif i == 8: step(c, u, 3); C("بعد دقيقة: عوم أو نادي", 0.3, color=GREEN, px=90)
     elif i == 9: C("الأول تطفو… وبعدين تعوم", 0.3, color=WHITE, px=90)
 
