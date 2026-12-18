@@ -11,21 +11,25 @@ from lab_props import *
 
 META = {"code": "FS-L001", "theme": "حياتك اليومية", "lead": TOMATO,
         "music": os.path.join(HERE, "Fluffing_a_Duck.mp3"), "music_start": 0.0,
-        "cap_y": {0: 470}}
+        "cap_y": {0: 440, 5: 1680, 6: 1690, 8: 1640}}
 
 # (on-screen caption, estimated seconds until the voice lands)
+# Silent line (moaz Dec 18): no narration; the captions carry the whole story.
+# Durations come from reading time (see lab_engine.read_time), with scene minimums.
 LINES = [
-    ("العربية البطيئة اللي سبقتها… هتلاقيها جنبك في الإشارة", 4.6),
-    ("عالم أيرلندي حسبها… ونشرها في بحث علمي", 5.0),
-    ("سبقت الميكروباص ٥ ثواني بس", 3.4),
-    ("والإشارة بتقلب كل نص دقيقة", 3.4),
-    ("فرصة إنه يلحقك في أول إشارة", 4.8),
-    ("بعد ٨ إشارات؟", 5.6),
-    ("الأحمر بياكل السبق بتاعك", 5.6),
-    ("حساب على شارع مثالي… وشوارع القاهرة ليها رأي تاني", 5.2),
-    ("دي رياضيات… مش حظ", 5.0),
-    (None, 6.2),
+    ("العربية البطيئة اللي سبقتها… هتلاقيها جنبك في الإشارة. ودي مش نحس… دي رياضيات!", 0),
+    ("عالم أيرلندي اسمه كونور بولاند حسبها… ونشرها في بحث علمي سنة ٢٠٢٦", 0),
+    ("تخيل إنك سابق الميكروباص ٥ ثواني بس", 0),
+    ("والإشارة بتقلب كل نص دقيقة", 0),
+    ("فرصة إنه يلحقك في أول إشارة؟ ٤٢ مرة من كل ١٠٠", 0),
+    ("ولو فضلتوا ماشيين ٨ إشارات؟ أكتر من ٩٨ من كل ١٠٠… هيبقى جنبك", 0),
+    ("السر: الأحمر بياكل السبق بتاعك… انت بتقف تستنى، وهو بيوصل قبل ما يخضر", 0),
+    ("بس ده حساب على شارع مثالي… وشوارع القاهرة ليها رأي تاني", 0),
+    ("الميكروباص وقف جنبك؟ متتعصبش… دي رياضيات، مش حظ", 0),
+    (None, 0),
 ]
+FLOOR = [4.2, 4.0, 3.2, 3.6, 4.2, 4.8, 4.6, 4.2, 3.6, 5.2]
+LINES = [(cap, max(f, read_time(cap))) for (cap, _), f in zip(LINES, FLOOR)]
 
 ROAD_Y = 1000      # top of the side-view road
 LANE_CAR = ROAD_Y + 175
@@ -119,14 +123,14 @@ AR = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 def s5(c, t, d):
     for k in range(8):
         r, q = divmod(k, 4)
-        x, y = 200 + q * 230, 760 + r * 300
+        x, y = 200 + q * 230, 650 + r * 270
         on = t > 0.4 + k * 0.42
         sticker(c, t, 0.1 + k * 0.06, x, y,
                 lambda cc, on=on: traffic_light(cc, 0, 0, 0.62, "red" if on else "green", pole=110))
     f = ease(lin(t, 0.4, 0.4 + 8 * 0.42))
-    bar(c, 110, 1180, 860, 90, 0.98 * f, TOMATO)
+    bar(c, 110, 1000, 860, 90, 0.98 * f, TOMATO)
     if t > 0.4 + 8 * 0.42:
-        sticker(c, t, 0.4 + 8 * 0.42, 540, 1380,
+        sticker(c, t, 0.4 + 8 * 0.42, 540, 1230,
                 lambda cc: (rrect(cc, -330, -85, 660, 170, 46, LEMON, ow=8),
                             text(cc, "أكتر من ٩٨٪", 0, 8, 100, INK, "Black")))
 
@@ -158,10 +162,6 @@ def s8(c, t, d):
     traffic_light(c, 960, ROAD_Y + 40, 1.0, "red")
     car_side(c, 700, LANE_CAR, 0.85, GRAPE, wave=t if t > 0.6 else 0.0)
     microbus_side(c, 640, LANE_BUS, 0.95)
-    for k in range(3):
-        if t > 1.0 + k * 0.3:
-            y = 640 - (t - 1.0 - k * 0.3) * 60
-            text(c, "♪", 600 + k * 70, y, 64, GRAPE, "Black", a=int(255 * clamp(2.2 - (t - 1.0 - k * 0.3))))
 
 # ------------------------------------------------------------------ 9 follow + tomorrow
 def s9(c, t, d):

@@ -155,7 +155,7 @@ def caption(c, s, t, d, y=1560, size=74, col=INK, box=WHITE, pop=0.35):
     """Caption sticker for a line: pops in with a bounce, never fades in at t<=0 for line 0."""
     if not s: return
     k = 1.0 if t <= 0 else back(lin(t, 0, pop))
-    img = _txt_img(s, size, col, "Black", 0, WHITE, 900)
+    img = _txt_img(s, size, col, "Black", 0, WHITE, 940)
     bw, bh = img.width() + 70, img.height() + 30
     c.save()
     c.translate(W / 2, y)
@@ -190,6 +190,11 @@ def sticker(c, t, t0, x, y, draw, dur=0.4):
     if t < t0: return
     k = back(lin(t, t0, t0 + dur))
     c.save(); c.translate(x, y); c.scale(k, k); draw(c); c.restore()
+
+def read_time(s, wps=2.6, lead=1.3):
+    """Seconds a viewer needs to read a caption on a silent short."""
+    if not s: return 0.0
+    return lead + len(s.split()) / wps
 
 # ---------------------------------------------------------------- frame + render
 class Episode:
