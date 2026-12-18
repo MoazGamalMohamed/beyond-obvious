@@ -112,7 +112,13 @@ def main(old, new):
                 # the SAME audio around a splice: a shorter or missing sound is an eaten word (T003 «بيه» b ii -> b i)
                 print(f"{L} STEP BACK  «{t}» lost a sound: «{' '.join(p_old)}» -> «{' '.join(p_new)}»"); step_back += 1
         if med:
-            d = max((abs(fs_pace.off(r, med)) for t0, t1, r in fs_pace.runs(nw) if t1 - t0 >= fs_pace.MIN_RUN), default=0)
+            # Dec 18 (T003 v6 L09): only the speech runs that hold NEW audio are judged. The untouched «القصة الجاية
+            # هتصدمك» (same samples as v5) read +13% in v5 and +19% now: the listener counts phones differently on
+            # the same audio and the episode median moved with other lines. The same audio cannot be a step back.
+            sw = [(w[1], w[2]) for w in (nj.get("words") or []) if norm(w[0]) in swapped]
+            lo_, hi_ = (min(x[0] for x in sw) - 0.2, max(x[1] for x in sw) + 0.2) if sw and not whole else (-1, 1e9)
+            d = max((abs(fs_pace.off(r, med)) for t0, t1, r in fs_pace.runs(nw)
+                     if t1 - t0 >= fs_pace.MIN_RUN and t1 > lo_ and t0 < hi_), default=0)
             if d > fs_pace.TOL:
                 print(f"{L} STEP BACK  pace {d:+.0%} off the episode ({med:.1f} phones/s)"); step_back += 1
         print(f"{L}: changed, judged")
