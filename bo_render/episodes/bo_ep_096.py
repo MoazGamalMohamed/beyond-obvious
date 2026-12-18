@@ -15,7 +15,7 @@ import bo_nb as B
 from bo_nb import D, W, H, prog, ease, ease_out, ease_out_back, lerp, clamp, INK, WHITE, GOLD, TEAL, CORAL, YELLOW, RED
 
 META = dict(id="BO-096", hook="WHY YOUR EARS\n*POP* ON A PLANE", hook_out=2.0, hook_y=250, bpm=110, peak="slam",
-            cta_mark="why", comment="Takeoff or landing: which hurts your ears more? 👇", cap_y=1330, cta_y=1200,
+            cta_mark="why", comment="Takeoff or landing: which is worse? 👇", cap_y=1330, cta_y=1200,
             next_tease="Stretch a rubber band on your lip. It gets warm. Why?")
 
 SCRIPT = [
@@ -131,7 +131,7 @@ def ear(ctx, t, bulge, tube_open, n_in, n_out):
     ctx.rectangle(-400, -70, 250, 140); ctx.set_source_rgb(1, 1, 1); ctx.fill()                 # ear canal
     D.text(ctx, "outside air", -280, -100, 30, (0.30, 0.33, 0.48))
     D.text(ctx, "middle ear", 60, -175, 30, (0.30, 0.33, 0.48))
-    D.text(ctx, "to throat", 250, 200, 30, (0.30, 0.33, 0.48))
+    D.text(ctx, "to throat", 150, 300, 30, (0.30, 0.33, 0.48))
     ctx.arc(60, 0, 150, 0, 2 * math.pi); ctx.set_source_rgb(1, 0.97, 0.94); ctx.fill_preserve()
     ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()                               # middle ear
     tw = lerp(14, 46, tube_open)
@@ -196,7 +196,7 @@ def screen(ctx, t, tl):
         a = ease_out_back(prog(t, s("why"), s("why") + 0.35))
         ear_card(ctx, t, tl, a, 0.0, 0.0, 8, 8, label="EUSTACHIAN TUBE", lbg=TEAL)
         if a > 0.5:
-            B.red_arrow(ctx, 540 + 300, 640 + 230, -2.6, t, L=90)
+            B.red_arrow(ctx, 540 + 200, 640 + 175, -2.6, t, L=90)
     if t >= s("loop"):
         yy = ease(prog(t, s("loop"), s("loop") + 0.6))
         ear_card(ctx, t, tl, ease_out_back(prog(t, s("loop"), s("loop") + 0.35)), 0.0, yy, 8, 8, label="YAWN = OPEN THE TUBE", lbg=YELLOW)
