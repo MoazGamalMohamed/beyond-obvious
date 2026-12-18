@@ -1,6 +1,6 @@
 {
- "_comment": "Dec 18 03:1xZ: T003 L9 «ومشي» only (moaz 20:48Z: kasra on م). The 10-word clause swap timed out at 180 min: «تلتمية» lost its construct t in every take of this line.",
- "shards": 1,
+ "_comment": "Dec 18 03:5xZ: «ومشي» retries after the join check stopped counting a final-ii y glide as a consonant (T003 L9: 2 clean donors refused for «$ y» vs «$»).",
+ "shards": 2,
  "jobs": [
   {
    "code": "FS-T003",
@@ -11,7 +11,18 @@
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 20:48Z «ومشى has kasra on meem not fatha»; swap only that word into v5 L9"
+   "why": "moaz 20:48Z «ومشى» kasra on م; 3 clean donors last run, joins refused on a y glide"
+  },
+  {
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 0,
+   "words": "ومشي",
+   "k": 16,
+   "min_clean": 3,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "same family rule (CiCi verbs); the 6-word clause swap timed out on «تلتمية»"
   }
  ]
 }

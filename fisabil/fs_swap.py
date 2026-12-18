@@ -135,8 +135,15 @@ def _cons(per):
     (the listener's own noise on the SAME audio: «ستراسبورج» s/S, «طن» nn/n; heavy-light is judged by the gate)."""
     import fs_gate
     out = []
-    for s in per:
+    for i, s in enumerate(per):
         if fs_gate._V(s.lower()):
+            continue
+        # Dec 18 (T003 L9 «ومشي»): the same final long ii heard «m i $ y» on the donor and «m i $ i» after the splice
+        # -> a y (w) that no vowel follows is the listener's spelling of ii (uu), not a consonant; after an a-vowel it
+        # stays (the diphthongs of «شاي», «جو»)
+        nx = per[i + 1].lower() if i + 1 < len(per) else ""
+        pv = per[i - 1].lower() if i else ""
+        if s in ("y", "j", "w") and not (nx and fs_gate._V(nx)) and not pv.startswith(("a", "æ", "ɑ")):
             continue
         s = s[0] if len(s) == 2 and s[0] == s[1] else s
         out.append(_EMPH.get(s, s))
