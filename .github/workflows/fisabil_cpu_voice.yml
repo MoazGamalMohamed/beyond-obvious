@@ -121,25 +121,48 @@ jobs:
                  FS_NATIVE_DIR=$FS_PRIV/native FS_NATIVE_PRIVATE=$FS_PRIV/priv/ PYTHONUNBUFFERED=1
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
           set +e; set +o pipefail; T0=$(date +%s); NF=0
+          push() { for i in 1 2 3 4 5 6 7 8; do
+              git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+              git rebase --abort 2>/dev/null || true; sleep $(( i * 5 + RANDOM % 9 ))
+            done; }
+          # Dec 18: an episode cut off by the time limit is saved to gpu_takes_part/<CODE>/ (finished lines + passes) and
+          # the next runner resumes from it (FS_RESUME=1 keeps every line already voiced); before, T008 lost 3 h of takes.
+          export FS_RESUME=1
           for c in $CODES; do
             [ $(( $(date +%s) - T0 )) -gt 17400 ] && { echo "out of time before $c"; break; }
             rm -rf /tmp/chk && mkdir -p /tmp/chk && git fetch -q origin "$GITHUB_REF_NAME" && \
               (git archive FETCH_HEAD "$TD/$c" 2>/dev/null | tar -x -C /tmp/chk 2>/dev/null); \
               python3 -I fs_takes_ok.py $c /tmp/chk/$TD/$c && { echo "$c already voiced with the trained voices"; continue; }
+            rm -rf /tmp/takes/$c /tmp/takes/${c}_r /tmp/takes/${c}_r3 /tmp/part && mkdir -p /tmp/takes /tmp/part
+            (git archive FETCH_HEAD "gpu_takes_part/$c" 2>/dev/null | tar -x -C /tmp/part 2>/dev/null)
+            if [ -d /tmp/part/gpu_takes_part/$c/main ]; then
+              cp -r /tmp/part/gpu_takes_part/$c/main /tmp/takes/$c
+              [ -d /tmp/part/gpu_takes_part/$c/r ] && cp -r /tmp/part/gpu_takes_part/$c/r /tmp/takes/${c}_r
+              [ -d /tmp/part/gpu_takes_part/$c/r3 ] && cp -r /tmp/part/gpu_takes_part/$c/r3 /tmp/takes/${c}_r3
+              echo "$c: resuming from $(ls /tmp/takes/$c | grep -c 'L...json') saved lines"
+            fi
             for att in 1 2 3 4; do   # Dec 17: parallel runners share one IP; Hugging Face answers 429 -> wait it out, retry
               timeout $(( 20400 - ( $(date +%s) - T0 ) )) python3 -I fs_gate_batch.py /tmp/takes $c > /tmp/takes_$c.log 2>&1 || echo "$c rc=$?"
               grep -q "429 Too Many Requests" /tmp/takes_$c.log && [ ! -f /tmp/takes/$c/FIXED ] || break
               echo "$c: Hugging Face rate limit, retry $att in $((att*90)) s"; sleep $((att*90))
             done
             grep -E "=>|VOICE MODEL" /tmp/takes_$c.log | tail -12
-            [ -f /tmp/takes/$c/FIXED ] || { echo "$c not finished"; tail -25 /tmp/takes_$c.log | grep -vE "/home/runner/work/_temp/priv"; NF=$((NF+1)); [ $NF -ge 2 ] && [ $(( $(date +%s) - T0 )) -lt 900 ] && { echo "voicer is failing at once: stopping this shard"; exit 1; }; continue; }
+            if [ ! -f /tmp/takes/$c/FIXED ]; then
+              echo "$c not finished"; tail -25 /tmp/takes_$c.log | grep -vE "/home/runner/work/_temp/priv"
+              if ls /tmp/takes/$c/L??.json > /dev/null 2>&1; then
+                P=gpu_takes_part/$c; rm -rf $P && mkdir -p $P && cp -r /tmp/takes/$c $P/main
+                [ -d /tmp/takes/${c}_r ] && cp -r /tmp/takes/${c}_r $P/r; [ -d /tmp/takes/${c}_r3 ] && cp -r /tmp/takes/${c}_r3 $P/r3
+                find $P -name 'L??.c*' -delete
+                git add --sparse $P && git commit -qm "Fi Sabil: partial takes $c, $(ls $P/main | grep -c 'L...json') lines (resumes next run)" && push
+              fi
+              NF=$((NF+1)); [ $NF -ge 2 ] && [ $(( $(date +%s) - T0 )) -lt 900 ] && { echo "voicer is failing at once: stopping this shard"; exit 1; }; continue
+            fi
             mkdir -p $TD/$c && rm -f $TD/$c/L*
             cp /tmp/takes/$c/L??.json /tmp/takes/$c/L??.wav /tmp/takes/$c/FIXED $TD/$c/
             grep -vE "/home/runner|FS_PRIV|native/" /tmp/takes_$c.log | tail -400 > $TD/$c.log
             git add --sparse $TD/$c $TD/$c.log
             git commit -qm "Fi Sabil: CPU takes $c (shard $SHARD, run $GITHUB_RUN_ID)" || continue
-            for i in 1 2 3 4 5 6 7 8; do
-              git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
-              git rebase --abort 2>/dev/null || true; sleep $(( i * 5 + RANDOM % 9 ))
-            done
+            push
+            git cat-file -e "HEAD:./gpu_takes_part/$c" 2>/dev/null && git rm -rq "gpu_takes_part/$c" && \
+              git commit -qm "Fi Sabil: $c finished, partial takes removed" && push
           done

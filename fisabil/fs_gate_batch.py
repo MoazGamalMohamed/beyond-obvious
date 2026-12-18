@@ -65,10 +65,11 @@ for c in CODES:
         if voice(c, K1, d, log=log) != 0:
             print(c, "first pass failed", flush=True); continue
         open(f"{d}/DONE", "w").close()
-    b = bad_lines(d)
+    b = bad_lines(d) if not os.path.exists(f"{d}/R2") else []   # R2: second pass already merged (resumed run)
     if b:
         voice(c, K2, d + "_r", ",".join(b), log=log)
         print(c, "retried", b, "replaced", merge(d), flush=True)
+    open(f"{d}/R2", "w").close()
     b = hard_lines(d)
     if b:                                                  # third pass: up to 10 more takes on what still fails
         voice(c, K3, d + "_r3", ",".join(b), log=log)

@@ -111,6 +111,14 @@ def word_times(p,text):
     return [[w,round(s,3),round(e,3)] for w,(s,e) in zip(sw,tms)]
 for i in idx:
     who,text,_=EP["lines"][i]; spk=VOICE[who]; btext=text.replace(":","،")
+    # Dec 18: a runner that hits its time limit saves the lines it finished (gpu_takes_part/); the next runner starts from
+    # them (FS_RESUME=1) instead of voicing the whole episode again. Kept only for the same text and the same voice.
+    _o=f"{OUT}/L{i:02d}.json"
+    if os.environ.get("FS_RESUME") and os.path.exists(_o) and os.path.exists(_o[:-5]+".wav"):
+        try: _x=json.load(open(_o))
+        except Exception: _x={}
+        if _x.get("text")==text and _x.get("model")==(ME if who=="E" else MODEL):
+            print(f"   => line {i}: kept the take finished before the last runner stopped",flush=True); continue
     # a line moaz already approved word for word (FS_REUSE_DIR/<md5 of text>.json+.wav, same speaker and model) is reused
     # as is: the Physics of Danger closing line is identical in every short (moaz OK'd it in P013, Dec 14)
     # Dec 17: the approved takes live IN THE REPO (fisabil/reuse/) so GitHub runners reuse them too (before, the dir was
