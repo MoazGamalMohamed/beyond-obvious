@@ -40,7 +40,7 @@ SPEC = {
               "actor": {"pose": "stand", "x": 0.5, "y": 1350, "s": 0.6, "rim": "GOLD"}},
         "I": {"scene": "count", "audio": "peak", "cam": (CX, 1000), "total": 28, "survived": 1, "name": "فيسنا", "lit": GOLD},
         "Z": {"scene": "endcard", "audio": "end", "motif": "spark",
-              "tease": "بكرة: مركب غرق في بحر متجمد، وطاقمه كله عاش سنتين على الجليد"},
+              "tease": "بكرة: مركب غرق في بحر متجمد، وطاقمه كله عاش سنة ونص على الجليد"},
     },
 }
 if __name__ == "__main__":
