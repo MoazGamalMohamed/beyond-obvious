@@ -1,17 +1,39 @@
 {
- "_comment": "Dec 18 20:1xZ: T010 L8 fact fix (story thread's flag). One shard: the account job cap is full.",
- "shards": 1,
+ "_comment": "Dec 18 20:2xZ: Shackleton facts in T013 L9 / T014 L0, L8 (سنتين -> سنة ونص) on retargeted side bases.",
+ "shards": 3,
  "jobs": [
   {
-   "code": "FS-T010",
-   "base": "gpu_takes_local/FS-T010x",
-   "line": 8,
-   "words": "من,نص,عرض",
+   "code": "FS-T013",
+   "base": "gpu_takes_local/FS-T013x",
+   "line": 9,
+   "words": "وطاقمه,كله,عاش,سنة,ونص,على,الجليد",
    "k": 16,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "FACT: Alvarenga drifted ~10,800 km; the Pacific is ~19,000 km wide, so «أطول من عرض المحيط الهادي» was false -> «أطول من نص عرض» (true). Side base retargeted."
+   "why": "FACT (story thread's check): Endurance beset Jan 1915, crew rescued Aug 1916 = about 19 months, not two years -> «سنة ونص». Tail from the comma pause (also fixes «وطاقمه» heavy ط)."
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_local/FS-T014x",
+   "line": 0,
+   "words": "عاشوا,سنة,ونص,على,التلج,ورجعوا,كلهم",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "FACT (story thread's check): Endurance beset Jan 1915, crew rescued Aug 1916 = about 19 months, not two years -> «سنة ونص». Tail from the … pause."
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_local/FS-T014x",
+   "line": 8,
+   "words": "سنة,ونص,في,الجليد",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "FACT (story thread's check): Endurance beset Jan 1915, crew rescued Aug 1916 = about 19 months, not two years -> «سنة ونص». Line start to the comma pause."
   }
  ]
 }
