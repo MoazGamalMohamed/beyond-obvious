@@ -1,39 +1,83 @@
 {
- "_comment": "Dec 18 20:1xZ: rerun of the shard that died at checkout (GitHub 502s): T006 L0 (airs Mon Dec 21) + T013 L7.",
- "shards": 2,
+ "_comment": "Dec 18 20:3xZ: rerun of the December story hard-flag jobs whose runners died at checkout (GitHub outage, run 50374359033 shards 2-5). Same jobs as ab9eb3e3.",
+ "shards": 6,
  "jobs": [
   {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
+   "code": "FS-T008",
+   "base": "gpu_takes_d16/FS-T008",
    "line": 0,
-   "words": "سنة,ألف,تسعمية,وتسعتاشر",
+   "words": "وطلعوا",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz's hundreds rule: «تُسْعُمِيَّة» damma + the و; whole number from the line start, join in the comma pause (rerun: shard 0 of 50374359033 died at checkout)"
+   "why": "heavy_light: ط heard light"
   },
   {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 0,
-   "words": "موجة",
+   "code": "FS-T012",
+   "base": "gpu_takes_d16/FS-T012",
+   "line": 1,
+   "words": "تايلاند",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "«موجة»: ج with a fatha, said once"
+   "why": "light_heavy on ت of «تايلاند»"
+  },
+  {
+   "code": "FS-T012",
+   "base": "gpu_takes_d16/FS-T012",
+   "line": 5,
+   "words": "غطاسين",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy/light: ط of «غطاسين»"
   },
   {
    "code": "FS-T013",
    "base": "gpu_takes_d16/FS-T013",
-   "line": 7,
-   "words": "ومشيت",
-   "k": 16,
+   "line": 0,
+   "words": "عاشت",
+   "k": 20,
    "min_clean": 2,
-   "tries": 6,
+   "tries": 8,
    "strict_pace": true,
-   "why": "Egyptian وِمِشْيِت (rerun: lost at checkout)"
+   "why": "final ت before the pause not heard"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_local/FS-T014x",
+   "line": 1,
+   "words": "سنة,ألف,تسعمية,وأربعتاشر",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz's rule: و after the hundreds (script changed after the take); side base retargeted"
+  },
+  {
+   "code": "FS-T015",
+   "base": "gpu_takes_d16/FS-T015",
+   "line": 3,
+   "words": "ويصطاد",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy_light: ص/ط of «ويصطاد»"
+  },
+  {
+   "code": "FS-T015",
+   "base": "gpu_takes_d16/FS-T015",
+   "line": 6,
+   "words": "بالصدفة",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy_light: ص of «بالصدفة»"
   }
  ]
 }
