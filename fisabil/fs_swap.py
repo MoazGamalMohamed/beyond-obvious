@@ -230,6 +230,14 @@ def words_check(before, after, donor, text, i0, i1):
     for k, edge in ((i0 - 1, -1), (i1 + 1, +1)):
         # Dec 18 (T004 L0 «أيام» «< a yy aa m» -> «< a yy aa m u»): one extra vowel at the splice edge shifts the
         # 2-phone side window (aa m -> m u) and read as a changed vowel; the whole word must ALSO show the loss
+        # Dec 18 (T006 L4 «والناس غِرْقِت»): the old take linked «والناس» into a «غْرِقِت» cluster with an extra «u»
+        # («w a nn aa z u»); the right word starts with a vowel and the extra u is gone. A final vowel that the
+        # neighbour's TARGET does not have (it ends in a consonant letter) is a linking vowel, not part of the word
+        import fs_gate as _G
+        _bk, _ak = g("b", k) if 0 <= k < n else [], g("a", k) if 0 <= k < n else []
+        if edge < 0 and len(_bk) >= 2 and _ak == _bk[:-1] and _G._V(_bk[-1].lower()) and not _G._V(_bk[-2].lower()) \
+                and FT.bare(tg[k])[-1:] not in "اىيوةه":
+            continue
         if 0 <= k < n and g("b", k) and _eaten(_vows(side("b", k)), _vows(side("a", k)), edge) \
                 and _eaten(_vows(g("b", k)), _vows(g("a", k)), edge):
             probs.append(f"neighbour «{toks[k]}» was «{' '.join(g('b', k))}», now «{' '.join(g('a', k))}»")

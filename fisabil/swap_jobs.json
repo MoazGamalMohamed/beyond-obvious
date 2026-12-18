@@ -1,61 +1,28 @@
 {
- "_comment": "Dec 18 16:2xZ: T004 (airs Sat Dec 19 12:30 PM CST) L0 «ومشي» with «في» (last joins failed on the في seam) + L9 new teaser; T005 (Dec 20) L0 reworded whole line + L9 «غرّقت»; T006 (Dec 21) L0 «وتسعتاشر» whole line + L4 «غرقت». Runs with the fixed pause-at-join and the b ear note.",
- "shards": 6,
+ "_comment": "Dec 18 17:0xZ: T004 L0 «ومشي» two ways at once (alone on the real base; with «في» on side base FS-T004x, copy of the real takes) — airs Sat 12:30 PM CST. T006 L4 «غرقت» again: neighbour check now lets «والناس» drop the linking u the old «غْرِقِت» cluster needed.",
+ "shards": 3,
  "jobs": [
   {
    "code": "FS-T004",
    "base": "gpu_takes_d16/FS-T004",
+   "line": 0,
+   "words": "ومشي",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "moaz: ومشي kasra on meem"
+  },
+  {
+   "code": "FS-T004",
+   "base": "gpu_takes_local/FS-T004x",
    "line": 0,
    "words": "ومشي,في",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz: ومشي kasra on meem; في seam failed alone"
-  },
-  {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
-   "line": 9,
-   "words": "*",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "true-to-scale teaser «مِيَّات الناس في مدينة واحدة رقصوا»"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 0,
-   "words": "*",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "reworded «مِيَّات الناس… رقصوا… يقدروا يبطّلوا» + و after hundreds"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 9,
-   "words": "غرقت",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "«غَرَّقِت» shadda (transitive)"
-  },
-  {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 0,
-   "words": "*",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "و after hundreds: «وتسعتاشر»"
+   "why": "same, with the في seam"
   },
   {
    "code": "FS-T006",
