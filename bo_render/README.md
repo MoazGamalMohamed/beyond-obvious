@@ -20,3 +20,19 @@ python bo_eqqa.py bo_ep_069 qa/eq.png         # equation QA (only if EQS present
 ```
 Voices: noodle = am_puck, pip = af_heart. Posting: the rendered mp4 goes to `videos/`, a row is
 appended to `schedule.json` (FB/IG/TikTok/Threads); the daily-ops routine uploads to YouTube.
+
+## Self-contained kit + GitHub render (Dec 18 2026)
+`kit/` now holds the whole engine (bo_nb, bo_draw, bo_qa, bo_eqqa, core, draw, music_wl, speakable,
+wer_util, wl_kit mixer, micro_clean_audio, pub_meta.json); `fonts/` holds Fredoka (OFL-1.1). Paths are
+kit-relative: `BO_ROOT` = dir holding `models/` (only needed to make NEW narration), `BO_WORK` = scratch.
+Per-episode publish metadata for new episodes: `meta/BO-NNN.json` (same keys as pub_meta.json).
+```
+cd bo_render; export PYTHONPATH=$PWD/kit BO_ROOT=<models parent> BO_WORK=/tmp/bowork
+python3 episodes/bo_ep_NNN.py tl                    # timeline + TTS (cached)
+python3 episodes/bo_ep_NNN.py frame 1,9,30 f.png    # look at stills
+python3 episodes/bo_ep_NNN.py vo vo/BO-NNN          # export the narration wavs -> commit them
+```
+Then push the episode + `vo/BO-NNN/` (+ `meta/BO-NNN.json`) and dispatch
+`.github/workflows/render_bo.yml` with `episodes=BO-NNN,...` (one job per episode, render + bo_qa +
+bo_eqqa gate, artifact `bo-video-BO-NNN`). The runner seeds the TTS cache from `vo/` so it renders the
+previewed audio exactly and needs no voice model.
