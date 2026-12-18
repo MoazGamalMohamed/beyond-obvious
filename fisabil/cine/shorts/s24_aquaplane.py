@@ -143,7 +143,7 @@ def shot(c, i, u, d, t):
     elif i == 6: step(c, u, 1); C("شيل رجلك بالراحة", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("الدريكسيون مستقيم", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 3); C("من غير فرامل جامدة", 0.3, color=GREEN, px=96)
-    elif i == 9: C("في المطر… هدّي من الأول", 0.3, color=WHITE, px=92)
+    elif i == 9: C("في المطر… هدي من الأول", 0.3, color=WHITE, px=92)
 
 
 def cfg():

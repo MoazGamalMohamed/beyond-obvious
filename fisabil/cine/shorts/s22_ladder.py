@@ -96,7 +96,7 @@ def shot(c, i, u, d, t):
         angle_arc(c, foot, ang, 0.9)
         if i == 5:
             arrow(c, foot[0] - 120, FL + 70, foot[0] + 40, FL + 70, GREEN, 10, 1.0, head=30)
-            text(c, "مسكة الأرض", foot[0] + 20, FL + 150, 46, GREEN, 1.0, maxw=360)
+            text(c, "الأرض", foot[0] + 20, FL + 150, 46, GREEN, 1.0, maxw=360)
         text(c, "زقة", foot[0] - push * k / 2, FL - 100, 52, RED, k, maxw=200)
     elif i == 6:                                 # one: the 1-in-4 rule
         k = smooth(seg(u, 0.1 * d, 0.6 * d)); m = smooth(seg(u, 0.5 * d, 0.9 * d))
@@ -155,7 +155,7 @@ def shot(c, i, u, d, t):
     elif i == 6: step(c, u, 1); C("واحد لأربعة", 0.3, color=GREEN, px=110)
     elif i == 7: step(c, u, 2); C("حد يمسك رجل السلم", 0.3, color=GREEN, px=96)
     elif i == 8: step(c, u, 3); C("وسطك بين الجنبين", 0.3, color=GREEN, px=100)
-    elif i == 9: C("٣ نقط على السلم دايما", 0.3, color=GREEN, px=96)
+    elif i == 9: C("إيدين ورجل… دايما على السلم", 0.3, color=GREEN, px=96)
 
 
 def cfg():

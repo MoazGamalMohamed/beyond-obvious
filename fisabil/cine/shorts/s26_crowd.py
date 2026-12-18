@@ -195,7 +195,7 @@ def shot(c, i, u, d, t):
     elif i == 8: step(c, u, 3); C("ابعد عن الحيطان والحواجز", 0.3, color=YEL, px=84)
     elif i == 9:
         C("قوم بسرعة", 0.0, 0.45 * d - 0.1, color=GREEN, px=104)
-        C("أو اتكوّر وغطي راسك", 0.45 * d, color=YEL, px=96)
+        C("أو اتكور وغطي راسك", 0.45 * d, color=YEL, px=96)
 
 
 def cfg():
