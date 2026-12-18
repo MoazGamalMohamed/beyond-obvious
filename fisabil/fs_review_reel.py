@@ -1,7 +1,8 @@
 """One review video for a whole batch of voiced episodes, so moaz can hear a week in one sitting and name any word by
 episode and line:
 
-    python -I fs_review_reel.py OUT.mp4 "BATCH TITLE" CODE=TAKESDIR[@air label] [CODE=TAKESDIR[@label] ...]
+    python -I fs_review_reel.py OUT.mp4 "BATCH TITLE" CODE=TAKESDIR[@air label][#2,7] [CODE=TAKESDIR[@label] ...]
+    #2,7 = play only those lines (counted from 1), e.g. the lines fixed since the last review
 
 TAKESDIR holds the final takes of one episode (L00.wav + L00.json ...; the json carries the line text). Every line is
 played as voiced, with the same pause after it as the release package (0.45 s after . ? !, else 0.3 s); while it plays
@@ -67,8 +68,10 @@ def main():
     audio.append(np.zeros(int(2.0 * SR), np.float32)); segs.append((p, 2.0, title))
     for s in specs:
         code, rest = s.split("=", 1)
+        rest, _, sel = rest.partition("#")
         d, _, air = rest.partition("@")
         js = sorted(glob.glob(os.path.join(d, "L??.json")))
+        keep = {int(v) - 1 for v in sel.split(",") if v.strip()} if sel else set(range(len(js)))
         if not js:
             print(code, "no takes in", d); continue
         first = json.load(open(js[0]))["text"]
@@ -78,9 +81,12 @@ def main():
             first = re.search(r'title="([^"]+)"', src).group(1)
         except Exception:
             pass
-        p = os.path.join(tmp, "c%04d.png" % n); card(p, code, air, first, "عدد السطور: %d" % len(js), big=True); n += 1
+        foot = "عدد السطور: %d" % len(js) if not sel else "السطور المصلحة: " + "، ".join(str(k + 1) for k in sorted(keep))
+        p = os.path.join(tmp, "c%04d.png" % n); card(p, code, air, first, foot, big=True); n += 1
         audio.append(np.zeros(int(1.5 * SR), np.float32)); segs.append((p, 1.5, "%s  %s" % (code, air)))
         for k, j in enumerate(js):
+            if k not in keep:
+                continue
             x = json.load(open(j)); a, sr = sf.read(j[:-5] + ".wav", dtype="float32")
             if a.ndim > 1: a = a.mean(1)
             if sr != SR:
