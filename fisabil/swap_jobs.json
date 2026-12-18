@@ -1,17 +1,17 @@
 {
- "_comment": "Dec 18 08:1xZ: T003 L06 fallback in a separate base (FS-T003x, copy of the approved takes): «…منه تقريبًا» = the true fact (Yamaguchi was ~3 km from both hypocentres, not exactly the same) and no «بْط» cluster. Installed only if moaz picks it; the «بالظبط» attempt (run 50243333017 shard 1) keeps running on the real base.",
+ "_comment": "Dec 18 10:0xZ: P015 L2 backup in a side base (FS-P015x, copy of the current P015 takes): «وده اللي بيخلّي اتنين يموتوا بدل واحد.» drops «بالظبط» (b never released, 0/30 takes) and «يغرقوا» (light ر never reached 0.78). Installed only if moaz picks it.",
  "shards": 1,
  "jobs": [
   {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003x",
-   "line": 6,
+   "code": "FS-P015",
+   "base": "gpu_takes_local/FS-P015x",
+   "line": 2,
    "words": "*",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "fallback for moaz's «بالظبط» b note: 3 h run never released the b"
+   "why": "backup line 2 without بالظبط/يغرقوا (both failed every take Dec 18)"
   }
  ]
 }
