@@ -22,6 +22,7 @@ ME=os.environ.get("FS_VOICE_MODEL_E")
 if (not ME or ME=="stock" or ME==MODEL) and not os.environ.get("FS_ALLOW_STOCK"):
     sys.exit("FS_VOICE_MODEL_E must be Mariam's trained model (mergedM3); stock or unset is refused")
 TTS_E=tts if not ME or ME==MODEL else (VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz") if ME=="stock" else VoiceTutTTS.from_pretrained(ME,device=DEV,dtype=DT,language="arz"))
+VARIANTS=json.load(open(os.environ["FS_VARIANTS"])) if os.environ.get("FS_VARIANTS") else {}
 PLAIN=os.environ.get("FS_PLAIN")=="1"          # Dec 13: plain script text; only moaz-source words keep their vowels; no spelling flips
 SSL=None
 if os.environ.get("FS_SSL_REF")=="1":          # moaz's reading of this exact line (private native index): per-word SSL distance
@@ -40,7 +41,13 @@ PAUSE_AFTER={"بجد":0.18}
 PAUSE_PAIR={("غاز","سام"):0.07}
 LOCKED={"الكوباية","كوباية"}   # words whose accepted spoken form must never be swapped by the retry cycle
 MOAZ_VOWEL={"فراخ":("r",("aa","a","ae")),"سبعمية":("s",("u","U","uu")),"نشف":("$$",("i","I","ii")),"بتدمع":("d",("a","A","aa")),"تنقذ":("t",("i","I","ii")),"تخنق":("t",("u","U","uu")),"تخلطش":("l",("i","I","ii"))}
-MOAZ_VOWEL2={"فراخ":("f",("i","I"))}   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
+MOAZ_VOWEL2={"فراخ":("f",("i","I")),
+             # moaz Dec 14 23:51Z (FS-T001): فيه/فيها kasra on ف (never fee-), وِسط, خِلِص (never khallas), بُكرة
+             "فيها":("f",("i","I","ii")),"فيه":("f",("i","I","ii")),"وسط":("w",("i","I")),"خلص":("x",("i","I")),
+             "بكرة":("b",("u","U")),"افتكرت":("k",("a","A","aa","AA"))}
+MOAZ_VOWEL3={"عاصفة":("S",("i","I","ii","II")),"صحيت":("H",("y","j","J")),"افتكرت":("r",("i","I")),
+             "مركب":("k",("i","I")),"هاريسون":("s",("u","U")),"تفوتش":("f",("a","A","ae")),"مد":("m",("a","A","ae"))}   # moaz Dec 16 15:33Z: mar-kib (kasra on ك), Harisun (short damma), mat-faw-witsh   # moaz Dec 15 02:19Z
+EXACT_VOWEL={"مد","خلص","فيه","فيها","وسط"}   # whole word only: «بيخلص» (yikhlas) and «تلافيه» are other words   # moaz Dec 14 20:26Z: «فِراخ» short kasra on ف (never fii)
 def pause_after(p,wv,text):
     """insert silence after a PAUSE_AFTER word when the script breaks there (… or ،) and the take runs on"""
     tw=text.split(); a,sr=sf.read(p); out=[]; shift=0.0; pieces=[]; last=0
@@ -56,7 +63,7 @@ def pause_after(p,wv,text):
     if not pieces: return wv
     pieces.append(a[last:]); sf.write(p,np.concatenate(pieces),sr)
     return out
-PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=1.0)
+PRM=GenerationParams(num_step=32,guidance_scale=2.2,speed=float(os.environ.get("FS_SPEED","1.0")))   # moaz Dec 16 20:39Z: letters skimmed -> try 0.9
 def word_times(p,text):
     a=ear.load16(p)
     segs,_=ear.m["W"].transcribe(a,language="ar",word_timestamps=True,beam_size=5)
@@ -92,19 +99,30 @@ for i in idx:
         modes={j:("diac" if FT.LEX.get(FT.lex_key(t),("","",""))[2]=="moaz" else "bare") for j,t in enumerate(toks)}
     st=FT.strict_set(toks)|{j for j,t in enumerate(toks) if FT.bare(t) in FT.AMBIG}
     cands=[]; t0=time.time()
-    KL=max(K,6) if "واحدة" in FT.bare(text) else K     # a take that drops the alif of واحدة can never ship: allow more rolls
+    KL=1 if os.environ.get("FS_JUDGE_DIR") else (max(K,6) if "واحدة" in FT.bare(text) else K)     # a take that drops the alif of واحدة can never ship: allow more rolls
     for k in range(KL):
-        say=FT.build_input(text,modes); raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
-        (TTS_E if who=="E" else tts).synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
+        say=FT.build_input(text,modes)
+        for _d,_vs in VARIANTS.items():           # FS_VARIANTS: spelling search, take k reads variant k % n (best take wins)
+            if _d in say: say=say.replace(_d,_vs[k%len(_vs)])
+        raw=f"{OUT}/L{i:02d}.c{k}.raw.wav"; p=f"{OUT}/L{i:02d}.c{k}.wav"
+        _jd=os.environ.get("FS_JUDGE_DIR")    # judge an existing take as is (e.g. a word spliced into an approved take)
+        if _jd:
+            import shutil; shutil.copy(f"{_jd}/L{i:02d}.wav",p); wv=word_times(p,btext)
+        else:
+          (TTS_E if who=="E" else tts).synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
         # pauses first: close in-phrase gaps, then every check runs on the audio that ships
-        try:
+        if _jd: pass
+        else:
+         try:
             wt=word_times(raw,btext); wv,cut=P.tighten(raw,p,[list(x) for x in wt],btext,beats=FW.script_beats(btext),min_gap=0.12)
-        except Exception as e:
+         except Exception as e:
             import shutil; shutil.copy(raw,p); wv=word_times(p,btext)
-        try: wv=fs_gate.run_on_fix(p,wv)          # «اللي» at moaz's pace (Dec 12)
-        except Exception as e: print("run_on_fix:",e)
-        try: wv=pause_after(p,wv,text)          # moaz Dec 13 23:36Z: a tiny pause after «بجد…»
-        except Exception as e: print("pause_after:",e)
+         try: wv=fs_gate.run_on_fix(p,wv)          # «اللي» at moaz's pace (Dec 12)
+         except Exception as e: print("run_on_fix:",e)
+         try: wv=pause_after(p,wv,text)          # moaz Dec 13 23:36Z: a tiny pause after «بجد…»
+         except Exception as e: print("pause_after:",e)
+         try: P.smooth_cuts(p)                    # moaz Dec 16 21:40Z: no hard step into the trimmed silences
+         except Exception as e: print("smooth_cuts:",e)
         pz=PA.audit_line(p,wv,btext,beats=FW.script_beats(btext))
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]
@@ -156,14 +174,42 @@ for i in idx:
                 if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","aa","AA"):
                     r["bad"]=list(r["bad"])+[bt]; print("   عضم fatha missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 17:06Z: vowel after a given consonant (phone) of a word: «تخنق» tu-, «تخلطش» -li-
-            for _w,(_c,_v) in list(MOAZ_VOWEL.items())+list(MOAZ_VOWEL2.items()):
-                if bt.endswith(_w) and j<len(_per) and _c in _per[j]:
+            for _w,(_c,_v) in list(MOAZ_VOWEL.items())+list(MOAZ_VOWEL2.items())+list(MOAZ_VOWEL3.items()):
+                if (bt in (_w,"و"+_w) if _w in EXACT_VOWEL else bt.endswith(_w)) and j<len(_per) and _c in _per[j]:
                     _k=_per[j].index(_c)
                     if _k+1>=len(_per[j]) or _per[j][_k+1] not in _v:
                         r["bad"]=list(r["bad"])+[bt]; print("   vowel rule:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 16 15:33Z: «قدام»/«ساقعة» ق = light, like a hamza (a heard q is wrong); «متفوتش» shadda on و;
+            # «يطلّعوا» (bring up) fatha on ط
+            if (bt.endswith("قدام") or bt.endswith("ساقعة")) and j<len(_per) and ("q" in _per[j] or "Q" in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   ق must be light (hamza):",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 16 17:18Z: «متر» sukun on ت (mitr, never mitar); «سنة ألفين» fatha on ن; «وَلَا» (nor) no shadda
+            if FT.bare(bt) in ("متر","المتر") and j<len(_per) and "t" in _per[j]:
+                _k=_per[j].index("t")
+                if _k+1<len(_per[j]) and _per[j][_k+1] not in ("r","rr","R"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   متر sukun missing:",bt," ".join(_per[j]),flush=True)
+            if FT.bare(bt) in ("سنة","وسنة") and j<len(tg) and tg[j].endswith("ت") and j<len(_per) and "n" in _per[j]:
+                _k=_per[j].index("n")
+                if _k+1<len(_per[j]) and _per[j][_k+1] in ("i","I","ii"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   سنة fatha missing:",bt," ".join(_per[j]),flush=True)
+            if j<len(tg) and tg[j]=="وَلَا" and j<len(_per) and any(x in ("ll","LL") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   ولا shadda heard:",bt," ".join(_per[j]),flush=True)
+            if FT.bare(bt).endswith("خلص") and FT.bare(bt).startswith("بي") and j<len(_per) and any(x in ("ll","LL") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   بيخلص shadda heard:",bt," ".join(_per[j]),flush=True)
+            if FT.bare(bt)=="اضرب" and j<len(_per) and _per[j] and not any(x in ("DD","dd") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   اضرب ض shadda missing:",bt," ".join(_per[j]),flush=True)
+            if bt.endswith("تفوتش") and j<len(_per) and _per[j] and not any(x in ("ww","WW","w","W") for x in _per[j]):
+                r["bad"]=list(r["bad"])+[bt]; print("   و shadda missing:",bt," ".join(_per[j]),flush=True)
+            if j<len(tg) and "طَلَّع" in tg[j] and j<len(_per) and "T" in _per[j]:
+                _k=_per[j].index("T")
+                if _k+1>=len(_per[j]) or _per[j][_k+1] not in ("a","A","ae"):
+                    r["bad"]=list(r["bad"])+[bt]; print("   ط fatha missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 19:41Z: hundred before a counted noun = mīt (construct t heard), never mīya
             if j<len(tg) and FT.bare(tg[j]).endswith("ميت") and j<len(_per) and _per[j] and "t" not in _per[j]:
                 r["bad"]=list(r["bad"])+[bt]; print("   construct t missing:",bt," ".join(_per[j]),flush=True)
+            # moaz Dec 14 23:53Z: «سنة» before a year/number = sanat (taa heard), never sana
+            if FT.bare(bt) in ("سنة","وسنة") and j+1<len(tg) and FT.bare(tg[j+1]) in ("واحد","ألفين","ألف") and j<len(_per) and _per[j] and not ({"t","T"} & set(_per[j][-2:])):
+                r["bad"]=list(r["bad"])+[bt]; print("   سنة taa missing:",bt," ".join(_per[j]),flush=True)
             # «تنقذ» ends in z (tin-qiz), never s/S
             if bt.endswith("نقذ") and j<len(_per) and _per[j] and _per[j][-1] not in ("z","Z","zz"):
                 r["bad"]=list(r["bad"])+[bt]; print("   final z missing:",bt," ".join(_per[j]),flush=True)
@@ -189,8 +235,8 @@ for i in idx:
         cands.append(dict(k=k,path=p,score=score,ear_bad=r["bad"],sound=[f[1:] for f in sfl],pauses=pz,voice_bad=voice_bad,same=same,vowel=fd,heavy_bad=[w for w,_ in heavy_bad],hes=[h[2] for h in hes],
                           unref=[tg[j] for j in unref],heard=r["heard"],phones=" ".join(syms),ipa=ph,words=wv,say=say))
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
-        os.remove(raw)
-        if score<2: break
+        if os.path.exists(raw): os.remove(raw)
+        if score<2 and not os.environ.get("FS_KEEP_CANDS"): break
         badw={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl}|{fs_ear.norm(x[0]) for x in same if (TREF or ABANK or x[1]>=1.3)}|{fs_ear.norm(w) for w,_ in heavy_bad}
         for j,t in enumerate(toks):
             if PLAIN: break
@@ -200,6 +246,8 @@ for i in idx:
     best=min(cands,key=lambda c:(c["score"],c["k"]))
     os.replace(best["path"],f"{OUT}/L{i:02d}.wav")
     for c in cands:
+        if os.environ.get("FS_KEEP_CANDS") and os.path.exists(c["path"]):      # fs_swap: keep every take + its checks
+            json.dump({k:v for k,v in c.items()},open(c["path"].replace(".wav",".json"),"w"),ensure_ascii=False,indent=0); continue
         if os.path.exists(c["path"]): os.remove(c["path"])
     best.update(i=i,text=text,takes=len(cands),sec=round(time.time()-t0),all_scores=[c["score"] for c in cands])
     best["model"]=(ME if who=="E" else MODEL) or "stock"   # provenance: which voice model made this take

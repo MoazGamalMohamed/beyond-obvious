@@ -22,6 +22,10 @@ HAR = re.compile("[ً-ْٰ]")
 TRUE_EMPH = set("صضطظ")
 BACKISH = set("صضطظقخغرعحو")             # letters that back or round a neighbouring /a/ (not a plain reference)
 WATER = {"مية", "المية", "والمية", "بالمية", "للمية", "ومية", "بمية", "ميت", "مميت"}
+# words moaz marked heavy with no emphatic letter (Dec 14 23:51Z, FS-T001): الكريسماس heavy meem (strict limit),
+# افتكرت heavy kaf (the backed fatha of -kar-; normal limit)
+HEAVY_HARD = {"الكريسماس", "كريسماس"}
+HEAVY_SOFT = set()   # افتكرت removed Dec 15: moaz wants the kasra on ر (iftakarit); those takes never back the fatha
 # F2 of a heavy word's most backed fatha / F2 of the same voice's plain /a/ must be at or below these.
 # Calibration (Dec 7, all 297 shipped December lines): fatha in real ص/ض/ط/ظ words = 0.64-0.66 x plain (median),
 # every water مَيَّة shipped = 0.89-1.13 (moaz: "light meem"), سانتي 1.02-1.09 and تخسري 1.05 (moaz: needs ص);
@@ -39,6 +43,8 @@ GENERIC_REF = {False: 1500.0, True: 1880.0}
 def must_be_heavy(word_diac, construct=False):
     b = HAR.sub("", word_diac)
     if b in WATER and "مَ" in word_diac:       # water (fatha on m), never hundreds مِيَّة
+        return True
+    if b in HEAVY_HARD or b in HEAVY_SOFT:
         return True
     return any(c in TRUE_EMPH for c in b)
 
@@ -121,7 +127,7 @@ def check_line(wav_path, words_diac, voice, hard=(), heard_t=None):
         if not fs:
             continue
         r = min(fs) / ref                  # the most backed fatha of the word (the heavy letter is at least there)
-        lim = HEAVY_MAX_HARD if (wi in hard or HAR.sub("", w) in WATER) else HEAVY_MAX
+        lim = HEAVY_MAX_HARD if (wi in hard or HAR.sub("", w) in WATER or HAR.sub("", w) in HEAVY_HARD) else HEAVY_MAX
         info.append((wi, w, round(r, 2), lim))
         if r > lim:
             bad.append((wi, w, [f"said light ({r:.2f} x plain a, needs <= {lim:.2f}): heavy letter not heard"]))

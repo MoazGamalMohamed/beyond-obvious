@@ -1,0 +1,38 @@
+{
+ "started": 1797373584.4358308,
+ "cfg": {
+  "speaker": "P",
+  "out": "round7x",
+  "asr_run": 49574072017,
+  "train": true,
+  "evals": [
+   "r7a",
+   "r7b"
+  ],
+  "maxmin": 30,
+  "cap_lect": 1.0,
+  "cap_egy": 3.3,
+  "lr": 3e-05,
+  "steps_a": 350,
+  "steps_b": 700,
+  "k": 6,
+  "_comment": "Dec 15 22:2xZ: moaz 'pronunciation is the key, use more data': Mohammed round 7x = ALL clean spans found (0.9 h lectures + 3.2 h Egyptian podcasts), same recipe. Runs beside round7p."
+ },
+ "found_h": {
+  "lectures": 0.9,
+  "egy": 3.24
+ },
+ "used_h": {
+  "lectures": 0.9,
+  "egy": 3.24
+ },
+ "tok_min": 61.1,
+ "speaker": "P",
+ "train_min": 89.5,
+ "train_tail": [
+  "Training: 100%|██████████| 700/700 [1:29:02<00:00,  8.03s/it, loss=4.0391, lr=0.00e+00]",
+  "Training: 100%|██████████| 700/700 [1:29:02<00:00,  8.03s/it, loss=4.0391, lr=0.00e+00]",
+  "Training: 100%|██████████| 700/700 [1:29:21<00:00,  7.66s/it, loss=4.0391, lr=0.00e+00]"
+ ],
+ "ended": 1797382853.1013782
+}

@@ -25,7 +25,7 @@ NUMBERS = set("تلاتة أربعة خمسة ستة سبعة تمانية تس�
 
 # construct (the taa is said: -it / hundreds -īt)
 CONSTRUCT = {
-    ("بتاعة", "المخ"), ("خريطة", "اللسان"), ("ريحة", "دخان"), ("زحافة", "خشب"), ("سنة", "ألف"), ("سنة", "ألفين"), ("وسنة", "ألفين"), ("عيلة", "ملوك"), ("قماشة", "الماتادور"), ("ليلة", "الامتحان"), ("مية", "جسمه"), ("وردية", "ليل"), ("ساعة", "ما"),   # January films (Dec 9): iḍāfa, taa said (-it)
+    ("بتاعة", "المخ"), ("خريطة", "اللسان"), ("ريحة", "دخان"), ("زحافة", "خشب"), ("سنة", "ألف"), ("سنة", "ألفين"), ("وسنة", "ألفين"), ("سنة", "واحد"), ("سنة", "اتنين"), ("سنة", "تلاتة"), ("عيلة", "ملوك"), ("قماشة", "الماتادور"), ("ليلة", "الامتحان"), ("مية", "جسمه"), ("وردية", "ليل"), ("ساعة", "ما"),   # January films (Dec 9): iḍāfa, taa said (-it)
     ("رمشة", "العين"),   # A54 (Dec 8 reword): ramšit il-ʕēn
     ("شوية", "مية"),
     # moaz Dec 14 19:41Z: the number مية before a counted noun is said mīt («مِيت درجة»), never mīya
@@ -133,6 +133,8 @@ def as_construct(diac):
     """verified vocalization of a ة-noun -> its construct form: سُرْعَة -> سُرْعِت, مَيَّة -> مَيِّت,
     حَيَاة -> حَيَات, hundreds مِيَّة / رُبْعُمِيَّة -> مِيت / رُبْعُمِيت (mīt sana)."""
     b = HAR.sub("", diac)
+    if b in ("سنة", "وسنة"):                 # moaz Dec 16 17:18Z: «سنة ألفين» = sanat, fatha on ن (never sanit)
+        return diac[:diac.rfind("ة")].rstrip("\u064e") + "\u064eت"
     k = diac.rfind("م")
     if b.endswith("مية") and k >= 0 and diac[k + 1:k + 2] == "\u0650":     # mi-yya (hundred), not ma-yya (water)
         return diac[:k] + "مِيت"

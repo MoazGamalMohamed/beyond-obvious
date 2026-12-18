@@ -10,11 +10,23 @@ import json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAGS = "#فى_سبيل_العلم #فيزياء_الخطر #سلامة #علوم"
+# «حصل فعلاً» true-story shorts (FS-Txxx, story thread; slot fs_schedule STORY_HOUR = 18:30Z = 8:30 PM Cairo since Dec 17 (was 11:00Z))
+TAGS_T = "#فى_سبيل_العلم #حصل_فعلا #قصة_حقيقية #نجاة"
+CREDIT_T = '🎵 Music: "Darkest Child" by Kevin MacLeod (incompetech.com), CC BY 4.0'
 # code: (title, description hook, pinned first comment). Titles: curiosity gap, one emoji (VIRAL_PLAYBOOK).
 META = {
     "FS-P013": ("خلطت منظفين في الحمام… ليه ده ممكن يموّتك؟ ⚠️",
                 "كلور + منظف تاني في حمام مقفول = غاز سام. اعرف تعمل إيه في ثواني ⚠️",
                 "كنت تعرف إن الكلور مايتخلطش بأي منظف تاني؟ 👇"),
+    "FS-P014": ("وصّلت كابلات البطارية… ليه ممكن تنفجر في وشك؟ ⚡",
+                "البطارية وهي بتشحن بيطلع منها هيدروجين، وآخر طرف بتوصّله بيعمل شرارة. اعرف الترتيب الصح ⚡",
+                "كنت تعرف إن آخر طرف لازم يتوصّل على حديد الموتور مش على البطارية؟ 👇"),
+    "FS-T001": ("وقعت من طيارة ٣ كيلومتر فوق الأمازون… وعاشت ✈️",
+                "بنت عندها ١٧ سنة وقعت من طيارة من فوق السحاب… وعاشت",
+                "لو كنت لوحدك في الغابة ١١ يوم، كنت هتعمل إيه عشان تعيش؟ 👇"),
+    "FS-T002": ("غرق مركبه في قاع البحر… وعاش ٣ أيام 🌊",
+                "مركب غرقت لتحت البحر، وبعد تلت أيام الغطاسين لقيوا راجل… لسه عايش",
+                "تخيل نفسك محبوس تحت البحر ٣ أيام في الضلمة… كنت هتصمد؟ 👇"),
 }
 
 
@@ -25,8 +37,10 @@ def main(code, mp4):
     out = os.path.join(HERE, "out", code)
     os.makedirs(out, exist_ok=True)
     shutil.copyfile(mp4, os.path.join(out, code + ".mp4"))
-    pub = dict(code=code, title=t, description=hook + "\n" + TAGS + "\n\n🎵 Original score (فيزياء الخطر)",
-               pinned_comment=pin, made_for_kids=False, language="ar-EG", file=code + ".mp4", kind="pod")
+    story = code.startswith("FS-T")
+    desc = hook + "\n" + (TAGS_T + "\n\n" + CREDIT_T if story else TAGS + "\n\n🎵 Original score (فيزياء الخطر)")
+    pub = dict(code=code, title=t, description=desc, pinned_comment=pin, made_for_kids=False, language="ar-EG",
+               file=code + ".mp4", kind="story" if story else "pod")
     json.dump(pub, open(os.path.join(out, "publish.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("OK", code, os.path.getsize(os.path.join(out, code + ".mp4")), "bytes")
 

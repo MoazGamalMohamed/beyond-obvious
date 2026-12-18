@@ -1,0 +1,86 @@
+name: Fi Sabil - voice training data, transcribe + filter (ASR shards)
+
+# Fi Sabil (FS) ONLY. Kaggle's weekly GPU quota ran out on Dec 15, so round 7 runs here (repo is public: free minutes).
+# Audio comes from moaz's PRIVATE Kaggle dataset fisabil-voice-native-audio and lives only inside the runners.
+#   asr   : N parallel shards, faster-whisper on CPU -> confident Arabic spans (text + times only, 1-day artifact);
+#   train : cuts the best spans from the audio, LoRA on merged860 (r1..r5), evaluates checkpoints A/B on the T002 story
+#           with the production gate; commits fisabil/round7/ (summary, synthetic eval takes) + the adapters ENCRYPTED
+#           to fisabil/round7_pub.pem (its private key is not in this repo).
+# Start: push fisabil/round7_cpu.json (same keys as round7.json + "shards", "maxmin", "asr_model").
+
+on:
+  push:
+    branches: ["claude/project-thread-xrdc6n"]
+    paths: ["fisabil/round7_cpu.json"]
+
+permissions:
+  contents: write
+
+env:
+  R7_CFG: fisabil/round7_cpu.json
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/round7_cpu.json
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - id: p
+        run: echo "shards=$(python3 -c "import json;n=json.load(open('fisabil/round7_cpu.json')).get('shards',12);print(json.dumps(list(range(n))))")" >> "$GITHUB_OUTPUT"
+
+  asr:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            fisabil/round7_cpu.json
+            kaggle_assets/fs_r7_cpu.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q faster-whisper==1.2.1 ctranslate2==4.9.2 librosa==0.11.0 soundfile==0.14.0 soxr==1.2.0 pyarrow kaggle six
+      - name: Private audio (runner only)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          A=$RUNNER_TEMP/audio; mkdir -p $A && cd $A
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio" -p . --unzip > /dev/null
+          f=$(find . -name fs_native_audio.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          # round-2 podcasts (Dec 16, 24 kHz): second private dataset, same egy/<show>/ layout; skipped if absent
+          kaggle datasets download "$KAGGLE_USERNAME/fisabil-voice-native-audio2" -p . --unzip > /dev/null 2>&1 || true
+          f=$(find . -name fs_egy2.tar | head -1); [ -n "$f" ] && { tar -xf "$f"; rm -f "$f"; }
+          rm -rf ~/.kaggle; find . -name "*.opus" | wc -l
+          echo "R7_AUDIO=$A" >> $GITHUB_ENV
+      - name: Transcribe + filter this shard
+        run: |
+          mkdir -p r7asr
+          python3 -I kaggle_assets/fs_r7_cpu.py asr ${{ matrix.shard }} $(python3 -c "import json;print(json.load(open('$R7_CFG')).get('shards',12))") "$R7_AUDIO" r7asr/asr_${{ matrix.shard }}.jsonl
+          wc -l r7asr/*.jsonl; rm -rf "$R7_AUDIO"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r7asr-${{ matrix.shard }}
+          path: r7asr/
+          retention-days: 1
