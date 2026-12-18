@@ -1,0 +1,102 @@
+name: Render FS true-story shorts in parallel (free CPU)
+
+# Fi Sabil «حصل فعلاً» line ONLY. One job per story, all at once, with the same engine
+# (fisabil/story/story_engine.py + story_scenes.py + st_tNNN.py specs), fonts and music bed as the
+# local pipeline. Each story's voiced per-line wavs live in fisabil/story/vo_pkgs/TNNN/.
+# Trigger: push a change to fisabil/story/story_run.txt (story ids, e.g. "T008 T009").
+# Output: artifact story-TNNN = story_TNNN.mp4 (crf 23, 48 kHz aac 192k, -16 LUFS) + QA stills + qa.txt.
+# Nothing is committed, uploaded or posted anywhere.
+on:
+  push:
+    branches: [claude/project-thread-h892bk]
+    paths: [fisabil/story/story_run.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      any: ${{ steps.m.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: /fisabil/story/story_run.txt
+          sparse-checkout-cone-mode: false
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import re, json
+          ids = []
+          for line in open("fisabil/story/story_run.txt", encoding="utf-8"):
+              for tok in re.split(r"[,\s]+", line.split("#")[0].strip()):
+                  if re.fullmatch(r"T\d{3}", tok) and tok not in ids:
+                      ids.append(tok)
+          print("matrix=" + json.dumps({"t": ids}))
+          print("any=" + ("yes" if ids else "no"))
+          PY
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.any == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /fisabil/story/
+            /fisabil/cine/
+            /fisabil/assets/fonts/
+            /fisabil/music/Darkest_Child.mp3
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: system packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libegl1 libgl1 libgles2
+      - name: python packages
+        run: |
+          pip install -q "skia-python==144.1" "numpy==2.5.3" "pillow==13.0.0.post1" || pip install -q skia-python numpy pillow
+          python -c "from PIL import features; assert features.check('raqm'), 'Pillow has no raqm: Arabic would not shape'"
+      - name: render
+        working-directory: fisabil/story
+        env:
+          T: ${{ matrix.t }}
+        run: |
+          set -e
+          spec="st_${T,,}.py"
+          test -f "$spec"
+          test -f "vo_pkgs/$T/FS-${T}_09.wav"
+          python "$spec" render /tmp/full.mp4 "vo_pkgs/$T" "FS-$T"
+          mkdir -p out
+          ffmpeg -y -hide_banner -loglevel error -i /tmp/full.mp4 -c:v libx264 -crf 23 -preset medium \
+            -pix_fmt yuv420p -c:a aac -ar 48000 -b:a 192k -movflags +faststart "out/story_${T}.mp4"
+      - name: QA
+        working-directory: fisabil/story/out
+        env:
+          T: ${{ matrix.t }}
+        run: |
+          f="story_${T}.mp4"
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+          { echo "story $T"; echo "duration $d"
+            ffprobe -v error -show_entries stream=codec_name,sample_rate,width,height -of compact "$f"
+            ffmpeg -hide_banner -nostats -i "$f" -af loudnorm=print_format=json -f null - 2>&1 | grep -E '"input_(i|tp|lra)"'
+          } | tee qa.txt
+          mid=$(python3 -c "print(round($d*0.55,2))")
+          end=$(python3 -c "print(round($d-1.5,2))")
+          ffmpeg -y -hide_banner -loglevel error -ss 0 -i "$f" -frames:v 1 -vf scale=540:-1 f0.png
+          ffmpeg -y -hide_banner -loglevel error -ss "$mid" -i "$f" -frames:v 1 -vf scale=540:-1 fmid.png
+          ffmpeg -y -hide_banner -loglevel error -ss "$end" -i "$f" -frames:v 1 -vf scale=540:-1 fend.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-${{ matrix.t }}
+          path: fisabil/story/out/
+          retention-days: 7
