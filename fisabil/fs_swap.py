@@ -139,13 +139,15 @@ def _cons(per):
         if fs_gate._V(s.lower()):
             continue
         # Dec 18 (T003 L9 «ومشي»): the same final long ii heard «m i $ y» on the donor and «m i $ i» after the splice
-        # -> a y (w) that no vowel follows is the listener's spelling of ii (uu), not a consonant; after an a-vowel it
-        # stays (the diphthongs of «شاي», «جو»)
+        # -> a y that no vowel follows is the listener's spelling of ii (a w after u: uu), not a consonant; after an
+        # a-vowel it stays (the diphthongs of «شاي», «جو»)
         nx = per[i + 1].lower() if i + 1 < len(per) else ""
         pv = per[i - 1].lower() if i else ""
-        if s in ("y", "j", "w") and not (nx and fs_gate._V(nx)) and not pv.startswith(("a", "æ", "ɑ")):
-            continue
+        s = s.rstrip("ː")
         s = s[0] if len(s) == 2 and s[0] == s[1] else s
+        if not (nx and fs_gate._V(nx)) and (s in ("y", "j") and not pv.startswith(("a", "æ", "ɑ"))
+                                            or s == "w" and pv.startswith(("u", "ʊ"))):
+            continue      # (a w after a consonant stays: the conjunction و, moaz Dec 17 «خمسمية و»)
         out.append(_EMPH.get(s, s))
     return out
 
@@ -203,7 +205,10 @@ def words_check(before, after, donor, text, i0, i1):
                          and any(cg[:x] + cg[x + 1:] == ce and cg[x] in spill for x in range(len(cg))))):
         probs.append(f"consonants around the swap: expected «{' '.join(ce)}», heard «{' '.join(cg)}»")
     for k, edge in ((i0 - 1, -1), (i1 + 1, +1)):
-        if 0 <= k < n and g("b", k) and _eaten(_vows(side("b", k)), _vows(side("a", k)), edge):
+        # Dec 18 (T004 L0 «أيام» «< a yy aa m» -> «< a yy aa m u»): one extra vowel at the splice edge shifts the
+        # 2-phone side window (aa m -> m u) and read as a changed vowel; the whole word must ALSO show the loss
+        if 0 <= k < n and g("b", k) and _eaten(_vows(side("b", k)), _vows(side("a", k)), edge) \
+                and _eaten(_vows(g("b", k)), _vows(g("a", k)), edge):
             probs.append(f"neighbour «{toks[k]}» was «{' '.join(g('b', k))}», now «{' '.join(g('a', k))}»")
     for k in range(i0, min(i1 + 1, n)):
         for p in WR.check(toks[k], tg[k], g("a", k), k in _b):

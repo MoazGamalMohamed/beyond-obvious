@@ -1,18 +1,7 @@
 {
- "_comment": "Dec 18 03:5xZ: «ومشي» retries after the join check stopped counting a final-ii y glide as a consonant (T003 L9: 2 clean donors refused for «$ y» vs «$»).",
- "shards": 2,
+ "_comment": "Dec 18 04:3xZ: T004 L0 «ومشي» retry: 3 clean donors refused by listener noise (an edge vowel shifting the neighbour window; a geminate «yy» glide).",
+ "shards": 1,
  "jobs": [
-  {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 9,
-   "words": "ومشي",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz 20:48Z «ومشى» kasra on م; 3 clean donors last run, joins refused on a y glide"
-  },
   {
    "code": "FS-T004",
    "base": "gpu_takes_d16/FS-T004",
@@ -22,7 +11,7 @@
    "min_clean": 3,
    "tries": 6,
    "strict_pace": true,
-   "why": "same family rule (CiCi verbs); the 6-word clause swap timed out on «تلتمية»"
+   "why": "CiCi verb rule (moaz 20:48Z ومشى kasra on م)"
   }
  ]
 }
