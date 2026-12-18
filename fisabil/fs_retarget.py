@@ -1,0 +1,43 @@
+"""Point an approved take at a REWORDED line, so the new words can be spliced in by fs_swap.py (word mode) instead of
+re-voicing the whole line (a whole-line re-voice of a long line rarely comes out with every word clean):
+
+    python -I fs_retarget.py TAKEDIR LINE "OLD WORDS" "NEW WORDS" "NEW LINE TEXT"
+
+OLD WORDS = the adjacent words of the take that the reword replaces (as written in its json word list), NEW WORDS = the
+words that replace them (as in the new script line). Only L??.json changes: its text becomes NEW LINE TEXT and the
+old words' entries become the new words, sharing the old words' time span (the audio still says the old words until
+fs_swap replaces exactly that span with a donor's new words; its join checks run as for any swap). The step is
+recorded under "retarget" in the json.   Example (T005 L9, «غَرَّقِت» -> «اكتسحت», donor = T006 L3's «اكتسحت»):
+    python -I fs_retarget.py gpu_takes_d16/FS-T005 9 "غَرَّقِت" "اكتسحت" "تابعنا ... اكتسحت حي كامل."
+then a swap job {"code": "FS-T005", "base": "gpu_takes_d16/FS-T005", "line": 9, "words": "اكتسحت",
+                 "donor": "gpu_takes_d16/FS-T006/L03"}.
+"""
+import sys, os, json, re
+
+D = lambda s: re.sub(r"[\u064B-\u0652\u0670\u0640]", "", s)          # drop harakat / tatweel for matching
+P = lambda s: re.sub(r"[،,.:؟?!…\"«»]+$", "", s)                         # trailing punctuation
+
+
+def main(d, line, old, new, text):
+    f = os.path.join(d, "L%02d.json" % int(line)); j = json.load(open(f, encoding="utf-8"))
+    ow, nw = old.split(), new.split()
+    ws = [D(P(w[0])) for w in j["words"]]; ob = [D(P(w)) for w in ow]
+    for i in range(len(ws) - len(ob) + 1):
+        if ws[i:i + len(ob)] == ob:
+            break
+    else:
+        raise SystemExit("old words %s not found in %s" % (ow, [w[0] for w in j["words"]]))
+    span = j["words"][i:i + len(ob)]; t0, t1 = span[0][1], span[-1][2]
+    tail = re.search(r"[،,.:؟?!…]+$", span[-1][0]); tail = tail.group(0) if tail else ""
+    step = (t1 - t0) / len(nw)
+    rep = [[w + (tail if k == len(nw) - 1 else ""), round(t0 + k * step, 3), round(t0 + (k + 1) * step, 3)]
+           for k, w in enumerate(nw)]
+    j.setdefault("retarget", []).append({"old_text": j["text"], "old": ow, "new": nw})
+    j["words"] = j["words"][:i] + rep + j["words"][i + len(ob):]
+    j["text"] = text
+    json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("L%02d retargeted: %s -> %s (%.2f-%.2f s)" % (int(line), " ".join(ow), " ".join(nw), t0, t1))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:6])

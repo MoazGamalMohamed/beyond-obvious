@@ -1,61 +1,44 @@
 {
- "_comment": "Dec 18 17:2xZ: December A/B lines held by the install check (word not heard clean) -> one-word swaps into the voiced take.",
+ "_comment": "Dec 18 18:0xZ: T004-T006 lines that whole-line re-voicing could not get clean: the take json is retargeted to the reworded line (fs_retarget.py) and only the new words are spliced in, from voiced donors or from another line's clean take.",
  "shards": 3,
  "jobs": [
   {
-   "code": "FS-A14",
-   "base": "gpu_takes_d16/FS-A14",
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
    "line": 0,
-   "words": "شعاع",
-   "why": "ear: final ع dropped, heard «شعاب»",
+   "words": "وتسعتاشر",
    "k": 16,
-   "min_clean": 2,
+   "min_clean": 3,
    "tries": 6,
-   "strict_pace": true
+   "strict_pace": true,
+   "why": "moaz T005 note family rule «ألف خمسمية و…»: the year needs و before the teens («تسعمية وتسعتاشر»); take json retargeted (fs_retarget), only this word is new"
   },
   {
-   "code": "FS-A16",
-   "base": "gpu_takes_d16/FS-A16",
-   "line": 5,
-   "words": "الفضاء",
-   "why": "ear: «الفضا» clipped, heard «الفض»",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 9,
+   "words": "مِيَّات,الناس,في,مدينة,واحدة,رقصوا",
+   "donor": "gpu_takes_d16/FS-T005/L00",
+   "why": "teaser true to scale (a few hundred people, not a whole city): the six words come from T005 L0's clean take, where they open the same story"
   },
   {
-   "code": "FS-A17",
-   "base": "gpu_takes_d16/FS-A17",
-   "line": 3,
-   "words": "بس",
-   "why": "vowel inserted after س (bassa hatnuTT)",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true
-  },
-  {
-   "code": "FS-A22",
-   "base": "gpu_takes_d16/FS-A22",
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
    "line": 4,
-   "words": "القضبان",
-   "why": "ض said as ط (heard «القطبان»)",
+   "words": "غرقت",
    "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true
+   "min_clean": 4,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "third try: the word is said clean in donors, the joins failed (more clean donors this time)"
   },
   {
-   "code": "FS-B22",
-   "base": "gpu_takes_d16/FS-B22",
-   "line": 0,
-   "words": "اتسدت",
-   "why": "ear: final ت heard as د («اتسدد»)",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 9,
+   "words": "اكتسحت",
+   "donor": "gpu_takes_d16/FS-T006/L03",
+   "why": "«غَرَّقِت» came out with the formal hard ق in 16 of 16 takes; reworded to «اكتسحت» (T006's own verb for the wave), spliced from T006 L3's clean take"
   }
  ]
 }
