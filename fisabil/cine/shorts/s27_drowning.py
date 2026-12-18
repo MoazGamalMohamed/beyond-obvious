@@ -124,7 +124,7 @@ def shot(c, i, u, d, t):
         kid(c, KX, t, fear=1.0)
         surface_water(c, t)
         a_ = seg(u, 0.05 * d, 0.2 * d) * (1 - seg(u, 0.6 * d, 0.7 * d))
-        bubble(c, 420, WL - 330, 400, 150, a_, YEL, tail=-1); tx(c, "انت كويس؟", 420, WL - 330, 64, YEL, a_, 1, maxw=360)
+        bubble(c, 520, WL - 360, 380, 140, a_, YEL, tail=-1); tx(c, "انت كويس؟", 520, WL - 360, 60, YEL, a_, 1, maxw=360)
     elif i == 8:                                 # three: call the lifeguard, throw something that floats
         k = smooth(seg(u, 0.25 * d, 0.75 * d))
         cam(c, 1.15, 450, 1150, t=t); beach(c, t)
