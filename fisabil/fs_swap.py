@@ -500,6 +500,23 @@ def main(base, code, line, names, K=6):
         seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
         parts = ([oa[:int((os_ + pad) * sr)]] if os_ > pad else []) + [seg, oa[int(max(0, oe - pad) * sr):]]
         out = smooth_near(xjoin(parts, sr), sr, joins(parts, sr))
+        # Dec 18 (T004 L9): the APPROVED take already had a 19 ms tick alone in the pause after «وبكرة:» (2.59 s, a
+        # trim leftover between two digital silences) and every splice next to it was refused for that "sliver".
+        # A sliver of the old take within 0.3 s of a join is cleared (it is never speech: fs_gate.blips).
+        try:
+            import fs_gate as _FG
+            _sh = (ne - ns) - (oe - os_)
+            for _a, _b in _FG.blips(os.path.join(bk, f"L{L:02d}.wav")):
+                if _b <= os_ + 0.005 and os_ - _a < 0.3:
+                    _t0, _t1 = _a, _b
+                elif _a >= oe - 0.005 and _a - oe < 0.3:
+                    _t0, _t1 = _a + _sh, _b + _sh
+                else:
+                    continue
+                out[int(_t0 * sr):int(_t1 * sr) + 1] = 0.0
+                print(f"cleared a {1000 * (_b - _a):.0f} ms tick the old take had at {_a:.3f} s (alone between silences)")
+        except Exception as _e:
+            print("note: old ticks not checked:", _e)
         sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
         here = os.path.join(base, f"L{L:02d}.wav")
         probs = join_check(here, po, pn, os_, oe, ns, ne)
