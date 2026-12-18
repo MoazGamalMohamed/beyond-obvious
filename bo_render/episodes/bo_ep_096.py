@@ -131,7 +131,7 @@ def ear(ctx, t, bulge, tube_open, n_in, n_out):
     ctx.rectangle(-400, -70, 250, 140); ctx.set_source_rgb(1, 1, 1); ctx.fill()                 # ear canal
     D.text(ctx, "outside air", -280, -100, 30, (0.30, 0.33, 0.48))
     D.text(ctx, "middle ear", 60, -175, 30, (0.30, 0.33, 0.48))
-    D.text(ctx, "to throat", 150, 300, 30, (0.30, 0.33, 0.48))
+    D.text(ctx, "to throat", 320, 175, 30, (0.30, 0.33, 0.48))
     ctx.arc(60, 0, 150, 0, 2 * math.pi); ctx.set_source_rgb(1, 0.97, 0.94); ctx.fill_preserve()
     ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()                               # middle ear
     tw = lerp(14, 46, tube_open)
