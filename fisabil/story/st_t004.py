@@ -45,7 +45,7 @@ SPEC = {
         "I": {"scene": "stand_look", "audio": "peak", "cam": (CX, 1120), "sky": "DAWN", "rays": True, "ground": GND,
               "actor": {"pose": "stand", "x": 0.5, "y": GND - 30, "s": 0.62, "rim": "GOLD"}},
         "Z": {"scene": "endcard", "audio": "end", "motif": "spark",
-              "tease": "بكرة: مدينة كاملة فضلت ترقص أيام لحد الموت"},
+              "tease": "بكرة: مئات الناس في مدينة واحدة رقصوا أيام لحد الموت"},
     },
 }
 
