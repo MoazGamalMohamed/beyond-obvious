@@ -1,0 +1,77 @@
+name: Render What If Lab NEON shorts (CPU, free)
+
+# What If Lab NEON engine (wl_render/neon). Renders finished episodes on free GitHub runners, one
+# episode per job. Each episode is a scene file in wl_render/neon/episodes/<ID>_<slug>.py with its
+# narration pre-generated and committed in episodes/vo/<ID>_<slug>/ (Kokoro + whisper word times),
+# so the runner never downloads a voice model: it only draws frames, builds the synth score, muxes
+# and runs the blocking audio gate. Each video comes back as artifact video-<ID> (mp4 + lines.json
+# + contact sheet). A failed audio gate fails the job. Nothing is committed, uploaded or posted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Comma-separated WL ids, e.g. WL-229,WL-230"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          EPS: ${{ inputs.episodes }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, json
+          eps = [e.strip() for e in os.environ["EPS"].split(",") if re.fullmatch(r"WL-\d{3}", e.strip())]
+          print("matrix=" + json.dumps({"ep": eps}))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wl_render/neon
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: system packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libgles2 libraqm0 fontconfig
+      - name: python packages
+        # versions validated in-container (Python 3.13); unpinned fallback if a wheel moves
+        run: pip install -q "skia-python==144.1" "numpy==2.5.3" "pillow==13.0.0" "soundfile==0.14.0" "pyloudnorm==0.1.1" "scipy==1.18.1" || pip install -q skia-python numpy pillow soundfile pyloudnorm scipy
+      - name: fonts
+        run: |
+          sudo mkdir -p /usr/share/fonts/opentype/inter
+          sudo cp wl_render/neon/fonts/*.otf /usr/share/fonts/opentype/inter/
+          fc-cache -f
+          fc-list | grep -i "Inter Display" | head
+      - name: render + gate
+        env:
+          EP: ${{ matrix.ep }}
+        run: |
+          cd wl_render/neon
+          f=$(ls episodes/${EP}_*.py)
+          test -n "$f" || { echo "no episode file for $EP"; exit 1; }
+          echo "rendering $f"
+          python3 kit/wl_make.py "$f"
+          ls -la kit/out
+          test -n "$(ls kit/out/${EP}_*.mp4)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.ep }}
+          path: wl_render/neon/kit/out/${{ matrix.ep }}_*
+          retention-days: 7
