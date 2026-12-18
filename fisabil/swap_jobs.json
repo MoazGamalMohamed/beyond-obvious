@@ -1,23 +1,14 @@
 {
- "_comment": "Dec 18 18:1xZ: T004 L9 splice verified by hand (words check off), A17 L3 «بس» from a second donor line.",
- "shards": 2,
+ "_comment": "Dec 18 18:1xZ: T006 L4 «غِرْقِت» failed three splices (joins) -> reworded «والناس اتحبسوا في العسل» (true: people were trapped in the molasses; flows into L5), the word from T012 L0's clean «اتحبسوا في».",
+ "shards": 1,
  "jobs": [
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_d16/FS-T004",
-   "line": 9,
-   "words": "مِيَّات,الناس,في,مدينة,واحدة,رقصوا,أيام",
-   "donor": "gpu_takes_d16/FS-T005/L00",
-   "words_check": false,
-   "why": "teaser true to scale; 7 words from T005 L0's clean take. Run 50353375288 heard the splice as «… r < s < y m l» = «رقصوا أيام لحد» (right); only the donor-split expectation differed -> words check off, signal checks on, moaz's ear in the reel"
-  },
-  {
-   "code": "FS-A17",
-   "base": "gpu_takes_d16/FS-A17",
-   "line": 3,
-   "words": "بس",
-   "donor": "gpu_takes_d16/FS-A81/L04",
-   "why": "«بس» from A81 L4 («هناك! بس إوعي»: after a pause, like «آه… بس»); A78's «بس» made the next «ه» read as «ح»"
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 4,
+   "words": "اتحبسوا",
+   "donor": "gpu_takes_d16/FS-T012/L00",
+   "why": "reword after 3 failed «غرقت» splices; donor T012 L0 «وكابتنهم اتحبسوا في» (same next word)"
   }
  ]
 }
