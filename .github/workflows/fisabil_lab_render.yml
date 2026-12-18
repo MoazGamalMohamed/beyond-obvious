@@ -1,0 +1,49 @@
+name: Fi Sabil - lab line render (طازة من المعمل, silent)
+
+# Renders the FS-L episodes (silent: music + on-screen text) from fisabil/lab/ specs.
+# Posts nothing. Artifacts: lab-<shard> with FS-LNNN.mp4 files + publish json.
+# Trigger: push touching fisabil/lab/render.txt on the lab branch (file holds "shards: N"), or manual dispatch.
+on:
+  push:
+    branches: ["claude/project-thread-9gd8mg"]
+    paths: ["fisabil/lab/render.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fs-lab-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/lab
+            fisabil/music
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libegl1 libgl1 libgles2 >/dev/null
+          pip install -q skia-python pillow numpy
+          python -c "from PIL import features; assert features.check('raqm'), 'raqm missing'"
+      - name: render
+        working-directory: fisabil/lab
+        run: |
+          python lab_build.py batch ${{ matrix.shard }}/3 out
+          python lab_build.py meta out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-${{ matrix.shard }}
+          path: fisabil/lab/out/
+          retention-days: 30

@@ -1,4 +1,4 @@
-"""FS-L001 «ليه العربية اللي سبقتها بتلحقك في الإشارة؟»
+"""FS-L011 (Tue 12 Jan 2027) «ليه العربية اللي سبقتها بتلحقك في الإشارة؟»
 Study: C. Boland (Dublin City University), Royal Society Open Science, 2026 (DOI 10.1098/rsos.260310).
 Numbers from the Australian Science Media Centre summary: 5 s lead, lights every 30 s ->
 42% caught at the first light, over 98% after eight lights.
@@ -9,8 +9,8 @@ import skia
 from lab_engine import *
 from lab_props import *
 
-META = {"code": "FS-L001", "theme": "حياتك اليومية", "lead": TOMATO,
-        "music": os.path.join(HERE, "Fluffing_a_Duck.mp3"), "music_start": 0.0,
+META = {"code": "FS-L011", "theme": "حياتك اليومية", "lead": TOMATO,
+        "music": os.path.join(os.path.dirname(HERE), "music", "Fluffing_a_Duck.mp3"), "music_start": 0.0,
         "cap_y": {0: 440, 5: 1680, 6: 1690, 8: 1640}}
 
 # (on-screen caption, estimated seconds until the voice lands)

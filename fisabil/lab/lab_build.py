@@ -1,0 +1,86 @@
+"""lab_build.py - build any «طازة من المعمل» episode, a whole week, or the publish files.
+
+  python lab_build.py list
+  python lab_build.py sheet  FS-L005 OUT.png        one frame per caption line (QA)
+  python lab_build.py frame  FS-L005 T OUT.png
+  python lab_build.py render FS-L005 OUT.mp4
+  python lab_build.py week   2027-01-02 OUTDIR      7 sheets + 1 week contact sheet
+  python lab_build.py meta   OUTDIR                 FS-LNNN_publish.json for every episode
+  python lab_build.py batch  i/n OUTDIR             render every n-th episode (GitHub matrix)
+"""
+import datetime as dt, importlib, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lab_kit import build, THEMES
+import lab_slate_jan, lab_slate_feb, lab_slate_mar
+
+FIRST = dt.date(2027, 1, 2)
+DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+HASH = "#فى_سبيل_العلم #طازة_من_المعمل #علوم #بحث_علمي"
+CREDIT = ("🎵 Music: {track} by Kevin MacLeod (incompetech.com), CC BY 4.0\n"
+          "🎨 Emoji art: Twemoji, CC BY 4.0")
+
+def all_specs():
+    specs = lab_slate_jan.S + lab_slate_feb.S + lab_slate_mar.S
+    specs.sort(key=lambda s: s["date"])
+    for s in specs:
+        d = dt.date.fromisoformat(s["date"])
+        s["n"] = (d - FIRST).days + 1
+        s["code"] = f"FS-L{s['n']:03d}"
+        assert DAYS[d.weekday()] == s["day"], (s["date"], s["day"])
+    dates = [s["date"] for s in specs]
+    assert len(dates) == len(set(dates)), "duplicate date"
+    return specs
+
+def episode(code):
+    specs = all_specs()
+    for i, s in enumerate(specs):
+        if s["code"] == code:
+            nxt = specs[i + 1]["tease"] if i + 1 < len(specs) else None
+            if s.get("module"):
+                return importlib.import_module(s["module"]).EP, s
+            return build(s, nxt), s
+    raise KeyError(code)
+
+def publish(s):
+    theme, _, track = THEMES[s["day"]]
+    cite, url = s["src"]
+    return {
+        "code": s["code"], "date": s["date"], "slot_utc": "15:00", "theme": theme,
+        "title": s["title"],
+        "caption": f"{s['hook']}\n{HASH}\n\n📄 {cite}\n{url}\n\n" + CREDIT.format(track=track[:-4].replace('_', ' ')),
+        "first_comment": s["pin"], "badge": s["badge"],
+    }
+
+def main():
+    a = sys.argv[1:]
+    if a[0] == "list":
+        for s in all_specs():
+            print(s["code"], s["date"], s["day"], s["badge"], s["title"])
+    elif a[0] in ("sheet", "frame", "render"):
+        ep, s = episode(a[1])
+        if a[0] == "sheet": ep.sheet(a[2])
+        elif a[0] == "frame": ep.png(float(a[2]), a[3])
+        else:
+            ep.render(a[2]); print(f"{a[2]}: {ep.total:.1f}s")
+    elif a[0] == "week":
+        d0 = dt.date.fromisoformat(a[1]); out = a[2]; os.makedirs(out, exist_ok=True)
+        for s in all_specs():
+            if 0 <= (dt.date.fromisoformat(s["date"]) - d0).days < 7:
+                ep, _ = episode(s["code"])
+                ep.sheet(os.path.join(out, f"{s['code']}_sheet.png"))
+                print(s["code"], f"{ep.total:.1f}s")
+    elif a[0] == "meta":
+        os.makedirs(a[1], exist_ok=True)
+        for s in all_specs():
+            with open(os.path.join(a[1], f"{s['code']}_publish.json"), "w") as f:
+                json.dump(publish(s), f, ensure_ascii=False, indent=1)
+    elif a[0] == "batch":
+        i, n = map(int, a[1].split("/")); os.makedirs(a[2], exist_ok=True)
+        for k, s in enumerate(all_specs()):
+            if k % n == i:
+                ep, _ = episode(s["code"])
+                ep.render(os.path.join(a[2], f"{s['code']}.mp4"))
+                print(s["code"], f"{ep.total:.1f}s", flush=True)
+
+if __name__ == "__main__":
+    main()

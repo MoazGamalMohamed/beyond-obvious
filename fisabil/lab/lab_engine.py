@@ -83,11 +83,13 @@ def shadow(c, x, y, w, h, a=40):
 # ---------------------------------------------------------------- Arabic text (Pillow + raqm -> skia image)
 @functools.lru_cache(maxsize=512)
 def _txt_img(s, size, col, weight, stroke, scol, maxw):
+    s = s.replace("\u066b", ".")  # Arabic decimal sign has no glyph in Tajawal
     font = ImageFont.truetype(os.path.join(FONTS, f"Tajawal-{weight}.ttf"), size,
                               layout_engine=ImageFont.Layout.RAQM)
-    lines = wrap(s, font, maxw, stroke) if maxw else [s]
+    dirn = "rtl" if any("\u0600" <= ch <= "\u06ff" for ch in s) else "ltr"
+    lines = wrap(s, font, maxw, stroke, dirn) if maxw else [s]
     tmp = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    boxes = [tmp.textbbox((0, 0), ln, font=font, direction="rtl", stroke_width=stroke) for ln in lines]
+    boxes = [tmp.textbbox((0, 0), ln, font=font, direction=dirn, stroke_width=stroke) for ln in lines]
     asc, desc = font.getmetrics()
     lh = int(size * 1.3)
     top = min(b[1] for b in boxes)
@@ -99,17 +101,17 @@ def _txt_img(s, size, col, weight, stroke, scol, maxw):
     d = ImageDraw.Draw(img)
     for i, (ln, b) in enumerate(zip(lines, boxes)):
         x = (wmax - (b[2] - b[0])) / 2 - b[0]
-        d.text((x, i * lh + pad - top), ln, font=font, fill=col, direction="rtl",
+        d.text((x, i * lh + pad - top), ln, font=font, fill=col, direction=dirn,
                stroke_width=stroke, stroke_fill=scol)
     arr = np.ascontiguousarray(np.asarray(img))
     return skia.Image.fromarray(arr, colorType=skia.kRGBA_8888_ColorType)
 
-def wrap(s, font, maxw, stroke):
+def wrap(s, font, maxw, stroke, dirn="rtl"):
     words, out, cur = s.split(" "), [], ""
     tmp = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     for w_ in words:
         cand = (cur + " " + w_).strip()
-        b = tmp.textbbox((0, 0), cand, font=font, direction="rtl", stroke_width=stroke)
+        b = tmp.textbbox((0, 0), cand, font=font, direction=dirn, stroke_width=stroke)
         if b[2] - b[0] > maxw and cur:
             out.append(cur); cur = w_
         else:
