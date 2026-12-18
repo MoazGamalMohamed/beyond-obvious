@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 12   # account job cap ~40 is shared with all posting workflows: keep FS voice <= 12
+      max-parallel: 16   # account job cap ~40 is shared with all posting workflows: FS voice <= 16 + swap <= 10 leaves >= 10
       matrix:
         shard: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
