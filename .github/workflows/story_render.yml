@@ -4,8 +4,11 @@ name: Render FS true-story shorts in parallel (free CPU)
 # (fisabil/story/story_engine.py + story_scenes.py + st_tNNN.py specs), fonts and music bed as the
 # local pipeline. Each story's voiced per-line wavs live in fisabil/story/vo_pkgs/TNNN/.
 # Trigger: push a change to fisabil/story/story_run.txt (story ids, e.g. "T008 T009").
-# Output: artifact story-TNNN = story_TNNN.mp4 (crf 23, 48 kHz aac 192k, -16 LUFS) + QA stills + qa.txt.
-# Nothing is committed, uploaded or posted anywhere.
+# Output: artifact story-TNNN = story_TNNN.mp4 (crf 23, 48 kHz aac 192k, -16 LUFS) + QA stills + qa.txt,
+# then the `deliver` job commits story_TNNN.mp4 + story_TNNN_publish.json + qa.txt into fisabil/story/out/
+# on this branch, so finished renders survive without any session. Nothing is posted anywhere.
+# Hand-off for a new or fixed voice package: copy FS-TNNN_00..09.wav into fisabil/story/vo_pkgs/TNNN/,
+# put TNNN in story_run.txt, push. A job fails (red) if loudness is off or a wav is missing.
 on:
   push:
     branches: [claude/project-thread-h892bk]
@@ -13,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   plan:
@@ -90,6 +93,8 @@ jobs:
             ffprobe -v error -show_entries stream=codec_name,sample_rate,width,height -of compact "$f"
             ffmpeg -hide_banner -nostats -i "$f" -af loudnorm=print_format=json -f null - 2>&1 | grep -E '"input_(i|tp|lra)"'
           } | tee qa.txt
+          python3 ../qa_gate.py qa.txt
+          python3 ../make_publish.py "$T" .
           mid=$(python3 -c "print(round($d*0.55,2))")
           end=$(python3 -c "print(round($d-1.5,2))")
           ffmpeg -y -hide_banner -loglevel error -ss 0 -i "$f" -frames:v 1 -vf scale=540:-1 f0.png
@@ -100,3 +105,31 @@ jobs:
           name: story-${{ matrix.t }}
           path: fisabil/story/out/
           retention-days: 7
+
+  deliver:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.any == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: /fisabil/story/out/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: story-T*
+          path: /tmp/art
+      - name: commit finished renders
+        run: |
+          mkdir -p fisabil/story/out
+          for d in /tmp/art/story-T*; do
+            t=${d##*/story-}
+            [ -f "$d/story_${t}.mp4" ] || continue
+            cp "$d/story_${t}.mp4" "$d/story_${t}_publish.json" fisabil/story/out/
+            cp "$d/qa.txt" "fisabil/story/out/story_${t}_qa.txt"
+          done
+          git config user.name "fs-story-render"; git config user.email "actions@users.noreply.github.com"
+          git add -A fisabil/story/out
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "story renders: $(ls fisabil/story/out/*.mp4 | wc -l) on branch [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
