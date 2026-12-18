@@ -424,3 +424,37 @@ def ipa_q_flags(words, ipa):
     keep = [w for w in qw if HARAKAT.sub("", w) in EV.QFREE | EV.QREQ or HARAKAT.sub("", w).lstrip("وبلف").lstrip("ال") in QKEEP | QSAY]
     if not qw or keep or "q" not in [x.strip("ː") for x in ipa.split()]: return []
     return [(w, "qaf_hard", "hard q heard (IPA listener)") for w in qw]
+
+def b_release_bursts(path, ws, we, nxt=None):
+    """moaz Dec 18 04:31Z (T003 v6): «بالظبط seems that you skipped the baa». A word ending in ب + a stop (ظَبْط, ضَبْط,
+    سَبْت, خَبْط) has the ب audible only when it is RELEASED: after the last vowel the high band shows two bursts, the
+    b then the stop (B88, A78, U18 takes: a thin b transient, a gap, the ṭ burst). A b held into the stop leaves one
+    burst only (T003 v5 and v6 L06, both heard without ب; the phone listener still wrote «b»). Returns the number of
+    bursts after the word's last vowel (None when no vowel is found)."""
+    import soundfile as sf
+    from scipy.signal import butter, sosfilt
+    a, sr = sf.read(path, dtype="float32")
+    if a.ndim > 1:
+        a = a[:, 0]
+    lo = sosfilt(butter(4, 400, "low", fs=sr, output="sos"), a)
+    hi = sosfilt(butter(4, 2000, "high", fs=sr, output="sos"), a)
+    st = 0.005; n = int(st * sr)
+    end = min(len(a) / sr, nxt if nxt else we + 0.25)
+    fr = np.arange(ws, end, st)
+    if len(fr) < 4:
+        return None
+    L = np.array([np.sqrt(np.mean(lo[int(c * sr):int(c * sr) + n] ** 2)) for c in fr])
+    H = np.array([np.sqrt(np.mean(hi[int(c * sr):int(c * sr) + n] ** 2)) for c in fr])
+    vi = np.where((L >= 0.35 * (L.max() + 1e-9)) & (fr <= we + 0.02))[0]
+    if not len(vi):
+        return None
+    tail = H[vi[-1] + 1:]
+    if not len(tail):
+        return 0
+    mx = tail.max() + 1e-9; b = 0; quiet = False
+    for h in tail:
+        if h < 0.15 * mx:
+            quiet = True
+        elif h >= 0.4 * mx and quiet:
+            b += 1; quiet = False
+    return b

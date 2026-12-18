@@ -16,7 +16,7 @@ I told you"; "if I correct a word later, replace it with ease and get the final 
   matched to the words it replaces, then 12 ms fades into every silent cut (no hard steps, no added noise);
 4 updates the word times in L??.json; every other sample of the take is untouched.
 """
-import time, json, os, shutil, subprocess, sys
+import time, json, os, re, shutil, subprocess, sys
 import numpy as np, soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +57,29 @@ def release_end(a, sr, t, w_start, nxt, step=0.005):
         if len(seg) and rms(seg) > thr:
             last = c + step
     return t if last is None else min(lim, last + 0.010)
+
+
+def quiet_ms(a, sr, t0, t1, thr=0.004, step=0.005):
+    """milliseconds of near-silence (5 ms frames under thr rms) between t0 and t1"""
+    n = int(step * sr); q = 0
+    for c in np.arange(max(0.0, t0), min(len(a) / sr, t1), step):
+        seg = a[int(c * sr):int(c * sr) + n]
+        if len(seg) and rms(seg) < thr:
+            q += 1
+    return q * step * 1000
+
+
+def pause_end(a, sr, t, step=0.005, thr=0.004, reach=0.03, maxlen=0.6):
+    """end of a pause (>= 30 ms of near-silence) that starts within 30 ms of t; None when there is none"""
+    n = int(step * sr)
+    q = lambda c: len(a[int(c * sr):int(c * sr) + n]) and rms(a[int(c * sr):int(c * sr) + n]) < thr
+    st = next((c for c in np.arange(max(0.0, t - reach), t + reach, step) if q(c)), None)
+    if st is None:
+        return None
+    c = st
+    while c < min(len(a) / sr, st + maxlen) and q(c):
+        c += step
+    return c if c - st >= 0.03 else None
 
 
 def xjoin(parts, sr, xf=0.02):
@@ -300,6 +323,9 @@ def whole_line(base, code, L, K):
                       "heard", json.dumps(c.get("heard"), ensure_ascii=False))
         raise SystemExit(3)
     pick = min(ok, key=lambda c: (round(pace(c), 2) > 0.10, c["score"], pace(c)))
+    _pe = pause_end(oa, sr, os_)
+    if _pe is not None:
+        os_ = _pe - 0.005          # keep the old pause whole; the donor word starts where the old word's sound did
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         if os.path.exists(os.path.join(base, f"L{L:02d}.{ext}")):
@@ -428,6 +454,14 @@ def main(base, code, line, names, K=6):
         # donor cut: the swapped word is taken WHOLE -> its start may move earlier but not later, its end later but not
         # earlier (Dec 17 T004 «بدو»: the old side rule cut the donor's final uu short = a cut ending)
         ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1], side=1), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2], side=-1), 0.015)
+        # moaz Dec 18 04:31Z (T003 v6 «after the word مسافة there is some sound»): the old take paused before the swapped
+        # word, the donor ran «المسافة» into «منه», and the cut 60 ms early carried the donor's own «-a» into the pause.
+        # When the old take pauses there, the donor starts at the end of ITS silence if it has one within 80 ms, else
+        # exactly at its word stamp (never earlier).
+        if _pe is not None:
+            _ws = pick["words"][j0][1]
+            _q = [c for c in np.arange(_ws - 0.08, _ws + 0.005, 0.005) if quiet_ms(na, sr, c, c + 0.01) >= 10]
+            ns = max(_q) if _q else max(ns, _ws)
         _nnx = pick["words"][j1 + 1][1] if j1 + 1 < len(pick["words"]) else None
         _re = release_end(na, sr, pick["words"][j1][2], pick["words"][j1][1], _nnx)
         if _re > pick["words"][j1][2]:
@@ -440,6 +474,11 @@ def main(base, code, line, names, K=6):
         sf.write(os.path.join(base, f"L{L:02d}.wav"), out, sr)
         here = os.path.join(base, f"L{L:02d}.wav")
         probs = join_check(here, po, pn, os_, oe, ns, ne)
+        # a pause the listener heard in the old take must still be a pause after the splice (no sound filled into it)
+        for _ot, _nt in ((os_, os_), (oe, os_ + (ne - ns))):
+            _oq = quiet_ms(oa, sr, _ot - 0.10, _ot + 0.10)
+            if _oq >= 40 and _ot < len(oa) / sr - 0.05 and quiet_ms(out, sr, _nt - 0.10, _nt + 0.10) < 0.5 * _oq:
+                probs.append(f"the pause at {_ot:.2f} s ({_oq:.0f} ms) got filled with sound at the join")
         heard_after = None
         if not probs and os.environ.get("FS_SWAP_WORDS_CHECK", "1") == "1":
             probs, heard_after = words_check(os.path.join(bk, f"L{L:02d}.wav"), here, pick["path"], oj["text"], i0, i1)
@@ -457,6 +496,15 @@ def main(base, code, line, names, K=6):
             ro = [r for r in fs_gate.run_on_flags(here, nw_) if "dip " in r[2] and int(r[2].split("dip ")[1].split(" ")[0]) >= 60]
             ro = [r for r in ro if any(bare(nw_[k][0]) == bare(r[0]) for k in near)]
             probs = ([f"stray sound slivers next to a join: {sl}"] if sl else []) + [f"pause after «{r[0]}»: {r[2]}" for r in ro]
+            # moaz Dec 18 04:31Z (T003 v6 «بالظبط seems that you skipped the baa»): a swapped word ending in ب + stop
+            # must show the b RELEASED in the spliced audio (fs_gate.b_release_bursts >= 2)
+            import fisabil_tts as FT
+            _tk, _tgs = FT.line_targets(oj["text"].replace(":", "،"))[:2]
+            for k in range(i0, i1 + 1):
+                if k < len(_tgs) and len(nw_) == len(_tk) and re.search(r"بْ[طتدكق]$", _tgs[k]):
+                    _nb = fs_gate.b_release_bursts(here, nw_[k][1], nw_[k][2], nw_[k + 1][1] if k + 1 < len(nw_) else None)
+                    if _nb is not None and _nb < 2:
+                        probs.append(f"swapped «{_tk[k]}»: the ب before the final stop is not released ({_nb} burst)")
         if not probs:
             break
         print(f"JOIN CHECK FAILED with donor {n_try + 1}:", probs)

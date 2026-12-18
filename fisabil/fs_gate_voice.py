@@ -214,6 +214,14 @@ for i in idx:
             if j<len(_per) and j<len(tg):
                 for _wp in _WR.check(t,tg[j],_per[j],j in brk):
                     r["bad"]=list(r["bad"])+[bt]; print("   word rule:",bt,_wp," ".join(_per[j]),flush=True)
+            # moaz Dec 18 04:31Z (T003 v6 «بالظبط seems that you skipped the baa»): the phone listener writes the b of a
+            # final «بْط» from habit; the AUDIO must show the b released (2 bursts after the last vowel: b, then the stop)
+            if j<len(tg) and re.search(r"بْ[طتدكق]$",tg[j]) and len(wv)==len(toks):
+                try:
+                    _nb=fs_gate.b_release_bursts(p,wv[j][1],wv[j][2],wv[j+1][1] if j+1<len(wv) else None)
+                    if _nb is not None and _nb<2:
+                        r["bad"]=list(r["bad"])+[bt]; print("   b not released before the final stop:",bt,"bursts",_nb,flush=True)
+                except Exception as _e: print("   b release check failed:",_e,flush=True)
             if bt in ("قالي","ومحدش قالي") and j<len(_per) and _per[j] and not re.fullmatch(r"[iIy]+|ii|ij|j",_per[j][-1]):
                 r["bad"]=list(r["bad"])+[bt]; print("   final ي missing:",bt," ".join(_per[j]),flush=True)
             # moaz Dec 14 14:52Z: «بيوصّل» (conveys) needs the doubled ص
