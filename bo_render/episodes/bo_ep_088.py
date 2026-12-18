@@ -13,7 +13,7 @@ from bo_nb import D, W, H, prog, ease, ease_out, ease_out_back, lerp, clamp, INK
 
 META = dict(id="BO-088", hook="YOUR CAR STARTS\nTHANKS TO *EINSTEIN*", hook_out=2.0, hook_y=250, bpm=116,
             peak="slam", cta_mark="why", comment="Relativity in your car. Did you know? 👇", cap_y=1330, cta_y=1200,
-            next_tease="Rub your fingers over a smooth surface and feel a texture that isn't there. How?")
+            next_tease="Cross two fingers, touch your nose, and you feel two noses. Why?")
 
 SCRIPT = [
     ("noodle", "My car starts every morning thanks to Einstein's relativity?", {"id": "claim"}),
