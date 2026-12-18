@@ -73,6 +73,10 @@ for j in jobs:
         env["FS_SWAP_TRIES"] = str(j["tries"])
     if j.get("donor"):                     # a finished take (any line) with the same word clean, e.g. ".../L01"
         env["FS_SWAP_DONOR"] = j["donor"]
+    # Dec 18: "words_check": false only for a splice whose listener result was read by hand and is right (T004 L9:
+    # heard «… r < s < y m l» = «رقصوا أيام لحد», refused because the donor line's own split put an n in «أيام»).
+    # The signal checks (join, pause, pace, slivers) still run; the line is flagged for moaz's ear in the review reel.
+    env["FS_SWAP_WORDS_CHECK"] = "0" if j.get("words_check") is False else "1"
     rc = subprocess.run(cmd, env=env).returncode
     res.append(f'{j["code"]} L{j["line"]} [{j["words"]}] ' + ("OK" if rc == 0 else "NO CLEAN DONOR (take kept)" if rc == 3 else f"FAIL rc={rc}"))
     print(res[-1], flush=True)
