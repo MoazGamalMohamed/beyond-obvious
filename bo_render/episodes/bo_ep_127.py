@@ -170,6 +170,7 @@ def ray_card(ctx, t, tl, a):
     ctx.rectangle(-420, 150, 840, 40); ctx.set_source_rgb(0.12, 0.12, 0.16); ctx.fill()
     D.label(ctx, "PHONE SCREEN", 0, 240, size=30, fg=INK, bg=WHITE)
     k = ease(prog(t, s("build") + 0.3, s("build") + 1.5))
+    k = max(k, 0.02)
     ctx.save(); ctx.translate(0, 150); ctx.scale(1, k)
     ctx.arc(0, 0, 230, math.pi, 2 * math.pi); ctx.close_path()
     ctx.set_source_rgba(0.55, 0.78, 1.0, 0.75); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(7); ctx.stroke()
