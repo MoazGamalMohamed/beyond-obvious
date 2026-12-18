@@ -38,6 +38,27 @@ def quiet(a, sr, t, win=0.04):
     return best
 
 
+def release_end(a, sr, t, w_start, nxt, step=0.005):
+    """end of a word that is followed by a pause or the end of the line: the cut moves past the stop closure to the
+    end of the word's last sound. Dec 18 sweep (T004 L9 «الموت», P040 «كملت», P020 «حصلت»): a final ت before a pause
+    is a ~100 ms silent closure and then a weak burst AFTER the word's time stamp; the old cut (snapped to the burst's
+    own onset, or quiet inside the closure) dropped the burst -> join check heard «d l m w» (moaz Dec 17 23:00Z:
+    the last ت must be clear). nxt = start of the next word (None = end of line). Returns t when no pause follows."""
+    lim = (len(a) / sr if nxt is None else nxt - 0.03)
+    if lim - t < 0.06:
+        return t
+    lim = min(lim, t + 0.30)
+    body = a[int(max(0, w_start) * sr):int(t * sr)]
+    n = int(step * sr); last = None
+    pk = max([rms(body[i:i + 2 * n]) for i in range(0, max(1, len(body) - 2 * n), n)] or [0.0])
+    thr = max(0.002, 0.02 * pk)     # T004 L9: vowel 0.12 rms, the t burst 0.007-0.014 -> kept whole
+    for c in np.arange(t, lim, step):
+        seg = a[int(c * sr):int(c * sr) + n]
+        if len(seg) and rms(seg) > thr:
+            last = c + step
+    return t if last is None else min(lim, last + 0.010)
+
+
 def xjoin(parts, sr, xf=0.02):
     n = int(xf * sr); out = parts[0]
     for p in parts[1:]:
@@ -380,6 +401,8 @@ def main(base, code, line, names, K=6):
     po = phones_timed(os.path.join(base, f"L{L:02d}.wav"))
     i0, i1 = find(oj["words"], names)
     os_, oe = quiet(oa, sr, snap(po, oj["words"][i0][1], side=-1), 0.015), quiet(oa, sr, snap(po, oj["words"][i1][2], side=1), 0.015)
+    _onx = oj["words"][i1 + 1][1] if i1 + 1 < len(oj["words"]) else None
+    oe = max(oe, release_end(oa, sr, oj["words"][i1][2], oj["words"][i1][1], _onx))   # the old word's own tail goes too
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         shutil.copy(os.path.join(base, f"L{L:02d}.{ext}"), os.path.join(bk, f"L{L:02d}.{ext}"))
@@ -393,6 +416,10 @@ def main(base, code, line, names, K=6):
         # donor cut: the swapped word is taken WHOLE -> its start may move earlier but not later, its end later but not
         # earlier (Dec 17 T004 «بدو»: the old side rule cut the donor's final uu short = a cut ending)
         ns, ne = quiet(na, sr, snap(pn, pick["words"][j0][1], side=1), 0.015), quiet(na, sr, snap(pn, pick["words"][j1][2], side=-1), 0.015)
+        _nnx = pick["words"][j1 + 1][1] if j1 + 1 < len(pick["words"]) else None
+        _re = release_end(na, sr, pick["words"][j1][2], pick["words"][j1][1], _nnx)
+        if _re > pick["words"][j1][2]:
+            ne = _re          # a pause follows: take the donor word to the end of its last sound (final stop burst)
         pad = 0.015
         seg = na[int(max(0, ns - pad) * sr):int((ne + pad) * sr)].copy()
         seg *= rms(oa[int(os_ * sr):int(oe * sr)]) / rms(na[int(ns * sr):int(ne * sr)])
