@@ -1,7 +1,29 @@
 {
- "_comment": "Dec 18 10:0xZ: P015 L2 backup in a side base (FS-P015x, copy of the current P015 takes): «وده اللي بيخلّي اتنين يموتوا بدل واحد.» drops «بالظبط» (b never released, 0/30 takes) and «يغرقوا» (light ر never reached 0.78). Installed only if moaz picks it.",
- "shards": 1,
+ "_comment": "Dec 18 11:2xZ: (1)+(2) T003 L06 «منه,بالظبط» word swap again, on two bases at once (unseeded voice = two different takes; the b-release count is now an ear note, it refused 21/24 of moaz's own readings). Script L6 back to «…منه بالظبط.»: the whole-line «تقريبًا» run kept failing «التانية» (ear) and timed out. (3) P015 L2 backup «يموتوا» again: 13 clean takes last run, then fs_swap.whole_line crashed (stray pause_end line, fixed).",
+ "shards": 3,
  "jobs": [
+  {
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003",
+   "line": 6,
+   "words": "منه,بالظبط",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "moaz 04:31Z: b of بالظبط + no sound after المسافة"
+  },
+  {
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003x",
+   "line": 6,
+   "words": "منه,بالظبط",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "same, second independent take"
+  },
   {
    "code": "FS-P015",
    "base": "gpu_takes_local/FS-P015x",
@@ -11,7 +33,7 @@
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "backup line 2 without بالظبط/يغرقوا (both failed every take Dec 18)"
+   "why": "backup line 2 without بالظبط/يغرقوا"
   }
  ]
 }

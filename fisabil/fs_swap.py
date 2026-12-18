@@ -323,9 +323,6 @@ def whole_line(base, code, L, K):
                       "heard", json.dumps(c.get("heard"), ensure_ascii=False))
         raise SystemExit(3)
     pick = min(ok, key=lambda c: (round(pace(c), 2) > 0.10, c["score"], pace(c)))
-    _pe = pause_end(oa, sr, os_)
-    if _pe is not None:
-        os_ = _pe - 0.005          # keep the old pause whole; the donor word starts where the old word's sound did
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         if os.path.exists(os.path.join(base, f"L{L:02d}.{ext}")):
@@ -441,6 +438,12 @@ def main(base, code, line, names, K=6):
     os_, oe = quiet(oa, sr, snap(po, oj["words"][i0][1], side=-1), 0.015), quiet(oa, sr, snap(po, oj["words"][i1][2], side=1), 0.015)
     _onx = oj["words"][i1 + 1][1] if i1 + 1 < len(oj["words"]) else None
     oe = max(oe, release_end(oa, sr, oj["words"][i1][2], oj["words"][i1][1], _onx))   # the old word's own tail goes too
+    # moaz Dec 18 04:31Z («after مسافة there is some sound»): an old pause right before the swapped word stays whole;
+    # the cut starts where the old pause ends (this block sat in whole_line by mistake until Dec 18 11:2xZ, so the
+    # Dec 18 word swaps ran without it; whole_line crashed on it: NameError oa)
+    _pe = pause_end(oa, sr, os_)
+    if _pe is not None:
+        os_ = _pe - 0.005
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         shutil.copy(os.path.join(base, f"L{L:02d}.{ext}"), os.path.join(bk, f"L{L:02d}.{ext}"))
