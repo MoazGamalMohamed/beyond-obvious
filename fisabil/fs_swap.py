@@ -481,6 +481,16 @@ def main(base, code, line, names, K=6):
             _ws = pick["words"][j0][1]
             _q = [c for c in np.arange(_ws - 0.08, _ws + 0.005, 0.005) if quiet_ms(na, sr, c, c + 0.01) >= 10]
             ns = max(_q) if _q else max(ns, _ws)
+            if not _q:
+                # Dec 18 (T004 L9 from T005 L0): the donor's stamp sat ~150 ms EARLY, inside the previous word's tail
+                # («وتمنتاشر،» … 2.00 s, silence 2.01-2.08, «مِيَّات» from 2.09; stamp 1.93), so the cut carried that
+                # tail in as a 20 ms sliver. A silence of >= 30 ms that starts within 250 ms after the stamp is the
+                # real gap before the word: start at its end.
+                _pe2 = next(((c, pe) for c in np.arange(_ws, _ws + 0.25, 0.005)
+                             for pe in [pause_end(na, sr, c, reach=0.005)] if pe is not None), None)
+                if _pe2 is not None:     # inside the silence, 40 ms before its end (a soft nasal onset reads as quiet)
+                    ns = max(_pe2[0], _pe2[1] - 0.04)
+                    print(f"donor stamp {_ws:.2f} s was early: the word starts after the silence ending {_pe2[1]:.2f} s")
         _nnx = pick["words"][j1 + 1][1] if j1 + 1 < len(pick["words"]) else None
         _re = release_end(na, sr, pick["words"][j1][2], pick["words"][j1][1], _nnx)
         if _re > pick["words"][j1][2]:

@@ -28,6 +28,23 @@ def main(d, line, old, new, text):
     else:
         raise SystemExit("old words %s not found in %s" % (ow, [w[0] for w in j["words"]]))
     span = j["words"][i:i + len(ob)]; t0, t1 = span[0][1], span[-1][2]
+    # the listener's word stamps often start early (inside the pause or the previous word's tail): when a pause of
+    # >= 30 ms begins within 60 ms before / 300 ms after the stamp, the first new word starts in the MIDDLE of that
+    # pause, so fs_swap's cut lands in the silence (T004 L9: stamp 2.51 s, «وبكرة» tail to 2.55, pause to 2.68)
+    try:
+        import numpy as np, soundfile as sf
+        a, sr = sf.read(f[:-5] + ".wav")
+        if a.ndim > 1: a = a.mean(1)
+        n = int(0.005 * sr); q = lambda c: np.sqrt(np.mean(a[int(c * sr):int(c * sr) + n] ** 2)) < 0.004
+        st = next((c for c in np.arange(max(0, t0 - 0.06), t0 + 0.30, 0.005) if q(c)), None)
+        if st is not None:
+            e = st
+            while e < len(a) / sr and q(e): e += 0.005
+            if e - st >= 0.03 and st + (e - st) / 2 < t1:
+                print("first new word moved from %.3f to the middle of the pause %.3f-%.3f" % (t0, st, e))
+                t0 = round(st + (e - st) / 2, 3)
+    except Exception as ex:
+        print("note: pause not checked:", ex)
     tail = re.search(r"[،,.:؟?!…]+$", span[-1][0]); tail = tail.group(0) if tail else ""
     step = (t1 - t0) / len(nw)
     rep = [[w + (tail if k == len(nw) - 1 else ""), round(t0 + k * step, 3), round(t0 + (k + 1) * step, 3)]
