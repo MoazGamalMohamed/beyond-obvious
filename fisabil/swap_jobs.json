@@ -1,72 +1,138 @@
 {
- "_comment": "Dec 18 19:4xZ: January stories whose number lines gained the و after the hundreds. Results land in gpu_takes_local/FS-T0NNx; copied into d16 by hand after a check.",
+ "_comment": "Dec 18 19:5xZ: December stories (weeks Dec 19-31): hard sound flags the install gate holds (heavy/light, final t, construct t) + T006 L0 hundreds damma/موجة + T014 L1 و after the hundreds. Found by running fs_gate_install --dry on every P/T take (that gate had only been run on A/B).",
  "shards": 6,
  "jobs": [
   {
-   "code": "FS-T019",
-   "base": "gpu_takes_local/FS-T019x",
-   "line": 1,
-   "words": "سنة,ألف,تسعمية,واتنين,وسبعين",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz's rule: و after the hundreds (script now has it); take retargeted on a side base, the whole number from the line start (or up to the comma) re-voiced so the join sits in a pause. Local donor splices of the single word failed the join."
-  },
-  {
-   "code": "FS-T025",
-   "base": "gpu_takes_local/FS-T025x",
-   "line": 1,
-   "words": "سنة,ألف,تسعمية,واتنين,وتمانين",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz's rule: و after the hundreds (script now has it); take retargeted on a side base, the whole number from the line start (or up to the comma) re-voiced so the join sits in a pause. Local donor splices of the single word failed the join."
-  },
-  {
-   "code": "FS-T024",
-   "base": "gpu_takes_local/FS-T024x",
-   "line": 1,
-   "words": "سنة,ألف,تسعمية,وواحد,وعشرين",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz's rule: و after the hundreds (script now has it); take retargeted on a side base, the whole number from the line start (or up to the comma) re-voiced so the join sits in a pause. Local donor splices of the single word failed the join."
-  },
-  {
-   "code": "FS-T026",
-   "base": "gpu_takes_local/FS-T026x",
-   "line": 1,
-   "words": "سنة,ألف,تسعمية,واتناشر",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz's rule: و after the hundreds (script now has it); take retargeted on a side base, the whole number from the line start (or up to the comma) re-voiced so the join sits in a pause. Local donor splices of the single word failed the join."
-  },
-  {
-   "code": "FS-T022",
-   "base": "gpu_takes_local/FS-T022x",
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
    "line": 0,
-   "words": "مِيَّة,وخمسة,وخمسين",
-   "k": 16,
+   "words": "سنة,ألف,تسعمية,وتسعتاشر",
+   "k": 20,
    "min_clean": 2,
-   "tries": 6,
+   "tries": 8,
    "strict_pace": true,
-   "why": "moaz's rule: و after the hundreds (script now has it); take retargeted on a side base, the whole number from the line start (or up to the comma) re-voiced so the join sits in a pause. Local donor splices of the single word failed the join."
+   "why": "moaz's hundreds rule: «تُسْعُمِيَّة» damma + the و; whole number from the line start so the join sits in the comma pause"
   },
   {
-   "code": "FS-T022",
-   "base": "gpu_takes_local/FS-T022x",
-   "line": 8,
-   "words": "مِيَّة,وخمسة,وخمسين,راكب,وطاقم",
-   "k": 16,
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 0,
+   "words": "موجة",
+   "k": 20,
    "min_clean": 2,
-   "tries": 6,
+   "tries": 8,
    "strict_pace": true,
-   "why": "moaz's rule: و after the hundreds (script now has it); take retargeted on a side base, the whole number from the line start (or up to the comma) re-voiced so the join sits in a pause. Local donor splices of the single word failed the join."
+   "why": "«موجة»: ج with a fatha, said once (fs_word_rules)"
+  },
+  {
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 3,
+   "words": "بسرعة",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "construct «بسرعة ستين» = bisurʕit (t heard)"
+  },
+  {
+   "code": "FS-T008",
+   "base": "gpu_takes_d16/FS-T008",
+   "line": 0,
+   "words": "وطلعوا",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy_light: ط heard light"
+  },
+  {
+   "code": "FS-T012",
+   "base": "gpu_takes_d16/FS-T012",
+   "line": 1,
+   "words": "تايلاند",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "light_heavy on ت of «تايلاند»"
+  },
+  {
+   "code": "FS-T012",
+   "base": "gpu_takes_d16/FS-T012",
+   "line": 5,
+   "words": "غطاسين",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy/light: ط of «غطاسين»"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 0,
+   "words": "عاشت",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "final ت before the pause not heard"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 7,
+   "words": "ومشيت",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "Egyptian وِمِشْيِت (kasra after the first letter)"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 9,
+   "words": "وطاقمه",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy_light: ط of «وطاقمه»"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_local/FS-T014x",
+   "line": 1,
+   "words": "سنة,ألف,تسعمية,وأربعتاشر",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz's rule: و after the hundreds (script changed after the take); side base retargeted"
+  },
+  {
+   "code": "FS-T015",
+   "base": "gpu_takes_d16/FS-T015",
+   "line": 3,
+   "words": "ويصطاد",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy_light: ص/ط of «ويصطاد»"
+  },
+  {
+   "code": "FS-T015",
+   "base": "gpu_takes_d16/FS-T015",
+   "line": 6,
+   "words": "بالصدفة",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "heavy_light: ص of «بالصدفة»"
   }
  ]
 }
