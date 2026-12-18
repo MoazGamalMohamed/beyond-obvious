@@ -1,28 +1,17 @@
 {
- "_comment": "Dec 18 06:5xZ: second, parallel attempt (unseeded voice = new takes) for the two lines due today: P015 L2 reword (7 AM CST) and T003 L06 (12:30 PM CST). Whichever run lands first wins; the other is cancelled.",
- "shards": 2,
+ "_comment": "Dec 18 08:1xZ: T003 L06 fallback in a separate base (FS-T003x, copy of the approved takes): «…منه تقريبًا» = the true fact (Yamaguchi was ~3 km from both hypocentres, not exactly the same) and no «بْط» cluster. Installed only if moaz picks it; the «بالظبط» attempt (run 50243333017 shard 1) keeps running on the real base.",
+ "shards": 1,
  "jobs": [
   {
-   "code": "FS-P015",
-   "base": "gpu_takes_d16/FS-P015",
-   "line": 2,
+   "code": "FS-T003",
+   "base": "gpu_takes_local/FS-T003x",
+   "line": 6,
    "words": "*",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz picked the reword card 05:24Z"
-  },
-  {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 6,
-   "words": "منه,بالظبط",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz 04:31Z: sound after مسافة + بالظبط missing ب"
+   "why": "fallback for moaz's «بالظبط» b note: 3 h run never released the b"
   }
  ]
 }
