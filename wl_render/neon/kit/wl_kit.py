@@ -447,14 +447,15 @@ def score(out_wav, voice_wav):
     fx = fx / fxp * vr * 10 ** (-2.0 / 20) * 0.9                      # accent peaks about the voice RMS
     fade = np.clip(t / 0.05, 0, 1) * np.clip((END - t) / 0.5, 0, 1)
     mix = (voice + bed * fade + fx * fade)
-    for _ in range(4):                                                # -14 LUFS AND peaks under -2 dB (limit, re-level)
-        mix *= 10 ** ((-14.0 - meter.integrated_loudness(mix)) / 20)
-        over = np.abs(mix) > 0.6
-        if np.abs(mix).max() <= 0.79: break
-        mix = np.where(over, np.sign(mix) * (0.6 + 0.19 * np.tanh((np.abs(mix) - 0.6) / 0.19)), mix)
-    from scipy.signal import resample_poly                            # true-peak guard: 4x-oversample and pull the
-    tp = np.abs(resample_poly(mix, 4, 1)).max() + 1e-9                # inter-sample peak to <= -2.0 dBTP, leaving room
-    if tp > 0.794: mix *= 0.794 / tp                                  # for the AAC encode under the -1.0 dBTP ceiling
+    from scipy.signal import resample_poly                            # target -14 LUFS AND inter-sample (true) peak
+    thr = 0.6                                                         # <= -2.0 dBTP together: soft-clip the crest, then
+    for _ in range(8):                                                # re-level, and judge the peak in the 4x-oversampled
+        mix *= 10 ** ((-14.0 - meter.integrated_loudness(mix)) / 20)  # (true-peak) domain, not on raw samples -- a sample
+        tp = np.abs(resample_poly(mix, 4, 1)).max() + 1e-9           # peak under ceiling can still ring over between
+        if tp <= 0.794: break                                        # samples. tighten the knee until it clears -2 dBTP,
+        mix = np.where(np.abs(mix) > thr, np.sign(mix) * (thr + (0.79 - thr) * np.tanh((np.abs(mix) - thr) / (0.79 - thr))), mix)
+        thr *= 0.9                                                    # which keeps AAC under the gate's -1.0 dBTP ceiling
+    if tp > 0.794: mix *= 0.794 / tp                                  # last-resort linear guard if it did not converge
     sf.write(out_wav, mix.astype(np.float32), SR, subtype="PCM_16")
     return [[round(a, 3), round(min(b, END), 3)] for a, b in acc]
 
