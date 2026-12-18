@@ -1,39 +1,303 @@
 {
- "_comment": "Dec 18 17:0xZ: T004 L0 «ومشي» two ways at once (alone on the real base; with «في» on side base FS-T004x, copy of the real takes) — airs Sat 12:30 PM CST. T006 L4 «غرقت» again: neighbour check now lets «والناس» drop the linking u the old «غْرِقِت» cluster needed.",
- "shards": 3,
+ "_comment": "Dec 18 17:3xZ: rule sweep of every voiced episode (fs_sweep drift per voicing run + fs_rule_sweep family rules): 119 lines; this run = the 29 December lines (air date order). January-March lines follow in later runs.",
+ "shards": 6,
  "jobs": [
   {
    "code": "FS-T004",
    "base": "gpu_takes_d16/FS-T004",
-   "line": 0,
-   "words": "ومشي",
+   "line": 1,
+   "words": "وأربعة,ماراثون",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz: ومشي kasra on meem"
+   "why": "drift أَرْبَعَة->وِأَرْبَعَة + drift مَارَاتُون->مَارَاثُون"
   },
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_local/FS-T004x",
-   "line": 0,
-   "words": "ومشي,في",
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 4,
+   "words": "ربعمية",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "same, with the في seam"
+   "why": "drift رُبْعُمِيَّة->رُبْعُمِيت"
   },
   {
    "code": "FS-T006",
    "base": "gpu_takes_d16/FS-T006",
-   "line": 4,
-   "words": "غرقت",
+   "line": 3,
+   "words": "بسرعة",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "«غِرْقِت» (intransitive, no shadda)"
+   "why": "drift بِسُرْعَة->بِسُرْعِت + construct t missing | b i s u r E a"
+  },
+  {
+   "code": "FS-P019",
+   "base": "gpu_takes_d16/FS-P019",
+   "line": 3,
+   "words": "بتوصّل",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift بِتِوْصَل->بِتْوَصَّل"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 1,
+   "words": "حصلت",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "حصلت: final ت before the pause not heard (H A S A l) | H A S A l"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 7,
+   "words": "يرجّع",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift يِرْجَع->يْرَجَّع"
+  },
+  {
+   "code": "FS-T009",
+   "base": "gpu_takes_d16/FS-T009",
+   "line": 1,
+   "words": "وادي",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "hard light_heavy د heard heavy [D]"
+  },
+  {
+   "code": "FS-T009",
+   "base": "gpu_takes_d16/FS-T009",
+   "line": 6,
+   "words": "عضمة",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift عَضْمَة->عَضْمِت + construct t missing | E A D n a"
+  },
+  {
+   "code": "FS-T009",
+   "base": "gpu_takes_d16/FS-T009",
+   "line": 9,
+   "words": "*",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift تَمَانْيَة->وِتَمَانْيَة + script line changed since the take"
+  },
+  {
+   "code": "FS-B21",
+   "base": "gpu_takes_d16/FS-B21",
+   "line": 4,
+   "words": "يقرصك",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "hard qaf_hard hard q heard [y < a r S A q]"
+  },
+  {
+   "code": "FS-P023",
+   "base": "gpu_takes_d16/FS-P023",
+   "line": 3,
+   "words": "الأكسجين",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift الأُكْسِجِين->الأُكْسِجِين"
+  },
+  {
+   "code": "FS-P023",
+   "base": "gpu_takes_d16/FS-P023",
+   "line": 4,
+   "words": "الأكسجين",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift الأُكْسِجِين->الأُكْسِجِين"
+  },
+  {
+   "code": "FS-T012",
+   "base": "gpu_takes_d16/FS-T012",
+   "line": 1,
+   "words": "تايلاند",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "hard light_heavy ت heard heavy [T]"
+  },
+  {
+   "code": "FS-T012",
+   "base": "gpu_takes_d16/FS-T012",
+   "line": 9,
+   "words": "مضيفة",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift مُضِيفَة->مُضِيفِت + construct t missing | m u b ii f a"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 0,
+   "words": "مضيفة",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift مُضِيفَة->مُضِيفِت + construct t missing | m U D II f a"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 1,
+   "words": "*",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift اِتْنِين->وِاتْنِين + script line changed since the take"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 7,
+   "words": "ومشيت",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "ومشيت: kasra after the verb's first letter (Egyptian وِمِشْيِت) | uu m i $ y i"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 8,
+   "words": "نجت,جينيس",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "hard geem thirsty geem [ʒ/dʒ] heard + hard geem thirsty geem [ʒ/dʒ] heard"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 9,
+   "words": "وطاقمه",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "hard heavy_light ط heard light [t]"
+  },
+  {
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
+   "line": 1,
+   "words": "ريحة",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift رِيحَة->رِيحِت + construct t missing | r ii H a"
+  },
+  {
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
+   "line": 5,
+   "words": "بتسخّن",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift بِتِسْخَن->بِتْسَخَّن"
+  },
+  {
+   "code": "FS-P025",
+   "base": "gpu_takes_d16/FS-P025",
+   "line": 9,
+   "words": "بطّل",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift بَطَل->بَطَّل"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_d16/FS-T014",
+   "line": 1,
+   "words": "*",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift أَرْبَعْتَاشَر->وِأَرْبَعْتَاشَر + script line changed since the take"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_d16/FS-T014",
+   "line": 6,
+   "words": "وتلتمية",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift وِتُلْتُمِيَّة->وِتُلْتُمِيت"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_d16/FS-T014",
+   "line": 7,
+   "words": "محطة",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "drift مَحَطَّة->مَحَطِّت"
+  },
+  {
+   "code": "FS-P026",
+   "base": "gpu_takes_d16/FS-P026",
+   "line": 5,
+   "words": "موجات",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "موجات: final ت before the pause not heard (m a w g aa d) | m a w g aa d"
+  },
+  {
+   "code": "FS-P027",
+   "base": "gpu_takes_d16/FS-P027",
+   "line": 9,
+   "words": "ساكت",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "ساكت: final ت before the pause not heard (s aa k i d) | s aa k i d"
   }
  ]
 }
