@@ -1,0 +1,104 @@
+name: Render Beyond Obvious shorts (CPU, free)
+
+# Beyond Obvious (Noodle & Pip) engine in bo_render/. Renders finished episodes on free GitHub runners,
+# one episode per job. Each episode is bo_render/episodes/bo_ep_NNN.py; its narration is committed in
+# bo_render/vo/BO-NNN/ (Kokoro wavs exported with `python3 bo_ep_NNN.py vo bo_render/vo/BO-NNN`), so
+# the runner draws exactly the audio that was previewed locally and never downloads a voice model.
+# After the render: bo_qa.py (format, loudness, Whisper WER, silent gaps, end card, duration) and,
+# for an episode with EQS, bo_eqqa.py (equation typesetting/placement). Either failing fails the job.
+# Each video comes back as artifact bo-video-BO-NNN. Nothing is committed, uploaded or posted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Comma-separated BO ids, e.g. BO-100,BO-101"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          EPS: ${{ inputs.episodes }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, json
+          eps = [e.strip() for e in os.environ["EPS"].split(",") if re.fullmatch(r"BO-\d{3}", e.strip())]
+          print("matrix=" + json.dumps({"ep": eps}))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - id: co1
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          sparse-checkout: bo_render
+      - if: steps.co1.outcome == 'failure'
+        run: sleep 20
+      - if: steps.co1.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: bo_render
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: system packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig fonts-noto-color-emoji
+      - name: python packages
+        # versions validated in-container (Python 3.13); unpinned fallback if a wheel moves
+        run: pip install -q "numpy==2.5.3" "pillow==13.0.0" "pycairo==1.29.2" "matplotlib==3.11.2" "soundfile==0.14.0" "scipy==1.18.1" "fonttools==4.69.1" "faster-whisper==1.2.1" || pip install -q numpy pillow pycairo matplotlib soundfile scipy fonttools faster-whisper
+      - name: fonts
+        run: |
+          sudo mkdir -p /usr/share/fonts/truetype/fredoka
+          sudo cp bo_render/fonts/*.ttf /usr/share/fonts/truetype/fredoka/
+          fc-cache -f
+          fc-match "Fredoka Light"
+          fc-match "Fredoka Light:bold"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-small-en
+      - name: render
+        env:
+          EP: ${{ matrix.ep }}
+          WK: "4"
+        run: |
+          cd bo_render
+          n=${EP#BO-}
+          test -f episodes/bo_ep_${n}.py || { echo "no episode file for $EP"; exit 1; }
+          test -d vo/${EP} || { echo "no committed narration bo_render/vo/${EP}"; exit 1; }
+          export PYTHONPATH=$PWD/kit BO_WORK=$PWD/work BO_ROOT=$PWD
+          mkdir -p out
+          python3 episodes/bo_ep_${n}.py after out/${EP}.mp4
+      - name: qa gate
+        env:
+          EP: ${{ matrix.ep }}
+        run: |
+          cd bo_render
+          n=${EP#BO-}
+          export PYTHONPATH=$PWD/kit BO_WORK=$PWD/work BO_ROOT=$PWD
+          python3 kit/bo_qa.py ${EP}
+          if grep -q "^EQS" episodes/bo_ep_${n}.py; then python3 kit/bo_eqqa.py bo_ep_${n} out/${EP}_eqqa.png; fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bo-video-${{ matrix.ep }}
+          path: |
+            bo_render/out/${{ matrix.ep }}*
+            bo_render/out/qa/
+          retention-days: 7
