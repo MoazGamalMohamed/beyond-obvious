@@ -15,7 +15,7 @@ from bo_nb import D, W, H, prog, ease, ease_out, ease_out_back, lerp, clamp, INK
 
 META = dict(id="BO-084", hook="YOUR BLOOD IS RED.\nSO WHY LOOK *BLUE*?", hook_out=2.0, hook_y=250, bpm=112,
             peak="slam", cta_mark="why", comment="Did you think blood turned blue inside? 👇", cap_y=1330, cta_y=1200,
-            next_tease="A wet dog flings itself dry in under a second, and big animals shake slower. Why that speed?")
+            next_tease="A wet dog shakes itself dry in seconds, and big animals shake slower. Why that speed?")
 
 SCRIPT = [
     ("noodle", "Your veins look blue, but your blood is red. So what gives?", {"id": "claim"}),
