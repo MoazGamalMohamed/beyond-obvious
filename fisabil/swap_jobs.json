@@ -1,44 +1,14 @@
 {
- "_comment": "Dec 18 18:0xZ: T004-T006 lines that whole-line re-voicing could not get clean: the take json is retargeted to the reworded line (fs_retarget.py) and only the new words are spliced in, from voiced donors or from another line's clean take.",
- "shards": 3,
+ "_comment": "Dec 18 17:4xZ: T004 L9 again: the 6-word splice failed its join check at رقصوا|أيام (an extra l heard), so «أيام» comes from the same donor too and the join moves to أيام|لحد.",
+ "shards": 1,
  "jobs": [
-  {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 0,
-   "words": "وتسعتاشر",
-   "k": 16,
-   "min_clean": 3,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "moaz T005 note family rule «ألف خمسمية و…»: the year needs و before the teens («تسعمية وتسعتاشر»); take json retargeted (fs_retarget), only this word is new"
-  },
   {
    "code": "FS-T004",
    "base": "gpu_takes_d16/FS-T004",
    "line": 9,
-   "words": "مِيَّات,الناس,في,مدينة,واحدة,رقصوا",
+   "words": "مِيَّات,الناس,في,مدينة,واحدة,رقصوا,أيام",
    "donor": "gpu_takes_d16/FS-T005/L00",
-   "why": "teaser true to scale (a few hundred people, not a whole city): the six words come from T005 L0's clean take, where they open the same story"
-  },
-  {
-   "code": "FS-T006",
-   "base": "gpu_takes_d16/FS-T006",
-   "line": 4,
-   "words": "غرقت",
-   "k": 16,
-   "min_clean": 4,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "third try: the word is said clean in donors, the joins failed (more clean donors this time)"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 9,
-   "words": "اكتسحت",
-   "donor": "gpu_takes_d16/FS-T006/L03",
-   "why": "«غَرَّقِت» came out with the formal hard ق in 16 of 16 takes; reworded to «اكتسحت» (T006's own verb for the wave), spliced from T006 L3's clean take"
+   "why": "teaser true to scale; 7 words from T005 L0's clean take (same story opening)"
   }
  ]
 }
