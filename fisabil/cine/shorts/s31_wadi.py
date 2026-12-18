@@ -197,7 +197,7 @@ def shot(c, i, u, d, t):
     elif i == 5: C("توصل لك في دقايق", 0.0, color=RED, px=104)
     elif i == 6: step(c, u, 1); C("خيم على مكان عالي", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("اطلع على الجنب فورا", 0.3, color=GREEN, px=96)
-    elif i == 8: step(c, u, 3); C("ما تعدّيش مية جارية", 0.3, color=RED, px=96)
+    elif i == 8: step(c, u, 3); C("ما تعديش مية جارية", 0.3, color=RED, px=96)
     elif i == 9: C("شبر مية جارية… يشيل عربية", 0.0, color=RED, px=86)
 
 

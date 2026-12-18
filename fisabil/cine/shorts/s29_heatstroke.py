@@ -195,7 +195,7 @@ def shot(c, i, u, d, t):
     elif i == 2: C("ده مخك بيسخن", 0.0, color=RED, px=110)
     elif i == 3: C("العرق بيتبخر وياخد الحرارة", 0.0, color=CYAN, px=84)
     elif i == 4: C("التبريد ده بيقف", 0.0, color=RED, px=104)
-    elif i == 5: C("تعدّي أربعين درجة", 0.0, color=RED, px=100)
+    elif i == 5: C("تعدي أربعين درجة", 0.0, color=RED, px=100)
     elif i == 6: step(c, u, 1); C("الإسعاف… والضل فورا", 0.3, color=GREEN, px=96)
     elif i == 7: step(c, u, 2); C("مية ساقعة… وهوا عليه", 0.3, color=GREEN, px=94)
     elif i == 8: step(c, u, 3); C("تلج عند الرقبة وتحت الباط", 0.3, color=GREEN, px=84)

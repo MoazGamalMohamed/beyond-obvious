@@ -200,7 +200,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("السلك يسخن أضعاف", 0.0, color=HEAT, px=104)
     elif i == 4: C("السلك القديم الرفيع ما يستحملش", 0.0, color=RED, px=78)
     elif i == 5: C("شرارة جوه الحيطة", 0.0, color=RED, px=104)
-    elif i == 6: step(c, u, 1); C("ما توصّلش مشترك في مشترك", 0.3, color=RED, px=84)
+    elif i == 6: step(c, u, 1); C("ما توصلش مشترك في مشترك", 0.3, color=RED, px=84)
     elif i == 7: step(c, u, 2); C("الدفاية والغلاية في الفيشة", 0.3, color=GREEN, px=84)
     elif i == 8: step(c, u, 3); C("افصل… وهات كهربائي", 0.3, color=GREEN, px=96)
     elif i == 9: C("في مكان ما بتشوفوش", 0.0, color=ORANGE, px=100)
