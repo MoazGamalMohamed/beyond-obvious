@@ -1,39 +1,72 @@
 {
- "_comment": "Dec 18 11:2xZ: (1)+(2) T003 L06 «منه,بالظبط» word swap again, on two bases at once (unseeded voice = two different takes; the b-release count is now an ear note, it refused 21/24 of moaz's own readings). Script L6 back to «…منه بالظبط.»: the whole-line «تقريبًا» run kept failing «التانية» (ear) and timed out. (3) P015 L2 backup «يموتوا» again: 13 clean takes last run, then fs_swap.whole_line crashed (stray pause_end line, fixed).",
- "shards": 3,
+ "_comment": "Dec 18 16:2xZ: T004 (airs Sat Dec 19 12:30 PM CST) L0 «ومشي» with «في» (last joins failed on the في seam) + L9 new teaser; T005 (Dec 20) L0 reworded whole line + L9 «غرّقت»; T006 (Dec 21) L0 «وتسعتاشر» whole line + L4 «غرقت». Runs with the fixed pause-at-join and the b ear note.",
+ "shards": 6,
  "jobs": [
   {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003",
-   "line": 6,
-   "words": "منه,بالظبط",
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 0,
+   "words": "ومشي,في",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "moaz 04:31Z: b of بالظبط + no sound after المسافة"
+   "why": "moaz: ومشي kasra on meem; في seam failed alone"
   },
   {
-   "code": "FS-T003",
-   "base": "gpu_takes_local/FS-T003x",
-   "line": 6,
-   "words": "منه,بالظبط",
-   "k": 16,
-   "min_clean": 2,
-   "tries": 6,
-   "strict_pace": true,
-   "why": "same, second independent take"
-  },
-  {
-   "code": "FS-P015",
-   "base": "gpu_takes_local/FS-P015x",
-   "line": 2,
+   "code": "FS-T004",
+   "base": "gpu_takes_d16/FS-T004",
+   "line": 9,
    "words": "*",
    "k": 16,
    "min_clean": 2,
    "tries": 6,
    "strict_pace": true,
-   "why": "backup line 2 without بالظبط/يغرقوا"
+   "why": "true-to-scale teaser «مِيَّات الناس في مدينة واحدة رقصوا»"
+  },
+  {
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 0,
+   "words": "*",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "reworded «مِيَّات الناس… رقصوا… يقدروا يبطّلوا» + و after hundreds"
+  },
+  {
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 9,
+   "words": "غرقت",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "«غَرَّقِت» shadda (transitive)"
+  },
+  {
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 0,
+   "words": "*",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "و after hundreds: «وتسعتاشر»"
+  },
+  {
+   "code": "FS-T006",
+   "base": "gpu_takes_d16/FS-T006",
+   "line": 4,
+   "words": "غرقت",
+   "k": 16,
+   "min_clean": 2,
+   "tries": 6,
+   "strict_pace": true,
+   "why": "«غِرْقِت» (intransitive, no shadda)"
   }
  ]
 }
