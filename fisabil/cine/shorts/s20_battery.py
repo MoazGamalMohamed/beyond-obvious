@@ -112,7 +112,7 @@ def shot(c, i, u, d, t):
         for j in range(3): stroke(c, line((620 + 90 * j, 800), (620 + 90 * j, 1500)), (255, 150, 160), 30, 0.25, glow=0, core=False)
         c.drawRect(skia.Rect.MakeLTRB(590, 800, 590 + 240 * k, 1500), skia.Paint(Color=col(RED, 0.4)))
         stroke(c, line((590 + 240 * k, 800), (590 + 240 * k, 1500)), RED, 6, 1.0, glow=1.2)
-        text(c, "جدار الزور", 740, 1580, 46, WHITE, 1.0, maxw=360)
+        text(c, "الزور", 740, 1580, 46, WHITE, 1.0, maxw=360)
     elif i == 6:                                 # one: to emergency now, even with no symptoms
         k = smooth(seg(u, 0.05 * d, 0.9 * d))
         cam(c, 1.2, CX, 1000, t=t); dark(c); sky(c, t, 0.5); floor(c, FL)
@@ -127,7 +127,7 @@ def shot(c, i, u, d, t):
             floor(c, FL)
             kid_sit(c, 520, t, hands=(None, None))
             xmark(c, 720, 1250, 90, seg(u, 0.1 * d, 0.3 * d), 1.0, w=14)
-            text(c, "ما يرجّعش", 720, 1380, 50, RED, 1.0, maxw=400)
+            text(c, "يرجع", 720, 1380, 56, RED, 1.0, maxw=400)
         else:
             v = smooth(seg(u, w, w + 0.5))
             pk = skia.Path(); pk.addRoundRect(skia.Rect.MakeLTRB(330, 900, 750, 1380), 20, 20); fill(c, pk, (24, 26, 32)); stroke(c, pk, CYAN, 6, v, glow=0.8)
@@ -161,8 +161,8 @@ def shot(c, i, u, d, t):
     elif i == 4: C("مادة كاوية عند السالب", 0.0, color=OH, px=94)
     elif i == 5: C("في ساعتين", 0.0, color=RED, px=120)
     elif i == 6: step(c, u, 1); C("الطوارئ فورا", 0.3, color=GREEN, px=110)
-    elif i == 7: step(c, u, 2); C("ما يرجّعش… وخد العلبة", 0.3, color=GREEN, px=92)
-    elif i == 8: step(c, u, 3); C("غطا البطارية بشريط", 0.3, color=GREEN, px=96)
+    elif i == 7: step(c, u, 2); C("ما تخليهوش يرجع… وخد العلبة", 0.3, color=GREEN, px=92)
+    elif i == 8: step(c, u, 3); C("غطا البطاريات بشريط", 0.3, color=GREEN, px=96)
     elif i == 9: C("البطاريات فوق… بعيد عن إيده", 0.3, color=WHITE, px=84)
 
 
