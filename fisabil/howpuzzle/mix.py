@@ -62,6 +62,25 @@ def smooth_env(x, att=0.03, rel=0.35):
     return np.repeat(out, blk)[:len(x)]
 
 
+def _peak(f0, gain_db, q):
+    """RBJ peaking biquad (b, a)."""
+    A, w = 10 ** (gain_db / 40), 2 * np.pi * f0 / SR
+    al = np.sin(w) / (2 * q)
+    b = np.array([1 + al * A, -2 * np.cos(w), 1 - al * A]); a = np.array([1 + al / A, -2 * np.cos(w), 1 - al / A])
+    return b / a[0], a / a[0]
+
+
+def voice_eq(x):
+    """Lighter, clearer voice (moaz Dec 19: "why the sound is heavy"): cut rumble below 100 Hz, take 3 dB of
+    boom out around 220 Hz, add 3 dB presence at 3.2 kHz and a little air at 8 kHz."""
+    from scipy.signal import butter, sosfilt, lfilter
+    y = sosfilt(butter(2, 100, "highpass", fs=SR, output="sos"), x)
+    for f0, g, q in ((220, -3.0, 1.0), (3200, 3.0, 0.9), (8000, 2.0, 0.7)):
+        b, a = _peak(f0, g, q)
+        y = lfilter(b, a, y)
+    return y.astype(np.float32)
+
+
 def db(x):
     return 10 ** (x / 20)
 
@@ -76,6 +95,7 @@ def main():
     vo = np.zeros(n, np.float32)
     v = read_wav(vo_path)[:n]
     vo[:len(v)] = v
+    vo = voice_eq(vo)
     # voice reference level = RMS of its loud (speaking) parts
     env = smooth_env(vo, 0.01, 0.12)
     speak = env > 0.25 * env.max()
@@ -88,6 +108,8 @@ def main():
         r = np.linspace(0, 1, xf)[:, None]
         m = np.concatenate([m[:-xf], m[-xf:] * (1 - r) + m[:xf] * r, m[xf:]])
     m = m[:n]
+    from scipy.signal import butter, sosfilt     # keep the bed light: no sub-bass under the voice
+    m = sosfilt(butter(2, 110, "highpass", fs=SR, output="sos"), m, axis=0).astype(np.float32)
     m_rms = float(np.sqrt((m ** 2).mean())) + 1e-9
     duck = smooth_env(vo, 0.04, 0.45)
     duck = np.clip(duck / (0.35 * env.max()), 0, 1)

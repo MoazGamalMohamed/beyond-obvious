@@ -13,8 +13,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = None
 
-HIGHLIGHT = ["عشرون", "عشرة", "أطنان", "مقلوبة", "هواء", "مضغوطا", "بروكلين", "النيتروجين", "فقاعات", "إيميلي",
-             "الصخر", "بشلل", "جافة", "ببطء", "لغز", "الألم"]
+HIGHLIGHT = ["عشرون", "عشرة", "أطنان", "المقلوبة", "الهواء", "فالهواء", "المضغوط", "بروكلين", "النيتروجين", "فقاعات", "إيميلي",
+             "الصخر", "بشلل", "جافا", "مراحل", "اللغز", "الألم"]
 
 ZS, ZB = 0.0, -20.0          # sea surface, sea bed
 RC = 7.0                     # cofferdam radius
@@ -226,7 +226,7 @@ def shots(T):
         K.cam_path(u, P((-16, 0, -1), 92, -6, 9, 30), P((-3, 0, -3), 66, 4, 7, 30))
         S.boom.rotation_euler.y = -0.9 + 0.08 * math.sin(t)
         swim(S, t)
-    add(0.0, b, a, "gap", look(sea(True), bubbles={"n": 10, "area": (0, 0.5, 1, 1)}))
+    add(0.0, b, a, "gap", look(sea(True)))
 
     # 2 cutaway: 20 m of water over the spot
     def b(S):
@@ -234,7 +234,7 @@ def shots(T):
         S.anchors.update(top=(6.5, 0.3, ZS), bot=(6.5, 0.3, ZB))
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 0, -6), 48, 10, 14, 30), P((0, 0, -10), 40, -4, 3, 30)); swim(S, t)
-    add(T.w(0, 6), b, a, "depth", look(sea(True), bubbles={"n": 16, "area": (0, 0.45, 1, 1)}))
+    add(T.w(0, 6), b, a, "depth", look(sea(True)))
 
     # 3 pour concrete straight into the sea
     def b(S):
@@ -246,19 +246,19 @@ def shots(T):
         for i, o in enumerate(S.blobs):
             ph = (lt * 0.9 + i / 14) % 1.0
             o.location = (-3.5 - 1.2 * math.sin(i), 8 + 0.6 * math.cos(i * 2), 2.5 - 22 * ph)
-    add(T.l0(1), b, a, "pour", look(sea(True), bubbles={"n": 10, "area": (0.2, 0.4, 0.8, 1)}))
+    add(T.l0(1), b, a, "pour", look(sea(True)))
 
     # 4 the current washes the cement away (cloud)
     def b(S):
         seabed(S, True); fish(S, 6)
-        S.cloud = [K.sphere("cl%d" % i, (0, 0, 0), 1.0, "conc_d" if i % 2 else "grey", seg=10, rings=6) for i in range(36)]
+        S.cloud = [K.sphere("cl%d" % i, (0, 0, 0), 1.0, "grey", seg=10, rings=6) for i in range(60)]
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 10, -14), 26, -5, 6, 30), P((4, 10, -13), 24, 8, 8, 30))
         rnd = random.Random(1)
         for i, o in enumerate(S.cloud):
             d = rnd.uniform(0.2, 1.0)
-            o.location = (-6 + 26 * u * d + rnd.uniform(-3, 3), 10 + rnd.uniform(-4, 6), -16 + 8 * u * d + rnd.uniform(-2, 3))
-            s = (0.6 + 2.2 * u) * rnd.uniform(0.6, 1.2)
+            o.location = (-8 + 30 * u * d + rnd.uniform(-4, 4), 10 + rnd.uniform(-3, 5), -17 + 9 * u * d + rnd.uniform(-1.5, 2))
+            s = (0.3 + 0.8 * u) * rnd.uniform(0.6, 1.2)          # a fine cloud drifting with the current
             o.scale = (s, s, s * 0.8)
         swim(S, t)
     add(T.w(1, 5), b, a, "washout", look(sea(True), sat=0.9))
@@ -273,7 +273,7 @@ def shots(T):
         for k, (o, ang, zc) in enumerate(S.plates):
             g = K.ease_in(K.seg(u, k / n * 0.85, k / n * 0.85 + 0.12))
             o.location.z = zc + 12 * (1 - g)
-    add(T.l0(2), b, a, "piles", look(sea(True, holes=[["c", 0.0, 0.0, RC - 0.3, ZS]]), bubbles={"n": 10}))
+    add(T.l0(2), b, a, "piles", look(sea(True, holes=[["c", 0.0, 0.0, RC - 0.3, ZS]])))
 
     # 6 top view: the ring closes, pump on
     def b(S):
@@ -295,7 +295,7 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 2, ZB + 2), 18, 15, 20, 28), P((0, 2, ZB + 1.6), 14, -10, 14, 28))
         S.w.pose(t, hop=0.15 * (u > 0.3), arms=(0.3, 2.6), brow=0.6, mouth=0.4)
-    add(T.l0(3), b, a, "dry", look(sea(True, holes=[["c", 0.0, 0.0, RC - 0.3, ZB - 0.05]]), bubbles={"n": 8, "area": (0, 0, 0.3, 1)}))
+    add(T.l0(3), b, a, "dry", look(sea(True, holes=[["c", 0.0, 0.0, RC - 0.3, ZB - 0.05]])))
 
     # 8 deeper -> the pit goes down, camera follows
     def b(S):
@@ -326,7 +326,7 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 3, ZB - 6), 20, 20, 14, 28), P((0, 3, ZB - 7), 17, 8, 10, 28))
         zf = ZB - 10
-        t1, t2 = T.w(4, 7), T.w(4, 12)
+        t1, t2 = T.w(4, 7), T.w(4, 10)
         for k, r in enumerate(S.wt):
             tk = (t1, t2)[k]
             g = K.bounce(K.seg(t, tk - 0.1, tk + 0.45))
@@ -411,7 +411,7 @@ def shots(T):
         K.cam_path(u, P((0, 1.6, -1.3), 10.5, 2, 4, 32), P((0, 1.6, -1.4), 9.0, -3, 2, 32))
         return {"water": {"box": [-3.9, 3.9, 0.0, 3.6, -2.8, -0.6], "holes": [["c", 0.0, 1.6, 0.95, -2.45, -0.3]],
                           "k": 2.6, "kd": 6.0, "shallow": "2fb4f5", "deep": "0b64c8", "dens": 0.95, "amin": 0.62}}
-    add(T.w(7, 5), b, a, "cup_air", look(wlook(), bubbles={"n": 6, "area": (0.25, 0.55, 0.75, 0.8), "rise": 120}))
+    add(T.w(7, 5), b, a, "cup_air", look(wlook()))
 
     # 14 a giant open-bottom box is lowered
     def b(S):
@@ -435,9 +435,9 @@ def shots(T):
         K.cyl_between("airhose2", (4, 6, 1.0), (0.8, 0.8, 2.6), 0.3, "black")
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 2, -12), 34, 14, 8, 28), P((0, 2, -13), 30, 6, 5, 28))
-        inner = ZB + 5.5 - 5.6 * K.ease(K.seg(t, T.w(8, 6), T.l1(8) + 0.4))
+        inner = ZB + 5.5 - 5.6 * K.ease(K.seg(t, T.w(8, 4), T.l1(8) + 0.4))
         return {"water": {"box": [-90, 90, 0, 160, ZB - 40, ZS], "holes": cais_holes(ZB, inner), "k": 26.0, "kd": 70.0}}
-    add(T.w(8, 6), b, a, "air_in", look(sea(True), bubbles={"n": 18, "area": (0.15, 0.55, 0.85, 0.8), "rise": 320}))
+    add(T.w(8, 4), b, a, "air_in", look(sea(True), bubbles={"n": 9, "area": (0.25, 0.55, 0.75, 0.8), "rise": 320, "big": 1.7}))
 
     # 16 workers go down the ladder
     def b(S):
@@ -671,7 +671,7 @@ def shots(T):
         flow(S, lt, 4.0)
         for i, o in enumerate(S.bub):
             x, y, z = S.n2[i][1:]
-            g = K.back_out(K.seg(t, T.w(14, 10) + 0.06 * i, T.w(14, 11) + 0.4 + 0.06 * i))
+            g = K.back_out(K.seg(t, T.w(14, 10) + 0.06 * i, T.w(14, 12) + 0.4 + 0.06 * i))
             o.location = ((x + 4 * lt + 30) % 60 - 30, y, z)
             s = max(0.01, 1.5 * g)
             o.scale = (s, s, s)
@@ -687,7 +687,7 @@ def shots(T):
         S.fz = [K.sphere("fz%d" % i, (0, 0, 0), 0.22 + 0.1 * (i % 3), "white") for i in range(40)]
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 0, 3.5), 12, 10, 8, 32), P((0, 0, 4.5), 14, -10, 14, 32))
-        tp = T.w(14, 16)
+        tp = T.w(14, 18)
         g = K.seg(t, tp, tp + 0.4)
         S.capo.location = (1.5 * g, 0, 5.9 + 4 * g)
         S.capo.rotation_euler = (2 * g, 4 * g, 0)
@@ -697,7 +697,7 @@ def shots(T):
             o.hide_render = ph < 0
             o.location = (rnd.uniform(-0.4, 0.4) + 2.5 * max(0, ph) * rnd.uniform(-0.8, 0.8), rnd.uniform(-0.4, 0.4),
                           6.1 + 6 * max(0.0, ph))
-    add(T.w(14, 12), b, a, "soda", {"bg": "grad:d8f3ff:8fd3ff", "clouds": False})
+    add(T.w(14, 13), b, a, "soda", {"bg": "grad:d8f3ff:8fd3ff", "clouds": False})
 
     # 30-32 Roebling at his window, telescope; Emily carries the orders
     def room(S):
@@ -745,13 +745,13 @@ def shots(T):
         S.anchors["em"] = S.em.head
     def a(S, u, lt, t):
         K.cam_path(u, P((-2, -1, 1.6), 14, -10, 10, 30), P((0, -1, 1.6), 11, 8, 8, 30))
-        x = -8 + 9.5 * K.ease(K.seg(u, 0.0, 0.6))
+        x = -4.5 + 6 * K.ease(K.seg(u, 0.0, 0.6))
         S.em.root.location.x = x
         walking = u < 0.6
         S.em.pose(t, hop=0.12 if walking else 0.0, arms=(0.3, 0.3 if walking else 1.2), arms_fwd=(0, 1.2 if not walking else 0.4),
                   brow=0.2, talk=0.0 if walking else 0.5)
         S.wk.pose(t, brow=0.3, lean=-0.1 + (0.25 * abs(math.sin(t * 5)) if u > 0.65 else 0))
-    add(T.w(15, 11), b, a, "emily", {"bg": "sky", "sun": (0.4, -0.6, 0.5)})
+    add(T.w(15, 12), b, a, "emily", {"bg": "sky", "sun": (0.4, -0.6, 0.5)})
 
     # 33 today: slow climb
     def b(S):
@@ -765,7 +765,7 @@ def shots(T):
             w.root.location.z = z
             w.pose(t * 0.4 + i, arms=(2.7, 2.7), arms_fwd=(0.25 * math.sin(t * 2), -0.25 * math.sin(t * 2)), brow=0.2)
         return {"water": {"box": [-90, 90, 0, 160, ZB - 40, ZS], "holes": cais_holes(ZB, ZB - 0.1), "k": 26.0, "kd": 70.0}}
-    add(T.l0(16), b, a, "slow", look(sea(True), bubbles={"n": 8, "rise": 60, "big": 0.6}))
+    add(T.l0(16), b, a, "slow", look(sea(True)))
 
     # 34 finale: the finished bridge, sunset, cars
     def b(S):
@@ -805,12 +805,12 @@ def overlays(T):
     add(type="card", t0=T.w(3, 1), t1=T.l1(3), text="حفرة جافة!", x=0.5, y=0.2, size=95, bg=(120, 230, 120), rot=-4)
     add(type="ruler", t0=T.w(4, 1), t1=T.w(4, 6), top="top", bot="bot", text="أعمق", ticks=6, tdx=-150)
     add(type="text", t0=T.w(4, 7), t1=T.l1(4), anchor="w0", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
-    add(type="text", t0=T.w(4, 12), t1=T.l1(4), anchor="w1", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
-    add(type="card", t0=T.w(4, 14), t1=T.l1(4), text="على كل متر مربع", x=0.5, y=0.17, size=80, bg=(255, 214, 40))
+    add(type="text", t0=T.w(4, 10), t1=T.l1(4), anchor="w1", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
+    add(type="card", t0=T.w(4, 12), t1=T.l1(4), text="على كل متر مربع", x=0.5, y=0.17, size=80, bg=(255, 214, 40))
     add(type="emoji", t0=T.w(5, 5), t1=T.l1(5), code="1f631", x=0.75, y=0.22, size=190)
     add(type="emoji", t0=T.l0(6), t1=T.l1(6), code="1f4a1", x=0.5, y=0.15, size=190)
     add(type="card", t0=T.w(7, 5), t1=T.l1(7), text="هواء محبوس", anchor="air", dy=0, size=80, bg=(255, 255, 255))
-    add(type="emoji", t0=T.w(8, 6), t1=T.l1(8), code="1f4a8", x=0.2, y=0.22, size=150)
+    add(type="emoji", t0=T.w(8, 4), t1=T.l1(8), code="1f4a8", x=0.2, y=0.22, size=150)
     add(type="emoji", t0=T.w(10, 13), t1=T.l1(10) + 0.3, code="1f4a5", x=0.5, y=0.62, size=200)
     add(type="emoji", t0=T.w(11, 4), t1=T.l1(11), code="2705", x=0.82, y=0.15, size=150)
     add(type="card", t0=T.w(12, 3), t1=T.w(12, 7), text="نيويورك 1870", x=0.5, y=0.14, size=85, bg=(255, 214, 40))
@@ -819,9 +819,9 @@ def overlays(T):
     for i in range(3):
         add(type="emoji", t0=T.w(13, 8) + 0.1 * i, t1=T.l1(13), code="1f4a2", anchor="w%d" % i, dy=-60, size=110)
     add(type="card", t0=T.w(14, 3), t1=T.w(14, 7), text="ضغط عالٍ", x=0.5, y=0.13, size=85, bg=(255, 120, 90))
-    add(type="card", t0=T.w(14, 7), t1=T.w(14, 12), text="صعود سريع", x=0.5, y=0.13, size=85, bg=(120, 200, 255))
-    add(type="scope", t0=T.w(15, 6), t1=T.w(15, 11), r=0.47, y=0.42)
-    add(type="card", t0=T.w(15, 12), t1=T.l1(15), text="إيميلي روبلينغ", anchor="em", dy=-230, size=80, bg=(225, 190, 255))
+    add(type="card", t0=T.w(14, 7), t1=T.w(14, 13), text="صعود سريع", x=0.5, y=0.13, size=85, bg=(120, 200, 255))
+    add(type="scope", t0=T.w(15, 6), t1=T.w(15, 12), r=0.47, y=0.42)
+    add(type="card", t0=T.w(15, 13), t1=T.l1(15), text="إيميلي روبلينغ", anchor="em", dy=-230, size=80, bg=(225, 190, 255))
     add(type="emoji", t0=T.w(16, 3), t1=T.l1(16), code="23f1", anchor="clk", size=170)
     add(type="emoji", t0=T.w(17, 6), t1=T.l1(17) + 0.6, code="2753", x=0.5, y=0.2, size=260, rot=8)
     return [o for o in O if o]
@@ -831,11 +831,11 @@ def sfx(T):
     """sound cues (sfx.py names) on top of the automatic whoosh at each cut."""
     S = [("splash", T.w(1, 1) + 0.3), ("rumble", T.w(1, 5))]
     S += [("clang", T.l0(2) + 0.25 + 0.18 * k) for k in range(8)]
-    S += [("pump", T.w(2, 9)), ("ding", T.w(3, 2)), ("thud", T.w(4, 7) + 0.3), ("thud", T.w(4, 12) + 0.3),
+    S += [("pump", T.w(2, 9)), ("ding", T.w(3, 2)), ("thud", T.w(4, 7) + 0.3), ("thud", T.w(4, 10) + 0.3),
           ("leak", T.l0(5)), ("boing", T.w(5, 5)), ("pop", T.l0(6) + 0.3), ("splash", T.w(7, 3) + 0.3),
-          ("bubble", T.w(7, 6)), ("air", T.w(8, 6)), ("dig", T.w(9, 4)), ("dig", T.w(9, 4) + 0.6),
+          ("bubble", T.w(7, 6)), ("air", T.w(8, 4)), ("dig", T.w(9, 4)), ("dig", T.w(9, 4) + 0.6),
           ("thud", T.w(10, 2)), ("thud", T.w(10, 3) + 0.2), ("thud", T.w(10, 4) + 0.1), ("thud", T.w(10, 5)),
           ("rumble", T.w(10, 6)), ("boom", T.w(10, 13) + 0.1), ("pour", T.w(11, 1)), ("ding", T.w(11, 4) + 0.6),
-          ("sting", T.w(12, 7)), ("groan", T.w(13, 8)), ("fizz", T.w(14, 10)), ("pop", T.w(14, 16)),
-          ("fizz", T.w(14, 16) + 0.05), ("tick", T.l0(16)), ("ding", T.w(17, 1)), ("riser", T.w(17, 6))]
+          ("sting", T.w(12, 7)), ("groan", T.w(13, 8)), ("fizz", T.w(14, 10)), ("pop", T.w(14, 18)),
+          ("fizz", T.w(14, 18) + 0.05), ("tick", T.l0(16)), ("ding", T.w(17, 1)), ("riser", T.w(17, 6))]
     return S

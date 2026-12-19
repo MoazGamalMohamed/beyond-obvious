@@ -69,7 +69,7 @@ def reset(res=(1080, 1920), out_depth=None, near_far=(0.0, 400.0)):
     sh.cavity_valley_factor = 0.9
     sh.show_object_outline = True
     sh.object_outline_color = PAL["ink"]
-    sh.show_specular_highlight = False
+    sh.show_specular_highlight = True
     sh.show_backface_culling = False
     scn.display.light_direction = (0.35, -0.45, 0.82)
     scn.display.shadow_shift = 0.05

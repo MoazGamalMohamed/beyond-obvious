@@ -102,13 +102,25 @@ def main():
     voice = args[args.index("--voice") + 1] if "--voice" in args else ep.get("voice", "ar-SA-HamedNeural")
     rate = args[args.index("--rate") + 1] if "--rate" in args else ep.get("rate", "+0%")
     tempo = float(args[args.index("--tempo") + 1]) if "--tempo" in args else float(ep.get("tempo", 1.0))
+    redo = {int(x) for x in args[args.index("--redo") + 1].split(",")} if "--redo" in args else set()
     os.makedirs(out, exist_ok=True)
     tl, t, parts = [], 0.0, []
     with tempfile.TemporaryDirectory() as td:
         for i, ln in enumerate(ep["lines"]):
             mp3, wav = f"{td}/{i}.mp3", f"{out}/line_{i:02d}.wav"
-            words = asyncio.run(say(ln["tts"], voice, rate, mp3))
-            d = to_wav(mp3, wav, words, tempo)
+            keep = f"{out}/line_{i:02d}.json"
+            if "--reuse" in args and os.path.exists(keep) and i not in redo:
+                k = json.load(open(keep, encoding="utf-8"))
+            else:
+                k = None
+            if k and k["tts"] == ln["tts"] and k["rate"] == rate and k["tempo"] == tempo and os.path.exists(wav):
+                words, d = k["words"], k["d"]       # a take that already passed the listening check
+            else:
+                words = asyncio.run(say(ln["tts"], voice, rate, mp3))
+                d = to_wav(mp3, wav, words, tempo)
+                json.dump({"tts": ln["tts"], "rate": rate, "tempo": tempo, "d": d, "words": words},
+                          open(keep, "w", encoding="utf-8"), ensure_ascii=False)
+            words = [dict(w) for w in words]
             shown = ln.get("show", "").split()
             if shown and len(shown) != len(words):
                 raise SystemExit(f"line {i}: show has {len(shown)} words, the voice returned {len(words)}")

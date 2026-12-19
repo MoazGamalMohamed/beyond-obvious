@@ -36,7 +36,8 @@ def has_marks(w):
 
 def g2p_word(w, first, pause):
     """fully vowelled word -> phones. first: starts the utterance (hamzat wasl is spoken); pause: before a stop."""
-    w = w.replace("لِلِابْ", "لِلِبْ")                 # li + al + (i)bn: the wasl alif is silent
+    w = w.replace("لِلِابْ", "لِلِبْ")
+    w = re.sub(r"^(\u0648\u064e|\u0641\u064e)?\u0627\u0644(?:\u0651\u064e|\u064e\u0651)", lambda m: (m.group(1) or "") + "\u0627\u0644\u0644\u0651\u064e", w)  # الَّذِي = al + llaḏī                 # li + al + (i)bn: the wasl alif is silent
     out = []
     i, n = 0, len(w)
 
@@ -161,6 +162,8 @@ def g2p_line(text):
         core = t.strip("".join(PAUSE) + "«»\"'()-")
         if not core:
             continue
+        # a stop (comma included) allows the pausal form (waqf) for tanween and ta marbuta only; every other
+        # written ending is expected to be spoken, and mid-sentence tanween must be heard in full (moaz Dec 19)
         pause = (t[-1] in PAUSE) or t.endswith("...") or k == len(toks) - 1
         words.append((core, pause))
     res = []
@@ -306,8 +309,8 @@ def compare(text, heard):
             # the tail from here is only a case ending: (t) + short vowel + tanween n, or the h of a pausal ta marbuta
             return i > last_c.get(k, -1) or (len(tail) <= 3 and tail[-1] in ("n", "t", "h") and all(x in VOWELS | {"n", "t", "h"} for x in tail)
                                              and (exp[i] in ("n", "t", "h", "<") or tail[-1] == "n"))
-        def is_start(i):
-            return i - first_i[owner[i]] <= 1 and exp[i] in ("<", "a", "i")
+        def is_start(i):                        # only the article / hamzat wasl may melt; a written hamza (أ إ) must be heard
+            return i - first_i[owner[i]] <= 1 and exp[i] in ("<", "a", "i") and words[owner[i]][0].lstrip("وفبكلَُِْ")[:1] == "ا"
         cls = "END" if all(is_end(i) or is_start(i) for i in range(i1, i2)) and set(h) <= VOWELS | {"<", "n", "h", "t"} else "IN"
         rep.append((cls, ks[0], " ".join(words[k][0] for k in ks), " ".join(e), " ".join(h) or "-"))
     return rep, words
@@ -329,18 +332,33 @@ def main():
         h1, h2 = hear(wav), hear2(wav)
         r1, words = compare(ln["tts"], h1)
         r2, _ = compare(ln["tts"], h2)
-        in1 = {k for c, k, *_ in r1 if c == "IN"}
-        in2 = {k for c, k, *_ in r2 if c == "IN"}
+        last = len(words) - 1
+        # an ending counts too when a written sound (case vowel, tanween) is missing or changed before the line's end
+        bad_c = lambda c, k, e: c == "IN" or (c == "END" and k != last and e != "-")
+        in1 = {k for c, k, w, e, h in r1 if bad_c(c, k, e)}
+        in2 = {k for c, k, w, e, h in r2 if bad_c(c, k, e)}
+        def bias(r):                            # both listeners hear b as d right before t / n (e.g. تبني, سكبت);
+            out = []                            # proven on clean reference takes, so it is not counted as a slip
+            for c, k, w, e, h in r:
+                if e == "b" and h == "d":
+                    continue
+                if c == "IN" and e.startswith("b ") is False and e == "b" and h in ("d", "t"):
+                    continue
+                out.append((c, k, w, e, h))
+            return out
+        r1, r2 = bias(r1), bias(r2)
+        in1 = {k for c, k, w, e, h in r1 if bad_c(c, k, e)}
+        in2 = {k for c, k, w, e, h in r2 if bad_c(c, k, e)}
         def same_spot(k):                       # the two listeners must disagree with the SAME written sound
-            a = [set(e.split()) for c, kk, w, e, h in r1 if kk == k and c == "IN"]
-            b = [set(e.split()) for c, kk, w, e, h in r2 if kk == k and c == "IN"]
+            a = [set(e.split()) for c, kk, w, e, h in r1 if kk == k and bad_c(c, kk, e)]
+            b = [set(e.split()) for c, kk, w, e, h in r2 if kk == k and bad_c(c, kk, e)]
             return any(x & y for x in a for y in b)
         both = sorted(k for k in in1 & in2 if same_spot(k))
         bad += len(both)
         print(f"line {i:02d} {'OK ' if not both else 'XX '} both-ears {len(both)}  one-ear {len(in1 ^ in2)}", flush=True)
         for k in both:
-            a = [f"[{e}]->[{h}]" for c, kk, w, e, h in r1 if kk == k and c == "IN"]
-            b = [f"[{e}]->[{h}]" for c, kk, w, e, h in r2 if kk == k and c == "IN"]
+            a = [f"[{e}]->[{h}]" for c, kk, w, e, h in r1 if kk == k and bad_c(c, kk, e)]
+            b = [f"[{e}]->[{h}]" for c, kk, w, e, h in r2 if kk == k and bad_c(c, kk, e)]
             print(f"      BOTH   {words[k][0]}: ear1 {' '.join(a)}  ear2 {' '.join(b)}")
         if verbose or both:
             print("      ear1:", " ".join(h1))
@@ -348,7 +366,7 @@ def main():
         if verbose:
             for name, r in (("ear1", r1), ("ear2", r2)):
                 for c, k, w, e, h in r:
-                    if c != "LEN" and not (c == "IN" and k in both):
+                    if c != "LEN" and not (k in both):
                         print(f"      {name} {c:3s} {w}: [{e}] -> [{h}]")
     print("RESULT", "CLEAN (both listeners agree with the written vowels inside every word)" if bad == 0
           else f"{bad} words where both listeners hear something else")

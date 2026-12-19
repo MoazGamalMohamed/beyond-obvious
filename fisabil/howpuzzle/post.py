@@ -552,9 +552,10 @@ def render_frame(f, C):
             col = np.where(sm[..., None], col * (1 - sk[..., None]) + scol * sk[..., None], col)
         if o[2] < box[5] and box[0] < o[0] < box[1] and box[2] < o[1] < box[3]:
             col = col + rays(H, W, t, look.get("rays", 0.16)) * np.array([0.8, 0.95, 1.0], np.float32)
-    if look.get("sat"):
-        g = col.mean(-1, keepdims=True)
-        col = g + (col - g) * look["sat"]
+    # vivid grade (moaz Dec 19: "more energy and vividness"): saturation up + a gentle S-curve for punch
+    g = col.mean(-1, keepdims=True)
+    col = np.clip(g + (col - g) * look.get("sat", 1.28), 0, 1)
+    col = col + look.get("punch_curve", 0.18) * (col - 0.5) * (1 - np.abs(2 * col - 1))
     if look.get("tint"):
         tc = hexc(look["tint"][0])
         col = col * (1 - look["tint"][1]) + tc * look["tint"][1]
