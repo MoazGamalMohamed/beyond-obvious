@@ -159,7 +159,7 @@ def shots(T):
         x, ang = sway_in(T, t)
         S.bld.location = (x, 0, 0)
         S.piv.rotation_euler = (0, ang, 0)
-        g = K.back_out(K.seg(t, T.w(5, 1), T.w(5, 1) + 0.5))
+        g = K.back_out(K.seg(t, T.w(5, 3), T.w(5, 3) + 0.5))
         S.ball.scale = [max(0.02, g)] * 3
         if t < T.l0(7):
             K.cam_path(K.seg(t, T.l0(5), T.l0(7)), P((0, 0, 5.5), 30, -16, 10, 28), P((0, 0, 5.5), 25, -6, 8, 28))
@@ -210,7 +210,7 @@ def overlays(T):
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="الزلازل", x=0.66, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(3, 5), t1=T.l1(3) + 0.1, text="يمينا ويسارا", x=0.5, y=0.13, size=100, bg=W_)
     add(type="emoji", t0=T.w(4, 4), t1=T.l1(4) + 0.1, code="1f635_200d_1f4ab", anchor="top", dy=-40, size=140)
-    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="الكرة الفولاذية", anchor="ball", dy=-50, size=95, bg=Y_)
+    add(type="card", t0=T.w(5, 4), t1=T.l1(5) + 0.1, text="الكرة المعلقة", anchor="ball", dy=-50, size=95, bg=Y_)
     add(type="emoji", t0=T.w(6, 3), t1=T.l1(6) + 0.1, code="1f418", x=0.36, y=0.13, size=140)
     add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="×100", x=0.64, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="البندول", x=0.5, y=0.13, size=110, bg=W_)
@@ -232,7 +232,7 @@ def overlays(T):
 
 def sfx(T):
     return [("whoosh", 0.1), ("ding", T.w(0, 3)), ("whoosh", T.l0(1), -6), ("rumble", T.w(2, 2), -6),
-            ("air", T.l0(3), -6), ("groan", T.w(4, 4), -8), ("pop", T.w(5, 1)), ("thud", T.w(6, 5)),
+            ("air", T.l0(3), -6), ("groan", T.w(4, 4), -8), ("pop", T.w(5, 3)), ("thud", T.w(6, 5)),
             ("tick", T.w(7, 4)), ("tick", T.w(7, 4) + 0.6), ("whoosh", T.w(8, 4), -6), ("whoosh", T.w(8, 7), -6),
             ("ding", T.w(9, 2)), ("pump", T.w(10, 1), -6), ("fizz", T.w(10, 6), -8), ("ding", T.w(11, 4)),
             ("rumble", T.w(12, 2), -6), ("ding", T.w(13, 2)), ("ding", T.l0(14)), ("coins", T.w(14, 6), -6)]
@@ -244,4 +244,4 @@ def music_cues(T):
 
 def music_moves(T):
     """one track: muffled under the storm; a stop before the ball appears; lifted when the tower stands still."""
-    return [("muffle", T.l0(2), T.l1(4)), ("cut", T.l1(4), T.w(5, 1)), ("lift", T.l0(13), T.l1(13))]
+    return [("muffle", T.l0(2), T.l1(4)), ("cut", T.l1(4), T.w(5, 3)), ("lift", T.l0(13), T.l1(13))]
