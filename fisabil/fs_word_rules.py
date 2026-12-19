@@ -99,6 +99,30 @@ def check(tok, tg, per, pause=False):
             ({q[f - 2]} if f >= 2 and q[f - 1] in SHORT else set())     # «zabaṭ»: an echo vowel inside the cluster
         if not near & {"b", "bb", "B"}:
             out.append(f"{b}: the ب before the final stop not heard ({' '.join(per)})")
+    if b in FIH:
+        # moaz Dec 15 (T001) + Dec 19 01:30Z (P017, "i'm pretty sure i corrected this error before"): فيه/فيها = fi-
+        # KASRA on ف. The rule lived only in the lexicon, so a take that said «fah» passed the gate; now it is heard.
+        k = next((i for i, x in enumerate(per) if x in ("f", "ff", "F")), None)
+        if k is not None and (k + 1 >= len(per) or per[k + 1] not in I):
+            out.append(f"{b}: kasra on ف (Egyptian فِيه) ({' '.join(per)})")
+    if b in ("امسك", "وامسك", "فامسك"):
+        # moaz Dec 19 01:31Z (P018 «امسك فيها»): sukun on the ك - no vowel slipped in before the next word
+        if per[-1] in VOW and len(per) >= 2 and per[-2] in ("k", "kk", "K"):
+            out.append(f"{b}: sukun on ك ({' '.join(per)})")
+    if b.endswith("فرق") and b in ("فرق", "الفرق", "والفرق", "بفرق"):
+        # moaz Dec 19 01:30Z (B15 «مفيش فرق»): sukun on ر (farq)
+        k = next((i for i, x in enumerate(per) if x in ("r", "R", "rr")), None)
+        if k is not None and k + 1 < len(per) and per[k + 1] in VOW:
+            out.append(f"{b}: sukun on ر ({' '.join(per)})")
+    if b in ("الهزة", "هزة", "والهزة", "الهزه"):
+        # moaz Dec 19 01:30Z (P018): fatha on ه
+        k = next((i for i, x in enumerate(per) if x in ("h", "H")), None)
+        if k is not None and (k + 1 >= len(per) or per[k + 1] not in A):
+            out.append(f"{b}: fatha on ه ({' '.join(per)})")
+    if re.search(r"عمق", b):
+        # moaz Dec 19 01:30Z (A15 «عمقها» and all its derivatives): ق, never the hamza
+        if not any(x.lower().startswith("q") for x in per):
+            out.append(f"{b}: ق (q) not heard - hamza? ({' '.join(per)})")
     if pause and b.endswith("ت"):
         # moaz Dec 17 23:00Z «حتى لو هي انت make sure the last taa is clear»: P015 L3 ended «ʔ i n», the t of «انت»
         # gone. A word that ends in ت right before a pause (end of line, comma, …) has no next word to hide its t
@@ -109,6 +133,7 @@ def check(tok, tg, per, pause=False):
     return out
 
 
+FIH = {"فيه", "فيها", "فيهم", "وفيه", "وفيها", "وفيهم", "ففيه", "ففيها"}
 CICI = re.compile(r"^([وف])?(مشي|نسي|بقي|لقي|جري|صحي|رضي)(ت|تي|نا|تم|وا)?$")    # Egyptian CiCi past verbs
 I = {"i", "I", "ii", "II", "e", "ee"}
 SHORT = {"a", "A", "i", "I", "u", "U", "e", "o"}

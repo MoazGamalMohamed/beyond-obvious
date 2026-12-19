@@ -1,28 +1,127 @@
 {
- "_comment": "Dec 19 01:4xZ: retry A13 L3 + T004 L5 with wider spans (Dec 20 notes run separately)",
- "shards": 2,
+ "_comment": "Dec 19 01:5xZ: moaz's notes on the Dec 21-22 videos (P017, A15, B15, P018)",
+ "shards": 6,
  "jobs": [
   {
-   "code": "FS-A13",
-   "base": "gpu_takes_local/FS-A13",
-   "line": 3,
-   "words": "الهوا,بيزق,الحاجات",
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017",
+   "line": 2,
+   "words": "فيه",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:06Z: «بيزق» stress on ز; 1-word joins failed (lost ال of الحاجات) -> wider span"
+   "why": "moaz Dec 19 01:30Z: «فيه» kasra on ف (fiih)"
   },
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_local/FS-T004x",
-   "line": 5,
-   "words": "العطش،,والدم,منزلش",
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017",
+   "line": 4,
+   "words": "وفيه",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:06Z: «منزلش»; 2-word join lost the و of والدم -> start the swap at «العطش»"
+   "why": "moaz Dec 19 01:30Z: «وفيه» kasra on ف"
+  },
+  {
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017",
+   "line": 8,
+   "words": "الأسانسير",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «الأسانسير» close to ص (emphatic), not س"
+  },
+  {
+   "code": "FS-A15",
+   "base": "gpu_takes_local/FS-A15",
+   "line": 0,
+   "words": "لأعمق",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «عمق» family with ق, not hamza"
+  },
+  {
+   "code": "FS-A15",
+   "base": "gpu_takes_local/FS-A15",
+   "line": 2,
+   "words": "وعمقها",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «وعمقها» with ق, not hamza"
+  },
+  {
+   "code": "FS-A15",
+   "base": "gpu_takes_local/FS-A15",
+   "line": 3,
+   "words": "أعمق",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «أعمق» with ق, not hamza"
+  },
+  {
+   "code": "FS-B15",
+   "base": "gpu_takes_local/FS-B15",
+   "line": 2,
+   "words": "خد",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: past «خَد» (fatha on خ)"
+  },
+  {
+   "code": "FS-B15",
+   "base": "gpu_takes_local/FS-B15",
+   "line": 3,
+   "words": "فرق",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «فرق» sukun on ر (farq)"
+  },
+  {
+   "code": "FS-B15",
+   "base": "gpu_takes_local/FS-B15",
+   "line": 5,
+   "words": "فاكرين",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «فاكرين» clear fatha on ف, lighter ك"
+  },
+  {
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018",
+   "line": 3,
+   "words": "الهزة",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «الهزة» fatha on ه"
+  },
+  {
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018",
+   "line": 8,
+   "words": "امسك,فيها",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:30Z: «امسك» sukun on ك; «فيها» kasra on ف"
   }
  ]
 }

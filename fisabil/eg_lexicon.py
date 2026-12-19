@@ -85,7 +85,7 @@ LEX = {
     "تمن": ("تَمَن", "eight, in تمن دقايق (analyzer: ثَمَن price)", "author"),
     "وتطير": ("وِتْطِير", "and flies", "author"), "وفاتني": ("وِفَاتْنِي", "and I missed", "author"),
     "أصوّره": ("أَصَوَّرُه", "to film it", "author"), "أصوره": ("أَصَوَّرُه", "to film it", "author"),
-    "خُد": ("خُد", "take (masri khud; analyzer MSA خُذ)", "author"), "خد": ("خُد", "take", "author"),
+    "خُد": ("خُد", "take (masri khud; analyzer MSA خُذ)", "author"), "خد": ("خُد", "take", "author"), "خَد": ("خَد", "took (past; moaz Dec 19 B15 «مين خد»)", "moaz"),
 
     "هوا": ("هَوَا", "air (analyzer: هُوَّ he)", "author"), "وبس": ("وِبَس", "and that's all", "author"),
     "لأ": ("لَأ", "no", "author"), "لعندك": ("لِعَنْدَك", "to you (masri 3andak)", "author"),

@@ -169,6 +169,8 @@ def ctx_spell(text):
         return m.group(1) + "وَلَا"
     # moaz Dec 16 20:39Z: «شوية هوا» = shuwayyit hawa (construct: the taa is heard); «شوية شوية» stays shuwayya
     text = re.sub(r"(?<![\u0621-\u064A])شوية(?=\s+(?!شوية)[\u0621-\u064A])", "شُوَيِّت", text)
+    # moaz Dec 19 01:30Z (B15): past «خد» (he took) = «خَد» (FATHA on خ); «خُد» stays only for the imperative (take!)
+    text = re.sub(r"(?<![\u0621-\u064A])((?:مين|هو|اللي|حد|ما|مين اللي)\s+)خد(?![\u0621-\u064A])", lambda m: m.group(1) + "خَد", text)
     # moaz Dec 17 (T003): «على بعد X» = distance, buʕd (damma on ب), not baʕd (after)
     text = re.sub(r"على\s+بعد(?=\s+[\u0621-\u064A])", "على بُعْد", text)
     # moaz Dec 17 15:41Z (T003, replaces his 00:19Z kasra note): «كل اللي» = kull (DAMMA on ك) and the ل of كل
