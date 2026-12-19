@@ -82,7 +82,7 @@ def prepare():
 
 # moaz Dec 19 01:52Z: Modal unlocked, monthly cap $29 -> T4 GPU shards; spend is booked in modal_assets/spend.json
 RATE_PER_H = 1.0          # T4 $0.59/h + 4 cores + 16 GiB ~ $0.91/h, rounded UP so the ledger never under-counts
-CAP = 25.0                # stop BEFORE moaz's $29 cap (prepare + image builds are not in the per-shard minutes)
+CAP = 0.0                 # moaz Dec 19 05:46Z: Modal shows $2.80 left of $29 -> NO new Modal runs this month (ledger undercounted)
 
 
 @app.function(image=img, volumes={"/vol": vol}, gpu="T4", cpu=4.0, memory=16384, timeout=4 * 3600)
