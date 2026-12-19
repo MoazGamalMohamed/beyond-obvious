@@ -198,8 +198,8 @@ def overlays(T):
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="20", anchor="keep", dy=-80, size=100, bg=(255, 170, 90))
     for k in range(3):
         add(type="card", t0=T.w(5, 7) + 0.2 * k, t1=T.l1(5) + 0.1, text="10", anchor="f%d" % k, dy=-90, size=90, bg=W_)
-    add(type="card", t0=T.w(6, 5), t1=T.w(6, 7), text="90 × 3", x=0.5, y=0.13, size=115, bg=W_)
-    add(type="card", t0=T.w(6, 7), t1=T.l1(6) + 0.1, text="270", x=0.5, y=0.13, size=125, bg=W_)
+    add(type="card", t0=T.w(6, 5), t1=T.w(6, 8), text="90 × 3", x=0.5, y=0.13, size=115, bg=W_)
+    add(type="card", t0=T.w(6, 8), t1=T.l1(6) + 0.1, text="270", x=0.5, y=0.13, size=125, bg=W_)
     add(type="card", t0=T.w(7, 1), t1=T.w(7, 6), text="270 + 20", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(7, 6), t1=T.l1(8) + 0.1, text="290", x=0.5, y=0.13, size=125, bg=Y_)
     add(type="emoji", t0=T.w(8, 0), t1=T.l1(8) + 0.1, code="2753", anchor="gap", size=130)
@@ -224,9 +224,9 @@ def overlays(T):
 def sfx(T):
     return [("whoosh", 0.1), ("ding", T.w(0, 3)), ("coins", T.w(1, 0), -4), ("pop", T.w(2, 3)), ("boing", T.w(3, 1)),
             ("coins", T.w(4, 0), -6), ("groan", T.w(5, 3), -8), ("coins", T.w(5, 7), -6), ("tick", T.w(6, 5)),
-            ("ding", T.w(6, 7)), ("pop", T.w(7, 1)), ("boing", T.w(8, 0)), ("sting", T.l0(9)), ("stamp", T.l0(10)),
+            ("ding", T.w(6, 8)), ("pop", T.w(7, 1)), ("boing", T.w(8, 0)), ("sting", T.l0(9)), ("stamp", T.l0(10)),
             ("ding", T.w(10, 1)), ("pop", T.w(11, 3)), ("whoosh", T.w(12, 2), -4), ("pop", T.w(13, 3)),
-            ("coins", T.w(14, 0), -6), ("ding", T.w(14, 4)), ("ding", T.l0(15)), ("splash", T.w(15, 9), -8)]
+            ("coins", T.w(14, 0), -6), ("ding", T.w(14, 4)), ("ding", T.l0(15)), ("splash", T.w(15, 8), -8)]
 
 
 def music_cues(T):
