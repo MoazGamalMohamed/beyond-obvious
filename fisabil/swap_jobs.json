@@ -1,61 +1,94 @@
 {
- "_comment": "Dec 19 01:2xZ: moaz's notes on today's A13 (11 AM CST) and T004 (12:30 PM CST)",
- "shards": 5,
+ "_comment": "Dec 19 01:3xZ: moaz's notes on the Dec 20 videos (P016 7 AM, A14 11 AM, T005 12:30, B14 2 PM CST)",
+ "shards": 6,
  "jobs": [
   {
-   "code": "FS-A13",
-   "base": "gpu_takes_local/FS-A13",
-   "line": 0,
-   "words": "الدور,العاشر",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:06Z: «الدور العاشر» said like line 2 (العَاشِر, long aa + i), not «العشر»"
-  },
-  {
-   "code": "FS-A13",
-   "base": "gpu_takes_local/FS-A13",
+   "code": "FS-A14",
+   "base": "gpu_takes_d16/FS-A14",
    "line": 3,
-   "words": "بيزق",
+   "words": "ومات",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:06Z: stress on the ز (بِيزُقّ, shadda)"
+   "why": "moaz Dec 19 01:21Z: third voice: «ومات؟» own-voice score 0.68 (lowest of the episode) - new Mariam take"
   },
   {
-   "code": "FS-A13",
-   "base": "gpu_takes_local/FS-A13",
-   "line": 4,
-   "words": "مبيتعورش",
+   "code": "FS-P016",
+   "base": "gpu_takes_d16/FS-P016",
+   "line": 0,
+   "words": "فرقع",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:06Z: shadda on the و (مَبْيِتْعَوَّرْش)"
+   "why": "moaz Dec 19 01:21Z: «فرقع» with the Egyptian hamza (فَرْأَع), not ق"
   },
   {
-   "code": "FS-T004",
-   "base": "gpu_takes_local/FS-T004x",
-   "line": 5,
-   "words": "والدم,منزلش",
+   "code": "FS-P016",
+   "base": "gpu_takes_d16/FS-P016",
+   "line": 6,
+   "words": "مستقيمة",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:06Z: «ما نزلش» -> «منزلش» (Egyptian, one word)"
+   "why": "moaz Dec 19 01:21Z: «مستقيمة» keeps ق (not hamza)"
+  },
+  {
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 0,
+   "words": "مِيَّات",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:21Z: «مِيَّات» with ي, not the MSA hamza «مئات»"
+  },
+  {
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 0,
+   "words": "الموت",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:21Z: «المُوت» damma on the meem"
+  },
+  {
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 6,
+   "words": "فكروا",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:21Z: «فَكَّرُوا» shadda on ك"
+  },
+  {
+   "code": "FS-T005",
+   "base": "gpu_takes_d16/FS-T005",
+   "line": 9,
+   "words": "متر",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:21Z: «مِتْر» sukun on ت"
   },
   {
    "code": "FS-B14",
    "base": "gpu_takes_d16/FS-B14",
-   "line": 3,
-   "words": "مبتتعورش",
+   "line": 2,
+   "words": "الأستيك",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:06Z family rule: shadda on the و of «اتعوّر» forms (مَبِتِتْعَوَّرْش)"
+   "why": "moaz Dec 19 01:21Z: «الأَسْتِك» without the ي"
   }
  ]
 }
