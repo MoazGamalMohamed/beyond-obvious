@@ -2,16 +2,8 @@
  "k": 9,
  "path": "/tmp/takes/FS-F0506_r/L04.c1.wav",
  "score": 4,
- "ear_bad": [
-  "بيدق"
- ],
- "sound": [
-  [
-   "بِيْدُقّ",
-   "not_like_moaz",
-   "said [b i dd uu <], he says [bb i d u <] (distance 1.0)"
-  ]
- ],
+ "ear_bad": [],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -30,7 +22,7 @@
   "E": "يعني لو حطتي صبعك علي اي عرق تحس القلب بتدق",
   "C": "يعني لو حطيتي صباعك على أي عرق تحسي القلب بالدء"
  },
- "phones": "y a E n ii l a w H A TT I t I S U b a E a k a E a l aa < a yy a E a r t H i ss i l < a l b i b i dd uu <",
+ "phones": "y a E n ii l a w H A TT I t I S U b a E a k a E a l aa < a yy a E a r t H i ss ii l < a l b i b i d u <",
  "ipa": "j a h n i l aʊ ħ a t t i s u b aː k a l ʔ a j a r t h e s s i l e l b ə b i ɡ d uː",
  "words": [
   [
@@ -75,13 +67,13 @@
   ],
   [
    "القلب",
-   2.72,
-   3.04
+   2.7950000000000004,
+   3.055
   ],
   [
    "بيدق.",
-   3.04,
-   3.54
+   3.055,
+   3.555
   ]
  ],
  "say": "يَعْنِي لَو حطيتي صُبَاعَك عَلَى أَيّ عرق، تِحِسِّي القلب بِيْدُءّ.",
@@ -97,5 +89,18 @@
   11,
   16
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "run": "50444469015",
+   "at": "2026-12-19T06:51:54Z",
+   "words": [
+    "القلب",
+    "بيدق."
+   ],
+   "donor": "/tmp/fs_swap/FS-F0506_L04/L04.c38.wav",
+   "say": "يَعْنِي لَو حطيتي صُبَاعَك عَلَى أَيّ عرق، تِحِسِّي الءَلْب بيدق.",
+   "donor_flags": 0
+  }
+ ]
 }
