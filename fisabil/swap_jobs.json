@@ -1,27 +1,38 @@
 {
- "shards": 2,
+ "shards": 3,
  "jobs": [
   {
-   "code": "FS-A14",
-   "base": "gpu_takes_d16/FS-A14",
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16",
    "line": 1,
    "words": "*",
    "k": 24,
    "min_clean": 8,
    "tries": 24,
    "strict_pace": false,
-   "why": "moaz Dec 19 18:54Z: third voice still in A14; Mohammed pitch outlier (L1 median F0 127 Hz, L2 121 vs his usual 104-120)"
+   "why": "third-voice screen Dec 19: Mohammed pitch outlier 135 Hz (usual 104-120)"
   },
   {
-   "code": "FS-A14",
-   "base": "gpu_takes_d16/FS-A14",
-   "line": 2,
+   "code": "FS-B18",
+   "base": "gpu_takes_d16/FS-B18",
+   "line": 1,
    "words": "*",
    "k": 24,
    "min_clean": 8,
    "tries": 24,
    "strict_pace": false,
-   "why": "moaz Dec 19 18:54Z: third voice still in A14; Mohammed pitch outlier (L1 median F0 127 Hz, L2 121 vs his usual 104-120)"
+   "why": "third-voice screen Dec 19: Mohammed pitch outlier 149 Hz (usual 104-120)"
+  },
+  {
+   "code": "FS-B18",
+   "base": "gpu_takes_d16/FS-B18",
+   "line": 3,
+   "words": "*",
+   "k": 24,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "third-voice screen Dec 19: Mohammed pitch outlier 128 Hz (usual 104-120)"
   }
  ]
 }
