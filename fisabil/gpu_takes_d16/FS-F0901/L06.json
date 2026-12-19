@@ -2,9 +2,7 @@
  "k": 8,
  "path": "/tmp/takes/FS-F0901/L06.c1.wav",
  "score": 3,
- "ear_bad": [
-  "بس (vowel/h after s: b a ss i)"
- ],
+ "ear_bad": [],
  "sound": [],
  "pauses": [],
  "voice_bad": [],
@@ -25,7 +23,7 @@
   "E": "صغير في الرقم بس جسمك بيعمل مجهود كبير عشانه",
   "C": "صغير في الرقم بس جسمك بيعمل مجهود كبير عشانه"
  },
- "phones": "S U g A y a r f ii rr a < m i b a ss i j i s m a k b i y a E m i l m a g h uu d i k a b ii r i E a $ a n u h",
+ "phones": "S U g A y a r f ii rr a < m i b a s j i s m a k b i y a E m i l m a g h uu d i k a b ii r i E a $ aa n u h u",
  "ipa": "s u r a j a r f a r o a m b e s i ɡ i s m a ɡ b i e h a m i l m e ɡ h u d k i v iː r aː ʃ eː n u",
  "words": [
   [
@@ -45,33 +43,33 @@
   ],
   [
    "بس",
-   0.8,
-   1.16
+   0.9450000000000001,
+   1.3650000000000002
   ],
   [
    "جسمك",
-   1.16,
-   1.64
+   1.3650000000000002,
+   1.895
   ],
   [
    "بيعمل",
-   1.64,
-   2.12
+   1.8874999999999997,
+   2.3675
   ],
   [
    "مجهود",
-   2.12,
-   2.52
+   2.3675,
+   2.7675
   ],
   [
    "كبير",
-   2.52,
-   2.86
+   2.7675,
+   3.1075
   ],
   [
    "عشانه.",
-   2.86,
-   3.32
+   3.1075,
+   3.5675
   ]
  ],
  "say": "صغير فِي الرَّءَم، بس جسمك بِيِعْمِل مجهود كِبِير عَشَانُه.",
@@ -84,5 +82,18 @@
   3,
   3
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "run": "50444469015",
+   "at": "2026-12-19T07:14:10Z",
+   "words": [
+    "بس",
+    "جسمك"
+   ],
+   "donor": "/tmp/fs_swap/FS-F0901_L06/L06.wav",
+   "say": "صغير فِي الرَّءَم، بس جِسْمَك بِيِعْمِل مَجْهُود كبير عَشَانُه.",
+   "donor_flags": 0
+  }
+ ]
 }
