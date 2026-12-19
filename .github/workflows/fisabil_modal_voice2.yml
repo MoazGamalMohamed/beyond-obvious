@@ -95,6 +95,7 @@ jobs:
             elif ls $d/L??.json > /dev/null 2>&1; then
               P=gpu_takes_part/$c; rm -rf $P && mkdir -p $P && cp -r $d $P/main && git add --sparse $P; part="$part $c"
             fi
+            [ -f $d/FIXED ] || { echo "== $c not finished:"; tail -30 modal_takes/$c.log 2>/dev/null; }
           done
           git add --sparse ../modal_assets/spend/ 2>/dev/null || true
           git commit -qm "FS Modal GPU voicing (run $GITHUB_RUN_ID): done:$ok partial:$part" || { echo "nothing to commit"; exit 0; }

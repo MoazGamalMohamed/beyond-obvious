@@ -80,7 +80,7 @@ jobs:
             rm -rf /tmp/b && mkdir -p /tmp/b && git archive FETCH_HEAD "$d" | tar -x -C /tmp/b
             mkdir -p "$(dirname "$d")" && rm -rf "$d" && cp -r "/tmp/b/$d" "$d"
           done
-          cd .. && modal run modal_assets/fs_modal_swap.py 2>&1 | grep -vE "Downloading|Collecting|Installing|Requirement|^\s*$" | tail -400
+          cd .. && modal run modal_assets/fs_modal_swap.py::main 2>&1 | grep -vE "Downloading|Collecting|Installing|Requirement|^\s*$" | tail -400
       - name: Commit the corrected takes
         if: always()
         run: |

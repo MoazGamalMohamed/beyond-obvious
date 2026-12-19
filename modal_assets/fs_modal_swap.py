@@ -32,7 +32,7 @@ img = (modal.Image.debian_slim(python_version="3.11")
        .env({"USE_HUB_KERNELS": "NO"})
        .add_local_dir(os.path.join(HERE, "..", "fisabil"), "/src/fisabil",
                       ignore=["out/**", "vo/**", "videos/**", "docs/**", "gpu_takes/**", "assets/**", "music/**",
-                              "films/**", "**/*.mp4", "**/__pycache__/**"]))
+                              "films/media/**", "**/*.mp4", "**/__pycache__/**"]))
 SNAP = "b36bdf4416864d84f47ca77ce3decf34f6ab16cc"
 
 
