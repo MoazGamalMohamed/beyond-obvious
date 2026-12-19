@@ -198,14 +198,14 @@ def overlays(T):
     add(type="card", t0=T.l0(7), t1=T.w(7, 2), text="الحل", x=0.5, y=0.13, size=125, bg=R)
     add(type="emoji", t0=T.w(7, 5), t1=T.l1(7) + 0.1, code="23f3", x=0.5, y=0.14, size=140)
     add(type="card", t0=T.w(7, 5), t1=T.l1(7) + 0.1, text="بضع دقائق", x=0.5, y=0.25, size=95, bg=W_)
-    add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="2", anchor="bulb", dy=-140, size=120, bg=G)
+    add(type="card", t0=T.w(9, 6), t1=T.l1(9) + 0.1, text="2", anchor="bulb", dy=-140, size=120, bg=G)
     add(type="emoji", t0=T.w(10, 3), t1=T.l1(10) + 0.1, code="1f590_fe0f", anchor="bulb", dx=120, dy=-40, size=110)
     add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="1f321", x=0.3, y=0.14, size=130)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="ساخن", x=0.6, y=0.14, size=105, bg=(255, 160, 90))
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="1", anchor="bulb", dy=-140, size=120, bg=Y)
     add(type="emoji", t0=T.w(12, 2), t1=T.l1(12) + 0.1, code="1f9ca", x=0.3, y=0.14, size=130)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="بارد", x=0.6, y=0.14, size=105, bg=B)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="3", anchor="bulb", dy=-140, size=120, bg=W_)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="3", anchor="bulb", dy=-140, size=120, bg=W_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="الحرارة", x=0.5, y=0.14, size=115, bg=(255, 160, 90))
     add(type="emoji", t0=T.w(13, 4), t1=T.l1(13) + 0.1, code="2705", x=0.8, y=0.14, size=110)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
@@ -219,8 +219,8 @@ def sfx(T):
             ("ding", T.w(1, 0)), ("thud", T.w(1, 5), -6), ("ding", T.w(2, 6)), ("boing", T.w(3, 3)),
             ("tick", T.w(4, 3)), ("tick", T.w(4, 3) + 0.33), ("tick", T.w(4, 3) + 0.66), ("pop", T.w(5, 2)),
             ("sting", T.w(6, 4)), ("stamp", T.l0(7)), ("tick", T.w(7, 1)), ("tick", T.w(8, 1)), ("tick", T.w(8, 3)),
-            ("whoosh", T.w(8, 5), -6), ("ding", T.w(9, 3)), ("pop", T.w(10, 3)), ("fizz", T.w(11, 2), -8),
-            ("ding", T.w(11, 4)), ("pop", T.w(12, 2)), ("ding", T.w(12, 4)), ("coins", T.w(13, 3), -4), ("ding", T.l0(14))]
+            ("whoosh", T.w(8, 5), -6), ("ding", T.w(9, 6)), ("pop", T.w(10, 3)), ("fizz", T.w(11, 2), -8),
+            ("ding", T.w(11, 4)), ("pop", T.w(12, 2)), ("ding", T.w(12, 5)), ("coins", T.w(13, 3), -4), ("ding", T.l0(14))]
 
 
 def music_cues(T):
