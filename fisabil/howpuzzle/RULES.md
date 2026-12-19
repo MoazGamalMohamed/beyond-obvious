@@ -42,3 +42,10 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 | «اثْنَانِ» | said «اثْنَيْنِ» | use another noun («شَخْصَانِ») |
 | «اثْنَتَانِ» at line start | lost its opening «اِ» | never open a line with a hamzat-wasl number |
 | «الْمَقْطَعَ،» | fatha said as kasra before the comma | waqf form before the comma («الْمَقْطَعْ،») |
+| «فَرِّغِ» | heard as «فَالَا» | use «أَعِدْ ... إِلَى» |
+| «لِتْرَانِ،» | kasra of the dual lost before the comma | waqf form («لِتْرَانْ،») |
+| «أَرْبَعَةُ» before a word | «ـةُ» swallowed | use the accusative form after a verb («أَخَذْتَ أَرْبَعَةَ») |
+| «تَقِسِ», «يَتَسَرَّبُ» | س heard as ص next to ق / ر | other verbs («تَبْحَثْ», «يَنْفُذُ») |
+| «مِائَةِ» | written alif read as long a by the listeners | spell «مِئَةِ» |
+| «يَكْفِي» | ك heard as ت | other verb («يَبْنِي») |
+| «دَفْعِهْ» at line end | pausal «ـهْ» after kasra lost | end on «ـَهْ» («يُحَرِّكَهْ») |
