@@ -54,3 +54,14 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 | «الِاثْنَيْنِ» after a vowel | listeners expect «لَا» from the written alif | avoid; use another noun («الْحَكِيمَيْنِ») |
 | «قُبَّعَةَ ... سَوْدَاءَ ... بَيْضَاءُ» in one line | diptote and hat-word endings swallowed | say the colour as «اللَّوْنُ الْأَسْوَدُ» |
 | «وَأَخْفَوُا», «وَصَلْتَ», «تَعُودُ، فَتَمُدُّ التَّالِيَ» | endings swallowed | other verbs («أَبْعَدُوا», «رَبَطْتَ», «تَرْجِعُ») |
+
+## Week 3-4 listener catches (Dec 19)
+- «مِنَ» + definite noun inside a line lost its fatha (Q010 «وَمِنَ الْخَارِجِ», H011 «مِنَ الْغَرَافِيتِ»): use another construction.
+- ط next to ت («غَطَّتِ») was heard as emphatic ṭ: use «تُغَطِّي» or another verb.
+- Imperative «أَشْعِلْ» was heard as past «أَشْعَلَ»: use the verbal noun «إِشْعَالُ».
+- «بَنَوْا» / «بَنَوْهُ» fail: use «أَقَامُوا».
+- Line-final «الْهَادِئْ», «طَوَابِقْ», «الْأُسِّيّْ», «الشَّقّْ»: hamza or shadda at a stop is swallowed: reword so the line ends on a plain consonant.
+- «الْأَعْوَادَ» read with u, «وَيَشْوُونَهَا» w→g, «لَيِّنْ» swallowed, «الطَّفْوِ», «وَلِلزُّجَاجِ», foreign names «أَلِسْتَرْ بِلْكِنْغْتُونْ»: dropped.
+- «فَمِفْتَاحُهُ» heard with an extra «وَ», «يُضِئْ» garbled, «الْمِصْعَدْ» d→b at a stop: reword or move before a comma.
+- Compound numbers with tanween («سَبْعَةٌ وَعِشْرُونَ»): avoid; hundreds + tens («مِئَتَانِ وَخَمْسُونَ») have no tanween.
+- script_lint misses some mid-line kasra/damma tanween (it caught «مَرَّةً», not «وَاحِدٍ مِنْهُمْ»): grep every ٌ ٍ by hand.
