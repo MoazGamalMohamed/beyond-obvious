@@ -159,7 +159,7 @@ def set_scroll(S, u):
 
 def pop_in(obj_root, t, t0, s=1.0, d=0.3):
     g = K.back_out(K.seg(t, t0, t0 + d)) if t0 is not None else 1.0
-    obj_root.scale = (max(1e-3, s * g),) * 3
+    obj_root.scale = (max(0.02, s * g),) * 3
 
 
 def wink(bean, t, t0, d=0.35):
