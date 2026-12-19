@@ -2,9 +2,7 @@
  "k": 8,
  "path": "/tmp/takes/FS-F0508_r3/L07.c2.wav",
  "score": 5,
- "ear_bad": [
-  "بس (vowel/h after s: b a ss I)"
- ],
+ "ear_bad": [],
  "sound": [],
  "pauses": [],
  "voice_bad": [],
@@ -25,7 +23,7 @@
   "E": "الفيل قلبه بيدق حوالي تلاتين مره بس في الدقيقه",
   "C": "الفيل قلبه بيدق حوالي تلاتين مرة بس في الدقيقة"
  },
- "phones": "< i l f ii l a < a l b u b i d u < H a w a l i t a n a t i m a rr a b a ss I f i dd i < ii < a",
+ "phones": "< i l f ii l a < a l b u b i d u < H a w a l i t a n a t i m a rr a b a ss f ii dd ii < ii < a",
  "ipa": "i f iː l a l b u b d u ħ a w e l i t a n a t iː n m a r r a b a s s i f i d d i iː ʔ a",
  "words": [
   [
@@ -60,18 +58,18 @@
   ],
   [
    "بس",
-   2.42,
-   2.68
+   2.4499999999999997,
+   2.7199999999999998
   ],
   [
    "في",
-   2.68,
-   2.86
+   2.7199999999999998,
+   2.84
   ],
   [
    "الدقيقة.",
-   2.86,
-   3.32
+   2.8175,
+   3.2775
   ]
  ],
  "say": "الفِيل، قلبه بيدق حَوَالِي تلاتين مَرَّة بس فِي الدقيقة.",
@@ -91,5 +89,18 @@
   10,
   10
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "run": "50444469015",
+   "at": "2026-12-19T08:43:50Z",
+   "words": [
+    "بس",
+    "في"
+   ],
+   "donor": "/tmp/fs_swap/FS-F0508_L07/L07.c39.wav",
+   "say": "الفِيل، ءَلْبُه بِيْدُءّ حَوَالِي تلاتين مَرَّة بس فِي الدِّقِيقَة.",
+   "donor_flags": 0
+  }
+ ]
 }
