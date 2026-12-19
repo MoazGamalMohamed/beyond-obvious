@@ -77,8 +77,8 @@ def shots(T):
         K.cam_path(u, P((0.0, 0.4, 0.6), 7.0, -16, 16, 28), P((0.0, 0.6, 0.6), 10, -6, 22, 28))
         flock(S, T, t)
         for k, q in enumerate(S.sheep):
-            g = K.back_out(K.seg(t, 0.2 + 0.1 * k, 0.55 + 0.1 * k))
-            q.root.scale = [0.55 * max(0.02, g)] * 3
+            g = 1.0 + 0.18 * math.sin(math.pi * K.seg(t, 0.15 + 0.08 * k, 0.45 + 0.08 * k))   # all there at frame 0
+            q.root.scale = [0.55 * g] * 3
     add(0.0, b, a0, "hook", DAY)
 
     def a1(S, u, lt, t):
