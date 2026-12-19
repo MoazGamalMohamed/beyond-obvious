@@ -4,7 +4,7 @@ Look: bright toon 3D. Workbench renders colour + depth fast on a CPU (~1 s a fra
 post.py then adds the sky, see-through water, ink lines, captions and graphics from the depth pass.
 Everything is built from primitives in code, so every episode is reproducible and free.
 """
-import bpy, math, random
+import bpy, math, os, random
 from mathutils import Vector, Matrix, Euler
 
 # ---------- palette (bright, saturated; Workbench studio light darkens a little) ----------
@@ -61,20 +61,22 @@ def reset(res=(1080, 1920), out_depth=None, near_far=(0.0, 400.0)):
     sh.light = "STUDIO"
     sh.studio_light = "paint.sl"
     sh.color_type = "MATERIAL"
-    sh.show_shadows = True
+    sh.show_shadows = os.environ.get("HP_SHADOWS", "1") == "1"
     sh.shadow_intensity = 0.28
-    sh.show_cavity = True
+    sh.show_cavity = False   # cavity made grainy specks on flat boxes (moaz Dec 19: "noise")
     sh.cavity_type = "WORLD"
     sh.cavity_ridge_factor = 0.6
     sh.cavity_valley_factor = 0.9
     sh.show_object_outline = True
     sh.object_outline_color = PAL["ink"]
-    sh.show_specular_highlight = True
+    sh.show_specular_highlight = False
     sh.show_backface_culling = False
     scn.display.light_direction = (0.35, -0.45, 0.82)
     scn.display.shadow_shift = 0.05
     scn.display.shadow_focus = 0.2
-    scn.display.render_aa = "8"
+    scn.display.render_aa = "16"
+    scn.display.shadow_shift = 0.35        # no shadow acne (speckles) on grazing surfaces
+    scn.display.shadow_focus = 0.6
     scn.render.resolution_x, scn.render.resolution_y = res
     scn.render.resolution_percentage = 100
     scn.render.film_transparent = True
@@ -515,3 +517,16 @@ class Camel:
         for k, hp in enumerate(self.legs):
             hp.rotation_euler = ((-1.3 if k < 2 else 1.3) * u, 0, 0)
         self.body.location.z = -1.1 * u
+
+
+def join(objs, name=None):
+    """Merge mesh objects into one (the first). Workbench draws an outline round every object, so pieces that
+    tile one solid (a slab with a pit cut out) must be one object or their seams show as thin lines."""
+    objs = [o for o in objs if o is not None]
+    if len(objs) < 2:
+        return objs[0] if objs else None
+    with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=objs):
+        bpy.ops.object.join()
+    if name:
+        objs[0].name = name
+    return objs[0]

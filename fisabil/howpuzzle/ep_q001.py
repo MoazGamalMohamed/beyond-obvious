@@ -327,10 +327,10 @@ def shots(T):
         top = [int(a + (b - a) * day) for a, b in ((8, 58), (11, 140), (36, 224))]
         bot = [int(a + (b - a) * day) for a, b in ((44, 255), (58, 227), (115, 176))]
         hexs = lambda c: "%02x%02x%02x" % tuple(c)
-        ang = math.pi * (lt / max(0.3, T.w(4, 8) - T.w(4, 3))) * 3
+        ang = math.pi * (lt / max(0.3, T.w(4, 6) - T.w(4, 4))) * 3
         return {"bg": "grad:%s:%s" % (hexs(top), hexs(bot)), "sun": (math.cos(ang), 0.5, max(0.02, math.sin(ang))),
                 "tint": ("101840", 0.45 * (1 - day))}
-    add(T.w(4, 3), b, a, "three_days", look(clouds=False))
+    add(T.w(4, 4), b, a, "three_days", look(clouds=False))
 
     # 12 ... always a fraction left over
     def b(S):
@@ -347,7 +347,7 @@ def shots(T):
             a2 = i * 0.8 + lt
             o.location = (2.2 * math.cos(a2) * (0.5 + ph), -1 + 0.5 * math.sin(a2), 0.6 + 3.5 * ph)
             o.rotation_euler = (lt * 3 + i, lt * 2, i)
-    add(T.w(4, 8), b, a, "fraction_left", look(bg="grad:5a2a1a:2a120a", clouds=False, vignette=0.3))
+    add(T.w(4, 6), b, a, "fraction_left", look(bg="grad:5a2a1a:2a120a", clouds=False, vignette=0.3))
 
     # 13 an old sheikh rides past at sunset
     def b(S):
@@ -429,7 +429,7 @@ def shots(T):
         S.c.walk(t, 0.9)
         S.sh.pose(t, arms=(0.3, 2.6), arms_fwd=(0, 0.3 * math.sin(t * 8)), brow=0.4)
         K.cam_path(u, P((0, 3, 3), 16, 160, 6, 30), P((0, 8, 3), 20, 170, 8, 30))
-    add(T.w(6, 9), b, a, "rides_off", DUSK)
+    add(T.w(6, 10), b, a, "rides_off", DUSK)
 
     # 18 HOW did he do it?  (camels stare at you)
     def b(S):
@@ -621,7 +621,7 @@ def overlays(T):
     add(type="frac", t0=T.w(1, 6), t1=T.l1(1) + 0.15, num=1, den=9, anchor="s2", dy=-40, size=150, bg=(235, 70, 70))
     add(type="text", t0=T.w(2, 1), t1=T.w(2, 6), text="17 ÷ 2 = 8.5", x=0.5, y=0.15, size=135, fill=Y)
     add(type="emoji", t0=T.w(2, 6) + 0.1, t1=T.l1(2), code="1f630", anchor="head", dx=150, dy=-60, size=170)
-    add(type="card", t0=T.w(2, 9), t1=T.l1(2), text="نصف جمل؟!", x=0.5, y=0.14, size=95, bg=R, rot=4)
+    add(type="card", t0=T.w(2, 10), t1=T.l1(2), text="نصف جمل؟!", x=0.5, y=0.14, size=95, bg=R, rot=4)
     add(type="card", t0=T.w(3, 0), t1=T.l1(3), text="الشروط", x=0.5, y=0.1, size=90, bg=(255, 214, 40))
     add(type="card", t0=T.w(3, 2), t1=T.l1(3), text="لا ذبح", x=0.46, y=0.215, size=90, bg=W_)
     add(type="emoji", t0=T.w(3, 2) + 0.1, t1=T.l1(3), code="274c", x=0.76, y=0.215, size=110)
@@ -629,20 +629,20 @@ def overlays(T):
     add(type="emoji", t0=T.w(3, 4) + 0.1, t1=T.l1(3), code="274c", x=0.76, y=0.305, size=110)
     add(type="card", t0=T.w(3, 8), t1=T.l1(3), text="حقه كاملاً", x=0.46, y=0.395, size=90, bg=W_)
     add(type="emoji", t0=T.w(3, 8) + 0.1, t1=T.l1(3), code="2705", x=0.80, y=0.395, size=110)
-    add(type="text", t0=T.w(4, 1), t1=T.w(4, 3), text="17 ÷ 3 = 5.67", x=0.33, y=0.13, size=95, fill=W_, rot=-6)
-    add(type="text", t0=T.w(4, 1) + 0.4, t1=T.w(4, 3), text="17 ÷ 9 = 1.89", x=0.66, y=0.22, size=95, fill=Y, rot=5)
+    add(type="text", t0=T.w(4, 1), t1=T.w(4, 4), text="17 ÷ 3 = 5.67", x=0.33, y=0.13, size=95, fill=W_, rot=-6)
+    add(type="text", t0=T.w(4, 1) + 0.4, t1=T.w(4, 4), text="17 ÷ 9 = 1.89", x=0.66, y=0.22, size=95, fill=Y, rot=5)
     for d in range(3):
-        add(type="card", t0=T.w(4, 3) + d * (T.w(4, 8) - T.w(4, 3)) / 3, t1=T.w(4, 3) + (d + 1) * (T.w(4, 8) - T.w(4, 3)) / 3,
+        add(type="card", t0=T.w(4, 4) + d * (T.w(4, 6) - T.w(4, 4)) / 3, t1=T.w(4, 4) + (d + 1) * (T.w(4, 6) - T.w(4, 4)) / 3,
             text="اليوم %d" % (d + 1), x=0.5, y=0.14, size=95, bg=(255, 214, 40), pop=True)
-    add(type="card", t0=T.w(4, 9), t1=T.l1(4), text="كسر!", x=0.5, y=0.13, size=110, bg=R, rot=-5)
-    add(type="emoji", t0=T.w(4, 8) + 0.2, t1=T.l1(4), code="1f635", anchor="head", dx=170, dy=-40, size=150)
+    add(type="card", t0=T.w(4, 5), t1=T.l1(4), text="كسر!", x=0.5, y=0.13, size=110, bg=R, rot=-5)
+    add(type="emoji", t0=T.w(4, 6) + 0.2, t1=T.l1(4), code="1f635", anchor="head", dx=170, dy=-40, size=150)
     add(type="card", t0=T.w(5, 2), t1=T.w(5, 6), text="شيخ عجوز", x=0.5, y=0.14, size=90, bg=W_)
     add(type="card", t0=T.w(5, 9), t1=T.l1(5), text="في دقيقة!", x=0.5, y=0.13, size=100, bg=(255, 214, 40), rot=-4)
     add(type="emoji", t0=T.w(5, 9) + 0.1, t1=T.l1(5), code="23f1", x=0.8, y=0.24, size=140)
     for i in range(5):
         add(type="emoji", t0=T.l0(6) + 0.12 * i, t1=T.w(6, 2), code="1f602", anchor="p%d" % i, dy=-30, size=120)
-    add(type="emoji", t0=T.w(6, 2), t1=T.w(6, 9), code="23f1", x=0.82, y=0.14, size=150)
-    add(type="card", t0=T.w(6, 5), t1=T.w(6, 9), text="كل ابن أخذ حقه", x=0.45, y=0.14, size=85, bg=G)
+    add(type="emoji", t0=T.w(6, 2), t1=T.w(6, 10), code="23f1", x=0.82, y=0.14, size=150)
+    add(type="card", t0=T.w(6, 6), t1=T.w(6, 10), text="كل ابن أخذ حقه", x=0.45, y=0.14, size=85, bg=G)
     add(type="text", t0=T.l0(7), t1=T.w(7, 2), text="كيف فعلها؟", x=0.5, y=0.15, size=170, fill=Y, rot=-3)
     add(type="emoji", t0=T.w(7, 2), t1=T.w(7, 5), code="23f8", x=0.3, y=0.15, size=180)
     cd = (T.w(7, 5) - T.w(7, 2)) / 3
@@ -682,7 +682,7 @@ def sfx(T):
     S += [("tick", T.w(0, 4) + 0.055 * i, -6) for i in range(17)]
     S += [("ding", T.w(0, 6)), ("pop", T.w(1, 2)), ("pop", T.w(1, 4)), ("pop", T.w(1, 5)),
           ("boing", T.w(2, 4)), ("camel", T.w(2, 7)), ("stamp", T.w(3, 2)), ("stamp", T.w(3, 4)), ("ding", T.w(3, 8)),
-          ("coins", T.w(4, 1)), ("whoosh", T.w(4, 3) + 0.4, 2), ("whoosh", T.w(4, 3) + 1.2, 2), ("boing", T.w(4, 9)),
+          ("coins", T.w(4, 1)), ("whoosh", T.w(4, 4) + 0.4, 2), ("whoosh", T.w(4, 4) + 1.2, 2), ("boing", T.w(4, 5)),
           ("camel", T.w(5, 1)), ("ding", T.w(5, 9)), ("laugh", T.l0(6)), ("laugh", T.l0(6) + 0.8, -3),
           ("tick", T.w(6, 2)), ("tick", T.w(6, 3)), ("sting", T.l0(7)), ("countdown", T.w(7, 2)),
           ("countdown", T.w(7, 2) + (T.w(7, 5) - T.w(7, 2)) / 3), ("countdown", T.w(7, 2) + 2 * (T.w(7, 5) - T.w(7, 2)) / 3),

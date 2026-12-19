@@ -13,8 +13,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = None
 
-HIGHLIGHT = ["عشرون", "عشرة", "أطنان", "المقلوبة", "الهواء", "فالهواء", "المضغوط", "بروكلين", "النيتروجين", "فقاعات", "إيميلي",
-             "الصخر", "بشلل", "جافا", "مراحل", "اللغز", "الألم"]
+HIGHLIGHT = ["عشرون", "عشرين", "طنا", "المقلوبة", "الهواء", "فالهواء", "المضغوط", "بروكلين", "النيتروجين", "فقاعات", "الفقاعات", "إيميلي",
+             "الصخر", "بشلل", "جافا", "تدريجيا", "اللغز", "الألم"]
 
 ZS, ZB = 0.0, -20.0          # sea surface, sea bed
 RC = 7.0                     # cofferdam radius
@@ -23,37 +23,40 @@ CH = 7.0                     # caisson half-width
 
 # ============================ building blocks ============================
 def slab(name, X0, X1, Y0, Y1, za, zb, m, pit=None, S=None):
-    """box [X0,X1]x[Y0,Y1]x[za,zb] minus an open-top pit (px0,px1,py0,py1,zbot). Pieces under the pit are kept
-    in S.under so the pit floor can move."""
-    def B(n, x0, x1, y0, y1, z0, z1):
-        if x1 - x0 > 1e-3 and y1 - y0 > 1e-3 and z1 - z0 > 1e-3:
-            return K.box(n, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), (x1 - x0, y1 - y0, z1 - z0), m)
+    """box [X0,X1]x[Y0,Y1]x[za,zb] minus an open-top pit (px0,px1,py0,py1,zbot), as ONE object (a boolean cut),
+    so Workbench's per-object outline draws only real edges. The cutters are kept in S.under so the pit floor can
+    move."""
+    o = K.box(name, ((X0 + X1) / 2, (Y0 + Y1) / 2, (za + zb) / 2), (X1 - X0, Y1 - Y0, zb - za), m)
     if not pit:
-        return B(name, X0, X1, Y0, Y1, za, zb)
+        return o
     px0, px1, py0, py1, zbot = pit
-    B(name + "L", X0, px0, Y0, Y1, za, zb)
-    B(name + "R", px1, X1, Y0, Y1, za, zb)
-    B(name + "B", px0, px1, py1, Y1, za, zb)
-    B(name + "F", px0, px1, Y0, py0, za, zb)
-    u = K.box(name + "U", ((px0 + px1) / 2, (py0 + py1) / 2, (za + zb) / 2), (px1 - px0, py1 - py0, zb - za), m)
+    e0 = 1.0 if py0 <= Y0 + 1e-3 else 0.0           # pit open to the cut face: run the cutter past it
+    top = zb + 1.0
+    c = K.box(name + "_cut", ((px0 + px1) / 2, (py0 - e0 + py1) / 2, (za + top) / 2),
+              (px1 - px0, py1 - py0 + e0, top - za), m)
+    c.hide_render = True
+    md = o.modifiers.new("pit", "BOOLEAN")
+    md.operation = "DIFFERENCE"
+    md.solver = "FAST"
+    md.object = c
     if S is not None:
-        S.setdefault("under", []).append((u, za, zb))
-    set_floor(u, za, zb, zbot)
+        S.setdefault("under", []).append((c, za, top))
+    set_floor(c, za, top, zbot)
+    return o
 
 
-def set_floor(u, za, zb, zbot):
-    top = min(zb, zbot)
-    if top <= za + 1e-3:
-        u.hide_render = True
-        return
-    u.hide_render = False
-    u.scale.z = (top - za) / (zb - za)
-    u.location.z = (za + top) / 2
+def set_floor(c, za, top, zbot):
+    """cutter spans [max(za, zbot) - eps, top]; a floor at or below za cuts the slab through."""
+    z0 = max(za - 0.01, min(zbot, top - 0.01))
+    if z0 <= za:
+        z0 = za - 0.01
+    c.scale.z = (top - z0) / (top - za)
+    c.location.z = (z0 + top) / 2
 
 
 def pit_floor(S, z):
-    for u, za, zb in S.get("under", []):
-        set_floor(u, za, zb, z)
+    for c, za, top in S.get("under", []):
+        set_floor(c, za, top, z)
 
 
 def seabed(S, cut, pit=None, x0=-90, x1=90, y1=160, decor=True):
@@ -169,13 +172,15 @@ def caisson(S, cut, zc, layers=0, shaft=True, top=None):
     w = 1.2
     K.box("c_roof", (0, (y0 + CH) / 2, 6.3), (2 * CH, CH - y0, 1.4), "concrete", parent=root)
     K.box("c_back", (0, CH - w / 2, 2.8), (2 * CH, w, 5.6), "conc_d", parent=root)
-    K.box("c_left", (-CH + w / 2, (y0 + CH - w) / 2, 2.8), (w, CH - w - y0, 5.6), "conc_d", parent=root)
-    K.box("c_right", (CH - w / 2, (y0 + CH - w) / 2, 2.8), (w, CH - w - y0, 5.6), "conc_d", parent=root)
+    ys = y0 if cut else y0 + w                  # closed box: side walls stop at the front wall (no shared faces)
+    K.box("c_left", (-CH + w / 2, (ys + CH - w) / 2, 2.8), (w, CH - w - ys, 5.6), "conc_d", parent=root)
+    K.box("c_right", (CH - w / 2, (ys + CH - w) / 2, 2.8), (w, CH - w - ys, 5.6), "conc_d", parent=root)
     if not cut:
         K.box("c_front", (0, -CH + w / 2, 2.8), (2 * CH, w, 5.6), "conc_d", parent=root)
     S.layers = []
     for k in range(layers):
-        o = K.box("lay%d" % k, (0, (y0 + CH) / 2, 8.5 + 3 * k), (2 * CH - 0.6, CH - y0 - (0 if cut else 0.6), 2.9),
+        yl = y0 + (0.08 if cut else 0.0)        # front face just behind the shaft's cut plane: no z-fighting stripes
+        o = K.box("lay%d" % k, (0, (yl + CH) / 2, 8.5 + 3 * k), (2 * CH - 0.6, CH - yl - (0 if cut else 0.6), 2.9),
                   "concrete" if k % 2 == 0 else "cream", parent=root)
         S.layers.append(o)
     if shaft:
@@ -326,7 +331,7 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 3, ZB - 6), 20, 20, 14, 28), P((0, 3, ZB - 7), 17, 8, 10, 28))
         zf = ZB - 10
-        t1, t2 = T.w(4, 7), T.w(4, 10)
+        t1, t2 = T.w(4, 8), T.w(4, 12)
         for k, r in enumerate(S.wt):
             tk = (t1, t2)[k]
             g = K.bounce(K.seg(t, tk - 0.1, tk + 0.45))
@@ -368,7 +373,7 @@ def shots(T):
         for i in range(7):
             K.box("tile%d" % i, (-6 + 2 * i, 4.35, 1.6), (1.8, 0.1, 1.8), "teal" if i % 2 else "white")
         K.box("sink_floor", (0, 1.8, -3.0), (8.4, 3.6, 0.4), "grey")
-        K.box("sink_back", (0, 3.75, -1.6), (8.4, 0.3, 3.2), "grey")
+        K.box("sink_back", (0, 3.75, -1.85), (8.4, 0.3, 2.7), "grey")   # top below the counter: no z-fighting
         K.box("sink_l", (-4.05, 1.8, -1.6), (0.3, 3.6, 3.2), "grey")
         K.box("sink_r", (4.05, 1.8, -1.6), (0.3, 3.6, 3.2), "grey")
         K.cyl("tap", (2.6, 3.4, 0.8), 0.25, 2.2, "steel")
@@ -435,9 +440,9 @@ def shots(T):
         K.cyl_between("airhose2", (4, 6, 1.0), (0.8, 0.8, 2.6), 0.3, "black")
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 2, -12), 34, 14, 8, 28), P((0, 2, -13), 30, 6, 5, 28))
-        inner = ZB + 5.5 - 5.6 * K.ease(K.seg(t, T.w(8, 4), T.l1(8) + 0.4))
+        inner = ZB + 5.5 - 5.6 * K.ease(K.seg(t, T.w(8, 5), T.l1(8) + 0.4))
         return {"water": {"box": [-90, 90, 0, 160, ZB - 40, ZS], "holes": cais_holes(ZB, inner), "k": 26.0, "kd": 70.0}}
-    add(T.w(8, 4), b, a, "air_in", look(sea(True), bubbles={"n": 9, "area": (0.25, 0.55, 0.75, 0.8), "rise": 320, "big": 1.7}))
+    add(T.w(8, 5), b, a, "air_in", look(sea(True), bubbles={"n": 9, "area": (0.25, 0.55, 0.75, 0.8), "rise": 320, "big": 1.7}))
 
     # 16 workers go down the ladder
     def b(S):
@@ -553,8 +558,8 @@ def shots(T):
                     x = -60 + 120 * i / 40
                     z = 36 + 30 * ((x / 60) ** 2) + 2
                     pts.append((x, sd, z))
-                for i in range(40):
-                    K.cyl_between("cab%d_%d" % (sd, i), pts[i], pts[i + 1], 0.35, "ink", verts=6)
+                K.join([K.cyl_between("cab%d_%d" % (sd, i), pts[i], pts[i + 1], 0.35, "ink", verts=6)
+                        for i in range(40)], "cab%d" % sd)     # one object: no outline seams between segments
                 for i in range(1, 40, 2):
                     K.cyl_between("sus%d_%d" % (sd, i), (pts[i][0], sd, 37), pts[i], 0.08, "ink", verts=4)
         rnd = random.Random(5)
@@ -751,7 +756,7 @@ def shots(T):
         S.em.pose(t, hop=0.12 if walking else 0.0, arms=(0.3, 0.3 if walking else 1.2), arms_fwd=(0, 1.2 if not walking else 0.4),
                   brow=0.2, talk=0.0 if walking else 0.5)
         S.wk.pose(t, brow=0.3, lean=-0.1 + (0.25 * abs(math.sin(t * 5)) if u > 0.65 else 0))
-    add(T.w(15, 12), b, a, "emily", {"bg": "sky", "sun": (0.4, -0.6, 0.5)})
+    add(T.w(15, 11), b, a, "emily", {"bg": "sky", "sun": (0.4, -0.6, 0.5)})
 
     # 33 today: slow climb
     def b(S):
@@ -804,24 +809,24 @@ def overlays(T):
     add(type="emoji", t0=T.w(1, 5), t1=T.l1(1), code="274c", x=0.78, y=0.25, size=170)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3), text="حفرة جافة!", x=0.5, y=0.2, size=95, bg=(120, 230, 120), rot=-4)
     add(type="ruler", t0=T.w(4, 1), t1=T.w(4, 6), top="top", bot="bot", text="أعمق", ticks=6, tdx=-150)
-    add(type="text", t0=T.w(4, 7), t1=T.l1(4), anchor="w0", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
-    add(type="text", t0=T.w(4, 10), t1=T.l1(4), anchor="w1", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
-    add(type="card", t0=T.w(4, 12), t1=T.l1(4), text="على كل متر مربع", x=0.5, y=0.17, size=80, bg=(255, 214, 40))
+    add(type="text", t0=T.w(4, 8), t1=T.l1(4), anchor="w0", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
+    add(type="text", t0=T.w(4, 12), t1=T.l1(4), anchor="w1", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
+    add(type="card", t0=T.w(4, 14), t1=T.l1(4), text="على كل متر مربع", x=0.5, y=0.17, size=80, bg=(255, 214, 40))
     add(type="emoji", t0=T.w(5, 5), t1=T.l1(5), code="1f631", x=0.75, y=0.22, size=190)
     add(type="emoji", t0=T.l0(6), t1=T.l1(6), code="1f4a1", x=0.5, y=0.15, size=190)
     add(type="card", t0=T.w(7, 5), t1=T.l1(7), text="هواء محبوس", anchor="air", dy=0, size=80, bg=(255, 255, 255))
-    add(type="emoji", t0=T.w(8, 4), t1=T.l1(8), code="1f4a8", x=0.2, y=0.22, size=150)
+    add(type="emoji", t0=T.w(8, 5), t1=T.l1(8), code="1f4a8", x=0.2, y=0.22, size=150)
     add(type="emoji", t0=T.w(10, 13), t1=T.l1(10) + 0.3, code="1f4a5", x=0.5, y=0.62, size=200)
     add(type="emoji", t0=T.w(11, 4), t1=T.l1(11), code="2705", x=0.82, y=0.15, size=150)
     add(type="card", t0=T.w(12, 3), t1=T.w(12, 7), text="نيويورك 1870", x=0.5, y=0.14, size=85, bg=(255, 214, 40))
     add(type="emoji", t0=T.w(12, 9), t1=T.l1(12) + 0.15, code="2753", anchor="odd", dy=-40, size=170, rot=10)
     add(type="emoji", t0=T.w(13, 4), t1=T.w(13, 5), code="1f44d", x=0.82, y=0.2, size=150)
     for i in range(3):
-        add(type="emoji", t0=T.w(13, 8) + 0.1 * i, t1=T.l1(13), code="1f4a2", anchor="w%d" % i, dy=-60, size=110)
+        add(type="emoji", t0=T.w(13, 7) + 0.1 * i, t1=T.l1(13), code="1f4a2", anchor="w%d" % i, dy=-60, size=110)
     add(type="card", t0=T.w(14, 3), t1=T.w(14, 7), text="ضغط عالٍ", x=0.5, y=0.13, size=85, bg=(255, 120, 90))
     add(type="card", t0=T.w(14, 7), t1=T.w(14, 13), text="صعود سريع", x=0.5, y=0.13, size=85, bg=(120, 200, 255))
-    add(type="scope", t0=T.w(15, 6), t1=T.w(15, 12), r=0.47, y=0.42)
-    add(type="card", t0=T.w(15, 13), t1=T.l1(15), text="إيميلي روبلينغ", anchor="em", dy=-230, size=80, bg=(225, 190, 255))
+    add(type="scope", t0=T.w(15, 6), t1=T.w(15, 11), r=0.47, y=0.42)
+    add(type="card", t0=T.w(15, 12), t1=T.l1(15), text="إيميلي روبلينغ", anchor="em", dy=-230, size=80, bg=(225, 190, 255))
     add(type="emoji", t0=T.w(16, 3), t1=T.l1(16), code="23f1", anchor="clk", size=170)
     add(type="emoji", t0=T.w(17, 6), t1=T.l1(17) + 0.6, code="2753", x=0.5, y=0.2, size=260, rot=8)
     return [o for o in O if o]
@@ -831,11 +836,11 @@ def sfx(T):
     """sound cues (sfx.py names) on top of the automatic whoosh at each cut."""
     S = [("splash", T.w(1, 1) + 0.3), ("rumble", T.w(1, 5))]
     S += [("clang", T.l0(2) + 0.25 + 0.18 * k) for k in range(8)]
-    S += [("pump", T.w(2, 9)), ("ding", T.w(3, 2)), ("thud", T.w(4, 7) + 0.3), ("thud", T.w(4, 10) + 0.3),
+    S += [("pump", T.w(2, 9)), ("ding", T.w(3, 2)), ("thud", T.w(4, 8) + 0.3), ("thud", T.w(4, 12) + 0.3),
           ("leak", T.l0(5)), ("boing", T.w(5, 5)), ("pop", T.l0(6) + 0.3), ("splash", T.w(7, 3) + 0.3),
-          ("bubble", T.w(7, 6)), ("air", T.w(8, 4)), ("dig", T.w(9, 4)), ("dig", T.w(9, 4) + 0.6),
+          ("bubble", T.w(7, 6)), ("air", T.w(8, 5)), ("dig", T.w(9, 4)), ("dig", T.w(9, 4) + 0.6),
           ("thud", T.w(10, 2)), ("thud", T.w(10, 3) + 0.2), ("thud", T.w(10, 4) + 0.1), ("thud", T.w(10, 5)),
           ("rumble", T.w(10, 6)), ("boom", T.w(10, 13) + 0.1), ("pour", T.w(11, 1)), ("ding", T.w(11, 4) + 0.6),
-          ("sting", T.w(12, 7)), ("groan", T.w(13, 8)), ("fizz", T.w(14, 10)), ("pop", T.w(14, 18)),
+          ("sting", T.w(12, 7)), ("groan", T.w(13, 7)), ("fizz", T.w(14, 10)), ("pop", T.w(14, 18)),
           ("fizz", T.w(14, 18) + 0.05), ("tick", T.l0(16)), ("ding", T.w(17, 1)), ("riser", T.w(17, 6))]
     return S

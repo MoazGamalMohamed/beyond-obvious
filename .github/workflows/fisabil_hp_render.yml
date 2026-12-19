@@ -1,0 +1,117 @@
+name: Fi Sabil - how/puzzle line render (parallel shards)
+
+# FS line 6 (standard Arabic how-it's-built + puzzle). Renders the episodes listed in
+# fisabil/howpuzzle/jobs/render.json in parallel frame shards, then joins + mixes each one.
+# The voice is made and checked locally first; its timeline.json + vo.wav are committed under jobs/<CODE>/.
+# Posts nothing; the finished MP4 is an artifact (hp-<CODE>).
+
+on:
+  push:
+    branches: ["claude/project-thread-vkde5p"]
+    paths: ["fisabil/howpuzzle/jobs/render.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fs-hp-render
+  cancel-in-progress: true
+
+env:
+  BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      codes: ${{ steps.p.outputs.codes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          job = json.load(open("fisabil/howpuzzle/jobs/render.json"))
+          sh, codes = [], []
+          for e in job["episodes"]:
+              tl = json.load(open(f"fisabil/howpuzzle/jobs/{e['code']}/timeline.json"))
+              n = int(math.ceil((tl["dur"] + 0.6) * 30))
+              k = e.get("shards", 6)
+              size = int(math.ceil(n / k))
+              for a in range(0, n, size):
+                  sh.append({"code": e["code"], "a": a, "b": min(a + size, n), "chunk": size})
+              codes.append({"code": e["code"], "chunk": size})
+          print("shards=" + json.dumps(sh))
+          print("codes=" + json.dumps(codes))
+          PY
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        s: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1-mesa-dri libraqm0 libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 > /dev/null
+          pip install -q numpy pillow scipy
+      - uses: actions/cache@v4
+        with:
+          path: /opt/blender
+          key: blender-4.2.23
+      - name: blender
+        run: |
+          if [ ! -x /opt/blender/blender ]; then
+            sudo mkdir -p /opt/blender && sudo chown "$USER" /opt/blender
+            curl -sL "$BLENDER_URL" | tar -xJ -C /opt/blender --strip-components=1
+          fi
+          /opt/blender/blender -v | head -1
+      - name: render frames ${{ matrix.s.a }}-${{ matrix.s.b }}
+        working-directory: fisabil/howpuzzle
+        run: |
+          W=$RUNNER_TEMP/w; mkdir -p $W
+          cp jobs/${{ matrix.s.code }}/timeline.json jobs/${{ matrix.s.code }}/vo.wav $W/
+          python3 render_ep.py episodes/FS-${{ matrix.s.code }}.json $W $W/x.mp4 --frames ${{ matrix.s.a }}:${{ matrix.s.b }} --chunk ${{ matrix.s.chunk }} --segs-only
+          mkdir -p $RUNNER_TEMP/out && cp $W/seg_*.mp4 $RUNNER_TEMP/out/ && cp $W/frames/shots.json $RUNNER_TEMP/out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.s.code }}-${{ matrix.s.a }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 3
+
+  join:
+    needs: [plan, shard]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        c: ${{ fromJSON(needs.plan.outputs.codes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy pillow scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-${{ matrix.c.code }}-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/w
+      - name: join + mix
+        working-directory: fisabil/howpuzzle
+        run: |
+          W=$RUNNER_TEMP/w; mkdir -p $W/frames; mv $W/shots.json $W/frames/
+          cp jobs/${{ matrix.c.code }}/timeline.json jobs/${{ matrix.c.code }}/vo.wav $W/
+          ls $W
+          python3 render_ep.py episodes/FS-${{ matrix.c.code }}.json $W $RUNNER_TEMP/FS-${{ matrix.c.code }}.mp4 --chunk ${{ matrix.c.chunk }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hp-${{ matrix.c.code }}
+          path: ${{ runner.temp }}/FS-${{ matrix.c.code }}.mp4
+          retention-days: 7

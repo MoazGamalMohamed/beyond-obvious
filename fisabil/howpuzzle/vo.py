@@ -38,7 +38,35 @@ async def say(text, voice, rate, mp3):
     return words
 
 
-def to_wav(mp3, wav, words, tempo=1.0):
+KASRA = ("\u0650", "\u064d")
+STOPS = ("...", "…", ".", "!", "؟", "?")
+
+
+def spoken(text):
+    """moaz Dec 19: a word after a preposition (any genitive) must be HEARD with its kasra, also at a stop.
+    The voice drops a final short vowel before a full stop, so (a) a stop right after a word that ends in kasra
+    becomes a comma (the voice keeps the vowel there), and (b) a line that ends in kasra gets a throw-away tail
+    word «وَ» that is voiced and then cut off exactly at its start. Returns (text_to_voice, has_tail)."""
+    toks = text.split()
+    for k, w in enumerate(toks):
+        for st in STOPS:
+            core = w[: -len(st)] if w.endswith(st) else None
+            if core and core.endswith(KASRA) and k < len(toks) - 1:
+                toks[k] = core + "،"
+                break
+    last = toks[-1]
+    core = last
+    for st in STOPS + ("،",):
+        if core.endswith(st):
+            core = core[: -len(st)]
+            break
+    if core.endswith(KASRA):
+        toks[-1] = core + "، وَ"
+        return " ".join(toks), True
+    return " ".join(toks), False
+
+
+def to_wav(mp3, wav, words, tempo=1.0, cut=None):
     """Decode, trim the voice's long lead/tail silence, shorten long inner pauses; word times follow the cuts.
     Cuts are placed only where the audio itself is silent (measured), never by the word clock, so no word end
     can be clipped."""
@@ -50,6 +78,12 @@ def to_wav(mp3, wav, words, tempo=1.0):
     for w in words:
         w["t0"] /= tempo; w["t1"] /= tempo
     x, _ = sf.read(wav, dtype="float32")
+    if cut is not None:                              # drop the tail word: cut where it starts, short fade
+        n = int(cut / tempo * SR)
+        x = x[:n].copy()
+        f = int(0.012 * SR)
+        x[-f:] *= np.linspace(1, 0, f)
+        sf.write(wav, x, SR, subtype="PCM_16")
     hop = SR // 200                                  # 5 ms
     nb = len(x) // hop
     rms = np.sqrt((x[:nb * hop].reshape(nb, hop) ** 2).mean(1) + 1e-12)
@@ -116,8 +150,13 @@ def main():
             if k and k["tts"] == ln["tts"] and k["rate"] == rate and k["tempo"] == tempo and os.path.exists(wav):
                 words, d = k["words"], k["d"]       # a take that already passed the listening check
             else:
-                words = asyncio.run(say(ln["tts"], voice, rate, mp3))
-                d = to_wav(mp3, wav, words, tempo)
+                text, tail = spoken(ln["tts"])
+                words = asyncio.run(say(text, voice, rate, mp3))
+                cut = None
+                if tail:
+                    cut = words[-1]["t0"] - 0.005          # the tail «وَ» starts here
+                    words = words[:-1]
+                d = to_wav(mp3, wav, words, tempo, cut)
                 json.dump({"tts": ln["tts"], "rate": rate, "tempo": tempo, "d": d, "words": words},
                           open(keep, "w", encoding="utf-8"), ensure_ascii=False)
             words = [dict(w) for w in words]

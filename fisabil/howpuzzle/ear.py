@@ -344,6 +344,8 @@ def main():
             for c, k, w, e, h in r:
                 if e == "b" and h == "d":
                     continue
+                if e == "-" and h.split()[:1] == ["n"] and set(h.split()) <= {"n", "a", "aa"}:
+                    continue                    # a fully spoken tanween (-an) where the pause form was written: correct
                 if c == "IN" and e.startswith("b ") is False and e == "b" and h in ("d", "t"):
                     continue
                 out.append((c, k, w, e, h))

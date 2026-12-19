@@ -25,7 +25,7 @@ def run(cmd):
 def main():
     a = sys.argv[1:]
     ep_json, work, out = a[:3]
-    opt = {a[i]: a[i + 1] for i in range(3, len(a) - 1) if a[i].startswith("--")}
+    opt = {a[i]: a[i + 1] for i in range(3, len(a) - 1) if a[i].startswith("--") and a[i] != "--segs-only"}
     E = json.load(open(ep_json, encoding="utf-8"))
     scenes = os.path.join(HERE, E["scenes"])
     music = os.path.join(HERE, "..", "music", E["music"])
@@ -56,6 +56,8 @@ def main():
         segs.append(seg)
         el = time.time() - t_start
         print(f"[ep] frames {b0}/{f1}  {el / 60:.1f} min", flush=True)
+    if "--segs-only" in a:                      # a GitHub shard: the final job joins the segments and mixes
+        return
     lst = os.path.join(work, "segs.txt")
     open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
     video = os.path.join(work, "video.mp4")

@@ -220,7 +220,7 @@ def ink_mask(rgb, alpha, depth):
         da = np.abs(np.diff(alpha, axis=ax))
         ed = np.clip((dd - 0.035) * 25, 0, 1) * (np.minimum(alpha[:-1] if ax == 0 else alpha[:, :-1],
                                                              alpha[1:] if ax == 0 else alpha[:, 1:]) > 0.5)
-        ec = np.clip((np.maximum(dl * 1.6, dc * 0.75) - 0.06) * 9, 0, 1)
+        ec = np.clip((np.maximum(dl * 1.6, dc * 0.75) - 0.14) * 9, 0, 1)   # only real colour boundaries, no texture specks
         ea = np.clip((da - 0.3) * 3, 0, 1)
         m = np.maximum(np.maximum(ed, ec), ea)
         if ax == 0:
