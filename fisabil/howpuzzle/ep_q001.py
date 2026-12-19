@@ -12,7 +12,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = None
 
-HIGHLIGHT = ["سبعة", "عشر", "مستحيلة", "النصف", "الثلث", "التسع", "نصفها", "وثلثها", "وتسعها", "ثمانية", "ونصف", "ذبح", "بيع", "كسر", "دقيقة",
+HIGHLIGHT = ["سبعة", "عشر", "مستحيلة", "النصف", "الثلث", "التسع", "والتسع", "نصفها", "وثلثها", "وتسعها", "ثمانية", "ونصف", "ذبح", "بيع", "كسر", "دقيقة",
              "ضحك", "تسعة", "ستة", "اثنان", "والسر", "الناقص", "أحد", "التعليقات", "تابعنا", "الحل", "جوابك"]
 
 P = lambda target, dist, yaw, pitch, lens=32: dict(target=target, dist=dist, yaw=yaw, pitch=pitch, lens=lens)
@@ -29,7 +29,7 @@ def look(base=None, **kw):
 
 DAY = look()
 SUNSET = look(bg="sunset", sun=(-0.7, 0.4, 0.12))
-DUSK = look(bg="dusk", sun=(-0.7, 0.5, 0.08), sat=0.95)
+DUSK = look(bg="dusk", sun=(-0.7, 0.5, 0.08), sat=1.2)
 
 
 # ============================ building blocks ============================
@@ -230,7 +230,7 @@ def shots(T):
         return a
     add(T.l0(1), b, make_son_shot(0), "son_big", DAY)
     add(T.w(1, 3), b, make_son_shot(1), "son_mid", DAY)
-    add(T.w(1, 5), b, make_son_shot(2), "son_small", DAY)
+    add(T.w(1, 6), b, make_son_shot(2), "son_small", DAY)
 
     # 7 half of 17 = 8.5: the herd splits, one poor camel in the middle
     def b(S):
@@ -429,7 +429,7 @@ def shots(T):
         S.c.walk(t, 0.9)
         S.sh.pose(t, arms=(0.3, 2.6), arms_fwd=(0, 0.3 * math.sin(t * 8)), brow=0.4)
         K.cam_path(u, P((0, 3, 3), 16, 160, 6, 30), P((0, 8, 3), 20, 170, 8, 30))
-    add(T.w(6, 10), b, a, "rides_off", DUSK)
+    add(T.w(6, 9), b, a, "rides_off", DUSK)
 
     # 18 HOW did he do it?  (camels stare at you)
     def b(S):
@@ -499,7 +499,7 @@ def shots(T):
         def a(S, u, lt, t):
             K.cam_path(u, cam_a, cam_b)
             idle(S, t)
-            ts = (T.w(10, 1), T.w(10, 4), T.w(10, 7))
+            ts = (T.w(10, 2), T.w(10, 5), T.w(10, 8))
             for i, c in enumerate(S.camels[:17]):
                 grp = 0 if i < 9 else (1 if i < 15 else 2)
                 c0 = ts[grp] + 0.05 * (i - (0, 9, 15)[grp])
@@ -508,8 +508,8 @@ def shots(T):
                     c.body.location.z += 0.4 * max(0, 1 - (t - c0) / 0.25)
         return a
     add(T.l0(10), b, make_share(0, P((0, 0, 0), 36, 0, 58, 30), P((0, -2, 0), 32, 4, 60, 30)), "share9", DAY)
-    add(T.w(10, 3), b, make_share(1, P((2, 2, 0), 30, 35, 38, 30), P((2, 2, 0), 27, 42, 36, 30)), "share6", DAY)
-    add(T.w(10, 6), b, make_share(2, P((5, 4, 1), 20, -30, 24, 30), P((5, 4, 1), 17, -22, 20, 30)), "share2", DAY)
+    add(T.w(10, 4), b, make_share(1, P((2, 2, 0), 30, 35, 38, 30), P((2, 2, 0), 27, 42, 36, 30)), "share6", DAY)
+    add(T.w(10, 7), b, make_share(2, P((5, 4, 1), 20, -30, 24, 30), P((5, 4, 1), 17, -22, 20, 30)), "share2", DAY)
 
     # 25 9 + 6 + 2 = 17 ... one camel is left over
     def b(S):
@@ -558,7 +558,7 @@ def shots(T):
         scroll(S, (0, -0.4, 1.25), 1.0)
     def a(S, u, lt, t):
         K.cam_path(u, P((0, -0.4, 3.2), 12, 0, 6, 28), P((0, -0.4, 3.2), 10.5, 0, 4, 28))
-    add(T.l0(12), b, a, "secret", look(bg="grad:5a2a1a:2a120a", clouds=False, vignette=0.35, sat=0.8))
+    add(T.l0(12), b, a, "secret", look(bg="grad:5a2a1a:2a120a", clouds=False, vignette=0.35, sat=1.05))
 
     # 28 the father never handed out the whole herd: an empty slot that the extra camel fills
     def b(S):
@@ -570,7 +570,7 @@ def shots(T):
         S.wc = camel("white", pos[17], white=True)
         S.ring = K.torus("slot_ring", (pos[17][0], pos[17][1], 0.05), 1.6, 0.12, "red")
         S.anchors["slot"] = (pos[17][0], pos[17][1], 2.0)
-        S.t_in = T.w(13, 7)
+        S.t_in = T.w(13, 6)
     def a(S, u, lt, t):
         K.cam_path(u, P((2, 2, 0), 30, -14, 50, 30), P((4, 3, 0), 25, -6, 46, 30))
         idle(S, t)
@@ -641,8 +641,8 @@ def overlays(T):
     add(type="emoji", t0=T.w(5, 9) + 0.1, t1=T.l1(5), code="23f1", x=0.8, y=0.24, size=140)
     for i in range(5):
         add(type="emoji", t0=T.l0(6) + 0.12 * i, t1=T.w(6, 2), code="1f602", anchor="p%d" % i, dy=-30, size=120)
-    add(type="emoji", t0=T.w(6, 2), t1=T.w(6, 10), code="23f1", x=0.82, y=0.14, size=150)
-    add(type="card", t0=T.w(6, 5), t1=T.w(6, 10), text="كل ابن أخذ حقه", x=0.45, y=0.14, size=85, bg=G)
+    add(type="emoji", t0=T.w(6, 2), t1=T.w(6, 9), code="23f1", x=0.82, y=0.14, size=150)
+    add(type="card", t0=T.w(6, 5), t1=T.w(6, 9), text="كل ابن أخذ حقه", x=0.45, y=0.14, size=85, bg=G)
     add(type="text", t0=T.l0(7), t1=T.w(7, 2), text="كيف فعلها؟", x=0.5, y=0.15, size=170, fill=Y, rot=-3)
     add(type="emoji", t0=T.w(7, 2), t1=T.w(7, 5), code="23f8", x=0.3, y=0.15, size=180)
     cd = (T.w(7, 5) - T.w(7, 2)) / 3
@@ -654,9 +654,9 @@ def overlays(T):
     add(type="emoji", t0=T.w(8, 4) + 0.1, t1=T.l1(8) + 0.1, code="1f514", x=0.75, y=0.14, size=140, rot=10)
     add(type="card", t0=T.l0(9), t1=T.w(9, 6), text="الحل", x=0.5, y=0.15, size=150, bg=R, rot=-8)
     add(type="text", t0=T.w(9, 7), t1=T.l1(9) + 0.15, text="17 + 1 = 18", x=0.5, y=0.15, size=150, fill=Y)
-    add(type="text", t0=T.w(10, 1), t1=T.w(10, 3), text="18 ÷ 2 = 9", x=0.5, y=0.14, size=140, fill=(120, 180, 255))
-    add(type="text", t0=T.w(10, 4), t1=T.w(10, 6), text="18 ÷ 3 = 6", x=0.5, y=0.14, size=140, fill=G)
-    add(type="text", t0=T.w(10, 7), t1=T.l1(10) + 0.15, text="18 ÷ 9 = 2", x=0.5, y=0.14, size=140, fill=R)
+    add(type="text", t0=T.w(10, 2), t1=T.w(10, 4), text="18 ÷ 2 = 9", x=0.5, y=0.14, size=140, fill=(120, 180, 255))
+    add(type="text", t0=T.w(10, 5), t1=T.w(10, 7), text="18 ÷ 3 = 6", x=0.5, y=0.14, size=140, fill=G)
+    add(type="text", t0=T.w(10, 8), t1=T.l1(10) + 0.15, text="18 ÷ 9 = 2", x=0.5, y=0.14, size=140, fill=R)
     add(type="text", t0=T.w(11, 1), t1=T.w(11, 6), text="9 + 6 + 2 = 17", x=0.5, y=0.14, size=135, fill=Y)
     add(type="emoji", t0=T.w(11, 6) + 0.1, t1=T.l1(11), code="2728", x=0.75, y=0.2, size=150)
     add(type="card", t0=T.w(11, 9), t1=T.l1(11) + 0.15, text="جمل الشيخ", x=0.4, y=0.14, size=95, bg=W_)
@@ -665,8 +665,8 @@ def overlays(T):
         gap_glow=T.w(12, 7), gap_col=(255, 214, 40))
     add(type="frac", t0=T.w(12, 8), t1=T.l1(12) + 0.15, num=17, den=18, x=0.82, y=0.47, size=130, bg=(255, 214, 40),
         fill=(25, 20, 30))
-    add(type="frac", t0=T.w(13, 9), t1=T.l1(13) + 0.15, num=1, den=18, anchor="slot", dy=-120, size=120, bg=R)
-    add(type="emoji", t0=T.w(13, 2), t1=T.w(13, 7), code="2753", anchor="slot", dy=-40, size=150, rot=8)
+    add(type="frac", t0=T.w(13, 8), t1=T.l1(13) + 0.15, num=1, den=18, anchor="slot", dy=-120, size=120, bg=R)
+    add(type="emoji", t0=T.w(13, 2), t1=T.w(13, 6), code="2753", anchor="slot", dy=-40, size=150, rot=8)
     add(type="text", t0=T.w(14, 2), t1=T.w(14, 5), text="11", x=0.5, y=0.15, size=260, fill=Y)
     add(type="frac", t0=T.w(14, 5), t1=T.w(14, 8), num=1, den=2, x=0.25, y=0.15, size=125, bg=(70, 130, 240))
     add(type="frac", t0=T.w(14, 6), t1=T.w(14, 8), num=1, den=4, x=0.5, y=0.15, size=125, bg=(70, 190, 90))
@@ -680,16 +680,16 @@ def overlays(T):
 def sfx(T):
     S = [("camel", 0.5), ("riser", T.w(0, 4) - 1.0, -4)]
     S += [("tick", T.w(0, 4) + 0.055 * i, -6) for i in range(17)]
-    S += [("ding", T.w(0, 6)), ("pop", T.w(1, 2)), ("pop", T.w(1, 4)), ("pop", T.w(1, 6)),
+    S += [("ding", T.w(0, 6)), ("pop", T.w(1, 2)), ("pop", T.w(1, 4)), ("pop", T.w(1, 5)),
           ("boing", T.w(2, 4)), ("camel", T.w(2, 7)), ("stamp", T.w(3, 2)), ("stamp", T.w(3, 4)), ("ding", T.w(3, 8)),
           ("coins", T.w(4, 1)), ("whoosh", T.w(4, 3) + 0.4, 2), ("whoosh", T.w(4, 3) + 1.2, 2), ("boing", T.w(4, 9)),
           ("camel", T.w(5, 1)), ("ding", T.w(5, 9)), ("laugh", T.l0(6)), ("laugh", T.l0(6) + 0.8, -3),
           ("tick", T.w(6, 2)), ("tick", T.w(6, 3)), ("sting", T.l0(7)), ("countdown", T.w(7, 2)),
           ("countdown", T.w(7, 2) + (T.w(7, 5) - T.w(7, 2)) / 3), ("countdown", T.w(7, 2) + 2 * (T.w(7, 5) - T.w(7, 2)) / 3),
           ("pop", T.w(7, 5)), ("ding", T.w(8, 4)), ("stamp", T.l0(9)), ("camel", T.w(9, 2)), ("ding", T.w(9, 8)),
-          ("pop", T.w(10, 1)), ("pop", T.w(10, 4)), ("pop", T.w(10, 7)), ("ding", T.w(11, 4)), ("boing", T.w(11, 9)),
-          ("pop", T.w(12, 4)), ("pop", T.w(12, 5)), ("pop", T.w(12, 6)), ("ding", T.w(12, 8)), ("pop", T.w(13, 7)),
-          ("ding", T.w(13, 7) + 0.1)]
+          ("pop", T.w(10, 2)), ("pop", T.w(10, 5)), ("pop", T.w(10, 8)), ("ding", T.w(11, 4)), ("boing", T.w(11, 9)),
+          ("pop", T.w(12, 4)), ("pop", T.w(12, 5)), ("pop", T.w(12, 6)), ("ding", T.w(12, 8)), ("pop", T.w(13, 6)),
+          ("ding", T.w(13, 6) + 0.1)]
     S += [("tick", T.w(14, 2) + 0.06 * i, -6) for i in range(11)]
     S += [("pop", T.w(14, 5)), ("pop", T.w(14, 6)), ("pop", T.w(14, 7)), ("riser", T.w(14, 8)), ("ding", T.w(14, 11))]
     return S

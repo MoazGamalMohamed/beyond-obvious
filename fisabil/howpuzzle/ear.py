@@ -172,6 +172,8 @@ def g2p_line(text):
             res.append((w, None))              # unvowelled (foreign name): not checked
             continue
         ph = g2p_word(w, first=(k == 0 or words[k - 1][1]), pause=pause)
+        if pause and len(ph) > 2 and ph[-1] == "h" and ph[-2] == "a":
+            ph = ph[:-1]                       # pausal ـَهْ: the final h is breath, often not voiced at all
         res.append((w, ph))
     # a long vowel is shortened before the article / hamzat wasl of the next word (fii l-bayt -> fi l-bayt)
     for k in range(len(res) - 1):
