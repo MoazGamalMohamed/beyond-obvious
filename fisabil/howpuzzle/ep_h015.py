@@ -155,7 +155,7 @@ def shots(T):
     def a14(S, u, lt, t):
         K.cam_path(u, P((0.3, -0.4, 0.4), 7, -20, 40, 28), P((0.3, -0.4, 0.4), 6, -6, 36, 28))
         S.ball.location = (1.0, -1.4, 0.4 + 0.3 * abs(math.sin(t * 3)))
-    add(T.w(14, 4), b14, a14, "teaser", DAY)
+    add(T.w(14, 3), b14, a14, "teaser", DAY)
     return L
 
 
@@ -167,18 +167,18 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.w(0, 3), text="قرابة 2000 سنة!", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="emoji", t0=T.w(0, 6), t1=T.l1(0) + 0.1, code="1f3db_fe0f", x=0.5, y=0.13, size=150)
-    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="البانثيون", anchor="dome", dy=-40, size=110, bg=Y_)
+    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="البانتيون", anchor="dome", dy=-40, size=110, bg=Y_)
     add(type="card", t0=T.w(1, 4), t1=T.l1(1) + 0.1, text="روما", x=0.5, y=0.25, size=100, bg=W_)
     add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="لا حديد فيها", x=0.5, y=0.13, size=105, bg=R)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="ما السر؟", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="الجير", anchor="lime", dy=-60, size=90, bg=W_)
-    add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="الرماد البركاني", anchor="ash", dy=-130, size=85, bg=(200, 200, 210))
+    add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="رماد البراكين", anchor="ash", dy=-130, size=85, bg=(200, 200, 210))
     add(type="emoji", t0=T.w(4, 4), t1=T.l1(4) + 0.1, code="1f30b", x=0.82, y=0.13, size=120)
     add(type="card", t0=T.w(4, 5), t1=T.l1(4) + 0.1, text="الحجارة", anchor="stones", dy=40, size=85, bg=W_)
     add(type="emoji", t0=T.w(5, 2), t1=T.l1(5) + 0.1, code="1f525", anchor="heat", size=140)
     add(type="emoji", t0=T.w(5, 6), t1=T.l1(5) + 0.1, code="1f4a7", x=0.3, y=0.13, size=120)
-    add(type="card", t0=T.w(6, 3), t1=T.l1(8) + 0.1, text="الحبيبات البيضاء", anchor="clast", dy=-60, size=85, bg=W_)
-    add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="من عيوب الخلط؟", x=0.5, y=0.13, size=100, bg=R)
+    add(type="card", t0=T.w(6, 3), t1=T.l1(8) + 0.1, text="قطع الجير", anchor="clast", dy=-60, size=85, bg=W_)
+    add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="من عيوب الصناعة؟", x=0.5, y=0.13, size=100, bg=R)
     add(type="emoji", t0=T.w(8, 2), t1=T.l1(8) + 0.1, code="1f52c", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="الشق", anchor="crack", dy=-50, size=100, bg=R)
     add(type="emoji", t0=T.w(9, 5), t1=T.l1(10) + 0.1, code="1f4a7", x=0.5, y=0.13, size=130)
@@ -186,9 +186,9 @@ def overlays(T):
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="ويسده", x=0.5, y=0.13, size=110, bg=G_)
     add(type="emoji", t0=T.w(12, 1), t1=T.l1(12) + 0.1, code="2705", x=0.5, y=0.13, size=140)
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="1f3d7", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="لغز الغد", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 3), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.6, text="غدا: كم ثمن الكرة؟", x=0.5, y=0.14, size=110, bg=W_)
     add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="2753", anchor="ball", dy=-50, size=110)
     return O
 

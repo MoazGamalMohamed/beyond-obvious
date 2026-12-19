@@ -155,16 +155,16 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="text", t0=0.0, t1=T.w(0, 2), text="هل يتشارك اثنان؟", x=0.5, y=0.12, size=115, fill=Y_)
-    add(type="card", t0=T.w(0, 2), t1=T.l1(0) + 0.1, text="30", anchor="center", dy=-30, size=150, bg=W_)
+    add(type="text", t0=0.0, t1=T.w(0, 3), text="هل يتشارك اثنان؟", x=0.5, y=0.12, size=115, fill=Y_)
+    add(type="card", t0=T.w(0, 3), t1=T.l1(0) + 0.1, text="30", anchor="center", dy=-30, size=150, bg=W_)
     add(type="emoji", t0=T.w(1, 4), t1=T.l1(1) + 0.3, code="1f382", anchor="k4", dy=-90, size=110)
     add(type="emoji", t0=T.w(1, 4), t1=T.l1(1) + 0.3, code="1f382", anchor="k19", dy=-90, size=110)
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="أكثر من 300 يوم", x=0.5, y=0.13, size=100, bg=W_)
-    add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="صغير", x=0.3, y=0.13, size=105, bg=B)
-    add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="كبير", x=0.7, y=0.13, size=105, bg=R)
+    add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="صغيرة", x=0.3, y=0.13, size=105, bg=B)
+    add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="كبيرة", x=0.7, y=0.13, size=105, bg=R)
     add(type="emoji", t0=T.w(4, 0), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
-    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="صغير", x=0.5, y=0.13, size=110, bg=B)
+    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="صغيرة", x=0.5, y=0.13, size=110, bg=B)
     add(type="emoji", t0=T.w(5, 4), t1=T.l1(5) + 0.1, code="274c", x=0.75, y=0.13, size=120)
     add(type="pie", t0=T.w(6, 1), t1=T.l1(6) + 0.1, x=0.5, y=0.3, r=170,
         parts=[(0.706, (120, 230, 120), T.w(6, 3)), (0.294, (90, 90, 110), T.w(6, 3) + 0.3)])
@@ -181,7 +181,7 @@ def overlays(T):
     add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.1, text="شبه مؤكد", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الخرسانة الرومانية", x=0.5, y=0.14, size=90, bg=W_)
+    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: جدران الرومان", x=0.5, y=0.14, size=90, bg=W_)
     return O
 
 
