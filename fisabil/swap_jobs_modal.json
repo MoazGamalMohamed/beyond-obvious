@@ -1,171 +1,94 @@
 {
- "_comment": "Dec 19 02:2xZ: GPU wave (kernels fix): A13 L4, A14 L0, P017 L2, P018 L8, عمق family (retry: USE_HUB_KERNELS=NO)",
- "shards": 15,
+ "_comment": "Dec 19 02:5xZ: GPU retries with more donors",
+ "shards": 8,
  "jobs": [
   {
    "code": "FS-A13",
    "base": "gpu_takes_local/FS-A13",
    "line": 4,
    "words": "النمل,مبيتعورش",
-   "k": 24,
-   "min_clean": 6,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 «مبيتعورش» shadda on و (A13 airs 17:00Z)"
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «مبيتعورش» shadda on و (airs 17:00Z): 8 clean donors"
   },
   {
    "code": "FS-A14",
    "base": "gpu_takes_local/FS-A14",
    "line": 0,
    "words": "واحد,حط",
-   "k": 24,
-   "min_clean": 4,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "A14 third voice at L0 start (Yasmin 0.89 > Mariam 0.77)"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017",
-   "line": 2,
-   "words": "تتنفس,فيه",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
    "strict_pace": false,
-   "why": "«فيه» kasra; line was already +19% pace before the swap, so no strict pace"
-  },
-  {
-   "code": "FS-P018",
-   "base": "gpu_takes_d16/FS-P018",
-   "line": 8,
-   "words": "امسك,فيها,لحد",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 «امسك» sukun on ك, «فيها» kasra; 2-word join failed -> wider"
+   "why": "A14 third voice at L0 start; line already +16% pace"
   },
   {
    "code": "FS-A15",
    "base": "gpu_takes_local/FS-A15",
    "line": 0,
-   "words": "لأعمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): A15 airs Dec 21"
+   "words": "لأعمق,حتة",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «عمق» family = ق; retry: wider span, 8 clean donors, pace judged against the take (already fast)"
   },
   {
    "code": "FS-A15",
    "base": "gpu_takes_local/FS-A15",
    "line": 2,
-   "words": "وعمقها",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
+   "words": "وعمقها,كام",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «عمق» family = ق; retry: wider span, 8 clean donors, pace judged against the take (already fast)"
   },
   {
    "code": "FS-A15",
    "base": "gpu_takes_local/FS-A15",
    "line": 3,
-   "words": "أعمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
+   "words": "أعمق,من",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «عمق» family = ق; retry: wider span, 8 clean donors, pace judged against the take (already fast)"
   },
   {
    "code": "FS-A25",
    "base": "gpu_takes_d16/FS-A25",
    "line": 3,
-   "words": "أعمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
-  },
-  {
-   "code": "FS-P033",
-   "base": "gpu_takes_d16/FS-P033",
-   "line": 7,
-   "words": "العمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
-  },
-  {
-   "code": "FS-P033",
-   "base": "gpu_takes_d16/FS-P033",
-   "line": 8,
-   "words": "العمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
-  },
-  {
-   "code": "FS-P083",
-   "base": "gpu_takes_d16/FS-P083",
-   "line": 5,
-   "words": "أعمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
+   "words": "أعمق,حفرة",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «عمق» family = ق; retry: wider span, 8 clean donors, pace judged against the take (already fast)"
   },
   {
    "code": "FS-T008",
    "base": "gpu_takes_d16/FS-T008",
    "line": 1,
-   "words": "عمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
-  },
-  {
-   "code": "FS-T008",
-   "base": "gpu_takes_d16/FS-T008",
-   "line": 3,
-   "words": "عمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
+   "words": "عمق,كبير",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «عمق» family = ق; retry: wider span, 8 clean donors, pace judged against the take (already fast)"
   },
   {
    "code": "FS-T012",
    "base": "gpu_takes_d16/FS-T012",
    "line": 3,
-   "words": "أعمق,وأعمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
-  },
-  {
-   "code": "FS-T032",
-   "base": "gpu_takes_d16/FS-T032",
-   "line": 3,
-   "words": "عمق",
-   "k": 24,
-   "min_clean": 3,
-   "tries": 12,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:30Z «عمق» family = ق (QSAY vowelled read + QREQ): "
+   "words": "أعمق,وأعمق,جوه",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «عمق» family = ق; retry: wider span, 8 clean donors, pace judged against the take (already fast)"
   }
  ]
 }
