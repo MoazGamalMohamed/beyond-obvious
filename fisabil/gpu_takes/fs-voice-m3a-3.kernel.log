@@ -1,0 +1,133 @@
+[{"stream_name":"stdout","time":115.465155401,"data":"+ nvidia-smi --query-gpu=name,memory.total --format=csv\n"}
+,{"stream_name":"stdout","time":115.497316999,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":115.49733985,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":115.497354551,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":115.503804344,"data":"+ (command -v pkg-config \u0026\u0026 pkg-config --exists cairo) || (apt-get update -qq \u0026\u0026 apt-get install -y -qq libcairo2-dev pkg-config)\n"}
+,{"stream_name":"stdout","time":115.505086717,"data":"/usr/bin/pkg-config\n"}
+,{"stream_name":"stdout","time":115.53903838,"data":"+ pip install -q voicetut-tts==0.1.1 'omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553' peft==0.22.0 faster-whisper==1.2.1 ctranslate2==4.9.2 transformers==5.26.0 accelerate==1.16.0 huggingface_hub==2.6.0 praat-parselmouth==0.4.7 pyloudnorm==0.2.0 librosa==0.11.0 soundfile==0.14.0 soxr==1.2.0 pycairo pydub tensorboardx webdataset\n"}
+,{"stream_name":"stderr","time":145.097829075,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":145.097860222,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":145.097865883,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":145.097869962,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":152.817421942,"data":"\rFetching 27 files:   0%|          | 0/27 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":168.751463846,"data":"\rFetching 27 files:  15%|█▍        | 4/27 [00:00\u003c00:00, 35.85it/s]\rFetching 27 files:  30%|██▉       | 8/27 [00:00\u003c00:01, 17.71it/s]\rFetching 27 files:  48%|████▊     | 13/27 [00:00\u003c00:00, 20.81it/s]\rFetching 27 files:  59%|█████▉    | 16/27 [00:02\u003c00:02,  4.02it/s]\rFetching 27 files:  67%|██████▋   | 18/27 [00:02\u003c00:01,  4.71it/s]\rFetching 27 files:  81%|████████▏ | 22/27 [00:03\u003c00:00,  7.10it/s]\rFetching 27 files:  93%|█████████▎| 25/27 [00:04\u003c00:00,  3.60it/s]\rFetching 27 files: 100%|██████████| 27/27 [00:15\u003c00:00,  1.44s/it]\rFetching 27 files: 100%|██████████| 27/27 [00:15\u003c00:00,  1.69it/s]\n"}
+,{"stream_name":"stdout","time":192.600912549,"data":" /usr/local/lib/python3.13/dist-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stdout","time":192.600948859,"data":"  m = re.match('([su]([0-9]{1,2})p?) \\(([0-9]{1,2}) bit\\)$', token)\n"}
+,{"stream_name":"stdout","time":192.600954748,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stdout","time":192.600959306,"data":"  m2 = re.match('([su]([0-9]{1,2})p?)( \\(default\\))?$', token)\n"}
+,{"stream_name":"stdout","time":192.600963621,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stdout","time":192.600968056,"data":"  elif re.match('(flt)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stdout","time":192.600991794,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stdout","time":192.601012075,"data":"  elif re.match('(dbl)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stdout","time":192.601017621,"data":"2026-12-19 00:07:17,496 INFO [merge_lora.py:86] Loading base model from /root/.cache/huggingface/hub/models--mohammedaly22--VoiceTut-TTS/snapshots/b36bdf4416864d84f47ca77ce3decf34f6ab16cc ...\n"}
+,{"stream_name":"stdout","time":192.601025265,"data":"\n"}
+,{"stream_name":"stdout","time":192.601027442,"data":"Loading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":192.601030206,"data":"Loading weights:  84%|████████▍ | 263/313 [00:00\u003c00:00, 2627.65it/s]\n"}
+,{"stream_name":"stdout","time":192.601037953,"data":"Loading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 2617.54it/s]\n"}
+,{"stream_name":"stdout","time":192.601040472,"data":"2026-12-19 00:07:18,314 INFO [lora.py:55] Loading LoRA adapter from /kaggle/temp_priv/voice_lora/r1\n"}
+,{"stream_name":"stdout","time":192.601042974,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":192.601045753,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":192.60104791,"data":"2026-12-19 00:07:21,976 INFO [merge_lora.py:92] Saving merged model to /kaggle/temp_m/r1 ...\n"}
+,{"stream_name":"stdout","time":192.601050195,"data":"\n"}
+,{"stream_name":"stdout","time":192.601052365,"data":"Writing model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":192.601054597,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.07it/s]\n"}
+,{"stream_name":"stdout","time":192.601057698,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.07it/s]\n"}
+,{"stream_name":"stdout","time":192.601075051,"data":"2026-12-19 00:07:24,265 INFO [merge_lora.py:119] Merged model saved to /kaggle/temp_m/r1\n"}
+,{"stream_name":"stdout","time":192.601079318,"data":"\n"}
+,{"stream_name":"stdout","time":205.221051885,"data":" 2026-12-19 00:07:35,267 INFO [merge_lora.py:86] Loading base model from /kaggle/temp_m/r1 ...\n"}
+,{"stream_name":"stdout","time":205.221085914,"data":"\n"}
+,{"stream_name":"stdout","time":205.221090432,"data":"Loading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":205.221095249,"data":"Loading weights:  81%|████████  | 254/313 [00:00\u003c00:00, 2534.81it/s]\n"}
+,{"stream_name":"stdout","time":205.221101528,"data":"Loading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 2528.75it/s]\n"}
+,{"stream_name":"stdout","time":205.221106742,"data":"2026-12-19 00:07:35,938 INFO [lora.py:55] Loading LoRA adapter from /kaggle/temp_priv/voice_lora/r2\n"}
+,{"stream_name":"stdout","time":205.221113148,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":205.221120099,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":205.221123962,"data":"2026-12-19 00:07:39,393 INFO [merge_lora.py:92] Saving merged model to /kaggle/temp_m/r2 ...\n"}
+,{"stream_name":"stdout","time":205.221127982,"data":"\n"}
+,{"stream_name":"stdout","time":205.221144058,"data":"Writing model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":205.221148324,"data":"Writing model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.00s/it]\n"}
+,{"stream_name":"stdout","time":205.221152599,"data":"Writing model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.00s/it]\n"}
+,{"stream_name":"stdout","time":205.221165616,"data":"2026-12-19 00:07:41,519 INFO [merge_lora.py:119] Merged model saved to /kaggle/temp_m/r2\n"}
+,{"stream_name":"stdout","time":205.221174583,"data":"\n"}
+,{"stream_name":"stdout","time":220.808348425,"data":" 2026-12-19 00:07:49,390 INFO [merge_lora.py:86] Loading base model from /kaggle/temp_m/r2 ...\n"}
+,{"stream_name":"stdout","time":220.808382065,"data":"\n"}
+,{"stream_name":"stdout","time":220.808386977,"data":"Loading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":220.808391607,"data":"Loading weights:  68%|██████▊   | 214/313 [00:01\u003c00:00, 162.04it/s]\n"}
+,{"stream_name":"stdout","time":220.808396294,"data":"Loading weights: 100%|██████████| 313/313 [00:01\u003c00:00, 233.95it/s]\n"}
+,{"stream_name":"stdout","time":220.808400039,"data":"2026-12-19 00:07:51,323 INFO [lora.py:55] Loading LoRA adapter from /kaggle/temp_priv/voice_lora/r3\n"}
+,{"stream_name":"stdout","time":220.808403695,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":220.808408067,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":220.808411277,"data":"2026-12-19 00:07:54,653 INFO [merge_lora.py:92] Saving merged model to /kaggle/temp_m/r3 ...\n"}
+,{"stream_name":"stdout","time":220.808414743,"data":"\n"}
+,{"stream_name":"stdout","time":220.808417811,"data":"Writing model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":220.808424202,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.03it/s]\n"}
+,{"stream_name":"stdout","time":220.808427844,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.03it/s]\n"}
+,{"stream_name":"stdout","time":220.808431337,"data":"2026-12-19 00:07:56,976 INFO [merge_lora.py:119] Merged model saved to /kaggle/temp_m/r3\n"}
+,{"stream_name":"stdout","time":220.808434759,"data":"\n"}
+,{"stream_name":"stdout","time":241.281109508,"data":" 2026-12-19 00:08:10,630 INFO [merge_lora.py:86] Loading base model from /kaggle/temp_m/r3 ...\n"}
+,{"stream_name":"stdout","time":241.281140948,"data":"\n"}
+,{"stream_name":"stdout","time":241.281147294,"data":"Loading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":241.281153294,"data":"Loading weights:  79%|███████▉  | 247/313 [00:00\u003c00:00, 2464.47it/s]\n"}
+,{"stream_name":"stdout","time":241.281159194,"data":"Loading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 2602.82it/s]\n"}
+,{"stream_name":"stdout","time":241.281164781,"data":"2026-12-19 00:08:11,323 INFO [lora.py:55] Loading LoRA adapter from /kaggle/temp_priv/voice_lora/r4\n"}
+,{"stream_name":"stdout","time":241.281170819,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":241.281187815,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":241.281191912,"data":"2026-12-19 00:08:14,691 INFO [merge_lora.py:92] Saving merged model to /kaggle/temp_m/r4 ...\n"}
+,{"stream_name":"stdout","time":241.28119584,"data":"\n"}
+,{"stream_name":"stdout","time":241.281199507,"data":"Writing model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":241.281203819,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.08it/s]\n"}
+,{"stream_name":"stdout","time":241.281208666,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.08it/s]\n"}
+,{"stream_name":"stdout","time":241.281213369,"data":"2026-12-19 00:08:17,361 INFO [merge_lora.py:119] Merged model saved to /kaggle/temp_m/r4\n"}
+,{"stream_name":"stdout","time":241.281217927,"data":"\n"}
+,{"stream_name":"stdout","time":264.086360106,"data":" 2026-12-19 00:08:34,188 INFO [merge_lora.py:86] Loading base model from /kaggle/temp_m/r4 ...\n"}
+,{"stream_name":"stdout","time":264.086386529,"data":"\n"}
+,{"stream_name":"stdout","time":264.086391348,"data":"Loading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":264.086395948,"data":"Loading weights:  78%|███████▊  | 243/313 [00:00\u003c00:00, 2428.41it/s]\n"}
+,{"stream_name":"stdout","time":264.086400485,"data":"Loading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 2444.42it/s]\n"}
+,{"stream_name":"stdout","time":264.086404411,"data":"2026-12-19 00:08:34,852 INFO [lora.py:55] Loading LoRA adapter from /kaggle/temp_priv/voice_lora/r5\n"}
+,{"stream_name":"stdout","time":264.086408708,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":264.086413265,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":264.086416392,"data":"2026-12-19 00:08:38,290 INFO [merge_lora.py:92] Saving merged model to /kaggle/temp_m/r5 ...\n"}
+,{"stream_name":"stdout","time":264.086420082,"data":"\n"}
+,{"stream_name":"stdout","time":264.08642339,"data":"Writing model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":264.08642723,"data":"Writing model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.01s/it]\n"}
+,{"stream_name":"stdout","time":264.086431305,"data":"Writing model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.01s/it]\n"}
+,{"stream_name":"stdout","time":264.086435348,"data":"2026-12-19 00:08:40,416 INFO [merge_lora.py:119] Merged model saved to /kaggle/temp_m/r5\n"}
+,{"stream_name":"stdout","time":264.08643927,"data":"\n"}
+,{"stream_name":"stdout","time":282.00777422,"data":" 2026-12-19 00:08:50,911 INFO [merge_lora.py:86] Loading base model from /root/.cache/huggingface/hub/models--mohammedaly22--VoiceTut-TTS/snapshots/b36bdf4416864d84f47ca77ce3decf34f6ab16cc ...\n"}
+,{"stream_name":"stdout","time":282.007814914,"data":"\n"}
+,{"stream_name":"stdout","time":282.007820493,"data":"Loading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":282.007825584,"data":"Loading weights:  76%|███████▌  | 237/313 [00:00\u003c00:00, 2357.75it/s]\n"}
+,{"stream_name":"stdout","time":282.007836044,"data":"Loading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 2385.28it/s]\n"}
+,{"stream_name":"stdout","time":282.007849991,"data":"2026-12-19 00:08:51,596 INFO [lora.py:55] Loading LoRA adapter from /kaggle/input/fisabil-voice-mariam/voice_lora/mariam_m3\n"}
+,{"stream_name":"stdout","time":282.007852856,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":282.007855514,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":282.007857672,"data":"2026-12-19 00:08:55,989 INFO [merge_lora.py:92] Saving merged model to /kaggle/temp_m/mergedM3 ...\n"}
+,{"stream_name":"stdout","time":282.007860094,"data":"\n"}
+,{"stream_name":"stdout","time":282.007862197,"data":"Writing model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":282.007864473,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.04it/s]\n"}
+,{"stream_name":"stdout","time":282.007866886,"data":"Writing model shards: 100%|██████████| 1/1 [00:00\u003c00:00,  1.04it/s]\n"}
+,{"stream_name":"stdout","time":282.007869298,"data":"2026-12-19 00:08:58,233 INFO [merge_lora.py:119] Merged model saved to /kaggle/temp_m/mergedM3\n"}
+,{"stream_name":"stdout","time":282.007871579,"data":"\n"}
+,{"stream_name":"stdout","time":3157.710635026,"data":"FS-A16 gpu 0 47.9 min [1, 4, 3, 2, 3, 6]\n"}
+,{"stream_name":"stdout","time":4816.803573337,"data":"FS-P021 gpu 1 75.6 min [0, 3, 0, 0, 1, 0, 2, 0, 1, 1, 3]\n"}
+,{"stream_name":"stdout","time":6946.22563665,"data":"FS-P023 gpu 0 63.1 min [0, 0, 0, 5, 4, 1, 0, 1, 3, 0, 3]\n"}
+,{"stream_name":"stdout","time":7726.545522517,"data":"FS-B23 gpu 1 48.5 min [0, 10, 0, 1, 4, 5]\n"}
+,{"stream_name":"stdout","time":10002.490185165,"data":"FS-A26 gpu 0 50.9 min [0, 3, 7, 10, 0, 3]\n"}
+,{"stream_name":"stdout","time":11401.08920086,"data":"FS-P031 gpu 1 61.2 min [0, 0, 2, 0, 1, 0, 2, 4, 1, 1, 3]\n"}
+,{"stream_name":"stdout","time":11411.666027585,"data":"FS-B31 gpu 0 23.5 min [4, 2, 4, 1, 3, 1]\n"}
+,{"stream_name":"stdout","time":13265.293102843,"data":"FS-A34 gpu 1 31.1 min [1, 1, 4, 2, 2, 4]\n"}
+,{"stream_name":"stdout","time":15208.058346964,"data":"FS-B40 gpu 1 32.4 min [4, 2, 4, 1, 1, 3]\n"}
+,{"stream_name":"stdout","time":17269.664125181,"data":"FS-B44 gpu 1 34.4 min [3, 2, 4, 0, 6, 1]\n"}
+,{"stream_name":"stdout","time":18785.31608492,"data":"FS-P039 gpu 0 122.9 min [2, 1, 0, 0, 3, 2, 4, 0, 3, 0, 3]\n"}
+,{"stream_name":"stdout","time":20555.56793868,"data":"FS-B49 gpu 1 54.8 min [4, 2, 2, 3, 3, 2]\n"}
+,{"stream_name":"stdout","time":21781.225141626,"data":"FS-U04 gpu 1 20.4 min [1, 3]\n"}
+,{"stream_name":"stdout","time":22387.396777162,"data":"FS-B53 gpu 0 60.0 min [1, 7, 0, 4, 0, 2]\n"}
+,{"stream_name":"stdout","time":22388.213848382,"data":"DONE {\"FS-A16\": true, \"FS-P021\": true, \"FS-P023\": true, \"FS-B23\": true, \"FS-A26\": true, \"FS-P031\": true, \"FS-B31\": true, \"FS-A34\": true, \"FS-B40\": true, \"FS-B44\": true, \"FS-P039\": true, \"FS-B49\": true, \"FS-U04\": true, \"FS-B53\": true}\n"}
+,{"stream_name":"stderr","time":22390.757907749,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":22390.757941642,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":22390.998357136,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":22390.998385244,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22391.819283063,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22392.724722795,"data":"[NbConvertApp] Writing 316560 bytes to __results__.html\n"}
+]
