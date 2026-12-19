@@ -99,32 +99,39 @@ def hay(name, loc=(0, 0, 0), s=1.0, parent=None):
         parts.append(K.sphere(name + "_tip%d" % k, (0.3 * math.cos(a), 0.3 * math.sin(a), 1.15), 0.25, "grass",
                               parent=root, scale=(1, 1, 1.4)))
     K.torus(name + "_band", (0, 0, 0.55), 0.39, 0.06, "red", parent=root)
-    root.parts = parts
     return root
+
+
+class Boat:
+    def __init__(self, root, oar):
+        self.root, self.oar = root, oar
 
 
 def boat(name, loc=(0, 0, 0), rot=0.0, s=1.0):
-    """little wooden rowing boat facing -y, floor at z = 0.35 (local)."""
+    """little wooden rowing boat facing -y, floor at z = 0.35 (local). Returns Boat(root, oar)."""
     root = K.empty(name, loc, rot=(0, 0, rot), scale=s)
-    pts = [(-1.0, -2.6), (1.0, -2.6), (1.25, -1.2), (1.25, 1.6), (0.9, 2.5), (-0.9, 2.5), (-1.25, 1.6), (-1.25, -1.2)]
-    pts = [(x, y) for x, y in pts]
-    hull = K.poly_prism(name + "_hull", pts, 0.8, "wood", loc=(0, 0, 0.0), parent=root)
+    hull = K.box(name + "_hull", (0, 0, 0.4), (2.6, 5.2, 0.8), "wood", parent=root, bevel=0.25)
+    cut = K.box(name + "_cut", (0, 0, 0.9), (2.2, 4.8, 1.0), "wood", parent=root)
+    cut.hide_render = True
+    md = hull.modifiers.new("in", "BOOLEAN")
+    md.operation = "DIFFERENCE"
+    md.solver = "FAST"
+    md.object = cut
     K.box(name + "_floor", (0, 0, 0.42), (2.0, 4.4, 0.06), "wood_d", parent=root)
     K.box(name + "_rim", (0, 0, 0.82), (2.6, 0.12, 0.08), "red", parent=root)
     K.box(name + "_seat", (0, 1.2, 0.7), (2.3, 0.5, 0.08), "wood_d", parent=root)
-    root.oar = K.empty(name + "_oarp", (1.25, 0.6, 0.85), root)
-    K.cyl_between(name + "_oar", (0, 0, 0), (1.6, -0.2, -0.9), 0.05, "wood_d", parent=root.oar)
-    K.box(name + "_blade", (1.7, -0.22, -1.0), (0.12, 0.5, 0.35), "wood_d", parent=root.oar)
-    root.hull = hull
-    return root
+    oar = K.empty(name + "_oarp", (1.25, 0.6, 0.85), root)
+    K.cyl_between(name + "_oar", (0, 0, 0), (1.6, -0.2, -0.9), 0.05, "wood_d", parent=oar)
+    K.box(name + "_blade", (1.7, -0.22, -1.0), (0.12, 0.5, 0.35), "wood_d", parent=oar)
+    return Boat(root, oar)
 
 
 def row(b, t, k=1.0):
     b.oar.rotation_euler = (0, 0, 0.45 * math.sin(t * 6) * k)
-    b.rotation_euler.x = 0.02 * math.sin(t * 2.3)
+    b.root.rotation_euler.x = 0.02 * math.sin(t * 2.3)
 
 
-def river_scene(S, bank=8.0, width=4.6, trees=True, seed=2, flowers=True):
+def river_scene(S, bank=8.0, width=4.6, trees=True, seed=2, flowers=False):
     """river along x; near bank y < -width, far bank y > width; water surface z = 0, banks top z = 0.35."""
     rnd = random.Random(seed)
     K.box("bank_n", (0, -bank - width - 4, -0.5 + 0.35), (200, 2 * bank + 8, 1.0), "grass")
@@ -137,9 +144,7 @@ def river_scene(S, bank=8.0, width=4.6, trees=True, seed=2, flowers=True):
         for i in range(16):
             sd = 1 if i % 2 else -1
             x = rnd.uniform(-40, 40)
-            y = sd * rnd.uniform(width + 6, width + 26)
-            if abs(x) < 7 and sd < 0:
-                continue
+            y = sd * rnd.uniform(width + 6, width + 26) if sd > 0 else -rnd.uniform(width + 16, width + 34)
             tree("tr%d" % i, (x, y, 0.35), h=rnd.uniform(2.5, 4.2), seed=i)
     if flowers:
         for i in range(26):
