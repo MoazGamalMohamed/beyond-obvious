@@ -44,7 +44,10 @@ def check(code):
     from fisabil_eps import EPS, MODS
     import fisabil_masri as MS, fisabil_tts as FT
     ep, mod = EPS[code], MODS[code]
-    probs = [f"{f}: {p}" for f in ("title", "hook") for p in MS.lint(ep[f])]
+    import fs_rules                                       # the FS rule book (FS_RULES.md) is binding on every path
+    fs_rules.assert_binding()
+    probs = fs_rules.check_script(code, [t for _, t, _o in ep["lines"]])  # banned words etc. (FS_RULES.md §3, §8)
+    probs += [f"{f}: {p}" for f in ("title", "hook") for p in MS.lint(ep[f])]
     for i, (_, t, o) in enumerate(ep["lines"]):
         probs += [f"line {i}: {p}" for p in MS.lint(t) + MS.lint(o.get("cap", ""))]
         probs += [f"line {i}: no verified Egyptian entry for '{w}'" for w in FT.missing_words(t)]
@@ -330,6 +333,7 @@ def make(code, what="all", takes=None):
 
 
 if __name__ == "__main__":
+    import fs_rules; fs_rules.assert_binding()            # refuse to run any FS step without the rule book
     codes = sys.argv[1].split(",")
     what = sys.argv[2] if len(sys.argv) > 2 else "all"
     for c in codes:
