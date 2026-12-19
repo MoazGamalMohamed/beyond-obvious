@@ -338,7 +338,20 @@ def whole_line(base, code, L, K):
                 print("near-miss", stem, "score", c["score"], "ear", c.get("ear_bad"), "heavy", c.get("heavy_bad"),
                       "heard", json.dumps(c.get("heard"), ensure_ascii=False))
         raise SystemExit(3)
-    pick = min(ok, key=lambda c: (round(pace(c), 2) > 0.10, c["score"], pace(c)))
+    # moaz Dec 19 19:01Z (A14 L5, a third voice the lock passed): Mariam sounded more like a stock female voice (Sarah
+    # 0.94) than herself (0.87). Prefer takes in which her own print beats every other locked voice in every window.
+    def vmargin(c):
+        try:
+            from fisabil_eps import EPS, VOICE
+            import eg_voicelock as VL
+            rows = VL.measure(c["path"], VOICE[EPS[code]["lines"][L][0]])
+            return min(min(o - x, o - s) for _t, o, x, _a, s, _b in rows) if rows else 0.0
+        except Exception as e:
+            print("voice margin n/a:", e); return 0.0
+    vm = {id(c): vmargin(c) for c in ok}
+    print("whole-line voice margins:", sorted(round(v, 3) for v in vm.values()))
+    pick = min(ok, key=lambda c: (vm[id(c)] < 0.0, round(pace(c), 2) > 0.10, c["score"], -vm[id(c)], pace(c)))
+    print(f"picked voice margin {vm[id(pick)]:+.3f}")
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         if os.path.exists(os.path.join(base, f"L{L:02d}.{ext}")):
