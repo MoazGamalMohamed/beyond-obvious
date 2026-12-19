@@ -150,7 +150,7 @@ def shots(T):
         K.box("grass", (0, 0, -0.3), (40, 40, 0.6), "grass")
         S.bat = K.empty("bat", (0, 0, 0.5), rot=(0, 0, 0.5))
         K.cyl("batb", (0, 0, 0), 0.32, 3.2, "wood", parent=S.bat, rot=(0, math.pi / 2, 0), r2=0.12)
-        S.ball = K.sphere("ball", (1.0, -1.4, 0.4), 0.4, "white", seg=20, rings=12)
+        S.ball = K.sphere("ball", (1.0, -1.4, 0.4), 0.4, "red", seg=20, rings=12)
         S.anchors.update(ball=(1.0, -1.4, 1.4), bat=(-0.6, 0, 1.4))
     def a14(S, u, lt, t):
         K.cam_path(u, P((0.3, -0.4, 0.4), 7, -20, 40, 28), P((0.3, -0.4, 0.4), 6, -6, 36, 28))

@@ -98,7 +98,7 @@ def world(S, crowd=True):
 def cab_state(T, t):
     """(platform height, rope cut height or None, spring flat 0..1, brake fitted)."""
     if t < T.l0(1):                                    # hook: the rope snaps, the car starts to drop
-        ts = T.w(0, 4)
+        ts = T.w(0, 3)
         return fall(t - ts, HIGH, 0.12), (HIGH + TOPZ + 1.0 if t >= ts else None), 0.0, False
     if t < T.l0(2):
         return HIGH, None, 0.0, False
@@ -144,7 +144,7 @@ def apply(S, T, t):
         K.hide(S.rope_hi, False)
     K.hide(S.otis.root, t < T.l0(3))
     K.hide(S.rider.root, t >= T.l0(3))
-    S.rider.pose(t, brow=0.9 if t > T.w(0, 3) else -0.4, mouth=0.8 if t > T.w(0, 3) else 0.2, look=(0, 0.6))
+    S.rider.pose(t, brow=0.9 if t > T.w(0, 2) else -0.4, mouth=0.8 if t > T.w(0, 2) else 0.2, look=(0, 0.6))
     S.otis.pose(t, arms=(1.3, 0.25) if T.l0(5) <= t < T.l0(7) else (0.25, 0.25), talk=0.5 if T.l0(5) <= t < T.l1(5) else 0.0,
                 mouth=0.3, brow=0.4 if t >= T.l0(6) else 0.0)
     for k, b in enumerate(S.crowd):
@@ -240,9 +240,9 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="text", t0=0.0, t1=T.w(0, 4), text="لو انقطع الحبل؟", x=0.5, y=0.12, size=115, fill=Y_)
-    add(type="emoji", t0=T.w(0, 4), t1=T.l1(0) + 0.1, code="2702_fe0f", anchor="top", dy=60, size=130)
-    add(type="emoji", t0=T.w(0, 4) + 0.2, t1=T.l1(0) + 0.1, code="1f631", x=0.5, y=0.14, size=150)
+    add(type="text", t0=0.0, t1=T.w(0, 3), text="إذا انقطع الحبل؟", x=0.5, y=0.12, size=115, fill=Y_)
+    add(type="emoji", t0=T.w(0, 3), t1=T.l1(0) + 0.1, code="2702_fe0f", anchor="top", dy=60, size=130)
+    add(type="emoji", t0=T.w(0, 3) + 0.2, t1=T.l1(0) + 0.1, code="1f631", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(1, 0), t1=T.l1(1) + 0.1, text="قديما", x=0.5, y=0.13, size=110, bg=W_)
     add(type="emoji", t0=T.w(1, 3), t1=T.l1(1) + 0.1, code="1f631", anchor="crowd", dy=-120, size=120)
     add(type="emoji", t0=T.w(2, 6), t1=T.l1(2) + 0.1, code="1f4a5", anchor="cab", dy=-30, size=170)
@@ -269,7 +269,7 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("whoosh", 0.1), ("clang", T.w(0, 4), -4), ("riser", T.w(0, 4) + 0.1, -10), ("groan", T.w(1, 3), -6),
+    return [("whoosh", 0.1), ("clang", T.w(0, 3), -4), ("riser", T.w(0, 3) + 0.1, -10), ("groan", T.w(1, 3), -6),
             ("clang", T.w(2, 2), -4), ("boom", T.w(2, 6), -2), ("ding", T.w(3, 7)), ("pump", T.w(4, 2), -8),
             ("countdown", T.l0(5), -8), ("clang", T.l0(6) - 0.1, -2), ("thud", T.l0(6) + 0.3), ("laugh", T.w(6, 3), -10),
             ("sting", T.l0(7)), ("boing", T.w(8, 4)), ("tick", T.w(9, 5)), ("clang", T.w(10, 3), -4),
