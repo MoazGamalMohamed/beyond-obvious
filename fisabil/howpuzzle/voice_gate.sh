@@ -3,6 +3,8 @@
 # keep every take that passed; stops when the whole episode is clean (exit 0) or after N tries (exit 1)
 set -u
 EP=$1; W=$2; N=${3:-8}
+HERE=$(cd "$(dirname "$0")" && pwd)
+python3 -c "import sys; sys.path.insert(0, \"$HERE/..\"); import fs_rules; fs_rules.assert_binding(); assert fs_rules.LANGUAGE_BY_PREFIX[\"H\"] == \"msa\"" || exit 4
 HERE=$(dirname "$0")
 python3 "$HERE/script_lint.py" "$EP" || exit 3      # known errors (RULES.md) never reach the voice
 python3 "$HERE/vo.py" "$EP" "$W" --reuse > /dev/null || exit 2

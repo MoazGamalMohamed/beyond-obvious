@@ -23,6 +23,9 @@ def run(cmd):
 
 
 def main():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import fs_rules
+    fs_rules.assert_binding()   # FS_RULES.md is binding on every FS path
     a = sys.argv[1:]
     ep_json, work, out = a[:3]
     opt = {a[i]: a[i + 1] for i in range(3, len(a) - 1) if a[i].startswith("--") and a[i] != "--segs-only"}
