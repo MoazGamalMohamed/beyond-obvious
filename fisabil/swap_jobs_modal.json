@@ -1,17 +1,17 @@
 {
- "_comment": "Dec 19 02:1xZ: A14 L0 third voice (Modal GPU)",
+ "_comment": "Dec 19 02:2xZ: A13 L4 retry (airs 17:00Z) on Modal GPU",
  "shards": 1,
  "jobs": [
   {
-   "code": "FS-A14",
-   "base": "gpu_takes_local/FS-A14",
-   "line": 0,
-   "words": "واحد,حط",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 10,
+   "code": "FS-A13",
+   "base": "gpu_takes_local/FS-A13",
+   "line": 4,
+   "words": "النمل,مبيتعورش",
+   "k": 24,
+   "min_clean": 6,
+   "tries": 14,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z «3 voices» in A14: voice lock on L0's first 0.25 s = Mariam 0.77 < stock Yasmin 0.89 (third voice); L3 already re-voiced"
+   "why": "moaz Dec 19 01:06Z «مبيتعورش» shadda on و; 1-word join failed twice on listener noise -> wider span + more clean donors (GPU)"
   }
  ]
 }
