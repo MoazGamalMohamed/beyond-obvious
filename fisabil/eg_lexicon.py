@@ -49,6 +49,7 @@ LEX = {
     "صحي":    ("صِحِي", "woke up (ṣiḥi), A09 reword", "author"),
     "لفت":    ("لَفِّت", "went around (not laffaat)", "moaz"),
     "لفّت":   ("لَفِّت", "went around (not laffaat)", "moaz"),
+    "منزلش": ("مَنْزِلْش", "joined negation (moaz Dec 19)", "moaz"), "مجاش": ("مَجَاش", "", "moaz"),
     "مستقيم": ("مُسْتَقِيم", "straight (keep ق)", "moaz"), "مستقيمة": ("مُسْتَقِيمَة", "straight f. (keep ق, moaz Dec 19)", "moaz"), "المستقيم": ("المُسْتَقِيم", "keep ق", "moaz"), "مستقيمين": ("مُسْتَقِيمِين", "keep ق", "moaz"),
     "عميق":   ("عَمِيق", "deep (keep ق)", "moaz"),
     "وجت":    ("وِجَت", "and came (f.); masri wi- (analyzer MSA wa-)", "author"),

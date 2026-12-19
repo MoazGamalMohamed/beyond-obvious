@@ -450,3 +450,8 @@ When the check rejects a word, real native speakers saying the same word are run
 | يتكسرش | moaz reads it yitkisirsh (Dec 12 recording), not the corpus yitkassarsh |
 | يسرع | yisarraʕ |
 | يقدم | yiʔdam |
+| منزلش | مَنْزِلْش | "did not come down": write the negation joined («منزلش», «مجاش», «مقالش»), never «ما نزلش» (moaz Dec 19 T004) |
+| بيزق | بِيْزُقّ | stress on ز, ق doubled and audible (moaz Dec 19 A13) |
+| مستقيمة | مُسْتَقِيمَة | keep ق (whole مستقيم family) (moaz Dec 19 P016) |
+| الأسانسير | الأَصَانْصِير | close to ص (moaz Dec 19 P017) |
+| الموت / موت | المُوت | damma ō, never «mawt» (moaz Dec 19 T005) |
