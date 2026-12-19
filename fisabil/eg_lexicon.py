@@ -1231,3 +1231,8 @@ BANNED = {"شردقت": "moaz, Dec 12: choking is «شرقت», no د", "اتش�
 SHORT_NUM = {"تلات": "تلاتة", "اربع": "أربعة", "أربع": "أربعة", "خمس": "خمسة", "ست": "ستة", "سبع": "سبعة",
              "تمن": "تمانية", "تسع": "تسعة", "عشر": "عشرة"}
 BIG_NUM = {"مليار", "مليون", "مليارات", "ملايين"}
+
+# moaz Dec 19 (A13 / T005 notes; live copies stay, rules hold for everything unpublished)
+LEX.update({"بيزق": ("بِيْزُقّ", "stress on ز, doubled ق audible (moaz Dec 19 A13)", "moaz"),
+            "الموت": ("المُوت", "damma ō, never mawt (moaz Dec 19 T005)", "moaz"),
+            "موت": ("مُوت", "damma ō, never mawt (moaz Dec 19 T005)", "moaz")})

@@ -124,7 +124,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-10 | F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held | comma for …; «وأول رائد فضاء صيني… ملقاش السور.» | `films/FS_F03 (c5, c6)` |
 | 2026-12-12 | moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image) | FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every word; the listeners run on the GPU and the CPU hears each kept take again | `fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py` |
 
-## moaz's own corrections (99 words, never overridden)
+## moaz's own corrections (109 words, never overridden)
 
 | Word | Say it | Note |
 |---|---|---|
@@ -132,11 +132,15 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | أربعمية | رُبْعُمِيَّة |  |
 | إزاي | ازَّاي |  |
 | إِللِّي | إِللِّي | illi after كل, glottal onset: kull | illi, never kul-lilli (moaz Dec17 15:41Z) |
+| الأسانسير | الأَصَانْصِير | close to ص (moaz Dec 19) |
+| الأسانسيرات | الأَصَانْصِيرَات | close to ص (moaz Dec 19) |
 | الباليه | البَالِيه |  |
 | الساقعة | السَّاقْعَة | ق = hamza |
 | العضم | العَضْم |  |
 | الكوتش | الكَوِتْش | tyre: moaz Dec 12, he says kawitsh with a SHORT a (his Dec 12 recording), never kaawitsh / kuutsh |
 | المركب | المَرْكِب | kasra on ك |
+| المستقيم | المُسْتَقِيم | keep ق |
+| الموت | المُوت | damma ō, never mawt (moaz Dec 19 T005) |
 | النَّفَس | النَّفَس | the breath |
 | انقاذها | اِنْقَازْهَا |  |
 | انقذوها | أَنْقَزُوهَا |  |
@@ -148,6 +152,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | بيحمر | بِيِحْمَرّ |  |
 | بيخبط | بِيِخْبَط |  |
 | بيخلص | بِيِخْلَص | moaz Dec 16 20:39Z: no shadda on ل, fatha |
+| بيزق | بِيْزُقّ | stress on ز, doubled ق audible (moaz Dec 19 A13) |
 | بينقذ | بِيِنْقِز |  |
 | بينقذني | بِيِنْقِزْنِي |  |
 | بيوصّل | بِيْوَصَّل |  |
@@ -195,13 +200,17 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | مبيتعورش | مَبْيِتْعَوَّرْش |  |
 | متر | مِتْر | sukun on ت |
 | متفوتش | مَتْفَوِّتْش | shadda on و |
+| مجاش | مَجَاش |  |
 | مخضوضة | مَخْضُوضَة |  |
 | مد | مَدّ | moaz Dec 16 20:02Z: fatha on م |
 | مركب | مَرْكِب | kasra on ك |
 | مستعمل | مُسْتَعْمَل | used / second-hand (damma) |
 | مستقيم | مُسْتَقِيم | straight (keep ق) |
+| مستقيمة | مُسْتَقِيمَة | straight f. (keep ق, moaz Dec 19) |
+| مستقيمين | مُسْتَقِيمِين | keep ق |
 | مسكتها | مِسْكِتْهَا | moaz Dec 16 22:43Z: T002 L7 «مسكتها» replaces «مسكت فيها» |
 | منزلش | مَنْزِلْش |  |
+| موت | مُوت | damma ō, never mawt (moaz Dec 19 T005) |
 | نشف | نَشِّف | kasra on shin (moaz Dec 14) |
 | نيجيريا | نَايْجِيرْيَا | moaz Dec 16 20:39Z: English-style, nai-, ج = G |
 | نَفَس | نَفَس | breath |
@@ -213,6 +222,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | وأربعمية | وِرُبْعُمِيَّة |  |
 | وأصحاب | وِأَصْحَاب |  |
 | واحدة | وَاحْدَة |  |
+| والأسانسير | وِالأَصَانْصِير | close to ص (moaz Dec 19) |
 | والعضم | وِالعَضْم |  |
 | وتلاتاشر | وِتَلَاتَاشَر | moaz Dec 16 18:47Z spelling |
 | وتم | وِتَمّ |  |
@@ -450,8 +460,3 @@ When the check rejects a word, real native speakers saying the same word are run
 | يتكسرش | moaz reads it yitkisirsh (Dec 12 recording), not the corpus yitkassarsh |
 | يسرع | yisarraʕ |
 | يقدم | yiʔdam |
-| منزلش | مَنْزِلْش | "did not come down": write the negation joined («منزلش», «مجاش», «مقالش»), never «ما نزلش» (moaz Dec 19 T004) |
-| بيزق | بِيْزُقّ | stress on ز, ق doubled and audible (moaz Dec 19 A13) |
-| مستقيمة | مُسْتَقِيمَة | keep ق (whole مستقيم family) (moaz Dec 19 P016) |
-| الأسانسير | الأَصَانْصِير | close to ص (moaz Dec 19 P017) |
-| الموت / موت | المُوت | damma ō, never «mawt» (moaz Dec 19 T005) |
