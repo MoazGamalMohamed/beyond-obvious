@@ -1,0 +1,104 @@
+name: Fi Sabil - whole episodes on Modal GPU
+# moaz Dec 19 01:57Z ("ALL ARABIC WORK TILL THE END OF MARCH READY AS SOON AS POSSIBLE", Modal cap $29): every unvoiced
+# episode on its own Modal T4 (same fs_gate_batch voicer + gate as fisabil_cpu_voice.yml). Push fisabil/modal_voice.json
+# {"codes": [...]} -> takes committed to gpu_takes_d16/<CODE>/ (only finished = FIXED), unfinished to gpu_takes_part/.
+concurrency: {group: fs-modal-voice2, cancel-in-progress: false}
+on:
+  push:
+    branches: [claude/project-thread-xrdc6n]
+    paths: [fisabil/modal_voice.json]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /modal_assets/
+            /fisabil/
+            !/fisabil/out/
+            !/fisabil/vo/
+            !/fisabil/videos/
+            !/fisabil/docs/
+            !/fisabil/assets/
+            !/fisabil/music/
+            !/fisabil/films/
+            !/fisabil/gpu_takes/
+            !/fisabil/gpu_takes_d16/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Modal + Kaggle clients
+        run: pip install -q modal kaggle six
+      - name: Modal token + private voice files in the private Modal volume (from moaz's private Kaggle datasets)
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          id="$(printf %s "$MODAL_TOKEN_ID" | tr -d '[:space:]')"; sec="$(printf %s "$MODAL_TOKEN_SECRET" | tr -d '[:space:]')"
+          case "$sec" in -*) sec="as$sec";; esac
+          echo "MODAL_TOKEN_ID=$id" >> $GITHUB_ENV; echo "MODAL_TOKEN_SECRET=$sec" >> $GITHUB_ENV
+          export MODAL_TOKEN_ID="$id" MODAL_TOKEN_SECRET="$sec"
+          modal volume create fs-voice-private 2>/dev/null || true
+          have="$(modal volume ls fs-voice-private / 2>/dev/null || true)"
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          for pair in fisabil-voice-private:fs_private.tar fisabil-voice-mariam:fs_mariam.tar; do
+            ds=${pair%%:*}; t=${pair##*:}
+            if printf %s "$have" | grep -q "$t"; then echo "volume already has $t"; continue; fi
+            rm -rf /tmp/pd && mkdir -p /tmp/pd && cd /tmp/pd
+            kaggle datasets download -d "$KAGGLE_USERNAME/$ds" -p . --unzip -q > /dev/null 2>&1 || kaggle datasets download "$KAGGLE_USERNAME/$ds" -p . --unzip > /dev/null
+            f=$(find . -name $t | head -1)
+            if [ -z "$f" ]; then
+              if [ $t = fs_private.tar ]; then r=$(dirname "$(find . -path '*voice_lora/r5/adapter_config.json' | head -1)")/../..; tar -cf $t -C "$r" voice_lora native priv
+              else r=$(dirname "$(find . -path '*voice_lora/mariam_m3/adapter_config.json' | head -1)")/../..; tar -cf $t -C "$r" voice_lora/mariam_m3; fi
+              f=$t
+            fi
+            modal volume put fs-voice-private "$f" /$t
+            cd / && rm -rf /tmp/pd
+          done
+          rm -rf ~/.kaggle
+      - name: Resume parts + voice on Modal
+        run: |
+          cd fisabil
+          git fetch -q origin "$GITHUB_REF_NAME"
+          CODES=$(python3 -c "import json;print(','.join(json.load(open('modal_voice.json'))['codes']))")
+          echo "CODES=$CODES" >> $GITHUB_ENV
+          for c in ${CODES//,/ }; do
+            (git archive FETCH_HEAD "gpu_takes_part/$c" 2>/dev/null | tar -x 2>/dev/null) || true
+          done
+          cd .. && modal run modal_assets/fs_modal_swap.py::voice_main --codes "$CODES" 2>&1 | grep -vE "Downloading|Collecting|Installing|Requirement|^\s*$" | tail -300
+      - name: Commit the takes
+        if: always()
+        run: |
+          cd fisabil
+          git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
+          ok=""; part=""
+          for c in ${CODES//,/ }; do
+            d=modal_takes/$c; [ -d $d ] || continue
+            if [ -f $d/FIXED ]; then
+              mkdir -p gpu_takes_d16/$c && rm -f gpu_takes_d16/$c/L* && cp $d/L??.json $d/L??.wav $d/FIXED gpu_takes_d16/$c/
+              cp modal_takes/$c.log gpu_takes_d16/$c.log 2>/dev/null || true
+              git add --sparse gpu_takes_d16/$c gpu_takes_d16/$c.log 2>/dev/null
+              git cat-file -e "HEAD:./gpu_takes_part/$c" 2>/dev/null && git rm -rq --sparse "gpu_takes_part/$c"
+              ok="$ok $c"
+            elif ls $d/L??.json > /dev/null 2>&1; then
+              P=gpu_takes_part/$c; rm -rf $P && mkdir -p $P && cp -r $d $P/main && git add --sparse $P; part="$part $c"
+            fi
+          done
+          git add --sparse ../modal_assets/spend/ 2>/dev/null || true
+          git commit -qm "FS Modal GPU voicing (run $GITHUB_RUN_ID): done:$ok partial:$part" || { echo "nothing to commit"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+            git rebase --abort 2>/dev/null || true; sleep $(( i * 5 + RANDOM % 7 ))
+          done

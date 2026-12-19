@@ -142,3 +142,62 @@ def main():
     out = "\n".join(x for x in allres if x) + "\n"
     open(os.path.join(src, "swap_logs", f"modal_{os.environ.get('GITHUB_RUN_ID', 'local')}.txt"), "w").write(out)
     print("=== results ===\n" + out)
+
+
+# ---- whole episodes (moaz Dec 19 01:57Z: "I NEED ALL ARABIC WORK TILL THE END OF MARCH READY AS SOON AS POSSIBLE") ----
+# Same voicer + gate as .github/workflows/fisabil_cpu_voice.yml (fs_gate_batch.py: 3 listeners, voice lock, every word
+# rule, SSL vs moaz's reading), one episode per T4 container. Takes come back for gpu_takes_d16/<CODE>/.
+@app.function(image=img, volumes={"/vol": vol}, gpu="T4", cpu=4.0, memory=16384, timeout=4 * 3600)
+def voice_one(code):
+    p = _private(); m, e = _models(p)
+    env = dict(os.environ, FS_DEVICE="cuda", FS_THREADS="4", FS_VOICE_MODEL=m, FS_VOICE_MODEL_E=e, FS_SSL_REF="1",
+               FS_NATIVE_DIR=p + "/native", FS_NATIVE_PRIVATE=p + "/priv/", PYTHONUNBUFFERED="1", FS_RESUME="1",
+               USE_HUB_KERNELS="NO", HF_HUB_DISABLE_PROGRESS_BARS="1")
+    out = "/tmp/takes"; os.makedirs(out, exist_ok=True)
+    part = os.path.join("/src/fisabil/gpu_takes_part", code, "main")
+    if os.path.isdir(part):                      # resume a run that was cut off (same as the CPU workflow)
+        shutil.copytree(part, os.path.join(out, code), dirs_exist_ok=True)
+    t0 = time.time(); log = ""
+    for att in range(3):                         # Hugging Face 429 from shared IPs: wait it out and retry
+        r = subprocess.run([sys.executable, "-I", "fs_gate_batch.py", out, code], cwd="/src/fisabil", env=env,
+                           capture_output=True, text=True)
+        log = r.stdout + r.stderr
+        if "429 Too Many Requests" not in log or os.path.exists(os.path.join(out, code, "FIXED")):
+            break
+        time.sleep(90 * (att + 1))
+    buf = io.BytesIO()
+    d = os.path.join(out, code)
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        if os.path.isdir(d):
+            for f in sorted(os.listdir(d)):
+                if (f.startswith("L") and ".c" not in f and f.endswith((".wav", ".json"))) or f == "FIXED":
+                    tf.add(os.path.join(d, f), arcname=os.path.join(code, f))
+    keep = "\n".join(l for l in log.splitlines() if "/tmp/priv" not in l and "native/" not in l)
+    return {"code": code, "rc": r.returncode, "min": round((time.time() - t0) / 60, 1),
+            "fixed": os.path.exists(os.path.join(d, "FIXED")), "log": keep[-30000:], "tar": buf.getvalue()}
+
+
+@app.local_entrypoint()
+def voice_main(codes: str):
+    import glob as _g
+    month = time.strftime("%Y-%m"); os.makedirs(os.path.join(HERE, "spend"), exist_ok=True)
+    led = os.path.join(HERE, "spend", f"{os.environ.get('GITHUB_RUN_ID', 'local')}.json")
+    spent = sum(json.load(open(f)).get(month, 0.0) for f in _g.glob(os.path.join(HERE, "spend", "*.json")) if f != led)
+    spent += json.load(open(os.path.join(HERE, "spend.json"))).get(month, 0.0) if os.path.exists(os.path.join(HERE, "spend.json")) else 0.0
+    todo = [c for c in codes.split(",") if c]
+    print(f"{len(todo)} episodes -> {len(todo)} Modal T4 containers; booked this month ${spent:.2f} of ${CAP}", flush=True)
+    if spent >= CAP:
+        print("MODAL MONTHLY BUDGET REACHED: not starting", flush=True); sys.exit(4)
+    print("voices:", prepare.remote(), flush=True)
+    dst = os.path.join(HERE, "..", "fisabil", "modal_takes"); os.makedirs(dst, exist_ok=True)
+    book = {month: 0.0}
+    for res in voice_one.map(todo, return_exceptions=True):
+        if isinstance(res, Exception):
+            print("EPISODE FAILED", repr(res)[:800], flush=True); continue
+        with tarfile.open(fileobj=io.BytesIO(res.pop("tar")), mode="r:gz") as tf:
+            tf.extractall(dst)
+        open(os.path.join(dst, res["code"] + ".log"), "w").write(res.pop("log")[-20000:])
+        print(json.dumps(res, ensure_ascii=False), flush=True)
+        book[month] = round(book[month] + (res["min"] + 3) / 60 * RATE_PER_H, 3)
+        json.dump(book, open(led, "w"), indent=1)
+    print(f"this run booked ${book[month]:.2f}; month total ${spent + book[month]:.2f} of ${CAP}", flush=True)
