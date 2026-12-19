@@ -145,7 +145,7 @@ def shots(T):
         S.anchors.update(b29=(-7.25 + 0.5 * 28, 0, 6.0), b30=(-7.25 + 0.5 * 29, 0, 12.4), flat=(-4.0, 0, 1.0))
     def a11(S, u, lt, t):
         K.cam_path(u, P((0.5, 0, 5.6), 34, 0, 6, 28), P((0.5, 0, 5.6), 31, -6, 8, 28))
-        g = K.seg(t, T.w(11, 3), T.w(11, 8))
+        g = K.seg(t, T.w(11, 2), T.w(11, 7))
         for d, h in enumerate(S.bars, start=1):
             gd = K.ease_out(K.seg(g, (d - 1) / 34.0, (d - 1) / 34.0 + 0.2))
             h.scale = (1, 1, max(0.02, 12.0 * 2.0 ** (d - 30) * gd))
@@ -202,9 +202,9 @@ def overlays(T):
     add(type="card", t0=T.w(7, 5), t1=T.w(9, 7), text="نصف", anchor="left", dy=40, size=100, bg=Y_)
     add(type="card", t0=T.w(9, 7), t1=T.l1(10) + 0.1, text="اليوم 30", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="×2", anchor="right", dy=40, size=110, bg=W_)
-    add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="النمو الأسي", x=0.5, y=0.13, size=110, bg=Y_)
-    add(type="card", t0=T.w(11, 6), t1=T.l1(11) + 0.1, text="بطيئا", anchor="flat", dy=-60, size=90, bg=W_)
-    add(type="emoji", t0=T.w(11, 8), t1=T.l1(11) + 0.1, code="1f4a5", anchor="b30", dx=-60, size=130)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="النمو الأسي", x=0.5, y=0.13, size=110, bg=Y_)
+    add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="بطيئا", anchor="flat", dy=-60, size=90, bg=W_)
+    add(type="emoji", t0=T.w(11, 7), t1=T.l1(11) + 0.1, code="1f4a5", anchor="b30", dx=-60, size=130)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="اليوم 20", x=0.5, y=0.13, size=115, bg=W_)
     add(type="emoji", t0=T.w(12, 5), t1=T.l1(12) + 0.1, code="1f62e", anchor="start", dy=-90, size=120)
     add(type="card", t0=T.l0(13), t1=T.w(13, 3), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
@@ -218,8 +218,8 @@ def sfx(T):
     out = [("whoosh", 0.1), ("bubble", T.w(0, 3), -6), ("pop", T.w(1, 2)), ("pop", T.w(2, 1)), ("pop", T.w(2, 3)),
            ("pop", T.w(2, 5)), ("riser", T.l0(3), -8), ("ding", T.w(3, 5)), ("boing", T.w(4, 3)),
            ("sting", T.l0(5)), ("stamp", T.l0(6)), ("groan", T.w(6, 5), -6), ("ding", T.w(7, 4)),
-           ("pop", T.w(8, 2)), ("boom", T.w(9, 7), -6), ("tick", T.w(10, 3)), ("riser", T.w(11, 5), -6),
-           ("boom", T.w(11, 8), -4), ("tick", T.w(12, 2)), ("ding", T.l0(13)), ("clang", T.w(13, 9), -6)]
+           ("pop", T.w(8, 2)), ("boom", T.w(9, 7), -6), ("tick", T.w(10, 3)), ("riser", T.w(11, 4), -6),
+           ("boom", T.w(11, 7), -4), ("tick", T.w(12, 2)), ("ding", T.l0(13)), ("clang", T.w(13, 9), -6)]
     return out
 
 
