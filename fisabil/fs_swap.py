@@ -297,6 +297,7 @@ def whole_line(base, code, L, K):
     env = dict(os.environ, FS_KEEP_CANDS="1", FS_SSL_REF=os.environ.get("FS_SSL_REF", "1"),
                HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0"))
     env.pop("FS_SWAP_WORDS", None); env.pop("FS_SPEED", None)
+    env.setdefault("FS_LINE_MIN_CLEAN", "14" if os.environ.get("FS_F0_TARGET") else "6")   # early stop (see fs_gate_voice)
     for attempt in range(4):
         pr = subprocess.run([sys.executable, "-u", "-I", os.path.join(HERE, "fs_gate_voice.py"), code, str(K), donor, str(L)],
                             env=env, cwd=HERE)

@@ -348,6 +348,13 @@ for i in idx:
         print(f"[{i}] take {k}: score={score} ear={r['bad']} sound={[ (f[1],f[2]) for f in sfl]} pauses={[(z['after'],z['gap']) for z in pz]} voice={'OK' if not voice_bad else 'DRIFT'} heavy={[w for w,_ in heavy_bad]} same={same} hes={[h[2][:22] for h in hes]}",flush=True)
         if os.path.exists(raw): os.remove(raw)
         if score<2 and not os.environ.get("FS_KEEP_CANDS"): break
+        # moaz Dec 19 20:23Z ("optimize so it runs faster"): a whole-line re-voice made all K=40 takes (~1 min each)
+        # even when the first ones were clean. FS_LINE_MIN_CLEAN = stop once that many takes pass every blocking check.
+        if not SWAPW and os.environ.get("FS_LINE_MIN_CLEAN"):
+            if not r["bad"] and not heavy_bad and not voice_bad and not any(f[2] in HARD for f in sfl):
+                nclean+=1
+                if nclean>=int(os.environ["FS_LINE_MIN_CLEAN"]):
+                    print(f"[{i}] {nclean} fully clean takes by take {k}: enough, no more takes",flush=True); break
         if SWAPW:
             _ok={(fs_ear.norm(x.rsplit(":",1)[0]),x.rsplit(":",1)[1]) for x in os.environ.get("FS_SWAP_SOFT_OK","").split("|") if ":" in x}
             _fl={fs_ear.norm(w) for w in r["bad"]}|{fs_ear.norm(f[1]) for f in sfl if f[2] in HARD or (fs_ear.norm(f[1]),f[2]) not in _ok}|{fs_ear.norm(w) for w,_ in heavy_bad}

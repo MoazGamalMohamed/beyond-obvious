@@ -54,7 +54,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Free disk
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+        run: (sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true) > /dev/null 2>&1 &   # in the background: saves ~1.7 min per job
       - name: Voicer dependencies (same pins as the Kaggle kernel; CPU torch)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config ffmpeg > /dev/null
