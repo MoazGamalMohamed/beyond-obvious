@@ -1,5 +1,8 @@
 # moaz's pronunciation rulings (all FS scripts inherit these)
 
+> The complete, binding rule book is **[FS_RULES.md](FS_RULES.md)** (voices, language, pronunciation, music, visuals, facts, publishing, process). This file is the per-word ruling table it points to.
+
+
 Every ruling lives in code, so no script needs it repeated. Where each one is enforced:
 LEX = `eg_lexicon.py` (word -> spoken form, source "moaz"), CTX = `fisabil_tts.ctx_spell` (context rule),
 GATE = `fs_gate_voice.py` listener check (a take that breaks it is rejected), QREQ = `eg_vowels.QREQ` (real /q/).

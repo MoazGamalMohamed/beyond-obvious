@@ -1,5 +1,7 @@
 # فى سبيل العلم (Fi Sabil) — episode build
 
+> **Read [FS_RULES.md](FS_RULES.md) first — it is the binding rule book for every FS lane** (voices, language, pronunciation, music, visuals, facts, publishing, process). Every production path loads it via `fs_rules.py`.
+
 Egyptian-Arabic science shorts. One file per episode in `eps/` (script + storyboard), everything else is shared:
 
 | file | role |
