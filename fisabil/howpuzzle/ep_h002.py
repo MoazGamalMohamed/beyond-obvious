@@ -308,23 +308,23 @@ def shots(T):
     # 12 satellites tie the maps of both countries; a laser steers each machine
     def b(S):
         K.box("sea_map", (0, 0, -0.5), (300, 300, 1), "water")
-        K.box("gb", (-40, 0, 0.3), (40, 60, 1.2), "grass")
-        K.box("frl", (40, 0, 0.3), (40, 60, 1.2), "grass_d")
+        K.box("gb", (-16, 0, 0.3), (18, 60, 1.2), "grass")
+        K.box("frl", (16, 0, 0.3), (18, 60, 1.2), "grass_d")
         S.sats = []
-        for k, (x, y, z) in enumerate(((-22, 14, 34), (22, 10, 38), (0, 26, 44))):
+        for k, (x, y, z) in enumerate(((-9, 14, 30), (9, 10, 34), (0, 24, 40))):
             r = K.empty("sat%d" % k, (x, y, z))
             K.box("satb%d" % k, (0, 0, 0), (2.4, 2.4, 2.4), "gold", parent=r)
             for sd in (-1, 1):
                 K.box("satp%d%d" % (k, sd), (sd * 4.2, 0, 0), (5, 2.2, 0.15), "navy", parent=r)
             S.sats.append(r)
         S.beams = []
-        for k, (x, y) in enumerate(((-30, -6), (30, -6))):
+        for k, (x, y) in enumerate(((-13, -6), (13, -6))):
             for j, sat in enumerate(S.sats):
                 S.beams.append(K.cyl_between("beam%d_%d" % (k, j), (x, y, 2.5), tuple(sat.location), 0.15, "yellow"))
             K.cyl("st%d" % k, (x, y, 1.5), 0.8, 2, "white")
             K.sphere("dish%d" % k, (x, y, 2.8), 1.0, "metal", scale=(1, 1, 0.4))
     def a(S, u, lt, t):
-        K.cam_path(u, P((0, 8, 18), 95, -10, 14, 26), P((0, 8, 18), 80, 8, 12, 26))
+        K.cam_path(u, P((0, 8, 16), 72, -10, 14, 26), P((0, 8, 16), 64, 8, 12, 26))
         for k, s in enumerate(S.sats):
             s.rotation_euler.z = 0.3 * t + k
         for k, bm in enumerate(S.beams):
@@ -441,7 +441,7 @@ def overlays(T):
     add(type="text", t0=T.w(0, 9), t1=T.l1(0) + 0.1, text="هل يلتقيان؟", x=0.5, y=0.14, size=140, fill=Y)
     add(type="emoji", t0=T.w(0, 10), t1=T.l1(0) + 0.1, code="1f440", x=0.5, y=0.25, size=150)
     add(type="card", t0=T.w(1, 1), t1=T.w(1, 6), text="نفق المانش", x=0.5, y=0.14, size=115, bg=(255, 214, 40))
-    add(type="card", t0=T.w(1, 3), t1=T.w(1, 6), text="بريطانيا", anchor="gb", dy=-60, size=80, bg=W_)
+    add(type="card", t0=T.w(1, 3), t1=T.w(1, 6), text="بريطانيا", anchor="gb", dy=90, size=80, bg=W_)
     add(type="card", t0=T.w(1, 5), t1=T.w(1, 6), text="فرنسا", anchor="fr", dy=-60, size=80, bg=W_)
     add(type="ruler", t0=T.w(1, 8), t1=T.l1(1) + 0.1, top="top", bot="bot", text="+70 م", ticks=4, tdx=-130)
     add(type="card", t0=T.w(2, 8), t1=T.w(2, 12), text="الطباشير الطيني", anchor="chalk", dy=-110, size=85, bg=W_)
