@@ -124,7 +124,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-10 | F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held | comma for …; «وأول رائد فضاء صيني… ملقاش السور.» | `films/FS_F03 (c5, c6)` |
 | 2026-12-12 | moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image) | FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every word; the listeners run on the GPU and the CPU hears each kept take again | `fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py` |
 
-## moaz's own corrections (96 words, never overridden)
+## moaz's own corrections (99 words, never overridden)
 
 | Word | Say it | Note |
 |---|---|---|
@@ -163,6 +163,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | تم | تَمّ |  |
 | تنقذ | تِنْقِز | heavy q (moaz Dec 14) |
 | تَلَت | تَلَت | moaz Dec 16 19:58Z: «تلت أيام» = talat (not tlaat; تلت alone = tilt, a third) |
+| خَد | خَد | took (past; moaz Dec 19 B15 «مين خد») |
 | ربعمية | رُبْعُمِيَّة |  |
 | رسمي | رَسْمِي | official, LIGHT seen not sad (moaz Dec17) |
 | ساقعة | سَاقْعَة | ق = hamza |
@@ -191,6 +192,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | للقنبلتين | لِلْقُنْبِلْتِين | kasra ب (moaz Dec17) |
 | ماتفوتش | مَاتْفَوِّتْش | shadda on و |
 | ماراثون | مَارَاثُون | marathon: with ث (θ), moaz Dec 17 |
+| مبيتعورش | مَبْيِتْعَوَّرْش |  |
 | متر | مِتْر | sukun on ت |
 | متفوتش | مَتْفَوِّتْش | shadda on و |
 | مخضوضة | مَخْضُوضَة |  |
@@ -199,6 +201,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | مستعمل | مُسْتَعْمَل | used / second-hand (damma) |
 | مستقيم | مُسْتَقِيم | straight (keep ق) |
 | مسكتها | مِسْكِتْهَا | moaz Dec 16 22:43Z: T002 L7 «مسكتها» replaces «مسكت فيها» |
+| منزلش | مَنْزِلْش |  |
 | نشف | نَشِّف | kasra on shin (moaz Dec 14) |
 | نيجيريا | نَايْجِيرْيَا | moaz Dec 16 20:39Z: English-style, nai-, ج = G |
 | نَفَس | نَفَس | breath |
