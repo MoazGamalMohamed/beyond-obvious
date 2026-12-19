@@ -141,11 +141,27 @@ def main():
         seg[:fi] *= np.linspace(0, 1, fi)[:, None]
         seg[L - fo:] *= np.linspace(1, 0, fo)[:, None]
         m[i0: i0 + L] += seg
+    # ONE track used smart (moaz Dec 19 18:36: several tracks felt incoherent): ep.music_moves(T) shapes it.
+    #   ("muffle", t0, t1): low-pass ~700 Hz, as if heard through a wall: tension, the problem, thinking time
+    #   ("cut", t0, t1):    the music stops dead; it comes back full on t1 (the drop lands on the reveal)
+    #   ("lift", t0, t1):   +3 dB, the payoff
+    t = np.arange(n) / SR
+    if hasattr(ep, "music_moves"):
+        lp = sosfilt(butter(4, 700, "lowpass", fs=SR, output="sos"), m, axis=0).astype(np.float32) * 1.35
+        wm = np.zeros(n, np.float32)
+        gm = np.ones(n, np.float32)
+        for kind, t0, t1 in ep.music_moves(T):
+            if kind == "muffle":
+                wm = np.maximum(wm, np.clip(np.minimum((t - t0) / 0.4, (t1 - t) / 0.25), 0, 1))
+            elif kind == "cut":
+                gm *= 1 - np.clip(np.minimum((t - t0) / 0.06, (t1 - t) / 0.02), 0, 1)
+            elif kind == "lift":
+                gm *= 1 + (db(3.0) - 1) * np.clip(np.minimum((t - t0) / 0.3, (t1 - t) / 0.6), 0, 1)
+        m = (m * (1 - wm)[:, None] + lp * wm[:, None]) * gm[:, None]
     m_rms = 1.0
     duck = smooth_env(vo, 0.04, 0.45)
     duck = np.clip(duck / (0.35 * env.max()), 0, 1)
     g = ref / m_rms * (db(BED_GAP) * (1 - duck) + db(BED_VOICE) * duck)
-    t = np.arange(n) / SR
     g *= np.clip(t / 0.25, 0, 1) * np.clip((T.dur - t) / 1.2, 0, 1)
     mix = m * g[:, None]
 

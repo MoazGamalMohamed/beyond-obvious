@@ -843,15 +843,18 @@ def sfx(T):
           ("rumble", T.w(10, 6)), ("boom", T.w(10, 13) + 0.1), ("pour", T.w(11, 1)), ("ding", T.w(11, 4) + 0.6),
           ("sting", T.w(12, 7)), ("groan", T.w(13, 7)), ("fizz", T.w(14, 10)), ("pop", T.w(14, 18)),
           ("fizz", T.w(14, 18) + 0.05), ("tick", T.l0(16)), ("ding", T.w(17, 1)), ("riser", T.w(17, 6))]
-    S += [("riser", T.l0(6) - 2.1, -3), ("boom", T.w(12, 7), -4), ("riser", T.l0(16) - 2.1, -3)]   # music cue changes
+    S += [("riser", T.l0(6) - 2.6, -4), ("riser", T.l0(16) - 2.6, -4)]   # into the music returns
     return S
 
 
 def music_cues(T):
-    """the music follows the story (pattern interrupts): punchy hook -> light build -> drop at «الحل الذكي»
-    -> hard stop + tension at «لكن حدث ما لم يتوقعه أحد» -> bright again for the fix. (time, track, start, dB)"""
-    return [(0.0, "Volatile_Reaction.mp3", None, 0.0),
-            (T.l0(2), "Life_of_Riley.mp3", None, 0.0),
-            (T.l0(6), "Hyperfun.mp3", None, 0.0),
-            (T.w(12, 7), "The_Complex.mp3", None, -1.0),
-            (T.l0(16), "Life_of_Riley.mp3", 30.0, 0.0)]
+    """one bright track for the whole episode (time, track, start, dB)."""
+    return [(0.0, "Life_of_Riley.mp3", None, 0.0)]
+
+
+def music_moves(T):
+    """one track, shaped: muffled while the problem grows (pressure, leaks), a dead stop, then full on «الحل الذكي»;
+    muffled again from «لكن حدث ما لم يتوقعه أحد» through the bends; stop, then full + lifted for the fix."""
+    return [("muffle", T.w(4, 0), T.l0(6) - 0.7), ("cut", T.l0(6) - 0.7, T.l0(6)),
+            ("muffle", T.w(12, 7), T.l0(16) - 0.7), ("cut", T.l0(16) - 0.7, T.l0(16)),
+            ("lift", T.l0(16), T.dur)]

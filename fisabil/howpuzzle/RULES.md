@@ -26,7 +26,8 @@ phoneme listeners) then checks the voice, and `noise_scan.py` checks the frames.
 | note | rule now |
 |---|---|
 | not hooking / heavy / not liked (v1-v3) | bright, catchy tracks only |
-| same tune the whole video (v4) | cue sheet per episode (`music_cues`): hook track, build, stop + drop at the turn, bright payoff, each starting at its most energetic point |
+| same tune the whole video (v4) | shape the music to the story |
+| several tracks felt incoherent (v5): "use one music but use it smart" | ONE track per episode, shaped by `music_moves`: muffle (problem, tension, thinking time), dead stop before the reveal, back full + lifted on the payoff |
 
 ## Speed
 Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`fisabil_hp_render.yml`).
