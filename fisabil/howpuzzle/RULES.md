@@ -34,3 +34,11 @@ phoneme listeners) then checks the voice, and `noise_scan.py` checks the frames.
 
 ## Speed
 Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`fisabil_hp_render.yml`).
+
+## Voice catches by the two listeners (week 2, no need for moaz to hear them)
+| word | what the voice did | rule now |
+|---|---|---|
+| «خَمْسِ دَقَائِقَ،» | diptote fatha said as kasra | put the diptote at the pause in waqf form («دَقَائِقْ») |
+| «اثْنَانِ» | said «اثْنَيْنِ» | use another noun («شَخْصَانِ») |
+| «اثْنَتَانِ» at line start | lost its opening «اِ» | never open a line with a hamzat-wasl number |
+| «الْمَقْطَعَ،» | fatha said as kasra before the comma | waqf form before the comma («الْمَقْطَعْ،») |
