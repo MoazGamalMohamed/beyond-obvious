@@ -92,15 +92,19 @@ def shard(i, n):
                FS_NATIVE_DIR=p + "/native", FS_NATIVE_PRIVATE=p + "/priv/", PYTHONUNBUFFERED="1",
                SWAP_SHARD=str(i), SWAP_SHARDS=str(n), USE_HUB_KERNELS="NO", HF_HUB_DISABLE_PROGRESS_BARS="1")
     os.chdir("/src/fisabil")
-    bases = subprocess.run([sys.executable, "-I", "fs_swap_jobs.py", "--bases"], env=env, capture_output=True,
-                           text=True).stdout.split()
+    # only the (base, line) groups of THIS shard travel back: a whole base folder would carry stale copies of lines
+    # another shard fixed in the same run (Dec 19: A22 L0 / A23 L0 fixes were overwritten by the L2 shard's folder)
+    cfg = json.load(open("swap_jobs.json", encoding="utf-8"))
+    groups = list(dict.fromkeys((j["base"], int(j["line"])) for j in cfg["jobs"]))
+    mine = groups[i::n]
     t0 = time.time()
     r = subprocess.run([sys.executable, "-I", "fs_swap_jobs.py"], env=env, capture_output=True, text=True)
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tf:
-        for b in bases:
-            if os.path.exists(b):
-                tf.add(b, arcname=b)
+        for b, L in mine:
+            for f in (f"L{L:02d}.wav", f"L{L:02d}.json", f"_before_swap/L{L:02d}.wav", f"_before_swap/L{L:02d}.json"):
+                if os.path.exists(os.path.join(b, f)):
+                    tf.add(os.path.join(b, f), arcname=os.path.join(b, f))
     res = open("swap_results.txt").read() if os.path.exists("swap_results.txt") else ""
     return {"shard": i, "rc": r.returncode, "min": round((time.time() - t0) / 60, 1), "results": res,
             "log": (r.stdout + r.stderr)[-20000:], "tar": buf.getvalue()}

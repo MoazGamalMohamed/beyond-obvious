@@ -1,28 +1,39 @@
 {
- "_comment": "Dec 19 03:1xZ: P016 L0, P018 L3 on GPU",
- "shards": 2,
+ "_comment": "Dec 19 03:3xZ: redo of results lost to the whole-folder return bug",
+ "shards": 3,
  "jobs": [
   {
-   "code": "FS-P016",
-   "base": "gpu_takes_d16/FS-P016",
-   "line": 0,
-   "words": "والكوتش,فرقع",
+   "code": "FS-P033",
+   "base": "gpu_takes_d16/FS-P033",
+   "line": 7,
+   "words": "العمق",
    "k": 40,
    "min_clean": 8,
    "tries": 24,
    "strict_pace": false,
-   "why": "moaz Dec 19 01:21Z «فرقع» close to hamza (فَرْأَع), airs Dec 20 7 AM CST; CPU swap failed -> GPU, 8 clean donors, wider"
+   "why": "«عمق» family = ق; redo: the OK result was overwritten by the L8 shard's folder (fixed)"
   },
   {
-   "code": "FS-P018",
-   "base": "gpu_takes_d16/FS-P018",
-   "line": 3,
-   "words": "وقت,الهزة",
-   "k": 40,
-   "min_clean": 8,
-   "tries": 24,
+   "code": "FS-A22",
+   "base": "gpu_takes_local/FS-A22",
+   "line": 0,
+   "words": "*",
+   "k": 24,
+   "min_clean": 4,
+   "tries": 12,
    "strict_pace": false,
-   "why": "moaz Dec 19 «الهزة» fatha on ه; CPU swap failed -> GPU, 8 donors, wider"
+   "why": "third-voice re-voice redo (result overwritten by the L2 shard)"
+  },
+  {
+   "code": "FS-A23",
+   "base": "gpu_takes_local/FS-A23",
+   "line": 0,
+   "words": "*",
+   "k": 24,
+   "min_clean": 4,
+   "tries": 12,
+   "strict_pace": false,
+   "why": "third-voice re-voice redo (result overwritten by the L2 shard)"
   }
  ]
 }
