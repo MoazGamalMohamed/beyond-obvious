@@ -1,83 +1,61 @@
 {
- "_comment": "Dec 18 20:3xZ: rerun of the December story hard-flag jobs whose runners died at checkout (GitHub outage, run 50374359033 shards 2-5). Same jobs as ab9eb3e3.",
- "shards": 6,
+ "_comment": "Dec 19 01:2xZ: moaz's notes on today's A13 (11 AM CST) and T004 (12:30 PM CST)",
+ "shards": 5,
  "jobs": [
   {
-   "code": "FS-T008",
-   "base": "gpu_takes_d16/FS-T008",
+   "code": "FS-A13",
+   "base": "gpu_takes_local/FS-A13",
    "line": 0,
-   "words": "وطلعوا",
+   "words": "الدور,العاشر",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "heavy_light: ط heard light"
+   "why": "moaz Dec 19 01:06Z: «الدور العاشر» said like line 2 (العَاشِر, long aa + i), not «العشر»"
   },
   {
-   "code": "FS-T012",
-   "base": "gpu_takes_d16/FS-T012",
-   "line": 1,
-   "words": "تايلاند",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "light_heavy on ت of «تايلاند»"
-  },
-  {
-   "code": "FS-T012",
-   "base": "gpu_takes_d16/FS-T012",
-   "line": 5,
-   "words": "غطاسين",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "heavy/light: ط of «غطاسين»"
-  },
-  {
-   "code": "FS-T013",
-   "base": "gpu_takes_d16/FS-T013",
-   "line": 0,
-   "words": "عاشت",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "final ت before the pause not heard"
-  },
-  {
-   "code": "FS-T014",
-   "base": "gpu_takes_local/FS-T014x",
-   "line": 1,
-   "words": "سنة,ألف,تسعمية,وأربعتاشر",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz's rule: و after the hundreds (script changed after the take); side base retargeted"
-  },
-  {
-   "code": "FS-T015",
-   "base": "gpu_takes_d16/FS-T015",
+   "code": "FS-A13",
+   "base": "gpu_takes_local/FS-A13",
    "line": 3,
-   "words": "ويصطاد",
+   "words": "بيزق",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "heavy_light: ص/ط of «ويصطاد»"
+   "why": "moaz Dec 19 01:06Z: stress on the ز (بِيزُقّ, shadda)"
   },
   {
-   "code": "FS-T015",
-   "base": "gpu_takes_d16/FS-T015",
-   "line": 6,
-   "words": "بالصدفة",
+   "code": "FS-A13",
+   "base": "gpu_takes_local/FS-A13",
+   "line": 4,
+   "words": "مبيتعورش",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "heavy_light: ص of «بالصدفة»"
+   "why": "moaz Dec 19 01:06Z: shadda on the و (مَبْيِتْعَوَّرْش)"
+  },
+  {
+   "code": "FS-T004",
+   "base": "gpu_takes_local/FS-T004x",
+   "line": 5,
+   "words": "والدم,منزلش",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:06Z: «ما نزلش» -> «منزلش» (Egyptian, one word)"
+  },
+  {
+   "code": "FS-B14",
+   "base": "gpu_takes_d16/FS-B14",
+   "line": 3,
+   "words": "مبتتعورش",
+   "k": 20,
+   "min_clean": 2,
+   "tries": 8,
+   "strict_pace": true,
+   "why": "moaz Dec 19 01:06Z family rule: shadda on the و of «اتعوّر» forms (مَبِتِتْعَوَّرْش)"
   }
  ]
 }
