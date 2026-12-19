@@ -13,7 +13,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = None
 
-HIGHLIGHT = ["عشرون", "عشرين", "طنا", "المقلوبة", "الهواء", "فالهواء", "المضغوط", "بروكلين", "النيتروجين", "فقاعات", "الفقاعات", "إيميلي",
+HIGHLIGHT = ["عشرون", "عشرين", "طنا", "كيلوغرام", "المقلوبة", "الهواء", "فالهواء", "المضغوط", "بروكلين", "النيتروجين", "فقاعات", "الفقاعات", "إيميلي",
              "الصخر", "بشلل", "جافا", "تدريجيا", "اللغز", "الألم"]
 
 ZS, ZB = 0.0, -20.0          # sea surface, sea bed
@@ -331,7 +331,7 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 3, ZB - 6), 20, 20, 14, 28), P((0, 3, ZB - 7), 17, 8, 10, 28))
         zf = ZB - 10
-        t1, t2 = T.w(4, 8), T.w(4, 12)
+        t1, t2 = T.w(4, 8), T.w(4, 13)
         for k, r in enumerate(S.wt):
             tk = (t1, t2)[k]
             g = K.bounce(K.seg(t, tk - 0.1, tk + 0.45))
@@ -810,8 +810,8 @@ def overlays(T):
     add(type="card", t0=T.w(3, 1), t1=T.l1(3), text="حفرة جافة!", x=0.5, y=0.2, size=95, bg=(120, 230, 120), rot=-4)
     add(type="ruler", t0=T.w(4, 1), t1=T.w(4, 6), top="top", bot="bot", text="أعمق", ticks=6, tdx=-150)
     add(type="text", t0=T.w(4, 8), t1=T.l1(4), anchor="w0", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
-    add(type="text", t0=T.w(4, 12), t1=T.l1(4), anchor="w1", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
-    add(type="card", t0=T.w(4, 14), t1=T.l1(4), text="على كل متر مربع", x=0.5, y=0.17, size=80, bg=(255, 214, 40))
+    add(type="text", t0=T.w(4, 13), t1=T.l1(4), anchor="w1", dx=130, text="10 طن", size=105, fill=(255, 221, 51))
+    add(type="card", t0=T.w(4, 16), t1=T.l1(4), text="على كل متر مربع", x=0.5, y=0.17, size=80, bg=(255, 214, 40))
     add(type="emoji", t0=T.w(5, 5), t1=T.l1(5), code="1f631", x=0.75, y=0.22, size=190)
     add(type="emoji", t0=T.l0(6), t1=T.l1(6), code="1f4a1", x=0.5, y=0.15, size=190)
     add(type="card", t0=T.w(7, 5), t1=T.l1(7), text="هواء محبوس", anchor="air", dy=0, size=80, bg=(255, 255, 255))
@@ -836,11 +836,22 @@ def sfx(T):
     """sound cues (sfx.py names) on top of the automatic whoosh at each cut."""
     S = [("splash", T.w(1, 1) + 0.3), ("rumble", T.w(1, 5))]
     S += [("clang", T.l0(2) + 0.25 + 0.18 * k) for k in range(8)]
-    S += [("pump", T.w(2, 9)), ("ding", T.w(3, 2)), ("thud", T.w(4, 8) + 0.3), ("thud", T.w(4, 12) + 0.3),
+    S += [("pump", T.w(2, 9)), ("ding", T.w(3, 2)), ("thud", T.w(4, 8) + 0.3), ("thud", T.w(4, 13) + 0.3),
           ("leak", T.l0(5)), ("boing", T.w(5, 5)), ("pop", T.l0(6) + 0.3), ("splash", T.w(7, 3) + 0.3),
           ("bubble", T.w(7, 6)), ("air", T.w(8, 5)), ("dig", T.w(9, 4)), ("dig", T.w(9, 4) + 0.6),
           ("thud", T.w(10, 2)), ("thud", T.w(10, 3) + 0.2), ("thud", T.w(10, 4) + 0.1), ("thud", T.w(10, 5)),
           ("rumble", T.w(10, 6)), ("boom", T.w(10, 13) + 0.1), ("pour", T.w(11, 1)), ("ding", T.w(11, 4) + 0.6),
           ("sting", T.w(12, 7)), ("groan", T.w(13, 7)), ("fizz", T.w(14, 10)), ("pop", T.w(14, 18)),
           ("fizz", T.w(14, 18) + 0.05), ("tick", T.l0(16)), ("ding", T.w(17, 1)), ("riser", T.w(17, 6))]
+    S += [("riser", T.l0(6) - 2.1, -3), ("boom", T.w(12, 7), -4), ("riser", T.l0(16) - 2.1, -3)]   # music cue changes
     return S
+
+
+def music_cues(T):
+    """the music follows the story (pattern interrupts): punchy hook -> light build -> drop at «الحل الذكي»
+    -> hard stop + tension at «لكن حدث ما لم يتوقعه أحد» -> bright again for the fix. (time, track, start, dB)"""
+    return [(0.0, "Volatile_Reaction.mp3", None, 0.0),
+            (T.l0(2), "Life_of_Riley.mp3", None, 0.0),
+            (T.l0(6), "Hyperfun.mp3", None, 0.0),
+            (T.w(12, 7), "The_Complex.mp3", None, -1.0),
+            (T.l0(16), "Life_of_Riley.mp3", 30.0, 0.0)]

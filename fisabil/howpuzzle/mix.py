@@ -45,6 +45,15 @@ def decode(path, start=0.0):
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 
 
+def energetic_start(tr, win=1.0):
+    """offset (s) of the first moment the track reaches its full energy: skip quiet intros."""
+    mono = tr.mean(1)
+    k = int(win * SR)
+    e = np.array([np.sqrt((mono[i:i + k] ** 2).mean()) for i in range(0, max(1, len(mono) - k), k // 2)])
+    i = int(np.argmax(e >= 0.85 * np.percentile(e, 90)))
+    return i * (k // 2) / SR
+
+
 def smooth_env(x, att=0.03, rel=0.35):
     """one-pole attack/release follower on |x| (block of 10 ms for speed)."""
     blk = SR // 100
@@ -101,16 +110,38 @@ def main():
     speak = env > 0.25 * env.max()
     ref = float(np.sqrt((vo[speak] ** 2).mean()))
 
-    # music bed: loop if short, ducked by the voice
-    m = decode(music, float(opt.get("--music-start", 0)))
-    xf = int(1.5 * SR)
-    while len(m) < n:            # loop with a 1.5 s crossfade so the seam is not heard
-        r = np.linspace(0, 1, xf)[:, None]
-        m = np.concatenate([m[:-xf], m[-xf:] * (1 - r) + m[:xf] * r, m[xf:]])
-    m = m[:n]
+    # music: one bed, or a CUE SHEET (ep.music_cues(T)) where the music changes with the story: a hook cue,
+    # a build cue, a hard stop + new cue at the turn, a bright cue for the payoff. Each cue starts at the
+    # loudest, most energetic part of its track ("start": None) so it hooks at once.
+    mdir = os.path.dirname(os.path.abspath(music))
+    cues = ep.music_cues(T) if hasattr(ep, "music_cues") else [(0.0, os.path.basename(music),
+                                                               float(opt.get("--music-start", 0)), 0.0)]
     from scipy.signal import butter, sosfilt     # keep the bed light: no sub-bass under the voice
-    m = sosfilt(butter(2, 110, "highpass", fs=SR, output="sos"), m, axis=0).astype(np.float32)
-    m_rms = float(np.sqrt((m ** 2).mean())) + 1e-9
+    hp = butter(2, 110, "highpass", fs=SR, output="sos")
+    m = np.zeros((n, 2), np.float32)
+    gap = int(0.35 * SR)                 # silence before each new cue: the "drop" lands on it
+    for k, (t0, fname, start, gdb) in enumerate(cues):
+        t1 = cues[k + 1][0] if k + 1 < len(cues) else T.dur
+        i0, i1 = int(t0 * SR), int(t1 * SR)
+        if k + 1 < len(cues):
+            i1 = max(i0 + SR, i1 - gap)
+        tr = decode(os.path.join(mdir, fname), 0.0)
+        if start is None:
+            start = energetic_start(tr)
+        tr = tr[int(start * SR):]
+        xf = int(1.5 * SR)
+        while len(tr) < i1 - i0:            # loop with a crossfade so the seam is not heard
+            r = np.linspace(0, 1, xf)[:, None]
+            tr = np.concatenate([tr[:-xf], tr[-xf:] * (1 - r) + tr[:xf] * r, tr[xf:]])
+        seg = sosfilt(hp, tr[: i1 - i0], axis=0).astype(np.float32)
+        seg /= float(np.sqrt((seg ** 2).mean())) + 1e-9     # every cue at the same loudness
+        seg *= db(gdb)
+        L = len(seg)
+        fi, fo = min(int(0.02 * SR), L), min(int(0.12 * SR), L)
+        seg[:fi] *= np.linspace(0, 1, fi)[:, None]
+        seg[L - fo:] *= np.linspace(1, 0, fo)[:, None]
+        m[i0: i0 + L] += seg
+    m_rms = 1.0
     duck = smooth_env(vo, 0.04, 0.45)
     duck = np.clip(duck / (0.35 * env.max()), 0, 1)
     g = ref / m_rms * (db(BED_GAP) * (1 - duck) + db(BED_VOICE) * duck)

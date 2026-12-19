@@ -692,4 +692,14 @@ def sfx(T):
           ("ding", T.w(13, 6) + 0.1)]
     S += [("tick", T.w(14, 2) + 0.06 * i, -6) for i in range(11)]
     S += [("pop", T.w(14, 5)), ("pop", T.w(14, 6)), ("pop", T.w(14, 7)), ("riser", T.w(14, 8)), ("ding", T.w(14, 11))]
+    S += [("riser", T.l0(9) - 2.1, -3), ("boom", T.l0(7), -4)]   # music cue changes
     return S
+
+
+def music_cues(T):
+    """the music follows the story: playful riddle -> quirky sheikh -> tension while you think («أوقف المقطع»)
+    -> drop into a bright track at «الحل». (time, track, start, dB)"""
+    return [(0.0, "Run_Amok.mp3", None, 0.0),
+            (T.l0(5), "Itty_Bitty_8_Bit.mp3", None, 0.0),
+            (T.l0(7), "The_Complex.mp3", None, -1.0),
+            (T.l0(9), "Hyperfun.mp3", None, 0.0)]

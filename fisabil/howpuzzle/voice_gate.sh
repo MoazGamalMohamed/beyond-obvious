@@ -4,6 +4,7 @@
 set -u
 EP=$1; W=$2; N=${3:-8}
 HERE=$(dirname "$0")
+python3 "$HERE/script_lint.py" "$EP" || exit 3      # known errors (RULES.md) never reach the voice
 python3 "$HERE/vo.py" "$EP" "$W" --reuse > /dev/null || exit 2
 for t in $(seq 1 "$N"); do
   bad=$(python3 "$HERE/ear.py" "$W" 2>/dev/null | awk '/^line .. XX/{print $2+0}' | paste -sd, -)
