@@ -43,7 +43,7 @@ def lint(text):
             nx = words[i + 1].rstrip(".,،!؟?:…")
             last = re.findall(MARK, nx)
             bn = bare(nx)
-            exempt = bn.endswith(("ين", "ون")) or (len(bn) == 4 and bn[0] == "أ")   # plural -īna; diptote af'al
+            exempt = bn in ("ذلك", "تلك", "هذا", "هذه", "هؤلاء", "الذي", "التي", "الذين", "أين", "حيث", "متى", "كيف", "ما", "من") or bn.endswith(("ين", "ون")) or (len(bn) == 4 and bn[0] == "أ")   # plural -īna; diptote af'al
             if not exempt and last and last[-1] in ("\u064e", "\u064f", "\u064b", "\u064c") and not bare(nx).endswith(("ي", "ى", "ا")):
                 bad.append(f"«{w} {nx}»: a noun after a preposition takes kasra.")
     return bad
