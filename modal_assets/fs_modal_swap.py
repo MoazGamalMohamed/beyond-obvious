@@ -172,6 +172,9 @@ def voice_one(code):
             for f in sorted(os.listdir(d)):
                 if (f.startswith("L") and ".c" not in f and f.endswith((".wav", ".json"))) or f == "FIXED":
                     tf.add(os.path.join(d, f), arcname=os.path.join(code, f))
+    vl = os.path.join(out, code + ".log")                # fs_gate_voice's own output (the real error, if any)
+    if os.path.exists(vl):
+        log += "\n--- voicer log ---\n" + open(vl, errors="replace").read()[-15000:]
     keep = "\n".join(l for l in log.splitlines() if "/tmp/priv" not in l and "native/" not in l)
     return {"code": code, "rc": r.returncode, "min": round((time.time() - t0) / 60, 1),
             "fixed": os.path.exists(os.path.join(d, "FIXED")), "log": keep[-30000:], "tar": buf.getvalue()}
@@ -196,7 +199,10 @@ def voice_main(codes: str):
             print("EPISODE FAILED", repr(res)[:800], flush=True); continue
         with tarfile.open(fileobj=io.BytesIO(res.pop("tar")), mode="r:gz") as tf:
             tf.extractall(dst)
-        open(os.path.join(dst, res["code"] + ".log"), "w").write(res.pop("log")[-20000:])
+        lg = res.pop("log")
+        open(os.path.join(dst, res["code"] + ".log"), "w").write(lg[-20000:])
+        if not res["fixed"]:
+            print(f"== {res['code']} not finished, log tail:\n" + "\n".join(lg.splitlines()[-25:]), flush=True)
         print(json.dumps(res, ensure_ascii=False), flush=True)
         book[month] = round(book[month] + (res["min"] + 3) / 60 * RATE_PER_H, 3)
         json.dump(book, open(led, "w"), indent=1)
