@@ -21,6 +21,7 @@ import sfx as FX          # noqa: E402
 from post import TL, load_ep   # noqa: E402
 
 SR = FX.SR
+BED_GAP, BED_VOICE = -6.5, -15.0      # music level between the lines / under the voice (dB re voice)
 GAIN = {   # level of each effect relative to the voice's loud parts (dB)
     "whoosh": -17, "pop": -12, "boing": -12, "clang": -15, "ding": -14, "tick": -16, "thud": -9, "boom": -7,
     "rumble": -10, "splash": -11, "bubble": -13, "fizz": -15, "air": -16, "leak": -17, "pump": -13, "dig": -13,
@@ -90,7 +91,7 @@ def main():
     m_rms = float(np.sqrt((m ** 2).mean())) + 1e-9
     duck = smooth_env(vo, 0.04, 0.45)
     duck = np.clip(duck / (0.35 * env.max()), 0, 1)
-    g = ref / m_rms * (db(-9.5) * (1 - duck) + db(-18.5) * duck)
+    g = ref / m_rms * (db(BED_GAP) * (1 - duck) + db(BED_VOICE) * duck)
     t = np.arange(n) / SR
     g *= np.clip(t / 0.25, 0, 1) * np.clip((T.dur - t) / 1.2, 0, 1)
     mix = m * g[:, None]

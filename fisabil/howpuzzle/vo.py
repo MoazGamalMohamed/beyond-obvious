@@ -15,8 +15,8 @@ import soundfile as sf
 
 HARAKAT = re.compile(r"[\u064B-\u0652\u0670\u0640]")
 PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-GAP = float(os.environ.get("HP_GAP", "0.16"))      # silence between lines
-MAXP = float(os.environ.get("HP_MAXPAUSE", "0.34"))  # longest pause inside a line (the voice gives ~0.7 s at "...")
+GAP = float(os.environ.get("HP_GAP", "0.10"))      # silence between lines
+MAXP = float(os.environ.get("HP_MAXPAUSE", "0.26"))  # longest pause inside a line (the voice gives ~0.7 s at "...")
 SR = 48000
 
 
@@ -38,32 +38,58 @@ async def say(text, voice, rate, mp3):
     return words
 
 
-def to_wav(mp3, wav, words):
-    """Decode, trim the voice's long lead/tail silence, shorten long inner pauses; word times follow the cuts."""
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
+def to_wav(mp3, wav, words, tempo=1.0):
+    """Decode, trim the voice's long lead/tail silence, shorten long inner pauses; word times follow the cuts.
+    Cuts are placed only where the audio itself is silent (measured), never by the word clock, so no word end
+    can be clipped."""
+    # tempo: the line is voiced at natural speed (the reading that passed the listening check) and then made
+    # faster without changing pitch or any sound, so the checked reading is exactly the one that ships
+    how = f"atempo={tempo}" if os.environ.get("HP_STRETCH") == "atempo" else f"rubberband=tempo={tempo}:pitchq=quality:transients=crisp"
+    af = ["-af", how] if abs(tempo - 1) > 1e-3 else []
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ac", "1", "-ar", str(SR)] + af + [wav], check=True)
+    for w in words:
+        w["t0"] /= tempo; w["t1"] /= tempo
     x, _ = sf.read(wav, dtype="float32")
-    a = max(0.0, words[0]["t0"] - 0.05)
-    b = min(len(x) / SR, words[-1]["t1"] + 0.16)
+    hop = SR // 200                                  # 5 ms
+    nb = len(x) // hop
+    rms = np.sqrt((x[:nb * hop].reshape(nb, hop) ** 2).mean(1) + 1e-12)
+    thr = max(rms.max() * 10 ** (-46 / 20), 10 ** (-58 / 20))
+    loud = rms > thr
+    idx = np.flatnonzero(loud)
+    a = max(0.0, idx[0] * hop / SR - 0.03)           # first sound - 30 ms
+    b = min(len(x) / SR, (idx[-1] + 1) * hop / SR + 0.09)   # last sound + 90 ms
     keep = [(a, b)]
-    for w0, w1 in zip(words, words[1:]):           # long pause -> keep MAXP of it (the middle part is cut)
-        g = w1["t0"] - w0["t1"]
-        if g > MAXP:
-            c0, c1 = w0["t1"] + MAXP / 2, w1["t0"] - MAXP / 2
+    runs, k = [], idx[0]
+    while k <= idx[-1]:                              # silent runs strictly inside the speech
+        if not loud[k]:
+            j = k
+            while j <= idx[-1] and not loud[j]:
+                j += 1
+            runs.append((k * hop / SR, j * hop / SR))
+            k = j
+        else:
+            k += 1
+    for r0, r1 in runs:
+        if r1 - r0 > MAXP:                           # keep MAXP of it, cut the middle (pure silence)
+            c0, c1 = r0 + MAXP / 2, r1 - MAXP / 2
             seg = keep.pop()
             keep += [(seg[0], c0), (c1, seg[1])]
     out, shift, segs = [], 0.0, []
     for s0, s1 in keep:
         segs.append((s0, s1, shift - s0))
         piece = x[int(s0 * SR):int(s1 * SR)].copy()
-        f = int(0.006 * SR)                          # tiny fades at every cut, no clicks
+        f = int(0.004 * SR)                          # tiny fades inside the silence, no clicks
         if len(piece) > 2 * f:
             piece[:f] *= np.linspace(0, 1, f); piece[-f:] *= np.linspace(1, 0, f)
         out.append(piece); shift += s1 - s0
     for w in words:
+        d = w["t1"] - w["t0"]
+        t0 = w["t0"]
         for s0, s1, off in segs:
-            if s0 - 1e-6 <= w["t0"] <= s1 + 1e-6:
-                d = w["t1"] - w["t0"]; w["t0"] = max(0.0, w["t0"] + off); w["t1"] = w["t0"] + d
+            if t0 <= s1 + 1e-6:                      # inside this kept piece, or in the cut just before it
+                w["t0"] = max(0.0, max(t0, s0) + off)
                 break
+        w["t1"] = w["t0"] + d
     y = np.concatenate(out)
     sf.write(wav, y, SR, subtype="PCM_16")
     return len(y) / SR
@@ -75,18 +101,23 @@ def main():
     args = sys.argv[3:]
     voice = args[args.index("--voice") + 1] if "--voice" in args else ep.get("voice", "ar-SA-HamedNeural")
     rate = args[args.index("--rate") + 1] if "--rate" in args else ep.get("rate", "+0%")
+    tempo = float(args[args.index("--tempo") + 1]) if "--tempo" in args else float(ep.get("tempo", 1.0))
     os.makedirs(out, exist_ok=True)
     tl, t, parts = [], 0.0, []
     with tempfile.TemporaryDirectory() as td:
         for i, ln in enumerate(ep["lines"]):
             mp3, wav = f"{td}/{i}.mp3", f"{out}/line_{i:02d}.wav"
             words = asyncio.run(say(ln["tts"], voice, rate, mp3))
-            d = to_wav(mp3, wav, words)
-            for w in words:
-                w["show"] = plain(w["w"])
+            d = to_wav(mp3, wav, words, tempo)
+            shown = ln.get("show", "").split()
+            if shown and len(shown) != len(words):
+                raise SystemExit(f"line {i}: show has {len(shown)} words, the voice returned {len(words)}")
+            for k, w in enumerate(words):
+                w["show"] = shown[k] if shown else plain(w["w"])
                 w["t0"] = round(t + w["t0"], 3)
                 w["t1"] = round(t + w["t1"], 3)
-            tl.append({"i": i, "t0": round(t, 3), "t1": round(t + d, 3), "text": plain(ln["tts"]), "words": words})
+            tl.append({"i": i, "t0": round(t, 3), "t1": round(t + d, 3), "text": plain(ln["tts"]), "tts": ln["tts"],
+                       "words": words})
             parts.append(wav)
             t += d + GAP
             print(f"line {i:02d} {d:5.2f}s {len(words)} words")
@@ -101,7 +132,8 @@ def main():
                 f.write(f"file '{os.path.abspath(p)}'\nfile '{sil}'\n")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                         "-c:a", "pcm_s16le", f"{out}/vo.wav"], check=True)
-    meta = {"code": ep["code"], "voice": voice, "rate": rate, "dur": round(t, 3), "lines": tl}
+    meta = {"code": ep["code"], "voice": voice, "rate": rate, "dur": round(t, 3), "lines": tl,
+            "ear_ok": ep.get("ear_ok", [])}
     json.dump(meta, open(f"{out}/timeline.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"total {t:.1f}s -> {out}/vo.wav")
 

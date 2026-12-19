@@ -13,8 +13,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = None
 
-HIGHLIGHT = ["عشرون", "عشرة", "أطنان", "مقلوب", "هواء", "مضغوطا", "بروكلين", "النيتروجين", "فقاعات", "إميلي",
-             "الصخر", "بشلل", "جافة", "ببطء", "اللغز", "الألم"]
+HIGHLIGHT = ["عشرون", "عشرة", "أطنان", "مقلوبة", "هواء", "مضغوطا", "بروكلين", "النيتروجين", "فقاعات", "إيميلي",
+             "الصخر", "بشلل", "جافة", "ببطء", "لغز", "الألم"]
 
 ZS, ZB = 0.0, -20.0          # sea surface, sea bed
 RC = 7.0                     # cofferdam radius
@@ -821,7 +821,7 @@ def overlays(T):
     add(type="card", t0=T.w(14, 3), t1=T.w(14, 7), text="ضغط عالٍ", x=0.5, y=0.13, size=85, bg=(255, 120, 90))
     add(type="card", t0=T.w(14, 7), t1=T.w(14, 12), text="صعود سريع", x=0.5, y=0.13, size=85, bg=(120, 200, 255))
     add(type="scope", t0=T.w(15, 6), t1=T.w(15, 11), r=0.47, y=0.42)
-    add(type="card", t0=T.w(15, 12), t1=T.l1(15), text="إميلي روبلينغ", anchor="em", dy=-230, size=80, bg=(225, 190, 255))
+    add(type="card", t0=T.w(15, 12), t1=T.l1(15), text="إيميلي روبلينغ", anchor="em", dy=-230, size=80, bg=(225, 190, 255))
     add(type="emoji", t0=T.w(16, 3), t1=T.l1(16), code="23f1", anchor="clk", size=170)
     add(type="emoji", t0=T.w(17, 6), t1=T.l1(17) + 0.6, code="2753", x=0.5, y=0.2, size=260, rot=8)
     return [o for o in O if o]

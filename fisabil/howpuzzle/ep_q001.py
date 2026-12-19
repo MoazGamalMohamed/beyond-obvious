@@ -12,7 +12,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = None
 
-HIGHLIGHT = ["سبعة", "عشر", "مستحيلة", "النصف", "الثلث", "التسع", "ثمانية", "ونصف", "ذبح", "بيع", "كسر", "دقيقة",
+HIGHLIGHT = ["سبعة", "عشر", "مستحيلة", "النصف", "الثلث", "التسع", "نصفها", "وثلثها", "وتسعها", "ثمانية", "ونصف", "ذبح", "بيع", "كسر", "دقيقة",
              "ضحك", "تسعة", "ستة", "اثنان", "والسر", "الناقص", "أحد", "التعليقات", "تابعنا", "الحل", "جوابك"]
 
 P = lambda target, dist, yaw, pitch, lens=32: dict(target=target, dist=dist, yaw=yaw, pitch=pitch, lens=lens)
@@ -135,6 +135,11 @@ def scroll(S, loc=(0, 0, 0), u=1.0):
     S.paper = K.box("will_paper", (0, 0, hgt), (3.4, 0.06, hgt), "tent2", parent=root)
     S.roll = K.cyl("will_bot", (0, 0, 0), 0.22, 3.8, "wood_d", parent=root, rot=(0, math.pi / 2, 0))
     S.seal = K.cyl("will_seal", (0, -0.08, 0.7), 0.42, 0.08, "red", parent=root, rot=(math.pi / 2, 0, 0))
+    S.wlines = []                       # ink "writing" lines that appear as the paper unrolls
+    for k in range(6):
+        w = (2.6, 2.2, 2.5, 1.8, 2.4, 1.4)[k]
+        S.wlines.append((K.box("will_ln%d" % k, (0.9 - w / 2 + 0.4, -0.05, hgt - 0.75 - 0.5 * k), (w, 0.02, 0.1), "wood_d",
+                               parent=root), hgt - 0.75 - 0.5 * k))
     S.will = root
     set_scroll(S, u)
     return root
@@ -148,6 +153,8 @@ def set_scroll(S, u):
     S.roll.location.z = hgt - hgt * u
     S.seal.location.z = hgt - hgt * u + 0.7
     K.hide(S.seal, u < 0.6)
+    for o, z in S.wlines:
+        K.hide(o, z < hgt - hgt * u + 0.3)
 
 
 def pop_in(obj_root, t, t0, s=1.0, d=0.3):
@@ -537,11 +544,11 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 0, 2.6), 13, -18, 6, 30), P((0.6, 0, 2.8), 9, -10, 4, 30))
         S.c.walk(t, 0.0, head=0.06 * math.sin(t * 2))
-        wink_t = T.w(11, 8)
+        wink_t = T.w(11, 9)
         if wink_t <= t < wink_t + 0.35:
             S.c.eyes[0].scale.z = 0.15
         S.sh.pose(t, arms=(0.3, 0.6), arms_fwd=(0, 1.0), brow=0.5, mouth=0.2)
-    add(T.w(11, 5), b, a, "leftover", SUNSET)
+    add(T.w(11, 6), b, a, "leftover", SUNSET)
 
     # 27 the secret is in the will: 1/2 + 1/3 + 1/9 = 17/18
     def b(S):
@@ -641,7 +648,7 @@ def overlays(T):
     cd = (T.w(7, 5) - T.w(7, 2)) / 3
     for i, n in enumerate("321"):
         add(type="text", t0=T.w(7, 2) + i * cd, t1=T.w(7, 2) + (i + 1) * cd, text=n, x=0.68, y=0.15, size=240, fill=W_)
-    add(type="card", t0=T.w(7, 5), t1=T.l1(7) + 0.15, text="اكتب جوابك", x=0.5, y=0.13, size=110, bg=(255, 214, 40))
+    add(type="card", t0=T.w(7, 5), t1=T.l1(7) + 0.15, text="شاركنا جوابك", x=0.5, y=0.13, size=110, bg=(255, 214, 40))
     add(type="emoji", t0=T.w(7, 5) + 0.15, t1=T.l1(7) + 0.15, code="1f447", x=0.5, y=0.23, size=140)
     add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
     add(type="emoji", t0=T.w(8, 4) + 0.1, t1=T.l1(8) + 0.1, code="1f514", x=0.75, y=0.14, size=140, rot=10)
@@ -650,12 +657,12 @@ def overlays(T):
     add(type="text", t0=T.w(10, 1), t1=T.w(10, 3), text="18 ÷ 2 = 9", x=0.5, y=0.14, size=140, fill=(120, 180, 255))
     add(type="text", t0=T.w(10, 4), t1=T.w(10, 6), text="18 ÷ 3 = 6", x=0.5, y=0.14, size=140, fill=G)
     add(type="text", t0=T.w(10, 7), t1=T.l1(10) + 0.15, text="18 ÷ 9 = 2", x=0.5, y=0.14, size=140, fill=R)
-    add(type="text", t0=T.w(11, 1), t1=T.w(11, 5), text="9 + 6 + 2 = 17", x=0.5, y=0.14, size=135, fill=Y)
-    add(type="emoji", t0=T.w(11, 5) + 0.1, t1=T.l1(11), code="2728", x=0.75, y=0.2, size=150)
-    add(type="card", t0=T.w(11, 8), t1=T.l1(11) + 0.15, text="جمل الشيخ", x=0.4, y=0.14, size=95, bg=W_)
+    add(type="text", t0=T.w(11, 1), t1=T.w(11, 6), text="9 + 6 + 2 = 17", x=0.5, y=0.14, size=135, fill=Y)
+    add(type="emoji", t0=T.w(11, 6) + 0.1, t1=T.l1(11), code="2728", x=0.75, y=0.2, size=150)
+    add(type="card", t0=T.w(11, 9), t1=T.l1(11) + 0.15, text="جمل الشيخ", x=0.4, y=0.14, size=95, bg=W_)
     add(type="pie", t0=T.w(12, 2), t1=T.l1(12) + 0.15, x=0.5, y=0.3, r=250,
         parts=[(1 / 2, (70, 130, 240), T.w(12, 4)), (1 / 3, (70, 190, 90), T.w(12, 5)), (1 / 9, (235, 70, 70), T.w(12, 6))],
-        gap_glow=T.w(12, 7))
+        gap_glow=T.w(12, 7), gap_col=(255, 214, 40))
     add(type="frac", t0=T.w(12, 8), t1=T.l1(12) + 0.15, num=17, den=18, x=0.82, y=0.47, size=130, bg=(255, 214, 40),
         fill=(25, 20, 30))
     add(type="frac", t0=T.w(13, 9), t1=T.l1(13) + 0.15, num=1, den=18, anchor="slot", dy=-120, size=120, bg=R)
@@ -680,7 +687,7 @@ def sfx(T):
           ("tick", T.w(6, 2)), ("tick", T.w(6, 3)), ("sting", T.l0(7)), ("countdown", T.w(7, 2)),
           ("countdown", T.w(7, 2) + (T.w(7, 5) - T.w(7, 2)) / 3), ("countdown", T.w(7, 2) + 2 * (T.w(7, 5) - T.w(7, 2)) / 3),
           ("pop", T.w(7, 5)), ("ding", T.w(8, 4)), ("stamp", T.l0(9)), ("camel", T.w(9, 2)), ("ding", T.w(9, 8)),
-          ("pop", T.w(10, 1)), ("pop", T.w(10, 4)), ("pop", T.w(10, 7)), ("ding", T.w(11, 3)), ("boing", T.w(11, 8)),
+          ("pop", T.w(10, 1)), ("pop", T.w(10, 4)), ("pop", T.w(10, 7)), ("ding", T.w(11, 4)), ("boing", T.w(11, 9)),
           ("pop", T.w(12, 4)), ("pop", T.w(12, 5)), ("pop", T.w(12, 6)), ("ding", T.w(12, 8)), ("pop", T.w(13, 7)),
           ("ding", T.w(13, 7) + 0.1)]
     S += [("tick", T.w(14, 2) + 0.06 * i, -6) for i in range(11)]

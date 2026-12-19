@@ -412,7 +412,8 @@ def draw_overlays(img, ovs, t, cam, W, H, f_px):
                 a0 += 360 * fr
             if ov.get("gap_glow") and t >= ov["gap_glow"]:
                 gg = 0.5 + 0.5 * math.sin((t - ov["gap_glow"]) * 9)
-                d.pieslice((cx - r, cy - r, cx + r, cy + r), a0, 270, fill=(255, 60, 60, int(120 + 120 * gg)),
+                gc = tuple(ov.get("gap_col", (255, 60, 60)))
+                d.pieslice((cx - r, cy - r, cx + r, cy + r), a0, 270, fill=gc + (int(120 + 120 * gg),),
                            outline=(15, 12, 20), width=6)
         elif kind == "frac":   # stacked fraction on a round badge: num over den
             sz = ov.get("size", 120) * pop
@@ -566,6 +567,16 @@ def render_frame(f, C):
         b = look["bubbles"]
         bubbles(img, t, b.get("n", 26), b.get("seed", 7), W, H, tuple(b.get("area", (0, 0, 1, 1))), b.get("rise", 260),
                 b.get("big", 1.0))
+    # sub-cuts inside a long shot: a jump punch-in every SUBCUT seconds plus a slow push, so the picture never rests
+    sc = look.get("subcut", 1.3)
+    if sc:
+        seg, st = int(cam["lt"] // sc), cam["lt"] % sc
+        z = (1.0, 1.10, 1.04, 1.13)[seg % 4] + 0.025 * st / sc
+        if seg and st < 0.16:
+            z += 0.05 * (1 - st / 0.16) ** 2
+        w2, h2 = int(W / z), int(H / z)
+        x0, y0 = (W - w2) // 2, int((H - h2) * 0.42)
+        img = img.crop((x0, y0, x0 + w2, y0 + h2)).resize((W, H), Image.BILINEAR)
     draw_overlays(img, C.ovs, t, cam, W, H, f_px)
     if C.caps:
         caption(img, C.words, t, W, H, C.hl)
