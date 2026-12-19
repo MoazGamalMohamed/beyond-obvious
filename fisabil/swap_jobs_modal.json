@@ -1,50 +1,17 @@
 {
- "_comment": "Dec 19 02:0xZ: wider-span retries of failed 1-word swaps (Modal)",
- "shards": 4,
+ "_comment": "Dec 19 02:1xZ: A14 L0 third voice (Modal GPU)",
+ "shards": 1,
  "jobs": [
   {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017",
-   "line": 2,
-   "words": "تتنفس,فيه",
+   "code": "FS-A14",
+   "base": "gpu_takes_local/FS-A14",
+   "line": 0,
+   "words": "واحد,حط",
    "k": 20,
    "min_clean": 2,
    "tries": 10,
    "strict_pace": true,
-   "why": "moaz Dec 19 «فيه» kasra; 1-word join failed on listener noise on «تتنفس» -> swap both (line end)"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017",
-   "line": 4,
-   "words": "وفيه,غازات",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 10,
-   "strict_pace": true,
-   "why": "moaz Dec 19 «وفيه» kasra; 1-word join failed -> wider span"
-  },
-  {
-   "code": "FS-B14",
-   "base": "gpu_takes_d16/FS-B14",
-   "line": 2,
-   "words": "زي,الأستيك",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 10,
-   "strict_pace": true,
-   "why": "moaz Dec 19 «الأستيك» skip the ي; 1-word join failed -> wider span"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 9,
-   "words": "تمانية,متر",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 10,
-   "strict_pace": true,
-   "why": "moaz Dec 19 «متر» sukun on ت; 1-word join failed -> wider span"
+   "why": "moaz Dec 19 01:21Z «3 voices» in A14: voice lock on L0's first 0.25 s = Mariam 0.77 < stock Yasmin 0.89 (third voice); L3 already re-voiced"
   }
  ]
 }
