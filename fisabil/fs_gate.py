@@ -28,7 +28,7 @@ WORD_MAX = 0.8          # word distance to his nearest rendering that counts as 
 RARE = 0.04             # an outcome seen in fewer than 4% of his vowels of that kind and position
 HARAKAT = re.compile("[\u064b-\u0652]")
 QKEEP = {"قوة", "قوت", "طاقة", "قطب", "موسيقى", "قانون", "قرن", "قارة"}   # educated words whose q Egyptians keep
-QSAY = {"قوة", "قوت", "قوتك", "قوتهم"}   # words moaz says with a real q
+QSAY = {"قوة", "قوت", "قوتك", "قوتهم", "عمق", "عمقها", "عمقه", "عمقهم", "أعمق", "اعمق", "أعمقش"}   # + moaz Dec 19: عمق family = q   # words moaz says with a real q
 MIN_REF = 2             # a word needs this many of his renderings to be judged against them
 _V = lambda x: set(x) <= set("aiu")
 EMPH = set("صضطظقخغر"); PHAR = set("عح")
