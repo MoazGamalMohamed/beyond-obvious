@@ -42,7 +42,9 @@ def lint(text):
         if w in PREPS and i + 1 < len(words) and not compound:
             nx = words[i + 1].rstrip(".,،!؟?:…")
             last = re.findall(MARK, nx)
-            if last and last[-1] in ("\u064e", "\u064f", "\u064b", "\u064c") and not bare(nx).endswith(("ي", "ى", "ا")):
+            bn = bare(nx)
+            exempt = bn.endswith(("ين", "ون")) or (len(bn) == 4 and bn[0] == "أ")   # plural -īna; diptote af'al
+            if not exempt and last and last[-1] in ("\u064e", "\u064f", "\u064b", "\u064c") and not bare(nx).endswith(("ي", "ى", "ا")):
                 bad.append(f"«{w} {nx}»: a noun after a preposition takes kasra.")
     return bad
 
