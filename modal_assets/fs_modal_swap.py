@@ -1,0 +1,118 @@
+"""Fi Sabil word swaps on Modal CPU containers (moaz Dec 19: "any free GPU we can use to speed this up?" / "we already
+have modal working"). The Modal account has no card, so GPU functions are off; the win is PARALLELISM: one GitHub job
+fans every shard of swap_jobs.json out to its own 8-vCPU Modal container, outside GitHub's ~40-job cap shared with
+the posting workflows.
+
+Same voicer and rules as .github/workflows/fisabil_swap.yml: Mohammed = VoiceTut + LoRA r1..r5 ("merged860"),
+Mariam = VoiceTut + LoRA mariam_m3 ("mergedM3"); fs_swap_jobs.py -> fs_swap.py for this shard's (base, line) groups.
+Private inputs live ONLY in the private Modal volume "fs-voice-private" (fs_private.tar, fs_mariam.tar; copied there
+by the workflow from moaz's private Kaggle datasets). The merged voices are cached in the same volume.
+Returned per shard: its base take folders + its results, unpacked into fisabil/ for the workflow's commit.
+
+  modal run modal_assets/fs_modal_swap.py          (reads fisabil/swap_jobs.json; bases must already be on disk)
+"""
+import io, os, sys, json, tarfile, subprocess, shutil, time
+import modal
+
+app = modal.App("fs-swap")
+vol = modal.Volume.from_name("fs-voice-private", create_if_missing=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+PIP = ["voicetut-tts==0.1.1", "omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553",
+       "peft==0.22.0", "faster-whisper==1.2.1", "ctranslate2==4.9.2", "transformers==5.26.0", "accelerate==1.16.0",
+       "huggingface_hub==2.6.0", "praat-parselmouth==0.4.7", "pyloudnorm==0.2.0", "librosa==0.11.0", "soundfile==0.14.0",
+       "soxr==1.2.0", "pycairo", "pydub", "tensorboardx", "webdataset", "six"]
+img = (modal.Image.debian_slim(python_version="3.11")
+       .apt_install("git", "ffmpeg", "libcairo2-dev", "pkg-config", "build-essential")
+       .pip_install(*PIP)
+       .pip_install("torch==2.6.0", "torchaudio==2.6.0", index_url="https://download.pytorch.org/whl/cpu")
+       .add_local_dir(os.path.join(HERE, "..", "fisabil"), "/src/fisabil",
+                      ignore=["out/**", "vo/**", "videos/**", "docs/**", "gpu_takes/**", "assets/**", "music/**",
+                              "films/**", "**/*.mp4", "**/__pycache__/**"]))
+SNAP = "b36bdf4416864d84f47ca77ce3decf34f6ab16cc"
+
+
+def _private():
+    p = "/tmp/priv"
+    if not os.path.exists(p + "/voice_lora/mariam_m3"):
+        os.makedirs(p, exist_ok=True)
+        for t in ("fs_private.tar", "fs_mariam.tar"):
+            with tarfile.open(f"/vol/{t}") as tf:
+                tf.extractall(p)
+    assert os.path.exists(p + "/voice_lora/r5/adapter_config.json") and os.path.exists(p + "/voice_lora/mariam_m3/adapter_config.json")
+    return p
+
+
+def _merge(b, a, o, base):
+    r = subprocess.run([sys.executable, "-m", "omnivoice.cli.merge_lora", "--base_model", b, "--lora_adapter", a,
+                        "--output_dir", o], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError((r.stdout + r.stderr)[-1500:])
+    shutil.copytree(base + "/reference_speakers", o + "/reference_speakers", dirs_exist_ok=True)
+
+
+def _models(p):
+    """merged860 (r1..r5 chained, as the GitHub swap workflow) and mergedM3, cached in the volume after the first run"""
+    m, e = "/vol/merged860", "/vol/mergedM3"
+    if os.path.exists(m + "/DONE") and os.path.exists(e + "/DONE"):
+        return m, e
+    from huggingface_hub import snapshot_download
+    base = snapshot_download("mohammedaly22/VoiceTut-TTS", revision=SNAP)
+    if not os.path.exists(m + "/DONE"):
+        prev = base
+        for r in ("r1", "r2", "r3", "r4", "r5"):
+            out = f"/tmp/m_{r}"; _merge(prev, f"{p}/voice_lora/{r}", out, base); prev = out
+        shutil.copytree(prev, m, dirs_exist_ok=True); open(m + "/DONE", "w").close()
+    if not os.path.exists(e + "/DONE"):
+        _merge(base, f"{p}/voice_lora/mariam_m3", "/tmp/m_e", base)
+        shutil.copytree("/tmp/m_e", e, dirs_exist_ok=True); open(e + "/DONE", "w").close()
+    vol.commit()
+    return m, e
+
+
+@app.function(image=img, volumes={"/vol": vol}, cpu=4.0, memory=16384, timeout=60 * 60)
+def prepare():
+    """merge once (cached) before the shards start, so they do not all merge at the same time"""
+    return _models(_private())
+
+
+@app.function(image=img, volumes={"/vol": vol}, cpu=8.0, memory=16384, timeout=5 * 3600)
+def shard(i, n):
+    p = _private(); m, e = _models(p)
+    env = dict(os.environ, FS_DEVICE="cpu", FS_THREADS="8", FS_VOICE_MODEL=m, FS_VOICE_MODEL_E=e, FS_SSL_REF="0",
+               FS_NATIVE_DIR=p + "/native", FS_NATIVE_PRIVATE=p + "/priv/", PYTHONUNBUFFERED="1",
+               SWAP_SHARD=str(i), SWAP_SHARDS=str(n), HF_HUB_DISABLE_PROGRESS_BARS="1")
+    os.chdir("/src/fisabil")
+    bases = subprocess.run([sys.executable, "-I", "fs_swap_jobs.py", "--bases"], env=env, capture_output=True,
+                           text=True).stdout.split()
+    t0 = time.time()
+    r = subprocess.run([sys.executable, "-I", "fs_swap_jobs.py"], env=env, capture_output=True, text=True)
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for b in bases:
+            if os.path.exists(b):
+                tf.add(b, arcname=b)
+    res = open("swap_results.txt").read() if os.path.exists("swap_results.txt") else ""
+    return {"shard": i, "rc": r.returncode, "min": round((time.time() - t0) / 60, 1), "results": res,
+            "log": (r.stdout + r.stderr)[-20000:], "tar": buf.getvalue()}
+
+
+@app.local_entrypoint()
+def main():
+    src = os.path.join(HERE, "..", "fisabil")
+    cfg = json.load(open(os.path.join(src, "swap_jobs.json"), encoding="utf-8"))
+    n = len(json.loads(subprocess.run([sys.executable, "-I", "fs_swap_jobs.py", "--plan"], cwd=src,
+                                      capture_output=True, text=True).stdout))
+    print(f"{len(cfg['jobs'])} jobs in {n} shards -> {n} Modal containers", flush=True)
+    print("voices:", prepare.remote(), flush=True)
+    allres = []
+    for res in shard.starmap([(i, n) for i in range(n)], return_exceptions=True):
+        if isinstance(res, Exception):
+            print("SHARD FAILED", repr(res)[:800], flush=True); continue
+        with tarfile.open(fileobj=io.BytesIO(res.pop("tar")), mode="r:gz") as tf:
+            tf.extractall(src)
+        print(f"=== shard {res['shard']} rc={res['rc']} {res['min']} min ===\n{res['log'][-6000:]}", flush=True)
+        allres.append(res["results"].strip())
+    os.makedirs(os.path.join(src, "swap_logs"), exist_ok=True)
+    out = "\n".join(x for x in allres if x) + "\n"
+    open(os.path.join(src, "swap_logs", f"modal_{os.environ.get('GITHUB_RUN_ID', 'local')}.txt"), "w").write(out)
+    print("=== results ===\n" + out)
