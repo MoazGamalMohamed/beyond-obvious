@@ -25,6 +25,9 @@ img = (modal.Image.debian_slim(python_version="3.11")
        .apt_install("git", "ffmpeg", "libcairo2-dev", "pkg-config", "build-essential")
        .pip_install(*PIP)
        .pip_install("torch==2.6.0", "torchaudio==2.6.0")       # CUDA 12.4 build (as on the Kaggle T4)
+       # Dec 19: on CUDA, transformers "kernelizes" the model through the `kernels` package, which fetches hub kernels
+       # and crashed every GPU take at load (first T4 run). The CPU runners never had it: remove it, same model math.
+       .run_commands("pip uninstall -y kernels || true")
        .add_local_dir(os.path.join(HERE, "..", "fisabil"), "/src/fisabil",
                       ignore=["out/**", "vo/**", "videos/**", "docs/**", "gpu_takes/**", "assets/**", "music/**",
                               "films/**", "**/*.mp4", "**/__pycache__/**"]))
