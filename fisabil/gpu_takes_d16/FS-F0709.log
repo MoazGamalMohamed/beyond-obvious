@@ -1,0 +1,69 @@
+FS-F0709 third pass ['3', '4'] replaced 2 still []
+FS-F0709 FIXED
+
+--- voicer log ---
+CPU: unknown | cores 14 | threads 4
+VOICE MODEL P: /vol/merged860 | E: /vol/mergedM3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 7 s, trim 28 s, checks 33 s
+[0] take 4: score=3 ear=[] sound=[] pauses=[] voice=OK heavy=['الصَّحْرَا'] same=[] hes=[]
+   time: synth 6 s, trim 8 s, checks 15 s
+[0] take 4: score=3 ear=[] sound=[] pauses=[] voice=OK heavy=['الصَّحْرَا'] same=[] hes=[]
+   time: synth 6 s, trim 8 s, checks 15 s
+[0] take 4: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 0: score=0 takes=3 126s unref=['الصَّحْرَا', 'وِبَس']
+   time: synth 8 s, trim 8 s, checks 15 s
+[1] take 8: score=8 ear=[] sound=[('غَطَا', 'vowel_rare'), ('وِبِتِسْقَع', 'vowel_rare')] pauses=[('غطا', 0.34)] voice=OK heavy=[] same=[] hes=['rushed: 21 phones/s vs', 'rushed: 25 phones/s vs']
+   time: synth 8 s, trim 8 s, checks 15 s
+[1] take 8: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 30 phones/s vs']
+   time: synth 9 s, trim 8 s, checks 15 s
+[1] take 8: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   => line 1: score=2 takes=3 95s unref=['غَطَا', 'وِبِتِسْقَع', 'غَطَا']
+   time: synth 7 s, trim 8 s, checks 15 s
+[2] take 3: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 2: score=0 takes=1 29s unref=['البَطَّانِيَّة', 'رَايْحَة']
+   time: synth 7 s, trim 7 s, checks 14 s
+[3] take 0: score=3 ear=['والشورت'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 7 s, checks 14 s
+[3] take 0: score=3 ear=['والشورت'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 8 s, checks 15 s
+[3] take 0: score=3 ear=['والشورت'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 3: score=3 takes=3 87s unref=['وِالشُّورْت']
+   time: synth 6 s, trim 7 s, checks 14 s
+[4] take 1: score=3 ear=['والشورت'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 7 s, checks 14 s
+[4] take 1: score=3 ear=['والشورت'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 7 s, checks 14 s
+[4] take 1: score=3 ear=['والشورت'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 4: score=3 takes=3 84s unref=['وِالشُّورْت']
+VOICEDONE
+CPU: unknown | cores 14 | threads 4
+VOICE MODEL P: /vol/merged860 | E: /vol/mergedM3
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 8 s, trim 11 s, checks 19 s
+[3] take 0: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 3: score=0 takes=1 37s unref=['وِالشُّورْت']
+   time: synth 6 s, trim 8 s, checks 15 s
+[4] take 1: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 4: score=0 takes=1 29s unref=['وِالشُّورْت']
+VOICEDONE

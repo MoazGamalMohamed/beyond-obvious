@@ -1,0 +1,165 @@
+FS-F1103 retried ['4', '5', '6', '8'] replaced 3
+FS-F1103 third pass ['2', '4', '6', '8'] replaced 3 still ['8']
+FS-F1103 FIXED
+
+--- voicer log ---
+ time: synth 7 s, trim 8 s, checks 16 s
+[13] take 7: score=3 ear=[] sound=[('أَرْبَع', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 30 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[13] take 7: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+   => line 13: score=2 takes=3 92s unref=['المَصْرِيِّين', 'سَاعَاتِيَّة', 'أَرْبَع']
+VOICEDONE
+CPU: unknown | cores 20 | threads 4
+VOICE MODEL P: /vol/merged860 | E: /vol/mergedM3
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   time: synth 12 s, trim 12 s, checks 21 s
+[4] take 11: score=9 ear=[] sound=[('وِمِن', 'not_like_moaz'), ('تْوَطَّى', 'vowel_rare')] pauses=[] voice=OK heavy=['تْوَطَّى'] same=[] hes=['«اللي» 0.18s, dip 90 m', 'rushed: 40 phones/s vs']
+   word rule: فات فات: final ت before the pause not heard (f aa) f aa
+   time: synth 11 s, trim 8 s, checks 18 s
+[4] take 11: score=20 ear=['فات'] sound=[('تْوَطَّى', 'vowel_rare')] pauses=[('توطى', 0.48)] voice=DRIFT heavy=['المَيَّة'] same=[] hes=['«اللي» 0.18s, dip 80 m', 'rushed: 25 phones/s vs', 'rushed: 40 phones/s vs']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   word rule: فات فات: final ت before the pause not heard (f aa) f aa
+   time: synth 10 s, trim 9 s, checks 17 s
+[4] take 11: score=12 ear=['فات'] sound=[] pauses=[('علامات', 0.33)] voice=OK heavy=['المَيَّة'] same=[] hes=['«اللي» 0.17s, dip 90 m', 'rushed: 40 phones/s vs']
+   time: synth 11 s, trim 8 s, checks 18 s
+[4] take 11: score=19 ear=[] sound=[('وِمِن', 'not_like_moaz')] pauses=[('علامات', 0.28), ('توطى', 0.36)] voice=DRIFT heavy=['المَيَّة'] same=[] hes=['«اللي» 0.20s, dip 80 m', 'rushed: 25 phones/s vs', 'rushed: 25 phones/s vs']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 10 s, trim 8 s, checks 18 s
+[4] take 11: score=12 ear=[] sound=[('عَلِيه', 'not_like_moaz'), ('تْوَطَّى', 'vowel_rare')] pauses=[] voice=OK heavy=['المَيَّة', 'تْوَطَّى'] same=[] hes=['«اللي» 0.17s, dip 90 m', 'rushed: 29 phones/s vs']
+   time: synth 11 s, trim 8 s, checks 17 s
+[4] take 11: score=15 ear=['توطي'] sound=[('عَلَامَات', 'vowel_rare'), ('تْوَطَّى', 'vowel_rare'), ('تْوَطَّى', 'vowel_rare')] pauses=[('علامات', 0.34)] voice=OK heavy=['المَيَّة'] same=[] hes=['«اللي» 0.18s, dip 80 m', 'rushed: 33 phones/s vs']
+   => line 4: score=9 takes=6 230s unref=['عَلَامَات', 'تْوَطَّى', 'تِعْرَفِي', 'الوَقْت', 'فَات']
+   time: synth 6 s, trim 8 s, checks 16 s
+[5] take 4: score=1 ear=[] sound=[('الرَّمْلِيَّة', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 5: score=1 takes=1 31s unref=['الرَّمْلِيَّة', 'بَس', 'بِالمَيَّة']
+   time: synth 11 s, trim 8 s, checks 18 s
+[6] take 9: score=8 ear=['يفضي'] sound=[('المَيَّة', 'not_like_moaz'), ('يِفْضَى', 'vowel_rare')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=[]
+   time: synth 10 s, trim 9 s, checks 18 s
+[6] take 9: score=9 ear=['يفضي'] sound=[('المَيَّة', 'not_like_moaz'), ('الإِنَاء', 'vowel_rare'), ('يِفْضَى', 'vowel_rare')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=[]
+   time: synth 11 s, trim 8 s, checks 17 s
+[6] take 9: score=7 ear=['يفضي'] sound=[('المَيَّة', 'not_like_moaz')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=[]
+   time: synth 10 s, trim 8 s, checks 18 s
+[6] take 9: score=5 ear=[] sound=[('المَيَّة', 'not_like_moaz'), ('يِفْضَى', 'vowel_rare')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=[]
+   time: synth 11 s, trim 9 s, checks 18 s
+[6] take 9: score=14 ear=['يفضي'] sound=[('المَيَّة', 'not_like_moaz'), ('بِتِنْزِل', 'vowel_rare'), ('يِفْضَى', 'vowel_rare')] pauses=[] voice=DRIFT heavy=['المَيَّة'] same=[] hes=[]
+   time: synth 10 s, trim 9 s, checks 18 s
+[6] take 9: score=5 ear=[] sound=[('المَيَّة', 'not_like_moaz'), ('بِتِنْزِل', 'vowel_rare')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=[]
+   => line 6: score=5 takes=6 223s unref=['بَس', 'بِتِنْزِل', 'الإِنَاء', 'مَلْيَان', 'وِأَبْطَأ', 'يِفْضَى']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=8 ear=['تلات'] sound=[('آلَاف', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 36 phones/s vs', 'rushed: 36 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=4 ear=['تلات'] sound=[('آلَاف', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=13 ear=[] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 30 phones/s vs', 'rushed: 36 phones/s vs', 'rushed: 36 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=16 ear=['تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 30 phones/s vs', 'rushed: 33 phones/s vs', 'rushed: 33 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 17 s
+[8] take 6: score=19 ear=['سلام', 'تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 38 phones/s vs', 'rushed: 36 phones/s vs', 'rushed: 36 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=14 ear=['يا', 'سلام', 'تلات'] sound=[('آلَاف', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 60 phones/s vs', 'rushed: 50 phones/s vs']
+   => line 8: score=4 takes=6 185s unref=['هَنْدَسَة', 'تَلَت']
+VOICEDONE
+CPU: unknown | cores 20 | threads 4
+VOICE MODEL P: /vol/merged860 | E: /vol/mergedM3
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.bias   | UNEXPECTED |  | 
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 10 s, trim 11 s, checks 20 s
+[2] take 7: score=11 ear=[] sound=[('وِتَحْت', 'light_heavy'), ('صُغَيَّر', 'heavy_light')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 9 s, trim 8 s, checks 17 s
+[2] take 7: score=3 ear=[] sound=[('الحَجَر', 'not_like_moaz')] pauses=[('الحجر', 0.28)] voice=OK heavy=[] same=[] hes=[]
+   time: synth 9 s, trim 8 s, checks 17 s
+[2] take 7: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 2: score=0 takes=3 108s unref=['إِنَاء', 'وِتَحْت', 'خُرْم', 'صُغَيَّر']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   word rule: فات فات: final ت before the pause not heard (f aa) f aa
+   time: synth 11 s, trim 9 s, checks 18 s
+[4] take 11: score=13 ear=['فات'] sound=[('وِمِن', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['«اللي» 0.16s, dip 80 m', 'rushed: 22 phones/s vs']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   word rule: فات فات: final ت before the pause not heard (f aa) f aa
+   time: synth 10 s, trim 8 s, checks 19 s
+[4] take 11: score=15 ear=['توطي', 'فات'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 22 phones/s vs', 'rushed: 22 phones/s vs']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   word rule: فات فات: final ت before the pause not heard (f aa) f aa
+   time: synth 11 s, trim 9 s, checks 18 s
+[4] take 11: score=11 ear=['فات'] sound=[('تْوَطَّى', 'vowel_rare'), ('تْوَطَّى', 'vowel_rare')] pauses=[('توطى', 0.31)] voice=OK heavy=[] same=[] hes=['«اللي» 0.16s, dip 90 m', 'rushed: 22 phones/s vs']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 10 s, trim 9 s, checks 18 s
+[4] take 11: score=12 ear=['توطي', 'اللي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.21s, dip 90 m', 'rushed: 22 phones/s vs', 'rushed: 40 phones/s vs']
+   time: synth 11 s, trim 8 s, checks 18 s
+[4] take 11: score=13 ear=['توطي'] sound=[('وِمِن', 'not_like_moaz'), ('عَلِيه', 'not_like_moaz'), ('تْوَطَّى', 'vowel_rare'), ('فَات', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.18s, dip 90 m', 'rushed: 31 phones/s vs', 'rushed: 40 phones/s vs']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 11 s, trim 8 s, checks 17 s
+[4] take 11: score=11 ear=['توطي'] sound=[('عَلِيه', 'not_like_moaz')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=['«اللي» 0.15s, dip 150 ', 'rushed: 23 phones/s vs']
+   time: synth 11 s, trim 8 s, checks 18 s
+[4] take 11: score=8 ear=['توطي'] sound=[('تْوَطَّى', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.18s, dip 90 m', 'rushed: 21 phones/s vs']
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 11 s, trim 8 s, checks 18 s
+[4] take 11: score=8 ear=[] sound=[('عَلِيه', 'not_like_moaz')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=['«اللي» 0.17s, dip 140 ', 'rushed: 25 phones/s vs']
+   word rule: فات فات: final ت before the pause not heard (f aa) f aa
+   time: synth 11 s, trim 9 s, checks 18 s
+[4] take 11: score=9 ear=['فات'] sound=[] pauses=[('علامات', 0.4)] voice=OK heavy=[] same=[] hes=['«اللي» 0.20s, dip 80 m', 'rushed: 40 phones/s vs']
+   time: synth 11 s, trim 8 s, checks 18 s
+[4] take 11: score=6 ear=[] sound=[('وِمِن', 'not_like_moaz'), ('عَلِيه', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.20s, dip 90 m', 'rushed: 31 phones/s vs']
+   => line 4: score=6 takes=10 370s unref=['عَلَامَات', 'تْوَطَّى', 'تِعْرَفِي', 'الوَقْت', 'فَات']
+   time: synth 11 s, trim 8 s, checks 18 s
+[6] take 9: score=3 ear=['يفضي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 10 s, trim 9 s, checks 18 s
+[6] take 9: score=3 ear=['يفضي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 11 s, trim 8 s, checks 18 s
+[6] take 9: score=7 ear=[] sound=[] pauses=[('مليان', 0.39)] voice=OK heavy=['يِفْضَى'] same=[] hes=['rushed: 27 phones/s vs']
+   time: synth 10 s, trim 8 s, checks 19 s
+[6] take 9: score=4 ear=['يفضي'] sound=[('يِفْضَى', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 11 s, trim 8 s, checks 19 s
+[6] take 9: score=7 ear=[] sound=[('المَيَّة', 'not_like_moaz'), ('يِفْضَى', 'vowel_rare')] pauses=[('مليان', 0.36)] voice=OK heavy=['المَيَّة'] same=[] hes=[]
+   time: synth 10 s, trim 9 s, checks 19 s
+[6] take 9: score=1 ear=[] sound=[('يِفْضَى', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 6: score=1 takes=6 224s unref=['بَس', 'بِتِنْزِل', 'الإِنَاء', 'مَلْيَان', 'وِأَبْطَأ', 'يِفْضَى']
+   time: synth 7 s, trim 8 s, checks 17 s
+[8] take 6: score=13 ear=['يا', 'سلام', 'تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 80 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=19 ear=['تلات'] sound=[('تَلَت', 'light_heavy'), ('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 37 phones/s vs', 'rushed: 42 phones/s vs', 'rushed: 42 phones/s vs']
+   time: synth 7 s, trim 9 s, checks 17 s
+[8] take 6: score=12 ear=[] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz'), ('تَلَت', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'rushed: 50 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=16 ear=['تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 30 phones/s vs', 'rushed: 38 phones/s vs', 'rushed: 38 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=11 ear=['تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 37 phones/s vs', 'rushed: 42 phones/s vs', 'rushed: 42 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 17 s
+[8] take 6: score=11 ear=['تلات'] sound=[('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 37 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=18 ear=['يا', 'سلام', 'تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 31 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 17 s
+[8] take 6: score=11 ear=['تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 37 phones/s vs', 'rushed: 36 phones/s vs', 'rushed: 36 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=16 ear=['تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 37 phones/s vs', 'rushed: 42 phones/s vs', 'rushed: 42 phones/s vs']
+   time: synth 7 s, trim 8 s, checks 16 s
+[8] take 6: score=9 ear=['تلات'] sound=[('سَلَام', 'not_like_moaz'), ('آلَاف', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 50 phones/s vs', 'rushed: 50 phones/s vs']
+   => line 8: score=9 takes=10 312s unref=['هَنْدَسَة', 'تَلَت']
+VOICEDONE

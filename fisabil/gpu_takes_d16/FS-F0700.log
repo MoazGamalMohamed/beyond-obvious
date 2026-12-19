@@ -1,0 +1,154 @@
+FS-F0700 retried ['2', '8'] replaced 2
+FS-F0700 third pass ['2', '6', '9'] replaced 3 still []
+FS-F0700 FIXED
+
+--- voicer log ---
+CPU: unknown | cores 20 | threads 4
+VOICE MODEL P: /vol/merged860 | E: /vol/mergedM3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53/tree/main/additional_chat_templates
+Rate limited. Waiting 184.0s before retry [Retry 1/5].
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 6 s, trim 24 s, checks 20 s
+[0] take 7: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 27 phones/s vs']
+   time: synth 5 s, trim 5 s, checks 11 s
+[0] take 7: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 0: score=0 takes=2 71s unref=['رَايْحَة', 'رِحْلِت', 'الصَّحْرَا', 'شُورْت', 'وِتِيشِيرْت', 'بَس']
+   time: synth 5 s, trim 5 s, checks 10 s
+[1] take 2: score=5 ear=[] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 5 s, trim 6 s, checks 10 s
+[1] take 2: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 1: score=0 takes=2 42s unref=['خُدِي', 'بَطَّانِيَّة']
+   time: synth 5 s, trim 5 s, checks 10 s
+[2] take 5: score=20 ear=['بطانيه', 'في', 'الصحرا'] sound=[('الدُّنْيَا', 'not_like_moaz')] pauses=[('الصحرا؟', 0.62)] voice=DRIFT heavy=['بَطَّانِيَّة'] same=[] hes=[]
+   time: synth 5 s, trim 5 s, checks 10 s
+[2] take 5: score=11 ear=[] sound=[('الصَّحْرَا', 'heavy_light'), ('الدُّنْيَا', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 31 phones/s vs']
+   time: synth 5 s, trim 5 s, checks 10 s
+[2] take 5: score=16 ear=['بطانيه', 'في', 'الصحرا'] sound=[('الدُّنْيَا', 'not_like_moaz'), ('الصَّحْرَا', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   => line 2: score=11 takes=3 60s unref=['بَطَّانِيَّة', 'الصَّحْرَا']
+   time: synth 6 s, trim 5 s, checks 10 s
+[3] take 4: score=5 ear=[] sound=[('الضُّهْر', 'not_like_moaz'), ('دَرَجَة', 'not_like_moaz')] pauses=[] voice=OK heavy=['تِوْصَل'] same=[] hes=[]
+   time: synth 6 s, trim 5 s, checks 10 s
+[3] take 4: score=6 ear=[] sound=[('الضُّهْر', 'not_like_moaz')] pauses=[] voice=OK heavy=['تِوْصَل'] same=[] hes=['rushed: 31 phones/s vs']
+   time: synth 7 s, trim 5 s, checks 10 s
+[3] take 4: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 3: score=0 takes=3 63s unref=['تِوْصَل', 'أَرْبِعِين']
+   time: synth 7 s, trim 5 s, checks 11 s
+[4] take 6: score=4 ear=[] sound=[('أَقَلّ', 'not_like_moaz'), ('لِعَشَرَة', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   time: synth 7 s, trim 5 s, checks 11 s
+[4] take 6: score=2 ear=[] sound=[('أَقَلّ', 'not_like_moaz'), ('لِعَشَرَة', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 5 s, checks 11 s
+[4] take 6: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 4: score=0 takes=3 68s unref=['وِقَبْل', 'الفَجْر', 'تِنْزِل', 'لِعَشَرَة']
+   time: synth 4 s, trim 5 s, checks 10 s
+[5] take 4: score=3 ear=['ازاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 5 s, trim 5 s, checks 10 s
+[5] take 4: score=3 ear=['ازاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 4 s, trim 5 s, checks 11 s
+[5] take 4: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 5: score=0 takes=3 59s unref=['ازَّاي']
+   time: synth 7 s, trim 5 s, checks 11 s
+[6] take 7: score=10 ear=['طريقه'] sound=[('طَرِيقِت', 'heavy_light')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 22 phones/s vs', 'rushed: 21 phones/s vs']
+   time: synth 7 s, trim 5 s, checks 11 s
+[6] take 7: score=3 ear=['طريقه'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 6 s, checks 12 s
+[6] take 7: score=14 ear=['سر'] sound=[('بَسِيط', 'heavy_light'), ('طَرِيقِت', 'heavy_light')] pauses=[] voice=OK heavy=['بَسِيط'] same=[] hes=['rushed: 23 phones/s vs']
+   => line 6: score=3 takes=3 71s unref=['سِرّ', 'بَسِيط', 'بَس', 'هَيْغَيَّر', 'طَرِيقِت', 'شُوفَك', 'لِلدُّنْيَا']
+   time: synth 5 s, trim 5 s, checks 11 s
+[7] take 3: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 7: score=0 takes=1 21s unref=['الصَّحْرَا', 'شَخْصِيِّتِين']
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   time: synth 6 s, trim 5 s, checks 11 s
+[8] take 4: score=3 ear=['واحدة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   time: synth 6 s, trim 5 s, checks 11 s
+[8] take 4: score=13 ear=['تلج', 'واحدة'] sound=[('بِالظَّبْط', 'not_like_moaz'), ('تَلْج', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 5 s, checks 11 s
+[8] take 4: score=6 ear=['واحدة'] sound=[('بِالظَّبْط', 'heavy_light')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   time: synth 6 s, trim 5 s, checks 12 s
+[8] take 4: score=10 ear=['واحدة'] sound=[('بِالظَّبْط', 'heavy_light'), ('وَاحْدَة', 'light_heavy'), ('بِالظَّبْط', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   ear note (b before the final stop, bursts 0 ): بالظبط
+   time: synth 6 s, trim 5 s, checks 11 s
+[8] take 4: score=5 ear=[] sound=[('وَاحْدَة', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   ear note (b before the final stop, bursts 0 ): بالظبط
+   final ة long: وواحدة w a < a H d aa
+   time: synth 6 s, trim 5 s, checks 11 s
+[8] take 4: score=8 ear=['واحدة', 'وواحدة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 80 phones/s vs']
+   => line 8: score=3 takes=6 137s unref=['وِوَاحْدَة', 'تَلْج']
+   time: synth 5 s, trim 5 s, checks 10 s
+[9] take 5: score=3 ear=[] sound=[('قُول', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 5 s, trim 5 s, checks 10 s
+[9] take 5: score=3 ear=[] sound=[('قُول', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 5 s, trim 6 s, checks 11 s
+[9] take 5: score=5 ear=[] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   => line 9: score=3 takes=3 62s unref=['قُول', 'أَقْلَع', 'البَطَّانِيَّة']
+VOICEDONE
+CPU: unknown | cores 20 | threads 4
+VOICE MODEL P: /vol/merged860 | E: /vol/mergedM3
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 6 s, trim 8 s, checks 12 s
+[2] take 5: score=14 ear=['بطانيه', 'في', 'الصحرا'] sound=[('الصَّحْرَا', 'vowel_rare')] pauses=[('الصحرا؟', 0.64)] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   time: synth 5 s, trim 5 s, checks 11 s
+[2] take 5: score=9 ear=[] sound=[('الدُّنْيَا', 'not_like_moaz'), ('الصَّحْرَا', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   time: synth 5 s, trim 5 s, checks 11 s
+[2] take 5: score=9 ear=[] sound=[('الدُّنْيَا', 'not_like_moaz'), ('بَطَّانِيَّة', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 22 phones/s vs']
+   time: synth 5 s, trim 5 s, checks 11 s
+[2] take 5: score=9 ear=['الصحرا', 'الدنيا'] sound=[('الدُّنْيَا', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 60 phones/s vs']
+   time: synth 5 s, trim 5 s, checks 11 s
+[2] take 5: score=4 ear=[] sound=[('دَه', 'light_heavy'), ('الدُّنْيَا', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 5 s, trim 5 s, checks 12 s
+[2] take 5: score=3 ear=[] sound=[('الصَّحْرَا', 'heavy_light')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 2: score=3 takes=6 131s unref=['بَطَّانِيَّة', 'الصَّحْرَا']
+   time: synth 6 s, trim 5 s, checks 11 s
+[8] take 4: score=1 ear=[] sound=[('تَلْج', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 8: score=1 takes=1 23s unref=['وِوَاحْدَة', 'تَلْج']
+VOICEDONE
+CPU: unknown | cores 20 | threads 4
+VOICE MODEL P: /vol/merged860 | E: /vol/mergedM3
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.bias   | UNEXPECTED |  | 
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.11/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+   time: synth 6 s, trim 8 s, checks 12 s
+[2] take 5: score=16 ear=['بطانيه', 'في', 'الصحرا'] sound=[('الدُّنْيَا', 'not_like_moaz'), ('الصَّحْرَا', 'vowel_rare')] pauses=[('الصحرا؟', 0.61)] voice=OK heavy=['الصَّحْرَا'] same=[] hes=[]
+   time: synth 5 s, trim 5 s, checks 10 s
+[2] take 5: score=1 ear=[] sound=[('الدُّنْيَا', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 2: score=1 takes=2 45s unref=['بَطَّانِيَّة', 'الصَّحْرَا']
+   time: synth 7 s, trim 5 s, checks 11 s
+[6] take 7: score=12 ear=['سر', 'طريقه'] sound=[('بَسِيط', 'heavy_light'), ('طَرِيقِت', 'heavy_light')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 5 s, checks 11 s
+[6] take 7: score=12 ear=['طريقه', 'بس (vowel/h after s: b a ss a)'] sound=[('هَيْغَيَّر', 'vowel_rare')] pauses=[] voice=OK heavy=['بَسِيط'] same=[] hes=['rushed: 22 phones/s vs']
+   time: synth 7 s, trim 5 s, checks 11 s
+[6] take 7: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 6: score=0 takes=3 69s unref=['سِرّ', 'بَسِيط', 'بَس', 'هَيْغَيَّر', 'طَرِيقِت', 'شُوفَك', 'لِلدُّنْيَا']
+   time: synth 5 s, trim 5 s, checks 10 s
+[9] take 5: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 9: score=0 takes=1 20s unref=['قُول', 'أَقْلَع', 'البَطَّانِيَّة']
+VOICEDONE
