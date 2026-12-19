@@ -1,17 +1,94 @@
 {
- "_comment": "Dec 19 03:5xZ: A13 L0 on GPU",
- "shards": 1,
+ "_comment": "Dec 19 03:5xZ: redo lost OKs + whole-line A13 L4, A14 L0, A15 L0/L2",
+ "shards": 8,
  "jobs": [
   {
-   "code": "FS-A13",
-   "base": "gpu_takes_local/FS-A13",
-   "line": 0,
-   "words": "من,الدور,العاشر",
+   "code": "FS-A15",
+   "base": "gpu_takes_local/FS-A15",
+   "line": 3,
+   "words": "أعمق,من",
    "k": 40,
    "min_clean": 8,
    "tries": 24,
    "strict_pace": false,
-   "why": "moaz Dec 19 01:06Z «الدور العاشر» like L2 (A13 airs 17:00Z); GitHub CPU run still going after 2.5 h -> GPU too"
+   "why": "«عمق» family = ق; redo (the OK result was lost to a ledger merge conflict, fixed)"
+  },
+  {
+   "code": "FS-A25",
+   "base": "gpu_takes_d16/FS-A25",
+   "line": 3,
+   "words": "أعمق,حفرة",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "«عمق» family = ق; redo (the OK result was lost to a ledger merge conflict, fixed)"
+  },
+  {
+   "code": "FS-T008",
+   "base": "gpu_takes_d16/FS-T008",
+   "line": 1,
+   "words": "عمق,كبير",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "«عمق» family = ق; redo (the OK result was lost to a ledger merge conflict, fixed)"
+  },
+  {
+   "code": "FS-T012",
+   "base": "gpu_takes_d16/FS-T012",
+   "line": 3,
+   "words": "أعمق,وأعمق,جوه",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "«عمق» family = ق; redo (the OK result was lost to a ledger merge conflict, fixed)"
+  },
+  {
+   "code": "FS-A13",
+   "base": "gpu_takes_local/FS-A13",
+   "line": 4,
+   "words": "*",
+   "k": 40,
+   "min_clean": 4,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "moaz Dec 19 «مبيتعورش» shadda on و: word splices failed 3 rounds -> whole line (airs 17:00Z)"
+  },
+  {
+   "code": "FS-A14",
+   "base": "gpu_takes_local/FS-A14",
+   "line": 0,
+   "words": "*",
+   "k": 40,
+   "min_clean": 4,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "A14 third voice at L0 start: splices failed -> whole line"
+  },
+  {
+   "code": "FS-A15",
+   "base": "gpu_takes_local/FS-A15",
+   "line": 0,
+   "words": "*",
+   "k": 40,
+   "min_clean": 4,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "«لأعمق» q: splices failed -> whole line"
+  },
+  {
+   "code": "FS-A15",
+   "base": "gpu_takes_local/FS-A15",
+   "line": 2,
+   "words": "*",
+   "k": 40,
+   "min_clean": 4,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "«وعمقها» q: splices failed -> whole line"
   }
  ]
 }
