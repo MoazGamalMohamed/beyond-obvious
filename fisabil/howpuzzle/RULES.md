@@ -65,3 +65,7 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - «فَمِفْتَاحُهُ» heard with an extra «وَ», «يُضِئْ» garbled, «الْمِصْعَدْ» d→b at a stop: reword or move before a comma.
 - Compound numbers with tanween («سَبْعَةٌ وَعِشْرُونَ»): avoid; hundreds + tens («مِئَتَانِ وَخَمْسُونَ») have no tanween.
 - script_lint misses some mid-line kasra/damma tanween (it caught «مَرَّةً», not «وَاحِدٍ مِنْهُمْ»): grep every ٌ ٍ by hand.
+- (Dec 19 week-4 sweep) An indefinite accusative INSIDE a phrase (adverb or tamyiz: «يَمِينَا وَيَسَارَا», «كَمْ شَخْصَا تَحْتَاجُ»,
+  «خَمْسُونَ دِينَارَا فَقَطْ») is read without its -an: Hamed drops mid-line tanween and the gate cannot hear it missing.
+  Every indefinite noun/adjective must sit right before . ، ؟ ! (waqf), or be made definite / idafa. Scan before gating:
+  regex `\S+َا (?=[^\s،.!؟])` over the tts lines and judge each hit (verbs and pronouns in ـَا are fine).
