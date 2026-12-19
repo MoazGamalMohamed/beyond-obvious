@@ -24,7 +24,7 @@ PIP = ["voicetut-tts==0.1.1", "omnivoice @ git+https://github.com/k2-fsa/OmniVoi
 img = (modal.Image.debian_slim(python_version="3.11")
        .apt_install("git", "ffmpeg", "libcairo2-dev", "pkg-config", "build-essential")
        .pip_install(*PIP)
-       .pip_install("torch==2.6.0", "torchaudio==2.6.0", index_url="https://download.pytorch.org/whl/cpu")
+       .pip_install("torch==2.6.0", "torchaudio==2.6.0")       # CUDA 12.4 build (as on the Kaggle T4)
        .add_local_dir(os.path.join(HERE, "..", "fisabil"), "/src/fisabil",
                       ignore=["out/**", "vo/**", "videos/**", "docs/**", "gpu_takes/**", "assets/**", "music/**",
                               "films/**", "**/*.mp4", "**/__pycache__/**"]))
@@ -75,10 +75,15 @@ def prepare():
     return _models(_private())
 
 
-@app.function(image=img, volumes={"/vol": vol}, cpu=8.0, memory=16384, timeout=5 * 3600)
+# moaz Dec 19 01:52Z: Modal unlocked, monthly cap $29 -> T4 GPU shards; spend is booked in modal_assets/spend.json
+RATE_PER_H = 1.0          # T4 $0.59/h + 4 cores + 16 GiB ~ $0.91/h, rounded UP so the ledger never under-counts
+CAP = 25.0                # stop BEFORE moaz's $29 cap (prepare + image builds are not in the per-shard minutes)
+
+
+@app.function(image=img, volumes={"/vol": vol}, gpu="T4", cpu=4.0, memory=16384, timeout=4 * 3600)
 def shard(i, n):
     p = _private(); m, e = _models(p)
-    env = dict(os.environ, FS_DEVICE="cpu", FS_THREADS="8", FS_VOICE_MODEL=m, FS_VOICE_MODEL_E=e, FS_SSL_REF="0",
+    env = dict(os.environ, FS_DEVICE="cuda", FS_THREADS="4", FS_VOICE_MODEL=m, FS_VOICE_MODEL_E=e, FS_SSL_REF="0",
                FS_NATIVE_DIR=p + "/native", FS_NATIVE_PRIVATE=p + "/priv/", PYTHONUNBUFFERED="1",
                SWAP_SHARD=str(i), SWAP_SHARDS=str(n), HF_HUB_DISABLE_PROGRESS_BARS="1")
     os.chdir("/src/fisabil")
@@ -102,7 +107,12 @@ def main():
     cfg = json.load(open(os.path.join(src, "swap_jobs.json"), encoding="utf-8"))
     n = len(json.loads(subprocess.run([sys.executable, "-I", "fs_swap_jobs.py", "--plan"], cwd=src,
                                       capture_output=True, text=True).stdout))
-    print(f"{len(cfg['jobs'])} jobs in {n} shards -> {n} Modal containers", flush=True)
+    led = os.path.join(HERE, "spend.json"); month = time.strftime("%Y-%m")
+    book = json.load(open(led)) if os.path.exists(led) else {}
+    spent = book.get(month, 0.0)
+    print(f"{len(cfg['jobs'])} jobs in {n} shards -> {n} Modal T4 containers; booked this month ${spent:.2f} of ${CAP}", flush=True)
+    if spent >= CAP:
+        print("MODAL MONTHLY BUDGET REACHED: not starting (use the GitHub CPU swap workflow)", flush=True); sys.exit(4)
     print("voices:", prepare.remote(), flush=True)
     allres = []
     for res in shard.starmap([(i, n) for i in range(n)], return_exceptions=True):
@@ -112,6 +122,8 @@ def main():
             tf.extractall(src)
         print(f"=== shard {res['shard']} rc={res['rc']} {res['min']} min ===\n{res['log'][-6000:]}", flush=True)
         allres.append(res["results"].strip())
+        book[month] = round(book.get(month, 0.0) + (res["min"] + 3) / 60 * RATE_PER_H, 3)   # +3 min start-up
+        json.dump(book, open(led, "w"), indent=1)
     os.makedirs(os.path.join(src, "swap_logs"), exist_ok=True)
     out = "\n".join(x for x in allres if x) + "\n"
     open(os.path.join(src, "swap_logs", f"modal_{os.environ.get('GITHUB_RUN_ID', 'local')}.txt"), "w").write(out)

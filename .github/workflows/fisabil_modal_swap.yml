@@ -88,7 +88,7 @@ jobs:
           git checkout -- swap_jobs.json 2>/dev/null || true
           git config user.name "fisabil-bot"; git config user.email "actions@users.noreply.github.com"
           for d in $BASES; do [ -e "$d" ] && git add --sparse "$d"; done
-          git add --sparse swap_logs/ 2>/dev/null || true
+          git add --sparse swap_logs/ ../modal_assets/spend.json 2>/dev/null || true
           git commit -qm "FS swaps on Modal (run $GITHUB_RUN_ID): $(cat swap_logs/modal_${GITHUB_RUN_ID}.txt 2>/dev/null | tr '\n' ';' | cut -c1-400)" || { echo "nothing to commit"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do
             git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
