@@ -1,28 +1,17 @@
 {
- "_comment": "Dec 19 03:4xZ: whole-line P016 L0, P018 L3",
- "shards": 2,
+ "_comment": "Dec 19 03:5xZ: A13 L0 on GPU",
+ "shards": 1,
  "jobs": [
   {
-   "code": "FS-P016",
-   "base": "gpu_takes_d16/FS-P016",
+   "code": "FS-A13",
+   "base": "gpu_takes_local/FS-A13",
    "line": 0,
-   "words": "*",
-   "k": 30,
-   "min_clean": 4,
-   "tries": 16,
+   "words": "من,الدور,العاشر",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
    "strict_pace": false,
-   "why": "moaz Dec 19 «فرقع» ≈ hamza; word splices failed on 8+8 donors (joins) -> whole line (airs Dec 20 7 AM CST)"
-  },
-  {
-   "code": "FS-P018",
-   "base": "gpu_takes_d16/FS-P018",
-   "line": 3,
-   "words": "*",
-   "k": 30,
-   "min_clean": 4,
-   "tries": 16,
-   "strict_pace": false,
-   "why": "moaz Dec 19 «الهزة» fatha on ه; word splices failed (slivers at the join) -> whole line"
+   "why": "moaz Dec 19 01:06Z «الدور العاشر» like L2 (A13 airs 17:00Z); GitHub CPU run still going after 2.5 h -> GPU too"
   }
  ]
 }
