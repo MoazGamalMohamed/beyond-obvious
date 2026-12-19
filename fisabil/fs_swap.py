@@ -351,6 +351,19 @@ def whole_line(base, code, L, K):
     vm = {id(c): vmargin(c) for c in ok}
     print("whole-line voice margins:", sorted(round(v, 3) for v in vm.values()))
     pick = min(ok, key=lambda c: (vm[id(c)] < 0.0, round(pace(c), 2) > 0.10, c["score"], -vm[id(c)], pace(c)))
+    # moaz Dec 19 20:19Z (A14 L4 re-voiced, "has not changed at all"): the line sat ~15 Hz under the same speaker's
+    # other lines of the episode (112 vs 125-131 Hz) = "another man". FS_F0_TARGET (Hz): among the clean takes, take
+    # the one whose median pitch is closest to the speaker's other lines.
+    if os.environ.get("FS_F0_TARGET"):
+        import librosa, numpy as np, soundfile as _sf
+        def f0(c):
+            a, sr = _sf.read(c["path"], dtype="float32"); a = librosa.resample(a, orig_sr=sr, target_sr=16000)
+            f, v, _ = librosa.pyin(a, fmin=70, fmax=400, sr=16000, frame_length=1024, hop_length=160)
+            return float(np.median(f[v])) if v.any() else 0.0
+        tgt = float(os.environ["FS_F0_TARGET"]); F = {id(c): f0(c) for c in ok}
+        print("whole-line median F0 of clean takes:", sorted(round(x) for x in F.values()), "target", tgt)
+        pick = min(ok, key=lambda c: (abs(F[id(c)] - tgt), c["score"]))
+        print(f"picked F0 {F[id(pick)]:.0f} Hz")
     print(f"picked voice margin {vm[id(pick)]:+.3f}")
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):

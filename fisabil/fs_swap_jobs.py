@@ -59,6 +59,8 @@ for j in jobs:
     env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0", FS_SWAP_LINE_WORDS=",".join(
         w for x in jobs if (x["base"], int(x["line"])) == key and not x.get("donor") for w in x["words"].split(",")))
     seen.add(key)
+    if j.get("f0"):
+        env["FS_F0_TARGET"] = str(j["f0"])
     if j.get("min_clean"):
         env["FS_SWAP_MIN_CLEAN"] = str(j["min_clean"])
     if j.get("speed"):
