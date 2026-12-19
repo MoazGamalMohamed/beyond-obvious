@@ -49,3 +49,8 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 | «مِائَةِ» | written alif read as long a by the listeners | spell «مِئَةِ» |
 | «يَكْفِي» | ك heard as ت | other verb («يَبْنِي») |
 | «دَفْعِهْ» at line end | pausal «ـهْ» after kasra lost | end on «ـَهْ» («يُحَرِّكَهْ») |
+| «الثَّالِثَ،», «بَابَانِ،», «حُكَمَاءَ،» | last vowel lost before the comma | waqf form before every comma («الثَّالِثْ،») |
+| «فْرَانْسِيسْكُو» | the voice adds a vowel in the «فْر» cluster | write the Arabic reading «فَرَانْسِيسْكُو» |
+| «الِاثْنَيْنِ» after a vowel | listeners expect «لَا» from the written alif | avoid; use another noun («الْحَكِيمَيْنِ») |
+| «قُبَّعَةَ ... سَوْدَاءَ ... بَيْضَاءُ» in one line | diptote and hat-word endings swallowed | say the colour as «اللَّوْنُ الْأَسْوَدُ» |
+| «وَأَخْفَوُا», «وَصَلْتَ», «تَعُودُ، فَتَمُدُّ التَّالِيَ» | endings swallowed | other verbs («أَبْعَدُوا», «رَبَطْتَ», «تَرْجِعُ») |
