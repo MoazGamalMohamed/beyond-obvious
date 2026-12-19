@@ -57,6 +57,10 @@ def publish(s):
     }
 
 def main():
+    # FS rule book (fisabil/FS_RULES.md) is binding on every FS path; the lab line is the SILENT lane (§2).
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import fs_rules
+    fs_rules.assert_binding()
     a = sys.argv[1:]
     if a[0] == "list":
         for s in all_specs():
