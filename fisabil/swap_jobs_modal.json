@@ -1,17 +1,171 @@
 {
- "_comment": "Dec 19 04:2xZ: A13 L5 voiced «الدور العاشر» (airs 17:00Z)",
- "shards": 1,
+ "_comment": "Dec 19: F04-F11 film chunks, hard flags (Modal GPU)",
+ "shards": 15,
  "jobs": [
   {
-   "code": "FS-A13",
-   "base": "gpu_takes_local/FS-A13",
-   "line": 5,
-   "words": "الدور,العاشر,عادي",
+   "code": "FS-F0404",
+   "base": "gpu_takes_d16/FS-F0404",
+   "line": 22,
+   "words": "طب,والضرايب؟",
    "k": 40,
    "min_clean": 8,
    "tries": 24,
    "strict_pace": false,
-   "why": "moaz Dec 19 01:06Z «الدور العاشر» like L2: the local splice from L2 carried L2's question/exclamation tune into mid-sentence -> voiced swap instead"
+   "why": "film install gate: hard:طَب"
+  },
+  {
+   "code": "FS-F0407",
+   "base": "gpu_takes_d16/FS-F0407",
+   "line": 16,
+   "words": "الصيادين,بيطلعوا",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:الصَّيَّادِين"
+  },
+  {
+   "code": "FS-F0407",
+   "base": "gpu_takes_d16/FS-F0407",
+   "line": 18,
+   "words": "مخصوص,تصطاد",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hv:مَخْصُوص"
+  },
+  {
+   "code": "FS-F0500",
+   "base": "gpu_takes_d16/FS-F0500",
+   "line": 4,
+   "words": "*",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate:  voice slip"
+  },
+  {
+   "code": "FS-F0503",
+   "base": "gpu_takes_d16/FS-F0503",
+   "line": 2,
+   "words": "*",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate:  voice slip"
+  },
+  {
+   "code": "FS-F0503",
+   "base": "gpu_takes_d16/FS-F0503",
+   "line": 12,
+   "words": "والصوت,اللي",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:وِالصُّوت"
+  },
+  {
+   "code": "FS-F0607",
+   "base": "gpu_takes_d16/FS-F0607",
+   "line": 12,
+   "words": "وبعدهم,عالم",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:وِبَعْدُهُم"
+  },
+  {
+   "code": "FS-F0608",
+   "base": "gpu_takes_d16/FS-F0608",
+   "line": 0,
+   "words": "وبعده,بحوالي",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:وِبَعْدُه"
+  },
+  {
+   "code": "FS-F0907",
+   "base": "gpu_takes_d16/FS-F0907",
+   "line": 2,
+   "words": "جينر,لاحظ,حاجة,غريبة.",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:جِينَر; hard:حَاجَة"
+  },
+  {
+   "code": "FS-F1001",
+   "base": "gpu_takes_d16/FS-F1001",
+   "line": 7,
+   "words": "بالظبط,حتى,محتاجة,الصوديوم.",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: ear:الصوديوم; hard:بِالظَّبْط"
+  },
+  {
+   "code": "FS-F1001",
+   "base": "gpu_takes_d16/FS-F1001",
+   "line": 11,
+   "words": "والمَيَّة,اللي",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hv:وِالمَيَّة"
+  },
+  {
+   "code": "FS-F1003",
+   "base": "gpu_takes_d16/FS-F1003",
+   "line": 2,
+   "words": "في,التحنيط!",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:التَّحْنِيط"
+  },
+  {
+   "code": "FS-F1007",
+   "base": "gpu_takes_d16/FS-F1007",
+   "line": 7,
+   "words": "الطرق,في",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:الطُّرُق"
+  },
+  {
+   "code": "FS-F1101",
+   "base": "gpu_takes_d16/FS-F1101",
+   "line": 13,
+   "words": "أغطية,توابيت,وعلى",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: ear:اغطيه; hard:تَوَابِيت"
+  },
+  {
+   "code": "FS-F1106",
+   "base": "gpu_takes_d16/FS-F1106",
+   "line": 12,
+   "words": "نص,ساعة.",
+   "k": 40,
+   "min_clean": 8,
+   "tries": 24,
+   "strict_pace": false,
+   "why": "film install gate: hard:سَاعَة"
   }
  ]
 }
