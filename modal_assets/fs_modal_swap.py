@@ -116,9 +116,13 @@ def main():
     cfg = json.load(open(os.path.join(src, "swap_jobs.json"), encoding="utf-8"))
     n = len(json.loads(subprocess.run([sys.executable, "-I", "fs_swap_jobs.py", "--plan"], cwd=src,
                                       capture_output=True, text=True).stdout))
-    led = os.path.join(HERE, "spend.json"); month = time.strftime("%Y-%m")
-    book = json.load(open(led)) if os.path.exists(led) else {}
-    spent = book.get(month, 0.0)
+    # one ledger file per run (parallel runs never conflict on commit); the month's spend = sum of all files
+    import glob as _g
+    month = time.strftime("%Y-%m"); os.makedirs(os.path.join(HERE, "spend"), exist_ok=True)
+    led = os.path.join(HERE, "spend", f"{os.environ.get('GITHUB_RUN_ID', 'local')}.json")
+    spent = sum(json.load(open(f)).get(month, 0.0) for f in _g.glob(os.path.join(HERE, "spend", "*.json")) if f != led)
+    spent += json.load(open(os.path.join(HERE, "spend.json"))).get(month, 0.0) if os.path.exists(os.path.join(HERE, "spend.json")) else 0.0
+    book = {month: 0.0}
     print(f"{len(cfg['jobs'])} jobs in {n} shards -> {n} Modal T4 containers; booked this month ${spent:.2f} of ${CAP}", flush=True)
     if spent >= CAP:
         print("MODAL MONTHLY BUDGET REACHED: not starting (use the GitHub CPU swap workflow)", flush=True); sys.exit(4)
@@ -131,8 +135,9 @@ def main():
             tf.extractall(src)
         print(f"=== shard {res['shard']} rc={res['rc']} {res['min']} min ===\n{res['log'][-6000:]}", flush=True)
         allres.append(res["results"].strip())
-        book[month] = round(book.get(month, 0.0) + (res["min"] + 3) / 60 * RATE_PER_H, 3)   # +3 min start-up
+        book[month] = round(book[month] + (res["min"] + 3) / 60 * RATE_PER_H, 3)   # +3 min start-up
         json.dump(book, open(led, "w"), indent=1)
+    print(f"this run booked ${book[month]:.2f}; month total ${spent + book[month]:.2f} of ${CAP}", flush=True)
     os.makedirs(os.path.join(src, "swap_logs"), exist_ok=True)
     out = "\n".join(x for x in allres if x) + "\n"
     open(os.path.join(src, "swap_logs", f"modal_{os.environ.get('GITHUB_RUN_ID', 'local')}.txt"), "w").write(out)

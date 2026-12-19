@@ -1,39 +1,28 @@
 {
- "_comment": "Dec 19 03:3xZ: redo of results lost to the whole-folder return bug",
- "shards": 3,
+ "_comment": "Dec 19 03:4xZ: whole-line P016 L0, P018 L3",
+ "shards": 2,
  "jobs": [
   {
-   "code": "FS-P033",
-   "base": "gpu_takes_d16/FS-P033",
-   "line": 7,
-   "words": "العمق",
-   "k": 40,
-   "min_clean": 8,
-   "tries": 24,
-   "strict_pace": false,
-   "why": "«عمق» family = ق; redo: the OK result was overwritten by the L8 shard's folder (fixed)"
-  },
-  {
-   "code": "FS-A22",
-   "base": "gpu_takes_local/FS-A22",
+   "code": "FS-P016",
+   "base": "gpu_takes_d16/FS-P016",
    "line": 0,
    "words": "*",
-   "k": 24,
+   "k": 30,
    "min_clean": 4,
-   "tries": 12,
+   "tries": 16,
    "strict_pace": false,
-   "why": "third-voice re-voice redo (result overwritten by the L2 shard)"
+   "why": "moaz Dec 19 «فرقع» ≈ hamza; word splices failed on 8+8 donors (joins) -> whole line (airs Dec 20 7 AM CST)"
   },
   {
-   "code": "FS-A23",
-   "base": "gpu_takes_local/FS-A23",
-   "line": 0,
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018",
+   "line": 3,
    "words": "*",
-   "k": 24,
+   "k": 30,
    "min_clean": 4,
-   "tries": 12,
+   "tries": 16,
    "strict_pace": false,
-   "why": "third-voice re-voice redo (result overwritten by the L2 shard)"
+   "why": "moaz Dec 19 «الهزة» fatha on ه; word splices failed (slivers at the join) -> whole line"
   }
  ]
 }
