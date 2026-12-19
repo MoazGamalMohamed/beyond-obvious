@@ -369,7 +369,7 @@ def overlays(T):
     add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="القنوات", anchor="grooves", dy=-50, size=100, bg=W_)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="اللوح الثاني", anchor="lid", dy=-40, size=95, bg=W_)
     add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="1f96a", x=0.5, y=0.14, size=170)
-    add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="منفصلة", x=0.5, y=0.13, size=105, bg=Y)
+    add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="منفصلة", x=0.5, y=0.13, size=105, bg=Y)
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="1f3a8", x=0.3, y=0.13, size=130)
     add(type="emoji", t0=T.w(13, 3), t1=T.l1(13) + 0.1, code="270f", x=0.7, y=0.13, size=130)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
