@@ -28,6 +28,8 @@ img = (modal.Image.debian_slim(python_version="3.11")
        # Dec 19: on CUDA, transformers "kernelizes" the model through the `kernels` package, which fetches hub kernels
        # and crashed every GPU take at load (first T4 run). The CPU runners never had it: remove it, same model math.
        .run_commands("pip uninstall -y kernels || true")
+       # transformers 5 kernelizes by DEFAULT (use_kernels=None -> True) and then demands the package: switch it off
+       .env({"USE_HUB_KERNELS": "NO"})
        .add_local_dir(os.path.join(HERE, "..", "fisabil"), "/src/fisabil",
                       ignore=["out/**", "vo/**", "videos/**", "docs/**", "gpu_takes/**", "assets/**", "music/**",
                               "films/**", "**/*.mp4", "**/__pycache__/**"]))
@@ -88,7 +90,7 @@ def shard(i, n):
     p = _private(); m, e = _models(p)
     env = dict(os.environ, FS_DEVICE="cuda", FS_THREADS="4", FS_VOICE_MODEL=m, FS_VOICE_MODEL_E=e, FS_SSL_REF="0",
                FS_NATIVE_DIR=p + "/native", FS_NATIVE_PRIVATE=p + "/priv/", PYTHONUNBUFFERED="1",
-               SWAP_SHARD=str(i), SWAP_SHARDS=str(n), HF_HUB_DISABLE_PROGRESS_BARS="1")
+               SWAP_SHARD=str(i), SWAP_SHARDS=str(n), USE_HUB_KERNELS="NO", HF_HUB_DISABLE_PROGRESS_BARS="1")
     os.chdir("/src/fisabil")
     bases = subprocess.run([sys.executable, "-I", "fs_swap_jobs.py", "--bases"], env=env, capture_output=True,
                            text=True).stdout.split()
