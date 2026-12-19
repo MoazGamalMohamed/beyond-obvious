@@ -251,7 +251,7 @@ def overlays(T):
     add(type="card", t0=T.w(4, 2), t1=T.w(8, 2), text="100", anchor="b2", dy=-60, size=95, bg=W_)
     add(type="emoji", t0=T.w(4, 2), t1=T.l1(4) + 0.1, code="1f914", x=0.5, y=0.13, size=140)
     add(type="emoji", t0=T.w(5, 1), t1=T.l1(5) + 0.1, code="1f50d", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.w(6, 4), t1=T.w(8, 0), text="300", anchor="t6", dy=-60, size=95, bg=WOOD)
+    add(type="card", t0=T.w(6, 5), t1=T.w(8, 0), text="300", anchor="t6", dy=-60, size=95, bg=WOOD)
     add(type="card", t0=T.w(7, 1), t1=T.w(8, 0), text="400", anchor="s8", dy=-60, size=105, bg=R)
     add(type="emoji", t0=T.w(7, 2), t1=T.l1(7) + 0.1, code="274c", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(7, 3), t1=T.l1(10) + 0.1, text="300", anchor="line", size=70, bg=Y_)
@@ -268,7 +268,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(12, 2), t1=T.l1(12) + 0.1, code="1f3c3", x=0.62, y=0.13, size=130)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: برج إيفل", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: برج باريس", x=0.5, y=0.14, size=105, bg=W_)
     add(type="emoji", t0=T.w(13, 9), t1=T.l1(13) + 0.6, code="1f529", anchor="rivet", dx=150, size=110)
     return O
 
@@ -276,7 +276,7 @@ def overlays(T):
 def sfx(T):
     return [("whoosh", 0.1), ("coins", T.w(0, 4), -6), ("ding", T.w(0, 4) + 0.1), ("pop", T.w(1, 4)),
             ("boing", T.w(2, 2)), ("sting", T.l0(3)), ("stamp", T.l0(4)), ("pop", T.w(4, 2)), ("tick", T.w(5, 1)),
-            ("pop", T.w(6, 3)), ("pop", T.w(6, 4)), ("riser", T.w(7, 0), -10), ("groan", T.w(7, 2), -8),
+            ("pop", T.w(6, 4)), ("pop", T.w(6, 5)), ("riser", T.w(7, 0), -10), ("groan", T.w(7, 2), -8),
             ("whoosh", T.l0(8), -4), ("ding", T.w(8, 2)), ("pop", T.w(9, 1)), ("fizz", T.w(10, 2), -8),
             ("ding", T.w(10, 4)), ("boing", T.w(11, 2)), ("pop", T.w(12, 1)), ("ding", T.l0(13)),
             ("clang", T.w(13, 9), -6)]
