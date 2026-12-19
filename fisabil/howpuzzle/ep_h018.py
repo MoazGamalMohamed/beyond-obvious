@@ -232,20 +232,12 @@ def danger_anim(S, T, t):
     S.shark.location = (6.0 - 6.0 * K.ease(K.seg(t, T.l0(12), T.l1(12))), 2.5, 3.0 + 0.2 * math.sin(3 * t))
 
 
-def scale_teaser(S):
-    K.box("table", (0, 0, -0.3), (40, 40, 0.6), "wood")
-    K.cyl("base", (0, 0, 0.1), 1.0, 0.2, "gold")
-    K.cyl("pole", (0, 0, 1.5), 0.12, 2.8, "gold")
-    S.beam = K.empty("beam", (0, 0, 2.9))
-    K.box("bm", (0, 0, 0), (4.4, 0.16, 0.16), "gold", parent=S.beam)
-    for sd in (-1, 1):
-        K.cyl("pan%d" % (sd > 0), (2.0 * sd, 0, -1.2), 0.9, 0.08, "gold", parent=S.beam)
-        for j in range(3):
-            K.cyl_between("str%d_%d" % (sd > 0, j), (2.0 * sd, 0, 0), (2.0 * sd + 0.8 * math.cos(2.1 * j), 0.8 * math.sin(2.1 * j), -1.2),
-                          0.02, "dark", parent=S.beam)
-    for k in range(8):
-        K.sphere("ball%d" % k, (-3.2 + 0.9 * k, -1.6, 0.35), 0.35, "red" if k == 5 else "blue")
-    S.anchors.update(beam=(0, 0, 3.6))
+def cake_teaser(S):
+    import ep_q018 as Q18
+    Q18.table(S)
+    S.stages = Q18.wedges("tc", [])
+    Q18.knife(S)
+    S.anchors.update(cake=(0, 0, Q18.TOP + 0.9))
 
 
 def shots(T):
@@ -316,11 +308,12 @@ def shots(T):
     add(T.l0(13), bg, ag2, "you", SPACE)
 
     def bt(S):
-        scale_teaser(S)
+        cake_teaser(S)
 
     def at(S, u, lt, t):
-        K.cam_path(u, P((0, 0, 1.8), 11, -14, 14, 28), P((0, 0, 1.8), 9.5, -2, 14, 28))
-        S.beam.rotation_euler = (0, 0.15 * math.sin(2.5 * t), 0)
+        K.cam_orbit((0, 0, 1.2), 15.0 - 1.5 * u, -24 + 30 * u, 34, 28)
+        S.kn.location = (0, 0, 3.0 + 0.3 * math.sin(3.0 * t))
+        S.kn.rotation_euler = (0, 0, 0.6 + 0.3 * u)
     add(T.w(14, 4), bt, at, "teaser", ROOM)
     return L
 
@@ -352,8 +345,8 @@ def overlays(T):
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="1f4f1", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="لغز الغد", x=0.5, y=0.14, size=110, bg=W_)
-    add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="2696_fe0f", anchor="beam", dy=-90, size=120)
+    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الكعكة", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="1f382", anchor="cake", dy=-60, size=120)
     return O
 
 
