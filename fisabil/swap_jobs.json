@@ -1,94 +1,28 @@
 {
- "_comment": "Dec 19 01:3xZ: moaz's notes on the Dec 20 videos (P016 7 AM, A14 11 AM, T005 12:30, B14 2 PM CST)",
- "shards": 6,
+ "_comment": "Dec 19 01:4xZ: retry A13 L3 + T004 L5 with wider spans (Dec 20 notes run separately)",
+ "shards": 2,
  "jobs": [
   {
-   "code": "FS-A14",
-   "base": "gpu_takes_d16/FS-A14",
+   "code": "FS-A13",
+   "base": "gpu_takes_local/FS-A13",
    "line": 3,
-   "words": "ومات",
+   "words": "الهوا,بيزق,الحاجات",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: third voice: «ومات؟» own-voice score 0.68 (lowest of the episode) - new Mariam take"
+   "why": "moaz Dec 19 01:06Z: «بيزق» stress on ز; 1-word joins failed (lost ال of الحاجات) -> wider span"
   },
   {
-   "code": "FS-P016",
-   "base": "gpu_takes_d16/FS-P016",
-   "line": 0,
-   "words": "فرقع",
+   "code": "FS-T004",
+   "base": "gpu_takes_local/FS-T004x",
+   "line": 5,
+   "words": "العطش،,والدم,منزلش",
    "k": 20,
    "min_clean": 2,
    "tries": 8,
    "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: «فرقع» with the Egyptian hamza (فَرْأَع), not ق"
-  },
-  {
-   "code": "FS-P016",
-   "base": "gpu_takes_d16/FS-P016",
-   "line": 6,
-   "words": "مستقيمة",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: «مستقيمة» keeps ق (not hamza)"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 0,
-   "words": "مِيَّات",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: «مِيَّات» with ي, not the MSA hamza «مئات»"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 0,
-   "words": "الموت",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: «المُوت» damma on the meem"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 6,
-   "words": "فكروا",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: «فَكَّرُوا» shadda on ك"
-  },
-  {
-   "code": "FS-T005",
-   "base": "gpu_takes_d16/FS-T005",
-   "line": 9,
-   "words": "متر",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: «مِتْر» sukun on ت"
-  },
-  {
-   "code": "FS-B14",
-   "base": "gpu_takes_d16/FS-B14",
-   "line": 2,
-   "words": "الأستيك",
-   "k": 20,
-   "min_clean": 2,
-   "tries": 8,
-   "strict_pace": true,
-   "why": "moaz Dec 19 01:21Z: «الأَسْتِك» without the ي"
+   "why": "moaz Dec 19 01:06Z: «منزلش»; 2-word join lost the و of والدم -> start the swap at «العطش»"
   }
  ]
 }
