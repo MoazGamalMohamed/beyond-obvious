@@ -139,6 +139,13 @@ for i in idx:
         if "ج" in bw and bw not in FT.AMBIG and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"   # same pull to the formal sound as ق
         if "ق" in bw and bw.lstrip("وبلف").lstrip("ال") in fs_gate.QSAY: modes[j]="diac"; continue
         if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
+    # moaz Dec 20 (F01 «طرة» fed bare -> fatha, «فِرَق» fed bare -> farʔ): a word HE ruled on (LEX source "moaz") is
+    # never fed bare either: its vowels are the ruling. ق words of his go as the vowelled glottal-stop spelling.
+    for j,t in enumerate(toks):
+        _k=FT.lex_key(t)
+        if modes[j]=="bare" and _k in FT.LEX and FT.LEX[_k][2]=="moaz" and _k not in FT.FIRST_MODE:
+            _na=len(FT.ALTS.get(_k,[])); _q="ق" in FT.LEX[_k][0] and FT.bare(_k) not in fs_gate.EV.QREQ and FT.bare(_k).lstrip("وبلف").lstrip("ال") not in fs_gate.QSAY
+            modes[j]=f"alt{_na}" if (_q and len(FT.alts(_k))>_na) else "diac"
     # moaz Dec 20 01:09Z ("90 percent is shadda problem, fix this forever"): a word with a shadda is never fed bare. A ق
     # word that would go bare is fed as its vowelled glottal-stop spelling instead (بِيْدُءُّوا), which keeps the shadda.
     for j,t in enumerate(toks):

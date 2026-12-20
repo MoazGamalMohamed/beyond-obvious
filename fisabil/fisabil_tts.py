@@ -561,7 +561,7 @@ def next_mode(m, k):
     # moaz Dec 20 ("90 percent is shadda problem, fix this forever"): the bare spelling drops the doubled letter
     # (بيدقوا مسلة شحنا بيزقوه جواه زيك on film F01) -> a word with a shadda in its spoken form is never fed bare
     import fs_word_rules as _WRS
-    nobare = nobare or (k in LEX and _WRS.has_shadda(LEX[k][0]))
+    nobare = nobare or (k in LEX and (_WRS.has_shadda(LEX[k][0]) or LEX[k][2] == "moaz"))   # his rulings never go bare
     seq = ["diac"] + ([] if nobare else ["bare"]) + [f"alt{j}" for j in range(len(alts(k)))]
     return seq[(seq.index(m) + 1) % len(seq)] if m in seq else "diac"
 
