@@ -160,7 +160,7 @@ def overlays(T):
     add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="الخانة الأخيرة", anchor="units", dy=-70, size=90, bg=G_)
     add(type="emoji", t0=T.l0(5), t1=T.w(5, 2), code="274c", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="خانة العشرات", x=0.5, y=0.13, size=100, bg=(255, 170, 80))
-    add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="10 + 10", x=0.5, y=0.13, size=120, bg=Y_)
+    add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="فوق العشر الأولى", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(8, 5), t1=T.l1(9) + 0.1, text="تسعتان", anchor="n99", dy=-110, size=105, bg=R)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="عشرين مرة", x=0.5, y=0.13, size=120, bg=G_)
     add(type="emoji", t0=T.w(10, 3), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.24, size=130)

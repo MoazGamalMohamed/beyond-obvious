@@ -211,7 +211,7 @@ def overlays(T):
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="عادا كما كانا", x=0.5, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.w(11, 6), t1=T.l1(11) + 0.1, text="حل مكانه الماء", anchor="juice", dy=-30, size=88, bg=B)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="العصير الناقص", anchor="water", dy=-30, size=88, bg=Y_)
-    add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="4 = 4", x=0.5, y=0.13, size=135, bg=G_)
+    add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="متساويتان", x=0.5, y=0.13, size=135, bg=G_)
     add(type="emoji", t0=T.w(13, 1), t1=T.l1(13) + 0.1, code="2705", x=0.5, y=0.24, size=120)
     add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="كيف هبطت المركبة على المريخ؟", x=0.5, y=0.14,

@@ -173,8 +173,8 @@ def overlays(T):
     add(type="emoji", t0=T.w(5, 3), t1=T.l1(5) + 0.1, code="274c", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="ستة أمتار وقليل", x=0.5, y=0.13, size=105, bg=G_)
     add(type="emoji", t0=T.w(6, 2), t1=T.l1(6) + 0.1, code="2705", x=0.5, y=0.24, size=130)
-    add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="نصف القطر + متر", x=0.5, y=0.12, size=100, bg=Y_)
-    add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="القطر + مترين", x=0.5, y=0.12, size=105, bg=Y_)
+    add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="يزيد نصف القطر بمتر", x=0.5, y=0.12, size=95, bg=Y_)
+    add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="يزيد القطر بمترين", x=0.5, y=0.12, size=95, bg=Y_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="ثلاثة أضعاف القطر وقليل", x=0.5, y=0.12, size=90,
         bg=W_)
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="ثلاثة أضعاف المترين وقليل", x=0.5, y=0.12, size=85, bg=Y_)

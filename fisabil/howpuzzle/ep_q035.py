@@ -131,7 +131,7 @@ def overlays(T):
     add(type="card", t0=T.w(3, 3), t1=T.l1(4) + 0.1, text="عشر ثوان", x=0.5, y=0.13, size=115, bg=W_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="274c", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="خمس فجوات", anchor="strip", dy=-140, size=105, bg=(255, 150, 200))
-    add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="فجوة = ثانية", anchor="strip", dy=-140, size=100, bg=Y_)
+    add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="كل فجوة ثانية", anchor="strip", dy=-140, size=100, bg=Y_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="إحدى عشرة فجوة", x=0.5, y=0.13, size=95, bg=(255, 150, 200))
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="إحدى عشرة ثانية", x=0.5, y=0.13, size=95, bg=G_)
     add(type="emoji", t0=T.w(8, 1), t1=T.l1(8) + 0.1, code="2705", x=0.5, y=0.24, size=130)

@@ -244,8 +244,7 @@ def overlays(T):
         bg=Y_)
     add(type="card", t0=T.w(11, 8), t1=T.l1(11) + 0.1, text="الأولى إلى الثانية", x=0.5, y=0.12, size=100,
         bg=Y_)
-    add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="1 ، 3 ، 5 ، 7 ...", x=0.5, y=0.12, size=100, bg=G_)
-    add(type="card", t0=T.w(12, 2) + 0.4, t1=T.l1(12) + 0.1, text="الغرف الفردية", x=0.5, y=0.21, size=95, bg=W_)
+    add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="الغرف الفردية", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="هيلبرت", anchor="hilbert", dy=-50, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.1, text="اللانهاية عجيبة", x=0.5, y=0.12, size=100, bg=W_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
