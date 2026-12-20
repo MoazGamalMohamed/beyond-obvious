@@ -565,17 +565,19 @@ def _post_init():
         _post["grain"] = [rng.integers(-4, 5, (H // 2, W // 2, 1), dtype=np.int16) for _ in range(6)]
 
 
-def finish(f, t, beat, hits, beat0=0.0):
+def finish(f, t, beat, hits, beat0=0.0, punch=False, glitch=False):
     """Edgy finish on a finished RGBA frame. hits = times of the big moments."""
     _post_init()
     img = f[..., :3]
     # zoom punch: small on every 2nd beat, big on hits, decaying fast
     nb = (t - beat0) / (2 * beat)
-    z = 1 + 0.018 * math.exp(-(nb - math.floor(nb)) * 2 * beat * 9) if t > beat0 else 1.0
+    z = 1 + 0.018 * math.exp(-(nb - math.floor(nb)) * 2 * beat * 9) if (t > beat0 and punch) else 1.0
     h_amt = 0.0
     for ht in hits:
         if 0 <= t - ht < 0.6:
             h_amt = max(h_amt, math.exp(-(t - ht) * 7))
+    if not glitch:                      # calm mode (moaz Dec 20): no punches, shake, colour split or flashes
+        h_amt = 0.0
     z += 0.075 * h_amt
     sx = sy = 0.0
     if h_amt > 0.02:

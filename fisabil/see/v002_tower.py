@@ -19,9 +19,10 @@ import see_kit as K
 from see_kit import W, H, seg, smooth, ease_out, ease_io, back, lerp, clamp, WHITE, GOLD, ICE
 
 CODE = "FS-V002"
-# Mixkit Stock Music Free License (commercial/monetised use, no attribution). Start right on the drop.
-TRACKS = {"cbpd": ("Mixkit_CBPD.mp3", 0.418, 14.095), "sparta": ("Mixkit_Sparta.mp3", 0.49925, 32.044)}
-TRACK = os.environ.get("SEE_TRACK", "cbpd")
+# Mixkit Stock Music Free License (commercial/monetised use, no attribution).
+TRACKS = {"cbpd": ("Mixkit_CBPD.mp3", 0.418, 14.095), "sparta": ("Mixkit_Sparta.mp3", 0.49925, 32.044),
+          "vastness": ("Mixkit_Vastness.mp3", 0.51085, 16.834), "sleepycat": ("Mixkit_Sleepy_Cat.mp3", 0.4412, 4.551)}
+TRACK = os.environ.get("SEE_TRACK", "vastness")      # moaz Dec 20: quiet music that matches the vibe
 _tf, BEAT, MUSIC_START = TRACKS[TRACK]
 MUSIC = os.path.join(K.HERE, "..", "music", _tf)
 B = lambda n: n * BEAT
@@ -280,9 +281,6 @@ def hook(t):
     K.boxed(c, CAPS["k2"], 540, 452, 96, scale=1 + 0.03 * (0.5 + 0.5 * math.sin(t * 7)))
     K.caption(c, t, B(2), TH, CAPS["k3"], 1820, 80, WHITE, out=0.01)
     K.pill(c, CAPS["brand"], 540, 150, 32, alpha=0.9)
-    fl = seg(t, TH - 0.12, TH)
-    if fl > 0:
-        c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=skia.Color(255, 240, 220, int(200 * fl))))
     surf.flushAndSubmit()
     return f
 
@@ -453,7 +451,6 @@ CUTS = [TH, TH + B(25.5), TH + B(49.3), TH + B(57.9)]
 
 def frame(t):
     f = hook(t) if t < TH else body(t - TH)
-    f = K.zoom_through(f, t, CUTS)
     if t > 0:
         f = K.finish(f, t, BEAT, HITS, beat0=TH)
     return f
@@ -461,14 +458,8 @@ def frame(t):
 
 def audio(path):
     m = K.load_audio(MUSIC, MUSIC_START, DUR + TH + 0.5)
-    ev = [(0.0, K.sfx_boom(1.0, 0.4)), (0.0, K.sfx_ding(1318.5, 1.4, 0.13)),
-          (TH - 0.45, K.sfx_whoosh(0.6, 0.2, up=False, seed=4))]
-    for i, h in enumerate(HITS[2:]):
-        ev.append((h, K.sfx_ding(880 * 2 ** ((i % 5) * 2 / 12), 0.9, 0.11)))
-    ev += [(TH + B(0.5), K.sfx_rise(B(5.5), 120, 520, 0.08)), (TH + B(31), K.sfx_rise(B(5.5), 200, 900, 0.08)),
-           (TH + B(36.5), K.sfx_boom(1.0, 0.35)), (TH + B(49.3) - 0.3, K.sfx_whoosh(0.5, 0.22, seed=6)),
-           (TH + B(57.9) - 0.3, K.sfx_whoosh(0.5, 0.22, up=False, seed=7)), (TH + B(25.5) - 0.3, K.sfx_whoosh(0.5, 0.2, seed=8)), (TH + B(62), K.sfx_boom(1.2, 0.4))]
-    K.write_wav(path, K.mix(m, ev, DUR + TH, music_gain=0.55))
+    ev = [(h, K.sfx_ding(880 * 2 ** ((i % 5) * 2 / 12), 1.4, 0.05)) for i, h in enumerate(HITS[2:])]
+    K.write_wav(path, K.mix(m, ev, DUR + TH, music_gain=0.6, fade_out=2.0))
 
 
 def all_text():
