@@ -1,27 +1,71 @@
 {
- "shards": 2,
+ "shards": 3,
  "jobs": [
   {
    "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017v6",
-   "line": 6,
+   "base": "gpu_takes_d16/FS-P017w1",
+   "line": 7,
    "words": "*",
-   "k": 24,
-   "min_clean": 1,
+   "k": 20,
+   "min_clean": 3,
    "strict_pace": true,
-   "keep_top": 2,
-   "why": "P017 L6 reworded: «وازحف» always came out «wasHaf» (ز→س before ح, 30+ takes) → «وامشي على إيديك ورجليك» (EPS fixed)"
+   "keep_top": 3,
+   "why": "P017 L7: «سخن» light س, «إيدك» short a"
   },
   {
    "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017v7",
-   "line": 6,
+   "base": "gpu_takes_d16/FS-P017w1",
+   "line": 10,
    "words": "*",
-   "k": 24,
-   "min_clean": 1,
+   "k": 20,
+   "min_clean": 3,
    "strict_pace": true,
-   "keep_top": 2,
-   "why": "P017 L6 reworded: «وازحف» always came out «wasHaf» (ز→س before ح, 30+ takes) → «وامشي على إيديك ورجليك»"
+   "keep_top": 3,
+   "why": "P017 L10: «تنقذ» Egyptian tinʔiz"
+  },
+  {
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017w2",
+   "line": 7,
+   "words": "*",
+   "k": 20,
+   "min_clean": 3,
+   "strict_pace": true,
+   "keep_top": 3,
+   "why": "P017 L7: «سخن» light س, «إيدك» short a"
+  },
+  {
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017w2",
+   "line": 10,
+   "words": "*",
+   "k": 20,
+   "min_clean": 3,
+   "strict_pace": true,
+   "keep_top": 3,
+   "why": "P017 L10: «تنقذ» Egyptian tinʔiz"
+  },
+  {
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017w3",
+   "line": 9,
+   "words": "*",
+   "k": 20,
+   "min_clean": 3,
+   "strict_pace": true,
+   "keep_top": 3,
+   "why": "P017 L9: «تاني» taani"
+  },
+  {
+   "code": "FS-P017",
+   "base": "gpu_takes_d16/FS-P017w3",
+   "line": 8,
+   "words": "*",
+   "k": 30,
+   "min_clean": 2,
+   "strict_pace": true,
+   "keep_top": 3,
+   "why": "P017 L8: both ص in «الأسانسير»"
   }
  ]
 }
