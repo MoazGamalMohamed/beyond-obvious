@@ -62,6 +62,8 @@ for j in jobs:
     if j.get("ref"):                      # {"wav": repo-relative path, "text": spoken text, "who": "P"|"E"}
         env["FS_REF_WAV"] = os.path.abspath(j["ref"]["wav"]); env["FS_REF_TEXT"] = j["ref"]["text"]
         env["FS_REF_WHO"] = j["ref"].get("who", "P")
+    if j.get("keep_top"):
+        env["FS_KEEP_TOP"] = str(j["keep_top"])
     if j.get("f0"):
         env["FS_F0_TARGET"] = str(j["f0"])
     if j.get("min_clean"):

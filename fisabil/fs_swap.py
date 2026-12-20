@@ -366,6 +366,14 @@ def whole_line(base, code, L, K):
         pick = min(ok, key=lambda c: (abs(F[id(c)] - tgt), c["score"]))
         print(f"picked F0 {F[id(pick)]:.0f} Hz")
     print(f"picked voice margin {vm[id(pick)]:+.3f}")
+    # moaz Dec 20 (A14 L4: 4 single takes in a row "still a different voice"; no metric hears it): FS_KEEP_TOP=n keeps
+    # n clean natural-pace takes in _cands/ (pick = ok0) so his ear chooses among them in one listen.
+    if os.environ.get("FS_KEEP_TOP"):
+        cd = os.path.join(base, "_cands"); os.makedirs(cd, exist_ok=True)
+        rest = sorted([c for c in ok if c is not pick], key=lambda c: (c["score"], pace(c)))
+        for n_, c in enumerate([pick] + rest[:int(os.environ["FS_KEEP_TOP"]) - 1]):
+            shutil.copy(c["path"], os.path.join(cd, f"L{L:02d}_ok{n_}.wav"))
+            print(f"kept L{L:02d}_ok{n_} score {c['score']} voice margin {vm[id(c)]:+.3f}")
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
         if os.path.exists(os.path.join(base, f"L{L:02d}.{ext}")):
