@@ -27,7 +27,7 @@ SECT = {"bg": "grad:243a66:7d9cc8", "clouds": False, "vignette": 0.35}
 MAP = {"bg": "grad:9ad8ff:fff0c8", "clouds": False, "vignette": 0.2}
 
 
-def snowfield(S, flakes=36):
+def snowfield(S, flakes=0):
     K.box("snow", (0, 0, -0.1), (90, 90, 0.2), "white")
     for k in range(5):
         K.sphere("drift%d" % k, (-24 + 12 * k, 26, -3.5), 7, "white", scale=(1.8, 1, 0.6), seg=18, rings=9)
