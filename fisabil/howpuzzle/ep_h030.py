@@ -110,20 +110,6 @@ def exterior(S):
     S.anchors.update(xdome=(0, 0, 13.0), across=(0, 0, 12.0))
 
 
-def hourglass(name, loc, minutes, col):
-    """teaser of FS-Q030: an hourglass (two glass cones, sand, wooden caps) with its minutes on top."""
-    g = K.empty(name, loc)
-    K.cyl(name + "_top", (0, 0, 2.3), 0.9, 0.18, "wood_d", parent=g, verts=24)
-    K.cyl(name + "_bot", (0, 0, -0.1), 0.9, 0.18, "wood_d", parent=g, verts=24)
-    K.cyl(name + "_g1", (0, 0, 1.65), 0.7, 1.1, "glassb", parent=g, r2=0.1, verts=24, rot=(math.pi, 0, 0))
-    K.cyl(name + "_g2", (0, 0, 0.55), 0.7, 1.1, "glassb", parent=g, r2=0.1, verts=24)
-    sand = K.cyl(name + "_s", (0, 0, 0.3), 0.55, 0.5, col, parent=g, r2=0.2, verts=24)
-    for k in range(3):
-        a = 2 * math.pi * k / 3
-        K.cyl(name + "_rod%d" % k, (0.8 * math.cos(a), 0.8 * math.sin(a), 1.1), 0.05, 2.3, "wood_d", parent=g)
-    return g, sand
-
-
 def shots(T):
     L = []
     add = lambda t0, b, a, name, lk: L.append(dict(t0=t0, build=b, anim=a, name=name, look=lk))
@@ -200,16 +186,18 @@ def shots(T):
 
     # ---------------- teaser: two hourglasses, 7 and 4 minutes ----------------
     def bt(S):
-        S.hg7, _ = hourglass("hg7", (-1.3, 0, 0), 7, "sand")
-        S.hg4, _ = hourglass("hg4", (1.3, 0, 0), 4, "orange")
-        K.box("table", (0, 0, -0.3), (8, 4, 0.2), "wood")
-        S.anchors.update(hg7=(-1.3, 0, 2.9), hg4=(1.3, 0, 2.9))
+        from ep_q030 import hourglass as hg, set_glass, ZC
+        S.hg7 = hg("hg7", (-1.2, 0, ZC), "sand")
+        S.hg4 = hg("hg4", (1.2, 0, ZC), "orange")
+        S.set_glass, S.zc = set_glass, ZC
+        K.box("table", (0, 0.4, -0.15), (9, 4.5, 0.3), "wood")
 
     def at(S, u, lt, t):
-        S.hg4.rotation_euler = (0, math.pi * K.ease(K.seg(lt, 0.6, 1.2)), 0)
-        if S.hg4.rotation_euler.y > 0.01:
-            S.hg4.location.z = 2.2 * math.sin(S.hg4.rotation_euler.y / 2) ** 2 + 0.0
-        K.cam_orbit((0, 0, 1.0), 8.5, -12 + 8 * u, 8, 28)
+        fu = K.seg(lt, 0.6, 1.2)
+        S.set_glass(S.hg7, 7.0, 0.0, 0, 1.0)
+        S.set_glass(S.hg4, 4.0, 4.0 - 4.0 * max(0.0, lt - 1.2) / 8.0, 1, fu)
+        S.hg4["root"].location.z = S.zc + 0.5 * math.sin(math.pi * fu)
+        K.cam_orbit((0, 0, 1.2), 11.0, -12 + 8 * u, 10, 28)
     add(T.w(14, 4), bt, at, "teaser", SOFT)
     return L
 
