@@ -171,6 +171,10 @@ def main(meta_path, path):
             tt = np.arange(nn) / SR
             y = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.76 * tt)) * np.exp(-tt * 40)
             add(tb, y.astype(np.float32), pan=rng.uniform(-0.9, 0.9), g=0.025)
+    if amb == "rumble":                                   # deep ground rumble that grows with the story
+        k = np.clip((np.arange(int((DUR + 1) * SR)) / SR - 8) / 14, 0, 1).astype(np.float32) ** 1.5
+        out[:, 0] += noise_bed(DUR + 1, 1, 30, 160, 0.09, 1.3) * k
+        out[:, 1] += noise_bed(DUR + 1, 2, 30, 160, 0.09, 1.1) * k
     if amb == "crowd":
         out[:, 0] += noise_bed(DUR + 1, 1, 300, 2500, 0.012, 0.5)
         out[:, 1] += noise_bed(DUR + 1, 2, 300, 2500, 0.012, 0.45)
