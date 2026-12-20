@@ -1,13 +1,12 @@
 {
  "k": 7,
- "path": "/tmp/takes/FS-F0102/L08.c2.wav",
- "score": 1,
+ "score": 3,
  "ear_bad": [],
  "sound": [
   [
    "السِّنِين",
    "not_like_moaz",
-   "said [u ss i n ii n i], he says [ss n ii n] (distance 0.9)"
+   "said [i ss i n ii n i], he says [ss n ii n] (distance 0.9)"
   ]
  ],
  "pauses": [],
@@ -15,7 +14,9 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 20 phones/s vs line 12"
+ ],
  "unref": [
   "اِتْشَال",
   "مَرّ",
@@ -24,63 +25,65 @@
   "القَاهِرَة"
  ],
  "heard": {
-  "W": "اتشال على مرة السنين وتبنى به في القاهرة",
-  "E": "اتشال علي مره السنين واتبني به في الاهره",
+  "W": "اتشال على مر السنين وتبنى به في القاهرة",
+  "E": "اتشال علي مر السنين واتبني بيه في القاهره",
   "C": "اتشال على مر السنين واتبنى بيه في القاهرة"
  },
- "phones": "< t $ aa l a E a l aa m a rr u ss i n ii n i w i b a n a b ii f ii l < aa h i r a",
- "ipa": "i tʃ e l a l a m o r r o s s i n iː n w i d b e n e b iː f i l ɑ h i r",
+ "phones": "< t $ aa l a E a l aa m a rr i ss i n ii n i w i t b a n a b ii f ii l q AA h i r a t i",
+ "ipa": "i tʃ ʃ e n a l a m o r r u s s i n iː n w i d b e n e b iː f i l q ɑ h i r o",
  "words": [
   [
    "اتشال",
    0.0,
-   0.39
+   0.53
   ],
   [
    "على",
-   0.39,
-   0.57
+   0.53,
+   0.73
   ],
   [
    "مر",
-   0.57,
-   0.91
+   0.73,
+   0.99
   ],
   [
    "السنين",
-   0.91,
-   1.39
+   0.99,
+   1.55
   ],
   [
    "واتبنى",
-   1.39,
-   2.02
+   1.55,
+   2.25
   ],
   [
    "بيه",
-   2.02,
-   2.16
+   2.25,
+   2.37
   ],
   [
    "في",
-   2.16,
-   2.41
+   2.37,
+   2.57
   ],
   [
    "القاهرة.",
-   2.41,
-   2.87
+   2.57,
+   3.09
   ]
  ],
- "say": "اِتْشَال عَلَى مَرّ السِّنِين، وِاتْبَنَى بِيه فِي الءَاهِرَة.",
- "i": 8,
+ "say": "اِتْشَال عَلَى مَرّ السنين، وِاتْبَنَى بِيه فِي القَاهِرَة.",
  "text": "اتشال على مر السنين… واتبنى بيه في القاهرة.",
- "takes": 3,
- "sec": 136,
- "all_scores": [
-  11,
-  5,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-F0102_L08_line/L08.c1.wav",
+   "say": "اِتْشَال عَلَى مَرّ السنين، وِاتْبَنَى بِيه فِي القَاهِرَة.",
+   "pace": 0.05
+  }
+ ]
 }
