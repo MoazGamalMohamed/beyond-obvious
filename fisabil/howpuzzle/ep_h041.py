@@ -49,8 +49,8 @@ def shots(T):
         S.men = [K.Bean("mason%d" % k, (-5 + 5 * k, -1.8, TOP), body=("orange", "blue", "purple")[k], h=1.3,
                         hat="cap", rot=0.0) for k in range(3)]
         rnd = random.Random(3)
-        S.dust = [K.sphere("dust%d" % k, (0, 0, 0), 0.13, "cream", seg=8, rings=6) for k in range(18)]
-        S.dph = [(rnd.uniform(-7, 7), rnd.random()) for _ in range(18)]
+        S.dust = [K.rock("dust%d" % k, (0, 0, 0), 0.32, "stone", seed=k) for k in range(9)]
+        S.dph = [(-5 + 5 * (k % 3) + rnd.uniform(-0.8, 0.8), rnd.random()) for k in range(9)]
         S.anchors.update(men=(0, -1.8, TOP + 3.0), mask=(0, -1.0, TOP + 4.0))
 
     def a1(S, u, lt, t):

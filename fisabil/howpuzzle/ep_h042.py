@@ -169,19 +169,19 @@ def shots(T):
     # ---------------- length sets the swing time ----------------
     def b3(S):
         K.box("beam", (0, 0, 9.2), (9, 0.6, 0.4), "wood_d")
-        S.p1 = K.empty("p1", (-2.2, 0, 9.0))
+        S.p1 = K.empty("p1", (-1.5, 0, 9.0))
         K.box("p1r", (0, 0, -3.5), (0.07, 0.06, 7.0), "dark", parent=S.p1)
         K.sphere("p1b", (0, 0, -7.2), 0.55, "gold", parent=S.p1, seg=16, rings=10)
-        S.p2 = K.empty("p2", (2.2, 0, 9.0))
+        S.p2 = K.empty("p2", (2.0, 0, 9.0))
         K.box("p2r", (0, 0, -0.9), (0.07, 0.06, 1.8), "dark", parent=S.p2)
         K.sphere("p2b", (0, 0, -2.0), 0.55, "red", parent=S.p2, seg=16, rings=10)
-        S.anchors.update(p1=(-2.2, 0, -0.2), p2=(2.2, 0, 5.4))
+        S.anchors.update(p1=(-1.5, 0, -0.2), p2=(2.0, 0, 5.4))
 
     def a3(S, u, lt, t):
         tt = t - T.l0(11)
-        S.p1.rotation_euler = (0, 0.35 * math.sin(2 * math.pi * tt / PER), 0)
-        S.p2.rotation_euler = (0, 0.35 * math.sin(2 * math.pi * tt / (PER / 2)), 0)
-        K.cam_orbit((0, 0, 4.4), 21.0, -6 + 6 * u, 4, 28)
+        S.p1.rotation_euler = (0, 0.26 * math.sin(2 * math.pi * tt / PER), 0)
+        S.p2.rotation_euler = (0, 0.26 * math.sin(2 * math.pi * tt / (PER / 2)), 0)
+        K.cam_orbit((0.2, 0, 4.4), 22.5, -6 + 6 * u, 4, 28)
     add(T.l0(11), b3, a3, "length", SOFT)
 
     # ---------------- clocks became far more accurate ----------------
@@ -233,7 +233,7 @@ def overlays(T):
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="خطوة", x=0.5, y=0.12, size=120, bg=G_)
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="صوت الساعة", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="دفعة", anchor="bob", dy=-90, size=110, bg=G_)
-    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="متر: ثانية", anchor="p1", dy=60, size=100, bg=Y_)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="بطول متر، ثانية", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="طول البندول", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="أدق بكثير", x=0.5, y=0.12, size=115, bg=G_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)

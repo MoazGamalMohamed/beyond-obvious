@@ -121,9 +121,7 @@ def shots(T):
         K.sphere("earthb", (0, 0, 0), 0.7, "blue", parent=S.earth, seg=20, rings=12)
         K.sphere("land", (0.3, -0.3, 0.3), 0.42, "green", parent=S.earth, seg=14, rings=8)
         PR.arrow3d("pin", (0, 0, 0), (1.25, 0, 0), "red", r=0.06, head=0.22).parent = S.earth
-        orbit = [K.sphere("orb%d" % k, (5.0 * math.cos(2 * math.pi * k / 48), 5.0 * math.sin(2 * math.pi * k / 48), 0),
-                          0.05, "white", seg=6, rings=4) for k in range(48)]
-        K.join(orbit, "orbit")
+        K.torus("orbit", (0, 0, 0), 5.0, 0.035, "white", seg=96, rseg=6)
         stars = [K.sphere("st%d" % k, (30.0 + 4 * math.sin(k), -6 + 1.3 * k, -4 + 3 * math.cos(2 * k)), 0.18,
                           "white", seg=6, rings=4) for k in range(10)]
         K.join(stars, "stars")
@@ -179,8 +177,8 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R_, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="text", t0=0.0, t1=T.l0(1), text="كم دورة؟", x=0.5, y=0.12, size=120, fill=Y_)
-    add(type="card", t0=T.l0(3), t1=T.l1(3) + 0.1, text="كم دورة؟", anchor="pair", dy=-60, size=110, bg=Y_)
+    add(type="text", t0=0.0, t1=T.l0(1), text="عدد الدورات؟", x=0.5, y=0.12, size=120, fill=Y_)
+    add(type="card", t0=T.l0(3), t1=T.l1(3) + 0.1, text="عدد الدورات؟", anchor="pair", dy=-60, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.13, size=150)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(5, 4), t1=T.l1(5) + 0.1, text="دورة واحدة؟", x=0.5, y=0.13, size=120, bg=W_)
