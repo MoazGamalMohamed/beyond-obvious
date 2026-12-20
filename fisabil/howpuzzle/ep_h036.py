@@ -266,7 +266,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="لم تكن موجودة!", x=0.5, y=0.12, size=115, fill=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="نخلة جميرا", x=0.5, y=0.13, size=110, bg=W_)
-    add(type="card", t0=T.w(2, 1), t1=T.l1(2) + 0.1, text="بالرمل", x=0.5, y=0.13, size=115, bg=Y_)
+    add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="رمال قاع البحر", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="سفن الحفر", anchor="ship", dy=-80, size=100, bg=W_)
     add(type="card", t0=T.w(4, 5), t1=T.l1(4) + 0.1, text="قوس قزح", anchor="arc", dy=-60, size=110, bg=Y_)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="المكان المرسوم", x=0.5, y=0.13, size=100, bg=W_)
@@ -278,7 +278,7 @@ def overlays(T):
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="لين", x=0.5, y=0.13, size=125, bg=R)
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="هزوه", anchor="probe", dy=-60, size=110, bg=Y_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="تماسك الرمل", x=0.5, y=0.13, size=105, bg=G_)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="آلاف الناس", x=0.5, y=0.13, size=110, bg=W_)
+    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="عشرات الآلاف", x=0.5, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الحبل حول الأرض", x=0.5, y=0.14, size=95, bg=W_)
     return O

@@ -90,7 +90,7 @@ def shots(T):
     def a0(S, u, lt, t):
         wrap = K.ease(K.seg(t, 0.2, T.w(0, 3) + 0.4))
         S.rope.scale = (max(wrap, 0.01),) * 2 + (1,)
-        up = K.ease(K.seg(t, T.w(2, 1), T.w(2, 5) + 0.4))
+        up = K.ease(K.seg(t, T.w(2, 1), T.w(2, 2) + 0.4))
         s = 1.0 + 0.12 * up
         S.rope.scale = (s * max(wrap, 0.01), s * max(wrap, 0.01), 1)
         guess = K.seg(t, T.l0(5), T.l1(5)) > 0 and t < T.l0(6)
@@ -164,8 +164,8 @@ def overlays(T):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="الحبل حول الأرض", x=0.5, y=0.12, size=110, fill=Y_)
-    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="أربعين ألف كيلومتر", x=0.5, y=0.13, size=100, bg=W_)
-    add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="متر", x=0.5, y=0.13, size=120, bg=Y_)
+    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="محيط الأرض", x=0.5, y=0.13, size=100, bg=W_)
+    add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="مترا", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="الطول الذي نضيفه؟", x=0.5, y=0.13, size=100, bg=W_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
@@ -180,9 +180,9 @@ def overlays(T):
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="ثلاثة أضعاف المترين وقليل", x=0.5, y=0.12, size=85, bg=Y_)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="لا يتغير", x=0.5, y=0.13, size=115, bg=W_)
     add(type="card", t0=T.w(12, 1), t1=T.w(12, 4), text="كرة القدم", x=0.5, y=0.13, size=110, bg=W_)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="نفس المقدار", x=0.5, y=0.13, size=110, bg=G_)
+    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="لا يتغير الجواب", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: منطاد الهواء الساخن", x=0.5, y=0.14, size=90,
+    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: المنطاد والهواء الساخن", x=0.5, y=0.14, size=90,
         bg=W_)
     return O
 

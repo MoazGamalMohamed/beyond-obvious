@@ -272,7 +272,7 @@ def overlays(T):
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="أسرع", anchor="tip", dy=-60, size=110, bg=R)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="بسرعة القطار السريع", x=0.5, y=0.13, size=88, bg=W_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="صندوق التروس", anchor="gears", dy=-60, size=95, bg=Y_)
-    add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.1, text="المولد", anchor="gen", dy=-60, size=105, bg=B)
+    add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.1, text="المولد أسرع", anchor="gen", dy=-60, size=105, bg=B)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="رأس التوربين", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="بحافتها", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="تسلم الشفرات", x=0.5, y=0.13, size=105, bg=G_)
