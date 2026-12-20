@@ -87,27 +87,45 @@ def drift_puffs(puffs, t, base, amp=0.25):
         p.location = (x + amp * math.sin(t * 1.1 + k * 1.7), y, z + amp * math.sin(t * 0.9 + k * 2.3))
 
 
-def konigsberg(S, z=0.0, br_m="wood"):
-    """Königsberg map: river (water), north and south banks, the island (Kneiphof) and the eastern land, with the
-    seven bridges. Returns dict of land pieces and the list of bridges; anchors at each land."""
-    K.box("water", (0, 0, z - 0.06), (60, 60, 0.12), "blue")
+def konigsberg(S, z=0.0, br_m="wood", houses=True):
+    """Königsberg map: the river Pregel with two islands, Kneiphof (island) and Lomse (east), between the north and
+    south banks, joined by the seven bridges. The map runs along +x; returns (land dict, bridges list); S.nodes
+    holds each land's centre and S.bridge_ends each bridge's (land a, land b)."""
+    K.box("water", (3, 0, z - 0.06), (60, 60, 0.12), "blue")
     land = dict(
-        north=K.box("north", (-8.5, 13.2, z + 0.1), (23.0, 21.6, 0.4), "green"),
-        south=K.box("south", (-8.5, -13.2, z + 0.1), (23.0, 21.6, 0.4), "green"),
-        east=K.box("east", (13.8, 0, z + 0.1), (20.4, 60, 0.4), "weed"),
+        north=K.join([K.box("north_a", (-8.5, 13.2, z + 0.1), (23.0, 21.6, 0.4), "green"),
+                      K.box("north_b", (11.5, 14.0, z + 0.1), (17.0, 20.0, 0.4), "green")], "north"),
+        south=K.join([K.box("south_a", (-8.5, -13.2, z + 0.1), (23.0, 21.6, 0.4), "green"),
+                      K.box("south_b", (11.5, -14.0, z + 0.1), (17.0, 20.0, 0.4), "green")], "south"),
+        east=K.box("east", (6.6, 0, z + 0.1), (6.0, 6.0, 0.4), "weed", bevel=0.2),
         island=K.cyl("island", (-1.0, 0, z + 0.1), 1.4, 0.4, "lime", verts=32))
     land["island"].scale = (1.6, 0.85, 1.0)
     spans = [((-2.2, 1.05), (-2.2, 2.55)), ((0.2, 1.05), (0.2, 2.55)),
              ((-2.2, -1.05), (-2.2, -2.55)), ((0.2, -1.05), (0.2, -2.55)),
-             ((1.15, 0.0), (3.75, 0.0)), ((2.85, 4.2), (3.75, 4.2)), ((2.85, -4.2), (3.75, -4.2))]
+             ((1.15, 0.0), (3.75, 0.0)), ((6.6, 2.85), (6.6, 4.15)), ((6.6, -2.85), (6.6, -4.15))]
+    S.bridge_ends = [("island", "north"), ("island", "north"), ("island", "south"), ("island", "south"),
+                     ("island", "east"), ("north", "east"), ("south", "east")]
     bridges = []
+    S.bridge_mid = []
     for k, ((x0, y0), (x1, y1)) in enumerate(spans):
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         lx, ly = abs(x1 - x0) + 0.3, abs(y1 - y0) + 0.3
         bridges.append(K.box("br%d" % k, (cx, cy, z + 0.34), (max(lx, 0.55), max(ly, 0.55), 0.14), br_m,
                              bevel=0.03))
-    S.anchors.update(north=(-2.0, 6.0, z + 0.5), south=(-2.0, -6.0, z + 0.5), east=(7.0, 0, z + 0.5),
-                     island=(-1.0, 0, z + 0.6))
+        S.bridge_mid.append((cx, cy, z + 0.42))
+    S.nodes = dict(north=(1.0, 4.2, z + 0.3), south=(1.0, -4.2, z + 0.3), island=(-1.0, 0, z + 0.3),
+                   east=(6.6, 0, z + 0.3))
+    S.houses = []
+    if houses:
+        spots = [(-4.5, 4.0), (-2.5, 5.0), (3.0, 6.5), (5.0, 5.4), (8.5, 6.0), (-4.5, -4.2), (-1.0, -5.0),
+                 (3.5, -6.6), (8.0, -5.6), (5.6, 1.2), (7.6, -1.0), (-1.6, 0.3)]
+        for k, (x, y) in enumerate(spots):
+            hz = 0.55 + 0.25 * (k % 3)
+            hb = K.box("hs%d" % k, (x, y, z + 0.3 + hz / 2), (0.8, 0.7, hz), ("cream", "brick", "stone")[k % 3])
+            rf = K.cyl("rf%d" % k, (x, y, z + 0.3 + hz + 0.25), 0.62, 0.5, ("red", "wood_d")[k % 2], verts=4,
+                       r2=0.0, rot=(0, 0, math.pi / 4))
+            S.houses += [hb, rf]
+    S.anchors.update({k: (v[0], v[1], v[2] + 1.0) for k, v in S.nodes.items()})
     return land, bridges
 
 
@@ -262,7 +280,7 @@ def shots(T):
             g = K.back_out(K.seg(t, T.w(15, 5) + 0.12 * k, T.w(15, 5) + 0.12 * k + 0.35))
             b.scale = (1.0, 1.0, max(g, 0.01))
             K.hide(b, g <= 0.01)
-        K.cam_orbit((1.1, 0, 0), 23.0, -6 + 6 * u, 70, 28)
+        K.cam_orbit((2.8, 0, 0), 27.0, 90 - 8 * u, 66, 28)
     add(T.w(15, 4), bt, at, "teaser", MAP)
     return L
 
