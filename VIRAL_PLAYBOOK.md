@@ -63,6 +63,20 @@ walked in on, not a title card.
 - Already-rendered, already-scheduled videos keep their covers unless re-rendered;
   retitling their captions (unposted items only) is safe and reversible.
 
+## RULE #0: quality first, on every video, every channel (moaz, Dec 20 2026)
+moaz's words: "Quality of the video is the most important thing and correct spelling of course, making sure that
+one hook leads to the next, all viral criteria are satisfied. This is general rule for all videos on all channels."
+This rule sits above everything else in this playbook. It binds every lane on every brand (BO, WL, IZ, FS): daily
+shorts, ultra-shorts, long-form films, the cartoon lanes, the Feb-Mar batches and every new line. Fi Sabil follows
+it together with `fisabil/FS_RULES.md`.
+1. **Quality comes before the calendar.** A video that is not top quality does not ship. Fix it, or hold its slot.
+2. **Correct spelling everywhere**: on-screen text, cover, end card, title, caption, description, hashtags and
+   first comment. Gate items E2 + E5.
+3. **One hook leads to the next.** Every beat closes on a new question, tease or half-revealed answer that pulls
+   the viewer into the next beat, and the ending hands off to the next video. Gate item B6.
+4. **Every viral criterion passes.** All of A-F below. Any FAIL means fix and re-render. Never ship a fail.
+Videos that are already live stay as they are. The rule applies to every video that is not yet published.
+
 ## DEFAULT SPINE: how every video is built, every brand (moaz, Dec 9 2026)
 Source: a viral TikTok moaz shared (https://www.tiktok.com/t/ZPNwTrN2P, reference only, not re-posted). His words:
 "look at the catchy start, going to the topic with unusual information then we go with visual illustration that goes
@@ -104,6 +118,7 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 - [ ] B2. A visible change (cut, push-in, new element) at least every 2.5 s; no framing held over 3 s.
 - [ ] B3. At least two characters reacting, with camera cuts to the reacting one and at least one energy swing (BO: the duo; IZ: Kiki & Bruno; WL: Watt + a reacting sidekick or prop).
 - [ ] B4. At least one visual gag or "point the eye" cue (arrow, circle, zoom punch) on the key element.
+- [ ] B6. One hook leads to the next (moaz, Dec 20): every beat closes on a new question, tease or half-revealed answer that pulls into the next beat, so there is never a moment with no open question; the ending hands off to the next video (D2). See RULE #0.
 
 **C. Substance (real added value)**
 - [ ] C1. One complete, self-contained idea: question, surprising payoff, then why it works in one plain line. Never a bare factoid.
@@ -120,6 +135,7 @@ ALL items before it is scheduled. Production ticks them at QA and saves the shee
 - [ ] E2. Contact sheet every ~1.5 s: no cropped, overlapping or misspelled text; any math is real LaTeX.
 - [ ] E3. Voice or vocals clearly on top of the music, about -14 LUFS; narration transcribes cleanly (Whisper).
 - [ ] E4. No padding: every second earns its place (self-experiment ≤ 20 s; nothing over 60 s).
+- [ ] E5. Correct spelling everywhere (moaz, Dec 20): every word on screen, on the cover and end card, and in the title, caption, description, hashtags and first comment is spelled right (English: spell-checked; Arabic: per `fisabil/FS_RULES.md`); names and numbers match the source. One typo = FAIL. See RULE #0.
 
 **F. Packaging and drop**
 - [ ] F1. Title = curiosity gap, never the answer, ≤ 1 emoji, short and concrete (IZ: hook question + the idiom in quotes).
