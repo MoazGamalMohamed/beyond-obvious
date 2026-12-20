@@ -102,6 +102,14 @@ def shots(T):
         S.alt = sock("alt", (0, 0, 0), "blue", rot=-0.3)
         S.link = K.torus("link", (0, 0, 0.25), 1.0, 0.06, "lime", seg=32, rseg=6)
         S.anchors.update(s1=(-1.4, 2.3, 0.4), s2=(-1.4, 0.0, 0.4), s3=(-1.4, -2.3, 0.4))
+        # 'most people think the number is large': a tall heap of socks, which vanishes at 'three'
+        S.heap = []
+        for k in range(22):
+            col = ("red", "blue")[(k * 7 + k // 4) % 2]
+            ang = 2.39996 * k
+            r = 0.35 + 0.22 * math.sqrt(k)
+            home = (r * math.cos(ang), r * math.sin(ang), 0.05 + 0.3 * (k // 5))
+            S.heap.append((sock("heap%d" % k, home, col, rot=1.3 * k), home))
 
     def a2(S, u, lt, t):
         times = (T.l0(6), T.l0(7), T.l0(8))
@@ -114,6 +122,14 @@ def shots(T):
         S.link.location = (0.0, 0.0, 0.3)
         S.link.scale = (1.1, 3.0 * K.ease(f3), 1.0)
         K.hide(S.alt, True)
+        t_in0, t_in1, t_out = T.l0(4) + 0.2, T.w(4, 5), T.w(5, 2)
+        for k, (h, home) in enumerate(S.heap):
+            t0 = t_in0 + (t_in1 - t_in0) * k / len(S.heap)
+            f = K.back_out(K.seg(t, t0, t0 + 0.4))
+            g = 1.0 - K.ease(K.seg(t, t_out, t_out + 0.45))
+            K.hide(h, t < t0 or g <= 0.01)
+            h.location = (home[0], home[1], home[2] + 3.0 * (1 - f))
+            h.scale = (g, g, g)
         if t < T.l0(6):
             K.cam_orbit((0, 0, 0.4), 10.0, -8 + 6 * u, 60, 28)
         else:
