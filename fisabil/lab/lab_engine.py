@@ -21,7 +21,7 @@ FONTS = os.environ.get("LAB_FONTS", os.path.join(HERE, "fonts"))
 # ---------------------------------------------------------------- palette
 def rgb(h, a=255):
     h = h.lstrip("#")
-    return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), int(a))
+    return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
 
 PAPER, GRIDC = "#FFF6E5", "#EADCC2"
 TOMATO, LEMON, MINT, GRAPE = "#FF5A45", "#FFD23F", "#2EC4B6", "#7B4FD6"
