@@ -211,8 +211,11 @@ def container(name, loc, m="red", L=2.4, rot=0.0, parent=None, corners=False):
     for sx in (-1, 1):
         for sy in (-1, 1):
             for sz in (0, 1):
-                K.box("%s_c%d%d%d" % (name, sx, sy, sz), (sx * (L / 2 - 0.06), sy * (W / 2 - 0.06), sz * (H - 0.1) + 0.05),
-                      (0.14, 0.14, 0.12), "dark", parent=g)
+                cx, cy, cz = sx * (L / 2 - 0.06), sy * (W / 2 - 0.06), sz * (H - 0.1) + 0.05
+                K.box("%s_c%d%d%d" % (name, sx, sy, sz), (cx, cy, cz), (0.15, 0.15, 0.12), "grey", parent=g)
+                K.box("%s_o%d%d%d" % (name, sx, sy, sz), (cx, cy - sy * 0.0, cz + (0.061 if sz else -0.061)),
+                      (0.09, 0.05, 0.004), "ink", parent=g)
+                K.box("%s_s%d%d%d" % (name, sx, sy, sz), (cx, cy + sy * 0.076, cz), (0.07, 0.004, 0.05), "ink", parent=g)
     return g
 
 
@@ -248,3 +251,87 @@ def container_ship(name, loc=(0, 0, 0), s=1.0, rows=7, tiers=3, seed=1):
                 boxes.append(container("%s_k%d_%d_%d" % (name, r, c, h), (-6.2 + 2.55 * r, -1.35 + 0.9 * c, 0.88 * h),
                                        rnd.choice(CONT_COLS), parent=g))
     return g, boxes
+
+
+class Crane:
+    """ship-to-shore gantry crane: legs on the quay (y = qy), boom along -y over the water at height zb.
+    move(yt, h, turn) places the trolley at y = yt and the spreader bottom at height h; turn 0..1 twists the locks."""
+
+    def __init__(self, name, x=0.0, qy=6.0, zb=14.0, col="red"):
+        self.zb = zb
+        self.x = x
+        g = K.empty(name, (x, 0, 0))
+        legs = []
+        for sx in (-1, 1):
+            for yy in (qy - 2.0, qy + 2.0):
+                legs.append(K.box("%s_leg%d%d" % (name, sx, int(yy)), (sx * 1.9, yy, zb / 2), (0.35, 0.35, zb), col, parent=g))
+            legs.append(K.box("%s_tie%d" % (name, sx), (sx * 1.9, qy, zb * 0.45), (0.25, 4.0, 0.25), col, parent=g))
+        for sx in (-1, 1):
+            legs.append(K.box("%s_boom%d" % (name, sx), (sx * 1.2, qy - 7.0, zb + 0.3), (0.3, 24.0, 0.5), col, parent=g))
+        legs.append(K.box(name + "_cab", (0, qy, zb + 1.2), (2.8, 3.0, 1.5), "white", parent=g))
+        legs.append(K.box(name + "_apex", (0, qy - 2.0, zb + 3.2), (2.6, 0.3, 0.3), col, parent=g))
+        K.join(legs, name + "_frame")
+        for sx in (-1, 1):
+            K.cyl_between("%s_stay%d" % (name, sx), (x + sx * 1.2, qy - 2.0, zb + 3.2), (x + sx * 1.2, qy - 17.0, zb + 0.5), 0.05,
+                          "ink")
+        self.trolley = K.box(name + "_trolley", (x, 0, zb - 0.1), (2.2, 1.6, 0.5), "dark")
+        self.spr = K.empty(name + "_spr", (x, 0, 2))
+        K.box(name + "_sframe", (0, 0, 0.18), (2.5, 0.85, 0.2), "yellow", parent=self.spr)
+        K.box(name + "_sbeam", (0, 0, 0.38), (0.6, 0.85, 0.25), "yellow", parent=self.spr)
+        self.locks = []
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                lk = K.empty("%s_lk%d%d" % (name, sx, sy), (sx * 1.14, sy * 0.34, 0.06), parent=self.spr)
+                K.cyl(lk.name + "_c", (0, 0, -0.05), 0.07, 0.16, "red", parent=lk, r2=0.03, verts=8)
+                K.box(lk.name + "_t", (0, 0, -0.1), (0.16, 0.06, 0.05), "red", parent=lk)
+                K.box(lk.name + "_flag", (0, 0, 0.36), (0.34, 0.08, 0.08), "red", parent=lk)
+                self.locks.append(lk)
+        self.cables = [K.box("%s_cb%d" % (name, k), (0, 0, 0), (0.04, 0.04, 1.0), "ink") for k in range(4)]
+
+    def move(self, yt, h, turn=0.0):
+        self.trolley.location = (self.x, yt, self.zb - 0.1)
+        self.spr.location = (self.x, yt, h)
+        for lk in self.locks:
+            lk.rotation_euler = (0, 0, turn * math.pi / 2)
+        L = self.zb - 0.4 - (h + 0.5)
+        for k, c in enumerate(self.cables):
+            sx, sy = (-1, 1)[k % 2], (-1, 1)[k // 2]
+            c.location = (self.x + 0.8 * sx, yt + 0.3 * sy, h + 0.5 + L / 2)
+            c.scale = (1, 1, max(L, 0.01))
+
+
+def balance(name, loc=(0, 0, 0), s=1.0):
+    """two-pan balance; tilt(a) rotates the beam (a > 0: right pan down)."""
+    g = K.empty(name, loc, scale=s)
+    K.cyl(name + "_base", (0, 0, 0.1), 1.0, 0.2, "wood_d", parent=g, verts=32)
+    K.cyl(name + "_post", (0, 0, 1.6), 0.12, 3.0, "gold", parent=g, verts=16)
+    beam = K.empty(name + "_beam", (0, 0, 3.1), parent=g)
+    K.box(name + "_bar", (0, 0, 0), (4.6, 0.16, 0.16), "gold", parent=beam)
+    K.sphere(name + "_pin", (0, -0.12, 0), 0.16, "red", parent=g, seg=12, rings=8)
+    pans = []
+    for sx in (-1, 1):
+        hang = K.empty("%s_h%d" % (name, sx), (sx * 2.2, 0, 0), parent=beam)
+        pan = K.empty("%s_pan%d" % (name, sx), (0, 0, -1.6), parent=hang)
+        K.cyl("%s_dish%d" % (name, sx), (0, 0, 0), 1.0, 0.12, "gold", parent=pan, r2=0.8, verts=32)
+        for k in range(3):
+            a = 2 * math.pi * k / 3
+            K.cyl_between("%s_str%d%d" % (name, sx, k), (0, 0, 0), (0.85 * math.cos(a), 0.85 * math.sin(a), -1.55), 0.02,
+                          "ink", parent=hang)
+        pans.append((hang, pan))
+    return g, beam, pans
+
+
+def tilt(beam, pans, a):
+    beam.rotation_euler = (0, a, 0)
+    for hang, pan in pans:
+        hang.rotation_euler = (0, -a, 0)
+
+
+def brick(name, loc=(0, 0, 0), half=False, parent=None, m="brick"):
+    L = 0.75 if half else 1.5
+    g = K.empty(name, loc, parent=parent)
+    parts = [K.box(name + "_b", (0, 0, 0.25), (L, 0.72, 0.5), m, parent=g, bevel=0.03)]
+    for k in range(2 if not half else 1):
+        parts.append(K.cyl(name + "_h%d" % k, ((k - 0.5) * 0.7 if not half else 0, 0, 0.51), 0.14, 0.03, "clay",
+                           parent=g, verts=16))
+    return g
