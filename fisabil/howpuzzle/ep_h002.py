@@ -464,7 +464,6 @@ def overlays(T):
     add(type="emoji", t0=T.w(9, 7), t1=T.l1(9) + 0.1, code="1f50a", x=0.78, y=0.16, size=140)
     add(type="emoji", t0=T.w(10, 0) + 0.3, t1=T.w(10, 3), code="1f4a5", anchor="hand", dy=-160, size=200)
     add(type="emoji", t0=T.w(10, 3), t1=T.l1(10) + 0.1, code="1f389", x=0.8, y=0.15, size=150)
-    add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="1990", x=0.38, y=0.15, size=110, bg=(255, 214, 40))
     add(type="text", t0=T.l0(11), t1=T.w(11, 5), text="والمفاجأة!", x=0.5, y=0.14, size=150, fill=Y)
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="أقل من ذراعك", anchor="off", dy=-140, size=100, bg=G)
     add(type="emoji", t0=T.w(11, 7), t1=T.l1(11) + 0.1, code="1f4aa", anchor="bean", dx=150, dy=-40, size=140)
