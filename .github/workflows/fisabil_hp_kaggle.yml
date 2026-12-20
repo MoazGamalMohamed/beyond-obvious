@@ -51,10 +51,11 @@ jobs:
                          "dataset_sources": [], "kernel_sources": [], "competition_sources": []},
                         open(d + "/kernel-metadata.json", "w"))
               names.append((d, name))
-          open("names.txt", "w").write("\n".join("%s %s" % x for x in names))
+          open("names.txt", "w").write("".join("%s %s\n" % x for x in names))
           PY
           cat names.txt
           while read d name; do kaggle kernels push -p $d; done < names.txt
+          sleep 30
           for i in $(seq 1 330); do
             sleep 60; left=0
             while read d name; do s=$(kaggle kernels status "$KAGGLE_USERNAME/$name" 2>&1 | tail -1); echo "$(date -u +%H:%M) $name $s"
@@ -67,7 +68,7 @@ jobs:
           ls -la out
       - name: upload per-episode artifacts
         run: |
-          for f in out/FS-*.mp4; do c=$(basename $f .mp4); c=${c#FS-}; mkdir -p up/$c; mv $f up/$c/; done
+          shopt -s nullglob; for f in out/FS-*.mp4; do c=$(basename $f .mp4); c=${c#FS-}; mkdir -p up/$c; mv $f up/$c/; done
           ls up
       - uses: actions/upload-artifact@v4
         with:
