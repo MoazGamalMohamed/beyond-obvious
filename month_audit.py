@@ -209,6 +209,7 @@ def audit_fb(b, now, tok):
             except (TypeError, ValueError):
                 when = str(when)
             perday[when[:10]].append(ep)
+            print("      SCHED %s %s reel %s created %s" % (when, ep, r["id"], r.get("created_time")))
             if ep in held:
                 print("      HELD-SCHEDULED %-8s reel %s goes live %s although the short is held" % (ep, r["id"], when))
             elif ep == "?":
