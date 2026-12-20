@@ -9,8 +9,9 @@ HERE=$(dirname "$0")
 python3 "$HERE/script_lint.py" "$EP" || exit 3      # known errors (RULES.md) never reach the voice
 python3 "$HERE/vo.py" "$EP" "$W" --reuse > /dev/null || exit 2
 for t in $(seq 1 "$N"); do
-  bad=$(python3 "$HERE/ear.py" "$W" 2>/dev/null | awk '/^line .. XX/{print $2+0}' | paste -sd, -)
-  if [ -z "$bad" ]; then echo "CLEAN after $t check(s)"; python3 "$HERE/ear.py" "$W" 2>/dev/null | tail -1; exit 0; fi
+  out=$(python3 "$HERE/ear.py" "$W" 2>/dev/null)      # one listener pass per try (the result is reused below)
+  bad=$(echo "$out" | awk '/^line .. XX/{print $2+0}' | paste -sd, -)
+  if [ -z "$bad" ]; then echo "CLEAN after $t check(s)"; echo "$out" | tail -1; exit 0; fi
   echo "try $t: re-voicing lines $bad"
   python3 "$HERE/vo.py" "$EP" "$W" --reuse --redo "$bad" > /dev/null || exit 2
 done
