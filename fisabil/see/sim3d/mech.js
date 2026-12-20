@@ -224,7 +224,7 @@ export function herd(C, o) {
     im.setColorAt(i, c.setHex(o.cols[Math.floor(R() * o.cols.length)])); }
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   return {
-    im,
+    im, P,
     set(n, t, y0 = 0) {
       for (let i = 0; i < N; i++) {
         const p = P[i];
