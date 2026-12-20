@@ -229,7 +229,6 @@ def overlays(T):
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="ناقص؟", x=0.5, y=0.13, size=120, bg=W_)
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="مستحيل", anchor="miss", dy=-70, size=110, bg=R)
-    add(type="emoji", t0=T.w(9, 3), t1=T.l1(9) + 0.1, code="274c", x=0.5, y=0.13, size=130)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="الأرض كرة", x=0.5, y=0.13, size=115, bg=B)
     add(type="card", t0=T.w(11, 4), t1=T.l1(12) + 0.1, text="القطب الشمالي", anchor="pole", dy=-60, size=95, bg=W_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="الدببة القطبية", x=0.5, y=0.13, size=105, bg=W_)

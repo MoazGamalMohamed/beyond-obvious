@@ -167,12 +167,12 @@ def overlays(T):
     add(type="emoji", t0=T.w(1, 2), t1=T.l1(1) + 0.1, code="2753", x=0.5, y=0.13, size=150)
     add(type="emoji", t0=T.l0(2), t1=T.l1(2) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
-    add(type="card", t0=T.w(3, 4), t1=T.w(4, 1), text="كل ساعة؟ 12", x=0.5, y=0.13, size=105, bg=W_)
+    add(type="card", t0=T.w(3, 4), t1=T.w(4, 1), text="كل ساعة؟", x=0.5, y=0.13, size=105, bg=W_)
     add(type="emoji", t0=T.w(4, 0), t1=T.w(4, 2), code="274c", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="11 مرة", x=0.5, y=0.13, size=125, bg=G_)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="الكبير: دورة كل ساعة", x=0.5, y=0.13, size=90, bg=W_)
     add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="الصغير: دورة واحدة", x=0.5, y=0.13, size=90, bg=B)
-    add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="12 − 1 = 11", x=0.5, y=0.13, size=115, bg=Y_)
+    add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="11 دورة", x=0.5, y=0.13, size=115, bg=Y_)
     for k in range(1, 12):
         t0 = T.l0(8) + (T.l1(9) - T.l0(8)) * k / 11.0
         add(type="card", t0=t0, t1=min(t0 + (T.l1(9) - T.l0(8)) / 11.0, T.l1(9) + 0.1), text=str(k), x=0.5, y=0.13,
