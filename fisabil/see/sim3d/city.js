@@ -190,7 +190,7 @@ window.setup = function (ep) {
   }
   // asphalt + sidewalks (buried by the snow plane as it rises)
   const grass = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({ color: 0x86c06c }));
-  grass.rotation.x = -Math.PI / 2; grass.position.y = -0.06; scene.add(grass);
+  grass.rotation.x = -Math.PI / 2; grass.position.y = -0.5; scene.add(grass);   // well below the road: software GL depth is coarse
   scene.add = o => world.add(o);                       // everything of the city goes in one group (so it can sink)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(640, 420), new THREE.MeshStandardMaterial({ color: 0x8b8f80 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.02, -60); ground.receiveShadow = true; scene.add(ground);
@@ -258,7 +258,8 @@ function camAt(shot, k, t) {
   const e = smooth(k);
   const p = shot.p.map((v, i) => lerp(v, (shot.p2 || shot.p)[i], e));
   const l = shot.look.map((v, i) => lerp(v, (shot.look2 || shot.look)[i], e));
-  camera.position.set(p[0] + 0.3 * Math.sin(t * 0.7), p[1] + 0.2 * Math.sin(t * 0.9), p[2]);
+  const wob = shot.wob ?? 1;                       // hand-held sway (m); tiny-scale shots turn it down
+  camera.position.set(p[0] + 0.3 * wob * Math.sin(t * 0.7), p[1] + 0.2 * wob * Math.sin(t * 0.9), p[2]);
   camera.lookAt(l[0], l[1], l[2]);
   camera.fov = shot.fov || 50; camera.updateProjectionMatrix();
 }

@@ -176,3 +176,36 @@ export function skyEnv(C, top = 0xbfe4ff, bottom = 0x6f8f5a) {
   const pm = new THREE.PMREMGenerator(C.renderer);
   return pm.fromScene(sc, 0.02).texture;
 }
+
+/** Merge simple coloured parts into ONE geometry with vertex colours (for InstancedMesh critters/props).
+ *  parts = [[geometry, hexColour, {p:[x,y,z], s:[x,y,z], r:[x,y,z]}], ...] */
+export function merged(C, parts) {
+  const { THREE } = C, pos = [], nor = [], col = [], c = new THREE.Color(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (const [g0, hex, o = {}] of parts) {
+    const g = g0.index ? g0.toNonIndexed() : g0.clone();
+    m4.compose(new THREE.Vector3(...(o.p || [0, 0, 0])), q.setFromEuler(new THREE.Euler(...(o.r || [0, 0, 0]))), new THREE.Vector3(...(o.s || [1, 1, 1])));
+    g.applyMatrix4(m4); c.setHex(hex);
+    const P = g.attributes.position.array, N = g.attributes.normal.array;
+    for (let i = 0; i < P.length; i++) { pos.push(P[i]); nor.push(N[i]); }
+    for (let i = 0; i < P.length / 3; i++) col.push(c.r, c.g, c.b);
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return out;
+}
+
+/** Low-poly frog (about 8 cm long at scale 1, facing +x) as one vertex-coloured geometry. */
+export function frogGeo(C) {
+  const { THREE } = C, G = 0x3fb54a, D = 0x2a8a35, W = 0xffffff, K = 0x111111;
+  return merged(C, [
+    [new THREE.SphereGeometry(0.04, 8, 6), G, { s: [1.2, 0.65, 1] , p: [0, 0.03, 0] }],
+    [new THREE.SphereGeometry(0.028, 8, 6), G, { p: [0.04, 0.045, 0], s: [1, 0.8, 1.2] }],
+    [new THREE.SphereGeometry(0.012, 6, 5), W, { p: [0.05, 0.07, 0.018] }], [new THREE.SphereGeometry(0.012, 6, 5), W, { p: [0.05, 0.07, -0.018] }],
+    [new THREE.SphereGeometry(0.006, 5, 4), K, { p: [0.059, 0.072, 0.02] }], [new THREE.SphereGeometry(0.006, 5, 4), K, { p: [0.059, 0.072, -0.02] }],
+    [new THREE.BoxGeometry(0.05, 0.012, 0.02), D, { p: [-0.035, 0.012, 0.04], r: [0, 0.5, 0] }],
+    [new THREE.BoxGeometry(0.05, 0.012, 0.02), D, { p: [-0.035, 0.012, -0.04], r: [0, -0.5, 0] }],
+    [new THREE.BoxGeometry(0.02, 0.012, 0.035), D, { p: [0.035, 0.008, 0.035] }], [new THREE.BoxGeometry(0.02, 0.012, 0.035), D, { p: [0.035, 0.008, -0.035] }],
+  ]);
+}

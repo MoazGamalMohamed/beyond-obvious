@@ -55,7 +55,7 @@ export default makeEpisode({
     // hide the endless grass plane and rebuild it as a ring with a hole where the city is
     for (const o of C.scene.children) if (o.geometry && o.geometry.parameters && o.geometry.parameters.width === 9000) o.visible = false;
     const gm = new THREE.MeshStandardMaterial({ color: 0x86c06c });
-    const strip = (w, h, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), gm); m.rotation.x = -Math.PI / 2; m.position.set(x, -0.06, z); C.scene.add(m); };
+    const strip = (w, h, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), gm); m.rotation.x = -Math.PI / 2; m.position.set(x, -0.04, z); C.scene.add(m); };
     strip(9000, 4500 + PZ0, 0, (PZ0 - 4500) / 2);
     strip(9000, 4500 - PZ1, 0, (PZ1 + 4500) / 2);
     strip(4500 - PX, PZ1 - PZ0, -(PX + 4500) / 2, (PZ0 + PZ1) / 2);
