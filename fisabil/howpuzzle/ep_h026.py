@@ -65,7 +65,7 @@ def webb(S, shield=True, stars=True):
     if shield:
         kite = [(-10.5, 0.0), (0.0, -7.0), (10.5, 0.0), (0.0, 7.0)]
         for k in range(5):
-            S.layers.append(K.poly_prism("layer%d" % k, kite, 0.06, ("pink", "purple")[k % 2], loc=(0, 0, 0),
+            S.layers.append(K.poly_prism("layer%d" % k, kite, 0.06, ("pink", "purple")[k % 2], loc=(0, 0, 0), rot=(math.pi / 2, 0, 0),
                                          parent=S.root))
         set_layers(S, 1.0, 1.0)
     if stars:
