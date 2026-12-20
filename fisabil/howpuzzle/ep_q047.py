@@ -156,7 +156,7 @@ def shots(T):
     def b2(S):
         b0(S)
         S.stops = [marker("st%d" % k, k, "lime" if i % 2 else "yellow") for i, k in enumerate(STOPS)]
-        S.small = [K.sphere("sm%d" % k, (TW / 2 + 0.4, -TW * 0.4 - 0.3, fz(k) - 0.12), 0.06, "pink", seg=8, rings=6)
+        S.small = [K.box("sm%d" % k, (TW / 2 + 0.3, -TW * 0.4 - 0.3, fz(k) - 0.12), (0.6, 0.1, 0.1), "pink")
                    for k in range(1, 14)]
         S.anchors.update(f14=(TW, 0, fz(14)), f27=(TW, 0, fz(27)), f100=(TW, 0, fz(100)))
 
