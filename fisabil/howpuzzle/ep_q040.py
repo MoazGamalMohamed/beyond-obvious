@@ -160,8 +160,7 @@ def khazneh(S, depth=1.0, carved=1.0):
         x = -6.0 + 2.4 * k
         parts.append(K.cyl("col%d" % k, (x, -0.6, 6.0), 0.5, 12.0, "stone", verts=16))
     parts.append(K.box("lintel", (0, -0.6, 12.6), (15.0, 1.4, 1.2), "stone"))
-    parts.append(K.poly_prism("ped", [(-7.5, 13.2), (7.5, 13.2), (0, 16.4)], 1.2, "stone", loc=(0, -0.0, 0),
-                              rot=(math.pi / 2, 0, 0)))
+    parts.append(K.poly_prism("ped", [(-7.5, 13.2), (7.5, 13.2), (0, 16.4)], 1.2, "stone", loc=(0, -0.6, 0)))
     for k in range(5):
         x = -5.0 + 2.5 * k
         parts.append(K.cyl("ucol%d" % k, (x, -0.4, 22.0), 0.42, 9.0, "stone", verts=14))
