@@ -18,20 +18,30 @@ from see_kit import W, H, seg, smooth, ease_out, ease_io, back, lerp, clamp, WHI
 CODE = "FS-V001"
 EARTH_KM = 12742.0
 R_ALL, R_FRESH, R_LAKES = 1385 / EARTH_KM, 272.8 / EARTH_KM, 56.2 / EARTH_KM     # radius in globe-radius units
-BEAT = 60 / 122.5
-MUSIC = os.path.join(K.HERE, "..", "music", "Voxel_Revolution.mp3")              # Kevin MacLeod, CC BY 4.0
-MUSIC_START = 15.74
+R_MOON = 3474.8 / EARTH_KM                                                           # NASA Moon fact sheet
+# Kevin MacLeod tracks, CC BY 4.0. Each entry: file, seconds per beat, start = first detected beat after 8 s.
+TRACKS = {"inspired": ("Inspired.mp3", 0.5108, 8.057), "wholesome": ("Wholesome.mp3", 0.4644, 8.266),
+          "dreamy": ("Dreamy_Flashback.mp3", 0.5573, 8.243)}
+TRACK = os.environ.get("SEE_TRACK", "inspired")
+_tf, BEAT, MUSIC_START = TRACKS[TRACK]
+MUSIC = os.path.join(K.HERE, "..", "music", _tf)
+
 B = lambda n: n * BEAT
 T_RINGS, T_DRAIN, T_REVEAL, T_FRESH, T_LAKES, T_PAY, T_END, DUR = B(6), B(12), B(24), B(32), B(44), B(56), B(64), B(73)
 
 CAPS = {
+    "k1": "الكورة الزرقا دي",
+    "k2": "هي كل مياه الأرض!",
+    "k3": "مش مصدق؟",
     "hook1": "لو جمعنا كل مياه الأرض",
     "hook2": "في كورة واحدة…",
-    "q1": "هتبقى قد إيه؟",
-    "q2": "خمن: أ ولا ب ولا ج؟",
+    "q1": "أكبر من القمر؟",
+    "q2": "ولا أصغر؟ خمن قبل ما تشوف",
+    "moon": "القمر",
     "d": ["المحيطات", "الجليد", "المياه الجوفية", "السحاب", "وحتى المياه اللي جواك"],
     "r1": "بس كده!",
     "r2": "كورة قطرها ١٣٨٥ كم",
+    "r2b": "أقل من نص القمر",
     "r3": "وأغلبها مالحة… فين العذبة؟",
     "f1": "كل المياه العذبة السائلة",
     "f2": "٢٧٣ كم بس",
@@ -44,13 +54,12 @@ CAPS = {
     "e1": "تابع: كل يوم رقم تشوفه بعينك",
     "e2": "بكرة: كل دهب العالم في مكعب واحد؟",
     "brand": "شوف بعينك",
-    "src": "المصدر: هيئة المسح الجيولوجي الأمريكية USGS",
-    "A": "أ", "Bq": "ب", "C": "ج",
+    "src": "المصدر: هيئة المسح الجيولوجي الأمريكية USGS و NASA",
 }
 
 P1, P2, P3 = (-0.03, 0.0), (0.135, -0.035), (0.192, -0.052)       # where the three balls rest (disc units, y up)
 CY0, R0 = 1070, 480
-_globe = _bg = None
+_globe = _bg = _moon = None
 rng = np.random.default_rng(11)
 NP = 1100
 p_r, p_a = np.sqrt(rng.random(NP)) * 0.94, rng.random(NP) * 2 * math.pi
@@ -60,7 +69,7 @@ p_bulge, p_dur = (rng.random(NP) - 0.5) * 0.9, 0.7 + rng.random(NP) * 0.4
 
 def camera(t):
     """Zoom Z and focus point (disc units) that sits at the screen anchor (540, CY0)."""
-    keys = [(0, 1.0, 0, 0), (T_REVEAL, 1.0, 0, 0), (T_REVEAL + B(3), 1.9, P1[0], P1[1]),
+    keys = [(0, 1.0, 0, 0), (T_REVEAL + B(3), 1.0, 0, 0), (T_REVEAL + B(5.5), 1.9, P1[0], P1[1]),
             (T_FRESH, 1.9, P1[0], P1[1]), (T_FRESH + B(3), 3.0, 0.085, -0.02), (T_LAKES, 3.0, 0.085, -0.02),
             (T_LAKES + B(3), 3.4, 0.15, -0.045), (T_PAY, 3.4, 0.15, -0.045), (T_PAY + B(4), 1.0, 0, 0),
             (DUR, 1.0, 0, 0)]
@@ -71,11 +80,8 @@ def camera(t):
     return 1.0, 0.0, 0.0
 
 
-def frame(t):
-    global _globe, _bg
-    if _globe is None:
-        _globe = K.Globe(os.path.join(K.A, "earth_bluemarble_2048.jpg"))
-        _bg = K.backdrop()
+def body(t):
+    _load()
     f = np.empty((H, W, 4), np.uint8)
     f[..., :3] = _bg
     f[..., 3] = 255
@@ -88,25 +94,26 @@ def frame(t):
     lon0 = lerp(150, -38, spin) - 2.0 * seg(t, T_REVEAL, DUR)
     drain = smooth(seg(t, T_DRAIN, T_REVEAL - B(1)))
     _globe.draw(f, cx, cy, R, lon0, 14, p=drain)
+    # --- the Moon at true scale: arrives with the question, then waits beside the spot where the water gathers ---
+    mk_in = seg(t, T_RINGS - 0.1, T_RINGS + B(2))
+    mk_out = seg(t, T_REVEAL + B(3), T_REVEAL + B(4))
+    if mk_in > 0 and mk_out < 1:
+        start, wait = (1.55, -0.62), (P1[0] + R_ALL + R_MOON + 0.06, P1[1] + 0.02)
+        e = ease_out(mk_in)
+        mp = (lerp(start[0], wait[0], e), lerp(start[1], wait[1], e))
+        if t < T_DRAIN:                                        # gentle float while the viewer guesses
+            mp = (mp[0], mp[1] + 0.012 * math.sin(t * 2.2))
+        mx, my = S(mp)
+        _moon.draw(f, mx, my, R_MOON * R, 20 + 8 * t, 0, light=(-0.5, 0.52, 0.69), air=0.0,
+                   alpha=1 - mk_out, gain=1.15)
     surf, c = K.canvas_on(f)
     K.scrim(c)
-
-    # --- guess rings (ج is the true size) ---
-    x1, y1 = S(P1)
-    for i, (rr, lab) in enumerate([(0.5, "A"), (0.25, "Bq"), (R_ALL, "C")]):
-        k = seg(t, T_RINGS + B(1 + i * 1.5), T_RINGS + B(2 + i * 1.5))
-        if k <= 0:
-            continue
-        win = seg(t, T_REVEAL, T_REVEAL + 0.25) if lab == "C" else 0
-        gone = seg(t, T_REVEAL + (B(4) if lab == "C" else 0.1), T_REVEAL + (B(5) if lab == "C" else 0.6))
-        a = (0.85 if not win else 1.0) * (1 - gone)
-        col = GOLD if win else WHITE
-        K.ring(c, x1, y1, rr * R, col, a, 5 if not win else 7, dash=None if win else (16, 14), sweep=ease_out(k))
-        ang = math.radians({"A": -52, "Bq": -28, "C": 24}[lab])
-        lx, ly = x1 + math.cos(ang) * (rr * R + 44), y1 + math.sin(ang) * (rr * R + 44)
-        K.draw_text(c, CAPS[lab], lx, ly, 62, col, alpha=a * clamp(k * 2), scale=0.7 + 0.3 * back(k))
+    if mk_in > 0 and mk_out < 1:
+        K.draw_text(c, CAPS["moon"], mx, my + R_MOON * R + 46, 50, (225, 230, 240), "m",
+                    clamp(mk_in * 2) * (1 - mk_out))
 
     # --- water leaving the globe ---
+    x1, y1 = S(P1)
     gather = smooth(seg(t, T_DRAIN + 0.3, T_REVEAL - 0.15))
     if T_DRAIN < t < T_REVEAL + 0.3:
         pp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeCap=skia.Paint.kRound_Cap,
@@ -150,6 +157,15 @@ def frame(t):
             K.ring(c, px, py, rr + 12 + 6 * pulse, GOLD, 0.75 * k * hl * (0.6 + 0.4 * pulse), 3)
             K.water_ball(c, px, py, rr, shadow=k)
 
+    # --- measuring lines: each ball's diameter, written where the eye already is ---
+    if r1 > 0:
+        mk = seg(t, T_REVEAL + B(1), T_REVEAL + B(2)) * (1 - seg(t, T_FRESH + B(9), T_FRESH + B(9.5)))
+        K.measure(c, x1, y1, r1, "١٣٨٥ كم", mk, seg(t, T_REVEAL + B(1), T_REVEAL + B(2)), size=50)
+    k2 = seg(t, T_FRESH + B(2), T_FRESH + B(3)) * (1 - seg(t, T_FRESH + B(9), T_FRESH + B(9.5)))
+    if k2 > 0:
+        x2, y2 = S(P2)
+        K.measure(c, x2, y2, R_FRESH * R, "٢٧٣ كم", k2, seg(t, T_FRESH + B(2), T_FRESH + B(3)), size=40)
+
     # --- loupe on the lakes-and-rivers dot ---
     lk = seg(t, T_LAKES + B(3), T_LAKES + B(4.2)) * (1 - seg(t, T_PAY - 0.1, T_PAY + 0.35))
     if lk > 0:
@@ -188,6 +204,7 @@ def frame(t):
           ICE if i < nd - 1 else GOLD, out=0.15)
     C(T_REVEAL + 0.05, T_REVEAL + B(5), CAPS["r1"], 300, 124, GOLD)
     C(T_REVEAL + B(1), T_REVEAL + B(5), CAPS["r2"], 468, 68, WHITE)
+    C(T_REVEAL + B(1.5), T_REVEAL + B(3.5), CAPS["r2b"], 1572, 64, ICE)
     C(T_REVEAL + B(5.5), T_FRESH - 0.1, CAPS["r3"], 380, 72, WHITE)
     C(T_FRESH + B(1), T_FRESH + B(9), CAPS["f1"], 300, 76, WHITE)
     C(T_FRESH + B(2), T_FRESH + B(9), CAPS["f2"], 452, 112, GOLD)
@@ -207,19 +224,82 @@ def frame(t):
     return f
 
 
+TH = B(4)                     # cold open: the payoff picture first, then rewind to the full blue Earth
+
+
+def _load():
+    global _globe, _bg, _moon
+    if _globe is None:
+        _globe = K.Globe(os.path.join(K.A, "earth_bluemarble_2048.jpg"))
+        _moon = K.Globe(os.path.join(K.A, "moon_lroc_1k.jpg"), tw=2048, water=False)
+        _bg = K.backdrop()
+
+
+def hook(t):
+    """Frame 0 is already the full hook: dry Earth, one small blue ball, an arrow, the claim."""
+    _load()
+    f = np.empty((H, W, 4), np.uint8)
+    f[..., :3] = _bg
+    f[..., 3] = 255
+    Z = 1.9 + 0.15 * ease_io(seg(t, 0, TH))                   # slow push-in
+    R = R0 * Z
+    cx, cy = 540 - R * P1[0], CY0 + 40 + R * P1[1]
+    _globe.draw(f, cx, cy, R, -38 - 1.5 * t, 14, p=1.0)
+    surf, c = K.canvas_on(f)
+    K.scrim(c)
+    x1, y1 = cx + R * P1[0], cy - R * P1[1]
+    r1 = R_ALL * R
+    pulse = 0.5 + 0.5 * math.sin(t * 7)
+    K.ring(c, x1, y1, r1 + 18 + 8 * pulse, GOLD, 0.85, 5)
+    K.water_ball(c, x1, y1, r1)
+    # drawn arrow from the claim down to the ball
+    ax, ay0, ay1 = x1, 600, y1 - r1 - 44
+    bob = 10 * math.sin(t * 6)
+    pa = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9, StrokeCap=skia.Paint.kRound_Cap,
+                    StrokeJoin=skia.Paint.kRound_Join, Color=skia.Color(*GOLD, 255))
+    c.drawLine(ax, ay0 + bob, ax, ay1 + bob, pa)
+    path = skia.Path()
+    path.moveTo(ax - 30, ay1 - 34 + bob)
+    path.lineTo(ax, ay1 + bob)
+    path.lineTo(ax + 30, ay1 - 34 + bob)
+    c.drawPath(path, pa)
+    K.draw_text(c, CAPS["k1"], 540, 300, 80, WHITE)
+    K.draw_text(c, CAPS["k2"], 540, 448, 112, GOLD, scale=1 + 0.03 * pulse)
+    K.caption(c, t, B(2), TH, CAPS["k3"], 1560, 84, WHITE, out=0.01)
+    K.pill(c, CAPS["brand"], 540, 196, 34, alpha=0.9)
+    # quick white flash into the rewind
+    fl = seg(t, TH - 0.12, TH)
+    if fl > 0:
+        c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=skia.Color(235, 248, 255, int(200 * fl))))
+    surf.flushAndSubmit()
+    return f
+
+
+def frame(t):
+    if t < TH:
+        return hook(t)
+    f = body(t - TH)
+    fl = 1 - seg(t, TH, TH + 0.25)
+    if fl > 0:
+        f[..., :3] = (f[..., :3].astype(np.uint16) * (255 - int(180 * fl)) // 255 + int(180 * fl)).astype(np.uint8)
+    return f
+
+
 def audio(path):
-    m = K.load_audio(MUSIC, MUSIC_START, DUR + 0.5)
-    ev = [(T_RINGS + B(1 + i * 1.5), K.sfx_ding(660 * 2 ** (i * 3 / 12), 0.6, 0.10)) for i in range(3)]
+    m = K.load_audio(MUSIC, MUSIC_START, DUR + TH + 0.5)
+    ev = [(T_RINGS + B(2), K.sfx_ding(784, 0.9, 0.10))]
     ev += [(T_DRAIN - 0.35, K.sfx_whoosh(1.1, 0.2)), (T_DRAIN + 0.4, K.sfx_rise(T_REVEAL - T_DRAIN - 0.45)),
            (T_REVEAL, K.sfx_boom()), (T_REVEAL, K.sfx_ding(1318.5, 1.6, 0.16)),
            (T_FRESH + B(1), K.sfx_ding(987.8, 1.0, 0.14)), (T_LAKES + B(1), K.sfx_ding(1174.7, 1.0, 0.14)),
            (T_LAKES + B(3), K.sfx_ding(1568, 0.8, 0.10)), (T_PAY - 0.3, K.sfx_whoosh(1.3, 0.18, up=False, seed=2)),
            (T_PAY + B(4), K.sfx_boom(1.2, 0.45)), (T_PAY + B(4), K.sfx_ding(1318.5, 1.6, 0.14))]
+    ev = [(t0 + TH, s) for t0, s in ev] + [(0.0, K.sfx_boom(1.0, 0.4)), (0.0, K.sfx_ding(1318.5, 1.4, 0.13)),
+                                           (TH - 0.45, K.sfx_whoosh(0.6, 0.2, up=False, seed=4))]
     # duck the music a little under the drain build-up and drop it back in on the reveal
     n = len(m)
     tt = np.arange(n) / K.SR
-    g = 1 - 0.45 * K.seg_arr(tt, T_DRAIN + B(6), T_REVEAL - 0.05) * (tt < T_REVEAL)
-    K.write_wav(path, K.mix(m * g[:, None], ev, DUR, music_gain=0.55))
+    g = 1 - 0.45 * K.seg_arr(tt, TH + T_DRAIN + B(6), TH + T_REVEAL - 0.05) * (tt < TH + T_REVEAL)
+    K.write_wav(path, K.mix(m * g[:, None], ev, DUR + TH, music_gain=0.55))
 
 
 def all_text():
@@ -242,5 +322,5 @@ if __name__ == "__main__":
     elif cmd == "render":
         wav = sys.argv[2] + ".wav"
         audio(wav)
-        K.render(frame, DUR, sys.argv[2], wav)
+        K.render(frame, DUR + TH, sys.argv[2], wav)
         os.remove(wav)

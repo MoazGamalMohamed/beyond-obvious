@@ -199,9 +199,15 @@ def backdrop(seed=7):
 class Globe:
     """Orthographic lit globe from an equirectangular map, with a wet->dry blend driven by a drain-order map."""
 
-    def __init__(self, path, tw=4096):
+    def __init__(self, path, tw=4096, water=True):
         im = Image.open(path).convert("RGB").resize((tw, tw // 2), Image.LANCZOS)
         wet = np.asarray(im, np.float32)
+        if not water:                                     # plain body (the Moon): no drain
+            self.wet = self.dry = wet.astype(np.uint8)
+            self.order = np.zeros(wet.shape[:2], np.float32)
+            self.tw, self.th = tw, tw // 2
+            self._p, self._tex = None, None
+            return
         r, g, b = wet[..., 0], wet[..., 1], wet[..., 2]
         lum = (0.3 * r + 0.59 * g + 0.11 * b)
         ice = (np.minimum(np.minimum(r, g), b) > 165)
@@ -251,7 +257,7 @@ class Globe:
             self._p = p
         return self._tex
 
-    def draw(self, frame, cx, cy, R, lon0, lat0, p=0.0, light=(-0.5, 0.52, 0.69), air=1.0):
+    def draw(self, frame, cx, cy, R, lon0, lat0, p=0.0, light=(-0.5, 0.52, 0.69), air=1.0, alpha=1.0, gain=1.0):
         """Draw onto frame (H,W,4 uint8). lon0/lat0 = degrees at the disc centre."""
         Rg = R * 1.13
         x0, x1 = max(0, int(cx - Rg)), min(W, int(cx + Rg) + 1)
@@ -285,7 +291,9 @@ class Globe:
         halo = np.exp(-np.clip(rr - 1, 0, None) / 0.035) * (rr >= 1) * np.clip(
             (X * L[0] + Y * L[1]) / np.maximum(rr, 1e-6) * 0.9 + 0.55, 0.12, 1) * 0.62 * air
         dst = frame[y0:y1, x0:x1, :3].astype(np.float32)
-        a = (edge * inside)[..., None]
+        col *= gain
+        halo *= alpha
+        a = (edge * inside * alpha)[..., None]
         dst = dst * (1 - a) + np.clip(col, 0, 255) * a
         dst += halo[..., None] * np.array([80, 160, 255], np.float32)
         frame[y0:y1, x0:x1, :3] = np.clip(dst, 0, 255).astype(np.uint8)
@@ -488,3 +496,24 @@ def sheet(frame_fn, times, out, cols=4, scale=0.33):
     for i, im in enumerate(ims):
         sh.paste(im, ((i % cols) * im.width, (i // cols) * im.height))
     sh.save(out, quality=88)
+
+
+def measure(c, x, y, r, label, alpha=1.0, grow=1.0, color=GOLD, size=46, above=True):
+    """Diameter measuring line across a ball (end ticks), with its size written beside it."""
+    if alpha <= 0.01 or grow <= 0:
+        return
+    col = skia.Color(*color, int(255 * clamp(alpha)))
+    p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4, Color=col,
+                   StrokeCap=skia.Paint.kRound_Cap)
+    yl = y - r - 26 if above else y + r + 26
+    half = r * ease_out(grow)
+    c.drawLine(x - half, yl, x + half, yl, p)
+    tk = 14
+    for xx in (x - half, x + half):
+        c.drawLine(xx, yl - tk, xx, yl + tk, p)
+    dp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2,
+                    Color=skia.Color(*color, int(110 * clamp(alpha))))
+    dp.setPathEffect(skia.DashPathEffect.Make([7, 7], 0))
+    for xx in (x - half, x + half):
+        c.drawLine(xx, yl, xx, y, dp)
+    draw_text(c, label, x, yl - 40 if above else yl + 40, size, color, alpha=alpha * clamp(grow * 2 - 1))
