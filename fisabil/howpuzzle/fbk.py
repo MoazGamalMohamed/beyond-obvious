@@ -386,3 +386,67 @@ def palm_island(name, s=1.0, grow=1.0, fronds=16, crescent=True, loc=(0, 0, 0)):
                             (0.6, 2.1, 0.5), "rock", rot=(0, 0, -a), parent=g))
         K.join(cr, name + "_crescent")
     return g
+
+
+# ---------------------------------------------------------------- rings, ball, balloon
+def tube_arc(name, R, r, a0, a1, m, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), n=None, rs=8):
+    """a round tube along a circle of radius R (in the x-z plane, angle from +x toward +z), from a0 to a1 (rad)."""
+    n = n or max(4, int(abs(a1 - a0) / 0.05))
+    secs = []
+    for i in range(n + 1):
+        a = a0 + (a1 - a0) * i / n
+        c = (R * math.cos(a), 0.0, R * math.sin(a))
+        nx, nz = math.cos(a), math.sin(a)
+        secs.append([(c[0] + r * math.cos(b) * nx, r * math.sin(b), c[2] + r * math.cos(b) * nz)
+                     for b in [2 * math.pi * j / rs for j in range(rs)]])
+    return loft(name, secs, m, parent=parent, loc=loc, rot=rot, smooth=True)
+
+
+def football(name, loc=(0, 0, 0), r=1.2, parent=None):
+    g = K.empty(name, loc, parent=parent)
+    K.sphere(name + "_b", (0, 0, 0), r, "white", parent=g, seg=32, rings=16)
+    ph = (1 + 5 ** 0.5) / 2
+    vs = [(0, a, b * ph) for a in (-1, 1) for b in (-1, 1)] + [(a, b * ph, 0) for a in (-1, 1) for b in (-1, 1)] \
+        + [(b * ph, 0, a) for a in (-1, 1) for b in (-1, 1)]
+    for k, v in enumerate(vs):
+        L = math.sqrt(sum(c * c for c in v))
+        d = [c / L for c in v]
+        o = K.cyl("%s_p%d" % (name, k), tuple(0.93 * r * c for c in d), 0.36 * r, 0.16 * r, "ink", parent=g,
+                  verts=5, smooth=False)
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = K.Vector((0, 0, 1)).rotation_difference(K.Vector(d))
+    return g
+
+
+BAL_PROF = [(0.0, 0.35), (0.5, 0.65), (1.3, 1.45), (2.1, 2.15), (2.9, 2.5), (3.7, 2.55), (4.4, 2.3),
+            (5.0, 1.75), (5.35, 1.0), (5.5, 0.42)]
+
+
+class Balloon:
+    """hot-air balloon: envelope of coloured gores, crown vent (a lid that can lift), burner flame, wicker basket.
+    Origin = throat of the envelope; the basket hangs below."""
+
+    def __init__(self, name, loc=(0, 0, 0), s=1.0, cols=("red", "yellow"), gores=12):
+        self.g = K.empty(name, loc, scale=s)
+        for k in range(gores):
+            a0, a1 = 2 * math.pi * k / gores, 2 * math.pi * (k + 1) / gores
+            secs = [[(r * math.cos(a0 + (a1 - a0) * i / 5), r * math.sin(a0 + (a1 - a0) * i / 5), z)
+                     for i in range(6)] for z, r in BAL_PROF]
+            loft("%s_g%d" % (name, k), secs, cols[k % 2], parent=self.g, cap=False, closed=False, smooth=True)
+        self.vent = K.cyl(name + "_vent", (0, 0, 5.48), 0.5, 0.08, cols[1], parent=self.g, verts=24)
+        self.basket = K.box(name + "_bk", (0, 0, -1.7), (0.95, 0.95, 0.75), "wood", parent=self.g, bevel=0.05)
+        K.box(name + "_rim", (0, 0, -1.31), (1.02, 1.02, 0.08), "wood_d", parent=self.g)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                K.cyl_between("%s_r%d%d" % (name, sx, sy), (0.45 * sx, 0.45 * sy, -1.3), (0.3 * sx, 0.3 * sy, 0.0),
+                              0.025, "dark", parent=self.g)
+        K.cyl(name + "_burn", (0, 0, -0.85), 0.2, 0.25, "grey", parent=self.g)
+        self.flame = K.cyl(name + "_fl", (0, 0, -0.72), 0.16, 0.7, "orange", parent=self.g, r2=0.0)
+
+    def burn(self, on, t=0.0):
+        f = on * (0.85 + 0.15 * math.sin(23 * t))
+        self.flame.scale = (max(f, 0.01), max(f, 0.01), max(f * 1.4, 0.01))
+        K.hide(self.flame, on < 0.05)
+
+    def open_vent(self, u):
+        self.vent.location.z = 5.48 + 0.9 * u
