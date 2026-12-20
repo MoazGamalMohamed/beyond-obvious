@@ -17,7 +17,7 @@ except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
 HIGHLIGHT = ["تطفو", "فولكرك", "طوابق", "حوضان", "تدور", "أثقل", "يزيح", "يساوي", "أرخميدس", "الأحوال",
-             "أباريق", "ينقلب", "تروس", "عكس", "الجوارب"]
+             "أباريق", "ينسكب", "تروس", "عكس", "الجوارب"]
 
 SKY = {"bg": "grad:8fd3ff:fff1cc", "clouds": True, "sun": (0.4, -0.6, 0.7)}
 SOFT = {"bg": "grad:c8f0ff:e0d0ff", "clouds": False, "vignette": 0.25}
@@ -64,10 +64,13 @@ def wheel_scene(S, boat=True):
     K.box("hubpost2", (5.2, 0, HZ / 2 - 0.5), (0.8, 2.4, HZ - 1), "concrete")
     S.wheel = K.empty("wheel", (0, 0, HZ))
     for sx in (-4.4, 4.4):
-        arm = [K.box("arm%d" % (sx > 0), (sx, 0, 0), (0.6, 1.6, 2 * RA + 1.2), "white", parent=S.wheel)]
+        arm = [K.sphere("armhub%d" % (sx > 0), (sx, 0, 0), 1.6, "white", parent=S.wheel, scale=(0.4, 1, 1), seg=20,
+                        rings=12)]
         for sz in (-1, 1):
-            arm.append(K.sphere("armb%d%d" % (sx > 0, sz), (sx, 0, sz * RA * 0.55), 1.6, "white", parent=S.wheel,
-                                scale=(0.35, 1.0, 1.8), seg=16, rings=10))
+            arm.append(K.sphere("blade%d%d" % (sx > 0, sz), (sx, 1.5 * sz, sz * RA * 0.52), 1.0, "white",
+                                parent=S.wheel, scale=(0.38, 1.5, RA * 0.56), rot=(-0.32 * sz, 0, 0), seg=24, rings=16))
+            arm.append(K.box("tip%d%d" % (sx > 0, sz), (sx, 0, sz * (RA - 0.2)), (0.5, 1.2, 1.4), "white",
+                             parent=S.wheel))
         K.join(arm, "arms%d" % (sx > 0))
     K.cyl("axle", (0, 0, 0), 0.7, 9.6, "grey", rot=(0, math.pi / 2, 0), parent=S.wheel, verts=24)
     S.gA = gondola("gA", S.wheel, (0, 0, -RA))
@@ -129,7 +132,7 @@ def shots(T):
     # ---------------- balance: the boat pushes out its own weight of water ----------------
     def b2(S):
         K.box("floor", (0, 0, -0.1), (60, 40, 0.2), "cream")
-        K.poly_prism("fulcrum", [(-1.2, 0.0), (1.2, 0.0), (0.0, 2.2)], 1.6, "red", loc=(0, 0.8, 0), rot=(math.pi / 2, 0, 0))
+        K.cyl("fulcrum", (0, 0, 1.1), 1.3, 2.2, "red", r2=0.05, verts=4)
         S.beam = K.empty("beam", (0, 0, 2.3))
         K.box("beam_b", (0, 0, 0), (14.0, 1.4, 0.3), "wood", parent=S.beam)
         S.tA = gondola("tubA", S.beam, (-4.5, 0, 0.95), water=0.75, col="white")
@@ -149,28 +152,29 @@ def shots(T):
             s.location = (-4.5 - GL / 2 - 0.4 - 1.2 * gk, -0.6 + 0.17 * k, 2.3 + 1.7 - 3.6 * gk * gk)
         tilt = 0.05 * math.sin(4 * t) * (1 - K.seg(t, T.w(6, 2), T.l0(7)))
         S.beam.rotation_euler = (0, tilt, 0)
-        K.cam_orbit((-1.0, 0, 3.4), 19.0 - 2 * u, -12 + 6 * u, 10, 28)
+        K.cam_orbit((0.0, 0, 3.0), 24.0 - 2 * u, -12 + 6 * u, 20, 28)
     add(T.l0(6), b2, a2, "balance", SOFT)
 
     # ---------------- eight kettles ----------------
     def b3(S):
-        K.box("counter", (0, 0, -0.3), (30, 6, 0.6), "wood")
+        K.box("counter", (0, 0, -0.3), (12, 8, 0.6), "wood")
         S.steam = []
         for k in range(8):
-            x = -7.0 + 2.0 * k
-            K.cyl("kt%d" % k, (x, 0, 0.6), 0.6, 1.2, ("red", "teal", "yellow", "blue")[k % 4], r2=0.45, verts=24)
-            K.cyl("ks%d" % k, (x + 0.65, 0, 0.75), 0.1, 0.7, "dark", rot=(0, 0.9, 0), verts=10)
-            K.box("kh%d" % k, (x - 0.65, 0, 0.9), (0.12, 0.18, 0.7), "dark")
-            S.steam.append(PR.cloud_puff("st%d" % k, (x + 0.9, 0, 1.8), s=0.35))
+            x = -3.0 + 2.0 * (k % 4)
+            yk = -1.3 + 2.6 * (k // 4)
+            K.cyl("kt%d" % k, (x, yk, 0.6), 0.6, 1.2, ("red", "teal", "yellow", "blue")[k % 4], r2=0.45, verts=24)
+            K.cyl("ks%d" % k, (x + 0.65, yk, 0.75), 0.1, 0.7, "dark", rot=(0, 0.9, 0), verts=10)
+            K.box("kh%d" % k, (x - 0.65, yk, 0.9), (0.12, 0.18, 0.7), "dark")
+            S.steam.append(PR.cloud_puff("st%d" % k, (x + 0.9, yk, 1.8), s=0.22))
         S.anchors.update(kettles=(0, 0, 2.5))
 
     def a3(S, u, lt, t):
         for k, s in enumerate(S.steam):
-            f = K.seg(t, T.w(10, 4) + 0.12 * k, T.w(10, 4) + 0.12 * k + 1.0)
+            f = K.seg(t, T.w(10, 5) + 0.12 * k, T.w(10, 5) + 0.12 * k + 1.0)
             K.hide(s, f <= 0)
             s.location.z = 1.8 + 1.2 * f
-            s.scale = (0.3 + 0.4 * f,) * 3
-        K.cam_orbit((0, 0, 1.0), 17.0, -14 + 8 * u, 16, 28)
+            s.scale = (0.12 + 0.2 * f,) * 3
+        K.cam_orbit((0, 0, 1.0), 12.0, -14 + 8 * u, 30, 28)
     add(T.l0(10), b3, a3, "kettles", WARM)
 
     # ---------------- why it doesn't tip: gears at the hub ----------------
@@ -183,7 +187,7 @@ def shots(T):
         ang = 0.9 * math.sin(0.5 * (t - T.l0(11))) + 0.5
         turn(S, ang)
         for k, g in enumerate(S.idl):
-            g.location = (-5.7, -3.25 * math.sin(a + math.pi * k), HZ - 3.25 * math.cos(a + math.pi * k))
+            g.location = (-5.7, -3.25 * math.sin(ang + math.pi * k), HZ - 3.25 * math.cos(ang + math.pi * k))
             g.rotation_euler = (-2.2 / 1.0 * ang, 0, 0)
         if t < T.l0(12):
             K.cam_orbit((0, 0, HZ - 1.0), 36.0, -30 + 6 * u, 8, 28)
@@ -210,7 +214,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="text", t0=0.0, t1=T.w(0, 3), text="ترفع القارب بمائه!", x=0.5, y=0.12, size=105, fill=Y_)
+    add(type="text", t0=0.0, t1=T.w(0, 3), text="ترفع القارب وهو يطفو!", x=0.5, y=0.12, size=105, fill=Y_)
     add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="عجلة فولكرك", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="8 طوابق", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="حوضان من الماء", anchor="gB", dy=-50, size=95, bg=B)
@@ -219,8 +223,8 @@ def overlays(T):
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="الوزن نفسه", anchor="beam", dy=-70, size=105, bg=G_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="قاعدة أرخميدس", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="متوازنان", anchor="beam", dy=-70, size=105, bg=G_)
-    add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="8 أباريق", anchor="kettles", dy=-80, size=115, bg=W_)
-    add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="لا ينقلب؟", x=0.5, y=0.13, size=115, bg=W_)
+    add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.1, text="8 أباريق", anchor="kettles", dy=-80, size=115, bg=W_)
+    add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="لا ينسكب؟", x=0.5, y=0.13, size=115, bg=W_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(13) + 0.1, text="التروس", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الجوارب في الظلام", x=0.5, y=0.14, size=95, bg=W_)
@@ -230,7 +234,7 @@ def overlays(T):
 def sfx(T):
     return [("splash", 0.1, -8), ("rumble", T.w(0, 3), -12), ("pop", T.w(1, 2)), ("riser", T.w(2, 3), -10),
             ("pop", T.w(3, 2)), ("splash", T.w(4, 2), -8), ("pop", T.w(5, 3)), ("splash", T.w(6, 4), -6),
-            ("ding", T.w(7, 3)), ("ding", T.w(8, 1)), ("ding", T.w(9, 2)), ("pop", T.w(10, 4)),
+            ("ding", T.w(7, 3)), ("ding", T.w(8, 1)), ("ding", T.w(9, 2)), ("pop", T.w(10, 5)),
             ("groan", T.w(11, 3), -10), ("clang", T.w(12, 2), -8), ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
 
 

@@ -128,7 +128,7 @@ def shots(T):
         for k, segs in enumerate(S.seg):
             for o in segs:
                 K.hide(o, t < t0 + 0.6 * k)
-        K.hide(S.miss, t < T.w(9, 2))
+        K.hide(S.miss, t < T.w(9, 3))
         K.cam_orbit((0, -1.0, 0.0), 17.0, -6 + 6 * u, 62, 28)
     add(T.l0(7), b1, a1, "map", PAPER)
 
@@ -228,8 +228,8 @@ def overlays(T):
     add(type="emoji", t0=T.l0(6), t1=T.l1(6) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="ناقص؟", x=0.5, y=0.13, size=120, bg=W_)
-    add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="مستحيل", anchor="miss", dy=-70, size=110, bg=R)
-    add(type="emoji", t0=T.w(9, 2), t1=T.l1(9) + 0.1, code="274c", x=0.5, y=0.13, size=130)
+    add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="مستحيل", anchor="miss", dy=-70, size=110, bg=R)
+    add(type="emoji", t0=T.w(9, 3), t1=T.l1(9) + 0.1, code="274c", x=0.5, y=0.13, size=130)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="الأرض كرة", x=0.5, y=0.13, size=115, bg=B)
     add(type="card", t0=T.w(11, 4), t1=T.l1(12) + 0.1, text="القطب الشمالي", anchor="pole", dy=-60, size=95, bg=W_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="الدببة القطبية", x=0.5, y=0.13, size=105, bg=W_)
@@ -243,7 +243,7 @@ def overlays(T):
 
 def sfx(T):
     return [("whoosh", 0.1, -8), ("pop", T.l0(1)), ("pop", T.l0(2)), ("ding", T.w(3, 2)), ("groan", T.w(4, 2), -8),
-            ("sting", T.w(5, 1)), ("stamp", T.l0(6)), ("pop", T.w(7, 3)), ("pop", T.l0(8)), ("groan", T.w(9, 2), -10),
+            ("sting", T.w(5, 1)), ("stamp", T.l0(6)), ("pop", T.w(7, 3)), ("pop", T.l0(8)), ("groan", T.w(9, 3), -10),
             ("whoosh", T.l0(10), -6), ("ding", T.w(11, 4)), ("tick", T.l0(12)), ("ding", T.w(14, 1)),
             ("pop", T.w(15, 3)), ("ding", T.l0(16)), ("whoosh", T.w(16, 4), -6)]
 
