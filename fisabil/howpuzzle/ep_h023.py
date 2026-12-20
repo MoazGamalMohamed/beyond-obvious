@@ -257,7 +257,7 @@ def shots(T):
         x, z = rider_on(S, t, 6) or (0, 0)
         S.kid.root.location = (x - SP / 2, 0, z)
         S.kid.pose(t, arms=(0.5, 0.2))
-        K.cam_orbit((0.4 + 0.3 * u, 0, 1.4), 19.5 - 2.0 * u, -38 + 10 * u, 16, 28)
+        K.cam_orbit((-0.3 + 0.4 * u, 0, 1.3), 15.0 - 1.5 * u, -48 + 8 * u, 14, 28)
     add(0.0, b0, a0, "hook", HALL)
 
     # ---------------- cut-away: one chain loop, motor and sprocket at the top ----------------
@@ -266,7 +266,7 @@ def shots(T):
         K.box("motor", (XB + 1.25, YF - 0.2, RISE - 1.0), (1.1, 0.7, 0.8), "red", bevel=0.05)
         K.cyl("motor_cap", (XB + 0.65, YF - 0.2, RISE - 1.0), 0.32, 0.12, "dark", rot=(0, math.pi / 2, 0))
         K.cyl_between("belt", (XB + 0.6, YF - 0.2, RISE - 1.0), (XB, YF - 0.15, RISE - R_TURN - C), 0.05, "ink")
-        S.mark = K.sphere("mark", (0, 0, 0), 0.22, "yellow", seg=16, rings=10)
+        S.mark = K.sphere("mark", (0, 0, 0), 0.38, "pink", seg=16, rings=10)
         S.anchors.update(chain=(0.0, 0, 1.7), motor=(XB + 1.25, 0, RISE - 0.4))
 
     def a1(S, u, lt, t):
@@ -278,15 +278,15 @@ def shots(T):
             S.mark.location = (x, YF - 0.3, z - C)
         K.hide(S.mark, t < t4)
         if t < T.l0(3):
-            K.cam_orbit((0.0, 0, 0.9), 27.0, -14 + 8 * u, 10, 28)
+            K.cam_orbit((0.0, 0, 0.9), 21.0, -44 + 6 * u, 12, 28)
         elif t < t4:
             f = K.ease(K.seg(t, T.l0(3), T.l0(3) + 1.2))
-            K.cam_path(f, dict(target=(0.0, 0, 0.9), dist=27.0, yaw=-10, pitch=10, lens=28),
+            K.cam_path(f, dict(target=(0.0, 0, 0.9), dist=21.0, yaw=-40, pitch=12, lens=28),
                        dict(target=(XB + 0.4, 0, RISE - 0.8), dist=10.5, yaw=-22, pitch=8, lens=28))
         else:
             f = K.ease(K.seg(t, t4, t4 + 1.0))
             K.cam_path(f, dict(target=(XB + 0.4, 0, RISE - 0.8), dist=10.5, yaw=-22, pitch=8, lens=28),
-                       dict(target=(0.0, 0, 0.7), dist=27.0, yaw=-8, pitch=6, lens=28))
+                       dict(target=(0.0, 0, 0.7), dist=21.0, yaw=-40, pitch=10, lens=28))
     add(T.l0(2), b1, a1, "loop", SOFT)
 
     # ---------------- the question: flat at the landing ----------------
@@ -296,6 +296,8 @@ def shots(T):
 
     def a2(S, u, lt, t):
         move(S, t, v=0.3)
+        for g in S.steps:
+            K.hide(g, abs(g.rotation_euler.y) > 0.01)
         K.cam_orbit((XB - 1.6, 0, RISE - 0.5), 8.0, -30 + 10 * u, 22, 28)
     add(T.l0(5), b2, a2, "flat", SOFT)
 
@@ -309,6 +311,8 @@ def shots(T):
 
     def a3(S, u, lt, t):
         move(S, t, v=0.25)
+        for g in S.steps:
+            K.hide(g, abs(g.rotation_euler.y) > 0.01)
         for g in S.steps:
             pass
         w7, w8 = T.l0(7), T.l0(8)
@@ -331,12 +335,12 @@ def shots(T):
     # ---------------- comb plate at the exit ----------------
     def b4(S):
         S.cst = [make_step("cs%d" % k, "grey" if k % 2 else "concrete", cleats=True) for k in range(6)]
-        K.box("plate", (1.2, 0, -0.04), (1.6, W + 0.4, 0.08), "steel_d")
+        K.box("plate", (1.2, 0, -0.04), (1.6, W + 0.4, 0.08), "dark")
         teeth = [K.box("comb", (0.38, 0, -0.03), (0.12, W, 0.07), "yellow")]
         for k in range(7):
             teeth.append(K.box("tooth%d" % k, (0.24, -0.42 + 0.14 * k + 0.07, -0.005), (0.28, 0.06, 0.03), "yellow"))
         K.join(teeth, "comb_plate")
-        S.shoe = K.empty("shoe", (0, 0, 0))
+        S.shoe = K.empty("shoe", (0, 0, 0), scale=1.4)
         sh = [K.box("sole", (0, 0, 0.04), (0.42, 0.17, 0.07), "white", parent=S.shoe, bevel=0.02),
               K.sphere("upper", (-0.04, 0, 0.13), 0.13, "blue", parent=S.shoe, scale=(1.6, 0.65, 0.7), seg=16, rings=10)]
         K.join(sh, "shoe_body")
@@ -346,14 +350,14 @@ def shots(T):
         for k, g in enumerate(S.cst):
             x = 0.30 - ((0.30 * t + k * SP) % (6 * SP))
             g.location = (x, 0, -0.02 * K.clamp(-x * 3))
-        S.shoe.location = (-0.9 + 1.9 * K.ease(K.seg(t, T.l0(12), T.l1(12))), -0.15, 0.03)
-        K.cam_orbit((0.1, 0, 0.0), 3.4, -32 + 10 * u, 34, 28)
+        S.shoe.location = (-0.75 + 1.3 * K.ease(K.seg(t, T.l0(12) - 0.3, T.l1(12))), -0.12, 0.03)
+        K.cam_orbit((0.15, 0, 0.0), 3.0, -20 + 8 * u, 50, 28)
     add(T.l0(11), b4, a4, "comb", SOFT)
 
     # ---------------- handrail: same speed as the steps ----------------
     def b5(S):
         escalator(S)
-        S.kid = K.Bean("rider", (0, 0, 0), body="teal", h=0.8, rot=math.radians(-90))
+        S.kid = K.Bean("rider", (0, 0, 0), body="teal", h=0.8)
         S.marks = []
         for k in range(16):
             S.marks.append(K.box("hm%d" % k, (0, 0, 0), (0.16, 0.14, 0.14), "yellow"))
@@ -361,13 +365,13 @@ def shots(T):
 
     def a5(S, u, lt, t):
         move(S, t)
-        x, z = rider_on(S, t + 4.0, 10) or (0, 0)
+        x, z = rider_on(S, t + 4.0, 20) or (0, 0)
         S.kid.root.location = (x - SP / 2, 0.08, z)
         S.kid.pose(t, arms=(0.25, 1.05))
         for k, m in enumerate(S.marks):
             xs = XA + ((SPEED * t + k * 0.9) % (XB - XA))
             m.location = (xs, -(W / 2 + 0.16), z_top(xs) + 1.0)
-        K.cam_orbit((x - 0.3, 0, z + 0.7), 6.0, -24, 10, 28)
+        K.cam_orbit((x - 0.3, 0, z + 0.6), 8.0, -30, 18, 28)
     add(T.l0(13), b5, a5, "rail", HALL)
 
     # ---------------- teaser: three fruit crates with wrong names ----------------
@@ -380,7 +384,7 @@ def shots(T):
     def at(S, u, lt, t):
         for k, g in enumerate(S.cr):
             g.location.z = 0.04 * math.sin(4 * t + k)
-        K.cam_orbit((0, 0, 0.5), 9.5, -10 + 10 * u, 18, 28)
+        K.cam_orbit((0, 0, 0.5), 12.0, -10 + 10 * u, 18, 28)
     add(T.w(15, 4), bt, at, "teaser", SKY)
     return L
 
