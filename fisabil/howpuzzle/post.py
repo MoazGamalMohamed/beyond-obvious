@@ -299,6 +299,71 @@ def emoji(code, size):
     return _EMO[k]
 
 
+MARKS = {"274c": "no", "2705": "yes", "23f8": "pause", "2753": "ask"}
+
+
+def mark(kind, size, lt):
+    """hand-built signs (drawn at 3x, then reduced): a red cross, a green tick, a pause badge, a question mark.
+    Strokes draw themselves in over 0.3 s."""
+    S = 3 * size
+    pad = S // 8
+    im = Image.new("RGBA", (S + 2 * pad, S + 2 * pad), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = (S / 2 + pad, S / 2 + pad)
+    r = S * 0.46
+    grow = min(1.0, lt / 0.3)
+    ink = (15, 12, 20, 255)
+    if kind in ("no", "yes"):
+        body = (235, 64, 58, 255) if kind == "no" else (52, 190, 92, 255)
+        lite = (255, 140, 120, 255) if kind == "no" else (140, 235, 150, 255)
+        d.ellipse((c[0] - r + S * 0.03, c[1] - r + S * 0.06, c[0] + r + S * 0.03, c[1] + r + S * 0.06), fill=(0, 0, 0, 90))
+        d.ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=body, outline=ink, width=int(S * 0.05))
+        d.chord((c[0] - r * 0.78, c[1] - r * 0.86, c[0] + r * 0.78, c[1] + r * 0.2), 200, 340, fill=lite)
+        wdt = int(S * 0.13)
+        if kind == "no":
+            q = r * 0.48
+            for (x0, y0, x1, y1), g in (((-q, -q, q, q), min(1, 2 * grow)), ((q, -q, -q, q), max(0, 2 * grow - 1))):
+                if g > 0:
+                    p0 = (c[0] + x0, c[1] + y0)
+                    p1 = (c[0] + x0 + (x1 - x0) * g, c[1] + y0 + (y1 - y0) * g)
+                    d.line((p0, p1), fill=(255, 255, 255, 255), width=wdt)
+                    for p in (p0, p1):
+                        d.ellipse((p[0] - wdt / 2, p[1] - wdt / 2, p[0] + wdt / 2, p[1] + wdt / 2), fill=(255, 255, 255, 255))
+        else:
+            pts = [(c[0] - r * 0.48, c[1] + r * 0.02), (c[0] - r * 0.12, c[1] + r * 0.38), (c[0] + r * 0.52, c[1] - r * 0.34)]
+            L1 = math.dist(pts[0], pts[1]); L2 = math.dist(pts[1], pts[2]); u = grow * (L1 + L2)
+            path = [pts[0]]
+            if u <= L1:
+                path.append((pts[0][0] + (pts[1][0] - pts[0][0]) * u / L1, pts[0][1] + (pts[1][1] - pts[0][1]) * u / L1))
+            else:
+                v = (u - L1) / L2
+                path += [pts[1], (pts[1][0] + (pts[2][0] - pts[1][0]) * v, pts[1][1] + (pts[2][1] - pts[1][1]) * v)]
+            d.line(path, fill=(255, 255, 255, 255), width=wdt, joint="curve")
+            for p in (path[0], path[-1]):
+                d.ellipse((p[0] - wdt / 2, p[1] - wdt / 2, p[0] + wdt / 2, p[1] + wdt / 2), fill=(255, 255, 255, 255))
+    elif kind == "pause":
+        ring = r * (1.0 + 0.10 * (0.5 + 0.5 * math.sin(lt * 5)))
+        d.ellipse((c[0] - ring, c[1] - ring, c[0] + ring, c[1] + ring), outline=(255, 221, 51, 200), width=int(S * 0.035))
+        q = r * 0.82
+        d.rounded_rectangle((c[0] - q + S * 0.03, c[1] - q + S * 0.06, c[0] + q + S * 0.03, c[1] + q + S * 0.06),
+                            radius=int(q * 0.35), fill=(0, 0, 0, 90))
+        d.rounded_rectangle((c[0] - q, c[1] - q, c[0] + q, c[1] + q), radius=int(q * 0.35), fill=(40, 120, 230, 255),
+                            outline=ink, width=int(S * 0.05))
+        bw, bh = q * 0.24, q * 0.56
+        for sx in (-1, 1):
+            x = c[0] + sx * q * 0.30
+            d.rounded_rectangle((x - bw, c[1] - bh, x + bw, c[1] + bh), radius=int(bw * 0.5), fill=(255, 255, 255, 255))
+    elif kind == "ask":
+        f = font(int(S * 1.0))
+        wob = 6 * math.sin(lt * 4)
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        dl.text((c[0] + S * 0.04, c[1] + S * 0.07), "؟", font=f, fill=(0, 0, 0, 110), anchor="mm")
+        dl.text(c, "؟", font=f, fill=(255, 221, 51, 255), anchor="mm", stroke_width=int(S * 0.045), stroke_fill=ink)
+        im = lay.rotate(wob, resample=Image.BICUBIC)
+    return im.resize((im.width // 3, im.height // 3), Image.LANCZOS)
+
+
 def project(pt, M, f_px, W, H, shift_y=0.0):
     M = np.array(M, np.float32)
     R, o = M[:3, :3], M[:3, 3]
@@ -341,6 +406,8 @@ def draw_overlays(img, ovs, t, cam, W, H, f_px):
                       stroke=tuple(ov.get("stroke", (15, 12, 20))), scale=pop * ov.get("scale", 1.0),
                       rot=ov.get("rot", 0) * (1 - 0.3 * (1 - pin)), alpha=alpha, path=ov.get("font", FONT))
         elif kind == "card":   # rounded pill with text
+            if ov.get("text") == "تابعنا" and "anchor" not in ov:
+                xy = (0.5 * W, xy[1])
             f = font(int(ov.get("size", 90) * W / 1080))
             txt = ov["text"]
             bb = f.getbbox(txt, direction="rtl" if _is_ar(txt) else None)
@@ -359,11 +426,12 @@ def draw_overlays(img, ovs, t, cam, W, H, f_px):
             img.alpha_composite(layer, (int(xy[0] - layer.width / 2), int(xy[1] - layer.height / 2)))
             draw_text(img, xy, txt, ov.get("size", 90), fill=tuple(ov.get("fill", (25, 20, 30))), stroke=(255, 255, 255),
                       sw=0, scale=pop, rot=ov.get("rot", 0), shadow=False, alpha=alpha)
-        elif kind == "emoji":
-            s = int(ov.get("size", 160) * pop * W / 1080)
-            e = emoji(ov["code"], max(8, s))
-            if ov.get("rot"):
-                e = e.rotate(ov["rot"] + 8 * math.sin(lt * 6), resample=Image.BICUBIC, expand=True)
+        elif kind == "emoji":    # no emoji art on screen (moaz Dec 20): a few signs become drawn marks, the rest are dropped
+            m = MARKS.get(ov["code"])
+            if m is None:
+                continue
+            s = int(ov.get("size", 160) * pop * W / 1080 * 1.05)
+            e = mark(m, max(16, s), lt)
             if alpha < 1:
                 e = e.copy()
                 e.putalpha(e.getchannel("A").point(lambda q: int(q * alpha)))

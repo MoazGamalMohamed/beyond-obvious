@@ -75,3 +75,9 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
   (one big floating bush) and the trunks stood bare. Hit H002, Q002 (river_scene) and H005 (palms) in the
   week-1 renders; fixed in props.py, those three re-rendered. Rule: any helper that builds a group under an
   empty must pass parent= to EVERY part; check a still of the helper placed away from the origin.
+
+## Dec 20: NO EMOJIS (moaz 00:30Z)
+- moaz: not a fan of emojis; wants visuals that look high-effort. post.py now draws no emoji art: tick, cross,
+  pause and question become hand-drawn signs (post.mark), every other emoji overlay is dropped; the follow card
+  is centred (bell gone). All unreleased episodes re-rendered. New episodes: no type="emoji" overlays; put the
+  meaning in the 3D scene instead (a prop, a change of colour, a camera move).
