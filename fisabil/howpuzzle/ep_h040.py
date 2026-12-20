@@ -18,7 +18,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["يبتلع", "النفاث", "أربع", "المروحه", "الشفرات", "الوقود", "الخلف", "التوربين", "محور", "الدوره",
+HIGHLIGHT = ["يسحب", "النفاث", "أربع", "المروحه", "الشفرات", "الوقود", "الخلف", "التوربين", "محور", "الدوره",
              "الطائره", "الأمام", "الثالث", "البارد", "أختها"]
 
 SKY = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
@@ -223,7 +223,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="text", t0=0.0, t1=T.l0(1), text="يبتلع الهواء", x=0.5, y=0.12, size=115, fill=Y_)
+    add(type="text", t0=0.0, t1=T.l0(1), text="يسحب الهواء", x=0.5, y=0.12, size=115, fill=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="المحرك النفاث", anchor="engine", dy=-60, size=100, bg=W_)
     add(type="card", t0=T.w(2, 1), t1=T.l1(2) + 0.1, text="أربع خطوات", x=0.5, y=0.12, size=110, bg=Y_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="1  المروحة", x=0.5, y=0.12, size=105, bg=B)

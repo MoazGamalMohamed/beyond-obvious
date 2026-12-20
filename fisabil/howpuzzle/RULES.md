@@ -81,3 +81,4 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
   pause and question become hand-drawn signs (post.mark), every other emoji overlay is dropped; the follow card
   is centred (bell gone). All unreleased episodes re-rendered. New episodes: no type="emoji" overlays; put the
   meaning in the 3D scene instead (a prop, a change of colour, a camera move).
+- FS-H040 (fork C): final «الْهَوَاءْ» at a comma/stop heard as t/b → keep الهواء mid-line («الْهَوَاءَ إِلَى ...»); «الْغَازُ السَّاخِنْ» final ـِنْ heard u → «بِالْحَرَارَهْ»; «الْخِزَانَةُ» heard a in Q039 L12 → reworded.
