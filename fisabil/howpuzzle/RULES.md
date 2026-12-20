@@ -94,3 +94,4 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - «نَمْلَاتْ» (m lost / extra hamza) → «نَمَلَاتْ»; «الْإِلِكْتْرُونَاتْ» t dropped ×4 → «الْإِلِكْتِرُونَاتْ»; «ثَقِيلْ» ث→ف; «السِّلْكْ،» k→f; «الْجَلِيدِ الطَّافِي،» l→r; «الْغَدِ» again (use «تَابِعْنَا لِنَعْرِفَ غَدَا») (Q043-Q045).
 - More catches (H047-H052): «الْهَوَاءْ،» mid-line hamza→k; «أَمَامَ» m→n; «الْحَرَارَةُ» after a comma loses its wasl; line-initial «الطَّرِيقُ» gains l; «لِلسَّيَّارَاتْ»/«لِلضَّيْفِ» lose l; «ضِعْفِ»; «جُسُورْ،» s→ص; «كُونِيجْسْبِرْجْ» s dropped; «أُويْلَرْ»; «بِنُقْطَهْ»; «الرَّمْلْ» pausal (×3 eps); «الْعِمْلَاقْ.» m→n.
 - A word starting with ت right after a comma is heard with an extra «ِت» («، تَقُومُ», «، تَحْتَ», «، تَرْصُدُ»): drop the comma there.
+- Dec 20: «دُبَيْ» is heard without its ي, and «الْآنَ» after a comma loses its long a; use «الْإِمَارَاتْ» / «الْيَوْمَ».
