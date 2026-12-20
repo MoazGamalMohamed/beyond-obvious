@@ -163,7 +163,7 @@ def tree(name, loc, h=3.5, seed=0):
     rnd = random.Random(seed)
     for k in range(3):
         K.sphere(name + "_lf%d" % k, (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), h * (0.75 + 0.18 * k)),
-                 h * (0.36 - 0.06 * k), ("green", "grass_d", "weed")[k], seg=14, rings=8)
+                 h * (0.36 - 0.06 * k), ("green", "grass_d", "weed")[k], seg=14, rings=8, parent=root)
     return root
 
 

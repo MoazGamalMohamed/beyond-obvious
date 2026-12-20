@@ -69,3 +69,9 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
   «خَمْسُونَ دِينَارَا فَقَطْ») is read without its -an: Hamed drops mid-line tanween and the gate cannot hear it missing.
   Every indefinite noun/adjective must sit right before . ، ؟ ! (waqf), or be made definite / idafa. Scan before gating:
   regex `\S+َا (?=[^\s،.!؟])` over the tts lines and judge each hit (verbs and pronouns in ـَا are fine).
+
+## Dec 20: props.tree leaves were not parented to the trunk
+- PR.tree() built its three leaf spheres without parent=root, so every tree's crown sat at the world origin
+  (one big floating bush) and the trunks stood bare. Hit H002, Q002 (river_scene) and H005 (palms) in the
+  week-1 renders; fixed in props.py, those three re-rendered. Rule: any helper that builds a group under an
+  empty must pass parent= to EVERY part; check a still of the helper placed away from the origin.
