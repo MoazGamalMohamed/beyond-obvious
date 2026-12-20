@@ -74,7 +74,7 @@ def shots(T):
 
     def a0(S, u, lt, t):
         gone = K.ease(K.seg(t, T.w(0, 2), T.w(0, 4) + 0.3))
-        back = K.ease(K.seg(t, T.l0(1), T.l0(1) + 1.6))
+        back = K.ease(K.seg(t, T.l0(1) - 0.2, T.l0(1) + 0.7))
         S.isl.location.z = -4.5 * gone * (1 - back)
         K.cam_orbit((0, -5.0, 0), 50.0 - 4 * u, 166 + 10 * u, 50, 28)
     add(0.0, b0, a0, "palm", SEA)

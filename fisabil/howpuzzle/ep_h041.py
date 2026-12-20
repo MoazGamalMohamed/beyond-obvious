@@ -89,7 +89,7 @@ def shots(T):
         S.chip.location = (-1.2 - 0.6 * f, -1.15 - 1.5 * f, 8.0 - 8.0 * f * f)
         S.chip.rotation_euler = (0.2 + 3 * f, 0.3 + 2 * f, 0.1)
         K.hide(S.scar, t < T.w(9, 1))
-        K.cam_orbit((-1.2, 0, 7.5), 11.0, -24 + 8 * u, 8, 28)
+        K.cam_orbit((-1.2, 0, 7.0), 18.0, -28 + 8 * u, 10, 28)
     add(T.l0(9), b2, a2, "chip", DESERT)
 
     # ---------------- halls cut inside the mountain ----------------
@@ -184,7 +184,7 @@ def overlays(T):
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="الصخر هو السقالة", x=0.5, y=0.12, size=95, bg=W_)
     add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="خطوة", anchor="men", dy=-60, size=110, bg=Y_)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="لا يمكن إصلاحها", x=0.5, y=0.12, size=95, bg=R)
-    add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="إزالة، ولا إضافة", x=0.5, y=0.12, size=100, bg=W_)
+    add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="إزالة، لا إضافة", x=0.5, y=0.12, size=100, bg=W_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="القاعات", x=0.5, y=0.12, size=115, bg=Y_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="القنوات والسدود", x=0.5, y=0.12, size=100, bg=B)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="ألفي عام", x=0.5, y=0.86, size=120, bg=Y_)

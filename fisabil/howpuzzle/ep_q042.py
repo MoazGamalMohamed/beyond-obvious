@@ -73,7 +73,19 @@ def shots(T):
             K.hide(c, not (T.w(3, 1) <= t < T.l1(4) or T.w(8, 1) - 0.4 <= t < T.w(8, 1)))
         K.hide(S.glow, not (T.w(2, 5) <= t < T.l1(2)))
         S.worker.pose(t, arms=(0.4, 0.4), hop=0.1 if (ts > 0 and t - ts < 0.8) else 0.0)
-        K.cam_orbit((0, 1.2, 0.4), 20.0 - 1.0 * u, -8 + 8 * u, 38, 28)
+        keys = [(0.0, dict(target=(0, 1.2, 0.4), dist=19.0, yaw=-8, pitch=38, lens=28)),
+                (T.l0(2), dict(target=(0, 1.6, 0.9), dist=12.5, yaw=-18, pitch=30, lens=28)),
+                (T.l0(3), dict(target=(-1.5, 0.0, 0.4), dist=8.5, yaw=14, pitch=42, lens=28)),
+                (T.l0(6), dict(target=(0, 1.6, 0.9), dist=13.0, yaw=-10, pitch=34, lens=28)),
+                (T.l0(8), dict(target=(0, 0.0, 0.4), dist=9.5, yaw=0, pitch=52, lens=28)),
+                (T.l0(9), dict(target=(0, 2.2, 0.8), dist=13.5, yaw=-24, pitch=28, lens=28)),
+                (T.l0(11), dict(target=(0, 2.2, 0.8), dist=13.5, yaw=22, pitch=28, lens=28)),
+                (T.l0(13), dict(target=(0, 1.2, 0.4), dist=19.0, yaw=-4, pitch=38, lens=28))]
+        i = max(k for k, (tk, _) in enumerate(keys) if t >= tk - 1e-6)
+        if i == 0:
+            K.cam_path(0.0, keys[0][1], keys[0][1])
+        else:
+            K.cam_path(K.seg(t, keys[i][0], keys[i][0] + 0.7), keys[i - 1][1], keys[i][1])
     add(0.0, b0, a0, "table", ROOM)
 
     # ---------------- teaser: an airliner wing on the runway ----------------
@@ -121,13 +133,14 @@ def overlays(T):
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="ست قطعات؟", x=0.5, y=0.12, size=110, bg=W_)
     add(type="emoji", t0=T.l0(7), t1=T.w(7, 2), code="274c", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="تعطي وتسترد", x=0.5, y=0.12, size=110, bg=G_)
-    add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="1     2     4", anchor="bar", dy=-80, size=120, bg=Y_)
-    days = [(T.w(9, 3), "1/7"), (T.w(10, 3), "2/7"), (T.w(11, 3), "3/7"), (T.w(12, 3), "4/7")]
+    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="أربعة أسباع", anchor="bar", dy=-80, size=100, bg=Y_)
+    days = [(T.w(9, 1), "اليوم الأول"), (T.w(10, 1), "الثاني"), (T.w(11, 1), "الثالث"), (T.w(12, 1), "الرابع")]
     d = (T.l1(13) - T.l0(13)) / 3.0
-    days += [(T.l0(13), "5/7"), (T.l0(13) + d, "6/7"), (T.l0(13) + 2 * d, "7/7")]
+    days += [(T.l0(13), "يوميا"), (T.l0(13) + 2 * d, "اليوم السابع")]
     for k, (t0, txt) in enumerate(days):
         t1 = days[k + 1][0] if k + 1 < len(days) else T.l1(13) + 0.3
-        add(type="card", t0=t0, t1=t1, text=txt, anchor="worker", dy=-70, size=120, bg=G_ if txt == "7/7" else W_,
+        add(type="card", t0=t0, t1=t1, text=txt, anchor="worker", dy=-70, size=105,
+            bg=G_ if txt == "اليوم السابع" else W_,
             pop=True)
     add(type="card", t0=T.w(14, 1), t1=T.l1(14) + 0.1, text="الأرقام الثنائية", x=0.5, y=0.12, size=100, bg=B)
     add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)

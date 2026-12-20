@@ -82,13 +82,16 @@ def shots(T):
     def b2(S):
         section(S, piles=False, house=False)
         S.blk = K.box("blk", (0, -0.1, 3.0), (2.4, 1.2, 1.6), "limestone")
+        for sd in (-1, 1):      # the lagoon around a low mud island (L2 «جزر الطين وسط البحيره»)
+            K.box("lag%d" % sd, (sd * 6.7, 0.25, -0.1), (10.0, 1.7, 0.8), "water")
+        K.box("isle", (0, 0.25, -0.05), (3.4, 1.5, 0.9), "clayrock")
         S.anchors.update(mud=(0, 0, -2.0), blk=(0, 0, 4.4))
 
     def a2(S, u, lt, t):
         fd = K.ease_in(K.seg(t, T.l0(3) + 0.2, T.l0(3) + 0.7))
         fs = K.ease_out(K.seg(t, T.l0(3) + 0.7, T.l1(3)))
         S.blk.location.z = 3.0 - 2.2 * fd - 2.6 * fs
-        K.cam_orbit((0, 0, 0.0), 16.0, -10 + 6 * u, 6, 28)
+        K.cam_orbit((0, 0, 0.4), 17.0, -10 + 6 * u, 16, 28)
     add(T.l0(2), b2, a2, "mud", SOFT)
 
     # ---------------- driving the trunks, then planks and stone ----------------
@@ -177,9 +180,9 @@ def shots(T):
 
     def at(S, u, lt, t):
         for k, b in enumerate(S.run):
-            b.root.location.x = -3 + (1.6 + 0.25 * k) * lt
+            b.root.location.x = -3 + 1.4 * k + 1.7 * lt
             b.pose(t, hop=0.35, lean=0.2)
-        K.cam_orbit((-2.2 + 1.8 * lt, 0, 0.9), 12.0, -24, 10, 28)
+        K.cam_orbit((-1.6 + 1.7 * lt, -0.6, 0.8), 11.0, -62, 20, 28)
     add(T.w(15, 4), bt, at, "teaser", SKY)
     return L
 

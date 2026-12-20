@@ -177,7 +177,20 @@ def shots(T):
     L = []
     add = lambda t0, b, a, name, lk: L.append(dict(t0=t0, build=b, anim=a, name=name, look=lk))
 
-    # ---------------- hook + explanation: the cut-away lock ----------------
+    # ---------------- hook: a door lock, the key comes in, we dive into the keyhole ----------------
+    def bh(S):
+        door(S)
+        S.anchors.update(pins=(1.3, 0, 3.6), lockface=(1.3, 0, 3.4))
+
+    def ah(S, u, lt, t):
+        fk = K.ease(K.seg(t, 0.3, T.l1(0)))
+        S.dkey.location = (3.1, -0.22 - 1.6 * (1 - fk), 3.0)
+        S.dkey.rotation_euler = (0, 0, 0)
+        f = K.ease_in(K.seg(t, T.l0(1), T.l1(1)))
+        K.cam_orbit(K.mix((0.4, 0, 3.0), (1.3, 0, 3.0), f), K.mix(14.0 - 1.5 * K.seg(t, 0, T.l0(1)), 2.4, f), K.mix(-30, -6, f), K.mix(6, 2, f), 28)
+    add(0.0, bh, ah, "door_in", WARM)
+
+    # ---------------- explanation: the cut-away lock ----------------
     def b0(S):
         lock(S)
         S.anchors.update(pins=(0, 0, 3.4), plug=(-1.8, 0, -1.3), house=(2.4, 0, 3.6), spr=(1.6, 0, 3.4),
@@ -195,11 +208,21 @@ def shots(T):
         K.hide(S.shear, t < T.l0(6))
         sh = 0.06 * math.sin(30 * t) * K.seg(t, T.l0(7), T.l0(7) + 0.3) * (1 - K.seg(t, T.l1(7) - 0.4, T.l1(7)))
         S.plug.rotation_euler = (sh, 0, 0)
-        if t < T.l0(2):
-            K.cam_orbit((0, 0, 2.0), 11.5 - 1.0 * u, -18 + 8 * u, 6, 28)
-        else:
-            K.cam_orbit((0, 0, 2.0), 11.5, -8 + 6 * u, 3, 28)
-    add(0.0, b0, a0, "lock", SOFT)
+        # a different view for each idea: whole lock, springs, one pin's two parts, the shear line
+        views = [(T.l0(2), dict(target=(0, 0, 1.6), dist=12.5, yaw=-20, pitch=6, lens=28)),
+                 (T.l0(4), dict(target=(0.8, 0, 2.6), dist=8.0, yaw=-12, pitch=8, lens=28)),
+                 (T.l0(5), dict(target=(0.0, 0, 1.2), dist=5.2, yaw=-26, pitch=4, lens=28)),
+                 (T.l0(6), dict(target=(0.4, 0, SH), dist=7.0, yaw=-8, pitch=2, lens=28)),
+                 (T.l0(7), dict(target=(0, 0, 1.4), dist=11.0, yaw=-4, pitch=3, lens=28))]
+        cur = views[0][1]
+        for k in range(1, len(views)):
+            if t >= views[k][0]:
+                f = K.ease(K.seg(t, views[k][0], views[k][0] + 0.9))
+                a, b = views[k - 1][1], views[k][1]
+                cur = dict(target=K.mix(a["target"], b["target"], f), dist=K.mix(a["dist"], b["dist"], f),
+                           yaw=K.mix(a["yaw"], b["yaw"], f), pitch=K.mix(a["pitch"], b["pitch"], f), lens=28)
+        K.cam_orbit(cur["target"], cur["dist"], cur["yaw"] + 3 * u, cur["pitch"], 28)
+    add(T.l0(2), b0, a0, "lock", SOFT)
 
     # ---------------- the right key goes in ----------------
     def b1(S):

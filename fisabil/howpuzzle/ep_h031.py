@@ -151,10 +151,10 @@ def shots(T):
         K.hide(S.up, t < T.l0(8))
         K.hide(S.down, t < T.w(8, 5))
         if t < T.l0(7):
-            K.cam_orbit((-0.8, 0, 2.6), 24.0, -18 + 6 * u, 14, 28)
+            K.cam_orbit((-0.4, 0, 3.4), 27.0, -6 + 4 * u, 12, 28)
         else:
             f = K.ease(K.seg(t, T.l0(7), T.l0(7) + 0.8))
-            K.cam_path(f, dict(target=(-0.8, 0, 2.6), dist=24.0, yaw=-12, pitch=14, lens=28),
+            K.cam_path(f, dict(target=(-0.4, 0, 3.4), dist=27.0, yaw=-2, pitch=12, lens=28),
                        dict(target=(0, 0, 2.6), dist=30.0, yaw=0, pitch=8, lens=28))
     add(T.l0(6), b2, a2, "lead", SOFT)
 
@@ -254,7 +254,7 @@ def overlays(T):
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="الشمال", anchor="north", dy=-40, size=95, bg=B)
     add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="أثقال الرصاص", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="بالعكس", x=0.5, y=0.13, size=120, bg=Y_)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="يرفعوا الجهة المائلة", anchor="up", dy=-50, size=85, bg=R)
+    add(type="card", t0=T.w(8, 2), t1=T.w(8, 5), text="يرفعوا الجهة المائلة", anchor="up", dy=-50, size=85, bg=R)
     add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="أنزلوا جهة الشمال", anchor="down", dy=-50, size=85, bg=G_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="المثاقب المائلة", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="كميات التربة الصغيرة", x=0.5, y=0.13, size=100, bg=Y_)

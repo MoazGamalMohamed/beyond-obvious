@@ -353,15 +353,12 @@ def overlays(T):
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="عالم الرياضيات", anchor="euler", dy=-50, size=115, bg=Y_)
     add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="اليابسة نقاط", x=0.5, y=0.11, size=95,
         bg=(255, 170, 90))
-    add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="والجسور خطوط", x=0.5, y=0.19, size=95, bg=W_)
+    add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="والجسور خطوط", x=0.5, y=0.28, size=95, bg=W_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="تدخل بجسر", x=0.5, y=0.11, size=100, bg=Y_)
-    add(type="card", t0=T.w(7, 6), t1=T.l1(7) + 0.1, text="وتخرج بجسر", x=0.5, y=0.19, size=100, bg=Y_)
+    add(type="card", t0=T.w(7, 6), t1=T.l1(7) + 0.1, text="وتخرج بجسر", x=0.5, y=0.28, size=100, bg=Y_)
     add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="أزواجا", anchor="node", dy=-50, size=115, bg=G_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="البداية", anchor="d_north", dy=-60, size=95, bg=G_)
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="النهاية", anchor="d_east", dy=-80, size=95, bg=R)
-    for k, (nd, n) in enumerate((("island", 5), ("north", 3), ("south", 3), ("east", 3))):
-        add(type="card", t0=T.w(10, 2) + 0.2 * k, t1=T.l1(10) + 0.1, text=str(n), anchor="d_" + nd, dy=-40,
-            size=120, bg=R)
     add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.1, text="فردية", x=0.5, y=0.12, size=115, bg=W_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="مستحيل", x=0.5, y=0.12, size=125, bg=R)
     add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="274c", x=0.5, y=0.22, size=120)

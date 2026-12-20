@@ -99,7 +99,7 @@ def shots(T):
         climb = K.ease(K.seg(t, T.l0(3), T.l1(3))) * (1 - K.ease(K.seg(t, T.w(4, 3), T.w(4, 3) + 0.6)))
         S.ship.location.z += 0.55 * climb
         S.ship.rotation_euler = (0, -0.05 - 0.09 * climb, 0)
-        K.cam_orbit((x - 3.0, 0, 1.4), 14.0, -10 + 4 * u, 12, 28)
+        K.cam_orbit((x - 5.2, 0, 1.2), 15.0, -10 + 4 * u, 10, 28)
     add(T.l0(2), b0, a1, "side", ICE)
 
     # ---------------- stuck? heeling tanks pump water side to side ----------------
@@ -212,7 +212,7 @@ def overlays(T):
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="خزانات الماء", anchor="tanks", dy=-60, size=95, bg=B)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="المضخات", anchor="pump", dy=60, size=100, bg=Y_)
     add(type="card", t0=T.w(9, 0), t1=T.l1(9) + 0.1, text="فتتمايل السفينة", x=0.5, y=0.13, size=100, bg=W_)
-    add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="حديد جسمها", anchor="thick", dy=-40, size=90, bg=R)
+    add(type="card", t0=T.w(10, 1), t1=T.w(10, 4), text="حديد جسمها", anchor="thick", dy=-40, size=90, bg=R)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="السفن العادية", anchor="thin", dy=-40, size=90, bg=W_)
     add(type="card", t0=T.w(11, 6), t1=T.l1(11) + 0.1, text="المترين", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="فتفتح الطريق", anchor="channel", dy=-60, size=100, bg=G_)

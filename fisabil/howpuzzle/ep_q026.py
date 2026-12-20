@@ -31,14 +31,14 @@ LAD_Y = -HB - 0.06
 
 
 def hull(S, name="ship"):
-    """cartoon hull along x, red below the waterline, navy above, white deck house; origin on the waterline."""
+    """cartoon hull along x, red below the waterline, cream above (reads against the sea), white deck house; origin on the waterline."""
     g = K.empty(name)
     bot = [(-6.0, -DRAFT + 0.3), (-5.0, -DRAFT), (4.6, -DRAFT), (6.4, -0.2), (6.4, 0.0), (-6.0, 0.0)]
     top = [(-6.0, 0.0), (6.4, 0.0), (7.2, 3.2), (-6.2, 3.2)]
     K.poly_prism(name + "_bot", bot, 2 * HB, "red", parent=g)
-    K.poly_prism(name + "_top", top, 2 * HB, "navy", parent=g)
+    K.poly_prism(name + "_top", top, 2 * HB, "cream", parent=g)
     K.box(name + "_deck", (0.4, 0, 3.25), (13.2, 2 * HB + 0.1, 0.12), "wood", parent=g)
-    K.box(name + "_band", (0.3, 0, 2.6), (13.0, 2 * HB + 0.06, 0.22), "white", parent=g)
+    K.box(name + "_band", (0.3, 0, 2.6), (13.0, 2 * HB + 0.06, 0.22), "navy", parent=g)
     K.box(name + "_house", (-3.2, 0, 4.4), (3.4, 2.8, 2.2), "white", parent=g, bevel=0.1)
     for k in range(3):
         K.box(name + "_win%d" % k, (-4.3 + 1.1 * k, -1.42, 4.6), (0.7, 0.05, 0.6), "glassb", parent=g)

@@ -78,6 +78,12 @@ def hall(S):
     S.wins = bpy.data.objects["winpiers"]
     S.glow = K.shell("glow", A - 0.05, A - 0.05, 0.75, 0.04, "yellow", loc=(0, 0, H0 + A + 0.02), seg=48)
     S.dome = K.sphere("dome", (0, 0, H0 + A + 0.8), A + 0.12, "n2", scale=(1, 1, 0.62), seg=48, rings=24)
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(S.dome.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context="VERTS")
+    bm.to_mesh(S.dome.data)
+    bm.free()   # open hemisphere: from inside, the window ring under the dome stays visible
     S.floor = K.box("floor", (0, 0, -0.1), (30, 30, 0.2), "stone")
     S.anchors.update(dome=(0, 0, H0 + A + 2.8), ring=(A, 0, H0 + A + 0.3), pend=(A - 0.9, -A + 0.9, H0 + 1.4),
                      arch=(0, -A, H0 + A + 0.6), wins=(-A, 0, H0 + A + 0.9))
@@ -210,7 +216,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="تطفو في الهواء", x=0.5, y=0.12, size=115, fill=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="آيا صوفيا", x=0.5, y=0.13, size=125, bg=W_)
-    add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="إسطنبول", x=0.5, y=0.24, size=100, bg=Y_)
+    add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="إسطنبول", x=0.5, y=0.29, size=100, bg=Y_)
     add(type="card", t0=T.w(2, 1), t1=T.l1(2) + 0.1, text="أكثر من 14 قرنا", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="أكثر من 30 مترا", anchor="xdome", dy=-60, size=100,
         bg=W_)

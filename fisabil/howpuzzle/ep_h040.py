@@ -192,7 +192,7 @@ def shots(T):
         for a in S.back:
             K.hide(a, t < T.l0(11))
         K.hide(S.fwd, t < T.l0(12))
-        K.cam_orbit((0.0, 0, 0.6), 30.0 - 2 * u, -62 + 8 * u, 14, 28)
+        K.cam_orbit((1.5, 0, 0.8), 42.0 - 2 * u, -24 + 6 * u, 16, 28)
     add(T.l0(10), b2, a2, "plane", SKY)
 
     # ---------------- bypass: most thrust from the cold fan air ----------------
@@ -226,12 +226,12 @@ def overlays(T):
     add(type="text", t0=0.0, t1=T.l0(1), text="يجذب الهواء", x=0.5, y=0.12, size=115, fill=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="المحرك النفاث", anchor="engine", dy=-60, size=100, bg=W_)
     add(type="card", t0=T.w(2, 1), t1=T.l1(2) + 0.1, text="أربع خطوات", x=0.5, y=0.12, size=110, bg=Y_)
-    add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="1  المروحة", x=0.5, y=0.12, size=105, bg=B)
-    add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="2  الضاغط", x=0.5, y=0.12, size=105, bg=W_)
-    add(type="card", t0=T.w(5, 1), t1=T.l1(6) + 0.1, text="3  الوقود يحترق", x=0.5, y=0.12, size=100, bg=R)
-    add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="4  التوربين", x=0.5, y=0.12, size=105, bg=Y_)
+    add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="المروحة", x=0.5, y=0.12, size=105, bg=B)
+    add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="الضاغط", x=0.5, y=0.12, size=105, bg=W_)
+    add(type="card", t0=T.w(5, 1), t1=T.l1(6) + 0.1, text="الوقود يحترق", x=0.5, y=0.12, size=100, bg=R)
+    add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="التوربين", x=0.5, y=0.12, size=105, bg=Y_)
     add(type="card", t0=T.l0(8), t1=T.l1(8) + 0.1, text="محور التوربين", anchor="shaft", dy=80, size=95, bg=Y_)
-    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="الهواء إلى الخلف", anchor="back", dy=-90, size=90, bg=B)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="الهواء إلى الخلف", anchor="back", dy=150, size=90, bg=B)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="المحرك إلى الأمام", anchor="fwd", dy=-80, size=90,
         bg=G_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="الفعل ورد الفعل", x=0.5, y=0.12, size=105, bg=W_)

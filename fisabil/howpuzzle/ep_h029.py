@@ -51,6 +51,28 @@ def jacket(S):
     return g
 
 
+def bag(S):
+    """a travel bag seen from the front and above; its zipper runs along the top."""
+    g = K.empty("bag", (0, 0, 0))
+    K.box("bg_body", (0, 0, 0), (4.4, 2.0, 2.4), "navy", parent=g, bevel=0.3)
+    K.box("bg_in", (0, 0, 1.05), (4.0, 1.5, 0.3), "ink", parent=g)
+    K.box("bg_band", (0, -1.02, -0.2), (4.5, 0.06, 0.35), "cream", parent=g)
+    S.bl = K.empty("bg_lp", (0, -0.5, 1.2), parent=g)
+    S.br = K.empty("bg_rp", (0, 0.5, 1.2), parent=g)
+    K.box("bg_lipl", (0, 0, 0.12), (4.3, 1.0, 0.25), "navy", parent=S.bl, bevel=0.1)
+    K.box("bg_lipr", (0, 0, 0.12), (4.3, 1.0, 0.25), "navy", parent=S.br, bevel=0.1)
+    K.box("bg_tl", (0, 0.47, 0.27), (4.1, 0.08, 0.06), "metal", parent=S.bl)
+    K.box("bg_tr", (0, -0.47, 0.27), (4.1, 0.08, 0.06), "metal", parent=S.br)
+    for sd in (-1, 1):
+        K.cyl_between("bg_h%d" % sd, (-1.1, 0.85 * sd, 1.8), (1.1, 0.85 * sd, 1.8), 0.09, "wood_d", parent=g)
+        for e in (-1, 1):
+            K.cyl_between("bg_hs%d%d" % (sd, e), (1.1 * e, 0.85 * sd, 1.8), (1.4 * e, 0.85 * sd, 1.2), 0.09,
+                          "wood_d", parent=g)
+    S.bg_sl = K.box("bg_slider", (-2.0, 0, 1.55), (0.55, 0.45, 0.2), "metal", parent=g, bevel=0.04)
+    K.box("bg_pull", (0, -0.3, -0.05), (0.18, 0.4, 0.06), "metal", parent=S.bg_sl)
+    return g
+
+
 def siblings(S, loc=(0, 0, 0)):
     """teaser of FS-Q029: brother (6) and sister (3) in front of a height chart."""
     K.box("chart", (loc[0], loc[1] + 0.6, 2.2), (4.6, 0.1, 4.4), "cream")
@@ -65,21 +87,22 @@ def shots(T):
     L = []
     add = lambda t0, b, a, name, lk: L.append(dict(t0=t0, build=b, anim=a, name=name, look=lk))
 
-    # ---------------- hook: a zipper closes a jacket in a second ----------------
+    # ---------------- hook: a zipper closes a bag in a second ----------------
     def b0(S):
-        S.jk = jacket(S)
-        K.box("wall", (0, 1.2, 1.0), (20, 0.2, 12), "lime")
-        S.anchors.update(jacket=(0, 0, 2.6))
+        S.bg = bag(S)
+        K.box("floor", (0, 0, -1.3), (30, 30, 0.2), "wood")
+        K.box("wall", (0, 6.0, 1.0), (30, 0.2, 14), "lime")
+        S.anchors.update(bag=(0, 0, 2.2))
 
     def a0(S, u, lt, t):
         f = K.ease(K.seg(t, 0.3, 1.3))
-        S.jk_sl.location.z = -1.8 + 3.6 * f
-        S.jl.location.x = -0.35 * (1 - f)
-        S.jr.location.x = 0.35 * (1 - f)
-        S.jl.rotation_euler = (0, 0.12 * (1 - f), 0)
-        S.jr.rotation_euler = (0, -0.12 * (1 - f), 0)
-        K.cam_orbit((0, 0, 0.4), 11.0 - 1.5 * u, -10 + 8 * u, 6, 28)
-    add(0.0, b0, a0, "jacket", WARM)
+        S.bg_sl.location.x = -2.0 + 4.0 * f
+        S.bl.rotation_euler = (0.5 * (1 - f), 0, 0)
+        S.br.rotation_euler = (-0.5 * (1 - f), 0, 0)
+        S.bl.location.y = -0.5 - 0.15 * (1 - f)
+        S.br.location.y = 0.5 + 0.15 * (1 - f)
+        K.cam_orbit((0, 0, 0.9), 10.5 - 1.5 * u, -14 + 8 * u, 48, 28)
+    add(0.0, b0, a0, "bag", WARM)
 
     # ---------------- the teeth on both sides ----------------
     def b1(S):
@@ -108,13 +131,13 @@ def shots(T):
             K.hide(S.tb, False)
             S.ta.rotation_euler = (0, 0, 0)
             f = K.ease(K.seg(t, t4 + 0.2, T.l1(4)))
-            S.ta.location = (-2.2 + 1.75 * f, 0, -0.275)
-            S.tb.location = (2.2 - 1.75 * f, 0, 0.275 + 0.5 * (1 - f))
+            S.ta.location = (-1.7 + 1.25 * f, 0, -0.275)
+            S.tb.location = (1.7 - 1.25 * f, 0, 0.275 + 0.5 * (1 - f))
             if t >= t5:
                 wob = 0.5 * math.sin(10 * t)
-                S.ta.location = (-1.4 + 0.3 * math.sin(3 * t), 0, -0.32 + 0.3 * wob)
-                S.tb.location = (1.4 - 0.3 * math.sin(3.7 * t), 0, 0.32)
-            K.cam_orbit((0, 0, 0.2), 8.5, -12, 8, 28)
+                S.ta.location = (-1.1 + 0.25 * math.sin(3 * t), 0, -0.32 + 0.3 * wob)
+                S.tb.location = (1.1 - 0.25 * math.sin(3.7 * t), 0, 0.32)
+            K.cam_orbit((0.15, 0, 0.25), 11.5, -8, 8, 28)
     add(T.l0(3), b2, a2, "tooth", SOFT)
 
     # ---------------- the slider: a Y channel; up = close, down = open (wedge) ----------------
@@ -183,7 +206,7 @@ def overlays(T):
         bg=R)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="تنفك الأسنان", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="سندباك", x=0.5, y=0.13, size=120, bg=Y_)
-    add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.1, text="أكثر من مئة عام", x=0.5, y=0.24, size=100, bg=W_)
+    add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.1, text="أكثر من مئة عام", x=0.5, y=0.29, size=100, bg=W_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: عمر أختي", x=0.5, y=0.14, size=110, bg=W_)
     return O

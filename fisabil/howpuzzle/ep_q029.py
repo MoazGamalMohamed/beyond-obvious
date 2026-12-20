@@ -43,7 +43,7 @@ def bars(S):
 
 def set_bars(S, me):
     sis = me - 3
-    hm, hs = 0.4 + me * HK, 0.4 + sis * HK
+    hm, hs = me * HK, sis * HK          # heights proportional to the ages
     S.bme.scale = (1, 1, hm)
     S.bme.location.z = hm / 2
     S.bsis.scale = (1, 1, hs)
@@ -102,8 +102,8 @@ def shots(T):
 
     def a2(S, u, lt, t):
         set_bars(S, 70)
-        S.bsis.scale = (1, 1, 0.4 + 35 * HK)
-        S.bsis.location.z = (0.4 + 35 * HK) / 2
+        S.bsis.scale = (1, 1, 35 * HK)
+        S.bsis.location.z = 35 * HK / 2
         S.bsis.data.materials[0] = K.mat("red")
         K.hide(S.bsis, t < T.w(4, 4))
         K.hide(S.gap, True)
@@ -121,8 +121,8 @@ def shots(T):
             me = 6 + 64 * K.ease(K.seg(t, T.l0(9), T.l1(10)))
         set_bars(S, me)
         K.hide(S.gap, t < T.l0(8))
-        z = max(1.2, (0.4 + me * HK) * 0.6)
-        K.cam_orbit((0.2, 0, z), 6.0 + me * 0.05, -14 + 6 * u, 8, 28)
+        z = max(0.25, me * HK * 0.55)
+        K.cam_orbit((0.1, 0, z), 6.4 + me * 0.045, -12 + 6 * u, 12, 28)
     add(T.l0(7), b3, a3, "gap", SOFT)
 
     def b4(S):
@@ -157,17 +157,17 @@ def overlays(T):
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="؟", anchor="oldsis", dy=-90, size=130, bg=R)
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
-    add(type="card", t0=T.w(4, 2), t1=T.l1(5) + 0.1, text="70 ÷ 2 = 35", x=0.5, y=0.13, size=110, bg=W_)
+    add(type="card", t0=T.w(4, 2), t1=T.l1(5) + 0.1, text="نصف السبعين؟", x=0.5, y=0.13, size=110, bg=W_)
     add(type="emoji", t0=T.l0(6), t1=T.l1(6) + 0.1, code="274c", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="النصف لا يدوم", x=0.5, y=0.13, size=105, bg=R)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="6", anchor="me", dy=-50, size=120, bg=B)
     add(type="card", t0=T.w(7, 7), t1=T.l1(7) + 0.1, text="3", anchor="sis", dy=-50, size=120, bg=R)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(10) + 0.1, text="ثلاث سنوات", anchor="gap", dy=-40, size=90, bg=Y_)
+    add(type="card", t0=T.w(8, 2), t1=T.l0(10), text="ثلاث سنوات", anchor="gap", dy=-40, size=90, bg=Y_)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="70", anchor="me", dy=-50, size=120, bg=B)
     add(type="card", t0=T.w(10, 6), t1=T.l1(10) + 0.1, text="67", anchor="sis", dy=-50, size=120, bg=G_)
-    add(type="emoji", t0=T.w(10, 6), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.13, size=130)
+    add(type="emoji", t0=T.w(10, 6), t1=T.l1(10) + 0.1, code="2705", anchor="sis", dy=-190, size=110)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الفرق ثابت", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="النسبة تتغير", x=0.5, y=0.24, size=105, bg=W_)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="النسبة تتغير", x=0.5, y=0.28, size=105, bg=W_)
     add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.6, text="غدا: القبة فوق المربع", x=0.5, y=0.14, size=100,
         bg=W_)

@@ -100,12 +100,12 @@ def shots(T):
         if t < T.l0(1):
             K.cam_orbit((cx + 0.6, 0.3, 0.9), 15.0, -24, 12, 28)
         else:
-            K.cam_orbit((cx, 0.6, 0.9), 11.0, -16, 10, 28)
+            K.cam_orbit((cx + 0.4, 0.6, 0.9), 12.5, -12, 14, 28)
     add(0.0, b0, a0, "race", DAY)
 
     def ap(S, u, lt, t):
         base = 6.0
-        place(S, 0.0, (base + 3.0, base, base + 1.4, base - 4.0))
+        place(S, 0.0, (base + 4.2, base, base + 1.8, base - 4.0))
         K.cam_orbit((base + 0.6, 0.3, 0.9), 12.0, -20 + 6 * u, 10, 28)
     add(T.l0(4), b0, ap, "pause", DARK)
 
@@ -116,12 +116,12 @@ def shots(T):
 
     def a1(S, u, lt, t):
         base = 6.0 + 1.0 * lt
-        place(S, t, (base + 3.0, base - 0.6 * K.seg(t, T.l0(9), T.l1(9)), base + 1.4, base - 4.0))
+        place(S, t, (base + 3.4, base - 0.8 * K.seg(t, T.l0(9), T.l1(9)), base + 1.5, base - 4.0))
         if t < T.l0(10):
-            K.cam_orbit((base + 1.2, 0.2, 1.0), 12.5, -22, 12, 28)
+            K.cam_orbit((base + 1.6, 0.2, 1.0), 18.0, -8, 14, 28)
         else:
             f = K.ease(K.seg(t, T.l0(10), T.l1(10)))
-            K.cam_orbit((base + 1.2 + 0.8 * f, 0.2, 1.0), 12.5, -22 + 8 * f, 12, 28)
+            K.cam_orbit((base + 1.6 + 0.4 * f, 0.2, 1.0), 18.0, -8 + 4 * f, 14, 28)
     add(T.l0(5), b1, a1, "places", SOFT)
 
     # ---------------- the shortcut in our heads ----------------
@@ -166,7 +166,7 @@ def overlays(T):
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="الأول؟", x=0.5, y=0.13, size=125, bg=R)
     add(type="emoji", t0=T.l0(6), t1=T.w(6, 1), code="274c", x=0.5, y=0.13, size=130)
-    add(type="card", t0=T.w(6, 1), t1=T.l1(9) + 0.1, text="2", anchor="you", dy=-70, size=130, bg=G_)
+    add(type="card", t0=T.w(6, 1), t1=T.l1(9) + 0.1, text="2", anchor="you", dy=-170, size=130, bg=G_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(9) + 0.1, text="1", anchor="lead", dy=-70, size=130, bg=Y_)
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="3", anchor="sec", dy=-70, size=130, bg=W_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="في مكان الثاني", x=0.5, y=0.13, size=105, bg=W_)

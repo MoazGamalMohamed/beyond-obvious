@@ -38,12 +38,12 @@ def mini(S, name, cx, cz, dirs, side=2.2):
     for k in range(3):
         a = pts[k]
         b = pts[(k + dirs[k]) % 3]
-        tip = (a[0] + 0.42 * (b[0] - a[0]), a[1] + 0.42 * (b[1] - a[1]))
+        tip = (a[0] + 0.62 * (b[0] - a[0]), a[1] + 0.62 * (b[1] - a[1]))
         PR.arrow3d("%s_a%d" % (name, k), (a[0], -0.2, a[1]), (tip[0], -0.2, tip[1]), "lime" if dirs[k] > 0 else "orange",
-                   r=0.07, head=0.25)
+                   r=0.13, head=0.42)
         K.sphere("%s_ant%d" % (name, k), (a[0], -0.25, a[1]), 0.16, "ink", seg=10, rings=6)
     safe = len(set(dirs)) == 1
-    rim = K.torus(name + "_rim", (cx, 0.1, cz - 0.1), 1.65, 0.08, "lime" if safe else "red", rot=(math.pi / 2, 0, 0),
+    rim = K.torus(name + "_rim", (cx, 0.1, cz - 0.1), 1.65, 0.15, "lime" if safe else "red", rot=(math.pi / 2, 0, 0),
                   seg=32, rseg=6)
     return rim, safe
 

@@ -124,7 +124,7 @@ def shots(T):
         for k, o in enumerate(S.arcs):
             o.data.materials[0] = K.mat(ARC_COL[k] if t >= pts[k] else "orange")
         show_seq(S.bars, t, [T.w(10, 1), T.w(10, 1) + 0.3, T.w(10, 1) + 0.6, T.w(10, 4)])
-        K.cam_orbit((0, 0, -1.0), 32.0 - 1.0 * u, -4 + 4 * u, 3, 28)
+        K.cam_orbit((0, 0, -2.0), 33.5 - 1.0 * u, -4 + 4 * u, 3, 28)
     add(T.l0(7), b1, a1, "slice", BOARD)
 
     # ---------------- a football: the same lift, the same added length ----------------
@@ -140,7 +140,7 @@ def shots(T):
         for o in S.arcs:
             o.data.materials[0] = K.mat("orange")
         show_seq(S.bars, t, [T.w(12, 4), T.w(12, 4) + 0.25, T.w(12, 4) + 0.5, T.w(12, 5)])
-        K.cam_orbit((0, 0, -0.5), 15.5 - 1.0 * u, -10 + 10 * u, 6, 28)
+        K.cam_orbit((0, 0, -1.5), 15.5 - 1.0 * u, -10 + 10 * u, 6, 28)
     add(T.l0(11), b2, a2, "ball", BOARD)
 
     # ---------------- teaser: a hot-air balloon ----------------

@@ -198,7 +198,7 @@ def shots(T):
 
     def a1(S, u, lt, t):
         for k, b in enumerate(S.bub):
-            g = K.back_out(K.seg(t, T.w(4, 3) + 0.05 * k, T.w(4, 3) + 0.05 * k + 0.4))
+            g = K.back_out(K.seg(t, T.w(4, 2) + 0.04 * k, T.w(4, 2) + 0.04 * k + 0.4))
             b.scale = (g, g, g)
             K.hide(b, g <= 0.01)
         h = K.ease(K.seg(t, T.w(5, 2), T.w(5, 2) + 0.8))

@@ -92,7 +92,7 @@ def shots(T):
         if t >= T.w(5, 3):
             g = min(5, int((t - T.w(5, 3)) / 0.25) + 1)
         strip(S, 6, 6, g, t, blink=t >= T.l0(6))
-        K.cam_orbit((0, 0, -2.6), 15.0, -6 + 6 * u, 4, 28)
+        K.cam_orbit((0, 0, -1.4), 19.5, -6 + 6 * u, 4, 28)
     add(T.l0(3), scene, a1, "gaps6", SOFT)
 
     def a2(S, u, lt, t):
@@ -130,8 +130,8 @@ def overlays(T):
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(3, 3), t1=T.l1(4) + 0.1, text="عشر ثوان", x=0.5, y=0.13, size=115, bg=W_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="274c", x=0.5, y=0.24, size=130)
-    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="خمس فجوات", anchor="strip", dy=-90, size=105, bg=(255, 150, 200))
-    add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="فجوة = ثانية", anchor="strip", dy=-90, size=100, bg=Y_)
+    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="خمس فجوات", anchor="strip", dy=-140, size=105, bg=(255, 150, 200))
+    add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="فجوة = ثانية", anchor="strip", dy=-140, size=100, bg=Y_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="إحدى عشرة فجوة", x=0.5, y=0.13, size=95, bg=(255, 150, 200))
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="إحدى عشرة ثانية", x=0.5, y=0.13, size=95, bg=G_)
     add(type="emoji", t0=T.w(8, 1), t1=T.l1(8) + 0.1, code="2705", x=0.5, y=0.24, size=130)

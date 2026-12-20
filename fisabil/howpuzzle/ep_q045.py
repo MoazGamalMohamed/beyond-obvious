@@ -109,8 +109,8 @@ def shots(T):
         floes(S)
 
     def a1(S, u, lt, t):
-        mb = K.ease(K.seg(t, T.w(11, 1), T.l1(11)))
-        S.bergs.scale = (max(0.55 * (1 - mb), 0.001),) * 3
+        mb = K.ease(K.seg(t, T.w(11, 5), T.l1(11)))
+        S.bergs.scale = (max(1.0 * (1 - mb), 0.001),) * 3
         K.hide(S.bergs, mb > 0.95)
         mc = K.ease(K.seg(t, T.w(12, 3), T.l1(12)))
         S.cap.scale = (1.0 - 0.4 * mc, 1.5 * (1 - 0.4 * mc), 0.8 * (1 - 0.45 * mc))
@@ -118,7 +118,7 @@ def shots(T):
         rise = 0.6 * mc
         S.sea.location = (0, 0, -3.0 + rise)
         S.lvl.location = (0.7, -2.0, rise)
-        K.cam_orbit((1.3, 0, 2.4), 20.0 - 1.0 * u, -4 + 3 * u, 12, 28)
+        K.cam_orbit((1.1, 0, 0.6), 25.0 - 1.0 * u, -4 + 3 * u, 30, 28)
     add(T.l0(11), b1, a1, "sea", SEA)
 
     # ---------------- teaser: the Colosseum ----------------
@@ -151,9 +151,9 @@ def overlays(T):
     add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="وزن الماء كما كان", x=0.5, y=0.12, size=95, bg=W_)
     add(type="card", t0=T.w(9, 5), t1=T.l1(9) + 0.1, text="تحت السطح", x=0.5, y=0.12, size=110, bg=B)
     add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="لا يرتفع ولا ينخفض", x=0.5, y=0.12, size=95, bg=G_)
-    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="جبال الثلج الطافية", anchor="bergs", dy=0, size=95, bg=W_)
-    add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="جليد اليابسة", anchor="cap", dy=0, size=95, bg=W_)
-    add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="فيرفعه", anchor="gauge", dy=0, size=95, bg=R_)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="جبال الثلج الطافية", anchor="bergs", dy=-120, size=95, bg=W_)
+    add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="جليد اليابسة", anchor="cap", dy=-120, size=95, bg=W_)
+    add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="فيرفعه", anchor="gauge", dy=330, size=95, bg=R_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: الكولوسيوم", x=0.5, y=0.14, size=100, bg=W_)
     return O

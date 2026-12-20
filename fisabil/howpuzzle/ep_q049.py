@@ -197,14 +197,14 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l1(0) + 0.1, text="العداء والسلحفاة", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="100 متر", anchor="tort", dy=-40, size=110, bg=W_)
-    add(type="card", t0=T.w(2, 7), t1=T.l1(2) + 0.1, text="+10", anchor="tort", dy=-40, size=110, bg=G_)
-    add(type="card", t0=T.w(3, 8), t1=T.l1(3) + 0.1, text="+1", anchor="tort", dy=-40, size=110, bg=G_)
+    add(type="card", t0=T.w(2, 7), t1=T.l1(2) + 0.1, text="قليلا", anchor="tort", dy=-40, size=100, bg=G_)
+    add(type="card", t0=T.w(3, 8), t1=T.l1(3) + 0.1, text="من جديد", anchor="tort", dy=-40, size=100, bg=G_)
     add(type="text", t0=T.l0(4), t1=T.l1(4) + 0.1, text="هل يلحق بها أبدا؟", x=0.5, y=0.12, size=100, fill=Y_)
     add(type="emoji", t0=T.l0(5), t1=T.l1(5) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="لغز زينون", anchor="zeno", dy=-40, size=100, bg=W_)
     add(type="card", t0=T.w(6, 5), t1=T.l1(6) + 0.1, text="أكثر من ألفي سنة", x=0.5, y=0.13, size=95, bg=Y_)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="100، 10، 1، 0.1 ...", anchor="dist", dy=-60, size=90,
+    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="تقل بسرعة", anchor="dist", dy=-60, size=90,
         bg=W_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="الأوقات", anchor="time", dy=-60, size=100, bg=Y_)
     add(type="card", t0=T.w(10, 7), t1=T.l1(10) + 0.1, text="محدود", anchor="limit", dy=-60, size=115, bg=G_)

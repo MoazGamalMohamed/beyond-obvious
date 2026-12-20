@@ -168,7 +168,7 @@ def shots(T):
         S.g.rotation_euler = (0, 0, 0.25 * math.sin(1.2 * t))
         f = K.ease(K.seg(t, T.l0(8), T.l0(8) + 1.2))
         K.cam_path(f, dict(target=(0, 0, 3.2), dist=9.5, yaw=-25, pitch=12, lens=28),
-                   dict(target=(0, 0, 3.0), dist=8.0, yaw=-25, pitch=80, lens=28))
+                   dict(target=(0, 0, 3.0), dist=6.0, yaw=-25, pitch=89, lens=40))
     add(T.l0(8), b4b, a4b, "twist2", SOFT)
 
     # ---------------- behind the hub: the gearbox speeds up the generator ----------------

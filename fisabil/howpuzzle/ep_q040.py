@@ -98,7 +98,7 @@ def shots(T):
     # ---------------- walking round a table, facing it ----------------
     def b3(S):
         K.box("floor", (0, 0, -0.1), (30, 30, 0.2), "wood_d")
-        K.cyl("table", (0, 0, 0.85), 1.4, 0.12, "wood", verts=40)
+        K.cyl("table", (0, 0, 0.85), 1.4, 0.12, "cream", verts=40)
         K.cyl("leg", (0, 0, 0.42), 0.15, 0.84, "wood_d", verts=12)
         S.bean = K.Bean("walker", (0, -2.6, 0), body="orange", h=1.2, rot=math.pi)
         S.dir = PR.arrow3d("face", (0, 0, 1.0), (0, 0.9, 1.0), "red", r=0.07, head=0.25)
@@ -191,7 +191,7 @@ def overlays(T):
     add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="الدحرجة: دورة", anchor="strip", dy=-60, size=100, bg=W_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="الدائرة: دورة", anchor="pair", dy=-60, size=100, bg=B)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="دار دورة", anchor="table", dy=-60, size=110, bg=Y_)
-    add(type="card", t0=T.w(11, 2), t1=T.l1(12) + 0.1, text="دورات الأرض > الأيام", x=0.5, y=0.13, size=90, bg=W_)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(12) + 0.1, text="تزيد دورات الأرض", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: البتراء", x=0.5, y=0.14, size=110, bg=W_)
     return O

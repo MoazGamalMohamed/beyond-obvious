@@ -62,9 +62,9 @@ def shots(T):
             f.location.z = z
         S.bt.root.location.z = 0.04 * math.sin(1.7 * t)
         if t < T.l0(2):
-            K.cam_orbit((0.0, 0, 1.4), 15.0 - 3.0 * u, -14 + 8 * u, 12, 28)
+            K.cam_orbit((0.0, 0, 1.2), 12.0 - 2.5 * u, -14 + 8 * u, 10, 28)
         else:
-            K.cam_orbit((0.2, 0, 1.4), 10.5, -6 + 4 * u, 10, 28)
+            K.cam_orbit((0.2, 0, 1.2), 8.4, -6 + 4 * u, 8, 28)
     add(0.0, b0, a0, "boat", SKY)
 
     def ap(S, u, lt, t):
@@ -72,7 +72,7 @@ def shots(T):
             b.pose(t, arms=(0.3, 0.3))
         for k, f in enumerate(S.fish):
             f.location.z = 1.8
-        K.cam_orbit((0.0, 0, 1.4), 12.0, -14 + 8 * u, 12, 28)
+        K.cam_orbit((0.0, 0, 1.2), 9.6, -14 + 8 * u, 10, 28)
     add(T.l0(4), b0, ap, "pause", DARK)
 
     # ---------------- the usual guess: four people (a ghost fourth seat) ----------------
@@ -92,7 +92,7 @@ def shots(T):
         g = S.four[3]
         sc = 1.0 - 0.9 * K.ease(K.seg(t, T.l0(6), T.l0(6) + 0.6))
         g.root.scale = (sc, sc, sc)
-        K.cam_orbit((0.4, 0, 1.2), 12.0, -10 + 6 * u, 10, 28)
+        K.cam_orbit((0.4, 0, 1.1), 9.8, -10 + 6 * u, 8, 28)
     add(T.l0(5), b1, a1, "four", SOFT)
 
     # ---------------- who they are: grandfather, father, grandson ----------------
@@ -106,9 +106,9 @@ def shots(T):
         for f in S.fish:
             f.location.z = 1.8 + 0.06 * math.sin(4 * t)
         if t < T.l0(8):
-            K.cam_orbit((0.0, 0, 1.5), 11.0, -6 + 4 * u, 8, 28)
+            K.cam_orbit((0.0, 0, 1.3), 8.8, -6 + 4 * u, 7, 28)
         else:
-            K.cam_orbit((0.0, 0, 1.6), 10.5, -4, 6, 28)
+            K.cam_orbit((0.0, 0, 1.4), 8.6, -4, 6, 28)
     add(T.l0(6), b2, a2, "family", SKY)
 
     # ---------------- three fish are enough ----------------
@@ -120,7 +120,7 @@ def shots(T):
             b.pose(t, arms=(1.4, 1.4), hop=0.25, mouth=0.5)
         for k, f in enumerate(S.fish):
             f.location.z = 1.9 + 0.12 * math.sin(6 * t + k)
-        K.cam_orbit((0.0, 0, 1.5), 11.0, -16 + 14 * u, 12, 28)
+        K.cam_orbit((0.0, 0, 1.3), 9.0, -16 + 14 * u, 10, 28)
     add(T.l0(10), b3, a3, "joy", DUSK)
 
     def bt(S):
@@ -141,17 +141,17 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="أبوان وولدان", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="كل صياد: سمكة", x=0.5, y=0.13, size=100, bg=W_)
-    add(type="card", t0=T.w(2, 2), t1=T.l1(3) + 0.1, text="3 سمكات", anchor="bucket", dy=-60, size=110, bg=Y_)
+    add(type="card", t0=T.w(2, 2), t1=T.l1(3) + 0.1, text="3 سمكات", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
-    add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="أربعة؟", anchor="ghost", dy=-80, size=110, bg=R)
+    add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="أربعة؟", anchor="ghost", dy=-170, size=110, bg=R)
     add(type="emoji", t0=T.l0(6), t1=T.w(6, 1) + 0.3, code="274c", anchor="ghost", dy=0, size=130)
     add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="ثلاثة", x=0.5, y=0.13, size=125, bg=G_)
     add(type="card", t0=T.w(7, 0), t1=T.l1(7) + 0.1, text="الجد", anchor="p0", dy=-110, size=95, bg=W_)
     add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="الأب", anchor="p1", dy=-110, size=95, bg=B)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="الحفيد", anchor="p2", dy=-110, size=95, bg=Y_)
     add(type="card", t0=T.w(8, 4), t1=T.l1(9) + 0.1, text="أبو الحفيد", x=0.5, y=0.13, size=105, bg=B)
-    add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="ولد الجد", x=0.5, y=0.24, size=105, bg=W_)
+    add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="ولد الجد", x=0.5, y=0.34, size=105, bg=W_)
     add(type="emoji", t0=T.w(10, 2), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.13, size=130)
     add(type="card", t0=T.l0(11), t1=T.w(11, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.6, text="غدا: البندقية فوق الماء", x=0.5, y=0.14, size=95,
