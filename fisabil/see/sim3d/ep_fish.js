@@ -40,7 +40,7 @@ export default makeEpisode({
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.25, metalness: 0.35, emissive: 0x1a2430, emissiveIntensity: 0.5 });
     drops = rain(C, { N: 900, box: 40, height: 40, speed: 9, size: 2.5, geo: fishGeo(S, B), mat });
     top = loose(C, { N: 1600, geo: fishGeo(S, B), mat, size: 1.8, bob: 0.02, spin: 0.6 });
-    const top2 = loose(C, { N: 500, geo: fishGeo(O, 0xe8601c), mat, size: 1.8, bob: 0.02, spin: 0.6 }); top.b = top2;
+    const top2 = loose(C, { N: 500, seed: 17, geo: fishGeo(O, 0xe8601c), mat, size: 1.8, bob: 0.02, spin: 0.6 }); top.b = top2;
     pile = fill(C, { color: 0xffffff, rough: 0.3, amp: 0.06, wl: 0.3, speed: 0.3,
       tex: () => canvasTex(C, 256, (g, n) => { g.fillStyle = '#6f8aa6'; g.fillRect(0, 0, n, n); const R = C.rng(11);
         for (let i = 0; i < 230; i++) { const x = R() * n, y = R() * n, a = R() * 6.3, o = R() < 0.15;
