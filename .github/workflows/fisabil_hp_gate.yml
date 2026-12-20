@@ -52,7 +52,7 @@ jobs:
         run: |
           W=$RUNNER_TEMP/w/${{ matrix.code }}; mkdir -p $W
           set +e
-          ./voice_gate.sh episodes/FS-${{ matrix.code }}.json $W 1 > $W/gate.log 2>&1
+          ./voice_gate.sh episodes/FS-${{ matrix.code }}.json $W 2 > $W/gate.log 2>&1
           echo "exit $?" >> $W/gate.log
           tail -12 $W/gate.log
           exit 0
