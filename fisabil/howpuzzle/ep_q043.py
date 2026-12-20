@@ -147,7 +147,7 @@ def shots(T):
 
     def at(S, u, lt, t):
         K.cam_orbit((0, 0, 0.0), 34.0 - 3 * u, 64 - 6 * u, 22, 28)
-    add(T.w(13, 4), bt, at, "teaser", SEA)
+    add(T.w(13, 3), bt, at, "teaser", SEA)
     return L
 
 
@@ -177,7 +177,7 @@ def overlays(T):
     Y_, W_, G_, R_, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="ثلاث نملات", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="اليمين أو اليسار", x=0.5, y=0.12, size=100, bg=W_)
-    add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="دون أن تلتقي؟", x=0.5, y=0.12, size=105, bg=Y_)
+    add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="ألا تلتقي أي نملتين؟", x=0.5, y=0.12, size=105, bg=Y_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.13, size=150)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="النصف؟", x=0.5, y=0.12, size=120, bg=W_)
@@ -188,16 +188,16 @@ def overlays(T):
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="2 من 8", x=0.5, y=0.08, size=120, bg=G_)
     add(type="card", t0=T.l0(11), t1=T.l1(11) + 0.1, text="ربع", x=0.5, y=0.08, size=130, bg=G_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="الثمن", anchor="square", dy=-60, size=120, bg=Y_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: المطار الذي يغرق", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 3), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="غدا: المطار الذي يغرق", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
 def sfx(T):
     return [("pop", 0.1), ("tick", T.w(1, 2)), ("tick", T.w(1, 2) + 0.5), ("whoosh", T.l0(2), -10),
-            ("thud", (T.l0(2) + T.l1(2)) / 2, -6), ("pop", T.w(3, 4)), ("sting", T.l0(4)), ("stamp", T.w(5, 3)),
+            ("thud", (T.l0(2) + T.l1(2)) / 2, -6), ("pop", T.w(3, 3)), ("sting", T.l0(4)), ("stamp", T.w(5, 3)),
             ("ding", T.w(6, 1)), ("pop", T.w(7, 2)), ("pop", T.w(8, 2)), ("ding", T.w(9, 3)), ("groan", T.l0(10), -10),
-            ("ding", T.l0(11)), ("ding", T.w(12, 4)), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
+            ("ding", T.l0(11)), ("ding", T.w(12, 4)), ("ding", T.l0(13)), ("whoosh", T.w(13, 3), -6)]
 
 
 def music_cues(T):

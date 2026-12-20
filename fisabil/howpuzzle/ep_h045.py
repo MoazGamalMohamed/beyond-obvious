@@ -17,7 +17,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = solar_panel = None
 
-HIGHLIGHT = ["الكهرباء", "الشمس", "يتحرك", "السيليكون", "طبقتان", "تزيد", "تنقص", "الحد", "قوه", "الضوء", "يحرر",
+HIGHLIGHT = ["الكهرباء", "الشمس", "يتحرك", "السيليكون", "طبقتان", "زياده", "نقص", "الحد", "قوه", "الضوء", "يحرر",
              "فوق", "السلك", "ضعيفه", "عشرات", "خمس"]
 
 SUNNY = {"bg": "grad:7cc8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
@@ -215,8 +215,8 @@ def overlays(T):
     add(type="card", t0=T.l0(1), t1=T.l1(1) + 0.1, text="لا يتحرك فيه شيء", x=0.5, y=0.12, size=95, bg=W_)
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="رقائق السيليكون", x=0.5, y=0.12, size=100, bg=W_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="طبقتان", x=0.5, y=0.1, size=115, bg=Y_)
-    add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="تزيد الإلكترونات", anchor="top", dy=0, size=85, bg=B)
-    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="تنقص الإلكترونات", anchor="bot", dy=90, size=85, bg=W_)
+    add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="زيادة الإلكترونات", anchor="top", dy=0, size=85, bg=B)
+    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="نقص الإلكترونات", anchor="bot", dy=90, size=85, bg=W_)
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="قوة", anchor="top", dy=0, size=110, bg=G_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="يحرر الإلكترونات", anchor="top", dy=0, size=85, bg=Y_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="إلى فوق", anchor="top", dy=0, size=105, bg=G_)
@@ -226,7 +226,7 @@ def overlays(T):
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="عشرات الرقائق", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="خمس ضوء الشمس", x=0.5, y=0.12, size=100, bg=Y_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: مكعب الثلج", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: مكعب الثلج الذائب", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 

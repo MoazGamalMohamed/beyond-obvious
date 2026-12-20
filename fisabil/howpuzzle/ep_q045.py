@@ -109,7 +109,7 @@ def shots(T):
         floes(S)
 
     def a1(S, u, lt, t):
-        mb = K.ease(K.seg(t, T.w(11, 3), T.l1(11)))
+        mb = K.ease(K.seg(t, T.w(11, 1), T.l1(11)))
         S.bergs.scale = (0.55 * (1 - 0.8 * mb),) * 3
         mc = K.ease(K.seg(t, T.w(12, 3), T.l1(12)))
         S.cap.scale = (1.0 - 0.4 * mc, 1.5 * (1 - 0.4 * mc), 0.8 * (1 - 0.45 * mc))
@@ -150,7 +150,7 @@ def overlays(T):
     add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="وزن الماء كما كان", x=0.5, y=0.12, size=95, bg=W_)
     add(type="card", t0=T.w(9, 5), t1=T.l1(9) + 0.1, text="تحت السطح", x=0.5, y=0.12, size=110, bg=B)
     add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="لا يرتفع ولا ينخفض", x=0.5, y=0.12, size=95, bg=G_)
-    add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="الجليد الطافي", anchor="bergs", dy=0, size=95, bg=W_)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="جبال الثلج الطافية", anchor="bergs", dy=0, size=95, bg=W_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="جليد اليابسة", anchor="cap", dy=0, size=95, bg=W_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="فيرفعه", anchor="gauge", dy=0, size=95, bg=R_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
@@ -161,7 +161,7 @@ def overlays(T):
 def sfx(T):
     return [("pop", 0.1), ("ding", T.w(1, 3)), ("pop", T.w(2, 4)), ("sting", T.l0(3)), ("leak", T.w(4, 3), -10),
             ("pop", T.w(5, 2)), ("ding", T.w(6, 2)), ("pop", T.w(7, 3)), ("fizz", T.w(8, 1), -12),
-            ("bubble", T.l0(9), -10), ("ding", T.l0(10)), ("splash", T.w(11, 3), -10), ("pour", T.w(12, 3), -8),
+            ("bubble", T.l0(9), -10), ("ding", T.l0(10)), ("splash", T.w(11, 1), -10), ("pour", T.w(12, 3), -8),
             ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
 
 
