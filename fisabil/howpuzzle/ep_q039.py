@@ -199,8 +199,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="1×6     2×3", x=0.5, y=0.08, size=110, bg=W_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="1، 3، 9", anchor="l9", dy=-200, size=100, bg=W_)
     add(type="card", t0=T.l0(14), t1=T.l1(14) + 0.1, text="3×3", x=0.5, y=0.08, size=130, bg=G_)
-    add(type="card", t0=T.l0(15), t1=T.l1(15) + 0.1, text="1، 4، 9، 16، 25، 36، 49، 64، 81، 100", x=0.5,
-        y=0.08, size=62, bg=Y_)
+    add(type="card", t0=T.l0(15), t1=T.l1(15) + 0.1, text="1، 4، 9، 16، 25", x=0.5, y=0.07, size=78, bg=Y_)
+    add(type="card", t0=T.l0(15) + 0.4, t1=T.l1(15) + 0.1, text="36، 49، 64، 81، 100", x=0.5, y=0.14, size=78, bg=Y_)
     add(type="card", t0=T.l0(16), t1=T.w(16, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(16, 4), t1=T.l1(16) + 0.6, text="غدا: المحرك النفاث", x=0.5, y=0.14, size=100, bg=W_)
     return O
