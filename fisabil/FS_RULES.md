@@ -3,7 +3,7 @@
 > **One place for every rule moaz has given for the Arabic (FS) videos**, so a note never gets lost and he never has to repeat himself. This file is **binding on every FS production path**. Every lane loads it and must obey it:
 > daily shorts (A/B), true-story shorts (T), Physics-of-Danger shorts (P) and films (F), ultra-shorts (U), the standard-Arabic how-it's-built / puzzle line (H/Q), and the lab line «طازة من المعمل» (L).
 >
-> _Last updated 2026-12-19._
+> _Last updated 2026-12-20._
 
 ### How to read a rule
 Each rule is short, in **moaz's own words where possible**, with the **date** he gave it. Tags:
@@ -21,6 +21,7 @@ This file is the **index and the rules those two do not carry** (voices, languag
 
 ## 0. Scope & the published-video policy  [PROCESS]
 
+- **Quality first, on every video (general rule for ALL channels).** moaz, 2026-12-20: *"QUALITY OF THE VIDEO IS THE MOST IMPORTANT THING AND CORRECT SPELLING OF COURSE, MAKING SURE THAT ONE HOOK LEADS TO THE NEXT, ALL VIRAL CRIETERIA ARE SATISFIED. THIS IS GENREAL RULE FOR ALL VIDEOS ON ALL CHANNELS."* So for FS: (1) quality beats the date, and a short that is not top quality is held, not shipped; (2) every Arabic and English word on screen, in the title, caption, hashtags and first comment is spelled right (Arabic spelling and diacritics per §2-§3); (3) each beat ends on a new question or tease that leads into the next, and the ending leads to the next video; (4) every item of the viral criteria in `VIRAL_PLAYBOOK.md` (RULE #0 and the A-F gate, incl. B6 hook chain and E5 spelling) passes. **[PROCESS + GATE: viral_check per episode]**
 - **Already-live videos stay as they are — but keep the notes.** moaz, 2026-12-19: *"Anything went live leave it but keep my notes."* and *"collect all my scattered notes and use it."* → Do **not** touch, re-voice or replace any FS video that is already live. Every rule below still stands and applies to **everything not yet published**. _(This is the current policy. It supersedes the Dec 19 01:57Z push to "check + fix + replace published videos" and restores the Dec 17 07:13Z line: "any published video should be fine.")_
 - **Quality bar — hold, never ship to hit a date.** moaz, Dec 7: nothing Arabic is published unless it is **genuinely native-level Egyptian, top quality**. He will not review every video. A short that is not clean by its slot is **HELD** (slot skipped), never shipped to make a date.
 - **Every fix becomes a permanent, tested rule.** moaz, Dec 17 07:06Z: *"every fix must become a tested rule"* — the gate must reject the old bad take, and all already-voiced episodes get swept for the same error. moaz, Dec 16 20:02Z: *"are you keeping all these corrections or start each video from scratch!!!"* → all fixes are **general**, never per-video.
