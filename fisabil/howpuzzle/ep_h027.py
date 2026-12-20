@@ -288,7 +288,7 @@ def overlays(T):
     add(type="text", t0=0.0, t1=T.l0(1), text="مسامير صغيرة", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="المفتاح الصحيح؟", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="أسطوانة", anchor="plug", dy=60, size=105, bg=Y_)
-    add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="الغلاف الثابت", anchor="house", dy=-40, size=95, bg=W_)
+    add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="غلاف القفل", anchor="house", dy=-40, size=95, bg=W_)
     add(type="card", t0=T.w(4, 4), t1=T.l1(4) + 0.1, text="النوابض", anchor="spr", dy=-60, size=105, bg=R)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="قطعتان", x=0.5, y=0.13, size=115, bg=B)
     add(type="card", t0=T.w(6, 3), t1=T.l1(7) + 0.1, text="تمنع الأسطوانة", x=0.5, y=0.13, size=100, bg=R)
@@ -305,7 +305,7 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("tick", 0.1), ("tick", 0.5), ("pop", T.w(1, 3)), ("pop", T.w(2, 2)), ("clang", T.w(3, 1), -8),
+    return [("tick", 0.1), ("tick", 0.5), ("pop", T.w(1, 3)), ("pop", T.w(2, 2)), ("clang", T.w(3, 2), -8),
             ("boing", T.w(4, 4), -8), ("pop", T.w(5, 2)), ("groan", T.w(6, 3), -10), ("clang", T.l0(7), -8),
             ("whoosh", T.l0(8) + 0.3, -8), ("tick", T.l0(9)), ("tick", T.l0(9) + 0.4), ("ding", T.w(10, 4)),
             ("clang", T.l0(11) + 0.4, -6), ("whoosh", T.l0(11) + 1.1, -8), ("groan", T.w(12, 4), -10),
