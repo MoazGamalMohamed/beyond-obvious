@@ -1,17 +1,17 @@
 {
  "k": 6,
- "path": "/tmp/takes/FS-A17/L00.c2.wav",
- "score": 2,
+ "score": 1,
  "ear_bad": [],
- "sound": [],
- "pauses": [],
- "voice_bad": [],
- "same": [
+ "sound": [
   [
-   "هسكن",
-   0.546
+   "المَرِّيخ",
+   "not_like_moaz",
+   "said [l m a rr ii x U], he says [l m a r ii x a] (distance 1.1)"
   ]
  ],
+ "pauses": [],
+ "voice_bad": [],
+ "same": [],
  "vowel": [],
  "heavy_bad": [],
  "hes": [],
@@ -22,10 +22,10 @@
  "heard": {
   "W": "هسكن على المريخ وأعمل عيد ميلادي هناك",
   "E": "هسكن علي المريخ واعمل عيد ميلادي هناك",
-  "C": "هاسكن على المريخ وأعمل عيد ميلادي هناك"
+  "C": "هسكن على المريخ وأعمل عيد ميلادي هناك"
  },
- "phones": "h a s k u n E a l aa l m a r ii x I w a < a E m a l E i d m i l a d ii h u n a y k",
- "ipa": "h a s k u n aː l a l m a r iː θ w u ʔ a m i l iː d m i l a d i h i n eː k",
+ "phones": "h a s k u n E a l aa l m a rr ii x U w a < a E m a l E ii d i m i l < a d i h i n i k",
+ "ipa": "h a s k u n aː l a a l m a r iː x w u ʔ a m i l d m i l e dʒ i h i n i k",
  "words": [
   [
    "هسكن",
@@ -40,38 +40,51 @@
   [
    "المريخ",
    0.5,
-   0.92
+   0.94
   ],
   [
    "وأعمل",
-   0.92,
-   1.36
+   0.99,
+   1.41
   ],
   [
    "عيد",
-   1.36,
-   1.54
+   1.41,
+   1.59
   ],
   [
    "ميلادي",
-   1.54,
-   1.86
+   1.59,
+   1.93
   ],
   [
    "هناك!",
-   1.86,
-   2.26
+   1.93,
+   2.33
   ]
  ],
- "say": "هَسْكُن عَلَى المريخ، وِأَعْمِل عِيد مِيلَادِي هِنَاك!",
+ "say": "هَسْكُن عَلَى المَرِّيخ، وِأَعْمِل عِيد مِيلَادِي هِنَاك!",
  "i": 0,
  "text": "هسكن على المريخ… وأعمل عيد ميلادي هناك!",
- "takes": 3,
- "sec": 136,
+ "takes": 6,
+ "sec": 252,
  "all_scores": [
-  4,
-  3,
-  2
+  1,
+  1,
+  2,
+  1,
+  2,
+  1
  ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A17_L00_line/L00.wav",
+   "say": "هَسْكُن عَلَى المَرِّيخ، وِأَعْمِل عِيد مِيلَادِي هِنَاك!",
+   "pace": 0.06
+  }
+ ]
 }
