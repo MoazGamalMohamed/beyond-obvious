@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = airliner = None
 
-HIGHLIGHT = ["تطير", "يحملها", "الجناح", "مائل", "مقوس", "الأسفل", "تحت", "فوق", "الضغط", "الرفع", "السرعه",
-             "المدرج", "أطراف", "يكبر", "النملات"]
+HIGHLIGHT = ["تطير", "يحملها", "الجناح", "مائل", "مقوس", "الأسفل", "تحت", "فوق", "الضغط", "يرفع", "السرعه",
+             "المدرج", "طرف", "يكبر", "النملات"]
 
 SKY = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
 TUNNEL = {"bg": "grad:0e2a4a:1e5a8a", "clouds": False, "vignette": 0.35}
@@ -209,10 +209,10 @@ def overlays(T):
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="الجناح إلى فوق", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="يقل الضغط", anchor="above", dy=-130, size=90, bg=B)
     add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="يزيد الضغط", anchor="below", dy=110, size=90, bg=R)
-    add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="قوة الرفع", x=0.5, y=0.12, size=115, bg=G_)
-    add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="زادت قوة الرفع", x=0.5, y=0.12, size=105, bg=Y_)
+    add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="يرفع الطائرة", x=0.5, y=0.12, size=115, bg=G_)
+    add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="زادت هذه القوة", x=0.5, y=0.12, size=105, bg=Y_)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="المدرج", x=0.5, y=0.12, size=115, bg=W_)
-    add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="أطراف الجناح", anchor="flap", dy=-90, size=95, bg=Y_)
+    add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="طرف الجناح", anchor="flap", dy=-90, size=95, bg=Y_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="يكبر الجناح", x=0.5, y=0.12, size=105, bg=G_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: لغز النملات", x=0.5, y=0.14, size=100, bg=W_)

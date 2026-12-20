@@ -169,7 +169,7 @@ def overlays(T):
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="لا تكفي؟", x=0.5, y=0.12, size=115, bg=W_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="الأرقام الثنائية", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(9, 2), t1=T.l1(11) + 0.1, text="5  =  0000000101", x=0.5, y=0.12, size=88, bg=W_)
-    add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="لكل فأر خانة", x=0.5, y=0.25, size=90, bg=Y_)
+    add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="بعدد الفئران", x=0.5, y=0.25, size=90, bg=Y_)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="قطرة", anchor="bottle", dy=-40, size=100, bg=B)
     add(type="card", t0=T.l0(12), t1=T.l1(12) + 0.1, text="بعد يوم", x=0.5, y=0.12, size=110, bg=W_)
     add(type="card", t0=T.l0(13), t1=T.l1(13) + 0.1, text="1011001011  =  715", x=0.5, y=0.12, size=88, bg=G_)

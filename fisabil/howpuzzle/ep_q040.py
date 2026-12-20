@@ -183,13 +183,13 @@ def overlays(T):
     add(type="card", t0=T.l0(3), t1=T.l1(3) + 0.1, text="كم دورة؟", anchor="pair", dy=-60, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.13, size=150)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
-    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="مرة؟", x=0.5, y=0.13, size=120, bg=W_)
-    add(type="emoji", t0=T.l0(6), t1=T.w(6, 1), code="274c", x=0.5, y=0.24, size=130)
+    add(type="card", t0=T.w(5, 4), t1=T.l1(5) + 0.1, text="دورة واحدة؟", x=0.5, y=0.13, size=120, bg=W_)
+    add(type="emoji", t0=T.l0(6), t1=T.w(6, 3), code="274c", x=0.5, y=0.24, size=130)
     for k, txt in ((1, "1"), (2, "2")):
         t0 = T.l0(6) + (T.l1(6) + 0.2 - T.l0(6)) * (k / 2.0) * 0.98
         add(type="card", t0=t0, t1=T.l1(6) + 0.5 if k == 2 else t0 + 0.8, text=txt, x=0.5, y=0.7,
             size=140, bg=G_ if k == 2 else W_, pop=True)
-    add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="مرتين", x=0.5, y=0.13, size=125, bg=G_)
+    add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="مرتين", x=0.5, y=0.13, size=125, bg=G_)
     add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="الدحرجة: دورة", anchor="strip", dy=-60, size=100, bg=W_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="الدائرة: دورة", anchor="pair", dy=-60, size=100, bg=B)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="دار دورة", anchor="table", dy=-60, size=110, bg=Y_)

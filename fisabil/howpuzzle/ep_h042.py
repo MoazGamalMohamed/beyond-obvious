@@ -225,7 +225,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="قلب الساعة", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.l0(1), t1=T.l1(1) + 0.1, text="آلية الإفلات", anchor="anchor", dy=-60, size=100, bg=W_)
-    add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="الثقل", anchor="weight", dy=-40, size=105, bg=Y_)
+    add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="الثقل", anchor="weight", dy=-40, size=105, bg=Y_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="في لحظات", x=0.5, y=0.12, size=110, bg=R)
     add(type="card", t0=T.l0(4), t1=T.l1(4) + 0.1, text="البندول", anchor="bob", dy=-90, size=110, bg=G_)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="المرساة", anchor="anchor", dy=-60, size=105, bg=W_)
@@ -243,7 +243,7 @@ def overlays(T):
 
 def sfx(T):
     out = [("tick", 0.05 + k * PER / 2, -8) for k in range(int(T.l0(2) / (PER / 2)))]
-    out += [("thud", T.w(2, 5), -10), ("whoosh", T.w(3, 2), -4), ("clang", T.w(3, 2) + 1.4, -6)]
+    out += [("thud", T.w(2, 3), -10), ("whoosh", T.w(3, 2), -4), ("clang", T.w(3, 2) + 1.4, -6)]
     out += [("tick", T.l0(4) + k * PER / 2, -8) for k in range(int((T.l1(10) - T.l0(4)) / (PER / 2)))]
     out += [("pop", T.w(6, 1)), ("ding", T.w(7, 3)), ("pop", T.w(10, 3)), ("ding", T.w(11, 2)),
             ("ding", T.w(13, 3)), ("ding", T.l0(14)), ("coins", T.w(14, 4), -6)]

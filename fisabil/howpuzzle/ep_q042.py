@@ -71,7 +71,7 @@ def shots(T):
             K.hide(c, not (T.w(6, 3) <= t < T.l0(8)))
         for c in S.cuts2:
             K.hide(c, not (T.w(3, 1) <= t < T.l1(4) or T.w(8, 1) - 0.4 <= t < T.w(8, 1)))
-        K.hide(S.glow, not (T.w(2, 1) <= t < T.l1(2)))
+        K.hide(S.glow, not (T.w(2, 5) <= t < T.l1(2)))
         S.worker.pose(t, arms=(0.4, 0.4), hop=0.1 if (ts > 0 and t - ts < 0.8) else 0.0)
         K.cam_orbit((0, 1.2, 0.4), 20.0 - 1.0 * u, -8 + 8 * u, 38, 28)
     add(0.0, b0, a0, "table", ROOM)
@@ -114,7 +114,7 @@ def overlays(T):
     Y_, W_, G_, R_, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="أسبوع عمل", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="سبيكة ذهب", anchor="bar", dy=-80, size=105, bg=Y_)
-    add(type="card", t0=T.w(2, 1), t1=T.l1(2) + 0.1, text="سبعها كل يوم", x=0.5, y=0.12, size=105, bg=W_)
+    add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="جزءا من سبعة أجزاء", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(4) + 0.1, text="قطعتين فقط", x=0.5, y=0.12, size=110, bg=R_)
     add(type="emoji", t0=T.l0(5), t1=T.l1(5) + 0.1, code="23f8", x=0.5, y=0.13, size=150)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
@@ -136,7 +136,7 @@ def overlays(T):
 
 
 def sfx(T):
-    out = [("coins", 0.1, -8), ("pop", T.w(1, 2)), ("ding", T.w(2, 1)), ("clang", T.w(3, 1), -8),
+    out = [("coins", 0.1, -8), ("pop", T.w(1, 2)), ("ding", T.w(2, 5)), ("clang", T.w(3, 1), -8),
            ("sting", T.l0(5)), ("stamp", T.w(6, 3)), ("ding", T.w(7, 2)), ("clang", T.w(8, 1), -6),
            ("clang", T.w(8, 1) + 0.3, -6)]
     d = (T.l1(13) - T.l0(13)) / 3.0

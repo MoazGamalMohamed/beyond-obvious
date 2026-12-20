@@ -88,3 +88,5 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - Q049 (fork D): «تَصْغُرُ» heard ta/it → «تَقِلُّ».
 - Workbench speckle = coplanar layers: K.poly_prism outlines are (x,z) extruded along y; a flat sheet needs rot=(pi/2,0,0) (H026 sunshield).
 - يَسْحَبُ heard with emphatic ص (H040 L0) → «يَجْذِبُ».
+- Pausal «ـهْ،» / «ـهَا» right before a t-verb («الدَّحْرَجَهْ، تَدُورُ», «إِنَّهَا تَدُورُ», «الْمَرِيضَهْ، تَكْتُبُ») → listeners hear an extra "it" (Q040, Q041, H042).
+- «بِسَحْبِ»/«سُبُعَهَا» s→ص; «السُّبُعْ», «الرَّفْعْ» (ع→hamza), «أَطْرَافَ», «يُبْنَ», «نَزَلُوا» (n→m after «جُزْءَا،»), «وَلِلتَّجْرِبَهْ», «فَأْرْ،», «الْمُتَحَرِّكَهْ؟» failed (Q040-H043).
