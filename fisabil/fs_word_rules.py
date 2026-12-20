@@ -52,12 +52,69 @@ def hundreds(per, stem):
     return out
 
 
+# --- SHADDA, every word (moaz Dec 20 01:09Z on film F01: "HONESTLY 90 PERCENT IS SHADDA PROBLEM SO BEFORE ANYTHING FIX
+# THIS FOREVER"): بيدقّوا مسلّة شحنّا قطّعوه بيزقّوه جوّاه زيّك were all voiced from the BARE spelling (the voicer falls back to
+# it after a failed take) and no check listened for the doubled letter. Two locks:
+#   1. a word whose spoken form carries a shadda is never fed bare (fisabil_tts.has_shadda -> next_mode, fs_gate_voice)
+#   2. the doubled sound must be HEARD (the listener writes a geminate as a doubled symbol: dd, ll, TT, nn ...).
+# Calibrated on 4,798 finished takes: for ب ت د ر ز س ش ص ط ف ك ل م ن the listener writes the doubling in 80-95% of
+# the words that have it -> missing = reject. For و ي ق(ء) ح خ غ ج ض ع ه it writes it too rarely to reject on
+# (33-70%) -> missing only costs ranking points (shadda_soft), so the take in which it IS heard wins.
+SH_SYM = {"ب": "b", "ت": "t T", "ث": "^ s t", "ج": "g j", "ح": "H", "خ": "x", "د": "d D", "ذ": "* z d", "ر": "r",
+          "ز": "z Z", "س": "s S", "ش": "$", "ص": "S s", "ض": "D d", "ط": "T t", "ظ": "Z z D", "ع": "E", "غ": "g",
+          "ف": "f", "ق": "q <", "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "و": "w", "ي": "y"}
+SH_HARD = set("بتدرزسشصطفكلمن")
+_SH_RE = re.compile(r"(.)[\u064B-\u0650\u0652]?\u0651")
+_ART = re.compile(r"^(?:[وبفكل]?[اإ]?ل|[وبف]?لل|[وف]?بال)$")
+
+
+def shaddas(tg):
+    """[(letter, is_last)] of the doubled consonants of a spoken target. The article's sun letter (الشَّمس) and a
+    word-initial doubling are sandhi, not a shadda of the word, and are left out."""
+    w = tg.strip("؟!.،…:«»\"")
+    out = []
+    for m in _SH_RE.finditer(w):
+        c = m.group(1); pre = re.sub(r"[\u064B-\u0652\u0670]", "", w[:m.start()])
+        if pre == "" or _ART.match(pre) or c not in SH_SYM:
+            continue
+        rest = re.sub(r"[\u064B-\u0652\u0670]", "", w[m.end():])
+        out.append((c, rest == ""))
+    return out
+
+
+def has_shadda(tg):
+    return bool(shaddas(tg))
+
+
+def _heard2(c, per):
+    return any((s + s) in per for s in SH_SYM[c].split())
+
+
+def shadda_hard(tg, per):
+    """letters whose shadda MUST be heard and is not (inside the word; reliable letters only)"""
+    return [c for c, last in shaddas(tg) if c in SH_HARD and not last and not _heard2(c, per)]
+
+
+def shadda_soft(tg, per):
+    """shadda not written by the listener on a letter it hears unreliably, or at the very end of the word"""
+    return [c for c, last in shaddas(tg) if (c not in SH_HARD or last) and not _heard2(c, per)]
+
+
 def check(tok, tg, per, pause=False):
     """problems of ONE word: tok = script token, tg = its spoken target, per = phones heard for it (list),
     pause = a punctuation break follows the word (FT.line_targets brk)"""
     b = bare(tok); g = bare(tg); out = []
     if not per:
         return out
+    for c in shadda_hard(tg, per):
+        out.append(f"shadda on {c} not heard")
+    # moaz Dec 20: «أسماء» = sukun at the end (asmaaʔ, no vowel after the hamza); «طريق» skimmed = its ii + ء must be heard
+    if g.endswith("اء") and len(per) >= 2 and per[-1] in VOW and per[-2] == "<" and not pause:
+        out.append("final hamza followed by a vowel (sukun at the end)")
+    if re.fullmatch(r"[وبلف]?(?:ال|لل)?طريق", b):
+        k = next((i for i, x in enumerate(per) if x in ("ii", "II")), None)
+        if k is None or "<" not in per[k + 1:k + 3]:
+            out.append("طريق skimmed (rii + ء not heard)")
     m = HUND.match(b)
     if m:
         out += [f"hundreds: {p}" for p in hundreds(per, m.group(1))]

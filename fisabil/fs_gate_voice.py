@@ -139,6 +139,12 @@ for i in idx:
         if "ج" in bw and bw not in FT.AMBIG and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"   # same pull to the formal sound as ق
         if "ق" in bw and bw.lstrip("وبلف").lstrip("ال") in fs_gate.QSAY: modes[j]="diac"; continue
         if "ق" in bw and bw not in FT.AMBIG and bw not in fs_gate.EV.QFREE and bw not in fs_gate.EV.QREQ and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="bare"
+    # moaz Dec 20 01:09Z ("90 percent is shadda problem, fix this forever"): a word with a shadda is never fed bare. A ق
+    # word that would go bare is fed as its vowelled glottal-stop spelling instead (بِيْدُءُّوا), which keeps the shadda.
+    for j,t in enumerate(toks):
+        _k=FT.lex_key(t)
+        if modes[j]=="bare" and _k in FT.LEX and _WR.has_shadda(FT.LEX[_k][0]) and _k not in FT.FIRST_MODE:
+            _na=len(FT.ALTS.get(_k,[])); modes[j]=f"alt{_na}" if ("ق" in FT.LEX[_k][0] and len(FT.alts(_k))>_na) else "diac"
     for j,t in enumerate(toks):
         if FT.lex_key(t) in FT.SAY_AS and FT.lex_key(t) not in FT.FIRST_MODE: modes[j]="diac"      # learned spelling wins over every default
     if ABANK:
@@ -228,6 +234,8 @@ for i in idx:
             if j<len(_per) and j<len(tg):
                 for _wp in _WR.check(t,tg[j],_per[j],j in brk):
                     r["bad"]=list(r["bad"])+[bt]; print("   word rule:",bt,_wp," ".join(_per[j]),flush=True)
+                for _c in _WR.shadda_soft(tg[j],_per[j]):       # unreliable letters / word-final: ranking only
+                    hes=list(hes)+[(j,t,"shadda on %s not confirmed: %s"%(_c,bt))]
             # moaz Dec 18 04:31Z (T003 v6 «بالظبط seems that you skipped the baa»): the phone listener writes the b of a
             # final «بْط» from habit; the AUDIO must show the b released (2 bursts after the last vowel: b, then the stop)
             if j<len(tg) and re.search(r"بْ[طتدكق]$",tg[j]) and len(wv)==len(toks):

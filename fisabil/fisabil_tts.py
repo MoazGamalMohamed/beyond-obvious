@@ -176,6 +176,13 @@ def ctx_spell(text):
     # moaz Dec 17 15:41Z (T003, replaces his 00:19Z kasra note): «كل اللي» = kull (DAMMA on ك) and the ل of كل
     # must not run into اللي (kul-lilli): fed with a glottal onset «إِللِّي» so the two words stay apart
     text = re.sub(r"(?<![\u0621-\u064A])كل\s+اللي(?![\u0621-\u064A])", "كُلّ إِللِّي", text)
+    # moaz Dec 20 01:09Z (film F01): NORTH = «شَمال» (fatha on ش); the left hand stays «شِمال». North = next to
+    # another compass point, or «شمال <place>» after في/من/ل.
+    if re.search(r"جنوب|الشرق|الغرب|شرق\b|غرب\b", text):
+        text = re.sub(r"(?<![\u0621-\u064A])(و?)(ال|لل)شمال(?![\u0621-\u064A\u064B-\u0652])", lambda m: m.group(1) + m.group(2) + "شَّمال", text)
+    text = re.sub(r"((?:في|من|على)\s+)شمال(?=\s+ال?[\u0621-\u064A])", lambda m: m.group(1) + "شَمال", text)
+    # «فرق الكورة» = teams: «فِرَق» (kasra on ف); «فرق» alone = difference (فَرْق, his Dec 19 note)
+    text = re.sub(r"(?<![\u0621-\u064A])فرق(?=\s+(?:ال)?(?:كورة|شغل|عمال|علما|بحث|إنقاذ))", "فِرَق", text)
     return re.sub(r"(^|(?<=\s))()ولا(?=\s)", _wala, text)
 
 
@@ -551,6 +558,10 @@ def next_mode(m, k):
     nobare = bare(k) in AMBIG or bool(re.match(r"^[وبلف]?(تلت|ربع|أربع|اربع|خمس|ست|سبع|تمن|تسع)مي[ةت]$", bare(k)))
     # moaz Dec 17 20:48Z: bare «ومشي» was read wa-masha (MSA) -> the Egyptian CiCi past verbs are never fed bare either
     nobare = nobare or bool(re.match(r"^[وف]?(مشي|نسي|بقي|لقي|جري|صحي|رضي)(ت|تي|نا|تم|وا)?$", bare(k)))
+    # moaz Dec 20 ("90 percent is shadda problem, fix this forever"): the bare spelling drops the doubled letter
+    # (بيدقوا مسلة شحنا بيزقوه جواه زيك on film F01) -> a word with a shadda in its spoken form is never fed bare
+    import fs_word_rules as _WRS
+    nobare = nobare or (k in LEX and _WRS.has_shadda(LEX[k][0]))
     seq = ["diac"] + ([] if nobare else ["bare"]) + [f"alt{j}" for j in range(len(alts(k)))]
     return seq[(seq.index(m) + 1) % len(seq)] if m in seq else "diac"
 
