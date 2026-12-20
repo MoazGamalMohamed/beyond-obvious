@@ -19,7 +19,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = konigsberg = Vector = None
 
-HIGHLIGHT = ["كونيجسبرج", "جزيرتان", "وسبعة", "تكرر", "سنين", "أويلر", "نقاط", "خطوط", "تدخل", "وتخرج",
+HIGHLIGHT = ["كونيجسبرج", "جزيرتان", "وسبعة", "تكرر", "سنين", "عالم", "نقاط", "خطوط", "تدخل", "وتخرج",
              "أزواجا", "البداية", "النهايه", "فرديه", "مستحيل", "الشبكات", "الخرائط", "لندن"]
 
 MAPL = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
@@ -350,7 +350,7 @@ def overlays(T):
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="سنين طويلة", x=0.5, y=0.12, size=100, bg=W_)
     add(type="emoji", t0=T.l1(4) - 0.3, t1=T.l1(4) + 0.1, code="274c", x=0.5, y=0.22, size=120)
-    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="أويلر", anchor="euler", dy=-50, size=115, bg=Y_)
+    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="عالم شهير", anchor="euler", dy=-50, size=115, bg=Y_)
     add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="اليابسة نقاط", x=0.5, y=0.11, size=95,
         bg=(255, 170, 90))
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="والجسور خطوط", x=0.5, y=0.19, size=95, bg=W_)
@@ -375,7 +375,7 @@ def overlays(T):
 
 def sfx(T):
     return [("tick", 0.1), ("pop", T.w(0, 4)), ("pop", T.w(1, 3)), ("whoosh", T.w(2, 3), -8), ("sting", T.l0(3)),
-            ("groan", T.l1(4) - 0.3, -8), ("stamp", T.w(5, 3)), ("pop", T.w(6, 1)), ("pop", T.w(6, 3)),
+            ("groan", T.l1(4) - 0.3, -8), ("stamp", T.w(5, 2)), ("pop", T.w(6, 1)), ("pop", T.w(6, 3)),
             ("whoosh", T.w(7, 1), -8), ("ding", T.w(8, 4)), ("pop", T.w(9, 1)), ("pop", T.w(9, 3)),
             ("pop", T.w(10, 2)), ("ding", T.w(10, 5)), ("stamp", T.w(11, 2)), ("riser", T.l0(12), -10),
             ("ding", T.w(13, 5)), ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
