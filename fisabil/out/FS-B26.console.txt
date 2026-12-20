@@ -2,43 +2,11 @@
   [FS-B26] line 4: slip-prone word 'عقارب' (failed 92% of 48 takes) - consider rewording
   [FS-B26] line 4: slip-prone word 'فرجلك' (failed 67% of 12 takes) - consider rewording
 [FS-B26] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 42714.73it/s]
-[FS-B26] re-voicing only lines [2]
-  $ fisabil_vo.py FS-B26 8 2
-   line 0 E: vowels OK | words 0.0 | lively 13.9 | 2.23s
-   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.51s
-   line 2 E: vowels OK | words 0.0 | lively 13.8 | 2.0s
-   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.15s
-   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.1s
-   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.0s
-  $ fs_words.py FS-B26
-[FS-B26] lines [2] fail on the shipped (trimmed) audio -> new takes
-  $ fisabil_vo.py FS-B26 8 2
-   line 0 E: vowels OK | words 0.0 | lively 13.9 | 2.23s
-   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.51s
-   line 2 E: vowels [[-1, 'voice', ["voice drift 0.23-0.49 s at 119 Hz = 0.59x Mariam's normal pitch (sounds like another, deeper speaker)"]]] | words 0.0 | lively 24.9 | 2.0s
-   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.15s
-   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.1s
-   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.0s
-[FS-B26] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B26 8 2
-   line 0 E: vowels OK | words 0.0 | lively 13.9 | 2.23s
-   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.51s
-   line 2 E: vowels OK | words 0.304 | lively 17.9 | 1.94s
-   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.15s
-   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.1s
-   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.0s
-[FS-B26] lines [2] not clean yet -> another round
-  $ fisabil_vo.py FS-B26 8 2
-   line 0 E: vowels OK | words 0.0 | lively 13.9 | 2.23s
-   line 1 E: vowels OK | words 0.114 | lively 20.1 | 2.51s
-   line 2 E: vowels OK | words 0.0 | lively 21.0 | 2.0s
-   line 3 P: vowels OK | words 0.0 | lively 13.8 | 4.15s
-   line 4 P: vowels OK | words 0.0 | lively 18.3 | 4.1s
-   line 5 E: vowels OK | words 0.0 | lively 27.8 | 2.0s
-  $ fs_words.py FS-B26
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24342.39it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
   $ fs_story.py FS-B26 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/FS-B26.mp4
   $ fs_story.py FS-B26 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/cover.png
   $ fs_story.py FS-B26 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B26/qa_sheet.png
-[FS-B26] QA: 19.5s, -14.3 LUFS
-[FS-B26] done in 49.2 min
+[FS-B26] QA: 19.4s, -14.2 LUFS
+[FS-B26] done in 6.6 min
