@@ -1,28 +1,22 @@
 {
  "k": 5,
- "path": "/tmp/takes/FS-A21/L04.c0.wav",
- "score": 4,
+ "score": 2,
  "ear_bad": [],
  "sound": [
   [
    "بِيبَطَّل",
    "vowel_rare",
-   "a heard u: 1% of his 304"
+   "a heard i: 1% of his 304"
   ],
   [
    "يِسَرَّع",
    "vowel_rare",
-   "a heard u: 1% of his 304"
+   "i heard i-long: 3% of his 422"
   ]
  ],
  "pauses": [],
  "voice_bad": [],
- "same": [
-  [
-   "بعد",
-   0.72
-  ]
- ],
+ "same": [],
  "vowel": [],
  "heavy_bad": [],
  "hes": [],
@@ -32,12 +26,12 @@
   "يِسَرَّع"
  ],
  "heard": {
-  "W": "بعد كم متر بس بيبطل يصرع",
+  "W": "بعد كم متر بس بيبطل يسرع",
   "E": "بعد كام متر بس بيبطل يسرع",
-  "C": "بعد كم متر بس بيبطلي سرع"
+  "C": "بعد كام متر بس بيبطل يسرع"
  },
- "phones": "b a E d u k a m i t r b a s b i b U T A l i s u rr a",
- "ipa": "b aː d k e m i t r b e s b iː b o t a l iː s o r v a",
+ "phones": "b a E d k a m m i T r b a s b i b I TT A l ii S A rr a E",
+ "ipa": "b aː d k e m ɪ t r b a s b iː b o t a l iː s ɔ r v a",
  "words": [
   [
    "بعد",
@@ -57,28 +51,47 @@
   [
    "بس",
    0.76,
-   0.96
+   0.92
   ],
   [
    "بيبطّل",
-   1.02,
-   1.54
+   0.95,
+   1.43
   ],
   [
    "يسرّع.",
-   1.54,
-   1.92
+   1.43,
+   1.91
   ]
  ],
  "say": "بَعْد كَام مِتْر بس، بِيبَطَّل يِسَرَّع.",
  "i": 4,
  "text": "بعد كام متر بس… بيبطّل يسرّع.",
- "takes": 3,
- "sec": 152,
+ "takes": 12,
+ "sec": 1068,
  "all_scores": [
+  3,
+  3,
+  3,
+  2,
+  20,
   4,
+  4,
+  7,
   6,
-  8
+  5,
+  7,
+  3
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A21_L04_line/L04.wav",
+   "say": "بَعْد كَام مِتْر بس، بِيبَطَّل يِسَرَّع.",
+   "pace": 0.05
+  }
+ ]
 }
