@@ -1,25 +1,10 @@
   [FS-B35] line 0: slip-prone word 'ونسيت' (failed 75% of 16 takes) - consider rewording
 [FS-B35] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 52410.26it/s]
-[FS-B35] re-voicing only lines [4]
-  $ fisabil_vo.py FS-B35 8 4
-   line 0 E: vowels OK | words 0.0 | lively 17.0 | 2.16s
-   line 1 P: vowels OK | words 0.077 | lively 15.3 | 2.56s
-   line 2 P: vowels OK | words 0.0 | lively 13.0 | 5.16s
-   line 3 E: vowels OK | words 0.0 | lively 17.6 | 2.08s
-   line 4 P: vowels [[3, 'اِرْجَعِي', ['soft ج (j): Egyptian says a hard g, as moaz does']]] | words 0.102 | lively 17.9 | 4.09s
-   line 5 E: vowels OK | words 0.091 | lively 23.2 | 1.96s
-[FS-B35] lines [4] not clean yet -> another round
-  $ fisabil_vo.py FS-B35 8 4
-   line 0 E: vowels OK | words 0.0 | lively 17.0 | 2.16s
-   line 1 P: vowels OK | words 0.077 | lively 15.3 | 2.56s
-   line 2 P: vowels OK | words 0.0 | lively 13.0 | 5.16s
-   line 3 E: vowels OK | words 0.0 | lively 17.6 | 2.08s
-   line 4 P: vowels OK | words 0.122 | lively 14.5 | 4.19s
-   line 5 E: vowels OK | words 0.091 | lively 23.2 | 1.96s
-  $ fs_words.py FS-B35
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 20496.86it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
   $ fs_story.py FS-B35 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B35/FS-B35.mp4
   $ fs_story.py FS-B35 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B35/cover.png
   $ fs_story.py FS-B35 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B35/qa_sheet.png
-[FS-B35] QA: 19.5s, -14.7 LUFS
-[FS-B35] done in 42.8 min
+[FS-B35] QA: 19.0s, -14.3 LUFS
+[FS-B35] done in 6.4 min
