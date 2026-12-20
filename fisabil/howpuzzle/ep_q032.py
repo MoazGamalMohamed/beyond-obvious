@@ -163,7 +163,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="card", t0=T.w(0, 2), t1=T.l1(0) + 0.1, text="مئة قطعة نقود", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="عشر قطع صورتها من فوق", x=0.5, y=0.13, size=85, bg=G_)
-    add(type="card", t0=T.w(2, 1), t1=T.l1(2) + 0.1, text="مظلمة", x=0.5, y=0.13, size=120, bg=W_)
+    add(type="card", t0=T.w(2, 1), t1=T.l1(2) + 0.1, text="مظلم", x=0.5, y=0.13, size=120, bg=W_)
     add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="مجموعتين", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(5) + 0.1, text="يتساوى عدد الصور", x=0.5, y=0.13, size=100, bg=G_)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="تقلب ما تشاء", x=0.5, y=0.23, size=100, bg=W_)

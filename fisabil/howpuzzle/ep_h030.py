@@ -219,7 +219,7 @@ def overlays(T):
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="أربعة أقواس", anchor="arch", dy=-60, size=100, bg=W_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(8) + 0.1, text="المثلثات الكروية", x=0.5, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="حلقة الدائرة", anchor="ring", dy=-50, size=95, bg=Y_)
-    add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="تجلس القبة", x=0.5, y=0.13, size=110, bg=G_)
+    add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="تقوم القبة", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الأعمدة الأربعة", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="صف النوافذ", anchor="wins", dy=-60, size=100, bg=Y_)
     add(type="card", t0=T.w(13, 6), t1=T.l1(13) + 0.1, text="طائرة", x=0.5, y=0.13, size=125, bg=G_)

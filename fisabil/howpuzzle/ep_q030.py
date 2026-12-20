@@ -267,8 +267,8 @@ def overlays(T):
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="emoji", t0=T.w(4, 4), t1=T.l1(4) + 0.1, code="274c", x=0.5, y=0.12, size=120)
     add(type="card", t0=T.w(4, 4), t1=T.l1(4) + 0.1, text="بلا نتيجة", x=0.5, y=0.22, size=105, bg=R)
-    add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="قلب الساعتين", x=0.5, y=0.13, size=105, bg=Y_)
-    add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="تقلبها من جديد", anchor="sml", dy=-40, size=95,
+    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="تقلب الساعتين", x=0.5, y=0.13, size=105, bg=Y_)
+    add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="تقلب الصغيرة من جديد", anchor="sml", dy=-40, size=95,
         bg=W_)
     add(type="card", t0=T.w(7, 5), t1=T.l1(7) + 0.1, text="مرت 7 دقائق", anchor="bar", dy=-70, size=100, bg=Y_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="رمل دقيقة", x=0.5, y=0.13, size=110, bg=Y_)

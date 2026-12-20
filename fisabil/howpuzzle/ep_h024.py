@@ -276,7 +276,7 @@ def overlays(T):
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="≈ 250 م", anchor="tall", dy=-60, size=115, bg=Y_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="على الأرض", anchor="left", dy=-60, size=95, bg=W_)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="أبراج مؤقتة", anchor="tower", dy=-60, size=95, bg=R)
-    add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="آلة دفع", anchor="jack", dy=-80, size=105, bg=Y_)
+    add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="آلات الدفع", anchor="jack", dy=-80, size=105, bg=Y_)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="ترفع وتدفع", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="أقل من متر", x=0.5, y=0.13, size=115, bg=G_)
     add(type="card", t0=T.w(9, 5), t1=T.l1(9) + 0.1, text="شهور", x=0.5, y=0.13, size=120, bg=W_)

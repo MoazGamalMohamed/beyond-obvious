@@ -149,7 +149,7 @@ def shots(T):
         for k, o in enumerate(S.lead):
             K.hide(o, t < T.w(6, 4) + 0.12 * k)
         K.hide(S.up, t < T.l0(8))
-        K.hide(S.down, t < T.w(8, 4))
+        K.hide(S.down, t < T.w(8, 5))
         if t < T.l0(7):
             K.cam_orbit((-0.8, 0, 2.6), 24.0, -18 + 6 * u, 14, 28)
         else:
@@ -247,15 +247,15 @@ def overlays(T):
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="برج بيزا", x=0.5, y=0.13, size=120, bg=W_)
     add(type="card", t0=T.w(1, 4), t1=T.l1(1) + 0.1, text="إيطاليا", x=0.5, y=0.23, size=100, bg=G_)
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="التربة اللينة", anchor="soil", dy=0, size=100, bg=Y_)
-    add(type="card", t0=T.w(3, 4), t1=T.l1(4) + 0.1, text="الجنوب", anchor="south", dy=-40, size=95, bg=R)
+    add(type="card", t0=T.w(3, 2), t1=T.l1(4) + 0.1, text="قاعدته الجنوبية", anchor="south", dy=-40, size=95, bg=R)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="يزداد", x=0.5, y=0.13, size=110, bg=W_)
     add(type="emoji", t0=T.w(5, 1), t1=T.l1(5) + 0.1, code="274c", x=0.5, y=0.12, size=120)
     add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="أغلق أمام الزوار", x=0.5, y=0.22, size=95, bg=R)
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="الشمال", anchor="north", dy=-40, size=95, bg=B)
     add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="أثقال الرصاص", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="بالعكس", x=0.5, y=0.13, size=120, bg=Y_)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="يرفعوا الجنوب", anchor="up", dy=-50, size=85, bg=R)
-    add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="أنزلوا الشمال", anchor="down", dy=-50, size=85, bg=G_)
+    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="يرفعوا الجهة المائلة", anchor="up", dy=-50, size=85, bg=R)
+    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="أنزلوا جهة الشمال", anchor="down", dy=-50, size=85, bg=G_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="المثاقب المائلة", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="كميات التربة الصغيرة", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="على مدى شهور", x=0.5, y=0.23, size=90, bg=W_)
@@ -271,7 +271,7 @@ def overlays(T):
 def sfx(T):
     return [("riser", 0.1, -12), ("pop", T.w(1, 1)), ("pop", T.w(1, 4)), ("pop", T.w(2, 2)),
             ("rumble", T.l0(3), -10), ("pop", T.w(4, 2)), ("buzz", T.w(5, 1), -8), ("clang", T.w(6, 4), -8),
-            ("tick", T.l0(7)), ("pop", T.w(8, 2)), ("ding", T.w(8, 4)), ("rumble", T.w(9, 1), -12),
+            ("tick", T.l0(7)), ("pop", T.w(8, 2)), ("ding", T.w(8, 5)), ("rumble", T.w(9, 1), -12),
             ("pop", T.w(10, 1)), ("ding", T.w(11, 6)), ("pop", T.w(12, 1)), ("ding", T.w(13, 2)),
             ("ding", T.w(14, 4)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5) + 0.3, -8)]
 

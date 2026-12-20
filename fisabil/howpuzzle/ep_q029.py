@@ -153,7 +153,7 @@ def overlays(T):
     add(type="text", t0=0.0, t1=T.l0(1), text="نصف عمري", x=0.5, y=0.12, size=125, fill=Y_)
     add(type="card", t0=T.w(0, 3), t1=T.l1(0) + 0.1, text="6", anchor="boy", dy=-80, size=130, bg=B)
     add(type="card", t0=T.w(0, 8), t1=T.l1(0) + 0.1, text="3", anchor="girl", dy=-80, size=130, bg=R)
-    add(type="card", t0=T.w(1, 1), t1=T.l1(2) + 0.1, text="70", anchor="oldme", dy=-90, size=130, bg=B)
+    add(type="card", t0=T.w(1, 3), t1=T.l1(2) + 0.1, text="70", anchor="oldme", dy=-90, size=130, bg=B)
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="؟", anchor="oldsis", dy=-90, size=130, bg=R)
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
@@ -166,7 +166,7 @@ def overlays(T):
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="70", anchor="me", dy=-50, size=120, bg=B)
     add(type="card", t0=T.w(10, 6), t1=T.l1(10) + 0.1, text="67", anchor="sis", dy=-50, size=120, bg=G_)
     add(type="emoji", t0=T.w(10, 6), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.13, size=130)
-    add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الفرق يبقى", x=0.5, y=0.13, size=110, bg=G_)
+    add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الفرق ثابت", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="النسبة تتغير", x=0.5, y=0.24, size=105, bg=W_)
     add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.6, text="غدا: القبة فوق المربع", x=0.5, y=0.14, size=100,
@@ -175,7 +175,7 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("pop", 0.1), ("pop", T.w(0, 3)), ("pop", T.w(0, 8)), ("whoosh", T.l0(1), -8), ("pop", T.w(1, 1)),
+    return [("pop", 0.1), ("pop", T.w(0, 3)), ("pop", T.w(0, 8)), ("whoosh", T.l0(1), -8), ("pop", T.w(1, 3)),
             ("tick", T.w(2, 2)), ("sting", T.l0(3)), ("stamp", T.l0(4)), ("pop", T.w(4, 2)), ("groan", T.l0(6), -10),
             ("pop", T.w(7, 3)), ("pop", T.w(7, 7)), ("ding", T.w(8, 2)), ("riser", T.l0(9), -10),
             ("ding", T.w(10, 6)), ("pop", T.w(11, 1)), ("pop", T.w(11, 2)), ("ding", T.l0(12)),

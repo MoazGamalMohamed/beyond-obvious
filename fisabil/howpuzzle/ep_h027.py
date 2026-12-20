@@ -290,7 +290,7 @@ def overlays(T):
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="أسطوانة", anchor="plug", dy=60, size=105, bg=Y_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="غلاف القفل", anchor="house", dy=-40, size=95, bg=W_)
     add(type="card", t0=T.w(4, 4), t1=T.l1(4) + 0.1, text="النوابض", anchor="spr", dy=-60, size=105, bg=R)
-    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="قطعتان", x=0.5, y=0.13, size=115, bg=B)
+    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="جزءان", x=0.5, y=0.13, size=115, bg=B)
     add(type="card", t0=T.w(6, 3), t1=T.l1(7) + 0.1, text="تمنع الأسطوانة", x=0.5, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="أسنان المفتاح", anchor="key", dy=60, size=95, bg=Y_)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="الفاصل على الحد", x=0.5, y=0.13, size=95, bg=G_)

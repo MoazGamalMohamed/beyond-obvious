@@ -176,10 +176,10 @@ def overlays(T):
     add(type="card", t0=T.w(3, 6), t1=T.l1(3) + 0.1, text="حفرة", anchor="hole", dy=60, size=110, bg=B)
     add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="السن المقابلة", anchor="lock", dy=-80, size=95, bg=W_)
     add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="يصعب باليد", x=0.5, y=0.13, size=110, bg=R)
-    add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="المزلاق", anchor="slider", dy=-90, size=110, bg=Y_)
-    add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="قناتان تتحدان", x=0.5, y=0.13, size=100, bg=W_)
+    add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="القطعة الصغيرة", anchor="slider", dy=-90, size=110, bg=Y_)
+    add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="قناتان تتحدان", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(8, 4), t1=T.l1(9) + 0.1, text="بزاوية", x=0.5, y=0.13, size=125, bg=G_)
-    add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="الإسفين الصغير", anchor="slider", dy=-90, size=95,
+    add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="وتدها الصغير", anchor="slider", dy=-90, size=95,
         bg=R)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="تنفك الأسنان", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="سندباك", x=0.5, y=0.13, size=120, bg=Y_)
@@ -192,7 +192,7 @@ def overlays(T):
 def sfx(T):
     return [("whoosh", 0.3, -6), ("ding", 1.3), ("pop", T.l0(1)), ("pop", T.w(2, 2)), ("pop", T.w(3, 2)),
             ("pop", T.w(3, 6)), ("clang", T.l1(4) - 0.3, -10), ("groan", T.w(5, 1), -10), ("pop", T.w(6, 2)),
-            ("pop", T.w(7, 3)), ("whoosh", T.l0(8), -8), ("tick", T.l0(9)), ("tick", T.l0(9) + 0.3),
+            ("pop", T.w(7, 2)), ("whoosh", T.l0(8), -8), ("tick", T.l0(9)), ("tick", T.l0(9) + 0.3),
             ("whoosh", T.l0(10), -8), ("pop", T.w(11, 1)), ("ding", T.w(12, 2)), ("ding", T.l0(13)),
             ("pop", T.w(13, 4))]
 

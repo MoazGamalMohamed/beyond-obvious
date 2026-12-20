@@ -272,17 +272,17 @@ def overlays(T):
     add(type="text", t0=0.0, t1=T.l0(1), text="فرن الموجات الدقيقة", x=0.5, y=0.12, size=105, fill=Y_)
     add(type="card", t0=T.w(0, 5), t1=T.l1(0) + 0.1, text="بلا نار", x=0.5, y=0.22, size=115, bg=R)
     add(type="card", t0=T.l0(1), t1=T.l1(1) + 0.1, text="فمن أين تأتي الحرارة", x=0.5, y=0.13, size=95, bg=Y_)
-    add(type="card", t0=T.w(2, 4), t1=T.l1(3) + 0.1, text="الماجنترون", anchor="mag", dy=-40, size=100, bg=Y_)
+    add(type="card", t0=T.w(2, 3), t1=T.l1(3) + 0.1, text="الماجنترون", anchor="mag", dy=-40, size=100, bg=Y_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="الموجات الدقيقة", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="تعكسها في كل اتجاه", x=0.5, y=0.13, size=95, bg=W_)
-    add(type="card", t0=T.w(5, 2), t1=T.w(5, 5), text="قوة الكهرباء", x=0.5, y=0.13, size=95, bg=B)
-    add(type="card", t0=T.w(5, 5), t1=T.l1(5) + 0.1, text="تنقلب بسرعة", x=0.5, y=0.13, size=105, bg=Y_)
+    add(type="card", t0=T.w(5, 2), t1=T.w(5, 5), text="حقل الكهرباء", x=0.5, y=0.13, size=95, bg=B)
+    add(type="card", t0=T.w(5, 5), t1=T.l1(5) + 0.1, text="ينقلب دائما", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.l0(6), t1=T.l1(6) + 0.1, text="مليارات المرات في الثانية", x=0.5, y=0.13, size=90,
         bg=Y_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="جزيئات الماء", x=0.5, y=0.13, size=105, bg=W_)
-    add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="موجب", anchor="plus", dx=170, size=95, bg=W_)
-    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="سالب", anchor="minus", dx=170, size=95, bg=R)
-    add(type="card", t0=T.l0(9), t1=T.l1(9) + 0.1, text="يدور مع القوة", x=0.5, y=0.13, size=100, bg=Y_)
+    add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="+", anchor="plus", dx=170, size=95, bg=W_)
+    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="−", anchor="minus", dx=170, size=95, bg=R)
+    add(type="card", t0=T.l0(9), t1=T.l1(9) + 0.1, text="يدور مع الحقل", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="تتصادم الجزيئات", x=0.5, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="الحرارة", x=0.5, y=0.13, size=125, bg=Y_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="أماكن ساخنة", x=0.5, y=0.13, size=95, bg=R)
@@ -297,7 +297,7 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("riser", 0.1, -12), ("ding", 1.4), ("pop", T.w(0, 5)), ("tick", T.l0(1)), ("pop", T.w(2, 4)),
+    return [("riser", 0.1, -12), ("ding", 1.4), ("pop", T.w(0, 5)), ("tick", T.l0(1)), ("pop", T.w(2, 3)),
             ("whoosh", T.w(3, 1), -10), ("whoosh", T.l0(4), -10), ("pop", T.w(5, 2)), ("buzz", T.w(5, 5), -10),
             ("pop", T.l0(6)), ("pop", T.w(7, 2)), ("pop", T.w(8, 4)), ("pop", T.w(8, 5)), ("rumble", T.l0(10), -12),
             ("ding", T.w(11, 3)), ("pop", T.w(12, 4)), ("pop", T.w(12, 6)), ("whoosh", T.l0(13), -10),
