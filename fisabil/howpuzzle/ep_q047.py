@@ -228,7 +228,7 @@ def overlays(T):
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.1, text="14 رمية", x=0.5, y=0.13, size=130, bg=G_)
     add(type="emoji", t0=T.w(14, 2), t1=T.l1(14) + 0.1, code="2705", x=0.5, y=0.24, size=120)
     add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: كيف تشق السفينة الجليد؟", x=0.5, y=0.14,
+    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="كيف تشق السفينة الجليد؟", x=0.5, y=0.14,
         size=86, bg=W_)
     return O
 

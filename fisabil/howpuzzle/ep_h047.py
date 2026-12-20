@@ -190,7 +190,7 @@ def overlays(T):
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="فتحة", anchor="vent", dy=-60, size=110, bg=W_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="لا تتأرجح", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: بيضتان ومئة طابق", x=0.5, y=0.14, size=92, bg=W_)
+    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="بيضتين ومئة طابق", x=0.5, y=0.14, size=92, bg=W_)
     return O
 
 
