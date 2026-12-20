@@ -257,8 +257,8 @@ def overlays(T):
     add(type="card", t0=T.w(1, 4), t1=T.l1(1) + 0.1, text="اليابان", x=0.5, y=0.21, size=95, bg=W_)
     add(type="card", t0=T.w(2, 4), t1=T.l1(2) + 0.1, text="الصخور والتراب", x=0.5, y=0.1, size=100, bg=W_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="طين القاع", anchor="clayc", dy=0, size=110, bg=Y_)
-    add(type="ruler", t0=T.w(5, 2), t1=T.l1(5) + 0.1, top="top", bot="bot", text="أكثر من ثلاثة طوابق", tdx=-150,
-        size=70)
+    add(type="ruler", t0=T.w(5, 2), t1=T.l1(5) + 0.1, top="top", bot="bot", text="أكثر من ثلاثة طوابق", tdx=-330,
+        size=82)
     add(type="card", t0=T.w(6, 5), t1=T.l1(6) + 0.1, text="أسرع", x=0.5, y=0.12, size=110, bg=R_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="يميل ويتشقق", x=0.5, y=0.12, size=105, bg=R_)
     add(type="card", t0=T.l0(8), t1=T.l1(8) + 0.1, text="فماذا فعلوا؟", x=0.5, y=0.12, size=110, bg=Y_)
