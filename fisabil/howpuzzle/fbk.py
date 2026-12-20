@@ -588,3 +588,49 @@ def voussoir_arch(name, R=2.0, th=0.7, n=9, depth=1.2, m="stone", parent=None):
               [(R * math.cos(a), R * math.sin(a)) for a in arc[::-1]]
         out.append(K.poly_prism("%s_v%d" % (name, k), pts[::-1], depth, m, parent=parent))
     return out
+
+
+# ---------------------------------------------------------------- cable car (H039, Q038 teaser)
+def cabin(name, loc=(0, 0, 0), m="red", parent=None, s=1.0):
+    """gondola hanging from its grip; origin = the grip on the haul rope. Returns (root, jaw) — jaw is the grip's
+    moving half (rotate about x to open)."""
+    g = K.empty(name, loc, parent=parent, scale=s)
+    K.cyl(name + "_hang", (0, 0, -1.0), 0.07, 2.0, "dark", parent=g, verts=10)
+    K.box(name + "_arm", (0, 0, -2.0), (0.9, 0.12, 0.12), "dark", parent=g)
+    K.box(name + "_body", (0, 0, -3.1), (1.7, 1.5, 1.9), m, parent=g, bevel=0.18)
+    K.box(name + "_win", (0, 0, -2.75), (1.74, 1.54, 0.7), "glass", parent=g, bevel=0.12)
+    K.box(name + "_roof", (0, 0, -2.08), (1.3, 1.1, 0.16), "white", parent=g, bevel=0.05)
+    K.box(name + "_grip", (0, 0, 0.18), (0.5, 0.36, 0.22), "dark", parent=g, bevel=0.03)
+    jaw = K.empty(name + "_jawp", (0, -0.18, 0.08), parent=g)
+    K.box(name + "_jaw", (0, -0.05, -0.12), (0.5, 0.1, 0.32), "yellow", parent=jaw)
+    return g, jaw
+
+
+def bullwheel(name, loc=(0, 0, 0), R=2.0, parent=None):
+    g = K.empty(name, loc, parent=parent)
+    K.torus(name + "_rim", (0, 0, 0), R, 0.14, "grey", parent=g, seg=48, rseg=8)
+    for k in range(6):
+        a = math.pi * k / 6
+        K.box("%s_sp%d" % (name, k), (0, 0, 0), (2 * R, 0.1, 0.08), "steel_d", rot=(0, 0, a), parent=g)
+    K.cyl(name + "_hub", (0, 0, 0), 0.3, 0.3, "dark", parent=g)
+    return g
+
+
+def pylon(name, base, h, parent=None, m="grey"):
+    """lattice tower: 4 tapered legs with cross ties, cross-arm with two sheave trains at the top."""
+    x, y, z = base
+    g = K.empty(name, (x, y, z), parent=parent)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            K.cyl_between("%s_l%d%d" % (name, sx, sy), (sx * 0.9, sy * 0.9, 0), (sx * 0.3, sy * 0.3, h), 0.09, m,
+                          parent=g)
+    for k in range(1, 5):
+        zz = h * k / 5
+        w = 0.9 - 0.6 * k / 5
+        for sy in (-1, 1):
+            K.box("%s_t%d%d" % (name, k, sy), (0, sy * w, zz), (2 * w, 0.06, 0.06), m, parent=g)
+            K.box("%s_u%d%d" % (name, k, sy), (sy * w, 0, zz), (0.06, 2 * w, 0.06), m, parent=g)
+    K.box(name + "_arm", (0, 0, h + 0.1), (0.3, 4.4, 0.3), "dark", parent=g)
+    for sy in (-1, 1):
+        K.box("%s_sh%d" % (name, sy), (0, sy * 2.0, h + 0.35), (1.4, 0.3, 0.25), "yellow", parent=g)
+    return g
