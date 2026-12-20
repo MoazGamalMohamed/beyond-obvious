@@ -400,7 +400,7 @@ def overlays(T):
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="المحرك", anchor="motor", dy=-60, size=100, bg=R)
     add(type="card", t0=T.w(4, 4), t1=T.l1(4) + 0.1, text="تعود مقلوبة", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(5, 2), t1=T.l1(6) + 0.1, text="كيف تستوي؟", anchor="flat", dy=-80, size=100, bg=W_)
-    add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="العجلات الأمامية", x=0.5, y=0.13, size=95, bg=Y_)
+    add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="العجلات الأمامية", x=0.5, y=0.13, size=95, bg=Y_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="العجلات الخلفية", x=0.5, y=0.13, size=95, bg=B)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="ترتفع إحدى السكتين", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="تتقارب السكتان", x=0.5, y=0.13, size=100, bg=G_)
@@ -414,7 +414,7 @@ def overlays(T):
 
 def sfx(T):
     return [("whoosh", 0.1, -8), ("pop", T.l0(1)), ("clang", T.w(2, 2), -8), ("rumble", T.w(3, 1), -10),
-            ("whoosh", T.w(4, 4), -8), ("pop", T.w(5, 2)), ("ding", T.l0(6)), ("pop", T.w(7, 2)), ("pop", T.w(8, 2)),
+            ("whoosh", T.w(4, 4), -8), ("pop", T.w(5, 2)), ("ding", T.l0(6)), ("pop", T.w(7, 1)), ("pop", T.w(8, 2)),
             ("riser", T.w(9, 2), -10), ("ding", T.w(10, 2)), ("clang", T.w(11, 3), -8), ("pop", T.l0(12)),
             ("pop", T.w(13, 1)), ("ding", T.l0(14)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
 
