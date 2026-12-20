@@ -169,7 +169,7 @@ def overlays(T):
     add(type="card", t0=T.w(6, 1), t1=T.l1(9) + 0.1, text="2", anchor="you", dy=-70, size=130, bg=G_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(9) + 0.1, text="1", anchor="lead", dy=-70, size=130, bg=Y_)
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="3", anchor="sec", dy=-70, size=130, bg=W_)
-    add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="أخذت مكانه", x=0.5, y=0.13, size=105, bg=W_)
+    add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="في مكان الثاني", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="تسبق الأول", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="الجواب السهل", x=0.5, y=0.13, size=105, bg=R)
     add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
@@ -180,7 +180,7 @@ def overlays(T):
 def sfx(T):
     return [("whoosh", 0.1, -8), ("pop", T.w(0, 1)), ("pop", T.w(1, 1)), ("whoosh", T.l0(2) + 0.2, -6),
             ("pop", T.w(3, 1)), ("sting", T.l0(4)), ("stamp", T.l0(5)), ("groan", T.l0(6), -10), ("ding", T.w(6, 1)),
-            ("pop", T.w(7, 1)), ("pop", T.w(8, 1)), ("pop", T.w(9, 3)), ("ding", T.w(10, 3)), ("boing", T.l0(11), -8),
+            ("pop", T.w(7, 2)), ("pop", T.w(8, 1)), ("pop", T.w(9, 3)), ("ding", T.w(10, 3)), ("boing", T.l0(11), -8),
             ("ding", T.l0(12)), ("whoosh", T.w(12, 4), -6)]
 
 

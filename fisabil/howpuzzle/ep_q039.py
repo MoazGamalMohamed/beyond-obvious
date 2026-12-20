@@ -188,7 +188,7 @@ def overlays(T):
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="الثاني: 2، 4، 6 ...", x=0.5, y=0.08, size=95, bg=W_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="الثالث: 3، 6، 9 ...", x=0.5, y=0.08, size=95, bg=B)
     add(type="card", t0=T.l0(5), t1=T.l1(5) + 0.1, text="... 100", x=0.5, y=0.08, size=110, bg=W_)
-    add(type="card", t0=T.l0(6), t1=T.l1(6) + 0.1, text="كم خزانة مفتوحة؟", x=0.5, y=0.08, size=100, bg=Y_)
+    add(type="card", t0=T.l0(6), t1=T.l1(6) + 0.1, text="ما عدد المفتوحة؟", x=0.5, y=0.08, size=100, bg=Y_)
     add(type="emoji", t0=T.l0(7), t1=T.l1(7) + 0.1, code="23f8", x=0.5, y=0.1, size=150)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="اكتب جوابك", x=0.5, y=0.22, size=95, bg=Y_)
     add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="النصف؟ 50", x=0.5, y=0.08, size=105, bg=W_)
