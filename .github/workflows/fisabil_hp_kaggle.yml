@@ -1,0 +1,76 @@
+name: Fi Sabil - how/puzzle line render on Kaggle GPU
+
+# Push fisabil/howpuzzle/jobs/kaggle.json {"codes":[...], "kernels":2, "tag":"a"} -> splits the codes over Kaggle GPU
+# script kernels (fisabil/howpuzzle/kaggle_render.py), waits, then uploads each MP4 as artifact hp-<CODE>.
+on:
+  push:
+    branches: ["claude/project-thread-vkde5p"]
+    paths: ["fisabil/howpuzzle/jobs/kaggle.json"]
+  workflow_dispatch: {}
+
+concurrency:
+  group: fs-hp-kaggle-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/howpuzzle/jobs/kaggle.json
+            fisabil/howpuzzle/kaggle_render.py
+          sparse-checkout-cone-mode: false
+      - run: pip install --quiet kaggle six
+      - name: push kernels, wait, fetch
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json; chmod 600 ~/.kaggle/kaggle.json; fi
+          python3 - <<'PY'
+          import json, os
+          j = json.load(open("fisabil/howpuzzle/jobs/kaggle.json"))
+          codes, n, tag = j["codes"], int(j.get("kernels", 2)), j.get("tag", "a")
+          body = open("fisabil/howpuzzle/kaggle_render.py").read()
+          u = os.environ["KAGGLE_USERNAME"]
+          names = []
+          for i in range(n):
+              part = codes[i::n]
+              if not part: continue
+              d = "k%d" % i; os.makedirs(d, exist_ok=True)
+              open(d + "/run.py", "w").write("CODES = %r\n" % part + body)
+              name = "fs-hp-render-%s-%d" % (tag, i)
+              json.dump({"id": "%s/%s" % (u, name), "title": name, "code_file": "run.py", "language": "python",
+                         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                         "dataset_sources": [], "kernel_sources": [], "competition_sources": []},
+                        open(d + "/kernel-metadata.json", "w"))
+              names.append((d, name))
+          open("names.txt", "w").write("\n".join("%s %s" % x for x in names))
+          PY
+          cat names.txt
+          while read d name; do kaggle kernels push -p $d; done < names.txt
+          for i in $(seq 1 330); do
+            sleep 60; left=0
+            while read d name; do s=$(kaggle kernels status "$KAGGLE_USERNAME/$name" 2>&1 | tail -1); echo "$(date -u +%H:%M) $name $s"
+              case "$s" in *complete*|*error*|*cancel*) ;; *) left=1;; esac; done < names.txt
+            [ $left = 0 ] && break
+          done
+          mkdir -p out
+          while read d name; do mkdir -p o_$name; kaggle kernels output "$KAGGLE_USERNAME/$name" -p o_$name || true
+            cat o_$name/render_log.txt 2>/dev/null | tail -60; mv o_$name/FS-*.mp4 out/ 2>/dev/null || true; done < names.txt
+          ls -la out
+      - name: upload per-episode artifacts
+        run: |
+          for f in out/FS-*.mp4; do c=$(basename $f .mp4); c=${c#FS-}; mkdir -p up/$c; mv $f up/$c/; done
+          ls up
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-hp
+          path: up/
+          retention-days: 7
