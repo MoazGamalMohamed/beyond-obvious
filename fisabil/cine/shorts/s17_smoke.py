@@ -135,7 +135,7 @@ def shot(c, i, u, d, t):
         c.drawRect(skia.Rect.MakeLTRB(-200, 1180, W + 200, FL), skia.Paint(Color=col(GREEN, 0.07)))
         stroke(c, line((-200, 1180), (W + 200, 1180)), GREEN, 4, 0.8, glow=0.8, dash=(20, 14))
         crawl(c, lerp(280, 620, k), t)
-        text(c, "هوا نضيف", 270, 1240, 50, GREEN, 1.0, maxw=300)
+        text(c, "الهوا النضيف", 270, 1240, 50, GREEN, 1.0, maxw=300)
     elif i == 7:                                 # two: back of the hand on the door; hot: don't open it
         cam(c, 1.0, CX, 960, t=t); dark(c)
         k = smooth(seg(u, 0.1 * d, 0.45 * d)); hot = smooth(seg(u, 0.45 * d, 0.7 * d))
@@ -189,7 +189,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("الدخان بيملا من السقف", 0.0, color=ORANGE, px=96)
     elif i == 4: C("كام نفس… ويوقعوك", 0.0, color=RED, px=100)
     elif i == 5: C("الدخان بيموّت أكتر من النار", 0.0, color=RED, px=84)
-    elif i == 6: step(c, u, 1); C("ازحف… الهوا النضيف تحت", 0.3, color=GREEN, px=90)
+    elif i == 6: step(c, u, 1); C("امشي على إيديك ورجليك", 0.3, color=GREEN, px=92)
     elif i == 7: step(c, u, 2); C("الباب سخن؟ ما تفتحوش", 0.3, color=ORANGE, px=92)
     elif i == 8: step(c, u, 3); C("اقفل الأبواب… والسلم", 0.3, color=GREEN, px=92)
     elif i == 9: C("ما ترجعش تاني", 0.3, color=RED, px=110)
