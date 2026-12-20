@@ -14,9 +14,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: fs-hp-render
-  cancel-in-progress: true
+concurrency:            # one group per commit: a new render.json push never cancels a running batch
+  group: fs-hp-render-${{ github.sha }}
+  cancel-in-progress: false
 
 env:
   BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz

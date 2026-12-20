@@ -13,7 +13,7 @@ except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
 HIGHLIGHT = ["مئة", "كيلومتر", "خمسين", "ذبابه", "ثمانين", "الثاني", "الأول", "المسافة", "تنتهي", "تصغر",
-             "أسهل", "متى", "ساعه", "الجواب", "نويمان", "لحظه", "رأسه", "الرمل", "رقاقة"]
+             "أسهل", "متى", "ساعه", "الجواب", "الرياضيات", "لحظه", "ذهنه", "الرمل", "رقاقة"]
 
 P = lambda target, dist, yaw, pitch, lens=30: dict(target=target, dist=dist, yaw=yaw, pitch=pitch, lens=lens)
 DAY = {"bg": "grad:8fd0ff:ffe2b0", "clouds": True, "sun": (0.5, -0.6, 0.6)}
@@ -214,7 +214,7 @@ def overlays(T):
     add(type="card", t0=T.w(13, 2), t1=T.l1(14) + 0.1, text="ساعة", x=0.55, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.w(15, 1), t1=T.l1(15) + 0.1, text="80 كيلومترا", anchor="meet", dy=-90, size=105, bg=G_)
     add(type="emoji", t0=T.w(15, 5), t1=T.l1(15) + 0.1, code="2705", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.w(16, 3), t1=T.l1(16) + 0.1, text="فون نويمان", anchor="prof", dy=-130, size=95, bg=W_)
+    add(type="card", t0=T.w(16, 3), t1=T.l1(16) + 0.1, text="عالم الرياضيات", anchor="prof", dy=-130, size=95, bg=W_)
     add(type="emoji", t0=T.w(16, 6), t1=T.l1(17) + 0.1, code="1f9e0", x=0.35, y=0.13, size=130)
     add(type="emoji", t0=T.w(17, 1), t1=T.l1(17) + 0.1, code="2795", x=0.65, y=0.13, size=120)
     add(type="card", t0=T.l0(18), t1=T.w(18, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)

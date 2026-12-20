@@ -186,7 +186,7 @@ def shots(T):
             K.cam_path(K.seg(t, T.l0(1), T.l0(2)), P((0, 0, 13.0), 64, -26, 8, 28), P((0, 0, 13.0), 58, -14, 8, 28))
         else:
             K.cam_path(K.seg(t, T.l0(2), T.l0(4)), P((0, 0, 10.0), 34, -40, 22, 28), P((1.0, -1.0, 9.0), 22, -30, 18, 28))
-        tower_anim(S, T, t, -1.0 if t < T.l0(1) else T.w(3, 4))
+        tower_anim(S, T, t, -1.0 if t < T.l0(1) else T.w(3, 3))
     add(0.0, bt, a0, "tower", DAY)
 
     def bf(S):
@@ -260,8 +260,8 @@ def overlays(T):
     add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="باريس", anchor="top", dy=-60, size=105, bg=W_)
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="18,000", x=0.5, y=0.13, size=125, bg=Y_)
     add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="قطعة حديد", x=0.5, y=0.22, size=90, bg=W_)
-    add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="2,000,000+", x=0.5, y=0.13, size=120, bg=HOT_)
-    add(type="card", t0=T.w(3, 5), t1=T.l1(3) + 0.1, text="مسمار", x=0.5, y=0.22, size=90, bg=W_)
+    add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="ملايين", x=0.5, y=0.13, size=120, bg=HOT_)
+    add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="المسامير", x=0.5, y=0.22, size=90, bg=W_)
     add(type="emoji", t0=T.w(4, 4), t1=T.l1(4) + 0.1, code="2744_fe0f", x=0.4, y=0.13, size=130)
     add(type="emoji", t0=T.w(4, 4) + 0.15, t1=T.l1(4) + 0.1, code="274c", x=0.6, y=0.13, size=120)
     add(type="card", t0=T.w(5, 5), t1=T.l1(5) + 0.1, text="الفرن", anchor="forge", dy=-90, size=95, bg=HOT_)
@@ -285,7 +285,7 @@ def overlays(T):
 
 def sfx(T):
     b0 = T.w(7, 2)
-    return [("whoosh", 0.1), ("fizz", T.w(0, 4), -8), ("riser", T.l0(1), -12), ("pop", T.w(2, 2)), ("pop", T.w(3, 3)),
+    return [("whoosh", 0.1), ("fizz", T.w(0, 4), -8), ("riser", T.l0(1), -12), ("pop", T.w(2, 2)), ("pop", T.w(3, 2)),
             ("groan", T.w(4, 4), -10), ("fizz", T.w(5, 6), -6), ("whoosh", T.l0(6), -4), ("clang", T.w(6, 3), -6),
             ("clang", b0, -2), ("clang", b0 + 0.45, -3), ("clang", b0 + 0.9, -2), ("sting", T.l0(8)),
             ("fizz", T.w(9, 3), -8), ("tick", T.w(9, 6)), ("thud", T.w(10, 4), -4), ("ding", T.w(11, 1)),
