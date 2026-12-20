@@ -1,15 +1,105 @@
 {
- "shards": 1,
+ "shards": 10,
  "jobs": [
   {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017",
-   "line": 3,
+   "code": "FS-B15",
+   "base": "gpu_takes_local/FS-B15",
+   "line": 0,
    "words": "*",
    "k": 24,
    "min_clean": 3,
    "strict_pace": true,
-   "why": "moaz Dec 20 07:14Z: «فبيطلع» sukun on ط (+ «ويملا»), with the new ط-sukun check"
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «سكّر» shadda ك not heard"
+  },
+  {
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16",
+   "line": 1,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «حبّاية» shadda ب not heard, «رمل» heard ruuml"
+  },
+  {
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16",
+   "line": 2,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «حبّاية» shadda ب not heard"
+  },
+  {
+   "code": "FS-A17",
+   "base": "gpu_takes_d16/FS-A17",
+   "line": 0,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «المرّيخ» shadda ر not heard"
+  },
+  {
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018",
+   "line": 1,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «السلّم» shadda ل not heard"
+  },
+  {
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018",
+   "line": 7,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «وغطّي» shadda ط not heard"
+  },
+  {
+   "code": "FS-P019",
+   "base": "gpu_takes_d16/FS-P019",
+   "line": 9,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «ما تحطّش» shadda ط not heard"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 1,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «حصلت» final ت not heard"
+  },
+  {
+   "code": "FS-P020",
+   "base": "gpu_takes_d16/FS-P020",
+   "line": 8,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «البطّاريات» shadda ط not heard"
+  },
+  {
+   "code": "FS-P021",
+   "base": "gpu_takes_d16/FS-P021",
+   "line": 7,
+   "words": "*",
+   "k": 24,
+   "min_clean": 3,
+   "strict_pace": true,
+   "why": "Dec 20 sweep after moaz P017 test (real audio): «يطفو» sukun on ط"
   }
  ]
 }
