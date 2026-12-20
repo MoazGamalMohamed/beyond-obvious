@@ -248,7 +248,7 @@ window.setup = function (ep) {
   snow = makeSnow();
   flakes = makeFlakes();
   window.TOWERS = towers;
-  window.C = { THREE, scene, camera, world, renderer, sun, hemi, flakes, trees, vines, buildings, cars, people, rng, lerp, clamp, smooth };
+  window.C = { THREE, scene, camera, world, renderer, sun, hemi, flakes, trees, vines, buildings, cars, people, caps, rng, lerp, clamp, smooth };
   if (ep.init) ep.init(window.C);
 };
 

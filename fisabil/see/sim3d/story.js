@@ -56,7 +56,7 @@ export function makeEpisode(E) {
         t, d, shot, k, fall: 0.0,
         title: E.title, titleA: t >= REW0 && t < REW1 ? 0.5 : 1,
         day: E.day ? E.day(d) : 'اليوم ' + AR(Math.floor(d + 1e-6)),
-        big: E.num(d), lbl: E.lbl, fact, factA: fact ? 1 : 0,
+        big: E.num(d), lbl: typeof E.lbl === 'function' ? E.lbl(d) : E.lbl, fact, factA: fact ? 1 : 0,
         stats: E.stats ? E.stats(d) : [], bar: d / E.end, hudA: t >= REW0 && t < REW1 ? 0.6 : 1,
         cap, capA, sub, subA, rw, flash, scan,
       }, extra);
