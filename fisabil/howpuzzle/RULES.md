@@ -97,3 +97,4 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - Dec 20: «دُبَيْ» is heard without its ي, and «الْآنَ» after a comma loses its long a; use «الْإِمَارَاتْ» / «الْيَوْمَ».
 - «الْإِلِكْتِرُونَاتْ» (kasra on t) also failed both ears; say «الشُّحْنَاتُ السَّالِبَهْ» instead of electrons.
 - Names «أُويْلَرْ»/«أُويلَرْ» failed both ears (y heard as w-ii); describe as «عَالِمٌ شَهِيرْ» instead.
+- Mid-phrase tanween «عَالِمٌ» lost its -un in both ears; prefer an idafa («عَالِمُ الرِّيَاضِيَّاتِ») over tanween before a pause-less continuation.
