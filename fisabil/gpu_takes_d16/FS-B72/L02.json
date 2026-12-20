@@ -1,13 +1,12 @@
 {
  "k": 6,
- "path": "/tmp/takes/FS-B72/L02.c2.wav",
- "score": 1,
+ "score": 3,
  "ear_bad": [],
  "sound": [
   [
    "بِتْنَام",
    "not_like_moaz",
-   "said [b i t n ii m], he says [b i t nn a b] (distance 1.0)"
+   "said [b i ^ n ii m], he says [b i t nn a b] (distance 1.0)"
   ]
  ],
  "pauses": [],
@@ -15,7 +14,9 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "shadda on ي not confirmed: كويس"
+ ],
  "unref": [
   "بِيبَطَّل",
   "يِبْعَت",
@@ -23,58 +24,75 @@
   "فَالرِّجْل"
  ],
  "heard": {
-  "W": "العصب بيبطل يبعت إشارات كويس فالرجل بتنام",
+  "W": "العصب بيبطل يبعث إشارات كويس فالرجل بتنام",
   "E": "العصب بيبطل يبعت اشارات كويس فالرجل بتنام",
   "C": "العصب بيبطل يبعت إشارات كويس فالرجل بتنام"
  },
- "phones": "< a l E A S A b b i b A T A l y a b E a t < i $ aa r A T k w a y s f a rr i j l i b i t n ii m",
- "ipa": "e l a s o b iː b o t o l iː e b aː t ʃ o r o t k w aɪ s f a r r ɪ ɡ l i b i k n eː m",
+ "phones": "< i l E A S A b b ii b A TT A l y a b E a d < i $ a r a T k w a y s f i rr i j l i b i ^ n ii m",
+ "ipa": "e l a aː s a b iː b a tː a l j e b aː t ʃ a r a t k u w e j iː s f e r r e ɡ l i b i t n eː m",
  "words": [
   [
    "العصب",
    0.0,
-   0.54
+   0.51
   ],
   [
    "بيبطّل",
-   0.54,
-   1.08
+   0.51,
+   1.03
   ],
   [
    "يبعت",
-   1.08,
-   1.44
+   1.03,
+   1.33
   ],
   [
    "إشارات",
-   1.44,
-   1.86
+   1.33,
+   1.67
   ],
   [
    "كويس",
-   1.86,
-   2.26
+   1.67,
+   2.23
   ],
   [
    "فالرجل",
    2.26,
-   2.74
+   2.86
   ],
   [
    "بتنام.",
-   2.74,
-   3.24
+   2.86,
+   3.38
   ]
  ],
- "say": "العَصَب بِيبَطَّل يِبْعَت إِشَارَات كويس، فالرجل بِتْنَام.",
+ "say": "العَصَب بِيبَطَّل يِبْعَت إشارات كُوَيِّس، فَالرِّجْل بتنام.",
  "i": 2,
  "text": "العصب بيبطّل يبعت إشارات كويس… فالرجل بتنام.",
- "takes": 3,
- "sec": 172,
+ "takes": 10,
+ "sec": 698,
  "all_scores": [
+  6,
+  9,
   7,
-  4,
-  1
+  3,
+  7,
+  8,
+  7,
+  9,
+  8,
+  7
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-B72_L02_line/L02.wav",
+   "say": "العَصَب بِيبَطَّل يِبْعَت إشارات كُوَيِّس، فَالرِّجْل بتنام.",
+   "pace": 0.1
+  }
+ ]
 }
