@@ -99,3 +99,11 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - Names «أُويْلَرْ»/«أُويلَرْ» failed both ears (y heard as w-ii); describe as «عَالِمٌ شَهِيرْ» instead.
 - Mid-phrase tanween «عَالِمٌ» lost its -un in both ears; prefer an idafa («عَالِمُ الرِّيَاضِيَّاتِ») over tanween before a pause-less continuation.
 - Symbols (→ ← ½ etc.) not in Lalezar draw as a BOX (moaz Dec 20 03:28Z: «1859 ▯ 1869»). post.py now refuses any overlay text with a glyph missing from the font. Use narration words, not symbols.
+- Cards carry only words or numbers the narration says (R1 Dec 20): no unnarrated years (1990, 1799), no "boils", no example arithmetic the voice never reads, no ≈/+/−/° shorthand when the line says it in words.
+- A counted claim needs a visual with that count fully in frame (H007: "17 pyramids" showed 5). Re-check the camera after any layout change.
+- Cards anchored to a 3D point can hide behind a character's head; for a scene with people in front, pin the card to the top centre.
+- Dark material on a dark floor disappears in Workbench (H011 graphite); put the subject on a light surface.
+- Cut-away containers: draw the liquid as its own body whose surface stays level when the container tilts (Q006).
+- No face emojis (thinking/screaming/dizzy); object icons are fine.
+- Moving props (cars, trains) must stay inside the object they travel in; looking into a tube end-on needs the camera close to its axis.
+- Before a comma use the pausal form («الْبُرْجْ،») even after a grammar fix; «الْبُرْجُ،» failed both ears.
