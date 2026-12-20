@@ -335,7 +335,7 @@ def overlays(T):
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="خيوط الزجاج", anchor="fib", dy=-120, size=95, bg=B)
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="شعرة", anchor="hair", dy=-60, size=90, bg=W_)
     add(type="emoji", t0=T.w(7, 0), t1=T.l1(7) + 0.1, code="26a1", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="مكرر الإشارة", anchor="rep", dy=-80, size=90, bg=Y_)
+    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="أجهزة التقوية", anchor="rep", dy=-80, size=90, bg=Y_)
     add(type="emoji", t0=T.w(9, 2), t1=T.l1(9) + 0.1, code="1f6a2", anchor="ship", dy=-40, size=130)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="تحت الرمل", anchor="plow", dy=-80, size=95, bg=W_)
     add(type="emoji", t0=T.w(11, 3), t1=T.l1(11) + 0.1, code="2693", anchor="anchor", dx=150, size=120)

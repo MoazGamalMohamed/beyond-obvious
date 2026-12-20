@@ -123,7 +123,7 @@ def shots(T):
 
     def a10(S, u, lt, t):
         K.cam_path(K.seg(t, T.l0(10), T.l1(11)), P((0, 0, 6.2), 15, -8, 6, 28), P((0, 0, 7.0), 14, 6, 6, 28))
-        place(S, 7.0 + 3.0 * K.ease(K.seg(t, T.w(10, 5), T.w(11, 2))), t)
+        place(S, 7.0 + 3.0 * K.ease(K.seg(t, T.w(10, 4), T.w(11, 2))), t)
         S.sn.rotation_euler = (0, 0, 0.3 * math.sin(10 * t) if t >= T.w(11, 2) else 0.0)
     add(T.l0(10), D, a10, "day8", DAY)
 
@@ -171,7 +171,7 @@ def overlays(T):
     add(type="card", t0=T.l0(9), t1=T.w(9, 6), text="سبعة أيام", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(9, 6), t1=T.l1(9) + 0.1, text="7", anchor="m7", dx=230, size=110, bg=Y_)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="اليوم الثامن", x=0.5, y=0.13, size=100, bg=Y_)
-    add(type="card", t0=T.w(10, 6), t1=T.w(11, 2), text="+3", anchor="m8", dx=230, size=100, bg=G_)
+    add(type="card", t0=T.w(10, 4), t1=T.w(11, 2), text="+3", anchor="m8", dx=230, size=100, bg=G_)
     add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="1f389", anchor="top", dx=150, size=140)
     add(type="card", t0=T.w(12, 2), t1=T.l1(13) + 0.1, text="8 أيام", x=0.5, y=0.4, size=125, bg=G_)
     add(type="emoji", t0=T.w(12, 3), t1=T.l1(12) + 0.1, code="2705", x=0.8, y=0.4, size=120)
