@@ -1,27 +1,38 @@
 {
- "shards": 2,
+ "shards": 3,
  "jobs": [
   {
    "code": "FS-A16",
-   "base": "gpu_takes_d16/FS-A16b",
+   "base": "gpu_takes_d16/FS-A16d",
    "line": 2,
    "words": "*",
-   "k": 40,
+   "k": 10,
    "min_clean": 1,
    "strict_pace": true,
    "keep_top": 2,
-   "why": "Dec 20 sweep: «حبّاية» shadda ب (retry 2 runners, k 40)"
+   "why": "Dec 20 sweep: «حبّاية» shadda ب (3 runners, k 10: k 40 hit the 3 h job limit)"
   },
   {
    "code": "FS-A16",
-   "base": "gpu_takes_d16/FS-A16c",
+   "base": "gpu_takes_d16/FS-A16e",
    "line": 2,
    "words": "*",
-   "k": 40,
+   "k": 10,
    "min_clean": 1,
    "strict_pace": true,
    "keep_top": 2,
-   "why": "Dec 20 sweep: «حبّاية» shadda ب (retry 2 runners, k 40)"
+   "why": "Dec 20 sweep: «حبّاية» shadda ب (3 runners, k 10: k 40 hit the 3 h job limit)"
+  },
+  {
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16f",
+   "line": 2,
+   "words": "*",
+   "k": 10,
+   "min_clean": 1,
+   "strict_pace": true,
+   "keep_top": 2,
+   "why": "Dec 20 sweep: «حبّاية» shadda ب (3 runners, k 10: k 40 hit the 3 h job limit)"
   }
  ]
 }
