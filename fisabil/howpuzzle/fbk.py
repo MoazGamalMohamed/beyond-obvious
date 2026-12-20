@@ -634,3 +634,45 @@ def pylon(name, base, h, parent=None, m="grey"):
     for sy in (-1, 1):
         K.box("%s_sh%d" % (name, sy), (0, sy * 2.0, h + 0.35), (1.4, 0.3, 0.25), "yellow", parent=g)
     return g
+
+
+# ---------------------------------------------------------------- a flexible rope (polyline of unit cylinders)
+def rope_obj(name, n, r=0.06, m="ink"):
+    out = []
+    for k in range(n):
+        o = K.cyl("%s%d" % (name, k), (0, 0, 0), r, 1.0, m, verts=8)
+        o.rotation_mode = "QUATERNION"
+        out.append(o)
+    return out
+
+
+def place_rope(objs, pts):
+    """pts: len(objs) + 1 points; each cylinder spans one segment."""
+    from mathutils import Vector
+    for o, a, b in zip(objs, pts[:-1], pts[1:]):
+        a, b = Vector(a), Vector(b)
+        d = b - a
+        o.location = (a + b) / 2
+        o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+        o.scale = (1, 1, max(d.length, 1e-3) * 1.02)
+
+
+def lockers(name, nx, ny, loc=(0, 0, 0), w=0.8, h=1.6, open_set=(), parent=None):
+    """school lockers in the x-z plane facing -y; returns {(ix, iy): door} (door hinge on its left edge)."""
+    g = K.empty(name, loc, parent=parent)
+    doors = {}
+    K.box(name + "_back", (0, 0.45, 0), (nx * w + 0.2, 0.1, ny * h + 0.2), "conc_d", parent=g)
+    for iy in range(ny):
+        for ix in range(nx):
+            x = (ix - (nx - 1) / 2) * w
+            z = ((ny - 1) / 2 - iy) * h
+            K.box("%s_c%d_%d" % (name, ix, iy), (x, 0.1, z), (w - 0.04, 0.7, h - 0.04), "dark", parent=g)
+            hinge = K.empty("%s_h%d_%d" % (name, ix, iy), (x - w / 2 + 0.03, -0.27, z), parent=g)
+            K.box("%s_d%d_%d" % (name, ix, iy), (w / 2 - 0.03, 0, 0), (w - 0.1, 0.05, h - 0.1),
+                  ("teal", "blue")[(ix + iy) % 2], parent=hinge)
+            K.box("%s_s%d_%d" % (name, ix, iy), (w / 2 - 0.03, -0.04, h * 0.3), (w * 0.5, 0.02, 0.05), "ink",
+                  parent=hinge)
+            if (ix, iy) in open_set:
+                hinge.rotation_euler.z = -1.9
+            doors[(ix, iy)] = hinge
+    return doors
