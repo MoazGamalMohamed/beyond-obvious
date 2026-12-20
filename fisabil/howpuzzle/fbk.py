@@ -335,3 +335,29 @@ def brick(name, loc=(0, 0, 0), half=False, parent=None, m="brick"):
         parts.append(K.cyl(name + "_h%d" % k, ((k - 0.5) * 0.7 if not half else 0, 0, 0.51), 0.14, 0.03, "clay",
                            parent=g, verts=16))
     return g
+
+
+def weight(name, loc=(0, 0, 0), parent=None, label="1", s=1.0, m="grey"):
+    """cast-iron weight (bell shape with a knob) and its number on the front."""
+    g = K.empty(name, loc, parent=parent, scale=s)
+    parts = [K.cyl(name + "_body", (0, 0, 0.3), 0.42, 0.6, m, parent=g, r2=0.32, verts=32),
+             K.cyl(name + "_neck", (0, 0, 0.66), 0.12, 0.14, m, parent=g, verts=16),
+             K.sphere(name + "_knob", (0, 0, 0.8), 0.17, m, parent=g, seg=16, rings=10)]
+    K.join(parts, name + "_w")
+    if label:
+        text3d(name + "_lbl", label, (0, -0.39, 0.3), 0.38, "ink", parent=g, rot=(math.pi / 2 - 0.16, 0, 0))
+    return g
+
+
+def fridge(name, loc=(0, 0, 0), s=1.0, open_u=0.0, parent=None):
+    """kitchen fridge facing -y; returns (root, door pivot)."""
+    g = K.empty(name, loc, parent=parent, scale=s)
+    K.box(name + "_body", (0, 0.05, 1.8), (1.6, 1.4, 3.6), "white", parent=g, bevel=0.08)
+    K.box(name + "_in", (0, -0.675, 2.4), (1.35, 0.03, 2.2), "n2", parent=g)
+    door = K.empty(name + "_hinge", (0.8, -0.66, 0), parent=g)
+    K.box(name + "_door", (-0.8, -0.05, 2.35), (1.6, 0.12, 2.45), "white", parent=door, bevel=0.05)
+    K.box(name + "_handle", (-1.45, -0.16, 2.3), (0.08, 0.1, 0.9), "grey", parent=door)
+    K.box(name + "_low", (0, -0.7, 0.55), (1.6, 0.12, 1.0), "white", parent=g, bevel=0.05)
+    K.box(name + "_lowh", (-0.6, -0.8, 0.85), (0.5, 0.08, 0.08), "grey", parent=g)
+    door.rotation_euler = (0, 0, -1.9 * open_u)
+    return g, door
