@@ -517,3 +517,50 @@ def drive(S, go, back):
     S.car.location.y = y0 + (y1 - y0) * go - (y1 - y0) * back
     S.car.location.x = 0.45 if back <= 0 else -0.45
     S.car.rotation_euler.z = math.pi / 2 if back <= 0 else -math.pi / 2
+
+
+# ---------------------------------------------------------------- Roman aqueduct (Pont du Gard)
+def arcade(name, n, span, pier, zb, zs, zt, depth, m="stone", parent=None, x0=None):
+    """one tier: n round arches side by side, piers `pier` wide, springing at zs, top at zt; one concave prism."""
+    W = n * span + pier
+    x0 = -W / 2 if x0 is None else x0
+    pts = [(x0, zt), (x0, zb)]
+    r = (span - pier) / 2
+    for k in range(n):
+        a = x0 + pier + k * span          # left edge of the opening
+        pts += [(a, zb), (a, zs)]
+        for j in range(1, 12):
+            th = math.pi - math.pi * j / 12
+            pts.append((a + r + r * math.cos(th), zs + r * math.sin(th)))
+        pts += [(a + 2 * r, zs), (a + 2 * r, zb)]
+    pts += [(x0 + W, zb), (x0 + W, zt)]
+    return K.poly_prism(name, pts[::-1], depth, m, parent=parent)
+
+
+def aqueduct(name, loc=(0, 0, 0), s=1.0, lid=True):
+    """Pont du Gard-like bridge: 6 big arches, 11 on the middle tier, 35 small ones on top, water channel above.
+    Returns (root, channel_z, half_length)."""
+    g = K.empty(name, loc, scale=s)
+    arcade(name + "_t1", 6, 3.2, 0.9, 0.0, 4.8, 7.4, 2.4, "stone", parent=g)
+    arcade(name + "_t2", 11, 3.0, 0.8, 7.4, 11.6, 14.1, 1.9, "stone", parent=g)
+    arcade(name + "_t3", 35, 0.96, 0.3, 14.1, 15.0, 16.3, 1.4, "stone_d", parent=g)
+    W = 35 * 0.96 + 0.3
+    K.box(name + "_cb", (0, 0, 16.4), (W, 1.4, 0.2), "stone_d", parent=g)
+    for sd in (-1, 1):
+        K.box("%s_cw%d" % (name, sd), (0, sd * 0.55, 17.0), (W, 0.3, 1.0), "stone", parent=g)
+    water = K.box(name + "_w", (0, 0, 16.9), (W, 0.8, 0.35), "water", parent=g)
+    if lid:     # the channel was roofed with slabs
+        K.box(name + "_lid", (0, 0, 17.6), (W, 1.4, 0.2), "stone_d", parent=g)
+    return g, water, W / 2
+
+
+def valley(name, depth=26.0, river=7.0):
+    """the Gardon valley under the aqueduct: two banks (x-z profile extruded along y) and the river."""
+    for sd in (-1, 1):
+        pts = [(10.2, -1.0), (10.2, 0.0), (16.9, 7.4), (17.3, 14.1), (70.0, 14.1), (70.0, -1.0)]
+        pts = [(sd * x, z) for x, z in pts]
+        if sd < 0:
+            pts = pts[::-1]
+        K.poly_prism("%s_bank%d" % (name, sd), pts, depth, "grass")
+    K.box(name + "_floor", (0, 0, -0.5), (21.0, depth, 1.0), "sand")
+    K.box(name + "_river", (0, 0, 0.02), (river, depth, 0.1), "water")
