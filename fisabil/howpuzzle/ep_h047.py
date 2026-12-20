@@ -118,7 +118,7 @@ def shots(T):
         diver(S, belly=False)
         S.can = canopy("can", (0, 0, 0.0))
         clouds(S, 10)
-        S.air = K.empty("airg2", (0, -0.8, 6.2))
+        S.air = K.empty("airg2", (0, -0.8, 5.2))
         PR.arrow3d("air2", (0, 0, 0), (0, 0, 1.0), "n2", r=0.18, head=0.5).parent = S.air
         S.w = PR.arrow3d("weight2", (0, -0.8, -0.2), (0, -0.8, -3.0), "red", r=0.16, head=0.5)
         S.ring = K.torus("area", (0, 0, 3.4), 3.05, 0.08, "yellow", seg=40, rseg=6)
@@ -129,30 +129,27 @@ def shots(T):
         S.can.scale = (max(0.05, op), max(0.05, op), max(0.2, op))
         K.hide(S.ring, not (T.l0(8) <= t < T.l1(9)))
         a = K.ease(K.seg(t, T.l0(9), T.l1(9)))
-        S.air.scale = (1, 1, 0.4 + 2.4 * a)
+        S.air.scale = (1, 1, 0.4 + 1.4 * a)
         K.hide(S.air, t < T.l0(9))
         K.hide(S.w, t < T.l0(10))
         v = 12.0 * (1 - K.ease(K.seg(t, T.w(7, 0), T.l1(8)))) + 1.2
         stream(S, t, v)
         S.dv.pose(t, arms=(2.4, 2.4), brow=0.6 if t > T.l0(10) else 0.0, mouth=0.3)
-        K.cam_orbit((0, 0, 2.6), 15.5 + 2.0 * u, -16 + 10 * u, 10, 28)
+        K.cam_orbit((0, 0, 2.6), 17.0 + 1.5 * u, -16 + 10 * u, 10, 28)
     add(T.l0(7), b2, a2, "canopy", SKY)
 
     # ---------------- the vent at the top: air leaves steadily, no swinging ----------------
     def b3(S):
         S.can = canopy("can3", (0, 0, 0.0))
         K.Bean("d3", (0, 0, -0.2), body="yellow", h=1.3, hat="cap", parent=S.can)
-        S.puffs = [K.sphere("pf%d" % k, (0, 0, 0), 0.18, "white", seg=10, rings=6) for k in range(10)]
+        S.jet = K.empty("jetg", (0, 0, 4.4))
+        PR.arrow3d("jet", (0, 0, 0), (0, 0, 1.0), "n2", r=0.16, head=0.45).parent = S.jet
         S.anchors.update(vent=(0, 0, 5.4))
 
     def a3(S, u, lt, t):
-        for k, p in enumerate(S.puffs):
-            ph = (t * 0.9 + k / 10.0) % 1.0
-            a = 2.4 * k
-            p.location = (0.4 * ph * math.cos(a), 0.4 * ph * math.sin(a), 4.4 + 2.6 * ph)
-            s = 1.0 - 0.6 * ph
-            p.scale = (s, s, s)
-            K.hide(p, t < T.w(12, 1))
+        g = K.ease(K.seg(t, T.w(12, 1), T.w(12, 1) + 0.8))
+        S.jet.scale = (1, 1, 0.3 + 1.7 * g)
+        K.hide(S.jet, t < T.w(12, 1))
         S.can.rotation_euler = (0.03 * math.sin(1.7 * t), 0.03 * math.cos(1.3 * t), 0.2 * t)
         K.cam_orbit((0, 0, 3.6), 13.0, -12 + 10 * u, 34, 28)
     add(T.l0(11), b3, a3, "vent", HIGH)
