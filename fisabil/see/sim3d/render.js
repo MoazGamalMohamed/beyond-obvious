@@ -1,4 +1,4 @@
-// Render a 3D what-if episode: node render.js EP.js OUT.mp4 [--from T --to T] | node render.js EP.js --stills OUTDIR t1 t2 ...
+// Render a 3D what-if episode: node render.js EP.js OUT.mp4  (SHARD=k/K renders only the k-th of K frame ranges) | node render.js EP.js --stills OUTDIR t1 t2 ...
 // Serves this folder on a local port, drives headless Chromium (software WebGL), steps the episode clock frame by
 // frame and pipes JPEG screenshots into ffmpeg. Sound is added afterwards by audio.py.
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -32,7 +32,8 @@ const [, , EP, OUT, ...rest] = process.argv;
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', OUT], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round(dur * fps), t0 = Date.now();
-    for (let i = 0; i < n; i++) {
+    const [sk, sK] = (process.env.SHARD || '0/1').split('/').map(Number), i0 = Math.round(sk * n / sK), i1 = Math.round((sk + 1) * n / sK);
+    for (let i = i0; i < i1; i++) {
       await p.evaluate(tt => window.renderFrame(tt), i / fps);
       const buf = await p.screenshot({ type: 'jpeg', quality: 93, timeout: 180000 });
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
