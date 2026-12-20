@@ -15,7 +15,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = tortoise = None
 
-HIGHLIGHT = ["السلحفاة", "بمئة", "قليلا", "جديد", "أبدا", "زينون", "ألفي", "تصغر", "الأوقات", "محدود", "بعشر",
+HIGHLIGHT = ["السلحفاة", "بمئة", "قليلا", "جديد", "أبدا", "زينون", "ألفي", "تقل", "الأوقات", "محدود", "بعشر",
              "عشر", "يسبقها", "الثلج"]
 
 TRACK = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
