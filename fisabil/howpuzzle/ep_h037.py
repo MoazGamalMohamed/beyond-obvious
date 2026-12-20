@@ -133,7 +133,7 @@ def shots(T):
         S.anchors.update(hot=(-2.2, 0, 4.4), cold=(2.2, 0, 4.4))
 
     def a3(S, u, lt, t):
-        a = 0.2 * K.ease(K.seg(t, T.w(3, 2), T.w(3, 3) + 0.4))
+        a = 0.2 * K.ease(K.seg(t, T.w(3, 1), T.w(3, 2) + 0.4))
         F.tilt(S.beam, S.pans, a)
         jiggle(S.hot, t, lambda k, p: 0.14)
         jiggle(S.cold, t, lambda k, p: 0.04)
@@ -300,8 +300,8 @@ def overlays(T):
     add(type="text", t0=0.0, t1=T.l0(1), text="الهواء الساخن", x=0.5, y=0.12, size=115, fill=Y_)
     add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="شعلة الغاز", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(2, 0), t1=T.l1(2) + 0.1, text="تسخن الهواء", x=0.5, y=0.13, size=110, bg=W_)
-    add(type="card", t0=T.w(3, 2), t1=T.w(3, 5), text="أخف وزنا", anchor="hot", dy=-110, size=100, bg=(255, 150, 120))
-    add(type="card", t0=T.w(3, 5), t1=T.l1(3) + 0.1, text="الحجم الواحد", x=0.5, y=0.13, size=105, bg=W_)
+    add(type="card", t0=T.w(3, 1), t1=T.w(3, 4), text="أخف وزنا", anchor="hot", dy=-110, size=100, bg=(255, 150, 120))
+    add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="الحجم الواحد", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="الهواء البارد", x=0.5, y=0.13, size=105, bg=B)
     add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="يطفو الخشب", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="مئة درجة", x=0.5, y=0.13, size=115, bg=(255, 150, 120))
@@ -317,8 +317,8 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("whoosh", 0.1, -8), ("air", T.w(1, 3), -6), ("riser", T.w(2, 0), -10), ("pop", T.w(3, 2)),
-            ("stamp", T.w(3, 3), -8), ("whoosh", T.w(4, 1), -6), ("splash", T.l0(5), -6), ("ding", T.w(6, 4)),
+    return [("whoosh", 0.1, -8), ("air", T.w(1, 3), -6), ("riser", T.w(2, 0), -10), ("pop", T.w(3, 1)),
+            ("stamp", T.w(3, 2), -8), ("whoosh", T.w(4, 1), -6), ("splash", T.l0(5), -6), ("ding", T.w(6, 4)),
             ("air", T.w(7, 5), -6), ("pop", T.w(8, 3)), ("whoosh", T.w(8, 5), -8), ("pop", T.w(9, 2)),
             ("pop", T.l0(10)), ("whoosh", T.w(11, 1), -8), ("riser", T.l0(12), -10), ("ding", T.w(12, 5)),
             ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]

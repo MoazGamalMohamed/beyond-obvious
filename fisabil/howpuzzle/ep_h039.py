@@ -177,14 +177,14 @@ def shots(T):
         op = K.ease(K.seg(t, to, to + 0.4)) * (1 - K.ease(K.seg(t, tc, tc + 0.4)))
         S.cab.location = (x, 0, 0.35 * op)
         S.jaw.rotation_euler.x = -1.1 * op
-        pulse = 1.0 + 0.25 * max(0.0, math.sin(10 * (t - T.w(6, 5)))) * (T.w(6, 5) <= t < T.l1(6))
+        pulse = 1.0 + 0.25 * max(0.0, math.sin(10 * (t - T.w(6, 3)))) * (T.w(6, 3) <= t < T.l1(6))
         S.jaw.scale = (pulse,) * 3
         dr = K.ease(K.seg(t, T.l0(8), T.l0(8) + 0.6)) * (1 - K.ease(K.seg(t, T.l0(10) - 0.4, T.l0(10))))
         S.door.location.x = 0.2 + 0.75 * dr
         span, rope_s = 24.0, V * t
         for k, o in enumerate(S.marks):
             o.location = (x - span / 2 + ((rope_s + 1.5 * k) % span), 0, 0)
-        zm = max(K.ease(K.seg(t, T.w(6, 4), T.w(6, 5))) * (1 - K.ease(K.seg(t, T.l1(6) - 0.2, T.l1(6) + 0.4))),
+        zm = max(K.ease(K.seg(t, T.w(6, 2), T.w(6, 3))) * (1 - K.ease(K.seg(t, T.l1(6) - 0.2, T.l1(6) + 0.4))),
                  K.ease(K.seg(t, T.w(7, 1), T.w(7, 2))) * (1 - K.ease(K.seg(t, T.l0(8) - 0.3, T.l0(8) + 0.4))),
                  K.ease(K.seg(t, T.w(10, 0), T.w(10, 1))) * (1 - K.ease(K.seg(t, T.w(10, 5) - 0.3, T.w(10, 5) + 0.3))))
         K.cam_path(zm, dict(target=(x + 0.6, 0, -1.8), dist=12.5, yaw=-16 + 8 * u, pitch=6),
@@ -253,14 +253,14 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.w(0, 3), text="العربات", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(0, 3), t1=T.l1(0) + 0.1, text="حبل الحديد", x=0.5, y=0.13, size=115, bg=W_)
-    add(type="card", t0=T.l0(1), t1=T.l1(1) + 0.1, text="من يسحبها؟", x=0.5, y=0.13, size=115, bg=Y_)
+    add(type="card", t0=T.l0(1), t1=T.l1(1) + 0.1, text="ما الذي يرفعها؟", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="عجلتين كبيرتين", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="أسفل الجبل", anchor="bottom", dy=60, size=90, bg=W_)
     add(type="card", t0=T.w(3, 5), t1=T.l1(3) + 0.1, text="قمته", anchor="top", dy=-60, size=95, bg=Y_)
     add(type="card", t0=T.l0(4), t1=T.l1(4) + 0.1, text="محرك المحطة", anchor="motor", dy=-70, size=95, bg=R)
     add(type="card", t0=T.w(5, 0), t1=T.l1(5) + 0.1, text="يصعد", anchor="up", dy=0, size=95, bg=G_)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="ينزل", anchor="down", dy=0, size=95, bg=R)
-    add(type="card", t0=T.w(6, 5), t1=T.l1(6) + 0.1, text="ملقط الحديد", anchor="grip", dy=-90, size=100, bg=Y_)
+    add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="ملقط حديد", anchor="grip", dy=-90, size=100, bg=Y_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="ينفتح الملقط", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="ببطء الماشي", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="بلا توقف", x=0.5, y=0.13, size=115, bg=Y_)
@@ -269,7 +269,7 @@ def overlays(T):
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="فلا يرتخي الحبل", x=0.5, y=0.13, size=100, bg=G_)
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="الأبراج", x=0.5, y=0.13, size=120, bg=W_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: مئة خزانة ومئة تلميذ", x=0.5, y=0.14, size=90,
+    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: مئة خزانة ومئة طالب", x=0.5, y=0.14, size=90,
         bg=W_)
     return O
 
@@ -277,7 +277,7 @@ def overlays(T):
 def sfx(T):
     return [("whoosh", 0.2, -8), ("clang", T.w(0, 3), -10), ("pop", T.l0(1)), ("pop", T.w(2, 3)), ("pop", T.w(3, 1)),
             ("pop", T.w(3, 5)), ("rumble", T.w(4, 2), -10), ("whoosh", T.w(5, 0), -8), ("whoosh", T.w(5, 3), -8),
-            ("clang", T.w(6, 5), -8), ("clang", T.w(7, 2), -8), ("ding", T.w(8, 1)), ("tick", T.w(9, 1), -8),
+            ("clang", T.w(6, 3), -8), ("clang", T.w(7, 2), -8), ("ding", T.w(8, 1)), ("tick", T.w(9, 1), -8),
             ("clang", T.w(10, 1), -8), ("whoosh", T.w(10, 5), -6), ("thud", T.w(11, 4)), ("pop", T.w(11, 5)),
             ("pop", T.w(12, 0)), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
 
