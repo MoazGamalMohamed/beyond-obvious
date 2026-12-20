@@ -94,7 +94,7 @@ def pack_dataset(user, codes, nonce):
         # Dec 12: + the locked voice identities (voice_lock.json), moaz's reading as text (native/index.json: words,
         # phonemes, timings, no audio) and the film / cinematic scripts (films/*.py), so a GPU wave judges a take
         # exactly as the CPU build does and can voice FS-F chunks
-        data = [os.path.join(FS, f) for f in ("egref_index.json.gz", "slip_stats.json", "voice_lock.json",
+        data = [os.path.join(FS, f) for f in ("egref_index.json.gz", "slip_stats.json", "voice_lock.json", "kaggle_lines.json",
                                               os.path.join("native", "index.json"))
                 if os.path.exists(os.path.join(FS, f))]
         for p in glob.glob(os.path.join(FS, "*.py")) + glob.glob(os.path.join(FS, "films", "*.py")) + data + [

@@ -56,8 +56,17 @@ def merge(d, r=None):
     return n
 
 
+# Dec 20 (moaz "use kaggle"): lines-only mode. kaggle_lines.json {"lines": {CODE: [i, ...]}} voices ONLY those lines
+# (FS_KL takes each, the full gate picks the best) and writes no FIXED, so nothing renders until the takes are checked.
+_LP = os.path.join(HERE, "kaggle_lines.json")
+LINES = json.load(open(_LP)).get("lines", {}) if os.path.exists(_LP) else {}
 for c in CODES:
     d = os.path.join(OUT, c); log = d + ".log"
+    if c in LINES:
+        os.makedirs(d, exist_ok=True)
+        rc = voice(c, int(os.environ.get("FS_KL", "10")), d, ",".join(str(i) for i in LINES[c]), log=log)
+        print(c, "lines-only", LINES[c], "rc", rc, "hard still", hard_lines(d), flush=True)
+        continue
     if os.path.exists(f"{d}/FIXED"):
         continue
     os.makedirs(d, exist_ok=True)
