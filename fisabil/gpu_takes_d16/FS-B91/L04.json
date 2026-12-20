@@ -1,28 +1,32 @@
 {
  "k": 6,
- "path": "/tmp/takes/FS-B91/L04.c1.wav",
- "score": 3,
+ "score": 5,
  "ear_bad": [],
  "sound": [
   [
+   "بِالظَّبْط",
+   "not_like_moaz",
+   "said [b z a b T], he says [b i zz a] (distance 0.9)"
+  ],
+  [
    "الصُّغَيَّرَة",
    "not_like_moaz",
-   "said [u SS U g A y aa r a t], he says [u SS u g y aa r a t] (distance 0.8)"
+   "said [u SS U g A yy aa r a t], he says [u SS u g y aa r a t] (distance 1.0)"
+  ],
+  [
+   "بِتْزَوِّد",
+   "vowel_rare",
+   "i heard u: 2% of his 160"
   ]
  ],
- "pauses": [
-  {
-   "after": "بالظبط",
-   "gap": 0.45,
-   "at": 0.56,
-   "kind": "after punctuation"
-  }
- ],
+ "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 100 phones/s vs line 15"
+ ],
  "unref": [
   "وِالحَبَّات",
   "بِتْطِير",
@@ -30,58 +34,60 @@
   "المَوْضُوع"
  ],
  "heard": {
-  "W": "بالضبط والحبات الصغيرة اللي بتطير بتزود الموضوع",
+  "W": "والحبات الصغيرة اللي بتطير بتزود الموضوع",
   "E": "بالظبط والحبات الصغيره اللي بتطير بتزود الموضوع",
   "C": "بالظبط والحبات الصغيرة اللي بتطير بتزود الموضوع"
  },
- "phones": "b i zz A T I w a l H a bb aa ^ u SS U g A y aa r a t i ll a b I TT II r i b i t z a ww i d i l m a w D UU E i",
- "ipa": "b u z z ɔ t w i l h a b ɛ t ʊ s uː ʁ a j o r a l a b u t iː r b e d z e uː i d i l m aʊ d uː a",
+ "phones": "b z a b T w a l H a bb aa t u SS U g A yy aa r a t i l i b I TT II r i b i t z a ww u d a l m a w D UU E",
+ "ipa": "b a z a t[ w i l ħ a b ɛ t ʊ s u ʁ a j ɔ r ɔ l ɯ b u t iː r b i d z aʊ u d ə l m oː d uː a",
  "words": [
   [
    "بالظبط",
    0.0,
-   0.57
+   0.0
   ],
   [
    "والحبات",
-   0.57,
-   1.47
+   0.03,
+   1.38
   ],
   [
    "الصغيرة",
-   1.47,
-   2.11
+   1.38,
+   2.04
   ],
   [
    "اللي",
-   2.11,
-   2.29
+   2.04,
+   2.24
   ],
   [
    "بتطير",
-   2.29,
-   2.69
+   2.24,
+   2.6
   ],
   [
    "بتزوّد",
-   2.69,
-   3.25
+   2.6,
+   3.14
   ],
   [
    "الموضوع.",
-   3.25,
-   3.87
+   3.14,
+   3.7
   ]
  ],
- "say": "بِالظَّبْط، وِالحَبَّات الصغيرة اللي بِتْطِير بِتْزَوِّد المَوْضُوع.",
- "i": 4,
+ "say": "بالظبط، وِالحَبَّات الصُّغَيَّرَة اللي بِتْطِير بِتْزَوِّد المَوْضُوع.",
  "text": "بالظبط… والحبات الصغيرة اللي بتطير بتزوّد الموضوع.",
- "takes": 3,
- "sec": 189,
- "all_scores": [
-  6,
-  3,
-  7
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-B91_L04_line/L04.c7.wav",
+   "say": "بالظبط، وِالحَبَّات الصُّغَيَّرَة اللي بِتْطِير بِتْزَوِّد المَوْضُوع.",
+   "pace": 0.07
+  }
+ ]
 }
