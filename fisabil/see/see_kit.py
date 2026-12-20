@@ -603,3 +603,27 @@ def finish(f, t, beat, hits, beat0=0.0):
 
 _x = np.arange(256, dtype=np.float32) / 255
 _LUT = np.clip(255 * (_x + 0.16 * np.sin(2 * np.pi * (_x - 0.5)) * 0.5 * (1 - abs(2 * _x - 1)) * 2), 0, 255).astype(np.uint8)
+
+
+def zoom_through(f, t, cuts, pre=0.14, post=0.2):
+    """Viral-style zoom transition at each cut time: the outgoing shot rushes toward the camera with zoom blur,
+    the incoming shot lands from slightly too close and settles. Hard cut in the middle."""
+    z = 1.0
+    for tc in cuts:
+        if tc - pre <= t < tc:
+            k = (t - (tc - pre)) / pre
+            z = 1 + 0.9 * k * k
+        elif tc <= t < tc + post:
+            k = (t - tc) / post
+            z = 1 + 0.35 * (1 - ease_out(k))
+    if z <= 1.001:
+        return f
+    img = f[..., :3]
+    acc = np.zeros(img.shape, np.uint16)
+    n = 6
+    for i in range(n):                                    # zoom blur = average of a few scales
+        zi = 1 + (z - 1) * (0.55 + 0.45 * i / (n - 1))
+        M = np.float32([[zi, 0, (1 - zi) * W / 2], [0, zi, (1 - zi) * H / 2]])
+        acc += cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    f[..., :3] = (acc // n).astype(np.uint8)
+    return f

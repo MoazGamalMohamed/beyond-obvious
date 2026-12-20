@@ -19,8 +19,11 @@ import see_kit as K
 from see_kit import W, H, seg, smooth, ease_out, ease_io, back, lerp, clamp, WHITE, GOLD, ICE
 
 CODE = "FS-V002"
-MUSIC = os.path.join(K.HERE, "..", "music", "Wholesome.mp3")      # Kevin MacLeod, CC BY 4.0 (moaz's pick)
-BEAT, MUSIC_START = 0.4644, 8.266
+# Mixkit Stock Music Free License (commercial/monetised use, no attribution). Start right on the drop.
+TRACKS = {"cbpd": ("Mixkit_CBPD.mp3", 0.418, 14.095), "sparta": ("Mixkit_Sparta.mp3", 0.49925, 32.044)}
+TRACK = os.environ.get("SEE_TRACK", "cbpd")
+_tf, BEAT, MUSIC_START = TRACKS[TRACK]
+MUSIC = os.path.join(K.HERE, "..", "music", _tf)
 B = lambda n: n * BEAT
 TH = B(4)
 DUR = B(80)
@@ -137,7 +140,7 @@ WIN = [(rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0.4, 1)) for _ in rang
 def camera(t):
     """(scale px/m, ground y px, x offset px). Body time."""
     full = (GY - 300) / TOWER_H                       # tower fills the frame
-    keys = [(0, full, GY, 0), (B(24), full, GY, 0), (B(25.5), 9.0, 1500, -88 * 9.0), (B(29), 9.0, 1500, -88 * 9.0),
+    keys = [(0, full, GY, 0), (B(25.49), full, GY, 0), (B(25.5), 9.0, 1500, -88 * 9.0), (B(29), 9.0, 1500, -88 * 9.0),
             (B(30.5), full, GY, 0), (B(58), full, GY, 0), (B(60), (GY - 330) / JED_H, GY, 60), (DUR, (GY - 330) / JED_H, GY, 60)]
     for (ta, sa, ga, xa), (tb, sb, gb, xb) in zip(keys, keys[1:]):
         if t <= tb:
@@ -409,7 +412,7 @@ def body(t):
         K.draw_text(c, CAPS["bk"], 540 + xo, gy + 46, 40, WHITE, "m", jk)
 
     # diagram overlay
-    da = seg(t, B(49), B(49.6)) * (1 - seg(t, B(57.5), B(58.2)))
+    da = float(B(49.3) <= t < B(57.9))
     diagram(c, t, da)
     K.scrim(c, 0.55, 0.35)
 
@@ -445,16 +448,12 @@ HITS = [0.0, TH, TH + B(1.5), TH + B(13), TH + B(22), TH + B(26.5), TH + B(36.5)
         TH + B(62)]
 
 
+CUTS = [TH, TH + B(25.5), TH + B(49.3), TH + B(57.9)]
+
+
 def frame(t):
     f = hook(t) if t < TH else body(t - TH)
-    if t >= TH:
-        wk = 1 - seg(t, TH, TH + 0.22)
-        if wk > 0:
-            f[..., :3] = cv2.blur(f[..., :3], (1, int(60 * wk) | 1))
-    for (a, b) in [(TH + B(49), TH + B(49.5)), (TH + B(57.6), TH + B(58.1))]:      # whips in/out of the diagram
-        if a <= t < b:
-            wk = 1 - abs((t - a) / (b - a) * 2 - 1)
-            f[..., :3] = cv2.blur(f[..., :3], (int(80 * wk) | 1, 1))
+    f = K.zoom_through(f, t, CUTS)
     if t > 0:
         f = K.finish(f, t, BEAT, HITS, beat0=TH)
     return f
@@ -467,8 +466,8 @@ def audio(path):
     for i, h in enumerate(HITS[2:]):
         ev.append((h, K.sfx_ding(880 * 2 ** ((i % 5) * 2 / 12), 0.9, 0.11)))
     ev += [(TH + B(0.5), K.sfx_rise(B(5.5), 120, 520, 0.08)), (TH + B(31), K.sfx_rise(B(5.5), 200, 900, 0.08)),
-           (TH + B(36.5), K.sfx_boom(1.0, 0.35)), (TH + B(49) - 0.2, K.sfx_whoosh(0.7, 0.2, seed=6)),
-           (TH + B(57.6) - 0.2, K.sfx_whoosh(0.7, 0.2, up=False, seed=7)), (TH + B(62), K.sfx_boom(1.2, 0.4))]
+           (TH + B(36.5), K.sfx_boom(1.0, 0.35)), (TH + B(49.3) - 0.3, K.sfx_whoosh(0.5, 0.22, seed=6)),
+           (TH + B(57.9) - 0.3, K.sfx_whoosh(0.5, 0.22, up=False, seed=7)), (TH + B(25.5) - 0.3, K.sfx_whoosh(0.5, 0.2, seed=8)), (TH + B(62), K.sfx_boom(1.2, 0.4))]
     K.write_wav(path, K.mix(m, ev, DUR + TH, music_gain=0.55))
 
 
