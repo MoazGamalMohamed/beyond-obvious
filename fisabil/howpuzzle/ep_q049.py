@@ -159,7 +159,7 @@ def shots(T):
     return L
 
 
-def igloo(S, name, loc, r=2.2, rows=6, tunnel=True, upto=None):
+def igloo(S, name, loc, r=2.2, rows=6, tunnel=True, upto=None, face=-math.pi / 2):
     """dome of snow blocks laid in rings (a spiral in reality) with a low entrance tunnel toward -y.
     upto: number of blocks to show (for building it up); returns the list of blocks in laying order."""
     blocks = []
@@ -170,7 +170,7 @@ def igloo(S, name, loc, r=2.2, rows=6, tunnel=True, upto=None):
         n = max(3, int(2 * math.pi * rr / 0.9))
         for k in range(n):
             a = 2 * math.pi * (k + 0.5 * (row % 2)) / n
-            if tunnel and row == 0 and abs(math.sin(a) + 1) < 0.15:
+            if tunnel and row == 0 and math.cos(a - face) > 0.95:
                 continue
             b = K.box("%s_b%d_%d" % (name, row, k), (loc[0] + rr * math.cos(a), loc[1] + rr * math.sin(a),
                                                        loc[2] + z),
@@ -181,8 +181,9 @@ def igloo(S, name, loc, r=2.2, rows=6, tunnel=True, upto=None):
                    rings=8)
     blocks.append(cap)
     if tunnel:
-        tn = K.shell(name + "_tun", 0.7, 0.7, 1.6, 0.2, "white", loc=(loc[0], loc[1] - r - 0.4, loc[2]),
-                     rot=(math.pi / 2, 0, 0), a0=0, a1=math.pi, seg=12)
+        tn = K.shell(name + "_tun", 0.7, 0.7, 1.6, 0.2, "white",
+                     loc=(loc[0] + (r + 0.4) * math.cos(face), loc[1] + (r + 0.4) * math.sin(face), loc[2]),
+                     rot=(math.pi / 2, 0, face + math.pi / 2), a0=0, a1=math.pi, seg=12)
         S.tunnel = tn
     S.blocks = blocks
     return blocks
