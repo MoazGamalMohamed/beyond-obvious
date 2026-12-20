@@ -1,29 +1,31 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-A70/L03.c0.wav",
- "score": 3,
- "ear_bad": [
-  "تلتميه"
- ],
+ "score": 8,
+ "ear_bad": [],
  "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 33 phones/s vs line 19",
+  "shadda on ي not confirmed: تلتمية",
+  "shadda on ي not confirmed: زي",
+  "shadda on ي not confirmed: عربيات"
+ ],
  "unref": [
   "تُلْتُمِيَّة",
   "عَرَبِيَّات",
   "السِّبَاق"
  ],
  "heard": {
-  "W": "ده زي عربية السباء",
+  "W": "تلتمية ده زي عربيات السباء",
   "E": "تلتميه ده زي عربيات السباء",
-  "C": "د زي عربية السباق"
+  "C": "تلتمية ده زي عربيات السباق"
  },
- "phones": "t u l t uu m ii y a t u d a z a y a E a r a b ii y a t i ss b aa <",
- "ipa": "d ɔ l t ʊ m iː j a d a z aɪ a r a b iː j a t s ɪ b ɛ",
+ "phones": "t u l t u m ii y a t d a z a y a E a r a b ii y a t a ss a b aa <",
+ "ipa": "t w u a l t u m iː j d a z a j r b j a t s b eː",
  "words": [
   [
    "تلتمية؟!",
@@ -32,34 +34,36 @@
   ],
   [
    "ده",
-   0.71,
-   1.07
+   0.73,
+   1.03
   ],
   [
    "زي",
-   1.07,
-   1.19
+   1.03,
+   1.15
   ],
   [
    "عربيات",
-   1.19,
+   1.15,
    1.57
   ],
   [
    "السباق!",
    1.57,
-   1.97
+   1.93
   ]
  ],
  "say": "تُلْتُمِيَّة؟ دَه زَيّ عَرَبِيَّات السباق!",
- "i": 3,
  "text": "تلتمية؟! ده زي عربيات السباق!",
- "takes": 3,
- "sec": 107,
- "all_scores": [
-  3,
-  7,
-  6
- ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A70_L03_line/L03.c5.wav",
+   "say": "تُلْتُمِيَّة؟ دَه زَيّ عَرَبِيَّات السباق!",
+   "pace": 0.02
+  }
+ ]
 }
