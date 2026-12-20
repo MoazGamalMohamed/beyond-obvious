@@ -169,11 +169,11 @@ def shots(T):
                     k += 1
         K.join(S.grains, "grains")
         S.ups = []
-        for row in range(10):
+        for row in range(5):
             for sd in (-1, 1):
-                z = -0.2 - 0.8 * row
-                S.ups.append((z, PR.arrow3d("up%d_%d" % (row, sd), (sd * 0.72, -0.75, z - 0.55),
-                                            (sd * 0.72, -0.75, z + 0.1), "yellow", r=0.06, head=0.22)))
+                z = -0.6 - 1.5 * row
+                S.ups.append((z, PR.arrow3d("up%d_%d" % (row, sd), (sd * 0.72, -0.75, z - 0.9),
+                                            (sd * 0.72, -0.75, z + 0.1), "yellow", r=0.11, head=0.38)))
         S.down = PR.arrow3d("down", (0, -0.2, 3.4), (0, -0.2, 1.3), "red", r=0.16, head=0.5)
         K.box("capc", (0, 0, 0.95), (3.0, 2.0, 0.5), "concrete")
         S.anchors.update(pile=(0.9, 0, -1.2), contact=(0.9, 0, -5.2))
@@ -197,9 +197,9 @@ def shots(T):
         S.ups = []
         for k, p in enumerate(S.piles):
             x = p.location.x
-            for z in (-2.0, -4.6, -7.2):
-                S.ups.append(PR.arrow3d("pu%d_%d" % (k, int(-z * 10)), (x + 0.3, -0.45, z - 0.8), (x + 0.3, -0.45, z),
-                                        "yellow", r=0.05, head=0.2))
+            for z in (-2.4, -5.8):
+                S.ups.append(PR.arrow3d("pu%d_%d" % (k, int(-z * 10)), (x + 0.32, -0.45, z - 1.2), (x + 0.32, -0.45, z),
+                                        "yellow", r=0.1, head=0.36))
 
     def a5(S, u, lt, t):
         for k, a in enumerate(S.ups):
@@ -230,7 +230,7 @@ def shots(T):
         S.anchors.update(tower=(4.0, 0, 33.0))
 
     def a7(S, u, lt, t):
-        K.cam_orbit((3.0, 0, 16.0), 86.0 - 8.0 * u, 20 + 30 * u, 8, 28)
+        K.cam_orbit((3.0, 0, 15.0), 104.0 - 8.0 * u, 20 + 30 * u, 8, 28)
     add(T.l0(12), b7, a7, "finale", GOLD)
     return L
 
