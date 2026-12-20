@@ -138,7 +138,7 @@ def shots(T):
     def a1(S, u, lt, t):
         t5a, t5b = T.w(5, 1), T.w(5, 3) + 0.3
         t6a, t6b = T.w(6, 1), T.w(6, 3)
-        t9a, t9b = T.l0(8), T.w(8, 3) + 0.4
+        t9a, t9b = T.l0(8), T.w(8, 4) + 0.4
         if t < t5a:
             pts = SHAPES["r15"]
         elif t < t6a:
@@ -255,4 +255,4 @@ def music_cues(T):
 
 def music_moves(T):
     """one track: muffled in the pause; a stop before 'but the circle is bigger'; lift on the circle."""
-    return [("muffle", T.l0(3), T.l1(3)), ("cut", T.l1(7), T.l0(8)), ("lift", T.w(8, 3), T.l1(9))]
+    return [("muffle", T.l0(3), T.l1(3)), ("cut", T.l1(7), T.l0(8)), ("lift", T.w(8, 4), T.l1(9))]
