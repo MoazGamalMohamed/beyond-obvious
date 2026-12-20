@@ -222,7 +222,7 @@ def overlays(T):
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="ملايين الناس", x=0.5, y=0.13, size=110, bg=B)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.1, text="العدد نفسه!", anchor="heads", dy=-50, size=110, bg=G_)
     add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: التلسكوب العملاق", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: منظار الفضاء", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 

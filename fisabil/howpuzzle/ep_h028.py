@@ -194,7 +194,7 @@ def overlays(T):
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="البندقية", x=0.5, y=0.13, size=125, bg=W_)
     add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="جزر الطين", anchor="mud", dy=-40, size=105, bg=Y_)
     add(type="emoji", t0=T.w(3, 2), t1=T.l1(3) + 0.1, code="274c", x=0.5, y=0.13, size=130)
-    add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="جذوع الأشجار", x=0.5, y=0.13, size=105, bg=Y_)
+    add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="الجذوع كالأوتاد", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="الطبقة الصلبة", anchor="hard", dy=-50, size=95, bg=W_)
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="أكثر من مليون جذع", x=0.5, y=0.13, size=92, bg=G_)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="ألواح الخشب", x=0.5, y=0.13, size=105, bg=W_)
