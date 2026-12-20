@@ -298,12 +298,12 @@ def overlays(T):
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="الكولوسيوم", anchor="col", dy=-40, size=105, bg=W_)
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="متاهة الأنفاق", anchor="tunnels", dy=-60, size=95, bg=Y_)
     add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="المصاعد", anchor="lifts", dy=-60, size=100, bg=W_)
-    add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="صندوق خشب", anchor="lift", dy=-70, size=95, bg=Y_)
+    add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="صندوق خشب", anchor="lift", dy=-70, size=95, bg=Y_)
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="ذراع الرافعة", anchor="capstan", dy=-60, size=95, bg=W_)
     add(type="card", t0=T.w(7, 1), t1=T.l1(7) + 0.1, text="الحبل", anchor="rope", dy=-50, size=100, bg=Y_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="ثقل الموازنة", anchor="weight", dy=-60, size=95, bg=B)
     add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="باب الأرضية", anchor="door", dy=-60, size=95, bg=W_)
-    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="ألواح الخشب", anchor="planks", dy=-60, size=95, bg=Y_)
+    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="ألواح خشب", anchor="planks", dy=-60, size=95, bg=Y_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="أرينا = الرمل", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: مجموع الأعداد حتى المئة", x=0.5, y=0.14,
@@ -313,7 +313,7 @@ def overlays(T):
 
 def sfx(T):
     return [("rumble", 0.1, -12), ("clang", T.w(0, 4) - 0.3, -6), ("boom", T.w(0, 4), -6), ("whoosh", T.l0(1), -8),
-            ("rumble", T.l0(2), -12), ("pop", T.w(3, 4)), ("clang", T.w(4, 2), -8), ("pop", T.l0(5)),
+            ("rumble", T.l0(2), -12), ("pop", T.w(3, 4)), ("clang", T.w(4, 1), -8), ("pop", T.l0(5)),
             ("groan", T.w(6, 3), -10), ("thud", T.w(7, 1), -6), ("thud", T.w(8, 1), -6), ("clang", T.w(9, 4), -6),
             ("boom", T.l0(10), -4), ("pop", T.w(11, 2)), ("ding", T.w(12, 1)),
             ("ding", T.l0(13)), ("pop", T.w(13, 4), -6)]
