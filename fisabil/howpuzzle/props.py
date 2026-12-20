@@ -183,3 +183,21 @@ def arrow3d(name, p0, p1, m="yellow", r=0.18, head=0.55):
     a = K.cyl_between(name, p0, pm, r, m)
     c = K.cyl_between(name + "_h", pm, p1, r * 2.6, m, r2=0.01)
     return K.join([a, c], name)
+
+
+def submarine(name, loc=(0, 0, 0), s=1.0, rot=0.0, col="yellow"):
+    """cartoon submarine along x: hull + nose/tail caps + sail + fins + propeller; returns the root empty."""
+    root = K.empty(name, loc, rot=(0, 0, rot), scale=s)
+    K.cyl(name + "_hull", (0, 0, 0), 1.0, 6.0, col, rot=(0, math.pi / 2, 0), parent=root, verts=28)
+    for sd in (-1, 1):
+        K.sphere(name + "_cap%d" % sd, (3.0 * sd, 0, 0), 1.0, col, parent=root, scale=(1.4 if sd > 0 else 1.0, 1, 1),
+                 seg=24, rings=14)
+    K.box(name + "_sail", (0.6, 0, 1.25), (1.6, 0.55, 1.1), col, parent=root, bevel=0.2)
+    K.cyl(name + "_scope", (0.9, 0, 2.2), 0.07, 0.9, "dark", parent=root)
+    for sd in (-1, 1):
+        K.box(name + "_fin%d" % sd, (-3.6, 0.7 * sd, 0), (0.7, 0.9, 0.1), "orange", parent=root)
+    K.box(name + "_rud", (-3.6, 0, 0.6), (0.7, 0.1, 0.9), "orange", parent=root)
+    for k in range(3):
+        K.sphere(name + "_win%d" % k, (1.6 - 1.4 * k, -0.93, 0.2), 0.28, "glass", parent=root, scale=(1, 0.3, 1),
+                 seg=14, rings=8)
+    return root
