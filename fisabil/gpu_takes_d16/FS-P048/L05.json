@@ -1,13 +1,17 @@
 {
  "k": 8,
- "path": "/tmp/takes/FS-P048/L05.c2.wav",
- "score": 1,
+ "score": 2,
  "ear_bad": [],
  "sound": [
   [
    "الضَّغْط",
    "not_like_moaz",
-   "said [DD A x T I], he says [i b d AA q t] (distance 0.9)"
+   "said [DD AA g t I], he says [i b d AA q t] (distance 0.9)"
+  ],
+  [
+   "يِطْلَع",
+   "not_like_moaz",
+   "said [y A T l a E], he says [y i T l a E] (distance 1.0)"
   ]
  ],
  "pauses": [],
@@ -26,64 +30,66 @@
   "E": "واول ما تخبطها او تشكها الضغط يطلع مره واحده",
   "C": "وأول ما تخبطها أو تشكها الضغط يطلع مرة واحدة"
  },
- "phones": "w i < a ww i l m a T A x b A T h aa < a w t $ u kk a h a DD A x T I y T l a E m a rr i w a H d a",
- "ipa": "w i ʔ aʊ u l m a t o x b ɔ t a aʊ tʃ u k a h d o x t i e t l a m a r v a x d",
+ "phones": "w i < a ww l m a t a x b A T h aa < a w t u $ u kk a h aa DD AA g t I y A T l a E m a rr a w a H a d a",
+ "ipa": "w aʊ y l m a t x b ɔ tː h a aʊ t u ʃ u k e h a d ɔ t i j ø t l aː m a r n ɔ w a ħ d",
  "words": [
   [
    "وأول",
    0.0,
-   0.52
+   0.39
   ],
   [
    "ما",
-   0.52,
-   0.68
+   0.39,
+   0.51
   ],
   [
    "تخبطها",
-   0.68,
-   1.36
+   0.51,
+   1.05
   ],
   [
    "أو",
-   1.36,
-   1.56
+   1.05,
+   1.23
   ],
   [
    "تشكها،",
-   1.56,
-   2.04
+   1.23,
+   1.85
   ],
   [
    "الضغط",
-   2.07,
-   2.51
+   1.93,
+   2.37
   ],
   [
    "يطلع",
-   2.51,
-   2.87
+   2.37,
+   2.81
   ],
   [
    "مرة",
-   2.87,
-   3.13
+   2.81,
+   3.11
   ],
   [
    "واحدة.",
-   3.13,
-   3.55
+   3.11,
+   3.53
   ]
  ],
- "say": "وِأَوِّل مَا تخبطها أَو تْشُكَّهَا، الضغط يِطْلَع مَرَّة واحدة.",
- "i": 5,
+ "say": "وِأَوِّل مَا تِخْبَطْهَا أَو تْشُكَّهَا، الضَّغْط يِطْلَع مَرَّة واحدة.",
  "text": "وأول ما تخبطها أو تشكها، الضغط يطلع مرة واحدة.",
- "takes": 3,
- "sec": 140,
- "all_scores": [
-  3,
-  3,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P048_L05_line/L05.c7.wav",
+   "say": "وِأَوِّل مَا تِخْبَطْهَا أَو تْشُكَّهَا، الضَّغْط يِطْلَع مَرَّة واحدة.",
+   "pace": 0.02
+  }
+ ]
 }
