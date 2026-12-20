@@ -2,7 +2,7 @@
 
 Answer: fill 5 -> pour into 3 (5 keeps 2) -> empty 3 -> pour the 2 into 3 -> fill 5 -> top up 3 (takes 1) -> 5 keeps 4.
 Both jugs have the same width, so the water height shows the litres (0.6 m per litre): what you see is the volume.
-The water is drawn as a slightly wider blue band on the jug ("x-ray" view), never as a separate floating object.
+Cut-away jugs (back half of the wall) show the water as its own body; when a jug tilts the water surface stays\nlevel (convex hull of the inner cylinder clipped at the level that holds the litres). A falling arc shows each pour.
 """
 import math
 
@@ -55,13 +55,13 @@ def pose_of(name, pose):
     hx, hy, hz = HOME[name]
     if pose == "home":
         return (hx, hy, hz), 0.0
-    if pose == "dip":
-        return (BASIN[0], BASIN[1], -1.6), 0.0
-    if pose == "tip":
-        return (BASIN[0] - 1.2, BASIN[1] - 2.0, 1.0), 1.9
-    if pose == "over":                      # big held above-right of small, tilted toward it
+    if pose == "dip":                       # sunk in the pool, its top just under the surface
+        return (BASIN[0] + 0.3, BASIN[1] - 0.8, 0.15), 0.0
+    if pose == "tip":                       # held over the basin edge, tipped toward the pool
+        return (BASIN[0] - 2.2, BASIN[1] - 1.6, 3.9), 1.75
+    if pose == "over":                      # big held up to the right of small, spout over its mouth
         sx, sy, sz = HOME["small"]
-        return (sx + 1.6, sy, 2.4), 1.5
+        return (sx + 1.75, sy, 1.95), 1.25
     return (hx, hy, hz), 0.0
 
 
@@ -79,40 +79,122 @@ def jug_state(T, t, name):
 
 
 # ============================ world ============================
-def jug(name, cap, col):
+R_IN = R_J - 0.08          # inner radius (the water column)
+NSEG = 28
+
+
+def jug(S, name, cap, col, spout_dir):
+    """cut-away jug: back half wall + full base, spout and handle; the water is a separate hull, kept level."""
     h = cap * PER_L
     root = K.empty(name, (0, 0, 0))
-    K.cyl(name + "_body", (0, 0, h / 2), R_J, h, col, parent=root, verts=32)
-    K.cyl(name + "_rim", (0, 0, h + 0.03), R_J + 0.06, 0.06, "dark", parent=root, verts=32)
-    K.cyl(name + "_lip", (R_J * 0.9, 0, h - 0.05), 0.18, 0.25, col, parent=root, r2=0.28)
-    water = K.cyl(name + "_w", (0, 0, 0.5), R_J + 0.025, 1.0, "water", parent=root, verts=32)
-    ticks = []
-    for k in range(1, cap):
-        ticks.append(K.cyl(name + "_t%d" % k, (0, 0, k * PER_L), R_J + 0.035, 0.03, "white", parent=root, verts=32))
-    K.join(ticks, name + "_ticks") if ticks else None
-    return root, water
+    K.shell(name + "_wall", R_J, R_J, h + 0.1, 0.08, col, loc=(0, 0, 0.0), parent=root, a0=0.0, a1=math.pi,
+            cap="bottom", seg=36)
+    K.cyl(name + "_base", (0, 0, -0.04), R_J, 0.08, col, parent=root, verts=36)
+    sx = spout_dir * (R_J + 0.12)
+    K.cyl(name + "_spout", (sx, 0.05, h - 0.05), 0.14, 0.32, col, parent=root, r2=0.24,
+          rot=(0, spout_dir * 0.5, 0))
+    K.torus(name + "_handle", (-spout_dir * (R_J + 0.05), 0.25, h * 0.55), h * 0.22, 0.07, col, parent=root,
+            rot=(math.pi / 2, 0, 0), seg=20, rseg=8)
+    tip = K.empty(name + "_tip", (spout_dir * (R_J + 0.28), 0.0, h + 0.08), parent=root)
+    me = K.bpy.data.meshes.new(name + "_wmesh")
+    water = K._obj(name + "_water", me, "n2", (0, 0, 0), (0, 0, 0), None)
+    return root, water, tip
 
 
-def set_water(w, litres):
-    h = max(0.001, litres * PER_L)
-    w.scale.z = h
-    w.location.z = h / 2
-    K.hide(w, litres < 0.02)
+def _hull(obj, pts):
+    import bmesh
+    bm = bmesh.new()
+    for p in pts:
+        bm.verts.new(p)
+    if len(bm.verts) >= 4:
+        res = bmesh.ops.convex_hull(bm, input=list(bm.verts))
+        kill = list({g for g in res["geom_interior"] + res["geom_unused"] if isinstance(g, bmesh.types.BMVert)})
+        if kill:
+            bmesh.ops.delete(bm, geom=kill, context="VERTS")
+    bm.to_mesh(obj.data)
+    obj.data.update()
+    bm.free()
+
+
+def set_water(S, name, root, water, litres, cap):
+    """water hull inside the jug: the jug may be tilted, the water surface stays level and holds `litres`."""
+    if litres < 0.02:
+        K.hide(water, True)
+        return
+    K.hide(water, False)
+    K.bpy.context.view_layer.update()
+    M = root.matrix_world
+    H = cap * PER_L
+    # back half only (angles 0..pi, the chord closes it): the cut-away shows the water in section, like the pool
+    arc = [(R_IN * math.cos(math.pi * i / NSEG), max(0.0, R_IN * math.sin(math.pi * i / NSEG))) for i in range(NSEG + 1)]
+    bot = [M @ K.Vector((x, y, 0.02)) for x, y in arc]
+    top = [M @ K.Vector((x, y, H)) for x, y in arc]
+    # level that holds the volume: quantile of world heights of points spread evenly through the inner cylinder
+    import numpy as np
+    key = (name, cap)
+    if key not in S.samples:
+        g = np.linspace(-R_IN, R_IN, 13)
+        xs, ys = np.meshgrid(g, g)
+        m = (xs ** 2 + ys ** 2 <= R_IN ** 2) & (ys >= 0)
+        xy = np.stack([xs[m], ys[m]], 1)
+        zz = np.linspace(0.02, H, 48)
+        S.samples[key] = np.array([(x, y, z, 1.0) for z in zz for x, y in xy])
+    A = np.array(M)
+    wz = S.samples[key] @ A[2]
+    wz.sort()
+    frac = min(1.0, litres / cap)
+    level = wz[max(0, min(len(wz) - 1, int(round(frac * len(wz))) - 1))]
+    pts = []
+    def cut(p, q):
+        if (p.z - level) * (q.z - level) < 0:
+            f = (level - p.z) / (q.z - p.z)
+            pts.append(p + (q - p) * f)
+    n = len(bot)
+    for ring in (bot, top):
+        for i in range(n):
+            if ring[i].z <= level:
+                pts.append(ring[i].copy())
+            cut(ring[i], ring[(i + 1) % n])
+    for i in range(n):
+        cut(bot[i], top[i])
+    try:
+        _hull(water, pts)
+    except Exception:          # degenerate (flat) hull at a near-empty jug
+        K.hide(water, True)
 
 
 def world(S, ticks=False):
+    S.samples = {}
     K.box("floor", (0, 0, -0.5), (60, 60, 1), "stone")
-    K.cyl("basin", (BASIN[0], BASIN[1], 0.0), 2.6, 2.4, "stone_d", verts=40)
-    S.pool = K.cyl("pool", (BASIN[0], BASIN[1], 1.21), 2.35, 0.02, "water", verts=40)
-    S.big, S.bw = jug("big", 5, "purple")
-    S.small, S.sw = jug("small", 3, "orange")
-    for nm in ("big", "small"):
-        tk = [o for o in K.bpy.data.objects if o.name.startswith(nm + "_ticks")]
-        for o in tk:
-            K.hide(o, not ticks)
-    S.stream = K.cyl("stream", (0, 0, 0), 0.09, 1.0, "water", verts=10)
-    K.hide(S.stream)
+    K.shell("basin", 2.7, 2.7, 3.6, 0.2, "stone_d", loc=(BASIN[0], BASIN[1], 0.0), a0=0.0, a1=math.pi, cap="bottom",
+            seg=40)
+    K.cyl("basin_floor", (BASIN[0], BASIN[1], 0.02), 2.7, 0.04, "stone_d", verts=40)
+    S.pool = K.shell("pool", 2.5, 2.5, 3.3, 2.5, "blue", loc=(BASIN[0], BASIN[1], 0.04), a0=0.0, a1=math.pi,
+                     cap="top", seg=40)
+    S.big, S.bw, S.btip = jug(S, "big", 5, "purple", -1)
+    S.small, S.sw, S.stip = jug(S, "small", 3, "orange", +1)
+    S.stream = [K.cyl("stream%d" % k, (0, 0, 0), 0.075, 1.0, "n2", verts=10) for k in range(7)]
+    for o in S.stream:
+        K.hide(o)
     S.anchors.update(big=S.big, small=S.small, top=(0, 0, 4.8))
+
+
+def _stream(S, a, b):
+    """a falling arc of water from spout a to point b (parabola, a few cylinders)."""
+    n = len(S.stream)
+    pts = []
+    for k in range(n + 1):
+        f = k / n
+        x = a.x + (b.x - a.x) * f
+        y = a.y + (b.y - a.y) * f
+        z = a.z + (b.z - a.z) * f * f + 0.25 * f * (1 - f)
+        pts.append(K.Vector((x, y, z)))
+    for o, p, q in zip(S.stream, pts, pts[1:]):
+        d = q - p
+        K.hide(o, False)
+        o.location = (p + q) / 2
+        o.scale = (1, 1, max(0.02, d.length))
+        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
 
 
 def place(S, T, t):
@@ -121,32 +203,26 @@ def place(S, T, t):
         root.location = loc
         root.rotation_euler = (0, -tilt if nm == "big" else tilt, 0)
     b, s, active = volumes(T, t)
-    set_water(S.bw, b)
-    set_water(S.sw, s)
-    # a stream while the big jug pours into the small one (or the small one into the basin)
+    set_water(S, "big", S.big, S.bw, b, 5)
+    set_water(S, "small", S.small, S.sw, s, 3)
     pouring = None
-    _, moves = plan(T)
     vol, _ = plan(T)
     for (t0, b0, s0), (t1, b1, s1) in zip(vol, vol[1:]):
         if t0 <= t < t1 and (b0 != b1 or s0 != s1) and not (b1 > b0 and s1 == s0):
             pouring = "small_out" if (s1 < s0 and b1 == b0) else "big_to_small"
     if pouring:
-        K.hide(S.stream, False)
+        K.bpy.context.view_layer.update()
         if pouring == "big_to_small":
-            a = (HOME["small"][0] + 0.5, 0, 2.3)
-            z1 = s * PER_L + 0.05
-            bpt = (HOME["small"][0] + 0.15, 0, z1)
+            a = S.btip.matrix_world.translation.copy()
+            sm = S.small.location
+            bpt = K.Vector((sm.x, sm.y, sm.z + max(0.05, s * PER_L)))
         else:
-            a = (BASIN[0] - 0.4, BASIN[1] - 1.4, 1.4)
-            bpt = (BASIN[0] - 0.2, BASIN[1] - 0.6, 1.25)
-        mid = tuple((a[i] + bpt[i]) / 2 for i in range(3))
-        d = [bpt[i] - a[i] for i in range(3)]
-        ln = math.sqrt(sum(x * x for x in d))
-        S.stream.location = mid
-        S.stream.scale = (1, 1, ln)
-        S.stream.rotation_euler = K.Vector(d).to_track_quat("Z", "Y").to_euler()
+            a = S.stip.matrix_world.translation.copy()
+            bpt = K.Vector((a.x + 0.7, BASIN[1] - 0.3, 3.36))
+        _stream(S, a, bpt)
     else:
-        K.hide(S.stream, True)
+        for o in S.stream:
+            K.hide(o, True)
 
 
 # ============================ shots ============================
@@ -160,59 +236,70 @@ def shots(T):
         world(S, ticks=False)
 
     def a0(S, u, lt, t):
-        K.cam_path(u, P((0, 1.5, 1.5), 15, -25, 22), P((0, 1.0, 1.5), 11, -8, 14))
+        K.cam_path(u, P((0, 2.0, 1.9), 17, -22, 14), P((0, 1.5, 1.8), 14, -8, 10))
         place(S, T, t)
     add(0.0, b, a0, "hook", ROOM)
 
     def a1(S, u, lt, t):
-        K.cam_path(u, P((0, 0, 1.5), 9, 0, 8), P((0, 0, 1.5), 8, 8, 8))
+        K.cam_path(u, P((0, 0, 1.6), 12.5, -6, 6), P((0, 0, 1.6), 12, 6, 6))
         place(S, T, t)
     add(T.l0(1), b, a1, "jugs", ROOM)
 
     def a3(S, u, lt, t):
-        K.cam_path(u, P((0, 0, 1.6), 9, -10, 10), P((0, 0, 1.6), 10, 10, 12))
+        K.cam_path(u, P((0, 0.5, 1.7), 12.5, -10, 8), P((0, 0.5, 1.7), 13, 8, 10))
         place(S, T, t)
     add(T.l0(3), b, a3, "goal", ROOM)
 
     def a4(S, u, lt, t):
-        K.cam_orbit((0, 1.5, 1.5), 13 - 2 * u, -40 + 30 * u, 18)
+        K.cam_orbit((0, 1.5, 1.8), 16 - 2 * u, -25 + 20 * u, 14)
         place(S, T, t)
     add(T.l0(4), b, a4, "pause", DARK)
 
     def a5(S, u, lt, t):
         if t < T.l0(6):
-            K.cam_path(K.seg(t, T.l0(5), T.l0(6)), P((0.8, 2.5, 1.0), 11, -20, 22), P((0.8, 2.0, 1.2), 10, -10, 16))
-        elif t < T.l0(8):
-            K.cam_path(K.seg(t, T.l0(6), T.l0(8)), P((-0.5, 0, 1.8), 11, -5, 8), P((-0.5, 0, 1.6), 10.5, 5, 8))
+            K.cam_path(K.seg(t, T.l0(5), T.l0(6)), P((0.6, 2.2, 2.2), 15, -16, 14), P((0.6, 2.0, 2.2), 14, -8, 10))
+        elif t < T.l0(7):
+            K.cam_path(K.seg(t, T.l0(6), T.l0(7)), P((-0.6, 0, 1.9), 11.5, -8, 6), P((-0.6, 0, 1.8), 11, 0, 6))
+        elif t < T.l0(8):                    # line 7: both jugs, the big one keeps 2 litres
+            K.cam_path(K.seg(t, T.l0(7), T.l0(7) + 0.8), P((-0.6, 0, 1.8), 11, 0, 6), P((0, 0, 1.6), 13.5, -4, 8))
         elif t < T.l0(9):
-            K.cam_path(K.seg(t, T.l0(8), T.l0(9)), P((-0.3, 1.5, 1.4), 13, -25, 16), P((-0.3, 1.0, 1.5), 12, -5, 10))
+            K.cam_path(K.seg(t, T.l0(8), T.l0(9)), P((-0.6, 1.8, 2.4), 16, -16, 12), P((-0.6, 1.5, 2.2), 15, -6, 10))
         elif t < T.l0(10):
-            K.cam_path(K.seg(t, T.l0(9), T.l0(10)), P((0.8, 2.5, 1.0), 11, 20, 20), P((0.8, 2.0, 1.2), 10, 10, 14))
+            K.cam_path(K.seg(t, T.l0(9), T.l0(10)), P((0.6, 2.2, 2.2), 15, 14, 14), P((0.6, 2.0, 2.2), 14, 6, 10))
         else:
-            K.cam_path(K.seg(t, T.l0(10), T.l1(11)), P((-0.4, 0, 1.8), 11, -5, 8), P((0.2, 0, 1.6), 10.5, 10, 8))
+            K.cam_path(K.seg(t, T.l0(10), T.l1(11)), P((-0.6, 0, 1.9), 11.5, -8, 6), P((0.0, 0, 1.8), 12, 8, 6))
         place(S, T, t)
     add(T.l0(5), b, a5, "solve", ROOM)
 
     def a12(S, u, lt, t):
-        K.cam_path(u, P((1.7, 0, 1.6), 6, -15, 8), P((1.7, 0, 1.6), 5, 5, 6))
+        K.cam_path(u, P((1.7, 0, 1.5), 7.5, -14, 8), P((1.7, 0, 1.5), 6.8, 4, 6))
         place(S, T, t)
     add(T.l0(12), b, a12, "four", ROOM)
 
     def a13(S, u, lt, t):
-        K.cam_path(u, P((0, 0, 1.6), 9, 0, 8), P((0, 0, 1.6), 10, 0, 10))
+        K.cam_path(u, P((0, 0, 1.6), 12, -4, 8), P((0, 0, 1.6), 12.5, 4, 10))
         place(S, T, t)
     add(T.l0(13), bt, a13, "secret", DARK)
 
     # 14 tomorrow: the High Dam, a hill of rock across the Nile
     def b14(S):
         K.box("land", (0, 0, -0.5), (400, 400, 1), "sand")
-        K.box("river_dn", (0, -40, -0.45), (10, 70, 1.0), "water")
-        K.box("lake", (0, 60, -0.3), (120, 100, 1.0), "water")
-        S.dam = K.sphere("dam", (0, 6, 0), 1, "clay", scale=(30, 5, 4.5), seg=32, rings=12)
-        S.anchors["dam"] = (0, 6, 6)
+        for sd in (-1, 1):                                       # the valley sides
+            K.box("bank%d" % sd, (sd * 60, 20, 4.0), (80, 200, 8.0), "sand_d")
+        K.box("river_dn", (0, -45, 0.05), (9, 90, 0.2), "water")
+        S.lake = K.box("lake", (0, 60, 0.5), (40, 96, 1.0), "water")
+        sec = [(-15, 0), (15, 0), (1.5, 9), (-1.5, 9)]          # rock-fill dam cross-section, base wide, crest narrow
+        S.dam = K.poly_prism("dam", sec, 40.0, "rockbed", loc=(0, 10, 0), rot=(0, 0, math.pi / 2))
+        S.core = K.poly_prism("core", [(-3, 0.02), (3, 0.02), (0.6, 8.8), (-0.6, 8.8)], 40.2, "clay",
+                              loc=(0, 10, 0), rot=(0, 0, math.pi / 2))
+        S.anchors["dam"] = (0, 10, 10)
     def a14(S, u, lt, t):
-        K.cam_path(u, P((0, 0, 2), 60, -30, 22), P((0, 4, 2), 48, -10, 18))
-        S.dam.scale.z = max(0.02, K.ease(K.seg(t, T.w(14, 5), T.w(14, 7))))
+        g = max(0.02, K.ease(K.seg(t, T.w(14, 5), T.w(14, 7))))
+        S.dam.scale.z = g
+        S.core.scale.z = g
+        S.lake.scale.z = max(0.1, 7.5 * g)
+        S.lake.location.z = 0.5 * S.lake.scale.z
+        K.cam_look((-34 + 8 * u, -52, 24 - 3 * u), (0, 8, 2), 28)
     add(T.w(14, 4), b14, a14, "teaser", {"bg": "desert", "sun": (0.5, -0.6, 0.5)})
     return L
 
@@ -238,12 +325,10 @@ def overlays(T):
         t1 = steps[k + 1][0] if k + 1 < len(steps) else T.l1(12) + 0.1
         add(type="card", t0=t0, t1=t1, text=bv, x=0.68, y=0.14, size=130, bg=(205, 170, 255) if bv != "4" else G)
         add(type="card", t0=t0, t1=t1, text=sv, x=0.32, y=0.14, size=130, bg=(255, 190, 120))
-    add(type="emoji", t0=T.w(11, 8), t1=T.l1(11) + 0.1, code="1f4a7", x=0.5, y=0.26, size=120)
     add(type="emoji", t0=T.w(12, 3), t1=T.l1(12) + 0.1, code="2705", x=0.85, y=0.24, size=130)
     add(type="card", t0=T.w(13, 0), t1=T.l1(13) + 0.1, text="السر", x=0.5, y=0.13, size=125, bg=Y)
     add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.1, text="ما يبقى", x=0.5, y=0.24, size=110, bg=W_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: السد العالي", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
