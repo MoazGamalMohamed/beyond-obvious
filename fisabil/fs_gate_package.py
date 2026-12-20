@@ -9,6 +9,11 @@ while os.path.exists(f"{SRC}/L{n:02d}.json"):
         letters_bad=j["ear_bad"],sound_flags=j["sound"],pauses=j.get("pauses",[]),not_read_by_moaz=j.get("unref",[])))
     unref+=j.get("unref",[])
     mix+=[a,np.zeros(int((0.45 if j["text"].rstrip().endswith(("؟",".","!")) else 0.3)*sr),np.float32)]; n+=1
+# moaz Dec 20 07:05Z (P017 test): a line the gate FAILED must never reach a video.
+# Refuse to package unless every failed line carries moaz's own ear OK (take JSON "ear_ok").
+bad=[l["i"] for l in lines if not l["passed"] and not json.load(open(f"{SRC}/L{l['i']:02d}.json")).get("ear_ok")]
+if bad and not os.environ.get("FS_PACKAGE_FORCE_MOAZ_OK"):
+    sys.exit(f"REFUSED {CODE}: gate-failed lines {bad} (re-voice them, or record moaz's ear OK in the take JSON)")
 json.dump(words,open(f"{OUT}/{CODE}_words.json","w"),ensure_ascii=False)
 json.dump(lines,open(f"{OUT}/{CODE}_lines.json","w"),ensure_ascii=False,indent=1)
 y=np.concatenate(mix); y=y/np.abs(y).max()*0.89; sf.write(f"{OUT}/narration.wav",y,sr)
