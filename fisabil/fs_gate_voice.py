@@ -161,7 +161,13 @@ for i in idx:
         if _jd:
             import shutil; shutil.copy(f"{_jd}/L{i:02d}.wav",p); wv=word_times(p,btext)
         else:
-          _t0=time.time(); (TTS_E if who=="E" else tts).synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False); _ts=time.time()-_t0
+          _t0=time.time()
+          _rw=os.environ.get("FS_REF_WAV")   # moaz Dec 20: clone the timbre of this episode's own approved lines (A14 L4 drift)
+          if _rw and who==os.environ.get("FS_REF_WHO","P"):
+              (TTS_E if who=="E" else tts).synthesize(say,ref_audio=_rw,ref_text=os.environ["FS_REF_TEXT"],output=raw,params=PRM,normalize=False)
+          else:
+              (TTS_E if who=="E" else tts).synthesize(say,speaker=spk,output=raw,params=PRM,normalize=False)
+          _ts=time.time()-_t0
         # pauses first: close in-phrase gaps, then every check runs on the audio that ships
         if _jd: pass
         else:

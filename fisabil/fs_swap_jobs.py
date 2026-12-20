@@ -59,6 +59,9 @@ for j in jobs:
     env = dict(os.environ, FS_SWAP_REUSE="1" if key in seen else "0", FS_SWAP_LINE_WORDS=",".join(
         w for x in jobs if (x["base"], int(x["line"])) == key and not x.get("donor") for w in x["words"].split(",")))
     seen.add(key)
+    if j.get("ref"):                      # {"wav": repo-relative path, "text": spoken text, "who": "P"|"E"}
+        env["FS_REF_WAV"] = os.path.abspath(j["ref"]["wav"]); env["FS_REF_TEXT"] = j["ref"]["text"]
+        env["FS_REF_WHO"] = j["ref"].get("who", "P")
     if j.get("f0"):
         env["FS_F0_TARGET"] = str(j["f0"])
     if j.get("min_clean"):

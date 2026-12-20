@@ -2,15 +2,17 @@
  "shards": 1,
  "jobs": [
   {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017",
-   "line": 8,
+   "code": "FS-A14",
+   "base": "gpu_takes_d16/FS-A14",
+   "line": 4,
    "words": "*",
    "k": 40,
-   "min_clean": 8,
+   "min_clean": 6,
    "tries": 24,
    "strict_pace": false,
-   "why": "moaz Dec 19: الأسانسير close to ص; word swap failed the join check (1 clean donor of 24) -> whole line"
+   "ref": {"wav": "refs_ep/A14_P_L1L2.wav", "who": "P",
+           "text": "آه، عَالِم رُوسِي كَان بِيْصَلَّح جهاز وِمَاخَدْش بَالُه. الشُّعَاع عدى مِن راسه، وِشَاف نُور أَءْوَى مِن أَلْف شَمْس."},
+   "why": "moaz Dec 20 00:04Z: none of 3 L4 takes is Mohammed -> voice L4 cloned from this episode's own L1+L2 (the voice he accepts)"
   }
  ]
 }
