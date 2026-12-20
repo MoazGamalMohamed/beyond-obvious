@@ -26,7 +26,7 @@ const [, , EP, OUT, ...rest] = process.argv;
     const dir = rest[0]; fs.mkdirSync(dir, { recursive: true });
     for (const t of rest.slice(1)) {
       await p.evaluate(tt => window.renderFrame(tt), +t);
-      await p.screenshot({ path: path.join(dir, `t${(+t).toFixed(2)}.jpg`), type: 'jpeg', quality: 90 });
+      await p.screenshot({ path: path.join(dir, `t${(+t).toFixed(2)}.jpg`), type: 'jpeg', quality: 90, timeout: 180000 });
     }
   } else {
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
@@ -34,7 +34,7 @@ const [, , EP, OUT, ...rest] = process.argv;
     const n = Math.round(dur * fps), t0 = Date.now();
     for (let i = 0; i < n; i++) {
       await p.evaluate(tt => window.renderFrame(tt), i / fps);
-      const buf = await p.screenshot({ type: 'jpeg', quality: 93 });
+      const buf = await p.screenshot({ type: 'jpeg', quality: 93, timeout: 180000 });
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
       if (i % 60 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     }
