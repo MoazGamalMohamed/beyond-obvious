@@ -361,3 +361,28 @@ def fridge(name, loc=(0, 0, 0), s=1.0, open_u=0.0, parent=None):
     K.box(name + "_lowh", (-0.6, -0.8, 0.85), (0.5, 0.08, 0.08), "grey", parent=g)
     door.rotation_euler = (0, 0, -1.9 * open_u)
     return g, door
+
+
+def palm_island(name, s=1.0, grow=1.0, fronds=16, crescent=True, loc=(0, 0, 0)):
+    """Palm-shaped sand island seen from above (trunk along +y, fronds fanning out, crescent breakwater around).
+    grow 0..1 raises the sand from below the water (z offset)."""
+    g = K.empty(name, loc, scale=s)
+    zt = -0.5 * (1 - grow)
+    parts = [K.box(name + "_trunk", (0, -3.5, zt), (1.6, 9.0, 0.4), "sand", parent=g)]
+    parts.append(K.cyl(name + "_crown", (0, 1.0, zt), 1.6, 0.4, "sand", parent=g, verts=28))
+    out = []
+    for k in range(fronds):
+        a = math.pi * (k + 0.5) / fronds - math.pi / 2       # -90..90 deg around +y
+        L = 7.5 - 2.2 * abs(a) / (math.pi / 2)
+        cx, cy = math.sin(a) * (1.6 + L / 2), 1.0 + math.cos(a) * (1.6 + L / 2)
+        out.append(K.box("%s_f%d" % (name, k), (cx, cy, zt), (0.45, L, 0.4), "sand", rot=(0, 0, -a), parent=g))
+    K.join(parts + out, name + "_sand")
+    if crescent:
+        cr = []
+        for k in range(36):
+            a = -math.pi * 0.62 + 1.24 * math.pi * k / 35
+            r = 11.5
+            cr.append(K.box("%s_c%d" % (name, k), (math.sin(a) * r, 1.5 + math.cos(a) * r, -0.5 * (1 - grow)),
+                            (0.6, 2.1, 0.5), "rock", rot=(0, 0, -a), parent=g))
+        K.join(cr, name + "_crescent")
+    return g
