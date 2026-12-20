@@ -242,7 +242,7 @@ def overlays(T):
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="الغرفة الأولى", anchor="r1", dy=-50, size=95, bg=G_)
     add(type="card", t0=T.w(11, 3), t1=T.w(11, 8), text="حافلة لا نهاية لركابها", anchor="bus", dy=-40, size=88,
         bg=Y_)
-    add(type="card", t0=T.w(11, 8), t1=T.l1(11) + 0.1, text="ضعف رقم غرفته", x=0.5, y=0.12, size=100,
+    add(type="card", t0=T.w(11, 8), t1=T.l1(11) + 0.1, text="الأولى إلى الثانية", x=0.5, y=0.12, size=100,
         bg=Y_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="1 ، 3 ، 5 ، 7 ...", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(12, 2) + 0.4, t1=T.l1(12) + 0.1, text="الغرف الفردية", x=0.5, y=0.21, size=95, bg=W_)

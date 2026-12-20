@@ -114,7 +114,7 @@ def overlays(T):
     Y_, W_, G_, R_, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l0(1), text="أسبوع عمل", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="سبيكة ذهب", anchor="bar", dy=-80, size=105, bg=Y_)
-    add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="جزءا من سبعة أجزاء", x=0.5, y=0.12, size=105, bg=W_)
+    add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="جزءا من سبعة أقسام", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(4) + 0.1, text="قطعتين فقط", x=0.5, y=0.12, size=110, bg=R_)
     add(type="emoji", t0=T.l0(5), t1=T.l1(5) + 0.1, code="23f8", x=0.5, y=0.13, size=150)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)

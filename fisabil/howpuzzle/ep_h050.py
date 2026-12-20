@@ -291,7 +291,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="card", t0=T.w(0, 3), t1=T.l1(0) + 0.1, text="تحت الصفر بأربعين", anchor="therm", dy=-40, size=92,
+    add(type="card", t0=T.w(0, 4), t1=T.l1(0) + 0.1, text="تحت الصفر بأربعين", anchor="therm", dy=-40, size=92,
         bg=B)
     add(type="card", t0=T.w(1, 4), t1=T.l1(1) + 0.1, text="بأمان", anchor="inside", dy=-60, size=115, bg=G_)
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="الإيجلو", x=0.5, y=0.13, size=125, bg=Y_)
@@ -315,7 +315,7 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("whoosh", 0.1, -10), ("pop", T.w(0, 3)), ("whoosh", T.w(1, 1), -8), ("ding", T.w(1, 4)),
+    return [("whoosh", 0.1, -10), ("pop", T.w(0, 4)), ("whoosh", T.w(1, 1), -8), ("ding", T.w(1, 4)),
             ("stamp", T.w(2, 3)), ("pop", T.l0(3)), ("pop", T.w(4, 3)), ("thud", T.w(5, 3), -6),
             ("pop", T.w(6, 1)), ("pop", T.w(7, 4)), ("thud", T.w(9, 4), -4), ("ding", T.w(9, 4)),
             ("stamp", T.w(10, 4)), ("pop", T.w(11, 2)), ("whoosh", T.w(12, 2), -8), ("whoosh", T.w(13, 2), -8),

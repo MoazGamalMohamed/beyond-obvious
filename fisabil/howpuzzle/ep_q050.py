@@ -172,7 +172,7 @@ def shots(T):
     def a0(S, u, lt, t):
         place_walker(S, t)
         for k, b in enumerate(S.br):
-            g = K.back_out(K.seg(t, T.w(1, 1) + 0.15 * k, T.w(1, 1) + 0.15 * k + 0.4))
+            g = K.back_out(K.seg(t, T.w(1, 3) + 0.15 * k, T.w(1, 3) + 0.15 * k + 0.4))
             b.scale = (1.0, 1.0, 1.0 + 1.2 * math.sin(math.pi * min(1.0, g)) * (t < T.l1(1)))
         K.cam_orbit((2.8, 0, 0), 28.0, 90 - 10 * u, 62, 28)
     add(0.0, b0, a0, "map", MAPL)
@@ -251,8 +251,8 @@ def shots(T):
         p = pa.lerp(pm, g * 2) if g < 0.5 else pm.lerp(pb, (g - 0.5) * 2)
         S.dot.location = p if t >= T.w(7, 1) else p_in
         K.hide(S.dot, t >= T.l0(8))
-        K.hide(S.hl[1], not (T.w(7, 3) <= t < T.l1(8)))
-        K.hide(S.hl[4], not (T.w(7, 5) <= t < T.l1(8)))
+        K.hide(S.hl[1], not (T.w(7, 4) <= t < T.l1(8)))
+        K.hide(S.hl[4], not (T.w(7, 6) <= t < T.l1(8)))
         K.hide(S.hl[0], not (T.w(8, 4) <= t < T.l1(8)))
         K.hide(S.hl[2], not (T.w(8, 4) <= t < T.l1(8)))
         K.hide(S.flag_s, not (T.w(9, 1) <= t < T.l0(10)))
@@ -344,7 +344,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l1(0) + 0.1, text="كونيجسبرج", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(0, 4), t1=T.l1(0) + 0.1, text="جزيرتان", anchor="island", dy=-50, size=105, bg=G_)
-    add(type="card", t0=T.w(1, 0), t1=T.l1(1) + 0.1, text="سبعة جسور", x=0.5, y=0.2, size=110, bg=W_)
+    add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="سبعة جسور", x=0.5, y=0.2, size=110, bg=W_)
     add(type="text", t0=T.l0(2), t1=T.l1(2) + 0.1, text="دون أن تكرر جسرا؟", x=0.5, y=0.12, size=100, fill=Y_)
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
@@ -354,8 +354,8 @@ def overlays(T):
     add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="اليابسة نقاط", x=0.5, y=0.11, size=95,
         bg=(255, 170, 90))
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="والجسور خطوط", x=0.5, y=0.19, size=95, bg=W_)
-    add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="تدخل بجسر", x=0.5, y=0.11, size=100, bg=Y_)
-    add(type="card", t0=T.w(7, 5), t1=T.l1(7) + 0.1, text="وتخرج بجسر", x=0.5, y=0.19, size=100, bg=Y_)
+    add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="تدخل بجسر", x=0.5, y=0.11, size=100, bg=Y_)
+    add(type="card", t0=T.w(7, 6), t1=T.l1(7) + 0.1, text="وتخرج بجسر", x=0.5, y=0.19, size=100, bg=Y_)
     add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="أزواجا", anchor="node", dy=-50, size=115, bg=G_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="البداية", anchor="d_north", dy=-60, size=95, bg=G_)
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="النهاية", anchor="d_east", dy=-80, size=95, bg=R)
@@ -374,7 +374,7 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("tick", 0.1), ("pop", T.w(0, 4)), ("pop", T.w(1, 1)), ("whoosh", T.w(2, 3), -8), ("sting", T.l0(3)),
+    return [("tick", 0.1), ("pop", T.w(0, 4)), ("pop", T.w(1, 3)), ("whoosh", T.w(2, 3), -8), ("sting", T.l0(3)),
             ("groan", T.l1(4) - 0.3, -8), ("stamp", T.w(5, 3)), ("pop", T.w(6, 1)), ("pop", T.w(6, 3)),
             ("whoosh", T.w(7, 1), -8), ("ding", T.w(8, 4)), ("pop", T.w(9, 1)), ("pop", T.w(9, 3)),
             ("pop", T.w(10, 2)), ("ding", T.w(10, 5)), ("stamp", T.w(11, 2)), ("riser", T.l0(12), -10),

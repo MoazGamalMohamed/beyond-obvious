@@ -185,7 +185,7 @@ def overlays(T):
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="200 كيلومتر في الساعة", x=0.5, y=0.13, size=88, bg=W_)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="قاتلة", x=0.5, y=0.13, size=125, bg=R)
     add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="عشرات المرات", x=0.5, y=0.13, size=105, bg=Y_)
-    add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="قوة الهواء", anchor="canopy", dy=-80, size=95, bg=B)
+    add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="قوة الهواء", anchor="canopy", dy=-80, size=95, bg=B)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="بسرعة الدراجة", x=0.5, y=0.13, size=105, bg=G_)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="فتحة", anchor="vent", dy=-60, size=110, bg=W_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="لا تتأرجح", x=0.5, y=0.13, size=110, bg=G_)
