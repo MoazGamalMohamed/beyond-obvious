@@ -350,7 +350,7 @@ def overlays(T):
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="سنين طويلة", x=0.5, y=0.12, size=100, bg=W_)
     add(type="emoji", t0=T.l1(4) - 0.3, t1=T.l1(4) + 0.1, code="274c", x=0.5, y=0.22, size=120)
-    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="عالم شهير", anchor="euler", dy=-50, size=115, bg=Y_)
+    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="عالم الرياضيات", anchor="euler", dy=-50, size=115, bg=Y_)
     add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="اليابسة نقاط", x=0.5, y=0.11, size=95,
         bg=(255, 170, 90))
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="والجسور خطوط", x=0.5, y=0.19, size=95, bg=W_)
