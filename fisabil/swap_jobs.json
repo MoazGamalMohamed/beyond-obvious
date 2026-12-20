@@ -2,70 +2,35 @@
  "shards": 3,
  "jobs": [
   {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017w1",
-   "line": 7,
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16",
+   "line": 2,
    "words": "*",
-   "k": 20,
-   "min_clean": 3,
-   "strict_pace": true,
-   "keep_top": 3,
-   "why": "P017 L7: «سخن» light س, «إيدك» short a"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017w1",
-   "line": 10,
-   "words": "*",
-   "k": 20,
-   "min_clean": 3,
-   "strict_pace": true,
-   "keep_top": 3,
-   "why": "P017 L10: «تنقذ» Egyptian tinʔiz"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017w2",
-   "line": 7,
-   "words": "*",
-   "k": 20,
-   "min_clean": 3,
-   "strict_pace": true,
-   "keep_top": 3,
-   "why": "P017 L7: «سخن» light س, «إيدك» short a"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017w2",
-   "line": 10,
-   "words": "*",
-   "k": 20,
-   "min_clean": 3,
-   "strict_pace": true,
-   "keep_top": 3,
-   "why": "P017 L10: «تنقذ» Egyptian tinʔiz"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017w3",
-   "line": 9,
-   "words": "*",
-   "k": 20,
-   "min_clean": 3,
-   "strict_pace": true,
-   "keep_top": 3,
-   "why": "P017 L9: «تاني» taani"
-  },
-  {
-   "code": "FS-P017",
-   "base": "gpu_takes_d16/FS-P017w3",
-   "line": 8,
-   "words": "*",
-   "k": 30,
+   "k": 24,
    "min_clean": 2,
    "strict_pace": true,
-   "keep_top": 3,
-   "why": "P017 L8: both ص in «الأسانسير»"
+   "keep_top": 2,
+   "why": "Dec 20 sweep: «حبّاية» shadda ب (retry)"
+  },
+  {
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018",
+   "line": 1,
+   "words": "*",
+   "k": 24,
+   "min_clean": 2,
+   "strict_pace": true,
+   "why": "Dec 20 sweep: «السلّم» shadda ل (relaunch, run cancelled)"
+  },
+  {
+   "code": "FS-P018",
+   "base": "gpu_takes_d16/FS-P018b",
+   "line": 7,
+   "words": "*",
+   "k": 24,
+   "min_clean": 2,
+   "strict_pace": true,
+   "why": "Dec 20 sweep: «وغطّي» shadda ط (relaunch)"
   }
  ]
 }
