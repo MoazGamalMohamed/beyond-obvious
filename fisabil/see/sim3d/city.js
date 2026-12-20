@@ -92,7 +92,7 @@ function tree(x, z, s, R, born = 0) {
     }
   }
   scene.add = sceneAdd;
-  trees.push({ g: grp, h0: 6.6 * s, born, w: 0.85 + R() * 0.15 });
+  trees.push({ g: grp, h0: 6.6 * s, s, born, w: 0.85 + R() * 0.15 });
 }
 
 function lamp(x, z) {
@@ -259,6 +259,8 @@ window.draw = function (st) {
   // st = {t, d (days of growth), shot, k (0..1 inside the shot), fall (0..1 petals)}
   const { t, d, fall } = st;
   snow.visible = false;
+  camAt(st.shot, st.k, t);
+  const cp0 = camera.position;
   for (const tr of trees) {
     if (d < tr.born) { tr.g.visible = false; continue; }
     tr.g.visible = true;
@@ -267,6 +269,8 @@ window.draw = function (st) {
     const sc = H / tr.h0;
     tr.g.scale.set(sc * (0.85 + 0.15 * Math.sin(tr.w * 9)), sc, sc);
     tr.g.rotation.y = 0.04 * Math.sin(t * 0.8 + tr.w * 20);
+    const dx = cp0.x - tr.g.position.x, dz = cp0.z - tr.g.position.z;     // never let the camera sit inside a tree
+    if (Math.hypot(dx, dz) < 0.5 * tr.s * sc + 1.2 && cp0.y < H + 3) tr.g.visible = false;
   }
   for (const v of vines) {
     const vh = Math.min(v.h + 0.4, Math.max(0, (d - 1) * 0.9));
@@ -281,7 +285,6 @@ window.draw = function (st) {
     p.g.position.set(x, Math.abs(Math.sin(t * 6 + p.ph)) * 0.08, p.z);
     p.g.rotation.y = p.v > 0 ? Math.PI / 2 : -Math.PI / 2;
   });
-  camAt(st.shot, st.k, t);
   const pos = flakes.pts.geometry.attributes.position.array, cp = camera.position;
   const n = Math.floor(flakes.N * fall), S = flakes.seed, box = 60;
   for (let i = 0; i < flakes.N; i++) {

@@ -13,12 +13,12 @@ const SHOT = {
   STREET: { p: [-70, 1.7, 7.5], p2: [-58, 1.7, 7.0], look: [30, 4, -2], fov: 55 },
   ROAD: { p: [36, 15, 6], p2: [24, 13, 5], look: [-6, 1, -2], fov: 50 },
   FACADE: { p: [-36, 38, 26], p2: [-22, 34, 20], look: [0, 10, -32], fov: 52 },
-  UP: { p: [-6, 1.8, 3], p2: [6, 1.8, 3], look: [4, 70, -40], fov: 72 },
+  UP: { p: [-6, 1.8, 30], p2: [4, 1.8, 28], look: [0, 60, -10], fov: 75 },
   AER_MID: { p: [120, 150, 190], p2: [95, 140, 165], look: [0, 30, -60], fov: 50 },
 };
 // stage: [t0, t1, shot, d0, d1, caption, anchor fact]
 const ST = [
-  [4.3, 8.0, 'WIDE', 0, 0, '', 'في الحقيقة: فيه بامبو بيطول ٩١ سم في يوم واحد!'],
+  [4.3, 8.0, 'WIDE', 0, 0, 'النهارده: شجر عادي طوله ٦ أمتار', 'في الحقيقة: فيه بامبو بيطول ٩١ سم في يوم واحد!'],
   [8.0, 11.5, 'STREET', 0, 3, 'الشجر بقى أطول من أعمدة النور.', 'عمود النور ٨ م'],
   [11.5, 15.0, 'ROAD', 3, 7, 'الجذور كسرت الأسفلت… والشجر طلع في نص الشارع.', ''],
   [15.0, 18.5, 'FACADE', 7, 14, 'اللبلاب غطى العمارات.', 'بيت ٤ أدوار = ١٢ م'],
@@ -42,7 +42,7 @@ export default {
   frame(t) {
     let d, shot, k, cap = '', fact = '', title = '', rw = 0, flash = 0, scan = 0, capA = 1, sub = '', subA = 0, titleA = 0;
     if (t < 3.0) {                       // hook: the end state
-      d = END_D; shot = SHOT.AER_HI; k = 1 - t / 3 * 0.15; cap = 'بس أطول الأبراج لسه باينة.';
+      d = END_D; shot = SHOT.AER_HI; k = 1 - t / 3 * 0.15; cap = 'ده شكل المدينة بعد ١٢٠ يوم!';
     } else if (t < 4.3) {                // rewind
       const r = io(seg(t, 3.0, 4.3));
       d = END_D * (1 - r); shot = { p: [-50 + 2 * r, 285 - 249 * r, 300 - 208 * r], look: [20 - 20 * r, 120 - 110 * r, -90 + 68 * r], fov: 50 };
@@ -53,7 +53,6 @@ export default {
       d = s[3] + (s[4] - s[3]) * io(seg(t, s[0] + 0.3, s[1] - 0.3));
       cap = s[5]; fact = s[6];
       capA = seg(t, s[0] + 0.5, s[0] + 0.8);
-      if (s[0] === 4.3) { title = 'لو كل شجرة طولت متر كل يوم؟'; titleA = 1; }
       if (t > 3.0) rw = 0;
       if (t >= 30 && t < 34) { sub = ''; }
       if (t >= 33.0) {
@@ -61,10 +60,13 @@ export default {
         sub = 'اكتب رقمك في الكومنت… وتابع: كل يوم «لو» جديدة'; subA = seg(t, 33.6, 33.9);
       }
     }
+    title = 'لو كل شجرة طولت متر كل يوم؟';
+    titleA = t >= 3.0 && t < 4.3 ? 0.5 : 1;
+    const titleS = 1.0;
     const day = Math.floor(d + 1e-6);
     return {
       t, d, shot, k, fall: 0.6,
-      day: 'اليوم ' + AR(day), big: AR(day) + ' م', fact: fact, factA: fact ? 1 : 0,
+      day: 'اليوم ' + AR(day), big: AR(day) + ' م', lbl: 'زيادة في طول كل شجرة', titleS, fact: fact, factA: fact ? 1 : 0,
       stats: stats(d), bar: d / END_D, hudA: t >= 3.0 && t < 4.3 ? 0.6 : 1,
       title, titleA, cap, capA, sub, subA, rw, flash, scan,
     };
