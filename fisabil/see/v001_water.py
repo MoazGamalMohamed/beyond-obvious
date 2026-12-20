@@ -22,7 +22,7 @@ R_MOON = 3474.8 / EARTH_KM                                                      
 # Kevin MacLeod tracks, CC BY 4.0. Each entry: file, seconds per beat, start = first detected beat after 8 s.
 TRACKS = {"inspired": ("Inspired.mp3", 0.5108, 8.057), "wholesome": ("Wholesome.mp3", 0.4644, 8.266),
           "dreamy": ("Dreamy_Flashback.mp3", 0.5573, 8.243)}
-TRACK = os.environ.get("SEE_TRACK", "inspired")
+TRACK = os.environ.get("SEE_TRACK", "wholesome")          # moaz picked B (Dec 20)
 _tf, BEAT, MUSIC_START = TRACKS[TRACK]
 MUSIC = os.path.join(K.HERE, "..", "music", _tf)
 
@@ -41,14 +41,15 @@ CAPS = {
     "d": ["المحيطات", "الجليد", "المياه الجوفية", "السحاب", "وحتى المياه اللي جواك"],
     "r1": "بس كده!",
     "r2": "كورة قطرها ١٣٨٥ كم",
-    "r2b": "أقل من نص القمر",
+    "r2b": "أصغر من نص القمر",
     "r3": "وأغلبها مالحة… فين العذبة؟",
-    "f1": "كل المياه العذبة السائلة",
-    "f2": "٢٧٣ كم بس",
+    "f1": "لو كل مياه الأرض برتقانة…",
+    "f2": "العذبة حباية عنب",
     "f3": "مياه جوفية وبحيرات وأنهار",
     "f4": "واللي فوق سطح الأرض منها؟",
-    "l1": "كل بحيرات وأنهار العالم",
-    "l2": "النقطة دي: ٥٦ كم",
+    "l1": "وكل بحيرات وأنهار العالم؟",
+    "l2": "حباية سمسم!",
+    "l3": "٥٦ كم",
     "p1": "اسمه الكوكب الأزرق…",
     "p2": "ومياهه كلها قطرة",
     "e1": "تابع: كل يوم رقم تشوفه بعينك",
@@ -186,6 +187,7 @@ def body(t):
         c.restore()
         K.ring(c, Lx, Ly, Lr, WHITE, lk, 8)
         K.ring(c, Lx, Ly, Lr - 7, ICE, 0.5 * lk, 2)
+        K.draw_text(c, CAPS["l3"], Lx, Ly + Lr + 46, 44, GOLD, alpha=lk)
 
     # --- captions ---
     C = lambda *a, **kw: K.caption(c, t, *a, **kw)
