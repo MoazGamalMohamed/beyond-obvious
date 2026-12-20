@@ -443,7 +443,7 @@ def overlays(T):
     add(type="card", t0=T.w(1, 1), t1=T.w(1, 6), text="نفق المانش", x=0.5, y=0.14, size=115, bg=(255, 214, 40))
     add(type="card", t0=T.w(1, 3), t1=T.w(1, 6), text="بريطانيا", anchor="gb", dy=90, size=80, bg=W_)
     add(type="card", t0=T.w(1, 5), t1=T.w(1, 6), text="فرنسا", anchor="fr", dy=-60, size=80, bg=W_)
-    add(type="ruler", t0=T.w(1, 8), t1=T.l1(1) + 0.1, top="top", bot="bot", text="+70 م", ticks=4, tdx=-130)
+    add(type="ruler", t0=T.w(1, 8), t1=T.l1(1) + 0.1, top="top", bot="bot", text="+70 م", ticks=4, tdx=150)
     add(type="card", t0=T.w(2, 8), t1=T.w(2, 12), text="الطباشير الطيني", anchor="chalk", dy=-110, size=85, bg=W_)
     add(type="card", t0=T.w(2, 12), t1=T.l1(2) + 0.1, text="لينة", x=0.32, y=0.14, size=100, bg=G)
     add(type="emoji", t0=T.w(2, 13), t1=T.l1(2) + 0.1, code="1f4a7", x=0.7, y=0.14, size=130)

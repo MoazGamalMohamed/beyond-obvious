@@ -422,7 +422,6 @@ def overlays(T):
     add(type="card", t0=T.l0(14), t1=T.w(14, 2), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 2), code="1f514", x=0.75, y=0.14, size=140, rot=10)
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="كم عدد المصافحات؟", x=0.42, y=0.14, size=110, bg=W_)
-    add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="1f91d", x=0.75, y=0.14, size=140)
     return O
 
 

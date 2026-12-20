@@ -323,7 +323,6 @@ def overlays(T):
     add(type="emoji", t0=T.w(6, 2), t1=T.l1(6) + 0.1, code="1f6a2", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(7, 6), t1=T.l1(7) + 0.1, text="الخندق", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="emoji", t0=T.w(8, 4), t1=T.l1(8) + 0.1, code="2b07_fe0f", x=0.5, y=0.13, size=130)
-    add(type="emoji", t0=T.w(9, 0), t1=T.l1(9) + 0.1, code="1f914", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.1, text="حلقة المطاط", anchor="gk", dy=-60, size=90, bg=W_)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="يفرغون الماء", x=0.5, y=0.13, size=100, bg=B)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="ضغط البحر", anchor="sea", dy=-80, size=95, bg=Y_)

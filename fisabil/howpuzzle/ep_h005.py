@@ -350,7 +350,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y, W_, G, R = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90)
-    add(type="text", t0=0.0, t1=T.w(0, 6), text="بحران… وصحراء بينهما", x=0.5, y=0.12, size=110, fill=Y)
+    add(type="text", t0=0.0, t1=T.w(0, 6), text="عبر رمال الصحراء", x=0.5, y=0.12, size=110, fill=Y)
     add(type="card", t0=T.w(0, 2), t1=T.l1(0) + 0.1, text="البحر الأحمر", anchor="red", dy=-60, size=80, bg=R)
     add(type="card", t0=T.w(0, 4), t1=T.l1(0) + 0.1, text="البحر المتوسط", anchor="med", dy=40, size=80, bg=W_)
     add(type="card", t0=T.w(1, 1), t1=T.w(1, 3), text="قناة السويس", x=0.5, y=0.14, size=120, bg=(255, 214, 40))
@@ -360,7 +360,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(3, 8), t1=T.w(3, 10), code="1f525", x=0.3, y=0.15, size=150)
     add(type="emoji", t0=T.w(3, 9), t1=T.w(3, 10), code="1f4a7", x=0.7, y=0.15, size=150)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="الآلات البخارية", x=0.5, y=0.14, size=105, bg=W_)
-    add(type="text", t0=T.w(5, 4), t1=T.l1(5) + 0.1, text="نفس المستوى؟", x=0.5, y=0.14, size=125, fill=Y)
+    add(type="text", t0=T.w(5, 4), t1=T.l1(5) + 0.1, text="مستوى واحد؟", x=0.5, y=0.14, size=125, fill=Y)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="البحر المتوسط", anchor="med", dy=-50, size=70, bg=W_)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="البحر الأحمر", anchor="red", dy=-50, size=70, bg=R)
     add(type="emoji", t0=T.w(5, 5), t1=T.l1(5) + 0.1, code="2753", anchor="mid", dy=-40, size=150)

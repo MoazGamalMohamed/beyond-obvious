@@ -269,7 +269,6 @@ def overlays(T):
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="1000؟", x=0.5, y=0.13, size=125, bg=W_)
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
-    add(type="emoji", t0=T.w(4, 5), t1=T.l1(4) + 0.1, code="1f914", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="المربع 11", x=0.5, y=0.13, size=115, bg=G_)
     ft = [T.w(6, 1) + (T.w(7, 4) - T.w(6, 1)) * k / 5.0 for k in range(6)]
     for k, v in enumerate((32, 64, 128, 256, 512)):

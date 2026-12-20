@@ -173,7 +173,6 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.w(0, 2), text="كم مصافحة؟", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(0, 2), t1=T.l1(0) + 0.1, text="10", x=0.5, y=0.13, size=130, bg=W_)
-    add(type="emoji", t0=T.w(1, 3), t1=T.l1(1) + 0.1, code="1f91d", x=0.5, y=0.13, size=140)
     add(type="emoji", t0=T.w(2, 1), t1=T.l1(2) + 0.1, code="2753", x=0.5, y=0.13, size=140)
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)

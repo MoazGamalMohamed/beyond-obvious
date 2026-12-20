@@ -329,7 +329,6 @@ def overlays(T):
     add(type="card", t0=T.w(6, 0), t1=T.l1(6) + 0.1, text="20 طنا", anchor="blk", dy=-150, size=120, bg=Y)
     add(type="emoji", t0=T.w(7, 4), t1=T.l1(7) + 0.1, code="1fa9a", x=0.78, y=0.15, size=150)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="مناشير يدوية", x=0.42, y=0.14, size=95, bg=W_)
-    add(type="emoji", t0=T.w(8, 2), t1=T.l1(8) + 0.1, code="1f914", x=0.75, y=0.15, size=150)
     add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="السر", x=0.4, y=0.14, size=120, bg=Y)
     add(type="card", t0=T.w(9, 0), t1=T.w(9, 8), text="مرتين في العام", x=0.5, y=0.14, size=100, bg=Y)
     add(type="emoji", t0=T.w(9, 3), t1=T.w(9, 8), code="1f305", anchor="gate", dy=-40, size=140)
@@ -339,12 +338,10 @@ def overlays(T):
     add(type="card", t0=T.w(11, 8), t1=T.l1(11) + 0.1, text="الشرق", anchor="east", dy=-90, size=95, bg=Y)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="قبة الخرسانة", anchor="dome", dy=-80, size=95, bg=W_)
     add(type="emoji", t0=T.w(13, 0), t1=T.l1(13) + 0.1, code="1f305", x=0.78, y=0.16, size=150)
-    add(type="card", t0=T.w(13, 13), t1=T.l1(13) + 0.1, text="+1 يوم", x=0.4, y=0.15, size=125, bg=G)
+    add(type="card", t0=T.w(13, 13), t1=T.l1(13) + 0.1, text="إلا يوما", x=0.4, y=0.15, size=125, bg=G)
     add(type="card", t0=T.l0(14), t1=T.w(14, 2), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
     add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 2), code="1f514", x=0.75, y=0.14, size=140, rot=10)
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="لغز الغد", x=0.5, y=0.14, size=110, bg=W_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="3", anchor="j3", dy=-60, size=110, bg=W_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="5", anchor="j5", dy=-60, size=110, bg=W_)
     add(type="text", t0=T.w(14, 10), t1=T.l1(14) + 0.6, text="4 ؟", x=0.5, y=0.26, size=160, fill=Y)
     return O
 

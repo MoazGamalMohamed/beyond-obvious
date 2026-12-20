@@ -251,9 +251,7 @@ def overlays(T):
     add(type="emoji", t0=T.l0(2) + 0.15, t1=T.l1(2) + 0.1, code="2753", anchor="g1", dy=-150, size=130)
     add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="سؤال واحد", x=0.5, y=0.14, size=115, bg=(255, 214, 40))
     add(type="text", t0=T.l0(4), t1=T.l1(4) + 0.1, text="ماذا تسأل؟", x=0.5, y=0.14, size=150, fill=Y)
-    add(type="emoji", t0=T.w(4, 1), t1=T.l1(4) + 0.1, code="1f914", anchor="you", dx=140, dy=-60, size=140)
     add(type="card", t0=T.w(5, 1), t1=T.w(5, 5), text="أين باب الخروج؟", anchor="you", dy=-140, size=85, bg=W_)
-    add(type="emoji", t0=T.w(5, 11), t1=T.l1(5) + 0.1, code="1f631", anchor="you", dy=-150, size=150)
     add(type="emoji", t0=T.l0(6), t1=T.w(6, 3), code="23f8", x=0.5, y=0.15, size=200)
     cd = (T.l1(6) - T.w(6, 3)) / 3
     for i, n in enumerate("321"):

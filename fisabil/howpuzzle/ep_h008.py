@@ -403,7 +403,6 @@ def overlays(T):
     add(type="emoji", t0=T.w(10, 7), t1=T.l1(10) + 0.1, code="1f30d", x=0.2, y=0.13, size=130)
     add(type="card", t0=T.w(10, 9), t1=T.l1(10) + 0.1, text="3 مرات", x=0.55, y=0.13, size=120, bg=Y)
     add(type="card", t0=T.w(11, 0), t1=T.l1(11) + 0.1, text="لماذا الأسلاك الرفيعة؟", x=0.5, y=0.14, size=85, bg=W_)
-    add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="1f914", x=0.5, y=0.25, size=130)
     add(type="card", t0=T.w(12, 2), t1=T.w(12, 6), text="سهل الحمل والمد", x=0.5, y=0.14, size=95, bg=Y)
     add(type="emoji", t0=T.w(12, 7), t1=T.w(12, 9), code="2702_fe0f", anchor="mid", dy=-20, size=130)
     add(type="emoji", t0=T.w(12, 9), t1=T.l1(12) + 0.1, code="2705", x=0.5, y=0.14, size=140)

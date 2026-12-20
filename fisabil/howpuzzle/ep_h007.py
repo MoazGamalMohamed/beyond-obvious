@@ -166,10 +166,11 @@ def shots(T):
     # 7 enough rock for seventeen pyramids like the Great Pyramid
     def b(S):
         K.box("sand", (0, 0, -0.5), (300, 300, 1), "sand")
-        S.pyr = [K.cyl("py%d" % k, (-6 + 6 * (k % 3), -12 + 6 * (k // 3), 1.5), 2.6, 3.0, "limestone", r2=0.01, verts=4,
-                       rot=(0, 0, math.pi / 4)) for k in range(17)]
+        pos = [(4.6 * (c - (n - 1) / 2), -9 + 6.0 * r) for r, n in enumerate((5, 4, 4, 4)) for c in range(n)]
+        S.pyr = [K.cyl("py%d" % k, (x, y, 1.5), 2.3, 3.0, "limestone", r2=0.01, verts=4,
+                       rot=(0, 0, math.pi / 4)) for k, (x, y) in enumerate(pos)]
     def a(S, u, lt, t):
-        K.cam_path(u, P((0, 2, 0), 66, -10, 50), P((0, 2, 0), 60, 0, 46))
+        K.cam_path(u, P((0, 0, 0), 62, -8, 52), P((0, 0, 0), 57, 0, 48))
         for k, p in enumerate(S.pyr):
             sc = K.back_out(K.seg(t, T.w(7, 5) + 0.09 * k, T.w(7, 5) + 0.09 * k + 0.3))
             p.scale = (max(0.02, sc),) * 3

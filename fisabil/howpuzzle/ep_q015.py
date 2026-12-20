@@ -249,7 +249,6 @@ def overlays(T):
     for a, txt, c in (("lb", "الكرة", R), ("lt", "المضرب", WOOD), ("ls", "المجموع", Y_)):
         add(type="card", t0=T.l0(4), t1=T.l1(10) + 0.1, text=txt, anchor=a, dy=200, size=54, bg=c)
     add(type="card", t0=T.w(4, 2), t1=T.w(8, 2), text="100", anchor="b2", dy=-60, size=95, bg=W_)
-    add(type="emoji", t0=T.w(4, 2), t1=T.l1(4) + 0.1, code="1f914", x=0.5, y=0.13, size=140)
     add(type="emoji", t0=T.w(5, 1), t1=T.l1(5) + 0.1, code="1f50d", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(6, 5), t1=T.w(8, 0), text="300", anchor="t6", dy=-60, size=95, bg=WOOD)
     add(type="card", t0=T.w(7, 1), t1=T.w(8, 0), text="400", anchor="s8", dy=-60, size=105, bg=R)

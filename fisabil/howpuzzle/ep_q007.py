@@ -384,7 +384,6 @@ def overlays(T):
         add(type="card", t0=T.w(0, 2), t1=T.l0(1), text=str(d), anchor="d%d" % d, size=95, bg=W_)
     add(type="card", t0=T.w(1, 0), t1=T.l1(1) + 0.1, text="1", anchor="d1", size=110, bg=Y)
     add(type="emoji", t0=T.w(2, 4), t1=T.w(2, 6), code="1f410", anchor="m3", dy=-40, size=140)
-    add(type="emoji", t0=T.w(2, 8), t1=T.l1(2) + 0.1, code="1f92b", anchor="hosthead", dx=-110, dy=-60, size=120)
     for d in (1, 2, 3):
         add(type="card", t0=T.l0(3), t1=T.l1(4) + 0.1, text=str(d), anchor="d%d" % d, size=90, bg=W_ if d != 1 else Y)
     add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="تبقى", anchor="m1", size=95, bg=Y)

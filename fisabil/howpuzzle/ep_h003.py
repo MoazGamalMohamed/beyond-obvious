@@ -344,7 +344,6 @@ def overlays(T):
     add(type="emoji", t0=T.w(3, 3), t1=T.l1(3) + 0.1, code="1f319", x=0.78, y=0.13, size=150)
     add(type="emoji", t0=T.w(3, 5), t1=T.l1(3) + 0.1, code="1f9ca", x=0.25, y=0.15, size=150)
     add(type="text", t0=T.l0(4), t1=T.l1(4) + 0.1, text="كيف يصعد؟", x=0.5, y=0.14, size=150, fill=Y)
-    add(type="emoji", t0=T.w(4, 4), t1=T.l1(4) + 0.1, code="1f914", anchor="head", dx=140, dy=-60, size=140)
     add(type="card", t0=T.w(5, 1), t1=T.w(5, 6), text="أقوى المضخات", x=0.5, y=0.14, size=105, bg=W_)
     add(type="ruler", t0=T.w(5, 10), t1=T.l1(5) + 0.1, top="top", bot="bot", text="+600 م", ticks=6, tdx=-150)
     add(type="emoji", t0=T.w(5, 15), t1=T.l1(5) + 0.1, code="1f3c6", x=0.78, y=0.15, size=170)
