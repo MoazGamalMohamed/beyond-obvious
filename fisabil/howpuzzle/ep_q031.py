@@ -39,11 +39,15 @@ def microwave(name, loc, cut=False, door_open=0.0):
     K.box(name + "_back", (0, D / 2 - 0.1, H / 2), (W, 0.2, H), "grey", parent=g)
     K.box(name + "_left", (-W / 2 + 0.1, 0, H / 2), (0.2, D, H), "grey", parent=g)
     K.box(name + "_right", (W / 2 - 0.1, 0, H / 2), (0.2, D, H), "grey", parent=g)
-    K.box(name + "_panel", (W / 2 - 0.65, 0, H / 2), (1.1, D, H), "white", parent=g)
-    for k in range(3):
+    if cut:      # the side compartment stays open so the magnetron shows; a thin wall closes the cavity
+        K.box(name + "_div", (W / 2 - 1.22, 0, H / 2), (0.06, D, H), "grey", parent=g)
+    else:
+        K.box(name + "_panel", (W / 2 - 0.65, 0, H / 2), (1.1, D, H), "white", parent=g)
+    for k in range(3 if not cut else 0):
         K.cyl(name + "_knob%d" % k, (W / 2 - 0.65, -D / 2 - 0.05, 2.3 - 0.6 * k), 0.18, 0.12, "dark", parent=g,
               rot=(math.pi / 2, 0, 0))
-    K.box(name + "_lcd", (W / 2 - 0.65, -D / 2 - 0.02, 2.75), (0.8, 0.04, 0.25), "lime", parent=g)
+    if not cut:
+        K.box(name + "_lcd", (W / 2 - 0.65, -D / 2 - 0.02, 2.75), (0.8, 0.04, 0.25), "lime", parent=g)
     if not cut:
         K.box(name + "_top", (0, 0, H - 0.1), (W, D, 0.2), "white", parent=g)
         hinge = K.empty(name + "_hinge", (-W / 2, -D / 2, 0), parent=g)
