@@ -62,4 +62,4 @@ Facts must be checked against a reliable source before writing; no topic may rep
 | Q050 | seven bridges of Königsberg | impossible (odd-degree nodes) |
 | H051 | Tower Bridge bascules | counterweights in the piers |
 | Q051 | Hilbert's infinite hotel | everyone moves to room n+1 |
-| H052 | the Suez? NO (H005). Burj Al Arab foundations on piles in sand | friction piles |
+| H052 | Burj Al Arab foundations: piles in sand held by friction | 250 piles, friction not bedrock |
