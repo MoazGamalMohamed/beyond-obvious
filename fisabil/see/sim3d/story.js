@@ -37,7 +37,7 @@ export function makeEpisode(E) {
       } else if (t < REW1) {
         const r = io(seg(t, REW0, REW1));
         d = E.end * (1 - r);
-        const a = hook.p2 || hook.p, b = S[E.stages[0][2]];
+        const a = hook.p2 || hook.p, b = S[E.stages[0][2]] || (E.state && E.state(0, REW1).shot) || hook;
         shot = { p: a.map((v, i) => v + (b.p[i] - v) * r), look: (hook.look2 || hook.look).map((v, i) => v + (b.look[i] - v) * r), fov: b.fov || 50 };
         k = 0; rw = 1; scan = 0.8; flash = 0.35 * (1 - Math.abs(r * 2 - 1)); capA = 0;
       } else {
