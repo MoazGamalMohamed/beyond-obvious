@@ -354,7 +354,7 @@ def mark(kind, size, lt):
             x = c[0] + sx * q * 0.30
             d.rounded_rectangle((x - bw, c[1] - bh, x + bw, c[1] + bh), radius=int(bw * 0.5), fill=(255, 255, 255, 255))
     elif kind == "ask":
-        f = font(int(S * 1.0))
+        f = font(int(S * 1.45))
         wob = 6 * math.sin(lt * 4)
         lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
         dl = ImageDraw.Draw(lay)
