@@ -209,3 +209,80 @@ export function frogGeo(C) {
     [new THREE.BoxGeometry(0.02, 0.012, 0.035), D, { p: [0.035, 0.008, 0.035] }], [new THREE.BoxGeometry(0.02, 0.012, 0.035), D, { p: [0.035, 0.008, -0.035] }],
   ]);
 }
+
+/** A herd of small animals (InstancedMesh of one vertex-coloured geometry) on the park first, then the streets.
+ *  o = {geo, N, gap (m between animals), cols: [hex...] fur tints, hop (m), scale}. set(n, t, y0) shows the first n. */
+export function herd(C, o) {
+  const { THREE } = C, N = o.N || 20000, gap = o.gap || 0.6;
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, flatShading: true });
+  const im = new THREE.InstancedMesh(o.geo, mat, N); im.castShadow = true; im.frustumCulled = false; C.scene.add(im);
+  const R = C.rng(o.seed || 31), spots = [], P = [], c = new THREE.Color();
+  for (let x = -250; x < 250; x += gap) for (let z = 13; z <= 72; z += gap) spots.push([x, z, (Math.abs(x + 20) + Math.abs(z - 40)) / 60 + R() * 0.8]);
+  for (let x = -250; x < 250; x += gap) for (let z = -10.5; z <= 10.5; z += gap) spots.push([x, z, 1.6 + R() * 1.5]);
+  spots.sort((a, b) => a[2] - b[2]);
+  for (let i = 0; i < N; i++) { const s = spots[i % spots.length]; P.push([s[0] + (R() - 0.5) * gap * 0.6, s[1] + (R() - 0.5) * gap * 0.6, R() * 6.3, R()]);
+    im.setColorAt(i, c.setHex(o.cols[Math.floor(R() * o.cols.length)])); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  return {
+    im,
+    set(n, t, y0 = 0) {
+      for (let i = 0; i < N; i++) {
+        const p = P[i];
+        if (i >= n) { m4.makeScale(0, 0, 0); im.setMatrixAt(i, m4); continue; }
+        const ph = (t * (0.8 + p[3]) + p[3] * 5) % 1, j = ph < 0.35 ? Math.sin(ph / 0.35 * Math.PI) * (o.hop ?? 0.15) : 0;
+        q.setFromAxisAngle(up, p[2] + 0.3 * Math.sin(t * 0.5 + p[3] * 7));
+        m4.compose(v.set(p[0], y0 + j, p[1]), q, s.setScalar(o.scale || 1)); im.setMatrixAt(i, m4);
+      }
+      im.instanceMatrix.needsUpdate = true;
+    },
+  };
+}
+
+/** Low-poly rabbit (~25 cm tall, facing +x), white body for instance tinting, black eyes, pink ears inside. */
+export function rabbitGeo(C) {
+  const { THREE } = C, W = 0xffffff, K = 0x111111, P = 0xffb3c6;
+  return merged(C, [
+    [new THREE.SphereGeometry(0.09, 9, 7), W, { p: [0, 0.09, 0], s: [1.25, 1, 1] }],
+    [new THREE.SphereGeometry(0.06, 9, 7), W, { p: [0.1, 0.16, 0] }],
+    [new THREE.SphereGeometry(0.03, 6, 5), W, { p: [-0.12, 0.11, 0] }],
+    [new THREE.CylinderGeometry(0.018, 0.012, 0.13, 6), W, { p: [0.09, 0.27, 0.025], r: [0.25, 0, -0.2] }],
+    [new THREE.CylinderGeometry(0.018, 0.012, 0.13, 6), W, { p: [0.09, 0.27, -0.025], r: [-0.25, 0, -0.2] }],
+    [new THREE.BoxGeometry(0.01, 0.09, 0.016), P, { p: [0.103, 0.27, 0.027], r: [0.25, 0, -0.2] }],
+    [new THREE.BoxGeometry(0.01, 0.09, 0.016), P, { p: [0.103, 0.27, -0.027], r: [-0.25, 0, -0.2] }],
+    [new THREE.SphereGeometry(0.011, 6, 5), K, { p: [0.145, 0.18, 0.03] }], [new THREE.SphereGeometry(0.011, 6, 5), K, { p: [0.145, 0.18, -0.03] }],
+    [new THREE.SphereGeometry(0.009, 5, 4), P, { p: [0.16, 0.155, 0] }],
+  ]);
+}
+
+/** Low-poly ant (about 1 m long at scale 1, facing +x). Returns {g, legs, head}. */
+export function ant(C, color = 0x2a1a12) {
+  const { THREE } = C, g = new THREE.Group(), gl = { roughness: 0.35, flatShading: false, metalness: 0.1 };
+  const body = (r, x, y, sx, sy) => { const m = mesh(C, new THREE.SphereGeometry(r, 14, 10), color, gl); m.position.set(x, y, 0); m.scale.set(sx, sy, 1); g.add(m); return m; };
+  body(0.2, -0.32, 0.32, 1.45, 1.05);           // gaster
+  body(0.075, -0.07, 0.3, 1, 0.9);              // petiole
+  body(0.12, 0.1, 0.33, 1.5, 0.85);             // thorax
+  const head = new THREE.Group(); head.position.set(0.33, 0.38, 0); g.add(head);
+  const hd = mesh(C, new THREE.SphereGeometry(0.13, 14, 10), color, gl); hd.scale.set(1.1, 0.95, 1); head.add(hd);
+  for (const z of [-1, 1]) {
+    const e = mesh(C, new THREE.SphereGeometry(0.035, 8, 6), 0x111111, { roughness: 0.1 }); e.position.set(0.08, 0.04, z * 0.09); head.add(e);
+    const an = new THREE.Group(); an.position.set(0.08, 0.1, z * 0.05); head.add(an);
+    const a1 = mesh(C, new THREE.CylinderGeometry(0.012, 0.012, 0.25, 5), color); a1.position.y = 0.12; a1.rotation.z = -0.4; an.add(a1);
+    an.rotation.x = z * 0.35;
+    const mand = mesh(C, new THREE.ConeGeometry(0.025, 0.1, 5), 0x5a3a22); mand.position.set(0.14, -0.05, z * 0.04); mand.rotation.z = -Math.PI / 2; head.add(mand);
+  }
+  const legs = [];
+  for (const x of [0.2, 0.1, 0.0]) for (const z of [-1, 1]) {
+    const pv = new THREE.Group(); pv.position.set(x, 0.3, z * 0.08); g.add(pv);
+    const up = mesh(C, new THREE.CylinderGeometry(0.018, 0.015, 0.3, 5), color); up.position.set(0, 0.06, z * 0.13); up.rotation.x = -z * 1.1; pv.add(up);
+    const lo = mesh(C, new THREE.CylinderGeometry(0.015, 0.01, 0.36, 5), color); lo.position.set(0, -0.12, z * 0.31); lo.rotation.x = z * 0.35; pv.add(lo);
+    legs.push(pv);
+  }
+  return { g, legs, head };
+}
+
+/** Tripod gait for 6-legged walkers built with ant(). */
+export function antWalk(a, t, speed = 1) {
+  a.legs.forEach((l, i) => { const side = i % 2, pair = Math.floor(i / 2), ph = (pair + side) % 2 ? 0 : Math.PI;
+    l.rotation.y = 0.35 * Math.sin(t * 9 * speed + ph); l.rotation.z = 0.12 * Math.max(0, Math.cos(t * 9 * speed + ph)); });
+  a.head.rotation.z = 0.06 * Math.sin(t * 3);
+}
