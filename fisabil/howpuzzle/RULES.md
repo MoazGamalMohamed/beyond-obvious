@@ -83,3 +83,4 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
   meaning in the 3D scene instead (a prop, a change of colour, a camera move).
 - FS-H040 (fork C): final «الْهَوَاءْ» at a comma/stop heard as t/b → keep الهواء mid-line («الْهَوَاءَ إِلَى ...»); «الْغَازُ السَّاخِنْ» final ـِنْ heard u → «بِالْحَرَارَهْ»; «الْخِزَانَةُ» heard a in Q039 L12 → reworded.
 - H046 (fork D): «مِصْعَدْ،» pausal d→b; «الْخَشَبِ تَحْتَ» kasra heard a; line-final «الرَّمْلْ» lost l after «الخشب» → reworded.
+- Q047 (fork D): «بَيْضَتَانْ،» pausal dual lost -taan; «الْكَسْرْ،» lost r; «الْأَذْكَى» heard f/u → reworded. Q046 «اكْتُبِ» line-initial wasl i→u; H047 «تَكْبُرُ» u→i.
