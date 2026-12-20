@@ -56,7 +56,10 @@ def tunnel(name, x0, x1, cut=False):
     L = x1 - x0
     xc = (x0 + x1) / 2
     K.box(name + "_back", (xc, 1.4, 1.0), (L, 1.2, 2.0), "rock")
-    K.box(name + "_top", (xc, 0, 2.6), (L, 4.0, 1.2), "grass")
+    if cut:
+        K.box(name + "_top", (xc, 1.2, 2.6), (L, 1.6, 1.2), "grass")
+    else:
+        K.box(name + "_top", (xc, 0, 2.6), (L, 4.0, 1.2), "grass")
     K.box(name + "_floor", (xc, 0, 0.02), (L, 2.4, 0.04), "dark")
     if not cut:
         K.box(name + "_front", (xc, -1.4, 1.0), (L, 1.2, 2.0), "rock")
