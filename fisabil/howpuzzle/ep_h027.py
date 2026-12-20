@@ -160,9 +160,16 @@ def fishing(S, loc=(0, 0, 0)):
              K.Bean("so", (loc[0] + 1.5, loc[1], 0.45), body="orange", h=0.75, rot=0.0)]
     S.fish = []
     for k, x in enumerate((-1.6, 0.0, 1.5)):
-        K.cyl_between("rod%d" % k, (loc[0] + x + 0.3, -0.3, 1.2), (loc[0] + x + 1.2, -1.6, 2.6), 0.03, "wood_d")
-        f = K.sphere("fish%d" % k, (loc[0] + x + 1.2, -1.6, 1.8), 0.25, "teal", scale=(1.6, 0.5, 0.8))
+        K.cyl_between("rod%d" % k, (loc[0] + x + 0.3, -0.5, 1.1), (loc[0] + x + 0.85, -0.9, 2.9), 0.03, "wood_d")
+        K.cyl_between("line%d" % k, (loc[0] + x + 0.85, -0.9, 2.9), (loc[0] + x + 0.85, -0.9, 2.2), 0.008, "ink")
+        f = K.empty("fish%d" % k, (loc[0] + x + 0.85, -0.9, 1.8))
+        K.sphere("fish%d_b" % k, (0, 0, 0), 0.3, "teal", parent=f, scale=(0.55, 0.4, 1.2), seg=16, rings=10)
+        K.cyl("fish%d_t" % k, (0, 0, -0.42), 0.2, 0.22, "teal", parent=f, r2=0.01, verts=12, rot=(math.pi, 0, 0))
+        K.sphere("fish%d_e" % k, (0.1, -0.12, 0.2), 0.05, "ink", parent=f, seg=8, rings=6)
         S.fish.append(f)
+    for c in b.root.children:
+        if c.name.endswith("_rim"):
+            c.hide_render = True
     return b
 
 
@@ -266,7 +273,7 @@ def shots(T):
         for k, b in enumerate(S.fam):
             b.pose(t, arms=(0.9, 0.3), look=(0.4, 0.3))
         for k, f in enumerate(S.fish):
-            f.location.z = 1.6 + 0.15 * math.sin(6 * t + k)
+            f.location.z = 1.8 + 0.08 * math.sin(6 * t + k)
         K.cam_orbit((0.2, 0, 1.3), 11.0, -12 + 8 * u, 10, 28)
     add(T.w(14, 4), bt, at, "teaser", SKY)
     return L
