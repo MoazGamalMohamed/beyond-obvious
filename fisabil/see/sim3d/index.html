@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:AX;src:url(fonts/Alexandria-ExtraBold.ttf)}
+@font-face{font-family:AM;src:url(fonts/Alexandria-Medium.ttf)}
+@font-face{font-family:TB;src:url(fonts/Tajawal-Black.ttf)}
+@font-face{font-family:TT;src:url(fonts/Tajawal-Bold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#top{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(0,20,40,.45),rgba(0,20,40,0))}
+#hud{position:absolute;right:56px;top:260px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.55);font-family:AM,TT}
+#day{font-size:34px;opacity:.9;letter-spacing:1px}
+#big{font-family:AX,TB;font-size:118px;line-height:1.05;direction:rtl;unicode-bidi:plaintext}
+#fact{font-family:AM,TT;font-size:31px;color:#ffd166;margin-top:6px;max-width:760px}
+.st{font-size:29px;margin-top:6px}.st b{display:inline-block;width:14px;height:14px;border-radius:7px;background:#ff5c5c;margin-left:12px}
+#bar{width:260px;height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:12px}#bar i{display:block;height:100%;background:#ff5c5c;border-radius:3px}
+#title{position:absolute;left:30px;right:30px;top:120px;text-align:center;font-family:AX,TB;font-size:60px;white-space:nowrap;color:#fff;
+ text-shadow:0 4px 14px rgba(0,0,0,.6);line-height:1.3}
+#cap{position:absolute;left:60px;right:60px;top:1000px;text-align:center;font-family:AX,TB;font-size:62px;color:#fff;
+ text-shadow:0 4px 16px rgba(0,0,0,.75),0 0 2px #000;line-height:1.35}
+#sub{position:absolute;left:60px;right:60px;top:1210px;text-align:center;font-family:AM,TT;font-size:38px;color:#ffd166;
+ text-shadow:0 3px 10px rgba(0,0,0,.7)}
+#rw{position:absolute;right:60px;top:120px;width:90px;height:60px}
+#rw i{position:absolute;top:0;width:0;height:0;border-top:30px solid transparent;border-bottom:30px solid transparent;border-right:42px solid #fff}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#scan{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.15) 0 3px,transparent 3px 7px)}
+</style></head>
+<body>
+<canvas id="gl" width="720" height="1280"></canvas>
+<div id="top"></div><div id="scan"></div><div id="flash"></div>
+<div id="hud"><div id="day"></div><div id="big"></div><div id="fact"></div><div id="stats"></div><div id="bar"><i></i></div></div>
+<div id="title"></div><div id="cap"></div><div id="sub"></div>
+<div id="rw"><i style="right:0"></i><i style="right:40px"></i></div>
+<script type="module">
+import './city.js';
+const ep = await import('./' + (new URLSearchParams(location.search).get('ep') || 'ep_trees.js'));
+window.EP = ep.default;
+window.setup(window.EP);
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/[0-9]/g, c => '٠١٢٣٤٥٦٧٨٩'[c]).replace(/,/g, '٬');
+window.AR = AR;
+function setTxt(id, txt, a) { const e = $(id); if (e.textContent !== (txt || '')) e.textContent = txt || ''; e.style.opacity = a ?? 1; }
+window.renderFrame = function (t) {
+  const s = window.EP.frame(t);
+  window.draw(s);
+  setTxt('day', s.day, s.hudA); setTxt('big', s.big, s.hudA); setTxt('fact', s.fact, s.factA ?? s.hudA);
+  const st = $('stats'); const html = (s.stats || []).map(x => '<div class="st"><b></b>' + x + '</div>').join('');
+  if (st.innerHTML !== html) st.innerHTML = html; st.style.opacity = s.hudA ?? 1;
+  $('bar').firstChild.style.width = (100 * (s.bar || 0)) + '%';
+  setTxt('title', s.title, s.titleA); setTxt('cap', s.cap, s.capA); setTxt('sub', s.sub, s.subA);
+  $('cap').style.transform = 'translateY(' + (s.capY || 0) + 'px)';
+  $('rw').style.opacity = s.rw || 0; $('flash').style.opacity = s.flash || 0; $('scan').style.opacity = s.scan || 0;
+};
+window.READY = true;
+</script>
+</body></html>
