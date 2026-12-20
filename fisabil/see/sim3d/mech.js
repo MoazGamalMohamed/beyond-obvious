@@ -76,7 +76,7 @@ export function rain(C, o) {
         if (i >= n) { sc.set(0, 0, 0); m4.compose(v.set(0, -1e4, 0), q, sc); im.setMatrixAt(i, m4); continue; }
         const y = ground + ((s[1] * H - t * sp) % H + H) % H;
         v.set(cp.x + (s[0] - 0.5) * box, y, cp.z - 10 + (s[2] - 0.5) * box);
-        e.set(t * (2 + s[3] * 4), t * 3 * s[0], s[2] * 6); q.setFromEuler(e);
+        if (o.noSpin) q.identity(); else { e.set(t * (2 + s[3] * 4), t * 3 * s[0], s[2] * 6); q.setFromEuler(e); }
         sc.setScalar(scale * (o.size || 1) * (0.7 + 0.6 * s[3]));
         m4.compose(v, q, sc); im.setMatrixAt(i, m4);
       }
@@ -285,4 +285,25 @@ export function antWalk(a, t, speed = 1) {
   a.legs.forEach((l, i) => { const side = i % 2, pair = Math.floor(i / 2), ph = (pair + side) % 2 ? 0 : Math.PI;
     l.rotation.y = 0.35 * Math.sin(t * 9 * speed + ph); l.rotation.z = 0.12 * Math.max(0, Math.cos(t * 9 * speed + ph)); });
   a.head.rotation.z = 0.06 * Math.sin(t * 3);
+}
+
+/** Loose items lying/bobbing on top of a fill, scattered around the camera (popcorn, leaves, bubbles...).
+ *  set(h, t, on) — h = top of the fill. o = {N, geo, mat, size (m), bob (m), spin} */
+export function loose(C, o) {
+  const { THREE } = C, N = o.N || 2500;
+  const im = new THREE.InstancedMesh(o.geo, o.mat, N); im.frustumCulled = false; im.castShadow = !!o.shadow; C.scene.add(im);
+  const R = C.rng(o.seed || 3), S = []; for (let i = 0; i < N; i++) S.push([R(), R(), R(), R()]);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), ax = new THREE.Vector3();
+  return {
+    im,
+    set(h, t, on = true) {
+      const cp = C.camera.position, box = Math.max(8, Math.min(110, (cp.y - h) * 1.7)), sc = Math.max(1, box / 14) * (o.size || 1);
+      for (let i = 0; i < N; i++) { const r = S[i];
+        if (!on) { m4.makeScale(0, 0, 0); im.setMatrixAt(i, m4); continue; }
+        q.setFromAxisAngle(ax.set(r[1] - 0.5, 1, r[2] - 0.5).normalize(), r[0] * 6.3 + (o.spin || 0) * t * (r[3] - 0.5));
+        const b = (o.bob || 0) * sc * Math.sin(t * (1.5 + r[3]) + r[0] * 9);
+        m4.compose(v.set(cp.x + (r[0] - 0.5) * box, h + b, cp.z - box * 0.45 + (r[1] - 0.5) * box), q, s.setScalar(sc * (0.7 + 0.6 * r[2]))); im.setMatrixAt(i, m4); }
+      im.instanceMatrix.needsUpdate = true;
+    },
+  };
 }
