@@ -35,8 +35,11 @@ CAPS = {
     "k1": "في المبنى ده",
     "k2": "الشمس بتغرب مرتين!",
     "k3": "إزاي؟",
-    "t1": "أطول مبنى في العالم",
-    "t2": "برج خليفة",
+    "t1": "برج خليفة",
+    "t2": "١٦٣ دور",
+    "ph1": "صورة حقيقية من دبي",
+    "ph2": "أطول مبنى في العالم",
+    "phc": "صورة: Eric Chamchoum - CC BY 4.0",
     "h": "٨٢٨ م",
     "e1": "يعني قد إيه؟",
     "e2": "برجين ونص إيفل فوق بعض",
@@ -45,7 +48,7 @@ CAPS = {
     "pyr": "الهرم الأكبر",
     "y1": "وانت جنبه؟",
     "y2": "النقطة دي!",
-    "u1": "الأسانسير بيطلعك الدور ١٤٨",
+    "u1": "خمن: الأسانسير يوصل الدور ١٤٨ في قد إيه؟",
     "u2": "في دقيقة واحدة!",
     "deck": "٥٥٦ م",
     "s1": "تحت: الشمس غربت…",
@@ -329,7 +332,7 @@ def hook(t):
     city(c, s, gy, 0, 0.3)
     c.save()
     c.clipRect(skia.Rect.MakeLTRB(0, 0, W, gy - 70))
-    sun(c, 880, gy - 92 + 22 * t / TH, 46)                    # last sliver above the roofline, still sinking
+    sun(c, 880, gy - 92, 46)                                  # static so the last frame loops into the first
     c.restore()
     draw_tower(c, s, gy, 0, 1.0, 0.25, glint=0.9)
     # arrows: one at the ground sun, one at the lit top
@@ -538,9 +541,58 @@ def body(t):
 
 # ---- the ~20 s edit (moaz Dec 20: "it could be 20 sec but full of life and colours") ----
 # The story clock above runs 80 beats; the edit keeps these pieces (story beats -> edit beats), hard cuts between.
-EDIT = [(0, 8.5, 0, 4.5), (9, 16.5, 4.5, 10), (30.5, 41, 10, 15), (41, 49.3, 15, 21), (49.3, 57.9, 21, 28),
-        (57.9, 66, 28, 32), (70.5, 76, 32, 35)]
-CUT_DUR = B(35)
+EDIT = [(0, 8.5, 0, 4.5), (9, 16.5, 4.5, 10.5), (30.5, 41, 10.5, 17.5), (41, 49.3, 17.5, 23.5),
+        (49.3, 57.9, 23.5, 30.5), (57.9, 66, 30.5, 36), (70.5, 76, 36, 39)]
+PH = B(2.5)                    # real-photo proof right after the hook
+LOOP = B(2)                    # ends on the opening shot so the video replays seamlessly
+CUT_DUR = PH + B(39) + LOOP
+PHOTO = os.path.join(K.A, "burj_sunset_EricChamchoum_CCBY4.jpg")   # Eric Chamchoum, CC BY 4.0, Wikimedia Commons
+_photo = {}
+
+
+def photo_card(t):
+    """Proof beat: the real tower at sunset, as a tilted print over its own blurred copy."""
+    if not _photo:
+        from PIL import Image, ImageFilter
+        im = Image.open(PHOTO).convert("RGB")
+        bg = im.resize((int(im.width * H / im.height), H), Image.LANCZOS)
+        x0 = (bg.width - W) // 2
+        bg = bg.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(28))
+        bg = np.asarray(bg, np.float32) * 0.45
+        _photo["bg"] = bg.astype(np.uint8)
+        arr = np.dstack([np.asarray(im), np.full((im.height, im.width), 255, np.uint8)])
+        _photo["img"] = skia.Image.fromarray(np.ascontiguousarray(arr), colorType=skia.kRGBA_8888_ColorType)
+    f = np.empty((H, W, 4), np.uint8)
+    f[..., :3] = _photo["bg"]
+    f[..., 3] = 255
+    surf = skia.Surface(f)
+    c = surf.getCanvas()
+    img = _photo["img"]
+    k = ease_out(seg(t, 0, 0.35))
+    cw = 940
+    ch = cw * img.height() / img.width()
+    c.save()
+    c.translate(540, 1080 + (1 - k) * 260)
+    c.rotate(-3 + 1.2 * k)
+    sc = 1.0 + 0.04 * t
+    c.scale(sc, sc)
+    shp = skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 160))
+    shp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 24))
+    c.drawRect(skia.Rect.MakeXYWH(-cw / 2 - 4, -ch / 2 + 18, cw + 28, ch + 60), shp)
+    c.drawRect(skia.Rect.MakeXYWH(-cw / 2 - 16, -ch / 2 - 16, cw + 32, ch + 70), skia.Paint(Color=skia.Color(248, 246, 240)))
+    c.drawImageRect(img, skia.Rect.MakeXYWH(-cw / 2, -ch / 2, cw, ch),
+                    skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
+    # ring the real sun beside the tower
+    sxp, syp = -cw / 2 + cw * 451 / 960, -ch / 2 + ch * 457 / 720
+    K.ring(c, sxp, syp, 34 + 5 * math.sin(t * 7), GOLD, clamp((t - 0.4) * 4), 5)
+    c.restore()
+    K.scrim(c, 0.55, 0.3)
+    K.caption(c, t, 0.1, PH, CAPS["ph1"], 285, 72, WHITE, out=0.01)
+    K.caption(c, t, 0.45, PH, CAPS["ph2"], 445, 96, GOLD, out=0.01)
+    K.draw_text(c, CAPS["phc"], 540, 1560, 28, (225, 225, 235), "t", 0.9)
+    K.pill(c, CAPS["brand"], 540, 150, 32, alpha=0.9)
+    surf.flushAndSubmit()
+    return f
 
 
 def warp(te):
@@ -556,11 +608,11 @@ def unwarp(x):
     """Story beat -> edit time (s, global) or None if that moment was cut."""
     for (a, b, na, nb) in EDIT:
         if a <= x <= b:
-            return TH + B(na + (x - a) * (nb - na) / (b - a))
+            return TH + PH + B(na + (x - a) * (nb - na) / (b - a))
     return None
 
 
-HITS = [0.0, TH] + [h for h in (unwarp(x) for x in (1.5, 13, 36.5, 46.8, 51.5, 62)) if h is not None]
+HITS = [0.0, TH, TH + PH] + [h for h in (unwarp(x) for x in (1.5, 13, 36.5, 46.8, 51.5, 62)) if h is not None]
 
 
 def vivid(f, amt=1.18):
@@ -572,7 +624,14 @@ def vivid(f, amt=1.18):
 
 
 def frame(t):
-    f = hook(t) if t < TH else body(warp(t - TH))
+    if t < TH:
+        f = hook(t)
+    elif t < TH + PH:
+        f = photo_card(t - TH)
+    elif t < TH + CUT_DUR - LOOP:
+        f = body(warp(t - TH - PH))
+    else:
+        f = hook(t - (TH + CUT_DUR - LOOP))                # back to the opening shot -> seamless replay
     f = vivid(f)
     if t > 0:
         f = K.finish(f, t, BEAT, HITS, beat0=TH)
@@ -613,7 +672,7 @@ if __name__ == "__main__":
         from PIL import Image
         Image.fromarray(frame(float(sys.argv[2]))[..., :3]).save(sys.argv[3])
     elif cmd == "sheet":
-        ts = [TH + B(x) for x in (0.5, 2.5, 4.4, 6, 8.5, 11, 13.5, 16, 18.5, 20.3, 22, 25, 29, 31.5, 34)]
+        ts = [TH + B(1)] + [TH + PH + B(x) for x in (0.5, 2.5, 6, 9, 12, 15.5, 19, 22.5, 26, 29, 33, 35.5, 38)] + [TH + CUT_DUR - 0.5]
         K.sheet(frame, [0.0] + ts, sys.argv[2], cols=5, scale=0.3)
     elif cmd == "render":
         wav = sys.argv[2] + ".wav"
