@@ -1,18 +1,11 @@
   [FS-B32] line 0: slip-prone word 'البيض' (failed 75% of 12 takes) - consider rewording
   [FS-B32] line 0: slip-prone word 'المسلوق' (failed 67% of 12 takes) - consider rewording
 [FS-B32] check OK (6 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 35310.64it/s]
-[FS-B32] re-voicing only lines [3, 4]
-  $ fisabil_vo.py FS-B32 8 3,4
-   line 0 E: vowels OK | words 0.03 | lively 26.3 | 2.39s
-   line 1 P: vowels OK | words 0.13 | lively 13.7 | 3.72s
-   line 2 P: vowels OK | words 0.0 | lively 14.9 | 2.48s
-   line 3 E: vowels OK | words 0.0 | lively 24.3 | 1.8s
-   line 4 P: vowels OK | words 0.045 | lively 16.4 | 3.92s
-   line 5 E: vowels OK | words 0.175 | lively 25.3 | 2.2s
-  $ fs_words.py FS-B32
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 23064.68it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
   $ fs_story.py FS-B32 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B32/FS-B32.mp4
   $ fs_story.py FS-B32 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B32/cover.png
   $ fs_story.py FS-B32 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-B32/qa_sheet.png
-[FS-B32] QA: 18.4s, -14.4 LUFS
-[FS-B32] done in 34.7 min
+[FS-B32] QA: 18.1s, -14.3 LUFS
+[FS-B32] done in 6.2 min
