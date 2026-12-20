@@ -271,11 +271,11 @@ def shots(T):
         for k, c in enumerate(S.cars):
             lane = "roadC" if k % 2 == 0 else "roadD"
             d = -1 if k % 2 == 0 else 1
-            c.location = ((k * 6.0 + d * 9.0 * t) % 60.0 - 28.0, TUBES[lane], 0.9)
+            c.location = ((k * 6.0 + d * 9.0 * t) % 56.0 - 28.0, TUBES[lane], 0.9)
         for k, tr in enumerate(S.trains):
-            tr.location = (((-1) ** k * 14.0 * t + 25.0 * k) % 70.0 - 30.0, TUBES["railA" if k == 0 else "railB"], 1.15)
+            tr.location = (((-1) ** k * 14.0 * t + 25.0 * k) % 52.0 - 24.5, TUBES["railA" if k == 0 else "railB"], 1.15)
         S.ship.location = (8.0 + 6.0 * u, 2.0, ZS)
-        K.cam_look((-50.0, -8.0, 5.0), (-29.0, 0.0, 1.6), lens=28)
+        K.cam_look((-58.0, -3.0, 4.6), (-18.0, 0.0, 5.0), lens=38)
         return {"bg": "grad:7fc8ff:ffe6b8", "clouds": True, "sun": (0.5, -0.6, 0.6),
                 "water": {"box": [-30.2, 200, -200, 200, -6.0, ZS], "k": 24.0, "kd": 60.0,
                           "holes": [["b", -31, 31, -EW / 2 + 0.3, EW / 2 - 0.3, 0.6, 0.2 + EH - 0.4]]}}

@@ -199,7 +199,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="text", t0=0.0, t1=T.w(0, 6), text="سد يغلي من الداخل؟", x=0.5, y=0.12, size=110, fill=Y_)
+    add(type="text", t0=0.0, t1=T.w(0, 6), text="لو صبوه كله معا؟", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="emoji", t0=T.w(0, 6), t1=T.l1(0) + 0.1, code="23f3", x=0.3, y=0.13, size=130)
     add(type="card", t0=T.w(0, 8), t1=T.l1(0) + 0.1, text="أكثر من 100 سنة", x=0.62, y=0.13, size=95, bg=R)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="سد هوفر", anchor="dam", dy=-40, size=110, bg=Y_)

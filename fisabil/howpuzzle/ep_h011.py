@@ -200,7 +200,8 @@ def shots(T):
 
     # 3 pure graphite crumbles
     def b3(S):
-        K.box("desk", (0, 0, -0.3), (30, 30, 0.6), "dark")
+        K.box("desk", (0, 0, -0.3), (30, 30, 0.6), "wood")
+        K.box("sheet", (0, 0, 0.02), (5.5, 4.2, 0.04), "white")
         S.big = K.rock("big", (0, 0, 1.8), 0.9, "graphite", seed=3)
         S.crumbs = []
         for k in range(14):

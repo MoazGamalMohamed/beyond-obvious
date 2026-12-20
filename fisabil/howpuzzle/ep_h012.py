@@ -203,8 +203,8 @@ def shots(T):
     def a13(S, u, lt, t):
         K.cam_path(u, P((0, 2, 8), 34, -14, 12, 28), P((0, 2, 9), 31, 4, 10, 28))
         for k, (h, hh) in enumerate(S.blds):
-            g = K.ease_out(K.seg(t, T.w(13, 4) + 0.08 * k, T.w(13, 4) + 0.08 * k + 0.7))
-            h.scale = (1, 1, max(0.02, hh * g))
+            g = K.ease_out(K.seg(t, T.l0(13) + 0.2 + 0.12 * k, T.w(13, 4) + 0.08 * k + 0.7))
+            h.scale = (1, 1, max(1.0, hh * g))
     add(T.l0(13), b13, a13, "city", DAY)
 
     # 14 today's lifts: a closed car on the same rails, the same brake on top
