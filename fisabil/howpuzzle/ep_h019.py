@@ -140,8 +140,8 @@ def path_scene(S):
 
 def path_anim(S, T, t):
     b = S.b
-    t_up0, t_sep = T.l0(3), T.w(4, 1)
-    t_flip0, t_flip1, t_bb = T.w(4, 1) + 0.3, T.w(4, 3), T.w(4, 3)
+    t_up0, t_sep = T.l0(3), T.w(4, 2)
+    t_flip0, t_flip1, t_bb = T.w(4, 2) + 0.3, T.w(4, 4), T.w(4, 4)
     t_ret1 = T.l1(5)
     show_ret = t >= T.w(3, 4)
     for o in S.ret:
@@ -409,14 +409,14 @@ def overlays(T):
     add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="ملايين الدولارات", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="emoji", t0=T.w(2, 5), t1=T.l1(2) + 0.1, code="1f4b8", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="المرحلة الأولى", x=0.5, y=0.13, size=100, bg=W_)
-    add(type="emoji", t0=T.w(4, 2), t1=T.l1(4) + 0.1, code="1f501", x=0.5, y=0.13, size=130)
+    add(type="emoji", t0=T.w(4, 3), t1=T.l1(4) + 0.1, code="1f501", x=0.5, y=0.13, size=130)
     add(type="card", t0=T.w(5, 4), t1=T.l1(5) + 0.1, text="تخفف سرعتها", x=0.5, y=0.13, size=100, bg=B)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="الزعانف الشبكية", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="للمرة الأخيرة", x=0.5, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="السرعة 0", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="4", x=0.5, y=0.13, size=130, bg=Y_)
     add(type="emoji", t0=T.w(10, 5), t1=T.l1(10) + 0.1, code="1f6a2", x=0.5, y=0.13, size=140)
-    add(type="emoji", t0=T.w(11, 4), t1=T.l1(11) + 0.1, code="1f4bb", anchor="cpu", dy=-40, size=140)
+    add(type="emoji", t0=T.w(11, 3), t1=T.l1(11) + 0.1, code="1f4bb", anchor="cpu", dy=-40, size=140)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="عشرات المرات كل ثانية", x=0.5, y=0.13, size=90, bg=Y_)
     add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.1, text="أكثر من عشرين مرة", x=0.5, y=0.13, size=95, bg=G_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 2), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
@@ -429,9 +429,9 @@ def overlays(T):
 def sfx(T):
     return [("rumble", 0.0, -8), ("thud", T.l1(0) - 0.3, -4), ("rumble", T.l0(1), -10), ("whoosh", T.w(1, 5), -6),
             ("splash", T.w(2, 3), -6), ("coins", T.w(2, 5), -8), ("rumble", T.l0(3), -12), ("whoosh", T.w(3, 4), -8),
-            ("whoosh", T.w(4, 2), -6), ("fizz", T.w(5, 1), -8), ("clang", T.w(6, 1) + 0.6, -8),
+            ("whoosh", T.w(4, 3), -6), ("fizz", T.w(5, 1), -8), ("clang", T.w(6, 1) + 0.6, -8),
             ("rumble", T.w(7, 2), -8), ("ding", T.w(8, 3)), ("thud", T.w(9, 3), -4), ("pop", T.w(9, 2)),
-            ("splash", T.w(10, 5), -10), ("pop", T.w(11, 4)), ("tick", T.w(12, 4)), ("tick", T.w(12, 4) + 0.15),
+            ("splash", T.w(10, 5), -10), ("pop", T.w(11, 3)), ("tick", T.w(12, 4)), ("tick", T.w(12, 4) + 0.15),
             ("tick", T.w(12, 4) + 0.3), ("tick", T.w(12, 4) + 0.45), ("ding", T.w(13, 5)), ("ding", T.l0(14)),
             ("whoosh", T.w(14, 2), -6), ("pop", T.w(14, 6))]
 

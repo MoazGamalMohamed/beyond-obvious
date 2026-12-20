@@ -158,7 +158,7 @@ def overlays(T):
     add(type="text", t0=0.0, t1=T.w(0, 4), text="متى يصل؟", x=0.5, y=0.12, size=125, fill=Y_)
     add(type="emoji", t0=T.w(0, 5), t1=T.l1(0) + 0.1, code="1f40c", x=0.5, y=0.22, size=140)
     add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="10 أمتار", anchor="top", dy=-50, size=100, bg=Y_)
-    add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="+3", anchor="m3", dx=230, size=100, bg=G_)
+    add(type="card", t0=T.w(2, 4), t1=T.l1(2) + 0.1, text="+3", anchor="m3", dx=230, size=100, bg=G_)
     add(type="emoji", t0=T.l0(2), t1=T.l1(2) + 0.1, code="2600_fe0f", x=0.82, y=0.12, size=130)
     add(type="card", t0=T.w(3, 5), t1=T.l1(3) + 0.1, text="−2", anchor="m1", dx=230, size=100, bg=R)
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="1f319", x=0.82, y=0.12, size=130)
@@ -170,7 +170,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(8, 1), t1=T.l1(8) + 0.1, code="1f440", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.l0(9), t1=T.w(9, 6), text="سبعة أيام", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(9, 6), t1=T.l1(9) + 0.1, text="7", anchor="m7", dx=230, size=110, bg=Y_)
-    add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="اليوم الثامن", x=0.5, y=0.13, size=100, bg=Y_)
+    add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="اليوم الثامن", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(10, 6), t1=T.w(11, 2), text="+3", anchor="m8", dx=230, size=100, bg=G_)
     add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="1f389", anchor="top", dx=150, size=140)
     add(type="card", t0=T.w(12, 2), t1=T.l1(13) + 0.1, text="8 أيام", x=0.5, y=0.4, size=125, bg=G_)
@@ -185,7 +185,7 @@ def overlays(T):
 
 
 def sfx(T):
-    out = [("whoosh", 0.1), ("boing", T.w(0, 5)), ("riser", T.w(1, 3), -10), ("pop", T.w(2, 3)),
+    out = [("whoosh", 0.1), ("boing", T.w(0, 5)), ("riser", T.w(1, 3), -10), ("pop", T.w(2, 4)),
            ("whoosh", T.w(3, 2), -6), ("groan", T.w(3, 5), -10), ("tick", T.w(4, 3)), ("sting", T.l0(5)),
            ("stamp", T.l0(6)), ("pop", T.w(6, 2)), ("pop", T.w(7, 5)), ("boing", T.w(8, 1))]
     t9a, t9b = T.l0(9), T.l1(9)

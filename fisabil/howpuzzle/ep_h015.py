@@ -111,7 +111,7 @@ def shots(T):
         S.rom.pose(t, arms=(0.25, 1.0), arms_fwd=(0, 0.6), talk=0.0)
         for k, o in enumerate([S.lime, S.ash] + S.stones):
             o.scale = [max(0.02, K.back_out(K.seg(t, T.w(4, 2) + 0.2 * k, T.w(4, 2) + 0.2 * k + 0.35)))] * 3 \
-                if k < 2 else [max(0.02, K.back_out(K.seg(t, T.w(4, 5), T.w(4, 5) + 0.35)))] * 3
+                if k < 2 else [max(0.02, K.back_out(K.seg(t, T.w(4, 6), T.w(4, 6) + 0.35)))] * 3
         for k, sm in enumerate(S.steam):
             on = t >= T.w(5, 2)
             K.hide(sm, not on)
@@ -172,9 +172,9 @@ def overlays(T):
     add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="لا حديد فيها", x=0.5, y=0.13, size=105, bg=R)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="ما السر؟", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="الجير", anchor="lime", dy=-60, size=90, bg=W_)
-    add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="رماد البراكين", anchor="ash", dy=-130, size=85, bg=(200, 200, 210))
-    add(type="emoji", t0=T.w(4, 4), t1=T.l1(4) + 0.1, code="1f30b", x=0.82, y=0.13, size=120)
-    add(type="card", t0=T.w(4, 5), t1=T.l1(4) + 0.1, text="الحجارة", anchor="stones", dy=40, size=85, bg=W_)
+    add(type="card", t0=T.w(4, 4), t1=T.l1(4) + 0.1, text="رماد البراكين", anchor="ash", dy=-130, size=85, bg=(200, 200, 210))
+    add(type="emoji", t0=T.w(4, 5), t1=T.l1(4) + 0.1, code="1f30b", x=0.82, y=0.13, size=120)
+    add(type="card", t0=T.w(4, 6), t1=T.l1(4) + 0.1, text="الحجارة", anchor="stones", dy=40, size=85, bg=W_)
     add(type="emoji", t0=T.w(5, 2), t1=T.l1(5) + 0.1, code="1f525", anchor="heat", size=140)
     add(type="emoji", t0=T.w(5, 6), t1=T.l1(5) + 0.1, code="1f4a7", x=0.3, y=0.13, size=120)
     add(type="card", t0=T.w(6, 3), t1=T.l1(8) + 0.1, text="قطع الجير", anchor="clast", dy=-60, size=85, bg=W_)
@@ -188,14 +188,14 @@ def overlays(T):
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="1f3d7", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
     add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 3), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.6, text="غدا: كم ثمن الكرة؟", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.6, text="غدا: ما ثمن الكرة؟", x=0.5, y=0.14, size=110, bg=W_)
     add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="2753", anchor="ball", dy=-50, size=110)
     return O
 
 
 def sfx(T):
     return [("whoosh", 0.1), ("ding", T.w(0, 6)), ("pop", T.w(1, 2)), ("whoosh", T.l0(2), -6), ("boing", T.w(2, 5)),
-            ("sting", T.l0(3)), ("pop", T.w(4, 2)), ("pop", T.w(4, 3)), ("pop", T.w(4, 5)), ("fizz", T.w(5, 2), -6),
+            ("sting", T.l0(3)), ("pop", T.w(4, 2)), ("pop", T.w(4, 4)), ("pop", T.w(4, 6)), ("fizz", T.w(5, 2), -6),
             ("pop", T.w(6, 3)), ("groan", T.w(7, 3), -8), ("ding", T.w(8, 2)), ("thud", T.w(9, 2)),
             ("bubble", T.w(9, 5), -8), ("fizz", T.w(10, 0), -10), ("ding", T.w(11, 5)), ("ding", T.w(12, 1)),
             ("clang", T.w(13, 2), -8), ("ding", T.l0(14)), ("boing", T.w(14, 6))]

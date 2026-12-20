@@ -328,12 +328,12 @@ def overlays(T):
     add(type="emoji", t0=T.w(0, 5), t1=T.l1(0) + 0.1, code="1f6f0_fe0f", anchor="sat", size=130)
     add(type="emoji", t0=T.w(1, 0), t1=T.w(1, 4), code="274c", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(1, 6), t1=T.l1(1) + 0.1, text="كابلات قاع البحر", x=0.5, y=0.13, size=100, bg=Y_)
-    add(type="card", t0=T.w(2, 4), t1=T.l1(2) + 0.1, text="20,000+ كيلومتر", x=0.5, y=0.13, size=100, bg=W_)
+    add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="عشرات آلاف الكيلومترات", x=0.5, y=0.13, size=82, bg=W_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="الكابل", anchor="cab", dy=-70, size=90, bg=W_)
-    add(type="card", t0=T.w(3, 5), t1=T.l1(3) + 0.1, text="خرطوم الحديقة", anchor="hose", dy=90, size=85, bg=G_)
+    add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="خرطوم الحديقة", anchor="hose", dy=90, size=85, bg=G_)
     add(type="emoji", t0=T.w(4, 0), t1=T.l1(4) + 0.1, code="1f914", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="خيوط الزجاج", anchor="fib", dy=-120, size=95, bg=B)
-    add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="شعرة", anchor="hair", dy=-60, size=90, bg=W_)
+    add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="شعرة", anchor="hair", dy=-60, size=90, bg=W_)
     add(type="emoji", t0=T.w(7, 0), t1=T.l1(7) + 0.1, code="26a1", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="مكرر الإشارة", anchor="rep", dy=-80, size=90, bg=Y_)
     add(type="emoji", t0=T.w(9, 2), t1=T.l1(9) + 0.1, code="1f6a2", anchor="ship", dy=-40, size=130)
@@ -352,8 +352,8 @@ def overlays(T):
 
 def sfx(T):
     return [("whoosh", 0.1), ("pop", T.w(0, 5)), ("groan", T.w(1, 0), -8), ("riser", T.w(1, 6), -10),
-            ("ding", T.w(2, 4)), ("splash", T.l0(3), -8), ("pop", T.w(3, 5)), ("tick", T.w(4, 0)),
-            ("pop", T.w(5, 2)), ("pop", T.w(6, 4)), ("fizz", T.w(7, 0), -8), ("riser", T.w(8, 4), -10),
+            ("ding", T.w(2, 2)), ("splash", T.l0(3), -8), ("pop", T.w(3, 4)), ("tick", T.w(4, 0)),
+            ("pop", T.w(5, 2)), ("pop", T.w(6, 3)), ("fizz", T.w(7, 0), -8), ("riser", T.w(8, 4), -10),
             ("splash", T.l0(9), -8), ("thud", T.w(10, 2), -6), ("clang", T.w(11, 3), -4), ("boing", T.w(12, 2)),
             ("ding", T.w(13, 5)), ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
 
