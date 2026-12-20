@@ -1,21 +1,16 @@
 {
  "k": 2,
- "path": "/tmp/takes/FS-P027/L09.c1.wav",
- "score": 1,
+ "score": 2,
  "ear_bad": [],
- "sound": [
-  [
-   "بِيِغْرَق",
-   "vowel_rare",
-   "i heard i-long: 3% of his 422"
-  ]
- ],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "«اللي» 0.27s, dip 0 ms before the next word (he: ~0.14 s, no dip)"
+ ],
  "unref": [
   "بِيِغْرَق",
   "سَاكِت"
@@ -23,35 +18,53 @@
  "heard": {
   "W": "اللي بيغرق ساكت",
   "E": "اللي بيغرق ساكت",
-  "C": "اللي بيغرق ساكت"
+  "C": "اللي بيغرق سكت"
  },
- "phones": "< a ll i b ii y a g r a < s aa k i d",
- "ipa": "a l i b j e ʒ ə n s ɛ k t",
+ "phones": "l l ii b y a g r a < u s aa k a t",
+ "ipa": "i l l iː b iː ʒ r a s ɛ k t",
  "words": [
   [
    "اللي",
    0.0,
-   0.207
+   0.271
   ],
   [
    "بيغرق",
-   0.207,
-   0.667
+   0.271,
+   0.811
   ],
   [
    "ساكت.",
-   0.667,
-   1.287
+   0.811,
+   1.401
   ]
  ],
  "say": "اللِّي بيغرق، سَاكِت.",
  "i": 9,
  "text": "اللي بيغرق… ساكت.",
- "takes": 2,
- "sec": 161,
+ "takes": 10,
+ "sec": 893,
  "all_scores": [
   2,
-  1
+  7,
+  10,
+  4,
+  5,
+  3,
+  5,
+  4,
+  5,
+  10
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P027_L09_line/L09.wav",
+   "say": "اللِّي بيغرق، سَاكِت.",
+   "pace": 0.0
+  }
+ ]
 }
