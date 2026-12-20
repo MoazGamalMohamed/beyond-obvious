@@ -263,7 +263,7 @@ def overlays(T):
     add(type="card", t0=T.w(6, 5), t1=T.l1(6) + 0.1, text="ملقط الحديد", anchor="grip", dy=-90, size=100, bg=Y_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="ينفتح الملقط", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="ببطء الماشي", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="بلا توقف", x=0.5, y=0.13, size=115, bg=Y_)
+    add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="بلا توقف", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="ينغلق الملقط", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(11, 3), t1=T.w(11, 5), text="ثقل الحديد", anchor="weight", dy=-70, size=100, bg=W_)
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="فلا يرتخي الحبل", x=0.5, y=0.13, size=100, bg=G_)

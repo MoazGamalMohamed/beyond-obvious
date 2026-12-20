@@ -198,8 +198,8 @@ def overlays(T):
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="ثمانية في ثمانية", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="المربعات الكبيرة", x=0.5, y=0.13, size=105, bg=W_)
     add(type="emoji", t0=T.w(4, 1), t1=T.l1(4) + 0.1, code="274c", x=0.5, y=0.24, size=130)
-    add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="سبعة مواضع", x=0.5, y=0.13, size=110, bg=Y_)
-    add(type="card", t0=T.l0(6), t1=T.l1(6) + 0.1, text="سبعة في سبعة", x=0.5, y=0.13, size=110, bg=(255, 150, 120))
+    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="سبعة مواضع", x=0.5, y=0.13, size=110, bg=Y_)
+    add(type="card", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="سبعة في سبعة", x=0.5, y=0.13, size=110, bg=(255, 150, 120))
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="كبر المربع قل عدد المواضع", x=0.5, y=0.13, size=88, bg=W_)
     add(type="card", t0=T.w(8, 6), t1=T.l1(8) + 0.1, text="المربع الأكبر", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="مربعات الأعداد من واحد إلى ثمانية", x=0.5, y=0.13,
