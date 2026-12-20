@@ -86,3 +86,4 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - Q047 (fork D): «بَيْضَتَانْ،» pausal dual lost -taan; «الْكَسْرْ،» lost r; «الْأَذْكَى» heard f/u → reworded. Q046 «اكْتُبِ» line-initial wasl i→u; H047 «تَكْبُرُ» u→i.
 - H048/Q048 (fork D): «فُولَاذ» dh→d (use حديد); «الْمَاءْ،» after tanks heard ti; «جَلِيدَ» a→u; «لِلسُّفُنِ» lost l; «كُوبِ»/«الْكُوبِ» k→q; «انْظُرْ» is unẓur (avoid); pausal «الْأُولَى،», dual «ـتَانْ،» and «خَلَطْتَ،» mangled before comma → reworded. Teaser cards: no «غدا:», narration words only.
 - Q049 (fork D): «تَصْغُرُ» heard ta/it → «تَقِلُّ».
+- Workbench speckle = coplanar layers: K.poly_prism outlines are (x,z) extruded along y; a flat sheet needs rot=(pi/2,0,0) (H026 sunshield).
