@@ -174,9 +174,9 @@ def shots(T):
         n = len(S.vs)
         order = sorted(range(n), key=lambda k: abs(k - (n - 1) / 2), reverse=True)    # sides first, key last
         for j, k in enumerate(order):
-            t0 = T.l0(12) + 0.25 * j
+            t0 = T.l0(12) + 0.18 * j
             e = K.ease_out(K.seg(t, t0, t0 + 0.35))
-            S.vs[k].location.z = 2.0 + 5.0 * (1 - e)
+            S.vs[k].location.z = 2.0 + 2.5 * (1 - e)
             K.hide(S.vs[k], t < t0)
         K.cam_orbit((0, 0, 3.0), 13.0, -12 + 8 * u, 8, 28)
     add(T.l0(12), b12, a12, "stones", WARM)
@@ -219,7 +219,7 @@ def overlays(T):
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="ليس فيها مضخات", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="بالجاذبية", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="لا يكاد يرى", x=0.5, y=0.13, size=115, bg=W_)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="شبرا كلما قطعت كيلومترا", x=0.5, y=0.13, size=110, bg=Y_)
+    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="شبرا كلما قطعت كيلومترا", x=0.5, y=0.13, size=88, bg=Y_)
     add(type="card", t0=T.w(9, 5), t1=T.l1(9) + 0.1, text="يحافظوا على الميل", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="ثلاث طبقات أقواس", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="خمسين مترا", anchor="hgt", dy=-60, size=105, bg=R)

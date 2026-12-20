@@ -107,3 +107,9 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - No face emojis (thinking/screaming/dizzy); object icons are fine.
 - Moving props (cars, trains) must stay inside the object they travel in; looking into a tube end-on needs the camera close to its axis.
 - Before a comma use the pausal form («الْبُرْجْ،») even after a grammar fix; «الْبُرْجُ،» failed both ears.
+
+## R2b lessons (Dec 20)
+- Cards carry only narrated words and plain numbers. No math symbols (= + × ÷ > ...) and no number lists that are not spoken; write the spoken phrase instead ("النصف", not "÷ 2").
+- Never keep one static far camera for a whole episode; move closer (dist 8-14) and cut to the object the line names.
+- Check card width on a still: long cards at size 110 overflow a 1080 frame; use 85-95 for 4+ words. Ruler labels (tdx) must point toward the frame centre.
+- Animated drops must start inside the frame, so the first frame of a shot is never empty.
