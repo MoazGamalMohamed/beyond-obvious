@@ -53,19 +53,19 @@ def shots(T):
 
     def a0(S, u, lt, t):
         setup(S, t, a=0.0, cut=t >= T.w(0, 3))
-        K.cam_orbit((0, 0, 2.4), 18.5 - 1.0 * u, -12 + 8 * u, 8, 28)
+        K.cam_orbit((0, 0, 2.6), 15.5 - 2.5 * u, -14 + 10 * u, 10, 28)
     add(0.0, scene, a0, "hook", WARM)
 
     def ap(S, u, lt, t):
         setup(S, t)
-        K.cam_orbit((0, 0, 2.4), 19.0, -30 + 60 * u, 12, 28)
+        K.cam_orbit((0, 0, 2.6), 15.0, -30 + 60 * u, 14, 28)
     add(T.l0(2), scene, ap, "pause", DARK)
 
     # the guess: 1.5 kg against the brick -> the brick side goes down
     def a1(S, u, lt, t):
         g = K.ease(K.seg(t, T.w(3, 3), T.w(3, 3) + 0.8))
         setup(S, t, a=-0.16 * g, C=False, kgh=True)
-        K.cam_orbit((0, 0, 2.4), 18.0, -8 + 6 * u, 8, 28)
+        K.cam_orbit((0, 0, 2.6), 13.5 - 1.0 * u, -10 + 8 * u, 10, 28)
     add(T.l0(3), scene, a1, "guess", WARM)
 
     # the honest balance: brick against 1 kg + half a brick
@@ -74,12 +74,16 @@ def shots(T):
         lift = 1.2 * K.ease(K.seg(t, tr, tr + 0.8))
         gone = t >= tr + 0.8
         setup(S, t, a=0.0, B=not gone, C=not gone, lift=lift, cut=t >= T.l0(6))
-        if t < T.l0(8):
-            K.cam_orbit((0, 0, 2.4), 18.0, -6 + 4 * u, 8, 28)
+        if t < T.l0(6):
+            K.cam_orbit((0, 0, 2.6), 14.0, -6 + 4 * u, 10, 28)
+        elif t < T.l0(8):
+            f = K.ease(K.seg(t, T.l0(6), T.l0(6) + 0.8))
+            K.cam_path(f, dict(target=(0, 0, 2.6), dist=14.0, yaw=-4, pitch=10, lens=28),
+                       dict(target=(2.2, 0, 2.6), dist=8.5, yaw=10, pitch=14, lens=28))
         else:
             f = K.ease(K.seg(t, T.l0(8), T.l0(8) + 1.0))
-            K.cam_path(f, dict(target=(0, 0, 2.4), dist=18.0, yaw=-4, pitch=8, lens=28),
-                       dict(target=(0, 0, 2.2), dist=16.5, yaw=-4, pitch=6, lens=28))
+            K.cam_path(f, dict(target=(2.2, 0, 2.6), dist=8.5, yaw=10, pitch=14, lens=28),
+                       dict(target=(0, 0, 2.4), dist=14.0, yaw=-4, pitch=8, lens=28))
     add(T.l0(5), scene, a2, "balance", SOFT)
 
     # the whole brick = two kilograms
@@ -88,9 +92,9 @@ def shots(T):
         setup(S, t, a=0.0, B=t >= T.l0(10), C=False, kg2=t >= T.l0(10), lift=0.8 * (1 - f))
         S.kg2.location.z = 0.06 + 0.8 * (1 - f)
         if t < T.l0(11):
-            K.cam_orbit((0, 0, 2.2), 16.5 + 1.5 * u, -4 - 6 * u, 6, 28)
+            K.cam_orbit((0, 0, 2.5), 13.0 + 1.0 * u, -8 - 6 * u, 10, 28)
         else:
-            K.cam_orbit((0, 0, 2.4), 18.0, -10 + 10 * K.seg(t, T.l0(11), T.l1(11)), 8, 28)
+            K.cam_orbit((0, 0, 2.4), 14.5, -14 + 12 * K.seg(t, T.l0(11), T.l1(11)), 10, 28)
     add(T.l0(9), scene, a3, "answer", WARM)
 
     # ---------------- teaser: a fridge, warm at the back ----------------
@@ -122,7 +126,7 @@ def overlays(T):
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="كيلوغرام ونصف طوبة", x=0.66, y=0.27, size=74, bg=W_)
     add(type="card", t0=T.l0(5), t1=T.l1(6) + 0.1, text="الطوبة", x=0.25, y=0.34, size=90, bg=Y_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="نزيل نصف طوبة", x=0.5, y=0.13, size=100, bg=R)
-    add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="نصف الطوبة = كيلوغرام", x=0.5, y=0.13, size=86, bg=Y_)
+    add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="نصف الطوبة كيلوغرام", x=0.5, y=0.13, size=86, bg=Y_)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="كيلوغرامان", x=0.5, y=0.13, size=120, bg=G_)
     add(type="emoji", t0=T.w(10, 2), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="معادلة", x=0.5, y=0.13, size=120, bg=B)
