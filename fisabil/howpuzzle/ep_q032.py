@@ -174,7 +174,7 @@ def overlays(T):
     add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="واقلب جميعها", anchor="mid", dy=0, size=100, bg=W_)
     add(type="card", t0=T.w(9, 3), t1=T.w(11, 7), text="3 صور", anchor="tray", dy=-30, size=105, bg=W_)
     add(type="card", t0=T.w(10, 4), t1=T.l1(11) + 0.1, text="7 صور", anchor="grid", dy=-30, size=105, bg=G_)
-    add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="صور يدك 7", anchor="tray", dy=-30, size=105, bg=G_)
+    add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="7 صور", anchor="tray", dy=-30, size=105, bg=G_)
     add(type="emoji", t0=T.w(12, 1), t1=T.l1(12) + 0.1, code="2705", x=0.5, y=0.12, size=120)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="ينجح دائما", x=0.5, y=0.22, size=110, bg=G_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 6), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)

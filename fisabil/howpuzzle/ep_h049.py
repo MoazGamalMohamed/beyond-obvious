@@ -247,7 +247,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.w(0, 3), text="فوق المريخ!", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="الرافعة الطائرة", anchor="crane", dy=-40, size=95, bg=Y_)
-    add(type="card", t0=T.w(2, 4), t1=T.l1(2) + 0.1, text="20000 كيلومتر في الساعة", x=0.5, y=0.13, size=82,
+    add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="20000 كيلومتر في الساعة", x=0.5, y=0.13, size=82,
         bg=W_)
     add(type="card", t0=T.w(3, 5), t1=T.l1(3) + 0.1, text="سبع دقائق", x=0.5, y=0.13, size=115, bg=R)
     add(type="card", t0=T.w(4, 5), t1=T.l1(4) + 0.1, text="يتوهج", x=0.5, y=0.13, size=120, bg=Y_)
@@ -267,7 +267,7 @@ def overlays(T):
 
 def sfx(T):
     return [("rumble", 0.1, -10), ("air", T.w(0, 3), -10), ("pop", T.w(1, 1)), ("whoosh", T.l0(2), -4),
-            ("pop", T.w(2, 4)), ("tick", T.w(3, 5)), ("tick", T.w(3, 5) + 0.5), ("fizz", T.w(4, 5), -6),
+            ("pop", T.w(2, 5)), ("tick", T.w(3, 5)), ("tick", T.w(3, 5) + 0.5), ("fizz", T.w(4, 5), -6),
             ("boom", T.w(5, 1), -6), ("groan", T.w(6, 2), -10), ("rumble", T.w(7, 2), -6), ("pop", T.w(8, 2)),
             ("pop", T.w(9, 3)), ("thud", T.w(10, 1), -6), ("pop", T.w(11, 4)), ("clang", T.w(12, 1), -8),
             ("boom", T.l1(12), -8), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
