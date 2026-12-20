@@ -402,7 +402,7 @@ def overlays(T):
     add(type="card", t0=T.w(5, 2), t1=T.l1(6) + 0.1, text="كيف تستوي؟", anchor="flat", dy=-80, size=100, bg=W_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="العجلات الأمامية", x=0.5, y=0.13, size=95, bg=Y_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="العجلات الخلفية", x=0.5, y=0.13, size=95, bg=B)
-    add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="تتباعد السكك", x=0.5, y=0.13, size=100, bg=W_)
+    add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="ترتفع إحدى السكتين", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="تتقارب السكتان", x=0.5, y=0.13, size=100, bg=G_)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="صفيحة المشط", anchor="comb", dy=-90, size=95, bg=Y_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="بسرعة الدرجات", x=0.5, y=0.13, size=100, bg=W_)
