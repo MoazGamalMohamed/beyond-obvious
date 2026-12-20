@@ -98,3 +98,4 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - «الْإِلِكْتِرُونَاتْ» (kasra on t) also failed both ears; say «الشُّحْنَاتُ السَّالِبَهْ» instead of electrons.
 - Names «أُويْلَرْ»/«أُويلَرْ» failed both ears (y heard as w-ii); describe as «عَالِمٌ شَهِيرْ» instead.
 - Mid-phrase tanween «عَالِمٌ» lost its -un in both ears; prefer an idafa («عَالِمُ الرِّيَاضِيَّاتِ») over tanween before a pause-less continuation.
+- Symbols (→ ← ½ etc.) not in Lalezar draw as a BOX (moaz Dec 20 03:28Z: «1859 ▯ 1869»). post.py now refuses any overlay text with a glyph missing from the font. Use narration words, not symbols.

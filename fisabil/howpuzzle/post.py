@@ -681,6 +681,11 @@ def make_ctx(ep_path, tl_path, frames, caps=True):
     C.fps = sj["fps"]
     C.n = sj["n"]
     C.ovs = ep.overlays(C.T) if hasattr(ep, "overlays") else []
+    _cp = set(int(x) for x in open(os.path.join(HERE, "fonts", "Lalezar.codepoints")).read().split())
+    for ov in C.ovs:
+        miss = [ch for ch in str(ov.get("text", "")) if not ch.isspace() and ord(ch) not in _cp]
+        if miss and ov.get("font", FONT) == FONT:
+            raise SystemExit("GLYPH MISSING in font (would draw a box): %r in %r" % ("".join(miss), ov.get("text")))
     C.words = C.T.words
     C.hl = set(getattr(ep, "HIGHLIGHT", []))
     C.caps = caps

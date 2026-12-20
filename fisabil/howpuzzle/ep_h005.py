@@ -354,7 +354,7 @@ def overlays(T):
     add(type="card", t0=T.w(0, 2), t1=T.l1(0) + 0.1, text="البحر الأحمر", anchor="red", dy=-60, size=80, bg=R)
     add(type="card", t0=T.w(0, 4), t1=T.l1(0) + 0.1, text="البحر المتوسط", anchor="med", dy=40, size=80, bg=W_)
     add(type="card", t0=T.w(1, 1), t1=T.w(1, 3), text="قناة السويس", x=0.5, y=0.14, size=120, bg=(255, 214, 40))
-    add(type="text", t0=T.w(1, 5), t1=T.l1(1) + 0.1, text="1859 → 1869", x=0.5, y=0.14, size=120, fill=W_)
+    add(type="text", t0=T.w(1, 5), t1=T.l1(1) + 0.1, text="عشر سنوات", x=0.5, y=0.14, size=120, fill=W_)
     add(type="card", t0=T.w(2, 6), t1=T.l1(2) + 0.1, text="بالفؤوس والسلال", x=0.5, y=0.14, size=100, bg=W_)
     add(type="card", t0=T.w(3, 3), t1=T.w(3, 7), text="عشرات الآلاف", x=0.5, y=0.14, size=115, bg=(255, 214, 40))
     add(type="emoji", t0=T.w(3, 8), t1=T.w(3, 10), code="1f525", x=0.3, y=0.15, size=150)
