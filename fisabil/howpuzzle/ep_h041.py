@@ -131,7 +131,7 @@ def shots(T):
         for k, d in enumerate(S.drops):
             q = (k / 16.0 + 0.35 * t) % 1.0
             d.location = (-2.4, -10 + 30 * q, 0.25)
-        K.cam_orbit((0, -4, 1.0), 30.0, -160 + 12 * u, 30, 28)
+        K.cam_orbit((0, -7, 0.5), 27.0, 172 + 8 * u, 52, 28)
     add(T.w(12, 2), b4, a4, "channels", DESERT)
 
     # ---------------- two thousand years: the facade at dusk ----------------
@@ -139,7 +139,7 @@ def shots(T):
         khazneh(S)
 
     def a5(S, u, lt, t):
-        K.cam_orbit((0, 0, 14.0), 50.0 - 4 * u, 12 - 10 * u, 5, 28)
+        K.cam_orbit((0, 0, 17.0), 56.0 - 4 * u, 12 - 10 * u, 5, 28)
     add(T.l0(13), b5, a5, "dusk", DUSK)
 
     # ---------------- teaser: a thousand bottles, one poisoned ----------------
@@ -187,7 +187,7 @@ def overlays(T):
     add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="إزالة، ولا إضافة", x=0.5, y=0.12, size=100, bg=W_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="القاعات", x=0.5, y=0.12, size=115, bg=Y_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="القنوات والسدود", x=0.5, y=0.12, size=100, bg=B)
-    add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="ألفي عام", x=0.5, y=0.12, size=120, bg=Y_)
+    add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="ألفي عام", x=0.5, y=0.86, size=120, bg=Y_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الزجاجة المسمومة", x=0.5, y=0.14, size=95, bg=W_)
     return O
