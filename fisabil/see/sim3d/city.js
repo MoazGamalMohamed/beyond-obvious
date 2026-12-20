@@ -3,7 +3,7 @@
 import * as THREE from './vendor/three.module.js';
 
 const GLW = 720, GLH = 1280;                 // GL resolution (CSS-upscaled to 1080x1920; the HTML text stays sharp)
-const vines = []; let VINE; let renderer, scene, camera, sun, hemi, snow, flakes, caps = [], people = [], EP;
+const vines = [], buildings = [], cars = []; let VINE, world; let renderer, scene, camera, sun, hemi, snow, flakes, caps = [], people = [], EP;
 
 // ---------- deterministic random ----------
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -38,6 +38,7 @@ function building(x, z, w, d, h, color, R) {
   const mD = new THREE.MeshStandardMaterial({ map: texD, roughness: 0.85 });
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [mD, mD, roof, roof, mW, mW]);
   m.position.set(x, h / 2, z); m.castShadow = m.receiveShadow = true; scene.add(m);
+  buildings.push({ m, x, z, w, d, h, tex, texD });
   // roof parapet + snow cap (grows with the first days of snow)
   const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, 1, d * 0.98),
     new THREE.MeshStandardMaterial({ color: 0xf7fbff, roughness: 1 }));
@@ -60,7 +61,7 @@ function car(x, z, rot, color) {
     wh.rotation.x = Math.PI / 2; wh.position.set(dx, 0.38, dz); g.add(wh);
   }
   g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
-  g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g);
+  g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g); cars.push(g);
   const cap = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1, 1.7), new THREE.MeshStandardMaterial({ color: 0xf7fbff, roughness: 1 }));
   cap.position.set(x, 1.85, z); cap.rotation.y = rot; cap.scale.y = 0.001; scene.add(cap);
   caps.push({ m: cap, base: 1.85, max: 0.35 });
@@ -153,8 +154,9 @@ function makeFlakes() {
 }
 
 // ---------- build ----------
+let EP_ = {};
 window.setup = function (ep) {
-  EP = ep;
+  EP = ep; EP_ = ep;
   renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(GLW, GLH, false); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -170,6 +172,8 @@ window.setup = function (ep) {
   sun.shadow.bias = -0.0006; scene.add(sun);
 
   const R = rng(11);
+  world = new THREE.Group(); scene.add(world);
+  const sceneAdd0 = scene.add.bind(scene);
   { // ivy texture: leafy alpha pattern
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
     const r2 = rng(5);
@@ -187,6 +191,7 @@ window.setup = function (ep) {
   // asphalt + sidewalks (buried by the snow plane as it rises)
   const grass = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({ color: 0x86c06c }));
   grass.rotation.x = -Math.PI / 2; grass.position.y = -0.06; scene.add(grass);
+  scene.add = o => world.add(o);                       // everything of the city goes in one group (so it can sink)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(640, 420), new THREE.MeshStandardMaterial({ color: 0x8b8f80 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.02, -60); ground.receiveShadow = true; scene.add(ground);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(1400, 14), new THREE.MeshStandardMaterial({ color: 0x40444c }));
@@ -239,9 +244,12 @@ window.setup = function (ep) {
     people.push({ g, x0: -200 + R() * 400, z: R() < 0.5 ? -9 + R() * 1.6 - 0.8 : 9 + R() * 1.6 - 0.8,
       v: (R() < 0.5 ? -1 : 1) * (0.9 + R() * 0.8), ph: R() * 6 });
   }
+  scene.add = sceneAdd0;
   snow = makeSnow();
   flakes = makeFlakes();
   window.TOWERS = towers;
+  window.C = { THREE, scene, camera, world, renderer, sun, hemi, flakes, trees, vines, buildings, cars, people, rng, lerp, clamp, smooth };
+  if (ep.init) ep.init(window.C);
 };
 
 // ---------- per frame ----------
@@ -262,6 +270,12 @@ window.draw = function (st) {
   camAt(st.shot, st.k, t);
   const cp0 = camera.position;
   for (const tr of trees) {
+    if (!st.growTrees) {
+      tr.g.scale.set(1, 1, 1);
+      const ddx = cp0.x - tr.g.position.x, ddz = cp0.z - tr.g.position.z;
+      tr.g.visible = tr.born === 0 && !(Math.hypot(ddx, ddz) < 4 && cp0.y < 9);
+      continue;
+    }
     if (d < tr.born) { tr.g.visible = false; continue; }
     tr.g.visible = true;
     const age = d - tr.born;
@@ -273,14 +287,16 @@ window.draw = function (st) {
     if (Math.hypot(dx, dz) < 0.5 * tr.s * sc + 1.2 && cp0.y < H + 3) tr.g.visible = false;
   }
   for (const v of vines) {
+    if (!st.growTrees) { v.m.visible = false; continue; }
     const vh = Math.min(v.h + 0.4, Math.max(0, (d - 1) * 0.9));
     v.m.visible = vh > 0.05; v.m.scale.y = Math.max(0.001, vh); v.m.position.y = vh / 2;
     v.m.material.alphaMap.repeat.set(4, Math.max(1, vh / 3));
   }
   people.forEach((p, i) => {
-    const gone = d > 8 ? true : d > 4 ? (i % 4 !== 0) : false;
+    const keep = st.people ?? (d > 8 ? 0 : d > 4 ? 0.25 : 1);
+    const gone = (i % 100) / 100 >= keep;
     p.g.visible = !gone;
-    let x = p.x0 + p.v * t;
+    let x = p.x0 + p.v * t * (st.walkSpeed ?? 1);
     x = ((x + 260) % 520 + 520) % 520 - 260;
     p.g.position.set(x, Math.abs(Math.sin(t * 6 + p.ph)) * 0.08, p.z);
     p.g.rotation.y = p.v > 0 ? Math.PI / 2 : -Math.PI / 2;
@@ -289,12 +305,13 @@ window.draw = function (st) {
   const n = Math.floor(flakes.N * fall), S = flakes.seed, box = 60;
   for (let i = 0; i < flakes.N; i++) {
     if (i >= n) { pos[i * 3 + 1] = -1e5; continue; }
-    const yy = ((S[i * 3 + 1] * box - t * 1.6) % box + box) % box;
-    pos[i * 3] = cp.x + (S[i * 3] - 0.5) * box + 2.2 * Math.sin(t * 0.9 + i);
+    const yy = ((S[i * 3 + 1] * box - t * (st.fallSpeed ?? 1.6)) % box + box) % box;
+    pos[i * 3] = cp.x + (S[i * 3] - 0.5) * box + (st.flutter ?? 2.2) * Math.sin(t * (st.flutterHz ?? 0.9) + i);
     pos[i * 3 + 1] = cp.y - box / 2 + yy;
     pos[i * 3 + 2] = cp.z + (S[i * 3 + 2] - 0.5) * box + 1.5 * Math.cos(t * 0.7 + i);
   }
   flakes.pts.geometry.attributes.position.needsUpdate = true;
+  flakes.pts.material.size = st.flakeSize ?? 0.55;
   // under the canopy the light turns green and soft
   const shade = clamp((d - 25) / 60);
   scene.fog.color = new THREE.Color(0xb3e1ff).lerp(new THREE.Color(0xbdebd6), shade * 0.6);
@@ -302,5 +319,6 @@ window.draw = function (st) {
   const ch = Math.max(0, camera.position.y - 20) * 2.2;
   scene.fog.near = lerp(150, 60, shade) + ch; scene.fog.far = lerp(950, 600, shade) + ch * 2.5;
   sun.intensity = 2.5; hemi.intensity = 1.1;
+  if (EP_.update) EP_.update(window.C, st);
   renderer.render(scene, camera);
 };

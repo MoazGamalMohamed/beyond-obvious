@@ -1,0 +1,178 @@
+// Reusable mechanics for the what-if episodes: rising fills, falling objects, crowds, low-poly animals, balloons.
+// Every function takes the city handle C (window.C) and is deterministic in t.
+
+/** A rising surface (honey, sand, chocolate, balls, foam...). Returns {mesh, set(h, t)}. */
+export function fill(C, o) {
+  const { THREE } = C;
+  const geo = new THREE.PlaneGeometry(1600, 1600, 160, 160);
+  geo.rotateX(-Math.PI / 2);
+  const base = geo.attributes.position.array.slice();
+  const M = o.physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+  const mat = new M(Object.assign({ color: o.color, roughness: o.rough ?? 0.8, metalness: 0 }, o.mat || {}));
+  if (o.tex) { const t = o.tex(C); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(o.rep || 160, o.rep || 160);
+    t.colorSpace = THREE.SRGBColorSpace; mat.map = t; }
+  let colA = null, cBase, cCrest;
+  if (o.crest) {
+    colA = new Float32Array(base.length); geo.setAttribute('color', new THREE.BufferAttribute(colA, 3));
+    mat.vertexColors = true; mat.color.set(0xffffff); cBase = new THREE.Color(o.color); cCrest = new THREE.Color(o.crest);
+  }
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.receiveShadow = true; C.scene.add(mesh);
+  const amp = o.amp ?? 0.25, wl = o.wl ?? 0.12, speed = o.speed ?? 0.4;
+  return {
+    mesh,
+    set(h, t) {
+      mesh.visible = h > 0.03;
+      mesh.position.y = h - 0.1;
+      if (amp > 0) {
+        const p = geo.attributes.position.array;
+        for (let i = 0; i < p.length; i += 3) {
+          const x = base[i], z = base[i + 2];
+          const w = Math.sin(x * wl + t * speed) * Math.cos(z * wl * 1.3 - t * speed * 0.7) + 0.5 * Math.sin((x + z) * wl * 2.1 + t * speed * 1.4);
+          p[i + 1] = amp * w;
+          if (colA) {
+            const k = Math.max(0, Math.min(1, 0.5 + 0.5 * Math.sin(x * 0.09 + Math.sin(z * 0.05) * 3 + t * 0.2) * Math.cos(z * 0.07 - t * 0.1)));
+            const kk = k * k * k;
+            colA[i] = cBase.r + (cCrest.r - cBase.r) * kk; colA[i + 1] = cBase.g + (cCrest.g - cBase.g) * kk; colA[i + 2] = cBase.b + (cCrest.b - cBase.b) * kk;
+          }
+        }
+        if (colA) geo.attributes.color.needsUpdate = true;
+        geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+      }
+      if (mat.map && o.flow) mat.map.offset.set(t * o.flow, t * o.flow * 0.6);
+    },
+  };
+}
+
+/** Canvas texture helper. */
+export function canvasTex(C, size, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  return new C.THREE.CanvasTexture(c);
+}
+
+/** Recolour the falling particles (petals by default). pal = [[r,g,b] 0..1, ...] */
+export function flakeColors(C, pal) {
+  const col = C.flakes.pts.geometry.attributes.color;
+  for (let i = 0; i < col.count; i++) { const q = pal[i % pal.length]; col.setXYZ(i, q[0], q[1], q[2]); }
+  col.needsUpdate = true;
+}
+
+/** Objects falling from the sky around the camera (InstancedMesh). rate 0..1 of N visible. */
+export function rain(C, o) {
+  const { THREE } = C;
+  const N = o.N || 600;
+  const im = new THREE.InstancedMesh(o.geo, o.mat, N);
+  im.castShadow = true; im.frustumCulled = false; C.scene.add(im);
+  const R = C.rng(o.seed || 9), S = [];
+  for (let i = 0; i < N; i++) S.push([R(), R(), R(), R()]);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+  return {
+    im,
+    set(rate, t, ground = 0, scale = 1) {
+      const cp = C.camera.position, n = Math.floor(N * rate), box = o.box || 80, H = o.height || 70, sp = o.speed || 14;
+      for (let i = 0; i < N; i++) {
+        const s = S[i];
+        if (i >= n) { sc.set(0, 0, 0); m4.compose(v.set(0, -1e4, 0), q, sc); im.setMatrixAt(i, m4); continue; }
+        const y = ground + ((s[1] * H - t * sp) % H + H) % H;
+        v.set(cp.x + (s[0] - 0.5) * box, y, cp.z - 10 + (s[2] - 0.5) * box);
+        e.set(t * (2 + s[3] * 4), t * 3 * s[0], s[2] * 6); q.setFromEuler(e);
+        sc.setScalar(scale * (o.size || 1) * (0.7 + 0.6 * s[3]));
+        m4.compose(v, q, sc); im.setMatrixAt(i, m4);
+      }
+      im.instanceMatrix.needsUpdate = true;
+    },
+  };
+}
+
+/** A crowd of simple people (InstancedMesh) standing on streets / park. set(n) shows the first n. */
+export function crowd(C, N = 24000) {
+  const { THREE } = C;
+  const body = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28, 0.32, 1.3, 6), new THREE.MeshStandardMaterial({ roughness: 0.8 }), N);
+  const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.26, 8, 6), new THREE.MeshStandardMaterial({ roughness: 0.8 }), N);
+  const cols = [0xe74c3c, 0x3498db, 0x2ecc71, 0xf1c40f, 0x9b59b6, 0xe67e22, 0x1abc9c, 0xff6f91, 0xffffff, 0x34495e];
+  const skin = [0xf1c27d, 0xc68642, 0x8d5524, 0xe0ac69];
+  const R = C.rng(21), P = [];
+  // places: sidewalks and road first, then the park, then the far streets
+  const spots = [];
+  for (let x = -250; x < 250; x += 0.9) for (let z = -10.5; z <= 10.5; z += 0.9) spots.push([x, z, 0]);
+  for (let x = -250; x < 250; x += 0.95) for (let z = 13; z <= 72; z += 0.95) spots.push([x, z, 1]);
+  spots.sort((a, b) => (a[2] - b[2]) || (R() - 0.5));
+  const c = new THREE.Color(), m4 = new THREE.Matrix4();
+  for (let i = 0; i < N; i++) {
+    const s = spots[i % spots.length];
+    P.push([s[0] + (R() - 0.5) * 0.3, s[1] + (R() - 0.5) * 0.3, R() * 6]);
+    body.setColorAt(i, c.setHex(cols[Math.floor(R() * cols.length)])); head.setColorAt(i, c.setHex(skin[Math.floor(R() * 4)]));
+  }
+  body.castShadow = true; C.scene.add(body); C.scene.add(head);
+  return {
+    set(n, t) {
+      for (let i = 0; i < N; i++) {
+        const p = P[i];
+        if (i >= n) { m4.makeScale(0, 0, 0); body.setMatrixAt(i, m4); head.setMatrixAt(i, m4); continue; }
+        const b = Math.abs(Math.sin(t * 5 + p[2])) * 0.06;
+        m4.makeTranslation(p[0], 0.65 + b, p[1]); body.setMatrixAt(i, m4);
+        m4.makeTranslation(p[0], 1.55 + b, p[1]); head.setMatrixAt(i, m4);
+      }
+      body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true;
+    },
+  };
+}
+
+function mesh(C, geo, color, o = {}) {
+  const m = new C.THREE.Mesh(geo, new C.THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.75, flatShading: true }, o)));
+  m.castShadow = true; return m;
+}
+
+/** Low-poly cat (about 0.3 m tall at scale 1, facing +x). Returns {g, legs, tail, head}. */
+export function cat(C, color = 0xf4a259, stripe = 0xc96f2e) {
+  const { THREE } = C, g = new THREE.Group(), B = (w, h, d, c) => mesh(C, new THREE.BoxGeometry(w, h, d), c);
+  const body = B(0.5, 0.2, 0.2, color); body.position.y = 0.25; g.add(body);
+  for (let k = 0; k < 3; k++) { const s = B(0.06, 0.205, 0.205, stripe); s.position.set(-0.12 + k * 0.12, 0.25, 0); g.add(s); }
+  const head = new THREE.Group(); head.position.set(0.3, 0.36, 0); g.add(head);
+  const hd = B(0.2, 0.18, 0.2, color); head.add(hd);
+  for (const z of [-0.06, 0.06]) {
+    const ear = mesh(C, new THREE.ConeGeometry(0.045, 0.08, 4), color); ear.position.set(-0.01, 0.12, z); head.add(ear);
+    const eye = mesh(C, new THREE.SphereGeometry(0.028, 8, 6), 0x9be15d, { emissive: 0x2a5e00, flatShading: false }); eye.position.set(0.1, 0.02, z * 0.9); head.add(eye);
+    const pup = mesh(C, new THREE.SphereGeometry(0.014, 6, 4), 0x111111); pup.position.set(0.125, 0.02, z * 0.9); head.add(pup);
+  }
+  const nose = mesh(C, new THREE.SphereGeometry(0.018, 6, 4), 0xff8fa3); nose.position.set(0.105, -0.03, 0); head.add(nose);
+  const legs = [];
+  for (const [x, z] of [[0.18, 0.07], [0.18, -0.07], [-0.18, 0.07], [-0.18, -0.07]]) {
+    const pv = new THREE.Group(); pv.position.set(x, 0.2, z); g.add(pv);
+    const l = B(0.06, 0.2, 0.06, color); l.position.y = -0.1; pv.add(l); legs.push(pv);
+  }
+  const tail = new THREE.Group(); tail.position.set(-0.25, 0.3, 0); g.add(tail);
+  const tl = B(0.05, 0.3, 0.05, stripe); tl.position.y = 0.14; tail.add(tl); tail.rotation.z = 0.5;
+  return { g, legs, tail, head };
+}
+
+/** Walk cycle for anything built with legs/tail/head groups. */
+export function walk(a, t, speed = 1) {
+  a.legs.forEach((l, i) => { l.rotation.z = 0.5 * Math.sin(t * 6 * speed + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI : 0)); });
+  if (a.tail) a.tail.rotation.x = 0.35 * Math.sin(t * 2.2);
+  if (a.head) a.head.rotation.y = 0.15 * Math.sin(t * 0.9);
+}
+
+/** Party balloon (about 0.3 m at scale 1) on a string. */
+export function balloon(C, color) {
+  const { THREE } = C, g = new THREE.Group();
+  const b = mesh(C, new THREE.SphereGeometry(0.15, 12, 10), color, { roughness: 0.3, flatShading: false }); b.scale.y = 1.15; b.position.y = 1.0; g.add(b);
+  const s = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.85, 3), new THREE.MeshBasicMaterial({ color: 0xffffff })); s.position.y = 0.45; g.add(s);
+  return g;
+}
+
+/** Soft sky reflections for glossy fills (honey, chocolate, water-like). Call once in init. */
+export function skyEnv(C, top = 0xbfe4ff, bottom = 0x6f8f5a) {
+  const { THREE } = C;
+  const sc = new THREE.Scene();
+  const geo = new THREE.SphereGeometry(10, 32, 16);
+  const col = [], a = new THREE.Color(top), b = new THREE.Color(bottom), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const k = (p.getY(i) / 10 + 1) / 2; const c = b.clone().lerp(a, Math.pow(k, 0.7)); col.push(c.r, c.g, c.b); }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  sc.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  const sunb = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff6d8 }));
+  sunb.position.set(-5, 7, 4); sc.add(sunb);
+  const pm = new THREE.PMREMGenerator(C.renderer);
+  return pm.fromScene(sc, 0.02).texture;
+}

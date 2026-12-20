@@ -20,7 +20,8 @@ const [, , EP, OUT, ...rest] = process.argv;
   await p.goto(`http://127.0.0.1:${port}/index.html?ep=${EP}`);
   await p.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
   await p.evaluate(() => document.fonts.ready);
-  const { dur, fps } = await p.evaluate(() => ({ dur: window.EP.dur, fps: window.EP.fps }));
+  const { dur, fps, meta } = await p.evaluate(() => ({ dur: window.EP.dur, fps: window.EP.fps, meta: window.EP.meta || {} }));
+  if (OUT !== '--stills') fs.writeFileSync(OUT + '.json', JSON.stringify(Object.assign({ dur, fps }, meta)));
   if (OUT === '--stills') {
     const dir = rest[0]; fs.mkdirSync(dir, { recursive: true });
     for (const t of rest.slice(1)) {

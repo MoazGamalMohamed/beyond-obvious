@@ -38,7 +38,7 @@ function stats(d) {
 }
 
 export default {
-  dur: DUR, fps: 30,
+  dur: DUR, fps: 30, meta: { title: 'لو كل شجرة طولت متر كل يوم؟', reveal: 26.5, ask: 33.0, rew: [3.0, 4.3], sound: 'birds' },
   frame(t) {
     let d, shot, k, cap = '', fact = '', title = '', rw = 0, flash = 0, scan = 0, capA = 1, sub = '', subA = 0, titleA = 0;
     if (t < 3.0) {                       // hook: the end state
@@ -65,7 +65,7 @@ export default {
     const titleS = 1.0;
     const day = Math.floor(d + 1e-6);
     return {
-      t, d, shot, k, fall: 0.6,
+      t, d, shot, k, fall: 0.6, growTrees: true,
       day: 'اليوم ' + AR(day), big: AR(day) + ' م', lbl: 'زيادة في طول كل شجرة', titleS, fact: fact, factA: fact ? 1 : 0,
       stats: stats(d), bar: d / END_D, hudA: t >= 3.0 && t < 4.3 ? 0.6 : 1,
       title, titleA, cap, capA, sub, subA, rw, flash, scan,
