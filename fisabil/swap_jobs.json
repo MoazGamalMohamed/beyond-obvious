@@ -1,36 +1,27 @@
 {
- "shards": 3,
+ "shards": 2,
  "jobs": [
   {
    "code": "FS-A16",
-   "base": "gpu_takes_d16/FS-A16",
+   "base": "gpu_takes_d16/FS-A16b",
    "line": 2,
    "words": "*",
-   "k": 24,
-   "min_clean": 2,
+   "k": 40,
+   "min_clean": 1,
    "strict_pace": true,
    "keep_top": 2,
-   "why": "Dec 20 sweep: «حبّاية» shadda ب (retry)"
+   "why": "Dec 20 sweep: «حبّاية» shadda ب (retry 2 runners, k 40)"
   },
   {
-   "code": "FS-P018",
-   "base": "gpu_takes_d16/FS-P018",
-   "line": 1,
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16c",
+   "line": 2,
    "words": "*",
-   "k": 24,
-   "min_clean": 2,
+   "k": 40,
+   "min_clean": 1,
    "strict_pace": true,
-   "why": "Dec 20 sweep: «السلّم» shadda ل (relaunch, run cancelled)"
-  },
-  {
-   "code": "FS-P018",
-   "base": "gpu_takes_d16/FS-P018b",
-   "line": 7,
-   "words": "*",
-   "k": 24,
-   "min_clean": 2,
-   "strict_pace": true,
-   "why": "Dec 20 sweep: «وغطّي» shadda ط (relaunch)"
+   "keep_top": 2,
+   "why": "Dec 20 sweep: «حبّاية» shadda ب (retry 2 runners, k 40)"
   }
  ]
 }
