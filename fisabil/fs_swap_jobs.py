@@ -76,6 +76,8 @@ for j in jobs:
     env.pop("FS_SPEED", None)
     if j.get("strict_pace"):               # the run must END UP within fs_pace.TOL of the episode (fixing a pace fault)
         env["FS_SWAP_PACE_STRICT"] = "1"
+    if j.get("pace_tol"):                  # Dec 20 (A16 L2 «…؟!» is 0.45 off the episode pace in the aired take too):
+        env["FS_PACE_TOL"] = str(j["pace_tol"])   # allow a whole-line take as far off pace as the take it replaces
     if j.get("tries"):                     # clean donors to try in turn before giving up
         env["FS_SWAP_TRIES"] = str(j["tries"])
     if j.get("donor"):                     # a finished take (any line) with the same word clean, e.g. ".../L01"
