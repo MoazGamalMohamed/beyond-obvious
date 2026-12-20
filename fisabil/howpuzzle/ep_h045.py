@@ -216,7 +216,7 @@ def overlays(T):
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="رقائق السيليكون", x=0.5, y=0.12, size=100, bg=W_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="طبقتان", x=0.5, y=0.1, size=115, bg=Y_)
     add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="زيادة في الشحنات السالبة", anchor="top", dy=0, size=72, bg=B)
-    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="نقص في الشحنات السالبة", anchor="bot", dy=90, size=72, bg=W_)
+    add(type="card", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="نقص في الشحنات السالبة", x=0.5, y=0.12, size=72, bg=W_)
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="قوة", anchor="top", dy=0, size=110, bg=G_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="يحرر الشحنات", anchor="top", dy=0, size=85, bg=Y_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="إلى فوق", anchor="top", dy=0, size=105, bg=G_)
