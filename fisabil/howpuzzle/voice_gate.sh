@@ -15,4 +15,4 @@ for t in $(seq 1 "$N"); do
   echo "try $t: re-voicing lines $bad"
   python3 "$HERE/vo.py" "$EP" "$W" --reuse --redo "$bad" > /dev/null || exit 2
 done
-python3 "$HERE/ear.py" "$W" 2>/dev/null | grep -E "BOTH|RESULT"; exit 1
+python3 "$HERE/ear.py" "$W" 2>/dev/null | grep -E "^line .. XX|BOTH|RESULT"; exit 1
