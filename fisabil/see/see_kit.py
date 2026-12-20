@@ -199,7 +199,14 @@ def caption(c, t, t0, t1, text, y, size, color=WHITE, font="x", pop=0.28, out=0.
     if color == GOLD:
         boxed(c, text, W / 2, y, size * 0.86, a, 0.9 + 0.1 * back(k), wipe=seg(t, t0, t0 + 0.2))
     else:
-        draw_text(c, text, W / 2, y, size, color, font, a, 1.0 + 0.35 * (1 - ease_out(k)))
+        img = text_img(text, size, color, font, True)
+        sc = min(1.0, MAXW / img.width())
+        wv = img.width() * sc
+        wk = ease_out(seg(t, t0, t0 + 0.45))
+        c.save()
+        c.clipRect(skia.Rect.MakeLTRB(W / 2 + wv / 2 - wv * wk - 8, 0, W, H))
+        draw_text(c, text, W / 2, y + (1 - ease_out(k)) * 18, size, color, font, a)
+        c.restore()
 
 
 # ---------------- backdrop ----------------
@@ -629,3 +636,10 @@ def zoom_through(f, t, cuts, pre=0.14, post=0.2):
         acc += cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     f[..., :3] = (acc // n).astype(np.uint8)
     return f
+
+
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def ar_num(n):
+    return str(int(n)).translate(AR_DIGITS)

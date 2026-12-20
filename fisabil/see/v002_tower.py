@@ -135,6 +135,48 @@ for i in range(46):
     SKYLINE.append((x, rng.uniform(22, 60), rng.uniform(25, 140) * (1.3 if abs(x) < 400 else 0.8)))
 SKYLINE.sort(key=lambda b: -b[2])
 WIN = [(rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0.4, 1)) for _ in range(1600)]
+FAR = sorted([(rng.uniform(-1400, 1400), rng.uniform(30, 80), rng.uniform(40, 230)) for _ in range(60)], key=lambda b: -b[2])
+CLOUDS = [(rng.uniform(-300, 1400), rng.uniform(560, 1000), rng.uniform(140, 300), rng.uniform(10, 26), rng.uniform(0.2, 0.45))
+          for _ in range(6)]
+STARS = [(rng.uniform(0, W), rng.uniform(0, 1250), rng.uniform(0.6, 2.2), rng.uniform(0, 6.28)) for _ in range(160)]
+TWIN = [(rng.uniform(-70, 70), rng.uniform(5, 690), rng.uniform(0, 1)) for _ in range(900)]   # tower window lights
+
+
+def life(c, t, s, gy, xo, night):
+    """Things that keep moving in every shot: stars, drifting clouds, a far skyline sliding by (parallax), birds."""
+    if night > 0.05:
+        for (x, y, r, ph) in STARS:
+            a = night * (0.45 + 0.55 * math.sin(t * 2.3 + ph) ** 2)
+            c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color=skia.Color(230, 235, 255, int(200 * a))))
+    for (x, y, w, sp, a) in CLOUDS:
+        X = (x - t * sp + 0.25 * xo) % 1800 - 360
+        p = skia.Paint(AntiAlias=True, Color=skia.Color(int(lerp(255, 70, night)), int(lerp(170, 70, night)),
+                                                       int(lerp(150, 120, night)), int(255 * a * 0.35)))
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, w * 0.18))
+        c.drawOval(skia.Rect.MakeXYWH(X, y, w, w * 0.22), p)
+        c.drawOval(skia.Rect.MakeXYWH(X + w * 0.25, y - w * 0.08, w * 0.5, w * 0.2), p)
+    sf = s * 0.55
+    for (x, w, h) in FAR:
+        X = 540 + xo * 0.45 + x * sf - t * 4
+        col = skia.Color(int(lerp(92, 30, night)), int(lerp(34, 26, night)), int(lerp(86, 74, night)), 235)
+        c.drawRect(skia.Rect.MakeXYWH(X - w * sf / 2, gy - h * sf, w * sf, h * sf), skia.Paint(AntiAlias=True, Color=col))
+
+
+def birds(c, t, t0, t1, y0=900):
+    if not t0 < t < t1:
+        return
+    k = (t - t0) / (t1 - t0)
+    p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3.2, StrokeCap=skia.Paint.kRound_Cap,
+                   Color=skia.Color(20, 14, 30, 230))
+    for i, (dx, dy) in enumerate([(0, 0), (-50, 30), (-95, 58), (-40, -36), (-90, -66), (-140, 12)]):
+        x = lerp(-200, W + 200, k) + dx
+        y = y0 - 140 * k + dy + 6 * math.sin(t * 3 + i)
+        fl = math.sin(t * 13 + i * 1.7) * 9
+        path = skia.Path()
+        path.moveTo(x - 16, y - fl)
+        path.quadTo(x - 7, y - 6, x, y)
+        path.quadTo(x + 7, y - 6, x + 16, y - fl)
+        c.drawPath(path, p)
 
 
 # ---------------- camera: px per metre + where ground sits ----------------
@@ -146,15 +188,16 @@ def camera(t):
     for (ta, sa, ga, xa), (tb, sb, gb, xb) in zip(keys, keys[1:]):
         if t <= tb:
             k = ease_io(seg(t, ta, tb))
-            return math.exp(lerp(math.log(sa), math.log(sb), k)), lerp(ga, gb, k), lerp(xa, xb, k)
+            sc = math.exp(lerp(math.log(sa), math.log(sb), k)) * (1 + 0.03 * math.sin(t * 0.33))
+            return sc, lerp(ga, gb, k), lerp(xa, xb, k) + 34 * math.sin(t * 0.21)
     return keys[-1][1:]
 
 
 def sky(c, dusk):
     """dusk 0 = golden hour, 1 = after sunset (deep blue)."""
-    top = [(int(lerp(26, 8, dusk)), int(lerp(20, 12, dusk)), int(lerp(70, 40, dusk)))]
-    mid = (int(lerp(150, 40, dusk)), int(lerp(60, 30, dusk)), int(lerp(110, 90, dusk)))
-    low = (int(lerp(255, 90, dusk)), int(lerp(140, 60, dusk)), int(lerp(70, 110, dusk)))
+    top = [(int(lerp(40, 10, dusk)), int(lerp(24, 14, dusk)), int(lerp(110, 60, dusk)))]
+    mid = (int(lerp(200, 70, dusk)), int(lerp(50, 30, dusk)), int(lerp(140, 150, dusk)))
+    low = (int(lerp(255, 40, dusk)), int(lerp(150, 120, dusk)), int(lerp(60, 170, dusk)))
     sh = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)],
                                         [skia.Color(*top[0]), skia.Color(*mid), skia.Color(*low)], [0, 0.55, 0.9])
     c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=sh))
@@ -185,7 +228,7 @@ def city(c, s, gy, xo, night):
     c.drawRect(skia.Rect.MakeLTRB(0, gy, W, H), skia.Paint(Color=skia.Color(10, 8, 20)))
 
 
-def draw_tower(c, s, gy, xo, rise=1.0, night=0.0, glint=0.0):
+def draw_tower(c, s, gy, xo, rise=1.0, night=0.0, glint=0.0, shadow_m=None, t=0.0):
     c.save()
     c.translate(540 + xo, gy)
     c.scale(s, s)
@@ -207,6 +250,20 @@ def draw_tower(c, s, gy, xo, rise=1.0, night=0.0, glint=0.0):
     lp.setColor(skia.Color(255, 230, 180, int(30 + 90 * night)))
     for y in range(0, 700, 5):
         c.drawLine(-80, -y, 80, -y, lp)
+    wp = skia.Paint(AntiAlias=True)
+    for (x, y, thr) in TWIN:                      # offices switching on one by one as it gets dark
+        on = clamp((night * 1.25 - thr) * 6)
+        if on > 0 and y < TOWER_H * rise:
+            col = ((255, 226, 150), (120, 230, 255), (255, 140, 210))[int(thr * 97) % 3]
+            wp.setColor(skia.Color(*col, int(230 * on * (0.8 + 0.2 * math.sin(t * 3 + x)))))
+            c.drawRect(skia.Rect.MakeXYWH(x, -y, max(1.4, 2.5 / s), max(1.0, 1.6 / s)), wp)
+    if shadow_m is not None and shadow_m < TOWER_H:   # sunlit above the Earth's shadow line
+        sh2 = skia.GradientShader.MakeLinear([skia.Point(0, -shadow_m), skia.Point(0, -shadow_m - 30)],
+                                             [skia.Color(255, 150, 60, 0), skia.Color(255, 160, 70, 170)])
+        c.drawRect(skia.Rect.MakeLTRB(-90, -TOWER_H - 2, 90, -shadow_m), skia.Paint(Shader=sh2))
+    if rise < 1:                                  # construction front: a bright scan line
+        y = TOWER_H * rise
+        K.glow(c, 0, -y, 90, (255, 240, 200), 0.6, 30)
     c.restore()
     # rim light on the sunset side
     rim = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2.4 / s,
@@ -228,10 +285,17 @@ def draw_tower(c, s, gy, xo, rise=1.0, night=0.0, glint=0.0):
         K.glow(c, 540 + xo, gy - TOWER_H * s, 6, (255, 60, 60), 0.9 * night, 6)
 
 
-def outline(c, path, x, gy, s, color, alpha, fill_a=0.15, dash=False, width=4):
+def outline(c, path, x, gy, s, color, alpha, fill_a=0.15, dash=False, width=4, trace=1.0):
     c.save()
     c.translate(x, gy)
     c.scale(s, s)
+    if trace < 1:                                       # pen draws the outline, then the fill floods in
+        p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=width / s,
+                       Color=skia.Color(*color, int(255 * alpha)), StrokeJoin=skia.Paint.kRound_Join)
+        p.setPathEffect(skia.TrimPathEffect.Make(0, max(0.001, trace)))
+        c.drawPath(path, p)
+        c.restore()
+        return
     c.drawPath(path, skia.Paint(AntiAlias=True, Color=skia.Color(*color, int(255 * fill_a * alpha))))
     p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=width / s,
                    Color=skia.Color(*color, int(255 * alpha)), StrokeJoin=skia.Paint.kRound_Join)
@@ -261,10 +325,11 @@ def hook(t):
     c = surf.getCanvas()
     s, gy = (GY - 330) / TOWER_H, GY
     sky(c, 0.15)
+    life(c, t, s, gy, 0, 0.15)
     city(c, s, gy, 0, 0.3)
     c.save()
     c.clipRect(skia.Rect.MakeLTRB(0, 0, W, gy - 70))
-    sun(c, 880, gy - 92, 46)                                   # last sliver above the roofline, seen from the street
+    sun(c, 880, gy - 92 + 22 * t / TH, 46)                    # last sliver above the roofline, still sinking
     c.restore()
     draw_tower(c, s, gy, 0, 1.0, 0.25, glint=0.9)
     # arrows: one at the ground sun, one at the lit top
@@ -295,7 +360,18 @@ def diagram(c, t, a):
     ecx, ecy = 540, 1380 + R
     sh = skia.GradientShader.MakeRadial(skia.Point(ecx, ecy), R,
                                         [skia.Color(20, 70, 140, int(255 * a)), skia.Color(40, 120, 200, int(255 * a))])
+    for (x, y, r, ph) in STARS:
+        c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color=skia.Color(230, 235, 255,
+                                                                         int(200 * a * (0.4 + 0.6 * math.sin(t * 2.3 + ph) ** 2)))))
     c.drawCircle(ecx, ecy, R, skia.Paint(AntiAlias=True, Shader=sh))
+    for i, rr in enumerate((R - 60, R - 160, R - 290)):          # the Earth turning: surface bands slide by
+        dp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3,
+                        Color=skia.Color(120, 190, 255, int(90 * a)))
+        dp.setPathEffect(skia.DashPathEffect.Make([60, 40], -t * (40 + 15 * i)))
+        c.drawCircle(ecx, ecy, rr, dp)
+    shade = skia.GradientShader.MakeLinear([skia.Point(200, 0), skia.Point(900, 0)],
+                                           [skia.Color(0, 0, 10, int(170 * a)), skia.Color(0, 0, 10, 0)])
+    c.drawCircle(ecx, ecy, R, skia.Paint(AntiAlias=True, Shader=shade))
     # tower on top of the curve (exaggerated)
     bx, by = 540, ecy - R
     th = 300
@@ -309,7 +385,7 @@ def diagram(c, t, a):
     c.drawPath(path, tp)
     # sun far right, low; its last ray grazes the Earth beyond the base and still reaches the top
     sx, sy = 1160, by - th + 10
-    sun(c, sx - 40, sy, 40, a)
+    sun(c, sx - 40, sy, 40 * (1 + 0.05 * math.sin(t * 3)), a)
     k = seg(t, B(50), B(52))
     # grazing ray: tangent to the circle, passing above the base
     tx = bx + 360
@@ -337,14 +413,23 @@ def body(t):
     dusk = smooth(seg(t, B(42), B(47))) * (1 - 0.0)
     night = max(dusk, smooth(seg(t, B(58), B(61))))
     sky(c, night)
+    life(c, t, s, gy, xo, night)
     sun_y = lerp(gy - 300, gy - 160, seg(t, 0, B(42))) + 260 * smooth(seg(t, B(42), B(46.5)))
     city(c, s, gy, xo, night)
     c.save()
     c.clipRect(skia.Rect.MakeLTRB(0, 0, W, gy - 70))
     sun(c, 880 + xo, sun_y, 46)
     c.restore()
-    rise = 0.3 + 0.7 * ease_io(seg(t, 0, B(6)))
-    draw_tower(c, s, gy, xo, rise, night, glint=smooth(seg(t, B(47), B(48.5))) * (1 - seg(t, B(57), B(58))))
+    rise = 0.12 + 0.88 * ease_io(seg(t, 0, B(6)))
+    # the Earth's shadow climbs the tower after the street-level sunset
+    sh_m = None
+    if t > B(42):
+        sh_m = lerp(0, 380, smooth(seg(t, B(43), B(49)))) + lerp(0, 330, seg(t, B(49), B(60)))
+    draw_tower(c, s, gy, xo, rise, night, glint=0.0, shadow_m=sh_m, t=t)
+    birds(c, t, B(8), B(22), 980)
+    if rise < 1:                                         # height counter riding on the construction front
+        ytop = gy - TOWER_H * rise * s
+        K.draw_text(c, K.ar_num(TOWER_H * rise) + " م", 540 + xo + 200, max(ytop, 560), 54, GOLD)
 
     # comparisons, true scale, standing beside the tower
     ek = [seg(t, B(9 + 2 * i), B(10.5 + 2 * i)) for i in range(3)]
@@ -357,7 +442,8 @@ def body(t):
         c.save()
         c.clipRect(skia.Rect.MakeLTRB(0, gy - TOWER_H * s - 4, W, H))
         drop = (1 - ease_out(k)) * 220
-        outline(c, eiffel_path(), 540 + 260, y0 - drop, s, GOLD, k * eo, 0.22)
+        tr = seg(t, B(9 + 2 * i), B(10.2 + 2 * i))
+        outline(c, eiffel_path(), 540 + 260, y0 - drop * 0, s, GOLD, k * eo, 0.22, trace=tr if tr < 1 else 1.0)
         c.restore()
         K.draw_text(c, CAPS["eif"], 540 + 410, y0 - EIFFEL_H * s * 0.5 - drop * 0.3, 38, GOLD, "m", k * eo)
     pk = [seg(t, B(17 + i), B(17.8 + i)) for i in range(6)]
@@ -393,6 +479,9 @@ def body(t):
                 if yy <= gy:
                     K.glow(c, 540 + xo, yy, 10 - j * 0.7, (255, 230, 150), 0.7 * (1 - j / 10), 6)
             c.drawCircle(540 + xo, y, 9, skia.Paint(AntiAlias=True, Color=skia.Color(255, 250, 220)))
+            if ta < B(40):                                # floor counter following the lift
+                fl_n = max(1, round(148 * ease_io(k)))
+                K.pill(c, "الدور " + K.ar_num(fl_n), 540 + xo + 175, y, 34, alpha=clamp(k * 8) * uo)
     if uk > 0 and uo > 0:
         side_measure(c, 540 + xo - 150, gy, gy - DECK_H * s, CAPS["deck"], uo, uk, left=True)
     hk = seg(t, B(6), B(7)) * (1 - seg(t, B(8.5), B(9)))
@@ -406,6 +495,11 @@ def body(t):
         c.clipRect(skia.Rect.MakeLTRB(0, gy - JED_H * s * ease_out(jk) - 2, W, H))
         outline(c, jeddah_path(), jx, gy, s, ICE, 0.95, 0.12, dash=True, width=4)
         c.restore()
+        ytop = gy - JED_H * s * ease_out(jk)
+        cp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=skia.Color(*ICE, 220))
+        c.drawLine(jx, ytop, jx, ytop - 40, cp)
+        c.drawLine(jx - 30, ytop - 40, jx + 70, ytop - 40, cp)
+        K.glow(c, jx + 70, ytop - 40, 6, (255, 70, 70), 0.9 * (math.sin(t * 6) > 0), 5)
         K.draw_text(c, CAPS["jed"], jx, gy + 46, 40, ICE, "m", jk)
         K.draw_text(c, CAPS["bk"], 540 + xo, gy + 46, 40, WHITE, "m", jk)
 
@@ -442,24 +536,70 @@ def body(t):
     return f
 
 
-HITS = [0.0, TH, TH + B(1.5), TH + B(13), TH + B(22), TH + B(26.5), TH + B(36.5), TH + B(46.8), TH + B(51.5),
-        TH + B(62)]
+# ---- the ~20 s edit (moaz Dec 20: "it could be 20 sec but full of life and colours") ----
+# The story clock above runs 80 beats; the edit keeps these pieces (story beats -> edit beats), hard cuts between.
+EDIT = [(0, 8.5, 0, 4.5), (9, 16.5, 4.5, 10), (30.5, 41, 10, 15), (41, 49.3, 15, 21), (49.3, 57.9, 21, 28),
+        (57.9, 66, 28, 32), (70.5, 76, 32, 35)]
+CUT_DUR = B(35)
 
 
-CUTS = [TH, TH + B(25.5), TH + B(49.3), TH + B(57.9)]
+def warp(te):
+    """Edit time (s, body) -> story time (s, body)."""
+    x = te / BEAT
+    for (a, b, na, nb) in EDIT:
+        if x < nb or (a, b, na, nb) == EDIT[-1]:
+            return B(a + (min(x, nb) - na) * (b - a) / (nb - na))
+    return te
+
+
+def unwarp(x):
+    """Story beat -> edit time (s, global) or None if that moment was cut."""
+    for (a, b, na, nb) in EDIT:
+        if a <= x <= b:
+            return TH + B(na + (x - a) * (nb - na) / (b - a))
+    return None
+
+
+HITS = [0.0, TH] + [h for h in (unwarp(x) for x in (1.5, 13, 36.5, 46.8, 51.5, 62)) if h is not None]
+
+
+def vivid(f, amt=1.18):
+    """Colour boost: push saturation without touching brightness."""
+    img = f[..., :3].astype(np.int32)
+    g = ((img[..., 0] * 77 + img[..., 1] * 150 + img[..., 2] * 29) >> 8)[..., None]
+    f[..., :3] = np.clip(g + (img - g) * amt, 0, 255).astype(np.uint8)
+    return f
 
 
 def frame(t):
-    f = hook(t) if t < TH else body(t - TH)
+    f = hook(t) if t < TH else body(warp(t - TH))
+    f = vivid(f)
     if t > 0:
         f = K.finish(f, t, BEAT, HITS, beat0=TH)
     return f
 
 
 def audio(path):
-    m = K.load_audio(MUSIC, MUSIC_START, DUR + TH + 0.5)
+    """One track, shaped to the story: muffles as the sun goes down, a breath of silence, then opens up on the
+    reveal; muffles again under «بس اللقب ده في خطر…» and lifts on the Jeddah Tower."""
+    from scipy.signal import butter, sosfilt
+    n_dur = CUT_DUR + TH
+    m = K.load_audio(MUSIC, MUSIC_START, n_dur + 0.5)
+    sos = butter(2, 650, "lowpass", fs=K.SR, output="sos")
+    lp = sosfilt(sos, m, axis=0).astype(np.float32)
+    tt = np.arange(len(m)) / K.SR
+    sg = lambda a, b: K.seg_arr(tt, a, b)
+    T = lambda x: unwarp(x) if unwarp(x) is not None else -100.0
+    muff = np.maximum(sg(T(42), T(46.2)) * (1 - sg(T(46.8), T(47.0))),            # sunset: the world goes dim
+                      sg(T(58.3), T(59.5)) * (1 - sg(T(61.9), T(62.1))))         # «in danger…»
+    gain = 0.85 + 0.15 * sg(TH, T(6))
+    gain = gain * (1 - (tt > T(46.45)) * (tt < T(46.8)))                         # a breath of silence before «اطلع بسرعة!»
+    gain = gain * (1 + 0.35 * sg(T(49.2), T(49.6)) * (1 - sg(T(56), T(57.5))))   # lift on «فوق: لسه شايفها!»
+    gain = gain * (1 + 0.3 * sg(T(62), T(62.3)))                                 # lift on the Jeddah Tower
+    mm = (m * (1 - muff)[:, None] + lp * muff[:, None] * 1.25) * gain[:, None]
     ev = [(h, K.sfx_ding(880 * 2 ** ((i % 5) * 2 / 12), 1.4, 0.05)) for i, h in enumerate(HITS[2:])]
-    K.write_wav(path, K.mix(m, ev, DUR + TH, music_gain=0.6, fade_out=2.0))
+    ev += [(T(46.8) - 2.2, K.sfx_rise(2.2, 160, 640, 0.045)), (T(62) - 2.0, K.sfx_rise(2.0, 140, 560, 0.04))]
+    K.write_wav(path, K.mix(mm, ev, n_dur, music_gain=0.6, fade_out=2.0))
 
 
 def all_text():
@@ -473,10 +613,10 @@ if __name__ == "__main__":
         from PIL import Image
         Image.fromarray(frame(float(sys.argv[2]))[..., :3]).save(sys.argv[3])
     elif cmd == "sheet":
-        ts = [TH + B(x) for x in (0, 3, 8, 14, 21, 27.5, 34, 38, 45, 47.8, 53, 56.5, 66, 75)]
+        ts = [TH + B(x) for x in (0.5, 2.5, 4.4, 6, 8.5, 11, 13.5, 16, 18.5, 20.3, 22, 25, 29, 31.5, 34)]
         K.sheet(frame, [0.0] + ts, sys.argv[2], cols=5, scale=0.3)
     elif cmd == "render":
         wav = sys.argv[2] + ".wav"
         audio(wav)
-        K.render(frame, DUR + TH, sys.argv[2], wav)
+        K.render(frame, CUT_DUR + TH, sys.argv[2], wav)
         os.remove(wav)
