@@ -59,8 +59,9 @@ def tunnel(S, n_rows=9, per=6):
         h = -1.8 + 3.6 * r / (n_rows - 1)
         if abs(h) < 0.2:
             h = 0.25 if h >= 0 else -0.3
-        lines = [K.sphere("sl%d_%d" % (r, i), (x, -1.9, stream_z(h, x)), 0.03, "n2", seg=6, rings=4)
-                 for i, x in enumerate([-7 + 0.35 * j for j in range(41)])]
+        xs = [-7 + 0.35 * j for j in range(41)]
+        lines = [K.cyl_between("sl%d_%d" % (r, i), (x0, -1.85, stream_z(h, x0)), (x1, -1.85, stream_z(h, x1)), 0.025,
+                               "n2", verts=6) for i, (x0, x1) in enumerate(zip(xs, xs[1:]))]
         K.join(lines, "line%d" % r)
         for k in range(per):
             S.dots.append(dict(o=K.sphere("dot%d_%d" % (r, k), (0, 0, 0), 0.12, "yellow" if h > 0 else "white",
