@@ -1,13 +1,17 @@
 {
  "k": 7,
- "path": "/tmp/takes/FS-B51/L04.c1.wav",
- "score": 1,
+ "score": 4,
  "ear_bad": [],
  "sound": [
   [
    "حِلْوَة",
    "not_like_moaz",
    "said [H i l w a], he says [H a l w aa] (distance 1.0)"
+  ],
+  [
+   "هَنْقُصَّهَا",
+   "vowel_rare",
+   "a heard u: 1% of his 304"
   ]
  ],
  "pauses": [],
@@ -15,7 +19,9 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 25 phones/s vs line 15"
+ ],
  "unref": [
   "وِإِلَّا",
   "كُنَّا",
@@ -24,60 +30,63 @@
  "heard": {
   "W": "ودي حاجة حلوة وإلا كنا هنقصها كل يوم",
   "E": "ودي حاجه حلوه و الا كنا هنقصها كل يوم",
-  "C": "ودي حاجة حلوة وإلا كنا هنقسها كل يوم"
+  "C": "ودي حاجة حلوة وإلا كنا هنقصها كل يوم"
  },
- "phones": "w ii d ii H a j a H i l w a w a < i l aa k u nn a h a n < uu S h aa k u ll i y a w m",
- "ipa": "w iː d i ħ a ɡ a ħ e l uː w u i n l a k u n n a h a n oː s h a k u n l i uː m",
+ "phones": "w a d i H a k a H i l w a w a < i ll aa k u nn a h a n < u SS U h a k u ll u y a w m",
+ "ipa": "w i d ħ a ɡ a ħ e l u w u ʔ i l l a k u n n a h a n ʔ u s u h a k u l l j uː m",
  "words": [
   [
    "ودي",
    0.0,
-   0.24
+   0.16
   ],
   [
    "حاجة",
-   0.24,
-   0.54
+   0.16,
+   0.4
   ],
   [
    "حلوة",
-   0.54,
-   0.94
+   0.4,
+   0.74
   ],
   [
    "وإلا",
-   0.94,
-   1.36
+   0.74,
+   1.16
   ],
   [
    "كنا",
-   1.36,
-   1.68
+   1.16,
+   1.48
   ],
   [
    "هنقصها",
-   1.68,
-   2.2
+   1.48,
+   2.02
   ],
   [
    "كل",
-   2.2,
-   2.44
+   2.02,
+   2.28
   ],
   [
    "يوم!",
-   2.44,
-   2.74
+   2.28,
+   2.56
   ]
  ],
- "say": "وِدِي حاجة حلوة، وِإِلَّا كُنَّا هنقصها كُلّ يُوم!",
- "i": 4,
+ "say": "وِدِي حاجة حلوة، وِإِلَّا كُنَّا هَنْءُصَّهَا كُلّ يُوم!",
  "text": "ودي حاجة حلوة… وإلا كنا هنقصها كل يوم!",
- "takes": 2,
- "sec": 193,
- "all_scores": [
-  3,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-B51_L04_line/L04.c9.wav",
+   "say": "وِدِي حاجة حلوة، وِإِلَّا كُنَّا هَنْءُصَّهَا كُلّ يُوم!",
+   "pace": 0.12
+  }
+ ]
 }
