@@ -218,7 +218,7 @@ export function herd(C, o) {
   const im = new THREE.InstancedMesh(o.geo, mat, N); im.castShadow = true; im.frustumCulled = false; C.scene.add(im);
   const R = C.rng(o.seed || 31), spots = [], P = [], c = new THREE.Color();
   for (let x = -250; x < 250; x += gap) for (let z = 13; z <= 72; z += gap) spots.push([x, z, (Math.abs(x + 20) + Math.abs(z - 40)) / 60 + R() * 0.8]);
-  for (let x = -250; x < 250; x += gap) for (let z = -10.5; z <= 10.5; z += gap) spots.push([x, z, 1.6 + R() * 1.5]);
+  for (let x = -250; x < 250; x += gap) for (let z = -10.5; z <= 10.5; z += gap) spots.push([x, z, o.mix != null ? Math.abs(x + 20) / 60 + o.mix + R() * 0.8 : 1.6 + R() * 1.5]);
   spots.sort((a, b) => a[2] - b[2]);
   for (let i = 0; i < N; i++) { const s = spots[i % spots.length]; P.push([s[0] + (R() - 0.5) * gap * 0.6, s[1] + (R() - 0.5) * gap * 0.6, R() * 6.3, R()]);
     im.setColorAt(i, c.setHex(o.cols[Math.floor(R() * o.cols.length)])); }
