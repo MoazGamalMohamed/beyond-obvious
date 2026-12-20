@@ -97,7 +97,9 @@ def word_ok(errs):
     """clean = no consonant swapped, dropped or added; at most one long-vowel letter missing/added"""
     cons = [e for e in errs if not ((e[0] in ("drop", "add") and (e[1] or e[2]) in VOWEL_LETTERS)
                                     or (e[0] == "swap" and e[1] in VOWEL_LETTERS and e[2] in VOWEL_LETTERS))]
-    vow = len(errs) - len(cons)
+    v = [e for e in errs if e not in cons]
+    # a dropped + an added long-vowel letter is ONE swap (Dec 20: «ويملا» heard «ويملى/ويملي» = final a spelled ى/ي)
+    vow = sum(e[0] == "swap" for e in v) + max(sum(e[0] == "drop" for e in v), sum(e[0] == "add" for e in v))
     return not cons and vow <= 1, cons
 
 
