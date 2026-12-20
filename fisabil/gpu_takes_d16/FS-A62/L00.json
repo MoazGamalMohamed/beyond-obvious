@@ -1,9 +1,14 @@
 {
  "k": 5,
- "path": "/tmp/takes/FS-A62/L00.c2.wav",
- "score": 0,
+ "score": 1,
  "ear_bad": [],
- "sound": [],
+ "sound": [
+  [
+   "المَرِّيخ",
+   "not_like_moaz",
+   "said [i l m a rr ii x U], he says [l m a r ii x a] (distance 1.2)"
+  ]
+ ],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -17,52 +22,54 @@
  ],
  "heard": {
   "W": "لو رحت المريخ أقدر أنط أعلى",
-  "E": "لو روحت المريخ اقدر انطه اعلي",
+  "E": "لو روحت المريخ اقدر انط اعلي",
   "C": "لو رحت المريخ أقدر أنط أعلى"
  },
- "phones": "l a w r u H t a l m a r ii x I < a E d a r < a n U TT U < a E l aa",
- "ipa": "l aʊ r ɔ f t e n m a r iː s a d a r a m u t u aː l a",
+ "phones": "l a w r u H t i l m a rr ii x U < a E D A r < a n U TT U < a E l a",
+ "ipa": "l aʊ r ɔ f t i n m a r iː x a d ɔ r ɔ n u t̪ u a l a",
  "words": [
   [
    "لو",
    0.0,
-   0.13
+   0.18
   ],
   [
    "رحت",
-   0.13,
-   0.33
+   0.18,
+   0.42
   ],
   [
    "المريخ",
-   0.33,
-   0.75
+   0.42,
+   0.84
   ],
   [
    "أقدر",
-   0.75,
-   1.13
+   0.88,
+   1.2
   ],
   [
    "أنط",
-   1.13,
-   1.47
+   1.2,
+   1.44
   ],
   [
    "أعلى؟",
-   1.47,
-   1.71
+   1.44,
+   1.76
   ]
  ],
- "say": "لَو رُحْت المريخ، أَءْدَر أَنُطّ أَعْلَى؟",
- "i": 0,
+ "say": "لَو رُحْت المَرِّيخ، أَأْدَر أَنُطّ أَعْلَى؟",
  "text": "لو رحت المريخ… أقدر أنط أعلى؟",
- "takes": 3,
- "sec": 125,
- "all_scores": [
-  5,
-  6,
-  0
- ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A62_L00_line/L00.c5.wav",
+   "say": "لَو رُحْت المَرِّيخ، أَأْدَر أَنُطّ أَعْلَى؟",
+   "pace": 0.05
+  }
+ ]
 }
