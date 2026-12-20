@@ -562,5 +562,29 @@ def valley(name, depth=26.0, river=7.0):
         if sd < 0:
             pts = pts[::-1]
         K.poly_prism("%s_bank%d" % (name, sd), pts, depth, "grass")
-    K.box(name + "_floor", (0, 0, -0.5), (21.0, depth, 1.0), "sand")
-    K.box(name + "_river", (0, 0, 0.02), (river, depth, 0.1), "water")
+    K.box(name + "_floor", (0, -40 + depth / 2, -0.5), (21.0, 80 + depth, 1.0), "sand")
+    K.box(name + "_river", (0, -40 + depth / 2, 0.02), (river, 80 + depth, 0.1), "water")
+    for sd in (-1, 1):     # low ground in front of the banks
+        K.box("%s_fg%d" % (name, sd), (sd * 45.0, -40.0 - depth / 2 + 0.01, -0.45), (69.0, 80.0, 1.0), "grass")
+
+
+# ---------------------------------------------------------------- chessboard (Q038, H038 teaser)
+def chessboard(name, loc=(0, 0, 0), size=1.0):
+    """8x8 board standing in the x-z plane facing -y; returns the tile dict {(ix, iy): obj}, row 0 at the top."""
+    dark = {(ix, iy) for ix in range(8) for iy in range(8) if (ix + iy) % 2 == 1}
+    t = tiles(name, 8, 8, size=size, gap=0.0, m="cream", hi=dark, hi_m="wood", loc=loc)
+    K.box(name + "_frame", (loc[0], loc[1] + 0.12, loc[2]), (8 * size + 0.7, 0.2, 8 * size + 0.7), "wood_d", bevel=0.06)
+    return t
+
+
+def voussoir_arch(name, R=2.0, th=0.7, n=9, depth=1.2, m="stone", parent=None):
+    """a semicircular arch of n wedge stones (dry-laid); returns the stones, keystone in the middle."""
+    out = []
+    for k in range(n):
+        a0, a1 = math.pi * k / n, math.pi * (k + 1) / n
+        g = 0.012
+        arc = [a0 + g + (a1 - a0 - 2 * g) * j / 4 for j in range(5)]
+        pts = [((R + th) * math.cos(a), (R + th) * math.sin(a)) for a in arc] + \
+              [(R * math.cos(a), R * math.sin(a)) for a in arc[::-1]]
+        out.append(K.poly_prism("%s_v%d" % (name, k), pts[::-1], depth, m, parent=parent))
+    return out
