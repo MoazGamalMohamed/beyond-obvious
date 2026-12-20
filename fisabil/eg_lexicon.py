@@ -1287,7 +1287,5 @@ LEX.update({"قطعوه": ("قَطَّعُوه", "cut stone = قطّع, shadda o
             "ماتطلعش": ("مَاتِطْلَعْش", "sukun on ط (moaz Dec 20 P017 «فبيطلع», family)", "moaz"),
             "بيطلعوا": ("بِيِطْلَعُوا", "sukun on ط (moaz Dec 20 P017 «فبيطلع», family)", "moaz"),
             "يطلعوا": ("يِطْلَعُوا", "sukun on ط (moaz Dec 20 P017 «فبيطلع», family)", "moaz"),
-            "تنقذ": ("تِنْقِز", "Egyptian tinʔiz: ق = hamza, ذ = ز (P017 Dec 20 heard MSA q)", "moaz"),
-            "بتنقذ": ("بِتِنْقِز", "family", "moaz"),
             "تاني": ("تَانِي", "taani, long aa (P017 Dec 20 heard tayni)", "moaz"),
             "سخن": ("سُخْن", "light س (P017 Dec 20 heard heavy ص)", "moaz")})
