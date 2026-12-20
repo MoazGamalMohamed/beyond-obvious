@@ -212,6 +212,14 @@ def groan(d=0.9):
     return _norm(_lp(x, 1500) * e)
 
 
+def buzz(d=0.45):
+    """wrong-answer buzzer: two short low square-ish pulses."""
+    t = _t(d)
+    x = np.tanh(3.0 * np.sin(2 * np.pi * 150 * t)) + 0.5 * np.tanh(3.0 * np.sin(2 * np.pi * 225 * t))
+    e = ((t % 0.22) < 0.17).astype(float) * np.exp(-1.5 * t / d)
+    return _norm(_lp(x, 2200) * e)
+
+
 def riser(d=1.8):
     n = int(d * SR)
     x = _sweep_noise(d, 300, 5000, 0.7)
