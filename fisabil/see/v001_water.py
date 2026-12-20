@@ -11,6 +11,7 @@ Every ball is drawn to true scale against the globe.
 """
 import os, sys, math
 import numpy as np
+import cv2
 import skia
 import see_kit as K
 from see_kit import W, H, seg, smooth, ease_out, ease_io, back, lerp, clamp, WHITE, GOLD, ICE
@@ -53,7 +54,7 @@ CAPS = {
     "p1": "اسمه الكوكب الأزرق…",
     "p2": "ومياهه كلها قطرة",
     "e1": "تابع: كل يوم رقم تشوفه بعينك",
-    "e2": "بكرة: كل دهب العالم في مكعب واحد؟",
+    "e2": "بكرة: أطول مبنى في العالم… قد إيه بجد؟",
     "brand": "شوف بعينك",
     "src": "المصدر: هيئة المسح الجيولوجي الأمريكية USGS و NASA",
 }
@@ -195,8 +196,8 @@ def body(t):
         hold = t < 0.05                                             # frame 0 already shows the full hook
         K.draw_text(c, CAPS["hook1"], 540, 300, 78, WHITE, alpha=1 - seg(t, T_RINGS, T_RINGS + .22),
                     scale=1 if hold else 0.96 + 0.04 * back(seg(t, 0, .3)))
-        K.draw_text(c, CAPS["hook2"], 540, 452, 104, GOLD, alpha=1 - seg(t, T_RINGS, T_RINGS + .22),
-                    scale=1 if hold else 0.9 + 0.1 * back(seg(t, 0.05, .45)))
+        K.boxed(c, CAPS["hook2"], 540, 456, 92, alpha=1 - seg(t, T_RINGS, T_RINGS + .22),
+                scale=1 if hold else 0.9 + 0.1 * back(seg(t, 0.05, .45)), wipe=seg(t, 0, 0.2))
     C(T_RINGS + 0.2, T_DRAIN - 0.1, CAPS["q1"], 310, 108, GOLD)
     C(T_RINGS + B(1), T_DRAIN - 0.1, CAPS["q2"], 470, 60, WHITE, font="m")
     nd = len(CAPS["d"])
@@ -204,7 +205,7 @@ def body(t):
     for i, wd in enumerate(CAPS["d"]):
         C(T_DRAIN + i * step, T_DRAIN + (i + 1) * step - 0.2, wd, 380, 96 if len(wd) < 12 else 76,
           ICE if i < nd - 1 else GOLD, out=0.15)
-    C(T_REVEAL + 0.05, T_REVEAL + B(5), CAPS["r1"], 300, 124, GOLD)
+    C(T_REVEAL + 0.05, T_REVEAL + B(5), CAPS["r1"], 318, 124, GOLD)
     C(T_REVEAL + B(1), T_REVEAL + B(5), CAPS["r2"], 468, 68, WHITE)
     C(T_REVEAL + B(1.5), T_REVEAL + B(3.5), CAPS["r2b"], 1572, 64, ICE)
     C(T_REVEAL + B(5.5), T_FRESH - 0.1, CAPS["r3"], 380, 72, WHITE)
@@ -219,7 +220,7 @@ def body(t):
     C(T_END + B(1), DUR, CAPS["e1"], 330, 58, WHITE)
     C(T_END + B(3), DUR, CAPS["e2"], 1600, 54, GOLD)
     # brand pill + source
-    K.pill(c, CAPS["brand"], 540, 196, 34, alpha=0.9)
+    K.pill(c, CAPS["brand"], 540, 150, 32, alpha=0.9)
     sa = seg(t, T_REVEAL + B(1), T_REVEAL + B(2)) * (1 - seg(t, T_END + B(2.5), T_END + B(3)))
     K.draw_text(c, CAPS["src"], 540, 1668, 30, (215, 225, 240), "t", sa * 0.9)
     surf.flushAndSubmit()
@@ -265,10 +266,10 @@ def hook(t):
     path.lineTo(ax, ay1 + bob)
     path.lineTo(ax + 30, ay1 - 34 + bob)
     c.drawPath(path, pa)
-    K.draw_text(c, CAPS["k1"], 540, 300, 80, WHITE)
-    K.draw_text(c, CAPS["k2"], 540, 448, 112, GOLD, scale=1 + 0.03 * pulse)
+    K.draw_text(c, CAPS["k1"], 540, 285, 80, WHITE)
+    K.boxed(c, CAPS["k2"], 540, 452, 100, scale=1 + 0.03 * pulse)
     K.caption(c, t, B(2), TH, CAPS["k3"], 1560, 84, WHITE, out=0.01)
-    K.pill(c, CAPS["brand"], 540, 196, 34, alpha=0.9)
+    K.pill(c, CAPS["brand"], 540, 150, 32, alpha=0.9)
     # quick white flash into the rewind
     fl = seg(t, TH - 0.12, TH)
     if fl > 0:
@@ -277,13 +278,18 @@ def hook(t):
     return f
 
 
+HITS = [0.0, TH, TH + T_REVEAL, TH + T_FRESH + B(1), TH + T_LAKES + B(1), TH + T_LAKES + B(3), TH + T_PAY + B(4)]
+
+
 def frame(t):
-    if t < TH:
-        return hook(t)
-    f = body(t - TH)
-    fl = 1 - seg(t, TH, TH + 0.25)
-    if fl > 0:
-        f[..., :3] = (f[..., :3].astype(np.uint16) * (255 - int(180 * fl)) // 255 + int(180 * fl)).astype(np.uint8)
+    f = hook(t) if t < TH else body(t - TH)
+    if t >= TH:                                   # whip into the rewind: smeared, then sharp
+        wk = 1 - seg(t, TH, TH + 0.22)
+        if wk > 0:
+            n = int(60 * wk) | 1
+            f[..., :3] = cv2.blur(f[..., :3], (1, n))
+    if t > 0:
+        f = K.finish(f, t, BEAT, HITS, beat0=TH)
     return f
 
 

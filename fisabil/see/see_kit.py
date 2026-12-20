@@ -160,13 +160,46 @@ def draw_text(c, text, x, y, size, color=WHITE, font="x", alpha=1.0, scale=1.0, 
     c.restore()
 
 
+INK = (12, 10, 24)
+
+
+def boxed(c, text, x, y, size, alpha=1.0, scale=1.0, fill=GOLD, ink=INK, tilt=-2.5, wipe=1.0):
+    """Trend caption: dark text on a slanted colour block that wipes in from the right (RTL)."""
+    if alpha <= 0.01:
+        return
+    size = int(round(size))
+    img = text_img(text, size, ink, "x", shadow=False)
+    s = min(scale, MAXW / (img.width() + size * 0.9))
+    w, h = (img.width() + size * 0.9) * s, (img.height() + size * 0.42) * s
+    c.save()
+    c.translate(x, y)
+    c.rotate(tilt)
+    sh = skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, int(150 * alpha)))
+    sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14))
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2 + 10, -h / 2 + 14, w, h), sh)
+    ww = w * ease_out(wipe)
+    c.drawRect(skia.Rect.MakeXYWH(w / 2 - ww, -h / 2, ww, h),
+               skia.Paint(AntiAlias=True, Color=skia.Color(*fill, int(255 * alpha))))
+    c.save()
+    c.clipRect(skia.Rect.MakeXYWH(w / 2 - ww, -h / 2, ww, h))
+    c.scale(s, s)
+    p = skia.Paint(AntiAlias=True, Alphaf=clamp(alpha))
+    c.drawImage(img, -img.width() / 2, -img.height() / 2,
+                skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), p)
+    c.restore()
+    c.restore()
+
+
 def caption(c, t, t0, t1, text, y, size, color=WHITE, font="x", pop=0.28, out=0.22):
-    """Kinetic caption: pops in at t0 (overshoot), fades at t1."""
+    """Kinetic caption. Gold lines become highlighter blocks that wipe in; white lines slam in from big."""
     if t < t0 or t > t1 + out:
         return
     k = seg(t, t0, t0 + pop)
     a = clamp(k * 2.2) * (1 - seg(t, t1, t1 + out))
-    draw_text(c, text, W / 2, y + (1 - ease_out(k)) * 26, size, color, font, a, 0.82 + 0.18 * back(k))
+    if color == GOLD:
+        boxed(c, text, W / 2, y, size * 0.86, a, 0.9 + 0.1 * back(k), wipe=seg(t, t0, t0 + 0.2))
+    else:
+        draw_text(c, text, W / 2, y, size, color, font, a, 1.0 + 0.35 * (1 - ease_out(k)))
 
 
 # ---------------- backdrop ----------------
@@ -465,7 +498,7 @@ def _work(i):
     return i, _FRAME_FN(i / FPS).tobytes()
 
 
-def render(frame_fn, dur, out, wav=None, procs=4, crf=17):
+def render(frame_fn, dur, out, wav=None, procs=4, crf=21):
     """frame_fn(t) -> (H,W,4) uint8 RGBA. Frames are computed in worker processes and piped to one ffmpeg."""
     global _FRAME_FN
     fs_rules.assert_binding()
@@ -517,3 +550,56 @@ def measure(c, x, y, r, label, alpha=1.0, grow=1.0, color=GOLD, size=46, above=T
     for xx in (x - half, x + half):
         c.drawLine(xx, yl, xx, y, dp)
     draw_text(c, label, x, yl - 40 if above else yl + 40, size, color, alpha=alpha * clamp(grow * 2 - 1))
+
+
+# ---------------- trend finish: beat punches, hits (shake + RGB split + flash), grain, vignette ----------------
+_post = {}
+
+
+def _post_init():
+    if not _post:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
+        _post["vig"] = (np.clip(1 - 0.42 * np.clip(d - 0.55, 0, 1) ** 1.6, 0, 1) * 256).astype(np.uint16)[..., None]
+        rng = np.random.default_rng(5)
+        _post["grain"] = [rng.integers(-4, 5, (H // 2, W // 2, 1), dtype=np.int16) for _ in range(6)]
+
+
+def finish(f, t, beat, hits, beat0=0.0):
+    """Edgy finish on a finished RGBA frame. hits = times of the big moments."""
+    _post_init()
+    img = f[..., :3]
+    # zoom punch: small on every 2nd beat, big on hits, decaying fast
+    nb = (t - beat0) / (2 * beat)
+    z = 1 + 0.018 * math.exp(-(nb - math.floor(nb)) * 2 * beat * 9) if t > beat0 else 1.0
+    h_amt = 0.0
+    for ht in hits:
+        if 0 <= t - ht < 0.6:
+            h_amt = max(h_amt, math.exp(-(t - ht) * 7))
+    z += 0.075 * h_amt
+    sx = sy = 0.0
+    if h_amt > 0.02:
+        sx, sy = 18 * h_amt * math.sin(t * 91), 14 * h_amt * math.cos(t * 77)
+    if z > 1.0005 or h_amt > 0.02:
+        M = np.float32([[z, 0, (1 - z) * W / 2 + sx], [0, z, (1 - z) * H / 2 + sy]])
+        img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if h_amt > 0.05:                                   # RGB split
+        o = int(round(14 * h_amt))
+        img = img.copy()
+        img[:, o:, 0] = img[:, :-o, 0] if o else img[:, :, 0]
+        img[:, :-o or None, 2] = img[:, o:, 2] if o else img[:, :, 2]
+    img = (img.astype(np.uint16) * _post["vig"] >> 8)
+    g = _post["grain"][int(t * 12) % 6]
+    g = np.repeat(np.repeat(g, 2, 0), 2, 1)
+    img = np.clip(img.astype(np.int16) + g, 0, 255).astype(np.uint8)
+    # contrast curve (punchy blacks)
+    img = _LUT[img]
+    if h_amt > 0.5:
+        fl = (h_amt - 0.5) * 2 * 0.55
+        img = (img.astype(np.float32) * (1 - fl) + 255 * fl).astype(np.uint8)
+    f[..., :3] = img
+    return f
+
+
+_x = np.arange(256, dtype=np.float32) / 255
+_LUT = np.clip(255 * (_x + 0.16 * np.sin(2 * np.pi * (_x - 0.5)) * 0.5 * (1 - abs(2 * _x - 1)) * 2), 0, 255).astype(np.uint8)
