@@ -172,7 +172,7 @@ def shots(T):
         for k in range(5):
             K.box("lane%d" % k, (0, -3 + 1.5 * k, 0.01), (40, 0.08, 0.02), "white")
         S.run = [K.Bean("r%d" % k, (0, -2.2 + 1.5 * k, 0), body=("red", "blue", "lime")[k], h=1.0,
-                        rot=math.radians(-90)) for k in range(3)]
+                        rot=math.radians(90)) for k in range(3)]
         S.anchors.update(race=(0, 0, 2.4))
 
     def at(S, u, lt, t):
