@@ -101,7 +101,7 @@ def shots(T):
         S.melt.scale = (1, 1, max(h, 0.01))
         S.melt.location = (0, -0.02, BRIM - SUB * ICE + h / 2)
         K.hide(S.melt, m <= 0.0 or t >= T.l0(11))
-        K.cam_orbit((0, 0, 2.3), 13.5 - 1.0 * u, -8 + 8 * u, 6, 28)
+        K.cam_orbit((0.2, 0, 2.3), 15.5 - 2.5 * u, -8 + 8 * u, 6, 28)
     add(0.0, b0, a0, "glass", KITCH)
 
     # ---------------- sea ice and land ice ----------------
@@ -110,7 +110,8 @@ def shots(T):
 
     def a1(S, u, lt, t):
         mb = K.ease(K.seg(t, T.w(11, 1), T.l1(11)))
-        S.bergs.scale = (0.55 * (1 - 0.8 * mb),) * 3
+        S.bergs.scale = (max(0.55 * (1 - mb), 0.001),) * 3
+        K.hide(S.bergs, mb > 0.95)
         mc = K.ease(K.seg(t, T.w(12, 3), T.l1(12)))
         S.cap.scale = (1.0 - 0.4 * mc, 1.5 * (1 - 0.4 * mc), 0.8 * (1 - 0.45 * mc))
         K.hide(S.stream, not (T.w(12, 3) <= t))
