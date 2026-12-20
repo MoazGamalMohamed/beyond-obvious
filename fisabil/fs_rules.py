@@ -30,6 +30,7 @@ LANGUAGE_BY_PREFIX = {
     "U": "egyptian", "F": "egyptian",
     "H": "msa", "Q": "msa",          # line 6: how-it's-built / puzzle (standard Arabic)
     "L": "silent",                   # lab line: music + on-screen text, no narration
+    "V": "silent",                   # line 7 «شوف بعينك»: 3D what-if, music + on-screen text
 }
 PUBLISHED_POLICY = ("Already-live videos stay as they are; the rules apply to everything not yet "
                     "published (moaz, 2026-12-19).")

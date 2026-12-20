@@ -10,6 +10,7 @@ on:
     - cron: "7 15 * * *"     # 15:07 UTC = 9:07 AM CST; lab line «طازة من المعمل» slot publishAt 15:00Z
     - cron: "7 17 * * *"     # 17:07 UTC = 7 PM Cairo; slot publishAt 17:00Z (RESPECT_PUBLISH_TIME)
     - cron: "37 18 * * *"    # 18:37 UTC = 12:37 PM CST; true-story slot publishAt 18:30Z
+    - cron: "7 19 * * *"     # 19:07 UTC = 1:07 PM CST; line 7 «شوف بعينك» slot publishAt 19:00Z
     - cron: "7 20 * * *"     # 20:07 UTC = 10 PM Cairo; 2nd daily slot publishAt 20:00Z
     - cron: "7 21 * * *"     # 21:07 UTC = 3:07 PM CST; line 6 (how-it's-built / puzzle) slot publishAt 21:00Z
     - cron: "37 22 * * *"    # backstop: catches a slot whose run failed or was skipped by GitHub
