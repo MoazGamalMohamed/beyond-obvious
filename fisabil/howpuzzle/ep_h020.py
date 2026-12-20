@@ -186,11 +186,11 @@ def shots(T):
                   for s in (-1, 1)]
 
     def ad(S, u, lt, t):
-        f = K.seg(t, T.w(8, 1), T.w(8, 4))
+        f = K.seg(t, T.w(8, 2), T.w(8, 5))
         for k, tk in enumerate(S.tank):
             tk.location = (tk.location[0], tk.location[1], 0.2 + 1.2 * f)
             tk.scale = (1, 1, 1.0 + 24.0 * f)
-        z = (ZS - EH + 0.6) - (ZS - EH + 0.4) * K.ease(K.seg(t, T.w(8, 4), T.l1(8)))
+        z = (ZS - EH + 0.6) - (ZS - EH + 0.4) * K.ease(K.seg(t, T.w(8, 5), T.l1(8)))
         S.e["root"].location = (0.4, 0, z)
         K.hide(S.e["root"], t < T.l0(8))
         if t < T.l0(8):
@@ -322,9 +322,9 @@ def overlays(T):
     add(type="card", t0=T.w(5, 5), t1=T.l1(5) + 0.1, text="تطفو", x=0.5, y=0.13, size=115, bg=B)
     add(type="emoji", t0=T.w(6, 2), t1=T.l1(6) + 0.1, code="1f6a2", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(7, 6), t1=T.l1(7) + 0.1, text="الخندق", x=0.5, y=0.13, size=110, bg=Y_)
-    add(type="emoji", t0=T.w(8, 3), t1=T.l1(8) + 0.1, code="2b07_fe0f", x=0.5, y=0.13, size=130)
+    add(type="emoji", t0=T.w(8, 4), t1=T.l1(8) + 0.1, code="2b07_fe0f", x=0.5, y=0.13, size=130)
     add(type="emoji", t0=T.w(9, 0), t1=T.l1(9) + 0.1, code="1f914", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.w(10, 6), t1=T.l1(10) + 0.1, text="حلقة المطاط", anchor="gk", dy=-60, size=90, bg=W_)
+    add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.1, text="حلقة المطاط", anchor="gk", dy=-60, size=90, bg=W_)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="يفرغون الماء", x=0.5, y=0.13, size=100, bg=B)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="ضغط البحر", anchor="sea", dy=-80, size=95, bg=Y_)
     add(type="emoji", t0=T.w(13, 4), t1=T.l1(13) + 0.1, code="1f4aa", x=0.5, y=0.13, size=140)
@@ -340,7 +340,7 @@ def overlays(T):
 def sfx(T):
     return [("whoosh", 0.1), ("bubble", 0.4, -8), ("thud", T.l1(0) - 0.2, -6), ("pop", T.w(1, 2)),
             ("pop", T.w(2, 2)), ("ding", T.w(3, 4)), ("clang", T.w(4, 2), -6), ("splash", T.w(5, 4), -8),
-            ("whoosh", T.l0(6), -8), ("dig", T.w(7, 5), -8), ("pour", T.w(8, 1), -8), ("bubble", T.w(8, 3), -6),
+            ("whoosh", T.l0(6), -8), ("dig", T.w(7, 5), -8), ("pour", T.w(8, 2), -8), ("bubble", T.w(8, 4), -6),
             ("tick", T.w(9, 0)), ("thud", T.w(10, 2), -6), ("pump", T.w(11, 1), -8), ("boom", T.w(12, 1), -10),
             ("ding", T.w(13, 4)), ("thud", T.w(14, 3), -8), ("thud", T.w(14, 3) + 0.5, -10), ("whoosh", T.w(15, 3), -8),
             ("ding", T.l0(16)), ("pop", T.w(16, 5)), ("pop", T.w(16, 5) + 0.3), ("pop", T.w(16, 5) + 0.6)]
