@@ -98,7 +98,7 @@ def shots(T):
     def b0(S):
         rooms(S)
         guests(S)
-        S.anchors.update(new=(-3.6, -4.6, 2.2), boss=(0.4, -3.3, 2.6), hotel=(12.0, 0.5, 3.4))
+        S.anchors.update(new=(-1.9, -3.5, 2.2), boss=(0.4, -3.3, 2.6), hotel=(12.0, 0.5, 3.4))
 
     def idle(S, t, skip=()):
         for k, b in enumerate(S.g):
@@ -113,7 +113,7 @@ def shots(T):
         for o in S.odd:
             K.hide(o, True)
         f = K.seg(t, T.w(2, 1), T.l1(2))
-        put(S.new, -8.0 + 4.4 * f, -4.6)
+        put(S.new, -7.5 + 5.6 * f, -3.5)
         S.new.pose(t, hop=0.25 if 0 < f < 1 else 0.0, arms_fwd=(0.6, -0.6) if 0 < f < 1 else (0, 0),
                    brow=0.5 if t >= T.l0(3) else 0.0)
         S.boss.pose(t, brow=-0.5 if t >= T.l0(3) else 0.0, arms=(0.4, 0.4))
@@ -126,7 +126,7 @@ def shots(T):
         idle(S, t)
         for o in S.odd:
             K.hide(o, True)
-        put(S.new, -3.6, -4.6)
+        put(S.new, -1.9, -3.5)
         S.new.pose(t)
         S.boss.pose(t)
         cam_row(0.3 + 0.4 * u)
@@ -142,9 +142,9 @@ def shots(T):
             K.hide(o, True)
         f = K.ease(K.seg(t, T.w(10, 0), T.w(10, 4)))
         if t < T.w(10, 0):
-            put(S.new, -3.6, -4.6)
+            put(S.new, -1.9, -3.5)
         else:
-            put(S.new, -3.6 + (rx(1) + 3.6) * f, -4.6 + 5.0 * f)
+            put(S.new, -1.9 + (rx(1) + 1.9) * f, -3.5 + 3.9 * f)
         S.new.pose(t, hop=0.25 if 0 < f < 1 else 0.0, mouth=0.4 if t >= T.w(10, 4) else 0.0)
         S.boss.pose(t, talk=0.6 if T.l0(6) <= t < T.l1(6) else 0.0, arms=(1.2, 0.3) if t >= T.l0(6) else (0.3, 0.3))
         cam_row(u)
@@ -200,8 +200,7 @@ def shots(T):
         idle(S, t)
         for o in S.odd:
             K.hide(o, True)
-        put(S.new, -3.6, -4.6)
-        S.new.pose(t)
+        K.hide(S.new.root, True)
         S.boss.pose(t)
         S.hil.pose(t, talk=0.5, arms=(1.4, 0.3), brow=0.5)
         K.cam_look((-9.0, -11.0 + 1.0 * u, 3.6), (1.5 + 2 * u, 0.0, 1.4), 26)
