@@ -180,6 +180,14 @@ def check(tok, tg, per, pause=False):
         # moaz Dec 19 01:30Z (A15 «عمقها» and all its derivatives): ق, never the hamza
         if not any(x.lower().startswith("q") for x in per):
             out.append(f"{b}: ق (q) not heard - hamza? ({' '.join(per)})")
+    if re.search(r"طْ[^\u064B-\u0652\s]", tg):
+        # moaz Dec 20 07:14Z (P017 «فبيطلع» said «biTAlaʕ»): sukun on ط - no vowel between ط and the next letter.
+        # Family: بيطلع/يطلع/هيطلع/بتطلع/فبيطلع/اطلع/مطلوب… any spoken target with «طْ» + a consonant.
+        k = next((i for i, x in enumerate(per) if x in ("T", "TT")), None)      # the heavy T (a prefix ت is light)
+        if k is None and "ت" not in bare(tg).split("ط")[0]:
+            k = next((i for i, x in enumerate(per) if x in ("t", "tt")), None)
+        if k is not None and k + 2 < len(per) and per[k + 1] in VOW and per[k + 2] not in VOW:
+            out.append(f"{b}: sukun on ط, a vowel slipped in ({' '.join(per)})")
     if pause and b.endswith("ت"):
         # moaz Dec 17 23:00Z «حتى لو هي انت make sure the last taa is clear»: P015 L3 ended «ʔ i n», the t of «انت»
         # gone. A word that ends in ت right before a pause (end of line, comma, …) has no next word to hide its t
