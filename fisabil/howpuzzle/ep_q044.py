@@ -182,6 +182,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R_, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
+    add(type="text", t0=0.0, t1=T.w(1, 2), text="يرتفع أم ينخفض؟", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="الحجر الكبير الوزن", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="يرتفع أم ينخفض؟", x=0.5, y=0.12, size=100, bg=Y_)
     add(type="emoji", t0=T.l0(4), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.13, size=150)

@@ -252,6 +252,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R_, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
+    add(type="text", t0=0.0, t1=T.w(0, 3), text="الجزيرة تهبط", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="card", t0=T.w(0, 3), t1=T.l1(0) + 0.1, text="جزيرة صنعها الإنسان", x=0.5, y=0.12, size=90, bg=W_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="مطار كانساي", x=0.5, y=0.12, size=110, bg=Y_)
     add(type="card", t0=T.w(1, 4), t1=T.l1(1) + 0.1, text="اليابان", x=0.5, y=0.21, size=95, bg=W_)

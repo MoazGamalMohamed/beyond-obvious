@@ -211,6 +211,7 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R_, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
+    add(type="text", t0=0.0, t1=T.w(0, 3), text="يصنع الكهرباء", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="card", t0=T.w(0, 3), t1=T.l1(0) + 0.1, text="الكهرباء من ضوء الشمس", x=0.5, y=0.12, size=90, bg=Y_)
     add(type="card", t0=T.l0(1), t1=T.l1(1) + 0.1, text="لا يتحرك فيه شيء", x=0.5, y=0.12, size=95, bg=W_)
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="رقائق السيليكون", x=0.5, y=0.12, size=100, bg=W_)
