@@ -515,3 +515,363 @@ def cave_art(c, t, u, p):
         S.blob(c, x, y, r.uniform(20, 60), r.uniform(10, 30), (70, 50, 36), 0.18 * clamp(1.2 - math.hypot(x - lx, y - ly) / rad))
     _actor(c, t, u, p.get("actor"))
     S.motes(c, t, 30, (255, 200, 140), 0.25)
+
+
+# ================================================================ T114 John Paul Stapp
+@E.scene("rocket_sled")
+def rocket_sled(c, t, u, p):
+    """A desert test track at dawn: twin rails converging to the horizon, a rocket sled with a man strapped in
+    an open seat. `fire` in [0,1] lights the rocket nozzles (flame + smoke trail), `speed` in [0,1] smears the
+    ground into speed lines, `brake` in [0,1] throws up a wall of spray at the water brake and slams the camera.
+    mode 'face': close-up of the rider's head pressed back, eyes going red with `red`."""
+    mode = p.get("mode", "track")
+    if mode == "face":
+        S.sky(c, [(0.0, (60, 40, 36)), (1.0, (20, 14, 14))])
+        k = p.get("press", 0.0)
+        def head(cc):
+            cc.save(); cc.translate(CX, 980); cc.scale(1.0 + 0.12 * k, 1.0 - 0.1 * k)
+            cc.drawOval(skia.Rect.MakeLTRB(-230, -280, 230, 260), _wpaint()); cc.restore()
+            cc.drawRect(skia.Rect.MakeLTRB(CX - 330, 1200, CX + 330, 1700), _wpaint())
+            cc.drawRoundRect(skia.Rect.MakeLTRB(CX - 300, 640, CX + 300, 720), 30, 30, _wpaint())        # helmet strap
+        S.silo(c, head, tint=(22, 16, 16), rim=GOLD, rim_a=0.6)
+        rd = p.get("red", 0.0)
+        for ex in (-90, 90):
+            S.glow(c, CX + ex, 950, 60, RED, 0.45 * rd)
+            S.blob(c, CX + ex, 950, 16, 16, lerp3(PAPER, (230, 120, 110), rd), 0.95)
+        _streaks(c, u, 50, (255, 220, 190), 0.3 * k, dx=-1.0, dy=0.0, ln=300, speed=3000, w=4)
+        return
+    E.stage(c, "DAWN", t=t)
+    S.glow(c, CX, 860, 420, (255, 200, 140), 0.35)
+    _fill(c, [(0, 880), (W, 880), (W, H), (0, H)], (70, 52, 44))
+    for i in range(14):
+        y = 900 + i * i * 6
+        S.soft_rect(c, 0, y, W, y + 3 + i, (90, 68, 56), 0.4)
+    for sx in (-1, 1):                                                   # rails to the vanishing point
+        _ln(c, CX + sx * 30, 880, CX + sx * 330, H, (190, 180, 170), 8, 0.85)
+    spd = p.get("speed", 0.0)
+    if spd > 0.01:
+        _streaks(c, u, 70, (230, 200, 170), 0.5 * spd, 0, W, 900, H, dx=0.0, dy=1.0, ln=260 * spd, speed=3800 * spd, w=5)
+    fire = p.get("fire", 0.0); br = p.get("brake", 0.0)
+    sy = 1360; sx_ = CX
+    def sled(cc):
+        cc.drawRoundRect(skia.Rect.MakeLTRB(sx_ - 260, sy - 40, sx_ + 260, sy + 90), 24, 24, _wpaint())   # chassis
+        cc.drawRect(skia.Rect.MakeLTRB(sx_ - 120, sy - 300, sx_ + 120, sy - 30), _wpaint())               # seat back
+        for k_ in range(3):                                                                                 # rocket tubes
+            cc.drawCircle(sx_ - 160 + k_ * 160, sy + 130, 52, _wpaint())
+    S.silo(c, sled, tint=(30, 30, 36), rim=GOLD, rim_a=0.5)
+    def rider(cc):
+        S.rig.figure(cc, (sx_, sy - 70), s=0.85, t=u, facing=0, glow=False, lean=0,
+                     hands=((sx_ - 90, sy - 40), (sx_ + 90, sy - 40)), feet=((sx_ - 70, sy + 60), (sx_ + 70, sy + 60)), fear=0.2 + 0.5 * br)
+    S.silo(c, rider, tint=(12, 12, 16), rim=GOLD, rim_a=0.6)
+    for k_ in range(3):                                                  # strap bands
+        S.soft_rect(c, sx_ - 100, sy - 240 + k_ * 70, sx_ + 100, sy - 226 + k_ * 70, (200, 190, 170), 0.5)
+    if fire > 0.01:
+        for k_ in range(3):
+            fx = sx_ - 160 + k_ * 160; fy = sy + 130
+            S.glow(c, fx, fy, 110 * fire, (255, 160, 70), 0.9 * fire); S.glow(c, fx, fy, 45 * fire, (255, 250, 220), fire)
+        r = np.random.RandomState(2)
+        for i in range(24):                                              # smoke trail into the distance
+            k_ = ((u * 0.8 + i / 24.0) % 1.0)
+            S.blob(c, sx_ + r.uniform(-140, 140) * (1 - k_), lerp(sy + 200, 900, k_), lerp(120, 30, k_), lerp(80, 20, k_), (210, 200, 196), 0.35 * fire * (1 - k_), blur=20)
+    if br > 0.01:
+        k = smooth(seg(u, 0.0, 0.6))
+        for i in range(30):
+            S.blob(c, sx_ + (i - 15) * 34, sy - 50 - 420 * k * abs(math.sin(i * 1.7)), 60, 120, (220, 236, 245), 0.4 * br * (1 - 0.4 * k), blur=18)
+        S.flash(c, clamp(1 - u / 0.25) * 0.6 * br)
+
+
+# ================================================================ T115 Lake Peigneur
+@E.scene("whirlpool")
+def whirlpool(c, t, u, p):
+    """A wide lake seen from a low angle at dusk with a drilling rig on it. `drain` in [0,1] opens a giant
+    spiral whirlpool at the rig (the lake level drops, barges spin and sink into it); `xsec` shows the salt
+    mine galleries under the lake bed with the drill bit piercing the roof and water pouring in; `empty` shows
+    the dry bowl with a waterfall from the canal refilling it."""
+    if p.get("xsec"):
+        E.stage(c, "DUSK", t=t)
+        _fill(c, [(0, 700), (W, 700), (W, H), (0, H)], (200, 196, 188))                                   # salt dome
+        _fill(c, [(0, 640), (W, 640), (W, 760), (0, 760)], (60, 80, 96))                                  # lake
+        for gy in (1000, 1300, 1600):                                                                     # mine galleries
+            for gx in range(80, W, 240):
+                S.soft_rect(c, gx, gy, gx + 160, gy + 120, (40, 36, 34), 0.95)
+        _ln(c, CX, 520, CX, 700 + 300 * clamp(p.get("bit", 1.0)), (40, 40, 44), 14)
+        fl = p.get("pour", 0.0)
+        if fl > 0.01:
+            for i in range(20):
+                yy = 760 + ((u * 600 + i * 50) % 900) * fl
+                S.blob(c, CX + 30 * math.sin(i + u * 3), yy, 30, 50, (80, 130, 170), 0.7 * fl)
+            S.soft_rect(c, 0, H - 420 * fl * smooth(seg(u, 0, 4)), W, H, (60, 100, 140), 0.6 * fl)
+        rig_x = CX
+        S.silo(c, lambda cc: (cc.drawRect(skia.Rect.MakeLTRB(rig_x - 60, 420, rig_x + 60, 640), _wpaint()),
+                              cc.drawRect(skia.Rect.MakeLTRB(rig_x - 10, 260, rig_x + 10, 430), _wpaint())), tint=(20, 20, 26), rim=AMBER, rim_a=0.4)
+        _actor(c, t, u, p.get("actor"))
+        return
+    E.stage(c, "DUSK", t=t)
+    S.glow(c, W * 0.2, 640, 200, (255, 190, 120), 0.5)
+    S.forest_trees(c, t, 0, [(14, 640, 860, 30, (20, 26, 24), 0, 4)])
+    drain = p.get("drain", 0.0); empty = p.get("empty", 0.0)
+    lvl = 860 + 200 * empty
+    _fill(c, [(0, lvl), (W, lvl), (W, H), (0, H)], (40, 62, 80) if empty < 0.5 else (60, 50, 44))
+    cx_, cy_ = CX, 1250
+    if drain > 0.01 and empty < 0.5:
+        for k in range(18):                                              # spiral arms
+            pth = skia.Path(); ph0 = k * math.tau / 18 + u * 1.8
+            for j in range(40):
+                r_ = 520 * drain * (1 - j / 40.0); a_ = ph0 + j * 0.16
+                x = cx_ + r_ * math.cos(a_); y = cy_ + r_ * 0.32 * math.sin(a_)
+                (pth.moveTo if j == 0 else pth.lineTo)(x, y)
+            c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((150, 190, 210), 0.35), Style=skia.Paint.kStroke_Style, StrokeWidth=6))
+        c.drawOval(skia.Rect.MakeLTRB(cx_ - 120 * drain, cy_ - 40 * drain, cx_ + 120 * drain, cy_ + 40 * drain), skia.Paint(AntiAlias=True, Color=col((4, 6, 10), 0.95)))
+        for i in range(int(p.get("barges", 0))):                         # barges circling in
+            a_ = u * 1.2 + i * math.tau / max(1, p.get("barges", 1)); r_ = 420 * drain * (1 - 0.15 * ((u * 0.3 + i * 0.1) % 1))
+            bx = cx_ + r_ * math.cos(a_); by = cy_ + r_ * 0.32 * math.sin(a_)
+            S.silo(c, lambda cc, bx=bx, by=by, a_=a_: (cc.save(), cc.translate(bx, by), cc.rotate(math.degrees(a_) + 90),
+                                                         cc.drawRect(skia.Rect.MakeLTRB(-70, -18, 70, 18), _wpaint()), cc.restore()),
+                   tint=(20, 20, 26), rim=AMBER, rim_a=0.4)
+    if empty > 0.5:
+        _fill(c, [(W, 880), (W - 60, 880), (W - 90, 1100), (W, 1100)], (150, 190, 210), 0.8)            # canal pouring back in
+        S.blob(c, W - 80, 1100, 140, 40, (230, 240, 245), 0.6, blur=20)
+    rig = p.get("rig", True)
+    if rig and drain < 0.6:
+        sink = 300 * smooth(drain)
+        S.silo(c, lambda cc: (cc.drawRect(skia.Rect.MakeLTRB(cx_ - 90, 1100 + sink, cx_ + 90, 1210 + sink), _wpaint()),
+                              cc.drawRect(skia.Rect.MakeLTRB(cx_ - 12, 760 + sink, cx_ + 12, 1110 + sink), _wpaint()),
+                              cc.drawLine(cx_ - 80, 1110 + sink, cx_, 760 + sink, skia.Paint(Color=col(WHITE), StrokeWidth=8)),
+                              cc.drawLine(cx_ + 80, 1110 + sink, cx_, 760 + sink, skia.Paint(Color=col(WHITE), StrokeWidth=8))),
+               tint=(20, 20, 26), rim=AMBER, rim_a=0.5)
+    _actor(c, t, u, p.get("actor"))
+
+
+# ================================================================ T116 Ben Underwood
+@E.scene("echo")
+def echo(c, t, u, p):
+    """A quiet street at night seen 'in sound': the boy clicks and white rings spread from his mouth; wherever a
+    ring touches a wall, car, tree or ball, that object lights up for a moment as a pale outline (how he
+    'sees'). `period` = seconds between clicks; `ride` puts him on a bicycle moving across; `ball` adds a
+    rolling football."""
+    S.sky(c, [(0.0, (6, 8, 14)), (1.0, (10, 12, 20))])
+    bx = p.get("bx", 0.32) * W; by = p.get("by", 1360)
+    if p.get("ride"):
+        bx = lerp(0.15 * W, 0.7 * W, seg(u, 0, 4.2))
+    per = p.get("period", 1.1); ph = (u % per) / per
+    objs = [("wall", 820, 900, 1000, 1400), ("car", 600, 1260, 920, 1420), ("tree", 160, 700, 300, 1420),
+            ("tree", 940, 760, 1060, 1420)]
+    r_ring = ph * 1100
+    for kind, x0, y0, x1, y1 in objs:                                    # objects light up when the ring passes
+        d = math.hypot((x0 + x1) / 2 - bx, (y0 + y1) / 2 - (by - 200))
+        lit = clamp(1 - abs(r_ring - d) / 200) * 0.9 + 0.08
+        pt = skia.Paint(AntiAlias=True, Color=col((200, 230, 255), lit), Style=skia.Paint.kStroke_Style, StrokeWidth=5,
+                        MaskFilter=skia.MaskFilter.MakeBlur(skia.kSolid_BlurStyle, 4))
+        if kind == "car":
+            pth = skia.Path(); pth.moveTo(x0, y1 - 40); pth.lineTo(x0 + 30, y0 + 60); pth.lineTo(x0 + 100, y0)
+            pth.lineTo(x1 - 100, y0); pth.lineTo(x1 - 20, y0 + 60); pth.lineTo(x1, y1 - 40); pth.close(); c.drawPath(pth, pt)
+            for wx in (x0 + 70, x1 - 70):
+                c.drawCircle(wx, y1 - 30, 40, pt)
+        elif kind == "tree":
+            c.drawLine((x0 + x1) / 2, y1, (x0 + x1) / 2, y0 + 200, pt); c.drawCircle((x0 + x1) / 2, y0 + 140, (x1 - x0) * 0.9, pt)
+        else:
+            c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), pt)
+            for k in range(4):
+                c.drawLine(x0, y0 + k * 120, x1, y0 + k * 120, pt)
+    _ln(c, 0, 1440, W, 1440, (200, 230, 255), 4, 0.25)
+    if p.get("ball"):
+        bx2 = lerp(W * 0.9, W * 0.45, seg(u, 0, 3.5)); 
+        d = math.hypot(bx2 - bx, 1400 - by + 200)
+        c.drawCircle(bx2, 1400, 36, skia.Paint(AntiAlias=True, Color=col((230, 240, 255), 0.3 + 0.6 * clamp(1 - abs(r_ring - d) / 200)),
+                                              Style=skia.Paint.kStroke_Style, StrokeWidth=5))
+    for k in range(3):                                                   # the click rings
+        rk = ((u - k * 0.18) % per) / per * 1100
+        if rk > 0:
+            c.drawCircle(bx + 20, by - 290, rk, skia.Paint(AntiAlias=True, Color=col((220, 240, 255), 0.45 * (1 - rk / 1100)),
+                                                            Style=skia.Paint.kStroke_Style, StrokeWidth=4))
+    if p.get("ride"):
+        def bike(cc):
+            for wx in (bx - 110, bx + 110):
+                cc.drawCircle(wx, by + 90, 70, skia.Paint(AntiAlias=True, Color=col(WHITE), Style=skia.Paint.kStroke_Style, StrokeWidth=10))
+            cc.drawLine(bx - 110, by + 90, bx, by - 10, skia.Paint(Color=col(WHITE), StrokeWidth=10))
+            cc.drawLine(bx, by - 10, bx + 110, by + 90, skia.Paint(Color=col(WHITE), StrokeWidth=10))
+            S.rig.figure(cc, (bx - 10, by - 40), s=0.6, t=u, facing=1, glow=False, lean=20,
+                         hands=((bx + 80, by - 90), (bx + 90, by - 80)), feet=((bx - 20 + 30 * math.cos(u * 6), by + 80), (bx + 20, by + 70)))
+        S.silo(c, bike, tint=(14, 16, 24), rim=GOLD, rim_a=0.6)
+    else:
+        a = dict(p.get("actor") or {"pose": "stand", "s": 0.7, "rim": "GOLD"}); a.setdefault("x", bx / W); a.setdefault("y", by)
+        _actor(c, t, u, a)
+
+
+# ================================================================ T117 serum run
+@E.scene("dogsled")
+def dogsled(c, t, u, p):
+    """A dog-sled team racing across white tundra / sea ice in a blizzard: a lead dog and pairs behind, the
+    musher on the runners, a parcel lashed to the sled. `blizzard` in [0,1] thickens the snow; `ice` cracks the
+    ground into floes; `relay` shows a second team waiting with a lantern (the hand-over); `town` puts the
+    lights of Nome on the horizon."""
+    bl = p.get("blizzard", 0.5)
+    S.sky(c, [(0.0, (60, 70, 90)), (1.0, (120, 130, 150))] if not p.get("night") else [(0.0, (12, 16, 28)), (1.0, (40, 46, 64))])
+    _fill(c, [(0, 1080), (W, 1060), (W, H), (0, H)], (210, 220, 232) if not p.get("night") else (110, 120, 140))
+    if p.get("ice"):
+        r = np.random.RandomState(9)
+        for i in range(16):
+            x = r.uniform(0, W); y = r.uniform(1100, H)
+            _ln(c, x, y, x + r.uniform(-200, 200), y + r.uniform(30, 120), (60, 80, 110), 4, 0.6)
+    if p.get("town"):
+        for i in range(9):
+            S.glow(c, 300 + i * 60, 1050, 18, GOLD, 0.8)
+    if p.get("relay"):
+        S.glow(c, 860, 1240, 90, GOLD, 0.7)
+        E.actor(c, "stand", (860, 1260), 0.5, t, facing=-1, rim=GOLD, rim_a=0.6)
+    span = p.get("run", 1.0)
+    x0 = lerp(-200, p.get("sx", 0.55) * W, eout(seg(u, 0, 2.0))) if p.get("enter") else p.get("sx", 0.55) * W
+    sc = p.get("scale", 1.0)
+    def team(cc):
+        y = 1440
+        cc.save(); cc.translate(x0, y); cc.scale(sc, sc); cc.translate(-x0, -y)
+        for k in range(4):                                               # dogs in pairs ahead of the sled
+            for side in (1, 0):
+                dx = x0 + 150 + k * 140 + side * 40; dy = y - side * 46
+                bob = 8 * math.sin(u * 12 + k * 1.3 + side)
+                _dog(cc, dx, dy + bob, 0.42, 0.0)
+        cc.drawLine(x0 + 40, y - 50, x0 + 150 + 3 * 140, y - 60, skia.Paint(Color=col(WHITE), StrokeWidth=4))
+        cc.drawRect(skia.Rect.MakeLTRB(x0 - 150, y - 90, x0 + 50, y - 30), _wpaint())                   # sled + parcel
+        cc.drawLine(x0 - 170, y - 8, x0 + 80, y - 8, skia.Paint(Color=col(WHITE), StrokeWidth=7))
+        S.rig.figure(cc, (x0 - 165, y - 110), s=0.6, t=u, facing=1, glow=False, lean=20,
+                     hands=((x0 - 100, y - 170), (x0 - 90, y - 160)), feet=((x0 - 180, y - 18), (x0 - 145, y - 18)))
+        cc.restore()
+    S.silo(c, team, tint=(16, 16, 22), rim=COLD if bl > 0.4 else GOLD, rim_a=0.5)
+    if p.get("lead"):
+        S.glow(c, x0 + (150 + 3 * 140 + 60) * sc, 1440 - 80 * sc, 70 * sc, GOLD, 0.5)
+    S.motes(c, t, int(80 + 200 * bl), (240, 246, 255), 0.7, speed=-120, rx=4)
+    _streaks(c, u, int(40 * bl), (240, 246, 255), 0.35 * bl, dx=-1.0, dy=0.3, ln=120, speed=1600, w=3)
+    S.soft_rect(c, 0, 0, W, H, (230, 236, 245), 0.18 * bl)
+
+
+# ================================================================ T118 Barry Marshall
+@E.scene("bacteria")
+def bacteria(c, t, u, p):
+    """mode 'glass': a lab bench, a beaker of cloudy broth lifted and drunk (`drink` in [0,1] tips it and lowers
+    the level). mode 'micro': a microscope disc full of spiral bacteria wriggling over the stomach lining
+    (`inflame` in [0,1] reddens the lining). mode 'cure': the bacteria fade as capsules drift through."""
+    mode = p.get("mode", "glass")
+    if mode in ("micro", "cure"):
+        S.sky(c, [(0.0, (4, 4, 8)), (1.0, (6, 6, 10))])
+        inf = p.get("inflame", 0.0); cure = 1.0 if mode == "cure" else 0.0
+        c.save(); clip = skia.Path(); clip.addCircle(CX, 960, 500); c.clipPath(clip, doAntiAlias=True)
+        S.sky(c, [(0.0, lerp3((220, 170, 160), (230, 90, 80), inf)), (1.0, lerp3((180, 120, 120), (170, 40, 40), inf))])
+        for i in range(12):
+            S.blob(c, CX - 500 + i * 90, 1300 + 30 * math.sin(i), 70, 220, lerp3((240, 190, 180), (250, 120, 110), inf), 0.5)
+        r = np.random.RandomState(4); kill = smooth(seg(u, 0.5, 3.5)) * cure
+        for i in range(36):
+            x = r.uniform(CX - 460, CX + 460) + 20 * math.sin(u * 2 + i); y = r.uniform(520, 1400) + 14 * math.cos(u * 3 + i)
+            pth = skia.Path(); ang = r.uniform(0, math.pi)
+            for j in range(12):
+                k = j / 11.0
+                px = x + math.cos(ang) * (k - 0.5) * 90 + math.sin(k * 12 + u * 8) * 10 * -math.sin(ang)
+                py = y + math.sin(ang) * (k - 0.5) * 90 + math.sin(k * 12 + u * 8) * 10 * math.cos(ang)
+                (pth.moveTo if j == 0 else pth.lineTo)(px, py)
+            c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((40, 90, 60), 0.9 * (1 - kill * (i % 4 != 0 or kill > 0.9))),
+                                       Style=skia.Paint.kStroke_Style, StrokeWidth=10, StrokeCap=skia.Paint.kRound_Cap))
+        if cure:
+            for i in range(5):
+                y = lerp(300, 1600, ((u * 0.25 + i * 0.2) % 1))
+                c.save(); c.translate(CX - 300 + i * 150, y); c.rotate(30)
+                c.drawRoundRect(skia.Rect.MakeLTRB(-60, -24, 60, 24), 24, 24, skia.Paint(AntiAlias=True, Color=col((250, 250, 250), 0.9)))
+                c.drawRoundRect(skia.Rect.MakeLTRB(0, -24, 60, 24), 24, 24, skia.Paint(AntiAlias=True, Color=col((90, 150, 230), 0.9)))
+                c.restore()
+        c.restore()
+        c.drawCircle(CX, 960, 500, skia.Paint(AntiAlias=True, Color=col((30, 30, 36)), Style=skia.Paint.kStroke_Style, StrokeWidth=40))
+        return
+    S.sky(c, [(0.0, (30, 34, 40)), (1.0, (14, 16, 20))])
+    S.glow(c, CX, 400, 500, (220, 236, 255), 0.35)
+    for i in range(5):                                                   # shelf of bottles
+        S.soft_rect(c, 120 + i * 180, 560, 200 + i * 180, 720, (90, 130, 140), 0.5)
+    S.soft_rect(c, 0, 1380, W, H, (26, 28, 34), 1.0)
+    dr = p.get("drink", 0.0)
+    if p.get("actor"):
+        _actor(c, t, u, p["actor"])
+    gx, gy = lerp(640, 560, dr), lerp(1300, 1175, dr)
+    c.save(); c.translate(gx, gy); c.rotate(-60 * dr); c.scale(0.55, 0.55)
+    c.drawRect(skia.Rect.MakeLTRB(-60, -90, 60, 90), skia.Paint(AntiAlias=True, Color=col((200, 220, 230), 0.35)))
+    lvl = lerp(-30, 60, dr)
+    c.drawRect(skia.Rect.MakeLTRB(-56, lvl, 56, 86), skia.Paint(AntiAlias=True, Color=col((180, 170, 110), 0.85)))
+    c.drawRect(skia.Rect.MakeLTRB(-60, -90, 60, 90), skia.Paint(AntiAlias=True, Color=col((230, 240, 250), 0.7), Style=skia.Paint.kStroke_Style, StrokeWidth=5))
+    c.restore()
+
+
+# ================================================================ T119 Antikythera
+def _gear(c, x, y, r, teeth, ang, color, a, w=6):
+    pth = skia.Path()
+    for i in range(teeth * 2 + 1):
+        k = i / (teeth * 2); rr = r + (10 if i % 2 else 0)
+        aa = ang + k * math.tau
+        (pth.moveTo if i == 0 else pth.lineTo)(x + rr * math.cos(aa), y + rr * math.sin(aa))
+    st = skia.Paint(AntiAlias=True, Color=col(color, a), Style=skia.Paint.kStroke_Style, StrokeWidth=w)
+    c.drawPath(pth, st)
+    c.drawCircle(x, y, r * 0.25, st)
+    for k in range(4):
+        aa = ang + k * math.pi / 2
+        c.drawLine(x + r * 0.25 * math.cos(aa), y + r * 0.25 * math.sin(aa), x + r * 0.85 * math.cos(aa), y + r * 0.85 * math.sin(aa), st)
+
+
+@E.scene("antikythera")
+def antikythera(c, t, u, p):
+    """mode 'seabed': a diver in a brass helmet over an ancient wreck — amphorae, a toppled bronze statue, and a
+    green corroded lump in the sand (glows when `find`). mode 'lump': close-up of the corroded fragment with
+    gears showing through cracks (`xray` in [0,1] reveals the hidden gear train in cyan). mode 'model': the
+    rebuilt mechanism — interlocking gears turning, a sun and moon pointer sweeping a dial, an eclipse."""
+    mode = p.get("mode", "seabed")
+    if mode == "seabed":
+        S.sky(c, [(0.0, (30, 90, 110)), (0.6, (14, 46, 60)), (1.0, (6, 20, 28))])
+        S.rays(c, CX, -100, (160, 230, 240), 0.12, t, n=7)
+        _fill(c, [(0, 1380), (W, 1340), (W, H), (0, H)], (70, 70, 56))
+        for i, (ax, ay, rot) in enumerate([(180, 1420, 20), (300, 1460, -70), (820, 1410, 60), (940, 1470, 10)]):
+            c.save(); c.translate(ax, ay); c.rotate(rot)
+            c.drawOval(skia.Rect.MakeLTRB(-40, -90, 40, 70), skia.Paint(AntiAlias=True, Color=col((120, 80, 56), 0.95)))
+            c.drawRect(skia.Rect.MakeLTRB(-14, -130, 14, -80), skia.Paint(AntiAlias=True, Color=col((120, 80, 56), 0.95)))
+            c.restore()
+        S.silo(c, lambda cc: S.pose_curl(cc, (620, 1400), 0.8, 0), tint=(40, 60, 50), rim=(150, 220, 200), rim_a=0.4)   # toppled statue
+        if p.get("find"):
+            S.glow(c, 470, 1460, 80, (120, 255, 200), 0.6)
+        S.blob(c, 470, 1460, 46, 30, (50, 110, 80), 0.95)
+        if p.get("diver", True):
+            dx = lerp(300, 520, seg(u, 0, 4)); dy = 980 + 20 * math.sin(u)
+            def diver(cc):
+                S.rig.figure(cc, (dx, dy), s=0.75, t=u, facing=1, lean=50, glow=False,
+                             hands=((dx + 150, dy + 200), (dx + 120, dy + 160)), feet=((dx - 170, dy + 60), (dx - 150, dy + 20)))
+                cc.drawCircle(dx + 60, dy - 130, 70, _wpaint())
+            S.silo(c, diver, tint=(20, 30, 34), rim=(200, 170, 110), rim_a=0.6)
+            S.glow(c, dx + 75, dy - 130, 30, (180, 230, 240), 0.5)
+        S.motes(c, t, 50, (200, 240, 240), 0.3, speed=40)
+        return
+    if mode == "lump":
+        S.sky(c, [(0.0, (14, 16, 20)), (1.0, (6, 6, 8))])
+        S.glow(c, CX, 960, 520, (60, 90, 90), 0.4)
+        lump = skia.Path(); lump.moveTo(260, 700); lump.cubicTo(500, 560, 840, 640, 860, 900); lump.cubicTo(900, 1200, 700, 1340, 420, 1300)
+        lump.cubicTo(200, 1260, 160, 900, 260, 700); lump.close()
+        c.drawPath(lump, skia.Paint(AntiAlias=True, Color=col((60, 100, 80), 1.0)))
+        c.save(); c.clipPath(lump, doAntiAlias=True)
+        xr = p.get("xray", 0.0)
+        for i, (gx, gy, r) in enumerate([(450, 900, 160), (680, 1000, 110), (560, 1170, 80), (360, 1140, 60)]):
+            _gear(c, gx, gy, r, 20 + i * 8, u * (0.2 if i % 2 else -0.2), (70, 130, 100), 0.6)
+            if xr > 0.01:
+                _gear(c, gx, gy, r, 20 + i * 8, u * (0.2 if i % 2 else -0.2), (150, 240, 255), xr, w=4)
+        c.restore()
+        if xr > 0.01:
+            S.soft_rect(c, 0, 0, W, H, (40, 120, 160), 0.12 * xr)
+        return
+    S.sky(c, [(0.0, (20, 16, 12)), (1.0, (8, 6, 4))])                                                  # 'model'
+    S.glow(c, CX, 900, 560, (255, 200, 120), 0.3)
+    c.drawCircle(CX, 820, 330, skia.Paint(AntiAlias=True, Color=col((200, 150, 80), 0.9), Style=skia.Paint.kStroke_Style, StrokeWidth=12))
+    for k in range(12):
+        aa = k * math.tau / 12
+        _ln(c, CX + 300 * math.cos(aa), 820 + 300 * math.sin(aa), CX + 330 * math.cos(aa), 820 + 330 * math.sin(aa), (200, 150, 80), 6)
+    sa = u * 0.5; ma = u * 1.4
+    _ln(c, CX, 820, CX + 260 * math.cos(sa), 820 + 260 * math.sin(sa), GOLD, 8)
+    S.glow(c, CX + 260 * math.cos(sa), 820 + 260 * math.sin(sa), 40, GOLD, 0.9)
+    _ln(c, CX, 820, CX + 200 * math.cos(ma), 820 + 200 * math.sin(ma), (220, 220, 240), 6)
+    c.drawCircle(CX + 200 * math.cos(ma), 820 + 200 * math.sin(ma), 26, skia.Paint(AntiAlias=True, Color=col((230, 230, 245), 0.95)))
+    ecl = p.get("eclipse", 0.0)
+    if ecl > 0.01:                                                       # sun disc covered by the moon
+        k = smooth(seg(u, 0.5, 3.0)) * ecl
+        S.glow(c, CX, 820, 120, GOLD, 0.6); c.drawCircle(CX, 820, 60, skia.Paint(AntiAlias=True, Color=col(GOLD)))
+        c.drawCircle(lerp(CX - 140, CX, k), 820, 60, skia.Paint(AntiAlias=True, Color=col((14, 10, 8))))
+    for i, (gx, gy, r) in enumerate([(300, 1350, 150), (560, 1300, 110), (760, 1420, 140), (480, 1550, 80), (880, 1220, 70)]):
+        _gear(c, gx, gy, r, 24 + i * 6, u * (0.6 if i % 2 else -0.6) * (150 / r), (210, 160, 90), 0.9)
