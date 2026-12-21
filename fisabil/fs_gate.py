@@ -24,6 +24,8 @@ import fs_sound as SD
 import eg_vowels as EV
 
 PRIV = os.environ.get("FS_NATIVE_PRIVATE", "/mnt/project-files/studio/fisabil_native_private/")
+WORD_HARD = 1.0         # moaz Dec 21 ("any mistake fix should be a rule and should not be ignored"): this far from
+                        # every one of his renderings of the word = "unlike_moaz", a HARD flag (B16 «أهرش» was 1.0, ignored as soft)
 WORD_MAX = 0.8          # word distance to his nearest rendering that counts as "not how he says it"
 RARE = 0.04             # an outcome seen in fewer than 4% of his vowels of that kind and position
 HARAKAT = re.compile("[\u064b-\u0652]")
@@ -297,7 +299,7 @@ def sound_flags(words, syms, native):
             dmin = min(dist(vsig(per[wi]), r) for r in rs); ref[wi] = dmin
             if dmin >= WORD_MAX:
                 best = min(rs, key=lambda r: dist(vsig(per[wi]), r))
-                fl.append((wi, w, "not_like_moaz", f"said [{' '.join(per[wi])}], he says [{' '.join(best)}] (distance {dmin:.1f})"))
+                fl.append((wi, w, "unlike_moaz" if dmin >= WORD_HARD else "not_like_moaz", f"said [{' '.join(per[wi])}], he says [{' '.join(best)}] (distance {dmin:.1f})"))
         else:
             unref.append(wi)
     for t, o in obs:

@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)   # so local imports (phonemes, fisabil_tts...) work when run with -I from any cwd
 
 
-HARD = ("heavy_light", "light_heavy", "qaf_hard", "qaf_soft", "geem")   # same as fs_gate_voice.HARD
+HARD = ("heavy_light", "light_heavy", "qaf_hard", "qaf_soft", "geem", "unlike_moaz")   # same as fs_gate_voice.HARD
 
 
 def rms(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-9)

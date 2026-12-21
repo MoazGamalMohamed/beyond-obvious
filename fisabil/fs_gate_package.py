@@ -13,7 +13,7 @@ while os.path.exists(f"{SRC}/L{n:02d}.json"):
 # Refuse to package unless every failed line carries moaz's own ear OK (take JSON "ear_ok").
 def _hard(j):   # real gate failures; ranking points (hes, soft not_like_moaz / vowel_rare) don't block
     return bool(j.get("ear_bad") or j.get("heavy_bad") or j.get("voice_bad") or
-                any(len(f) > 1 and f[1] == "heavy_light" for f in j.get("sound", [])))
+                any(len(f) > 1 and (f[1] in ("heavy_light", "unlike_moaz") or (f[1] == "not_like_moaz" and len(f) > 2 and float(f[2].rsplit("distance ", 1)[-1].rstrip(")")) >= 1.0)) for f in j.get("sound", [])))
 bad=[l["i"] for l in lines if _hard(json.load(open(f"{SRC}/L{l['i']:02d}.json"))) and not json.load(open(f"{SRC}/L{l['i']:02d}.json")).get("ear_ok")]
 if bad and not os.environ.get("FS_PACKAGE_FORCE_MOAZ_OK"):
     sys.exit(f"REFUSED {CODE}: gate-failed lines {bad} (re-voice them, or record moaz's ear OK in the take JSON)")

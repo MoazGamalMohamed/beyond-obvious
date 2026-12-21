@@ -41,7 +41,7 @@ ABANK=None
 if os.environ.get("FS_AUDIO_BANK"):          # moaz's own word recordings (private): the vowel listener judges against them
     import fs_formant; _b=json.load(open(os.environ["FS_AUDIO_BANK"])); ABANK=fs_formant.Listener(_b["bank"],_b["stats"])
 LREF=json.load(open(os.environ["FS_LINE_REF"])) if os.environ.get("FS_LINE_REF") else None
-HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem")
+HARD=("heavy_light","light_heavy","qaf_hard","qaf_soft","geem","unlike_moaz")
 # moaz Dec 17 07:05Z: «وقعت» was fed as ALTS «وِءَعِت» (fatha) although LEX had his sukun -> never voice while any
 # spelling the voice can be fed contradicts one of his rulings
 import fs_rules_check as _RC

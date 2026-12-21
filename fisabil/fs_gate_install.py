@@ -10,7 +10,7 @@ import os, sys, json, shutil
 import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from fisabil_eps import EPS, VOICE
-HARD = ("heavy_light", "light_heavy", "qaf_hard", "qaf_soft", "geem")
+HARD = ("heavy_light", "light_heavy", "qaf_hard", "qaf_soft", "geem", "unlike_moaz")
 RUNNER_VO = "/home/runner/work/beyond-obvious/beyond-obvious/fisabil/vo"   # same layout as every other take path
 code, src = sys.argv[1], sys.argv[2]; dry = "--dry" in sys.argv
 ep = EPS[code]; meta, words, held = [], [], []
@@ -27,6 +27,9 @@ for i, (who, text, _o) in enumerate(ep["lines"]):
     if j["ear_bad"]: flags.append("not heard: " + ", ".join(j["ear_bad"]))
     if j.get("heavy_bad"): flags.append("heavy/light: " + ", ".join(j["heavy_bad"]))
     flags += [f"{s[1]}: {s[0]}" for s in j["sound"] if len(s) > 1 and s[1] in HARD and s[0] not in ("ضَغْط", "فَالضَّغْط", "الضَّغْط")]
+    # moaz Dec 21: older takes carry the same word-vs-moaz distance under the soft name; >= 1.0 is now hard
+    flags += [f"unlike_moaz: {s[0]}" for s in j["sound"] if len(s) > 2 and s[1] == "not_like_moaz"
+              and float(s[2].rsplit("distance ", 1)[-1].rstrip(")")) >= 1.0]
     ear_ok = os.environ.get("FS_EAR_OK")   # moaz approved this exact audio BY EAR (e.g. "moaz 2026-12-16 22:57Z"): his ear
     if ear_ok and flags:                   # outranks the automatic listeners; the flags stay on record
         j["ear_ok"] = ear_ok; j["auto_flags"] = flags; flags = []
