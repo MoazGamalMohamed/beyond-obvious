@@ -451,6 +451,7 @@ def music_len(path):
 def build(spec, tease=None):
     """spec: dict(code, date, day, lines=[(caption, scene)], ...). tease = (emoji, text) of tomorrow."""
     theme, lead, track = THEMES[spec["day"]]
+    theme = spec.get("theme", theme)          # April: Saturday = history, not Egypt-centred
     lines, scenes = [], []
     for i, (cap, sc) in enumerate(spec["lines"]):
         floor = getattr(sc, "floor", 3.4)
