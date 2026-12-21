@@ -201,7 +201,7 @@ def sc_stop(c, t):
         a = seg(t, T_STOP - 0.1, T_STOP + 0.2)
         fill(c, circle(X1, Y, 22), GREEN if False else (110, 230, 140), a)
         text(c, "STOPPED ON THEIR OWN", W / 2, 1040, 54, (110, 230, 140), a)
-    watt(c, 540, G, 0.8, t, look=0.0)                       # calm at last: no more jolts
+    watt(c, 540, G, 0.6, t, look=0.0)                       # calm at last: no more jolts
     cap(c, "AND THEN... SILENCE", t, S[5], S[6] - 0.02, 330, 96, WHITE)
 
 
