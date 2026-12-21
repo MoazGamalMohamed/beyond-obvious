@@ -31,7 +31,7 @@ jobs:
       fail-fast: false
       # GitHub's account-wide job cap (~40) is shared with every brand's posting workflows:
       # FS swap + voice together must leave room for them (Dec 17: an IZ Instagram post queued behind 48 FS jobs).
-      max-parallel: 10
+      max-parallel: 16
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:
