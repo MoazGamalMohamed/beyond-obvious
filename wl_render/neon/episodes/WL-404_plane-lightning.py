@@ -11,7 +11,7 @@ SPEC = {
     "title": "What If Lightning Hit Your Plane? ✈️",
     "lines": ["Every airliner gets hit by lightning about once a year.",
               "A single bolt carries around 30,000 amps.",
-              "But the current doesn't come inside. It races along the metal skin and leaves from the tail or a wingtip.",
+              "And yet the current doesn't come inside. It races along the metal skin and leaves from the tail or a wingtip.",
               "The plane works like a Faraday cage. The charge stays on the outside.",
               "Planes even trigger many of their own strikes, just by flying through charged clouds.",
               "Inside, you might see a flash and hear a bang. Then the flight carries on, and the plane gets checked after landing.",
