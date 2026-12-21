@@ -76,7 +76,7 @@ CLIPS = {   # NASA (public domain); clean windows picked from frame sheets (no c
 NEXT = dict(when="Next Sunday", title="WHAT IF WE WIPED OUT EVERY MOSQUITO?",
             line="Next Sunday: what if we wiped out every mosquito on Earth? It could save hundreds of thousands of lives a year. So what's the catch?",
             card="Next Sunday: What If We Wiped Out Every Mosquito?")
-COMMENT = "Betelgeuse explodes tonight and turns the night sky into twilight for weeks. What's the first thing you'd do? 👇"
+COMMENT = "Betelgeuse explodes tonight and shines as bright as the half Moon for weeks. What's the first thing you'd do? 👇"
 
 
 def S(chapter, scene, narration, **d):
