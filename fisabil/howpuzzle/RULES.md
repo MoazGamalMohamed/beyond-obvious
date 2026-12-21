@@ -114,3 +114,13 @@ Fixes re-voice only the changed lines; pictures render on GitHub in parallel (`f
 - Check card width on a still: long cards at size 110 overflow a 1080 frame; use 85-95 for 4+ words. Ruler labels (tdx) must point toward the frame centre.
 - Animated drops must start inside the frame, so the first frame of a shot is never empty.
 - sfx names in ep.sfx() must exist in sfx.FX (forks used 'buzz' before it existed; joins failed). Check: every name in FX before pushing a render.
+
+## April
+Listener catches (fork C, Apr 21-30; reword, never retry):
+- pausal dual heard as -ii: «قَرْنَيْنْ» at line end; pausal «أَرْجُلْ» heard with i; «رِجْلْ» loses the l; «الْمَطَّاطْ» loses the ط; «سَنْتِيمِتْرْ» gets an i in the final cluster.
+- any «الِا...» word (وَالِاثْنَيْنْ، الِارْتِفَاعْ) and «الْأَعْلَى»: the long a is heard as i.
+- vowel slips: «تُوَزِّعُ» i→a; «الْوَاحِدَ» a→u; «وَصَمَّمَ» heard as passive; «نَفْسِهَا» after «الْكُرَةِ» i→u; «جُدْرَانَ» a→u; «ثُلُثَيِ» and «الْإِبَرِ» before a relative lose the case vowel; «فَمَعْدِنُ» i→a.
+- consonant slips: «تَزْحَفُ» z→s; «تُحَرِّكُهَا» k→q; «وَلَمْ تَلْمِسْ» m→n; line-final «الْخَزَّانْ؟» n→m; «الصُّلْبْ» loses the b; line-initial «السِّرُّ» gets an l (say «وَالسِّرُّ»).
+Framing: the portrait frame is NARROW. Visible width ≈ 0.4 × camera distance at lens 30 (≈ 0.6 × at lens 20). Size every wide shot from that, and for long thin things (a rope, a row, a floor) look straight down and turn the camera so the long axis runs up the frame.
+Clear glasses: Workbench has no transparency; draw a glass as its back half wall + rim torus + base so the water shows.
+Cards: when a script line is reworded, re-check every card on that line (a card must quote contiguous narrated words).
