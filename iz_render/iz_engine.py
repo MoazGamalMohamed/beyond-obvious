@@ -477,6 +477,10 @@ def draw_cover_world(ctx, t):
     drawn by draw_hud, so it stays crisp."""
     g0 = _TL.act_start("gag")
     tg = (g0 if g0 is not None else 0.0) + 1.0 + t
+    cu = getattr(_PACK, "COVER_U", None)       # Dec 21: a pack may open on a later gag moment (its climax)
+    sp = next((x for x in _TL.spans if x[0] == "gag"), None)
+    if cu is not None and sp is not None:
+        tg = sp[1] + cu * (sp[2] - sp[1]) + t
     P = dict(_PACK.PALETTE["gag"])
     for name in ("top", "bot", "floor"):
         if isinstance(P.get(name), tuple):
