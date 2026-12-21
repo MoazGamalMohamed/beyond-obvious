@@ -26,7 +26,7 @@ SPEC = {
                 "Global subsurface salty ocean (Thomas et al. 2016); tidal flexing heats the interior (NASA/JPL)",
                 "Plume particles supply Saturn's E ring (Cassini; Kempf et al.)",
                 "Cassini deepest plume pass E21, Oct 28 2015, ~49 km above the south pole (NASA JPL)"],
-    "next_tease": "WHAT IF YOU STOOD ON EARTH'S HOTTEST GROUND?",
+    "next_tease": "HOW HOT CAN THE GROUND GET?",
 }
 
 import os, sys, math
