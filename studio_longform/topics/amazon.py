@@ -246,7 +246,7 @@ Sources: ter Steege et al., Science (2013); A. D. Nobre, The Future Climate of A
 TAGS = "#whatif #amazon #rainforest #flyingrivers #whatiflab"
 
 THUMB = {
-    "viz": ("az_map", {"stage": 1, "shift": 420, "labels": False}),
+    "viz": ("az_map", {"stage": 1, "shift": 420}),
     "lines": [("THE AMAZON", "F4F7FB"), ("VANISHES", "FF8A4C")],
     "sub": "The rain goes with it.",
     "size": 118,
