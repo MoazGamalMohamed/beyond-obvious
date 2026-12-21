@@ -17,6 +17,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.32, 0.32, 0.32, 0.32, 0.32],
     "speed": 1.06,
+    "say": {5: "Follow for uh new what if, every day."},
     "sources": ['Dragline silk tensile strength ~1.1 GPa at density ~1.3 g/cm3 vs high-tensile steel ~1.6 GPa at 7.8 g/cm3 -> ~4x per weight',
                 'Agnarsson, Kuntner & Blackledge 2010 PLoS ONE: Darwin\'s bark spider silk toughness ~354 MJ/m3, "over 10 times" tougher than aramid fiber (brand name kept off screen and out of the voice)',
                 'Jumbo jet landing: ~285 t at ~75 m/s -> KE ~8e8 J; / 3.54e8 J/m3 -> ~2.3 m3 silk; 7 mm strand = 3.85e-5 m2 -> ~60 km (estimate)'],

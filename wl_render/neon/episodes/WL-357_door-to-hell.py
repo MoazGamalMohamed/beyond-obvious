@@ -18,6 +18,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.32, 0.32, 0.32, 0.32, 0.32],
     "speed": 1.06,
+    "say": {5: "Follow for uh new what if, every day."},
     "sources": ['Darvaza gas crater, Karakum Desert, Turkmenistan: ~69 m wide, ~30 m deep (Kourounis 2013 expedition survey)',
                 'Origin story: 1971 Soviet drilling collapse + ignition is widely repeated but undocumented (some local geologists say 1960s/1980s) -> "the story goes"',
                 'Set alight to burn off methane, expected to burn out in days; still burning',

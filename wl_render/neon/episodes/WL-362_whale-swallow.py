@@ -22,7 +22,7 @@ SPEC = {
                 "Humpback engulfment volume: tens of tonnes of water per lunge (Goldbogen et al. 2017, Annu Rev Mar Sci)",
                 "Humpback oesophagus ~ grapefruit-to-fist width; cannot swallow a person (Center for Coastal Studies; Woods Hole whale biologists quoted 2021)",
                 "Diet: krill and small schooling fish"],
-    "next_tease": "WHY WILL MOON FOOTPRINTS LAST MILLIONS OF YEARS?",
+    "next_tease": "COULD MOON FOOTPRINTS LAST A MILLION YEARS?",
 }
 
 import os, sys, math

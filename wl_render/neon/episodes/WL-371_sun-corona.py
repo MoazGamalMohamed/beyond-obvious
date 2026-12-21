@@ -21,6 +21,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
     "speed": 1.10,
+    "say": {6: "Follow for uh new what if, every day."},
     "sources": ["Photosphere ~5,772 K (~5,500 °C); corona ~1-3 million K (NASA Sun fact sheet; NASA 'coronal heating problem')",
                 "Leading ideas: magnetic reconnection (nanoflares) and Alfvén-wave heating (NASA Parker Solar Probe science goals)",
                 "Parker Solar Probe perihelion 22, Dec 24 2024: 3.8 million mi = 6.1 million km from the solar surface (NASA, Dec 27 2024)"],

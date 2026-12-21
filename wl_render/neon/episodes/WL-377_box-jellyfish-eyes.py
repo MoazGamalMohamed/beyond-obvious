@@ -22,6 +22,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
     "speed": 1.10,
+    "say": {6: "Follow for uh new what if, every day."},
     "sources": ["Box jellyfish Tripedalia cystophora: 24 eyes in 4 rhopalia, 6 eyes each of 4 types incl. 2 lens eyes (Nilsson et al. 2005, Nature)",
                 "Statolith (heavy crystal) weights each rhopalium so the upper lens eye always points up (Garm et al. 2011, Current Biology)",
                 "Upper lens eyes view the mangrove canopy through the water surface; jellyfish steer to stay near the mangroves where copepod prey swarm (Garm et al. 2011)",

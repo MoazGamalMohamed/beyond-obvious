@@ -20,6 +20,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.32],
     "speed": 1.10,
+    "say": {5: "Follow for uh new what if, every day."},
     "sources": ["Giant sequoia cones can stay green and closed on the tree for up to ~20 years; fire heat dries them and releases seeds (US National Park Service, Sequoia & Kings Canyon)",
                 "A mature sequoia may carry ~11,000 cones with ~200 seeds each -> ~2 million seeds (NPS)",
                 "Seedlings need bare mineral soil and sunlight, which low-intensity fire provides (NPS; Harvey et al. 1980)",

@@ -22,6 +22,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
     "speed": 1.05,
+    "say": {6: "Follow for uh new what if, every day."},
     "sources": ["Radial free-fall time from 1 AU to the Sun = P/(4*sqrt 2) ≈ 64.6 days (Kepler; checked by numerical integration)",
                 "Distance vs time from the same integration: day 28 -> 0.88 AU; Venus orbit 0.723 AU at ~day 41; Mercury 0.387 AU at ~day 57; final 24 h from 0.074 AU",
                 "Sunlight scales as 1/r²: at 0.72 AU ≈ 1.9x",
