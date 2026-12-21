@@ -1568,3 +1568,360 @@ def solar(c, t, u, p):
         S.glow(c, x, y, 40 + r.uniform(0, 40), (180, 220, 255), 0.9)
         for j in range(6):
             _ln(c, x, y, x + r.uniform(-90, 90), y + r.uniform(-60, 100), (220, 240, 255), 3, 0.9, add=True)
+
+
+# ================================================================ T132 Terry Fox
+def _runner(cc, x, y, s, u, prosthetic=True):
+    """A runner in stride (WHITE), right leg a straight prosthetic with the hop-step gait."""
+    ph = u * 7.0
+    f0 = (x + 70 * s * math.cos(ph), y + 150 * s - max(0, 30 * s * math.sin(ph)))
+    f1 = (x - 40 * s, y + 150 * s) if prosthetic else (x + 70 * s * math.cos(ph + math.pi), y + 150 * s)
+    S.rig.figure(cc, (x, y - 8 * s * abs(math.sin(ph))), s=s, t=u, facing=1, glow=False, lean=12,
+                 hands=((x - 60 * s * math.cos(ph), y - 70 * s), (x + 60 * s * math.cos(ph), y - 70 * s)), feet=(f0, f1))
+
+
+@E.scene("road_run")
+def road_run(c, t, u, p):
+    """A two-lane highway running to the horizon through Canadian countryside (`weather` 'rain'|'sun'|'snow'),
+    the runner on the shoulder with his prosthetic leg, a van behind with hazard lights, people cheering
+    (`cheer`). mode 'map': an abstract map of Canada (gold dotted line growing east->west to `prog` and
+    stopping); mode 'crowd': a mass of runners in a city street (the annual run)."""
+    mode = p.get("mode", "road")
+    if mode == "map":
+        S.sky(c, [(0.0, (14, 18, 28)), (1.0, (24, 30, 44))])
+        pth = skia.Path(); pts = [(80, 980), (160, 820), (320, 760), (520, 720), (700, 700), (860, 760), (980, 860), (1000, 980),
+                                  (900, 1080), (760, 1120), (560, 1110), (360, 1090), (180, 1060)]
+        pth.moveTo(*pts[0])
+        for q in pts[1:]:
+            pth.lineTo(*q)
+        pth.close()
+        c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((50, 60, 80))))
+        c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((120, 140, 170), 0.6), Style=skia.Paint.kStroke_Style, StrokeWidth=4))
+        route = [(960, 1000), (860, 1060), (700, 1070), (560, 1050), (470, 1030), (360, 1020), (200, 1000), (120, 980)]
+        prog = p.get("prog", 0.7) * smooth(seg(u, 0, 3.5))
+        n = len(route) - 1; tot = prog * n
+        for i in range(n):
+            if tot <= i:
+                break
+            k = min(1.0, tot - i)
+            x0, y0 = route[i]; x1, y1 = route[i + 1]
+            for j in range(int(12 * k)):
+                c.drawCircle(lerp(x0, x1, j / 12.0), lerp(y0, y1, j / 12.0), 7, skia.Paint(AntiAlias=True, Color=col(GOLD)))
+        i = min(n - 1, int(tot)); k = tot - i
+        ex, ey = lerp(route[i][0], route[i + 1][0], min(1, k)), lerp(route[i][1], route[i + 1][1], min(1, k))
+        S.glow(c, ex, ey, 40 + 10 * math.sin(u * 4), RED if p.get("stop") else GOLD, 0.9)
+        return
+    if mode == "crowd":
+        E.stage(c, "DAWN", t=t)
+        S.soft_rect(c, 0, 1150, W, H, (40, 40, 46), 1.0)
+        r = np.random.RandomState(3)
+        for row in range(5):
+            y = 1200 + row * 120; s = 0.3 + row * 0.08
+            def rr(cc, y=y, s=s, row=row):
+                for i in range(9 - row):
+                    _runner(cc, (i + 0.5) / (9 - row) * W + 30 * math.sin(row), y, s, u + i * 0.7 + row, prosthetic=False)
+            S.silo(c, rr, tint=(16, 16, 20), rim=GOLD, rim_a=0.5)
+        S.rays(c, CX, 300, (255, 220, 170), 0.12, t, n=6)
+        return
+    wth = p.get("weather", "sun")
+    E.stage(c, "STORM" if wth != "sun" else "DAWN", t=t)
+    _hills(c, 900, 40, 0.003, (34, 44, 40))
+    S.forest_trees(c, t, 0, [(16, 760, 920, 26, (20, 30, 26), 0, 7)])
+    _fill(c, [(0, 920), (W, 920), (W, H), (0, H)], (40, 52, 40))
+    _fill(c, [(CX - 30, 920), (CX + 30, 920), (W + 200, H), (-200, H)], (46, 46, 52))                  # the highway
+    for i in range(8):
+        k = ((u * 0.5 + i / 8.0) % 1.0) ** 2
+        y = lerp(930, H, k); _ln(c, CX, y, CX, y + 40 * k + 4, (230, 210, 120), 4 + 10 * k)
+    if p.get("van"):
+        S.silo(c, lambda cc: cc.drawRoundRect(skia.Rect.MakeLTRB(560, 1060, 760, 1220), 20, 20, _wpaint()), tint=(30, 30, 36), rim=AMBER, rim_a=0.4)
+        on = math.sin(u * 6) > 0
+        for hx in (575, 745):
+            S.glow(c, hx, 1180, 26, (255, 170, 60), 0.9 if on else 0.2)
+    if p.get("cheer"):
+        for i in range(8):
+            S._mini(c, 40 + i * 60, 1120 + 10 * (i % 2), 0.95, (20, 20, 24), GOLD)
+    S.silo(c, lambda cc: _runner(cc, 360, 1330, 0.95, u), tint=(14, 14, 18), rim=GOLD, rim_a=0.65)
+    if wth == "rain":
+        _streaks(c, u, 80, (180, 200, 220), 0.3, dx=-0.1, dy=1.0, ln=60, speed=1800, w=2)
+    if wth == "snow":
+        S.motes(c, t, 120, (240, 244, 250), 0.6, speed=-80, rx=4)
+
+
+# ================================================================ T133 Ötzi
+@E.scene("iceman")
+def iceman(c, t, u, p):
+    """mode 'glacier': a high Alpine pass in bright cold light, a hollow of melting ice with a brown head and
+    shoulders emerging (`melt` in [0,1]); two hikers (the beat `actors`) look down. mode 'xray': a CT-style
+    blue scan of the shoulder with the flint arrowhead glowing (`find` in [0,1]). mode 'tools': the copper axe,
+    bow and quiver laid out on a dark cloth under a lamp."""
+    mode = p.get("mode", "glacier")
+    if mode == "xray":
+        S.sky(c, [(0.0, (4, 10, 18)), (1.0, (8, 18, 30))])
+        S.glow(c, CX, 900, 500, (60, 120, 160), 0.3)
+        for i in range(7):
+            y = 760 + i * 70
+            pth = skia.Path(); pth.moveTo(CX - 40, y); pth.quadTo(CX - 330, y - 30, CX - 360, y + 80)
+            c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((180, 220, 235), 0.4), Style=skia.Paint.kStroke_Style, StrokeWidth=16))
+        S.blob(c, CX - 260, 700, 150, 70, (190, 225, 240), 0.45, blur=8)                               # shoulder blade
+        _ln(c, CX - 20, 640, CX - 20, 1300, (190, 225, 240), 28, 0.4)
+        f = p.get("find", 1.0) * smooth(seg(u, 0.5, 2.0))
+        tip = [(CX - 250, 760), (CX - 215, 730), (CX - 205, 790)]
+        _fill(c, tip, (255, 240, 200), f)
+        S.glow(c, CX - 225, 760, 90 * f, (255, 200, 120), 0.7 * f)
+        S.motes(c, t, 60, (200, 230, 240), 0.08, rx=2)
+        return
+    if mode == "tools":
+        S.sky(c, [(0.0, (30, 24, 20)), (1.0, (12, 10, 8))])
+        S.glow(c, CX, 900, 520, (255, 220, 170), 0.35)
+        _ln(c, 220, 700, 860, 640, (120, 80, 50), 14)                                                  # bow
+        _ln(c, 300, 1000, 520, 1300, (110, 74, 46), 18)                                                # axe haft
+        _fill(c, [(500, 1270), (600, 1250), (620, 1330), (520, 1320)], (200, 120, 60))                  # copper blade
+        S.glow(c, 560, 1290, 60, (255, 160, 80), 0.4)
+        S.soft_rect(c, 660, 900, 760, 1350, (90, 60, 40), 0.95)                                        # quiver
+        for i in range(4):
+            _ln(c, 680 + i * 20, 900, 690 + i * 20, 820, (140, 110, 80), 6)
+        return
+    S.sky(c, [(0.0, (90, 140, 200)), (1.0, (190, 210, 230))])
+    S.glow(c, W * 0.8, 300, 180, WHITE, 0.6)
+    for (pk, ph_, colr) in ((200, 620, (150, 160, 180)), (620, 540, (170, 180, 200)), (980, 660, (140, 150, 170))):
+        _fill(c, [(pk - 420, 1100), (pk, ph_), (pk + 420, 1100)], colr)
+        _fill(c, [(pk - 90, ph_ + 90), (pk, ph_), (pk + 90, ph_ + 90)], (240, 244, 250))
+    _fill(c, [(0, 1080), (W, 1060), (W, H), (0, H)], (226, 232, 240))
+    S.blob(c, CX, 1420, 300, 90, (150, 170, 190), 0.9)                                                # melt hollow
+    m = p.get("melt", 1.0)
+    def body(cc):
+        cc.drawCircle(CX - 70, 1395 - 40 * m, 52, _wpaint())                                       # head
+        cc.drawOval(skia.Rect.MakeLTRB(CX - 160, 1400 - 30 * m, CX + 170, 1480), _wpaint())          # shoulders + back
+        cc.drawLine(CX + 120, 1420, CX + 250, 1380 - 30 * m, skia.Paint(AntiAlias=True, Color=col(WHITE), StrokeWidth=40, StrokeCap=skia.Paint.kRound_Cap))  # arm
+    S.silo(c, body, tint=(90, 60, 40), rim=(255, 230, 200), rim_a=0.4)
+    S.blob(c, CX, 1470, 320, 40, (200, 214, 230), 0.8)
+    if p.get("actors"):
+        for a in p["actors"]:
+            _actor(c, t, u, a)
+    else:
+        _actor(c, t, u, p.get("actor"))
+
+
+# ================================================================ T134 Rogozov
+@E.scene("polar_op")
+def polar_op(c, t, u, p):
+    """mode 'station': a small Antarctic base in a blizzard at night — huts half-buried, a lit window, radio
+    mast; `ship` shows the supply ship sailing away across the ice. mode 'op': inside, under a bright lamp, the
+    surgeon half-reclined on the table operating on himself, a mirror held above by a colleague (`help`),
+    instruments on a tray; `pain` bends him forward (the attack); `done` relaxes him with a bandage."""
+    mode = p.get("mode", "op")
+    if mode == "station":
+        S.sky(c, [(0.0, (10, 14, 26)), (1.0, (40, 48, 70))])
+        _fill(c, [(0, 1180), (W, 1160), (W, H), (0, H)], (190, 200, 220))
+        for hx in (300, 640):
+            S.silo(c, lambda cc, hx=hx: cc.drawRoundRect(skia.Rect.MakeLTRB(hx - 160, 1060, hx + 160, 1200), 30, 30, _wpaint()), tint=(30, 34, 46), rim=COLD, rim_a=0.4)
+            S.soft_rect(c, hx - 30, 1100, hx + 30, 1150, GOLD, 0.9); S.glow(c, hx, 1125, 70, GOLD, 0.45)
+        _ln(c, 880, 1180, 880, 700, (30, 34, 46), 10); _ln(c, 880, 700, 760, 1180, (30, 34, 46), 3); _ln(c, 880, 700, 1000, 1180, (30, 34, 46), 3)
+        if p.get("ship"):
+            sx = lerp(700, 1200, seg(u, 0, 4.5))
+            S.silo(c, lambda cc: (cc.drawRect(skia.Rect.MakeLTRB(sx - 120, 1120, sx + 120, 1160), _wpaint()), cc.drawRect(skia.Rect.MakeLTRB(sx - 30, 1060, sx + 20, 1120), _wpaint())), tint=(30, 34, 46), rim=COLD, rim_a=0.3)
+        S.motes(c, t, 160, (240, 246, 255), 0.6, speed=-160, rx=4)
+        _streaks(c, u, 60, (240, 246, 255), 0.3, dx=-1.0, dy=0.3, ln=120, speed=1600, w=3)
+        _actor(c, t, u, p.get("actor"))
+        return
+    S.sky(c, [(0.0, (30, 34, 40)), (1.0, (12, 14, 16))])
+    S.glow(c, CX, 420, 560, (255, 248, 230), 0.5); S.rays(c, CX, 300, (255, 248, 230), 0.12, t, n=5)
+    c.drawOval(skia.Rect.MakeLTRB(CX - 120, 300, CX + 120, 380), skia.Paint(AntiAlias=True, Color=col((240, 240, 230))))   # lamp
+    S.soft_rect(c, 120, 1250, 960, 1330, (210, 214, 220), 0.9)                                         # table
+    pain = p.get("pain", 0.0); done = p.get("done", 0.0)
+    def surgeon(cc):
+        S.rig.figure(cc, (420, 1180), s=0.9, t=u, facing=1, lean=lerp(-30, 25, pain), glow=False, head_tilt=lerp(-20, 20, pain),
+                     hands=((560 + 10 * math.sin(u * 3) * (1 - done), 1170), (590, 1180)) if not pain else ((520, 1190), (540, 1200)),
+                     feet=((820, 1240), (860, 1240)), fear=0.5 * pain)
+    S.silo(c, surgeon, tint=(30, 30, 34), rim=(255, 248, 230), rim_a=0.55)
+    S.soft_rect(c, 520, 1160, 610, 1210, (255, 255, 250), 0.9 * done)
+    if p.get("help"):
+        E.actor(c, "stand", (800, 1100), 0.75, t, facing=-1, rim=COLD, rim_a=0.5)
+        c.save(); c.translate(660, 900); c.rotate(-25)
+        c.drawRect(skia.Rect.MakeLTRB(-70, -50, 70, 50), skia.Paint(AntiAlias=True, Color=col((180, 200, 220), 0.9)))
+        c.drawRect(skia.Rect.MakeLTRB(-70, -50, 70, 50), skia.Paint(AntiAlias=True, Color=col((60, 60, 70)), Style=skia.Paint.kStroke_Style, StrokeWidth=6))
+        c.restore()
+        S.soft_rect(c, 160, 1200, 320, 1240, (190, 200, 210), 0.9)                                     # instrument tray
+        for i in range(4):
+            _ln(c, 175 + i * 36, 1205, 195 + i * 36, 1235, (240, 240, 250), 4)
+    if pain > 0.5:
+        S.glow(c, 520, 1190, 80, RED, 0.4 + 0.2 * math.sin(u * 4))
+
+
+# ================================================================ T135 John Snow
+@E.scene("cholera_map")
+def cholera_map(c, t, u, p):
+    """mode 'street': a gas-lit Victorian London street at night with a cast-iron water pump, people queueing
+    with buckets; `handle_off` removes the pump handle; `miasma` drifts a sickly fog. mode 'map': a parchment
+    street map; black death bars appear house by house (`dots` in [0,1]) clustering around the pump marker,
+    which glows red when `reveal` is set; `sewer` shows a cut-away of the well beside a cesspit."""
+    mode = p.get("mode", "street")
+    if mode == "map":
+        S.sky(c, [(0.0, (60, 50, 36)), (1.0, (30, 24, 18))])
+        S.soft_rect(c, 90, 320, 990, 1500, (226, 212, 180), 0.95)
+        for i in range(7):                                               # streets
+            _ln(c, 90, 420 + i * 160, 990, 400 + i * 165, (160, 140, 110), 26, 0.8)
+            _ln(c, 160 + i * 140, 320, 140 + i * 145, 1500, (160, 140, 110), 22, 0.8)
+        px, py = 560, 900
+        r = np.random.RandomState(5); dn = int(160 * clamp(p.get("dots", 1.0)) * (1.0 if p.get("full") else smooth(seg(u, 0.2, 3.0))))
+        for i in range(dn):
+            d = abs(r.normal(0, 140)) + 10; a_ = r.uniform(0, math.tau)
+            x = px + d * math.cos(a_); y = py + d * math.sin(a_) * 1.1
+            if 100 < x < 980 and 330 < y < 1490:
+                S.soft_rect(c, x - 10, y - 3, x + 10, y + 3, (20, 14, 10), 0.9)
+        rv = p.get("reveal", 0.0)
+        c.drawCircle(px, py, 16, skia.Paint(AntiAlias=True, Color=col(RED if rv else (40, 60, 120))))
+        if rv:
+            c.drawCircle(px, py, 140 + 20 * math.sin(u * 3), skia.Paint(AntiAlias=True, Color=col(RED, 0.8), Style=skia.Paint.kStroke_Style, StrokeWidth=6))
+        if p.get("sewer"):
+            S.soft_rect(c, 0, 1100, W, H, (50, 40, 32), 0.95)
+            S.soft_rect(c, 380, 1150, 460, H, (60, 90, 120), 0.9)                                      # the well shaft
+            S.blob(c, 640, 1300, 120, 90, (80, 70, 40), 0.95)                                          # cesspit
+            for i in range(10):
+                k = (u * 0.4 + i / 10.0) % 1.0
+                S.glow(c, lerp(600, 440, k), lerp(1320, 1400, k), 14, (150, 200, 90), 0.7)
+        return
+    S.sky(c, [(0.0, (12, 14, 20)), (1.0, (30, 30, 36))])
+    def street(cc):
+        for i, (x, h) in enumerate(((0, 700), (240, 640), (520, 720), (800, 660))):
+            cc.drawRect(skia.Rect.MakeLTRB(x, h, x + 260, 1300), _wpaint())
+            cc.drawRect(skia.Rect.MakeLTRB(x + 60, h - 60, x + 90, h), _wpaint())
+    S.silo(c, street, tint=(20, 20, 26), rim=AMBER, rim_a=0.25)
+    for i in range(12):
+        S.soft_rect(c, 40 + (i % 4) * 260 + 60, 760 + (i // 4) * 160, 40 + (i % 4) * 260 + 120, 840 + (i // 4) * 160, GOLD, 0.6 if i % 3 else 0.1)
+    S.soft_rect(c, 0, 1300, W, H, (26, 26, 30), 1.0)
+    _ln(c, 150, 1300, 150, 900, (30, 30, 34), 10); S.glow(c, 150, 890, 70, GOLD, 0.7)                  # gas lamp
+    def pump(cc):
+        cc.drawRect(skia.Rect.MakeLTRB(CX - 40, 1000, CX + 40, 1310), _wpaint())
+        cc.drawCircle(CX, 990, 46, _wpaint())
+        cc.drawRect(skia.Rect.MakeLTRB(CX + 40, 1120, CX + 100, 1140), _wpaint())                      # spout
+        if not p.get("handle_off"):
+            cc.drawLine(CX - 40, 1060, CX - 190, 1000 + 30 * math.sin(u * 2), skia.Paint(AntiAlias=True, Color=col(WHITE), StrokeWidth=14, StrokeCap=skia.Paint.kRound_Cap))
+    S.silo(c, pump, tint=(16, 18, 22), rim=GOLD, rim_a=0.6)
+    if p.get("queue"):
+        for j, x in enumerate((0.72, 0.84, 0.94)):
+            E.actor(c, "stand", (x * W, 1330), 0.55, t + j, facing=-1, rim=AMBER, rim_a=0.45)
+    if p.get("miasma"):
+        for i in range(14):
+            S.blob(c, (i * 120 + u * 30) % (W + 200) - 100, 1150 + 40 * math.sin(i + u), 200, 60, (150, 170, 120), 0.12, blur=30)
+    _actor(c, t, u, p.get("actor"))
+
+
+# ================================================================ T136 Dyatlov Pass
+@E.scene("dyatlov")
+def dyatlov(c, t, u, p):
+    """A bare snow slope under a night sky in the northern Urals, the tent pitched in a cut in the snow. `cut`
+    in [0,1] slits the tent from inside (knife glint, torn flap); `flee` in [0,1] sends nine figures down the
+    slope toward the dark tree line; `slab` in [0,1] slides a small snow slab off the cut onto the tent (the
+    2021 explanation); `search` shows the abandoned torn tent in grey daylight weeks later."""
+    day = p.get("search", 0.0)
+    S.sky(c, [(0.0, (6, 8, 16)), (1.0, (26, 30, 46))] if day < 0.5 else [(0.0, (120, 126, 136)), (1.0, (170, 176, 184))])
+    if day < 0.5:
+        S.motes(c, t, 70, (230, 236, 255), 0.6, y1=800, speed=0)
+    _fill(c, [(0, 700), (W, 1300), (W, H), (0, H)], (180, 190, 210) if day < 0.5 else (226, 230, 236))   # the slope
+    S.forest_trees(c, t, 0, [(12, 1500, 1720, 30, (12, 16, 16), 0, 9)])
+    tx, ty = 360, 940
+    _fill(c, [(tx - 260, ty - 120), (tx + 260, ty + 60), (tx + 260, ty + 110), (tx - 260, ty - 70)], (140, 150, 172), 0.9)  # snow cut
+    sl = smooth(p.get("slab", 0.0))
+    if sl > 0.01:
+        _fill(c, [(tx - 240, ty - 160 + 90 * sl), (tx + 200, ty - 10 + 90 * sl), (tx + 220, ty + 30 + 90 * sl), (tx - 220, ty - 120 + 90 * sl)], (230, 236, 246), 0.95)
+    def tent(cc):
+        pth = skia.Path(); pth.moveTo(tx - 200, ty); pth.lineTo(tx - 160, ty - 110 + 60 * sl); pth.lineTo(tx + 180, ty - 20 + 60 * sl)
+        pth.lineTo(tx + 200, ty + 80); pth.close(); cc.drawPath(pth, _wpaint())
+    S.silo(c, tent, tint=(60, 56, 50) if day < 0.5 else (90, 86, 80), rim=COLD, rim_a=0.4)
+    if day < 0.5 and not p.get("flee"):
+        S.glow(c, tx, ty - 20, 100, GOLD, 0.35)
+    cutk = p.get("cut", 0.0) * smooth(seg(u, 0.4, 1.6))
+    if cutk > 0.01 or day > 0.5:
+        k = 1.0 if day > 0.5 else cutk
+        _ln(c, tx + 160, ty - 10, tx + 160 - 0 * k, ty + 60 * k, (8, 8, 10), 10)
+        _ln(c, tx + 100, ty - 30, tx + 100, ty - 30 + 80 * k, (8, 8, 10), 10)
+        if day < 0.5:
+            S.glow(c, tx + 160, ty + 60 * k, 20, WHITE, 0.9 * (1 - k))
+    fl = p.get("flee", 0.0)
+    if fl > 0.01:
+        k = smooth(seg(u, 0, 4.0)) * fl
+        for i in range(9):
+            x = lerp(tx + 220, 400 + i * 70, k); y = lerp(ty + 40, 1420 + (i % 3) * 30, k) + (i % 2) * 20
+            E.actor(c, "walk", (x, y - 60), 0.3, t * 1.6 + i, facing=1 if i % 2 else -1, rim=COLD, rim_a=0.5, cadence=7)
+    if p.get("fog"):
+        S.mist(c, t, 1300, (200, 210, 230), 0.3)
+    _actor(c, t, u, p.get("actor"))
+
+
+# ================================================================ T137 Mary Celeste
+@E.scene("ghost_ship")
+def ghost_ship(c, t, u, p):
+    """A two-masted brigantine drifting on a grey Atlantic, sails half-set and torn, no one at the wheel.
+    `approach` brings a second ship's boat with boarders (beat `actor`); mode 'deck': on deck — empty wheel
+    swinging, an open hatch, barrels of cargo, the davits where the lifeboat should be (empty ropes swinging);
+    mode 'log': the open logbook on a table with the last line, a lamp, and the empty chair."""
+    mode = p.get("mode", "sea")
+    if mode == "log":
+        S.sky(c, [(0.0, (40, 32, 24)), (1.0, (14, 10, 8))])
+        S.glow(c, 760, 700, 300, (255, 200, 130), 0.4)
+        S.soft_rect(c, 0, 1100, W, H, (60, 40, 26), 1.0)
+        c.save(); c.translate(CX, 1250); c.rotate(-3)
+        c.drawRect(skia.Rect.MakeLTRB(-380, -220, 380, 220), skia.Paint(AntiAlias=True, Color=col((228, 214, 180))))
+        _ln(c, 0, -220, 0, 220, (170, 150, 110), 4)
+        for i in range(8):
+            _ln(c, -340, -170 + i * 44, -60, -170 + i * 44, (60, 50, 40), 5, 0.8)
+            if i < 4:
+                _ln(c, 40, -170 + i * 44, 330 - 60 * (i == 3), -170 + i * 44, (60, 50, 40), 5, 0.8)
+        c.restore()
+        S.silo(c, lambda cc: (cc.drawRect(skia.Rect.MakeLTRB(760, 640, 820, 1100), _wpaint()), cc.drawRect(skia.Rect.MakeLTRB(740, 900, 980, 940), _wpaint()),
+                              cc.drawRect(skia.Rect.MakeLTRB(940, 900, 980, 1200), _wpaint())), tint=(24, 18, 14), rim=AMBER, rim_a=0.4)   # empty chair
+        S.glow(c, 300, 820, 60 + 6 * math.sin(u * 5), GOLD, 0.8)                                          # lamp
+        return
+    S.sky(c, [(0.0, (80, 88, 100)), (1.0, (140, 146, 152))])
+    S.mist(c, t, 900, (200, 206, 214), 0.35)
+    hz = 1060
+    _fill(c, [(0, hz), (W, hz), (W, H), (0, H)], (60, 72, 84))
+    for i in range(16):
+        y = hz + 20 + i * i * 3.4
+        _ln(c, 0, y + 6 * math.sin(u + i), W, y + 6 * math.sin(u * 1.1 + i), (170, 180, 190), 2, 0.2)
+    roll = 4 * math.sin(u * 0.8)
+    if mode == "deck":
+        c.save(); c.rotate(roll * 0.5)
+        _fill(c, [(-100, 1250), (W + 100, 1200), (W + 100, H + 100), (-100, H + 100)], (70, 54, 40))
+        for i in range(8):
+            _ln(c, -100, 1300 + i * 80, W + 100, 1250 + i * 80, (50, 38, 28), 4)
+        wa = 40 * math.sin(u * 0.9)                                      # the unattended wheel turning by itself
+        c.save(); c.translate(760, 1100); c.rotate(wa)
+        st = skia.Paint(AntiAlias=True, Color=col((90, 60, 36)), Style=skia.Paint.kStroke_Style, StrokeWidth=14)
+        c.drawCircle(0, 0, 110, st)
+        for k in range(8):
+            c.rotate(22.5 * 2); c.drawLine(0, 0, 150, 0, st)
+        c.restore()
+        S.soft_rect(c, 200, 1300, 420, 1380, (10, 8, 6), 1.0)                                          # open hatch
+        for bx in (120, 200):
+            c.drawOval(skia.Rect.MakeLTRB(bx, 1150, bx + 80, 1260), skia.Paint(AntiAlias=True, Color=col((110, 80, 50))))
+        for dx in (900, 1000):                                           # empty davits, ropes swinging
+            _ln(c, dx, 1220, dx, 900, (40, 30, 24), 12); _ln(c, dx, 900, dx - 60, 900, (40, 30, 24), 10)
+            _ln(c, dx - 60, 900, dx - 60 + 30 * math.sin(u * 1.4 + dx), 1080, (180, 160, 120), 3)
+        c.restore()
+        return
+    sx = p.get("sx", 0.55) * W; sy = hz + 10
+    def brig(cc):
+        cc.save(); cc.translate(sx, sy); cc.rotate(roll)
+        hull = skia.Path(); hull.moveTo(-300, -40); hull.lineTo(330, -60); hull.lineTo(270, 50); hull.lineTo(-260, 50); hull.close(); cc.drawPath(hull, _wpaint())
+        for mx, mh in ((-110, 620), (120, 680)):
+            cc.drawRect(skia.Rect.MakeLTRB(mx - 7, -40 - mh, mx + 7, -40), _wpaint())
+        cc.drawLine(330, -60, 520, -260, skia.Paint(AntiAlias=True, Color=col(WHITE), StrokeWidth=8))          # bowsprit
+        cc.restore()
+    S.silo(c, brig, tint=(30, 30, 34), rim=(220, 226, 236), rim_a=0.3)
+    c.save(); c.translate(sx, sy); c.rotate(roll)
+    for (mx, y0, y1, w_) in ((-110, -560, -420, 150), (-110, -380, -230, 170), (120, -620, -470, 150), (120, -430, -280, 180)):
+        pth = skia.Path(); pth.moveTo(mx - w_, y0); pth.lineTo(mx + w_, y0); pth.lineTo(mx + w_ * 0.9, y1); pth.lineTo(mx - w_ * 0.6, y1 - 20); pth.close()
+        c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((200, 196, 186), 0.75)))
+    tri = skia.Path(); tri.moveTo(140, -640); tri.lineTo(500, -250); tri.lineTo(150, -100); tri.close()
+    c.drawPath(tri, skia.Paint(AntiAlias=True, Color=col((200, 196, 186), 0.55)))
+    c.restore()
+    if p.get("approach"):
+        bx = lerp(-100, sx - 360, eout(seg(u, 0, 3.5)))
+        S.silo(c, lambda cc: cc.drawRect(skia.Rect.MakeLTRB(bx - 90, hz + 120, bx + 90, hz + 160), _wpaint()), tint=(26, 26, 30), rim=AMBER, rim_a=0.4)
+        for j in range(3):
+            S._mini(c, bx - 50 + j * 50, hz + 100, 0.95, (20, 20, 24), AMBER)
+    if p.get("ship2"):
+        S.silo(c, lambda cc: (cc.drawRect(skia.Rect.MakeLTRB(60, hz - 20, 260, hz + 10), _wpaint()), cc.drawRect(skia.Rect.MakeLTRB(150, hz - 300, 158, hz - 20), _wpaint())), tint=(60, 64, 72), rim=AMBER, rim_a=0.2)
+    _actor(c, t, u, p.get("actor"))
