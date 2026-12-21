@@ -138,7 +138,7 @@ def sc_bend(c, t):
 
 
 def stack_y(i, k):
-    return HZ + 150 - i * 34 * k
+    return HZ + 40 - i * 60 * k
 
 
 def sc_stack(c, t):
@@ -146,10 +146,10 @@ def sc_stack(c, t):
     k = eout(seg(t, T_STACK - 0.2, T_STACK + 0.6))
     sink = 60 * seg(t, T_STACK + 0.6, S[4])
     for i, cl in enumerate(SPEC_C):
-        a = 0.55 if i in (0, 3, 4) else 0.35
+        a = 0.30
         c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, W, HZ))
         fill(c, circle(W / 2, stack_y(i, k) + sink, 210), cl, a)
-        stroke(c, circle(W / 2, stack_y(i, k) + sink, 210), cl, 4, 0.9, 0.8)
+        stroke(c, circle(W / 2, stack_y(i, k) + sink, 210), cl, 7, 1.0, 1.0)
         c.restore()
     if t >= T_REDB:
         text(c, "RED: LOWEST", 860, HZ + 80, 46, SPEC_C[0], seg(t, T_REDB, T_REDB + 0.3))
@@ -166,7 +166,7 @@ def sc_scatter(c, t):
     sky(c, t, a=0.6)
     z = lerp(1.0, 2.2, smooth(seg(t, T_LAST - 0.3, T_GRN2)))
     with cam(c, z, W / 2, HZ - (HZ - H / 2) / z, 0, t):
-        sink = 60 + 70 * seg(t, S[4], T_GRN2)
+        sink = 60 + 230 * seg(t, S[4], T_GRN2)
         for i in (0, 1, 2, 3):
             c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, W, HZ))
             fill(c, circle(W / 2, stack_y(i, 1) + sink, 210), SPEC_C[i], 0.55 if i != 3 else 0.9)
@@ -175,7 +175,7 @@ def sc_scatter(c, t):
         for j, (dx, dy, s) in enumerate(_SC):
             ang = dx * 2 * math.pi; dist = 60 + 700 * kb * (0.4 + s)
             x = W / 2 + math.cos(ang) * dist; y = stack_y(4, 1) + sink - 150 + math.sin(ang) * dist * 0.7
-            if 700 < y < HZ: fill(c, circle(x, y, 5 + 4 * s), BLUE, 0.9 * (1 - kb * 0.6))
+            if 700 < y < HZ and t < T_LAST - 0.3: fill(c, circle(x, y, 5 + 4 * s), BLUE, 0.9 * (1 - kb * 0.6))
         c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, W, HZ))
         fill(c, circle(W / 2, stack_y(4, 1) + sink, 210), BLUE, 0.6 * (1 - kb))
         c.restore()
