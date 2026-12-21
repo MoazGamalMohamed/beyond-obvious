@@ -1,13 +1,17 @@
 {
  "k": 5,
- "path": "/tmp/takes/FS-B30/L05.c2.wav",
- "score": 1,
+ "score": 4,
  "ear_bad": [],
  "sound": [
   [
    "كُبَّايَة",
    "not_like_moaz",
-   "said [k u bb ii y a t], he says [k u bb aa y a] (distance 1.1)"
+   "said [k u bb a y], he says [k u bb aa y a] (distance 0.9)"
+  ],
+  [
+   "بَحْر",
+   "not_like_moaz",
+   "said [b a H r u], he says [b a H r i] (distance 0.9)"
   ]
  ],
  "pauses": [],
@@ -15,7 +19,9 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "shadda on ي not confirmed: صغير"
+ ],
  "unref": [
   "صُغَيَّر"
  ],
@@ -24,49 +30,51 @@
   "E": "يعني كل كوبايه فيها بحر صغير",
   "C": "يعني كل كباية فيها بحر صغير"
  },
- "phones": "y a E n ii k u ll u k u bb ii y a t f ii y a b a H r I S U g A y a r",
- "ipa": "j a n i k u n u k u b eː j f iː a b a x ə s u ɣ a j ɔ r",
+ "phones": "y a E n ii k u ll u k u bb a y f ii y aa b a H r u S U g A y r",
+ "ipa": "j a n i k u n u k u b eː a f iː ɔ b a ħ a r s u a j a r",
  "words": [
   [
    "يعني",
    0.0,
-   0.26
+   0.27
   ],
   [
    "كل",
-   0.26,
-   0.4
+   0.27,
+   0.45
   ],
   [
    "كوباية",
-   0.4,
-   0.84
+   0.45,
+   0.89
   ],
   [
    "فيها",
-   0.92,
-   1.16
+   0.97,
+   1.17
   ],
   [
    "بحر",
-   1.16,
-   1.36
+   1.17,
+   1.39
   ],
   [
    "صغير؟!",
-   1.36,
-   1.74
+   1.39,
+   1.79
   ]
  ],
- "say": "يَعْنِي كُلّ كُبَّايَة، فِيهَا بحر صُغَيَّر؟",
- "i": 5,
+ "say": "يَعْنِي كُلّ كُبَّايَة، فِيهَا بَحْر صُغَيَّر؟",
  "text": "يعني كل كوباية… فيها بحر صغير؟!",
- "takes": 3,
- "sec": 134,
- "all_scores": [
-  10,
-  4,
-  1
- ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-B30_L05_line/L05.c0.wav",
+   "say": "يَعْنِي كُلّ كُبَّايَة، فِيهَا بَحْر صُغَيَّر؟",
+   "pace": 0.07
+  }
+ ]
 }
