@@ -17,7 +17,7 @@ except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
 HIGHLIGHT = ["العملاق", "الرمل", "برج", "العرب", "صخور", "يغوص", "مئتي", "أربعين", "تصل", "يمسكها", "يحتك",
-             "التلامس", "الثبات", "تتعاون", "الأمواج", "التعليقات"]
+             "التلامس", "الثبات", "تتعاون", "الأمواج", "الراهب", "الجبل"]
 
 SEA = {"bg": "grad:7fd0ff:fff2d0", "clouds": True, "sun": (0.5, -0.6, 0.6)}
 CUT = {"bg": "grad:bfe8ff:f4e6c8", "clouds": False, "vignette": 0.25}
@@ -256,7 +256,7 @@ def overlays(T):
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="تتعاون الأعمدة", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="تكسر الأمواج", anchor="rocks", dy=60, size=100, bg=W_)
     add(type="card", t0=T.l0(12), t1=T.w(12, 1), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.8, text="اكتب في التعليقات", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.8, text="لغز الراهب", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
