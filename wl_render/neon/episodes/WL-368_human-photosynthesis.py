@@ -158,10 +158,11 @@ def cookie(c, x, y, r, a=1.0, bite=0.0):
 def sc_cookie(c, t):
     stage(c, t, ground=False)
     k = back(seg(t, T_COOK - 0.4, T_COOK))
-    cookie(c, W / 2, 1000, 230 * max(0.0, k) + 1, 1.0 if k > 0 else 0.0)
+    sun(c, W / 2, 1000, lerp(120, 0, seg(t, S[3], T_40)) + 0.01, t, 1.0 - seg(t, T_40 - 0.3, T_40))   # the day's sunlight shrinks
+    cookie(c, W / 2, 1000, lerp(50, 230, max(0.0, k)), seg(t, T_40 - 0.3, T_40))                          # ... into a cookie
+    text(c, "1% OF 5 kWh", W / 2, 600, 56, SUNC, seg(t, S[3], S[3] + 0.25), wt_="ExtraBold")
     if t >= T_40:
         a = seg(t, T_40, T_40 + 0.25)
-        text(c, "1% OF 5 kWh", W / 2, 600, 56, SUNC, a, wt_="ExtraBold")
         text(c, "≈ 40 kcal", W / 2, 700, 96, WHITE, a)
     if t >= T_COOK:
         text(c, "ABOUT ONE SMALL COOKIE", W / 2, 1400, 60, COOKIE, seg(t, T_COOK, T_COOK + 0.25))
