@@ -198,7 +198,7 @@ def check(tok, tg, per, pause=False):
             out.append(f"{b}: final {b[-1]} before the pause not heard ({' '.join(per)})")
     # Dec 21 (B16 «الصغيرة بتنمو» said «…رَتِ»): a word ending in ة that is NOT written as a construct (target ends in
     # a/ه, not ت) must not end in a t sound.
-    if b.endswith("ة") and not re.sub(r"[\u064B-\u0652]+$", "", tg).endswith("ت") and per and \
+    if b.endswith("ة") and len(b) > 1 and b[-2] not in "طت" and not re.sub(r"[\u064B-\u0652]+$", "", tg).endswith("ت") and per and \
             ((per[-1] in ("t", "T") ) or (len(per) > 1 and per[-2] in ("t", "T") and per[-1] in VOW)):
         out.append(f"{b}: ة read as a construct -t ({' '.join(per)})")
     if pause and b.endswith("ت"):

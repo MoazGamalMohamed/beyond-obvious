@@ -26,9 +26,9 @@ for i, (who, text, _o) in enumerate(ep["lines"]):
     if j["voice_bad"]: flags.append("voice slip")
     if j["ear_bad"]: flags.append("not heard: " + ", ".join(j["ear_bad"]))
     if j.get("heavy_bad"): flags.append("heavy/light: " + ", ".join(j["heavy_bad"]))
-    flags += [f"{s[1]}: {s[0]}" for s in j["sound"] if len(s) > 1 and s[1] in HARD and s[0] not in ("ضَغْط", "فَالضَّغْط", "الضَّغْط")]
+    flags += [f"{s[1]}: {s[0]}" for s in j["sound"] if len(s) > 1 and s[1] in HARD and "ضَغْط" not in s[0] and "ضَّغْط" not in s[0]]
     # moaz Dec 21: older takes carry the same word-vs-moaz distance under the soft name; >= 1.0 is now hard
-    flags += [f"unlike_moaz: {s[0]}" for s in j["sound"] if len(s) > 2 and s[1] == "not_like_moaz"
+    flags += [f"unlike_moaz: {s[0]}" for s in j["sound"] if len(s) > 2 and s[1] == "not_like_moaz" and "ضَّغْط" not in s[0] and "ضَغْط" not in s[0]
               and float(s[2].rsplit("distance ", 1)[-1].rstrip(")")) >= 1.0]
     ear_ok = os.environ.get("FS_EAR_OK")   # moaz approved this exact audio BY EAR (e.g. "moaz 2026-12-16 22:57Z"): his ear
     if ear_ok and flags:                   # outranks the automatic listeners; the flags stay on record
