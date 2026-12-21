@@ -117,7 +117,7 @@ def sc_algae(c, t):
     stroke(c, circle(340, 900, 170), WHITE, 6, seg(t, T_ALGAE - 0.6, T_ALGAE - 0.3), 0.8)
     text(c, "RED ALGAE?", 340, 1150, 60, WHITE, seg(t, T_ALGAE - 0.5, T_ALGAE - 0.2))
     N.xmark(c, 340, 900, 140, seg(t, S[2] - 0.6, S[2] - 0.35), 1.0)
-    text(c, "BLOOD FALLS", W / 2, 560, 80, BLOODC, seg(t, T_NAME, T_NAME + 0.3))
+    text(c, "TAYLOR GLACIER", W / 2, 520, 48, ICE, seg(t, T_NAME, T_NAME + 0.3), wt_="ExtraBold")
     watt(c, 860, 1500, 0.6, t, look=-1.0)
     cap(c, "BLOOD FALLS", t, S[1], T_ALGAE - 0.55, 320, 104, WHITE)
     cap(c, "THE EXPLORERS' GUESS", t, T_ALGAE - 0.5, S[2] - 0.06, 320, 84, WHITE)
@@ -215,14 +215,15 @@ def microbe(c, x, y, ang, t, a=1.0):
 
 def sc_life(c, t):
     antarctic(c, t)
-    a = seg(t, T_MICRO - 0.3, T_MICRO)
+    a = 0.3 + 0.7 * seg(t, T_MICRO - 0.3, T_MICRO)
     stroke(c, circle(W / 2, 880, 300), WHITE, 6, 1, 0.9)
+    text(c, "INSIDE THE BRINE", W / 2, 520, 44, BRINE, seg(t, S[5], S[5] + 0.3) * (1 - seg(t, T_MICRO - 0.3, T_MICRO)), wt_="ExtraBold")
     c.save(); c.clipPath(circle(W / 2, 880, 296), doAntiAlias=True)
     fill(c, circle(W / 2, 880, 300), BRINE, 0.12)
     for i in range(9):
         microbe(c, W / 2 - 200 + (i * 151 % 400) + 20 * math.sin(t + i), 720 + (i * 97 % 320), i * 40, t, a)
     c.restore()
-    text(c, "NO LIGHT · NO OXYGEN · STILL ALIVE", W / 2, 1240, 42, (120, 255, 180), a, wt_="ExtraBold")
+    text(c, "NO LIGHT · NO OXYGEN · STILL ALIVE", W / 2, 1240, 42, (120, 255, 180), seg(t, T_MICRO - 0.3, T_MICRO), wt_="ExtraBold")
     ka = seg(t, T_ICY - 0.2, T_ICY + 0.3)
     mx, my = W / 2, 1520
     fill(c, circle(mx, my, 150 * ka + 1), ICE, 0.35 * ka); stroke(c, circle(mx, my, 150 * ka + 1), ICE, 4, ka, 0.8)
