@@ -42,7 +42,7 @@ def pour(sr, dur, f0, f1, rate, seed):
 
 def sounds(tl, sr):
     a = tl.e("claim") + 0.12; b = tl.e("two") + 0.12
-    return [(a, pour(sr, PA, 1500, 3000, 120, 3), 0.32), (b, pour(sr, PB, 300, 600, 60, 5), 0.32)]
+    return [(a, pour(sr, PA, 1500, 3000, 120, 3), 0.22), (b, pour(sr, PB, 300, 600, 60, 5), 0.22)]
 
 
 def dark(c, blur=9):
