@@ -133,3 +133,12 @@ Listener catches (fork B, Apr 11-20; reword, never retry):
 - vowel slips: line-initial «تَحْتَ» a→u; «أَرْخَوُا» (wasla after -aw) loses its vowel (use «يُرْخُونَ»); «الْحَلُّ» after a pause; «تَزِنُ كُلَّ»; «ثِمَارَ» a→u.
 Teasers must not show the next puzzle's answer (a hall with the route drawn, a map already in four colours): build the next scene in its question state.
 Scene code: an anim must return a dict or None (a one-line lambda returning a tuple breaks post.py); K.hide on a Bean needs bean.root; kit3d.cam_look(roll=...) uses a stale matrix (blank frame), so roll the camera with a quaternion as ep_q059.camr does.
+Listener catches (fork A, Apr 1-10; reworded, never retried):
+- mid-line «نَفْسِهَا» after «السَّاعَةِ» i→a (use «ذَاتِهَا» at the end of the line); «مِكْبَسُ الزَّيْتْ،» loses the t before a comma (keep it in construct, no comma); a line that opens with a comma clause and then «الْقِطْعَةَ» loses the article vowel; line-final «الْمُكَعَّبْ» b→m; line-initial «السِّرُّ» gets an l again (say «وَالسِّرُّ»).
+- line-initial «عَلِقَتِ» i→a; line-final «الرُّجُوعْ» garbled; «يُخَفِّفُ» i→a; «سَقْفُهَا» and «مُسَطَّحَا» s→ص; «مَهْلْ» loses the h; imperative «غَيِّرِ» mid-line garbled; «يُطْوَى» ط→t; «وَعَلَى الصَّحْنْ،» n→i; «الزِّلْزَالِ» l→r mid-line; line-final «الْغَرِيقْ؟» q→ض; line-initial «وَبِالطَّرِيقَةِ» loses the long a.
+Visual catches (fork A stills):
+- kit3d cyl(r, h, r2): r is the BOTTOM radius. A pen tip or nib pointing down needs the small radius first (r small, r2 big). Three of our pens had the cone upside down.
+- anchors and hiss/particle positions are WORLD coordinates: a part placed at the truck's local y must add the truck's root offset (STUCK_Y), or the camera looks at empty road.
+- post.py sub-cuts crop up to 16 % (punch-ins every 1.3 s). Any shot with a counted claim («ثلاثمئة قاعدة», 64 discs, four letters and four envelopes) uses look=dict(LOOK, subcut=0) and still keeps a margin.
+- a counted claim must show the same count the voice says: a teaser that says 64 discs shows 64 discs, not a 6-disc stand-in.
+- the slate is a draft, not a source: the Istanbul airport isolators are friction pendulums (steel dish + slider), not rubber bearings. Fact-check before modelling.

@@ -51,12 +51,12 @@ def shots(T):
         K.box("paper", (0, 0, -0.05), (12, 12, 0.1), "white")
         S.tip = K.cyl("tip", (0, 0, 2.3), 0.42, 3.0, "grey", r2=1.0, verts=40)
         S.ball = K.sphere("ball", (0, 0, 0.5), 0.5, "concrete", seg=32, rings=16)
-        S.seed = K.sphere("seed", (2.9, 0.4, 0.35), 0.55, "cream", scale=(2.7, 1.2, 0.6), seg=24, rings=12)
-        S.anchors.update(ball=(0, 0, 0.0), seed=(2.9, 0.4, 1.3))
+        S.seed = K.sphere("seed", (2.3, 0.3, 0.35), 0.55, "cream", scale=(2.7, 1.2, 0.6), seg=24, rings=12)
+        S.anchors.update(ball=(0, 0, 0.0), seed=(2.3, 0.3, 1.3))
 
     def a0(S, u, lt, t):
         S.ball.rotation_euler = (2 * t, 0, 0)
-        K.cam_orbit((1.7, 0, 1.2), 12.5 - 1.5 * u, -8 + 12 * u, 12, 32)
+        K.cam_orbit((1.45, 0, 1.2), 15.0 - 0.8 * u, -3 + 6 * u, 12, 32)
     add(0.0, b0, a0, "hook", DESK)
 
     # ---------- old pens: dip, drip, blot ----------
@@ -142,7 +142,7 @@ def shots(T):
             ph = (t * 0.9 + k / 5.0) % 1.0
             a.location = (-6.0 + 0.0 * ph, -1.6 + 1.0 * ph, 0.6)
             K.hide(a, t < T.w(11, 5))
-        K.cam_orbit((-3.6, -0.3, 0.3), 13.0, 90 + 6 * u, 64, 30)
+        K.cam_orbit((-4.2, -0.3, 0.3), 13.0, 90 + 6 * u, 64, 30)
     add(T.l0(11), b3, a3, "air", PEACH)
 
     # ---------- writing on the ceiling: the ink falls back, the pen stops ----------
@@ -168,18 +168,20 @@ def shots(T):
         K.box("desk", (0, 0, -0.3), (20, 20, 0.6), "wood")
         cols = ("red", "blue", "green", "yellow")
         S.env = []
-        for k in range(4):
-            x = -3.3 + 2.2 * k
-            e = K.box("env%d" % k, (x, 0.5, 0.06), (1.9, 1.3, 0.08), "cream")
-            K.box("flap%d" % k, (x, 1.0, 0.12), (1.9, 0.3, 0.04), cols[k])
-            l = K.box("let%d" % k, (x, -2.2, 0.06), (1.5, 1.0, 0.06), "white")
-            K.box("letc%d" % k, (x, -2.2, 0.11), (1.0, 0.12, 0.02), cols[k])
+        for k in range(4):              # 2 x 2 envelopes above, 2 x 2 letters below (portrait frame)
+            x = -1.1 if k % 2 == 0 else 1.1
+            ye = 2.6 if k < 2 else 1.0
+            yl = -1.0 if k < 2 else -2.4
+            e = K.box("env%d" % k, (x, ye, 0.06), (1.9, 1.3, 0.08), "cream")
+            K.box("flap%d" % k, (x, ye + 0.5, 0.12), (1.9, 0.3, 0.04), cols[k])
+            l = K.box("let%d" % k, (x, yl, 0.06), (1.5, 1.0, 0.06), "white")
+            K.box("letc%d" % k, (x, yl, 0.11), (1.0, 0.12, 0.02), cols[k])
             S.env.append((e, l))
-        S.anchors.update(env=(0, 0.5, 1.2))
+        S.anchors.update(env=(0, 3.4, 1.2))
 
     def a5(S, u, lt, t):
-        K.cam_orbit((0, -0.8, 0), 13.5 - 1.0 * u, -8 + 10 * u, 55, 30)
-    add(T.l0(14), b5, a5, "tease", PEACH)
+        K.cam_orbit((0, 0.1, 0), 13.0 - 1.0 * u, -6 + 8 * u, 58, 30)
+    add(T.l0(14), b5, a5, "tease", dict(PEACH, subcut=0))     # four and four, fully in frame
     return L
 
 

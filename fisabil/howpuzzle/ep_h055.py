@@ -19,7 +19,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = hanoi = PX = None
 
-HIGHLIGHT = ["العلبة", "قرص", "معدن", "لحام", "المكبس", "الفنجان", "الحلقات", "الورق", "قبة", "مسطحا", "الغاز",
+HIGHLIGHT = ["العلبة", "قرص", "معدن", "لحام", "المكبس", "الفنجان", "الحلقات", "الورق", "قبة", "مستويا", "الغاز",
              "بقوة", "القوس", "الغطاء", "رجل", "الأقراص"]
 
 FACT = {"bg": "grad:394a6a:8fa6c8", "clouds": False, "vignette": 0.3}
@@ -214,7 +214,7 @@ def shots(T):
 
     def a8(S, u, lt, t):
         K.cam_orbit((-1.2, 0, 2.9), 14.0 - 1.5 * u, -12 + 16 * u, 10, 28)
-    add(T.l0(13), b8, a8, "tease", NIGHT)
+    add(T.l0(13), b8, a8, "tease", dict(NIGHT, subcut=0))     # 64 discs fully in frame
     return L
 
 
@@ -232,10 +232,10 @@ def overlays(T):
         bg=W_)
     add(type="card", t0=T.w(5, 4), t1=T.l1(5) + 0.1, text="في رقة الورق", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(6, 5), t1=T.l1(6) + 0.1, text="قبة", anchor="dome", dy=60, size=115, bg=G_)
-    add(type="text", t0=T.l0(7), t1=T.l1(7) + 0.1, text="لماذا لا يكون مسطحا؟", x=0.5, y=0.12, size=95, fill=Y_)
+    add(type="text", t0=T.l0(7), t1=T.l1(7) + 0.1, text="لماذا لا يكون مستويا؟", x=0.5, y=0.12, size=95, fill=Y_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="الغاز يدفع الجدران", x=0.5, y=0.13, size=88, bg=R_)
     add(type="card", t0=T.w(9, 6), t1=T.l1(9) + 0.1, text="القوس", anchor="arch", dy=-60, size=110, bg=Y_)
-    add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="يطوى الغطاء", anchor="rim", dx=80, dy=-120, size=95,
+    add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="يلف الغطاء", anchor="rim", dx=80, dy=-120, size=95,
         bg=W_)
     add(type="card", t0=T.l0(11), t1=T.l1(11) + 0.1, text="دون لحام", x=0.5, y=0.13, size=110, bg=G_)
     add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.1, text="وزن رجل", x=0.5, y=0.13, size=115, bg=Y_)

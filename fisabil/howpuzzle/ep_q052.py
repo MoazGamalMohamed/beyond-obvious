@@ -17,7 +17,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = Crane = building = None
 
-HIGHLIGHT = ["شروق", "الجبل", "القمة", "الغروب", "ينزل", "نفسها", "مكان", "الساعة", "السرعة", "نعم", "راهبين",
+HIGHLIGHT = ["شروق", "الجبل", "القمة", "الغروب", "ينزل", "نفسها", "ذاتها", "مكان", "الساعة", "السرعة", "نعم", "راهبين",
              "تحت", "فوق", "يلتقيا", "يلتقيان", "موجود", "الرافعة"]
 
 DAWN = {"bg": "grad:ff9e6e:ffe6b8", "clouds": True, "sun": (0.6, -0.5, 0.15)}
@@ -193,8 +193,8 @@ def overlays(T):
     add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="يتمهل", x=0.5, y=0.13, size=110, bg=B)
     add(type="card", t0=T.w(3, 6), t1=T.l1(3) + 0.1, text="يستريح", x=0.5, y=0.21, size=105, bg=G_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="مكان", anchor="spot", dy=-60, size=105, bg=Y_)
-    add(type="card", t0=T.w(4, 5), t1=T.l1(4) + 0.1, text="في الساعة نفسها", x=0.5, y=0.13, size=95, bg=W_)
-    add(type="card", t0=T.w(4, 8), t1=T.l1(4) + 0.1, text="في اليومين", x=0.5, y=0.21, size=95, bg=W_)
+    add(type="card", t0=T.w(4, 7), t1=T.l1(4) + 0.1, text="في الساعة ذاتها", x=0.5, y=0.21, size=95, bg=W_)
+    add(type="card", t0=T.w(4, 5), t1=T.l1(4) + 0.1, text="في اليومين", x=0.5, y=0.13, size=95, bg=W_)
     add(type="emoji", t0=T.l0(5), t1=T.l1(5) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(6, 6), t1=T.l1(6) + 0.1, text="بالسرعة", anchor="monk", dy=-80, size=105, bg=R)
@@ -204,7 +204,7 @@ def overlays(T):
     add(type="card", t0=T.w(9, 0), t1=T.l1(10) + 0.1, text="الأول", anchor="up", dy=-50, size=90, bg=(255, 170, 80))
     add(type="card", t0=T.w(9, 4), t1=T.l1(10) + 0.1, text="الثاني", anchor="down", dy=-50, size=90, bg=(200, 160, 255))
     add(type="card", t0=T.w(10, 7), t1=T.l1(10) + 0.1, text="يلتقيا", anchor="meet", dy=-70, size=105, bg=G_)
-    add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="الساعة نفسها", x=0.5, y=0.13, size=100, bg=Y_)
+    add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="الساعة ذاتها", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(12, 9), t1=T.l1(12) + 0.1, text="موجود", x=0.5, y=0.13, size=115, bg=G_)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="ترفع نفسها", anchor="top", dy=-80, size=100, bg=Y_)
     return O
@@ -214,7 +214,7 @@ def sfx(T):
     return [("whoosh", 0.1, -10), ("pop", T.w(1, 7)), ("whoosh", T.l0(2), -8), ("pop", T.w(3, 4)),
             ("pop", T.w(3, 6)), ("tick", T.l0(4)), ("pop", T.w(4, 2)), ("sting", T.l0(5)), ("groan", T.w(6, 6), -10),
             ("ding", T.w(7, 2)), ("pop", T.w(8, 1)), ("whoosh", T.l0(9), -8), ("ding", T.w(10, 7)),
-            ("ding", T.w(11, 5)), ("ding", T.w(12, 9)), ("clang", T.w(13, 4), -6)]
+            ("ding", T.w(11, 7)), ("ding", T.w(12, 9)), ("clang", T.w(13, 4), -6)]
 
 
 def music_cues(T):

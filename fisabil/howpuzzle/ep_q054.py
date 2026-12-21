@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = can = None
 
-HIGHLIGHT = ["الشاحنة", "الجسر", "قليلا", "التقدم", "الرجوع", "يخدش", "أدوات", "يحفروا", "أبسط", "هواء",
-             "الإطارات", "فتنخفض", "سقفها", "سالمة", "نفخ", "غير", "علبة"]
+HIGHLIGHT = ["الشاحنة", "الجسر", "قليلا", "التقدم", "العودة", "يخدش", "أدوات", "يحفروا", "أبسط", "هواء",
+             "الإطارات", "فتنخفض", "أعلاها", "سالمة", "نفخ", "الحل", "علبة"]
 
 SKY = {"bg": "grad:7cc8ff:fff4d6", "clouds": True, "sun": (0.4, -0.7, 0.6)}
 NOON = {"bg": "grad:4fb0ff:dff2ff", "clouds": True, "sun": (0.2, -0.5, 0.9)}
@@ -92,10 +92,10 @@ def shots(T):
         S.anchors.update(jam=(0, -1.6, CLEAR + 0.2))
 
     def a0(S, u, lt, t):
-        k = K.ease_out(K.seg(t, 0.0, T.w(0, 2)))
+        k = K.ease_out(K.seg(t, 0.0, T.w(0, 3)))
         S.tr["root"].location.y = K.mix(-14.0, STUCK_Y, k)
         if k >= 1:
-            S.tr["root"].location.y = STUCK_Y + 0.05 * math.sin(30 * t) * max(0, 1 - (t - T.w(0, 2)) * 2)
+            S.tr["root"].location.y = STUCK_Y + 0.05 * math.sin(30 * t) * max(0, 1 - (t - T.w(0, 3)) * 2)
         K.cam_orbit((0, -3.0, 2.6), 17.0, -55 + 10 * u, 10, 28)
     add(0.0, b0, a0, "jam", SKY)
 
@@ -221,9 +221,9 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
-    add(type="text", t0=0.0, t1=T.l1(0) + 0.1, text="علقت تحت الجسر!", x=0.5, y=0.12, size=110, fill=Y_)
+    add(type="text", t0=0.0, t1=T.l1(0) + 0.1, text="تحت الجسر!", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="يزيد قليلا", anchor="jam", dx=-120, dy=-140, size=100, bg=R)
-    add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="لا التقدم ولا الرجوع", x=0.5, y=0.13, size=88, bg=W_)
+    add(type="card", t0=T.w(2, 2), t1=T.l1(2) + 0.1, text="التقدم ولا العودة", x=0.5, y=0.13, size=88, bg=W_)
     add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="لا يريد أن يخدش", anchor="drv", dy=-90, size=88, bg=Y_)
     add(type="text", t0=T.l0(4), t1=T.l1(4) + 0.1, text="دون أدوات؟", x=0.5, y=0.12, size=115, fill=Y_)
     add(type="emoji", t0=T.l0(5), t1=T.l1(5) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
@@ -231,18 +231,18 @@ def overlays(T):
     add(type="card", t0=T.w(6, 4), t1=T.l1(6) + 0.1, text="يحفروا الطريق", x=0.5, y=0.13, size=100, bg=R)
     add(type="emoji", t0=T.l0(7), t1=T.l1(7) + 0.1, code="274c", x=0.5, y=0.22, size=110)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="أبسط بكثير", x=0.5, y=0.13, size=105, bg=G_)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="هواء الإطارات", anchor="tyre", dy=-120, size=95, bg=B)
-    add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="يتحرر سقفها", x=0.5, y=0.13, size=105, bg=G_)
+    add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="هواء الإطارات", anchor="tyre", dy=-120, size=95, bg=B)
+    add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="ينفك أعلاها", x=0.5, y=0.13, size=105, bg=G_)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="سالمة", x=0.5, y=0.13, size=115, bg=G_)
     add(type="emoji", t0=T.w(10, 4), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.22, size=110)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="نفخ الإطارات", x=0.5, y=0.13, size=100, bg=B)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="غير الشاحنة", x=0.5, y=0.13, size=110, bg=Y_)
+    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="بل في الشاحنة", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="علبة المشروب", anchor="can", dy=-80, size=100, bg=Y_)
     return O
 
 
 def sfx(T):
-    return [("rumble", 0.0, -10), ("thud", T.w(0, 2), -2), ("groan", T.w(1, 1), -10), ("rumble", T.l0(2), -12),
+    return [("rumble", 0.0, -10), ("thud", T.w(0, 3), -2), ("groan", T.w(1, 1), -10), ("rumble", T.l0(2), -12),
             ("tick", T.l0(4)), ("sting", T.l0(5)), ("dig", T.w(6, 4), -6), ("buzz", T.l0(7), -8),
             ("air", T.w(8, 1), -4), ("ding", T.w(9, 2)), ("rumble", T.l0(10), -12), ("ding", T.w(10, 4)),
             ("pump", T.w(11, 2), -6), ("ding", T.w(12, 4)), ("fizz", T.w(13, 5), -8)]

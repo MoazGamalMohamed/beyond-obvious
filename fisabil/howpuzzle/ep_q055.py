@@ -144,7 +144,7 @@ def shots(T):
             b.pose(t, arms=(0.4, 0.4), brow=0.2)
         K.cam_orbit((-0.9, 0, 2.8), 15.0 - 1.5 * u, -12 + 20 * u, 10, 28)
         return {"bg": "grad:1a1636:3c3470"} if t >= T.l0(9) else {}
-    add(T.l0(6), b2, a2, "story", TEMPLE)
+    add(T.l0(6), b2, a2, "story", dict(TEMPLE, subcut=0))     # 64 discs fully in frame
 
     # ---------- why it doubles: the stack above the biggest disc moves twice ----------
     def b3(S):

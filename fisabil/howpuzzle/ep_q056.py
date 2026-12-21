@@ -210,13 +210,13 @@ def overlays(T):
     add(type="card", t0=T.w(2, 4), t1=T.l1(2) + 0.1, text="أسرع من سباحته", x=0.5, y=0.13, size=95, bg=W_)
     add(type="text", t0=T.l0(3), t1=T.l1(3) + 0.1, text="أي الطرق أسرع؟", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(7) + 0.1, text="الخط المستقيم", anchor="straight", dy=-50, size=85, bg=Y_)
-    add(type="card", t0=T.w(5, 5), t1=T.l1(8) + 0.1, text="حتى يقابل الغريق", anchor="opposite", dy=60, size=80, bg=PU)
+    add(type="card", t0=T.w(5, 4), t1=T.l1(8) + 0.1, text="حتى يقابله", anchor="opposite", dy=60, size=80, bg=PU)
     add(type="emoji", t0=T.l0(6), t1=T.l1(6) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="أكثره سباحة", x=0.5, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="يطيل الطريق", x=0.5, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(9, 7), t1=T.l1(9) + 0.3, text="ينعطف إلى البحر", anchor="best", dy=-70, size=88, bg=G_)
-    add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="ينكسر الضوء", anchor="bend", dx=200, dy=-60, size=95,
+    add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="ينكسر الضوء", anchor="bend", dx=200, dy=-60, size=95,
         bg=Y_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="أسرع الطرق دائما", x=0.5, y=0.13, size=95, bg=G_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="كلبه", anchor="dog", dy=-60, size=110, bg=Y_)
@@ -226,8 +226,8 @@ def overlays(T):
 
 def sfx(T):
     return [("splash", 0.1, -6), ("pop", T.w(1, 0)), ("whoosh", T.l0(2), -8), ("tick", T.l0(3)), ("pop", T.w(4, 2)),
-            ("pop", T.w(5, 5)), ("sting", T.l0(6)), ("groan", T.w(7, 4), -10), ("groan", T.w(8, 3), -10),
-            ("riser", T.l0(9), -12), ("ding", T.w(9, 7)), ("ding", T.w(10, 2)), ("ding", T.w(11, 2)),
+            ("pop", T.w(5, 4)), ("sting", T.l0(6)), ("groan", T.w(7, 4), -10), ("groan", T.w(8, 3), -10),
+            ("riser", T.l0(9), -12), ("ding", T.w(9, 7)), ("ding", T.w(10, 1)), ("ding", T.w(11, 2)),
             ("laugh", T.w(12, 5), -10), ("pop", T.w(13, 3))]
 
 

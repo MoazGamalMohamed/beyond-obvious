@@ -126,8 +126,8 @@ def shots(T):
         S.anchors.update(grid=(0, -7.5, 0.5))
 
     def a3(S, u, lt, t):
-        K.cam_orbit((0, 0, 0), 40.0 - 2.0 * u, 88 + 4 * u, 72, 28)
-    add(T.l0(6), b3, a3, "grid", CUT)
+        K.cam_orbit((0, 0, 0), 42.0, 88 + 4 * u, 72, 28)
+    add(T.l0(6), b3, a3, "grid", dict(CUT, subcut=0))     # counted claim: no punch-in crop
 
     # ---------- one base, cut away: the curved steel dish and the slider under the column ----------
     RD = 5.0          # radius of the dish curve
@@ -211,11 +211,11 @@ def overlays(T):
     add(type="card", t0=T.w(6, 3), t1=T.l1(6) + 0.1, text="ثلاثمئة قاعدة", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="صحن حديد", anchor="dish", dx=170, dy=60, size=100, bg=W_)
     add(type="card", t0=T.w(7, 6), t1=T.l1(7) + 0.1, text="مقعر", x=0.5, y=0.13, size=115, bg=Y_)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="ينزلق بحرية", anchor="col", dx=200, dy=0, size=95, bg=G_)
+    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="رأس العمود", anchor="col", dx=200, dy=0, size=95, bg=G_)
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="المبنى في مكانه", x=0.5, y=0.13, size=100, bg=G_)
     add(type="card", t0=T.w(11, 6), t1=T.l1(11) + 0.1, text="إلى الوسط", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="كالأرجوحة", x=0.5, y=0.21, size=105, bg=W_)
-    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="أضعف بكثير", anchor="bld", dy=-60, size=105, bg=G_)
+    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="أضعف بكثير", anchor="bld", dy=-60, size=105, bg=G_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="أسرع طريق إلى الغريق", x=0.5, y=0.14, size=88, bg=Y_)
     return O
 
@@ -224,7 +224,7 @@ def sfx(T):
     return [("rumble", 0.2, -4), ("groan", T.w(1, 5), -8), ("rumble", T.l0(2), -10), ("pop", T.w(2, 3)),
             ("ding", T.w(3, 2)), ("sting", T.l0(4)), ("pop", T.w(5, 1)), ("pop", T.w(6, 3)), ("clang", T.w(7, 3), -6),
             ("whoosh", T.w(8, 2), -8), ("rumble", T.l0(9), -8), ("ding", T.w(10, 1)), ("whoosh", T.w(11, 3), -10),
-            ("ding", T.w(12, 5)), ("splash", T.l0(13), -8)]
+            ("ding", T.w(12, 4)), ("splash", T.l0(13), -8)]
 
 
 def music_cues(T):

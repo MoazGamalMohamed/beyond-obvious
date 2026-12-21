@@ -135,7 +135,7 @@ def shots(T):
                 hop = 2.0 * math.sin(math.pi * e)
                 p["r"].location = (K.mix(home[0], dst[0], e), K.mix(home[1], dst[1], e), K.mix(home[2], dst[2], e) + hop)
         K.cam_orbit((0, 1.5, -1.5), 27.0, -6 + 12 * u, 46, 28)
-    add(T.l0(6), b3, a3, "sort", WARM)
+    add(T.l0(6), b3, a3, "sort", dict(WARM, subcut=0))     # counted groups fully in frame
 
     # ---------- the heart: never reached by the paint ----------
     def b4(S):
@@ -201,7 +201,7 @@ def overlays(T):
     add(type="card", t0=T.w(7, 7), t1=T.l1(7) + 0.1, text="وجهين", x=0.5, y=0.2, size=100, bg=W_)
     add(type="card", t0=T.w(8, 3), t1=T.l1(8) + 0.1, text="ست قطع", x=0.5, y=0.12, size=105, bg=B)
     add(type="card", t0=T.w(8, 7), t1=T.l1(8) + 0.1, text="جهة الخارج", x=0.5, y=0.2, size=95, bg=W_)
-    add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="قلب المكعب", anchor="heart", dy=-80, size=100, bg=G_)
+    add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="قلب المكعب", anchor="heart", dy=-80, size=100, bg=G_)
     add(type="card", t0=T.w(10, 0), t1=T.l1(10) + 0.1, text="لم يصل إليها اللون", x=0.5, y=0.13, size=88, bg=W_)
     add(type="card", t0=T.l0(11), t1=T.l1(11) + 0.1, text="قطعة القلب وحدها", x=0.5, y=0.13, size=95, bg=G_)
     add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="2705", x=0.5, y=0.22, size=110)
@@ -214,7 +214,7 @@ def sfx(T):
     return [("whoosh", 0.1, -10), ("pour", 0.5, -12), ("whoosh", T.w(1, 1), -8), ("pop", T.w(1, 3)),
             ("whoosh", T.w(2, 1), -8), ("pop", T.w(2, 4)), ("tick", T.l0(3)), ("sting", T.l0(4)),
             ("buzz", T.w(5, 6), -8), ("pop", T.w(6, 1)), ("pop", T.w(7, 1)), ("pop", T.w(8, 1)),
-            ("ding", T.w(9, 3)), ("ding", T.l0(11)), ("whoosh", T.l0(12), -8), ("ding", T.w(12, 3)),
+            ("ding", T.w(9, 2)), ("ding", T.l0(11)), ("whoosh", T.l0(12), -8), ("ding", T.w(12, 3)),
             ("pop", T.w(13, 5))]
 
 
