@@ -345,8 +345,8 @@ VIZ = {"atom": atom, "repel": repel, "foil": foil, "slice": year_slice, "logline
 def draw(c, name, lt, dur, key, quiet=False, **opts):
     """quiet=True: a dimmed, label-free backdrop for beats that carry their own text (equations, titles).
     Full scenes from lf_rings are never dimmed (quiet only hides their labels); opts go to the scene."""
-    import lf_rings, lf_volcano, lf_vision, lf_gravity, lf_radio, lf_ice, lf_sponge, lf_net, lf_memory, lf_moon, lf_bolt, lf_sunout, lf_tickle, lf_hole, lf_crash, lf_spin, lf_sleep, lf_flood, lf_stars, lf_asteroid, lf_panfire, lf_storm, lf_voice, lf_mercury, lf_coin, lf_hibernate, lf_acid, lf_oxygen, lf_taller, lf_betel
-    for mod in (lf_rings, lf_volcano, lf_vision, lf_gravity, lf_radio, lf_ice, lf_sponge, lf_net, lf_memory, lf_moon, lf_bolt, lf_sunout, lf_tickle, lf_hole, lf_crash, lf_spin, lf_sleep, lf_flood, lf_stars, lf_asteroid, lf_panfire, lf_storm, lf_voice, lf_mercury, lf_coin, lf_hibernate, lf_acid, lf_oxygen, lf_taller, lf_betel):
+    import lf_rings, lf_volcano, lf_vision, lf_gravity, lf_radio, lf_ice, lf_sponge, lf_net, lf_memory, lf_moon, lf_bolt, lf_sunout, lf_tickle, lf_hole, lf_crash, lf_spin, lf_sleep, lf_flood, lf_stars, lf_asteroid, lf_panfire, lf_storm, lf_voice, lf_mercury, lf_coin, lf_hibernate, lf_acid, lf_oxygen, lf_taller, lf_betel, lf_parker
+    for mod in (lf_rings, lf_volcano, lf_vision, lf_gravity, lf_radio, lf_ice, lf_sponge, lf_net, lf_memory, lf_moon, lf_bolt, lf_sunout, lf_tickle, lf_hole, lf_crash, lf_spin, lf_sleep, lf_flood, lf_stars, lf_asteroid, lf_panfire, lf_storm, lf_voice, lf_mercury, lf_coin, lf_hibernate, lf_acid, lf_oxygen, lf_taller, lf_betel, lf_parker):
         if name in mod.VIZ:
             mod.VIZ[name](c, lt, dur, key, labels=not quiet, **opts)
             return
