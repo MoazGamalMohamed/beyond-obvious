@@ -1,0 +1,73 @@
+name: Fi Sabil - standard-Arabic long film render (3D, parallel shards)
+# Renders the job in fisabil/film3d/jobs/render.json. Posts nothing; frames are artifacts.
+on:
+  push:
+    branches: ["claude/project-thread-t2ase5"]
+    paths: ["fisabil/film3d/jobs/render.json"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: fs-film3d-${{ github.sha }}
+env:
+  BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz
+  SNOW_URL: https://studio.blender.org/download-source/files/ca/cab3fc59bce48d1b8090109016ac16f0/cab3fc59bce48d1b8090109016ac16f0.zip
+  SNOW_SHA: c2d535baa485134bb5a3f6fe9e281645b60f7f5f7a41a1300de5296ae5cd1ca8
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: fisabil/film3d}
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          j = json.load(open("fisabil/film3d/jobs/render.json"))
+          n, k = j["frames"], j["shards"]
+          print("shards=" + json.dumps([{**j, "a": n * i // k, "b": n * (i + 1) // k} for i in range(k)]))
+          PY
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 12        # leave job slots for the daily posting workflows
+      matrix:
+        s: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: fisabil/film3d}
+      - name: tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 > /dev/null
+      - uses: actions/cache@v4
+        with: {path: /opt/blender, key: blender-4.2.23}
+      - uses: actions/cache@v4
+        with: {path: ~/snow, key: snow-v3}
+      - name: blender + presenter
+        run: |
+          if [ ! -x /opt/blender/blender ]; then
+            sudo mkdir -p /opt/blender && sudo chown "$USER" /opt/blender
+            curl -sSfL "$BLENDER_URL" | tar -xJ -C /opt/blender --strip-components=1
+          fi
+          if [ ! -f ~/snow/snow_v03.blend ]; then
+            curl -sSfL "$SNOW_URL" -o /tmp/snow.zip && echo "$SNOW_SHA  /tmp/snow.zip" | sha256sum -c
+            mkdir -p ~/snow && unzip -qj /tmp/snow.zip '*snow_v03.blend' -d ~/snow
+          fi
+      - name: render
+        working-directory: fisabil/film3d
+        run: |
+          export SNOW_BLEND=$HOME/snow/snow_v03.blend
+          set -o pipefail
+          /opt/blender/blender -b --disable-autoexec -noaudio --python-exit-code 1 -P render.py -- ${{ matrix.s.scene }} jobs/${{ matrix.s.code }}/timeline.json $RUNNER_TEMP/out --frames ${{ matrix.s.a }}:${{ matrix.s.b }} --res ${{ matrix.s.res }} --spp ${{ matrix.s.spp }} | grep -E '^\[r\]|Error|File|Traceback'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m-${{ matrix.s.code }}-${{ matrix.s.a }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 5
