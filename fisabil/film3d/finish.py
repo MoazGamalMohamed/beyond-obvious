@@ -36,6 +36,8 @@ def phrases(lines):
         for k, w in enumerate(ln["words"]):
             w["who"] = ln.get("who")
             w["show"] = SPELL.get(w["show"], w["show"])
+            if k < len(toks) and toks[k][-1] in "؟!" and w["show"][-1] not in "؟!":
+                w["show"] += toks[k][-1]                    # a question on screen carries its question mark
             cur.append(w)
             if (k < len(toks) and toks[k][-1] in "،.!؟…") or k == len(ln["words"]) - 1:
                 n = math.ceil(len(cur) / 5)                 # long phrase: equal parts, never one word left alone
