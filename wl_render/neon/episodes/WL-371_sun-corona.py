@@ -20,7 +20,7 @@ SPEC = {
               "We still haven't fully solved it. But now we've touched it.",
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
-    "speed": 1.10,
+    "speed": 1.08,
     "say": {6: "Follow for uh new what if, every day."},
     "sources": ["Photosphere ~5,772 K (~5,500 °C); corona ~1-3 million K (NASA Sun fact sheet; NASA 'coronal heating problem')",
                 "Leading ideas: magnetic reconnection (nanoflares) and Alfvén-wave heating (NASA Parker Solar Probe science goals)",
