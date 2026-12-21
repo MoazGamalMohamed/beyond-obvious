@@ -74,7 +74,7 @@ def table(c, t, hands, mood, look=(0, 0.6), tint=0.0, rot=0.0, extra=None):
                 ctx.move_to(ax, ay); ctx.curve_to(ax + sd * 60, ay - 20, hx, hy - 150, hx, hy); ctx.set_line_cap(1); ctx.set_source_rgb(*INK); ctx.set_line_width(44); ctx.stroke_preserve(); ctx.set_source_rgb(*GOLD); ctx.set_line_width(27); ctx.stroke()
                 k = tint
                 if k > 0:
-                    ctx.move_to(hx, hy - 95); ctx.line_to(hx, hy); ctx.set_source_rgba(*col, 0.85 * k); ctx.set_line_width(27); ctx.stroke()
+                    ctx.move_to(ax, ay); ctx.curve_to(ax + sd * 60, ay - 20, hx, hy - 150, hx, hy); ctx.set_source(lin(0, hy - 130, 0, hy, (0, col, 0), (0.35, col, 0.9 * k), (1, col, 0.9 * k))); ctx.set_line_width(27); ctx.stroke()
                 ctx.save(); ctx.translate(hx, hy + 4); ctx.scale(46, 13); ctx.arc(0, 0, 1, 0, TAU); ctx.restore(); ctx.set_source_rgba(1, 1, 1, 0.85); ctx.set_line_width(6); ctx.stroke()
         if extra:
             extra(ctx)
