@@ -48,7 +48,7 @@ jobs:
       - uses: actions/cache@v4
         with: {path: /opt/blender, key: blender-4.2.23}
       - uses: actions/cache@v4
-        with: {path: ~/snow, key: snow-v3}
+        with: {path: ~/snow, key: snow-v3-maps}
       - name: blender + presenter
         run: |
           if [ ! -x /opt/blender/blender ]; then
@@ -57,7 +57,7 @@ jobs:
           fi
           if [ ! -f ~/snow/snow_v03.blend ]; then
             curl -sSfL "$SNOW_URL" -o /tmp/snow.zip && echo "$SNOW_SHA  /tmp/snow.zip" | sha256sum -c
-            mkdir -p ~/snow && unzip -qj /tmp/snow.zip '*snow_v03.blend' -d ~/snow
+            mkdir -p ~/snow && unzip -q /tmp/snow.zip -d ~/snow
           fi
       - name: render
         working-directory: fisabil/film3d
