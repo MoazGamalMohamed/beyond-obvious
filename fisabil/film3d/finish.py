@@ -3,6 +3,7 @@ Captions (current word in yellow), depth gauge, height marker and source tags on
 import glob
 import importlib.util
 import json
+import math
 import os
 import subprocess
 import sys
@@ -35,11 +36,11 @@ def phrases(lines):
         for k, w in enumerate(ln["words"]):
             w["show"] = SPELL.get(w["show"], w["show"])
             cur.append(w)
-            if (k < len(toks) and toks[k][-1] in "،.!؟…") or len(cur) == 5:
-                out.append(cur)
+            if (k < len(toks) and toks[k][-1] in "،.!؟…") or k == len(ln["words"]) - 1:
+                n = math.ceil(len(cur) / 5)                 # long phrase: equal parts, never one word left alone
+                q = [len(cur) * i // n for i in range(n + 1)]
+                out += [cur[i:j] for i, j in zip(q, q[1:])]
                 cur = []
-        if cur:
-            out.append(cur)
     for a, b in zip(out, out[1:]):
         a[-1]["end"] = min(b[0]["t0"], a[-1]["t1"] + .45)
     out[-1][-1]["end"] = out[-1][-1]["t1"] + .3
