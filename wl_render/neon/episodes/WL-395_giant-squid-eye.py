@@ -18,7 +18,7 @@ SPEC = {
               "When a whale dives, the tiny plankton around it flash and glow.",
               "A giant eye can spot that faint glow from over 120 meters away, in time to escape.",
               "Follow for a new what if, every day."],
-    "gaps": [0.32, 0.30, 0.32, 0.30, 0.30, 0.32],
+    "gaps": [0.32, 0.75, 0.32, 0.30, 0.30, 0.32],
     "speed": 1.00,
     "sources": ["Giant and colossal squid eyes up to ~27 cm diameter, pupil ~9 cm: largest in the animal kingdom (Nilsson et al., Current Biology 22:683, 2012) - checked Dec 21 2026",
                 "Human eyeball ~24 mm axial length (standard anatomy); size-5 soccer ball ~22 cm diameter (68-70 cm circumference)",
@@ -196,14 +196,14 @@ def sc_scale(c, t):
     """the pull-back: start on YOUR eye, rush out to the giant one (all drawn at 20 px per cm)"""
     deep(c, t)
     hx, hy = 840, 1380
-    k = smooth(seg(t, S[1] + 0.1, T_HALF + 0.35))
+    k = smooth(seg(t, S[1] + 0.05, S[1] + 0.85))
     z = lerp(5.5, 1.0, k); fx = lerp(hx, W / 2, k); fy = lerp(hy, 960, k)
-    with cam(c, z, fx, fy, punch(t, T_HALF + 0.35, 8), t):
+    with cam(c, z, fx, fy, punch(t, S[1] + 0.85, 8), t):
         big_eye(c, 540, 760, 216, t)
         soccer(c, 380, 1290, 176, 1.0, t * 6)
         fill(c, circle(hx, hy, 19), WHITE, 0.9); stroke(c, circle(hx, hy, 19), (140, 120, 90), 3, 1, 0.4)
         fill(c, circle(hx, hy, 8), (90, 150, 90), 1.0); fill(c, circle(hx, hy, 4), (5, 5, 10), 1.0)
-    la = seg(t, T_HALF + 0.25, T_HALF + 0.55)
+    la = seg(t, S[1] + 0.75, S[1] + 1.0)
     text(c, "SQUID: 27 CM", 540, 1020, 44, EYE, la, wt_="ExtraBold")
     text(c, "BALL: 22 CM", 380, 1520, 40, CYAN, la, wt_="ExtraBold")
     text(c, "YOURS: 2.4 CM", hx, hy + 70, 40, WHITE, la, wt_="ExtraBold")
@@ -302,7 +302,7 @@ SCENES = [(0.0, sc_hook), (S[1] - 0.04, sc_scale), (S[2] - 0.04, sc_record), (S[
 
 
 def cues():
-    return sorted([(0.02, "open"), (T_27, "ding"), (T_SOC, "pick"), (S[1] - 0.04, "cut"), (T_HALF + 0.35, "land"),
+    return sorted([(0.02, "open"), (T_27, "ding"), (T_SOC, "pick"), (S[1] - 0.04, "cut"), (S[1] + 0.85, "land"),
                    (S[2] - 0.04, "cut"), (T_BIG, "ding"), (T_WHY, "ask"), (S[3] - 0.04, "cut"), (T_SPERM, "drop"),
                    (S[4] - 0.04, "cut"), (T_FLASH, "ding2"), (S[5] - 0.04, "cut"), (T_120, "ding"), (S[6] - 0.04, "follow")])
 
