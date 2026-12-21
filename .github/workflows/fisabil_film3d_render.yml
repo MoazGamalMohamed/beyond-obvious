@@ -26,8 +26,9 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           j = json.load(open("fisabil/film3d/jobs/render.json"))
-          n, k = j["frames"], j["shards"]
-          print("shards=" + json.dumps([{**j, "a": n * i // k, "b": n * (i + 1) // k} for i in range(k)]))
+          n0, k = j.get("from", 0), j["shards"]        # "from"/"to": re-render only that range
+          n = j.get("to", j["frames"]) - n0
+          print("shards=" + json.dumps([{**j, "a": n0 + n * i // k, "b": n0 + n * (i + 1) // k} for i in range(k)]))
           PY
   shard:
     needs: plan
