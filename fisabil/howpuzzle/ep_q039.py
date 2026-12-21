@@ -14,8 +14,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["مغلقه", "الأول", "الثاني", "الثالث", "المفتوحه", "النصف", "عشر", "السادسه", "أربعه", "أزواجا",
-             "التسعه", "ثلاثه", "مفتوحه", "عشره", "النفاث"]
+HIGHLIGHT = ["مغلقة", "الأول", "الثاني", "الثالث", "المفتوحة", "النصف", "عشر", "السادسة", "أربعة", "أزواجا",
+             "التسعة", "ثلاثة", "مفتوحة", "عشرة", "النفاث"]
 
 HALL = {"bg": "grad:ffe9c4:c9e6ff", "clouds": False, "vignette": 0.25}
 DARK = {"bg": "grad:1a1030:3a2060", "clouds": False, "vignette": 0.4}

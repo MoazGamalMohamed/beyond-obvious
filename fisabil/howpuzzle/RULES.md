@@ -142,3 +142,9 @@ Visual catches (fork A stills):
 - post.py sub-cuts crop up to 16 % (punch-ins every 1.3 s). Any shot with a counted claim («ثلاثمئة قاعدة», 64 discs, four letters and four envelopes) uses look=dict(LOOK, subcut=0) and still keeps a margin.
 - a counted claim must show the same count the voice says: a teaser that says 64 discs shows 64 discs, not a 6-disc stand-in.
 - the slate is a draft, not a source: the Istanbul airport isolators are friction pendulums (steel dish + slider), not rubber bearings. Fact-check before modelling.
+
+## Dec 21: on-screen spelling of pausal ta marbuta (my audit)
+- Captions and cards showed pausal ة as ه («مشغوله», «الحراره», «التاليه») in 98 Dec-Mar episodes: the show text was
+  copied from the waqf form of the voice line. Fixed in episodes JSON, jobs/<CODE>/timeline.json and every ep card;
+  all unaired episodes re-rendered. script_lint rule 6 now refuses a show word in ه whose voice word ends «ـَهْ»
+  (pronoun ه words like «نفسه», «مكانه» are exempt).

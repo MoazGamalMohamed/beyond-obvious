@@ -17,7 +17,7 @@ except ImportError:      # post.py imports this file outside Blender
 
 from ep_h031 import train, tunnel, rails
 
-HIGHLIGHT = ["كيلومتر", "النفق", "الدقيقه", "دقيقه", "دقيقتان", "مقدمة", "داخل", "الثانيه", "آخر", "طول",
+HIGHLIGHT = ["كيلومتر", "النفق", "الدقيقة", "دقيقة", "دقيقتان", "مقدمة", "داخل", "الثانية", "آخر", "طول",
              "كيلومتران", "دقيقتين", "فرن"]
 
 SKY = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}

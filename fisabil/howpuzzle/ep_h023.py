@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["تختفي", "السلسله", "محرك", "مقلوبه", "تستوي", "العجلات", "الأماميه", "الثانيه", "ترتفع",
-             "تتقارب", "المشط", "الحذاء", "الدرابزين", "يدك", "الخاطئه"]
+HIGHLIGHT = ["تختفي", "السلسلة", "محرك", "مقلوبة", "تستوي", "العجلات", "الأمامية", "الثانية", "ترتفع",
+             "تتقارب", "المشط", "الحذاء", "الدرابزين", "يدك", "الخاطئة"]
 
 SKY = {"bg": "grad:ffd9a8:b8e8ff", "clouds": False, "vignette": 0.2}
 HALL = {"bg": "grad:f6e7ff:c9e6ff", "clouds": False, "vignette": 0.25}

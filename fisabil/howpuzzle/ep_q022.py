@@ -14,7 +14,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = clock = set_hands = None
 
-HIGHLIGHT = ["الثانية", "فوق", "يلتقيان", "ساعه", "إحدى", "الكبير", "الصغير", "دورته", "يسبقه", "التقيا",
+HIGHLIGHT = ["الثانية", "فوق", "يلتقيان", "ساعة", "إحدى", "الكبير", "الصغير", "دورته", "يسبقه", "التقيا",
              "قليلا", "الحادية", "معا", "المتحرك"]
 
 P = lambda target, dist, yaw, pitch, lens=30: dict(target=target, dist=dist, yaw=yaw, pitch=pitch, lens=lens)

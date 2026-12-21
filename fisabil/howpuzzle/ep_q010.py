@@ -15,8 +15,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["ثلاثة", "مفاتيح", "ومصباح", "مغلق", "يضيء", "ترى", "تحرك", "مره", "الحل", "الأول", "بضع",
-             "دقائق", "الثاني", "مضيئا", "فالمسه", "ساخنا", "باردا", "الثالث", "الحراره", "الضوء", "القلب"]
+HIGHLIGHT = ["ثلاثة", "مفاتيح", "ومصباح", "مغلق", "يضيء", "ترى", "تحرك", "مرة", "الحل", "الأول", "بضع",
+             "دقائق", "الثاني", "مضيئا", "فالمسه", "ساخنا", "باردا", "الثالث", "الحرارة", "الضوء", "القلب"]
 
 P = lambda target, dist, yaw, pitch, lens=30: dict(target=target, dist=dist, yaw=yaw, pitch=pitch, lens=lens)
 HOUSE = {"bg": "grad:ffd9a0:f59a6a", "clouds": False, "vignette": 0.2}

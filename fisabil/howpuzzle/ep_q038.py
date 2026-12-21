@@ -14,7 +14,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = F = None
 
-HIGHLIGHT = ["ثمانيه", "المربعات", "الكبيره", "سبعة", "سبعه", "قل", "الأكبر", "نجمع", "مئتين", "ثلاثة", "المعلقة"]
+HIGHLIGHT = ["ثمانية", "المربعات", "الكبيرة", "سبعة", "سبعة", "قل", "الأكبر", "نجمع", "مئتين", "ثلاثة", "المعلقة"]
 
 SOFT = {"bg": "grad:c8f0ff:e0d0ff", "clouds": False, "vignette": 0.25}
 WARM = {"bg": "grad:fff0c8:ffd0e0", "clouds": False, "vignette": 0.25}

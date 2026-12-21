@@ -18,7 +18,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = tower_bridge = set_bascules = Vector = None
 
-HIGHLIGHT = ["ينشق", "لندن", "قطعتان", "محورين", "مليون", "الآلات", "الموازنه", "الأرجوحة", "طفلان", "والثقل",
+HIGHLIGHT = ["ينشق", "لندن", "قطعتان", "محورين", "مليون", "الآلات", "الموازنة", "الأرجوحة", "طفلان", "والثقل",
              "الخفيف", "البخار", "التروس", "الكهرباء", "دقائق", "تنتهي"]
 
 LONDON = {"bg": "grad:a8c8e8:f0e8d8", "clouds": True, "sun": (0.5, -0.6, 0.6)}

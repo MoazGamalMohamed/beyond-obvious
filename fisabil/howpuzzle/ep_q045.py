@@ -18,7 +18,7 @@ except ImportError:      # post.py imports this file outside Blender
     K = PR = colosseum = None
 
 HIGHLIGHT = ["الثلج", "يطفو", "حافة", "يفيض", "نعم", "فوق", "لا", "وزن", "يذوب", "المكان", "تحت", "ينخفض",
-             "يرتفع", "الطافي", "البحر", "اليابسه"]
+             "يرتفع", "الطافي", "البحر", "اليابسة"]
 
 KITCH = {"bg": "grad:fff3d6:ffd6b8", "clouds": False, "vignette": 0.2}
 SEA = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}

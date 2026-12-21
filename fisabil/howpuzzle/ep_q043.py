@@ -14,7 +14,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = tri_ants = None
 
-HIGHLIGHT = ["زوايا", "بالصدفه", "متساويه", "تلتقي", "النصف", "الربع", "طريقان", "ثمانيه", "اليمين", "اليسار",
+HIGHLIGHT = ["زوايا", "بالصدفة", "متساوية", "تلتقي", "النصف", "الربع", "طريقان", "ثمانية", "اليمين", "اليسار",
              "ربع", "الثمن", "المطار"]
 
 PAPER = {"bg": "grad:fff3d6:ffd0b0", "clouds": False, "vignette": 0.2}

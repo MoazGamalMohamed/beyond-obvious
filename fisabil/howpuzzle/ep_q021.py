@@ -19,7 +19,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     bpy = Vector = K = PR = None
 
-HIGHLIGHT = ["حبل", "أربعين", "أكبر", "مستطيلا", "صغرت", "المربع", "مئه", "الدائرة", "الربع", "بأقصر",
+HIGHLIGHT = ["حبل", "أربعين", "أكبر", "مستطيلا", "صغرت", "المربع", "مئة", "الدائرة", "الربع", "بأقصر",
              "قطرات", "والفقاعات", "القط", "مكورا", "الغواصة"]
 
 P = lambda target, dist, yaw, pitch, lens=30: dict(target=target, dist=dist, yaw=yaw, pitch=pitch, lens=lens)

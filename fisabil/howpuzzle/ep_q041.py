@@ -14,7 +14,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["ألف", "مسمومه", "يوم", "فئران", "تكفي", "الثنائيه", "والصفر", "خانه", "قطره", "مرضت",
+HIGHLIGHT = ["ألف", "مسمومة", "يوم", "فئران", "تكفي", "الثنائية", "والصفر", "خانه", "قطرة", "مرضت",
              "تكتب", "أكثر", "البندول"]
 
 CELLAR = {"bg": "grad:2a1a10:4a2a50", "clouds": False, "vignette": 0.4}

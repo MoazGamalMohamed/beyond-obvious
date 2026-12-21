@@ -18,8 +18,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = venice_row = None
 
-HIGHLIGHT = ["غابه", "البندقيه", "الطين", "الحجاره", "جذوع", "ملايين", "مليون", "ألواح", "يتعفن", "الهواء",
-             "الأكسجين", "مدفونه", "أصلب", "قرون", "العداء"]
+HIGHLIGHT = ["غابه", "البندقية", "الطين", "الحجارة", "جذوع", "ملايين", "مليون", "ألواح", "يتعفن", "الهواء",
+             "الأكسجين", "مدفونة", "أصلب", "قرون", "العداء"]
 
 SKY = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
 SOFT = {"bg": "grad:c8f0ff:ffe6c0", "clouds": False, "vignette": 0.25}
@@ -82,7 +82,7 @@ def shots(T):
     def b2(S):
         section(S, piles=False, house=False)
         S.blk = K.box("blk", (0, -0.1, 3.0), (2.4, 1.2, 1.6), "limestone")
-        for sd in (-1, 1):      # the lagoon around a low mud island (L2 «جزر الطين وسط البحيره»)
+        for sd in (-1, 1):      # the lagoon around a low mud island (L2 «جزر الطين وسط البحيرة»)
             K.box("lag%d" % sd, (sd * 6.7, 0.25, -0.1), (10.0, 1.7, 0.8), "water")
         K.box("isle", (0, 0.25, -0.05), (3.4, 1.5, 0.9), "clayrock")
         S.anchors.update(mud=(0, 0, -2.0), blk=(0, 0, 4.4))

@@ -16,7 +16,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = coins = roll_coin = None
 
-HIGHLIGHT = ["متساويتان", "تدحرج", "متلاصقتين", "دورات", "مره", "مرتين", "الدحرجه", "دائره", "طاوله",
+HIGHLIGHT = ["متساويتان", "تدحرج", "متلاصقتين", "دورات", "مرة", "مرتين", "الدحرجه", "دائرة", "طاولة",
              "دار", "الأرض", "بالنجوم", "البتراء"]
 
 FELT = {"bg": "grad:1c5a3c:0c2a1c", "clouds": False, "vignette": 0.35}

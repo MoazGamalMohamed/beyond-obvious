@@ -18,7 +18,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = canopy = Vector = None
 
-HIGHLIGHT = ["الرافعه", "ناسا", "عشرين", "سبع", "يتوهج", "المظلة", "خفيف", "محركاتها", "تقف", "حبال",
+HIGHLIGHT = ["الرافعة", "ناسا", "عشرين", "سبع", "يتوهج", "المظلة", "خفيف", "محركاتها", "تقف", "حبال",
              "الأرض", "الغبار", "بعيدا", "السلحفاة"]
 
 MARS = {"bg": "grad:f0a070:ffe0c0", "clouds": False, "vignette": 0.25}

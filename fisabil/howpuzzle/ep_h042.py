@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = pendulum_clock = None
 
-HIGHLIGHT = ["قلب", "الإفلات", "الثقل", "لحظات", "البندول", "المرساه", "طرفان", "خطوه", "الآخر", "صوت",
-             "دفعه", "ثانيه", "طول", "أدق", "الذهب"]
+HIGHLIGHT = ["قلب", "الإفلات", "الثقل", "لحظات", "البندول", "المرساة", "طرفان", "خطوة", "الآخر", "صوت",
+             "دفعة", "ثانية", "طول", "أدق", "الذهب"]
 
 ROOM = {"bg": "grad:ffe2a8:f2b6c8", "clouds": False, "vignette": 0.25}
 DARK = {"bg": "grad:1a1030:3a2060", "clouds": False, "vignette": 0.4}

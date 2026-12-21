@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = F = PR = None
 
-HIGHLIGHT = ["تنقل", "دافئه", "طعامك", "التبريد", "يغلي", "يمتص", "العرق", "الضاغط", "فيسخن", "الغرفه", "السائله",
-             "الصمام", "ويبرد", "تتكرر", "تضخ", "الساعه"]
+HIGHLIGHT = ["تنقل", "دافئة", "طعامك", "التبريد", "يغلي", "يمتص", "العرق", "الضاغط", "فيسخن", "الغرفة", "السائلة",
+             "الصمام", "ويبرد", "تتكرر", "تضخ", "الساعة"]
 
 KITCHEN = {"bg": "grad:e8fff4:cde3ff", "clouds": False, "vignette": 0.25}
 SOFT = {"bg": "grad:c8f0ff:e0d0ff", "clouds": False, "vignette": 0.25}

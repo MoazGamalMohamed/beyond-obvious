@@ -13,8 +13,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["الجنوب", "الشرق", "الشمال", "خيمته", "الدب", "ناقص", "البدايه", "مستحيل", "كره", "القطب",
-             "القطبيه", "أبيض", "دببه", "الدواره"]
+HIGHLIGHT = ["الجنوب", "الشرق", "الشمال", "خيمته", "الدب", "ناقص", "البداية", "مستحيل", "كرة", "القطب",
+             "القطبية", "أبيض", "دببه", "الدوارة"]
 
 SNOW = {"bg": "grad:d8f0ff:ffffff", "clouds": False, "vignette": 0.2}
 NIGHT = {"bg": "grad:0e1a40:2a3f80", "clouds": False, "vignette": 0.35}

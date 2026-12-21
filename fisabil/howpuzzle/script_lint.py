@@ -49,6 +49,16 @@ def lint(text):
     return bad
 
 
+PRONOUN_HA = set("نفسه مثله وحده مكانه قبله أمامه اهتزازه بعده خلفه سبقته فوقه قبعته تحته خطوته كله غيره".split())
+
+
+def ta_as_ha(show, tts):
+    w = show.strip("،,.:؟?!…")
+    t = re.sub("[،,.:؟?!…\u0652\u0651]", "", tts)
+    return (w.endswith("ه") and t.endswith("\u064eه") and w not in PRONOUN_HA
+            and not re.search("(ون|وا|ي)ه$", w) and not w.startswith(("ي", "ت", "ن")) or w == "المرساه")
+
+
 def main():
     E = json.load(open(sys.argv[1], encoding="utf-8"))
     n = 0
@@ -56,6 +66,11 @@ def main():
         for msg in lint(ln["tts"]):
             print(f"line {i:02d}: {msg}")
             n += 1
+        # 6 on-screen spelling: a pausal ta marbuta («ـَهْ» in the voice line) is written ة on screen (Dec 21 audit)
+        for sw, tw in zip(ln.get("show", "").split(), ln["tts"].split()):
+            if ta_as_ha(sw, tw):
+                print(f"line {i:02d}: «{sw}» on screen: pausal ta marbuta must be written ة, not ه.")
+                n += 1
     print("LINT", "CLEAN" if n == 0 else f"{n} problem(s)")
     sys.exit(1 if n else 0)
 

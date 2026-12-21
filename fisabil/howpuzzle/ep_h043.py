@@ -17,7 +17,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = airliner = None
 
-HIGHLIGHT = ["تطير", "يحملها", "الجناح", "مائل", "مقوس", "الأسفل", "تحت", "فوق", "الضغط", "يرفع", "السرعه",
+HIGHLIGHT = ["تطير", "يحملها", "الجناح", "مائل", "مقوس", "الأسفل", "تحت", "فوق", "الضغط", "يرفع", "السرعة",
              "المدرج", "طرف", "يكبر", "النملات"]
 
 SKY = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}

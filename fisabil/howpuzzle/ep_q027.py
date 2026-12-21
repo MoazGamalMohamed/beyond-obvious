@@ -13,8 +13,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = fishing = None
 
-HIGHLIGHT = ["أبوان", "سمكه", "بثلاث", "أربعه", "ثلاثه", "الجد", "الأب", "الحفيد", "أبو", "ولد", "الجميع",
-             "البندقيه"]
+HIGHLIGHT = ["أبوان", "سمكة", "بثلاث", "أربعة", "ثلاثة", "الجد", "الأب", "الحفيد", "أبو", "ولد", "الجميع",
+             "البندقية"]
 
 SKY = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
 DARK = {"bg": "grad:120a24:2e1850", "clouds": False, "vignette": 0.4}

@@ -16,8 +16,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = F = None
 
-HIGHLIGHT = ["عشرين", "أيام", "السرعه", "واحده", "ثقب", "إطار", "ربع", "بإحكام", "بالأقفال", "الواحد", "الحاسوب",
-             "أولا", "أرخص", "الطوبه"]
+HIGHLIGHT = ["عشرين", "أيام", "السرعة", "واحدة", "ثقب", "إطار", "ربع", "بإحكام", "بالأقفال", "الواحد", "الحاسوب",
+             "أولا", "أرخص", "الطوبة"]
 
 SEA = {"bg": "grad:66c6ff:e8f8ff", "clouds": True, "sun": (0.4, -0.7, 0.6), "vignette": 0.15}
 DUSK = {"bg": "grad:ffb37a:7a5cff", "clouds": True, "sun": (0.6, -0.5, 0.4), "vignette": 0.2}

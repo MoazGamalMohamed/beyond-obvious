@@ -17,7 +17,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = zipper = set_zip = None
 
-HIGHLIGHT = ["ثانيه", "الصغيره", "أسنانه", "رأس", "حفره", "يصعب", "المزلاق", "قناتان", "بزاويه", "تتشابك",
+HIGHLIGHT = ["ثانية", "الصغيرة", "أسنانه", "رأس", "حفرة", "يصعب", "المزلاق", "قناتان", "بزاوية", "تتشابك",
              "الإسفين", "تنفك", "سندباك", "أختي"]
 
 SOFT = {"bg": "grad:c8f0ff:e0d0ff", "clouds": False, "vignette": 0.25}

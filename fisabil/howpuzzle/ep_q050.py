@@ -20,7 +20,7 @@ except ImportError:      # post.py imports this file outside Blender
     K = PR = konigsberg = Vector = None
 
 HIGHLIGHT = ["كونيجسبرج", "جزيرتان", "وسبعة", "تكرر", "سنين", "عالم", "نقاط", "خطوط", "تدخل", "وتخرج",
-             "أزواجا", "البداية", "النهايه", "فرديه", "مستحيل", "الشبكات", "الخرائط", "لندن"]
+             "أزواجا", "البداية", "النهاية", "فردية", "مستحيل", "الشبكات", "الخرائط", "لندن"]
 
 MAPL = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
 DARK = {"bg": "grad:120a24:2e1850", "clouds": False, "vignette": 0.4}

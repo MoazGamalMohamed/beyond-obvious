@@ -15,8 +15,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["السلم", "تلمس", "الشبر", "متر", "تغرق", "بخمس", "أي", "تطفو", "ترتفع", "الأخيره", "يطفو",
-             "عائمه", "القفل"]
+HIGHLIGHT = ["السلم", "تلمس", "الشبر", "متر", "تغرق", "بخمس", "أي", "تطفو", "ترتفع", "الأخيرة", "يطفو",
+             "عائمة", "القفل"]
 
 DAY = {"bg": "grad:9ad8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
 DARK = {"bg": "grad:120a24:2e1850", "clouds": False, "vignette": 0.4}

@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = khazneh = None
 
-HIGHLIGHT = ["نحت", "الخزنه", "الأنباط", "أربعين", "تنهار", "فوق", "يقفون", "السقاله", "خطوه", "إصلاحها",
-             "إزاله", "القاعات", "القنوات", "ألفي", "مسمومه"]
+HIGHLIGHT = ["نحت", "الخزنة", "الأنباط", "أربعين", "تنهار", "فوق", "يقفون", "السقالة", "خطوة", "إصلاحها",
+             "إزالة", "القاعات", "القنوات", "ألفي", "مسمومة"]
 
 DESERT = {"bg": "grad:ffd7a0:ff9e6e", "clouds": False, "vignette": 0.2}
 DUSK = {"bg": "grad:ffb38a:7a4fa0", "clouds": False, "vignette": 0.3}

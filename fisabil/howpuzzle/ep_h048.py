@@ -17,7 +17,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = icebreaker = None
 
-HIGHLIGHT = ["الجليد", "كاسحة", "مائله", "فوق", "وزنها", "الجانبين", "علقت", "خزانات", "المضخات", "فتتمايل",
+HIGHLIGHT = ["الجليد", "كاسحة", "مائلة", "فوق", "وزنها", "الجانبين", "علقت", "خزانات", "المضخات", "فتتمايل",
              "أقوى", "المترين", "الطريق", "العصير"]
 
 ICE = {"bg": "grad:bfe8ff:f4fbff", "clouds": False, "vignette": 0.2}

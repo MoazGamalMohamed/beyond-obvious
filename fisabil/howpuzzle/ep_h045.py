@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = solar_panel = None
 
-HIGHLIGHT = ["الكهرباء", "الشمس", "يتحرك", "السيليكون", "طبقتان", "زياده", "نقص", "الحد", "قوه", "الضوء", "يحرر",
-             "فوق", "السلك", "ضعيفه", "عشرات", "خمس"]
+HIGHLIGHT = ["الكهرباء", "الشمس", "يتحرك", "السيليكون", "طبقتان", "زياده", "نقص", "الحد", "قوة", "الضوء", "يحرر",
+             "فوق", "السلك", "ضعيفة", "عشرات", "خمس"]
 
 SUNNY = {"bg": "grad:7cc8ff:fff0c8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
 LAB = {"bg": "grad:1b2a4a:3b5a8a", "clouds": False, "vignette": 0.35}

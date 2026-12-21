@@ -17,8 +17,8 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = igloo = None
 
-HIGHLIGHT = ["بأربعين", "بأمان", "الإيجلو", "فقاعات", "يوصل", "الأجسام", "حلزون", "القمه", "الباب", "أخفض",
-             "ثقيل", "خفيف", "بعشرات", "السبعه"]
+HIGHLIGHT = ["بأربعين", "بأمان", "الإيجلو", "فقاعات", "يوصل", "الأجسام", "حلزون", "القمة", "الباب", "أخفض",
+             "ثقيل", "خفيف", "بعشرات", "السبعة"]
 
 SNOWY = {"bg": "grad:8fb8e0:e8f2ff", "clouds": False, "vignette": 0.3}
 NIGHT = {"bg": "grad:1a2a50:5070a8", "clouds": False, "vignette": 0.4}

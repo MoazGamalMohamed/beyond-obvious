@@ -12,7 +12,7 @@ except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 import ep_h019 as H19
 
-HIGHLIGHT = ["ثمانية", "ثماني", "ثلاث", "مستقيما", "ست", "الثالثه", "الجمع", "أربع", "أفقيا", "قطعتين",
+HIGHLIGHT = ["ثمانية", "ثماني", "ثلاث", "مستقيما", "ست", "الثالثة", "الجمع", "أربع", "أفقيا", "قطعتين",
              "قطعات", "خارج", "الصاروخ"]
 
 P = lambda target, dist, yaw, pitch, lens=30: dict(target=target, dist=dist, yaw=yaw, pitch=pitch, lens=lens)
