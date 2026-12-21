@@ -1,8 +1,9 @@
 [FS-U01] check OK (2 lines)
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 38715.25it/s]
-[FS-U01] re-voicing only lines [1]
-  $ fisabil_vo.py FS-U01 8 1
-   line 0 P: vowels OK | words 0.0 | lively 12.4 | 2.25s
-   line 1 E: vowels OK | words 0.0 | lively 20.7 | 1.88s
-  $ fs_words.py FS-U01
-[FS-U01] voice verified (all lines pass the gate) in 6.6 min
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 55854.06it/s]
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+  $ fs_story.py FS-U01 render /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U01/FS-U01.mp4
+  $ fs_story.py FS-U01 frame 0 /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U01/cover.png
+  $ fs_story.py FS-U01 sheet /home/runner/work/beyond-obvious/beyond-obvious/fisabil/out/FS-U01/qa_sheet.png
+[FS-U01] QA: 5.7s, -14.1 LUFS
+[FS-U01] done in 1.9 min
