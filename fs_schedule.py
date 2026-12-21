@@ -37,8 +37,17 @@ ULTRA_DAY = {n: datetime.date(2027, 1, d) for n, d in
 TAGS = ["فى سبيل العلم", "علوم", "معلومات", "هل تعلم", "فيزياء", "مصر", "تعلم", "علوم بالمصري", "shorts"]
 
 
+def calendar():
+    """Dates already set by fs_cadence.py (3 Shorts a day on every platform, moaz Dec 21): they win over the
+    old one-slot-per-line dates below, so a release never moves a Short back."""
+    import fs_cadence
+    items = json.load(open(os.path.join(HERE, "schedule_fisabil.json"), encoding="utf-8"))["items"]
+    return {i["episode"]: datetime.datetime.strptime(i["publishAt"], "%Y-%m-%dT%H:%M:%SZ")
+            for i in items if i["publishAt"][:10] >= fs_cadence.START}
+
+
 def plan():
-    rows = []
+    rows, cal = [], calendar()
     for code in sorted(os.listdir(OUT)):
         pub = os.path.join(OUT, code, "publish.json")
         mp4 = os.path.join(OUT, code, code + ".mp4")
@@ -61,8 +70,11 @@ def plan():
         else:
             continue
         when = datetime.datetime(day.year, day.month, day.day, int(hour), int(round(hour % 1 * 60)))
-        rows.append(dict(code=code, mp4=mp4, pub=p, when=when, set=s,
-                         note="%s %s Cairo" % (day.strftime("%a %b %d"), CAIRO[s])))
+        note = "%s %s Cairo" % (day.strftime("%a %b %d"), CAIRO[s])
+        if code in cal and cal[code] != when:
+            when = cal[code]
+            note = when.strftime("%a %b %d %H:%M UTC")
+        rows.append(dict(code=code, mp4=mp4, pub=p, when=when, set=s, note=note))
     rows.sort(key=lambda r: r["when"])
     return rows
 
