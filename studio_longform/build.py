@@ -34,10 +34,10 @@ CH_INDEX = {k: i for i, (k, _) in enumerate(CHAPTERS)}
 
 # ---------------------------------------------------------------- layout
 def layout(script):
-    segs, t, prev_ch = [], 0.6, None
+    segs, t, prev_ch = [], 0.3, None     # the first beat starts at once: no near-black lead-in before the hook
     for i, d in enumerate(script):
         ch = d["chapter"]
-        t += (CH_GAP if (ch != prev_ch) else GAP)
+        if i: t += (CH_GAP if (ch != prev_ch) else GAP)
         if d["text"]:
             audio = core.tts(d["text"], VOICE, SPEED)
             dur = len(audio) / SR
