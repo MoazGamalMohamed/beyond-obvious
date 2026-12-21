@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+"""FS-A137 — أطول جبل في الدنيا… بيطول كل سنة! ⛰️ (auto-storyboard from slate; visuals only, voice-ready).
+One beat per spoken line; topical Noto emoji on the word it names; headline number slammed on screen;
+curiosity-gap cover (HEADER), follow nudge after the payoff, open-loop pinned comment. Script = fisabil/slate."""
+from fs_auto import P, build, lines, music
+
+_m, _c = music("Investigations")
+EP = dict(code="FS-A137", kind="معلومة", title="أطول جبل في الدنيا… بيطول كل سنة! ⛰️", hook="أطول جبل في الدنيا… بيطول كل سنة",
+          music=_m, credit=_c, lines=lines(
+    ("E", "الجبل ثابت… إزاي يطول كل سنة؟"),
+    ("P", "الأرض من تحت مكوّنة من قطع كبيرة بتتحرك."),
+    ("P", "القطع دي بتزقّ بعضها… فالجبل بيطلع لفوق شويّة كل سنة."),
+    ("E", "يعني أطول جبل بيكبر وإحنا نايمين؟"),
+    ("P", "بالظبط… بيطول قدر ظُفرك كل سنة تقريبًا."),
+    ("E", "يبقى الجبل لسّه بيكبر… زيّي!"),
+))
+HEADER = "أطول جبل في الدنيا… بيطول كل سنة"
+TAIL = 2.2
+NUDGE = "تابع «فى سبيل العلم» — معلومة غريبة كل يوم"
+CAPTION = "أطول جبل في الدنيا… بيطول كل سنة! ⛰️\nتابع «فى سبيل العلم» — معلومة غريبة كل يوم ✨\n#فى_سبيل_العلم #الطبيعة #أرض"
+PIN = "أطول جبل في الدنيا… بيطول كل سنة… تخيّل! 👇"
+BEATS = [
+    dict(shot="hook", who="E", mood="shock", arms="point", sticker=("الجبل ثابت", "الجبل"), props=[P("26f0_fe0f", w=0, x=820, y=520, size=230, anim="pop")]),
+    dict(shot="scene", who="P", bg="sky", props=[P("1f30d", w="الأرض", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="scene", who="P", bg="burst2", props=[P("1f4c5", w="سنة", x=540, y=720, size=250, anim="bob")]),
+    dict(shot="react", who="E", mood="shock", bg="burst3", sticker=("بيكبر وإحنا نايمين", "يعني"), props=[P("26f0_fe0f", w="جبل", x=820, y=560, size=200, anim="pop")]),
+    dict(shot="scene", who="P", bg="space", props=[P("1f4c5", w="سنة", x=540, y=720, size=250, anim="stretch")]),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", end_sfx="boing", sticker=("زيّي", "يبقى"), confetti="يبقى", props=[P("26f0_fe0f", w="الجبل", x=820, y=560, size=200, anim="pop")]),
+]
+SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
