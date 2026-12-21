@@ -55,15 +55,16 @@ PAL = {   # (deep bg tint, accent, accent2): night blue, oxygen cyan, flame oran
     "payoff":  ("06100c", "7DE3A0", "6FE3FF"),
 }
 
-CLIPS = {   # all already mirrored for earlier films (lf-clips release), clean windows taken from those films
+CLIPS = {   # Wikimedia files used by earlier films + a USGS public-domain lava clip (not throttled)
     "earthnight": dict(file="File:Five Minutes in Orbit (154728).webm"),                                  # NASA, PD
-    "clouds_rain": dict(file="File:Clouds 101 (SVS20383 - CloudsFormingRain ProRes 422LT).webm"),          # NASA, PD
     "mountains":  dict(file="File:The Himalayan - Mt.Everest Base Camp trek HD Time Lapse.webm", ss=10, t=90),
     "plane":      dict(file="File:Takeoff From Oakland International Airport (OAK).webm"),                 # CC0
     "bloom":      dict(file="File:An Ocean in Bloom (SVS14648 - NHQ 2024 0724 AnOceanInBloom PROMO3).webm"), # NASA, PD
     "city":       dict(file="File:Time-lapse of New York City skyline July 2023.webm", ss=0, t=60),
     "boil":       dict(file="File:Boiling water - 2025 jan 9.webm"),
-    "lava":       dict(file="File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm"),      # USGS, PD
+    "lava":       dict(url="https://usgs-ocapsv2-public-input-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/video/multimediaFile-2249.mp4",
+                       ss=7.8, t=30, crop="iw*0.88:ih*0.88:iw*0.12:0",   # skip the title cards; crop drops the USGS corner bug
+                       credit="Kilauea fissure 8 lava flows, 2018, U.S. Geological Survey / Hawaiian Volcano Observatory (public domain)"),
 }
 
 NEXT = dict(when="Next Sunday", title="WHAT IF BETELGEUSE EXPLODED TONIGHT?",
@@ -145,7 +146,7 @@ SCRIPT = [
       viz="grid", vopt={"spin": True}),
     S("week", "shot",
       "And even volcanoes would change. The glowing lava doesn't need oxygen to stay hot. But the flames dancing on top, where gases burn in the air, would wink out.",
-      imgs=["clip:lava@10"]),
+      imgs=["clip:lava@8"]),
 
     # ==================== 3. THREE MYTHS ====================
     S("year", "chapter", "", idx=3, hold=2.4),
@@ -226,7 +227,7 @@ SCRIPT = [
       viz="history", vopt={"upto": 2}),
     S("payoff", "shot",
       "Today, plants on land and drifting plankton in the oceans keep topping it up, every day. The air you're breathing right now is a gift from billions of years of living things.",
-      imgs=["clip:clouds_rain@20"]),
+      imgs=["clip:bloom@40"]),
     S("payoff", "shot",
       "So here's the whole story. Lose the oxygen gas for five seconds, and every ear pops, every flame goes out, and the ozone shield flickers. Scary, but survivable.",
       viz="orecap", vopt={"upto": 3}),

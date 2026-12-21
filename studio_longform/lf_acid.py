@@ -868,6 +868,6 @@ def arecap(c, lt, dur, key="payoff", labels=True, upto=None):
 
 
 VIZ = {"beaker": beaker, "penny": penny, "body": body, "phscale": phscale, "pumps": pumps, "germs": germs,
-       "dive": dive, "shield": shield, "tiles": tiles, "catch": catch, "conveyor": conveyor, "counter": counter,
+       "dive": dive, "mucus": shield, "tiles": tiles, "catch": catch, "conveyor": conveyor, "cellcount": counter,
        "musket": musket, "window": window, "book": book, "valve": valve, "ulcer": ulcer, "drink": drink,
        "hpylori": hpylori, "champs": champs, "arecap": arecap}
