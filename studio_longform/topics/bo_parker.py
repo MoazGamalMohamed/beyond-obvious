@@ -60,13 +60,18 @@ PAL = {   # Beyond Obvious: deep night, signature yellow, sun orange
 }
 
 _NASA = "https://images-assets.nasa.gov/video/"
-CLIPS = {   # NASA (public domain); clean windows picked from frame sheets (no captions, no logos, no end slates)
+CLIPS = {   # NASA (public domain); clean windows between the trailer's dips to black (blackdetect), no captions/logos/slates;
+            # short windows are slowed (*rate) so every shot outlasts its share of the beat
     "probe":  dict(url=_NASA + "GSFC_20180720_Parker_m12911_trailer.en_US/GSFC_20180720_Parker_m12911_trailer.en_US~large.mp4",
                    ss=20, t=13, credit="Parker Solar Probe animation, NASA Goddard Space Flight Center (public domain)"),
-    "close":  dict(url=_NASA + "GSFC_20180720_Parker_m12911_trailer.en_US/GSFC_20180720_Parker_m12911_trailer.en_US~large.mp4",
-                   ss=38.6, t=7, credit="Parker Solar Probe animation, NASA Goddard Space Flight Center (public domain)"),
-    "leave":  dict(url=_NASA + "GSFC_20180720_Parker_m12911_trailer.en_US/GSFC_20180720_Parker_m12911_trailer.en_US~large.mp4",
-                   ss=3.2, t=6, credit="Parker Solar Probe animation, NASA Goddard Space Flight Center (public domain)"),
+    "sunA":   dict(url=_NASA + "GSFC_20180720_Parker_m12911_trailer.en_US/GSFC_20180720_Parker_m12911_trailer.en_US~large.mp4",
+                   ss=37.9, t=2.2, credit="Parker Solar Probe animation, NASA Goddard Space Flight Center (public domain)"),
+    "sunB":   dict(url=_NASA + "GSFC_20180720_Parker_m12911_trailer.en_US/GSFC_20180720_Parker_m12911_trailer.en_US~large.mp4",
+                   ss=43.2, t=3.9, credit="Parker Solar Probe animation, NASA Goddard Space Flight Center (public domain)"),
+    "launch": dict(url=_NASA + "GSFC_20180720_Parker_m12911_trailer.en_US/GSFC_20180720_Parker_m12911_trailer.en_US~large.mp4",
+                   ss=3.2, t=3.1, credit="Parker Solar Probe animation, NASA Goddard Space Flight Center (public domain)"),
+    "orbit":  dict(url=_NASA + "GSFC_20180720_Parker_m12911_trailer.en_US/GSFC_20180720_Parker_m12911_trailer.en_US~large.mp4",
+                   ss=6.7, t=2.3, credit="Parker Solar Probe animation, NASA Goddard Space Flight Center (public domain)"),
     "torch":  dict(url=_NASA + "GSFC_20180719_Parker_m12866_torchtest/GSFC_20180719_Parker_m12866_torchtest~large.mp4",
                    ss=55, t=8, crop="iw*0.5:ih:iw*0.5:0",          # right half: flame on the shield, no lab signs
                    credit="Heat shield blowtorch test, Johns Hopkins APL / NASA Goddard (public domain)"),
@@ -128,7 +133,7 @@ SCRIPT = [
       viz="pk_track"),
     S("hour", "shot",
       "About six million kilometres above the Sun's surface. Closer than any spacecraft has ever been. Closer than Mercury, by a long way.",
-      imgs=["clip:close@0"]),
+      imgs=["clip:sunA@0*0.45", "clip:sunB@0*0.85"]),
 
     # ==================== 2. THE HARDEST TRIP ====================
     S("week", "chapter", "", idx=2, hold=2.4),
@@ -146,7 +151,7 @@ SCRIPT = [
       viz="pk_energy"),
     S("week", "shot",
       "So in August twenty eighteen, Parker left on one of the most powerful rockets of its time, the Delta four Heavy. And even that wasn't enough on its own.",
-      imgs=["clip:leave@0"]),
+      imgs=["clip:launch@0*0.55", "clip:orbit@0*0.42"]),
     S("week", "shot",
       "It needed help from Venus. Seven times, Parker swung past Venus, and each pass stole a little of its sideways speed and let it fall closer to the Sun.",
       viz="pk_venus", vopt={"upto": 7}),
