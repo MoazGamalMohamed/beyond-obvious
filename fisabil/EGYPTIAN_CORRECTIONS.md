@@ -124,19 +124,21 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-10 | F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held | comma for …; «وأول رائد فضاء صيني… ملقاش السور.» | `films/FS_F03 (c5, c6)` |
 | 2026-12-12 | moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image) | FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every word; the listeners run on the GPU and the CPU hears each kept take again | `fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py` |
 
-## moaz's own corrections (157 words, never overridden)
+## moaz's own corrections (166 words, never overridden)
 
 | Word | Say it | Note |
 |---|---|---|
 | آخرك | آخْرَك | your limit, على آخرك = ʕala ʔaaxrak: the آ is a clear long FATHA (aa), never ʔuxrak/ʔoxrak (moaz r7) |
 | أربعمية | رُبْعُمِيَّة |  |
 | أسماء | أَسْمَاءْ | sukun at the end, no vowel after the hamza (moaz Dec 20) |
+| أهرش | أَهْرُش | I scratch: damma on ر (moaz Dec 21) |
 | إزاي | ازَّاي |  |
 | إِللِّي | إِللِّي | illi after كل, glottal onset: kull | illi, never kul-lilli (moaz Dec17 15:41Z) |
 | اطلع | اِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | الأسانسير | الأَصَانْصِير | close to ص (moaz Dec 19) |
 | الأسانسيرات | الأَصَانْصِيرَات | close to ص (moaz Dec 19) |
 | الباليه | البَالِيه |  |
+| الجلد | الجِلْد | the skin: kasra on ج (moaz Dec 21) |
 | الساقعة | السَّاقْعَة | ق = hamza |
 | الشَّمال | الشَّمَال | NORTH = fatha on ش (moaz Dec 20); left hand = شِمال |
 | العضم | العَضْم |  |
@@ -151,12 +153,14 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | انقاذها | اِنْقَازْهَا |  |
 | انقذوها | أَنْقَزُوهَا |  |
 | اِضَّرَب | اِضَّرَب | moaz Dec 16 19:58Z: was hit (passive) |
+| بالجلد | بِالجِلْد | with the skin |
 | بالقاهرة | بِالقَاهِرَة | ق said q (moaz Dec 20) |
 | باليه | بَالِيه |  |
 | بتدمع | بِتْدَمَع | fatha on dal (moaz Dec 14 18:23Z) |
 | بتطلع | بِتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | بتنقذ | بِتِنْقِز |  |
 | بس | بَس |  |
+| بيبعت | بِيِبْعَت | sends: sukun on the 2nd ب (moaz Dec 21) |
 | بيحمر | بِيِحْمَرّ |  |
 | بيخبط | بِيِخْبَط |  |
 | بيخلص | بِيِخْلَص | moaz Dec 16 20:39Z: no shadda on ل, fatha |
@@ -174,6 +178,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | بُعْد | بُعْد | distance, على بعد (moaz Dec17) |
 | بِتِعْدِي | بِتِعْدِي | is contagious (f.) |
 | بِيِعْدِي | بِيِعْدِي | is contagious (moaz, Dec 8) |
+| تاني | تَانِي | taani, long aa (P017 Dec 20 heard tayni) |
 | تخسري | تِخْصَرِي |  |
 | تخلطش | تِخْلِطْش |  |
 | تخنق | تُخْنُق |  |
@@ -194,6 +199,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | سانتي | صَانْتِي |  |
 | سايل | سَايِل |  |
 | سبعمية | سُبْعُمِيَّة | damma on sin (moaz Dec 14) |
+| سخن | سُخْن | light س (P017 Dec 20 heard heavy ص) |
 | شحنا | شَحَنَّا | we loaded: shadda on ن (moaz Dec 20) |
 | شحنّا | شَحَنَّا | we loaded: shadda on ن (moaz Dec 20) |
 | شرق | شِرِق |  |
@@ -252,6 +258,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | هاريسون | هَارِيسُن | quick damma, no madd |
 | هتضلم | هَتِضْلَم | will get dark (kasra on ت) |
 | هتطلع | هَتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| هيبعت | هَيِبْعَت | will send |
 | هيحصلنا | هَيِحْصَلِّنَا |  |
 | هيخبط | هَيِخْبَط |  |
 | هيطلع | هَيِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
@@ -264,6 +271,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | والعضم | وِالعَضْم |  |
 | والقاهرة | وِالقَاهِرَة | ق said q (moaz Dec 20) |
 | وبتطلع | وِبِتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| وبيبعت | وِبِيِبْعَت | and sends |
 | وبيطلع | وِبِيِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | وتطلع | وِتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | وتلاتاشر | وِتَلَاتَاشَر | moaz Dec 16 18:47Z spelling |
@@ -279,6 +287,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | ووقعت | وِوِقْعِت | ق sukun like وقعت (moaz Dec 17) |
 | ويطلع | وِيِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | وَلَا | وَلَا | nor: no shadda (ولا alone = wallа, or) |
+| يبعت | يِبْعَت | sends (subj.) |
 | يحمر | يِحْمَرّ |  |
 | يطلع | يِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | يطلعوا | يِطْلَعُوا | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
