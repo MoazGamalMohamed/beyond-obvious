@@ -1,5 +1,5 @@
 {
- "shards": 4,
+ "shards": 5,
  "jobs": [
   {
    "code": "FS-B16",
@@ -40,6 +40,16 @@
    "min_clean": 2,
    "keep_top": 3,
    "why": "moaz Dec 21: يخف lost its ي (هيتأخري خف)"
+  },
+  {
+   "code": "FS-A16",
+   "base": "gpu_takes_d16/FS-A16",
+   "line": 1,
+   "words": "*",
+   "k": 16,
+   "min_clean": 2,
+   "keep_top": 3,
+   "why": "Dec 21: صغيرة before the pause said -at (construct); airs Dec 22 17Z"
   }
  ]
 }

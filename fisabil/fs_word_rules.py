@@ -188,6 +188,19 @@ def check(tok, tg, per, pause=False):
             k = next((i for i, x in enumerate(per) if x in ("t", "tt")), None)
         if k is not None and k + 2 < len(per) and per[k + 1] in VOW and per[k + 2] not in VOW:
             out.append(f"{b}: sukun on ط, a vowel slipped in ({' '.join(per)})")
+    # Dec 21 (moaz caught B16 «أهرش؟» said «أَهَرُ» with the ش gone): ANY final consonant right before a pause has no
+    # next word to hide under, so its sound must be among the word's last two heard consonants.
+    FIN = {"ش": ("$",), "س": ("s", "S"), "ص": ("S", "s"), "ز": ("z", "Z"), "ف": ("f",), "ك": ("k",), "ب": ("b",),
+           "د": ("d", "D"), "ر": ("r",), "ل": ("l",), "م": ("m",), "ن": ("n",), "ح": ("H",), "خ": ("x",), "ط": ("T", "t")}
+    if pause and b and b[-1] in FIN:
+        q = [x.rstrip("0123456789")[:1] if len(x) == 2 and x[0] == x[1] else x for x in per if x not in VOW]
+        if not any(x in FIN[b[-1]] for x in q[-2:]):
+            out.append(f"{b}: final {b[-1]} before the pause not heard ({' '.join(per)})")
+    # Dec 21 (B16 «الصغيرة بتنمو» said «…رَتِ»): a word ending in ة that is NOT written as a construct (target ends in
+    # a/ه, not ت) must not end in a t sound.
+    if b.endswith("ة") and not re.sub(r"[\u064B-\u0652]+$", "", tg).endswith("ت") and per and \
+            ((per[-1] in ("t", "T") ) or (len(per) > 1 and per[-2] in ("t", "T") and per[-1] in VOW)):
+        out.append(f"{b}: ة read as a construct -t ({' '.join(per)})")
     if pause and b.endswith("ت"):
         # moaz Dec 17 23:00Z «حتى لو هي انت make sure the last taa is clear»: P015 L3 ended «ʔ i n», the t of «انت»
         # gone. A word that ends in ت right before a pause (end of line, comma, …) has no next word to hide its t
