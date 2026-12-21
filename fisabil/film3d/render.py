@@ -18,8 +18,16 @@ FPS, TAIL = 24, .9
 
 class Timeline:
     def __init__(self, p):
-        self.lines = json.load(open(p, encoding="utf-8"))["lines"]
-        self.dur = self.lines[-1]["t1"] + TAIL
+        d = json.load(open(p, encoding="utf-8"))
+        self.lines = d["lines"]
+        self.k = d.get("knocks", [])                      # groups of knock times
+        self.env = d.get("env", {})                       # loudness of each speaker per frame, 0..1 (moves the mouths)
+        self.dur = d.get("end") or self.lines[-1]["t1"] + TAIL
+
+    def amp(self, t, who):
+        e = self.env.get(who, [])
+        i = int(t * FPS + .5)
+        return e[i] if 0 <= i < len(e) else 0.
 
     def w(self, i, k=0):
         return self.lines[i]["words"][k]["t0"]

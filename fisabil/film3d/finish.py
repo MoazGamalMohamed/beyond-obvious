@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "howpuzzle", "fonts", "Lalezar-Regular.ttf")
 FPS, W, H = 24, 1920, 1080
-SPELL = {"الصياده": "الصيادة", "الصغيره": "الصغيرة"}       # the voice text has the pausal form; the screen has the spelling
+SPELL = {"سمكه": "سمكة", "الصياده": "الصيادة", "الصغيره": "الصغيرة"}       # the voice text has the pausal form; the screen has the spelling
 F = {}
 
 
@@ -34,6 +34,7 @@ def phrases(lines):
         cur = []
         toks = [t for t in ln["tts"].split()]
         for k, w in enumerate(ln["words"]):
+            w["who"] = ln.get("who")
             w["show"] = SPELL.get(w["show"], w["show"])
             cur.append(w)
             if (k < len(toks) and toks[k][-1] in "،.!؟…") or k == len(ln["words"]) - 1:
@@ -47,13 +48,13 @@ def phrases(lines):
     return out
 
 
-def caption(ws, k):
+def caption(ws, k, tint=(255, 255, 255)):
     im = Image.new("RGBA", (W, 170), (0, 0, 0, 0))
     f, gap = font(84), 26
     wd = [f.getlength(w["show"], direction="rtl") for w in ws]
     x = (W + sum(wd) + gap * (len(ws) - 1)) / 2
     for i, w in enumerate(ws):
-        text(im, (x - wd[i] / 2, 85), w["show"], 84, (255, 214, 40) if i == k else (255, 255, 255), 7)
+        text(im, (x - wd[i] / 2, 85), w["show"], 84, (255, 214, 40) if i == k else tint, 7)
         x -= wd[i] + gap
     return im
 
@@ -106,6 +107,10 @@ def main():
             n = int(round(d["depth"] / 10) * 10)
             text(o, (W - 280, 160), f"{n} متر", 84, (255, 214, 40) if n >= 1000 else (255, 255, 255))
             im.alpha_composite(o)
+        if d.get("title"):
+            o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            text(o, (W / 2, H / 2), sc.TITLE, 230, (255, 214, 40), 0, "mm", int(255 * d["title"]))
+            im.alpha_composite(o)
         for i, j, s in sc.SOURCES:
             if L[i]["t0"] + .3 <= t <= L[j]["t1"]:
                 text(im, (60, H - 46), s, 34, (215, 230, 240), 3, "lm")
@@ -114,7 +119,7 @@ def main():
             if ws[0]["t0"] - .04 <= t < ws[-1]["end"]:
                 k = max(i for i, w in enumerate(ws) if w["t0"] - .05 <= t)
                 if cache[0] != (id(ws), k):
-                    cache = ((id(ws), k), caption(ws, k))
+                    cache = ((id(ws), k), caption(ws, k, (120, 240, 232) if ws[0].get("who") == "B" else (255, 255, 255)))
                 im.alpha_composite(cache[1], (0, H - 250))
         im = im.convert("RGB")
         if only:
