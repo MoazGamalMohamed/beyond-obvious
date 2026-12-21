@@ -1,13 +1,17 @@
 {
  "k": 6,
- "path": "/tmp/takes/FS-P018/L04.c1.wav",
- "score": 1,
+ "score": 2,
  "ear_bad": [],
  "sound": [
   [
+   "بِتِجْرِي",
+   "not_like_moaz",
+   "said [b t i j r ii], he says [b t i j r i] (distance 0.8)"
+  ],
+  [
    "بِتُقَع",
    "not_like_moaz",
-   "said [b I T uu < a], he says [b t uu E] (distance 1.0)"
+   "said [b i T U < a], he says [b t uu E] (distance 1.0)"
   ]
  ],
  "pauses": [],
@@ -26,55 +30,58 @@
  "heard": {
   "W": "فبتقع وانت بتجري والإزاز والحاجات بتقع عليك",
   "E": "فبتقع وانت بتجري والازاز والحاجات بتقع عليك",
-  "C": "فبتقع وإنت بتجري والإيزاز والحاجات بتقع عليك"
+  "C": "فبتقع وإنت بتجري والإزاز والحاجات بتقع عليك"
  },
- "phones": "f aa b t u < a E w i n t a b i t i j r i w a l < i z aa z w a l H a j aa d i b I T uu < a E a l ii y k a",
- "ipa": "f a b t u aː w i n t a b i t e ɡ r i w u a l i z e z w u a l ħ a ɡ a d b i t u aː a l iː k",
+ "phones": "f a b T UU < a E w i n t a b t i j r ii w a l < i z aa z i w a l H a j aa t i b i T U < a E a l ii y k a",
+ "ipa": "f a t u aː w i n t a t i ɡ r i w u l i z e z u a l ħ a ɡ a t b e t u aː l iː",
  "words": [
   [
    "فبتقع",
    0.0,
-   0.57
+   0.59
   ],
   [
    "وانت",
-   0.57,
-   0.93
+   0.59,
+   0.89
   ],
   [
    "بتجري،",
-   0.93,
-   1.41
+   0.89,
+   1.33
   ],
   [
    "والإزاز",
-   1.41,
+   1.33,
    2.2
   ],
   [
    "والحاجات",
    2.2,
-   2.74
+   2.78
   ],
   [
    "بتقع",
-   2.74,
+   2.78,
    3.18
   ],
   [
    "عليك.",
    3.18,
-   3.51
+   3.54
   ]
  ],
- "say": "فبتقع وِانْتَ بِتِجْرِي، وِالإِزَاز والحاجات بِتُءَع عَلِيك.",
- "i": 4,
+ "say": "فبتقع وِانْتَ بتجري، وِالإِزَاز والحاجات بِتُقَع عَلِيك.",
  "text": "فبتقع وانت بتجري، والإزاز والحاجات بتقع عليك.",
- "takes": 2,
- "sec": 93,
- "all_scores": [
-  2,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P018_L04_line/L04.c8.wav",
+   "say": "فبتقع وِانْتَ بتجري، وِالإِزَاز والحاجات بِتُقَع عَلِيك.",
+   "pace": 0.03
+  }
+ ]
 }
