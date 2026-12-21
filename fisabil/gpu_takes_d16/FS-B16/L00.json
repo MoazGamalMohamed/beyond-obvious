@@ -1,15 +1,8 @@
 {
  "k": 3,
- "path": "/tmp/takes/FS-B16/L00.c0.wav",
- "score": 1,
+ "score": 0,
  "ear_bad": [],
- "sound": [
-  [
-   "أَهْرَش",
-   "not_like_moaz",
-   "said [< a h r a $], he says [< a h r u $] (distance 1.0)"
-  ]
- ],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -18,15 +11,16 @@
  "hes": [],
  "unref": [
   "جَرْح",
-  "وِنِفْسِي"
+  "وِنِفْسِي",
+  "أَهْرُش"
  ],
  "heard": {
   "W": "عندي جرح ونفسي أهرش",
   "E": "عندي جرح ونفسي اهرش",
   "C": "عندي جرح ونفسي أهرش"
  },
- "phones": "E a n d i g a r H w i n a f s i < a h r a $",
- "ipa": "a n d iː ɡ ɔ r x w ø n ɪ f s iː ɔ h r ɔ ʃ",
+ "phones": "E a n d i g a r w a n a f s i < a h r u $",
+ "ipa": "a n d i ɡ ɔ r h w y n ɪ f s iː a h r ʊ ʃ",
  "words": [
   [
    "عندي",
@@ -36,11 +30,11 @@
   [
    "جرح",
    0.3,
-   0.6
+   0.62
   ],
   [
    "ونِفْسي",
-   0.6,
+   0.62,
    1.12
   ],
   [
@@ -49,13 +43,17 @@
    1.5
   ]
  ],
- "say": "عَنْدِي جرح، وِنِفْسِي أَهْرَش!",
- "i": 0,
+ "say": "عَنْدِي جرح، وِنِفْسِي أَهْرُش!",
  "text": "عندي جرح… ونِفْسي أهرش!",
- "takes": 1,
- "sec": 69,
- "all_scores": [
-  1
- ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-B16_L00_line/L00.c4.wav",
+   "say": "عَنْدِي جرح، وِنِفْسِي أَهْرُش!",
+   "pace": 0.03
+  }
+ ]
 }
