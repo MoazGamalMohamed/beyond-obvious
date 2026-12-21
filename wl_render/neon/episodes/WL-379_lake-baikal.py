@@ -106,7 +106,7 @@ def sc_depth(c, t):
     # depth arrow
     if k > 0.05:
         stroke(c, line((700, sy), (700, by - 8)), GOLD, 4, 1.0, 0.8)
-        text(c, "%s m" % format(int(round(1642 * k)), ","), 850, min(by - 40, 1300), 60, GOLD, 1.0)
+        text(c, "%s m" % format(int(round(1642 * k)), ","), 820, min(by - 40, 1300), 60, GOLD, 1.0)
     # two 828 m towers stacked, at the same scale
     if t >= T_DEEPEST - 0.6:
         a = seg(t, T_DEEPEST - 0.6, T_DEEPEST - 0.1)
@@ -198,7 +198,7 @@ def sc_refill(c, t):
         p = skia.Path(); p.moveTo(x0, y0); p.quadTo((x0 + W / 2) / 2 + 40 * math.sin(i), (y0 + 900) / 2, W / 2 + (i - 4) * 60, 920)
         stroke(c, p, LAKEL, 3, seg(t, T_RIVER - 0.2, T_RIVER + 0.2) * 0.8, 0.6, dash=[14, 10], phase=-t * 80)
     months = 8 * k
-    text(c, "%d MONTHS" % int(months + 0.001) if months >= 1 else "0 MONTHS", W / 2, 1660, 90, GOLD, seg(t, T_RIVER, T_RIVER + 0.3))
+    text(c, ("1 MONTH" if int(months + 0.001) == 1 else "%d MONTHS" % int(months + 0.001)), W / 2, 1660, 90, GOLD, seg(t, T_RIVER, T_RIVER + 0.3))
     text(c, "ALL OF EARTH'S RIVERS", W / 2, 1760, 44, LAKEL, seg(t, T_RIVER, T_RIVER + 0.3), wt_="ExtraBold")
     cap(c, "8 MONTHS TO REFILL", t, S[5], S[6] - 0.02, 330, 90, WHITE)
 
