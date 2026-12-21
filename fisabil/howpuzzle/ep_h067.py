@@ -362,7 +362,7 @@ def overlays(T):
     add(type="text", t0=T.l0(6), t1=T.l1(6) + 0.1, text="فكيف حلوا المشكلة؟", x=0.5, y=0.12, size=105, fill=Y_)
     add(type="emoji", t0=T.w(6, 1), t1=T.l1(6) + 0.1, code="2753", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="جاءت الفكرة", anchor="bulb", dy=-40, size=110, bg=Y_)
-    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="سطح كرة واحدة", x=0.5, y=0.13, size=105, bg=W_)
+    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="سطح الكرة الواحدة", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.l0(9), t1=T.l1(9) + 0.1, text="انحناء الكرة", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="في كل مكان", x=0.5, y=0.22, size=110, bg=G_)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="بالقوالب نفسها", anchor="mould", dy=-40, size=105,
