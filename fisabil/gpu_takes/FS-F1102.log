@@ -1,0 +1,103 @@
+CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/313 [00:00<00:05, 59.96it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 355.66it/s]Loading weights:  40%|███▉      | 125/313 [00:00<00:00, 471.84it/s]Loading weights:  58%|█████▊    | 183/313 [00:00<00:00, 506.45it/s]Loading weights:  76%|███████▋  | 239/313 [00:00<00:00, 518.42it/s]Loading weights:  96%|█████████▌| 301/313 [00:00<00:00, 552.09it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 497.00it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 607.43it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 808.03it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 979.49it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 677.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 194/527 [00:00<00:00, 1679.00it/s]Loading weights:  69%|██████▊   | 362/527 [00:00<00:00, 1212.49it/s]Loading weights:  93%|█████████▎| 490/527 [00:00<00:00, 1070.82it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1139.22it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 662.62it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:09, 32.68it/s]Loading weights:  17%|█▋        | 52/313 [00:00<00:00, 272.62it/s]Loading weights:  33%|███▎      | 102/313 [00:00<00:00, 370.67it/s]Loading weights:  48%|████▊     | 150/313 [00:00<00:00, 411.92it/s]Loading weights:  64%|██████▎   | 199/313 [00:00<00:00, 433.84it/s]Loading weights:  78%|███████▊  | 245/313 [00:00<00:00, 437.92it/s]Loading weights:  94%|█████████▎| 293/313 [00:00<00:00, 445.99it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 407.38it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 694.36it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1817.61it/s]Loading weights:  72%|███████▏  | 378/527 [00:00<00:00, 1445.86it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1399.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1443.95it/s]
+Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 111/421 [00:00<00:00, 1104.61it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 2649.68it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.bias   | UNEXPECTED |  | 
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 758.88it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 161/423 [00:00<00:00, 1579.41it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 2568.17it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  96%|█████████▌| 406/424 [00:00<00:00, 4058.31it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4146.42it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 702.37it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9086.33it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 10386.77it/s]
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   construct t missing: ساعة s a E a d
+   time: synth 11 s, trim 28 s, checks 60 s
+[4] take 9: score=5 ear=['ساعة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 9 s, trim 27 s, checks 55 s
+[4] take 9: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   construct t missing: ساعة s a E
+   time: synth 9 s, trim 24 s, checks 56 s
+[4] take 9: score=9 ear=['ساعة'] sound=[] pauses=[('ضل', 0.33)] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ل not confir']
+   construct t missing: ساعة s aa E i d
+   construct t missing: حتة H i tt a d
+   time: synth 9 s, trim 25 s, checks 57 s
+[4] take 9: score=8 ear=['ساعة', 'حتة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   construct t missing: ساعة s aa E a d
+   time: synth 9 s, trim 25 s, checks 58 s
+[4] take 9: score=7 ear=['ساعة'] sound=[] pauses=[('ضل', 0.38)] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   construct t missing: ساعة s aa E a d
+   time: synth 9 s, trim 25 s, checks 53 s
+[4] take 9: score=5 ear=['ساعة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   construct t missing: ساعة s a E a
+   time: synth 9 s, trim 25 s, checks 55 s
+[4] take 9: score=6 ear=['ساعة'] sound=[('فَالمَصْرِيِّين', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   construct t missing: ساعة s aa E a d
+   time: synth 9 s, trim 25 s, checks 57 s
+[4] take 9: score=8 ear=['ساعة'] sound=[('حِتِّت', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   construct t missing: ساعة s a E a d
+   construct t missing: حتة H a tt a d
+   time: synth 9 s, trim 26 s, checks 58 s
+[4] take 9: score=14 ear=['ساعة', 'حتة'] sound=[('فَالمَصْرِيِّين', 'vowel_rare')] pauses=[('ضل', 0.3)] voice=OK heavy=['فَالمَصْرِيِّين'] same=[] hes=['shadda on ي not confir']
+   construct t missing: ساعة s aa E a d
+   time: synth 9 s, trim 26 s, checks 57 s
+[4] take 9: score=8 ear=['ساعة'] sound=[] pauses=[] voice=OK heavy=['فَالمَصْرِيِّين'] same=[] hes=['shadda on ي not confir']
+   => line 4: score=2 takes=10 914s unref=['فَالمَصْرِيِّين', 'عَمَلُوا', 'سَاعِت', 'ضِلّ', 'حِتِّت', 'خَشَب', 'حَجَر', 'عَلِيهَا', 'عَلَامَات']
+   time: synth 5 s, trim 25 s, checks 52 s
+[7] take 2: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 7: score=0 takes=1 82s unref=['بَرْضُه']
+   time: synth 9 s, trim 28 s, checks 57 s
+[12] take 10: score=6 ear=[] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 9 s, trim 25 s, checks 58 s
+[12] take 10: score=5 ear=[] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[('متأكد', 0.32)] voice=OK heavy=[] same=[] hes=['rushed: 26 phones/s vs']
+closed silences inside words: [('اتنين', 60)]
+   word rule: وستة shadda on ت not heard w i s i dd a
+   time: synth 9 s, trim 26 s, checks 58 s
+[12] take 10: score=4 ear=['وستة'] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 9 s, trim 26 s, checks 58 s
+[12] take 10: score=4 ear=['وسته'] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 9 s, trim 26 s, checks 53 s
+[12] take 10: score=3 ear=[] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 23 phones/s vs']
+   word rule: وستة shadda on ت not heard s i dd a
+   time: synth 9 s, trim 25 s, checks 57 s
+[12] take 10: score=8 ear=['وستة'] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[('متأكد', 0.34)] voice=OK heavy=[] same=[] hes=['rushed: 27 phones/s vs']
+   time: synth 9 s, trim 25 s, checks 57 s
+[12] take 10: score=5 ear=[] sound=[('مَفِيش', 'not_like_moaz')] pauses=[('متأكد', 0.29)] voice=OK heavy=[] same=[] hes=['rushed: 28 phones/s vs']
+   final ة long: وتلاتة w i ^ a l aa ^ aa
+   word rule: وستة shadda on ت not heard s i d
+   time: synth 9 s, trim 26 s, checks 59 s
+[12] take 10: score=7 ear=['وتلاتة', 'وستة'] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+closed silences inside words: [('الاتناشر', 52), ('اتنين', 69)]
+   time: synth 9 s, trim 26 s, checks 58 s
+[12] take 10: score=5 ear=[] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[('متأكد', 0.3)] voice=OK heavy=[] same=[] hes=['rushed: 24 phones/s vs']
+   word rule: وستة shadda on ت not heard w a s i d
+   time: synth 9 s, trim 25 s, checks 56 s
+[12] take 10: score=4 ear=['وستة'] sound=[('الاِتْنَاشَر', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 12: score=3 takes=10 921s unref=['مِتْأَكِّد', 'بَس', 'الاِتْنَاشَر', 'بِتِتْقِسِم', 'وِتَلَاتَة', 'وِأَرْبَعَة', 'وِسِتَّة']
+VOICEDONE

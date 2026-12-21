@@ -8,222 +8,59 @@ CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
 /usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
   return self._float_to_str(self.smallest_subnormal)
 VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:08, 37.33it/s]Loading weights:  19%|█▊        | 58/313 [00:00<00:00, 321.78it/s]Loading weights:  37%|███▋      | 116/313 [00:00<00:00, 435.46it/s]Loading weights:  55%|█████▍    | 172/313 [00:00<00:00, 477.76it/s]Loading weights:  72%|███████▏  | 226/313 [00:00<00:00, 491.93it/s]Loading weights:  90%|████████▉ | 281/313 [00:00<00:00, 510.40it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 463.09it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 19.37it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 19.33it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  57%|█████▋    | 12/21 [00:00<00:00, 111.29it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 143.71it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 19.16it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 19.11it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 18.73it/s]Fetching 7 files: 100%|██████████| 7/7 [00:08<00:00,  1.24s/it]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1744.50it/s]Loading weights:  70%|███████   | 371/527 [00:00<00:00, 1340.82it/s]Loading weights:  97%|█████████▋| 510/527 [00:00<00:00, 1291.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1332.10it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1266.01it/s]
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 3/313 [00:00<00:16, 19.24it/s]Loading weights:  17%|█▋        | 52/313 [00:00<00:01, 242.91it/s]Loading weights:  34%|███▍      | 107/313 [00:00<00:00, 362.73it/s]Loading weights:  50%|█████     | 157/313 [00:00<00:00, 410.32it/s]Loading weights:  66%|██████▌   | 206/313 [00:00<00:00, 436.10it/s]Loading weights:  83%|████████▎ | 260/313 [00:00<00:00, 466.85it/s]Loading weights:  99%|█████████▉| 311/313 [00:00<00:00, 480.41it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 408.48it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1126.33it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 194/527 [00:00<00:00, 1783.18it/s]Loading weights:  71%|███████   | 373/527 [00:00<00:00, 1395.16it/s]Loading weights:  98%|█████████▊| 517/527 [00:00<00:00, 1306.53it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1364.36it/s]
-Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 232/421 [00:00<00:00, 2319.54it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 2406.72it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:11, 27.40it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 305.22it/s]Loading weights:  41%|████      | 128/313 [00:00<00:00, 444.50it/s]Loading weights:  62%|██████▏   | 194/313 [00:00<00:00, 520.19it/s]Loading weights:  82%|████████▏ | 256/313 [00:00<00:00, 553.18it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 486.12it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1027.15it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 723.08it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 756.98it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1083.48it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 194/527 [00:00<00:00, 1834.36it/s]Loading weights:  72%|███████▏  | 378/527 [00:00<00:00, 1339.95it/s]Loading weights:  99%|█████████▊| 520/527 [00:00<00:00, 1258.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1323.03it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 918.17it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:10, 29.40it/s]Loading weights:  18%|█▊        | 55/313 [00:00<00:00, 274.01it/s]Loading weights:  31%|███▏      | 98/313 [00:00<00:00, 337.00it/s]Loading weights:  48%|████▊     | 149/313 [00:00<00:00, 386.11it/s]Loading weights:  65%|██████▌   | 205/313 [00:00<00:00, 436.86it/s]Loading weights:  81%|████████  | 254/313 [00:00<00:00, 453.14it/s]Loading weights:  97%|█████████▋| 305/313 [00:00<00:00, 466.06it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 406.96it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 598.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 204/527 [00:00<00:00, 2025.79it/s]Loading weights:  77%|███████▋  | 407/527 [00:00<00:00, 1378.21it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1358.39it/s]
+Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  41%|████      | 173/421 [00:00<00:00, 1729.53it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 3143.29it/s]
 [transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
 Key            | Status     |  | 
 ---------------+------------+--+-
-lm_head.bias   | UNEXPECTED |  | 
 lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 68.38it/s]Fetching 8 files: 100%|██████████| 8/8 [00:07<00:00,  1.04it/s]
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  51%|█████     | 215/423 [00:00<00:00, 2148.89it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 2453.16it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 226/424 [00:00<00:00, 2229.78it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2446.58it/s]
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:07<00:00,  1.32s/it]Fetching 6 files: 100%|██████████| 6/6 [00:07<00:00,  1.32s/it]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 12029.04it/s]
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 9213.45it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 737.70it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 233/423 [00:00<00:00, 2321.25it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 2375.54it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 245/424 [00:00<00:00, 2440.96it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2488.79it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 877.13it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11570.04it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 8485.39it/s]
 /usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   key_padding_mask = _canonical_mask(
-   time: synth 12 s, trim 39 s, checks 68 s
-[0] take 6: score=4 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'rushed: 33 phones/s vs']
-   time: synth 6 s, trim 24 s, checks 47 s
-[0] take 6: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 0: score=0 takes=2 195s unref=['حَصَلِت', 'هَحِسّ']
-   time: synth 8 s, trim 24 s, checks 51 s
-[1] take 5: score=4 ear=['نص'] sound=[('وِدْنِك', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 24 s, checks 52 s
-[1] take 5: score=1 ear=[] sound=[('بِتِسْمَع', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 1: score=1 takes=2 166s unref=['صَاحْيَة', 'وِإِنْتِي']
-   time: synth 10 s, trim 25 s, checks 55 s
-[2] take 10: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 2: score=0 takes=1 89s unref=['نَادَى', 'اِسْمِك', 'بِيْرُدّ', 'كِلْمَة']
-   time: synth 6 s, trim 24 s, checks 50 s
-[3] take 4: score=1 ear=[] sound=[('بِاسْمِي', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 3: score=1 takes=1 80s unref=['مَامَا', 'بِتْصَحِّينِي', 'بِاسْمِي']
-   time: synth 8 s, trim 23 s, checks 52 s
-[4] take 5: score=4 ear=['بس (vowel/h after s: b a s a)'] sound=[('مَنَاخِيرِك', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 24 s, checks 52 s
-[4] take 5: score=5 ear=['بس (vowel/h after s: b a ss a)'] sound=[('مَنَاخِيرِك', 'not_like_moaz'), ('أَكْتَر', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 24 s, checks 51 s
-[4] take 5: score=4 ear=['بس (vowel/h after s: b a s ss a)'] sound=[('مَنَاخِيرِك', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 4: score=4 takes=3 249s unref=['بَس', 'مِنَّك']
-   time: synth 10 s, trim 25 s, checks 54 s
-[5] take 9: score=14 ear=['علماء'] sound=[('قَوِيَّة', 'qaf_hard'), ('قَوِيَّة', 'qaf_hard')] pauses=[] voice=OK heavy=['حَطُّوا'] same=[] hes=['rushed: 25 phones/s vs']
-   time: synth 10 s, trim 25 s, checks 55 s
-[5] take 9: score=13 ear=['علماء'] sound=[('عُلَمَا', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 22 phones/s vs', 'rushed: 28 phones/s vs']
-   time: synth 9 s, trim 25 s, checks 54 s
-[5] take 9: score=8 ear=['علماء', 'حطوا'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
-   => line 5: score=8 takes=3 267s unref=['سَنَت', 'وِأَرْبَعَة', 'عُلَمَا', 'حَطُّوا', 'رِيحَة', 'قَوِيَّة', 'نَايْمِين']
-   time: synth 8 s, trim 23 s, checks 49 s
-[6] take 5: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 19 phones/s vs']
-   time: synth 8 s, trim 24 s, checks 49 s
-[6] take 5: score=3 ear=[] sound=[('العَمِيق', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 24 s, checks 49 s
-[6] take 5: score=5 ear=[] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
-   => line 6: score=2 takes=3 242s unref=['وَلَا', 'صِحِي', 'العَمِيق']
-   time: synth 8 s, trim 21 s, checks 47 s
-[7] take 5: score=3 ear=['صحيوا'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 23 s, checks 48 s
-[7] take 5: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 7: score=0 takes=2 155s unref=['شَغَّلُوا', 'صِحْيُوا']
    construct t missing: ريحة r ii H i
-   time: synth 6 s, trim 23 s, checks 48 s
-[8] take 6: score=8 ear=['دخان', 'ريحة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 80 phones/s vs']
-   time: synth 6 s, trim 23 s, checks 48 s
-[8] take 6: score=1 ear=[] sound=[('رِيحِت', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 8: score=1 takes=2 154s unref=['دُخَّان', 'هَصْحَى']
-closed silences inside words: [('بيطلع', 40)]
-   time: synth 10 s, trim 25 s, checks 55 s
-[9] take 10: score=1 ear=[] sound=[('بِيِطْلَع', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 9: score=1 takes=1 89s unref=['مَتِصْحِيش', 'جِهَاز', 'إِنْذَار', 'الحَرِيق', 'بِيْصَفَّر', 'رِيحَة']
-   time: synth 8 s, trim 25 s, checks 50 s
-[10] take 9: score=4 ear=[] sound=[] pauses=[('أغرب', 0.35)] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
-   time: synth 8 s, trim 24 s, checks 52 s
-[10] take 9: score=0 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 10: score=0 takes=2 167s unref=['أَغْرَب', 'تِنَامِي', 'جِدِيد', 'لِيلَة']
-   time: synth 9 s, trim 24 s, checks 50 s
-[11] take 9: score=8 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 21 phones/s vs', 'rushed: 27 phones/s vs', 'rushed: 25 phones/s vs', 'rushed: 120 phones/s v']
-   time: synth 9 s, trim 25 s, checks 52 s
-[11] take 9: score=4 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 21 phones/s vs', 'rushed: 19 phones/s vs']
-   time: synth 10 s, trim 24 s, checks 48 s
-[11] take 9: score=7 ear=[] sound=[] pauses=[] voice=OK heavy=['صَاحِي'] same=[] hes=['rushed: 23 phones/s vs', 'rushed: 25 phones/s vs']
-   => line 11: score=4 takes=3 252s unref=['بِيِفْضَل', 'التَّانِي', 'كَإِنُّه', 'حَارِس']
-   time: synth 6 s, trim 23 s, checks 49 s
-[12] take 7: score=8 ear=['عند'] sound=[('أَنَام', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 42 phones/s vs', 'rushed: 80 phones/s vs']
-   time: synth 6 s, trim 24 s, checks 48 s
-[12] take 7: score=4 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs', 'rushed: 80 phones/s vs']
-   time: synth 6 s, trim 23 s, checks 49 s
-[12] take 7: score=5 ear=['تيته'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
-   => line 12: score=4 takes=3 234s unref=['مَبَعْرَفْش', 'تِيتَة']
-/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
-  key_padding_mask = _canonical_mask(
-   time: synth 8 s, trim 24 s, checks 50 s
-[13] take 7: score=4 ear=['بنص'] sound=[('بِتْنَام', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 24 s, checks 50 s
-[13] take 7: score=1 ear=[] sound=[('بِتْنَام', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 13: score=1 takes=2 164s unref=['الطُّيُور', 'بِنُصّ', 'مُخّ', 'وِعِين', 'مَفْتُوحَة']
-VOICEDONE
-CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
-  setattr(self, word, getattr(machar, word).flat[0])
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
-  return self._float_to_str(self.smallest_subnormal)
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
-  setattr(self, word, getattr(machar, word).flat[0])
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
-  return self._float_to_str(self.smallest_subnormal)
-VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:31,  9.80it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 364.62it/s]Loading weights:  41%|████      | 128/313 [00:00<00:00, 493.65it/s]Loading weights:  62%|██████▏   | 193/313 [00:00<00:00, 546.68it/s]Loading weights:  81%|████████  | 254/313 [00:00<00:00, 559.04it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 523.65it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 756.18it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 914.60it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 789.40it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 762.32it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 193/527 [00:00<00:00, 1820.85it/s]Loading weights:  71%|███████▏  | 376/527 [00:00<00:00, 1562.79it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1525.76it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 728.86it/s]
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:11, 26.30it/s]Loading weights:  21%|██        | 66/313 [00:00<00:00, 313.24it/s]Loading weights:  41%|████      | 128/313 [00:00<00:00, 428.95it/s]Loading weights:  56%|█████▌    | 176/313 [00:00<00:00, 419.53it/s]Loading weights:  72%|███████▏  | 224/313 [00:00<00:00, 424.56it/s]Loading weights:  86%|████████▌ | 269/313 [00:00<00:00, 421.87it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 396.08it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 795.47it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 197/527 [00:00<00:00, 1893.90it/s]Loading weights:  73%|███████▎  | 387/527 [00:00<00:00, 1344.76it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1306.42it/s]
-Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  31%|███       | 130/421 [00:00<00:00, 1286.89it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 2988.36it/s]
-[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
-Key            | Status     |  | 
----------------+------------+--+-
-lm_head.weight | UNEXPECTED |  | 
-lm_head.bias   | UNEXPECTED |  | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 828.03it/s]
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5264.99it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 140/424 [00:00<00:00, 1386.51it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2301.65it/s]
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 674.29it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 14573.34it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 10670.08it/s]
-/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
-  key_padding_mask = _canonical_mask(
-   time: synth 13 s, trim 28 s, checks 56 s
-[5] take 9: score=10 ear=[] sound=[('قَوِيَّة', 'qaf_hard'), ('قَوِيَّة', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 28 phones/s vs']
-   time: synth 9 s, trim 26 s, checks 54 s
-[5] take 9: score=7 ear=[] sound=[] pauses=[] voice=OK heavy=['حَطُّوا'] same=[] hes=['rushed: 24 phones/s vs', 'rushed: 26 phones/s vs']
-   time: synth 10 s, trim 26 s, checks 54 s
-[5] take 9: score=7 ear=['علماء'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 28 phones/s vs']
-   time: synth 9 s, trim 25 s, checks 54 s
-[5] take 9: score=8 ear=['علماء'] sound=[('عُلَمَا', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 24 phones/s vs', 'rushed: 27 phones/s vs']
-   time: synth 10 s, trim 25 s, checks 52 s
-[5] take 9: score=7 ear=['حطوا'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 24 phones/s vs', 'rushed: 26 phones/s vs']
-   time: synth 10 s, trim 24 s, checks 52 s
-[5] take 9: score=4 ear=[] sound=[] pauses=[('علماء', 0.38)] voice=OK heavy=[] same=[] hes=['rushed: 23 phones/s vs']
-   => line 5: score=4 takes=6 536s unref=['سَنَت', 'وِأَرْبَعَة', 'عُلَمَا', 'حَطُّوا', 'رِيحَة', 'قَوِيَّة', 'نَايْمِين']
-VOICEDONE
-CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
-  setattr(self, word, getattr(machar, word).flat[0])
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
-  return self._float_to_str(self.smallest_subnormal)
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
-  setattr(self, word, getattr(machar, word).flat[0])
-/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
-  return self._float_to_str(self.smallest_subnormal)
-VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:33,  9.29it/s]Loading weights:  19%|█▉        | 61/313 [00:00<00:00, 345.40it/s]Loading weights:  40%|███▉      | 125/313 [00:00<00:00, 475.86it/s]Loading weights:  59%|█████▉    | 184/313 [00:00<00:00, 518.13it/s]Loading weights:  79%|███████▉  | 248/313 [00:00<00:00, 561.51it/s]Loading weights:  98%|█████████▊| 307/313 [00:00<00:00, 570.91it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 507.51it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1091.29it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1212.61it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1170.69it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1052.60it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1643.57it/s]Loading weights:  69%|██████▊   | 361/527 [00:00<00:00, 1402.64it/s]Loading weights:  95%|█████████▌| 503/527 [00:00<00:00, 1381.07it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1401.67it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1026.54it/s]
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 2/313 [00:00<00:19, 15.78it/s]Loading weights:  21%|██        | 66/313 [00:00<00:00, 341.03it/s]Loading weights:  40%|████      | 126/313 [00:00<00:00, 447.27it/s]Loading weights:  59%|█████▉    | 184/313 [00:00<00:00, 496.64it/s]Loading weights:  79%|███████▉  | 248/313 [00:00<00:00, 541.25it/s]Loading weights:  97%|█████████▋| 304/313 [00:00<00:00, 539.98it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 483.47it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1031.12it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1676.03it/s]Loading weights:  69%|██████▉   | 364/527 [00:00<00:00, 1447.43it/s]Loading weights:  97%|█████████▋| 510/527 [00:00<00:00, 1397.68it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1425.27it/s]
-Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 246/421 [00:00<00:00, 2459.73it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 2424.31it/s]
-[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
-Key            | Status     |  | 
----------------+------------+--+-
-lm_head.bias   | UNEXPECTED |  | 
-lm_head.weight | UNEXPECTED |  | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 804.70it/s]
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  30%|███       | 128/423 [00:00<00:00, 1261.12it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 2578.57it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4971.40it/s]
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 643.99it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13052.17it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 13318.27it/s]
-/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
-  key_padding_mask = _canonical_mask(
-   time: synth 11 s, trim 27 s, checks 53 s
-[4] take 5: score=4 ear=['بس (vowel/h after s: b a s ss i)'] sound=[('أَكْتَر', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 24 s, checks 49 s
-[4] take 5: score=3 ear=['بس (vowel/h after s: b a ss i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 24 s, checks 47 s
-[4] take 5: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs']
-   time: synth 8 s, trim 23 s, checks 48 s
-[4] take 5: score=3 ear=['بس (vowel/h after s: b a ss a)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   final ة long: نايمة n a y m aa
-   time: synth 8 s, trim 23 s, checks 48 s
-[4] take 5: score=7 ear=['بس (vowel/h after s: b a ss a)', 'نايمة'] sound=[('أَكْتَر', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 23 s, checks 49 s
-[4] take 5: score=3 ear=['بس (vowel/h after s: b a s ss i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   time: synth 8 s, trim 23 s, checks 48 s
-[4] take 5: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 24 phones/s vs']
-   time: synth 8 s, trim 23 s, checks 48 s
-[4] take 5: score=1 ear=[] sound=[('بَس', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 4: score=1 takes=8 645s unref=['بَس', 'مِنَّك']
+   time: synth 9 s, trim 25 s, checks 50 s
+[8] take 6: score=12 ear=['ريحه', 'ريحة'] sound=[('دُخَّان', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 23 s, checks 47 s
+[8] take 6: score=2 ear=[] sound=[('رِيحِت', 'not_like_moaz'), ('دُخَّان', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   construct t missing: ريحة r ii H i
+   time: synth 7 s, trim 23 s, checks 44 s
+[8] take 6: score=6 ear=['ريحه', 'ريحة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 22 s, checks 45 s
+[8] take 6: score=9 ear=['ريحه', 'دخان'] sound=[('رِيحِت', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
+   construct t missing: ريحة r ii H i
+   time: synth 7 s, trim 22 s, checks 46 s
+[8] take 6: score=8 ear=['ريحه', 'ريحة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
+   time: synth 7 s, trim 23 s, checks 46 s
+[8] take 6: score=9 ear=['ريحه', 'دخان'] sound=[('رِيحِت', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
+   construct t missing: ريحة r ii H i
+   time: synth 7 s, trim 22 s, checks 47 s
+[8] take 6: score=8 ear=['دخان', 'ريحة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
+   time: synth 7 s, trim 22 s, checks 46 s
+[8] take 6: score=6 ear=['ريحه'] sound=[('رِيحِت', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
+   construct t missing: ريحة r ii H a
+   time: synth 7 s, trim 22 s, checks 46 s
+[8] take 6: score=8 ear=['دخان', 'ريحة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
+   time: synth 7 s, trim 21 s, checks 46 s
+[8] take 6: score=4 ear=[] sound=[('رِيحِت', 'not_like_moaz'), ('دُخَّان', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   => line 8: score=2 takes=10 759s unref=['دُخَّان', 'هَصْحَى']
 VOICEDONE
