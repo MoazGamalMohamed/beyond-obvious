@@ -142,14 +142,14 @@ def s_patch(c, t):
         for sd in (-1, 1):
             S.arrow(ctx, 540 + sd * 190, 1000 - sd * 69, 540 + sd * 350, 1000 - sd * 127, min(1, q), 34, (0.20, 0.55, 0.95))
         P.say(ctx, "medicine patch", 540, 560, c.on("patch", "medicine"), 84, (0.75, 0.90, 1)); P.say(ctx, "through the skin, into the blood", 540, 1430, c.on("patch", "same"), 56, WHITE)
-P8 = Actor("pip", [(None, dict(x=280, y=1540, s=1.4, mood="deadpan", pose="point_r", look=(0.7, -0.4)))])
+P8 = Actor("pip", [(None, dict(x=280, y=1540, s=1.2, mood="deadpan", pose="point_r", look=(0.7, -0.4)))])
 def s_warn(c, t):
     Z.solid(c, (0.96, 0.44, 0.22), (0.62, 0.12, 0.16)); k = c.on("warn", "don't")
     with c.plane() as ctx:
         x, y = 600, 830; P.oval(ctx, x, y, 290 * min(1, max(.05, k)), 290 * min(1, max(.05, k)), WHITE, 16); garlic(ctx, x, y + 40, 2.0, 0.08 * math.sin(t * 5))
         if k > 0.3:
             ctx.new_path(); ctx.arc(x, y, 275, 0, TAU); ctx.set_source_rgb(0.92, 0.14, 0.18); ctx.set_line_width(44); ctx.stroke(); P.line(ctx, [(x - 190, y - 190), (x + 190, y + 190)], 44, (0.92, 0.14, 0.18))
-        P.shout(ctx, "DON'T TRY IT", 540, 350, k, 150, WHITE, -0.02); P.say(ctx, "raw garlic burns skin", 620, 1240, c.on("warn", "burn"), 76, YELLOW); P8.draw(c, t)
+        P.shout(ctx, "DON'T TRY IT", 540, 350, k, 150, WHITE, -0.02); P.say(ctx, "raw garlic burns skin", 600, 1195, c.on("warn", "burn"), 76, YELLOW); P8.draw(c, t)
 def s_loop(c, t):
     room(c)
     with c.plane() as ctx:
