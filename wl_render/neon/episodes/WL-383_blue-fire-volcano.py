@@ -201,9 +201,9 @@ def sc_river(c, t):
             if k > u:
                 m = skia.PathMeasure(p, False); pos, _ = m.getPosTan(m.getLength() * u)
                 flame(c, pos.x(), pos.y(), 46, t, 1.0, j)
-    text(c, "LIQUID SULFUR", W / 2, 1560, 66, SULF, seg(t, T_LIQ, T_LIQ + 0.3))
-    text(c, "STILL BURNING", W / 2, 1650, 52, BLU2, seg(t, T_DOWN, T_DOWN + 0.3))
-    cap(c, "A RIVER OF", t, T_LIQ - 0.1, S[5] - 0.08, 300, 96, WHITE)
+    text(c, "LIQUID SULFUR", W / 2, 1720, 66, SULF, seg(t, T_LIQ, T_LIQ + 0.3))
+    text(c, "STILL BURNING", W / 2, 1805, 52, BLU2, seg(t, T_DOWN, T_DOWN + 0.3))
+    cap(c, "A RIVER OF", t, S[4], S[5] - 0.08, 300, 96, WHITE)
     cap(c, "BLUE FIRE", t, T_RIVER - 0.05, S[5] - 0.08, 428, 120, BLU2)
 
 
@@ -216,8 +216,8 @@ def sc_day(c, t):
             flame(c, x, y, h, t, 0.06 + 0.94 * night, s)
     if night < 0.5:
         fill(c, circle(860, 520, 70), (255, 240, 170), 1 - 2 * night)
-    text(c, "DAY: BARELY VISIBLE", W / 2, 1640, 52, WHITE, seg(t, T_DAY, T_DAY + 0.3) * (1 - night), wt_="ExtraBold")
-    text(c, "NIGHT: ELECTRIC BLUE", W / 2, 1640, 58, BLU2, night)
+    text(c, "DAY: BARELY VISIBLE", W / 2, 1640, 52, WHITE, seg(t, T_DAY, T_DAY + 0.3) * (1 - seg(night, 0.0, 0.45)), wt_="ExtraBold")
+    text(c, "NIGHT: ELECTRIC BLUE", W / 2, 1640, 58, BLU2, seg(night, 0.55, 1.0))
     cap(c, "THE BLUE NEEDS THE DARK", t, S[5], S[6] - 0.02, 330, 76, WHITE)
 
 

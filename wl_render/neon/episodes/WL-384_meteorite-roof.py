@@ -195,6 +195,7 @@ def sc_bounce(c, t):
 def sc_pillow(c, t):
     stage(c, t, ground=False)
     y = 1300
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 470, W, H))
     with cam(c, 1.7, 420, y - 60, punch(t, T_PILLOW, 12), t):
         stroke(c, poly((120, y + 160), (120, y - 140), (160, y - 140), (160, y), (960, y), (960, y + 160), close=False), WHITE, 6, 1.0, 0.5)
         stroke(c, line((120, y), (960, y)), WHITE, 6, 1.0, 0.5)
@@ -211,6 +212,7 @@ def sc_pillow(c, t):
         sparks(c, 270, y - 70, t, T_PILLOW, 10, CYAN, 160)
         if t >= T_HEAD:
             dim_arrow(c, 316, 386, y - 170, "", GOLD, seg(t, T_HEAD, T_HEAD + 0.4), px=30, tick=12)
+    c.restore()
     if t >= T_HEAD: text(c, "CENTIMETERS FROM HER HEAD", W / 2, 1420, 50, GOLD, seg(t, T_HEAD, T_HEAD + 0.3), wt_="ExtraBold")
     text(c, "CANADA, 2021", W / 2, 1640, 52, CYAN, seg(t, T_CANADA - 0.2, T_CANADA + 0.1))
     cap(c, "ON HER PILLOW", t, S[3], S[4] - 0.08, 330, 104, WHITE)
@@ -251,7 +253,7 @@ def sc_odds(c, t):
             ang = rs.rand() * 2 * math.pi; rr = math.sqrt(rs.rand()) * r * 0.95
             px, py = cx + math.cos(ang) * rr, cy + math.sin(ang) * rr
             tt = S[5] + 0.1 + i * 0.06
-            if t >= tt and math.hypot(px - hx, py - hy) > 45: fill(c, circle(px, py, 7), FIRE, 0.9)
+            if t >= tt and math.hypot(px - hx, py - hy) > 45: fill(c, circle(px, py, 7 * min(1.0, 1.6 / z)), FIRE, 0.9)
         p = poly((hx - 6, hy + 4), (hx - 6, hy - 2), (hx, hy - 7), (hx + 6, hy - 2), (hx + 6, hy + 4))
         stroke(c, p, WHITE, 1.2, 1.0, 0.4)
     if t < T_TINY - 0.3:
