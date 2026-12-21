@@ -26,7 +26,7 @@ jobs:
   swap:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       # GitHub's account-wide job cap (~40) is shared with every brand's posting workflows:
