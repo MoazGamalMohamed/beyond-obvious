@@ -14,7 +14,7 @@ off (the Dec/Jan sets aired without it). First comment = a question/tease in the
     python3 iz_micro.py IZ002 out_micro/IZ-M01.mp4
     IZ_NUDGE="Next: why is Bruno spinning?" python3 iz_micro.py IZ002 out_micro/IZ-M01.mp4
 """
-import os, sys, json
+import os, sys, json, math
 import numpy as np
 import soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,9 +25,26 @@ ep_dir, out_mp4 = sys.argv[1], sys.argv[2]
 cfg = json.load(open(os.path.join(ep_dir, "config.json")))
 aligned = json.load(open(os.path.join(ep_dir, "aligned.json")))
 hooks = [l for l in aligned if l["section"] == "hook"]
-TA = hooks[0]["t0"] - 0.12                      # just before "It's a piece of cake"
-TM = hooks[1]["t0"]                             # the line that sings the meaning
-TB = hooks[2]["t0"] - 0.04                      # the chorus repeats here -> seamless loop
+WINDOW = os.environ.get("IZ_WINDOW", "hook")
+if WINDOW == "explain":
+    # Kid-rap episodes (Feb-Mar 2027, April 2027 ultras): the chorus only shouts the phrase, so the micro is
+    # Kiki's two-bar explain verse ("Nope, it means ..."). It starts on her first word and ends where the
+    # payoff starts, a whole number of bars, so the loop back to frame 0 is seamless.
+    ex = [l for l in aligned if l["section"] == "explain"]
+    nxt = aligned[aligned.index(ex[-1]) + 1]
+    TA = ex[0]["t0"] - 0.12
+    TB = nxt["t0"] - 0.04
+    _w = [w for l in ex for w in l["words"]]
+    _k = [i for i, w in enumerate(_w) if w[0].lower().startswith("mean")]
+    # the card lands on the first word of the meaning ("it means YOU'RE clumsy..."), else on the line that sings it
+    TM = _w[_k[0] + 1][1] if _k and _k[0] + 1 < len(_w) else ex[1]["t0"]
+    if os.environ.get("IZ_TB"):                 # loop end measured on the vocal stem (seconds after Kiki's first
+        TB = ex[0]["t0"] + float(os.environ["IZ_TB"])   # word): the aligned payoff start can be early or late
+    hooks = ex                                  # captions start at the window
+else:
+    TA = hooks[0]["t0"] - 0.12                  # just before "It's a piece of cake"
+    TM = hooks[1]["t0"]                         # the line that sings the meaning
+    TB = hooks[2]["t0"] - 0.04                  # the chorus repeats here -> seamless loop
 MEANING = cfg["meaning"]
 PHRASE = cfg["idiom"].upper()
 
@@ -78,7 +95,10 @@ def micro_hud(ctx, t, vignette=True):
     tt = t - TA
     _izc = sys.modules.get("iz_pack_common")
     if _izc is not None and hasattr(_izc, "draw_fixed"):
-        _izc.draw_fixed(ctx, t)
+        if WINDOW == "explain":                 # the episode's explain sign sits where the phrase + meaning
+            getattr(_izc, "_FIXED", {}).pop("sign", None)   # cards go; the "= meaning" card replaces it
+        else:
+            _izc.draw_fixed(ctx, t)
     # top: the phrase, fully on screen at frame 0 (no pop-in), with the question under it.
     # A phrase too wide for one pill (e.g. "BITE OFF MORE THAN YOU CAN CHEW") wraps onto two
     # balanced lines and pushes the question / meaning down (Feb 2027 fix: it was cut at both edges).
@@ -134,10 +154,56 @@ def follow_chip(ctx, t):
 
 W, H = E.W, E.H
 dur = E.setup_only(os.path.join(ep_dir, "master.wav"), os.path.join(ep_dir, "aligned.json"), cfg)
+if WINDOW == "explain":                         # start on the explain act's first frame: no flash of the gag scene
+    _a0 = E._TL.act_start("explain")
+    if _a0 is not None and TA < _a0:
+        TA = math.ceil(_a0 * E.NEWBAR["fps"]) / E.NEWBAR["fps"]
+    # the loop end (TB) is measured on the vocal stem and can fall after the aligned payoff start: keep the
+    # explain act (palette, props, camera, SFX) running to the end of the window, so the last frames never flash
+    # the payoff scene and no act-change whoosh or ding lands inside the loop
+    _sp = [tuple(x) for x in E._TL.spans]
+    for _i, (_a, _t0, _t1) in enumerate(_sp):
+        if _a == "explain" and _i + 1 < len(_sp) and _sp[_i + 1][1] < TB + 0.5:
+            _na, _n0, _n1 = _sp[_i + 1]
+            _sp[_i] = (_a, _t0, TB + 0.5)
+            _sp[_i + 1] = (_na, TB + 0.5, max(_n1, TB + 0.6))
+    E._TL.spans = _sp
+    E._TL.payoff0 = max(E._TL.payoff0, TB + 0.5)
+    # first explain shot: the wide frame, not "top" (top pushes Bruno + Kiki down under the caption bar);
+    # the cut to exp_k on Kiki's second line stays
+    E.FRAMES["top"] = E.FRAMES["wide"]
+    _sh = []
+    for _s in E.make_shots(E._TL.spans, E._TL.bpm):   # no stub shot (a cut) in the last 0.6 s of the loop
+        if _sh and _s[2] == _sh[-1][2] == "explain" and TB - 0.6 < _s[0] < TB + 0.5:
+            _sh[-1] = (_sh[-1][0], _s[1]) + tuple(_sh[-1][2:])
+        else:
+            _sh.append(tuple(_s))
+    E._TL.shots = _sh
+    # the engine holds a line 0.3 s past its end, so at frame 0 the gag line (Bruno) was still "active": his
+    # caption showed and his mouth moved to Kiki's voice. In the window only Kiki's two explain lines exist,
+    # and a new line takes over as soon as it starts.
+    def _active(t, _ex=ex):
+        cand = [ln for ln in _ex if ln["t0"] - 0.15 <= t < ln["t1"] + 0.3]
+        if cand:
+            return cand[-1]
+        return _ex[0] if t < _ex[0]["t0"] else None
+    E.active_line = _active
+    if _a0 is not None:
+        # frame 0 = the settled explain scene, the same picture the loop ends on: no palette glide from the
+        # gag act, no prop pop-in, no cut punch (each is a jump on every loop and a weak first frame)
+        _ap, _cam = E.act_params, E.camera
+        E.act_params = lambda t: _ap(max(t, _a0 - 0.1 + E.TRANS + 0.02))
+        E.camera = lambda t: _cam(max(t, _a0 + 0.25))
+        _izc0 = sys.modules.get("iz_pack_common")
+        if _izc0 is not None and hasattr(_izc0, "pop"):
+            _pop = _izc0.pop
+            _izc0.pop = lambda t, act="explain": 1.0 if act == "explain" else _pop(t, act)
 E.draw_hud = micro_hud
 _caps = E.draw_captions
 def micro_captions(ctx, t):                     # no leftover caption from the verse before the window
-    if t >= hooks[0]["t0"] - 0.03:
+    if WINDOW == "explain":                     # and none for the payoff line after it: the last sung line holds
+        _caps(ctx, min(max(t, hooks[0]["t0"] + 0.02), hooks[-1]["t1"] - 0.01))   # frame 0: Kiki's first line
+    elif t >= hooks[0]["t0"] - 0.03:
         _caps(ctx, t)
 E.draw_captions = micro_captions
 # audio: song + the engine's own SFX layer, cut to the window with tiny fades

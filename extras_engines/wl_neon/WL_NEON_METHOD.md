@@ -106,3 +106,16 @@ After every short, write one line here: what was new, and what the numbers said 
   so put scene labels under the picture; on 5.5-6.5 s clips the kit's loudness loop landed 1-1.5 LU low (-15.3), so
   check `lufs` in each .audioqa.json and relevel with `ultras/relevel.sh` (gain + limiter on the audio only, video
   copied, then re-run the gate). To try next: per-word caption highlight, a second character for scale gags.
+- April ultras WL-E39..E47 (Dec 21, `ultras/wlu_19..27.py`): new picture kinds: a ruler counted in body lengths
+  (a flea jumps 100 of its own lengths, 1 tick = 1 flea), a drag race (supercar 2.5 s against a chameleon tongue
+  0.01 s), a magnifier on a real object (the 7 mm chip a paint fleck made in a space-station window), a gauge that
+  drains before the clock (a naked mole-rat 18 minutes with no oxygen) and a particle shower through Watt's hand
+  (muons, 1 or 2 a second). New in the kit: `FOLLOW_REASON` per episode (the follow pill can carry a reason or an
+  open loop) and `SPEED` per episode, with `GAP` per line. Lessons: hold narration to 160-175 wpm by setting
+  SPEED + GAP per episode and counting words by hand (a "97" is one spoken number of two words, "0" is one word;
+  the automatic counter gets both wrong); Kokoro speed changes pace only weakly, so trim words before slowing the
+  voice; any label inside a zooming camera gets cut at the edge, so draw labels that must stay readable in screen
+  space after the camera; keep gauge needles 135 px short of the dial radius so they never cover the numbers, and
+  put dial labels outside the arc; clip anything seen through a window to the window shape. Every April file was
+  checked on 1.5 s frame sheets at full size and frame 0 as the cover; all 9 pass the gate at -14.0 LUFS.
+  To try next: per-word caption highlight, a second character for scale gags.

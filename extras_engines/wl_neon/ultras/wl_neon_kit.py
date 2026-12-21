@@ -256,7 +256,8 @@ def follow(c, t, t0):
     fill(c, p, CYAN, 0.22 * a); stroke(c, p, CYAN, 7, a, 1.1)
     text(c, "FOLLOW", W / 2, 300, 96, WHITE, a * seg(t, t0 + 0.1, t0 + 0.3), 0.8 + 0.2 * k)
     ring(c, W / 2, 300, t, t0 + 0.3, 330, CYAN, 0.6)
-    text(c, "A NEW WHAT IF EVERY DAY", W / 2, 440, 58, GOLD, a * seg(t, t0 + 0.45, t0 + 0.7), wt_="ExtraBold")
+    text(c, getattr(EP, "FOLLOW_REASON", "A NEW WHAT IF EVERY DAY"), W / 2, 440, 58, GOLD, a * seg(t, t0 + 0.45, t0 + 0.7),
+         wt_="ExtraBold")
 
 
 # ------------------------------------------------------------------ frame
@@ -297,7 +298,7 @@ def voice():
     k = Kokoro(KOKORO + "kokoro-v1.0.onnx", KOKORO + "voices-v1.0.bin")
     t = 0.30; sr = 24000; out = [np.zeros(int(t * sr), np.float32)]; meta = []
     for i, s in enumerate(EP.LINES):
-        a, sr = k.create(s, voice=VOICE, speed=SPEED, lang="en-us")
+        a, sr = k.create(s, voice=VOICE, speed=getattr(EP, "SPEED", SPEED), lang="en-us")   # April 2027: per-episode pace
         a = np.asarray(a, np.float32)
         nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - int(0.02 * sr)): nz[-1] + int(0.06 * sr)]
         meta.append(dict(i=i, text=s, start=round(t, 3), end=round(t + len(a) / sr, 3)))
