@@ -208,6 +208,48 @@ def check(tok, tg, per, pause=False):
         q = [x for x in per if x not in VOW]
         if not any(x in ("t", "T", "tt", "TT", "^") for x in q[-2:]):      # ^ = θ, the listener's t/θ class
             out.append(f"{b}: final ت before the pause not heard ({' '.join(per)})")
+    out += moaz_vowels(b, per)
+    return out
+
+
+# moaz Dec 21 (B16 «للجلد» came back «lil-jald» after he asked for kasra on ج; the gate passed it because no rule
+# looked at vowel QUALITY): every vowel moaz named on a word is checked on the heard phones. Key = bare word,
+# value = list of (consonant letter, vowel class a/i/u/0) where 0 = sukun (no vowel may follow).
+MV_PH = {"ب": ("b",), "ت": ("t", "T"), "ج": ("g", "j"), "ح": ("H",), "خ": ("x",), "د": ("d", "D"), "ر": ("r", "R"),
+         "ز": ("z", "Z"), "س": ("s", "S"), "ش": ("$",), "ص": ("S", "s"), "ط": ("T", "t"), "ع": ("E",), "ف": ("f",),
+         "ق": ("q", "<"), "ك": ("k",), "ل": ("l", "L"), "م": ("m", "M"), "ن": ("n",), "ه": ("h",), "ء": ("<",), "أ": ("<",)}
+MOAZ_VOWELS = {}
+for _w, _rules in {
+        "أهرش": [("ر", "u")], "وأهرش": [("ر", "u")], "اهرش": [("ر", "u")],
+        "للجلد": [("ج", "i")], "الجلد": [("ج", "i")], "بالجلد": [("ج", "i")], "جلد": [("ج", "i")],
+        "هتعدي": [("ت", "0")],
+        "كور": [("ك", "u")], "مسلة": [("م", "i")], "طرة": [("ط", "u")], "بيرش": [("ر", "u")],
+        "فرق": [("ر", "0")], "متر": [("ت", "0")], "امسك": [("س", "i"), ("ك", "0")]}.items():
+    MOAZ_VOWELS[_w] = _rules
+
+
+def _base(x):
+    return x[:1] if len(x) == 2 and x[0] == x[1] else x
+
+
+def moaz_vowels(b, per):
+    rules = MOAZ_VOWELS.get(b)
+    if not rules or not per:
+        return []
+    out, k = [], 0
+    for letter, v in rules:
+        ph = MV_PH.get(letter, ())
+        j = next((i for i in range(k, len(per)) if _base(per[i]) in ph), None)
+        if j is None:
+            continue                                  # consonant not heard: other rules report drops
+        nxt = per[j + 1] if j + 1 < len(per) else None
+        k = j + 1
+        cls = "a" if nxt in A else "i" if nxt in I else "u" if nxt in U else "0"
+        if nxt is None and v == "0":
+            continue
+        if cls != v:
+            want = {"a": "fatha", "i": "kasra", "u": "damma", "0": "sukun"}[v]
+            out.append(f"{b}: moaz wants {want} on {letter} ({' '.join(per)})")
     return out
 
 
