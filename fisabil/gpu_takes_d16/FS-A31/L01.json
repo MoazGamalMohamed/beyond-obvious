@@ -1,83 +1,79 @@
 {
-"k": 5,
-"path": "/tmp/takes/FS-A31/L01.c1.wav",
-"score": 3,
-"ear_bad": [],
-"sound": [],
-"pauses": [],
-"voice_bad": [],
-"same": [
-[
-"من",
-0.443
-]
-],
-"vowel": [],
-"heavy_bad": [],
-"hes": [],
-"unref": [],
-"heard": {
-"W": "حصل فعلا من 300 مليون سنة",
-"E": "حصل فعلا من تلتمية مليون سنه",
-"C": "حصل فعلا من تلتمة مليون سنة"
-},
-"phones": "H A S A l f i E l a m a n m i n k a l t i m ii t m i l y u n s a n a",
-"ipa": "h a s a l f ɛ l ə ə m ɪ n t ɛ l t i m iː t m ɪ l j uː n s ɛ n ə",
-"words": [
-[
-"حصل",
-0.0,
-0.35
-],
-[
-"فعلًا",
-0.35,
-0.69
-],
-[
-"من",
-0.77,
-0.95
-],
-[
-"تلتمية",
-0.96,
-1.32
-],
-[
-"مليون",
-1.32,
-1.96
-],
-[
-"سنة.",
-1.9849999999999992,
-2.3649999999999993
-]
-],
-"say": "حَصَل فِعْلًا، مِن تلتميت مِلْيُون سَنَة.",
-"i": 1,
-"text": "حصل فعلًا… من تلتمية مليون سنة.",
-"takes": 3,
-"sec": 129,
-"all_scores": [
-8,
-3,
-6
-],
-"model": "/tmp/m/merged860",
-"swaps": [
-{
-"words": [
-"تلتمية",
-"مليون"
-],
-"donor": "/tmp/fs_swap/FS-A31_L01/L01.c8.wav",
-"say": "حَصَل فعلا، مِن تُلْتُمِيت مِلْيُون سَنَة.",
-"donor_flags": 0
-}
-],
-"edits": [
-"0-0.85 s restored from the approved take (old swap code re-faded «فعلًا», Dec 17)"
-]
+ "k": 5,
+ "score": 6,
+ "ear_bad": [],
+ "sound": [
+  [
+   "فِعْلًا",
+   "not_like_moaz",
+   "said [f i E n aa E a n], he says [f i E l aa] (distance 0.9)"
+  ],
+  [
+   "تُلْتُمِيت",
+   "not_like_moaz",
+   "said [t u l t u m ii t], he says [t u l t u m i t] (distance 0.8)"
+  ]
+ ],
+ "pauses": [],
+ "voice_bad": [],
+ "same": [],
+ "vowel": [],
+ "heavy_bad": [],
+ "hes": [
+  "rushed: 25 phones/s vs line 13",
+  "rushed: 27 phones/s vs line 13"
+ ],
+ "unref": [],
+ "heard": {
+  "W": "حصل فعلا من 300 مليون سنة",
+  "E": "حصل فعلا من تلتمية مليون سنه",
+  "C": "حصل فعلا من تلتومية مليون سنة"
+ },
+ "phones": "H A S A l f i E n aa E a n m i n t u l t u m ii t m i l y uu n s aa n a",
+ "ipa": "h a s ɔ l f ɛ ɾ n ə ə n m ɪ n t ʊ l t ʊ m iː t m ɪ l j uː n s ɛ n ə",
+ "words": [
+  [
+   "حصل",
+   0.0,
+   0.42
+  ],
+  [
+   "فعلًا",
+   0.42,
+   0.74
+  ],
+  [
+   "من",
+   0.82,
+   1.02
+  ],
+  [
+   "تلتمية",
+   1.02,
+   1.32
+  ],
+  [
+   "مليون",
+   1.32,
+   1.88
+  ],
+  [
+   "سنة.",
+   1.88,
+   2.26
+  ]
+ ],
+ "say": "حَصَل فعلا، مِن تُلْتُمِيت مِلْيُون سَنَة.",
+ "text": "حصل فعلًا… من تلتمية مليون سنة.",
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A31_L01_line/L01.c1.wav",
+   "say": "حَصَل فعلا، مِن تُلْتُمِيت مِلْيُون سَنَة.",
+   "pace": 0.01
+  }
+ ]
 }
