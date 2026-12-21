@@ -53,10 +53,11 @@ jobs:
         run: |
           if [ ! -x /opt/blender/blender ]; then
             sudo mkdir -p /opt/blender && sudo chown "$USER" /opt/blender
-            curl -sSfL "$BLENDER_URL" | tar -xJ -C /opt/blender --strip-components=1
+            curl -sSfL --retry 5 --retry-delay 20 --retry-all-errors "$BLENDER_URL" -o /tmp/blender.tar.xz
+            cat /tmp/blender.tar.xz | tar -xJ -C /opt/blender --strip-components=1
           fi
           if [ ! -f ~/snow/snow_v03.blend ]; then
-            curl -sSfL "$SNOW_URL" -o /tmp/snow.zip && echo "$SNOW_SHA  /tmp/snow.zip" | sha256sum -c
+            curl -sSfL --retry 5 --retry-delay 20 --retry-all-errors "$SNOW_URL" -o /tmp/snow.zip && echo "$SNOW_SHA  /tmp/snow.zip" | sha256sum -c
             mkdir -p ~/snow && unzip -q /tmp/snow.zip -d ~/snow
           fi
       - name: render
