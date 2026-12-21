@@ -1,18 +1,17 @@
 {
  "k": 9,
- "path": "/tmp/takes/FS-B25/L03.c5.wav",
  "score": 3,
  "ear_bad": [],
  "sound": [
   [
-   "بِتْنَام",
+   "وِإِنْتَ",
    "not_like_moaz",
-   "said [b i ^ n aa m], he says [b i t nn a b] (distance 1.0)"
+   "said [w a < i n t a], he says [w n t a] (distance 0.9)"
   ],
   [
    "بِتُقَع",
    "not_like_moaz",
-   "said [b i T uu < E], he says [b t uu E] (distance 1.0)"
+   "said [b I T U < E], he says [b t uu E] (distance 1.0)"
   ],
   [
    "يِفْتِكِر",
@@ -36,72 +35,92 @@
   "E": "وانت بتنام عضلاتك بترتخي مره واحده فالمخ يفتكر انك بتقع",
   "C": "وإنت بتنام عضلاتك بترتخي مرة واحدة فالمخ يفتكر إنك بتقع"
  },
- "phones": "w i n t a b i ^ n aa m E A D l a t a k b i t i r t i x I m a rr a w a H d a f a l m u xx II f t i k r i < i nn a k b i T uu < E",
- "ipa": "ɪ n t a b i k n ɛ m a d a l oː t a k b i t ɪ r t ɪ ç iː m ɔ r n ə v a h ɛ d f a l d m oː x x iː f t ɪ k ɪ r ɪ n n a ɡ b i t oː a",
+ "phones": "w a < i n t a b i t n aa m a E A D A l a t a k b i t i r t i x I m a rr a w a H d a f a l m u xx II f t i k r < i nn a k b I T U < E",
+ "ipa": "uː ɪ n t e b i t n eː m a d a l oː t a k b i t e r t ɪ x iː m oː r n a v a h d a f ɛ l m oː x iː f t ɪ k r ɪ n m e ɡ b i t uː a",
  "words": [
   [
    "وإنت",
    0.0,
-   0.29
+   0.4
   ],
   [
    "بتنام،",
-   0.29,
-   0.67
+   0.4,
+   0.96
   ],
   [
    "عضلاتك",
-   0.75,
-   1.25
+   1.04,
+   1.7
   ],
   [
    "بترتخي",
-   1.25,
-   1.87
+   1.7,
+   2.3
   ],
   [
    "مرة",
-   1.87,
-   2.11
+   2.3,
+   2.52
   ],
   [
    "واحدة",
-   2.11,
-   2.53
+   2.52,
+   2.88
   ],
   [
    "فالمخ",
-   2.53,
-   3.08
+   2.96,
+   3.4
   ],
   [
    "يفتكر",
-   3.08,
-   3.62
+   3.4,
+   3.88
   ],
   [
    "إنك",
-   3.62,
-   3.96
+   3.88,
+   4.26
   ],
   [
    "بتقع.",
-   3.96,
-   4.4
+   4.26,
+   4.7
   ]
  ],
- "say": "وإنت بتنام، عَضَلَاتَك بِتِرْتِخِي مَرَّة واحدة، فَالمُخّ يِفْتِكِر إِنَّك بِتُءَع.",
+ "say": "وِإِنْتَ بِتْنَام، عَضَلَاتَك بِتِرْتِخِي مَرَّة واحدة، فَالمُخّ يِفْتِكِر إِنَّك بتقع.",
  "i": 3,
  "text": "وإنت بتنام، عضلاتك بترتخي مرة واحدة… فالمخ يفتكر إنك بتقع.",
- "takes": 6,
- "sec": 2764,
+ "takes": 16,
+ "sec": 872,
  "all_scores": [
+  3,
+  18,
+  8,
   5,
-  12,
-  5,
-  4,
+  8,
+  13,
   6,
-  3
+  3,
+  9,
+  7,
+  9,
+  10,
+  10,
+  15,
+  8,
+  6
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-B25_L03_line/L03.wav",
+   "say": "وِإِنْتَ بِتْنَام، عَضَلَاتَك بِتِرْتِخِي مَرَّة واحدة، فَالمُخّ يِفْتِكِر إِنَّك بتقع.",
+   "pace": 0.11
+  }
+ ]
 }
