@@ -605,6 +605,8 @@ def build(mode, out_mp4):
     for ev in EP.SFX:
         w, nm = ev[0], ev[1]; off = ev[2] if len(ev) > 2 else 0.0
         sfx.append(((_TL.s(w) if w in _TL.marks else float(w)) + off, gen.get(nm, gen["pop"]), 0.9))
+    if hasattr(EP, "sounds"):                               # demo sounds made by the episode itself: [(t, array, gain)]
+        sfx += EP.sounds(_TL, core.SR)
     if endcard_on(_META):                                   # end card: pop on the chip, ding on the tease
         te = end_t(_TL)
         sfx += [(te, end_fx[0], 0.6), (te + 0.55, end_fx[1], 0.55)]

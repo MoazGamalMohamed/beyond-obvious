@@ -158,10 +158,10 @@ def s_slam(c, t):
                 S.glow(ctx, 600, y, 420, (1, 0.25, 0.3), 0.55 + 0.2 * math.sin(t * 10))
             ctx.rectangle(330, y - h / 2, 620 * q, h); D.fill_stroke(ctx, SUS[i][1], lw=6 if not hot else 10)
             D.text(ctx, {0: "tissue", 1: "magazine", 2: "printer", 3: "cardboard"}[i] if i != 1 or c.i == 6 else "?", 300, y, 50, YELLOW if hot else WHITE, INK, sw=13, align="right")
-            if hot:
+            if hot and c.i != 6:
                 a = c.on("slam", "sixty"); ctx.save(); ctx.translate(690, y - 92); ctx.scale(max(0.05, a), max(0.05, a)); D.text(ctx, "65 microns", 0, 0, 84, YELLOW, INK, sw=22); ctx.restore()
         if c.i == 6:
-            B.red_circle(ctx, 640, 810, 370, 74, t, 1.0, prog(t, c.t0, c.t0 + 0.35))
+            B.red_circle(ctx, 640, 810, 370, 74, t, 1.0, prog(t, c.t0, c.t0 + 0.35)); D.text(ctx, "65 microns", 690, 718, 84, YELLOW, INK, sw=22)
 
 N8 = Actor("noodle", [(None, dict(x=300, y=1640, s=1.2, mood="shocked", pose="up", look=(0.9, -0.2)))])
 def s_gossip(c, t):
