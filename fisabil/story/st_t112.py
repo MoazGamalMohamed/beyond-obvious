@@ -6,7 +6,7 @@ from april_spec import mk, run
 from story_engine import CX
 
 SPEC = mk("T112", "William Rankin", {
-    "A": {"scene": "storm_inside", "audio": "hook", "mode": "inside", "cam": (CX, 900), "z0": 1.05, "period": 1.2, "toss": 0.6},
+    "A": {"scene": "storm_inside", "audio": "hook", "mode": "inside", "cam": (CX, 900), "z0": 1.05, "period": 1.2, "toss": 0.4, "chute_s": 1.6},
     "B": {"scene": "plane_air", "audio": "calm", "cam": (CX, 900), "sky": "DUSK"},
     "C": {"scene": "storm_inside", "audio": "build", "mode": "eject", "cam": (CX, 960), "z0": 1.0},
     "D": {"scene": "storm_inside", "audio": "strike", "mode": "eject", "cam": (CX, 960), "z0": 1.05, "shake": 14, "shake_at": 0.5},

@@ -433,6 +433,8 @@ def storm_inside(c, t, u, p):
     py = 980 - 300 * toss * math.sin(u * 1.3) - p.get("lift", 0.0) * 300
     px = CX + 80 * math.sin(u * 0.9)
     def chute(cc):
+        k_ = p.get("chute_s", 1.0)
+        cc.translate(px, py); cc.scale(k_, k_); cc.translate(-px, -py)
         dome = skia.Path(); dome.addArc(skia.Rect.MakeLTRB(px - 230, py - 560, px + 230, py - 260), 180, 180); dome.close()
         cc.drawPath(dome, _wpaint())
         for dxx in (-220, -110, 0, 110, 220):
@@ -1251,10 +1253,11 @@ def blink(c, t, u, p):
     c.restore()
     _ln(c, ex - 300, ey, ex + 300, ey, (60, 40, 34), 6, 0.6 * lid)
     n = len(AR_LETTERS); cur = int(u * 3.2) % n
-    for i, ch in enumerate(AR_LETTERS[:16]):                             # the letters, read one by one
-        a_ = math.pi + i * math.pi / 15; lx = ex + 420 * math.cos(a_) * -1; ly = 1250 + 230 * math.sin(a_) * -1
-        on = 1.0 if i == cur % 16 else 0.25
-        S.N.text(c, ch, lx, ly, 92, GOLD if i == cur % 16 and lid > 0.5 else PAPER, on, wt="Bold")
+    row = AR_LETTERS[(cur // 10) * 10:(cur // 10) * 10 + 10]
+    for i, ch in enumerate(row):                                         # the letters, read aloud one by one (right to left)
+        lx = W - 130 - i * 92; ly = 1160 + 26 * math.sin(i * 0.6)
+        on = (i == cur % 10)
+        S.N.text(c, ch, lx, ly, 96 if on else 70, GOLD if on else PAPER, 1.0 if on else 0.35, wt="Bold")
     words = int(u / per)
     for k in range(min(words, 8)):                                       # the line of the book growing
         _ln(c, 860 - k * 90, 1560, 800 - k * 90, 1560, GOLD, 10, 0.8)
