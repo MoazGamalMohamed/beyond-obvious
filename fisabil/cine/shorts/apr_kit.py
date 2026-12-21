@@ -243,3 +243,41 @@ def spark(c, p0, p1, t, a=1.0, color=CYAN):
 def plus_signs(c, pts, a=1.0, color=YEL, sz=16):
     for (x, y) in pts:
         stroke(c, line((x - sz, y), (x + sz, y)), color, 5, a, glow=0.8); stroke(c, line((x, y - sz), (x, y + sz)), color, 5, a, glow=0.8)
+
+
+def smoke(c, x, y, t, a=1.0, n=8, rise=420, spread=80, sz=1.0):
+    for j in range(n):
+        q = RND[50 + j]; ph = (t * 0.5 + q[0]) % 1.0
+        glow_blob(c, x + (q[1] - 0.5) * spread + 40 * ph * math.sin(t + j), y - rise * ph, (50 + 90 * ph) * sz, (110, 110, 120), 0.45 * a * (1 - ph) * min(1, ph * 6))
+
+
+def house(c, x, y, w=360, h=300, a=1.0, color=WHITE, fillc=(26, 28, 38)):
+    p = skia.Path(); p.moveTo(x - w / 2, y); p.lineTo(x - w / 2, y - h); p.lineTo(x, y - h - w * 0.45); p.lineTo(x + w / 2, y - h); p.lineTo(x + w / 2, y); p.close()
+    fill(c, p, fillc, a); stroke(c, p, color, 6, a, glow=0.5)
+    d = skia.Path(); d.addRect(skia.Rect.MakeLTRB(x - 40, y - 130, x + 40, y)); stroke(c, d, color, 5, a, glow=0.3)
+
+
+def bed_sleeper(c, x, y, t, a=1.0, s=1.0):
+    """A bed with a sleeper (head on the pillow, blanket over the body); (x, y) = bed foot on the floor."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    fr = skia.Path(); fr.addRect(skia.Rect.MakeLTRB(-260, -120, 260, -60)); fill(c, fr, (40, 36, 50), a); stroke(c, fr, WHITE, 5, a, glow=0.3)
+    for lx in (-250, 250): stroke(c, line((lx, -60), (lx, 0)), WHITE, 8, a, glow=0)
+    stroke(c, line((-260, -60), (-260, -260)), WHITE, 9, a, glow=0.3)
+    pl = skia.Path(); pl.addRoundRect(skia.Rect.MakeLTRB(-245, -165, -130, -120), 20, 20); fill(c, pl, (200, 200, 220), a)
+    fill(c, circle(-180, -190, 46), WHITE, a)
+    br = 4 * math.sin(t * 1.6)
+    bl = skia.Path(); bl.moveTo(-140, -120); bl.quadTo(-120, -200 - br, 0, -190 - br); bl.quadTo(150, -185, 250, -130); bl.lineTo(250, -120); bl.close()
+    fill(c, bl, (60, 90, 150), a); stroke(c, bl, CYAN, 4, a, glow=0.4)
+    c.restore()
+    for j in range(3):
+        q = (t * 0.5 + j / 3) % 1.0
+        text(c, "z", x - 180 * s + 60 + 60 * q, y - 260 * s - 120 * q, 46 + 20 * q, CYAN, 1 - q, maxw=80)
+
+
+def lint_tufts(c, x0, y0, x1, y1, n, t, a=1.0, color=(200, 196, 210)):
+    for j in range(n):
+        q = RND[j % 80]
+        x = lerp(x0, x1, q[0]); y = lerp(y0, y1, q[1]); r = 14 + 18 * q[2]
+        p = skia.Path(); p.moveTo(x - r, y)
+        for k in range(5): p.quadTo(x - r + (2 * k + 1) * r / 5, y - r * (0.6 + 0.4 * math.sin(k * 3 + j)), x - r + (2 * k + 2) * r / 5, y)
+        stroke(c, p, color, 3, a, glow=0.3)
