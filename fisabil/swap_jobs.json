@@ -1,7 +1,9 @@
 {
- "shards": 1,
+ "shards": 2,
  "jobs": [
-  {"code": "FS-B16", "base": "gpu_takes_d16/FS-B16", "line": 2, "words": "*", "k": 24, "min_clean": 1, "keep_top": 3,
-   "why": "Dec 21 14Z: swap OK but «للجلد» still «jald» (fatha) — moaz wants kasra on ج; new moaz_vowels rule now rejects it. Airs Dec 22 20Z"}
+  {"code": "FS-B16", "base": "gpu_takes_d16/FS-B16", "line": 1, "words": "*", "k": 24, "min_clean": 1, "keep_top": 3,
+   "why": "Dec 21 15Z install refused: «بيخف» unlike moaz (distance 1.0). Airs Dec 22 20Z"},
+  {"code": "FS-B16", "base": "gpu_takes_d16/FS-B16", "line": 3, "words": "*", "k": 24, "min_clean": 1, "keep_top": 3,
+   "why": "Dec 21 15Z install refused: «كمان» said kamin (unlike moaz). Text now «كمان الأعصاب…». Airs Dec 22 20Z"}
  ]
 }
