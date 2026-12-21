@@ -1,17 +1,8 @@
 {
  "k": 2,
- "path": "/tmp/takes/FS-B21/L00.c0.wav",
- "score": 6,
- "ear_bad": [
-  "قرصتني"
- ],
- "sound": [
-  [
-   "قَرَصِتْنِي",
-   "heavy_light",
-   "ص heard light [s]"
-  ]
- ],
+ "score": 0,
+ "ear_bad": [],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -23,12 +14,12 @@
   "وِمَاتِت"
  ],
  "heard": {
-  "W": "النحلة قرستني وماتت",
-  "E": "النحله قرستني وماتت",
-  "C": "النحلة قرستني وماتت"
+  "W": "النحلة قرصتني وماتت",
+  "E": "النحله قرصتني وماتت",
+  "C": "النحلة قرصتني وماتت"
  },
- "phones": "< i nn a H l a < a r s i t n ii w a m aa t i t",
- "ipa": "i n n a ħ l a ɔ r ɔ s e d n iː w i m ɛ t i t",
+ "phones": "< i nn a H l a < a r aa SS I t n i w a m aa t i t",
+ "ipa": "ɪ n n a x l a a r ɔ s s ɪ n iː w y m ɛ d ɪ t",
  "words": [
   [
    "النحلة",
@@ -38,33 +29,50 @@
   [
    "قرصتني",
    0.42,
-   0.92
+   1.02
   ],
   [
    "وماتت!",
-   0.92,
-   1.52
+   1.05,
+   1.63
   ]
  ],
- "say": "النَّحْلَة قرصتني، وِمَاتِت!",
+ "say": "النحلة ءَرَصِتْنِي، وِمَاتِت!",
  "i": 0,
  "text": "النحلة قرصتني… وماتت!",
- "takes": 3,
- "sec": 127,
+ "takes": 20,
+ "sec": 854,
  "all_scores": [
+  7,
+  3,
   6,
+  6,
+  9,
+  6,
+  6,
+  6,
+  6,
+  0,
+  6,
+  6,
+  9,
+  12,
+  8,
+  6,
+  9,
+  3,
   6,
   6
  ],
  "model": "/tmp/m/mergedM3",
- "f2_cleared": [
+ "swaps": [
   {
-   "word": "قرصتني",
-   "kinds": [
-    "heavy_light"
+   "words": [
+    "*"
    ],
-   "f2_ratio": 0.7,
-   "why": "Dec 17: phone listener flag not confirmed by the vowel measure (fatha next to the letter backed = heavy); same flag returned on clean donors from other takes = listener noise"
+   "donor": "/tmp/fs_swap/FS-B21_L00_line/L00.wav",
+   "say": "النحلة ءَرَصِتْنِي، وِمَاتِت!",
+   "pace": 0.0
   }
  ]
 }
