@@ -53,7 +53,8 @@ def publish(s):
         "code": s["code"], "date": s["date"], "slot_utc": "15:00", "publishAt": s["date"] + "T15:00:00Z", "theme": theme,
         "title": s["title"],
         "caption": f"{s['hook']}\n{HASH}\n\n📄 {cite}\n{url}\n\n" + CREDIT.format(track=track[:-4].replace('_', ' ')),
-        "first_comment": s["pin"], "badge": s["badge"],
+        "first_comment": f"{s['pin']}\n\n📄 رابط البحث: {url}",   # moaz Dec 21: study link in the first comment
+        "badge": s["badge"],
     }
 
 def main():
