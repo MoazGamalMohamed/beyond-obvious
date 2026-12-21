@@ -21,7 +21,7 @@ SPEC = {
     "sources": ["Relativistic kinetic energy KE = (gamma - 1) m c^2; at v = 0.99c, gamma = 7.09 -> KE = 6.09 mc^2",
                 "m = 1 mg = 1e-6 kg: mc^2 = 9.0e10 J -> KE = 5.48e11 J; 1 t TNT = 4.184e9 J -> ~131 t TNT",
                 "Interstellar dust impacts are the main hazard for relativistic probes; shields needed (e.g. Hoang et al. 2017, ApJ, Breakthrough Starshot)"],
-    "next_tease": "WHERE CAN YOU TOUCH TWO CONTINENTS AT ONCE?",
+    "next_tease": "WHERE CAN YOU TOUCH TWO TECTONIC PLATES?",
 }
 
 import os, sys, math
