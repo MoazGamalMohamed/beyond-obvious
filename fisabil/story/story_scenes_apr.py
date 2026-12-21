@@ -1,0 +1,517 @@
+# -*- coding: utf-8 -*-
+"""April 2027 set pieces for the «حصل فعلاً» line (FS-T108 .. FS-T137).
+
+Each story gets at least one NEW scene that acts out its key moment, parameterised so one set piece can
+carry several beats (the pattern of st_t107's `mountain_carve`). Same look as the rest of the line:
+atmospheric sky, lit silhouettes (S.silo), god-rays, haze, no on-screen words except the captions.
+Import after story_scenes so the library scenes are registered too."""
+import math
+
+import numpy as np
+import skia
+
+import story_engine as E
+import story_scenes  # noqa: F401  (library scenes)
+from story_engine import S, W, H, CX, CY, GOLD, AMBER, PAPER, INK, CYANW, col, seg, eout, smooth, lerp, lerp3, clamp
+from story_scenes import _actor, RIMS
+
+WHITE = (255, 255, 255)
+RED = (235, 90, 70)
+COLD = (150, 200, 235)
+
+
+# ---------------------------------------------------------------- small drawing helpers
+def _fill(c, pts, color, a=1.0, blur=0, add=False):
+    p = skia.Path(); p.moveTo(*pts[0])
+    for q in pts[1:]:
+        p.lineTo(*q)
+    p.close()
+    pt = skia.Paint(AntiAlias=True, Color=col(color, a))
+    if blur:
+        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+    if add:
+        pt.setBlendMode(skia.BlendMode.kPlus)
+    c.drawPath(p, pt)
+
+
+def _ln(c, x0, y0, x1, y1, color, w, a=1.0, blur=0, add=False, cap=True):
+    pt = skia.Paint(AntiAlias=True, Color=col(color, a), Style=skia.Paint.kStroke_Style, StrokeWidth=w)
+    if cap:
+        pt.setStrokeCap(skia.Paint.kRound_Cap)
+    if blur:
+        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+    if add:
+        pt.setBlendMode(skia.BlendMode.kPlus)
+    c.drawLine(x0, y0, x1, y1, pt)
+
+
+def _wpaint(a=1.0):
+    return skia.Paint(AntiAlias=True, Color=col(WHITE, a))
+
+
+def _rim(name, default=AMBER):
+    return RIMS.get(name, name) if isinstance(name, str) else (name or default)
+
+
+def _hills(c, base, amp, freq, color, a=1.0, seed=0.0):
+    p = skia.Path(); p.moveTo(-40, H)
+    for x in range(-40, W + 60, 24):
+        p.lineTo(x, base + amp * math.sin(x * freq + seed) + amp * 0.35 * math.sin(x * freq * 2.7 + seed * 2))
+    p.lineTo(W + 40, H); p.close()
+    c.drawPath(p, skia.Paint(AntiAlias=True, Color=col(color, a)))
+
+
+def _streaks(c, t, n, color, a, x0=0, x1=W, y0=0, y1=H, dx=-1.0, dy=0.15, ln=140, speed=1800, w=3, seed=3):
+    """Fast motion streaks (wind / rain / speed)."""
+    r = np.random.RandomState(seed)
+    for i in range(n):
+        x = x0 + (r.uniform(0, 1) * (x1 - x0) + dx * speed * t) % (x1 - x0)
+        y = y0 + (r.uniform(0, 1) * (y1 - y0) + dy * speed * t) % (y1 - y0)
+        _ln(c, x, y, x - dx * ln, y - dy * ln, color, w, a * r.uniform(0.4, 1.0), add=True)
+
+
+def _dog(cc, x, y, s, sit=1.0, head=0.0):
+    """Akita-like dog, drawn WHITE (for silo). (x, y) = paws on the ground, facing right. sit 1 = sitting."""
+    bp = _wpaint()
+    if sit > 0.5:
+        cc.drawOval(skia.Rect.MakeLTRB(x - 60 * s, y - 150 * s, x + 40 * s, y - 10 * s), bp)        # haunch + chest
+        cc.drawOval(skia.Rect.MakeLTRB(x - 10 * s, y - 210 * s, x + 60 * s, y - 120 * s), bp)       # chest up
+        for fx in (22, 44):
+            cc.drawRect(skia.Rect.MakeLTRB(x + fx * s, y - 120 * s, x + (fx + 14) * s, y), bp)       # front legs
+        hx, hy = x + 50 * s, y - 230 * s - 6 * s * head
+    else:
+        cc.drawOval(skia.Rect.MakeLTRB(x - 110 * s, y - 130 * s, x + 70 * s, y - 50 * s), bp)
+        for fx in (-90, -60, 30, 54):
+            cc.drawRect(skia.Rect.MakeLTRB(x + fx * s, y - 70 * s, x + (fx + 14) * s, y), bp)
+        hx, hy = x + 82 * s, y - 150 * s
+    cc.drawOval(skia.Rect.MakeLTRB(hx - 36 * s, hy - 32 * s, hx + 36 * s, hy + 30 * s), bp)          # head
+    snout = skia.Path(); snout.moveTo(hx + 20 * s, hy - 8 * s); snout.lineTo(hx + 70 * s, hy + 6 * s)
+    snout.lineTo(hx + 20 * s, hy + 24 * s); snout.close(); cc.drawPath(snout, bp)
+    for ex in (-22, 8):                                                                                # pointed ears
+        ear = skia.Path(); ear.moveTo(hx + ex * s, hy - 20 * s); ear.lineTo(hx + (ex + 8) * s, hy - 62 * s)
+        ear.lineTo(hx + (ex + 24) * s, hy - 22 * s); ear.close(); cc.drawPath(ear, bp)
+    tail = skia.Path(); tx, ty = (x - 60 * s, y - 120 * s) if sit > 0.5 else (x - 110 * s, y - 120 * s)
+    tail.addCircle(tx, ty, 26 * s); cc.drawPath(tail, bp)                                              # curled tail
+
+
+def _seated(cc, x, y, s, lean=0.0, arm=(None, None)):
+    """Head-and-shoulders of a seated person seen from behind (WHITE)."""
+    bp = _wpaint()
+    cc.save(); cc.translate(x, y); cc.rotate(lean)
+    cc.drawOval(skia.Rect.MakeLTRB(-48 * s, -150 * s, 48 * s, -54 * s), bp)
+    body = skia.Path(); body.moveTo(-96 * s, 80 * s); body.quadTo(-100 * s, -50 * s, 0, -54 * s)
+    body.quadTo(100 * s, -50 * s, 96 * s, 80 * s); body.close(); cc.drawPath(body, bp)
+    cc.restore()
+    pt = skia.Paint(AntiAlias=True, Color=col(WHITE), Style=skia.Paint.kStroke_Style, StrokeWidth=30 * s,
+                    StrokeCap=skia.Paint.kRound_Cap)
+    for i, h in enumerate(arm):
+        if h:
+            sx = x + (-80 if i == 0 else 80) * s
+            cc.drawLine(sx, y - 20 * s, h[0], h[1], pt)
+
+
+# ================================================================ T108 British Airways 5390
+def _sky_fast(c, t, sky="DUSK", speed=520, ccol=(190, 186, 200), a=0.5):
+    E.stage(c, sky, t=t)
+    S.clouds_layer(c, t * speed / 60.0, 0, ccol, a * 0.6, [(1200, 1.2, 60, 5, 2), (1500, 1.6, 90, 4, 5), (1750, 2.0, 130, 4, 9)])
+
+
+@E.scene("cockpit")
+def cockpit(c, t, u, p):
+    """Inside the cockpit, looking forward through two windscreen panes at the sky rushing past.
+    `blown` in [0,1] tears the LEFT pane out (flash, shards, wind streaks); `out` in [0,1] pulls the captain
+    from the left seat up and out through the hole (his legs stay inside); `hold` draws the steward gripping
+    the legs; `copilot` draws the first officer flying on the right; `alarm` pulses red warning light."""
+    blown = p.get("blown", 0.0); out = p.get("out", 0.0); hold = p.get("hold", 0.0)
+    _sky_fast(c, t, p.get("sky", "DUSK"))
+    L = [(150, 520), (520, 470), (520, 900), (190, 960)]                 # left pane (captain side)
+    R = [(560, 470), (930, 520), (890, 960), (560, 900)]
+    if out > 0.01:                                                       # captain going up and out of the left pane
+        ey = lerp(1120, 900, smooth(out))
+        def capo(cc):
+            S.rig.figure(cc, (335, ey), s=1.5, t=u * 3, facing=1, lean=-14, glow=False, head_tilt=-35,
+                         hands=((190, 520 - 40 * math.sin(u * 11)), (500, 500 + 40 * math.sin(u * 9))),
+                         feet=((300, ey + 230), (370, ey + 235)), fear=0.8)
+        S.silo(c, capo, tint=(10, 10, 14), rim=COLD, rim_a=0.55)
+    # cockpit body: everything except the panes
+    def body(cc):
+        pth = skia.Path(); pth.setFillType(skia.PathFillType.kEvenOdd)
+        pth.addRect(skia.Rect.MakeLTRB(-50, -50, W + 50, H + 50))
+        for pane in (L, R):
+            pth.moveTo(*pane[0])
+            for q in pane[1:]:
+                pth.lineTo(*q)
+            pth.close()
+        cc.drawPath(pth, _wpaint())
+    S.silo(c, body, tint=(14, 15, 22), rim=COLD, rim_a=0.25)
+    for pane, gone in ((L, blown), (R, 0.0)):                            # glass sheen
+        if gone < 0.5:
+            _fill(c, pane, (170, 200, 230), 0.10)
+            _ln(c, pane[0][0] + 40, pane[0][1] + 60, pane[0][0] + 140, pane[0][1] + 260, WHITE, 6, 0.12)
+    # instrument panel glow
+    for i in range(10):
+        gx = 170 + i * 80; gy = 1110 + 20 * (i % 2)
+        S.glow(c, gx, gy, 22, (120, 220, 170) if i % 3 else GOLD, 0.6)
+    if p.get("alarm"):
+        pulse = 0.5 + 0.5 * math.sin(u * 9)
+        S.glow(c, CX, 1060, 160, RED, 0.55 * pulse); S.soft_rect(c, 0, 0, W, H, RED, 0.06 * pulse)
+    if blown > 0.01:                                                     # wind ripping out of the hole
+        _streaks(c, u, 26, (220, 230, 240), 0.5 * blown, 120, 900, 520, 1300, dx=-0.6, dy=-0.9, ln=170, speed=1400, w=4)
+        r = np.random.RandomState(4)
+        for i in range(14):                                              # shards + papers flying out
+            k = clamp(u * 1.2 - i * 0.05)
+            if 0 < k < 1:
+                x = lerp(340, 340 + r.uniform(-260, 260), k); y = lerp(800, 360 + r.uniform(-200, 100), k)
+                S.blob(c, x, y, 14, 9, PAPER if i % 2 else (200, 220, 240), 0.8 * (1 - k))
+        S.flash(c, clamp(1 - u / 0.3) * p.get("flash_a", 0.0))
+    if out > 0.01:                                                       # his legs, still inside, from the sill down
+        k = smooth(out); sill = lerp(1200, 930, k)
+        _ln(c, 300, sill, 290, 1190, (8, 8, 12), 50); _ln(c, 365, sill, 380, 1200, (8, 8, 12), 50)
+    else:
+        S.silo(c, lambda cc: _seated(cc, 340, 1180, 1.0), tint=(10, 10, 14), rim=AMBER, rim_a=0.4)
+    if p.get("copilot", True):
+        S.silo(c, lambda cc: _seated(cc, 740, 1180, 1.0, arm=((700, 1150), (780, 1140))), tint=(10, 10, 14),
+               rim=_rim(p.get("co_rim", "AMBER")), rim_a=0.45)
+    if hold > 0.01:                                                      # steward lunging in, gripping the legs
+        def stw(cc):
+            S.rig.figure(cc, (560, 1260), s=1.25, t=u, facing=-1, lean=30, glow=False,
+                         hands=((330, 1040 + 10 * math.sin(u * 5)), (380, 1110)), feet=((620, 1600), (720, 1590)), fear=0.5)
+        S.silo(c, stw, a=hold, tint=(12, 12, 16), rim=AMBER, rim_a=0.6)
+
+
+@E.scene("nose_out")
+def nose_out(c, t, u, p):
+    """Outside the airliner at altitude: the nose fills the frame, the cockpit window is a black hole and the
+    captain lies back over the top of the fuselage, clothes and arms whipping in the wind, clouds tearing past
+    below. `grip` shows hands holding him from inside; `frost` cools the light (the 20 minutes)."""
+    frost = p.get("frost", 0.0)
+    _sky_fast(c, t, p.get("sky", "DUSK"), speed=900, ccol=lerp3((200, 190, 200), (170, 200, 230), frost))
+    _streaks(c, u, 40, (230, 236, 246), 0.35, dx=-1.0, dy=0.05, ln=220, speed=2400, w=3)
+    def nose(cc):
+        pth = skia.Path(); pth.moveTo(W + 60, 1060); pth.lineTo(520, 1080)
+        pth.cubicTo(170, 1100, 20, 1230, 30, 1330); pth.cubicTo(60, 1450, 280, 1520, 620, 1530)
+        pth.lineTo(W + 60, 1540); pth.close(); cc.drawPath(pth, _wpaint())
+    S.silo(c, nose, tint=(30, 34, 46), rim=lerp3(AMBER, COLD, frost), rim_a=0.5)
+    _fill(c, [(250, 1130), (420, 1092), (440, 1190), (270, 1220)], (4, 4, 8), 0.95)          # the empty window frame
+    fl = math.sin(u * 13); fl2 = math.sin(u * 9 + 1)
+    def cap(cc):                                                         # bent back over the roof, legs into the hole
+        S.rig.figure(cc, (370, 1070), s=1.15, t=u * 3, facing=1, lean=58, glow=False, head_tilt=-30,
+                     hands=((560 + 40 * fl, 700 - 60 * fl2), (720 - 30 * fl2, 760 + 40 * fl)),
+                     feet=((330, 1200), (370, 1215)), fear=0.8)
+    S.silo(c, cap, tint=(10, 10, 14), rim=lerp3(AMBER, COLD, frost), rim_a=0.65)
+    if frost > 0.01:
+        S.motes(c, u, 30, (230, 240, 255), 0.5 * frost, speed=-260)
+
+
+# ================================================================ T109 Lake Nyos
+@E.scene("lake_valley")
+def lake_valley(c, t, u, p):
+    """A crater lake high in a valley above sleeping villages (warm windows). `gas` in [0,1] rolls a pale,
+    ground-hugging cloud out of the lake and down the slope, swallowing the houses (their lights die as it
+    passes); `burst` throws a column of spray off the lake; `dawn` brings grey morning light; `cows` scatters
+    cattle on the slope (they lie down when the gas reaches them)."""
+    gas = p.get("gas", 0.0); dawn = p.get("dawn", 0.0)
+    E.stage(c, "DAWN" if dawn > 0.5 else "STORM", t=t)
+    S.glow(c, W * 0.76, 330, 60, (240, 240, 230), 0.6 * (1 - dawn))                         # moon
+    _hills(c, 760, 70, 0.004, (26, 28, 42), seed=1.0)
+    lake = skia.Rect.MakeLTRB(160, 820, 920, 940)
+    c.drawOval(lake, skia.Paint(AntiAlias=True, Color=col((60, 80, 110) if dawn < 0.5 else (120, 130, 140), 0.95)))
+    S.glow(c, 600, 860, 120, (180, 200, 230), 0.15)
+    _hills(c, 1000, 40, 0.006, (16, 18, 28), seed=2.4)
+    if p.get("burst", 0.0) > 0.01:
+        b = p["burst"]; k = smooth(seg(u, 0.2, 1.6))
+        for i in range(14):
+            S.blob(c, 540 + (i - 7) * 18, 880 - 380 * k * b * (0.6 + 0.4 * math.sin(i)), 50, 80, (210, 220, 230), 0.35 * b * (1 - 0.3 * k), blur=20)
+    houses = [(180, 1260), (360, 1330), (560, 1280), (760, 1350), (930, 1300), (270, 1480), (640, 1500), (880, 1520)]
+    front = lerp(780, 1760, smooth(gas))                                 # leading edge of the gas cloud (y)
+    for i, (hx, hy) in enumerate(houses):
+        s = 0.36 + 0.06 * (hy > 1400)
+        def draw(cc, hx=hx, hy=hy, s=s):
+            cc.drawRect(skia.Rect.MakeLTRB(hx - 90 * s, hy - 100 * s, hx + 90 * s, hy), _wpaint())
+            roof = skia.Path(); roof.moveTo(hx - 120 * s, hy - 100 * s); roof.lineTo(hx, hy - 190 * s)
+            roof.lineTo(hx + 120 * s, hy - 100 * s); roof.close(); cc.drawPath(roof, _wpaint())
+        S.silo(c, draw, tint=(12, 12, 18), rim=AMBER, rim_a=0.3 * (1 - dawn))
+        lit = 0.0 if hy < front - 40 else 1.0
+        if dawn < 0.5:
+            S.soft_rect(c, hx - 22 * s, hy - 70 * s, hx + 22 * s, hy - 30 * s, GOLD, 0.9 * lit)
+            S.glow(c, hx, hy - 50 * s, 40, GOLD, 0.5 * lit)
+    if p.get("cows"):
+        for i, (cx_, cy_) in enumerate([(300, 1640), (470, 1690), (720, 1660), (820, 1700)]):
+            down = 1.0 if cy_ < front else 0.0
+            def cow(cc, cx_=cx_, cy_=cy_, down=down):
+                if down:
+                    cc.drawOval(skia.Rect.MakeLTRB(cx_ - 70, cy_ - 34, cx_ + 70, cy_), _wpaint())
+                else:
+                    cc.drawOval(skia.Rect.MakeLTRB(cx_ - 70, cy_ - 80, cx_ + 60, cy_ - 30), _wpaint())
+                    cc.drawOval(skia.Rect.MakeLTRB(cx_ + 40, cy_ - 96, cx_ + 90, cy_ - 60), _wpaint())
+                    for lx in (-54, -30, 24, 44):
+                        cc.drawRect(skia.Rect.MakeLTRB(cx_ + lx, cy_ - 40, cx_ + lx + 10, cy_), _wpaint())
+            S.silo(c, cow, tint=(10, 10, 14), rim=AMBER, rim_a=0.25)
+    if gas > 0.01:                                                       # the heavy pale cloud pouring downhill
+        r = np.random.RandomState(7)
+        for i in range(60):
+            gy = lerp(860, front, r.uniform(0, 1)); gx = r.uniform(-80, W + 80) + 40 * math.sin(u * 0.6 + i)
+            S.blob(c, gx, gy, r.uniform(120, 260), r.uniform(40, 90), (196, 210, 196), 0.10 * clamp(gas * 3), blur=36)
+        S.soft_rect(c, 0, front - 60, W, front + 40, (200, 214, 200), 0.12 * clamp(gas * 3), blur=30)
+    if p.get("actor"):
+        _actor(c, t, u, p["actor"])
+    if dawn > 0.5:
+        S.motes(c, t, 20, (220, 220, 210), 0.2)
+
+
+@E.scene("lake_xsec")
+def lake_xsec(c, t, u, p):
+    """Cut-away of the lake: calm surface on top, a dark heavy layer resting on the bottom fed by bubbles from
+    the old volcano below. `rise` in [0,1] lifts the layer and boils it out of the surface."""
+    rise = p.get("rise", 0.0)
+    E.stage(c, "STORM", t=t)
+    _fill(c, [(0, 760), (W, 760), (W, H), (0, H)], (30, 24, 28))                                   # rock
+    bowl = skia.Path(); bowl.moveTo(80, 800); bowl.cubicTo(140, 1550, 940, 1550, 1000, 800); bowl.close()
+    c.drawPath(bowl, skia.Paint(AntiAlias=True, Color=col((40, 66, 96), 0.95)))
+    c.save(); c.clipPath(bowl, doAntiAlias=True)
+    top = lerp(1260, 700, smooth(rise))
+    _fill(c, [(0, top), (W, top + 30 * math.sin(u)), (W, H), (0, H)], (18, 20, 30), 0.9)          # the heavy dense layer
+    r = np.random.RandomState(3)
+    for i in range(40):
+        bx = r.uniform(200, 880); by = 1480 - ((u * 120 * (1 + 3 * rise) + r.uniform(0, 700)) % 700)
+        c.drawCircle(bx, by, r.uniform(3, 8), skia.Paint(AntiAlias=True, Color=col((200, 220, 240), 0.5)))
+    c.restore()
+    S.glow(c, 540, 1560, 140, (255, 120, 60), 0.6)                                                  # the old volcano below
+    _ln(c, 540, 1560, 540, 1440, (255, 140, 70), 14, 0.6, blur=6, add=True)
+    if rise > 0.3:
+        for i in range(10):
+            S.blob(c, 300 + i * 50, 760 - 200 * smooth(seg(u, 0.3, 2.0)) * rise, 60, 90, (190, 205, 195), 0.25 * rise, blur=28)
+
+
+# ================================================================ T110 Forssmann
+@E.scene("catheter")
+def catheter(c, t, u, p):
+    """mode 'arm': a forearm under a hard lamp, a thin rubber tube sliding into the vein at the elbow (`ins` in
+    [0,1] = how far it has gone). mode 'xray': a fluoroscope image of the chest — ribs, the heart's shadow and
+    the bright line of the tube climbing the arm into the heart (`ins`). mode 'stairs': a man climbing a dark
+    stairway, the tube taped to his arm (the beat `actor` walks; stairs drawn here)."""
+    mode = p.get("mode", "arm"); ins = p.get("ins", 0.0)
+    if mode == "xray":
+        S.sky(c, [(0.0, (6, 12, 18)), (1.0, (10, 20, 30))])
+        S.glow(c, CX, 1000, 520, (60, 120, 150), 0.35)
+        for i in range(8):                                               # ribs
+            y = 760 + i * 70
+            for sgn in (-1, 1):
+                pth = skia.Path(); pth.moveTo(CX, y); pth.quadTo(CX + sgn * 300, y - 40, CX + sgn * 340, y + 70)
+                c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((190, 220, 230), 0.4), Style=skia.Paint.kStroke_Style, StrokeWidth=16))
+        _ln(c, CX, 700, CX, 1420, (200, 225, 235), 30, 0.45)                                           # spine
+        S.blob(c, CX + 70, 1100, 170, 140, (150, 190, 200), 0.32, blur=24)                             # heart shadow
+        pth = skia.Path(); pts = [(W + 20, 1240), (900, 1000), (720, 840), (CX + 120, 860), (CX + 70, 1060)]
+        pth.moveTo(*pts[0]); pth.cubicTo(*pts[1], *pts[2], *pts[3]); pth.quadTo(CX + 90, 960, *pts[4])
+        meas = skia.PathMeasure(pth, False); L = meas.getLength(); seg_ = skia.Path()
+        meas.getSegment(0, L * clamp(ins), seg_, True)
+        for w_, a_ in ((24, 0.25), (7, 1.0)):
+            c.drawPath(seg_, skia.Paint(AntiAlias=True, Color=col((240, 255, 255), a_), Style=skia.Paint.kStroke_Style,
+                                        StrokeWidth=w_, StrokeCap=skia.Paint.kRound_Cap,
+                                        MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6) if w_ > 10 else None))
+        if ins > 0.95:
+            pos = meas.getPosTan(L)[0]
+            S.glow(c, pos.x(), pos.y(), 70 + 20 * math.sin(u * 6), (240, 255, 255), 0.6)
+        S.motes(c, t, 60, (200, 230, 240), 0.08, rx=2)                                                 # film grain
+        return
+    if mode == "stairs":
+        S.sky(c, [(0.0, (30, 26, 30)), (1.0, (12, 12, 16))])
+        S.glow(c, 860, 360, 240, (240, 220, 170), 0.5)                                                 # lit door at the top
+        for i in range(12):
+            x0 = 80 + i * 70; y0 = 1560 - i * 80
+            _fill(c, [(x0, y0), (x0 + 70, y0), (x0 + 70, H), (x0, H)], (18 + i, 16 + i, 20 + i))
+        _actor(c, t, u, p.get("actor"))
+        return
+    S.sky(c, [(0.0, (34, 34, 40)), (1.0, (14, 14, 18))])                                               # 'arm'
+    S.glow(c, CX, 520, 520, (255, 236, 200), 0.45); S.rays(c, CX, 120, (255, 236, 200), 0.10, t, n=6)
+    _fill(c, [(0, 1180), (W, 1120), (W, 1500), (0, 1560)], (200, 204, 210), 0.12)                    # sheet on the table
+    def arm(cc):
+        pth = skia.Path(); pth.moveTo(-40, 1080); pth.cubicTo(300, 1020, 600, 1060, 860, 1110)
+        pth.cubicTo(980, 1130, 1010, 1210, 940, 1240); pth.cubicTo(700, 1240, 300, 1260, -40, 1300); pth.close()
+        cc.drawPath(pth, _wpaint())
+    S.silo(c, arm, tint=(150, 112, 92), rim=(255, 230, 200), rim_a=0.5)
+    _ln(c, 80, 1160, 760, 1150, (90, 90, 140), 5, 0.4)                                                  # the vein
+    S.glow(c, 520, 1150, 26, RED, 0.5)                                                                  # the cut
+    k = clamp(ins)                                                                                      # tube: coil on the table feeding in
+    tube = skia.Path(); tube.moveTo(760, 1460); tube.cubicTo(700, 1380, 560, 1300, 520, 1155)
+    tube.lineTo(lerp(520, 140, k), 1158)
+    c.drawPath(tube, skia.Paint(AntiAlias=True, Color=col((210, 150, 110), 0.95), Style=skia.Paint.kStroke_Style, StrokeWidth=8,
+                                StrokeCap=skia.Paint.kRound_Cap))
+    for i in range(3):
+        c.drawCircle(820, 1470, 40 + i * 14, skia.Paint(AntiAlias=True, Color=col((210, 150, 110), 0.8), Style=skia.Paint.kStroke_Style, StrokeWidth=8))
+    def hand(cc):                                                        # his other hand feeding the tube
+        cc.drawOval(skia.Rect.MakeLTRB(560 + 30 * math.sin(u * 2), 1220, 700 + 30 * math.sin(u * 2), 1330), _wpaint())
+        cc.drawRect(skia.Rect.MakeLTRB(640, 1300, 1100, 1420), _wpaint())
+    S.silo(c, hand, tint=(140, 104, 86), rim=(255, 230, 200), rim_a=0.4)
+
+
+# ================================================================ T111 Hachiko
+@E.scene("station")
+def station(c, t, u, p):
+    """A 1920s suburban station: platform edge, a wooden station house with warm windows, lamp posts. The dog
+    (`dog` = 'sit' | 'walk' | None) waits at the platform edge; `train` in [0,1] slides a train through;
+    `man` draws the professor (the beat `actor`); `snow` / `rain` weather; `seasons` cross-fades a falling-leaf
+    -> snow cycle (time passing); `statue` turns the dog into a bronze statue on a plinth in the night city."""
+    sky = p.get("sky", "DUSK")
+    E.stage(c, sky, t=t)
+    S.glow(c, 840, 640, 300, (255, 200, 140), 0.25)
+    def house(cc):
+        cc.drawRect(skia.Rect.MakeLTRB(560, 900, 1060, 1240), _wpaint())
+        roof = skia.Path(); roof.moveTo(520, 900); roof.lineTo(810, 760); roof.lineTo(1100, 900); roof.close(); cc.drawPath(roof, _wpaint())
+        for lx in (120, 400):
+            cc.drawRect(skia.Rect.MakeLTRB(lx, 820, lx + 12, 1260), _wpaint()); cc.drawOval(skia.Rect.MakeLTRB(lx - 20, 790, lx + 32, 840), _wpaint())
+    S.silo(c, house, tint=(16, 14, 20), rim=AMBER, rim_a=0.35)
+    for wx in (620, 760, 900):
+        S.soft_rect(c, wx, 990, wx + 90, 1080, GOLD, 0.85); S.glow(c, wx + 45, 1035, 70, GOLD, 0.35)
+    for lx in (126, 406):
+        S.glow(c, lx, 815, 60, GOLD, 0.6)
+    S.soft_rect(c, 0, 1240, W, H, (22, 20, 26), 1.0)                                                    # platform
+    S.soft_rect(c, 0, 1236, W, 1250, (120, 110, 100), 0.6)
+    tr = p.get("train")
+    if tr is not None:
+        x = lerp(W + 100, -1500, tr)
+        def train(cc):
+            for k in range(3):
+                cc.drawRoundRect(skia.Rect.MakeLTRB(x + k * 520, 940, x + k * 520 + 500, 1200), 30, 30, _wpaint())
+        S.silo(c, train, tint=(26, 24, 30), rim=AMBER, rim_a=0.3)
+        for k in range(3):
+            for wi in range(5):
+                S.soft_rect(c, x + k * 520 + 40 + wi * 90, 990, x + k * 520 + 100 + wi * 90, 1060, GOLD, 0.7)
+    if p.get("statue"):
+        S.soft_rect(c, 300, 1290, 780, 1560, (70, 64, 60), 0.95)
+        S.silo(c, lambda cc: _dog(cc, 500, 1290, 1.25, 1.0), tint=(60, 50, 40), rim=GOLD, rim_a=0.8)
+        S.glow(c, 540, 1100, 320, GOLD, 0.18)
+    dg = p.get("dog")
+    if dg:
+        dx = p.get("dog_x", 0.6) * W
+        if dg == "walk":
+            dx = lerp(-100, dx, eout(seg(u, 0, 2.5)))
+        S.silo(c, lambda cc: _dog(cc, dx, 1420, p.get("dog_s", 0.9), 1.0 if dg == "sit" else 0.0,
+                                  head=0.5 + 0.5 * math.sin(u * 1.3)), tint=(18, 14, 12), rim=_rim(p.get("dog_rim", "AMBER")), rim_a=0.7)
+    _actor(c, t, u, p.get("actor"))
+    if p.get("snow"):
+        S.motes(c, t, 120, (240, 244, 250), 0.6, speed=-80, rx=4)
+    if p.get("leaves"):
+        S.motes(c, t, 40, (220, 120, 60), 0.6, speed=-60, rx=6)
+    if p.get("rain"):
+        _streaks(c, u, 60, (180, 200, 220), 0.25, dx=-0.1, dy=1.0, ln=60, speed=1600, w=2)
+
+
+# ================================================================ T112 Rankin
+@E.scene("storm_inside")
+def storm_inside(c, t, u, p):
+    """mode 'eject': a fighter silhouette above towering storm tops, the pilot shooting clear on his seat.
+    mode 'inside': inside the thundercloud — churning dark masses, hail streaks, lightning bursts every `period`
+    seconds, a parachute with the pilot hanging, tossed UP and down by the updraft (`toss` amplitude)."""
+    mode = p.get("mode", "inside")
+    if mode == "eject":
+        E.stage(c, "DUSK", t=t)
+        for i, (x, y, s) in enumerate([(200, 1500, 2.6), (700, 1450, 3.0), (450, 1650, 3.4), (950, 1600, 2.6)]):
+            S.cloud(c, x, y - 40 * math.sin(t * 0.3 + i), s, (60, 56, 70), 0.9, blur=40)
+        k = smooth(seg(u, 0.4, 1.4))
+        jx = lerp(1000, 300, u / 4.0)
+        S.airplane(c, jx, 620, 0.55, -0.08, u)
+        S.glow(c, jx + 120, 640, 120 * (1 - k), (255, 180, 90), 0.6 * (1 - k) * (u > 0.4))
+        if u > 0.4:
+            px = jx + 60 + 40 * k; py = 600 - 260 * k + 300 * smooth(seg(u, 1.4, 4.0))
+            S.silo(c, lambda cc: S.pose_seat(cc, (px, py), 0.45, u, rot=-20 + 140 * k), tint=(10, 10, 14), rim=AMBER, rim_a=0.6)
+        return
+    S.sky(c, [(0.0, (16, 18, 26)), (1.0, (30, 30, 42))])
+    per = p.get("period", 1.6); ph = (u % per) / per
+    fl = clamp(1 - ph / 0.12) if ph < 0.12 else 0.0
+    S.soft_rect(c, 0, 0, W, H, (200, 210, 255), 0.35 * fl)
+    r = np.random.RandomState(11)
+    for i in range(26):                                                  # churning cloud masses
+        x = r.uniform(-100, W + 100) + 60 * math.sin(t * 0.4 + i); y = r.uniform(0, H) + 80 * math.cos(t * 0.3 + i * 1.3)
+        S.blob(c, x, y, r.uniform(160, 320), r.uniform(120, 240), lerp3((36, 36, 50), (150, 150, 180), fl), 0.55, blur=50)
+    if fl > 0.05:
+        S.lightning(c, r.uniform(100, 400), 0, r.uniform(500, 900), 1300, fl, seed=int(u / per))
+    _streaks(c, u, 70, (200, 210, 230), 0.35, dx=-0.15, dy=p.get("hail_dy", 1.0), ln=60, speed=1500, w=3)
+    toss = p.get("toss", 1.0)
+    py = 980 - 300 * toss * math.sin(u * 1.3) - p.get("lift", 0.0) * 300
+    px = CX + 80 * math.sin(u * 0.9)
+    def chute(cc):
+        dome = skia.Path(); dome.addArc(skia.Rect.MakeLTRB(px - 230, py - 560, px + 230, py - 260), 180, 180); dome.close()
+        cc.drawPath(dome, _wpaint())
+        for dxx in (-220, -110, 0, 110, 220):
+            cc.drawLine(px + dxx, py - 410, px, py - 120, skia.Paint(AntiAlias=True, Color=col(WHITE), StrokeWidth=3, Style=skia.Paint.kStroke_Style))
+        S.rig.figure(cc, (px, py), s=0.55, t=u * 2, facing=0, glow=False, hands=((px - 40, py - 160), (px + 40, py - 160)),
+                     feet=((px - 30, py + 90 + 20 * math.sin(u * 5)), (px + 30, py + 90)), fear=0.6)
+    S.silo(c, chute, tint=(12, 12, 18), rim=lerp3(COLD, (230, 236, 255), fl), rim_a=0.5 + 0.4 * fl)
+
+
+# ================================================================ T113 Lascaux
+PAINT = [(150, 70, 36), (40, 26, 20), (180, 110, 50), (120, 50, 30)]
+
+
+def _beast(c, x, y, s, kind, color, a):
+    """A cave-painting animal (horse / bull / deer): ochre wash body with a charcoal outline, tapered legs."""
+    if a <= 0.01:
+        return
+    big = kind == "bull"
+    body = skia.Path()
+    body.moveTo(x - 130 * s, y - 10 * s)
+    body.cubicTo(x - 120 * s, y - (70 if big else 55) * s, x + 40 * s, y - (80 if big else 50) * s, x + 95 * s, y - 40 * s)   # back
+    hx, hy = (x + 175 * s, y - 15 * s) if big else (x + 165 * s, y - 95 * s)
+    body.cubicTo(x + 120 * s, y - 60 * s, hx - 20 * s, hy - 25 * s, hx, hy)                                           # neck to muzzle
+    body.cubicTo(hx + 10 * s, hy + 25 * s, x + 120 * s, y + 10 * s, x + 90 * s, y + 35 * s)                           # jaw, chest
+    body.cubicTo(x + 20 * s, y + 55 * s, x - 90 * s, y + 50 * s, x - 130 * s, y - 10 * s); body.close()
+    wash = skia.Paint(AntiAlias=True, Color=col(color, 0.75 * a), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 4))
+    c.drawPath(body, wash)
+    ink = skia.Paint(AntiAlias=True, Color=col((22, 14, 10), 0.85 * a), Style=skia.Paint.kStroke_Style, StrokeWidth=5 * s,
+                     StrokeCap=skia.Paint.kRound_Cap)
+    c.drawPath(body, ink)
+    for lx, sw in ((-95, -0.25), (-70, 0.15), (60, -0.15), (85, 0.25)):                                              # tapered legs
+        leg = skia.Path(); leg.moveTo(x + (lx - 9) * s, y + 30 * s); leg.lineTo(x + (lx + 9) * s, y + 30 * s)
+        leg.lineTo(x + (lx + 40 * sw + 3) * s, y + 130 * s); leg.lineTo(x + (lx + 40 * sw - 3) * s, y + 130 * s); leg.close()
+        c.drawPath(leg, skia.Paint(AntiAlias=True, Color=col((30, 18, 12), 0.8 * a)))
+    if big:
+        for d in (-1, 1):
+            h = skia.Path(); h.moveTo(hx - 30 * s, hy - 20 * s); h.quadTo(hx - 10 * s + d * 30 * s, hy - 110 * s, hx + d * 60 * s, hy - 95 * s)
+            c.drawPath(h, ink)
+    else:
+        m = skia.Path(); m.moveTo(x + 70 * s, y - 50 * s); m.quadTo(x + 120 * s, y - 120 * s, hx - 10 * s, hy - 25 * s)   # mane
+        c.drawPath(m, skia.Paint(AntiAlias=True, Color=col((22, 14, 10), 0.85 * a), Style=skia.Paint.kStroke_Style, StrokeWidth=12 * s))
+    t_ = skia.Path(); t_.moveTo(x - 128 * s, y - 15 * s); t_.quadTo(x - 170 * s, y + 10 * s, x - 160 * s, y + 70 * s)    # tail
+    c.drawPath(t_, ink)
+
+
+@E.scene("cave_art")
+def cave_art(c, t, u, p):
+    """mode 'hole': a dark opening among tree roots on a forest floor at dusk, a boy peering in.
+    mode 'crawl': a tight rock tunnel, figures crawling toward a far glow, a lamp swinging.
+    mode 'gallery': the great hall — painted horses and bulls on the curved walls revealed by the lamp
+    (`reveal` in [0,1] grows the lit radius); the beat `actor` holds the light up."""
+    mode = p.get("mode", "gallery")
+    if mode == "hole":
+        S.sky(c, S.SKY_JUNG); S.forest_trees(c, t, 0, [(10, 0, 1380, 40, (24, 36, 30), 0, 3), (7, 0, 1400, 80, (10, 16, 12), 0, 8)])
+        S.soft_rect(c, 0, 1360, W, H, (14, 18, 12), 1.0)
+        S.blob(c, CX, 1450, 220, 90, (2, 2, 4), 1.0)                                                    # the hole
+        for i in range(6):
+            _ln(c, CX - 260 + i * 100, 1360, CX - 200 + i * 80, 1470 + 20 * (i % 2), (30, 24, 18), 14)
+        S.rays(c, W * 0.8, 0, (255, 220, 170), 0.12, t, n=5)
+        _actor(c, t, u, p.get("actor"))
+        return
+    S.sky(c, [(0.0, (8, 6, 6)), (1.0, (4, 3, 3))])
+    lx, ly = p.get("lamp", (CX + 60, 900))
+    lx += 20 * math.sin(u * 1.4); rad = lerp(220, 980, smooth(p.get("reveal", 0.3)))
+    S.glow(c, lx, ly, rad, (255, 170, 90), 0.42)
+    if mode == "crawl":
+        S.blob(c, CX, 1000, 700, 360, (30, 22, 18), 0.95, blur=60)
+        S.blob(c, CX, 1000, 520, 220, (6, 5, 5), 1.0, blur=40)
+        S.glow(c, CX, 960, 80, (255, 190, 110), 0.5)
+        for i, (fx, s) in enumerate([(0.32, 0.5), (0.58, 0.42)]):
+            E.actor(c, "kneel", (fx * W, 1180 - i * 40), s, t + i, facing=1, rim=AMBER, rim_a=0.6)
+        return
+    r = np.random.RandomState(5)
+    beasts = [(240, 640, 1.0, "horse"), (620, 560, 1.3, "bull"), (900, 760, 0.9, "horse"), (380, 920, 1.2, "bull"),
+              (780, 1020, 1.0, "deer"), (180, 1120, 0.8, "horse"), (560, 1240, 1.1, "bull")]
+    for i, (bx, by, s, kind) in enumerate(beasts):
+        d = math.hypot(bx - lx, by - ly)
+        a = clamp(1.2 - d / rad) * 0.9
+        _beast(c, bx, by, s, kind, PAINT[i % len(PAINT)], a)
+    for i in range(40):                                                  # rock texture in the light
+        x, y = r.uniform(0, W), r.uniform(300, 1500)
+        S.blob(c, x, y, r.uniform(20, 60), r.uniform(10, 30), (70, 50, 36), 0.18 * clamp(1.2 - math.hypot(x - lx, y - ly) / rad))
+    _actor(c, t, u, p.get("actor"))
+    S.motes(c, t, 30, (255, 200, 140), 0.25)

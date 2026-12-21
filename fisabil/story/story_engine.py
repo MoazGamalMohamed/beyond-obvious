@@ -376,6 +376,8 @@ def frame(t):
     c.save()
     z = beat.get("z0", 1.05) + beat.get("zk", 0.08) * eout(seg(u, 0, bdur))
     cx, cy = beat.get("cam", (CX, 900))
+    if SPEC.get("cam_clamp"):                     # never show past the frame edge (April specs opt in)
+        cx = min(max(cx, CX / z), W - CX / z); cy = min(max(cy, CY / z), H - CY / z)
     sh = beat.get("shake", 0.0)
     if sh and "shake_at" in beat:
         sh *= max(0.0, 1 - abs(u - beat["shake_at"]) / 0.5)
