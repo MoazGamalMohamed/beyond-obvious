@@ -1,7 +1,45 @@
 {
- "shards": 1,
+ "shards": 2,
  "jobs": [
-  {"code": "FS-T010", "base": "gpu_takes_d16/FS-T010", "line": 1, "words": "*", "k": 24, "min_clean": 1, "keep_top": 3,
-   "why": "Dec 21 20Z: NO CLEAN DONOR at k20; T010 airs Dec 25 18:30Z"}
+  {
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 8,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "Dec 21: script corrected (سنة ونص / نص عرض المحيط); take has the old text"
+  },
+  {
+   "code": "FS-T013",
+   "base": "gpu_takes_d16/FS-T013",
+   "line": 9,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "Dec 21: script corrected (سنة ونص / نص عرض المحيط); take has the old text"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_d16/FS-T014",
+   "line": 0,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "Dec 21: script corrected (سنة ونص / نص عرض المحيط); take has the old text"
+  },
+  {
+   "code": "FS-T014",
+   "base": "gpu_takes_d16/FS-T014",
+   "line": 8,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "Dec 21: script corrected (سنة ونص / نص عرض المحيط); take has the old text"
+  }
  ]
 }
