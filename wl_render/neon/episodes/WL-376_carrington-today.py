@@ -96,6 +96,20 @@ def telegraph_key(c, x, y, s, t, a=1.0, spark=0.0):
 
 def sc_hook(c, t):
     stage(c, t, ground=False)
+    c.save()                                                   # slow push-in toward the sparking key
+    z = 1.0 + 0.10 * smooth(seg(t, 0.3, S[1]))
+    c.translate(W / 2, 1300); c.scale(z, z); c.translate(-W / 2, -1300)
+    _hook_world(c, t)
+    c.restore()
+    text(c, "1859", W / 2, 1600, 80, WHITE, 1.0)
+    if t >= T_UNPL - 0.1:
+        b = seg(t, T_UNPL - 0.1, T_UNPL + 0.2)
+        text(c, "BATTERIES UNPLUGGED.", W / 2, 1710, 50, EL, b)
+        text(c, "STILL WORKING.", W / 2, 1790, 50, EL, b)
+    cap(c, "WIRES THAT SPARKED", t, -0.4, S[1] - 0.08, 330, 84, WHITE)
+
+
+def _hook_world(c, t):
     # telegraph pole line with sagging wires, aurora above, a key sparking below
     for k in range(3):
         sg = skia.Path(); sg.moveTo(-20, 780 + k * 30)
@@ -116,12 +130,6 @@ def sc_hook(c, t):
             (p.moveTo if i == 0 else p.lineTo)(x, y)
         stroke(c, p, [(120, 255, 160), (255, 90, 120), (120, 255, 160)][j], 10, 0.35, 1.4)
     telegraph_key(c, W / 2, 1460, 1.4, t, 1.0, 0.6 + 0.4 * abs(math.sin(t * 9)))
-    text(c, "1859", W / 2, 1600, 80, WHITE, 1.0)
-    if t >= T_UNPL - 0.1:
-        b = seg(t, T_UNPL - 0.1, T_UNPL + 0.2)
-        text(c, "BATTERIES UNPLUGGED.", W / 2, 1710, 50, EL, b)
-        text(c, "STILL WORKING.", W / 2, 1790, 50, EL, b)
-    cap(c, "WIRES THAT SPARKED", t, -0.4, S[1] - 0.08, 330, 84, WHITE)
 
 
 def sun(c, x, y, r, t, a=1.0):
@@ -235,7 +243,7 @@ def sc_miss(c, t):
     rr = 70 + (R + 60 - 70) * k
     arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(cx - rr, cy - rr, cx + rr, cy + rr), math.degrees(th_c) - 18, 16)
     stroke(c, arc, RED, 10, 1.0, 1.3)
-    text(c, "THE BLAST", cx + math.cos(th_c - 0.14) * (rr + 70), cy + math.sin(th_c - 0.14) * (rr + 70), 36, RED, seg(k, 0.15, 0.3), wt_="ExtraBold")
+    text(c, "THE BLAST", cx + math.cos(th_c - 0.14) * (rr - 70), cy + math.sin(th_c - 0.14) * (rr - 70), 36, RED, seg(k, 0.15, 0.3), wt_="ExtraBold")
     text(c, "EARTH", ex + 90, ey + 50, 36, (140, 200, 255), 1.0, wt_="ExtraBold")
     if t >= T_MISS - 0.1:
         a = seg(t, T_MISS - 0.1, T_MISS + 0.2)
