@@ -147,7 +147,7 @@ def shot(c, i, u, d, t):
     elif i == 4: C("العضلات لازم تشد أضعاف وزن الكرتونة", 0.0, color=YEL, px=72)
     elif i == 5: C("والضغط على الغضروف بين الفقرات", 0.0, color=RED, px=80)
     elif i == 6: step(c, u, 1); C("انزل بركبك… وضهرك مفرود", 0.3, color=GREEN, px=88)
-    elif i == 7: step(c, u, 2); C("قرّب الحمل من جسمك", 0.3, color=GREEN, px=96)
+    elif i == 7: step(c, u, 2); C("قرب الحمل من جسمك", 0.3, color=GREEN, px=96)
     elif i == 8: step(c, u, 3); C("ما تلفش ضهرك… لف برجلك", 0.3, color=GREEN, px=90)
     elif i == 9: C("أتقل من طاقتك؟ شيلها مع حد", 0.0, color=CYAN, px=86)
 

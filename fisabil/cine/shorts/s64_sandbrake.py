@@ -168,7 +168,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("الاحتكاك بين الكوتش والأسفلت", 0.0, color=YEL, px=82)
     elif i == 4: C("الرملة بتلف زي البلي… والاحتكاك يقل", 0.0, color=RED, px=74)
     elif i == 5: C("الاحتكاك النص… مسافة الفرامل الضعف", 0.0, color=YEL, px=74)
-    elif i == 6: step(c, u, 1); C("هدّي قبل الرملة… مش وانت عليها", 0.3, color=GREEN, px=78)
+    elif i == 6: step(c, u, 1); C("هدي قبل الرملة… مش وانت عليها", 0.3, color=GREEN, px=78)
     elif i == 7: step(c, u, 2); C("سيب مسافة أكبر", 0.3, color=GREEN, px=104)
     elif i == 8: step(c, u, 3); C("فرمل بالراحة… وانت ماشي مستقيم", 0.3, color=GREEN, px=78)
     elif i == 9: C("الرملة زي الطريق المبلول", 0.0, color=CYAN, px=92)

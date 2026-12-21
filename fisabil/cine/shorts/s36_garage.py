@@ -146,9 +146,9 @@ def shot(c, i, u, d, t):
     elif i == 4: C("بيمسك في الدم بدل الأكسجين", 0.0, color=RED, px=84)
     elif i == 5: C("درجة قاتلة في دقايق", 0.0, color=RED, px=100)
     elif i == 6: step(c, u, 1); C("عمرك ما تشغل موتور في مكان مقفول", 0.3, color=RED, px=74)
-    elif i == 7: step(c, u, 2); C("طلع العربية برّه الأول", 0.3, color=GREEN, px=94)
+    elif i == 7: step(c, u, 2); C("طلع العربية بره الأول", 0.3, color=GREEN, px=94)
     elif i == 8: step(c, u, 3); C("صداع ودوخة؟ اطلع في الهوا", 0.3, color=GREEN, px=84)
-    elif i == 9: C("طلعه برّه… واطلب الإسعاف", 0.0, color=GREEN, px=90)
+    elif i == 9: C("طلعه بره… واطلب الإسعاف", 0.0, color=GREEN, px=90)
 
 
 def cfg():

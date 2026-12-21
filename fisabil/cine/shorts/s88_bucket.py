@@ -182,7 +182,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("راسه تقيلة… ومركز تقله عالي", 0.0, color=YEL, px=84)
     elif i == 4: C("الراس بتسحبه لتحت… ومش بيقدر يرفعها", 0.0, color=RED, px=66)
     elif i == 5: C("شوية مية بس… تغطي بقه ومناخيره", 0.0, color=CYAN, px=74)
-    elif i == 6: step(c, u, 1); C("فضّي أي جردل أو طشت", 0.3, color=GREEN, px=92)
+    elif i == 6: step(c, u, 1); C("فضي أي جردل أو طشت", 0.3, color=GREEN, px=92)
     elif i == 7: step(c, u, 2); C("اقلبه على وشه… أو شيله", 0.3, color=GREEN, px=88)
     elif i == 8: step(c, u, 3); C("اقفل باب الحمام… وما يبقاش لوحده", 0.3, color=GREEN, px=70)
     elif i == 9: C("الغرق بيحصل في صمت", 0.0, color=RED, px=96)

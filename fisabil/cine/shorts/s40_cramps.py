@@ -196,13 +196,13 @@ def shot(c, i, u, d, t):
     if i == 0: C("عضلة رجلك اتقفلت في الحر", -1.0, px=88)
     elif i == 1: C("أول إنذار من جسمك", 0.0, color=YEL, px=104)
     elif i == 2: C("لو كملت… اللي جاي أخطر", 0.0, color=RED, px=92)
-    elif i == 3: C("العرق بيطلّع مية وأملاح", 0.0, color=CYAN, px=92)
+    elif i == 3: C("العرق بيطلع مية وأملاح", 0.0, color=CYAN, px=92)
     elif i == 4: C("الأملاح تقل… العضلة تتشد", 0.0, color=RED, px=88)
     elif i == 5: C("الدم يروح للجلد… والمخ ياخد أقل", 0.0, color=YEL, px=76)
     elif i == 6: C("دوخة… عرق ساقع… نبض سريع", 0.0, color=RED, px=82)
     elif i == 7: step(c, u, 1); C("وقف واقعد في الضل", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 2); C("مية فيها ملح… بالراحة", 0.3, color=GREEN, px=96)
-    elif i == 9: step(c, u, 3); C("رجّعت أو اتلخبطت؟ الإسعاف", 0.3, color=YEL, px=84)
+    elif i == 9: step(c, u, 3); C("رجعت أو اتلخبطت؟ الإسعاف", 0.3, color=YEL, px=84)
 
 
 def cfg():

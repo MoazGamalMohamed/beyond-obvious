@@ -134,15 +134,15 @@ def shot(c, i, u, d, t):
     c.restore()
 
     if i == 0: C("شيشة… والشبابيك مقفولة", -1.0, px=96)
-    elif i == 1: C("واحد صدّع… والتاني نعسان", 0.0, color=RED, px=92)
+    elif i == 1: C("واحد صدع… والتاني نعسان", 0.0, color=RED, px=92)
     elif i == 2: C("ومحدش شاكك في حاجة", 0.0, color=RED, px=100)
-    elif i == 3: C("الفحم بيطلّع أول أكسيد الكربون", 0.0, color=YEL, px=78)
+    elif i == 3: C("الفحم بيطلع أول أكسيد الكربون", 0.0, color=YEL, px=78)
     elif i == 4: C("ما لوش لون ولا ريحة", 0.0, color=RED, px=104)
     elif i == 5: C("بيمسك في دمك أقوى من الأكسجين", 0.0, color=YEL, px=78)
     elif i == 6: C("المخ ما ياخدش أكسجين", 0.0, color=RED, px=100)
     elif i == 7: step(c, u, 1); C("ما تولعش فحم في أوضة مقفولة", 0.3, color=GREEN, px=80)
-    elif i == 8: step(c, u, 2); C("افتح شباكين… الهوا يعدّي", 0.3, color=GREEN, px=90)
-    elif i == 9: step(c, u, 3); C("صداع ودوخة؟ اطلعوا برّه", 0.3, color=YEL, px=92)
+    elif i == 8: step(c, u, 2); C("افتح شباكين… الهوا يعدي", 0.3, color=GREEN, px=90)
+    elif i == 9: step(c, u, 3); C("صداع ودوخة؟ اطلعوا بره", 0.3, color=YEL, px=92)
 
 
 def cfg():

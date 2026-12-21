@@ -181,7 +181,7 @@ def shot(c, i, u, d, t):
     elif i == 6: step(c, u, 1); C("الصوت أقل من نص الآخر", 0.3, color=GREEN, px=88)
     elif i == 7: step(c, u, 2); C("ساعة سماع… وبعدها راحة", 0.3, color=GREEN, px=88)
     elif i == 8: step(c, u, 3); C("اللي جنبك سامع؟ يبقى عالي", 0.3, color=GREEN, px=82)
-    elif i == 9: C("ودانك بتزن؟ ده إنذار… ريّحها", 0.0, color=CYAN, px=80)
+    elif i == 9: C("ودانك بتزن؟ ده إنذار… ريحها", 0.0, color=CYAN, px=80)
 
 
 def cfg():

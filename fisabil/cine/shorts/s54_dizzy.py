@@ -156,7 +156,7 @@ def shot(c, i, u, d, t):
     elif i == 1: C("الدنيا لفت… وعينك اسودت", 0.0, color=RED, px=92)
     elif i == 2: C("ووقعت على الأرض", 0.0, color=RED, px=104)
     elif i == 3: C("الجاذبية بتشد الدم لتحت", 0.0, color=YEL, px=92)
-    elif i == 4: C("القلب محتاج ثواني يزوّد الضغط", 0.0, color=YEL, px=82)
+    elif i == 4: C("القلب محتاج ثواني يزود الضغط", 0.0, color=YEL, px=82)
     elif i == 5: C("والمخ بياخد دم أقل", 0.0, color=RED, px=100)
     elif i == 6: step(c, u, 1); C("اقعد الأول… واستنى", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("قوم بالراحة… وامسك حاجة ثابتة", 0.3, color=GREEN, px=82)

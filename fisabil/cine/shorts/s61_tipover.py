@@ -151,7 +151,7 @@ def shot(c, i, u, d, t):
     elif i == 2: C("ووقع عليه… هو والتلفزيون", 0.0, color=RED, px=92)
     elif i == 3: C("مركز التقل فوق القاعدة… ثابت", 0.0, color=YEL, px=86)
     elif i == 4: C("وزنه على الدرج بيشد مركز التقل لقدام", 0.0, color=YEL, px=76)
-    elif i == 5: C("يعدّي حرف القاعدة… يقع في ثانية", 0.0, color=RED, px=82)
+    elif i == 5: C("يعدي حرف القاعدة… يقع في ثانية", 0.0, color=RED, px=82)
     elif i == 6: step(c, u, 1); C("اربطه في الحيطة", 0.3, color=GREEN, px=104)
     elif i == 7: step(c, u, 2); C("الحاجات التقيلة تحت", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 3); C("ما تحطش لعب فوق الدولاب", 0.3, color=GREEN, px=92)

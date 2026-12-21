@@ -188,7 +188,7 @@ def shot(c, i, u, d, t):
     elif i == 2: C("أخطر مكان تتنفس فيه", 0.0, color=RED, px=100)
     elif i == 3: C("الدخان بيملا من السقف", 0.0, color=ORANGE, px=96)
     elif i == 4: C("كام نفس… ويوقعوك", 0.0, color=RED, px=100)
-    elif i == 5: C("الدخان بيموّت أكتر من النار", 0.0, color=RED, px=84)
+    elif i == 5: C("بيموتوا من الدخان… مش من النار", 0.0, color=RED, px=84)
     elif i == 6: step(c, u, 1); C("امشي على إيديك ورجليك", 0.3, color=GREEN, px=92)
     elif i == 7: step(c, u, 2); C("الباب سخن؟ ما تفتحوش", 0.3, color=ORANGE, px=92)
     elif i == 8: step(c, u, 3); C("اقفل الأبواب… والسلم", 0.3, color=GREEN, px=92)

@@ -178,7 +178,7 @@ def shot(c, i, u, d, t):
     elif i == 6: step(c, u, 1); C("اقفل على الأدوية فوق", 0.3, color=GREEN, px=92)
     elif i == 7: step(c, u, 2); C("عمرك ما تقول إن الدوا حلويات", 0.3, color=GREEN, px=80)
     elif i == 8: step(c, u, 3); C("بلع دوا؟ الإسعاف فورا… حتى لو كويس", 0.3, color=GREEN, px=68)
-    elif i == 9: C("ما ترجّعهوش… وخد علبة الدوا معاك", 0.0, color=CYAN, px=74)
+    elif i == 9: C("ما ترجعهوش… وخد علبة الدوا معاك", 0.0, color=CYAN, px=74)
 
 
 def cfg():

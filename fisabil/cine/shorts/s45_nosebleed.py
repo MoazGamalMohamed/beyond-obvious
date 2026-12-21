@@ -115,7 +115,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("الدم بيمشي لورا مع الجاذبية", 0.0, color=YEL, px=86)
     elif i == 4: C("ممكن تشرق بيه… أو يقلب معدتك", 0.0, color=RED, px=82)
     elif i == 5: C("النزيف ما وقفش… انت مش شايفه", 0.0, color=RED, px=84)
-    elif i == 6: step(c, u, 1); C("ميّل راسك لقدام شوية", 0.3, color=GREEN, px=96)
+    elif i == 6: step(c, u, 1); C("ميل راسك لقدام شوية", 0.3, color=GREEN, px=96)
     elif i == 7: step(c, u, 2); C("اضغط على الجزء الطري عشر دقايق", 0.3, color=GREEN, px=80)
     elif i == 8: step(c, u, 3); C("اتنفس من بقك", 0.3, color=GREEN, px=110)
     elif i == 9: C("أكتر من عشرين دقيقة؟ الطوارئ", 0.0, color=YEL, px=84)

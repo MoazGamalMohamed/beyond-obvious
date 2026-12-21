@@ -130,9 +130,9 @@ def shot(c, i, u, d, t):
     elif i == 3: C("طبقة المية بتقلل الاحتكاك أوي", 0.0, color=YEL, px=82)
     elif i == 4: C("رجلك لقدام… وجسمك يقع لورا", 0.0, color=YEL, px=84)
     elif i == 5: C("الخبطة كلها في جزء من الثانية", 0.0, color=RED, px=82)
-    elif i == 6: step(c, u, 1); C("دواسة ما بتتزحلقش جوه وبرّه", 0.3, color=GREEN, px=84)
+    elif i == 6: step(c, u, 1); C("دواسة ما بتتزحلقش جوه وبره", 0.3, color=GREEN, px=84)
     elif i == 7: step(c, u, 2); C("مسكة جنب الدش… واسند عليها", 0.3, color=GREEN, px=84)
-    elif i == 8: step(c, u, 3); C("نشّف رجلك والأرض… وما تستعجلش", 0.3, color=GREEN, px=78)
+    elif i == 8: step(c, u, 3); C("نشف رجلك والأرض… وما تستعجلش", 0.3, color=GREEN, px=78)
     elif i == 9: C("الكبار في السن… كرسي جوه الدش", 0.0, color=CYAN, px=82)
 
 

@@ -132,13 +132,13 @@ def shot(c, i, u, d, t):
 
     if i in (0, 1, 2, 4, 6, 7, 9):               # keep the caption band clean over the street
         for j in range(12): c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 300 + 22 * j), skia.Paint(Color=col(BG, 0.16)))
-    if i == 0: C("ابنك عدّى من بين عربيتين راكنين", -1.0, px=84)
+    if i == 0: C("ابنك عدى من بين عربيتين راكنين", -1.0, px=84)
     elif i == 1: C("والعربية الجاية ما شافتهوش", 0.0, color=RED, px=90)
     elif i == 2: C("لحد ما بقى قدامها على طول", 0.0, color=RED, px=90)
     elif i == 3: C("العربيات الراكنة بتداري الطفل", 0.0, color=YEL, px=86)
     elif i == 4: C("السواق بيشوفه وهو طالع من وراها", 0.0, color=YEL, px=82)
     elif i == 5: C("على ٥٠… محتاجة حوالي ٢٥ متر تقف", 0.0, color=RED, px=80)
-    elif i == 6: step(c, u, 1); C("عدّي من مكان مكشوف", 0.3, color=GREEN, px=100)
+    elif i == 6: step(c, u, 1); C("عدي من مكان مكشوف", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("اقف على الطرف… وبص يمين وشمال", 0.3, color=GREEN, px=82)
     elif i == 8: step(c, u, 3); C("امسك إيد ابنك", 0.3, color=GREEN, px=108)
     elif i == 9: C("اتأكد إن السواق شافك", 0.0, color=CYAN, px=96)

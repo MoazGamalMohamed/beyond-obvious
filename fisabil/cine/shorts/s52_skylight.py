@@ -165,7 +165,7 @@ def shot(c, i, u, d, t):
     elif i == 5: C("الشمس بتخلي البلاستيك أضعف", 0.0, color=YEL, px=86)
     elif i == 6: step(c, u, 1); C("ما تدوسش على لوح شفاف", 0.3, color=GREEN, px=92)
     elif i == 7: step(c, u, 2); C("امشي على الكمرات بس", 0.3, color=GREEN, px=98)
-    elif i == 8: step(c, u, 3); C("وزّع وزنك على لوح خشب عريض", 0.3, color=GREEN, px=84)
+    elif i == 8: step(c, u, 3); C("وزع وزنك على لوح خشب عريض", 0.3, color=GREEN, px=84)
     elif i == 9: C("السطح مش مكان لعب", 0.0, color=CYAN, px=100)
 
 

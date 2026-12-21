@@ -219,7 +219,7 @@ def shot(c, i, u, d, t):
     c.restore()
 
     if i == 0: C("فراخ متلجة… في زيت مغلي", -1.0, px=88)
-    elif i == 1: C("الزيت فار برّه الحلة", 0.0, color=RED, px=96)
+    elif i == 1: C("الزيت فار بره الحلة", 0.0, color=RED, px=96)
     elif i == 2: C("السبب: نقطة التلج", 0.0, color=CYAN, px=100)
     elif i == 3: C("أكتر من " + deg(100) + " بكتير", 0.0, color=YEL, px=100)
     elif i == 4: C("تنزل تحت… وتغلي فورا", 0.0, color=CYAN, px=96)

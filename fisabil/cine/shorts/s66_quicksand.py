@@ -167,9 +167,9 @@ def shot(c, i, u, d, t):
     elif i == 3: C("الرمل المتحرك… رمل مليان مية", 0.0, color=YEL, px=82)
     elif i == 4: C("ترفس تنزل… تقف الرمل يقفل على رجلك", 0.0, color=RED, px=72)
     elif i == 5: C("أتقل من جسمك… مستحيل يبلعك كلك", 0.0, color=YEL, px=78)
-    elif i == 6: step(c, u, 1); C("بطّل ترفس… واهدى", 0.3, color=GREEN, px=100)
-    elif i == 7: step(c, u, 2); C("ميّل لورا… ووزّع وزنك", 0.3, color=GREEN, px=94)
-    elif i == 8: step(c, u, 3); C("حرّك رجلك بالراحة… ناحية الأرض الناشفة", 0.3, color=GREEN, px=70)
+    elif i == 6: step(c, u, 1); C("بطل ترفس… واهدى", 0.3, color=GREEN, px=100)
+    elif i == 7: step(c, u, 2); C("ميل لورا… ووزع وزنك", 0.3, color=GREEN, px=94)
+    elif i == 8: step(c, u, 3); C("حرك رجلك بالراحة… ناحية الأرض الناشفة", 0.3, color=GREEN, px=70)
     elif i == 9: C("اطلب مساعدة… وما تشدش رجلك لفوق", 0.0, color=CYAN, px=78)
 
 

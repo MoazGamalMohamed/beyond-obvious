@@ -143,10 +143,10 @@ def shot(c, i, u, d, t):
 
     if i == 0: C("حد بيغرق… ونطيت تنقذه", -1.0, px=96)
     elif i == 1: C("مسك فيك بكل قوته", 0.0, color=RED, px=104)
-    elif i == 2: C("ونزّلكم انتو الاتنين تحت", 0.0, color=RED, px=92)
+    elif i == 2: C("ونزلكم انتو الاتنين تحت", 0.0, color=RED, px=92)
     elif i == 3: C("مخه في حالة رعب", 0.0, color=YEL, px=104)
     elif i == 4: C("بيطلع على أي حاجة… حتى لو انت", 0.0, color=RED, px=80)
-    elif i == 5: C("ووزنه فوقك بيغطّسك", 0.0, color=RED, px=100)
+    elif i == 5: C("ووزنه فوقك بيغطسك", 0.0, color=RED, px=100)
     elif i == 6: step(c, u, 1); C("اصرخ واطلب مساعدة", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("مد له عصاية أو حبل", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 3); C("ارمي له حاجة بتعوم", 0.3, color=GREEN, px=100)

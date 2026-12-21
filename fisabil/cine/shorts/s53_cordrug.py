@@ -159,7 +159,7 @@ def shot(c, i, u, d, t):
     elif i == 5: C("الدوس بيكسر العازل… فيعمل شرار", 0.0, color=RED, px=80)
     elif i == 6: step(c, u, 1); C("ما تحطش سلك تحت سجادة", 0.3, color=GREEN, px=92)
     elif i == 7: step(c, u, 2); C("ما تشبكش أجهزة كتير", 0.3, color=GREEN, px=96)
-    elif i == 8: step(c, u, 3); C("سخن أو ساح؟ افصله وغيّره", 0.3, color=GREEN, px=90)
+    elif i == 8: step(c, u, 3); C("سخن أو ساح؟ افصله وغيره", 0.3, color=GREEN, px=90)
     elif i == 9: C("المشترك للمؤقت بس", 0.0, color=CYAN, px=100)
 
 

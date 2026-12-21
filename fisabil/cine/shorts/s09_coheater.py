@@ -132,7 +132,7 @@ def shot(c, i, u, d, t):
     elif i == 6: step(c, u, 1); C("دوخت؟ اطلع من الحمام على طول", 0.3, color=GREEN, px=80)
     elif i == 7: step(c, u, 2); C("افتح الشبابيك… واقفل السخان", 0.3, color=GREEN, px=82)
     elif i == 8: step(c, u, 3); C("طلعه للهوا… واتصل بالإسعاف", 0.3, color=GREEN, px=82)
-    elif i == 9: C("السخان مكانه برّه الحمام… وليه مدخنة", 0.0, color=CYAN, px=70)
+    elif i == 9: C("السخان مكانه بره الحمام… وليه مدخنة", 0.0, color=CYAN, px=70)
 
 
 def cfg():
