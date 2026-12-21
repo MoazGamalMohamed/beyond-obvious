@@ -109,7 +109,7 @@ def field(c, blur=8, floor=1420, sky=((0.20, 0.60, 0.95), (0.78, 0.94, 1.0)), hi
         ctx.rectangle(0, 0, 1900, 1100); ctx.set_source(lin(0, 0, 0, 700, (0, ground[0]), (1, ground[1]))); ctx.fill(); r = S.rng(12)
         for i in range(520):
             x, y = r.uniform(0, 1900), r.uniform(0, 1000) ** 1.0; q = 10 + y * 0.03
-            ctx.move_to(x, y); ctx.line_to(x + r.uniform(-6, 6), y - q); ctx.set_source_rgba(*[min(1, k * r.choice((0.7, 1.25))) for k in ground[0]], 0.55); ctx.set_line_width(4 + y * 0.003); ctx.stroke()
+            f = r.choice((0.7, 1.25)); ctx.move_to(x, y); ctx.line_to(x + r.uniform(-6, 6), y - q); ctx.set_source_rgba(*[min(1, k * f) for k in ground[0]], 0.55); ctx.set_line_width(4 + y * 0.003); ctx.stroke()
     with c.plane(0.35) as ctx:
         S.layer(ctx, f"{tag}far{blur}", far, X0, Y0, LW, LH, blur=blur)
     _floor(c, tag + "top", turf, floor)
