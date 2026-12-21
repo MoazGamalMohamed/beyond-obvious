@@ -17,6 +17,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.32, 0.32, 0.34, 0.32, 0.32, 0.32],
     "speed": 1.06,
+    "say": {6: "Follow for uh new what if, every day."},
     "sources": ['USGS Yellowstone Volcano Observatory: Lava Creek super-eruption ~631,000 yr ago, ~1,000 km3 of material',
                 'Mastin et al. 2014 (G-cubed) / USGS: a super-eruption ash cloud gives cm of ash in the upper Midwest, mm on the East and West coasts',
                 'USGS YVO FAQ: annual probability of another super-eruption ~1 in 730,000 (0.00014%)',

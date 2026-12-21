@@ -22,6 +22,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
     "speed": 1.22,
+    "say": {6: "Follow for uh new what if, every day."},
     "sources": ["Carrington Event Sept 1-2 1859: telegraph sparks and operation on auroral current alone, batteries disconnected (Loomis 1860, Am. J. Sci.; NASA)",
                 "CME transit ~17.6 h (Carrington 1859; Cliver & Svalgaard 2004)",
                 "Geomagnetically induced currents can overheat and damage high-voltage transformers (NOAA SWPC; 1989 Quebec storm)",

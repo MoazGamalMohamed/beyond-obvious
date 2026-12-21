@@ -20,6 +20,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
     "speed": 1.05,
+    "say": {6: "Follow for uh new what if, every day."},
     "sources": ["Giant-impact hypothesis: Mars-sized Theia hit proto-Earth ~4.5 Gyr ago (Hartmann & Davis 1975; Canup 2012, Science)",
                 "Impact left a global magma ocean (Canup 2012; NASA)",
                 "Moon may have formed within hours in high-resolution simulations (Kegerreis et al. 2022, ApJL)",

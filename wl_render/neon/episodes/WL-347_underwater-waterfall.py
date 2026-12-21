@@ -18,6 +18,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.32, 0.32, 0.30, 0.32, 0.32],
     "speed": 1.08,
+    "say": {5: "Follow for uh new what if, every day."},
     "sources": ['NOAA Ocean Service "What is the largest waterfall in the world?": Denmark Strait cataract, water drops ~11,500 ft (3,505 m), flow > 5.0 million m3/s, "more than three times the height of Angel Falls"',
                 'Angel Falls 979 m (tallest on land); 3,505 / 979 = 3.6',
                 'Niagara Falls mean flow ~2,400 m3/s -> 5.0e6 / 2.4e3 ~ 2,100 ("roughly two thousand")',
