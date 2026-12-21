@@ -124,7 +124,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-10 | F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held | comma for …; «وأول رائد فضاء صيني… ملقاش السور.» | `films/FS_F03 (c5, c6)` |
 | 2026-12-12 | moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image) | FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every word; the listeners run on the GPU and the CPU hears each kept take again | `fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py` |
 
-## moaz's own corrections (166 words, never overridden)
+## moaz's own corrections (167 words, never overridden)
 
 | Word | Say it | Note |
 |---|---|---|
@@ -258,6 +258,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | هاريسون | هَارِيسُن | quick damma, no madd |
 | هتضلم | هَتِضْلَم | will get dark (kasra on ت) |
 | هتطلع | هَتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| هتعدي | هَتْعَدِّي | will pass through: sukun on ت, shadda on د (moaz Dec 21, P019 «الكهربا هتعدي فيك»); «هتِعْدِي» = will infect |
 | هيبعت | هَيِبْعَت | will send |
 | هيحصلنا | هَيِحْصَلِّنَا |  |
 | هيخبط | هَيِخْبَط |  |

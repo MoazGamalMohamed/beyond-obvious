@@ -20,7 +20,7 @@ LEX = {
     "فولت": ("فُولْت", "volt", "author"), "تفضل": ("تِفْضَل", "stay", "author"), "اطلع": ("اِطْلَع", "get out!", "author"),
     "واجري": ("وِاجْرِي", "and run!", "author"), "الغلطة": ("الغَلْطَة", "the mistake", "author"), "تموتك": ("تِمَوِّتَك", "kill you", "author"),
     "لمست": ("لَمَسْت", "you touched", "author"), "المعدن": ("المَعْدَن", "the metal", "author"), "ورجلك": ("وِرِجْلَك", "and your foot", "author"),
-    "هتعدي": ("هَتْعَدِّي", "will pass through", "author"), "خليك": ("خَلِّيك", "stay", "author"), "جسم": ("جِسْم", "body", "author"),
+    "هتعدي": ("هَتْعَدِّي", "will pass through: sukun on ت, shadda on د (moaz Dec 21, P019 «الكهربا هتعدي فيك»); «هتِعْدِي» = will infect", "moaz"), "خليك": ("خَلِّيك", "stay", "author"), "جسم": ("جِسْم", "body", "author"),
     "وتنزل": ("وِتِنْزِل", "and goes down", "author"), "قفص": ("قَفَص", "cage", "author"), "فاراداي": ("فَارَادَاي", "Faraday", "author"),
     "بيحميك": ("بِيِحْمِيك", "protects you (m)", "author"), "اركن": ("اِرْكِن", "park!", "author"), "وشغل": ("وِشَغَّل", "and switch on", "author"),
     "الانتظار": ("الاِنْتِظَار", "the hazard lights", "author"), "اقفل": ("اِقْفِل", "close!", "author"), "وابعد": ("وِابْعِد", "and keep away", "author"),
