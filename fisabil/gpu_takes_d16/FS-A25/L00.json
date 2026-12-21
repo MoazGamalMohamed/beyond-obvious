@@ -1,13 +1,12 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-A25/L00.c0.wav",
  "score": 1,
  "ear_bad": [],
  "sound": [
   [
    "نَازْلَة",
    "not_like_moaz",
-   "said [n a s i l a], he says [h a n z] (distance 1.0)"
+   "said [n a z l a], he says [h a n z] (distance 0.9)"
   ]
  ],
  "pauses": [],
@@ -23,10 +22,10 @@
  "heard": {
   "W": "أنا نزل بالجروف لقلب الأرض",
   "E": "انا نازله بالجروف لقلب الارض",
-  "C": "أنا نازلة بالجروف لقلب الأرض"
+  "C": "أنا نزلة بالجروف لقلب الأرض"
  },
- "phones": "< a n aa n a s i l a b i jj a r uu f i l i < a l b i l < a r D",
- "ipa": "a n ɛ n ɛ s l a b i ɡ a r uː f l ʔ a l b i l a r d",
+ "phones": "< a n aa n a z l a b i l g a r uu f i l i < a l b i l < a r",
+ "ipa": "a n a n ɛ s l a b i l ɡ ɑ r uː s l e ʔ a l b e l o r t",
  "words": [
   [
    "أنا",
@@ -36,31 +35,35 @@
   [
    "نازلة",
    0.18,
-   0.56
+   0.54
   ],
   [
    "بالجاروف",
-   0.56,
-   1.1
+   0.54,
+   1.06
   ],
   [
    "لقلب",
-   1.1,
-   1.44
+   1.06,
+   1.36
   ],
   [
    "الأرض!",
-   1.44,
-   1.76
+   1.36,
+   1.78
   ]
  ],
- "say": "أَنَا نَازْلَة بالجاروف لقلب الأَرْض!",
- "i": 0,
+ "say": "أَنَا نَازْلَة بِالجَارُوف لقلب الأَرْض!",
  "text": "أنا نازلة بالجاروف لقلب الأرض!",
- "takes": 1,
- "sec": 49,
- "all_scores": [
-  1
- ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A25_L00_line/L00.c4.wav",
+   "say": "أَنَا نَازْلَة بِالجَارُوف لقلب الأَرْض!",
+   "pace": 0.17
+  }
+ ]
 }
