@@ -368,6 +368,8 @@ def station(c, t, u, p):
     S.soft_rect(c, 0, 1240, W, H, (22, 20, 26), 1.0)                                                    # platform
     S.soft_rect(c, 0, 1236, W, 1250, (120, 110, 100), 0.6)
     tr = p.get("train")
+    if p.get("train_in"):                                                # a train pulling in during the beat
+        tr = lerp(0.0, 0.3, eout(seg(u, 0, 4.0)))
     if tr is not None:
         x = lerp(W + 100, -1500, tr)
         def train(cc):
@@ -1209,3 +1211,360 @@ def radium(c, t, u, p):
             if dark > 0.5:                                               # glowing lips, nails, teeth
                 S.glow(c, x + 20 * s, y - 190 * s, 22, GREEN, 0.7)
     S.motes(c, t, 40, GREEN, 0.15 + 0.3 * dark)
+
+
+# ================================================================ T126 Jean-Dominique Bauby
+AR_LETTERS = "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split()
+
+
+@E.scene("blink")
+def blink(c, t, u, p):
+    """mode 'eye': an extreme close-up of one eye — the lid closes in a slow blink every `period` s; around it,
+    letters of the alphabet light up one by one as they are read aloud, and the one chosen at the blink turns
+    gold and flies into a growing line of text (abstract gold strokes, not words). mode 'bed': a hospital room,
+    the man in bed propped up, the helper beside him holding a letter board."""
+    mode = p.get("mode", "eye")
+    if mode == "bed":
+        S.sky(c, [(0.0, (40, 46, 56)), (1.0, (16, 18, 24))])
+        S.soft_rect(c, 640, 300, 960, 800, (180, 200, 220), 0.35); S.rays(c, 800, 300, (220, 230, 255), 0.1, t, n=5)
+        def bed(cc):
+            cc.drawRect(skia.Rect.MakeLTRB(120, 1180, 760, 1280), _wpaint()); cc.drawRect(skia.Rect.MakeLTRB(120, 980, 150, 1440), _wpaint())
+            for lx in (140, 740):
+                cc.drawRect(skia.Rect.MakeLTRB(lx, 1280, lx + 20, 1440), _wpaint())
+            S.rig.figure(cc, (300, 1140), s=0.7, t=0, facing=1, lean=-25, glow=False, hands=((380, 1170), (420, 1175)),
+                         feet=((600, 1180), (640, 1180)), eyes=0.6)
+        S.silo(c, bed, tint=(14, 14, 18), rim=COLD, rim_a=0.5)
+        E.actor(c, "stand", (880, 1300), 0.72, t, facing=-1, rim=GOLD, rim_a=0.55)
+        S.soft_rect(c, 700, 1000, 820, 1140, (236, 228, 210), 0.9)                                     # letter board
+        return
+    S.sky(c, [(0.0, (30, 22, 22)), (1.0, (10, 8, 8))])
+    ex, ey = CX, 760
+    per = p.get("period", 2.0); ph = (u % per) / per
+    lid = clamp(1 - abs(ph - 0.85) / 0.1)                                # 1 = closed
+    S.blob(c, ex, ey, 380, 220, (170, 120, 100), 0.9, blur=30)                                         # skin
+    c.save(); eye = skia.Path(); eye.moveTo(ex - 300, ey); eye.quadTo(ex, ey - 200 * (1 - lid) - 4, ex + 300, ey)
+    eye.quadTo(ex, ey + 170 * (1 - lid) + 4, ex - 300, ey); c.clipPath(eye, doAntiAlias=True)
+    c.drawPaint(skia.Paint(Color=col((236, 232, 226))))
+    c.drawCircle(ex + 20 * math.sin(u * 0.7), ey, 110, skia.Paint(AntiAlias=True, Color=col((70, 100, 120))))
+    c.drawCircle(ex + 20 * math.sin(u * 0.7), ey, 50, skia.Paint(AntiAlias=True, Color=col((8, 8, 10))))
+    S.glow(c, ex - 30, ey - 40, 22, WHITE, 0.8)
+    c.restore()
+    _ln(c, ex - 300, ey, ex + 300, ey, (60, 40, 34), 6, 0.6 * lid)
+    n = len(AR_LETTERS); cur = int(u * 3.2) % n
+    for i, ch in enumerate(AR_LETTERS[:16]):                             # the letters, read one by one
+        a_ = math.pi + i * math.pi / 15; lx = ex + 420 * math.cos(a_) * -1; ly = 1250 + 230 * math.sin(a_) * -1
+        on = 1.0 if i == cur % 16 else 0.25
+        S.N.text(c, ch, lx, ly, 92, GOLD if i == cur % 16 and lid > 0.5 else PAPER, on, wt="Bold")
+    words = int(u / per)
+    for k in range(min(words, 8)):                                       # the line of the book growing
+        _ln(c, 860 - k * 90, 1560, 800 - k * 90, 1560, GOLD, 10, 0.8)
+
+
+# ================================================================ T127 Halifax explosion
+@E.scene("harbour")
+def harbour(c, t, u, p):
+    """A wartime harbour at morning: town on the hill, piers, two ships. `burn` in [0,1] sets the munitions ship
+    smoking and burning; `crowd` lines the waterfront with onlookers; `boom` in [0,1] = the explosion (white-out,
+    a mushroom of smoke, shock ring); mode 'office': a railway telegraph office — the operator at the key, a
+    clock, the window showing the burning ship (`tap` pulses the key with sparks of morse)."""
+    mode = p.get("mode", "harbour")
+    if mode == "office":
+        S.sky(c, [(0.0, (46, 36, 30)), (1.0, (20, 16, 14))])
+        S.soft_rect(c, 560, 360, 1000, 820, (90, 110, 130), 0.6)
+        S.glow(c, 800, 680, 120, (255, 140, 60), 0.6); S.blob(c, 800, 560, 90, 140, (60, 56, 60), 0.7, blur=20)  # burning ship seen through window
+        c.drawCircle(240, 520, 90, skia.Paint(AntiAlias=True, Color=col((230, 220, 200))))                       # clock
+        _ln(c, 240, 520, 240, 450, (20, 20, 20), 8); _ln(c, 240, 520, 290, 540, (20, 20, 20), 6)
+        S.soft_rect(c, 0, 1180, W, 1260, (70, 50, 36), 1.0)                                                      # desk
+        def op(cc):
+            S.rig.figure(cc, (380, 1150), s=0.85, t=u, facing=1, lean=22, glow=False,
+                         hands=((560, 1160 - 14 * abs(math.sin(u * 9))), (520, 1170)), feet=((360, 1450), (420, 1450)), fear=0.4)
+        S.silo(c, op, tint=(14, 12, 12), rim=AMBER, rim_a=0.6)
+        if p.get("tap"):
+            on = math.sin(u * 9) > 0.2
+            S.glow(c, 570, 1170, 40, GOLD, 0.8 if on else 0.1)
+            r = np.random.RandomState(2)
+            for i in range(12):
+                k = (u * 0.6 + i / 12.0) % 1.0
+                S.N.text(c, "·" if i % 3 else "—", lerp(600, 1100, k), 1120 - 60 * math.sin(i), 56, GOLD, 0.9 * (1 - k), wt="Bold")
+        return
+    E.stage(c, "DAWN", t=t)
+    def town(cc):
+        r = np.random.RandomState(4)
+        for i in range(24):
+            x = i * 48; h = r.uniform(60, 180)
+            cc.drawRect(skia.Rect.MakeLTRB(x, 900 - h - (i % 5) * 10, x + 44, 960), _wpaint())
+        cc.drawRect(skia.Rect.MakeLTRB(300, 700, 330, 900), _wpaint())                                          # church spire
+        sp = skia.Path(); sp.moveTo(290, 700); sp.lineTo(315, 600); sp.lineTo(340, 700); sp.close(); cc.drawPath(sp, _wpaint())
+    S.silo(c, town, tint=(36, 34, 40), rim=AMBER, rim_a=0.3)
+    _fill(c, [(0, 960), (W, 960), (W, H), (0, H)], (40, 60, 74))
+    boom = p.get("boom", 0.0); burn = p.get("burn", 0.0)
+    for j, (sx, s) in enumerate(((330, 0.5), (720, 0.55))):
+        if boom > 0.5 and j == 1:
+            continue
+        def ship(cc, sx=sx, s=s):
+            hull = skia.Path(); hull.moveTo(sx - 300 * s, 980); hull.lineTo(sx + 300 * s, 980); hull.lineTo(sx + 250 * s, 1050); hull.lineTo(sx - 260 * s, 1050); hull.close()
+            cc.drawPath(hull, _wpaint()); cc.drawRect(skia.Rect.MakeLTRB(sx - 40 * s, 880, sx + 40 * s, 985), _wpaint())
+            cc.drawLine(sx - 160 * s, 985, sx - 160 * s, 820, skia.Paint(Color=col(WHITE), StrokeWidth=6)); cc.drawLine(sx + 160 * s, 985, sx + 160 * s, 830, skia.Paint(Color=col(WHITE), StrokeWidth=6))
+        S.silo(c, ship, tint=(18, 18, 22), rim=AMBER, rim_a=0.4)
+    if burn > 0.01 and boom < 0.5:
+        S.glow(c, 740, 990, 140 * burn, (255, 140, 60), 0.8 * burn)
+        for i in range(14):
+            k = (u * 0.3 + i / 14.0) % 1.0
+            S.blob(c, 740 + 60 * math.sin(i + u), lerp(960, 400, k), lerp(50, 160, k), lerp(40, 110, k), (50, 46, 50), 0.6 * burn * (1 - k), blur=20)
+    if p.get("crowd"):
+        for i in range(12):
+            S._mini(c, 80 + i * 84, 1220 + 16 * (i % 2), 0.95, (20, 20, 24), AMBER)
+    if boom > 0.01:
+        k = smooth(seg(u, 0.0, 2.5))
+        S.soft_rect(c, 0, 0, W, H, (255, 250, 236), 0.9 * clamp(1 - u / 0.6) * boom)
+        for i in range(30):
+            a_ = i * math.tau / 30
+            S.blob(c, 740 + 360 * k * math.cos(a_) * 0.8, 700 - 420 * k + 260 * k * math.sin(a_) * 0.5, 150, 110, (90, 84, 86), 0.55 * boom, blur=30)
+        S.blob(c, 740, 900 - 200 * k, 120, 300 * k + 40, (80, 76, 80), 0.6 * boom, blur=30)
+        c.drawCircle(740, 990, 700 * k, skia.Paint(AntiAlias=True, Color=col((255, 240, 220), 0.4 * (1 - k)), Style=skia.Paint.kStroke_Style, StrokeWidth=12))
+    _actor(c, t, u, p.get("actor"))
+
+
+# ================================================================ T128 Terracotta Army
+@E.scene("terracotta")
+def terracotta(c, t, u, p):
+    """mode 'well': dry farmland, two farmers digging a well; `strike` in [0,1] reveals a clay head in the
+    spoil. mode 'pit': the great pit seen down its length — rows of life-size clay soldiers receding to the
+    vanishing point, horses at the head (`reveal` in [0,1] uncovers rows from front to back)."""
+    mode = p.get("mode", "pit")
+    if mode == "mound":                                                  # the emperor's burial mound at dusk
+        E.stage(c, "DUSK", t=t)
+        S.glow(c, W * 0.3, 640, 240, (255, 190, 120), 0.5)
+        _fill(c, [(60, 1200), (300, 760), (780, 760), (1020, 1200)], (40, 34, 30))
+        S.forest_trees(c, t, 0, [(9, 700, 790, 18, (24, 30, 24), 0, 21)])
+        _fill(c, [(0, 1180), (W, 1180), (W, H), (0, H)], (70, 54, 40))
+        for row in range(3):
+            for i in range(14):
+                S._mini(c, 90 + i * 70, 1330 + row * 70, 0.9, (110, 80, 56), GOLD)
+        S.motes(c, t, 30, (255, 210, 160), 0.25)
+        return
+    if mode == "well":
+        E.stage(c, "DUSK", t=t)
+        S.glow(c, W * 0.75, 600, 200, (255, 200, 140), 0.6)
+        _fill(c, [(0, 1080), (W, 1060), (W, H), (0, H)], (120, 92, 64))
+        S.blob(c, CX, 1420, 260, 90, (30, 22, 16), 1.0)                                                  # the well hole
+        for k, (fx, fc) in enumerate(((CX - 240, -1), (CX + 220, 1))):
+            hip = (fx, 1240)
+            def dig(cc, fx=fx, fc=fc):
+                sw = math.sin(u * 2.4 + k * 1.5)
+                S.rig.figure(cc, (fx, 1240), s=0.8, t=u, facing=-fc, lean=30, glow=False,
+                             hands=((fx - fc * 90, 1180 + 60 * sw), (fx - fc * 60, 1160 + 60 * sw)), feet=((fx - 30, 1390), (fx + 30, 1390)))
+                cc.drawLine(fx - fc * 80, 1160 + 60 * sw, fx - fc * 160, 1380 + 40 * sw, skia.Paint(AntiAlias=True, Color=col(WHITE), StrokeWidth=10))
+            S.silo(c, dig, tint=(26, 18, 14), rim=AMBER, rim_a=0.55)
+        st = p.get("strike", 0.0)
+        if st > 0.01:
+            S.glow(c, CX + 40, 1390, 90, GOLD, 0.5 * st)
+            c.drawOval(skia.Rect.MakeLTRB(CX + 5, 1340, CX + 85, 1440), skia.Paint(AntiAlias=True, Color=col((150, 110, 80))))
+            _ln(c, CX + 25, 1380, CX + 40, 1380, (60, 40, 30), 4); _ln(c, CX + 52, 1380, CX + 67, 1380, (60, 40, 30), 4)
+        return
+    S.sky(c, [(0.0, (60, 50, 40)), (1.0, (100, 80, 60))])
+    S.rays(c, CX, -200, (255, 220, 170), 0.12, t, n=6)
+    vx, vy = CX, 620
+    _fill(c, [(0, 700), (W, 700), (W, H), (0, H)], (110, 84, 60))
+    for wall in (-1, 1):                                                 # earthen walls between the corridors
+        for j in range(3):
+            x0 = CX + wall * (120 + 260 * j)
+            _fill(c, [(vx + (x0 - vx) * 0.05, vy + 20), (x0, H), (x0 + wall * 70, H), (vx + (x0 + wall * 70 - vx) * 0.05, vy + 20)], (90, 66, 46))
+    rev = p.get("reveal", 1.0)
+    for row in range(12, -1, -1):                                        # back rows first
+        k = row / 12.0; y = lerp(1700, vy + 40, k ** 0.6); s = lerp(1.0, 0.08, k ** 0.6)
+        vis = clamp((rev * 14 - row))
+        if vis <= 0:
+            continue
+        body = (150, 112, 82)
+        def row_(cc, y=y, s=s):
+            for col_ in range(-3, 4):
+                x = vx + col_ * 150 * s * 2.0
+                cc.drawRoundRect(skia.Rect.MakeLTRB(x - 40 * s, y - 230 * s, x + 40 * s, y - 40 * s), 20 * s, 20 * s, _wpaint())
+                cc.drawCircle(x, y - 270 * s, 32 * s, _wpaint())
+                cc.drawRect(skia.Rect.MakeLTRB(x - 30 * s, y - 50 * s, x - 8 * s, y), _wpaint()); cc.drawRect(skia.Rect.MakeLTRB(x + 8 * s, y - 50 * s, x + 30 * s, y), _wpaint())
+                cc.drawOval(skia.Rect.MakeLTRB(x - 14 * s, y - 320 * s, x + 14 * s, y - 286 * s), _wpaint())   # top-knot
+        S.silo(c, row_, a=vis, tint=lerp3((96, 66, 44), (54, 40, 30), k), rim=GOLD, rim_a=0.45 * (1 - k))
+    S.motes(c, t, 40, (255, 220, 170), 0.25)
+
+
+# ================================================================ T129 Typhoid Mary
+@E.scene("kitchen")
+def kitchen(c, t, u, p):
+    """A wealthy 1900s New York kitchen: range, copper pots, steam; the cook at the stove (beat `actor`).
+    `sick` in [0,1] draws faint green contagion motes drifting from the food out through the door; mode
+    'island': a small cottage alone on an island in the river with the city skyline across the water."""
+    if p.get("mode") == "island":
+        E.stage(c, p.get("sky", "DUSK"), t=t)
+        def city(cc):
+            r = np.random.RandomState(8)
+            for i in range(30):
+                x = i * 38; h = r.uniform(80, 300)
+                cc.drawRect(skia.Rect.MakeLTRB(x, 900 - h, x + 34, 920), _wpaint())
+        S.silo(c, city, tint=(40, 40, 52), rim=AMBER, rim_a=0.2)
+        for i in range(30):
+            S.glow(c, (i * 37) % W, 820 + (i * 53) % 80, 6, GOLD, 0.5)
+        _fill(c, [(0, 920), (W, 920), (W, H), (0, H)], (36, 50, 64))
+        S.blob(c, CX, 1350, 420, 110, (40, 50, 36), 1.0)
+        S.hut(c, CX + 60, 1300, 0.55)
+        S.forest_trees(c, t, 0, [(4, 1100, 1330, 30, (20, 30, 22), 0, 12)])
+        _actor(c, t, u, p.get("actor"))
+        return
+    S.sky(c, [(0.0, (60, 46, 36)), (1.0, (26, 20, 16))])
+    S.soft_rect(c, 820, 360, 1040, 1300, (255, 220, 170), 0.18)                                       # doorway
+    for i in range(5):                                                   # copper pots on the wall
+        c.drawCircle(160 + i * 130, 560, 46, skia.Paint(AntiAlias=True, Color=col((180, 100, 60), 0.85)))
+        _ln(c, 160 + i * 130, 514, 160 + i * 130, 470, (60, 40, 30), 5)
+    S.soft_rect(c, 140, 1000, 720, 1300, (30, 26, 24), 1.0)                                           # range
+    S.glow(c, 430, 1000, 140, (255, 140, 60), 0.4)
+    for i in range(6):
+        k = (u * 0.3 + i / 6.0) % 1.0
+        S.blob(c, 360 + 60 * math.sin(i + u), lerp(980, 600, k), 50 + 60 * k, 40 + 40 * k, (230, 230, 230), 0.25 * (1 - k), blur=20)
+    _actor(c, t, u, p.get("actor"))
+    sick = p.get("sick", 0.0)
+    if sick > 0.01:
+        r = np.random.RandomState(3)
+        for i in range(40):
+            k = (u * 0.15 + r.uniform(0, 1)) % 1.0
+            x = lerp(460, 980, k) + 40 * math.sin(i + u); y = lerp(1000, 800, k) + r.uniform(-200, 200)
+            S.glow(c, x, y, 14, (150, 220, 120), 0.6 * sick * math.sin(k * math.pi))
+
+
+# ================================================================ T130 Hemingway
+@E.scene("bush_crash")
+def bush_crash(c, t, u, p):
+    """East-African bush near a waterfall at dusk. `crash` in [0,1]: a small high-wing plane clips a wire and
+    pancakes into the brush; `night` = camp in the dark with elephant silhouettes passing; `fire` in [0,1]
+    engulfs a second plane on take-off while a man butts the jammed door open (`door`)."""
+    night = p.get("night", 0.0)
+    E.stage(c, "STORM" if night > 0.5 else "DUSK", t=t)
+    S.glow(c, W * 0.8, 520, 200, (255, 190, 120), 0.4 * (1 - night))
+    _fill(c, [(W - 260, 700), (W - 140, 700), (W - 100, 1200), (W - 300, 1200)], (210, 220, 230), 0.6)    # the falls
+    S.blob(c, W - 200, 1200, 200, 60, (230, 236, 240), 0.5, blur=20)
+    _hills(c, 1140, 30, 0.005, (34, 30, 24))
+    for i in range(6):                                                   # acacias
+        x = 80 + i * 190; y = 1180 + 10 * (i % 2)
+        _ln(c, x, y, x, y - 140, (20, 16, 12), 10)
+        S.blob(c, x, y - 150, 110, 26, (20, 16, 12), 1.0)
+    if p.get("wire"):
+        _ln(c, 0, 760, W, 820, (20, 16, 14), 3, 0.9)
+    cr = p.get("crash", -1.0)
+    if cr >= 0:
+        k = smooth(seg(u, 0, 2.6)) * cr if cr < 1 else 1.0
+        px, py = lerp(-100, 640, k), lerp(600, 1250, k ** 1.6)
+        def plane(cc):
+            cc.save(); cc.translate(px, py); cc.rotate(12 * k)
+            cc.drawRoundRect(skia.Rect.MakeLTRB(-150, -30, 150, 30), 20, 20, _wpaint())
+            cc.drawRect(skia.Rect.MakeLTRB(-220, -52, 200, -38), _wpaint())
+            tl = skia.Path(); tl.moveTo(-150, -10); tl.lineTo(-210, -80); tl.lineTo(-180, -80); tl.lineTo(-120, -10); tl.close(); cc.drawPath(tl, _wpaint())
+            cc.restore()
+        S.silo(c, plane, tint=(20, 18, 16), rim=AMBER, rim_a=0.5)
+        if k > 0.95:
+            for i in range(8):
+                S.blob(c, px + (i - 4) * 40, py - 20 - 40 * abs(math.sin(i)), 50, 30, (160, 140, 110), 0.4, blur=14)
+    if night > 0.5:
+        S.glow(c, 360, 1330, 80, (255, 160, 70), 0.7)                                                  # small fire
+        for i in range(2):                                               # elephants passing
+            ex = lerp(W + 200, -300, ((u * 0.08) + i * 0.45) % 1.0); ey = 1180
+            def ele(cc, ex=ex, ey=ey):
+                cc.drawOval(skia.Rect.MakeLTRB(ex - 150, ey - 230, ex + 120, ey - 60), _wpaint())
+                cc.drawOval(skia.Rect.MakeLTRB(ex - 220, ey - 250, ex - 100, ey - 140), _wpaint())
+                cc.drawLine(ex - 200, ey - 170, ex - 230, ey - 40, skia.Paint(AntiAlias=True, Color=col(WHITE), StrokeWidth=26, StrokeCap=skia.Paint.kRound_Cap))
+                for lx in (-120, -70, 40, 90):
+                    cc.drawRect(skia.Rect.MakeLTRB(ex + lx, ey - 100, ex + lx + 34, ey), _wpaint())
+            S.silo(c, ele, tint=(14, 14, 18), rim=COLD, rim_a=0.3)
+    fire = p.get("fire", 0.0)
+    if fire > 0.01:
+        def plane2(cc):
+            cc.drawRoundRect(skia.Rect.MakeLTRB(260, 1150, 820, 1290), 40, 40, _wpaint())
+            cc.drawRect(skia.Rect.MakeLTRB(120, 1120, 960, 1150), _wpaint())
+        S.silo(c, plane2, tint=(22, 18, 16), rim=(255, 140, 60), rim_a=0.7)
+        for i in range(16):
+            k = (u * 0.7 + i / 16.0) % 1.0
+            S.glow(c, 300 + (i * 97) % 520, lerp(1180, 860, k), 80 * (1 - k) * fire, (255, 140 + 80 * (i % 2), 60), 0.7 * fire)
+        if p.get("door"):
+            S.soft_rect(c, 640, 1170, 720, 1280, (255, 230, 160), 0.8 * clamp(u - 1.0))
+            E.actor(c, "fall", (760, 1300), 0.6, t, rim=GOLD, rim_a=0.6, rot=-20)
+    _actor(c, t, u, p.get("actor"))
+
+
+# ================================================================ T131 Carrington Event
+@E.scene("solar")
+def solar(c, t, u, p):
+    """mode 'sun': a projected image of the sun on a white card with sunspot groups, an astronomer's hand
+    sketching; `flare` in [0,1] bursts two brilliant white kernels over the spots. mode 'aurora': a night town
+    under a sky full of red and green curtains of light reaching low (`tropic` palms for 'near the equator').
+    mode 'wires': telegraph poles and wires along a road at night throwing sparks; `paper` catches fire on a desk;
+    `nobattery` shows the operator with the battery cables hanging loose while the key still clicks."""
+    mode = p.get("mode", "sun")
+    if mode == "sun":
+        S.sky(c, [(0.0, (40, 34, 28)), (1.0, (16, 12, 10))])
+        S.soft_rect(c, 140, 420, 940, 1380, (238, 232, 218), 0.95)
+        c.drawCircle(CX, 880, 330, skia.Paint(AntiAlias=True, Color=col((250, 214, 120))))
+        S.glow(c, CX, 880, 380, (255, 220, 140), 0.3)
+        for (sx, sy, r_) in ((CX - 80, 820, 28), (CX - 40, 850, 18), (CX - 120, 860, 14), (CX + 120, 960, 16)):
+            c.drawCircle(sx, sy, r_, skia.Paint(AntiAlias=True, Color=col((60, 40, 20))))
+        fl = p.get("flare", 0.0)
+        if fl > 0.01:
+            a_ = clamp(1 - abs(u - 1.2) / 1.2) * fl
+            for (fx, fy) in ((CX - 70, 800), (CX - 30, 880)):
+                S.glow(c, fx, fy, 70 * a_, WHITE, a_); S.glow(c, fx, fy, 160 * a_, (255, 250, 230), 0.5 * a_)
+        def hand(cc):
+            hx = 760 + 30 * math.sin(u * 1.5)
+            cc.drawOval(skia.Rect.MakeLTRB(hx - 40, 1300, hx + 80, 1380), _wpaint()); cc.drawRect(skia.Rect.MakeLTRB(hx + 40, 1330, W + 40, 1420), _wpaint())
+            cc.drawLine(hx - 20, 1320, hx - 80, 1250, skia.Paint(AntiAlias=True, Color=col(WHITE), StrokeWidth=8))
+        S.silo(c, hand, tint=(40, 30, 26), rim=AMBER, rim_a=0.5)
+        return
+    if mode == "aurora":
+        S.sky(c, [(0.0, (4, 8, 18)), (1.0, (14, 16, 30))])
+        S.motes(c, t, 80, (230, 236, 255), 0.6, y1=900, speed=0)
+        for k_, colr in enumerate(((80, 255, 150), (255, 80, 110), (120, 255, 190))):
+            pth = skia.Path(); base = 520 + k_ * 160
+            pth.moveTo(-50, base)
+            for x in range(-50, W + 80, 40):
+                pth.lineTo(x, base + 80 * math.sin(x * 0.006 + u * 0.6 + k_))
+            pth.lineTo(W + 50, base - 520); pth.lineTo(-50, base - 520); pth.close()
+            c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col(colr, 0.22), BlendMode=skia.BlendMode.kPlus,
+                                       MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 40)))
+        _hills(c, 1300, 20, 0.004, (8, 10, 14))
+        if p.get("tropic"):
+            for x in (180, 820):
+                _ln(c, x, 1310, x + 30, 980, (8, 10, 14), 18)
+                for a_ in range(6):
+                    aa = a_ * math.pi / 5 + math.pi
+                    _ln(c, x + 30, 980, x + 30 + 160 * math.cos(aa), 980 + 80 * math.sin(aa) + 60, (8, 10, 14), 10)
+        for i in range(8):
+            S.hut(c, 260 + i * 80 if not p.get("tropic") else 420 + i * 30, 1330, 0.25) if i < 3 else None
+        _actor(c, t, u, p.get("actor"))
+        return
+    S.sky(c, [(0.0, (8, 10, 20)), (1.0, (20, 22, 34))])                                               # 'wires'
+    if p.get("desk"):
+        S.soft_rect(c, 0, 1180, W, 1260, (70, 50, 36), 1.0)
+        E.actor(c, "stand", (380, 1180), 0.8, t, facing=1, rim=AMBER, rim_a=0.55, fear=0.5)
+        S.soft_rect(c, 520, 1120, 640, 1180, (60, 60, 64), 1.0)                                       # the key
+        if p.get("nobattery"):
+            S.soft_rect(c, 760, 1180, 900, 1260, (40, 40, 44), 1.0)
+            _ln(c, 780, 1180, 760, 1330, (180, 60, 40), 5); _ln(c, 880, 1180, 900, 1330, (40, 40, 160), 5)
+        if p.get("paper"):
+            S.soft_rect(c, 660, 1150, 820, 1180, (230, 220, 200), 1.0)
+            S.glow(c, 740, 1130, 60 + 20 * math.sin(u * 10), (255, 150, 60), 0.8)
+        for i in range(8):
+            k = (u * 2 + i / 8.0) % 1.0
+            S.glow(c, 580 + 80 * math.cos(i), 1110 - 60 * k, 10, (180, 220, 255), 0.9 * (1 - k))
+        return
+    _fill(c, [(0, 1400), (W, 1400), (W, H), (0, H)], (14, 14, 18))
+    for i in range(4):
+        x = 120 + i * 300; top = 700 + i * 40
+        _ln(c, x, 1400, x, top, (30, 26, 24), 16)
+        _ln(c, x - 80, top + 30, x + 80, top + 30, (30, 26, 24), 10)
+    for w_ in range(3):
+        pth = skia.Path(); pth.moveTo(-20, 740 + w_ * 20)
+        for i in range(4):
+            x = 120 + i * 300; pth.quadTo(x - 150, 790 + w_ * 20 + i * 40, x, 730 + w_ * 20 + i * 40)
+        c.drawPath(pth, skia.Paint(AntiAlias=True, Color=col((60, 60, 70)), Style=skia.Paint.kStroke_Style, StrokeWidth=3))
+    r = np.random.RandomState(int(u * 6))
+    for i in range(4):
+        x = 120 + i * 300; y = 730 + i * 40
+        S.glow(c, x, y, 40 + r.uniform(0, 40), (180, 220, 255), 0.9)
+        for j in range(6):
+            _ln(c, x, y, x + r.uniform(-90, 90), y + r.uniform(-60, 100), (220, 240, 255), 3, 0.9, add=True)
