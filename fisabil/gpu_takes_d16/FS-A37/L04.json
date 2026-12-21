@@ -1,23 +1,24 @@
 {
  "k": 8,
- "path": "/tmp/takes/FS-A37_r/L04.c5.wav",
  "score": 3,
  "ear_bad": [],
  "sound": [
   [
-   "بِتِجْرِي",
+   "تَلَاتِين",
    "not_like_moaz",
-   "said [b i ^ i j r i], he says [i tt i k l i] (distance 1.1)"
+   "said [t a l aa t i n], he says [t a l a t i n] (distance 0.8)"
   ]
  ],
- "pauses": [],
+ "pauses": [
+  {
+   "after": "الشمس",
+   "gap": 0.36,
+   "at": 1.63,
+   "kind": "after punctuation"
+  }
+ ],
  "voice_bad": [],
- "same": [
-  [
-   "الأرض",
-   0.484
-  ]
- ],
+ "same": [],
  "vowel": [],
  "heavy_bad": [],
  "hes": [],
@@ -27,67 +28,66 @@
   "E": "الارض بتجري حوالين الشمس تلاتين كيلو في كل لحظه",
   "C": "الأرض بتجري حوالين الشمس تلاتين كيلو في كل لحظة"
  },
- "phones": "< i l < a r D I b i ^ i j r i H a w a l ii n i $$ a m s i t a l a t i n k ii l u f k u ll u l < a H S A",
- "ipa": "e l a r d u b i t i ɡ r i h a w a r iː n i ʃ ʃ a m s t e l e t iː ŋ k iː l uː f k u l l u l a x z o",
+ "phones": "a l < a r D I b i t i j r i H a w a l ii n i $$ a m s i t a l aa t i n k ii l u f u k u ll u l a H S A",
+ "ipa": "e l a r d a b i t e ɡ r i h a w a l iː n e ʃ a m s t e l e t iː n k iː l u f k u l l u l a x z a",
  "words": [
   [
    "الأرض",
    0.0,
-   0.43
+   0.38
   ],
   [
    "بتجري",
-   0.43,
-   0.87
+   0.38,
+   0.76
   ],
   [
    "حوالين",
-   0.87,
-   1.27
+   0.76,
+   1.16
   ],
   [
    "الشمس",
-   1.27,
-   1.83
+   1.16,
+   1.62
   ],
   [
    "تلاتين",
-   1.83,
-   2.26
+   1.62,
+   2.25
   ],
   [
    "كيلو",
-   2.26,
-   2.78
+   2.25,
+   2.77
   ],
   [
    "في",
-   2.78,
-   2.92
+   2.77,
+   2.87
   ],
   [
    "كل",
-   2.92,
-   3.1
+   2.87,
+   3.09
   ],
   [
    "لحظة!",
-   3.1,
-   3.54
+   3.09,
+   3.59
   ]
  ],
  "say": "الأَرْض بِتِجْرِي حَوَالِين الشَّمْس، تلاتين كِيلُو في كُلّ لَحْظَة!",
- "i": 4,
  "text": "الأرض بتجري حوالين الشمس… تلاتين كيلو في كل لحظة!",
- "takes": 6,
- "sec": 535,
- "all_scores": [
-  5,
-  10,
-  7,
-  5,
-  7,
-  3
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A37_L04_line/L04.c14.wav",
+   "say": "الأَرْض بِتِجْرِي حَوَالِين الشَّمْس، تلاتين كِيلُو في كُلّ لَحْظَة!",
+   "pace": 0.1
+  }
+ ]
 }
