@@ -114,7 +114,7 @@ def shots(T):
         for k, h in enumerate(S.houses):
             h.scale = (K.back_out(K.seg(t, 0.1 + 0.2 * k, 0.5 + 0.2 * k)),) * 3
         for k, s in enumerate(S.stations):
-            tk = (T.w(1, 2), T.w(1, 4), T.w(1, 6))[k]
+            tk = (T.w(1, 3), T.w(1, 4), T.w(1, 5))[k]
             s.scale = (K.back_out(K.seg(t, tk, tk + 0.4)),) * 3
         top(u)
     add(0.0, b0, a0, "meet", PAPER)
@@ -200,9 +200,9 @@ def overlays(T):
         O.append(k)
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.l1(0) + 0.1, text="ثلاثة بيوت", x=0.5, y=0.1, size=120, fill=Y_)
-    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="الماء", anchor="s0", dy=60, size=80, bg=B)
+    add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="الماء", anchor="s0", dy=60, size=80, bg=B)
     add(type="card", t0=T.w(1, 4), t1=T.l1(1) + 0.1, text="الكهرباء", anchor="s1", dy=130, size=80, bg=Y_)
-    add(type="card", t0=T.w(1, 6), t1=T.l1(1) + 0.1, text="الغاز", anchor="s2", dy=60, size=80, bg=(255, 170, 90))
+    add(type="card", t0=T.w(1, 5), t1=T.l1(1) + 0.1, text="الغاز", anchor="s2", dy=60, size=80, bg=(255, 170, 90))
     add(type="card", t0=T.w(2, 6), t1=T.l1(2) + 0.1, text="البيوت الثلاثة", x=0.5, y=0.1, size=100, bg=W_)
     add(type="card", t0=T.w(3, 0), t1=T.l1(3) + 0.1, text="بتسعة خطوط", x=0.5, y=0.1, size=110, bg=Y_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(4) + 0.1, text="لا تتقاطع أبدا", x=0.5, y=0.19, size=100, bg=R)
@@ -217,12 +217,12 @@ def overlays(T):
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="فوق المقبض", anchor="handle", dy=-40, size=100, bg=G_)
     add(type="card", t0=T.w(13, 0), t1=T.l1(13) + 0.1, text="شكل السطح", x=0.5, y=0.1, size=110, bg=Y_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 2), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="ترفع يدك السيارة", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="ترفع يدك وحدها السيارة", x=0.5, y=0.14, size=88, bg=W_)
     return O
 
 
 def sfx(T):
-    return [("pop", 0.1), ("pop", 0.3), ("pop", 0.5), ("pop", T.w(1, 2)), ("pop", T.w(1, 4)), ("pop", T.w(1, 6)),
+    return [("pop", 0.1), ("pop", 0.3), ("pop", 0.5), ("pop", T.w(1, 3)), ("pop", T.w(1, 4)), ("pop", T.w(1, 5)),
             ("pop", T.w(3, 0)), ("sting", T.l0(5)), ("whoosh", T.l0(6), -10), ("buzz", T.w(7, 6)),
             ("pop", T.w(8, 5)), ("stamp", T.w(10, 7)), ("pop", T.w(11, 2)), ("whoosh", T.l0(12), -8),
             ("ding", T.w(12, 3)), ("ding", T.w(13, 0)), ("ding", T.l0(14)), ("pop", T.w(14, 2))]

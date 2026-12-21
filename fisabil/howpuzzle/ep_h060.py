@@ -21,7 +21,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["البالونات", "المطاط", "المضغوط", "المصنع", "فارغة", "تزال", "تميل", "الحبل", "تتدحرج", "العجيب",
+HIGHLIGHT = ["البالونات", "المطاط", "المضغوط", "المصنع", "المطوية", "تزال", "تميل", "الحبل", "تتدحرج", "العجيب",
              "نصف", "تطفو", "رافعات", "البيوت"]
 
 SKY = {"bg": "grad:8fd0ff:fff2d8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
@@ -201,7 +201,7 @@ def overlays(T):
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="أكياس المطاط", anchor="bag", dy=-50, size=100, bg=W_)
     add(type="card", t0=T.w(1, 5), t1=T.l1(1) + 0.1, text="بالهواء المضغوط", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="text", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="فكيف تصل إلى البحر؟", x=0.5, y=0.12, size=100, fill=Y_)
-    add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="فارغة", anchor="bags", dy=-40, size=110, bg=W_)
+    add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="المطوية", anchor="bags", dy=-40, size=110, bg=W_)
     add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="ينفخونها", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(5, 0), t1=T.l1(5) + 0.1, text="تزال القواعد", x=0.5, y=0.13, size=105, bg=R)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="تميل نحو البحر", x=0.5, y=0.13, size=100, bg=W_)

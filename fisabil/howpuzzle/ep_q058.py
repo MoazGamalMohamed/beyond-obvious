@@ -84,7 +84,7 @@ def shots(T):
         for k, g in enumerate(S.cards):
             tk = (T.w(1, 2), T.w(1, 4), T.w(2, 1), T.w(2, 3))[k]
             g.location.z = 0.06 + 0.35 * math.sin(math.pi * K.seg(t, tk, tk + 0.4))
-        K.cam_orbit((0, 0, 0.0), 11.0 - 1.0 * u, -12 + 12 * u, 48, 30)
+        K.cam_orbit((0, 0, 0.0), 12.5 - 1.0 * u, -12 + 12 * u, 48, 30)
     add(T.l0(1), b1, a1, "table", TABLE)
 
     # ---------------- the rule: red in front means a circle behind ----------------
@@ -100,9 +100,9 @@ def shots(T):
     add(T.l0(3), b3, a3, "rule", TABLE)
 
     def a4(S, u, lt, t):
-        K.cam_orbit((0, 0, 0.0), 10.5 - 1.5 * u, 8 - 8 * u, 52, 30)
+        K.cam_orbit((0, 0, 0.0), 12.5 - 1.0 * u, 8 - 8 * u, 52, 30)
     add(T.l0(4), b1, a4, "ask", TABLE)
-    add(T.l0(5), b1, lambda S, u, lt, t: K.cam_orbit((0, 0, 0.0), 10.0 - 1.0 * u, 0, 56, 30), "pause", DARK)
+    add(T.l0(5), b1, lambda S, u, lt, t: K.cam_orbit((0, 0, 0.0), 12.0 - 0.5 * u, 0, 56, 30), "pause", DARK)
 
     # ---------------- most people: red and circle. Red is right, circle tells nothing ----------------
     def a6(S, u, lt, t):
@@ -112,7 +112,7 @@ def shots(T):
         flip(S.cards[2], K.seg(t, T.l0(8), T.w(8, 1)))
         if t >= T.l0(8):
             S.cards[0].location.z = 0.06
-        K.cam_orbit((0, 0, 0.0), 10.0 - 1.5 * u, -6 + 6 * u, 52, 30)
+        K.cam_orbit((0, 0, 0.0), 12.5 - 1.0 * u, -6 + 6 * u, 52, 30)
     add(T.l0(6), b1, a6, "wrong", TABLE)
 
     # ---------------- the forgotten card: the square. Red behind it would break the rule ----------------
@@ -122,7 +122,7 @@ def shots(T):
         S.cards[3].location.z = 0.06 + 0.4 * K.ease(K.seg(t, T.w(10, 4), T.we(10)))
         flip(S.cards[3], K.seg(t, T.l0(11), T.w(11, 2)), lift=1.6)
         f = K.ease(K.seg(t, T.l0(10), T.w(10, 3)))
-        K.cam_orbit((K.mix(0, -1.1, f), K.mix(0, -1.5, f), 0.0), K.mix(10.0, 6.5, f), 0, K.mix(52, 46, f), 30)
+        K.cam_orbit((K.mix(0, -1.1, f), K.mix(0, -1.5, f), 0.0), K.mix(12.0, 6.5, f), 0, K.mix(52, 46, f), 30)
     add(T.l0(10), b1, a10, "square", TABLE)
 
     # ---------------- the answer: red and square ----------------
@@ -133,7 +133,7 @@ def shots(T):
     def a12(S, u, lt, t):
         for k in (0, 3):
             S.cards[k].location.z = 0.06 + 0.4 * K.ease(K.seg(t, T.w(12, 1), T.w(12, 2)))
-        K.cam_orbit((0, 0, 0.0), 11.0 - 1.0 * u, 0, 56, 30)
+        K.cam_orbit((0, 0, 0.0), 12.5 - 0.8 * u, 0, 56, 30)
     add(T.l0(12), b12, a12, "answer", TABLE)
 
     # ---------------- at the universities: most students got it wrong ----------------

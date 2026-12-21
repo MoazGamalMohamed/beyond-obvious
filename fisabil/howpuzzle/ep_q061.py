@@ -17,7 +17,7 @@ except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
 HIGHLIGHT = ["البضاعة", "أربعين", "الكفتين", "أقل", "أوزانها", "ستة", "الحيلة", "أربعة", "الواحد", "الثلاثة",
-             "التسعة", "والعشرون", "أضعاف", "الفرق", "الأربعين", "مئات", "الشوك"]
+             "التسعة", "والعشرون", "أضعاف", "الفرق", "الأربعين", "مئات", "الشوك", "الإغلاق"]
 
 WARM = {"bg": "grad:ffe1c0:ff9f7a", "clouds": False, "vignette": 0.25}
 DARK = {"bg": "grad:221430:4a2a3c", "clouds": False, "vignette": 0.45}
@@ -190,8 +190,8 @@ def shots(T):
         for k, w in enumerate(S.fw):
             tk = T.l0(13) + 0.25 * k
             w.scale = (K.back_out(K.seg(t, tk, tk + 0.3)),) * 3
-        tilt(S, -0.12 * (1 - K.ease(K.seg(t, T.l0(13) + 0.6, T.w(13, 5)))))
-        S.boss.pose(t, arms=(1.0, 1.0), mouth=0.4 if t > T.w(13, 5) else 0.0, brow=0.4)
+        tilt(S, -0.12 * (1 - K.ease(K.seg(t, T.l0(13) + 0.6, T.w(13, 6)))))
+        S.boss.pose(t, arms=(1.0, 1.0), mouth=0.4 if t > T.w(13, 6) else 0.0, brow=0.4)
         K.cam_orbit((0.3, 0, 2.0), 20.0 - 1.0 * u, -4, 8, 30)
     add(T.l0(13), b13, a13, "forty", WARM)
 
@@ -244,14 +244,14 @@ def overlays(T):
         add(type="card", t0=T.w(9, wi), t1=T.l1(9) + 0.1, text=txt, anchor="t%d" % k, dy=-50 - 45 * (k % 2),
             size=70, bg=Y_)
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="ثلاثة أضعاف", x=0.5, y=0.12, size=110, bg=W_)
-    add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="كيلوين", x=0.5, y=0.12, size=110, bg=Y_)
+    add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="كيلوين", x=0.5, y=0.12, size=110, bg=Y_)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="الثلاثة", anchor="right", dy=70, size=85, bg=W_)
     add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="الواحد", anchor="left", dy=70, size=85, bg=W_)
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="الفرق", x=0.5, y=0.21, size=110, bg=G_)
-    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.1, text="حتى الأربعين", x=0.5, y=0.12, size=110, bg=G_)
+    add(type="card", t0=T.w(13, 6), t1=T.l1(13) + 0.1, text="حتى الأربعين", x=0.5, y=0.12, size=110, bg=G_)
     add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.1, text="مئات السنين", x=0.5, y=0.12, size=110, bg=W_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="بذور الشوك", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 6), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(15, 6), t1=T.l1(15) + 0.6, text="شريط الإغلاق", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -260,7 +260,7 @@ def sfx(T):
             ("sting", T.l0(4)), ("pop", T.w(5, 3)), ("pop", T.w(5, 4)), ("pop", T.w(5, 5)), ("groan", T.w(6, 1), -10),
             ("whoosh", T.w(7, 3), -8), ("ding", T.w(8, 2)), ("pop", T.w(9, 0)), ("pop", T.w(9, 1)), ("pop", T.w(9, 2)),
             ("pop", T.w(9, 3)), ("pop", T.w(10, 2)), ("clang", T.w(11, 4), -8), ("clang", T.w(11, 7), -8),
-            ("ding", T.w(12, 0)), ("ding", T.w(13, 5)), ("pop", T.w(14, 3)), ("ding", T.l0(15)), ("pop", T.w(15, 5))]
+            ("ding", T.w(12, 0)), ("ding", T.w(13, 6)), ("pop", T.w(14, 3)), ("ding", T.l0(15)), ("pop", T.w(15, 6))]
 
 
 def music_cues(T):

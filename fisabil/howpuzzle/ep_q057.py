@@ -87,7 +87,7 @@ def shots(T):
             else:
                 o.location = (K.mix(x0, x1, f), K.mix(0.9, -0.1, f), 0.84 + 1.2 * math.sin(math.pi * f) + 0.62 * f)
                 o.rotation_euler = (math.pi / 2 * f, 0, 0)
-        K.cam_orbit((0, 0.6, 1.0), 11.5 - 1.0 * u, -8 + 10 * u, 22, 30)
+        K.cam_orbit((0, 0.6, 1.2), 17.0 - 1.0 * u, -8 + 10 * u, 22, 30)
     add(0.0, b0, a0, "stuff", DESK)
 
     # ---------------- the question: none in the right one? and with a hundred? ----------------
@@ -102,7 +102,8 @@ def shots(T):
         for i in range(10):
             for j in range(10):
                 c = (i * 3 + j * 7) % 4
-                g, _ = envelope("m%d_%d" % (i, j), (-6.3 + 1.4 * i, 3.0 + 1.6 * j, 0), COLS[c], COLS[(c + 1 + (i + j) % 3) % 4])
+                g, _ = envelope("m%d_%d" % (i, j), (-6.3 + 1.4 * i, 3.0 + 1.6 * j, 0.05), COLS[c], COLS[(c + 1 + (i + j) % 3) % 4])
+                g.rotation_euler.x = -math.pi / 2       # lying face up, so the hundred read from above
                 S.many.append(g)
         S.anchors.update(four=(0, 0, 2.6), many=(0, 10.0, 3.5))
 
@@ -114,14 +115,14 @@ def shots(T):
             K.cam_orbit((0, 0, 0.6), 12.0 - 1.0 * K.seg(t, T.l0(2), T.l1(2)), 0, 14, 30)
         else:
             f = K.ease(K.seg(t, T.l0(3), T.w(3, 3)))
-            K.cam_orbit((0, K.mix(0, 9.0, f), K.mix(0.6, 1.0, f)), K.mix(11.0, 32.0, f), 0, K.mix(14, 38, f), 30)
+            K.cam_orbit((0, K.mix(0, 10.2, f), K.mix(0.6, 0.0, f)), K.mix(11.0, 46.0, f), 0, K.mix(14, 60, f), 30)
     add(T.l0(2), b1, a1, "question", DESK)
 
     # ---------------- pause ----------------
     def ap(S, u, lt, t):
         for g in S.many:
             K.hide(g, False)
-        K.cam_orbit((0, 9.0, 1.0), 32.0 - 2.0 * u, 0, 38, 30)
+        K.cam_orbit((0, 10.2, 0.0), 46.0 - 2.0 * u, 0, 60, 30)
     add(T.l0(4), b1, ap, "pause", DARK)
 
     # ---------------- most people: tiny chance ----------------
@@ -162,16 +163,16 @@ def shots(T):
     def b9(S):
         K.box("floor", (0, 2.0, -0.05), (80, 60, 0.1), "wood")
         S.wall = []
-        for i in range(10):
-            for j in range(10):
+        for i in range(5):                      # five columns of twenty: all hundred fit the tall frame
+            for j in range(20):
                 c = (i * 5 + j * 3) % 4
-                g, _ = envelope("w%d_%d" % (i, j), (-6.3 + 1.4 * i, 0.0, 0.9 * j), COLS[c], COLS[(c + 1 + (i * j) % 3) % 4],
+                g, _ = envelope("w%d_%d" % (i, j), (-2.8 + 1.4 * i, 0.0, 0.75 * j), COLS[c], COLS[(c + 1 + (i * j) % 3) % 4],
                                 s=0.8)
                 S.wall.append(g)
-        S.anchors.update(wall=(0, 0, 9.5))
+        S.anchors.update(wall=(0, 0, 15.5))
 
     def a9(S, u, lt, t):
-        K.cam_orbit((0, 0, 4.0), 22.0 - 1.5 * u, -14 + 10 * u, 6, 30)
+        K.cam_orbit((0, 0, 7.4), 26.0 - 1.0 * u, -8 + 8 * u, 6, 30)
     add(T.l0(9), b9, a9, "hundred", BOARD)
 
     # ---------------- why: each letter less likely, but more letters: a balance ----------------

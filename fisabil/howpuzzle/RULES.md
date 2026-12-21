@@ -124,3 +124,12 @@ Listener catches (fork C, Apr 21-30; reword, never retry):
 Framing: the portrait frame is NARROW. Visible width ≈ 0.4 × camera distance at lens 30 (≈ 0.6 × at lens 20). Size every wide shot from that, and for long thin things (a rope, a row, a floor) look straight down and turn the camera so the long axis runs up the frame.
 Clear glasses: Workbench has no transparency; draw a glass as its back half wall + rim torus + base so the water shows.
 Cards: when a script line is reworded, re-check every card on that line (a card must quote contiguous narrated words).
+Listener catches (fork B, Apr 11-20; reword, never retry):
+- helping kasra of a dual before «ال» is swallowed: «وَجْهَيِ الْبِطَاقَةْ»; say it another way («عَلَى وَجْهِ كُلِّ بِطَاقَةْ»).
+- pausal words ending in two consonants lose the last one: «بِمِتْرْ», «ثِقْلْ», «كِيلُوَيْنْ»; use the accusative pausal -ā («مِتْرَا») or keep the word mid-phrase.
+- pausal hamza after long ā is misheard («الْكَهْرَبَاءْ،»): keep it inside the phrase («لِلْمَاءِ وَالْكَهْرَبَاءِ وَالْغَازْ»).
+- ذ heard as ث («بُذُور», «حِذَائِكْ»); pausal 2nd person «ـِكْ» drops («سَيَّارَتِكْ»): use the definite noun («السَّيَّارَهْ»).
+- consonant slips: «فَارِغَهْ» غ→ق; «مَهْمَا» m→n; «فَرْوِ» f→ث; «السَّقْفِ» after «عَنِ» ق→ط; «الْمُسَطَّحَهْ» gets an extra ح.
+- vowel slips: line-initial «تَحْتَ» a→u; «أَرْخَوُا» (wasla after -aw) loses its vowel (use «يُرْخُونَ»); «الْحَلُّ» after a pause; «تَزِنُ كُلَّ»; «ثِمَارَ» a→u.
+Teasers must not show the next puzzle's answer (a hall with the route drawn, a map already in four colours): build the next scene in its question state.
+Scene code: an anim must return a dict or None (a one-line lambda returning a tuple breaks post.py); K.hide on a Bean needs bean.root; kit3d.cam_look(roll=...) uses a stale matrix (blank frame), so roll the camera with a quaternion as ep_q059.camr does.

@@ -234,7 +234,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(0, 3), t1=T.l1(0) + 0.1, code="2705", x=0.5, y=0.22, size=110)
     add(type="card", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="قفاز الصوف", x=0.5, y=0.13, size=110, bg=W_)
     add(type="emoji", t0=T.w(1, 7), t1=T.l1(1) + 0.1, code="274c", x=0.5, y=0.22, size=110)
-    add(type="text", t0=T.l0(2), t1=T.l1(2) + 0.1, text="فكيف تعرف إصبعك؟", x=0.5, y=0.12, size=105, fill=Y_)
+    add(type="text", t0=T.l0(2), t1=T.l1(2) + 0.1, text="فكيف تعرف الشاشة إصبعك؟", x=0.5, y=0.12, size=90, fill=Y_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="الأسلاك الشفافة", x=0.5, y=0.12, size=100, bg=W_)
     add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="بالطول", x=0.33, y=0.2, size=100, bg=B)
     add(type="card", t0=T.w(4, 3), t1=T.l1(4) + 0.1, text="بالعرض", x=0.67, y=0.2, size=100, bg=(255, 170, 90))

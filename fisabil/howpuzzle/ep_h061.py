@@ -20,7 +20,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["بيدك", "عشرين", "الرافعة", "بالزيت", "الضيق", "الواسع", "الضغط", "نفسه", "قوة", "ثمن",
+HIGHLIGHT = ["بيدك", "عشرين", "الرافعة", "زيتا", "الضيق", "الواسع", "الضغط", "نفسه", "قوة", "ثمن",
              "سنتيمترا", "الذراع", "الصمام", "فرامل", "التاجر"]
 
 SKY = {"bg": "grad:8fd0ff:fff2d8", "clouds": True, "sun": (0.5, -0.6, 0.6)}
@@ -140,22 +140,22 @@ def shots(T):
     def b7(S):
         K.box("plate", (0, 0, -0.1), (20, 20, 0.2), "dark")
         r = 0.6
-        S.small = K.cyl("small", (-3.6, 0, 0.1), r, 0.2, "orange", verts=32)
+        S.small = K.cyl("small", (0, 4.4, 0.1), r, 0.2, "orange", verts=32)
         Rb = r * math.sqrt(20.0)                 # twenty times the area
-        K.cyl("big", (1.4, 0, 0.05), Rb + 0.12, 0.1, "metal", verts=64)
+        K.cyl("big", (0, -0.8, 0.05), Rb + 0.12, 0.1, "metal", verts=64)
         S.tiles = []
         for k in range(20):
             a0, a1 = 2 * math.pi * k / 20, 2 * math.pi * (k + 1) / 20
             pts = [(0.0, 0.0)] + [(Rb * math.cos(a0 + (a1 - a0) * j / 6), Rb * math.sin(a0 + (a1 - a0) * j / 6))
                                   for j in range(7)]
-            S.tiles.append(K.poly_prism("wd%d" % k, pts, 0.12, "orange" if k % 2 else "yellow", loc=(1.4, 0, 0.18),
+            S.tiles.append(K.poly_prism("wd%d" % k, pts, 0.12, "orange" if k % 2 else "yellow", loc=(0, -0.8, 0.18),
                                         rot=(math.pi / 2, 0, 0)))
-        S.anchors.update(small=(-3.6, 0, 1.2), big=(1.4, 0, 3.2))
+        S.anchors.update(small=(0, 4.4, 1.2), big=(0, -0.8, 3.2))
 
     def a7(S, u, lt, t):
         for k, tl in enumerate(S.tiles):
             K.hide(tl, t < T.w(7, 2) + 0.06 * k)
-        K.cam_orbit((-0.6, 0, 0.0), 15.0 - 1.0 * u, 0, 72, 28)
+        K.cam_orbit((0, 1.4, 0.0), 15.0 - 0.8 * u, 0, 72, 28)
     add(T.l0(7), b7, a7, "area", BLUE)
 
     # ---------------- the price: twenty centimetres of pushing for one centimetre of lift ----------------
@@ -217,7 +217,7 @@ def overlays(T):
     add(type="text", t0=0.0, t1=T.l1(0) + 0.1, text="بيدك وحدها!", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="أثقل منك عشرين مرة", x=0.5, y=0.12, size=90, bg=W_)
     add(type="text", t0=T.l0(2), t1=T.l1(2) + 0.1, text="فما السر؟", x=0.5, y=0.12, size=120, fill=Y_)
-    add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="بالزيت", anchor="oil", dy=-20, size=105, bg=(255, 170, 90))
+    add(type="card", t0=T.w(3, 4), t1=T.l1(3) + 0.1, text="زيتا", anchor="oil", dy=-20, size=105, bg=(255, 170, 90))
     add(type="card", t0=T.w(4, 1), t1=T.l1(4) + 0.1, text="الضيق", anchor="narrow", dy=-30, size=100, bg=W_)
     add(type="card", t0=T.w(5, 1), t1=T.l1(5) + 0.1, text="الواسع", anchor="wide", dy=-30, size=100, bg=W_)
     add(type="card", t0=T.w(6, 2), t1=T.l1(6) + 0.1, text="الضغط نفسه", x=0.5, y=0.12, size=105, bg=Y_)
@@ -229,7 +229,7 @@ def overlays(T):
     add(type="card", t0=T.w(10, 6), t1=T.l1(10) + 0.1, text="سنتيمترا", anchor="rr", dy=-40, size=85, bg=Y_)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="تكرر الحركة", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="الصمام", anchor="valve", dy=-40, size=105, bg=R)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="فرامل سيارتك", x=0.5, y=0.12, size=105, bg=Y_)
+    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="فرامل السيارة", x=0.5, y=0.12, size=105, bg=Y_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 2), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="أثقال الميزان", x=0.5, y=0.14, size=105, bg=W_)
     return O

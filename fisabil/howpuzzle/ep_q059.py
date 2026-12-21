@@ -19,7 +19,7 @@ try:
 except ImportError:      # post.py imports this file outside Blender
     K = PR = None
 
-HIGHLIGHT = ["العنكبوت", "بمتر", "الذبابة", "ثلاثون", "عشر", "يطير", "أقصر", "السقف", "مترا", "ثلاثين",
+HIGHLIGHT = ["العنكبوت", "الذبابة", "ثلاثون", "عشر", "يطير", "أقصر", "السقف", "مترا", "ثلاثين",
              "العلبة", "المستقيم", "خمسة", "أربعون", "بمترين", "البالونات"]
 
 WARM = {"bg": "grad:ffe1c0:ff9f7a", "clouds": False, "vignette": 0.25}
@@ -206,9 +206,9 @@ def overlays(T):
         O.append(k)
     Y_, W_, G_, R = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90)
     add(type="card", t0=T.w(0, 3), t1=T.l1(1) + 0.1, text="العنكبوت", x=0.5, y=0.12, size=115, bg=W_)
-    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="تحت السقف بمتر", x=0.5, y=0.21, size=95, bg=Y_)
+    add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="عن سقفها مترا", x=0.5, y=0.21, size=95, bg=Y_)
     add(type="card", t0=T.w(2, 4), t1=T.l1(2) + 0.1, text="الذبابة", x=0.5, y=0.12, size=115, bg=W_)
-    add(type="card", t0=T.w(2, 5), t1=T.l1(2) + 0.1, text="فوق الأرض بمتر", x=0.5, y=0.21, size=95, bg=Y_)
+    add(type="card", t0=T.w(2, 6), t1=T.l1(2) + 0.1, text="عن الأرض مترا", x=0.5, y=0.21, size=95, bg=Y_)
     add(type="card", t0=T.w(3, 2), t1=T.l1(4) + 0.1, text="ثلاثون مترا", anchor="len", dy=30, size=95, bg=Y_)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اثنا عشر مترا", x=0.5, y=0.12, size=95, bg=W_)
     add(type="text", t0=T.l0(5), t1=T.l1(5) + 0.1, text="ما أقصر الطرق؟", x=0.5, y=0.12, size=110, fill=Y_)
@@ -229,7 +229,7 @@ def overlays(T):
 
 
 def sfx(T):
-    return [("tick", 0.1), ("pop", T.w(0, 3)), ("pop", T.w(1, 2)), ("whoosh", T.l0(2), -8), ("pop", T.w(2, 3)),
+    return [("tick", 0.1), ("pop", T.w(0, 3)), ("pop", T.w(1, 3)), ("whoosh", T.l0(2), -8), ("pop", T.w(2, 3)),
             ("pop", T.w(3, 2)), ("pop", T.w(4, 3)), ("pop", T.l0(5)), ("sting", T.l0(6)), ("pop", T.w(8, 1)),
             ("pop", T.w(8, 3)), ("pop", T.w(8, 5)), ("pop", T.l0(9)), ("whoosh", T.l0(10), -6),
             ("whoosh", T.w(10, 3), -6), ("ding", T.w(11, 3)), ("ding", T.w(12, 2)), ("stamp", T.w(13, 1)),
