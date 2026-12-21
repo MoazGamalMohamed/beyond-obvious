@@ -98,15 +98,21 @@ def sc_hook(c, t):
     stage(c, t, ground=False)
     wy = 1120
     water(c, t, wy)
-    # a line of people on a long pier/shore leaping in, rippling from left to right
+    # a line of people on a long pier leaping in, rippling from left to right
+    stroke(c, line((30, 1072), (1050, 1072)), (200, 170, 130), 8, 1.0, 0.4)
+    for px_ in range(60, 1050, 140):
+        stroke(c, line((px_, 1072), (px_, 1180)), (200, 170, 130), 6, 0.8, 0.2)
     for i in range(22):
-        x = 70 + i * 45
-        d = clamp((t - 0.2 - i * 0.06) / 0.9)
+        x = 60 + i * 42
+        cyc = 2.6                                     # wave after wave of jumpers, so the hook never empties
+        tl = (t + 1.0) % cyc
+        d = clamp((tl - 0.2 - i * 0.03) / 0.9)
         jy = 1060 - 170 * math.sin(math.pi * min(d, 1.0)) + 140 * max(0, d - 0.5) * 2 * (d > 0.5)
         if d >= 1.0:
-            ring(c, x, wy, t, 0.2 + i * 0.06 + 0.9, 40, SEAL, 0.6, 4)
+            t0 = t - tl + 0.2 + i * 0.03 + 0.9
+            ring(c, x, wy, t, t0, 40, SEAL, 0.6, 4)
             continue
-        diver(c, x, min(jy, wy + 10), 1.0, smooth(d), 1.0)
+        diver(c, x + 40 * d, min(jy, wy + 10) if d > 0 else 1058, 1.0, smooth(d), 1.0)
     text(c, "8,100,000,000 PEOPLE", W / 2, 1360, 60, PPL, 1.0)
     # the gauge: a ruler with a mark that refuses to move
     rx = 960
@@ -160,7 +166,7 @@ def tower(c, x, y, h, a=1.0, color=DIM):
 def sc_cube(c, t):
     stage(c, t)
     # scale 0.75 px per m. ground at G; cube ~790 m, building 828 m
-    a_side = 790 * 0.75 * eout(seg(t, T_SQZ - 0.1, T_CUBE + 0.4))      # 0.9 px per m, so it fits the frame
+    a_side = 790 * 0.75 * eout(seg(t, S[2] - 0.04, T_CUBE + 0.4))      # 0.9 px per m, so it fits the frame
     cube(c, 60, G, a_side, t, 1.0, 1.0, color=PPL, w=6)
     if t >= T_TALL - 0.3:
         tower(c, 975, G, 828 * 0.75, seg(t, T_TALL - 0.3, T_TALL), WHITE)
