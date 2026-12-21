@@ -231,7 +231,9 @@ def sc_speed(c, t):
 
 def sc_record(c, t):
     stage(c, t, ground=False)
-    meteors(c, t, 22, 0.8 * seg(t, T_RAIN - 0.6, T_RAIN), seed=8, rate=2.5, rx=540, ry=420, spread=1200)
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 520, W, H))
+    meteors(c, t, 22, 0.8 * seg(t, T_RAIN - 0.6, T_RAIN), seed=8, rate=2.5, rx=540, ry=560, spread=1200)
+    c.restore()
     x0, x1, y0, y1 = 210, 870, 700, 1380
     fill(c, poly((x0, y0), (x1, y0), (x1, y1), (x0, y1)), (60, 45, 30), 0.55)
     stroke(c, poly((x0, y0), (x1, y0), (x1, y1), (x0, y1)), GOLD, 5, 1.0, 0.6)

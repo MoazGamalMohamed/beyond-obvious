@@ -219,7 +219,7 @@ def sc_kit(c, t):
     for f, x, t0, lab in ((beacon, 220, T_BEACON, "BEACON"), (probe, 540, T_PROBE, "PROBE"), (shovel, 860, T_SHOVEL, "SHOVEL")):
         a = seg(t, t0 - 0.15, t0 + 0.1)
         y = 900 - 30 * back(seg(t, t0 - 0.15, t0 + 0.2)) + 30
-        f(c, x, y - 600 * dig, a * (1 - dig))
+        f(c, x, y - 600 * dig, (0.25 + 0.75 * a) * (1 - dig))
         text(c, lab, x, 1180 - 600 * dig, 46, WHITE, a * (1 - dig), wt_="ExtraBold")
     if dig > 0:
         snowpack(c, t, top=1300, a=dig)
