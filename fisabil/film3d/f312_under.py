@@ -29,8 +29,8 @@ SOURCES = [(3, 4, "NASA"), (5, 8, "Hsu 2015, Nature"), (10, 10, "Postberg 2023, 
 def shots(T):
     w = T.w
     return [dict(t0=0, f=live(s_go)), dict(t0=w(1) - .3, f=live(s_edge)), dict(t0=w(2) - .3, f=live(s_suit)), dict(t0=w(3) - .3, f=live(s_shaft)), dict(t0=w(4) - .35, f=live(s_sea)),
-            dict(t0=w(4, 5) - .3, f=live(s_where)), dict(t0=w(5) - .3, f=live(s_vents)), dict(t0=w(5, 7) - .3, f=live(s_ninety)), dict(t0=w(6) - .3, f=live(s_how)), dict(t0=w(7) - .3, f=live(s_grain)),
-            dict(t0=w(7, 6) - .3, f=live(s_up)), dict(t0=w(8) - .3, f=live(s_grow)), dict(t0=w(9) - .3, f=live(s_post)), dict(t0=w(10) - .3, f=live(s_open)), dict(t0=w(10, 4) - .3, f=live(s_light)),
+            dict(t0=w(4, 6) - .3, f=live(s_where)), dict(t0=w(5) - .3, f=live(s_vents)), dict(t0=w(5, 7) - .3, f=live(s_ninety)), dict(t0=w(6) - .3, f=live(s_how)), dict(t0=w(7) - .3, f=live(s_grain)),
+            dict(t0=w(7, 5) - .3, f=live(s_up)), dict(t0=w(8) - .3, f=live(s_grow)), dict(t0=w(9) - .3, f=live(s_post)), dict(t0=w(10) - .3, f=live(s_open)), dict(t0=w(10, 4) - .3, f=live(s_light)),
             dict(t0=w(10, 5) - .2, f=live(s_molecule)), dict(t0=w(11) - .3, f=live(s_chef)), dict(t0=w(12) - .3, f=live(s_life))]
 
 

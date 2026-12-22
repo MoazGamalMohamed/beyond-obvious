@@ -28,7 +28,7 @@ SOURCES = [(1, 1, "NASA"), (3, 3, "NASA")]
 def shots(T):
     w = T.w
     return [dict(t0=0, f=live(s_edge)), dict(t0=w(0, 1) - .3, f=live(s_reveal)), dict(t0=w(1) - .3, f=live(s_say)), dict(t0=w(1, 2) - .3, f=live(s_peaks)), dict(t0=w(2) - .3, f=live(s_hand)),
-            dict(t0=w(3) - .3, f=live(s_race)), dict(t0=w(4) - .3, f=live(s_big)), dict(t0=w(5) - .3, f=live(s_stuck)), dict(t0=w(5, 1) - .2, f=live(s_shout)), dict(t0=w(6) - .3, f=live(s_ride)),
+            dict(t0=w(3) - .3, f=live(s_race)), dict(t0=w(4) - .3, f=live(s_big)), dict(t0=T.we(4) + .10, f=live(s_stuck)), dict(t0=w(5, 1) - .2, f=live(s_shout)), dict(t0=w(6) - .3, f=live(s_ride)),
             dict(t0=w(7) - .3, f=live(s_lost)), dict(t0=w(7, 2) - .3, f=live(s_cap))]
 
 

@@ -33,7 +33,7 @@ def shots(T):
     w = T.w
     return [dict(t0=0, f=live(s_tape)), dict(t0=w(1) - .3, f=live(s_no)), dict(t0=w(1, 1) - .1, f=live(s_plug)), dict(t0=w(2) - .3, f=live(s_so)), dict(t0=w(2, 3) - .3, f=live(s_gold)),
             dict(t0=w(3) - .3, f=live(s_bill)), dict(t0=w(4) - .3, f=live(s_you)), dict(t0=w(4, 3) - .3, f=live(s_scale)), dict(t0=w(5) - .55, f=live(s_hello)), dict(t0=w(6) - .3, f=live(s_back)),
-            dict(t0=w(7) - .3, f=live(s_victim)), dict(t0=w(8) - .3, f=live(s_rex)), dict(t0=w(8, 1) - .2, f=live(s_follow)), dict(t0=w(9) - .35, f=live(s_eye))]
+            dict(t0=w(7) - .3, f=live(s_victim)), dict(t0=w(8) - .3, f=live(s_rex)), dict(t0=w(8, 2) - .2, f=live(s_follow)), dict(t0=w(9) - .35, f=live(s_eye))]
 
 
 def reel(col=(1, .30, .02)):
