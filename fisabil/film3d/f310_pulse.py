@@ -257,9 +257,9 @@ def s_doctor(S, T):
     ro = K.pbr("rw", (.9, .06, .10), .4, emit=(1, .05, .08), es=1.5)
     RG = [K.prim("torus", "rw", ro, None, loc=(.85, -.55, h(.85, -.55) + .05), major_radius=1, minor_radius=.02, major_segments=100) for _ in range(3)]
     hz = h(-.35, 0)
-    K.tube("hs", [(.85, -.55, h(.85, -.55) + .10), (.70, -.75, .55), (.25, -.75, .45), (.02, -.55, hz + .85), (-.12, -.42, hz + 1.12)], .022, bk)
+    K.tube("hs", [(.85, -.55, h(.85, -.55) + .10), (.70, -.75, .55), (.25, -.75, .45), (-.10, -.55, hz + .62), (-.30, -.44, hz + .84)], .022, bk)
     for s in (-1, 1):
-        K.tube("hs", [(-.12, -.42, hz + 1.12), (-.35 + s * .30, -.36, hz + 1.20), (-.35 + s * .47, -.05, hz + 1.38)], .016, st)
+        K.tube("hs", [(-.30, -.44, hz + .84), (-.33 + s * .30, -.40, hz + .86), (-.35 + s * .52, -.20, hz + 1.02), (-.35 + s * .46, -.02, hz + 1.24)], .016, st)
     S3.lights(1., (0, 0, .9))
 
     def anim(t, lt, u):
@@ -291,13 +291,13 @@ def s_hand(S, T):
         F.move(t)
         k = ease(seg(lt, d - .15, d + .25))
         q = k * (.8 + .2 * math.sin(lt * 14))
-        hands(z, ((.02 - .02 * k, -.50, 1.26, .7, 1.), (-.24 + .05 * k, -.50, 1.26, .7, 1.)))
-        c = Vector((.14, -.62, h(.25, .1) + 1.42))
+        hands(z, ((.05 - .03 * k, -.48, 1.05, .7, 1.), (-.27 + .05 * k, -.48, 1.05, .7, 1.)))
+        c = Vector((.14, -.62, h(.25, .1) + 1.13))
         sb.location = c
-        sb.scale = (.15 * (1 - .28 * q), .15, .15 * (1 + .14 * q))
+        sb.scale = (.12 * (1 - .28 * q), .12, .12 * (1 + .10 * q))
         for o, (a, ph, v) in zip(D, Q):
             p = (ph + lt * 1.3) % 1
-            o.location = c + Vector((.10 * math.cos(a) + .55 * v * p * math.cos(a), .06 * math.sin(a) - .1 * p, .12 + 1.1 * v * p - .5 * p * p))
+            o.location = c + Vector((.10 * math.cos(a) + .55 * v * p * math.cos(a), .06 * math.sin(a) - .1 * p, .10 + .75 * v * p - .6 * p * p))
             s = .024 * k * (1 - .4 * p) + 1e-4
             o.scale = (s, s, s * 1.5)
         K.face(z, brows=-.3 - .3 * k, lids=-.1, jaw=T.amp(t, "Z"), yaw=-.02, pitch=.12 - .12 * k, blink=lt - .5)
@@ -340,7 +340,7 @@ def s_big(S, T):
     import f302_client as F2
     S3.sky(None, violet=1.)
     g, h = S3.snow(79., amp=.7)
-    c = F2.Client(9.5, (3.5, 40, 7.5), .24)
+    c = F2.Client(15., (6, 46, 11.5), .24)
     z = S3.ziad((-.75, 0, h(-.75, 0)), .2)
     b = S3.burghi()
     b.location = (.35, .15, h(.35, .15))

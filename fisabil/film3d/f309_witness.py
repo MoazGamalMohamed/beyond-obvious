@@ -355,7 +355,7 @@ def s_into(S, T):
         p = p0.copy()
         p[:, 1] = -6 + (p0[:, 1] + 6 - t * 16) % 32
         p[:, 2] = -5 + (p0[:, 2] + 5 + t * 5) % 10
-        s = c[None] * sz[:, None, None] * k
+        s = c[None] * (sz * np.clip((p[:, 1] + 2.4) / 2, 0, 1))[:, None, None] * k
         s = s * np.array([1, 7., 2.4])[None, None]
         o.data.vertices.foreach_set("co", (p[:, None] + s).astype(np.float32).ravel())
         o.data.update()
@@ -380,7 +380,7 @@ def s_umbrella(S, T):
     K.prim("cylinder", "us", K.pbr("us", (.35, .10, .03), .4, coat=.6), U, loc=(0, 0, -.55), radius=.016, depth=1.15, vertices=24)
     K.tube("uh", [(0, 0, -1.10), (0, 0, -1.20), (.05, 0, -1.26), (.10, 0, -1.20)], .022, K.pbr("us", (.35, .10, .03), .4, coat=.6), U)
     S3.lights(1., (0, 0, 1.3))
-    J = S3.Jets(1600, [(-.2, .2, -1.4)], h=6, size=.022, r0=.6, r1=1.7, glow_=0)
+    J = S3.Jets(900, [(-.2, .9, -1.4)], h=6, size=.022, r0=.6, r1=1.7, glow_=0)
     d = max(.6, T.w(8, 3) - T.w(8) + .2)
 
     def anim(t, lt, u):
@@ -398,7 +398,7 @@ def s_umbrella(S, T):
                 v.append((r * math.cos(a), r * math.sin(a), z))
         o.data.vertices.foreach_set("co", np.array(v, np.float32).ravel())
         o.data.update()
-        U.location = (.42, -.36, h(0, 0) + 2.05 + .10 * k)
+        U.location = (.42, -.36, h(0, 0) + 1.78 + .10 * k)
         U.rotation_euler = (.10, .18 + .05 * math.sin(t * 15) * k, 0)
         C.act(t, T.amp(t, "B"), look=(.3, lerp(.1, .9, k)), wide=lerp(.4, 1., k), brow=lerp(.6, -.8, k), nod=-.05, arms=(.8, 1.5), blink=lt - .4)
         cam((lerp(1.4, -.9, ease(u)), lerp(-3.8, -3.3, u), lerp(.8, 1.2, u)), (.12, 0, 1.38), 27, roll=lerp(.12, -.10, u))
@@ -448,7 +448,7 @@ def s_lean(S, T):
     b = S3.burghi()
     b.location, b.rotation_euler = (0, 0, h(0, 0)), (0, 0, .1)
     n = 30
-    na = K.terrain("nap", K.pbr("np", (.95, .93, .90), .8, col2=(.85, .05, .05), cscale=30), (.52, .44), n, lambda x, y: .02 * math.sin(x * 22), None)
+    na = K.terrain("nap", K.pbr("np", (.95, .95, .93), .85, sss=.1), (.40, .36), n, lambda x, y: .02 * math.sin(x * 22), None)
     fk = K.empty("fork")
     sv = K.pbr("sv", (.85, .87, .9), .12, 1.)
     K.prim("cylinder", "f0", sv, fk, loc=(0, 0, -.12), radius=.012, depth=.30, vertices=20)
@@ -492,7 +492,7 @@ def s_salt(S, T):
     cc = np.einsum("nij,kj->nki", R, c) * sz[:, None, None]
     o = K.mesh("cr", [(0, 0, 0)] * (8 * n), [tuple(8 * k + j for j in e) for k in range(n) for e in f], sa, None, smooth=False)
     ph, th, ra = r.random(n), r.uniform(0, 2 * PI, n), np.sqrt(r.random(n))
-    pile = K.terrain("pile", sa, (9, 9), 120, lambda x, y: 1.15 * math.exp(-math.hypot(x, y) / 1.1) + .03 * K.fbm(x * 6, y * 6, 2))
+    pile = K.terrain("pile", sa, (40, 40), 260, lambda x, y: 1.15 * math.exp(-math.hypot(x, y) / 1.1) + .03 * K.fbm(x * 6, y * 6, 2))
     K.light("AREA", (-3.5, -4, 5), 620, (1, .95, .88), 2, (0, 0, 1.4))
     K.light("AREA", (3, 1, 2), 260, (.05, .8, .9), 2, (0, 0, 1.4))
 
@@ -542,8 +542,8 @@ def s_shell(S, T):
     def anim(t, lt, u):
         F.move(t)
         C.act(t, T.amp(t, "B"), look=(.2, .3), wide=lerp(.1, .9, ease(seg(lt, .5, 1.0))), brow=.7, tilt=.20, yaw=-.05, arms=(.2, 1.95), blink=lt - .4)
-        E.location = (.52, -.12, h(0, 0) + 1.28)
-        E.rotation_euler = (.3, 1.75, .1 + .04 * math.sin(t * 6))
+        E.location = (.60, -.10, h(0, 0) + 1.34)
+        E.rotation_euler = (PI / 2 + .1, .5 + .04 * math.sin(t * 6), .15)
         for i, o in enumerate(WV):
             q = (i / 4 + t * .5) % 1
             o.location = (.80 + .75 * q, -.2, h(0, 0) + 1.40 + .5 * q + .04 * math.sin(t * 5 + i))
@@ -558,7 +558,7 @@ def s_shell(S, T):
 def s_down(S, T):
     """Two small figures on top. The camera sinks through a wall of ice, and sinks, until there is only blue."""
     S3.sky((15, 60, 15), 13)
-    ic = K.pbr("ic", (.38, .72, .92), .18, coat=.7, sss=.35, bump=.45, bscale=1.6, col2=(.75, .92, 1), cscale=.8)
+    ic = K.pbr("ic", (.05, .26, .62), .14, coat=.8, sss=.25, bump=.55, bscale=1.6, col2=(.30, .72, .95), cscale=.7)
     n = 160
     top = lambda x, y: .18 * K.fbm(x * .5, y * .5, 66, 5)
     K.terrain("tp", K.pbr("sn", S3.SNOW, .55, bump=.2, bscale=20, sss=.15), (40, 26), n, lambda x, y: top(x, y + 12.5)).location = (0, 12.5, 0)
@@ -570,14 +570,18 @@ def s_down(S, T):
             x = -15 + 30 * i / (n - 1)
             v.append((x, -.5 + .35 * K.fbm(x * .5, z * .22, 3, 6) + .12 * K.ridge(x * .9, z * .12, 5) + (.0 if j else 0), z + (top(x, -.5) if j == 0 else 0)))
     K.mesh("cl", v, [(j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1) for j in range(nz - 1) for i in range(n - 1)], ic)
+    st = K.pbr("sst", (.75, .95, 1), .3, emit=(.25, .75, 1), es=.9)
+    for k in range(11):
+        z = -.9 - 1.05 * k
+        K.tube("sr", [(x, -.5 + .35 * K.fbm(x * .5, z * .22, 3, 6) + .12 * K.ridge(x * .9, z * .12, 5) - .02, z + .18 * math.sin(x * .7 + k)) for x in np.linspace(-9, 9, 90)], .018 + .022 * (k % 3), st)
     z_, b = S3.ziad((.45, .25, top(.45, .25)), .15), S3.burghi()
     b.location = (-.45, .25, top(-.45, .25))
-    V.glow("deep", (.02, .30, .95), 1.1, (0, 2.0, -21), (18, 1, 8.2))
+    V.glow("deep", (.01, .16, .70), .7, (0, 2.0, -21), (18, 1, 8.2))
     K.prim("cube", "dk", K.pbr("dkm", (.002, .010, .05), .9), None, loc=(0, 6, -26), scale=(40, .1, 13), size=2)
     r = random.Random(4)
     BB = [(K.prim("uv_sphere", "bb", K.pbr("bbm", (.55, .90, 1), .05, coat=1., emit=(.10, .55, .9), es=.8), None, segments=20, ring_count=14), r.uniform(-6, 6), r.uniform(-3, 1), r.random(), r.uniform(.03, .11)) for _ in range(46)]
-    S3.lights(1.4, (0, 0, .8), (-4, -5, 4))
-    K.light("AREA", (-5, -8, -6), 900, (.65, .85, 1), 5, (0, 0, -6))
+    S3.lights(.8, (0, 0, .8), (-5, -3, 4))
+    K.light("AREA", (-9, -5, -6), 420, (.65, .85, 1), 5, (0, 0, -6))
     K.light("AREA", (0, -2, -17), 700, (.05, .35, 1), 6, (0, 0, -12))
     d = max(.9, T.w(13, 2) - T.w(13) + .2)
 
@@ -591,7 +595,7 @@ def s_down(S, T):
             o.location = (x + .2 * math.sin(t + ph * 20), y - 1.5, -22 + 8.5 * q)
             o.scale = (s, s, s)
         k = ease(seg(lt, d - .4, S_end))
-        cam((lerp(-.8, .5, u), lerp(-4.0, -5.4, k), lerp(1.2, -17.0, k)), (0, 0, lerp(1.05, -17.6, k)), 26, roll=lerp(-.06, .08, u))
+        cam((lerp(-.8, .5, u), lerp(-4.2, -6.6, k), lerp(1.2, -17.0, k)), (0, 0, lerp(1.05, -17.6, k)), 26, roll=lerp(-.06, .08, u))
         return {}
     S_end = T.we(13) - T.w(13) + .9
     return anim

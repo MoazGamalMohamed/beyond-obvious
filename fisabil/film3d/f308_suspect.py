@@ -265,7 +265,7 @@ def s_rug(S, T):
 
     def pt(x, y, k):
         d = max(0, (-x * .8 - y * .6) + .75)
-        return (x + .42 * k * d * .5, y + .22 * k * d * .5, .08 + .80 * k * d ** 1.4)
+        return (x + .42 * k * d * .5, y + .22 * k * d * .5, .08 + .50 * k * d ** 1.3)
 
     def anim(t, lt, u):
         F.move(t)

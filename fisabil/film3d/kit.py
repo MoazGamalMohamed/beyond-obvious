@@ -286,6 +286,9 @@ def prim(kind, name, mat, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1
 
 
 def tube(name, pts, r, mat, parent=None, taper=None):
+    if taper is not None and len(taper) != len(pts):          # a short taper is stretched over all the points
+        n = len(pts) - 1
+        taper = [taper[int(q)] + (taper[min(len(taper) - 1, int(q) + 1)] - taper[int(q)]) * (q % 1) for q in (i * (len(taper) - 1) / n for i in range(n + 1))]
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = "3D", r, 4, 12
     sp = cu.splines.new("BEZIER")

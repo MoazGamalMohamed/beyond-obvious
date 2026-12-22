@@ -219,14 +219,14 @@ def s_orange(S, T):
     def anim(t, lt, u):
         F.move(t)
         k = ease(seg(lt, d - .2, d))
-        O.location = (.06, -.56, h(0, 0) + .92)
-        O.scale = (.17 * (1 - .30 * k), .17, .17 * (1 + .22 * k))
+        O.location = (.06, -.52, h(0, 0) + .84)
+        O.scale = (.115 * (1 - .25 * k), .115, .115 * (1 + .16 * k))
         for o, (a, ph, y, v) in zip(D, Q):
             p = (ph + lt * 1.6) % 1
             q = lt - d
             hit = seg(p, 0, .55)
-            o.location = (.06 + .10 * hit + .10 * a * p, -.56 + .12 * hit + .08 * y * p, h(0, 0) + 1.08 + .42 * hit - .5 * max(0, p - .55))
-            s = .020 * v * (q > 0) + 1e-4
+            o.location = (.06 + .10 * hit + .10 * a * p, -.56 + .12 * hit + .08 * y * p, h(0, 0) + .94 + .50 * hit - .5 * max(0, p - .55))
+            s = .014 * v * (q > 0) + 1e-4
             o.scale = (s, s, s * 1.5)
         w_ = seg(lt, d + .1, d + .25)
         C.act(t, T.amp(t, "B"), look=(.1, -.5 + .4 * w_), wide=lerp(.5, -.2, w_), brow=lerp(.9, -.9, w_), nod=lerp(.10, -.18, w_), tilt=-.18 * w_, arms=(1.55, 1.55), blink=0.06 if w_ > .5 and lt < d + .9 else 9)
@@ -250,7 +250,7 @@ def s_rub(S, T):
         hands(z, ((.045, -.50 + q, 1.22, .8, 1.), (-.045, -.50 - q, 1.22, .8, 1.)))
         for i, o in enumerate(W):
             p = (i / 7 + lt * .6) % 1
-            o.location = (.16 * math.sin(i * 2.4), -.56, h(0, 0) + 1.34 + .45 * p)
+            o.location = (.16 * math.sin(i * 2.4), -.56, h(0, 0) + 1.02 + .34 * p)
             s = math.sin(PI * p) * seg(lt, .3, .9) + 1e-3
             o.scale = (s, s, s)
         L.data.energy = 26 * seg(lt, .2, 1.2)
@@ -418,11 +418,11 @@ def s_hug(S, T):
         q = .5 - .5 * math.cos(lt * 5.5)
         c.pose(t, (0, -.7), -.35, 0, blink=.075 + .001 * math.sin(t) if (lt % 2.2) > .5 else 9)
         c.root.rotation_euler = (0, .06 * math.sin(lt * 2.7), .05 * math.sin(lt * 1.7))
-        M.location = (0, -2.15, -.62 + .02 * math.sin(lt * 5))
+        M.location = (0, -2.15, .30 + .02 * math.sin(lt * 5))
         M.scale = (1 - .16 * q, 1, 1 + .16 * q)
         Z5.look(e, .5 * math.sin(lt * 4), .3, .085, 9, .3 + .9 * q)
         for E, s in zip(G, (-1, 1)):
-            E.location = (s * lerp(.62, .50, q), -1.95, -.62)
+            E.location = (s * lerp(.62, .50, q), -1.95, .30)
             E.rotation_euler = (0, s * -.1, 0)
         HH(t, -1.4, 2.4)
         cam((lerp(1.6, -.9, ease(u)), lerp(-7.4, -6.2, u), lerp(-.3, .5, u)), (0, 0, .15), 28, roll=lerp(.12, -.09, u))
@@ -497,13 +497,13 @@ def s_hold(S, T):
     def anim(t, lt, u):
         k = math.sin(PI * seg(lt, .15, d * .85))
         c.pose(t, (0, -.8), lerp(.1, .8, k), -.2, blink=lt - .3)
-        M.location = (.9 * k * .6, -1.4 - .5 * k, -.65 + .75 * k)
+        M.location = (.9 * k * .6, -1.4 - .5 * k, .85 + .45 * k)
         M.rotation_euler = (0, 0, .5 * k)
         Z5.look(e, .5 * k, .5 * k, .085, 9, .2 + .5 * k)
         for E, s in zip(G, (-1, 1)):
-            E.location = (s * .55 + .2 * k + (.55 * k if s > 0 else 0), -1.25, -.65 + (.10 - .35 * k if s > 0 else 0))
+            E.location = (s * .55 + .2 * k + (.55 * k if s > 0 else 0), -1.25, .85 + (.10 - .35 * k if s > 0 else 0))
             E.rotation_euler = (0, .7 * k if s > 0 else 0, 0)
-        cam((lerp(-1.5, .9, ease(u)), lerp(-6.2, -5.4, u), lerp(1.0, .1, u)), (0, 0, .05), 28, roll=lerp(-.10, .08, u))
+        cam((lerp(-1.5, .9, ease(u)), lerp(-6.2, -5.4, u), lerp(1.0, .1, u)), (0, 0, .75), 28, roll=lerp(-.10, .08, u))
         return {}
     return anim
 
@@ -674,6 +674,6 @@ def s_bill(S, T):
             o.scale = (.010, (.10, .07, .09, .05)[i % 4], .002)
         C.act(t, T.amp(t, "B"), look=(.4, -.5), brow=.8, wide=.1, nod=.10, tilt=.06, arms=(1.0, 1.5 + .2 * math.sin(lt * 24)), blink=lt - 1.)
         PN.location, PN.rotation_euler = (-.42 + .03 * math.sin(lt * 24), -.45, h(-.9, 0) + 1.10), (.4, .5, 0)
-        cam((lerp(-2.4, 1.4, ease(u)), lerp(-4.2, -5.6, u), lerp(1.4, 2.1, u)), (lerp(-.6, .5, u), .2, .85), 26, roll=lerp(-.09, .08, u))
+        cam((lerp(-2.2, 1.2, ease(u)), lerp(-3.6, -4.5, u), lerp(1.4, 2.1, u)), (lerp(-.6, .5, u), .2, .85), 26, roll=lerp(-.09, .08, u))
         return {}
     return anim
