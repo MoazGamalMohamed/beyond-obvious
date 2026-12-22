@@ -407,7 +407,7 @@ TITLE = "من على الباب؟"
 SOURCES = [(2, 2, "NOAA Ocean Service"), (11, 11, "Smithsonian Ocean")]
 
 
-# ---------- sound: one track (Kevin MacLeod, Investigations), shaped by the story ----------
+# ---------- sound: one track for the whole film (Kevin MacLeod, The Complex), shaped by the story ----------
 def music_moves(T):
     k = T.k
     return [("cut", -.1, k[0][2] + .2), ("cut", T.w(3) - .4, T.w(3, 1)), ("cut", k[1][0] - .1, T.w(5)), ("muffle", T.w(6), T.w(9)), ("cut", T.w(9) - .3, T.we(10)),
