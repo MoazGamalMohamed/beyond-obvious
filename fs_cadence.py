@@ -11,6 +11,8 @@ Rules (moaz): 3 Shorts a day, the same ones on every platform. Ultra-shorts (FS-
 top of the 3 and never move. A day keeps one proton Short (A/B), one Physics of Danger (P) and one Short
 from another line: the day's pick (fs_cadence_picks.json), else T, H/Q, V, L in that order. While no P or
 proton is ready, other lines fill its place.
+One Short of the 3 goes out in the morning (moaz, Dec 22): 08:00 UTC = 2 AM CST = 10 AM Cairo. It is the P when
+the day has one, else the non-proton Short whose usual slot is earliest. The other two keep their usual slots.
 A second proton or P goes to the next day without one. Everything else that does not fit goes to the
 first day from OVERFLOW with a free place. Days before today + FREEZE days are never changed, because
 TikTok's queue already holds them.
@@ -30,6 +32,7 @@ OVERFLOW = "2027-05-01"
 FREEZE = 2
 HOUR = {"P": "13:00", "L": "15:00", "A": "17:00", "T": "18:30", "V": "19:00", "B": "20:00", "H": "21:00", "Q": "21:00"}
 SLOTS = ["13:00", "15:00", "17:00", "18:30", "19:00", "20:00", "21:00"]
+MORNING = "08:00"
 RANK = {"A": 1, "B": 1, "P": 2, "T": 3, "H": 4, "Q": 4, "V": 5, "L": 6}
 SOLO = {"A": "proton", "B": "proton", "P": "danger"}      # at most one of each a day
 
@@ -83,15 +86,20 @@ def rebalance(items, picks, today):
     at = {it["episode"]: it["publishAt"] for it in items}
     out = {}
     for d, cs in days.items():
-        used = {at[c][11:16] for c in cs if home.get(c) == d}
+        cand = [c for c in cs if line(c) not in "AB"] if len(cs) > 1 else []
+        early = min(cand, key=lambda c: (HOUR[line(c)], int(c[4:]), c), default=None)
+        stay = {c for c in cs if c != early and home.get(c) == d and at[c][11:16] != MORNING}
+        used = {at[c][11:16] for c in stay}
         for c in cs:
-            if home.get(c) == d:
+            if c in stay:
                 continue
-            h = HOUR[line(c)]
+            h = MORNING if c == early else HOUR[line(c)]
             if h in used:
                 h = next(s for s in SLOTS if s not in used)
             used.add(h)
-            out[c] = "%sT%s:00Z" % (d, h)
+            new = "%sT%s:00Z" % (d, h)
+            if new != at[c]:
+                out[c] = new
     return out
 
 
