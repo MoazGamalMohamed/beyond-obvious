@@ -11,11 +11,11 @@ kw={}
 t=time.time()
 m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
 print('load',time.time()-t,next(m.tts_model.parameters()).dtype,flush=True)
-n=0
+n=0;LN=set(int(x) for x in os.environ.get("LINES_","").split(",") if x)
 for k in takes:
   for i,who,text,note in J['lines']:
     p=f'{out}/{i:03d}_{k}.wav'
-    if os.path.exists(p): continue
+    if os.path.exists(p) or (LN and i not in LN): continue
     if n>=N: sys.exit()
     n+=1;t=time.time()
     w=m.generate(text=f"({note}){text}",reference_wav_path=REF[who],cfg_value=2.0,inference_timesteps=10,normalize=False,max_len=300)
