@@ -57,7 +57,8 @@ PAL = {
 CLIPS = {
     # NASA public domain: DSCOVR EPIC whole-Earth views (cropped past the corner logo), ISS views of Hurricane Helene,
     # a P-3 over the Atlantic, Operation IceBridge sea ice. clip:key@seconds
-    "earthA": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=0.5, t=7.5, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
+    # EPIC source has caption banners 6.4-15.0, 24-31.5, 37-53 s: earthA stops at 6.3 s
+    "earthA": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=0.3, t=6.0, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
     "earthB": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=15.0, t=8.5, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
     "earthC": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=34.0, t=4.0, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
     "earthD": dict(url="http://images-assets.nasa.gov/video/GSFC_20180927_EPIC_m13056_Products/GSFC_20180927_EPIC_m13056_Products~orig.mp4", credit="NASA Goddard / DSCOVR EPIC (public domain)", ss=53.5, t=7.5, crop="iw*0.7:ih*0.7:iw*0.15:ih*0.15"),
@@ -84,7 +85,7 @@ SCRIPT = [
     # ==================== COLD OPEN ====================
     S("cold", "statement",
       "Right now, as you watch this, you are moving faster than a jet airliner. You can't feel it, because everything around you is moving with you.",
-      title="YOU'RE MOVING RIGHT NOW", imgs=["clip:earthA@0"]),
+      title="YOU'RE MOVING RIGHT NOW", imgs=["clip:earthA@0*0.6"]),
     S("cold", "shot",
       "The ground, the air, the oceans, all of it is riding along on a planet that turns once a day.",
       imgs=["clip:limb@4"]),
@@ -199,7 +200,7 @@ SCRIPT = [
     S("million", "chapter", "", idx=5, hold=2.4),
     S("million", "shot",
       "Here's the part that sounds like science fiction but isn't. Earth really is slowing down, right now.",
-      imgs=["clip:earthA@3"]),
+      imgs=["clip:earthA@1*0.7"]),
     S("million", "shot",
       "The Moon pulls the oceans into tides, and the tides rub against the sea floor like a brake. Every century, the day gets about two thousandths of a second longer.",
       viz="daygrow"),

@@ -70,10 +70,10 @@ def nasa(i, kind="~large", **kw):
 
 CLIPS = {
     # NASA (public domain): Solar Dynamics Observatory, picked from the lf-candidates sheets (no title cards used)
-    "sunfull":    nasa("GSFC_20160426_SDO_m12224_SolarFlare_4K", ss=2, t=40),
+    "sunfull":    nasa("GSFC_20160426_SDO_m12224_SolarFlare_4K", ss=6.5, t=40),   # NASA text slate 0-5.4 s, sun fades in by 6.2
     "arch":       nasa("GSFC_20150630_SDO_m11908_ArchingEruption", ss=2, t=40),
     "trio":       nasa("GSFC_20170403_Trio_m12563_SolarFlares", ss=12, t=40),
-    "flare":      nasa("GSFC_20140404_SDO_m11517_Flare", ss=2, t=30),
+    "flare":      nasa("GSFC_20140404_SDO_m11517_Flare", ss=14, t=30),          # "April 2, 2014 - M6.5 flare" caption to 13.4 s; end slate 64 s
     "flake":      nasa("GSFC_20170217_GPM_m12507_Snowflake_Formation", ss=1, t=12),
     "nightglobe": nasa(NIGHT, ss=14.0, t=2.8, crop=NCROP),         # Earth at night (logo bug cropped)
     "meadow":     nasa("GSFC_20150915_Greenland_m11994_SLR_teaser", ss=1, t=10),
