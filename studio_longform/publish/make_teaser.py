@@ -33,6 +33,10 @@ for a, b, text in cues:
         ev.append("Dialogue: 0,%s,%s,Cap,,0,0,0,,%s" % (ass_t(t), ass_t(min(t + d, CARD)), c.upper())); t += d
 Y = os.environ.get("TEASER_ACCENT", "&H004AC2FF&")   # film accent (#FFC24A) in ASS BGR
 T1 = os.environ.get("TEASER_T1", "WHAT IF EVERY HUMAN"); T2 = os.environ.get("TEASER_T2", "VANISHED TONIGHT?")
+# Guard: Feb-Mar 2027 teasers shipped with "4" / "64" as the title because numbers were passed as T1/T2.
+for _t in (T1, T2):
+    if sum(c.isalpha() for c in _t) < 6:
+        sys.exit(f"make_teaser: title line {_t!r} has no real words; pass the hook title as TEASER_T1/TEASER_T2")
 SUB = os.environ.get("TEASER_SUB", "What If Lab  ·  15 minutes  ·  link in bio")
 FULL = os.environ.get("TEASER_LAYOUT", "crop") == "full"
 CAP_V = 1290 if FULL else 1530
@@ -64,7 +68,10 @@ vf = ("[0:v]split[a][b];"
       + ("[b]scale=1080:608[fg];[bg][fg]overlay=0:600," if FULL else
          "[b]scale=1778:1000,crop=1080:948:349:0[fg];[bg][fg]overlay=0:486,") +
       f"ass={ASS}:fontsdir={FONTS},fade=t=in:st=0:d=0.3,fade=t=out:st={END-0.6}:d=0.6,format=yuv420p[v]")
-af = f"afade=t=out:st={END-1.5}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11"
+# Light denoise + -14 LUFS with a -4 dBTP ceiling and a sample limiter at -4.4 dBFS: identical L/R channels
+# peaking near -1.5 dBFS clipped once summed to mono (audio_qa.py) and in AAC decode.
+af = (f"afade=t=out:st={END-1.5}:d=1.5,afftdn=nr=12:nf=-50,loudnorm=I=-14:TP=-4:LRA=11,"
+      "alimiter=limit=0.6:level=disabled:attack=1:release=50,aresample=48000")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(END), "-i", SRC, "-filter_complex", vf, "-map", "[v]",
                 "-map", "0:a", "-af", af, "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-r", "30",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT], check=True)
