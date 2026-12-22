@@ -25,10 +25,14 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
-          j = json.load(open("fisabil/film3d/jobs/render.json"))
-          n0, k = j.get("from", 0), j["shards"]        # "from"/"to": re-render only that range
-          n = j.get("to", j["frames"]) - n0
-          print("shards=" + json.dumps([{**j, "a": n0 + n * i // k, "b": n0 + n * (i + 1) // k} for i in range(k)]))
+          J = json.load(open("fisabil/film3d/jobs/render.json"))
+          out = []
+          for j in J if isinstance(J, list) else [J]:      # a list = several scenes in one run, so ONE cap covers them all
+              n0, k = j.get("from", 0), j["shards"]        # "from"/"to": re-render only that range
+              n = j.get("to", j["frames"]) - n0
+              out += [{**j, "a": n0 + n * i // k, "b": n0 + n * (i + 1) // k} for i in range(k)]
+          assert len(out) <= 256, len(out)
+          print("shards=" + json.dumps(out))
           PY
   shard:
     needs: plan
@@ -36,7 +40,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 20        # moaz Dec 22: standard-Arabic films move first
+      max-parallel: 12        # never more: posting workflows need free runners (coordinator, Dec 22). One run at a time.
       matrix:
         s: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
