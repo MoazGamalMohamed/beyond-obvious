@@ -406,7 +406,7 @@ def s_foam(S, T):
     W = [K.terrain("wt%d" % s, wm, (9, 9), 90, lambda x, y: .28 * K.fbm(x * .7, y * .7, 3. + s)) for s in (0, 1)]
     K.light("AREA", (-4, -6, 5), 420, (1, .95, .85), 3, (0, 0, 0))
     K.light("AREA", (5, -4, -3), 300, (.4, .7, 1), 3, (0, 0, 0))
-    h0 = T.w(9, 3) - T.w(9) + .2
+    h0 = T.w(9, 4) - T.w(9) + .2
 
     def anim(t, lt, u):
         k = ease(seg(lt, h0, h0 + 1.0))
@@ -742,5 +742,5 @@ def music_moves(T):
 def sfx(T):
     out = [("clang", .15, -6), ("boom", .15, -4), ("clang", 1.9, -10), ("riser", T.w(1), -8), ("boom", T.w(1, 2), 0)]
     out += [("thud", T.w(3) - .35 + .12 + .40 * i, 2) for i in range(7)]
-    out += [("ding", T.w(6), -9), ("bubble", T.w(7) - .1, 2), ("bubble", T.w(7) + .7, 2), ("boing", T.we(7), -7), ("bubble", T.w(9, 3), 1), ("ding", T.w(11), -8), ("clang", T.w(14, 1) + .1, -12), ("clang", T.w(16) - .3, -6)]
+    out += [("ding", T.w(6), -9), ("bubble", T.w(7) - .1, 2), ("bubble", T.w(7) + .7, 2), ("boing", T.we(7), -7), ("bubble", T.w(9, 4), 1), ("ding", T.w(11), -8), ("clang", T.w(14, 1) + .1, -12), ("clang", T.w(16) - .3, -6)]
     return out
