@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 4         # shared pool: Egyptian film voicing has priority until Dec 23 (coordinator); raise after
+      max-parallel: 20        # moaz Dec 22: standard-Arabic films move first
       matrix:
         s: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:

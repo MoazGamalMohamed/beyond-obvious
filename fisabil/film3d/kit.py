@@ -39,6 +39,14 @@ def new_scene(res, samples):
     s = bpy.context.scene
     r = s.render
     r.engine = "CYCLES"
+    if os.environ.get("FS_ENGINE") == "EEVEE":            # real-time engine: many times faster, tested against Cycles per shot
+        r.engine = "BLENDER_EEVEE_NEXT"
+        e = s.eevee
+        e.taa_render_samples = max(16, samples)
+        e.use_raytracing = True
+        e.ray_tracing_method = "SCREEN"
+        e.use_shadows = True
+        e.use_gtao = True
     c = s.cycles
     c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.03
     c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
