@@ -249,3 +249,34 @@ def pulse(j, t, ph, sp=2.2):
     j[1].scale = (1 + .10 * s, 1 + .10 * s, 1 - .10 * s)
     j[2].scale = (1 + .07 * s, 1 + .07 * s, 1 - .05 * math.sin(t * sp + ph - .8))
     j[2].rotation_euler = (.06 * math.sin(t * 1.1 + ph), .06 * math.cos(t * .9 + ph), 0)
+
+
+def lunch(parent=None, name=None):
+    """Ziad's lunch: a white plastic bag with a glass bottle and a sandwich. About .5 wide, origin at its middle."""
+    R = K.empty("lunch", (0, 0, 0), parent)
+    pl = K.pbr("l_bag", (.95, .97, 1.), .22, coat=.5, bump=.08, bscale=4, alpha=.80, sss=.1)
+    rnd = random.Random(4)
+    from mathutils import noise
+    o = K.prim("uv_sphere", "l_b", pl, R, segments=96, ring_count=64)
+    for v in o.data.vertices:
+        x, y, z = v.co
+        k = 1 + .10 * noise.noise(v.co * 1.7) - .13 * abs(noise.noise(v.co * 3.1))
+        w = 1 if z < .3 else 1 - .45 * (z - .3) / .7          # gathered at the top
+        v.co = (x * .25 * k * w, y * .17 * k * w, z * .27 * k)
+    for s in (-1, 1):
+        K.tube("l_h", [(s * .10, -.03, .22), (s * .13, -.03, .36), (s * .05, .0, .43), (s * .02, .03, .24)], .012, pl, R)
+    gl = K.pbr("l_glass", (.02, .45, .18), .05, coat=1., alpha=.55)
+    cap = K.pbr("l_cap", (.95, .15, .05), .3, coat=.5)
+    b = K.empty("l_bottle", (.07, .02, .10), R)
+    b.rotation_euler = (.12, .32, 0)
+    K.prim("cylinder", "bb", gl, b, radius=.052, depth=.24, vertices=40, bevel=.018)
+    K.prim("cone", "bs", gl, b, loc=(0, 0, .155), radius1=.05, radius2=.02, depth=.08, vertices=40)
+    K.prim("cylinder", "bn", gl, b, loc=(0, 0, .215), radius=.02, depth=.07, vertices=32)
+    K.prim("cylinder", "bc", cap, b, loc=(0, 0, .255), radius=.026, depth=.03, vertices=24, bevel=.005)
+    br = K.pbr("l_bread", (.80, .45, .16), .7, bump=.3, bscale=40)
+    gr = K.pbr("l_salad", (.15, .6, .06), .5)
+    s = K.empty("l_sand", (-.09, -.02, .02), R)
+    s.rotation_euler = (.2, -.3, .4)
+    for z, m, h in ((-.035, br, .025), (0, gr, .010), (.035, br, .025)):
+        K.prim("cube", "ls", m, s, loc=(0, 0, z), scale=(.085, .075, h), bevel=.02, size=2)
+    return R
