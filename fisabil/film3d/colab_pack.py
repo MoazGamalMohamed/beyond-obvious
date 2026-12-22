@@ -9,6 +9,7 @@ import sys
 import tarfile
 import time
 
+from PIL import Image
 
 
 def whole(p):
@@ -27,7 +28,13 @@ def pack(name, files):
         return
     with tarfile.open(dst + ".part", "w") as t:
         for f in files:
-            t.add(f, os.path.basename(f))
+            if f.endswith(".png") and "MyDrive" not in root:      # no shared Drive: small files, they travel by hand
+                j = f[:-4] + ".jpg"
+                Image.open(f).convert("RGB").save(j, quality=97, subsampling=0)
+                t.add(j, os.path.basename(j))
+                os.remove(j)
+            else:
+                t.add(f, os.path.basename(f))
     os.replace(dst + ".part", dst)
     print("[p]", name, len(files), flush=True)
 
