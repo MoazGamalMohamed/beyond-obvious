@@ -181,7 +181,7 @@ def s_dive(S, T):
         a = -.55 + .9 * ease(u)
         sh = .03 * k
         cam((7.2 * math.sin(a) + sh * math.sin(t * 60), -7.2 * math.cos(a), z + 1.9 - 1.6 * u + sh * math.cos(t * 53)), (0, 0, z - .6 - .5 * k), 28, roll=.22 * math.sin(lt * 2.2))
-        return {"depth": 1000 + 260 * lt + 900 * lt * lt}
+        return {"depth": 1000 + 30 * lt + 25 * lt * lt}
     return anim
 
 
@@ -245,7 +245,7 @@ def s_wall(S, T):
         for o, p, ph in dots:
             o.location = p + Vector((.3 * math.sin(t + ph), 0, .2 * math.sin(t * 1.3 + ph)))
         cam((-4.5 + 1.6 * u, -12.5 - 5 * ease(u), 4.6 - 1.2 * u), (.4, 3, -2.6 - 5.5 * ease(u)), 24, roll=-.05)
-        return {"depth": 3300 + 420 * lt}
+        return {"depth": 1320 + 22 * lt}
     return anim
 
 
