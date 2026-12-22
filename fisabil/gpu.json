@@ -1,6 +1,6 @@
 {
  "_comment": "Fi Sabil GPU voicing. route r5 (Dec 13, moaz chose his private Kaggle GPU): retrained voice r1..r5 from the private dataset fisabil-voice-private + fs_gate_batch.py; takes come back to fisabil/gpu_takes/<CODE>/.",
- "mode": "manage",
+ "mode": "off",
  "route": "r5",
  "wave": "d21k",
  "episodes": [
@@ -150,5 +150,6 @@
   "d21k"
  ],
  "per_gpu": 1,
- "_note": "Dec 21 12Z: lines-only wave d21k = lines still hard-flagged after d20k (F04-F11 first, then T). F01-F03+T010 on GitHub swaps."
+ "_note": "Dec 21 12Z: lines-only wave d21k = lines still hard-flagged after d20k (F04-F11 first, then T). F01-F03+T010 on GitHub swaps.",
+ "_off": "Dec 22 09Z: Kaggle weekly GPU quota (30 h) used up since Dec 21 11:34Z; set mode back to push/manage after the weekly reset"
 }

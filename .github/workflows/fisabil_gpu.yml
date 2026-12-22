@@ -32,6 +32,7 @@ jobs:
     outputs:
       parallel: ${{ steps.p.outputs.parallel }}
       wave: ${{ steps.p.outputs.wave }}
+      mode: ${{ steps.p.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,6 +81,8 @@ jobs:
     # has a free GPU session (2 per account), harvests each finished shard, commits its takes and dispatches the
     # build workflow (mode render) for its verified episodes right away.
     needs: push
+    # gpu.json "mode": "off" = Kaggle paused (e.g. weekly GPU quota used up): no manager, no self-handover loop
+    if: needs.push.outputs.mode != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     concurrency:
