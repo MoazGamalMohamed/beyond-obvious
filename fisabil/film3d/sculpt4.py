@@ -204,6 +204,37 @@ def dove():
     save("dove", d, ax, paint)
 
 
+def stego():
+    """Stegosaurus, 3.4 long, stands at z=0; plates are part of the sculpt."""
+    p, ax = grid((-.72, -1.75, -.02), (.72, 2.1, 2.35), 300)
+    q = np.abs(p) * F((1, 0, 0)) + p * F((0, 1, 1))
+    d = ell(p, (0, .15, 1.05), (.50, .92, .56))
+    d = chain(p, d, [(0, .8, 1.05), (0, 1.4, .82), (0, 2.0, .78)], [.36, .17, .05], .25)
+    d = chain(p, d, [(0, -.6, .85), (0, -1.05, .62), (0, -1.40, .55)], [.28, .17, .15], .18)
+    d = smin(d, caps(p, (0, -1.40, .54), (0, -1.62, .50), .12, .075), .06)
+    for y, r in ((-.35, .14), (.62, .20)):
+        d = smin(d, caps(q, (.32, y, .75), (.34, y - .04, .10), r, .12), .12)
+    for i in range(9):
+        y = -1.0 + .30 * i
+        z = 1.62 - .62 * ((y - .15) / 1.25) ** 2
+        h = .36 * np.exp(-((y - .2) / .85) ** 2) + .10
+        x = .09 * (1 if i % 2 else -1)
+        o = np.abs(p[..., 1] - y) / (h * .62) + np.abs(p[..., 2] - z - h * .45) / (h * 1.05) - 1
+        o = smax(o * h * .5, np.abs(p[..., 0] - x) - .030, .03)
+        d = smin(d, o, .035)
+    for y in (1.68, 1.86):
+        d = smin(d, caps(q, (.02, y, .80), (.26, y + .16, 1.06), .045, .008), .03)
+    def paint(v, n):
+        x, y, z = v.T
+        c = mix((.52, .56, .06), (.16, .34, .06), .5 + .5 * np.sin(y * 8 + 2 * np.sin(z * 6)))
+        top = 1.50 - .62 * ((y - .15) / 1.25) ** 2
+        k = st(z - top, .05, .16) * (y > -1.2) * (y < 1.6)
+        c = c * (1 - k[:, None]) + mix((1., .38, .04), (.88, .04, .16), st(z - top, .2, .6)) * k[:, None]
+        b = st(-n[:, 2], 0, .6)
+        return c * (1 - b[:, None]) + F((.95, .82, .50)) * b[:, None]
+    save("stego", d, ax, paint)
+
+
 if __name__ == "__main__":
-    for f in sys.argv[1:] or ("rex_head", "rex_jaw", "rex_body", "trike", "longneck", "baby", "hen", "dove"):
+    for f in sys.argv[1:] or ("rex_head", "rex_jaw", "rex_body", "trike", "longneck", "baby", "hen", "dove", "stego"):
         globals()[f]()

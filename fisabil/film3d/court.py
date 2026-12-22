@@ -6,9 +6,11 @@ import os
 import random
 
 import bpy
+import cast as C
 import kit as K
 import numpy as np
 import sea5 as Z5
+import space3 as S3
 from mathutils import Matrix, Vector
 
 PI = math.pi
@@ -240,6 +242,13 @@ def trike(loc=(0, 0, 0), rot=0., s=1.):
     return R, Z5.eyes(R, .10, .34, -.80, 1.24)
 
 
+def stego(loc=(0, 0, 0), rot=0., s=1.):
+    R = K.empty("sg", loc)
+    R.rotation_euler.z, R.scale = rot, (s,) * 3
+    beast("stego", skin("sgs", scale=20.), R)
+    return R, Z5.eyes(R, .055, .105, -1.46, .65)
+
+
 def longneck(loc=(0, 0, 0), rot=0., s=1.):
     R = K.empty("ln", loc)
     R.rotation_euler.z, R.scale = rot, (s,) * 3
@@ -289,6 +298,37 @@ def dove(loc=(0, 0, 0), rot=0., s=1.):
             K.tube("dl", [(q * .037, .015, .004), (q * .037 + .045 * math.sin(a), .015 - .045 * math.cos(a), .0)], .006, og, R, taper=(1, .4))
     P = K.prim("uv_sphere", "dp", K.pbr("dvp", (.08, .45, .38), .3, coat=.6, sss=.2, col2=(.45, .10, .45), cscale=14.), R, loc=(0, -.13, .24), scale=(.01,) * 3, segments=40, ring_count=28)
     return R, P, Z5.eyes(R, .019, .036, -.160, .362)
+
+
+# ---------------------------------------------------------------- the heroes on the ground
+def ziad(loc=(0, 0, 0), rot=0.):
+    """Ziad in the orange suit, the bowl left in the van."""
+    z = S3.ziad(loc, rot)
+    B = S3.HATS[z.name][0]
+    for o in B.children_recursive:
+        o.hide_render = True
+    return z
+
+
+def burghi(wig=True):
+    """Burghi; as a lawyer he wears a wig two sizes too small, held by his own screw."""
+    if not wig:
+        return S3.burghi()
+    b = C.robot()
+    H, B = bpy.data.objects["b_head"], bpy.data.objects["b_body"]
+    wm = K.pbr("bwg", (.93, .91, .85), .75, bump=.5, bscale=60, sss=.1)
+    W = K.empty("bwig", (0, .03, .33), H)
+    for y, z, w, n in ((-.13, .115, .13, 2), (-.03, .150, .17, 3), (.08, .135, .18, 3), (.18, .07, .17, 3)):
+        for k in range(n):
+            x = lerp(-w, w, (k + .5) / n)
+            K.prim("cylinder", "wr", wm, W, loc=(x, y, z - .9 * x * x), rot=(0, PI / 2 + 1.2 * x, 0), radius=.050, depth=2 * w / n * .95, vertices=28, bevel=.015)
+    for s in (-1, 1):
+        for k in range(3):
+            K.prim("cylinder", "wr", wm, W, loc=(s * .315, .11, .0 - .095 * k), rot=(0, PI / 2, 0), radius=.047, depth=.10, vertices=28, bevel=.015)
+    wh = K.pbr("bbn", (.96, .95, .92), .6)
+    for s in (-1, 1):
+        K.prim("cube", "bnd", wh, B, loc=(s * .035, -.215, .40), rot=(-.30, s * .16, 0), scale=(.028, .006, .075), bevel=.004, size=2)
+    return b
 
 
 # ---------------------------------------------------------------- the place
