@@ -1,0 +1,23 @@
+import sys, types, os, json, time
+import torch
+if not hasattr(torch.jit,'script'): torch.jit.script=lambda f=None,*a,**k: f if f else (lambda g:g)
+torch.set_num_threads(int(os.environ.get('TH','4')))
+from voxcpm import VoxCPM
+import soundfile as sf
+H='/home/user/beyond-obvious/fisabil/film3d'
+REF={"Z":H+"/voice/narrator_ref.wav","B":H+"/voice/burghi_ref.wav"}
+J=json.load(open(sys.argv[1]));out=sys.argv[2];takes=[int(x) for x in sys.argv[3].split(',')];N=int(sys.argv[4])
+kw={}
+t=time.time()
+m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
+print('load',time.time()-t,next(m.tts_model.parameters()).dtype,flush=True)
+n=0
+for k in takes:
+  for i,who,text,note in J['lines']:
+    p=f'{out}/{i:03d}_{k}.wav'
+    if os.path.exists(p): continue
+    if n>=N: sys.exit()
+    n+=1;t=time.time()
+    w=m.generate(text=f"({note}){text}",reference_wav_path=REF[who],cfg_value=2.0,inference_timesteps=10,normalize=False,max_len=300)
+    sf.write(p+'.part',w,m.tts_model.sample_rate,format='WAV');os.replace(p+'.part',p)
+    print(f'[v] {k} {i} {len(w)/m.tts_model.sample_rate:.1f}s in {time.time()-t:.0f}s',flush=True)

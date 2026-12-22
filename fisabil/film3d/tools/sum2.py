@@ -1,0 +1,14 @@
+import re,glob,json
+W='/tmp/film/F2W/';L=json.load(open(W+'lines.json'));ok={};bad={}
+try: MT=json.load(open(W+'mintake.json'))
+except Exception: MT={}
+for p in sorted(glob.glob(W+'ear_*.log')):
+    k=re.search(r"ear_(\d+)",p)[1]
+    for m in re.finditer(r'^line (\d+) (OK|XX)\s+both-ears (\d+)\s+one-ear (\d+)(.*?)(?=^line|\Z)',open(p).read(),re.M|re.S):
+        i=int(m[1])
+        if int(k)<MT.get(str(i),0): continue
+        if m[2]=='OK': ok.setdefault(i,[]).append((int(m[4]),k))
+        else: bad.setdefault(i,[]).append(k+': '+' ; '.join(re.sub(r'\s+',' ',x) for x in re.findall(r'BOTH\s+(.*)',m[5])))
+json.dump({i:sorted(v)[0][1] for i,v in ok.items()},open(W+'best.json','w'))
+print('clean',len(ok),'not yet',len(set(bad)-set(ok)))
+for i in sorted(set(bad)-set(ok)): print(i,L[i][0],L[i][1]);[print('     ',b[:200]) for b in bad[i]]

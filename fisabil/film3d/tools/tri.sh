@@ -1,0 +1,2 @@
+# tri.sh SCENE CODE "list a" "list b" ["list c"] : up to three batches of stills in parallel -> d.jpg
+cd /home/user/film3d; i=0; L=(); for q in "${@:3}"; do n=$(echo a b c | cut -d' ' -f$((i+1))); bash /tmp/tools/some.sh $1 $2 "$q" $n 4 >/tmp/$n.$2.log 2>&1 & p+=($!); L+=($n.jpg); i=$((i+1)); done; wait "${p[@]}"; cat /tmp/[abc].$2.log | grep -v '^[0-9]*$' | tail -12; cd /tmp/film/$2; convert "${L[@]}" -append d.jpg; date -u +%T
