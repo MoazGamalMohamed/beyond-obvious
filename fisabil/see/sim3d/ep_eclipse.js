@@ -53,12 +53,13 @@ export default makeEpisode({
     moonM.position.copy(sunM.position).addScaledVector(right, off).add(sunM.position.clone().sub(new THREE.Vector3(...LOOKSUN.p)).normalize().multiplyScalar(-2));
     const vis = clamp(off / (2.06 * RS));                 // rough share of the sun still showing
     const dark = 1 - Math.pow(vis, 0.6), total = c > 0.985 ? 1 : 0;
-    C.sun.intensity = 2.5 * (1 - 0.985 * dark); C.hemi.intensity = 1.1 * (1 - 0.7 * dark);
+    C.sun.intensity = 2.5 * (1 - 0.985 * dark); C.hemi.intensity = 1.1 * (1 - 0.55 * dark);
     C.hemi.color.set(0xdfefff).lerp(new THREE.Color(0x6a7fb8), dark);
     const sky = new THREE.Color(0x9fd3ff).lerp(new THREE.Color(0x1b2b55), dark);
     C.scene.background = sky; C.scene.fog.color.copy(new THREE.Color(0xcfe6ff).lerp(new THREE.Color(0x3a4a78), dark));
     C.scene.fog.near = 300; C.scene.fog.far = 2600;
     halo.material.opacity = 1 - dark; corona.material.opacity = total * (0.85 + 0.1 * Math.sin(st.t * 1.3));
     starP.material.opacity = clamp((dark - 0.85) / 0.15); win.set(total * 0.6);
+    const cp = C.camera.position; for (const k of C.cars) k.visible = Math.hypot(k.position.x - cp.x, k.position.z - cp.z) > 16;
   },
 });

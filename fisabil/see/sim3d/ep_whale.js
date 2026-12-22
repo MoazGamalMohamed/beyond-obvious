@@ -47,7 +47,7 @@ export default makeEpisode({
       for (let i = 0; i < 500; i++) { c.fillStyle = r() < 0.5 ? 'rgba(160,190,215,0.55)' : 'rgba(55,80,110,0.5)'; c.beginPath(); c.ellipse(r() * s, r() * s * 0.6, 2 + r() * 6, 1 + r() * 3, r() * 3, 0, 6.3); c.fill(); }
       const gr = c.createLinearGradient(0, s * 0.62, 0, s); gr.addColorStop(0, 'rgba(200,215,225,0)'); gr.addColorStop(1, 'rgba(215,228,236,1)'); c.fillStyle = gr; c.fillRect(0, s * 0.55, s, s * 0.45);
       c.strokeStyle = 'rgba(120,140,160,0.6)'; for (let y = s * 0.78; y < s; y += 6) { c.beginPath(); c.moveTo(0, y); c.lineTo(s * 0.45, y); c.stroke(); } });
-    const mat = new THREE.MeshStandardMaterial({ map: tex, color: 0x9cc0e8, roughness: 0.4, metalness: 0.05 });
+    const mat = new THREE.MeshStandardMaterial({ map: tex, color: 0x6f93c4, roughness: 0.4, metalness: 0.05 });
     whale = new THREE.Group(); body = new THREE.Mesh(g, mat); whale.add(body);
     const fl = new THREE.Shape(); fl.moveTo(0, 0); fl.quadraticCurveTo(0.05, 0.12, 0.02, 0.2); fl.quadraticCurveTo(-0.02, 0.1, -0.07, 0.03); fl.closePath();
     for (const sd of [-1, 1]) { const f = new THREE.Mesh(new THREE.ShapeGeometry(fl), new THREE.MeshStandardMaterial({ color: 0x4a6f96, side: THREE.DoubleSide })); f.rotation.x = sd * 1.97; f.position.set(0.24, -0.03, sd * 0.05); whale.add(f); }
@@ -57,7 +57,7 @@ export default makeEpisode({
     whale.traverse(o => { if (o.isMesh) o.castShadow = true; }); C.scene.add(whale);
     // the street becomes a canal
     C.scene.traverse(o => { if (o.isMesh && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width === 1400 && o.geometry.parameters.height === 14) road = o; });
-    water = new THREE.Mesh(new THREE.BoxGeometry(1400, 2.4, 14), new THREE.MeshStandardMaterial({ color: 0x2f9fd8, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.6 }));
+    water = new THREE.Mesh(new THREE.BoxGeometry(1400, 2.4, 14), new THREE.MeshStandardMaterial({ color: 0x2f9fd8, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.45 }));
     water.position.set(0, -1.1, 0); C.scene.add(water);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(1400, 14), new THREE.MeshStandardMaterial({ color: 0x1b5f86 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -2.2; C.scene.add(floor);
     // a bus and an elephant on the bank for comparison (real sizes)
@@ -77,7 +77,7 @@ export default makeEpisode({
   },
   update(C, st) {
     const L = LEN(st.d), t = st.t, x = whaleX(t);
-    whale.scale.setScalar(L); whale.position.set(x, 0.05 * L + 0.05 * Math.sin(t * 1.1), 0.5 * Math.sin(t * 0.2));
+    whale.scale.setScalar(L); whale.position.set(x, 0.1 * L + 0.05 * Math.sin(t * 1.1), 0.5 * Math.sin(t * 0.2));
     whale.rotation.z = 0.02 * Math.sin(t * 1.1); fluke.rotation.y = 0.35 * Math.sin(t * 2.2);
     road.visible = false;
     for (const tr of C.trees) { const p = tr.g.position; if (p.z > 7 && p.z < 40 && Math.abs(p.x - x) < 45) tr.g.visible = false; }

@@ -65,9 +65,9 @@ export default makeEpisode({
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.6, depthTest: false, depthWrite: false })); m.renderOrder = 5; C.scene.add(m); return m; };
     eif = ext([[-0.38, 0], [-0.2, 0], [-0.1, 0.17], [0.1, 0.17], [0.2, 0], [0.38, 0], [0.16, 0.2], [0.07, 0.45], [0.03, 0.75], [0.006, 1], [-0.006, 1], [-0.03, 0.75], [-0.07, 0.45], [-0.16, 0.2]], 330, 0xffffff);
     burj = ext([[-0.09, 0], [0.09, 0], [0.07, 0.3], [0.05, 0.55], [0.03, 0.75], [0.012, 0.88], [0.003, 1], [-0.003, 1], [-0.012, 0.88], [-0.03, 0.75], [-0.05, 0.55], [-0.07, 0.3]], 828, 0xbfe6ff);
-    const cp = []; for (let i = 0; i < 260; i++) cp.push((R() - 0.5) * 9000, 1100 + R() * 700, CZ - 4000 + R() * 7000);
+    const cp = []; for (let i = 0; i < 420; i++) cp.push((R() - 0.5) * 5000, 1150 + R() * 350, CZ - 2500 + R() * 4200);
     const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(cp), 3));
-    clouds = new THREE.Points(cg, new THREE.PointsMaterial({ map: glowTex(C, 'rgba(255,255,255,0.95)', 'rgba(255,255,255,0)', 64), size: 520, sizeAttenuation: true, transparent: true, depthWrite: false, fog: false }));
+    clouds = new THREE.Points(cg, new THREE.PointsMaterial({ map: glowTex(C, 'rgba(255,255,255,0.95)', 'rgba(255,255,255,0)', 64), size: 900, sizeAttenuation: true, transparent: true, depthWrite: false, fog: false }));
     C.scene.add(clouds);
   },
   update(C, st) {

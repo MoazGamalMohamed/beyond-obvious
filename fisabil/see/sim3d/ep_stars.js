@@ -51,5 +51,6 @@ export default makeEpisode({
     C.sun.color.copy(col); C.sun.intensity = 2.5; C.hemi.color.copy(col).lerp(new THREE.Color(0xdfefff), 0.15);
     const sky = new THREE.Color(0x9fd3ff).lerp(col, 0.65); C.scene.background = sky; C.scene.fog.color.copy(sky.clone().lerp(new THREE.Color(0xffffff), 0.2));
     C.sun.position.set(SP[0] * 0.15, SP[1] * 0.4, SP[2] * 0.12);
+    const cp = C.camera.position; for (const k of C.cars) k.visible = Math.hypot(k.position.x - cp.x, k.position.z - cp.z) > 16;
   },
 });
