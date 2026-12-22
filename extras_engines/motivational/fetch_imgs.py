@@ -1,3 +1,4 @@
+import urllib.parse
 import json, sys, os, urllib.request, concurrent.futures as cf
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
@@ -5,7 +6,7 @@ D = "/home/user/mot/img"; M = "/home/user/mot/meta"
 def get(nid):
     out = os.path.join(D, nid + ".jpg")
     if os.path.exists(out): return nid, "cached"
-    files = [i["href"] for i in json.load(urllib.request.urlopen(f"https://images-api.nasa.gov/asset/{nid}", timeout=60))["collection"]["items"]]
+    files = [i["href"] for i in json.load(urllib.request.urlopen(f"https://images-api.nasa.gov/asset/{urllib.parse.quote(nid)}", timeout=60))["collection"]["items"]]
     meta = [f for f in files if f.endswith("metadata.json")]
     pick = [f for f in files if "~orig." in f] or [f for f in files if "~large." in f]
     src = pick[0].replace("http://", "https://").replace(" ", "%20")

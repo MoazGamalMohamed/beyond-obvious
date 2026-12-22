@@ -17,7 +17,9 @@ One brand and one lane per PR. Nothing already scheduled before April moves.
 Platforms for every entry: YouTube, Instagram, Facebook, TikTok, Threads. Not made for kids.
 
 Growth rules (moaz, Dec 8; reconfirmed Dec 14): a ~1.5 s follow nudge right after the payoff that gives a reason or
-opens a loop to the next episode, clearing before the loop restarts; `first_comment` = a question, never a link;
+opens a loop to the next episode, clearing before the loop restarts; `first_comment` = a question. Study rule
+(moaz, Dec 21): a clip built on one published study adds a blank line and "📄 The study: https://doi.org/..." under
+the question (9 BO/WL ultras; each DOI checked on Crossref and at doi.org); every other clip keeps the question only;
 clean-audio mix checked by `audio_qa_micro.py` on every final file (`*.audioqa.json`, all pass).
 
 Topics: every pick was checked by meaning (several word stems) against all captions in schedule*.json on main
@@ -48,6 +50,12 @@ What changed since March:
 - WL: pace held at 160-175 wpm per episode (`SPEED` + `GAP` in each wlu file, words counted by hand); the follow pill
   takes a per-episode `FOLLOW_REASON`; labels that must stay readable during a camera zoom are drawn in screen space.
   Lessons are in `wl_neon/WL_NEON_METHOD.md` ("Raising the bar").
+- IZ songs: every take was checked line by line on the separated vocal track (Whisper medium.en, doubtful spots
+  re-checked on the stem alone); only takes with every line sung clearly were kept. Two kept takes sing the chorus
+  three times, so their captions follow all three (`lyrics_sung.json`). Every photo was checked by id and by picture
+  content against all earlier songs: 5 first picks had already run in December/February songs and were swapped.
+  `clean_marks.py` now also paints a NASA logo off a spacesuit and trims a scanned print's paper border;
+  `fetch_imgs.py` handles NASA ids that contain spaces.
 - BO: every frame checked at full size; one clip (the dragonfly) was re-rendered so the dragonfly's path never
   touches the tick rows.
 
@@ -64,3 +72,8 @@ Rebuild:
   episode's `iz_render/jobs/<IZ0NN>/master.flac` on that branch, converted to master.wav, goes next to the
   aligned.json and config.json in `_source/<IZ0NN>`. Loop ends used: IZ102 5.16, IZ093 4.98, IZ116 4.52 (the
   others end on the aligned payoff start).
+- IZ songs = `extras_engines/motivational/IZ917..IZ920` (film.json, words.json, song.m4a) rendered with
+  `extras_engines/iz_motivational_photo.py film.json song.m4a words.json out.mp4` (`IZ_RENDER_KIT` = the kid-rap kit,
+  photos from `motivational/fetch_imgs.py` + `clean_marks.py` in `MOT_IMG_DIR`), then a CRF 21 delivery copy; covers
+  with `motivational/feb/song_cover.py film.json song.m4a words.json out.jpg <t_bg>` (title over the song's strongest
+  picture; times in `COVER_T`). The manifest comes from `IZ/make_mot_manifest.py`.

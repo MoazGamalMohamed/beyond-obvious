@@ -150,3 +150,80 @@ def make_film(ep, line_word_counts, first_word_t, song_label, energy, out):
         film["next"] = f["next"]
     json.dump(film, open(out, "w"), indent=1)
     return film
+
+
+# April 2027 (IZ-E68..E71): new NASA public-domain photos only (none used in an earlier song), no logos
+FILMS.update({
+ "IZ917": dict(title="Breathe", bpm=84, next="Speak Up", shots=[
+    S("iss061e123466", 0, "push", focus=[0.5, 0.55]),
+    S("iss070e062746", "line:0", "push", focus=[0.5, 0.6]),
+    S("iss056e150297", "line:1", "push", focus=[0.38, 0.62]),
+    S("iss062e148363", "line:2", "pan_r", focus=[0.5, 0.6]),
+    S("iss059e027932", "line:3", "rise", focus=[0.16, 0.5]),
+    S("iss039e005387", "line:4", "pull", focus=[0.5, 0.5]),
+    S("iss036e018174", "line:5", "push", focus=[0.47, 0.5]),
+    S("iss031e035310", "line:6", "pan_r", focus=[0.5, 0.6]),
+    S("iss030e119777", "line:7", "push", focus=[0.6, 0.78]),
+    S("iss034e024622", "line:8", "pull", focus=[0.5, 0.5]),
+    S("iss058e005282", "line:9", "push", focus=[0.5, 0.5]),
+    S("iss040e092688", "line:10", "rise", focus=[0.55, 0.4]),
+    S("art002e009288", "line:11", "pull", focus=[0.5, 0.42]),
+ ]),
+})
+
+EPICFIT = dict(fit=True, fit_y=0.50, fit_scale=1.25, zoom=[1.0, 1.06], feather=60)
+
+FILMS.update({
+ "IZ918": dict(title="Speak Up", bpm=108, next="Stay Curious", shots=[
+    S("iss038e032817", 0, "push", focus=[0.45, 0.42]),
+    S("NHQ202103170001", "line:1", "pull", focus=[0.62, 0.45]),
+    S("iss040e091231", "line:2", "pan_r", focus=[0.45, 0.5]),
+    S("MSFC-201900258", "line:3", "rise", focus=[0.5, 0.62]),
+    S("SLS_MAF_20260401_ArtemisIILaunch_07", "line:4", "rise", focus=[0.53, 0.45]),
+    S("AFRC2026-0071-09", "line:5", "pan_r", focus=[0.58, 0.5]),
+    S("KSC-20180307-PH_CSH01_0009", "line:6", "push", focus=[0.42, 0.45]),
+    S("sts064-20-026", "line:7", "push", focus=[0.55, 0.45]),
+    S("KSC - SLS_03302026_Artemis II Launch wide_5", "line:8", "rise", focus=[0.5, 0.45]),
+    S("AFRC2026-0071-04", "line:9", "pan_r", focus=[0.47, 0.55]),
+    S("KSC-20180307-PH_CSH01_0002", "line:10", "push", focus=[0.42, 0.45]),
+    S("NHQ201704200029", "line:11", "push", focus=[0.42, 0.5]),
+    # chorus 3 (the chosen take sings the chorus three times)
+    S("iss074e0545538", "line:12", "push", focus=[0.37, 0.45]),
+    S("KSC-81PC-0418", "line:13", "pan_r", focus=[0.45, 0.5]),
+    S("Artemis II at the pad sunset 01282026_1", "line:14", "push", focus=[0.45, 0.5]),
+    S("KSC - SLS_03302026_Artemis II Launch wide_2", "line:15", "rise", focus=[0.33, 0.5]),
+ ]),
+ "IZ919": dict(title="Stay Curious", bpm=116, next="Thank You", shots=[
+    S("iss034e048455", 0, "rise", focus=[0.5, 0.45]),
+    S("iss073e0427643", "line:1", "push", focus=[0.38, 0.4]),
+    S("as11-40-5874", "line:2", "push", focus=[0.55, 0.6]),
+    S("GSFC_20171208_Archive_e002212", "line:3", "pull", focus=[0.6, 0.45]),
+    S("PIA23240", "line:4", "push", focus=[0.5, 0.42]),
+    S("GSFC_20171208_Archive_e000676", "line:5", **EPICFIT),
+    S("iss072e861697", "line:6", "push", focus=[0.48, 0.5]),
+    S("s124e009876", "line:7", "push", focus=[0.48, 0.45]),
+    S("PIA23624", "line:8", "pan_r", focus=[0.48, 0.4]),
+    S("GSFC_20171208_Archive_e000670", "line:9", **EPICFIT),
+    S("iss040e006039", "line:10", "push", focus=[0.5, 0.42]),
+    S("KSC-04012026-Artemis II_Launch-3", "line:11", "rise", focus=[0.49, 0.5]),
+    # chorus 3 (the chosen take sings the chorus three times)
+    S("art002e008487", "line:12", "push", focus=[0.42, 0.5]),
+    S("art002e000181", "line:13", "push", focus=[0.6, 0.5]),
+    S("sts076-344-013", "line:14", "push", focus=[0.55, 0.5]),
+    S("iss061e011882", "line:15", "pull", focus=[0.48, 0.45]),
+ ]),
+ "IZ920": dict(title="Thank You", bpm=100, next=None, shots=[
+    S("iss040e104127", 0, "push", focus=[0.3, 0.5]),
+    S("iss038e029073", "line:1", "push", focus=[0.42, 0.5]),
+    S("iss075e0085375", "line:2", "push", focus=[0.5, 0.35]),
+    S("iss047e000320", "line:3", "pan_r", focus=[0.5, 0.55]),
+    S("KSC-2011-3609", "line:4", "push", focus=[0.55, 0.45]),
+    S("s65-29645", "line:5", "pull", focus=[0.45, 0.4]),
+    S("2010-2850", "line:6", "push", focus=[0.4, 0.5]),
+    S("iss067e359828", "line:7", "pull", focus=[0.5, 0.5]),
+    S("KSC-2011-3608", "line:8", "push", focus=[0.5, 0.45]),
+    S("as15-85-11514", "line:9", "rise", focus=[0.45, 0.5]),
+    S("as17-148-22727", "line:10", **dict(EPICFIT, fit_scale=1.35)),
+    S("iss061e123468", "line:11", "pull", focus=[0.5, 0.5]),
+ ]),
+})
