@@ -167,7 +167,7 @@ class Volcano:
         f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)]
         rock = K.pbr("vor", (.13, .055, .075), .85, bump=.8, bscale=7, col2=(.34, .12, .09), cscale=2.6)
         self.cone = K.mesh("voc", v, f, rock, B)
-        self.lava = K.pbr("vol", (.8, .06, .0), .3, emit=(1, .075, .0), es=1.9, bump=.3, bscale=6)
+        self.lava = K.pbr("vol", (.30, .012, .0), .45, emit=(1, .085, .0), es=1.05, bump=.3, bscale=6)
         K.prim("cylinder", "vop", self.lava, B, loc=(0, 0, 1.93), radius=.40, depth=.05, vertices=64)
         r = random.Random(seed)
         for k in range(9):                                     # streams from the rim
@@ -186,7 +186,7 @@ class Volcano:
         self.lids = lid_pair(B, .155, .20, -.70, 1.18, rock)
         dk = K.pbr("vod", (.03, .012, .02), .8)
         self.brows = [K.prim("cube", "vb", dk, B, loc=(q * .21, -.80, 1.44), scale=(.13, .05, .035), bevel=.03, size=2) for q in (-1, 1)]
-        self.mouth = K.prim("torus", "vm", K.pbr("vomo", (1, .3, .03), .4, emit=(1, .16, .01), es=2.4), B, loc=(0, -.80, .80), rot=(PI / 2, 0, 0), major_radius=.12, minor_radius=.026, major_segments=48)
+        self.mouth = K.prim("torus", "vm", K.pbr("vomo", (.4, .03, .0), .4, emit=(1, .12, .0), es=1.3), B, loc=(0, -.80, .80), rot=(PI / 2, 0, 0), major_radius=.12, minor_radius=.026, major_segments=48)
         K.keep(self.mouth, lambda c: c.y > -.02)
         self.arms = []
         for q in (-1, 1):
