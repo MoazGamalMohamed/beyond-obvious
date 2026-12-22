@@ -149,7 +149,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(3, 0), t1=T.l1(3) + 0.1, code="2753", x=0.5, y=0.14, size=150)
     add(type="emoji", t0=T.w(4, 0), t1=T.l1(4) + 0.1, code="23f8", x=0.5, y=0.14, size=150)
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
-    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="10 − 9 = 1", x=0.5, y=0.13, size=120, bg=W_)
+    add(type="card", t0=T.w(5, 2), t1=T.l1(5) + 0.1, text="بقي واحد", x=0.5, y=0.13, size=120, bg=W_)
     add(type="emoji", t0=T.w(5, 6), t1=T.l1(5) + 0.1, code="274c", x=0.5, y=0.25, size=140)
     add(type="emoji", t0=T.w(6, 1), t1=T.l1(6) + 0.1, code="1f50d", x=0.5, y=0.13, size=150)
     add(type="card", t0=T.l0(7), t1=T.w(7, 3), text="ماتت كل الخراف", x=0.5, y=0.13, size=100, bg=W_)

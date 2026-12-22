@@ -325,7 +325,7 @@ def overlays(T):
     add(type="card", t0=T.w(3, 1), t1=T.l1(3) + 0.1, text="السد العالي", anchor="dam", dy=-40, size=95, bg=W_)
     add(type="emoji", t0=T.w(3, 9), t1=T.l1(3) + 0.1, code="1f30a", anchor="lake", dy=-60, size=140)
     add(type="emoji", t0=T.w(4, 0), t1=T.l1(4) + 0.1, code="1f30d", x=0.5, y=0.14, size=160)
-    add(type="text", t0=T.w(5, 8), t1=T.l1(5) + 0.1, text="+1000", x=0.5, y=0.14, size=190, fill=Y)
+    add(type="text", t0=T.w(5, 8), t1=T.l1(5) + 0.1, text="أكثر من ألف قطعة", x=0.5, y=0.14, size=190, fill=Y)
     add(type="card", t0=T.w(6, 0), t1=T.l1(6) + 0.1, text="20 طنا", anchor="blk", dy=-150, size=120, bg=Y)
     add(type="emoji", t0=T.w(7, 4), t1=T.l1(7) + 0.1, code="1fa9a", x=0.78, y=0.15, size=150)
     add(type="card", t0=T.w(7, 4), t1=T.l1(7) + 0.1, text="مناشير يدوية", x=0.42, y=0.14, size=95, bg=W_)

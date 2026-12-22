@@ -310,7 +310,7 @@ def overlays(T):
     Y, W_, G, R = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90)
     add(type="text", t0=0.0, t1=T.w(0, 8), text="فوق رمال الصحراء!", x=0.5, y=0.14, size=125, fill=Y)
     add(type="card", t0=T.w(0, 8), t1=T.l1(0) + 0.1, text="أثقل من سيارتين", x=0.5, y=0.14, size=100, bg=W_)
-    add(type="text", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="+2,000,000", x=0.5, y=0.14, size=150, fill=Y)
+    add(type="text", t0=T.w(1, 3), t1=T.l1(1) + 0.1, text="أكثر من مليونين", x=0.5, y=0.14, size=150, fill=Y)
     add(type="emoji", t0=T.w(2, 5), t1=T.l1(2) + 0.1, code="274c", anchor="cart", dy=-120, size=150)
     add(type="card", t0=T.w(3, 3), t1=T.l1(3) + 0.1, text="زلاجة الخشب", x=0.5, y=0.14, size=110, bg=(255, 214, 40))
     add(type="card", t0=T.w(4, 5), t1=T.l1(4) + 0.1, text="الرمل يتكوم!", x=0.5, y=0.14, size=110, bg=R)

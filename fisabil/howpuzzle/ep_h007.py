@@ -287,7 +287,7 @@ def overlays(T):
     add(type="card", t0=T.w(4, 2), t1=T.l1(4) + 0.1, text="قناة التحويل", anchor="chan", dy=-70, size=95, bg=Y)
     add(type="card", t0=T.w(5, 9), t1=T.l1(5) + 0.1, text="جبل صناعي", x=0.5, y=0.14, size=110, bg=W_)
     add(type="card", t0=T.w(6, 0), t1=T.l1(6) + 0.1, text="1000 م", anchor="base", dy=60, size=110, bg=Y)
-    add(type="card", t0=T.w(6, 5), t1=T.l1(6) + 0.1, text="+100 م", anchor="hgt", dy=-40, size=105, bg=G)
+    add(type="card", t0=T.w(6, 5), t1=T.l1(6) + 0.1, text="100 متر", anchor="hgt", dy=-40, size=105, bg=G)
     add(type="text", t0=T.w(7, 5), t1=T.l1(7) + 0.1, text="17", x=0.5, y=0.15, size=220, fill=Y)
     add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="ضغط الماء", anchor="lake", dy=-80, size=95, bg=R)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="الوزن", anchor="top", dy=-120, size=110, bg=Y)

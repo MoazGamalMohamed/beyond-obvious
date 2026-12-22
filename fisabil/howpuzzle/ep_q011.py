@@ -182,7 +182,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.w(0, 3), text="متى غطت النصف؟", x=0.5, y=0.12, size=110, fill=Y_)
     add(type="card", t0=T.w(0, 3), t1=T.l1(0) + 0.1, text="ورقة زنبق الماء", anchor="start", dy=-80, size=90, bg=W_)
-    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="×2", x=0.5, y=0.14, size=130, bg=Y_)
+    add(type="card", t0=T.w(1, 2), t1=T.l1(1) + 0.1, text="يتضاعف", x=0.5, y=0.14, size=130, bg=Y_)
     for k, (tk, n) in enumerate([(T.w(2, 1), "1"), (T.w(2, 3), "2"), (T.w(2, 5), "4")]):
         t1 = [T.w(2, 3), T.w(2, 5), T.l1(2) + 0.1][k]
         add(type="card", t0=tk, t1=t1, text=n, x=0.5, y=0.14, size=140, bg=W_)
@@ -201,7 +201,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(7, 4), t1=T.l1(7) + 0.1, code="2705", x=0.8, y=0.13, size=120)
     add(type="card", t0=T.w(7, 5), t1=T.w(9, 7), text="نصف", anchor="left", dy=40, size=100, bg=Y_)
     add(type="card", t0=T.w(9, 7), t1=T.l1(10) + 0.1, text="اليوم 30", x=0.5, y=0.13, size=115, bg=Y_)
-    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="×2", anchor="right", dy=40, size=110, bg=W_)
+    add(type="card", t0=T.w(8, 2), t1=T.l1(8) + 0.1, text="تتضاعف", anchor="right", dy=40, size=110, bg=W_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="النمو الأسي", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="بطيئا", anchor="flat", dy=-60, size=90, bg=W_)
     add(type="emoji", t0=T.w(11, 7), t1=T.l1(11) + 0.1, code="1f4a5", anchor="b30", dx=-60, size=130)

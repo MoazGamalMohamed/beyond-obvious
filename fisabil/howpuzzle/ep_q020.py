@@ -264,7 +264,7 @@ def overlays(T):
     Y_, W_, G_, R, B = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90), (120, 200, 255)
     add(type="text", t0=0.0, t1=T.w(0, 4), text="حبة واحدة", x=0.5, y=0.12, size=120, fill=Y_)
     add(type="card", t0=T.w(0, 4), t1=T.l1(0) + 0.1, text="1", anchor="sq1", dy=-120, size=120, bg=W_)
-    add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="× 2", x=0.28, y=0.13, size=125, bg=Y_)
+    add(type="card", t0=T.w(1, 1), t1=T.l1(1) + 0.1, text="ضاعف", x=0.28, y=0.13, size=125, bg=Y_)
     add(type="card", t0=T.w(1, 1) + 1.65, t1=T.l1(1) + 0.1, text="16", anchor="sq5", dy=-120, size=110, bg=W_)
     add(type="card", t0=T.w(2, 3), t1=T.l1(2) + 0.1, text="1000؟", x=0.5, y=0.13, size=125, bg=W_)
     add(type="emoji", t0=T.l0(3), t1=T.l1(3) + 0.1, code="23f8", x=0.5, y=0.14, size=150)

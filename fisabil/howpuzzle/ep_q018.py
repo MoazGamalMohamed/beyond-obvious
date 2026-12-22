@@ -238,7 +238,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(8, 4), t1=T.l1(8) + 0.1, code="2795", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="4", x=0.5, y=0.13, size=130, bg=W_)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="أفقيا", x=0.5, y=0.13, size=110, bg=B)
-    add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="× 2", x=0.5, y=0.13, size=120, bg=G_)
+    add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="قطعتين", x=0.5, y=0.13, size=120, bg=G_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="4", x=0.35, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="4", x=0.65, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="8", x=0.5, y=0.13, size=140, bg=Y_)

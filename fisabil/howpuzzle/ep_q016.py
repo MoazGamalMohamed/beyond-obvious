@@ -209,7 +209,7 @@ def overlays(T):
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="لا تنتهي", x=0.5, y=0.24, size=100, bg=R)
     add(type="emoji", t0=T.w(10, 2), t1=T.l1(10) + 0.1, code="1f4a1", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="متى يلتقيان؟", x=0.5, y=0.13, size=105, bg=W_)
-    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="50 + 50 = 100", x=0.5, y=0.13, size=105, bg=Y_)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="100 كيلومتر", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="emoji", t0=T.w(13, 0), t1=T.l1(14) + 0.1, code="23f1_fe0f", x=0.3, y=0.13, size=130)
     add(type="card", t0=T.w(13, 2), t1=T.l1(14) + 0.1, text="ساعة", x=0.55, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.w(15, 1), t1=T.l1(15) + 0.1, text="80 كيلومترا", anchor="meet", dy=-90, size=105, bg=G_)

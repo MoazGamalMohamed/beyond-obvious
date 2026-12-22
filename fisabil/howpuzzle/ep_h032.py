@@ -280,8 +280,7 @@ def overlays(T):
     add(type="card", t0=T.l0(6), t1=T.l1(6) + 0.1, text="مليارات المرات في الثانية", x=0.5, y=0.13, size=90,
         bg=Y_)
     add(type="card", t0=T.w(7, 2), t1=T.l1(7) + 0.1, text="جزيئات الماء", x=0.5, y=0.13, size=105, bg=W_)
-    add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="+", anchor="plus", dx=170, size=95, bg=W_)
-    add(type="card", t0=T.w(8, 5), t1=T.l1(8) + 0.1, text="−", anchor="minus", dx=170, size=95, bg=R)
+    add(type="card", t0=T.w(8, 4), t1=T.l1(8) + 0.1, text="طرفان مختلفان", anchor="plus", dx=170, size=95, bg=W_)
     add(type="card", t0=T.l0(9), t1=T.l1(9) + 0.1, text="يدور مع الحقل", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="تتصادم الجزيئات", x=0.5, y=0.13, size=100, bg=R)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="الحرارة", x=0.5, y=0.13, size=125, bg=Y_)

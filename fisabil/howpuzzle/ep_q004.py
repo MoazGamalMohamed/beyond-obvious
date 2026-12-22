@@ -305,7 +305,7 @@ def overlays(T):
     add(type="card", t0=T.w(4, 6), t1=T.l1(4) + 0.1, text="اكتب جوابك", x=0.5, y=0.14, size=105, bg=W_)
     add(type="emoji", t0=T.w(4, 7), t1=T.l1(4) + 0.1, code="1f447", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.l0(5), t1=T.w(5, 1), text="الحل", x=0.5, y=0.14, size=140, bg=R, rot=-6)
-    add(type="text", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="3 + 3 + 3", x=0.5, y=0.14, size=150, fill=Y)
+    add(type="text", t0=T.w(5, 3), t1=T.l1(5) + 0.1, text="ثلاثا وثلاثا وثلاثا", x=0.5, y=0.14, size=150, fill=Y)
     add(type="text", t0=T.w(6, 1), t1=T.l1(6) + 0.1, text="الوزنة 1", x=0.5, y=0.14, size=120, fill=W_)
     add(type="card", t0=T.w(7, 3), t1=T.l1(7) + 0.1, text="في الكفة الأثقل", x=0.5, y=0.14, size=100, bg=W_)
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="تعادل!", x=0.5, y=0.14, size=130, bg=G)

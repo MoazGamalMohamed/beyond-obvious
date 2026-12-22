@@ -230,7 +230,7 @@ def overlays(T):
     add(type="card", t0=T.w(3, 2), t1=T.l1(3) + 0.1, text="اكتب جوابك", x=0.5, y=0.25, size=95, bg=Y_)
     add(type="card", t0=T.w(4, 3), t1=t5a, text="مستطيلا", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=t5a + 0.6, t1=t6a, text="صغرت مساحته", x=0.5, y=0.13, size=105, bg=R)
-    add(type="card", t0=T.w(6, 3), t1=T.l1(7) + 0.1, text="10 × 10 = 100", x=0.5, y=0.13, size=105, bg=G_)
+    add(type="card", t0=T.w(6, 3), t1=T.l1(7) + 0.1, text="مساحته مئة", x=0.5, y=0.13, size=105, bg=G_)
     add(type="card", t0=T.w(8, 2), t1=T.l1(9) + 0.1, text="الدائرة هي الأوسع", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(9, 6), t1=T.l1(9) + 0.1, text="قرابة الربع", x=0.5, y=0.24, size=100, bg=W_)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="بأقصر حدود", x=0.5, y=0.13, size=105, bg=G_)
