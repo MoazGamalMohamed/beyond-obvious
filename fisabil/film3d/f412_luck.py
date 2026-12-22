@@ -136,7 +136,7 @@ def s_throw(S, T):
         w = ease(seg(lt, k1 - .7, k1 - .15))
         q = ease(seg(lt, k1 - .15, k1 + .02))
         A = ((.30, -.26, 1.50, .2, .7), HANG[1])
-        B_ = ((.34, .10, 1.74, .2, .6), HANG[1])
+        B_ = ((.30, .0, 1.97, .2, .6), HANG[1])
         C_ = ((.26, -.52, 1.52, .1, .5), HANG[1])
         if q > 0:
             hands(z, B_, C_, q)
@@ -146,7 +146,7 @@ def s_throw(S, T):
         a, b = Vector((-.17, -.32, 1.56)), Vector((.66, -.08, 1.50))
         f = seg(lt, k1, k1 + .22)
         if f <= 0:
-            p = Vector((lerp(-.34, -.58, w), lerp(-.12, .15, w), lerp(1.55, 1.80, w)))
+            p = Vector((lerp(-.34, -.10, w), lerp(-.12, .04, w), lerp(1.55, 2.02, w)))
             p = p.lerp(a, q)
         else:
             p = a.lerp(b, f)

@@ -549,9 +549,10 @@ def s_quit(S, T):
     b, R = flying()
     K.light("SUN", (0, 0, 0), 3.8, (1, .93, .82), .01, (.60, .35, -.55))
     K.light("AREA", (-2, -3, 3), 150, (1, .7, .45), 1.2, (0, 0, 1))
-    fr = [K.pbr("fr%d" % i, (1, .4, .1), .5, emit=c, es=e, alpha=1.) for i, (c, e) in enumerate((((1, .035, .002), .8), ((1, .12, .008), 1.3)))]
+    from f409_hit import fire, inst, lumps
+    fr = lumps([fire(1.0, 0), fire(1.1, 1)], 3)
     r = random.Random(3)
-    FL = [(K.prim("ico_sphere", "fl", fr[i % 2], None, subdivisions=3, radius=1.), r.uniform(0, 6.28), r.uniform(.5, .95), r.uniform(0, 1), r.uniform(.7, 1.3)) for i in range(60)]
+    FL = [(inst(fr[i % 6]), r.uniform(0, 6.28), r.uniform(.5, .95), r.uniform(0, 1), r.uniform(.7, 1.3)) for i in range(60)]
 
     def anim(t, lt, u):
         k = u ** 1.6
@@ -565,7 +566,7 @@ def s_quit(S, T):
             h = seg(u, .10, .6)
             c = b.location + Vector((0, 0, 1.0))
             o.location = c + Vector((d * math.cos(a) * (1 - .35 * q), .75 - 2.6 * q, d * math.sin(a) * (1 - .35 * q)))
-            o.scale = (.15 * s * (1 - q) * h + 1e-4, .30 * s * (1 - q) * h + 1e-4, .15 * s * (1 - q) * h + 1e-4)
+            o.scale = (.09 * s * (1 - q) * h + 1e-4, .55 * s * (1 - q) * h + 1e-4, .09 * s * (1 - q) * h + 1e-4)
         cam((lerp(-1.7, .2, ease(u)), lerp(-3.2, -3.8, u), lerp(1.8, 2.2, u)), (0, 2, lerp(1.0, 1.0, u)), 24, roll=lerp(.22, -.14, u))
         return {}
     return anim

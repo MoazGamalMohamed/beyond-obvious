@@ -170,7 +170,7 @@ def s_you(S, T):
         for x, _ in e:
             x.scale.z = .1 if k1 + .7 < lt < k1 + .8 else 1
         fly(B, t, (lerp(-3, 2, u), 12, 4.6), None, .7, PI / 2 + PI)
-        cam((lerp(-.7, .05, ease(u)), lerp(-2.5, -1.95, ease(u)), lerp(1.2, 1.38, u)), (0, 0, lerp(1.24, 1.42, u)), 29, roll=lerp(-.08, .03, u))
+        cam((lerp(-.7, .05, ease(u)), lerp(-2.7, -2.5, ease(u)), lerp(1.2, 1.45, u)), (0, 0, lerp(1.28, 1.60, u)), 29, roll=lerp(-.08, .03, u))
         return {}
     return anim
 
