@@ -1,0 +1,121 @@
+{
+ "batch": "IZ-motivational-april",
+ "brand": "IZ",
+ "created": "2026-12-15",
+ "notes": "Motivational lane, April 2027: one song every Sunday at 22:00Z (Apr 4 - Apr 25), same slot as March. Locked treatment (moaz, Dec 8): no characters, no takeaway card, professional song + professional visuals, vivid imagery. Growth rules: after the last sung line 'Next Sunday: <title>' (last song: 'Follow so you don't miss it'), first_comment = a question, sung-mode clean-audio gate on each final file. Each take was checked line by line (vocals separated with Demucs, then transcribed with Whisper medium.en; doubtful spots re-checked on the vocal stem alone) and only a take where every lyric line is sung clearly was kept; most takes dropped or garbled a line. Speak Up and Stay Curious: the kept take sings the chorus three times, so the timed captions follow all three (lyrics_sung.json next to each song's film.json). Stay Curious: a wordless 'da da' intro was cut at a breath so the first line starts at 0 s. All four sing from the first second, so each cover is a designed title still over the song's strongest picture. Visuals: public-domain NASA media (images.nasa.gov); every photo was checked by id and by picture content against all earlier songs, so none repeats. Brand marks were painted out (a cargo ship's decals, a NASA logo on a spacesuit) and a scanned print's paper border trimmed (clean_marks.py); flags, mission patches and name tags stay. Music and vocals: free ACE-Step, -14 LUFS. 1080x1920 @ 60 fps. NOT made for kids. Rebuild: extras_engines/motivational/IZ917..IZ920 (film.json + words.json + song.m4a) with extras_engines/iz_motivational_photo.py; shots in extras_engines/motivational/feb/films.py; photos via fetch_imgs.py then clean_marks.py.",
+ "count": 4,
+ "entries": [
+  {
+   "brand": "IZ",
+   "code": "IZ-E68",
+   "file": "IZ-MOT17_breathe.mp4",
+   "cover": "IZ-MOT17_breathe_cover.jpg",
+   "cover_from": "designed still: song title over the picture at 50.0 s (song_cover.py; the vocal starts at 0 s)",
+   "lane": "motivational",
+   "source": "IZ-917",
+   "duration_s": 58.0,
+   "youtube_title": "Breathe 🌬️ a song for when everything is loud | Idiom Zoo",
+   "caption": "The phone keeps buzzing and your head won't stop. You don't have to fix it all tonight. 🌬️ One breath at a time.\n\n#motivation #breathe #calm #slowdown\n\nMusic and vocals are AI-generated. Photos: NASA (public domain).",
+   "first_comment": "What helps you slow down when everything gets loud? 🌬️👇",
+   "publishAt": "2027-04-04T22:00:00Z",
+   "made_for_kids": false,
+   "platforms": [
+    "yt",
+    "ig",
+    "fb",
+    "tiktok",
+    "threads"
+   ],
+   "audio_qa": {
+    "passed": true,
+    "mode": "sung",
+    "lufs": -14.0,
+    "true_peak_dbtp": -1.8
+   }
+  },
+  {
+   "brand": "IZ",
+   "code": "IZ-E69",
+   "file": "IZ-MOT18_speak-up.mp4",
+   "cover": "IZ-MOT18_speak-up_cover.jpg",
+   "cover_from": "designed still: song title over the picture at 19.6 s (song_cover.py; the vocal starts at 0 s)",
+   "lane": "motivational",
+   "source": "IZ-918",
+   "duration_s": 58.0,
+   "youtube_title": "Speak Up 🗣️ a song for everyone learning a new language | Idiom Zoo",
+   "caption": "Your accent tells where you have been. Every mistake lets the learning in. 🗣️ Say it anyway.\n\n#motivation #languagelearning #learnenglish #speakup\n\nMusic and vocals are AI-generated. Photos: NASA (public domain).",
+   "first_comment": "Which language are you learning, and what was the first sentence you were proud of? 🗣️👇",
+   "publishAt": "2027-04-11T22:00:00Z",
+   "made_for_kids": false,
+   "platforms": [
+    "yt",
+    "ig",
+    "fb",
+    "tiktok",
+    "threads"
+   ],
+   "audio_qa": {
+    "passed": true,
+    "mode": "sung",
+    "lufs": -14.0,
+    "true_peak_dbtp": -3.8
+   }
+  },
+  {
+   "brand": "IZ",
+   "code": "IZ-E70",
+   "file": "IZ-MOT19_stay-curious.mp4",
+   "cover": "IZ-MOT19_stay-curious_cover.jpg",
+   "cover_from": "designed still: song title over the picture at 36.2 s (song_cover.py; the vocal starts at 0 s)",
+   "lane": "motivational",
+   "source": "IZ-919",
+   "duration_s": 50.7,
+   "youtube_title": "Stay Curious 🔭 a song for everyone who keeps asking why | Idiom Zoo",
+   "caption": "Every great idea started with a question. Keep asking the world why. 🔭 Every question is a door.\n\n#motivation #staycurious #curiosity #askwhy\n\nMusic and vocals are AI-generated. Photos: NASA (public domain).",
+   "first_comment": "What's a 'why' question you still can't stop wondering about? 🔭👇",
+   "publishAt": "2027-04-18T22:00:00Z",
+   "made_for_kids": false,
+   "platforms": [
+    "yt",
+    "ig",
+    "fb",
+    "tiktok",
+    "threads"
+   ],
+   "audio_qa": {
+    "passed": true,
+    "mode": "sung",
+    "lufs": -14.0,
+    "true_peak_dbtp": -3.1
+   }
+  },
+  {
+   "brand": "IZ",
+   "code": "IZ-E71",
+   "file": "IZ-MOT20_thank-you.mp4",
+   "cover": "IZ-MOT20_thank-you_cover.jpg",
+   "cover_from": "designed still: song title over the picture at 28.5 s (song_cover.py; the vocal starts at 0 s)",
+   "lane": "motivational",
+   "source": "IZ-920",
+   "duration_s": 58.0,
+   "youtube_title": "Thank You 🙏 a song for the people who helped you get here | Idiom Zoo",
+   "caption": "A teacher, a friend, a hand to hold. Nobody gets here alone. 🙏 Say thank you today.\n\n#motivation #gratitude #thankyou #kindness\n\nMusic and vocals are AI-generated. Photos: NASA (public domain).",
+   "first_comment": "Who would you like to thank today, and what did they do for you? 🙏👇",
+   "publishAt": "2027-04-25T22:00:00Z",
+   "made_for_kids": false,
+   "platforms": [
+    "yt",
+    "ig",
+    "fb",
+    "tiktok",
+    "threads"
+   ],
+   "audio_qa": {
+    "passed": true,
+    "mode": "sung",
+    "lufs": -14.0,
+    "true_peak_dbtp": -2.0
+   }
+  }
+ ]
+}
