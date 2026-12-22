@@ -37,6 +37,7 @@ export default makeEpisode({
   lbl: 'ميل العمارة',
   stats: d => { const s = ['الأرض بتهتز كل يوم']; if (d >= 1) s.push('مايلة قد برج بيزا'); if (d >= 5) s.push('غطيان المجاري طلعت'); if (d >= 8) s.push('نافورات رمل'); return s; },
   ask: 'تفتكر بيتك مبني على رمل ولا صخر؟',
+  askSub: 'اكتبها في الكومنت… وتابع عشان «لو» الجاية',
   state: d => ({ people: 0.7, walkSpeed: 0.3 }),
   init(C) {
     const { THREE } = C;
