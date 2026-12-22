@@ -547,7 +547,7 @@ def big_eye(side=-1):
             o.hide_render = True
     x = side * 1.545
     m = rex_mat("rxw")
-    sk = K.prim("cube", "skn", m, None, loc=(x, .15, 1.45), scale=(.004, .55, .36), size=2)
+    sk = K.prim("cube", "skn", m, None, loc=(x, .15, 1.45), scale=(.004, .52, .335), size=2)
     fr = K.pbr("kb2", (.95, .60, .18), .2, 1.)
     a = [(x - side * .02, .15 + .55 * math.copysign(abs(math.cos(q)) ** .45, math.cos(q)), 1.45 + .36 * math.copysign(abs(math.sin(q)) ** .45, math.sin(q))) for q in np.linspace(0, 2 * PI, 60)]
     K.tube("frm", a, .035, fr, None)
@@ -565,7 +565,7 @@ def big_eye(side=-1):
         c = math.exp(-((bl - .12) / .07) ** 2) if bl < 2 else 0
         for s, o in zip((1, -1), LD):
             o.location.z = 1.45 + s * (.35 - .175 * c)
-            o.scale.z = max(1e-3, c)
+            o.scale.z = max(1e-3, .175 * c)
             o.hide_render = c < .02
         P.location.y = -.06 + .02 * math.sin(t * 3)
         P.scale.y = .055

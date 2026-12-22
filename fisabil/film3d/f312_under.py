@@ -156,12 +156,12 @@ def s_shaft(S, T):
 
     def anim(t, lt, u):
         W.location.z = (lt * 6.5) % 2.05 + lt * 6.5 - (lt * 6.5) % 2.05
-        z_.location = (.30 + .06 * math.sin(t * 2), .10, .85)
+        z_.location = (.30 + .06 * math.sin(t * 2), .10, -.55)
         z_.rotation_euler = (.10 * math.sin(t * 2.4), .08, .35 + .4 * math.sin(lt * 1.3))
         hands(z_, ((.05, -.22, 1.98, -1., .4), (-.30, -.24, 1.70, -1., .4)))
         K.face(z_, brows=.4, lids=.1, jaw=T.amp(t, "Z"), yaw=-.10, pitch=.12, blink=lt - .8)
         S3.wear(z_)
-        b.location = (-.42, -.05, -1.0 + .05 * math.sin(t * 9))
+        b.location = (-.42, -.05, -1.7 + .05 * math.sin(t * 9))
         b.rotation_euler = (.12 * math.sin(t * 3), -.10, .3 * math.sin(lt * 1.7))
         C.act(t, 0, look=(0, -1), wide=1., brow=-.9, arms=(2.6, 2.6), shake=.8, blink=9)
         cam((lerp(-1.0, .9, ease(u)), lerp(-1.75, -1.6, u), lerp(3.6, 2.5, u)), (.05, 0, lerp(.75, .55, u)), 14, roll=lerp(-.35, .30, u))
@@ -444,15 +444,22 @@ def s_grow(S, T):
     for x in (-.95, .95):
         E = K.empty("jar", (x, 0, .25))
         v = [(a * math.cos(2 * PI * i / n), a * math.sin(2 * PI * i / n), c) for a, c in pr for i in range(n)]
-        K.mesh("jr", v, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(pr) - 1) for i in range(n)], gl, E)
+        K.mesh("jr", v, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(5) for i in range(n // 2)], gl, E)
         JR.append(E)
-    K.prim("cylinder", "w0", K.pbr("wc", (.03, .30, .75), .05, coat=1., alpha=.45), None, loc=(-.95, 0, .66), radius=.54, depth=.68, vertices=80)
-    K.prim("cylinder", "w1", K.pbr("wh", (1, .35, .06), .05, coat=1., alpha=.40, emit=(1, .25, .02), es=.25), None, loc=(.95, 0, .66), radius=.54, depth=.68, vertices=80)
+    # cut open towards us: no glass in front of the grains, so every one of them stays sharp
+    rm = K.pbr("rim", (.80, .95, 1), .05, .2, coat=1., emit=(.4, .8, 1), es=.35)
+    for x, wm in ((-.95, K.pbr("wc", (.02, .22, .60), .25, coat=.6, emit=(.01, .10, .35), es=.35)), (.95, K.pbr("wh", (.85, .20, .03), .25, coat=.6, emit=(1, .20, .02), es=.45))):
+        q = np.linspace(-.12, PI + .12, 60)
+        v = [(.54 * math.cos(p), .54 * math.sin(p), z) for z in (.32, 1.0) for p in q] + [(0, 0, .32)]
+        K.mesh("wtr", v, [(i, i + 1, 61 + i, 60 + i) for i in range(59)] + [(120, i + 1, i) for i in range(59)], wm, None, loc=(x, 0, 0))
+        for z, rr in ((1.25, .62), (.30, .55)):
+            K.prim("torus", "rim", rm, None, loc=(x, 0, z), major_radius=rr, minor_radius=.022, major_segments=100)
+        K.tube("lin", [(x + .54 * math.cos(p), .54 * math.sin(p), 1.0) for p in q], .010, rm, None)
     ic = K.pbr("icp", (.75, .93, 1), .1, coat=1.)
     for k in range(4):
         K.prim("cube", "ice", ic, None, loc=(-1.15 + .16 * k, .1 * math.sin(k * 3), .98), rot=(.3 * k, .4, .5 * k), scale=(.085,) * 3, bevel=.02, size=2)
-    V.tower("st", .5, .5, 5, V.rock("hr", 2.6), None, (.95, 0, -.10), spires=1, n=40, m=50)
-    V.tower("st2", .5, .5, 6, V.rock("cr", 0., (.10, .14, .20), (.18, .25, .34)), None, (-.95, 0, -.10), spires=1, n=40, m=50)
+    V.tower("st", .5, .5, 5, V.rock("hr", 2.6), None, (.95, 0, -.20), spires=1, n=40, m=50)
+    V.tower("st2", .5, .5, 6, V.rock("cr", 0., (.10, .14, .20), (.18, .25, .34)), None, (-.95, 0, -.20), spires=1, n=40, m=50)
     K.terrain("flr", K.pbr("flr", (.30, .34, .36), .9, bump=.4, bscale=4, col2=(.12, .20, .26), cscale=2), (26, 26), 120, lambda x, y: .3 * K.fbm(x * .4, y * .4, 14, 5) - .15)
     gm = K.pbr("si", (1, .80, .30), .06, coat=1., emit=(1, .55, .10), es=1.6)
     r = random.Random(6)
@@ -634,7 +641,7 @@ def s_molecule(S, T):
             E.location = (x + .12 * math.sin(t * 2.2 + i * 2), y, z + .14 * math.sin(t * 2.8 + i))
             E.rotation_euler = (.5 * math.sin(t * 1.4 + i), t * w_, .6 * math.sin(t + i))
             E.scale = (ease(q) * (1 + .25 * math.sin(PI * q)) + 1e-3,) * 3
-        cam((lerp(-1.6, 1.2, ease(u)), lerp(-4.6, -3.9, u), lerp(.8, -.2, u)), (0, 0, -.05), 28, roll=lerp(.22, -.18, u))
+        cam((lerp(-1.6, 1.2, ease(u)), lerp(-5.0, -4.3, u), lerp(.8, -.2, u)), (.05, 0, .05), 28, roll=lerp(.22, -.18, u))
         return {}
     return anim
 
