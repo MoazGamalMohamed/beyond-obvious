@@ -230,15 +230,21 @@ def tubeworms(n, box, seed=1, h=(1.2, 2.4), parent=None, r=.060):
     tm = K.pbr("r_t", (.90, .86, .76), .45, coat=.35, bump=.12, bscale=12, col2=(.70, .60, .46), cscale=1.4, sss=.15)
     red = K.pbr("r_p", (.86, .006, .015), .28, coat=.7, emit=(.8, .0, .01), es=.16, sss=.35, bump=.5, bscale=26)
     col = K.pbr("r_c", (.98, .93, .86), .3, coat=.6, sss=.3)
-    v, f, m, k = [], [], 26, 28                                # the plume: a feather made of folded leaves
-    for j in range(m + 1):
-        q = j / m
-        rr = (.02 + 1.0 * math.sin(PI * min(1, q * .94 + .06)) ** .75 * (1 - .25 * q))
-        for i in range(k):
-            a = 2 * PI * i / k
-            w = rr * (1 + .16 * math.sin(a * 9)) * (.62 + .38 * abs(math.cos(a)))
-            v.append((w * math.cos(a), w * math.sin(a), 4.6 * q))
-    f = [(j * k + i, j * k + (i + 1) % k, (j + 1) * k + (i + 1) % k, (j + 1) * k + i) for j in range(m) for i in range(k)]
+    v, f = [], []                                              # the plume: hundreds of fine red leaves on both sides of a pale core
+    pr = random.Random(seed + 77)
+    for j in range(34):
+        q = j / 33
+        ln = 2.0 * math.sin(PI * min(1, .16 + .80 * q)) ** .7 * (1 - .30 * q) + .12
+        for i in range(22):
+            a = 2 * PI * (i + .5 * (j % 2)) / 22 + pr.uniform(-.09, .09)
+            ln_ = ln * (.55 + .45 * abs(math.cos(a))) * pr.uniform(.86, 1.08)
+            ca, sa, w, b0 = math.cos(a), math.sin(a), .085, len(v)
+            for g in range(5):                                  # one leaf: out, then up
+                e_ = g / 4
+                r_, z_ = .10 + ln_ * math.sin(e_ * 1.25) / .95, 5.6 * q + ln_ * .95 * e_ ** 1.9
+                ww = w * (1 - .75 * e_)
+                v += [(r_ * ca - ww * sa, r_ * sa + ww * ca, z_), (r_ * ca, r_ * sa, z_ + .06), (r_ * ca + ww * sa, r_ * sa - ww * ca, z_)]
+            f += [(b0 + 3 * g + c, b0 + 3 * g + c + 1, b0 + 3 * g + c + 4, b0 + 3 * g + c + 3) for g in range(4) for c in range(2)]
     pm = K.mesh("pm", v, f, red, None)
     me = pm.data
     bpy.data.objects.remove(pm)
