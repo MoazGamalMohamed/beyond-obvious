@@ -213,7 +213,7 @@ def shots(T):
     def at(S, u, lt, t):
         roll_coin(S, 0.4 * u)
         K.cam_orbit((0, 0, 1.2), 17.5, -6 + 6 * u, 4, 28)
-    add(T.w(15, 4), bt, at, "teaser", SOFT)
+    add(T.w(15, 5), bt, at, "teaser", SOFT)
     return L
 
 
@@ -237,8 +237,8 @@ def overlays(T):
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="الفعل ورد الفعل", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.1, text="هواء المروحة البارد", anchor="bypass", dy=-120, size=88,
         bg=B)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: لغز القطعتين", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="لغز القطعتين", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -246,7 +246,7 @@ def sfx(T):
     return [("whoosh", 0.1, -4), ("rumble", 0.3, -10), ("pop", T.w(1, 1)), ("ding", T.w(2, 1)), ("whoosh", T.w(3, 1), -8),
             ("whoosh", T.w(4, 1), -8), ("boom", T.w(5, 2), -8), ("whoosh", T.l0(6), -6), ("clang", T.w(7, 1), -8),
             ("ding", T.l0(8)), ("riser", T.l0(10), -10), ("whoosh", T.w(11, 2), -6), ("whoosh", T.w(12, 2), -6),
-            ("ding", T.w(13, 3)), ("pop", T.w(14, 3)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("ding", T.w(13, 3)), ("pop", T.w(14, 3)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

@@ -188,8 +188,8 @@ def shots(T):
     def a14(S, u, lt, t):
         K.cam_path(u, P((0, 0.5, 0.8), 12, -14, 20, 28), P((0, 0.5, 0.8), 10.5, 0, 18, 28))
         for k, b in enumerate(S.kids):
-            b.pose(t + 0.3 * k, hop=0.15 if (k % 4 == 0 and t > T.w(14, 9)) else 0.0, mouth=0.3)
-    add(T.w(14, 4), b14, a14, "teaser", DAY)
+            b.pose(t + 0.3 * k, hop=0.15 if (k % 4 == 0 and t > T.w(14, 10)) else 0.0, mouth=0.3)
+    add(T.w(14, 5), b14, a14, "teaser", DAY)
     return L
 
 
@@ -218,10 +218,10 @@ def overlays(T):
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="الإسمنت", anchor="pipes", dy=-60, size=100, bg=W_)
     add(type="emoji", t0=T.w(12, 4), t1=T.l1(12) + 0.1, code="2705", x=0.5, y=0.13, size=140)
     add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.1, text="قرابة قرن", x=0.5, y=0.13, size=110, bg=Y_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: يوم الميلاد", x=0.5, y=0.14, size=100, bg=W_)
-    add(type="emoji", t0=T.w(14, 9), t1=T.l1(14) + 0.6, code="1f382", anchor="class_", dy=-60, size=130)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="يوم الميلاد", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="emoji", t0=T.w(14, 10), t1=T.l1(14) + 0.6, code="1f382", anchor="class_", dy=-60, size=130)
     return O
 
 
@@ -231,7 +231,7 @@ def sfx(T):
             ("thud", T.w(4, 6)), ("pour", T.w(5, 0), -6), ("pop", T.w(6, 3)), ("clang", T.w(7, 3), -8),
             ("ding", T.w(8, 2)), ("pour", T.w(9, 0), -8), ("bubble", T.w(9, 6), -8), ("air", T.w(10, 0), -10),
             ("ding", T.w(10, 8)), ("pour", T.w(11, 1), -8), ("thud", T.w(12, 4)), ("ding", T.w(13, 5)),
-            ("ding", T.l0(14)), ("pop", T.w(14, 9))]
+            ("ding", T.l0(14)), ("pop", T.w(14, 10))]
 
 
 def music_cues(T):

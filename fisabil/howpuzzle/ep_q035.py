@@ -114,7 +114,7 @@ def shots(T):
 
     def at_(S, u, lt, t):
         K.cam_orbit((0, 0.5, 0), 50.0 - 3 * u, -10 + 14 * u, 58, 28)
-    add(T.w(10, 4), bt, at_, "teaser", SEA)
+    add(T.w(10, 5), bt, at_, "teaser", SEA)
     return L
 
 
@@ -136,8 +136,8 @@ def overlays(T):
     add(type="card", t0=T.w(8, 1), t1=T.l1(8) + 0.1, text="إحدى عشرة ثانية", x=0.5, y=0.13, size=95, bg=G_)
     add(type="emoji", t0=T.w(8, 1), t1=T.l1(8) + 0.1, code="2705", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(9, 2), t1=T.l1(9) + 0.1, text="انتبه إلى الفجوات", x=0.5, y=0.13, size=95, bg=W_)
-    add(type="card", t0=T.l0(10), t1=T.w(10, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.6, text="غدا: جزيرة النخلة", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(10), t1=T.w(10, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.6, text="جزيرة النخلة", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -147,7 +147,7 @@ def sfx(T):
     out += [("pop", T.w(1, 3)), ("sting", T.l0(2)), ("stamp", T.l0(3)), ("groan", T.l0(4), -10)]
     out += [("tick", T.w(5, 3) + 0.25 * k, -8) for k in range(5)]
     out += [("ding", T.l0(7) + 0.28 * k, -10) for k in range(12)]
-    out += [("ding", T.w(8, 1)), ("pop", T.w(9, 2)), ("ding", T.l0(10)), ("whoosh", T.w(10, 4), -6)]
+    out += [("ding", T.w(8, 1)), ("pop", T.w(9, 2)), ("ding", T.l0(10)), ("whoosh", T.w(10, 5), -6)]
     return out
 
 

@@ -201,7 +201,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.ice.location = (0.1, 0, 4.05 + 0.04 * math.sin(2 * t))
         K.cam_orbit((0, 0, 2.6), 15.0 - 1.0 * u, -16 + 8 * u, 22, 28)
-    add(T.w(14, 4), bt, at, "teaser", KITCH)
+    add(T.w(14, 5), bt, at, "teaser", KITCH)
     return L
 
 
@@ -226,8 +226,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="ضعيفة", anchor="bulb", dy=-60, size=100, bg=R_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="عشرات الرقائق", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="خمس ضوء الشمس", x=0.5, y=0.12, size=100, bg=Y_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: مكعب الثلج الذائب", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="مكعب الثلج الذائب", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -236,7 +236,7 @@ def sfx(T):
             ("fizz", T.w(4, 3), -10), ("pop", T.w(5, 2)), ("pop", T.w(6, 3)), ("ding", T.w(7, 1)),
             ("whoosh", T.l0(8), -8), ("fizz", T.l0(9), -10), ("ding", T.l0(10)), ("tick", T.w(11, 2)),
             ("pop", T.w(12, 1)), ("coins", T.w(12, 1) + 0.5, -12), ("ding", T.w(13, 3)), ("ding", T.l0(14)),
-            ("whoosh", T.w(14, 4), -6)]
+            ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

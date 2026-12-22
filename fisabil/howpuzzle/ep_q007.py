@@ -365,7 +365,7 @@ def shots(T):
         S.anchors["bridge"] = (0, 0, 24)
     def a14(S, u, lt, t):
         K.cam_path(u, P((0, 0, 12), 95, -62, 8, 28), P((0, 0, 12), 82, -50, 6, 28))
-    add(T.w(14, 3), b14, a14, "teaser", SEA)
+    add(T.w(14, 4), b14, a14, "teaser", SEA)
     return L
 
 
@@ -412,9 +412,9 @@ def overlays(T):
     add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.1, text="من انتقل", anchor="sw", dy=60, size=85, bg=G)
     add(type="emoji", t0=T.w(13, 7), t1=T.l1(13) + 0.1, code="270b", anchor="st", dy=60, size=110)
     add(type="frac", t0=T.w(13, 10), t1=T.l1(13) + 0.1, num=2, den=3, anchor="sw_top", dy=-40, size=110, bg=(90, 200, 110))
-    add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 3), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="غدا: جسر البوابة الذهبية", x=0.5, y=0.14, size=80, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 6), t1=T.l1(14) + 0.6, text="جسر البوابة الذهبية", x=0.5, y=0.14, size=80, bg=W_)
     return O
 
 

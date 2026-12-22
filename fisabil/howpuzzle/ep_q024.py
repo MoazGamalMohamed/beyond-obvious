@@ -210,7 +210,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.wheel.rotation_euler = (0, 0.25 * u, 0)
         K.cam_orbit((0, 0, 11.0), 46.0, -26 + 10 * u, 8, 28)
-    add(T.w(16, 4), bt, at, "teaser", {"bg": "grad:8fd3ff:fff1cc", "clouds": True, "sun": (0.4, -0.6, 0.7)})
+    add(T.w(16, 5), bt, at, "teaser", {"bg": "grad:8fd3ff:fff1cc", "clouds": True, "sun": (0.4, -0.6, 0.7)})
     return L
 
 
@@ -235,8 +235,8 @@ def overlays(T):
     add(type="card", t0=T.w(14, 1), t1=T.l1(14) + 0.1, text="أبيض!", anchor="bear", dy=-60, size=130, bg=G_)
     add(type="emoji", t0=T.w(14, 1), t1=T.l1(14) + 0.1, code="2705", x=0.5, y=0.13, size=130)
     add(type="card", t0=T.w(15, 3), t1=T.l1(15) + 0.1, text="القطب الجنوبي: لا دببة", x=0.5, y=0.13, size=90, bg=W_)
-    add(type="card", t0=T.l0(16), t1=T.w(16, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(16, 4), t1=T.l1(16) + 0.6, text="غدا: العجلة الدوارة", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(16), t1=T.w(16, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(16, 5), t1=T.l1(16) + 0.6, text="العجلة الدوارة", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -244,7 +244,7 @@ def sfx(T):
     return [("whoosh", 0.1, -8), ("pop", T.l0(1)), ("pop", T.l0(2)), ("ding", T.w(3, 2)), ("groan", T.w(4, 2), -8),
             ("sting", T.w(5, 1)), ("stamp", T.l0(6)), ("pop", T.w(7, 3)), ("pop", T.l0(8)), ("groan", T.w(9, 3), -10),
             ("whoosh", T.l0(10), -6), ("ding", T.w(11, 4)), ("tick", T.l0(12)), ("ding", T.w(14, 1)),
-            ("pop", T.w(15, 3)), ("ding", T.l0(16)), ("whoosh", T.w(16, 4), -6)]
+            ("pop", T.w(15, 3)), ("ding", T.l0(16)), ("whoosh", T.w(16, 5), -6)]
 
 
 def music_cues(T):

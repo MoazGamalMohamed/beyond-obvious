@@ -157,7 +157,7 @@ def shots(T):
         S.chute.location = (0, 0, 2.0 - 1.5 * u)
         S.chute.rotation_euler = (0.06 * math.sin(2 * t), 0, 0.3 * t)
         K.cam_orbit((0, 0, 3.0), 19.0, -12 + 8 * u, 6, 28)
-    add(T.w(14, 4), bt, at, "teaser", SKY)
+    add(T.w(14, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -184,8 +184,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="النصف", x=0.5, y=0.13, size=125, bg=W_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="5050", x=0.5, y=0.13, size=140, bg=G_)
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="2705", x=0.5, y=0.24, size=120)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="كيف تبطئ المظلة السقوط؟", x=0.5, y=0.14,
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="كيف تبطئ المظلة السقوط؟", x=0.5, y=0.14,
         size=86, bg=W_)
     return O
 
@@ -194,7 +194,7 @@ def sfx(T):
     out = [("tick", 0.1), ("pop", T.w(1, 2)), ("sting", T.l0(2)), ("stamp", T.l0(3)), ("tick", T.w(3, 4)),
            ("groan", T.w(4, 2), -10), ("ding", T.w(5, 3)), ("pop", T.l0(6)), ("pop", T.l0(7)),
            ("whoosh", T.l0(8), -6), ("ding", T.w(9, 3)), ("pop", T.w(10, 2)), ("ding", T.w(11, 2)),
-           ("whoosh", T.l0(12), -6), ("ding", T.w(13, 1)), ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
+           ("whoosh", T.l0(12), -6), ("ding", T.w(13, 1)), ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
     return out
 
 

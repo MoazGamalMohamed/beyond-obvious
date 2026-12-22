@@ -190,7 +190,7 @@ def shots(T):
         for k, a in enumerate(S.ants):
             a.rotation_euler = (0, 0.25 * math.sin(5 * t + k), 0)
         K.cam_orbit((0, 0, 0.3), 19.0, -6 + 6 * u, 4, 28)
-    add(T.w(14, 4), bt, at, "teaser", SOFT)
+    add(T.w(14, 5), bt, at, "teaser", SOFT)
     return L
 
 
@@ -214,8 +214,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="المدرج", x=0.5, y=0.12, size=115, bg=W_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="طرف الجناح", anchor="flap", dy=-90, size=95, bg=Y_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="يكبر الجناح", x=0.5, y=0.12, size=105, bg=G_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: لغز النملات", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="لغز النملات", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -224,7 +224,7 @@ def sfx(T):
             ("pop", T.w(4, 3)), ("whoosh", T.w(6, 2), -8), ("boing", T.w(7, 2), -8), ("pop", T.w(8, 2)),
             ("pop", T.w(8, 5)), ("ding", T.w(9, 4)), ("riser", T.l0(10), -10), ("rumble", T.l0(11), -6),
             ("whoosh", T.l1(11) - 0.4, -4), ("clang", T.w(12, 2), -10), ("ding", T.w(13, 1)), ("ding", T.l0(14)),
-            ("whoosh", T.w(14, 4), -6)]
+            ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

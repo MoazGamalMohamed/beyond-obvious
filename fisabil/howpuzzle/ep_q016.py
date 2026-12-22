@@ -186,7 +186,7 @@ def shots(T):
     def as_(S, u, lt, t):
         K.cam_path(u, P((0.4, -0.2, 0.8), 13, -18, 26, 28), P((0.4, -0.2, 0.8), 11.5, -6, 26, 28))
         S.chip.rotation_euler = (0, 0, 0.3 * math.sin(1.5 * t))
-    add(T.w(18, 4), bs, as_, "teaser", DESERT)
+    add(T.w(18, 5), bs, as_, "teaser", DESERT)
     return L
 
 
@@ -217,9 +217,9 @@ def overlays(T):
     add(type="card", t0=T.w(16, 3), t1=T.l1(16) + 0.1, text="عالم الرياضيات", anchor="prof", dy=-130, size=95, bg=W_)
     add(type="emoji", t0=T.w(16, 6), t1=T.l1(17) + 0.1, code="1f9e0", x=0.35, y=0.13, size=130)
     add(type="emoji", t0=T.w(17, 1), t1=T.l1(17) + 0.1, code="2795", x=0.65, y=0.13, size=120)
-    add(type="card", t0=T.l0(18), t1=T.w(18, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(18) + 0.1, t1=T.w(18, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(18, 4), t1=T.l1(18) + 0.6, text="غدا: رقاقة الحاسوب", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(18), t1=T.w(18, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(18) + 0.1, t1=T.w(18, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(18, 5), t1=T.l1(18) + 0.6, text="رقاقة الحاسوب", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -228,7 +228,7 @@ def sfx(T):
             ("whoosh", T.l0(4), -6), ("riser", T.l0(5), -10), ("tick", T.w(6, 1)), ("sting", T.l0(7)),
             ("stamp", T.l0(8)), ("groan", T.w(9, 2), -8), ("ding", T.w(10, 2)), ("pop", T.w(11, 3)),
             ("pop", T.w(12, 5)), ("tick", T.w(13, 2)), ("ding", T.w(15, 1)), ("boing", T.w(16, 3)),
-            ("pop", T.w(17, 1)), ("ding", T.l0(18)), ("whoosh", T.w(18, 4), -6)]
+            ("pop", T.w(17, 1)), ("ding", T.l0(18)), ("whoosh", T.w(18, 5), -6)]
 
 
 def music_cues(T):

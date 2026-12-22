@@ -298,9 +298,9 @@ def shots(T):
 
     def at(S, u, lt, t):
         for n, gr in S.grains:
-            K.hide(gr, t < T.w(16, 5) + 0.3 * n)
+            K.hide(gr, t < T.w(16, 6) + 0.3 * n)
         K.cam_orbit((-2.0, -2.0, 0.0), 9.0 - u, -30 + 10 * u, 48, 28)
-    add(T.w(16, 4), bt, at, "teaser", ROOM)
+    add(T.w(16, 5), bt, at, "teaser", ROOM)
     return L
 
 
@@ -330,9 +330,9 @@ def overlays(T):
     add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.1, text="الصخور", x=0.5, y=0.13, size=110, bg=W_)
     add(type="emoji", t0=T.w(15, 3), t1=T.l1(15) + 0.1, code="1f697", x=0.36, y=0.13, size=130)
     add(type="emoji", t0=T.w(15, 4), t1=T.l1(15) + 0.1, code="1f686", x=0.64, y=0.13, size=130)
-    add(type="card", t0=T.l0(16), t1=T.w(16, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(16) + 0.1, t1=T.w(16, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(16, 4), t1=T.l1(16) + 0.6, text="غدا: الأرز والشطرنج", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(16), t1=T.w(16, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(16) + 0.1, t1=T.w(16, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(16, 5), t1=T.l1(16) + 0.6, text="الأرز والشطرنج", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -342,7 +342,7 @@ def sfx(T):
             ("whoosh", T.l0(6), -8), ("dig", T.w(7, 5), -8), ("pour", T.w(8, 2), -8), ("bubble", T.w(8, 4), -6),
             ("tick", T.w(9, 0)), ("thud", T.w(10, 2), -6), ("pump", T.w(11, 1), -8), ("boom", T.w(12, 1), -10),
             ("ding", T.w(13, 4)), ("thud", T.w(14, 3), -8), ("thud", T.w(14, 3) + 0.5, -10), ("whoosh", T.w(15, 3), -8),
-            ("ding", T.l0(16)), ("pop", T.w(16, 5)), ("pop", T.w(16, 5) + 0.3), ("pop", T.w(16, 5) + 0.6)]
+            ("ding", T.l0(16)), ("pop", T.w(16, 6)), ("pop", T.w(16, 6) + 0.3), ("pop", T.w(16, 6) + 0.6)]
 
 
 def music_cues(T):

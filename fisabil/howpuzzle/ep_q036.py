@@ -153,7 +153,7 @@ def shots(T):
         S.bal.g.location.z = -1.5 + 1.2 * u
         S.bal.g.rotation_euler.z = 0.3 * u
         K.cam_orbit((0, 0, 1.6), 19.0, -8 + 8 * u, 6, 28)
-    add(T.w(13, 4), bt, at_, "teaser", SKY)
+    add(T.w(13, 5), bt, at_, "teaser", SKY)
     return L
 
 
@@ -181,8 +181,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="لا يتغير", x=0.5, y=0.13, size=115, bg=W_)
     add(type="card", t0=T.w(12, 1), t1=T.w(12, 4), text="كرة القدم", x=0.5, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="لا يتغير الجواب", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: البالون والهواء الساخن", x=0.5, y=0.14, size=90,
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="البالون والهواء الساخن", x=0.5, y=0.14, size=90,
         bg=W_)
     return O
 
@@ -193,7 +193,7 @@ def sfx(T):
            ("pop", T.w(8, 3))]
     out += [("tick", T.w(9, k), -8) for k in (1, 2, 3, 4)]
     out += [("pop", T.w(10, 1) + 0.3 * k, -8) for k in range(3)]
-    out += [("pop", T.w(11, 3)), ("ding", T.w(12, 4)), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
+    out += [("pop", T.w(11, 3)), ("ding", T.w(12, 4)), ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
     return out
 
 

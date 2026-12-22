@@ -325,9 +325,9 @@ def shots(T):
         tower_bridge(S, cw=False)
 
     def at(S, u, lt, t):
-        set_bascules(S, math.radians(80) * K.ease(K.seg(t, T.w(14, 5), T.w(14, 5) + 1.8)))
+        set_bascules(S, math.radians(80) * K.ease(K.seg(t, T.w(14, 6), T.w(14, 6) + 1.8)))
         K.cam_orbit((0, 0, 3.6), 34.0, -12 + 8 * u, 12, 28)
-    add(T.w(14, 4), bt, at, "teaser", LONDON)
+    add(T.w(14, 5), bt, at, "teaser", LONDON)
     return L
 
 
@@ -365,8 +365,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="علم الشبكات", x=0.5, y=0.12, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="الخرائط", x=0.5, y=0.12, size=115, bg=W_)
     add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.1, text="الطريق", anchor="pin", dy=-50, size=105, bg=G_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="جسر البرج في لندن", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="جسر البرج في لندن", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -375,7 +375,7 @@ def sfx(T):
             ("groan", T.l1(4) - 0.3, -8), ("stamp", T.w(5, 2)), ("pop", T.w(6, 1)), ("pop", T.w(6, 3)),
             ("whoosh", T.w(7, 1), -8), ("ding", T.w(8, 4)), ("pop", T.w(9, 1)), ("pop", T.w(9, 3)),
             ("pop", T.w(10, 2)), ("ding", T.w(10, 5)), ("stamp", T.w(11, 2)), ("riser", T.l0(12), -10),
-            ("ding", T.w(13, 5)), ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
+            ("ding", T.w(13, 5)), ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

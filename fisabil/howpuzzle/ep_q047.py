@@ -199,7 +199,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.ship.location = (2.0 - 1.5 * u, 0, 0.05 * math.sin(3 * t))
         K.cam_orbit((0.0, 0, 1.2), 22.0, -30 + 10 * u, 16, 28)
-    add(T.w(15, 4), bt, at, "teaser", ICE)
+    add(T.w(15, 5), bt, at, "teaser", ICE)
     return L
 
 
@@ -227,8 +227,8 @@ def overlays(T):
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="يتجاوز 100", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.1, text="14 رمية", x=0.5, y=0.13, size=130, bg=G_)
     add(type="emoji", t0=T.w(14, 2), t1=T.l1(14) + 0.1, code="2705", x=0.5, y=0.24, size=120)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="كيف تشق السفينة الجليد؟", x=0.5, y=0.14,
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="كيف تشق السفينة الجليد؟", x=0.5, y=0.14,
         size=86, bg=W_)
     return O
 
@@ -238,7 +238,7 @@ def sfx(T):
             ("boing", T.w(2, 3) + 0.9, -8), ("pop", T.w(3, 3)), ("sting", T.l0(4)), ("stamp", T.l0(5)),
             ("thud", T.w(5, 3) + 0.9, -4), ("pop", T.w(6, 3)), ("tick", T.l0(7)), ("groan", T.w(8, 3), -10),
             ("ding", T.w(9, 5)), ("pop", T.l0(10)), ("ding", T.w(11, 3)), ("riser", T.l0(12), -10),
-            ("ding", T.w(13, 1)), ("ding", T.w(14, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("ding", T.w(13, 1)), ("ding", T.w(14, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

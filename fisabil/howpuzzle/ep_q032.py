@@ -151,7 +151,7 @@ def shots(T):
         for k, r in enumerate(S.rotors):
             r.rotation_euler = (0, 1.4 * t + 0.7 * k, 0)
         K.cam_orbit((1.5, 0, 5.0), 24.0 - 2 * u, -18 + 8 * u, 8, 28)
-    add(T.w(13, 6), bt, at, "teaser", SKY)
+    add(T.w(13, 7), bt, at, "teaser", SKY)
     return L
 
 
@@ -178,8 +178,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="7 صور", anchor="tray", dy=-30, size=105, bg=G_)
     add(type="emoji", t0=T.w(12, 1), t1=T.l1(12) + 0.1, code="2705", x=0.5, y=0.12, size=120)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="ينجح دائما", x=0.5, y=0.22, size=110, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 6), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 6), t1=T.l1(13) + 0.6, text="مراوح الرياح العملاقة", anchor="wt", dy=-40, size=95,
+    add(type="card", t0=T.l0(13), t1=T.w(13, 7), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.6, text="مراوح الرياح العملاقة", anchor="wt", dy=-40, size=95,
         bg=W_)
     return O
 
@@ -189,7 +189,7 @@ def sfx(T):
             ("pop", T.w(3, 4)), ("pop", T.w(4, 2)), ("pop", T.w(5, 2)), ("tick", T.l0(6)),
             ("buzz", T.w(7, 5), -8), ("whoosh", T.w(8, 2), -10), ("pop", T.w(8, 5)), ("ding", T.l0(9)),
             ("pop", T.w(9, 3)), ("pop", T.w(10, 4)), ("whoosh", T.w(11, 1), -10), ("ding", T.w(11, 7)),
-            ("ding", T.w(12, 1)), ("ding", T.l0(13)), ("whoosh", T.w(13, 6) + 0.4, -10)]
+            ("ding", T.w(12, 1)), ("ding", T.l0(13)), ("whoosh", T.w(13, 7) + 0.4, -10)]
 
 
 def music_cues(T):

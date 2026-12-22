@@ -294,13 +294,13 @@ def shots(T):
                               loc=(0, 10, 0), rot=(0, 0, math.pi / 2))
         S.anchors["dam"] = (0, 10, 10)
     def a14(S, u, lt, t):
-        g = max(0.02, K.ease(K.seg(t, T.w(14, 5), T.w(14, 7))))
+        g = max(0.02, K.ease(K.seg(t, T.w(14, 6), T.w(14, 8))))
         S.dam.scale.z = g
         S.core.scale.z = g
         S.lake.scale.z = max(0.1, 7.5 * g)
         S.lake.location.z = 0.5 * S.lake.scale.z
         K.cam_look((-34 + 8 * u, -52, 24 - 3 * u), (0, 8, 2), 28)
-    add(T.w(14, 4), b14, a14, "teaser", {"bg": "desert", "sun": (0.5, -0.6, 0.5)})
+    add(T.w(14, 5), b14, a14, "teaser", {"bg": "desert", "sun": (0.5, -0.6, 0.5)})
     return L
 
 
@@ -328,8 +328,8 @@ def overlays(T):
     add(type="emoji", t0=T.w(12, 3), t1=T.l1(12) + 0.1, code="2705", x=0.85, y=0.24, size=130)
     add(type="card", t0=T.w(13, 0), t1=T.l1(13) + 0.1, text="السر", x=0.5, y=0.13, size=125, bg=Y)
     add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.1, text="ما يبقى", x=0.5, y=0.24, size=110, bg=W_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: السد العالي", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="السد العالي", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -339,7 +339,7 @@ def sfx(T):
          ("ding", T.w(3, 3)), ("sting", T.w(4, 0)), ("stamp", T.l0(5))]
     S += [("splash", T.w(5, 1) + 0.3, -4), ("pour", T.w(6, 1) + 0.4, -4), ("ding", T.w(7, 3)), ("pour", T.w(8, 1) + 0.4, -6),
           ("pour", T.w(8, 6) + 0.3, -6), ("splash", T.w(9, 1) + 0.3, -4), ("pour", T.w(10, 0) + 0.4, -4),
-          ("ding", T.w(11, 8)), ("coins", T.w(12, 3), -4), ("ding", T.w(13, 7)), ("ding", T.l0(14)), ("rumble", T.w(14, 5), -6)]
+          ("ding", T.w(11, 8)), ("coins", T.w(12, 3), -4), ("ding", T.w(13, 7)), ("ding", T.l0(14)), ("rumble", T.w(14, 6), -6)]
     return S
 
 

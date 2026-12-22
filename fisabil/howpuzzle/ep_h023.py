@@ -385,7 +385,7 @@ def shots(T):
         for k, g in enumerate(S.cr):
             g.location.z = 0.04 * math.sin(4 * t + k)
         K.cam_orbit((0, 0, 0.5), 12.0, -10 + 10 * u, 18, 28)
-    add(T.w(15, 4), bt, at, "teaser", SKY)
+    add(T.w(15, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -406,8 +406,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="تتقارب السكتان", x=0.5, y=0.13, size=100, bg=G_)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="صفيحة المشط", anchor="comb", dy=-90, size=95, bg=Y_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="بسرعة الدرجات", x=0.5, y=0.13, size=100, bg=W_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: الصناديق والأسماء الخاطئة", x=0.5, y=0.14,
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="الصناديق والأسماء الخاطئة", x=0.5, y=0.14,
         size=82, bg=W_)
     return O
 
@@ -416,7 +416,7 @@ def sfx(T):
     return [("whoosh", 0.1, -8), ("pop", T.l0(1)), ("clang", T.w(2, 2), -8), ("rumble", T.w(3, 1), -10),
             ("whoosh", T.w(4, 4), -8), ("pop", T.w(5, 2)), ("ding", T.l0(6)), ("pop", T.w(7, 1)), ("pop", T.w(8, 2)),
             ("riser", T.w(9, 2), -10), ("ding", T.w(10, 2)), ("clang", T.w(11, 3), -8), ("pop", T.l0(12)),
-            ("pop", T.w(13, 1)), ("ding", T.l0(14)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("pop", T.w(13, 1)), ("ding", T.l0(14)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

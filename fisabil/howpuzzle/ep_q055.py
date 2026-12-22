@@ -207,7 +207,7 @@ def overlays(T):
         bg=Y_)
     add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.1, text="أطول من عمر الكون", x=0.5, y=0.13, size=92, bg=W_)
     add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.1, text="بعشرات المرات", x=0.5, y=0.21, size=95, bg=G_)
-    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="والأرض تهتز", anchor="bld", dy=-80, size=100, bg=Y_)
+    add(type="card", t0=T.w(15, 7), t1=T.l1(15) + 0.6, text="والأرض تهتز", anchor="bld", dy=-80, size=100, bg=Y_)
     return O
 
 

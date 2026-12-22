@@ -232,7 +232,7 @@ def shots(T):
         K.box("sled", (0, 2, -0.05), (2.8, 3.4, 0.2), "wood_d")
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 6, 3), 26, -25, 8, 26), P((0, 12, 8), 40, -5, 6, 26))
-    add(T.w(13, 4), b, a, "teaser", {"bg": "sunset", "sun": (-0.6, 0.5, 0.2), "sat": 1.2})
+    add(T.w(13, 5), b, a, "teaser", {"bg": "sunset", "sun": (-0.6, 0.5, 0.2), "sat": 1.2})
     return L
 
 
@@ -271,9 +271,9 @@ def overlays(T):
     add(type="emoji", t0=T.w(11, 9), t1=T.l1(11) + 0.1, code="1f389", x=0.8, y=0.15, size=160)
     add(type="card", t0=T.w(12, 7), t1=T.l1(12) + 0.1, text="ينقلب!", anchor="flip", dy=-80, size=110, bg=R, rot=-4)
     add(type="emoji", t0=T.w(12, 7), t1=T.l1(12) + 0.1, code="1f504", x=0.8, y=0.15, size=150)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
-    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدًا: أحجار الأهرام", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
+    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="أحجار الأهرام", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -285,7 +285,7 @@ def sfx(T):
          ("countdown", T.w(6, 3) + 2 * (T.l1(6) - T.w(6, 3)) / 3), ("stamp", T.l0(7)), ("pop", T.w(7, 5)),
          ("ding", T.w(8, 1)), ("whoosh", T.w(9, 2)), ("pop", T.w(9, 6)), ("whoosh", T.w(10, 2)), ("boing", T.w(10, 1)),
          ("ding", T.w(11, 1)), ("clang", T.w(11, 6)), ("ding", T.w(11, 9)), ("pop", T.w(12, 2)),
-         ("pop", T.w(12, 2) + 0.35), ("boing", T.w(12, 7)), ("ding", T.l0(13)), ("riser", T.w(13, 4), -4)]
+         ("pop", T.w(12, 2) + 0.35), ("boing", T.w(12, 7)), ("ding", T.l0(13)), ("riser", T.w(13, 5), -4)]
     S += [("riser", T.l0(7) - 2.6, -4)]
     return S
 

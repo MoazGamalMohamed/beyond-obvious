@@ -271,7 +271,7 @@ def overlays(T):
     add(type="card", t0=T.l0(12), t1=T.l1(12) + 0.1, text="يتشابك الخيطان", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="في كل غرزة", x=0.5, y=0.21, size=95, bg=W_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="أسرع من أمهر خياط", x=0.5, y=0.13, size=90, bg=G_)
-    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="الشاحنة العالقة", anchor="truck", dy=-80, size=95, bg=Y_)
+    add(type="card", t0=T.w(14, 7), t1=T.l1(14) + 0.6, text="الشاحنة العالقة", anchor="truck", dy=-80, size=95, bg=Y_)
     return O
 
 
@@ -279,7 +279,7 @@ def sfx(T):
     return [("whoosh", 0.1, -10), ("pop", T.w(1, 2)), ("tick", T.l0(2), -6), ("sting", T.l0(3)),
             ("pop", T.w(4, 2)), ("pop", T.w(4, 6)), ("pop", T.w(5, 2)), ("whoosh", T.l0(6), -8), ("pop", T.w(7, 7)),
             ("clang", T.w(8, 2), -6), ("whoosh", T.l0(9), -8), ("ding", T.w(10, 1)), ("ding", T.w(11, 3)),
-            ("ding", T.l0(12)), ("riser", T.l0(13), -12), ("pop", T.w(14, 5))]
+            ("ding", T.l0(12)), ("riser", T.l0(13), -12), ("pop", T.w(14, 7))]
 
 
 def music_cues(T):

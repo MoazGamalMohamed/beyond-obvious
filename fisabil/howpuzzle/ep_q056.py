@@ -220,7 +220,7 @@ def overlays(T):
         bg=Y_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="أسرع الطرق دائما", x=0.5, y=0.13, size=95, bg=G_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="كلبه", anchor="dog", dy=-60, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="سر الكرة في رأس القلم", x=0.5, y=0.14, size=85, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="سر الكرة في رأس القلم", x=0.5, y=0.14, size=85, bg=Y_)
     return O
 
 
@@ -228,7 +228,7 @@ def sfx(T):
     return [("splash", 0.1, -6), ("pop", T.w(1, 0)), ("whoosh", T.l0(2), -8), ("tick", T.l0(3)), ("pop", T.w(4, 2)),
             ("pop", T.w(5, 4)), ("sting", T.l0(6)), ("groan", T.w(7, 4), -10), ("groan", T.w(8, 3), -10),
             ("riser", T.l0(9), -12), ("ding", T.w(9, 7)), ("ding", T.w(10, 1)), ("ding", T.w(11, 2)),
-            ("laugh", T.w(12, 5), -10), ("pop", T.w(13, 3))]
+            ("laugh", T.w(12, 5), -10), ("pop", T.w(13, 5))]
 
 
 def music_cues(T):

@@ -174,7 +174,7 @@ def tower(S):
 
 def tower_anim(S, T, t):
     for j, r in enumerate(S.rivets):
-        g = K.back_out(K.seg(t, T.w(13, 9) + 0.12 * j, T.w(13, 9) + 0.12 * j + 0.25))
+        g = K.back_out(K.seg(t, T.w(13, 10) + 0.12 * j, T.w(13, 10) + 0.12 * j + 0.25))
         s = max(0.02, g)
         r.scale = (s, s, s)
 
@@ -228,7 +228,7 @@ def shots(T):
     def at(S, u, lt, t):
         K.cam_path(u, P((0, 0, 12.0), 62, -20, 12, 28), P((0, 0, 12.0), 56, -8, 10, 28))
         tower_anim(S, T, t)
-    add(T.w(13, 4), bt, at, "teaser", DAY)
+    add(T.w(13, 5), bt, at, "teaser", DAY)
     return L
 
 
@@ -265,10 +265,10 @@ def overlays(T):
             bg=W_)
     add(type="emoji", t0=T.w(12, 1), t1=T.l1(12) + 0.1, code="1f9e0", x=0.38, y=0.13, size=130)
     add(type="emoji", t0=T.w(12, 2), t1=T.l1(12) + 0.1, code="1f3c3", x=0.62, y=0.13, size=130)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: برج باريس", x=0.5, y=0.14, size=105, bg=W_)
-    add(type="emoji", t0=T.w(13, 9), t1=T.l1(13) + 0.6, code="1f529", anchor="rivet", dx=150, size=110)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="برج باريس", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="emoji", t0=T.w(13, 10), t1=T.l1(13) + 0.6, code="1f529", anchor="rivet", dx=150, size=110)
     return O
 
 
@@ -278,7 +278,7 @@ def sfx(T):
             ("pop", T.w(6, 4)), ("pop", T.w(6, 5)), ("riser", T.w(7, 0), -10), ("groan", T.w(7, 2), -8),
             ("whoosh", T.l0(8), -4), ("ding", T.w(8, 2)), ("pop", T.w(9, 1)), ("fizz", T.w(10, 2), -8),
             ("ding", T.w(10, 4)), ("boing", T.w(11, 2)), ("pop", T.w(12, 1)), ("ding", T.l0(13)),
-            ("clang", T.w(13, 9), -6)]
+            ("clang", T.w(13, 10), -6)]
 
 
 def music_cues(T):

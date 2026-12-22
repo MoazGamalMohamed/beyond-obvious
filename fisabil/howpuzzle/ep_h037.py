@@ -287,7 +287,7 @@ def shots(T):
     def at_(S, u, lt, t):
         F.drive(S, K.ease(K.seg(lt, 0.2, 2.6)), K.ease(K.seg(lt, 2.9, 4.0)))
         K.cam_orbit((0, 1.8, 0.0), 23.0, -12 + 6 * u, 42, 28)
-    add(T.w(13, 5), bt, at_, "teaser", SKY)
+    add(T.w(13, 6), bt, at_, "teaser", SKY)
     return L
 
 
@@ -311,8 +311,8 @@ def overlays(T):
     add(type="card", t0=T.l0(10), t1=T.l1(10) + 0.1, text="ليس له مقود", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الريح فوق غير الريح تحت", x=0.5, y=0.13, size=88, bg=W_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="الريح المناسبة", x=0.5, y=0.13, size=105, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="غدا: الذهاب والإياب", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 6), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 6), t1=T.l1(13) + 0.6, text="الذهاب والإياب", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -321,7 +321,7 @@ def sfx(T):
             ("stamp", T.w(3, 2), -8), ("whoosh", T.w(4, 1), -6), ("splash", T.l0(5), -6), ("ding", T.w(6, 4)),
             ("air", T.w(7, 5), -6), ("pop", T.w(8, 3)), ("whoosh", T.w(8, 5), -8), ("pop", T.w(9, 2)),
             ("pop", T.l0(10)), ("whoosh", T.w(11, 1), -8), ("riser", T.l0(12), -10), ("ding", T.w(12, 5)),
-            ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
+            ("ding", T.l0(13)), ("whoosh", T.w(13, 6), -6)]
 
 
 def music_cues(T):

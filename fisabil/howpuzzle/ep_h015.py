@@ -155,7 +155,7 @@ def shots(T):
     def a14(S, u, lt, t):
         K.cam_path(u, P((0.3, -0.4, 0.4), 7, -20, 40, 28), P((0.3, -0.4, 0.4), 6, -6, 36, 28))
         S.ball.location = (1.0, -1.4, 0.4 + 0.3 * abs(math.sin(t * 3)))
-    add(T.w(14, 3), b14, a14, "teaser", DAY)
+    add(T.w(14, 4), b14, a14, "teaser", DAY)
     return L
 
 
@@ -186,10 +186,10 @@ def overlays(T):
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="ويسده", x=0.5, y=0.13, size=110, bg=G_)
     add(type="emoji", t0=T.w(12, 1), t1=T.l1(12) + 0.1, code="2705", x=0.5, y=0.13, size=140)
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="1f3d7", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 3), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.6, text="غدا: ما ثمن الكرة؟", x=0.5, y=0.14, size=110, bg=W_)
-    add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="2753", anchor="ball", dy=-50, size=110)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="ما ثمن الكرة؟", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="emoji", t0=T.w(14, 7), t1=T.l1(14) + 0.6, code="2753", anchor="ball", dy=-50, size=110)
     return O
 
 
@@ -198,7 +198,7 @@ def sfx(T):
             ("sting", T.l0(3)), ("pop", T.w(4, 2)), ("pop", T.w(4, 4)), ("pop", T.w(4, 6)), ("fizz", T.w(5, 2), -6),
             ("pop", T.w(6, 3)), ("groan", T.w(7, 3), -8), ("ding", T.w(8, 2)), ("thud", T.w(9, 2)),
             ("bubble", T.w(9, 5), -8), ("fizz", T.w(10, 0), -10), ("ding", T.w(11, 5)), ("ding", T.w(12, 1)),
-            ("clang", T.w(13, 2), -8), ("ding", T.l0(14)), ("boing", T.w(14, 6))]
+            ("clang", T.w(13, 2), -8), ("ding", T.l0(14)), ("boing", T.w(14, 7))]
 
 
 def music_cues(T):

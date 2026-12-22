@@ -130,7 +130,7 @@ def shots(T):
     def at(S, u, lt, t):
         move_steps(S, t)
         K.cam_orbit((0, 0, 2.6), 15.0, -55 + 10 * u, 14, 28)
-    add(T.w(12, 4), bt, at, "teaser", WARM)
+    add(T.w(12, 5), bt, at, "teaser", WARM)
     return L
 
 
@@ -179,8 +179,8 @@ def overlays(T):
             size=130, bg=G_ if k == 11 else W_, pop=True)
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="لا يلتقيان", anchor="gap", dy=-80, size=95, bg=R_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="12:00", x=0.5, y=0.13, size=120, bg=G_)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.6, text="غدا: السلم المتحرك", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="card", t0=T.l0(12), t1=T.w(12, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.6, text="السلم المتحرك", x=0.5, y=0.14, size=105, bg=W_)
     return O
 
 
@@ -188,7 +188,7 @@ def sfx(T):
     out = [("tick", 0.1), ("ding", T.w(0, 6)), ("whoosh", T.w(1, 2), -6), ("sting", T.l0(2)), ("stamp", T.l0(3)),
            ("ding", T.w(4, 2)), ("whoosh", T.w(5, 2), -8), ("pop", T.w(6, 1)), ("ding", T.w(7, 2))]
     out += [("ding", T.l0(8) + (T.l1(9) - T.l0(8)) * k / 11.0, -8) for k in range(1, 12)]
-    out += [("groan", T.w(10, 3), -10), ("ding", T.w(11, 2)), ("ding", T.l0(12)), ("whoosh", T.w(12, 4), -6)]
+    out += [("groan", T.w(10, 3), -10), ("ding", T.w(11, 2)), ("ding", T.l0(12)), ("whoosh", T.w(12, 5), -6)]
     return out
 
 

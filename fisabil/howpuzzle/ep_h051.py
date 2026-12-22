@@ -237,7 +237,7 @@ def shots(T):
 
     def at(S, u, lt, t):
         K.cam_look((-5.5 + 0.5 * u, -6.0 + 1.5 * u, 3.6), (0.0, 30.0, 3.0), 28)
-    add(T.w(13, 4), bt, at, "teaser", NIGHT)
+    add(T.w(13, 5), bt, at, "teaser", NIGHT)
     return L
 
 
@@ -264,8 +264,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 5), t1=T.l1(10) + 0.1, text="التروس", anchor="gears", dy=-50, size=105, bg=Y_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="الكهرباء والزيت", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="في دقائق", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="فندق الغرف التي لا تنتهي", x=0.5, y=0.14, size=88,
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="فندق الغرف التي لا تنتهي", x=0.5, y=0.14, size=88,
         bg=W_)
     return O
 
@@ -275,7 +275,7 @@ def sfx(T):
             ("pop", T.w(2, 4)), ("thud", T.w(3, 5), -4), ("pop", T.l0(4)), ("clang", T.w(5, 1), -8),
             ("thud", T.w(5, 4), -4), ("pop", T.w(6, 2)), ("pop", T.w(7, 0)), ("pop", T.w(7, 3)),
             ("whoosh", T.w(8, 3), -8), ("whoosh", T.w(9, 4), -8), ("pop", T.w(10, 1)), ("clang", T.w(10, 5), -10),
-            ("ding", T.w(11, 2)), ("ding", T.w(12, 3)), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
+            ("ding", T.w(11, 2)), ("ding", T.w(12, 3)), ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):

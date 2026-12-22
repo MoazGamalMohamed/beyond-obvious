@@ -150,7 +150,7 @@ def shots(T):
         s = 1.0 + 0.15 * math.sin(6 * t)
         S.bad.scale = (s, s, s)
         K.cam_orbit((0, 0, 0.8), 15.0, -8 + 6 * u, 30, 28)
-    add(T.w(14, 4), bt, at, "teaser", DUSK)
+    add(T.w(14, 5), bt, at, "teaser", DUSK)
     return L
 
 
@@ -188,8 +188,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="القاعات", x=0.5, y=0.12, size=115, bg=Y_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="القنوات والسدود", x=0.5, y=0.12, size=100, bg=B)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="ألفي عام", x=0.5, y=0.86, size=120, bg=Y_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الزجاجة المسمومة", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="الزجاجة المسمومة", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -198,7 +198,7 @@ def sfx(T):
            ("pop", T.w(5, 1))]
     out += [("dig", T.l0(6) + (T.l1(10) - T.l0(6)) * k / 7.0, -10) for k in range(7)]
     out += [("clang", T.w(9, 1), -6), ("thud", T.w(9, 1) + 0.9, -6), ("whoosh", T.l0(11), -10),
-            ("pour", T.w(12, 2), -10), ("ding", T.w(13, 2)), ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
+            ("pour", T.w(12, 2), -10), ("ding", T.w(13, 2)), ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
     return out
 
 

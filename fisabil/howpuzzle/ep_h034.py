@@ -190,7 +190,7 @@ def shots(T):
     def at(S, u, lt, t):
         F.tilt(S.beam, S.pans, -0.18 + 0.05 * math.sin(2.5 * t))
         K.cam_orbit((0, 0, 1.8), 15.5, -10 + 8 * u, 10, 28)
-    add(T.w(13, 4), bt, at, "teaser", WARM)
+    add(T.w(13, 5), bt, at, "teaser", WARM)
     return L
 
 
@@ -212,8 +212,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="الحاسوب", x=0.5, y=0.13, size=115, bg=B)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="أولا", anchor="go", dy=-60, size=115, bg=Y_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="أرخص بكثير", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: وزن الطوبة", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="وزن الطوبة", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -221,7 +221,7 @@ def sfx(T):
     return [("whoosh", 0.1, -8), ("rumble", T.l0(1), -12), ("pop", T.w(1, 2)), ("pop", T.w(3, 2)),
             ("clang", T.w(4, 3), -8), ("whoosh", T.w(5, 3), -8), ("clang", T.w(6, 6), -6), ("riser", T.w(7, 3), -10),
             ("clang", T.w(8, 5), -6), ("ding", T.w(9, 2)), ("pop", T.w(10, 3)), ("whoosh", T.w(11, 1), -8),
-            ("ding", T.w(12, 5)), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
+            ("ding", T.w(12, 5)), ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):

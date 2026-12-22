@@ -165,7 +165,7 @@ def shots(T):
         P.phone_scene(S)
 
     def at(S, u, lt, t):
-        S.finger.location.z = 3.2 - 1.0 * K.ease(K.seg(t, T.w(14, 4), T.w(14, 6)))
+        S.finger.location.z = 3.2 - 1.0 * K.ease(K.seg(t, T.w(14, 6), T.w(14, 8)))
         K.cam_orbit((0, 0, 0.6), 9.0 - 1.0 * u, -20 + 10 * u, 40, 30)
     add(T.w(14, 2), bt, at, "teaser", SKY)
     return L

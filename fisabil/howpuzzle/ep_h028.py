@@ -183,7 +183,7 @@ def shots(T):
             b.root.location.x = -3 + 1.4 * k + 1.7 * lt
             b.pose(t, hop=0.35, lean=0.2)
         K.cam_orbit((-1.6 + 1.7 * lt, -0.6, 0.8), 11.0, -62, 20, 28)
-    add(T.w(15, 4), bt, at, "teaser", SKY)
+    add(T.w(15, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -207,8 +207,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 1), t1=T.l1(12) + 0.1, text="مدفونة", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="أصلب", x=0.5, y=0.13, size=130, bg=G_)
     add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.1, text="منذ قرون", x=0.5, y=0.13, size=120, bg=W_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: العداء الثاني", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="العداء الثاني", x=0.5, y=0.14, size=105, bg=W_)
     return O
 
 
@@ -217,7 +217,7 @@ def sfx(T):
             ("clang", T.l0(4), -8), ("clang", T.l0(4) + 0.6, -10), ("clang", T.l0(4) + 1.2, -10),
             ("pop", T.w(5, 3)), ("ding", T.w(6, 3)), ("pop", T.w(7, 3)), ("tick", T.w(8, 3)), ("pop", T.w(9, 3)),
             ("bubble", T.l0(10), -10), ("rumble", T.l0(11), -12), ("ding", T.w(13, 3)), ("pop", T.w(14, 3)),
-            ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

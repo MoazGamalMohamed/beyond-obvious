@@ -179,7 +179,7 @@ def shots(T):
         S.anchors.update(dam=(0, 4, 19))
     def a15(S, u, lt, t):
         K.cam_path(u, P((0, 4, 9), 60, -18, 14, 28), P((0, 4, 9), 54, -6, 12, 28))
-    add(T.w(15, 4), b15, a15, "teaser", DAY)
+    add(T.w(15, 5), b15, a15, "teaser", DAY)
     return L
 
 
@@ -215,9 +215,9 @@ def overlays(T):
     add(type="card", t0=T.w(14, 0), t1=T.w(14, 4), text="30", anchor="b28", dx=-260, size=95, bg=G_)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.1, text="300", x=0.5, y=0.13, size=130, bg=G_)
     add(type="emoji", t0=T.w(14, 5), t1=T.l1(14) + 0.1, code="2705", x=0.78, y=0.13, size=120)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: تبريد السد", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="تبريد السد", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -226,7 +226,7 @@ def sfx(T):
             ("coins", T.w(4, 0), -6), ("groan", T.w(5, 3), -8), ("coins", T.w(5, 7), -6), ("tick", T.w(6, 5)),
             ("ding", T.w(6, 8)), ("pop", T.w(7, 1)), ("boing", T.w(8, 0)), ("sting", T.l0(9)), ("stamp", T.l0(10)),
             ("ding", T.w(10, 1)), ("pop", T.w(11, 3)), ("whoosh", T.w(12, 2), -4), ("pop", T.w(13, 3)),
-            ("coins", T.w(14, 0), -6), ("ding", T.w(14, 4)), ("ding", T.l0(15)), ("splash", T.w(15, 8), -8)]
+            ("coins", T.w(14, 0), -6), ("ding", T.w(14, 4)), ("ding", T.l0(15)), ("splash", T.w(15, 9), -8)]
 
 
 def music_cues(T):

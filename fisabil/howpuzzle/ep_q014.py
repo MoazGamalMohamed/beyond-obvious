@@ -145,7 +145,7 @@ def shots(T):
         S.anchors.update(dome=(0, 2, 13.0))
     def a14(S, u, lt, t):
         K.cam_path(u, P((0, 0, 5.0), 30, -24, 12, 28), P((0, 0, 5.0), 26, -8, 10, 28))
-    add(T.w(14, 4), b14, a14, "teaser", DAY)
+    add(T.w(14, 5), b14, a14, "teaser", DAY)
     return L
 
 
@@ -179,9 +179,9 @@ def overlays(T):
     add(type="card", t0=T.w(11, 1), t1=T.l1(12) + 0.1, text="30", anchor="b30", dy=-40, size=80, bg=G_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="70", anchor="b70", dy=-40, size=80, bg=Y_)
     add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.1, text="شبه مؤكد", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: جدران الرومان", x=0.5, y=0.14, size=90, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="جدران الرومان", x=0.5, y=0.14, size=90, bg=W_)
     return O
 
 

@@ -252,7 +252,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.beam.rotation_euler = (0, 0, 1.6 * t)
         K.cam_orbit((0, 0, 7.0), 42.0, -30 + 12 * u, 14, 28)
-    add(T.w(12, 4), bt, at, "teaser", NIGHT)
+    add(T.w(12, 5), bt, at, "teaser", NIGHT)
     return L
 
 
@@ -284,9 +284,9 @@ def overlays(T):
     add(type="emoji", t0=T.w(10, 6), t1=T.l1(10) + 0.1, code="1f4a5", anchor="tip", dy=-40, size=150)
     add(type="emoji", t0=T.w(11, 4), t1=T.l1(11) + 0.1, code="1f9a0", x=0.33, y=0.13, size=140)
     add(type="emoji", t0=T.w(11, 5), t1=T.l1(11) + 0.1, code="1f4b8", x=0.67, y=0.13, size=140)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(12) + 0.1, t1=T.w(12, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.6, text="غدا: ضوء المنار", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(12), t1=T.w(12, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(12) + 0.1, t1=T.w(12, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.6, text="ضوء المنار", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -298,7 +298,7 @@ def sfx(T):
     out += [("pop", f, -8) for f in ft[:5]] + [("ding", ft[5])]
     out += [("riser", T.l0(8), -8), ("boom", T.w(8, 6), -6), ("rumble", T.w(9, 3), -8), ("ding", T.w(9, 9)),
             ("tick", T.w(10, 3), -8), ("boom", T.w(10, 6), -4), ("pop", T.w(11, 4)), ("pop", T.w(11, 5)),
-            ("ding", T.l0(12)), ("whoosh", T.w(12, 4), -6)]
+            ("ding", T.l0(12)), ("whoosh", T.w(12, 5), -6)]
     return out
 
 

@@ -337,7 +337,7 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 30, 25), 75, 0, 4, 24), P((0, 30, 70), 120, 12, 8, 24))
         S.f.pose(t, brow=1.0, mouth=0.4, look=(0, 1), arms=(0.4, 0.4))
-    add(T.w(13, 4), b, a, "teaser", WARM)
+    add(T.w(13, 5), b, a, "teaser", WARM)
     return L
 
 
@@ -379,9 +379,9 @@ def overlays(T):
     add(type="emoji", t0=T.w(11, 7), t1=T.l1(11) + 0.1, code="2728", x=0.8, y=0.24, size=150)
     add(type="card", t0=T.w(12, 2), t1=T.w(12, 6), text="تراجع؟", anchor="back", dy=-160, size=105, bg=R)
     add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.1, text="الطريق الوحيد", anchor="back", dy=-160, size=100, bg=G)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
-    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدًا: برج خليفة", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
+    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="برج خليفة", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -394,7 +394,7 @@ def sfx(T):
          ("countdown", T.w(6, 3) + 2 * (T.l1(6) - T.w(6, 3)) / 3), ("stamp", T.l0(7)), ("ding", T.w(7, 4)),
          ("splash", T.l0(8) + 0.3), ("splash", T.w(8, 3) + 0.3), ("sting", T.l0(9)), ("whoosh", T.w(9, 7)),
          ("splash", T.w(10, 5) + 0.3), ("splash", T.l0(11) + 0.3), ("splash", T.w(11, 3) + 0.3), ("ding", T.w(11, 5)),
-         ("ding", T.w(11, 7)), ("pop", T.w(12, 2)), ("ding", T.w(12, 6)), ("ding", T.w(13, 0)), ("riser", T.w(13, 4), -3)]
+         ("ding", T.w(11, 7)), ("pop", T.w(12, 2)), ("ding", T.w(12, 6)), ("ding", T.w(13, 0)), ("riser", T.w(13, 5), -3)]
     S += [("pop", T.l0(12) + 0.25 * i, -6) for i in range(7)]
     S += [("riser", T.l0(7) - 2.6, -4)]
     return S

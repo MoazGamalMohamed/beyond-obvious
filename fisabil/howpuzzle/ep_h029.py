@@ -183,7 +183,7 @@ def shots(T):
         S.boy.pose(t, arms=(0.5, 0.3))
         S.girl.pose(t, arms=(0.3, 0.9), hop=0.2)
         K.cam_orbit((0, 0, 1.4), 8.5, -10 + 8 * u, 8, 28)
-    add(T.w(13, 4), bt, at, "teaser", SKY)
+    add(T.w(13, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -207,8 +207,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="تنفك الأسنان", x=0.5, y=0.13, size=105, bg=W_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="سندباك", x=0.5, y=0.13, size=120, bg=Y_)
     add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.1, text="أكثر من مئة عام", x=0.5, y=0.29, size=100, bg=W_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: عمر أختي", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="عمر أختي", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -217,7 +217,7 @@ def sfx(T):
             ("pop", T.w(3, 6)), ("clang", T.l1(4) - 0.3, -10), ("groan", T.w(5, 1), -10), ("pop", T.w(6, 2)),
             ("pop", T.w(7, 2)), ("whoosh", T.l0(8), -8), ("tick", T.l0(9)), ("tick", T.l0(9) + 0.3),
             ("whoosh", T.l0(10), -8), ("pop", T.w(11, 1)), ("ding", T.w(12, 2)), ("ding", T.l0(13)),
-            ("pop", T.w(13, 4))]
+            ("pop", T.w(13, 5))]
 
 
 def music_cues(T):

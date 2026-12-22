@@ -226,7 +226,7 @@ def shots(T):
     def at(S, u, lt, t):
         set_hands(S, 12.0 + 0.6 * u)
         K.cam_orbit((0, 0, 0.0), 14.5, -10 + 10 * u, 6, 28)
-    add(T.w(14, 4), bt, at, "teaser", SOFT)
+    add(T.w(14, 5), bt, at, "teaser", SOFT)
     return L
 
 
@@ -271,8 +271,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="بقوة", x=0.5, y=0.13, size=120, bg=R)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="الفولاذ السميك", anchor="ring", dy=-40, size=95, bg=W_)
     add(type="card", t0=T.w(13, 1), t1=T.l1(13) + 0.1, text="مستديرا", x=0.5, y=0.13, size=115, bg=G_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: متى يلتقي العقربان؟", x=0.5, y=0.14, size=90, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="متى يلتقي العقربان؟", x=0.5, y=0.14, size=90, bg=W_)
     return O
 
 
@@ -281,7 +281,7 @@ def sfx(T):
             ("clang", T.w(3, 2), -6), ("pour", T.w(3, 4), -8), ("bubble", T.w(3, 4), -10), ("rumble", T.l0(4), -10),
             ("pop", T.w(5, 2)), ("air", T.w(6, 3), -6), ("bubble", T.w(6, 3), -10), ("riser", T.l0(7), -10),
             ("ding", T.w(8, 2)), ("pop", T.w(10, 4)), ("groan", T.w(11, 3), -8), ("clang", T.w(12, 3), -6),
-            ("ding", T.w(13, 1)), ("ding", T.l0(14)), ("tick", T.w(14, 4)), ("tick", T.w(14, 4) + 0.5)]
+            ("ding", T.w(13, 1)), ("ding", T.l0(14)), ("tick", T.w(14, 5)), ("tick", T.w(14, 5) + 0.5)]
 
 
 def music_cues(T):

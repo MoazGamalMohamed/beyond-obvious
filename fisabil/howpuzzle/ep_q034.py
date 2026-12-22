@@ -105,9 +105,9 @@ def shots(T):
         S.anchors.update(fridge=(0, 0, 4.2))
 
     def at(S, u, lt, t):
-        S.door.rotation_euler = (0, 0, -1.2 * K.ease(K.seg(t, T.w(12, 4) + 0.3, T.w(12, 4) + 1.3)))
+        S.door.rotation_euler = (0, 0, -1.2 * K.ease(K.seg(t, T.w(12, 5) + 0.3, T.w(12, 5) + 1.3)))
         K.cam_orbit((0, 0, 1.9), 10.5, -20 + 10 * u, 8, 28)
-    add(T.w(12, 4), bt, at, "teaser", KITCHEN)
+    add(T.w(12, 5), bt, at, "teaser", KITCHEN)
     return L
 
 
@@ -130,8 +130,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="كيلوغرامان", x=0.5, y=0.13, size=120, bg=G_)
     add(type="emoji", t0=T.w(10, 2), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="معادلة", x=0.5, y=0.13, size=120, bg=B)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.6, text="غدا: الثلاجة والحرارة", x=0.5, y=0.14, size=92, bg=W_)
+    add(type="card", t0=T.l0(12), t1=T.w(12, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.6, text="الثلاجة والحرارة", x=0.5, y=0.14, size=92, bg=W_)
     return O
 
 
@@ -139,7 +139,7 @@ def sfx(T):
     return [("pop", 0.1), ("pop", T.w(1, 1)), ("sting", T.l0(2)), ("stamp", T.l0(3)), ("clang", T.w(3, 3) + 0.6, -8),
             ("groan", T.w(4, 1), -10), ("pop", T.l0(5)), ("pop", T.w(6, 2)), ("whoosh", T.w(7, 2), -6),
             ("ding", T.w(9, 1)), ("ding", T.w(10, 2)), ("pop", T.w(11, 7)), ("ding", T.l0(12)),
-            ("whoosh", T.w(12, 4), -6)]
+            ("whoosh", T.w(12, 5), -6)]
 
 
 def music_cues(T):

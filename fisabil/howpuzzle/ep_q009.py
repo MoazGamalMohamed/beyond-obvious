@@ -213,11 +213,11 @@ def shots(T):
         S.anchors["bath"] = (0, 4, 2.0)
     def a14(S, u, lt, t):
         K.cam_path(u, P((0, 2, 1), 22, -30, 28, 28), P((0, 2, 1), 19, -15, 24, 28))
-        g = K.ease(K.seg(t, T.w(14, 5), T.l1(14) + 0.5))
+        g = K.ease(K.seg(t, T.w(14, 6), T.l1(14) + 0.5))
         L_ = 1.0 + 20.0 * g
         S.glass.scale.y = L_
         S.glass.location.y = -9.0 + L_ / 2
-    add(T.w(14, 4), b14, a14, "teaser", GLOW)
+    add(T.w(14, 5), b14, a14, "teaser", GLOW)
     return L
 
 
@@ -249,9 +249,9 @@ def overlays(T):
     add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.1, text="15 دقيقة", anchor="clock", dy=-40, size=100, bg=Y_)
     add(type="frac", t0=T.w(13, 1), t1=T.l1(13) + 0.1, num=3, den=4, x=0.5, y=0.15, size=130, bg=(90, 200, 110))
     add(type="emoji", t0=T.w(13, 4), t1=T.l1(13) + 0.1, code="2705", x=0.78, y=0.15, size=120)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: زجاج النوافذ", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="زجاج النوافذ", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -261,7 +261,7 @@ def sfx(T):
             ("sting", T.l0(5)), ("stamp", T.l0(6)), ("fizz", T.w(6, 1), -6), ("fizz", T.w(7, 0), -6),
             ("tick", T.w(8, 8)), ("ding", T.l1(9) - 0.2), ("pop", T.w(10, 10)), ("fizz", T.w(11, 2), -4),
             ("tick", T.w(12, 6)), ("coins", T.w(13, 1), -4), ("ding", T.w(13, 4)), ("ding", T.l0(14)),
-            ("pour", T.w(14, 5), -8)]
+            ("pour", T.w(14, 6), -8)]
 
 
 def music_cues(T):

@@ -169,8 +169,8 @@ def shots(T):
     def a13(S, u, lt, t):
         K.cam_path(u, P((0, 0, 4.6), 17, -20, 12, 28), P((0, 0, 4.6), 15, -8, 10, 28))
         S.cab.location = (0, 0, 3.0 + 0.15 * math.sin(t * 2.0))
-        K.hide(S.rope, t >= T.w(13, 9))
-    add(T.w(13, 3), b13, a13, "teaser", FACT)
+        K.hide(S.rope, t >= T.w(13, 10))
+    add(T.w(13, 4), b13, a13, "teaser", FACT)
     return L
 
 
@@ -206,10 +206,10 @@ def overlays(T):
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="بطيئا", anchor="flat", dy=-60, size=90, bg=W_)
     add(type="emoji", t0=T.w(11, 7), t1=T.l1(11) + 0.1, code="1f4a5", anchor="b30", dx=-60, size=130)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="اليوم 20", x=0.5, y=0.13, size=115, bg=W_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 3), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 3), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="غدا: المصعد", x=0.5, y=0.14, size=105, bg=W_)
-    add(type="emoji", t0=T.w(13, 9), t1=T.l1(13) + 0.6, code="2702_fe0f", anchor="cab", dy=-60, size=120)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="المصعد", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="emoji", t0=T.w(13, 10), t1=T.l1(13) + 0.6, code="2702_fe0f", anchor="cab", dy=-60, size=120)
     return O
 
 
@@ -218,7 +218,7 @@ def sfx(T):
            ("pop", T.w(2, 5)), ("riser", T.l0(3), -8), ("ding", T.w(3, 5)), ("boing", T.w(4, 3)),
            ("sting", T.l0(5)), ("stamp", T.l0(6)), ("groan", T.w(6, 5), -6), ("ding", T.w(7, 4)),
            ("pop", T.w(8, 2)), ("boom", T.w(9, 7), -6), ("tick", T.w(10, 3)), ("riser", T.w(11, 4), -6),
-           ("boom", T.w(11, 7), -4), ("tick", T.w(12, 2)), ("ding", T.l0(13)), ("clang", T.w(13, 9), -6)]
+           ("boom", T.w(11, 7), -4), ("tick", T.w(12, 2)), ("ding", T.l0(13)), ("clang", T.w(13, 10), -6)]
     return out
 
 

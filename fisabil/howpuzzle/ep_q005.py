@@ -259,7 +259,7 @@ def shots(T):
         S.anchors["top"] = (0, 2, 13)
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 0, 5), 34, 0, 8), P((0, 0, 5), 30, 0, 6))
-        S.water.location.z = -0.6 + 3.5 * K.ease(K.seg(t, T.w(14, 8), T.w(14, 11)))
+        S.water.location.z = -0.6 + 3.5 * K.ease(K.seg(t, T.w(14, 9), T.w(14, 12)))
     add(T.l0(14), b, a, "teaser", {"bg": "sunset", "sun": (0.3, -0.8, 0.3)})
     return L
 
@@ -299,7 +299,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(13, 12), t1=T.l1(13) + 0.1, code="2705", x=0.8, y=0.16, size=140)
     add(type="card", t0=T.l0(14), t1=T.w(14, 2), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
     add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 2), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="غدا: معبد رمسيس الثاني", x=0.5, y=0.14, size=90, bg=W_)
+    add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="معبد رمسيس الثاني", x=0.5, y=0.14, size=90, bg=W_)
     return O
 
 
@@ -310,7 +310,7 @@ def sfx(T):
           ("whoosh", T.w(7, 3)), ("boing", T.w(8, 3)), ("thud", T.w(8, 6), -4), ("riser", T.l0(9) - 1.6, -4),
           ("ding", T.w(9, 4)), ("tick", T.w(10, 5)), ("tick", T.w(10, 8)), ("tick", T.w(11, 7)), ("tick", T.w(11, 10)),
           ("ding", T.w(12, 6)), ("coins", T.w(13, 9), -4), ("laugh", T.w(13, 12), -8), ("ding", T.l0(14)),
-          ("rumble", T.w(14, 8), -6)]
+          ("rumble", T.w(14, 9), -6)]
     return S
 
 

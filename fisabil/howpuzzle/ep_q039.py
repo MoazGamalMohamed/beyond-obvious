@@ -159,7 +159,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.eng["fan"].rotation_euler = (0, 9.0 * t, 0)
         K.cam_orbit((0, 0.8, 0.0), 13.0, -34 + 12 * u, 10, 28)
-    add(T.w(16, 4), bt, at, "teaser", SKY)
+    add(T.w(16, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -201,8 +201,8 @@ def overlays(T):
     add(type="card", t0=T.l0(14), t1=T.l1(14) + 0.1, text="الثلاثة في نفسها", x=0.5, y=0.08, size=110, bg=G_)
     add(type="card", t0=T.l0(15), t1=T.l1(15) + 0.1, text="1، 4، 9، 16، 25", x=0.5, y=0.07, size=78, bg=Y_)
     add(type="card", t0=T.l0(15) + 0.4, t1=T.l1(15) + 0.1, text="36، 49، 64، 81، 100", x=0.5, y=0.14, size=78, bg=Y_)
-    add(type="card", t0=T.l0(16), t1=T.w(16, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(16, 4), t1=T.l1(16) + 0.6, text="غدا: المحرك النفاث", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(16), t1=T.w(16, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(16, 5), t1=T.l1(16) + 0.6, text="المحرك النفاث", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -212,7 +212,7 @@ def sfx(T):
     out += [("tick", T.w(3, 1) + (T.l1(3) - T.w(3, 1)) * k / 5.0, -10) for k in range(5)]
     out += [("riser", T.l0(5), -10), ("sting", T.l0(7)), ("stamp", T.l0(8)), ("ding", T.w(9, 2)),
             ("pop", T.w(10, 3)), ("pop", T.w(11, 2)), ("pop", T.w(12, 2)), ("pop", T.w(13, 1)), ("ding", T.l0(14)),
-            ("ding", T.l0(15)), ("ding", T.l0(16)), ("whoosh", T.w(16, 4), -6)]
+            ("ding", T.l0(15)), ("ding", T.l0(16)), ("whoosh", T.w(16, 5), -6)]
     return out
 
 

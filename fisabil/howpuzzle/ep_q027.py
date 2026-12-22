@@ -129,7 +129,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.gond.location.x = -3.0 + 2.0 * u
         K.cam_orbit((0, 0, 3.0), 17.0, -14 + 8 * u, 8, 28)
-    add(T.w(11, 4), bt, at, "teaser", SKY)
+    add(T.w(11, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -153,8 +153,8 @@ def overlays(T):
     add(type="card", t0=T.w(8, 4), t1=T.l1(9) + 0.1, text="أبو الحفيد", x=0.5, y=0.13, size=105, bg=B)
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="ولد الجد", x=0.5, y=0.34, size=105, bg=W_)
     add(type="emoji", t0=T.w(10, 2), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.13, size=130)
-    add(type="card", t0=T.l0(11), t1=T.w(11, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.6, text="غدا: البندقية فوق الماء", x=0.5, y=0.14, size=95,
+    add(type="card", t0=T.l0(11), t1=T.w(11, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.6, text="البندقية فوق الماء", x=0.5, y=0.14, size=95,
         bg=W_)
     return O
 
@@ -164,7 +164,7 @@ def sfx(T):
             ("splash", T.w(1, 2) + 0.6, -8), ("pop", T.w(2, 2)), ("tick", T.l0(3)), ("sting", T.l0(4)),
             ("stamp", T.l0(5)), ("groan", T.l0(6), -10), ("ding", T.w(6, 1)), ("pop", T.w(7, 0)), ("pop", T.w(7, 1)),
             ("pop", T.w(7, 2)), ("whoosh", T.w(8, 4), -8), ("pop", T.w(9, 3)), ("ding", T.w(10, 2)),
-            ("ding", T.l0(11)), ("splash", T.w(11, 4), -10)]
+            ("ding", T.l0(11)), ("splash", T.w(11, 5), -10)]
 
 
 def music_cues(T):

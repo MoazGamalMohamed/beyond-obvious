@@ -314,7 +314,7 @@ def shots(T):
         K.cam_orbit((0, 0, 1.2), 15.0 - 1.5 * u, -24 + 30 * u, 34, 28)
         S.kn.location = (0, 0, 3.0 + 0.3 * math.sin(3.0 * t))
         S.kn.rotation_euler = (0, 0, 0.6 + 0.3 * u)
-    add(T.w(14, 4), bt, at, "teaser", ROOM)
+    add(T.w(14, 5), bt, at, "teaser", ROOM)
     return L
 
 
@@ -342,10 +342,10 @@ def overlays(T):
     add(type="emoji", t0=T.w(12, 2), t1=T.l1(12) + 0.1, code="1f988", x=0.3, y=0.13, size=130)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="نادرا", x=0.62, y=0.13, size=105, bg=G_)
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="1f4f1", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الكعكة", x=0.5, y=0.14, size=110, bg=W_)
-    add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="1f382", anchor="cake", dy=-60, size=120)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="الكعكة", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="emoji", t0=T.w(14, 7), t1=T.l1(14) + 0.6, code="1f382", anchor="cake", dy=-60, size=120)
     return O
 
 
@@ -354,7 +354,7 @@ def sfx(T):
             ("ding", T.w(2, 2)), ("splash", T.l0(3), -8), ("pop", T.w(3, 4)), ("tick", T.w(4, 0)),
             ("pop", T.w(5, 2)), ("pop", T.w(6, 3)), ("fizz", T.w(7, 0), -8), ("riser", T.w(8, 4), -10),
             ("splash", T.l0(9), -8), ("thud", T.w(10, 2), -6), ("clang", T.w(11, 3), -4), ("boing", T.w(12, 2)),
-            ("ding", T.w(13, 5)), ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
+            ("ding", T.w(13, 5)), ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

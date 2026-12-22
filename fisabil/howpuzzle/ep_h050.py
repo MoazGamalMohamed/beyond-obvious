@@ -277,11 +277,11 @@ def shots(T):
 
     def at(S, u, lt, t):
         for k, b in enumerate(S.br):
-            g = K.back_out(K.seg(t, T.w(15, 5) + 0.12 * k, T.w(15, 5) + 0.12 * k + 0.35))
+            g = K.back_out(K.seg(t, T.w(15, 6) + 0.12 * k, T.w(15, 6) + 0.12 * k + 0.35))
             b.scale = (1.0, 1.0, max(g, 0.01))
             K.hide(b, g <= 0.01)
         K.cam_orbit((2.8, 0, 0), 27.0, 90 - 8 * u, 66, 28)
-    add(T.w(15, 4), bt, at, "teaser", MAP)
+    add(T.w(15, 5), bt, at, "teaser", MAP)
     return L
 
 
@@ -310,8 +310,8 @@ def overlays(T):
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="خفيف", anchor="dome", dy=-40, size=115,
         bg=(255, 170, 90))
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.1, text="أدفأ بعشرات الدرجات", x=0.5, y=0.13, size=95, bg=G_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="الجسور السبعة", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="الجسور السبعة", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -320,7 +320,7 @@ def sfx(T):
             ("stamp", T.w(2, 3)), ("pop", T.l0(3)), ("pop", T.w(4, 3)), ("thud", T.w(5, 3), -6),
             ("pop", T.w(6, 1)), ("pop", T.w(7, 4)), ("thud", T.w(9, 4), -4), ("ding", T.w(9, 4)),
             ("stamp", T.w(10, 4)), ("pop", T.w(11, 2)), ("whoosh", T.w(12, 2), -8), ("whoosh", T.w(13, 2), -8),
-            ("ding", T.w(14, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("ding", T.w(14, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

@@ -261,7 +261,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.bear.rotation_euler.z = -0.5 + 0.1 * math.sin(2 * t)
         K.cam_orbit((0, 0, 1.0), 12.0, -10 + 10 * u, 10, 28)
-    add(T.w(14, 4), bt, at, "teaser", SNOW)
+    add(T.w(14, 5), bt, at, "teaser", SNOW)
     return L
 
 
@@ -283,8 +283,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="تلاقى الجزءان", anchor="meet", dy=-70, size=95, bg=G_)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="الصواري والحبال", anchor="mast", dy=-50, size=90, bg=W_)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.1, text="فوق السحاب", x=0.5, y=0.13, size=115, bg=B)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: ما لون الدب؟", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="ما لون الدب؟", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -293,7 +293,7 @@ def sfx(T):
             ("pop", T.l0(3)), ("pop", T.w(4, 2)), ("clang", T.w(5, 3), -8), ("clang", T.w(6, 4), -6),
             ("air", T.w(7, 3), -8), ("ding", T.w(8, 3)), ("rumble", T.l0(9), -12), ("tick", T.l0(10)),
             ("ding", T.w(11, 2)), ("clang", T.w(12, 1), -8), ("pop", T.w(12, 4)), ("whoosh", T.l0(13), -8),
-            ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
+            ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

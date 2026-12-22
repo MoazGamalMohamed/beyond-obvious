@@ -298,7 +298,7 @@ def shots(T):
         for k, f in enumerate(S.fish):
             f.location.z = 1.8 + 0.08 * math.sin(6 * t + k)
         K.cam_orbit((0.2, 0, 1.3), 11.0, -12 + 8 * u, 10, 28)
-    add(T.w(14, 4), bt, at, "teaser", SKY)
+    add(T.w(14, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -322,8 +322,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="المفتاح الخاطئ", x=0.5, y=0.13, size=100, bg=R)
     add(type="emoji", t0=T.w(12, 4), t1=T.l1(12) + 0.1, code="274c", anchor="bad", dy=-40, size=120)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="أقفال الخشب", anchor="wood", dy=-40, size=100, bg=Y_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الآباء والأبناء", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="الآباء والأبناء", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -332,7 +332,7 @@ def sfx(T):
             ("boing", T.w(4, 4), -8), ("pop", T.w(5, 2)), ("groan", T.w(6, 3), -10), ("clang", T.l0(7), -8),
             ("whoosh", T.l0(8) + 0.3, -8), ("tick", T.l0(9)), ("tick", T.l0(9) + 0.4), ("ding", T.w(10, 4)),
             ("clang", T.l0(11) + 0.4, -6), ("whoosh", T.l0(11) + 1.1, -8), ("groan", T.w(12, 4), -10),
-            ("pop", T.w(13, 2)), ("ding", T.l0(14)), ("splash", T.w(14, 4), -8)]
+            ("pop", T.w(13, 2)), ("ding", T.l0(14)), ("splash", T.w(14, 5), -8)]
 
 
 def music_cues(T):

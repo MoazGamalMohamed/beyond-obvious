@@ -242,7 +242,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.boat.location = (0, 0, 0.05 * math.sin(2 * t))
         K.cam_orbit((0, 0, -0.3), 13.0 - 1.0 * u, -14 + 6 * u, 58, 28)
-    add(T.w(15, 4), bt, at, "teaser", POOL)
+    add(T.w(15, 5), bt, at, "teaser", POOL)
     return L
 
 
@@ -269,8 +269,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="صفائح الحديد", x=0.5, y=0.1, size=105, bg=Y_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="لا يميل المبنى", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(14, 1), t1=T.l1(14) + 0.1, text="الأسوار", x=0.5, y=0.12, size=115, bg=W_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: القارب والحجر", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="القارب والحجر", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -280,7 +280,7 @@ def sfx(T):
             ("clang", T.w(7, 2), -6), ("pop", T.l0(8)), ("clang", T.w(9, 4), -6), ("tick", T.l0(10)),
             ("tick", T.l0(10) + 0.5), ("pump", T.w(11, 3), -6), ("clang", T.l0(12) + 0.7, -8),
             ("clang", T.l0(12) + 1.4, -8), ("ding", T.w(13, 2)), ("splash", T.w(14, 4), -6), ("ding", T.l0(15)),
-            ("whoosh", T.w(15, 4), -6)]
+            ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

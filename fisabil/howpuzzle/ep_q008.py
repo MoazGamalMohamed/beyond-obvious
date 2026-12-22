@@ -227,11 +227,11 @@ def shots(T):
         S.anchors["ship"] = S.ship
     def a14(S, u, lt, t):
         K.cam_path(u, P((0, -6, 2.5), 42, -35, 24, 28), P((0, -4, 2.5), 36, -20, 20, 28))
-        g = K.seg(t, T.w(14, 5), T.l1(14))
+        g = K.seg(t, T.w(14, 6), T.l1(14))
         k = min(2, int(g * 3))
         f = K.ease(g * 3 - k)
         S.ship.location = (0, -14 + 9 * k + 9 * f * (k < 2), 0.4 + 1.8 * k + 1.8 * K.ease(K.clamp(f * 1.6)) * (k < 2))
-    add(T.w(14, 3), b14, a14, "teaser", SKY)
+    add(T.w(14, 4), b14, a14, "teaser", SKY)
     return L
 
 
@@ -267,10 +267,10 @@ def overlays(T):
     add(type="card", t0=T.w(13, 1), t1=T.w(13, 4), text="أبيض!", x=0.5, y=0.13, size=125, bg=W_)
     add(type="emoji", t0=T.w(13, 1), t1=T.w(13, 4), code="2705", x=0.82, y=0.13, size=120)
     add(type="card", t0=T.w(13, 5), t1=T.w(13, 8), text="جواب الحكيمين", x=0.5, y=0.13, size=95, bg=Y)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 3), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.6, text="غدا: قناة بنما", x=0.5, y=0.14, size=100, bg=W_)
-    add(type="emoji", t0=T.w(14, 6), t1=T.l1(14) + 0.6, code="1f6a2", anchor="ship", dy=-80, size=120)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="قناة بنما", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="emoji", t0=T.w(14, 7), t1=T.l1(14) + 0.6, code="1f6a2", anchor="ship", dy=-80, size=120)
     return O
 
 
@@ -281,7 +281,7 @@ def sfx(T):
     S += [("boing", T.w(4, 6)), ("boing", T.w(5, 3)), ("ding", T.w(6, 6)), ("sting", T.w(7, 0)), ("stamp", T.l0(8)),
           ("pop", T.w(8, 4)), ("ding", T.w(8, 9)), ("pop", T.w(9, 7)), ("boing", T.w(9, 8)), ("ding", T.w(10, 1)),
           ("pop", T.w(11, 4)), ("ding", T.w(11, 9)), ("pop", T.w(12, 7)), ("boing", T.w(12, 9)), ("coins", T.w(13, 1), -4),
-          ("ding", T.l0(14)), ("splash", T.w(14, 6), -8)]
+          ("ding", T.l0(14)), ("splash", T.w(14, 7), -8)]
     return S
 
 

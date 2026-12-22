@@ -389,7 +389,7 @@ def shots(T):
     def at(S, u, lt, t):
         for k, (bn, _) in enumerate(S.p):
             bn.pose(t, arms=(0.9, 0.25), brow=0.4, mouth=0.4)
-        t0 = T.w(14, 5)
+        t0 = T.w(14, 6)
         for i, o in enumerate(S.lines):
             K.hide(o, t < t0 + 0.12 * i)
         K.cam_path(u, P((0, 0, 0.8), 13, -20, 30, 28), P((0, 0, 0.8), 11.5, -6, 32, 28))
@@ -432,7 +432,7 @@ def sfx(T):
             ("rumble", T.w(7, 2), -8), ("ding", T.w(8, 3)), ("thud", T.w(9, 3), -4), ("pop", T.w(9, 2)),
             ("splash", T.w(10, 5), -10), ("pop", T.w(11, 3)), ("tick", T.w(12, 4)), ("tick", T.w(12, 4) + 0.15),
             ("tick", T.w(12, 4) + 0.3), ("tick", T.w(12, 4) + 0.45), ("ding", T.w(13, 5)), ("ding", T.l0(14)),
-            ("whoosh", T.w(14, 2), -6), ("pop", T.w(14, 6))]
+            ("whoosh", T.w(14, 2), -6), ("pop", T.w(14, 7))]
 
 
 def music_cues(T):

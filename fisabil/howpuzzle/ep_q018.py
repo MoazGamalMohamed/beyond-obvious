@@ -213,7 +213,7 @@ def shots(T):
         H19.legs(S.b, K.seg(u, 0.5, 0.9))
         H19.flame(S.b, 1.0, t)
         K.cam_path(u, P((0, 0, 7.0), 27, -16, 4, 28), P((0, 0, 6.0), 24, -4, 6, 28))
-    add(T.w(15, 4), bt, at, "teaser", DUSK)
+    add(T.w(15, 5), bt, at, "teaser", DUSK)
     return L
 
 
@@ -243,9 +243,9 @@ def overlays(T):
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="4", x=0.65, y=0.13, size=110, bg=W_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="8", x=0.5, y=0.13, size=140, bg=Y_)
     add(type="emoji", t0=T.w(14, 2), t1=T.l1(14) + 0.1, code="1f4a1", x=0.5, y=0.13, size=140)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: الصاروخ يعود", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="الصاروخ يعود", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -256,7 +256,7 @@ def sfx(T):
     out += [("whoosh", T.w(5, 3) + 0.7 * j, -8) for j in range(3)]
     out += [("groan", T.w(6, 3) + 0.2, -8), ("ding", T.w(7, 2)), ("whoosh", T.w(8, 1), -6), ("whoosh", T.w(8, 1) + 0.8, -6),
             ("pop", T.w(9, 2)), ("whoosh", T.w(10, 2), -4), ("boing", T.w(11, 2)), ("tick", T.w(12, 1)),
-            ("tick", T.w(12, 4)), ("ding", T.w(13, 2)), ("ding", T.w(14, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("tick", T.w(12, 4)), ("ding", T.w(13, 2)), ("ding", T.w(14, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
     return out
 
 

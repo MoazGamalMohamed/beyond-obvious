@@ -281,7 +281,7 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, -10, 2), 30, -30, 14, 26), P((0, 10, 2), 40, -15, 18, 26))
         S.ship.location.y = -20 + 10 * u
-    add(T.w(13, 4), b, a, "teaser", {"bg": "desert", "sun": (0.45, -0.6, 0.55)})
+    add(T.w(13, 5), b, a, "teaser", {"bg": "desert", "sun": (0.45, -0.6, 0.55)})
     return L
 
 
@@ -320,10 +320,10 @@ def overlays(T):
     add(type="card", t0=T.w(12, 10), t1=T.l1(12) + 0.1, text="يمينًا", x=0.82, y=0.3, size=80, bg=W_)
     add(type="card", t0=T.w(12, 12), t1=T.l1(12) + 0.1, text="يسارًا", x=0.5, y=0.3, size=80, bg=W_)
     add(type="card", t0=T.w(12, 14), t1=T.l1(12) + 0.1, text="تعادل", x=0.18, y=0.3, size=80, bg=W_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
-    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدًا: قناة السويس", x=0.5, y=0.14, size=100, bg=W_)
-    add(type="emoji", t0=T.w(13, 7), t1=T.l1(13) + 0.6, code="1f6a2", x=0.5, y=0.25, size=150)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
+    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="قناة السويس", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="emoji", t0=T.w(13, 8), t1=T.l1(13) + 0.6, code="1f6a2", x=0.5, y=0.25, size=150)
     return O
 
 
@@ -336,7 +336,7 @@ def sfx(T):
           ("clang", T.w(7, 1) + 0.3), ("ding", T.w(8, 1)), ("pop", T.w(8, 4)), ("coins", T.w(9, 4)),
           ("clang", T.w(10, 1) + 0.3), ("ding", T.w(10, 3)), ("ding", T.l0(11)), ("laugh", T.w(11, 2), -8),
           ("pop", T.w(12, 8)), ("clang", T.w(12, 9) + 0.3), ("clang", T.w(12, 11) + 0.3), ("ding", T.w(12, 13) + 0.3),
-          ("ding", T.l0(13)), ("riser", T.w(13, 4), -4)]
+          ("ding", T.l0(13)), ("riser", T.w(13, 5), -4)]
     S += [("riser", T.l0(5) - 2.6, -4)]
     return S
 

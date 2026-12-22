@@ -148,7 +148,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.mw["hinge"].rotation_euler.z = -1.4 * K.ease(K.seg(lt, 0.8, 1.6))
         K.cam_orbit((0.2, 0, 1.5), 12.0 - 1.0 * u, -16 + 8 * u, 10, 28)
-    add(T.w(12, 6), bt, at, "teaser", SOFT)
+    add(T.w(12, 7), bt, at, "teaser", SOFT)
     return L
 
 
@@ -176,8 +176,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 5), t1=T.l1(11) + 0.1, text="طول النفق", anchor="bt", dy=40, size=90, bg=B)
     add(type="card", t0=T.w(10, 7), t1=T.l1(11) + 0.1, text="طول القطار", anchor="bq", dy=-330, size=90, bg=Y_)
     add(type="card", t0=T.l0(11), t1=T.l1(11) + 0.1, text="كيلومتران في دقيقتين", x=0.5, y=0.13, size=95, bg=G_)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 6), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.6, text="فرن الموجات", anchor="mw", dy=-40, size=105, bg=W_)
+    add(type="card", t0=T.l0(12), t1=T.w(12, 7), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(12, 7), t1=T.l1(12) + 0.6, text="فرن الموجات", anchor="mw", dy=-40, size=105, bg=W_)
     return O
 
 
@@ -186,7 +186,7 @@ def sfx(T):
             ("tick", T.l0(4)), ("buzz", T.w(5, 3), -8), ("ding", T.w(6, 2)), ("whoosh", T.l0(7), -10),
             ("ding", T.w(7, 3)), ("pop", T.w(8, 4)), ("whoosh", T.l0(9), -10), ("ding", T.w(9, 6)),
             ("pop", T.w(10, 5)), ("pop", T.w(10, 7)), ("ding", T.l0(11)), ("ding", T.l0(12)),
-            ("pop", T.w(12, 6) + 0.8)]
+            ("pop", T.w(12, 7) + 0.8)]
 
 
 def music_cues(T):

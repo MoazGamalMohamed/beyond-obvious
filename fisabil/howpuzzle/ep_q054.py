@@ -237,7 +237,7 @@ def overlays(T):
     add(type="emoji", t0=T.w(10, 4), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.22, size=110)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="نفخ الإطارات", x=0.5, y=0.13, size=100, bg=B)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="بل في الشاحنة", x=0.5, y=0.13, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="علبة المشروب", anchor="can", dy=-80, size=100, bg=Y_)
+    add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.6, text="علبة المشروب", anchor="can", dy=-80, size=100, bg=Y_)
     return O
 
 
@@ -245,7 +245,7 @@ def sfx(T):
     return [("rumble", 0.0, -10), ("thud", T.w(0, 3), -2), ("groan", T.w(1, 1), -10), ("rumble", T.l0(2), -12),
             ("tick", T.l0(4)), ("sting", T.l0(5)), ("dig", T.w(6, 4), -6), ("buzz", T.l0(7), -8),
             ("air", T.w(8, 1), -4), ("ding", T.w(9, 2)), ("rumble", T.l0(10), -12), ("ding", T.w(10, 4)),
-            ("pump", T.w(11, 2), -6), ("ding", T.w(12, 4)), ("fizz", T.w(13, 5), -8)]
+            ("pump", T.w(11, 2), -6), ("ding", T.w(12, 4)), ("fizz", T.w(13, 7), -8)]
 
 
 def music_cues(T):

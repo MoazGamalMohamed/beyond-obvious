@@ -137,7 +137,7 @@ def shots(T):
     def at(S, u, lt, t):
         xl, _ = S.set_deck(S, 0.45 + 0.08 * u)
         K.cam_orbit((xl - 3.0, 0, 20.0), 38.0, -56 + 8 * u, 20, 28)
-    add(T.w(15, 4), bt, at, "teaser", {"bg": "grad:8fd3ff:fff1cc", "clouds": True, "sun": (0.4, -0.6, 0.7)})
+    add(T.w(15, 5), bt, at, "teaser", {"bg": "grad:8fd3ff:fff1cc", "clouds": True, "sun": (0.4, -0.6, 0.7)})
     return L
 
 
@@ -166,8 +166,8 @@ def overlays(T):
     add(type="card", t0=T.l0(12), t1=T.l1(14) + 0.1, text="برتقال", anchor="Alo", dy=40, size=95, bg=G_)
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="2705", x=0.5, y=0.13, size=130)
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.1, text="الخطأ معلومة", x=0.5, y=0.13, size=110, bg=W_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: الجسر فوق الوادي", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="الجسر فوق الوادي", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -175,7 +175,7 @@ def sfx(T):
     return [("pop", 0.1), ("pop", T.w(1, 3)), ("pop", T.w(1, 7)), ("pop", T.w(1, 11)), ("groan", T.w(2, 2), -8),
             ("whoosh", T.l0(3), -8), ("pop", T.w(4, 1)), ("stamp", T.l0(5)), ("pop", T.w(7, 2)),
             ("groan", T.w(7, 6), -10), ("ding", T.w(8, 4)), ("pop", T.w(10, 1)), ("ding", T.l0(10) + 0.4),
-            ("ding", T.l0(11)), ("ding", T.l0(12)), ("ding", T.w(13, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("ding", T.l0(11)), ("ding", T.l0(12)), ("ding", T.w(13, 2)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

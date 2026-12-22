@@ -249,7 +249,7 @@ def shots(T):
         S.key.location = (0, -2.0 + 1.0 * K.ease(K.seg(lt, 0.2, 1.2)), 0)
         S.key.rotation_euler = (0, 0.9 * K.ease(K.seg(lt, 1.4, 2.0)), 0)
         K.cam_orbit((0, -0.8, 0), 7.5, -34 + 8 * u, 12, 28)
-    add(T.w(13, 4), bt, at, "teaser", SOFT)
+    add(T.w(13, 5), bt, at, "teaser", SOFT)
     return L
 
 
@@ -275,8 +275,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 1), t1=T.l1(10) + 0.1, text="الدرجة الأخيرة", x=0.5, y=0.13, size=100, bg=G_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="كل ما يطفو", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="أرصفة عائمة", anchor="dock", dy=-80, size=100, bg=W_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: المفتاح والقفل", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="المفتاح والقفل", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -285,7 +285,7 @@ def sfx(T):
             ("pop", T.w(4, 1)), ("sting", T.l0(5)), ("stamp", T.l0(6)), ("pour", T.l0(6) + 0.3, -10),
             ("groan", T.l0(7), -10), ("ding", T.w(7, 2)), ("pop", T.w(8, 1)), ("riser", T.l0(9), -10),
             ("ding", T.w(10, 1)), ("splash", T.l0(11), -10), ("pop", T.w(12, 3)), ("ding", T.l0(13)),
-            ("clang", T.w(13, 4) + 1.2, -8)]
+            ("clang", T.w(13, 5) + 1.2, -8)]
 
 
 def music_cues(T):

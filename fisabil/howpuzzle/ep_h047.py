@@ -166,7 +166,7 @@ def shots(T):
         for k, e in enumerate((S.e1, S.e2)):
             e.rotation_euler = (0.15 * math.sin(3 * t + k), 0, 0)
         K.cam_orbit((0, 0, 9.0), 25.0 - 3 * u, -20 + 10 * u, 18, 28)
-    add(T.w(13, 4), bt, at, "teaser", WARM)
+    add(T.w(13, 5), bt, at, "teaser", WARM)
     return L
 
 
@@ -186,8 +186,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="بسرعة الدراجة", x=0.5, y=0.13, size=105, bg=G_)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="فتحة", anchor="vent", dy=-60, size=110, bg=W_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="لا تتأرجح", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="بيضتين ومئة طابق", x=0.5, y=0.14, size=92, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="بيضتين ومئة طابق", x=0.5, y=0.14, size=92, bg=W_)
     return O
 
 
@@ -195,7 +195,7 @@ def sfx(T):
     return [("air", 0.1, -6), ("whoosh", T.w(0, 3), -6), ("pop", T.w(2, 1)), ("riser", T.l0(3), -10),
             ("pop", T.w(4, 3)), ("ding", T.w(5, 3)), ("sting", T.w(6, 1), -6), ("boom", T.w(7, 0), -6),
             ("air", T.w(7, 0), -8), ("pop", T.w(8, 5)), ("pop", T.w(9, 1)), ("ding", T.w(10, 4)),
-            ("pop", T.w(11, 4)), ("air", T.w(12, 1), -10), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
+            ("pop", T.w(11, 4)), ("air", T.w(12, 1), -10), ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):

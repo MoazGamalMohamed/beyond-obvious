@@ -174,7 +174,7 @@ def shots(T):
     def a14(S, u, lt, t):
         K.cam_path(u, P((0, -1.5, 0.6), 13, 60, 22, 28), P((0, -1.5, 0.6), 11, 35, 16, 28))
         S.pen.rotation_euler = (0, 0, 0.3 * math.sin(t * 1.5))
-    add(T.w(14, 4), b14, a14, "teaser", HOUSE)
+    add(T.w(14, 5), b14, a14, "teaser", HOUSE)
     return L
 
 
@@ -208,9 +208,9 @@ def overlays(T):
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="3", anchor="bulb", dy=-140, size=120, bg=W_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="الحرارة", x=0.5, y=0.14, size=115, bg=(255, 160, 90))
     add(type="emoji", t0=T.w(13, 4), t1=T.l1(13) + 0.1, code="2705", x=0.8, y=0.14, size=110)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
-    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: قلم الرصاص", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y)
+    add(type="emoji", t0=T.l0(14) + 0.1, t1=T.w(14, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="قلم الرصاص", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 

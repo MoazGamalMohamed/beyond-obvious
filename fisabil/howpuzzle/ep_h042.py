@@ -203,7 +203,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.bar.rotation_euler = (0, 0, 0.3 * math.sin(0.8 * t))
         K.cam_orbit((0, 0, 0.6), 20.0, -14 + 10 * u, 34, 28)
-    add(T.w(14, 4), bt, at, "teaser", DARK)
+    add(T.w(14, 5), bt, at, "teaser", DARK)
     return L
 
 
@@ -236,8 +236,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="بطول متر، ثانية", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="طول البندول", x=0.5, y=0.12, size=105, bg=W_)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="أدق بكثير", x=0.5, y=0.12, size=115, bg=G_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: سبيكة الذهب", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="سبيكة الذهب", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -246,7 +246,7 @@ def sfx(T):
     out += [("thud", T.w(2, 3), -10), ("whoosh", T.w(3, 2), -4), ("clang", T.w(3, 2) + 1.4, -6)]
     out += [("tick", T.l0(4) + k * PER / 2, -8) for k in range(int((T.l1(10) - T.l0(4)) / (PER / 2)))]
     out += [("pop", T.w(6, 1)), ("ding", T.w(7, 3)), ("pop", T.w(10, 3)), ("ding", T.w(11, 2)),
-            ("ding", T.w(13, 3)), ("ding", T.l0(14)), ("coins", T.w(14, 4), -6)]
+            ("ding", T.w(13, 3)), ("ding", T.l0(14)), ("coins", T.w(14, 5), -6)]
     return out
 
 

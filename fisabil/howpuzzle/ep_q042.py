@@ -95,7 +95,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.wing.rotation_euler = (0.05 * math.sin(2 * t), 0, 0)
         K.cam_orbit((0, 0, 0.0), 15.0, -22 + 12 * u, 10, 28)
-    add(T.w(15, 4), bt, at, "teaser", SKY)
+    add(T.w(15, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -143,8 +143,8 @@ def overlays(T):
             bg=G_ if txt == "اليوم السابع" else W_,
             pop=True)
     add(type="card", t0=T.w(14, 1), t1=T.l1(14) + 0.1, text="الأرقام الثنائية", x=0.5, y=0.12, size=100, bg=B)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: الجناح", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="الجناح", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -155,7 +155,7 @@ def sfx(T):
     d = (T.l1(13) - T.l0(13)) / 3.0
     out += [("coins", x, -8) for x in (T.w(9, 3), T.w(10, 3), T.w(11, 3), T.w(12, 3), T.l0(13), T.l0(13) + d,
                                        T.l0(13) + 2 * d)]
-    out += [("ding", T.w(14, 1)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+    out += [("ding", T.w(14, 1)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
     return out
 
 

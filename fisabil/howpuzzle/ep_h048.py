@@ -191,10 +191,10 @@ def shots(T):
         K.box("table", (0, 0, -0.15), (8, 4, 0.3), "wood")
 
     def at(S, u, lt, t):
-        S.sp.location = (-1.0 + 2.0 * K.ease(K.seg(t, T.w(13, 4) + 0.3, T.w(13, 4) + 1.4)), -0.2,
-                         2.6 + 0.5 * math.sin(math.pi * K.seg(t, T.w(13, 4) + 0.3, T.w(13, 4) + 1.4)))
+        S.sp.location = (-1.0 + 2.0 * K.ease(K.seg(t, T.w(13, 5) + 0.3, T.w(13, 5) + 1.4)), -0.2,
+                         2.6 + 0.5 * math.sin(math.pi * K.seg(t, T.w(13, 5) + 0.3, T.w(13, 5) + 1.4)))
         K.cam_orbit((0, 0, 1.0), 9.5, -12 + 10 * u, 40, 28)
-    add(T.w(13, 4), bt, at, "teaser", WARM)
+    add(T.w(13, 5), bt, at, "teaser", WARM)
     return L
 
 
@@ -216,8 +216,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="السفن العادية", anchor="thin", dy=-40, size=90, bg=W_)
     add(type="card", t0=T.w(11, 6), t1=T.l1(11) + 0.1, text="المترين", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="فتفتح الطريق", anchor="channel", dy=-60, size=100, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="ملعقة العصير", x=0.5, y=0.14,
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="ملعقة العصير", x=0.5, y=0.14,
         size=86, bg=W_)
     return O
 
@@ -227,7 +227,7 @@ def sfx(T):
             ("whoosh", T.l0(3), -8), ("boom", T.w(4, 3), -6), ("thud", T.w(5, 3), -6), ("groan", T.l0(6), -10),
             ("pop", T.w(7, 4)), ("pump", T.w(8, 1), -8), ("pour", T.w(8, 1), -10), ("rumble", T.w(9, 0), -8),
             ("clang", T.w(10, 1), -6), ("riser", T.l0(11), -10), ("ding", T.w(12, 1)), ("ding", T.l0(13)),
-            ("whoosh", T.w(13, 4), -6)]
+            ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):

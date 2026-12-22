@@ -212,7 +212,7 @@ def shots(T):
         S.sub.location = (2.0 * u, 0, -2.0 - 4.0 * K.ease(u))
         S.sub.rotation_euler = (0, 0.12 * math.sin(math.pi * u), 0)
         K.cam_orbit((2.0 * u, 0, -3.0 - 3.0 * u), 18.0, -25 + 15 * u, 4, 28)
-    add(T.w(13, 4), bt, at, "teaser", SEA)
+    add(T.w(13, 5), bt, at, "teaser", SEA)
     return L
 
 
@@ -237,8 +237,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="قطرات الماء", anchor="drop", dy=-80, size=95, bg=W_)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="الفقاعات", anchor="bub", dy=-60, size=95, bg=B)
     add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.1, text="مكورا", anchor="cat", dy=-80, size=105, bg=Y_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: الغواصة", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="الغواصة", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -246,7 +246,7 @@ def sfx(T):
     return [("whoosh", 0.1), ("pop", T.w(0, 3)), ("whoosh", T.w(1, 1), -8), ("tick", T.w(2, 4)), ("sting", T.l0(3)),
             ("stamp", T.l0(4)), ("pop", T.w(4, 3)), ("groan", T.w(5, 3), -10), ("ding", T.w(6, 3)),
             ("whoosh", T.l0(8), -6), ("ding", T.w(8, 2)), ("pop", T.w(9, 6)), ("pop", T.w(10, 4)),
-            ("bubble", T.w(11, 4), -8), ("pop", T.w(12, 5)), ("ding", T.l0(13)), ("splash", T.w(13, 4), -8)]
+            ("bubble", T.w(11, 4), -8), ("pop", T.w(12, 5)), ("ding", T.l0(13)), ("splash", T.w(13, 5), -8)]
 
 
 def music_cues(T):

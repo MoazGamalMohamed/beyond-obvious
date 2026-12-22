@@ -261,7 +261,7 @@ def shots(T):
             l.location.x = -3.5 + 1.75 * (k // 2) + 0.6 * u
             l.location.z = 0.45 + (0.12 * abs(math.sin(t * 5)) if k % 2 else 0.12 * abs(math.cos(t * 5)))
         K.cam_orbit((0, 0, 2.5), 24.0, -25 + 12 * u, 12, 28)
-    add(T.w(12, 3), b7, a7, "teaser", SUN)
+    add(T.w(12, 5), b7, a7, "teaser", SUN)
     return L
 
 
@@ -288,8 +288,8 @@ def overlays(T):
     add(type="card", t0=T.w(9, 3), t1=T.l1(9) + 0.1, text="أكثر من مئة عام", x=0.5, y=0.22, size=90, bg=W_)
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="الحاسوب", anchor="pc", dy=-30, size=115, bg=Y_)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="أول النظريات الكبرى", x=0.5, y=0.13, size=95, bg=G_)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 3), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.6, text="مبنى المدرسة", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(12), t1=T.w(12, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.6, text="مبنى المدرسة", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -298,7 +298,7 @@ def sfx(T):
             ("pop", T.l0(4)), ("groan", T.w(4, 6), -10), ("ding", T.w(5, 2)), ("pop", T.w(5, 2) + 0.4, -6),
             ("whoosh", T.w(6, 2), -8), ("boing", T.w(7, 2), -6), ("whoosh", T.w(7, 4), -8), ("stamp", T.w(8, 3)),
             ("groan", T.w(9, 1), -10), ("countdown", T.l0(10), -8), ("ding", T.w(11, 1)), ("ding", T.l0(12)),
-            ("whoosh", T.w(12, 3), -6)]
+            ("whoosh", T.w(12, 5), -6)]
 
 
 def music_cues(T):

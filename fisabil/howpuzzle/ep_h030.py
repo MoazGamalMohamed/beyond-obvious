@@ -204,7 +204,7 @@ def shots(T):
         S.set_glass(S.hg4, 4.0, 4.0 - 4.0 * max(0.0, lt - 1.2) / 8.0, 1, fu)
         S.hg4["root"].location.z = S.zc + 0.5 * math.sin(math.pi * fu)
         K.cam_orbit((0, 0, 1.2), 11.0, -12 + 8 * u, 10, 28)
-    add(T.w(14, 4), bt, at, "teaser", SOFT)
+    add(T.w(14, 5), bt, at, "teaser", SOFT)
     return L
 
 
@@ -229,8 +229,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الأعمدة الأربعة", x=0.5, y=0.13, size=100, bg=W_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="صف النوافذ", anchor="wins", dy=-60, size=100, bg=Y_)
     add(type="card", t0=T.w(13, 6), t1=T.l1(13) + 0.1, text="طائرة", x=0.5, y=0.13, size=125, bg=G_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="الساعتين الرمليتين", x=0.5, y=0.14, size=95,
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="الساعتين الرمليتين", x=0.5, y=0.14, size=95,
         bg=W_)
     return O
 
@@ -239,7 +239,7 @@ def sfx(T):
     return [("riser", 0.1, -12), ("pop", T.w(1, 1)), ("pop", T.w(2, 1)), ("pop", T.w(3, 2)), ("pop", T.w(4, 2)),
             ("pop", T.w(4, 4)), ("tick", T.l0(5)), ("clang", T.w(6, 3), -8), ("pop", T.w(7, 2)), ("ding", T.w(9, 4)),
             ("rumble", T.w(10, 2), -10), ("ding", T.l1(10) - 0.2), ("whoosh", T.w(11, 1), -8),
-            ("pop", T.w(12, 3)), ("ding", T.w(13, 6)), ("ding", T.l0(14)), ("tick", T.w(14, 4) + 0.6)]
+            ("pop", T.w(12, 3)), ("ding", T.w(13, 6)), ("ding", T.l0(14)), ("tick", T.w(14, 5) + 0.6)]
 
 
 def music_cues(T):

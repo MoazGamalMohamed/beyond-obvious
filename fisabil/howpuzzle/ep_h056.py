@@ -216,7 +216,7 @@ def overlays(T):
     add(type="card", t0=T.w(11, 6), t1=T.l1(11) + 0.1, text="إلى الوسط", x=0.5, y=0.13, size=105, bg=Y_)
     add(type="card", t0=T.w(11, 7), t1=T.l1(11) + 0.1, text="كالأرجوحة", x=0.5, y=0.21, size=105, bg=W_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="أضعف بكثير", anchor="bld", dy=-60, size=105, bg=G_)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="أسرع طريق إلى الغريق", x=0.5, y=0.14, size=88, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="أسرع طريق إلى الغريق", x=0.5, y=0.14, size=88, bg=Y_)
     return O
 
 

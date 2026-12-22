@@ -355,7 +355,7 @@ def shots(T):
         for k, q in enumerate(S.sh):
             q.walk(t + 0.4 * k, speed=0.0, head=0.2)
         K.cam_orbit((0, 0, 0.0), 15.0, -20 + 25 * u, 48, 28)
-    add(T.w(15, 4), bt, at, "teaser", DAY)
+    add(T.w(15, 5), bt, at, "teaser", DAY)
     return L
 
 
@@ -386,9 +386,9 @@ def overlays(T):
     add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.1, text="ومضات", anchor="drum", dy=-60, size=110, bg=Y_)
     add(type="emoji", t0=T.w(13, 4), t1=T.l1(13) + 0.1, code="1f440", x=0.5, y=0.13, size=130)
     add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.1, text="ثلاثين كيلومترا", x=0.5, y=0.13, size=105, bg=G_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: أكبر حظيرة", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="أكبر حظيرة", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -398,7 +398,7 @@ def sfx(T):
             ("pop", T.w(7, 3)), ("whoosh", T.w(8, 3), -6), ("whoosh", T.w(8, 5), -8), ("ding", T.w(9, 1)),
             ("pop", T.w(10, 3)), ("ding", T.w(10, 5)), ("riser", T.l0(11), -10), ("whoosh", T.w(12, 1), -8),
             ("tick", T.w(12, 6)), ("tick", T.w(12, 6) + 0.35), ("tick", T.w(12, 6) + 0.7), ("pop", T.w(13, 4)),
-            ("ding", T.w(14, 5)), ("ding", T.l0(15)), ("whoosh", T.w(15, 4), -6)]
+            ("ding", T.w(14, 5)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

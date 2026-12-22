@@ -215,7 +215,7 @@ def shots(T):
         S.G = G
 
     def at(S, u, lt, t):
-        f = K.ease(K.seg(t, T.w(13, 3), T.we(13)))
+        f = K.ease(K.seg(t, T.w(13, 5), T.we(13)))
         for g, sd in ((S.gl, -1), (S.gr, 1)):
             S.G.set_gate(g, sd, 0.9 * f, -0.4)
         K.cam_orbit((0.0, -6.0, 0.0), 140.0 - 8.0 * u, -15 + 8 * u, 58, 28)
@@ -246,7 +246,7 @@ def overlays(T):
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="أكثر", anchor="right", dy=-40, size=110, bg=Y_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="يتوازن الأمران", x=0.5, y=0.12, size=105, bg=G_)
     add(type="card", t0=T.l0(13), t1=T.w(13, 2), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="البوابة العملاقة", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="البوابة العملاقة", x=0.5, y=0.14, size=105, bg=W_)
     return O
 
 
@@ -255,7 +255,7 @@ def sfx(T):
             ("pop", T.w(3, 5)), ("sting", T.l0(4)), ("groan", T.w(5, 4), -10), ("whoosh", T.l0(6), -8),
             ("ding", T.w(7, 1)), ("ding", T.w(8, 2)), ("pop", T.w(9, 3)), ("pop", T.w(10, 2)), ("ding", T.w(10, 5)),
             ("boing", T.w(11, 2), -6), ("pop", T.w(12, 2)), ("ding", T.w(12, 3)), ("ding", T.l0(13)),
-            ("splash", T.w(13, 3), -8)]
+            ("splash", T.w(13, 5), -8)]
 
 
 def music_cues(T):

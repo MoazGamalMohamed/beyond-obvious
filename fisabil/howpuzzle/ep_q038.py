@@ -181,7 +181,7 @@ def shots(T):
         x = -5.0 + 2.2 * lt
         S.cab.location = (x, -2.0, -4.0 + 13.0 * (x + 14) / 28 + 0.0)
         K.cam_orbit((0, 0, 0.5), 22.0, -14 + 8 * u, 6, 28)
-    add(T.w(12, 5), bt, at_, "teaser", SKY)
+    add(T.w(12, 6), bt, at_, "teaser", SKY)
     return L
 
 
@@ -207,8 +207,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 2), t1=T.l1(10) + 0.1, text="مئتين وأربعة", x=0.5, y=0.13, size=115, bg=G_)
     add(type="emoji", t0=T.w(10, 2), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="أكثر من ثلاثة أضعاف", x=0.5, y=0.13, size=100, bg=Y_)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.6, text="غدا: العربات المعلقة", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(12), t1=T.w(12, 6), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(12, 6), t1=T.l1(12) + 0.6, text="العربات المعلقة", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -219,7 +219,7 @@ def sfx(T):
     out += [("pop", T.l0(6)), ("pop", T.w(7, 2)), ("ding", T.w(8, 6))]
     per = (T.l1(9) - T.w(9, 1)) / 8
     out += [("thud", T.w(9, 1) + per * k, -10) for k in range(8)]
-    out += [("ding", T.w(10, 2)), ("pop", T.w(11, 1)), ("ding", T.l0(12)), ("whoosh", T.w(12, 5), -6)]
+    out += [("ding", T.w(10, 2)), ("pop", T.w(11, 1)), ("ding", T.l0(12)), ("whoosh", T.w(12, 6), -6)]
     return out
 
 

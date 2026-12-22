@@ -141,7 +141,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.ship.location = (2.0 * u, 0, 0.05 * math.sin(1.3 * t))
         K.cam_orbit((0, 0, 1.0), 44.0, -34 + 8 * u, 16, 28)
-    add(T.w(12, 4), bt, at, "teaser", SEA)
+    add(T.w(12, 5), bt, at, "teaser", SEA)
     return L
 
 
@@ -165,8 +165,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 4), t1=T.l1(10) + 0.1, text="عشرين مرة", x=0.5, y=0.13, size=120, bg=G_)
     add(type="emoji", t0=T.w(10, 3), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.24, size=130)
     add(type="card", t0=T.w(11, 3), t1=T.l1(11) + 0.1, text="الخانتين بالترتيب", x=0.5, y=0.13, size=92, bg=W_)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.6, text="غدا: الحاويات في الميناء", x=0.5, y=0.14, size=88,
+    add(type="card", t0=T.l0(12), t1=T.w(12, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.6, text="الحاويات في الميناء", x=0.5, y=0.14, size=88,
         bg=W_)
     return O
 
@@ -177,7 +177,7 @@ def sfx(T):
     out += [("groan", T.l0(5), -10), ("pop", T.w(5, 2))]
     out += [("tick", T.w(6, 3) + k * (T.we(7, -1) - T.w(6, 3)) / 10, -10) for k in range(10)]
     out += [("pop", T.w(8, 5)), ("ding", T.l0(9)), ("ding", T.w(10, 3)), ("whoosh", T.w(11, 3), -8),
-            ("ding", T.l0(12)), ("whoosh", T.w(12, 4), -6)]
+            ("ding", T.l0(12)), ("whoosh", T.w(12, 5), -6)]
     return out
 
 

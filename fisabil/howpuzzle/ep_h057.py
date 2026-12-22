@@ -205,7 +205,7 @@ def overlays(T):
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الثقب الصغير", anchor="hole", dy=-80, size=95, bg=Y_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="حل الهواء مكانه", x=0.5, y=0.13, size=95, bg=W_)
     add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.1, text="على السقف", x=0.5, y=0.13, size=110, bg=R)
-    add(type="card", t0=T.w(14, 6), t1=T.l1(14) + 0.6, text="في غير ظرفها", anchor="env", dy=-60, size=100, bg=Y_)
+    add(type="card", t0=T.w(14, 8), t1=T.l1(14) + 0.6, text="في غير ظرفها", anchor="env", dy=-60, size=100, bg=Y_)
     return O
 
 
@@ -213,7 +213,7 @@ def sfx(T):
     return [("pop", 0.2), ("pop", T.w(1, 1)), ("pour", T.l0(2), -10), ("leak", T.w(3, 2), -8), ("sting", T.l0(4)),
             ("whoosh", T.l0(5), -8), ("pop", T.w(6, 1)), ("tick", T.w(7, 4), -6), ("pop", T.w(8, 2)),
             ("clang", T.w(9, 3), -10), ("ding", T.w(10, 1)), ("air", T.w(11, 5), -10), ("ding", T.w(12, 4)),
-            ("buzz", T.w(13, 7), -10), ("pop", T.w(14, 6))]
+            ("buzz", T.w(13, 7), -10), ("pop", T.w(14, 8))]
 
 
 def music_cues(T):

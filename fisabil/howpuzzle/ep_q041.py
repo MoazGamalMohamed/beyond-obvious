@@ -130,7 +130,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.clk["bob"].rotation_euler = (0, 0.3 * math.sin(2 * math.pi * t / 2.0), 0)
         K.cam_orbit((0, 0, 3.6), 16.0, -14 + 10 * u, 6, 28)
-    add(T.w(15, 4), bt, at, "teaser", WARM)
+    add(T.w(15, 5), bt, at, "teaser", WARM)
     return L
 
 
@@ -174,8 +174,8 @@ def overlays(T):
     add(type="card", t0=T.l0(12), t1=T.l1(12) + 0.1, text="بعد يوم", x=0.5, y=0.12, size=110, bg=W_)
     add(type="card", t0=T.l0(13), t1=T.l1(13) + 0.1, text="تكتب رقم الزجاجة", x=0.5, y=0.12, size=100, bg=G_)
     add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.1, text="أكثر من ألف رقم", x=0.5, y=0.12, size=100, bg=Y_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: البندول", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="البندول", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -184,7 +184,7 @@ def sfx(T):
            ("sting", T.l0(6)), ("stamp", T.w(7, 3)), ("ding", T.w(8, 2)), ("pop", T.w(9, 2)), ("pop", T.w(10, 1))]
     out += [("bubble", T.w(11, 4) + 0.1 * k, -12) for k in (7, 9)]
     out += [("groan", T.w(12, 2), -8), ("ding", T.l0(13)), ("ding", T.w(14, 2)), ("ding", T.l0(15)),
-            ("tick", T.w(15, 4)), ("tick", T.w(15, 4) + 1.0)]
+            ("tick", T.w(15, 5)), ("tick", T.w(15, 5) + 1.0)]
     return out
 
 

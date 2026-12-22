@@ -212,7 +212,7 @@ def shots(T):
         from ep_h026 import set_wings
         set_wings(S, 0.4 + 0.6 * K.ease(u))
         K.cam_orbit((0, 0, 3.0), 17.0, -20 + 10 * u, 18, 28)
-    add(T.w(15, 3), bt, at, "teaser", {"bg": "grad:05030f:1a1040", "clouds": False, "vignette": 0.4})
+    add(T.w(15, 5), bt, at, "teaser", {"bg": "grad:05030f:1a1040", "clouds": False, "vignette": 0.4})
     return L
 
 
@@ -237,8 +237,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="أقل من مليون", x=0.5, y=0.13, size=90, bg=W_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="ملايين الناس", x=0.5, y=0.13, size=110, bg=B)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.1, text="يتساوى بعض الناس!", anchor="heads", dy=-50, size=110, bg=G_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 3), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(15, 3), t1=T.l1(15) + 0.6, text="غدا: منظار الفضاء", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="منظار الفضاء", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -246,7 +246,7 @@ def sfx(T):
     return [("pop", 0.1), ("whoosh", T.l0(1), -8), ("pop", T.w(2, 4)), ("stamp", T.l0(3)), ("pop", T.w(4, 3)),
             ("ding", T.w(5, 2)), ("pop", T.l0(6)), ("pop", T.l0(7)), ("ding", T.l0(8)), ("ding", T.w(9, 3)),
             ("whoosh", T.l0(10), -8), ("pop", T.w(11, 4)), ("pop", T.w(12, 4)), ("whoosh", T.l0(13), -8),
-            ("ding", T.w(14, 4)), ("ding", T.l0(15)), ("whoosh", T.w(15, 3), -6)]
+            ("ding", T.w(14, 4)), ("ding", T.l0(15)), ("whoosh", T.w(15, 5), -6)]
 
 
 def music_cues(T):

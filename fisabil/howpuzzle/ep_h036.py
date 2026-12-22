@@ -251,10 +251,10 @@ def shots(T):
         S.anchors.update(globe=(0, 0, 4.6))
 
     def at_(S, u, lt, t):
-        s = 1.0 + 0.05 * K.ease(K.seg(t, T.w(14, 4) + 0.5, T.w(14, 4) + 1.5))
+        s = 1.0 + 0.05 * K.ease(K.seg(t, T.w(14, 5) + 0.5, T.w(14, 5) + 1.5))
         S.rope.scale = (s, s, 1)
         K.cam_orbit((0, 0, 0), 23.0, -10 + 10 * u, 20, 28)
-    add(T.w(14, 4), bt, at_, "teaser", SPACE)
+    add(T.w(14, 5), bt, at_, "teaser", SPACE)
     return L
 
 
@@ -279,8 +279,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="هزوه", anchor="probe", dy=-60, size=110, bg=Y_)
     add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.1, text="تماسك الرمل", x=0.5, y=0.13, size=105, bg=G_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="البيوت والفنادق", x=0.5, y=0.13, size=110, bg=W_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="غدا: الحبل حول الأرض", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 5), t1=T.l1(14) + 0.6, text="الحبل حول الأرض", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -289,7 +289,7 @@ def sfx(T):
             ("rumble", T.w(3, 1), -10), ("whoosh", T.w(4, 2), -6), ("pop", T.w(5, 3)), ("ding", T.w(6, 2)),
             ("pop", T.w(7, 1)), ("pop", T.w(8, 1)), ("rumble", T.l0(9), -8), ("splash", T.l0(10), -8),
             ("pop", T.w(11, 3)), ("rumble", T.l0(12), -8), ("ding", T.w(12, 4)), ("ding", T.w(13, 3)),
-            ("ding", T.l0(14)), ("whoosh", T.w(14, 4), -6)]
+            ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

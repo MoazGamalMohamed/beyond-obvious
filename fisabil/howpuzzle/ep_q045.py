@@ -127,7 +127,7 @@ def shots(T):
 
     def at(S, u, lt, t):
         K.cam_orbit((0, 0, 2.6), 46.0 - 3 * u, -40 + 12 * u, 18, 28)
-    add(T.w(13, 4), bt, at, "teaser", SKY)
+    add(T.w(13, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -154,8 +154,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="جبال الثلج الطافية", anchor="bergs", dy=-120, size=95, bg=W_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="جليد اليابسة", anchor="cap", dy=-120, size=95, bg=W_)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="فيرفعه", anchor="gauge", dy=330, size=95, bg=R_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: الكولوسيوم", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="الكولوسيوم", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -163,7 +163,7 @@ def sfx(T):
     return [("pop", 0.1), ("ding", T.w(1, 3)), ("pop", T.w(2, 4)), ("sting", T.l0(3)), ("leak", T.w(4, 3), -10),
             ("pop", T.w(5, 2)), ("ding", T.w(6, 2)), ("pop", T.w(7, 3)), ("fizz", T.w(8, 1), -12),
             ("bubble", T.l0(9), -10), ("ding", T.l0(10)), ("splash", T.w(11, 1), -10), ("pour", T.w(12, 3), -8),
-            ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
+            ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):

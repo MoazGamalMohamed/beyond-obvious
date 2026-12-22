@@ -191,7 +191,7 @@ def shots(T):
 
     def a7(S, u, lt, t):
         K.cam_look((-4.0, -9.0, 3.4), (1.8, 4.0, 2.4), 28)
-    add(T.w(14, 3), b7, a7, "teaser", STREET)
+    add(T.w(14, 5), b7, a7, "teaser", STREET)
     return L
 
 
@@ -219,8 +219,8 @@ def overlays(T):
     add(type="emoji", t0=T.w(11, 2), t1=T.l1(11) + 0.1, code="2705", x=0.5, y=0.22, size=120)
     add(type="card", t0=T.w(12, 3), t1=T.l1(12) + 0.1, text="اقتربت أكثر", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.1, text="بوفون", anchor="buffon", dy=-40, size=115, bg=W_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="كيف تعرف الإشارة؟", x=0.5, y=0.14, size=100, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(14, 6), t1=T.l1(14) + 0.6, text="كيف تعرف الإشارة؟", x=0.5, y=0.14, size=100, bg=W_)
     return O
 
 
@@ -228,7 +228,7 @@ def sfx(T):
     return [("tick", 0.2, -6), ("pop", T.w(1, 3)), ("coins", T.l0(2), -10), ("tick", T.l0(3)), ("sting", T.l0(4)),
             ("ding", T.w(5, 1)), ("whoosh", T.l0(6), -10), ("riser", T.l0(7), -10), ("ding", T.w(7, 4)),
             ("pop", T.l0(9)), ("pop", T.w(9, 3)), ("pop", T.l0(10)), ("ding", T.l0(11)), ("coins", T.l0(12), -10),
-            ("stamp", T.w(13, 4)), ("ding", T.l0(14)), ("whoosh", T.w(14, 3), -6)]
+            ("stamp", T.w(13, 4)), ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

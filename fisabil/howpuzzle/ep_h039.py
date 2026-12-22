@@ -241,7 +241,7 @@ def shots(T):
 
     def at_(S, u, lt, t):
         K.cam_orbit((0, 0, -1.6), 16.5 - 1.0 * u, -16 + 10 * u, 8, 28)
-    add(T.w(13, 4), bt, at_, "teaser", WARM)
+    add(T.w(13, 5), bt, at_, "teaser", WARM)
     return L
 
 
@@ -268,8 +268,8 @@ def overlays(T):
     add(type="card", t0=T.w(11, 3), t1=T.w(11, 5), text="ثقل الحديد", anchor="weight", dy=-70, size=100, bg=W_)
     add(type="card", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="فلا يرتخي الحبل", x=0.5, y=0.13, size=100, bg=G_)
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="الأبراج", x=0.5, y=0.13, size=120, bg=W_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="غدا: خزائن المدرسة", x=0.5, y=0.14, size=90,
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="خزائن المدرسة", x=0.5, y=0.14, size=90,
         bg=W_)
     return O
 
@@ -279,7 +279,7 @@ def sfx(T):
             ("pop", T.w(3, 5)), ("rumble", T.w(4, 2), -10), ("whoosh", T.w(5, 0), -8), ("whoosh", T.w(5, 3), -8),
             ("clang", T.w(6, 3), -8), ("clang", T.w(7, 2), -8), ("ding", T.w(8, 1)), ("tick", T.w(9, 1), -8),
             ("clang", T.w(10, 1), -8), ("whoosh", T.w(10, 5), -6), ("thud", T.w(11, 4)), ("pop", T.w(11, 5)),
-            ("pop", T.w(12, 0)), ("ding", T.l0(13)), ("whoosh", T.w(13, 4), -6)]
+            ("pop", T.w(12, 0)), ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):

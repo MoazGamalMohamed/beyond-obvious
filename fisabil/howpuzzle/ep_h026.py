@@ -250,7 +250,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.sh.location.z = 0.12 * math.sin(1.6 * t)
         K.cam_orbit((0.5, 0, 2.5), 32.0, -28 + 10 * u, 18, 28)
-    add(T.w(16, 4), bt, at, "teaser", SEA)
+    add(T.w(16, 5), bt, at, "teaser", SEA)
     return L
 
 
@@ -277,8 +277,8 @@ def overlays(T):
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="أكثر من 80 درجة", x=0.5, y=0.14, size=105, bg=R)
     add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.1, text="تحت الصفر بأكثر من 200", x=0.5, y=0.14, size=100, bg=B)
     add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.1, text="أقدم المجرات", x=0.5, y=0.13, size=105, bg=W_)
-    add(type="card", t0=T.l0(16), t1=T.w(16, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(16, 4), t1=T.l1(16) + 0.6, text="غدا: السلم على السفينة", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(16), t1=T.w(16, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(16, 5), t1=T.l1(16) + 0.6, text="السلم على السفينة", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -287,7 +287,7 @@ def sfx(T):
             ("groan", T.w(3, 3), -10), ("pop", T.w(4, 3)), ("ding", T.w(5, 1)), ("clang", T.w(6, 2), -8),
             ("riser", T.l0(7), -10), ("ding", T.l1(7) - 0.2), ("rumble", T.w(8, 2), -12), ("groan", T.w(10, 3), -10),
             ("whoosh", T.w(11, 2), -6), ("pop", T.w(12, 1)), ("ding", T.w(13, 3)), ("ding", T.w(14, 4)),
-            ("riser", T.l0(15), -10), ("ding", T.l0(16)), ("whoosh", T.w(16, 4), -6)]
+            ("riser", T.l0(15), -10), ("ding", T.l0(16)), ("whoosh", T.w(16, 5), -6)]
 
 
 def music_cues(T):

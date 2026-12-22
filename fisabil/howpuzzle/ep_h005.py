@@ -380,7 +380,7 @@ def overlays(T):
     add(type="card", t0=T.w(12, 7), t1=T.l1(12) + 0.1, text="أقصر", x=0.5, y=0.33, size=110, bg=G)
     add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
     add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="لغز الغد", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="اللغز القادم", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 

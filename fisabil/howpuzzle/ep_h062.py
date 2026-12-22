@@ -415,9 +415,9 @@ def shots(T):
     def at(S, u, lt, t):
         for k, o in enumerate(S.reg):
             # only the first regions get a colour: the number of colours needed is tomorrow's answer
-            S.paint(o, S.reg_cols[k] if k < 3 and t >= T.w(13, 3) + 0.25 * k else "white")
+            S.paint(o, S.reg_cols[k] if k < 3 and t >= T.w(13, 5) + 0.25 * k else "white")
         K.cam_orbit((0, 0, 0), 20.0 - 2.0 * u, 0, 62, 30)
-    add(T.w(13, 3), bt, at, "teaser", BOARD)
+    add(T.w(13, 5), bt, at, "teaser", BOARD)
     return L
 
 
@@ -442,8 +442,8 @@ def overlays(T):
     add(type="card", t0=T.w(10, 3), t1=T.l1(10) + 0.1, text="تعلقت", x=0.5, y=0.12, size=115, bg=G_)
     add(type="card", t0=T.w(11, 4), t1=T.l1(11) + 0.1, text="بالتتابع", x=0.5, y=0.12, size=115, bg=Y_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="رواد الفضاء", x=0.5, y=0.12, size=110, bg=W_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 3), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="كم لونا", x=0.5, y=0.14, size=115, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="كم لونا", x=0.5, y=0.14, size=115, bg=W_)
     return O
 
 
@@ -451,7 +451,7 @@ def sfx(T):
     out = [("pop", T.w(0, 2)), ("thud", T.w(0, 6), -6), ("pop", T.l0(1)), ("whoosh", T.l0(2), -10),
            ("boing", T.w(3, 3), -8), ("ding", T.w(4, 2), -6), ("pop", T.w(5, 3)), ("pop", T.w(6, 1)),
            ("pop", T.w(7, 1)), ("pop", T.w(8, 3)), ("pop", T.w(9, 3)), ("thud", T.w(10, 3) - 0.1, -8),
-           ("riser", T.l0(12) - 0.3, -12), ("ding", T.l0(13)), ("pop", T.w(13, 3))]
+           ("riser", T.l0(12) - 0.3, -12), ("ding", T.l0(13)), ("pop", T.w(13, 5))]
     if True:
         p0, p1 = T.w(11, 1), T.w(11, 5)
         for k, x in enumerate(XS):

@@ -275,7 +275,7 @@ def shots(T):
         for k, c in enumerate(S.c):
             c.rotation_euler.z = 0.3 * math.sin(t * 2 + k)
         K.cam_orbit((0, 0, 0.9), 10.5, -15 + 20 * u, 18, 30)
-    add(T.w(14, 3), b9, a9, "teaser", DESK)
+    add(T.w(14, 5), b9, a9, "teaser", DESK)
     return L
 
 
@@ -306,8 +306,8 @@ def overlays(T):
         bg=Y_)
     add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.1, text="سليما", x=0.5, y=0.13, size=125, bg=G_)
     add(type="emoji", t0=T.w(13, 2), t1=T.l1(13) + 0.1, code="2705", x=0.5, y=0.22, size=120)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 3), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(14, 4), t1=T.l1(14) + 0.6, text="مكعبان", x=0.5, y=0.14, size=115, bg=W_)
+    add(type="card", t0=T.l0(14), t1=T.w(14, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(14, 6), t1=T.l1(14) + 0.6, text="مكعبان", x=0.5, y=0.14, size=115, bg=W_)
     return O
 
 
@@ -316,7 +316,7 @@ def sfx(T):
             ("rumble", T.w(2, 3), -8), ("clang", T.w(3, 1), -6), ("groan", T.w(3, 3), -10), ("sting", T.l0(4)),
             ("dig", T.l0(5), -6), ("pop", T.w(5, 6)), ("tick", T.l0(6)), ("pump", T.l0(7), -8),
             ("pump", T.w(8, 2), -8), ("boing", T.w(9, 3), -8), ("whoosh", T.l0(10), -8), ("pop", T.w(10, 2)),
-            ("tick", T.l0(12)), ("ding", T.w(13, 2)), ("ding", T.l0(14)), ("whoosh", T.w(14, 3), -6)]
+            ("tick", T.l0(12)), ("ding", T.w(13, 2)), ("ding", T.l0(14)), ("whoosh", T.w(14, 5), -6)]
 
 
 def music_cues(T):

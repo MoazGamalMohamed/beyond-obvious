@@ -133,7 +133,7 @@ def shots(T):
     def a12(S, u, lt, t):
         K.cam_path(u, P((0, 0, 22.0), 34, -18, 4, 28), P((0, 0, 25.0), 22, -10, 4, 28))
         S.ball.location = (0.25 * math.sin(t * 2.2), -1.9, 27.0)
-    add(T.w(12, 4), b12, a12, "teaser", DAY)
+    add(T.w(12, 5), b12, a12, "teaser", DAY)
     return L
 
 
@@ -161,9 +161,9 @@ def overlays(T):
     add(type="emoji", t0=T.w(10, 3), t1=T.l1(10) + 0.1, code="1f9ee", x=0.64, y=0.13, size=140)
     add(type="emoji", t0=T.w(11, 0), t1=T.l1(11) + 0.1, code="1f422", x=0.36, y=0.13, size=140)
     add(type="emoji", t0=T.w(11, 1), t1=T.l1(11) + 0.1, code="1f4d6", x=0.64, y=0.13, size=140)
-    add(type="card", t0=T.l0(12), t1=T.w(12, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(12) + 0.1, t1=T.w(12, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(12, 4), t1=T.l1(12) + 0.6, text="غدا: الكرة العملاقة", x=0.5, y=0.14, size=95, bg=W_)
+    add(type="card", t0=T.l0(12), t1=T.w(12, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(12) + 0.1, t1=T.w(12, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(12, 5), t1=T.l1(12) + 0.6, text="الكرة العملاقة", x=0.5, y=0.14, size=95, bg=W_)
     return O
 
 
@@ -173,7 +173,7 @@ def sfx(T):
         ("boing", T.w(3, 0)), ("sting", T.l0(4)), ("stamp", T.l0(5)), ("tick", T.w(5, 2)), ("groan", T.w(5, 6), -6),
         ("whoosh", T.w(6, 1), -6), ("ding", T.w(7, 3)), ("ding", T.w(8, 2)), ("boing", T.w(9, 2)),
         ("tick", T.w(10, 3)), ("tick", T.w(10, 3) + 0.2), ("pop", T.w(11, 0)), ("ding", T.l0(12)),
-        ("whoosh", T.w(12, 5), -6)]
+        ("whoosh", T.w(12, 6), -6)]
 
 
 def music_cues(T):

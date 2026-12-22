@@ -281,10 +281,10 @@ def shots(T):
 
     def at(S, u, lt, t):
         for k, c in enumerate(S.cols):
-            f = K.back_out(K.seg(t, T.w(13, 4) + 0.06 * k, T.w(13, 4) + 0.06 * k + 0.35))
+            f = K.back_out(K.seg(t, T.w(13, 5) + 0.06 * k, T.w(13, 5) + 0.06 * k + 0.35))
             c.scale = (1, 1, max(0.02, f))
         K.cam_orbit((0, 0, 4.6), 26.0, -18 + 10 * u, 10, 28)
-    add(T.w(13, 4), bt, at, "teaser", SOFT)
+    add(T.w(13, 5), bt, at, "teaser", SOFT)
     return L
 
 
@@ -305,8 +305,8 @@ def overlays(T):
     add(type="card", t0=T.w(9, 4), t1=T.l1(9) + 0.1, text="باب الأرضية", anchor="door", dy=-60, size=95, bg=W_)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="ألواح خشب", anchor="planks", dy=-60, size=95, bg=Y_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="أرينا معناها الرمل", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="مجموع الأعداد حتى المئة", x=0.5, y=0.14,
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="مجموع الأعداد حتى المئة", x=0.5, y=0.14,
         size=84, bg=W_)
     return O
 
@@ -316,7 +316,7 @@ def sfx(T):
             ("rumble", T.l0(2), -12), ("pop", T.w(3, 4)), ("clang", T.w(4, 1), -8), ("pop", T.l0(5)),
             ("groan", T.w(6, 3), -10), ("thud", T.w(7, 1), -6), ("thud", T.w(8, 1), -6), ("clang", T.w(9, 4), -6),
             ("boom", T.l0(10), -4), ("pop", T.w(11, 2)), ("ding", T.w(12, 1)),
-            ("ding", T.l0(13)), ("pop", T.w(13, 4), -6)]
+            ("ding", T.l0(13)), ("pop", T.w(13, 5), -6)]
 
 
 def music_cues(T):

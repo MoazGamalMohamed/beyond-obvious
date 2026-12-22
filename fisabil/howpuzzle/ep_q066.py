@@ -274,11 +274,11 @@ def shots(T):
 
     def a13(S, u, lt, t):
         for k, (o, end) in enumerate(S.p):
-            f = K.ease(K.seg(t, T.w(13, 5) + 0.2 * k, T.w(13, 5) + 0.2 * k + 1.0))
+            f = K.ease(K.seg(t, T.w(13, 7) + 0.2 * k, T.w(13, 7) + 0.2 * k + 1.0))
             o.location = K.mix((4.0, 12.0, 8.0), end, f)
             o.rotation_euler = (0, 0, -1.2 + 0.4 * k + (1.2 - 0.4 * k) * f)
         K.cam_look((-20.0, -20.0, 10.0), (1.0, 3.0, 4.0), 26)
-    add(T.w(13, 3), b13, a13, "teaser", HARBOUR)
+    add(T.w(13, 5), b13, a13, "teaser", HARBOUR)
     return L
 
 
@@ -308,8 +308,8 @@ def overlays(T):
     add(type="emoji", t0=T.w(10, 5), t1=T.l1(10) + 0.1, code="2705", x=0.5, y=0.14, size=130)
     add(type="card", t0=T.w(11, 2), t1=T.l1(11) + 0.1, text="الكأس الثانية فقط", x=0.5, y=0.13, size=100, bg=Y_)
     add(type="card", t0=T.w(12, 2), t1=T.l1(12) + 0.1, text="خارج ما تخيلت", x=0.5, y=0.13, size=110, bg=G_)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 3), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="سقوف دار الأوبرا", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(13, 7), t1=T.l1(13) + 0.6, text="سقوف دار الأوبرا", x=0.5, y=0.14, size=105, bg=W_)
     return O
 
 
@@ -320,7 +320,7 @@ def sfx(T):
           ("whoosh", T.w(8, 0), -8), ("pour", T.w(8, 3)), ("splash", T.l1(8) - 0.3, -8), ("thud", T.l1(9) - 0.2, -10)]
     s += [("pop", T.w(10, 2 + i), -4) for i in range(4)]
     s += [("ding", T.w(10, 5) + 0.6), ("pop", T.w(11, 2)), ("ding", T.w(12, 2)), ("ding", T.l0(13)),
-          ("whoosh", T.w(13, 5), -6)]
+          ("whoosh", T.w(13, 7), -6)]
     return s
 
 

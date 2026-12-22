@@ -269,7 +269,7 @@ def shots(T):
 
     def a9(S, u, lt, t):
         K.cam_look((0.4 - 0.8 * u, -12.0, 3.4), (0, 0, 0.6), 28)
-    add(T.w(13, 3), b9, a9, "teaser", TABLE)
+    add(T.w(13, 5), b9, a9, "teaser", TABLE)
     return L
 
 
@@ -294,8 +294,8 @@ def overlays(T):
         bg=W_)
     add(type="card", t0=T.w(11, 1), t1=T.l1(11) + 0.1, text="الدراجة", x=0.5, y=0.13, size=115, bg=Y_)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="معدنها قليل", x=0.5, y=0.22, size=105, bg=R)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 3), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="لغز الكؤوس", x=0.5, y=0.14, size=115, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="لغز الكؤوس", x=0.5, y=0.14, size=115, bg=W_)
     return O
 
 
@@ -304,7 +304,7 @@ def sfx(T):
             ("whoosh", T.w(2, 1), -8), ("pop", T.w(3, 3)), ("fizz", T.l0(4), -8), ("riser", T.l0(5), -10),
             ("thud", T.w(6, 3), -10), ("pop", T.w(6, 4)), ("pop", T.w(7, 3)), ("tick", T.l0(8)), ("ding", T.l0(9)),
             ("whoosh", T.w(9, 5), -6), ("pop", T.w(10, 4)), ("groan", T.w(11, 5), -10), ("buzz", T.l0(12), -8),
-            ("ding", T.l0(13)), ("whoosh", T.w(13, 3), -6)]
+            ("ding", T.l0(13)), ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):

@@ -145,7 +145,7 @@ def shots(T):
         K.cam_path(u, P((0, 0, 1.0), 14, -20, 18, 28), P((0, 0, 1.0), 12, -6, 16, 28))
         for k, f in enumerate(S.fish):
             f.location = (-4 + 2.5 * k + 1.2 * t % 3, 0.5 * math.sin(t + k), 3 + 0.8 * (k % 2))
-    add(T.w(15, 4), bs, as_, "teaser", SEA)
+    add(T.w(15, 5), bs, as_, "teaser", SEA)
     return L
 
 
@@ -177,10 +177,10 @@ def overlays(T):
     add(type="emoji", t0=T.w(12, 3), t1=T.l1(12) + 0.1, code="2705", x=0.8, y=0.4, size=120)
     add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.1, text="لا انزلاق", anchor="top", dy=-60, size=100, bg=W_)
     add(type="emoji", t0=T.w(14, 0), t1=T.l1(14) + 0.1, code="1f440", x=0.5, y=0.24, size=130)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
-    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(15, 4), t1=T.l1(15) + 0.6, text="غدا: الإنترنت", x=0.5, y=0.14, size=110, bg=W_)
-    add(type="emoji", t0=T.w(15, 6), t1=T.l1(15) + 0.6, code="1f310", anchor="cable", dy=-120, size=120)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 5), text="تابعنا", x=0.42, y=0.14, size=110, bg=Y_)
+    add(type="emoji", t0=T.l0(15) + 0.1, t1=T.w(15, 5), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(15, 5), t1=T.l1(15) + 0.6, text="الإنترنت", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="emoji", t0=T.w(15, 7), t1=T.l1(15) + 0.6, code="1f310", anchor="cable", dy=-120, size=120)
     return O
 
 
@@ -191,7 +191,7 @@ def sfx(T):
     t9a, t9b = T.l0(9), T.l1(9)
     out += [("tick", t9a + (t9b - t9a) * k / 14.0, -8) for k in range(0, 14, 2)]
     out += [("ding", T.w(9, 6)), ("riser", T.w(10, 5), -8), ("ding", T.w(11, 2)), ("ding", T.w(12, 2)),
-            ("pop", T.w(13, 4)), ("ding", T.l0(15)), ("splash", T.w(15, 4), -8)]
+            ("pop", T.w(13, 4)), ("ding", T.l0(15)), ("splash", T.w(15, 5), -8)]
     return out
 
 

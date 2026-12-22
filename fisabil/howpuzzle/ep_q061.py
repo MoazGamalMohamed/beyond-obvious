@@ -219,7 +219,7 @@ def shots(T):
     def at(S, u, lt, t):
         S.dog.walk(t)
         K.cam_orbit((1.0, 0, 1.4), 13.0 - 1.0 * u, -20 + 10 * u, 8, 30)
-    add(T.w(15, 3), bt, at, "teaser", SKY)
+    add(T.w(15, 5), bt, at, "teaser", SKY)
     return L
 
 
@@ -250,8 +250,8 @@ def overlays(T):
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="الفرق", x=0.5, y=0.21, size=110, bg=G_)
     add(type="card", t0=T.w(13, 6), t1=T.l1(13) + 0.1, text="حتى الأربعين", x=0.5, y=0.12, size=110, bg=G_)
     add(type="card", t0=T.w(14, 3), t1=T.l1(14) + 0.1, text="مئات السنين", x=0.5, y=0.12, size=110, bg=W_)
-    add(type="card", t0=T.l0(15), t1=T.w(15, 6), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(15, 6), t1=T.l1(15) + 0.6, text="شريط الإغلاق", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(15), t1=T.w(15, 8), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(15, 8), t1=T.l1(15) + 0.6, text="شريط الإغلاق", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -260,7 +260,7 @@ def sfx(T):
             ("sting", T.l0(4)), ("pop", T.w(5, 3)), ("pop", T.w(5, 4)), ("pop", T.w(5, 5)), ("groan", T.w(6, 1), -10),
             ("whoosh", T.w(7, 3), -8), ("ding", T.w(8, 2)), ("pop", T.w(9, 0)), ("pop", T.w(9, 1)), ("pop", T.w(9, 2)),
             ("pop", T.w(9, 3)), ("pop", T.w(10, 2)), ("clang", T.w(11, 4), -8), ("clang", T.w(11, 7), -8),
-            ("ding", T.w(12, 0)), ("ding", T.w(13, 6)), ("pop", T.w(14, 3)), ("ding", T.l0(15)), ("pop", T.w(15, 6))]
+            ("ding", T.w(12, 0)), ("ding", T.w(13, 6)), ("pop", T.w(14, 3)), ("ding", T.l0(15)), ("pop", T.w(15, 8))]
 
 
 def music_cues(T):

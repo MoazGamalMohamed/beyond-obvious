@@ -222,7 +222,7 @@ def shots(T):
         for k, w in enumerate(S.worm):
             w.location.z = 0.95 + 0.12 * max(0.0, math.sin(t * 7 - k))
         K.cam_look((-5.5 + 1.5 * u, -9.0, 2.6), (-3.8, 0, 0.8), 24)
-    add(T.w(13, 3), b8, a8, "teaser", GRASS)
+    add(T.w(13, 5), b8, a8, "teaser", GRASS)
     return L
 
 
@@ -244,8 +244,8 @@ def overlays(T):
     add(type="card", t0=T.w(9, 1), t1=T.l1(9) + 0.1, text="في الليل أرخص", x=0.5, y=0.13, size=105, bg=G_)
     add(type="card", t0=T.w(10, 4), t1=T.l1(11) + 0.1, text="الصنابير", x=0.5, y=0.13, size=115, bg=B)
     add(type="card", t0=T.w(12, 1), t1=T.l1(12) + 0.1, text="انقطعت الكهرباء", x=0.5, y=0.13, size=100, bg=R)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 3), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.6, text="هل تصل الدودة؟", x=0.5, y=0.14, size=110, bg=W_)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 5), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
+    add(type="card", t0=T.w(13, 5), t1=T.l1(13) + 0.6, text="هل تصل الدودة؟", x=0.5, y=0.14, size=110, bg=W_)
     return O
 
 
@@ -254,7 +254,7 @@ def sfx(T):
             ("pour", T.l0(4), -8), ("riser", T.l0(5), -10), ("ding", T.w(5, 3)), ("splash", T.w(6, 5), -10),
             ("sting", T.l0(7)), ("pump", T.l0(8), -6), ("pump", T.l0(9), -8), ("pop", T.w(9, 3)),
             ("pour", T.w(10, 4), -6), ("thud", T.w(12, 1), -6), ("leak", T.w(12, 4), -8), ("ding", T.l0(13)),
-            ("whoosh", T.w(13, 3), -6)]
+            ("whoosh", T.w(13, 5), -6)]
 
 
 def music_cues(T):
