@@ -13,6 +13,8 @@ env:
   BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz
   SNOW_URL: https://studio.blender.org/download-source/files/ca/cab3fc59bce48d1b8090109016ac16f0/cab3fc59bce48d1b8090109016ac16f0.zip
   SNOW_SHA: c2d535baa485134bb5a3f6fe9e281645b60f7f5f7a41a1300de5296ae5cd1ca8
+  RIFE_URL: https://huggingface.co/yuvraj108c/rife-onnx/resolve/main/rife49_ensemble_True_scale_1_sim.onnx
+  RIFE_SHA: 76e4cef9ab42fa7dd4e8f6e4aba47462051e3faa969e4bca6479784fbab0ac6f
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -71,6 +73,16 @@ jobs:
           export SNOW_BLEND=$HOME/snow/snow_v03.blend
           set -o pipefail
           /opt/blender/blender -b --disable-autoexec -noaudio --python-exit-code 1 -P render.py -- ${{ matrix.s.scene }} jobs/${{ matrix.s.code }}/timeline.json $RUNNER_TEMP/out --frames ${{ matrix.s.a }}:${{ matrix.s.b }} --res ${{ matrix.s.res }} --spp ${{ matrix.s.spp }} --step ${{ matrix.s.step || 1 }} | grep -E '^\[r\]|Error|File|Traceback'
+      - name: in-between frames        # ~4 s each here instead of hours on one machine later
+        if: ${{ (matrix.s.step || 1) != 1 }}
+        continue-on-error: true         # drawn frames are uploaded anyway; tween.py can be run again after download
+        timeout-minutes: 15
+        working-directory: fisabil/film3d
+        run: |
+          python3 -m pip install -q --break-system-packages onnxruntime numpy pillow
+          curl -sSfL --retry 5 --retry-delay 20 --retry-all-errors "$RIFE_URL" -o /tmp/rife49.onnx
+          echo "$RIFE_SHA  /tmp/rife49.onnx" | sha256sum -c
+          python3 tween.py "$RUNNER_TEMP/out" /tmp/rife49.onnx
       - uses: actions/upload-artifact@v4
         if: always()
         with:
