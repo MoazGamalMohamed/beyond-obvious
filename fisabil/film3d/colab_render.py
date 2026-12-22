@@ -45,14 +45,16 @@ def main():
     dst = os.path.join(out, code)
     os.makedirs(dst, exist_ok=True)
     env = dict(os.environ, SNOW_BLEND=snow + "/snow_v03.blend", FS_DEVICE="GPU", **({"FS_ENGINE": "EEVEE"} if engine == "EEVEE" else {}))
-    todo = [i for i in range(a, b) if not whole(f"{dst}/c_{i:05d}.png")]
-    while todo:                                     # up to 40 neighbouring frames at a time, only those still missing
+    while True:                                     # up to 40 neighbouring frames at a time, only those still missing
+        todo = [i for i in range(a, b) if not whole(f"{dst}/c_{i:05d}.png")]
+        if not todo:
+            break
         f = g = todo.pop(0)
         g += 1
         while todo and todo[0] == g and g - f < 40:
             g = todo.pop(0) + 1
         sh("/opt/blender/blender", "-b", "--disable-autoexec", "-noaudio", "--python-exit-code", "1", "-P", HERE + "/render.py", "--", HERE + "/" + scene,
-           f"{HERE}/jobs/{code}/timeline.json", dst, "--frames", f"{f}:{g}", "--res", "1920x1080", "--spp", "32", env=env, cwd=HERE)
+           f"{HERE}/jobs/{code}/timeline.json", dst, "--frames", f"{f}:{g}", "--res", "1920x1080", "--spp", "24", env=env, cwd=HERE)
         print("done", f, g, flush=True)
 
 
