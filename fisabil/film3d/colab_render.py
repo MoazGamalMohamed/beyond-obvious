@@ -9,7 +9,6 @@ import hashlib
 import os
 import subprocess
 import sys
-import urllib.request
 
 BLENDER = "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"
 SNOW = "https://studio.blender.org/download-source/files/ca/cab3fc59bce48d1b8090109016ac16f0/cab3fc59bce48d1b8090109016ac16f0.zip"
@@ -26,12 +25,12 @@ def main():
     engine = sys.argv[6] if len(sys.argv) > 6 else "CYCLES"
     if not os.path.exists("/opt/blender/blender"):
         os.makedirs("/opt/blender", exist_ok=True)
-        urllib.request.urlretrieve(BLENDER, "/tmp/blender.tar.xz")
+        sh("curl", "-sSfL", "--retry", "5", BLENDER, "-o", "/tmp/blender.tar.xz")
         sh("tar", "-xJf", "/tmp/blender.tar.xz", "-C", "/opt/blender", "--strip-components=1")
         sh("apt-get", "install", "-y", "-qq", "libegl1", "libxi6", "libxkbcommon0", "libsm6", "libxrender1", "libxxf86vm1", "libxfixes3", stdout=subprocess.DEVNULL)
     snow = os.path.expanduser("~/snow")
     if not os.path.exists(snow + "/snow_v03.blend"):
-        urllib.request.urlretrieve(SNOW, "/tmp/snow.zip")
+        sh("curl", "-sSfL", "--retry", "5", SNOW, "-o", "/tmp/snow.zip")
         assert hashlib.sha256(open("/tmp/snow.zip", "rb").read()).hexdigest() == SNOW_SHA, "presenter file changed"
         os.makedirs(snow, exist_ok=True)
         sh("unzip", "-qo", "/tmp/snow.zip", "-d", snow)
