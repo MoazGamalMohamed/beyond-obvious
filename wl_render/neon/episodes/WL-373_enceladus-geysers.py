@@ -20,6 +20,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.30, 0.32, 0.30, 0.30, 0.30, 0.32],
     "speed": 1.10,
+    "say": {6: "Follow for uh new what if, every day."},
     "sources": ["Enceladus mean diameter ~504 km (NASA Enceladus facts)",
                 "Plume water output ~200 kg/s (Hansen et al. 2006 Science; Hansen et al. 2020: 200-300 kg/s); bathtub ~150-200 L",
                 "Four south-polar 'tiger stripe' fractures ~130 km long; 101 geysers catalogued (Porco et al. 2014 AJ)",

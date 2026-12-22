@@ -15,6 +15,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.32, 0.32, 0.32, 0.32, 0.32],
     "speed": 1.10,
+    "say": {5: "Follow for uh new what if, every day."},
     "sources": ['NASA / Hubble: Great Red Spot ~40,000 km (about 3 Earth diameters) in the late 1800s; observed continuously since at least 1831',
                 'NASA Juno / Hubble: ~16,350 km in 2017, ~14,000 km by 2023 (Simon et al.); Earth diameter 12,742 km',
                 'Hubble: outer winds ~430 km/h (some measurements higher)', 'Juno microwave radiometer (Bolton et al. 2021 Science): GRS extends ~350-500 km below the cloud tops',

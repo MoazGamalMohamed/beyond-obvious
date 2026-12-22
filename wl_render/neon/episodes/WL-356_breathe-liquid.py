@@ -17,6 +17,7 @@ SPEC = {
               "Follow for a new what if, every day."],
     "gaps": [0.32, 0.32, 0.32, 0.32, 0.32],
     "speed": 1.17,
+    "say": {5: "Follow for uh new what if, every day."},
     "sources": ['Clark & Gollan 1966, Science 152:1755: mice breathed oxygenated fluorocarbon liquid for hours at normal pressure',
                 'Kylstra et al. 1962: mice breathing oxygenated saline under pressure',
                 'Perfluorocarbons dissolve ~40-50 mL O2 per 100 mL vs ~2-3 mL for water -> about 20x',
