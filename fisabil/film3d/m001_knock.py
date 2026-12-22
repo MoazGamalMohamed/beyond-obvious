@@ -39,7 +39,11 @@ def live(f):
             NOW[0] = t
             return a(t, lt, u)
         return anim
+    make.shot = f.__name__
     return make
+
+
+FULL = ("s_lunge", "s_mouth", "s_dinner")                 # fast action: no made-up in-between frames
 
 
 def cam(loc, tgt, lens=35, focus=None, fstop=2.8, roll=0.):

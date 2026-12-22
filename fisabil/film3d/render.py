@@ -43,6 +43,15 @@ class State:
                 o.parent = sub
 
 
+def whole(p):
+    """A finished picture (a stopped session can leave half a file)."""
+    if not os.path.exists(p) or os.path.getsize(p) < 1000:
+        return False
+    with open(p, "rb") as h:
+        h.seek(-8, 2)
+        return h.read()[:4] == b"IEND"
+
+
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]
     opt = {a[i]: a[i + 1] for i in range(3, len(a) - 1, 2)}
@@ -61,10 +70,19 @@ def main():
     sh = sc.shots(T)
     for i, s in enumerate(sh):
         s["t1"] = sh[i + 1]["t0"] if i + 1 < len(sh) else T.dur
+    full = getattr(sc, "FULL", ())                 # shots with fast action: every frame is rendered
+    step = int(opt.get("--step", 1))                # 2 = every second frame; tween.py makes the ones between
+    at = lambda f: max((k for k, s in enumerate(sh) if s["t0"] <= f / FPS + 1e-6), default=0)
+    if step > 1:
+        name = lambda k: getattr(sh[k]["f"], "shot", "")
+        fr = [f for f in fr if f % step == 0 or name(at(f)) in full or f == n - 1 or at(f) != at(f - 1) or at(f) != at(f + 1)]
+    if "--resume" in opt:
+        fr = [f for f in fr if not whole(f"{a[2]}/c_{f:05d}.png")]
+    print(f"[r] {len(fr)} frames to do", flush=True)
     cur = None
     for f in fr:
         t = f / FPS
-        i = max(k for k, s in enumerate(sh) if s["t0"] <= t + 1e-6)
+        i = at(f)
         s, t0 = sh[i], time.time()
         if i != cur:
             scn = K.new_scene(res, int(opt.get("--spp", 20)))

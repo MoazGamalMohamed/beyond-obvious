@@ -3,6 +3,7 @@
     !git clone -q --depth 1 -b claude/project-thread-t2ase5 https://github.com/MoazGamalMohamed/beyond-obvious.git bo
     !python bo/fisabil/film3d/colab_render.py M001K m001_knock.py 0 1335 /content/drive/MyDrive/fs_film_frames
 
+Renders every second frame plus all of the fast shots (scene file: FULL); tween.py makes the frames between.
 Frames (c_*.png + k_*.json) land in OUT/<code>/; frames that already exist are skipped, so a stopped session resumes."""
 import hashlib
 import os
@@ -19,18 +20,9 @@ def sh(*a, **k):
     subprocess.run(a, check=True, **k)
 
 
-def whole(p):
-    """A finished picture (a stopped session can leave half a file)."""
-    if not os.path.exists(p) or os.path.getsize(p) < 1000:
-        return False
-    with open(p, "rb") as h:
-        h.seek(-8, 2)
-        return h.read()[:4] == b"IEND"
-
-
 def main():
     code, scene, a, b, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-    engine = sys.argv[6] if len(sys.argv) > 6 else "CYCLES"
+    step = sys.argv[6] if len(sys.argv) > 6 else "2"
     if not os.path.exists("/opt/blender/blender"):
         os.makedirs("/opt/blender", exist_ok=True)
         sh("curl", "-sSfL", "--retry", "5", BLENDER, "-o", "/tmp/blender.tar.xz")
@@ -44,18 +36,14 @@ def main():
         sh("unzip", "-qo", "/tmp/snow.zip", "-d", snow)
     dst = os.path.join(out, code)
     os.makedirs(dst, exist_ok=True)
-    env = dict(os.environ, SNOW_BLEND=snow + "/snow_v03.blend", FS_DEVICE="GPU", **({"FS_ENGINE": "EEVEE"} if engine == "EEVEE" else {}))
-    while True:                                     # up to 40 neighbouring frames at a time, only those still missing
-        todo = [i for i in range(a, b) if not whole(f"{dst}/c_{i:05d}.png")]
-        if not todo:
+    env = dict(os.environ, SNOW_BLEND=snow + "/snow_v03.blend", FS_DEVICE="GPU")
+    r = 1
+    for _ in range(6):                              # finished pictures are skipped, so a crash only costs the picture in work
+        r = subprocess.run(["/opt/blender/blender", "-b", "--disable-autoexec", "-noaudio", "--python-exit-code", "1", "-P", HERE + "/render.py", "--", HERE + "/" + scene,
+                            f"{HERE}/jobs/{code}/timeline.json", dst, "--frames", f"{a}:{b}", "--res", "1920x1080", "--spp", "24", "--step", step, "--resume", "1"], env=env, cwd=HERE).returncode
+        if r == 0:
             break
-        f = g = todo.pop(0)
-        g += 1
-        while todo and todo[0] == g and g - f < 40:
-            g = todo.pop(0) + 1
-        sh("/opt/blender/blender", "-b", "--disable-autoexec", "-noaudio", "--python-exit-code", "1", "-P", HERE + "/render.py", "--", HERE + "/" + scene,
-           f"{HERE}/jobs/{code}/timeline.json", dst, "--frames", f"{f}:{g}", "--res", "1920x1080", "--spp", "24", env=env, cwd=HERE)
-        print("done", f, g, flush=True)
+    print("[r] finished", code, a, b, "code", r, flush=True)
 
 
 if __name__ == "__main__":
