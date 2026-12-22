@@ -39,6 +39,20 @@ def new_scene(res, samples):
     s = bpy.context.scene
     r = s.render
     r.engine = "CYCLES"
+    if os.environ.get("FS_DEVICE") == "GPU":              # Colab / Kaggle graphics card
+        pr = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA"):
+            try:
+                pr.compute_device_type = kind
+                pr.get_devices()
+                if any(d.type == kind for d in pr.devices):
+                    break
+            except Exception:
+                pass
+        for d in pr.devices:
+            d.use = d.type != "CPU"
+        c = s.cycles
+        c.device = "GPU"
     if os.environ.get("FS_ENGINE") == "EEVEE":            # real-time engine: many times faster, tested against Cycles per shot
         r.engine = "BLENDER_EEVEE_NEXT"
         e = s.eevee
