@@ -4,7 +4,6 @@
     !python bo/fisabil/film3d/colab_render.py M001K m001_knock.py 0 1335 /content/drive/MyDrive/fs_film_frames
 
 Frames (c_*.png + k_*.json) land in OUT/<code>/; frames that already exist are skipped, so a stopped session resumes."""
-import glob
 import hashlib
 import os
 import subprocess
@@ -18,6 +17,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def sh(*a, **k):
     subprocess.run(a, check=True, **k)
+
+
+def whole(p):
+    """A finished picture (a stopped session can leave half a file)."""
+    if not os.path.exists(p) or os.path.getsize(p) < 1000:
+        return False
+    with open(p, "rb") as h:
+        h.seek(-8, 2)
+        return h.read()[:4] == b"IEND"
 
 
 def main():
@@ -37,16 +45,15 @@ def main():
     dst = os.path.join(out, code)
     os.makedirs(dst, exist_ok=True)
     env = dict(os.environ, SNOW_BLEND=snow + "/snow_v03.blend", FS_DEVICE="GPU", **({"FS_ENGINE": "EEVEE"} if engine == "EEVEE" else {}))
-    f = a
-    while f < b:                                    # 40 frames at a time, skipping what is already there
-        g = min(b, f + 40)
-        if len(glob.glob(dst + "/c_*.png")) and all(os.path.exists(f"{dst}/c_{i:05d}.png") for i in range(f, g)):
-            f = g
-            continue
+    todo = [i for i in range(a, b) if not whole(f"{dst}/c_{i:05d}.png")]
+    while todo:                                     # up to 40 neighbouring frames at a time, only those still missing
+        f = g = todo.pop(0)
+        g += 1
+        while todo and todo[0] == g and g - f < 40:
+            g = todo.pop(0) + 1
         sh("/opt/blender/blender", "-b", "--disable-autoexec", "-noaudio", "--python-exit-code", "1", "-P", HERE + "/render.py", "--", HERE + "/" + scene,
            f"{HERE}/jobs/{code}/timeline.json", dst, "--frames", f"{f}:{g}", "--res", "1920x1080", "--spp", "32", env=env, cwd=HERE)
         print("done", f, g, flush=True)
-        f = g
 
 
 main()
