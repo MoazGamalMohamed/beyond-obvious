@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 14      # leave GitHub job slots free for the daily posting workflows
+      max-parallel: 3      # leave GitHub job slots free for the daily posting workflows
       matrix:
         s: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
