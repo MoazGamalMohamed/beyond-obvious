@@ -28,7 +28,7 @@ SOURCES = [(1, 2, "Virgil, Aeneid III"), (4, 4, "NASA")]
 def shots(T):
     w = T.w
     return [dict(t0=0, f=live(s_ride)), dict(t0=w(1) - .3, f=live(s_vase)), dict(t0=w(2) - .3, f=live(s_bury)), dict(t0=w(2, 3) - .2, f=live(s_breath)), dict(t0=w(2, 6) - .2, f=live(s_erupt)),
-            dict(t0=w(3) - .3, f=live(s_know)), dict(t0=w(4) - .3, f=live(s_scope)), dict(t0=w(5) - .3, f=live(s_think)), dict(t0=w(5, 6) - .3, f=live(s_blow)), dict(t0=w(6) - .3, f=live(s_shrug)),
+            dict(t0=w(3) - .3, f=live(s_know)), dict(t0=w(4) - .3, f=live(s_scope)), dict(t0=w(5) - .3, f=live(s_think)), dict(t0=w(5, 4) - .3, f=live(s_blow)), dict(t0=w(6) - .3, f=live(s_shrug)),
             dict(t0=w(7) - .3, f=live(s_toes)), dict(t0=w(7, 5) - .3, f=live(s_lump)), dict(t0=w(8) - .4, f=live(s_car))]
 
 
@@ -420,7 +420,7 @@ def s_blow(S, T):
     J.o.rotation_euler = (PI / 2 + .25, 0, .55)
     K.light("SUN", (0, 0, 0), 3.2, (1, .95, .86), .02, (.5, .75, -.4))
     M14.matte()
-    d = max(.7, T.w(5, 9) - T.w(5, 6))
+    d = max(.7, T.w(5, 7) - T.w(5, 4))
 
     def anim(t, lt, u):
         k = ease(seg(lt, .0, d)) * (1 - ease(seg(lt, d, d + .3)))

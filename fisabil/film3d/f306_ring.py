@@ -28,7 +28,7 @@ SOURCES = [(1, 1, "NASA"), (3, 5, "ESA / Webb")]
 def shots(T):
     w = T.w
     return [dict(t0=0, f=live(s_surf)), dict(t0=w(0, 5) - .2, f=live(s_wide)), dict(t0=w(1) - .3, f=live(s_radio)), dict(t0=w(1, 4) - .3, f=live(s_brush)), dict(t0=w(2) - .3, f=live(s_tiny)),
-            dict(t0=w(3) - .4, f=live(s_webb)), dict(t0=w(3, 5) - .2, f=live(s_mirror)), dict(t0=w(4) - .3, f=live(s_cloud)), dict(t0=w(5) - .3, f=live(s_flea)), dict(t0=w(5, 3) - .2, f=live(s_twenty)),
+            dict(t0=w(3) - .4, f=live(s_webb)), dict(t0=w(3, 2) - .2, f=live(s_mirror)), dict(t0=w(4) - .3, f=live(s_cloud)), dict(t0=w(5) - .3, f=live(s_flea)), dict(t0=w(5, 3) - .2, f=live(s_twenty)),
             dict(t0=w(6) - .3, f=live(s_work)), dict(t0=w(7) - .3, f=live(s_how)), dict(t0=w(8) - .3, f=live(s_stop)), dict(t0=w(8, 1) - .1, f=live(s_bus))]
 
 
