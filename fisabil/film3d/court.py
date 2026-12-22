@@ -15,6 +15,17 @@ from mathutils import Matrix, Vector
 
 PI = math.pi
 seg, ease, lerp = K.seg, K.ease, K.lerp
+_act = C.act
+
+
+def _open_face(*a, **k):
+    """Wide eyes with cheeky brows read as anger: when he is amazed his brows go up."""
+    if k.get("wide", 0) >= .45 and k.get("brow", 0) > 0:
+        k["brow"] = -.4 * k["brow"]
+    return _act(*a, **k)
+
+
+C.act = _open_face
 
 
 # ---------------------------------------------------------------- skins
@@ -201,8 +212,8 @@ class Volcano:
         self.glow = K.light("POINT", (0, 0, 2.5), 90, (1, .35, .08), .35, parent=B)
         self.tears = [K.prim("uv_sphere", "vt", self.lava, B, scale=(.04, .035, .055), segments=24, ring_count=16) for _ in range(8)]
 
-    def pose(self, t, cry=0., smile=-.5, look=(0, 0), brow=-1., blink=9., arms=(0., 0.), hop=0., sq=0., yaw=0., glow=1., wide=0.):
-        """smile -1 sad .. +1 happy; cry 0..1 lava tears; hop = height; sq = squash."""
+    def pose(self, t, cry=0., smile=-.5, look=(0, 0), brow=-1., blink=9., arms=(0., 0.), hop=0., sq=0., yaw=0., glow=1., wide=0., mad=0.):
+        """smile -1 sad .. +1 happy; brow -1 worried .. +1 raised; mad 0..1 = brows down to the middle; cry 0..1 lava tears; hop = height; sq = squash."""
         w = .012 * math.sin(t * 2.2) + sq
         self.B.location.z = hop
         self.B.scale = (1 + w * .6, 1 + w * .6, 1 - w)
@@ -211,9 +222,11 @@ class Volcano:
         for e, q in self.lids:
             e.rotation_euler = (lerp(-1.25, -.35, max(0, -brow)), q * -.35 * max(0, -brow), 0)
         for b, q in zip(self.brows, (-1, 1)):
-            b.rotation_euler = (0, q * .38 * -brow, 0)
-            b.location.z = 1.44 + .03 * brow + .05 * wide
+            b.rotation_euler = (0, q * (.38 * max(0, -brow) + .10 * max(0, brow) - .45 * mad), 0)
+            b.location.z = 1.44 + (.03 if brow < 0 else .08) * brow + .05 * wide - .05 * mad
         self.mouth.scale = (1, .25 + .55 * abs(smile), 1) if smile < 0 else (1.25, -(.25 + .75 * smile), 1)
+        k = max(0., min(1., smile * 4))                        # a smile sits higher and leans out with the slope of the rock
+        self.mouth.location, self.mouth.rotation_euler = (0, lerp(-.80, -.93, k), lerp(.80, .92, k)), (PI / 2 - .55 * k, 0, 0)
         for i, d in enumerate(self.tears):
             q = i % 2 * 2 - 1
             p = (t * .75 + i / 8) % 1
