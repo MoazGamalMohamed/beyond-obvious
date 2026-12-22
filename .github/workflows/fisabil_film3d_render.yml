@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       shards: ${{ steps.p.outputs.shards }}
+      cap: ${{ steps.p.outputs.cap }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: fisabil/film3d}
@@ -29,12 +30,14 @@ jobs:
           import json
           J = json.load(open("fisabil/film3d/jobs/render.json"))
           out = []
-          for j in J if isinstance(J, list) else [J]:      # a list = several scenes in one run, so ONE cap covers them all
+          J = J if isinstance(J, dict) and "jobs" in J else {"jobs": J if isinstance(J, list) else [J]}   # {"cap": 7, "jobs": [...]}
+          for j in J["jobs"]:      # a list = several scenes in one run, so ONE cap covers them all
               n0, k = j.get("from", 0), j["shards"]        # "from"/"to": re-render only that range
               n = j.get("to", j["frames"]) - n0
               out += [{**j, "a": n0 + n * i // k, "b": n0 + n * (i + 1) // k} for i in range(k)]
           assert len(out) <= 256, len(out)
           print("shards=" + json.dumps(out))
+          print("cap=" + str(min(12, J.pop("cap", 12))))
           PY
   shard:
     needs: plan
@@ -42,7 +45,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 12        # never more: posting workflows need free runners (coordinator, Dec 22). One run at a time.
+      max-parallel: ${{ fromJSON(needs.plan.outputs.cap) }}   # all film runs together never use more than 12: posting needs free runners (coordinator, Dec 22)
       matrix:
         s: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
