@@ -40,6 +40,12 @@ LEX = {
     "هتضلم":  ("هَتِضْلَم", "will get dark (kasra on ت)", "moaz"),
     # moaz Dec 21 07:58Z (B16): «اهرش» damma on ر not fatha; «بيبعت» sukun on the 2nd ب; «للجلد» kasra on ج
     "للجلد":  ("لِلْجِلْد", "to the skin", "moaz"),
+    # Dec 22: story years spoken as decades (story thread's rule; exact year stays on screen)
+    "العشرينات": ("العِشْرِينَات", "the twenties", "author"), "التلاتينات": ("التَّلَاتِينَات", "the thirties", "author"),
+    "الأربعينات": ("الأَرْبَعِينَات", "the forties", "author"), "الخمسينات": ("الخَمْسِينَات", "the fifties", "author"),
+    "الستينات": ("السِّتِّينَات", "the sixties", "author"), "السبعينات": ("السَّبْعِينَات", "the seventies", "author"),
+    "التمانينات": ("التَّمَانِينَات", "the eighties", "author"), "التسعينات": ("التِّسْعِينَات", "the nineties", "author"),
+    "الألفينات": ("الأَلْفِينَات", "the 2000s", "author"), "بسنة": ("بِسَنَة", "by a year", "author"),
     "بالجلد": ("بِالجِلْد", "with the skin", "moaz"),
     "وبيبعت": ("وِبِيِبْعَت", "and sends", "moaz"),
     "هيبعت":  ("هَيِبْعَت", "will send", "moaz"),
