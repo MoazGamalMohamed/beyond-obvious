@@ -360,9 +360,9 @@ def s_tea(S, T):
         C.knock(c, t, [])
         c["key"].data.energy = 40
         k = ease(seg(lt, 1.2, 1.7))
-        C.act(t, T.amp(t, "B"), look=(.3 * (1 - k), lerp(.2, -.5, k)), wide=.2, brow=-.9, yaw=.12 * math.sin(t * 1.3), tilt=lerp(-.06, .14, k), nod=.08 * k, arms=(.3, lerp(.4, 1.35, k)), blink=lt - 1.0 if lt < 2 else lt - 2.6)
-        a = bpy.data.objects["b_arm.1"].matrix_world
-        G.location = (b.location.x + .30, b.location.y - .50, lerp(.60, 1.02, k) + .006 * math.sin(t * 9))
+        C.act(t, T.amp(t, "B"), look=(.3 * (1 - k), lerp(.2, -.5, k)), wide=.2, brow=-.9, yaw=.12 * math.sin(t * 1.3), tilt=lerp(-.06, .14, k), nod=.08 * k, arms=(.3, lerp(1.0, 2.30, k)), blink=lt - 1.0 if lt < 2 else lt - 2.6)
+        bpy.context.view_layer.update()
+        G.location = bpy.data.objects["b_hand.1"].matrix_world @ Vector((-.01, .03, -.17))
         G.rotation_euler = (.04 * math.sin(t * 7), .05 * math.sin(t * 5), .5)
         for o, q in st:
             g = (lt * .7 + q) % 1
