@@ -124,6 +124,34 @@ def queued_posts(key, org_id, channel_id, direction="asc"):
              e["node"].get("text")) for e in edges]
 
 
+def all_posts_paged(key, org_id, channel_id):
+    """Every post Buffer holds for the channel from 3 days back to 400 days ahead, paged past
+    the 50-post cap: [(dueAt, status, id, text)], or None if a page could not be read."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start_iso = (now - datetime.timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end_iso = (now + datetime.timedelta(days=400)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out, cursor = [], None
+    for _ in range(40):
+        after = (", after: %s" % gstr(cursor)) if cursor else ""
+        q = ("query { posts(first: 50%s, input: { organizationId: %s, filter: { "
+             "channelIds: [%s], dueAt: { start: %s, end: %s } } }) { "
+             "pageInfo { hasNextPage endCursor } edges { node { id status dueAt text } } } }"
+             % (after, gstr(org_id), gstr(channel_id), gstr(start_iso), gstr(end_iso)))
+        st, j = gql(key, q)
+        posts = ((j.get("data") or {}).get("posts")) or {}
+        edges = posts.get("edges")
+        if edges is None:
+            log("withdraw: paged listing failed (HTTP %s): %s" % (st, str(j)[:300])); return None
+        for e in edges:
+            n = e.get("node") or {}
+            out.append((n.get("dueAt"), n.get("status"), n.get("id"), n.get("text")))
+        pi = posts.get("pageInfo") or {}
+        if not pi.get("hasNextPage") or not pi.get("endCursor"):
+            return out
+        cursor = pi["endCursor"]
+    log("withdraw: more than 40 pages of posts; stopping"); return None
+
+
 def covered_dates(key, channel_id, ignore_ids=()):
     """UTC dates (YYYY-MM-DD) that already have a Buffer post on this channel in
     a window around now (any status). Reads with a dueAt window and cursor
@@ -471,7 +499,11 @@ def main():
             sys.exit("withdraw: channel %s is not in this Buffer account; nothing done" % cid)
         listed = queued_posts(key, ch["org"], cid)
         if len(listed) >= 50:
-            sys.exit("withdraw: the channel holds 50+ posts, too many to check safely; nothing done")
+            # the plain listing stops at 50: read every post instead (dueAt window + cursor paging,
+            # like covered_dates), so withdraw still sees each post's real status
+            listed = all_posts_paged(key, ch["org"], cid)
+            if listed is None:
+                sys.exit("withdraw: could not page through the channel's posts; nothing done")
         live = {pid: status for due, status, pid, text in listed}
         by_ep = {it["episode"]: it for it in sched["items"]}
         by_ep.update({it["episode"]: it for it in sched.get("held", []) if isinstance(it, dict)
