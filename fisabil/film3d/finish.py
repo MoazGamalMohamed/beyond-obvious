@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "howpuzzle", "fonts", "Lalezar-Regular.ttf")
 FPS, W, H = 24, 1920, 1080
-SPELL = {"سمكه": "سمكة", "الصياده": "الصيادة", "الصغيره": "الصغيرة"}       # the voice text has the pausal form; the screen has the spelling
+SPELL = {"سمكه": "سمكة", "الصياده": "الصيادة", "السفينه": "السفينة", "النجاره": "النجارة", "الميته": "الميتة", "كثيره": "كثيرة", "مضيئه": "مضيئة", "دجاجه": "دجاجة", "خياره": "خيارة", "النافذه": "النافذة", "لعبه": "لعبة", "سميكه": "سميكة", "سليمه": "سليمة", "الغواصه": "الغواصة", "البدايه": "البداية", "زجاجه": "زجاجة", "القضيه": "القضية", "نقطه": "نقطة", "ذره": "ذرة", "المره": "المرة", "الصغيره": "الصغيرة"}       # the voice text has the pausal form; the screen has the spelling
 F = {}
 
 
@@ -107,7 +107,7 @@ def main():
             q = ImageDraw.Draw(o)
             q.rounded_rectangle((W - 470, 90, W - 90, 230), 30, fill=(4, 16, 28, 165), outline=(255, 255, 255, 200), width=4)
             n = int(round(d["depth"] / 10) * 10)
-            text(o, (W - 280, 160), f"{n} متر", 84, (255, 214, 40) if n >= 1000 else (255, 255, 255))
+            text(o, (W - 280, 160), f"{n} " + ("أمتار" if n == 10 else "متر"), 84, (255, 214, 40) if n >= 1000 else (255, 255, 255))
             im.alpha_composite(o)
         if d.get("title"):
             o = Image.new("RGBA", (W, H), (0, 0, 0, 0))

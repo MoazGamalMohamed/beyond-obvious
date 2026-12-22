@@ -641,7 +641,7 @@ def sfx(T):
     for a, b, r in ((0, T.w(2, 3), 4.2), (T.w(7, 1), T.we(7) + .4, 3.4), (T.w(8) - .2, T.we(8), 4.4), (T.w(9, 3), T.w(10) - .3, 2.6), (T.w(13) - .2, T.we(13), 3.6)):
         t = a
         while t < b:
-            out.append(("click", t, -4))
+            out.append(("tick", t, -4))
             t += 1 / r
     for q in T.k[0]:
         out += [("thud", q, 7), ("clang", q, -9)]
