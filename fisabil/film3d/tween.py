@@ -34,4 +34,6 @@ for f in gaps:
     if os.path.exists(f"{D}/k_{f - 1:05d}.json"):
         shutil.copy(f"{D}/k_{f - 1:05d}.json", f"{D}/k_{f:05d}.json")
     os.replace(f"{D}/c_{f:05d}.png.part", f"{D}/c_{f:05d}.png")
+    with open(f"{D}/made.txt", "a") as h:              # smear.py checks these
+        h.write(f"{f}\n")
 sys.exit(bool(hole))

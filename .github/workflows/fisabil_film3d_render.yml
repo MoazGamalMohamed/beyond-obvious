@@ -83,6 +83,17 @@ jobs:
           curl -sSfL --retry 5 --retry-delay 20 --retry-all-errors "$RIFE_URL" -o /tmp/rife49.onnx
           echo "$RIFE_SHA  /tmp/rife49.onnx" | sha256sum -c
           python3 tween.py "$RUNNER_TEMP/out" /tmp/rife49.onnx
+      - name: draw smeared in-betweens for real    # fast head turns and blinks: smear.py finds them, worst 5 per part
+        if: ${{ (matrix.s.step || 1) != 1 }}
+        continue-on-error: true
+        timeout-minutes: 30
+        working-directory: fisabil/film3d
+        run: |
+          export SNOW_BLEND=$HOME/snow/snow_v03.blend
+          BAD=$(python3 smear.py "$RUNNER_TEMP/out" 5); echo "smeared: $BAD"; [ -z "$BAD" ] && exit 0
+          AT=$(python3 -c "print(','.join(str((int(f)+.5)/24) for f in '$BAD'.split(',')))")
+          /opt/blender/blender -b --disable-autoexec -noaudio --python-exit-code 1 -P render.py -- ${{ matrix.s.scene }} jobs/${{ matrix.s.code }}/timeline.json $RUNNER_TEMP/redo --at $AT --res ${{ matrix.s.res }} --spp ${{ matrix.s.spp }} | grep -E '^\[r\]|Error|File|Traceback' || true
+          for f in "$RUNNER_TEMP"/redo/c_*.png; do tail -c 8 "$f" | grep -q IEND && cp "$f" "$RUNNER_TEMP/out/"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
