@@ -146,8 +146,25 @@ def ooze(col=(.62, .52, .36), col2=(.50, .40, .27), z=0., size=(70, 70), seed=4.
 def puffs(n, seed=1, col=(.80, .70, .52)):
     """Soft clouds of stirred mud: many see-through balls. Place them with puff_move()."""
     rnd = random.Random(seed)
-    m = K.pbr("puff%d" % seed, col, 1., alpha=.055, sss=.0)
-    return [(K.prim("uv_sphere", "pf", m, None, segments=18, ring_count=12), rnd.uniform(0, 2 * PI), rnd.uniform(.3, 1.), rnd.uniform(.2, .55), rnd.uniform(0, 1)) for _ in range(n)]
+    m = bpy.data.materials.new("puff%d" % seed)               # thick in the middle, nothing at the rim: no visible balls
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N = nt.nodes.new
+    out, mix, tr, df, lw, inv, pw, mu = (N("ShaderNodeOutputMaterial"), N("ShaderNodeMixShader"), N("ShaderNodeBsdfTransparent"), N("ShaderNodeBsdfDiffuse"),
+                                         N("ShaderNodeLayerWeight"), N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMath"))
+    df.inputs[0].default_value = (*col, 1)
+    lw.inputs[0].default_value = .5
+    inv.operation, inv.inputs[0].default_value = "SUBTRACT", 1.
+    pw.operation, pw.inputs[1].default_value = "POWER", 2.6
+    mu.operation, mu.inputs[1].default_value = "MULTIPLY", .30
+    for a, b in ((lw.outputs["Facing"], inv.inputs[1]), (inv.outputs[0], pw.inputs[0]), (pw.outputs[0], mu.inputs[0]), (mu.outputs[0], mix.inputs[0]), (tr.outputs[0], mix.inputs[1]), (df.outputs[0], mix.inputs[2]), (mix.outputs[0], out.inputs[0])):
+        nt.links.new(a, b)
+    bpy.context.scene.cycles.transparent_max_bounces = 48
+    ob = [K.prim("uv_sphere", "pf", m, None, segments=24, ring_count=16) for _ in range(n)]
+    for o in ob:
+        o.visible_shadow = False
+    return [(ob[_], rnd.uniform(0, 2 * PI), rnd.uniform(.3, 1.), rnd.uniform(.2, .55), rnd.uniform(0, 1)) for _ in range(n)]
 
 
 def puff_move(P, at, q, size=1., up=.5):
