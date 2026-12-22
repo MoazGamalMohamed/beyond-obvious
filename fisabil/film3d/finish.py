@@ -45,7 +45,7 @@ def phrases(lines):
                 out += [cur[i:j] for i, j in zip(q, q[1:])]
                 cur = []
     for a, b in zip(out, out[1:]):
-        a[-1]["end"] = min(b[0]["t0"], a[-1]["t1"] + .45)
+        a[-1]["end"] = min(b[0]["t0"] - .04, a[-1]["t1"] + .45)
     out[-1][-1]["end"] = out[-1][-1]["t1"] + .3
     return out
 
