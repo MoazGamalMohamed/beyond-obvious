@@ -56,4 +56,5 @@ def main():
         print("done", f, g, flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()
