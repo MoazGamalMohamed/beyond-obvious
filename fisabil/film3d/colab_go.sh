@@ -8,7 +8,6 @@ mkdir -p "$O"
 for p in colab_queue.py colab_render.py colab_voice.py colab_pack.py; do pkill -f "python3* $p"; done
 pkill -x blender; sleep 2
 nohup python colab_pack.py "$O" > /content/p.log 2>&1 &
-nohup python colab_queue.py $W render "$O" > /content/r.log 2>&1 &
-nohup sh -c "sleep 60; python colab_queue.py $W voice '$O'" > /content/v.log 2>&1 &
+nohup python colab_queue.py $W "$O" > /content/r.log 2>&1 &
 sleep 1
-tail -F /content/r.log /content/v.log /content/p.log 2>/dev/null | grep --line-buffered -E '^\[(r|v|p)\]|rror|memory'
+tail -F /content/r.log /content/p.log 2>/dev/null | grep --line-buffered -E '^\[(r|v|p)\]|rror|Killed' | grep --line-buffered -v Fra:
