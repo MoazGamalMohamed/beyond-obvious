@@ -550,7 +550,7 @@ def in_cave_dome(seed, tgt=(0, 0, 2.1)):
     z = C.ziad((0, 0, 0), 0)
     z.parent = W["body"]
     z.location = (0, 0, -.62)
-    K.light("AREA", (-1.6, -2.8, 3.2), 135, (1, .92, .82), .9, tgt)
+    K.light("AREA", (-1.6, -2.8, 3.2), 105, (1, .92, .82), .9, tgt)
     return E, W, z
 
 
@@ -690,7 +690,7 @@ def s_full(S, T):
         y = abs(math.sin(t * 5))
         D["root"].location = (x, -.2, .05 + .16 * y)
         D["root"].rotation_euler = (0, .10 * math.sin(t * 5), .75)
-        Z6.drop_act(D, t, .85, 1., (.8 * math.sin(t * 4), .2), .5, lt - .9, .2, (.9, .9), 1., .10 * (1 - y))
+        Z6.drop_act(D, t, 1., 1., (.8 * math.sin(t * 4), .2), .5, lt - .9, .2, (.9, .9), 1., .10 * (1 - y))
         for i, (o, p, ph, v) in enumerate(N):
             q = (t * .8 * v + p.z) % 1
             o.location = (x - .35 - 1.0 * q * (1 + .3 * p.x), .25 + .5 * p.y * q, max(.05, 1.35 + .7 * q - 2.6 * q * q))

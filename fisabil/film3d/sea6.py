@@ -69,12 +69,12 @@ def drop(name="drop", bag=True, mask=True):
 
 def drop_act(D, t, heat=0., full=0., look_=(0, 0), wide=0., blink=9., talk=0., arms=(0., 0.), sneak=0., sq=0.):
     """heat 0 cold blue .. 1 glowing orange; full 0 empty pockets .. 1 bulging sack; sq squash."""
-    a, b = Vector((.02, .30, .90)), Vector((1, .20, .02)) if full < .5 else Vector((.030, .012, .016))
+    a, b = Vector((.02, .30, .90)), Vector((1, .13, .01)) if full < .5 else Vector((.030, .012, .016))
     c = a.lerp(b, heat)
     D["mat"]["Base Color"].default_value = (*c, 1)
-    e = Vector((.02, .35, .95)).lerp(Vector((1, .20, .02)), heat)
+    e = Vector((.02, .35, .95)).lerp(Vector((1, .13, .005)), heat)
     D["mat"]["Emission Color"].default_value = (*e, 1)
-    D["mat"]["Emission Strength"].default_value = .10 + .9 * heat * (1 - .97 * full)
+    D["mat"]["Emission Strength"].default_value = .10 + .42 * heat * (1 - .97 * full)
     q = sq + .035 * math.sin(t * 7) + sneak * .05 * math.sin(t * 9)
     D["body"].scale = (1 + .6 * q, 1 + .6 * q, 1 - q)
     D["body"].rotation_euler = (.05 * math.sin(t * 2.2), .10 * sneak * math.sin(t * 4.5), 0)
@@ -106,3 +106,39 @@ def nuggets(n, seed, gold=.4):
         o.scale = (r.uniform(.03, .07),) * 3
         out.append((o, Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(0, 1))), r.uniform(0, 7), r.uniform(.6, 1.4)))
     return out
+
+
+def screw(name="screw", col=(.95, .60, .18), s=1., crystals=0, seed=1):
+    """One of Burghi's screws, about .5 long, head up; crystals = how many mineral needles grew on it."""
+    R = K.empty(name)
+    m = K.pbr(name + "_m", col, .18, 1.)
+    K.prim("cylinder", "s1", m, R, loc=(0, 0, .13), radius=.10, depth=.06, vertices=48, bevel=.015)
+    K.prim("cube", "s0", K.pbr("s_k", (.02, .01, .01), .5), R, loc=(0, 0, .162), scale=(.075, .012, .006), size=2)
+    K.prim("cone", "s2", m, R, loc=(0, 0, -.05), rot=(PI, 0, 0), radius1=.05, radius2=.012, depth=.30, vertices=32)
+    for i in range(7):
+        K.prim("torus", "s3", m, R, loc=(0, 0, .07 - .035 * i), rot=(.12, 0, 0), major_radius=.050 - .005 * i, minor_radius=.010, major_segments=32)
+    r = random.Random(seed)
+    c = [K.pbr("cr%d" % i, q, .06, .35, coat=1., emit=q, es=.12) for i, q in enumerate(((1, .70, .20), (.45, .95, .85), (.95, .45, .20)))]
+    for i in range(crystals):
+        a, b = r.uniform(0, 2 * PI), r.uniform(-.5, 1.1)
+        o = K.prim("cone", "cy", c[i % 3], R, loc=(.09 * math.cos(a), .09 * math.sin(a), r.uniform(-.12, .16)), rot=(PI / 2 * math.sin(a) * -1, PI / 2 * math.cos(a), 0), radius1=.022, radius2=.004, depth=r.uniform(.06, .15), vertices=6)
+        o.data.polygons.foreach_set("use_smooth", [False] * len(o.data.polygons))
+        o.rotation_euler.y += b * .4
+    R.scale = (s,) * 3
+    return R
+
+
+def rockface(seed=3, s=1.):
+    """A boulder with a face: two tired eyes, a straight mouth."""
+    import vents as V
+    R = K.empty("rockface")
+    o = K.prim("ico_sphere", "rf", V.rock("rfm", .0, (.16, .10, .07), (.42, .22, .08), .10), R, loc=(0, 0, .75), scale=(1., .8, .78), subdivisions=6)
+    for v in o.data.vertices:
+        c = v.co
+        v.co = c * (1 + .20 * K.fbm(c.x * 1.4 + seed, c.y * 1.4, c.z * 1.4, 4) + .03 * abs(K.fbm(c.x * 6, c.y * 6, c.z * 6 + seed, 4)))
+    e = eyes(R, .15, .26, -.80, .95)
+    m = K.pbr("rfk", (.03, .015, .01), .7)
+    mo = K.tube("rfo", [(-.24, -.83, .50), (0, -.87, .49), (.24, -.83, .50)], .026, m, R)
+    lid = [K.prim("uv_sphere", "rl", V.rock("rlm", 0., (.16, .10, .07), (.42, .22, .08)), R, loc=(q * .26, -.80, 1.02), scale=(.175, .11, .10), segments=32, ring_count=20) for q in (-1, 1)]
+    R.scale = (s,) * 3
+    return dict(root=R, eyes=e, mouth=mo, lids=lid)
