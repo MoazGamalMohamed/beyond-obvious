@@ -21,14 +21,53 @@ GUARD = ((.20, -.36, 1.42, -1.0, .6), (-.20, -.36, 1.42, -1.0, .6))
 MOUTH = ((.10, -.26, 1.52, -.9, 1.2), (-.10, -.26, 1.52, -.9, 1.2))
 GLASS = ((.30, -.46, 1.56, -1.3, 0), (-.30, -.46, 1.56, -1.3, 0))
 NOW = [0.]
+AMP = [None]                                             # Ziad's voice, for his gestures
+
+
+CURL = dict(Index=.20, Middle=.32, Ring=.42, Pinky=.50)
+
+
+def talk(d=0.):
+    """How loudly Ziad has been speaking in the last third of a second, 0..1: gestures swell and fade, they never jump."""
+    f = AMP[0]
+    return sum(f(max(0., NOW[0] - d - k * .06)) for k in range(6)) / 6 if f else 0.
+
+
+def fingers(z, sd, d, turn, ph):
+    """Soft fingers: a resting hand is never flat. A hand on the wheel closes; a raised palm opens; all of them drift a little."""
+    t, P = NOW[0], z.pose.bones
+    k = 2.3 if turn > 1. and d < .6 else (.55 if d < -.9 else 1.)
+    for i, (n, c) in enumerate(CURL.items()):
+        for q, g in ((1, 1.), (2, 1.1), (3, .7)):
+            b = P["FK-Finger_%s%d.%s" % (n, q, sd)]
+            b.rotation_euler.x = g * (c * k + (.05 + .10 * talk()) * math.sin(t * 1.1 + ph - i * .55 - q * .3) * (k < 2))
+    for q, g in ((2, .22), (3, .30)):
+        P["FK-Finger_Thumb%d.%s" % (q, sd)].rotation_euler.x = g + .04 * math.sin(t * .9 + ph)
 
 
 def hands(z, a, b=None, u=1., wob=0.):
-    """Blend two poses of both hands; wob adds a tremble."""
+    """Blend two poses of both hands, then make them live: breath, a slow drift, a beat with the words, wrists that follow late, soft fingers.
+    wob adds a tremble."""
     b = b or a
-    q = wob * .012 * math.sin(NOW[0] * 31)
-    L, R = (K.mixp(x, y, u) for x, y in zip(a, b))
-    K.arms(z, (L[0], L[1], L[2] + q, L[3], L[4]), (R[0], R[1], R[2] - q, R[3], R[4]))
+    t = NOW[0]
+    q = wob * .012 * math.sin(t * 31)
+    out = []
+    for (x, y), s, ph in zip(zip(a, b), (1, -1), (0., 2.1)):
+        h = K.mixp(x, y, u)
+        up = K.seg(h[2], 1.0, 1.3)                         # a raised hand talks more than a hanging one
+        w = talk() * (.25 if h[4] > 1. else 1.)            # hands on a wheel stay on the wheel
+        v = talk(.10) * (.25 if h[4] > 1. else 1.)
+        beat = math.sin(t * 5.3 + ph) * .7 + math.sin(t * 3.1 + 2 * ph) * .5
+        late = math.sin(t * 5.3 + ph - .8) * .7 + math.sin(t * 3.1 + 2 * ph - .5) * .5
+        out.append((h[0] + s * (.006 * math.sin(t * .9 + ph) + .022 * w * (.4 + up)), h[1] + .006 * math.sin(t * .7 + ph) - .020 * w * (.4 + up),
+                    h[2] + s * q + .006 * math.sin(t * 1.6) + .020 * beat * w * (.3 + up), h[3] + .05 * math.sin(t * 1.0 + ph) + .20 * late * v * (.3 + up),
+                    h[4] + .05 * math.sin(t * .8 + ph) + .10 * late * v * up))
+    P = z.pose.bones
+    P["FK-RibCage"].rotation_euler = (.014 * math.sin(t * 1.6) + .030 * talk(.05) * math.sin(t * 3.1), .022 * math.sin(t * .8), .016 * math.sin(t * .6 + 1))
+    P["FK-Chest"].rotation_euler = (.012 * math.sin(t * 1.6 - .5), .018 * math.sin(t * .8 - .6), .020 * math.sin(t * .6))
+    for sd, h, ph in zip("LR", out, (0., 2.1)):
+        fingers(z, sd, h[3], h[4], ph)
+    K.arms(z, *out)
 
 
 def live(f):
@@ -36,7 +75,7 @@ def live(f):
         a = f(S, T)
 
         def anim(t, lt, u):
-            NOW[0] = t
+            NOW[0], AMP[0] = t, lambda q: T.amp(q, "Z")
             return a(t, lt, u)
         return anim
     make.shot = f.__name__
