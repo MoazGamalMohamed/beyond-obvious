@@ -30,7 +30,7 @@ for k in range(k0, k0 + takes):
         if os.path.exists(p):
             continue
         t = time.time()
-        w = m.generate(text=f"({note}){text}", reference_wav_path=REF[who], cfg_value=2.0, inference_timesteps=10, normalize=False, max_len=160)
+        w = m.generate(text=f"({note}){text}", reference_wav_path=REF[who], cfg_value=2.0, inference_timesteps=10, normalize=False, max_len=300)
         sf.write(p + ".part", w, m.tts_model.sample_rate, format="WAV")
         os.replace(p + ".part", p)
         print(f"[v] take {k} line {i} {len(w) / m.tts_model.sample_rate:.1f}s in {time.time() - t:.1f}s", flush=True)
