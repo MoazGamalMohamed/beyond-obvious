@@ -64,6 +64,9 @@ def new_scene(res, samples):
     c = s.cycles
     c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.03
     c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
+    if os.environ.get("FS_DEVICE") == "GPU":              # denoise on the card too: on a 2-core Colab CPU it took ~40 s of every 50 s frame
+        c.denoising_use_gpu = True
+        r.compositor_device = "GPU"
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 4, 2, 2, 4, 12
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 4
