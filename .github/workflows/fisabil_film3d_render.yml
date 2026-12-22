@@ -46,8 +46,8 @@ jobs:
       matrix:
         s: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
-      - uses: actions/checkout@v4
-        with: {sparse-checkout: fisabil/film3d}
+      - uses: actions/checkout@v4        # "ref" in a job = finish a half-drawn scene with the code it was started with
+        with: {sparse-checkout: fisabil/film3d, ref: "${{ matrix.s.ref || github.sha }}"}
       - name: tools
         run: |
           sudo apt-get update -qq
