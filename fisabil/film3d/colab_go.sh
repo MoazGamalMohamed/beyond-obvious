@@ -1,6 +1,6 @@
 #!/bin/bash
 # Start everything on a Colab notebook: bash bo/fisabil/film3d/colab_go.sh WORKER [OUT]   (re-running resumes)
-# WORKER = A or B, see colab_queue.txt. OUT = folder for the results; without Google Drive use /content/film and take the tars from OUT/pack.
+# One notebook only (Colab rules: no second account, no spread-out workers); WORKER is always A. OUT = folder for the results; without Google Drive use /content/film and take the tars from OUT/pack.
 cd "$(dirname "$0")"
 W=${1:-A}; O=${2:-/content/drive/MyDrive/fs_film_frames}
 [ -n "$2" ] || [ -d /content/drive/MyDrive ] || { echo "Drive is not connected"; exit 1; }
