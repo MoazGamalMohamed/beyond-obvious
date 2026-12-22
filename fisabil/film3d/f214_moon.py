@@ -176,18 +176,6 @@ def moon(R, r=1., face=False, cut=False, seed=4):
     return out
 
 
-def fans(O, n=9, h=1.5, k=.5):
-    """Soft curtains of mist standing on the stripes."""
-    m = K.beam_mat("fan", (.55, .85, 1), k)
-    out = []
-    for s in O["stripes"][::max(1, len(O["stripes"]) // n)]:
-        o = K.prim("cone", "fan", m, O["root"], radius1=.02, radius2=.06 * h, depth=h, vertices=40, end_fill_type="NOTHING")
-        o.location = s + s.normalized() * h / 2
-        o.rotation_euler = s.to_track_quat("Z", "Y").to_euler()
-        out.append(o)
-    return out
-
-
 def spray(n=140, seed=3):
     """Plumes: grains of ice that leave the stripes and never come back."""
     m = K.pbr("gr", (.9, .97, 1), .2, emit=(.6, .88, 1), es=1.6)
@@ -566,8 +554,7 @@ def s_spray(S, T):
     Q.rotation_euler = (1.05, 0, 0)                            # the stripes on the lit limb, plumes against black
     suns(.6)
     K.light("AREA", (0, 5, 3), 420, (.75, .90, 1), 2., (0, 0, .6))
-    P = spray(1300, 4)
-    fans(O, 14, 1.3, .10)
+    P = spray(2600, 4)
     R = K.empty("sa", (-7, 16, 3))
     R.rotation_euler = (.35, .35, 0)
     saturn(R, 2.2)
@@ -576,7 +563,7 @@ def s_spray(S, T):
     def anim(t, lt, u):
         Q.rotation_euler = (lerp(-1.25, -1.5, u), 0, .3 * math.sin(t * .3))
         bpy.context.view_layer.update()
-        spray_move(P, O["stripes"], Q.matrix_world, t, lerp(.5, 1.5, ease(seg(lt, 0, 1.0))), .0062, .75, .15)
+        spray_move(P, O["stripes"], Q.matrix_world, t, lerp(.5, 1.5, ease(seg(lt, 0, 1.0))), .0055, .75, .11)
         cam((lerp(-2.0, 1.0, ease(u)), lerp(-2.7, -4.3, u), lerp(.5, 1.2, u)), (0, 0, lerp(.75, 1.1, u)), 25, roll=lerp(-.24, .10, ease(u)))
         return {}
     return anim
