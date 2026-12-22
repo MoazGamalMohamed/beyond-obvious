@@ -1,5 +1,5 @@
-import re,glob,json
-W='/tmp/film/F2W/';L=json.load(open(W+'lines.json'));ok={};bad={}
+import re,glob,json,os
+W=os.environ.get('W','/tmp/film/F2W/');L=json.load(open(W+'lines.json'));ok={};bad={}
 try: MT=json.load(open(W+'mintake.json'))
 except Exception: MT={}
 for p in sorted(glob.glob(W+'ear_*.log')):
