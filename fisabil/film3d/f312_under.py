@@ -458,8 +458,8 @@ def s_grow(S, T):
     ic = K.pbr("icp", (.75, .93, 1), .1, coat=1.)
     for k in range(4):
         K.prim("cube", "ice", ic, None, loc=(-1.15 + .16 * k, .1 * math.sin(k * 3), .98), rot=(.3 * k, .4, .5 * k), scale=(.085,) * 3, bevel=.02, size=2)
-    V.tower("st", .5, .5, 5, V.rock("hr", 2.6), None, (.95, 0, -.20), spires=1, n=40, m=50)
-    V.tower("st2", .5, .5, 6, V.rock("cr", 0., (.10, .14, .20), (.18, .25, .34)), None, (-.95, 0, -.20), spires=1, n=40, m=50)
+    V.tower("st", .5, .5, 5, V.rock("hr", 2.6), None, (.95, 0, -.14), spires=1, n=40, m=50)
+    V.tower("st2", .5, .5, 6, V.rock("cr", 0., (.10, .14, .20), (.18, .25, .34)), None, (-.95, 0, -.14), spires=1, n=40, m=50)
     K.terrain("flr", K.pbr("flr", (.30, .34, .36), .9, bump=.4, bscale=4, col2=(.12, .20, .26), cscale=2), (26, 26), 120, lambda x, y: .3 * K.fbm(x * .4, y * .4, 14, 5) - .15)
     gm = K.pbr("si", (1, .80, .30), .06, coat=1., emit=(1, .55, .10), es=1.6)
     r = random.Random(6)
