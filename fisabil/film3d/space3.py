@@ -13,7 +13,7 @@ import vents as V
 from mathutils import Matrix, Vector
 
 PI = math.pi
-SNOW, TURQ, GOLD, VIOLET = (.74, .86, .98), (.05, .75, .95), (1, .66, .28), (.34, .16, .62)
+SNOW, TURQ, GOLD, VIOLET = (.80, .90, 1.), (.05, .75, .95), (1, .66, .28), (.34, .16, .62)
 
 
 # ---------------------------------------------------------------- the actors in space
