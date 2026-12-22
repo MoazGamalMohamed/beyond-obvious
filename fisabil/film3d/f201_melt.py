@@ -25,12 +25,12 @@ def shots(T):
             dict(t0=w(5) - .25, f=live(s_puddle)), dict(t0=w(6) - .25, f=live(s_salute)), dict(t0=w(7) - .25, f=live(s_shout)), dict(t0=w(8) - .3, f=live(s_hand))]
 
 
-def mood(near=6, far=34, col=(.075, .022, .012)):
-    """Water lit by embers: warm dark red near the ground, petrol green far off."""
-    K.world((.006, .012, .014), 1)
+def mood(near=6, far=34, col=(.075, .022, .012), g1=(.02, .55, .55), g2=(1, .20, .02), k=1., sky=(.006, .012, .014)):
+    """Water lit by embers: warm dark red near the ground, petrol green far off. Every city of the film gets its own two glows."""
+    K.world(sky, 1)
     K.Fog(near, far, col, .75)
-    V.glow("far", (.02, .55, .55), .30, (-10, 26, 7), (26, 1, 20))
-    V.glow("far2", (1, .20, .02), .42, (9, 25, 1), (24, 1, 13))
+    V.glow("far", g1, .30 * k, (-10, 26, 7), (26, 1, 20))
+    V.glow("far2", g2, .42 * k, (9, 25, 1), (24, 1, 13))
 
 
 def claw_hold(scale=1.):
