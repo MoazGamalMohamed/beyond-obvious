@@ -46,7 +46,7 @@ def robot():
         p = K.empty("b_pup.%d" % s, (0, -.045, 0), e)
         K.prim("uv_sphere", "ep", pup, p, scale=(.043, .018, .05), segments=32, ring_count=20)
         K.prim("uv_sphere", "eg", white, p, loc=(.014, -.015, .018), scale=(.012, .006, .012), segments=16, ring_count=10)
-        K.prim("cube", "brow", orange, K.empty("b_brow.%d" % s, (0, -.015, .12), e), scale=(.052, .010, .009), bevel=.007, size=2)
+        K.prim("cube", "brow", orange, K.empty("b_brow.%d" % s, (0, -.045, .105), e), scale=(.052, .010, .009), bevel=.007, size=2)
         A = K.empty("b_arm.%d" % s, (s * .27, 0, .27), B)
         K.prim("uv_sphere", "sh", orange, A, scale=(.06,) * 3, segments=32, ring_count=20)
         K.tube("arm", [(0, 0, 0), (s * .11, -.02, -.10), (s * .13, -.05, -.24)], .024, stl, A)
@@ -71,7 +71,7 @@ def act(t, amp=0., look=(0, 0), wide=0., brow=0., yaw=0., tilt=0., nod=0., arms=
         O["b_pup.%d" % s].location = (look[0] * .042, -.045 + .006 * abs(look[0]), look[1] * .042)
         O["b_pup.%d" % s].scale = (1 - .3 * wide,) * 3
         O["b_brow.%d" % s].rotation_euler = (0, s * .45 * -brow, 0)
-        O["b_brow.%d" % s].location.z = .12 + .03 * wide + (.02 if brow < 0 else 0)
+        O["b_brow.%d" % s].location.z = .105 + .02 * wide + (.02 if brow < 0 else 0)
         O["b_arm.%d" % s].rotation_euler = (-arms[0 if s < 0 else 1], 0, 0)
     O["b_mouth"].scale = (.07 - .02 * amp, .006, .010 + .036 * amp)
 
@@ -91,7 +91,7 @@ def ziad(loc=(.42, 0, 0), rot=0.):
 def cabin(front=True):
     """Round cabin, floor z=0, radius 2.3. Big window at -y, the hatch (the DOOR) at +y."""
     K.world((.02, .012, .01), 1)
-    K.Fog(40, 60, (0, 0, 0), .35)
+    K.Fog(40, 60, (0, 0, 0), .12)
     wall = K.pbr("c_wall", (.62, .17, .035), .45, bump=.12, bscale=3, coat=.25)
     pan = K.pbr("c_pan", (.015, .20, .22), .4, coat=.3)
     cream = K.pbr("c_cream", (.82, .66, .42), .45)
@@ -124,8 +124,18 @@ def cabin(front=True):
         a = k * PI / 8
         K.prim("cylinder", "c_wb", brass, None, loc=(.92 * math.cos(a), -1.985, 1.66 + .92 * math.sin(a)), rot=(PI / 2, 0, 0), radius=.035, depth=.05, vertices=6)
         K.prim("cylinder", "c_wb", brass, None, loc=(.92 * math.cos(a), -2.335, 1.66 + .92 * math.sin(a)), rot=(PI / 2, 0, 0), radius=.035, depth=.05, vertices=6)
-    v = [(r * math.cos(PI * i / 48), -2.09, 1.66 + r * math.sin(PI * i / 48)) for r in (.93, 1.26) for i in range(96)]
-    K.mesh("c_wplate", v, [(i, (i + 1) % 96, 96 + (i + 1) % 96, 96 + i) for i in range(96)], wall)
+    wy = lambda x: -math.sqrt(2.20 ** 2 - x * x)          # the bezel follows the curve of the wall
+    v = [(r * math.cos(PI * i / 48), wy(r * math.cos(PI * i / 48)), 1.66 + r * math.sin(PI * i / 48)) for r in (.93, 1.12, 1.30, 1.44) for i in range(96)]
+    K.mesh("c_wplate", v, [(j * 96 + i, j * 96 + (i + 1) % 96, (j + 1) * 96 + (i + 1) % 96, (j + 1) * 96 + i) for j in range(3) for i in range(96)], pan)
+    for k in range(24):
+        a = (k + .5) * PI / 12
+        K.prim("uv_sphere", "c_wr", brass, None, loc=(1.32 * math.cos(a), wy(1.32 * math.cos(a)) + .01, 1.66 + 1.32 * math.sin(a)), scale=(.03,) * 3, segments=12, ring_count=8)
+    for z in (.52,):                                  # belts of rivets round the whole cabin
+        K.prim("torus", "c_belt", cream, None, loc=(0, 0, z), major_radius=rad * (.985 if z < 2.4 else .93), minor_radius=.035, major_segments=128)
+        for k in range(56):
+            a = k * 2 * PI / 56
+            q = rad * (.985 if z < 2.4 else .93) - .03
+            K.prim("uv_sphere", "c_rv", brass, None, loc=(q * math.sin(a), q * math.cos(a), z), scale=(.022,) * 3, segments=10, ring_count=6)
     # the door
     D = K.empty("door", (0, 2.16, 1.45))
     K.prim("torus", "d_ring", stl, D, rot=(PI / 2, 0, 0), major_radius=.74, minor_radius=.09, major_segments=96, minor_segments=20)
@@ -151,7 +161,7 @@ def cabin(front=True):
     ndl = K.pbr("c_nd", (.8, .03, .02), .4)
     leds = [K.pbr("c_l%d" % i, c, .3, emit=c, es=4) for i, c in enumerate(((1, .35, .05), (.1, .9, .55), (.15, .55, 1), (1, .8, .1)))]
     for sx in (-1, 1):
-        for a, z in ((1.05, 1.95), (1.05, 1.5), (1.35, 1.72), (1.35, 1.27), (1.62, 1.95), (1.62, 1.5)):
+        for a, z in ((1.05, 1.95), (1.05, 1.5), (1.35, 1.72), (1.35, 1.27), (1.62, 1.95), (1.62, 1.5), (2.2, 2.0), (2.2, 1.5), (2.2, 1.05), (1.92, 1.75), (1.92, 1.25)):
             s, c = math.sin(sx * a) * 2.2, math.cos(a) * 2.2
             E = K.empty("dial", (s, c, z))
             E.rotation_euler = (0, 0, -sx * a)
@@ -174,6 +184,7 @@ def cabin(front=True):
     alarm = K.light("POINT", (.0, 1.75, 2.45), 0, (1, .05, .02), .06)
     amb = K.light("AREA", (0, -1.0, 2.7), 26, (1, .62, .36), 1.6, (0, .3, 0))
     sea = K.light("AREA", (0, -2.05, 1.7), 34, (.10, .62, 1), 1.3, (0, 0, 1.4))
+    K.light("AREA", (-1.9, -.2, 2.2), 30, (.55, .8, 1), .9, (0, 0, 1.4))
     return dict(door=D, wheel=Wh, lamp=Lp, key=key, alarm=alarm, amb=amb, sea=sea)
 
 

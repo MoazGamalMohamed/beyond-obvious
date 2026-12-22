@@ -15,14 +15,46 @@ try:
 except ImportError:            # finish.py reads this file outside Blender
     pass
 INK = (.0010, .004, .016)
+HANG = (K.HANG["L"], K.HANG["R"]) if "K" in globals() else None
+UP = ((.42, -.22, 1.80, -1.3, 0), (-.42, -.22, 1.80, -1.3, 0))
+GUARD = ((.20, -.36, 1.42, -1.0, .6), (-.20, -.36, 1.42, -1.0, .6))
+MOUTH = ((.10, -.26, 1.52, -.9, 1.2), (-.10, -.26, 1.52, -.9, 1.2))
+GLASS = ((.30, -.46, 1.56, -1.3, 0), (-.30, -.46, 1.56, -1.3, 0))
+NOW = [0.]
+
+
+def hands(z, a, b=None, u=1., wob=0.):
+    """Blend two poses of both hands; wob adds a tremble."""
+    b = b or a
+    q = wob * .012 * math.sin(NOW[0] * 31)
+    L, R = (K.mixp(x, y, u) for x, y in zip(a, b))
+    K.arms(z, (L[0], L[1], L[2] + q, L[3], L[4]), (R[0], R[1], R[2] - q, R[3], R[4]))
+
+
+def live(f):
+    def make(S, T):
+        a = f(S, T)
+
+        def anim(t, lt, u):
+            NOW[0] = t
+            return a(t, lt, u)
+        return anim
+    return make
+
+
+def cam(loc, tgt, lens=35, focus=None, fstop=2.8, roll=0.):
+    """Deep focus: both heroes and the set stay sharp (moaz: no fuzzy pictures)."""
+    t = NOW[0]                                            # a hand-held camera: it breathes, it is never frozen
+    loc = (loc[0] + .014 * math.sin(t * 1.3), loc[1] + .012 * math.sin(t * 1.7 + 1), loc[2] + .010 * math.sin(t * 2.1 + 2))
+    K.cam(loc, tgt, lens, focus, fstop * 4.5, roll + .007 * math.sin(t * .9))
 
 
 def shots(T):
     w = T.w
-    return [dict(t0=0, f=s_door), dict(t0=w(0) - .25, f=s_two), dict(t0=w(2) - .12, f=s_sea), dict(t0=w(3) - .35, f=s_gulp),
-            dict(t0=T.k[1][0] - .25, f=s_brave), dict(t0=w(6) - .45, f=s_window), dict(t0=w(7) - .1, f=s_behind),
-            dict(t0=w(9) - .05, f=s_lunge), dict(t0=w(10) - .12, f=s_mouth), dict(t0=w(11) - .1, f=s_dinner),
-            dict(t0=w(12) - .15, f=s_who), dict(t0=w(14) - .3, f=s_relief), dict(t0=T.k[2][0] - .3, f=s_freeze), dict(t0=w(15, 3) - .1, f=s_turn)]
+    return [dict(t0=0, f=live(s_door)), dict(t0=w(0) - .25, f=live(s_two)), dict(t0=w(2) - .12, f=live(s_sea)), dict(t0=w(3) - .35, f=live(s_gulp)),
+            dict(t0=T.k[1][0] - .25, f=live(s_brave)), dict(t0=w(6) - .45, f=live(s_window)), dict(t0=w(7) - .1, f=live(s_behind)),
+            dict(t0=w(9) - .05, f=live(s_lunge)), dict(t0=w(10) - .12, f=live(s_mouth)), dict(t0=w(11) - .1, f=live(s_dinner)),
+            dict(t0=w(12) - .15, f=live(s_who)), dict(t0=w(14) - .3, f=live(s_relief)), dict(t0=T.k[2][0] - .3, f=live(s_freeze)), dict(t0=w(15, 3) - .1, f=live(s_turn))]
 
 
 def s_door(S, T):
@@ -32,7 +64,7 @@ def s_door(S, T):
     def anim(t, lt, u):
         C.knock(c, t, T.k[0])
         c["alarm"].data.energy = 14 + 12 * math.sin(t * 5)
-        K.cam((.55 - .10 * u, .55 + .35 * ease(u), 1.18), (.0, 2.1, 1.47), 32, (0, 1.95, 1.45), 2.4)
+        cam((.55 - .10 * u, .55 + .35 * ease(u), 1.18), (.0, 2.1, 1.47), 32, (0, 1.95, 1.45), 2.4)
     return anim
 
 
@@ -53,8 +85,10 @@ def s_two(S, T):
         a = ease(seg(lt, .0, .35))
         k = ease(seg(lt, b0 - .1, b0 + .3))
         C.act(t, T.amp(t, "B"), look=(lerp(.9, .8, k), .3), wide=1 - .3 * k, brow=-1, yaw=lerp(-.7 * (1 - a), .55, k), nod=.05, arms=(.9 * a, .9 * a), shake=1)
+        g = ease(seg(lt, b0 + .7, b0 + 1.1)) * (1 - ease(seg(lt, b0 + 2.3, b0 + 2.8)))
+        hands(z, HANG, (K.HANG["L"], (-.42, -.40, 1.34 + .05 * math.sin(lt * 9), -.2, .9)), g)
         K.face(z, brows=.2, lids=.1, jaw=T.amp(t, "Z"), yaw=lerp(-.05, -.42, ease(seg(lt, b0 + .9, b0 + 1.3))), pitch=.18 - .16 * k, blink=lt - .7)
-        K.cam((-.10 + .12 * u, -1.92 + .22 * ease(u), 1.44), (-.02, .2, 1.36), 27, (0, -.2, 1.4), 3.2)
+        cam((-.75 + 1.15 * ease(u), -1.95 + .30 * ease(u), 1.30 + .22 * u), (-.02, .2, 1.36), 27, (0, -.2, 1.4), 3.2)
     return anim
 
 
@@ -83,7 +117,7 @@ def s_sea(S, T):
             j[0].location = p + Vector((.1 * math.sin(t + ph), 0, .28 * lt))
             j[0].rotation_euler = (.18 * math.sin(t * .6 + ph), .22 * math.cos(t * .5 + ph), 0)
         r = 9.5 + 5.5 * ease(u)                                 # pull back: the sub is tiny in a sea of light
-        K.cam((.8, -r, .4 + .6 * u), (0, 0, -.2 - .3 * lt), 27)
+        cam((.8, -r, .4 + .6 * u), (0, 0, -.2 - .3 * lt), 27)
         return {"depth": 1000}
     return anim
 
@@ -97,27 +131,30 @@ def s_gulp(S, T):
         C.knock(c, t, [])
         k = ease(seg(lt, on - .45, on - .1))
         C.act(t, 0, look=(.8, .3), wide=.8, brow=-1, yaw=.5, shake=1)
+        hands(z, HANG, MOUTH, ease(seg(lt, on - .2, on + .5)), 1)
         K.face(z, brows=.1 + .9 * k, lids=.05 + .95 * k, jaw=T.amp(t, "Z"), yaw=lerp(-.40, 0, k), pitch=.02, blink=lt - .35)
-        K.cam((.10, -1.55 + .75 * ease(u), 1.64), (.08, 0, 1.63), 40, (.12, -.13, 1.66), 2.2)
+        cam((.10, -1.55 + .75 * ease(u), 1.64), (.08, 0, 1.63), 40, (.12, -.13, 1.66), 2.2)
     return anim
 
 
 def s_brave(S, T):
     """Seen from the door: Ziad in front, Burghi hiding behind him; the window is black behind them."""
     c = C.cabin()
-    c["sea"].data.energy = 60
-    z, b = pair(c, .10, -.38, PI_ + 0, PI_ - .25, zy=.15, by=-.42)
+    c["sea"].data.energy = 90
+    K.light("AREA", (1.5, 1.7, 2.3), 70, (1, .86, .7), .8, (0, .1, 1.5))
+    z, b = pair(c, .16, -.52, PI_ + 0, PI_ - .25, zy=.15, by=-.30)
     b0 = T.w(5) - T.k[1][0] + .25
 
     def anim(t, lt, u):
         C.knock(c, t, T.k[1])
-        c["alarm"].data.energy = 45 + 30 * math.sin(t * 6)
+        c["alarm"].data.energy = 10 + 8 * math.sin(t * 6)
         k = ease(seg(lt, b0 - .1, b0 + .2))
         h = max([math.exp(-8 * (t - q)) for q in T.k[1] if t >= q] or [0])
         C.act(t, T.amp(t, "B"), look=(-.3, .2), wide=1, brow=-1, yaw=-.15, tilt=-.12, arms=(1.2 + .5 * k * math.sin(t * 14), 1.2 + .5 * k * math.sin(t * 14 + 1)), shake=1)
-        b.location.x = -.38 - .16 * k
+        b.location.x = -.52 - .10 * k
+        hands(z, GUARD, UP, .55 * h, 1)
         K.face(z, brows=.8 * h + .35, lids=.3 + .7 * h, jaw=T.amp(t, "Z"), yaw=.0 + .35 * k, pitch=-.03, lean=-.06 * h, blink=lt - 1.6)
-        K.cam((.25, 1.86 - .28 * ease(u), 1.30), (-.05, 0, 1.48), 25, (0, .2, 1.5), 3.2)
+        cam((.65 - .8 * ease(u), 1.80 - .25 * ease(u), .62 + .1 * u), (-.08, 0, 1.42), 21, (0, .2, 1.5), 3.2, .10 - .2 * u)
     return anim
 
 
@@ -146,8 +183,9 @@ def s_window(S, T):
         x = L.location.x
         k = ease(seg(lt, .2, .7))
         C.act(t, 0, look=(x * 1.2, 0), wide=.7, brow=-.6, yaw=x * .35, nod=.02)
+        hands(z, HANG, GLASS, k)
         K.face(z, brows=.3 + .7 * k, lids=.3 + .5 * k, jaw=max(T.amp(t, "Z"), .12), yaw=x * .5, pitch=.02, blink=lt - 1.3)
-        K.cam((.42 - .3 * u, -5.1 + .7 * ease(u), 1.60), (0, -1.5, 1.66), 38, (0, -1.6, 1.7), 2.4)
+        cam((.42 - .3 * u, -5.1 + .7 * ease(u), 1.60), (0, -1.5, 1.66), 38, (0, -1.6, 1.7), 2.4)
     return anim
 
 
@@ -187,8 +225,9 @@ def s_behind(S, T):
         glow.data.energy = 5 * ease(seg(u, .45, 1))
         k = ease(seg(lt, .1, .5)) * (1 - ease(seg(u, .62, .75)))
         C.act(t, T.amp(t, "B"), look=(.7, .1), wide=.8, brow=-1, yaw=1.15 * k)
+        hands(z, HANG, (K.HANG["L"], (-.22, -.60, 1.52, 0, 1.5)), ease(seg(lt, .0, .5)) * (1 - ease(seg(u, .6, .8))))
         K.face(z, brows=.5, lids=.4, jaw=T.amp(t, "Z"), yaw=-1.0 * ease(seg(u, .45, .6)), pitch=0, blink=lt - 1)
-        K.cam((.02, 1.05 - .35 * ease(u), 1.62), (0, -3, 1.62), 30, 4.6, 2.6)
+        cam((.02, 1.05 - .35 * ease(u), 1.62), (0, -3, 1.62), 30, 4.6, 2.6)
     return anim
 
 
@@ -211,8 +250,9 @@ def s_lunge(S, T):
         H.location = (0, lerp(-5.6, -3.55, k), 1.55)
         s = .045 * math.exp(-5 * max(0, lt - .6)) * (lt > .6)
         C.act(t, T.amp(t, "B"), look=(0, 0), wide=1, brow=-1, arms=(2.4 * k, 2.4 * k), shake=2)
+        hands(z, HANG, UP, k, 1)
         K.face(z, brows=1, lids=1, jaw=.3, yaw=0, pitch=-.1 * k, lean=-.1 * k)
-        K.cam((s * math.sin(lt * 90), .75 - .5 * k, 1.60 + s * math.cos(lt * 77)), (0, -3, 1.62), 27, 4.0, 3.2)
+        cam((s * math.sin(lt * 90), .75 - .5 * k, 1.60 + s * math.cos(lt * 77)), (0, -3, 1.62), 27, 4.0, 3.2)
     return anim
 
 
@@ -251,8 +291,9 @@ def s_mouth(S, T):
         for J, s in zip(jaws, (1, -1)):
             J.location.z = s * (.16 + .05 * math.sin(lt * 5) - .10 * ease(u))
         C.act(t, .8 + .2 * math.sin(t * 40), look=(0, 0), wide=1, brow=-1, arms=(2.6, 2.6), shake=3)
+        hands(z, UP, UP, 1, 3)
         K.face(z, brows=1, lids=1, jaw=max(.55, T.amp(t, "Z")), yaw=.05 * math.sin(t * 30), pitch=-.05, lean=-.03)
-        K.cam((.06 * math.sin(lt * 1.3), -5.55 + .25 * u, 1.62), (0, -1.5, 1.66), 36, (0, -1.6, 1.7), 4)
+        cam((.06 * math.sin(lt * 1.3), -5.55 + .25 * u, 1.62), (0, -1.5, 1.66), 36, (0, -1.6, 1.7), 4)
     return anim
 
 
@@ -281,7 +322,7 @@ def s_dinner(S, T):
         K.swim(f, -lt * 13, .2)
         sh = .05 * math.exp(-9 * max(0, lt - snap)) * (lt > snap)
         an = -.62 - .30 * ease(u)
-        K.cam((-1.6 + 6.2 * math.sin(an) + sh * math.sin(lt * 90), -6.2 * math.cos(an), -.55 + .5 * u), (-1.55, 0, .30), 40, (-2.0, -.3, .4), 4)
+        cam((-1.6 + 6.2 * math.sin(an) + sh * math.sin(lt * 90), -6.2 * math.cos(an), -.55 + .5 * u), (-1.55, 0, .30), 40, (-2.0, -.3, .4), 4)
     return anim
 
 
@@ -296,8 +337,9 @@ def s_who(S, T):
         k = ease(seg(lt, b0 - .1, b0 + .25))
         y = ease(seg(lt, you - .35, you))
         C.act(t, T.amp(t, "B"), look=(.95, .15 + .2 * y), wide=.2, brow=lerp(-.6, 1, k), yaw=lerp(.2, .75, y), nod=-.05 * y, arms=(.0, lerp(.9 * k, 1.75, y)), blink=lt - b0 - .7)
+        hands(z, HANG, ((.06, -.24, 1.36, .2, 1.5), K.HANG["R"]), y)
         K.face(z, brows=.5 + .5 * y, lids=.35 + .65 * y, jaw=max(T.amp(t, "Z"), .35 * ease(seg(lt, you + .3, you + .6))), yaw=lerp(-.55, -.45, k), pitch=.10 - .1 * y, blink=lt - .5)
-        K.cam((.05 + .1 * u, -1.75 + .35 * ease(u), 1.46), (.02, 0, 1.40), 30, (0, -.2, 1.45), 2.8)
+        cam((-1.55 + .9 * ease(u), -1.45 - .25 * u, .78 + .25 * u), (.05, 0, 1.36), 24, (0, -.2, 1.45), 2.8, -.06)
     return anim
 
 
@@ -318,15 +360,16 @@ def s_relief(S, T):
         H.location = (-.55 - .8 * u, -5.2 - 6.5 * ease(u), 1.75 + .7 * u)
         k = ease(seg(lt, .15, .6))
         C.act(t, 0, look=(.5, .2), wide=.1, brow=-.2, yaw=-.3, blink=lt - 1.4)
+        hands(z, HANG, (K.HANG["L"], (-.40, -.20, 1.82, -1.3, 0)), ease(seg(lt, .35, .7)))
         K.face(z, brows=.75, lids=.1, jaw=T.amp(t, "Z"), yaw=lerp(.9, .0, k), pitch=-.05 + .04 * math.sin(lt * 9) * (T.amp(t, "Z") > .1), blink=lt - .1)
-        K.cam((.10, 1.72 - .15 * u, 1.52), (-.08, -.4, 1.56), 27, (.2, .3, 1.6), 3.4)
+        cam((-.75 + .9 * ease(u), 1.70 - .15 * u, 1.62 - .1 * u), (-.08, -.4, 1.52), 25, (.2, .3, 1.6), 3.4)
     return anim
 
 
 def s_freeze(S, T):
     """Knock, knock, knock: two smiles die."""
     c = C.cabin()
-    z, b = pair(c, .34, -.42, zy=0, by=.12)
+    z, b = pair(c, -.36, .44, PI_, PI_, zy=-.15, by=-.2)
 
     def anim(t, lt, u):
         C.knock(c, t, T.k[2])
@@ -334,8 +377,9 @@ def s_freeze(S, T):
         k = ease(seg(t, T.k[2][0] + .02, T.k[2][0] + .25))
         q = ease(seg(t, T.w(15) + .5, T.w(15) + 1.2))
         C.act(t, T.amp(t, "B"), look=(.5 * q, .1), wide=k, brow=lerp(.6, -1, k), yaw=.25 * q, arms=(.0, 1.5 * q), shake=k)
-        K.face(z, brows=.5 + .5 * k, lids=-.1 + 1.1 * k, jaw=.28 * (1 - k) + .12, yaw=-.10 * q, pitch=.02)
-        K.cam((.0, -1.80 + .40 * ease(u), 1.46), (-.01, 0, 1.37), 30, (0, -.25, 1.45), 2.8)
+        hands(z, (K.HANG["L"], (-.40, -.20, 1.82, -1.3, 0)), HANG, k, k)
+        K.face(z, brows=.5 + .5 * k, lids=-.1 + 1.1 * k, jaw=.28 * (1 - k) + .12, yaw=-.10 * q, pitch=-.22 * k)
+        cam((.0 + .25 * u, 1.72, 2.62 - .5 * ease(u)), (0, -.25, 1.15), 20, (0, -.25, 1.45), 2.8)
     return anim
 
 
@@ -350,7 +394,7 @@ def s_turn(S, T):
         c["key"].data.energy = 34
         c["alarm"].data.energy = 70 * (.65 + .35 * math.sin(t * 6))
         c["wheel"].rotation_euler = (0, 1.5 * ease(seg(lt, .9, T.k[3][0] - t1)), 0)
-        K.cam((.0, .1 + .95 * ease(seg(lt, 0, T.k[3][0] - t1)), 1.45), (0, 2.1, 1.45), 30, (0, 1.95, 1.45), 2.2)
+        cam((.0, .1 + .95 * ease(seg(lt, 0, T.k[3][0] - t1)), 1.45), (0, 2.1, 1.45), 30, (0, 1.95, 1.45), 2.2)
         return {"fade": float(t >= T.k[3][0]), "title": ease(seg(t, T.k[3][0], T.k[3][0] + .12)) * (t >= T.k[3][0])}
     return anim
 

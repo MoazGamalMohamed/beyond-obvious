@@ -489,9 +489,29 @@ def presenter():
         bpy.context.view_layer.update()
         b = P["IK-MSTR-Wrist." + sd]
         T = Matrix.Translation(b.head)
+        WREST[sd] = (b.matrix.copy(), T.inverted())
         b.matrix = Matrix.Translation((.30 * k, -.16, .98)) @ Matrix.Rotation(1.3 * k, 4, "Y") @ T.inverted() @ b.matrix
     bpy.context.view_layer.update()
     return rig
+
+
+WREST = {}
+HANG = {"L": (.30, -.16, .98, 1.3, 0.), "R": (-.30, -.16, .98, 1.3, 0.)}
+
+
+def arms(rig, L=None, R=None):
+    """Move the hands. Each = (x, y, z, drop, turn) in the character's own space (it looks to -y, its left hand is +x):
+    drop 1.3 = hand hangs down, 0 = level, -1.3 = fingers up; turn swings the hand forward. None = hanging."""
+    for sd, k, v in (("L", 1, L), ("R", -1, R)):
+        x, y, z, d, tz = v or HANG[sd]
+        M0, Ti = WREST[sd]
+        b = rig.pose.bones["IK-MSTR-Wrist." + sd]
+        b.matrix = Matrix.Translation((x, y, z)) @ Matrix.Rotation(-tz * k, 4, "Z") @ Matrix.Rotation(d * k, 4, "Y") @ Ti @ M0
+        bpy.context.view_layer.update()
+
+
+def mixp(a, b, u):
+    return tuple(lerp(p, q, u) for p, q in zip(a, b))
 
 
 def face(rig, brows=0., lids=0., jaw=0., yaw=0., pitch=0., lean=0., blink=9.):

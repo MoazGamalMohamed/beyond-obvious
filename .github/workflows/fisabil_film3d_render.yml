@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 12        # leave job slots for the daily posting workflows
+      max-parallel: 20        # moaz Dec 22: long films come first
       matrix:
         s: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
