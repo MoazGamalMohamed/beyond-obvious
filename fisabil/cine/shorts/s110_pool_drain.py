@@ -16,7 +16,7 @@ SCRIPT = os.path.join(HERE, "films", "shorts", "S110_pool_drain.md")
 PRE = "FS-P110"; SECTION = {3, 6, 10}
 WS, PB, PX0, PX1 = 1050, 1720, 40, 760                      # water surface, pool bottom, pool walls
 DX = 420                                                   # drain centre
-MOT = (985, 950)                                           # pump on the deck
+MOT = (950, 950)                                           # pump on the deck
 POOL = (20, 70, 110)
 HAIR = (150, 100, 60)
 KS2 = 2.0
@@ -123,7 +123,7 @@ def shot(c, i, u, d, t):
         bubbles(c, r["head"][0], r["head"][1] - 40, t, n=6, rise=380, a=0.8)
     elif i == 2:                                 # it is connected to a pump that pulls the water all the time
         cam(c, 1.0, CX, 1150, t=t); pool(c, t, flow=1.0, flow_c=YEL)
-        stroke(c, circle(MOT[0], MOT[1], 120), YEL, 6, seg(u, 0.2 * d, 0.4 * d), glow=0.9)
+        stroke(c, circle(MOT[0], MOT[1], 105), YEL, 6, seg(u, 0.2 * d, 0.4 * d), glow=0.9)
         label(c, "الموتور", MOT[0] - 30, MOT[1] - 160, 62, YEL, seg(u, 0.2 * d, 0.4 * d))
         inflow(c, t, 0.9, CYAN)
     elif i == 3:                                 # suction through a small opening makes a very large force
