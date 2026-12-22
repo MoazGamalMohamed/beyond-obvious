@@ -77,7 +77,7 @@ class Rex:
         self.lids = lid_pair(H, .125, .235, -.46, .42, K.pbr("rxl", (.02, .26, .22), .45, coat=.3, bump=.2, bscale=30))
         self.pouch = K.prim("uv_sphere", "pch", K.pbr("rxp", (.96, .16, .14), .30, coat=.6, sss=.35), self.neck, loc=(0, -.27, -.36), scale=(.01,) * 3, segments=64, ring_count=40)
         self.arms = []
-        for q in (-1, 1):
+        for q in (-1, 1) if body else ():
             A = K.empty("ra", (q * .50, -.17, -1.12), self.neck)
             K.tube("a0", [(0, .06, .04), (q * .05, -.10, -.10), (q * .02, -.30, -.08)], .085, sk0(), A, taper=(1.15, .95, .7))
             for w in (-1, 1):
@@ -274,6 +274,21 @@ def hen(loc=(0, 0, 0), rot=0., s=1.):
             K.tube("l1", [(0, 0, -.145), (.05 * math.sin(a), -.05 * math.cos(a), -.140), ((.09 if a != PI else .05) * math.sin(a), -(.09 if a != PI else .05) * math.cos(a), -.153)], .010, og, L, taper=(1.1, 1, .35))
         LG.append(L)
     return dict(root=R, body=B, legs=LG, eyes=Z5.eyes(B, .026, .047, -.215, .515))
+
+
+def dove(loc=(0, 0, 0), rot=0., s=1.):
+    """Returns (root, throat balloon, eyes)."""
+    R = K.empty("dv", loc)
+    R.rotation_euler.z, R.scale = rot, (s,) * 3
+    beast("dove", skin("dvs", rough=.6, bump=.35, scale=90., coat=.05), R)
+    og = K.pbr("dvo", (.95, .22, .16), .4, coat=.4)
+    K.prim("cone", "dk", K.pbr("dvk", (.12, .10, .12), .3, coat=.5), R, loc=(0, -.195, .338), rot=(PI / 2 + .2, 0, 0), radius1=.014, radius2=.002, depth=.050, vertices=20)
+    for q in (-1, 1):
+        K.tube("dl", [(q * .035, .02, .10), (q * .037, .03, .05), (q * .037, .015, .0)], .008, og, R)
+        for a in (-.6, 0, .6):
+            K.tube("dl", [(q * .037, .015, .004), (q * .037 + .045 * math.sin(a), .015 - .045 * math.cos(a), .0)], .006, og, R, taper=(1, .4))
+    P = K.prim("uv_sphere", "dp", K.pbr("dvp", (.08, .45, .38), .3, coat=.6, sss=.2, col2=(.45, .10, .45), cscale=14.), R, loc=(0, -.13, .24), scale=(.01,) * 3, segments=40, ring_count=28)
+    return R, P, Z5.eyes(R, .019, .036, -.160, .362)
 
 
 # ---------------------------------------------------------------- the place

@@ -186,6 +186,24 @@ def hen():
     save("hen", d, ax, paint)
 
 
+def dove():
+    """A pigeon with an idea of its own importance. 0.34 long, stands at 0 (legs in court.py)."""
+    p, ax = grid((-.16, -.24, .04), (.16, .34, .42), 170)
+    q = np.abs(p) * F((1, 0, 0)) + p * F((0, 1, 1))
+    d = ell(p, (0, .02, .17), (.095, .155, .095))
+    d = chain(p, d, [(0, -.09, .21), (0, -.115, .30), (0, -.13, .345)], [.070, .048, .050], .05)
+    d = smin(d, ell(p, (0, .22, .165), (.062, .11, .020)), .05)
+    d = smin(d, ell(q, (.088, .06, .18), (.026, .135, .062)), .012)
+    def paint(v, n):
+        x, y, z = v.T
+        c = mix((.42, .48, .62), (.60, .64, .74), .5 + .5 * np.sin(y * 40))
+        k = st(z, .20, .26) * st(-y, .02, .07) * st(-z, -.32, -.29)
+        c = c * (1 - k[:, None]) + mix((.02, .52, .34), (.50, .08, .48), .5 + .5 * np.sin(z * 90)) * k[:, None]
+        b = st(np.abs(x), .07, .085) * (np.abs(np.sin(y * 24 + .6)) < .28) * (y > .05)
+        return c * (1 - b[:, None]) + F((.05, .05, .09)) * b[:, None]
+    save("dove", d, ax, paint)
+
+
 if __name__ == "__main__":
-    for f in sys.argv[1:] or ("rex_head", "rex_jaw", "rex_body", "trike", "longneck", "baby", "hen"):
+    for f in sys.argv[1:] or ("rex_head", "rex_jaw", "rex_body", "trike", "longneck", "baby", "hen", "dove"):
         globals()[f]()
