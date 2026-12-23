@@ -174,7 +174,7 @@ def bristle(loc=(0, 0, 0), s=1., seed=1, rot=0., green=True):
             z = 2.3 * j / 8
             a = a0 + 1.5 * j / 8
             rr = .26 * (1 - .55 * j / 8) + .28 * math.exp(-j * .9)
-            P.append((.25 * math.sin(z * 1.5) + rr * math.cos(a), .10 * math.sin(z * 2) + rr * math.sin(a), z - .06))
+            P.append((.25 * math.sin(z * 1.5) + rr * math.cos(a), .10 * math.sin(z * 2) + rr * math.sin(a), z - (.45 if j == 0 else .06)))
         K.tube("br", P, .20, w if k % 3 else d, E, [1.15, 1, .95, .9, .8, .7, .62, .5, .34])
         T.append(P)
     B = []
@@ -291,7 +291,7 @@ def peaks(seed=1, y=30, col=(.10, .16, .26), snow_=(.85, .90, 1), n=7, tall=9.):
     for i in range(n):
         x, hh, w = -26 + 52 * i / (n - 1) + q.uniform(-2, 2), tall * q.uniform(.6, 1.15), q.uniform(5, 8)
         N_, M = 60, 26
-        v = [(x, y, hh)]
+        v = [(x, y + i % 3 * 2, hh - .85)]
         for j in range(1, M):
             u = j / (M - 1)
             for k in range(N_):
@@ -405,3 +405,70 @@ def hold(E, z=.13, tilt=0., side=None):
     s = side or max(P, key=lambda k: P[k].z)
     E.location, E.rotation_euler = P[s] + Vector((0, -.05, z)), (0, tilt, 0)
     return P[s]
+
+
+# ---------------------------------------------------------------- the people of the cases
+def person(kind, loc=(0, 0, 0), rot=0., s=1.):
+    """student (1964, cap and rucksack), reader (a sofa, a hood), cedar (the scientist from Japan), expert1-3 (three opinions), viking1-3."""
+    import wire as W
+    W.KIND.update(
+        student=dict(skin=(.84, .54, .40), cloth=(.80, .30, .06), pants=(.16, .22, .14), hair=(.34, .13, .04), w=.92, h=1.08),
+        reader=dict(skin=(.70, .40, .27), cloth=(.10, .34, .52), pants=(.10, .10, .16), hair=(.03, .02, .02), w=.96, h=1.02),
+        cedar=dict(skin=(.86, .60, .46), cloth=(.92, .92, .88), pants=(.10, .16, .20), hair=(.018, .014, .016), w=.84, h=1.0),
+        expert1=dict(skin=(.84, .54, .42), cloth=(.30, .04, .07), pants=(.09, .06, .08), hair=(.66, .62, .58), w=1.14, h=1.02),
+        expert2=dict(skin=(.44, .25, .16), cloth=(.06, .22, .24), pants=(.08, .08, .12), hair=(.05, .04, .04), w=.90, h=1.16),
+        expert3=dict(skin=(.86, .58, .46), cloth=(.62, .40, .08), pants=(.20, .12, .06), hair=(.52, .20, .05), w=1.02, h=.94),
+        viking1=dict(skin=(.84, .50, .38), cloth=(.10, .24, .34), pants=(.20, .12, .07), hair=(.80, .34, .05), w=1.22, h=1.10),
+        viking2=dict(skin=(.86, .56, .44), cloth=(.46, .10, .05), pants=(.12, .10, .10), hair=(.86, .62, .22), w=1.04, h=1.16),
+        viking3=dict(skin=(.80, .48, .36), cloth=(.22, .28, .10), pants=(.16, .09, .05), hair=(.30, .12, .04), w=1.12, h=1.0))
+    F = W.Folk(kind, loc, rot, s)
+    H, B = F.H, F.B
+    L = W.KIND[kind]
+    ha = K.pbr("pha" + kind, L["hair"], .6, bump=.6, bscale=36, coat=.15)
+    q = random.Random(kind)
+    if kind == "student":
+        c = K.pbr("scp", (.10, .30, .32), .75, bump=.2, bscale=40)
+        V.lathe("cp", [(.244, 0), (.246, .06), (.20, .14), (.10, .18), (0, .185)], c, H, n=50).location = (0, .01, .335)
+        K.prim("cylinder", "cp", c, H, loc=(0, -.20, .345), rot=(.12, 0, 0), scale=(.9, .85, 1), radius=.18, depth=.016, vertices=40)
+        k = K.pbr("rck", (.36, .20, .07), .85, bump=.4, bscale=30)
+        K.prim("cube", "rk", k, B, loc=(0, .32, .70), scale=(.19, .11, .22), bevel=.07, size=2)
+        K.prim("cylinder", "rk", K.pbr("rll", (.75, .14, .05), .8), B, loc=(0, .32, .98), rot=(0, PI / 2, 0), radius=.075, depth=.46, vertices=30, bevel=.02)
+    elif kind == "reader":
+        V.lathe("hd", [(.16, -.06), (.27, -.02), (.30, .05), (.25, .12), (.21, .10)], F.cl, B, n=50).location = (0, .03, .90 * L["h"])
+        for i in range(22):
+            a = q.uniform(.1, 2.9) + PI * .02
+            K.prim("ico_sphere", "cu", ha, H, loc=(.19 * math.cos(a * 2.2), .02 + .13 * math.sin(a * 2.2), .40 + q.uniform(-.03, .08)), subdivisions=3, radius=q.uniform(.055, .08))
+        bk = K.pbr("5k", (.01, .01, .02), .04, coat=1.)
+        for s_ in (-1, 1):
+            K.prim("torus", "gl", bk, H, loc=(s_ * .082, -.255, .262), rot=(PI / 2, 0, 0), major_radius=.068, minor_radius=.008, major_segments=36)
+    elif kind == "cedar":
+        for s_ in (-1, 1):                                                               # a straight black bob
+            K.tube("bb", [(0, -.03, .46), (s_ * .20, -.02, .40), (s_ * .245, .02, .22), (s_ * .225, .0, .06)], .062, ha, H, taper=(.7, 1.1, 1.2, .8))
+        K.prim("ico_sphere", "bb", ha, H, loc=(0, .10, .20), scale=(.235, .16, .23), subdivisions=4)
+        K.tube("bb", [(-.19, -.145, .375), (0, -.215, .405), (.19, -.145, .375)], .042, ha, H)
+        for s_ in (-1, 1):
+            K.tube("lb", [(s_ * .05, -.20, .84), (s_ * .10, -.262, .72), (s_ * .035, -.275, .56)], .018, K.pbr("lbl", (.62, .70, .72), .7), B)
+    elif kind.startswith("expert"):
+        V.lathe("bt", [(0, -.05), (.05, -.035), (.015, 0), (.05, .035), (0, .05)], K.pbr("bow" + kind, (.95, .60, .10) if kind != "expert3" else (.10, .40, .42), .5), B, n=30).location = (0, -.215, .845 * L["h"])
+        bpy.data.objects[B.children[-1].name].rotation_euler = (0, PI / 2, 0)
+        if kind != "expert2":
+            for i in range(9):
+                a = -1.5 + 3. * i / 8
+                K.prim("ico_sphere", "bw", ha, H, loc=(.225 * math.sin(a), .10 + .11 * math.cos(a), .20 + .02 * (i % 2)), subdivisions=3, radius=.062)
+        K.prim("torus", "mn", K.pbr("gol", (1, .66, .22), .22, 1.), H, loc=(.082, -.262, .262), rot=(PI / 2, 0, 0), major_radius=.066, minor_radius=.007, major_segments=36)
+    elif kind.startswith("viking"):                                                      # no horns. see scene 11
+        ir, bz = K.pbr("vir", (.36, .38, .42), .35, 1., bump=.15, bscale=20), K.pbr("vbz", (.80, .42, .14), .35, 1.)
+        V.lathe("vh", [(.262, 0), (.255, .08), (.20, .18), (.10, .25), (0, .28)], ir, H, n=56).location = (0, .01, .345)
+        K.prim("torus", "vh", bz, H, loc=(0, .01, .36), scale=(1, 1, 1.8), major_radius=.258, minor_radius=.017, major_segments=50)
+        K.prim("cube", "vh", bz, H, loc=(0, -.258, .315), scale=(.020, .010, .075), bevel=.006, size=2)
+        for i in range(34):
+            a, b = lerp(-1.3, 1.3, (i % 9) / 8), .5 * (i // 9)
+            x = .205 * math.sin(a)
+            K.prim("ico_sphere", "bd", ha, H, loc=(x * (1 - .2 * b), -.185 * math.cos(a) - .02, .10 - .095 * b - .05 * math.cos(a)), subdivisions=3, radius=q.uniform(.055, .074))
+        for s_ in (-1, 1):
+            K.tube("bp", [(s_ * .05, -.24, -.06), (s_ * .06, -.27, -.17), (s_ * .05, -.26, -.27)], .038, ha, H, taper=(1.1, .9, .5))
+            K.prim("torus", "bp", bz, H, loc=(s_ * .055, -.268, -.20), major_radius=.032, minor_radius=.009, major_segments=20)
+            K.tube("mt", [(0, -.262, .135), (s_ * .09, -.262, .12), (s_ * .17, -.21, .07)], .034, ha, H, taper=(.9, 1.1, .3))
+        F.mouth.location = (0, -.268, .075)
+        V.lathe("fur", [(.12, .12), (.26, .06), (.29, 0), (.25, -.05), (.14, -.02)], K.pbr("fur", (.34, .22, .12), 1., bump=1., bscale=26), B, n=50, wave=.05).location = (0, .02, .82 * L["h"])
+    return F
