@@ -375,7 +375,7 @@ def s_help(S, T):
             o.location = (.75 + s, .95, 2.02 + .10 * v)
             o.scale = (.55 + .45 * (1 - v),) * 2 + (1,)
             o.rotation_euler = (.25, -.1, 0)
-            o.hide_render = v > .92
+            o.hide_render = True
         hands(z, HANG, ((.30, -.62, 1.02 + .03 * q, .0, 1.4), (-.06, -.62, .94 + .03 * q, .0, 1.4)), ease(seg(lt, .35, .7)))
         K.face(z, brows=.9, lids=.2, jaw=.3, yaw=.35, pitch=-.05, blink=lt - 1.0)
         S3.wear(z)
@@ -458,18 +458,18 @@ def s_redcard(S, T):
     return anim
 
 
-def twister(h=3.4, n=9000, r0=.10, r1=.85, col=((1, .60, .22), (.80, .36, .10), (1, .76, .40)), seed=1):
+def twister(h=3.4, n=9000, r0=.10, r1=.85, col=((.78, .34, .05), (.50, .18, .02), (.88, .46, .10)), seed=1):
     """A dust devil: thousands of grains on a spiral and some soft skirts. Returns move(t, at, lean, k)."""
     import nerves as W
     q = random.Random(seed)
     G = []
     for c in col:
         m = n // len(col)
-        D = W.Dots(m, c, .10, "tw", None)
-        a = np.array([(q.random(), q.uniform(0, 2 * PI), q.gauss(1, .16), q.uniform(.6, 1.4), q.choice((.004, .006, .008, .012))) for _ in range(m)])
+        D = W.Dots(m, c, .03, "tw", None)
+        a = np.array([(q.random(), q.uniform(0, 2 * PI), q.gauss(1, .16), q.uniform(.6, 1.4), q.choice((.003, .005, .007, .010))) for _ in range(m)])
         G.append((D, a))
     prof = lambda s: r0 + (r1 - r0) * s ** 1.5 + .16 * np.exp(-(s / .06) ** 2)
-    sk = [K.pbr("twk%d" % i, c, 1., alpha=a) for i, (c, a) in enumerate((((.95, .50, .16), .30), ((.70, .30, .08), .34), ((1, .66, .30), .22)))]
+    sk = [K.pbr("twk%d" % i, c, 1., alpha=a) for i, (c, a) in enumerate((((.80, .36, .07), .62), ((.56, .22, .03), .55), ((.88, .46, .12), .45)))]
     SK = []
     for i in range(3):
         nn, mm = 40, 26
