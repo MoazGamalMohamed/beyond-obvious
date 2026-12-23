@@ -47,10 +47,17 @@ def dawn(amp=.25, col=(.030, .15, .105), x=60, y1=70):
     return D.Sea(amp, col, x=x, y1=y1)
 
 
+def morning():
+    """Before the studio's windows: no moon, no stars, a gold morning in front of the night sky."""
+    for o in [o for o in bpy.data.objects if o.name.split(".")[0] in ("moo", "str")]:
+        bpy.data.objects.remove(o)
+    H_.gradient((0, 54, -26), (260, 90), [(0, (.03, .08, .05)), (.30, (.30, .20, .05)), (.345, (1., .58, .13)), (.46, (.62, .48, .18)), (.7, (.12, .28, .17)), (1, (.03, .15, .12))], .9)
+
+
 def s_bye(S, T):
     """And so we come to the end of our programme. The first gold comes through the windows; Burghi puts a small knitted hat over the microphone, like a child that goes to bed, and lays his papers together."""
     tk = D.studio(seed=2, sign=True, look=False)
-    H_.gradient((0, 60, -26), (260, 90), [(0, (.03, .08, .05)), (.30, (.30, .20, .05)), (.345, (1., .58, .13)), (.46, (.62, .48, .18)), (.7, (.12, .28, .17)), (1, (.03, .15, .12))], .9)
+    morning()
     K.light("AREA", (-2.6, 4.6, 2.6), 170, (1, .64, .22), 1.6, (0, .4, 1.0)).visible_glossy = False
     b = D.burghi()
     MC = D.Mic((.42, .02, .80))
@@ -76,7 +83,7 @@ def s_bye(S, T):
 def s_window(S, T):
     """Burghi, look at the water! Quickly! Ziad tears the window open, half out of it already, one arm behind him waves and waves; the papers fly up."""
     tk = D.studio(seed=2, sign=False, look=False, bench=False)
-    H_.gradient((0, 60, -26), (260, 90), [(0, (.03, .08, .05)), (.30, (.30, .20, .05)), (.345, (1., .58, .13)), (.46, (.62, .48, .18)), (.7, (.12, .28, .17)), (1, (.03, .15, .12))], .9)
+    morning()
     K.light("AREA", (-2.0, 4.8, 2.8), 230, (1, .64, .22), 1.6, (0, 1.4, 1.2)).visible_glossy = False
     z = D.ziad((.25, 1.75, 0), PI - .5)
     b = D.burghi()
@@ -94,7 +101,7 @@ def s_window(S, T):
             f = min(1, max(0, u * 1.35 - .3 * d))
             e.location = (.9 * (a - .5) * (1 + 1.6 * f), 1.3 - 1.7 * f * q, .85 + 1.7 * c * f + .2 * math.sin(lt * 5 + 9 * a))
             e.rotation_euler = (lt * 4 * a + 6 * q, lt * 3 * c, 6 * d)
-            e.scale = ((1 if f > 0 else 1e-4),) * 3
+            e.scale = (.09, .002, .12) if f > 0 else (1e-4,) * 3
         cam((lerp(-1.0, .9, ease(u)), lerp(-1.6, -1.0, u), lerp(1.3, 1.6, u)), (0, 1.5, 1.34), 26, roll=lerp(-.09, .07, u))
         return {}
     return anim
@@ -371,11 +378,11 @@ def ice(S, near=False):
             z, wd, off = lerp(4.6, .10, f), .35 + 1.0 * f ** 1.6, .16 + .10 * f
         else:
             f = (q - .55) / .45
-            z, wd, off = .06 - .02 * f, 1.35 + 3.4 * f ** 1.3, .26 + 6.6 * f
+            z, wd, off = .06 - .02 * f, (1.35 + 2.6 * math.sin(PI * min(1, f * .72)) ** 1.2) * math.sqrt(max(0, 1 - f ** 5)) + .02, .26 + 5.2 * f
         for i in range(N):
             a = -1 + 2 * i / (N - 1)
             x = a * wd * (1 + .18 * math.sin(q * 13 + (a > 0) * 2)) + .35 * math.sin(q * 5)
-            B0.append((x, min(wall(x, z), wall(0, z)) - off - .18 * (1 - a * a), z + .05 * (1 - a * a), q, a))
+            B0.append((x, min(wall(x, z), wall(0, z)) - off - .18 * (1 - a * a), z + .05 * (1 - a * a) - (0 if q < .55 else .22 * abs(a) ** 5 + .20 * f ** 6), q, a))
     B0 = np.array(B0)
     DR = W.Dots(300, (.62, .035, .006), .15, "dr")
     A = np.random.default_rng(2).random((300, 4))
@@ -392,6 +399,7 @@ def ice(S, near=False):
         yb = wall(0, .1) - .55
         an = PI + PI * A[:, 1]
         DR.set(np.column_stack([.2 + (1.2 * A[:, 2] + 1.2 * f) * np.cos(an), yb + (.2 + 1.0 * f) * np.sin(an), .05 + (1.6 + 1.6 * A[:, 3]) * f * (1 - f)]), (.018 + .035 * A[:, 3]) * (1 - f))
+    flow.wall = wall
     return flow
 
 
@@ -461,7 +469,7 @@ def s_all(S, T):
         e.scale = (1.15,) * 3
         e.rotation_euler.z = PI + (-.35 if x > 0 else .35)
         PG.append((e, h, W_, i))
-    HL = K.prim("uv_sphere", "hl", K.pbr("hol", (.02, .004, .002), .9), None, loc=(.05, 10.55, 4.75), scale=(.62, .35, .50), segments=40, ring_count=20)
+    HL = K.prim("uv_sphere", "hl", K.pbr("hol", (.002, .001, .001), 1.), None, loc=(.05, fl.wall(.05, 4.8) - .06, 4.80), scale=(.78, .30, .40), segments=40, ring_count=20)
 
     def anim(t, lt, u):
         fl(lt)
