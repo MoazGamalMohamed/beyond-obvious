@@ -543,7 +543,7 @@ def mixp(a, b, u):
     return tuple(lerp(p, q, u) for p, q in zip(a, b))
 
 
-def face(rig, brows=0., lids=0., jaw=0., yaw=0., pitch=0., lean=0., blink=9.):
+def face(rig, brows=0., lids=0., jaw=0., yaw=0., pitch=0., lean=0., blink=9., tilt=0.):
     """brows 0..1 up, lids -1 closed .. +1 wide, jaw 0..1 open; blink = time since the blink started."""
     if 0 <= blink < .22:
         lids = lerp(lids, -1., math.sin(blink / .22 * math.pi))
@@ -561,7 +561,7 @@ def face(rig, brows=0., lids=0., jaw=0., yaw=0., pitch=0., lean=0., blink=9.):
         put("MSTR-Eyelid_Upper." + s, (.03 * lids, 0, 0))
         put("MSTR-Eyelid_Lower." + s, (-.008 * max(0, lids), 0, 0))
     put("Jaw", rot=(.32 * jaw, 0, 0))
-    put("FK-Head", rot=(pitch, yaw, 0))
+    put("FK-Head", rot=(pitch, yaw, tilt))
     put("FK-Neck", rot=(pitch * .4 + lean, yaw * .5, 0))
 
 
