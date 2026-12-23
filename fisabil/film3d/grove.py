@@ -7,6 +7,7 @@ import bpy
 import cast as C
 import hotel as H_
 import kit as K
+import nerves as W
 import numpy as np
 import sea5 as Z5
 import space3 as S3
@@ -683,3 +684,105 @@ def roothand(par=None, loc=(0, 0, 0), s=1., side=1, mat=None):
         x = q.uniform(-1.4, -.2)
         K.tube("rh", [(x, 0, -.10), (x + q.uniform(-.1, .1), q.uniform(-.1, .1), -.28), (x + q.uniform(-.2, .2), q.uniform(-.15, .15), -q.uniform(.4, .7))], .018, h, E, [1.3, .8, .15])
     return E
+
+
+# ---------------------------------------------------------------- the city of roots, the cut through the earth, a car
+def hall(seed=2, n=26, x=22, y=(7, 46), z0=-7., z1=26., near=()):
+    """A cavern as wide as a valley: towers of root with small lit windows, roads between them. Returns move(t): the traffic."""
+    q = random.Random(seed)
+    K.world((.030, .050, .045), 1)
+    H_.gradient((0, 60, -30), (150, 70), [(0, (.16, .09, .03)), (.30, (.80, .40, .10)), (.42, (.30, .30, .16)), (.60, (.03, .17, .16)), (1, (.006, .035, .04))], 1.)
+    K.terrain("hf", K.pbr("hfm", (.10, .13, .09), .95, bump=1., bscale=4., col2=(.04, .10, .09), cscale=.4), (110, 70), 150, lambda a, b: 1.6 * K.fbm(a * .12, b * .12, 4, 4)).location = (0, 32, z0)
+    T_ = list(near)
+    while len(T_) < n + len(near):
+        a, b = q.uniform(-x, x), lerp(y[0], y[1], q.random() ** 1.2)
+        if all(math.hypot(a - c, b - d) > 3.0 for c, d, _ in T_) and abs(a) < 6 + b * .5:
+            T_.append((a, b, q.uniform(.45, 1.05)))
+    WI, RD = [], []
+    for i, (a, b, r) in enumerate(T_):
+        dx, dy = q.uniform(-1.5, 1.5), q.uniform(-1, 1)
+        pts = [(a + dx * math.sin(g * 6), b + dy * math.sin(g * 7), lerp(z0 - .5, z1, g)) for g in np.linspace(0, 1, 24)]
+        roots([pts], r, K.pbr("twr%d" % (i % 3), ((.62, .30, .07), (.40, .24, .09), (.70, .40, .08))[i % 3], .7, bump=.8, bscale=3., emit=(1, .40, .04), es=.05), i, 0)
+        for k in range(3):                                                                  # smaller strands round the tower
+            f = k * 2.1 + q.random()
+            roots([[(p[0] + r * 1.1 * math.cos(f + j * .35), p[1] + r * 1.1 * math.sin(f + j * .35), p[2]) for j, p in enumerate(pts)]], r * .22, None, i * 3 + k, 2)
+        for _ in range(26):
+            g, f = q.uniform(.05, .55), q.uniform(-2.7, -.45)
+            p = Vector(pts[0]).lerp(Vector(pts[-1]), g)
+            j = int(g * 23)
+            c = Vector(pts[j]).lerp(Vector(pts[min(23, j + 1)]), g * 23 - j)
+            WI.append((c.x + r * 1.03 * math.cos(f), c.y + r * 1.03 * math.sin(f), c.z))
+        TT = sorted(T_, key=lambda o: math.hypot(o[0] - a, o[1] - b))[1:4]
+        for c, d, _r in TT:
+            h0, h1 = q.uniform(z0 + 1.5, 5), q.uniform(z0 + 1.5, 5)
+            RD.append([(lerp(a, c, g), lerp(b, d, g), lerp(h0, h1, g) - 1.1 * math.sin(PI * g)) for g in np.linspace(0, 1, 12)])
+    for i, p in enumerate(RD):
+        roots([p], q.uniform(.09, .20), None, i, 3)
+    W_ = W.Dots(len(WI), (1, .78, .36), 5., "win")
+    W_.set(WI, [q.uniform(.045, .085) for _ in WI])
+    m = 5 * len(RD)
+    C1, C2 = W.Dots(m, (1, .80, .38), 6., "pla"), W.Dots(m, (.10, .95, .70), 4., "plb")
+    ph = [q.random() for _ in range(m)]
+
+    def mv(t):
+        A = [W.line(RD[i % len(RD)], [(ph[i] + t * .16) % 1])[0] + np.array((0, -.12, .14)) for i in range(m)]
+        B = [W.line(RD[i % len(RD)], [1 - (ph[i] + t * .12) % 1])[0] + np.array((0, -.12, -.12)) for i in range(m)]
+        C1.set(A, .062)
+        C2.set(B, .062)
+    return mv
+
+
+def cut(fr=.15, depth=5.4, P=None, wavy=.32, zr=-1.55, side=None, look="gold", back=170):
+    """The wood above, and below a cut through the earth with one long root on which every trunk hangs. P = trunks [(x, y, 0, h)]. Returns Z(x), the height of the root."""
+    q = random.Random(7)
+    if P is None:
+        P = [(x + q.uniform(-.2, .2), fr + .65 + .5 * (i % 3), 0, q.uniform(4.6, 6.4)) for i, x in enumerate(np.linspace(-6.5, 6.5, 13))]
+    aspens(P, True, 3, 1.6)
+    if back:
+        wood(5, back, 16, 3.0, 30, (5, 8), None, .8)
+    ground(look, (90, 40), 20 + fr)
+    nx, nz = 220, 60
+    v = [(lerp(-12, 12, i / (nx - 1)), fr + .20 * K.fbm(lerp(-12, 12, i / (nx - 1)) * .9, lerp(0, -5, j / (nz - 1)) * 1.2, 1, 4), .05 - depth * j / (nz - 1)) for j in range(nz) for i in range(nx)]
+    o = K.mesh("ea", v, [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i)[::-1] for j in range(nz - 1) for i in range(nx - 1)], TB.painted("eam", .95, .8, 5.), None)
+    TB.paint(o, lambda c, nn: TB.mix((.34, .30, .05), TB.mix((.22, .13, .06), (.04, .10, .09), seg(-c.z + .9 * K.fbm(c.x * .5, c.z, 3, 4), .6, 3.4)), seg(-c.z, .02, .16)))
+    Z = lambda x: zr + wavy * math.sin(x * .9) + .12 * math.sin(x * 2.7)
+    yf = fr - .10
+    roots([[(x, yf - .05 * math.sin(x * 2), Z(x)) for x in np.linspace(-11.5, 11.5, 40)]], .13, None, 1, 0)
+    for x, y, *_ in P:
+        roots([[(x, yf + .10, .04), (x + .10, yf, -.45), (x - .14, yf - .02, -1.0), (x + .06, yf, Z(x))]], .075, None, 2, 2)
+    for i in range(40):
+        x, s, l = q.uniform(-10, 10), q.choice((-1, 1)), q.uniform(.5, 1.5)
+        roots([[(x, yf, Z(x)), (x + s * .3 * l, yf - .03, Z(x) - .25 * l), (x + s * .5 * l, yf, Z(x) - .7 * l), (x + s * .9 * l, yf + .02, Z(x) - l)]], .035, None, i, 0)
+    return Z
+
+
+def car(loc=(0, 0, 0), s=1., col=(.86, .24, .03)):
+    """A small round car that drives to +x. Returns (E, wheels)."""
+    E = K.empty("car", loc)
+    E.scale = (s,) * 3
+    pt = K.pbr("cpt%.2f" % col[0], col, .22, coat=1.)
+    n, prof = 40, [(-1.05, .34), (-1.08, .62), (-.98, .80), (-.60, .88), (-.42, 1.22), (.18, 1.26), (.52, .90), (.98, .80), (1.10, .58), (1.06, .34)]
+    v, m = [], len(prof)
+    for y, k in ((-.52, .93), (-.44, 1.), (.44, 1.), (.52, .93)):
+        v += [(x * k, y * (1 if z < .85 else .84), .34 + (z - .34) * k) for x, z in prof]
+    f = [(j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i) for j in range(3) for i in range(m)] + [tuple(range(m))[::-1], tuple(range(3 * m, 4 * m))]
+    o = K.mesh("ca", v, f, pt, E)
+    b = o.modifiers.new("b", "BEVEL")
+    b.width, b.segments, b.limit_method = .05, 3, "ANGLE"
+    gl = K.pbr("cgl", (.04, .16, .16), .05, coat=1.)
+    for y in (-1, 1):
+        for x, w in ((-.36, .15), (.10, .20)):
+            K.prim("cube", "ca", gl, E, loc=(x + .03, y * .432, 1.05), rot=(-y * .20, 0, 0), scale=(w, .012, .11), size=2, bevel=.02)
+    K.prim("cube", "ca", gl, E, loc=(.385, 0, 1.08), rot=(0, -.80, 0), scale=(.012, .34, .17), size=2, bevel=.01)
+    K.prim("cube", "ca", GOLD(), E, loc=(1.10, 0, .42), scale=(.05, .50, .05), size=2, bevel=.03)
+    K.prim("cube", "ca", GOLD(), E, loc=(-1.09, 0, .42), scale=(.05, .50, .05), size=2, bevel=.03)
+    for y in (-.34, .34):
+        K.prim("ico_sphere", "ca", K.pbr("chl", (1, .9, .6), .2, emit=(1, .82, .46), es=6.), E, loc=(1.05, y, .66), scale=(.05, .10, .10), subdivisions=3)
+    Wh = []
+    for x in (-.64, .64):
+        for y in (-.48, .48):
+            A = K.empty("cw", (x, y, .24), E)
+            K.prim("cylinder", "ca", BLACK(), A, rot=(PI / 2, 0, 0), radius=.24, depth=.16, vertices=50, bevel=.04)
+            K.prim("cylinder", "ca", GOLD(), A, rot=(PI / 2, 0, 0), radius=.12, depth=.175, vertices=8, bevel=.01)
+            Wh.append(A)
+    return E, Wh
