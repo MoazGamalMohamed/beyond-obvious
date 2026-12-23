@@ -1,5 +1,6 @@
 """Kit of film 11: a golden wood of aspens with brass numbers, a census clerk with a visor and a stamp, his friend with a mustard scarf, a mole who drives, deer, a mammoth, and the roots under all of them."""
 import math
+import os
 import random
 
 import bpy
@@ -13,8 +14,10 @@ import tambora as TB
 import villa as V
 from f1015_sign import aspens, falling, wood
 from mathutils import Matrix, Vector
+from sea4 import tag_plane
 
 PI = math.pi
+IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "img")
 seg, ease, lerp = K.seg, K.ease, K.lerp
 CREAM, RED = H_.CREAM, H_.RED
 GOLD, BLACK = H_.GOLD, H_.BLACK
@@ -382,3 +385,136 @@ class Mammoth(H_.Elephant):
         for k in (-1, 1):
             K.tube("mm", [(k * .22, -.36, -.22), (k * .42, -.85, -.70), (k * .52, -1.40, -.62), (k * .30, -1.72, -.10), (k * .08, -1.66, .22)], .080, iv, self.H, [1.25, 1.1, .9, .6, .2])
         K.prim("ico_sphere", "mm", m, self.H, loc=(0, .05, .46), scale=(.26, .26, .22), subdivisions=4)
+
+
+# ---------------------------------------------------------------- the office in the wood, and the view from above
+def office(look="dusk", seed=5, desk_at=(0, .55, 0), sign=True, sunx=-1, xs=(-3.6, -2.5, -1.35, 1.25, 2.4, 3.5)):
+    """A clearing with a stump for a desk, towers of forms, green lamps, a sign between two trunks."""
+    light(look, sunx)
+    ground(look)
+    P = rows(seed, xs, y=2.0)
+    x, y, z = desk_at
+    stump(desk_at, .72, .78, 3)
+    lampdesk(None, (x + .46, y + .18, z + .78), 1.05)
+    for i, (a, b, n) in enumerate(((-2.3, 1.5, 44), (-1.75, 1.7, 30), (1.75, 1.6, 50), (2.35, 1.35, 34), (-2.9, 1.0, 26), (2.95, .9, 20), (-1.2, 2.1, 20))):
+        tower((a, b, 0), n, .42, i + 1)
+    if sign:
+        E = K.empty("osg", (0, 1.95, 2.62))
+        K.prim("cube", "os", GOLD(), E, loc=(0, .03, 0), scale=(.80, .02, .225), size=2, bevel=.02)
+        tag_plane("osp", os.path.join(IMG, "s11_office.png"), .77, .195, E)
+        for s in (-1, 1):
+            K.tube("os", [(s * .7, .03, .2), (s * 1.3, .05, .55)], .012, WOOD(), E)
+    return P
+
+
+def leaf(par=None, s=.2, loc=(0, 0, 0), col=(.95, .56, .03), face=False, veins=True):
+    """One large aspen leaf that stands and faces -y, with veins and small round teeth."""
+    E = K.empty("lf", loc, par)
+    n, m = 72, 8
+    v = [(0, -.10 * s, .1 * s)]
+    for j in range(1, m + 1):
+        for i in range(n):
+            a = 2 * PI * i / n
+            r = s * (1 + .028 * math.sin(a * 18) * (j == m)) * j / m
+            zt = r * math.sin(a) * (.96 if math.sin(a) < 0 else 1.0 + .22 * max(0, math.sin(a)) ** 7)
+            v.append((r * 1.02 * math.cos(a), -.10 * s * math.cos(j / m * 1.5) + .05 * s * math.sin(a * 2 + j * .2) * j / m, zt + .1 * s * (1 - j / m)))
+    f = [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(1 + (j - 1) * n + i, 1 + (j - 1) * n + (i + 1) % n, 1 + j * n + (i + 1) % n, 1 + j * n + i) for j in range(1, m) for i in range(n)]
+    K.mesh("lf", v, f, K.pbr("lfm%.2f" % col[0], col, .5, sss=.3, emit=tuple(.7 * c for c in col), es=.12, bump=.4, bscale=30, col2=tuple(min(1, 1.25 * c + .02) for c in col), cscale=5), E)
+    vn = K.pbr("lfv%.2f" % col[0], tuple(.55 * c for c in col), .6)
+    if veins:
+        K.tube("lf", [(0, -.115 * s, -.9 * s), (0, -.125 * s, 0), (.01 * s, -.06 * s, 1.0 * s)], .016 * s, vn, E, [1.3, 1, .4])
+        for i in range(5):
+            for q in (-1, 1):
+                z0 = (-.62 + .30 * i) * s
+                l = s * (.62 - .10 * abs(i - 1.5))
+                K.tube("lf", [(0, -.122 * s, z0), (q * l * .5, -.100 * s, z0 + l * .34), (q * l, -.055 * s, z0 + l * .52)], .010 * s, vn, E, [1.2, .9, .3])
+    K.tube("lf", [(0, -.08 * s, -.93 * s), (.02 * s, -.02 * s, -1.4 * s), (.10 * s, 0, -1.9 * s)], .022 * s, vn, E)
+    if face:
+        E["eyes"] = 1
+        return E, Z5.eyes(E, .30 * s, .26 * s, -.12 * s, .19 * s)
+    return E
+
+
+class Hills:
+    """Hills under a wood, seen from the air: every crown is a small ball. Inside the patch the crowns go from green to gold along a front.
+    set(k): 0 = all green, 1 = the whole patch is gold."""
+
+    def __init__(self, z=-16., n=5200, seed=3, y=(8, 74), x=52, look="day", patch=(3., 34., 11.)):
+        q = random.Random(seed)
+        self.patch = patch
+        px, py, pr = patch
+        H = self.H = lambda a, b: z + 4.2 * K.fbm(a * .045 + 3, b * .045, 5, 3) + 5.5 * seg(b, 40, 80) ** 2 * (.5 + K.fbm(a * .04, b * .02, 8, 3)) + 2.2 * math.exp(-((a - px) ** 2 + (b - py) ** 2) / 160)
+        K.terrain("hl", K.pbr("hlm", (.10, .15, .03), .95, bump=.6, bscale=4., col2=(.22, .20, .05), cscale=.3), (2 * x + 60, y[1] - y[0] + 40), 190, lambda a, b: H(a, b + (y[0] + y[1]) / 2) - 0).location = (0, (y[0] + y[1]) / 2, 0)
+        ico = [(0, 0, 1)] + [(math.sin(p) * math.cos(a), math.sin(p) * math.sin(a), math.cos(p)) for p, o in ((.75, 0), (1.45, .5)) for a in ((k + o) * 2 * PI / 6 for k in range(6))]
+        F = [(0, 1 + k, 1 + (k + 1) % 6) for k in range(6)] + [(1 + k, 7 + k, 1 + (k + 1) % 6) for k in range(6)] + [(7 + k, 7 + (k + 1) % 6, 1 + (k + 1) % 6) for k in range(6)]
+        v, f, c = [], [], []
+        while len(v) < n * 13:
+            a, b = q.uniform(-x, x), lerp(y[0], y[1], q.random() ** 1.25)
+            if abs(a) > 12 + .75 * (b - y[0]) + 10:
+                continue
+            e = math.atan2(b - py, a - px)
+            R = pr * (1 + .20 * math.sin(3 * e + 1) + .12 * math.sin(5 * e))
+            d = math.hypot((a - px) / 1.35, b - py) / R
+            ins = d < 1
+            if not ins and K.fbm(a * .09, b * .09, 9, 3) < -.12:
+                continue
+            r = q.uniform(.55, .95) * (1.0 if ins else q.uniform(.8, 1.25))
+            n0, zz, s = len(v), H(a, b) + r * .9, q.random()
+            for p in ico:
+                w = r * q.uniform(.86, 1.14)
+                v.append((a + p[0] * w, b + p[1] * w, zz + p[2] * w * 1.15))
+                c.append((max(0, d + q.uniform(-.05, .05)) if ins else 0, s, 1. if ins else 0., 1.))
+            f += [tuple(i + n0 for i in t) for t in F]
+        m = K.pbr("crw", (.1, .3, .03), .75, bump=.9, bscale=5., sss=.15)
+        nt = m.node_tree
+        N, L = nt.nodes.new, nt.links.new
+        at, sp, va = N("ShaderNodeVertexColor"), N("ShaderNodeSeparateColor"), N("ShaderNodeValue")
+        at.layer_name = "c"
+        L(at.outputs[0], sp.inputs[0])
+        su, mu, cl = N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMath")
+        su.operation, mu.operation, cl.operation = "SUBTRACT", "MULTIPLY", "MULTIPLY"
+        su.use_clamp, mu.use_clamp = False, True
+        L(va.outputs[0], su.inputs[0]); L(sp.outputs[0], su.inputs[1]); L(su.outputs[0], mu.inputs[0])
+        mu.inputs[1].default_value = 7.
+        L(mu.outputs[0], cl.inputs[0]); L(sp.outputs[2], cl.inputs[1])
+        g, y_, mx = N("ShaderNodeValToRGB"), N("ShaderNodeValToRGB"), N("ShaderNodeMix")
+        for r_, a_, b_ in ((g, (.03, .16, .035, 1), (.10, .30, .03, 1)), (y_, (.98, .50, .01, 1), (1., .72, .06, 1))):
+            r_.color_ramp.elements[0].color, r_.color_ramp.elements[1].color = a_, b_
+            L(sp.outputs[1], r_.inputs[0])
+        mx.data_type = "RGBA"
+        ca = [i for i in mx.inputs if i.type == "RGBA"]
+        L(cl.outputs[0], mx.inputs[0]); L(g.outputs[0], ca[0]); L(y_.outputs[0], ca[1])
+        out = [o for o in mx.outputs if o.type == "RGBA"][0]
+        P = nt.nodes["Principled BSDF"].inputs
+        L(out, P["Base Color"]); L(out, P["Emission Color"])
+        P["Emission Strength"].default_value = .10
+        o = K.mesh("crw", v, f, m, None)
+        vc = o.data.color_attributes.new("c", "FLOAT_COLOR", "POINT")
+        vc.data.foreach_set("color", np.array(c, np.float32).ravel())
+        self.va = va.outputs[0]
+
+    def set(self, k):
+        self.va.default_value = 1.35 * k - .15
+
+
+def balloon(loc=(0, 0, 0)):
+    """The census balloon: sewn out of forms. Basket floor at z = 0, rim at .82."""
+    E = K.empty("bln", loc)
+    n, m = 64, 30
+    prof = [(.42 + 2.75 * math.sin(PI * min(1, (j / (m - 1)) ** .80 * .93 + .04)) ** .85 if j < m - 1 else .02, 3.0 + 6.2 * (1 - math.cos(PI * .5 * (j / (m - 1)) ** 1.05)) ** .9) for j in range(m)]
+    o = K.mesh("bl", [(r * (1 + .018 * abs(math.sin(8 * 2 * PI * i / n / 2 * 2))) * math.cos(2 * PI * i / n), r * (1 + .018 * abs(math.sin(16 * PI * i / n))) * math.sin(2 * PI * i / n), z) for r, z in prof for i in range(n)],
+               [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)], TB.painted("blm", .8, .2, 30.), E)
+    TB.paint(o, lambda c, nn: ((.94, .86, .66) if int((math.atan2(c.y, c.x) + PI) / (2 * PI) * 16) % 2 else (.02, .30, .22)) if not 5.0 < c.z < 5.55 else (.90, .46, .03))
+    W_ = K.pbr("bsk", (.56, .32, .10), .8, bump=1.2, bscale=16, col2=(.34, .17, .05), cscale=9)
+    for k in range(11):
+        z, w = .02 + .078 * k, .78 + .010 * k
+        K.tube("bl", [(w * math.copysign(abs(math.cos(a)) ** .45, math.cos(a)), w * .72 * math.copysign(abs(math.sin(a)) ** .45, math.sin(a)), z + .010 * math.sin(a * 22 + k * PI)) for a in np.linspace(0, 2 * PI, 90)], .043, W_, E)
+    K.tube("bl", [(.89 * math.copysign(abs(math.cos(a)) ** .45, math.cos(a)), .64 * math.copysign(abs(math.sin(a)) ** .45, math.sin(a)), .86) for a in np.linspace(0, 2 * PI, 90)], .055, K.pbr("bsr", (.36, .12, .03), .5, coat=.4), E)
+    K.prim("cube", "bl", W_, E, loc=(0, 0, -.02), scale=(.8, .58, .03), size=2)
+    for x in (-.8, .8):
+        for y in (-.56, .56):
+            K.tube("bl", [(x, y, .86), (x * .55, y * .75, 3.05)], .012, K.pbr("rop", (.70, .52, .28), .9), E)
+    V.lathe("bl", [(0, 2.35), (.10, 2.35), (.13, 2.45), (.10, 2.60), (0, 2.60)], GOLD(), E, n=30)
+    for s in (-1, 1):                                                                         # bags of forms instead of sand
+        V.lathe("bl", [(0, -.02), (.12, .02), (.15, .12), (.10, .26), (.03, .32), (0, .33)], K.pbr("sck", (.66, .50, .26), .95, bump=.8, bscale=30), E, n=24).location = (s * .5, -.68, .30)
+    return E
