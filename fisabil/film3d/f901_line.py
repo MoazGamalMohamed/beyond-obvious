@@ -78,8 +78,8 @@ def s_runner(S, T):
     F = R.Flag((1.25, 1.2, 0), 1.0, .8, None, 1)
     sc = K.pbr("scl", (.02, .14, .13), .3, coat=.6)
     K.prim("cylinder", "sc", sc, None, loc=(0, 0, .035), radius=.52, depth=.07, vertices=70, bevel=.015)             # she stands on a scale
-    K.prim("cylinder", "sc", K.pbr("scd", (1, .8, .46), .5), None, loc=(0, -.56, .10), rot=(PI / 2 - .5, 0, 0), radius=.15, depth=.03, vertices=50, bevel=.006)
-    N = K.empty("nd", (0, -.578, .108))
+    K.prim("cylinder", "sc", K.pbr("scd", (1, .8, .46), .5), None, loc=(.36, -.47, .10), rot=(PI / 2 - .5, 0, 0), radius=.13, depth=.03, vertices=50, bevel=.006)
+    N = K.empty("nd", (.36, -.488, .108))
     N.rotation_euler.x = -.5
     K.prim("cube", "sc", K.pbr("ndl", R.RED, .4), N, loc=(0, 0, .05), scale=(.007, .003, .055), size=2)
     ST.location.z = .07
