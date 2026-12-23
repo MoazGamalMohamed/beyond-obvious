@@ -1,20 +1,12 @@
 {
  "k": 9,
- "path": "/tmp/takes/FS-F0705_r/L03.c1.wav",
- "score": 7,
- "ear_bad": [
-  "لخمستاشر"
- ],
+ "score": 11,
+ "ear_bad": [],
  "sound": [
   [
    "صَانْتِي",
    "not_like_moaz",
-   "said [S A n t I], he says [S aa n t i] (distance 0.8)"
-  ],
-  [
-   "القُطَّة",
-   "not_like_moaz",
-   "said [I l < uu T A], he says [l < u TT a] (distance 1.1)"
+   "said [S A n t i], he says [S aa n t i] (distance 0.8)"
   ],
   [
    "لِخَمَسْتَاشَر",
@@ -27,12 +19,23 @@
    "a heard i: 3% of his 372"
   ]
  ],
- "pauses": [],
+ "pauses": [
+  {
+   "after": "سانتي",
+   "gap": 0.36,
+   "at": 2.33,
+   "kind": "after punctuation"
+  }
+ ],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 23 phones/s vs line 14",
+  "shadda on ي not confirmed: صغير",
+  "shadda on د not confirmed: قد"
+ ],
  "unref": [
   "وِدَانُه",
   "تِوْصَل",
@@ -42,76 +45,75 @@
   "قَدّ"
  ],
  "heard": {
-  "W": "ويدانه ممكن توصل ل 15 سنتي وجسمه كله صغير قد القطة",
-  "E": "ودانه ممكن توصل لخمستاشر سنتي وجسمه كله صغير قد القطه",
-  "C": "ودانه ممكن توصل لخمسة عشر سنتي وجسمه كل صغير قد القطة"
+  "W": "ودانه ممكن توصل لخمستاشر سانتي وجسم كله صغير قد القطة",
+  "E": "ودانه ممكن توصل لخمستاشر سنتي وجسم كله صغير قد القطه",
+  "C": "ودانه ممكن توصل لخمسةعشر سنتي وجسم كله صغير قد القطة"
  },
- "phones": "w i d aa n u m u m k i n t a w S A l l i x A m s t uu $ i r S A n t I w a j i s m u k u ll u S U g A y r < a b D I l < uu T A",
- "ipa": "u d ɛ n ʊ m o m k i n t oː s a l l x a m s t ɔ ʃ ə r s ɑ̃ ŋ t i u ɡ i s m u k u l l u s u ʁ a j a r a d d ə l u t",
+ "phones": "w a d aa n u m u m k i n t a w S A l i x A m s t uu $ i r S A n t i w a j a s m u k u ll uu S U g A y a r a < a b d a l < U TT A",
+ "ipa": "u d e n u m o m k i n t oː s a l l x a m u s t o ʃ y r s a n t i u ɡ e s m u k u n l u s u r a j e r a d u l o t o",
  "words": [
   [
    "ودانه",
    0.0,
-   0.34
+   0.47
   ],
   [
    "ممكن",
-   0.34,
-   0.66
+   0.47,
+   0.77
   ],
   [
    "توصل",
-   0.66,
-   1.16
+   0.77,
+   1.19
   ],
   [
    "لخمستاشر",
-   1.16,
-   1.78
+   1.19,
+   1.67
   ],
   [
    "سانتي",
-   1.78,
-   2.32
+   1.67,
+   2.31
   ],
   [
    "وجسمه",
-   2.32,
-   2.9
+   2.31,
+   2.95
   ],
   [
    "كله",
-   2.9,
-   3.24
+   2.95,
+   3.33
   ],
   [
    "صغير",
-   3.24,
-   3.68
+   3.33,
+   3.75
   ],
   [
    "قد",
-   3.68,
-   3.98
+   3.75,
+   3.99
   ],
   [
    "القطة.",
-   3.98,
+   3.99,
    4.41
   ]
  ],
- "say": "وِدَانُه مُمْكِن تِوْصَل لخمستاشر صانتي، وجسمه كُلُّه صُغَيَّر ءَدّ الءُطَّة.",
- "i": 3,
+ "say": "وِدَانُه مُمْكِن تِوْصَل لخمستاشر صَانْتِي، وجسمه كُلُّه صُغَيَّر أَدّ الأُطَّة.",
  "text": "ودانه ممكن توصل لخمستاشر سانتي… وجسمه كله صغير قد القطة.",
- "takes": 6,
- "sec": 687,
- "all_scores": [
-  21,
-  7,
-  8,
-  9,
-  15,
-  10
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-F0705_L03_line/L03.c9.wav",
+   "say": "وِدَانُه مُمْكِن تِوْصَل لخمستاشر صَانْتِي، وجسمه كُلُّه صُغَيَّر أَدّ الأُطَّة.",
+   "pace": 0.16
+  }
+ ]
 }
