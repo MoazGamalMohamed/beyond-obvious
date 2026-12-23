@@ -366,10 +366,17 @@ class Jelly:
         self.n, self.k = 72, 26
         n, k = self.n, self.k
         self.B = K.mesh("jb", [(0, 0, 0)] * (n * k), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k - 1) for i in range(n)], g, E)
-        self.H = K.prim("uv_sphere", "jh", K.pbr("jhe", (.55, .010, .001), .5, emit=(1, .008, .0), es=.2), E, loc=(0, 0, .10), scale=(.13, .13, .20), segments=50, ring_count=36)
-        for i in range(4):
-            a = i * PI / 2 + .4
-            K.prim("uv_sphere", "jh", K.pbr("jhe", (.55, .010, .001), .5), self.H, loc=(.85 * math.cos(a), .85 * math.sin(a), -.5), scale=(.45, .45, .4), segments=30, ring_count=20)
+        # the stomach: a low cross of four round lobes, ruby red
+        N, M = 72, 36
+        hv = []
+        for a_ in range(M):
+            th = PI * a_ / (M - 1)
+            for c_ in range(N):
+                ph = 2 * PI * c_ / N
+                r_ = math.sin(th) * (1 + .36 * math.cos(4 * ph) * math.sin(th) ** 2)
+                hv.append((r_ * math.cos(ph), r_ * math.sin(ph), math.cos(th) * (.62 + .38 * math.sin(th) ** 2 * (.5 + .5 * math.cos(4 * ph)))))
+        self.H = K.mesh("jh", hv, [(a_ * N + c_, (a_ + 1) * N + c_, (a_ + 1) * N + (c_ + 1) % N, a_ * N + (c_ + 1) % N) for a_ in range(M - 1) for c_ in range(N)], K.pbr("jhe", (.40, .002, .0), .55, emit=(1, .002, .0), es=.10), E)
+        self.H.location = (0, 0, .13)
         self.m = 64
         t_ = K.pbr("jten", (.95, .60, .14), .4, emit=(.95, .52, .07), es=.55, alpha=.85)
         self.L = 20
@@ -407,7 +414,7 @@ class Jelly:
         T_ = C_[:, :, None, :] + q[..., None] * O[None, None]
         self.T.data.vertices.foreach_set("co", T_.reshape(-1, 3).astype(np.float32).ravel())
         self.T.data.update()
-        self.H.scale = (.13 * (1 - .3 * age), .13 * (1 - .3 * age), .20 * (1 + .08 * p) * (1 - .4 * age))
+        self.H.scale = (.175 * (1 - .3 * age), .175 * (1 - .3 * age), .155 * (1 + .10 * p) * (1 - .4 * age))
 
 
 class Polyp:

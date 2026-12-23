@@ -379,7 +379,7 @@ def s_follow(S, T):
         CP.location.x = RL.location.x = .30
         r = lerp(.20, .05, k)
         RL.location.y, RL.location.z, RL.scale = y, r, (r / .2, r / .2, 1)
-        RL.rotation_euler = (y / .15, PI / 2, 0)
+        RL.rotation_mode, RL.rotation_euler = "ZYX", (0, PI / 2, y / .15)
         c = ease(seg(u, .42, .55))
         bu(T, t, lt, b, -.72, lerp(-.2, .0, c), .15, look=(lerp(.2, .1, c), 0), wide=.6, brow=.6, nod=.02 + .20 * math.sin(PI * seg(u, .40, .55)), arms=(.8, lerp(1.0, 1.85, c) + .15 * math.sin(lt * 6) * c), blink=lt - 1.2)
         for i, (J, s, p) in enumerate(JL):
