@@ -583,3 +583,83 @@ def under(col=(.012, .055, .040), k=1., far=30, tint=((0, (.001, .012, .012)), (
     K.world(tuple(c * .5 for c in col), 1)
     H_.gradient((0, far, 0), (90, 60), list(tint), 1.)
     K.light("SUN", (1, -2, 6), .9 * k, (.55, 1, .75), .2, (0, 0, 0))
+
+
+def rowboat(loc=(0, 0, 0), rot=0., s=1., col=(.86, .74, .46)):
+    """An open rowing boat along x: 2.6 long, .95 wide, rim .42 over the water, a bench at x = -.45 and .45 (z .22)."""
+    E = K.empty("rwb", loc)
+    E.rotation_euler.z, E.scale = rot, (s,) * 3
+    n, m = 40, 15
+    m1 = mat("rb%.2f" % col[0], col, .55, bump=.3, bscale=9, coat=.2)
+    v = []
+    for j in range(n):
+        q = 2 * j / (n - 1) - 1
+        w = .47 * (1 - abs(q) ** 2.6) ** .7 + .012
+        top = .38 + .16 * abs(q) ** 2.4
+        for i in range(m):
+            a = PI * i / (m - 1)
+            v.append((1.30 * q * (1 + .04 * math.sin(a)), -w * math.cos(a), top - (top + .14 - .10 * abs(q) ** 3) * math.sin(a) ** .62))
+    o = K.mesh("rwb", v, [(j * m + i, j * m + i + 1, (j + 1) * m + i + 1, (j + 1) * m + i) for j in range(n - 1) for i in range(m - 1)], m1, E)
+    o.modifiers.new("t", "SOLIDIFY").thickness = .035
+    for i in (0, m - 1):
+        K.tube("rwb", [v[j * m + i] for j in range(0, n, 3)] + [v[(n - 1) * m + i]], .026, ORNG(), E)
+    for x in (-.45, .45):
+        Q.box((x, 0, .20), (.11, .42, .018), WOOD(), E, bev=.006)
+    return E
+
+
+def scientist(loc=(0, 0, 0), rot=0., s=1.):
+    """The volcano man of 1984: a wide straw hat, a sand coloured jacket with pockets, a short red-brown beard. A wire.Folk: pose(t, look, wide, brow, a, b ...)."""
+    import wire as W_
+    W_.KIND["vulc"] = dict(skin=(.80, .50, .36), cloth=(.46, .40, .20), pants=(.07, .16, .14), hair=(.34, .12, .03), w=1.0, h=1.05)
+    F = W_.Folk("vulc", loc, rot, s)
+    H, B = F.H, F.B
+    st = mat("sth", (.80, .58, .20), .85, bump=.9, bscale=50)
+    V.lathe("sth", [(.40, .395), (.39, .385), (.23, .405), (.215, .42), (.205, .52), (.17, .565), (0, .575)], st, H, n=60)
+    K.prim("cylinder", "sth", ORNG(), H, loc=(0, 0, .435), radius=.218, depth=.045, vertices=60, bevel=.005)
+    ha = mat("sbe", (.34, .12, .03), .8, bump=1., bscale=34)
+    q = random.Random(5)
+    for i in range(22):
+        a = lerp(-1.25, 1.25, i / 21)
+        K.prim("ico_sphere", "sbe", ha, H, loc=(.215 * math.sin(a), .02 - .225 * math.cos(a), .085 + .05 * abs(a) + q.uniform(-.02, .02)), subdivisions=3, radius=q.uniform(.038, .055))
+    return F
+
+
+class Flask:
+    """The scientist's sample bottle: thick glass, a grey clip, a black stopper. Origin = bottom, .40 high. set(t, fizz, open 0..1)."""
+
+    def __init__(self, loc=(0, 0, 0), s=1., n=90):
+        E = self.E = K.empty("flk", loc)
+        E.scale = (s,) * 3
+        V.lathe("fg", [(0, 0), (.080, 0), (.094, .012), (.096, .22), (.080, .265), (.046, .295), (.042, .345), (.050, .35), (.050, .365)], mat("fgl", (.80, .92, .70), .02, coat=1., alpha=.16), E, n=60).visible_shadow = False
+        V.lathe("fw", [(0, .01), (.084, .012), (.086, .215), (.070, .255), (.038, .285), (0, .285)], mat("fwt", (.42, .55, .16), .05, coat=.3, alpha=.42, emit=(.30, .50, .10), es=.14), E, n=60).visible_shadow = False
+        for z in (.05, .19):
+            K.prim("torus", "fc", STEEL(), E, loc=(0, 0, z), major_radius=.098, minor_radius=.007, major_segments=50)
+        self.cap = K.empty("fcp", (0, 0, .365), E)
+        V.lathe("fs", [(0, -.03), (.036, -.03), (.043, .0), (.060, .004), (.062, .038), (.045, .05), (0, .052)], mat("fst", (.035, .040, .030), .6, bump=.2, bscale=30), self.cap, n=40)
+        q = np.random.default_rng(7)
+        self.D = W.Dots(n, (.95, 1, .80), .6, "fbb", E)
+        self.D.o.visible_shadow = False
+        self.a, self.r, self.p, self.v = q.uniform(0, 6.3, n), np.sqrt(q.uniform(0, 1, n)), q.uniform(0, 1, n), q.uniform(.6, 1.1, n)
+
+    def set(self, t, fizz=.3, size=1.):
+        h = (self.p + t * self.v * (.2 + 1.5 * fizz)) % 1
+        z = .015 + .265 * h
+        w = np.where(z < .215, .076, np.maximum(.012, .076 - (z - .215) * .62))
+        on = np.arange(len(h)) < len(h) * fizz
+        self.D.set(np.stack([w * self.r * np.cos(self.a), w * self.r * np.sin(self.a), z], 1), np.where(on, size * (.0035 + .006 * h), 1e-5))
+
+
+def foam(par=None, n=26, r=.05, seed=1):
+    """A crown of foam. Returns set(k 0..1, t, base Vector)."""
+    q = random.Random(seed)
+    m = mat("fom", (.92, 1, .86), .5, coat=.3, sss=.3, emit=(.8, 1, .7), es=.08)
+    O = [K.prim("uv_sphere", "fom", m, par, segments=20, ring_count=14) for _ in range(n)]
+    A = [(q.uniform(0, 6.3), q.uniform(0, 1), q.uniform(.5, 1.2), q.uniform(-.6, 1)) for _ in O]
+
+    def f(k, t=0., base=(0, 0, 0)):
+        for i, (o, (a, d, s, z)) in enumerate(zip(O, A)):
+            e = seg(k * 1.6 - .6 * i / n, 0, 1)
+            o.location = (base[0] + 1.3 * r * d * math.cos(a) * e, base[1] + 1.3 * r * d * math.sin(a) * e, base[2] + (1.3 * r * z if z > 0 else 3 * r * z) * e)
+            o.scale = (max(1e-3, r * .8 * s * e * (1 + .06 * math.sin(t * 8 + i))),) * 3
+    return f
