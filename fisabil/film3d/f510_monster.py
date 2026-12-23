@@ -451,7 +451,7 @@ def s_hair(S, T):
         s = .16 + .10 * ((i * 7) % 5) / 4
         BD.append((K.prim("uv_sphere", "bd", m, None, scale=(s,) * 3, segments=60, ring_count=40), Vector((x, .75 - .10 * d + (.0 if d > 1.3 else .5), z)), i))
     CM = K.empty("cm")
-    pk = K.pbr("cmb", (.95, .10, .35), .3, coat=.6)
+    pk = K.pbr("cmb", (.95, .55, .10), .3, coat=.6)
     K.prim("cube", "c0", pk, CM, scale=(.16, .012, .022), bevel=.008, size=2)
     for i in range(14):
         K.prim("cube", "c1", pk, CM, loc=(-.145 + .0223 * i, 0, -.055), scale=(.0055, .008, .042), size=2)

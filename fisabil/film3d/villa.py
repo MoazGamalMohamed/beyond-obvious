@@ -299,19 +299,19 @@ class Hall:
         wd = K.pbr("hwd", (.16, .055, .025), .4, coat=.4, bump=.5, bscale=5, col2=(.09, .028, .014), cscale=2)
         wl = K.pbr("hwl", (.035, .13, .115), .85, bump=.3, bscale=30, col2=(.05, .17, .14), cscale=5)
         fl = K.pbr("hfl", (.20, .085, .035), .28, coat=.6, bump=.25, bscale=4, col2=(.13, .05, .022), cscale=1.5)
-        for i in range(16):
-            K.prim("cube", "hf", fl, R, loc=(-4.5 + .6 * i, .2, -.02), scale=(.296, 4.6, .02), bevel=.006, size=2)
+        for i in range(32):
+            K.prim("cube", "hf", fl, R, loc=(-9.3 + .6 * i, .2, -.02), scale=(.296, 4.6, .02), bevel=.006, size=2)
         y = 2.9
-        for x0, x1 in ((-5.2, -.80), (.80, 5.2)):
+        for x0, x1 in ((-9.6, -.80), (.80, 9.6)):
             K.prim("cube", "hw", wl, R, loc=((x0 + x1) / 2, y + .1, 2.3), scale=((x1 - x0) / 2, .1, 2.4), size=2)
         K.prim("cube", "hw", wl, R, loc=(0, y + .1, .30), scale=(.82, .1, .42), size=2)
         K.prim("cube", "hw", wl, R, loc=(0, y + .1, 4.05), scale=(.82, .1, .65), size=2)
-        for x in [-4.7 + .78 * i for i in range(13)]:
+        for x in [-9.38 + .78 * i for i in range(25)]:
             if abs(x) > .9:
                 K.prim("cube", "hp", wd, R, loc=(x, y - .03, .52), scale=(.33, .03, .42), bevel=.03, size=2)
                 K.prim("cube", "hp", wd, R, loc=(x, y - .07, .52), scale=(.24, .02, .32), bevel=.02, size=2)
-        K.prim("cube", "hr", wd, R, loc=(0, y - .06, 1.02), scale=(5.2, .07, .045), bevel=.015, size=2)
-        K.prim("cube", "hr", wd, R, loc=(0, y - .06, 4.2), scale=(5.2, .12, .09), bevel=.03, size=2)
+        K.prim("cube", "hr", wd, R, loc=(0, y - .06, 1.02), scale=(9.6, .07, .045), bevel=.015, size=2)
+        K.prim("cube", "hr", wd, R, loc=(0, y - .06, 4.2), scale=(9.6, .12, .09), bevel=.03, size=2)
         self.win = window(R, (0, y - .04, .86), 1.55, 2.75)
         # the storm: a lake, mountains, clouds that light up
         self.sky = K.pbr("hsk", (.02, .03, .06), .9, emit=(.10, .17, .34), es=.32, col2=(.05, .07, .13), cscale=.8)
