@@ -190,7 +190,7 @@ def s_wigs(S, T):
     FS = []
     for i in range(n):
         a = lerp(-.12, PI + .12, i / 4)
-        FS.append((scholar((1.25 * math.cos(a), 1.25 * math.sin(a), 0), a - PI / 2, ((.30, .04, .06), (.04, .16, .32), (.06, .24, .14), (.40, .22, .05), (.22, .06, .22))[i]), a, i))
+        FS.append((scholar((1.25 * math.cos(a), 1.25 * math.sin(a), 0), a - PI / 2, ((.30, .04, .06), (.04, .16, .32), (.06, .24, .14), (.40, .22, .05), (.10, .10, .11))[i]), a, i))
     b = V.burghi(False)
     G = earth(.30)
     G.location = (0, 0, 2.15)
