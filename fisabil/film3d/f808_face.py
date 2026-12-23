@@ -289,7 +289,7 @@ def s_pier(S, T):
             g.R.rotation_euler = (0, .05 * math.sin(w), -.62)
             s = math.sin(w)
             g.pose(t, look=(-.4, .1), brow=.1, blink=lt - 1.1, a=(-.36, -.10 - .16 * s, .48), b=(.36, -.10 + .16 * s, .48))
-        hands(z, HANG, ((.50, -.40, 1.28, .1, .8), (-.34, -.34, 1.08, .1, .6)), ease(seg(lt, .1, .5)))
+        hands(z, HANG, ((.50, -.40, 1.28, .1, .8), HANG[1]), ease(seg(lt, .1, .5)))
         K.face(z, brows=.4, lids=.08, jaw=T.amp(t, "Z"), yaw=.18, blink=lt - 1.5)
         S3.wear(z)
         cam((lerp(-1.2, .7, ease(u)), lerp(-4.1, -4.4, u), lerp(.7, 1.25, u)), (lerp(.0, -.05, u), .4, lerp(1.10, 1.06, u)), 26, roll=lerp(-.06, .04, u))

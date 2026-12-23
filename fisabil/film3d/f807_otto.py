@@ -283,7 +283,7 @@ def s_dark(S, T):
             l.data.energy = 130 * g
         zz = 4.6 * ((P0[:, 2] - lt * 1.5) % 1)
         R_.set(np.stack([P0[:, 0], P0[:, 1], zz], 1), .010)
-        hands(z, HANG, ((.46, -.36, 1.36, .1, .9), (-.36, -.34, 1.08, .1, .6)), ease(seg(lt, .2, .6)))
+        hands(z, HANG, ((.46, -.36, 1.36, .1, .9), HANG[1]), ease(seg(lt, .2, .6)))
         K.face(z, brows=lerp(.2, .9, k), lids=.05, jaw=T.amp(t, "Z"), yaw=lerp(.1, .35, k), blink=lt - 1.2)
         S3.wear(z)
         cam((lerp(-1.6, .7, ease(u)), lerp(-3.6, -4.4, u), lerp(.7, 1.3, u)), (lerp(.1, .25, u), 1, lerp(1.62, 1.72, u)), 24, roll=lerp(-.06, .04, u))
@@ -482,7 +482,7 @@ def s_caught(S, T):
                arms={1: dict(to=(.72, -.25, .42 + wig), via=(.55, -.35, .62), hook=0, under=(0, 0, -1)), 6: dict(first=.4, up=.5, curl=.5, floor=False, len=.8)})
         F.location, F.rotation_euler.z = (1.22 + .02 * math.sin(lt * 5), .15, .98 + .02 * math.sin(lt * 3)), .3
         fm(t)
-        hands(z, HANG, ((.40, -.48, 1.22, .1, 1.1), (-.34, -.34, 1.10, .1, .6)), ease(seg(lt, .0, .3)))
+        hands(z, HANG, ((.40, -.48, 1.22, .1, 1.1), HANG[1]), ease(seg(lt, .0, .3)))
         K.face(z, brows=.9, lids=.0, jaw=T.amp(t, "Z"), yaw=.12, blink=lt - 1.4)
         S3.wear(z)
         bpy.context.view_layer.update()
