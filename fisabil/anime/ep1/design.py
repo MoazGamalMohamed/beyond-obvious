@@ -1,0 +1,37 @@
+# design.py OUT [NAMES]: make candidate reference voices from a description (VoxCPM2, no reference), 2 seeds each -> OUT/<name><k>.wav
+import sys,os,torch
+if not hasattr(torch.jit,'script'): torch.jit.script=lambda f=None,*a,**k: f if f else (lambda g:g)
+torch.set_num_threads(int(os.environ.get('TH','4')))
+from voxcpm import VoxCPM
+import soundfile as sf
+D={ # case 7: Romer (young, quick, sure), Cassini (grand, strict), the light beam (vain, laughing)
+'7R':("A young man in his twenties, quick bright tenor voice, clever and friendly, clear studio recording, standard Arabic",'اَلْقَمَرُ لَا يَتَأَخَّرُ أَبَدًا، يَا سَيِّدِي! وَأَنَا رَاقَبْتُهُ لَيْلَةً بَعْدَ لَيْلَهْ، وَعِنْدِي سِرٌّ صَغِيرْ!'),
+'7C':("A grand strict man in his fifties, deep rich theatrical bass voice, proud and slow, clear studio recording, standard Arabic",'أَنَا مُدِيرُ الْمَرْصَدِ هُنَا! وَأَنَا لَا أُحِبُّ التَّأْخِيرْ، وَلَا أُحِبُّ الْمُفَاجَآتْ!'),
+'7Z':("A fast playful young woman, bright laughing silvery voice, vain and charming, clear studio recording, standard Arabic",'أَنَا أَسْرَعُ مَنْ فِي الْكَوْنْ! أَدُورُ حَوْلَ الْأَرْضِ قَبْلَ أَنْ تُغْمِضَ عَيْنَيْكْ!'),
+# case 8: Mendeleev, Lecoq, Gallium, Argon
+'8D':("A big warm stormy man in his forties, deep rough powerful voice, passionate professor, clear studio recording, standard Arabic",'لَا تَتْرُكُوا الْكَرَاسِيَّ فَارِغَهْ! أَنَا أَعْرِفُ مَنْ سَيَجْلِسُ هُنَا، وَأَعْرِفُ وَزْنَهُ أَيْضًا!'),
+'8Q':("An elegant proud French gentleman in his forties, smooth light baritone voice, polite and vain, clear studio recording, standard Arabic",'لَقَدْ وَجَدْتُهُ بِنَفْسِي، يَا سَادَهْ! وَمِيزَانِي لَا يُخْطِئُ أَبَدًا!'),
+'8G':("A soft shy young boy, gentle melting tiny voice, clear studio recording, standard Arabic",'مَرْحَبًا! أَنَا صَغِيرٌ وَخَجُولْ، وَأَذُوبُ فِي الْيَدِ الدَّافِئَهْ!'),
+'8A':("A bored sleepy nobleman, slow lazy low nasal voice, yawning, clear studio recording, standard Arabic",'نَحْنُ لَا نُكَلِّمُ أَحَدًا هُنَا، وَلَا نَمُدُّ يَدَنَا لِأَحَدْ، فَلَا تُزْعِجُونَا!'),
+# case 9: al-Zahrawi, the oud, the foreman
+'9S':("A wise surgeon about sixty years old, warm calm deep voice, exact and kind, clear studio recording, standard Arabic",'يَا أَبْنَائِي، لَا تَلْمِسُوا جَسَدًا لَا تَعْرِفُونَهْ، فَالْعِلْمُ قَبْلَ السِّكِّينِ دَائِمًا!'),
+'9O':("A vain theatrical tenor opera singer, high dramatic trembling male voice, tearful, clear studio recording, standard Arabic",'أَنَا نَجْمُ هٰذِهِ الْمَدِينَهْ! وَالْآنَ، مَنْ يَسْمَعُنِي بَعْدَ الْيَوْمْ؟'),
+'9W':("A loud cheerful construction foreman, strong quick hoarse male voice, friendly, clear studio recording, standard Arabic",'هَيَّا يَا رِجَالْ! اِحْمِلُوا هٰذَا إِلَى هُنَاكْ، وَلَا تَنْسَوُا الْبَابْ!'),
+# case 10: Wegener, the professor, Mezo, Marie Tharp
+'10V':("A brave warm explorer about fifty years old, bright friendly baritone voice, always smiling, clear studio recording, standard Arabic",'اُنْظُرُوا إِلَى هٰذِهِ الْخَرِيطَهْ! أَنَا أُحِبُّ الثَّلْجَ وَالرِّيحْ، وَأُحِبُّ السُّؤَالَ الصَّعْبْ!'),
+'10P':("An old pompous angry professor, dry creaky arrogant male voice, clear studio recording, standard Arabic",'هٰذَا كَلَامٌ فَارِغْ! أَنَا أُدَرِّسُ هٰذَا الْعِلْمَ مُنْذُ أَرْبَعِينَ سَنَهْ!'),
+'10Z':("A tiny dramatic cartoon creature, very high small squeaky voice, tearful and grand, clear studio recording, standard Arabic",'أَنَا صَغِيرٌ جِدًّا، لَكِنَّ قِصَّتِي كَبِيرَهْ! فَاسْمَعُونِي، أَرْجُوكُمْ!'),
+'10H':("A calm exact woman in her thirties, clear low alto voice, quiet smile, confident, clear studio recording, standard Arabic",'أَنَا أَرْسُمُ مَا لَا يَرَاهُ أَحَدْ. رَقْمٌ بَعْدَ رَقْمْ، حَتَّى يَظْهَرَ السِّرّْ!'),
+# case 11: Franklin, Gosling, the thread, Watson
+'11F':("A brilliant woman of thirty, quick clear precise mezzo voice, confident, dry humour, clear studio recording, standard Arabic",'لَا تُخْبِرْنِي بِمَا تَظُنّْ، بَلْ أَخْبِرْنِي بِمَا تَرَاهُ فِي الصُّورَهْ!'),
+'11G':("A cheerful hungry student about twenty four years old, warm youthful slightly nasal tenor, funny, clear studio recording, standard Arabic",'هَلْ يُمْكِنُنِي أَنْ آكُلَ الْآنْ؟ لَقَدْ وَقَفْتُ هُنَا مُنْذُ الصَّبَاحْ!'),
+'11X':("A vain flamboyant movie star, silky theatrical countertenor voice, sighing, dramatic, funny cartoon, clear studio recording, standard Arabic",'لَا تُصَوِّرُونِي مِنْ هَذَا الْجَانِبْ! أَنَا أَجْمَلُ مِنْ هُنَاكْ!'),
+'11W':("A very young excited man in his twenties, fast breathless light voice, over confident, clear studio recording, standard Arabic",'لَدَيَّ فِكْرَهْ! إِنَّهَا أَجْمَلُ فِكْرَةٍ فِي الْعَالَمْ، صَدِّقُونِي!'),
+}
+o=sys.argv[1];os.makedirs(o,exist_ok=True);N=sys.argv[2].split(',') if len(sys.argv)>2 else list(D)
+m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
+for n in N:
+    for s in (1,2):
+        p=f'{o}/{n}_{s}.wav'
+        if os.path.exists(p): continue
+        torch.manual_seed(77*s+sum(map(ord,n)));d,t=D[n];w=m.generate(text=f"({d}){t}",cfg_value=2.0,inference_timesteps=10,normalize=False,max_len=260);sf.write(p,w,m.tts_model.sample_rate);print(n,s,round(len(w)/m.tts_model.sample_rate,1),flush=True)

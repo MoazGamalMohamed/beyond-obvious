@@ -1,0 +1,3 @@
+// case 11: vertical teaser
+import { makeKit, finish } from './kit11.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import { tools11 } from './tools11.js'; import * as A from './c11a.js'; import * as B from './c11b.js'; import * as C from './c11c.js'; import * as D from './c11d.js'; import * as E11 from './c11e.js'; import * as F11 from './c11f.js'; import { tease } from './teasek.js';
+tease({ ep: 11, kit: makeKit, props: k => { tools(k); tools6(k); tools7(k); tools8(k); tools11(k); }, finish, parts: [A, B, C, D, E11, F11], last: 13, next: 14, title: 'الصورة رقم 51', size: 178, who: { X: '#ffe0a0', F: '#c8f0dc' }, bg: ['#1f7f7c', '#14565e', '#0a2430'] });
