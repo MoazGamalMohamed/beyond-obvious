@@ -1,0 +1,72 @@
+name: FS detective films - schedule on Facebook
+
+# Fi Sabil ONLY. Schedules the full detective films (ملفات يقظان) as Page videos on the Fi Sabil Page, one per run.
+# Plan/state: fisabil/film_fb/films.json. The films come from temporary media branches
+# claude/fs-film-media-caseN-pXX (80 MB parts, joined + sha256-checked here); thumbnails from ..._thumbnail-p00.
+on:
+  push:
+    branches: ["claude/project-thread-xrdc6n"]
+    paths: ["fisabil/film_fb/films.json", "fisabil/film_fb/mode.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fs-film-fb
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-xrdc6n
+          sparse-checkout: |
+            fisabil/film_fb
+            meta_common.py
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Join the media parts of the next film
+        run: |
+          MODE=$(cat fisabil/film_fb/mode.txt 2>/dev/null || echo schedule)
+          echo "FB_MODE=$MODE" >> "$GITHUB_ENV"
+          [ "$MODE" = schedule ] || exit 0
+          python - <<'PY' > next.txt
+          import json
+          for f in json.load(open("fisabil/film_fb/films.json"))["films"]:
+              if f.get("go") and not f.get("facebook_video_id"):
+                  print(f["media_branch"], f["film"], f["film_parts"], f["thumb"]); break
+          PY
+          cat next.txt
+          [ -s next.txt ] || exit 0
+          read br film n thumb < next.txt
+          mkdir -p media tmpg && cd tmpg && git init -q && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in $(seq 0 $((n-1))); do
+            p=$(printf "%s-p%02d" "$br" "$i")
+            git fetch -q --depth=1 origin "refs/heads/$p" && git show FETCH_HEAD:"$(printf "%s.part%02d" "$film" "$i")" >> "../media/$film"
+          done
+          git fetch -q --depth=1 origin "refs/heads/claude/fs-film-media-${thumb%.jpg}-p00" && git show FETCH_HEAD:"$thumb.part00" > "../media/$thumb" || true
+          cd .. && rm -rf tmpg && ls -la media && sha256sum media/*
+      - name: Facebook
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          MEDIA_DIR: media
+        run: python fisabil/film_fb/fs_film_fb.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "fisabil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add fisabil/film_fb/films.json
+          git commit -q -m "FS film FB: record state" || { echo "no changes"; exit 0; }
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin claude/project-thread-xrdc6n && git push -q origin HEAD:claude/project-thread-xrdc6n && { echo pushed; exit 0; }
+            sleep $((i*5))
+          done
+          echo "ERROR: state push failed"; exit 1
