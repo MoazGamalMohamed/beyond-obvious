@@ -165,7 +165,7 @@ class Country:
         if water:
             m, (rx, ry) = res, r
             self.X, self.Y = np.meshgrid(np.linspace(c[0] - rx * 1.12, c[0] + rx * 1.12, m), np.linspace(c[1] - ry * 1.12, c[1] + ry * 1.12, m))
-            self.wm = K.pbr("lwt", water, .24, coat=.35, bump=.05, bscale=2.2, emit=water, es=.16 if look != "night" else .02)
+            self.wm = K.pbr("lwt", water, .32, coat=.12, bump=.05, bscale=2.2, emit=water, es=.16 if look != "night" else .02)
             self.w = K.mesh("lwt", np.stack([self.X, self.Y, 0 * self.X], 2).reshape(-1, 3), [(j * m + i, j * m + i + 1, (j + 1) * m + i + 1, (j + 1) * m + i) for j in range(m - 1) for i in range(m - 1)], self.wm)
         q = random.Random(int(seed * 7) + 3)
         (cx0, cx1), (cy0, cy1) = clear
