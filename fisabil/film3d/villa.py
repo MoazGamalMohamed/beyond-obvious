@@ -455,3 +455,120 @@ def sunflower(loc, s=1., hat=True, rot=0.):
         for w in o.data.vertices:
             w.co *= 1 + .30 * K.fbm(w.co.x * 40, w.co.y * 40, w.co.z * 40, 2)
     return E, H, hatE, e
+
+
+def bobble(par, loc, r=.235, col=(.80, .05, .07), name="", sy=.95, tilt=0.):
+    """A knitted hat with a ball on top."""
+    E = K.empty("bbl", loc, par)
+    E.rotation_euler.y = tilt
+    k = r / .235
+    wo = K.pbr("wol" + name, col, .9, bump=1., bscale=26, sss=.15)
+    wt = K.pbr("wot", (.95, .93, .88), .9, bump=1., bscale=26, sss=.2)
+    lathe("s4", [(.235 * k, 0), (.240 * k, .05 * k), (.225 * k, .14 * k), (.16 * k, .24 * k), (.06 * k, .29 * k), (0, .30 * k)], wo, E, n=60, sy=sy)
+    K.prim("torus", "s5", wt, E, loc=(0, 0, .02 * k), scale=(1, sy, 1.3), major_radius=.232 * k, minor_radius=.036 * k, major_segments=60)
+    o = K.prim("ico_sphere", "s6", wt, E, loc=(0, 0, .33 * k), subdivisions=5, radius=.075 * k)
+    for w in o.data.vertices:
+        w.co *= 1 + .30 * K.fbm(w.co.x * 40, w.co.y * 40, w.co.z * 40, 2)
+    return E
+
+
+def scarf(par, z=1.40, r=.115, col=(.95, .42, .02), name="z", s=1.):
+    """Two turns of wool and an end that likes the wind. Returns the loose end (rotate it)."""
+    m = K.pbr("scf" + name, col, .9, bump=1., bscale=30, sss=.12, col2=tuple(.45 * c for c in col), cscale=9)
+    for k in (0, 1):
+        K.prim("torus", "sc0", m, par, loc=(0, -.005, z + .040 * k), rot=(.10 - .16 * k, .06 * (1 - 2 * k), 0), scale=(1, .92, 1), major_radius=r - .008 * k, minor_radius=.034, major_segments=48)
+    E = K.empty("sce", (.07 * s, -r * .85, z + .01), par)
+    v, f, n = [], [], 16
+    for i in range(n + 1):
+        q = i / n
+        for x in (-.045, 0, .045):
+            v.append((x + .02 * math.sin(q * 6), -.025 - .018 * math.sin(q * 7), -.42 * q))
+    f = [(3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3) for i in range(n) for j in range(2)]
+    K.mesh("sc1", v, f, m, E).modifiers.new("t", "SOLIDIFY").thickness = .018
+    return E
+
+
+def ziad(loc=(0, 0, 0), rot=0., wool=True):
+    """Ziad of film 5: a scarf against the summer. Returns (z, scarf end)."""
+    import court as Q
+    z = Q.ziad(loc, rot)
+    A = K.empty("zsc", loc)
+    A.rotation_euler.z = rot
+    return z, (scarf(A) if wool else None), A
+
+
+def burghi(hat=True):
+    b = C.robot()
+    if hat:
+        bobble(bpy.data.objects["b_head"], (0, .02, .25), .285, (.03, .22, .55), "b", .95, .06)
+    return b
+
+
+def grey(k=0.):
+    """The sky of that June: white, tired, a little yellow; k 1 = storm."""
+    import court as Q
+    m = lambda a, b: tuple(lerp(p, q, k) for p, q in zip(a, b))
+    return Q.dusk(top=m((.14, .20, .30), (.012, .018, .040)), mid=m((.42, .47, .54), (.05, .07, .12)), low=m((.80, .70, .56), (.16, .19, .25)), sun=None, k=.95)
+
+
+def snowlight(k=1., tgt=(0, 0, 1.)):
+    return [K.light("AREA", (-3, -4.2, 4.4), 480 * k, (.90, .95, 1), 2.8, tgt), K.light("AREA", (3.2, -3.4, 2.2), 190 * k, (1, .74, .50), 1.8, tgt), K.light("AREA", (.5, 4, 3.4), 240 * k, (.62, .78, 1), 2.2, tgt)]
+
+
+def digits(txt, mat, size=1., depth=.12, bevel=.03, par=None, loc=(0, 0, 0)):
+    """Solid letters or digits that stand up and face -y."""
+    import os
+    F = next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "howpuzzle", "fonts", "Lalezar-Regular.ttf"), "/tmp/wt/l6/fisabil/howpuzzle/fonts/Lalezar-Regular.ttf") if os.path.exists(p))
+    c = bpy.data.curves.new("dgt", "FONT")
+    c.font = bpy.data.fonts.load(F, check_existing=True)
+    c.body, c.size, c.extrude, c.bevel_depth, c.bevel_resolution, c.align_x = txt, size, depth, bevel, 4, "CENTER"
+    o = bpy.data.objects.new("dgt", c)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(mat)
+    o.parent, o.location, o.rotation_euler = par, loc, (PI / 2, 0, 0)
+    return o
+
+
+def pines(n=26, seed=1, r0=5., r1=16., back=True, fog=.0):
+    """Snowy firs around the scene (never in front of the camera)."""
+    pn = K.pbr("pin", lerp3((.02, .13, .09), (.34, .42, .50), fog), .75, bump=.8, bscale=12)
+    sn = K.pbr("scp", (.94, .97, 1), .75, sss=.35, bump=.3, bscale=14)
+    tk = K.pbr("ptk", (.13, .06, .03), .9, bump=.8, bscale=14)
+    r = random.Random(seed)
+    for i in range(n):
+        a = r.uniform(.12, PI - .12) if back else r.uniform(0, 2 * PI)
+        d = lerp(r0, r1, r.random() ** 1.3)
+        x, y, s = d * math.cos(a), d * math.sin(a), r.uniform(.9, 1.9)
+        K.prim("cylinder", "pt", tk, None, loc=(x, y, .15 * s), radius=.06 * s, depth=.6 * s, vertices=16)
+        for j in range(4):
+            w = s * (.62 - .125 * j)
+            z = s * (.42 + .36 * j)
+            for nm, m, k, up in (("pn", pn, 1., 0), ("ps", sn, .80, .10 * s)):
+                o = K.prim("cone", nm, m, None, loc=(x, y, z + up), rot=(0, 0, r.uniform(0, 6)), radius1=w * k, radius2=.03 * s, depth=s * .52 * k, vertices=30)
+                for v in o.data.vertices:
+                    if v.co.z < 0:
+                        v.co.z -= .07 * s * (1 + math.sin(9 * math.atan2(v.co.y, v.co.x)))
+
+
+def lerp3(a, b, k):
+    return tuple(lerp(p, q, k) for p, q in zip(a, b))
+
+
+def farm(loc=(0, 0, 0), s=1., rot=0., lit=True):
+    """A small house up to its knees in snow, with one warm window."""
+    E = K.empty("frm", loc)
+    E.scale, E.rotation_euler.z = (s,) * 3, rot
+    wl = K.pbr("fwl", (.36, .10, .06), .8, bump=.5, bscale=9)
+    sn = K.pbr("scp", (.94, .97, 1), .75, sss=.35, bump=.3, bscale=14)
+    K.prim("cube", "f0", wl, E, loc=(0, 0, .55), scale=(.9, .65, .55), bevel=.02, size=2)
+    K.mesh("f1", [(-.9, -.65, 1.1), (-.9, .65, 1.1), (-.9, 0, 1.75), (.9, -.65, 1.1), (.9, .65, 1.1), (.9, 0, 1.75)], [(0, 1, 2), (5, 4, 3)], wl, E, smooth=False)
+    for q in (-1, 1):
+        K.prim("cube", "f2", sn, E, loc=(0, q * .38, 1.46), rot=(q * -.785, 0, 0), scale=(1.05, .56, .075), bevel=.07, size=2)
+    K.prim("cube", "f3", K.pbr("chm", (.35, .14, .10), .9, bump=.6, bscale=12), E, loc=(.5, .1, 1.85), scale=(.11, .11, .30), size=2)
+    K.prim("cube", "f4", sn, E, loc=(.5, .1, 2.17), scale=(.14, .14, .05), bevel=.04, size=2)
+    wi = K.pbr("fwi", (1, .7, .3), .4, emit=(1, .42, .09), es=2.2 if lit else .05)
+    for x in (-.48, .48):
+        K.prim("cube", "f5", wi, E, loc=(x, -.655, .66), scale=(.14, .012, .17), size=2)
+        K.prim("cube", "f6", K.pbr("wfr", (.88, .82, .70), .5, coat=.3, bump=.2, bscale=20), E, loc=(x, -.67, .66), scale=(.012, .012, .17), size=2)
+    K.prim("cube", "f7", K.pbr("fdo", (.10, .20, .22), .6, coat=.2), E, loc=(0, -.655, .40), scale=(.17, .015, .36), bevel=.01, size=2)
+    return E
