@@ -667,3 +667,117 @@ def straw(pts, r=.05, name="strw"):
         q.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
         o.append(q)
     return o
+
+
+# ---------------------------------------------------------------- guests on foot
+class Elephant:
+    """A round elephant, 1.9 high at the shoulder, facing -y. The trunk follows points; pose(walk=phase)."""
+
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1., col=(.40, .30, .24), towel=True):
+        E = self.E = K.empty("ele", loc)
+        E.rotation_euler.z, E.scale = rot, (s,) * 3
+        sk = self.sk = K.pbr("elk%.2f" % col[0], col, .85, bump=1., bscale=9., col2=tuple(.72 * c for c in col), cscale=1.6, sss=.1)
+        ir = K.pbr("eli", (.72, .36, .24), .8, bump=.4, bscale=12, sss=.2)
+        B = self.B = K.empty("eb", (0, 0, 1.25), E)
+        K.prim("ico_sphere", "el", sk, B, loc=(0, .12, .10), scale=(.66, .98, .68), subdivisions=5)
+        K.prim("ico_sphere", "el", sk, B, loc=(0, -.42, .16), scale=(.58, .58, .60), subdivisions=5)
+        self.legs = []
+        for x, y in ((-.36, -.50), (.36, -.50), (-.36, .66), (.36, .66)):
+            A = K.empty("la", (x, y, -.10), B)
+            K.tube("el", [(0, 0, .15), (0, 0, -.45), (0, -.02, -1.10)], .215, sk, A, [1.2, .95, 1.])
+            K.prim("cylinder", "el", sk, A, loc=(0, -.02, -1.09), radius=.235, depth=.12, vertices=40, bevel=.05)
+            for k in range(3):
+                K.prim("uv_sphere", "el", K.pbr("eln", CREAM, .5), A, loc=(.10 * (k - 1), -.23, -1.10), scale=(.045, .03, .04), segments=14, ring_count=10)
+            self.legs.append(A)
+        H = self.H = K.empty("eh", (0, -.98, .52), B)
+        K.prim("ico_sphere", "el", sk, H, loc=(0, 0, 0), scale=(.44, .44, .50), subdivisions=5)
+        K.prim("ico_sphere", "el", sk, H, loc=(0, .10, .22), scale=(.38, .34, .34), subdivisions=5)
+        self.ears = []
+        for q in (-1, 1):
+            A = K.empty("ee", (q * .36, .10, .12), H)
+            n = 26
+            P = [(q * (.42 + .44 * math.cos(2 * PI * i / n)) * (1 + .06 * math.sin(i * 1.7)), .02, -.10 + .50 * math.sin(2 * PI * i / n) - .10 * math.cos(2 * PI * i / n)) for i in range(n)]
+            o = K.mesh("el", [(q * .36, -.05, -.08)] + P, [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)], sk, A)
+            o.modifiers.new("t", "SOLIDIFY").thickness = .05
+            K.mesh("el", [(q * .36, -.10, -.08)] + [(q * .36 + (x - q * .36) * .74, -.045, -.08 + (z + .08) * .74) for x, _, z in P], [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)], ir, A)
+            self.ears.append((A, q))
+            K.tube("el", [(q * .22, -.36, -.22), (q * .27, -.62, -.34), (q * .26, -.86, -.22)], .055, K.pbr("elt", (.95, .88, .70), .3, coat=.5), H, [1.2, .9, .2])
+        self.eyes = Z5.eyes(H, .085, .20, -.385, .10)
+        self.m = 14
+        self.nt = 26
+        m, nt = self.m, self.nt
+        self.tr = K.mesh("elt", [(0, 0, 0)] * (nt * m), [(j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i) for j in range(nt - 1) for i in range(m)] + [tuple(range((nt - 1) * m, nt * m))], sk, H)
+        self.T = K.empty("et", (0, 1.06, .20), B)
+        K.tube("el", [(0, 0, 0), (0, .10, -.30), (0, .08, -.62)], .035, sk, self.T, [1.2, .8, .7])
+        K.prim("ico_sphere", "el", K.pbr("elh", (.06, .03, .02), .9), self.T, loc=(0, .08, -.68), scale=(.05, .05, .10), subdivisions=3)
+        if towel:
+            K.prim("uv_sphere", "el", K.pbr("prt", RED, .55), B, loc=(0, .15, .14), scale=(.69, .42, .70), segments=50, ring_count=30)
+            for y in (-.17, .47):
+                K.prim("torus", "el", GOLD(), B, loc=(0, y, .13), rot=(PI / 2, 0, 0), scale=(1, 1.03, 1), major_radius=.645, minor_radius=.025, major_segments=70)
+
+    def pose(self, t, walk=0., look=(0, 0), wide=0., blink=9., trunk=None, nod=0., yaw=0., flap=.3):
+        """walk = phase of the step; trunk = four points of a curve in the head's space."""
+        for A, p in zip(self.legs, (0, PI, PI * .75, PI * 1.75)):
+            A.rotation_euler.x = .42 * math.sin(walk + p) * (walk != 0)
+        self.B.location.z = 1.25 + .03 * abs(math.sin(walk))
+        self.B.rotation_euler = (0, .03 * math.sin(walk), 0)
+        self.H.rotation_euler = (nod, 0, yaw)
+        for A, q in self.ears:
+            A.rotation_euler.z = q * (.45 - flap * (.5 + .5 * math.sin(t * 5)))
+        self.T.rotation_euler.y = .4 * math.sin(t * 4)
+        Z5.look(self.eyes, look[0], look[1], .085, blink, wide)
+        P = [Vector(p) for p in (trunk or ((0, -.36, -.08), (0, -.72, -.45), (.10 * math.sin(t * 2), -.62, -1.0), (.16 * math.sin(t * 2 - .6), -.80, -1.30)))]
+        co = []
+        for j in range(self.nt):
+            f = j / (self.nt - 1)
+            g = 1 - f
+            c = P[0] * g ** 3 + P[1] * 3 * g * g * f + P[2] * 3 * g * f * f + P[3] * f ** 3
+            d = ((P[1] - P[0]) * 3 * g * g + (P[2] - P[1]) * 6 * g * f + (P[3] - P[2]) * 3 * f * f).normalized()
+            sd = Vector((1, 0, 0))
+            up = sd.cross(d).normalized()
+            r = lerp(.185, .075, f ** .8) * (1 + .05 * math.sin(f * 60))
+            for i in range(self.m):
+                a = 2 * PI * i / self.m
+                co += (c + sd * (r * math.cos(a)) + up * (r * math.sin(a)))[:]
+        self.tr.data.vertices.foreach_set("co", co)
+        self.tr.data.update()
+        self.tip = P[3]
+
+
+class Goat:
+    """Myotragus: a small, stout goat with two short horns and both eyes in front. .50 at the shoulder with s = 1; faces -y."""
+
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1., col=(.52, .27, .10)):
+        E = self.E = K.empty("goa", loc)
+        E.rotation_euler.z, E.scale = rot, (s,) * 3
+        fu = K.pbr("gof%.2f" % col[0], col, .95, bump=1.2, bscale=34, col2=tuple(.62 * c for c in col), cscale=4., sss=.1)
+        cr = K.pbr("goc", (.94, .84, .62), .9, bump=1., bscale=34)
+        B = self.B = K.empty("gb", (0, 0, .36), E)
+        K.prim("ico_sphere", "go", fu, B, loc=(0, .04, .02), scale=(.165, .27, .165), subdivisions=5)
+        K.prim("ico_sphere", "go", cr, B, loc=(0, .02, -.05), scale=(.140, .235, .125), subdivisions=5)
+        self.legs = []
+        for x, y in ((-.09, -.13), (.09, -.13), (-.09, .20), (.09, .20)):
+            A = K.empty("gl", (x, y, -.06), B)
+            K.tube("go", [(0, 0, .04), (0, 0, -.14), (0, -.01, -.27)], .036, fu, A, [1.5, 1, .9])
+            K.prim("cylinder", "go", K.pbr("goh", (.05, .03, .02), .5), A, loc=(0, -.012, -.275), radius=.038, depth=.05, vertices=24, bevel=.01)
+            self.legs.append(A)
+        H = self.H = K.empty("gh", (0, -.28, .22), B)
+        K.tube("go", [(0, .16, -.14), (0, .06, -.04), (0, 0, 0)], .085, fu, H, [1.2, 1, .9])
+        K.prim("ico_sphere", "go", fu, H, loc=(0, -.02, .03), scale=(.105, .11, .105), subdivisions=5)
+        K.prim("ico_sphere", "go", cr, H, loc=(0, -.125, -.025), scale=(.066, .080, .058), subdivisions=4)
+        K.prim("ico_sphere", "go", K.pbr("goh", (.05, .03, .02), .5), H, loc=(0, -.198, .0), scale=(.030, .018, .020), subdivisions=3)
+        self.mo = K.prim("uv_sphere", "go", K.pbr("sumo", (.26, .03, .005), .5), H, loc=(0, -.192, -.045), scale=(.022, .012, .006), segments=18, ring_count=12)
+        for q in (-1, 1):
+            K.tube("go", [(q * .045, .02, .11), (q * .055, .05, .18), (q * .062, .10, .225)], .024, K.pbr("gor", (.62, .50, .30), .6, bump=.8, bscale=40), H, [1.2, .9, .3])
+            e = K.prim("ico_sphere", "go", fu, H, loc=(q * .135, .03, .055), rot=(0, q * .3, 0), scale=(.055, .018, .028), subdivisions=3)
+        self.eyes = Z5.eyes(H, .040, .043, -.098, .055)
+        self.T = K.prim("ico_sphere", "go", cr, B, loc=(0, .31, .10), scale=(.03, .05, .04), subdivisions=3)
+
+    def pose(self, t, walk=0., look=(0, 0), wide=0., blink=9., nod=0., yaw=0., mouth=0., hop=0., tilt=0.):
+        for A, p in zip(self.legs, (0, PI, PI, 0)):
+            A.rotation_euler.x = .55 * math.sin(walk + p) * (walk != 0)
+        self.B.location.z = .36 + hop
+        self.H.rotation_euler = (nod, tilt, yaw)
+        self.T.rotation_euler.z = .7 * math.sin(t * 14)
+        Z5.look(self.eyes, look[0], look[1], .040, blink, wide)
+        self.mo.scale = (.022, .012, .005 + .016 * mouth)
