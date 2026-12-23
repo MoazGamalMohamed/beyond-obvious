@@ -628,8 +628,8 @@ def lava(size=(120, 80), y=34, z=-.25, scale=.55, name="lav", amp=.10, es=1.7, n
     L(mp.outputs[0], vo.inputs["Vector"])
     L(vo.outputs[0], cr.inputs[0])
     e = cr.color_ramp.elements
-    e[0].position, e[0].color, e[1].position, e[1].color = .30, (.02, .010, .008, 1), .80, (1, .40, .03, 1)
-    for p, c in ((.46, (.10, .02, .006, 1)), (.58, (.80, .07, .004, 1))):
+    e[0].position, e[0].color, e[1].position, e[1].color = .30, (.02, .010, .008, 1), .80, (1, .24, .008, 1)
+    for p, c in ((.46, (.10, .02, .006, 1)), (.58, (.80, .045, .002, 1))):
         q = e.new(p)
         q.color = c
     b.inputs["Base Color"].default_value = (.016, .010, .008, 1)
@@ -638,7 +638,8 @@ def lava(size=(120, 80), y=34, z=-.25, scale=.55, name="lav", amp=.10, es=1.7, n
     mr.inputs[1].default_value, mr.inputs[2].default_value, mr.inputs[3].default_value, mr.inputs[4].default_value = .42, .85, 0, es
     L(vo.outputs[0], mr.inputs[0])
     L(mr.outputs[0], b.inputs["Emission Strength"])
-    b.inputs["Roughness"].default_value = .5
+    b.inputs["Roughness"].default_value = .8
+    b.inputs["Specular IOR Level"].default_value = .03          # no pale sheen towards the horizon
     o = K.terrain(name, m, size, n, lambda x, yy: amp * K.fbm(x * .3, yy * .3, 2, 3))
     o.location = (0, y, z)
 

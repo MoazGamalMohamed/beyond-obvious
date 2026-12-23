@@ -37,7 +37,7 @@ def shots(T):
 def dusk(k=1., key=(-2.4, -3.4, 2.6), seed=1, far=70, big=False):
     """After the rain: deep teal night, a gold rim on the horizon, a sky full of stars."""
     K.world((.018, .045, .045), 1)
-    G.H_.gradient((0, far, -14), (far * 5, 90), [(0, (.30, .16, .05)), (.165, (.62, .36, .12)), (.21, (.30, .30, .16)), (.32, (.05, .18, .17)), (.6, (.012, .075, .085)), (1, (.004, .028, .034))], 1.)
+    G.H_.gradient((0, far, -14 * far / 70), (far * 5, 90 * far / 70), [(0, (.30, .16, .05)), (.165, (.62, .36, .12)), (.21, (.30, .30, .16)), (.32, (.05, .18, .17)), (.6, (.012, .075, .085)), (1, (.004, .028, .034))], 1.)
     R.stars(700, 9, (45, 65), True)
     if big:
         R.sand("night", seed, (150, 130), 45, n=300)
@@ -100,15 +100,15 @@ def s_skies(S, T):
     P = []
     for i, (f, r, g) in enumerate(fn):
         a = lerp(-.62, .62, i / 5)
-        P.append(R.ball((75 * math.sin(a), 75 * math.cos(a), 19 + 7 * math.cos(a * 2.4)), r, f, name="w%d" % i, seg_=130, glow=g))
+        P.append((r, R.ball((75 * math.sin(a), 75 * math.cos(a), 19 + 7 * math.cos(a * 2.4)), r, f, name="w%d" % i, seg_=130, glow=g)))
 
     def anim(t, lt, u):
         hands(z, HANG, ((.46, -.30, 1.30, -.6, .3), (-.42, -.12, 1.0, .2, .5)), ease(seg(lt, .1, .7)))
         K.face(z, brows=.5, jaw=T.amp(t, "Z"), pitch=-.2, blink=lt - .8)
         S3.wear(z)
-        for i, o in enumerate(P):
+        for i, (r, o) in enumerate(P):
             o.rotation_euler.z = lt * .12 + i
-            o.scale = (lerp(.02, 1, ease(seg(lt, .06 * i, .35 + .06 * i))),) * 3
+            o.scale = (r * lerp(.02, 1, ease(seg(lt, .06 * i, .35 + .06 * i))),) * 3
         cam((lerp(2.2, -1.6, ease(u)), lerp(-4.6, -5.0, u), lerp(1.0, 1.3, u)), (0, 20, lerp(6.6, 7.2, u)), 17, roll=lerp(-.08, .06, u))
         return {}
     return anim
@@ -190,7 +190,7 @@ def s_happy(S, T):
     for o in P.E.children:
         if o.type == "CURVE":
             o.hide_render = True
-    TD = R.Toad((.30, -.20, .16), 1.15)
+    TD = R.Toad((.30, -.32, .27), 1.15)
     z = R.ziad((-.62, .15, 0), .55)
     LF = K.empty("lf", (0, 0, 0))
     K.prim("uv_sphere", "lf", K.pbr("lea2", (.20, .42, .06), .6, bump=.3, bscale=10), LF, scale=(.24, .19, .012), segments=50, ring_count=20)
@@ -236,7 +236,7 @@ def s_family(S, T):
         K.link(o)
         a = q.uniform(0, 2 * PI)
         M.append((o, a, q.uniform(.55, 2.6), q.random(), q.uniform(.16, .28), q.uniform(1.6, 2.6)))
-    ON = [(-.10, -.02, 1.90, .22), (.16, .05, 1.88, .19), (.02, -.20, 1.90, .2)]
+    ON = [(-.10, -.02, 1.77, .22), (.16, .05, 1.75, .19), (.02, -.20, 1.73, .2)]
 
     def anim(t, lt, u):
         s = T.amp(t, "B")
@@ -362,16 +362,16 @@ class Jelly:
     def __init__(self, s=1.):
         E = self.E = K.empty("jel", (0, 0, 0))
         E.scale = (s,) * 3
-        g = K.pbr("jbell", (.60, .95, .85), .06, coat=1., alpha=.30, emit=(.30, .85, .72), es=.45)
+        g = K.pbr("jbell", (.10, .60, .46), .08, coat=.5, alpha=.17, emit=(.04, .62, .42), es=.55)
         self.n, self.k = 72, 26
         n, k = self.n, self.k
         self.B = K.mesh("jb", [(0, 0, 0)] * (n * k), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k - 1) for i in range(n)], g, E)
-        self.H = K.prim("uv_sphere", "jh", K.pbr("jhe", (.95, .22, .02), .4, coat=.4, emit=(1, .20, .01), es=.9), E, loc=(0, 0, .10), scale=(.13, .13, .20), segments=50, ring_count=36)
+        self.H = K.prim("uv_sphere", "jh", K.pbr("jhe", (.80, .05, .004), .5, emit=(.95, .06, .002), es=1.3), E, loc=(0, 0, .10), scale=(.13, .13, .20), segments=50, ring_count=36)
         for i in range(4):
             a = i * PI / 2 + .4
-            K.prim("uv_sphere", "jh", K.pbr("jhe", (.95, .22, .02), .4), self.H, loc=(.85 * math.cos(a), .85 * math.sin(a), -.5), scale=(.45, .45, .4), segments=30, ring_count=20)
+            K.prim("uv_sphere", "jh", K.pbr("jhe", (.80, .05, .004), .5), self.H, loc=(.85 * math.cos(a), .85 * math.sin(a), -.5), scale=(.45, .45, .4), segments=30, ring_count=20)
         self.m = 64
-        t_ = K.pbr("jten", (.90, .90, .62), .4, emit=(.80, .85, .50), es=.45, alpha=.85)
+        t_ = K.pbr("jten", (.95, .60, .14), .4, emit=(.95, .52, .07), es=.55, alpha=.85)
         self.L = 20
         L, m = self.L, self.m
         self.T = K.mesh("jt", [(0, 0, 0)] * (m * L * 3), [(i * L * 3 + j * 3 + c, i * L * 3 + j * 3 + (c + 1) % 3, i * L * 3 + (j + 1) * 3 + (c + 1) % 3, i * L * 3 + (j + 1) * 3 + c) for i in range(m) for j in range(L - 1) for c in range(3)], t_, E)
@@ -511,7 +511,7 @@ def s_question(S, T):
     for o in PO.E.children:
         if o.type == "CURVE":
             o.hide_render = True
-    J = Jelly(.34)
+    J = Jelly(.24)
     GL = K.light("POINT", (.42, -.35, .75), 5, (.45, 1., .85), .1)
     GL.visible_glossy = False
 
@@ -520,7 +520,7 @@ def s_question(S, T):
         K.face(z, brows=.8, jaw=T.amp(t, "Z"), yaw=lerp(.0, .3, ease(seg(u, .45, .6))), pitch=.06, blink=lt - .9)
         S3.wear(z)
         J.set(t, None, 0)
-        J.E.location = (.42, -.35, .62 + .16 * ease(u) - .012 * math.cos(t * 3.4))
+        J.E.location = (.42, -.35, .56 + .14 * ease(u) - .010 * math.cos(t * 3.4))
         J.E.rotation_euler.z = lt * .4
         k = ease(seg(u, .35, 1.))
         cam((lerp(-.6, .55, ease(u)), lerp(-3.4, -4.6, k), lerp(1.35, 2.1, k)), (0, lerp(0, 2.5, k), lerp(1.12, .95, k)), 23, roll=lerp(-.04, .05, u))
