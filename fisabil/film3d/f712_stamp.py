@@ -18,7 +18,7 @@ try:
     from f402_crowd import place
     from f703_rings import Snow
     from f705_chain import Eyes
-    from mathutils import Vector
+    from mathutils import Matrix, Vector
     from m001_knock import HANG, cam, hands, live
     seg, ease, lerp = K.seg, K.ease, K.lerp
 except ImportError:            # finish.py reads this file outside Blender
@@ -117,6 +117,13 @@ def axe(stone=False, s=1.):
     else:
         K.mesh("a", [(-.05, 0, .28), (-.05, 0, .42), (.10, 0, .43), (.27, 0, .53), (.31, 0, .35), (.27, 0, .16), (.10, 0, .27)], [tuple(range(7))], K.pbr("rls", (.75, .76, .80), .18, 1.), E, smooth=False).modifiers.new("t", "SOLIDIFY").thickness = .035
     return E
+
+
+def swing(AX, grip, th, rot, s=1.):
+    """Hold an axe by its end: th = 0 upright, pi/2 straight ahead with the blade down; rot = the turn of the man."""
+    R = Matrix.Rotation(rot, 3, "Z") @ Matrix.Rotation(th, 3, "X") @ Matrix.Rotation(-PI / 2, 3, "Z")
+    AX.rotation_euler = R.to_euler()
+    AX.location = Vector(grip) + R @ Vector((0, 0, .32 * s))
 
 
 def storm(col=ICE, r=.42, seed=1, eyes=True):
@@ -482,14 +489,15 @@ def s_cut(S, T):
     SE = N.Sea(y0=4.5, y1=26, k=.6)
     SE.o.location.z = -.75
     FG = N.Fog(8, 21, (9, 18), al=.12, z=.4)
-    F = O.person("viking1", (.75, .55, 0), .35, 1.08)
+    F = O.person("viking1", (.78, 1.20, 0), -.38, 1.08)
     ST = O.stump((.30, .15, 0), .30, .42, 5., 12.)
     q = random.Random(5)
     ch = K.pbr("chp", (.86, .56, .26), .8)
     CH = [(K.prim("cube", "c", ch, None, scale=(q.uniform(.02, .05), q.uniform(.015, .03), .008), size=2), [q.uniform(-1, 1) for _ in range(3)] + [q.random()]) for _ in range(26)]
     AX = axe(False, 1.15)
-    for x, y in ((1.75, 1.1), (2.05, .8), (1.9, .95)):
-        E = K.tube("lg", [(x, y, .16 + .28 * (x == 1.9)), (x + .1, y + 1.4, .16 + .28 * (x == 1.9))], .16, O.bark("cdb", (.26, .085, .045), (.40, .15, .07), 3.))
+    for x, y in ((1.85, 1.3), (2.17, 1.3), (2.01, 1.3)):
+        E = K.tube("lg", [(x, y, .16 + .28 * (x == 2.01)), (x + .1, y + 1.4, .16 + .28 * (x == 2.01))], .16, O.bark("cdb", (.26, .085, .045), (.40, .15, .07), 3.))
+        O.slab(None, .158, .03, 6, x * 9, (x, y - .01, .16 + .28 * (x == 2.01)), (PI / 2, 0, 0), wob=.05)
     b = O.burghi()
     CK = K.empty("ck", (0, 0, 0))
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
@@ -510,11 +518,10 @@ def s_cut(S, T):
         up = ease(seg(p, .15, .75)) * (1 - seg(p, .80, .92) ** 2)
         F.pose(t, look=(-.2, -.6 + .8 * up), wide=.4, brow=-.8, lean=.10 - .16 * up, a=(.16, -.44, .62 + .72 * up), b=(-.02, -.46, .56 + .66 * up), blink=lt - 1.)
         bpy.context.view_layer.update()
-        AX.location = F.R.matrix_world @ Vector((.06, -.52, .66 + .74 * up))
-        AX.rotation_euler = (1.35 - 1.6 * up, 0, .35 + PI / 2)
+        swing(AX, F.R.matrix_world @ Vector((.06, -.52, .64 + .72 * up)), 1.62 - 2.1 * up, -.38, 1.15)
         g = ((p - .92) % 1) / 1.25
         for o, r in CH:
-            o.hide_render = g > .6
+            o.hide_render = g > .40
             o.location = (.30 + 1.6 * r[0] * g, .12 - 1.3 * abs(r[1]) * g, max(.02, .46 + (2.2 + r[2]) * g - 4.9 * g * g))
             o.rotation_euler = (g * 12 * r[0], g * 12 * r[1], 0)
         place(b, -.72, -.25, .10 * abs(math.sin(lt * 7)) * (lt < 1.2), lerp(.6, .1, ease(seg(lt, .9, 1.3))))
