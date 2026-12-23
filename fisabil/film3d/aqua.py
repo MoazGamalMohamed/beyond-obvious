@@ -223,7 +223,7 @@ def sea(col=(.01, .20, .32), k=1., fog=.06, far=30, sand=(.86, .66, .40), flat=1
         r = math.hypot(x, y)
         return amp * min(1, max(0, (r - flat) / 5)) * (.75 * K.fbm(x * .22 + seed, y * .22, 0, 4) + .10) + .018 * math.sin(3.0 * y + 7 * K.fbm(x * .3, y * .3, seed, 2))
     if floor:
-        K.terrain("sd", K.pbr("snd", sand, .95, bump=.5, bscale=14, col2=tuple(c * .78 for c in sand), cscale=1.2), (44, 34), 170, h).location = (0, 6, 0)
+        K.terrain("sd", K.pbr("snd", sand, .95, bump=.5, bscale=14, col2=tuple(c * .78 for c in sand), cscale=1.2), (44, 34), 170, lambda x, y: h(x, y + 6)).location = (0, 6, 0)
     K.light("SUN", (0, 0, 9), 2.3 * k, (1, .95, .80), .06, None).rotation_euler = (.35, .28, 0)
     K.light("AREA", (-2.8, -4.2, 3.6), 150 * k, (1, .86, .68), 1.8, tgt)
     K.light("AREA", (2.8, 2.8, 3.4), 190 * k, (.25, .85, 1), 1.8, tgt)
