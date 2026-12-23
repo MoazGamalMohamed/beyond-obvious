@@ -184,7 +184,7 @@ def frame_house(loc, col, s=1., rot=0., seed=0):
     return E
 
 
-COLS = ((.86, .72, .46), (.78, .44, .32), (.46, .62, .58), (.88, .82, .70), (.66, .54, .70))
+COLS = ((.80, .66, .42), (.72, .48, .26), (.42, .50, .32), (.84, .74, .54), (.62, .52, .34))
 
 
 def street(n=7, x0=-7.5, y=4.2, seed=1, gap=2.15):
@@ -329,7 +329,7 @@ def s_sacks(S, T):
     sk = K.pbr("sck", (.46, .32, .16), .95, bump=1., bscale=45, col2=(.36, .24, .11), cscale=4)
     bk, lt_ = K.pbr("mbk", (.02, .02, .025), .35, coat=.4), K.pbr("ltr", (.32, .12, .04), .45, coat=.3)
     FS = []
-    for i, (c, x, y) in enumerate((((.05, .20, .42), -1.6, 1.0), ((.50, .06, .10), -.35, .35), ((.10, .34, .14), .75, 1.2))):
+    for i, (c, x, y) in enumerate((((.05, .20, .42), -1.6, 1.0), ((.55, .13, .02), -.35, .35), ((.10, .34, .14), .75, 1.2))):
         F = TB.Farmer((x, y, 0), .12, c, 1.35, False)
         V.lathe("t0", [(.27, .30), (.27, .325), (.165, .33), (.160, .45), (.185, .60), (.178, .62), (0, .625)], bk, F.H, n=50)
         V.lathe("k0", [(0, 0), (.19, 0), (.25, .08), (.24, .28), (.215, .34), (.25, .40), (.235, .40), (.20, .34)], sk, F.B, n=60, wave=.07, k=9)
@@ -368,9 +368,9 @@ def s_shed(S, T):
     """A light in a workshop, late. Somebody is building something that nobody asked for."""
     K.world((.010, .012, .03), 1)
     pl = K.pbr("pln", (.20, .09, .04), .8, bump=.7, bscale=5, col2=(.13, .055, .025), cscale=2)
-    for i in range(14):
-        K.prim("cube", "w0", pl, None, loc=(-3.6 + .56 * i, 2.2, 1.6), scale=(.272, .06, 1.7), bevel=.012, size=2)
-        K.prim("cube", "w1", pl, None, loc=(-3.6 + .56 * i, 0, -.03), scale=(.272, 3.4, .03), bevel=.008, size=2)
+    for i in range(24):
+        K.prim("cube", "w0", pl, None, loc=(-6.4 + .56 * i, 2.2, 1.6), scale=(.272, .06, 1.7), bevel=.012, size=2)
+        K.prim("cube", "w1", pl, None, loc=(-6.4 + .56 * i, 0, -.03), scale=(.272, 3.4, .03), bevel=.008, size=2)
     M = Maker((-.75, .30, 0), .75, 1.45)
     M.F.B.location.z = .3
     BN = K.empty("bn", (.15, .05, 0))
