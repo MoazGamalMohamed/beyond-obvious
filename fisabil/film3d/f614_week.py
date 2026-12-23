@@ -203,7 +203,7 @@ def s_corner(S, T):
         CN.rotation_euler.x = .5 * math.sin(s)
         Z5.look(e, .3, .25, .115, lt - .8 if lt < 1.5 else lt - 2.4, .1)
         mo.scale = (1 + .25 * math.sin(lt * 13),) * 3
-        nt(t, Vector((x + .3, .0, 1.3)), 1, .9)
+        nt(t, [Vector((x + .3, .0, 1.3))], 1, .9)
         g_ = max(0, lt - a)
         L.data.energy = 900 * min(1, g_ * 3) * (.8 + .2 * math.sin(t * 23))
         for o, p, q, r, i in F:
