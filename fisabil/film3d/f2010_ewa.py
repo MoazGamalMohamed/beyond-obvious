@@ -87,9 +87,11 @@ def s_glass(S, T):
     IC = icicles(e)
     IC(.7)
     m = K.pbr("t_fg", (.72, .86, .74), .55, alpha=.62, sss=.1)
-    N = 60
-    GX, GZ = np.meshgrid(np.linspace(-.72, .72, N), np.linspace(.55, 2.05, N))
-    GL = M.sheet("fg", N, N, lambda a, c: (0, 0, 0), m, None)
+    N, M_ = 97, 12
+    an = np.linspace(0, 2 * PI, N)
+    cs, sn = np.cos(an), np.sin(an)
+    ed_ = 1 / np.maximum(np.maximum(cs / .76, -cs / .76), np.maximum(sn / .62, -sn / .88))        # from the hole to the frame
+    GL = M.sheet("fg", N, M_, lambda a, c: (0, 0, 0), m, None)
     GL.visible_shadow = False
     for x in (-.78, .92):
         K.prim("cube", "fr", I.GOLD(), None, loc=(x + .08, .62, 1.25), scale=(.05, .05, .85), size=2, bevel=.015)
@@ -105,12 +107,9 @@ def s_glass(S, T):
         s = math.sin(lt * 8)
         k = ease(seg(u, .16, .55))
         r = .30 * k + 1e-4
-        X = GX.copy()
-        Z_ = GZ.copy()
-        d = np.hypot(X, Z_ - 1.46) + 1e-6
-        f = np.maximum(1, r / d)
-        X, Z_ = X * f, 1.46 + (Z_ - 1.46) * f
-        A.put(GL, np.column_stack([(X + .15).ravel(), (.60 + 0 * X).ravel(), Z_.ravel()]))
+        w_ = r * (1 + .06 * np.sin(an * 5) + .04 * np.sin(an * 11))
+        Q_ = np.array([w_ + (ed_ - w_) * j / (M_ - 1) for j in range(M_)])
+        A.put(GL, np.column_stack([(Q_ * cs + .15).ravel(), np.full(N * M_, .60), (Q_ * sn + 1.46).ravel()]))
         e.H.rotation_euler = (.12, .16, .05)
         w = 1 - seg(u, .52, .60)
         bu(T, t, lt, b, lerp(-1.3, -.62, ease(seg(u, 0, .14))), .28, .85 - .75 * seg(u, .60, .70), z=.03, look=(.5, .3), wide=.7 + .5 * (1 - w), brow=-.4, nod=-.05, tilt=.05 * s, arms=(.8 + 1.2 * (1 - w), 2.3 + .20 * s * w), blink=lt - 2.)
@@ -505,17 +504,17 @@ def s_blanket(S, T):
 
 
 def s_never(S, T):
-    """But others did not come back. So never go near these clouds. Quiet: evening; far off the tower with silent light in it; before it on a cloud an empty harness and a small candle lamp; Ziad looks at it, then at us, holds up a flat hand."""
+    """But others did not come back. So never go near these clouds. Quiet: evening; far off the tower with silent light in it; before it on a cloud an empty helmet and a small candle lamp; Ziad looks at it, then at us, holds up a flat hand."""
     A.air("edge", 1.0)
     I.clouds(-7.5, 1., 7, 46)
     TW = I.tower((4.2, 30, -12), 1.0, "storm", seed=5)
     l = K.light("POINT", (4.2, 25.5, -2.), 0, (.55, .95, 1), 1.5)
     z = I.ziad((-.42, .95, 0), .18)
     I.bank([(-.4, 1.0, -.62, .92), (.5, 1.1, -.66, .85), (1.2, 1.3, -.60, .8), (-1.3, 1.2, -.62, .8)], "lemon", 5)
-    HN = K.empty("hn", (.68, 1.0, .18))
-    K.prim("cube", "hn", A.LEATH(), HN, loc=(0, .06, .20), rot=(-.2, 0, 0), scale=(.17, .07, .22), size=2, bevel=.05)
-    for s in (-1, 1):
-        K.tube("hn", [(s * .12, 0, .40), (s * .14, -.09, .20), (s * .10, -.08, .02)], .016, A.LEATH(), HN)
+    HN = K.empty("hn", (.66, .92, .31))
+    HN.rotation_euler = (-.12, .10, .35)
+    I.helm(HN)
+    K.tube("hn", [(-.17, 0, .06), (-.10, -.16, -.02), (.12, -.20, .0), (.17, 0, .06)], .012, A.LEATH(), HN)
     LA = K.empty("la", (.42, .72, .16))
     V.lathe("la", [(.07, 0), (.075, .02), (.05, .03)], I.GOLD(), LA, n=40)
     K.prim("cylinder", "la", K.pbr("t_lg", (.9, .7, .35), .05, coat=1., alpha=.25), LA, loc=(0, 0, .12), radius=.050, depth=.18, vertices=40)

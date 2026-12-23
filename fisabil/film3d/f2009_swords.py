@@ -392,8 +392,10 @@ def s_ten(S, T):
     z = I.ziad((-.62, .95, 0), .28)
     E, F = clock((.52, .95, 1.22), .62)
     E.rotation_euler.z = -.15
-    p = I.Pilot((.95, .28, .0), .0, .30)
-    H_.suitcase((1.12, .26, .0), .16, (.30, .10, .03))
+    I.puff((1.0, .40, .16), (.32, .24, .17), "storm", None, 2)
+    p = I.Pilot((.93, .34, .30), .0, .32)
+    p.z0 = .30
+    H_.suitcase((1.12, .30, .28), .16, (.30, .10, .03))
     I.key(1.25, (0, .8, 1.3))
 
     def anim(t, lt, u):
@@ -404,7 +406,7 @@ def s_ten(S, T):
         p.look(-.4, .9, .1 if .5 < u < .53 else 1, 0)
         k = ease(seg(u, .20, .62))
         a = 2 * PI * 10 * k / 60
-        zi(T, t, z, A.grip(z, (.40 + .42 * math.sin(a), .72, 1.20 + .42 * math.cos(a)), -1.1, .8), (-.36, -.24, 1.12 + .02 * s, -1.1, .3), ease(seg(u, .02, .16)), yaw=.42 - .40 * seg(u, .66, .76), brows=.5, blink=lt - 1.2)
+        zi(T, t, z, A.grip(z, (.22 + .24 * math.sin(a), .72, 1.20 + .30 * math.cos(a)), -1.1, .8), (-.36, -.24, 1.12 + .02 * s, -1.1, .3), ease(seg(u, .02, .16)), yaw=.42 - .40 * seg(u, .66, .76), brows=.5, blink=lt - 1.2)
         cam((lerp(-.9, .35, ease(u)), lerp(-1.75, -1.45, u), lerp(1.45, 1.22, u)), (.10, .8, lerp(1.22, 1.14, u)), 23, roll=lerp(-.05, .05, u))
         return {}
     return anim

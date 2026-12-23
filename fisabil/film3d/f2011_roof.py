@@ -82,7 +82,7 @@ def s_last(S, T):
 
     def anim(t, lt, u):
         k = seg(u, 0, .14)
-        zz = lerp(-3.4, 0, 1 - (1 - k) ** 2) + .16 * math.exp(-max(0, u - .14) * 26) * math.sin(max(0, u - .14) * 70)
+        zz = lerp(-3.4, 0, 1 - (1 - k) ** 2) + .16 * math.exp(-max(0, u - .14) * 26) * math.sin(max(0, u - .14) * 70) + .09
         L_.E.location.z = zz
         L_.dial(.97 + .02 * math.sin(lt * 31) * (u < .5))
         s = math.sin(lt * 11)
@@ -109,7 +109,7 @@ def s_lid(S, T):
 
     def anim(t, lt, u):
         s = math.sin(lt * 2.4)
-        zc = 2.06
+        zc = 1.90
         k = ease(seg(u, .10, .24))
         sl = .16 * math.sin(lt * 1.3)
         p1, p2 = Vector((.40 + sl, .72, lerp(1.2, zc - .10, k))), Vector((-.56 + sl, .74, lerp(1.1, zc - .10, k)))
@@ -147,7 +147,7 @@ def s_bonk(S, T):
         CL.rotation_euler = (0, .10 * math.sin(lt * 9) * h * (u > .385), 0)
         for s, o in zip((-1, 1), LD):
             o.location.z = lerp(.13, .30, hit)
-        MO.scale = (1 + 1.0 * hit * h, 1, 1 + 1.6 * hit * h)
+        MO.scale = (.06 * (1 + 1.0 * hit * h), .03, .05 * (1 + 1.6 * hit * h))
         for i, o in enumerate(ST):
             a = lt * 3 + i * PI / 3
             o.location = (.95 * math.cos(a), 1.3 + .55 * math.sin(a), 2.05 + .05 * math.sin(lt * 5 + i))
@@ -352,27 +352,29 @@ def stand(loc, r=.5):
 def s_many(S, T):
     """And how many shops like this one are open now? Ziad as a waiter at the red table with a big brass dome; he lifts it: under it no roast, but the Earth, dark, turning."""
     roof(7)
-    z = I.ziad((-.42, 1.15, 0), .20)
+    z = I.ziad((-.30, 1.15, 0), .10)
     TB_ = K.empty("tb", (.25, .62, 0))
     V.lathe("tb", [(0, .74), (.62, .74), (.65, .725), (.665, .56), (.68, .30)], mat("t_cl", (.60, .040, .012), .85, bump=.4, bscale=40), TB_, n=90, wave=.05, k=11)
     V.lathe("tb", [(0, .75), (.44, .752), (.49, .775), (.48, .78), (.42, .762), (0, .762)], I.GOLD(), TB_, n=70)
-    E, X, G = stand((.25, .62, .77), .27)
+    E, X, G = stand((.25, .62, .77), .22)
+    E.scale = (.78,) * 3
     DM = K.empty("dm", (0, 0, 0))
     V.lathe("dm", [(.42, 0), (.415, .16), (.37, .36), (.26, .56), (.12, .68), (0, .71), (0, .69), (.12, .66), (.25, .54), (.355, .35), (.40, .16), (.40, 0)], I.GOLD(), DM, n=90)
     K.prim("uv_sphere", "dm", I.RED(), DM, loc=(0, 0, .75), radius=.045, segments=28, ring_count=16)
+    DM.scale = (.80,) * 3
     l = K.light("POINT", (.25, .1, 1.5), 0, (1, .78, .40), .2)
     I.key(1.2, (.1, .7, 1.2))
 
     def anim(t, lt, u):
         G.rotation_euler.z = lt * .5
         k = ease(seg(u, .40, .62))
-        DM.location = Vector((.25, .62, .78)).lerp(Vector((-.12, .62, 1.62)), k) + Vector((0, -.12 * math.sin(PI * k), 0))
-        DM.rotation_euler = (.15 * k, -.75 * k, 0)
+        DM.location = Vector((.25, .62, .78)).lerp(Vector((.74, .70, 1.38)), k) + Vector((0, -.12 * math.sin(PI * k), 0))
+        DM.rotation_euler = (.15 * k, -.60 * k, 0)
         l.data.energy = 14 * k
         s = math.sin(lt * 2.4)
         kn = DM.matrix_basis @ Vector((0, 0, .77))
-        zi(T, t, z, (.42 + .1 * k, -.22, 1.12 + .03 * s, -1.3, .2), A.grip(z, kn + Vector((0, .05, .04)), -1.2, .8), ease(seg(u, .02, .14)), .3 * k, yaw=lerp(.05, .45, seg(u, .45, .6)), pitch=lerp(0, .16, seg(u, .45, .6)), brows=.5 + .3 * k, blink=lt - 1.3)
-        cam((lerp(1.1, -.15, ease(u)), lerp(-1.9, -1.55, u), lerp(1.35, 1.45, u)), (.02, .75, lerp(1.15, 1.22, u)), 23, roll=lerp(.05, -.05, u))
+        zi(T, t, z, A.grip(z, kn + Vector((0, .05, .04)), -1.2, .8), (-.40, -.24, 1.12 + .03 * s, -1.3, .2), ease(seg(u, .02, .14)), .3 * k, yaw=lerp(.05, .45, seg(u, .45, .6)), pitch=lerp(0, .16, seg(u, .45, .6)), brows=.5 + .3 * k, blink=lt - 1.3)
+        cam((lerp(1.1, -.15, ease(u)), lerp(-1.9, -1.55, u), lerp(1.35, 1.45, u)), (.12, .75, lerp(1.15, 1.26, u)), 22, roll=lerp(.05, -.05, u))
         return {}
     return anim
 
@@ -477,7 +479,7 @@ def s_hope(S, T):
     """But they stop by themselves. And that is our hope. Ziad at the edge of the white table; far away a tower with light in it sinks slowly into itself, its lights go out one by one; close by the pilot under his glowing silk drifts past and looks over."""
     A.air("stars", 1.25)
     I.clouds(-8, 1., 7, 46)
-    TW = I.tower((-6.4, 34, -9.5), 1.05, "lemon", seed=8)
+    TW = I.tower((-6.4, 34, -11.5), 1.15, "lemon", seed=8)
     LT = [K.light("POINT", (-6.4 + x, 27, zz), 0, (.60, .95, 1), 1.2) for x, zz in ((-2, -5), (2.2, -2), (0, 1.5))]
     z = I.ziad((.42, .85, 0), -.25)
     I.bank([(.5, .9, -.62, .92), (1.3, 1.1, -.60, .85), (-.35, 1.2, -.72, .8), (2.1, 1.4, -.55, .9)], "lemon", 5)
@@ -488,7 +490,7 @@ def s_hope(S, T):
 
     def anim(t, lt, u):
         k = ease(seg(u, .18, .95))
-        TW.scale = (1.05 * lerp(1, 1.10, k), 1.05, 1.05 * lerp(1, .34, k))
+        TW.scale = (1.15 * lerp(1, 1.10, k), 1.15, 1.15 * lerp(1, .42, k))
         for i, o in enumerate(LT):
             o.data.energy = 9000 * V.zap((lt + .4 * i) % 1.2, [.3]) * (u < .30 + .15 * i)
         x = lerp(-2.6, -.75, u)
