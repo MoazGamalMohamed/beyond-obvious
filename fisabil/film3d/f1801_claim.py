@@ -22,7 +22,7 @@ try:
     import space3 as S3
     import villa as V
     from club import bu, zi
-    from mathutils import Matrix, Vector
+    from mathutils import Matrix, Quaternion, Vector
     from m001_knock import HANG, cam, hands, live
     seg, ease, lerp = K.seg, K.ease, K.lerp
 except ImportError:            # finish.py reads this file outside Blender
@@ -244,7 +244,7 @@ def s_form(S, T):
         F.set(lambda q: (path(q * L_), Vector((1, 0, 0))), Vector((0, -.004, .006)))
         r = .05 + .16 * (1 - L_ / 17)
         RO.location, RO.scale, RO.rotation_euler = path(L_) + Vector((0, .03, r)), (r, r, 1), (L_ * 5, PI / 2, 0)
-        zi(T, t, z, A.grip(z, (-.10, .64, 1.33), -1.3, .9), A.grip(z, (.10, .74, 1.30), -1.3, .9), 1., brows=.3, yaw=.25 * math.sin(lt * .9), pitch=.10, lean=.04, blink=lt - 1.9)
+        zi(T, t, z, A.grip(z, (.10, .74, 1.30), -1.3, .9), A.grip(z, (-.10, .64, 1.33), -1.3, .9), 1., brows=.3, yaw=.25 * math.sin(lt * .9), pitch=.10, lean=.04, blink=lt - 1.9)
         cam((lerp(1.35, .45, ease(u)), lerp(-1.4, -1.9, u), lerp(1.05, 2.25, ease(u))), (lerp(-.15, .05, u), lerp(1.2, 3.2, u), lerp(1.15, .85, u)), 24, roll=lerp(.07, -.05, u))
         return {}
     return anim

@@ -181,7 +181,7 @@ def s_door(S, T):
         for e, q in WG:
             e.rotation_euler.y = -q * fl
         l.location = p + Vector((0, -.08, .10))
-        zi(T, t, z, None, A.grip(z, st, -1.2, .7) if u < .26 else (.20, -.42, 1.32 + .04 * s, -1.6, .1), 1., brows=.6, yaw=-.25, pitch=.10, blink=lt - 1.2)
+        zi(T, t, z, A.grip(z, st, -1.2, .7) if u < .26 else (.20, -.42, 1.32 + .04 * s, -1.6, .1), None, 1., brows=.6, yaw=-.25, pitch=.10, blink=lt - 1.2)
         d = p - Vector((.45, 1.7, 1.35))
         bu(T, t, lt, b, .42, 1.66, -.15, z=.10, look=(max(-1, min(1, d.x * 1.6)), max(-1, min(1, d.z * 1.6))), wide=.9, brow=-.5 + 1.2 * (u > .8), tilt=.08 * s, arms=(1.3, 1.3), blink=9)
         cam((lerp(.85, -.55, ease(u)), lerp(-1.1, -.95, u), lerp(1.45, 1.55, u)), (lerp(-.12, .04, u), 1.2, 1.20), 23, roll=lerp(.06, -.06, u))
@@ -205,7 +205,7 @@ def s_pull(S, T):
         L_.rotation_euler.x = -1.75 * o
         c = F.location + Vector((0, 0, .11)) + Vector((0, -.42 * math.cos(1.75 * o), .42 * math.sin(1.75 * o)))
         s = math.sin(lt * 7)
-        zi(T, t, z, None, A.grip(z, c + Vector((-.22, .02, .02)), -1.3, .8), 1., brows=.5, yaw=-.30, pitch=.14, lean=.10, blink=lt - 2.0)
+        zi(T, t, z, A.grip(z, c + Vector((-.22, .02, .02)), -1.3, .8), None, 1., brows=.5, yaw=-.30, pitch=.14, lean=.10, blink=lt - 2.0)
         bu(T, t, lt, b, .55 + .06 * (1 - o), 1.50, -.65, z=.12 + .05 * abs(s), look=(-.6, -.4 + 1.2 * (u > .7)), wide=.8 + .3 * (u > .7), brow=1.1 - 1.8 * (u > .7), tilt=.10 * s, arms=(2.0 + .7 * o, 1.4 + .3 * s), blink=9)
         g = max(0, u - .64) * 3.2
         for i, p in enumerate(PG):
@@ -265,7 +265,7 @@ def s_iron(S, T):
         e = np.clip((u - .62) * 6 * (.5 + d[:, 0]), 0, 1)
         b_ = 6.283 * d[:, 1]
         SP.set(np.column_stack([.05 - .5 * e * d[:, 2], .40 + .5 * e * np.cos(b_), 1.30 + .5 * e * np.sin(b_) - .3 * e * e]), .008 * (e > 0) * (1 - e) + 1e-5)
-        zi(T, t, z, None, A.grip(z, g if u > .38 else Vector((lerp(.10, -.60, k), .30, 1.45)), -1.3, .9), 1., brows=.3 + .5 * bd, yaw=-.3, pitch=.12, blink=lt - 1.5)
+        zi(T, t, z, A.grip(z, g if u > .38 else Vector((lerp(.10, -.60, k), .30, 1.45)), -1.3, .9), None, 1., brows=.3 + .5 * bd, yaw=-.3, pitch=.12, blink=lt - 1.5)
         cam((lerp(.95, -.30, ease(u)), lerp(-1.45, -1.25, u), lerp(1.05, 1.45, u)), (.05, .75, 1.20), 24, roll=lerp(.07, -.07, u))
         return {}
     return anim
@@ -314,10 +314,10 @@ def s_graze(S, T):
         K.prim("uv_sphere", "at", K.pbr("atm%d" % i, (.3, .9, .55), .9, emit=(.35, .85, .45), es=.16, alpha=.045), None, loc=c0, radius=R0 + .5 + .45 * i, segments=200, ring_count=120)
     q = random.Random(4)
     cm = R.mat("cldw", (.66, .62, .46), 1.)
-    for i in range(80):
+    for i in range(260):
         a, b_ = q.uniform(-.32, .32), q.uniform(.55, 1.35)
         n = Vector((math.sin(a) * math.sin(b_), -math.cos(b_), math.cos(a) * math.sin(b_))).normalized()
-        o = M.chunk(None, q.uniform(.5, 1.5), i, cm, .16, 3)
+        o = M.chunk(None, q.uniform(.12, .5), i, cm, .10, 3)
         o.location = c0 + n * (R0 + .15)
         o.rotation_mode = "QUATERNION"
         o.rotation_quaternion = n.to_track_quat("Z", "Y")
@@ -388,8 +388,8 @@ def s_skip(S, T):
         for (x, y), t0, rr in zip(HP, TT, RG):
             for i, o in enumerate(rr):
                 r = max(0, u - t0 - .035 * i) * 4.2
-                o.location, o.scale = (x, y, .012), (r + 1e-4, r + 1e-4, max(.05, 1 - r * .3))
-                o.hide_render = r <= 0 or r > 3.2
+                o.location, o.scale = (x, y, .012), (r + 1e-4, r + 1e-4, max(.05, 1 - r * .6))
+                o.hide_render = r <= 0 or r > 1.5
         j = (e[:, 0] * 4).astype(int)
         t0 = np.array(TT)[j]
         g = np.maximum(0, u - t0) * Du
@@ -465,7 +465,7 @@ def s_maybe(S, T):
         IR.E.scale = (.045 * k + 1e-4,) * 3
         IR.act(lt, (0, 0), 0, .2)
         TL.set(np.array([np.array(c) + f(a - 2.6 * q[0]) * k + (q[1:4] - .5) * .02 for q in d]), .0035 * (1 - d[:, 0]) * k + 1e-5)
-        zi(T, t, z, (-.34, -.20, .96, -.9, .3), A.grip(z, g, -.9, .25), 1., brows=.35, yaw=-.12, pitch=.12, blink=lt - 2.1)
+        zi(T, t, z, A.grip(z, g, -.9, .25), (-.34, -.20, .96, -.9, .3), 1., brows=.35, yaw=-.12, pitch=.12, blink=lt - 2.1)
         cam((lerp(.95, -.20, ease(u)), lerp(-1.0, -.85, u), lerp(1.3, 1.5, u)), (.0, 1.0, 1.38), 25, roll=lerp(-.06, .06, u))
         return {}
     return anim
@@ -509,7 +509,7 @@ def s_orbit(S, T):
         s = math.sin(lt * 6)
         bu(T, t, lt, b, p.x, p.y, h * .5 + .35, z=p.z - .10, look=(.7, .1), wide=1., brow=.6, tilt=.10 * s, arms=(1.5, 2.3 + .3 * s), blink=lt - 1.3)
         b.scale = (.62,) * 3
-        cam((lerp(-.9, 1.1, ease(u)), lerp(-2.5, -2.2, u), lerp(1.5, 2.2, u)), (lerp(-.15, .25, u), 3.0, lerp(1.10, 1.05, u)), 21, roll=lerp(.12, -.10, u))
+        cam((lerp(-.9, 1.1, ease(u)), lerp(-2.5, -2.2, u), lerp(1.5, 2.2, u)), (lerp(.0, .35, u), 3.0, lerp(1.10, 1.05, u)), 17, roll=lerp(.12, -.10, u))
         return {}
     return anim
 
@@ -538,7 +538,7 @@ def s_gap(S, T):
         g = Vector((-.33, .76, .90))
         MT.location = g + Vector((0, 0, -.02)) if u > .10 else g + Vector((-.15, -.1, .15))
         MT.rotation_euler = (0, .12, 0)
-        zi(T, t, z, None, A.grip(z, g + Vector((-.06, .0, .06)), -1.2, .8), 1 - ease(seg(u, .40, .55)) * .7, brows=.3, yaw=-.30, pitch=.22, lean=.10, blink=lt - 2.4)
+        zi(T, t, z, A.grip(z, g + Vector((-.06, .0, .06)), -1.2, .8), None, 1 - ease(seg(u, .40, .55)) * .7, brows=.3, yaw=-.30, pitch=.22, lean=.10, blink=lt - 2.4)
         o = ease(seg(u, .34, .42)) * (1 - ease(seg(u, .66, .70)))
         for e in EY:
             e.scale = (1, 1, max(.02, o * (1 - .95 * (.52 < u < .545))))

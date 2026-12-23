@@ -480,7 +480,7 @@ def s_thread(S, T):
         PN[0].location, PN[1].location = a, b_
         kx = lerp(-.35, .35, k)
         z.location.x = kx
-        zi(T, t, z, A.grip(z, b_ + Vector((.0, .10, -.02)), -1.4, .9), A.grip(z, (min(kx + .35, 5), 1.72, .80), -.9, .3), 1., brows=.3, yaw=lerp(.4, -.45, k), pitch=.22, lean=.12, blink=lt - 2.2)
+        zi(T, t, z, A.grip(z, (min(kx + .35, 5), 1.72, .80), -.9, .3), A.grip(z, b_ + Vector((.0, .10, -.02)), -1.4, .9), 1., brows=.3, yaw=lerp(.4, -.45, k), pitch=.22, lean=.12, blink=lt - 2.2)
         cam((lerp(-1.7, 1.15, ease(u)), lerp(-.35, -.55, u), lerp(1.25, 1.75, u)), (lerp(-.6, .30, ease(u)), 1.75, 1.18), 23, roll=lerp(-.07, .06, u))
         return {}
     return anim

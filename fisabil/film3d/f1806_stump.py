@@ -504,7 +504,7 @@ def s_tales(S, T):
         X = pv + (a - pv) * k + sw * (q[:, 2:4] - .5)
         SM.set(np.column_stack([.02 + X[:, 0] + .02 * np.sin(lt * 3 + 9 * q[:, 1]), 1.75 + .10 * (q[:, 3] - .5), 2.02 + X[:, 1] + .02 * np.cos(lt * 2.4 + 8 * q[:, 0])]), .005 + .010 * q[:, 3])
         s = math.sin(lt * 3)
-        zi(T, t, z, (-.36, -.44, 1.42 + .08 * s, -1.9, .1), (.40, -.40, 1.46 - .08 * s, -1.9, .1), 1., brows=.8, yaw=.1, pitch=-.12, blink=lt - 1.9)
+        zi(T, t, z, (.40, -.40, 1.46 - .08 * s, -1.9, .1), (-.36, -.44, 1.42 + .08 * s, -1.9, .1), 1., brows=.8, yaw=.1, pitch=-.12, blink=lt - 1.9)
         bu(T, t, lt, b, 1.0, 1.60, -.45, z=.16 - .08 * u, look=(-.6, .7), wide=1.15, brow=-.9, tilt=.04 * math.sin(lt * 22), arms=(.4, .4), blink=9)
         cam((lerp(-.75, .55, ease(u)), lerp(-2.1, -1.75, u), lerp(1.0, 1.35, u)), (.0, 1.6, lerp(1.32, 1.50, u)), 21, roll=lerp(-.06, .06, u))
         return {}

@@ -456,7 +456,7 @@ def s_dust(S, T):
         rub = u < .34
         CH.location = hd + Vector((.012 * s, 0, .05)) if rub else (0, -50, 0)
         CH.scale = (max(.05, 1 - .9 * seg(u, .05, .34)),) * 3
-        zi(T, t, z, A.grip(z, hd + Vector((-.05, .03, -.02)), -1.2, .5), A.grip(z, hd + Vector((.05 + .012 * s, .03, .04 if rub else -.02)), -1.4, .5), 1., brows=.35, yaw=-.10, pitch=lerp(.24, -.05, ease(seg(u, .4, .6))), blink=lt - 2.4)
+        zi(T, t, z, A.grip(z, hd + Vector((.05 + .012 * s, .03, .04 if rub else -.02)), -1.4, .5), A.grip(z, hd + Vector((-.05, .03, -.02)), -1.2, .5), 1., brows=.35, yaw=-.10, pitch=lerp(.24, -.05, ease(seg(u, .4, .6))), blink=lt - 2.4)
         f = np.clip((u - .34 - .10 * q[:, 2]) / .22, 0, 1)
         f = f * f * (3 - 2 * f)
         c = np.array([.62, 1.35, 1.86])

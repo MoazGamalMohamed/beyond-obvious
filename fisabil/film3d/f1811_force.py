@@ -141,7 +141,7 @@ def s_scholars(S, T):
             a = MN[i].E.matrix_world @ Vector((.05 if i < 2 else 0, -.38 if i < 2 else -.12, 1.25 if i < 2 else 1.9))
             b_ = WT.location + Vector(((-.10, .10, 0)[i], -.05, 0))
             A.pts(c, [a, a.lerp(b_, .33), a.lerp(b_, .66), b_])
-        zi(T, t, z, (-.40, -.34, 1.18 + .04 * s, -1.1, .05), (.40, -.34, 1.18 + .04 * s, -1.1, .05), 1., brows=.6, yaw=.25 * math.sin(lt * 1.3), pitch=.02, blink=lt - 1.8)
+        zi(T, t, z, (.40, -.34, 1.18 + .04 * s, -1.1, .05), (-.40, -.34, 1.18 + .04 * s, -1.1, .05), 1., brows=.6, yaw=.25 * math.sin(lt * 1.3), pitch=.02, blink=lt - 1.8)
         cam((lerp(-1.4, 1.0, ease(u)), lerp(-1.5, -1.2, u), lerp(1.2, 1.7, u)), (.72, 2.0, lerp(1.42, 1.50, u)), 21, roll=lerp(.07, -.06, u))
         return {}
     return anim
@@ -152,12 +152,15 @@ def s_bell(S, T):
     A.air("dusk", 1.)
     top = 62.
     WT, PD = striker(top)
-    m = R.mat("cld", (.62, .46, .26), 1., bump=.3, bscale=6, sss=.3)
+    m = K.pbr("cldp", (.80, .68, .46), 1., bump=.2, bscale=5, sss=.35, emit=(.75, .50, .24), es=.16)
     q = random.Random(4)
     for i in range(34):
         z_ = q.uniform(9, 46)
         x = BX + q.choice((-1, 1)) * q.uniform(1.6, 8)
-        M.chunk(None, q.uniform(.8, 2.2), i, m, .42, 3).location = (x, BY + q.uniform(-1, 9), z_)
+        y_, w = BY + q.uniform(-1, 9), q.uniform(.6, 1.3)
+        for k in range(9):
+            r = w * q.uniform(.45, .8) * (1 - .055 * abs(k - 4) ** 1.3)
+            K.prim("uv_sphere", "cld", m, None, loc=(x + w * .42 * (k - 4), y_ + q.uniform(-.3, .3) * w, z_ + q.uniform(-.05, .55) * w * (1 - abs(k - 4) / 5)), scale=(r, r, r * .85), segments=30, ring_count=18)
     BE = K.empty("be", (BX, BY - .1, top + .9))
     V.lathe("be", [(1.30, -.9), (1.22, -.85), (1.0, -.3), (.80, .35), (.45, .75), (0, .85)], A.BRASS(), BE, n=90)
     K.prim("uv_sphere", "be", A.BLACK(), BE, loc=(0, 0, -.95), radius=.22, segments=30, ring_count=18)
@@ -278,7 +281,7 @@ def s_city(S, T):
         l.data.energy = 12 * (1 - .93 * ease(k))
         h = ease(seg(u, .12, .40))
         s = math.sin(lt * 1.5)
-        zi(T, t, z, A.grip(z, (-.30, 2.45, .98), -1.0, .2), A.grip(z, (lerp(.6, .12, h), lerp(2.45, 1.95, h), lerp(1.05, 1.52, h) + .01 * s), -.1, .05), 1., brows=-.35, yaw=.05, pitch=.34, lean=.16, blink=lt - 2.4)
+        zi(T, t, z, A.grip(z, (lerp(.6, .12, h), lerp(2.45, 1.95, h), lerp(1.05, 1.52, h) + .01 * s), -.1, .05), A.grip(z, (-.30, 2.45, .98), -1.0, .2), 1., brows=-.35, yaw=.05, pitch=.34, lean=.16, blink=lt - 2.4)
         cam((lerp(-.95, .45, ease(u)), lerp(-.55, -.25, u), lerp(1.05, 1.85, u)), (.04, 1.9, lerp(1.10, 1.14, u)), 24, roll=lerp(-.05, .05, u))
         return {}
     return anim
@@ -348,17 +351,17 @@ def camp(k=1., look="dawn"):
     return TN
 
 
-def fire(x, y, n=700, w=.36, hh=.8):
+def fire(x, y, n=2200, w=.36, hh=.8):
     for i in range(5):
         a = i * 1.26
         K.tube("fw", [(x + .3 * math.cos(a), y + .3 * math.sin(a), .05), (x, y, .28)], .05, A.BARK(), None)
-    FI = W.Dots(n, (1, .36, .03), 1.6, "fi")
+    FI = W.Dots(n, (1, .22, .01), .5, "fi")
     l = K.light("POINT", (x, y - .3, .8), 80, (1, .50, .13), .15)
     q = np.random.default_rng(3).random((n, 4))
 
     def act(lt):
         f = (lt * 1.1 + q[:, 0]) % 1
-        FI.set(np.column_stack([x + w * (q[:, 1] - .5) * (1 - f) + .04 * np.sin(lt * 9 + f * 8), y + w * (q[:, 2] - .5) * (1 - f), .15 + hh * f * (.5 + q[:, 3])]), .024 * (1 - f) ** 1.2 * (.4 + q[:, 3]) + 1e-5)
+        FI.set(np.column_stack([x + w * (q[:, 1] - .5) * (1 - f) + .04 * np.sin(lt * 9 + f * 8), y + w * (q[:, 2] - .5) * (1 - f), .15 + hh * f * (.5 + q[:, 3])]), .013 * (1 - f) ** 1.2 * (.4 + q[:, 3]) + 1e-5)
         l.data.energy = 80 * (1 + .2 * math.sin(lt * 12) * math.sin(lt * 7))
     return act
 
@@ -453,7 +456,7 @@ def s_near(S, T):
 def s_tale(S, T):
     """A woman said... Close: her face with the rust red scarf in the light of the fire; her hands draw the wind; the bead necklace trembles."""
     camp(.9)
-    act = fire(-.55, 1.35, 500, .3, .6)
+    act = fire(-.55, 1.35, 1600, .3, .6)
     W1 = woman((.10, 2.0, -.2), .05, 1.05)
     W1.sit(.45)
     A.key(1.2, (.1, 1.8, 1.35))
@@ -599,7 +602,7 @@ def s_true(S, T):
         CL.rotation_euler = (0, -.5 * math.sin(PI * k), lerp(-.5, 0, k))
         sl = ease(seg(u, .62, .95))
         g = Vector((CL.location.x + .50, 2.02, .76 + .25 * math.sin(PI * k) * (1 - k)))
-        zi(T, t, z, A.grip(z, Vector((CL.location.x - .45 if k > .7 else -.45, 2.05, .78)), -.7, .3), A.grip(z, g, -.8, .7), 1., brows=.3, yaw=-.15 * (1 - k), pitch=.36, lean=.18, blink=lt - 2.6)
+        zi(T, t, z, A.grip(z, g, -.8, .7), A.grip(z, Vector((CL.location.x - .45 if k > .7 else -.45, 2.05, .78)), -.7, .3), 1., brows=.3, yaw=-.15 * (1 - k), pitch=.36, lean=.18, blink=lt - 2.6)
         A.pts(TH, [Vector((-.62 + .155 * i * sl, 1.45 + .12 * math.sin(i * 1.6), .735 + .05 * abs(math.sin(i * 1.57)))) for i in range(9)])
         cam((lerp(.85, -.15, ease(u)), lerp(.05, .75, ease(u)), lerp(1.65, 2.15, ease(u))), (.02, lerp(1.95, 1.62, u), lerp(1.0, .72, ease(u))), 25, roll=lerp(-.08, .07, u))
         return {}

@@ -441,7 +441,7 @@ def s_half(S, T):
         MD[0][0].rotation_euler = (0, -.25 * br * (1 - pn), .35 * pn)
         MD[1][0].location = q
         MD[1][0].rotation_euler = (0, .25 * br, 0)
-        zi(T, t, z, A.grip(z, MD[0][0].location + Vector((.02, .06, .12)) if u < .68 else Vector((.25, .85, 1.0)), -1.5, .9), A.grip(z, q + Vector((.08, .06, .05)), -1.5, .9), 1., brows=.4, yaw=-.15, pitch=.10, lean=.05 * pn, blink=lt - 1.4)
+        zi(T, t, z, A.grip(z, q + Vector((.08, .06, .05)), -1.5, .9), A.grip(z, MD[0][0].location + Vector((.02, .06, .12)) if u < .68 else Vector((.25, .85, 1.0)), -1.5, .9), 1., brows=.4, yaw=-.15, pitch=.10, lean=.05 * pn, blink=lt - 1.4)
         cam((lerp(-.75, .55, ease(u)), lerp(-1.05, -.95, u), lerp(1.35, 1.5, u)), (.05, 1.2, 1.28), 25, roll=lerp(.07, -.06, u))
         return {}
     return anim

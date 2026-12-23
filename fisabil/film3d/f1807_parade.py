@@ -274,7 +274,7 @@ def s_book(S, T):
         V_.rotation_euler = (.55 * f, .5 * math.sin(f * 14) * (1 - f), 0)
         va(lt, (.5, .3), .8)
         g = Vector((0, 1.18, 1.05 + .02 * s))
-        zi(T, t, z, A.grip(z, g + Vector((-.25 + .12 * sh, .03, -.05)), -1.2, .8), A.grip(z, g + Vector((.25 - .12 * sh, .03, -.05)), -1.2, .8), 1., brows=.4, yaw=-.3 * (1 - f), pitch=.18, lean=.03, blink=lt - 2.6)
+        zi(T, t, z, A.grip(z, g + Vector((.25 - .12 * sh, .03, -.05)), -1.2, .8), A.grip(z, g + Vector((-.25 + .12 * sh, .03, -.05)), -1.2, .8), 1., brows=.4, yaw=-.3 * (1 - f), pitch=.18, lean=.03, blink=lt - 2.6)
         bu(T, t, lt, b, .95, 1.45, -.5, z=.08, look=(-.7, -.1), wide=1., brow=-.5, tilt=.06 * s, arms=(1.2, 1.2), blink=lt - 1.4)
         cam((lerp(-1.0, .55, ease(u)), lerp(-1.0, -.75, u), lerp(1.4, 1.75, u)), (lerp(-.05, .15, u), 1.4, lerp(1.35, 1.24, u)), 24, roll=lerp(.07, -.07, u))
         return {}

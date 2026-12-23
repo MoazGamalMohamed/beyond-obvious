@@ -119,7 +119,7 @@ def s_plant(S, T):
         s = (lt * 1.6) % 1
         g = Vector((.42 - .20 * math.floor(lt * 1.6) * .3, 2.28, Z0 + .13 + .16 * math.sin(PI * s)))
         M1.location = g - Vector((0, 0, .13))
-        zi(T, t, z, A.grip(z, (-.15, 2.50, Z0 + .22), -1.2, .3), A.grip(z, g + Vector((0, .05, .03)), -1.3, .9), 1., brows=.3, yaw=.05, pitch=.35, lean=.20, blink=lt - 2.0)
+        zi(T, t, z, A.grip(z, g + Vector((0, .05, .03)), -1.3, .9), A.grip(z, (-.15, 2.50, Z0 + .22), -1.2, .3), 1., brows=.3, yaw=.05, pitch=.35, lean=.20, blink=lt - 2.0)
         cam((lerp(-.10, .75, k), lerp(.72, -.55, k), lerp(Z0 + .055, 1.95, k)), (lerp(.05, .05, k), lerp(2.2, 2.0, k), lerp(Z0 + .09, 1.12, k)), lerp(18, 24, k), roll=lerp(-.05, .06, u))
         return {}
     return anim
@@ -351,7 +351,7 @@ def s_look(S, T):
         bw = ease(seg(u, .08, .6))
         X = -.9 + 1.8 * q[:, 0] + 2.4 * bw * (.4 + q[:, 3])
         SM.set(np.column_stack([X, .9 + 1.6 * q[:, 1], Z0 + .10 + .22 * q[:, 2] + .5 * bw * q[:, 3]]), (.012 + .026 * q[:, 3]) * (1 - bw) + 1e-5)
-        zi(T, t, z, None, A.grip(z, g, -1.3, .9), 1., brows=.4, yaw=-.1, pitch=.32, lean=.18, blink=lt - 2.0)
+        zi(T, t, z, A.grip(z, g, -1.3, .9), None, 1., brows=.4, yaw=-.1, pitch=.32, lean=.18, blink=lt - 2.0)
         bu(T, t, lt, b, .62, 2.92, -.10, z=.10, look=(-.3, -.8), wide=.8, brow=-.2, nod=.22, tilt=.22 * ease(seg(u, .45, .7)), arms=(1.2, 1.2), blink=lt - 1.2)
         cam((lerp(.35, -.22, ease(u)), lerp(.72, .60, u), lerp(Z0 + .10, Z0 + .34, u)), (.0, 2.8, lerp(1.35, 1.30, u)), 20, roll=lerp(.10, -.08, u))
         return {}
