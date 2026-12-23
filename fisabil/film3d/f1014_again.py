@@ -27,7 +27,7 @@ except ImportError:            # finish.py reads this file outside Blender
     pass
 PI = math.pi
 FULL = ("s_cut",)
-SOURCES = [(1, 1, "Britannica"), (3, 3, "NASA")]
+SOURCES = [(1, 1, "NASA Earth Observatory"), (3, 3, "USGS")]
 
 
 def shots(T):
