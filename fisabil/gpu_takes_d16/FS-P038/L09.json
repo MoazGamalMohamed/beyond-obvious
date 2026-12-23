@@ -1,13 +1,12 @@
 {
  "k": 8,
- "path": "/tmp/takes/FS-P038/L09.c1.wav",
- "score": 3,
+ "score": 5,
  "ear_bad": [],
  "sound": [
   [
    "العَرَبِيَّة",
    "not_like_moaz",
-   "said [< a l E a r A D II y a], he says [l E a r a b a y a] (distance 1.8)"
+   "said [< l E a r a b ii y a], he says [< l aa E a r a b ii y a t] (distance 0.9)"
   ]
  ],
  "pauses": [],
@@ -16,7 +15,8 @@
  "vowel": [],
  "heavy_bad": [],
  "hes": [
-  "«اللي» 0.28s, dip 60 ms before the next word (he: ~0.14 s, no dip)"
+  "rushed: 23 phones/s vs line 13",
+  "shadda on ي not confirmed: العربية"
  ],
  "unref": [
   "الكِبِيرَة",
@@ -26,12 +26,12 @@
   "شَايِفْهَا"
  ],
  "heard": {
-  "W": "العربية الكبيرة محتاجة مساحة أكبر من اللي أنت شايفها",
+  "W": "العربية الكبيرة محتاجة مساحة أكبر من اللي أنت شيفها",
   "E": "العربيه الكبيره محتاجه مساحه اكبر من اللي انت شايفها",
-  "C": "العربية الكبيرة محتاجه مساحة أكبر من اللي إنت شايفها"
+  "C": "العربية الكبيرة محتاجه مساحة أكبر من اللي انت شيفها"
  },
- "phones": "< a l E a r A D II y a kk a b ii r a m a H t aa j a m i s aa H a < a k b a r m i n l ii < n t a $ a y i f h a",
- "ipa": "e l a r a b ɵ e k i b iː r a m e ħ t eː ɡ a m i s ɛ h a a k b o r m i n i l iː i n t e ʃ a j i f",
+ "phones": "< l E a r a b ii y a l k a b ii r a m i H t aa j a n i s aa H a < a k b a r m i n l i < i n t a $ a yy i f h a",
+ "ipa": "i l a a r a b iː e l k i b iː r m e h t e ɡ a ɲ i s e ħ a a k b o r m i n i l iː i n t a ʃ a j i f h",
  "words": [
   [
    "العربية",
@@ -41,53 +41,55 @@
   [
    "الكبيرة",
    0.56,
-   1.06
+   1.08
   ],
   [
    "محتاجة",
-   1.06,
-   1.73
+   1.08,
+   1.78
   ],
   [
    "مساحة",
-   1.73,
-   2.15
+   1.78,
+   2.35
   ],
   [
    "أكبر",
-   2.15,
-   2.51
+   2.35,
+   2.77
   ],
   [
    "من",
-   2.51,
-   2.85
+   2.77,
+   2.97
   ],
   [
    "اللي",
-   2.85,
-   3.128
+   2.97,
+   3.155
   ],
   [
    "انت",
-   3.128,
-   3.408
+   3.155,
+   3.375
   ],
   [
    "شايفها.",
-   3.408,
-   3.888
+   3.375,
+   3.915
   ]
  ],
- "say": "العربية الكِبِيرَة، محتاجة مِسَاحَة أَكْبَر مِن اللِّي اِنْتَ شَايِفْهَا.",
- "i": 9,
+ "say": "العَرَبِيَّة الكبيرة، محتاجة مِسَاحَة أَكْبَر مِن اللِّي اِنْتَ شَايِفْهَا.",
  "text": "العربية الكبيرة… محتاجة مساحة أكبر من اللي انت شايفها.",
- "takes": 3,
- "sec": 156,
- "all_scores": [
-  5,
-  3,
-  3
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P038_L09_line/L09.c12.wav",
+   "say": "العَرَبِيَّة الكبيرة، محتاجة مِسَاحَة أَكْبَر مِن اللِّي اِنْتَ شَايِفْهَا.",
+   "pace": 0.07
+  }
+ ]
 }
