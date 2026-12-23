@@ -4,7 +4,12 @@ if not hasattr(torch.jit,'script'): torch.jit.script=lambda f=None,*a,**k: f if 
 torch.set_num_threads(int(os.environ.get('TH','4')))
 from voxcpm import VoxCPM
 import soundfile as sf
-D={ # case 7: Romer (young, quick, sure), Cassini (grand, strict), the light beam (vain, laughing)
+D={
+# case 5 and 6 again: the first tries came out much too high
+'5L':("A stern proud man in his fifties, low firm baritone voice, precise, speaking calmly, clear studio recording, standard Arabic",'الْقَلَمُ أَقْوَى مِنَ الْمِنْظَارْ! أَعْطُونِي الْوَرَقْ، وَسَأَقُولُ لَكُمْ أَيْنَ يَخْتَبِئُ الْكَوْكَبْ!'),
+'6J':("A pompous old man, deep creaky slow bass voice, comic and grand, clear studio recording, standard Arabic",'أَنَا الْكِتَابُ الْعَظِيمْ! قَرَأَنِي الْجَمِيعْ، وَلَمْ يَسْأَلْنِي أَحَدْ!'),
+'6H':("A jolly big strong man, very deep warm bass voice, friendly, clear studio recording, standard Arabic",'أَهْلًا بِكُمْ فِي بَيْتِي! أَنَا أَعْمَلُ لَيْلَ نَهَارْ، وَلَا آخُذُ أَيَّ إِجَازَهْ!'),
+# case 7: Romer (young, quick, sure), Cassini (grand, strict), the light beam (vain, laughing)
 '7R':("A young man in his twenties, quick bright tenor voice, clever and friendly, clear studio recording, standard Arabic",'اَلْقَمَرُ لَا يَتَأَخَّرُ أَبَدًا، يَا سَيِّدِي! وَأَنَا رَاقَبْتُهُ لَيْلَةً بَعْدَ لَيْلَهْ، وَعِنْدِي سِرٌّ صَغِيرْ!'),
 '7C':("A grand strict man in his fifties, deep rich theatrical bass voice, proud and slow, clear studio recording, standard Arabic",'أَنَا مُدِيرُ الْمَرْصَدِ هُنَا! وَأَنَا لَا أُحِبُّ التَّأْخِيرْ، وَلَا أُحِبُّ الْمُفَاجَآتْ!'),
 '7Z':("A fast playful young woman, bright laughing silvery voice, vain and charming, clear studio recording, standard Arabic",'أَنَا أَسْرَعُ مَنْ فِي الْكَوْنْ! أَدُورُ حَوْلَ الْأَرْضِ قَبْلَ أَنْ تُغْمِضَ عَيْنَيْكْ!'),
@@ -27,11 +32,17 @@ D={ # case 7: Romer (young, quick, sure), Cassini (grand, strict), the light bea
 '11G':("A cheerful hungry student about twenty four years old, warm youthful slightly nasal tenor, funny, clear studio recording, standard Arabic",'هَلْ يُمْكِنُنِي أَنْ آكُلَ الْآنْ؟ لَقَدْ وَقَفْتُ هُنَا مُنْذُ الصَّبَاحْ!'),
 '11X':("A vain flamboyant movie star, silky theatrical countertenor voice, sighing, dramatic, funny cartoon, clear studio recording, standard Arabic",'لَا تُصَوِّرُونِي مِنْ هَذَا الْجَانِبْ! أَنَا أَجْمَلُ مِنْ هُنَاكْ!'),
 '11W':("A very young excited man in his twenties, fast breathless light voice, over confident, clear studio recording, standard Arabic",'لَدَيَّ فِكْرَهْ! إِنَّهَا أَجْمَلُ فِكْرَةٍ فِي الْعَالَمْ، صَدِّقُونِي!'),
+# case 12: Zewail, the horse, Sodium, Iodine, the student
+'12A':("A warm charismatic professor in his forties, smooth friendly baritone voice, smiling and full of wonder, clear studio recording, standard Arabic",'اَلسُّؤَالُ الصَّغِيرْ، قَدْ يَفْتَحُ بَابًا كَبِيرًا! تَعَالَوْا، سَأُرِيكُمْ شَيْئًا لَمْ يَرَهُ أَحَدْ!'),
+'12H':("A proud boastful comic cartoon character, deep nasal male voice, snorting and laughing, clear studio recording, standard Arabic",'أَنَا أَجْمَلُ مَنْ فِي السِّبَاقْ! وَمَنْ لَا يُصَدِّقْ، فَلْيَرْكُضْ مَعِي!'),
+'12S':("A silly loving young man, light soft forgetful voice, always laughing, clear studio recording, standard Arabic",'لَقَدْ نَسِيتُ قُبَّعَتِي مَرَّةً أُخْرَى! لَكِنِّي سَأَعُودْ، أَعِدُكَ أَنِّي سَأَعُودْ!'),
+'12I':("An elegant vain stage actor, velvety low tenor voice, sighing and dramatic, clear studio recording, standard Arabic",'اَلْأَضْوَاءُ مِنْ فَضْلِكُمْ! فَأَنَا لَا أَقِفُ أَمَامَ الْجُمْهُورِ فِي الظَّلَامْ!'),
+'12P':("An excited out of breath young researcher, quick tenor voice, happy and shocked, clear studio recording, standard Arabic",'لَنْ تُصَدِّقَ مَا أَرَاهُ الْآنْ! تَعَالَ بِسُرْعَةٍ إِلَى الْمُخْتَبَرْ!'),
 }
 o=sys.argv[1];os.makedirs(o,exist_ok=True);N=sys.argv[2].split(',') if len(sys.argv)>2 else list(D)
 m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
 for n in N:
-    for s in (1,2):
+    for s in ((1,2,3) if n[:1] in '56' else (1,2)):
         p=f'{o}/{n}_{s}.wav'
         if os.path.exists(p): continue
         torch.manual_seed(77*s+sum(map(ord,n)));d,t=D[n];w=m.generate(text=f"({d}){t}",cfg_value=2.0,inference_timesteps=10,normalize=False,max_len=260);sf.write(p,w,m.tts_model.sample_rate);print(n,s,round(len(w)/m.tts_model.sample_rate,1),flush=True)
