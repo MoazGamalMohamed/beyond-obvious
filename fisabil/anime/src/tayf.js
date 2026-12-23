@@ -29,7 +29,7 @@ vec3 pat(vec3 p,float m,vec3 A,vec3 B,vec3 D){
   if(m<.5){float s=sin(p.y*150.+sin(p.x*70.)*.9+p.z*34.);c=mix(A,B,smoothstep(.45,.62,s)*(1.-belly)*.9);c=mix(c,D,belly*.85);}
   else if(m<1.5){vec2 g=vec2(ang*3.2,p.y*46.);vec2 i=floor(g);vec2 f=fract(g)-.5;float d=length(f)+.12*h21(i);c=mix(A,B,smoothstep(.36,.3,d)*(1.-belly));c=mix(c,D,belly*.85);}
   else if(m<2.5){float y=p.y*34.;float r=floor(y);vec2 g=vec2(ang*2.6+.5*mod(r,2.),fract(y));vec2 f=vec2(fract(g.x),g.y);float l=step(.08,f.x)*step(.14,f.y);c=mix(D,mix(A,B,h21(vec2(floor(g.x),r))),l);}
-  else if(m<3.5){c=hue(fract(p.y*3.2+ang*.12-tm*.35))*.92+.08;c=mix(c,vec3(1.),belly*.55);}
+  else if(m<3.5){float gl=.5+.5*sin(p.y*46.+ang*2.-tm*5.);c=mix(vec3(1.,.68,.12),vec3(1.,.93,.55),gl);c=mix(c,vec3(1.),belly*.55);}
   else if(m<4.5){float s=step(.5,fract(ang*2.2+p.y*0.))+step(.5,fract(p.y*22.));c=s<.5?A:(s<1.5?B:D);}
   else c=A;
   return c;}
