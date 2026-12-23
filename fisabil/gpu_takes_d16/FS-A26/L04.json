@@ -1,16 +1,22 @@
 {
  "k": 8,
- "path": "/tmp/takes/FS-A26/L04.c2.wav",
- "score": 2,
+ "score": 4,
  "ear_bad": [],
  "sound": [],
- "pauses": [],
+ "pauses": [
+  {
+   "after": "اللحظة",
+   "gap": 0.37,
+   "at": 1.67,
+   "kind": "after punctuation"
+  }
+ ],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
  "hes": [
-  "rushed: 30 phones/s vs line 14"
+  "rushed: 25 phones/s vs line 14"
  ],
  "unref": [
   "اللَّحْظَة",
@@ -22,8 +28,8 @@
   "E": "وده لو كل عدد في اللحظه والاعداد الكبيره طويله",
   "C": "وده لو كل عدد في اللحظة والأعداد الكبيرة طويلة"
  },
- "phones": "w a d a l a uu k u ll a E a d a t f ii ll a H Z A t I w i n < a E d aa d i kk a b ii r a T A w ii l a",
- "ipa": "w u d a l a k u n n aː d a t f a l l a ħ z ɔ w u n aː d ɛ d ə k i b iː r ɔ t ɔ w iː l ɔ",
+ "phones": "w a d a n a uu k u ll a E a d a t f ii ll a H Z A w a l < a E d a d i kk i b ii r a T A w ii l a i",
+ "ipa": "w d a n a u k u n l a ʕ a d a t f i l l a ħ z w i l aː d e d k i b iː r a t a w iː l a",
  "words": [
   [
    "وده",
@@ -33,53 +39,55 @@
   [
    "لو",
    0.28,
-   0.38
+   0.4
   ],
   [
    "كل",
-   0.38,
+   0.4,
    0.66
   ],
   [
    "عدد",
    0.66,
-   1.04
+   1.06
   ],
   [
    "في",
-   1.04,
-   1.16
+   1.06,
+   1.18
   ],
   [
    "اللحظة",
-   1.16,
+   1.18,
    1.7
   ],
   [
    "والأعداد",
    1.7,
-   2.39
+   2.62
   ],
   [
    "الكبيرة",
-   2.39,
-   2.87
+   2.62,
+   3.12
   ],
   [
    "طويلة!",
-   2.87,
-   3.41
+   3.12,
+   3.62
   ]
  ],
- "say": "وده لَو كُلّ عَدَد فِي اللحظة، وِالأَعْدَاد الكِبِيرَة طويلة!",
- "i": 4,
+ "say": "وده لَو كُلّ عَدَد فِي اللَّحْظَة، وِالأَعْدَاد الكبيرة طويلة!",
  "text": "وده لو كل عدد في اللحظة… والأعداد الكبيرة طويلة!",
- "takes": 3,
- "sec": 183,
- "all_scores": [
-  9,
-  8,
-  2
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-A26_L04_line/L04.c15.wav",
+   "say": "وده لَو كُلّ عَدَد فِي اللَّحْظَة، وِالأَعْدَاد الكبيرة طويلة!",
+   "pace": 0.07
+  }
+ ]
 }
