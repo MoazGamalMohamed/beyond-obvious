@@ -5,7 +5,7 @@ if not hasattr(torch.jit,'script'): torch.jit.script=lambda f=None,*a,**k: f if 
 torch.set_num_threads(int(os.environ.get('TH','4')))
 from voxcpm import VoxCPM
 import soundfile as sf
-V='/home/user/anim/voice/'; J=json.load(open(sys.argv[1]))['lines'];o=sys.argv[2];os.makedirs(o,exist_ok=True);K=[int(x) for x in sys.argv[3].split(',')];only={int(x) for x in sys.argv[4].split(',')} if len(sys.argv)>4 else None
+V=os.environ.get('VREF','/home/user/anim/voice/'); J=json.load(open(sys.argv[1]))['lines'];o=sys.argv[2];os.makedirs(o,exist_ok=True);K=[int(x) for x in sys.argv[3].split(',')];only={int(x) for x in sys.argv[4].split(',')} if len(sys.argv)>4 else None
 m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
 for k in K:
   for i,who,tts,show,note in J:

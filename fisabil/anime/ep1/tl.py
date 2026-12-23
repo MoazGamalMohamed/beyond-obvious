@@ -7,9 +7,11 @@ E=os.environ.get;pk=json.load(open(sys.argv[1]));J0=json.load(open(E('LINES','s1
 P=Wav2Vec2Processor.from_pretrained(ear.REPO2);M=Wav2Vec2ForCTC.from_pretrained(ear.REPO2).eval();V=P.tokenizer.get_vocab();blank=V.get('[PAD]',V.get('<pad>'))
 CH={'Y':"highpass=f=80,equalizer=f=2600:t=q:w=0.8:g=2",'N':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-2,equalizer=f=2300:t=q:w=0.8:g=2.5",'T':"rubberband=pitch=1.12:formant=shifted,highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"}
 if subprocess.run("ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband",shell=True).returncode: CH['T']="asetrate=48000*1.12,aresample=48000,atempo=1/1.12,".replace('1/1.12',str(1/1.12))+"highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"
-t=pk['lead'];L=[];au=[]
+t=pk['lead'];L=[];au=[];FIX={l['i']:l['t0'] for l in json.load(open(E('FIX')))['lines']} if E('FIX') else {}
 for i,who,tts,show,_ in J:
-    t+=gap.get(str(i),pk['g']);src=f"{WP}{take.get(str(i),0)}/raw_{i:02d}.wav";dst=f'{o}/{i:02d}.wav';F=CH[who]+",acompressor=threshold=-22dB:ratio=2.2:attack=10:release=150:makeup=3"
+    t+=gap.get(str(i),pk['g'])
+    if i in FIX: t=max(FIX[i],round((t-gap.get(str(i),pk['g'])+.13)*24)/24) if L else FIX[i] # keep the old start; a longer line pushes the next ones until the pauses have absorbed it
+    src=f"{WP}{take.get(str(i),0)}/raw_{i:02d}.wav";dst=f'{o}/{i:02d}.wav';F=CH[who]+",acompressor=threshold=-22dB:ratio=2.2:attack=10:release=150:makeup=3"
     pre=['ffmpeg','-hide_banner','-nostats','-y','-i',src,'-ar','48000','-ac','1'];r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',src,'-af','aresample=48000,'+F+',apad=pad_dur=1.2,ebur128=framelog=verbose','-f','null','-'],capture_output=True,text=True).stderr;I=float(re.findall(r'I:\s+(-[\d.]+)',r)[-1])
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af',f'aresample=48000,{F},volume={-14.5-I}dB,alimiter=limit=0.84:level=false:attack=3:release=60','-ar','48000','-ac','1',dst],check=True)
     x,_s=sf.read(dst,dtype='float32');d=len(x)/48000;a=librosa.resample(x,orig_sr=48000,target_sr=16000)
