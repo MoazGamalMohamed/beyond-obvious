@@ -366,7 +366,7 @@ class Jelly:
         self.n, self.k = 72, 26
         n, k = self.n, self.k
         self.B = K.mesh("jb", [(0, 0, 0)] * (n * k), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k - 1) for i in range(n)], g, E)
-        self.H = K.prim("uv_sphere", "jh", K.pbr("jhe", (.55, .010, .001), .5, emit=(1, .008, .0), es=.5), E, loc=(0, 0, .10), scale=(.13, .13, .20), segments=50, ring_count=36)
+        self.H = K.prim("uv_sphere", "jh", K.pbr("jhe", (.55, .010, .001), .5, emit=(1, .008, .0), es=.2), E, loc=(0, 0, .10), scale=(.13, .13, .20), segments=50, ring_count=36)
         for i in range(4):
             a = i * PI / 2 + .4
             K.prim("uv_sphere", "jh", K.pbr("jhe", (.55, .010, .001), .5), self.H, loc=(.85 * math.cos(a), .85 * math.sin(a), -.5), scale=(.45, .45, .4), segments=30, ring_count=20)

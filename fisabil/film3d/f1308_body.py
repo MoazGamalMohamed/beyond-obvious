@@ -40,7 +40,7 @@ def drop(loc=(0, 0, 0), s=1., par=None):
     E = K.empty("drp", loc, par)
     E.scale = (s,) * 3
     K.prim("uv_sphere", "dr", K.pbr("drm", (.95, .60, .22), .08, coat=1., alpha=.42, sss=.3, emit=(.9, .45, .10), es=.10), E, loc=(0, 0, .055), scale=(.10, .10, .062), segments=50, ring_count=30)
-    H = K.prim("uv_sphere", "dr", K.pbr("jhe", (.55, .010, .001), .5, emit=(1, .008, .0), es=.5), E, loc=(0, 0, .055), scale=(.036, .036, .032), segments=30, ring_count=20)
+    H = K.prim("uv_sphere", "dr", K.pbr("jhe", (.55, .010, .001), .5, emit=(1, .008, .0), es=.2), E, loc=(0, 0, .055), scale=(.036, .036, .032), segments=30, ring_count=20)
     return E, H
 
 

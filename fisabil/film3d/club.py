@@ -733,3 +733,54 @@ def table(loc=(0, 0, 0), r=.42, h=.72):
     V.lathe("tb", [(0, h), (r, h), (r + .01, h - .015), (r, h - .03), (.05, h - .05), (.035, h * .5), (.05, .08), (.20, .02), (.21, 0)], MARB(), E, n=60)
     K.prim("torus", "tb", GOLD(), E, loc=(0, 0, h - .015), major_radius=r + .005, minor_radius=.014, major_segments=70)
     return E
+
+
+# ---------------------------------------------------------------- the people of the forgotten jar
+def folk(kind, loc=(0, 0, 0), rot=0., s=1.):
+    """student (the forgetful one), pal, prof (does not believe), lamp (the patient man from Japan), mail. A wire.Folk with its own hair and things."""
+    import wire as W_
+    W_.KIND.update(
+        student=dict(skin=(.78, .47, .33), cloth=(.92, .52, .07), pants=(.08, .20, .19), hair=(.11, .05, .025), w=.88, h=1.10),
+        pal=dict(skin=(.60, .34, .22), cloth=(.10, .42, .33), pants=(.28, .17, .08), hair=(.05, .035, .03), w=1.04, h=1.0),
+        prof=dict(skin=(.84, .54, .42), cloth=(.27, .10, .05), pants=(.10, .06, .05), hair=(.72, .68, .60), w=1.20, h=1.08),
+        lamp=dict(skin=(.84, .58, .44), cloth=(.88, .84, .70), pants=(.09, .14, .14), hair=(.03, .025, .025), w=.88, h=1.0),
+        mail=dict(skin=(.74, .44, .30), cloth=(.10, .30, .28), pants=(.12, .08, .05), hair=(.30, .12, .04), w=1.0, h=1.02))
+    F = W_.Folk(kind, loc, rot, s)
+    H, B, L = F.H, F.B, W_.KIND[kind]
+    ha = K.pbr("fh" + kind, L["hair"], .6, bump=.6, bscale=36, coat=.15)
+    q = random.Random(kind)
+    if kind == "student":                                                # a mop of curls, a satchel
+        for i in range(30):
+            a, b = q.uniform(0, 2 * PI), q.uniform(0, .9)
+            K.prim("ico_sphere", "cu", ha, H, loc=(.21 * math.cos(a) * math.cos(b), .035 + .18 * math.sin(a) * math.cos(b) * (.7 if math.sin(a) < 0 else 1), .33 + .15 * math.sin(b)), subdivisions=3, radius=q.uniform(.05, .075))
+        k = mat("stc", (.35, .15, .04), .8, bump=.4, bscale=30)
+        box((.30, .06, .46), (.07, .15, .11), k, B, bev=.02)
+        K.tube("stp", [(.30, .06, .56), (.10, -.24, .74), (-.17, -.10, .86)], .014, k, B)
+    elif kind == "prof":                                                 # a bald crown, wild side hair, a monocle, a bow tie
+        for i in range(16):
+            s_ = -1 if i % 2 else 1
+            K.prim("ico_sphere", "cu", ha, H, loc=(s_ * q.uniform(.21, .27), q.uniform(-.03, .13), q.uniform(.16, .36)), subdivisions=3, radius=q.uniform(.05, .075))
+        for s_ in (-1, 1):
+            K.tube("ms", [(0, -.245, .135), (s_ * .08, -.25, .13), (s_ * .16, -.20, .08)], .036, ha, H, [.9, 1.1, .3])
+            K.prim("uv_sphere", "bt", VELV(), B, loc=(s_ * .05, -.215, .845 * L["h"]), scale=(.05, .02, .035), segments=20, ring_count=12)
+        F.mono = K.empty("mon", (.082, -.262, .262), H)
+        K.prim("torus", "mn", GOLD(), F.mono, rot=(PI / 2, 0, 0), major_radius=.070, minor_radius=.008, major_segments=40)
+    elif kind == "lamp":                                                 # neat black hair, round glasses, a long pale coat
+        K.tube("fr", [(-.20, -.13, .36), (-.05, -.215, .405), (.19, -.15, .37)], .045, ha, H, [.6, 1.1, .7])
+        for s_ in (-1, 1):
+            K.prim("torus", "gl", BLACK(), H, loc=(s_ * .082, -.258, .262), rot=(PI / 2, 0, 0), major_radius=.066, minor_radius=.008, major_segments=36)
+    elif kind == "mail":
+        K.prim("cylinder", "cp", F.cl, H, loc=(0, 0, .42), radius=.215, depth=.09, vertices=50, bevel=.02)
+        K.prim("cylinder", "cp", BLACK(), H, loc=(0, -.18, .385), rot=(.15, 0, 0), scale=(1, .8, 1), radius=.15, depth=.014, vertices=40)
+    return F
+
+
+def eyes(par, r=.05, dx=.06, y=-.2, z=.1):
+    """Two simple eyes that look along -y. Returns [(empty, pupil)]."""
+    out = []
+    for s_ in (-1, 1):
+        q = K.empty("ey", (s_ * dx, y, z), par)
+        K.prim("uv_sphere", "ey", mat("c_eyw2", (.95, .92, .80), .2, coat=1.), q, radius=r, segments=30, ring_count=20)
+        p = K.prim("uv_sphere", "ey", BLACK(), q, loc=(0, -r * .62, 0), radius=r * .52, segments=24, ring_count=16)
+        out.append((q, p))
+    return out
