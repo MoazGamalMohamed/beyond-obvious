@@ -33,8 +33,11 @@ def f(p):
     q = np.stack([M - d * np.clip(np.minimum(k(n), 4 - k(n)), 0, 1) for n in (5, 3, 1)], -1)
     l2 = .30 * q[..., 0] + .59 * q[..., 1] + .11 * q[..., 2]                            # green looks brighter: bring the light back
     q = l2[..., None] + (q - l2[..., None]) * sa[..., None]
-    q *= np.minimum(1.12, (lum * 1.12 + 1) / (l2 + 1))[..., None]
-    q = np.where((np.abs((h2 * 60 - h) % 360) > .01)[..., None], q, a)
+    amt = np.clip(np.abs((h2 * 60 - h + 180) % 360 - 180) / 25, 0, 1)                      # how far the hue moved
+    amt = np.maximum(amt, 1 - np.minimum(1, sa))
+    q *= (1 + (np.minimum(1.1, (lum * 1.08 + 1) / (l2 + 1)) - 1) * amt)[..., None]        # green looks brighter: bring the light back
+    w = np.clip((d / np.maximum(M, 1) - .03) / .10, 0, 1)[..., None]                      # white and grey stay what they are
+    q = a + w * (q - a)
     Image.fromarray(q.clip(0, 255).astype(np.uint8)).save(os.path.join(OUT, os.path.basename(p)) if OUT else p, compress_level=2)
 
 
