@@ -523,7 +523,7 @@ def lakehouse(loc, s=1.):
     return E
 
 
-def tempest(seed=1):
+def tempest(seed=1, back=6):
     """Night comes at four in the afternoon. Returns move(t, zaps) -> flash 0..1."""
     V.grey(1.)
     V.snowfield(seed, flat=7)
@@ -534,7 +534,7 @@ def tempest(seed=1):
     dome = next(o for o in bpy.data.objects if o.name.startswith("dome"))
     em = next(n for n in dome.data.materials[0].node_tree.nodes if n.type == "EMISSION")
     e0 = em.inputs[1].default_value
-    RA = V.Rain(((-5, 5), (-3, 6), (0, 5.)), 330, seed, .28, (.62, .74, 1))
+    RA = V.Rain(((-5, 5), (-3, back), (0, 5.)), 330, seed, .28, (.62, .74, 1))
 
     def move(t, lt, zaps):
         k = V.zap(lt, zaps)
