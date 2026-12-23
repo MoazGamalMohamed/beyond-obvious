@@ -1,15 +1,23 @@
 {
  "k": 5,
- "path": "/tmp/takes/FS-P040/L07.c0.wav",
- "score": 0,
+ "score": 5,
  "ear_bad": [],
- "sound": [],
+ "sound": [
+  [
+   "فَوْرًا",
+   "vowel_rare",
+   "u-long heard dropped: 3% of his 86"
+  ]
+ ],
  "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 24 phones/s vs line 12",
+  "rushed: 23 phones/s vs line 12"
+ ],
  "unref": [
   "وِقِف",
   "فَوْرًا",
@@ -17,51 +25,55 @@
   "الضِّلّ"
  ],
  "heard": {
-  "W": "واحد واقف فورا واعد في الضل",
-  "E": "واحد واقف فورا واقعد في الضل",
-  "C": "واحد واقف فورا واقعد في الظل"
+  "W": "واحد وقف فورا واعد في الضل",
+  "E": "واحد يوقف فورا واقعد في الضل",
+  "C": "واحد وقف فورا وأقعد في الظل"
  },
- "phones": "w aa H i d w a < i f f a w t r a n w a E U D f i DD U nn",
- "ipa": "w ɛ h e d w ɛ e f aʊ d m a n w a t s ʊ d d ʊ n",
+ "phones": "w aa H a d a d w i < i f a w r a n w aa E u d f ii DD I ll",
+ "ipa": "w a h ɛ d d w eː f aʊ r ə n w a aʊ t u d ʉ l",
  "words": [
   [
    "واحد،",
    0.0,
-   0.42
+   0.29
   ],
   [
    "وقف",
-   0.5,
-   0.86
+   0.37,
+   0.63
   ],
   [
    "فورا،",
-   0.86,
-   1.32
+   0.63,
+   1.03
   ],
   [
    "واقعد",
-   1.4,
-   1.76
+   1.03,
+   1.52
   ],
   [
    "في",
-   1.76,
-   1.92
+   1.52,
+   1.66
   ],
   [
    "الضل.",
-   1.92,
-   2.32
+   1.66,
+   2.02
   ]
  ],
- "say": "وَاحِد: وقف فَوْرًا، واقعد فِي الضِّلّ.",
- "i": 7,
+ "say": "واحد: وِءِف فورا، واقعد فِي الضِّلّ.",
  "text": "واحد: وقف فورا، واقعد في الضل.",
- "takes": 1,
- "sec": 49,
- "all_scores": [
-  0
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P040_L07_line/L07.c3.wav",
+   "say": "واحد: وِءِف فورا، واقعد فِي الضِّلّ.",
+   "pace": 0.07
+  }
+ ]
 }
