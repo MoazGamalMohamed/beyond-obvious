@@ -40,7 +40,7 @@ def curtains(n_=5, col=RED, es=.55, al=.30, name="ctr"):
     CS = []
     for i in range(n_):
         n, m = 120, 8
-        c = (1, col[1] * (.5 + .4 * i), col[2])
+        c = (col[0], min(1, col[1] * (.5 + .4 * i)), col[2])
         o = K.mesh("ct", [(0, 0, 0)] * ((n + 1) * (m + 1)), [(j * (n + 1) + a, j * (n + 1) + a + 1, (j + 1) * (n + 1) + a + 1, (j + 1) * (n + 1) + a) for j in range(m) for a in range(n)], K.pbr("%s%d" % (name, i), c, .9, alpha=al, emit=c, es=es), None)
         o.visible_shadow = False
         CS.append((o, i, n, m))
