@@ -336,7 +336,7 @@ def pool(loc=(0, 0, .01), r=1.6, col=(.01, .30, .20), seed=1, n=90):
     """A last pool of brine, green as glass, with a white crust round it."""
     f = lambda a, q: q * (1 + .22 * K.fbm(math.cos(a) * 1.2 + seed * 4, math.sin(a) * 1.2, 0, 3) * 1.6)
     K.mesh("pol", [(0, 0, 0)] + [(f(2 * PI * i / n, r) * math.cos(2 * PI * i / n), f(2 * PI * i / n, r) * .62 * math.sin(2 * PI * i / n), 0) for i in range(n)], [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)],
-           K.pbr("plm%.2f" % col[1], col, .04, coat=1., bump=.04, bscale=2.), None, smooth=False, loc=loc)
+           K.pbr("plm%.2f" % col[1], col, .10, coat=.5, bump=.04, bscale=2., emit=col, es=.55), None, smooth=False, loc=loc)
     cr = K.pbr("plc", (.96, .93, .84), .8, bump=1., bscale=14, sss=.15)
     v, F_ = [], []
     for i in range(n):
