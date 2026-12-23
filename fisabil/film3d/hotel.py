@@ -781,3 +781,63 @@ class Goat:
         self.T.rotation_euler.z = .7 * math.sin(t * 14)
         Z5.look(self.eyes, look[0], look[1], .040, blink, wide)
         self.mo.scale = (.022, .012, .005 + .016 * mouth)
+
+
+# ---------------------------------------------------------------- the wall of water
+class Breaker:
+    """A wall of water that rolls towards -y (turn .E for other ways). h = height, w = width. move(t, k): k = how much it stands up."""
+    PR = ((9, .70), (5, .86), (2.2, .97), (.9, 1.05), (.2, 1.09), (-.34, 1.03), (-.66, .84), (-.60, .74), (-.30, .72), (.02, .56), (.10, .36), (-.06, .17), (-.50, .05), (-1.5, .0), (-2.6, -.02))
+
+    def __init__(self, loc=(0, 0, 0), h=3., w=30., n=150, seed=1, curl=1.):
+        E = self.E = K.empty("brk", loc)
+        self.h, self.w, self.n = h, w, n
+        P = [Vector((0, y * (curl if y < .5 else 1), z)) for y, z in self.PR]
+        Q = []
+        for i in range(len(P) - 1):
+            a, b, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+            for k in range(5):
+                f = k / 5
+                Q.append(.5 * ((2 * b) + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3))
+        Q.append(P[-1])
+        self.Q = np.array([(q.y, q.z) for q in Q])
+        m = self.m = len(Q)
+        self.X = np.linspace(-w / 2, w / 2, n)
+        self.o = K.mesh("brk", [(0, 0, 0)] * (n * m), [((j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1, j * n + i) for j in range(m - 1) for i in range(n - 1)], K.pbr("brw", (.01, .34, .38), .10, coat=1., emit=(0, .26, .28), es=.45, bump=.5, bscale=3., col2=(.02, .50, .50), cscale=.8), E)
+        g = np.random.default_rng(seed)                                                   # foam: thousands of small drops in one mesh, thick on the lip, thin threads on the face, a roll at the foot
+        N_ = self.N_ = int(min(5200, max(1500, w * 105)))
+        kd = self.kd = g.choice(3, N_, p=(.50, .22, .28))
+        x = g.uniform(-w / 2, w / 2, N_)
+        th = np.sort(g.uniform(-w / 2, w / 2, max(8, int(w * 1.3))))
+        self.fx = np.where(kd == 1, th[g.integers(0, len(th), N_)] + g.normal(0, .045 * h, N_), x)
+        self.fa, self.fb, self.fc = g.random(N_), g.normal(0, 1, N_), g.random(N_)
+        self.fr = h * np.choose(kd, (.008 + .034 * self.fc ** 2.2, .005 + .010 * self.fc, .007 + .023 * self.fc ** 2))
+        t_ = K.prim("ico_sphere", "bf", K.pbr("foa", (.92, .98, .94), .8, bump=.6, bscale=14), None, subdivisions=1)
+        self.V0 = np.array([v.co[:] for v in t_.data.vertices])
+        fc_ = [tuple(p.vertices) for p in t_.data.polygons]
+        bpy.data.objects.remove(t_)
+        k_ = len(self.V0)
+        self.FO = K.mesh("bf", [(0, 0, 0)] * (N_ * k_), [tuple(a + q * k_ for a in f) for q in range(N_) for f in fc_], K.pbr("fob", (.92, .98, .94), .8, emit=(.80, .95, .90), es=.30), E)
+        self.sd = seed
+
+    def crest(self, x, t):
+        return .10 * math.sin(x * 1.1 + t * 1.3 + self.sd) + .06 * math.sin(x * 2.7 - t * 2.1)
+
+    def move(self, t, k=1.):
+        h = self.h
+        X, Q = self.X, self.Q
+        c = .10 * np.sin(X * 1.1 + t * 1.3 + self.sd) + .06 * np.sin(X * 2.7 - t * 2.1)
+        Y = Q[:, 0][:, None] * h + h * (.35 * c[None, :]) * (Q[:, 1][:, None] > .3) + .06 * h * np.sin(X[None, :] * 1.9 + Q[:, 1][:, None] * 9 - t * 5) * .5
+        Z = Q[:, 1][:, None] * h * k * (1 + c[None, :])
+        XX = np.broadcast_to(X[None, :], Y.shape)
+        self.o.data.vertices.foreach_set("co", np.stack([XX, Y, Z], -1).astype(np.float32).ravel())
+        self.o.data.update()
+        x, kd = self.fx, self.kd
+        cr = .10 * np.sin(x * 1.1 + t * 1.3 + self.sd) + .06 * np.sin(x * 2.7 - t * 2.1)
+        f = (t * np.choose(kd, (.8, .45, 1.3)) + self.fa) % 1
+        s = np.sin(PI * f) ** .5
+        zq = np.choose(kd, (1.06 - .22 * f * f + .05 * self.fb, .16 + .78 * (1 - f), .02 + .15 * np.abs(self.fb) * np.sin(PI * f)))
+        yq = np.interp(np.clip(zq, .0, .72), (.0, .05, .17, .36, .56, .72), (-1.0, -.50, -.06, .10, .02, -.30))      # on the hollow face
+        yq = np.choose(kd, (-.40 - .34 * f + .07 * self.fb, yq - .015, -.45 - .75 * f + .10 * self.fb))
+        P = np.stack([x + .02 * h * self.fb, h * (yq + .35 * cr * (zq > .3)) + .03 * h * np.sin(x * 1.9 + zq * 9 - t * 5), h * k * zq * (1 + cr)], -1)
+        self.FO.data.vertices.foreach_set("co", (P[:, None, :] + self.V0[None] * (self.fr * s + .0002)[:, None, None]).astype(np.float32).ravel())
+        self.FO.data.update()
