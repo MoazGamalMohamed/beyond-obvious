@@ -146,9 +146,9 @@ class Ant:
         E = self.E = K.empty("ant", (0, 0, 0))
         E.scale = (s,) * 3
         self.s, self.kind = s, kind
-        c0 = col or {"stone": (.62, .56, .40), "old": (.27, .115, .045), "queen": (.36, .085, .014), "minim": (.52, .19, .028), "guard": (.33, .065, .012)}.get(kind, RED)
-        c1 = {"stone": (.36, .31, .20), "old": (.13, .06, .03)}.get(kind, DARK)
-        c = mat("an_" + kind + str(c0), c0, .30 if kind != "old" else .55, coat=.7 if kind != "old" else .1, bump=.15, bscale=22, col2=tuple(x * .72 for x in c0), cscale=2.5)
+        c0 = col or {"stone": (.62, .56, .40), "old": (.27, .20, .13), "queen": (.36, .085, .014), "minim": (.52, .19, .028), "guard": (.33, .065, .012)}.get(kind, RED)
+        c1 = {"stone": (.36, .31, .20), "old": (.12, .09, .06)}.get(kind, DARK)
+        c = mat("an_" + kind + str(c0), c0, {"old": .55, "stone": .80}.get(kind, .30), coat={"old": .1, "stone": .05}.get(kind, .7), bump=.15 if kind != "stone" else 1.1, bscale=22, col2=tuple(x * .72 for x in c0), cscale=2.5)
         d = mat("ad_" + kind, c1, .35, coat=.6)
         B = self.B = K.empty("anb", (0, 0, .56), E)
         hs = {"guard": 1.62, "minim": 1.18, "queen": .92}.get(kind, 1.)
@@ -231,20 +231,25 @@ class Ant:
                 K.prim("ico_sphere", "an", wh, B, loc=(.17 + .125 * b_, .130 * math.cos(a), .035 + .125 * math.sin(a) * (1 - .3 * b_ * b_)), radius=q.uniform(.011, .024), subdivisions=2)
         if kind == "stone":
             q = random.Random(5)
-            cr = mat("an_cr", (.86, .78, .55), .12, coat=1., emit=(1, .85, .45), es=.05)
-            for P, n, r in ((B, 95, None), (H, 70, None)):
+            cr = mat("an_cr", (.88, .74, .42), .10, coat=1., emit=(1, .80, .38), es=.05)
+            cp = [K.prim("cone", "an", cr, None, loc=(0, 0, -80), radius1=1, radius2=.30, depth=2.4, vertices=n_) for n_ in (4, 5, 6)]
+            for P, n, r in ((B, 190, None), (H, 120, None)):
                 for i in range(n):
                     a, b_ = q.uniform(.15, PI - .15), q.uniform(-1, 1)
                     if P is B:
-                        c_, s_ = ((.10, 0, .04), (.25, .135, .135)) if i < 45 else ((-.30 + gx, 0, .02), (.36, .27, .26))
+                        c_, s_ = ((.10, 0, .04), (.25, .135, .135)) if i < 75 else ((-.30 + gx, 0, .02), (.36, .27, .26))
                     else:
                         c_, s_ = (.075, 0, .05), (.155, .175, .155)
                     y_ = math.sqrt(max(0, 1 - b_ * b_))
                     nrm = Vector((b_, y_ * math.cos(a), y_ * math.sin(a)))
                     if P is H and nrm.x > .55:
                         continue
-                    o = K.prim("cone", "an", cr, P, loc=tuple(Vector(c_) + Vector([x * y for x, y in zip(nrm, s_)])), radius1=q.uniform(.014, .030), radius2=.004, depth=q.uniform(.035, .075), vertices=6)
-                    o.rotation_euler = nrm.to_track_quat("Z", "Y").to_euler()
+                    o = cp[i % 3].copy()
+                    bpy.context.scene.collection.objects.link(o)
+                    o.parent, o.location = P, Vector(c_) + Vector([x * y for x, y in zip(nrm, s_)])
+                    r_ = q.uniform(.018, .042)
+                    o.scale = (r_, r_, r_ * q.uniform(.7, 1.3))
+                    o.rotation_euler = (nrm + Vector((q.uniform(-.3, .3), q.uniform(-.3, .3), .1))).to_track_quat("Z", "Y").to_euler()
         if wings:
             wm = mat("an_wi", (.85, .66, .30), .15, coat=1., alpha=.38, bump=.5, bscale=9, emit=(1, .72, .28), es=.12)
             for t in (-1, 1):
@@ -866,3 +871,161 @@ def shaft(r=2.6, z0=-16., z1=1.6, turns=3.2, lamps=11, k=1.):
     b = K.light("POINT", (0, 0, z0 + 1.5), 260 * k, (.55, 1, .35), .5)
     b.visible_glossy = False
     return way, LP
+
+
+def garden(P=None, size=(9, 11, 5.4), k=1.15, seed=1, n=34, pearls=10, lamps=None, dust=150, glow=.10):
+    """The great hall of the garden: heap behind heap, honey lamps over it. Returns (floor, Garden, tick(t))."""
+    fh = hall(size, (0, 2.2, 0), seed=seed, k=k, roots=12, fill=(.45, 1, .55))
+    P = P or [(-2.6, 2.2, 0, 1.35), (.4, 3.6, 0, 1.75), (3.1, 2.4, 0, 1.3), (-5.2, 4.0, 0, 1.6), (5.8, 4.4, 0, 1.7), (-1.6, 6.4, .2, 1.9), (2.9, 6.8, .2, 2.0)]
+    GD = Garden(P, seed, n, pearls, glow)
+    LP = Lamps(lamps or [(-1.3, 2.4, 3.3, .24), (1.9, 2.8, 3.5, .26), (-3.8, 4.4, 3.7, .26), (4.4, 4.6, 3.8, .26)], 46)
+    SP = spores(dust, ((-6, 6), (-2, 7), (.1, 4.2)))
+
+    def tick(t, k_=1.):
+        GD.set(t)
+        LP.set(t, k_)
+        SP(t)
+    return fh, GD, tick
+
+
+def bunch(loc, s=1., seed=1, n=26):
+    """A bunch of pearls from near, on a white tuft. Returns [(object, place)]."""
+    m = bpy.data.materials["prl"]
+    q = random.Random(seed)
+    O = []
+    for i in range(n):
+        a, h = i * 2.4, 1 - 2 * (i + .5) / n
+        r = math.sqrt(1 - h * h)
+        p = Vector(loc) + Vector((r * math.cos(a), r * math.sin(a), h * .85)) * .20 * s
+        if not i:
+            o0 = K.prim("uv_sphere", "pr3", m, None, radius=1, segments=36, ring_count=24)
+        o = o0.copy() if i else o0
+        if i:
+            bpy.context.scene.collection.objects.link(o)
+        o.location, o.scale = p, (q.uniform(.062, .080) * s,) * 3
+        O.append((o, p, q.uniform(0, 6)))
+    return O
+
+
+# ---------------------------------------------------------------- the thief: Escovopsis
+def mouldmat():
+    return mat("mld", (.40, .215, .025), .92, bump=.8, bscale=26, col2=(.17, .075, .012), cscale=5, emit=(.9, .55, .05), es=.03)
+
+
+def tuft(seed=1, hairs=70, face=False):
+    """One tuft of the thief: a brown knob full of hairs with little heads (a mesh of its own, hidden away; copy it). face: short hairs, none in front."""
+    q = np.random.default_rng(seed)
+    v, f = [], []
+    n, m = 22, 12
+    for j in range(m):
+        b_ = PI * j / (m - 1)
+        for i in range(n):
+            a = 2 * PI * i / n
+            d = (math.cos(a) * math.sin(b_), math.sin(a) * math.sin(b_), math.cos(b_))
+            r = .72 * (1 + .35 * K.fbm(d[0] * 2, d[1] * 2, d[2] * 2 + seed * 9, 4))
+            v.append(tuple(c * r for c in d))
+    f += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)]
+    for _ in range(hairs):
+        d = Vector(q.normal(0, 1, 3)).normalized()
+        d.z = abs(d.z) * .9 + .05
+        d.normalize()
+        s = d.orthogonal().normalized()
+        w = d.cross(s)
+        L_ = q.uniform(.85, 1.35) if not face else q.uniform(.80, 1.02)
+        if face and d.y < -.45 and d.z < .80:
+            continue
+        k = Vector(q.normal(0, .12, 3))
+        i0 = len(v)
+        for h, r in ((.55, .030), (.8 * L_, .022), (L_, .020), (L_ + .03, .060), (L_ + .10, .055), (L_ + .14, .005)):
+            for a in range(6):
+                v.append(tuple(d * h + k * h * h + (s * math.cos(a * PI / 3) + w * math.sin(a * PI / 3)) * r))
+        f += [(i0 + j * 6 + a, i0 + j * 6 + (a + 1) % 6, i0 + (j + 1) * 6 + (a + 1) % 6, i0 + (j + 1) * 6 + a) for j in range(5) for a in range(6)]
+    o = K.mesh("tuf", v, f, mouldmat())
+    o.location = (0, 0, -70)
+    return o
+
+
+def stick(eye, aim, spread, n, seed=1):
+    """Where n rays from eye round aim meet the picture: [(point, normal, distance from the middle 0..1)]."""
+    q = random.Random(seed)
+    dg = bpy.context.evaluated_depsgraph_get()
+    e, a = Vector(eye), Vector(aim)
+    d0 = (a - e).normalized()
+    s = d0.orthogonal().normalized()
+    w = d0.cross(s)
+    R_ = []
+    for i in range(n):
+        an, r = q.uniform(0, 2 * PI), math.sqrt((i + .5) / n)
+        p = a + (s * math.cos(an) + w * math.sin(an)) * r * spread
+        ok, loc, nor, *_ = bpy.context.scene.ray_cast(dg, e, (p - e).normalized())
+        if ok:
+            R_.append((loc.copy(), nor.copy(), r))
+    return R_
+
+
+class Mould:
+    """The stain: tufts on the points of stick(). set(k, t): 0 nothing, 1 all; grows from the middle."""
+
+    def __init__(self, P, size=.12, seed=1):
+        q = random.Random(seed)
+        T = [tuft(seed + i) for i in range(3)]
+        self.O = []
+        for p, n, r in P:
+            o = T[q.randrange(3)].copy()
+            bpy.context.scene.collection.objects.link(o)
+            o.location = p
+            o.rotation_euler = (n.to_track_quat("Z", "Y") @ Vector((0, 0, 1)).to_track_quat("Z", "Y")).to_euler()
+            self.O.append((o, r, size * q.uniform(.7, 1.3) * (1.25 - .5 * r), q.uniform(0, 6)))
+
+    def set(self, k=1., t=0.):
+        for o, r, s, p in self.O:
+            h = ease(seg(k, r * .8, r * .8 + .2))
+            o.scale = (max(1e-3, s * h * (1 + .05 * math.sin(t * 2 + p))),) * 3
+            o.hide_render = h <= 0
+
+
+# ---------------------------------------------------------------- passages
+def tunnel(c, s0=0., s1=30., r=1.7, k=1., step=3.2, seed=1, n=70, warm=(1, .62, .22), cool=(.5, 1, .45)):
+    """A passage round the line c(s) (points, s in units of length along y). Honey light from the wall every step, green in between. Returns floor(s, x offset)."""
+    m = int((s1 - s0) * 7)
+    v = []
+    for j in range(m):
+        s = lerp(s0, s1, j / (m - 1))
+        p = Vector(c(s))
+        for i in range(n):
+            a = 2 * PI * i / n
+            q = r * (1 + .20 * K.fbm(1.6 * math.cos(a), 1.6 * math.sin(a) + seed * 7, s * .55, 5))
+            z = q * math.sin(a)
+            v.append((p.x + q * math.cos(a) * 1.12, p.y, p.z + max(z, -.72 * r + .06 * K.fbm(3 * math.cos(a), s * 2, seed, 3))))
+    K.mesh("tun", v, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)], earth(0))
+    K.world((.018, .012, .005), 1)
+    g = mat("a_clp", (.9, .4, .04), .2, emit=(1, .44, .06), es=2.6)
+    s, i = s0 + step * .5, 0
+    while s < s1:
+        p = Vector(c(s))
+        x = (-1) ** i * r * .74
+        l = K.light("POINT", (p.x + x * .8, p.y, p.z + r * .42), 62 * k, warm if i % 3 else cool, .12)
+        l.visible_glossy = False
+        K.prim("uv_sphere", "tlp", g, None, loc=(p.x + x * 1.18, p.y, p.z + r * .50), scale=(.12, .12, .16), segments=20, ring_count=14)
+        s, i = s + step, i + 1
+    p = Vector(c(s1))                                                              # the far end glows
+    K.prim("uv_sphere", "tue", mat("a_tue", (.80, .36, .06), .9, emit=(1, .48, .08), es=.55, bump=.8, bscale=3), None, loc=tuple(p), scale=(r * 1.5, .5, r * 1.5), segments=40, ring_count=24)
+    return lambda s, x=0.: Vector(c(s)) + Vector((x, 0, -.72 * r))
+
+
+def seedball(r=.62, par=None):
+    """A round seed with ribs, to run on."""
+    m = mat("sdb", (.62, .33, .05), .35, coat=.7, bump=.5, bscale=9, col2=(.34, .13, .018), cscale=3)
+    E = K.empty("sdb", (0, 0, 0), par)
+    n, k = 60, 36
+    v = []
+    for j in range(k):
+        b_ = PI * j / (k - 1)
+        for i in range(n):
+            a = 2 * PI * i / n
+            q = r * (1 + .045 * math.cos(9 * a) * math.sin(b_))
+            v.append((q * math.cos(b_), q * math.cos(a) * math.sin(b_), q * math.sin(a) * math.sin(b_)))
+    K.mesh("sdb", v, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k - 1) for i in range(n)], m, E)
+    for s in (-1, 1):
+        K.prim("uv_sphere", "sdb", mat("sdc", (.88, .70, .28), .5, bump=.4, bscale=12), E, loc=(s * r * .96, 0, 0), scale=(.05, .16, .16), segments=26, ring_count=14)
+    return E
