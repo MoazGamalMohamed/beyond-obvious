@@ -425,9 +425,9 @@ def undersea(seed=7):
     m = K.pbr("usb", (.0, .10, .20), .9, emit=(.0, .15, .28), es=.35, col2=(.0, .05, .14), cscale=.6)
     K.prim("plane", "bk", m, None, loc=(0, 9, 3), rot=(PI / 2, 0, 0), size=30)
     g = K.terrain("sb", TB.painted("sbm"), (18, 13), 140, lambda x, y: .10 * K.fbm(x * .7 + seed, y * .7, 1, 4) + .02 * math.sin(y * 9 + 2 * math.sin(x)) + .05 * max(0, y - 2) ** 1.5)
-    TB.paint(g, lambda c, n: TB.mix((.52, .36, .20), (.22, .20, .30), .5 + K.fbm(c.x, c.y, 0, 3)))
+    TB.paint(g, lambda c, n: TB.mix((.52, .36, .20), (.14, .24, .28), .5 + K.fbm(c.x, c.y, 0, 3)))
     r = random.Random(seed)
-    co = [K.pbr("cr%d" % i, c, .55, sss=.25, bump=.5, bscale=24) for i, c in enumerate(((.95, .10, .22), (1., .38, .03), (.62, .06, .60), (.98, .62, .06), (.05, .55, .50)))]
+    co = [K.pbr("cr%d" % i, c, .55, sss=.25, bump=.5, bscale=24) for i, c in enumerate(((.80, .06, .02), (1., .36, .04), (.92, .80, .56), (.80, .46, .05), (.02, .30, .27)))]
     for i in range(26):
         x, y = r.uniform(-5, 5), r.uniform(1.2, 5)
         if abs(x) < 1.0 and y < 3:
@@ -475,7 +475,7 @@ def guppy(col, s=1., stripe=(1, 1, 1)):
 def queen(loc, rot=0.):
     """The queen of the sea on her wedding day."""
     sv = dict(V.LOOK["mary"])
-    V.LOOK["mary"].update(skin=(.20, .62, .58), hair=(.60, .04, .30), cloth=(.03, .40, .36), trim=(1., .55, .50))
+    V.LOOK["mary"].update(skin=(.20, .62, .58), hair=(.45, .06, .015), cloth=(.03, .40, .36), trim=(1., .55, .50))
     G = V.Guest("mary", loc, rot)
     V.LOOK["mary"].update(sv)
     if G.quill:
@@ -505,7 +505,7 @@ def s_wedding(S, T):
     """Drums under the sea, of course. A queen, a groom with eight arms, a hundred guests."""
     co, UB = undersea(7)
     G, veil = queen((-.42, .5, .05), .25)
-    pu = K.pbr("oct", (.70, .08, .30), .35, coat=.6, sss=.3, bump=.3, bscale=18)                      # the groom
+    pu = K.pbr("oct", (.80, .13, .02), .35, coat=.6, sss=.3, bump=.3, bscale=18)                      # the groom
     O = K.empty("oc", (.55, .55, 0))
     K.prim("ico_sphere", "o0", pu, O, loc=(0, .06, 1.05), scale=(.30, .28, .36), subdivisions=5)
     K.prim("ico_sphere", "o1", pu, O, loc=(0, 0, .72), scale=(.24, .22, .20), subdivisions=5)
@@ -529,14 +529,14 @@ def s_wedding(S, T):
     JL = []
     for i, (x, y, z) in enumerate(((-2.0, 1.4, 1.9), (2.1, 1.5, 2.1), (-1.2, 2.8, 2.7), (1.3, 2.9, 2.8), (-3., 2.6, 1.6), (3.1, 2.8, 1.5))):
         E = K.empty("jl", (x, y, z))
-        c = ((1, .45, .70), (.55, .75, 1), (1, .75, .35))[i % 3]
+        c = ((1, .60, .22), (.35, .85, .72), (1, .80, .45))[i % 3]
         V.lathe("j0", [(0, .16), (.10, .14), (.17, .06), (.19, -.02), (.15, -.03), (0, .05)], K.pbr("jl%d" % (i % 3), c, .3, alpha=.75, emit=c, es=.55), E, n=30, wave=.0)
         for k in range(6):
             a = k * PI / 3
             K.tube("j1", [(.12 * math.cos(a), .12 * math.sin(a), -.02), (.13 * math.cos(a + .3), .13 * math.sin(a + .3), -.18), (.10 * math.cos(a), .10 * math.sin(a), -.36)], .008, K.pbr("jl%d" % (i % 3), c, .3, alpha=.75, emit=c, es=.55), E)
         K.light("POINT", (0, -.2, -.1), 9, c, .15, parent=E)
         JL.append((E, z, i))
-    FI = [(guppy(c, s), x, y, z, i) for i, (c, s, x, y, z) in enumerate((((1, .30, .02), 1.2, -1.5, -.1, .55), ((.05, .30, .90), 1., 1.55, -.2, .75), ((1, .72, .03), .9, -1.15, -.45, 1.0), ((.85, .05, .30), 1., 1.25, -.5, 1.15), ((1, .30, .02), .8, 1.95, .5, 1.3), ((1, .72, .03), 1., -2.0, .5, 1.25)))]
+    FI = [(guppy(c, s), x, y, z, i) for i, (c, s, x, y, z) in enumerate((((1, .30, .02), 1.2, -1.5, -.1, .55), ((.05, .30, .90), 1., 1.55, -.2, .75), ((1, .72, .03), .9, -1.15, -.45, 1.0), ((.75, .05, .02), 1., 1.25, -.5, 1.15), ((1, .30, .02), .8, 1.95, .5, 1.3), ((1, .72, .03), 1., -2.0, .5, 1.25)))]
     K.light("AREA", (0, -2.2, .7), 60, (1, .75, .65), .8, (0, .5, .9))
 
     def anim(t, lt, u):
@@ -576,7 +576,7 @@ def s_gift(S, T):
     HM = K.prim("uv_sphere", "hm", K.pbr("glm2", (.75, .95, 1), .02, coat=1., alpha=.16), None, scale=(.50, .48, .47), segments=70, ring_count=50)
     HR = K.prim("torus", "hr", K.pbr("cop", (.80, .32, .10), .3, 1.), None, major_radius=.28, minor_radius=.045, major_segments=60)
     GF = K.empty("gf")
-    K.prim("cube", "g0", K.pbr("gfr", (.90, .04, .20), .5, coat=.5), GF, scale=(.17, .17, .14), bevel=.015, size=2)
+    K.prim("cube", "g0", K.pbr("gfr", (.72, .05, .02), .5, coat=.5), GF, scale=(.17, .17, .14), bevel=.015, size=2)
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
     for sc in ((.176, .03, .146), (.03, .176, .146)):
         K.prim("cube", "g1", go, GF, scale=sc, size=2)

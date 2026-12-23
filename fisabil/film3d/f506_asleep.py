@@ -216,7 +216,7 @@ def s_rice(S, T):
         return out
     RI = TB.rice(rows, 0, 3, .20)
     F = []
-    for i, (x, c) in enumerate(((-1.35, (.70, .10, .05)), (.35, (.06, .20, .55)), (1.75, (.85, .45, .05)), (-2.7, (.40, .06, .35)), (2.9, (.05, .35, .30)), (-.5, (.80, .15, .30)))):
+    for i, (x, c) in enumerate(((-1.35, (.70, .10, .05)), (.35, (.06, .20, .55)), (1.75, (.85, .45, .05)), (-2.7, (.75, .66, .48)), (2.9, (.05, .35, .30)), (-.5, (.45, .20, .07)))):
         k = (1, 1, 2, 3, 4, 4)[i]
         y, z = e(x, k)
         F.append((TB.Farmer((x, y + .55, z - .05), (-.4, .3, .5, 0, -.3, .2)[i], c, .82), i))
@@ -314,7 +314,7 @@ def s_high(S, T):
 
 def s_missing(S, T):
     """He counts. A piece of the sky is where a piece of mountain should be; only a dotted line remembers it."""
-    Q.dusk(top=(.10, .12, .30), mid=(.42, .28, .42), low=(.95, .52, .35), sun=None, k=.9)
+    Q.dusk(top=(.03, .13, .30), mid=(.30, .36, .42), low=(1., .52, .24), sun=None, k=.9)
     TB.sea((.02, .20, .28))
 
     def cut(x, y):                                       # today: the same feet, no head
@@ -465,7 +465,7 @@ def s_cup(S, T):
 
 def s_straw(S, T):
     """The mountain cut like a cake: a red lake far below, and one long throat. It drinks."""
-    Q.dusk(top=(.02, .05, .16), mid=(.15, .16, .32), low=(.80, .36, .28), sun=None, k=.9)
+    Q.dusk(top=(.015, .07, .16), mid=(.10, .20, .30), low=(.85, .40, .18), sun=None, k=.9)
     pr = [(x, TB.mount(x, 0, 2.5, 3.0, .32) + .0) for x in [lerp(-5, 5, i / 160) for i in range(161)]]
     ro = K.pbr("cut", (.17, .075, .045), .95, bump=.8, bscale=5, col2=(.28, .14, .08), cscale=1.4)
     v = [(x, 0, z) for x, z in pr] + [(x, 0, -3.4) for x, z in pr]
