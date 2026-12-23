@@ -16,12 +16,12 @@ SALT = (235, 235, 245)
 _R = np.random.default_rng(40).random((80, 4))
 
 
-def field(c, t, a=1.0, haze=1.0):
+def field(c, t, a=1.0, haze=1.0, post=True):
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, 300), (0, FL)], [col((55, 34, 18)), col((14, 16, 12))])))
     floor(c, FL, a)
     stroke(c, line((-300, FL + 120), (W + 300, FL + 120)), GREEN, 4, 0.35 * a)
     goal = skia.Path(); goal.moveTo(860, FL); goal.lineTo(860, FL - 300); goal.lineTo(1160, FL - 300); goal.lineTo(1160, FL)
-    stroke(c, goal, WHITE, 7, 0.6 * a, glow=0.4)
+    if post: stroke(c, goal, WHITE, 7, 0.6 * a, glow=0.4)
     for j in range(5):                                       # heat shimmer
         y = FL - 30 - 26 * j; p = skia.Path(); p.moveTo(-100, y)
         for m in range(1, 30): p.lineTo(-100 + m * 45, y + 6 * math.sin(m * 0.9 + t * 4 + j))
@@ -133,7 +133,7 @@ def shot(c, i, u, d, t):
         s = 2.6; hp = (CX, FL - LEG * s)
         figure(c, hp, s, t, 0.35, facing=0, glow=False)
         hd = point(hp, s, 0, 0, 0, -152)
-        brain(c, hd[0], hd[1] + 20, 0.42, heat=0.0, a=lerp(1.0, 0.35, k), t=t)
+        brain(c, hd[0], hd[1] - 45, 0.42, heat=0.0, a=lerp(1.0, 0.35, k), t=t)
         for j in range(26):                       # blood moving from the core to the skin
             q = _R[j]; ph = (u * 0.4 + q[0]) % 1.0
             ang = math.radians(-160 + 140 * q[1]) if j % 2 else math.radians(20 + 140 * q[1])
@@ -145,13 +145,13 @@ def shot(c, i, u, d, t):
     elif i == 6:                                 # dizzy, cold sweat, fast pulse
         k = smooth(seg(u, 0.0, 0.5 * d))
         cam(c, 1.3, 460, 1180, t=t)
-        field(c, t)
+        field(c, t, post=False)
         x = 380; ln = 9 * math.sin(t * 2.2) * (0.5 + k)
-        man(c, x, t, lean=ln, red=0.15, eyes=0.5, gaze=0.0, hands=(None, point(hip(x), PS, 1, ln, 30, -205)))
+        man(c, x, t, lean=ln, red=0.15, eyes=0.5, gaze=0.0, hands=(point(hip(x), PS, 1, ln, 34, -212), None))
         for j in range(4):
             ph = (u * 0.7 + j * 0.25) % 1.0; hd = point(hip(x), PS, 1, ln, 0, -170)
             drop(c, hd[0] + (-50 + 33 * j), hd[1] + 40 + 160 * ph, 14, 1 - ph)
-        ecg(c, 560, 980, 960, t, 2.6, seg(u, 0.2 * d, 0.4 * d))
+        ecg(c, 535, 825, 960, t, 2.6, seg(u, 0.2 * d, 0.4 * d))
     elif i == 7:                                 # one: stop and sit in the shade
         k = smooth(seg(u, 0.05 * d, 0.6 * d))
         cam(c, 1.25, 480, 1130, t=t); field(c, t, haze=1 - k)
@@ -174,21 +174,22 @@ def shot(c, i, u, d, t):
         q = skia.Path(); q.moveTo(645, FL - 80); q.lineTo(655, FL); q.lineTo(705, FL); q.lineTo(715, FL - 80); q.close()
         fill(c, q, ORANGE, 0.5); stroke(c, cup, ORANGE, 6, 1.0, glow=0.7)
     elif i == 9:                                 # three: vomiting or confused - call the ambulance
-        cam(c, 1.2, 500, 1120, t=t); field(c, t, haze=0.0)
-        tree(c, 560, FL)
-        hp = sitter(c, 400, t, eyes=0.4, red=0.25, head_tilt=10 * math.sin(t * 1.5))
+        cam(c, 1.0, CX, 1120, t=t); field(c, t, haze=0.0, post=False)
+        tree(c, 210, FL)
+        hp = sitter(c, 170, t, eyes=0.4, red=0.25, head_tilt=10 * math.sin(t * 1.5))
         hd = point(hp, PS, 1, 0, 0, -180)
         for j in range(3):                       # dizzy: little lights circling the head
             an = t * 4 + j * 2.094
             c.drawCircle(hd[0] + 80 * math.cos(an), hd[1] - 100 + 18 * math.sin(an), 9, skia.Paint(AntiAlias=True, Color=col(YEL, seg(u, 0.1 * d, 0.3 * d))))
-        fx = 720; man(c, fx, t, facing=-1, gaze=-0.4, hands=(None, point(hip(fx), PS, -1, 0, *EAR)))
-        ph = point(hip(fx), PS, -1, 0, *EAR)
-        tel = skia.Path(); tel.addRoundRect(skia.Rect.MakeLTRB(ph[0] - 14, ph[1] - 40, ph[0] + 14, ph[1] + 20), 6, 6); stroke(c, tel, WHITE, 5, 1.0)
-        for j in range(3):
-            q = (u * 1.4 + j / 3) % 1.0
-            arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(ph[0] - 40 - 60 * q, ph[1] - 50 - 60 * q, ph[0] + 40 + 60 * q, ph[1] + 30 + 60 * q), -60, 50)
+        fx = 540; ph = point(hip(fx), PS, -1, 0, 62, -108)     # the helper holds the phone in front, clear of the face
+        man(c, fx, t, facing=-1, gaze=-0.6, hands=(None, (ph[0] + 6, ph[1] + 22)))
+        tel = skia.Path(); tel.addRoundRect(skia.Rect.MakeLTRB(ph[0] - 17, ph[1] - 36, ph[0] + 17, ph[1] + 30), 6, 6)
+        fill(c, tel, (20, 40, 48)); stroke(c, tel, CYAN, 5, 1.0, glow=0.8)
+        for j in range(3):                       # the call going out
+            q = (u * 1.4 + j / 3) % 1.0; r = 30 + 60 * q
+            arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(ph[0] - r, ph[1] - 40 - r, ph[0] + r, ph[1] - 40 + r), -150, 60)
             stroke(c, arc, RED, 5, 1 - q, glow=0.8)
-        hospital(c, 820, seg(u, 0.4 * d, 0.6 * d))
+        hospital(c, 690, seg(u, 0.4 * d, 0.6 * d))
     else:
         outro(c, u, d, i, t)
     c.restore()

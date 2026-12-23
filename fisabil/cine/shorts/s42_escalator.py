@@ -70,7 +70,7 @@ def shot(c, i, u, d, t):
     elif i == 1:                                 # the escalator pulls... and you do not notice
         k = smooth(seg(u, 0.1 * d, 0.9 * d))
         x = 330 + 50 * seg(u, 0, d)
-        cam(c, 1.5, x + 40, inc_y(x) - 60, t=t); escalator(c, t)
+        cam(c, 1.5, x + 40, inc_y(x) - 230, t=t); escalator(c, t)   # head clear of the caption
         hp = rider(c, x, t, gaze=0.8)
         tip = (x - 70 - 60 * k, inc_y(x - 70 - 60 * k) + 34)
         hem(c, hp, 1.6, tip, t, taut=k)

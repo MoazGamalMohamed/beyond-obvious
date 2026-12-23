@@ -73,7 +73,7 @@ def shot(c, i, u, d, t):
         child(c, t)
         tap(c, hot=k); stream(c, t, HOT, seg(u, 0.5 * d, 0.65 * d), hot=seg(u, 0.6 * d, d))
         tub_front(c, t)
-        parent(c, 300, t, lean=12, gaze=0.5, hands=(None, (KR[0] - 26, KR[1] + 10)))
+        parent(c, 300, t, lean=12, gaze=0.5, hands=((KR[0] - 26, KR[1] + 10), None))   # far hand: arm behind the head
     elif i == 1:                                 # he reaches out... before you test the water
         k = smooth(seg(u, 0.1 * d, 0.8 * d))
         cam(c, 1.6, 640, 1170, t=t); bathroom(c, t); tub_back(c)

@@ -121,7 +121,7 @@ def shot(c, i, u, d, t):
         x = lerp(520, -120, k)
         hp = hip(x)
         man(c, x, t, facing=-1, walk=1.0 if 0 < k < 1 else 0.0, fear=0.4 * (1 - k),
-            hands=(point(hp, PS, -1, 0, 20, -200), point(hp, PS, -1, 0, -10, -210)) if k < 0.3 else (None, None))
+            hands=(point(hp, PS, -1, 0, -28, -214), None) if k < 0.3 else (None, None))   # far hand to the head: no arm over the face
         for j in range(3):
             ph = (t * 0.8 + j / 3) % 1.0
             arrow(c, -100 + 140 * ph, 1000 + 80 * j, -20 + 140 * ph, 1000 + 80 * j, O2, 6, math.sin(ph * math.pi), head=18)
