@@ -41,6 +41,19 @@ def zipup(t,d=.35,g=.3): put(sweep(d,[500,4200],.5),t,g)
 def servo(t,d,g=.12): q=tt(d);put(np.sin(2*np.pi*np.cumsum(120+60*np.sin(np.pi*q/d))/S)*np.sin(np.pi*q/d)**.5+.3*np.sign(np.sin(2*np.pi*31*q))*np.sin(np.pi*q/d),t,g)
 def warp(t,d,g=.4): put(sweep(d,[300,900,5200],.6,[.1,.5,1]),t,g);q=tt(d);put(np.sin(2*np.pi*np.cumsum(60+700*(q/d)**3)/S)*(q/d)**2,t,g*.35)
 
+# shared by cases 4+
+def wc(i,k): return w(i,min(k,len(L[i]['words'])-1))     # word k, or the last one
+def crowd(t,d,g=.16): x=R.standard_normal(int(d*S));x=sosfilt(butter(2,[400,2600],'band',fs=S,output='sos'),x);q=tt(d)[:len(x)];x*=np.minimum(1,np.minimum(q/.3,(d-q)/.5).clip(0))*(.7+.3*np.sin(2*np.pi*2.3*q));put(x/np.abs(x).max(),t,g)
+def strokes(t,n,d,g=.3): [put(sweep(.09,[3100,1250],.5,[0,1,0]),t+i*d/n,g*(.75+.25*(i%2)),-.4+.8*i/max(1,n-1)) for i in range(n)]
+def steps(t,n,st=.3,g=.4,f=.7): [put(clack(f+.1*(i%2)),t+i*st,g,(-1)**i*.25) for i in range(n)]
+def bubbles(t,d,g=.2,n=None):
+    n=n or int(d*7)
+    for i in range(n): put(chirp(260+90*(i*5%7),520+110*(i*3%5),.07,14),t+i*d/n,g*(.6+.4*math.sin(i*1.7)**2),math.sin(i*2.1)*.6)
+def stars(t,n,d,g=.09,f=1318.5): [put(bell(f*2**((i*5%12)/12),1.0,5),t+i*d/n,g,math.sin(i*2.3)*.8) for i in range(n)]
+def windfx(t,d,g=.2): x=R.standard_normal(int(d*S));x=sosfilt(butter(2,[260,1500],'band',fs=S,output='sos'),x);q=tt(d)[:len(x)];x*=np.minimum(1,np.minimum(q/.5,(d-q)/.6).clip(0))*(.55+.45*np.sin(2*np.pi*.7*q+1.2*np.sin(2*np.pi*.31*q)));put(x/np.abs(x).max(),t,g)
+def spring(t,f=300,g=.28,p=0): put(boing(.35,f),t,g,p)
+def big(t,g=.8,f=(523.3,659.3,784,1046.5)): put(impact(),t,g);put(sweep(1.2,[900,6000],.7,[1,.6,.3,0]),t,g*.45);chime(t+.05,f,g*.2)     # the moment of a discovery
+
 # ===== music
 MD=os.path.dirname(os.path.abspath(__file__))+'/../mus/';CA='/tmp/mcache';os.makedirs(CA,exist_ok=True);META={}
 def meta(n):
