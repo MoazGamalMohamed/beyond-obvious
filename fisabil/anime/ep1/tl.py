@@ -1,0 +1,37 @@
+# [LINES WP OUT TL] tl.py picks.json ("only":[first,last] = one scene) -> final mastered voices, vo.wav, tl.json (word times, mouth openness and shape per frame)
+import sys,json,os,subprocess,re,numpy as np,soundfile as sf,torch,torchaudio,librosa
+sys.path.insert(0,'/home/user/f3/fisabil/howpuzzle');import ear
+from transformers import Wav2Vec2ForCTC,Wav2Vec2Processor
+torch.set_num_threads(3)
+E=os.environ.get;pk=json.load(open(sys.argv[1]));J=json.load(open(E('LINES','s1.json')))['lines'];WP=E('WP','w');J=[l for l in J if 'only' not in pk or pk['only'][0]<=l[0]<=pk['only'][1]];gap=pk['gap'];take=pk['take'];o=E('OUT','final');os.makedirs(o,exist_ok=True)
+P=Wav2Vec2Processor.from_pretrained(ear.REPO2);M=Wav2Vec2ForCTC.from_pretrained(ear.REPO2).eval();V=P.tokenizer.get_vocab();blank=V.get('[PAD]',V.get('<pad>'))
+CH={'Y':"highpass=f=80,equalizer=f=2600:t=q:w=0.8:g=2",'N':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-2,equalizer=f=2300:t=q:w=0.8:g=2.5",'T':"rubberband=pitch=1.12:formant=shifted,highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"}
+if subprocess.run("ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband",shell=True).returncode: CH['T']="asetrate=48000*1.12,aresample=48000,atempo=1/1.12,".replace('1/1.12',str(1/1.12))+"highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"
+t=pk['lead'];L=[];au=[]
+for i,who,tts,show,_ in J:
+    t+=gap.get(str(i),pk['g']);src=f"{WP}{take.get(str(i),0)}/raw_{i:02d}.wav";dst=f'{o}/{i:02d}.wav';F=CH[who]+",acompressor=threshold=-22dB:ratio=2.2:attack=10:release=150:makeup=3"
+    pre=['ffmpeg','-hide_banner','-nostats','-y','-i',src,'-ar','48000','-ac','1'];r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',src,'-af','aresample=48000,'+F+',apad=pad_dur=1.2,ebur128=framelog=verbose','-f','null','-'],capture_output=True,text=True).stderr;I=float(re.findall(r'I:\s+(-[\d.]+)',r)[-1])
+    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af',f'aresample=48000,{F},volume={-14.5-I}dB,alimiter=limit=0.84:level=false:attack=3:release=60','-ar','48000','-ac','1',dst],check=True)
+    x,_s=sf.read(dst,dtype='float32');d=len(x)/48000;a=librosa.resample(x,orig_sr=48000,target_sr=16000)
+    with torch.no_grad(): lp=M(**P(a,sampling_rate=16000,return_tensors='pt')).logits.log_softmax(-1)
+    ws=ear.g2p_line(tts);tk=tts.split();sh=show.split();assert len(tk)==len(ws)==len(sh),(i,tk,ws,sh);ids=[];own=[]
+    for n,(_,ph) in enumerate(ws):
+        for p in ph:
+            q=p if p in V else p[0]
+            if q in V: ids.append(V[q]);own.append(n)
+    al,s_=torchaudio.functional.forced_align(lp,torch.tensor([ids]),blank=blank);sp=torchaudio.functional.merge_tokens(al[0],s_[0],blank=blank);u=d/lp.shape[1];W=[]
+    for n in range(len(ws)): z=[y for y,q in zip(sp,own) if q==n];W.append([round(t+max(0,z[0].start*u-.03),3),round(t+min(d,z[-1].end*u+.05),3)])
+    L.append(dict(i=i,who=who,show=show,t0=round(t,3),t1=round(t+d,3),words=W));au.append((t,x,who));t+=d
+end=round(t+pk['tail'],3);n=int(end*24)+3;vo=np.zeros(int(end*48000)+10,np.float32);env={k:[0]*n for k in 'YNT'};vis={k:[0]*n for k in 'YNT'}
+cen={k:[] for k in 'YNT'};tmp=[]
+for a,x,who in au:
+    j=int(a*48000);vo[j:j+len(x)]+=x;p=np.percentile(np.abs(x),99)
+    for f in range(int(a*24),int((a+len(x)/48000)*24)+1):
+        c=int((f/24-a)*48000);s=x[max(0,c-1000):max(0,c+1000)]
+        if len(s)<200: continue
+        e=min(1,np.sqrt((s**2).mean())/p*1.9);env[who][f]=round(float(e),2);sp=np.abs(np.fft.rfft(s*np.hanning(len(s)),2048))[4:150];cc=float((sp*np.arange(len(sp))).sum()/(sp.sum()+1e-9));tmp.append((who,f,cc));
+        if e>.15: cen[who].append(cc)
+for who,f,c in tmp: q=np.sort(cen[who]);vis[who][f]=round(float(np.searchsorted(q,c)/max(1,len(q))),2)
+sf.write(o+'/vo.wav',vo,48000,subtype='PCM_16');json.dump(dict(end=end,lines=L,env=env,vis=vis),open(E('TL','tl.json'),'w'),ensure_ascii=False)
+for l in L: print(l['i'],l['who'],l['t0'],l['t1'],l['show'],[w[0] for w in l['words']])
+print('end',end)
