@@ -8,8 +8,9 @@ def sc(rows):
         if j==0 or j==n-1 or p in('yy','ww'): continue
         ins=o1[1].startswith('+') and o2[1].startswith('+')
         if rows[-1][0]==w and j>=n-2 and (ins or p in V or p=='<'): continue
-        if j>=n-2 and ins: continue
-        if ins: continue
+        if ins:  # an extra sound the ear hears inside a word: only strong, agreed ones count (moaz heard one in case 1, line 89)
+            if j<n-2 and o1[1]==o2[1] and (o1[0]+o2[0])/2<-3 and p!=o1[1][1:]: out.append((round((o1[0]+o2[0])/2,1),w,p,o1[1]+'/'+o2[1]))
+            continue
         out.append((round((o1[0]+o2[0])/2,1),w,p,o1[1]+'/'+o2[1]))
     out.sort(); return out
 if __name__=='__main__':

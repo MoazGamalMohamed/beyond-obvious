@@ -5,9 +5,9 @@ from transformers import Wav2Vec2ForCTC,Wav2Vec2Processor
 torch.set_num_threads(3)
 E=os.environ.get;pk=json.load(open(sys.argv[1]));J0=json.load(open(E('LINES','s1.json')));J=[J0['lines'][i] for i in J0.get('order',range(len(J0['lines'])))];WP=E('WP','w');J=[l for l in J if 'only' not in pk or pk['only'][0]<=l[0]<=pk['only'][1]];gap=pk['gap'];take=pk['take'];o=E('OUT','final');os.makedirs(o,exist_ok=True)
 P=Wav2Vec2Processor.from_pretrained(ear.REPO2);M=Wav2Vec2ForCTC.from_pretrained(ear.REPO2).eval();V=P.tokenizer.get_vocab();blank=V.get('[PAD]',V.get('<pad>'))
-CH={'Y':"highpass=f=80,equalizer=f=2600:t=q:w=0.8:g=2",'N':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-2,equalizer=f=2300:t=q:w=0.8:g=2.5",'T':"rubberband=pitch=1.12:formant=shifted,highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"}
+CH={'Y':"highpass=f=80,equalizer=f=2600:t=q:w=0.8:g=2",'N':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-2,equalizer=f=2300:t=q:w=0.8:g=2.5",'A':"highpass=f=75,equalizer=f=2400:t=q:w=0.8:g=2",'R':"highpass=f=75,equalizer=f=180:t=q:w=0.9:g=-1.5,equalizer=f=2500:t=q:w=0.8:g=2",'K':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-1.5,equalizer=f=2300:t=q:w=0.8:g=2.5",'T':"rubberband=pitch=1.12:formant=shifted,highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"}
 if subprocess.run("ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband",shell=True).returncode: CH['T']="asetrate=48000*1.12,aresample=48000,atempo=1/1.12,".replace('1/1.12',str(1/1.12))+"highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"
-t=pk['lead'];L=[];au=[];FIX={l['i']:l['t0'] for l in json.load(open(E('FIX')))['lines']} if E('FIX') else {}
+WH=''.join(dict.fromkeys('YNT'+''.join(l[1] for l in J)));t=pk['lead'];L=[];au=[];FIX={l['i']:l['t0'] for l in json.load(open(E('FIX')))['lines']} if E('FIX') else {}
 for i,who,tts,show,_ in J:
     t+=gap.get(str(i),pk['g'])
     if i in FIX: t=max(FIX[i],round((t-gap.get(str(i),pk['g'])+.13)*24)/24) if L else FIX[i] # keep the old start; a longer line pushes the next ones until the pauses have absorbed it
@@ -24,8 +24,8 @@ for i,who,tts,show,_ in J:
     al,s_=torchaudio.functional.forced_align(lp,torch.tensor([ids]),blank=blank);sp=torchaudio.functional.merge_tokens(al[0],s_[0],blank=blank);u=d/lp.shape[1];W=[]
     for n in range(len(ws)): z=[y for y,q in zip(sp,own) if q==n];W.append([round(t+max(0,z[0].start*u-.03),3),round(t+min(d,z[-1].end*u+.05),3)])
     L.append(dict(i=i,who=who,show=show,t0=round(t,3),t1=round(t+d,3),words=W));au.append((t,x,who));t+=d
-end=round(t+pk['tail'],3);n=int(end*24)+3;vo=np.zeros(int(end*48000)+10,np.float32);env={k:[0]*n for k in 'YNT'};vis={k:[0]*n for k in 'YNT'}
-cen={k:[] for k in 'YNT'};tmp=[]
+end=round(t+pk['tail'],3);n=int(end*24)+3;vo=np.zeros(int(end*48000)+10,np.float32);env={k:[0]*n for k in WH};vis={k:[0]*n for k in WH}
+cen={k:[] for k in WH};tmp=[]
 for a,x,who in au:
     j=int(a*48000);vo[j:j+len(x)]+=x;p=np.percentile(np.abs(x),99)
     for f in range(int(a*24),int((a+len(x)/48000)*24)+1):
