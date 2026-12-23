@@ -449,7 +449,9 @@ def s_drink(S, T):
             p = H.matrix_world @ Vector((s * .37, 0, .22))
             o.location = p + Vector((s * v * q, y * q, 1.1 * q - 3.6 * q * q))
             o.scale = (r, r, r * (1 + q))
-        cam((lerp(-.75, .55, ease(u)), lerp(-2.15, -1.95, u), lerp(1.05, 1.30, u)), (0, -.38, 1.18), 25, roll=.06 - .11 * u)
+        x, y = lerp(-.75, .55, ease(u)), lerp(-2.15, -1.95, u)
+        g = min(1, 2.12 / math.hypot(x, y))                                               # never behind the cabin wall
+        cam((x * g, y * g, lerp(1.05, 1.30, u)), (0, -.38, 1.18), 25, roll=.06 - .11 * u)
     return anim
 
 
