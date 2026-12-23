@@ -362,11 +362,11 @@ class Jelly:
     def __init__(self, s=1.):
         E = self.E = K.empty("jel", (0, 0, 0))
         E.scale = (s,) * 3
-        g = K.pbr("jbell", (.10, .60, .46), .08, coat=.5, alpha=.17, emit=(.04, .62, .42), es=.55)
+        g = K.pbr("jbell", (.10, .60, .46), .08, coat=.5, alpha=.17, emit=(.02, .60, .36), es=.20)
         self.n, self.k = 72, 26
         n, k = self.n, self.k
         self.B = K.mesh("jb", [(0, 0, 0)] * (n * k), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k - 1) for i in range(n)], g, E)
-        self.H = K.prim("uv_sphere", "jh", K.pbr("jhe", (.80, .05, .004), .5, emit=(.95, .06, .002), es=1.3), E, loc=(0, 0, .10), scale=(.13, .13, .20), segments=50, ring_count=36)
+        self.H = K.prim("uv_sphere", "jh", K.pbr("jhe", (.80, .05, .004), .5, emit=(1, .018, .0), es=.9), E, loc=(0, 0, .10), scale=(.13, .13, .20), segments=50, ring_count=36)
         for i in range(4):
             a = i * PI / 2 + .4
             K.prim("uv_sphere", "jh", K.pbr("jhe", (.80, .05, .004), .5), self.H, loc=(.85 * math.cos(a), .85 * math.sin(a), -.5), scale=(.45, .45, .4), segments=30, ring_count=20)
