@@ -158,7 +158,7 @@ def shot(c, i, u, d, t):
         arrow(c, 830, FL - 100, 830, FL - 330, RED, 8, seg(u, 0.55 * d, 0.7 * d), head=24)
         xmark(c, 830, FL - 400, 36, seg(u, 0.65 * d, 0.85 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ماشي على رملة مبلولة… ورجلك غرزت", -1.0, px=76)

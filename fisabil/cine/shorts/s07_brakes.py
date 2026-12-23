@@ -104,7 +104,7 @@ def shot(c, i, u, d, t):
         gear(c, 440, 1690, 0.75, 3, 2, smooth(seg(u, 0.05 * d, 0.4 * d)))
         gauge(c, 860, 1700, 100, 45, label=False)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("نازل الطريق الجبلي", 0.0, px=100)

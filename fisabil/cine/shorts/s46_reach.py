@@ -138,7 +138,7 @@ def shot(c, i, u, d, t):
         xmark(c, 420, SHORE - 330, 50, seg(u, 0.3 * d, 0.5 * d), 1.0, w=10)
         surface_water(c, t)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("حد بيغرق… ونطيت تنقذه", -1.0, px=96)

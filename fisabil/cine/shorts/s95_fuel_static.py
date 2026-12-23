@@ -117,7 +117,7 @@ def shot(c, i, u, d, t):
             for x in (FX - 20, PMX, 500, 900): flame(c, x, FL if x != FX - 20 else FY + 10, 420 * eout(f), t + x, 0.9)
             glow_blob(c, CX, 1200, 700, ORANGE, 0.35 * f)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("رجعت قعدت في العربية تستنى", -1.0, px=86)

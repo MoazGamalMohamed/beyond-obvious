@@ -148,7 +148,7 @@ def shot(c, i, u, d, t):
         strip(c, 400, 1300, w=380, n=3)
         ring(c, 780, 1060, 140, k, "مؤقت", CYAN, px=64)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("السلك تحت السجادة… محدش يتكعبل", -1.0, px=80)

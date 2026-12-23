@@ -123,7 +123,7 @@ def shot(c, i, u, d, t):
         k = seg(u, 0.35 * d, 0.7 * d)
         flame(c, CX, rim - 60, 330 * k, t, 0.85 * k)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("شلت غطا الحلة ناحية وشك", -1.0, px=88)

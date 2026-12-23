@@ -152,7 +152,7 @@ def shot(c, i, u, d, t):
             p = skia.Path(); p.addArc(skia.Rect.MakeLTRB(CX - r, 1080 - r, CX + r, 1080 + r), -40, 80); stroke(c, p, RED, 6, (1 - ph) * seg(u, 0.3 * d, 0.4 * d), glow=1.0)
         check(c, CX, 1470, 70, seg(u, 0.6 * d, 0.85 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("دفاية غاز… وشباك مقفول", -1.0, px=94)

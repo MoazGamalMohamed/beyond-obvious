@@ -122,7 +122,7 @@ def shot(c, i, u, d, t):
             stroke(c, line((CX + 230 * s_, SND - 470), (CX + 420 * s_, SND)), GREEN, 5, k, glow=0.8)
             stroke(c, line((CX + 420 * s_, SND - 20), (CX + 420 * s_, SND + 40)), WHITE, 8, k)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الشمسية اتخلعت من الرملة", -1.0, px=90)

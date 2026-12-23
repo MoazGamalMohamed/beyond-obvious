@@ -129,7 +129,7 @@ def shot(c, i, u, d, t):
         phone(c, 800, 820, 0.5 * k + 0.01, t, ringing=k)
         text(c, "١٢٩", 800, 650, 90, YEL, seg(u, 0.4 * d, 0.55 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ريحة الغاز مالية البيت", 0.0, color=GAS, px=96)

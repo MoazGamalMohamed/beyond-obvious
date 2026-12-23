@@ -187,7 +187,7 @@ def shot(c, i, u, d, t):
         c.drawRect(skia.Rect.MakeLTRB(cp[0], cp[1] - 20, cp[0] + 66, cp[1] + 36), skia.Paint(Color=col(CYAN, 0.5)))
         for j in range(3): drop(c, 900, 900 + 130 * j, 22, 0.4 + 0.6 * (j <= int(t * 1.5) % 3))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الدنيا لفت بيك", -1.0, px=110)

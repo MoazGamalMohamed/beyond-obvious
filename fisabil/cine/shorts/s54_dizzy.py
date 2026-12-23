@@ -148,7 +148,7 @@ def shot(c, i, u, d, t):
         st = skia.Path(); st.moveTo(760, 1260); st.quadTo(760, 1480, 830, 1500); st.quadTo(900, 1480, 900, 1260)
         stroke(c, st, GREEN, 6, seg(u, 0.5 * d, 0.7 * d), glow=0.8)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
     tunnel(c, tun, t)
 

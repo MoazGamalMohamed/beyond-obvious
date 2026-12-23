@@ -196,7 +196,7 @@ def shot(c, i, u, d, t):
         ring(c, 300, FL - 640, 90, k, "عشرين دقيقة", YEL, px=30)
         phone(c, 860, FL - 700, 0.4 * smooth(seg(u, 0.5 * d, 0.7 * d)) + 0.01, t, ringing=seg(u, 0.5 * d, 0.7 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الحلة بتغلي… وإيدها طالعة لبره", -1.0, color=RED, px=80)

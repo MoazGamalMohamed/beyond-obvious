@@ -125,7 +125,7 @@ def shot(c, i, u, d, t):
         spray(c, hs, (BX, FL - 240), t, 1.0)
         ring(c, 860, 820, 90, k, "١٠", YEL, 1.0, px=54)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("حريقة صغيرة… ومسكت الطفاية", -1.0, px=86)

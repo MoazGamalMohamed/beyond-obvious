@@ -186,7 +186,7 @@ def shot(c, i, u, d, t):
         glasses(c, 580, FL - 44 * KS - 200, 0.22, "eclipse")
         check(c, 220, 960, 40, seg(u, 0.6 * d, 0.8 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بتبص للشمس وقت الكسوف… ثواني", -1.0, color=YEL, px=78)

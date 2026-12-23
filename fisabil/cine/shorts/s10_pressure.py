@@ -10,7 +10,18 @@ import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from neon_short import *                                   # noqa: F401,F403
 import numpy as np
-from s48_microwave import counter, wisp, lerp_col, TOPY
+from s48_microwave import wisp, lerp_col
+
+# Dec 23 fix: the worktop used to sit at the cook's shoulder and the cooker was ~1 m tall, so every reach to the lid
+# went up across his face. Worktop now at his waist and a cooker of believable size.
+TOPY = 1300                                                 # worktop (cook's waist)
+KS = 0.6                                                    # pressure cooker size on that worktop
+
+def counter(c, a=1.0):
+    dark(c); floor(c, FL, a)
+    for k in range(9): stroke(c, line((-200, 560 + k * 70), (W + 200, 560 + k * 70)), DIM, 2, 0.10 * a, glow=0, core=False)
+    p = skia.Path(); p.addRect(skia.Rect.MakeLTRB(380, TOPY, W + 100, FL)); fill(c, p, (20, 21, 28), a); stroke(c, p, WHITE, 6, a)
+    stroke(c, line((380, TOPY + 40), (W + 100, TOPY + 40)), DIM, 3, a, glow=0)
 
 SCRIPT = os.path.join(HERE, "films", "shorts", "S10_pressure_cooker.md")
 PRE = "FS-P010"; SECTION = {3, 6, 10}
@@ -19,12 +30,12 @@ FOOD = (230, 150, 60)
 _R = np.random.default_rng(62).random((120, 4))
 
 
-def burner(c, x, y, t, on=1.0, a=1.0):
+def burner(c, x, y, t, s=1.0, on=1.0, a=1.0):
     """Gas ring under the pot: a row of small blue flames, on = 0..1 flame height."""
-    stroke(c, line((x - 190, y + 6), (x + 190, y + 6)), DIM, 8, a, glow=0)
+    stroke(c, line((x - 190 * s, y + 6), (x + 190 * s, y + 6)), DIM, 8, a, glow=0)
     if on < 0.02: return
     for j in range(9):
-        fx = x - 160 + 40 * j; h = on * (34 + 10 * math.sin(t * 17 + j * 1.7))
+        fx = x + (-160 + 40 * j) * s; h = on * s * (34 + 10 * math.sin(t * 17 + j * 1.7))
         p = skia.Path(); p.moveTo(fx - 9, y); p.quadTo(fx - 6, y - h * 0.6, fx, y - h); p.quadTo(fx + 6, y - h * 0.6, fx + 9, y); p.close()
         fill(c, p, CYAN, 0.55 * a); stroke(c, p, CYAN, 3, a, glow=1.0)
 
@@ -132,29 +143,29 @@ def gauge(c, x, y, r, k, a=1.0, label_a=1.0):
 def shot(c, i, u, d, t):
     C = lambda s, *a, **k: caption(c, u, d, s, *a, **k)
     c.save()
-    hp = hip(330)
+    hp = hip(440)
     if i == 0:                                   # the food is done, and you open the cooker straight away
         k = smooth(seg(u, 0.25 * d, 0.85 * d))
-        cam(c, lerp(1.1, 1.3, smooth(seg(u, 0, d))), 560, 1080, t=t); counter(c)
-        burner(c, PX, TOPY, t, on=1.0 - smooth(seg(u, 0.05 * d, 0.25 * d)))
-        pot(c, PX, TOPY, t, pin=1.0, steam=0.35)
-        tip = (lerp(560, PX + 150, k), lerp(TOPY - 160, TOPY - 290, k))
-        man(c, 330, t, facing=1, lean=6 + 6 * k, gaze=0.5, hands=(tip, (lerp(500, PX - 120, k), lerp(TOPY - 150, TOPY - 270, k))))
+        cam(c, lerp(1.1, 1.3, smooth(seg(u, 0, d))), 560, 1160, t=t); counter(c)
+        burner(c, PX, TOPY, t, s=KS, on=1.0 - smooth(seg(u, 0.05 * d, 0.25 * d)))
+        pot(c, PX, TOPY, t, s=KS, pin=1.0, steam=0.35)
+        tip = (lerp(540, PX, k), lerp(TOPY - 40, TOPY - 300 * KS, k))            # one hand to the lid knob, one to its rim
+        man(c, 405, t, facing=1, lean=4 + 4 * k, gaze=0.5, hands=(tip, (lerp(520, PX - 180 * KS, k), lerp(TOPY - 30, TOPY - 262 * KS, k))))
     elif i == 1:                                 # the lid came open, forced
         k = smooth(seg(u, 0.55 * d, 0.85 * d)); tw = seg(u, 0.0, 0.55 * d)
-        cam(c, 1.45, 560, 1050, t=t, shake=0.4 * tw); counter(c); burner(c, PX, TOPY, t, on=0.0)
-        pot(c, PX, TOPY, t, pin=1.0, lid=0.15 * k, shake=tw * (1 - k), hot=0.4 * tw)
-        hand1 = (PX + 150 + 12 * math.sin(t * 30) * tw, TOPY - 290 - 20 * k); hand2 = (PX - 120, TOPY - 268 - 20 * k)
-        man(c, 330, t, facing=1, lean=12, gaze=0.6, bend=(1, 1), hands=(hand1, hand2))
-        if tw > 0.2: arrow(c, PX + 80, TOPY - 400, PX + 210, TOPY - 360, RED, 9, seg(u, 0.1 * d, 0.3 * d) * (1 - k), head=24)
+        cam(c, 1.45, 560, 1130, t=t, shake=0.4 * tw); counter(c); burner(c, PX, TOPY, t, s=KS, on=0.0)
+        pot(c, PX, TOPY, t, s=KS, pin=1.0, lid=0.15 * k, shake=tw * (1 - k), hot=0.4 * tw)
+        hand1 = (PX + 12 * math.sin(t * 30) * tw, TOPY - 300 * KS - 20 * k); hand2 = (PX - 180 * KS, TOPY - 262 * KS - 20 * k)
+        man(c, 400, t, facing=1, lean=8, gaze=0.6, bend=(1, 1), hands=(hand1, hand2))
+        if tw > 0.2: arrow(c, PX + 40, TOPY - 330, PX + 170, TOPY - 290, RED, 9, seg(u, 0.1 * d, 0.3 * d) * (1 - k), head=24)
     elif i == 2:                                 # and the boiling food sprayed on your face
         k = max(0.0, u - 0.05 * d)
-        cam(c, 1.5, 540, 1040, t=t, shake=max(0, 1 - 1.5 * k)); counter(c); burner(c, PX, TOPY, t, on=0.0)
-        pot(c, PX, TOPY, t, pin=0.0, lid=min(1.0, 4 * k))
+        cam(c, 1.5, 560, 1120, t=t, shake=max(0, 1 - 1.5 * k)); counter(c); burner(c, PX, TOPY, t, s=KS, on=0.0)
+        pot(c, PX, TOPY, t, s=KS, pin=0.0, lid=min(1.0, 4 * k))
         fl = lerp(12, -18, smooth(seg(u, 0.05 * d, 0.3 * d)))
-        man(c, 330, t, facing=1, lean=fl, fear=1.0, red=0.5 * seg(u, 0.2 * d, 0.5 * d), eyes=0.0,
+        man(c, 440, t, facing=1, lean=fl, fear=1.0, red=0.5 * seg(u, 0.2 * d, 0.5 * d), eyes=0.0,
             hands=(point(hp, PS, 1, fl, 50, -230), point(hp, PS, 1, fl, 60, -210)))
-        splash(c, PX - 40, TOPY - 260, k, aim=(-0.55, -1.1), sp=1000)
+        splash(c, PX - 40 * KS, TOPY - 260 * KS, k, aim=(-0.55, -1.1), sp=1000)
         glow_blob(c, *point(hp, PS, 1, fl, 10, -210), 140, RED, 0.35 * seg(u, 0.2 * d, 0.45 * d))
     elif i == 3:                                 # inside, the pressure is high and the water reaches 120 without boiling
         k = smooth(seg(u, 0.1 * d, 0.8 * d))
@@ -173,25 +184,25 @@ def shot(c, i, u, d, t):
         glow_blob(c, 480, 760, 320 * k, WHITE, 0.3 * (1 - k))
     elif i == 6:                                 # one: turn off the fire and let the pressure come down by itself
         k = smooth(seg(u, 0.05 * d, 0.3 * d)); fall = seg(u, 0.3 * d, 0.95 * d)
-        cam(c, 1.25, 600, 1070, t=t); counter(c)
-        burner(c, PX, TOPY, t, on=1.0 - k)
+        cam(c, 1.25, 600, 1150, t=t); counter(c)
+        burner(c, PX, TOPY, t, s=KS, on=1.0 - k)
         knob(c, 470, TOPY + 120, 1.0 - k)
-        pot(c, PX, TOPY, t, pin=1.0 - fall, steam=0.25 * (1 - fall))
+        pot(c, PX, TOPY, t, s=KS, pin=1.0 - fall, steam=0.25 * (1 - fall))
         man(c, 260, t, facing=1, lean=6, gaze=0.3, hands=(None, (lerp(420, 455, k), TOPY + 110)))
         gauge(c, 860, 1320, 85, 1.0 - fall)
     elif i == 7:                                 # two: to let the steam out, keep the valve away from your face
         k = smooth(seg(u, 0.1 * d, 0.35 * d))
-        cam(c, 1.25, 600, 1070, t=t); counter(c); burner(c, PX, TOPY, t, on=0.0)
-        pot(c, PX, TOPY, t, pin=1.0 - seg(u, 0.4 * d, d))
-        vx, vy = PX, TOPY - 346
-        jet(c, vx, vy, t, k, ang=-8, L=380)
-        man(c, 300, t, facing=1, lean=-4, gaze=0.2, hands=(None, (lerp(420, PX - 40, k), lerp(TOPY - 120, TOPY - 330, k))))
+        cam(c, 1.25, 600, 1150, t=t); counter(c); burner(c, PX, TOPY, t, s=KS, on=0.0)
+        pot(c, PX, TOPY, t, s=KS, pin=1.0 - seg(u, 0.4 * d, d))
+        vx, vy = PX, TOPY - 346 * KS
+        jet(c, vx, vy, t, k, s=KS, ang=-8, L=380)
+        man(c, 330, t, facing=1, lean=-4, gaze=0.2, hands=(None, (lerp(440, PX - 30, k), lerp(TOPY - 60, TOPY - 330 * KS, k))))
     elif i == 8:                                 # three: open the lid only when the valve drops, never force it
         k = seg(u, 0.05 * d, 0.4 * d); op = smooth(seg(u, 0.5 * d, 0.85 * d))
-        cam(c, lerp(1.6, 1.3, smooth(seg(u, 0.4 * d, 0.6 * d))), PX - 40, 1010, t=t); counter(c); burner(c, PX, TOPY, t, on=0.0)
-        pot(c, PX, TOPY, t, pin=1.0 - eout(k), lid=0.55 * op)
-        if op > 0.02: wisp(c, PX - 60, TOPY - 290, t, a=0.5 * op, h=160)
-        man(c, 330, t, facing=1, lean=6, gaze=0.5, hands=(None, (lerp(PX - 150, PX - 170, op), TOPY - 270 - 60 * op)))
+        cam(c, lerp(1.6, 1.3, smooth(seg(u, 0.4 * d, 0.6 * d))), PX - 60, 1100, t=t); counter(c); burner(c, PX, TOPY, t, s=KS, on=0.0)
+        pot(c, PX, TOPY, t, s=KS, pin=1.0 - eout(k), lid=0.55 * op)
+        if op > 0.02: wisp(c, PX - 60 * KS, TOPY - 290 * KS, t, a=0.5 * op, h=120)
+        man(c, 420, t, facing=1, lean=6, gaze=0.5, hands=(None, (PX - 180 * KS, TOPY - (262 + 60 * op) * KS)))
         check(c, PX + 250, TOPY + 140, 45, seg(u, 0.85 * d, 0.97 * d))
     elif i == 9:                                 # and don't fill it more than two thirds
         k = smooth(seg(u, 0.1 * d, 0.6 * d))
@@ -211,7 +222,7 @@ def shot(c, i, u, d, t):
         check(c, R + 130, (B + ln) / 2, 40, seg(u, 0.7 * d, 0.85 * d))
         xmark(c, R + 130, (ln + T) / 2, 40, seg(u, 0.75 * d, 0.9 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الأكل استوى… وفتحت الحلة على طول", -1.0, px=78)

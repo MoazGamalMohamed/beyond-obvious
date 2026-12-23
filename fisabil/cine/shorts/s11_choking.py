@@ -45,7 +45,7 @@ def shot(c, i, u, d, t):
         fi, z, ce = MAP[i]
         replay(c, fi, u, d, t, z, ce)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بتاكلوا… وفجأة سكت", 0.0, px=100)

@@ -129,7 +129,7 @@ def shot(c, i, u, d, t):
         glow_blob(c, 420, 1090, 100, RED, 0.35 * (1 - k))
         ring(c, 800, 1260, 130, k, ar_num(20), CYAN)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("كمك ولع وانت بتطبخ", -1.0, px=100)

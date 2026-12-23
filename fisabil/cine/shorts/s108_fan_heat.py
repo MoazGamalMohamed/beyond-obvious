@@ -125,7 +125,7 @@ def shot(c, i, u, d, t):
         fan(c, CX, FY_, t, color=RED, s=1.4)
         glow_blob(c, CX, FY_, 320, RED, 0.25 + 0.1 * math.sin(t * 3))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الحر فوق الأربعين", -1.0, px=100)

@@ -186,7 +186,7 @@ def shot(c, i, u, d, t):
         for j in range(3): arrow(c, 120 + 140 * j, FL - 130, 200 + 140 * j, FL - 130, MUDW, 7, 0.8, head=20)
         arrow(c, lerp(380, 700, k) - 20, FL - 380, lerp(380, 700, k) + 160, FL - 380, RED, 9, seg(u, 0.3 * d, 0.5 * d), head=26)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("خيمة ونار في قلب الوادي", -1.0, px=92)

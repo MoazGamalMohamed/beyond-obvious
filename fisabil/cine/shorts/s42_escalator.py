@@ -165,7 +165,7 @@ def shot(c, i, u, d, t):
         figure(c, hp, 1.6, t, 1.0, facing=1, gaze=0.6, hands=(None, h), parts="front")
         glow_blob(c, h[0], h[1], 60, GREEN, 0.5 * seg(u, 0.2 * d, 0.4 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طرف هدومك لازق في جنب السلم", -1.0, px=84)

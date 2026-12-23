@@ -164,7 +164,7 @@ def shot(c, i, u, d, t):
             c.drawCircle(420 + 120 * (j / 5 - 0.5) * 2, 1140 + 260 * ph, 7, skia.Paint(AntiAlias=True, Color=col(WARM, 1 - ph)))
         ring(c, 790, 1200, 130, k, ar_num(20), CYAN)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("فتحت الحنفية السخنة على الآخر", -1.0, px=80)

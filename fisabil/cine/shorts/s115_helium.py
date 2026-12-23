@@ -152,7 +152,7 @@ def shot(c, i, u, d, t):
         balloon(c, CX, 1100, t, r=180, color=RED, tail=(CX, 1600))
         glow_blob(c, CX, 1100, 360, RED, 0.2 + 0.1 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("نفس من بالونة هيليوم… عشان صوتك", -1.0, px=80)

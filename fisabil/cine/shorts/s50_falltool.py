@@ -156,7 +156,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((-100, 1720), (W + 100, 1720)), DIM, 5, 1.0, glow=0.3)
         xmark(c, 410, 1440, 60, seg(u, 0.55 * d, 0.75 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i in (2, 7):                              # keep the caption band clean over the busy site

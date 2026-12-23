@@ -167,7 +167,7 @@ def shot(c, i, u, d, t):
             xmark(c, lx, ly - 120, 40, seg(u, 0.1 * d, 0.3 * d))
         check(c, 540, FL - 860, 40, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الأنبوبة في شنطة العربية… في الشمس", -1.0, color=YEL, px=74)

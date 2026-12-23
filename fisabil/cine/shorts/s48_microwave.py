@@ -228,7 +228,7 @@ def shot(c, i, u, d, t):
         wisp(c, 420, 1150, t, a=1.0 - 0.7 * k, h=240)
         ring(c, 800, 1260, 130, k, "دقيقة", CYAN, px=60)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بيضة بقشرها في الميكروويف", -1.0, px=88)

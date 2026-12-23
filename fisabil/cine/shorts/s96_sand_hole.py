@@ -124,7 +124,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((940, SY_ - 10), (990, SY_ - 200)), ORANGE, 8, 1.0, glow=0.5)
         glow_blob(c, 540, SY_ + 200, 260, RED, 0.25 + 0.1 * math.sin(t * 3))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("حفرة عميقة في رملة الشط", -1.0, px=92)

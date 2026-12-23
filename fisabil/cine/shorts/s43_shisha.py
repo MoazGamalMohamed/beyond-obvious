@@ -130,7 +130,7 @@ def shot(c, i, u, d, t):
         man(c, lerp(300, 880, k), t, walk=1.2, gaze=0.5, red=0.2, a=1 - seg(k, 0.85, 1.0))
         man(c, lerp(60, 700, k), t + 0.3, walk=1.2, gaze=0.5, a=1 - seg(k, 0.95, 1.0))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("شيشة… والشبابيك مقفولة", -1.0, px=96)

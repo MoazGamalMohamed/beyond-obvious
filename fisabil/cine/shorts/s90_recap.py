@@ -66,7 +66,7 @@ def shot(c, i, u, d, t):
         sh = skia.Path(); sh.moveTo(540, 560); sh.lineTo(760, 640); sh.quadTo(760, 1500, 540, 1700); sh.quadTo(320, 1500, 320, 640); sh.close()
         stroke(c, sh, GREEN, 8, k, glow=0.8)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("كل يوم معاك خطر جديد", -1.0, color=YEL, px=94)

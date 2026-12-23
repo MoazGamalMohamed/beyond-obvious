@@ -117,7 +117,7 @@ def shot(c, i, u, d, t):
         e = car_top(c, door=1.0, red=0.6 + 0.3 * math.sin(t * 4)); driver(c, t)
         bike(c, LX, e[1] + 130, t, fear=1.0, ang=15)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("فتحت باب العربية مرة واحدة", -1.0, px=86)

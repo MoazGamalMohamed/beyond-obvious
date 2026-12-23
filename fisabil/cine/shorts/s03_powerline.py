@@ -102,7 +102,7 @@ def shot(c, i, u, d, t):
         arrow(c, x - 150, 1600, x - 330, 1600, GREEN, 7, 1.0, head=20)
         check(c, x, 900, 40, seg(u, 0.6 * d, 0.8 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("سلك الكهربا نزل على عربيتك", 0.0, px=88)

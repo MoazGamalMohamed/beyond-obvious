@@ -186,7 +186,7 @@ def shot(c, i, u, d, t):
         tb = skia.Path(); tb.addRoundRect(skia.Rect.MakeLTRB(ex - 130, FL - 220, ex - 10, FL - 140), 8, 8); fill(c, tb, (200, 60, 50), 0.7); stroke(c, tb, RED, 5, 1.0, glow=0.4)
         check(c, 460, FL - 800, 40, seg(u, 0.7 * d, 0.9 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("فيشة الحيطة بايظة… وقلت تصلحها", -1.0, px=80)

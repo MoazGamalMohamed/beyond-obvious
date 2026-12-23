@@ -129,7 +129,7 @@ def shot(c, i, u, d, t):
             arrow(c, ex + 10, ey - 40, ex - 4, ey + 30, GREEN, 26, 1.0, head=60)
         water(c, 1560, t, 1.0, amp=8, fa=0.35, bottom=1900)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بالليل… والطريق عليه مية", -1.0, px=90)

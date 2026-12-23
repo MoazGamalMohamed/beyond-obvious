@@ -120,7 +120,7 @@ def shot(c, i, u, d, t):
         c.restore()
         check(c, *to_screen(R_ + 260, J.HY0 - 120), 36, seg(u, 0.75 * d, 0.9 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الحمام مقفول… والسخان شغال", 0.0, px=90)

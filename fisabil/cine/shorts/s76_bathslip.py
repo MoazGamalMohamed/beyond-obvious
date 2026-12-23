@@ -121,7 +121,7 @@ def shot(c, i, u, d, t):
             figure(c, hp, PS, t, k, facing=1, lean=6, knee=(1, 1), feet=((330, FL - 62), (340, FL - 62)), gaze=0.2)
         check(c, 245, FL - 640, 44, seg(u, 0.6 * d, 0.8 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("خارج من الدش… والبلاط مبلول", -1.0, px=84)

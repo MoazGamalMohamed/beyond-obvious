@@ -159,7 +159,7 @@ def shot(c, i, u, d, t):
             car_top(c, x0 + 190, 1160, -90, s=0.6, color=CYAN if wet else WHITE)
         text(c, "=", 540, 1180, 150, YEL, k)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طريق صحراوي… وعليه رملة خفيفة", -1.0, px=80)

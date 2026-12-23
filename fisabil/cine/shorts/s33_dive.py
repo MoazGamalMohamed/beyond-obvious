@@ -142,7 +142,7 @@ def shot(c, i, u, d, t):
         man(c, hx - 120, t, y=BED, s=1.3, facing=1, lean=30, hands=((hd[0] - 40, hd[1] - 50), (hd[0] - 40, hd[1] + 50)))
         for sg in (-1, 1): stroke(c, line((hd[0] - 70, hd[1] + sg * 70), (hd[0] + 10, hd[1] + sg * 70)), GREEN, 5, 0.8, glow=0.8)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("نطيت براسك… والمية مش عميقة", -1.0, px=84)

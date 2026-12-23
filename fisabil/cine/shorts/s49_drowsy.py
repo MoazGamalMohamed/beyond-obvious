@@ -155,7 +155,7 @@ def shot(c, i, u, d, t):
         car_side(c, 520, RD, 0.75, t); heads(c, 520, 0.75, t, swap=k, n=2)
         check(c, 560, 860, 55, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("سايق بالليل… وعينك بتقفل", -1.0, px=88)

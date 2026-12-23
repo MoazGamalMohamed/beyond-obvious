@@ -100,7 +100,7 @@ def shot(c, i, u, d, t):
         cam(c, lerp(1.0, 1.8, smooth(seg(u, 0.0, d))), PV[0] + 60, PV[1], t=t); topview(c, 8, t)
         glow_blob(c, PV[0] + 60, PV[1] - 14, 140, RED, 0.6 + 0.2 * math.sin(t * 5))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("صوابعه في فتحة مفصلة الباب", -1.0, px=86)

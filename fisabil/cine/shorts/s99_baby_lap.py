@@ -128,7 +128,7 @@ def shot(c, i, u, d, t):
         bl = skia.Path(); bl.moveTo(CX - 280, 900); bl.lineTo(CX + 280, 1450)
         stroke(c, bl, GREEN, 34, k, glow=1.0)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("شايل ابنك في حضنك… وفجأة خبطة", -1.0, px=78)

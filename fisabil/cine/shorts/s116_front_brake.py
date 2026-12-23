@@ -152,7 +152,7 @@ def shot(c, i, u, d, t):
         cam(c, z, 540, 1200, t=t); hill(c, t)
         rig_bike(c, t, 600, pitch=30 + 4 * math.sin(t * 3), spin=0, front=RED, brake_f=RED, fear=1.0)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("دوست الفرامل اللي قدام بس", -1.0, px=90)

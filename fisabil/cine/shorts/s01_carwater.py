@@ -131,7 +131,7 @@ def shot(c, i, u, d, t):
         hammer(c, 0, 0, lerp(0.25, 1.0, ein(seg(u, 0.15 * d, hit))), a=1 - seg(u, hit + 0.2 * d, hit + 0.4 * d), ang=25); c.restore()
         check(c, sx + 40, sy + 230, 40, seg(u, 0.75 * d, 0.9 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("عربيتك وقعت جوه المية", 0.0, px=96)

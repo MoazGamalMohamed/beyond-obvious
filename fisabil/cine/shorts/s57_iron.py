@@ -147,7 +147,7 @@ def shot(c, i, u, d, t):
         fire(c, CX - 120, 1560, 160, 90, t)
         stroke(c, line((-100, 1560), (W + 100, 1560)), DIM, 6, 1.0, glow=0.2)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("نزلت… ونسيت المكوة شغالة", -1.0, px=90)

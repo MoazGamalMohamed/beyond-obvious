@@ -124,7 +124,7 @@ def shot(c, i, u, d, t):
         car_at(c, PARK - 20 * math.sin(t), t)
         glow_blob(c, PARK, gy(PARK) - 120, 300, RED, 0.2 + 0.1 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ركنت على مطلع… فرامل اليد بس", -1.0, px=88)

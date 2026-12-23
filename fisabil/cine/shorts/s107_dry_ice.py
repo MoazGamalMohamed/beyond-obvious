@@ -126,7 +126,7 @@ def shot(c, i, u, d, t):
         k = smooth(seg(u, 0.2 * d, 0.8 * d)); s_ = lerp(90, 640, k)
         bx = skia.Path(); bx.addRoundRect(skia.Rect.MakeLTRB(CX - s_ / 2, FL - s_, CX + s_ / 2, FL), 20, 20); stroke(c, bx, YEL, 5, 1.0, glow=0.8, dash=(20, 14))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("تلج ناشف في إزازة… وقفلتها", -1.0, px=86)

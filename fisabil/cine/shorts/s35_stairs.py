@@ -148,7 +148,7 @@ def shot(c, i, u, d, t):
                 for m in range(3): stroke(c, line((x - 140 - 40 * m * sl, 1230), (x - 100 - 40 * m * sl, 1230)), CYAN, 4, 0.6 * sl)
                 xmark(c, x, 1000, 55, seg(u, 0.2 * d, 0.4 * d), 1.0, w=12)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("شايل ابنك ونازل السلم بسرعة", -1.0, px=84)

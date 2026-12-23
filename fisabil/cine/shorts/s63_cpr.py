@@ -200,7 +200,7 @@ def shot(c, i, u, d, t):
         for j in range(3):
             stroke(c, circle(cx + 250, FL - 80, 120 + 60 * ((t * 1.5 + j / 3) % 1)), GREEN, 4, 0.5 * k, glow=0.4)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("حد وقع قدامك… ومش بيرد", -1.0, px=94)

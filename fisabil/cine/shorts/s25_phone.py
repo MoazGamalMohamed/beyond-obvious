@@ -135,7 +135,7 @@ def shot(c, i, u, d, t):
         phone_(c, CX, 1150, 1.5, t, swell=k, charging=False)
         xmark(c, CX, 1150, 200, seg(u, 0.6 * d, 0.8 * d), 1.0, w=18)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بيشحن تحت المخدة", -1.0, px=104)

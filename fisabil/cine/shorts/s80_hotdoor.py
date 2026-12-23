@@ -174,7 +174,7 @@ def shot(c, i, u, d, t):
                feet=((x - 30, FL), (x + 40, FL)), hands=(None, (DX1 - 40 - 60 * k, HANDLE[1] + 40)))
         check(c, 240, FL - 720, 40, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("حريق في الشقة… والباب مقفول", -1.0, color=RED, px=84)

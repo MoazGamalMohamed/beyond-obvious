@@ -141,7 +141,7 @@ def shot(c, i, u, d, t):
                 ph = (t * 0.5 + j / 3) % 1.0
                 c.drawCircle(CANDLE[0] + 20 * math.sin(ph * 7), CANDLE[1] - 120 - 200 * ph, 10 + 20 * ph, skia.Paint(AntiAlias=True, Color=col((150, 150, 160), 0.4 * (1 - ph))))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("شمعة جنب شباك مفتوح", -1.0, px=100)

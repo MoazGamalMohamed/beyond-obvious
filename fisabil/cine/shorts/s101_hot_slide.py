@@ -106,7 +106,7 @@ def shot(c, i, u, d, t):
         cam(c, lerp(1.0, 1.2, smooth(seg(u, 0.0, d))), CX, 1150, t=t); slide(c, t, hot=1.0); sun(c, 600, 720, 85, 1.0, t)
         glow_blob(c, CX, 1180, 420, ORANGE, 0.2 + 0.1 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("زحليقة حديد في عز الضهر", -1.0, px=90)

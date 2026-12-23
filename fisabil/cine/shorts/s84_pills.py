@@ -166,7 +166,7 @@ def shot(c, i, u, d, t):
         fill(c, box, (40, 60, 90), k2); stroke(c, box, CYAN, 5, k2, glow=0.5)
         check(c, 560, FL - 620, 40, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("شريط برشام ملون على الترابيزة", -1.0, color=YEL, px=82)

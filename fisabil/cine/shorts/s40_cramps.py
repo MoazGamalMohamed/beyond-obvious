@@ -190,7 +190,7 @@ def shot(c, i, u, d, t):
             stroke(c, arc, RED, 5, 1 - q, glow=0.8)
         hospital(c, 820, seg(u, 0.4 * d, 0.6 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("عضلة رجلك اتقفلت في الحر", -1.0, px=88)

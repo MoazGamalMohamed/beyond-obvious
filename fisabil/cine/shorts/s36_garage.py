@@ -136,7 +136,7 @@ def shot(c, i, u, d, t):
         ph = point(hip(x - 160), PS, -1, -20, -6, -196)
         p = skia.Path(); p.addRoundRect(skia.Rect.MakeLTRB(ph[0] - 16, ph[1] - 30, ph[0] + 16, ph[1] + 30), 8, 8); fill(c, p, WHITE, seg(u, 0.85 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("شغلت العربية… والباب مقفول", -1.0, px=86)

@@ -178,7 +178,7 @@ def shot(c, i, u, d, t):
             kid(c, (290 + 140 * j, FL - 190 - 44 * KS * 0.9), KS * 0.9, t, f=1, gaze=0.2)
         xmark(c, 360, FL - 560, 50, k)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("راكبين فوق حمولة عربية مكشوفة", -1.0, px=82)

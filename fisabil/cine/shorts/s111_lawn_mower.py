@@ -146,7 +146,7 @@ def shot(c, i, u, d, t):
         stone(c, CX, 1150, r=30, color=(190, 190, 200)); speed_lines(c, 1100, 1200, t, a=0.8, n=6)
         glow_blob(c, CX, 1150, 120, RED, 0.3 + 0.1 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بتقص النجيلة، وابنك جنبك", -1.0, px=92)

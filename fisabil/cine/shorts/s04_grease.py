@@ -134,7 +134,7 @@ def shot(c, i, u, d, t):
         phone(c, 640, 820, 0.5 * seg(u, 0.55 * d, 0.7 * d) + 0.01, t, ringing=seg(u, 0.6 * d, 0.8 * d))
         text(c, "١٨٠", 640, 640, 90, RED, seg(u, 0.65 * d, 0.8 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الزيت ولع… والنار لحد السقف", 0.0, color=ORANGE, px=86)

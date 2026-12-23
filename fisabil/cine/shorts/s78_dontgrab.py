@@ -195,7 +195,7 @@ def shot(c, i, u, d, t):
         fill(c, circle(hx, FL - 330, 24), WHITE, 1.0)
         xmark(c, 600, FL - 520, 50, seg(u, 0.55 * d, 0.75 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("حد ماسك سلك مكشوف… وجسمه بيترعش", -1.0, color=RED, px=78)

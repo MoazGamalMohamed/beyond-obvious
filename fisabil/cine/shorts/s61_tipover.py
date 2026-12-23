@@ -143,7 +143,7 @@ def shot(c, i, u, d, t):
         man(c, 1020, t, facing=-1, gaze=-0.3, hands=(None, point(hip(1020), PS, -1, 0, 50, -170)))
         xmark(c, D1 + 120, FL - DH + 300, 45, seg(u, 0.4 * d, 0.6 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ابنك طلع على الدرج يجيب لعبة", -1.0, px=86)

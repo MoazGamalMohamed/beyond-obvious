@@ -137,7 +137,7 @@ def shot(c, i, u, d, t):
         man(c, 830, t, facing=-1, lean=lerp(10, 2, k), hands=((720, by - 20), (714, by + 10)))
         check(c, 540, FL - 700, 44, seg(u, 0.7 * d, 0.88 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("وطيت ضهرك… وشلت كرتونة تقيلة", -1.0, px=82)

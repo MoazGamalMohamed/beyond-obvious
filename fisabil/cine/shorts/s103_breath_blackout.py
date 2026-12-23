@@ -110,7 +110,7 @@ def shot(c, i, u, d, t):
         bell(c, 880, 1420, t, 1.0, 0.0)
         xmark(c, 880, 1420, 80, seg(u, 0.3 * d, 0.5 * d), 1.0, w=14)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("نفس عميق كذا مرة ورا بعض", -1.0, px=88)

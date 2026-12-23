@@ -153,7 +153,7 @@ def shot(c, i, u, d, t):
         fill(c, gb, BAGC, 0.15); stroke(c, gb, BAGC, 5, 1.0, glow=1.0)
         check(c, 830, 1100, 45, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("كيس بلاستيك جنب البيبي", -1.0, px=96)

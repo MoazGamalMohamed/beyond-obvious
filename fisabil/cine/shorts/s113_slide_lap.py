@@ -123,7 +123,7 @@ def shot(c, i, u, d, t):
         cam(c, z, *at(0.35, 60, 80), t=t); slide(c, t)
         pair(c, t, 0.35, stuck=0.45, red=0.5 + 0.3 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("نزلت الزحليقة وابنك على رجلك", -1.0, px=84)

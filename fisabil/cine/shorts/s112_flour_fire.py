@@ -138,7 +138,7 @@ def shot(c, i, u, d, t):
         sack(c, CX, 1300, 0, 1.0, 2.0)
         glow_blob(c, CX, 1150, 380, ORANGE, 0.25 + 0.15 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("نفضت كيس دقيق جنب البوتاجاز", -1.0, px=86)

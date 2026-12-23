@@ -144,7 +144,7 @@ def shot(c, i, u, d, t):
         little(c, 720, MY - 620, t, rot=120, fear=1.0)
         glow_blob(c, 720, MY - 700, 220, RED, 0.35 * seg(u, 0.3 * d, 0.6 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("اتنين بينطوا… واحد كبير وواحد صغير", -1.0, px=74)

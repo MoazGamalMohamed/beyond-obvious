@@ -176,7 +176,7 @@ def shot(c, i, u, d, t):
         glow_blob(c, DX, PB - 10, 200, RED, 0.35 + 0.15 * math.sin(t * 4))
         inflow(c, t, 0.8, RED)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ابنك بيلعب في قاع البيسين", -1.0, px=90)

@@ -158,7 +158,7 @@ def shot(c, i, u, d, t):
         man(c, mx, t, facing=1, lean=12, walk=1.0, gaze=0.4, hands=(None, (mx + 140, FL - 300)))
         xmark(c, 240, FL - 700, 50, seg(u, 0.4 * d, 0.6 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الميكروباص هدى… ونطيت قبل ما يقف", -1.0, color=RED, px=74)

@@ -139,7 +139,7 @@ def shot(c, i, u, d, t):
         section(c, t, crush=1.0, hollow=1.0)
         glow_blob(c, HC[0], HC[1], 300, YEL, 0.15 + 0.08 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الخوذة خبطت في الأرض… وشكلها سليم", -1.0, px=78)

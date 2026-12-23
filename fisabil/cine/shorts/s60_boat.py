@@ -155,7 +155,7 @@ def shot(c, i, u, d, t):
         man(c, 60, t, y=WL - 60, s=PS2, facing=1)
         xmark(c, 700, 1080, 55, seg(u, 0.5 * d, 0.7 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("مركب صغير… وناس كتير", -1.0, px=100)

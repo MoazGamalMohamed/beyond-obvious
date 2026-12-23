@@ -191,7 +191,7 @@ def shot(c, i, u, d, t):
                hands=(point(hp, 1.6, 1, 0, 60, -80), point(hp, 1.6, 1, 0, 70, -70)))
         socket(c, WALL - 30, 1180, 0.8, hot=0.5 * k)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("مشترك في مشترك", -1.0, px=110)

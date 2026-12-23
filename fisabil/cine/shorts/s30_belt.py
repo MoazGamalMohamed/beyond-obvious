@@ -171,7 +171,7 @@ def shot(c, i, u, d, t):
         if k < 0.3: xmark(c, 820, 660, 50, seg(u, 0.0, 0.1 * d), 1.0, w=10)
         else: check(c, 760, FL - 200, 60, seg(u, 0.6 * d, 0.8 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الميكروباص ماشي ستين", -1.0, px=96)

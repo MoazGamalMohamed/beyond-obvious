@@ -143,7 +143,7 @@ def shot(c, i, u, d, t):
             stroke(c, circle(p[0], p[1], 40), GREEN, 6, g, glow=1.2)
             tx(c, ar_num(j + 1), p[0] - 110, p[1], 60, GREEN, g, 1, maxw=100)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طالع تغير لمبة", -1.0, px=104)

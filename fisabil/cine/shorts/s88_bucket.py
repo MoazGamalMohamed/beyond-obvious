@@ -173,7 +173,7 @@ def shot(c, i, u, d, t):
             stroke(c, ar, WHITE, 4, 0.8 * (1 - k), glow=0.3)
         xmark(c, sx + 100, sy, 40, seg(u, 0.5 * d, 0.7 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("جردل مية… وطفل لسه بيحبي", -1.0, color=YEL, px=86)

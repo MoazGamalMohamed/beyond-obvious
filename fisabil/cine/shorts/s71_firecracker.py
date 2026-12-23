@@ -161,7 +161,7 @@ def shot(c, i, u, d, t):
             c.drawCircle(sx, FL - 30 - 260 * ph, 6, skia.Paint(AntiAlias=True, Color=col(YEL, 1 - ph)))
         check(c, 410, FL - 640, 44, seg(u, 0.6 * d, 0.8 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ولعت الصاروخ… وفضل في إيدك", -1.0, px=86)

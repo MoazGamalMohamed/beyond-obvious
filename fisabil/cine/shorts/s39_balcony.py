@@ -250,7 +250,7 @@ def shot(c, i, u, d, t):
         stroke(c, line(eye, (g["head"][0] - 30, g["head"][1])), GREEN, 4, 0.9 * seg(u, 0.1 * d, 0.3 * d), glow=0.8, dash=(16, 10))
         glow_blob(c, g["head"][0], g["head"][1], 120, GREEN, 0.3 * seg(u, 0.3 * d, 0.5 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ابنك طلع على كرسي جنب سور البلكونة", -1.0, px=74)

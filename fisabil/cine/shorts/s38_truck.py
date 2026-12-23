@@ -170,7 +170,7 @@ def shot(c, i, u, d, t):
         sweep.close(); fill(c, sweep, ORANGE, 0.25 * k); stroke(c, sweep, ORANGE, 5, k, glow=0.8)
         truck_top(c, (math.pi / 2) * k, t)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("واقف جنب عربية نقل", -1.0, px=100)

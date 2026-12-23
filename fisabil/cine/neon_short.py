@@ -9,7 +9,7 @@ shot(c, i, u, d, t) and calls run(...).
 Rules (NEON_METHOD.md section 12-13): every shot ACTS OUT its line; captions on top (y ~330) never over a face;
 no vowel marks on screen; end on the subscribe card.
 """
-import math, os, sys
+import json, math, os, sys
 os.environ["NEON_VERTICAL"] = "1"                      # must be set before neon_film is imported
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
@@ -29,13 +29,56 @@ FL = 1500                                               # floor line of most set
 PS = 1.9                                                # an adult on that floor (~570 px tall)
 BG = (10, 10, 14)
 
+# Marks (X / check) always land on screen, under the caption and clear of the step number (Dec 23 audit:
+# several shorts had a mark off the edge, over the caption, or under the step number).
+_xmark0, _check0 = xmark, check
+SAFE_TOP = 430                                          # below the caption block
+
+def _safe(c, x, y, r):
+    m = c.getTotalMatrix(); p = m.mapXY(x, y); sc = math.hypot(m.getScaleX(), m.getSkewY()) or 1.0
+    R = r * sc + 12; X, Y = p.x(), p.y()
+    X = min(max(X, R + 20), W - R - 20); Y = min(max(Y, SAFE_TOP + R), H - R - 20)
+    sec = sorted(K.SECTION); i = _SHOT[0]
+    if len(sec) > 1 and sec[1] <= i < len(K.T) - 1:                  # the safe-move shots carry a step number
+        sx, sy = step_xy(i); bx = (sx - 105, sy - 105, sx + 105, sy + 105)
+        if X + R > bx[0] and X - R < bx[2] and Y - R < bx[3] and Y + R > bx[1]:
+            Y = bx[3] + R
+    if abs(X - p.x()) < 0.5 and abs(Y - p.y()) < 0.5: return x, y
+    inv = skia.Matrix()
+    if not m.invert(inv): return x, y
+    q = inv.mapXY(X, Y); return q.x(), q.y()
+
+def xmark(c, x, y, r, k, a=1.0, w=16):
+    if k <= 0: return
+    x, y = _safe(c, x, y, r); _xmark0(c, x, y, r, k, a, w)
+
+def check(c, x, y, r, k, a=1.0, w=12):
+    if k <= 0: return
+    x, y = _safe(c, x, y, r); _check0(c, x, y, r, k, a, w)
+
 
 def caption(c, u, d, s, t0=0.0, t1=None, color=WHITE, px=92, y=CAPY):
     cap(c, s, u, t0, (d - 0.22) if t1 is None else t1, color, px, y)
 
+# Where the step number sits, per short and shot. Default = top right under the caption; step_place.py moves it to
+# a clear corner when the drawing passes under the default spot (Dec 23 audit: the number sat over waves/props).
+STEP_XY = (W - 110, CAPY + 170)
+STEP_CANDS = [(W - 110, CAPY + 170), (110, CAPY + 170), (W - 110, CAPY + 400), (110, CAPY + 400),
+              (W - 110, CAPY + 640), (110, CAPY + 640)]
+_STEP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shorts", "step_pos.json")
+STEP_AT = json.load(open(_STEP_FILE)) if os.path.exists(_STEP_FILE) else {}
+_SHOT = [0]
+
+def step_xy(i=None):
+    i = _SHOT[0] if i is None else i
+    return tuple(STEP_AT.get(str(K.PRE), {}).get(str(i), STEP_XY))
+
 def step(c, u, n):
-    """Big step number under the caption (1, 2, 3 of the safe moves)."""
-    tx(c, ar_num(n), W - 110, CAPY + 170, 190, YEL, seg(u, 0, 0.12), seg(u, 0, 0.3), maxw=220)
+    """Big step number under the caption (1, 2, 3 of the safe moves), in the clear corner chosen for this shot."""
+    x, y = step_xy(); a = seg(u, 0, 0.12)
+    sh = skia.GradientShader.MakeRadial((x, y), 170, [col(BG, 0.7 * a), col(BG, 0.55 * a), col(BG, 0)], [0.0, 0.45, 1.0])
+    c.drawCircle(x, y, 170, skia.Paint(AntiAlias=True, Shader=sh))          # soft shade so no line runs through it
+    tx(c, ar_num(n), x, y, 190, YEL, a, seg(u, 0, 0.3), maxw=220)
 
 def feetw(x, t, k, y=FL, s=PS):
     if k <= 0: return (None, None)
@@ -127,6 +170,7 @@ def polish(shotfn):
         dx = 7 * math.sin(t * 0.71 + 1.7 * i); dy = 6 * math.sin(t * 0.53 + 2.3 * i)                 # handheld drift
         rot = 0.35 * math.sin(t * 0.41 + i)
         c.save(); c.translate(CX + dx, H / 2 + dy); c.rotate(rot); c.scale(z, z); c.translate(-CX, -H / 2)
+        _SHOT[0] = i
         shotfn(c, i, u, d, t); c.restore()
         # lens vignette: depth on every shot
         c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((CX, H * 0.52), 1250, [col(BG, 0), col(BG, 0), col((0, 0, 0), 0.45)], [0.0, 0.55, 1.0])))

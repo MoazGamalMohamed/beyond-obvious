@@ -150,7 +150,7 @@ def shot(c, i, u, d, t):
         can(c, 790, lerp(FL - 600, FL - 150, f2), 0.8, ang=200 * f2)
         xmark(c, 790, FL - 700, 90, seg(u, 0.65 * d, 0.85 * d), 1.0, w=14)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بخاخة جنب البوتاجاز", -1.0, px=100)

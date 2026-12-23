@@ -49,13 +49,13 @@ def beach_side(c, t, shore=420.0, a=1.0, tower=True, umb=True):
         fl = skia.Path(); fl.moveTo(x, SEA - 470); fl.lineTo(x + 70, SEA - 450 + 6 * math.sin(t * 6)); fl.lineTo(x, SEA - 430); fl.close()
         fill(c, fl, RED, 0.8 * a); stroke(c, fl, RED, 4, a)
 
-def swimmer_side(c, x, t, a=1.0, look=-0.9, fear=0.0, stroke_=0.0, arm_up=False, s=0.95, rise=70):
+def swimmer_side(c, x, t, a=1.0, look=-0.9, fear=0.0, stroke_=0.0, arm_up=False, s=0.95, rise=70, arm_out=34, arm_hi=118):
     """Upright in the water (posable rig); the head centre sits `rise` (x scale) above the surface.
     stroke_ > 0 = arms windmilling towards where he looks; arm_up = waving for help."""
     f = -1 if look < 0 else 1
     hip = (x, SEA - rise * s + 193 * s + 6 * math.sin(t * 2.6))
     sh = point(hip, s, f, 0, 6, -92); hands = (None, None)
-    if arm_up: hands = (None, (sh[0] + (34 + 18 * math.sin(t * 9)) * s * f, sh[1] - 118 * s))
+    if arm_up: hands = (None, (sh[0] + (arm_out + 18 * math.sin(t * 9)) * s * f, sh[1] - arm_hi * s))
     elif stroke_ > 0:
         ph = t * 9 * stroke_; R_ = 84 * s
         hands = tuple((sh[0] + f * R_ * math.cos(ph + k * math.pi), sh[1] - R_ * math.sin(ph + k * math.pi)) for k in (1, 0))

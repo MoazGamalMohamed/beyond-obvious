@@ -150,7 +150,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((930, FL - 740), (930, FL - 640)), GREEN, 14, k, glow=0.6); stroke(c, line((880, FL - 690), (980, FL - 690)), GREEN, 14, k, glow=0.6)
         check(c, 560, FL - 760, 40, seg(u, 0.7 * d, 0.9 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("جاز في إزازة حاجة ساقعة… جنب الباب", -1.0, color=YEL, px=72)

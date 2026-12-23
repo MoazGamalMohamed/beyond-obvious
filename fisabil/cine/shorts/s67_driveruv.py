@@ -171,7 +171,7 @@ def shot(c, i, u, d, t):
         for (dx, dy) in ((0, 0),):
             stroke(c, line((860, 1640), (860, 1800)), GREEN, 26, cr, glow=1.0); stroke(c, line((780, 1720), (940, 1720)), GREEN, 26, cr, glow=1.0)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("سنين بتسوق… ودراعك الشمال جنب الشباك", -1.0, px=74)

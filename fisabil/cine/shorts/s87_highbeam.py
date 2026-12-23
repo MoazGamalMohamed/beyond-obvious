@@ -155,7 +155,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((wx, 660), (wx - 60, 1290)), CYAN, 10, (k > 0.01) * (1 - seg(u, 0.75 * d, 0.85 * d)), glow=0.6)
         check(c, 880, 560, 40, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("سايق بالليل… واللي جاي منور العالي", -1.0, color=YEL, px=74)

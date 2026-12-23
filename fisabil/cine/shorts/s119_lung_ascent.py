@@ -117,7 +117,7 @@ def shot(c, i, u, d, t):
         cam(c, z, CX, 1150, t=t); dark(c)
         lungs(c, CX, 1250, 0.85 * math.sqrt(2), t, he=0.0, sore=0.6 + 0.3 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طلعت بسرعة وانت كاتم نفسك", -1.0, px=88)

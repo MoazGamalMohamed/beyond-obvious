@@ -102,14 +102,14 @@ def shot(c, i, u, d, t):
         check(c, CX + 340, 940, 40, seg(u, 0.85 * d, 0.97 * d))
     elif i == 9:                                 # if you can't: float, raise your hand and shout
         cam(c, 1.2, 540, 1150, t=t); side(c, t)
-        c.save(); c.translate(0, SY - R.SEA); swimmer_side(c, 540, t, look=1, arm_up=True, s=1.1); c.restore()
+        c.save(); c.translate(0, SY - R.SEA); swimmer_side(c, 540, t, look=1, arm_up=True, s=1.1, arm_out=72, arm_hi=96); c.restore()   # hand beside the head, not over the face
         sea(c, t)
         for j in range(3):
             ph = (t * 1.2 + j / 3) % 1.0
             arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(600 - 80 * ph - 40, 830 - 80 * ph, 600 + 80 * ph + 120, 830 + 80 * ph + 80), -60, 120)
             stroke(c, arc, YEL, 5, 1 - ph, glow=0.8)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("البحر هادي… والمية لحد وسطك", 0.0, px=84)

@@ -150,7 +150,7 @@ def shot(c, i, u, d, t):
         sit_kid(c, 120, t, f=1)
         check(c, 220, FL - 700, 44, seg(u, 0.85 * d, 0.97 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بترجع بالعربية في الجراج", -1.0, px=92)

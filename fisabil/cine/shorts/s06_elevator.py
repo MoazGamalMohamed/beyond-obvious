@@ -124,7 +124,7 @@ def shot(c, i, u, d, t):
         man(c, 900, t, y=1500, s=1.3, facing=1, hands=((990, 1170), (995, 1160)))
         check(c, 1000, 1060, 34, seg(u, 0.6 * d, 0.75 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     veil(c)
     c.restore()
 

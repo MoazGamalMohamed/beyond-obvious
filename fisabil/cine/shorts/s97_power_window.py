@@ -147,7 +147,7 @@ def shot(c, i, u, d, t):
         arrow(c, 760, 820, 760, 820 - 200 * k, RED, 20, k, head=50)
         glow_blob(c, 460, 1450, 60, RED, 0.6)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طلع راسه من شباك العربية", -1.0, px=90)

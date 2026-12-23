@@ -122,7 +122,7 @@ def shot(c, i, u, d, t):
         driver(c, t); wheel_(c)
         glow_blob(c, rc[0], rc[1], 140, YEL, 0.3 + 0.1 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("واقف في إشارة، وعربية خبطتك من ورا", -1.0, px=80)

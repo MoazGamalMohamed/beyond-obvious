@@ -106,7 +106,7 @@ def shot(c, i, u, d, t):
         ring(c, 330, 1000, 150, k, ar_num(20), RED)
         hospital(c, 560, seg(u, 0.5 * d, 0.7 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("مناخيرك بتنزف… فرجعت راسك لورا", -1.0, px=80)

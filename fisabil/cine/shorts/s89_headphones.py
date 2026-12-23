@@ -169,7 +169,7 @@ def shot(c, i, u, d, t):
         glow_blob(c, hx, hy, 220, RED, 0.25 * k * (1 - k2))
         check(c, hx + 220, hy - 160, 40, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("السماعات في ودانك… والصوت على الآخر", -1.0, color=RED, px=70)

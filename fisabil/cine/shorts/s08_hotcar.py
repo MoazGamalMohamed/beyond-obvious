@@ -132,7 +132,7 @@ def shot(c, i, u, d, t):
         kid(c, (930, FL - 44 * KS), KS, t, f=-1, gaze=0.6)
         check(c, CXX + 40 * K, FL - 520 * K, 40, seg(u, 0.55 * d, 0.75 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("سبت ابنك في العربية خمس دقايق", -1.0, px=82)

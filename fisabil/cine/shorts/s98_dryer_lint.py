@@ -114,7 +114,7 @@ def shot(c, i, u, d, t):
             for x in (560, 700, 840): flame(c, x, FL - 120, 360 * k, t + x, 0.9)
             glow_blob(c, 700, FL - 300, 450, ORANGE, 0.3 * k)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("النشافة شغالة… والبيت كله نايم", -1.0, px=80)

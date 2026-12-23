@@ -155,7 +155,7 @@ def shot(c, i, u, d, t):
         stand(c, SILL[0] + 70, sill_y(ang) + 14)
         check(c, 560, 860, 50, seg(u, 0.7 * d, 0.9 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("رفعت العربية بالكوريك… ودخلت تحتها", -1.0, px=78)

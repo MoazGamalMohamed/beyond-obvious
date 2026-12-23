@@ -154,7 +154,7 @@ def shot(c, i, u, d, t):
         man(c, lerp(150, 380, k), t, y=RF, s=1.2, facing=1, walk=1.6, gaze=0.3)
         xmark(c, 600, 820, 60, seg(u, 0.5 * d, 0.7 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طلعت على السطح تجيب كورة", -1.0, px=88)

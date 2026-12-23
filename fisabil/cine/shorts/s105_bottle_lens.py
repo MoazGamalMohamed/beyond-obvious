@@ -112,7 +112,7 @@ def shot(c, i, u, d, t):
         vcar(c, CX, FL, 1.0, t, occupant=False, a=k)
         for x in (CX - 120, CX + 60): flame(c, x, FL - 220, 260 * k, t + x, k)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("إزازة مية على كرسي العربية", -1.0, px=86)

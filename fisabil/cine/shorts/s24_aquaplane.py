@@ -131,7 +131,7 @@ def shot(c, i, u, d, t):
         car_up(c, 690, 1250, 0, t, s=1.3)
         J7.gauge(c, 230, 1600, 140, 60)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الدريكسيون بقى خفيف", -1.0, px=100)

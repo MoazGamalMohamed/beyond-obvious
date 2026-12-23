@@ -149,7 +149,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((536, py + 6), (566, py + 10)), WHITE, 6)
         check(c, 860, RT - 200, 40, seg(u, 0.85 * d, 0.97 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بتعدي الشارع… وعينك على الموبايل", -1.0, px=78)

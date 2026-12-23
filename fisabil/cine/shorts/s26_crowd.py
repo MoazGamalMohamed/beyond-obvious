@@ -181,7 +181,7 @@ def shot(c, i, u, d, t):
             sp = skia.Path(); sp.addOval(skia.Rect.MakeLTRB(hp[0] - 120, FL - 260, hd[0] + 140, FL + 20))
             stroke(c, sp, GREEN, 5, 0.8 * seg(u, 0.55 * d, 0.75 * d), glow=1.0, dash=(22, 14), phase=-t * 60)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الناس بتزق من ورا", -1.0, px=100)

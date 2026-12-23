@@ -125,7 +125,7 @@ def shot(c, i, u, d, t):
         treadmill(c, t, belt_c=RED)
         glow_blob(c, RX, BY + RR, 160, RED, 0.3 + 0.1 * math.sin(t * 4))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ابنك حط إيده على السير", -1.0, px=94)

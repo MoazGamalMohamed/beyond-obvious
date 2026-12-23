@@ -138,7 +138,7 @@ def shot(c, i, u, d, t):
         strip(c, 560, 1378, w=220, n=3, a=1.0 - 0.6 * k)
         xmark(c, 560, 1260, 46, seg(u, 0.35 * d, 0.55 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("المشترك على الأرض… وجنبه مية مدلوقة", -1.0, px=74)

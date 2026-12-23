@@ -191,7 +191,7 @@ def shot(c, i, u, d, t):
         tiny(c, x, t, f=-1, walk=1.4, s=1.3, lean=8)
         arrow(c, x - 90, LAND - 360, x - 280, LAND - 360, GREEN, 10, seg(u, 0.3 * d, 0.5 * d), head=30)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("البحر انسحب فجأة لورا", -1.0, px=96)

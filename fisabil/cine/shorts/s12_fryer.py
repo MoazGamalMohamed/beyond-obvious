@@ -215,7 +215,7 @@ def shot(c, i, u, d, t):
         if u > w2:
             glass(c, 900, 1000, 0.8, t); xmark(c, 900, 940, 90, seg(u, w2, w2 + 0.3), 1.0, w=12)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("فراخ متلجة… في زيت مغلي", -1.0, px=88)

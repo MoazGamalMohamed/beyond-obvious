@@ -188,7 +188,7 @@ def shot(c, i, u, d, t):
         stroke(c, p, (170, 180, 200), 5, 1.0, glow=1.2); stroke(c, p, WHITE, 2, 1.0, glow=0.5, dash=(26, 16), phase=t * 60)
         xmark(c, 760, 1500, 60, seg(u, 0.4 * d, 0.6 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الخيط قرب من سلك الكهربا", -1.0, px=88)

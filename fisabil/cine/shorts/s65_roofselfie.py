@@ -142,7 +142,7 @@ def shot(c, i, u, d, t):
         kid(c, khp, KS, t, f=-1, hands=(hand, None), feet=(None, None))
         check(c, mx - 40, FL - 680, 44, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("واقف على حرف السطح… بتتصور سيلفي", -1.0, px=76)

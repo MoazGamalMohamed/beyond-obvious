@@ -148,7 +148,7 @@ def shot(c, i, u, d, t):
         cloud(c, lerp(560, 1400, smooth(k)), 760, t, 1.0, s=1.2)
         ring(c, CX, 1250, 160, k, ar_num(30), GREEN)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("بتبرق بره… وانت داخل تاخد دش", -1.0, px=80)

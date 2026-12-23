@@ -127,7 +127,7 @@ def shot(c, i, u, d, t):
         sight(c, LANE + 30, 1180, 960, 1520, False, a=seg(u, 0.2 * d, 0.4 * d))
         check(c, 960, 1760, 45, seg(u, 0.6 * d, 0.8 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i in (0, 1, 2, 4, 6, 7, 9):               # keep the caption band clean over the street

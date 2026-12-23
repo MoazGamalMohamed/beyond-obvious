@@ -147,7 +147,7 @@ def shot(c, i, u, d, t):
         stroke(c, cone, WHITE, 6, 1.0)
         xmark(c, sp[0] + 90, sp[1], 36, seg(u, 0.2 * d, 0.4 * d), 1.0, w=9)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("على بعد مترين منك", -1.0, px=100)

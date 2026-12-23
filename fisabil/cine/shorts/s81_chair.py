@@ -147,7 +147,7 @@ def shot(c, i, u, d, t):
         man(c, 420, t, facing=1, gaze=0.7, hands=((bx - 60, by + 30), (bx - 60, by + 50)))
         check(c, 300, FL - 960, 40, seg(u, 0.8 * d, 0.95 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طلعت على كرسي المكتب… عشان توصل للرف", -1.0, px=70)

@@ -148,7 +148,7 @@ def shot(c, i, u, d, t):
         haze(c, 0.8 * (1 - smooth(k)), t)
         ring(c, 600, 700, 160, k, None, CYAN)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("والتراب قفل الدنيا", -1.0, px=104)

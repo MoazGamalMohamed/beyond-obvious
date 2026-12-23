@@ -103,7 +103,7 @@ def shot(c, i, u, d, t):
         for x, y, colr in ((300 + 180, 1300 - 120, GREEN), (760 + 180, 1300 - 150, RED)):
             rr = 120 * eout(k); p = skia.Path(); p.addOval(skia.Rect.MakeLTRB(x - rr, y - rr, x + rr * 0.6, y + rr)); fill(c, p, (230, 230, 240), 0.8); stroke(c, p, colr, 6, 1.0, glow=0.9)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("ابنك الصغير قاعد قدام جنبك", -1.0, px=88)

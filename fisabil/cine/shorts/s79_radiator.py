@@ -20,7 +20,7 @@ PRE = "FS-P079"; SECTION = {3, 6, 10}
 HOT = (255, 120, 60)
 CAP = (690, 1130)                                           # radiator cap (top of the filler neck)
 RAD = (260, 1180, 760, 1470)                                # radiator core box
-MX = 900                                                    # the driver beside the engine bay
+MX = 860                                                    # the driver beside the engine bay
 _R = np.random.default_rng(79).random((80, 4))
 
 
@@ -122,15 +122,16 @@ def shot(c, i, u, d, t):
         cam(c, 1.0, 560, 1180, t=t)
         dark(c); bay(c, t, cap_off=k * 0.15)
         wisp(c, CAP[0], CAP[1] - 20, t, a=0.5, h=200)
-        man(c, MX, t, facing=-1, lean=14, gaze=0.7, hands=(None, (CAP[0] + 40 + 10 * math.sin(t * 8) * k, CAP[1] - 10)))
+        man(c, MX, t, facing=-1, lean=14, gaze=0.7, hands=((CAP[0] + 40 + 10 * math.sin(t * 8) * k, CAP[1] - 10), None))   # far hand: the arm passes behind the head
     elif i == 2:                                 # and the boiling water shot out at your face
         k = smooth(seg(u, 0.0, 0.25 * d))
         cam(c, 1.0, 560, 1180, t=t, shake=0.8 * k)
         dark(c); bay(c, t, cap_off=1.0)
         geyser(c, t, k, lean=0.35)
         rec = smooth(seg(u, 0.1 * d, 0.5 * d))
-        man(c, MX + 80 * rec, t, facing=-1, lean=lerp(14, -18, rec), gaze=0.7, fear=1.0, red=k,
-            hands=(point(hip(MX + 80 * rec), PS, -1, lerp(14, -18, rec), 40, -170), point(hip(MX + 80 * rec), PS, -1, lerp(14, -18, rec), 46, -160)))
+        mx = MX - 70 + 30 * rec                         # recoils, but stays whole inside the frame
+        man(c, mx, t, facing=-1, lean=lerp(14, -18, rec), gaze=0.7, fear=1.0, red=k,
+            hands=(point(hip(mx), PS, -1, lerp(14, -18, rec), 40, -170), point(hip(mx), PS, -1, lerp(14, -18, rec), 46, -160)))
         glow_blob(c, 540, 960, 900, RED, 0.12 * k)
     elif i == 3:                                 # under pressure the water gets hotter than normal boiling, and doesn't boil
         k = smooth(seg(u, 0.1 * d, 0.7 * d))
@@ -164,7 +165,7 @@ def shot(c, i, u, d, t):
         k = smooth(seg(u, 0.05 * d, 0.5 * d))
         cam(c, 1.2, 600, 1160, t=t); dark(c); bay(c, t)
         wisp(c, CAP[0], CAP[1] - 20, t, a=0.7, h=220)
-        man(c, MX, t, facing=-1, lean=14 * k, gaze=0.7, hands=(None, mix((MX - 60, FL - 250), (CAP[0] + 60, CAP[1] - 30), k)))
+        man(c, MX, t, facing=-1, lean=14 * k, gaze=0.7, hands=(mix((MX - 60, FL - 250), (CAP[0] + 60, CAP[1] - 30), k), None))
         xmark(c, CAP[0] - 140, CAP[1] - 160, 50, seg(u, 0.5 * d, 0.7 * d))
     elif i == 8:                                 # three: when it's cool, open slowly with a cloth, face turned away
         k = smooth(seg(u, 0.2 * d, 0.8 * d))
@@ -178,13 +179,13 @@ def shot(c, i, u, d, t):
         k = smooth(seg(u, 0.15 * d, 0.45 * d))
         cam(c, 1.1, 600, 1150, t=t); dark(c); bay(c, t, hot=0.0, cap_off=1.0)
         tilt = -55 * k
-        hand = (CAP[0] + 120, CAP[1] - 260)
-        man(c, MX + 60, t, facing=-1, lean=8, gaze=0.7, hands=(None, hand))
-        sp, md, lo = held_bottle(c, hand[0], hand[1], 0.8, CYAN, "", tilt=tilt)
+        hand = (CAP[0] + 120, CAP[1] - 140)
+        sp, md, lo = held_bottle(c, hand[0], hand[1], 0.8, CYAN, "", tilt=tilt)       # bottle first: it sits behind his head
+        man(c, MX + 90, t, facing=-1, lean=8, gaze=0.7, hands=(hand, None))          # far hand: arm behind the head
         pour(c, sp[0], sp[1], CAP[1] + 10, t, CYAN, smooth(seg(u, 0.4 * d, 0.6 * d)) * (k > 0.95))
         check(c, CAP[0] - 200, CAP[1] - 200, 40, seg(u, 0.7 * d, 0.9 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("العربية سخنت… والمؤشر طلع لفوق", -1.0, color=RED, px=80)

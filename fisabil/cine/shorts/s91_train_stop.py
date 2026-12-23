@@ -141,7 +141,7 @@ def shot(c, i, u, d, t):
         arrow(c, CX + 300, 1188, CX + 340, 1178, YEL, 7, a_)
         xmark(c, CX + 260, 1260, 60, seg(u, 0.5 * d, 0.7 * d), 1.0, w=14)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("السواق شافك… وداس فرامل", -1.0, px=92)

@@ -153,7 +153,7 @@ def shot(c, i, u, d, t):
         check(c, 560, FL - 600, 44, 1.0 - seg(u, 0.25 * d, 0.4 * d))
         xmark(c, 560, FL - 600, 44, seg(u, 0.4 * d, 0.6 * d))
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("طلعوه من البحر… وقال أنا كويس", -1.0, px=82)

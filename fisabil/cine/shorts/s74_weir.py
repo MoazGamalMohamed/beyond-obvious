@@ -143,7 +143,7 @@ def shot(c, i, u, d, t):
         glow_blob(c, RC[0], DN, 300, RED, 0.45 * k * (0.6 + 0.4 * math.sin(t * 4)))
         flow(c, roll_pts(), t, RED, 0.5 * k, n=18, sp=0.7)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("الهدار صغير… والمية تحته هادية", -1.0, px=82)
