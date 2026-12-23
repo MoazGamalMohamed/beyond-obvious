@@ -308,7 +308,7 @@ def s_flash(S, T):
 def pane(E, x, z, w=.42, h=.52, d=.0):
     """An open window hole in a wall at (x, z): frame in cream; returns the glass (thin)."""
     for sx, sz, px, pz in ((w + .05, .035, 0, -h), (w + .05, .035, 0, h), (.035, h + .05, -w, 0), (.035, h + .05, w, 0)):
-        K.prim("cube", "wf", A.CREAM(), E, loc=(x + px, -.03 + d, z + pz), scale=(sx, .05, sz), size=2, bevel=.012)
+        K.prim("cube", "wf", A.CREAM(), E, loc=(x + px, -.03 + d, z + pz), scale=(sx, .05 if sx > sz else .046, sz), size=2, bevel=.012)
     K.prim("cube", "wf", SNOW(), E, loc=(x, -.10 + d, z - h + .05), scale=(w + .06, .06, .03), size=2, bevel=.025)
 
 

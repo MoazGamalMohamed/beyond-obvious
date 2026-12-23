@@ -1,7 +1,7 @@
 """FILM 18, scene 8: a wood of matches.
 
 Lines: 0 Z to know how it struck we build a small wood, of match sticks! | 1 B you mean... the evidence you forbade me to touch? | 2 Z that is what scientists really did; standing sticks, and a small charge that comes down on a wire | 3 B shall I light it? please! | 4 Z all right; one... two... |
-(bang; a ring runs through the matches; Burghi black in the face) | 5 B the wood is asleep! and I nearly fell asleep too! | 6 Z look at the shape; what do you see? | 7 B two wings... it is a butterfly! | 8 Z yes! and the trees in Siberia fell in the shape of a butterfly!
+(bang; a ring runs through the matches; Burghi grey with ash) | 5 B the wood is asleep! and I nearly fell asleep too! | 6 Z look at the shape; what do you see? | 7 B two wings... it is a butterfly! | 8 Z yes! and the trees in Siberia fell in the shape of a butterfly!
 """
 import math
 import random
@@ -279,8 +279,8 @@ def s_bang(S, T):
     CH.location, CH.rotation_euler = b_ - Vector((0, 0, .055)), (-math.atan2(1.4, 2.4), 0, 0)
     FB = K.prim("ico_sphere", "fb", K.pbr("fbm", (1, .7, .3), .5, emit=(1, .66, .22), es=5.), None, radius=1, subdivisions=4)
     l = K.light("POINT", b_, 0, (1, .74, .34), .1)
-    SM = W.Dots(2200, (.40, .33, .19), .22, "sm")
-    q = np.random.default_rng(3).random((2200, 4))
+    SM = W.Dots(9000, (.40, .33, .19), .22, "sm")
+    q = np.random.default_rng(3).random((9000, 4))
 
     def anim(t, lt, u):
         r = 1.35 * seg(u, .12, .50) ** .8
@@ -291,7 +291,7 @@ def s_bang(S, T):
         l.data.energy = 420 * math.exp(-((u - .12) / .05) ** 2)
         g = np.clip((u - .12) * 1.5 * (.5 + q[:, 0]), 0, 1)
         an = 6.283 * q[:, 1]
-        SM.set(np.column_stack([C0[0] + (.05 + .55 * g ** .6 * q[:, 2]) * np.cos(an), C0[1] + (.05 + .55 * g ** .6 * q[:, 2]) * np.sin(an), b_.z + .75 * g]), (.004 + .013 * q[:, 3]) * (g > 0) * (1 - g) + 1e-5)
+        SM.set(np.column_stack([C0[0] + (.05 + .55 * g ** .6 * q[:, 2]) * np.cos(an), C0[1] + (.05 + .55 * g ** .6 * q[:, 2]) * np.sin(an), b_.z + .75 * g]), (.002 + .0055 * q[:, 3]) * (g > 0) * (1 - g) + 1e-5)
         sh = .035 * math.exp(-max(0, u - .12) * 9) * (u > .12)
         cam((lerp(.75, -.15, ease(u)) + sh * math.sin(lt * 70), lerp(.0, .95, ease(u)), lerp(1.75, 3.05, ease(u)) + sh * math.sin(lt * 57)), (0, 1.68, Z0), 26, roll=lerp(.12, -.10, u))
         return {}
@@ -299,18 +299,18 @@ def s_bang(S, T):
 
 
 def s_soot(S, T):
-    """The wood is asleep! And I nearly fell asleep too! Black face, two white eyes; the bowler smokes and has a hole through which the lamp shines; he coughs one ring of smoke."""
+    """The wood is asleep! And I nearly fell asleep too! Grey with ash from hat to wheel; the bowler smokes and has a hole through which the lamp shines; he coughs one ring of smoke."""
     lab()
     MT = table_wood(420)
     MT.fall(A.butterfly(C0, .98, 9, .22, .10))
     b = A.burghi()
-    so = R.mat("soot", (.020, .017, .012), .95, bump=.6, bscale=20)
+    so = R.mat("soot", (.27, .24, .17), .95, bump=.6, bscale=20)
     for o in list(bpy.data.objects["b_head"].children_recursive) + list(bpy.data.objects["b_body"].children_recursive):
         if o.type == "MESH" and max(o.dimensions) > .34 and "bw" not in o.name:
             for sl in o.material_slots:
                 sl.material = so
-    SM = W.Dots(400, (.40, .36, .24), .25, "sm")
-    q = np.random.default_rng(3).random((400, 4))
+    SM = W.Dots(1800, (.40, .36, .24), .25, "sm")
+    q = np.random.default_rng(3).random((1800, 4))
     RG = K.prim("torus", "rg", R.mat("rgs", (.46, .42, .30), .9), None, major_radius=1, minor_radius=.16, major_segments=60)
 
     def anim(t, lt, u):
@@ -321,7 +321,7 @@ def s_soot(S, T):
         H = bpy.data.objects["b_head"].matrix_world
         p = H @ Vector((.1, 0, .62))
         f = (lt * .45 + q[:, 0]) % 1
-        SM.set(np.column_stack([p.x + .10 * (q[:, 1] - .5) * (1 + 3 * f) + .06 * np.sin(f * 8 + lt), p.y + .10 * (q[:, 2] - .5) * (1 + 3 * f), p.z + .85 * f]), (.008 + .020 * q[:, 3]) * (1 - f) + 1e-5)
+        SM.set(np.column_stack([p.x + .10 * (q[:, 1] - .5) * (1 + 3 * f) + .06 * np.sin(f * 8 + lt), p.y + .10 * (q[:, 2] - .5) * (1 + 3 * f), p.z + .85 * f]), (.004 + .009 * q[:, 3]) * (1 - f) + 1e-5)
         g = seg(u, .56, .95)
         m = H @ Vector((0, -.34, .08))
         RG.location = m + Vector((.10 * g, -.55 * g, .25 * g)) if 0 < g < 1 else (0, -50, 0)

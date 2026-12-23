@@ -294,7 +294,7 @@ def s_ask(S, T):
     z = A.ziad((.15, 1.6, 0), .0)
     fe = K.empty("we", (.95, 2.0, 1.35))
     for sx, sz, px, pz in ((.45, .045, 0, -.62), (.45, .045, 0, .62), (.045, .66, -.42, 0), (.045, .66, .42, 0), (.02, .60, 0, 0), (.42, .02, 0, .1)):
-        K.prim("cube", "wf", A.CREAM(), fe, loc=(px, 0, pz), scale=(sx, .05, sz), size=2, bevel=.012)
+        K.prim("cube", "wf", A.CREAM(), fe, loc=(px, 0, pz), scale=(sx, .05 if sx > sz else .046, sz), size=2, bevel=.012)
     K.prim("cube", "wf", R.mat("gls", (.75, .9, .7), .02, coat=1., alpha=.12), fe, scale=(.40, .006, .60), size=2)
     for x in (-.35, .35):
         K.tube("wf", [(.95 + x, 2.0, .02), (.95 + x, 2.02, .4), (.95 + x, 2.0, .72)], .03, A.WOOD(), None)

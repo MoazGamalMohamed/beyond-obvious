@@ -589,9 +589,9 @@ def s_early(S, T):
         fl = seg(u, .26, .30)
         bnd = ease(seg(u, .29, .50))
         PO.set(np.array([path(x, 0) for x in s_]), np.where((s_ * 60) % 2 < 1.1, .009 + .012 * s_, 0) * (1 - .0 * bnd) + 1e-5)
-        PN.set(np.array([path(x, bnd) for x in s_ * 1.12]), (.008 + .018 * s_) * (bnd > 0) + 1e-5)
+        PN.set(np.array([path(x, bnd) for x in s_]), (.008 + .018 * s_) * (bnd > 0) + 1e-5)
         k = seg(u, .30, .92) ** 1.25
-        p = path(k * 1.10, bnd) if u > .29 else path(0, 0)
+        p = path(k * .98, bnd) if u > .29 else path(0, 0)
         RK.E.location = p
         RK.E.scale = (.085 + .16 * k,) * 3
         RK.E.rotation_euler = (0, lt * 3 * (u > .3), 0)
