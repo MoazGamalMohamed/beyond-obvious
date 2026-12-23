@@ -891,3 +891,107 @@ def seed(par=None, loc=(0, 0, 0), s=1., n=46):
         b = Vector((q.gauss(0, .12), q.gauss(0, .12), .10)) * s
         K.tube("sd", [(0, 0, .08 * s), d * .28 * s + b * .4, d * .5 * s * q.uniform(.7, 1.1) + b], .0050 * s, m, E, [1.2, .8, .3])
     return E
+
+
+# ---------------------------------------------------------------- fire
+class Flames:
+    """Tongues of fire at P = [(x, y, z, height)], three layers; set(t, k) with k = size 0..1 (number or list per tongue)."""
+
+    def __init__(self, P, seed=1, power=0):
+        q = random.Random(seed)
+        self.P, self.n, self.m = P, 11, 12
+        self.L = []
+        a = np.linspace(0, 2 * PI, self.m, endpoint=False)
+        for li, (c, e, r, h) in enumerate((((1, .085, .002), .62, .30, 1.0), ((1, .27, .006), 1.0, .20, .74), ((1, .66, .07), 1.7, .11, .46))):
+            N_ = self.n * self.m
+            F = [(j * self.m + i, j * self.m + (i + 1) % self.m, (j + 1) * self.m + (i + 1) % self.m, (j + 1) * self.m + i) for j in range(self.n - 1) for i in range(self.m)]
+            o = K.mesh("fl", np.zeros((N_ * len(P), 3)), [tuple(x + k * N_ for x in f) for k in range(len(P)) for f in F], K.pbr("flm%d" % li, (.02, .004, .001), 1., emit=c, es=e), None)
+            o.visible_shadow = False
+            self.L.append((o, r, h, -.02 * li))
+        self.ph = np.array([q.uniform(0, 6) for _ in P])
+        self.w = np.array([q.uniform(.8, 1.3) for _ in P])
+        self.a = a
+        self.li = K.light("POINT", tuple(np.mean(np.array(P)[:, :3], 0) + (0, -.5, .8)), power, (1, .45, .14), .5) if power else None
+        self.power = power
+
+    def set(self, t, k=1.):
+        P = np.array(self.P, float)
+        k = np.broadcast_to(np.asarray(k, float), (len(P),))
+        g = np.linspace(0, 1, self.n)[None, :, None]
+        for o, r, h, dy in self.L:
+            H = P[:, 3] * h * k * (1 + .22 * np.sin(t * 9 * self.w + self.ph) + .10 * np.sin(t * 19 + self.ph * 3))
+            R = (P[:, 3] * r * k)[:, None, None] * np.sin(PI * (.14 + .86 * g) ** .75) ** .9 * (1 - g * .15)
+            sx = (P[:, 3] * k)[:, None, None] * .20 * g ** 1.4 * np.sin(t * 7 * self.w[:, None, None] + self.ph[:, None, None] - g * 5)
+            sy = (P[:, 3] * k)[:, None, None] * .12 * g ** 1.4 * np.cos(t * 6 * self.w[:, None, None] + self.ph[:, None, None] * 2 - g * 4)
+            A = self.a[None, None, :]
+            X = P[:, 0][:, None, None] + R * np.cos(A) + sx
+            Y = P[:, 1][:, None, None] + R * np.sin(A) + sy + 6.5 * dy * (P[:, 3] * k)[:, None, None]      # inner tongues stand in front of the outer one
+            Z = P[:, 2][:, None, None] + H[:, None, None] * g + 0 * A
+            o.data.vertices.foreach_set("co", np.stack([X, Y, Z], -1).astype(np.float32).ravel())
+            o.data.update()
+        if self.li:
+            self.li.data.energy = self.power * float(k.mean()) * (1 + .14 * math.sin(t * 11) + .08 * math.sin(t * 23))
+
+
+def embers(n=60, seed=2, box=((-4, 4), (-1.5, 5), (0, 4.5))):
+    q = random.Random(seed)
+    D = W.Dots(n, (1, .42, .06), 9., "emb")
+    P = [(q.uniform(*box[0]), q.uniform(*box[1]), q.random(), q.uniform(.7, 1.6)) for _ in range(n)]
+
+    def mv(t, k=1.):
+        D.set([(x + .35 * math.sin(t * 2 * w + a * 9), y, lerp(box[2][0], box[2][1], (a + t * .22 * w) % 1)) for x, y, a, w in P], [k * .016 * (1 - (a + t * .22 * w) % 1) + .0001 for _, _, a, w in P])
+    return mv
+
+
+def black(size=(90, 60), y=22):
+    """Burnt ground: charcoal with grey ash."""
+    o = K.terrain("bk", K.pbr("bkg", (.030, .028, .026), .95, bump=1.2, bscale=7., col2=(.17, .16, .15), cscale=.9), size, 170, lambda x, y_: .10 * K.fbm(x * .6, y_ * .6, 4, 4) * seg(math.hypot(x, y_ + y - 1), 1.5, 5))
+    o.location = (0, y, 0)
+    return o
+
+
+def charred(P, seed=1):
+    """Black stumps and broken poles."""
+    q = random.Random(seed)
+    m = K.pbr("chr", (.022, .020, .019), .85, bump=1.3, bscale=10, col2=(.09, .085, .08), cscale=4)
+    for x, y, h in P:
+        r = .13 * q.uniform(.8, 1.3)
+        a = q.uniform(-.12, .12)
+        K.tube("ch", [(x, y, -.1), (x + a * h * .5, y, h * .5), (x + a * h, y, h)], r, m, None, [1.3, 1, .8])
+        for k in range(4):
+            f = q.uniform(0, 6)
+            K.prim("cone", "ch", m, None, loc=(x + a * h + r * .5 * math.cos(f), y + r * .5 * math.sin(f), h + .10), radius1=r * .38, radius2=0, depth=.35 * q.uniform(.5, 1.2), vertices=7)
+
+
+class Spears:
+    """Thousands of green shoots in one mesh; set(t, fn) with fn(x, y) -> 0..1 how far each is out of the ground."""
+
+    def __init__(self, P, seed=1):
+        q = random.Random(seed)
+        self.P = np.array([(x, y, z, h) for x, y, z, h in P], float)
+        T_, F = [], []
+        for j, (r, z) in enumerate(((.030, 0), (.024, .5), (.004, 1.))):
+            T_ += [(r * math.cos(k * PI / 2.5), r * math.sin(k * PI / 2.5), z, 0) for k in range(5)]
+        F += [(j * 5 + k, j * 5 + (k + 1) % 5, (j + 1) * 5 + (k + 1) % 5, (j + 1) * 5 + k) for j in range(2) for k in range(5)]
+        for i, (g, a) in enumerate(((.45, 0.), (.62, 2.4), (.78, 4.6), (.93, .9), (.99, 3.3))):
+            n0, r = len(T_), .13 * (1 - .35 * g)
+            T_ += [((.02 + r * (1 + math.cos(b))) * math.cos(a) - r * .8 * math.sin(b) * math.sin(a), (.02 + r * (1 + math.cos(b))) * math.sin(a) + r * .8 * math.sin(b) * math.cos(a), g + .10 * (1 + math.cos(b)) * r / .13 * .5, 1) for b in np.linspace(0, 2 * PI, 7)[:-1]]
+            F.append(tuple(range(n0, n0 + 6)))
+        self.T = np.array(T_)
+        nv, n = len(T_), len(P)
+        self.o = K.mesh("spr", np.zeros((nv * n, 3)), [tuple(x + k * nv for x in f) for k in range(n) for f in F], K.pbr("shl0.26", (.24, .52, .05), .5, sss=.35, emit=(.16, .42, 0), es=.24, col2=(.40, .60, .08), cscale=2.), None, smooth=False)
+        a = np.array([q.uniform(0, 2 * PI) for _ in P])
+        self.c, self.s, self.ph = np.cos(a)[:, None], np.sin(a)[:, None], a[:, None]
+
+    def set(self, t, fn):
+        P = self.P
+        k = np.array([fn(x, y) for x, y, *_ in P])[:, None]
+        h = P[:, 3:4] * k
+        w = (P[:, 3:4] * 1.1 + .25) * np.minimum(1, k * 1.6)
+        x, y, z, l = (self.T[None, :, i] for i in range(4))
+        x = x * w + l * .02 * np.sin(t * 15 + self.ph * 5) * k
+        X = P[:, 0:1] + x * self.c - y * w * self.s + .06 * h * z * np.sin(t * 2 + self.ph)
+        Y = P[:, 1:2] + x * self.s + y * w * self.c
+        Z = P[:, 2:3] + z * h - .03 * (k < .01)
+        self.o.data.vertices.foreach_set("co", np.stack([X, Y, Z], -1).astype(np.float32).ravel())
+        self.o.data.update()
