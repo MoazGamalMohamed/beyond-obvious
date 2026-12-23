@@ -182,7 +182,7 @@ def s_scoops(S, T):
     def anim(t, lt, u):
         k = ease(seg(lt, k1 - .25, k1 + .15))
         place(b, .34, .70, .32, .0)
-        C.act(t, T.amp(t, "B"), look=(lerp(-.7, .1, k), -.7), wide=.3, brow=.7, nod=.18, arms=(.5, .5), blink=lt - .9)
+        C.act(t, T.amp(t, "B"), look=(lerp(-.7, .1, k), -.7), wide=.3, brow=-.3, nod=.18, arms=(.5, .5), blink=lt - .9)
         for i, o in enumerate(TB):
             q = math.exp(-5 * max(0, lt - (.35 if i == 0 else k1))) if i < 2 and lt > (.35 if i == 0 else k1) else 0
             o.scale = (1 + .10 * q * math.sin(lt * 26), 1 + .10 * q * math.sin(lt * 26), 1 + .35 * q)
@@ -268,8 +268,8 @@ def s_red(S, T):
     def anim(t, lt, u):
         k = ease(seg(lt, .05, .45))
         place(b, -.25, .10, .04 * abs(math.sin(lt * 8)), .10)
-        C.act(t, 1.1 * T.amp(t, "B"), look=(.7, .5), wide=.6, brow=-.4, arms=(.6, 2.6 * k), tilt=.08 * math.sin(lt * 5), blink=lt - 1.1)
-        p = Vector((.52, -.42, lerp(.7, 1.62, k)))
+        C.act(t, 1.1 * T.amp(t, "B"), look=(.6, -.2), wide=.6, brow=-.4, arms=(.6, 2.6 * k), tilt=.08 * math.sin(lt * 5), blink=lt - 1.1)
+        p = Vector((.20, -.14, lerp(.7, 1.14, k)))
         N.location, N.rotation_euler = p, (.05, .12 * math.sin(lt * 5), lt)
         for o, a, d in SP:
             q = seg(lt, .4, 1.1)
@@ -346,7 +346,7 @@ def s_lick(S, T):
     def anim(t, lt, u):
         place(b, -.12, 0, 0, .30)
         k = ease(seg(lt, .7, 1.0))
-        C.act(t, T.amp(t, "B"), look=(.4, -.5), wide=.2, brow=.8, tilt=lerp(.10, -.05, k), yaw=.1, arms=(.4, 1.95), blink=lt - .4)
+        C.act(t, T.amp(t, "B"), look=(.4, -.5), wide=.2, brow=-.3, tilt=lerp(.10, -.05, k), yaw=.1, arms=(.4, 1.95), blink=lt - .4)
         TG.scale = (1, k + 1e-3, 1)
         TG.rotation_euler.x = -.35 * math.sin(lt * 9) * k
         N.location, N.rotation_euler = (.27, -.58, .93), (-.25, -.12, .5)

@@ -163,7 +163,7 @@ def s_blow(S, T):
             P.rotation_euler.y = q * lerp(.06, .30, s)
         BG.scale.z = lerp(.07, .20, s)
         place(b, -.42, .05, .03 * s, .35)
-        C.act(t, T.amp(t, "B"), look=(.8, .6), wide=.35, brow=.9, tilt=-.10 + .10 * s, arms=(lerp(1.2, 1.8, s), lerp(1.2, 1.8, s)), blink=lt - 1.)
+        C.act(t, T.amp(t, "B"), look=(.8, .6), wide=.35, brow=-.3, tilt=-.10 + .10 * s, arms=(lerp(1.2, 1.8, s), lerp(1.2, 1.8, s)), blink=lt - 1.)
         d = Vector((math.cos(.5), .12, math.sin(.5)))
         for o, p, a, w in PF:
             q = (lt * .95 + p) % 1
@@ -233,7 +233,7 @@ def s_dots(S, T):
     def anim(t, lt, u):
         s = math.sin(lt * 8)
         place(b, -.28, .02, 0, .62)
-        C.act(t, T.amp(t, "B"), look=(.35 + .1 * s, -.85), wide=.3, brow=.6, nod=.30, tilt=.10, arms=(.5, 1.05 + .12 * s), blink=lt - .8)
+        C.act(t, T.amp(t, "B"), look=(.35 + .1 * s, -.85), wide=.3, brow=-.3, nod=.30, tilt=.10, arms=(.5, 1.05 + .12 * s), blink=lt - .8)
         snowfall(F, t, .4, .15)
         cam((lerp(1.7, .8, ease(u)), lerp(-3.1, -2.9, u), lerp(1.5, 2.3, u)), (.20, -.25, lerp(.62, .56, u)), 29, roll=lerp(-.06, .06, u))
         return {}

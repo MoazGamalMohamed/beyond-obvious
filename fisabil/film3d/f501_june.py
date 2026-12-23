@@ -113,7 +113,7 @@ def s_calendar(S, T):
 
     def anim(t, lt, u):
         place(b, -.35, 0, 0, .35)
-        C.act(t, T.amp(t, "B"), look=(.7, -.2), wide=.2, brow=.5, tilt=.08 * math.sin(lt * 3), arms=(.4, 1.55), blink=lt - .7)
+        C.act(t, T.amp(t, "B"), look=(.7, -.2), wide=.2, brow=-.3, tilt=.08 * math.sin(lt * 3), arms=(.4, 1.55), blink=lt - .7)
         C0.location, C0.rotation_euler = (.62, -.28, 1.12), (.05, .08 * math.sin(lt * 3), -.15)
         for i, E in enumerate(P):
             a = lt - .25 - .16 * (11 - i)
@@ -198,7 +198,7 @@ def s_which(S, T):
     def anim(t, lt, u):
         s = .012 * math.sin(lt * 46)
         place(b, s, 0, 0, .10)
-        C.act(t, T.amp(t, "B"), look=(.3 * math.sin(lt * 3), .1), wide=.3, brow=.5, tilt=.06 * math.sin(lt * 4), arms=(1.5, 1.5), blink=lt - .5)
+        C.act(t, T.amp(t, "B"), look=(.3 * math.sin(lt * 3), .1), wide=.3, brow=-.3, tilt=.06 * math.sin(lt * 4), arms=(1.5, 1.5), blink=lt - .5)
         snowfall(F, t, .7, .20)
         cam((lerp(.8, -.2, ease(u)), lerp(-2.2, -2.0, u), lerp(1.0, 1.3, u)), (0, 0, 1.22), 29, roll=lerp(.06, -.05, u))
         return {}
@@ -351,7 +351,7 @@ def s_lost(S, T):
         K.face(z, brows=.15, lids=-.15, jaw=T.amp(t, "Z"), yaw=lerp(-.4, -.1, seg(lt, g, g + .4)), pitch=.03, blink=lt - 1.3)
         sc.rotation_euler = (-.3 + .15 * math.sin(lt * 5), .3, 0)
         place(b, -.95, -1.30, 0, .55)
-        C.act(t, T.amp(t, "B"), look=(.6, .2), wide=.2, brow=.4, tilt=.08, arms=(.4, .9), blink=lt - .9)
+        C.act(t, T.amp(t, "B"), look=(.6, .2), wide=.2, brow=-.3, tilt=.08, arms=(.4, .9), blink=lt - .9)
         snowfall(F, t, .8, .15)
         k = ease(u)
         cam((lerp(2.3, -.4, k), lerp(-3.6, -5.4, k), lerp(.7, 1.7, k)), (lerp(.7, .1, k), 0, lerp(1.15, 1.2, k)), 27, roll=lerp(.07, -.04, u))
