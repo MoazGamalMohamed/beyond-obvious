@@ -3,7 +3,7 @@ import sys,json,os,subprocess,re,numpy as np,soundfile as sf,torch,torchaudio,li
 sys.path.insert(0,'/home/user/f3/fisabil/howpuzzle');import ear
 from transformers import Wav2Vec2ForCTC,Wav2Vec2Processor
 torch.set_num_threads(3)
-E=os.environ.get;pk=json.load(open(sys.argv[1]));J=json.load(open(E('LINES','s1.json')))['lines'];WP=E('WP','w');J=[l for l in J if 'only' not in pk or pk['only'][0]<=l[0]<=pk['only'][1]];gap=pk['gap'];take=pk['take'];o=E('OUT','final');os.makedirs(o,exist_ok=True)
+E=os.environ.get;pk=json.load(open(sys.argv[1]));J0=json.load(open(E('LINES','s1.json')));J=[J0['lines'][i] for i in J0.get('order',range(len(J0['lines'])))];WP=E('WP','w');J=[l for l in J if 'only' not in pk or pk['only'][0]<=l[0]<=pk['only'][1]];gap=pk['gap'];take=pk['take'];o=E('OUT','final');os.makedirs(o,exist_ok=True)
 P=Wav2Vec2Processor.from_pretrained(ear.REPO2);M=Wav2Vec2ForCTC.from_pretrained(ear.REPO2).eval();V=P.tokenizer.get_vocab();blank=V.get('[PAD]',V.get('<pad>'))
 CH={'Y':"highpass=f=80,equalizer=f=2600:t=q:w=0.8:g=2",'N':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-2,equalizer=f=2300:t=q:w=0.8:g=2.5",'T':"rubberband=pitch=1.12:formant=shifted,highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"}
 if subprocess.run("ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband",shell=True).returncode: CH['T']="asetrate=48000*1.12,aresample=48000,atempo=1/1.12,".replace('1/1.12',str(1/1.12))+"highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"
@@ -32,6 +32,6 @@ for a,x,who in au:
         e=min(1,np.sqrt((s**2).mean())/p*1.9);env[who][f]=round(float(e),2);sp=np.abs(np.fft.rfft(s*np.hanning(len(s)),2048))[4:150];cc=float((sp*np.arange(len(sp))).sum()/(sp.sum()+1e-9));tmp.append((who,f,cc));
         if e>.15: cen[who].append(cc)
 for who,f,c in tmp: q=np.sort(cen[who]);vis[who][f]=round(float(np.searchsorted(q,c)/max(1,len(q))),2)
-sf.write(o+'/vo.wav',vo,48000,subtype='PCM_16');json.dump(dict(end=end,lines=L,env=env,vis=vis),open(E('TL','tl.json'),'w'),ensure_ascii=False)
+sf.write(o+'/vo.wav',vo,48000,subtype='PCM_16');L.sort(key=lambda l:l['i']);json.dump(dict(end=end,lines=L,env=env,vis=vis,mus0=pk.get('mus0',0)),open(E('TL','tl.json'),'w'),ensure_ascii=False)
 for l in L: print(l['i'],l['who'],l['t0'],l['t1'],l['show'],[w[0] for w in l['words']])
 print('end',end)

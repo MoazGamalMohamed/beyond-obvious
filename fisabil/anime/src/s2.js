@@ -21,7 +21,7 @@ export function build(k) {
   const yk = (f, t, x, z, ry, lk, o = {}) => { place(Y, x, z, ry); body(Y, o.clip || 'ual1_Idle_Loop', t); if (o.sp) tilt(Y, 'spine', ...o.sp); look(Y, lk, o.lw ?? .85); o.arm && o.arm(); face(Y, f, t, o.f || {}); Y.update(1 / 24); };
   const nw = (f, t, x, z, ry, lk, o = {}) => { place(N, x, z, ry); body(N, o.clip || 'ual1_Idle_Loop', t); if (o.sp) tilt(N, 'spine', ...o.sp); look(N, lk, o.lw ?? .85); o.arm && o.arm(); face(N, f, t, o.f || {}); N.update(1 / 24); sway(N, t); };
   const arm = (ch, sd, to, pole, h) => { reach(ch, sd, to, pole); fingers(ch, sd, h); };
-  const z0 = 0;
+  const z0 = A(0) - .12;
 
   // ===== scene 2: the shape of the stain
   add(z0, A(1) - .08, (t, f, u) => { dark(t, { fan: .4 }); R.amb.intensity = 1.2; yk(f, t, 2.35, -.5, 1.15, [3.3, 1.5, 0], { f: { angry: .2 }, sp: [.1, 0, 0] }); tayf(f, t, { pos: shoulder({ side: .1 }), ry: 1.5, sc: .6, m: ['calm', 'curious', 1] }); const q = ease(u / (A(1))); const cm = cam(34 - 6 * q, addv(mix([.35, 1.6, .75], [1.0, 1.5, .45], q), shake(t, .003)), mix([3.0, 1.45, -.4], [3.3, 1.48, -.22], q), .03); shot3(cm, { bl: .8 }); st.put(); const v = ease(seg(u, .5, A(1) - .3)), p = P2(cm, WALLX, lerp(1.05, 2.0, v), 0); lens(p[0] + 60 * (1 - out3(seg(u, .3, .7))) * 14, p[1], 190, 1.9); });
