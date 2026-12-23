@@ -1,6 +1,6 @@
 """fake.py FILMDIR SCENE CODE : guessed timeline (before the voices exist), to look at stills."""
 import json,sys,os
-D,s,c=sys.argv[1:4];G=json.load(open(D+'/gaps.json')) if os.path.exists(D+'/gaps.json') else {};I=json.load(open(D+'/index.json'));L=json.load(open(D+'/voice_job.json'))['lines'];t=1.;o=[];E={'Z':[],'B':[]}
+D,s,c=sys.argv[1:4];G=json.load(open(D+'/gaps.json')) if os.path.exists(D+'/gaps.json') else {};I=json.load(open(D+'/index.json'));L=json.load(open(D+'/voice_job.json'))['lines'];t=G.get(s,{}).get('-1',1.);o=[];E={'Z':[],'B':[]}
 for x,l in zip(I,L):
     if x[1]!=s: continue
     W=[];t0=t

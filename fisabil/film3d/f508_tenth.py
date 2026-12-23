@@ -137,7 +137,7 @@ def s_three(S, T):
     hot = K.pbr("htt", (1, .3, .05), .5, emit=(1, .13, .004), es=2.2)
     SP = [(K.prim("ico_sphere", "sp", hot, None, subdivisions=1, radius=r.uniform(.015, .05)), r.randrange(3), r.uniform(0, 6.28), r.uniform(.4, 1.6), r.uniform(1.5, 4.2), r.random()) for _ in range(150)]
     L = K.light("POINT", (0, -.6, 3.4), 0, (1, .20, .02), .6)
-    L2 = K.light("AREA", (0, -4.5, 6.5), 0, (1, .28, .05), 2., (0, 0, 1))
+    L2 = K.light("AREA", (0, -4.5, 6.5), 0, (1, .24, .04), 2., (0, 0, 1))
     K.light("AREA", (-5, -5, 7), 160, (.35, .5, 1), 2, (0, 0, 1))
     tm = (.25, .62, .98)
     em = next(n for n in dm.data.materials[0].node_tree.nodes if n.type == "EMISSION")
