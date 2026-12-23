@@ -93,6 +93,6 @@ export function finish(k) { const { SH, L, Y, N, X, G, st, clear, TL } = k; cons
   SH.forEach((s, i) => { s.i = i; if (SH[i + 1]) s.b = SH[i + 1].a; }); // lines can be inserted between two shots: the earlier shot gives way, or holds on until the next one
   let last = -1, lastF = -9;
   const draw = f => { const t = f / FPS; const s = SH.findLast(q => t >= q.a && t < q.b) || SH[SH.length - 1]; hide(); clear(); G.fillStyle = '#120a2a'; G.fillRect(0, 0, st.w, st.h); if (s.i !== last || f !== lastF + 1) { // warm the springs up from a standing start, so every shot can be drawn on its own
-      const c = [Y, N, X]; s.fn(t, f, t - s.a); for (const ch of c) ch.settle(18); hide(); clear(); G.fillStyle = '#120a2a'; G.fillRect(0, 0, st.w, st.h); } last = s.i; lastF = f; s.fn(t, f, t - s.a); if (s.cap !== false) { const l = L.find(l => t >= l.t0 - .08 && t < l.t1 + .22); if (l) st.ov(g => caption(g, l, t, { Y: '#ffffff', N: '#9ff3ff', T: '#ffb3de' }[l.who])); } return s.i; };
+      const c = [Y, N, X]; s.fn(t, f, t - s.a); for (const ch of c) ch.settle(18); hide(); clear(); G.fillStyle = '#120a2a'; G.fillRect(0, 0, st.w, st.h); } last = s.i; lastF = f; s.fn(t, f, t - s.a); if (s.cap !== false) { const l = L.find(l => t >= l.t0 - .08 && t < l.t1 + .22); if (l) st.ov(g => caption(g, l, t, { Y: '#ffffff', N: '#9ff3ff', T: '#ffd0b0' }[l.who])); } return s.i; };
   return { draw, st, shots: SH.map(s => [s.a, s.b]) };
 }

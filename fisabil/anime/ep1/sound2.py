@@ -198,7 +198,7 @@ MUS=float(subprocess.run("ffprobe -v error -show_entries format=duration -of csv
 def mus(ss,d): r=subprocess.run(['ffmpeg','-v','error','-ss',f'{ss:.3f}','-t',f'{d:.3f}','-i','../mus/Investigations.mp3','-af','acompressor=threshold=-26dB:ratio=3:attack=8:release=220:makeup=4','-f','f32le','-ar','48000','-ac','2','-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,2).copy()
 M=np.zeros((N+S*6,2),np.float32)
 def fade(x,a,b):
-    n=int(a*S);x[:n]*=np.linspace(0,1,n)[:,None];n=int(b*S);x[-n:]*=np.linspace(1,0,n)[:,None];return x
+    n=max(1,min(int(a*S),len(x)//2));x[:n]*=np.linspace(0,1,n)[:,None];n=max(1,min(int(b*S),len(x)//2));x[-n:]*=np.linspace(1,0,n)[:,None];return x
 pos=float(T.get('mus0',0))
 def play(a,b,fi=.25,fo=.12,ss=None):
     """keep the track running from where it was; wrap round before its ending"""
