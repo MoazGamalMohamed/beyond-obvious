@@ -127,7 +127,7 @@ class Fish:
             a, q = i * 2.4, .17 * math.sqrt((i + .5) / 26)
             K.prim("ico_sphere", "fp", K.pbr("fpb%d" % (i % 3), ((.80, .62, .34), (.50, .30, .12), (.12, .30, .26))[i % 3], .5), BW, loc=(q * math.cos(a), q * math.sin(a), .035), radius=.026, subdivisions=2)
         F = self.F = K.empty("ff", (0, 0, .25), BW)
-        m, fn = K.pbr("fom", (.90, .36, .04), .32, coat=.6, bump=.3, bscale=30, sss=.2), K.pbr("fof", (.98, .62, .12), .4, sss=.3)
+        m, fn = K.pbr("fom", (1, .22, .015), .32, coat=.6, bump=.3, bscale=30, sss=.1), K.pbr("fof", (.98, .62, .12), .4, sss=.3)
         K.prim("ico_sphere", "ff", m, F, scale=(.125, .185, .130), subdivisions=5)
         T = self.T = K.empty("ft", (0, .17, 0), F)
         K.mesh("ff", [(0, 0, 0), (0, .13, .11), (0, .09, 0), (0, .13, -.11)], [(0, 1, 2), (0, 2, 3)], fn, T, smooth=False).modifiers.new("t", "SOLIDIFY").thickness = .012
@@ -286,7 +286,7 @@ def salt(size=(120, 48), z=0., scale=1.5, hills=0., seed=1, mat=None, y0=-14):
 
 def walls(y=26., h=9., seed=1, x=70., gap=None, n=300, z=0., base=2.4):
     """The far wall of the basin: cliffs in layers, with folds; gap = (x, width) leaves a notch."""
-    m, r = TB.painted("wal%d" % seed, .95, .6, 1.6), 26
+    m, r = TB.painted("wal%d" % seed, .95, .6, 1.6, emit=.42), 26
     v = []
     for j in range(r):
         q = j / (r - 1)
@@ -299,7 +299,7 @@ def walls(y=26., h=9., seed=1, x=70., gap=None, n=300, z=0., base=2.4):
             st = q + .035 * math.sin(q * 26)
             v.append((X + .5 * K.fbm(X * .5, q * 3, seed, 3), y + base * st * 1.6 + 5.5 * f * (1 - .4 * q) + .5 * K.fbm(X * .8, q * 5, seed, 3), z + max(-.05, top * q)))
     o = K.mesh("wal", v, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(r - 1) for i in range(n - 1)], m, None)
-    TB.paint(o, lambda c, nn: TB.mix(SALT, strata(c.z - z, c.x, c.y, h * .085), seg(c.z - z, h * .03, h * .11)))
+    TB.paint(o, lambda c, nn: (*TB.mix(SALT, strata(c.z - z, c.x, c.y, h * .085), seg(c.z - z, h * .03, h * .11)), 1.))
     return o
 
 
