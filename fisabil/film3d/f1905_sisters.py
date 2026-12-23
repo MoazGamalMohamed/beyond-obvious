@@ -119,7 +119,7 @@ def s_stump(S, T):
     for i in range(9):
         x = -.24 + .06 * i
         L_ = q.uniform(.22, .42)
-        WD.append(K.tube("wd", [(x, -.20 - .09 * (1 - (x / .3) ** 2), .44), (x * 1.05, -.26 - .06 * (1 - (x / .3) ** 2), .44 - L_ * .5), (x * 1.1, -.24, .44 - L_)], .014, I.GREEN(), bpy.data.objects["b_head"], [1, 1.1, .4]))
+        WD.append(K.tube("wd", [(x * .62, -.27 - .03 * (1 - (x / .3) ** 2), .055), (x * .95, -.33, .04 - L_ * .4), (x * 1.15, -.31, .04 - L_ * .8)], .014, I.GREEN(), bpy.data.objects["b_head"], [1, 1.1, .4]))
     DR = W.Dots(260, (.50, .74, .52), .15, "dr")
     d = np.random.default_rng(3).random((260, 4))
     I.key(1.4, (0, .8, 1.2))
@@ -140,7 +140,7 @@ def s_stump(S, T):
 
 def s_first(S, T):
     """She had three sisters; one of them stayed under the water. The camera sinks through the surface: there she sits, a dark cone in green light, eyes closed, dreaming, a crown of bubbles, small fish swim round her crater."""
-    L.under((.012, .075, .048), 1.5, 40)
+    L.under((.022, .135, .085), 2.6, 60)
     BY = I.Baby((0, 5.0, -1.2), 2.6)
     SF = M.sheet("sf", 70, 50, lambda a, b: (0, 0, 0), K.pbr("sfu", (.10, .42, .26), .08, coat=1., emit=(.06, .26, .15), es=.55), None)
     X, Y = np.meshgrid(np.linspace(-16, 16, 70), np.linspace(-6, 32, 50))
@@ -154,8 +154,8 @@ def s_first(S, T):
         K.prim("uv_sphere", "fs", fm, e, scale=(.050, .15, .075), segments=22, ring_count=14)
         K.mesh("fs", [(0, .12, 0), (0, .24, .075), (0, .21, 0), (0, .24, -.075)], [(0, 1, 2, 3)], fm, e, smooth=False).modifiers.new("t", "SOLIDIFY").thickness = .012
         FS.append((e, q.uniform(1.5, 2.6), q.uniform(0, 6.28), q.uniform(.1, 1.7), q.uniform(.5, .9)))
-    K.light("AREA", (-2, 1, 4), 420, (.70, 1, .72), 2, (0, 5, .4)).visible_glossy = False
-    l = K.light("SPOT", (1.4, 5.5, 8), 1500, (.60, 1, .70), .3, (0, 5, 0), angle=40, blend=.8)
+    K.light("AREA", (-2, .5, 3), 1500, (.75, 1, .74), 2.5, (0, 5, .2)).visible_glossy = False
+    l = K.light("SPOT", (1.4, 5.5, 8), 4500, (.60, 1, .70), .3, (0, 5, 0), angle=40, blend=.8)
 
     def anim(t, lt, u):
         A.put(SF, np.column_stack([X.ravel(), Y.ravel(), (3.0 + .12 * np.sin(X * 1.1 + t * 1.6) + .10 * np.sin(Y * 1.3 - t * 1.9 + X * .4)).ravel()]))
@@ -313,7 +313,7 @@ def s_lamp(S, T):
     def anim(t, lt, u):
         s = math.sin(lt * 3)
         SG.act(t, .85 + .02 * s, .25, .20 + .06 * math.sin(lt * 9), (-.5, -.3), .72 - .2 * seg(u, .6, .7))
-        bu(T, t, lt, b, -1.0, 1.35, PI - 1.1, z=h(-1, 1.3) + .04, look=(.5, .1), wide=.3, brow=-1., nod=.05, tilt=.05 * s, arms=(1.0 + .5 * abs(s), 1.9), blink=lt - 1.3)
+        bu(T, t, lt, b, -1.0, 1.35, PI - 1.1, z=h(-1, 1.3) + .04, look=(.5, .1), wide=.3, brow=-1., nod=.05, tilt=.05 * s, arms=(1.9, 1.0 + .5 * abs(s)), blink=lt - 1.3)
         bpy.context.view_layer.update()
         p = bpy.data.objects["b_hand.-1"].matrix_world.translation + Vector((.10, .05, .14))
         LP.location = p
@@ -334,11 +334,11 @@ def s_sugar(S, T):
     K.prim("cylinder", "tb", A.WOOD(), None, loc=(.25, .85, .80), radius=.52, depth=.05, vertices=70, bevel=.012)
     K.tube("tb", [(.25, .85, .8), (.25, .85, 0)], .05, A.WOOD(), None)
     G = K.empty("gl", (.25, .72, .825))
-    V.lathe("gl", [(.17, 0), (.185, .40), (.192, .405), (.18, .40), (.165, .012), (0, .012)], K.pbr("glss", (.75, .90, .70), .04, alpha=.20, coat=1.), G, n=70)
-    V.lathe("te", [(0, .015), (.162, .015), (.172, .31), (0, .312)], K.pbr("tea", (.06, .36, .16), .03, alpha=.40), G, n=70)
+    V.lathe("gl", [(.17, 0), (.185, .40), (.192, .405), (.18, .40), (.165, .012), (0, .012)], K.pbr("glss", (.80, .92, .74), .03, alpha=.07, coat=1.), G, n=70)
+    V.lathe("te", [(0, .015), (.162, .015), (.172, .31), (0, .312)], K.pbr("tea", (.03, .42, .16), .03, alpha=.16), G, n=70)
     IS = K.empty("is", (0, 0, .02), G)
-    SI = K.terrain("si", R.mat("dsg", (.10, .065, .035), .9, bump=1., bscale=60), (.30, .30), 70, lambda x, y: max(0, .22 * math.exp(-(math.hypot(x, y) / .075) ** 2) - .10 * math.exp(-(math.hypot(x, y) / .026) ** 2) + .012 * K.fbm(x * 30, y * 30, 3, 3)), IS)
-    DS = W.Dots(4200, (.12, .075, .035), .02, "ds", G)
+    SI = K.terrain("si", R.mat("dsg", (.30, .115, .022), .9, bump=1., bscale=60), (.30, .30), 70, lambda x, y: max(0, .27 * math.exp(-(math.hypot(x, y) / .080) ** 2) - .10 * math.exp(-(math.hypot(x, y) / .026) ** 2) + .012 * K.fbm(x * 30, y * 30, 3, 3)), IS)
+    DS = W.Dots(4200, (.32, .13, .03), .05, "ds", G)
     d = np.random.default_rng(3).random((4200, 5))
     I.key(1.45, (0, 1, 1.2))
     K.light("AREA", (.9, 2.0, 1.4), 40, (.8, 1, .6), .4, (.25, .72, 1.0)).visible_glossy = False
@@ -376,7 +376,7 @@ def s_knock(S, T):
         kn = abs(math.sin(lt * 9)) * (.10 < u < .38)
         cr = seg(u, .38, .8)
         BY.act(lt, (-.9, -.7) if u < .72 else (-.7, .5), 1.15 if u > .4 else .8, .1 + .5 * (u > .4), 0)
-        bu(T, t, lt, b, -.68, 2.25, .85, z=.10, look=(.8, -.2) if u < .72 else (.6, .5), wide=.4 + .9 * (u > .4), brow=.2 + .7 * (u > .4), nod=.05, arms=(1.5 + .25 * kn, 1.0), blink=lt - 1.2)
+        bu(T, t, lt, b, -.68, 2.25, .85, z=.10, look=(.8, -.2) if u < .72 else (.6, .5), wide=.4 + .9 * (u > .4), brow=.2 + .7 * (u > .4), nod=.05, arms=(1.0, 1.5 + .25 * kn), blink=lt - 1.2)
         bpy.context.view_layer.update()
         p = bpy.data.objects["b_hand.1"].matrix_world.translation
         g = np.clip(cr * 2.2 - 1.2 * d[:, 0], 0, 1)
@@ -390,8 +390,8 @@ def s_shield(S, T):
     """Of ash too; and she needed a shield, and quickly! Night storm; the wave leans over the little island, which hides behind the lid of a pot; Ziad stands between them in the wind with spread arms."""
     tick, h = I.sea(.34, look="storm", k=1.7, w=16)
     BY = I.Baby((1.15, 4.6, -.15), 1.55)
-    M.chunk(None, 1.5, 3, I.LAVA(), .30, 5).location = (-.35, 2.4, -.25)
-    z = I.ziad((-.45, 2.3, .16), .10)
+    M.chunk(None, 1.5, 3, I.LAVA(), .30, 5).location = (-.35, 2.4, -.06)
+    z = I.ziad((-.45, 2.3, .36), .10)
     SG = I.SeaGuy((.4, 8.2, -.1), 1.5, 3.6, 5200)
     LD = K.empty("ld", (0, 0, 0))
     V.lathe("ld", [(0, .10), (.30, .07), (.42, .0), (.44, .0), (.43, .03), (.31, .10), (0, .13)], A.STEEL(), LD, n=70)

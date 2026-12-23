@@ -710,3 +710,272 @@ def stool(loc=(0, 0, 0), s=1., par=None):
         for a, b in (((x, .26, 0), (x, -.20, .50)), ((x, -.22, 0), (x, .22, .52)), ((x, .20, .48), (x, .27, 1.06))):
             K.tube("sl", [a, b], .020, WOOD(), E)
     return E
+
+
+def flow(name="flw", scale=2.2, hot=1.25, crust=.52):
+    """Slow lava: black plates of crust with glowing seams. Returns (material, run): run(offset, cool) moves the plates; cool 0 = all glowing, 1 = dead black."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    N, L_ = m.node_tree.nodes, m.node_tree.links
+    N.clear()
+    o, p = N.new("ShaderNodeOutputMaterial"), N.new("ShaderNodeBsdfPrincipled")
+    tc, mp = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeMapping")
+    n1, v1 = N.new("ShaderNodeTexNoise"), N.new("ShaderNodeTexVoronoi")
+    mx, rg, bp = N.new("ShaderNodeMixRGB"), N.new("ShaderNodeMapRange"), N.new("ShaderNodeBump")
+    L_.new(tc.outputs["Object"], mp.inputs[0])
+    n1.inputs["Scale"].default_value, n1.inputs["Detail"].default_value = scale * 1.3, 6
+    L_.new(mp.outputs[0], n1.inputs["Vector"])
+    mx.inputs[0].default_value = .22
+    L_.new(mp.outputs[0], mx.inputs[1])
+    L_.new(n1.outputs["Color"], mx.inputs[2])
+    v1.feature = "DISTANCE_TO_EDGE"
+    v1.inputs["Scale"].default_value = scale
+    L_.new(mx.outputs[0], v1.inputs["Vector"])
+    L_.new(v1.outputs["Distance"], rg.inputs["Value"])
+    rg.inputs["From Min"].default_value, rg.inputs["From Max"].default_value = .0, .16
+    rg.inputs["To Min"].default_value, rg.inputs["To Max"].default_value = hot, 0
+    L_.new(rg.outputs[0], p.inputs["Emission Strength"])
+    p.inputs["Emission Color"].default_value = (1, .070, .001, 1)
+    p.inputs["Base Color"].default_value = (.020, .018, .016, 1)
+    p.inputs["Roughness"].default_value = .55
+    bp.inputs["Strength"].default_value = .9
+    L_.new(v1.outputs["Distance"], bp.inputs["Height"])
+    L_.new(bp.outputs[0], p.inputs["Normal"])
+    L_.new(p.outputs[0], o.inputs[0])
+
+    def run(d=(0, 0, 0), cool=0.):
+        mp.inputs["Location"].default_value = d
+        rg.inputs["From Max"].default_value = max(.004, lerp(.34, .02, cool))
+        rg.inputs["To Min"].default_value = .72 * hot * max(0, 1 - max(0, cool - .75) * 4) * lerp(1.15, .9, cool)
+    run()
+    return m, run
+
+
+def helmet(par=None, m=None):
+    """A knight's helmet of black rock for the baby island (its space): dome, visor bar, a crest."""
+    E = K.empty("hlm", (0, 0, 0), par)
+    m = m or LAVA()
+    v, f, n = [], [], 48
+    for j in range(16):
+        q = j / 15
+        for i in range(n):
+            a = 2 * PI * i / n
+            r = .60 * math.cos(q * PI / 2 * .93) ** .55 + .03 * K.fbm(math.cos(a) * 3, math.sin(a) * 3 + q * 4, 3, 3)
+            v.append((r * math.cos(a), r * math.sin(a) * .95, .66 + .56 * math.sin(q * PI / 2)))
+    f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(15) for i in range(n)]
+    K.mesh("hm", v, f, m, E).modifiers.new("t", "SOLIDIFY").thickness = .05
+    K.prim("cube", "hm", m, E, loc=(0, -.62, .50), scale=(.038, .035, .22), size=2, bevel=.015)
+    for i in range(9):
+        a = -1.9 + .475 * i
+        K.prim("uv_sphere", "hm", GOLD(), E, loc=(.63 * math.sin(a), -.60 * math.cos(a), .70), radius=.028, segments=18, ring_count=10)
+    for i in range(7):
+        K.prim("cone", "hm", VERM(), E, loc=(0, -.24 + .10 * i, 1.24 - .010 * (i - 2) ** 2), rot=(-.5 + .16 * i, 0, 0), scale=(.5, 1, 1), radius1=.085, radius2=.012, depth=.30, vertices=20)
+    return E
+
+
+def golden(size=(60, 46), y=20, seed=8, look="lemon", k=1.35, stones=26):
+    """Walls and floor of golden tuff rock in the evening: layered like cake. Returns h(x, y)."""
+    if look:
+        air(look, k)
+
+    def h(x, y_):
+        a = .10 * K.fbm(x * .7, y_ * .7, seed, 5) + 6.5 * max(0, math.tanh((y_ - 7.5 - 1.6 * math.sin(x * .45 + 1)) * .55)) + 4.2 * max(0, math.tanh((abs(x + .4) - 5.4 - .8 * math.sin(y_ * .7)) * .8))
+        q = a % .42
+        return a if a < .4 else a - q + .42 * min(1, max(0, (q / .42 - .25) / .5)) ** 1.6
+    K.terrain("gt", TUFF(), size, 300, lambda a, b: h(a, b + y), None).location = (0, y, 0)
+    q = random.Random(seed)
+    for i in range(stones):
+        a, b = q.uniform(-5, 5), q.uniform(3.5, 7)
+        s = q.uniform(.08, .36)
+        M.chunk(None, s, i, TUFF(), .6, 3).location = (a, b, h(a, b) + s * .1)
+    return h
+
+
+def sole(x, y, L_=.30):
+    """Depth 0..1 of a boot print: toe at +y, centre at 0, length L_."""
+    f = y / L_ + .5
+    if not 0 < f < 1:
+        return 0.
+    w = L_ * (.155 + .055 * math.sin((f - .45) * PI * 1.7)) * (1 - max(0, (f - .82) / .18) ** 2.4) ** .5 * (1 - max(0, (.12 - f) / .12) ** 2.4) ** .5
+    c = L_ * .03 * math.sin(f * 3)
+    e = min(1, max(0, (w - abs(x - c)) / (.05 * L_)))
+    if .36 < f < .44:
+        return .35 * e
+    return e * (.72 + .28 * (math.sin(f * 62) > 0))
+
+
+def fuse(E, name="fz"):
+    """All meshes under the empty E as one mesh (in the space of E); removes them. Returns the mesh data."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    inv = E.matrix_world.inverted()
+    V_, F_, MI, SM, ms = [], [], [], [], []
+    todo = [o for o in E.children_recursive if o.type in ("MESH", "CURVE")]
+    for o in todo:
+        e = o.evaluated_get(dg)
+        me = e.to_mesh()
+        mx, k = inv @ o.matrix_world, len(V_)
+        V_ += [tuple(mx @ v.co) for v in me.vertices]
+        mt = o.material_slots[0].material if o.material_slots else None
+        if mt not in ms:
+            ms.append(mt)
+        for p in me.polygons:
+            F_.append(tuple(k + i for i in p.vertices))
+            MI.append(ms.index(mt))
+            SM.append(p.use_smooth)
+        e.to_mesh_clear()
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(V_, [], F_)
+    for m in ms:
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", MI)
+    me.polygons.foreach_set("use_smooth", SM)
+    me.update()
+    for o in reversed(E.children_recursive):
+        bpy.data.objects.remove(o)
+    return me
+
+
+def mite(kind=0, bag=True):
+    """A tiny passenger (1 = its height): 0 a springtail in green with a fork tail, 1 a round red mite, 2 a striped beetle child. With a suitcase. Returns fused mesh data; faces -y."""
+    E = K.empty("mt", (0, 0, 0))
+    c = (mat("mt0", (.16, .42, .06), .35, coat=.6), mat("mt1", (.62, .075, .015), .35, coat=.6), mat("mt2", (.80, .42, .03), .35, coat=.6))[kind]
+    b = (.24, .20, .30) if kind == 0 else (.32, .29, .29) if kind == 1 else (.25, .23, .32)
+    K.prim("uv_sphere", "mt", c, E, loc=(0, 0, .42), scale=b, segments=24, ring_count=16)
+    if kind == 2:
+        for i in range(3):
+            K.prim("torus", "mt", OFFI(), E, loc=(0, 0, .30 + .12 * i), scale=(1, .92, 1), major_radius=(.235, .25, .225)[i], minor_radius=.022, major_segments=24, minor_segments=8)
+    for q in (-1, 1):
+        K.prim("uv_sphere", "mt", CREAM(), E, loc=(q * .095, -b[1] * .80, .56), scale=(.085, .06, .10), segments=16, ring_count=10)
+        K.prim("uv_sphere", "mt", BLACK(), E, loc=(q * .095, -b[1] * .80 - .05, .56), scale=(.038, .02, .048), segments=12, ring_count=8)
+        K.tube("mt", [(q * .06, -.05, .68), (q * .13, -.12, .86), (q * .20, -.20, .93)], .014, c, E)
+        for j in range(3):
+            K.tube("mt", [(q * .16, -.10 + .11 * j, .30), (q * .30, -.13 + .13 * j, .20), (q * .29, -.15 + .15 * j, .0)], .022, INK(), E)
+    if kind == 0:
+        for q in (-1, 1):
+            K.tube("mt", [(0, .16, .28), (q * .05, .34, .16), (q * .08, .44, .05)], .02, c, E)
+    if bag:
+        k = (VERM, LEATH, OFFI)[kind]()
+        K.prim("cube", "mt", k, E, loc=(.40, -.10, .17), scale=(.055, .15, .105), size=2, bevel=.02)
+        K.tube("mt", [(.40, -.16, .27), (.40, -.10, .34), (.40, -.04, .27)], .014, GOLD(), E)
+        K.tube("mt", [(.24, -.05, .40), (.36, -.09, .40), (.40, -.10, .33)], .022, INK(), E)
+    me = fuse(E, "mite%d%d" % (kind, bag))
+    bpy.data.objects.remove(E)
+    return me
+
+
+class Mites:
+    """n passengers. pos(i, t) -> (x, y, z, yaw, size); they hop as they walk. act(t)."""
+
+    def __init__(self, n, pos, bag=True, seed=5):
+        q = random.Random(seed)
+        me = [mite(k, bag) for k in range(3)]
+        self.pos, self.O = pos, []
+        for i in range(n):
+            o = bpy.data.objects.new("mto", me[q.choice((0, 0, 1, 2))])
+            K.link(o, None)
+            self.O.append((o, q.uniform(0, 6.28), q.uniform(6.5, 9.5)))
+
+    def act(self, t):
+        for i, (o, p, f) in enumerate(self.O):
+            x, y, z, a, s = self.pos(i, t)
+            j = abs(math.sin(t * f + p))
+            o.location, o.rotation_euler, o.scale = (x, y, z + .14 * s * j), (0, .10 * math.sin(t * f + p), a), (s, s, s * (.92 + .12 * j))
+
+
+def raft(loc=(0, 0, 0), s=1., n=900, seed=3):
+    """A floe of turf, 2.6 x 1.8: brown earth below, long green grass, a few stalks. Returns (E, wave(t))."""
+    E = K.empty("rft", loc)
+    E.scale = (s,) * 3
+    o = K.prim("ico_sphere", "rf", mat("rfe", (.13, .070, .025), .95, bump=1.4, bscale=14), E, scale=(1, 1, 1), subdivisions=5, radius=1)
+    for v in o.data.vertices:
+        d = v.co.normalized()
+        k = 1 + .22 * K.fbm(d.x * 2.4 + seed, d.y * 2.4, d.z * 2, 4)
+        v.co = Vector((d.x * 1.3 * k, d.y * .9 * k, .10 + d.z * (.42 if d.z < 0 else .16)))
+    q = np.random.default_rng(seed).random((n, 6))
+    r, a = np.sqrt(q[:, 0]) * .98, 6.283 * q[:, 1]
+    x, y = 1.28 * r * np.cos(a), .88 * r * np.sin(a)
+    z = .10 + .15 * np.sqrt(np.maximum(0, 1 - r * r))
+    g = K.mesh("rfg", np.zeros((n * 5, 3)), [f for i in range(n) for f in ((i * 5, i * 5 + 1, i * 5 + 3, i * 5 + 2), (i * 5 + 2, i * 5 + 3, i * 5 + 4))], GREEN(), E, smooth=False)
+
+    def wave(t):
+        H = .22 + .34 * q[:, 2]
+        an = 6.283 * q[:, 3]
+        w = .012 + .012 * q[:, 4]
+        lx, ly = .45 * H * np.cos(an + 1.57) + .20 * H * np.sin(t * 2 + x * 2), .45 * H * np.sin(an + 1.57)
+        cx, cy = np.cos(an) * w, np.sin(an) * w
+        P = np.stack([np.stack([x - cx, y - cy, z], 1), np.stack([x + cx, y + cy, z], 1), np.stack([x - cx * .8 + lx * .4, y - cy * .8 + ly * .4, z + .6 * H], 1), np.stack([x + cx * .8 + lx * .4, y + cy * .8 + ly * .4, z + .6 * H], 1), np.stack([x + lx, y + ly, z + H], 1)], 1)
+        A.put(g, P.reshape(-1, 3))
+    wave(0)
+    return E, wave
+
+
+def hut(loc=(0, 0, 0), rot=0., s=1.):
+    """The small house of the scientists: wood in officer green, a tin roof, a lit window, a bench; 2.6 wide, faces -y."""
+    E = K.empty("hut", loc)
+    E.rotation_euler.z, E.scale = rot, (s,) * 3
+    K.prim("cube", "ht", OFFI(), E, loc=(0, .9, .95), scale=(1.3, .9, .95), size=2, bevel=.03)
+    for i in range(12):
+        K.prim("cube", "ht", mat("i_o2", (.024, .17, .09), .8, bump=.3, bscale=40), E, loc=(-1.21 + .22 * i, -.012, .95), scale=(.012, .02, .93), size=2)
+    for q in (-1, 1):
+        K.prim("cube", "ht", VERM(), E, loc=(q * .74, .9, 2.16), rot=(0, q * .56, 0), scale=(.90, 1.08, .035), size=2, bevel=.01)
+    for y in (0.0, 1.8):
+        K.mesh("ht", [(-1.3, y, 1.88), (1.3, y, 1.88), (0, y, 2.66)], [(0, 1, 2)], OFFI(), E, smooth=False)
+    K.prim("cube", "ht", K.pbr("i_wi", (1, .7, .3), .3, emit=(1, .55, .16), es=1.5), E, loc=(.55, -.03, 1.15), scale=(.30, .02, .28), size=2)
+    for a, b, c, d in ((.55, 1.15, .32, .022), (.55, 1.15, .022, .30), (.55, 1.45, .36, .035), (.55, .85, .40, .035), (.21, 1.15, .035, .33), (.89, 1.15, .035, .33)):
+        K.prim("cube", "ht", CREAM(), E, loc=(a, -.055, b), scale=(c, .02, d), size=2, bevel=.005)
+    K.prim("cube", "ht", WOOD(), E, loc=(-.55, -.03, .85), scale=(.34, .025, .80), size=2, bevel=.01)
+    K.prim("uv_sphere", "ht", GOLD(), E, loc=(-.32, -.075, .85), radius=.035, segments=20, ring_count=12)
+    K.tube("ht", [(.85, 1.3, 2.1), (.85, 1.3, 2.85)], .07, STEEL(), E)
+    return E
+
+
+def tuber(n=5, r=.09, seed=1, par=None, loc=(0, 0, 0)):
+    """A potato plant pulled out: leaves above, potatoes on roots below (origin = ground line)."""
+    E, lv = sprout(loc, 1.25, par)
+    q = random.Random(seed)
+    for i in range(n):
+        a = i * 2.4
+        x, y, z_ = .16 * math.cos(a), .14 * math.sin(a), -.16 - .07 * (i % 3)
+        K.tube("tr", [(0, 0, 0), (x * .6, y * .6, z_ * .5), (x, y, z_)], .008, CREAM(), E, [1, .8, .5])
+        potato(E, r * q.uniform(.8, 1.15) / 1.25, i + seed, (x, y, z_ - .03))
+    return E, lv
+
+
+def torch_(par=None):
+    """A hand torch along -y with a warm lens; origin = grip."""
+    E = K.empty("tor", (0, 0, 0), par)
+    K.prim("cylinder", "to", OFFI(), E, rot=(PI / 2, 0, 0), radius=.034, depth=.24, vertices=30, bevel=.006)
+    K.prim("cone", "to", GOLD(), E, loc=(0, -.16, 0), rot=(-PI / 2, 0, 0), radius1=.036, radius2=.072, depth=.10, vertices=40)
+    K.prim("cylinder", "to", K.pbr("i_bu", (1, .8, .4), .4, emit=(1, .70, .28), es=5), E, loc=(0, -.212, 0), rot=(PI / 2, 0, 0), radius=.066, depth=.008, vertices=40)
+    return E
+
+
+def magnifier(par=None, s=1.):
+    """A brass lens on a leather handle: centre = origin, faces -y, handle to -z."""
+    E = K.empty("mgf", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    K.prim("torus", "mf", GOLD(), E, rot=(PI / 2, 0, 0), major_radius=.15, minor_radius=.016, major_segments=70)
+    K.prim("cylinder", "mf", K.pbr("mfg", (.82, .92, .72), .02, alpha=.10, coat=1.), E, rot=(PI / 2, 0, 0), radius=.148, depth=.010, vertices=60)
+    K.prim("cylinder", "mf", LEATH(), E, loc=(0, 0, -.28), radius=.022, depth=.24, vertices=30, bevel=.006)
+    return E
+
+
+def bird(par=None, s=1.):
+    """A tiny round yellow songbird, .2 tall, faces -y. Returns (E, head, beak)."""
+    E = K.empty("brd", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    y, o = mat("brb", (.86, .50, .035), .85, bump=.6, bscale=50), mat("brk", (.85, .20, .012), .4)
+    K.prim("uv_sphere", "br", y, E, loc=(0, 0, .07), scale=(.075, .085, .072), segments=30, ring_count=20)
+    K.prim("uv_sphere", "br", GREEN(), E, loc=(0, .10, .09), rot=(.4, 0, 0), scale=(.022, .07, .012), segments=20, ring_count=12)
+    for q in (-1, 1):
+        K.prim("uv_sphere", "br", GREEN(), E, loc=(q * .070, .015, .075), rot=(.3, 0, 0), scale=(.014, .058, .040), segments=20, ring_count=12)
+    H = K.empty("brh", (0, -.02, .155), E)
+    K.prim("uv_sphere", "br", y, H, scale=(.054, .054, .052), segments=30, ring_count=20)
+    for q in (-1, 1):
+        K.prim("uv_sphere", "br", CREAM(), H, loc=(q * .026, -.040, .012), scale=(.019, .013, .021), segments=18, ring_count=12)
+        K.prim("uv_sphere", "br", BLACK(), H, loc=(q * .026, -.051, .012), scale=(.009, .006, .011), segments=14, ring_count=8)
+    B = K.empty("brk", (0, -.050, -.004), H)
+    U = K.prim("cone", "br", o, B, loc=(0, -.014, .004), rot=(PI / 2, 0, 0), radius1=.013, radius2=.001, depth=.036, vertices=10)
+    D_ = K.prim("cone", "br", o, B, loc=(0, -.012, -.005), rot=(PI / 2, 0, 0), radius1=.010, radius2=.001, depth=.028, vertices=10)
+    return E, H, (U, D_)
