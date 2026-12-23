@@ -583,7 +583,7 @@ def s_follow(S, T):
         w = math.sin(lt * 8)
 
         def path(s):
-            zz = 1.45 + lerp(-1.4, .0, k) - 1.7 * g + 1.40 * s
+            zz = 1.45 + lerp(-1.4, .0, k) - 2.8 * g + 1.40 * s
             return (x0 - .28 * math.sin(s * 3.0) + .16 * w * s * s, 2.42 - .15 * s, zz)
         lay(path)
         p = Vector(path(1.))
