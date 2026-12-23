@@ -256,10 +256,12 @@ class Octo:
         Z = np.repeat(zz[:, None], self.nk, 1)
         return np.stack([X, Y, Z], 2).reshape(-1, 3)
 
-    def pose(self, t, look=(0, 0), wide=0., lid=.18, low=.0, arms=None, tilt=.55, breath=None, squash=0., side=0., blink=9., wave=1., floor=0., height=0., spread=1.):
-        """lid: how far the upper lid comes down (0 .. 1). low: the lower lid (a smile)."""
+    def pose(self, t, look=(0, 0), wide=0., lid=.18, low=.0, arms=None, tilt=.55, breath=None, squash=0., side=0., blink=9., wave=1., floor=0., height=0., spread=1., warp=None):
+        """lid: how far the upper lid comes down (0 .. 1). low: the lower lid (a smile). warp(P) -> P bends the body, points in body space."""
         br = .05 * math.sin(t * 2.1) if breath is None else breath
         P = self._body(tilt, br, squash, t, side)
+        if warp:
+            P = warp(P)
         self.body.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
         self.body.data.update()
         self.B.location.z = height
@@ -270,6 +272,11 @@ class Octo:
             e.location = (q * .150 + side * .02, -.155, .53 * k + .02)
             e.rotation_euler = (0, 0, q * .42)
             e.scale = (1 + .10 * wide,) * 3
+            if warp:
+                c = np.array(e.location)
+                w = warp(np.stack([c, c + (.05, 0, 0), c + (0, 0, .05)]))
+                e.location = w[0]
+                e.scale = (max(.3, min(1.1, np.linalg.norm(w[1] - w[0]) / .05)) * (1 + .10 * wide),) * 3
             p.location = (look[0] * r * .40, -r * .62 + .14 * r * (abs(look[0]) + abs(look[1])) / 2, look[1] * r * .36)
             p.scale = (1 - .15 * wide, 1, 1 + .5 * wide)
             up.rotation_euler.x = -1.25 + 1.45 * min(1, max(lid - .35 * wide, b))
