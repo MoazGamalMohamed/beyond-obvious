@@ -14,7 +14,7 @@ put(sweep(.9,[3200,700],.8),.05,.4);put(impact(),.25,.4);put(boing(.4,240),A(0)+
 paper(w(2,3)-.1,.45);put(bell(440,1.2,3),w(2,4),.12);[put(clack(1.5+.1*(i%3)),A(3)+.1+i*.13,.32,-.5+.1*i) for i in range(int((B(3)-A(3))/.13))];put(chirp(520,900,.12,9),B(3),.25);put(chirp(700,420,.16,8),B(3)+.13,.25)
 wh(A(4),.35);c=w(4,4)-.05;[put(pop(360+70*i),c+i*.22,.32,-.6+.25*i) for i in range(6)];put(clack(.6),w(4,8)-.05,.5)
 for i,k in ((5,1),(5,4)): wh(w(i,k)-.1,.42);put(impact(),w(i,k+1)-.05,.5);chime(w(i,k+1),(659.3,784,987.8),.1)
-put(pad([110,146.8,174.6],B(6)-A(6)+.4,.4,.6),A(6),.35);[splash(w(6,5)+i*.27,.34,(-1)**i*.6) for i in range(5)];splash(A(7),.45);put(chirp(300,200,.5,6),w(7,2),.2);[put(pop(300+120*i),w(7,3)+i*.14,.18) for i in range(5)]
+put(pad([110,146.8,174.6],B(6)-A(6)+.4,.4,.6),A(6),.35);[splash(w(6,5)+i*.27,.34,(-1)**i*.6) for i in range(5)];splash(A(7),.45);put(chirp(300,200,.5,6),w(7,1),.2);[put(pop(300+120*i),w(7,3)+i*.14,.18) for i in range(5)]
 # ===== scene 2: Baghdad, the philosopher
 c=A(8)-.05;put(impact(),c,.5);[oud(c+.05+i*.14,f,.2) for i,f in enumerate((146.8,185,220,293.7))];wh(A(9),.35);put(impact(),w(9,2)-.05,.5);chime(w(9,3),(587.3,740,880),.12)
 for k,f in ((2,None),(3,(293.7,370,440)),(4,(1568,2093,2637)),(5,None)):

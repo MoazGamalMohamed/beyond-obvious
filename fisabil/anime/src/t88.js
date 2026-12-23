@@ -1,0 +1,3 @@
+// sheet of the drawn guests and props of case 8
+import * as E from './engine.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8, KIND } from './tools8.js'; import { makeKit } from './kit8.js';
+window.go = async code => { const TL = await (await fetch('/ep8/tl_mock.json')).json(); const k = await makeKit(.5, TL); tools(k); tools6(k); tools7(k); tools8(k); const out = []; const shot = fn => { k.hide(); k.clear(); k.st.ov(fn); out.push(k.st.cv.toDataURL('image/jpeg', .9)); }; await new Function('k', 'E', 'shot', 'out', 'KIND', 'return (async()=>{' + code + '})()')(k, E, shot, out, KIND); return out; };
