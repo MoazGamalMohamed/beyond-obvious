@@ -278,7 +278,7 @@ def s_tub(S, T):
 
     def anim(t, lt, u):
         f = seg(lt, h0, h1)
-        x, z_ = lerp(-1.75, .85, f), lerp(-.35, .52, f) + 7.2 * f * (1 - f)
+        x, z_ = lerp(-1.75, .85, f), lerp(-.35, .74, f) + 7.0 * f * (1 - f)
         F.R.location = (x, .40, z_ - .20 + (.02 * math.sin(lt * 3) if f in (0, 1) else 0))
         F.R.rotation_euler = (0, lerp(-1.0, 1.0, f) * (0 < f < 1), .1)
         F.pose(t, look=(.3, .3), wide=.6 * (0 < f < 1), sad=1 - seg(lt, h1, h1 + .3), blink=lt - h1 - .5, yaw=.2 * math.sin(lt * 2))
@@ -309,7 +309,7 @@ def s_kind(S, T):
     """That is kind of you. Ziad bows to the tub, over the rim the fish blows a bubble that has the evening in it; it rises past his smile."""
     evening(6, -10, 1.)
     B, WT = bath(None, (.75, .10, 0), .86)
-    F = fishonly((.62, -.02, .33), -.35, 1.05)
+    F = fishonly((.62, -.02, .60), -.35, 1.05)
     z = H_.ziad((-.62, .30, 0), .75)
     BB = K.prim("uv_sphere", "bb", K.pbr("bbl2", (.95, .92, .70), .02, coat=1., alpha=.28, emit=(1, .7, .3), es=.12), None, segments=50, ring_count=30, radius=1)
 
@@ -319,7 +319,7 @@ def s_kind(S, T):
         hands(z, HANG, ((.26, -.42, .99, .1, .2), (-.30, -.20, 1.02, .1, .7)), k)
         K.face(z, brows=.5, lids=.15, jaw=T.amp(t, "Z"), yaw=-.10 + .15 * math.sin(lt * 1.4), pitch=.08, blink=lt - .9)
         S3.wear(z)
-        F.R.location.z = .33 + .02 * math.sin(lt * 2.2)
+        F.R.location.z = .60 + .02 * math.sin(lt * 2.2)
         F.pose(t, look=(-.4, .6), sad=0, wide=.2, yaw=-.15, blink=lt - 1.3, talk=.4 * (lt < .8))
         r = .015 + .115 * ease(seg(lt, .2, .9))
         v = max(0, lt - .9)
@@ -333,7 +333,7 @@ def s_secret(S, T):
     """And without a bill. He folds the long bill into a paper boat, looks left, looks right, sets it on her water. But don't tell anyone: a finger before his mouth, to us."""
     evening(7, 11, 1.)
     B, WT = bath(None, (.70, .25, 0), .86)
-    F = fishonly((1.05, .25, .33), -.45, .95)
+    F = fishonly((1.05, .25, .58), -.45, .95)
     b = H_.burghi()
     BT = K.empty("pb", (0, 0, 0))
     pp = K.pbr("bpp", (.96, .90, .74), .8, bump=.2, bscale=40)
@@ -355,7 +355,7 @@ def s_secret(S, T):
         BT.location = a.lerp(Vector((.40 + .12 * max(0, lt - .9), .10, .72 + .008 * math.sin(lt * 4))), ease(seg(lt, .55, .9)))
         BT.rotation_euler = (.06 * math.sin(lt * 3), .05 * math.sin(lt * 2.4), .3 + .1 * lt)
         F.pose(t, look=(-.7, .1), sad=0, wide=.1, yaw=-.35, blink=lt - .6)
-        F.R.location.z = .33 + .02 * math.sin(lt * 2.2)
+        F.R.location.z = .58 + .02 * math.sin(lt * 2.2)
         cam((lerp(.9, -.35, ease(u)), lerp(-3.0, -2.6, u), lerp(1.15, 1.25, u)), (lerp(.05, -.25, u), 0, lerp(1.0, 1.12, u)), 25, roll=lerp(.06, -.04, u))
         return {}
     return anim
@@ -402,8 +402,8 @@ def s_tremble(S, T):
     CK = []
     p = Vector((-3.2, .9, .012))
     for i in range(22):
-        nx = p + Vector((.30, q.uniform(-.16, .12), 0))
-        CK.append((K.tube("ck", [p, (p + nx) / 2 + Vector((0, q.uniform(-.05, .05), 0)), nx], .035, K.pbr("ckb", (.02, .015, .01), .95), None), i))
+        nx = p + Vector((.30, q.uniform(-.34, .28), 0))
+        CK.append((K.tube("ck", [p, (p + nx) / 2, nx], .035, K.pbr("ckb", (.02, .015, .01), .95), None), i))
         p = nx
     K.light("AREA", (-3, -3.5, 2.6), 150, (1, .74, .42), 1.4, (0, -.4, .5)).visible_glossy = False
     d = T.we(9) - T.w(9) + .6
