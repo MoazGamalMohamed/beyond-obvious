@@ -1,0 +1,6 @@
+// Case 6 cast: Ibn al-Nafis, physician of Damascus about 780 years ago: jade robe over a cream tunic, ivory turban with a wine-red cap, a trimmed black beard, a reed pen behind the ear.
+import * as THREE from 'three'; import { makeScholar } from './cast3.js'; import { T as toon, outline } from './cast.js';
+export async function makeNafis() {
+  const b = await makeScholar({ name: 'F', tops: [[0, '#0c3a34'], [.3, '#146a5c'], [.7, '#1f9080'], [1, '#2aa492']], topShade: '#5aa8a0', sleeve: '#1f9080', robe: '#1a7e70', mantle: '#125a52', inner: '#0a2e2a', tunic: '#fff0d2', sash: '#a8283a', knot: '#8a1c2e', gold: '#f0b13c', brow: ['#140c12', '#241820', '#3a2a32'], turban: { cols: ['#fffaf0', '#f2e4c8', '#fff4e0'], band: '#a8283a' }, beard: { dark: ['#140c12', '#261a22', '#4a3a42'], grey: ['#1a1016', '#30222a', '#54444c'], len: .044 } });
+  const pen = new THREE.Group(), st = outline(new THREE.Mesh(new THREE.CylinderGeometry(.0042, .0042, .2, 10), toon('#c8803a')), .0016), nib = outline(new THREE.Mesh(new THREE.ConeGeometry(.0042, .02, 10), toon('#2a1626')), .0014); nib.position.y = .11; pen.add(st, nib); pen.position.set(-.098, .088, -.01); pen.rotation.set(1.95, 0, .12); b.raw('head').add(pen); b.pen = pen; return b;
+}

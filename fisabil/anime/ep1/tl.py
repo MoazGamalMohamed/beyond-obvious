@@ -8,23 +8,37 @@ P=Wav2Vec2Processor.from_pretrained(ear.REPO2);M=Wav2Vec2ForCTC.from_pretrained(
 CH={'Y':"highpass=f=80,equalizer=f=2600:t=q:w=0.8:g=2",'N':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-2,equalizer=f=2300:t=q:w=0.8:g=2.5",'A':"highpass=f=75,equalizer=f=2400:t=q:w=0.8:g=2",'R':"highpass=f=75,equalizer=f=180:t=q:w=0.9:g=-1.5,equalizer=f=2500:t=q:w=0.8:g=2",'K':"highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-1.5,equalizer=f=2300:t=q:w=0.8:g=2.5",'T':"rubberband=pitch=1.12:formant=shifted,highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"}
 if subprocess.run("ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband",shell=True).returncode: CH['T']="asetrate=48000*1.12,aresample=48000,atempo=1/1.12,".replace('1/1.12',str(1/1.12))+"highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"
 WH=''.join(dict.fromkeys('YNT'+''.join(l[1] for l in J)));t=pk['lead'];L=[];au=[];FIX={l['i']:l['t0'] for l in json.load(open(E('FIX')))['lines']} if E('FIX') else {}
-for i,who,tts,show,_ in J:
-    t+=gap.get(str(i),pk['g'])
-    if i in FIX: t=max(FIX[i],round((t-gap.get(str(i),pk['g'])+.13)*24)/24) if L else FIX[i] # keep the old start; a longer line pushes the next ones until the pauses have absorbed it
+CF=o+'/cache.json';CA=json.load(open(CF)) if os.path.exists(CF) else {}
+def key(l): f=f"{WP}{take.get(str(l[0]),0)}/raw_{l[0]:02d}.wav";return f'{f}|{os.path.getmtime(f)}|{l[2]}|{CH[l[1]]}'
+def master(l):
+    i,who=l[:2]
+    if CA.get(str(i),{}).get('k')==key(l) and os.path.exists(f'{o}/{i:02d}.wav'): return
+    CA.pop(str(i),None)
     src=f"{WP}{take.get(str(i),0)}/raw_{i:02d}.wav";dst=f'{o}/{i:02d}.wav';F=CH[who]+",acompressor=threshold=-22dB:ratio=2.2:attack=10:release=150:makeup=3"
     pre=['ffmpeg','-hide_banner','-nostats','-y','-i',src,'-ar','48000','-ac','1'];r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',src,'-af','aresample=48000,'+F+',apad=pad_dur=1.2,ebur128=framelog=verbose','-f','null','-'],capture_output=True,text=True).stderr;I=float(re.findall(r'I:\s+(-[\d.]+)',r)[-1])
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af',f'aresample=48000,{F},volume={-14.5-I}dB,alimiter=limit=0.84:level=false:attack=3:release=60','-ar','48000','-ac','1',dst],check=True)
-    x,_s=sf.read(dst,dtype='float32');d=len(x)/48000;a=librosa.resample(x,orig_sr=48000,target_sr=16000)
-    with torch.no_grad(): lp=M(**P(a,sampling_rate=16000,return_tensors='pt')).logits.log_softmax(-1)
-    ws=ear.g2p_line(tts);tk=tts.split();sh=show.split();assert len(tk)==len(ws)==len(sh),(i,tk,ws,sh);ids=[];own=[]
-    for n,(_,ph) in enumerate(ws):
-        for p in ph:
-            q=p if p in V else p[0]
-            if q in V: ids.append(V[q]);own.append(n)
-    al,s_=torchaudio.functional.forced_align(lp,torch.tensor([ids]),blank=blank);sp=torchaudio.functional.merge_tokens(al[0],s_[0],blank=blank);u=d/lp.shape[1];W=[]
-    for n in range(len(ws)): z=[y for y,q in zip(sp,own) if q==n];W.append([round(t+max(0,z[0].start*u-.03),3),round(t+min(d,z[-1].end*u+.05),3)])
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(4) as X: list(X.map(master,J))
+for i,who,tts,show,_ in J:
+    t+=gap.get(str(i),pk['g'])
+    if i in FIX: t=max(FIX[i],round((t-gap.get(str(i),pk['g'])+.13)*24)/24) if L else FIX[i] # keep the old start; a longer line pushes the next ones until the pauses have absorbed it
+    dst=f'{o}/{i:02d}.wav'
+    x,_s=sf.read(dst,dtype='float32');d=len(x)/48000;hit=CA.get(str(i))
+    if hit: R=hit['w']
+    else:
+        a=librosa.resample(x,orig_sr=48000,target_sr=16000)
+        with torch.no_grad(): lp=M(**P(a,sampling_rate=16000,return_tensors='pt')).logits.log_softmax(-1)
+        ws=ear.g2p_line(tts);tk=tts.split();sh=show.split();assert len(tk)==len(ws)==len(sh),(i,tk,ws,sh);ids=[];own=[]
+        for n,(_,ph) in enumerate(ws):
+            for p in ph:
+                q=p if p in V else p[0]
+                if q in V: ids.append(V[q]);own.append(n)
+        al,s_=torchaudio.functional.forced_align(lp,torch.tensor([ids]),blank=blank);sp=torchaudio.functional.merge_tokens(al[0],s_[0],blank=blank);u=d/lp.shape[1];R=[]
+        for n in range(len(ws)): z=[y for y,q in zip(sp,own) if q==n];R.append([max(0,z[0].start*u-.03),min(d,z[-1].end*u+.05)])
+        CA[str(i)]=dict(k=key((i,who,tts)),w=R)
+    W=[[round(t+a_,3),round(t+b_,3)] for a_,b_ in R]
     L.append(dict(i=i,who=who,show=show,t0=round(t,3),t1=round(t+d,3),words=W));au.append((t,x,who));t+=d
-end=round(t+pk['tail'],3);n=int(end*24)+3;vo=np.zeros(int(end*48000)+10,np.float32);env={k:[0]*n for k in WH};vis={k:[0]*n for k in WH}
+json.dump(CA,open(CF,'w'),ensure_ascii=False);end=round(t+pk['tail'],3);n=int(end*24)+3;vo=np.zeros(int(end*48000)+10,np.float32);env={k:[0]*n for k in WH};vis={k:[0]*n for k in WH}
 cen={k:[] for k in WH};tmp=[]
 for a,x,who in au:
     j=int(a*48000);vo[j:j+len(x)]+=x;p=np.percentile(np.abs(x),99)

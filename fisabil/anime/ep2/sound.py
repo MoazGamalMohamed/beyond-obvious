@@ -138,6 +138,41 @@ flap(A(135)-.1,7,.32,-.6);coo(w(135,2),.2);paper(w(135,4)-.05,.45);put(boing(.3,
 put(pad([110,138.6,164.8,207.7],B(137)-A(137)+.3,.4,.6),A(137),.3);[put(bell(1568+(i%2)*200,.7,9),A(138)+.25+i*.48,.10) for i in range(3)];[put(clack(1.5),A(138)+.24+i*.483,.45) for i in range(int((B(138)-A(138))/.483)+1)]
 wh(A(139),.35);chime(w(139,1),(784,987.8,1175,1568),.16);put(impact(),w(140,3)-.05,.5);coo(w(141,1)-.1,.4);coo(w(141,1)+.55,.34);button(END-.62,293.7,.3)
 
+# ===== the extra lines (142-151) and the wordless moments
+RG=np.random.default_rng(77)
+def scratch(t,d,g=.2):
+    k=t
+    while k<t+d: l=.05+.09*RG.random();put(sweep(l,[2600+1800*RG.random(),4200+2400*RG.random()],.5,[0,1,.4,0]),k,g*(.6+.6*RG.random()));k+=l+.02
+def rip(t,g=.4,p=0): put(sweep(.17,[1400,7600],1.0,[.2,.6,1,.3]),t,g,p);put(clack(1.5),t+.16,g*.7,p)
+def steps(t,d,g=.25,r=9.):
+    for k in range(int(d*r)): put(thump(230 if k%2 else 190,90,.07,30),t+k/r,g,(-1)**k*.2)
+def fire(t,d,g=.2):
+    x=RG.standard_normal(int(d*S));x=sosfilt(butter(2,[180,1500],'band',fs=S,output='sos'),x);q=tt(d)[:len(x)];x*=np.minimum(1,np.minimum(q/.15,(d-q)/.3).clip(0))*(.7+.3*np.sin(2*np.pi*9*q));put(x/np.abs(x).max(),t,g);[put(clack(1.2+RG.random()),t+d*RG.random(),g*.9,RG.random()-.5) for _ in range(int(d*9))]
+servo(A(144)-.05,w(144,2)-A(144),.2);scratch(w(144,2)-.05,B(144)-w(144,2)+.2,.26)
+fire(A(145)-.05,B(145)-A(145)+.25,.13);fire(w(145,4)-.1,B(145)-w(145,4)+.35,.26);put(boing(.4,420),w(145,4),.22)
+put(clack(.4),w(142,1)-.08,.7);put(thump(120,50,.25,14),w(142,1)-.08,.7);put(clack(.42),w(142,1)+.14,.45);put(pad([110,130.8],1.0,.02,.7),A(142),.22)
+paper(A(143),.4);paper(A(143)+.5,.3,.4);tick(A(143),5,1.7,.14);coo(B(143)-.08,.34);button(B(143)+.25,196,.2)
+c=w(150,2)-.1;put(sweep(.75,[700,3600],.5),c-.5,.3,.4);put(clack(.7),c+.25,.8);put(bell(1175,.7,6),c+.25,.24);tick(A(150),4,c+.2-A(150),.2)
+put(pad([146.8,220,277.2,329.6],w(146,5)-A(146)+.2,.5,.3),A(146),.32);[put(bell(784*2**(j/12),1.0,4),A(146)+.25+i*.42,.10,-.5+.25*i) for i,j in enumerate((0,4,7,11,14)) if A(146)+.25+i*.42<w(146,5)]
+c=w(146,5)-.1;t1=w(146,6)-.02;put(chirp(1500,320,t1+.35-c,2),c,.2);put(sweep(t1+.35-c,[4200,700],.6),c,.35);put(thump(170,60,.3,12),t1+.35,.7);put(boing(.4,300),t1+.38,.3);flap(t1+.36,5,.32);coo(t1+.75,.2)
+splat(B(147)+.01,.75);put(boing(.35,190),B(147)+.05,.22)
+[put(bell(1568+160*(i*5%7),.6,6),A(148)+.2+i*.17,.07,math.sin(i*2)*.7) for i in range(int((B(148)-A(148))/.17))];chime(w(148,3)-.05,(784,987.8,1318.5,1568),.12)
+[put(chirp(800+120*(i%3),1300+150*(i%2),.07,16),A(149)+.05+i*.13,.16,math.sin(i*2)*.4) for i in range(int((B(149)-A(149))/.13)+2)]
+for i,t in enumerate((A(151)-.1,w(151,2)-.1,w(151,5)-.1)): put(clack(1.1),t+.02,.6);put(clack(1.5),t+.10,.45);put(sweep(.12,[5000,8000],.5,[0,1,0]),t+.02,.4);chime(t+.05,((523.3,),(659.3,987.8),(784,1046.5,1318.5,1568))[i],.16)
+# Tayf on the rolling wheel
+a,b=B(35)+.16,A(36)-.1;servo(a,b-a,.3);steps(a+.05,b-a-.15,.3,11);[put(boing(.22,330+60*(i%3)),a+.2+i*.42,.22,math.sin(i*2)*.4) for i in range(int((b-a-.3)/.42))]
+# curling
+a,b=B(46)+2.75,A(47)-.1;[put(sweep(.1,[2200,6200],.6,[0,1,.2]),a+i*.13,.32,(-1)**i*.4) for i in range(int((b-a)/.13))];put(sweep(b-a,[300,1900],.9,[.3,.7,1]),a,.3);put(chirp(400,1500,b-a,2),a,.10);put(boing(.4,260),b-.15,.35)
+# the chase and the chase back
+a,b=B(52)+.2,A(53)-.1;m=(a+b)/2;wh(a,.35,.5);steps(a+.1,m-a-.1,.28,10);[put(sweep(.16,[700,2600],.6,[0,1,0]),a+.35+i*.5,.35,.5-i*.3) for i in range(int((m-a-.4)/.5)+1)];flap(a,10,.2,-.4);flap(a+.95,10,.2,-.5)
+put(sweep(.25,[4000,900],.8),m-.05,.5);put(boing(.3,420),m,.3);steps(m+.05,b-m-.05,.34,13);flap(m,12,.3,-.3);flap(m+1.0,10,.3,.2);coo(m+.4,.3);coo(m+1.2,.3)
+# taped to the wall
+a=B(56)+.18;[rip(a+i*.13+.02,.45,-.3+.2*i) for i in range(4)];[put(chirp(520,760,.09,14),a+1.0+i*.17,.16) for i in range(6)];put(pop(700),a+1.5,.2);put(pop(560),a+2.0,.2)
+# the escape of the light
+a,b=B(102)+.2,A(103)-.1;m=(a+b)/2;warp(a-.1,m-a+.1,.4);[put(sweep(.35,[500,2600],.5),a+.2+i*.38,.3,(-1)**i*.8) for i in range(int((m-a)/.38))];put(sweep(.4,[900,4200],.7),m-.05,.4,-.5)
+for i,q in enumerate((.32,.72)): put(sweep(.22,[2600,700],.7,[0,1,0]),m+(b-m)*q,.45,-.4+.8*i);put(boing(.3,300-60*i),m+(b-m)*q+.18,.24,-.4+.8*i)
+chime(b-.35,(784,1046.5,1318.5),.10)
+
 # ===== music
 MD=os.path.dirname(os.path.abspath(__file__))+'/../mus/';CA='/tmp/mcache';os.makedirs(CA,exist_ok=True);META={}
 def meta(n):
@@ -177,7 +212,7 @@ cue('Investigations',G(75),w(79,2)-.1,ss=16,g=1,fo=.12)
 cue('Run_Amok',G(82),A(85)-.1,ss=0,g=0,fo=.25);cue('Quirky_Dog',G(87),A(88)-.12,ss=0,g=1,fo=.2)
 cue('Floating_Cities',G(88),w(93,2)-.05,ss=40,fi=.3,fo=.1)
 cue('Run_Amok',w(95,4)-.1,w(98,0)-.04,ss=48,g=1,fo=.02)
-cue('Enchanted_Valley',G(99),w(102,0)-.05,ss=8,g=2,fi=.5,fo=.1);cue('Heroic_Age',w(102,1)-.05,A(105)-.1,ss=56,g=1,fi=.01,fo=.5)
+cue('Enchanted_Valley',G(99),w(102,0)-.05,ss=8,g=2,fi=.5,fo=.1);cue('Heroic_Age',w(102,1)-.05,w(146,5)-.12,ss=56,g=1,fi=.01,fo=.12);cue('Fluffing_a_Duck',w(146,6)+.33,A(105)-.1,ss=0,g=1,fo=.2)
 cue('Carefree',G(105),A(109)-.05,ss=0,fo=.08);cue('Carefree',G(111),A(113)-.1,ss=32,fo=.12)
 cue('Investigations',w(113,1)-.04,A(115)-.1,ss=0,g=2,fi=.004,fo=.2)
 cue('Pixel_Peeker_Polka_-_faster',G(115),w(118,3)-.1,ss=0,g=-1,fo=.2);cue('Pixel_Peeker_Polka_-_faster',w(118,3)-.05,A(120)-.1,ss=32,g=0,fo=.2)
