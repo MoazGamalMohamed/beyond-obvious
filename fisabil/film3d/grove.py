@@ -1,0 +1,384 @@
+"""Kit of film 11: a golden wood of aspens with brass numbers, a census clerk with a visor and a stamp, his friend with a mustard scarf, a mole who drives, deer, a mammoth, and the roots under all of them."""
+import math
+import random
+
+import bpy
+import cast as C
+import hotel as H_
+import kit as K
+import numpy as np
+import sea5 as Z5
+import space3 as S3
+import tambora as TB
+import villa as V
+from f1015_sign import aspens, falling, wood
+from mathutils import Matrix, Vector
+
+PI = math.pi
+seg, ease, lerp = K.seg, K.ease, K.lerp
+CREAM, RED = H_.CREAM, H_.RED
+GOLD, BLACK = H_.GOLD, H_.BLACK
+WOOD = lambda: K.pbr("gwd", (.42, .20, .07), .6, coat=.2, bump=.5, bscale=7, col2=(.30, .13, .045), cscale=5)
+PAPER = lambda: K.pbr("ppr", (.94, .89, .74), .85, bump=.15, bscale=60)
+INK = lambda: K.pbr("inkk", (.05, .04, .035), .8)
+
+
+# ---------------------------------------------------------------- the two
+def burghi():
+    """Burghi the census clerk: a green visor, black sleeve garters, a pencil behind the ear, a stamp on a chain."""
+    b = C.robot()
+    H, B = bpy.data.objects["b_head"], bpy.data.objects["b_body"]
+    gr = K.pbr("vsr", (.02, .30, .10), .12, coat=1., alpha=.82, emit=(.01, .22, .06), es=.25)
+    bd = K.pbr("vsb", (.05, .10, .05), .6, bump=.3, bscale=60)
+    E = K.empty("vis", (0, .015, .385), H)
+    E.scale = (.86, .90, 1)
+    E.rotation_euler.x = -.16
+    n = 40
+    P = [(.292 * math.cos(2 * PI * i / n), .262 * math.sin(2 * PI * i / n), 0) for i in range(n + 1)]
+    K.tube("vb", P, .026, bd, E)
+    v, f, m = [], [], 26
+    for j in range(7):
+        q = j / 6
+        for i in range(m):
+            a = lerp(-PI + .22, -.22, i / (m - 1))
+            r = 1 + .62 * q * math.sin(-a) ** .6
+            v.append((.292 * math.cos(a) * (1 + .10 * q), .262 * math.sin(a) * r - .02 * q, -.015 - .055 * q ** 1.4 + .05 * q * (1 - math.sin(-a))))
+    f = [(j * m + i, j * m + i + 1, (j + 1) * m + i + 1, (j + 1) * m + i) for j in range(6) for i in range(m - 1)]
+    K.mesh("vb", v, f, gr, E).modifiers.new("t", "SOLIDIFY").thickness = .010
+    PC = K.empty("pnc", (.315, .02, .16), H)
+    PC.rotation_euler = (1.25, 0, .10)
+    K.prim("cylinder", "pc", K.pbr("pcy", (.92, .56, .05), .5, coat=.4), PC, loc=(0, 0, 0), radius=.018, depth=.34, vertices=6)
+    K.prim("cone", "pc", K.pbr("pcw", (.86, .62, .36), .8), PC, loc=(0, 0, .19), radius1=.018, radius2=.003, depth=.05, vertices=12)
+    K.prim("cylinder", "pc", K.pbr("prt", RED, .55), PC, loc=(0, 0, -.185), radius=.0185, depth=.03, vertices=16)
+    for s in (-1, 1):
+        A = bpy.data.objects["b_arm.%d" % s]
+        K.prim("torus", "ga", BLACK(), A, loc=(0, 0, -.10), major_radius=.052, minor_radius=.016, major_segments=30)
+    K.tube("chn", [(-.13, -.20, .40), (-.06, -.27, .20), (.02, -.285, .10)], .008, GOLD(), B)
+    S = K.empty("stm", (.03, -.295, .06), B)
+    V.lathe("st", [(0, -.10), (.045, -.10), (.045, -.07), (.018, -.05), (.016, -.01), (.030, .02), (.026, .05), (0, .055)], WOOD(), S, n=30)
+    K.prim("cylinder", "st", K.pbr("prt", RED, .55), S, loc=(0, 0, -.106), radius=.043, depth=.012, vertices=30)
+    return b
+
+
+def ziad(loc=(0, 0, 0), rot=0.):
+    """Ziad in the field: a brown coat, dark trousers, a mustard scarf whose end flies. S3.wear(z) after K.face()."""
+    z = C.ziad(loc, rot)
+    m, m2 = K.pbr("z_cot", (.23, .085, .03), .8, bump=.4, bscale=60), K.pbr("z_trd", (.045, .06, .05), .8, bump=.2, bscale=70)
+    for o in bpy.data.objects:
+        if o.type != "MESH":
+            continue
+        n = o.name.lower()
+        if "shirt" in n or any(k in n for k in ("pant", "trouser", "jean")):
+            for sl in o.material_slots:
+                sl.material = m if "shirt" in n else m2
+        if "snow_body" in n:
+            o.data.materials.append(m)
+            k = len(o.data.materials) - 1
+            for p in o.data.polygons:
+                if .14 < abs(p.center.x) < .60 and p.center.z > .9:
+                    p.material_index = k
+    bpy.context.view_layer.update()
+    E = K.empty("zsc", (0, 0, 0))
+    sc = K.pbr("scf", (.86, .47, .03), .95, bump=1.1, bscale=55, col2=(.70, .33, .02), cscale=14, sss=.1)
+    n = 40
+    K.tube("zs", [(.098 * math.cos(2 * PI * i / n), .100 * math.sin(2 * PI * i / n) + .004, .012 * math.sin(4 * PI * i / n)) for i in range(n + 1)], .040, sc, E)
+    K.tube("zs", [(.105 * math.cos(2 * PI * i / n), .108 * math.sin(2 * PI * i / n) + .002, -.042 + .010 * math.cos(4 * PI * i / n)) for i in range(n + 1)], .036, sc, E)
+    K.tube("zs", [(.045, -.105, -.03), (.070, -.150, -.12), (.075, -.158, -.24), (.080, -.150, -.36)], .034, sc, E, [.9, 1., 1.05, 1.1])
+    S3.HATS[z.name] = (E, z.pose.bones["FK-Head"].matrix.inverted() @ Matrix.Translation((0, .012, 1.490)))
+    return z
+
+
+# ---------------------------------------------------------------- the wood
+def light(look="gold", sunx=1., far=44):
+    """Air of the wood. gold | dusk | night | winter | spring."""
+    D = dict(gold=([(0, (.98, .70, .34)), (.15, (.98, .76, .40)), (.20, (.20, .74, .60)), (.32, (.08, .50, .56)), (1, (.02, .22, .32))], (.08, .17, .18), 4.4, (1, .80, .47), 300, (1, .84, .55)),
+             dusk=([(0, (.98, .42, .10)), (.15, (.98, .44, .10)), (.20, (.62, .36, .16)), (.32, (.05, .24, .28)), (1, (.01, .07, .10))], (.04, .08, .09), 2.4, (1, .55, .22), 200, (1, .76, .46)),
+             night=([(0, (.06, .17, .16)), (.15, (.05, .16, .15)), (.32, (.012, .06, .07)), (1, (.003, .015, .025))], (.012, .02, .02), .9, (.45, .85, .78), 70, (.65, .95, .85)),
+             winter=([(0, (.98, .78, .50)), (.15, (.98, .80, .54)), (.20, (.70, .82, .76)), (.32, (.20, .54, .62)), (1, (.05, .28, .40))], (.12, .14, .13), 2.8, (1, .80, .54), 190, (1, .92, .78)),
+             spring=([(0, (.96, .88, .52)), (.15, (.94, .88, .54)), (.20, (.20, .80, .62)), (.32, (.08, .52, .58)), (1, (.02, .26, .36))], (.11, .12, .06), 3.2, (1, .88, .58), 210, (1, .92, .70)))[look]
+    K.world(D[1], 1)
+    q = far / 44
+    H_.gradient((0, far, -12 * q), (240 * q, 180 * q), [(c[0] * (.5 if c[0] < 1 else 1), c[1]) for c in D[0]], 1.)
+    K.light("SUN", (0, 0, 9), D[2], D[3], .03, None).rotation_euler = (-.66, .75 * sunx, 0)
+    K.light("AREA", (-2.8 * sunx, -4.2, 3.6), D[4], D[5], 2.4, (0, .6, 1.2)).visible_glossy = False
+
+
+def ground(look="gold", size=(90, 60), y=22, amp=.10, z=0.):
+    """The floor of the wood; flat near the actors."""
+    c = dict(gold=((.62, .36, .05), (.34, .30, .05)), dusk=((.50, .26, .05), (.24, .20, .05)), night=((.05, .10, .06), (.03, .06, .04)), winter=((.88, .90, .84), (.70, .78, .74)), spring=((.22, .38, .05), (.36, .44, .07)))[look]
+    o = K.terrain("gr", K.pbr("grd" + look, c[0], .95, bump=1. if look != "winter" else .4, bscale=6., col2=c[1], cscale=.6), size, 170, lambda x, y_: amp * K.fbm(x * .5, y_ * .5, 2, 4) * seg(math.hypot(x, y_ + y - 1), 1.5, 5))
+    o.location = (0, y, z)
+    return o
+
+
+def number(txt, loc, s=1., par=None):
+    """A brass plate with a house number."""
+    E = K.empty("pt", loc, par)
+    E.scale = (s,) * 3
+    w = .10 + .055 * len(txt)
+    K.prim("cube", "pt", GOLD(), E, scale=(w, .012, .105), size=2, bevel=.02)
+    K.prim("cube", "pt", K.pbr("cre", CREAM, .6), E, loc=(0, -.006, 0), scale=(w - .02, .012, .085), size=2, bevel=.015)
+    V.digits(txt, INK(), .21, .006, .002, E, (0, -.024, -.055))
+    return E
+
+
+def rows(seed=1, xs=(-3.4, -2.2, -1.05, .15, 1.3, 2.5, 3.6), y=1.0, back=150, h=(5.4, 6.8), leaves=1.4, col="gold", far=True):
+    """A street of trunks near the actors and a wood behind. Returns [(x, y, 0, h)] of the near ones."""
+    q = random.Random(seed)
+    P = [(x + q.uniform(-.12, .12), y + q.uniform(-.12, .22), 0, q.uniform(*h)) for x in xs]
+    P2 = [(q.uniform(-6, 6), y + 1.4 + 2.4 * q.random(), 0, q.uniform(*h)) for _ in range(9)]
+    o = aspens(P + P2, leaves > 0, seed, max(.2, leaves))
+    if far:
+        wood(seed + 50, back, 17, y + 4.4, 34, (5, 8), None, .8)
+    return P
+
+
+def tint(col=(.30, .50, .06), col2=(.46, .60, .10), glow=.10):
+    """Change the leaves of all aspens (asg) and falling leaves: green of spring and summer."""
+    return K.pbr("asg", col, .55, sss=.3, emit=tuple(.8 * c for c in col), es=glow, col2=col2, cscale=5)
+
+
+# ---------------------------------------------------------------- the office
+def sheet(w=.21, h=.297, par=None, loc=(0, 0, 0), rot=(0, 0, 0), lines=6, stamp=None):
+    """A form: boxes and lines, optionally a round red stamp."""
+    E = K.empty("sh", loc, par)
+    E.rotation_euler = rot
+    K.prim("cube", "sh", PAPER(), E, scale=(w / 2, .002, h / 2), size=2)
+    for i in range(lines):
+        z = h * (.34 - .72 * i / max(1, lines - 1))
+        K.prim("cube", "sh", INK(), E, loc=(-.04 * w, -.003, z), scale=(w * (.32 if i % 2 else .26), .0012, h * .008), size=2)
+        K.prim("cube", "sh", K.pbr("frb", (.10, .30, .26), .8), E, loc=(w * .37, -.003, z), scale=(w * .045, .0012, w * .045), size=2)
+    if stamp:
+        K.prim("torus", "sh", K.pbr("prt", RED, .55), E, loc=(.12 * w, -.004, -.10 * h), rot=(PI / 2, .3, 0), major_radius=w * .20, minor_radius=w * .018, major_segments=40)
+        K.prim("cube", "sh", K.pbr("prt", RED, .55), E, loc=(.12 * w, -.004, -.10 * h), rot=(0, .3, 0), scale=(w * .15, .0015, w * .035), size=2)
+    return E
+
+
+def hold(b, E, side, off=(0, -.06, .20), rot=(0, 0, 0)):
+    """Keep E upright in Burghi's hand (side 1 = +x hand), turned with him; call after C.act and place."""
+    bpy.context.view_layer.update()
+    p = bpy.data.objects["b_hand.%d" % side].matrix_world.translation
+    a = b.rotation_euler.z
+    E.location = (p.x + off[0] * math.cos(a) - off[1] * math.sin(a), p.y + off[0] * math.sin(a) + off[1] * math.cos(a), p.z + off[2])
+    E.rotation_euler = (rot[0], rot[1], rot[2] + a)
+
+
+def tower(loc, n=30, w=.30, seed=1, lean=.0):
+    """A pile of forms that should have fallen long ago."""
+    q = random.Random(seed)
+    E = K.empty("tw", loc)
+    x = 0.
+    for i in range(n):
+        x += q.uniform(-.006, .006) + lean
+        K.prim("cube", "tw", K.pbr("ppa%d" % (i % 3), ((.94, .89, .74), (.86, .78, .58), (.96, .92, .82))[i % 3], .9), E, loc=(x, q.uniform(-.008, .008), .016 + .032 * i), rot=(0, 0, q.uniform(-.10, .10)), scale=(w / 2, w * .68, .0145), size=2, bevel=.003)
+    return E
+
+
+def stump(loc=(0, 0, 0), r=.62, h=.78, seed=1):
+    """A desk: a cut trunk with year rings."""
+    E = K.empty("stp", loc)
+    n = 60
+    f = lambda a: r * (1 + .05 * math.sin(3 * a + seed) + .035 * math.sin(7 * a))
+    v = [(f(2 * PI * i / n) * k, 0, 0) for i in range(0) for k in (1,)]
+    for zz, k in ((0, 1.35), (.10 * h, 1.12), (.4 * h, 1.0), (h, .98)):
+        v += [(f(2 * PI * i / n) * k * math.cos(2 * PI * i / n), f(2 * PI * i / n) * k * math.sin(2 * PI * i / n), zz) for i in range(n)]
+    K.mesh("sp", v, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(3) for i in range(n)], K.pbr("asb", (.86, .82, .68), .8, bump=.5, bscale=18, col2=(.66, .62, .46), cscale=6), E)
+    T = K.mesh("sp", [(0, 0, h)] + [(f(2 * PI * i / n) * .98 * k / 14 * math.cos(2 * PI * i / n), f(2 * PI * i / n) * .98 * k / 14 * math.sin(2 * PI * i / n), h) for k in range(1, 15) for i in range(n)],
+               [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [(1 + (k - 1) * n + i, 1 + k * n + i, 1 + k * n + (i + 1) % n, 1 + (k - 1) * n + (i + 1) % n) for k in range(1, 14) for i in range(n)], TB.painted("rng", .7, .1, 20.), E)
+    TB.paint(T, lambda c, nn: TB.mix((.86, .62, .32), (.56, .32, .12), .5 + .5 * math.sin(math.hypot(c.x, c.y) / r * 70 + 2 * K.fbm(c.x * 3, c.y * 3, 1, 3))))
+    for i in range(9):
+        a = i * .7 + 3.6
+        K.prim("ico_sphere", "sp", INK(), E, loc=(f(a) * .985 * math.cos(a), f(a) * .985 * math.sin(a), h * (.25 + .6 * ((i * .37) % 1))), rot=(0, 0, a + PI / 2), scale=(.07, .012, .018), subdivisions=3)
+    return E
+
+
+def lampdesk(par=None, loc=(0, 0, 0), s=1., watt=14):
+    """A brass lamp with a green glass shade."""
+    E = K.empty("dl", loc, par)
+    E.scale = (s,) * 3
+    V.lathe("dl", [(0, 0), (.09, 0), (.09, .018), (.03, .035), (.013, .06), (.013, .30), (0, .30)], GOLD(), E, n=40)
+    n = 24
+    K.mesh("dl", [(x, .085 * math.cos(PI * i / n), .28 + .075 * math.sin(PI * i / n)) for x in (-.15, .15) for i in range(n + 1)], [(i, i + 1, n + 2 + i, n + 1 + i) for i in range(n)], K.pbr("gsh", (.01, .30, .12), .12, coat=1., emit=(.01, .34, .10), es=.8), E).modifiers.new("t", "SOLIDIFY").thickness = .008
+    K.prim("cylinder", "dl", K.pbr("dlb", (1, .8, .5), .5, emit=(1, .74, .36), es=6.), E, loc=(0, 0, .30), rot=(0, PI / 2, 0), radius=.022, depth=.22, vertices=20)
+    L = K.light("POINT", (0, 0, 0), watt, (1, .76, .42), .06)
+    L.parent, L.location = E, (0, -.02, .25)
+    return E
+
+
+# ---------------------------------------------------------------- under the ground
+def roots(P, r=.08, mat=None, seed=1, hairs=6):
+    """Glowing roots along the paths P (lists of points)."""
+    q = random.Random(seed)
+    m = mat or K.pbr("rtg", (.95, .42, .06), .5, emit=(1, .38, .04), es=.42)
+    m2 = K.pbr("rth", (.80, .34, .06), .6, emit=(1, .36, .04), es=.25)
+    for p in P:
+        n = len(p)
+        K.tube("rt", p, r, m, None, [lerp(1.25, .7, i / (n - 1)) for i in range(n)])
+        for _ in range(hairs):
+            a = Vector(p[q.randrange(n)])
+            d = Vector((q.gauss(0, 1), q.gauss(0, .5), -abs(q.gauss(0, 1)))).normalized()
+            L = q.uniform(.25, .8)
+            K.tube("rt", [a, a + d * L * .5 + Vector((q.gauss(0, .06), 0, 0)), a + d * L], r * .30, m2, None, [1.2, .7, .12])
+
+
+class Mole:
+    """The driver: velvet black, big claws, a miner's lamp, and small round spectacles that do not help. Faces -y, sits at z = 0, .8 high."""
+
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1.):
+        E = self.E = K.empty("mol", loc)
+        E.rotation_euler.z, E.scale = rot, (s,) * 3
+        fu = K.pbr("mof", (.060, .045, .055), .95, bump=1.3, bscale=60, col2=(.030, .022, .03), cscale=6, sss=.1)
+        sk = K.pbr("mos", (.86, .40, .24), .5, sss=.4)
+        B = self.B = K.empty("mb", (0, 0, .30), E)
+        K.prim("ico_sphere", "mo", fu, B, scale=(.27, .25, .33), subdivisions=5)
+        H = self.H = K.empty("mh", (0, -.06, .30), B)
+        K.prim("ico_sphere", "mo", fu, H, scale=(.215, .21, .19), subdivisions=5)
+        K.tube("mo", [(0, -.12, -.02), (0, -.25, -.03), (0, -.34, .0)], .085, fu, H, [1.2, .85, .5])
+        self.N = K.prim("ico_sphere", "mo", sk, H, loc=(0, -.375, .008), scale=(.052, .045, .045), subdivisions=4)
+        for q in (-1, 1):
+            K.prim("torus", "mo", GOLD(), H, loc=(q * .075, -.200, .070), rot=(PI / 2 - .2, 0, q * .3), major_radius=.052, minor_radius=.008, major_segments=36)
+            K.tube("mo", [(q * .050, -.196, .062), (q * .075, -.204, .056), (q * .100, -.194, .062)], .008, K.pbr("mol", (.70, .58, .50), .6), H)
+            for k in range(3):
+                K.tube("mo", [(q * .03, -.33, -.03), (q * .13, -.36, -.03 + .03 * k), (q * .20, -.34, -.05 + .055 * k)], .0035, K.pbr("mol", (.70, .58, .50), .6), H, [1, .8, .3])
+        V.lathe("mo", [(.205, .0), (.225, .008), (.200, .02), (.185, .10), (.10, .155), (0, .165)], K.pbr("mhl", (.90, .52, .03), .35, coat=.8), H, n=50).location = (0, .01, .105)
+        LM = K.empty("ml", (0, -.195, .19), H)
+        K.prim("cylinder", "mo", GOLD(), LM, rot=(PI / 2, 0, 0), radius=.045, depth=.04, vertices=30, bevel=.006)
+        K.prim("cylinder", "mo", K.pbr("mll", (1, .9, .6), .3, emit=(1, .78, .40), es=9.), LM, loc=(0, -.022, 0), rot=(PI / 2, 0, 0), radius=.034, depth=.01, vertices=30)
+        self.L = K.light("SPOT", (0, 0, 0), 120, (1, .80, .46), .03, (0, -4, 0), angle=58, blend=.6)
+        self.L.parent = LM
+        self.L.location, self.L.rotation_euler = (0, -.05, 0), (PI / 2 - .08, 0, PI)
+        self.arms = []
+        for q in (-1, 1):
+            A = K.empty("ma", (q * .22, -.06, .08), B)
+            K.tube("mo", [(0, 0, 0), (q * .06, -.09, -.05), (q * .03, -.18, -.04)], .070, fu, A, [1.1, 1, .8])
+            K.prim("ico_sphere", "mo", sk, A, loc=(q * .02, -.225, -.035), scale=(.078, .060, .035), subdivisions=4)
+            for k in range(4):
+                a = (k - 1.5) * .34
+                K.tube("mo", [(q * .02 + .05 * math.sin(a), -.265, -.035), (q * .02 + .085 * math.sin(a), -.325, -.050)], .016, K.pbr("clw", (.95, .88, .70), .35, coat=.5), A, [1.1, .25])
+            self.arms.append((A, q))
+        for q in (-1, 1):
+            K.prim("ico_sphere", "mo", sk, E, loc=(q * .13, -.15, .03), scale=(.06, .11, .035), subdivisions=4)
+
+    def pose(self, t, arms=(.3, .3), nod=0., yaw=0., tilt=0., lean=0., hop=0.):
+        self.B.location.z, self.B.rotation_euler = .30 + hop, (lean, 0, 0)
+        self.H.rotation_euler = (nod, tilt, yaw)
+        self.N.scale = (.052 * (1 + .12 * math.sin(t * 19)), .045, .045 * (1 - .12 * math.sin(t * 19)))
+        for (A, q), a in zip(self.arms, arms):
+            A.rotation_euler = (-a, 0, 0)
+
+
+# ---------------------------------------------------------------- those who come at night, and one who came long ago
+class Deer:
+    """A mule deer: ears like spoons, thin legs, a pale mask, very large eyes. 1.05 at the shoulder with s = 1; faces -y."""
+
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1., antlers=True, col=(.46, .24, .10)):
+        E = self.E = K.empty("dee", loc)
+        E.rotation_euler.z, E.scale = rot, (s,) * 3
+        fu = K.pbr("def%.2f" % col[0], col, .95, bump=.9, bscale=40, col2=tuple(.70 * c for c in col), cscale=4., sss=.1)
+        cr = K.pbr("dec", (.90, .80, .60), .9, bump=.8, bscale=40)
+        hf = K.pbr("goh", (.05, .03, .02), .5)
+        B = self.B = K.empty("db", (0, 0, .86), E)
+        K.prim("ico_sphere", "de", fu, B, loc=(0, .16, .02), scale=(.21, .46, .235), subdivisions=5)
+        K.prim("ico_sphere", "de", fu, B, loc=(0, -.17, .03), scale=(.185, .25, .225), subdivisions=5)
+        K.prim("ico_sphere", "de", cr, B, loc=(0, .10, -.07), scale=(.165, .40, .17), subdivisions=5)
+        K.prim("ico_sphere", "de", cr, B, loc=(0, .56, .06), scale=(.13, .09, .14), subdivisions=4)
+        self.T = K.prim("ico_sphere", "de", fu, B, loc=(0, .65, .06), scale=(.035, .05, .10), subdivisions=3)
+        self.legs = []
+        for x, y in ((-.11, -.26), (.11, -.26), (-.11, .42), (.11, .42)):
+            A = K.empty("dl", (x, y, -.05), B)
+            K.tube("de", [(0, 0, .06), (0, .015 * (y > 0), -.30), (0, -.02, -.78)], .046, fu, A, [1.9, 1., .72])
+            K.prim("cylinder", "de", hf, A, loc=(0, -.025, -.785), radius=.042, depth=.06, vertices=24, bevel=.012)
+            self.legs.append(A)
+        N = self.N = K.empty("dn", (0, -.33, .10), B)
+        K.tube("de", [(0, .10, -.10), (0, -.03, .10), (0, -.12, .34)], .110, fu, N, [1.35, 1., .75])
+        K.tube("de", [(0, .02, -.12), (0, -.10, .10), (0, -.175, .30)], .066, cr, N, [1.2, 1., .7])
+        H = self.H = K.empty("dh", (0, -.14, .42), N)
+        K.prim("ico_sphere", "de", fu, H, loc=(0, 0, .02), scale=(.130, .145, .135), subdivisions=5)
+        K.tube("de", [(0, -.06, -.01), (0, -.18, -.045), (0, -.25, -.055)], .082, cr, H, [1.05, .85, .68])
+        K.prim("ico_sphere", "de", BLACK(), H, loc=(0, -.298, -.035), scale=(.042, .026, .030), subdivisions=4)
+        self.mo = K.prim("uv_sphere", "de", K.pbr("sumo", (.26, .03, .005), .5), H, loc=(0, -.292, -.085), scale=(.030, .014, .006), segments=18, ring_count=12)
+        self.ears = []
+        for q in (-1, 1):
+            A = K.empty("de", (q * .095, .03, .105), H)
+            A.rotation_euler = (0, q * .95, 0)
+            K.prim("ico_sphere", "de", fu, A, loc=(0, .01, .16), scale=(.068, .022, .175), subdivisions=4)
+            K.prim("ico_sphere", "de", K.pbr("dei", (.90, .56, .40), .8, sss=.3), A, loc=(0, -.006, .165), scale=(.048, .015, .140), subdivisions=4)
+            self.ears.append((A, q))
+            if antlers:
+                an = K.pbr("ant", (.66, .48, .26), .6, bump=.8, bscale=30)
+                K.tube("de", [(q * .05, .03, .13), (q * .13, .08, .30), (q * .25, .06, .46), (q * .27, .02, .64)], .024, an, H, [1.3, 1, .8, .25])
+                K.tube("de", [(q * .13, .08, .30), (q * .12, -.02, .44), (q * .15, -.05, .56)], .020, an, H, [1, .8, .25])
+                K.tube("de", [(q * .25, .06, .46), (q * .36, .05, .56), (q * .38, .02, .68)], .018, an, H, [1, .8, .25])
+        self.eyes = Z5.eyes(H, .052, .075, -.100, .045)
+        self.SP = K.tube("de", [(0, 0, -.02), (.0, -.05, -.04), (.0, -.10, -.02)], .012, K.pbr("spr", (.26, .52, .05), .6, emit=(.12, .4, .02), es=.2), H, [1, .9, .3])
+        self.SP.location = (.02, -.29, -.09)
+
+    def pose(self, t, walk=0., look=(0, 0), wide=0., blink=9., neck=0., nod=0., yaw=0., mouth=0., chew=0., ears=0., hop=0., sprig=False, amp=.42):
+        """neck 0 up .. 1 eats from the ground."""
+        for A, p in zip(self.legs, (0, PI, PI, 0)):
+            A.rotation_euler.x = amp * math.sin(walk + p) * (walk != 0)
+        self.B.location.z = .86 + hop
+        self.N.rotation_euler = (1.75 * neck, 0, yaw * .4)
+        self.H.rotation_euler = (nod - .55 * neck, .10 * chew * math.sin(t * 9), yaw * .6)
+        self.T.rotation_euler.z = .5 * math.sin(t * 11)
+        for A, q in self.ears:
+            A.rotation_euler = (0, q * (.95 - .25 * ears + .10 * math.sin(t * 2.3 + q)), 0)
+        Z5.look(self.eyes, look[0], look[1], .052, blink, wide)
+        self.mo.scale = (.030, .014, .005 + .016 * mouth + .008 * chew * abs(math.sin(t * 9)))
+        self.SP.scale = (1, 1, 1) if sprig else (.001,) * 3
+
+
+def shoot(loc, h=.35, seed=1, par=None, col=(.26, .52, .05)):
+    """A young aspen: a green spear with small round leaves. Returns (E, [leaf empties])."""
+    q = random.Random(seed)
+    E = K.empty("sht", loc, par)
+    m, l = K.pbr("shs", (.42, .50, .10), .6, sss=.2), K.pbr("shl%.2f" % col[0], col, .5, sss=.35, emit=(col[0] * .6, col[1] * .8, 0), es=.22)
+    K.tube("so", [(0, 0, -.02), (.01, 0, h * .5), (0, 0, h)], .011 + .012 * h, m, E, [1.2, .9, .3])
+    out = []
+    for i in range(max(3, int(9 * h ** .5 + 1))):
+        g, a = lerp(.35, 1., (i + .5) / max(3, int(9 * h ** .5 + 1))), i * 2.4 + q.random()
+        A = K.empty("lf", (0, 0, h * g), E)
+        A.rotation_euler = (0, .9 - .5 * g, a)
+        r = .045 * (.6 + h ** .5)
+        K.tube("so", [(0, 0, 0), (r * .5, 0, .01), (r, 0, .0)], .004, m, A)
+        n = 14
+        K.mesh("so", [(r * 1.9 + r * math.cos(2 * PI * k / n) * (1 + .15 * (k == 0)), r * .92 * math.sin(2 * PI * k / n), .12 * r * math.cos(4 * PI * k / n)) for k in range(n)], [tuple(range(n))], l, A, smooth=False).modifiers.new("t", "SOLIDIFY").thickness = .004
+        out.append((A, q.random() * 6))
+    return E, out
+
+
+def shiver(S, t, k=1.):
+    """The leaves of shoots tremble."""
+    for _, L in S:
+        for A, p in L:
+            A.rotation_euler.x = .55 * k * math.sin(t * 17 + p * 3) * (.6 + .4 * math.sin(t * 3 + p))
+
+
+class Mammoth(H_.Elephant):
+    """An elephant who wears a carpet."""
+
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1.35):
+        super().__init__(loc, rot, s, (.27, .115, .045), False)
+        q = random.Random(4)
+        m = K.pbr("mam", (.30, .12, .04), .95, bump=1.4, bscale=22, col2=(.17, .06, .02), cscale=3., sss=.1)
+        for par, n, sc, c, L in ((self.B, 520, (.70, 1.04, .72), (0, .10, .10), .46), (self.B, 260, (.62, .60, .66), (0, -.42, .18), .50), (self.H, 170, (.44, .42, .52), (0, .08, .12), .30)):
+            v, f = [], []
+            for _ in range(n):
+                a, z = q.uniform(0, 2 * PI), q.uniform(-.35, .97)
+                r = math.sqrt(1 - z * z)
+                if par is self.H and math.sin(a) < -.35 and z < .72:
+                    continue
+                p = Vector((c[0] + sc[0] * r * math.cos(a), c[1] + sc[1] * r * math.sin(a), c[2] + sc[2] * z))
+                o = Vector((r * math.cos(a), r * math.sin(a), 0))
+                l, w = L * q.uniform(.7, 1.3), q.uniform(.035, .07)
+                s_ = Vector((-math.sin(a), math.cos(a), 0)) * w
+                n0 = len(v)
+                v += [p - s_, p + s_, p + o * .10 + Vector((0, 0, -l * .55)) + s_ * .8, p + o * .10 + Vector((0, 0, -l * .55)) - s_ * .8, p + o * .06 + Vector((q.gauss(0, .03), 0, -l))]
+                f += [(n0, n0 + 1, n0 + 2, n0 + 3), (n0 + 3, n0 + 2, n0 + 4)]
+            K.mesh("mm", v, f, m, par)
+        for A, _ in self.ears:
+            A.scale = (.50, .8, .50)
+        iv = K.pbr("elt", (.95, .88, .70), .3, coat=.5)
+        for k in (-1, 1):
+            K.tube("mm", [(k * .22, -.36, -.22), (k * .42, -.85, -.70), (k * .52, -1.40, -.62), (k * .30, -1.72, -.10), (k * .08, -1.66, .22)], .080, iv, self.H, [1.25, 1.1, .9, .6, .2])
+        K.prim("ico_sphere", "mm", m, self.H, loc=(0, .05, .46), scale=(.26, .26, .22), subdivisions=4)
