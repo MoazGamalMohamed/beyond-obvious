@@ -103,9 +103,8 @@ def s_pane(S, T):
     fr = K.pbr("wfr", (.88, .82, .70), .5, coat=.3, bump=.2, bscale=20)
     for x, z, a, c in ((-.86, 1.42, .05, .72), (.86, 1.42, .05, .72), (0, .72, .90, .06), (0, 2.12, .90, .05), (0, 1.42, .018, .70)):
         K.prim("cube", "w1", fr, None, loc=(x, -.02, z), scale=(a, .07, c), bevel=.012, size=2)
-    n = 90
-    FR = K.mesh("fr", [(lerp(-.83, .83, i / n), .02, lerp(.76, 2.08, j / 70)) for j in range(71) for i in range(n + 1)], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(70) for i in range(n)], K.pbr("frs", (.86, .94, 1), .9, sss=.3, alpha=.93, bump=.8, bscale=24))
-    base = [w.co.copy() for w in FR.data.vertices]
+    n, m = 120, 26                                              # frost: rings from the wiped hole out to the frame
+    FR = K.mesh("fr", [(0, 0, 0)] * (n * (m + 1)), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)], K.pbr("frs", (.86, .94, 1), .9, sss=.3, alpha=.93, bump=.8, bscale=24))
     SI = K.prim("cube", "si", fr, None, loc=(0, -.16, .62), scale=(1.05, .20, .05), bevel=.015, size=2)
     from f415_snow import snowcap
     snowcap(None, (0, -.18, .70), (.95, .15, .08), 5)
@@ -124,11 +123,16 @@ def s_pane(S, T):
         s = math.sin(lt * 9)
         k = ease(seg(lt, .25, 1.2))
         cx, cz = .10 * math.sin(lt * 7) * (1 - .5 * k), 1.52 + .07 * math.cos(lt * 7)
-        for i, c in enumerate(base):
-            d = math.hypot((c.x - cx) / 1.05, c.z - cz) + .05 * K.fbm(c.x * 7, c.z * 7, 0, 3)
-            FR.data.vertices[i].co = c if d > .43 * k else (c.x, 9, c.z)          # the wiped hole
+        for i in range(n):
+            a = 2 * PI * i / n
+            ca, sa = math.cos(a), math.sin(a)
+            h = .43 * k * (1 + .07 * K.fbm(ca * 2.2, sa * 2.2, 0, 3)) + 1e-3
+            q = min((.84 - cx * (1 if ca > 0 else -1)) / max(abs(ca), 1e-4), ((2.09 - cz) if sa > 0 else (cz - .75)) / max(abs(sa), 1e-4))
+            for j in range(m + 1):
+                f = j / m
+                r_ = lerp(min(h, q), q, f)
+                FR.data.vertices[j * n + i].co = (cx + ca * r_, .02 - .05 * k * math.exp(-f * 16), cz + sa * r_)
         FR.data.update()
-        me = FR.data
         place(b, .02 * s, .50, .02, .06 * s)
         b.rotation_euler.x = .10
         C.act(t, T.amp(t, "B"), look=(.6 * math.sin(lt * 2.2), .4), wide=.6, brow=-.5, tilt=.10 * math.sin(lt * 2), arms=(1.9 + .2 * s, .6), blink=lt - 1.5)
@@ -266,26 +270,26 @@ def s_watch(S, T):
         Z5.look(e, .8 * sc_, .8, .17, lt - 1.6)
         for i, (s, p) in enumerate(SA):
             a = lt * .55 + i * 1.15 - .9
-            P = Vector((2.6 * math.sin(a), 2.6 - .2 * i, 3.35 + .25 * math.cos(a * 1.3)))
+            P = Vector((-1.75 + 1.75 * i + .35 * math.sin(a), 1.5 - .3 * (i == 1), 2.62 + .30 * (i == 1) + .10 * math.sin(lt * 1.3 + i * 2)))
             s.location = P
             d = Vector((0, 3.4, 1.9)) - P
             s.rotation_euler = d.to_track_quat("-Y", "Z").to_euler()
-            s.scale = (.85,) * 3
+            s.scale = (1.05,) * 3
             BM[i].scale = (1 + .06 * math.sin(lt * 5 + i),) * 2 + (min(1.0, d.length / 3.0),)
             p.location.x = .014 * math.sin(lt * 4 + i)
         for i in range(n):
             q = i / (n - 1)
             x = lerp(-.32, .32, q)
             y = .055 * math.sin(q * 60 - lt * 14) * (.25 + .75 * math.exp(-((q - .5) / .12) ** 2)) * (.6 + .4 * math.sin(lt * 5))
-            a = PI / 2 + .45 + y * 4
+            a = PI / 2 + .10 + y * 7
             for w in (0, 1):
-                WV.data.vertices[2 * i + w].co = (x, -.02 - .204 * math.sin(a - .03 * w), 1.02 - .204 * math.cos(a - .03 * w) * -1)
+                WV.data.vertices[2 * i + w].co = (x, -.02 - .204 * math.sin(a - .09 * w), 1.02 - .204 * math.cos(a - .09 * w) * -1)
         WV.data.update()
         ND.rotation_euler.y = .10 * math.sin(lt * 14)
         DR.rotation_euler = (lt * .8, PI / 2, 0)
         hands(z, HANG, ((.44, -.44, 1.34, .5, .2), (-.20, -.16, 1.52, .3, .6)), ease(seg(lt, .1, .5)))
         K.face(z, brows=.35, lids=0, jaw=T.amp(t, "Z"), yaw=lerp(.10, -.45, ease(seg(lt, 1.4, 2.2))), pitch=lerp(0, -.12, u), blink=lt - .9)
-        cam((lerp(-1.5, .5, ease(u)), lerp(-4.4, -4.9, u), lerp(.8, 1.5, u)), (lerp(-.1, .05, u), .8, lerp(1.45, 1.75, u)), 25, roll=lerp(.07, -.05, u))
+        cam((lerp(-1.5, .5, ease(u)), lerp(-4.4, -4.9, u), lerp(.8, 1.5, u)), (lerp(-.1, .05, u), .8, lerp(1.50, 1.70, u)), 25, roll=lerp(.07, -.05, u))
         return {}
     return anim
 
@@ -387,7 +391,7 @@ def s_late(S, T):
     summer(1.1, (0, 0, 1))
     K.terrain("bh", TB.painted("snd"), (16, 9), 90, lambda x, y: .05 * K.fbm(x, y, 1, 4) - .14 * seg(y, 1.6, 3)).location = (0, -.4, 0)
     TB.paint(bpy.data.objects["bh"] if "bh" in bpy.data.objects else [o for o in bpy.data.objects if o.name.startswith("bh")][0], lambda c, n: TB.mix(TB.SAND, (.62, .40, .17), .5 + K.fbm(c.x * 2, c.y * 2, 0, 3)))
-    TB.sea((.0, .34, .46), -.02)
+    TB.sea((.0, .34, .46), -.09)
     SU, R, e, mo = goldsun((1.25, 7.0, 1.75), 1.75, .95)
     CK = [K.prim("ico_sphere", "ck", K.pbr("gck2", (1, .22, .10), .6, emit=(1, .12, .04), es=.5), SU, loc=(q * .92, -1.42, -.22), scale=(.24, .05, .15), subdivisions=4) for q in (-1, 1)]
     b = V.burghi(False)
@@ -505,8 +509,8 @@ def s_key(S, T):
     V.lathe("cu", [(.03, 0), (.055, .02), (.068, .09), (.062, .09), (.048, .025), (0, .02)], K.pbr("tpc", (.92, .94, .96), .15, coat=1.), None, n=40).location = (.42, .20, 0)
     cn = V.candle((-.50, .30, 0), .15)
     SP = [(K.prim("ico_sphere", "sp", K.pbr("spk3", (1, .5, .3), .4, emit=(1, .30, .10), es=6.), None, subdivisions=2, radius=.0045), i) for i in range(14)]
-    K.light("AREA", (-.9, -.7, .8), 5, (1, .68, .36), .3, (0, 0, .08))
-    RL = K.light("AREA", (.9, .9, .9), 9, (1, .16, .08), .4, (0, 0, .08))
+    K.light("AREA", (-.7, -.8, .7), 16, (1, .70, .40), .3, (0, 0, .08))
+    RL = K.light("AREA", (.9, .9, .9), 9, (1, .22, .10), .4, (0, 0, .08))
     HL = K.light("POINT", (0, -.17, .11), 0, (1, .4, .15), .02)
 
     def anim(t, lt, u):
@@ -547,7 +551,7 @@ def s_who(S, T):
         d = tap(lt + 2.1)
         KA.rotation_euler.x = .085 * d
         k = ease(seg(lt, .0, .5))
-        place(b, -.18, .02, lerp(-.62, -.10, k), .10)
+        place(b, -.18, .02, lerp(-.55, .16, k), .10)
         C.act(t, T.amp(t, "B"), look=(lerp(.7, -.6, ease(seg(lt, 1., 1.2))), -.4), wide=.9, brow=-.6, nod=.08 + .03 * d, tilt=.06, arms=(.5, .5), blink=lt - .8)
         cam((lerp(.9, -.2, ease(u)), lerp(-2.3, -1.9, u), lerp(1.50, 1.62, u)), (.03, 0, lerp(1.42, 1.46, u)), 28, roll=lerp(.08, -.06, u))
         return {}
@@ -609,7 +613,13 @@ def redlights(n=110):
     """Curtains of red light, the kind that comes down to the tropics once in a lifetime."""
     O = []
     for i, (c, y, h, w) in enumerate((((1, .03, .05), 17, 1.6, 5.2), ((1, .10, .22), 20, 2.6, 6.2), ((.75, .02, .20), 23, 4.4, 6.8))):
-        o = K.mesh("rl", [(0, 0, 0)] * (3 * (n + 1)), [(k + j * (n + 1), k + 1 + j * (n + 1), n + 2 + k + j * (n + 1), n + 1 + k + j * (n + 1)) for j in (0, 1) for k in range(n)], K.pbr("rlm%d" % i, c, 1., alpha=.30, emit=c, es=.85))
+        ms = [K.pbr("rlm%d%d" % (i, j), c, 1., alpha=al, emit=c, es=1.0) for j, al in enumerate((.05, .16, .30, .26, .20, .15, .10, .06, .03))]
+        N = len(ms) + 1
+        o = K.mesh("rl", [(0, 0, 0)] * (N * (n + 1)), [(k + j * (n + 1), k + 1 + j * (n + 1), n + 2 + k + j * (n + 1), n + 1 + k + j * (n + 1)) for j in range(N - 1) for k in range(n)], ms[0])
+        for m in ms[1:]:
+            o.data.materials.append(m)
+        for q, pl in enumerate(o.data.polygons):
+            pl.material_index = q // n
         o.visible_shadow = False
         O.append((o, i, y, h, w))
 
@@ -619,8 +629,9 @@ def redlights(n=110):
                 x = lerp(-20, 20, q / n)
                 d = 1.4 * math.sin(x * .33 + lt * .7 + i * 2) + .6 * math.sin(x * .9 - lt * 1.1 + i)
                 b = .6 * math.sin(x * .27 + i) + .25 * math.sin(x * 1.7 + lt * 1.5)
-                for j in range(3):
-                    o.data.vertices[q + j * (n + 1)].co = (x + .25 * j, y + d, h + b + w * j / 2 * (1 + .25 * math.sin(x * .6 + lt + i)))
+                for j in range(10):
+                    f = j / 9
+                    o.data.vertices[q + j * (n + 1)].co = (x + .5 * f, y + d, h + b * (1 - .5 * f) + w * f ** 1.3 * (1 + .18 * math.sin(x * .6 + lt + i) + .10 * math.sin(x * 4.7 + i)))
             o.data.update()
     return move
 
@@ -659,14 +670,14 @@ def s_speak(S, T):
     K.world((.004, .002, .006), 1)
     stars(170, 96, 9, (34, 24), .035)
     R0 = 3.3
-    SM = K.pbr("sns", (.85, .16, .01), .9, emit=(1, .20, .012), es=1.05, col2=(1, .42, .03), cscale=2.4, bump=1., bscale=6)
+    SM = K.pbr("sns", (.85, .16, .01), .9, emit=(1, .13, .005), es=.62, col2=(1, .42, .03), cscale=2.4, bump=1., bscale=6)
     SU = K.empty("su", (0, 6, 0))
     o = K.prim("uv_sphere", "s0", SM, SU, scale=(R0,) * 3, segments=200, ring_count=130)
     base = [w.co.copy() for w in o.data.vertices]
     e = Z5.eyes(SU, .42, .85, -3.02, .75)
     MO = K.prim("uv_sphere", "mo", K.pbr("smo", (.10, .008, .004), .8), SU, loc=(0, -3.15, -.75), scale=(.5, .10, .1), segments=50, ring_count=30)
     BR = [K.tube("br", [(q * .45, -3.05, 1.42), (q * .90, -2.95, 1.62), (q * 1.35, -2.72, 1.45)], .075, K.pbr("sbr", (.30, .03, .01), .8), SU, taper=(.7, 1.2, .5)) for q in (-1, 1)]
-    fm = [K.pbr("flr%d" % i, c, .6, emit=c2, es=e_) for i, (c, c2, e_) in enumerate((((1, .3, .05), (1, .13, .008), 1.7), ((1, .5, .1), (1, .30, .03), 2.2)))]
+    fm = [K.pbr("flr%d" % i, c, .6, emit=c2, es=e_) for i, (c, c2, e_) in enumerate((((1, .3, .05), (1, .08, .003), 1.0), ((1, .5, .1), (1, .24, .015), 1.3)))]
     LP = []
     for i, (a, w, h) in enumerate(((.55, .20, 1.3), (1.05, .13, .8), (2.15, .22, 1.7), (2.75, .12, .7), (-.35, .15, .9), (3.6, .17, 1.1))):       # loops of fire on the rim
         E = K.empty("lp", (0, 0, 0), SU)
