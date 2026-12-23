@@ -34,7 +34,7 @@ jobs:
       - run: pip install -q requests
       - name: Join the media parts of the next film
         run: |
-          MODE=$(cat fisabil/film_fb/mode.txt 2>/dev/null || echo schedule)
+          MODE=$(head -1 fisabil/film_fb/mode.txt 2>/dev/null || echo schedule); MODE=${MODE:-schedule}
           echo "FB_MODE=$MODE" >> "$GITHUB_ENV"
           [ "$MODE" = schedule ] || exit 0
           python - <<'PY' > next.txt
