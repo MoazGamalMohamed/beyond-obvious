@@ -201,6 +201,11 @@ def check(tok, tg, per, pause=False):
     if b.endswith("ة") and len(b) > 1 and b[-2] not in "طت" and not re.sub(r"[\u064B-\u0652]+$", "", tg).endswith("ت") and per and \
             ((per[-1] in ("t", "T") ) or (len(per) > 1 and per[-2] in ("t", "T") and per[-1] in VOW)):
         out.append(f"{b}: ة read as a construct -t ({' '.join(per)})")
+    # moaz Dec 23 16:35Z («صورة»/«حبة» "no need to make damma at the end … not just these two words"): a word ending in
+    # ة is said with a plain -a (or -it in a construct), NEVER with a final damma: «صورةُ» / «حبةُ» is wrong everywhere.
+    if b.endswith("ة") and per and (per[-1] in ("u", "U", "uu", "UU") or
+                                    (len(per) > 1 and per[-1] in ("t", "T") and per[-2] in ("u", "U", "uu", "UU"))):
+        out.append(f"{b}: final damma on ة ({' '.join(per)})")
     if pause and b.endswith("ت"):
         # moaz Dec 17 23:00Z «حتى لو هي انت make sure the last taa is clear»: P015 L3 ended «ʔ i n», the t of «انت»
         # gone. A word that ends in ت right before a pause (end of line, comma, …) has no next word to hide its t
