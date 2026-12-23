@@ -70,7 +70,8 @@ class Map:
         lm = K.pbr("mpl", (.07, .17, .055), .8, bump=1., bscale=16, col2=(.24, .19, .06), cscale=5)
         n = len(R_)
         K.mesh("mpl", [(x, y, 0) for x, y in R_] + [(x, y, -.03) for x, y in R_], [tuple(range(n))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], lm, E, smooth=False).location = (0, 0, .022)
-        cl = [(x, y, .024) for x, y in R_ if math.hypot(x, y) < 1.37]
+        e_ = next(i for i, p in enumerate(P) if p[0] > -108.5)
+        cl = [(x, y, .024) for x, y in R_[:e_] if math.hypot(x, y) < 1.37]
         K.tube("mpc", cl, .0045, D.BRASS(), E)
         for i in range(12):
             x, y = XY(-166.5 - 1.6 * i, 53.8 - .9 * math.sin(i / 11 * PI) - .02 * i)
@@ -121,8 +122,16 @@ def dark():
     for o in bpy.data.objects:
         if o.type == "LIGHT" and o.data.type in ("AREA", "POINT"):
             o.data.energy *= .38
-    K.light("SPOT", (0, .1, 3.0), 95, (1, .80, .48), .15, (0, .3, .86)).visible_glossy = False
+    K.light("SPOT", (0, .1, 3.0), 190, (1, .80, .48), .15, (0, .3, .86)).visible_glossy = False
     return tk
+
+
+def big():
+    """Night round the map: nobody but the map and the stars."""
+    D.nightsky()
+    K.light("AREA", (-4, -3, 7), 900, (1, .78, .44), 2.5, (0, 1.5, 0)).visible_glossy = False
+    K.light("AREA", (5, 4, 5), 520, (.42, 1, .70), 3, (0, 1.5, 0)).visible_glossy = False
+    return lambda t: None
 
 
 def s_table(S, T):
@@ -177,7 +186,7 @@ def s_write(S, T):
         z = 3.95 + .08 * math.sin(lt * 1.5)
         b.rotation_euler, b.location = (PI, 0, PI + .3 * math.sin(lt)), (x, 1.9, z)
         BL.location = (x, 1.9, z + .22)
-        cam((lerp(3.8, 1.2, ease(u)), lerp(-3.4, -3.0, u), lerp(4.4, 5.4, u)), (lerp(1.0, -.6, u), 3.6, lerp(1.9, 1.5, u)), 26, roll=lerp(.09, -.07, u))
+        cam((lerp(3.8, 1.2, ease(u)), lerp(-3.4, -3.0, u), lerp(4.4, 5.4, u)), (lerp(1.0, -.6, u), 3.6, lerp(2.5, 2.2, u)), 22, roll=lerp(.09, -.07, u))
         return {}
     return anim
 
@@ -232,7 +241,7 @@ def s_wheel(S, T):
 
 def s_boots(S, T):
     """And where does he walk? Burghi, small as a chess piece, stands with a suitcase and a compass on the map itself, in the middle of the brass sea, and turns on the spot; the gold line ends under his wheel."""
-    tk = dark()
+    tk = big()
     M = Map()
     M.E.scale = (4.2,) * 3
     M.E.location = (0, 1.0, .0)
@@ -267,7 +276,7 @@ def s_boots(S, T):
 
 def s_ends(S, T):
     """Between California and the islands of Alaska. The camera flies low over the map from a warm gold coast with small palm trees up to a string of islands, where a tiny volcano smokes in the cold; the line of light lies under us all the way."""
-    tk = dark()
+    tk = big()
     M = Map()
     M.E.scale = (4.2,) * 3
     M.E.location = (0, 1.0, .0)
@@ -339,7 +348,7 @@ def s_towel(S, T):
 
 def s_race(S, T):
     """Every day he covers between thirty and seventy kilometres. On the sea floor runs a road with a white line and milestones; above it, calm, the whale; below Burghi at full speed on his wheel, tongue of a tie flying, dust behind him, falls back further and further."""
-    tk = D.deep(1.15, "green", 260, ((-10, 10), (-3, 16), (0, 8)))
+    tk = D.deep(1.15, "green", 260, ((-10, 10), (-3, 16), (0, 8)), 100)
     K.terrain("rdt", R.mat("bed", (.20, .20, .10), .95, bump=.5, bscale=3, col2=(.10, .14, .07), cscale=.6), (80, 40), 150, lambda x, y: -.05 + .5 * K.fbm(x * .2, y * .2, 3, 4) * min(1, abs(y) * .3), None)
     K.prim("cube", "rd", R.mat("roa", (.060, .070, .050), .9, bump=.3, bscale=20), None, loc=(0, 0, .0), scale=(40, .75, .03), size=2)
     dm, ms = [], []
@@ -397,7 +406,7 @@ def s_flat(S, T):
         tk(t)
         k = ease(seg(u, .15, .35))
         C.act(t, T.amp(t, "B"), look=(-.2, .5), wide=.2, brow=-.6, tilt=.05 * math.sin(lt * 2), arms=(.4, .4 + 1.9 * k), blink=lt - .4)
-        b.rotation_euler, b.location = (-1.45, 0, 1.05), (.55, -.05, .34)
+        b.rotation_euler, b.location = (-1.45, 0, 1.05), (.55, -.05, .24)
         if w:
             w.rotation_euler.x = 14 * (1 - math.exp(-lt * .9))
         bpy.context.view_layer.update()
@@ -461,7 +470,7 @@ def s_globe(S, T):
     for i in range(9):
         a, h = q.uniform(0, 2 * PI), q.uniform(-.9, .95)
         d = Vector((math.cos(a) * math.sqrt(1 - h * h), math.sin(a) * math.sqrt(1 - h * h), h))
-        o = L.blob(G_, d * 1.72, .60 * q.uniform(.7, 1.3), lm, i, 1., .45, 4)
+        o = L.blob(G_, d * 1.72, .80 * q.uniform(.7, 1.3), lm, i, .12, .5, 4)
         o.scale = (1.25, 1.25, .62)
         o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
     for a in range(4):
@@ -492,7 +501,7 @@ def s_globe(S, T):
         d = (pt(th, 1.) - c).normalized()
         s = math.sin(lt * 16) * (k < 1)
         bu(T, t, lt, b, 0, 0, 0, look=(.3, -.3), wide=.8, brow=.8, tilt=.08 * s, arms=(1.6 + .4 * s, 1.6 - .4 * s), blink=lt - 1.3)
-        b.scale = (.62,) * 3
+        b.scale = (.95,) * 3
         f = (Vector((0, -1, .15)) - d * Vector((0, -1, .15)).dot(d)).normalized()
         x = f.cross(-d).normalized() * -1
         x = (-f).cross(d).normalized()
@@ -547,7 +556,7 @@ def s_cheek(S, T):
         p = M.tip(.80)
         C.act(t, T.amp(t, "B"), look=(-.6, -.7), wide=0, brow=-1.1, tilt=0, arms=(.9, .9), blink=lt - 1.)
         b.rotation_euler = (-.10, -1.12 - .02 * math.sin(lt * 1.5), .15)
-        b.location = (p.x + 1.62, p.y + .30, .38)
+        b.location = (p.x + 1.62, p.y + .30, .74)
         f = seg(u, .50, .62)
         q = p + Vector((.14, -.10, 0))
         DR.location = q + Vector((0, 0, .30 - .30 * f * f))

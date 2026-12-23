@@ -254,7 +254,7 @@ def s_door(S, T):
         v += [(r * math.cos(2 * PI * i / n), y, 1.75 + r * math.sin(2 * PI * i / n)) for i in range(n)]
     K.mesh("dw", v, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], wl, None)
     K.prim("torus", "dw", D.STEEL(), None, loc=(0, 1.98, 1.75), rot=(PI / 2, 0, 0), major_radius=1.66, minor_radius=.13, major_segments=100)
-    H_.gradient((0, 7, 1.7), (12, 8), [(0, (.40, .20, .03)), (.5, (.95, .56, .10)), (1, (.55, .30, .05))], 1.2)
+    H_.gradient((0, 7, -2.3), (12, 8), [(0, (.40, .20, .03)), (.5, (.95, .56, .10)), (1, (.55, .30, .05))], 1.2)
     K.light("AREA", (0, 5.0, 2.6), 900, (1, .66, .22), 2.0, (0, 0, .2)).visible_glossy = False
     K.light("AREA", (-3, -3.5, 4), 230, (.42, 1, .70), 2, (0, 1.6, 1.6)).visible_glossy = False
     K.light("AREA", (3.6, -3, 2.6), 120, (1, .76, .44), 1.4, (0, 1.6, 1.6)).visible_glossy = False
@@ -341,9 +341,9 @@ def office(k=1.):
     wl = R.mat("owl", (.14, .22, .11), .9, bump=.15, bscale=4)
     K.prim("cube", "ow", D.WOOD(), None, loc=(0, 1, -.05), scale=(4, 4, .05), size=2)
     for x, z, sx, sz in ((-2.4, 1.6, 1.55, 1.7), (2.55, 1.6, 1.4, 1.7), (.15, .48, 1.1, .58), (.15, 3.0, 1.1, .42)):
-        K.prim("cube", "ow", wl, None, loc=(x, 2.2, z), scale=(sx, .06, sz), size=2)
-    for x, z, sx, sz in ((-.85, 1.82, .05, .80), (1.15, 1.82, .05, .80), (.15, 1.05, 1.05, .05), (.15, 2.60, 1.05, .05), (.15, 1.82, .025, .78), (.15, 1.82, 1.0, .022)):
-        K.prim("cube", "ow", D.CREAM(), None, loc=(x, 2.12, z), scale=(sx, .05, sz), size=2, bevel=.01)
+        K.prim("cube", "ow", wl, None, loc=(x, 2.2 + .006 * (sx < 1.2), z), scale=(sx, .06, sz), size=2)
+    for x, z, sx, sz in ((-.85, 1.82, .05, .80), (1.15, 1.82, .05, .80), (.15, 1.05, 1.08, .05), (.15, 2.60, 1.08, .05), (.15, 1.82, .025, .78), (.15, 1.82, 1.0, .022)):
+        K.prim("cube", "ow", D.CREAM(), None, loc=(x, 2.12 - .008 * (sx > sz), z), scale=(sx, .05, sz), size=2, bevel=.01)
     K.prim("cube", "od", D.WOOD(), None, loc=(.1, .95, .78), scale=(1.15, .45, .035), size=2, bevel=.015)
     for x in (-.95, 1.15):
         K.prim("cube", "od", D.WOOD(), None, loc=(x, .95, .38), scale=(.05, .40, .38), size=2, bevel=.01)
@@ -396,6 +396,7 @@ def s_desk(S, T):
     q = np.random.default_rng(2)
     A = q.random((160, 3))
     K.light("AREA", (.15, 3.4, 2.4), 60, (.9, 1, .75), 1.3, (.1, .6, .8)).visible_glossy = False
+    K.light("AREA", (-3, 3.0, 6), 900, (1, .86, .56), 3, (0, 6.5, 1.0)).visible_glossy = False
     SK = [np.array(c) for c in ((.25, .42, .32), (.75, .48, .14), (.30, .50, .30))]
     HC = [np.array(c) for c in ((.72, .78, .62), (.10, .30, .06), (.46, .22, .03))]
     VO = D.Voice(120)
@@ -431,12 +432,6 @@ def s_beard(S, T):
     b = D.burghi()
     H = bpy.data.objects["b_head"]
     P = D.Phone((.62, -.05, .83), 1., -.4)
-    P.lift((0, 0, 4))
-    HS = K.empty("hs", (0, 0, 0))
-    m = D.REDB()
-    K.tube("hs", [(0, 0, -.13), (.045, 0, -.08), (.05, 0, 0), (.045, 0, .08), (0, 0, .13)], .026, m, HS)
-    for s in (-1, 1):
-        K.prim("uv_sphere", "hs", m, HS, loc=(-.02, 0, s * .135), scale=(.050, .055, .045), segments=24, ring_count=14)
     bm = R.mat("brd", (.62, .58, .42), .9, bump=.6, bscale=40)
     BE = [K.tube("be", [(0, 0, 0)] * 9, .032, bm, None, [1, 1.1, 1.1, 1.05, 1, .9, .8, .6, .15]) for _ in range(17)]
 
@@ -444,10 +439,8 @@ def s_beard(S, T):
         tk(t, .1, .2)
         k = ease(seg(u, .05, .85))
         bu(T, t, lt, b, -.05, .50, .05, z=.02, look=(lerp(.3, 0, k), lerp(.2, -.5, k)), wide=.6 + .4 * k, brow=.3 - .8 * k, tilt=.04 * math.sin(lt * 2), arms=(1.0, 1.95), blink=lt - 1.1)
-        R.hold(b, HS, 1, (.0, 0, .02), (0, 0, 0))
         bpy.context.view_layer.update()
-        HS.location = H.matrix_world @ Vector((.50, -.10, .16))
-        HS.rotation_euler = (0, .15, .2)
+        P.lift(tuple(P.E.matrix_world.inverted() @ (H.matrix_world @ Vector((.56, -.12, .14)))), (.25, PI / 2, 0))
         o = H.matrix_world @ Vector((0, -.38, -.06))
         for i, c in enumerate(BE):
             a = lerp(-1, 1, i / 16)
@@ -472,7 +465,8 @@ def s_beard(S, T):
 def s_chair(S, T):
     """Yes; and he died and did not know who he was. The same office; the chair is empty and stands a little turned to the window; the lamp goes out by itself; in the blue green evening the headphones on the desk glow once, and again: the call goes on."""
     O = office(.8)
-    H_.gradient((.15, 9, 3), (18, 12), [(0, (.03, .07, .045)), (.30, (.42, .24, .05)), (.42, (.14, .24, .13)), (1, (.02, .10, .09))], 1.)
+    K.light("AREA", (-2.0, -1.6, 2.4), 46, (.55, 1, .72), 1.6, (.2, .9, .8)).visible_glossy = False
+    H_.gradient((.15, 9, -3), (18, 12), [(0, (.02, .08, .06)), (.36, (.05, .16, .11)), (.38, (.80, .44, .07)), (.50, (.34, .40, .17)), (1, (.03, .20, .16))], 1.)
     for i in range(12):
         reel(None, (.78, .88, .83 + .036 * i), .16, R.mat("rt%d" % (i % 3), ((.20, .10, .04), (.07, .20, .09), (.45, .26, .05))[i % 3], .6))
     K.light("AREA", (.15, 2.9, 2.4), 60, (.50, 1, .72), 1.3, (.1, .4, .6)).visible_glossy = False
@@ -484,7 +478,7 @@ def s_chair(S, T):
 
     def anim(t, lt, u):
         k = 1 - ease(seg(u, .34, .42))
-        O["l"].data.energy = 21 * k
+        O["l"].data.energy = 24 * k
         O["bulb"].default_value = 2. * k + .01
         w = max(0, math.sin((lt - .3) * 2.4)) * seg(u, .42, .5)
         O["hg"].default_value = 2.6 * w
@@ -498,7 +492,7 @@ def s_chair(S, T):
 def s_goon(S, T):
     """Then we shall go on with the call. The lamp comes on again; Burghi has climbed on the empty chair, he lays the old headphones round his neck, straightens his bow tie and leans to the microphone: on the air."""
     O = office(1.)
-    H_.gradient((.15, 9, 3), (18, 12), [(0, (.03, .07, .045)), (.30, (.42, .24, .05)), (.42, (.14, .24, .13)), (1, (.02, .10, .09))], 1.)
+    H_.gradient((.15, 9, -3), (18, 12), [(0, (.02, .08, .06)), (.36, (.05, .16, .11)), (.38, (.80, .44, .07)), (.50, (.34, .40, .17)), (1, (.03, .20, .16))], 1.)
     for i in range(12):
         reel(None, (.86, .95, .83 + .036 * i), .16, R.mat("rt%d" % (i % 3), ((.20, .10, .04), (.07, .20, .09), (.45, .26, .05))[i % 3], .6))
     O["ch"].location = (.20, 1.65, 0)
