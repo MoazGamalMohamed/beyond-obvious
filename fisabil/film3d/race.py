@@ -126,11 +126,11 @@ def lake(look="noon", k=1., tgt=(0, 0, .8), seed=2, scale=5.5, wet=0., sunx=7., 
     """The Racetrack: flat, cracked, mountains all round. look: night noon dusk storm winter."""
     D = LOOK[look]
     K.world(D["w"], 1)
-    gradient((0, 34, -2.0), (62, 27), list(D["sky"]), D["k"])
-    K.mesh("pl", [(-60, -12, 0), (60, -12, 0), (60, 34, 0), (-60, 34, 0)], [(0, 1, 2, 3)], mud(D["a"], D["b"], scale, wet), None, smooth=False)
+    gradient((0, 34, -2.0), (120, 45), [(h * .6, c) for h, c in D["sky"]], D["k"])
+    K.mesh("pl", [(-120, -14, 0), (120, -14, 0), (120, 34, 0), (-120, 34, 0)], [(0, 1, 2, 3)], mud(D["a"], D["b"], scale, wet), None, smooth=False)
     for j, (y, H_) in enumerate(((31, 6.4), (27, 3.8))):
-        n = 190
-        xs = np.linspace(-46, 46, n)
+        n = 330
+        xs = np.linspace(-80, 80, n)
         zz = [max(.1, H_ * (.30 + .70 * abs(K.fbm(i * .050 + j * 9, seed, 0, 6) * 1.7 + .22))) for i in range(n)]
         r = 7                                                                            # folds in the slopes
         v = [(x + .5 * K.fbm(x * .5, q * 2.1, j, 3) * (0 < q < r - 1), y + 3 * q / (r - 1) + .8 * K.fbm(x * .7, q, seed, 3), max(-.1, z_ * (q / (r - 1)) ** .8 * (1 + .25 * K.fbm(x * .9, q * .7, 3, 3) * (q < r - 1)) - .1)) for q in range(r) for x, z_ in zip(xs, zz)]
