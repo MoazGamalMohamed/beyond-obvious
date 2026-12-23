@@ -54,8 +54,8 @@ def s_lineup(S, T):
     """Who stole the summer? Four suspects against the wall. The fifth is passing by the window, whistling."""
     K.world((.02, .025, .04), 1)
     wl, st = K.pbr("lwl", (.34, .42, .40), .8, bump=.2, bscale=20), K.pbr("lst", (.12, .18, .18), .8)
-    K.prim("cube", "w0", wl, None, loc=(-1.75, 1.2, 1.6), scale=(2.65, .05, 1.8), size=2)
-    K.prim("cube", "w0", wl, None, loc=(3.55, 1.2, 1.6), scale=(1.05, .05, 1.8), size=2)
+    K.prim("cube", "w0", wl, None, loc=(-5.1, 1.2, 1.6), scale=(6.0, .05, 1.8), size=2)
+    K.prim("cube", "w0", wl, None, loc=(6.5, 1.2, 1.6), scale=(4.0, .05, 1.8), size=2)
     K.prim("cube", "w0", wl, None, loc=(1.7, 1.2, .55), scale=(.82, .05, .75), size=2)
     K.prim("cube", "w0", wl, None, loc=(1.7, 1.2, 3.0), scale=(.82, .05, .45), size=2)
     for x in (.90, 2.50):
@@ -63,7 +63,7 @@ def s_lineup(S, T):
     for z in (1.28, 2.56):
         K.prim("cube", "w2", oak(), None, loc=(1.7, 1.16, z), scale=(.85, .08, .05), size=2)
     for i in range(7):
-        K.prim("cube", "w1", st, None, loc=(-1.75, 1.14, .4 + .38 * i), scale=(2.65, .006, .010 if i % 2 else .022), size=2)
+        K.prim("cube", "w1", st, None, loc=(-5.1, 1.14, .4 + .38 * i), scale=(6.0, .006, .010 if i % 2 else .022), size=2)
     K.prim("cube", "fl", K.pbr("lfl", (.16, .13, .12), .5, coat=.3), None, loc=(0, 0, -.05), scale=(6, 5, .05), size=2)
     Q.dusk(top=(.12, .30, .55), mid=(.40, .60, .72), low=(.90, .80, .60), sun=None, k=1.)
     SU = redsun((-3.1, .55, .72), .55, True, .9)                # the Sun, very offended
@@ -172,7 +172,7 @@ def s_wigs(S, T):
         for i in range(8):
             v.append(uy * (R - y + sy * (1 if i & 2 else -1)) + ux * (x + sx * (1 if i & 1 else -1)) + Vector((0, 0, z + sz * (1 if i & 4 else -1))))
         f += [tuple(n0 + k for k in q) for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
-    CO = ((.42, .05, .04), (.05, .18, .30), (.08, .26, .14), (.52, .34, .08), (.26, .08, .22))
+    CO = ((.42, .05, .04), (.05, .18, .30), (.08, .26, .14), (.50, .40, .24), (.30, .12, .04))
     for i in range(22):
         a = lerp(-.25, PI + .25, i / 21)
         for j in range(5):
@@ -260,7 +260,7 @@ def s_far(S, T):
 def s_riddle(S, T):
     """A village inside a glass question mark. The robot knocks from the inside."""
     K.world((.006, .012, .035), 1)
-    Q.dusk(top=(.015, .03, .10), mid=(.05, .10, .24), low=(.20, .16, .30), sun=None, k=.9)
+    Q.dusk(top=(.015, .03, .10), mid=(.05, .10, .24), low=(.22, .22, .24), sun=None, k=.9)
     V.snowfield(71)
     gl = K.pbr("rgl", (.62, .85, 1), .03, coat=1., alpha=.16, emit=(.35, .7, 1), es=.10)
     rim = K.pbr("rrm", (.55, .85, 1), .15, emit=(.35, .75, 1), es=1.1)
@@ -553,7 +553,7 @@ def s_penguins(S, T):
 def s_mic(S, T):
     """An exclusive interview. The witness is melting under the lights."""
     K.world((.008, .010, .022), 1)
-    Q.dusk(top=(.02, .02, .09), mid=(.10, .05, .22), low=(.34, .10, .30), sun=None, k=.8)
+    Q.dusk(top=(.02, .02, .09), mid=(.02, .10, .18), low=(.30, .22, .12), sun=None, k=.8)
     K.prim("cylinder", "fl", K.pbr("stg", (.05, .04, .09), .15, coat=1.), None, loc=(0, 0, -.05), radius=3.4, depth=.1, vertices=100, bevel=.03)
     K.prim("torus", "f1", K.pbr("nen", (.3, .8, 1), .3, emit=(.2, .75, 1), es=2.), None, loc=(0, 0, .0), major_radius=3.4, minor_radius=.03, major_segments=120)
     CH = V.armchair((.80, .15, 0), -.45, (.05, .10, .34), 1.)

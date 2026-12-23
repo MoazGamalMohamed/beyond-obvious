@@ -196,7 +196,7 @@ def s_mirror(S, T):
     """He asks the only person in the house who looks like him."""
     K.world((.01, .014, .03), 1)
     wl = K.pbr("hwl", (.035, .13, .115), .85, bump=.3, bscale=30, col2=(.05, .17, .14), cscale=5)
-    K.prim("cube", "w", wl, None, loc=(0, 1.4, 1.6), scale=(4, .05, 2.4), size=2)
+    K.prim("cube", "w", wl, None, loc=(0, 1.4, 1.6), scale=(9, .05, 3.4), size=2)
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
     MR = K.empty("mr", (.10, 1.12, 1.50))
     MR.rotation_euler.z = -.30
@@ -577,7 +577,7 @@ def s_side(S, T):
 def s_alone(S, T):
     """The creature of the book, on a hill of its pages. A firefly is not afraid."""
     K.world((.004, .007, .024), 1)
-    Q.dusk(top=(.010, .020, .09), mid=(.04, .08, .24), low=(.18, .16, .36), sun=None, k=.9)
+    Q.dusk(top=(.010, .020, .09), mid=(.04, .08, .24), low=(.16, .24, .32), sun=None, k=.9)
     stars(150, 82)
     pp = K.pbr("dpp", (.93, .87, .72), .85, sss=.2, bump=.15, bscale=30)
     g = K.terrain("hl", K.pbr("ngr", (.05, .11, .16), .95, bump=.6, bscale=14), (26, 22), 130, lambda x, y: .95 * math.exp(-(x * x + (y - .3) ** 2) / 4.2) + .10 * K.fbm(x * .5, y * .5, 1, 3) - .2)

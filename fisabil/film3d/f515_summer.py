@@ -55,7 +55,7 @@ def meadow(seed=1, n=170, box=((-7, 7), (.9, 9)), col=None):
     g = K.terrain("gd", TB.painted("gdm"), (30, 26), 130, lambda x, y: .10 * K.fbm(x * .5 + seed, y * .5, 2, 4) + 1.0 * max(0, K.fbm(x * .16 + seed, y * .16, 5, 3) + .1) * seg(y, 2, 11))
     TB.paint(g, lambda c, n_: TB.mix(TB.GREEN, TB.LIME, .5 + K.fbm(c.x * 1.2, c.y * 1.2, 0, 3)))
     r = random.Random(seed)
-    cs = col or ((1, .30, .30), (1, .78, .10), (.95, .93, .88), (.45, .30, .95), (1, .45, .75))
+    cs = col or ((.85, .07, .02), (1, .66, .06), (.95, .90, .74), (1, .36, .02), (.95, .80, .40))
     MS = [([], []) for _ in cs]
     ST = ([], [])
     def add(M, v, f):
@@ -405,7 +405,7 @@ def s_late(S, T):
     HA = [K.prim("cube", "w3", bk, K.empty("wh", (0, -.040, 0), WT), loc=(0, 0, l / 2), scale=(.007, .003, l / 2), size=2).parent for l in (.09, .135)]
     K.prim("torus", "w4", go, WT, loc=(0, 0, .245), rot=(PI / 2, 0, 0), major_radius=.036, minor_radius=.010)
     CN = cone(None, (0, 0, 0), .9)
-    scoop(CN, (0, 0, .06), .12, (.95, .30, .40), "st", 3)
+    scoop(CN, (0, 0, .06), .12, (.62, .28, .07), "st", 3)
     scoop(CN, (.01, 0, .20), .10, (.98, .90, .70), "vn", 5)
     from f501_june import s_june  # noqa: F401  (the beach of scene 1, seen again in the right weather)
 
@@ -612,7 +612,7 @@ def s_wire(S, T):
 def redlights(n=110):
     """Curtains of red light, the kind that comes down to the tropics once in a lifetime."""
     O = []
-    for i, (c, y, h, w) in enumerate((((1, .03, .05), 17, 1.6, 5.2), ((1, .10, .22), 20, 2.6, 6.2), ((.75, .02, .20), 23, 4.4, 6.8))):
+    for i, (c, y, h, w) in enumerate((((1, .03, .05), 17, 1.6, 5.2), ((1, .10, .06), 20, 2.6, 6.2), ((.75, .035, .02), 23, 4.4, 6.8))):
         ms = [K.pbr("rlm%d%d" % (i, j), c, 1., alpha=al, emit=c, es=1.0) for j, al in enumerate((.05, .16, .30, .26, .20, .15, .10, .06, .03))]
         N = len(ms) + 1
         o = K.mesh("rl", [(0, 0, 0)] * (N * (n + 1)), [(k + j * (n + 1), k + 1 + j * (n + 1), n + 2 + k + j * (n + 1), n + 1 + k + j * (n + 1)) for j in range(N - 1) for k in range(n)], ms[0])
