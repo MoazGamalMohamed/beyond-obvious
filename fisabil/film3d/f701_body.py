@@ -27,7 +27,7 @@ SOURCES = [(2, 2, "U.S. National Park Service"), (7, 7, "U.S. National Park Serv
 def shots(T):
     w = T.w
     return [dict(t0=0, f=live(s_victim)), dict(t0=w(1) - .3, f=live(s_age)), dict(t0=w(2) - .3, f=live(s_cake)), dict(t0=w(3) - .3, f=live(s_rome)), dict(t0=w(4) - .3, f=live(s_where)), dict(t0=w(5) - .3, f=live(s_sit)),
-            dict(t0=T.we(5) + .15, f=live(s_look)), dict(t0=T.we(5) + 1.25, f=live(s_jump)), dict(t0=w(6) - .3, f=live(s_sorry)), dict(t0=w(7) - .3, f=live(s_ghost)), dict(t0=w(8) - .3, f=live(s_cried)), dict(t0=w(9) - .3, f=live(s_who)),
+            dict(t0=T.we(5) - .15, f=live(s_look)), dict(t0=T.we(5) + .50, f=live(s_jump)), dict(t0=w(6) - .3, f=live(s_sorry)), dict(t0=w(7) - .3, f=live(s_ghost)), dict(t0=w(8) - .3, f=live(s_cried)), dict(t0=w(9) - .3, f=live(s_who)),
             dict(t0=w(10) - .3, f=live(s_student)), dict(t0=w(11) - .3, f=live(s_ask))]
 
 
