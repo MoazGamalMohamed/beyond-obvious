@@ -37,7 +37,7 @@ def shots(T):
 
 def ice(k=1.25, seed=3., floor=True):
     """The sea under the ice: olive green light, a white ceiling with cracks, a dark floor. Returns set(t)."""
-    K.world((.040, .070, .030), 1)
+    K.world((.024, .075, .052), 1)
     H_.gradient((0, 44, -30), (260, 95), [(0, (.006, .020, .012)), (.35, (.030, .085, .040)), (.62, (.14, .27, .11)), (1, (.62, .72, .34))], 1.)
     ic = K.terrain("ice", K.pbr("ice", (.80, .88, .62), .35, coat=.6, bump=.5, bscale=3, col2=(.42, .66, .46), cscale=.5, sss=.3, emit=(.62, .80, .42), es=.30), (70, 60), 150, lambda x, y: .55 * K.fbm(x * .30 + seed, y * .30, 0, 5) + .9 * max(0, K.ridge(x * .16, y * .16, seed, 3) - 1.35))
     ic.location, ic.rotation_euler = (0, 14, 5.6), (0, 0, 0)
