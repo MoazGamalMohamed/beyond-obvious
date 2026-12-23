@@ -1134,3 +1134,108 @@ class Rings:
                 o.data.update()
             else:
                 o.scale = (.0001,) * 3
+
+
+# ---------------------------------------------------------------- the fence
+def fence(x0=-6., x1=6., y=0., h=2.45, hole=None, post=2.0, step=.17, skip=None):
+    """Posts and a wire net as high as two men along x. hole = (x, z, radius): a torn gap with bent ends."""
+    rp = K.pbr("fpo", (.46, .26, .10), .85, bump=.8, bscale=10, col2=(.30, .15, .05), cscale=6)
+    wr = K.pbr("fwi", (.62, .60, .50), .35, .7)
+    n = max(1, round((x1 - x0) / post))
+    q = random.Random(4)
+    for i in range(n + 1):
+        x = lerp(x0, x1, i / n)
+        if skip and skip[0] < x < skip[1]:
+            continue
+        K.prim("cylinder", "fp", rp, None, loc=(x, y + .05, h / 2), rot=(q.uniform(-.02, .02), q.uniform(-.02, .02), 0), radius=.062, depth=h + .16, vertices=20, bevel=.015)
+    V_, F = [], []
+
+    def wire(a, b, r=.0055):
+        k, d = len(V_), (Vector(b) - Vector(a)).normalized()
+        s = d.cross(Vector((0, 1, 0))).normalized() * r
+        o = Vector((0, r, 0))
+        for p in (Vector(a), Vector(b)):
+            V_.extend([p + s, p + o, p - s, p - o])
+        F.extend([(k + i, k + (i + 1) % 4, k + 4 + (i + 1) % 4, k + 4 + i) for i in range(4)])
+
+    def run(a, b, m):
+        """A wire in m pieces that stops at the hole and curls away from it."""
+        for i in range(m):
+            p, s = Vector(a).lerp(Vector(b), i / m), Vector(a).lerp(Vector(b), (i + 1) / m)
+            if hole:
+                c = Vector((hole[0], y, hole[1]))
+                dp, ds = (p - c).length, (s - c).length
+                R = hole[2] * (1 + .10 * math.sin(7 * math.atan2(p.z - c.z, p.x - c.x)))
+                if dp < R and ds < R:
+                    continue
+                if dp < R or ds < R:
+                    far, near = (s, p) if ds > dp else (p, s)
+                    near = far.lerp(near, .6) + Vector((0, -.07, .03))
+                    p, s = far, near
+            wire(p, s)
+    for i in range(int((x1 - x0) / step) + 1):
+        x = x0 + step * i
+        if not (skip and skip[0] < x < skip[1]):
+            run((x, y, .03), (x, y, h), 16)
+    for j in range(int(h / step) + 1):
+        for a, b in (((x0, skip[0]), (skip[1], x1)) if skip else ((x0, x1),)):
+            run((a, y, .05 + step * j), (b, y, .05 + step * j), max(2, int((b - a) / step)))
+    return K.mesh("fnet", V_, F, wr, None, smooth=False)
+
+
+class Nursery:
+    """A field of young aspens that all tremble: pts = [(x, y, h)]. One mesh of stalks, one Flutter of leaves; set(t, amp, k grow)."""
+
+    def __init__(self, pts, seed=1, r=.050):
+        q = random.Random(seed)
+        st = K.pbr("shs", (.42, .50, .10), .6, sss=.2)
+        P, self.B = [], []
+        v, f = [], []
+        for i, (x, y, h) in enumerate(pts):
+            dx, dy, w = q.uniform(-.05, .05) * h, q.uniform(-.05, .05) * h, .008 + .010 * h
+            for j in range(4):
+                g = j / 3
+                for a in range(6):
+                    v.append((x + dx * g * g + w * (1.1 - .8 * g) * math.cos(a * PI / 3), y + dy * g * g + w * (1.1 - .8 * g) * math.sin(a * PI / 3), h * g))
+                    self.B.append(i)
+            k = 24 * i
+            f += [(k + j * 6 + a, k + j * 6 + (a + 1) % 6, k + (j + 1) * 6 + (a + 1) % 6, k + (j + 1) * 6 + a) for j in range(3) for a in range(6)]
+            for m in range(max(4, int(11 * h ** .7 + 2))):
+                g = lerp(.28, 1.02, q.random() ** .8)
+                a = q.uniform(0, 2 * PI)
+                R = q.uniform(.03, .10) * (.6 + h * .5)
+                P.append((x + dx * g * g + R * math.cos(a), y + dy * g * g + R * math.sin(a), h * g + .06, i))
+        self.pts = np.array(pts, float)
+        self.v = np.array(v)
+        self.B = np.array(self.B)
+        self.o = K.mesh("nst", v, f, st, None)
+        self.i = np.array([p[3] for p in P])
+        self.P0 = np.array([p[:3] for p in P])
+        self.F = Flutter(self.P0, r, seed, (.30, .56, .06), (.52, .72, .14), .12)
+        self.s0 = self.F.s.copy()
+
+    def set(self, t, amp=.6, k=1.):
+        """k = growth 0..1, a number or one per tree."""
+        k = np.broadcast_to(np.asarray(k, float), (len(self.pts),))
+        g = np.maximum(k, .0001)
+        for X, idx, back in ((self.v, self.B, self.o), (self.P0, self.i, None)):
+            b = np.concatenate([self.pts[idx, :2], np.zeros((len(idx), 1))], 1)
+            Y = b + (X - b) * g[idx][:, None]
+            if back is not None:
+                back.data.vertices.foreach_set("co", Y.astype(np.float32).ravel())
+                back.data.update()
+            else:
+                self.F.P = Y
+        self.F.s = self.s0 * np.minimum(1, g[self.i] * 1.2)
+        self.F.set(t, amp)
+
+
+def field(n, x, y, h, seed=1, gap=.16, avoid=()):
+    """Points for a Nursery, not nearer than gap to each other, nor inside the circles avoid = [(x, y, r)]."""
+    q = random.Random(seed)
+    P = []
+    for _ in range(n * 40):
+        a, b = q.uniform(*x), q.uniform(*y)
+        if len(P) < n and all((a - c) ** 2 + (b - d) ** 2 > gap * gap for c, d, _ in P) and all((a - c) ** 2 + (b - d) ** 2 > e * e for c, d, e in avoid):
+            P.append((a, b, q.uniform(*h)))
+    return P
