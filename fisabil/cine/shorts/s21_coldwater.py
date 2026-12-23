@@ -146,13 +146,13 @@ def shot(c, i, u, d, t):
         c.drawRect(skia.Rect.MakeLTRB(bx0 + 10, by - 30, bx0 + 10 + 620 * k, by + 30), skia.Paint(Color=col(lerp_c(YEL, RED, k), 0.85)))
         text(c, "بتتعب", bx0 + 320, by + 100, 72, WHITE, 1.0, maxw=200)
     elif i == 6:                                 # one: don't swim. Lie back, arms and legs spread
-        if u < 0.36 * d:                         # swimming, crossed out
+        if u < 0.32 * d:                         # swimming, crossed out
             cam(c, 1.1, 540, 1000, t=t); sea(c, t)
             x = 520; s = 1.6; hip = (x, WL - 70 * s + 193 * s); ph = t * 9
             figure(c, hip, s, t, 1.0, facing=0, fear=0.5, arm_len=56,
                    hands=tuple((x + g * 170, hip[1] - 92 * s - (20 + 60 * math.sin(ph + (g > 0) * math.pi)) * s) for g in (-1, 1)),
                    feet=((x - 30, hip[1] + 86), (x + 30, hip[1] + 86)))
-            xmark(c, x, WL - 40, 230, seg(u, 0.08 * d, 0.24 * d), 1.0, w=20)
+            xmark(c, x, WL - 40, 230, seg(u, 0.08 * d, 0.22 * d), 1.0, w=20)
         else:                                    # from above: on the back, arms and legs open
             cam(c, 1.0, CX, 960, t=t); dark(c); top_water(c, t)
             star(c, CX, 1330, 2.5, t, k=smooth(seg(u, 0.5 * d, 0.85 * d)))
@@ -189,9 +189,9 @@ def shot(c, i, u, d, t):
     elif i == 1: C("شهقة… غصب عنك", 0.0, color=COLD, px=104)
     elif i == 2: C("الشهقة بتسحب مية لصدرك", 0.0, color=RED, px=90)
     elif i == 3: C("البرد بيصدم جسمك", 0.0, color=COLD, px=100)
-    elif i == 4: C("نفس سريع… دقيقة تقريبا", 0.0, color=YEL, px=92)
+    elif i == 4: C("نفس سريع… حوالي دقيقة", 0.0, color=YEL, px=92)
     elif i == 5: C("العوم بعنف = تغرق أسرع", 0.0, color=RED, px=92)
-    elif i == 6: step(c, u, 1); C("ما تعومش", 0.1, 0.34 * d, color=RED, px=100); C("نام على ضهرك", 0.38 * d, 0.62 * d, color=GREEN, px=100); C("افرد إيديك ورجليك", 0.66 * d, color=GREEN, px=96)
+    elif i == 6: step(c, u, 1); C("ما تعومش", 0.1, 0.30 * d, color=RED, px=100); C("نام على ضهرك", 0.33 * d, 0.51 * d, color=GREEN, px=100); C("إيديك ورجليك مفرودين", 0.54 * d, color=GREEN, px=92)
     elif i == 7: step(c, u, 2); C("جسمك يطفو… ونفسك يهدى", 0.3, color=GREEN, px=96)
     elif i == 8: step(c, u, 3); C("بعد دقيقة: عوم أو نادي", 0.3, color=GREEN, px=90)
     elif i == 9: C("الأول تطفو… وبعدين تعوم", 0.3, color=WHITE, px=90)
