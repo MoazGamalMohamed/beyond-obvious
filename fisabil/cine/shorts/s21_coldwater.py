@@ -43,6 +43,29 @@ def floater(c, x, t, s=1.6, a=1.0, k=1.0):
            hands=((lerp(x - 40 * s, x - 90 * s, k), lerp(up[1] - 60 * s, y + 30 * s, k)), (lerp(x + 40 * s, x - 70 * s, k), lerp(up[1] - 60 * s, y - 40 * s, k))))
     return hip
 
+def top_water(c, t, x0=-700, y0=-300, x1=W + 700, y1=H + 700, a=1.0, r=0):
+    """The sea seen from above: a calm blue sheet with slow ripple lines."""
+    p = skia.Path(); p.addRoundRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), r, r)
+    fill(c, p, (18, 58, 78), a)
+    c.save(); c.clipPath(p, True)
+    for j in range(int((y1 - y0) / 110) + 2):
+        yy = y0 + 110 * j + (t * 14) % 110 - 60
+        q = skia.Path(); q.moveTo(x0, yy)
+        for m in range(1, 61):
+            xx = lerp(x0, x1, m / 60); q.lineTo(xx, yy + 9 * math.sin(xx * 0.018 + t * 1.2 + j * 1.7))
+        stroke(c, q, CYAN, 4, 0.22 * a, glow=0.3, core=False)
+    c.restore()
+
+def star(c, x, y, s, t, k=1.0, a=1.0, rings=2):
+    """Floating on the back seen from above: k 0..1 opens the arms and the legs."""
+    y += 5 * math.sin(t * 2.0); hip = (x, y); sh = y - 92 * s
+    for j in range(rings):
+        q = (t * 0.35 + j / 2) % 1.0
+        stroke(c, circle(x, y - 60 * s, (150 + 130 * q) * s), CYAN, 4, 0.35 * (1 - q) * a, glow=0.5, core=False)
+    figure(c, hip, s, t, a, facing=0, arm_len=56, leg_len=36,
+           hands=((x - lerp(34, 122, k) * s, sh + lerp(84, -14, k) * s), (x + lerp(34, 122, k) * s, sh + lerp(84, -14, k) * s)),
+           feet=((x - lerp(13, 50, k) * s, y + 64 * s), (x + lerp(13, 50, k) * s, y + 64 * s)))
+
 def wave_line(c, x0, x1, y, t, freq, amp, color, a=1.0):
     p = skia.Path(); p.moveTo(x0, y)
     for k in range(1, 121):
@@ -69,12 +92,12 @@ def shot(c, i, u, d, t):
     elif i == 1:                                 # the huge involuntary gasp
         cam(c, 2.2, 520, 980, t=t); sea(c, t)
         hp = bobber(c, 520, t, look=1, fear=1.0, rise=110, eyes=1.0)
-        mo = point(hp, 1.6, 1, 0, *MOUTH)
+        mo = point(hp, 1.6, 1, 0, 24, -139)
         g = seg(u, 0.1 * d, 0.35 * d) * (1 - seg(u, 0.6 * d, d))
         c.drawOval(skia.Rect.MakeLTRB(mo[0] - 14 - 6 * g, mo[1] - 10 - 16 * g, mo[0] + 14 + 6 * g, mo[1] + 10 + 16 * g), skia.Paint(AntiAlias=True, Color=col((20, 20, 26))))
         for j in range(4):
             ph = (t * 1.4 + j / 4) % 1.0
-            arrow(c, mo[0] + 220 - 160 * ph, mo[1] - 40 + 30 * j, mo[0] + 160 - 160 * ph, mo[1] - 40 + 30 * j, COLD, 6, g * math.sin(ph * math.pi), head=18)
+            arrow(c, mo[0] + 250 - 150 * ph, mo[1] - 40 + 30 * j, mo[0] + 190 - 150 * ph, mo[1] - 40 + 30 * j, COLD, 6, g * math.sin(ph * math.pi), head=18)
     elif i == 2:                                 # head under: the gasp pulls water into the lungs
         k = smooth(seg(u, 0.15 * d, 0.9 * d))
         cam(c, 1.0, CX, 1000, t=t); sea(c, t, under=0.6)
@@ -98,72 +121,77 @@ def shot(c, i, u, d, t):
         for j in range(12):
             an = j * 0.52 + t; r = 380 + 30 * math.sin(t * 6 + j)
             stroke(c, line((420 + r * math.cos(an), 1150 + r * math.sin(an)), (420 + (r + 60) * math.cos(an), 1150 + (r + 60) * math.sin(an))), COLD, 5, k, glow=1.0)
-        tb = skia.Path(); tb.addRoundRect(skia.Rect.MakeLTRB(830, 800, 890, 1500), 30, 30); stroke(c, tb, WHITE, 6, 1.0)
-        lv = lerp(900, 1380, k); c.drawRect(skia.Rect.MakeLTRB(846, lv, 874, 1490), skia.Paint(Color=col(COLD)))
-        tx(c, "°" + ar_num(round(lerp(37, 12, k))), 860, 730, 70, COLD, 1.0, 1, maxw=200)
+        tb = skia.Path(); tb.addRoundRect(skia.Rect.MakeLTRB(850, 860, 910, 1500), 30, 30); stroke(c, tb, WHITE, 6, 1.0)
+        c.drawRect(skia.Rect.MakeLTRB(866, 1380, 894, 1490), skia.Paint(Color=col(COLD)))
+        tx(c, "مية ساقعة", 860, 780, 60, COLD, 1.0, 1, maxw=300)
     elif i == 4:                                 # fast breathing you can't control, for about a minute
         cam(c, 1.0, CX, 960, t=t); dark(c)
         k = seg(u, 0.05 * d, 0.95 * d)
         wave_line(c, 80, 1000, 1000, t, lerp(0.07, 0.015, k), lerp(120, 50, k), lerp_c(RED, GREEN, k))
         ring(c, CX, 1450, 170, k, "", YEL, 1.0)
         tx(c, ar_num(round(60 * k)) + " ث", CX, 1450, 80, YEL, 1.0, 1, maxw=300)
-        text(c, "نفسك", 150, 820, 50, WHITE, 1.0, maxw=200)
+        text(c, "نفسك", CX, 800, 72, WHITE, 1.0, maxw=300)
     elif i == 5:                                 # thrashing burns you out and you sink sooner
         k = smooth(seg(u, 0.1 * d, 0.95 * d))
         cam(c, 1.15, 520, 1000, t=t); sea(c, t)
         x = 480; ph = t * 10; s = 1.6
         hip = (x, WL - lerp(80, -20, k) * s + 193 * s)
-        sh = point(hip, s, 1, 0, 6, -92)
-        figure(c, hip, s, t, 1.0, facing=1, fear=1.0, red=0.3, arm_len=56,
-               hands=tuple((sh[0] + 90 * math.cos(ph + m * math.pi), sh[1] - 90 * abs(math.sin(ph + m * math.pi))) for m in (1, 0)),
-               feet=((x - 30 * math.sin(ph), hip[1] + 90), (x + 30 * math.sin(ph), hip[1] + 80)))
+        sh = hip[1] - 92 * s
+        figure(c, hip, s, t, 1.0, facing=0, fear=1.0, red=0.3, arm_len=56,
+               hands=tuple((x + g * (125 + 20 * math.cos(ph)) * s * 0.8, sh - (20 + 70 * math.sin(ph + (g > 0) * math.pi)) * s * 0.8) for g in (-1, 1)),
+               feet=((x - 30 - 20 * math.sin(ph), hip[1] + 84), (x + 30 + 20 * math.sin(ph), hip[1] + 84)))
         splash(c, x, WL, 0.6 + 0.3 * math.sin(t * 9))
-        bx0, by = 220, 1640
+        bx0, by = 200, 700
         b = skia.Path(); b.addRoundRect(skia.Rect.MakeLTRB(bx0, by - 40, bx0 + 640, by + 40), 20, 20); stroke(c, b, WHITE, 5, 1.0)
-        c.drawRect(skia.Rect.MakeLTRB(bx0 + 10, by - 30, bx0 + 10 + 620 * (1 - k), by + 30), skia.Paint(Color=col(lerp_c(GREEN, RED, k), 0.8)))
-        text(c, "بتتعب", bx0 + 320, by + 90, 46, WHITE, 1.0, maxw=200)
+        c.drawRect(skia.Rect.MakeLTRB(bx0 + 10, by - 30, bx0 + 10 + 620 * k, by + 30), skia.Paint(Color=col(lerp_c(YEL, RED, k), 0.85)))
+        text(c, "بتتعب", bx0 + 320, by + 100, 72, WHITE, 1.0, maxw=200)
     elif i == 6:                                 # one: don't swim. Lie back, arms and legs spread
-        k = smooth(seg(u, 0.15 * d, 0.8 * d))
-        cam(c, 1.4, 560, 1050, t=t); sea(c, t)
-        floater(c, 450, t, k=k)
-        xmark(c, 860, 820, 60, seg(u, 0.0, 0.15 * d) * (1 - k), 1.0, w=10)
+        if u < 0.36 * d:                         # swimming, crossed out
+            cam(c, 1.1, 540, 1000, t=t); sea(c, t)
+            x = 520; s = 1.6; hip = (x, WL - 70 * s + 193 * s); ph = t * 9
+            figure(c, hip, s, t, 1.0, facing=0, fear=0.5, arm_len=56,
+                   hands=tuple((x + g * 170, hip[1] - 92 * s - (20 + 60 * math.sin(ph + (g > 0) * math.pi)) * s) for g in (-1, 1)),
+                   feet=((x - 30, hip[1] + 86), (x + 30, hip[1] + 86)))
+            xmark(c, x, WL - 40, 230, seg(u, 0.08 * d, 0.24 * d), 1.0, w=20)
+        else:                                    # from above: on the back, arms and legs open
+            cam(c, 1.0, CX, 960, t=t); dark(c); top_water(c, t)
+            star(c, CX, 1330, 2.5, t, k=smooth(seg(u, 0.5 * d, 0.85 * d)))
     elif i == 7:                                 # two: let the body float and calm the breath
-        cam(c, 1.4, 560, 1050, t=t); sea(c, t)
-        floater(c, 450, t, k=1.0)
+        cam(c, 1.0, CX, 960, t=t); dark(c); top_water(c, t)
         k = seg(u, 0.0, d)
-        wave_line(c, 200, 900, 760, t, lerp(0.04, 0.012, k), lerp(60, 30, k), lerp_c(YEL, GREEN, k))
-        stroke(c, circle(560, WL + 10, 260), GREEN, 5, 0.5 + 0.3 * math.sin(t * 2), glow=1.0, dash=(20, 14))
+        star(c, CX, 1450, 2.2, t)
+        wave_line(c, 190, 890, 790, t, lerp(0.04, 0.012, k), lerp(60, 30, k), lerp_c(YEL, GREEN, k))
     elif i == 8:                                 # three: after a minute, swim to safety or call out
         k = smooth(seg(u, 0.1 * d, 0.9 * d))
         cam(c, 1.1, 560, 1000, t=t); sea(c, t)
         dk = boat(c, 900, t, s=0.8)
-        x = lerp(360, 600, k); s = 1.5; ph = t * 4
+        x = lerp(300, 480, k); s = 1.5; ph = t * 4
         hip = (x, WL - 70 * s + 193 * s + 6 * math.sin(t * 2.6)); sh = point(hip, s, 1, 0, 6, -92)
         figure(c, hip, s, t, 1.0, facing=1, gaze=0.6, arm_len=62,
-               hands=((sh[0] + 70 * math.cos(ph), sh[1] - 50 - 40 * abs(math.sin(ph))), (sh[0] + 40, sh[1] - 170 - 20 * math.sin(t * 9))),
+               hands=((sh[0] + 70 * math.cos(ph), sh[1] - 50 - 40 * abs(math.sin(ph))), (sh[0] + 135, sh[1] - 95 - 25 * math.sin(t * 9))),
                feet=((x - 10 * s, hip[1] + 56 * s), (x + 14 * s, hip[1] + 50 * s)))
         arrow(c, x + 160, WL - 40, x + 300, WL - 40, GREEN, 8, 0.8, head=24)
     elif i == 9:                                 # remember: float first, then swim
         cam(c, 1.0, CX, 960, t=t); dark(c)
         k = seg(u, 0.1 * d, 0.5 * d); m = seg(u, 0.5 * d, 0.9 * d)
-        water(c, 1050, t, k, amp=6, x0=80, x1=1000, bottom=1250)
-        figure(c, (300, 1060), 1.0, t, k, facing=1, lean=-90, arm_len=50, leg_len=36, feet=((410, 1066), (404, 1052)), hands=((240, 1080), (250, 1040)))
+        top_water(c, t, 110, 890, 490, 1250, k, r=36)
+        star(c, 300, 1130, 1.05, t, a=k, rings=0)
         tx(c, "١", 300, 1340, 120, GREEN, k, 1, maxw=200); tx(c, "تطفو", 300, 1460, 70, GREEN, k, 1, maxw=300)
-        arrow(c, 450, 1150, 610, 1150, WHITE, 8, m, head=26)
+        arrow(c, 510, 1080, 610, 1080, WHITE, 8, m, head=26)
         figure(c, (790, 1080), 1.0, t, m, facing=1, lean=60, arm_len=56, hands=((900 + 30 * math.sin(t * 6), 1000), (700, 1060)), feet=((690, 1090), (700, 1080)))
         water(c, 1050, t, m, amp=6, x0=640, x1=1000, bottom=1250)
         tx(c, "٢", 790, 1340, 120, YEL, m, 1, maxw=200); tx(c, "تعوم", 790, 1460, 70, YEL, m, 1, maxw=300)
     else:
-        outro(c, u, d, i, t, teaser="بكره: خطر جديد")
+        outro(c, u, d, i, t)
     c.restore()
 
     if i == 0: C("وقعت جوه مية ساقعة", -1.0, px=100)
     elif i == 1: C("شهقة… غصب عنك", 0.0, color=COLD, px=104)
-    elif i == 2: C("الشهقة بتسحب مية لرئتك", 0.0, color=RED, px=90)
+    elif i == 2: C("الشهقة بتسحب مية لصدرك", 0.0, color=RED, px=90)
     elif i == 3: C("البرد بيصدم جسمك", 0.0, color=COLD, px=100)
     elif i == 4: C("نفس سريع… دقيقة تقريبا", 0.0, color=YEL, px=92)
     elif i == 5: C("العوم بعنف = تغرق أسرع", 0.0, color=RED, px=92)
-    elif i == 6: step(c, u, 1); C("نام على ضهرك… وافرد", 0.3, color=GREEN, px=92)
+    elif i == 6: step(c, u, 1); C("ما تعومش", 0.1, 0.34 * d, color=RED, px=100); C("نام على ضهرك", 0.38 * d, 0.62 * d, color=GREEN, px=100); C("افرد إيديك ورجليك", 0.66 * d, color=GREEN, px=96)
     elif i == 7: step(c, u, 2); C("جسمك يطفو… ونفسك يهدى", 0.3, color=GREEN, px=96)
     elif i == 8: step(c, u, 3); C("بعد دقيقة: عوم أو نادي", 0.3, color=GREEN, px=90)
     elif i == 9: C("الأول تطفو… وبعدين تعوم", 0.3, color=WHITE, px=90)
