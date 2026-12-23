@@ -40,14 +40,15 @@ export function makeHorn() {
   return G;
 }
 
-export function makeWorld() {
-  const S = new THREE.Scene(); const W = { S };
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(90, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { a: { value: C('#0a1a4a') }, b: { value: C('#1a6a9a') }, c: { value: C('#ffb060') }, st: { value: 1 }, t: { value: 0 }, sun: { value: V(0, -1, 0) }, sc: { value: C('#ffe0a0') }, mw: { value: 1 } }, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 p;uniform vec3 a,b,c,sc,sun;uniform float st,t,mw;
+export const skyMat = () => new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { a: { value: C('#0a1a4a') }, b: { value: C('#1a6a9a') }, c: { value: C('#ffb060') }, st: { value: 1 }, t: { value: 0 }, sun: { value: V(0, -1, 0) }, sc: { value: C('#ffe0a0') }, mw: { value: 1 } }, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 p;uniform vec3 a,b,c,sc,sun;uniform float st,t,mw;
     float h(vec3 q){return fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453);} float ns(vec3 q){vec3 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);float r=0.;for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){vec3 o=vec3(float(x),float(y),float(z));vec3 w=mix(1.-f,f,o);r+=h(i+o)*w.x*w.y*w.z;}return r;}
     void main(){vec3 d=normalize(p);float y=clamp(d.y,0.,1.);vec3 k=mix(c,b,smoothstep(0.,.24,y));k=mix(k,a,smoothstep(.14,.75,y));
       float s=0.;for(int l=0;l<2;l++){vec3 q=d*(l==0?46.:85.);vec3 i=floor(q);float n=h(i);if(n>.90){vec3 o=vec3(h(i+3.),h(i+7.),h(i+11.))*.6+.2;float r=length(fract(q)-o);float tw=.65+.35*sin(t*(2.+5.*h(i+5.))+n*300.);s+=tw*smoothstep(l==0?.20:.16,.02,r)*(l==0?2.2:1.2)*fract(n*77.);}}
       vec3 ax=normalize(vec3(.55,.42,-.3));float m=1.-abs(dot(d,ax));float band=smoothstep(.72,1.,m)*(.35+.9*ns(d*7.)*ns(d*19.+3.));k+=mw*st*band*vec3(.34,.52,.72)*.75;
-      k+=vec3(1.,.96,.85)*s*st*smoothstep(.02,.2,y);float g=max(dot(d,normalize(sun)),0.);k+=sc*(pow(g,900.)*6.+pow(g,24.)*.45);gl_FragColor=vec4(k,1.);}` })); S.add(sky); W.sky = sky;
+      k+=vec3(1.,.96,.85)*s*st*smoothstep(.02,.2,y);float g=max(dot(d,normalize(sun)),0.);k+=sc*(pow(g,900.)*6.+pow(g,24.)*.45);gl_FragColor=vec4(k,1.);}` });
+export function makeWorld() {
+  const S = new THREE.Scene(); const W = { S };
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(90, 40, 24), skyMat()); S.add(sky); W.sky = sky;
   const amb = W.amb = new THREE.HemisphereLight('#bcd4ff', '#5a7a4a', 1.4); S.add(amb); const key = W.key = new THREE.DirectionalLight('#fff0d0', 2.4); key.position.set(-8, 14, 12); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 }); key.shadow.bias = -.0006; key.shadow.normalBias = .03; S.add(key, key.target); W.key = key; const rim = W.rim = new THREE.DirectionalLight('#7ac8ff', 1.1); rim.position.set(9, 6, -12); S.add(rim);
   const grass = W.grass = toon('#4aa84a'), hill2 = W.hill2 = toon('#2f8a5a'), hill3 = W.hill3 = toon('#1f6a6a'); const mound = (r, h, x, z, m, seg = 64) => { const g = new THREE.SphereGeometry(r, seg, 24, 0, PI * 2, 0, PI / 2); const o = new THREE.Mesh(g, m); o.scale.y = h / r; o.position.set(x, 0, z); o.receiveShadow = true; S.add(o); return o; };
   const gd = new THREE.Mesh(new THREE.CircleGeometry(80, 60), grass); gd.rotation.x = -PI / 2; gd.receiveShadow = true; S.add(gd); W.ground = gd; const pad = new THREE.Mesh(new THREE.CircleGeometry(8.6, 60), toon('#d8b27a')); pad.rotation.x = -PI / 2; pad.position.set(4.6, .02, 0); pad.receiveShadow = true; S.add(pad); W.pad = pad;
