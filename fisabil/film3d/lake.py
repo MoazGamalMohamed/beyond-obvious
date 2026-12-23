@@ -459,7 +459,8 @@ class Village:
 class Mist:
     """Low white mist made of soft flat clouds. set(P, R): places and sizes; n clouds."""
 
-    def __init__(self, n, col=(.80, .95, .86), a=.10, es=.10, seed=1):
+    def __init__(self, n, col=(.80, .95, .86), a=.10, es=.10, seed=1, soft=2.2):
+        bpy.context.scene.cycles.transparent_max_bounces = 48
         m = K.pbr("mst%d" % seed, col, 1., alpha=a, emit=col, es=es)
         nt = m.node_tree                                                          # thin at the rim
         lw, pw, mu = nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeMath")
@@ -470,9 +471,9 @@ class Mist:
         inv.inputs[0].default_value = 1
         nt.links.new(lw.outputs["Facing"], inv.inputs[1])
         nt.links.new(inv.outputs[0], pw.inputs[0])
-        pw.inputs[1].default_value = 2.2
+        pw.inputs[1].default_value = soft
         nt.links.new(pw.outputs[0], mu.inputs[0])
-        mu.inputs[1].default_value = a * 2.2
+        mu.inputs[1].default_value = a * soft
         nt.links.new(mu.outputs[0], nt.nodes["Principled BSDF"].inputs["Alpha"])
         self.O = []
         for i in range(n):
@@ -485,3 +486,100 @@ class Mist:
     def set(self, P, R, flat=.45):
         for o, p, r in zip(self.O, P, R):
             o.location, o.scale = p, (max(1e-3, r), max(1e-3, r), max(1e-3, r * flat))
+
+
+class Volcano:
+    """The first suspect: a small round volcano with two worried eyes, a mouth, and the rope of the police round its waist. 1.15 high; faces -y.
+    set(t, look, wide, talk, sweat 0..1, puff 0..1, brow)"""
+
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1., rope=True):
+        E = self.E = K.empty("vol", loc)
+        E.rotation_euler.z, E.scale = rot, (s,) * 3
+        n, k = 110, 60
+        pr = [(.0, .74), (.10, .78), (.16, .90), (.20, 1.12), (.235, 1.15), (.29, 1.08), (.37, .86), (.49, .54), (.63, .24), (.80, .02), (.84, -.05)]
+        s_ = np.linspace(0, len(pr) - 1, k)
+        rr, zz = np.interp(s_, range(len(pr)), [p[0] for p in pr]), np.interp(s_, range(len(pr)), [p[1] for p in pr])
+        for _ in range(3):
+            rr[1:-1], zz[1:-1] = (rr[:-2] + 2 * rr[1:-1] + rr[2:]) / 4, (zz[:-2] + 2 * zz[1:-1] + zz[2:]) / 4
+        self.rad = lambda z: float(np.interp(-z, -zz[int(np.argmax(zz)):], rr[int(np.argmax(zz)):]))
+        v = []
+        for j in range(k):
+            for i in range(n):
+                a = 2 * PI * i / n
+                e = 1 + (.045 * math.sin(a * 9 + 2 * math.sin(a * 2)) * seg(1.1 - zz[j], 0, .5) + .07 * K.fbm(3 * math.cos(a), 3 * math.sin(a), zz[j] * 3, 4)) * (j > 22)
+                v.append((rr[j] * e * math.cos(a), rr[j] * e * math.sin(a), zz[j]))
+        K.mesh("vol", v, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k - 1) for i in range(n)], mat("vol", (.17, .085, .040), .92, bump=.9, bscale=9, col2=(.06, .11, .035), cscale=1.6), E)
+        K.prim("cylinder", "vlv", mat("vlv", (.5, .05, .004), .5, emit=(1, .20, .01), es=1.6, bump=.6, bscale=12), E, loc=(0, 0, .84), radius=.15, depth=.02, vertices=40)
+        self.Y = Q.eyes(E, .098, .120, -self.rad(.70) - .010, .70)
+        self.L = [K.prim("uv_sphere", "vol", mat("vol", ()), q, loc=(0, -.005, .0), scale=(.108, .108, .108), segments=30, ring_count=20) for q, _ in self.Y] if False else []
+        self.B = [K.prim("cube", "vbr", mat("vbr", (.05, .035, .015), .9, bump=.6, bscale=20), E, loc=(x * .125, -self.rad(.83) - .075, .835), scale=(.082, .022, .020), size=2, bevel=.012) for x in (-1, 1)]
+        self.M = K.prim("uv_sphere", "vmo", mat("vmo", (.10, .012, .004), .6), E, loc=(0, -self.rad(.50) + .012, .50), scale=(.09, .05, .02), segments=30, ring_count=18)
+        if rope:
+            for i in range(3):
+                z = .27 + .045 * i
+                r = self.rad(z) * 1.03 + .012
+                K.prim("torus", "vrp", ROPE(), E, loc=(0, 0, z), rot=(.04 * math.sin(i * 2), .05 * math.cos(i * 2), 0), major_radius=r, minor_radius=.020, major_segments=90)
+            self.K_ = K.empty("vkn", (.0, -self.rad(.31) - .05, .31), E)
+            K.prim("uv_sphere", "vrp", ROPE(), self.K_, radius=.045, segments=20, ring_count=14)
+            for x in (-1, 1):
+                K.tube("vrp", [(0, 0, 0), (x * .09, -.02, .05), (x * .14, -.02, 0), (x * .08, -.01, -.03), (0, 0, 0)], .015, ROPE(), self.K_)
+        self.D = [K.prim("ico_sphere", "vdr", mat("vdr", (.65, .95, .90), .05, coat=1., alpha=.75), E, scale=(.022, .018, .030), subdivisions=3) for _ in range(9)]
+        self.P = Mist(12, (.80, .72, .50), .22, .10, 7)
+        self.w = Vector(loc), s
+
+    def set(self, t, look=(0, 0), wide=0., talk=0., sweat=0., puff=0., brow=0., yaw=None, squash=0.):
+        E = self.E
+        if yaw is not None:
+            E.rotation_euler.z = yaw
+        s = self.w[1]
+        b = .012 * math.sin(t * 3) + squash
+        E.scale = (s * (1 - b * .6), s * (1 - b * .6), s * (1 + b))
+        bl = .08 if (t % 3.1) < .10 else 1
+        for (q, p), x in zip(self.Y, (-1, 1)):
+            q.scale = (1 + .15 * wide, 1, (1 + .15 * wide) * bl)
+            q.rotation_euler = (-.55 * look[1], 0, .75 * look[0])
+        for o, x in zip(self.B, (-1, 1)):
+            o.rotation_euler = (0, x * -.55 * brow, 0)
+            o.location.z = .855 + .03 * wide
+        self.M.scale = (.095 - .03 * talk, .05, .014 + .05 * talk)
+        for i, o in enumerate(self.D):
+            q = (t * (.33 + .05 * (i % 3)) + i * .37) % 1
+            z = 1.02 - .72 * q
+            a = -PI / 2 + (.75 + .30 * (i % 3)) * (1 if i % 2 else -1)
+            r = self.rad(z) * 1.03 + .008
+            o.location = (r * math.cos(a), r * math.sin(a), z)
+            k = max(1e-3, sweat * min(1, q * 8) * min(1, (1 - q) * 8))
+            o.scale = (.022 * k, .018 * k, .032 * k)
+        Pp, R_ = [], []
+        for i in range(12):
+            q = (t * .45 + i / 12) % 1
+            Pp.append((E.location.x + s * .10 * math.sin(i * 2.4 + q * 4), E.location.y + s * .06 * math.cos(i * 3), E.location.z + s * (1.05 + .75 * q)))
+            R_.append(s * puff * (.05 + .16 * q) * min(1, (1 - q) * 3))
+        self.P.set(Pp, R_, .85)
+
+
+class Thermo:
+    """A big thermometer on a line; the bulb at the origin, 1 m high. set(k): 0 cold .. 1 hot."""
+
+    def __init__(self, loc=(0, 0, 0), s=1.):
+        E = self.E = K.empty("thm", loc)
+        E.scale = (s,) * 3
+        Q.box((0, .055, .46), (.125, .020, .56), WOOD(), E, bev=.02)
+        K.prim("cylinder", "tmg", GLASS(), E, loc=(0, 0, .50), radius=.040, depth=.86, vertices=30, bevel=.02).visible_shadow = False
+        K.prim("uv_sphere", "tmr", mat("tmr", (.60, .045, .004), .2, coat=1., emit=(1, .08, .01), es=.35), E, radius=.080, segments=40, ring_count=26)
+        self.C = K.prim("cylinder", "tmr", mat("tmr", ()), E, loc=(0, 0, 0), radius=.022, depth=1, vertices=24)
+        for i in range(13):
+            Q.box((.088, .030, .14 + .062 * i), (.030 if i % 4 == 0 else .016, .006, .004), mat("tmk", (.92, .84, .60), .6, emit=(.9, .8, .5), es=.15), E, bev=.001)
+        K.prim("torus", "tms", STEEL(), E, loc=(0, .055, 1.06), rot=(PI / 2, 0, 0), major_radius=.045, minor_radius=.011)
+        self.set(.7)
+
+    def set(self, k):
+        h = .10 + .78 * k
+        self.C.location.z, self.C.scale.z = h / 2, h
+
+
+def under(col=(.012, .055, .040), k=1., far=30, tint=((0, (.001, .012, .012)), (.5, (.006, .06, .045)), (1, (.05, .24, .15)))):
+    """Inside the lake: green dark, a little light from above."""
+    K.world(tuple(c * .5 for c in col), 1)
+    H_.gradient((0, far, 0), (90, 60), list(tint), 1.)
+    K.light("SUN", (1, -2, 6), .9 * k, (.55, 1, .75), .2, (0, 0, 0))
