@@ -518,3 +518,17 @@ def balloon(loc=(0, 0, 0)):
     for s in (-1, 1):                                                                         # bags of forms instead of sand
         V.lathe("bl", [(0, -.02), (.12, .02), (.15, .12), (.10, .26), (.03, .32), (0, .33)], K.pbr("sck", (.66, .50, .26), .95, bump=.8, bscale=30), E, n=24).location = (s * .5, -.68, .30)
     return E
+
+
+def green(o, col=(.06, .22, .03), col2=(.16, .36, .04)):
+    """Give the crowns of an aspens() mesh summer leaves."""
+    o.data.materials[0] = K.pbr("asn", col, .55, sss=.3, emit=tuple(.7 * c for c in col2), es=.12, col2=col2, cscale=5)
+    return o
+
+
+def high(sunx=-1., tgt=(0, 0, 1.4)):
+    """Light and sky for the balloon over the hills."""
+    K.world((.12, .20, .20), 1)
+    H_.gradient((0, 120, -40), (300, 150), [(0, (.98, .80, .46)), (.24, (.98, .80, .46)), (.31, (.60, .82, .66)), (.42, (.10, .54, .62)), (1, (.02, .22, .36))], 1.)
+    K.light("SUN", (0, 0, 9), 4.2, (1, .82, .52), .03, None).rotation_euler = (-.80, .80 * sunx, 0)
+    K.light("AREA", (2.6 * -sunx, -4.0, 3.4), 210, (1, .88, .62), 2.4, tgt).visible_glossy = False
