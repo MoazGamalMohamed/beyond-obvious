@@ -5,6 +5,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 
@@ -15,7 +16,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "howpuzzle", "fonts", "Lalezar-Regular.ttf")
 FPS, W, H = 24, 1920, 1080
 SPELL = {"سمكه": "سمكة", "الصياده": "الصيادة", "السفينه": "السفينة", "النجاره": "النجارة", "الميته": "الميتة", "كثيره": "كثيرة", "مضيئه": "مضيئة", "دجاجه": "دجاجة", "خياره": "خيارة", "النافذه": "النافذة", "لعبه": "لعبة", "سميكه": "سميكة", "سليمه": "سليمة", "الغواصه": "الغواصة", "البدايه": "البداية", "زجاجه": "زجاجة", "القضيه": "القضية", "نقطه": "نقطة", "ذره": "ذرة", "المره": "المرة", "الصغيره": "الصغيرة", "درجه": "درجة", "المدينه": "المدينة", "الحراره": "الحرارة", "خياطه": "خياطة", "حفله": "حفلة", "زراعه": "زراعة", "الرائحه": "الرائحة", "معده": "معدة", "فارغه": "فارغة", "بارده": "باردة", "بريئه": "بريئة", "قطره": "قطرة", "طاقه": "طاقة", "اليابسه": "اليابسة", "مفتوحه": "مفتوحة", "النقطه": "النقطة", "التاليه": "التالية", "الخوذه": "الخوذة", "الأدله": "الأدلة", "مدينه": "مدينة", "المزرعه": "المزرعة", "لحيه": "لحية", "ملآنه": "ملآنة", "اللطيفه": "اللطيفة"}       # the voice text has the pausal form; the screen has the spelling
+# words whose last ه is a real "his / him" although a fatha stands before it (they keep the ه)
+HIS = set("""عدوه أصافحه ألوانه أنفاسه بطاريته بعده بيته تركه تطرده تغضبه تحته حدوده ذقته رسمه سيكره شعره غيره فوقه قهوته كسره لنعرفه له
+لونه مثله نصلحه نفسه وأخذه وجدته وحده وضعه يتركه""".split())
 F = {}
+
+
+def spell(tok, show, before=""):
+    """the voice text has the pausal form (دَرَجَهْ), the screen has the spelling (درجة)"""
+    p = re.sub("[^\u0621-\u063a\u0641-\u064a]", "", tok)
+    if show in SPELL:
+        return SPELL[show]
+    if not p.endswith("ه") or show.rstrip("؟!") != p:
+        return show
+    fem = re.search("\u064e\u0651?\u0647\u0652?$", re.sub("[؟!.،…:]+$", "", tok)) or p in ("الحياه", "المرآه")
+    if p == "شعره" and before.startswith("مِن"):
+        return show.replace("شعره", "شعرة")
+    return show.replace(p, p[:-1] + "ة") if fem and p not in HIS else show
+
+
 
 
 def font(s):
@@ -35,7 +54,7 @@ def phrases(lines):
         toks = [t for t in ln["tts"].split()]
         for k, w in enumerate(ln["words"]):
             w["who"] = ln.get("who")
-            w["show"] = SPELL.get(w["show"], w["show"])
+            w["show"] = spell(toks[k], w["show"], toks[k - 1] if k else "") if k < len(toks) else SPELL.get(w["show"], w["show"])
             if k < len(toks) and toks[k][-1] in "؟!" and w["show"][-1] not in "؟!":
                 w["show"] += toks[k][-1]                    # a question on screen carries its question mark
             cur.append(w)
