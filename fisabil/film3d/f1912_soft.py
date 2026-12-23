@@ -175,24 +175,24 @@ def s_hush(S, T):
             a = 2 * PI * i / n
             r = .34 + .10 * q + 2.5 * max(0, q - .7) ** 1.2 + .05 * K.fbm(math.cos(a) * 2.5, math.sin(a) * 2.5 + q * 3, 3, 4)
             P.append((r * math.cos(a), r * math.sin(a), .30 * min(1, q / .7)))
+    K.terrain('rm', I.LAVA(), (26, 26), 120, lambda x, y: .30 + .10 * K.fbm(x, y, 4, 4) + .9 * max(0, math.hypot(x, y) - 5) / 6 if math.hypot(x, y) > 1.3 else -3, None)
     K.mesh("hl", P, [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for j in range(m_ - 1) for i in range(n)], I.LAVA(), None)
-    K.light("SPOT", (.1, -.2, 2.6), 60, (1, .88, .58), .1, (0, .2, 0), angle=80, blend=.5)
+    K.light("SPOT", (.1, -.6, 2.6), 130, (1, .88, .58), .1, (0, .4, 0), angle=100, blend=.5)
     K.light("AREA", (0, 0, .28), 7, (1, .80, .40), .5, (0, .3, 1.6)).visible_glossy = False
 
     def anim(t, lt, u):
         s = math.sin(lt * 1.4)
-        z.location, z.rotation_euler = (-.75, .55, -.02), (.50, 0, 0)
+        z.location, z.rotation_euler = (-1.06, .62, .05), (.42, .10, .75)
         zi(T, t, z, None, None, 1., yaw=.35, pitch=.30, brows=.5, lids=.3, blink=lt - 1.9)
-        z.rotation_euler = (.42, .10, .75)
-        m.E.location, m.E.rotation_euler = (.80, .62, -.02), (.55, -.10, -.75)
+        m.E.location, m.E.rotation_euler = (1.16, .78, .05), (.50, -.10, -.80)
         m.look(-.2, -.9, 1 if abs(lt - 1.3) > .07 else .08, .1)
         bu(T, t, lt, b, .02, 1.02, .0, z=.10, look=(0, -.9), wide=1.0, brow=.8, nod=.62, tilt=.03 * s, arms=(1.0, 1.0), blink=lt - 1.0)
         b.rotation_euler.x = .35
-        TM.E.location = (-.42, -.18, .28)
+        TM.E.location = (-.60, -.42, .28)
         TM.act(lt, (.8, -.6), 1.1, .0, .3)
         g = seg(u, .55, .72)
         DR.location = (.05, .30, lerp(1.75, .0, g * g)) if 0 < g < 1 else (0, 0, -5)
-        cam((lerp(-.05, .05, u), lerp(-.16, -.10, u), lerp(.05, .02, u)), (.02, .45, 1.15), 15, roll=lerp(-.10, .10, u))
+        cam((lerp(-.05, .05, u), lerp(-.16, -.10, u), lerp(.05, .02, u)), (.02, .60, 1.25), 14, roll=lerp(-.10, .10, u))
         return {}
     return anim
 
@@ -260,8 +260,8 @@ def s_soft(S, T):
         TM.act(lt, (-.8, -.2), 1.1, .5 * k)
         gg = (d[:, 0] + lt * .28) % 1
         a = 6.283 * d[:, 1]
-        r = .28 + .35 * gg
-        VP.set(np.column_stack([.22 + r * np.cos(a) + .12 * np.sin(5 * gg + 3 * a + lt), 1.0 + r * np.sin(a) * .8, .64 + .75 * gg ** 1.3 + .05 * np.sin(lt * 2 + 4 * a)]), k * (.004 + .013 * d[:, 3] * gg) * (1 - gg) + 1e-5)
+        r = .30 + .10 * np.sin(3 * a + lt) + .26 * gg * d[:, 4]
+        VP.set(np.column_stack([.22 + r * np.cos(a) + .10 * np.sin(7 * gg + 2 * a + 1.5 * lt), 1.0 + r * np.sin(a) * .8, .64 + (.25 + .75 * np.sin(a * 2.5 + 1) ** 2) * .95 * gg + .05 * np.sin(lt * 2 + 4 * a)]), k * (.003 + .012 * d[:, 3]) * np.sin(np.pi * np.minimum(1, gg * 1.02)) * (.35 + .65 * np.sin(a * 2.5 + 1) ** 2) + 1e-5)
         cam((lerp(-.85, .45, ease(u)), lerp(-.90, -.60, u), lerp(1.05, 1.25, u)), (.05, 1.3, lerp(1.0, 1.08, u)), 24, roll=lerp(-.05, .06, u))
         return {}
     return anim

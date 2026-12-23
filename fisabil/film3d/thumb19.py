@@ -30,15 +30,15 @@ PI = math.pi
 def s_thumb(S, T):
     I.lava(look="pre", k=1.5, seed=9, amp=.10, clear=2.6, up=lambda x, y: 0)
     V_ = I.Volcano((1.2, 30, -1.2), 1.15)
-    TM = I.Tomato((.92, .55, -.55), 3.0)
+    TM = I.Tomato((.92, .55, -.42), 3.0)
     TM.E.rotation_euler.z = -.30
     b = I.burghi()
-    B = I.Barrier((-2.05, -.35, -.62), 4.6, h=1.0)
+    B = I.Barrier((-2.05, -.85, -.90), 4.6, h=1.0)
     I.key(1.8, (0, .4, 1.1))
 
     def anim(t, lt, u):
         V_.act(6. + lt)
-        B.set(.06)
+        B.set(.03)
         TM.act(.8, (-.95, .55), 1.1, .15)
         bu(T, t, lt, b, -.80, .35, .42, z=.0, look=(.85, .05), wide=1.35, brow=-1., tilt=.10, arms=(2.75, 1.9), blink=9)
         cam((.02, -2.7, 1.05), (.06, 1.0, 1.10), 25, roll=-.04)

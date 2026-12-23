@@ -148,7 +148,7 @@ def s_crack(S, T):
     h, mid, l = crack(1.1)
     PL = []
     q = random.Random(5)
-    hs = K.pbr("plh", (1, .20, .02), .6, emit=(1, .080, .001), es=1.1)
+    hs = K.pbr("plh", (.9, .10, .01), .6, emit=(1, .055, .0005), es=.72)
     for i in range(26):
         y = 1.6 + .62 * i
         sd = 1 if i % 2 else -1
@@ -239,7 +239,7 @@ def s_drop(S, T):
     """When water touches it, it becomes steam in a moment, and explodes! A small round drop of water with eyes walks up to the glowing rock, touches it with one finger... and swells to a white giant ball that fills the picture."""
     h, mid, l = crack(1.0, 7)
     RK = K.empty("hr", (.62, 2.6, .55))
-    o = K.prim("ico_sphere", "hr", I.HOT(), RK, radius=.62, subdivisions=5)
+    o = K.prim("ico_sphere", "hr", K.pbr("hrh", (.9, .10, .01), .6, emit=(1, .055, .0005), es=.72), RK, radius=.62, subdivisions=5)
     o2 = K.prim("ico_sphere", "hr", I.LAVA(), RK, radius=.635, subdivisions=6)
     import bmesh
     for ob in (o, o2):
