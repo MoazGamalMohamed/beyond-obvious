@@ -1,0 +1,23 @@
+name: Fi Sabil - long film drawing on Kaggle processors (start / status / fetch)
+# Runs fisabil/film3d/kaggle_cpu.py with jobs/kaggle.json: starts private CPU sessions, or collects the finished ones. Posts nothing.
+on:
+  push:
+    branches: ["claude/project-thread-t2ase5"]
+    paths: ["fisabil/film3d/jobs/kaggle.json"]
+permissions:
+  contents: read
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: fisabil/film3d}
+      - run: python3 -m pip install -q --break-system-packages kaggle
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: python3 fisabil/film3d/kaggle_cpu.py
+      - uses: actions/upload-artifact@v4
+        with: {name: kg, path: kg/, retention-days: 5, compression-level: 0, if-no-files-found: ignore}
