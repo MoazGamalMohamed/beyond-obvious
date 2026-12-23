@@ -34,6 +34,17 @@ def shots(T):
             dict(t0=g, f=live(s_lanterns)), dict(t0=w(6) - .3, f=live(s_grain)), dict(t0=w(7) - .3, f=live(s_pier)), dict(t0=w(8) - .3, f=live(s_letgo))]
 
 
+def spread(r, n, y0, w0, gap=.55):
+    """Places on the sea, never two in the same place."""
+    P = []
+    while len(P) < n:
+        y = y0 + 30 * r.random() ** 1.5
+        x = r.uniform(-1, 1) * (w0 + .6 * y)
+        if all(math.hypot(x - a, y - c) > gap for a, c in P):
+            P.append((x, y))
+    return sorted(P, key=lambda q: q[1])
+
+
 def ash(n=200, seed=3, box=((-3, 3), (-1.5, 4), 3.4), col=(.42, .38, .37), size=(.008, .022)):
     r = random.Random(seed)
     m = K.pbr("asf", col, .95)
@@ -80,6 +91,8 @@ class Lantern:
     def move(self, t, k=1., power=8, drift=(0, 0)):
         s = k + 1e-4
         self.O[0].scale = self.O[2].scale = (s, s, s)
+        for o in self.O:
+            o.hide_render = k < .01
         self.E.rotation_euler = (.05 * math.sin(t * 1.3 + self.p), .05 * math.sin(t * 1.1 + self.p * 2), self.p)
         self.E.location.z = .015 * math.sin(t * 1.5 + self.p)
         if self.L:
@@ -115,6 +128,7 @@ def s_match(S, T):
     FL = K.empty("mf", (0, 0, .11), MT)
     V.lathe("m1", [(0, 0), (.009, .008), (.0135, .024), (.010, .046), (.004, .066), (0, .078)], fl, FL, n=24)
     L = K.light("POINT", (0, -.03, .16), 0, (1, .52, .18), .03, parent=MT)
+    GL = K.light("AREA", (.25, -1.0, 1.05), 0, (1, .52, .20), .25, (0, 0, 1.55))
     F = ash(160, 4, ((-1.6, 1.6), (-1.4, 1.5), 2.8))
 
     def anim(t, lt, u):
@@ -123,8 +137,9 @@ def s_match(S, T):
         n = .85 + .3 * K.fbm(t * 6, 1, 2, 3)
         FL.scale = (k * n + 1e-4,) * 3
         L.data.energy = 15 * k * n
+        GL.data.energy = 9 * k * n
         hands(z, HANG, ((.13, -.44, 1.20, .1, .3), (-.13, -.42, 1.12, .1, .3)), 1)
-        MT.location, MT.rotation_euler = (.055, -.475, 1.27), (.1, -.25, 0)
+        MT.location, MT.rotation_euler = (.235, -.50, 1.09), (.1, .12, 0)
         K.face(z, brows=.25, lids=.12, jaw=T.amp(t, "Z"), yaw=lerp(-.25, .1, u), pitch=.05, blink=lt - 1.1)
         cam((lerp(-.7, .2, ease(u)), lerp(-1.9, -1.5, u), lerp(1.45, 1.52, u)), (.02, 0, 1.44), 29, roll=lerp(.05, -.04, u))
         return {}
@@ -226,9 +241,11 @@ def s_lanterns(S, T):
     r = random.Random(12)
     LS = [(Lantern((-.35, -.4, 0), 1.6, True), .25), (Lantern((.75, .5, 0), 1.6, True), .95)]
     P = []
-    for i in range(330):
+    for i in range(480):
         y = .8 + 34 * r.random() ** 1.7
-        P.append((r.uniform(-1, 1) * (1.8 + .62 * y), y))
+        x = r.uniform(-1, 1) * (1.8 + .62 * y)
+        if all(math.hypot(x - a, y - c) > .52 for a, c in P + [(-.35, -.4), (.75, .5)]):
+            P.append((x, y))
     P.sort(key=lambda q: q[1])
     for i, (x, y) in enumerate(P):
         LS.append((Lantern((x, y, 0), 1.5, i < 10), 1.5 + 2.6 * (i / len(P)) ** .8 + r.uniform(0, .35)))
@@ -250,14 +267,15 @@ def s_lanterns(S, T):
 
 def s_grain(S, T):
     """A table. A bowl. One grain."""
+    Lantern.P = None
     K.world((.002, .002, .003), 1)
     wd = K.pbr("hwd", (.16, .055, .025), .4, coat=.1, bump=.6, bscale=5, col2=(.09, .028, .014), cscale=2)
     K.prim("cube", "tb", wd, None, loc=(0, 0, -.05), scale=(3, 2, .05), size=2)
     V.lathe("b0", [(0, 0), (.14, 0), (.17, .03), (.34, .15), (.42, .30), (.40, .30), (.32, .16), (.14, .06), (0, .05)], K.pbr("bwl", (.03, .16, .40), .15, coat=1.), None, n=80)
-    K.prim("ico_sphere", "gr", K.pbr("grn", (.96, .92, .80), .45, sss=.4), None, loc=(.03, -.02, .062), rot=(0, 0, .6), scale=(.030, .012, .011), subdivisions=4)
+    K.prim("ico_sphere", "gr", K.pbr("grn", (.96, .92, .80), .45, sss=.4), None, loc=(.03, -.02, .062), rot=(0, 0, .6), scale=(.040, .016, .015), subdivisions=4)
     for i in (0, 1):
         K.prim("cylinder", "ch", K.pbr("chs", (.40, .03, .03), .4, coat=.5), None, loc=(.62 + .05 * i, 0, .015), rot=(PI / 2, 0, .12 + .05 * i), radius=.011, depth=.95, vertices=14)
-    F = ash(60, 9, ((-1, 1), (-.8, .8), 1.6), size=(.004, .009))
+    F = ash(40, 9, ((-1.3, 1.3), (.45, 1.1), 1.4), size=(.004, .009))
     K.light("AREA", (-1.2, .9, 1.6), 22, (1, .72, .42), .35, (0, 0, .1))
     K.light("AREA", (1.6, 1.4, 1.2), 9, (.45, .6, 1), .6, (0, 0, .1))
     fl = Lantern((-.95, .75, .0), 1.4, True)
@@ -266,7 +284,7 @@ def s_grain(S, T):
         fall(F, t)
         fl.move(t, 1, 5)
         fl.E.rotation_euler, fl.E.location.z = (0, 0, .4), 0
-        cam((lerp(.75, .10, ease(u)), lerp(-1.25, -.75, ease(u)), lerp(.62, .72, u)), (.02, 0, lerp(.14, .08, u)), 31, roll=lerp(-.05, .03, u))
+        cam((lerp(.60, .08, ease(u)), lerp(-1.05, -.45, ease(u)), lerp(.72, .92, u)), (.02, lerp(0, -.02, u), lerp(.12, .06, u)), 31, roll=lerp(-.05, .03, u))
         return {}
     return anim
 
@@ -291,11 +309,8 @@ def s_pier(S, T):
     z, sc, A = V.ziad((.55, .9, .435), PI - .25, False)
     H = TB.hat(None, 1.05)
     r = random.Random(14)
-    LS = []
-    for i in range(150):
-        y = 3.2 + 30 * r.random() ** 1.6
-        LS.append(Lantern((r.uniform(-1, 1) * (2.5 + .6 * y), y, 0), 1.5, i < 5))
-    K.light("AREA", (0, 9, 2.5), 330, (1, .46, .16), 4, (0, 0, 1.4))
+    LS = [Lantern((x, y, 0), 1.5, i < 5) for i, (x, y) in enumerate(spread(r, 150, 3.2, 2.5))]
+    K.light("AREA", (0, 9, 2.5), 330, (1, .46, .16), 4, (0, 0, 1.4)).visible_glossy = False
     K.light("AREA", (-2.4, -3.2, 3), 55, (.45, .58, 1), 1.4, (0, .5, 1.4))
     K.light("AREA", (-.9, -1.4, 1.2), 9, (1, .55, .25), .5, (-.45, .5, 1.6))
 
@@ -304,8 +319,8 @@ def s_pier(S, T):
             L.move(t, 1)
         k = ease(seg(lt, .1, .9))
         place(b, -.50, .85, .435, lerp(PI - .15, PI - 1.35, ease(seg(lt, 0, .7))))
-        C.act(t, .8 * T.amp(t, "B"), look=(.2, -.55), lids=.25, brow=-1., nod=.16, tilt=.03, arms=(.55, 1.15), blink=lt - 1.0)
-        H.location, H.rotation_euler = (lerp(-.50, -.60, k), lerp(.85, .42, k), lerp(1.99, 1.28, k)), (lerp(.05, -.7, k), 0, .3 * k)
+        C.act(t, .8 * T.amp(t, "B"), look=(.2, -.55), brow=-1., nod=.16, tilt=.03, arms=(.55, 1.15), blink=lt - 1.0)
+        H.location, H.rotation_euler = (lerp(-.50, -.20, k), lerp(.85, 1.15, k), lerp(1.99, 1.25, k)), (lerp(.05, .6, k), 0, .3 * k)
         hands(z, HANG)
         K.face(z, brows=0, lids=.2, jaw=0, yaw=.25, pitch=.12, blink=9)
         cam((lerp(-1.5, -1.0, ease(u)), lerp(-2.7, -2.3, u), lerp(1.4, 1.65, u)), (-.05, 1, lerp(1.45, 1.42, u)), 29, roll=lerp(.03, -.02, u))
@@ -320,10 +335,7 @@ def s_letgo(S, T):
     TB.sea((.002, .006, .012), size=160, rough=.06)
     r = random.Random(15)
     M = Lantern((0, 0, 0), 2.0, True)
-    LS = []
-    for i in range(170):
-        y = 2.0 + 30 * r.random() ** 1.5
-        LS.append(Lantern((r.uniform(-1, 1) * (1.8 + .6 * y), y, 0), 1.5, i < 5))
+    LS = [Lantern((x, y, 0), 1.5, i < 5) for i, (x, y) in enumerate(spread(r, 170, 2.4, 1.8))]
     stars(70, 70, 16, (60, 40), .06)
     pm = K.pbr("glv", (.92, .92, .95), .7, sss=.2, bump=.2, bscale=60)
     HN = []
@@ -335,7 +347,7 @@ def s_letgo(S, T):
         K.tube("h2", [(-q * .07, .0, .0), (-q * .13, .07, .02), (-q * .14, .13, .02)], .022, pm, E)
         K.tube("h3", [(0, -.08, 0), (0, -.35, .06), (0, -.8, .22)], .060, K.pbr("slv", (.95, .42, .06), .8, bump=.3, bscale=60), E, taper=(.9, 1.1, 1.3))
         HN.append((q, E))
-    K.light("AREA", (0, 9, 3), 260, (1, .46, .16), 4, (0, 0, .2))
+    K.light("AREA", (0, 9, 3), 260, (1, .46, .16), 4, (0, 0, .2)).visible_glossy = False
     K.light("AREA", (-1.4, -1.6, 2), 16, (.5, .62, 1), .8, (0, 0, .1))
 
     def anim(t, lt, u):
