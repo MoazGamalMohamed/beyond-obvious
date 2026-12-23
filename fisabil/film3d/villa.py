@@ -17,12 +17,12 @@ seg, ease, lerp = K.seg, K.ease, K.lerp
 
 def lathe(name, prof, mat, par=None, n=64, sx=1., sy=1., wave=0., k=9):
     """Surface of revolution from (radius, z); wave = folds of cloth that grow towards the floor."""
-    top = max(z for _, z in prof)
+    top, bot = max(z for _, z in prof), min(z for _, z in prof)
     v = []
     for r, z in prof:
         for i in range(n):
             a = 2 * PI * i / n
-            q = r * (1 + wave * (1 - z / top) * math.cos(k * a + 1.3 * math.sin(2 * a)))
+            q = r * (1 + wave * (top - z) / (top - bot) * math.cos(k * a + 1.3 * math.sin(2 * a)))
             v.append((q * math.cos(a) * sx, q * math.sin(a) * sy, z))
     m = len(prof)
     f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)]
