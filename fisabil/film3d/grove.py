@@ -209,14 +209,14 @@ def lampdesk(par=None, loc=(0, 0, 0), s=1., watt=14):
 
 
 # ---------------------------------------------------------------- under the ground
-def roots(P, r=.08, mat=None, seed=1, hairs=6):
+def roots(P, r=.08, mat=None, seed=1, hairs=6, taper=False):
     """Glowing roots along the paths P (lists of points)."""
     q = random.Random(seed)
-    m = mat or K.pbr("rtg", (.95, .42, .06), .5, emit=(1, .38, .04), es=.42)
+    m = mat or K.pbr("rtg", (.95, .52, .08), .5, emit=(1, .46, .04), es=.42)
     m2 = K.pbr("rth", (.80, .34, .06), .6, emit=(1, .36, .04), es=.25)
     for p in P:
         n = len(p)
-        K.tube("rt", p, r, m, None, [lerp(1.25, .7, i / (n - 1)) for i in range(n)])
+        K.tube("rt", p, r, m, None, [(lerp(1.25, .7, i / (n - 1)) if not taper else .06 + 1.15 * math.sin(PI * (i + .15) / (n - .7)) ** .6) for i in range(n)])
         for _ in range(hairs):
             a = Vector(p[q.randrange(n)])
             d = Vector((q.gauss(0, 1), q.gauss(0, .5), -abs(q.gauss(0, 1)))).normalized()
@@ -227,7 +227,7 @@ def roots(P, r=.08, mat=None, seed=1, hairs=6):
 class Mole:
     """The driver: velvet black, big claws, a miner's lamp, and small round spectacles that do not help. Faces -y, sits at z = 0, .8 high."""
 
-    def __init__(self, loc=(0, 0, 0), rot=0., s=1.):
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1., glasses=False):
         E = self.E = K.empty("mol", loc)
         E.rotation_euler.z, E.scale = rot, (s,) * 3
         fu = K.pbr("mof", (.060, .045, .055), .95, bump=1.3, bscale=60, col2=(.030, .022, .03), cscale=6, sss=.1)
@@ -237,10 +237,16 @@ class Mole:
         H = self.H = K.empty("mh", (0, -.06, .30), B)
         K.prim("ico_sphere", "mo", fu, H, scale=(.215, .21, .19), subdivisions=5)
         K.tube("mo", [(0, -.12, -.02), (0, -.25, -.03), (0, -.34, .0)], .085, fu, H, [1.2, .85, .5])
+        self.eyes = []
         self.N = K.prim("ico_sphere", "mo", sk, H, loc=(0, -.375, .008), scale=(.052, .045, .045), subdivisions=4)
         for q in (-1, 1):
-            K.prim("torus", "mo", GOLD(), H, loc=(q * .075, -.200, .070), rot=(PI / 2 - .2, 0, q * .3), major_radius=.052, minor_radius=.008, major_segments=36)
-            K.tube("mo", [(q * .050, -.196, .062), (q * .075, -.204, .056), (q * .100, -.194, .062)], .008, K.pbr("mol", (.70, .58, .50), .6), H)
+            if glasses:
+                K.prim("torus", "mo", GOLD(), H, loc=(q * .075, -.200, .070), rot=(PI / 2 - .2, 0, q * .3), major_radius=.052, minor_radius=.008, major_segments=36)
+            E_ = K.empty("me", (q * .078, -.186, .070), H)                                     # two very small bright eyes, and their lids
+            K.prim("ico_sphere", "mo", K.pbr("5k", (.01, .01, .02), .04, coat=1.), E_, radius=.020, subdivisions=3)
+            K.prim("ico_sphere", "mo", K.pbr("5w", (1, 1, 1), .08, emit=(1, .95, .85), es=.6), E_, loc=(.006, -.017, .008), radius=.006, subdivisions=2)
+            C_ = K.tube("mo", [(q * .046, -.196, .066), (q * .078, -.210, .056), (q * .110, -.194, .066)], .009, K.pbr("mol", (.70, .58, .50), .6), H)
+            self.eyes.append((E_, C_))
             for k in range(3):
                 K.tube("mo", [(q * .03, -.33, -.03), (q * .13, -.36, -.03 + .03 * k), (q * .20, -.34, -.05 + .055 * k)], .0035, K.pbr("mol", (.70, .58, .50), .6), H, [1, .8, .3])
         V.lathe("mo", [(.205, .0), (.225, .008), (.200, .02), (.185, .10), (.10, .155), (0, .165)], K.pbr("mhl", (.90, .52, .03), .35, coat=.8), H, n=50).location = (0, .01, .105)
@@ -262,7 +268,9 @@ class Mole:
         for q in (-1, 1):
             K.prim("ico_sphere", "mo", sk, E, loc=(q * .13, -.15, .03), scale=(.06, .11, .035), subdivisions=4)
 
-    def pose(self, t, arms=(.3, .3), nod=0., yaw=0., tilt=0., lean=0., hop=0.):
+    def pose(self, t, arms=(.3, .3), nod=0., yaw=0., tilt=0., lean=0., hop=0., shut=0.):
+        for a, c in self.eyes:
+            a.scale, c.scale = ((.001,) * 3, (1, 1, 1)) if shut > .5 else ((1, 1, 1), (.001,) * 3)
         self.B.location.z, self.B.rotation_euler = .30 + hop, (lean, 0, 0)
         self.H.rotation_euler = (nod, tilt, yaw)
         self.N.scale = (.052 * (1 + .12 * math.sin(t * 19)), .045, .045 * (1 - .12 * math.sin(t * 19)))
@@ -532,3 +540,146 @@ def high(sunx=-1., tgt=(0, 0, 1.4)):
     H_.gradient((0, 120, -40), (300, 150), [(0, (.98, .80, .46)), (.24, (.98, .80, .46)), (.31, (.60, .82, .66)), (.42, (.10, .54, .62)), (1, (.02, .22, .36))], 1.)
     K.light("SUN", (0, 0, 9), 4.2, (1, .82, .52), .03, None).rotation_euler = (-.80, .80 * sunx, 0)
     K.light("AREA", (2.6 * -sunx, -4.0, 3.4), 210, (1, .88, .62), 2.4, tgt).visible_glossy = False
+
+
+# ---------------------------------------------------------------- tunnels, carts, hands of root
+def path(y):
+    """The middle of the tunnel at y."""
+    return Vector((1.5 * math.sin(.34 * y), y, 1.0 * math.sin(.26 * y + 1) - .84))
+
+
+def tunnel(y0=-60., y1=8., r=1.75, seed=3, wild=1., rails=True, straight=False):
+    """A burrow along the y axis round path(y); its floor lies .95 under the middle. Earth in layers, stones, glowing roots across the ceiling."""
+    q = random.Random(seed)
+    P_ = (lambda y: Vector((0, y, 0))) if straight else path
+    n, m = int((y1 - y0) / .30), 40
+    v = []
+    for i in range(n):
+        y = lerp(y0, y1, i / (n - 1))
+        c = P_(y)
+        for j in range(m):
+            a = 2 * PI * j / m
+            R = r * (1 + .16 * K.fbm(math.cos(a) * 1.6 + 3, y * .55 + math.sin(a) * 1.6, seed, 4))
+            x, z = R * math.cos(a), R * math.sin(a)
+            if z < -.95:
+                z = -.95 - .10 * (-z - .95) + .05 * K.fbm(x * 2, y * 2, 2, 3)
+            v.append((c.x + x, y, c.z + z))
+    o = K.mesh("tu", v, [(i * m + j, (i + 1) * m + j, (i + 1) * m + (j + 1) % m, i * m + (j + 1) % m) for i in range(n - 1) for j in range(m)], TB.painted("tum", .95, 1., 6.), None)
+    TB.paint(o, lambda c, nn: TB.mix(TB.mix((.22, .15, .08), (.045, .12, .11), .5 + 1.3 * K.fbm(c.z * 2.2 + .2 * c.x, c.y * .35, 4, 4)), (.05, .05, .035), .35 + .8 * K.fbm(c.y * .8, c.z * 3, 9, 3)))
+    st = K.pbr("tst", (.50, .36, .20), .7, bump=.6, bscale=8, col2=(.28, .20, .13), cscale=3)
+    for i in range(int((y1 - y0) * 1.6)):
+        y, a = q.uniform(y0, y1), q.uniform(-.5, PI + .5)
+        c = P_(y)
+        K.prim("ico_sphere", "ts", st, None, loc=(c.x + r * .97 * math.cos(a), y, c.z + r * .97 * math.sin(a)), rot=(q.random() * 6, q.random() * 6, 0), scale=(q.uniform(.08, .2), q.uniform(.08, .2), q.uniform(.06, .13)), subdivisions=2)
+    for i in range(int((y1 - y0) * .8)):                                                      # small lamps of the dark: mushrooms on ledges
+        y, a = q.uniform(y0, y1), q.choice((q.uniform(-.35, .5), q.uniform(PI - .5, PI + .35)))
+        c = P_(y)
+        for k in range(3):
+            s, b_, c_ = q.uniform(.05, .12), a + q.uniform(-.12, .12), q.uniform(-.22, .22)
+            p = (c.x + r * .90 * math.cos(b_), y + c_, max(c.z - .93, c.z + r * .90 * math.sin(b_)))
+            V.lathe("ms", [(0, 0), (.25 * s, 0), (.18 * s, 1.2 * s), (.2 * s, 1.5 * s)], K.pbr("mss", (.80, .84, .66), .6, emit=(.5, .9, .6), es=.25), None, n=14).location = p
+            V.lathe("ms", [(.2 * s, 1.35 * s), (.95 * s, 1.30 * s), (1. * s, 1.45 * s), (.7 * s, 2.0 * s), (0, 2.25 * s)], K.pbr("msc%d" % (i % 2), ((.02, .55, .36), (.95, .55, .05))[i % 2], .4, coat=.6, emit=((.02, .85, .48), (1, .50, .04))[i % 2], es=.7), None, n=24).location = p
+    ROOT, k = [], int((y1 - y0) * .85 * wild)
+    for i in range(k):                                                                      # over the ceiling, crosswise and lengthwise
+        y, w = q.uniform(y0, y1), q.random()
+        if w < .55:
+            a0, a1, dy = q.uniform(-.1, .5), PI + q.uniform(-.5, .1), q.uniform(-1.6, 1.6)
+            pts = []
+            for g in np.linspace(0, 1, 12):
+                yy, a = y + dy * g, lerp(a0, a1, g)
+                c, R = P_(yy), r * (.93 - .13 * math.sin(PI * g) * q.uniform(.6, 1.2))
+                pts.append((c.x + R * math.cos(a), yy, c.z + R * math.sin(a)))
+        else:
+            a, L = q.uniform(.3, PI - .3), q.uniform(4, 8)
+            pts = []
+            for g in np.linspace(0, 1, 14):
+                yy = y + L * g
+                c, aa = P_(yy), a + .25 * math.sin(g * 5 + i)
+                pts.append((c.x + r * .88 * math.cos(aa), yy, c.z + r * .88 * math.sin(aa)))
+        ROOT.append((pts, q.uniform(.035, .085)))
+    for p, w in ROOT:
+        roots([p], w, None, int(w * 1e4), 3, True)
+    if rails:
+        wd = K.pbr("rlr", (.50, .27, .09), .5, coat=.3, bump=.7, bscale=9)
+        for s in (-1, 1):
+            K.tube("rl", [tuple(P_(y) + Vector((s * .34, 0, -.88))) for y in np.linspace(y0, y1, int((y1 - y0) * 2))], .035, wd, None)
+        for y in np.arange(y0, y1, .55):
+            c = P_(y)
+            K.tube("rl", [(c.x - .52, y, c.z - .925), (c.x + .52, y, c.z - .925)], .042, wd, None)
+    return o
+
+
+class Cart:
+    """A mole's cart: planks, four wheels from slices of a trunk, a lantern on a crook. Floor at .28, rim at .86; drives to -y."""
+
+    def __init__(self, lamp=60):
+        E = self.E = K.empty("crt", (0, 0, 0))
+        w, ir = WOOD(), BLACK()
+        for k in range(3):
+            for s in (-1, 1):
+                K.prim("cube", "ct", w, E, loc=(s * .50, 0, .42 + .175 * k), scale=(.024, .98, .080), size=2, bevel=.010)
+                K.prim("cube", "ct", w, E, loc=(0, s * .98, .42 + .175 * k), scale=(.50, .024, .080), size=2, bevel=.010)
+        K.prim("cube", "ct", w, E, loc=(0, 0, .27), scale=(.52, 1.0, .03), size=2, bevel=.01)
+        for x in (-.52, .52):
+            for y in (-.99, .99):
+                K.prim("cylinder", "ct", GOLD(), E, loc=(x, y, .60), radius=.032, depth=.66, vertices=20)
+                K.prim("ico_sphere", "ct", GOLD(), E, loc=(x, y, .95), radius=.045, subdivisions=3)
+        self.wh = []
+        for x in (-.42, .42):
+            for y in (-.66, .66):
+                A = K.empty("cw", (x, y, .155), E)
+                K.prim("cylinder", "ct", K.pbr("asb", (.86, .82, .68), .8, bump=.5, bscale=18), A, rot=(0, PI / 2, 0), radius=.155, depth=.075, vertices=40, bevel=.008)
+                for r in (.05, .09, .125):
+                    K.prim("torus", "ct", K.pbr("rgw", (.44, .24, .09), .7), A, loc=(.038 * (1 if x > 0 else -1), 0, 0), rot=(0, PI / 2, 0), major_radius=r, minor_radius=.005, major_segments=36, minor_segments=6)
+                K.prim("cube", "ct", ir, A, loc=(.040 * (1 if x > 0 else -1), .06, 0), scale=(.004, .02, .012), size=2)
+                self.wh.append(A)
+        K.tube("ct", [(.50, -.98, .85), (.54, -1.04, 1.25), (.48, -1.22, 1.44), (.36, -1.34, 1.42)], .022, ir, E)
+        L = self.L = K.empty("cl", (.36, -1.34, 1.40), E)
+        V.lathe("ct", [(0, -.05), (.06, -.05), (.085, -.10), (.085, -.12), (0, -.12)], GOLD(), L, n=30)
+        K.prim("cylinder", "ct", K.pbr("lgl", (1, .8, .4), .2, emit=(1, .72, .30), es=4.), L, loc=(0, 0, -.19), radius=.06, depth=.13, vertices=30)
+        V.lathe("ct", [(0, -.255), (.08, -.255), (.08, -.275), (0, -.29)], GOLD(), L, n=30)
+        self.li = K.light("POINT", (0, 0, 0), lamp, (1, .84, .60), .08)
+        self.li.parent, self.li.location = L, (0, -.12, -.19)
+
+    def put(self, y, t=0., rock=0., straight=False, dz=0., v=0.):
+        """Set it at y on the rails; returns (position of the floor, yaw)."""
+        c = Vector((0, y, 0)) if straight else path(y)
+        d = Vector((0, 1, 0)) if straight else (path(y + .4) - path(y - .4)).normalized()
+        yaw = math.atan2(-d.x, d.y)
+        self.E.location = (c.x, y, c.z - .845 + dz)
+        self.E.rotation_euler = (math.asin(max(-1, min(1, d.z))), rock, yaw)
+        for A in self.wh:
+            A.rotation_euler.x = -y / .155
+        self.L.rotation_euler = (.35 * math.sin(t * 6), .3 * math.sin(t * 5), 0)
+        bpy.context.view_layer.update()
+        return self.E.matrix_world.copy(), yaw
+
+
+def aboard(M, yaw, b=None, z=None, mo=None, by=.10, zy=.62, my=-.62, bx=0., zx=0., yb=0., yz=0., hop=0.):
+    """Put the riders on the floor of the cart."""
+    f = lambda x, y, h=0.: M @ Vector((x, y, .30 + h))
+    if b:
+        p = f(bx, by, hop)
+        b.location, b.rotation_euler = p, (0, 0, yaw + yb)
+    if z:
+        z.location, z.rotation_euler = f(zx, zy), (0, 0, yaw + yz)
+    if mo:
+        mo.E.location, mo.E.rotation_euler = f(0, my, .18), (0, 0, yaw)
+
+
+def roothand(par=None, loc=(0, 0, 0), s=1., side=1, mat=None):
+    """A hand of root that reaches to +x and closes: 4 fingers and a thumb. Set grip with E['f'] list: [(empty, i)]."""
+    E = K.empty("rh", loc, par)
+    E.scale = (s, s * side, s)
+    m = mat or K.pbr("rtg", (.95, .42, .06), .5, emit=(1, .38, .04), es=.42)
+    K.tube("rh", [(-1.6, 0, -.25), (-.9, .02, -.06), (-.35, 0, 0), (0, 0, 0), (.16, 0, 0)], .135, m, E, [1.0, .85, .72, 1.05, .9])
+    for i in range(4):
+        z = .165 - .110 * i
+        K.tube("rh", [(.05, -.02, z * .8), (.24, -.075, z), (.40, -.06, z * 1.02), (.46, .04, z), (.40, .115, z)], .043 - .004 * abs(i - 1), m, E, [1.15, 1, .95, .85, .45])
+    K.tube("rh", [(-.02, .03, .10), (.10, .13, .17), (.24, .16, .13), (.32, .13, .06)], .050, m, E, [1.1, 1, .9, .45])
+    q = random.Random(int(s * 100) + side)
+    h = K.pbr("rth", (.80, .34, .06), .6, emit=(1, .36, .04), es=.25)
+    for i in range(7):
+        x = q.uniform(-1.4, -.2)
+        K.tube("rh", [(x, 0, -.10), (x + q.uniform(-.1, .1), q.uniform(-.1, .1), -.28), (x + q.uniform(-.2, .2), q.uniform(-.15, .15), -q.uniform(.4, .7))], .018, h, E, [1.3, .8, .15])
+    return E
