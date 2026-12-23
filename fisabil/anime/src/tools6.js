@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp, C } from './cast.js'; im
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, rng } = E; const PI = Math.PI;
 export function tools6(k) {
   const { st, env, INK, poly, line, lin, rad, circ, rr, fillBg, P2 } = k;
-  const mixc = k.mixc = (a, b, q) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((n, i) => lerp(n, y[i], clamp(q)) | 0)})`; };
+  const mixc = k.mixc = (a, b, q) => { const p = s => s[0] == '#' ? [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)) : s.match(/\d+/g).slice(0, 3).map(Number), x = p(a), y = p(b); return `rgb(${x.map((n, i) => lerp(n, y[i], clamp(q)) | 0)})`; };
   const beat = k.beat = (t, r = 1.15) => { const p = (t * r) % 1; return Math.exp(-Math.pow((p - .1) / .055, 2)) + .6 * Math.exp(-Math.pow((p - .34) / .055, 2)); };
   const blob = (g, x, y, r, n, wob, t, sq = 1) => { g.beginPath(); for (let i = 0; i <= 60; i++) { const a = i / 60 * 2 * PI, q = r * (1 + wob * Math.sin(a * n + t * 3) + wob * .6 * Math.sin(a * (n + 2) - t * 2.2)); g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q * sq); } g.closePath(); };
   // a mouth that follows the voice; v = 0..1
