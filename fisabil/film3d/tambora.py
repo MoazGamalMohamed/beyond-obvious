@@ -130,7 +130,7 @@ class Farmer:
     """A small round person under a big straw hat. 1.05 tall."""
     N = 0
 
-    def __init__(self, loc, rot=0., col=(.62, .10, .05), s=1., child=False):
+    def __init__(self, loc, rot=0., col=(.62, .10, .05), s=1., straw=True):
         Farmer.N += 1
         E = self.E = K.empty("far", loc)
         E.rotation_euler.z, E.scale = rot, (s,) * 3
@@ -145,7 +145,7 @@ class Farmer:
         self.mo = K.prim("uv_sphere", "f3", K.pbr("gmo", (.22, .01, .015), .4), H, loc=(0, -.145, .075), scale=(.03, .012, .008), segments=24, ring_count=16)
         ha = K.pbr("fha", (.015, .012, .012), .5)
         K.prim("ico_sphere", "f4", ha, H, loc=(0, .03, .205), scale=(.170, .155, .145), subdivisions=4)
-        self.hat = hat(H, .78, (0, .01, .275))
+        self.hat = hat(H, .78, (0, .01, .275)) if straw else None
         self.arms = []
         for q in (-1, 1):
             A = K.empty("faa", (q * .13, 0, .46), B)
