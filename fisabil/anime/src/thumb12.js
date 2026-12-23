@@ -9,6 +9,6 @@ window.shoot = (f, q) => { const k = K0, { st, Ze, act, shot3, lin, INK, hide, c
     for (const [x0, e] of [[1010, 1], [1450, -1]]) for (const [w, c0, c1] of [[42, INK, INK], [22, '#ffe08a', '#e8862a']]) for (let i = 0; i < 4; i++) line(g, [[x0, 400], [x0 + e * 80, 400 + (i - 1.5) * 34], [x0 + e * 175, 400 + (i - 1.5) * 92 + 22 * Math.sin(i * 2)]], i % 2 ? c0 : c1, w);
     atom(g, 850, 400, 175, t, 'I', { run: 1, look: [.8, 0], wide: 1, hands: [[-1.2, -.7], [1.15, .05]] }); atom(g, 1630, 400, 190, t, 'CN', { run: 1, look: [-.8, 0], wide: 1, hands: [[-1.15, .05], [1.2, -.7]] }); });
   sKey.color.set('#fff0c8'); sKey.intensity = 2.8; sRim.color.set('#ffe08a'); sRim.intensity = 2.8;
-  for (let i = 0; i < 2; i++) act(Ze, f, t, { x: -.98, z: 0, ry: .42, lk: [.6, 1.5, 3], r: [-1.16, 1.06, .16, HAND.fist], rp: [-1, 0, 0], l: [-.42, 1.62, .34, HAND.point], lp: [1, -.6, 0], f: { happy: .75, noblink: 1 } });
+  for (let i = 0; i < 2; i++) act(Ze, f, t, { x: -.98, z: 0, ry: .42, lk: [.6, 1.5, 3], r: [-.27, 1.04, .16, HAND.soft], rp: k.RP, l: [.42, 1.56, .4, HAND.point], lp: k.LP, f: { happy: .75, noblink: 1 } });
   shot3(cam(23, [0, 1.38, 2.7], [0, 1.36, 0], .02), { alpha: 1, ink: 0, bl: .15, vg: 0 }); st.sticker('#fff', 16, { sh: 1 });
   st.ov(g => { E.text(g, 'أوقف الزمن!', 1130, 900, 290, { rot: -.025, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[62, INK], [29, '#1f6a74']] }); }); return st.cv.toDataURL('image/jpeg', q); };

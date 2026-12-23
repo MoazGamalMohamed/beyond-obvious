@@ -6,6 +6,6 @@ window.shoot = (f, q) => { const k = K0, { st, Y, act, shot3, lin, INK, hide, cl
   st.ov(g => { g.fillStyle = lin(g, 0, 0, 0, H, '#2f9a78', '#0c3a34'); g.fillRect(0, 0, W, H); rays(g, 1200, 460, t, ['rgba(255,244,190,.34)', 'rgba(0,0,0,0)'], 22, .2); poly(g, [[1500, -40], [1700, -40], [1960, 1100], [1240, 1100]], 'rgba(255,240,170,.28)');
     at(g, 1010, 520, 1.42, -.03, g => flask(g, 0, 0, 1, t, { kind: 0, worms: 9 })); fly2(g, 1610, 400, 2.5, t, { face: 1, look: [-.8, .1], m: .7 }); });
   sKey.color.set('#fff0c8'); sKey.intensity = 2.8; sRim.color.set('#ffe08a'); sRim.intensity = 2.8;
-  for (let i = 0; i < 2; i++) act(Y, f, t, { x: -.98, z: 0, ry: .42, lk: [.6, 1.4, 3], r: [-1.16, 1.02, .16, HAND.fist], rp: [-1, 0, 0], l: [-.44, 1.5, .4, HAND.point], lp: [1, -.6, 0], f: { surprised: .5, noblink: 1 } });
+  for (let i = 0; i < 2; i++) act(Y, f, t, { x: -.98, z: 0, ry: .42, lk: [.6, 1.4, 3], r: [-.27, 1.04, .16, HAND.soft], rp: k.RP, l: [.44, 1.5, .42, HAND.point], lp: k.LP, f: { surprised: .5, noblink: 1 } });
   shot3(cam(23, [0, 1.34, 2.7], [0, 1.32, 0], .02), { alpha: 1, ink: 0, bl: .15, vg: 0 }); st.sticker('#fff', 16, { sh: 1 });
   st.ov(g => { E.text(g, 'من صنع الدود؟', 1130, 920, 270, { rot: -.025, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[62, INK], [29, '#1f6a54']] }); }); return st.cv.toDataURL('image/jpeg', q); };
