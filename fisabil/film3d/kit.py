@@ -64,6 +64,7 @@ def new_scene(res, samples):
     c = s.cycles
     c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.03
     c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
+    c.denoising_prefilter, c.denoising_quality = "FAST", "BALANCED"    # 37 s -> 31 s a frame at 1080p, 46 dB to the slow setting
     if os.environ.get("FS_DEVICE") == "GPU":              # denoise on the card too: on a 2-core Colab CPU it took ~40 s of every 50 s frame
         c.denoising_use_gpu = True
         r.compositor_device = "GPU"
