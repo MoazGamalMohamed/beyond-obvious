@@ -137,9 +137,13 @@ def rows(seed=1, xs=(-3.4, -2.2, -1.05, .15, 1.3, 2.5, 3.6), y=1.0, back=150, h=
     return P
 
 
-def tint(col=(.30, .50, .06), col2=(.46, .60, .10), glow=.10):
-    """Change the leaves of all aspens (asg) and falling leaves: green of spring and summer."""
-    return K.pbr("asg", col, .55, sss=.3, emit=tuple(.8 * c for c in col), es=glow, col2=col2, cscale=5)
+def tint(col=(.24, .46, .05), col2=(.50, .66, .12), glow=.12):
+    """Give every aspen and falling leaf that is already in the scene the green of spring; call it last."""
+    m = K.pbr("grs", col, .55, sss=.3, emit=tuple(.8 * c for c in col), es=glow, col2=col2, cscale=5)
+    for o in bpy.data.objects:
+        for sl in o.material_slots:
+            if sl.material and sl.material.name.startswith("asg"):
+                sl.material = m
 
 
 # ---------------------------------------------------------------- the office
@@ -995,3 +999,138 @@ class Spears:
         Z = P[:, 2:3] + z * h - .03 * (k < .01)
         self.o.data.vertices.foreach_set("co", np.stack([X, Y, Z], -1).astype(np.float32).ravel())
         self.o.data.update()
+
+
+# ---------------------------------------------------------------- leaves that tremble
+class Flutter:
+    """Many leaves on flat stalks as one mesh. P = [(x, y, z)] the points where the stalks hang; each blade turns about its stalk. set(t, amp, gust)."""
+
+    def __init__(self, P, r=.075, seed=1, col=(.30, .55, .06), col2=(.52, .70, .14), es=.14):
+        q = np.random.default_rng(seed)
+        n = self.n = len(P)
+        a = np.linspace(0, 2 * PI, 16, endpoint=False)
+        B = np.stack([r * np.cos(a), .10 * r * np.cos(2 * a), -1.75 * r + r * np.sin(a) * np.where(np.sin(a) < 0, 1.1, .95)], 1)
+        st = np.array([(-.012 * r / .075, 0, 0), (.012 * r / .075, 0, 0), (.012 * r / .075, 0, -.85 * r), (-.012 * r / .075, 0, -.85 * r)])
+        self.V, m = np.concatenate([B, st]), 20
+        self.P = np.array(P, float)
+        self.s = q.uniform(.75, 1.25, n)
+        self.p, self.w, self.y0 = q.uniform(0, 6.28, n), q.uniform(15, 21, n), q.uniform(-.7, .7, n)
+        F = [f for k in range(n) for f in (tuple(k * m + i for i in range(16)), tuple(k * m + i for i in (16, 17, 18, 19)))]
+        self.o = K.mesh("flu", np.zeros((n * m, 3)), F, K.pbr("flu%.2f" % col[0], col, .5, sss=.35, emit=tuple(.7 * c for c in col), es=es, col2=col2, cscale=5), None, smooth=False)
+        self.set(0)
+
+    def set(self, t, amp=1., gust=None):
+        """amp number or one per leaf."""
+        w = amp * (.55 + .45 * np.sin(t * 2.1 + self.P[:, 0] * 1.2 + self.p * .3))
+        y = self.y0 + 1.25 * w * np.sin(t * self.w + self.p)
+        x = .45 * w * np.sin(t * self.w * .5 + self.p * 2)
+        c, s, cx, sx = np.cos(y), np.sin(y), np.cos(x), np.sin(x)
+        v = self.V[None] * self.s[:, None, None]
+        X, Y, Z = v[..., 0], v[..., 1], v[..., 2]
+        Y, Z = Y * cx[:, None] - Z * sx[:, None], Y * sx[:, None] + Z * cx[:, None]
+        X, Y = X * c[:, None] - Y * s[:, None], X * s[:, None] + Y * c[:, None]
+        out = np.stack([X, Y, Z], 2) + self.P[:, None, :]
+        self.o.data.vertices.foreach_set("co", out.astype(np.float32).ravel())
+        self.o.data.update()
+
+
+def bough(seed=1, x=(-3.2, 3.2), y=(-.6, .8), z=(2.05, 2.7), n=9, leaves=26, r=.075):
+    """Branches that hang into the picture from above, full of trembling leaves. Returns the Flutter."""
+    q = random.Random(seed)
+    tw, P = K.pbr("twg", (.42, .36, .27), .9), []
+    for i in range(n):
+        a = Vector((lerp(*x, (i + .5) / n) + q.uniform(-.2, .2), q.uniform(*y), z[1] + .5))
+        b = a + Vector((q.uniform(-.7, .7), q.uniform(-.3, .3), z[0] - z[1] - .5 + q.uniform(-.1, .2)))
+        m = a.lerp(b, .5) + Vector((q.uniform(-.2, .2), 0, .1))
+        K.tube("tw", [a, m, b], .022, tw, None, [1.3, .8, .25])
+        for k in range(leaves):
+            g = q.uniform(.15, 1.)
+            p = a.lerp(m, g * 2) if g < .5 else m.lerp(b, g * 2 - 1)
+            P.append(p + Vector((q.uniform(-.13, .13), q.uniform(-.13, .13), q.uniform(-.05, .03))))
+    return Flutter(P, r, seed)
+
+
+# ---------------------------------------------------------------- the electric ear
+class Recorder:
+    """A small suitcase with two reels and a needle; set(t, level 0..1)."""
+
+    def __init__(self, loc=(0, 0, 0), rot=0., s=1.):
+        E = self.E = K.empty("rec", loc)
+        E.rotation_euler.z, E.scale = rot, (s,) * 3
+        le = K.pbr("rle", (.34, .13, .035), .6, bump=.6, bscale=26, coat=.3)
+        cr, br = K.pbr("cre", CREAM, .5), GOLD()
+        K.prim("cube", "rc", le, E, loc=(0, 0, .13), scale=(.30, .20, .13), size=2, bevel=.03)
+        LI = K.empty("rl", (0, .20, .26), E)
+        LI.rotation_euler.x = -.35
+        K.prim("cube", "rc", le, LI, loc=(0, 0, .20), scale=(.30, .025, .20), size=2, bevel=.02)
+        P = K.empty("rp", (0, -.026, .20), LI)
+        K.prim("cube", "rc", cr, P, scale=(.275, .006, .175), size=2, bevel=.004)
+        self.R = []
+        for x in (-.135, .135):
+            R = K.empty("rr", (x, -.022, .03), P)
+            K.prim("cylinder", "rc", K.pbr("rtp", (.12, .055, .02), .5), R, rot=(PI / 2, 0, 0), radius=.085, depth=.012, vertices=50)
+            K.prim("cylinder", "rc", br, R, loc=(0, -.010, 0), rot=(PI / 2, 0, 0), radius=.030, depth=.012, vertices=30)
+            for i in range(3):
+                a = i * 2 * PI / 3
+                K.tube("rc", [(0, -.012, 0), (.11 * math.cos(a), -.012, .11 * math.sin(a))], .009, br, R)
+            K.prim("torus", "rc", br, R, loc=(0, -.010, 0), rot=(PI / 2, 0, 0), major_radius=.112, minor_radius=.007, major_segments=50)
+            self.R.append(R)
+        D = K.empty("rd", (0, -.205, .135), E)
+        K.prim("cylinder", "rc", br, D, rot=(PI / 2, 0, 0), radius=.098, depth=.02, vertices=50)
+        K.prim("cylinder", "rc", K.pbr("rdl", (1, .86, .52), .5, emit=(1, .66, .22), es=.7), D, loc=(0, -.008, 0), rot=(PI / 2, 0, 0), radius=.086, depth=.02, vertices=50)
+        for i in range(7):
+            a = lerp(2.5, .64, i / 6)
+            K.tube("rc", [(.060 * math.cos(a), -.020, .060 * math.sin(a) - .02), (.076 * math.cos(a), -.020, .076 * math.sin(a) - .02)], .0035, K.pbr("prt", RED, .55) if i > 4 else INK(), D)
+        self.N = K.empty("rn", (0, -.024, -.03), D)
+        K.tube("rc", [(0, 0, 0), (0, 0, .085)], .0045, K.pbr("prt", RED, .55), self.N)
+        for x in (-.20, .20):
+            K.prim("cylinder", "rc", br, E, loc=(x, -.205, .13), rot=(PI / 2, 0, 0), radius=.032, depth=.03, vertices=24, bevel=.006)
+
+    def set(self, t, level=.2):
+        for R in self.R:
+            R.rotation_euler.y = -t * 2.2
+        self.N.rotation_euler.y = lerp(-.95, .95, min(1, max(0, level + .05 * math.sin(t * 17))))
+
+
+def phones(par, loc=(0, 0, .22), w=.40, h=.24):
+    """Big headphones for a head: hoop over the top, two leather cups."""
+    E = K.empty("pho", loc, par)
+    K.tube("pho", [(w * math.cos(a), 0, h * math.sin(a)) for a in np.linspace(0, PI, 24)], .022, GOLD(), E)
+    for s in (-1, 1):
+        K.prim("cylinder", "pho", K.pbr("phl", (.60, .14, .03), .6, bump=.5, bscale=30), E, loc=(s * w, 0, 0), rot=(0, PI / 2, 0), radius=.135, depth=.10, vertices=50, bevel=.03)
+        K.prim("cylinder", "pho", GOLD(), E, loc=(s * (w + .052), 0, 0), rot=(0, PI / 2, 0), radius=.07, depth=.02, vertices=40, bevel=.006)
+    return E
+
+
+def mic(par=None, loc=(0, 0, 0), s=1.):
+    """The electric ear: a brass capsule on a cable, with a grille."""
+    E = K.empty("mic", loc, par)
+    E.scale = (s,) * 3
+    V.lathe("mic", [(0, 0), (.055, .02), (.075, .07), (.075, .16), (.05, .24), (.02, .27), (0, .27)], GOLD(), E, n=40)
+    for i in range(5):
+        K.prim("torus", "mic", BLACK(), E, loc=(0, 0, .06 + .024 * i), major_radius=.076, minor_radius=.005, major_segments=40)
+    return E
+
+
+class Rings:
+    """Rings of sound: set([(pos, radius, thickness, turn x)])."""
+
+    def __init__(self, n=12, col=(1, .62, .10), es=1.6):
+        m = K.pbr("rgs", col, .5, emit=col, es=es)
+        self.O = [K.prim("torus", "rgs", m, None, major_radius=1, minor_radius=.02, major_segments=70, minor_segments=8) for _ in range(n)]
+        a, b = np.meshgrid(np.linspace(0, 2 * PI, 70, endpoint=False), np.linspace(0, 2 * PI, 8, endpoint=False), indexing="ij")
+        self.c = np.stack([np.cos(a), np.sin(a), 0 * a], 2).reshape(-1, 3)                              # the circle, and the way out of it: thickness stays free
+        self.n = np.stack([np.cos(a) * np.cos(b), np.sin(a) * np.cos(b), np.sin(b)], 2).reshape(-1, 3)
+        for o in self.O:
+            o.visible_shadow = False
+
+    def set(self, L):
+        for i, o in enumerate(self.O):
+            if i < len(L):
+                p, r, th, rx = L[i]
+                o.location, o.rotation_euler = p, (rx, 0, 0)
+                o.scale = (r, r, r)
+                o.data.vertices.foreach_set("co", (self.c + self.n * min(.3, th / max(r, .02))).astype(np.float32).ravel())
+                o.data.update()
+            else:
+                o.scale = (.0001,) * 3
