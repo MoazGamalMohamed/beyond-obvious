@@ -601,3 +601,69 @@ def ledge(yaw=0., slope=.62, w=1.5, n=26, step=.42, seed=1, H=14.):
             b = a + (k - 2) * .30
             K.tube("ls", [(X, Y - .02, Z), (X + s * .6 * math.cos(b), Y - .06, Z + s * .6 * math.sin(b)), (X + s * math.cos(b), Y - .03, Z + s * math.sin(b))], .017 * s / .1, sh, E, [.6, 1.1, .8])
     return zf, E
+
+
+# ---------------------------------------------------------------- the thirsty guest
+class Sun:
+    """The Sun as a lady guest: a glowing ball, turning flames, big lashes, a straw hat with a red band. Looks at -y. set() poses her."""
+
+    def __init__(self, loc=(0, 0, 0), s=1., hat=True, es=.85):
+        R = self.R = K.empty("sun", loc)
+        R.scale = (s,) * 3
+        self.m = K.pbr("sum", (1, .50, .04), .55, emit=(1, .36, .01), es=es, sss=.2)
+        K.prim("uv_sphere", "su", self.m, R, segments=90, ring_count=60, radius=1.)
+        F = self.F = K.empty("suf", (0, .10, 0), R)
+        fm = K.pbr("suf", (1, .26, .02), .6, emit=(1, .18, .005), es=es)
+        self.fl = []
+        for i in range(18):
+            a = 2 * PI * i / 18
+            A = K.empty("sua", (0, 0, 0), F)
+            A.rotation_euler.y = a
+            L = .42 if i % 2 else .26
+            K.tube("su", [(0, 0, .96), (.06, 0, 1.06 + L * .4), (-.02, 0, 1.04 + L)], .13, fm, A, [1.1, .7, .05])
+            self.fl.append(A)
+        self.eyes = Z5.eyes(R, .21, .31, -.90, .18)
+        lm = K.pbr("sul", (.10, .03, .01), .6)
+        for q in (-1, 1):
+            for k in range(4):
+                a = lerp(.15, 1.05, k / 3)
+                p = Vector((q * (.31 + .20 * math.sin(a)), -.93, .18 + .20 * math.cos(a)))
+                d = Vector((q * math.sin(a), -.45, math.cos(a)))
+                K.tube("su", [p, p + d * .07, p + d * .13 + Vector((q * .02, 0, .01))], .014, lm, R, [1.2, .9, .2])
+            K.prim("uv_sphere", "su", K.pbr("suc", (.95, .20, .02), .6, emit=(1, .16, .01), es=.8), R, loc=(q * .56, -.80, -.12), scale=(.13, .05, .09), segments=30, ring_count=18)
+        self.mo = K.prim("uv_sphere", "su", K.pbr("sumo", (.26, .03, .005), .5), R, loc=(0, -.955, -.27), scale=(.10, .05, .03), segments=36, ring_count=20)
+        self.lp = K.prim("torus", "su", K.pbr("sulp", (.75, .06, .01), .3, coat=.8), R, loc=(0, -.96, -.27), rot=(PI / 2, 0, 0), major_radius=.11, minor_radius=.028, major_segments=50)
+        self.H = K.empty("suh", (.10, .0, .80), R)
+        if hat:
+            st = K.pbr("sust", (.90, .62, .22), .85, bump=.8, bscale=40)
+            V.lathe("su", [(0, .44), (.36, .40), (.46, .26), (.50, .04), (.98, -.10), (1.0, -.07), (.52, .08)], st, self.H, n=80, wave=.03)
+            K.prim("torus", "su", K.pbr("prt", RED, .55), self.H, loc=(0, 0, .09), major_radius=.50, minor_radius=.045, major_segments=70)
+            self.H.rotation_euler = (.12, .22, 0)
+
+    def set(self, t, look=(0, 0), wide=0., mouth=.3, blink=9., spin=.25, tilt=0., yaw=0., nod=0., fire=1.):
+        self.R.rotation_euler = (nod, tilt, yaw)
+        self.F.rotation_euler.y = t * spin
+        for i, A in enumerate(self.fl):
+            A.scale.z = (1 + .10 * math.sin(t * 7 + i * 2.4)) * (.72 + .28 * fire)
+        Z5.look(self.eyes, look[0], look[1], .21, blink, wide)
+        self.mo.scale = (.06 + .06 * mouth, .05, .015 + .10 * mouth)
+        self.lp.scale = (.62 + .55 * mouth, .25 + .95 * mouth, 1)
+
+
+def straw(pts, r=.05, name="strw"):
+    """A drinking straw along points, with red rings. Returns the objects."""
+    o = [K.tube(name, pts, r, K.pbr("stw", CREAM, .35, coat=.5), None)]
+    P = [Vector(p) for p in pts]
+    L = [0.]
+    for a, b in zip(P, P[1:]):
+        L.append(L[-1] + (b - a).length)
+    rd = K.pbr("prt", RED, .55)
+    n = max(2, int(L[-1] / (r * 6)))
+    for i in range(n):
+        s = L[-1] * (i + .5) / n
+        k = max(j for j in range(len(P) - 1) if L[j] <= s)
+        d = (P[k + 1] - P[k])
+        q = K.prim("cylinder", name, rd, None, loc=P[k] + d * ((s - L[k]) / d.length), radius=r * 1.04, depth=r * 2.4, vertices=30)
+        q.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+        o.append(q)
+    return o
