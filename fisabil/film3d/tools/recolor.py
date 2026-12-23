@@ -1,5 +1,5 @@
 """recolor.py CURVE FRAMES_DIR [first last OUT] : moves pink and violet out of a finished scene (colour rule: no flag-like mixes).
-emerald: violet and pink become teal and green (aurora, disco). dusk: pink becomes orange, violet becomes blue, grey between them (evening skies)."""
+emerald: violet and pink become teal and green (aurora, disco). ruby: violet becomes teal, pink becomes red (film 6: the lines speak of a red aurora). dusk: pink becomes orange, violet becomes blue, grey between them (evening skies)."""
 import glob
 import os
 import sys
@@ -9,9 +9,11 @@ from multiprocessing import Pool
 from PIL import Image
 # hue in (-160..200 degrees), hue out, saturation factor: no jump anywhere
 CURVE = {"emerald": ((-160, -95, -40, -20, -8, 0, 10, 25, 200), (200, 180, 134, 88, 50, 35, 28, 25, 200), (1,) * 9),
+         "ruby": ((-160, -100, -64, -58.01, -58, -40, -20, 0, 10, 25, 200), (200, 184, 172, 168, 3, 2, 1, 3, 11, 25, 200), (1, 1, .55, .0, .0, .75, 1, 1, 1, 1, 1)),
          "dusk": ((-160, -125, -100, -80.01, -80, -62, -40, -12, 5, 200), (200, 212, 218, 222, 28, 28, 26, 17, 8, 200), (1, .95, .75, .0, .0, .85, 1.2, 1.1, 1, 1))}
 # scene codes and their curve; python3 recolor.py CODE FRAMES_DIR does nothing for all others
-RULE = {**{c: "emerald" for c in ["G06", "G09"] + ["L%02d" % i for i in range(1, 16)]},
+RULE = {**{c: "emerald" for c in ["G06", "G09"]},
+        **{"L%02d" % i: "ruby" for i in range(1, 16)},
         **{c: "dusk" for c in "H09 H10 H15 I01 I02 I03 I04 I05 I06 I08 I10 I12 I13 J07 J10 N10 N14".split()}}
 NAME = RULE.get(sys.argv[1], sys.argv[1])
 if NAME not in CURVE:
