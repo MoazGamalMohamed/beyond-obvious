@@ -38,6 +38,28 @@ D={
 '12S':("A silly loving young man, light soft forgetful voice, always laughing, clear studio recording, standard Arabic",'لَقَدْ نَسِيتُ قُبَّعَتِي مَرَّةً أُخْرَى! لَكِنِّي سَأَعُودْ، أَعِدُكَ أَنِّي سَأَعُودْ!'),
 '12I':("An elegant vain stage actor, velvety low tenor voice, sighing and dramatic, clear studio recording, standard Arabic",'اَلْأَضْوَاءُ مِنْ فَضْلِكُمْ! فَأَنَا لَا أَقِفُ أَمَامَ الْجُمْهُورِ فِي الظَّلَامْ!'),
 '12P':("An excited out of breath young researcher, quick tenor voice, happy and shocked, clear studio recording, standard Arabic",'لَنْ تُصَدِّقَ مَا أَرَاهُ الْآنْ! تَعَالَ بِسُرْعَةٍ إِلَى الْمُخْتَبَرْ!'),
+# case 13: Redi, the fly, the professor, the larva, Pasteur
+'13R':("A curious witty physician in his forties, warm lively baritone voice, amused and exact, clear studio recording, standard Arabic",'سَأَنْتَظِرُ هُنَا حَتَّى الصَّبَاحْ، وَسَأَكْتُبُ كُلَّ مَا أَرَاهْ! فَالْعَيْنُ لَا تَكْذِبْ!'),
+'13B':("A sly theatrical young woman, cartoon villain, buzzing vain alto voice, laughing, clear studio recording, standard Arabic",'مَنْ؟ أَنَا؟ لَقَدْ كُنْتُ نَائِمَهْ! اِسْأَلُوا جَارَتِي، فَهِيَ تَعْرِفُنِي جَيِّدَا!'),
+'13O':("An old self satisfied professor, slow round nasal bass voice, certain of everything, clear studio recording, standard Arabic",'كُلُّ شَيْءْ مَكْتُوبْ فِي كِتَابِي! وَكِتَابِي لَا يُخْطِئُ أَبَدَا!'),
+'13D':("A tiny little child girl about five years old, very small high sweet voice, sleepy and hungry, clear studio recording, standard Arabic",'أُرِيدُ أُمِّي! وَأُرِيدُ أَنْ آكُلَ الْآنْ! أَيْنَ ذَهَبَ الْجَمِيعْ؟'),
+'13P':("A serious precise scientist in his forties, low clear firm voice, calm and proud, clear studio recording, standard Arabic",'أَرْجُوكُمْ، لَا تَلْمِسُوا الزُّجَاجْ! فَالتَّجْرِبَ لَمْ تَنْتَهِ بَعْدْ!'),
+# case 14: Snow, the bad smell, the pump, Henry, the council man
+'14S':("A quiet shy doctor in his forties, soft low husky voice, thoughtful and stubborn, clear studio recording, standard Arabic",'أَنَا لَا أُحِبُّ الْكَلَامَ الْكَثِيرْ. أُحِبُّ أَنْ أَسْأَلَ النَّاسْ، ثُمَّ أَعُدّْ.'),
+'14M':("A pompous slimy comic villain, thick greasy bass voice, enjoying himself, funny cartoon, clear studio recording, standard Arabic",'كُلُّ الْمَدِينَ تَعْرِفُنِي! أَدْخُلُ مِنَ النَّافِذَهْ، وَلَا أَدُقُّ الْبَابَ أَبَدَا!'),
+'14P':("A sweet old fashioned hostess, honeyed polite female voice, a little too kind, clear studio recording, standard Arabic",'تَفَضَّلُوا يَا أَحِبَّائِي! عِنْدِي كَأْسْ لِكُلِّ ضَيْفْ، وَالْبَابُ مَفْتُوحْ!'),
+'14H':("A kind energetic young man in his twenties, warm open tenor voice, honest, clear studio recording, standard Arabic",'أَنَا أَعْرِفُ كُلَّ عَائِلَ فِي هَذَا الشَّارِعْ! دَعُونِي أَسْأَلُهُمْ بِنَفْسِي!'),
+'14C':("A bored important official in his sixties, dry stiff baritone voice, impatient, clear studio recording, standard Arabic",'عِنْدِي اجْتِمَاعْ بَعْدَ قَلِيلْ! تَكَلَّمْ بِسُرْعَهْ، ثُمَّ أَغْلِقِ الْبَابْ!'),
+# case 15: al-Idrisi, King Roger, captain Murjan, the silver dirham
+'15I':("A wise well travelled scholar about fifty years old, warm calm deep storytelling voice, gentle smile, clear studio recording, standard Arabic",'سَأَلْتُ كُلَّ مُسَافِرْ مَرَّ مِنْ هُنَا. وَكُلُّ طَرِيقْ لَهُ حِكَايَهْ!'),
+'15R':("A big generous king, booming curious bass voice, eager like a child, clear studio recording, standard Arabic",'أَخْبِرُونِي بِكُلِّ شَيْءْ! أُرِيدُ أَنْ أَرَى الْعَالَمَ قَبْلَ الْعَشَاءْ!'),
+'15B':("A boastful old sailor, rough salty gravel voice, laughing, telling tall tales, clear studio recording, standard Arabic",'كَانَتِ الْمَوْجَ أَعْلَى مِنَ الْجَبَلْ! وَأَنَا؟ كُنْتُ أَشْرَبُ الشَّايْ!'),
+'15N':("A tiny frightened cartoon creature, very thin small trembling male voice, whispering, clear studio recording, standard Arabic",'أَرْجُوكُمْ، لَا تُخْبِرُوا أَحَدَا! أَنَا صَغِيرْ جِدَّا، وَالْقَصْرُ كَبِيرْ!'),
+# case 16: Mary Anning, the ichthyosaur, Cuvier, the dog Tray
+'16M':("A brave bright young woman of twenty, clear warm mezzo voice, energetic and honest, clear studio recording, standard Arabic",'اِنْتَظِرُوا قَلِيلَا! الْمَدُّ يَصِلُ بَعْدَ سَاعَهْ، وَأَنَا أَسْمَعُ صَوْتَ الصَّخْرْ!'),
+'16K':("A huge gentle old creature, very deep slow sleepy bass voice, polite and funny, clear studio recording, standard Arabic",'مَنْ أَنْتُمْ؟ وَلِمَاذَا هَذَا الضَّجِيجْ؟ كُنْتُ أَحْلُمُ بِسَمَكَهْ!'),
+'16C':("A famous arrogant professor, sharp elegant ringing baritone voice, very sure of himself, clear studio recording, standard Arabic",'أَعْطُونِي سِنَّا وَاحِدَهْ، وَسَأَرْسُمُ لَكُمُ الْحَيَوَانَ كُلَّهْ!'),
+'16D':("A playful loyal cartoon dog, friendly husky young male voice, breathless and cheerful, clear studio recording, standard Arabic",'هَلْ أَنْتُمْ أَصْدِقَاءْ؟ إِذَنْ، أَهْلَا وَسَهْلَا! لَكِنْ، لَا تَلْمِسُوا شَيْئَا!'),
 }
 o=sys.argv[1];os.makedirs(o,exist_ok=True);N=sys.argv[2].split(',') if len(sys.argv)>2 else list(D)
 m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
