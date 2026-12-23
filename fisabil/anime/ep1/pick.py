@@ -5,7 +5,7 @@ for f in sys.argv[2:]:
     sec=None
     for ln in open(f,encoding='utf8',errors='ignore'):
         if ln.startswith('== '): sec=ln[3:].strip();continue
-        m=re.search(r'/w(\d+)/raw_(\d+)\.wav(?::\d+)?\s*(.*)',ln)
+        m=re.search(r'(?:^|/)w[a-z]*(\d+)/raw_(\d+)\.wav(?::\d+)?\s*(.*)',ln)
         if not m or sec!='gop': 
             if m and sec=='dec': R.setdefault(int(m[2]),{}).setdefault(int(m[1]),{})['dec']=m[3][:150]
             continue

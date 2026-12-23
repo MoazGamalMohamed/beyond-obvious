@@ -10,4 +10,4 @@ for k in (0,1):
         for x in E:
             if x!=p and x: o.append(inv[x])
             p=x
-        print(k,f.split('/')[-1],' '.join(o))
+        print(k,f,' '.join(o))
