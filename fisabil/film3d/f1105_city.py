@@ -213,7 +213,7 @@ def s_tape(S, T):
         TC.location, TC.rotation_euler = p, (lt * 20 * 0, 0, -.3)
         L = lerp(4, 38, ease(seg(lt, 0, 1.5)))
         co = []
-        f = lambda g: Vector((p.x - g * L * .30 + .8 * math.sin(g * L * .16), p.y + g * L, p.z + .5 * math.sin(g * L * .12) * g + .04 * math.sin(g * 60 - lt * 25) * (1 - g)))
+        f = lambda g: Vector((p.x - g * L * .62 + .8 * math.sin(g * L * .16), p.y + g * L, p.z + .5 * math.sin(g * L * .12) * g + .04 * math.sin(g * 60 - lt * 25) * (1 - g)))
         for i in range(n):
             c = f(i / (n - 1))
             co += (c.x, c.y, c.z - .05, c.x + .02, c.y, c.z + .05)

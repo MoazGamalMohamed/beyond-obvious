@@ -786,3 +786,108 @@ def car(loc=(0, 0, 0), s=1., col=(.86, .24, .03)):
             K.prim("cylinder", "ca", GOLD(), A, rot=(PI / 2, 0, 0), radius=.12, depth=.175, vertices=8, bevel=.01)
             Wh.append(A)
     return E, Wh
+
+
+# ---------------------------------------------------------------- the counting machine, fireflies, the end of the ice age
+class Machine:
+    """The machine that counts: drums with Arabic digits, a crank, keys, a bell on top. set(n, t): None = empty drums. Front to -y, 1.2 wide, stands on z = 0."""
+
+    def __init__(self, loc=(0, 0, 0), s=1.):
+        E = self.E = K.empty("mac", loc)
+        E.scale = (s,) * 3
+        K.prim("cube", "ma", WOOD(), E, loc=(0, 0, .05), scale=(.66, .34, .05), size=2, bevel=.02)
+        K.prim("cube", "ma", K.pbr("mgr", (.02, .24, .16), .25, coat=.8), E, loc=(0, .03, .36), scale=(.60, .27, .27), size=2, bevel=.05)
+        K.prim("cube", "ma", GOLD(), E, loc=(0, -.235, .44), scale=(.53, .02, .155), size=2, bevel=.02)
+        self.D = []
+        for x in (-.39, -.195, 0, .195, .39):
+            K.prim("cylinder", "ma", K.pbr("cre", CREAM, .6), E, loc=(x, -.165, .44), rot=(0, PI / 2, 0), radius=.125, depth=.165, vertices=50, bevel=.008)
+            R = []
+            for c in "٠١٢٣٤٥٦٧٨٩":
+                A = K.empty("dg", (x, -.292, .372), E)
+                V.digits(c, INK(), .27, .003, .001, A, (0, 0, 0))
+                R.append(A)
+            self.D.append(R)
+        for j in range(2):
+            for i in range(9):
+                K.prim("cylinder", "ma", (GOLD(), K.pbr("prt", RED, .55), K.pbr("cre", CREAM, .6))[(i + j) % 3], E, loc=(-.44 + .11 * i, -.30 - .012 * j, .20 - .075 * j), rot=(1.2, 0, 0), radius=.030, depth=.04, vertices=24, bevel=.006)
+        self.C = K.empty("cr", (.64, .02, .40), E)
+        K.tube("ma", [(0, 0, 0), (.06, 0, 0), (.07, 0, -.24)], .022, GOLD(), self.C)
+        K.prim("cylinder", "ma", WOOD(), self.C, loc=(.13, 0, -.24), rot=(0, PI / 2, 0), radius=.035, depth=.12, vertices=24, bevel=.01)
+        self.B = K.empty("mb", (0, .02, .70), E)
+        V.lathe("ma", [(0, .15), (.06, .145), (.125, .08), (.145, 0), (.135, 0), (.11, .07), (0, .13)], GOLD(), self.B, n=60)
+        K.prim("ico_sphere", "ma", GOLD(), self.B, loc=(0, 0, .165), radius=.022, subdivisions=3)
+        K.prim("cylinder", "ma", GOLD(), E, loc=(0, .02, .66), radius=.02, depth=.12, vertices=20)
+
+    def set(self, n, crank=0., ring=9., pad=True):
+        g = "" if n is None else str(int(n))
+        g = g.rjust(5, "0" if pad else " ")
+        for R, c in zip(self.D, g):
+            for i, A in enumerate(R):
+                A.location.z = .372 if c != " " and i == int(c) else -60
+        self.C.rotation_euler.x = crank
+        k = math.exp(-3.5 * ring) * (ring >= 0) * (ring < 3)
+        self.B.rotation_euler = (.35 * k * math.sin(ring * 38), .25 * k * math.sin(ring * 31), 0)
+
+
+def fireflies(n=40, seed=3, box=((-4, 4), (-1.4, 5), (.3, 3.2)), col=(.75, 1., .30)):
+    q = random.Random(seed)
+    D = W.Dots(n, col, 9., "ffl")
+    P = [(q.uniform(*box[0]), q.uniform(*box[1]), q.uniform(*box[2]), q.random() * 6, q.uniform(.4, 1.2)) for _ in range(n)]
+
+    def mv(t):
+        D.set([(x + .35 * math.sin(t * w + a), y + .2 * math.cos(t * w * .8 + a), z + .22 * math.sin(t * w * 1.3 + a * 2)) for x, y, z, a, w in P], [.012 * max(.02, .5 + .7 * math.sin(t * 2.6 * w + a * 3)) for *_, a, w in P])
+    return mv
+
+
+def iceage(look="winter", sunx=1., wall=30., snowy=.5, seed=4, stones=26):
+    """The end of the ice age: a wall of ice on the horizon that melts, moss and old snow, brooks, stones. Returns H(x, y)."""
+    light(look, sunx, 70)
+    H = lambda x, y: .16 * K.fbm(x * .22, y * .22, seed, 4) * seg(math.hypot(x, y), 1.5, 5)
+    o = K.terrain("ig", TB.painted("igm", .9, .8, 6.), (110, 80), 230, lambda x, y: H(x, y + 24) if y + 24 < 60 else 0)
+    o.location = (0, 24, 0)
+    TB.paint(o, lambda c, n: TB.mix(TB.mix((.30, .36, .10), (.42, .28, .09), .5 + 1.2 * K.fbm(c.x * .5, c.y * .5, 7, 3)), (.92, .94, .90), seg(K.fbm(c.x * .28 + 3, (c.y + 24) * .28, 5, 4), .12 - .3 * snowy + .15, .20 - .3 * snowy + .15)))
+    nx, nz = 260, 40
+    v = []
+    for j in range(nz):
+        g = j / (nz - 1)
+        for i in range(nx):
+            x = lerp(-60, 60, i / (nx - 1))
+            h = 7.5 + 3.2 * K.fbm(x * .07, 2, 8, 3) + 1.3 * abs(K.fbm(x * .6, 5, 3, 3))
+            cr = abs(math.sin(x * .55 + 2 * K.fbm(x * .2, g * 2, 5, 3)))
+            v.append((x, wall + 1.6 * K.fbm(x * .25, g * 3, 6, 4) + 1.2 * (1 - cr) ** 4 + 1.5 * g, -.3 + h * g))
+    n0 = len(v)
+    v += [(lerp(-60, 60, i / (nx - 1)), wall + 40, 11 + 2 * K.fbm(i * .05, 3, 4, 3)) for i in range(nx)]
+    f = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(nz - 1) for i in range(nx - 1)] + [((nz - 1) * nx + i, (nz - 1) * nx + i + 1, n0 + i + 1, n0 + i) for i in range(nx - 1)]
+    w = K.mesh("iw", v, f, TB.painted("iwm", .25, .4, 3., .5), None)
+    TB.paint(w, lambda c, n: (*TB.mix((.16, .62, .66), (.95, 1., .97), .20 + .75 * seg(c.z, .5, 8) + .8 * K.fbm(c.x * .5, c.z * 1.2, 3, 4)), .42))
+    q = random.Random(seed)
+    st = K.pbr("tst", (.50, .36, .20), .7, bump=.6, bscale=8, col2=(.28, .20, .13), cscale=3)
+    for _ in range(stones):
+        x, y = q.uniform(-14, 14), q.uniform(2.4, 24)
+        s = q.uniform(.15, .6)
+        K.prim("ico_sphere", "is", st, None, loc=(x, y, H(x, y) + s * .2), rot=(q.random(), q.random(), q.random() * 6), scale=(s, s * .8, s * .6), subdivisions=3)
+    mw = K.pbr("mlt", (.03, .36, .38), .04, coat=1., emit=(.01, .22, .22), es=.2)
+    for i in range(3):
+        x0 = (-6.5, 3.6, 10)[i]
+        L_, R_ = [], []
+        for g in np.linspace(0, 1, 60):
+            y = lerp(1.5 if i else -1, wall, g)
+            x = x0 + 1.6 * math.sin(y * .28 + i) + .4 * math.sin(y * .9)
+            wd = .35 + .5 * g + .12 * math.sin(y * 2)
+            z = H(x, y) + .02
+            L_.append((x - wd, y, z)); R_.append((x + wd, y, z))
+        K.mesh("br", L_ + R_, [(k, 60 + k, 61 + k, k + 1) for k in range(59)], mw, None)
+    return H
+
+
+def seed(par=None, loc=(0, 0, 0), s=1., n=46):
+    """One seed of the aspen: a brown point in a tuft of white silk, about as wide as s."""
+    E = K.empty("sd", loc, par)
+    q = random.Random(2)
+    K.prim("ico_sphere", "sd", K.pbr("sdb", (.42, .20, .05), .4, coat=.5), E, scale=(.075 * s, .075 * s, .13 * s), subdivisions=3)
+    m = K.pbr("sdw", (1, .98, .92), .7, emit=(1, .95, .82), es=.30)
+    for _ in range(n):
+        d = Vector((q.gauss(0, 1), q.gauss(0, 1), q.gauss(.55, .8))).normalized()
+        b = Vector((q.gauss(0, .12), q.gauss(0, .12), .10)) * s
+        K.tube("sd", [(0, 0, .08 * s), d * .28 * s + b * .4, d * .5 * s * q.uniform(.7, 1.1) + b], .0050 * s, m, E, [1.2, .8, .3])
+    return E
