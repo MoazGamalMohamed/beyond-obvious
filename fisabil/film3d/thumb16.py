@@ -16,10 +16,10 @@ def s_thumb(S, T):
     SE = F1.night(.35, (7, 16))
     E, b, z, mv = F1.crew(SE, -.95, .3, .15)
     z.location = (0, 0, -40)
-    H = D.Whale(2.1, D.MIXED, 1, (9.6, 4.4, .75), .30)
+    H = D.Whale(3.0, D.MIXED, 1, (13.0, 7.2, 1.45), .30)
     P = D.Phone((0, 0, 0), 1.35)
     CU = K.tube("cu", [(0, 0, 0)] * 6, .016, D.REDB())
-    K.light("AREA", (-1.6, -3.4, 2.6), 170, (1, .86, .56), 1.5, (-.8, .2, 1.1)).visible_glossy = False
+    K.light("AREA", (-1.6, -3.4, 2.6), 300, (1, .86, .56), 1.5, (-.8, .2, 1.1)).visible_glossy = False
     K.light("AREA", (2.2, -2.6, 3.0), 520, (.55, 1, .74), 2.2, (1.7, 3.6, 1.2)).visible_glossy = False
     K.light("AREA", (-3.4, 2.4, 2.8), 260, (1, .62, .20), 1.6, (-.9, .3, 1.2)).visible_glossy = False
 
@@ -31,10 +31,11 @@ def s_thumb(S, T):
         bpy.context.view_layer.update()
         P.E.location = b.matrix_world @ __import__("mathutils").Vector((-.10, -.66, .58))
         P.E.rotation_euler = (.1, .06, .2)
+        bpy.context.view_layer.update()
         h = P.E.matrix_world.inverted() @ (bpy.data.objects["b_head"].matrix_world @ __import__("mathutils").Vector((-.56, -.12, .18)))
         P.lift(h, (0, -1.25, 0))
         H.bend(0, 0)
-        H.look(-.7, -.15, .0, .8)
+        H.look(.75, -.35, .0, 1.)
         cam((.35, -3.7, 1.05), (.35, 1, 1.18), 27, roll=-.05)
         return {}
     return anim

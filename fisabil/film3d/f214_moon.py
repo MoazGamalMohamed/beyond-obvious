@@ -478,7 +478,8 @@ def s_toe(S, T):
 
     def h(x, y):
         d = math.hypot(x - .55, y + .35)
-        return .45 * max(0, K.ridge(x * .16, y * .16, 1, 6) - .35) * min(1, max(0, (math.hypot(x, y) - 2.2) / 4)) * 5 - 1.2 * max(0, 1 - max(0, d - .30) / .10) ** 2 * (d < .42)
+        e = min(1, max(0, (math.hypot(x + 1.6, y + 3.7) - 1.1) / 1.0))                    # no hill where the camera starts
+        return e * e * (3 - 2 * e) * .45 * max(0, K.ridge(x * .16, y * .16, 1, 6) - .35) * min(1, max(0, (math.hypot(x, y) - 2.2) / 4)) * 5 - 1.2 * max(0, 1 - max(0, d - .30) / .10) ** 2 * (d < .42)
     K.terrain("icef", ice, (44, 44), 260, h)
     K.prim("cylinder", "hole", K.pbr("ho", (.01, .35, .80), .03, coat=1., emit=(.02, .5, 1), es=1.2), None, loc=(.55, -.35, -.14), radius=.42, depth=.02, vertices=64)
     L = K.light("POINT", (.55, -.35, .12), 16, (.1, .6, 1), .1)

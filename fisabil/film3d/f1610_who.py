@@ -207,7 +207,7 @@ def s_duck(S, T):
     """Perhaps he was born different from the others. In a green lagoon swims a file of small round whales, all humming green rings; the last one hums a gold one; all stop, turn round and look at him; he shrugs his fins."""
     tk = D.deep(1.2, "jade", 200, ((-7, 7), (-3, 10), (-3, 5)))
     D.key(2.8, (0, 1.2, .2))
-    WH = [D.Whale(.24, D.BLUE, i + 1, (0, 0, 0), 0) for i in range(5)] + [D.Whale(.21, D.MIXED, 9, (0, 0, 0), 0)]
+    WH = [D.Whale(.118, D.BLUE, i + 1, (0, 0, 0), 0) for i in range(5)] + [D.Whale(.135, D.MIXED, 9, (0, 0, 0), 0)]
     gr = [(K.prim("torus", "rg", K.pbr("dg%d" % i, (.25, 1, .45) if i < 10 else (1, .46, .05), .4, emit=(.15, .9, .35) if i < 10 else (1, .46, .05), es=.7 if i < 10 else 1.6), None, rot=(0, PI / 2, 0), major_radius=1, minor_radius=.030, major_segments=50), i) for i in range(13)]
 
     def anim(t, lt, u):
@@ -215,7 +215,7 @@ def s_duck(S, T):
         st = ease(seg(u, .42, .55))
         go = lerp(0, 1.2, min(u / .5, 1) - .25 * min(u / .5, 1) ** 2)
         for i, w in enumerate(WH):
-            x = -2.75 + 1.12 * i - go * .55 + (.45 if i == 5 else 0)
+            x = -2.6 + 1.30 * i - go * .55 + (.30 if i == 5 else 0)
             y = 1.2 + .30 * math.sin(i * 1.4)
             w.E.location = (x, y, .12 * math.sin(lt * 2 - i * .8) + (.0 if i < 5 else -.12))
             w.E.rotation_euler = (0, .10 * math.cos(lt * 2 - i * .8) * (1 - st), (PI - .55) * st * (1 if i < 5 else 0) + (-.25 * st if i == 5 else 0))
@@ -225,8 +225,8 @@ def s_duck(S, T):
             k = i // 2 if i < 10 else 5
             f = (lt * 1.1 + (i % 2) * .5 + (i // 10) * i * .33) % 1
             w = WH[k].E.location
-            r.location = (w.x - 1.45 * (.24 if k < 5 else .21) * 4.6 - .55 * f, w.y, w.z)
-            s = (.06 + .20 * f) * (1 if k == 5 else 1 - st) + 1e-4
+            r.location = (w.x - 1.45 * (.118 if k < 5 else .135) * 3.7 - .30 * f, w.y, w.z)
+            s = (.05 + .15 * f) * (1 if k == 5 else 1 - st) + 1e-4
             r.scale = (s, s, s)
         cam((lerp(-1.6, 1.9, ease(u)), lerp(-3.9, -3.3, u), lerp(.8, .4, u)), (lerp(-.5, 1.2, ease(u)), 1.2, 0), 27, roll=lerp(-.06, .05, u))
         return {}
@@ -345,7 +345,7 @@ def s_pair(S, T):
     tk = D.deep(1.2, "green", 240, ((-9, 9), (-4, 14), (-6, 6)))
     A_, B_ = D.Whale(.86, D.BLUE, 1, (0, 0, 0), 0), D.Whale(.74, D.FIN, 2, (0, 0, 0), 0)
     z = D.ziad((0, 0, 0), .5)
-    GH = K.prim("uv_sphere", "hel", K.pbr("hel", (.7, 1, .85), .03, coat=1., alpha=.09), None, radius=.24, segments=60, ring_count=36)
+    GH = K.prim("uv_sphere", "hel", K.pbr("hel", (.7, 1, .85), .03, coat=.4, alpha=.03), None, radius=.24, segments=60, ring_count=36)
     K.light("AREA", (-4, -5, 6), 1500, (1, .84, .52), 3, (0, 4, 0)).visible_glossy = False
     K.light("AREA", (6, -2, 3), 700, (.45, 1, .72), 3, (0, 4, 0)).visible_glossy = False
 
@@ -358,9 +358,9 @@ def s_pair(S, T):
         B_.bend(lt * 1.9 + 1, .45)
         A_.look(0, -.4)
         B_.look(0, .4)
-        zi(T, t, z, (.42, -.32, 1.55, -1.4, .5), (-.45, -.30, 1.05, -1.4, .5), 1., brows=.6, yaw=-.1, blink=lt - 1.4)
         z.location = (lerp(-2.4, -2.1, u), 1.9, -1.05 + .06 * math.sin(lt * 1.6))
         z.rotation_euler.x = .12 * math.sin(lt * 1.3)
+        zi(T, t, z, (.42, -.32, 1.55, -1.4, .5), (-.45, -.30, 1.05, -1.4, .5), 1., brows=.6, yaw=-.1, blink=lt - 1.4)
         bpy.context.view_layer.update()
         GH.location = z.matrix_world @ Vector((0, 0, 1.50))
         GH.scale = (1, 1, 1.15)

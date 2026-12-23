@@ -31,7 +31,7 @@ SOURCES = [(1, 3, "Smithsonian 2015"), (7, 9, "Smithsonian 2015")]
 
 
 def shots(T):
-    w, e = T.w, T.e
+    w, e = T.w, T.we
     return [dict(t0=0, f=live(s_dust)), dict(t0=w(1) - .3, f=live(s_coast)), dict(t0=w(2) - .3, f=live(s_odd)), dict(t0=w(3) - .3, f=live(s_far)), dict(t0=w(4) - .3, f=live(s_split)), dict(t0=w(5) - .3, f=live(s_scale)), dict(t0=w(6) - .3, f=live(s_mirrors)),
             dict(t0=w(7) - .3, f=live(s_dolls)), dict(t0=w(8) - .3, f=live(s_dance)), dict(t0=w(9) - .3, f=live(s_maybe)), dict(t0=w(10) - .3, f=live(s_board)), dict(t0=e(10) + .25, f=live(s_answer))]
 
@@ -158,9 +158,9 @@ def s_far(S, T):
     def anim(t, lt, u):
         y = 1.5 + 34 * ease(seg(u, .05, 1)) ** 1.4
         s = math.sin(lt * 13)
-        zi(T, t, z, (.30, -.25 - .25 * s, 1.15, -1.2, .5), (-.30, -.25 + .25 * s, 1.15, -1.2, .5), 1., brows=.4, lean=.12, blink=9)
         z.location = (-.35, y, .06 * abs(s))
         z.rotation_euler = (0, .05 * s, PI)
+        zi(T, t, z, (.30, -.25 - .25 * s, 1.15, -1.2, .5), (-.30, -.25 + .25 * s, 1.15, -1.2, .5), 1., brows=.4, lean=.12, blink=9)
         h = .42
         y0, y1 = 1.05, y - .05
         TP.data.vertices.foreach_set("co", np.array([(-.80, y0, h - .07), (-.80, y0, h + .0), (-.42, y1, h - .02), (-.42, y1, h + .05)], np.float32).ravel())

@@ -466,13 +466,15 @@ def s_globe(S, T):
     G_ = K.empty("glo", (0, 3.4, 0))
     K.prim("uv_sphere", "gl", K.pbr("glw", (.012, .13, .095), .14, coat=1., bump=.3, bscale=2), G_, radius=2., segments=120, ring_count=80)
     lm = K.pbr("gll", (.10, .22, .06), .8, bump=1., bscale=5, col2=(.30, .22, .07), cscale=2)
-    q = random.Random(12)
-    for i in range(9):
-        a, h = q.uniform(0, 2 * PI), q.uniform(-.9, .95)
-        d = Vector((math.cos(a) * math.sqrt(1 - h * h), math.sin(a) * math.sqrt(1 - h * h), h))
-        o = L.blob(G_, d * 1.72, .80 * q.uniform(.7, 1.3), lm, i, .12, .5, 4)
-        o.scale = (1.25, 1.25, .62)
-        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    from mathutils import noise as NO
+    na, nb, V_ = 260, 150, []
+    for j in range(nb):
+        for i in range(na):
+            a, p = 2 * PI * i / na, PI * (j + .5) / nb
+            d = Vector((math.sin(p) * math.cos(a), math.sin(p) * math.sin(a), math.cos(p)))
+            f = NO.fractal(d * 1.25 + Vector((3.1, 1.7, 5.2)), 1., 2.1, 5)
+            V_.append(d * (1.955 + .085 * ease(seg(f, .10, .20)) + .05 * max(0, f - .25)))
+    K.mesh("gll", V_, [(j * na + i, (j + 1) * na + i, (j + 1) * na + (i + 1) % na, j * na + (i + 1) % na) for j in range(nb - 1) for i in range(na)], lm, G_)
     for a in range(4):
         K.prim("torus", "gl", D.BRASS(), G_, rot=(PI / 2, 0, a * PI / 4), major_radius=2.03, minor_radius=.005, major_segments=140)
     K.prim("torus", "gl", D.BRASS(), G_, major_radius=2.04, minor_radius=.012, major_segments=140)

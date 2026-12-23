@@ -66,7 +66,8 @@ def tunnel(k=1., L_=70., r=3.2, seed=2):
     e = cr.color_ramp
     for q, c in ((.0, (.008, .15, .11, 1)), (.26, (.030, .36, .20, 1)), (.41, (.56, .44, .06, 1)), (.52, (1., .60, .06, 1)), (.68, (.92, .40, .025, 1)), (1., (.46, .13, .008, 1))):
         if q in (0, 1):
-            e.elements[int(q)].position, e.elements[int(q)].color = q, c
+            z = e.elements[-1 if q else 0]
+            z.position, z.color = q, c
         else:
             z = e.elements.new(q)
             z.color = c

@@ -54,8 +54,8 @@ def s_mirror(S, T):
     def anim(t, lt, u):
         SE.tick(t * .4)
         M = mv(t * .4)
-        zi(T, t, z, None, None, 1., brows=.1, yaw=.3, blink=lt - 1.2)
         F1.sit(M, z, (-.55, .1, .05), .3)
+        zi(T, t, z, None, None, 1., brows=.1, yaw=.3, blink=lt - 1.2)
         k = seg(u, .55, .75)
         bu(T, t, lt, b, 0, 0, 0, z=0, look=(.3 + .5 * k, .2), wide=.2 + .7 * k, brow=.2 + .5 * k, tilt=-.03, arms=(1.0, 1.0 + .7 * k), blink=lt - .9)
         F1.sit(M, b, (.50, 0, .12), -.2)
@@ -80,8 +80,8 @@ def s_he(S, T):
     def anim(t, lt, u):
         SE.tick(t * .4)
         M = mv(t * .4)
-        zi(T, t, z, (.30, -.34, 1.25, -1.4, .4), None, 1., brows=.5, yaw=-.2, blink=lt - 1.4)
         F1.sit(M, z, (-.62, .16, .05), .3)
+        zi(T, t, z, (.30, -.34, 1.25, -1.4, .4), None, 1., brows=.5, yaw=-.2, blink=lt - 1.4)
         k = 1 - ease(seg(u, .45, .60))
         bu(T, t, lt, b, 0, 0, 0, z=.05 * abs(math.sin(lt * 8)) * k, look=(.3 - .8 * (1 - k), .3), wide=1.1 * k + .3, brow=lerp(-.2, 1, k), tilt=.18 * (1 - k), arms=(1.1 + 1.3 * k, 1.9 + .5 * k), blink=lt - 2.1)
         F1.sit(M, b, (.36, 0, .12), .0)
@@ -198,7 +198,8 @@ def s_reel(S, T):
     K.prim("uv_sphere", "lv", D.REDB(), LV, loc=(0, 0, 1.16), radius=.06, segments=24, ring_count=14)
     VO = D.Voice(300)
     a = np.linspace(0, 1, 240)
-    K.light("AREA", (-2.6, -2.2, 2.6), 95, (.45, 1, .70), 1.4, (-.5, .6, 1.2)).visible_glossy = False
+    K.light("AREA", (-2.0, -1.8, 2.4), 60, (1, .80, .46), 1.0, (-.6, .5, 1.3)).visible_glossy = False
+    K.light("AREA", (-2.6, -2.2, 2.6), 150, (.45, 1, .70), 1.4, (-.5, .6, 1.2)).visible_glossy = False
 
     def anim(t, lt, u):
         for i, e in enumerate(RE):
@@ -266,8 +267,8 @@ def s_order(S, T):
         D.beans((x, .3 + y, -1.28 + z), 2.0, None, i)
     BA = K.empty("bat", (0, 0, 0))
     K.tube("ba", [(0, 0, 0), (0, 0, .52)], .012, D.CREAM(), BA, [1.6, .5])
-    K.light("AREA", (-4, -3, 5), 700, (1, .84, .50), 2.5, (0, 3, .5)).visible_glossy = False
-    K.light("AREA", (4, -1, 4), 420, (.45, 1, .70), 2.5, (0, 3, .5)).visible_glossy = False
+    K.light("AREA", (-4, -1, 4), 1500, (1, .84, .50), 2.5, (0, 5, .8)).visible_glossy = False
+    K.light("AREA", (4, 0, 4), 900, (.45, 1, .70), 2.5, (0, 3, .5)).visible_glossy = False
 
     def anim(t, lt, u):
         tk(t)

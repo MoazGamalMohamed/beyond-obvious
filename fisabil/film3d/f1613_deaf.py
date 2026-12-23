@@ -53,8 +53,8 @@ def s_over(S, T):
     def anim(t, lt, u):
         SE.tick(t * .5)
         M = mv(t * .5)
-        zi(T, t, z, None, None, 1., brows=.2, yaw=.2, blink=lt - 1.)
         sit(M, z, (-.85, .16, .05), .4)
+        zi(T, t, z, None, None, 1., brows=.2, yaw=.2, blink=lt - 1.)
         k = ease(seg(u, 0, .4))
         bu(T, t, lt, b, 0, 0, 0, z=0, look=(.5 * math.sin(lt * 2), -.7), wide=.7, brow=.6, nod=.30 * k, tilt=.06 * math.sin(lt * 1.3), arms=(1.3, 1.3), blink=lt - 1.3)
         sit(M, b, (.12, -.10, .12), 0)
@@ -73,9 +73,9 @@ def s_choir(S, T):
         WH.append((D.Whale(.52, (D.BLUE, D.FIN)[i % 3 == 1], i, (0, 0, 0)), a))
     VO = D.Voice(260)
     a_ = np.linspace(0, 1, 200)
-    l = K.light("POINT", (0, 6, 0), 420, (1, .62, .20), .4)
+    l = K.light("POINT", (0, 6, 0), 900, (1, .62, .20), .4)
     l.visible_glossy = False
-    K.light("AREA", (-4, -4, 6), 1300, (.50, 1, .74), 4, (0, 5, 0)).visible_glossy = False
+    K.light("AREA", (-4, -4, 6), 3200, (.60, 1, .74), 4, (0, 5, 0)).visible_glossy = False
     BT = K.empty("bt", (0, 6, 5.2))
     K.prim("uv_sphere", "bt", R.mat("bth", (.05, .10, .06), .7), BT, scale=(1.0, .42, .22), segments=40, ring_count=20)
 
@@ -105,10 +105,10 @@ def s_doctor(S, T):
     H = D.Whale(.95, D.BLUE, 1, (3.5, 3.4, .1), .22)
     D.key(4.4, (0, 2, .1))
     for s in (-1, 1):
-        p = Vector(H.eye(s)) + Vector((.95, .10 * s, .22))
+        p = Vector(H.eye(s)) + Vector((1.75, .16 * s, .30))
         K.prim("torus", "hd", D.LEATH(), H.E, loc=p, rot=(PI / 2, 0, 0), major_radius=.38, minor_radius=.14, major_segments=60)
         K.prim("cylinder", "hd", D.BRASS(), H.E, loc=p, rot=(PI / 2, 0, 0), radius=.34, depth=.26, vertices=60, bevel=.05)
-    q0 = Vector(H.eye(1)) + Vector((.95, .1, .22))
+    q0 = Vector(H.eye(1)) + Vector((1.75, .16, .30))
     K.tube("hd", [(q0.x, q0.y * math.cos(a), q0.z + 1.05 * math.sin(a)) for a in np.linspace(0, PI, 24)], .07, D.BRASS(), H.E)
     z = D.ziad((-1.75, 1.2, -1.45), .75)
     FK = K.empty("fk", (-1.12, 1.0, -1.45))
@@ -153,8 +153,8 @@ def s_why(S, T):
     def anim(t, lt, u):
         SE.tick(t * .5)
         M = mv(t * .5)
-        zi(T, t, z, None, None, 1., brows=.0, yaw=.45, pitch=.10, blink=lt - 1.6)
         sit(M, z, (-.55, .12, .05), .45)
+        zi(T, t, z, None, None, 1., brows=.0, yaw=.45, pitch=.10, blink=lt - 1.6)
         bu(T, t, lt, b, 0, 0, 0, z=0, look=(-.8, .3), wide=.3, brow=.7, tilt=.12, nod=-.06, arms=(1.2, 1.2 + .4 * math.sin(lt * 3)), blink=lt - 1.1)
         sit(M, b, (.42, -.02, .02), -.45)
         cam((lerp(1.0, .1, ease(u)), lerp(-2.5, -2.1, u), lerp(1.7, 1.25, u)), (.0, .3, 1.12), 28, roll=lerp(-.05, .04, u))
@@ -192,7 +192,7 @@ def s_cinema(S, T):
                 e = D.beans((0, 0, 0), 4.2, None, i)
                 h = .52
             elif k == 1:
-                P = D.Phone((0, 0, 0), 1.5, None)
+                P = D.Phone((0, 0, 0), 1.5)
                 e, h = P.E, .62
             elif k == 2:
                 e = D.Herring(1.6).E
@@ -210,7 +210,7 @@ def s_cinema(S, T):
             K.prim("ico_sphere", "hk", R.mat("hkm", (.80, .74, .50), .9, bump=.4, bscale=8), HK, scale=(.12, .05, .13), subdivisions=3)
             AU.append((e, HK, x, y + .28, h + .08, r + i * 1.7))
     K.light("AREA", (0, 8.6, 2.8), 260, (.72, 1, .55), 3, (0, 2, .8)).visible_glossy = False
-    K.light("AREA", (0, -2, 4.4), 150, (1, .72, .36), 2, (0, 3, .8)).visible_glossy = False
+    K.light("AREA", (0, .4, 4.6), 420, (1, .78, .44), 2.4, (0, 4, .8)).visible_glossy = False
     TR = W.Dots(60, (.7, 1, .8), .7, "tr")
 
     def anim(t, lt, u):
@@ -250,8 +250,8 @@ def s_wept(S, T):
         M = mv(t)
         WA.location = (0, 0, lerp(.30, .46, u))
         s = math.sin(lt * 5)
-        zi(T, t, z, (.34, -.36, .85 + .25 * s, -1.2, .4), None, 1., brows=.2, yaw=-.3, blink=lt - .8)
         sit(M, z, (-.62, .12, .05), .35)
+        zi(T, t, z, (.34, -.36, .85 + .25 * s, -1.2, .4), None, 1., brows=.2, yaw=-.3, blink=lt - .8)
         bpy.context.view_layer.update()
         BN.location = z.matrix_world @ Vector((.36, -.42, .88 + .25 * s))
         BN.rotation_euler = (.9 * s, 0, 0)
@@ -326,8 +326,8 @@ def s_guess(S, T):
     def anim(t, lt, u):
         SE.tick(t * .5)
         M = mv(t * .5)
-        zi(T, t, z, None, None, 1., brows=.4, yaw=.4, blink=lt - 1.)
         sit(M, z, (-.80, .30, .05), .35)
+        zi(T, t, z, None, None, 1., brows=.4, yaw=.4, blink=lt - 1.)
         k = ease(seg(u, .2, .5))
         bu(T, t, lt, b, 0, 0, 0, z=0, look=(lerp(-.2, .7, k), lerp(-.2, .7, k)), wide=.2 + .7 * k, brow=lerp(.7, -.3, k), tilt=.14 * k, arms=(1.0, 1.2 + 1.2 * k), blink=lt - .8)
         sit(M, b, (.20, 0, .12), 0)
@@ -350,7 +350,7 @@ def s_know(S, T):
         K.prim("cube", "bx", wd, BX, loc=(x, y, 0), scale=(sx, sy, .15), size=2, bevel=.008)
     K.prim("cube", "bx", wd, BX, loc=(0, 0, -.14), scale=(.33, .20, .015), size=2)
     LD = K.empty("ld", (0, .20, .155), BX)
-    K.prim("cube", "bx", wd, LD, loc=(0, -.20, .015), scale=(.35, .22, .018), size=2, bevel=.008)
+    K.prim("cube", "bx", wd, LD, loc=(0, -.20, .015), scale=(.35, .21, .018), size=2, bevel=.008)
     K.prim("uv_sphere", "bx", br, LD, loc=(0, -.43, .01), radius=.03, segments=20, ring_count=12)
     for s in (-1, 1):
         for h in (-.10, .10):
@@ -371,12 +371,12 @@ def s_know(S, T):
         SE.tick(t * .5)
         M = mv(t * .5)
         k = ease(seg(u, .08, .28))
-        zi(T, t, z, (.27, -.45, 1.10, -1.4, .9), (-.27, -.45, 1.10, -1.4, .9), 1., brows=.5 * k, pitch=.12 * (1 - seg(u, .4, .55)), blink=lt - 2.)
         sit_ = F1.sit
         sit_(M, z, (-.20, .0, .10), .08)
+        zi(T, t, z, (.27, -.45, .90, -1.4, .9), (-.27, -.45, .90, -1.4, .9), 1., brows=.5 * k, pitch=.12 * (1 - seg(u, .4, .55)), blink=lt - 2.)
         bpy.context.view_layer.update()
-        BX.matrix_world = z.matrix_world @ Matrix.Translation((0, -.52, 1.13)) @ Matrix.Rotation(.18, 4, "X")
-        LD.rotation_euler.x = -1.9 * k
+        BX.matrix_world = z.matrix_world @ Matrix.Translation((0, -.52, .90)) @ Matrix.Rotation(.18, 4, "X")
+        LD.rotation_euler.x = -2.5 * k
         l.data.energy = 11 * k
         f = seg(u, .22, 1)
         p = BX.matrix_world.translation
@@ -402,13 +402,12 @@ def s_dinner(S, T):
     for i in range(n):
         f = i / (n - 1)
         x = -3.0 + 6 * f
-        V_ += [(x, 1.58, -.56), (x, 1.55 - .05 * math.sin(i * 1.1), -1.05)]
+        V_ += [(x, 1.58, -.56), (x, 1.52 - .07 * math.sin(i * 1.1), -1.72)]
     K.mesh("tb", V_, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n - 1)], D.CREAM(), None)
-    WH = [(D.Whale(.42, c, i, (x, y, z), r), i) for i, (c, x, y, z, r) in enumerate(((D.BLUE, -1.9, 4.1, .30, .9), (D.FIN, .2, 4.5, .25, 1.45), (D.BLUE, 2.5, 4.3, .30, 1.9), (D.MIXED, 4.4, 2.6, .25, .15)))]
+    WH = [(D.Whale(.44, c, i, (x, y, z), r), i) for i, (c, x, y, z, r) in enumerate(((D.BLUE, -4.0, 2.7, .20, PI - .10), (D.FIN, -2.5, 4.4, .42, PI - .45), (D.BLUE, 2.7, 4.3, .42, .45), (D.MIXED, 4.0, 2.7, .20, .10)))]
     nm = R.mat("nap", (.70, .11, .02), .9, bump=.4, bscale=16)
     for H, i in WH:
-        K.prim("torus", "np", nm, H.E, loc=(-3.0, 0, -.05), rot=(0, PI / 2, 0), major_radius=1.02, minor_radius=.09, major_segments=60)
-        K.mesh("np", [(-3.15, -.65, -.65), (-3.15, .65, -.65), (-3.9, .0, -1.65)], [(0, 1, 2)], nm, H.E).modifiers.new("t", "SOLIDIFY").thickness = .04
+        K.mesh("np", [(-3.5, -.80, -.30), (-3.5, .80, -.30), (-4.3, .0, -.72), (-3.6, 0, -1.75)], [(0, 2, 3), (2, 1, 3)], nm, H.E).modifiers.new("t", "SOLIDIFY").thickness = .06
     st = D.STEEL()
     LI = []
     for i, x in enumerate((-2.1, -.7, .7, 2.1)):
@@ -417,6 +416,9 @@ def s_dinner(S, T):
         K.prim("uv_sphere", "di", st, e, loc=(0, 0, .0), scale=(.29, .29, .25), segments=50, ring_count=26)
         K.prim("uv_sphere", "di", D.BRASS(), e, loc=(0, 0, .28), radius=.045, segments=20, ring_count=12)
         LI.append((e, i))
+        for k in range(26):
+            a_, r_ = k * 2.4, .17 * math.sqrt(k / 26)
+            K.prim("uv_sphere", "di", nm if k % 3 else D.MUST(), None, loc=(x + r_ * math.cos(a_), 2.2 + r_ * math.sin(a_), -.45 + .15 * (1 - k / 26)), rot=(a_, .5, a_), scale=(.055, .024, .024), segments=14, ring_count=9)
     FL = []
     for x in (-1.4, 0, 1.4):
         K.tube("cn", [(x, 2.0, -.50), (x, 2.0, -.15)], .035, D.CREAM())
@@ -430,12 +432,12 @@ def s_dinner(S, T):
         for H, i in WH:
             s = abs(math.sin(lt * 4 + i))
             H.bend(lt * 2 + i, .10)
-            H.E.location.z = .28 + .07 * s
+            H.E.location.z = .26 + .16 * (i in (1, 2)) + .07 * s
             H.look(-.2 + .5 * math.sin(lt * 1.4 + i), -.2, .55 * (i == 3) + .1, .2)
             H.E.rotation_euler.y = .06 * math.sin(lt * 4 + i)
         for e, i in LI:
-            e.location.z = -.46 + .55 * ease(seg(u, .10 + .08 * i, .25 + .08 * i)) + .03 * math.sin(lt * 5 + i)
-            e.rotation_euler.y = .4 * ease(seg(u, .10 + .08 * i, .25 + .08 * i))
+            e.location.z = -.46 + .34 * ease(seg(u, .10 + .08 * i, .25 + .08 * i)) + .03 * math.sin(lt * 5 + i)
+            e.rotation_euler.x = -.9 * ease(seg(u, .10 + .08 * i, .25 + .08 * i))
         for i, f in enumerate(FL):
             f.scale = (.030, .030, .075 * (1 + .18 * math.sin(lt * 17 + i * 2)))
         cam((lerp(-2.4, 1.2, ease(u)), lerp(-3.9, -3.2, u), lerp(1.3, .7, u)), (0, 3, lerp(.05, .1, u)), 25, roll=lerp(-.07, .05, u))
@@ -463,7 +465,8 @@ def s_look(S, T):
     """Ziad... why do two telephones ring? Far over the sea the lighthouse window blinks twice; the two in the boat look at each other, then together to us."""
     SE, E, b, z, mv, sit = night_boat((-9, 16), .06)
     LH, bm = D.lighthouse()
-    LH.location, LH.scale = (5.2, 24, 0), (1.1,) * 3
+    LH.location, LH.scale = (6.4, 26, 0), (.62,) * 3
+    K.light("AREA", (2, 15, 5), 900, (1, .74, .36), 2, (6.4, 26, 3)).visible_glossy = False
     D.key(1.7, (0, .3, 1.1))
 
     def anim(t, lt, u):
@@ -471,8 +474,8 @@ def s_look(S, T):
         bm(lt * 1.2, 1.)
         M = mv(t * .5)
         k = ease(seg(u, .55, .7))
-        zi(T, t, z, None, None, 1., brows=.7, yaw=lerp(.6, .0, k), blink=lt - 1.2)
         sit(M, z, (-.50, .05, .05), .1)
+        zi(T, t, z, None, None, 1., brows=.7, yaw=lerp(.6, .0, k), blink=lt - 1.2)
         bu(T, t, lt, b, 0, 0, 0, z=0, look=(lerp(-.9, 0, k), .2), wide=.9 + .3 * k, brow=.7, tilt=lerp(-.10, 0, k), arms=(1.1, 1.8), blink=lt - .9)
         sit(M, b, (.45, 0, .12), lerp(-.5, 0, k))
         cam((lerp(-.7, .35, ease(u)), lerp(-3.0, -2.2, u), lerp(1.7, 1.45, u)), (.05, .3, 1.2), 27, roll=lerp(-.04, .03, u))

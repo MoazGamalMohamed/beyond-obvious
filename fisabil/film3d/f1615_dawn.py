@@ -33,7 +33,7 @@ SOURCES = []
 
 
 def shots(T):
-    w, e = T.w, T.e
+    w, e = T.w, T.we
     return [dict(t0=0, f=live(s_bye)), dict(t0=w(1) - .3, f=live(s_window)), dict(t0=e(1) + .2, f=live(s_back)), dict(t0=w(2) - .3, f=live(s_wet)), dict(t0=w(3) - .3, f=live(s_never)), dict(t0=w(4) - .3, f=live(s_song)), dict(t0=w(5) - .3, f=live(s_complain)),
             dict(t0=w(6) - .3, f=live(s_you)), dict(t0=w(7) - .3, f=live(s_open)), dict(t0=w(8) - .3, f=live(s_falls)), dict(t0=w(9) - .3, f=live(s_red)), dict(t0=w(10) - .3, f=live(s_all))]
 
