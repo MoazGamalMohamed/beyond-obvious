@@ -60,7 +60,7 @@ def cone(par=None, loc=(0, 0, 0), s=1.):
 def cart():
     """An ice-cream cart: stripes, two wheels, a bell, three glass-topped tubs, a parasol. Faces -y."""
     E = K.empty("crt")
-    a, b_ = K.pbr("ka", (.95, .22, .38), .35, coat=.8), K.pbr("kb", (.97, .94, .88), .35, coat=.8)
+    a, b_ = K.pbr("ka", (.90, .10, .01), .35, coat=.8), K.pbr("kb", (.97, .94, .88), .35, coat=.8)
     gd = K.pbr("gol", (1, .66, .22), .22, 1.)
     for i in range(12):
         K.prim("cube", "k0", a if i % 2 else b_, E, loc=(-.715 + .13 * i, 0, .62), scale=(.066, .36, .30), bevel=.012, size=2)
