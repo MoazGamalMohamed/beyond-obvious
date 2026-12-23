@@ -724,7 +724,7 @@ def s_horror(S, T):
         a = math.sin(lt * 8)
         place(b, 0, -.30, 0, .10 * a)
         C.act(t, T.amp(t, "B"), look=(.1 * a, .4), wide=.9, brow=-1, nod=-.10, tilt=.06 * a, arms=(2.6 + .1 * a, 2.6 - .1 * a), blink=9)
-        E.location, E.rotation_euler, E.scale = (.02 * a, -.34, 2.10), (0, .25 * a, 0), (.85,) * 3
+        E.location, E.rotation_euler, E.scale = (.10 * math.sin(.06 * a), -.30, 1.70), (0, .16 * a, 0), (.95,) * 3
         f = ease(seg(lt, s1 - .05, s1 + .15))
         for i, g in enumerate(G):
             q = math.sin(lt * 15 + i * 2)
