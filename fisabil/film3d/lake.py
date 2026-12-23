@@ -397,7 +397,7 @@ class Fountain:
         self.D = W.Dots(n, col, es, "ftn")
         self.D.o.visible_shadow = False
         self.a, self.s, self.p, self.h, self.r = q.uniform(0, 6.3, n), np.sqrt(q.uniform(0, 1, n)), q.uniform(0, 1, n), q.uniform(.45, 1, n), r * q.uniform(.4, 1.2, n)
-        m = K.pbr("ftm", (.92, 1, .95), 1., alpha=.10, emit=(.80, 1, .90), es=.35)
+        m = K.pbr("ftm", (.92, 1, .95), 1., alpha=.035, emit=(.80, 1, .90), es=.35)
         self.C = [K.prim("cone", "ftc", m, None, loc=loc, radius1=.5, radius2=1, depth=1, vertices=50) for _ in range(3)]
         for o in self.C:
             o.visible_shadow = False
