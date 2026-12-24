@@ -1,6 +1,7 @@
 """python3 intro_cut.py TIMELINE.json FRAMES_DIR CLIPS_DIR SOUND.wav OUT.mp4 [--at t1,t2 (stills only)] [--part A:B (frames, silent)]
-The finishing of the channel's introduction: two flat shots cut from our own films and shorts (comic panels, a wall of shorts), the captions, the name,
-the subscribe button and the end card over the 3D frames of intro.py, then one encode."""
+The finishing of the channel's introduction: the survey of the shows, cut from our own films and shorts, every show in its own look with its own name plate
+(clips: CLIPS_DIR/<name>/%03d.jpg, 24 a second; pe is made by pair.py), the captions, the channel's name, the subscribe button and the end card over the 3D frames
+of intro.py, then one encode."""
 import json
 import math
 import os
@@ -17,6 +18,7 @@ import intro as S  # noqa: E402
 FPS, W, H = 24, 1920, 1080
 YEL, CREAM, CYAN, NAVY = (255, 214, 40), (255, 240, 208), (120, 240, 232), (10, 22, 52)
 NAME = ["في", "سبيل", "العلم"]
+F.SPELL["فعلا"] = "فعلاً"                                  # as in the title of the show
 
 
 class T:
@@ -120,7 +122,7 @@ def cases(T_, clips, t, t0, t1):
     q = pop(seg(lt, .30, .62))
     if q > 0:
         tag = memo("tag", lambda: nametag("ملفات يقظان"))
-        put(im, tag, W - 300, 78, q * .86)
+        put(im, tag, W - 300, 96, q * .86)
     return im
 
 
@@ -161,7 +163,7 @@ def nametag(s):
 
 
 # ---------- the wall of shorts: what if ----------
-COL = [["shr", "she", "pen"], ["ring", "hou", "tom"], ["pen", "cat", "ring"], ["tom", "she", "shr"], ["hou", "ring", "pen"]]
+COL = [["w3", "w2", "w4"], ["w5", "w1", "w6"], ["w4", "cat", "w5"], ["w6", "w3", "w2"], ["w1", "w5", "w4"]]
 CW, CHH, GAP = 400, 711, 46
 
 
@@ -223,6 +225,7 @@ def wall(T_, clips, t, t0, t1):
                 im.alpha_composite(g_)
             im.alpha_composite(lay)
     im.alpha_composite(memo("low", low))
+    put(im, memo("t_what", lambda: plate("شوف بعينك", (255, 200, 40), (16, 18, 30), None, 4)), W - 330, 120, pop(seg(lt, z0 + .22, z0 + .5)))
     return im
 
 
@@ -237,6 +240,217 @@ def navy():
     r = np.clip(np.hypot((xx - W / 2) / W, (yy - H / 2) / H) * 1.5, 0, 1)[..., None]
     a = np.array([34, 78, 150]) * (1 - r) + np.array([8, 18, 46]) * r
     return Image.fromarray(a.astype(np.uint8)).convert("RGBA")
+
+
+# ---------- the other shows of the survey ----------
+def plate(s, bg, fg, edge=None, rot=0., size=104, r=.2, icon=None):
+    """a show's name on its own plate"""
+    f = F.font(size)
+    tw = int(f.getlength(s, direction="rtl"))
+    extra = int(size * 1.15) if icon else 0
+    w, h = tw + extra + int(size * .95), int(size * 1.62)
+    im = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((34, 42, 34 + w, 42 + h), int(h * r), fill=(0, 0, 0, 150))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)))
+    ImageDraw.Draw(im).rounded_rectangle((28, 28, 28 + w, 28 + h), int(h * r), fill=(*bg, 255), outline=(*(edge or fg), 255), width=max(6, size // 15))
+    F.text(im, (28 + (w - extra) / 2, 28 + h / 2 - size * .02), s, size, fg)
+    if icon:
+        o = icon(int(size * 1.05))
+        im.alpha_composite(o, (int(28 + w - size * .42 - o.width), int(28 + h / 2 - o.height / 2)))
+    return im.rotate(rot, Image.BICUBIC, expand=True) if rot else im
+
+
+def cover(c, w, h, z=1., cx=.5, cy=.5):
+    """the picture c fills w x h; z = extra zoom about (cx, cy)"""
+    k = max(w / c.width, h / c.height) * z
+    bw, bh = w / k, h / k
+    x, y = (c.width - bw) * cx, (c.height - bh) * cy
+    return c.resize((w, h), Image.BICUBIC, box=(x, y, x + bw, y + bh))
+
+
+def smear(im, k):
+    """a whip of the camera: k 0..1"""
+    if k <= .02:
+        return im
+    n = max(1, int(150 * k))
+    return im.resize((W // n, H), Image.BOX).resize((W, H), Image.BICUBIC)
+
+
+def quick(clips, names, lt, dur, zoom=.07):
+    """hard cuts, dur each; every picture starts with a short whip and keeps pushing in"""
+    i = min(len(names) - 1, int(lt / dur))
+    u = lt - i * dur
+    return smear(cover(pic(clips, names[i], u + .04), W, H, 1.02 + zoom * u / dur), (1 - seg(u, 0, .11)) if i else 0)
+
+
+FILMS, DANGER = ["z3", "z2", "z5", "z4", "z1"], ["k1", "k2", "k3", "k5"]
+
+
+def films(T_, clips, t, t0, t1):
+    """The films of Ziad and Burghi: five worlds in two seconds."""
+    lt = t - t0
+    im = quick(clips, FILMS, lt, (t1 - t0) / 5).convert("RGBA")
+    put(im, memo("t_films", lambda: plate("أفلام زياد وبرغي", (12, 92, 104), (255, 226, 120), (232, 158, 52), 0, 104)), W - 470, 120, pop(seg(lt, .10, .38)))
+    return im
+
+
+def pair(T_, clips, t, t0, t1):
+    return pic(clips, "pe", t - t0 + .001).convert("RGBA")
+
+
+def warning(sz):
+    s = 3
+    im = Image.new("RGBA", (sz * s, sz * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    a = sz * s
+    d.line([(a * .5, a * .12), (a * .92, a * .86), (a * .08, a * .86), (a * .5, a * .12), (a * .92, a * .86)], fill=(255, 208, 50, 255), width=int(a * .085), joint="curve")
+    d.line([(a * .5, a * .38), (a * .5, a * .60)], fill=(255, 208, 50, 255), width=int(a * .10))
+    d.ellipse((a * .44, a * .67, a * .56, a * .79), fill=(255, 208, 50, 255))
+    return im.resize((sz, sz), Image.LANCZOS)
+
+
+def neon():
+    p = plate("فيزياء الخطر", (16, 14, 22), (255, 244, 238), (255, 62, 48), 0, 108, .22, warning)
+    b = Image.new("RGBA", (p.width + 120, p.height + 120), (0, 0, 0, 0))
+    g = Image.new("RGBA", b.size, (0, 0, 0, 0))
+    ImageDraw.Draw(g).rounded_rectangle((78, 78, b.width - 92, b.height - 92), 40, outline=(255, 50, 36, 255), width=26)
+    b.alpha_composite(g.filter(ImageFilter.GaussianBlur(20)))
+    b.alpha_composite(p, (60, 60))
+    return b
+
+
+def stripes():
+    """hazard tape"""
+    im = Image.new("RGBA", (W + 200, 40), (250, 196, 30, 255))
+    d = ImageDraw.Draw(im)
+    for x in range(-80, W + 240, 80):
+        d.polygon([(x, 40), (x + 40, 40), (x + 80, 0), (x + 40, 0)], fill=(18, 16, 22, 255))
+    return im
+
+
+def danger(T_, clips, t, t0, t1):
+    lt = t - t0
+    im = quick(clips, DANGER, lt, (t1 - t0) / 4, .05).convert("RGBA")
+    k = ease(seg(lt, 0, .22))
+    tp = memo("tape", stripes)
+    o = int(lt * 90) % 80
+    im.alpha_composite(tp.crop((o, 0, o + W, 40)), (0, int(-40 + 40 * k)))
+    im.alpha_composite(tp.crop((80 - o, 0, 80 - o + W, 40)), (0, int(H - 40 * k)))
+    blink = 1. if not (.34 < lt < .38 or .44 < lt < .47) else .45
+    put(im, memo("t_dang", neon), W - 440, 158, pop(seg(lt, .06, .32)), blink)
+    return im
+
+
+def true(T_, clips, t, t0, t1):
+    """True stories: three tall silhouettes slide past each other, the show's title is hit on the word."""
+    lt = t - t0
+    im = Image.new("RGBA", (W, H), (4, 6, 10, 255))
+    for i, (n, x, s) in enumerate((("m1", 1290, 1), ("m2", 645, -1), ("m3", 0, 1))):
+        k = 1 - (1 - seg(lt, .07 * i, .07 * i + .34)) ** 3
+        c = cover(pic(clips, n, lt + (.15, .75, .1)[i]), 630, H, 1.06 + .05 * lt, .5, (.92, .72, .80)[i])
+        im.paste(c, (x, int(s * (1 - k) * H)))
+    im.alpha_composite(memo("low", low))
+    a = T_.w(17, 2) - .10 - t0
+    q = seg(lt, a, a + .16)
+    if q > 0:
+        k = 1 + .9 * (1 - q) ** 2 + .02 * (lt - a)
+        put(im, memo("t_true", titled), W / 2, 330, k, min(1, q * 1.6))
+    return im
+
+
+def titled():
+    o = word("حصل فعلاً", 250, (255, 255, 255), 12, 16)
+    ImageDraw.Draw(o).rounded_rectangle((o.width * .30, o.height - 76, o.width * .70, o.height - 65), 5, fill=(255, 206, 92, 255))
+    return o
+
+
+def paper():
+    """the lab's squared paper"""
+    im = Image.new("RGBA", (W + 64, H + 64), (255, 245, 228, 255))
+    d = ImageDraw.Draw(im)
+    for k in range(0, W + 65, 64):
+        d.line((k, 0, k, H + 64), fill=(236, 226, 204, 255), width=2)
+    for k in range(0, H + 65, 64):
+        d.line((0, k, W + 64, k), fill=(236, 226, 204, 255), width=2)
+    return im
+
+
+def sprite(n, k):
+    o = Image.open(os.path.join(HERE, "jobs", "INTRO", "lab", n + ".png"))
+    return o.resize((int(o.width * k), int(o.height * k)), Image.LANCZOS)
+
+
+def lab(T_, clips, t, t0, t1):
+    """Fresh from the lab: Doctor Doubt (a cat) reads the newest paper."""
+    lt = t - t0
+    o = int(lt * 40) % 64
+    im = memo("paper", paper).crop((o, o, o + W, o + H))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 16), fill=(255, 92, 66, 255))
+    w = lambda i: T_.w(18, i) - t0
+    k = pop(seg(lt, w(2) + .22, w(2) + .5))
+    put(im, memo("eye", lambda: sprite("eye", .66).rotate(6, Image.BICUBIC, expand=True)), 300, 330 + 8 * math.sin(lt * 4), k)
+    k = seg(lt, w(2) - .10, w(2) + .16)
+    if k > 0:
+        c = memo("pap", lambda: sprite("paper", .80).rotate(-5, Image.BICUBIC, expand=True))
+        put(im, c, 850, 455, 1 + .55 * (1 - k) ** 2, min(1, k * 2))
+    k = 1 - (1 - seg(lt, .04, .36)) ** 3
+    c = memo("dcat", lambda: sprite("cat", 1.62)).rotate(3 * math.sin(lt * 5.2), Image.BICUBIC, expand=True)
+    put(im, c, 1500, 726 + 900 * (1 - k) + 9 * math.sin(lt * 6.5), 1)
+    put(im, memo("t_lab", lambda: plate("طازة من المعمل", (255, 92, 66), (255, 255, 255), (26, 22, 40), 0, 100, .5)), 1010 if 0 else W - 400, 116, pop(seg(lt, .06, .32)))
+    return im
+
+
+def riddle(T_, clips, t, t0, t1):
+    """Riddles: the old man stares you down; then two guards, one of them a liar."""
+    lt = t - t0
+    ask = T_.w(19, 2) - .08 - t0
+    if lt < ask:
+        c = pic(clips, "q1", lt + .1).crop((0, 560, 1080, 1168))
+        im = cover(c, W, H, 1.0 + .16 * ease(seg(lt, 0, ask)), .5, .42).convert("RGBA")
+    else:
+        u = lt - ask
+        c = pic(clips, "q2", u + .15).crop((0, 492, 1080, 1100))
+        im = smear(cover(c, W, H, 1.02 + .05 * u, .5, .3), 1 - seg(u, 0, .11)).convert("RGBA")
+        k = pop(seg(u, .20, .46))
+        put(im, memo("qm", lambda: word("؟", 1000, YEL, 24, 20)).rotate(7 * math.sin(u * 7), Image.BICUBIC), W / 2, 470, k)
+    im.alpha_composite(memo("low", low))
+    put(im, memo("t_rid", lambda: plate("ألغاز", (255, 206, 40), (22, 18, 30), None, 3, 124)), W - 260, 128, pop(seg(lt, .08, .34)))
+    return im
+
+
+def blueprint():
+    im = Image.new("RGBA", (W, H + 80), (20, 74, 142, 255))
+    d = ImageDraw.Draw(im)
+    for k in range(0, W, 40):
+        d.line((k, 0, k, H + 80), fill=(70, 124, 190, 255) if k % 200 == 0 else (36, 92, 162, 255), width=2)
+    for k in range(0, H + 80, 40):
+        d.line((0, k, W, k), fill=(70, 124, 190, 255) if k % 200 == 0 else (36, 92, 162, 255), width=2)
+    return im
+
+
+def build(T_, clips, t, t0, t1):
+    """How to build: three towers of pictures shoot up from the drawing board, the tallest last."""
+    lt = t - t0
+    im = memo("blue", blueprint).crop((0, int(40 * lt) % 80, W, int(40 * lt) % 80 + H))
+    w = lambda i: T_.w(20, i) - t0
+    for n, x, top, a, cx in (("b3", 1540, 330, -.10, .5), ("b2", 380, 250, .12, .62), ("b1", 960, 40, w(1) - .06, .44)):
+        k = pop(seg(lt, a, a + .38))
+        if k <= 0:
+            continue
+        ww, hh = (560, H - top + 60) if n != "b1" else (600, H - top + 60)
+        c = pic(clips, n, min(dict(b1=1.45, b2=1.5, b3=1.7)[n], .62 * max(0, lt - a) + .05)).crop((0, 334, 1080, 1290))
+        c = cover(c, ww - 20, hh, 1.0 + .03 * lt, cx, .5)
+        p = Image.new("RGBA", (ww, hh + 10), (255, 255, 255, 255))
+        p.paste(c, (10, 10))
+        im.alpha_composite(p, (int(x - ww / 2), max(0, int(H - (H - top) * k)))) if k <= 1 else im.alpha_composite(p, (int(x - ww / 2), max(0, int(top - (k - 1) * 200))))
+    im.alpha_composite(memo("low", low))
+    put(im, memo("t_bld", lambda: plate("كيف تبني؟", (255, 206, 40), (18, 22, 36), (255, 255, 255), 0, 112, .5)), W - 330, 128, pop(seg(lt, .10, .36)))
+    return im
+
+
+FLAT = dict(films=films, cases=cases, pair=pair, danger=danger, true=true, shorts=wall, lab=lab, riddle=riddle, build=build)
 
 
 # ---------- the name, the button, the end card ----------
@@ -357,11 +571,11 @@ def main():
     fr, clips, snd, out = a[1:5]
     opt = {a[i]: a[i + 1] for i in range(5, len(a) - 1, 2)}
     sh = S.shots(T_)
-    name = ["front", "ask", "hello", "through", "snap", "cases", "shorts", "doors", "slam", "seat", "who", "end"]
+    name = ["front", "ask", "hello", "through", "snap", *FLAT, "doors", "slam", "seat", "who", "end"]
     st = {n: s["t0"] for n, s in zip(name, sh)}
     st["fin"] = T_.dur
     n = int(math.ceil(T_.dur * FPS))
-    P = F.phrases([dict(x) for x in T_.lines])
+    P = F.phrases(sorted((dict(x) for x in T_.lines), key=lambda x: x["t0"]))
     P = [[w for w in ws if not (T_.w(6, 2) - .01 <= w["t0"] <= T_.w(6, 4) + .01)] for ws in P]      # the big name replaces its caption
     P = [ws for ws in P if ws]
     for ws in P:
@@ -384,10 +598,9 @@ def main():
     go = T_.we(6) + .10
     for f in todo:
         t = f / FPS
-        if st["cases"] <= t + 1e-6 < st["shorts"]:
-            im = cases(T_, clips, t, st["cases"], st["shorts"])
-        elif st["shorts"] <= t + 1e-6 < st["doors"]:
-            im = wall(T_, clips, t, st["shorts"], st["doors"])
+        now = max((n_ for n_ in st if n_ != "fin" and st[n_] <= t + 1e-6), key=lambda n_: st[n_])
+        if now in FLAT:
+            im = FLAT[now](T_, clips, t, st[now], min(v_ for v_ in st.values() if v_ > st[now]))
         else:
             im = Image.open(f"{fr}/c_{f:05d}.png").convert("RGBA")
             if im.size != (W, H):

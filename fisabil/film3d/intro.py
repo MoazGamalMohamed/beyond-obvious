@@ -1,10 +1,12 @@
 """INTRO: the channel's introduction (pinned trailer). The viewer is the guest who knocks on Ziad and Burghi's door.
 
 Lines: 0 B who is at the door, 1 Z our guest, 2 B does he bite, 3 Z he loves asking, like us, 4 Z welcome, 5 B I am Burghi, the prettiest, 6 Z you are now on the path of knowledge,
-7 Z down to the bottom of the sea, 8 B there, dinner is you, 9 Z riddles of the scientists, 10 B what if, 11 Z every day we open the doors,
-12 B and I close them, fast, 13 Z your place is here, come on, subscribe, 14 B the guest is here, so who is at the door?
-Knocks: k[0] the guest, k[1] somebody else, k[2] the last one (cut to the end card).
-Shots 9 and 10 are cut from finished films and shorts (intro_cut.py); everything else is drawn here.
+7 Z down to the bottom of the sea, 8 B there, dinner is you, [glimpses of the films], 9 Z riddles of the scientists, 15 Z with Proton and Electron we laugh and understand,
+16 B and we escape from danger, 17 Z and we tell what really happened, 10 B what if, 18 Z from the lab, the newest research, 19 B I challenge you, who is the liar,
+20 Z we build the highest towers, 11 Z every day we open the doors, 12 B and I close them, fast, 13 Z your place is here, come on, subscribe,
+14 B the guest is here, so who is at the door?
+Knocks: k[0] the guest, k[1] somebody else, k[2] the last one (cut to the end card: it was Proton and Electron).
+The survey of the shows (s_films .. s_build) is cut from finished films and shorts (intro_cut.py); everything else is drawn here.
 """
 import math
 import os
@@ -34,7 +36,9 @@ FULL = ("s_snap",)
 def shots(T):
     w, k = T.w, T.k
     return [dict(t0=0, f=live(s_front)), dict(t0=w(3) - .22, f=live(s_ask)), dict(t0=w(4) - .25, f=live(s_hello)), dict(t0=w(6) - .28, f=live(s_through)),
-            dict(t0=w(8) - .16, f=live(s_snap)), dict(t0=T.we(8) + .22, f=live(s_cases)), dict(t0=w(10) - .16, f=live(s_shorts)),
+            dict(t0=w(8) - .16, f=live(s_snap)), dict(t0=T.we(8) + .22, f=live(s_films)), dict(t0=w(9) - .18, f=live(s_cases)), dict(t0=w(15) - .16, f=live(s_pair)),
+            dict(t0=w(16) - .16, f=live(s_danger)), dict(t0=w(17) - .16, f=live(s_true)), dict(t0=w(10) - .16, f=live(s_shorts)),
+            dict(t0=w(18) - .16, f=live(s_lab)), dict(t0=w(19) - .16, f=live(s_riddle)), dict(t0=w(20) - .16, f=live(s_build)),
             dict(t0=w(11) - .18, f=live(s_doors)), dict(t0=w(12) - .30, f=live(s_slam)), dict(t0=w(13) - .25, f=live(s_seat)),
             dict(t0=k[1][0] - .30, f=live(s_who)), dict(t0=k[2][0], f=live(s_end))]
 
@@ -447,7 +451,7 @@ def s_cases(S, T):
     return lambda t, lt, u: cam((0, 9, 1), (0, 0, 1))
 
 
-s_shorts = s_cases
+s_films = s_pair = s_danger = s_true = s_shorts = s_lab = s_riddle = s_build = s_cases
 
 ROW = [(-4.6, "red", "d1"), (-2.3, "yellow", "d2"), (0., "teal", "d3"), (2.3, "blue", "d4"), (4.6, "orange", "d5")]
 
@@ -594,20 +598,47 @@ def s_who(S, T):
 
 
 def s_end(S, T):
-    """The end card: the door is shut again, two eyes in the porthole; the left of the picture is free for the name."""
+    """The end card. Who was it? Proton and Electron: they turn round, wave and point at the button; Burghi peeps through the porthole. The left of the picture is free for the name."""
+    import atoms as A
     D = outside(name=False)
     K.world((.02, .012, .01), 1)
     K.Fog(40, 60, (0, 0, 0), .42)
     b = C.robot()
     b.location, b.rotation_euler, b.scale = (0, 1.96, .02), (0, 0, PI), (.88,) * 3
     K.light("POINT", (.0, 2.12, 2.02), 5, (1, .86, .66), .06)
+    K.light("AREA", (.6, 6.6, 2.6), 60, (1, .93, .84), 1.2, (0, 3.2, .6))
+    p, e = A.atom("P", (.60, 3.22, 0), 0, .36), A.atom("E", (-.44, 3.34, 0), 0, .33)
+    up, down = Vector((0, -.1, 1)), Vector((0, -.1, -1))
 
     def anim(t, lt, u):
         bump(D, lt, [.0], 1.8)
         r = ease(seg(lt, .75, 1.15))
         b.location.z = lerp(.02, .515, r)
-        C.act(t, 0, look=(lerp(-.8, .0, ease(seg(lt, 2.3, 2.7))) if lt < 3.4 else 0, .1), wide=.45, brow=.4, yaw=0, blink=(lt - 1.5) if lt < 2.6 else lt - 3.6)
-        cam((1.18 - .10 * u, 5.95 - .30 * ease(u), 1.56), (1.42, 2.3, 1.52), 27)
+        C.act(t, 0, look=(lerp(-.5, .0, ease(seg(lt, 2.3, 2.7))), lerp(-.8, .1, ease(seg(lt, 2.3, 2.7)))), wide=.45, brow=.0, yaw=0, blink=(lt - 1.5) if lt < 2.6 else lt - 3.6)
+        # Proton: the fist is still on the door; he turns, lifts a hand, then points at the button
+        k = ease(seg(lt, .34, .66))
+        p.rotation_euler = (0, 0, lerp(-.35, -PI + .10, k))
+        fist = Vector((lerp(.42, .55, seg(lt, 0, .12)), lerp(-1.62, -1.25, ease(seg(lt, 0, .16))), .35))
+        rest, hi, pt = Vector(A.REST[1]), Vector((1.02, -.40, .72 + .05 * math.sin(lt * 9))), Vector((-1.50, -.55, .22 + .04 * math.sin(lt * 6)))
+        h1 = fist.lerp(rest, ease(seg(lt, .20, .55))).lerp(hi, ease(seg(lt, .75, 1.0)) * (1 - ease(seg(lt, 1.55, 1.85))))
+        q = ease(seg(lt, 1.35, 1.65))
+        h0 = Vector(A.REST[0]).lerp(pt, q)
+        A.pose("P", t, hands=(h0, h1), look=(lerp(0, -.8, q * (1 - ease(seg(lt, 2.7, 2.9)))), 0), lid=lerp(.06, .40, ease(seg(lt, .9, 1.2))), brow=.12, lift=.5 * (1 - ease(seg(lt, .9, 1.2))), grin=0,
+               lean=-.10 * q, point=((-1, -.1, .05) if q > .5 else None, (.15 * math.sin(lt * 9), -.15, 1) if lt > .75 and lt < 1.7 else None))
+        # Electron: jumps round with a start, then cannot stop waving
+        k = ease(seg(lt, .46, .78))
+        e.rotation_euler = (0, 0, lerp(.30, PI - .06, k))
+        jump = lambda a, d, h: h * 4 * seg(lt, a, a + d) * (1 - seg(lt, a, a + d))
+        j = jump(.46, .34, .55) + jump(1.02, .36, .8) + jump(1.42, .34, .6) + jump(1.9, .32, .45) + jump(3.0, .34, .5) + jump(4.1, .34, .5)
+        sq = -.10 * sum(math.exp(-((lt - a) / .06) ** 2) for a in (.80, 1.38, 1.76, 2.22, 3.34, 4.44))
+        s1 = ease(seg(lt, .50, .62)) * (1 - ease(seg(lt, .90, 1.0)))
+        joy = ease(seg(lt, .92, 1.06))
+        wv = .16 * math.sin(lt * 13)
+        a0 = Vector(A.REST[0]).lerp(Vector((-.62, -.98, -.30)), s1).lerp(Vector((-1.12 + wv, -.30, 1.0)), joy)
+        a1 = Vector(A.REST[1]).lerp(Vector((.62, -.98, -.30)), s1).lerp(Vector((1.12 + wv, -.30, 1.0)), joy)
+        A.pose("E", t, hands=(a0, a1), look=(-.35 * ease(seg(lt, 1.6, 1.8)) * (1 - ease(seg(lt, 2.6, 2.8))), .05), wide=1. * s1 + .25, lift=1. * s1 + .4, brow=.30 * s1 + .12, grin=.95 * joy, hop=j, squash=sq,
+               point=((wv * 2 - .2, -.15, 1), (wv * 2 + .2, -.15, 1)) if joy > .5 else None)
+        cam((1.02 - .10 * u, 6.95 - .30 * ease(u), 1.28), (1.16, 2.3, 1.15), 27)
     return anim
 
 
@@ -619,7 +650,7 @@ def opens(T):
 
 def music_moves(T):
     """One track: heard through the door until it opens, stops dead at the second knocks, comes back with the last one."""
-    return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.we(8) + .22), ("lift", T.w(11), T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
+    return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.we(8) + .22), ("lift", T.we(8) + .22, T.w(9) - .1), ("lift", T.w(11), T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
             ("lift", T.k[2][0], T.dur)]
 
 
@@ -632,12 +663,23 @@ def sfx(T):
     out += [("boing", w(0) - .42, -9), ("tick", op - .62, 2), ("tick", op - .46, 2), ("tick", op - .30, 2), ("tick", op - .14, 2), ("clang", op - .02, -4), ("air", op, -2), ("whoosh", w(2) - .45, 2), ("tick", w(2) - .02, -2)]
     out += [("boing", b0 - .26, -5), ("ding", w(5, -1), -8), ("pop", w(6, 2) - .06, -1), ("pop", w(6, 3) - .06, -1), ("pop", w(6, 4) - .06, 1), ("whoosh", T.we(6) + .08, 4), ("splash", w(7) - .12, -6), ("bubble", w(7) + .3, -3), ("bubble", w(7) + 1.2, -5)]
     out += [("rumble", w(8) - .1, 1), ("riser", snap - 1.75, -10), ("boom", snap + .12, 0), ("clang", snap + .22, 0)]
-    out += [("thud", T.we(8) + .38, -4), ("thud", w(9) + .24, -4), ("thud", w(9, 1) + .31, -3), ("tick", w(10) + .1, -5), ("tick", w(10) + .35, -5), ("tick", w(10) + .6, -5), ("whoosh", w(10, 1) - .02, 4), ("pop", w(10, 1) + .28, 0)]
+    f0, f1 = T.we(8) + .22, w(9) - .18                    # five films
+    out += [("boom", f0 + .30, -3)] + [("whoosh", f0 + (f1 - f0) * i / 5, 3) for i in range(1, 5)] + [("pop", f0 + (f1 - f0) * i / 5 + .10, -2) for i in range(5)]
+    out += [("thud", f1 + .16, -4), ("thud", w(9) + .24, -4), ("thud", w(9, 1) + .31, -3)]
+    e = w(15, 2)                                          # Proton strolls in, Electron storms in
+    out += [("pop", w(15, 1) + .06, 0), ("whoosh", e - .36, -2), ("boing", e + .04, -7), ("pop", e + .08, -3), ("pop", e + .46, -2), ("pop", e + .62, -2), ("ding", w(15, 3), -5)]
+    g0, g = w(16) - .16, (w(17) - w(16)) / 4              # fire, water, current, away
+    out += [("splash", g0 + g, -12), ("bubble", g0 + g + .15, -11), ("fizz", g0 + 2 * g, -8), ("boing", g0 + 3 * g + .10, -6)]
+    out += [("air", w(17) - .10, 2), ("boom", w(17, 2) + .22, 1)]
+    out += [("tick", w(10) + .1, -5), ("tick", w(10) + .35, -5), ("tick", w(10) + .6, -5), ("whoosh", w(10, 1) - .02, 4), ("pop", w(10, 1) + .28, 0)]
+    out += [("pop", w(18) + .02, -1), ("stamp", w(18, 2) + .08, 1), ("pop", w(18, 2) + .32, -3), ("whoosh", w(19, 2) - .20, -5), ("pop", w(19, 2) + .18, -7), ("sting", T.we(19) - .12, -8)]
+    b1 = w(20) - .16
+    out += [("thud", b1 + .10, -3), ("thud", b1 + .32, -2), ("riser", w(20, 1) - .62, -16), ("thud", w(20, 1) + .16, -5), ("clang", w(20, 1) + .16, -13)]
     d = w(11) - .18
     out += [("clang", d + .04 + .34 * i, -9) for i in range(5)] + [("air", d + .10 + .34 * i, -11) for i in range(5)]
     hit, fear = w(12, 1) - .05, w(12, 2) - .30
     out += [("boom", hit + .30 - .30, 1), ("clang", hit, 1), ("thud", fear + .35, 3), ("thud", fear + .85, 3), ("groan", fear + .30, -10)]
     out += [("dig", w(13) + .15, -9), ("dig", w(13) + .50, -9), ("pop", w(13, 2) - .02, -2), ("tick", w(13, 3) + .30, 5), ("ding", w(13, 3) + .32, -5)]
     e = T.k[2][0]
-    out += [("boom", e, 3), ("pop", e + .25, -1), ("pop", e + .47, -1), ("pop", e + .60, -1), ("pop", e + .73, 0), ("boing", e + .85, -9), ("ding", e + 1.55, -6)]
+    out += [("boom", e, 3), ("pop", e + .25, -1), ("pop", e + .47, -1), ("pop", e + .60, -1), ("pop", e + .73, 0), ("whoosh", e + .38, -1), ("boing", e + .50, -6), ("boing", e + 1.06, -7), ("ding", e + 1.55, -6)]
     return out
