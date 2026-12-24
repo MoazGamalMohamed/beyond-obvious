@@ -290,7 +290,7 @@ def s_front(S, T):
     c, J = room()
     open_wall()
     D = outside()
-    z, b = heroes(-.62, 0, -.55, 1.97, .20)
+    z, b = heroes(.62, 0, -.55, 1.97, -.20)             # Ziad on the left of the picture, as in every later shot
     peep = K.light("POINT", (.0, 2.12, 2.02), 5, (1, .86, .66), .06)
     w = T.w
     up = w(0) - .10
@@ -314,7 +314,7 @@ def s_front(S, T):
             sn = math.sin((t - into) * 3.1)
             C.act(t, amp, look=(.35 * sn * near, .35), wide=lerp(.5, 1, near), brow=lerp(-.2, -.7, near), yaw=-.10 * sn, tilt=.24 * math.sin((t - into) * 2.2) * near, nod=-.10 * near, arms=(.35, .35), blink=t - w(2) - .55)
         hands(z, REST, REST)
-        K.face(z, brows=.5, lids=.1, jaw=T.amp(t, "Z"), yaw=-.10, pitch=-.02, blink=t - op - 1.)
+        K.face(z, brows=.5, lids=.1, jaw=T.amp(t, "Z"), yaw=.10, pitch=-.02, blink=t - op - 1.)
         smile(z, .8, .6)
         spin = ease(seg(t, op - .75, op + .05))
         D["wheel"].rotation_euler = (0, 6.5 * spin, 0)
