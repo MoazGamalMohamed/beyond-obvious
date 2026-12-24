@@ -96,7 +96,7 @@ def cases(T_, clips, t, t0, t1):
     lt = t - t0
     bg = memo("bg", lambda: halftone())
     im = bg.copy()
-    on = [.0, T_.w(9, 1) - .16 - t0, T_.w(9, 2) - .16 - t0]
+    on = [.0, T_.w(9) + .10 - t0, T_.w(9, 1) + .17 - t0]
     right = [W + SL + 40, 1290, 640]
     left = [1290, 640, -SL]
     for i, (name, _, cx) in enumerate(PAN):

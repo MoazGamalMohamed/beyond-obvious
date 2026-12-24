@@ -34,7 +34,7 @@ FULL = ("s_snap",)
 def shots(T):
     w, k = T.w, T.k
     return [dict(t0=0, f=live(s_front)), dict(t0=w(3) - .22, f=live(s_ask)), dict(t0=w(4) - .25, f=live(s_hello)), dict(t0=w(6) - .28, f=live(s_through)),
-            dict(t0=w(8) - .16, f=live(s_snap)), dict(t0=w(9) - .18, f=live(s_cases)), dict(t0=w(10) - .16, f=live(s_shorts)),
+            dict(t0=w(8) - .16, f=live(s_snap)), dict(t0=T.we(8) + .22, f=live(s_cases)), dict(t0=w(10) - .16, f=live(s_shorts)),
             dict(t0=w(11) - .18, f=live(s_doors)), dict(t0=w(12) - .30, f=live(s_slam)), dict(t0=w(13) - .25, f=live(s_seat)),
             dict(t0=k[1][0] - .30, f=live(s_who)), dict(t0=k[2][0], f=live(s_end))]
 
@@ -469,6 +469,10 @@ def corridor(row):
         K.prim("cylinder", "tun", K.pbr("tun", (.10, .09, .08), .5), None, loc=(x, -.45, ZC), rot=(PI / 2, 0, 0), radius=R0 + .32, depth=1.0, vertices=96, end_fill_type="NOTHING")
         g = K.light("AREA", (x, -.20, ZC), 0, (.85, .93, 1), 1.1, (x, 4, ZC - .5))
         out.append((D, im, name, g))
+    lo, hi = min(r[0] for r in row), max(r[0] for r in row)
+    for x, c in ((lo - 2.3, "yellow"), (hi + 2.3, "blue")):     # the corridor goes on: closed doors past both ends
+        tile(2.3, 4.0, (.62, .17, .035), x, 0)
+        door(COLS[c], x, 0)
     for x in (-5.5, 0, 5.5):
         K.light("AREA", (x, 4.6, 3.9), 190, (1, .90, .78), 2.2, (x, 0, 1.4))
     return out
@@ -615,7 +619,7 @@ def opens(T):
 
 def music_moves(T):
     """One track: heard through the door until it opens, stops dead at the second knocks, comes back with the last one."""
-    return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.w(9) - .18), ("lift", T.w(11), T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
+    return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.we(8) + .22), ("lift", T.w(11), T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
             ("lift", T.k[2][0], T.dur)]
 
 
@@ -628,7 +632,7 @@ def sfx(T):
     out += [("boing", w(0) - .42, -9), ("tick", op - .62, 2), ("tick", op - .46, 2), ("tick", op - .30, 2), ("tick", op - .14, 2), ("clang", op - .02, -4), ("air", op, -2), ("whoosh", w(2) - .45, 2), ("tick", w(2) - .02, -2)]
     out += [("boing", b0 - .26, -5), ("ding", w(5, -1), -8), ("pop", w(6, 2) - .06, -1), ("pop", w(6, 3) - .06, -1), ("pop", w(6, 4) - .06, 1), ("whoosh", T.we(6) + .08, 4), ("splash", w(7) - .12, -6), ("bubble", w(7) + .3, -3), ("bubble", w(7) + 1.2, -5)]
     out += [("rumble", w(8) - .1, 1), ("riser", snap - 1.75, -10), ("boom", snap + .12, 0), ("clang", snap + .22, 0)]
-    out += [("thud", w(9) - .02, -4), ("thud", w(9, 1) - .02, -4), ("thud", w(9, 2) - .02, -3), ("tick", w(10) + .1, -5), ("tick", w(10) + .35, -5), ("tick", w(10) + .6, -5), ("whoosh", w(10, 1) - .02, 4), ("pop", w(10, 1) + .28, 0)]
+    out += [("thud", T.we(8) + .38, -4), ("thud", w(9) + .24, -4), ("thud", w(9, 1) + .31, -3), ("tick", w(10) + .1, -5), ("tick", w(10) + .35, -5), ("tick", w(10) + .6, -5), ("whoosh", w(10, 1) - .02, 4), ("pop", w(10, 1) + .28, 0)]
     d = w(11) - .18
     out += [("clang", d + .04 + .34 * i, -9) for i in range(5)] + [("air", d + .10 + .34 * i, -11) for i in range(5)]
     hit, fear = w(12, 1) - .05, w(12, 2) - .30
