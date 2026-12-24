@@ -287,12 +287,12 @@ def button(im, t, a, b, x, y, k0=1., tap=None):
     if tap is not None and t < b - .16:
         g = ease(seg(t, tap - .55, tap - .08))
         away = ease(seg(t, tap + .35, tap + .7))
-        put(im, memo("hand", hand), x + 90 + 420 * (1 - g) + 260 * away, y + 78 + 330 * (1 - g) + 330 * away, 1. - .08 * (press < .97), 1. if g > 0 else 0.)
+        put(im, memo("hand", hand), x + 90 + 420 * (1 - g) + 260 * away, y + 78 + 330 * (1 - g) + 330 * away, 1. - .08 * (press < .97), (g > 0) * (1. - away))
 
 
 def name_big(im, t, T_, t_out):
     """the channel's name, one word at a time on the voice; the camera flies through it"""
-    ws = memo("name", lambda: [word(s, 232, YEL, 13, 12) for s in NAME])
+    ws = memo("name", lambda: [word(s, 216, YEL, 13, 12) for s in NAME])
     gap = -10
     tot = sum(o.width for o in ws) + gap * 2
     x = W / 2 + tot / 2
@@ -306,7 +306,7 @@ def name_big(im, t, T_, t_out):
         x -= o.width + gap
         if t >= a:
             z = 1 + 1.6 * g * g
-            put(im, o, W / 2 + (cx - W / 2) * z, 846 + 90 * g, k * z, 1 - g)
+            put(im, o, W / 2 + (cx - W / 2) * z, 158 - 60 * g, k * z, 1 - g)
 
 
 def mark(sz):
@@ -366,6 +366,9 @@ def main():
     P = [ws for ws in P if ws]
     for ws in P:
         ws[-1].setdefault("end", ws[-1]["t1"] + .3)
+        for c in st.values():                              # a caption leaves with its picture
+            if ws[-1]["t1"] - .05 <= c < ws[-1]["end"]:
+                ws[-1]["end"] = c
     yy, xx = np.mgrid[0:H, 0:W]
     r = np.hypot((xx - W / 2) / W, (yy - H / 2) / H)
     v = (np.clip((r - .44) / .4, 0, 1) ** 1.5 * 62).astype(np.uint8)
@@ -393,7 +396,7 @@ def main():
         if T_.w(6, 2) - .1 <= t < go + .4:
             name_big(im, t, T_, go)
         if st["seat"] <= t < st["who"]:
-            button(im, t, T_.w(13, 2) - .04, st["who"] - .02, W / 2, 150, 1., T_.w(13, 3) + .30)
+            button(im, t, T_.w(13, 2) - .04, st["who"] - .02, W * .585, 150, 1., T_.w(13, 3) + .30)
         if t >= st["end"]:
             endcard(im, t, st["end"])
         for ws in P:
