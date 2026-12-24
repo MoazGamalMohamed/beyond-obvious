@@ -1,8 +1,8 @@
 // Drawn things of case 24: the street right side up and upside down, the eye ray (a vain white glove with a moustache on a folding arm), the brain in its dark office, the big eye from the front and cut open,
 // the threads that cross in the hole, the five lamps seen from above and the five spots on the wall, small Ibn al-Haytham (man and boy), Kepler, the glasses that turn the world over, the moon, the phone and the box camera, the drawer of the next case.
-import { autoHand, openHand } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2; import { street24 } from './lab24.js';
+import { softBack, MOT } from './bgm.js'; import { autoHand, openHand } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2; import { street24 } from './lab24.js';
 const SK = '#d89a6a', DK = '#3a2620', TEALC = '#1f6a72', GOLD = '#e8a03a';
-export function tools24(k) { const { st, INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, starsN, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
+export function tools24(k) { k.rays = softBack(k, [MOT.dots, MOT.tile1, MOT.bubble, MOT.spark]); const { st, INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, starsN, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
   // ---- the street over the whole picture; flip 0..1 turns it upside down, z = scale
   k.str24 = (g, t, o = {}) => { const { z = 1, flip = 0, pan = 0, dy = 0 } = o; g.save(); g.translate(W / 2 + pan, H / 2 + dy); if (flip) g.rotate(PI * flip); g.scale(z, z); g.translate(-W / 2, -H / 2); street24(g, W, H, t, o); g.restore(); };
   // the same street inside a rectangle

@@ -4,7 +4,7 @@ const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; con
 export const TEAL = ['#2a9a94', '#0e4a58'], AMB = ['#f4b04a', '#c8501e'], NIGHT = ['#143a48', '#07181f'], BRICK = ['#b8502e', '#4a1a14'], SAND = ['#f8e0aa', '#dca05a'], DEEP = ['#1c6a74', '#08262f'], SKY = ['#8ad4d0', '#f4e4b8'], DUSK = ['#f0a050', '#7a3018'], OLIVE = ['#b4bc64', '#4a6a34'], WOODB = ['#8a4a22', '#2a140e'];
 export function build(k) {
   const { st, lab, Y, Jz, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, warn, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13, tayf, clock18, eh18, drag18, king18, ball18, bowl18, pond18, belly18, glow18, crumbs18 } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
   const cuts = k.cuts = (i, ws, fns, o = {}) => { const T0 = [A(i) - .1, ...ws.map(w => cut(i, w)), (o.e ?? A(i + 1)) - .1]; fns.forEach((fn, j) => add(T0[j], T0[j + 1], (t, f, u) => { fn(t, f, u, T0[j + 1] - T0[j]); if (j) flash(t, T0[j], .08); }, { foot: 1 })); };
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);

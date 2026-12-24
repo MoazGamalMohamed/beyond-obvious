@@ -2,7 +2,7 @@
 // softBack(k, motif) returns a function with the same call as rays(g, x, y, t, [colour]).
 import * as E from './engine.js'; const { W, H, rng } = E, PI = Math.PI, TAU = PI * 2;
 export function softBack(k, motifs) {
-  const { glow19: glow } = k, base = c => c.replace(/,\s*[\d.]+\)$/, '').replace(/^rgba?\(/, '');
+  const glow = k.glow19 || ((g, x, y, r, c, a) => { const q = g.createRadialGradient(x, y, r * .05, x, y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }), base = c => c.replace(/,\s*[\d.]+\)$/, '').replace(/^rgba?\(/, '');
   const now = t => { const L = k.TL.lines; let i = 0; while (i + 1 < L.length && L[i + 1].t0 - .1 <= t) i++; return i; };
   const kinds = [
     // wide bands, all parallel, drifting slowly

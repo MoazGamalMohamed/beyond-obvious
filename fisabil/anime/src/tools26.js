@@ -1,8 +1,8 @@
 // Drawn things of case 26: Mr. von Osten (front, and from the side with a body that bends and a head that rises), the circus director, the big hat, number cards, the pie of ten pieces, carrots as marks (one right answer = one carrot),
 // the courtyard wall, the counting hoof, the whisper that runs from a head to an eye, a picture machine, a dog that sniffs, two pills, a doctor and his patient, a row of thinkers.
-import { autoHand } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
+import { softBack, MOT } from './bgm.js'; import { autoHand } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
 const SK = '#f0c09a', GOLD = '#f0b040', TEALC = '#2f7f84', RUST = '#c8562c', HAIR = '#e8e0d0', HAT = '#7a5230', COAT = '#3f7a70';
-export function tools26(k) { const { st, INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, starsN, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
+export function tools26(k) { k.rays = softBack(k, [MOT.clover, MOT.dots, MOT.tile1, MOT.dash]); const { st, INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, starsN, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
   // Tayf is small: in the courtyard and in the tent she stands on a stool
   { const t0 = k.tayf; k.tayf = (f, t, o) => { t0(f, t, o); if (k.S() !== k.studio && o.stool !== 0 && o.pos[1] > .3) k.lab.stool(k.S(), o.pos[0], o.stool ?? o.pos[1], o.pos[2]); }; }
   // ---- the hat alone: a soft hat with a wide brim. face = it has a face, talk 0..1

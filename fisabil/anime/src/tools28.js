@@ -1,9 +1,9 @@
 // Drawn things of case 28: the two racing cups, Granny Fridge, the sure teacher, the laughing class, a small drawn Mpemba, the suspects (steam with his suitcase, the frost rug, the whirl), the first crystal,
 // the race track with its temperature signs, the crowd of the fridge (egg, tomato, lemon, cheese, jar), ice cream, the hills with the school.
-import { autoHand } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
+import { softBack, MOT } from './bgm.js'; import { autoHand } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
 const GOLD = '#f0b040', TEALC = '#2f7f84', RUST = '#c8562c', CRM = '#fff2d4', GRN = '#2f8a60', LAL = "'LalezarL'", HOTC = '#e8602c', CLD = '#58b8c4';
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mixc = (a, b, q) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(q))).toString(16).padStart(2, '0')).join(''); };
-export function tools28(k) { const { st, INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, starsN, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
+export function tools28(k) { k.rays = softBack(k, [MOT.drop, MOT.bubble, MOT.dots, MOT.tile1]); const { st, INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, starsN, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
   k.num28 = (g, s, x, y, sz, o = {}) => text(g, String(s), x, y, sz, { font: LAL, fill: '#ffe14a', st: [[sz * .17, INK]], ...o });
   const heat = k.heat28 = d => d > 55 ? mixc('#f0a850', HOTC, (d - 55) / 45) : d > 30 ? mixc('#f4d894', '#f0a850', (d - 30) / 25) : d > 12 ? mixc('#b4e4dc', '#f4d894', (d - 12) / 18) : mixc('#8ad8e4', '#b4e4dc', d / 12);
   // ---- a glass cup with a face. (x, y) = under the feet. kind H (steam for hair, a sweatband) or C (heavy lids, a frosty moustache). d = temperature, ice 0..1, walk, hands, medal, lean

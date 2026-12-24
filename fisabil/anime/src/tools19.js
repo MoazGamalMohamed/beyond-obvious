@@ -1,8 +1,8 @@
 // Drawn things of case 19: the golden germ boss and his gang, the shy green mould with brushes for hair, the dish and the golden city inside it, the hospital cut open (stairs and spores),
 // the wall of a germ with its bricklayers, the disguised brick (penicillin), a melon in a cape, scissors, a virus, a guard drop, vessels, a fridge, the torn map of the next case.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise } = E; const PI = Math.PI, TAU = PI * 2;
+import { softBack, MOT } from './bgm.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise } = E; const PI = Math.PI, TAU = PI * 2;
 export const PET = '#1d4a54', PET2 = '#0f2e38', GOL = '#f5b22e', GOL2 = '#c87414', GRN = '#8fc48a', GRN2 = '#3f8a62', IVO = '#fff2d4', RED = '#c8502e', JUI = '#eec22a';
-export function tools19(k) { const { st, INK, line, poly, circ, rr, lin, rad, el, limb, at, path13: path, mouth, eye2, env } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
+export function tools19(k) { k.rays = softBack(k, [MOT.bubble, MOT.dots, MOT.clover, MOT.dash]); const { st, INK, line, poly, circ, rr, lin, rad, el, limb, at, path13: path, mouth, eye2, env } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
   const glow = k.glow19 = (g, x, y, r, c = '255,226,150', a = .5) => { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, x, y, r * .05, r, `rgba(${c},${a})`, `rgba(${c},0)`); g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); };
   // a small open hand: three fingers and a thumb; a = the way the fingers point (0 = up)
   const mitt = k.mitt19 = (g, x, y, s, a, c = '#fff8e8') => at(g, x, y, s, a, g => { const F = [[-.5, 40], [0, 46], [.5, 40]]; for (const [col, w] of [[INK, 26], [c, 12]]) { for (const [b, l] of F) line(g, [[0, 0], [l * Math.sin(b), -l * Math.cos(b)]], col, w); line(g, [[0, 6], [-34, -4]], col, w); el(g, 0, 4, 15 + w / 2, 14 + w / 2, col); } });

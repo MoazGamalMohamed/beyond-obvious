@@ -217,7 +217,7 @@ SC=[(0,'Hidden_Agenda',0,2),(1,'Sneaky_Snitch',0,1),(3,'Spy_Glass',0,2),(5,'Quir
  (44,'Pamgaea',0,1),(46,'Wholesome',0,1),(48,'Investigations',32,2),(49,'Quirky_Dog',32,0),(51,'Hyperfun',32,-1),(53,'Carefree',32,0),
  (54,'Dream_Catcher',0,2),(56,'Run_Amok',32,0),(57,'Fanfare_for_Space',0,1),(59,'Merry_Go',32,0),(60,'Scheming_Weasel_faster',32,-1),(62,'Hidden_Agenda',48,2),
  (63,'Heroic_Age',48,1),(65,'Gaslamp_Funworks',32,1),(66,'Pixel_Peeker_Polka_-_faster',32,-1),(67,'Magic_Escape_Room',32,1),(69,'Fluffing_a_Duck',32,0),(71,'Comic_Hero',32,-1),(72,'Sneaky_Adventure',32,1),(74,'Carefree',48,0),
- (76,'Hyperfun',48,-1),(79,'Fairytale_Waltz',32,1),(80,'The_Builder',32,1),(82,'Spy_Glass',48,2),(83,'Comic_Hero',48,-1),(85,'Investigations',48,2),(87,'Secret_of_Tiki_Island',0,1),(88,'Midnight_Tale',32,2),
+ (76,'Hyperfun',48,-1),(79,'Fairytale_Waltz',32,1),(80,'The_Builder',32,1),(82,'Spy_Glass',48,2),(83,'Comic_Hero',24,-1),(85,'Investigations',48,2),(87,'Secret_of_Tiki_Island',0,1),(88,'Midnight_Tale',32,2),
  (89,'Lightless_Dawn',48,3),(91,'Monkeys_Spinning_Monkeys',32,0),(92,'Run_Amok',48,0),(93,'Sneaky_Snitch',48,1),(94,'Dream_Catcher',32,2),(96,'Heroic_Age',16,1),(97,'Quirky_Dog',48,0),(98,'Gaslamp_Funworks',48,1),
  (100,'The_Builder',48,1),(102,'Pixel_Peeker_Polka_-_faster',48,-1),(104,'Fluffing_a_Duck',48,0),(105,'Hidden_Agenda',16,2),(106,'Hyperfun',16,-1),(107,'Floating_Cities',0,2),(108,'Fanfare_for_Space',16,1),(109,'Sneaky_Snitch',16,1),(111,'Pamgaea',32,1),(113,'Comic_Hero',16,-1),
  (114,'Heroic_Age',0,1),(115,'Merry_Go',48,0),(116,'Wholesome',32,1),(117,'Bittersweet',0,2),(119,'Investigations',16,2),(121,'Bittersweet',32,2),(123,'Enchanted_Valley',0,2),
