@@ -547,7 +547,7 @@ def s_flying(S, T):
             e.rotation_euler = (0, .08 + (.25 * math.sin(16 * t) * (math.sin(2 * t) > .6) if i == 22 else 0), PI)
             _flap(w, t, .5 * i, 17 if i < 22 else 27)
         BO.location, BO.rotation_euler = (-.95, 3.9, .28 + sw), (.05 * math.sin(1.3 * t), .06 * math.sin(1.7 * t + 1), .15)
-        z.location = (-.95, 3.95, .24 + sw)
+        z.location = (-.95, 3.95, .38 + sw)
         for i, o in enumerate(RO):
             a, c = Vector((-.40, 3.9, .62 + sw)), Vector(BI[21 - i][0].location)
             A.pts(o, [tuple(a.lerp(c, q) - Vector((0, 0, .10 * math.sin(PI * q)))) for q in np.linspace(0, 1, 8)])

@@ -5,7 +5,7 @@ def fx(src, out):
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-filter_complex',ROB,'-ac','1','-ar','48000',out],check=True)
 for c in sys.argv[2:]:
     o=f'/tmp/film/{c}/final'; T=json.load(open(o+'/timeline.json')); pl=json.load(open(f'/tmp/film/{c}/plan.json')); tk={s[1]:s[2] for s in pl['seq'] if s[0] not in ('gap','knock')}
-    F={'M':'1','G':'2','H':'3','I':'4','J':'5','L':'6','N':'7'}[c[0]]; D=f'/tmp/film/F{F}W'; vo=None
+    F={'M':'1','G':'2','H':'3','I':'4','J':'5','L':'6','N':'7','O':'8','P':'9','Q':'10','R':'11','S':'12','T':'13','U':'14','V':'15','W':'16'}[c[0]]; D=f'/tmp/film/F{F}W'; vo=None
     for l in T['lines']:
         w=f"{o}/line_{l['i']:02d}.wav"
         if l['who']!='B' or not os.path.exists(w): continue

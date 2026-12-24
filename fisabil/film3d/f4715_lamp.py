@@ -437,11 +437,8 @@ def s_next(S, T):
     """The next film: the gate is open and behind it the whole sea shines by night, pale green as a lamp behind milk, to the edge of the world; a small dark boat rows over light; Burghi puts his wheel in: his ripple is brighter still; he opens a book and reads by the sea."""
     P.air("nite47", .75)
     stars(330, 311)
-    n, m = 60, 90
-    q, x = np.meshgrid(np.linspace(0, 1, n), np.linspace(-1, 1, m), indexing="ij")
-    X, Y = x * (3 + 24 * q), 3.95 + 30 * q ** 1.7
-    mk = K.pbr("b_mlk", (.34, .46, .24), .35, emit=(.62, .90, .46), es=.34)
-    WT = K.mesh("mlk", np.zeros((n * m, 3)), OK.grid(m, n), mk, None)
+    import milky as Y1
+    Se = Y1.Milk(y=(3.95, 60), amp=.5, z=-.04)
     hb(MARB(1), None, (.1, 2.75, -.06), (5, 1.2, .10), bevel=.02)
     for x0 in (-1.95, 2.25):
         hb(GILD(), None, (x0, 3.92, 1.4), (.09, .10, 1.5), bevel=.02)
@@ -459,7 +456,7 @@ def s_next(S, T):
     keylight(1.0, (0, 2.8, 1.3))
 
     def anim(t, lt, u):
-        A.put(WT, np.stack([X, Y, -.02 + (.02 + .16 * q) * np.sin(1.3 * X + 1.1 * t) * np.cos(.9 * Y - .9 * t) + .012 * np.sin(5 * X + 3 * t + 2 * Y)], -1).reshape(-1, 3))
+        Se.put(t)
         BE.location, BE.rotation_euler = (lerp(3.4, 1.4, u), 12.5, .05 + .04 * math.sin(1.7 * t)), (.04 * math.sin(1.5 * t), .05 * math.sin(1.2 * t), .5)
         g = seg(u, .10, .24)
         k = ease(seg(u, .46, .60))
@@ -474,7 +471,7 @@ def s_next(S, T):
             f = (.12 * t + .31 * i) % 1
             a = 2.4 * i
             o.location = (.3 + 2.6 * math.cos(a) * ((i % 9) / 9 + .1), 5.4 + 1.3 * math.sin(a), .06 + .9 * f)
-            o.scale = (math.sin(PI * f) + .01,) * 3
+            o.scale = (.016 * math.sin(PI * f) + .001,) * 3
         e = seg(u, .05, .15)
         zi(T, t, z, (lerp(.32, .50, e), lerp(-.26, .0, e), lerp(1.0, 1.36, e), .1, .4), (-.30, -.24, 1.0, -.1, .4), 1, yaw=.55, brows=1.1, blink=lt - 2.6)
         dolly(u, (-.25, -.95, 1.35), (.20, -.45, 1.55), (.15, 4.6, 1.02), (.15, 4.6, 1.10), 25, (-.05, .05))
