@@ -959,8 +959,8 @@ class HeartBox:
 
     def set(self, t, k=1.):
         if self.H:
-            self.H.set(0, 0, glow=.20 * k)
-        self.L.data.energy = 1.6 * k
+            self.H.set(0, 0, glow=.07 * k)
+        self.L.data.energy = .45 * k
 
 
 def patch(loc=(0, 0, 0), scale=(1, 1, 1), seed=None, **kw):
