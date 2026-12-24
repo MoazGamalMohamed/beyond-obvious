@@ -307,7 +307,7 @@ def s_forever(S, T):
     """Burghi sinks together, his neck spring gives way; his eyeshade falls over his face; Rishe comes, puts down her bag, sets the eyeshade straight with her beak and pats him with a wing: feathers in his face; he sneezes."""
     S0.newsroom(.95, press=False)
     b, v = S0.burghi(visor=False), Rishe(False, 1.12)
-    BG = K.empty("bg0", (1.42, 2.65, .0))
+    BG = K.empty("bg0", (1.42, 2.65, .445))
     S0.handbag(BG, s=1.05)
     VS = K.empty("hat", (0, 0, 0))
     V.lathe("hat", [(.16, .08), (.36, .0), (.352, -.008), (.152, .068)], K.pbr("e_vis", (.030, .20, .085), .2, coat=1.), VS, n=50)

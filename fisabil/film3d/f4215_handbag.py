@@ -62,7 +62,7 @@ def s_hop(S, T):
         x = .35 - .22 * (h1 + h2 + h3)
         z_ = sum(.16 * math.sin(PI * h) for h in (h1, h2, h3))
         jit = .06 * math.sin(34 * t) * (u < .72) * (.4 + .6 * (math.sin(5 * t) > 0))
-        BG.location = (x, 2.62, .745 + z_)
+        BG.location = (x, 2.62, 1.265 + z_)
         BG.rotation_euler = (0, jit + .25 * z_, .2 + .3 * z_)
         cl = ease(seg(u, .20, .40))
         bu(T, t, lt, b, -1.38, 3.05, .55, z=.62 * cl + .02 * math.sin(30 * t) * cl, look=(.7, -.6), wide=lerp(.6, 1.3, cl), brow=lerp(.3, 1.3, cl), tilt=-.12 * cl, arms=(1.95 * cl + 1.0 * (1 - cl), 1.6), blink=lt - 1.2)
@@ -81,13 +81,13 @@ def s_inside(S, T):
     a, c = np.meshgrid(np.linspace(0, 2 * PI, 90), np.linspace(0, 1, 20))
     ox, oy = 1.62, 1.02
     K.mesh("bgw", np.stack([(ox - .35 * (1 - c)) * np.cos(a), 3.0 + (oy - .22 * (1 - c)) * np.sin(a), .10 + .95 * c], -1).reshape(-1, 3), OK.grid(90, 20), K.pbr("e_vlv", (.40, .070, .025), .85, bump=.5, bscale=30, coat=.05), None)
-    ball(K.pbr("e_vlv", (.40, .070, .025), .85, bump=.5, bscale=30), None, (0, 3, .12), (1.45, .95, .08))
+    ball(K.pbr("e_vlv", (.40, .070, .025), .85, bump=.5, bscale=30), None, (0, 3, .52), (1.45, .95, .08))
     K.tube("brm", [(ox * math.cos(q), 3.0 + oy * math.sin(q), 1.06) for q in np.linspace(0, 2 * PI, 60)], .045, O.BRASS(), None)
     r = random.Random(3)
     for i in range(120):
         g, q = r.uniform(0, 6.3), r.uniform(.24, .55)
-        ball(S0.FEA(i), None, (q * math.cos(g), 2.75 + q * math.sin(g) * .7, .20 + r.uniform(0, .06)), (.05, .018, .13), (r.uniform(-.9, .9), r.uniform(-.9, .9), g))
-    EG = S0.egg(None, (0, 2.72, .42), 4.6, (0, 0, 0), 1)
+        ball(S0.FEA(i), None, (q * math.cos(g), 2.75 + q * math.sin(g) * .7, .60 + r.uniform(0, .06)), (.05, .018, .13), (r.uniform(-.9, .9), r.uniform(-.9, .9), g))
+    EG = S0.egg(None, (0, 2.72, .88), 4.6, (0, 0, 0), 1)
     v, z, b = Rishe(False, 1.0), S0.ziad(), S0.burghi()
     LG = K.light("POINT", (0, 2.45, .75), 0, (1, .68, .26), .2)
     LG.visible_glossy = False
@@ -98,13 +98,13 @@ def s_inside(S, T):
         LG.data.energy = 48 * k * (1 + .06 * math.sin(5 * t))
         tp = max(0, 1 - abs(((lt / .85) % 1) - .4) / .10) * (u > .40)
         EG.rotation_euler = (0, .10 * tp * (-1) ** int(lt / .85), .2)
-        EG.location.z = .42 + .03 * tp
+        EG.location.z = .88 + .03 * tp
         q1, q2, q3 = ease(seg(u, .06, .22)), ease(seg(u, .18, .34)), ease(seg(u, .30, .46))
         v.put(t, (.05, 4.65, lerp(-1.2, .28, q1)), 0, look=(0, -.8), wide=.7, blink=lt - .9, brow=.9, nod=.45, head=(0, -.10, -.05), wing=.05, tilt=.08 * math.sin(1.5 * t))
         z.location = (-1.32, 4.25, lerp(-1.2, .18, q2))
         zi(T, t, z, (.36, -.40, .98, .2, .2), (-.24, -.30, 1.0, -.1, .1), 1, yaw=.45, pitch=.38, lean=.14, brows=.8, blink=lt - .8)
         bu(T, t, lt, b, 1.30, 4.15, -.45, z=lerp(-1.2, .30, q3), look=(-.6, -.7), wide=1.2, brow=1.2, nod=.22, tilt=.06, arms=(1.4, 1.6), blink=lt - 1.2)
-        dolly(u, (.25, .85, 1.55), (-.10, .95, 1.75), (.0, 3.4, 1.05), (.0, 3.4, 1.02), 23, (.05, -.05))
+        dolly(u, (.25, .75, 1.85), (-.10, .85, 2.0), (.0, 3.4, 1.05), (.0, 3.4, 1.02), 23, (.05, -.05))
         return {}
     return anim
 
@@ -285,9 +285,12 @@ def s_eats(S, T):
     S0.newsroom(1.05, press=False)
     b, v = S0.burghi(), Rishe(False, 1.0)
     ch = S0.Chick(1.35, "chk", shell=True)
-    nx, ny = 120, 56
-    a, c = np.meshgrid(np.linspace(-1.55, 1.05, nx), np.linspace(0, 1, ny))
-    pp = K.mesh("cor", np.zeros((nx * ny, 3)), OK.grid(nx, ny), S0.CREAM(), None)
+    nx, ny = 104, 44                                                                    # the paper is made of small tiles: an eaten one shrinks to nothing
+    a, c = np.meshgrid((np.arange(nx) + .5) / nx * 2.6 - 1.55, (np.arange(ny) + .5) / ny)
+    ha, hc = 1.3 / nx, .5 / ny
+    CX = np.stack([a - ha, a + ha, a + ha, a - ha], -1).reshape(-1, 4)
+    CC = np.stack([c - hc, c - hc, c + hc, c + hc], -1).reshape(-1, 4)
+    pp = K.mesh("cor", np.zeros((nx * ny * 4, 3)), [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(nx * ny)], S0.CREAM(), None)
     # lines of writing as short bars, which vanish when eaten
     r = random.Random(3)
     BR = []
@@ -311,21 +314,10 @@ def s_eats(S, T):
         for kk in KK:
             x, z = path(kk)
             eaten = np.maximum(eaten, (np.hypot(a - x, (c * 1.05 - z)) < .175 + .02 * np.sin(40 * a + 30 * c)) * 1.)
-        sag = .05 * np.sin(4 * a + 2 * t) * (1 - c)
-        Y_ = 2.72 + sag + .03 * np.sin(9 * a - 5 * t) * (c > .5)
-        Z_ = .10 + 1.05 * c
-        X2, Y2, Z2 = a.copy(), Y_.copy(), Z_.copy()
-        i_ = eaten > .5
-        # every eaten point jumps to the nearest edge above it, so that a clean hole stays
-        for ii in range(nx):
-            col = i_[:, ii]
-            if col.any():
-                lo, hi = np.argmax(col), ny - 1 - np.argmax(col[::-1])
-                mid = (lo + hi) / 2
-                for jj in range(lo, hi + 1):
-                    e = max(0, lo - 1) if jj <= mid else min(ny - 1, hi + 1)
-                    X2[jj, ii], Y2[jj, ii], Z2[jj, ii] = a[jj, ii], Y_[e, ii], Z_[e, ii]
-        A.put(pp, np.stack([X2, Y2, Z2], -1).reshape(-1, 3))
+        k_ = (1 - eaten.reshape(-1, 1))
+        X2, C2 = a.reshape(-1, 1) + (CX - a.reshape(-1, 1)) * k_, c.reshape(-1, 1) + (CC - c.reshape(-1, 1)) * k_
+        Y2 = 2.72 + .05 * np.sin(4 * X2 + 2 * t) * (1 - C2)
+        A.put(pp, np.stack([X2, Y2, .10 + 1.05 * C2], -1).reshape(-1, 3))
         for x, z, o in BR:
             d = min(math.hypot(x - path(kk)[0], z * 1.05 - path(kk)[1]) for kk in KK[::3])
             o.location = (x, 2.72 + .05 * math.sin(4 * x + 2 * t) * (1 - z) - .008, .10 + 1.05 * z) if d > .23 else (0, 0, -9)
@@ -434,7 +426,7 @@ def s_earth(S, T):
         bend = .35 * np.sin(PI * pa) * math.sin(PI * f)
         X_ = .95 + rr * np.cos(an) + bend * math.sin(an)
         Z_ = 1.66 + rr * np.sin(an) * .9 + bend * .4
-        A.put(PG_, np.stack([X_, 6.9 - .35 * pc - .9 * pa * math.cos(an) * .4, Z_ - .10 * pc], -1).reshape(-1, 3))
+        A.put(PG_, np.stack([X_, 6.9 - .35 * pc - .9 * pa * math.cos(an) * .4, Z_ - .55 * pc], -1).reshape(-1, 3))
         z_.location = (-1.12, 3.0, 0)
         zi(T, t, z_, (lerp(.30, .56, f), -.20, lerp(1.0, 1.52, math.sin(PI * min(1, f * .7 + .15))), .5, .6), (-.24, -.30, 1.0, -.1, .1), 1, yaw=lerp(.5, .10, seg(u, .7, .8)), brows=.8, tilt=.05, blink=lt - .8)
         bu(T, t, lt, b, 1.12, 2.85, -.35, z=.08 * math.sin(PI * seg(u, .62, .70)), look=(-.5, .5), wide=lerp(.8, 1.3, seg(u, .55, .65)), brow=1.1, tilt=.08 * math.sin(2 * t), arms=(1.2, lerp(1.1, 1.8, seg(u, .6, .68))), blink=lt - 1.2)
