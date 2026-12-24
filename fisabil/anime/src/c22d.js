@@ -3,7 +3,7 @@ import { autoHand } from './hand.js'; import * as E from './engine.js'; import {
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Cv, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13: path, tayf, glow19: glow, earth21, mount21, scale21, gard22, cav22, lead22, sb22, wire22, bal22, top22, tele22, shed22, curt22, note22, sand22, fe22, cut22, drop22, gas22, flame22, draw22, oat22, sh, cuts, two, st3, tst, pop, RP, LP, sunb, shakeV, cq, yq, floor22: floor, wood22: wood, room22: room, shad22: shad, kscale22: kscale, arrow22: arrow, rings22: rings, owl22: owl } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const PAL = '#f0d8a0', BR = '#e8b03c';
   // a long page full of careful scribbles
   const page = k.page22 = (g, x, y, s, rot, o = {}) => at(g, x, y, s, rot, g => { rr(g, -330, -400, 660, 800, 10, '#fff2d0', 16); const R = rng(o.seed || 5); for (let i = 0; i < 13; i++) { let X = 280; const yy = -340 + i * 56; while (X > -270) { const w = 30 + 60 * R(); line(g, [[X, yy + 6 * Math.sin(X)], [Math.max(-280, X - w), yy - 6 * Math.sin(X)]], 'rgba(90,50,24,.65)', 11); X -= w + 34; } } });

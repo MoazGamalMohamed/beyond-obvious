@@ -3,7 +3,7 @@ import * as THREE from 'three'; import * as E from './engine.js'; import { lerp,
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, tilt, rng } = E;
 export function build(k) {
   const { st, study, street, river, door, Y, KD, T, P, TL, L, A, B, wA, wB, V3, wp, tayf, shoulder, shot3, shake, addv, zoom, rays, flash, add, P2, INK, poly, line, part, lin, rad, strokes, cross, plate, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inSt, inRv, inMk, inDr, cw, pr, poof, confetti, page, onHead, sand, S17, qm, put, pigeon2, lockB, keyB } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
   const { letter, mask, suspect, parch, message, place } = LT; const PW = [66, 46, 138];
   const wordPos = i => { const L0 = place(...PW).filter(p => p[4] == i); return [(L0[0][1] + L0[L0.length - 1][1]) / 2, L0[0][2]]; };
 

@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Hy, T, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, confetti, vig, spot, qm, mouth, eye2, el, limb, star8, at, path13: path, tayf, glow19: glow, pho27, king27, crown27, sack27, fig27, coin27, coins27, bal27, gard27, tile27, mark27, stone27, mer27, kh27, book27, date27, num27: num, cross, sh, two, cuts, st3, tst, pop, RP, LP, sunb, iq, yq, floor27: floor, lens27: lens, word27: word, bub27: bub, GUYS, hall27: hall, souk27: souk, thc27: thc, omap27: omap, bread27, box27, chee27, han27: han } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const LAL = "'LalezarL'", { omap27, man27: man, plate27: plate, pile27: pile, town27: town, hills27: hills, kid27: kid, vids27: vids, wire27: wire, feet27: feet, pock27, icon27: icon, spike27: spike } = k;
   // ===== scene 12: who chose this film?
   two(113, 2, (t, f, u, d) => { st.ov(g => { fillBg(g, ...NIGHT); glow(g, 960, 420, 700, '120,210,220', .28); }); yq(f, t, { x: 0, z: .5, ry: 0, bend: .1, lk: [0, 1.48, 3.4], r: [-.26, 1.05, .2, fi], rp: RP, l: L3([.3, 1.1, .3, op], [.2, 1.36, .44, op], ease(seg(u, .1, .5))), lp: LP, f: { surprised: .1 } }); st3(lerp(27, 23, ease(u / d)), 1.4); },

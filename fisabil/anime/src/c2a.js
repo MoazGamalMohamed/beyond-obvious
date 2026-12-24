@@ -4,7 +4,7 @@ const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAN
 export function build(k) {
   const { st, world, cabin, use, G, Y, AR, R, T, P, TL, L, A, B, wA, wB, V3, mix, blink, face, wp, tayf, shoulder, shot3, shake, addv, zoom, rays, flash, add, more, P2, INK, poly, line, part, lin, rad, strokes, plate, lens, orb, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, hiss, staticFill, phantom, oldLight, pigeon2, horn2, icon, stickers, night, dusk, day, dawn, cab, env, sKey, sRim, sAmb, pr } = k;
   const Hn = world.horn; const far = 200; const cw = (fov, p, q, r = 0) => cam(fov, p, q, r, .1, far); k.cw = cw;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip; const key = (x, y, z, r, d) => world.aimKey(x, y, z, r, d);
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip; const key = (x, y, z, r, d) => world.aimKey(x, y, z, r, d);
   const onHead = (o = {}) => { const h = wp(Y, 'head', [0, .19, .01]); return [h.x + (o.x || 0), h.y + .02, h.z]; }; k.onHead = onHead;
   const OX = k.OX = 27; // open meadow, away from the horn
   // eyes opening in the sky

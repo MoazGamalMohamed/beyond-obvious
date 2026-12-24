@@ -3,7 +3,7 @@ import * as THREE from 'three'; import * as E from './engine.js'; import { lerp,
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, tilt, rng } = E;
 export function build(k) {
   const { st, study, Y, KD, T, P, TL, L, A, B, wA, wB, V3, wp, tayf, shoulder, shot3, shake, addv, zoom, rays, flash, add, P2, INK, poly, line, part, lin, rad, strokes, cross, plate, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inSt, cw, pr, poof, confetti, page, onHead, sand, S17, qm, put, pigeon2, lockB } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
   const { letter, mask, suspect, parch, message, place } = LT; const PL = place(); const idx = b => PL.filter(p => base(p[0]) == b).map(p => p[3]);
   // the parchment with one sign counted: n of its places are lit so far
   const counted = (g, t, b, n, o = {}) => { const I = idx(b).slice(0, Math.ceil(n)); parch(g, 1330, 960); message(g, t, { known: o.known || '', px: 66, gap: 46, py: 138, s: 1.1, hl: (c, p) => c == b && I.includes(p[3]) ? 1 : 0 }); };

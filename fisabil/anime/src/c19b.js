@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, P2, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, inB, inH, cw, cut, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13, tayf, germ19, mini19, gang19, mould19, spore19, dish19, city19, hat19, stairs19, stp19, glow19, guard19, glass19, thermo19, wbook19, sh, cuts, two, st3, tst, tp, sp3, pop, RP, LP, sunb, shakeV, flm, yq, agar19: agar, drop19: drop } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   // the famous dish held in somebody's hands
   const held = (p, rx, fn) => { const d = lab.famous; d.visible = true; d.position.set(...p); d.rotation.x = rx; fn(); d.position.set(.1, .9, -1.24); d.rotation.x = 0; };
 

@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Br, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13: path, tayf, glow19: glow, view21, fort21, mount21, earth21, camel21, bir21, astro21, gem21, tri21, ang21, sight21, ball21, boat21, hut21, hg21, tape21, walk21, air20, ahand20, sh, cuts, two, st3, tst, tp, sp3, pop, RP, LP, sunb, shakeV, bq, yq, floor21, moon21, sun, dunes21, dip21, bigtri21 } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   // a scientist of today: helmet, light jacket; an instrument on three legs that shoots a thin beam
   const sci = (g, x, y, s, t, i, o = {}) => k.man(g, x, y, s, t, { ...k.GUYS[i % 6], cl: ['#e8a03a', '#2f8a8a', '#c25a2c'][i % 3], cl2: '#fff2d0', hat: 'cap', hc: '#f4c04a', glasses: i % 2, sd: i + 2, ...o });
   const theo = (g, x, y, s, a, t) => at(g, x, y, s, 0, g => { for (const X of [-90, 0, 90]) { line(g, [[0, 0], [X, 230]], INK, 26); line(g, [[0, 0], [X, 230]], '#e8a03a', 11); } rr(g, -56, -30, 112, 40, 12, '#46545a', 12); at(g, 0, -70, 1, -a, g => { rr(g, -90, -40, 180, 80, 18, '#f4c04a', 14); rr(g, 80, -26, 46, 52, 10, '#46545a', 11); circ(g, 126, 0, 15, '#e8582c', 8); }); });

@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, back, seg, speed, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Id, Rg, A, B, wA, tayf, shot3, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, circ, rr, fillBg, starsN, cloud, confetti, inL, inR, cw, poof, vig, spot, qm, lens2, zz, mouth, eye2, el, star8, at, path13, armb, quill, map15, sheet15, cap15, fish15, sea15, ship15, trav, sheep15, shoe15, ball15, flat15, castle, wave15, ok15, room15, note15, awning, sh, cuts, two, st3, tst, sp3, pop, RP, LP, sunb, tab, tile, pin, mapf } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const lamp = (g, x, y, r, a = .5) => { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, x, y, 8, r, `rgba(255,214,120,${a})`, 'rgba(255,190,90,0)'); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
   // a pale speech cloud that shows a picture
   const bub = k.bub = (g, x, y, q, fn, o = {}) => { if (q <= 0) return; const { w = 200, h = 126, d = 1 } = o; at(g, x, y, q, 0, g => { circ(g, d * w * .3, h + 44, 20, '#fffaea', 11); circ(g, d * w * .2, h + 12, 28, '#fffaea', 11); el(g, 0, 0, w, h, '#fffaea', 14); g.save(); g.beginPath(); g.ellipse(0, 0, w - 8, h - 8, 0, 0, 7); g.clip(); fn(g); g.restore(); }); };

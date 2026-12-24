@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Hy, T, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, confetti, vig, spot, qm, zz, mouth, eye2, el, limb, star8, at, path13: path, tayf, glow19: glow, hat26, ost26, osts26, car26, marks26, card26, pie26, dir26, yard26, tent26, whis26, hoof26, think26, hh26, rob26, foto26, auto26, dog26, pill26, thc26: thc, roofs26: roofs, sh, two, cuts, st3, tst, pop, RP, LP, sunb, iq, yq, ht, hs, tapU, floor26: floor, dots26: dots, num26: num, GUYS } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   // a sleeping cloth over somebody's eyes is not needed: the asker simply gets a closed envelope
   const enve = (g, x, y, s, t, q) => at(g, x, y, s, .03 * Math.sin(t * 2), g => { rr(g, -330, -210, 660, 430, 20, '#e8c890', 19); line(g, [[-320, 210], [-60, 10]], INK, 13); line(g, [[320, 210], [60, 10]], INK, 13); path(g, g => { g.moveTo(-326, -200); g.lineTo(0, lerp(-440, 60, q)); g.lineTo(326, -200); g.closePath(); }, '#f4dcae', 17); if (q > .9) { circ(g, 0, 40, 62, '#c8402c', 14); star8(g, 0, 40, 34, '#ff8a5a'); } });
   // ===== scene 13: hidden whispers today

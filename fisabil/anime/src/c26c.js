@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Hy, T, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, confetti, vig, spot, qm, zz, mouth, eye2, el, limb, star8, at, path13: path, tayf, glow19: glow, hat26, ost26, osts26, car26, marks26, card26, pie26, dir26, yard26, tent26, whis26, hoof26, think26, hh26, sh, two, cuts, st3, tst, pop, RP, LP, sunb, iq, yq, ht, hs, tapU, floor26: floor, dots26: dots, num26: num, GUYS } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   // a thought cloud over something
   const thc = k.thc26 = (g, x, y, s, t, fn, tail = [-1, 1]) => { circ(g, x + tail[0] * 210 * s, y + tail[1] * 190 * s, 20 * s, '#fff6e2', 9); circ(g, x + tail[0] * 160 * s, y + tail[1] * 140 * s, 31 * s, '#fff6e2', 10); const P = [[-120, 6, 78], [-56, -58, 88], [54, -60, 90], [124, 2, 80], [56, 54, 84], [-54, 56, 84]]; for (const [e, c] of [[10, INK], [-3, '#fff6e2']]) for (const [a, b, r] of P) circ(g, x + a * s, y + b * s + 3 * Math.sin(t * 2 + a), (r + e) * s, c, 0); circ(g, x, y, 90 * s, '#fff6e2', 0); at(g, x, y, s, 0, fn); };
   // ===== scene 9: what the horse thinks

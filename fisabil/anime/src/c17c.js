@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, Y, Gv, Lu, Vo, A, B, wA, wB, env, shot3, rays, flash, add, P2, INK, poly, line, lin, rad, act, circ, rr, fillBg, starsN, cloud, stickers, inB, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13, tayf, frog17, plateF, bolt17, metal17, zap, ray17, pile17, pileH, nerve17, goal17, ball17, car17, toy17, danceP, sh, cuts, two, st3, tst, sp3, pop, RP, LP, sunb, notes17, tableB, gal, vol, cross } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch, CU = '#d8813a', FE = '#a8b4bc';
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch, CU = '#d8813a', FE = '#a8b4bc';
   const G = f => st.ov(f);
   // ===== scene 8: two teams
   // the scientists became two teams

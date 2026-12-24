@@ -3,7 +3,7 @@ import * as THREE from 'three'; import * as E from './engine.js'; import { lerp,
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, tilt, rng } = E;
 export function build(k) {
   const { st, study, Y, KD, T, P, TL, L, A, B, wA, wB, V3, wp, tayf, shoulder, shot3, shake, addv, rays, flash, add, P2, INK, poly, line, part, lin, rad, strokes, cross, plate, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inSt, cw, pr, poof, confetti, page, onHead, sand } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
   const { letter, mask, suspect, parch, message } = LT; const S17 = k.S17 = [...'المتحبيرفدةنخعكسق']; // the seventeen signs of the letter, most frequent first
   const qm = k.qm = (g, x, y, s, rot = 0, col = '#ffe14a') => text(g, '؟', x, y, s, { rot, fill: col, st: [[s * .14, INK]] });
   const wall = (g, t) => { fillBg(g, '#e8b070', '#c87a48'); for (let i = 0; i < 9; i++) line(g, [[-100, 96 + i * 92], [W + 100, 96 + i * 92]], i % 2 ? 'rgba(120,50,50,.22)' : 'rgba(120,50,50,.5)', i % 2 ? 5 : 9); g.fillStyle = '#8a3a34'; g.fillRect(-100, 850, W + 200, 300); line(g, [[-100, 850], [W + 100, 850]], INK, 12); };

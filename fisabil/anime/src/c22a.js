@@ -4,7 +4,7 @@ const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; con
 export const SAND = ['#fbe2a4', '#dd9c50'], SKY = ['#4aa8b0', '#fbe8b8'], TEAL = ['#2f8a8a', '#0e3e46'], RUST = ['#c8602e', '#54200f'], NIGHT = ['#12303f', '#071620'], AMB = ['#f6b850', '#cc5a22'], DUSK = ['#f2a850', '#7a3418'], OLIVE = ['#c0ba5c', '#566c34'], CREAM = ['#fff2d0', '#ecc484'], MINT = ['#c8e8cc', '#5aa890'], WOODY = ['#7a4a26', '#2a150a'], SLATE = ['#5c8a8c', '#1c383e'];
 export function build(k) {
   const { st, lab, Y, Cv, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13: path, tayf, glow19: glow, earth21, mount21, scale21, gard22, cav22, lead22, sb22, wire22, bal22, top22, tele22, shed22, curt22, note22, sand22, fe22 } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
   const cuts = k.cuts = (i, ws, fns, o = {}) => { const T0 = [A(i) - .1, ...ws.map(w => cut(i, w)), (o.e ?? A(i + 1)) - .1]; fns.forEach((fn, j) => add(T0[j], T0[j + 1], (t, f, u) => { fn(t, f, u, T0[j + 1] - T0[j]); if (j) flash(t, T0[j], .08); }, { foot: 1 })); };
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);

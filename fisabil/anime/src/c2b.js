@@ -3,7 +3,7 @@ import * as THREE from 'three'; import * as E from './engine.js'; import { lerp,
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, tilt, rng } = E;
 export function build(k) {
   const { st, world, Y, AR, R, T, P, A, B, wA, wB, V3, wp, tayf, shoulder, shot3, shake, addv, rays, flash, add, P2, INK, poly, line, part, lin, rad, strokes, plate, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, hiss, staticFill, phantom, pigeon2, horn2, icon, board, stickers, night, dusk, day, dawn, cab, env, pr, cw, onHead, wave, FLOOR, OX, more } = k;
-  const Hn = world.horn, pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip; const key = (x, y, z, r, d) => world.aimKey(x, y, z, r, d); const cut = (i, w, o = .1) => wA(i, w) - o;
+  const Hn = world.horn, pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip; const key = (x, y, z, r, d) => world.aimKey(x, y, z, r, d); const cut = (i, w, o = .1) => wA(i, w) - o;
   const FL = FLOOR; const inside = (t, m = day) => { m(t); Hn.elev(Math.PI / 2); key(12, FL, 1, 8, [-5, 9, 14]); }; k.inside = inside;
   const drop = k.drop = (g, x, y, r) => { g.save(); g.translate(x, y); g.beginPath(); g.moveTo(0, -r * 1.5); g.quadraticCurveTo(r, 0, 0, r); g.quadraticCurveTo(-r, 0, 0, -r * 1.5); g.fillStyle = '#8adcff'; g.fill(); g.lineWidth = r * .22; g.strokeStyle = INK; g.stroke(); g.restore(); };
 

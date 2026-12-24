@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Hy, T, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, confetti, vig, spot, qm, zz, mouth, eye2, el, limb, star8, at, path13: path, tayf, glow19: glow, sunl25, need25, trace25, ea25, scarf25, oper25, kelv25, aur25, wires25, pole25, mag25, coil25, craft25, corona25, swal25, rows25, sh, two, cuts, st3, tst, pop, RP, LP, sunb, iq, yq, clk25: clk, floor25: floor, wall25: wall, brd25 } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const HOT = ['#e8702a', '#7a2410'], SPACE = ['#0c2430', '#050e16'];
   const space = (g, t, sx = 1960, r = 330) => { fillBg(g, ...SPACE); starsN(g, t, 120, 31, 1000); if (r) { glow(g, sx - 60, 420, r * 2.2, '255,180,80', .6); sun25(g, sx, 420, r, t, { ink: 19, spots: 0 }); } };
   // the shield of the Earth: threads pushed flat on the side of the Sun (right), a long tail on the other side; w = how much it shakes

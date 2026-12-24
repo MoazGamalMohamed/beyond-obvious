@@ -3,7 +3,7 @@ import * as THREE from 'three'; import * as E from './engine.js'; import { lerp,
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, tilt, rng } = E;
 export function build(k) {
   const { st, study, street, river, door, Y, KD, T, P, TL, L, A, B, wA, wB, V3, wp, tayf, shoulder, shot3, shake, addv, zoom, rays, flash, add, P2, INK, poly, line, part, lin, rad, strokes, plate, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, pigeon2, stickers, inSt, inRv, inMk, inDr, cw, pr, more, hide, clear, G } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const cut = (i, w, o = .1) => wA(i, w) - o;
   const { letter, mask, suspect, parch, message } = LT; const sand = k.sand = t => clamp(t / A(79)) * .92 + .04;
   const onHead = k.onHead = (o = {}) => { const h = wp(Y, 'head', [0, .19, .01]); return [h.x + (o.x || 0), h.y + .02, h.z]; };
   const poof = k.poof = (g, x, y, v, s = 1, n = 9, c = '#fff3dc') => { if (v <= 0 || v >= 1) return; g.save(); g.globalAlpha *= 1 - seg(v, .7, 1); const C0 = [...Array(n)].map((_, i) => { const a = i / n * 6.283 + .35 * Math.sin(i * 2.7), d = (30 + 170 * out3(v)) * s; return [x + Math.cos(a) * d, y + Math.sin(a) * d * .8 - 60 * v * s, 78 * (1 - v * v) * s * (.7 + .3 * ((i * 7) % 3) / 2)]; }); if (v < .45) C0.push([x, y, 130 * (1 - v * 1.6) * s]); for (const [X, Y0, r] of C0) circ(g, X, Y0, r + 5 + 4 * s, INK, 0); for (const [X, Y0, r] of C0) circ(g, X, Y0, r, '#e6c9a4', 0); for (const [X, Y0, r] of C0) circ(g, X - r * .1, Y0 - r * .12, r * .86, c, 0); g.restore(); };

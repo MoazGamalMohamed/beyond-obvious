@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Hy, T, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, confetti, vig, spot, qm, zz, mouth, eye2, el, limb, star8, at, path13: path, tayf, glow19: glow, sunl25, need25, trace25, ea25, sh, two, cuts, st3, tst, pop, RP, LP, sunb, iq, yq, clk25: clk, floor25: floor, want25, scarfn25 } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const HOT = ['#e8702a', '#7a2410'], SPACE = ['#0c2430', '#050e16'];
   // his observatory outside: a round tower with an open dome on a green hill
   const obs = k.obs25 = (g, x, y, s, t, o = {}) => at(g, x, y, s, 0, g => { rr(g, -170, -230, 340, 240, 6, '#e8d2a4', 17); for (let i = 0; i < 5; i++) line(g, [[-170, -190 + i * 44], [170, -190 + i * 44]], 'rgba(140,90,50,.35)', 7); rr(g, -46, -130, 92, 140, 40, '#6a3a20', 14); path(g, g => { g.arc(0, -230, 190, PI, 0); g.closePath(); }, '#2f7f84', 18); path(g, g => { g.moveTo(-90, -232); g.quadraticCurveTo(-116, -360, -70, -410); g.lineTo(-14, -420); g.quadraticCurveTo(-40, -330, -20, -232); g.closePath(); }, '#0e2c30', 13); line(g, [[-40, -270], [-130, -420]], INK, 58); line(g, [[-40, -270], [-130, -420]], '#e8b03c', 34); circ(g, -130, -420, 24, '#fff2b0', 12); });

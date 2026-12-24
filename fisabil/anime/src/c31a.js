@@ -4,7 +4,7 @@ const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; con
 export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], NIGHT = ['#143844', '#071a22'], AMB = ['#f6be58', '#cc6a26'], CREAM = ['#fff2d0', '#ecc88c'], SLATE = ['#5c8c94', '#1c3c48'], PINE = ['#4a8a6c', '#173c36'], SKY = ['#5cb8bc', '#fff0c4'], BRICK = ['#b8562e', '#4a1e10'], SAND = ['#f0d498', '#c8904c'], MINT = ['#bfe0d0', '#7ab8a4'], DEEP = ['#1f5a62', '#0a2830'];
 export function build(k) {
   const { st, lab, Y, Sp, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inB, inH, inT, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, starsN, eye2, mouth, P2 } = k; const { candy31: candy, wave31: wave, wl31: wl, mol31: mol, ice31: ice, egg31: egg, man31: man, hat31: hat, oven31: oven, sq31: sq, kern31: kern, pop31: corn, tube31: tube, room31: room, kit31: kit, pock31: pock, plat31: plat, ket31: ket, net31: net, choc31: choc, num31: num } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
   const cuts = k.cuts = (i, ws, fns, o = {}) => { const T0 = [A(i) - .1, ...ws.map(w => cut(i, w)), (o.e ?? A(i + 1)) - .1]; fns.forEach((fn, j) => add(T0[j], T0[j + 1], (t, f, u) => { fn(t, f, u, T0[j + 1] - T0[j]); if (j) flash(t, T0[j], .08); }, { foot: 1 })); };
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);

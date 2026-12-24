@@ -3,7 +3,7 @@ import { autoHand } from './hand.js'; import * as E from './engine.js'; import {
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Hy, T, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, confetti, vig, spot, qm, zz, mouth, eye2, el, limb, star8, at, path13: path, tayf, glow19: glow, sunl25, need25, trace25, ea25, scarf25, kelv25, aur25, craft25, corona25, town25, frame25, pho25, pole25, wires25, sh, two, cuts, st3, tst, pop, RP, LP, sunb, iq, yq, clk25: clk, floor25: floor, wall25: wall } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const HOT = ['#e8702a', '#7a2410'], SPACE = ['#0c2430', '#050e16'];
   // ===== scene 12: if it came back today
   sh(110, (t, f, u, d) => { const q = ease(seg(u, .05, .45)); st.ov(g => { town25(g, t, { off: 0, y: 860 }); scarf25(g, [[2100, 60], [1640, 170], [1200, 130], [lerp(1100, 860, u / d), 220]], 110, t, { amp: 34 }); }); yq(f, t, { x: -.5, z: .3, ry: .25, lk: [.3, 1.7, 2.6], r: L3([-.26, 1.0, .14, so], [-.2, 1.2, .38, pi], q), rp: [-1, -.4, .1], l: L3([.26, 1.0, .12, so], [.28, 1.3, .4, op], q), lp: [1, -.4, .1], f: { surprised: .5, angry: .2 } }); st3(27, 1.34); });

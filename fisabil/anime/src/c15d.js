@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, back, seg, speed, cam, HAND, rng, text } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, TL, Y, Id, Rg, A, B, wA, tayf, shot3, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, circ, rr, fillBg, starsN, cloud, confetti, inL, inR, cw, poof, vig, spot, qm, lens2, zz, mouth, eye2, el, cake, star8, at, path13, armb, quill, map15, sheet15, disc15, dir15, cap15, fish15, sea15, ship15, trav, phone15, sat15, wave15, ok15, room15, ball15, flat15, book15, castle, cliff16, girl16, cross, sh, cuts, two, st3, tst, sp3, pop, RP, LP, sunb, tab, tile, pin, mapf, thief, bub, flame, cous } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const lamp = (g, x, y, r, a = .5, c = '255,214,120') => { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, x, y, 8, r, `rgba(${c},${a})`, `rgba(${c},0)`); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
   const paw = (g, x, y, r, sk, a = 0) => at(g, x, y, r / 60, a, g => { const F = [[-34, -46, -44, -96], [-10, -56, -14, -112], [16, -54, 18, -106], [38, -42, 48, -86]], T = [[44, 4, 84, -34]]; for (const p of [F.concat(T)]) { for (const [a, b, c, d] of p) line(g, [[a, b], [c, d]], INK, 44); circ(g, 0, 0, 60, sk, 12); for (const [a, b, c, d] of p) line(g, [[a * .8, b * .8], [c, d]], sk, 24); } });
   const num = (g, s, x, y, z, q, c = '#ffe14a', rot = 0) => { if (q > 0) text(g, s, x, y, z, { font: 'LalezarL', k: q, rot, fill: c, st: [[z * .2, INK]] }); };

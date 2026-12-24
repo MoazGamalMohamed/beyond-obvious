@@ -3,7 +3,7 @@ import * as THREE from 'three'; import * as E from './engine.js'; import { lerp,
 const { W, H, ease, out3, in3, back, seg, noise, text, halftone, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2; const NUM = 'LalezarL';
 export function build(k) {
   const { st, lab, Y, Sn, Hn, L, A, B, wA, tayf, pump, smel, shot3, rays, flash, add, P2, INK, poly, line, lin, rad, strokes, plate, act, L3, circ, rr, fillBg, starsN, cloud, stickers, inL, inR, cw, cut, poof, confetti, vig, spot, qm, lens2, mouth, eye2, el, man, MEN, cake, clk, star8, at, path13, offi, folk, hous, sheet, cup, bottle, comma, wagon, smel2, sh, cuts, two, st3, tst, pst, tp, pop, scl, RP, LP, sunb, tab, HO, row, paper, kid } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const P = k.PM;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch; const P = k.PM;
   const mapAt = (g, px, py, z, o, over, x = 960, y = 470) => sheet(g, x - (px - 800) * z, y - (py - 500) * z, z, 0, o, { over: over ? g => over(g) : null });
   // a spoon with a heap
   const spoon = (g, x, y, s, rot, c = '#fffdf4') => at(g, x, y, s, rot, g => { rr(g, 60, -14, 300, 28, 14, '#c8d4d4', 13); path13(g, g => { g.moveTo(-90, 6); g.quadraticCurveTo(-80, -86, 0, -90); g.quadraticCurveTo(70, -84, 84, 4); g.closePath(); }, c, 12); el(g, 0, 8, 100, 46, '#dce6e6', 14); for (let i = 0; i < 9; i++) rr(g, -58 + (i * 37) % 110, -60 + (i * 23) % 50, 13, 13, 3, 'rgba(120,150,150,.45)'); });

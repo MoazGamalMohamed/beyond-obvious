@@ -4,7 +4,7 @@ const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; con
 export function build(k) {
   const { st, lab, Y, In, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13: path, tayf, glow19: glow, earth21, fast23, slow23, nuc23, slice23, sei23, strip23, let23, card23, inge23, bike23, street23, gard23, fridge19 } = k;
   const { sh, cuts, two, st3, tst, sp3, pop, RP, LP, sunb, shakeV, iq, yq, floor23: floor, room23: room, shad23: shad, under23: under, box23: box, isea23: isea, cave23: cave, clock23: clock, oat23: oat } = k;
-  const pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const num = (g, s, x, y, z, c = '#ffd25a') => text(g, s, x, y, z, { font: 'LalezarL', fill: c, st: [[z * .1, INK]] });
   // a man at a table with a glass ball of the Earth, ...
   // ===== scene 13: more precise machines

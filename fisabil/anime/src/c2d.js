@@ -3,7 +3,7 @@ import * as THREE from 'three'; import * as E from './engine.js'; import { lerp,
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, tilt, rng } = E;
 export function build(k) {
   const { st, world, Y, AR, R, T, P, A, B, wA, wB, V3, wp, tayf, shoulder, shot3, shake, addv, rays, flash, add, P2, INK, poly, line, part, lin, rad, strokes, plate, orb, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, hiss, staticFill, phantom, oldLight, pigeon2, horn2, icon, stickers, night, dusk, day, dawn, cab, env, pr, cw, onHead, wave, galaxy, earth, FLOOR, OX, more, studio, lens, fog } = k;
-  const Hn = world.horn, pt = HAND.point, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip; const key = (x, y, z, r, d) => world.aimKey(x, y, z, r, d); const cut = (i, w, o = .1) => wA(i, w) - o;
+  const Hn = world.horn, pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip; const key = (x, y, z, r, d) => world.aimKey(x, y, z, r, d); const cut = (i, w, o = .1) => wA(i, w) - o;
   const file = (g, x, y, s, rot, o = {}) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); poly(g, [[-420, -330], [-160, -330], [-120, -280], [420, -280], [420, 300], [-420, 300]], '#e8b45a', INK, 14); rr(g, -420, -250, 840, 550, 16, '#ffd27a', 14); o.in && o.in(g); g.restore(); };
   const stripesT = (g, t) => { fillBg(g, '#c8762a', '#8a4420'); const Rn = rng(4); for (let i = 0; i < 16; i++) line(g, [[0, Rn() * H], [W, Rn() * H]], 'rgba(90,40,16,.25)', 4 + 8 * Rn()); };
 

@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Or, Am, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, rad, eye2, mouth } = k; const { ndl34: ndl, cur34: cur, bat34: bat, mag34: mag, comp34: comp, wire34: wire, rings34: rings, fil34: fil, coil34: coil, spoon34: spoon, page34: page, desk34: desk, tab34: table, tun34: tun, paw34: paw, dial34: dial, along34: along } = k;
-  const { sh, cuts, two, st3, tst, pop, RP, LP, sunb, yq, or, am, T0 } = k; const pt = HAND.point, op = HAND.open, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const { sh, cuts, two, st3, tst, pop, RP, LP, sunb, yq, or, am, T0 } = k; const pt = HAND.open, op = HAND.open, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   // a wire that comes towards us, with its drop in the middle
   const wend = k.wend34 = (g, x, y, r, t, on = 1) => { if (on > 0) glow(g, x, y, r * 4, '255,196,90', .5 * on); circ(g, x, y, r, '#cc7a40', 14); circ(g, x, y, r * .62, on > 0 ? '#fff2b0' : '#a85a2c', 8, '#8a4a1c'); if (on > 0) circ(g, x, y, r * (.2 + .1 * Math.sin(t * 14)), '#f0901c'); };
   // n compasses on a ring; q 0 = all look north, 1 = each looks at its sister (against the clock); hi = which one is lit
