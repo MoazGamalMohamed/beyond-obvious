@@ -1,0 +1,2 @@
+import * as THREE from 'three'; import * as K from './cast.js'; import * as K2 from './tayf.js'; import * as E from './engine.js'; import * as Q from './cast2.js'; import * as HN from './horn.js'; import * as K3 from './cast3.js'; import * as BG from './bag.js'; import * as LT from './let.js';
+window.go = async (code) => { const f = new Function('THREE', 'K', 'K2', 'E', 'Q', 'HN', 'K3', 'BG', 'LT', 'return (async()=>{' + code + '})()'); return await f(THREE, K, K2, E, Q, HN, K3, BG, LT); }; window.ready = true;

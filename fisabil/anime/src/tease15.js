@@ -1,0 +1,4 @@
+// case 15: vertical teaser
+import { makeKit, finish } from './kit15.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import { tools12 } from './tools12.js'; import { tools13 } from './tools13.js'; import { tools14 } from './tools14.js'; import { tools15 } from './tools15.js'; import * as A from './c15a.js'; import * as B from './c15b.js'; import * as C from './c15c.js'; import * as D from './c15d.js';
+import { tease } from './teasek.js';
+tease({ ep: 15, kit: makeKit, props: k => { tools(k); tools6(k); tools7(k); tools8(k); tools12(k); tools13(k); tools14(k); tools15(k); }, finish, parts: [A, B, C, D], last: 12, next: 13, title: 'من سرق العالم؟', size: 160, who: { N: '#d8ecec', B: '#ffd89a', R: '#f8c8a0', I: '#c8f0d8' }, bg: ['#2a8a88', '#123f4c', '#08202a'] });
