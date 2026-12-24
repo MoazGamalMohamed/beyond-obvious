@@ -75,7 +75,7 @@ def s_dig(S, T):
         BR.set(lt - .72)
         DU(lt - .72)
         q = .03 * seg(lt, .7, .75) * math.sin(lt * 70)
-        cam((lerp(-5.4, -4.0, ease(u)), lerp(-4.4, -3.2, u), lerp(.7, 1.3, u) + q), (lerp(.5, .35, u), lerp(-1.2, .2, u), lerp(2.0, 1.8, u) + q), 20, roll=lerp(.10, -.04, u))
+        cam((lerp(-4.6, -3.2, ease(u)), lerp(-6.6, -4.6, u), lerp(.7, 1.3, u) + q), (lerp(-.2, .0, u), lerp(-.6, 1.0, u), lerp(2.0, 1.8, u) + q), 21, roll=lerp(.10, -.04, u))
         return {}
     return anim
 

@@ -37,6 +37,7 @@ HORN = lambda: mat("d_hor", (.52, .27, .095), .5, coat=.4, bump=.3, bscale=30)
 MUD = lambda: mat("d_mud", (.17, .125, .070), .9, bump=.8, bscale=5, col2=(.105, .080, .046), cscale=1.4)
 
 A.SKY.update({
+    "burnt": ((.075, .060, .028), [(0, (.16, .10, .035)), (.29, (.50, .25, .055)), (.34, (.92, .52, .13)), (.44, (.60, .42, .13)), (.60, (.16, .32, .18)), (1, (.02, .13, .11))], (-9, 1, 6.5), 2.9, (1, .70, .32)),
     "honey": ((.105, .095, .050), [(0, (.20, .18, .06)), (.28, (.92, .60, .20)), (.36, (.86, .66, .28)), (.52, (.42, .52, .28)), (.75, (.10, .38, .28)), (1, (.02, .22, .20))], (-8, -5, 7), 3.1, (1, .80, .44)),
     "eve": ((.060, .050, .028), [(0, (.06, .05, .02)), (.28, (.52, .18, .030)), (.36, (.74, .32, .06)), (.52, (.22, .22, .10)), (.75, (.03, .12, .09)), (1, (.006, .05, .05))], (-9, 3, 4), 1.5, (1, .56, .22)),
     "ash": ((.095, .095, .062), [(0, (.16, .15, .09)), (.29, (.66, .58, .34)), (.42, (.46, .50, .32)), (.7, (.18, .33, .25)), (1, (.05, .19, .17))], (-7, -4, 9), 2.2, (1, .86, .58)),
@@ -336,6 +337,54 @@ class Ferns:
             C_.rotation_euler = (a, b, 0)
 
 
+HAZE = ((.200, .250, .130), (.360, .360, .190), (.520, .450, .250))
+
+
+def far(seed=1, conif=90, haze=HAZE):
+    """What stands behind the clearing; three kinds, by seed: umbrella pines + round hills; table mountains with a fall; tall firs + ridge. All fade into the warm air."""
+    q = random.Random(seed * 31 + 7)
+    kd = seed % 3
+    n, m = 130, 16
+    for l in range(3):
+        y0, a, H0 = 26 + 11 * l, .34 + .1 * l, (2.6, 4.6, 7.0)[l]
+        v = []
+        for i in range(n):
+            x = (-44 - 14 * l) + (88 + 28 * l) * i / (n - 1)
+            r = .5 + .9 * K.fbm(x * .055 + 9 * l, seed * 1.7, l, 4)
+            if kd == 1 and l:
+                r = .35 + 1.0 * seg(math.sin(x * .13 + seed + l * 2) + .5 * math.sin(x * .29 + l), .1, .32) + .08 * K.fbm(x * .5, 1, l, 3)
+            top = H0 * max(.12, r)
+            for j in range(m):
+                f = j / (m - 1)
+                v.append((x + .5 * K.fbm(x * .4, f * 3, l, 3), y0 + (2.2 if kd == 1 and l else 6) * f + .7 * K.fbm(x * .35, f * 4, l + 5, 3), top * f ** (.55 if kd != 1 else .85) - .3))
+        K.mesh("far", v, [(i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1) for i in range(n - 1) for j in range(m - 1)],
+               mat("far%d" % l, haze[l], 1., bump=.6, bscale=.8, col2=tuple(c * .72 for c in haze[l]), cscale=.18), None)
+    if kd == 2:
+        A.Wood(int(conif * .5), seed=seed, box=(-34, 34, 17, 32), kind="green", h=(5.0, 11.), slim=.62)
+    bark = mat("d_bk", (.13, .060, .030), .95, bump=1., bscale=9, col2=(.070, .034, .018), cscale=5)
+    cr = [mat("um%d" % i, c, .85, bump=1.8, bscale=5, col2=tuple(.45 * x for x in c), cscale=4) for i, c in enumerate(((.075, .165, .035), (.13, .21, .040), (.045, .135, .055)))]
+    ME = []
+    for i in range(3):
+        o = K.prim("uv_sphere", "um", cr[i], None, segments=36, ring_count=20)
+        for vv in o.data.vertices:
+            c = vv.co
+            k = 1 + .30 * K.fbm(c.x * 2.6 + i, c.y * 2.6, c.z * 2.6, 4)
+            vv.co = (c.x * k, c.y * k, max(-.35, c.z) * k)
+        ME.append(o.data)
+        bpy.data.objects.remove(o)
+    for i in range((26, 16, 7)[kd]):
+        x, y = q.uniform(-24, 24), q.uniform(13, 26)
+        h_, l = q.uniform(4.5, 8.5), q.uniform(-.9, .9)
+        K.tube("um", [(x, y, -.2), (x + .25 * l, y, h_ * .5), (x + l, y, h_)], .16, bark, None, taper=(1.6, .9, .6))
+        for j in range(q.randint(4, 7)):
+            a, d, u = q.uniform(0, 6.28), q.uniform(.0, 1.7), q.uniform(-.9, .35)
+            c = (x + l + d * math.cos(a), y + d * math.sin(a), h_ + u)
+            K.tube("um", [(x + l * .8, y, h_ * .82), c], .06, bark, None, taper=(1, .4))
+            o = bpy.data.objects.new("um", ME[(i + j) % 3])
+            K.link(o, None)
+            o.location, o.scale, o.rotation_euler = c, (q.uniform(.8, 1.4), q.uniform(.8, 1.3), q.uniform(.26, .42)), (0, 0, a)
+
+
 def land(look="honey", k=1., seed=3, ferns=60, trees=9, clear=1.4, y=(0.2, 15), conif=90, path=None, water=False, amp=.10, near=True):
     """The Cretaceous of Alberta: moss and ferns, tree ferns, tall conifers behind. path(y) -> x of a free way. Returns (h, Ferns)."""
     air(look, k)
@@ -344,11 +393,12 @@ def land(look="honey", k=1., seed=3, ferns=60, trees=9, clear=1.4, y=(0.2, 15), 
     q = random.Random(seed)
     P = []
     p_ = path or (lambda v: 0.)
+    ferns = int(ferns * 1.7)
     while len(P) < ferns:
-        a, b = q.uniform(-9, 9), q.uniform(*y)
+        a, b = q.uniform(-9, 9), y[0] + (y[1] - y[0]) * q.random() ** 1.25
         if abs(a - p_(b)) < clear + .04 * b:
             continue
-        P.append((a, b, h(a, b) - .02, q.uniform(.45, .95), "f"))
+        P.append((a, b, h(a, b) - .02, q.uniform(.30, .95), "f"))
     n = 0
     while n < trees:
         a, b = q.uniform(-11, 11), q.uniform(3.5, y[1] + 3)
@@ -360,7 +410,7 @@ def land(look="honey", k=1., seed=3, ferns=60, trees=9, clear=1.4, y=(0.2, 15), 
         P += [(-1.9, -1.0, h(-1.9, -1.), .55, "f"), (2.0, -.9, h(2., -.9), .6, "f")]
     F_ = Ferns(P, seed)
     if conif:
-        A.Wood(conif, seed=seed, box=(-34, 34, 17, 46), kind="green", h=(5.5, 9.5), slim=.8)
+        far(seed, conif)
     return h, F_
 
 

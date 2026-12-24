@@ -284,7 +284,7 @@ def s_fire(S, T):
 
     def anim(t, lt, u):
         s = math.sin(lt * 2.5)
-        bu(T, t, lt, b, -2.55, 1.05, -1.95 - .6, look=(.3, lerp(-.2, -.5, u)), wide=.6, brow=.6, tilt=.08, nod=.10, arms=(.9, 1.35), blink=lt - 1.)
+        bu(T, t, lt, b, -2.75, 1.0, 1.05, look=(.3, lerp(-.2, -.5, u)), wide=.6, brow=.6, tilt=.08, nod=.10, arms=(.9, 1.35), blink=lt - 1.)
         c = Vector((-2.02, 1.62 + .01 * s, .30))
         SP.location, SP.rotation_euler = c + Vector((-.30, -.44, .10)), (1.42, 0, -.62)
         CB.location, CB.rotation_euler = c + Vector((.02, .0, .16)), (0, PI / 2 - .2, .5)

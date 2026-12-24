@@ -45,20 +45,20 @@ SEAS = [((.10, .24, .05), (.70, .80, .50)), ((.55, .22, .02), (.85, .62, .30)), 
 
 def lab(k=1.):
     """The workshop: warm wood and bottle green, one great round-topped window with a tree behind it, shelves with jars, the block on its bed. Returns (tree leaves, view, sun)."""
-    A.sky((.20, .24, .19), .45 * k, (.10, .09, .06))
+    K.world((.20, .24, .19), .45 * k)
     A.air("honey", .30 * k)
     fl = mat("lb_f", (.22, .115, .045), .4, coat=.5, bump=.3, bscale=8, col2=(.15, .075, .028), cscale=3)
     wl = mat("lb_w", (.085, .16, .10), .8, bump=.2, bscale=20)
-    K.prim("cube", "lb", fl, None, loc=(0, 0, -.05), scale=(6, 6, .05), size=2)
-    for x in np.arange(-5.6, 6, .55):
+    K.prim("cube", "lb", fl, None, loc=(0, 0, -.05), scale=(10, 6, .05), size=2)
+    for x in np.arange(-9.9, 10, .55):
         K.prim("cube", "lb", mat("lb_g", (.06, .030, .012), .8), None, loc=(x, 0, .001), scale=(.008, 6, .004), size=2)
     WX, WZ, WR = .9, 1.9, 1.15                                                   # window: centre, sill .9, arc top
-    n, m = 120, 60
+    n, m = 216, 60
     v = []
     f = []
     for i in range(n):
         for j in range(m):
-            v.append((-5 + 10 * i / (n - 1), 3.4, 4.2 * j / (m - 1)))
+            v.append((-9 + 18 * i / (n - 1), 3.4, 4.2 * j / (m - 1)))
     inside = lambda x, z: abs(x - WX) < WR and .95 < z < WZ or math.hypot(x - WX, z - WZ) < WR and z >= WZ
     for i in range(n - 1):
         for j in range(m - 1):
@@ -242,7 +242,7 @@ def s_grain(S, T):
     sd = mat("jr_s", (.26, .16, .075), 1., bump=1., bscale=80)
     for i, f in enumerate((.08, .92, .90, .94)):
         x = -.32 + .28 * i
-        V.lathe("jr", [(0, 0), (.10, 0), (.115, .03), (.115, .22), (.08, .27), (.08, .31), (.09, .32)], gl, None, loc=(x, -.75, .845), n=60)
+        V.lathe("jr", [(0, 0), (.10, 0), (.115, .03), (.115, .22), (.08, .27), (.08, .31), (.09, .32)], gl, None, n=60).location = (x, -.75, .845)
         K.prim("cylinder", "jr", sd, None, loc=(x, -.75, .85 + .115 * f), radius=.108, depth=.22 * f + .005, vertices=50)
     n = 14
     D_ = W.Dots(n, (.26, .16, .075), 0., "gr")
@@ -265,12 +265,12 @@ def s_grain(S, T):
 
 def s_digger(S, T):
     """And I clean my room with a digger! His room: a bed, a lamp; a toy-yellow digger with Burghi at the levers pushes a mountain of socks, gears and tins through the wall."""
-    A.sky((.20, .22, .16), .45, (.10, .08, .05))
+    K.world((.20, .22, .16), .45)
     A.air("honey", .35)
-    K.prim("cube", "rm", mat("lb_f", (.22, .115, .045), .4, coat=.5, bump=.3, bscale=8, col2=(.15, .075, .028), cscale=3), None, loc=(0, 0, -.05), scale=(5, 4, .05), size=2)
-    K.prim("cube", "rm", mat("rm_w", (.52, .33, .10), .85), None, loc=(0, 2.2, 1.6), scale=(5, .05, 1.7), size=2)
-    for i in range(14):
-        K.prim("cube", "rm", mat("rm_s", (.44, .24, .055), .85), None, loc=(-4.6 + .7 * i, 2.13, 1.6), scale=(.12, .01, 1.7), size=2)
+    K.prim("cube", "rm", mat("lb_f", (.22, .115, .045), .4, coat=.5, bump=.3, bscale=8, col2=(.15, .075, .028), cscale=3), None, loc=(0, 0, -.05), scale=(10, 4, .05), size=2)
+    K.prim("cube", "rm", mat("rm_w", (.52, .33, .10), .85), None, loc=(0, 2.2, 1.6), scale=(10, .05, 1.7), size=2)
+    for i in range(28):
+        K.prim("cube", "rm", mat("rm_s", (.44, .24, .055), .85), None, loc=(-9.5 + .7 * i, 2.13, 1.6), scale=(.12, .01, 1.7), size=2)
     K.prim("cube", "rm", Y.WALN(), None, loc=(1.9, 1.5, .28), scale=(.95, .5, .10), size=2, bevel=.03)
     K.prim("cube", "rm", mat("rm_b", (.06, .22, .13), .9), None, loc=(1.9, 1.5, .44), scale=(.92, .48, .10), size=2, bevel=.08)
     K.prim("cube", "rm", Y.CREAM(), None, loc=(2.55, 1.5, .60), scale=(.22, .36, .08), size=2, bevel=.07)
@@ -403,7 +403,7 @@ def s_done(S, T):
         bu(T, t, lt, b, 0, .1, .10 * k, look=(lerp(0, .5 * s, k), -.1), wide=lerp(0, .7, k), brow=lerp(0, .8, k), tilt=lerp(.18, .02 * s, k), nod=lerp(.25, .0, k), arms=(.7, .7), blink=.09 if k < .3 else 9)
         bpy.context.view_layer.update()
         h = bpy.data.objects["b_head"].matrix_world
-        SPD.location = h @ Vector((.02, -.325, -.01))
+        SPD.location = h @ Vector((.02, -.330, .17))
         LF.location = (0, .05, lerp(1.50, 1.56, k))
         LF.rotation_euler = (.1, .1 * s, .5)
         cam((lerp(.7, -.35, ease(u)), lerp(-1.6, -1.25, u), lerp(1.35, 1.25, u)), (.03, .1, lerp(1.10, 1.14, u)), 27, roll=lerp(-.07, .05, u))
@@ -592,7 +592,7 @@ def s_toe(S, T):
     F = K.empty("ft", (-.15, .10, .0))
     F.scale = (1.7,) * 3
     sk = mat("ft_s", (.30, .19, .10), .75, bump=1., bscale=26, col2=(.20, .12, .06), cscale=10)
-    K.prim("uv_sphere", "ft", sk, F, loc=(0, .10, .26), scale=(.24, .24, .30), segments=60, ring_count=40)
+    K.prim("uv_sphere", "ft", sk, F, loc=(0, .10, .42), scale=(.215, .215, .52), segments=60, ring_count=40)
     for i in range(5):
         a = -1.1 + .55 * i
         c = Vector((.27 * math.sin(a), .06 - .27 * math.cos(a), .075))
