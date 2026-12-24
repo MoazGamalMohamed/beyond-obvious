@@ -250,7 +250,32 @@ def heroes(zx=.36, bx=-.44, zy=-.10, by=.05, zr=0., br=0.):
     return z, b
 
 
+def palm(z, L=(0., None), R=(0., None), chest=0.):
+    """Call after hands(): turn a palm round its own fingers, (how much, angle): K.arms alone only knows palms that look down.
+    chest 0..1: the left hand lies on the heart, fingers up and across."""
+    P = z.pose.bones
+    for sd, k, (u, a) in (("L", 1, L), ("R", -1, R)):
+        b = P["IK-MSTR-Wrist." + sd]
+        M0, Ti = K.WREST[sd]
+        if u > 0:
+            M = b.matrix.copy()
+            A = M @ (Ti @ M0).inverted()                   # where the T-pose hand has gone
+            b.matrix = A @ Matrix.Rotation(a * u, 4, "X") @ Ti @ M0
+            bpy.context.view_layer.update()
+        if chest > 0 and sd == "L":
+            f = Vector((-.76, -.06, .65)).normalized()     # fingers; the back of the hand looks at the guest
+            n = Vector((-.05, -1, .12))
+            n = (n - f * n.dot(f)).normalized()
+            m = n.cross(f)
+            Q = Matrix(((f.x, m.x, n.x), (f.y, m.y, n.y), (f.z, m.z, n.z)))
+            A = b.matrix @ (Ti @ M0).inverted()
+            q = A.to_quaternion().slerp(Q.to_quaternion(), chest)
+            b.matrix = Matrix.Translation(A.to_translation().lerp(Vector(ONHEART), chest)) @ q.to_matrix().to_4x4() @ Ti @ M0
+            bpy.context.view_layer.update()
+
+
 REST = HANG
+ONHEART = (.17, -.235, 1.20)
 WAVE = ((.46, -.30, 1.66, -1.35, .15), REST[1])
 HEART = ((.09, -.25, 1.28, .10, 1.45), REST[1])
 OPEN = ((.52, -.34, 1.16, .05, .75), (-.52, -.34, 1.16, .05, .75))
@@ -315,9 +340,9 @@ def s_ask(S, T):
         swim(J, t)
         C.knock(c, t, [])
         k = ease(seg(t, like - .25, like + .1))
-        e = ease(seg(lt, .05, .35))
+        e = ease(seg(lt, .0, .46))
         no = math.sin(lt * 13) * math.exp(-3.2 * lt) * .16
-        C.act(t, 0, look=(lerp(-.9, -.1, k), .45 - .2 * k), wide=.45 * (1 - k) + .15, brow=lerp(-.6, .15, k), yaw=lerp(-.42, -.06, k), nod=-.05, arms=(.2, .2), blink=lt - 1.1)
+        C.act(t, 0, look=(lerp(-.9, -.1, k), .45 - .2 * k), wide=.45 * (1 - k) + .15, brow=lerp(-.6, -.25, k), yaw=lerp(-.42, -.06, k), nod=-.05, arms=(.2, .2), blink=lt - 1.1)
         hands(z, REST, CALM, e * (1 - .3 * k))
         yw = lerp(.42, .0, ease(seg(lt, .35, .75))) + no
         K.face(z, brows=.35 + .35 * k, lids=.05, jaw=T.amp(t, "Z"), yaw=yw, pitch=.05 * (1 - e), tilt=.05 * k, blink=lt - .55)
@@ -341,15 +366,16 @@ def s_hello(S, T):
         hop = math.sin(PI * seg(lt, b0 - .28, b0 + .10)) * .16 + math.sin(PI * seg(lt, top - .05, top + .32)) * .10
         b.location = (lerp(-.58, -.34, j), lerp(-.10, .52, j), .02 + hop)
         p = ease(seg(lt, top - .12, top + .12))
-        C.act(t, T.amp(t, "B"), look=(.1 * (1 - j), .25), wide=.25 + .25 * j, brow=lerp(.2, 1, j), yaw=lerp(-.25, -.02, j) - .34 * p, tilt=.10 * math.sin(lt * 4) * j * (1 - p) - .20 * p, nod=-.06 * j - .08 * p,
+        C.act(t, T.amp(t, "B"), look=(.1 * (1 - j), .25), wide=.5, brow=lerp(-.25, .45, j), yaw=lerp(-.25, -.02, j) - .34 * p, tilt=.10 * math.sin(lt * 4) * j * (1 - p) - .20 * p, nod=-.06 * j - .08 * p,
               arms=(lerp(.15, .7, j) + 1.7 * p, lerp(.15, .7, j) + 1.7 * p), blink=lt - .6)
-        a = ease(seg(lt, .0, .30))
+        a = ease(seg(lt, -.12, .55))                     # an arm needs half a second to come up
         q = ease(seg(lt, me - .15, me + .20))
         r = ease(seg(lt, b0 - .05, b0 + .35))
         wv = tuple(tuple(x + (.055 * math.sin(lt * 11) if i == 0 and k == 0 else 0) - (.16 * math.sin(lt * 11) if i == 3 and k == 0 else 0) for i, x in enumerate(h)) for k, h in enumerate(WAVE))
         base = tuple(K.mixp(m, n, a) for m, n in zip(REST, wv))
         base = tuple(K.mixp(m, n, q) for m, n in zip(base, HEART))
         hands(z, base, REST, r)
+        palm(z, chest=q * (1 - r))
         K.face(z, brows=.65 + .35 * r, lids=.08, jaw=T.amp(t, "Z"), yaw=lerp(.0, .34, r), pitch=.02 + .10 * r, tilt=.06 * math.sin(lt * 2), blink=lt - 1.25)
         smile(z, 1, .8 - .5 * r)
         cam((.10 - .16 * u, 1.86 - .10 * ease(u), 1.50 - .06 * u), (-.05, 0, 1.36), 26)
@@ -376,8 +402,9 @@ def s_through(S, T):
         g = seg(lt, go, out + .35)
         g = g * g * (3 - 2 * g)
         a = ease(seg(lt, .05, .55))
-        C.act(t, 0, look=(lerp(.0, -.7, g), .3), wide=.35, brow=.1, yaw=lerp(-.05, -.9, ease(seg(lt, go - .1, go + .4))), arms=(1.7 * a, 1.7 * a + .3 * math.sin(lt * 9) * a), blink=lt - 1.2)
+        C.act(t, 0, look=(lerp(.0, -.7, g), .3), wide=.5, brow=-.25, yaw=lerp(-.05, -.9, ease(seg(lt, go - .1, go + .4))), arms=(1.7 * a, 1.7 * a + .3 * math.sin(lt * 9) * a), blink=lt - 1.2)
         hands(z, REST, OPEN, a)
+        palm(z, (a, -1.25), (a, -1.25))
         K.face(z, brows=.8, lids=.10, jaw=T.amp(t, "Z"), yaw=lerp(.04, .55, ease(seg(lt, go, go + .5))), pitch=-.03, blink=lt - .9)
         smile(z, 1, .9)
         d = seg(lt, out - .35, end)
@@ -525,10 +552,11 @@ def s_seat(S, T):
         a = ease(seg(lt, ask - .20, ask + .25))           # "come on, subscribe!": both look up at the guest
         k *= 1 - a
         rub = math.sin(lt * 15) * k
-        C.act(t, 0, look=(lerp(-.1, -.5, k), lerp(.25, -.55, k)), wide=.3 + .3 * a, brow=.1 + .3 * a, yaw=lerp(-.05, -.22, k), nod=.24 * k, arms=(.15 + (.95 + .16 * rub) * k + 1.5 * a, .15 + 1.5 * a), blink=lt - .8)
+        C.act(t, 0, look=(lerp(-.1, -.5, k), lerp(.25, -.55, k)), wide=.3 + .3 * a, brow=-.2 - .1 * a, yaw=lerp(-.05, -.22, k), nod=.24 * k, arms=(.15 + (.95 + .16 * rub) * k + 1.5 * a, .15 + 1.5 * a), blink=lt - .8)
         st.rotation_euler = (0, 0, .10 * rub)
         k = ease(seg(lt, here - .30, here + .10))
         hands(z, tuple(K.mixp(m, n, k) for m, n in zip(REST, SEAT)), OPEN, a)
+        palm(z, (k, -1.25), (a, -1.25))
         K.face(z, brows=.6 + .3 * a, lids=.06, jaw=T.amp(t, "Z"), yaw=lerp(.0, .16, k * (1 - a)), pitch=.02 + .05 * k * (1 - a), tilt=-.05 * k + .08 * a, blink=lt - .45)
         smile(z, 1, .8)
         cam((.10 - .10 * u, 2.24 - .10 * ease(u), 1.74 - .05 * u), (.0, .12, 1.12), 24)
@@ -550,7 +578,7 @@ def s_who(S, T):
         k = ease(seg(t, t0 + .02, t0 + .24))
         g = ease(seg(t, T.w(14, 1) - .15, T.w(14, 1) + .10)) * (1 - ease(seg(t, T.w(14, 3) - .30, T.w(14, 3))))   # "the guest is here": he points at us
         q = ease(seg(t, T.w(14) - .10, T.w(14) + .15)) * (1 - g)
-        C.act(t, T.amp(t, "B"), look=(lerp(.0, -.45, q), lerp(.2, .75, k * (1 - g) * (1 - .6 * q))), wide=.2 + .8 * k, brow=lerp(.6, -1, k), yaw=-.30 * q, nod=-.10 * k * (1 - g), arms=(.15, .15 + 1.15 * g), shake=.9 * k, blink=t - T.w(14, 3) + .45)
+        C.act(t, T.amp(t, "B"), look=(lerp(.0, -.45, q), lerp(.2, .75, k * (1 - g) * (1 - .6 * q))), wide=.4 + .6 * k, brow=lerp(-.2, -1, k), yaw=-.30 * q, nod=-.10 * k * (1 - g), arms=(.15, .15 + 1.15 * g), shake=.9 * k, blink=t - T.w(14, 3) + .45)
         hands(z, REST, UP, .75 * k * (1 - .5 * ease(seg(t, t0 + 1.4, t0 + 2.2))), .6 * k)
         K.face(z, brows=lerp(.6, 1, k), lids=lerp(.05, .85, k), jaw=.10 + .16 * k * (1 - ease(seg(t, t0 + .9, t0 + 1.5))), yaw=lerp(0, -.10, q), pitch=-.10 * k, lean=-.03 * k, blink=t - T.w(14, 1) - .1)
         smile(z, 1 - 1.25 * k, .6 - .6 * k)

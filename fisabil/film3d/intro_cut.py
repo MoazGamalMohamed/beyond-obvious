@@ -333,7 +333,7 @@ def endcard(im, t, t0):
     if g > 0:
         o = sh if g >= 1 else Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 0)), sh, g)
         im.alpha_composite(o)
-    X = 610
+    X = 590
     put(im, memo("mk", lambda: mark(250)), X, 218, pop(seg(lt, .20, .55)))
     ws = memo("endn", lambda: [word(s, 190, CREAM, 11, 10) for s in NAME])
     x = X + (sum(o.width for o in ws) - 40) / 2
