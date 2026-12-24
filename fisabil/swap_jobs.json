@@ -1,15 +1,25 @@
 {
- "shards": 1,
+ "shards": 2,
  "jobs": [
   {
-   "code": "FS-P042",
-   "base": "gpu_takes_d16/FS-P042",
-   "line": 4,
+   "code": "FS-A26",
+   "base": "gpu_takes_d16/FS-A26",
+   "line": 2,
    "words": "*",
-   "k": 24,
+   "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P042 L4 الجزمة not_like_moaz 1.0 (moaz jazmi), retry k24"
+   "why": "A26 install HELD unlike_moaz (وتلاتين)"
+  },
+  {
+   "code": "FS-A26",
+   "base": "gpu_takes_d16/FS-A26",
+   "line": 5,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "A26 install HELD unlike_moaz (هحتفل)"
   }
  ]
 }
