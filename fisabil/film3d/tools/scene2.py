@@ -6,7 +6,7 @@ D=sys.argv[1];pl=json.load(open(sys.argv[2]));L=json.load(open(D+'/lines.json'))
 P=Wav2Vec2Processor.from_pretrained(ear.REPO2);M=Wav2Vec2ForCTC.from_pretrained(ear.REPO2).eval();V=P.tokenizer.get_vocab();blank=V.get('[PAD]',V.get('<pad>'))
 import re
 bare=lambda w:re.sub('[\u064b-\u0652\u0670،.!؟…:]','',w)
-ROB="[0]asplit=3[a][b][c];[b]adelay=6.5,volume=.34[b1];[c]vibrato=f=6:d=.12,adelay=11,volume=.22[c1];[a][b1][c1]amix=3:normalize=0,equalizer=f=1500:t=q:w=1.2:g=2,alimiter=limit=.84"
+ROB="[0]asplit=3[a][b][c];[b]adelay=6.5,volume=.34[b1];[c]adelay=60,vibrato=f=6:d=.12,atrim=start=0.06,asetpts=PTS-STARTPTS,adelay=11,volume=.22[c1];[a][b1][c1]amix=3:normalize=0,equalizer=f=1500:t=q:w=1.2:g=2,alimiter=limit=.84"
 t=0;tl=[];kn=[];au=[]
 for st in pl['seq']:
     if st[0]=='gap': t+=st[1]

@@ -158,15 +158,15 @@ def s_heater(S, T):
 def s_closed(S, T):
     """Case closed; once again. Ziad, dry, stamps his own palm... no: he turns the sign over; steam curls round it."""
     P.kitchen(.85, win=None)
-    z = P.ziad((-.20, 1.70, 0), .05)
+    z = P.ziad((-.02, 1.70, 0), .02)
     G_ = K.empty("sgn", (0, 0, 0))
     U.sign("s29_closed.png", .62, .26, G_, (0, 0, 0))
 
     def anim(t, lt, u):
         r = PI * (1 - ease(seg(u, .10, .34)))
         G_.location, G_.rotation_euler = (.0, 1.20, 1.02), (.0, 0, r)
-        zi(T, t, z, (.30, -.44, 1.04, -.2, .6), (-.30 + .20, -.46, 1.02, -.2, .6), 1, yaw=-.05, tilt=.05, brows=-.15, blink=lt - .7)
-        cam((lerp(-.35, .15, u), lerp(-.60, -.45, u), 1.40), (-.05, 1.5, 1.24), 22, roll=lerp(-.03, .03, u))
+        zi(T, t, z, (.36, -.44, 1.02, -.2, .6), (-.34, -.44, 1.02, -.2, .6), 1, yaw=.0, tilt=.05, brows=-.15, blink=lt - .7)
+        cam((lerp(-.35, .15, u), lerp(-.60, -.45, u), 1.40), (.0, 1.5, 1.24), 22, roll=lerp(-.03, .03, u))
         return {}
     return anim
 
@@ -205,7 +205,7 @@ def s_you(S, T):
         k = ease(seg(u, .20, .50))
         p.location = (.0, lerp(1.15, .72, k), .678)
         sp.location, sp.rotation_euler, sp.scale = (.30, lerp(1.10, .68, k), .69), (0, 0, .15), (1.4,) * 3
-        U.ES(m, .8 + .5 * math.sin(5 * t))
+        U.ES(m, .4 + .2 * math.sin(5 * t))
         l.location.y = lerp(1.0, .55, k)
         zi(T, t, z, (.20, lerp(-.60, -.70, k), .92, -.2, .6), (-.34, lerp(-.46, -.40, k), lerp(.95, 1.10, k), -.3, .9), 1, yaw=0, pitch=.02, brows=.7, blink=lt - 1.2)
         cam((lerp(.35, .0, ease(u)), lerp(-.75, -.55, u), lerp(1.55, 1.42, u)), (.0, 1.4, 1.14), 22, roll=lerp(.04, .0, u))

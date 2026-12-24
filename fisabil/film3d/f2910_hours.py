@@ -347,7 +347,7 @@ def s_hundreds(S, T):
     N1, N2 = CO.noise(.55 * a, .55 * b_, 2), CO.noise(.55 * a + 7, .55 * b_, 9)
     top = K.mesh("lnd", np.zeros((n * h, 3)), U.grid(n, h), K.pbr("o_gnd", (.42, .20, .075), .9, bump=.9, bscale=5, col2=(.52, .33, .13), cscale=.8), None)
     fr = [K.mesh("frt", np.zeros((n * 2, 3)), U.grid(n, 2), K.pbr("o_ly%d" % j, c, .9, bump=.8, bscale=7), None) for j, c in enumerate(((.42, .20, .075), (.25, .21, .12), (.36, .17, .06), (.14, .17, .12), (.30, .22, .11)))]
-    o = U.Ore((0, 2.55, .35), 1.15, .30, 8, 110, 1.2)
+    o = U.Ore((0, 2.55, .35), 1.15, .30, 8, 60, 1.2)
     sn = K.light("SUN", (0, 0, 9), 3, (1, .80, .52), .05, (0, 1, 0))
     x = a[0]
 
