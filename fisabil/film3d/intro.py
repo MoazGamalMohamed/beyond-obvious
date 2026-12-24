@@ -3,10 +3,10 @@
 Lines: 0 B who is at the door, 1 Z our guest, 2 B does he bite, 3 Z he loves asking, like us, 4 Z welcome, 5 B I am Burghi, the prettiest, 6 Z you are now on the path of knowledge,
 7 Z down to the bottom of the sea, 8 B there, dinner is you, [glimpses of the films], 9 Z riddles of the scientists, 15 Z with Proton and Electron we laugh and understand,
 16 B and we escape from danger, 17 Z and we tell what really happened, 10 B what if, 18 Z from the lab, the newest research, 19 B I challenge you, who is the liar,
-20 Z we build the highest towers, 11 Z every day we open the doors, 12 B and I close them, fast, 13 Z your place is here, come on, subscribe,
+20 Z we build the highest towers, 21 Z and at the frontier of science, 22 B we smash the impossible, 11 Z every day we open the doors, 12 B and I close them, fast, 13 Z your place is here, come on, subscribe,
 14 B the guest is here, so who is at the door?
 Knocks: k[0] the guest, k[1] somebody else, k[2] the last one (cut to the end card: it was Proton and Electron).
-The survey of the shows (s_films .. s_build) is cut from finished films and shorts (intro_cut.py); everything else is drawn here.
+The survey of the shows (s_films .. s_frontier) is cut from finished films and shorts (intro_cut.py); everything else is drawn here.
 """
 import math
 import os
@@ -39,6 +39,7 @@ def shots(T):
             dict(t0=w(8) - .16, f=live(s_snap)), dict(t0=T.we(8) + .22, f=live(s_films)), dict(t0=w(9) - .18, f=live(s_cases)), dict(t0=w(15) - .16, f=live(s_pair)),
             dict(t0=w(16) - .16, f=live(s_danger)), dict(t0=w(17) - .16, f=live(s_true)), dict(t0=w(10) - .16, f=live(s_shorts)),
             dict(t0=w(18) - .16, f=live(s_lab)), dict(t0=w(19) - .16, f=live(s_riddle)), dict(t0=w(20) - .16, f=live(s_build)),
+            dict(t0=w(21) - .16, f=live(s_frontier)),
             dict(t0=w(11) - .18, f=live(s_doors)), dict(t0=w(12) - .30, f=live(s_slam)), dict(t0=w(13) - .25, f=live(s_seat)),
             dict(t0=k[1][0] - .30, f=live(s_who)), dict(t0=k[2][0], f=live(s_end))]
 
@@ -451,9 +452,9 @@ def s_cases(S, T):
     return lambda t, lt, u: cam((0, 9, 1), (0, 0, 1))
 
 
-s_films = s_pair = s_danger = s_true = s_shorts = s_lab = s_riddle = s_build = s_cases
+s_films = s_pair = s_danger = s_true = s_shorts = s_lab = s_riddle = s_build = s_frontier = s_cases
 
-ROW = [(-4.6, "red", "d1"), (-2.3, "yellow", "d2"), (0., "teal", "d3"), (2.3, "blue", "d4"), (4.6, "orange", "d5")]
+ROW = [(-4.6, "red", "d1"), (-2.3, "yellow", "d6"), (0., "teal", "d3"), (2.3, "blue", "d4"), (4.6, "orange", "d5")]
 
 
 def corridor(row):
@@ -649,8 +650,9 @@ def opens(T):
 
 
 def music_moves(T):
-    """One track: heard through the door until it opens, stops dead at the second knocks, comes back with the last one."""
-    return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.we(8) + .22), ("lift", T.we(8) + .22, T.w(9) - .1), ("lift", T.w(11), T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
+    """One track: heard through the door until it opens, holds its breath before the wall bursts, stops dead at the second knocks, comes back with the last one."""
+    return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.we(8) + .22), ("lift", T.we(8) + .22, T.w(9) - .1), ("cut", T.w(22) - .10, T.w(22, 1) + .44), ("lift", T.w(22, 1) + .44, T.w(11) - .2),
+            ("lift", T.we(11) - .3, T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
             ("lift", T.k[2][0], T.dur)]
 
 
@@ -675,6 +677,8 @@ def sfx(T):
     out += [("pop", w(18) + .02, -1), ("stamp", w(18, 2) + .08, 1), ("pop", w(18, 2) + .32, -3), ("whoosh", w(19, 2) - .20, -5), ("pop", w(19, 2) + .18, -7), ("sting", T.we(19) - .12, -8)]
     b1 = w(20) - .16
     out += [("thud", b1 + .10, -3), ("thud", b1 + .32, -2), ("riser", w(20, 1) - .62, -16), ("thud", w(20, 1) + .16, -5), ("clang", w(20, 1) + .16, -13)]
+    q, hit = w(22) - .16, w(22, 1) - .02                  # the camera chases the electron; the wall cracks, bursts, he jumps out
+    out += [("whoosh", w(21) + .10, -4), ("tick", w(21) + .14, 3), ("tick", w(21) + .60, 3), ("boing", w(21, 2) + .02, -9), ("rumble", q + .02, -17), ("stamp", hit, 2), ("clang", hit + .10, -10), ("boom", hit + .46, 3), ("thud", hit + .80, -5), ("thud", hit + 1.02, -7), ("ding", hit + .95, -8)]
     d = w(11) - .18
     out += [("clang", d + .04 + .34 * i, -9) for i in range(5)] + [("air", d + .10 + .34 * i, -11) for i in range(5)]
     hit, fear = w(12, 1) - .05, w(12, 2) - .30

@@ -450,7 +450,25 @@ def build(T_, clips, t, t0, t1):
     return im
 
 
-FLAT = dict(films=films, cases=cases, pair=pair, danger=danger, true=true, shorts=wall, lab=lab, riddle=riddle, build=build)
+FRONTIER = "كان مستحيلًا"                                    # the weekly line's name is still a proposal: change it here (and in the description), nowhere else
+
+
+def frontier(T_, clips, t, t0, t1):
+    """The frontier of science: a camera robot chases the electron, then the wall "impossible" cracks on Burghi's word and he jumps through."""
+    lt = t - t0
+    b, hit = T_.w(22) - .16 - t0, T_.w(22, 1) - .02 - t0
+    if lt < b:
+        a = .58 * b
+        im = cover(pic(clips, "f1", lt + .25), W, H, 1.02 + .05 * lt) if lt < a else smear(cover(pic(clips, "f2", lt - a), W, H, 1.02 + .06 * (lt - a)), 1 - seg(lt, a, a + .11))
+    else:
+        im = smear(cover(pic(clips, "f3", max(2, min(62, 19 + (lt - hit) * FPS)) / FPS + .001), W, H), 1 - seg(lt, b, b + .11))
+    im = im.convert("RGBA")
+    im.alpha_composite(memo("low", low))
+    put(im, memo("t_fro", lambda: plate(FRONTIER, (30, 36, 40), (255, 200, 72), (222, 158, 44), 0, 112, .16)), W - 380, 118, pop(seg(lt, .10, .36)))
+    return im
+
+
+FLAT = dict(films=films, cases=cases, pair=pair, danger=danger, true=true, shorts=wall, lab=lab, riddle=riddle, build=build, frontier=frontier)
 
 
 # ---------- the name, the button, the end card ----------

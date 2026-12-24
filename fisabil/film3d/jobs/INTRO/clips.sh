@@ -12,3 +12,8 @@ J="crop=1466:825:227:190,scale=1920:1080:flags=lanczos"
   c l1 $S/FS-L002.mp4 26.0 3.4 "crop=1080:1920:0:0"; c l2 $S/FS-L002.mp4 11.6 3.0 "crop=1080:1920:0:0"; c l3 $S/FS-L002.mp4 5.4 3.0 "crop=1080:1920:0:0" ) &
 ( c q1 $S/FS-Q001.mp4 29.0 2.4 "null"; c q2 $S/FS-Q003.mp4 5.3 2.6 "null"; c q3 $S/FS-Q003.mp4 17.4 2.4 "null"; c b1 $S/FS-H003.mp4 54.0 2.6 "null"; c b2 $S/FS-H001.mp4 41.6 2.6 "null"; c b3 $S/FS-H001.mp4 63.55 2.6 "null"
   P="scale=540:-2:flags=lanczos"; c p1 $S/FS-B14.mp4 4.2 2.6 "$P"; c p2 $S/FS-A13.mp4 13.0 2.6 "$P"; c p3 $S/FS-B07.mp4 10.4 2.6 "$P"; c p4 $S/FS-A08.mp4 10.2 2.6 "$P" ) & wait
+
+# the frontier line (its demo has 30 pictures a second: every picture is kept, so it plays a little slower and smooth)
+D=/mnt/project-files/samples/fs_frontier/runaway_electron_demo.mp4
+f(){ mkdir -p /tmp/cut/$1; ffmpeg -v error -y -ss $2 -t $3 -i $D -vf "$4" -fps_mode passthrough -q:v 2 -start_number 0 /tmp/cut/$1/%03d.jpg; }
+f f1 5.05 1.3 "crop=1600:900:90:0,scale=1920:1080:flags=lanczos"; f f2 66.75 1.5 "crop=1600:900:150:0,scale=1920:1080:flags=lanczos"; f f3 51.2 2.3 null
