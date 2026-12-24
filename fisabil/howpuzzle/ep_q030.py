@@ -250,7 +250,7 @@ def shots(T):
 
     def at(S, u, lt, t):
         K.cam_orbit((0.3, 0, 4.6), 21.0 - 2.0 * u, -14 + 8 * u, 8, 28)
-    add(T.w(14, 7), bt, at, "teaser", SKY)
+    add(T.w(14, 6), bt, at, "teaser", SKY)
     return L
 
 
@@ -279,8 +279,8 @@ def overlays(T):
     add(type="card", t0=T.l0(13), t1=T.l1(13) + 0.1, text="7 ثم 1 ثم 1", x=0.5, y=0.13, size=110, bg=Y_)
     add(type="emoji", t0=T.w(13, 6), t1=T.l1(13) + 0.1, code="2705", x=0.5, y=0.23, size=120)
     add(type="card", t0=T.w(13, 6), t1=T.l1(13) + 0.1, text="9", anchor="bar", dy=-70, size=130, bg=G_)
-    add(type="card", t0=T.l0(14), t1=T.w(14, 7), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
-    add(type="card", t0=T.w(14, 7), t1=T.l1(14) + 0.6, text="برج بيزا المائل", anchor="pisa", dy=-40, size=100,
+    add(type="card", t0=T.l0(14), t1=T.w(14, 6), text="تابعنا", x=0.5, y=0.14, size=110, bg=Y_)
+    add(type="card", t0=T.w(14, 6), t1=T.l1(14) + 0.6, text="برج بيزا المائل", anchor="pisa", dy=-40, size=100,
         bg=W_)
     return O
 
@@ -290,7 +290,7 @@ def sfx(T):
             ("buzz", T.w(4, 4), -8), ("whoosh", T.w(5, 2), -8), ("whoosh", T.w(6, 3), -8), ("ding", T.w(7, 5)),
             ("pop", T.w(8, 2)), ("whoosh", T.w(9, 3), -8), ("ding", T.w(10, 2)), ("pop", T.w(11, 3)),
             ("whoosh", T.w(12, 0), -8), ("ding", T.l1(12) - 0.2), ("ding", T.w(13, 6)), ("ding", T.l0(14)),
-            ("tick", T.w(14, 7) + 0.6)]
+            ("tick", T.w(14, 6) + 0.6)]
 
 
 def music_cues(T):
