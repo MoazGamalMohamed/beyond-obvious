@@ -1,4 +1,4 @@
-"""leak.py: does the voice say anything that is NOT in the line? (moaz found nonsense after a line in case 5: the recorder went on talking.)
+"""leak.py: does the voice say anything that is NOT in the line? (the recorder sometimes goes on talking after the line.)
 Both listeners write down every sound they hear; it is laid over the written line, and runs of extra sounds before, inside and after it are reported.
    LINES=full.json python leak.py OUT.json file.wav:LINE ...      a run of 3+ extra sounds heard by both = leak
 """

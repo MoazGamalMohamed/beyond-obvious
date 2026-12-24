@@ -95,13 +95,13 @@ whoosh(Z['o']-.05,1.1,500,2000,.2,(0,.8),.35)
 Z=T['hall'];pad(Z['a'],Z['e']-Z['a']+.2,[65.4,130.8],.12,.5,.5);d=Z['g1']-Z['g0']
 for i in range(17): n=2*i+1;t=Z['g0']+d*i/18.5;f=65.41*(n if n<17 else n/2);bell(t+.05,f*2,.085/(1+i*.05),.9,inv(-.4,.6,i/16),.8);whoosh(t,.35,250+i*60,600+i*120,.07,(0,.3),.5)
 U=T['culprit'];q=ar(.1);put(U['sp'],(np.sin(2*np.pi*240*q)+bp(nz(.1),500,2600))*env(q,.001,.016),.3,-.3,.4);whoosh(U['a'],U['sp']-U['a'],350,900,.13)
-for i in range(26): bell(U['m']+R.random()**1.4*1.0,R.uniform(1200,2600),.03,.12,R.uniform(-.6,.6),.5)
-whoosh(U['m']-.06,.5,700,2200,.24,(0,0),.25)
+for i in range(26): bell(U['m']+.28+R.random()**1.2*1.0,R.uniform(1200,2600),.03,.12,R.uniform(-.6,.6),.5)
+whoosh(U['m']-.06,.8,700,2200,.17,(0,0),.55)
 # a sea of laser light: it tears him away, turns, throws him back
 Z=T['surf'];sea_(Z['a'],Z['e'],.34,500,2.8);d=Z['e']-Z['a'];q=ar(d);put(Z['a'],(np.sin(2*np.pi*73.4*q)+.5*np.sin(2*np.pi*146.8*q))*(.6+.4*np.sin(2*np.pi*q*.55-1))*np.minimum(1,q/.3)*np.minimum(1,(d-q)/.3),.13,.1,.25);whoosh(Z['r']-.5,1.0,250,1200,.36,(-.6,.3),.55);pop(Z['r'],300,.4,-.1);whoosh(Z['r']+.1,Z['e']-Z['r'],900,450,.28,(0,.7),.2)
 X=T['sea'];whoosh(X['a'],max(.4,X['b']-X['a']),600,300,.2,(0,-.6),.3)
 d=X['hit']-X['b'];q=ar(d);put(X['b'],sweep(d,220,740,1.3,.2)*np.minimum(1,q/.3)*(.3+.7*q/d)*(1+.10*np.sin(2*np.pi*7*q)),.06,np.linspace(-.8,0,len(q)),.3);whoosh(X['b'],d,400,1500,.36,(-.9,0),.97)
-boom(X['hit'],.7,54,.5);whoosh(X['hit'],1.4,1800,350,.28,(0,0),.05,.5)
+boom(X['hit'],.5,54,.5);whoosh(X['hit']+.12,1.6,1800,350,.24,(0,0),.25,.5)
 for i,f in enumerate([523.3,659.3,784,1046.5,1318.5,1568]): bell(X['hit']+.05+i*.07,f,.06,.7,inv(-.7,.7,i/5),.7)
 # 7 stack: nineteen overtones of one low C, one after the other, exactly like the waves on screen
 Y=T['stack'];t0,t1=Y['a'],Y['m']-.25;end=Y['o']-.1
@@ -152,7 +152,7 @@ V,_=sf.read('/tmp/w/f2/voice.wav',dtype='float32');V=np.pad(V,(0,max(0,N-len(V))
 k=np.zeros(N,np.float32)
 for l in J['lines']: k[max(0,int((l['t0']-.1)*S)):int((l['t1']+.12)*S)]=1
 k=uniform_filter1d(k,int(.22*S));vo=np.stack([V,V],1)*1.05;vr=np.stack([fftconvolve(V,ir[:,c])[:N] for c in(0,1)],1)*.012
-mix=vo+vr+mu*(10**(-(3.5+8.7*k)/20))[:,None]+fx*(10**(-(1.0+5.0*k)/20))[:,None];sf.write('/tmp/w/f2/mix_raw.wav',mix*.7,S,subtype='FLOAT')
+mix=vo+vr+mu*(10**(-(3.5+8.7*k)/20))[:,None]+fx*(10**(-(1.0+6.5*k)/20))[:,None];sf.write('/tmp/w/f2/mix_raw.wav',mix*.7,S,subtype='FLOAT')
 f='loudnorm=I=-14.5:TP=-1.5:LRA=11';r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i','/tmp/w/f2/mix_raw.wav','-af',f+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr;q=json.loads(r[r.rindex('{'):r.rindex('}')+1])
 g=-14.5-float(q['input_i']);subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/w/f2/mix_raw.wav','-af',f'volume={g}dB,alimiter=limit=0.82:level=false:attack=4:release=80','-ar','48000','/tmp/w/f2/final.wav'],check=True)
 r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i','/tmp/w/f2/final.wav','-af','ebur128=peak=true:framelog=verbose','-f','null','-'],capture_output=True,text=True).stderr;print(r[-420:])

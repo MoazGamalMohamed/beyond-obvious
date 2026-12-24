@@ -1,0 +1,2 @@
+# asm.sh: frames + sound -> film (soft limit on the bit rate, right colour tags)
+cd /tmp/w; ffmpeg -v error -stats -y -framerate 30 -i fr2/%05d.jpg -i f2/final.wav -vf "scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset fast -crf 19 -maxrate 14M -bufsize 28M -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -g 60 -c:a aac -b:a 256k -shortest -movflags +faststart out/full.mp4 2> asm.log; echo ok >> asm.log
