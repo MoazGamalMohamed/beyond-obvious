@@ -431,7 +431,7 @@ def s_scales(S, T):
         over = np.maximum(0, .02 - zz)
         zz = np.maximum(.02, zz)
         yy = yy - .9 * over
-        x0 = -.62
+        x0 = -.10
         A.put(BI, np.concatenate([np.stack([0 * d + x0 - .13, yy, zz], -1), np.stack([0 * d + x0 + .13, yy, zz], -1)]))
         for i, o in enumerate(LN):
             q = .06 + .085 * i
@@ -439,9 +439,9 @@ def s_scales(S, T):
                 o.location = (x0, 2.835 - .02 * math.sin(6 * q), 1.36 - q)
             else:
                 o.location = (0, 0, -9)
-        z.location = (-.66, 3.20, 0)
+        z.location = (-.14, 3.20, 0)
         zi(T, t, z, (.18, -.33, 1.36, .1, .5), (-.12, -.33, 1.36, -.1, .5), 1, yaw=.10, pitch=.10, brows=1., blink=lt - .8)
-        bu(T, t, lt, b, 1.10, 3.2, -.35, look=(-.2, .6), wide=1.5, brow=1.1, tilt=.06, arms=(1.2, 2.3), blink=lt - 1.2)
+        bu(T, t, lt, b, .62, 3.35, .25, look=(.4, .5), wide=1.5, brow=1.1, tilt=.06, arms=(1.2, 2.3), blink=lt - 1.2)
         ts.put(t, .3 + .5 * k)
         dolly(u, (.45, -1.65, 1.45), (-.05, -1.25, 1.45), (.15, 4.8, 1.30), (.0, 4.8, 1.25), 25, (.05, -.04))
         return {}

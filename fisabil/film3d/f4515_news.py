@@ -538,21 +538,25 @@ def s_moon(S, T):
         cyl(O.BRASS(), LN, (.62 * math.cos(a), .62 * math.sin(a), .02), .09, .02)
     DU = Puffs(40, (.42, .41, .34), .5)
     BE = []
-    bm = K.pbr("i_tdg", (.62, .40, .17), .5, bump=.8, bscale=12, sss=.2)
-    for i in range(34):
+    bm = K.pbr("i_tdg", (.36, .17, .055), .6, bump=.8, bscale=12, sss=.15)
+    mz = K.pbr("i_tdm", (.66, .44, .20), .6)
+    for i in range(26):
         E = K.empty("trd", (0, 0, -9))
+        for j in range(3):                                                                    # a round loaf of a bear, eight short legs
+            ball(bm, E, (0, .12 * j - .08, .155), (.150 - .010 * j, .12, .135))
         for j in range(4):
-            ball(bm, E, (0, .11 * j - .16, .13), (.135 - .012 * abs(j - 1), .095, .12))
             for q in (-1, 1):
-                ball(bm, E, (q * .11, .11 * j - .16, .045), (.045, .04, .05))
-        ball(bm, E, (0, -.27, .15), (.085, .07, .08))
-        cyl(LEATHER(), E, (0, -.335, .14), .032, .03, (PI / 2, 0, 0))
+                ball(mz, E, (q * .13, .10 * j - .14, .045), (.050, .045, .055))
+        ball(bm, E, (0, -.23, .24), (.125, .105, .115))
+        ball(mz, E, (0, -.325, .205), (.060, .035, .045))
+        ball(INK(), E, (0, -.358, .222), (.020, .012, .014))
         for q in (-1, 1):
-            ball(INK(), E, (q * .045, -.32, .185), .014)
+            ball(INK(), E, (q * .050, -.325, .270), .017)
+            ball(bm, E, (q * .095, -.21, .335), (.042, .025, .042))
         if i % 2:
-            K.prim("cone", "cap", (S0.TOM(), MUST())[i // 2 % 2], E, loc=(0, -.25, .27), rot=(.3, .2, 0), radius1=.075, radius2=.008, depth=.16, vertices=16)
-            ball(CREAM(), E, (.02, -.23, .35), .024)
-        BE.append((E, r.uniform(0, 2 * PI), r.uniform(.5, 1.7), r.uniform(1.2, 3.), i))
+            K.prim("cone", "cap", (S0.TOM(), MUST())[i // 2 % 2], E, loc=(0, -.21, .40), rot=(.2, .25, 0), radius1=.085, radius2=.010, depth=.18, vertices=20)
+            ball(CREAM(), E, (.025, -.20, .50), .028)
+        BE.append((E, r.uniform(PI, 2 * PI) if i % 4 else r.uniform(0, PI), r.uniform(.9, 2.6), r.uniform(1.1, 2.4), i))
     sl = K.light("SUN", (3, 0, 5), 2.2, (1, .92, .74))
     sl.rotation_euler = (.75, .55, 0)
     keylight(1.0, (0, 3.2, 1.0))
@@ -573,18 +577,18 @@ def s_moon(S, T):
             LN.location, LN.rotation_euler = c + Vector((0, 0, -.12)), (.10, .38, .5)
         DU.put(t, tuple(c + Vector((0, 0, .15))), (.5 * math.sin(3 * t), -.5, .45), .42 * (d > 0) * math.exp(-.7 * max(0, d)) + .001)
         for E, a, v, w, i in BE:
-            e = d - .10 - .035 * i
+            e = d - .10 - .075 * i
             if e <= 0:
                 E.location = (0, 0, -9)
                 continue
-            g = 1.62 * 1.6                                                                    # the pull of the Moon, a little quicker for the film
+            g = 1.62 * 2                                                                      # the pull of the Moon, a little quicker for the film
             te = 2 * w / g
             q = min(e, te)
             vx = v * .62
             px, py = c.x + vx * q * math.cos(a), c.y - .25 - vx * q * abs(math.sin(a)) * 1.35
             E.location = (px, py, max(gz(px, py) + .06, c.z + .3 + w * q - g / 2 * q * q))
             if e < te:
-                E.rotation_euler = (4 * q + i, 3 * q, a)
+                E.rotation_euler = (.5 * math.sin(3 * q + i), 2 * PI * q / te * (1 if i % 2 else -1) * (i % 3 > 0), 1.2 * math.sin(i) * .6)
             else:
                 E.rotation_euler = (0, .12 * math.sin(5 * t + i), 1.2 * math.sin(i) * .6)
         H = BE[0][0]
