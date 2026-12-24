@@ -6,4 +6,4 @@ X={int(k):{int(a):b for a,b in v.items()} for k,v in json.load(open('/home/user/
 for n,s in enumerate(sc,1):
     ids=[i for i,x in enumerate(I) if x[1]==s];q=[["gap",X.get(n,{}).get(-1,.8)]]
     for j,i in enumerate(ids): q+=[["l",i,b[str(i)]],["gap",X.get(n,{}).get(j,.51 if j<len(ids)-1 else 1.6) + (.9 if n==15 and j==len(ids)-1 else 0)]]
-    json.dump({"seq":q},open(f'/tmp/film/k{n:02d}/plan.json','w'))
+    json.dump({"seq":q},open(f'/tmp/film/m{n:02d}/plan.json','w'))

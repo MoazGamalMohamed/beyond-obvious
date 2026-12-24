@@ -52,13 +52,13 @@ def _gold(i):
     return mat("e_wd%d" % (i % 3), ((.66, .42, .050), (.50, .34, .040), (.78, .54, .09))[i % 3], .6, coat=.4, sss=.1)
 
 
-def _curtain(y=5.0, n=58, w=3.6, top=3.6, bot=-.4, seed=2):
+def _curtain(y=5.0, n=98, w=6.1, top=4.4, bot=-1.9, seed=2):
     g = np.random.default_rng(seed)
     S_ = []
     for i in range(n):
         x = -w + 2 * w * i / (n - 1)
         o = K.tube("drp", [(0, 0, 0)] * 10, .040, _gold(i), None, [1] * 9 + [.4])
-        LV = [(ball(_gold(i + j), None, (0, 0, 0), (.055, .055, .06) if j % 4 == 0 else (.13, .014, .050)), (j + g.uniform(.1, .9)) / 8, g.uniform(-.08, .08)) for j in range(8)]
+        LV = [(ball(_gold(i + j), None, (0, 0, 0), (.055, .055, .06) if j % 4 == 0 else (.13, .014, .050)), (j + g.uniform(.1, .9)) / 12, g.uniform(-.08, .08)) for j in range(12)]
         S_.append((o, LV, x, g.uniform(0, 6), g.uniform(-.12, .12)))
 
     def f(t, amp=1.):
@@ -223,7 +223,7 @@ def s_empty(S, T):
                 cyl(S0.WALN(1), E, (a, 0, .05), .012, .10)
             cyl(O.BRASS(), E, (-.21, .10, .20), .006, .30)
             K.mesh("flg", [(-.21, .10, .35), (-.21, .10, .27), (-.10, .10, .31)], [(0, 1, 2)], TOM() if (i * 3 + j) % 2 else U.SAFF(), E, smooth=False)
-    LV = [Eel(r=.030, hat=False, n=40, name="ge%d" % i) for i in range(3)]
+    LV = [Eel(r=.062, hat=False, n=40, name="ge%d" % i) for i in range(3)]
     for e in LV:
         for nd in e.m.node_tree.nodes:
             if nd.type == "VALTORGB":
@@ -242,13 +242,13 @@ def s_empty(S, T):
     def anim(t, lt, u):
         oc.set(t, .10)
         for i, e in enumerate(LV):
-            x = -.55 + .42 * i
+            x = -.62 + .46 * i
             k = ease(seg(u, .05 + .10 * i, .25 + .10 * i))
             y = lerp(4.6, 4.02, k)
-            h = lerp(-.3, .42 + .03 * i, k) + .015 * math.sin(3 * t + i)
+            h = lerp(-.3, .66 + .06 * i, k) + .015 * math.sin(3 * t + i)
             e.put(S0.even([(x, y - .10, h), (x + .02, y, h - .12), (x + .05 * math.sin(3 * t + i), y + .10, h - .30), (x, y + .35, h - .48), (x + .1, y + .6, h - .55)], 40), t, look=(.4 * math.sin(1.5 * t + i), -.1), wide=1., yaw=.2 * math.sin(1.2 * t + i), blink=(lt - .4 * i) % 2.2, brow=.9)
-        bu(T, t, lt, b, .98, 2.35, -.40, z=0, look=(-.4, -.3 + .5 * seg(u, .55, .65)), wide=.7, brow=1.2, tilt=.07, arms=(1.25, .8), blink=lt - .8)
-        LI.location, LI.rotation_euler = (.55, 1.92, 1.12), (-.35, 0, -.35)
+        bu(T, t, lt, b, 1.30, 2.35, -.40, z=0, look=(-.4, -.3 + .5 * seg(u, .55, .65)), wide=.7, brow=1.2, tilt=.07, arms=(1.25, .8), blink=lt - .8)
+        LI.location, LI.rotation_euler = (.87, 1.92, 1.02), (-.35, 0, -.35)
         z.location = (-1.65, 2.85, 0)
         zi(T, t, z, (.22, -.34, 1.0, .1, .1), (-.22, -.34, 1.0, -.1, .1), 1, yaw=.45, pitch=.10, brows=.3, tilt=.05, blink=lt - .7)
         dolly(u, (-.55, -.95, 1.65), (.35, -.80, 1.45), (.0, 3.3, .72), (.0, 3.3, .75), 23, (-.04, .04))
@@ -314,7 +314,7 @@ def s_gate(S, T):
         f = (q[:, 0] + .9 * t) % 1
         on = op > .05
         X_ = np.stack([-1.1 + 2.2 * q[:, 1] + (q[:, 1] - .5) * 1.4 * f, 4.7 - 3.6 * f, .05 + .9 * op * (q[:, 2] * np.sin(PI * f)) * (1 - f)], 1)
-        FO.set(X_ if on else X_ - 50, (.012 + .030 * q[:, 3]) * op + 1e-5)
+        FO.set(X_ if on else X_ - 50, (.007 + .016 * q[:, 3]) * op + 1e-5)
         for i, e in enumerate(LE):
             d = g[i]
             x0, y0, z0 = -1.0 + 2.0 * (i / 10), 2.6 + 1.2 * d[1], .38 + .20 * d[2]
@@ -377,7 +377,7 @@ def s_bucket(S, T):
         z.location = (x, y, .06 * abs(math.sin(10 * t)) * (r_ < 1))
         sw = math.sin(10 * t) * (0 < r_ < 1)
         zi(T, t, z, (.30, -.20 - .22 * sw, 1.10, .1, .2), (-.30, -.20 + .22 * sw, 1.10, -.1, .2), 1, yaw=.45, lean=.14 * (r_ < 1), brows=.7, blink=lt - .8)
-        dolly(u, (-.55, -.95, 1.05), (.35, -.70, 1.45), (.15, 3.2, 1.10), (.10, 3.2, 1.12), 22, (-.05, .05))
+        dolly(u, (-.55, -.55, 1.15), (.30, .10, 1.50), (.25, 3.2, 1.08), (.22, 3.2, 1.14), 23, (-.05, .05))
         return {}
     return anim
 
@@ -415,10 +415,10 @@ def s_mark(S, T):
             o.location = (0, 2.6, zt - .012)
             o.scale = (.04 + .30 * f, .04 + .30 * f, .12 * (1 - f) + .01)
         k2 = ease(seg(u, .10, .34))
-        bu(T, t, lt, b, lerp(1.35, .80, k2), 3.15, -.45, z=.04, look=(-.4, -.8), wide=1.1, brow=1.1, nod=.30, tilt=.10, arms=(1.2, 1.2), blink=lt - 1.0)
-        b.rotation_euler.x = .32 * k2
-        z.location = (lerp(-1.4, -.78, k2), 3.15, 0)
-        zi(T, t, z, (.34, -.46, .98, .2, .1), (-.28, -.42, .98, -.2, .1), 1, yaw=.35, pitch=.42, lean=.26 * k2, brows=.9, blink=lt - .8)
+        bu(T, t, lt, b, lerp(1.35, .80, k2), 3.15, -.45, z=-.42, look=(-.4, -.6), wide=1.1, brow=1.1, nod=-.10, tilt=.10, arms=(1.2, 1.2), blink=lt - 1.0)
+        b.rotation_euler.x = -.08 * k2
+        z.location = (lerp(-1.4, -.80, k2), 3.25, -.42)
+        zi(T, t, z, (.34, -.46, 1.30, .2, .1), (-.28, -.42, 1.24, -.2, .1), 1, yaw=.35, pitch=.05, lean=.06 * k2, brows=.9, blink=lt - .8)
         dolly(u, (.18, .95, 2.35), (-.10, 1.10, 2.10), (.0, 2.72, .92), (.0, 2.74, .92), 27, (.05, -.05))
         return {}
     return anim
@@ -505,7 +505,8 @@ def s_thief(S, T):
         E = K.empty("owg", (s * .30, .02, .44), BD)
         for i in range(13):
             f = i / 12
-            hb(mat("e_of%d" % (i % 3), ((.50, .24, .060), (.62, .42, .12), (.20, .12, .050))[i % 3], .9, bump=.6, bscale=30), E, (s * (.10 + .50 * f), -.05 - .10 * math.sin(PI * f), -.10 - .03 * f), (.040, .012, .20 + .10 * math.sin(PI * (.2 + .7 * f))), (.25, s * -.25 * (1 - f) - s * .30 * f, 0), .03)
+            ball(mat("e_of%d" % (i % 3), ((.50, .24, .060), (.62, .42, .12), (.20, .12, .050))[i % 3], .9, bump=.6, bscale=30), E, (s * (.06 + .56 * f), -.05 - .12 * math.sin(PI * f) - .012 * (i % 2), -.12 - .05 * f),
+                 (.075, .020, .24 + .12 * math.sin(PI * (.2 + .7 * f))), (.25, -s * (.10 + .45 * f), 0))
         K.tube("owa", [(0, 0, 0), (s * .28, -.06, .06), (s * .60, -.10, .0)], .060, fm, E, [1.2, 1, .7])
         WG.append((E, s))
     TL = K.tube("otl", [(0, 0, 0)] * 7, .12, fm, None, [1.4, 1.2, 1, .8, .6, .5, .4])
@@ -556,7 +557,7 @@ def s_thief(S, T):
         SHL.location, SHL.rotation_euler = e0 + Vector((.015, -.03, .20 * ck + .13 * ck)), (.2, .15 * math.sin(3 * t), 0)
         SHL.scale = (max(.001, ck) * 1.0,) * 3
         bu(T, t, lt, b, -1.45, 2.60, .68, z=.0, look=(.6, -.1 - .3 * up), wide=.7 + .5 * up, brow=lerp(-.4, 1.2, up), tilt=.06, arms=(1.0, 1.45), blink=lt - 1.6)
-        LN.location, LN.rotation_euler = (-.92, 2.22, 1.32), (0, .10 * math.sin(2.4 * t), 0)
+        LN.location, LN.rotation_euler = (-.88, 2.20, .98), (0, .10 * math.sin(2.4 * t), 0)
         LN.scale = (.25 + .75 * on,) * 3
         z.location = (1.72, 3.0, 0)
         zi(T, t, z, (.26, -.34, 1.02, .1, .1), (-.14, -.46, 1.38, .0, .5), ease(seg(u, .46, .60)), yaw=-.45, brows=.5, tilt=.06, blink=lt - .8)

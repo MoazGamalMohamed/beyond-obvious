@@ -62,16 +62,16 @@ def _gold(i):
 class Drape:
     """A closed curtain of golden weed: strands side by side from top to bottom. set(t, open 0..1, x of the slit)."""
 
-    def __init__(self, y=5.0, n=58, w=3.6, top=3.6, bot=-.4, seed=2, r=.040):
+    def __init__(self, y=5.0, n=98, w=6.1, top=4.4, bot=-1.9, seed=2, r=.040):
         g = np.random.default_rng(seed)
         self.S, self.top, self.bot, self.y = [], top, bot, y
         for i in range(n):
             x = -w + 2 * w * i / (n - 1)
             o = K.tube("drp", [(0, 0, 0)] * 10, r, _gold(i), None, [1] * 9 + [.4])
             LV = []
-            for j in range(8):
+            for j in range(12):
                 q = ball(_gold(i + j), None, (0, 0, 0), (.055, .055, .06) if j % 4 == 0 else (.13, .014, .050))
-                LV.append((q, (j + g.uniform(.1, .9)) / 8, g.uniform(-.08, .08)))
+                LV.append((q, (j + g.uniform(.1, .9)) / 12, g.uniform(-.08, .08)))
             self.S.append((o, LV, x, g.uniform(0, 6), g.uniform(-.12, .12)))
 
     def set(self, t, open_=0., x0=0., wide=.95):
@@ -357,7 +357,7 @@ def s_ships(S, T):
 def s_door(S, T):
     """2026: a small yellow diving boat with one round eye glides up to the curtain; in the middle of it is a real door of woven weed with a shell for a knocker; the boat knocks, waits, its lamp goes round the frame; light under the door; nobody opens."""
     MT = _deep(.95)
-    DP = Drape(5.0, 58, 3.8)
+    DP = Drape(5.0)
     DO = K.empty("dor", (.35, 4.55, .10))
     for i in range(9):
         x = -.52 + .13 * i
@@ -385,7 +385,7 @@ def s_door(S, T):
     ARM = K.tube("arm", [(0, 0, 0)] * 6, .026, O.BRASS(), None)
     CLW = ball(O.BRASS(), None, (0, 0, 0), .05)
     BM = ball(K.beam_mat("e_sbm", (1, .84, .50), .6), None, (0, 0, 0), (.9, .24, .24))
-    N_ = S0.number("2026", .36, None, (-1.55, 4.2, 2.22))
+    N_ = S0.number("2026", .44, None, (-1.55, 4.0, 2.30), TOM())
     b, z = S0.burghi(), S0.ziad()
     b.scale = (.85,) * 3
 
@@ -456,7 +456,7 @@ def s_farewell(S, T):
     """The curtain opens one hand wide; gold light falls out; she looks back, blinks, and slips in; the last we see is the tip of her tail that waves; the weed closes; her straw bonnet floats down before it."""
     MT = _deep(.95)
     _glow_behind(1.3)
-    DP = Drape(4.7, 62, 3.6)
+    DP = Drape(4.7)
     e = _lady(.10, hat=False)
     HT = K.empty("hat", (0, 0, 0))
     V.lathe("e_ht", [(0, .075), (.045, .070), (.068, .045), (.072, .006), (.130, -.004), (.132, .002), (.076, .014)], mat("e_st", (.72, .48, .13), .85, bump=.7, bscale=60), HT, n=60)

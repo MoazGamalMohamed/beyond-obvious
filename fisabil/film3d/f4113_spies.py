@@ -522,7 +522,7 @@ def s_hundred(S, T):
     S0.specs(f)
     TG, g = _tag(F2, 1.55)
     TG.location = (0, -.10, -.18)
-    N_ = S0.number("2022", .30, None, (.72, 4.42, .72), GOLD())
+    N_ = S0.number("2022", .30, None, (.78, 4.42, 2.68), GOLD())
     b, z, e = S0.burghi(), S0.ziad(), _lady(.085)
     LD = K.empty("ldr", (1.62, 3.55, 0))
     keylight(.9, (0, 3.4, 1.2))
