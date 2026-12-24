@@ -86,7 +86,8 @@ def main():
     t0 = time.time()
     setup()
     import torch, soundfile as sf
-    torch.set_num_threads(os.cpu_count() or 4)
+    # IZ_THREADS (takes workflow: 3) leaves a core free so the runner keeps its heartbeat
+    torch.set_num_threads(int(os.environ.get("IZ_THREADS") or 0) or os.cpu_count() or 4)
     from acestep.handler import AceStepHandler
     handler = AceStepHandler(persistent_storage_path=os.path.join(SCRATCH, "_storage"))
     status, ready = handler.initialize_service(project_root=SPACE, config_path="acestep-v15-xl-turbo", device="cpu",
