@@ -64,7 +64,7 @@ def s_monster(S, T):
     hb(O.WOOD(1), None, (0, 5, -.05), (6, 4, .05), bevel=0)
     K.mesh("bsl", [(-3.6, 7.0, .3), (3.9, 7.0, .3), (3.7, 7.1, 4.6), (-3.4, 7.1, 4.6)], [(0, 1, 2, 3)], K.pbr("w_bsl", (.62, .46, .20), .8, emit=(1, .72, .32), es=.34, bump=.2, bscale=5), None)
     SH = K.pbr("w_shd", (.085, .050, .018), .9)
-    M_ = K.empty("mst", (.2, 6.9, .2))
+    M_ = K.empty("mst", (.95, 6.9, .2))
     n = 70
     BD = K.mesh("mst", np.zeros((n * 2, 3)), OK.grid(n, 2), SH, M_)
     HO = [K.tube("mst", [(0, 0, 0)] * 8, .10, SH, M_, [1, .9, .7, .4, .1]) for _ in (0, 1)]
@@ -73,10 +73,10 @@ def s_monster(S, T):
     EY = [ball(K.pbr("w_bsl", (1, 1, 1)), M_, (0, 0, -9), (.13, .01, .10)) for _ in (0, 1)]
     TH = [K.prim("cone", "mst", K.pbr("w_bsl", (1, 1, 1)), M_, loc=(0, 0, -9), rot=(PI, 0, 0), radius1=.075, radius2=.004, depth=.16, vertices=4) for _ in range(6)]
     b = insp()
-    LA = K.empty("lan", (.05, 2.95, .03))
+    LA = K.empty("lan", (-.85, 2.95, .03))
     cyl(BRAS(), LA, (0, 0, .03), .12, .05)
     ball(glow("w_can", (1, .70, .28), 2.4), LA, (0, 0, .15), (.05, .05, .07))
-    K.light("POINT", (.05, 3.0, .35), 26, (1, .72, .36), .06)
+    K.light("POINT", (-.85, 3.0, .35), 26, (1, .72, .36), .06)
     keylight(.55, (0, 2.8, 1.3))
 
     def anim(t, lt, u):
@@ -105,7 +105,7 @@ def s_monster(S, T):
         for i, o in enumerate(TH):
             o.location = (-.30 + .12 * i + sh, -.02, 1.66 - .05 * abs(math.sin(5 * t)))
         dk = seg(u, .84, .92)
-        bu(T, t, lt, b, .05, 3.85, lerp(0, 1.5, sn) if u < .84 else lerp(1.5, .1, dk), look=(.2 * math.sin(3 * t), .1) if u < .72 else (.5 - .8 * dk, .5), wide=lerp(1.0, 1.9, sn), brow=lerp(-.7, 1.4, sn), tilt=.06 * math.sin(4 * t), nod=.10 * dk, z=-.10 * dk, arms=(lerp(2.6 + .15 * math.sin(4 * t), 2.9, dk), lerp(2.6 - .15 * math.sin(4 * t), 2.9, dk)), blink=lt - 1.6)
+        bu(T, t, lt, b, -.85, 3.85, lerp(0, 1.5, sn) if u < .84 else lerp(1.5, .1, dk), look=(.2 * math.sin(3 * t), .1) if u < .72 else (.5 - .8 * dk, .5), wide=lerp(1.0, 1.9, sn), brow=lerp(-.7, 1.4, sn), tilt=.06 * math.sin(4 * t), nod=.10 * dk, z=-.10 * dk, arms=(lerp(2.6 + .15 * math.sin(4 * t), 2.9, dk), lerp(2.6 - .15 * math.sin(4 * t), 2.9, dk)), blink=lt - 1.6)
         dolly(u, (.55, -.75, .75), (-.35, -.35, .95), (.08, 4.9, 1.35), (.08, 4.9, 1.62), 24, (.05, -.05))
         return {}
     return anim
@@ -196,7 +196,7 @@ def s_rice(S, T):
         for q, E in zip((-1, 1), CS):
             E.location = (cx + q * op, 4.05, cz + .02 * math.sin(6 * t))
             E.rotation_euler = (.42, .50 + q * .07 - .03 * cl * q, 0)
-        cam((.05 * math.sin(t), -.45 + .35 * u, 1.35 + .05 * math.cos(.9 * t)), (0, 4.6, 1.36), lerp(25, 28, u), roll=lerp(-.08, .10, u))
+        cam((.05 * math.sin(t), -.45 + .35 * u, 1.35 + .05 * math.cos(.9 * t)), (.10, 4.6, 1.33), lerp(32, 37, u), roll=lerp(-.08, .10, u))
         return {}
     return anim
 
@@ -287,7 +287,7 @@ def s_button(S, T):
         TP.location, TP.scale = (-.18, 4.4, .05), (1, 1, h)
         for i, o in enumerate(TK):
             o.location = (-.18 + .012, 4.394, .15 + .115 * i) if .15 + .115 * i < h else (0, 0, -9)
-        dolly(u, (-.15, -.95, .85), (.35, -1.15, 1.25), (.10, 5, 1.45), (.15, 5, 1.60), 22, (-.05, .05))
+        dolly(u, (-.15, -.95, .85), (.35, -.55, 1.25), (.05, 5, 1.45), (.10, 5, 1.62), 25, (-.05, .05))
         return {}
     return anim
 
@@ -296,7 +296,8 @@ def s_inside(S, T):
     """Inside a rod as in a tiny glass workshop: a round helper with a notch like a mouth takes a red grain and a mustard grain from the belt, closes, chews: pling, a green gold bubble of light; Ziad stands at the belt in an apron and puts the next grains on."""
     P.air("deep48", 1.15)
     n, m = 60, 24
-    a, f = np.meshgrid(np.linspace(0, 2 * PI, n), np.linspace(-1, 1, m))
+    a, f = np.meshgrid(np.linspace(-1.95, 1.95, n), np.linspace(-1, 1, m))
+    hb(K.pbr("w_cfl", (.11, .20, .070), .6, bump=.4, bscale=5), None, (0, 5.4, -.06), (6, 3.4, .05), bevel=0)
     SK = K.mesh("cel", np.zeros((n * m, 3)), OK.grid(n, m), K.pbr("w_cel", (.12, .24, .09), .5, bump=.35, bscale=3, emit=(.32, .58, .20), es=.06), None)
     A.put(SK, np.stack([5.2 * f, 6.0 + 4.0 * np.cos(a), 1.9 + 2.9 * np.sin(a)], -1).reshape(-1, 3))
     for i in range(5):
@@ -453,7 +454,7 @@ def s_book(S, T):
         hb(BRAS(), None, (-6 + 1.5 * i, 10.98, 1.1), (.40, .02, .30), bevel=.01)
     for x in (-3.4, 3.9):
         for i in range(7):
-            hb(MUST(), None, (x, 8.5, .35 + .75 * i), (.05, .05, .38), (0, .5 * (-1) ** i, 0), bevel=0)
+            hb(MUST(), None, (x, 8.5, .35 + .75 * i), (.05, .05, .38), bevel=0)
         cyl(MUST(), None, (x, 8.5, 2.7), .06, 5.4)
     hb(MUST(), None, (.2, 8.5, 5.4), (4.2, .12, .12), bevel=.02)
     BK = K.empty("bbk", (.75, 5.2, 0))

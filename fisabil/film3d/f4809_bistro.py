@@ -379,7 +379,7 @@ def s_owner(S, T):
         GL_.location = (PU.location.x - .08, .15, PU.location.z + .12)
         w = math.sin(15 * t) * (u < .62)
         tn = ease(seg(u, .72, .80))
-        bu(T, t, lt, b, lerp(-.9 + 1.2 * seg(u, .05, .6), .25, 0), 5.15, lerp(.15 * w, .85, tn), z=.12, look=(.5 * w if tn < .5 else .6, lerp(-.4, .5, tn)), wide=lerp(1.2, 1.9, tn), brow=lerp(.7, 1.4, tn), tilt=.07 * w, nod=.05, arms=(2.3 + .35 * w, 2.3 - .35 * w), blink=lt - 9)
+        bu(T, t, lt, b, lerp(-.9 + 1.2 * seg(u, .05, .6), .25, 0), 5.15, lerp(.15 * w, .85, tn), z=.50, look=(.5 * w if tn < .5 else .6, lerp(-.4, .5, tn)), wide=lerp(1.2, 1.9, tn), brow=lerp(.7, 1.4, tn), tilt=.07 * w, nod=.05, arms=(2.3 + .35 * w, 2.3 - .35 * w), blink=lt - 9)
         dolly(u, (-.65, .05, 1.35), (.35, -.35, 1.60), (.05, 5, 1.30), (.35, 5, 1.42), 25, (.05, -.05))
         return {}
     return anim
@@ -389,11 +389,11 @@ def s_belly(S, T):
     """In the belly of the fish: not a dark cave but a cosy flat: ribs as arches, sofa, reading lamp, a full table; the hostess in slippers has put her feet up and shines; Ziad has come to tea and drinks out of a tiny cup."""
     P.air("room48", 1.0)
     n, m = 70, 26
-    a, f = np.meshgrid(np.linspace(-.35, PI + .35, n), np.linspace(-1, 1, m))
+    a, f = np.meshgrid(np.linspace(-.35, 2.15, n), np.linspace(-1, 1, m))
     SK = K.mesh("bly", np.stack([4.4 * f, 5.4 + 3.0 * np.cos(a), .4 + 3.0 * np.sin(a)], -1).reshape(-1, 3), OK.grid(n, m), K.pbr("w_bel", (.40, .13, .050), .55, bump=.5, bscale=2.5, sss=.2, col2=(.50, .20, .075), cscale=2), None)
     for i in range(6):
         x = -3.5 + 1.4 * i
-        K.tube("rib", [(x + .10 * math.sin(3 * q), 5.35 + 2.75 * math.cos(q), .4 + 2.75 * math.sin(q)) for q in np.linspace(-.1, PI + .1, 40)], .075, IVOR(), None)
+        K.tube("rib", [(x + .10 * math.sin(3 * q), 5.35 + 2.75 * math.cos(q), .4 + 2.75 * math.sin(q)) for q in np.linspace(-.1, 2.2, 40)], .075, IVOR(), None)
     hb(MUST(), None, (.3, 4.6, .0), (2.1, 1.0, .02), bevel=.01)
     for q in (-1, 1):
         hb(S0.TOM(), None, (.3 + q * 1.85, 4.6, .012), (.05, 1.0, .015), bevel=0)

@@ -461,7 +461,7 @@ def s_captain(S, T):
         for E, x, z_, p in DN:
             E.location = (x + .20 * math.sin(1.3 * t + p), 6.33, z_ + .12 * abs(math.sin(4 * t + p)) - .1)
             E.rotation_euler = (0, .5 * math.sin(4 * t + p), 0)
-            E.scale = (1 + .1 * math.sin(8 * t + p), 1, 1)
+            E.scale = (1.7 + .15 * math.sin(8 * t + p), 1, 1.6)
         dolly(u, (-.55, -.45, 1.35), (.35, .10, 1.50), (.05, 4.4, 1.35), (.30, 4.8, 1.55), lerp(26, 24, u), (.05, -.04))
         return {}
     return anim

@@ -245,7 +245,7 @@ def s_flash(S, T):
 
 def s_stairs(S, T):
     """A tall stair house cut open: Burghi hops up the turns; on every landing a lamp with a hat goes on when he comes and off when he has passed; he stops and stands still: dark; he waves his arms: light."""
-    P.air("room48", .55)
+    P.air("room48", .85)
     hb(K.pbr("w_swl", (.20, .13, .050), .85, bump=.2, bscale=5), None, (0, 8.4, 4), (9, .08, 5), bevel=0)
     for i in range(27):
         x, z_ = -4.6 + 1.15 * (i % 9), .9 + 1.7 * (i // 9) + .3 * (i % 2)
@@ -272,7 +272,7 @@ def s_stairs(S, T):
         li = K.light("POINT", (E.location.x, E.location.y, zz + .75), 0, (1, .76, .42), .08)
         LP.append((i, m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"], li))
     b = insp()
-    keylight(.35, (0, 2.8, 2.))
+    keylight(.75, (0, 2.8, 2.))
 
     def anim(t, lt, u):
         go = seg(u, 0, .58) * .75 + seg(u, .86, 1) * .10

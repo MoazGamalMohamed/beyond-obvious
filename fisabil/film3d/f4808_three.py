@@ -322,7 +322,7 @@ def s_many(S, T):
         z.location = (.05, 3.95, .12 + .06 * math.sin(1.1 * t))
         o_ = ease(seg(u, .25, .55))
         zi(T, t, z, (lerp(.32, .74, o_), lerp(-.28, -.10, o_), lerp(1.0, 1.34, o_), .3, .5), (lerp(-.32, -.74, o_), lerp(-.28, -.10, o_), lerp(1.0, 1.34, o_), -.3, .5), 1, yaw=.25 * math.sin(1.3 * t), pitch=-.10 * o_, brows=.7 + .4 * o_, blink=lt - 3.4)
-        dolly(ease(u), (.25, .75, 1.55), (-.35, -1.75, 1.45), (.05, 4.4, 1.30), (.0, 4.6, 1.45), lerp(27, 22, u), (.06, -.06))
+        dolly(ease(u), (-2.7, 1.75, 1.25), (-2.9, .15, 2.35), (.25, 4.3, 1.35), (.25, 4.6, 1.30), lerp(25, 23, u), (.06, -.06))
         return {}
     return anim
 
@@ -330,8 +330,8 @@ def s_many(S, T):
 def s_what(S, T):
     """Burghi cannot bear it: he hangs head down out of the top of the picture, his cap falls, he winds himself up on a spring, comes nearer to the camera with each question till only his eyes fill the picture."""
     P.air("deep48", 1.1)
-    Q_ = rooms(7, 3, x0=-2.88)
-    RD = [Bac() for _ in Q_]
+    RD = swim(24, seed=9)
+    WD = [(ball(GLASS(.10), None, (0, 0, -9), .1), i) for i in range(16)]
     b = insp(cap=True, bag=False)
     SPR = K.tube("spr", [(0, 0, 0)] * 90, .026, BRAS(), None)
     keylight(1.15, (0, 2.4, 1.4))
@@ -344,8 +344,12 @@ def s_what(S, T):
         zz = lerp(.05, .02, k) + bz
         bu(T, t, lt, b, jx, y, .10 * math.sin(6 * t) * (1 - k), z=zz, look=(.3 * math.sin(8 * t) * (1 - k), 0), wide=1.5 + .5 * k, brow=1.2, tilt=.16 * math.sin(7 * t) * (1 - .6 * k), nod=.0, arms=(2.6 + .2 * math.sin(13 * t), 2.6 - .2 * math.sin(13 * t)), blink=9)
         A.pts(SPR, [(jx * (1 - q) + .10 * math.cos(2 * PI * 9 * q), lerp(y + .30, 4.9, q), .62 + zz * (1 - q) + .10 * math.sin(2 * PI * 9 * q)) for q in np.linspace(0, 1, 90)])
-        for j, (c, (x, z_)) in enumerate(zip(RD, Q_)):
-            c.put(t, (x, 4.92, z_ + .10 + .03 * math.sin(20 * t + j)), 1.12, (0, .03 * math.sin(30 * t + j), 0), .16 + .06 * math.sin(6 * t + j), (-.3 * x, .0), 1.3, .3, 1.1)
+        for j, (c, x, yy, z_, p) in enumerate(RD):
+            s_ = 1 if x > 0 else -1
+            c.put(t, (s_ * (.75 + 2.4 * abs(x)), 5.2 + 1.6 * yy, 1.5 + 1.7 * z_ + .06 * math.sin(2 * t + p)), 1.2 + .5 * (yy < 0), (0, .25 * math.sin(1.5 * t + p) + .03 * math.sin(30 * t + j), 0), .16 + .06 * math.sin(6 * t + j), (-.6 * s_, .0), 1.3, .3, 1.1)
+        for o, i in WD:
+            e = (.4 * t + i / 16) % 1
+            o.location, o.scale = (-3.6 + .48 * i + .1 * math.sin(6 * e + i), 4.6 + .2 * (i % 5), -.4 + 4 * e), (.03 + .09 * e,) * 3
         dolly(u, (.20, -.35, 1.35), (-.10, -.05, 1.38), (.0, 4, 1.22), (.0, 4, 1.34), lerp(25, 27, u), (.09, -.09))
         return {}
     return anim
