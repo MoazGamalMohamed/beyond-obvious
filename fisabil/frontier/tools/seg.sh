@@ -1,0 +1,2 @@
+# seg.sh NAME FIRST COUNT : encode one stretch of frames (stretches are joined without loss by join.sh); cut only where a scene changes
+cd /tmp/w; ffmpeg -v error -y -framerate 30 -start_number $2 -i fr2/%05d.jpg -frames:v $3 -vf "scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset fast -crf 19 -maxrate 14M -bufsize 28M -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -g 60 out/seg_$1.mp4 2> out/seg_$1.log; echo "ok $1" >> out/seg_$1.log
