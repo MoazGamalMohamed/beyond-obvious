@@ -82,7 +82,8 @@ def s_scan(S, T):
             f = (p + .32 * t) % 1
             o.location = (lerp(-1.75, -.35, f), 5.0 + .12 * q * math.sin(PI * f), lerp(.45, 1.45, ease(f)) + .25 * math.sin(PI * f) + .10 * q)
             o.rotation_euler = (4 * f + q, 3 * f, 5 * q)
-            o.scale = (1 - .7 * seg(f, .85, 1.),) * 3
+            q_ = 1 - .7 * seg(f, .85, 1.)
+            o.scale = (.26 * q_, .20 * q_, .006)
         for o, x, zz, i, j in BD:
             k = seg(u, .08 + .020 * i, .16 + .020 * i)
             o.location = Vector((-.35, 5.0, 1.45)).lerp(Vector((x, 5.3 + .03 * math.sin(3 * t + .5 * i), zz + .010 * math.sin(4 * t + i))), ease(k)) if k > 0 else (0, 0, -9)
@@ -299,7 +300,7 @@ def s_sisters(S, T):
         sw = .04 * math.sin(1.4 * t)
         BT.location, BT.rotation_euler = (lerp(-1.25, -.75, u), 4.1, .10 + sw), (.03 * math.sin(1.1 * t), .05 * math.sin(1.4 * t + 1), 0)
         ll.location = Vector(BT.location) + Vector((.72, -.12, .72))
-        z.location = Vector(BT.location) + Vector((-.15, 0, -.22))
+        z.location = Vector(BT.location) + Vector((-.15, 0, .05))
         g = seg(u, .32, .44)
         zi(T, t, z, (lerp(.34, .50, g), lerp(-.24, -.06, g), lerp(1.02, 1.32, g), .1, .3), (-.28, -.26, 1.05, -.1, .3), 1, yaw=.65, brows=lerp(.5, 1.1, g), blink=lt - 2.2)
         for o, i in FR:
@@ -341,7 +342,7 @@ def s_rain(S, T):
         up = lerp(1.0, 1.30, tk)
         bu(T, t, lt, b, -.18, 3.55, .30, look=(.4, .8 if u < .82 else -.6), wide=1.2, brow=.8, tilt=.05 * math.sin(3 * t), nod=-.10 * (u < .82), arms=(lerp(1.6, 2.1, seg(u, .2, .3)), 2.35), blink=lt - 2.)
         CO_.location, CO_.rotation_euler = (-.18, 3.55, .74), (0, 0, .3)
-        UM.location, UM.rotation_euler = (.28, 3.28, up - .02 * math.sin(18 * t) * tk), (0, lerp(-.25, .10, tk), 0)
+        UM.location, UM.rotation_euler = (.28, 3.28, up - .02 * math.sin(18 * t) * tk), (0, lerp(-.25, .80, tk), 0)
         UM.scale = (lerp(1, .22, seg(u, .40, .48)), lerp(1, .22, seg(u, .40, .48)), 1)
         f = seg(u, .78, .88)
         HY.location = (.55, 3.35, lerp(1.75, .07, f * f)) if f > 0 else (0, 0, -9)

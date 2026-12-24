@@ -46,7 +46,7 @@ try:
 except ImportError:            # finish.py reads this file outside Blender
     pass
 PI = math.pi
-SOURCES = [(2, 2, "NPR"), (4, 4, "NPR"), (6, 6, "Wikipedia")]
+SOURCES = [(2, 2, "NPR"), (4, 4, "NPR"), (6, 6, "NTIA")]
 
 
 def shots(T):

@@ -132,7 +132,7 @@ def s_door(S, T):
     hb(CAPE(), None, (-2.2, 5.6, 2), (1.5, .12, 2.2), bevel=0)
     hb(CAPE(), None, (2.9, 5.6, 2), (1.5, .12, 2.2), bevel=0)
     hb(CAPE(), None, (.35, 5.6, 3.3), (1.1, .12, .9), bevel=0)
-    ring(GILD(), None, (.35, 5.46, 2.35), 1.05, .06, (PI / 2, 0, 0))
+    K.tube("arc", [(.35 + 1.05 * math.cos(a), 5.46, 2.35 + 1.05 * math.sin(a)) for a in np.linspace(0, PI, 40)], .06, GILD(), None)
     hb(K.pbr("b_fog", (.50, .34, .16), .9, emit=(1, .60, .26), es=.22), None, (.35, 7.4, 1.4), (2.2, .02, 2.0), bevel=0)
     DR = []
     for q in (-1, 1):
