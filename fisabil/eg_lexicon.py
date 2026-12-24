@@ -1301,3 +1301,5 @@ LEX.update({"قطعوه": ("قَطَّعُوه", "cut stone = قطّع, shadda o
             "يطلعوا": ("يِطْلَعُوا", "sukun on ط (moaz Dec 20 P017 «فبيطلع», family)", "moaz"),
             "تاني": ("تَانِي", "taani, long aa (P017 Dec 20 heard tayni)", "moaz"),
             "سخن": ("سُخْن", "light س (P017 Dec 20 heard heavy ص)", "moaz")})
+
+LEX.update({"تتحرق": ("تِتْحِرِق", "gets burned (f.)", "author")})

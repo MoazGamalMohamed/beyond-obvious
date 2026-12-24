@@ -1,55 +1,45 @@
 {
- "shards": 5,
+ "shards": 4,
  "jobs": [
-  {
-   "code": "FS-T010",
-   "base": "gpu_takes_d16/FS-T010",
-   "line": 9,
-   "words": "*",
-   "k": 24,
-   "min_clean": 1,
-   "keep_top": 2,
-   "why": "T010 L9 package refuses take JSON الجاية not_like 1.0; airs Dec 25 18:30Z"
-  },
-  {
-   "code": "FS-T010",
-   "base": "gpu_takes_d16/FS-T010",
-   "line": 9,
-   "words": "*",
-   "k": 24,
-   "min_clean": 1,
-   "keep_top": 2,
-   "why": "T010 L9 package refuses take JSON الجاية not_like 1.0; airs Dec 25 18:30Z [backup 1]"
-  },
-  {
-   "code": "FS-T010",
-   "base": "gpu_takes_d16/FS-T010",
-   "line": 9,
-   "words": "*",
-   "k": 24,
-   "min_clean": 1,
-   "keep_top": 2,
-   "why": "T010 L9 package refuses take JSON الجاية not_like 1.0; airs Dec 25 18:30Z [backup 2]"
-  },
   {
    "code": "FS-P041",
    "base": "gpu_takes_d16/FS-P041",
    "line": 4,
    "words": "*",
-   "k": 24,
+   "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P041 L4 «جلدك» retry k24"
+   "why": "P041 L4 reword «إيدك تتحرق» (airs Jan 7)"
   },
   {
    "code": "FS-P047",
    "base": "gpu_takes_d16/FS-P047",
    "line": 9,
    "words": "*",
-   "k": 24,
+   "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P047 L9 retry 4"
+   "why": "P047 L9 reword «تحت الحنفية تلت ساعة» (no دقيقة)"
+  },
+  {
+   "code": "FS-P041",
+   "base": "gpu_takes_d16/FS-P041",
+   "line": 4,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "P041 L4 reword «إيدك تتحرق» (airs Jan 7) [backup]"
+  },
+  {
+   "code": "FS-P047",
+   "base": "gpu_takes_d16/FS-P047",
+   "line": 9,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "P047 L9 reword «تحت الحنفية تلت ساعة» (no دقيقة) [backup]"
   }
  ]
 }
