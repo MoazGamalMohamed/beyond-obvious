@@ -29,7 +29,7 @@ BEATS = [
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("عرف الساعة؟", "الساعة"),
          props=[P("1f914", w=0, x=820, y=560, size=200, anim="bob")]),
     dict(shot="scene", bg="night", who="P", props=[P("1f634", w="بدري", x=380, y=680, size=240, anim="bob"),
-         P("23f0", w="سبقه", x=780, y=660, size=220, anim="shake")], labels=[("قبلها بساعة", "بساعة", 540, 360)]),
+         P("23f0", w="صحي", x=780, y=660, size=220, anim="shake")], labels=[("قبلها بساعة", "بساعة", 540, 360)]),
     dict(shot="react", who="E", mood="angry", arms="hips", bg="burst3", sticker=("دافعة فلوس!", "فلوس"),
          props=[P("1f4b8", w="فلوس", x=820, y=560, size=200, anim="fly")], end_sfx="boing"),
 ]
