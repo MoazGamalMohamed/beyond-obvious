@@ -1,9 +1,9 @@
 // Drawn things of case 33: the far little cloud that turns out to be a galaxy (a slow, sleepy lady of a trillion stars), the vain celestial globe, the star that breathes, the man with the small map;
 // the big fish in the sky, lanterns, night skies, glass plates, the page of the book, the dome on the mountain.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { sky } from './lab33.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
+import { softBack, MOT } from './bgm.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { sky } from './lab33.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
 const CRM = '#fff2d4', GOLD = '#e8b03c', RUST = '#c0542c', BRN = '#7a4a2a', BLU = '#23508c', SK = '#eab48c';
 const off = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); return c; };
-export function tools33(k) { const { INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
+export function tools33(k) { k.rays = softBack(k, [MOT.spark, MOT.dots, MOT.dash, MOT.bubble]); const { INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
   const laughM = k.laugh33 = (g, x, y, w, t) => { const v = .7 + .3 * Math.abs(Math.sin(t * 9)); path(g, g => { g.moveTo(x - w, y - 8); g.quadraticCurveTo(x, y + 4, x + w, y - 8); g.quadraticCurveTo(x + w * .8, y + w * 1.15 * v, x, y + w * 1.2 * v); g.quadraticCurveTo(x - w * .8, y + w * 1.15 * v, x - w, y - 8); }, '#6a1420', 9); };
   const arms = k.arms33 = (g, hands, S, c, hc, lw = 24, r = 25) => hands && hands.forEach((h, i) => { if (!h) return; const d = i ? 1 : -1, s = [d * S[0], S[1]], m = [(s[0] + h[0]) / 2 + d * 24, (s[1] + h[1]) / 2 + 28]; limb(g, [s, m, h], c, lw); k.paw(g, h[0], h[1], r, hc); });
   // ---- night skies (painted once); o.x, o.y shift slowly; o.dim darkens

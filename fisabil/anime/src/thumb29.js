@@ -10,6 +10,6 @@ window.shoot = (f, q) => { const k = K0, { st, INK, fillBg, glow19: glow, rr, li
     circ(g, 215, 215, 128, 'rgba(255,246,218,.5)', 12, '#fff6da'); dt(g, 215, 215, 2.1);
     for (const q of [-1, 1]) for (let i = 1; i < 3; i++) line(g, [[1370 + q * (330 + 60 * i), 420], [1370 + q * (360 + 60 * i), 520], [1370 + q * (330 + 60 * i), 620]], `rgba(255,242,192,${1 - .3 * i})`, 22);
     bee(g, 1370, 1020, 1.72, t, { kind: 'N', num: 7, talk: .9, look: [-.7, -.1], wide: .3, brow: -.12, hands: [[-230, -330], [230, -390]] });
-    rr(g, -40, 800, W + 80, 400, 0, '#1a1420', 0);
+    rr(g, -40, 800, W + 80, 400, 0, '#5a2410', 0); line(g, [[-20, 800], [W + 20, 800]], '#ffb82e', 14);
     E.text(g, 'خريطة سرّية!', 960, 930, 265, { rot: -.015, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[66, INK], [30, '#8a3416']] }); });
   return st.cv.toDataURL('image/jpeg', q); };
