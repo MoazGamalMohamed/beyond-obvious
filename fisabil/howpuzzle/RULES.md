@@ -151,3 +151,6 @@ Visual catches (fork A stills):
 - Dec 22 sweep: weeks 1-3 cards still carried math symbols ("+800 م", "~200", "+50°", "3 + 3 + 3", "× 2", "10 − 9 = 1",
   "90 ÷ 2", "70%"). All replaced with narrated words or plain numbers + narrated unit. Check with
   `grep -nE 'text="[^"]*[-+~=×÷<>%/*≈°−]' ep_*.py` before every render push.
+- Dec 24 listener catches on the new end lines: «وَضَعُوا الْقُبَّةَ» (fatha heard as damma) and «نَعْرِفُ،» before a
+  comma (final syllable swallowed). Reworded to a nominative subject («تَقُومُ الْقُبَّةُ») and dropped «نعرف». When
+  a word-count changes, shift every T.w(line, k) after it in the ep file (cards, ticks, props).
