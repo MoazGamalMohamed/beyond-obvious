@@ -231,7 +231,7 @@ def overlays(T):
     add(type="card", t0=T.w(12, 0), t1=T.l1(12) + 0.1, text="الصمام", anchor="valve", dy=-40, size=105, bg=R)
     add(type="card", t0=T.w(13, 3), t1=T.l1(13) + 0.1, text="فرامل السيارة", x=0.5, y=0.12, size=105, bg=Y_)
     add(type="card", t0=T.l0(14), t1=T.w(14, 2), text="تابعنا", x=0.5, y=0.14, size=115, bg=Y_)
-    add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="أثقال الميزان", x=0.5, y=0.14, size=105, bg=W_)
+    add(type="card", t0=T.w(14, 2), t1=T.l1(14) + 0.6, text="لغز التاجر", x=0.5, y=0.14, size=105, bg=W_)
     return O
 
 
