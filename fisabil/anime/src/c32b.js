@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Ba, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, inH, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, starsN, eye2, mouth, P2, sh, two, cuts, st3, tst, pop, RP, LP, sunb, bq, yq, shade32: shade, tun32: tun, loupe32: loupe, badge32: badge, rain32: rainc, sun32: sun, arr32: arrow, big32: bigK } = k; const { ker32: ker, kr32: kr, cob32: cob, jmp32: jmp, cch32: cch, dah32: dah, prof32: prof, beads32: beads, rad32: rad, cell32: cell, skin32: skin, strip32: strip, thr32: thr, hall32: hall, plant32: plant, field32: field, bug32: bug, fly32: fly, bac32: bac, flw32: flw, nut32: nut, book32: book, heads32: heads, card32: card, whi32: whi, num31: num, brush32: brush } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   // ===== scene 4: the ten threads
   sh(37, (t, f, u, d) => { inR(t, {}); yq(f, t, { x: -.55, z: .1, ry: .5, lk: [.2, 1.5, 2], r: [-.22, 1.04, .22, so], rp: RP, l: [.3, 1.3, .32, op], lp: LP, f: { happy: .3 } }); bq(f, t, { x: .6, z: -.1, ry: -.4, lk: [-.3, 1.5, 2], r: [-.24, 1.06, .26, so], rp: RP, l: [.24, 1.06, .26, so], lp: LP }); shot3(cw(lerp(33, 29, ease(clamp(u / d))), [-.1, 1.58, 4.3], [0, 1.32, 0]), {}); st.put(); });
   // a drawn microscope for flat pictures

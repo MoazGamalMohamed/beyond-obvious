@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Kf, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inB, inH, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, bee29: bee, top29: top, fig29: fig, trail29: trail, comb29: comb, crowd29: crowd, fly29: fly, mead29: mead, sun29: sun, gh29: gh, dish29: dish, field29: field, hv29: hv, dt29: dt, arrow29: arrow, watch29: watch, jar29: jar, num29: num, pol29: pol, rad29: rad, skep29: skep, flo29: flo, cloud, cross, lin, starsN, sh, cuts, two, st3, tst, pop, RP, LP, sunb, kq, yq, dance29: dance, eyes29: eyes, bub29: bubm, beam29: beam, scent29: swirl, paper29: paper, painted29: painted } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const clipR = (g, x, y, w, h, fn, r = 0) => { g.save(); g.beginPath(); r ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.clip(); fn(g); g.restore(); };
   const clipC = (g, x, y, r, fn) => { g.save(); g.beginPath(); g.arc(x, y, Math.max(1, r), 0, 7); g.clip(); fn(g); g.restore(); };
   const dir = (x, y, a, r) => [x + Math.sin(a) * r, y - Math.cos(a) * r];

@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Su, Hu, Le, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, inH, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, rad, starsN, eye2, mouth, P2, sh, two, cuts, st3, tst, pop, RP, LP, sunb, yq, su, hu, le, tun33: tun, wind33: wind, hill33: hill, ar33: arrow, hourglass33: sandc, tface33: tface } = k; const { gal33: gal, nsky33: nsky, puff33: puff, fish33: fish, glo33: glo, bst33: bst, man33: man, map33: map, lan33: lan, plt33: plt, pag33: pag, dome33: dome, badge33: badge, jar33: jar, days33: days, tape21: tape, spi33: spi, city33: city } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const T0 = (x, y, z, h) => { lab.stool(k.S(), x, h, z); return [x, y, z]; };
   const helm = (g, x, y, s, rot = 0) => at(g, x, y, s, rot, g => { path(g, g => { g.moveTo(-190, 60); g.bezierCurveTo(-200, -210, 200, -210, 190, 60); g.closePath(); }, '#2f8a86', 17); path(g, g => { g.moveTo(-40, -138); g.bezierCurveTo(-20, -60, -20, 0, -36, 58); g.lineTo(36, 58); g.bezierCurveTo(20, 0, 20, -60, 40, -138); g.closePath(); }, '#f0a030', 11); rr(g, -214, 44, 428, 42, 20, '#1c5c62', 14); el(g, -110, -60, 26, 46, 'rgba(255,255,255,.4)', 0, .4); });
   // a compass drawn big: a = angle of the needle; wire = 1 shows a wire with running sparks beside it

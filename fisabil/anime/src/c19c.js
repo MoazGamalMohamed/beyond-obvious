@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, L, A, B, wA, wB, V3, env, shot3, rays, flash, add, P2, INK, poly, line, lin, rad, L3, circ, rr, fillBg, starsN, cloud, sparks, inB, inH, cw, cut, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, star8, at, path13, tayf, germ19, mini19, gang19, mould19, spore19, dish19, city19, house19, hat19, glow19, guard19, glass19, brick19, worker19, wall19, press19, vial19, pot19, cell19, page19, sh, cuts, two, st3, tst, tp, sp3, pop, RP, LP, sunb, shakeV, flm, htl, yq, agar19: agar, drop19: drop } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const wallbg = (g, c = ['#5a2a1c', '#24100c']) => { fillBg(g, ...c); };
   // a ring of bricks round (x, y); gap(i) -> missing
   const ring = (g, x, y, r, n, s, t, gap = () => 0, off = 0, o = {}) => { for (let i = 0; i < n; i++) { if (gap(i)) continue; const a = i / n * TAU, R = r + off * (1 + .4 * Math.sin(i * 7)); at(g, x + R * Math.cos(a), y + R * Math.sin(a), 1, a + PI / 2 + off * .003 * Math.sin(i * 5), g => brick19(g, 0, 0, s, t, { c: i % 4 == 1 ? '#d87c34' : undefined, ...o })); } };
@@ -109,7 +109,7 @@ export function build(k) {
 
   // ===== scene 11: the night of the eight mice
   // on the night of the test / eight mice
-  two(104, 3, (t, f, u, d) => { inH(t, { mood: 'night', run: 0 }); const v = ease(u / d); yq(f, t, { x: -.45, z: -.7, ry: .35, lk: [.4, 1.3, 3], r: [-.24, 1.02, .16, so], rp: RP, l: [.1, 1.36, .24, fi], lp: LP, f: { surprised: .3 } }); htl(f, t, { x: .75, z: -.8, ry: -.25, at: [0, 1.2, 1], r: [-.2, 1.14, .3, gr], rp: RP, l: [.2, 1.14, .3, gr], lp: LP, f: { sad: .2 } }); shot3(cw(lerp(36, 31, v), [.1, 1.6, 2.1], [.12, 1.3, -.9], 0), {}); st.put(); },
+  two(104, 3, (t, f, u, d) => { inH(t, { mood: 'night', run: 0 }); const v = ease(u / d); yq(f, t, { x: -.45, z: -.7, ry: .35, lk: [.4, 1.3, 3], r: [-.24, 1.02, .16, so], rp: RP, l: [.1, 1.36, .24, so], lp: LP, f: { surprised: .3 } }); htl(f, t, { x: .75, z: -.8, ry: -.25, at: [0, 1.2, 1], r: [-.2, 1.14, .3, gr], rp: RP, l: [.2, 1.14, .3, gr], lp: LP, f: { sad: .2 } }); shot3(cw(lerp(36, 31, v), [.1, 1.6, 2.1], [.12, 1.3, -.9], 0), {}); st.put(); },
     (t, f, u, d) => { st.ov(g => { ward(g, t, n => ({ sick: 1, gone: u < n * .09, look: [Math.sin(t * 2 + n), 0] })); for (let n = 0; n < 8; n++) if (u > n * .09 && u < n * .09 + .18) glow19(g, 390 + (n % 4) * 380, 330 + Math.floor(n / 4) * 370, 230, '255,240,190', .7); }); });
   // all of them are sick / I gave the medicine to four
   two(105, 2, (t, f, u, d) => { st.ov(g => { fillBg(g, '#2a5a62', '#0e2830'); glow19(g, 960, 240, 700, '255,214,130', .4); bed(g, 960, 560, 2.3, t, 1, { sick: 1, look: [0, .5] }); at(g, 1130, 330 + 6 * Math.sin(t * 2), 1, .5, g => { rr(g, -22, -150, 44, 260, 22, 'rgba(240,250,244,.9)', 13); rr(g, -9, -40, 18, 130, 9, '#e0502c', 0); circ(g, 0, 100, 20, '#e0502c', 0); }); for (let i = 0; i < 3; i++) { const v = (t * .8 + i / 3) % 1; drop(g, 700 + 20 * i, 380 + 120 * v, .9, '#9adce4'); } }); },

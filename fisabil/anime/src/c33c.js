@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Su, Hu, Le, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, inH, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, rad, starsN, eye2, mouth, P2, sh, two, cuts, st3, tst, pop, RP, LP, sunb, yq, su, hu, le, tun33: tun, wind33: wind, hill33: hill, ar33: arrow, hourglass33: sandc, tface33: tface } = k; const { gal33: gal, nsky33: nsky, puff33: puff, fish33: fish, glo33: glo, bst33: bst, man33: man, map33: map, lan33: lan, plt33: plt, pag33: pag, dome33: dome, badge33: badge, jar33: jar, days33: days, tape21: tape, spi33: spi } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const T0 = (x, y, z, h) => { lab.stool(k.S(), x, h, z); return [x, y, z]; };
   // ===== scene 8: the night of the plate, October 1923
   cuts(85, [3, 5], [(t, f, u, d) => { inR(t, {}); yq(f, t, { x: 0, z: .3, ry: .1, lk: [.1, 1.6, 3], r: [-.36, 1.36, .32, op], rp: RP, l: [.36, 1.3, .32, op], lp: LP, f: { happy: .6 } }); shot3(cw(27, [0, 1.55, 3.8], [0, 1.4, 0]), {}); st.put(); },

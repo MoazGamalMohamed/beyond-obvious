@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Ot, T, L, A, B, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13: path, tayf, glow19: glow, ball20, crush20, nul20, air20, ahand20, puff20, barrel20, pump20, bal20, wt20, team20, rope20, sq20, sea20, imp20, cutBall20, floor20, sh, cuts, two, st3, tst, tp, sp3, pop, RP, LP, sunb, shakeV, ot, yq } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   // a lone copper hand-print / hammer / shoe: things that were not found
   const hammer = (g, x, y, s, r) => at(g, x, y, s, r, g => { rr(g, -13, -60, 26, 260, 8, '#a86a34', 14); rr(g, -92, -120, 184, 86, 12, '#8a9a9e', 16); });
 

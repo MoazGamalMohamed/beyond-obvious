@@ -3,7 +3,7 @@ import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; impor
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Cv, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13: path, tayf, glow19: glow, earth21, mount21, scale21, gard22, cav22, lead22, sb22, wire22, bal22, top22, tele22, shed22, curt22, note22, sand22, fe22, sh, cuts, two, st3, tst, pop, RP, LP, sunb, shakeV, cq, yq, floor22: floor, wood22: wood, room22: room, shad22: shad, london22: london, kscale22: kscale } = k;
-  const pt = HAND.open, op = HAND.open, fi = HAND.fist, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
+  const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const WD = '#8a3a20', PAL = '#f0d8a0';
 
   // ===== scene 4: scholars had tried a mountain
