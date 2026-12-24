@@ -8,7 +8,7 @@ window.shoot = (f, q) => { const k = K0, { st, INK, glow19: glow, rr, rays, ker3
     at(g, 1330, 640, 1.75, -.12, g => cob(g, 0, 0, 1, t, { sp: .9, husk: 0 }));
     for (const [x0, y0, x1, y1] of [[1290, 560, 1330, 420], [1400, 540, 1450, 430], [1510, 560, 1580, 450]]) line(g, [[x0, y0], [x1, y1]], '#fff0b8', 20);
     jmp(g, 1440, 270, 1.75, t, { talk: 0, mode: 'jump', j: 1, laugh: 1, look: [-.7, .2], hands: [[-200, -90], [200, -120]] });
-    ker(g, 520, 440, 1.75, t, { talk: .8, wide: .8, brow: -.6, look: [.7, -.4], sp: 1, seed: 1, hands: [[-240, 10], [250, -70]] });
+    ker(g, 520, 440, 1.75, t, { talk: .8, wide: .8, brow: -.6, look: [.7, -.4], sp: 1, seed: 1, hands: [[-240, 40], [240, 40]] });
     rr(g, -40, 812, W + 80, 400, 0, '#0e1a20', 0);
     E.text(g, 'من رشّ الذرة؟', 960, 918, 200, { rot: -.015, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[66, INK], [30, '#8a3416']] }); });
   return st.cv.toDataURL('image/jpeg', q); };
