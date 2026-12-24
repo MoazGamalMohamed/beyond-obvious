@@ -1,25 +1,75 @@
 {
- "shards": 2,
+ "shards": 7,
  "jobs": [
   {
-   "code": "FS-P042",
-   "base": "gpu_takes_d16/FS-P042",
-   "line": 5,
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 0,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P042 L5 reworded «السلم بيسحب» (المشط heard el-mushuut)"
+   "why": "T010 L0 reworded «أكتر من ربعمية يوم… ولا حد صدّقه» (وتلاتين/محدش unlike_moaz x3)"
   },
   {
-   "code": "FS-P042",
-   "base": "gpu_takes_d16/FS-P042",
-   "line": 5,
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 0,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P042 L5 reworded «السلم بيسحب» (المشط heard el-mushuut) [backup 1]"
+   "why": "T010 L0 reworded «أكتر من ربعمية يوم… ولا حد صدّقه» (وتلاتين/محدش unlike_moaz x3) [backup 1]"
+  },
+  {
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 0,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "T010 L0 reworded «أكتر من ربعمية يوم… ولا حد صدّقه» (وتلاتين/محدش unlike_moaz x3) [backup 2]"
+  },
+  {
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 6,
+   "words": "*",
+   "k": 24,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "T010 L6 retry (التيار ear_bad x2), k24"
+  },
+  {
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 6,
+   "words": "*",
+   "k": 24,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "T010 L6 retry (التيار ear_bad x2), k24 [backup 1]"
+  },
+  {
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 9,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "T010 L9 retry for a take with no الجاية flag"
+  },
+  {
+   "code": "FS-P045",
+   "base": "gpu_takes_d16/FS-P045",
+   "line": 8,
+   "words": "*",
+   "k": 24,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "P045 L8 retry 3 k24"
   }
  ]
 }
