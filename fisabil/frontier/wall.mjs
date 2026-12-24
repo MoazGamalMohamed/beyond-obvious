@@ -1,0 +1,9 @@
+// the wall «مستحيل» breaks: every stone is a rigid body (Rapier). Baked once -> wall.bin (frames x stones x [x y z qx qy qz qw])
+import R from '@dimforge/rapier3d-compat'; import fs from 'fs';
+await R.init(); const J = JSON.parse(fs.readFileSync('/tmp/w/r/letters.json')), D = 1.2, w = new R.World({ x: 0, y: -9.8, z: 0 }); w.timestep = 1 / 120;
+w.createCollider(R.ColliderDesc.cuboid(60, 1, 60).setTranslation(0, -1, 0).setFriction(.8).setRestitution(.15));
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; const B = J.cells.map(c => { const [cx, cy] = c.c, b = w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(cx, cy, 0).setAngularDamping(.15)); const P = []; for (const [x, y] of c.p) for (const z of [-D / 2, D / 2]) P.push((x - cx) * .985, (y - cy) * .985, z); w.createCollider(R.ColliderDesc.convexHull(new Float32Array(P)).setDensity(1).setFriction(.6).setRestitution(.2), b); return b; });
+// blast from behind the middle: strong near the centre, weak at the edges, toward the viewer (+z)
+const O = [0, 4.4, -2.2]; B.forEach((b, i) => { const [x, y] = J.cells[i].c, d = [x - O[0], y - O[1], 2.2], l = Math.hypot(...d), k = 46 / (1 + Math.pow(l / 3.4, 2.1)), v = [d[0] / l * k * .75 + (rnd() - .5) * 1.4, d[1] / l * k * .7 + 2.4 + rnd() * 2, d[2] / l * k * .95 + 1.5]; b.setLinvel({ x: v[0], y: v[1], z: v[2] }, true); b.setAngvel({ x: (rnd() - .5) * 9, y: (rnd() - .5) * 9, z: (rnd() - .5) * 7 }, true); });
+const F = 60 * 5, n = B.length, A = new Float32Array(F * n * 7); for (let f = 0; f < F; f++) { B.forEach((b, i) => { const p = b.translation(), q = b.rotation(); A.set([p.x, p.y, p.z, q.x, q.y, q.z, q.w], (f * n + i) * 7); }); w.step(); w.step(); }
+fs.writeFileSync('/tmp/w/r/wall.bin', Buffer.from(A.buffer)); console.log(F, n, A.byteLength / 1e6, 'MB');
