@@ -305,7 +305,7 @@ def s_tells(S, T):
             PH.append((E, h, q, j))
     b = insp(cap=False)
     H_ = bpy.data.objects["b_head"]
-    K.tube("hdp", [(.335 * math.cos(a), .02, .05 + .33 * math.sin(a)) for a in np.linspace(-.1, PI + .1, 24)], .022, INK(), H_)
+    K.tube("hdp", [(.355 * math.cos(a), .02, .20 + .35 * math.sin(a)) for a in np.linspace(-.1, PI + .1, 24)], .022, INK(), H_)
     for q in (-1, 1):
         cyl(S0.TOM(), H_, (q * .335, .02, .0), .11, .08, (0, PI / 2, 0))
     PD = []

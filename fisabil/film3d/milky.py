@@ -65,7 +65,8 @@ def insp(cap=True, bag=True):
     b = P.burghi(cap=False, pillow=False)
     H_, B = bpy.data.objects["b_head"], bpy.data.objects["b_body"]
     if cap:
-        C = K.empty("cap", (0, .02, .245), H_)
+        C = K.empty("cap", (0, .02, .40), H_)
+        C.scale = (1.15,) * 3
         C.rotation_euler = (-.10, .06, 0)
         V.lathe("cpt", [(.225, 0), (.232, .075), (.262, .135), (.250, .165), (.12, .195), (0, .198)], PETR(), C, n=70)
         ring(MUST(), C, (0, 0, .045), .231, .013)

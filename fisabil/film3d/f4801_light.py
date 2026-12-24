@@ -152,7 +152,7 @@ def s_who(S, T):
         g = seg(u, .50, .58)
         bu(T, t, lt, b, lerp(-.05, .38, g), 3.72, lerp(.0, .55, g), z=z0 + .10, look=(.4 * g, -.3 - .4 * g), wide=1.75 - .4 * g, brow=lerp(1.5, -.5, g), tilt=.05 * math.sin(16 * t) * (1 - g), nod=.10 * g, arms=(lerp(2.6, 1.8, g), lerp(2.6, 1.9 + .3 * kn, g)), blink=lt - 2.4)
         if C:
-            C.location.z = .245 + .16 * max(0, math.sin(PI * seg(u, .05, .18)))
+            C.location.z = .40 + .16 * max(0, math.sin(PI * seg(u, .05, .18)))
         dolly(ease(seg(u, .0, .7)), (.0, 1.75, 1.45), (-.35, -1.05, 1.95), (.0, 3.8, 1.35), (.10, 4.4, .72), 27, (.0, -.05))
         return {}
     return anim

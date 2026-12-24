@@ -345,11 +345,11 @@ def s_owner(S, T):
     hb(O.WOOD(1), None, (0, 4.6, .92), (2.75, .36, .03), bevel=.015)
     b = insp(cap=False, bag=False)
     H_ = bpy.data.objects["b_head"]
-    V.lathe("cok", [(.235, 0), (.245, .16), (.0, .16)], CREAM(), H_, n=60).location = (0, .02, .22)
+    V.lathe("cok", [(.235, 0), (.245, .16), (.0, .16)], CREAM(), H_, n=60).location = (0, .02, .38)
     for i in range(7):
         a = 2 * PI * i / 7
-        ball(CREAM(), H_, (.15 * math.cos(a), .02 + .15 * math.sin(a), .43), .125)
-    ball(CREAM(), H_, (0, .02, .48), .14)
+        ball(CREAM(), H_, (.15 * math.cos(a), .02 + .15 * math.sin(a), .59), .125)
+    ball(CREAM(), H_, (0, .02, .64), .14)
     PA = []
     for i in range(12):
         E = K.empty("pan", (0, 0, -9))

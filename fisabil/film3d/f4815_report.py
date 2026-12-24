@@ -474,7 +474,7 @@ def s_never(S, T):
     z = Y0.ziad((-1.55, 4.3, 0))
     spt = K.light("AREA", (0, 4.2, 3.4), 45, (1, .84, .55), .9, tgt=(0, 6.3, 1.8))
     keylight(1.1, (0, 2.8, 1.5))
-    assert spt
+    spt.visible_glossy = False
 
     def anim(t, lt, u):
         n = 5.

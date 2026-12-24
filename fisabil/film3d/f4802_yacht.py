@@ -264,7 +264,7 @@ def s_upside(S, T):
         k = ease(seg(u, .12, .46))
         bu(T, t, lt, b, -.05, 3.74, .15, z=z0 + .10, look=(.5 * math.sin(2 * t), .4 * k), wide=1.5, brow=1.1, tilt=.35 * math.sin(1.5 * t) * k, arms=(lerp(1.8, 2.9, k), lerp(1.8, 2.3, k)), blink=lt - 1.6)
         if C:
-            C.location.z = .245 + .30 * k * (.8 + .2 * math.sin(4 * t))
+            C.location.z = .40 + .30 * k * (.8 + .2 * math.sin(4 * t))
             C.rotation_euler.y = .06 + .5 * k
         BI.location, BI.rotation_euler = (.62, 3.34, z0 + lerp(1.0, 1.18, k)), (0, 2 * PI * ease(seg(u, .5, .85)), .2)
         a = PI * k
