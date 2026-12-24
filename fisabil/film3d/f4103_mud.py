@@ -103,7 +103,7 @@ def s_home(S, T):
     """Burghi's idea of it: a parlour under a stone; the lady, late for the market, slides out of the round door with a basket; on the armchair, in a knitted cosy, the egg stays behind and hops with rage."""
     P.air("rom41", .75, (0, 3, 1.))
     U.planks(-2, 6, 5., 0)
-    V.lathe("rom", [(3.2, 0), (3.1, 1.2), (2.4, 2.4), (1.2, 3.0), (0, 3.15)], K.pbr("e_ston", (.46, .27, .11), .95, bump=.8, bscale=6, col2=(.34, .21, .09), cscale=2.), None, n=90).location = (0, 3.4, 0)
+    V.lathe("rom", [(4.3, 0), (4.2, 1.2), (3.3, 2.7), (1.8, 3.4), (0, 3.6)], K.pbr("e_ston", (.46, .27, .11), .95, bump=.8, bscale=6, col2=(.34, .21, .09), cscale=2.), None, n=90).location = (0, 1.6, 0)
     keylight(.85, (0, 3, .9))
     K.light("POINT", (-.95, 3.6, 1.75), 45, (1, .66, .28), .12)
     V.armchair((-.75, 3.35, 0), .35, (.085, .20, .085))
@@ -200,7 +200,7 @@ def s_pram(S, T):
                 K.tube("psp", [(0, 0, 0), (.17 * math.cos(i * PI / 3), 0, .17 * math.sin(i * PI / 3))], .006, GOLD(), e_)
             WH.append(e_)
     K.tube("phn", [(-.50, -.24, .82), (-.88, -.24, 1.08), (-.88, .24, 1.08), (-.50, .24, .82)], .018, S0.WALN(0), PR)
-    CL = K.empty("cld", (.02, -.05, .82), PR)
+    CL = K.empty("cld", (-.16, -.09, .84), PR)
     r = random.Random(3)
     for i in range(16):
         a, c = r.uniform(0, 6.28), r.uniform(-.4, 1)

@@ -173,7 +173,7 @@ def s_scale(S, T):
     ring(TOM(), ID, (0, 0, .05), .047, .010, (0, PI / 2, 0))
     for s in (-1, 1):
         ball(TOM(), ID, (.0, s * .035, .105), (.014, .035, .020), (s * .4, 0, 0))
-    b, f = S0.burghi(), _roman((1.15, 4.0, 0), -.3)
+    b, f = S0.burghi(), _roman((-1.45, 4.0, 0), .35)
     SP = S0.Splash(80, seed=8, r=.026)
 
     def anim(t, lt, u):
@@ -196,8 +196,8 @@ def s_scale(S, T):
         SP.set(lt, td + .06, (L0.x, L0.y, 1.6), .6)
         h = seg(u, .16, .46)
         ID.location = l3((.62, 2.35, 1.35), (.70, 2.96, 1.62), h) if q < -.10 else (PN[1].location.x, 2.96, PN[1].location.z + .03) if q >= 0 else l3((.70, 2.96, 1.62), (PN[1].location.x, 2.96, PN[1].location.z + .03), 1 + q / .10)
-        bu(T, t, lt, b, .28 if False else .55, 2.15, .15 + .3 * (u > .55), z=-.05, look=(.2 - .8 * (q > 0), .2 + .5 * (q > .05)), wide=.5 + .8 * (q > 0), brow=.7, tilt=.08 * math.sin(2 * t), arms=(.7, lerp(.7, 1.45, h) - .6 * (q > .1)), blink=lt - .8)
-        f.pose(t, look=(-.5, .2 + .5 * (q > .05)), brow=.2 + .7 * (q > 0), wide=.3 + .6 * (q > 0), a=(.34, -.34, .84), b=(-.34, -.36, .90 + .5 * (q > 0)), blink=lt - 1.2)
+        bu(T, t, lt, b, 1.42, 2.45, -.45, z=.0, look=(-.3 - .4 * (q > 0), .2 + .5 * (q > .05)), wide=.5 + .8 * (q > 0), brow=.7, tilt=.08 * math.sin(2 * t), arms=(lerp(.7, 1.45, h) - .6 * (q > .1), .7), blink=lt - .8)
+        f.pose(t, look=(.5, .2 + .5 * (q > .05)), brow=.2 + .7 * (q > 0), wide=.3 + .6 * (q > 0), a=(.34, -.34, .84), b=(-.34, -.36, .90 + .5 * (q > 0)), blink=lt - 1.2)
         dolly(u, (-.95, -.75, 1.35), (.15, -.95, 1.55), (.0, 3.0, 1.30), (0, 3.0, 1.45), 22, (-.05, .05))
         return {}
     return anim
@@ -296,7 +296,7 @@ def s_dew(S, T):
     r = random.Random(6)
     gm = [K.pbr("e_bg%d" % i, c, .45, coat=.5, sss=.2, col2=tuple(1.5 * q for q in c), cscale=2) for i, c in enumerate(((.085, .20, .030), (.13, .25, .040), (.055, .15, .030)))]
     DP = []
-    dm = K.pbr("e_dew", (.86, .92, .66), .02, coat=1., alpha=.22, emit=(1, .72, .30), es=.06)
+    dm = K.pbr("e_dew", (.86, .92, .66), .02, coat=1., alpha=.10, emit=(1, .72, .30), es=.05)
     for i in range(20):
         x, y = -3.2 + .34 * i + r.uniform(-.1, .1), r.uniform(2.6, 6.2)
         h, b_ = r.uniform(2.4, 4.4), r.uniform(-1., 1.)

@@ -638,7 +638,7 @@ def disc(par=None, loc=(0, 0, 0), r=.30, rot=(0, 0, 0)):
     """A gold record in the x-y plane: grooves, a label, a hole. Returns its empty."""
     E = K.empty("dsk", loc, par)
     E.rotation_euler = rot
-    m = mat("s_dsg", (.86, .54, .11), .20, metal=.85, coat=.6)
+    m = mat("s_dsg", (.95, .58, .09), .26, metal=.45, coat=.6)
     p = [(0, -.004), (r, -.004), (r, .004)]
     n = 46
     for i in range(n):
