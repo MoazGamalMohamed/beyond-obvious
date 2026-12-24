@@ -699,9 +699,9 @@ def gateknock():
     return _seq(4.4, [(.1, _wood(110, 9), 1.1), (.55, _wood(110, 9), 1.1), (1.0, _wood(110, 9), 1.2), (1.7, _pour(1.8, 200, 800), .4), (2.4, _bub(), .5), (3.5, _creak(.6, 240, 190), .6)])
 
 
-def oldtonew():
-    """A glass bell curls up... and is a baby."""
-    return _seq(4.4, [(.0, _sea(3.8), .4), (.8, _creak(.5, 180, 150), .3), (1.8, _tone(((0, 440), (.8, 165)), .9, .06, .2), .3), (2.8, _plop(280), .7), (2.9, _ping([659, 784, 1047, 1319], 1.1, 5), .4), (3.6, _peep(780), .4)])
+def seaoflight():
+    """A gate open on a sea that shines; a small boat; pages."""
+    return _seq(4.4, [(.0, _sea(3.8), .6), (.9, _pour(.5, 300, 1100), .4), (1.2, _ping([392, 523, 659], 1.6, 3), .35), (2.4, _sheet(.35), .5), (3.0, _creak(.4, 170, 200), .25)])
 
 
 NEW = {f.__name__: f for f in (
@@ -712,7 +712,7 @@ NEW = {f.__name__: f for f in (
     shyscrap, scatter, wheelshoe, twobongs, earsprings, twolamps, twoshoes, blackhorn, songruns, latematch, twodoors, twoflags, coachback, hundrednights, shakemoneybox, threeboxes, earshop,
     dishballet, dishcrown, finesilence, sleepingplain, hundredquills, throneofbooks, birdswarm, catscreen, hotsender, owlbox, wrongstreet, letterheap, lastbird, gallopstop, nibble, molehill,
     velvetlawn, tockball, pageflash, pageflood, tencakes, realknight, beadcurtain, thousanddrawers, scaletips, fanwave, coldclouds, ticklecloud, flarewhip, cloudlamp, cloudrolls, veilshop,
-    barrierdown, sixarms, onedart, relicpen, weatherhouse, changebulb, divestars, stillalive, morningbroom, threedots, lampstairs, dishflowers, dreambubble, pensup, wowslide, gateknock, oldtonew)}
+    barrierdown, sixarms, onedart, relicpen, weatherhouse, changebulb, divestars, stillalive, morningbroom, threedots, lampstairs, dishflowers, dreambubble, pensup, wowslide, gateknock, seaoflight)}
 assert not set(NEW) & set(FX.FX), set(NEW) & set(FX.FX)
 FX.FX.update(NEW)
 
@@ -819,7 +819,7 @@ def v15(T):
     w, e, g = _g(T)
     return (moves(T, "LMCMLMLCL"),
             [("morningbroom", .05, 0), ("threedots", w(1) - .15, 0), ("lampstairs", w(2) - .15, 0), ("dishflowers", w(3) - .15, 0), ("dreambubble", w(4) - .15, 0),
-             ("pensup", w(5) - .15, 0), ("wowslide", w(6) - .15, 0), ("gateknock", w(7) - .15, 0), ("oldtonew", w(8) - .15, 0), ("goldswell", w(8, -1), -10)])
+             ("pensup", w(5) - .15, 0), ("wowslide", w(6) - .15, 0), ("gateknock", w(7) - .15, 0), ("seaoflight", w(8) - .15, 0), ("goldswell", w(8, -1), -10)])
 
 
 SCENES = {f"v{i:02d}": globals()[f"v{i:02d}"] for i in range(1, 16)}

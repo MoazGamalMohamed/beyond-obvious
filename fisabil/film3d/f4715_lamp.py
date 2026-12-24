@@ -1,6 +1,6 @@
 """FILM 47, scene 15: the lamp on the stairs.
 
-Lines: 0 B and so... we did not find the owner of the shoe! | 1 Z do not say that... say we have not found her yet! | 2 B I shall leave the shoe on the stairs... and the lamp lit! | 3 Z every night... many dishes listen to the sky! | 4 B and if somebody sings there... once more? | 5 Z we shall take the red pen... and write one word! | 6 B we write... wow! then we cry for joy! | 7 Z did you hear? somebody is knocking at the palace door! | 8 Z follow us. for in the next film, an animal of the sea... each time it grows old, turns back into a child!"""
+Lines: 0 B and so... we did not find the owner of the shoe! | 1 Z do not say that... say we have not found her yet! | 2 B I shall leave the shoe on the stairs... and the lamp lit! | 3 Z every night... many dishes listen to the sky! | 4 B and if somebody sings there... once more? | 5 Z we shall take the red pen... and write one word! | 6 B we write... wow! then we cry for joy! | 7 Z did you hear? somebody is knocking at the palace door! | 8 Z follow us. for in the next film, there is a night when the whole sea lit up!"""
 import math
 import random
 
@@ -434,63 +434,49 @@ def s_knock(S, T):
 
 
 def s_next(S, T):
-    """The next film: the door is open, behind it the sea by night; in the water light a round glass bell with many threads, old, wrinkled, with a walking stick and spectacles; it curls up into a ball... and out comes a baby one with a dummy; both heroes gape; the shoe sings once."""
-    P.air("nite47", 1.15)
-    stars(260, 311)
-    Se = Sea()
-    hb(GILD(), None, (-1.95, 4.9, 1.4), (.09, .10, 1.5), bevel=.02)
-    hb(GILD(), None, (2.25, 4.9, 1.4), (.09, .10, 1.5), bevel=.02)
-    ring(GILD(), None, (.15, 4.9, 2.55), 2.1, .07, (PI / 2, 0, 0))
-    hb(MARB(1), None, (.1, 2.6, -.06), (4, 1.1, .10), bevel=.02)
-    J_ = K.empty("jel", (0, 0, 0))
-    gm = K.pbr("b_jly", (.30, .66, .42), .1, alpha=.30, coat=.6, emit=(.55, .95, .45), es=.10)
-    im = K.pbr("b_jli", (.80, .20, .06), .5, emit=(1, .36, .10), es=.30)
-    BL = V.lathe("jbl", [(0, .52), (.20, .49), (.36, .38), (.45, .18), (.46, .0), (.42, -.04), (.38, .12), (.28, .30), (0, .40)], gm, J_, n=90)
-    ball(im, J_, (0, 0, .22), (.13, .13, .15))
-    n = 22
-    TH = [(K.tube("jth", [(0, 0, 0)] * 14, .010, CREAM(), J_, [1, .8, .5, .2]), 2 * PI * i / n) for i in range(n)]
-    WR = [ring(gm, J_, (0, 0, .12 + .09 * i), .455 - .035 * i * i * .5, .012) for i in range(3)]
-    ey = Eyes(J_, (0, -.43, .20), .95)
-    GL = K.empty("gls", (0, -.50, .20), J_)
-    for q in (-1, 1):
-        ring(GILD(), GL, (q * .10, 0, 0), .095, .010, (PI / 2, 0, 0))
-    ST = K.empty("stk", (.60, -.25, 0), J_)
-    K.tube("stk", [(0, 0, -.55), (0, 0, .10), (-.05, 0, .20), (-.14, 0, .18)], .022, O.WOOD(0), ST)
-    DM = K.empty("dum", (0, -.48, .06), J_)
-    ring(S0.TOM(), DM, (0, -.03, 0), .045, .012, (PI / 2, 0, 0))
-    ball(MUST(), DM, (0, 0, 0), (.055, .02, .045))
-    jl = K.light("POINT", (0, 0, 0), 22, (.62, 1., .50), .2)
-    SP = [(ball(glow("b_spk", (1, .76, .36), 2.2), None, (0, 0, -9), .018), i) for i in range(26)]
+    """The next film: the gate is open and behind it the whole sea shines by night, pale green as a lamp behind milk, to the edge of the world; a small dark boat rows over light; Burghi puts his wheel in: his ripple is brighter still; he opens a book and reads by the sea."""
+    P.air("nite47", .75)
+    stars(330, 311)
+    n, m = 60, 90
+    q, x = np.meshgrid(np.linspace(0, 1, n), np.linspace(-1, 1, m), indexing="ij")
+    X, Y = x * (3 + 24 * q), 3.95 + 30 * q ** 1.7
+    mk = K.pbr("b_mlk", (.34, .46, .24), .35, emit=(.62, .90, .46), es=.34)
+    WT = K.mesh("mlk", np.zeros((n * m, 3)), OK.grid(m, n), mk, None)
+    hb(MARB(1), None, (.1, 2.75, -.06), (5, 1.2, .10), bevel=.02)
+    for x0 in (-1.95, 2.25):
+        hb(GILD(), None, (x0, 3.92, 1.4), (.09, .10, 1.5), bevel=.02)
+    K.tube("arc", [(.15 + 2.1 * math.cos(a), 3.92, 2.75 + .8 * math.sin(a)) for a in np.linspace(0, PI, 40)], .07, GILD(), None)
+    BT = rowboat()
+    BE = BT if hasattr(BT, "location") else BT[0]
+    RP = [ring(glow("b_rpl", (.80, 1., .62), 1.1), None, (0, 0, -9), 1., .014, (0, 0, 0)) for _ in range(6)]
+    SP = [(ball(glow("b_plk", (.80, 1., .60), 1.6), None, (0, 0, -9), .016), i) for i in range(70)]
+    BK = K.empty("bok", (0, 0, 0))
+    for w in (-1, 1):
+        hb(CREAM(), BK, (w * .105, 0, .012), (.10, .012, .13), (0, 0, w * .28), bevel=.003)
+        hb(S0.TOM(), BK, (w * .108, .020, .012), (.108, .006, .138), (0, 0, w * .28), bevel=.003)
     b = prince()
-    z = B0.ziad((-1.05, 3.45, .04))
-    keylight(1.15, (0, 2.8, 1.3))
-    assert BL and WR
+    z = B0.ziad((-1.05, 3.15, .04))
+    keylight(1.0, (0, 2.8, 1.3))
 
     def anim(t, lt, u):
-        Se.put(t, [])
-        cu = ease(seg(u, .50, .60))
-        ba = ease(seg(u, .64, .74))
-        s = lerp(lerp(1.15, .42, cu), .72, ba)
-        rise = ease(seg(u, .05, .26))
-        c = Vector((.30, 5.0, lerp(-.8, 1.20, rise) + .06 * math.sin(2 * t)))
-        J_.location, J_.rotation_euler = c, (4 * PI * cu * (cu < 1), 0, .15 * math.sin(1.4 * t))
-        p = .07 * math.sin(4.2 * t)
-        J_.scale = (s * (1 + p), s * (1 + p), s * (1 - p))
-        for o in WR + [GL, ST]:
-            o.scale = (max(.001, 1 - cu),) * 3
-        DM.scale = (max(.001, ba) * 1.4,) * 3
-        ey.put(look=(-.3, -.1), wide=lerp(.45, 1.5, ba), blink=lt - 1.6 if ba == 0 else lt - 6.5, brow=lerp(-.5, 1.1, ba))
-        for o, a in TH:
-            L_ = lerp(.85, .30, cu) + .10 * ba
-            A.pts(o, [((.40 - .08 * q) * math.cos(a) + .06 * q * math.sin(3 * t + 5 * q + a), (.40 - .08 * q) * math.sin(a), -.03 - L_ * q + .02 * math.cos(3 * t + 6 * q + 2 * a)) for q in np.linspace(0, 1, 14)])
-        jl.location = c + Vector((0, -.7, .2))
-        f = seg(u, .62, .84)
+        A.put(WT, np.stack([X, Y, -.02 + (.02 + .16 * q) * np.sin(1.3 * X + 1.1 * t) * np.cos(.9 * Y - .9 * t) + .012 * np.sin(5 * X + 3 * t + 2 * Y)], -1).reshape(-1, 3))
+        BE.location, BE.rotation_euler = (lerp(3.4, 1.4, u), 12.5, .05 + .04 * math.sin(1.7 * t)), (.04 * math.sin(1.5 * t), .05 * math.sin(1.2 * t), .5)
+        g = seg(u, .10, .24)
+        k = ease(seg(u, .46, .60))
+        by = lerp(3.25, 4.25, ease(g))
+        bu(T, t, lt, b, .85, by, lerp(-.5, -.25, k), z=.03 * (1 - g), look=(-.1, lerp(-.5, -.35, k)), wide=lerp(1.6, 1.1, k), brow=lerp(1.4, .7, k), tilt=.05 * math.sin(3 * t), nod=.08, arms=(lerp(2.4, 1.9, k), lerp(2.4, 1.9, k)), blink=lt - 1.8)
+        BK.location, BK.scale = (.78, by - .46, .95 + .012 * math.sin(3 * t)), (max(.001, k) * 1.25,) * 3
+        BK.rotation_euler = (-.55, 0, -.20)
+        for i, o in enumerate(RP):
+            f = (.45 * t + i / 6) % 1
+            o.location, o.scale = (.85, 4.25, .02) if g > .6 else (0, 0, -9), (.10 + 1.1 * f, .10 + 1.1 * f, .5 * (1 - f) + .01)
         for o, i in SP:
-            a = 2 * PI * i / 26
-            o.location = c + Vector((1.2 * f * math.cos(a), -.5, 1.0 * f * math.sin(a))) if 0 < f < 1 else (0, 0, -9)
-        g = seg(u, .60, .70)
-        zi(T, t, z, (lerp(.46, .34, g), -.16, lerp(1.25, 1.42, g), .1, .4), (-.30, -.24, lerp(1.0, 1.35, g), -.1, .4), 1, yaw=.50, brows=lerp(.7, 1.4, g), blink=lt - 2.6)
-        bu(T, t, lt, b, 1.40, 3.45, -.45, z=.04, look=(-.5, .2), wide=lerp(1.2, 1.7, g), brow=lerp(.6, 1.4, g), tilt=.04 * math.sin(3 * t), arms=(1.8 + .7 * g, 1.8 + .7 * g), blink=lt - 1.8)
-        dolly(u, (-.25, -.65, 1.15), (.20, -.35, 1.45), (.15, 4.6, 1.15), (.15, 4.6, 1.22), 26, (-.05, .05))
+            f = (.12 * t + .31 * i) % 1
+            a = 2.4 * i
+            o.location = (.3 + 2.6 * math.cos(a) * ((i % 9) / 9 + .1), 5.4 + 1.3 * math.sin(a), .06 + .9 * f)
+            o.scale = (math.sin(PI * f) + .01,) * 3
+        e = seg(u, .05, .15)
+        zi(T, t, z, (lerp(.32, .50, e), lerp(-.26, .0, e), lerp(1.0, 1.36, e), .1, .4), (-.30, -.24, 1.0, -.1, .4), 1, yaw=.55, brows=1.1, blink=lt - 2.6)
+        dolly(u, (-.25, -.95, 1.35), (.20, -.45, 1.55), (.15, 4.6, 1.02), (.15, 4.6, 1.10), 25, (-.05, .05))
         return {}
     return anim
