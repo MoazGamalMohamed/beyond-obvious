@@ -13,6 +13,7 @@ try:
     import godwit as P
     import grove as GR
     import kit as K
+    import marac as L
     import lost as O
     import neigh as G
     import nerves as W
@@ -268,7 +269,7 @@ def s_end(S, T):
             p = Vector((-.75 + (q[i, 0] - .5) * 3.6 * min(1, d), 2.4 - .5 * q[i, 1], w + 1.7 + 2.0 * d * (.7 + .5 * q[i, 2]) - 1.2 * d * d)) if d > 0 else Vector((0, 0, -9))
             o.location = p if p.z > w + .05 else (p.x, p.y, w + .06)
             o.rotation_euler = (7 * d + i, 5 * d, i)
-        z.location = (.98, 3.75, w)
+        z.location = (.98, lerp(4.15, 3.72, up), w)
         zi(T, t, z, (.44, -.34, 1.50, .3, .3), (-.28, -.44, 1.46 + .05 * math.sin(6 * t), -.1, .6), 1, yaw=-.30, brows=-.3, blink=lt - 3.2)
         e.put(S0.even([(1.75, 2.6, w + .95 + .02 * math.sin(3 * t)), (1.78, 2.75, w + .7), (1.85, 2.9, w + .3), (1.6, 2.9, w + .10), (1.2, 2.8, w + .10), (1.5, 2.6, w + .10), (1.9, 2.7, w + .10)]), t, look=(-.6, .1), wide=.5, yaw=-.6, blink=lt - 1.6, brow=.8)
         dolly(u, (.55, -.85, 1.05), (-.30, -.55, 1.40), (0, 3.2, 1.10), (.05, 3.2, 1.12), 22, (.05, -.04))

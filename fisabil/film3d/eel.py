@@ -195,6 +195,8 @@ class Eel:
         self.H.location = Q_[0]
         self.H.rotation_euler = (nod, tilt, yaw)
         b = self.big
+        if self.S:                                                      # the bonnet sits above the large eyes
+            self.S.location.z, self.S.scale = .082 + .042 * b, (1 + .32 * b,) * 3
         self.Z5.look(self.ey, look[0], look[1], .044, blink, wide)
         for i, (e, _) in enumerate(self.ey):
             sg = 1 if i else -1
@@ -666,3 +668,22 @@ class Splash:
         X = np.array(p) + self.v * k * max(q, 0) + np.array((0, 0, -4.4)) * max(q, 0) ** 2
         on = (q > 0) & (X[:, 2] > p[2] - .05)
         self.D.set(X, self.r * self.s * on + 1e-5)
+
+
+def trunk(par=None, loc=(0, 0, 0), s=1.):
+    """A small travelling trunk with brass corners; returns (E, lid) - the lid opens by rotation x."""
+    E = K.empty("trk", loc, par)
+    E.scale = (s,) * 3
+    m = mat("e_trk", (.34, .13, .040), .6, coat=.5, bump=.4, bscale=20)
+    for a in ((.40, .02, .17, 0, -.24), (.40, .02, .17, 0, .24)):
+        hb(m, E, (0, a[4], .17), a[:3], bevel=.012)
+    for x in (-.39, .39):
+        hb(m, E, (x, 0, .17), (.02, .24, .17), bevel=.012)
+    hb(m, E, (0, 0, .02), (.40, .24, .02), bevel=.005)
+    L_ = K.empty("tkl", (0, .25, .34), E)
+    hb(m, L_, (0, -.25, .05), (.41, .26, .05), bevel=.04)
+    for x in (-.22, .22):
+        hb(O.BRASS(), L_, (x, -.25, .052), (.03, .265, .055), bevel=.01)
+        hb(O.BRASS(), E, (x, -.262, .17), (.03, .006, .17), bevel=.002)
+    ring(O.BRASS(), L_, (0, -.52, .0), .05, .012, (PI / 2, 0, 0))
+    return E, L_

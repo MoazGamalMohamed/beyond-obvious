@@ -63,25 +63,6 @@ def _room(k=1., tgt=(0, 3, 1.1), wall=4.8, look="tri41", c=(.13, .22, .085), rug
     keylight(.9 * k, tgt)
 
 
-def _trunk(par=None, loc=(0, 0, 0), s=1.):
-    """A small travelling trunk with brass corners; returns (E, lid) - the lid opens by rotation x."""
-    E = K.empty("trk", loc, par)
-    E.scale = (s,) * 3
-    m = mat("e_trk", (.34, .13, .040), .6, coat=.5, bump=.4, bscale=20)
-    for a in ((.40, .02, .17, 0, -.24), (.40, .02, .17, 0, .24)):
-        hb(m, E, (0, a[4], .17), a[:3], bevel=.012)
-    for x in (-.39, .39):
-        hb(m, E, (x, 0, .17), (.02, .24, .17), bevel=.012)
-    hb(m, E, (0, 0, .02), (.40, .24, .02), bevel=.005)
-    L_ = K.empty("tkl", (0, .25, .34), E)
-    hb(m, L_, (0, -.25, .05), (.41, .26, .05), bevel=.04)
-    for x in (-.22, .22):
-        hb(O.BRASS(), L_, (x, -.25, .052), (.03, .265, .055), bevel=.01)
-        hb(O.BRASS(), E, (x, -.262, .17), (.03, .006, .17), bevel=.002)
-    ring(O.BRASS(), L_, (0, -.52, .0), .05, .012, (PI / 2, 0, 0))
-    return E, L_
-
-
 def s_parlour(S, T):
     """At the bottom of the well is a parlour: the lady in a rocking chair, a shawl round her, knits; the ball of wool rolls away; Burghi stands before the door with spread arms and lets nobody out."""
     _room(1.)
@@ -603,10 +584,10 @@ def s_dinner(S, T):
 def s_leave(S, T):
     """At the round door of the well: a tiny trunk stands packed; Burghi has taken off his cap and kneels; she, silver, with huge eyes, sets the straw bonnet straight, gives him the tip of her tail like a hand; he kisses it."""
     _room(1.05, rug=True)
-    cyl(glow("e_dor", (.96, .62, .24), .85), None, (.35, 4.62, 1.30), 1.02, .04, (PI / 2, 0, 0), 90)
-    ring(S0.WALN(1), None, (.35, 4.55, 1.30), 1.06, .10, (PI / 2, 0, 0))
-    K.light("AREA", (.35, 4.3, 1.6), 60, (1, .74, .36), 1.4, (.2, 2.8, .8)).visible_glossy = False
-    TK, LI = _trunk(None, (.95, 2.45, 0), .9)
+    cyl(glow("e_dor", (.96, .62, .24), .85), None, (.35, 4.40, 1.30), 1.02, .04, (PI / 2, 0, 0), 90)
+    ring(S0.WALN(1), None, (.35, 4.34, 1.30), 1.06, .10, (PI / 2, 0, 0))
+    K.light("AREA", (.35, 4.1, 1.6), 60, (1, .74, .36), 1.4, (.2, 2.8, .8)).visible_glossy = False
+    TK, LI = S0.trunk(None, (.95, 2.45, 0), .9)
     TK.rotation_euler.z = -.35
     ball(TOM(), TK, (.1, 0, .36), (.09, .06, .05))
     e, b, z = Eel(r=.088), S0.burghi(hat=False), S0.ziad()
