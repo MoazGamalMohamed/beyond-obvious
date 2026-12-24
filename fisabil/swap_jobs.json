@@ -1,66 +1,35 @@
 {
- "shards": 5,
+ "shards": 3,
  "jobs": [
   {
-   "code": "FS-A19",
-   "base": "gpu_takes_d16/FS-A19",
-   "line": 3,
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 9,
    "words": "*",
-   "k": 16,
+   "k": 10,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "moaz Dec 24 20:23Z: «شَبَه» fatha ش+ب (airs Dec 25 17Z)"
+   "why": "T010 L9 retry k10 (k24 hit 350-min cap); airs Dec 25 18:30Z"
   },
   {
-   "code": "FS-A19",
-   "base": "gpu_takes_d16/FS-A19",
-   "line": 3,
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 9,
    "words": "*",
-   "k": 16,
+   "k": 12,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "moaz Dec 24 20:23Z: «شَبَه» fatha ش+ب (airs Dec 25 17Z) [backup]"
+   "why": "T010 L9 retry k12 (k24 hit 350-min cap); airs Dec 25 18:30Z"
   },
   {
-   "code": "FS-A19",
-   "base": "gpu_takes_d16/FS-A19",
-   "line": 5,
+   "code": "FS-T010",
+   "base": "gpu_takes_d16/FS-T010",
+   "line": 9,
    "words": "*",
-   "k": 16,
+   "k": 14,
    "min_clean": 1,
    "keep_top": 2,
-   "ref": {
-    "wav": "refs_ep/A19_E_L0L2.wav",
-    "text": "البرق لَو ضَرَبْنِي، خَلَاص كِدَه؟ بِجَدّ؟ طَب وِبِيِبْأَى فِيه أثر؟",
-    "who": "E"
-   },
-   "why": "moaz Dec 24 20:23Z: third voice on «سبعة» → clone her own L0+L2"
-  },
-  {
-   "code": "FS-A19",
-   "base": "gpu_takes_d16/FS-A19",
-   "line": 5,
-   "words": "*",
-   "k": 16,
-   "min_clean": 1,
-   "keep_top": 2,
-   "ref": {
-    "wav": "refs_ep/A19_E_L0L2.wav",
-    "text": "البرق لَو ضَرَبْنِي، خَلَاص كِدَه؟ بِجَدّ؟ طَب وِبِيِبْأَى فِيه أثر؟",
-    "who": "E"
-   },
-   "f0": 254,
-   "why": "A19 L5 third voice, ref + f0 254 (her L2)"
-  },
-  {
-   "code": "FS-A19",
-   "base": "gpu_takes_d16/FS-A19",
-   "line": 5,
-   "words": "*",
-   "k": 16,
-   "min_clean": 1,
-   "keep_top": 2,
-   "why": "A19 L5 third voice, plain whole line"
+   "why": "T010 L9 retry k14 (k24 hit 350-min cap); airs Dec 25 18:30Z"
   }
  ]
 }
