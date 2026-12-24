@@ -89,7 +89,7 @@ def s_far(S, T):
     SN = ball(glow("s_far", (1, .84, .50), 5.), None, (3.4, 20, 2.6), .085)
     ha = [K.prim("uv_sphere", "hlo", glow("s_hl%d" % i, (1, .66, .28), (.10, .05)[i]), None, loc=(3.4, 20.3 + i, 2.6), segments=40, ring_count=20, radius=(.24, .5)[i]) for i in range(0)]
     K.light("SUN", (0, 0, 0), 2.6, (1, .80, .52), .01, (-.45, -.62, -.30))
-    keylight(.75, (-.4, 4.2, 1.))
+    keylight(2.4, (-.4, 4.2, 1.))
     v = Postman(True, s=.9)
 
     def anim(t, lt, u):
@@ -98,7 +98,7 @@ def s_far(S, T):
         x = -.9 + .7 * ease(seg(u, 0, .40))
         v.E.location, v.E.rotation_euler = (x, 4.6, .10 + .03 * math.sin(1.4 * t)), (0, .02 * math.sin(1.4 * t), lerp(-.25, .85, k))
         v.pose(t, go=3 * x, look=(lerp(.5, 1., k), .2 + .5 * k), wide=.35 + .35 * k, brow=.3 + .5 * k, blink=lt - 1.2, smile=.6 * k, dish=(-.12 * k, .10 * k))
-        dolly(u, (-1.35, -1.9, 1.15), (.10, -1.2, 1.45), (.5, 5, 1.35), (.45, 5, 1.45), 22, (-.05, .03))
+        dolly(u, (-1.35, -1.9, 1.15), (.10, -1.2, 1.45), (.3, 5, 1.30), (.35, 5, 1.35), 27, (-.05, .03))
         return {}
     return anim
 
@@ -145,7 +145,7 @@ def s_ray(S, T):
 
     def anim(t, lt, u):
         s = 1 + .22 * math.sin(3 * t)
-        e.scale = (s,) * 3
+        e.scale = (.017 * s,) * 3
         dolly(u, (.10, -1.6, 1.35), (.62, .6, 1.52), (.45, 6, 1.42), (.80, 6, 1.54), 25, (-.03, .03))
         return {}
     return anim
@@ -186,7 +186,7 @@ def s_us(S, T):
     P.air("drk40", .6)
     st = O.stars(500, 83, 70., .7)
     beam(None, (-1.7, 10.0, -5.), (1.4, 10.0, 8.), .75, 1.05, (.95, .52, .16), .42, "s_ra2")
-    E_ = G.earth((0, 9, 1.2), 1., air=True)
+    E_ = G.earth((0, 9, 1.2), 1.)
     K.light("SUN", (0, 0, 0), 3.4, (1, .86, .62), .01, (.62, .70, -.25))
     K.light("AREA", (2.5, 4, 3), 50, (.62, 1, .74), 2., (0, 9, 1.2))
 

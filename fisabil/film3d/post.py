@@ -631,3 +631,94 @@ def signpost40(par=None, loc=(0, 0, 0), h=2.1):
         K.mesh("brd", vs, fs, CREAM() if i == 0 else TOM(), a, smooth=False)
         AR_.append(a)
     return E, AR_[0], AR_[1]
+
+
+# ---------------------------------------------------------------- the golden disc, the big ear
+def disc(par=None, loc=(0, 0, 0), r=.30, rot=(0, 0, 0)):
+    """A gold record in the x-y plane: grooves, a label, a hole. Returns its empty."""
+    E = K.empty("dsk", loc, par)
+    E.rotation_euler = rot
+    m = mat("s_dsg", (.86, .54, .11), .20, metal=.85, coat=.6)
+    p = [(0, -.004), (r, -.004), (r, .004)]
+    n = 46
+    for i in range(n):
+        q = r * (.97 - .64 * i / n)
+        p += [(q, .004 + .0014 * (i % 2))]
+    p += [(r * .30, .003), (r * .29, .006), (r * .05, .006), (0, .0065)]
+    V.lathe("dsk", p, m, E, n=150)
+    V.lathe("dsk", [(r * .06, .0068), (r * .27, .0072), (r * .265, .0085), (r * .06, .0085)], TOM(), E, n=90)
+    for i in range(5):
+        hb(CREAM(), E, (r * .16 * math.cos(1.2566 * i), r * .16 * math.sin(1.2566 * i), .0088), (r * .045, r * .010, .0008), (0, 0, 1.2566 * i), 0)
+    return E
+
+
+def bigdish(loc=(0, 0, 0), s=1., look=(0, -.7, .7)):
+    """A dish as wide as a football pitch on its turning tower, .5*2 wide per s: (root, tilting head)."""
+    E = K.empty("bds", loc)
+    E.scale = (s,) * 3
+    st_, cr = mat("s_bst", (.50, .40, .24), .6, coat=.2), CREAM()
+    cyl(mat("s_bbs", (.44, .33, .20), .9), E, (0, 0, .05), .36, .10, bevel=.01)
+    for i in range(8):
+        a = 2 * PI * i / 8
+        b = a + 2 * PI / 8
+        for r0, z0, r1, z1 in ((.32, .1, .20, .50),):
+            K.tube("bdf", [(r0 * math.cos(a), r0 * math.sin(a), z0), (r1 * math.cos(b), r1 * math.sin(b), z1)], .010, st_, E)
+            K.tube("bdf", [(r0 * math.cos(b), r0 * math.sin(b), z0), (r1 * math.cos(a), r1 * math.sin(a), z1)], .010, st_, E)
+    ring(st_, E, (0, 0, .50), .20, .014)
+    H_ = K.empty("bdh", (0, 0, .62), E)
+    V.lathe("bdd", [(0, 0), (.20, .025), (.42, .10), (.62, .22), (.72, .305), (.725, .315), (.71, .315), (.60, .235), (.42, .12), (.20, .045), (0, .02)], cr, H_, n=170)
+    for i in range(20):
+        a = 2 * PI * i / 20
+        K.tube("bdr", [(q * math.cos(a), q * math.sin(a), z) for q, z in ((.10, -.10), (.30, -.045), (.50, .115), (.70, .285))], .008, st_, H_)
+    for q, z in ((.30, -.045), (.50, .115)):
+        ring(st_, H_, (0, 0, z), q, .008)
+    for i in range(4):
+        a = PI / 4 + PI * i / 2
+        K.tube("bdq", [(.46 * math.cos(a), .46 * math.sin(a), .14), (.03 * math.cos(a), .03 * math.sin(a), .52)], .009, TOM(), H_)
+    ball(TOM(), H_, (0, 0, .53), (.06, .06, .035))
+    V.lathe("bdc", [(0, .02), (.05, .04), (.035, .16), (0, .17)], O.BRASS(), H_, n=40)
+    return E, H_
+
+
+def ant(par=None, loc=(0, 0, 0), s=1.):
+    """An ant with a face, looks to -y, 1 long: (root, head empty, eye pairs, six legs)."""
+    E = K.empty("ant", loc, par)
+    E.scale = (s,) * 3
+    m = mat("s_ant", (.30, .090, .020), .28, coat=.9)
+    ball(m, E, (0, .44, .36), (.20, .28, .19))
+    ball(m, E, (0, .10, .34), (.11, .17, .11))
+    H_ = K.empty("anh", (0, -.14, .42), E)
+    ball(m, H_, (0, 0, 0), (.21, .19, .19))
+    import sea5 as Z5
+    ey = Z5.eyes(H_, .075, .10, -.135, .06)
+    for sg in (-1, 1):
+        K.tube("ann", [(sg * .07, -.04, .16), (sg * .14, -.10, .34), (sg * .22, -.24, .36)], .014, m, H_, [1, 1, .8])
+        for i, y in enumerate((-.02, .10, .22)):
+            K.tube("anl", [(sg * .08, y, .32), (sg * .28, y + .10 * (i - 1), .40), (sg * .38, y + .22 * (i - 1), .0)], .018, m, E, [1, 1, .6])
+    return E, H_, ey
+
+
+def fridge40(loc=(0, 0, 0), rot=0., s=1., side=1, shelves=True):
+    """A hollow bottle green fridge, 1.4 high, cream inside. The door hangs on +x (side 1) or -x. Returns (E, door): open = side * angle about z."""
+    E = K.empty("ofr", loc)
+    E.rotation_euler.z, E.scale = rot, (s,) * 3
+    g, c = mat("o_frg", (.045, .30, .19), .16, coat=1.), mat("s_fin", (.72, .62, .40), .45, coat=.5)
+    for p, h in (((0, .30, .72), (.38, .04, .68)), ((-.35, 0, .72), (.04, .30, .68)), ((.35, 0, .72), (.04, .30, .68)), ((0, 0, 1.38), (.39, .33, .05)), ((0, 0, .08), (.39, .33, .05))):
+        hb(g, E, p, h, bevel=.03)
+    hb(c, E, (0, .25, .73), (.31, .006, .60), bevel=0)
+    for x in (-.306, .306):
+        hb(c, E, (x, 0, .73), (.004, .26, .60), bevel=0)
+    hb(c, E, (0, 0, .134), (.31, .26, .004), bevel=0)
+    if shelves:
+        for z_ in (.48, .86):
+            for i in range(9):
+                cyl(O.BRASS(), E, (-.28 + .07 * i, .0, z_), .006, .50, (PI / 2, 0, 0), 12)
+            for y in (-.24, .24):
+                cyl(O.BRASS(), E, (0, y, z_), .008, .61, (0, PI / 2, 0), 12)
+    for x in (-.28, .28):
+        cyl(IRON(), E, (x, -.2, .015), .03, .03)
+    D = K.empty("ofd", (side * .38, -.30, 0), E)
+    hb(g, D, (-side * .38, -.045, .73), (.38, .042, .66), bevel=.035)
+    hb(c, D, (-side * .38, .000, .73), (.31, .010, .58), bevel=.01)
+    K.tube("ofh", [(-side * .66, -.085, .62), (-side * .66, -.15, .68), (-side * .66, -.15, .92), (-side * .66, -.085, .98)], .018, O.BRASS(), D)
+    return E, D
