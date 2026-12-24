@@ -1,6 +1,6 @@
 """FILM 38, scene 15: the belt.
 
-Lines: 0 Z some days later his new suit had become hard | 1 B and the glove? | 2 Z try it yourself! | 3 B no! thank you! I'm an announcer, not a boxer! | 4 Z so... whose is the golden belt? | 5 B his who won without a punch... Pepper! | 6 Z the strong one is not he who always strikes | 7 B but he who does not blink! wait... what's this sound? | 8 Z that's the glass of the camera! follow us. in the next film, stones walk by themselves in the desert! | 9 B stones that walk?! and who pushes them?!"""
+Lines: 0 Z some days later his new suit had become hard | 1 B and the glove? | 2 Z try it yourself! | 3 B no! thank you! I'm an announcer, not a boxer! | 4 Z so... whose is the golden belt? | 5 B his who won without a punch... Pepper! | 6 Z the strong one is not he who always strikes | 7 B but he who does not blink! wait... what's this sound? | 8 Z that's the glass of the camera! follow us. in the next film, a whole lake vanishes into one hole! | 9 B a lake that vanishes?! and who pulled the plug?!"""
 import math
 import random
 
@@ -41,7 +41,7 @@ def shots(T):
     g = lambda i, f: w(i) + (e(i) - w(i)) * f                          # noqa: F841
     return [dict(t0=0, f=live(s_hard)), dict(t0=w(1) - .3, f=live(s_glove)), dict(t0=w(2) - .3, f=live(s_try)), dict(t0=w(3) - .3, f=live(s_no)),
             dict(t0=w(4) - .3, f=live(s_whose)), dict(t0=w(5) - .3, f=live(s_pepper)), dict(t0=w(6) - .3, f=live(s_strong)), dict(t0=w(7) - .3, f=live(s_sound)),
-            dict(t0=w(8) - .3, f=live(s_next)), dict(t0=w(9) - .3, f=live(s_stones))]
+            dict(t0=w(8) - .3, f=live(s_next)), dict(t0=w(9) - .3, f=live(s_plug))]
 
 
 def gala(seed=1, n=70, look="day38", k=1.05, lamps=True):
@@ -295,44 +295,67 @@ def s_sound(S, T):
     return anim
 
 
-def s_next(S, T):
-    """That's the glass of the camera! Ziad laughs, wipes the pane; behind him the sea runs out of the picture like water from a bath: a dry lake bed under a gold sky; a stone with a long track behind it; it moves."""
-    P.air("gol38", 1.)
-    n = 150
+def whirl(at, r=1.5, seed=1):
+    """A lake with a hole in it: the water turns, sinks into a funnel. f(t, open 0..1)."""
+    n = 170
     q = np.linspace(-1, 1, n)
-    X, Y = np.meshgrid(q * 14, (q + .80) * 16)
-    K.mesh("mud", np.stack([X, Y, 0 * X], -1).reshape(-1, 3), OK.grid(n, n), mat("p_mud", (.60, .40, .20), .95, bump=1.2, bscale=5.5, kind="voronoi", col2=(.70, .50, .27), cscale=.8))
-    for i in range(7):
-        R.rock((-14 + 4.6 * i, 25 + 2 * (i % 2), -.4), (4.2, 2, 2.2 + .8 * (i % 3)), i, (.34, .17, .070), (.46, .26, .11), rough=.25)
+    X, Y = np.meshgrid(at[0] + 11 * np.sign(q) * np.abs(q) ** 1.6, at[1] + 11 * np.sign(q) * np.abs(q) ** 1.6)
+    m = K.mesh("lke", np.stack([X, Y, 0 * X], -1).reshape(-1, 3), OK.grid(n, n), mat("p_lke", (.035, .20, .13), .06, coat=1.))
+    fm = mat("p_foa", (.86, .84, .66), .7)
+    FO = [K.tube("foa", [(0, 0, 0)] * 14, .020, fm, None, [.3, 1, 1.3, 1, .3]) for _ in range(9)]
+    d, a = np.hypot(X - at[0], Y - at[1]), np.arctan2(Y - at[1], X - at[0])
+
+    def hgt(d, a, t, k):
+        return -k * 1.9 * np.exp(-(d / (.42 * r)) ** 1.1) + .035 * k * np.sin(3 * a + 5 * np.log(d + .15) + 5 * t) * np.exp(-d / (1.4 * r)) + .015 * np.sin(2.1 * d - 2 * t)
+
+    def f(t, k=1.):
+        A.put(m, np.stack([X, Y, at[2] + hgt(d, a, t, k)], -1).reshape(-1, 3))
+        for i, o in enumerate(FO):
+            p = []
+            for j in range(14):
+                e = r * (.16 + .085 * j + .02 * (i % 3))
+                b = 2 * PI * i / 9 - 2.2 * math.log(e / r + .12) - 1.9 * t
+                p.append((at[0] + e * math.cos(b), at[1] + e * math.sin(b), at[2] + float(hgt(np.float64(e), np.float64(b), t, k)) + .012 - 3 * (k < .05)))
+            A.pts(o, p)
+    f.h = lambda e, b, t, k: at[2] + float(hgt(np.float64(e), np.float64(b), t, k))
+    return f
+
+
+def shore(look, k=1., far=(.34, .17, .070)):
+    P.air(look, k)
+    for i in range(8):
+        R.rock((-15 + 4.4 * i, 19 + 2 * (i % 2), -.3), (4.2, 2.2, 2.0 + .8 * (i % 3)), i, (.12, .13, .045), (.20, .22, .060), rough=.25)
     K.light("AREA", (-2.6, -2.6, 3.2), 170, (1, .84, .56), 1.6, (0, 2.6, .9)).visible_glossy = False
-    st = R.rock((0, 0, 0), (.46, .36, .30), 5, (.20, .13, .070), (.30, .20, .10))
-    tm = mat("p_trk", (.36, .22, .10), .95, bump=.6, bscale=20)
-    tr = K.mesh("trk", np.zeros((120, 3)), [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(59)], tm)
-    z = R.ziad((-.72, 2.45, 0), .15)
+
+
+def s_next(S, T):
+    """That's the glass of the camera! Ziad laughs, wipes the pane; behind him the sea is gone: he stands on a wooden pier by a still lake under a gold sky; far out the water begins to turn; a funnel opens; a red boat runs round and round, down."""
+    shore("gol38")
+    W_ = whirl((1.25, 6.3, .10), 1.9)
+    for i in range(9):
+        box(O.WOOD(i % 2), None, (-.75, 1.35 + .29 * i, .22), (1.9, .27, .06), bevel=.012)
+    for x in (-1.6, .1):
+        for y in (1.6, 3.6):
+            cyl(O.WOOD(1), None, (x, y, .15), .07, .75, bevel=.02)
+    bt = K.empty("bot", (0, 0, 0))
+    K.keep(K.prim("uv_sphere", "hul", mat("p_hul", (.78, .13, .025), .3, coat=.8), bt, scale=(.44, .20, .20), segments=50, ring_count=30), lambda c: c.z < .05)
+    box(mat("p_cab", (.90, .78, .50), .5), bt, (-.08, 0, .12), (.24, .20, .22), bevel=.03)
+    cyl(mat("p_chm", (.92, .58, .08), .4), bt, (-.10, 0, .30), .045, .18, bevel=.01)
+    z = R.ziad((-.80, 2.45, .25), .15)
     CK = [K.tube("crk", [(0, 0, 0)] * 4, .0011, mat("p_crk", (.98, .95, .80), .3, emit=(1, .95, .75), es=.35), None, [1.4, 1.2, .9, .4]) for _ in range(7)]
-    W_ = K.mesh("wtr", np.zeros((60 * 60, 3)), OK.grid(60, 60), mat("p_wav6", (.12, .36, .15), .05, coat=1., alpha=.62))
-    xx, yy = np.meshgrid(np.linspace(-7, 7, 60), np.linspace(-1.5, 12, 60))
-    path = lambda s: (2.6 - 1.75 * s, 7.6 - 3.9 * s + .5 * math.sin(3 * s))                            # noqa: E731
 
     def anim(t, lt, u):
-        s = .35 + .62 * ease(u)
-        x, y = path(s)
-        st.location, st.rotation_euler = (x, y, .13), (0, .012 * math.sin(9 * t), .35 * math.sin(2 * s))
-        v = []
-        for i in range(60):
-            a = s * i / 59
-            px, py = path(a)
-            qx, qy = path(a + .01)
-            d = Vector((qx - px, qy - py, 0)).normalized()
-            v += [(px - d.y * .26, py + d.x * .26, .008), (px + d.y * .26, py - d.x * .26, .008)]
-        A.put(tr, v)
-        h = 1.5 * (1 - ease(seg(u, .0, .22)))
-        A.put(W_, np.stack([xx, yy, h - .04 + .05 * np.sin(1.7 * xx + 3 * t) + .04 * np.sin(2.1 * yy - 2 * t)], -1).reshape(-1, 3) if h > .01 else np.zeros((3600, 3)) - 9)
+        k = ease(seg(u, .38, .70))
+        W_(t, max(.03, k))
+        e, b = 1.9 * lerp(1.15, .50, seg(u, .45, 1.)), .6 - 1.9 * lt * (1 + .8 * u)
+        z_ = W_.h(e, b, t, k)
+        bt.location = (1.25 + e * math.cos(b), 6.3 + e * math.sin(b), z_ + .10)
+        bt.rotation_euler = (-.30 * k * math.cos(0), .10 * math.sin(3 * t), b - PI / 2)
         zi(T, t, z, (.56, -.24, lerp(1.35, 1.15, u), .4, .1), (-.38, -.24, 1.05, .8, .1), ease(seg(u, .04, .16)), yaw=lerp(.0, .35, seg(u, .4, .5)), brows=.9, blink=lt - 2.4)
-        p, tg = l3((.35, -.75, 1.25), (-.05, -.95, 1.15), u), l3((-.05, 3.0, .92), (.10, 3.0, .88), u)
+        p, tg = l3((.35, -.75, 1.45), (-.05, -.95, 1.75), u), l3((-.05, 3.0, 1.15), (.10, 3.0, 1.10), u)
         cam(p, tg, 22)
         w = 1 - ease(seg(u, .14, .30))
-        o0 = Vector(p) + Vector((-.17, .30, -.105)) + (Vector(tg) - Vector(p)) * 0
+        o0 = Vector(p) + Vector((-.17, .30, -.105))
         for i, o in enumerate(CK):
             a = .05 + .25 * i
             A.pts(o, [o0 + Vector((.05 * j * math.cos(a + .2 * math.sin(3 * j + i)), 0, .038 * j * math.sin(a + .2 * math.sin(3 * j + i)))) for j in range(4)] if w > .01 else [Vector((0, 0, -9))] * 4)
@@ -340,37 +363,31 @@ def s_next(S, T):
     return anim
 
 
-def s_stones(S, T):
-    """Stones that walk? Who pushes them? Night falls on the dry lake; Burghi behind a stone as big as he, pushes: nothing; leans on it, exhausted; it walks off; he falls on his face; from below the track runs to the horizon."""
-    P.air("dus38", 1.1)
-    n = 150
-    q = np.linspace(-1, 1, n)
-    X, Y = np.meshgrid(q * 14, (q + .80) * 16)
-    K.mesh("mud", np.stack([X, Y, 0 * X], -1).reshape(-1, 3), OK.grid(n, n), mat("p_mud", (.60, .40, .20), .95, bump=1.2, bscale=5.5, kind="voronoi", col2=(.70, .50, .27), cscale=.8))
-    for i in range(7):
-        R.rock((-14 + 4.6 * i, 25 + 2 * (i % 2), -.4), (4.2, 2, 2.2 + .8 * (i % 3)), i, (.22, .12, .060), (.30, .18, .085), rough=.25)
-    K.light("AREA", (-2.6, -2.6, 3.2), 130, (1, .80, .50), 1.6, (0, 2.6, .9)).visible_glossy = False
-    K.light("AREA", (3.0, 4.6, 2.8), 110, (1, .62, .26), 1.4, (0, 2.6, .9)).visible_glossy = False
-    st = R.rock((0, 0, 0), (.58, .46, .56), 5, (.20, .13, .070), (.30, .20, .10))
-    far = [R.rock((x, y, .08), (.26, .20, .18), i, (.20, .13, .070), (.30, .20, .10)) for i, (x, y) in enumerate(((-2.2, 7.4), (2.6, 9.5), (.2, 12)))]
-    tm = mat("p_trk", (.36, .22, .10), .95, bump=.6, bscale=20)
-    tr = K.mesh("trk", np.zeros((60, 3)), [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(29)], tm)
+def s_plug(S, T):
+    """A lake that vanishes? Who pulled the plug? Dusk; Burghi on the pier holds a chain; at its end a bath plug as big as a table; he looks at the plug, at the whirl behind him, at us; and hides it behind his back."""
+    shore("dus38", 1.1)
+    K.light("AREA", (3.0, 4.6, 2.8), 90, (1, .62, .26), 1.4, (0, 2.6, .9)).visible_glossy = False
+    W_ = whirl((.95, 5.6, .10), 1.8, 2)
+    for i in range(9):
+        box(O.WOOD(i % 2), None, (-.2, 1.35 + .29 * i, .22), (3.0, .27, .06), bevel=.012)
     b = R.burghi()
-    pf = R.puff(40, 3, (.62, .42, .22))
+    E = K.empty("plg", (0, 0, 0))
+    V.lathe("plg", [(0, -.10), (.26, -.10), (.33, .04), (.40, .05), (.40, .11), (.10, .13), (0, .13)], mat("p_plg", (.10, .11, .08), .45, coat=.5), E, n=70)
+    ring(R.GOLD(), E, (0, 0, .19), .07, .018, (PI / 2, 0, 0))
+    CH = [ring(R.GOLD(), None, (0, 0, -9), .040, .012, (0, 0, 0)) for _ in range(15)]
 
     def anim(t, lt, u):
-        g = ease(seg(u, .56, 1.0))
-        x = .55 + 1.15 * g
-        st.location = (x, 2.65, .38)
-        A.put(tr, [(lerp(-3.4, x, i / 29), 2.65 + s * .36, .008) for i in range(30) for s in (1, -1)])
-        for i, o in enumerate(far):
-            o.location.x += 0
-        p = .5 + .5 * math.sin(6 * t)
-        f = ease(seg(u, .60, .72))
-        bu(T, t, lt, b, -.35 + .05 * p * (u < .4) + .28 * f, 2.55, -1.05, z=.02, look=(.7, .0) if u < .45 else (-.4, .1), wide=1.0 + .4 * (u < .4) * p, brow=-.8, tilt=.0, arms=(1.55, 1.55), shake=.5 * (u < .4), blink=lt - 2.2)
-        b.rotation_euler = (0, .20 + 1.15 * f, -1.05 * (1 - f) - .1 * f)
-        b.location.z = .02 + .20 * f
-        pf((.35, 2.4, .02), seg(u, .70, .98), .7)
-        dolly(u, (.05, -.75, 1.05), (.35, -1.05, .75), (.05, 2.8, .80), (.35, 2.8, .68), 22, (.05, -.05))
+        W_(t, 1.)
+        g = ease(seg(u, .66, .88))
+        q = Vector((lerp(.50, -.30, g), lerp(1.92, 2.75, g), lerp(.62, .72, g) + .02 * math.sin(2 * t)))
+        E.location, E.rotation_euler = q, (1.15 - .2 * g, .12 * math.sin(2.2 * t) * (1 - g), .1)
+        h = Vector((lerp(.05, -.02, g), 2.10, lerp(1.28, .92, g)))
+        for i, o in enumerate(CH):
+            k = (i + .5) / 15
+            o.location = (q + Vector((0, -.05, .16))).lerp(h, k) - Vector((0, 0, .10 * math.sin(PI * k)))
+            o.rotation_euler = (PI / 2 * (i % 2), .3, .8 * i)
+        a = seg(u, .0, .3)
+        bu(T, t, lt, b, -.30, 2.35, lerp(-.35, 0, g) + .7 * math.sin(PI * seg(u, .30, .62)), z=.27, look=(.7 * (1 - g), -.5 * (1 - a) + .1), wide=1.1 + .5 * (u > .3), brow=lerp(.6, -.9, a), tilt=.06 * math.sin(9 * t) * g, arms=(.8 + .2 * g, 1.75 - .8 * g), blink=lt - 2.2)
+        dolly(u, (.30, -.85, 1.30), (.02, -.65, 1.35), (.05, 2.8, 1.02), (.05, 2.8, 1.05), 22, (.05, -.04))
         return {}
     return anim

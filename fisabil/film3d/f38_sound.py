@@ -544,7 +544,7 @@ def lenscrack():
 
 
 def seadrain():
-    """The sea runs out of the picture like a bath; what remains is wind over a dry lake."""
+    """The sea runs out of the picture like a bath; what remains is wind over still water."""
     d = 3.8
     u = _t(d)
     x = _noise(len(u), 130, 800) * np.interp(u, (0, .3, 1.4, 1.9, d), (0, .8, .6, .1, 0))
@@ -554,21 +554,22 @@ def seadrain():
     return FX._norm(x)
 
 
-def stonecrawl():
-    """A stone moves over dry mud, all by itself: a long low rub, a tick of clay now and then."""
-    d = 3.4
+def lakeswirl():
+    """A lake runs down a hole: round and round, deeper every turn, a gulp at the end of each."""
+    d = 3.6
     u = _t(d)
-    x = _noise(len(u), 80, 420) * (.6 + .4 * sin(2 * pi * 3.1 * u + sin(2 * pi * .7 * u))) * np.interp(u, (0, .6, d - .6, d), (0, 1, 1, 0))
-    x += .2 * sin(2 * pi * 58 * u) * np.interp(u, (0, .6, d - .6, d), (0, 1, 1, 0))
-    for i in range(18):
-        _add(x, d * .9 * R.random(), _hit(.03, 260, 1300, 90), R.uniform(.1, .35))
+    ph = 2 * pi * (.9 * u + .16 * u ** 2)
+    x = _noise(len(u), 120, 760) * (.55 + .45 * sin(ph)) * np.interp(u, (0, .5, d - .5, d), (0, 1, 1, 0)) * .7
+    x += .35 * sin(2 * pi * np.cumsum(105 + 26 * sin(ph) - 8 * u) / SR) * np.interp(u, (0, .6, d - .4, d), (0, .8, 1, 0))
+    for s in (.95, 1.85, 2.6, 3.15):
+        _add(x, s, _blip(105, 190, .16), .8)
     return FX._norm(x)
 
 
 NEW = {f.__name__: f for f in (watergong, fishcrowd, crowdroar, breathheld, shellknock, punchpop, doublehit, shipcinema, tapeback, slowtime, snailyawn, fistmiss, ropewind, latchclack, ropehum, letfly,
                                sandstick, castleknock, knockstorm, countwheel, gatefall, bubbleborn, panebreak, lakehouse, glovepeel, twiststairs, wavemaze, schoolbuzz, lampgates, knighthorn, tailclack,
                                suitstep, doughpress, pillowpunch, giantsteps, doorheart, tiptoeoff, burrowhum, screwlight, shelllullaby, hatchpops, tinygym, noseping, stonealbum, longneck, hardening,
-                               melonbang, goldbelt, lenscrack, seadrain, stonecrawl)}
+                               melonbang, goldbelt, lenscrack, seadrain, lakeswirl)}
 FX.FX.update(NEW)
 
 
@@ -682,7 +683,7 @@ def s15(T):
     return (moves(T, "MLMLC-C-LLC-L"),
             [("hardening", g(0, .15), 1), ("squeak", w(1), -8), ("tapslap", w(1, -1), -7), ("melonbang", w(2) + .2, 1), ("flop", w(3), -6), ("limpwheel", w(3, -1), -9), ("fishcrowd", w(4) - .2, -8), ("goldbelt", w(4, 1), 0),
              ("drumroll", w(5) - .1, -8), ("crowdroar", w(5, -1) - .05, 2), ("watergong", w(5, -1), -4), ("bubblechoir", w(6) - .1, -10), ("lenscrack", e(7, 3) + .1, 1), ("lenscrack", w(7, -1) - .1, -4),
-             ("seadrain", w(8, 2) - .1, -1), ("stonecrawl", w(8, -4), 0), ("groan", w(9), -7), ("stonecrawl", w(9, -1) - .6, 0), ("flop", w(9, -1), -7)])
+             ("seadrain", w(8, 2) - .1, -1), ("lakeswirl", w(8, -4), 0), ("groan", w(9), -7), ("lakeswirl", w(9, -1) - .6, 0), ("flop", w(9, -1), -7)])
 
 
 SCENES = {f"m{i:02d}": globals()[f"s{i:02d}"] for i in range(1, 16)}
