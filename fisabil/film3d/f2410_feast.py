@@ -49,7 +49,18 @@ def claw(s):
 
 
 def room(seed, k=1.05, doors=((-1.9, 1.4, .95), (2.0, 1.3, .85)), **kw):
-    return U.hall((5.4, 4.8, 3.2), (0, 1.4), seed=seed, kind=3, k=k, doors=doors, puddles=0, stones=kw.pop("stones", 5), **kw)
+    h = U.hall((5.4, 4.8, 3.2), (0, 1.4), seed=seed, kind=3, k=k, doors=doors, puddles=0, stones=kw.pop("stones", 5), **kw)
+    f = lambda x, y0, s: (x, y0 + .12 * math.sin(x + seed), 2.30 - s * (1 - (x / 2.3) ** 2))
+    for y0, s, n in ((2.7, .42, 8), (1.75, .16, 5)):                  # paper lanterns for the feast
+        K.tube("gar", [f(lerp(-2.3, 2.3, i / 12), y0, s) for i in range(13)], .009, U.WALN(), None)
+        for i in range(n):
+            x, y, z = f(lerp(-1.95, 1.95, i / (n - 1)), y0, s)
+            c = ((1, .40, .03), (.16, .55, .05), (.90, .16, .01), (1, .60, .07))[(i + int(y0)) % 4]
+            m = K.pbr("u_lan%d" % ((i + int(y0)) % 4), tuple(.7 * q for q in c), .8, emit=c, es=.55)
+            K.prim("uv_sphere", "gar", m, None, loc=(x, y, z - .13), scale=(.105, .105, .088), segments=30, ring_count=18)
+            for q in (-1, 1):
+                K.prim("cylinder", "gar", U.WALN(), None, loc=(x, y, z - .13 + q * .083), radius=.042, depth=.016, vertices=20)
+    return h
 
 
 CLO = lambda: mat("u_clg", (.10, .28, .15), .85, bump=.3, bscale=40, col2=(.14, .36, .19), cscale=9)
@@ -79,9 +90,9 @@ def bib(par, loc, s=1.):
 def upworm(wm, x, y, z0, t, i, H=.62, lean=.0, dip=0.):
     """A worm that sits upright at table; dip = its head goes down to the plate (towards -y)."""
     P = []
-    for j in range(7):
-        f = j / 6
-        P.append((x + .05 * math.sin(2.2 * t + i + 2.4 * f) * f + lean * f * f, y - .16 * f * f - .22 * dip * f ** 2, z0 + H * f * (1 - .42 * dip * f)))
+    for j in range(11):
+        f = j / 10
+        P.append((x + (.13 * math.sin(2.2 * t + i + 6.0 * f) + .02) * min(1, 2.2 * f) + lean * f * f, y - .16 * f * f - .22 * dip * f ** 2, z0 + H * f * (1 - .42 * dip * f)))
     wm.set(P[::-1])
 
 
@@ -92,7 +103,7 @@ def s_gong(S, T):
         table(x, y, h)
     b = U.burghi(lamp=False)
     G_ = K.empty("gng", (.62, .55, h(.6, .5) + 1.32))
-    V.lathe("gg", [(0, .0), (.12, .02), (.13, .0), (.40, -.01), (.44, .03), (.44, .06), (.40, .02), (0, .03)], U.COPPER(), G_, n=90).rotation_euler.x = PI / 2
+    V.lathe("gg", [(0, .0), (.12, .02), (.13, .0), (.40, -.01), (.44, .03), (.44, .06), (.40, .02), (0, .03)], K.pbr("u_gng", (.72, .40, .08), .30, .35, coat=.8, bump=.25, bscale=18), G_, n=90).rotation_euler.x = PI / 2
     for q in (-1, 1):
         K.prim("cylinder", "gf", U.WALN(), None, loc=(.62 + q * .54, .60, h(.6, .5) + .92), radius=.028, depth=1.85, vertices=24)
     K.prim("cylinder", "gf", U.WALN(), None, loc=(.62, .60, h(.6, .5) + 1.86), rot=(0, PI / 2, 0), radius=.030, depth=1.20, vertices=24)
@@ -134,7 +145,7 @@ def s_gong(S, T):
 
 def cloche():
     e = K.empty("clo", (0, 0, 0))
-    V.lathe("cl", [(.235, 0), (.245, .015), (.225, .03), (.215, .10), (.17, .18), (.09, .225), (0, .235)], K.pbr("u_slv", (.66, .56, .36), .12, 1., coat=.5), e, n=80)
+    V.lathe("cl", [(.235, 0), (.245, .015), (.225, .03), (.215, .10), (.17, .18), (.09, .225), (0, .235)], K.pbr("u_slv", (.70, .60, .38), .22, .35, coat=1.), e, n=80)
     K.prim("uv_sphere", "cl", U.BRASS(), e, loc=(0, 0, .262), radius=.030, segments=22, ring_count=14)
     return e
 
@@ -199,7 +210,7 @@ def s_worms(S, T):
     """These are worms. Four of them, thin and white as noodles, sit upright round the table; one after the other bows and sucks the cream; one hiccups."""
     h = room(154)
     E, P = table(0, .75, h, .55, .52)
-    WM = [U.Worm(.040, mouth=True) for _ in range(4)]
+    WM = [U.Worm(.030, mouth=False) for _ in range(4)]
     XY = [(-.62, .98), (-.22, 1.22), (.24, 1.22), (.64, .98)]
     U.key(.62, (0, .6, .9))
 
@@ -252,7 +263,7 @@ def s_polite(S, T):
     """Well-behaved customers. Burghi beams, folds his hands; behind him something tall and ringed rises, higher, bends over his hat and looks at the worms."""
     h = room(156, .95)
     E, P = table(-1.15, .95, h, .42)
-    WM = [U.Worm(.035, mouth=True) for _ in range(2)]
+    WM = [U.Worm(.027, mouth=False) for _ in range(2)]
     b = U.burghi(lamp=False)
     LE = U.Leech(.125, 1.6, 34)
     U.key(.60, (0, .4, 1.2))
@@ -289,7 +300,7 @@ def s_noteat(S, T):
     h = room(158)
     E, P = table(0, .45, h, .62, .52)
     LE = U.Leech(.12, 1.5, 34)
-    WM = U.Worm(.055, mouth=True)
+    WM = U.Worm(.042, mouth=False)
     bb = bib(None, (0, 0, 0), 1.6)
     U.key(.62, (0, .5, .9))
 
@@ -312,7 +323,7 @@ def s_slurp(S, T):
     h = room(159)
     E, P = table(0, .45, h, .62, .52)
     LE = U.Leech(.12, 1.5, 34)
-    WM = U.Worm(.055, mouth=True)
+    WM = U.Worm(.042, mouth=False)
     CH = C_chair((.80, 1.0, h(.8, 1.)), -.5)
     NP = K.mesh("nap", [(lerp(-.12, .12, i / 7), lerp(-.12, .12, j / 7), .02 * math.sin(i) * math.cos(j)) for j in range(8) for i in range(8)], [(j * 8 + i, j * 8 + i + 1, (j + 1) * 8 + i + 1, (j + 1) * 8 + i) for j in range(7) for i in range(7)], K.pbr("u_bib", (.78, .72, .50), .8, bump=.3, bscale=60, sss=.1), None)
     U.key(.62, (0, .5, .9))
@@ -367,7 +378,7 @@ def s_where(S, T):
     def anim(t, lt, u):
         s = seg(u, .45, .60)
         z.location, z.rotation_euler = (-1.05, 1.15, h(-1., 1.1)), (0, 0, .5)
-        zi(T, t, z, None, None, 1, yaw=.35, pitch=.08, brows=.4, lids=.15, blink=lt - .7)
+        zi(T, t, z, None, None, 1, yaw=.35, pitch=.08, brows=.4, lids=-.15, blink=lt - .7)
         bu(T, t, lt, b, .28, .45, lerp(-.5, .6, s), z=h(.3, .4), look=(lerp(-.6, .6, s), lerp(-.6, -.2, s)), wide=1.1, brow=1, tilt=lerp(-.16, .12, s), nod=.10, arms=(lerp(2.1, 1.5, s), 1.5), blink=lt - 1.2)
         bpy.context.view_layer.update()
         CL_.location = claw(-1) + Vector((-.06, -.05, -.24))
@@ -382,7 +393,7 @@ def s_second(S, T):
     h = room(161, .9)
     E, P = table(0, .40, h, .80, .56, lamp=False)
     P.location.z = -9
-    K.prim("cylinder", "ty", K.pbr("u_slv", (.66, .56, .36), .12, 1., coat=.5), None, loc=(0, .35, h(0, .4) + .575), scale=(1, .55, 1), radius=.68, depth=.018, vertices=90, bevel=.006)
+    K.prim("cylinder", "ty", K.pbr("u_slv", (.70, .60, .38), .22, .35, coat=1.), None, loc=(0, .35, h(0, .4) + .575), scale=(1, .55, 1), radius=.68, depth=.018, vertices=90, bevel=.006)
     LE = U.Leech(.115, 1.2, 34)
     BG = K.prim("uv_sphere", "blg", bpy.data.materials["u_le1"], None, radius=1, segments=34, ring_count=22)
     lf = K.pbr("u_lef", (.12, .34, .04), .5)
@@ -394,11 +405,11 @@ def s_second(S, T):
 
     def anim(t, lt, u):
         z = h(0, .4) + .66
-        P0 = [(lerp(-.52, .52, j / 8), .32 + .06 * math.sin(1.2 * j + 1.2 * t), z + .02 * math.sin(1.6 * t + j) + (.10 if j == 0 else 0)) for j in range(9)]
-        LE.set(P0, .65 + .08 * math.sin(2 * lt))
+        P0 = [(lerp(-.44, .44, j / 8), .32 + .06 * math.sin(1.2 * j + 1.2 * t), z + .02 * math.sin(1.6 * t + j) + (.10 if j == 0 else 0)) for j in range(9)]
+        LE.set(P0, .32 + .05 * math.sin(2 * lt))
         x = .26 * math.sin(2.1 * lt)
         BG.location = (x, .30, z + .055 + .015 * math.sin(6 * lt))
-        BG.scale = (.115, .10, .115)
+        BG.scale = (.105, .10, .125)
         cam((lerp(-.55, .35, ease(u)), lerp(-.95, -.78, u), lerp(1.25, 1.05, u)), (0, .32, lerp(.68, .70, u)), 25, roll=lerp(-.08, .06, u))
         return {}
     return anim
@@ -414,7 +425,7 @@ def s_every(S, T):
         e = K.empty("bpl", (x, y, h(x, y) + .02))
         V.lathe("bp", [(0, 0), (r * .60, .0), (r * .66, .02), (r, .09), (r * 1.01, .10), (r * .64, .035), (0, .025)], pm, e, n=90)
         PL.append(e)
-    WM = U.Worm(.050, mouth=True)
+    WM = U.Worm(.036, mouth=False)
     SE, st = U.snail(.62)
     LE = U.Leech(.09, 1.2, 30)
     SP = U.Spider(s=.78)
@@ -445,7 +456,7 @@ def stack(z0=0.):
         K.prim("uv_sphere", "bs", U.CREM(), CR_, loc=(c * math.cos(a), .8 * c * math.sin(a), .10 + .16 * (1 - c / .65)), scale=(.15, .15, .115), segments=22, ring_count=14)
     CS = [U.Cook((x, y, .16), r, .55, i, par=CR_) for i, (x, y, r) in enumerate(((-.38, -.40, .3), (.0, -.50, 0), (.38, -.40, -.3)))]
     SE, st = U.snail(.55)
-    WM = [U.Worm(.036, mouth=True) for _ in range(3)]
+    WM = [U.Worm(.027, mouth=False) for _ in range(3)]
     LE = U.Leech(.085, 1., 30)
     SP = U.Spider(s=.72)
     return CR_, CS, SE, st, WM, LE, SP
@@ -466,7 +477,7 @@ def s_tower(S, T):
         st(t)
         for i, wm in enumerate(WM):
             x = (-.42, -.26, .50)[i]
-            wm.set([(x + s * (1 + f) + .03 * math.sin(3 * t + i + 5 * f) * f, .72, z0 + .32 + .50 * f) for f in [1 - j / 6 for j in range(7)]])
+            wm.set([(x + s * (1 + f) + .06 * math.sin(3 * t + i + 7 * f) * min(1, 2 * f), .72, z0 + .32 + .50 * f) for f in [1 - j / 12 for j in range(13)]])
         LE.set([(lerp(-.55, .58, j / 8) + 2 * s, .75, z0 + .95 + .05 * math.sin(.9 * j + 1.6 * t)) for j in range(9)], .25)
         SP.E.location, SP.E.rotation_euler = (3 * s, .75, z0 + 1.02), (0, 2 * s, .0)
         SP.set(t, feel=1., wag=.6)
@@ -495,7 +506,7 @@ def s_tumble(S, T):
         for i, wm in enumerate(WM):
             x = (-.42, -.26, .50)[i] * (1 + 1.6 * min(g, .5))
             q = min(1, g / .35)
-            wm.set([(x + lerp(0, .5 * f * (-1) ** i, q), .72 - .3 * q * f, f_(z0 + .32 + .50 * f, .02 * i)) for f in [1 - j / 6 for j in range(7)]])
+            wm.set([(x + .07 * math.sin(9 * t + i + 7 * f) + lerp(0, .5 * f * (-1) ** i, q), .72 - .3 * q * f, f_(z0 + .32 + .50 * f, .02 * i)) for f in [1 - j / 12 for j in range(13)]])
         LE.set([(lerp(-.55, .58, j / 8) - .3 * min(g, .5), .75 - .2 * min(g, .5), f_(z0 + .95 + .05 * math.sin(.9 * j + 1.6 * t), .05 + .02 * abs(j - 4))) for j in range(9)], .25)
         SP.E.location = (.3 * min(g, .6), .62, f_(z0 + 1.02, .12) + .02)
         SP.E.rotation_euler = (0, .5 * math.sin(6 * g) * (g > .1), .8 * g)
@@ -551,7 +562,7 @@ def s_freeze(S, T):
     z0 = h(0, .5) + .52 + .125
     K.prim("cylinder", "crs", U.CREM(), None, loc=(0, .42, z0), radius=.212, depth=.012, vertices=80)
     RS = [K.prim("torus", "crr", U.CREM(), None, loc=(0, .42, z0 + .005), major_radius=1, minor_radius=.035, major_segments=80) for _ in range(5)]
-    WM = [U.Worm(.040, mouth=True) for _ in range(3)]
+    WM = [U.Worm(.030, mouth=False) for _ in range(3)]
     SE, st = U.snail(.60)
     U.key(.45, (0, .5, .9))
 
@@ -582,7 +593,7 @@ def s_lantern(S, T):
     def anim(t, lt, u):
         z.location, z.rotation_euler = (-.25, .48, h(-.2, .4)), (0, 0, .35)
         CL.location = (.14, -.06, h(0, 0) + .92 + .004 * math.sin(30 * lt))
-        zi(T, t, z, A.grip(z, Vector((.10, -.04, h(0, 0) + 1.28)), -.6, .6), None, 1, yaw=lerp(-.35, .25, ease(seg(u, .3, .5))), pitch=.05, brows=.9, lids=-.25, blink=lt - .4)
+        zi(T, t, z, A.grip(z, Vector((.10, -.04, h(0, 0) + 1.28)), -.6, .6), None, 1, yaw=lerp(-.35, .25, ease(seg(u, .3, .5))), pitch=.05, brows=.9, lids=.25, blink=lt - .4)
         bu(T, t, lt, b, .62, .62, -.6, z=h(.6, .6), look=(-.7, .1), wide=1.2, brow=1, tilt=.02 * math.sin(40 * lt), arms=(1.3, 1.3), blink=lt - 1.1)
         LL.data.energy = 20 * (1 + .1 * math.sin(17 * lt))
         cam((lerp(.35, -.05, ease(u)), lerp(-1.25, -1.0, u), 1.42), (.06, .3, lerp(1.36, 1.40, u)), 23, roll=lerp(.04, -.04, u))
@@ -646,7 +657,7 @@ def s_king(S, T):
 
     def anim(t, lt, u):
         f = lerp(-1.6, 1.7, ease(u))
-        KG.lay(lambda s: (.45 * math.sin(1.3 * (f - s)), 6.4 - 1.35 * (f - s + 1.2), .22 + (.62 * ease(seg(f - s, .55, 1.6)) if f - s > .55 else 0)), t, 9 * lt, up=.3)
+        KG.lay(lambda s: (.45 * math.sin(1.3 * (f - s)), 5.6 - 1.35 * (f - s + 1.2), .30 + .95 * ease(seg(5.6 - 1.35 * (f - s + 1.2), 3.0, 4.3)) + .75 * max(0, 1 - s / .9) ** 1.5), t, 9 * lt, up=.3)
         BK.data.energy = 700 * (1 + .08 * math.sin(7 * lt))
         bu(T, t, lt, b, .62, .35, PI - .25, z=h(.6, .3) - .10, look=(0, 0), tilt=.02 * math.sin(44 * lt), arms=(1.3, 1.3), blink=9)
         z.location, z.rotation_euler = (-.65, .35, h(-.6, .3) - .10), (0, 0, PI + .25)

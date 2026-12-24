@@ -628,7 +628,7 @@ class Spider:
             if i == 0:
                 z += -.22 * feel + .16 * feel * math.sin(3.1 * t + q)
                 y += -.42 * feel * (.6 + .4 * math.sin(2.3 * t + 2 * q))
-            e.rotation_euler = (0, y if q > 0 else -y, z if q > 0 else PI - z)
+            e.rotation_euler = (0, y, z if q > 0 else PI - z)
 
 
 class Nepa:
@@ -747,7 +747,7 @@ class King:
             s, c = math.sin(ph), max(0, math.cos(ph))
             z = .45 * s + .02 * (i - 8)
             y = -.40 * c
-            a.rotation_euler = (0, y if q > 0 else -y, z if q > 0 else PI - z)
+            a.rotation_euler = (0, y, z if q > 0 else PI - z)
         w = self.w
         for a, q in self.F:
             a.rotation_euler.z = -q * (-.10 + .55 * mad + .06 * math.sin(7 * t))
@@ -788,14 +788,18 @@ def snail(s=1., par=None):
 
 
 class Worm:
-    """A thread worm or, with fat > 1.6, a leech: pale, blind, always hungry. set(P) lays it through the points P (7)."""
+    """A thread worm: pale, blind, always hungry. set(P) lays it through the points P (any number)."""
 
-    def __init__(self, r=.03, col=None, par=None, mouth=False):
-        self.o = K.tube("wrm", [(0, 0, 0)] * 7, r, col or PALE(), par, [.35, .8, 1, 1.05, 1, .8, .45] if not mouth else [1.15, .75, .9, 1.25, 1.3, 1., .5])
-        self.M = K.prim("torus", "wrm", mat("x_drm", (.16, .03, .012), .5), par, major_radius=r * .85, minor_radius=r * .30, major_segments=30) if mouth else None
+    def __init__(self, r=.03, col=None, par=None, mouth=False, n=13):
+        self.n = n
+        R_ = np.interp(np.linspace(0, 1, n), (0, .06, .2, .5, .8, 1), (.36, .92, .85, 1.05, .85, .25))
+        self.o = K.tube("wrm", [(0, 0, 0)] * n, r, col or PALE(), par, [float(x) for x in R_])
+        self.M = K.prim("torus", "wrm", mat("x_drm", (.16, .03, .012), .5), par, major_radius=r * .36, minor_radius=r * .20, major_segments=24) if mouth else None
 
     def set(self, P):
-        A.pts(self.o, [tuple(p) for p in P])
+        P = np.array([tuple(p) for p in P], float)
+        x, X_ = np.linspace(0, 1, len(P)), np.linspace(0, 1, self.n)
+        A.pts(self.o, [tuple(v) for v in np.column_stack([np.interp(X_, x, P[:, i]) for i in range(3)])])
         if self.M:
             a, b = Vector(P[0]), Vector(P[1])
             self.M.location = a
