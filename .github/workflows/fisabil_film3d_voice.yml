@@ -1,0 +1,60 @@
+name: Fi Sabil - standard-Arabic long film voices (VoxCPM2 on the CPU)
+# Records the lines named in fisabil/film3d/jobs/voice.json. Posts nothing; the takes are artifacts v-<film>-<take>-<part>.
+# voice.json = {"cap": 4, "jobs": [{"film": "F9", "takes": [0, 1], "parts": 2, "lines": ""}]}   lines = "1001,1002" or "" for all
+on:
+  push:
+    branches: ["claude/project-thread-t2ase5"]
+    paths: ["fisabil/film3d/jobs/voice.json"]
+permissions:
+  contents: read
+concurrency:
+  group: fs-film3d-voice
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+      cap: ${{ steps.p.outputs.cap }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: fisabil/film3d/jobs}
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          J = json.load(open("fisabil/film3d/jobs/voice.json"))
+          out = [dict(film=j["film"], take=t, part=p, of=j.get("parts", 1), lines=j.get("lines", "")) for j in J["jobs"] for t in j["takes"] for p in range(j.get("parts", 1))]
+          assert 0 < len(out) <= 60, len(out)
+          print("parts=" + json.dumps(out))
+          print("cap=" + str(min(6, J.get("cap", 3))))
+          PY
+  record:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.cap) }}   # counts towards the 12 machines of all film runs
+      matrix:
+        s: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: fisabil/film3d}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: tools
+        run: |
+          pip install -q torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm==2.0.3 transformers==5.27.1 soundfile
+      - name: record
+        env:
+          F3D: ${{ github.workspace }}/fisabil/film3d
+          PART: ${{ matrix.s.part }}/${{ matrix.s.of }}
+          LINES_: ${{ matrix.s.lines }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 fisabil/film3d/tools/vcpu.py "fisabil/film3d/jobs/${{ matrix.s.film }}/voice_job.json" "$RUNNER_TEMP/out" ${{ matrix.s.take }} 999 2>&1 | grep -E --line-buffered '^\[v\]|^load|Error|File|Traceback'
+          ls "$RUNNER_TEMP/out" | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "v-${{ matrix.s.film }}-${{ matrix.s.take }}-${{ matrix.s.part }}", path: "${{ runner.temp }}/out/*.wav", retention-days: 20, compression-level: 1}
