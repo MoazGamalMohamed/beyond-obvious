@@ -49,18 +49,18 @@ def s_lid(S, T):
     B = Y.Blob((.0, .05, .05), None, False, 3, 1)
     K.light("POINT", (0, 0, .75), 60, (1, .66, .12), .3)
     for x in (-1.5, 1.5):
-        K.light("POINT", (x, 1.6, 3.2), 60, (1, .72, .4), .2)
+        K.light("POINT", (x, -.2, 3.4), 90, (1, .72, .4), .2)
     A.key(1., (0, .6, 1.6))
 
     def anim(t, lt, u):
         k = ease(seg(u, .10, .45))
-        LD.rotation_euler.x = -1.9 * k + .02 * math.sin(lt * 30) * (0 < k < 1)
-        bu(T, t, lt, b, -.52, 1.42, .12, z=.72, look=(.3, -.9), wide=.9, brow=-.5, nod=.55, tilt=.10, arms=(.5, .5), blink=lt - 1.9)
-        z.location, z.rotation_euler = (.52, 1.50, .42), (0, 0, -.18)
+        LD.rotation_euler.x = -2.6 * k + .02 * math.sin(lt * 30) * (0 < k < 1)
+        bu(T, t, lt, b, .55, -1.42, PI + .12, z=.72, look=(-.3, -.9), wide=.9, brow=-.5, nod=.50, tilt=.10, arms=(.5, .5), blink=lt - 1.9)
+        z.location, z.rotation_euler = (-.55, -1.50, .42), (0, 0, PI - .18)
         zi(T, t, z, None, None, 0, yaw=-.1, pitch=.45, lean=.20, brows=1., blink=lt - 2.2)
         q = ease(seg(u, .5, .95))
-        B.set(t, .62, .30, (0, 0), [(.10 + .28 * q, lerp(-.2, .92, q), lerp(.3, 1.70, q) + .04 * math.sin(lt * 5))], .15)
-        cam((lerp(-.5, .35, ease(u)), lerp(-1.9, -1.5, u), lerp(1.9, 2.15, u)), (0, .9, lerp(1.35, 1.62, u)), 22, roll=lerp(-.08, .06, u))
+        B.set(t, .62, .30, (0, 0), [(-.10 - .30 * q, lerp(-.2, -.98, q), lerp(.3, 1.72, q) + .04 * math.sin(lt * 5))], .15)
+        cam((lerp(-.45, .35, ease(u)), lerp(1.5, .95, ease(u)), lerp(1.75, 1.45, u)), (0, -1.2, lerp(1.45, 1.80, u)), 20, roll=lerp(-.08, .06, u))
         return {}
     return anim
 
@@ -318,7 +318,7 @@ def s_metre(S, T):
         zt = c.z - .06 - 1.0 * seg(u, .55, .66)
         zb = max(.03, c.z - .1 - 2.2 * max(0, u - .16) * 6)
         A.pts(ST, [(0, c.y - .14, max(zt, zb + .02)), (.01, .50, lerp(max(zt, zb), zb, .4)), (-.01, .42, lerp(max(zt, zb), zb, .75)), (0, .36, zb)])
-        cam((lerp(1.5, .3, ease(u)), lerp(-1.9, -2.3, u), lerp(.95, 1.95, ease(u))), (0, .45, lerp(.62, .60, u)), 23, roll=lerp(-.06, .05, u))
+        cam((lerp(1.5, .3, ease(u)), lerp(-1.9, -2.3, u), lerp(.95, 1.95, ease(u))), (0, .32, lerp(.55, .50, u)), 22, roll=lerp(-.06, .05, u))
         return {}
     return anim
 
@@ -393,7 +393,7 @@ def s_forest(S, T):
 
     def anim(t, lt, u):
         k = ease(seg(u, .15, .85))
-        WB.set(.075 * np.clip(k * 3.2 - dd + .3, 0, 1) * (1 + .16 * np.sin(t * 2.4 - dd * 4)))
+        WB.set(.050 * np.clip(k * 3.2 - dd + .3, 0, 1) * (1 + .16 * np.sin(t * 2.4 - dd * 4)))
         z.location, z.rotation_euler = (-.55, .85, 0), (0, 0, .55)
         s = math.sin(lt * 2)
         up = ease(seg(u, .08, .35))
@@ -409,7 +409,7 @@ def s_sit(S, T):
     """Good. Sit down, sir! Burghi pulls out a chair with a bow; the blob flows off the desk past the chair to the floor; I mean... stay where you are! He stamps the paper with the claw."""
     Y.office(clock=None, map_=True, window=True, tgt=(0, .4, 1.))
     b = Y.burghi()
-    CH = Q.chair((.55, -.55, 0), 2.6, .95)
+    CH = Q.chair((.95, -.15, 0), .5, .95)
     B = Y.Blob((.20, .30, .805), None, True, 5, 2)
     FL = K.tube("fl", [(0, 0, 0)] * 5, .085, Y.SLIME(), None, [1.5, 1., .8, .8, 1.3])
     PD = Y.Blob((.10, -.35, 0), None, False, 7, 0)

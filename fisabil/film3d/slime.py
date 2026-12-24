@@ -342,7 +342,7 @@ class Tokyo:
     def rail(self, k):
         """The network of the engineers: green lines come down from above; k 0..1."""
         if self.RL is None:
-            m = K.pbr("y_ra", (.10, 1, .55), .4, emit=(.10, 1, .45), es=1.4)
+            m = K.pbr("y_ra", (.02, .46, .20), .35, emit=(.03, 1, .36), es=.42)
             P = net()["P"]
             self.RL = K.empty("rl", (0, 0, 0), self.E)
             for a, b in net()["R"]:
@@ -406,7 +406,7 @@ class Sheet:
 # ---------------------------------------------------------------- the office
 SKYS = {
     "plain": ((.014, .024, .018), [(0, (.004, .008, .005)), (.27, (.30, .13, .020)), (.33, (.13, .095, .030)), (.42, (.016, .050, .038)), (1, (.001, .006, .007))], (-7, 6, 8), .55, (.70, 1, .80)),
-    "texas": ((.120, .130, .080), [(0, (.30, .24, .08)), (.28, (1., .80, .40)), (.38, (.62, .74, .44)), (.60, (.16, .50, .42)), (1, (.02, .24, .27))], (-7, -6, 9), 3.4, (1, .86, .55)),
+    "texas": ((.120, .130, .080), [(0, (.22, .15, .04)), (.28, (1., .56, .13)), (.38, (.80, .55, .20)), (.56, (.14, .38, .28)), (1, (.01, .15, .18))], (-7, -6, 9), 3.4, (1, .86, .55)),
     "dawn21": ((.070, .060, .032), [(0, (.20, .08, .02)), (.27, (1., .46, .06)), (.34, (1., .66, .22)), (.46, (.50, .48, .24)), (.66, (.10, .24, .20)), (1, (.01, .08, .10))], (9, 9, 4.2), 2.6, (1, .66, .30)),
     "wood21": ((.020, .036, .022), [(0, (.006, .014, .008)), (.30, (.10, .16, .06)), (.45, (.04, .09, .05)), (1, (.004, .020, .014))], (6, 5, 9), 1.2, (1, .84, .48)),
 }
@@ -695,3 +695,158 @@ def hour(p):
 def spot(p, s):
     """The place of a dish of size s so that the map point p (-1..1) lies at the origin."""
     return (-p[0] * s, -p[1] * s, 0)
+
+
+# ---------------------------------------------------------------- inside a vein
+class Vein:
+    """The inside of a vein along y: a wall that squeezes in waves and a river of gold. set(t, s, k): s = how far the river has run, k = strength of the squeeze."""
+
+    def __init__(self, R_=3.0, y0=-6., y1=42., level=-.55, grains=900, lamps=46, seed=1, bend=1.4):
+        self.R, self.bend, self.lv, self.y0, self.y1 = R_, bend, level, y0, y1
+        self.nt, self.ny = 72, 190
+        nt, ny = self.nt, self.ny
+        f = [(j * nt + i, j * nt + (i + 1) % nt, (j + 1) * nt + (i + 1) % nt, (j + 1) * nt + i) for j in range(ny - 1) for i in range(nt)]
+        self.w = K.mesh("vw", np.zeros((nt * ny, 3)), f, K.pbr("y_vw", (.62, .17, .010), .34, coat=.7, sss=.3, bump=.4, bscale=2.2, emit=(1, .26, .01), es=.10), None)
+        a, y = np.arange(nt) * 2 * PI / nt, np.linspace(y0, y1, ny)
+        self.a, self.y = a, y
+        self.rb = np.array([[.16 * K.fbm(math.cos(b) * 1.6 + 5, math.sin(b) * 1.6, c * .28 + seed, 3) + .09 * (1 - min(1, abs(K.fbm(math.cos(b) * 2.2, math.sin(b) * 2.2, c * .55 + seed, 2)) * 6)) for b in a] for c in y])
+        n = 110
+        self.gx, self.gy = np.meshgrid(np.linspace(-R_ * 1.15, R_ * 1.15, 50), np.linspace(y0, y1, n * 2))
+        m = 50
+        self.v = K.mesh("rv", np.zeros((m * n * 2, 3)), [(j * m + i, j * m + i + 1, (j + 1) * m + i + 1, (j + 1) * m + i) for j in range(2 * n - 1) for i in range(m - 1)], K.pbr("y_rv", (.80, .43, .004), .10, coat=1., bump=.10, bscale=3, emit=(1, .50, .02), es=.10), None)
+        q = np.random.default_rng(seed)
+        self.G = np.column_stack([q.uniform(-1, 1, grains) * R_ * .92, q.uniform(0, 1, grains), q.uniform(-.02, .06, grains)])
+        self.gr = q.uniform(.018, .05, grains)
+        self.D = W.Dots(grains, (1, .62, .12), 1.2, "grn")
+        self.N = []
+        for i in range(lamps):
+            E = K.empty("nuc", (0, 0, 0))
+            K.prim("uv_sphere", "nu", K.pbr("y_nu", (1, .40, .06), .15, coat=1., alpha=.45, emit=(1, .30, .02), es=.35), E, radius=1, segments=36, ring_count=20)
+            K.prim("uv_sphere", "nu", K.pbr("y_nk", (1, .66, .24), .4, emit=(1, .58, .16), es=2.6), E, loc=(.1, 0, .05), radius=.42, segments=24, ring_count=14)
+            self.N.append((E, q.uniform(-1, 1) * R_ * .85, q.uniform(0, 1), q.uniform(-.3, 1.5) if i % 3 else q.uniform(-.1, .1), q.uniform(.10, .24), q.uniform(0, 6.28)))
+        for i, y_ in enumerate(np.linspace(y0 + 3, y1 - 4, 7)):
+            K.light("POINT", (self.cx(y_) + (-1) ** i * .9, y_, 1.3), 190, (1, .62, .22), .6).visible_glossy = False
+
+    def cx(self, y):
+        return self.bend * np.sin(np.asarray(y) * .11) * np.clip((np.asarray(y) - 3) / 8, 0, 1)
+
+    def wave(self, y, t, k=1., w=1.9):
+        return .085 * k * np.sin(np.asarray(y) * .62 - t * w)
+
+    def set(self, t, s=0., k=1., w=1.9):
+        sq = self.wave(self.y, t, k, w)
+        r = self.R * (1 + sq[:, None] + self.rb * .55)
+        x = self.cx(self.y)[:, None] + r * np.cos(self.a)[None]
+        z = r * np.sin(self.a)[None] * .84 + .55
+        A.put(self.w, np.stack([x, np.repeat(self.y[:, None], self.nt, 1), z], -1).reshape(-1, 3))
+        A.put(self.v, np.column_stack([self.gx.ravel() + self.cx(self.gy.ravel()), self.gy.ravel(), self.h(self.gx, self.gy, t, s, k, w).ravel()]))
+        sp = self.y1 - self.y0
+        y = self.y0 + (self.G[:, 1] * sp + s * (1 - .45 * (self.G[:, 0] / self.R) ** 2)) % sp
+        self.D.set(np.column_stack([self.G[:, 0] + self.cx(y), y, self.h(self.G[:, 0], y, t, s, k, w) + self.G[:, 2]]), self.gr)
+        for E, a, b, c, q, p in self.N:
+            yy = self.y0 + (b * sp + s * .8) % sp
+            E.location = (a + float(self.cx(yy)), yy, float(self.h(a, yy, t, s, k, w)) + .10 + max(0, c) + .06 * math.sin(t * 1.4 + p))
+            E.scale = (q * (1 + .05 * math.sin(t * 2 + p)),) * 3
+
+    def h(self, x, y, t, s=0., k=1., w=1.9):
+        y_ = np.asarray(y) - s
+        return self.lv - 1.6 * self.wave(y, t, k, w) + .05 * np.sin(y_ * 1.3 + x * .8) + .035 * np.sin(y_ * 2.7 - np.asarray(x) * 1.9 + 1) + .02 * np.sin(y_ * 5.1 + np.asarray(x) * 3)
+
+
+def raft(s=1.3):
+    """An oat flake as a boat; its deck is near z .10."""
+    E = K.empty("rft", (0, 0, 0))
+    oat(E, (0, 0, 0), s, 1, (0, 0, 1.4))
+    return E
+
+
+# ---------------------------------------------------------------- the maze
+class Maze:
+    """Brass walls on dark agar with one shortest way between two doors. slime(fill 0..1, prune 0..1): fills every alley from both ends, then leaves the dead ends."""
+
+    def __init__(self, nx=9, ny=7, c=1., h=.62, seed=3, loops=4, par=None, wt=.05, r=.17, m=None):
+        q = random.Random(seed)
+        self.nx, self.ny, self.c = nx, ny, c
+        idx = lambda i, j: j * nx + i
+        P = [((i - (nx - 1) / 2) * c, j * c) for j in range(ny) for i in range(nx)]
+        op, seen, st = set(), {0}, [0]
+        while st:
+            a = st[-1]
+            i, j = a % nx, a // nx
+            nb = [idx(i + d, j + e) for d, e in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= i + d < nx and 0 <= j + e < ny and idx(i + d, j + e) not in seen]
+            if nb:
+                b = q.choice(nb)
+                op.add((min(a, b), max(a, b)))
+                seen.add(b)
+                st.append(b)
+            else:
+                st.pop()
+        al = [(idx(i, j), idx(i + 1, j)) for j in range(ny) for i in range(nx - 1)] + [(idx(i, j), idx(i, j + 1)) for j in range(ny - 1) for i in range(nx)]
+        sh = [e for e in al if e not in op]
+        q.shuffle(sh)
+        op |= set(sh[:loops])
+        self.P, self.op = np.array(P), sorted(op)
+        self.A, self.B = 0, nx * ny - 1                                          # the doors: front left, back right
+        d = {k: self.bfs(k) for k in (self.A, self.B)}
+        dA, dB = d[self.A], d[self.B]
+        L = dA[self.B]
+        cur, self.path = self.B, [self.B]
+        while cur != self.A:
+            cur = next(b for b in self.nb(cur) if dA[b] == dA[cur] - 1)
+            self.path.append(cur)
+        self.path = self.path[::-1]
+        pe = {(min(a, b), max(a, b)) for a, b in zip(self.path, self.path[1:])}
+        dp = self.multi(self.path)
+        self.E = np.array(self.op)
+        self.on = np.array([e in pe for e in self.op])
+        self.far = np.array([max(dp[a], dp[b]) for a, b in self.op], float)
+        self.far[self.on] = 0
+        self.fill = np.array([min(max(dA[a], dA[b]), max(dB[a], dB[b])) for a, b in self.op], float)
+        E = self.E0 = K.empty("mz", (0, 0, 0), par)
+        Bx, x0, y0 = [], -(nx / 2) * c, -c / 2
+        g = m or GOLD()
+        for i in range(nx):
+            for j in range(ny + 1):
+                if j in (0, ny) and (idx(i, 0) == self.A and j == 0 or idx(i, ny - 1) == self.B and j == ny):
+                    continue
+                if 0 < j < ny and (idx(i, j - 1), idx(i, j)) in op:
+                    continue
+                Bx.append((x0 + (i + .5) * c, y0 + j * c, h / 2, c / 2 + wt / 2, wt / 2, h / 2))
+        for j in range(ny):
+            for i in range(nx + 1):
+                if 0 < i < nx and (idx(i - 1, j), idx(i, j)) in op:
+                    continue
+                Bx.append((x0 + i * c, y0 + (j + .5) * c, h / 2, wt / 2, c / 2 - wt / 2, h / 2))
+        boxes("mzw", Bx, g, E, 0, 1, .012)
+        K.prim("cube", "mzf", AGAR(), E, loc=(0, y0 + ny * c / 2, -.05), scale=(nx * c / 2 + .6 * c, ny * c / 2 + .6 * c, .05), size=2, bevel=.03)
+        self.r = r * c
+        self.W = Web(np.column_stack([self.P, np.full(len(P), .05 * c)]), self.E, SLIME(), E, "mzs", .8)
+        self.L = L
+
+    def nb(self, a):
+        return [y if x == a else x for x, y in self.op if a in (x, y)]
+
+    def bfs(self, s):
+        return self.multi([s])
+
+    def multi(self, S_):
+        d, Q_ = {s: 0 for s in S_}, list(S_)
+        for a in Q_:
+            for b in self.nb(a):
+                if b not in d:
+                    d[b] = d[a] + 1
+                    Q_.append(b)
+        return d
+
+    def slime(self, fill=1., prune=0., t=0., fat=0.):
+        f = np.clip((fill * (self.fill.max() + 1.5) - self.fill + .6) * .9, 0, 1)
+        m = self.far.max() + 1
+        g = np.where(self.on, 1., np.clip(1 - (prune * (m + 1.) - (m - self.far)) * .8, 0, 1))
+        self.W.set(self.r * f * np.where(self.on, 1 + fat * prune, g) * (g > .02) * (1 + .10 * np.sin(t * 2.6 - self.fill * 1.3)))
+
+    def at(self, k, z=0.):
+        """World point of the k-th cell of the way (floats allowed)."""
+        k = min(max(k, 0), len(self.path) - 1 - 1e-6)
+        a, b = self.P[self.path[int(k)]], self.P[self.path[int(k) + 1]]
+        p = a + (b - a) * (k % 1)
+        return self.E0.matrix_world @ Vector((*p, z))
