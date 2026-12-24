@@ -147,7 +147,7 @@ def s_edges(S, T):
                 th = c + .045 * j
                 seg_.append((ball(g, e, (1.87 * math.cos(th), 0, 1.87 * math.sin(th)), .05 - .003 * abs(j)), 1. + .06 * abs(j)))
             PL.append((seg_, .10 + .07 * (a0 > 0) + .12 * (s < 0)))
-    z = H.ziad((-1.95, 3.0, -.55), .8)
+    z = H.ziad((-2.55, 3.0, -.55), .8)
 
     def anim(t, lt, u):
         for sg, d in PL:
@@ -309,7 +309,7 @@ def s_words(S, T):
     p = H.Pod(1.05)
     z = H.ziad((0, 0, 0), .1)
     d = dia(None, .07)
-    p.l.data.energy *= .12
+    p.l.data.energy *= .35
     pn = K.tube("pen", [(0, 0, -.09), (0, 0, .09)], .010, U.GOLD())
     tb_ = box(U.CREAM(), None, (0, 0, 0), (.24, .015, .30), bevel=.01)
 
