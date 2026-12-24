@@ -566,7 +566,7 @@ class City:
     def set(self, t, lit=1., ice=0., syrup=0., es=1.3, front=16.):
         for E, m, s, r, p, d in self.C:
             k = seg(lit * (front + 3) - d, 0, 3)
-            next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = .02 + .6 * es * k * (1 + .08 * math.sin(t * 2 + p))
+            next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = .02 + .30 * es * k * (1 + .08 * math.sin(t * 2 + p))
             f = seg(syrup * (front + 3) - d, 0, 3)
             s.scale = (r * .94 * max(.02, f ** .5),) * 2 + (r * .86 * max(.02, f),)
             s.location.z = -r * .80 * (1 - f) * .9

@@ -103,7 +103,7 @@ class House:
         self.F.data.vertices.foreach_set("co", (Q_ + np.array(self.c)).astype(np.float32).ravel())
         self.F.data.update()
         self.F.hide_render = fill < .02
-        next(x for x in self.mn.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = .03 + .60 * lit * (1 + .06 * math.sin(3 * t))
+        next(x for x in self.mn.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = .03 + .32 * lit * (1 + .06 * math.sin(3 * t))
         self.L.data.energy = 42 * lit * self.r ** 2
         for i, (o, p) in enumerate(self.G):
             o.location = p * (1 - .40 * shrink) + Vector((0, 0, -.25 * shrink * self.r + .02 * math.sin(t * 1.4 + i)))

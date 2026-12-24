@@ -35,16 +35,7 @@ PI = math.pi
 SOURCES = [(1, 1, "National Park Service")]
 
 
-def beats(T):
-    """When the great heart beats (the sound uses the same list): slower and slower, the last one just before line 6."""
-    w, e = T.w, T.we
-    B, t, d = [], .25, 1.05
-    while t < e(5) - .6:
-        B.append(t)
-        t += d
-        d *= 1.075
-    B = [b for b in B if b < w(5) - .1]
-    return B + [w(5) + .55 * (e(5) - w(5)), e(5) + .25, w(6) - .55]
+from beats23 import beats7 as beats
 
 
 def shots(T):

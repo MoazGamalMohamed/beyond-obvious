@@ -412,7 +412,7 @@ def s_vows(S, T):
     LS = []
     for i in range(34):
         r = q.uniform(.07, .12)
-        m = K.pbr("rl%d" % (i % 3), ((.72, .30, .03), (.62, .22, .02), (.74, .42, .06))[i % 3], .6, emit=((1, .42, .06), (1, .32, .03), (1, .54, .10))[i % 3], es=1.6)
+        m = K.pbr("rl%d" % (i % 3), ((.72, .30, .03), (.62, .22, .02), (.74, .42, .06))[i % 3], .6, emit=((1, .30, .02), (1, .22, .01), (1, .40, .04))[i % 3], es=.9)
         o = K.prim("uv_sphere", "rl", m, None, scale=(r, r, r * 1.2), segments=34, ring_count=22)
         o.visible_shadow = False
         LS.append((o, q.uniform(-3.4, 3.4), q.uniform(.9, 5.5), q.uniform(0, 1), q.uniform(.7, 1.2)))
@@ -441,8 +441,8 @@ def s_vows(S, T):
         g = seg(u, .30, .60)
         F[0].set(ice=0, look=(0, .1 + .15 * math.sin(PI * g)), breathe=lt * 4, lid=.4 * g)
         F[1].set(ice=0, look=(0, .05), breathe=lt * 4 + 1, lid=1 if .35 < g < .5 else .1)
-        F[0].E.location.x = -.27 + .035 * ease(g)
-        F[1].E.location.x = .27 - .035 * ease(g)
+        F[0].E.location.x = -.34 + .035 * ease(g)
+        F[1].E.location.x = .34 - .035 * ease(g)
         cam((lerp(.45, -.40, ease(u)), lerp(-.75, -1.45, ease(u)), lerp(.45, .75, u)), (0, 1.0, lerp(.45, .85, ease(u))), 23, roll=lerp(.05, -.04, u))
         return {}
     return anim

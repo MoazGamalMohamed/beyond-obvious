@@ -40,15 +40,7 @@ except ImportError:
 SOURCES = [(1, 1, "National Park Service"), (3, 3, "National Park Service"), (5, 7, "National Park Service")]
 
 
-def beats(T):
-    """The times of the heart beats: one alone, three slow ones, then a quiet rhythm (the sound uses the same list)."""
-    a, b = T.we(3) + 2.5, T.we(4) + .30
-    L_ = [a, b, b + .85, b + 1.65]
-    x = L_[-1] + .95
-    while x < T.we(10) + 2.:
-        L_.append(x)
-        x += .92
-    return L_
+from beats23 import beats11 as beats
 
 
 def shots(T):

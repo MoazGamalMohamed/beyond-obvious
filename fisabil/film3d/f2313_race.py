@@ -562,7 +562,7 @@ def s_lights(S, T):
         CA.E.location = (0, y, 0)
         CA.set(1., -y / .24, 520)
         F.set(ice=0, breathe=lt * 7, look=(.3, .1))
-        F.E.rotation_euler.z = lerp(.5, 2.3, ease(seg(u, .3, .55)))
+        F.E.rotation_euler.z = lerp(-.9, .55, ease(seg(u, .25, .5)))
         cam((lerp(-.55, .35, ease(u)), lerp(-1.15, -.95, u), lerp(.16, .24, u)), (lerp(.02, .05, u), 2., lerp(.30, .36, u)), 24, roll=lerp(-.04, .05, u))
         return {}
     return anim
