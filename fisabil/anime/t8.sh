@@ -1,0 +1,2 @@
+# t8.sh NAME COLS : bundle test8, run /tmp/p8/NAME.code, tile the pictures
+cd /home/user/anim; export NODE_PATH=$(npm root -g); npx esbuild src/test8.js --bundle --outfile=out/test8.js --log-level=error; rm -f /tmp/p8/$1[0-9]*.jpg; node snap.js test8.js /tmp/p8/$1.code /tmp/p8/$1; n=$(ls /tmp/p8/$1[0-9]*.jpg | wc -l); c=${2:-2}; ffmpeg -y -loglevel error -i /tmp/p8/$1%d.jpg -vf "scale=${3:-800}:-1,tile=${c}x$(( (n+c-1)/c ))" /tmp/p8/$1.jpg

@@ -2,7 +2,7 @@
 the written sound explains the voice than ANY other sound in its place (or none, or an extra one). Margin < 0 = the ear prefers something else.
     [LINES=full.json] python gop.py OUT.json file.wav:LINE [file.wav:LINE ...]
 """
-import json, os, sys
+import json, os, sys, hashlib
 import numpy as np, torch, soundfile as sf, librosa
 sys.path.insert(0, '/home/user/f3/fisabil/howpuzzle')
 import ear
@@ -12,12 +12,21 @@ SKIP = ("|", "[UNK]", "[PAD]", "<s>", "</s>", "sil")
 
 class Ear:
     def __init__(s, k):
-        if k == 0: s.p = Wav2Vec2BertProcessor.from_pretrained(ear.REPO); s.m = Wav2Vec2BertForCTC.from_pretrained(ear.REPO).eval(); s.f = s.p.feature_extractor
-        else: s.p = Wav2Vec2Processor.from_pretrained(ear.REPO2); s.m = Wav2Vec2ForCTC.from_pretrained(ear.REPO2).eval(); s.f = s.p
+        s.k = k; s._m = None   # the model is only loaded when a sound has not been heard before (EMC = folder of heard sounds)
+        if k == 0: s.p = Wav2Vec2BertProcessor.from_pretrained(ear.REPO); s.f = s.p.feature_extractor
+        else: s.p = Wav2Vec2Processor.from_pretrained(ear.REPO2); s.f = s.p
         voc = s.p.tokenizer.get_vocab(); ph = sorted({ear.fold(t) for t in voc if t not in SKIP}); s.ph = ph; s.ix = {t: i + 1 for i, t in enumerate(ph)}
         s.map = torch.zeros(max(voc.values()) + 1, dtype=torch.long)
         for t, i in voc.items(): s.map[i] = 0 if t in SKIP else s.ix[ear.fold(t)]
+    @property
+    def m(s):
+        if s._m is None: s._m = (Wav2Vec2BertForCTC.from_pretrained(ear.REPO) if s.k == 0 else Wav2Vec2ForCTC.from_pretrained(ear.REPO2)).eval()
+        return s._m
     def emit(s, a):
+        d = os.environ.get('EMC', '/tmp/emc'); os.makedirs(d, exist_ok=True); f = f"{d}/{s.k}_{hashlib.md5(np.ascontiguousarray(a, dtype='float32').tobytes()).hexdigest()}.npy"
+        if os.path.exists(f): return torch.from_numpy(np.load(f))
+        E = s.emit0(a); np.save(f + f'.{os.getpid()}.npy', E.numpy()); os.replace(f + f'.{os.getpid()}.npy', f); return E
+    def emit0(s, a):
         with torch.no_grad(): lg = s.m(**s.f(a, sampling_rate=16000, return_tensors='pt')).logits[0]
         pr = lg.softmax(-1)[:, :len(s.map)]; out = torch.zeros(len(pr), len(s.ph) + 1).index_add_(1, s.map[:pr.shape[1]], pr); return (out + 1e-8).log()
     def ll(s, E, seqs):

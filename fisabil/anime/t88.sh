@@ -1,0 +1,1 @@
+cd /home/user/anim; export NODE_PATH=$(npm root -g); npx esbuild src/t88.js --bundle --outfile=out/t88.js --log-level=error; rm -f /tmp/p8/$1[0-9]*.jpg; node snap.js t88.js /tmp/p8/$1.code /tmp/p8/$1; n=$(ls /tmp/p8/$1[0-9]*.jpg | wc -l); c=${2:-2}; ffmpeg -y -loglevel error -i /tmp/p8/$1%d.jpg -vf "scale=${3:-960}:-1,tile=${c}x$(( (n+c-1)/c ))" /tmp/p8/$1.jpg

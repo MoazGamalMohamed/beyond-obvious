@@ -1,0 +1,37 @@
+// Case 27 cast: Muhammad ibn Musa al-Khwarizmi, about 45, the tidiest man of Baghdad (dark hair combed straight back in even waves, a short beard cut as if with a ruler,
+// a reed pen behind his left ear, a midnight-blue coat whose hem carries a border of small copper and cream squares, a copper sash with a folding rule and a bag of counting stones, ink on two fingers).
+import * as THREE from 'three';
+import { loadChar, T as toon, outline, lerp } from './cast.js'; import { lock } from './cast3.js'; import { wear, coat, dbl } from './cast5.js'; import { canvasTex } from './horn.js';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI; const rnd = k => () => (k = (k * 16807) % 2147483647) / 2147483647;
+const M = (g, m, w = .003) => { const o = w ? outline(new THREE.Mesh(g, typeof m == 'string' ? toon(m) : m), w) : new THREE.Mesh(g, typeof m == 'string' ? toon(m) : m); o.castShadow = true; return o; };
+export async function makeKhwarizmi() {
+  const b = await loadChar('Base_Male.vrm'); b.name = 'K';
+  wear(b, { vest: [[0, '#8a6a42'], [.12, '#c8a878'], [.22, '#ecd8ac'], [.34, '#faf0d4'], [1, '#ffffff']], legs: [[0, '#1c120c'], [.1, '#4a3222'], [.22, '#7a5a3e'], [.4, '#a88a68'], [1, '#ecdcc0']], shoes: [[0, '#160a06'], [.12, '#4a2614'], [.3, '#8a5228'], [1, '#e8c89c']], eye: [[0, '#1a0c06'], [.2, '#4a2a12'], [.4, '#8a5426'], [.65, '#d8a868'], [1, '#ffffff']], brow: '#1c1210' });
+  b.tex(/SKIN/, (u, v, r, g, bl) => (() => [r * .97, g * .88, bl * .79])); b.shade(/SKIN/, '#cc8c70');
+  const hd = b.raw('head'); hd.scale.setScalar(1.12); const H = b.hair = new THREE.Group(); hd.add(H); const R = rnd(2707), dk = ['#1c1416', '#43302c', '#8a6654'], dk2 = ['#140e10', '#30221f', '#6a4c40'];
+  const cap = M(new THREE.SphereGeometry(1, 28, 20), '#20161a', 0); cap.scale.set(.1, .095, .106); cap.position.set(0, .111, .012); H.add(cap);
+  // combed straight back: every lock starts at the hairline, rises a little and runs over the crown in the same even waves
+  const sc = (s, ph, k) => { const w = Math.sqrt(Math.max(.01, 1 - s * s)); return V(s * .1 * k, .111 + Math.sin(ph) * .098 * w * k, .011 - Math.cos(ph) * .107 * w * k); };
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 13; i++) { const s = ((i + (r % 2) * .5) / 12.5 * 2 - 1) * .93, a = Math.abs(s), p0 = .56 + .3 * a * a + r * .66, P = []; for (let k = 0; k <= 7; k++) { const q = k / 7, ph = p0 + q * 1.2; P.push(sc(s * (1 - .03 * q), Math.min(ph, 3.5), 1.035 + .012 * r + (r ? 0 : .085 * Math.sin(Math.min(1, q * 1.6) * PI) * (1 - .4 * a)) + .014 * Math.sin(ph * 7))); } H.add(lock(P, .0182, (i + r) % 4 == 1 ? dk2 : dk, .4)); }
+  for (let i = 0; i < 13; i++) { const s = (i / 12 * 2 - 1) * .88, w = Math.sqrt(1 - s * s); for (const [y, o] of [[.088, 1], [.052, .96], [.026, .9]]) H.add(lock([V(s * .1 * o, y + .05, .012 + .1 * w), V(s * .103 * o, y + .014, .014 + .104 * w * o), V(s * .098 * o, y - .026, .012 + .1 * w * o)], .0168, i % 3 ? dk : dk2, .45)); }
+  for (const s of [-1, 1]) for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { const y = .158 - .024 * r - .004 * i, z = -.066 + .016 * r + i * .024; H.add(lock([V(s * (.07 + .008 * r + .004 * i), y + .006, z - .004), V(s * (.089 + .006 * r + .003 * i), y + .004, z + .01), V(s * (.107 + .001 * r), y - .008, z + .03), V(s * .1, y - .022, z + .05)], .0142, (i + r) % 3 ? dk : dk2, .45)); }
+  // even brows, a trimmed moustache in two halves, a beard with a straight lower edge
+  for (const s of [-1, 1]) {
+    hd.add(lock([V(s * .016, .094, -.1095), V(s * .039, .1035, -.1045), V(s * .064, .0935, -.088)], .0062, dk2, .5));
+    for (let i = 0; i < 2; i++) hd.add(lock([V(s * .002, .0195 - .003 * i, -.1122), V(s * .018, .0165 - .003 * i, -.1105), V(s * .034, .008 - .004 * i, -.1025), V(s * .043, -.002 - .004 * i, -.0955)], .0062 - .001 * i, dk, .6));
+  }
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 19; i++) { const u = (i + r * .5) / 18.5 * 2 - 1, a = Math.abs(u), x = Math.sin(u * 1.36) * .083, z = -.103 + .08 * Math.pow(a, 1.9), y = -.018 + .068 * Math.pow(a, 2.3) - .009 * r, dn = .024 * (1 - .35 * a);
+    hd.add(lock([V(x * .97, y + .009, z), V(x * 1.05, y - .002, z - .008), V(x * 1.045, y - dn * .6, z - .006), V(x * .98, y - dn, z + .003)], .0098, (i * 3 + r) % 7 == 0 ? dk2 : dk, .75)); }
+  // the reed pen behind his ear
+  { const p = b.pen = new THREE.Group(); p.add(M(new THREE.CylinderGeometry(.0052, .0052, .15, 12), '#d8a04a', .0016)); const n = M(new THREE.ConeGeometry(.0052, .024, 12), '#2a1c20', .0012); n.position.y = -.087; n.rotation.x = PI; p.add(n); const e = M(new THREE.CylinderGeometry(.0058, .0058, .008, 12), '#8a5426', .001); e.position.y = .03; p.add(e); p.position.set(.103, .108, -.034); p.rotation.set(1.18, 0, .12); hd.add(p); }
+  const ch = coat(b, '#2c4a7e', '#c87a3c', { len: .66, open: .6, flare: .16, cuff: '#c87a3c' });
+  // a plain round collar with a copper edge
+  const nk = b.raw('neck'); { const c = M(new THREE.CylinderGeometry(.066, .078, .05, 40, 1, true), dbl('#fbeac8'), .0022); c.position.set(0, .004, -.004); nk.add(c); const e = M(new THREE.TorusGeometry(.0665, .0045, 8, 40), '#c87a3c', .0014); e.rotation.x = PI / 2; e.position.set(0, .029, -.004); nk.add(e); const f = M(new THREE.BoxGeometry(.03, .1, .006), '#c87a3c', .0016); f.position.set(0, -.052, -.099); f.rotation.x = .24; nk.add(f); for (const y of [-.03, -.056, -.082]) { const u = M(new THREE.SphereGeometry(.0052, 10, 8), '#fbeac8', .001); u.position.set(0, y, -.106 - (.0 - y) * -.02 - .003); nk.add(u); } }
+  // the border of squares along the hem of the skirt and a copper edge under it
+  { const tx = canvasTex(1024, 32, g => { for (let i = 0; i < 64; i++) { g.fillStyle = i % 2 ? '#fbeac8' : '#c87a3c'; g.fillRect(i * 16, 0, 16, 16); g.fillStyle = i % 2 ? '#c87a3c' : '#fbeac8'; g.fillRect(i * 16, 16, 16, 16); } }); const g0 = .6, r0 = .158 + .16 + .004, g = new THREE.CylinderGeometry(r0 - .008, r0 + .003, .056, 60, 1, true, PI + g0, 2 * PI - 2 * g0); g.scale(1, 1, .88); const m = new THREE.Mesh(g, dbl('#ffffff', { map: tx })); m.position.y = .1 - .62; b.skirt.add(m); }
+  const hp = b.raw('hips'); { const bl = M(new THREE.TorusGeometry(.142, .026, 12, 44), '#c87a3c', .0024); bl.scale.set(1.05, .92, 1.5); bl.rotation.x = PI / 2; bl.position.y = .08; hp.add(bl); for (const y of [.062, .098]) { const q = M(new THREE.TorusGeometry(.1435, .0045, 8, 44), '#9a5626', 0); q.scale.set(1.12, .98, 1); q.rotation.x = PI / 2; q.position.y = y; hp.add(q); }
+    // the folding rule with its marks, and the bag of counting stones
+    const rl = b.rule = new THREE.Group(); for (const s of [0, 1]) { const w = M(new THREE.BoxGeometry(.02, .17, .007), '#e8c078', .0018); w.position.set(s * .012, 0, s * .009); w.rotation.z = s * .09; rl.add(w); } for (let i = 0; i < 7; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(i % 2 ? .008 : .013, .0024, .001), toon('#4a2a16')); w.position.set(-.002, -.066 + i * .022, -.0042); rl.add(w); } rl.position.set(-.12, .01, -.142); rl.rotation.z = .16; hp.add(rl);
+    const bg = b.bag = new THREE.Group(); const s1 = M(new THREE.SphereGeometry(.036, 20, 16), '#e8d0a0', .0024); s1.scale.set(1, 1.05, .8); const s2 = M(new THREE.CylinderGeometry(.022, .014, .022, 16), '#e8d0a0', .002); s2.position.y = .042; const s3 = M(new THREE.TorusGeometry(.0155, .0042, 8, 20), '#c8562c', .001); s3.rotation.x = PI / 2; s3.position.y = .033; bg.add(s1, s2, s3); bg.position.set(.118, .0, -.142); hp.add(bg); }
+  const ex = b.expr.bind(b); b.expr = o => ex({ ...o, happy: (o.happy || 0) * .6 }); return b;
+}

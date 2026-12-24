@@ -8,4 +8,4 @@ window.shoot = (f, q) => { const k = K0, { st, Y, act, shot3, lin, INK, hide, cl
   for (let i = 0; i < 2; i++) pump(f, t, { pos: [.44, .26, -.1], ry: -.25, sc: .92, look: [-.8, .1], lids: 1, open: .25, wave: .75, brow: -.9 });
   for (let i = 0; i < 2; i++) act(Y, f, t, { x: -.86, z: .1, ry: .42, lk: [.6, 1.4, 3], r: [-.27, 1.02, .16, HAND.soft], rp: k.RP, l: [.5, 1.42, .42, HAND.point], lp: k.LP, f: { surprised: .5, noblink: 1 } });
   shot3(cam(27, [0, 1.22, 3], [0, 1.17, 0], .02), { alpha: 1, ink: 0, bl: .15, vg: 0 }); st.sticker('#fff', 16, { sh: 1 });
-  st.ov(g => { E.text(g, 'أهدأ متّهم في لندن', 960, 930, 215, { rot: -.025, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[62, INK], [29, '#1f6a70']] }); }); return st.cv.toDataURL('image/jpeg', q); };
+  st.ov(g => { E.text(g, 'أهدأ متّهم في لندن', 960, 930, 215, { rot: -.025, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[62, INK], [29, '#a8341c']] }); }); return st.cv.toDataURL('image/jpeg', q); };

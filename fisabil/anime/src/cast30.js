@@ -1,0 +1,35 @@
+// Case 30 cast: Abu Bakr al-Razi, about 55, the physician who asks the evidence (silver hair in soft waves combed back, a full rounded silver beard, warm brown eyes,
+// a brick-red coat with a honey edge, a teal sash with a leather roll of small bottles and a bag of herbs, a note book under the sash).
+import * as THREE from 'three';
+import { loadChar, T as toon, outline, lerp } from './cast.js'; import { lock } from './cast3.js'; import { wear, coat, dbl } from './cast5.js'; import { canvasTex } from './horn.js';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI; const rnd = k => () => (k = (k * 16807) % 2147483647) / 2147483647;
+const M = (g, m, w = .003) => { const o = w ? outline(new THREE.Mesh(g, typeof m == 'string' ? toon(m) : m), w) : new THREE.Mesh(g, typeof m == 'string' ? toon(m) : m); o.castShadow = true; return o; };
+export async function makeRazi() {
+  const b = await loadChar('Base_Male.vrm'); b.name = 'R';
+  wear(b, { vest: [[0, '#8a6a42'], [.12, '#c8a878'], [.22, '#ecd8ac'], [.34, '#faf0d4'], [1, '#ffffff']], legs: [[0, '#1c120c'], [.1, '#4a3222'], [.22, '#7a5a3e'], [.4, '#a88a68'], [1, '#ecdcc0']], shoes: [[0, '#160a06'], [.12, '#4a2614'], [.3, '#8a5228'], [1, '#e8c89c']], eye: [[0, '#1a0c06'], [.2, '#4a2a12'], [.4, '#8a5426'], [.65, '#d8a868'], [1, '#ffffff']], brow: '#7a726a' });
+  b.tex(/SKIN/, (u, v, r, g, bl) => (() => [r * .97, g * .88, bl * .79])); b.shade(/SKIN/, '#cc8c70');
+  const hd = b.raw('head'); hd.scale.setScalar(1.12); const H = b.hair = new THREE.Group(); hd.add(H); const R = rnd(3011), dk = ['#6e6660', '#b4aca2', '#f4eee2'], dk2 = ['#565049', '#948c82', '#dcd4c8'];
+  const cap = M(new THREE.SphereGeometry(1, 28, 20), '#8a827a', 0); cap.scale.set(.1, .095, .106); cap.position.set(0, .111, .012); H.add(cap);
+  // combed straight back: every lock starts at the hairline, rises a little and runs over the crown in the same even waves
+  const sc = (s, ph, k) => { const w = Math.sqrt(Math.max(.01, 1 - s * s)); return V(s * .1 * k, .111 + Math.sin(ph) * .098 * w * k, .011 - Math.cos(ph) * .107 * w * k); };
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 13; i++) { const s = ((i + (r % 2) * .5) / 12.5 * 2 - 1) * .93, a = Math.abs(s), p0 = .56 + .3 * a * a + r * .66, P = []; for (let k = 0; k <= 7; k++) { const q = k / 7, ph = p0 + q * 1.2; P.push(sc(s * (1 - .03 * q), Math.min(ph, 3.5), 1.035 + .012 * r + (r ? 0 : .085 * Math.sin(Math.min(1, q * 1.6) * PI) * (1 - .4 * a)) + .022 * Math.sin(ph * 5 + i))); } H.add(lock(P, .0182, (i + r) % 4 == 1 ? dk2 : dk, .4)); }
+  for (let i = 0; i < 13; i++) { const s = (i / 12 * 2 - 1) * .88, w = Math.sqrt(1 - s * s); for (const [y, o] of [[.088, 1], [.052, .96], [.026, .9]]) H.add(lock([V(s * .1 * o, y + .05, .012 + .1 * w), V(s * .103 * o, y + .014, .014 + .104 * w * o), V(s * .098 * o, y - .026, .012 + .1 * w * o)], .0168, i % 3 ? dk : dk2, .45)); }
+  for (const s of [-1, 1]) for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { const y = .158 - .024 * r - .004 * i, z = -.066 + .016 * r + i * .024; H.add(lock([V(s * (.07 + .008 * r + .004 * i), y + .006, z - .004), V(s * (.089 + .006 * r + .003 * i), y + .004, z + .01), V(s * (.107 + .001 * r), y - .008, z + .03), V(s * .1, y - .022, z + .05)], .0142, (i + r) % 3 ? dk : dk2, .45)); }
+  // even brows, a trimmed moustache in two halves, a beard with a straight lower edge
+  for (const s of [-1, 1]) {
+    hd.add(lock([V(s * .016, .094, -.1095), V(s * .039, .1035, -.1045), V(s * .064, .0935, -.088)], .0062, dk2, .5));
+    for (let i = 0; i < 2; i++) hd.add(lock([V(s * .004, .0245 - .002 * i, -.1125), V(s * .02, .0235 - .002 * i, -.1105), V(s * .038, .0165 - .003 * i, -.102), V(s * .05, .004 - .004 * i, -.0935)], .0056 - .001 * i, dk, .6));
+  }
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 19; i++) { const u = (i + r * .5) / 18.5 * 2 - 1, a = Math.abs(u), x = Math.sin(u * 1.36) * .083, z = -.103 + .08 * Math.pow(a, 1.9), y = -.031 + .081 * Math.pow(a, 2.1) - .009 * r, dn = .046 * (1 - .62 * a * a) + .004 * Math.sin(i * 2.3);
+    hd.add(lock([V(x * .97, y + .009, z), V(x * 1.05, y - .002, z - .008), V(x * 1.045, y - dn * .6, z - .006), V(x * .98, y - dn, z + .003)], .0098, (i * 3 + r) % 5 == 0 ? dk2 : dk, .7)); }
+  const ch = coat(b, '#a8452c', '#e8b04a', { len: .7, open: .62, flare: .2, cuff: '#e8b04a' });
+  // a plain round collar with a copper edge
+  const nk = b.raw('neck'); { const c = M(new THREE.CylinderGeometry(.066, .078, .05, 40, 1, true), dbl('#fdf2d8'), .0022); c.position.set(0, .004, -.004); nk.add(c); const e = M(new THREE.TorusGeometry(.0665, .0045, 8, 40), '#2f8f8a', .0014); e.rotation.x = PI / 2; e.position.set(0, .029, -.004); nk.add(e); const f = M(new THREE.BoxGeometry(.03, .1, .006), '#2f8f8a', .0016); f.position.set(0, -.052, -.099); f.rotation.x = .24; nk.add(f); for (const y of [-.03, -.056, -.082]) { const u = M(new THREE.SphereGeometry(.0052, 10, 8), '#fbeac8', .001); u.position.set(0, y, -.106 - (.0 - y) * -.02 - .003); nk.add(u); } }
+  // a border of small honey leaves along the hem
+  { const tx = canvasTex(1024, 32, g => { g.fillStyle = '#7e2f1e'; g.fillRect(0, 0, 1024, 32); g.fillStyle = '#e8b04a'; for (let i = 0; i < 32; i++) for (const s of [-1, 1]) { g.beginPath(); g.ellipse(i * 32 + 16 + s * 6, 16, 11, 5, s * .8, 0, 7); g.fill(); } }); const g0 = .62, r0 = .158 + .2 + .004, g = new THREE.CylinderGeometry(r0 - .009, r0 + .003, .05, 60, 1, true, PI + g0, 2 * PI - 2 * g0); g.scale(1, 1, .88); const m = new THREE.Mesh(g, dbl('#ffffff', { map: tx })); m.position.y = .1 - .66; b.skirt.add(m); }
+  const hp = b.raw('hips'); { const bl = M(new THREE.TorusGeometry(.142, .028, 12, 44), '#2f8f8a', .0024); bl.scale.set(1.05, .92, 1.5); bl.rotation.x = PI / 2; bl.position.y = .08; hp.add(bl); for (const y of [.062, .098]) { const q = M(new THREE.TorusGeometry(.1435, .0045, 8, 44), '#1f6a68', 0); q.scale.set(1.12, .98, 1); q.rotation.x = PI / 2; q.position.y = y; hp.add(q); }
+    // the leather roll with three small bottles, and the bag of herbs
+    const rl = b.rule = new THREE.Group(); rl.add(M(new THREE.BoxGeometry(.105, .05, .02), '#7a4a26', .002)); [['#4aa89a', -.032], ['#e8a03c', 0], ['#8ab85a', .032]].forEach(([c, x]) => { const v = M(new THREE.CylinderGeometry(.0115, .0125, .06, 14), c, .0016); v.position.set(x, .026, -.006); const k = M(new THREE.CylinderGeometry(.0075, .0075, .014, 10), '#d8b07a', .001); k.position.set(x, .062, -.006); rl.add(v, k); }); rl.position.set(-.088, .0, -.158); rl.rotation.z = .06; hp.add(rl);
+    const bg = b.bag = new THREE.Group(); const s1 = M(new THREE.SphereGeometry(.036, 20, 16), '#c8b070', .0024); s1.scale.set(1, 1.05, .8); const s2 = M(new THREE.CylinderGeometry(.022, .014, .022, 16), '#c8b070', .002); s2.position.y = .042; const s3 = M(new THREE.TorusGeometry(.0155, .0042, 8, 20), '#2f8f8a', .001); s3.rotation.x = PI / 2; s3.position.y = .033; bg.add(s1, s2, s3); bg.position.set(.118, .0, -.142); hp.add(bg); }
+  const ex = b.expr.bind(b); b.expr = o => ex({ ...o, happy: (o.happy || 0) * .6 }); return b;
+}

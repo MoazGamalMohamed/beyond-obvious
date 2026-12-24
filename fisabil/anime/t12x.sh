@@ -1,0 +1,1 @@
+cd /home/user/anim; export NODE_PATH=$(npm root -g); npx esbuild src/t12x.js --bundle --outfile=out/t12x.js --log-level=error; rm -f /tmp/p9/$1[0-9]*.jpg; node snap.js t12x.js /tmp/p9/$1.code /tmp/p9/$1; n=$(ls /tmp/p9/$1[0-9]*.jpg | wc -l); c=${2:-2}; ffmpeg -y -loglevel error -i /tmp/p9/$1%d.jpg -vf "scale=${3:-960}:-1,tile=${c}x$(( (n+c-1)/c ))" /tmp/p9/$1.jpg

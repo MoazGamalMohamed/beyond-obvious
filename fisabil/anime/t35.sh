@@ -1,0 +1,2 @@
+# t33.sh NAME COLS WIDTH : bundle test35, run /tmp/p9/NAME.code, tile the pictures
+cd /home/user/anim; export NODE_PATH=$(npm root -g); npx esbuild src/test35.js --bundle --outfile=out/test35.js --log-level=error; rm -f /tmp/p9/$1[0-9]*.jpg; timeout 100 node snap.js test35.js /tmp/p9/$1.code /tmp/p9/$1; n=$(ls /tmp/p9/$1[0-9]*.jpg | wc -l); c=${2:-2}; ffmpeg -y -loglevel error -i /tmp/p9/$1%d.jpg -vf "scale=${3:-800}:-1,tile=${c}x$(( (n+c-1)/c ))" /tmp/p9/$1.jpg
