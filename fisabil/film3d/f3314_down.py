@@ -127,10 +127,10 @@ def s_hum(S, T):
 def s_hot(S, T):
     """Lightning heats the air: inside a bolt: we fly along the channel: a gold-white tube, walls of amber air burst away from it in rings."""
     P.air("nit33", .5)
-    core = glow("l_cor", (1, .84, .46), 9.)
+    core = glow("l_cor", (1, .72, .26), 3.4)
     q = random.Random(8)
     pts = [(.55 * math.sin(1.3 * i + 1) * (i > 0) + q.uniform(-.15, .15), 2.0 + 1.35 * i, 1.4 + .45 * math.sin(2.1 * i) + q.uniform(-.1, .1)) for i in range(22)]
-    K.tube("cor", pts, .11, core)
+    K.tube("cor", pts, .07, core)
     for i in range(2, 21, 2):
         s = 1 if i % 4 else -1
         p = np.array(pts[i])
@@ -141,7 +141,7 @@ def s_hot(S, T):
     Pn = np.array(pts)
 
     def anim(t, lt, u):
-        H.power(core, 9 + 4 * math.sin(37 * t))
+        H.power(core, 3.4 + 1.2 * math.sin(37 * t))
         for i, o in enumerate(RG):
             v = (.9 * t + .13 * i) % 1
             s = .15 + 1.5 * v
@@ -154,7 +154,7 @@ def s_hot(S, T):
         R = .12 + 1.6 * v
         D.set(c + np.stack([R * np.cos(a), 0 * a, R * np.sin(a)], -1), .022 * (1 - v))
         y0 = lerp(-1.2, 7.5, u)
-        dolly(u, (.9, -1.4, 1.9), (-.7, 6.5, 2.0), (.1, 6, 1.4), (.1, 14, 1.4), 18, (-.15, .18))
+        dolly(u, (2.0, -2.2, 2.3), (-1.7, 5.2, 2.5), (.1, 6, 1.4), (.1, 14, 1.4), 18, (-.15, .18))
         return {}
     return anim
 

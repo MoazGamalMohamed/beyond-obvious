@@ -6,7 +6,6 @@ try:
     import kit as K
     import marac as L
     import numpy as np
-    import perf as P
     from club import bu
     from m001_knock import cam, live
 except ImportError:            # finish.py reads this file outside Blender

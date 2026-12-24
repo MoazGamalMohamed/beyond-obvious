@@ -155,20 +155,21 @@ def s_howmany(S, T):
 
 
 def s_ninety(S, T):
-    """About ninety nights: the Moon as a counter: ninety small Moons, thin to full and back three times, hang in one long arc over the lake; Ziad's hand runs along it."""
+    """About ninety nights: the Moon as a counter: ninety small Moons, thin to full and back, in three long arcs, one for each month; Ziad's hand runs along it."""
     oc = L.lake(.95)
     U.planks(2.0, 4., 3., z=.0)
     z = L.ziad((-.3, 3.0, 0), .1)
     lit, dk = glow("l_mli", (1, .90, .58), 2.2), mat("l_mdk", (.012, .045, .038), .9)
     MM = []
     for i in range(90):
-        a = PI * (.04 + .92 * i / 89)
-        p = np.array((-7.4 * math.cos(a), 12, .9 + 5.0 * math.sin(a)))
-        ph = (i / 29.5) % 1
-        o = ball(lit, None, tuple(p), .155)
+        r, c = i // 30, i % 30                                                  # one arc for each month
+        a = PI * (.05 + .90 * c / 29)
+        p = np.array((-(7.6 - 1.25 * r) * math.cos(a), 12, 1.0 + (5.2 - .95 * r) * math.sin(a)))
+        ph = ((c + .5) / 30) % 1
+        o = ball(lit, None, tuple(p), .185)
         s = 1 if ph < .5 else -1
         k = 1 - abs(2 * ph - 1)                                                 # 0 new .. 1 full
-        d = ball(dk, None, tuple(p + np.array((-s * .33 * k, -.16, 0))), .172)
+        d = ball(dk, None, tuple(p + np.array((-s * .39 * k, -.19, 0))), .205)
         MM.append((o, d, i))
     L.key(1.2, (0, 3, 1.4))
 
@@ -177,9 +178,9 @@ def s_ninety(S, T):
         n = 92 * ease(seg(u, .0, .75))
         for o, d, i in MM:
             s = ease(seg(n - i, 0, 2))
-            o.scale, d.scale = (max(.155 * s, 1e-4),) * 3, (max(.172 * s, 1e-4),) * 3
-        a = PI * seg(u, .0, .75)
-        zi(T, t, z, (lerp(.10, .56, u), -.24, 1.35 + .35 * math.sin(a), .1, .9), RR, 1, yaw=lerp(-.35, .45, u), pitch=-.12, brows=.2, blink=lt - 1.)
+            o.scale, d.scale = (max(.185 * s, 1e-4),) * 3, (max(.205 * s, 1e-4),) * 3
+        a = PI * ((3 * seg(u, .0, .75)) % 1)
+        zi(T, t, z, (lerp(.10, .56, u), -.24, 1.45 + .12 * math.sin(3 * t), .1, .9), RR, 1, yaw=lerp(-.35, .45, u), pitch=-.12, brows=.2, blink=lt - 1.)
         dolly(u, (-.45, -1.2, 1.2), (.25, -1.6, 1.3), (0, 5, 1.9), (0, 5, 2.1), 19, (-.04, .04))
         return {}
     return anim
