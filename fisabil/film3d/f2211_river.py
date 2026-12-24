@@ -255,7 +255,10 @@ def s_cannot(S, T):
 def s_wall(S, T):
     """Rain... roar. Round the bend of the river comes a wall of brown water with trunks in it, high as a house, spray at the top; ferns bow in the wind before it."""
     F = bank("flood", .95, 4, ferns=44)
-    H_.gradient((-60, 10, -30), (300, 130), A.SKY["flood"][1], 1.).rotation_euler.z = PI / 2
+    sk = H_.gradient((0, 0, 0), (300, 130), A.SKY["flood"][1], 1.)      # a round sky: no corner where the camera turns
+    rd = K.mesh("sky", [(58 * math.cos(a), 58 * math.sin(a), z) for a in np.linspace(-.3, PI + .5, 60) for z in (-30, 100)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(59)], sk.data.materials[0], None)
+    rd.visible_shadow = False
+    sk.hide_render = True
     K.light("AREA", (3.5, -1.5, 5.5), 1500, (1, .80, .48), 2.5, (-4, 4, 1.2)).visible_glossy = False
     RV = Stream(foam=100)
     R_ = rain(500, 6)

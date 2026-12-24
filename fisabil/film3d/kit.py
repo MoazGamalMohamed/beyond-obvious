@@ -8,6 +8,7 @@ import math
 import os
 import random
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector, noise
@@ -271,9 +272,55 @@ def asset(name, mat, parent=None):
     return mesh(name, d["v"], d["f"], mat, parent)
 
 
+FAST = False        # films from 23 on set this: prim() no longer updates matrix_world of what was built before (call view_layer.update() before reading it)
+
+
+def shape(kind, kw):
+    """The mesh of one basic shape, the same as from bpy.ops.mesh.primitive_*_add, but without the scene update that every operator call costs (0.07 s with 1,000 objects); None = let the operator do it."""
+    d = {"cylinder": dict(vertices=32, radius=1., depth=2.), "cone": dict(vertices=32, radius1=1., radius2=0., depth=2.), "uv_sphere": dict(segments=32, ring_count=16, radius=1.),
+         "ico_sphere": dict(subdivisions=2, radius=1.), "cube": dict(size=2.), "torus": dict(major_radius=1., minor_radius=.25, major_segments=48, minor_segments=12)}.get(kind)
+    if d is None or set(kw) - set(d):
+        return None
+    d.update(kw)
+    me = bpy.data.meshes.new(kind)
+    if kind == "torus":
+        n, m = d["major_segments"], d["minor_segments"]
+        a, b = np.meshgrid(2 * np.pi * np.arange(n) / n, 2 * np.pi * np.arange(m) / m, indexing="ij")
+        r = d["major_radius"] + d["minor_radius"] * np.cos(b)
+        i, k = np.meshgrid(np.arange(n), np.arange(m), indexing="ij")
+        i1, k1 = (i + 1) % n, (k + 1) % m
+        me.vertices.add(n * m)
+        me.vertices.foreach_set("co", np.stack([r * np.cos(a), r * np.sin(a), d["minor_radius"] * np.sin(b)], -1).astype(np.float32).ravel())
+        me.loops.add(4 * n * m)
+        me.loops.foreach_set("vertex_index", np.stack([i * m + k, i1 * m + k, i1 * m + k1, i * m + k1], -1).astype(np.int32).ravel())
+        me.polygons.add(n * m)
+        me.polygons.foreach_set("loop_start", np.arange(0, 4 * n * m, 4, dtype=np.int32))
+        me.update(calc_edges=True)
+        return me
+    bm = bmesh.new()
+    bm.loops.layers.uv.new("UVMap")
+    if kind == "cube":
+        bmesh.ops.create_cube(bm, size=d["size"], calc_uvs=True)
+    elif kind == "uv_sphere":
+        bmesh.ops.create_uvsphere(bm, u_segments=d["segments"], v_segments=d["ring_count"], radius=d["radius"], calc_uvs=True)
+    elif kind == "ico_sphere":
+        bmesh.ops.create_icosphere(bm, subdivisions=d["subdivisions"], radius=d["radius"], calc_uvs=True)
+    else:
+        r1, r2 = (d["radius"],) * 2 if kind == "cylinder" else (d["radius1"], d["radius2"])
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=d["vertices"], radius1=r1, radius2=r2, depth=d["depth"], calc_uvs=True)
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
 def prim(kind, name, mat, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1), bevel=0., **kw):
-    getattr(bpy.ops.mesh, "primitive_%s_add" % kind)(**kw)
-    o = bpy.context.object
+    me = shape(kind, kw) if FAST else None
+    if me is None:
+        getattr(bpy.ops.mesh, "primitive_%s_add" % kind)(**kw)
+        o = bpy.context.object
+    else:
+        o = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(o)
     o.name, o.location, o.rotation_euler, o.scale, o.parent = name, loc, rot, scale, parent
     o.data.materials.append(mat)
     o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))

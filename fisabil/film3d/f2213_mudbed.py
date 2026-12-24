@@ -451,13 +451,13 @@ def s_solved(S, T):
         s = math.sin(lt * 1.7)
         i0 = min(3, int(seg(u, .14, .86) * 4))
         tx = -.30 + .32 * i0
-        z.location, z.rotation_euler = (-.55, .55, -.15 + .04 * s), (.25, 0, .35)
+        z.location, z.rotation_euler = (-.88, .55, -.15 + .04 * s), (.25, 0, .35)
         p = z.matrix_basis.inverted() @ Vector((min(tx + .02, .10), -.02, 1.02))
         zi(T, t, z, (min(p.x, .52), p.y, p.z, -.3, .3), (-.46, -.22, 1.14 - .06 * s, .3, -.2), 1, yaw=.28, pitch=-.08, brows=.9, blink=lt - 2.6)
         w_ = z.matrix_basis @ Vector((.30, -.45, 1.1))
         for i, e in enumerate(CD):
             f = ease(seg(u, .14 + .18 * i, .26 + .18 * i))
-            tg = Vector((-.32 + .345 * i, -.10 + .03 * math.sin(i), 1.32 + .05 * math.sin(lt * 1.3 + i) + (.05 if i % 2 else 0)))
+            tg = Vector((-.32 + .345 * i, -.10 + .03 * math.sin(i), 1.08 + .05 * math.sin(lt * 1.3 + i) + (.05 if i % 2 else 0)))
             e.location = w_.lerp(tg, f)
             e.rotation_euler = (.05 * math.sin(lt + i), .08 * math.sin(lt * 1.2 + i) + 0 * f, 2 * PI * (1 - f))
             e.scale = (max(f, .02),) * 3

@@ -434,7 +434,7 @@ def s_ice(S, T):
         MM.location = (min(xb + 1.35, 4.2), .8, zt_ - .02)
         MM.rotation_euler = (0, .06 * s, .1 * s)
         A.pts(TK, [(-.62, 0, .78), (-.76, 0, .56), (-.82, .02 * s, .36), (-.88, .04 * s, .24), (-.98, .05 * s, .22), (-1.04, .05 * s, .32 + .05 * s)])
-        cam((lerp(-1.2, .9, ease(u)), lerp(-4.9, -5.2, u), lerp(1.9, 1.6, u)), (lerp(-.3, .3, u), 0, lerp(.72, .58, u)), 22, roll=lerp(-.05, .05, u))
+        cam((lerp(-1.2, .9, ease(u)), lerp(-4.9, -5.2, u), lerp(1.9, 1.6, u)), (lerp(-.3, .3, u), 0, lerp(.98, .96, u)), 21, roll=lerp(-.05, .05, u))
         return {}
     return anim
 

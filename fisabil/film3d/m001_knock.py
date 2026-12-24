@@ -73,6 +73,8 @@ def hands(z, a, b=None, u=1., wob=0.):
 def live(f):
     def make(S, T):
         a = f(S, T)
+        if K.FAST:
+            bpy.context.view_layer.update()               # so that matrix_world is right in the first picture
 
         def anim(t, lt, u):
             NOW[0], AMP[0] = t, lambda q: T.amp(q, "Z")
