@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 75   # a healthy CPU take finishes in 15-45 min (a bit more on 3 threads); some hang and block the 20-job limit
     strategy:
       fail-fast: false
-      max-parallel: 4   # runners are shared with the films, which come first
+      max-parallel: 2   # runners are shared: the films come first, Idiom Zoo takes at most 2
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
