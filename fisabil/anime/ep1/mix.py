@@ -6,7 +6,7 @@ from sfx import *
 import librosa
 from soft import soft_voice,soft_fx
 T=json.load(open(sys.argv[1]));VOD=sys.argv[2];L={l['i']:l for l in T['lines']};END=T['end'];N=int(END*S)
-A=lambda i:L[i]['t0'];B=lambda i:L[i]['t1'];w=lambda i,k:L[i]['words'][k][0]
+A=lambda i:L[i]['t0'] if i else .08;B=lambda i:L[i]['t1'];w=lambda i,k:L[i]['words'][k][0]
 fx=np.zeros((N+S*6,2),np.float32)
 def put(x,t,g=1,pan=0):
     i=max(0,int(t*S));x=np.asarray(x,np.float32);n=min(len(x),len(fx)-i)
