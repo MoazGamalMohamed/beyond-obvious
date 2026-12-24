@@ -47,11 +47,12 @@ const OV = {
   lab(t, T) { tag('قرب باريس، 1987', 1860, 150, fade(t, T.a + .3, T.e + 1), { size: 44, col: AMB }); },
   hall(t, T) { tag('كل عمود موجة ضوء، أقصر من التي قبلها', 1860, 150, fade(t, T.a + .3, T.e + 1), { size: 40 }); },
   surf(t, T) { tag('هذا البحر: ضوء الليزر', 1860, 150, fade(t, T.a + .25, T.e + 1), { size: 40, col: '#ff8a3a' }); },
-  fall(t, T) { const b = t => ss(T.x + 1.5, T.x + 1.9, t) * (1 - ss(T.e - .3, T.e, t)), a = b(t); txt('2001', W / 2, 330, { size: 230, fam: 'Lalezar', w: 400, fill: '#fff6dc', a, k: .9 + .1 * ss(T.x + 1.5, T.x + 2.3, t) }); tag('باريس: ومضات من 250 أتوثانية', W / 2 + 40, 420, a * ss(T.x + 1.9, T.x + 2.2, t), { size: 46, col: AMB, al: 'left' }); tag('فيينا: ومضة من 650 أتوثانية', W / 2 - 40, 420, a * ss(T.x + 2.3, T.x + 2.6, t), { size: 46, col: AMB }); },
+  fall(t, T) { const b = t => ss(T.x + 1.5, T.x + 1.9, t) * (1 - ss(T.e - .3, T.e, t)), a = b(t); txt('2001', W / 2, 838, { size: 210, fam: 'Lalezar', w: 400, fill: '#fff6dc', a, k: .9 + .1 * ss(T.x + 1.5, T.x + 2.3, t) }); tag('باريس: ومضات من 250 أتوثانية', W / 2 + 40, 872, a * ss(T.x + 1.9, T.x + 2.2, t), { size: 46, col: AMB, al: 'left' }); tag('فيينا: ومضة من 650 أتوثانية', W / 2 - 40, 872, a * ss(T.x + 2.3, T.x + 2.6, t), { size: 46, col: AMB }); },
   cathedral(t, T) { tag('محاكاة: سحب الإلكترون في ذرة الهيدروجين', 1860, 60, fade(t, T.a + .4, T.e + 1), { size: 38 }); },
   blood(t, T) { tag('قيد البحث: بصمة ضوئية لعينة الدم', 1860, 60, fade(t, T.a + .3, T.e + 1), { size: 40, col: AMB }); },
   chip(t, T) { tag('قيد البحث: إلكترونيات يقودها الضوء', 1860, 60, fade(t, T.a + .2, T.e + 1), { size: 40, col: AMB }); },
   finale(t, T) { const a = ss(T.a + 1.2, T.a + 1.7, t) * (1 - ss(T.e - .5, T.e - .1, t)); txt('نوبل الفيزياء 2023', W / 2, 150, { size: 64, a, fill: AMB, st: 12, sc: 'rgba(64,30,8,.88)' }); txt('آن لويلييه، بيير أغوستيني، فيرينتس كراوس', W / 2, 226, { size: 46, w: 800, a, st: 10, sc: 'rgba(64,30,8,.88)' }); },
+  title(t, T) { txt('كان مستحيلًا', W / 2, 222, { size: 74, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.a + .75, T.e - .1, .45, .3) }); },   // the name of the series
   holes(t, T) { const a = ss(T.a + .5, T.a + .9, t) * (1 - ss(T.e - .8, T.e - .3, t)); txt('في الفيلم القادم', W / 2, 105, { size: 46, w: 700, a }); txt('موجات الجاذبية', W / 2, 205, { size: 110, fam: 'Lalezar', w: 400, fill: AMB, a }); }
 };
 let MKs = {}, GL = null, SNAP = null;
