@@ -75,7 +75,7 @@ jobs:
         run: |
           export SNOW_BLEND=$HOME/snow/snow_v03.blend
           set -o pipefail
-          /opt/blender/blender -b --disable-autoexec -noaudio --python-exit-code 1 -P render.py -- ${{ matrix.s.scene }} jobs/${{ matrix.s.code }}/timeline.json $RUNNER_TEMP/out --frames ${{ matrix.s.a }}:${{ matrix.s.b }} --res ${{ matrix.s.res }} --spp ${{ matrix.s.spp }} --step ${{ matrix.s.step || 1 }} | grep -E '^\[r\]|Error|File|Traceback'
+          /opt/blender/blender -b --disable-autoexec -noaudio --python-exit-code 1 -P render.py -- ${{ matrix.s.scene }} jobs/${{ matrix.s.code }}/timeline.json $RUNNER_TEMP/out ${{ matrix.s.at && format('--at {0}', matrix.s.at) || format('--frames {0}:{1}', matrix.s.a, matrix.s.b) }} --res ${{ matrix.s.res }} --spp ${{ matrix.s.spp }} --step ${{ matrix.s.step || 1 }} | grep -E '^\[r\]|Error|File|Traceback'
       - name: in-between frames        # ~4 s each here instead of hours on one machine later
         if: ${{ (matrix.s.step || 1) != 1 }}
         continue-on-error: true         # drawn frames are uploaded anyway; tween.py can be run again after download

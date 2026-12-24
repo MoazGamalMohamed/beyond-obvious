@@ -392,6 +392,9 @@ def main():
             im = Image.open(f"{fr}/c_{f:05d}.png").convert("RGBA")
             if im.size != (W, H):
                 im = im.resize((W, H), Image.LANCZOS)
+            if st["who"] <= t + 1e-6 < st["end"]:              # the knocks shake the camera past the cabin's floor: a little closer
+                q = int(W / 1.045), int(H / 1.045)
+                im = im.crop(((W - q[0]) // 2, 0, (W - q[0]) // 2 + q[0], q[1])).resize((W, H), Image.LANCZOS)
             im.alpha_composite(vig)
         if T_.w(6, 2) - .1 <= t < go + .4:
             name_big(im, t, T_, go)
