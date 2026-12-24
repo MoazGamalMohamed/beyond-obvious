@@ -9,10 +9,10 @@ window.shoot = (f, q) => { const k = K0, { st, lin, rad, INK, rays, at, earth21,
     cav22(g, 470, 420, 1.5, t, { talk: 0, look: [.95, .1], wide: .7, brow: -.6, lid: 0, hands: [[-120, 60], [150, -30]] });
     const cu = 330; g.save(); g.beginPath(); g.moveTo(-20, -20); g.lineTo(cu, -20); for (let y = 0; y <= 1100; y += 40) g.lineTo(cu + 22 * Math.sin(y * .018), y); g.lineTo(-20, 1100); g.closePath(); g.fillStyle = lin(g, 0, 0, cu, 0, '#0f5a4c', '#1f8f74'); g.fill(); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.clip();
     for (let i = 0; i < 5; i++) { g.lineWidth = 12; g.strokeStyle = 'rgba(8,50,44,.55)'; g.beginPath(); for (let y = -20; y <= 1100; y += 40) g.lineTo(40 + i * 66 + 14 * Math.sin(y * .018 + i), y); g.stroke(); } g.restore();
-    // a wire, a beam, the Earth and a grain of sand in balance
-    line(g, [[1290, -10], [1290, 130]], INK, 18); line(g, [[1290, -10], [1290, 130]], '#ffd76a', 9); const bm = [[880, 160], [1660, 124]]; line(g, bm, INK, 44); line(g, bm, '#c8873a', 26); circ(g, 1290, 140, 30, '#ffd76a', 12);
-    for (const [x, y, w, y2] of [[1600, 128, 210, 690], [930, 156, 120, 560]]) { line(g, [[x - w, y2], [x, y], [x + w, y2]], INK, 14); line(g, [[x - w, y2], [x, y], [x + w, y2]], '#ffe6a0', 6); g.beginPath(); g.ellipse(x, y2, w + 26, 60, 0, 0, Math.PI); g.closePath(); g.fillStyle = '#d99a3a'; g.fill(); g.lineWidth = 14; g.strokeStyle = INK; g.stroke(); }
-    earth21(g, 1600, 470, .95, t, { talk: .9, look: [-.95, .1], wide: 1, lid: 0, brow: -.8, cloud: 0 });
-    at(g, 930, 500, .62, 0, g => sand22(g, 0, 0, 1, t, {}));
+    // a balance with its pans on top of the beam: the Earth and a grain of sand
+    rr(g, 1150, 800, 320, 60, 20, '#e8b03c', 17); rr(g, 1290, 660, 44, 150, 12, '#e8b03c', 16); const bm = [[985, 672], [1640, 650]]; line(g, bm, INK, 60); line(g, bm, '#ffd76a', 32); circ(g, 1312, 661, 40, '#fff0b8', 15);
+    for (const [x, y, w] of [[985, 672, 150], [1640, 650, 210]]) { rr(g, x - 18, y - 70, 36, 78, 8, '#e8b03c', 13); g.beginPath(); g.ellipse(x, y - 116, w, 60, 0, 0, Math.PI); g.closePath(); g.fillStyle = '#e8b03c'; g.fill(); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); }
+    earth21(g, 1640, 286, .84, t, { talk: .9, look: [-.95, .3], wide: 1, lid: 0, brow: -.8, cloud: 0 });
+    at(g, 985, 486, .66, 0, g => sand22(g, 0, 0, 1, t, {}));
   });
   st.ov(g => { E.text(g, 'وزن الأرض بهمسة!', 960, 920, 215, { rot: -.02, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[64, INK], [30, '#1f6a6a']] }); }); return st.cv.toDataURL('image/jpeg', q); };
