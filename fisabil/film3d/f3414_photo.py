@@ -135,9 +135,17 @@ def s_block(S, T):
     P.air("nit34", .55)
     Y.dunes("nit34", .55, 7)
     R, Q = pair(c=(-.1, 2.6, .10))
-    gm = K.pbr("w_hny", (.95, .52, .12), .10, coat=1., alpha=.12)
+    gm = K.pbr("w_hny", (.95, .52, .12), .10, coat=1., alpha=.30)
+    ge = K.pbr("w_hne", (1, .55, .10), .3, emit=(1, .42, .05), es=.9)
     bk = box(gm, None, (.12, 2.45, .72), (3.0, 1.55, 1.40), bevel=.05)
     bk.visible_shadow = False
+    bf = K.empty("hne", (.12, 2.45, .02))
+    for x in (-1, 1):
+        for y in (-1, 1):
+            cyl(ge, bf, (1.5 * x, .775 * y, 0), .012, 1.40)
+        for h in (-1, 1):
+            cyl(ge, bf, (1.5 * x, 0, .70 * h), .012, 1.55, (PI / 2, 0, 0))
+            cyl(ge, bf, (0, .775 * x, .70 * h), .012, 3.0, (0, PI / 2, 0))
     q = np.random.default_rng(4)
     D = W.Dots(500, (1, .64, .24), .5, "hon")
     c = q.random((500, 4))
@@ -148,7 +156,8 @@ def s_block(S, T):
         k = ease(seg(u, .18, .34))
         Y.locked(R, Q, t * (1 - k) + 1.3 * k, 1., .8 * (1 - k))
         bk.scale.z = .70 * max(k, .001)
-        bk.location.z = .02 + .70 * k
+        bk.location.z = bf.location.z = .02 + .70 * k
+        bf.scale.z = max(k, .001)
         f = c[:, 2]
         D.set(np.stack([.12 + 2.8 * (c[:, 0] - .5), 2.45 + 1.4 * (c[:, 1] - .5), .04 + lerp(2.6, 1.30, k) * f], -1), .007 * c[:, 3] * seg(u, .05, .2))
         dolly(u, (-1.55, -1.1, .95), (.75, -1.15, 1.10), (.05, 2.5, .62), (.10, 2.5, .62), 22, (-.06, .06))
@@ -239,7 +248,7 @@ def s_notes(S, T):
     box(Y.ORANGE(), nb, (0, 0, 0), (.20, .015, .26))
     box(Y.CREAM(), nb, (0, -.012, 0), (.185, .014, .245), bevel=.003)
     pc = K.empty("pnc", (0, 0, 0))
-    cyl(U.SAFF(), pc, (0, 0, .35), .030, .70)
+    cyl(U.SAFF(), pc, (0, 0, .22), .030, .44)
     V.lathe("pnc", [(.030, 0), (.010, -.075), (0, -.10)], O.WOOD(1), pc, n=20)
     ball(O.INK(), pc, (0, 0, -.092), .010)
 
@@ -247,7 +256,7 @@ def s_notes(S, T):
         s = math.sin(16 * t) * (.2 < u < .7)
         bu(T, t, lt, b, .02, 2.0, .06, z=.03, look=(.1, lerp(-.4, .15, seg(u, .6, .75))), wide=1.2, brow=.6, tilt=.12 * seg(u, .65, .8), arms=(1.55, 1.75 + .05 * s), blink=lt - .8)
         nb.location, nb.rotation_euler = (-.24, 1.60, .88), (-.45, 0, .1)
-        pc.location, pc.rotation_euler = (.02 + .03 * s, 1.58, .98 + .012 * s), (.35, .55, 0)
+        pc.location, pc.rotation_euler = (.02 + .03 * s, 1.56, .90 + .012 * s), (.30, 1.05, 0)
         dolly(u, (.55, -.55, 1.10), (.10, -.35, 1.10), (.02, 1.9, 1.02), (.02, 1.9, 1.05), 24, (.05, -.05))
         return {}
     return anim
@@ -354,18 +363,16 @@ def s_noblink(S, T):
     """Velo has not blinked for seventy five million years: nearer and nearer to the skull, the empty ring of the eye; flash!; the picture comes out of the camera and dries: the two of them, for ever; Ziad smiles behind."""
     P.air("nit34", .5)
     Y.dunes("nit34", .5, 7)
-    R = Y.Raptor((-.45, 2.5, .0), PI / 2 - .75, 1.7, "bone")
+    R, Q = Y.skel_pair((-.30, 2.4, -.02))                              # noqa: F841
     K.light("AREA", (-1.6, -.4, 2.2), 60, (1, .78, .46), .8, (0, 2.2, 1.0)).visible_glossy = False
     K.light("AREA", (2.2, 3.6, 2.0), 60, (.42, 1, .74), .8, (0, 2.2, 1.0)).visible_glossy = False
     fl = K.light("AREA", (.4, -.8, 1.6), 0, (1, .88, .62), .3, (.1, 2.2, 1.2))
     fl.visible_glossy = False
-    z = Y.ziad((1.75, 3.3, 0), -.6)
+    z = Y.ziad((2.3, 6.2, 0), -.40)
 
     def anim(t, lt, u):
         fl.data.energy = 900 * (math.exp(-26 * max(0, u - .52)) if u > .52 else 0)
-        R.set(t, look=(.05, .02), jaw=.18, breathe=0, arms=((-.6, -.5, .1),) * 2)
-        p = R.H.matrix_world.translation
         zi(T, t, z, RL, RR, 1, yaw=-.35, pitch=.0, brows=.5, blink=lt - 1.9)
-        dolly(u, (.75, -1.0, 1.05), (p.x * .5 + .35, -.10, p.z + .05), (p.x * .5 + .2, 2.4, 1.05), (p.x + .18, 2.3, p.z + .02), 22, (.05, -.05), f2=26)
+        dolly(u, (1.75, -.55, 1.25), (.95, .85, .62), (.55, 2.6, .62), (.42, 2.3, .34), 22, (.05, -.05), f2=26)
         return {}
     return anim

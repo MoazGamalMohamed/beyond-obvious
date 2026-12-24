@@ -132,7 +132,7 @@ def s_contract(S, T):
         x = lerp(-.84, -.40, p2[1])
         bu(T, t, lt, b, -1.30 + .1 * p2[1], 2.05, .45, z=.03, look=(.45, -.2), wide=1.15, brow=.7, tilt=.06, arms=(1.2, 2.3 - .4 * p2[0]), blink=lt - 2.)
         q = lerp(0, 1, ease(p2[0]))
-        pn.location, pn.rotation_euler = (lerp(.02, x, q), 1.58, lerp(1.10, .52 + .05 * math.sin(12 * t) * (p2[0] >= 1), q)), (.25, .30, 0)
+        pn.location, pn.rotation_euler = (lerp(.40, x, q), 1.56, lerp(.85, .52 + .05 * math.sin(12 * t) * (p2[0] >= 1), q)), (.25, .95, 0)
         dolly(u, (.65, -.85, 1.15), (-.15, -.55, 1.05), (-.25, 2.2, .80), (-.35, 2.2, .74), 22, (-.05, .05))
         return {}
     return anim
