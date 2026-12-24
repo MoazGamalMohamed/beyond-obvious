@@ -954,3 +954,19 @@ def folk(i, loc=(0, 0, 0), rot=0., s=1.):
                 if sl.material == F.cl:
                     sl.material = m
     return F
+
+
+# ---------------------------------------------------------------- the lamps of the sky are never seen themselves
+_air0 = A.air
+
+
+def _air(*a, **k):
+    old = set(bpy.data.objects)
+    r = _air0(*a, **k)
+    for o in set(bpy.data.objects) - old:
+        if o.type == "LIGHT" and o.data.type == "AREA":
+            o.visible_camera = False
+    return r
+
+
+A.air = _air

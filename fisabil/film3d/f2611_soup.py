@@ -256,7 +256,8 @@ def s_bowl(S, T):
 def s_swing(S, T):
     """So the water swings between the two mountains! In the cut model: up on the left wall, up on the right wall; Burghi on the cliff swings with it like on a ship and holds on to his cap."""
     A.air("fjord26", 1.05, (0, 1.2, .8))
-    G.paper_((.105, .125, .042), 6.5, 24, 5.4, 3, 0)
+    G.paper_((.105, .125, .042), 6.5, 44, 9, 3, 0)
+    O.parquet(-3, 6.7, 20)
     ST = G.Stage((0, 1.4, 1.0), 1.55, L=.9)
     b = G.burghi()
     b.scale = (.72,) * 3
@@ -276,6 +277,7 @@ def s_clock(S, T):
     import f2508_fall as f8_
     A.air("night26", 1.15, (0, 1.2, 1.2))
     G.paper_((.30, .115, .030), 4.2, 24, 5.4, 3, 2)
+    O.parquet(-3, 4.4, 12)
     ST = G.Stage((0, 1.4, .72), 1.25, L=.8)
     E, H = f8_.watch(1.0)
     E.location = (.0, 1.35, 2.0)
