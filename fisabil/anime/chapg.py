@@ -18,4 +18,4 @@ C={4:[(None,'الدرج المغلق'),(8,'باريس: الرجل والحجار
 o=[(0 if i is None else max(0,L[i]['t0']-.4),t) for i,t in C];o.sort();O=[f'{int(t//60)}:{int(t%60):02d} {x}' for t,x in o]
 M=sorted(set(re.findall(r'^[\d.]+ [\d.]+ (\S+) [\d.]+$',open(f'/tmp/snd{n}.log').read(),re.M)))
 N={'Pixel_Peeker_Polka_-_faster':'Pixel Peeker Polka - faster','Scheming_Weasel_faster':'Scheming Weasel (faster version)','Ibn_Al-Noor':'Ibn Al-Noor','Merry_Go':'Merry Go'}
-p=f'pub/publish_case{n}.txt';s=open(p).read();s=s.replace('@@CHAPTERS@@','\n'.join(O)).replace('@@MUSIC@@','، '.join(f'"{N.get(m,m.replace("_"," "))}"' for m in M));open(p,'w').write(s);print('\n'.join(O));print(len(M),'tunes')
+p=f'pub/publish_case{n}.txt';s=open(p).read();s=re.sub(r'(?m)(^\d+:\d\d .*\n?)+',lambda m:'@@CHAPTERS@@\n',s,count=1) if '@@CHAPTERS@@' not in s else s;s=s.replace('@@CHAPTERS@@','\n'.join(O)).replace('@@MUSIC@@','، '.join(f'"{N.get(m,m.replace("_"," "))}"' for m in M));open(p,'w').write(s);print('\n'.join(O));print(len(M),'tunes')

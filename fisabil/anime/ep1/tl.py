@@ -9,6 +9,7 @@ CH={'Y':"highpass=f=80,equalizer=f=2600:t=q:w=0.8:g=2",'N':"highpass=f=70,equali
 for l in J: CH.setdefault(l[1],"highpass=f=110,equalizer=f=2700:t=q:w=0.8:g=1.5" if l[1] in E('FEM','') else "highpass=f=72,equalizer=f=175:t=q:w=0.9:g=-1.5,equalizer=f=2350:t=q:w=0.8:g=2.2") # guests: FEM = letters of the women's voices
 if subprocess.run("ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband",shell=True).returncode: CH['T']="asetrate=48000*1.12,aresample=48000,atempo=1/1.12,".replace('1/1.12',str(1/1.12))+"highpass=f=130,equalizer=f=3000:t=q:w=0.8:g=2"
 WH=''.join(dict.fromkeys('YNT'+''.join(l[1] for l in J)));t=pk['lead'];L=[];au=[];FIX={l['i']:l['t0'] for l in json.load(open(E('FIX')))['lines']} if E('FIX') else {}
+OLD={l['i']:(l['t0'],l['t1']) for l in json.load(open(E('SHIFT')))['lines']} if E('SHIFT') else {};sh_=0.  # SHIFT=old_tl.json: finished film, a few lines replaced: the others move by whole frames only, so their pictures stay valid
 CF=o+'/cache.json';CA=json.load(open(CF)) if os.path.exists(CF) else {}
 def key(l): f=f"{WP}{take.get(str(l[0]),0)}/raw_{l[0]:02d}.wav";return f'{f}|{os.path.getmtime(f)}|{l[2]}|{CH[l[1]]}'
 def master(l):
@@ -23,8 +24,11 @@ with ThreadPoolExecutor(4) as X: list(X.map(master,J))
 for i,who,tts,show,_ in J:
     t+=gap.get(str(i),pk['g'])
     if i in FIX: t=max(FIX[i],round((t-gap.get(str(i),pk['g'])+.13)*24)/24) if L else FIX[i] # keep the old start; a longer line pushes the next ones until the pauses have absorbed it
+    if i in OLD: t=OLD[i][0]+sh_
     dst=f'{o}/{i:02d}.wav'
-    x,_s=sf.read(dst,dtype='float32');d=len(x)/48000;hit=CA.get(str(i))
+    x,_s=sf.read(dst,dtype='float32');d=len(x)/48000;
+    if i in OLD and abs(d-(OLD[i][1]-OLD[i][0]))>.003: import math;q_=math.ceil((d-(OLD[i][1]-OLD[i][0]))*24-1e-6)/24;sh_+=q_;print('SHIFT',i,round(q_,3))
+    hit=CA.get(str(i))
     if hit: R=hit['w']
     else:
         a=librosa.resample(x,orig_sr=48000,target_sr=16000)
@@ -39,7 +43,7 @@ for i,who,tts,show,_ in J:
         CA[str(i)]=dict(k=key((i,who,tts)),w=R)
     W=[[round(t+a_,3),round(t+b_,3)] for a_,b_ in R]
     L.append(dict(i=i,who=who,show=show,t0=round(t,3),t1=round(t+d,3),words=W));au.append((t,x,who));t+=d
-json.dump(CA,open(CF,'w'),ensure_ascii=False);end=round(t+pk['tail'],3);n=int(end*24)+3;vo=np.zeros(int(end*48000)+10,np.float32);env={k:[0]*n for k in WH};vis={k:[0]*n for k in WH}
+json.dump(CA,open(CF,'w'),ensure_ascii=False);end=round(t+pk['tail'],3) if not OLD else round(json.load(open(E('SHIFT')))['end']+sh_,3);n=int(end*24)+3;vo=np.zeros(int(end*48000)+10,np.float32);env={k:[0]*n for k in WH};vis={k:[0]*n for k in WH}
 cen={k:[] for k in WH};tmp=[]
 for a,x,who in au:
     j=int(a*48000);vo[j:j+len(x)]+=x;p=np.percentile(np.abs(x),99)

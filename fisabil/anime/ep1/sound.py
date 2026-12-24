@@ -2,7 +2,8 @@
 import json,math,subprocess,sys
 import numpy as np, soundfile as sf
 from scipy.signal import stft,istft,butter,sosfilt,fftconvolve
-S=48000;T=json.load(open('tl.json'));L=T['lines'];END=T['end'];N=int(END*S);R=np.random.default_rng(4)
+import os
+S=48000;T=json.load(open(os.environ.get('TL','tl.json')));L=T['lines'];END=T['end'];N=int(END*S);R=np.random.default_rng(4)
 A=lambda i:L[i]['t0'];B=lambda i:L[i]['t1'];w=lambda i,k:L[i]['words'][k][0]
 fx=np.zeros((N+S*4,2),np.float32)
 def put(x,t,g=1,pan=0):
@@ -77,21 +78,23 @@ dk=A(11)-.45;lay(fade(mus(0,dk-z),.004,.05),z);r1=A(12)-.75;r2=w(16,4)-.1;lay(fa
 lp=sosfilt(butter(2,420,'low',fs=S,output='sos'),M,axis=0);t=np.arange(len(M))/S
 muf=np.interp(t,[0,r1,r1+.2,A(14)-.2,A(14)+.1,99],[0,0,.75,.75,.35,0]);M=M*(1-muf[:,None])+lp*muf[:,None]*1.5
 # --- voices, a small room, ducking
-vo=sf.read('final/vo.wav',dtype='float32')[0];V=np.zeros(len(M),np.float32);n=min(len(vo),len(V));V[:n]=vo[:n]
+vo=sf.read(os.environ.get('VOD','final')+'/vo.wav',dtype='float32')[0];V=np.zeros(len(M),np.float32);n=min(len(vo),len(V));V[:n]=vo[:n]
+from soft import soft_voice,soft_fx
+V=soft_voice(V,L,mute='mute_open.json');fx=soft_fx(fx)
 rv=np.zeros((len(V),2),np.float32)
 for d,g,c_ in ((.021,.16,0),(.034,.13,1),(.047,.10,0),(.061,.08,1),(.083,.055,0),(.107,.04,1)): k=int(d*S);rv[k:,c_]+=V[:-k]*g
 rv=sosfilt(butter(2,[250,4200],'band',fs=S,output='sos'),rv,axis=0)
 e=np.abs(V);k=int(.02*S);e=fftconvolve(e,np.ones(k)/k,'same');on=(e>.012).astype(np.float32);k=int(.28*S);on=fftconvolve(on,np.hanning(k)/np.hanning(k).sum()*1.6,'same').clip(0,1)
-duck=1-.62*on;dfx=1-.42*on
-mx=V[:,None]*1.0+rv*.55+M*(.50*duck)[:,None]+fx*(.40*dfx)[:,None]
+duck=1-.62*on;dfx=1-.5*on
+mx=V[:,None]*1.0+rv*.55+M*(.50*duck)[:,None]+fx*(.34*dfx)[:,None]
 mx=mx[:N];n=int(.35*S);mx[-n:]*=np.linspace(1,0,n)[:,None]
 sf.write('pre.wav',mx.astype(np.float32),S,subtype='FLOAT')
 subprocess.run("ffmpeg -v error -y -i pre.wav -af 'volume=0dB,alimiter=limit=0.84:level=false:attack=4:release=80' p2.wav",shell=True,check=True)
 r=subprocess.run("ffmpeg -hide_banner -nostats -i p2.wav -af ebur128=framelog=verbose -f null -",shell=True,capture_output=True,text=True).stderr
 import re;I=float(re.findall(r'I:\s+(-[\d.]+)',r)[-1]);print('LUFS before',I)
-subprocess.run(f"ffmpeg -v error -y -i pre.wav -af 'volume={-14.5-I:.2f}dB,alimiter=limit=0.84:level=false:attack=4:release=80' -c:a pcm_s16le mix.wav",shell=True,check=True)
-r=subprocess.run("ffmpeg -hide_banner -nostats -i mix.wav -af ebur128=peak=true:framelog=verbose -f null -",shell=True,capture_output=True,text=True).stderr;print('final',re.findall(r'I:\s+(-[\d.]+)',r)[-1],'peak',re.findall(r'Peak:\s+(-?[\d.]+)',r)[-1])
+subprocess.run(f"ffmpeg -v error -y -i pre.wav -af 'volume={-14.5-I:.2f}dB,alimiter=limit=0.84:level=false:attack=4:release=80' -c:a pcm_s16le {os.environ.get('OUT','mix.wav')}",shell=True,check=True)
+r=subprocess.run(f"ffmpeg -hide_banner -nostats -i {os.environ.get('OUT','mix.wav')} -af ebur128=peak=true:framelog=verbose -f null -",shell=True,capture_output=True,text=True).stderr;print('final',re.findall(r'I:\s+(-[\d.]+)',r)[-1],'peak',re.findall(r'Peak:\s+(-?[\d.]+)',r)[-1])
 # voice against everything else, line by line (dB)
-bed=(M*(.50*duck)[:,None]+fx*(.40*dfx)[:,None])[:N].mean(1)
+bed=(M*(.50*duck)[:,None]+fx*(.34*dfx)[:,None])[:N].mean(1)
 for l in L: a,b=int(l['t0']*S),int(l['t1']*S);print(l['i'],round(20*np.log10(np.sqrt((V[a:b]**2).mean())/(np.sqrt((bed[a:b]**2).mean())+1e-6)),1),end=' | ')
 print()

@@ -218,11 +218,13 @@ muf=np.zeros(len(M));
 for a,b,q in sp: muf=np.maximum(muf,q*np.interp(t,[a-.15,a+.1,b-.1,b+.1],[0,1,1,0]))
 M=M*(1-muf[:,None])+lp*muf[:,None]*1.5
 vo=sf.read(VOD+'/vo.wav',dtype='float32')[0];V=np.zeros(len(M),np.float32);n=min(len(vo),len(V));V[:n]=vo[:n]
+from soft import soft_voice,soft_fx
+V=soft_voice(V,L);fx=soft_fx(fx)
 rv=np.zeros((len(V),2),np.float32)
 for d,g,c_ in ((.021,.16,0),(.034,.13,1),(.047,.10,0),(.061,.08,1),(.083,.055,0),(.107,.04,1)): k=int(d*S);rv[k:,c_]+=V[:-k]*g
 rv=sosfilt(butter(2,[250,4200],'band',fs=S,output='sos'),rv,axis=0)
 e=np.abs(V);k=int(.02*S);e=fftconvolve(e,np.ones(k)/k,'same');on=(e>.012).astype(np.float32);k=int(.28*S);on=fftconvolve(on,np.hanning(k)/np.hanning(k).sum()*1.6,'same').clip(0,1)
-duck=1-.62*on;dfx=1-.42*on;bed=M*(.50*duck)[:,None]+fx*(.40*dfx)[:,None]
+duck=1-.62*on;dfx=1-.5*on;bed=M*(.50*duck)[:,None]+fx*(.34*dfx)[:,None]
 mx=(V[:,None]*1.0+rv*.55+bed)[:N]
 sf.write('pre2.wav',mx.astype(np.float32),S,subtype='FLOAT')
 def loud(f): return subprocess.run(f"ffmpeg -hide_banner -nostats -i {f} -af ebur128=peak=true:framelog=verbose -f null -",shell=True,capture_output=True,text=True).stderr
