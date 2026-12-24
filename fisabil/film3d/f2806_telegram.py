@@ -393,7 +393,7 @@ def s_dig(S, T):
     q = random.Random(2)
     FL = [(J[i], q.uniform(-1.6, 1.6), q.uniform(.7, 1.5), q.uniform(0, 1)) for i in range(26)]
     V.lathe("lsh", [(.16, .26), (.34, 0), (.335, 0), (.155, .26)], G.SAFF(), bpy.data.objects["b_head"], n=60).location = (0, .02, .17)
-    ls = bpy.data.objects["b_head"].children[-1]
+    ls = K.last(bpy.data.objects["b_head"])
 
     def anim(t, lt, u):
         up = ease(seg(u, .66, .84))

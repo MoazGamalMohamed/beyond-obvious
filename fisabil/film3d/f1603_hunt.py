@@ -197,7 +197,7 @@ def s_net(S, T):
     K.prim("torus", "nt", D.BRASS(), N, loc=(0, 0, 1.45), rot=(PI / 2, 0, 0), major_radius=.20, minor_radius=.012, major_segments=50)
     nm = K.pbr("ntm", (.80, .70, .42), .8, alpha=.40)
     V.lathe("nt", [(.20, 0), (.18, .12), (.12, .30), (.03, .42), (0, .43)], nm, N, n=30).location = (0, 0, 1.45)
-    N.children[-1].rotation_euler = (-PI / 2, 0, 0)
+    K.last(N).rotation_euler = (-PI / 2, 0, 0)
     BO = K.empty("boo", (0, .24, 1.38), N)
     K.tube("bo", [(0, 0, .16), (0, 0, .02), (0, -.02, -.06), (0, -.12, -.09)], .058, D.LEATH(), BO, [1, 1, 1.1, 1.])
     n = 60

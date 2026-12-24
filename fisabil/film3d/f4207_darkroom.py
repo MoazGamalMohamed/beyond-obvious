@@ -206,7 +206,7 @@ def _hen(name="hen", s=1.):
         ball(TOM(), H_, (0, -.10 + .045 * i, .285 + .012 * (i % 2)), (.016, .030, .042))
     ball(TOM(), H_, (0, -.145, .115), (.022, .018, .042))
     V.lathe(name, [(0, 0), (.022, .02), (.036, .06)], U.SAFF(), H_, n=24).location = (0, -.205, .175)
-    H_.children[-1].rotation_euler = (-PI / 2 - .15, 0, 0)
+    K.last(H_).rotation_euler = (-PI / 2 - .15, 0, 0)
     EY = []
     for x in (-1, 1):
         ball(S0.CREAM(), H_, (x * .055, -.095, .215), .042)
@@ -288,7 +288,7 @@ def s_wire(S, T):
             K.tube("brd", [(0, -.08, .30), (0, -.16, .45), (0, -.12, .62)], .045, m, E)
         ball(m, H_, (0, 0, 0), (.15, .13, .13) if i == 1 else .11)
         V.lathe("brb", [(0, 0), (.018, bl * .5), (.026, bl)], TOM() if i == 2 else U.SAFF(), H_, n=20).location = (0, -.10 - bl, -.02)
-        H_.children[-1].rotation_euler = (-PI / 2, 0, 0)
+        K.last(H_).rotation_euler = (-PI / 2, 0, 0)
         for q in (-1, 1):
             ball(S0.CREAM(), H_, (q * .052, -.085, .035), .050 if i == 1 else .036)
             ball(S0.INK(), H_, (q * .055, -.125 if i == 1 else -.112, .035), .020)

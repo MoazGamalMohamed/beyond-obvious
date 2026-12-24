@@ -168,7 +168,7 @@ def _proto(name="ptc", s=1., c=0):
     R_ = .13 + .27 * c_ * (1 + .06 * np.cos(9 * a))
     K.mesh(name, np.stack([R_ * np.sin(a) * 1.05, .06 + .16 * c_, .05 + R_ * np.cos(a) * .95 + .05 * c_], -1).reshape(-1, 3), OK.grid(40, 10), h, H_).modifiers.new("s", "SOLIDIFY").thickness = .035
     V.lathe(name, [(0, 0), (.05, .02), (.10, .10), (.11, .18)], h, H_, n=30).location = (0, -.33, -.10)
-    H_.children[-1].rotation_euler = (-1.25, 0, 0)
+    K.last(H_).rotation_euler = (-1.25, 0, 0)
     ball(h, H_, (0, -.19, .06), (.030, .05, .055))
     for x in (-1, 1):
         ball(h, H_, (x * .20, -.02, -.06), (.075, .06, .045))

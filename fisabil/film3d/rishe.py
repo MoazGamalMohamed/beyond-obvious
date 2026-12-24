@@ -298,7 +298,7 @@ class Chick:
         for a in (-.4, 0, .4):
             ball(TOM() if a == 0 else fm, H_, (.03 * a, .02, .085), (.012, .014, .040), (-.3, a, 0))
         V.lathe(name, [(0, 0), (.020, .008), (.040, .035), (.038, .070)], INK(), H_, n=24).location = (0, 0, 0)
-        k = H_.children[-1]
+        k = K.last(H_)
         k.location, k.rotation_euler = (0, -.135, -.045), (-1.15, 0, 0)
         self.J = K.empty(name + "j", (0, -.065, -.030), H_)
         ball(INK(), self.J, (0, -.030, -.010), (.026, .036, .012))

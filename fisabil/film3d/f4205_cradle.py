@@ -65,7 +65,7 @@ def _baby(name="bby", s=1.):
     ball(m, H_, (0, 0, 0), (.185, .19, .175))
     ball(m, H_, (0, -.02, .15), (.030, .075, .055))
     V.lathe(name, [(0, 0), (.030, .010), (.060, .050), (.066, .10)], S0.INK(), H_, n=30).location = (0, -.255, -.075)
-    H_.children[-1].rotation_euler = (-1.05, 0, 0)
+    K.last(H_).rotation_euler = (-1.05, 0, 0)
     LD, EY = [], []
     for x in (-1, 1):
         ball(S0.CREAM(), H_, (x * .105, -.125, .035), .070)

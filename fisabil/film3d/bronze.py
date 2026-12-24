@@ -526,7 +526,7 @@ class Xray:
                 K.prim("cube", "xry", mat("z_vnt", (.006, .016, .045), .6), E, loc=(x, -.315, .60 + .09 * i), scale=(.12, .008, .018), size=2)
         K.prim("cube", "xry", nv, E, loc=(0, .05, 1.92), scale=(1.05, .36, .15), size=2, bevel=.05)
         V.lathe("xry", [(.20, 0), (.24, .02), (.12, .34), (.06, .42), (0, .42)], mat("z_cop", (.66, .25, .075), .18, coat=1.), E, n=60).location = (0, 0, 0)
-        o = E.children[-1]
+        o = K.last(E)
         o.rotation_euler, o.location = (0, PI / 2, 0), (-.68, -.05, 1.05)
         self.P = K.prim("cube", "xrp", K.pbr("z_pan", (.20, .55, .62), .2, emit=(.36, .85, 1), es=.5), E, loc=(.655, -.05, 1.05), scale=(.02, .26, .34), size=2, bevel=.01).data.materials[0]
         self.T = K.empty("xrt", (0, -.05, .32), E)

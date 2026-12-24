@@ -248,7 +248,7 @@ def s_tower(S, T):
                 K.tube("ei", [(-a * .82 * math.cos(q), -.50, .06 + .36 * math.sin(q)) for q in np.linspace(0, PI, 15)], .020, br, e)
         G_.append(g)
     K.tube("ei", [(0, 0, 3.5), (0, 0, 3.85)], .012, br, E)
-    tip = E.children[-1]
+    tip = K.last(E)
     z = M.ziad((-.10, 2.7, 0), 0)
 
     def anim(t, lt, u):

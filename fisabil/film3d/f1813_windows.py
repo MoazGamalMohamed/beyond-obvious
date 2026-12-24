@@ -215,7 +215,7 @@ def s_hide(S, T):
     ST = K.empty("st", (3.2, 7.4, 3.6))
     K.prim("cube", "st", A.STEEL(), ST, scale=(.22, .22, .22), size=2, bevel=.03)
     V.lathe("st", [(0, 0), (.20, .04), (.30, .14), (.31, .14), (.21, .02), (0, -.03)], A.CREAM(), ST, n=50).rotation_euler = (PI / 2, 0, 0)
-    ST.children[-1].location = (0, -.24, 0)
+    K.last(ST).location = (0, -.24, 0)
     for s in (-1, 1):
         K.prim("cube", "st", R.mat("pvl", (.03, .12, .09), .15, coat=1.), ST, loc=(s * .75, 0, 0), scale=(.42, .015, .20), size=2)
 

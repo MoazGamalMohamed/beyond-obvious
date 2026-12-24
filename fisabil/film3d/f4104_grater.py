@@ -70,7 +70,7 @@ def _kitchen(k=1., tgt=(0, 3, 1.1), wall=4.6, things=True, w=7):
                 E.rotation_euler.y = r.uniform(-.1, .1)
                 K.tube("pan", [(0, 0, 0), (0, 0, -.32)], .014, IRON(), E)
                 V.lathe("pan", [(0, 0), (.17, .0), (.20, .06), (.19, .065), (.16, .02), (0, .02)], K.pbr("e_cop", (.62, .24, .070), .24, 1., bump=.10, bscale=9, col2=(.44, .20, .070), cscale=2.), E, n=50).rotation_euler = (PI / 2, 0, 0)
-                E.children[-1].location = (0, 0, -.50)
+                K.last(E).location = (0, 0, -.50)
     keylight(.8 * k, tgt)
 
 

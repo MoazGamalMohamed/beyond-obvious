@@ -355,7 +355,7 @@ def s_empty(S, T):
     L_ = []
     for i in range(9):
         E = gold(0, 1.35, .78, .52, y=1.6 + 1.5 * i, tag=False)
-        E.children[-1].hide_render = True
+        K.last(E).hide_render = True
         E.location.x = .22 * math.sin(1.1 * i)
         E.location.z += .10 * math.sin(2 * i)
         L_.append(E)
@@ -399,7 +399,7 @@ def s_stamp(S, T):
         up = ease(seg(u, h + .12, h + .4))
         st.location = (-.12, 1.42, lerp(1.95, .97, k * k) + .85 * up)
         st.rotation_euler = (-.10 * k, .06 * math.sin(3 * t) * (1 - k + up), 0)
-        c.children[-1].hide_render = u < h
+        K.last(c).hide_render = u < h
         f = max(0, u - h) * 3
         a = 2 * PI * q[:, 0]
         r = .30 + 1.3 * f ** .6 * (.6 + .4 * q[:, 1])

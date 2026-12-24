@@ -1,7 +1,7 @@
 """film 25: sound for each scene; the one music track runs on from scene to scene."""
 import sys,json,re,subprocess,glob
 sys.path.insert(0,'/home/user/film3d')
-ALL=[f"V{i:02d}" for i in range(1,16)];TR='/tmp/film/music/Night_on_the_Docks_-_Sax.mp3';LEN=171.3
+ALL=[f"z{i:02d}" for i in range(1,16)];TR='/tmp/film/music/Night_on_the_Docks_-_Sax.mp3';LEN=171.3
 end=lambda c: json.load(open(f'/tmp/film/{c}/final/timeline.json'))['end']
 class T:
     def __init__(s,p): d=json.load(open(p));s.lines,s.k,s.dur=d['lines'],d['knocks'],d['end']

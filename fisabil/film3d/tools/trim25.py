@@ -2,7 +2,7 @@
 import json,soundfile as sf,numpy as np,shutil,os
 b=json.load(open('/tmp/film/F25W/best.json'))
 for g in range(1,16):
-    for l in json.load(open(f'/tmp/film/V{g:02d}/final/timeline.json'))['lines']:
+    for l in json.load(open(f'/tmp/film/z{g:02d}/final/timeline.json'))['lines']:
         w=l['words'];tail=l['t1']-w[-1]['t1'];lw=w[-1]['t1']-w[-1]['t0']
         if tail<=.3 and lw<=1.35: continue
         i=l['i'];p=f"/tmp/film/F25W/t_{b[str(i)]}/line_{i:02d}.wav";x,s=sf.read(p);n=s//50

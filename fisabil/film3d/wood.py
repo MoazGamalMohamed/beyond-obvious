@@ -450,7 +450,7 @@ def person(kind, loc=(0, 0, 0), rot=0., s=1.):
             K.tube("lb", [(s_ * .05, -.20, .84), (s_ * .10, -.262, .72), (s_ * .035, -.275, .56)], .018, K.pbr("lbl", (.62, .70, .72), .7), B)
     elif kind.startswith("expert"):
         V.lathe("bt", [(0, -.05), (.05, -.035), (.015, 0), (.05, .035), (0, .05)], K.pbr("bow" + kind, (.95, .60, .10) if kind != "expert3" else (.10, .40, .42), .5), B, n=30).location = (0, -.215, .845 * L["h"])
-        bpy.data.objects[B.children[-1].name].rotation_euler = (0, PI / 2, 0)
+        bpy.data.objects[K.last(B).name].rotation_euler = (0, PI / 2, 0)
         if kind != "expert2":
             for i in range(9):
                 a = -1.5 + 3. * i / 8

@@ -334,7 +334,7 @@ def s_sing(S, T):
     wd = R.mat("wod", (.42, .19, .035), .6, coat=.4, bump=.4, bscale=12)
     V.lathe("gui", [(0, -.03), (.15, -.03), (.165, -.02), (.165, .02), (.15, .03), (0, .03)], R.mat("guo", (.70, .32, .04), .35, coat=.8), GU, n=60, sy=.86).rotation_euler = (PI / 2, 0, 0)
     V.lathe("gui", [(0, -.03), (.11, -.03), (.125, -.02), (.125, .02), (.11, .03), (0, .03)], R.mat("guo", (.70, .32, .04), .35, coat=.8), GU, n=60).rotation_euler = (PI / 2, 0, 0)
-    GU.children[-1].location = (.16, 0, .06)
+    K.last(GU).location = (.16, 0, .06)
     K.prim("cylinder", "gui", Q.BLACK(), GU, loc=(.07, -.032, .03), rot=(PI / 2, 0, 0), radius=.045, depth=.006, vertices=36)
     K.prim("cube", "gui", wd, GU, loc=(.42, -.02, .16), rot=(0, -.35, 0), scale=(.24, .012, .022), size=2, bevel=.004)
     for i in range(4):

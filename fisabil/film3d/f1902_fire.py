@@ -86,7 +86,7 @@ def galley(k=1.):
         r = .085 + .02 * (i % 3)
         K.tube("hp", [(0, 0, 0), (0, 0, -.26)], .010, A.STEEL(), e)
         V.lathe("hp", [(0, -.012), (r, -.008), (r + .012, .05), (r, .05), (r - .01, .004), (0, .0)], (A.BRASS, A.STEEL)[i % 2](), e, n=40).rotation_euler.x = PI / 2
-        e.children[-1].location = (0, -.02, -.26 - r)
+        K.last(e).location = (0, -.02, -.26 - r)
         PN.append(e)
     K.prim("torus", "gr", A.BRASS(), None, loc=(.78, 2.40, 1.55), rot=(PI / 2, 0, 0), major_radius=.34, minor_radius=.05, major_segments=60)
     for i in range(8):
@@ -367,7 +367,7 @@ def glasses(par=None):
     E = K.empty("bin", (0, 0, 0), par)
     for q in (-1, 1):
         V.lathe("bi", [(.030, .10), (.036, .09), (.036, .02), (.060, -.04), (.066, -.15), (.058, -.155), (.054, -.10), (0, -.098)], A.LEATH(), E, n=40).rotation_euler.x = -PI / 2
-        E.children[-1].location.x = q * .072
+        K.last(E).location.x = q * .072
         for y, r in ((.152, .066), (.03, .042), (-.092, .034)):
             K.prim("torus", "bi", A.BRASS(), E, loc=(q * .072, -y, 0), rot=(PI / 2, 0, 0), major_radius=r, minor_radius=.006, major_segments=40)
     K.prim("cylinder", "bi", A.BRASS(), E, loc=(0, -.02, 0), rot=(PI / 2, 0, 0), radius=.018, depth=.12, vertices=24)

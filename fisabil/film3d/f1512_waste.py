@@ -326,7 +326,7 @@ def s_medal(S, T):
     K.tube("med", [(-.17, .10, .26), (-.09, -.02, .10), (0, -.04, 0), (.09, -.02, .10), (.17, .10, .26)], .016, R.mat("rib", (.10, .42, .10), .7), ME)
     go = K.pbr("gol", (.95, .62, .12), .2, 1.)
     V.lathe("med", [(0, -.02), (.10, -.02), (.115, 0), (.10, .02), (0, .02)], go, ME, n=50).rotation_euler = (PI / 2, 0, 0)
-    ME.children[-1].location = (0, -.05, -.10)
+    K.last(ME).location = (0, -.05, -.10)
     K.prim("uv_sphere", "med", bpy.data.materials["prl"] if "prl" in bpy.data.materials else go, ME, loc=(0, -.08, -.10), radius=.055, segments=30, ring_count=18)
     K.light("AREA", (.3, -3.2, 2.4), 110, (1, .80, .46), 1., (.3, 0, 1.1)).visible_glossy = False
 

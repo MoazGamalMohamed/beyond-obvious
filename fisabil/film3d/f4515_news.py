@@ -1,6 +1,6 @@
 """FILM 45, scene 15: the boat of newspapers, and what was in the parcel.
 
-Lines: 0 Z and after many years... they made a boat of ice and newspapers! | 1 B forty kilometres an hour! the fastest news in history! | 2 Z then it began to leak... so they came back quickly! | 3 B I learned the secret, Ziad! ice alone breaks... | 4 Z and wood alone is crumbs... and together they turn a bullet back! | 5 B and now open the secret parcel! what were you carrying all this time? | 6 Z a sweet of ice! and it did not melt... for in it are crumbs of wood! | 7 B ouch! my teeth! | 8 Z follow us. for in the next film, thousands of bears... fell on the Moon!"""
+Lines: 0 Z and after many years... they made a boat of ice and newspapers! | 1 B forty kilometres an hour! the fastest news in history! | 2 Z then it began to leak... so they came back quickly! | 3 B I learned the secret, Ziad! ice alone breaks... | 4 Z and wood alone is crumbs... and together they turn a bullet back! | 5 B and now open the secret parcel! what were you carrying all this time? | 6 Z a sweet of ice! and it did not melt... for in it are crumbs of wood! | 7 B ouch! my teeth! | 8 Z follow us. for in the next film, a bear with eight legs... went out into space without a suit!"""
 import math
 import random
 
@@ -50,7 +50,7 @@ def shots(T):
     g = lambda i, f: w(i) + (e(i) - w(i)) * f                          # noqa: F841
     return [dict(t0=0, f=live(s_paper)), dict(t0=w(1) - .3, f=live(s_fast)), dict(t0=w(2) - .3, f=live(s_leak)), dict(t0=w(3) - .3, f=live(s_alone)),
             dict(t0=w(4) - .3, f=live(s_together)), dict(t0=w(5) - .3, f=live(s_parcel)), dict(t0=w(6) - .3, f=live(s_lolly)), dict(t0=w(7) - .3, f=live(s_teeth)),
-            dict(t0=w(8) - .3, f=live(s_moon))]
+            dict(t0=w(8) - .3, f=live(s_space))]
 
 
 def _print(par, x, y, z_, w, h, rot=(0, 0, 0), seed=1):
@@ -506,37 +506,30 @@ def s_teeth(S, T):
     return anim
 
 
-def s_moon(S, T):
-    """The Moon, black sky, the blue Earth: a small golden lander comes down much too fast, a grey dust flower; out of it hop round little bears with eight legs, sleep caps, by the dozen, rolling, one stands up, waves: next film."""
-    P.air("moon45" if "moon45" in P.AIRS else "noir45", 1.0) if hasattr(P, "AIRS") else P.air("noir45", 1.0)
+def s_space(S, T):
+    """Over the blue Earth hangs a small golden capsule; its lid springs open: out float round little bears with eight legs, sleep caps, no suit, no helmet, by the dozen, slowly turning; one paddles up to us and waves: next film."""
+    P.air("noir45", 1.0)
     hb(K.pbr("i_blk", (.004, .006, .008), 1.), None, (0, 24, 6), (30, .05, 16), bevel=0)
     r = random.Random(4)
     for i in range(150):
         ball(glow("i_str", (1, .96, .82), 1.2), None, (r.uniform(-12, 12), 23, r.uniform(1.2, 12)), r.uniform(.012, .038))
-    n = 90
-    x, y = np.meshgrid(np.linspace(-9, 9, n), np.linspace(.5, 20, n))
-    z_ = .10 * np.sin(.9 * x + .6 * y) + .05 * np.sin(2.1 * y - 1.3 * x)
-    for i in range(16):
-        cx, cy, R = r.uniform(-6, 6), r.uniform(5.5, 17), r.uniform(.4, 1.3)
-        if abs(cx) < 1.2 and cy < 7:
-            continue
-        q = np.hypot(x - cx, y - cy) / R
-        z_ = z_ + R * (.16 * np.exp(-((q - 1) / .22) ** 2) - .20 * np.exp(-(q / .75) ** 4))
-    K.mesh("mon", np.stack([x, y, z_ - .05], -1).reshape(-1, 3), OK.grid(n, n), K.pbr("i_mon", (.34, .33, .27), .95, bump=1.2, bscale=14, col2=(.24, .23, .19), cscale=3), None)
-    EA = K.empty("ear", (-2.9, 18, 5.3))
+    EA = K.empty("ear", (-1.2, 19, -8.6))
+    EA.scale = (8.2,) * 3
     ball(K.pbr("i_eb", (.020, .15, .27), .35, coat=.6), EA, (0, 0, 0), 1.15)
-    for i in range(11):
-        a, b_ = r.uniform(-1.2, 1.2), r.uniform(-1.1, 1.1)
-        ball(K.pbr("i_eg", (.09, .28, .06), .9) if i % 2 else CREAM(), EA, (1.10 * math.sin(a) * math.cos(b_), -1.08 * math.cos(a) * math.cos(b_), 1.10 * math.sin(b_)), (.30, .10, .18 if i % 2 else .07))
-    LN = K.empty("lnd", (0, 0, 0))
+    for i in range(26):
+        a, b_ = r.uniform(-1.4, 1.4), r.uniform(.1, 1.45)
+        ball(K.pbr("i_eg", (.09, .28, .06), .9) if i % 2 else CREAM(), EA, (1.10 * math.sin(a) * math.cos(b_), -1.08 * math.cos(a) * math.cos(b_), 1.10 * math.sin(b_)), (.17, .10, .10 if i % 2 else .03))
+    LN = K.empty("cap", (.45, 6.0, 1.25))
     gm = K.pbr("i_gld2", (.80, .48, .10), .22, metal=.85, bump=1.6, bscale=14)
-    cyl(gm, LN, (0, 0, .42), .42, .34, n=8)
-    ball(gm, LN, (0, 0, .62), (.30, .30, .16))
-    for i in range(4):
-        a = i * PI / 2 + PI / 4
-        K.tube("lnd", [(.34 * math.cos(a), .34 * math.sin(a), .34), (.62 * math.cos(a), .62 * math.sin(a), .02)], .022, O.BRASS(), LN)
-        cyl(O.BRASS(), LN, (.62 * math.cos(a), .62 * math.sin(a), .02), .09, .02)
-    DU = Puffs(40, (.42, .41, .34), .5)
+    V.lathe("cap", [(0, -.50), (.30, -.42), (.48, -.18), (.50, .05), (.50, .10), (.44, .10), (.43, .0), (.28, -.30), (0, -.38)], gm, LN, n=60)
+    ring(O.BRASS(), LN, (0, 0, .08), .49, .03)
+    LI = K.empty("lid", (0, .48, .10), LN)
+    V.lathe("lid", [(.50, 0), (.47, .20), (.30, .38), (0, .46)], gm, LI, n=60).location = (0, -.48, 0)
+    for q in (-1, 1):
+        cyl(O.BRASS(), LN, (q * .62, 0, -.10), .02, .30, (0, PI / 2, 0))
+        hb(PETR(), LN, (q * 1.05, 0, -.10), (.32, .02, .20), bevel=.01)
+        for i in range(3):
+            hb(O.BRASS(), LN, (q * (.85 + .20 * i), -.022, -.10), (.008, .004, .19), bevel=0)
     BE = []
     bm = K.pbr("i_tdg", (.36, .17, .055), .6, bump=.8, bscale=12, sss=.15)
     mz = K.pbr("i_tdm", (.66, .44, .20), .6)
@@ -560,43 +553,32 @@ def s_moon(S, T):
     sl = K.light("SUN", (3, 0, 5), 2.2, (1, .92, .74))
     sl.rotation_euler = (.75, .55, 0)
     keylight(1.0, (0, 3.2, 1.0))
-    hit = .30
-
-    def gz(px, py):
-        return .10 * math.sin(.9 * px + .6 * py) + .05 * math.sin(2.1 * py - 1.3 * px) - .05
+    hit = .22
 
     def anim(t, lt, u):
-        EA.rotation_euler = (0, 0, .15 * t)
+        EA.rotation_euler = (0, .02 * t, 0)
         d = (u - hit) * lt / max(u, 1e-6)
-        c = Vector((.45, 6.0, gz(.45, 6.0)))
-        f = seg(u, 0, hit)
-        if d < 0:
-            LN.location = Vector((-1.6, 8.5, 4.4)).lerp(c, f ** 1.5)
-            LN.rotation_euler = (.2 * math.sin(6 * t), .5 + .3 * math.sin(5 * t), t)
-        else:
-            LN.location, LN.rotation_euler = c + Vector((0, 0, -.12)), (.10, .38, .5)
-        DU.put(t, tuple(c + Vector((0, 0, .15))), (.5 * math.sin(3 * t), -.5, .45), .42 * (d > 0) * math.exp(-.7 * max(0, d)) + .001)
+        LN.location, LN.rotation_euler = (.45, 6.0, 1.25 + .03 * math.sin(1.1 * t)), (.45, .10 * math.sin(.8 * t), .25 + .1 * t)
+        op = min(1, max(0, d) / .25)
+        LI.rotation_euler = (-2.1 * op - .15 * math.sin(9 * d) * math.exp(-3 * max(0, d)) * (d > 0), 0, 0)
+        c = Vector(LN.location) + Vector((0, -.15, .15))
         for E, a, v, w, i in BE:
-            e = d - .10 - .075 * i
+            e = d - .10 - .07 * i
             if e <= 0:
-                E.location = (0, 0, -9)
+                E.location = (0, 0, -99)
                 continue
-            g = 1.62 * 2                                                                      # the pull of the Moon, a little quicker for the film
-            te = 2 * w / g
-            q = min(e, te)
-            vx = v * .62
-            px, py = c.x + vx * q * math.cos(a), c.y - .25 - vx * q * abs(math.sin(a)) * 1.35
-            E.location = (px, py, max(gz(px, py) + .06, c.z + .3 + w * q - g / 2 * q * q))
-            if e < te:
-                E.rotation_euler = (.5 * math.sin(3 * q + i), 2 * PI * q / te * (1 if i % 2 else -1) * (i % 3 > 0), 1.2 * math.sin(i) * .6)
-            else:
-                E.rotation_euler = (0, .12 * math.sin(5 * t + i), 1.2 * math.sin(i) * .6)
+            q = 1 - math.exp(-1.1 * e)                                                        # out like corks, then only floating
+            g = min(1, 5 * e)
+            E.location = c + Vector((1.35 * v * q * math.cos(a), -1.1 * w * q * abs(math.sin(1.7 * a + i)), .95 * v * q * math.sin(a) + .1 * w * q))
+            E.rotation_euler = (.35 + .5 * math.sin(.9 * t + i), .6 * math.sin(.7 * t + 2 * i), 1.0 * math.sin(i) * .6 + .25 * t * (1 if i % 2 else -1) * .5)
+            E.scale = (g + .001,) * 3
         H = BE[0][0]
-        hk = ease(seg(u, .55, .70))
+        hk = ease(seg(u, .45, .72))
         s = math.sin(8 * t)
-        H.location = (-.42, lerp(5.2, 3.25, hk), gz(-.42, 3.3) + .10 + .10 * abs(math.sin(6 * t)) * (hk < 1)) if d > .1 else (0, 0, -9)
-        H.rotation_euler = (lerp(0, 1.05, seg(u, .70, .78)), .22 * s * seg(u, .72, .8), .15)
-        H.scale = (1.5,) * 3
-        dolly(u, (.25, -.35, 1.25), (-.10, .45, .95), (-.25, 9, 1.75), (-.02, 6, .82), 26, (.05, -.04))
+        if d > .1:
+            H.location = Vector(H.location).lerp(Vector((-.50, 3.1, 1.02 + .03 * math.sin(3 * t))), hk)
+            H.rotation_euler = (lerp(.3, .75, hk), .24 * s * seg(u, .72, .8), .15)
+            H.scale = (lerp(1, 1.25, hk) * min(1, 5 * d),) * 3
+        dolly(u, (.25, -.35, 1.35), (-.10, .25, 1.30), (.05, 6, 1.30), (-.02, 6, 1.32), 27, (.05, -.04))
         return {}
     return anim

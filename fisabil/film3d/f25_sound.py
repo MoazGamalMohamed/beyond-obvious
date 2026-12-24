@@ -409,4 +409,4 @@ def s15(T):
              ("earthbell", g(6, .37), 0), ("earthbell", g(6, .66), -6), ("onedrop", g(6, .78), -5), ("clock", g(6, .80), -9), ("clang", w(7) - .15, -6), ("boing", w(7, -2), -8), ("deskbell", e(7) + .4, 1), ("drawer", e(7) + 1.0, -4), ("holehum", w(8) - .5, -5), ("tilesoff", w(8), -6), ("tilesoff", w(9) - .3, 0), ("tinyfeet", w(9), -5), ("tinyfeet", w(9, -1), -6), ("hiccup", w(10) - .1, 0), ("fanfare", w(10, -1), -8), ("tinybell", T.dur - .8, -5)])
 
 
-SCENES = {f"V{i:02d}": globals()[f"s{i:02d}"] for i in range(1, 16)}
+SCENES = {f"z{i:02d}": globals()[f"s{i:02d}"] for i in range(1, 16)}

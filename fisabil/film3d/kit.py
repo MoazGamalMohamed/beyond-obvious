@@ -239,6 +239,15 @@ def link(o, parent=None):
     return o
 
 
+def last(e):
+    """The child that was made last (Blender lists children by name, not by age)."""
+    o = max(e.children, key=lambda o: o.session_uid)
+    if o != e.children[-1] and not getattr(last, 'seen', None):
+        last.seen = 1
+        print('[last]', e.name, o.name, 'was', e.children[-1].name)
+    return o
+
+
 def empty(name, loc=(0, 0, 0), parent=None):
     o = bpy.data.objects.new(name, None)
     o.location = loc

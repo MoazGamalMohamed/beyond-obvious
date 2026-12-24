@@ -318,7 +318,7 @@ def s_bite(S, T):
         o = K.prim("cube", "pkf", S0.FOIL(), e, size=1, scale=(.36, .20, .22), bevel=.05)
         for s in (-1, 1):
             V.lathe("pkt", [(.02, 0), (.055, .05), (.085, .12), (.05, .10), (0, .05)], S0.FOIL(), e, n=12).rotation_euler = (0, s * PI / 2, 0)
-            e.children[-1].location = (s * .165, 0, .04)
+            K.last(e).location = (s * .165, 0, .04)
         PK.append(e)
     import sea5 as Z5
     ey = Z5.eyes(PK[1], .045, .055, -.105, .035)

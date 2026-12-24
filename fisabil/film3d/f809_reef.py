@@ -130,7 +130,7 @@ def goggles(par=None):
     bk, go = K.pbr("bnk", (.75, .12, .03), .35, coat=.7), K.pbr("gol", (1, .66, .22), .22, 1.)
     for q in (-1, 1):
         V.lathe("bn", [(.055, 0), (.06, .10), (.105, .24), (.115, .36), (.10, .365), (.09, .34)], bk, E, n=44).rotation_euler.x = PI / 2
-        o = E.children[-1]
+        o = K.last(E)
         o.location = (q * .125, 0, 0)
         K.prim("torus", "bn", go, E, loc=(q * .125, -.355, 0), rot=(PI / 2, 0, 0), major_radius=.108, minor_radius=.014, major_segments=44)
         K.prim("uv_sphere", "bn", K.pbr("bng", (.05, .22, .30), .02, coat=1.), E, loc=(q * .125, -.335, 0), scale=(.095, .02, .095), segments=36, ring_count=20)

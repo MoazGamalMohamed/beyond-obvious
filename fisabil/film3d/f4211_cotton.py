@@ -125,7 +125,7 @@ class Model:
         H_ = self.H = K.empty("mh", (0, -.05, .46), self.NK)
         ball(_cotton(1), H_, (0, 0, 0), (.135, .15, .125))
         V.lathe("mdk", [(0, 0), (.040, .02), (.07, .09)], S0.WALN(0), H_, n=24).rotation_euler = (-PI / 2 + .5, 0, 0)
-        H_.children[-1].location = (0, -.225, -.055)
+        K.last(H_).location = (0, -.225, -.055)
         ball(K.pbr("e_ptc0", (.46, .10, .035), .95, bump=.8, bscale=40), H_, (0, -.01, .155), (.026, .065, .075))
         for q in (-1, 1):
             cyl(O.BRASS(), H_, (q * .065, -.125, .035), .040, .02, (PI / 2, 0, q * .35), 30)

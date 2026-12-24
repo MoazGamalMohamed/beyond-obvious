@@ -127,7 +127,7 @@ class Singer:
         K.mesh("mfi", [(0, .10, .10), (0, .20, .24), (0, .35, .21), (0, .50, .10), (0, .56, .0), (0, .48, .0)], [(0, 1, 2, 3, 4, 5)], mt, E).modifiers.new("t", "SOLIDIFY").thickness = .010
         self.J = K.empty("mja", (0, -.36, -.015), E)
         K.prim("uv_sphere", "mm", R.mat("mmo", (.10, .012, .004), .5, coat=.8), self.J, scale=(.165, .045, .030), segments=40, ring_count=20)
-        self.mo = self.J.children[-1]
+        self.mo = K.last(self.J)
         K.tube("mm", [(sd_ * .175 * math.sin(a), -.075 * math.cos(a) - .0, .0) for sd_ in (1,) for a in np.linspace(-1.5, 1.5, 14)], .016, mt, self.J)
         self.ey = []
         for sd in (-1, 1):

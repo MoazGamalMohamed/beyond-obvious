@@ -140,7 +140,7 @@ def stuff():
     E = K.empty("i_to", (0, 0, 0))                                                       # the torch
     K.prim("cylinder", "it", bk, E, rot=(0, PI / 2, 0), radius=.036, depth=.26, vertices=30, bevel=.006)
     V.lathe("it", [(.036, 0), (.070, .07), (.070, .11), (0, .11)], go, E, n=40).rotation_euler = (0, -PI / 2, 0)
-    E.children[-1].location = (-.12, 0, 0)
+    K.last(E).location = (-.12, 0, 0)
     K.prim("uv_sphere", "it", K.pbr("lng", (1, .74, .30), .1, emit=(1, .60, .16), es=5.), E, loc=(-.235, 0, 0), scale=(.014, .062, .062), segments=24, ring_count=14)
     D["torch"] = E
     E = K.empty("i_fl", (0, 0, 0))                                                       # the green flask

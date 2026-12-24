@@ -189,7 +189,7 @@ def s_seven(S, T):
         H_ = K.empty("svh", (-.01, -.05, .075), B)
         ball(m, H_, (0, 0, 0), (.070, .072, .066))
         V.lathe("svb", [(0, 0), (.012, .010), (.022, .035)], S0.INK(), H_, n=16).location = (0, -.105, -.025)
-        H_.children[-1].rotation_euler = (-1.05, 0, 0)
+        K.last(H_).rotation_euler = (-1.05, 0, 0)
         for s in (-1, 1):
             ball(S0.INK(), H_, (s * .040, -.050, .016), (.018, .010, .005))
         C_ = K.tube("svc", [(0, 0, 0)] * 3, .016, m, E, [1.2, 1., .5])

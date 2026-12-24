@@ -67,7 +67,7 @@ class Egg:
                 K.tube("eg", [(s * .62, y, -1.52), (s * .52, y, -1.20)], .030, G.INK(), E)
             K.tube("eg", [(s * .98, -.20, -.62), (s * 1.30, -.42, -.52)], .035, O.BRASS(), E)
             V.lathe("eg", [(0, .12), (.10, .10), (.14, -.02), (.15, -.10), (.13, -.10), (0, .02)], hu, K.empty("lh", (s * 1.30, -.50, -.50), E), n=40)
-            bpy.data.objects[E.children[-1].name].rotation_euler = (-PI / 2, 0, 0)
+            bpy.data.objects[K.last(E).name].rotation_euler = (-PI / 2, 0, 0)
         self.bul = K.pbr("c_blb", (1, .86, .56), .2, emit=(1, .74, .36), es=5. * lamps)
         self.L = []
         for s in (-1, 1):

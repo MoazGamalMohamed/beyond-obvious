@@ -352,7 +352,7 @@ class Gulls:
                     W_.append((e, sd))
                 wl, wr = [e.children[0] for e, _ in W_]
                 K.prim("cone", "fb", K.pbr("guo", (.95, .42, .03), .4), E, loc=(0, -.34, .025), rot=(PI / 2, 0, 0), radius1=.022, radius2=.004, depth=.09, vertices=12)
-                bk = E.children[-1]
+                bk = K.last(E)
             else:
                 for src in (bm,):
                     o = bpy.data.objects.new("fb", src)

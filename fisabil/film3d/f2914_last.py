@@ -290,7 +290,7 @@ def s_where(S, T):
     K.prim("ico_sphere", "brd", mat("o_brd2", (.62, .33, .07), .7), bd, scale=(.050, .038, .036), subdivisions=4)
     K.prim("ico_sphere", "brd", mat("o_brd2", (.62, .33, .07), .7), bd, loc=(-.040, 0, .036), radius=.027, subdivisions=4)
     V.lathe("brd", [(0, .028), (.009, 0), (0, 0)], G.INK(), bd, n=16).location = (-.064, 0, .036)
-    bd.children[-1].rotation_euler = (0, -PI / 2, 0)
+    K.last(bd).rotation_euler = (0, -PI / 2, 0)
 
     def anim(t, lt, u):
         r = PI * ease(seg(u, .35, .60))

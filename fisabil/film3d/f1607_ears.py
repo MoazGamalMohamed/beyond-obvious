@@ -54,7 +54,7 @@ class Ear:
             P.append((.92 * r * math.cos(a), -.10 - .10 * (i / 59), .56 + 1.12 * r * math.sin(a)))
         K.tube("ea", P, .060, m, E, [1.1] * 40 + [lerp(1.1, .4, i / 19) for i in range(20)])
         V.lathe("ea", [(0, .16), (.10, .14), (.24, .06), (.36, -.04), (.40, -.10), (.38, -.10), (.23, .02), (.09, .10), (0, .12)], m, E, n=60, sx=.92, sy=1.12).rotation_euler = (PI / 2, 0, 0)
-        E.children[-1].location = (0, .02, .56)
+        K.last(E).location = (0, .02, .56)
         K.prim("uv_sphere", "ea", m, E, loc=(-.02, -.10, .10), scale=(.13, .07, .14), segments=36, ring_count=20)
         K.prim("uv_sphere", "ea", dk, E, loc=(-.05, -.085, .50), scale=(.075, .03, .095), segments=30, ring_count=18)
         K.tube("ea", [(.16, -.14, .78), (.02, -.13, .74), (-.10, -.12, .62)], .035, m, E)

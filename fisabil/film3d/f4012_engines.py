@@ -373,7 +373,7 @@ def s_wake(S, T):
     K.tube("hnd", [(0, -.072, .27), (.07, -.072, .29)], .012, S0.INK(), AC)
     for s in (-1, 1):
         V.lathe("bll", [(0, .09), (.05, .075), (.085, .0), (.078, .0), (0, .07)], GOLD(), AC, n=50).location = (s * .12, 0, .47)
-        AC.children[-1].rotation_euler.y = s * .45
+        K.last(AC).rotation_euler.y = s * .45
         cyl(O.BRASS(), AC, (s * .10, 0, .05), .014, .13, (0, s * .35, 0))
     HM = K.empty("hmr", (0, 0, .46), AC)
     cyl(O.BRASS(), HM, (0, 0, .05), .008, .11)

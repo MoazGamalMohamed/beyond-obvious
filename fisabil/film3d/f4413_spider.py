@@ -235,7 +235,7 @@ def s_land(S, T):
     cyl(O.WOOD(1), NT, (0, 0, 0), .016, 1.1)
     ring(O.BRASS(), NT, (0, 0, .70), .16, .012, (PI / 2, 0, 0))
     V.lathe("nbg", [(.16, 0), (.13, .14), (.06, .28), (0, .32)], K.pbr("t_nbg", (.72, .66, .44), .9, alpha=.5), NT, n=30).location = (0, .0, .70)
-    NT.children[-1].rotation_euler = (-PI / 2, 0, 0)
+    K.last(NT).rotation_euler = (-PI / 2, 0, 0)
     FT = [ball(_ash(1), None, (0, 0, -9), (.06, .11, .012)) for _ in range(14)]
     RP = K.tube("rop", [(0, 0, 0)] * 10, .018, CANV(), None)
     z = T0.ziad()

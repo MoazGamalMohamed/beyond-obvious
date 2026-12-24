@@ -750,9 +750,9 @@ def teethbite():
     return _seq(3.0, [(.1, _crunch(), 1.), (.15, _ice(520), .9), (.2, _tone(((0, 196), (1.4, 185)), 1.6, .005, 1.2), .4), *[(.25 + .055 * i, _click(560), .5 * .93 ** i) for i in range(26)], (1.1, _tone(((0, 220), (.1, 560), (.25, 330), (.4, 500), (.6, 400)), .75, .005, .3), .5)])
 
 
-def moonbears():
-    """Soft bumps in grey dust: one little bear, ten, a thousand."""
-    return _seq(3.8, [(.0, _swish(.8, 120, 900), .5), (.75, _boom(44, 1.6, 2.2), 1.1), *[(1.3 + .085 * i, _tone(((0, 280 + 25 * (i % 5)), (.06, 420 + 25 * (i % 5))), .10, .01, .05), .3) for i in range(24)], (3.1, _peep(620), .4)])
+def bearsout():
+    """A lid springs open under the stars: one little bear floats out, ten, a thousand."""
+    return _seq(3.8, [(.0, _creak(.4, 200, 320), .5), (.5, _tone(((0, 330), (.12, 150)), .16, .01, .06), .9), (.7, _tone(((0, 196), (2.6, 262)), 2.8, .6, 1.2), .3), *[(1.0 + .10 * i, _tone(((0, 420 + 30 * (i % 7)), (.08, 260 + 30 * (i % 7))), .12, .01, .05), .35) for i in range(24)], (3.1, _peep(620), .4)])
 
 
 NEW = {f.__name__: f for f in (
@@ -763,7 +763,7 @@ NEW = {f.__name__: f for f in (
     beelegs, tablebottom, trouserhole, papereyes, fishgrows, bathknock, cubesplash, curtainshut, bubbleclock, duckswim, bathbravo, towelshake, lakeaxes, mapturn, threeshrugs, letterinletter,
     scalehouse, motorstack, onemotor, horseproud, coatbuttons, filegiant, pitchesrow, deckcity, icewallsteps, holeplug, pouricefix, plaster, planesrow, luggagestack, ruleralarm, spysearch,
     beamwait, beamsag, snailrace, glacierwalk, shipyawn, corsetpull, minusdrop, fridgecity, pipesgrow, pipeknock, ironweights, runcircle, irontower, jokedrum, planesfar, tashmirror, motorstill,
-    watchlunch, firstsummer, stillhere, twosummers, stubborn, lakesleep, plaquefound, diversleep, paperlayers, newsboat, bailout, snowtap, friendping, stringstick, lollyshine, teethbite, moonbears)}
+    watchlunch, firstsummer, stillhere, twosummers, stubborn, lakesleep, plaquefound, diversleep, paperlayers, newsboat, bailout, snowtap, friendping, stringstick, lollyshine, teethbite, bearsout)}
 assert not set(NEW) & set(FX.FX), set(NEW) & set(FX.FX)
 FX.FX.update(NEW)
 
@@ -870,7 +870,7 @@ def t15(T):
     w, e, g = _g(T)
     return (moves(T, "LMCMLMLCL"),
             [("paperlayers", .05, 0), ("newsboat", w(1) - .15, 0), ("bailout", w(2) - .15, 0), ("snowtap", w(3) - .15, 0), ("friendping", w(4) - .15, 0),
-             ("stringstick", w(5) - .15, 0), ("lollyshine", w(6) - .15, 0), ("teethbite", w(7) - .15, 0), ("moonbears", w(8) - .15, 0), ("goldswell", w(8, -1), -10)])
+             ("stringstick", w(5) - .15, 0), ("lollyshine", w(6) - .15, 0), ("teethbite", w(7) - .15, 0), ("bearsout", w(8) - .15, 0), ("goldswell", w(8, -1), -10)])
 
 
 SCENES = {f"t{i:02d}": globals()[f"t{i:02d}"] for i in range(1, 16)}
