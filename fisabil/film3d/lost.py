@@ -535,7 +535,7 @@ class Galaxy:
 class Hole:
     """The thing in the bottom drawer: a black ball, a thin ring of light round it, a bright flat disc, and the far side of the disc bent up over the top. Radius of the ball 1. set(t, k): k = how much it shines."""
 
-    def __init__(self, loc=(0, 0, 0), s=1., tilt=.16, par=None, disc=True, n=2600, seed=1):
+    def __init__(self, loc=(0, 0, 0), s=1., tilt=.16, par=None, disc=True, n=7000, seed=1):
         E = self.E = K.empty("hol", loc, par)
         E.scale = (s,) * 3
         o = K.prim("uv_sphere", "ho", DARK(), E, radius=1., segments=80, ring_count=50)
@@ -548,10 +548,10 @@ class Hole:
             self.r = 1.45 + 2.0 * q.random(n) ** 1.5
             self.a = q.uniform(0, 6.283, n)
             self.w = q.normal(0, .018, n)
-            self.R = (.013 + .022 * q.random(n) ** 2)
+            self.R = (.0065 + .0125 * q.random(n) ** 2)
             hot = self.r < 2.0
             self.I = [np.where(hot)[0], np.where(~hot)[0]]
-            self.D = [W.Dots(len(i), c, e, "o_d%d" % j, E) for j, (i, c, e) in enumerate(zip(self.I, ((1, .78, .42), (1, .40, .07)), (4.2, 2.6)))]
+            self.D = [W.Dots(len(i), c, e, "o_d%d" % j, E) for j, (i, c, e) in enumerate(zip(self.I, ((1, .52, .13), (1, .27, .02)), (2.3, 1.4)))]
         self.tilt = tilt
 
     def set(self, t, k=1., tilt=None):
@@ -1053,7 +1053,7 @@ class Porter:
         q = random.Random(3)
         if kind == "stone":
             m, d = mat("o_sto", (.20, .24, .17), .9, bump=1.6, bscale=9), mat("o_st2", (.12, .15, .10), .95, bump=1.4, bscale=12)
-            for (x, y, z), r in (((0, .10, 1.05), (.52, .40, .50)), ((0, .16, .62), (.44, .36, .34)), ((-.40, .02, 1.28), (.24, .23, .23)), ((.40, .02, 1.28), (.24, .23, .23)), ((0, -.08, 1.68), (.30, .28, .27)), ((.05, -.02, 1.90), (.20, .22, .12))):
+            for (x, y, z), r in (((0, .10, 1.05), (.52, .40, .50)), ((0, .16, .62), (.44, .36, .34)), ((-.45, .14, 1.38), (.20, .19, .17)), ((.45, .14, 1.38), (.20, .19, .17)), ((0, -.08, 1.68), (.30, .28, .27)), ((.05, -.02, 1.90), (.20, .22, .12))):
                 o = K.prim("ico_sphere", "po", m, B, loc=(x, y, z), scale=r, subdivisions=4)
                 o.data = o.data.copy()
                 for v in o.data.vertices:
@@ -1200,6 +1200,14 @@ def boulders(n=60, seed=1, s=(.08, .30)):
     """Lumps of the falling star: dark crust, hot cracks. List of (object, radius)."""
     q = random.Random(seed)
     m = [mat("o_bo1", (.36, .14, .03), .9, bump=1.6, bscale=7), mat("o_bo2", (.52, .26, .06), .9, bump=1.6, bscale=7), K.pbr("o_bo3", (.42, .10, .004), .8, emit=(1, .24, .004), es=.34, bump=1.6, bscale=7)]
+    nt = m[2].node_tree
+    vo, rp = nt.nodes.new("ShaderNodeTexVoronoi"), nt.nodes.new("ShaderNodeValToRGB")
+    vo.feature, vo.inputs["Scale"].default_value = "DISTANCE_TO_EDGE", 1.7
+    rp.color_ramp.elements[0].color, rp.color_ramp.elements[1].color = (1, .36, .015, 1), (.10, .016, .001, 1)
+    rp.color_ramp.elements[0].position, rp.color_ramp.elements[1].position = .02, .16
+    nt.links.new(vo.outputs["Distance"], rp.inputs[0])
+    nt.links.new(rp.outputs[0], nt.nodes["Principled BSDF"].inputs["Emission Color"])
+    nt.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.1
     L = []
     for i in range(n):
         r = q.uniform(*s)
@@ -1291,7 +1299,7 @@ class Webb:
     def __init__(self, loc=(0, 0, 0), s=1., rot=0.):
         E = self.E = K.empty("web", loc)
         E.scale, E.rotation_euler.z = (s,) * 3, rot
-        g = K.pbr("o_wbm", (1, .60, .14), .12, coat=1.)
+        g = K.pbr("o_wbm", (1, .60, .14), .30, emit=(1, .42, .04), es=.28, coat=.6)
         g.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.
         ir = mat("o_ir", (.030, .034, .028), .55, bump=.5, bscale=20, coat=.2)
         d = .232
@@ -1315,3 +1323,43 @@ class Webb:
             m = mat("o_foil%d" % i, c, .22, bump=.5, bscale=6, coat=.6)
             m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .8
             K.mesh("wf", P, [(j, (j + 1) % 8, 8) for j in range(8)], m, E, smooth=False)
+
+
+class Hubble:
+    """The Hubble telescope: a silver tube with an open lid and two gold wings. Looks along -y."""
+
+    def __init__(self, loc=(0, 0, 0), s=1., rot=0.):
+        E = self.E = K.empty("hub", loc)
+        E.scale, E.rotation_euler.z = (s,) * 3, rot
+        sv = mat("o_hs", (.62, .60, .50), .22, coat=.6, bump=.3, bscale=30)
+        sv.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .85
+        V.lathe("hb", [(0, -.9), (.36, -.9), (.40, -.86), (.40, -.10), (.31, .0), (.31, 1.0), (.335, 1.0), (.335, 1.04), (.29, 1.04), (.28, .2), (0, .2)], sv, K.empty("hbe", (0, 0, 0), E), n=70)
+        bpy.data.objects["hbe"].rotation_euler.x = PI / 2
+        for y in (-.98, -.5, 0., .5):
+            K.prim("torus", "hb", BRASS(), E, loc=(0, y, 0), rot=(PI / 2, 0, 0), major_radius=.325 if y < .1 else .41, minor_radius=.012, major_segments=70)
+        K.prim("cylinder", "hb", DARK(), E, loc=(0, -.96, 0), rot=(PI / 2, 0, 0), radius=.285, depth=.02, vertices=60)
+        LD = K.empty("hbl", (0, -1.03, .32), E)
+        LD.rotation_euler.x = -1.9
+        K.prim("cylinder", "hb", sv, LD, loc=(0, 0, -.32), rot=(PI / 2, 0, 0), radius=.33, depth=.02, vertices=60)
+        self.P = []
+        for q in (-1, 1):
+            e = K.empty("hbp", (q * .40, 0, 0), E)
+            K.tube("hb", [(0, 0, 0), (q * .16, 0, 0)], .022, BRASS(), e)
+            K.prim("cube", "hb", mat("o_hp", (.70, .36, .05), .25, coat=.9), e, loc=(q * .60, 0, 0), scale=(.42, .38, .010), size=2)
+            for i in range(-3, 4):
+                K.prim("cube", "hb", BRASS(), e, loc=(q * .60 + .12 * i, 0, .012), scale=(.004, .38, .003), size=2)
+            for i in (-1, 0, 1):
+                K.prim("cube", "hb", BRASS(), e, loc=(q * .60, .19 * i, .012), scale=(.42, .004, .003), size=2)
+            e.rotation_euler.x = 1.05
+            self.P.append(e)
+
+
+def case(s=1., col=(.42, .22, .05)):
+    """A small travel case."""
+    E = K.empty("cse", (0, 0, 0))
+    E.scale = (s,) * 3
+    K.prim("cube", "cs", mat("o_cs%.2f" % col[0], col, .6, bump=.5, bscale=20, coat=.3), E, loc=(0, 0, .15), scale=(.20, .075, .14), size=2, bevel=.025)
+    for q in (-.11, .11):
+        K.prim("cube", "cs", BRASS(), E, loc=(q, 0, .15), scale=(.012, .078, .143), size=2, bevel=.006)
+    K.tube("cs", [(-.06, 0, .29), (-.05, 0, .34), (.05, 0, .34), (.06, 0, .29)], .010, WOOD(2), E)
+    return E

@@ -84,7 +84,7 @@ def s_plug(S, T):
             p = a.lerp(c, f)
             p.z -= .10 * math.sin(PI * f) * (1 - k)
             o.location, o.rotation_euler = p, (PI / 2, 0, PI / 2 * (i % 2))
-        cam((lerp(.95, .35, u), lerp(-.75, -.45, u), lerp(1.45, 1.65, u)), (-.10, 1.15, lerp(.72, .78, u)), 21, roll=lerp(-.07, .05, u))
+        cam((lerp(.95, .35, u), lerp(-1.25, -.95, u), lerp(1.70, 1.85, u)), (-.15, 1.25, lerp(.88, .98, u)), 20, roll=lerp(-.07, .05, u))
         return {}
     return anim
 
@@ -182,7 +182,7 @@ def s_boat(S, T):
         TB.set(t, 1, LEV)
         a = -2.2 + 2.6 * lt
         P = rider(TB, BT, b, t, a, .60, 1, T, lt, .55, rot=.5 * math.sin(a), look=(.8 * math.cos(9 * lt), .8 * math.sin(9 * lt)), wide=1, brow=-.8, tilt=.20 * math.sin(a), arms=(2.6 + .3 * math.sin(14 * lt), 2.6 - .3 * math.sin(14 * lt)), blink=9)
-        cam((lerp(.9, -.4, u), lerp(-1.75, -1.45, u), lerp(2.35, 2.05, u)), (P.x * .55, 1.0 + (P.y - 1.0) * .4, lerp(1.22, 1.28, u)), 20, roll=lerp(-.10, .12, u))
+        cam((lerp(.9, -.4, u), lerp(-1.25, -.95, u), lerp(2.35, 2.05, u)), (P.x * .7, 1.0 + (P.y - 1.0) * .5, lerp(1.26, 1.32, u)), 24, roll=lerp(-.10, .12, u))
         return {}
     return anim
 
@@ -206,7 +206,7 @@ def s_boil(S, T):
             s = .34 * (.72 + .55 * math.sin(PI * f))
             o.location = (x + .16 * d * math.sin(2 * PI * f), y + .12 * d * math.cos(2 * PI * f), -.30 + .42 * math.sin(PI * f))
             o.scale = (s, s, s * .72)
-        cam((lerp(-1.2, .6, u), lerp(-.9, -.4, u), lerp(1.35, 1.0, u)), (0, 3.0, .05), 20, roll=lerp(-.10, .10, u))
+        cam((lerp(-1.2, .6, u), lerp(-.9, -.4, u), lerp(1.75, 1.45, u)), (0, 2.1, .0), 21, roll=lerp(-.10, .10, u))
         return {}
     return anim
 
@@ -246,7 +246,7 @@ def s_ask(S, T):
         a = .6 + 1.9 * lt
         P = TB.at(t, .60, a, .9)
         d = Vector((math.cos(a), math.sin(a) * .7, 0)).normalized()
-        P = rider(TB, BT, b, t, a, .60, .9, T, lt, .55, rot=a - PI / 2 + PI, look=(.1, .25), wide=.2, brow=-.2, tilt=.08 * math.sin(4 * lt), arms=(1.3, 1.3), blink=lt - .8)
+        P = rider(TB, BT, b, t, a, .60, .9, T, lt, .55, rot=math.atan2(-math.cos(a), .7 * math.sin(a)), look=(.1, .25), wide=.2, brow=-.2, tilt=.08 * math.sin(4 * lt), arms=(1.3, 1.3), blink=lt - .8)
         C_ = P + d * -1.05 + Vector((0, 0, .72))
         cam(tuple(C_), (P.x, P.y, P.z + .50), 19, roll=.10 * math.sin(2 * lt))
         return {}
@@ -293,18 +293,18 @@ def s_duck(S, T):
     TB = O.Tub((0, 1.0, 0), 1.6)
     BT = O.boat(.62)
     b = O.burghi()
-    DK = O.duck(1.35)
+    DK = O.duck(1.15)
 
     def anim(t, lt, u):
         st(t)
         TB.set(t, .9, LEV)
-        a = lerp(-2.5, -1.1, u)
-        P = rider(TB, BT, b, t, a, .64, .9, T, lt, .55, rot=.4 + .5 * u, look=(lerp(-.7, .8, ease(u)), .0), wide=.6, brow=-1, tilt=.05 * math.sin(4 * lt), arms=(1.2, 1.2), blink=9)
-        c = lerp(-3.15, -.55, u)
-        Q_ = TB.at(t, .86, c, .9)
-        DK.location = Q_ + Vector((0, -.05, -.05))
+        a = lerp(.75, 2.35, u)
+        P = rider(TB, BT, b, t, a, .72, .9, T, lt, .55, rot=.1, look=(lerp(.7, -.8, ease(u)), -.2), wide=.6, brow=-1, tilt=.05 * math.sin(4 * lt), arms=(1.2, 1.2), blink=9)
+        c = lerp(-.05, 3.0, u)
+        Q_ = TB.at(t, .48, c, .9)
+        DK.location = Q_ + Vector((0, 0, -.02))
         DK.rotation_euler = (.08 * math.sin(4 * lt), .06, c + PI / 2 - .15)
-        cam((lerp(-.3, .3, u), -1.65, lerp(1.95, 1.75, u)), (lerp(-.35, .35, u), .6, 1.18), 20, roll=lerp(.06, -.06, u))
+        cam((lerp(.3, -.3, u), -1.15, lerp(2.35, 2.15, u)), (lerp(.30, -.30, u), 1.2, 1.18), 21, roll=lerp(.06, -.06, u))
         return {}
     return anim
 
@@ -345,12 +345,12 @@ def s_dust(S, T):
     G = []
     q = random.Random(8)
     cs = [K.pbr("o_du%d" % i, (.30, .19, .09), .95, bump=1.5, bscale=20, emit=(1, .30, .01), es=0) for i in range(6)]
-    for i in range(190):
+    for i in range(400):
         o = K.prim("ico_sphere", "du", cs[i % 6], None, subdivisions=2, radius=1.)
         o.data = o.data.copy()
         for v in o.data.vertices:
             v.co *= 1 + .28 * math.sin(7 * v.co.x + i) * math.sin(6 * v.co.y + 2 * i)
-        G.append((o, q.uniform(-2.8, 2.8), q.random(), q.uniform(-1.7, 1.7), q.uniform(.02, .085), q.random()))
+        G.append((o, q.uniform(-2.8, 2.8), q.random(), q.uniform(-1.7, 1.7), q.uniform(.025, .10), q.random()))
     K.light("AREA", (-3, 0, 3), 160, (1, .80, .5), 1.5, (0, 3.5, 0))
     K.light("AREA", (3, 6, 2), 130, (.65, 1, .7), 1.5, (0, 3, 0)).visible_glossy = False
 
@@ -416,7 +416,7 @@ def s_glow(S, T):
     """And that is why a little warmth stayed in its place; we see it to this day. The witness with its black glasses before a brown cloud; in the heart of the cloud a soft red-gold glow breathes; it takes its glasses for a better look."""
     O.space()
     st = O.stars(900, 137)
-    n = 5200
+    n = 11000
     q = np.random.default_rng(11)
     d = q.normal(size=(n, 3))
     d /= np.linalg.norm(d, axis=1)[:, None]
@@ -424,10 +424,10 @@ def s_glow(S, T):
     P = np.array([.55, 4.2, .05]) + d * (r * (1 + .25 * np.sin(4 * d[:, 0] + 3 * d[:, 2])))[:, None] * np.array([1.3, 1, .8])
     c = r < .85
     D1, D2 = W.Dots(int(c.sum()), (.72, .20, .02), .55, "o_c1"), W.Dots(int((~c).sum()), (.34, .20, .09), .05, "o_c2")
-    s_ = .012 + .030 * q.random(n) ** 3
+    s_ = .016 + .048 * q.random(n) ** 2.5
     GL = K.prim("uv_sphere", "glw", K.pbr("o_em", (.4, .05, .002), .6, emit=(1, .20, .006), es=1.6), None, loc=(.55, 4.2, .05), radius=.16, segments=40, ring_count=26)
     l = K.light("POINT", (.55, 4.2, .05), 90, (1, .36, .06), .16)
-    W1 = O.Witness((-.95, 1.7, -.10), .52, 0)
+    W1 = O.Witness((-.95, 1.7, -.10), 0, .52)
     O.key(.7, (-.9, 1.7, 0))
 
     def anim(t, lt, u):

@@ -238,8 +238,8 @@ def s_shout(S, T):
     for s in (-1, 1):
         K.prim("cube", "da", O.WOOD(1), None, loc=(s * 1.0, .8, .35), scale=(.04, 1.0, .5), size=2, bevel=.01)
         K.prim("cube", "da", O.WOOD(1), None, loc=(0, .8 + s * 1.0, .35), scale=(1.0, .04, .5), size=2, bevel=.01)
-    HO = O.Hole((.36, .42, .62), .15, .4)
-    K.light("POINT", (.1, .3, .7), 14, (1, .62, .25), .12)
+    HO = O.Hole((.50, .62, .62), .15, .4, disc=False)
+    K.light("POINT", (.15, .75, .7), 26, (1, .62, .25), .12)
     K.light("AREA", (-1.2, -.8, 2.6), 40, (1, .84, .56), .8, (0, 1.6, 1.4)).visible_glossy = False
     b = O.burghi()
 
@@ -259,7 +259,7 @@ def s_light(S, T):
     HO = O.Hole((0, 3.2, 0), .62, .14)
     n = 700
     TR = []
-    for b0 in (1.02, .84, .66, .50, -.70, -.90, -1.08):
+    for b0 in (1.25, 1.02, .84, .66, .50, -.70, -.90, -1.08):
         x, z, vx, vz = -3.6, b0 * 1.6, 1., 0.
         P, r_ = [], 9
         for i in range(n):
@@ -280,7 +280,7 @@ def s_light(S, T):
         st(t)
         HO.set(t, .7)
         for j, (P, d) in enumerate(zip(TR, D_)):
-            f = (np.arange(150) / 150 * .34 + 1.25 * ((.62 * lt + .13 * j) % 1) - .30)
+            f = (np.arange(150) / 150 * .45 + 1.35 * ((.50 * lt + .29 * j) % 1) - .42)
             ok = (f > 0) & (f < len(P) / n)
             i = np.clip((f * n).astype(int), 0, len(P) - 1)
             d.set(np.where(ok[:, None], P[i], 0 * P[i] + 90), .016 * (np.arange(150) / 150) ** .6)
@@ -296,6 +296,8 @@ def s_dream(S, T):
     K.light("POINT", (.4, 1.0, 2.2), 16, (1, .62, .24), .2)
     b = O.burghi()
     TH = O.things(5, 17, ((0, 0.01), (0, .01)), 0, .75)
+    for o in TH[::6]:
+        o.location.z = -90
     TH = [o for i, o in enumerate(TH) if i % 6 != 0]
     q = np.random.default_rng(5).random((len(TH), 3))
 
@@ -375,10 +377,12 @@ def s_where(S, T):
 
 def s_slide(S, T):
     """Whatever comes too near to it is lost. The long office tilts towards the end: lamps, papers, cases, umbrellas, a ladder, everything flies down the aisle into a small black point with a gold rim."""
-    O.office(seed=121, wide=2.7, k=.7, lamps=5, back=False)
+    O.office(seed=121, wide=2.7, k=.7, lamps=5)
     HO = O.Hole((0, 14, 1.7), 1.15, .22)
     K.light("POINT", (0, 11, 2), 300, (1, .58, .2), .6)
     TH = O.things(8, 23, ((0, .01), (0, .01)), 0, 1.)
+    for o in TH[::6]:
+        o.location.z = -90
     TH = [o for i, o in enumerate(TH) if i % 6 != 0]
     PP = [K.prim("cube", "pp", O.IVOR(), None, scale=(.10, .14, .002), size=2) for _ in range(40)]
     q = np.random.default_rng(6).random((70, 4))

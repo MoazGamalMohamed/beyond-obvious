@@ -56,7 +56,7 @@ def s_porch(S, T):
     K.prim("cube", "dw", O.WOOD(2), DR, loc=(0, 0, 0), scale=(.62, .36, .02), size=2)
     O.label(DR, (0, -.385, .22), 1.3)
     z, b = O.ziad(), O.burghi()
-    O.key(.9, (-.8, 1.4, .6))
+    O.key(.6, (-.8, 1.4, .6))
 
     def anim(t, lt, u):
         st(t)
@@ -82,7 +82,7 @@ def s_knock(S, T):
     K.prim("cube", "gl", O.AMB(1.6), None, loc=(.12, 1.62, .92), scale=(.42, .01, .90), size=2)
     l = K.light("AREA", (.12, 1.45, 1.0), 0, (1, .60, .20), .8, (-.3, 0, 1))
     b = O.burghi()
-    O.key(.8, (-.2, .9, 1.0))
+    O.key(.6, (-.2, .9, 1.0))
 
     def anim(t, lt, u):
         st(t)

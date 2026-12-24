@@ -159,8 +159,8 @@ def s_hours(S, T):
     E, H = watch(.55)
     CP = K.empty("ncp", (0, .02, .40), bpy.data.objects["b_head"])
     K.tube("nc", [(0, 0, -.06), (.02, 0, .08), (.12, 0, .22), (.27, 0, .22), (.36, 0, .08)], .26, mat("o_nc", (.70, .30, .03), .85, bump=.6, bscale=60, sss=.1), CP, [1.15, .95, .6, .32, .16])
-    K.prim("torus", "nc", O.IVOR(), CP, loc=(0, 0, -.06), major_radius=.29, minor_radius=.045, major_segments=60)
-    K.prim("ico_sphere", "nc", O.IVOR(), CP, loc=(.375, 0, .04), subdivisions=4, radius=.055)
+    K.prim("torus", "nc", O.EMER(), CP, loc=(0, 0, -.06), major_radius=.29, minor_radius=.045, major_segments=60)
+    K.prim("ico_sphere", "nc", O.EMER(), CP, loc=(.375, 0, .04), subdivisions=4, radius=.055)
     CB = K.empty("chr", (0, .62, 0))
     for s in (-1, 1):
         K.tube("dc", [(s * .42, -.55, .02), (s * .42, .55, .95)], .022, O.WOOD(1), CB)
