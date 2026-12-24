@@ -428,7 +428,7 @@ def s14(T):
 def s15(T):
     w, e, g = _g(T)
     return (moves(T, "C-MLC-MLMC-L"),
-            [("guestburp", .05, 2), ("spoon", w(0, -1), -4), ("squeak", w(0), -8), ("harp", w(1), -10), ("wingbeat", g(1, .42), -6), ("ding", w(1, -1), -7), ("creep", w(2), -8), ("tinyfeet", w(2, 3), -5), ("sting", w(2, -1), -7), ("bathdoor", e(2) + .1, 2), ("tinybell", w(3), -8), ("wingbeat", w(3, 3), -8), ("doorknock", w(4) - .1, -3), ("doorknock", w(4, 3), -5), ("duck", w(4, -1), -6), ("clothfall", w(5, 1), -5), ("riser", g(5, .36), -9), ("fireball", w(5, -2), -10), ("knock", w(6, -1), -5), ("crystals", w(7), -7), ("quill", w(7, 1), -7), ("sinksplash", e(7) + .1, 2), ("bubble", w(8, 1), -6), ("boing", w(8, 2), -7), ("gavel", w(8, -1) + .1, -4), ("bubble", T.dur - .9, -6)])
+            [("guestburp", .05, 2), ("spoon", w(0, -1), -4), ("squeak", w(0), -8), ("harp", w(1), -10), ("wingbeat", g(1, .42), -6), ("ding", w(1, -1), -7), ("creep", w(2), -8), ("tinyfeet", w(2, 3), -5), ("sting", w(2, -1), -7), ("bathdoor", e(2) + .1, 2), ("tinybell", w(3), -8), ("wingbeat", w(3, 3), -8), ("doorknock", w(4) - .1, -3), ("doorknock", w(4, 3), -5), ("duck", w(4, -1), -6), ("clothfall", w(5, 1), -5), ("riser", g(5, .36), -9), ("fireball", w(5, -2), -10), ("knock", w(6, -1), -5), ("crystals", w(7), -7), ("knock", w(7, 1), -6), ("sinksplash", e(7) + .1, 2), ("bubble", w(8, 1), -6), ("boing", w(8, 2), -7), ("gavel", w(8, -1) + .1, -4), ("bubble", T.dur - .9, -6)])
 
 
 SCENES = {f"b{i:02d}": globals()[f"s{i:02d}"] for i in range(1, 16)}

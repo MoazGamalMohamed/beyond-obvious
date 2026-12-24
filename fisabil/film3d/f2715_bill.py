@@ -9,6 +9,7 @@ try:
     import scute as Y
     import frost as X
     import cellar as U
+    import cola as CO
     import lost as O
     import neigh as G
     import godwit as P
@@ -229,7 +230,6 @@ def s_you(S, T):
 def s_knock(S, T):
     """Eleven days in the bathroom! Burghi hammers on the green door with both claws; behind him a queue: the crab with a towel, the rubber duck; out of the gap below comes foam."""
     D_, l_ = bath()
-    import aqua as AQ
     b = P.burghi()
     c, mv = AQ.crab(None, (.62, .20, .05), 1.0)
     d = O.duck(.75)
@@ -302,7 +302,7 @@ def slab(E):
 
 
 def s_river(S, T):
-    """...a fish who saw the last day of the dinosaurs! Half under water: below the big fish with wide eyes; above on the bank the dark shape of a three-horned one; beyond, a second sun comes down."""
+    """...a fish who died with the dinosaurs! Half under water: below the big old fish with wide eyes; above on the bank the dark shape of a three-horned one; beyond, a second sun comes down."""
     P.air("dusk27", 1.0, (0, 4, 1))
     sea = P.Sea(.55, y=(1.15, 170))
     K.prim("cube", "wtr", K.pbr("g_uw", (.010, .13, .085), .9, emit=(.008, .11, .070), es=.5), None, loc=(0, 5.0, -1.96), scale=(9, .05, 2.45), size=2)
@@ -313,8 +313,7 @@ def s_river(S, T):
     f_ = d["f"]
     K.mesh("tr", d["v"], [tuple(x) for x in f_], K.pbr("g_tri", (.045, .035, .018), .8, bump=.5, bscale=12), E)
     K.prim("ico_sphere", "bnk", P.MUD(), None, loc=(2.8, 13.5, -.1), scale=(6, 2.2, .85), subdivisions=5)
-    import aqua as AQ
-    F, mv = AQ.fish(None, (.30, .24, .09), (.10, .085, .035), 3.4)
+    F, mv = CO.cola(None, 1.75)
     m = K.pbr("g_met", (1, .62, .12), .4, emit=(1, .50, .05), es=2.2)
     M_ = K.prim("uv_sphere", "met", m, None, radius=1.1, segments=40, ring_count=26)
     n = 200
@@ -327,7 +326,7 @@ def s_river(S, T):
 
     def anim(t, lt, u):
         sea.set(t, .4)
-        mv(t, .6)
+        mv(t, .6, 1, .35, (.5, .8), brow=0)
         F.location, F.rotation_euler = (lerp(.35, .10, u) + .03 * math.sin(2 * t), 1.95, lerp(-.10, .02, u)), (0, .22 + .05 * math.sin(1.5 * t), .30)
         p = Vector((lerp(-24, -11, u), 80, lerp(34, 15, u)))
         M_.location = p
@@ -359,32 +358,34 @@ def s_ear(S, T):
 
 
 def s_rings(S, T):
-    """She wrote down everything... in her bones. A cut through a bone, round, amber, ring in ring like a tree; light runs from ring to ring outwards, year by year; the last ring is only begun."""
-    P.air("nite27", .8, (0, 1.5, 1))
-    E = K.empty("rng", (0, 1.7, 1.0))
-    q = np.random.default_rng(9)
-    RG = []
-    r = .07
-    for i in range(9):
-        m = K.pbr("g_rg%d" % i, (.62 - .03 * (i % 3), .34 - .02 * (i % 3), .09), .35, emit=(1, .44, .04), es=0., coat=.7, bump=.3, bscale=30)
-        n, w_ = 160, .062 if i < 8 else .028
-        a = np.linspace(0, 2 * PI, n)
-        f = lambda rr: rr * (1 + .06 * np.sin(2 * a + .5) + .025 * np.sin(5 * a + 1))
-        r0, r1 = f(r), f(r + w_)
-        V_ = np.concatenate([np.column_stack([r0 * np.cos(a), 0 * a, r0 * np.sin(a)]), np.column_stack([(r0 + r1) / 2 * np.cos(a), 0 * a - .022, (r0 + r1) / 2 * np.sin(a)]), np.column_stack([r1 * np.cos(a), 0 * a, r1 * np.sin(a)])])
-        K.mesh("rg", V_, [(j * n + k, j * n + k + 1, (j + 1) * n + k + 1, (j + 1) * n + k) for j in range(2) for k in range(n - 1)], m, E)
-        RG.append(m)
-        r += w_ + .006
-    K.prim("cylinder", "rg", K.pbr("g_rgb", (.16, .075, .02), .8, bump=.6, bscale=20), E, loc=(0, .05, 0), rot=(PI / 2, 0, 0), radius=.72, depth=.08, vertices=100, bevel=.02)
-    K.light("AREA", (-1.6, .2, 2.4), 60, (1, .84, .55), .8, (0, 1.7, 1))
-    K.light("AREA", (1.8, .4, .6), 34, (.6, 1, .78), .9, (0, 1.7, 1))
+    """She came back... to life! The grey slab again, close: the ring of the stone eye fills with gold, blinks, looks at us; the stone tail knocks once, dust jumps; a crack runs through the slab."""
+    P.kitchen(.45, win=None)
+    E = K.empty("slb", (.04, 1.0, .80))
+    E.rotation_euler = (.75, 0, 0)
+    slab(E)
+    P.table(0, .95, .63, .80, cloth=False)
+    m = K.pbr("c_eye", (.95, .70, .22), .06, coat=1., emit=(1, .62, .12), es=.0)
+    e = K.empty("eye", (-.365, .022, .042), E)
+    K.prim("uv_sphere", "eye", m, e, scale=(.021, .021, .012), segments=36, ring_count=24)
+    pu = K.prim("uv_sphere", "eye", K.pbr("5k", (.01, .01, .02), .04, coat=1.), e, loc=(0, 0, .009), scale=(.010, .011, .006), segments=24, ring_count=16)
+    q = np.random.default_rng(4).random((60, 4))
+    DU = W.Dots(60, (.62, .45, .24), .0, "dus")
+    K.light("AREA", (-.9, .2, 1.9), 34, (1, .74, .36), .4, (-.1, 1, .8))
+    lm = K.light("POINT", (-.33, .80, .96), 0, (1, .66, .20), .05)
 
     def anim(t, lt, u):
-        for i, m in enumerate(RG):
-            k = seg(u, .12 + .08 * i, .18 + .08 * i)
-            m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .10 * k + .9 * k * math.exp(-7 * max(0, u - .18 - .08 * i)) + (.8 * (.5 + .5 * math.sin(9 * lt)) if i == 8 and u > .82 else 0)
-        E.rotation_euler = (0, .15 * lt * .3, .22 * math.sin(.8 * lt))
-        cam((lerp(.55, -.15, u), lerp(.95, .10, ease(u)), lerp(.75, 1.05, u)), (0, 1.7, 1.0), 23, roll=lerp(-.15, .08, u))
+        k = ease(seg(u, .20, .42))
+        b = 1 - sum(math.sin(PI * seg(u, x, x + .07)) for x in (.46, .56, .80))
+        e.scale = (1, max(.05, k * b), 1)
+        e.hide_render = k <= 0
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .5 * k
+        lm.data.energy = 1.6 * k
+        pu.location = (lerp(.007, -.004, ease(seg(u, .60, .70))), lerp(.004, -.006, ease(seg(u, .60, .70))), .009)
+        h = seg(u, .70, .74)
+        E.rotation_euler = (.75 + .05 * math.sin(PI * h) * (h < 1), 0, .02 * math.sin(40 * t) * (0 < h < 1))
+        j = max(0, u - .72) * 4
+        DU.set(np.column_stack([-.45 + .9 * q[:, 0], .75 + .5 * q[:, 1], .80 + .5 * (q[:, 1] - .5) + .5 * j * q[:, 2] - .35 * j * j]), (.002 + .005 * q[:, 3]) * (j > 0))
+        cam((lerp(-.02, -.42, ease(u)), lerp(-.10, .28, ease(u)), lerp(1.62, 1.32, u)), (lerp(.0, -.20, ease(u)), 1.0, .82), 21, roll=lerp(.12, -.07, u))
         return {}
     return anim
 
@@ -423,8 +424,7 @@ def basin(k=1.):
 def s_drip(S, T):
     """The tap in the kitchen drips: plip... plip... then something in the basin splashes: a tail fin; gone."""
     f = basin()
-    import aqua as AQ
-    F, mv = AQ.fish(None, (.30, .24, .09), (.10, .085, .035), 1.7)
+    F, mv = CO.cola(None, .85)
     dr = [K.prim("uv_sphere", "drp", K.pbr("g_drp", (.50, .90, .74), .02, coat=1., alpha=.55, emit=(.06, .35, .24), es=.05), None, radius=.020, segments=24, ring_count=16) for _ in range(2)]
     q = np.random.default_rng(3).random((70, 4))
     SP = W.Dots(70, (.50, .85, .68), .2, "spl")
@@ -440,7 +440,7 @@ def s_drip(S, T):
             o.hide_render = not 0 < k < 1
         k = seg(u, .62, .92)
         F.location, F.rotation_euler = (.12, 1.62, .90 + .13 * math.sin(PI * k)), (0, 1.15, .5)
-        mv(t, 2.4)
+        mv(t, 1.6, 1, rate=3)
         j = max(0, u - .66) * 3
         b = 2 * PI * q[:, 0]
         SP.set(np.column_stack([.12 + .55 * j * np.cos(b) * q[:, 1], 1.62 + .45 * j * np.sin(b) * q[:, 1], 1.03 + 1.3 * j * q[:, 2] - 1.9 * j * j]), .013 * q[:, 3] * (0 < j < .8))
@@ -452,13 +452,8 @@ def s_drip(S, T):
 def s_lawyer(S, T):
     """Ziad... there is a fish in the sink. And she is asking for a lawyer! She leans on the rim with her fins, round brass glasses, a wet brief case beside her; Burghi, claws on the rim, looks from her to us."""
     f = basin()
-    import aqua as AQ
-    F, mv = AQ.fish(None, (.30, .24, .09), (.10, .085, .035), 2.5)
-    for q in (-1, 1):
-        K.prim("torus", "gls", O.GOLD(), F, loc=(-.112, q * .062, .026), rot=(PI / 2, 0, q * -.35), major_radius=.032, minor_radius=.0035, major_segments=40)
-    K.tube("gls", [(-.140, -.052, .030), (-.166, 0, .038), (-.140, .052, .030)], .003, O.GOLD(), F)
-    m_ = K.prim("uv_sphere", "mth", G.INK(), F, loc=(-.153, 0, -.028), scale=(.010, .020, .012), segments=24, ring_count=16)
-    c = K.empty("cas", (.50, 1.24, 1.10))
+    F, mv = CO.cola(None, 1.45, glasses=True)
+    c = K.empty("cas", (.62, 1.24, 1.10))
     c.rotation_euler = (0, 0, .15)
     K.prim("cube", "cs", P.LEAT(), c, loc=(0, 0, .085), scale=(.135, .035, .085), size=2, bevel=.014)
     K.prim("cube", "cs", O.BRASS(), c, loc=(0, -.037, .095), scale=(.022, .005, .016), size=2, bevel=.003)
@@ -470,10 +465,9 @@ def s_lawyer(S, T):
         f(t, [t - lt + i * .55 for i in range(int(lt / .55) + 1)], (.10, 1.72))
         k = ease(seg(u, .42, .58))
         a = T.amp(t, "B")
-        F.location = (.16, 1.66, 1.16 + .02 * math.sin(3 * t))
-        F.rotation_euler = (0, .42 + .06 * math.sin(4 * t), PI / 2 + lerp(.35, -.10, k))
-        mv(t, .7)
-        m_.scale = (1, 1, 1 + 2.4 * abs(math.sin(8 * lt)) * (u > .5))
+        F.location = (.20, 1.78, 1.20 + .02 * math.sin(3 * t))
+        F.rotation_euler = (0, .50 + .06 * math.sin(4 * t), PI / 2 + lerp(.35, -.10, k))
+        mv(t, .25, .5, .8 * abs(math.sin(8 * lt)) * (u > .5), (.6, .1), lt - 1.1, brow=.35)
         bu(T, t, lt, b, -.62, 1.05, lerp(.75, .20, seg(u, .30, .42)), z=.36 + .02 * math.sin(3 * lt), look=(lerp(.9, .2, seg(u, .3, .42)), -.1), wide=1, brow=-.9, tilt=-.08, arms=(1.2, 1.7), blink=lt - .7)
         cam((lerp(.95, -.10, u), lerp(-.30, .0, u), lerp(1.75, 1.48, u)), (lerp(-.10, -.12, u), 1.4, 1.28), 20, roll=lerp(.06, -.05, u))
         return {}
