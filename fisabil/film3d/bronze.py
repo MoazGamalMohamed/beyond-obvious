@@ -320,11 +320,11 @@ def AEGW():
     return K.pbr("z_wat", (.010, .115, .24), .06, coat=1., bump=.12, bscale=2.2, col2=(.02, .20, .30), cscale=.35)
 
 
-def island(k=1., look="aeg30", y=9., seed=4, houses=True):
+def island(k=1., look="aeg30", y=9., seed=4, houses=True, y0=-4):
     """Blue water, honey rocks, a stair of cream houses with terracotta doors and roofs. Returns the sea."""
     air(look, k, (0, 3, 1.))
     q = random.Random(seed)
-    s = P.Sea(z=-.10, y=(-4, 160), n=170, m=120, col=AEGW())
+    s = P.Sea(z=-.10, y=(y0, 160), n=170, m=120, col=AEGW())
     a, b = np.meshgrid(np.linspace(-17, 17, 130), np.linspace(0, 1, 50))
     h = (1.1 + 2.2 * np.exp(-((a - 3.5) / 5.) ** 2) + 1.2 * np.exp(-((a + 7) / 4.) ** 2)) * (.75 + .5 * CO.noise(.7 * a, 2.2 * b, seed))
     K.mesh("isl", np.stack([a, y + 5 * b + .8 * CO.noise(.8 * a, 3 * b + 4, seed), -.8 + (h + .8) * np.sin(PI / 2 * b) ** .6], -1).reshape(-1, 3), OK.grid(130, 50), K.pbr("z_rck", (.50, .30, .12), .9, bump=1.3, bscale=4, col2=(.26, .24, .11), cscale=1.1), None)
@@ -571,8 +571,10 @@ class Sun:
         n, k = 720, 5
         self.a, self.b = np.meshgrid(np.linspace(0, 2 * PI, n), np.linspace(0, 1, k))
         self.R = []
-        for i, (es, al) in enumerate(((2.2, .85), (1.2, .30), (1.0, .22), (.9, .16), (.8, .11), (.7, .08), (.7, .05))):
-            m = K.pbr("z_co%d" % i, (.9, .85, .7), 1., emit=(1, .88, .64), es=es, alpha=al)
+        self.ln = 18
+        for i in range(self.ln):
+            x = i / (self.ln - 1)
+            m = K.pbr("z_co%d" % i, (.9, .74, .46), 1., emit=(1, .86, .60), es=2.0 * (1 - x) ** 2 + .75, alpha=.45 * (1 - x) ** 2.2 + .045)
             self.R.append(K.mesh("cor", np.zeros((n * k, 3)), OK.grid(n, k), m, E))
 
     def set(self, d, t=0.):
@@ -584,8 +586,9 @@ class Sun:
             o.hide_render = k <= 0
             if k <= 0:
                 continue
-            q = .55 * np.abs(np.cos(a + .35)) ** 3 + .30 * np.abs(np.cos(1.5 * a + .9)) ** 6 + .16 * np.abs(np.sin(7 * a + .4 * i + .06 * t)) + .12 * np.abs(np.sin(17 * a - .9 * i - .05 * t)) + .07 * np.abs(np.sin(41 * a + 1.7 * i))
-            R_ = r * (.99 + (.05, .16, .30, .50, .75, 1.05, 1.4)[i] * (.45 + 1.1 * q) * self.b * k)
+            x = i / (self.ln - 1)
+            q = .60 * np.abs(np.cos(a + .35)) ** 3 + .32 * np.abs(np.cos(1.5 * a + .9)) ** 6 + .10 * np.sin(5 * a + .35 * i + .06 * t) + .06 * np.sin(13 * a - .5 * i - .05 * t) + .10 * np.abs(np.sin(31 * a + .15 * i)) ** 4
+            R_ = r * (.99 + (.04 + 1.25 * x ** 1.5) * (.45 + 1.1 * q) * self.b * k)
             A.put(o, np.stack([R_ * np.sin(a), .05 + .02 * i + 0 * a, R_ * np.cos(a)], -1).reshape(-1, 3))
 
 

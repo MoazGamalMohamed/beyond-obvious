@@ -86,7 +86,7 @@ def s_rings(S, T):
     sp.rotation_euler.z = -.5
 
     def anim(t, lt, u):
-        p.set(t, .10, .25)
+        p.set(t, .10, 0)
         r.set(t)
         p.E.rotation_euler = (.012 * beat(t), .02 * beat(t), 0)
         sp.location.z = .66 + .012 * beat(t)
@@ -106,7 +106,7 @@ def s_ear(S, T):
 
     def anim(t, lt, u):
         q = beat(t)
-        p.set(t, .10, .3)
+        p.set(t, .10, .12)
         r.set(t)
         p.E.rotation_euler = (0, .05 * q, 0)
         bu(T, t, lt, b, -.42 - .04 * q, 1.45, .35, z=.05 * q, look=(.9, -.3), brow=lerp(-.3, .7, u), wide=.4 + .6 * q, tilt=.30 - .16 * q, arms=(1.3, 1.9 + .3 * q), blink=lt - 1.3)
@@ -125,7 +125,7 @@ def s_spoon(S, T):
     sp.scale = (1.9,) * 3
 
     def anim(t, lt, u):
-        p.set(t, .10, .3)
+        p.set(t, .10, .12)
         k = seg(u, .30, .52)
         x, y, h = lerp(.52, -.36, k), lerp(1.45, 1.42, k), lerp(1.12, 1.26, k) + .35 * math.sin(PI * k)
         sp.location, sp.rotation_euler = (x, y, h), (.3, 2 * PI * k, .4)
@@ -150,7 +150,7 @@ def s_potato(S, T):
     q = np.random.default_rng(2).random((60, 4))
 
     def anim(t, lt, u):
-        p.set(t, .10, .5)
+        p.set(t, .10, 0)
         r.set(t)
         k = ease(seg(u, .08, .55))
         zz = lerp(.72, 1.13, k)
@@ -182,7 +182,7 @@ def s_age(S, T):
         a = x.E.rotation_euler.z
         X, Y_ = .72 * (q[:, 1] - .5), np.full(420, -.20)
         px, py = X * math.cos(a) - Y_ * math.sin(a), X * math.sin(a) + Y_ * math.cos(a)
-        D.set(np.column_stack([px * (1 + .7 * k), 1.6 + py - .30 * k, np.maximum(.57, .58 + 1.05 * q[:, 2] - 1.3 * k ** 2)]), .030 * (.35 + q[:, 3]))
+        D.set(np.column_stack([px * (1 + .7 * k), 1.6 + py - .30 * k, np.maximum(.57, .58 + 1.05 * q[:, 2] - 1.3 * k ** 2)]), .013 * (.35 + q[:, 3]))
         cam((lerp(-.55, .35, ease(u)), lerp(-.55, -.80, u), lerp(1.35, 1.55, u)), (.0, 1.6, 1.10), 24, roll=lerp(.05, -.04, u))
         return {}
     return anim
