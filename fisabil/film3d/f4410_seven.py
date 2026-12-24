@@ -298,7 +298,7 @@ def s_sleepless(S, T):
         CU.append(E)
     H_ = bpy.data.objects["b_head"]
     for q in (-1, 1):
-        E = K.empty("tbg", (q * .108, -.285, -.085), H_)
+        E = K.empty("tbg", (q * .108, -.300, .055), H_)
         hb(K.pbr("t_tbg", (.56, .40, .20), .95), E, (0, 0, 0), (.040, .010, .048), bevel=.008)
         K.tube("tbs", [(0, 0, .045), (0, -.01, .10)], .004, CREAM(), E)
     r = random.Random(3)

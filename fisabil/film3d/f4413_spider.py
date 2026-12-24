@@ -100,6 +100,35 @@ class Spider:
             sk.location = f + Vector((0, 0, .01))
 
 
+class Kid:
+    """Anak Krakatau as a baby: a small round cone, .75 high, two big eyes, a mouth, a tuft of smoke on top like hair.
+    put(t, loc, s, yaw, tilt, look, wide, blink, brow, jaw, puff)"""
+
+    def __init__(self, par=None, sleeps=False):
+        E = self.E = K.empty("kid", (0, 0, 0), par)
+        n, m = 90, 40
+        a, f = np.meshgrid(np.linspace(0, 2 * PI, n), np.linspace(0, 1, m))
+        R_ = np.interp(f, [0, .25, .55, .85, .95, 1.], [.86, .60, .40, .235, .20, .10])
+        R_ = R_ * (1 + .05 * np.sin(5 * a + 3 * f) + .025 * np.sin(13 * a))
+        z = np.interp(f, [0, .95, 1.], [-.12, .78, .70])
+        K.mesh("kid", np.stack([R_ * np.cos(a), R_ * np.sin(a), z], -1).reshape(-1, 3), OK.grid(n, m), K.pbr("t_kid", (.115, .066, .040), .92, bump=1., bscale=9, col2=(.20, .115, .060), cscale=2), E)
+        ball(glow("t_vnt", (1, .28, .045), 2.2), E, (0, 0, .70), (.14, .14, .03))
+        self.y = Eyes(E, (0, -.40, .40), 1.35, gap=.125, brow=LAVA(0))
+        self.MO = ball(K.pbr("t_mth", (.11, .018, .010), .5), E, (0, -.545, .175), (.05, .03, .02))
+        sm = K.pbr("t_ksm", (.52, .40, .22), 1., bump=.6, bscale=3, sss=.2)
+        self.S = [(ball(sm, E, (0, 0, -9), 1), i / 14, 2.4 * i) for i in range(14)]
+
+    def put(self, t, loc=(0, 3, 0), s=1., yaw=0., tilt=0., look=(0, 0), wide=1.15, blink=9., brow=.5, jaw=.1, puff=.5):
+        self.E.location, self.E.rotation_euler, self.E.scale = loc, (0, tilt, yaw), (s,) * 3
+        self.y.put(look=look, wide=wide, blink=blink, brow=brow)
+        self.MO.scale = (.045 + .05 * jaw, .016, .012 + .10 * jaw)
+        for o, p, a in self.S:
+            f = (p + .30 * t) % 1
+            q = (.05 + .15 * f) * puff * min(1, 6 * (1 - f)) + .001
+            o.location = (.10 * f * math.cos(a) + .12 * f * f, .10 * f * math.sin(a), .74 + .62 * f)
+            o.scale = (q, q, .85 * q)
+
+
 def s_umbrella(S, T):
     """The round Earth on a deck chair, a thin veil of dust over her like a sunshade; the sun sends balls of light: most of them bounce softly back from the shade; the thermometer beside her drops a little; Ziad holds the shade's handle."""
     P.air("spc44", 1.3)
@@ -162,7 +191,7 @@ def s_joke(S, T):
     DO = K.empty("dor", (1.51, 3.12, 1.05))
     hb(fr, DO, (-.56, -.03, 0), (.56, .05, 1.02), bevel=.03)
     hb(O.BRASS(), DO, (-1.02, -.11, .20), (.025, .025, .20), bevel=.01)
-    IS = Isle((.95, 3.60, .64), .27, True, True)
+    IS = Kid()
     LO = K.empty("lol", (0, 0, 0))
     hb(S0.TOM(), LO, (0, 0, .09), (.045, .018, .075), bevel=.02)
     hb(O.WOOD(2), LO, (0, 0, -.03), (.010, .005, .05), bevel=.003)
@@ -181,8 +210,8 @@ def s_joke(S, T):
         DO.rotation_euler = (0, 0, 1.75 * op)
         LI.data.energy = 26 * op
         lk = seg(u, .50, .54)
-        IS.put(t, .15, look=(-.5 * lk, -.1), wide=.95, blink=(u - .62) * lt / max(u, 1e-6), brow=.7, v=.05)
-        LO.location = (.72, 3.24, .80 + .03 * math.sin(6 * t))
+        IS.put(t, (.97, 3.52, .67), .56, -.15, 0, look=(-.5 * lk, .1), wide=1.1, blink=(u - .62) * lt / max(u, 1e-6), brow=.7, jaw=.1, puff=.3)
+        LO.location = (.86, 3.13, .74 + .03 * math.sin(6 * t))
         LO.rotation_euler = (.2, .5, 0)
         PF.put(t, (.95, 3.1, .35) if op > .4 else (0, 0, -9), (-.2, -.5, .1), .10)
         la = (1 - seg(u, .30, .36))
@@ -201,7 +230,7 @@ def s_land(S, T):
     BO = rowboat((0, 0, 0), .3, .95, (.05, .17, .14))
     FK = [Z.folk(k, (0, 0, 0), 0, .82) for k in ("expert1", "curator", "clerk1")]
     for f in FK:
-        V.lathe("pth", [(0, .43), (.16, .40), (.25, .28), (.28, .17), (.40, .12), (.40, .10), (.27, .13)], CANV(), f.H, n=50)
+        V.lathe("pth", [(0, .40), (.13, .39), (.23, .33), (.285, .22), (.29, .13), (.345, .10), (.345, .08), (.28, .10)], CANV(), f.H, n=50)
     NT = K.empty("net", (0, 0, 0))
     cyl(O.WOOD(1), NT, (0, 0, 0), .016, 1.1)
     ring(O.BRASS(), NT, (0, 0, .70), .16, .012, (PI / 2, 0, 0))
@@ -261,7 +290,7 @@ def s_ash(S, T):
             K.tube("ded", [(x + .06, y, h(x, y) + .7 + .2 * q), (x + .3 * q, y, h(x, y) + 1.15 + .1 * q)], .025, INK(), None, [1, .3])
     FL = [(ball(K.pbr("t_flk", (.40, .37, .28), .98), None, (0, 0, 0), (r.uniform(.012, .028), r.uniform(.012, .028), .006)), r.uniform(-3.5, 3.5), r.uniform(1., 7), r.random(), r.uniform(0, 6)) for _ in range(170)]
     b = T0.burghi()
-    CP = [ball(_ash(), None, (0, 0, -9), (.20, .20, .07)) for _ in range(1)]
+    ball(_ash(), bpy.data.objects["b_head"], (0, .03, .50), (.21, .21, .08))
     MD = ball(_ash(), None, (0, 2.75, .0), (.62, .52, .26))
     RK = ball(_ash(1), None, (0, 0, 0), (.24, .18, .16))
     ST = [(ball(_ash(), None, (0, 0, -9), r.uniform(.018, .035)), r.random(), r.uniform(-.03, .03)) for _ in range(40)]
@@ -290,7 +319,6 @@ def s_ash(S, T):
         g = seg(u, .60, .98)
         PL.location = (.02, 2.18, .02)
         PL.scale = (g + .001,) * 3
-        CP[0].location = (.0, 2.78, 1.76 + .01 * math.sin(3 * t))
         dolly(u, (-.55, -.95, 1.35), (.35, -.75, 1.45), (.02, 3.0, .95), (.02, 3.0, .98), 26, (-.05, .05))
         return {}
     return anim
@@ -306,14 +334,14 @@ def s_search(S, T):
         s_ = r.uniform(.10, .42)
         ball(_ash(1), None, (x, y, h(x, y)), (s_, s_ * .8, s_ * .7))
     RK = K.empty("rkk", (1.75, 3.55, 0))
-    ball(_ash(1), RK, (-.30, 0, .26), (.36, .36, .44), (0, .15, 0))
-    ball(_ash(1), RK, (.36, .05, .30), (.38, .36, .50), (0, -.12, 0))
+    for x, y, zz, a_, b_, c_ in ((-.36, .05, .42, .27, .30, .62), (-.62, .0, .14, .30, .30, .26), (.30, .10, .22, .24, .30, .38), (.66, .05, .10, .34, .30, .22), (.05, .32, .60, .40, .20, .42)):
+        K.prim("ico_sphere", "rkk", _ash(1), RK, loc=(x, y, zz), rot=(.3 * x, .2 * zz, 2 * x), radius=1, subdivisions=2, scale=(a_, b_, c_))
     ball(INK(), RK, (.02, -.02, .22), (.07, .25, .30))
     GL_ = ball(glow("t_spt", (1, .66, .24), 1.6), RK, (.02, -.26, .24), .022)
     FK = [Z.folk(k, (0, 0, 0), 0, .80) for k in ("expert1", "curator", "clerk1")]
     MG = []
     for f in FK:
-        V.lathe("pth", [(0, .43), (.16, .40), (.25, .28), (.28, .17), (.40, .12), (.40, .10), (.27, .13)], CANV(), f.H, n=50)
+        V.lathe("pth", [(0, .40), (.13, .39), (.23, .33), (.285, .22), (.29, .13), (.345, .10), (.345, .08), (.28, .10)], CANV(), f.H, n=50)
         E = K.empty("mag", (0, 0, 0))
         ring(O.BRASS(), E, (0, 0, 0), .12, .014, (PI / 2, 0, 0))
         g = cyl(K.pbr("t_gls", (.80, .82, .62), .02, coat=1., alpha=.10), E, (0, 0, 0), .115, .008, (PI / 2, 0, 0))
@@ -346,7 +374,7 @@ def s_search(S, T):
             f.R.location = (x, y, h(x, y) + .12 + bp * .5)
             f.R.rotation_euler = (.85, 0, PI / 2)
             f.pose(t + i, look=(0, .3), wide=1.1 + .35 * (d > 0), brow=.6 + .4 * (d > 0), yaw=.2 * w, nod=-.75, tilt=.10 * w + bp, lean=0, talk=.2, blink=(t + .8 * i) % 3 - 1, a=(.24, -.62, .82 + .06 * w), b=(-.24, -.50, .55 - .06 * w), bob=0)
-            tg = Vector((x + .62, y - .16, .72))
+            tg = Vector((x + .98, y - .50, .50))
             MG[i].location = tg.lerp(Vector((1.18 + .03 * i, 3.05 - .02 * i, .42 + .28 * i)), ease(min(1, max(0, 2.2 * d - .3 * i))))
             MG[i].rotation_euler = (0, .1 * w, .5)
         z.location = (lerp(-2.4, 1.05, k) - .1, 4.35, h(1, 4.35))
@@ -405,9 +433,9 @@ def s_guess(S, T):
     ball(MUST(), CR, (0, -.22, .88), .028)
     b = T0.burghi(cap=False)
     H_ = bpy.data.objects["b_head"]
-    hb(S0.TOM(), H_, (0, -.262, .035), (.245, .012, .035), bevel=.010)
+    hb(S0.TOM(), H_, (0, -.262, .22), (.245, .012, .035), bevel=.010)
     for q in (-1, 1):
-        ring(S0.TOM(), H_, (q * .108, -.300, .03), .088, .024, (PI / 2, 0, 0))
+        ring(S0.TOM(), H_, (q * .108, -.300, .22), .088, .024, (PI / 2, 0, 0))
     a_, e_ = np.meshgrid(np.linspace(-1, 1, 20), np.linspace(0, 1, 20))
     CA = K.mesh("cap", np.zeros((400, 3)), OK.grid(20, 20), S0.TOM(), None)
     CA.modifiers.new("s", "SOLIDIFY").thickness = .010
@@ -462,7 +490,7 @@ def s_crack(S, T):
     CX = [K.tube("hmx", [(0, 0, 0)] * 9, .005, sm, None) for _ in range(12)]
     TH = K.empty("tmb", (1.02, 2.75, .02))
     V.lathe("tmb", [(.17, 0), (.15, .22), (.10, .29), (0, .30)], O.BRASS(), TH, n=40)
-    ball(glow("t_fir", (1, .34, .06), 2.), TH, (0, -.15, .08), (.055, .03, .055))
+    ball(glow("t_fir", (.9, .22, .03), 1.), TH, (0, -.15, .08), (.055, .03, .055))
     LF = K.light("POINT", (1.0, 2.35, .25), 9, (1, .55, .22), .08)
     LF.visible_glossy = False
     CA = K.empty("cal", (-1.10, 2.95, 1.0))
@@ -533,7 +561,7 @@ def s_notme(S, T):
             X = .27 * c * math.cos(a)
             A.put(o, np.stack([X, -.04 - .002 * i - .27 * c * math.sin(a) - .03 * np.sin(PI * c) * math.sin(a), .17 * d], -1).reshape(-1, 3))
         p = seg(u, .20, .32)
-        hx, hz = -.32, 1.95
+        hx, hz = -.32, 1.62
         sp.put(t, (hx + .02, 2.72, lerp(hz - .30, hz, ease(p)) - .02), .1, look=(.3 * math.sin(1.5 * t), -.4), wide=1.1, blink=lt - 1.5, brow=.6, step=0, wave=seg(u, .74, .80), s=.52)
         du.put(t, (1.55, 3.1, h(1.55, 3.1)), -.45, look=(-.7, .5), wide=.55, brow=.4, blink=(t % 2.4) - .4, jaw=.10, step=0, arm=.95 * seg(u, .40, .50), s=1.15)
         dolly(u, (.55, -1.15, 1.55), (-.35, -.95, 1.60), (.12, 3.0, 1.22), (.12, 3.0, 1.28), 26, (.05, -.05))

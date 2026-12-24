@@ -429,7 +429,7 @@ def s_mad(S, T):
     ball(S0.TOM(), BT, (0, 0, -.05), .028)
     H_ = bpy.data.objects["b_head"]
     for q in (-1, 1):
-        E = K.empty("sgl", (q * .108, -.300, .03), H_)
+        E = K.empty("sgl", (q * .108, -.300, .22), H_)
         cyl(K.pbr("t_sgl", (.030, .045, .035), .05, coat=1.), E, (0, 0, 0), .090, .02, (PI / 2, 0, 0))
         ring(MUST(), E, (0, -.005, 0), .094, .014, (PI / 2, 0, 0))
         for i in range(12):
