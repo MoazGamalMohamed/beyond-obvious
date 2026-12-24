@@ -47,7 +47,7 @@ def shots(T):
             dict(t0=w(8) - .3, f=live(s_poof))]
 
 
-def engine(par=None, loc=(0, 0, 0), s=1., cap=True):
+def engine(par=None, loc=(0, 0, 0), s=1., cap=True, c=0):
     """A small rocket engine as a sleeper: bell below, round head with eyes and a night cap. Returns (E, eyes, lids, flame, cap)."""
     import sea5 as Z5
     E = K.empty("eng", loc, par)
@@ -60,9 +60,9 @@ def engine(par=None, loc=(0, 0, 0), s=1., cap=True):
     LDS = [ball(mat("s_enl", (.46, .26, .08), .4, coat=.4), E, (q * .058, -.118, .365), (.050, .046, .050)) for q in (-1, 1)]
     CP = K.empty("ncp", (0, 0, .43), E)
     if cap:
-        K.tube("ncp", [(0, .01, -.01), (.01, .01, .10), (.09, .0, .17), (.19, -.02, .10)], .115, (S0.TOM(), U.SAFF(), mat("s_ncg", (.10, .30, .12), .85), mat("s_nct", (.05, .27, .24), .85))[int(abs(loc[0] * 10)) % 4], CP, [1.05, .75, .40, .12])
-        ball(S0.CREAM(), CP, (.20, -.02, .08), .034)
-        ring(S0.CREAM(), CP, (0, .01, -.01), .118, .022)
+        K.tube("ncp", [(0, .01, -.01), (.01, .01, .10), (.09, .0, .17), (.19, -.02, .10)], .115, (U.SAFF(), mat("s_ncg", (.10, .30, .12), .85), mat("s_ncb", (.36, .20, .07), .85), mat("s_nct", (.05, .27, .24), .85))[c % 4], CP, [1.05, .75, .40, .12])
+        ball(GOLD(), CP, (.20, -.02, .08), .026)
+        ring(S0.LEATHER(), CP, (0, .01, -.01), .118, .020)
     FL_ = K.tube("enf", [(0, 0, -.02 - .10 * i) for i in range(6)], .10, glow("s_enf", (1, .50, .08), 1.6), E, [.9, 1.1, .9, .6, .3, .05])
     return E, ey, LDS, FL_, CP
 
@@ -71,6 +71,7 @@ def s_lamps(S, T):
     """The postman hung with twelve small lamps like a winter tree... like a merry-go-round; Ziad at a board of switches turns one after the other: click, a lamp dies; the last three stay."""
     st = S0.night(1400, 131, look="drk40")
     keylight(.65, (0, 3.2, 1.2))
+    keylight(.9, (-1.2, 2.7, 1.4))
     v = Postman(True)
     LM = []
     for i in range(12):
@@ -213,7 +214,7 @@ def s_nose(S, T):
     for i in range(12):                                            # firs with snow
         x, y, s = (-1) ** i * g.uniform(1.1, 3.6), g.uniform(4.0, 6.8), g.uniform(.8, 1.5)
         for j in range(3):
-            V.lathe("fir", [(0, .75), (.12, .50), (.42 - .09 * j, 0), (.36 - .09 * j, .02), (0, .05)], mat("s_fir", (.040, .13, .060), .9), None, n=12).location = (x, y, s * (.25 + .38 * j))
+            V.lathe("fir", [(0, .75), (.12, .50), (.42 - .09 * j, 0), (.36 - .09 * j, .02), (0, .05)], mat("s_fir", (.48, .30, .045), .9), None, n=12).location = (x, y, s * (.25 + .38 * j))
             bpy.context.view_layer.objects.active = None
         cyl(S0.WALN(0), None, (x, y, .15), .06, .4)
     b = S0.burghi()
@@ -264,7 +265,7 @@ def s_cellar(S, T):
         hb(S0.WALN(0), None, (x, y, .20), (.31, .60, .05), bevel=.01)
         ball(S0.CREAM(), None, (x, y + .38, .32), (.24, .17, .09))
         ball(mat("s_bl4%d" % i, PC[i], .95, bump=.8, bscale=22), None, (x, y - .16, .28), (.31, .46, .17))
-        e = engine(None, (x + .001, y + .26, .30), .95)
+        e = engine(None, (x + .001, y + .26, .30), .95, c=i)
         e[0].rotation_euler.x = -.85
         e[3].hide_render = True
         EN.append((e, x, y))
@@ -316,7 +317,7 @@ def s_mourn(S, T):
     CP = S0.cap(None, (0, 0, 0), .9)
     CPE = CP[0] if isinstance(CP, (tuple, list)) else CP
     HK = K.mesh("hkf", [(0, 0, 0)] * 169, OK.grid(13, 13), S0.CREAM(), None)
-    e = engine(None, (.95, 3.0, .55), 1.7)
+    e = engine(None, (.95, 3.0, .55), 1.7, c=3)
     hb(S0.WALN(1), None, (.95, 3.0, .30), (.42, .30, .24), bevel=.03)
     e[3].hide_render = True
     import sea5 as Z5
@@ -334,7 +335,7 @@ def s_mourn(S, T):
         k = math.sin(PI * bl) ** .4 if 0 < bl < 1 else 0
         tr = .03 * math.sin(34 * t) * k
         bu(T, t, lt, b, -.45 + tr, 2.35, .15, z=.14, look=(.2, -.4), wide=.35, brow=1., tilt=.10, nod=.12 + .08 * k, arms=(1.1, 1.35 + .75 * k), blink=lt - 1.0)
-        CPE.location, CPE.rotation_euler = (-.66, 1.98, .70), (1.1, .15, 0)
+        CPE.location, CPE.rotation_euler = (-.66, 1.98, .70), (.55, .15, 0)
         c = Vector((-.24 - .20 * k, 1.98, .98 + .34 * k))
         A.put(HK, [tuple(c + Vector(((i - 6) * .045 * (1 - .4 * (1 - j / 12) * k), -.05 * k * math.sin(j * .5) * (1 + math.sin(30 * t + i)) - .03 * math.cos(.9 * i), -(j * .042) * (1 - .25 * k) + .04 * k * math.sin(28 * t + .7 * i)))) for j in range(13) for i in range(13)])
         op = math.sin(PI * seg(u, .72, .94)) ** .5 if .72 < u < .94 else 0
@@ -362,7 +363,7 @@ def s_wake(S, T):
         hb(S0.WALN(1), R0, (0, -.32, .24), (.33, .03, .16), bevel=.03)
         hb(S0.WALN(0), R0, (0, 0, .24), (.31, .30, .04), bevel=.01)
         ball(mat("s_bl4%d" % i, PC[i], .95, bump=.8, bscale=22), R0, (0, -.12, .34), (.30, .22, .12))
-        e = engine(R0, (0.001, .02, .36), 1.25)
+        e = engine(R0, (0.001, .02, .36), 1.25, c=i)
         CP2 = e[4]
         EN.append((R0, e, x))
     AC = K.empty("alc", (0, 2.35, .0))
@@ -464,10 +465,10 @@ def s_poof(S, T):
     S0.sunlight((-.5, .66, -.42), 2.4)
     keylight(1.2, (0, 3.1, 1.2))
     v = Postman(True)
-    SM_ = S0.Smoke(46, (.80, .62, .36), 9, "s_pof")
-    q = np.random.default_rng(8).normal(size=(46, 3))
+    SM_ = S0.Smoke(120, (.80, .62, .36), 9, "s_pof")
+    q = np.random.default_rng(8).normal(size=(120, 3))
     q /= np.linalg.norm(q, axis=1)[:, None]
-    q2 = np.random.default_rng(9).random((46, 3))
+    q2 = np.random.default_rng(9).random((120, 3))
     fl = K.light("POINT", (0, 2.2, 1.2), 1, (1, .80, .46), .4)
     RG = ring(mat("s_rgs", (.80, .62, .36), 1., bump=.6, bscale=6), None, (0, 0, 0), 1., .24)
     BT = [ball((GOLD(), O.BRASS(), IRON())[i % 3], None, (0, 0, -9), .022) for i in range(14)]
@@ -480,7 +481,7 @@ def s_poof(S, T):
         cl = ease(seg(u, .56, .80))
         fl.data.energy = 900 * math.exp(-((u - e0 - .02) / .022) ** 2)
         c = np.array((0, 3.0, 1.15))
-        SM_.set(c + q * (.10 + .72 * k + .95 * cl)[..., None] * (.5 + .7 * q2[:, :1]) if False else c + q * (.10 + .72 * k + .95 * cl) * (.5 + .7 * q2[:, :1]), (.10 + .34 * q2[:, 1]) * k * (1 - cl))
+        SM_.set(c + q * (.10 + .72 * k + .95 * cl)[..., None] * (.5 + .7 * q2[:, :1]) if False else c + q * (.10 + .72 * k + .95 * cl) * (.5 + .7 * q2[:, :1]), (.07 + .19 * q2[:, 1]) * k * (1 - cl))
         v.E.location, v.E.rotation_euler = (0, 3.1, .08 + .04 * math.sin(2 * t) + .15 * math.sin(PI * seg(u, e0, .5))), (0, .06 * math.sin(3 * t), .12 + 2 * PI * ease(seg(u, e0, .52)))
         inv = u > e0 + .05
         v.D.scale.z = -1.0 if inv else 1.

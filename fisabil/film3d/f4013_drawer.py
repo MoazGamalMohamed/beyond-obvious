@@ -418,7 +418,7 @@ def s_found(S, T):
             f = (q[i, 0] + .33 * t) % 1
             a = 6.28 * q[i, 1] + 4.5 * f
             r_ = .75 + 1.1 * f
-            o.location = (r_ * math.cos(a), 3.0 + .8 * r_ * math.sin(a), .1 + 2.7 * f) if u > .02 * i * .3 else (0, 0, -9)
+            o.location = (r_ * math.cos(a), 3.95 + .8 * r_ * math.sin(a), .1 + 2.7 * f) if u > .02 * i * .3 else (0, 0, -9)
             o.rotation_euler = (4 * t * q[i, 2] + i, 3 * t, a)
         dolly(u, (-.75, -.85, .75), (.35, -.95, 1.30), (0.05, 2.8, 1.05), (.10, 2.8, 1.38), 23, (-.08, .06))
         return {}
