@@ -209,6 +209,7 @@ SC=[(0,'Carefree',0,0),(1,'Hidden_Agenda',0,2),(2,'Sneaky_Snitch',0,1),(3,'Spy_G
 D2={78:4,85:3,111:3}   # lines where the tune changes in the middle, at this word
 D3={78:('Quirky_Dog',48,0),85:('Heroic_Age',16,1),111:('Scheming_Weasel_faster',16,-1)}
 SS=[i for i,*_ in SC]
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1; last=i in (11,21,31,44,57,69,90,100,115,124,131)
     if i in D2: c=C(i,D2[i]); cue(m,a,c,ss=ss,g=g,fo=.04); m,ss,g=D3[i]; a=c

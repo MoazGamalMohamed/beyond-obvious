@@ -276,6 +276,7 @@ SC=[(0,'Hyperfun',0,-1),(1,'Desert_City',0,1),(2,'Sneaky_Snitch',0,1),(3,'Spy_Gl
  (113,'Hidden_Agenda',48,2),(114,'Hyperfun',40,-1),(115,'Investigations',24,2),(116,'Run_Amok',24,-1),(117,'Spy_Glass',48,2),(118,'Scheming_Weasel_faster',48,-1),(119,'Midnight_Tale',16,2),(120,'Enchanted_Valley',0,2),(121,'Dream_Catcher',0,2),
  (122,'Carefree',48,0),(123,'The_Builder',40,1),(124,'Floating_Cities',0,2),(125,'Wholesome',48,1),(126,'Heroic_Age',40,1),(127,'Mischief_Maker',48,1),(128,'Dreamy_Flashback',0,1),(129,'Fluffing_a_Duck',40,0),(130,'Wallpaper',24,1),
  (131,'Frost_Waltz',0,1),(132,'Monkeys_Spinning_Monkeys',24,0),(133,'Comic_Hero',48,-1),(134,'Heroic_Age',8,1),(135,'Pixel_Peeker_Polka_-_faster',40,-1)]
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)

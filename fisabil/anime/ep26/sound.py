@@ -260,6 +260,7 @@ SC=[(0,'Quirky_Dog',0,0),(2,'Hidden_Agenda',0,2),(3,'Merry_Go',0,0),(4,'Sneaky_S
  (106,'Investigations',40,2),(107,'The_Builder',24,1),(108,'Hidden_Agenda',40,2),(109,'Sneaky_Snitch',24,1),(110,'Carefree',48,0),(111,'Pixel_Peeker_Polka_-_faster',32,-1),(112,'Hyperfun',48,-1),(113,'Spy_Glass',24,2),(114,'Mischief_Maker',48,1),(115,'Run_Amok',24,-1),(116,'Merry_Go',24,0),(117,'Fanfare_for_Space',48,1),
  (118,'Heroic_Age',24,1),(119,'Gaslamp_Funworks',24,1),(120,'Dream_Catcher',16,2),(121,'Fluffing_a_Duck',24,0),(122,'Wallpaper',32,1),
  (123,'Secret_of_Tiki_Island',16,1),(124,'Monkeys_Spinning_Monkeys',24,0),(125,'Magic_Escape_Room',24,1),(126,'Heroic_Age',40,1),(127,'Quirky_Dog',40,0)]
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)

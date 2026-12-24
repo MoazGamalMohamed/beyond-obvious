@@ -78,6 +78,13 @@ def cue(n,a,b,hit=None,ss=0,g=0,fi=.03,fo=.25,exact=False):
     r=subprocess.run(['ffmpeg','-v','error','-ss',f'{ss:.3f}','-t',f'{d+fo:.3f}','-i',MD+n+'.mp3','-af',f"volume={-21-m['I']+g:.2f}dB,acompressor=threshold=-24dB:ratio=2.5:attack=12:release=240:makeup=2",'-f','f32le','-ar','48000','-ac','2','-'],capture_output=True).stdout
     x=fade(np.frombuffer(r,np.float32).reshape(-1,2).copy(),fi,fo);i=int(max(0,a)*S);k=min(len(x),len(M)-i);M[i:i+k]+=x[:k];CUES.append((round(a,1),round(b,1),n,round(ss,2)))
 G=lambda i,x=.08:A(i)-x
+def calm(SC,least=9.):
+    # fewer changes of music: a piece plays at least `least` seconds, or until the scene changes (cases 12-32 were written with a new piece on nearly every line: too restless)
+    sc=json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])),'full.json')))['scene'];o=[SC[0]];t=lambda c:A(c[0])
+    for n,c in enumerate(SC[1:],1):
+        d=t(c)-t(o[-1]);new=sc[c[0]]!=sc[o[-1][0]];nx=t(SC[n+1]) if n+1<len(SC) else END
+        if c[1]!=o[-1][1] and (d>=least or (new and d>=4) or nx-t(c)>=least) and END-t(c)>=4: o.append(c)
+    return o
 def finish():
     global M
     for c in CUES: print(*c)

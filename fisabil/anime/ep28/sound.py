@@ -285,6 +285,7 @@ SC=[(0,'Hyperfun',0,-1),(1,'Sneaky_Snitch',0,1),(2,'Fluffing_a_Duck',0,0),(3,'Fr
  (101,'Carefree',48,0),(102,'Mischief_Maker',48,1),(103,'The_Builder',48,1),(104,'Quirky_Dog',24,0),(105,'Spy_Glass',24,2),(106,'Scheming_Weasel_faster',24,-1),(107,'Hidden_Agenda',48,2),(108,'Monkeys_Spinning_Monkeys',24,0),(109,'Fanfare_for_Space',32,1),(110,'Run_Amok',24,-1),(111,'Gaslamp_Funworks',24,1),(112,'Hyperfun',24,-1),(113,'Magic_Escape_Room',48,1),
  (114,'Frost_Waltz',24,1),(115,'Floating_Cities',0,2),(116,'Merry_Go',48,0),(117,'Heroic_Age',40,1),(118,'Comic_Hero',24,-1),(119,'Bittersweet',48,2),(120,'Wholesome',32,1),(121,'The_Builder',40,1),(122,'Dream_Catcher',16,2),(123,'Pamgaea',0,1),(124,'Fluffing_a_Duck',40,0),(125,'Wholesome',48,1),(126,'Quirky_Dog',40,0),
  (127,'Fanfare_for_Space',48,1),(128,'Heroic_Age',24,1),(129,'Dreamy_Flashback',48,1),(130,'Monkeys_Spinning_Monkeys',40,0),(131,'Wallpaper',48,1),(132,'Pamgaea',16,1),(133,'Hyperfun',40,-1),(134,'Comic_Hero',40,-1),(135,'Heroic_Age',8,1),(136,'Sneaky_Snitch',8,1)]
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)

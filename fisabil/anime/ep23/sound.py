@@ -237,6 +237,7 @@ SC=[(0,'Midnight_Tale',0,2),(1,'Pixel_Peeker_Polka_-_faster',0,0),(3,'Hidden_Age
  (119,'Enchanted_Valley',16,2),(120,'Floating_Cities',16,2),(121,'Pamgaea',16,1),(122,'Merry_Go',24,0),(123,'Scheming_Weasel_faster',24,-1),(124,'Magic_Escape_Room',32,1),(125,'Dreamy_Flashback',16,1),(126,'Monkeys_Spinning_Monkeys',48,0),
  (128,'Heroic_Age',24,1),(129,'Pixel_Peeker_Polka_-_faster',48,-1),(130,'Bittersweet',32,2),(131,'Wholesome',24,1),(132,'Dream_Catcher',16,2),(133,'Midnight_Tale',16,2),(134,'Carefree',24,0),
  (135,'Hidden_Agenda',48,2),(136,'Quirky_Dog',40,0),(137,'Sneaky_Adventure',32,1),(139,'Lightless_Dawn',32,3),(140,'Run_Amok',24,0),(141,'Midnight_Tale',32,2)]
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)

@@ -162,7 +162,7 @@ steps(A(94)+.2,7,.18,.18);t=C(94,2);low(t,1.0,.2);bo(t+.7,340,.16)
 chime(A(95),(659.3,784,987.8,1318.5),.24);t=C(95,1);whoosh(t,.2,.6);lead(t+.7,.4);put(bell(1568,.6,6),t+1.0,.2)
 [put(clack(1.6+.1*(i%3)),A(96)+.1+i*(D(96)*.8)/40,.11,.2) for i in range(40)];paper(A(96)+.2,.26);t=C(96,3);book(t+.4,.3);ping(t+.7,.16)
 snore(A(97),1,.14);paper(A(97)+.2,.18);t=C(97,3);bo(t,260,.22)
-t=C(98,1);big(t+.05,.44);t=C(98,2);[put(bell(659.3*2**((i%8)/12),.25,10),wa(98,3)-.05+i*(wb(98,5)-wa(98,3)+.15)/24,.13,-.6+.05*i) for i in range(24)];boom(B(98)-.4,.3)
+t=C(98,1);big(t+.05,.44);t=C(98,2);[put(bell(659.3*2**((i%8)/12),.25,10),w(98,3)-.05+i*(L[98]['words'][5][1]-w(98,3)+.15)/24,.13,-.6+.05*i) for i in range(24)];boom(B(98)-.4,.3)
 stars(A(99),10,1.4,.09);t=C(99,4);stamp(t,.26);bo(t+.5,280,.22);rumble(t+.2,.5,.2)
 # ===== scene 11: the hidden weight
 sting(A(100),.26);t=C(100,3);[door(t+.2+i*.42,.26) for i in range(2)];bo(t+.7,240,.2)
@@ -235,8 +235,9 @@ SC=[(0,'Midnight_Tale',0,2),(1,'Fluffing_a_Duck',0,0),(3,'Comic_Hero',0,-1),(4,'
  (139,'Lightless_Dawn',48,3),(140,'Investigations',48,2),(142,'Fairytale_Waltz',48,1),(143,'Quirky_Dog',40,0),(144,'Run_Amok',24,0),(145,'Dream_Catcher',32,2)]
 D2={40:2,62:2,75:4,102:3,123:4}
 D3={40:('Bittersweet',32,2),62:('Carefree',24,0),75:('Fluffing_a_Duck',40,0),102:('Pamgaea',32,1),123:('Hyperfun',24,-1)}
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
-    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0])]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
+    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0]) and C(j,D2[j])-a>=4 and b-C(j,D2[j])>=5]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)
 finish()

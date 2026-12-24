@@ -212,8 +212,9 @@ SC=[(0,'Run_Amok',0,-1),(2,'Sneaky_Snitch',0,1),(3,'Investigations',0,2),(5,'Lig
  (136,'Fanfare_for_Space',16,1),(138,'Dreamy_Flashback',16,1),(139,'Fairytale_Waltz',16,1),(141,'Spy_Glass',24,2),(142,'Hyperfun',16,-1),(143,'Carefree',64,0),(144,'Desert_City',32,2),(145,'Monkeys_Spinning_Monkeys',64,0),(146,'Enchanted_Valley',16,2),(147,'Run_Amok',24,0),(148,'Midnight_Tale',32,2)]
 D2={36:4,139:4}
 D3={36:('Lightless_Dawn',48,3),139:('Pamgaea',24,1)}
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
-    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0])]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
+    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0]) and C(j,D2[j])-a>=4 and b-C(j,D2[j])>=5]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)
 finish()

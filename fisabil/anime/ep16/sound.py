@@ -236,8 +236,9 @@ SC=[(0,'Lightless_Dawn',0,3),(1,'Sneaky_Snitch',0,1),(2,'Hidden_Agenda',0,2),(3,
  (150,'Fanfare_for_Space',0,1),(151,'Heroic_Age',16,1),(152,'Dream_Catcher',8,2),(154,'Fluffing_a_Duck',24,0),(155,'Pamgaea',16,1),(156,'The_Builder',8,1),(157,'Monkeys_Spinning_Monkeys',8,0),(159,'Sneaky_Snitch',16,1),(160,'Hyperfun',8,-1),(162,'Heroic_Age',48,1),(163,'Dreamy_Flashback',32,1)]
 D2={99:2,136:3}
 D3={99:('Pamgaea',0,1),136:('Bittersweet',8,2)}
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
-    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0])]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
+    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0]) and C(j,D2[j])-a>=4 and b-C(j,D2[j])>=5]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)
 finish()

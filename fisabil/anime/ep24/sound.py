@@ -260,6 +260,7 @@ SC=[(0,'Lightless_Dawn',0,2),(1,'Quirky_Dog',0,0),(2,'Hidden_Agenda',0,2),(4,'Sn
  (126,'Desert_City',104,1),(127,'Heroic_Age',24,1),(128,'Scheming_Weasel_faster',48,-1),(129,'Monkeys_Spinning_Monkeys',48,0),(130,'Fanfare_for_Space',16,1),(131,'Comic_Hero',32,-1),(132,'Investigations',24,2),(133,'Sneaky_Snitch',24,1),
  (134,'Floating_Cities',32,2),(135,'Perspectives',32,2),(136,'The_Builder',48,1),(137,'Carefree',48,0),(138,'Fanfare_for_Space',32,1),(139,'Dreamy_Flashback',32,1),(140,'Wholesome',24,1),(141,'Fluffing_a_Duck',24,0),
  (142,'Hidden_Agenda',40,2),(143,'Quirky_Dog',40,0),(144,'Spy_Glass',48,2),(145,'Heroic_Age',40,1),(146,'Bittersweet',32,2)]
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)

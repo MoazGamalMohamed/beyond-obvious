@@ -219,8 +219,9 @@ SC=[(0,'Lightless_Dawn',0,3),(2,'Sneaky_Snitch',0,1),(5,'Investigations',0,2),(6
  (134,'Heroic_Age',0,1),(135,'Frost_Waltz',0,1),(136,'Carefree',0,0),(137,'Run_Amok',0,0),(138,'Hidden_Agenda',48,2),(139,'Hyperfun',32,-1),(141,'Fluffing_a_Duck',0,0),(142,'Monkeys_Spinning_Monkeys',16,0),(143,'Fanfare_for_Space',0,1),(144,'Sneaky_Snitch',48,1),(145,'Heroic_Age',32,1),(146,'Investigations',0,2),(147,'Merry_Go',0,0)]
 D2={9:4,27:5,33:2,114:2}   # lines where the tune changes in the middle, at this word
 D3={9:('Fairytale_Waltz',48,1),27:('Investigations',16,2),33:('Hidden_Agenda',0,2),114:('Frost_Waltz',48,1)}
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
-    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0])]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
+    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0]) and C(j,D2[j])-a>=4 and b-C(j,D2[j])>=5]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)
 finish()

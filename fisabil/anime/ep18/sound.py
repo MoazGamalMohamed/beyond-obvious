@@ -230,9 +230,10 @@ SC=[(0,'Midnight_Tale',0,2),(1,'Sneaky_Snitch',0,1),(2,'Ibn_Al-Noor',0,2),(5,'Fl
 D2={4:2,59:2,126:3,139:3,152:3}
 D3={4:('Lightless_Dawn',16,3),59:('Comic_Hero',32,-1),126:('Fanfare_for_Space',16,1),139:('Gaslamp_Funworks',48,1),152:('Fanfare_for_Space',32,1)}
 SC=[x for x in SC if x[0]!=152]+[(152,'Hidden_Agenda',24,2)];SC.sort()
+SC=calm(SC)
 for n,(i,m,ss,g) in enumerate(SC):
     a=0 if n==0 else G(i); b=(A(SC[n+1][0])-.05) if n+1<len(SC) else END-.1
-    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0])]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
+    for j in [j for j in D2 if j>=i and (n+1>=len(SC) or j<SC[n+1][0]) and C(j,D2[j])-a>=4 and b-C(j,D2[j])>=5]: c=C(j,D2[j]); cue(m,a,c,ss=ss,g=g,fi=.03,fo=.04); m,ss,g=D3[j]; a=c
     # the show without words after line 143 gets its own burst
     if i<=143 and (n+1>=len(SC) or SC[n+1][0]>143) and A(144)-B(143)>1.6: c=B(143)+.1; cue(m,a,c,ss=ss,g=g,fi=.03,fo=.05); m,ss,g='Heroic_Age',0,4; a=c
     cue(m,a,b,ss=ss,g=g,fi=.004 if n==0 else .03,fo=.05 if n+1<len(SC) else .8)
