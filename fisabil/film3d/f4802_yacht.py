@@ -197,9 +197,12 @@ def s_scream(S, T):
 def s_log(S, T):
     """The cabin: a lamp that swings, the open log as large as a table; a feather pen writes by itself, and what it writes happens over the page: a little yacht of ink ploughs over a page of light, before its bow a dark wave curls."""
     P.air("room48", 1.1)
-    hb(O.WOOD(1), None, (0, 6.2, 1.8), (4, .06, 2.2), bevel=0)
+    hb(O.WOOD(1), None, (0, 6.2, 1.8), (7, .06, 2.4), bevel=0)
+    for i in range(15):
+        hb(O.WOOD(0), None, (-6.3 + .9 * i, 6.12, 1.8), (.02, .02, 2.4), bevel=0)
+    hb(O.WOOD(0), None, (0, 3.4, -.06), (7, 3.0, .05), bevel=0)
     for i in range(9):
-        hb(O.WOOD(0), None, (-3.6 + .9 * i, 6.12, 1.8), (.02, .02, 2.2), bevel=0)
+        hb(INK(), None, (0, 1.4 + .55 * i, -.0085), (7, .006, .002), bevel=0)
     for x in (-1.9, 1.9):
         ring(BRAS(), None, (x, 6.10, 2.05), .36, .05, (PI / 2, 0, 0))
         cyl(LUM(.6), None, (x, 6.13, 2.05), .35, .02, (PI / 2, 0, 0))

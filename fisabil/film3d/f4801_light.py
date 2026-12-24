@@ -41,7 +41,7 @@ try:
     from iceship import BRICK, ICE, PYK, STONE, TOBA, WICE, Shards, Ship, Tash, agent, alps, block, cellar, door, fir, ham, hat, lolly, parcel, plane, sci, shiver
     from circus import Lens, spot, moss, ground, tophat, earth, DROP, GLASS, GREEN, HONEY, HON2, SAND, GOLDF
     import milky as Y0
-    from milky import BRAS, Bac, Bill, Boat, Bucket, Crow, Eye, Fish, IVOR, LUM, Meter, Milk, OLIV, STEEL, Yacht, insp, specks, spoon, swim
+    from milky import BRAS, Bac, Bill, Boat, Bucket, Crow, Eye, Fish, IVOR, LUM, Meter, Milk, Noct, OLIV, STEEL, Yacht, insp, room, specks, spoon, swim
     from rogue import GOLD, IRON, RL, RR, ball, cyl, dolly, ease, folk, l3, lerp, mat, ring, seg
 except ImportError:            # finish.py reads this file outside Blender
     pass
@@ -234,7 +234,7 @@ def s_stolen(S, T):
             f = (1.4 * t + p) % 1
             o.location = (-.62 + .5 * (q - .5) * f, 2.9 - .2 * r * f, .7 * up * (1 - f) + .02)
             o.scale = (.018 * (0 < up < 1) * (1 - f) + .0001,) * 3
-        dolly(u, (-.55, -.85, 1.05), (.15, -.65, 1.35), (-.15, 3.8, .72), (-.10, 3.8, .85), 27, (.05, -.05))
+        dolly(u, (-2.0, 1.0, .48), (-1.2, .9, .62), (-.05, 3.8, .86), (.0, 3.8, .98), 24, (.05, -.05))
         return {}
     return anim
 
@@ -273,7 +273,7 @@ def s_milk(S, T):
         d = math.sin(PI * seg(u, .30, .62))
         bu(T, t, lt, b, .70, 3.74, .10, z=z0 + .10, look=(.3, -.5 * d + .3 * (u > .62)), wide=1.1, brow=.5 + .6 * (u > .62), tilt=.10 * d, nod=.12 * d, arms=(1.8, 2.0 - .7 * d), blink=lt - 1.7)
         BI.location, BI.rotation_euler = (1.16, 3.40, z0 + 1.0 - .62 * d), (PI / 2, .3 + .5 * d, 0)
-        dolly(u, (-.45, -.55, 1.15), (.15, -.35, 1.35), (-.05, 4.2, .98), (-.05, 4.2, 1.28), 27, (.05, -.05))
+        dolly(u, (2.5, .7, 3.1), (1.0, .35, 1.9), (.0, 4.2, .75), (-.05, 4.2, 1.10), 25, (.05, -.05))
         return {}
     return anim
 
@@ -317,7 +317,7 @@ def s_bill(S, T):
         x = lerp(-2.4, -.9, c)
         CB.location, CB.scale = (x, 2.72, Se.at(x, 2.72) + .05 + .015 * abs(math.sin(16 * t))) if c > 0 and L_ > 2.0 else (0, 0, -9), (1.2,) * 3
         CB.rotation_euler = (0, 0, PI + .05 * math.sin(16 * t))
-        dolly(u, (.45, -.65, 1.25), (-.45, -.75, 1.35), (.05, 3.8, .85), (-.25, 3.8, .72), 27, (.05, -.05))
+        dolly(u, (-1.7, .5, 3.3), (-.9, -.35, 2.1), (.05, 3.8, .65), (-.25, 3.8, .65), 25, (.05, -.05))
         return {}
     return anim
 
@@ -359,7 +359,7 @@ def s_pay(S, T):
         z.location = (-.90, 3.80, z0 + .06)
         g = seg(u, .74, .86)
         zi(T, t, z, (lerp(.32, .46, g), lerp(-.28, -.34, g), lerp(1.02, 1.16, g), .1, .3), (-.30, -.24, 1.0, -.1, .4), 1, yaw=lerp(.75, .35, g), pitch=.06, brows=.8, tilt=.10 * math.sin(PI * g), blink=lt - 2.3)
-        dolly(u, (.45, -.45, 1.15), (-.35, -.75, 1.45), (.25, 4.4, .82), (.10, 4.4, .92), 26, (-.05, .05))
+        dolly(u, (2.1, .35, .52), (1.3, -.25, .75), (.10, 4.4, .95), (.10, 4.4, .98), 24, (-.05, .05))
         return {}
     return anim
 

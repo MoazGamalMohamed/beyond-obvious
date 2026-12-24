@@ -104,7 +104,7 @@ class Milk(T0.Sea):
             ln(tc.outputs["Object"], mp.inputs["Vector"])
             mp.inputs["Scale"].default_value = (.34, .85, 1)
             no = nw("ShaderNodeTexNoise")
-            no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Distortion"].default_value = 1.15, 5, 1.6
+            no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Distortion"].default_value = .9, 5, .9
             ln(mp.outputs["Vector"], no.inputs["Vector"])
             lw, ad = nw("ShaderNodeLayerWeight"), nw("ShaderNodeMath")
             lw.inputs["Blend"].default_value = .32
@@ -113,9 +113,9 @@ class Milk(T0.Sea):
             ln(no.outputs["Fac"], ad.inputs[2])
             cr = nw("ShaderNodeValToRGB")
             e = cr.color_ramp.elements
-            e[0].position, e[0].color, e[1].position, e[1].color = .42, (.006, .050, .022, 1), 1.12 - .12, (.58, .95, .26, 1)
+            e[0].position, e[0].color, e[1].position, e[1].color = .42, (.018, .095, .040, 1), 1.12 - .12, (.58, .95, .26, 1)
             q = e.new(.72)
-            q.color = (.13, .43, .095, 1)
+            q.color = (.20, .50, .145, 1)
             ln(ad.outputs[0], cr.inputs["Fac"])
             ln(cr.outputs["Color"], bs.inputs["Emission Color"])
             self.mp = mp
@@ -224,7 +224,7 @@ class Bill:
 
 
 class Bac:
-    """A little rod: a soft capsule with a lamp in its belly, eyes and one tail that turns. put(t, loc, s, rot, lit 0..1, look, wide, talk)."""
+    """A little rod: a soft capsule with a lamp in its belly, eyes and a skirt of hairs. put(t, loc, s, rot, lit 0..1, look, wide, talk)."""
     N = 0
 
     def __init__(self, par=None, hat=None, eyes=True):
@@ -234,7 +234,7 @@ class Bac:
         V.lathe("bcb", [(0, 0), (.055, .012), (.095, .045), (.112, .10), (.112, .30), (.095, .355), (.055, .388), (0, .40)], self.m, E, n=36)
         self.e = Eyes(E, (0, -.100, .27), .46) if eyes else None
         self.o = ball(K.pbr("w_mth", (.10, .030, .012), .5), E, (0, -.110, .175), (.022, .010, .010)) if eyes else None
-        self.T = K.tube("bct", [(0, 0, 0)] * 12, .010, self.m, E, [1, .8, .6, .3])
+        self.T = [K.tube("bct", [(0, 0, 0)] * 9, .0065, self.m, E, [1, .8, .6, .3]) for _ in range(5)]
         self.i = [nd.inputs["Emission Strength"] for nd in self.m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED"]
         self.p = Bac.N * 1.7
 
@@ -245,7 +245,9 @@ class Bac:
         if self.e:
             self.e.put(look, wide, blink=t + self.p, brow=brow)
             self.o.scale = (.020 + .006 * talk, .010, .006 + .020 * talk)
-        A.pts(self.T, [(.05 * q * math.sin(9 * t + 8 * q + self.p), .05 * q * math.cos(9 * t + 8 * q + self.p), -.30 * q) for q in np.linspace(0, 1, 12)])
+        for i, o in enumerate(self.T):                                                   # a skirt of five short hairs
+            g = 1.257 * i + .4
+            A.pts(o, [((.045 + .045 * q) * math.cos(g) + .02 * q * math.sin(7 * t + 5 * q + i + self.p), (.045 + .045 * q) * math.sin(g), .012 - .15 * q + .02 * q * math.sin(6 * t + i)) for q in np.linspace(0, 1, 9)])
 
 
 class Bucket:
@@ -417,7 +419,7 @@ def swim(n=9, seed=2, k=.0):
 
 
 class Noct:
-    """A sea sparkle: a clear ball with a dimple, a tail, a grain of a heart and two eyes; it flashes when touched. put(t, loc, s, lit 0..1, look, wide, sleep 0..1, tilt)."""
+    """A sea sparkle: a clear ball with a curl on its head like a cherry, a grain of a heart and two eyes; it flashes when touched. put(t, loc, s, lit 0..1, look, wide, sleep 0..1, tilt)."""
     N = 0
 
     def __init__(self, par=None, eyes=True):
@@ -439,7 +441,7 @@ class Noct:
                 i.default_value = k * lit + .02
         if self.e:
             self.e.put(look, max(.05, wide * (1 - .93 * sleep)), blink=9 if sleep > .5 else t + self.p, brow=brow)
-        A.pts(self.T, [(.03 * q * math.sin(5 * t + 6 * q + self.p) + .12 * q, .02 - .10 * q, -.17 - .20 * q + .05 * q * math.sin(4 * t + 5 * q + self.p)) for q in np.linspace(0, 1, 10)])
+        A.pts(self.T, [(.075 * math.sin(3.6 * q) + .02 * q * math.sin(3 * t + self.p), .02, .175 + .17 * q - .09 * q * q * q) for q in np.linspace(0, 1, 10)])
 
 
 def room(kind=0, y=8., seed=1, floor=True):

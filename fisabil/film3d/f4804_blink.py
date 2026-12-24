@@ -68,7 +68,7 @@ def s_wheel(S, T):
         ball(K.pbr("w_peb%d" % (i % 2), ((.20, .17, .11), (.13, .14, .10))[i % 2], .7, bump=.4, bscale=8), None, (*q, .03), (.12 + .1 * r.random(), .10, .06))
     b = insp()
     SP = [(ball(LUM(2.0), None, (0, 0, -9), .02), r.random(), r.random(), r.random()) for _ in range(190)]
-    keylight(1.0, (0, 4, 1))
+    keylight(1.45, (0, 4, 1))
 
     def way(t):
         return Vector((1.45 * math.sin(1.15 * t), 4.6 + .95 * math.sin(2.3 * t), 0))
@@ -91,7 +91,7 @@ def s_wheel(S, T):
 
 
 def s_touch(S, T):
-    """Inside one drop: clear balls sleep, each with a tail like a kite; a soft feather comes down and tickles the largest: ping, a green gold flash through its whole body, eyes wide open; it falls asleep again and snores a bubble."""
+    """Inside one drop: clear balls sleep, each with a curl like a cherry; a soft feather comes down and tickles the largest: ping, a green gold flash through its whole body, eyes wide open; it falls asleep again and snores a bubble."""
     P.air("deep48", 1.35)
     N = [Noct() for _ in range(7)]
     PL = [(0, 3.9, 1.30, 3.3), (-1.65, 4.6, 1.75, 1.7), (1.75, 4.7, .80, 1.8), (1.55, 5.2, 2.10, 1.3), (-1.75, 4.9, .55, 1.4), (-.75, 6.4, 2.35, 1.2), (.75, 6.6, .35, 1.2)]
@@ -198,14 +198,13 @@ def s_flash(S, T):
     stars(420, 44)
     Se = Milk(amp=.7)
     n, m = 90, 22
-    WV = K.mesh("wvv", np.zeros((n * m, 3)), OK.grid(n, m), K.pbr("w_wvv", (.012, .050, .042), .12, coat=.7), None)
-    CR = K.pbr("w_crs", (.40, .52, .26), .5, emit=(.70, 1., .42), es=0.)
+    WV = K.mesh("wvv", np.zeros((n * m, 3)), OK.grid(n, m), K.pbr("w_wvv", (.020, .085, .062), .12, coat=.7, emit=(.46, .98, .30), es=0.), None)
+    ce = WV.active_material.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     a, f = np.meshgrid(np.linspace(-4.2, 4.8, n), np.linspace(0, 1, m))
     r = random.Random(3)
     FO = [(ball(LUM(2.0), None, (0, 0, -9), .02), r.random(), r.random(), r.random()) for _ in range(150)]
-    assert CR
     for i in range(7):
-        hb((STONE(), O.WOOD(0))[0], None, (-2.75 + .55 * i, 3.45 + .06 * (i % 2), .10), (.27, .42, .14), (0, 0, .06 * (i % 3 - 1)), bevel=.04)
+        hb(STONE(), None, (-2.75 + .55 * i, 3.45 + .06 * (i % 2), .10), (.27, .42, .14), (0, 0, .06 * (i % 3 - 1)), bevel=.04)
     z = Y0.ziad((-.95, 3.45, .24))
     CA = K.empty("cam", (0, 0, 0))
     hb(PETR(), CA, (0, 0, 0), (.13, .06, .09), bevel=.02)
@@ -214,7 +213,7 @@ def s_flash(S, T):
     PI_ = K.empty("pct", (0, 0, 0))
     hb(IVOR(), PI_, (0, 0, 0), (.10, .004, .12), bevel=0)
     hb(INK(), PI_, (0, -.006, .015), (.082, .002, .085), bevel=0)
-    keylight(.9, (0, 2.8, 1.3))
+    keylight(1.25, (0, 2.8, 1.3))
 
     def anim(t, lt, u):
         Se.put(t, k=.04)
@@ -223,6 +222,7 @@ def s_flash(S, T):
         cu = 1.0 * seg(u, .22, .55)
         hh = h * (1 + .10 * np.sin(1.3 * a + .5)) + .03
         A.put(WV, np.stack([a, y0 + 1.5 * (1 - f) - 1.1 * cu * f ** 3 * h, hh * np.sin(PI / 2 * f) - .30 * cu * f ** 6 * h - .08], -1).reshape(-1, 3))
+        ce.default_value = .55 * seg(u, .30, .42) * (1 - seg(u, .54, .66))
         fr = -4.4 + 10.5 * seg(u, .30, .52)
         for o, p, q, g in FO:
             x = -4.0 + 8.4 * p
@@ -246,6 +246,12 @@ def s_flash(S, T):
 def s_stairs(S, T):
     """A tall stair house cut open: Burghi hops up the turns; on every landing a lamp with a hat goes on when he comes and off when he has passed; he stops and stands still: dark; he waves his arms: light."""
     P.air("room48", .55)
+    hb(K.pbr("w_swl", (.20, .13, .050), .85, bump=.2, bscale=5), None, (0, 8.4, 4), (9, .08, 5), bevel=0)
+    for i in range(27):
+        x, z_ = -4.6 + 1.15 * (i % 9), .9 + 1.7 * (i // 9) + .3 * (i % 2)
+        hb(BRAS(), None, (x, 8.28, z_), (.34, .03, .42 if i % 3 else .30), bevel=.02)
+        hb((S0.TOM(), OLIV(), PETR(), HONEY())[(i * 5) % 4], None, (x, 8.24, z_), (.27, .02, .35 if i % 3 else .23), bevel=0)
+        ball(IVOR(), None, (x, 8.22, z_ + .04), (.10, .01, .13))
     N_ = 26
     cyl(OLIV(), None, (0, 5, 2.2), .16, 6)
     ST_ = []
@@ -418,7 +424,7 @@ def s_come(S, T):
 
 
 def s_sorry(S, T):
-    """An amphitheatre of water: rows and rows of clear balls up to the horizon; Burghi goes along the first row, bows, shakes every little tail; with every "sorry" a wave of light runs up through the rows; at the end he sees how far the rows go and sits down."""
+    """An amphitheatre of water: rows and rows of clear balls up to the horizon; Burghi goes along the first row, bows, strokes every little curl; with every "sorry" a wave of light runs up through the rows; at the end he sees how far the rows go and sits down."""
     P.air("deep48", 1.15)
     stars(260, 49)
     N = []

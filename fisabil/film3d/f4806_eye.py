@@ -75,7 +75,7 @@ def comma(a, f, t=0., s=1., w=1.):
 def s_sat(S, T):
     """High above the night side of the Earth: cities glow like crumbs; the satellite sleeps with its lid down, yawns, its great eye opens, and far below, on the black sea, a pale patch answers."""
     P.air("nite48", .95)
-    stars(560, 61, y=60)
+    stars(560, 61, y=(30, 60))
     G = K.empty("glb", (.2, 15, -9.6))
     ball(K.pbr("w_glb", (.012, .040, .036), .35, coat=.4, bump=.15, bscale=3), G, (0, 0, 0), (10.4, 10.4, 10.4))
     r = random.Random(12)
@@ -274,7 +274,7 @@ def s_thief(S, T):
 def s_line(S, T):
     """A darkroom with red lamps: hundreds of night pictures on washing lines; two researchers on ladders on wheels roll along them past each other with magnifying glasses; Ziad carries the old log book and compares: this one? no; this one?"""
     P.air("room48", .55)
-    room(0)
+    room(3)
     hb(O.WOOD(0), None, (0, 7, -.05), (9, 7, .05), bevel=0)
     r = random.Random(4)
     PH = []
@@ -447,8 +447,8 @@ def s_clap(S, T):
     for i in range(17):
         x = -4.6 + .58 * i
         ball(S0.TOM(), None, (x, 6.9, 2.0), (.31, .18, 2.8))
-    SP = spot(None, (.70, 5.0, .0), .80, .07)
-    sl = K.light("SPOT", (1.4, 1.5, 4.6), 380, (1, .82, .50), .15, tgt=(.70, 5.0, 1.0))
+    SP = spot(None, (.70, 5.0, .0), .80, .035)
+    sl = K.light("SPOT", (1.4, 1.5, 4.6), 150, (1, .82, .50), .15, tgt=(.70, 5.0, 1.0))
     BA = K.empty("brl", (.70, 5.0, 0))
     V.lathe("brl", [(0, 0), (.30, 0), (.38, .30), (.30, .60), (0, .60)], O.WOOD(0), BA, n=60)
     for h in (.10, .50):

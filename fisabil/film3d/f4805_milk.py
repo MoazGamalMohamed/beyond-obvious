@@ -163,7 +163,7 @@ def s_ink(S, T):
         TS.rotation_euler = (.04 * math.sin(2 * t), .08 * math.sin(3 * t), .0)
         TS.scale = (max(.001, .62 * s_),) * 3
         sail(t, SL)
-        z.location = (lerp(-1.35, -.95, ease(seg(u, 0, .5))), 3.55, .0)
+        z.location = (lerp(-1.35, -.95, ease(seg(u, 0, .5))), 3.55, .15)
         zi(T, t, z, (.42, -.30, lerp(1.0, 1.22, s_), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=lerp(.35, .75, s_), pitch=.08, brows=.8, blink=lt - 2.4)
         dolly(u, (-.55, -.55, 1.75), (.25, -.25, 1.50), (-.15, 4.4, .72), (.05, 4.4, .82), 25, (.05, -.05))
         return {}
@@ -284,6 +284,7 @@ def s_biscuit(S, T):
         for j in range(5):
             cyl(K.pbr("w_bih", (.34, .17, .045), .9), BI, (-.15 + .15 * i, -.046, -.36 + .18 * j), .014, .006, (PI / 2, 0, 0))
     WT = hb(K.pbr("w_biw", (.56, .56, .20), .4, emit=(.70, 1., .42), es=.7), BI, (0, 0, -.33), (.268, .053, .20), bevel=.03)
+    WS = tuple(WT.scale)
     DR = [ball(LUM(1.4), None, (0, 0, -9), .03) for _ in range(10)]
     CH = [ball(LUM(.9), bpy.data.objects["b_head"], (q * .17, -.185, -.06), (.055, .02, .045)) for q in (-1, 1)]
     r = random.Random(4)
@@ -301,7 +302,7 @@ def s_biscuit(S, T):
         bu(T, t, lt, b, .10, 4.02, lerp(.55, .10, mo), z=.355, look=(lerp(.7, .0, mo), lerp(-.7, .1, mo)), wide=lerp(1.0, .35, bite * (1 - yk)) + .9 * yk, brow=lerp(.6, 1.0, mo) - 1.2 * yk, tilt=.10 * math.sin(9 * t) * bite * (1 - yk) + .16 * math.sin(26 * t) * yk, nod=.05, arms=(1.8, 2.05 + .2 * mo), blink=9)
         BI.location = Vector((.95, 3.55, .36 - .28 * dp)).lerp(Vector((.42, 3.42, 1.12)), mo) + Vector((0, 0, .06 * math.sin(3 * t)))
         BI.rotation_euler = (0, lerp(.10, -.55, mo), .15)
-        WT.scale = (.536, .106, .40) if u > .20 else (.001,) * 3
+        WT.scale = WS if u > .20 else (.001,) * 3
         for i, o in enumerate(DR):
             e = (1.3 * t + i / 10) % 1
             o.location = (BI.location.x + .12 * math.sin(5 * i), 3.40, BI.location.z - .52 - 1.0 * e * e) if .38 < u < .75 else (0, 0, -9)
@@ -344,11 +345,11 @@ def s_verne(S, T):
             e.rotation_euler = (0, q * lerp(1.45, .06, op), 0)
         up = ease(seg(u, .18, .42))
         for j, o in enumerate(WV):
-            h = up * (.40 + .10 * np.sin(3.2 * xs + 1.5 * j + (1.6 if j % 2 else -1.6) * t) + .06 * j) * (1 - (np.abs(xs) / 1.95) ** 8)
+            h = up * .62 * (.34 + .10 * np.sin(3.2 * xs + 1.5 * j + (1.6 if j % 2 else -1.6) * t) + .06 * j) * (1 - (np.abs(xs) / 1.95) ** 8)
             y = 4.12 + .26 * j
             A.put(o, np.stack([np.concatenate([xs, xs]), np.full(140, y), np.concatenate([np.full(70, .15), .15 + h])], -1))
         s_ = ease(seg(u, .36, .64))
-        N_.location = (lerp(-.25, .20, u), 4.50, lerp(-.30, .72, s_) + .04 * math.sin(2 * t))
+        N_.location = (lerp(-.25, .20, u), 4.50, lerp(-.30, .92, s_) + .04 * math.sin(2 * t))
         N_.scale = (.95 if s_ > .02 else .001,) * 3
         N_.rotation_euler = (.04 * math.sin(1.7 * t), -.34 * math.sin(PI * s_) + .04 * math.sin(2 * t), .12 * math.sin(.9 * t))
         SC.rotation_euler = (11 * t, 0, 0)
@@ -421,9 +422,9 @@ def s_captain(S, T):
     DN = []
     for i in range(15):
         E = K.empty("dnc", (0, 0, 0))
-        ball(SH, E, (0, 0, .13), (.055, .008, .13))
+        ball(SH, E, (0, 0, .15), (.085, .008, .15))
         for q in (-1, 1):
-            K.tube("dnc", [(0, 0, .17), (q * .11, 0, .23)], .014, SH, E)
+            ball(CREAM(), E, (q * .034, -.010, .20), (.018, .004, .024))
         DN.append((E, .30 + 2.0 * r.random(), 1.25 + 1.75 * r.random(), r.random() * 6))
     K.tube("shg", [(.05, 6.34, 1.0), (.05, 6.34, 3.25)], .025, SH, None)
     K.tube("shg", [(2.55, 6.34, 1.0), (2.55, 6.34, 3.25)], .025, SH, None)
@@ -452,10 +453,10 @@ def s_captain(S, T):
         FL.scale = (.022, .022, .05 * fk)
         k = ease(seg(u, .10, .30))
         m = ease(seg(u, .42, .56))
-        gx, gz = lerp(.26, .30, k), lerp(1.0, 1.36, k)
-        f_.pose(t, look=(.5 * k, .1), wide=lerp(.9, 1.6, m), brow=lerp(.3, 1.1, m), tilt=.05 * math.sin(2 * t), nod=.04, blink=lt - 2.6, a=(gx, -.42, gz), b=(lerp(-.24, .10, m), -.46, lerp(.86, 1.34, m)))
+        gx, gz = lerp(.26, .30, k), lerp(.95, 1.02, k)
+        f_.pose(t, look=(.5 * k, .1), wide=lerp(.9, 1.6, m), brow=lerp(.3, 1.1, m), tilt=.05 * math.sin(2 * t), nod=.04, blink=lt - 2.6, a=(gx, -.42, gz), b=(lerp(-.24, .10, m), -.46, lerp(.80, .92, m)))
         GL.location = (-.45 + gx + .02, 3.28, gz - .04)
-        MG.location = (-.45 + lerp(-.24, .10, m) + .02, 3.20, lerp(.86, 1.34, m) + .24)
+        MG.location = (-.45 + lerp(-.24, .10, m) + .02, 3.20, lerp(.80, .92, m) + .24)
         MG.rotation_euler = (0, .10 * math.sin(3 * t), .2)
         for E, x, z_, p in DN:
             E.location = (x + .20 * math.sin(1.3 * t + p), 6.33, z_ + .12 * abs(math.sin(4 * t + p)) - .1)
