@@ -142,7 +142,7 @@ def paint_back(ctx, t, act, Pp):
         if a > 0.05:
             ctx.save(); ctx.translate(540, 0); ctx.scale(a, a); ctx.translate(-540, 0)
             P.speech(ctx, 260, 760, "I'LL HELP!", 26)                     # a tiny promise...
-            ctx.save(); ctx.translate(700, 800); ctx.rotate(0.08 * math.sin(t * 3))   # ...next to a huge helping hand
+            ctx.save(); ctx.translate(700, 872); ctx.rotate(0.08 * math.sin(t * 3)); ctx.scale(0.9, 0.9)   # Dec 22: clear of the sign   # ...next to a huge helping hand
             ctx.move_to(-110, 170); ctx.line_to(-120, -10)
             fingers = ((-120, -10, -110, -160), (-56, -60, -50, -230), (4, -70, 10, -250), (62, -60, 70, -220))
             for x0, y0, x1, y1 in fingers:
@@ -152,7 +152,7 @@ def paint_back(ctx, t, act, Pp):
             ctx.line_to(150, 60); ctx.line_to(120, 170); ctx.close_path(); D.fill_stroke(ctx, (0.98, 0.80, 0.62), lw=8)
             ctx.restore()
             for k in range(3):
-                Q.sparkle(ctx, 560 + 150 * k, 560 + 40 * (k % 2), 30 * (0.7 + 0.3 * math.sin(t * 5 + k)))
+                Q.sparkle(ctx, 560 + 150 * k, 650 + 40 * (k % 2), 30 * (0.7 + 0.3 * math.sin(t * 5 + k)))
             ctx.restore()
     else:
         ctx.rectangle(830, GROUND_Y - 170, 220, 190); D.fill_stroke(ctx, (0.98, 0.78, 0.30), lw=7)   # the toy box, shut

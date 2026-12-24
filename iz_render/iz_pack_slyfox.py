@@ -189,6 +189,7 @@ def stage_duo(ctx, t, act, beat):
             C.burst(ctx, PAIL_X - 20, GROUND_Y - 400, 104, "CLANG!", size=46)
         if CLANG_U + 0.04 < u < 0.70:
             for x, y in ((UPWIN[0] - 40, UPWIN[1] + 20), (BIRDS[0][0], BIRDS[0][1] - 190), (BIRDS[1][0], BIRDS[1][1] - 190)):
+                x, y = C.keep_in(ctx, x, y, 24, 40)                      # Dec 22: inside every close-up
                 D.text(ctx, "!", x, y, 70, color=(1.0, 0.90, 0.30), sw=6)
         if u > 0.90:
             P.speech(ctx, bx + 190, GROUND_Y - 560, "MY PIE!", 56)

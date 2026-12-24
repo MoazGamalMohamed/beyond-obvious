@@ -420,6 +420,8 @@ def poster(ctx, x, y, lines, w=300, h=380, rot=0.0, a=1.0):
 
 
 def speech(ctx, x, y, txt, size=44, fg=INK, bg=WHITE, tail=1, a=1.0):
+    D.font(ctx, size)                      # Dec 22: close-ups never cut a bubble (textclip.py CUT check)
+    x, y = C.keep_in(ctx, x, y, (D.text_w(ctx, txt) + 40) / 2 + 6, size * 0.68 + 20)
     D.label(ctx, txt, x, y, size, fg=fg, bg=bg, pad=20, alpha=a)
     ctx.move_to(x + tail * 20, y + size * 0.6); ctx.line_to(x + tail * 50, y + size * 0.6 + 34); ctx.line_to(x + tail * 60, y + size * 0.6)
     ctx.close_path(); ctx.set_source_rgba(*bg, a); ctx.fill()

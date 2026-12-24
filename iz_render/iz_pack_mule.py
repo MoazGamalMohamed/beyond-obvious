@@ -72,7 +72,7 @@ def paint_back(ctx, t, act, Pp):
     elif act == "hook":
         F.bounce_row(ctx, t, beat, lambda x, y, i: carrot(ctx, x, y + 30, 0.9, rot=0.4 * math.sin(t * 3 + i)), amp=150)
     elif act == "explain":
-        C.sign(ctx, t, "WON'T GIVE IN", (0.62, 0.56, 0.62))
+        C.sign(ctx, t, "WON'T GIVE IN", (0.40, 0.38, 0.60))
         a = C.pop(t)
         if a > 0.05:
             ctx.save(); ctx.translate(540, 790); ctx.scale(a, a)
@@ -87,7 +87,7 @@ def paint_back(ctx, t, act, Pp):
         D.rrect(ctx, 60, GROUND_Y - 260, 360, 120, 30); D.fill_stroke(ctx, (0.70, 0.80, 0.98), lw=7)      # the bed
         for k in range(3):
             R.pillow(ctx, 130 + 110 * k, GROUND_Y - 300 - 30 * (k % 2), 0.8, rot=0.2 * (k - 1))
-        V.placard(ctx, 980, GROUND_Y - 10, 230, 120, "NOT SLEEPY", size=38)
+        V.placard(ctx, 930, GROUND_Y - 10, 230, 120, "NOT SLEEPY", size=38)   # Dec 22: was cut at the right edge
         P.clock20(ctx, 560, 640, 80, 0.75)
 
 

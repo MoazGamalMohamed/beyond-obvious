@@ -22,9 +22,10 @@ PALETTE = {
     "payoff":  dict(top=(0.98, 0.62, 0.32), bot=(1.00, 0.84, 0.60), floor=(0.80, 0.44, 0.20), glow=0.9),
 }
 SQ_COLS = ((0.95, 0.36, 0.40), (0.36, 0.62, 0.96), (1.0, 0.84, 0.30), (0.40, 0.78, 0.46))
-X0, Y1, SW, SH = 60, 1270, 168, 150                                   # board left edge, bottom edge, square size
+X0, Y1, SW, SH = 165, 1270, 150, 140                                  # board left edge, bottom edge, square size
+SHOTS = {"gag": ["wide", "med", "exp_b", "med", "exp_k", "wide", "med"]}     # Dec 22: every gag shot shows the whole board (no cut squares)
 CLIMB0, CLIMB1, SLIDE0, SLIDE1 = 0.25, 0.50, 0.56, 0.72
-SEG = (((312, 435), (860, 470), (900, 820), (520, 830)), ((520, 830), (180, 840), (150, 980), (230, 1110)))
+SEG = (((390, 491), (879, 523), (915, 850), (576, 859)), ((576, 859), (272, 869), (245, 999), (317, 1121)))
 COVER_U = 0.64                                                        # cold open: whooshing down the slide
 
 

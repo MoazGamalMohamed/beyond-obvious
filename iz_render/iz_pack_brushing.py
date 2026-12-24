@@ -121,12 +121,12 @@ def paint_back(ctx, t, act, Pp):
             ctx.arc(cx, cy, 112, -math.pi / 2, -math.pi / 2 + 2 * math.pi * k)
             ctx.set_source_rgb(*MINT); ctx.set_line_width(26); ctx.stroke()
             D.text(ctx, "2 MIN", cx, cy, 58, color=INK, sw=0)
-            C.sun(ctx, t, 200, 700, 64)
-            D.label(ctx, "MORNING", 200, 820, 36, INK, (1.0, 0.86, 0.40))
-            ctx.arc(880, 700, 60, 0, 2 * math.pi); ctx.set_source_rgb(1.0, 0.94, 0.70); ctx.fill()
-            ctx.arc(856, 684, 56, 0, 2 * math.pi); ctx.set_source_rgb(1.0, 1.0, 1.0); ctx.fill()
-            ctx.arc(880, 700, 60, -1.2, 2.0); ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
-            D.label(ctx, "NIGHT", 880, 820, 36, WHITE, (0.30, 0.34, 0.66))
+            C.sun(ctx, t, 268, 700, 64)                                  # Dec 22: labels inside every explain shot
+            D.label(ctx, "MORNING", 268, 820, 36, INK, (1.0, 0.86, 0.40))
+            ctx.arc(815, 700, 60, 0, 2 * math.pi); ctx.set_source_rgb(1.0, 0.94, 0.70); ctx.fill()
+            ctx.arc(791, 684, 56, 0, 2 * math.pi); ctx.set_source_rgb(1.0, 1.0, 1.0); ctx.fill()
+            ctx.arc(815, 700, 60, -1.2, 2.0); ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+            D.label(ctx, "NIGHT", 815, 820, 36, WHITE, (0.30, 0.34, 0.66))
             ctx.save(); ctx.translate(540, 960); ctx.rotate(-0.05)        # fluoride toothpaste
             D.rrect(ctx, -170, -44, 300, 88, 30); D.fill_stroke(ctx, WHITE, lw=6)
             ctx.rectangle(130, -26, 50, 52); D.fill_stroke(ctx, (0.30, 0.62, 0.96), lw=5)
@@ -145,6 +145,7 @@ def stage_duo(ctx, t, act, beat):
         E.kiki(ctx, t, "wise" if u < 0.76 else "shock", kp, (-0.6, -0.2), dx=900 - E.KIKI_X, dy=0, scale=0.78)
         if TWO_U < u < BRUSH_U + 0.1:
             kx, ky = C.kiki_at(t, -60, -330, dx=900 - E.KIKI_X, s=0.78)
+            kx, ky = C.keep_in(ctx, kx, ky - 80, 64, 74); ky += 80              # Dec 22: the 2-card stays inside close-ups
             D.rrect(ctx, kx - 60, ky - 150, 120, 140, 16); D.fill_stroke(ctx, WHITE, lw=6)
             D.text(ctx, "2", kx, ky - 80, 100, color=(0.20, 0.66, 0.60), sw=0)
         bx = 320

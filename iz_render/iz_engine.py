@@ -147,7 +147,7 @@ def make_shots(spans, bpm):
     shots, nhook = [], 0
     for act, t0, t1 in spans:
         ln = 2 * beat if act == "hook" else SHOT_LEN.get(act, 2.2)
-        seq = SEQ.get(act, ["wide"])
+        seq = (getattr(_PACK, "SHOTS", None) or {}).get(act) or SEQ.get(act, ["wide"])   # Dec 22: a pack may pick its own shots
         k, t = 0, t0
         while t < t1 - 0.05:
             e = t + ln
@@ -446,9 +446,24 @@ def signboard(ctx, cx, cy, lines, a=1.0, w=560, fg=INK, bg=(1.0, 0.95, 0.86)):
     D.rrect(ctx, -w / 2, -h / 2, w, h, 26)
     D.fill_stroke(ctx, bg, lw=7)
     for i, (txt, sz, col) in enumerate(lines):
-        yy = -h / 2 + 46 + i * 70
-        D.text(ctx, txt, 0, yy, sz, col, WHITE, sw=0)
+        yy = -h / 2 + 70 + i * 70                      # Dec 22: text block centred in the board (was 24 px high)
+        D.text(ctx, txt, 0, yy, sz, legible(col, bg), WHITE, sw=0)
     ctx.restore()
+
+
+def _lum(c):
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
+
+
+def legible(col, bg, ratio=3.6):
+    """Dec 22: darken a text colour (same hue) until its WCAG contrast on bg is at least `ratio`."""
+    col = tuple(col[:3])
+    for _ in range(40):
+        if (_lum(bg) + 0.05) / (_lum(col) + 0.05) >= ratio:
+            break
+        col = tuple(v * 0.94 for v in col)
+    return col
 
 
 def bruno(ctx, t, mood, pose, look, scale=1.06, dx=0, dy=0):

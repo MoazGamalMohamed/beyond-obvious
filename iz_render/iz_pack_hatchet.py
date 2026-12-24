@@ -76,7 +76,7 @@ def paint_back(ctx, t, act, Pp):
         C.sign(ctx, t, "STOP THE FIGHT", (0.30, 0.62, 0.32))
         a = C.pop(t)
         if a > 0.05:
-            ctx.save(); ctx.translate(540, 820); ctx.scale(a, a)
+            ctx.save(); ctx.translate(540, 850); ctx.scale(a, a)       # Dec 22: dove clear of the sign in exp shots
             shake = 18 * math.sin(t * 9)
             for sx, col in ((-1, IZ.TAN), (1, (0.16, 0.70, 0.66))):       # Bruno's paw and Kiki's wing, shaking
                 ctx.move_to(sx * 330, 230); ctx.curve_to(sx * 260, 150, sx * 150, shake + 40, sx * 40, shake)
@@ -90,9 +90,9 @@ def paint_back(ctx, t, act, Pp):
                 for k in range(2):
                     ctx.arc(sx * (90 + 26 * k), shake - 10, 30 + 14 * k, -0.6 if sx > 0 else math.pi - 0.6, 0.6 if sx > 0 else math.pi + 0.6)
                     ctx.set_source_rgba(*INK, 0.7); ctx.set_line_width(5); ctx.stroke()
-            V.small_bird(ctx, 0, -230 + 14 * math.sin(t * 3), 1.4, col=(0.98, 0.98, 1.0), t=t)   # the dove of peace
-            C.heart(ctx, -150, -170 - 10 * math.sin(t * 4), 0.7)
-            C.heart(ctx, 150, -170 - 10 * math.sin(t * 4 + 1), 0.7)
+            V.small_bird(ctx, 0, -100 + 10 * math.sin(t * 3), 1.15, col=(0.98, 0.98, 1.0), t=t)   # the dove of peace
+            C.heart(ctx, -150, -140 - 10 * math.sin(t * 4), 0.7)
+            C.heart(ctx, 150, -140 - 10 * math.sin(t * 4 + 1), 0.7)
             ctx.restore()
     else:
         C.flower(ctx, HOLE_X + 290, GROUND_Y - 10, 1.4 * min(1.0, 0.3 + C.pop(t, "payoff")), col=(0.98, 0.45, 0.55), sway=0.1 * math.sin(t * 2))

@@ -58,7 +58,8 @@ def paint_back(ctx, t, act, Pp):
         V.turntable(ctx, 860, GROUND_Y + 10, 0.9, t=t, crack=True, spin=0.4)
         u = _u(t)
         n = 1 + int(u * 11)
-        D.label(ctx, "REPEAT x%d" % n, 860, 900, 44, (1.0, 0.86, 0.30), INK)
+        D.font(ctx, 44); lx, ly = C.keep_in(ctx, 860, 900, D.text_w(ctx, "REPEAT x%d" % n) / 2 + 22, 32)   # Dec 22: counter stays whole in close-ups
+        D.label(ctx, "REPEAT x%d" % n, lx, ly, 44, (1.0, 0.86, 0.30), INK)
     elif act == "hook":
         F.bounce_row(ctx, t, beat, lambda x, y, i: vinyl(ctx, x, y, 80, t * 4 + i, LIGHTS[i % 4]), amp=140)
     elif act == "explain":

@@ -52,6 +52,8 @@ def keep_in(ctx, x, y, rx, ry, m=22):
     mm = m * k
     sx = max(0.0, mm + ex - cx) - max(0.0, cx + ex + mm - Wd)
     sy = max(0.0, mm + ey - cy) - max(0.0, cy + ey + mm - Hd)
+    if cx + sx - ex < 330 * k and cy + sy - ey < (125 + m) * k:        # Dec 22: never under the IDIOM ZOO tag
+        sy += (125 + m) * k - (cy + sy - ey)
     if sx == 0 and sy == 0:
         return x, y
     ux, uy = ctx.device_to_user_distance(sx, sy)

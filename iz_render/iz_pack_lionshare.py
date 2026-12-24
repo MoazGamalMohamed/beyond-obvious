@@ -121,16 +121,16 @@ def paint_back(ctx, t, act, Pp):
         C.sign(ctx, t, "THE BIGGEST PART", (0.96, 0.56, 0.24))
         a = C.pop(t)
         if a > 0.05:
-            ctx.save(); ctx.translate(540, 780); ctx.scale(a, a)
+            ctx.save(); ctx.translate(540, 830); ctx.scale(a, a)       # Dec 22: top at y 600, clear of the sign
             big = 2 * math.pi * 0.88
             st = -math.pi / 2 + 0.3
-            ctx.move_to(0, 0); ctx.arc(0, 0, 220, st, st + big); ctx.close_path(); D.fill_stroke(ctx, (1.0, 0.78, 0.30), lw=8)
+            ctx.move_to(0, 0); ctx.arc(0, 0, 190, st, st + big); ctx.close_path(); D.fill_stroke(ctx, (1.0, 0.78, 0.30), lw=8)
             off = 30 + 10 * math.sin(t * 4)
             mid = st + big + (2 * math.pi - big) / 2
             ctx.save(); ctx.translate(off * math.cos(mid), off * math.sin(mid))
-            ctx.move_to(0, 0); ctx.arc(0, 0, 220, st + big, st + 2 * math.pi); ctx.close_path(); D.fill_stroke(ctx, (0.60, 0.80, 0.98), lw=8)
+            ctx.move_to(0, 0); ctx.arc(0, 0, 190, st + big, st + 2 * math.pi); ctx.close_path(); D.fill_stroke(ctx, (0.60, 0.80, 0.98), lw=8)
             ctx.restore()
-            R.lion_head(ctx, -40, 60, 0.6, yawn=0.4)
+            R.lion_head(ctx, -35, 52, 0.55, yawn=0.4)
             ctx.restore()
     else:
         ctx.save(); ctx.translate(930, 1000); ctx.rotate(0.04)          # the class poster: Sam painted most of it

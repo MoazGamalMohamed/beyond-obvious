@@ -122,17 +122,17 @@ def paint_back(ctx, t, act, Pp):
         a2 = min(1.0, max(0.0, (t - mid + 0.1) / 0.5))
         for (cx, word, mean) in ((300, "VIND", "WIND"), (780, "AUGA", "EYE")):
             if a1 > 0.02:
-                ctx.save(); ctx.translate(cx, 650); s = 0.6 + 0.4 * a1; ctx.scale(s, s)
+                ctx.save(); ctx.translate(cx, 720); s = 0.6 + 0.4 * a1; ctx.scale(s, s)
                 D.rrect(ctx, -140, -110, 280, 220, 22); D.fill_stroke(ctx, (0.96, 0.90, 0.76), lw=7)
                 D.text(ctx, word, 0, -50, 64, color=INK, sw=0)
                 D.label(ctx, mean, 0, 52, 42, WHITE, (0.36, 0.56, 0.78))
                 ctx.restore()
         if a1 > 0.02:
-            D.text(ctx, "+", 540, 650, 90, color=INK, sw=0)
-            D.label(ctx, "VINDAUGA", 540, 835, 54, INK, (1.0, 0.86, 0.30))
+            D.text(ctx, "+", 540, 720, 90, color=INK, sw=0)
+            D.label(ctx, "VINDAUGA", 540, 880, 54, INK, (1.0, 0.86, 0.30))
         if a2 > 0.02:
-            P.arrow(ctx, 540, 875, 540, 905 + 10 * a2, col=INK, lw=8, head=20)
-            ctx.save(); ctx.translate(540, 950); s = 0.6 + 0.4 * a2; ctx.scale(s, s)
+            P.arrow(ctx, 540, 918, 540, 940 + 8 * a2, col=INK, lw=8, head=20)
+            ctx.save(); ctx.translate(540, 990); s = 0.6 + 0.4 * a2; ctx.scale(s, s)
             D.label(ctx, "WINDOW", 0, 0, 60, WHITE, (0.30, 0.66, 0.40))
             ctx.restore()
     else:

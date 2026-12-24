@@ -46,9 +46,10 @@ def sea_floor(ctx, t):
 
 
 def banner(ctx, t, word):
-    Q.bunting(ctx, 330, t)
-    D.rrect(ctx, 170, 360, 740, 110, 24); D.fill_stroke(ctx, (1.0, 0.96, 0.86), lw=7)
-    D.text(ctx, "CONGRATS, " + word + "!", 540, 438, 64, (0.92, 0.36, 0.46), stroke=INK, sw=0)
+    Q.bunting(ctx, 405, t)
+    D.rrect(ctx, 350, 470, 380, 150, 24); D.fill_stroke(ctx, (1.0, 0.96, 0.86), lw=7)   # Dec 22: fits every close-up
+    D.text(ctx, "CONGRATS,", 540, 518, 56, (0.92, 0.36, 0.46), stroke=INK, sw=0)
+    D.text(ctx, word + "!", 540, 583, 64, (0.92, 0.36, 0.46), stroke=INK, sw=0)
 
 
 def babies(ctx, t, x, y, k, n=14):
@@ -89,18 +90,18 @@ def paint_back(ctx, t, act, Pp):
         C.sign(ctx, t, "DAD CARRIES THE EGGS", (0.20, 0.56, 0.70))
         a = C.pop(t)
         if a > 0.05:
-            ctx.save(); ctx.translate(540, 820); ctx.scale(a, a)
-            V.seahorse(ctx, -300, 40, 0.8, t=t, col=MOM, flip=1)
-            D.label(ctx, "MOM", -300, 100, 34, WHITE, INK)
-            P.arrow(ctx, -200, -120, -70, -120, col=(0.92, 0.36, 0.46))
+            ctx.save(); ctx.translate(540, 820); ctx.scale(0.9 * a, 0.9 * a)     # Dec 22: x 236-895, inside every explain shot
+            V.seahorse(ctx, -280, 40, 0.8, t=t, col=MOM, flip=1)
+            D.label(ctx, "MOM", -280, 100, 34, WHITE, INK)
+            P.arrow(ctx, -190, -120, -70, -120, col=(0.92, 0.36, 0.46))
             for k in range(4):
-                ctx.arc(-150 + 24 * k, -160, 12, 0, 2 * math.pi); D.fill_stroke(ctx, (1.0, 0.92, 0.60), lw=3)
-            V.seahorse(ctx, 40, 40, 0.8, t=t, col=DAD, pouch=1.0, flip=1)
-            D.label(ctx, "DAD'S POUCH", 40, 100, 34, WHITE, INK)
-            P.arrow(ctx, 150, -120, 250, -120, col=(0.20, 0.56, 0.70))
+                ctx.arc(-166 + 24 * k, -160, 12, 0, 2 * math.pi); D.fill_stroke(ctx, (1.0, 0.92, 0.60), lw=3)
+            V.seahorse(ctx, 20, 40, 0.8, t=t, col=DAD, pouch=1.0, flip=1)
+            D.label(ctx, "DAD'S POUCH", 20, 100, 34, WHITE, INK)
+            P.arrow(ctx, 125, -120, 205, -120, col=(0.20, 0.56, 0.70))
             for i in range(9):
-                V.seahorse(ctx, 300 + 40 * (i % 3), -60 - 70 * (i // 3), 0.16, t=t + i, col=BABY[i % 3])
-            D.label(ctx, "UP TO 1,000", 330, 100, 34, (1.0, 0.86, 0.30), INK)
+                V.seahorse(ctx, 245 + 40 * (i % 3), -60 - 70 * (i // 3), 0.16, t=t + i, col=BABY[i % 3])
+            D.label(ctx, "UP TO 1,000", 285, 100, 34, (1.0, 0.86, 0.30), INK)
             ctx.restore()
     else:
         sea_floor(ctx, t)

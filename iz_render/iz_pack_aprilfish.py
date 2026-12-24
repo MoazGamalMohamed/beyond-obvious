@@ -56,17 +56,17 @@ def paint_back(ctx, t, act, Pp):
         if a > 0.05:
             ctx.save(); ctx.translate(540, 760); ctx.scale(a, a)
             for k, col in enumerate(((0.18, 0.32, 0.72), (1, 1, 1), (0.86, 0.20, 0.24))):   # France flag tag
-                ctx.rectangle(-330 + 50 * k, -190, 50, 100); ctx.set_source_rgb(*col); ctx.fill()
-            ctx.rectangle(-330, -190, 150, 100); ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
-            D.label(ctx, "FRANCE", -255, -50, 34, WHITE, INK)
-            R.calendar(ctx, 250, -120, 1.0, day="APR 1")
+                ctx.rectangle(-325 + 45 * k, -140, 45, 84); ctx.set_source_rgb(*col); ctx.fill()
+            ctx.rectangle(-325, -140, 135, 84); ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+            D.label(ctx, "FRANCE", -257, -22, 32, WHITE, INK)
+            R.calendar(ctx, 250, -48, 0.8, day="APR 1")          # Dec 22: top (rings) at world y 600, clear of the HUD sign
             ctx.move_to(-150, 260); ctx.curve_to(-170, 80, 170, 80, 150, 260); ctx.close_path()       # someone's back
             D.fill_stroke(ctx, (0.56, 0.78, 0.98), lw=7)
             h0 = E._TL.act_start("explain") or 0.0
             k = min(1.0, max(0.0, (t - h0 - 0.6) / 1.2))
             V.paper_fish(ctx, -330 + 330 * k, 190 - 30 * math.sin(k * math.pi), 0.9, 0.2 * (1 - k), col=FISH_COLS[1])
             if k >= 1.0:
-                P.speech(ctx, 220, 10, "POISSON D'AVRIL", 34)
+                P.speech(ctx, 250, 100, "POISSON D'AVRIL", 32)
             ctx.restore()
     else:
         C.sun(ctx, t, 900, 330, 90)

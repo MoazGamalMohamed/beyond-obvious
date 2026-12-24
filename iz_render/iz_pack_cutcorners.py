@@ -93,7 +93,7 @@ def paint_back(ctx, t, act, Pp):
         sk = 20 * cut_k("sandwich", u)
         octo(ctx, 730, 960, 120, 90, sk); D.fill_stroke(ctx, (0.98, 0.86, 0.60), lw=5)
         octo(ctx, 738, 990, 104, 22, min(sk, 10)); ctx.set_source_rgb(0.48, 0.80, 0.36); ctx.fill()
-        homework(ctx, 950, 940, 160, 210, 30 * cut_k("homework", u), rot=0.06)
+        homework(ctx, 850, 940, 160, 210, 30 * cut_k("homework", u), rot=0.06)   # Dec 22: x 770-930, inside every gag shot
         # rug on the floor
         rk = 50 * cut_k("rug", u)
         ctx.save(); ctx.translate(540, GROUND_Y + 60); ctx.scale(1.0, 0.36)

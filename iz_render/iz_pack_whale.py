@@ -128,18 +128,18 @@ def paint_back(ctx, t, act, Pp):
             h0 = E._TL.act_start("explain") or 0.0
             k = _ease((t - h0) / 2.4)
             ctx.save(); ctx.translate(540, 1000); ctx.scale(a, a)
-            D.rrect(ctx, -70, -460, 140, 460, 60); D.fill_stroke(ctx, WHITE, lw=7)
+            D.rrect(ctx, -70, -400, 140, 400, 60); D.fill_stroke(ctx, WHITE, lw=7)   # Dec 22: top at y 600, clear of the sign
             if k > 0.02:
-                ctx.save(); D.rrect(ctx, -56, -446, 112, 432, 50); ctx.clip()
-                ctx.rectangle(-60, -14 - 432 * k, 120, 432 * k); ctx.set_source_rgb(*CORAL); ctx.fill()
+                ctx.save(); D.rrect(ctx, -56, -386, 112, 372, 50); ctx.clip()
+                ctx.rectangle(-60, -14 - 372 * k, 120, 372 * k); ctx.set_source_rgb(*CORAL); ctx.fill()
                 ctx.restore()
             for j in range(1, 5):
-                ctx.move_to(70, -14 - 432 * j / 5); ctx.line_to(100, -14 - 432 * j / 5)
+                ctx.move_to(70, -14 - 372 * j / 5); ctx.line_to(100, -14 - 372 * j / 5)
             ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
             D.label(ctx, "FUN", 0, 50, 48, WHITE, CORAL)
             if k > 0.97:
-                C.burst(ctx, 0, -520, 90, "", size=10, fill=(1.0, 0.90, 0.40))
-                V.whale(ctx, 0, -470, 0.32, t=t, spout=0.8)
+                C.burst(ctx, -200, -300, 80, "", size=10, fill=(1.0, 0.90, 0.40))
+                V.whale(ctx, -200, -250, 0.32, t=t, spout=0.8)
             ctx.restore()
             if k > 0.97:
                 F.confetti(ctx, t, x0=120, x1=960, y0=420, y1=1100, n=26)
