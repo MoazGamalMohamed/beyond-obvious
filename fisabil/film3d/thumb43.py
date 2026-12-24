@@ -53,17 +53,17 @@ def s_thumb(S, T):
         x = -1.0 + .125 * i
         h = r.uniform(.05, .17)
         K.prim("cone", "ter", ROCK(3), None, loc=(x, 2.32, 1.57 - h / 2), rot=(PI, 0, 0), radius1=.075, radius2=.004, depth=h, vertices=5)
-    hb(glow("s_tgl", (1, .60, .16), 2.0), None, (.55, 3.72, 1.0), (1.75, .02, .75), bevel=0)
+    hb(glow("s_tgl", (1, .52, .12), 1.1), None, (.55, 3.72, 1.0), (1.75, .02, .75), bevel=0)
     LL = K.light("POINT", (.4, 2.9, 1.0), 26, (1, .66, .26), .2)
     LL.visible_glossy = False
     b = S0.burghi()
     b.scale = (.98,) * 3
-    p = Paper(1.25)
+    p = Paper(1.12)
     keylight(1.7, (0, 2.6, 1.3))
 
     def anim(t, lt, u):
         bu(T, 1., 1., b, .42, 2.05, -.10, z=-.10, look=(-.25, .75), wide=1.45, brow=1.2, tilt=.06, arms=(2.75, 2.75), blink=9)
-        p.put(1., (-1.02, 2.55, .55), .55, look=(.75, -.25), wide=.75, brow=-1.2, jaw=.25, blink=9, head=(.10, -.10, .05))
+        p.put(1., (-1.12, 1.75, .18), .60, look=(.75, -.25), wide=.75, brow=-1.2, jaw=.25, blink=9, head=(.10, -.10, .05))
         cam((-.05, -1.15, 1.15), (.02, 3.0, 1.22), 27, roll=-.035)
 
     return anim
