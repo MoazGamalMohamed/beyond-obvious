@@ -26,6 +26,6 @@ for k in takes:
     if os.path.exists(p) or (LN and i not in LN) or i%PB!=PA: continue
     if n>=N: sys.exit()
     n+=1;t=time.time()
-    w=m.generate(text=f"({note}){say(text)}",reference_wav_path=REF[who],cfg_value=2.0,inference_timesteps=10,normalize=False,max_len=300)
+    w=m.generate(text=f"({note}){say(text)}",reference_wav_path=REF[who],cfg_value=2.0,inference_timesteps=10,normalize=False,max_len=min(300,16+int(1.3*sum(c.isalpha() for c in text))))   # a line that babbles on is cut short instead of costing ten minutes
     sf.write(p+'.part',w,m.tts_model.sample_rate,format='WAV');os.replace(p+'.part',p)
     print(f'[v] {k} {i} {len(w)/m.tts_model.sample_rate:.1f}s in {time.time()-t:.0f}s',flush=True)
