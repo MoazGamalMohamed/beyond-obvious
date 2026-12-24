@@ -72,8 +72,9 @@ export function camera(o = {}) {                      // the little camera robot
   }; g.act(0); return g;
 }
 
-export function nucleus(r = .34, n = 9) {
-  const g = G(), a = phys(0xff7a1c, { roughness: .28, clearcoat: 1, emissive: 0xff5a00, emissiveIntensity: .5 }), b = phys(0xffe2b0, { roughness: .28, clearcoat: 1, emissive: 0xff9a30, emissiveIntensity: .3 }), gg = new THREE.SphereGeometry(r, 36, 28), inn = G(); g.add(inn);
-  for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - y * y), f = i * 2.39996; mesh(gg, i % 2 ? a : b, [Math.cos(f) * q * r * 1.35, y * r * 1.35, Math.sin(f) * q * r * 1.35], { to: inn }); }
-  const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex(), ...ADD, color: 0x7a3208 })); h.scale.setScalar(r * 15); g.add(h); g.halo = h; g.act = T => { inn.rotation.set(T * .5, T * .8, 0); const s = 1 + Math.sin(T * 7) * .025; inn.scale.setScalar(s); }; return g;
+// the nucleus of hydrogen is one single proton: a warm glowing ball
+export function nucleus(r = .34) {
+  const g = G(), R = r * 1.75, m = phys(0xff7a1c, { roughness: .2, clearcoat: 1, clearcoatRoughness: .06, emissive: 0xff4a00, emissiveIntensity: .75 }), rim = { value: C(0xffe0a0) }, inn = G(); g.add(inn);
+  m.onBeforeCompile = s => { s.uniforms.rc = rim; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 rc;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat fz=1.-abs(dot(normalize(vViewPosition),normal));totalEmissiveRadiance+=rc*pow(fz,2.4)*1.1;'); };
+  mesh(new THREE.SphereGeometry(R, 64, 48), m, null, { to: inn }); const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex(), ...ADD, color: 0x642a06 })); h.scale.setScalar(r * 15); g.add(h); g.halo = h; g.act = T => { const s = 1 + Math.sin(T * 7) * .03; inn.scale.setScalar(s); }; return g;
 }
