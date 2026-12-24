@@ -59,19 +59,19 @@ def shot(c, i, u, d, t):
     c.save()
     if i == 0:                                   # your nose is bleeding, so you tip your head back
         k = smooth(seg(u, 0.35 * d, 0.8 * d))
-        cam(c, lerp(0.9, 1.0, k), CX, 1060, t=t); dark(c)
+        cam(c, lerp(0.9, 1.0, k), lerp(CX, 430, k), 1060, t=t); dark(c)
         profile(c, 440, 1450, 1.2, lerp(0, -32, k), t, front=1.0, inner=0.6)
     elif i == 1:                                 # the blood stops coming out the front...
-        cam(c, 1.0, CX, 1060, t=t); dark(c)
+        cam(c, 1.0, 430, 1060, t=t); dark(c)
         profile(c, 440, 1450, 1.2, -32, t, front=1 - seg(u, 0.1 * d, 0.6 * d))
     elif i == 2:                                 # ...but now it runs down your throat
-        cam(c, 1.0, CX, 1060, t=t); dark(c)
+        cam(c, 1.0, 430, 1060, t=t); dark(c)
         profile(c, 440, 1450, 1.2, -32, t, flow=seg(u, 0.1 * d, 0.8 * d), inner=1.0)
     elif i == 3:                                 # head back: gravity takes the blood backwards
-        cam(c, 1.0, CX, 1060, t=t); dark(c)
+        cam(c, 1.0, 430, 1060, t=t); dark(c)
         profile(c, 440, 1450, 1.2, -32, t, flow=1.0, inner=1.0)
         k = seg(u, 0.1 * d, 0.4 * d)
-        arrow(c, 900, 760, 900, 1060, YEL, 9, k, head=26)
+        arrow(c, 830, 760, 830, 1060, YEL, 9, k, head=26)
         for j in range(3):
             ph = (u * 0.8 + j / 3) % 1.0
             arrow(c, 520 - 140 * ph, 1040 + 60 * ph, 470 - 140 * ph, 1060 + 60 * ph, BLOOD, 6, k * math.sin(ph * math.pi), head=16)
@@ -83,7 +83,7 @@ def shot(c, i, u, d, t):
             stroke(c, line((620 + 40 * j, 1080 - 60 * ph), (660 + 40 * j, 1060 - 60 * ph)), RED, 5, seg(u, 0.5 * d, 0.6 * d) * (1 - ph))
     elif i == 5:                                 # the bleed has not stopped - you just cannot see it
         k = seg(u, 0.1 * d, 0.5 * d)
-        cam(c, lerp(1.0, 1.6, smooth(k)), lerp(CX, 680, smooth(k)), lerp(1060, 1080, smooth(k)), t=t); dark(c)
+        cam(c, lerp(1.0, 1.2, smooth(k)), 420, lerp(1060, 1090, smooth(k)), t=t); dark(c)
         profile(c, 440, 1450, 1.2, -32, t, flow=1.0, inner=1.0)
     elif i == 6:                                 # one: tip your head a little forward
         k = smooth(seg(u, 0.1 * d, 0.6 * d))

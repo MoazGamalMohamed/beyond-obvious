@@ -62,7 +62,7 @@ def shot(c, i, u, d, t):
     if i == 0:                                   # on the escalator, the hem of your clothes against the side
         k = seg(u, 0.0, d)
         x = lerp(200, 330, k)
-        cam(c, lerp(1.0, 1.25, smooth(k)), x + 140, inc_y(x) - 220, t=t); escalator(c, t)
+        cam(c, lerp(1.0, 1.25, smooth(k)), x + 140, inc_y(x) - 350, t=t); escalator(c, t)
         hp = rider(c, x, t)
         tip = (x - 70, inc_y(x - 70) + 30)
         hem(c, hp, 1.6, tip, t)
@@ -70,7 +70,7 @@ def shot(c, i, u, d, t):
     elif i == 1:                                 # the escalator pulls... and you do not notice
         k = smooth(seg(u, 0.1 * d, 0.9 * d))
         x = 330 + 50 * seg(u, 0, d)
-        cam(c, 1.5, x + 40, inc_y(x) - 230, t=t); escalator(c, t)   # head clear of the caption
+        cam(c, 1.5, x + 40, inc_y(x) - 330, t=t); escalator(c, t)   # head clear of the caption
         hp = rider(c, x, t, gaze=0.8)
         tip = (x - 70 - 60 * k, inc_y(x - 70 - 60 * k) + 34)
         hem(c, hp, 1.6, tip, t, taut=k)
@@ -156,7 +156,7 @@ def shot(c, i, u, d, t):
     elif i == 9:                                 # and children: their hand in yours
         k = seg(u, 0.0, d)
         x = lerp(220, 330, k)
-        cam(c, 1.3, x + 100, inc_y(x) - 200, t=t); escalator(c, t)
+        cam(c, 1.3, x + 100, inc_y(x) - 340, t=t); escalator(c, t)
         hp = rider(c, x, t, gaze=0.6, hands=(None, None))
         kx = x + SW + 20
         ky = inc_y(kx + SW / 2) - (inc_y(kx) - inc_y(kx + SW))

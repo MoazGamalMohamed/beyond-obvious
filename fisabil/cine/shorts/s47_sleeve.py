@@ -94,7 +94,7 @@ def shot(c, i, u, d, t):
     elif i == 6:                                 # one: stop where you are, do not run
         k = smooth(seg(u, 0.0, 0.4 * d))
         cam(c, 1.2, 380, 1150, t=t); kitchen(c, t)
-        x = lerp(420, 360, k); hp = hip(x); arm = point(hp, PS, -1, 0, 60, -140)
+        x = lerp(420, 360, k); hp = hip(x); arm = point(hp, PS, -1, 0, 84, -92)     # burning sleeve held away from the face
         man(c, x, t, facing=-1, walk=2.0 * (1 - k), fear=0.8, hands=(None, arm))
         fire(c, arm[0] + 10, arm[1] + 10, 70, lerp(160, 120, k), t, lean=0.6 * (1 - k))
         check(c, 700, 900, 45, seg(u, 0.6 * d, 0.8 * d))

@@ -17,7 +17,7 @@ CARX = 520
 _R = np.random.default_rng(36).random((120, 4))
 
 
-def garage(c, t, a=1.0, door=0.0, fill_=0.0):
+def garage(c, t, a=1.0, door=0.0, fill_=0.0, top=CEIL):
     """Garage seen from the side: door on the left (door 0 closed .. 1 open), gas filling from the ceiling down."""
     dark(c); floor(c, FL, a)
     g = skia.Path(); g.moveTo(GX0, FL); g.lineTo(GX0, CEIL); g.lineTo(GX1, CEIL); g.lineTo(GX1, FL); stroke(c, g, WHITE, 7, a)
@@ -27,7 +27,7 @@ def garage(c, t, a=1.0, door=0.0, fill_=0.0):
         low = lerp(CEIL, FL, fill_)
         for j in range(40):
             q = _R[j]; x = lerp(GX0 + 30, GX1 - 30, q[0]) + 20 * math.sin(t * 0.7 + j)
-            y = lerp(CEIL + 20, low, q[1])
+            y = lerp(top + 20, low, q[1])
             stroke(c, circle(x, y, 16 + 10 * q[2]), CO, 3, 0.45 * a, glow=0.3, core=False, dash=(6, 8))
 
 def exhaust(c, x, y, t, a=1.0, n=8):
@@ -72,7 +72,7 @@ def shot(c, i, u, d, t):
         tx(c, ar_num(2) + " د", clk[0], clk[1] + 140, 54, YEL, 1.0, 1, maxw=200)
     elif i == 2:                                 # a little later, your head grows heavy and you fall asleep
         k = smooth(seg(u, 0.1 * d, 0.8 * d))
-        cam(c, 2.0, CARX + 40, 1300, t=t); garage(c, t, fill_=0.4)
+        cam(c, 2.0, CARX + 40, 1300, t=t); garage(c, t, fill_=0.6, top=1030)   # gas below the caption
         car(c, t, eyes=1 - k, slump=k)
         for j in range(3):
             an = t * 2 + j * 2.1; hd = (CARX + 80, FL - 300)
@@ -83,10 +83,12 @@ def shot(c, i, u, d, t):
         for j in range(14):
             ph = (t * 0.5 + j / 14) % 1.0; q = _R[j]
             stroke(c, circle(680 - 520 * ph, 1220 - 300 * ph * q[0] + 60 * math.sin(t + j), 20 + 50 * ph), CO, 3, 0.6 * (1 - ph), glow=0.2, core=False, dash=(8, 8))
-        xmark(c, 300, 860, 50, seg(u, 0.3 * d, 0.5 * d), 1.0, w=10)
-        stroke(c, circle(300, 860, 80), DIM, 5, seg(u, 0.2 * d, 0.3 * d))
-        xmark(c, 600, 860, 50, seg(u, 0.5 * d, 0.7 * d), 1.0, w=10)
-        nz = skia.Path(); nz.moveTo(560, 800); nz.lineTo(640, 900); nz.lineTo(580, 920); stroke(c, nz, DIM, 5, seg(u, 0.4 * d, 0.5 * d))
+        ey = skia.Path(); ey.moveTo(190, 800); ey.quadTo(300, 700, 410, 800); ey.quadTo(300, 900, 190, 800); ey.close()
+        k1 = seg(u, 0.15 * d, 0.25 * d); stroke(c, ey, WHITE, 7, k1); stroke(c, circle(300, 800, 30), WHITE, 7, k1)          # an eye: no colour
+        nz = skia.Path(); nz.moveTo(690, 700); nz.quadTo(700, 800, 780, 860); nz.quadTo(790, 910, 700, 900)
+        stroke(c, nz, WHITE, 7, seg(u, 0.4 * d, 0.5 * d))                                                                  # a nose: no smell
+        xmark(c, 440, 900, 42, seg(u, 0.3 * d, 0.45 * d), 1.0, w=10)
+        xmark(c, 860, 900, 42, seg(u, 0.55 * d, 0.7 * d), 1.0, w=10)
     elif i == 4:                                 # it grabs the blood instead of oxygen
         k = smooth(seg(u, 0.1 * d, 0.85 * d))
         cam(c, 1.0, CX, 1050, t=t); dark(c)

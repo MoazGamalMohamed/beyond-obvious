@@ -49,7 +49,7 @@ def co_cloud(c, t, k, a=1.0, x0=0, x1=W, y0=CEIL + 40, y1=FL - 40, visible=0.5):
 def friends(c, t, a=1.0, head=0.0, nod=0.0, hose_=True):
     """Two friends on the floor either side of the shisha. head = first one's headache, nod = second one's drowsiness."""
     p1 = sitter(c, 250, t, a, red=0.3 * head, head_tilt=-8 * head,
-                hands=(None, point((250, FL - 30), PS, 1, 0, 34, -205) if head > 0.3 else None))
+                hands=(point((250, FL - 30), PS, 1, 0, 52, -196) if head > 0.3 else None, None))
     if head > 0: glow_blob(c, *point(p1, PS, 1, 0, 10, -200), 80, RED, 0.45 * head * (0.6 + 0.4 * math.sin(t * 5)))
     hp2 = (870, FL - 30)
     figure(c, hp2, PS, t, a, facing=-1, feet=((775, FL), (755, FL)), knee=(-1, -1), eyes=lerp(1, 0.25, nod),
@@ -72,7 +72,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((WIN[0] + 140, WIN[2] + 10), (WIN[0] + 140, WIN[3] - 10)), CYAN, 8, seg(u, 0.4 * d, 0.6 * d), glow=0.8)
     elif i == 1:                                 # one gets a headache, the other gets sleepy
         k = smooth(seg(u, 0.1 * d, 0.7 * d))
-        cam(c, 1.25, CX, 1150, t=t); room(c, t, bed=False)
+        cam(c, 1.25, CX, 1235, t=t); room(c, t, bed=False)
         shisha(c, t); friends(c, t, head=k, nod=k)
     elif i == 2:                                 # and nobody suspects a thing
         k = smooth(seg(u, 0.0, d))
@@ -80,7 +80,7 @@ def shot(c, i, u, d, t):
         co_cloud(c, t, 0.3 + 0.5 * k, visible=0.12)
         shisha(c, t); friends(c, t, head=0.6, nod=0.7)
     elif i == 3:                                 # burning charcoal gives off carbon monoxide
-        cam(c, 2.2, SH[0], SH[1] - 420, t=t); room(c, t, bed=False)
+        cam(c, 2.2, SH[0], SH[1] - 420, t=t); dark(c); floor(c, FL)      # close-up: no window behind the caption
         top = shisha(c, t)
         for j in range(8):
             q = _R[j + 40]; ph = (u * 0.35 + q[0]) % 1.0
@@ -110,7 +110,7 @@ def shot(c, i, u, d, t):
         xmark(c, top[0], top[1] - 160, 80, seg(u, 0.2 * d, 0.45 * d), 1.0, w=14)
     elif i == 8:                                 # two: open two windows so the air passes through
         k = smooth(seg(u, 0.1 * d, 0.45 * d))
-        cam(c, 1.0, CX, 1090, t=t); room(c, t, bed=False, win=k)
+        cam(c, 1.0, CX, 1030, t=t); room(c, t, bed=False, win=k)
         w2 = skia.Path(); w2.addRect(skia.Rect.MakeLTRB(WIN2[0], WIN2[2], WIN2[1], WIN2[3])); fill(c, w2, (14, 20, 34)); stroke(c, w2, CYAN, 6, 1.0, glow=0.6)
         hw = (WIN2[1] - WIN2[0]) / 2 * (1 - 0.35 * k)
         for sg, xx in ((1, WIN2[0]), (-1, WIN2[1])):
@@ -123,7 +123,7 @@ def shot(c, i, u, d, t):
         check(c, 540, 700, 45, seg(u, 0.75 * d, 0.92 * d))
     elif i == 9:                                 # three: headache and dizziness together? out, now
         k = smooth(seg(u, 0.1 * d, 0.9 * d))
-        cam(c, 1.0, CX, 1090, t=t); room(c, t, bed=False)
+        cam(c, 1.0, CX, 1030, t=t); room(c, t, bed=False)
         dr = skia.Path(); dr.addRect(skia.Rect.MakeLTRB(DOOR[0], FL - 620, DOOR[1], FL)); fill(c, dr, (40, 60, 40)); stroke(c, dr, GREEN, 7, 1.0, glow=0.8)
         glow_blob(c, (DOOR[0] + DOOR[1]) / 2, FL - 300, 260, GREEN, 0.3)
         shisha(c, t, a=0.5, glow_=0.3)

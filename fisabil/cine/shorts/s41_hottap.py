@@ -84,7 +84,7 @@ def shot(c, i, u, d, t):
         k = seg(u, 0.05 * d, 0.25 * d)
         cam(c, 2.0, 620, 1140, t=t, shake=8 * k * (1 - seg(u, 0.3 * d, 0.6 * d))); bathroom(c, t); tub_back(c)
         tap(c, hot=1); stream(c, t, HOT, 1, hot=1)
-        hand = (lerp(SPOUT[0] + 16, KX - 90, smooth(seg(u, 0.15 * d, 0.4 * d))), WTR - 120)
+        hand = (lerp(SPOUT[0] + 16, KX - 130, smooth(seg(u, 0.15 * d, 0.4 * d))), WTR - 70)
         child(c, t, hand=hand, fear=k)
         glow_blob(c, hand[0], hand[1], 110, RED, 0.7 * k * (0.7 + 0.3 * math.sin(t * 10)))
         tub_front(c, t)
@@ -95,7 +95,8 @@ def shot(c, i, u, d, t):
         tk = skia.Path(); tk.addRoundRect(skia.Rect.MakeLTRB(160, 720, 460, 1380), 60, 60); fill(c, tk, (30, 26, 24), 1.0); stroke(c, tk, WHITE, 7, 1.0, glow=0.5)
         for j in range(4): stroke(c, line((200, 1300 - 26 * j), (420, 1300 - 26 * j)), HOT, 6, 0.8 * (0.6 + 0.4 * math.sin(t * 4 + j)), glow=1.0)
         pp = skia.Path(); pp.moveTo(310, 720); pp.lineTo(310, 640); pp.lineTo(620, 640); pp.lineTo(620, 760); stroke(c, pp, HOT, 12, 1.0, glow=0.9)
-        thermo(c, 800, 1460, 720, 0.6 * k, deg(60), HOT)
+        thermo(c, 800, 1460, 720, 0.6 * k, "", HOT)
+        tx(c, deg(60), 930, 1460 - 690 * 0.6 * k, 84, HOT, 1.0, 1, maxw=200)   # beside the tube, not on it
     elif i == 4:                                 # at that heat, adult skin burns deep in five seconds
         cam(c, 1.0, CX, 1060, t=t); dark(c)
         k = seg(u, 0.1 * d, 0.95 * d)
@@ -122,7 +123,8 @@ def shot(c, i, u, d, t):
         stream(c, t, colr, seg(u, 0.25 * d, 0.4 * d))
         tub_front(c, t)
         hx = KB if u < 0.45 * d else KR
-        forearm(c, (hx[0] - 260, hx[1] + 220), (hx[0] - 40, hx[1] + 30), 0.9, cup=0.6)
+        if u < 0.45 * d: forearm(c, (hx[0] - 700, hx[1] + 600), (hx[0] - 40, hx[1] + 30), 0.9, cup=0.6)
+        else: forearm(c, (hx[0] + 460, hx[1] + 260), (hx[0] + 45, hx[1] + 30), 0.9, cup=0.6)   # from the right, clear of the cold knob
         check(c, 760, 980, 42, seg(u, 0.85 * d, d))
     elif i == 7:                                 # two: test the water with your elbow before the child goes in
         k = smooth(seg(u, 0.1 * d, 0.5 * d))

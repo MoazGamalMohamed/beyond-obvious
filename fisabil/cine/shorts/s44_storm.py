@@ -59,7 +59,7 @@ def bather(c, t, a=1.0, fear=0.0, live=0.0, x=None):
     x = SHOWER[0] + 10 if x is None else x
     s = 1.15; hp = (x, FL - LEG * s)
     figure(c, hp, s, t, a, facing=1, fear=fear, tremble=live, gaze=-0.2, head_tilt=-10,
-           hands=(point(hp, s, 1, 0, 10, -200), point(hp, s, 1, 0, 30, -190)))
+           hands=(point(hp, s, 1, 0, 26, -214), None))      # far hand washes the hair, clear of the face
     if live > 0: glow_blob(c, x, hp[1] - 80, 180, ELEC, 0.5 * live * (0.6 + 0.4 * math.sin(t * 30)))
     return hp
 
@@ -88,7 +88,7 @@ def shot(c, i, u, d, t):
         bather(c, t, fear=seg(k, 0.8, 1.0), live=seg(k, 0.8, 1.0))
     elif i == 3:                                 # a strike looks for the easiest path to the ground
         k = seg(u, 0.05 * d, 0.7 * d)
-        cam(c, 0.85, 540, 1130, t=t); house(c, t)
+        cam(c, 0.85, 540, 1010, t=t); house(c, t)
         bolt(c, 640, 650, HIT[0], HIT[1], 1.0, 1.0 - seg(u, 0.3 * d, 0.6 * d))
         for j in range(3):
             ph = (u * 0.8 + j / 3) % 1.0
@@ -104,15 +104,15 @@ def shot(c, i, u, d, t):
         cam(c, 1.0, CX, 1100, t=t); dark(c); floor(c, FL)
         k = seg(u, 0.2 * d, 0.5 * d)
         # left: a hand on the tap
-        tp = skia.Path(); tp.moveTo(80, 900); tp.lineTo(260, 900); tp.lineTo(260, 960); stroke(c, tp, CYAN, 10, 1.0, glow=0.5)
+        tp = skia.Path(); tp.moveTo(306, 800); tp.lineTo(306, 1090); tp.moveTo(306, 1052); tp.lineTo(360, 1052); tp.lineTo(360, 1090); stroke(c, tp, CYAN, 10, 1.0, glow=0.5)
         s = 1.4; hp1 = (200, FL - LEG * s)
-        figure(c, hp1, s, t, 1.0, facing=1, gaze=0.3, tremble=k, hands=(None, (262, 975)))
-        current(c, [(80, 900), (262, 975), point(hp1, s, 1, 0, 0, -60), (200, FL)], t, a=k)
+        figure(c, hp1, s, t, 1.0, facing=1, gaze=0.3, tremble=k, hands=(None, (300, 1056)))
+        current(c, [(306, 800), (306, 1052), point(hp1, s, 1, 0, 0, -60), (200, FL)], t, a=k)
         # right: a phone on its charger
         stroke(c, line((1000, 1300), (930, 1300)), WHITE, 5, 1.0)
         sk = skia.Path(); sk.addRoundRect(skia.Rect.MakeLTRB(980, 1270, 1040, 1330), 8, 8); stroke(c, sk, WHITE, 5, 1.0)
-        hp2 = (720, FL - LEG * s); ear = point(hp2, s, 1, 0, *EAR)
-        figure(c, hp2, s, t, 1.0, facing=1, gaze=0.3, tremble=k, hands=(None, ear))
+        hp2 = (720, FL - LEG * s); ear = point(hp2, s, 1, 0, EAR[0] + 24, EAR[1] + 6)
+        figure(c, hp2, s, t, 1.0, facing=1, gaze=0.3, tremble=k, hands=(ear, None))
         cb = skia.Path(); cb.moveTo(ear[0] + 10, ear[1] + 40); cb.quadTo(900, 1500, 930, 1300); stroke(c, cb, WHITE, 4, 1.0)
         phone(c, ear[0] + 12, ear[1] + 10, 0.25, t)
         current(c, [(1000, 1300), (930, 1300), (900, 1420), (ear[0] + 10, ear[1] + 40), point(hp2, s, 1, 0, 0, -60), (720, FL)], t, a=k)
@@ -124,11 +124,11 @@ def shot(c, i, u, d, t):
         sk = skia.Path(); sk.moveTo(600, 1150); sk.lineTo(640, 1300); sk.lineTo(940, 1300); sk.lineTo(980, 1150); stroke(c, sk, WHITE, 7, 1.0)
         for j in range(3): stroke(c, circle(700 + 90 * j, 1200, 40), DIM, 5, 1.0)
         xmark(c, 790, 950, 70, seg(u, 0.5 * d, 0.7 * d), 1.0, w=14)
-    elif i == 7:                                 # two: no phone calls while it is on the charger
+    elif i == 7:                                 # two: no phone calls while it is on the charger: unplug it
         cam(c, 1.0, CX, 1100, t=t); dark(c)
         k = smooth(seg(u, 0.45 * d, 0.7 * d))
         phone(c, 400, 1100, 1.0, t)
-        cb = skia.Path(); cb.moveTo(400, 1290); cb.quadTo(400, 1450, lerp(700, 900, k), 1450); stroke(c, cb, WHITE, 6, 1.0)
+        cb = skia.Path(); cb.moveTo(400, 1290); cb.quadTo(400, 1450, lerp(880, 700, k), 1450); stroke(c, cb, WHITE, 6, 1.0)
         sk = skia.Path(); sk.addRoundRect(skia.Rect.MakeLTRB(880, 1400, 960, 1500), 10, 10); stroke(c, sk, WHITE, 6, 1.0)
         xmark(c, 700, 900, 60, seg(u, 0.1 * d, 0.3 * d) * (1 - k), 1.0, w=12)
         check(c, 700, 900, 50, seg(u, 0.75 * d, 0.9 * d))

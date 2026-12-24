@@ -115,13 +115,13 @@ def shot(c, i, u, d, t):
         cz = skia.Path(); cz.moveTo(CORNER[0], CORNER[1] + 140); cz.quadTo(CORNER[0] + 20, CORNER[1] + 20, CORNER[0] + 140, CORNER[1]); cz.lineTo(CORNER[0], CORNER[1]); cz.close()
         fill(c, cz, RED, 0.35 * seg(k, 0.3, 0.7)); stroke(c, cz, RED, 4, seg(k, 0.3, 0.7), glow=1.0)
     elif i == 5:                                 # the driver cannot see what is beside that wheel
-        cam(c, 1.2, 600, 1010, t=t); streets(c, t)
+        cam(c, 1.2, 600, 900, t=t); streets(c, t)      # sight lines stay below the caption
         phi = 0.5
         truck_top(c, phi, t, blind=1.0)
         r, h = pose(phi); cabp = (r[0] + h[0] * (LL + 50), r[1] + h[1] * (LL + 50))
         n = (h[1], -h[0])
         for sgn in (-1, 1):
-            end = (cabp[0] + h[0] * 420 + n[0] * sgn * 200, cabp[1] + h[1] * 420 + n[1] * sgn * 200)
+            end = (cabp[0] + h[0] * 270 + n[0] * sgn * 128, cabp[1] + h[1] * 270 + n[1] * sgn * 128)
             stroke(c, line(cabp, end), GREEN, 4, 0.7, glow=0.6, dash=(14, 10))
         walker(c, *PED, t, fear=0.6)
         xmark(c, PED[0] + 120, PED[1] + 100, 40, seg(u, 0.3 * d, 0.5 * d), 1.0, w=9)
