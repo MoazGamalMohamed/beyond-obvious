@@ -87,7 +87,7 @@ def shot(c, i, u, d, t):
         profile(c, 440, 1450, 1.2, -32, t, flow=1.0, inner=1.0)
     elif i == 6:                                 # one: tip your head a little forward
         k = smooth(seg(u, 0.1 * d, 0.6 * d))
-        cam(c, 1.0, CX, 1060, t=t); dark(c)
+        cam(c, 1.0, lerp(430, CX, smooth(seg(u, 0.1 * d, 0.5 * d))), 1060, t=t); dark(c)
         profile(c, 440, 1450, 1.2, lerp(-32, 14, k), t, front=seg(k, 0.6, 1.0), inner=1.0)
         bw = skia.Path(); bw.moveTo(700, 1500); bw.lineTo(730, 1580); bw.lineTo(870, 1580); bw.lineTo(900, 1500); stroke(c, bw, WHITE, 6, k)
         check(c, 860, 760, 45, seg(u, 0.7 * d, 0.9 * d))

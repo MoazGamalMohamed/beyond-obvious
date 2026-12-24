@@ -104,10 +104,10 @@ def shot(c, i, u, d, t):
         cam(c, 1.0, CX, 1100, t=t); dark(c); floor(c, FL)
         k = seg(u, 0.2 * d, 0.5 * d)
         # left: a hand on the tap
-        tp = skia.Path(); tp.moveTo(306, 800); tp.lineTo(306, 1090); tp.moveTo(306, 1052); tp.lineTo(360, 1052); tp.lineTo(360, 1090); stroke(c, tp, CYAN, 10, 1.0, glow=0.5)
+        tp = skia.Path(); tp.moveTo(342, 800); tp.lineTo(342, 1270); tp.moveTo(342, 1236); tp.lineTo(396, 1236); tp.lineTo(396, 1274); stroke(c, tp, CYAN, 10, 1.0, glow=0.5)
         s = 1.4; hp1 = (200, FL - LEG * s)
-        figure(c, hp1, s, t, 1.0, facing=1, gaze=0.3, tremble=k, hands=(None, (300, 1056)))
-        current(c, [(306, 800), (306, 1052), point(hp1, s, 1, 0, 0, -60), (200, FL)], t, a=k)
+        figure(c, hp1, s, t, 1.0, facing=1, gaze=0.3, tremble=k, hands=(None, (340, 1238)))
+        current(c, [(342, 800), (342, 1236), point(hp1, s, 1, 0, 0, -60), (200, FL)], t, a=k)
         # right: a phone on its charger
         stroke(c, line((1000, 1300), (930, 1300)), WHITE, 5, 1.0)
         sk = skia.Path(); sk.addRoundRect(skia.Rect.MakeLTRB(980, 1270, 1040, 1330), 8, 8); stroke(c, sk, WHITE, 5, 1.0)
@@ -157,7 +157,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("أسهل طريق للأرض", 0.0, color=YEL, px=104)
     elif i == 4: C("المواسير والسلوك… طريق جاهز", 0.0, color=YEL, px=84)
     elif i == 5: C("حنفية أو تليفون في الشاحن", 0.0, color=RED, px=90)
-    elif i == 6: step(c, u, 1); C("ما تستحماش… ولا تغسل مواعين", 0.3, color=GREEN, px=82)
+    elif i == 6: step(c, u, 1); C("ما تستحماش… وما تغسلش مواعين", 0.3, color=GREEN, px=82)
     elif i == 7: step(c, u, 2); C("ولا تليفون في الشاحن", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 3); C("ابعد عن الشبابيك والبيبان الحديد", 0.3, color=GREEN, px=76)
     elif i == 9: C("نص ساعة بعد آخر رعد", 0.0, color=GREEN, px=100)

@@ -137,7 +137,7 @@ def shot(c, i, u, d, t):
     elif i == 2: C("والنار طلعت ناحية وشك", 0.0, color=RED, px=96)
     elif i == 3: C("النار عايزة أكسجين", 0.0, color=YEL, px=104)
     elif i == 4: C("بتجري… فبتاخد أكسجين أكتر وتكبر", 0.0, color=RED, px=78)
-    elif i == 5: C("النار بتطلع لفوق… ناحية وشك", 0.0, color=YEL, px=84)
+    elif i == 5: C("النار بتروح لفوق… ناحية وشك", 0.0, color=YEL, px=84)
     elif i == 6: step(c, u, 1); C("اقف مكانك… ما تجريش", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("انزل على الأرض… وغطي وشك", 0.3, color=GREEN, px=88)
     elif i == 8: step(c, u, 3); C("اتقلب لحد ما النار تطفى", 0.3, color=GREEN, px=96)

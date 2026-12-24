@@ -141,14 +141,14 @@ def shot(c, i, u, d, t):
         outro(c, u, d, i, t)
     c.restore()
 
-    if i == 0: C("شغلت العربية… والباب مقفول", -1.0, px=86)
+    if i == 0: C("شغلت الموتور… والباب مقفول", -1.0, px=86)
     elif i == 1: C("دقيقتين بس عشان تسخن", 0.0, color=YEL, px=96)
     elif i == 2: C("راسك تقلت ونمت", 0.0, color=RED, px=108)
     elif i == 3: C("غاز ما لوش لون ولا ريحة", 0.0, color=CO, px=92)
     elif i == 4: C("بيمسك في الدم بدل الأكسجين", 0.0, color=RED, px=84)
-    elif i == 5: C("درجة قاتلة في دقايق", 0.0, color=RED, px=100)
+    elif i == 5: C("ممكن يقتلك في دقايق", 0.0, color=RED, px=100)
     elif i == 6: step(c, u, 1); C("عمرك ما تشغل موتور في مكان مقفول", 0.3, color=RED, px=74)
-    elif i == 7: step(c, u, 2); C("طلع العربية بره الأول", 0.3, color=GREEN, px=94)
+    elif i == 7: step(c, u, 2); C("ما تشغلش الموتور جوه", 0.3, color=GREEN, px=94)
     elif i == 8: step(c, u, 3); C("صداع ودوخة؟ اطلع في الهوا", 0.3, color=GREEN, px=84)
     elif i == 9: C("طلعه بره… واطلب الإسعاف", 0.0, color=GREEN, px=90)
 

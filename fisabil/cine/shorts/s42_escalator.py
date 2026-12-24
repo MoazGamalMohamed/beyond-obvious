@@ -152,7 +152,7 @@ def shot(c, i, u, d, t):
         c.drawCircle(bx, by, 26, skia.Paint(AntiAlias=True, Color=col(RED)))
         glow_blob(c, bx, by, 80, RED, 0.4 + 0.4 * k)
         palm(c, lerp(bx + 220, bx + 30, smooth(seg(u, 0.05 * d, 0.3 * d))), by + 10, 0.9, ang=180)
-        check(c, bx - 120, by - 220, 42, seg(u, 0.5 * d, 0.7 * d))
+        check(c, bx - 190, by - 70, 42, seg(u, 0.5 * d, 0.7 * d))
     elif i == 9:                                 # and children: their hand in yours
         k = seg(u, 0.0, d)
         x = lerp(220, 330, k)
@@ -173,7 +173,7 @@ def shot(c, i, u, d, t):
     elif i == 2: C("لحد ما توصل لآخره", 0.0, color=RED, px=104)
     elif i == 3: C("السلالم بتتحرك… والجنب ثابت", 0.0, color=YEL, px=84)
     elif i == 4: C("والموتور ما بيقفش", 0.0, color=RED, px=104)
-    elif i == 5: C("المشط بيسحب لتحت", 0.0, color=RED, px=104)
+    elif i == 5: C("بيسحب أي حاجة لتحت", 0.0, color=RED, px=100)
     elif i == 6: step(c, u, 1); C("اقف في نص السلمة", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("اربط رباط جزمتك… ولم هدومك", 0.3, color=GREEN, px=82)
     elif i == 8: step(c, u, 3); C("زرار الوقوف الأحمر", 0.3, color=GREEN, px=100)
