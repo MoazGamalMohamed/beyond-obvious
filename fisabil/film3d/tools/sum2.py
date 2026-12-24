@@ -9,6 +9,7 @@ for p in sorted(glob.glob(W+'ear_*.log')):
         if int(k)<MT.get(str(i),0): continue
         BB=re.findall(r'BOTH\s+(\S+): (.*)',m[5])
         if m[2]!='OK' and BB and all(w.endswith('هْ') and re.fullmatch(r'ear1 \[h\]->\[-\]\s+ear2 \[h\]->\[-\]\s*',r) for w,r in BB): ok.setdefault(i,[]).append((int(m[4])+len(BB),k));continue
+        if m[2]!='OK' and BB and all('مْب' in w and re.fullmatch(r'ear1 \[m\]->\[n\]\s+ear2 \[m\]->\[n\]\s*',r) for w,r in BB): ok.setdefault(i,[]).append((int(m[4])+len(BB),k));continue   # m before b: the listeners write n
         if m[2]=='OK': ok.setdefault(i,[]).append((int(m[4]),k))
         else: bad.setdefault(i,[]).append(k+': '+' ; '.join(re.sub(r'\s+',' ',x) for x in re.findall(r'BOTH\s+(.*)',m[5])))
 json.dump({i:sorted(v)[0][1] for i,v in ok.items()},open(W+'best.json','w'))
