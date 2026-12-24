@@ -39,10 +39,10 @@ jobs:
   take:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 80   # a healthy CPU take finishes in 15-45 min; some hang for hours and block the 20-job limit
+    timeout-minutes: 75   # a healthy CPU take finishes in 15-45 min (a bit more on 3 threads); some hang and block the 20-job limit
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 4   # runners are shared with the films, which come first
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
@@ -58,7 +58,12 @@ jobs:
         env:
           EP: ${{ matrix.ep }}
           IZ_SEED: ${{ matrix.seed }}
-        run: python gen_cpu_iz.py "$EP"
+          IZ_THREADS: "3"
+        # Dec 2026: 11 of 48 takes died with "runner lost communication" (CPU/RAM starved). One core stays free,
+        # the take runs niced, and if memory runs out the kernel kills the take, not the runner.
+        run: |
+          echo 500 > /proc/self/oom_score_adj || true
+          nice -n 10 python gen_cpu_iz.py "$EP"
       - uses: actions/upload-artifact@v4
         with:
           name: take-${{ matrix.ep }}-s${{ matrix.seed }}
