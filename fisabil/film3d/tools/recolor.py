@@ -14,7 +14,7 @@ CURVE = {"emerald": ((-160, -95, -40, -20, -8, 0, 10, 25, 200), (200, 180, 134, 
 # scene codes and their curve; python3 recolor.py CODE FRAMES_DIR does nothing for all others
 RULE = {**{c: "emerald" for c in ["G06", "G09"]},
         **{"L%02d" % i: "ruby" for i in range(1, 16)},
-        **{c: "dusk" for c in "G11 G12 H07 H09 H10 H11 H15 I01 I02 I03 I04 I05 I06 I07 I08 I10 I12 I13 J07 J10 N10 N14".split()}}
+        **{c: "dusk" for c in "G11 G12 H07 H09 H10 H11 H15 I01 I02 I03 I04 I05 I06 I07 I08 I10 I11 I12 I13 J07 J10 N10 N14".split()}}
 NAME = RULE.get(sys.argv[1], sys.argv[1])
 if NAME not in CURVE:
     sys.exit(0)
