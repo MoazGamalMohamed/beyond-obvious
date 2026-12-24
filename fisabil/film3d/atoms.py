@@ -71,9 +71,9 @@ def atom(who, loc=(0, 0, 0), rz=0., R=.33):
         p = K.empty("%s_pup.%d" % (who, k), (0, -ey * .86, 0), e)
         K.prim("uv_sphere", "pu", ink, p, scale=(.125, .04, .155), segments=32, ring_count=20)
         K.prim("uv_sphere", "hl", K.pbr("hl", (1, 1, 1), .2, emit=(1, 1, 1), es=1.), p, loc=(-.045, -.035, .06), scale=(.035, .012, .04), segments=16, ring_count=10)
-        l = K.empty("%s_lid.%d" % (who, k), (0, 0, 0), e)
-        l.scale = (ex * 1.09, ey * 1.16, ez * 1.07)
-        half("%s_lidm.%d" % (who, k), lidm, l, True)
+        q = K.empty("%s_lids.%d" % (who, k), (0, 0, 0), e)          # the turn happens in the unit ball, the flattening after it: the lid stays on the eye at every angle
+        q.scale = (ex * 1.08, ey * 1.34, ez * 1.07)
+        half("%s_lidm.%d" % (who, k), lidm, K.empty("%s_lid.%d" % (who, k), (0, 0, 0), q), True)
         w = K.empty("%s_brow.%d" % (who, k), (0, -.10, ez + .13), e)
         K.tube("brow", [(-ex * .85, .04, -.02), (0, 0, .045), (ex * .85, .04, -.02)], .042, ink, w)
     M = K.empty(who + "_mouth", (0, -.915, -.34), B)
