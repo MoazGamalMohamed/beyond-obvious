@@ -28,7 +28,7 @@ export async function makeIdrisi() {
   const ex = b.expr.bind(b); b.expr = o => ex({ ...o, happy: (o.happy || 0) * .55 }); return b;
 }
 export async function makeRoger() {
-  const b = await makeScholar({ name: 'R', tops: [[0, '#0c2c26'], [.3, '#12483e'], [.7, '#1a6456'], [1, '#22786a']], topShade: '#4a9084', sleeve: '#1a6456', robe: '#165a4e', mantle: '#8a2420', inner: '#0a221e', tunic: '#c8742c', sash: '#f0b83c', knot: '#d8982c', gold: '#f4bc40', brow: ['#5a2410', '#9a4a20', '#d07c3c'], head: 1.16, turban: {}, beard: { dark: ['#6a2a10', '#a85224', '#e08c4a'], grey: ['#8a3c18', '#c46c34', '#f0a864'], len: .062 } });
+  const b = await makeScholar({ name: 'R', tops: [[0, '#0c2c26'], [.3, '#12483e'], [.7, '#1a6456'], [1, '#22786a']], topShade: '#4a9084', sleeve: '#1a6456', robe: '#165a4e', mantle: '#8a2420', inner: '#2a6e5e', tunic: '#c8742c', sash: '#f0b83c', knot: '#d8982c', gold: '#f4bc40', brow: ['#5a2410', '#9a4a20', '#d07c3c'], head: 1.16, turban: {}, beard: { dark: ['#6a2a10', '#a85224', '#e08c4a'], grey: ['#8a3c18', '#c46c34', '#f0a864'], len: .062 } });
   b.turban.visible = false; const hd = b.raw('head'), H = new THREE.Group(); hd.add(H); const R = rnd(61), c1 = ['#7a3214', '#b85c28', '#f09c54'], c2 = ['#602610', '#984820', '#cc7c3c'];
   const cap = M(new THREE.SphereGeometry(1, 28, 20), '#a04c20', 0); cap.scale.set(.103, .1, .11); cap.position.set(0, .11, .012); H.add(cap);
   for (let i = 0; i < 15; i++) { const q = i / 14 * 2 - 1, x = q * .085, w = Math.sqrt(Math.max(.05, 1 - q * q * .8)); H.add(lock([V(x * .3, .206, .0), V(x * .8, .196 * (.96 + .04 * w), -.066 * w), V(x * 1.12, .16 - .012 * q * q, -.102 * w), V(x * 1.26, .128, -.098 * w + .012)], .0195, i % 3 ? c1 : c2, .5)); }
