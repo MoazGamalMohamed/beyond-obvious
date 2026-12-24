@@ -218,9 +218,9 @@ def s_wall(S, T):
     def anim(t, lt, u):
         l_ = .16 * math.sin(2.6 * t) * (1 + .6 * u)
         for i, e in enumerate(SS):
-            e.location = (.02 + l_ * (.10 * i + .035 * i * i * .35), 1.80, .72 + .215 * i)
+            e.location = (.40 + l_ * (.10 * i + .035 * i * i * .35), 1.80, .72 + .215 * i)
             e.rotation_euler = (0, l_ * (.35 + .10 * i), .5 * i)
-        bu(T, t, lt, b, .0, 2.2, .10, z=.02 + .02 * abs(math.sin(5 * t)), look=(.8 * math.sin(2.6 * t), .6), wide=1.1, brow=-.7, tilt=-.8 * l_, arms=(1.42, 1.42), blink=lt - 1.)
+        bu(T, t, lt, b, .0, 2.2, .10, z=.02 + .02 * abs(math.sin(5 * t)), look=(.8, .6), wide=1.1, brow=-.7, tilt=-.8 * l_, arms=(.9, 1.5), blink=lt - 1.)
         dolly(u, (-.65, -.45, 1.15), (.30, -.65, 1.30), (0, 2.4, 1.18), (0, 2.4, 1.28), 22, (.04, -.04))
         return {}
     return anim
@@ -282,7 +282,10 @@ def s_one(S, T):
     box(R.CREAM(), None, (0, 5, -.05), (14, 16, .1))
     key(1.2, (0, 2.6, 1.))
     z = R.ziad((-1.05, 2.8, 0), .45)
-    N_ = U.number("1", 2.1, R.GOLD(), None, (0, 0, 0), ext=.12)
+    N_ = K.empty("one", (0, 0, 0))
+    box(R.GOLD(), N_, (0, 0, 0), (.24, .22, 1.48), bevel=.02)
+    box(R.GOLD(), N_, (-.17, 0, .53), (.22, .22, .52), bevel=.02).rotation_euler = (0, .72, 0)
+    box(R.GOLD(), N_, (0, 0, -.68), (.72, .24, .13), bevel=.02)
     RP = [K.tube("rp1", [(x, 3.2, 1.5), (x, 3.2, 8)], .012, R.TERRA(), None) for x in (.42, .60)]
     m = Mumu("stone", .42)
 

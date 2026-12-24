@@ -42,3 +42,6 @@ if __name__ == "__main__":
     ink("comet", "مذنّب؟", GREEN)
     ink("aster", "كويكب", RUST)
     sheet("mumu", [("مومو", .48, 330, RUST)], 900, 550, (232, 212, 164), GREEN)
+    im = Image.new("RGB", (1500, 675), (232, 212, 164))
+    words(ImageDraw.Draw(im), (750, 330), "أهلا يا مومو!", 300, RUST)
+    im.save(OUT + "s36_welcome.png")

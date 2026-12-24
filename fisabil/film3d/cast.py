@@ -68,8 +68,10 @@ def act(t, amp=0., look=(0, 0), wide=0., brow=0., yaw=0., tilt=0., nod=0., arms=
     c = 1. if not 0 <= blink < .18 else max(.06, abs(1 - blink / .09))
     for s in (-1, 1):
         O["b_eye.%d" % s].scale = (1 + .16 * wide, 1, (1 + .26 * wide) * c)
-        O["b_pup.%d" % s].location = (look[0] * .042, -.045 + .006 * abs(look[0]), look[1] * .042)
-        O["b_pup.%d" % s].scale = (1 - .3 * wide,) * 3
+        x, z = look[0] * .042, look[1] * .042                      # the pupil rides on the eyeball: it never sinks into it
+        O["b_pup.%d" % s].location = (x, .010 - .055 * math.sqrt(max(.2, 1 - (x / .098) ** 2 - (z / .108) ** 2)), z)
+        q_ = max(.62, 1 - .3 * wide)
+        O["b_pup.%d" % s].scale = (q_, 1, q_)
         O["b_brow.%d" % s].rotation_euler = (0, s * .45 * -brow, 0)
         O["b_brow.%d" % s].location.z = .105 + .02 * wide + (.02 if brow < 0 else 0)
         O["b_arm.%d" % s].rotation_euler = (-arms[0 if s < 0 else 1], 0, 0)

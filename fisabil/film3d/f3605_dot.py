@@ -153,7 +153,7 @@ def s_far(S, T):
         y = lerp(2.2, 58, k ** 2.2)
         m.set((lerp(.1, .8, k), y, lerp(1.1, 5.0, k)), .6 * t, 1.)
         d.location = (lerp(.1, .8, k), y, lerp(1.1, 5.0, k))
-        d.scale = ((.001 + .16 * seg(k, .55, 1.)),) * 3
+        d.scale = ((.001 + .30 * seg(k, .30, 1.)),) * 3
         rg.location.y = lerp(-3, .10, ease(seg(u, .62, .82)))
         rg.location.z = lerp(1.1, 1.20, u)
         dolly(u, (-.15, -.7, 1.2), (.05, -.9, 1.15), (.05, 3, 1.1), (.05, 3, 1.38), 24, (.10, -.02))
