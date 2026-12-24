@@ -183,6 +183,9 @@ def ctx_spell(text):
     text = re.sub(r"((?:في|من|على)\s+)شمال(?=\s+ال?[\u0621-\u064A])", lambda m: m.group(1) + "شَمال", text)
     # «فرق الكورة» = teams: «فِرَق» (kasra on ف); «فرق» alone = difference (فَرْق, his Dec 19 note)
     text = re.sub(r"(?<![\u0621-\u064A])فرق(?=\s+(?:ال)?(?:كورة|شغل|عمال|علما|بحث|إنقاذ))", "فِرَق", text)
+    # moaz Dec 24 20:23Z (A19 L3 «شبه فروع الشجر»): «شبه X» = looks like X = «شَبَه» (fatha on ش AND ب); each use keeps
+    # its own context, so «شبه جزيرة» (peninsula) / «شبه مستحيل» (almost) stay «شِبْه»
+    text = re.sub(r"(?<![\u0621-\u064A])(و?)شبه(?=\s+(?!جزيرة|مستحيل|منحرف|متأكد)[\u0621-\u064A])", lambda m: m.group(1) + "شَبَه", text)
     return re.sub(r"(^|(?<=\s))()ولا(?=\s)", _wala, text)
 
 

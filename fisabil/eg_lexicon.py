@@ -1303,3 +1303,6 @@ LEX.update({"قطعوه": ("قَطَّعُوه", "cut stone = قطّع, shadda o
             "سخن": ("سُخْن", "light س (P017 Dec 20 heard heavy ص)", "moaz")})
 
 LEX.update({"تتحرق": ("تِتْحِرِق", "gets burned (f.)", "author")})
+
+LEX.update({"شَبَه": ("شَبَه", "looks like (moaz Dec 24 A19 «شبه فروع الشجر»: fatha on ش and ب)", "moaz")})
+FIRST_MODE["شَبَه"] = "diac"

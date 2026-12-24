@@ -1,45 +1,66 @@
 {
- "shards": 4,
+ "shards": 5,
  "jobs": [
   {
-   "code": "FS-P041",
-   "base": "gpu_takes_d16/FS-P041",
-   "line": 4,
+   "code": "FS-A19",
+   "base": "gpu_takes_d16/FS-A19",
+   "line": 3,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P041 L4 reword «إيدك تتحرق» (airs Jan 7)"
+   "why": "moaz Dec 24 20:23Z: «شَبَه» fatha ش+ب (airs Dec 25 17Z)"
   },
   {
-   "code": "FS-P047",
-   "base": "gpu_takes_d16/FS-P047",
-   "line": 9,
+   "code": "FS-A19",
+   "base": "gpu_takes_d16/FS-A19",
+   "line": 3,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P047 L9 reword «تحت الحنفية تلت ساعة» (no دقيقة)"
+   "why": "moaz Dec 24 20:23Z: «شَبَه» fatha ش+ب (airs Dec 25 17Z) [backup]"
   },
   {
-   "code": "FS-P041",
-   "base": "gpu_takes_d16/FS-P041",
-   "line": 4,
+   "code": "FS-A19",
+   "base": "gpu_takes_d16/FS-A19",
+   "line": 5,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P041 L4 reword «إيدك تتحرق» (airs Jan 7) [backup]"
+   "ref": {
+    "wav": "refs_ep/A19_E_L0L2.wav",
+    "text": "البرق لَو ضَرَبْنِي، خَلَاص كِدَه؟ بِجَدّ؟ طَب وِبِيِبْأَى فِيه أثر؟",
+    "who": "E"
+   },
+   "why": "moaz Dec 24 20:23Z: third voice on «سبعة» → clone her own L0+L2"
   },
   {
-   "code": "FS-P047",
-   "base": "gpu_takes_d16/FS-P047",
-   "line": 9,
+   "code": "FS-A19",
+   "base": "gpu_takes_d16/FS-A19",
+   "line": 5,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "P047 L9 reword «تحت الحنفية تلت ساعة» (no دقيقة) [backup]"
+   "ref": {
+    "wav": "refs_ep/A19_E_L0L2.wav",
+    "text": "البرق لَو ضَرَبْنِي، خَلَاص كِدَه؟ بِجَدّ؟ طَب وِبِيِبْأَى فِيه أثر؟",
+    "who": "E"
+   },
+   "f0": 254,
+   "why": "A19 L5 third voice, ref + f0 254 (her L2)"
+  },
+  {
+   "code": "FS-A19",
+   "base": "gpu_takes_d16/FS-A19",
+   "line": 5,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "A19 L5 third voice, plain whole line"
   }
  ]
 }
