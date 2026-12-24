@@ -362,6 +362,8 @@ def light(kind, loc, energy, col=(1, 1, 1), size=1., tgt=None, parent=None, angl
         l.angle = size
     o = link(bpy.data.objects.new(kind, l), parent)
     o.location = loc
+    if kind == "AREA":
+        o.visible_camera = False                 # its dark back must never stand in the picture
     if tgt is not None:
         o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     return o
