@@ -42,12 +42,17 @@ try:
     import roost as N0
     import milky as Y0
     from milky import Milk, Boat, insp, room, BRAS, IVOR, LUM, OLIV, STEEL
-    from roost import Car, Crow, Flock, Half, Leaves, SHELL, BARK, COPP, FEAT, BEAK, aim, chimney, disguise, fug, litter, mask, masked, noscrew, nut, ridge, roofs, screw, tree, wanted, ziad
+    from roost import Car, Crow, Flock, Half, Leaves, HTAN, RUBB, STONE9, SHELL, BARK, COPP, FEAT, BEAK, aim, chimney, disguise, fug, litter, mask, masked, noscrew, nut, ridge, roofs, screw, tree, wanted, ziad
     from circus import Dab, Lens, Capsule, Public, master, tent, spot, moss, drops, ground, tophat, earth, DROP, GLASS, GREEN, HONEY, HON2, SAND, GOLDF
     from rogue import GOLD, IRON, RL, RR, ball, cyl, dolly, ease, folk, l3, lerp, mat, ring, seg
 except ImportError:            # finish.py reads this file outside Blender
     pass
 PI = math.pi
+
+
+def hnd(q, a, y=-.16):
+    """Where a person's hand is when the arm is lifted by a (0 hangs down, PI / 2 straight out, PI up); q = +1 screen right, -1 left."""
+    return (q * (.26 + .32 * math.sin(a)), y, .80 - .38 * math.cos(a))
 SOURCES = [(7, 7, "National Wildlife")]
 
 
@@ -162,7 +167,7 @@ def s_window(S, T):
         ps = seg(u, .0, .1) * (1 - seg(u, .36, .46))
         zi(T, t, z, (lerp(.32, .50, ps), lerp(-.24, -.02, ps), lerp(1.0, 1.42, ps), .1, .2), (lerp(-.28, -.46, aw), lerp(-.18, -.30, aw), lerp(1., 1.18, aw), -.2, .5), 1, yaw=lerp(1.35 + .25 * math.sin(3 * t), -.15, aw), pitch=-.03, brows=.3 + .6 * aw, blink=lt - 2.2)
         z.rotation_euler = (0, 0, lerp(1.1, .1, aw))
-        dolly(u, (-.65, -.35, 1.60), (.35, .15, 1.50), (.0, 4.8, 1.45), (.15, 5, 1.45), 23, (.04, -.05))
+        dolly(u, (-.65, -.35, 1.60), (.35, .15, 1.50), (-.1, 4.8, 1.40), (.10, 5, 1.45), 29, (.04, -.05))
         return {}
     return anim
 
@@ -175,6 +180,7 @@ def s_seven(S, T):
     _, Q = tree((0, 5.4, 0), 1.45, 11, .9)
     tree((-4.2, 9, 0), 1.5, 12, 1.1, 1)
     tree((4.6, 10, 0), 1.7, 13, 1.1, 2)
+    Q = [tuple(lerp(Q[2 * j][k_], Q[2 * j + 1][k_], (f_ - .55) / .30) for k_ in range(3)) for j, f_ in ((0, .92), (0, .60), (1, .34), (1, .64), (1, .94), (2, .88), (2, .52))]
     F_ = Flock(7, 0, (None, None, None, "cap", None, None, None))
     LV = Leaves(46, 7)
     NB = hb(IVOR(), None, (0, 0, -9), (.09, .008, .12), bevel=.004)
@@ -187,12 +193,12 @@ def s_seven(S, T):
         for i, (c, p) in enumerate(zip(F_.C, pl)):
             k = ease(seg(u, .10 + .08 * i, .15 + .08 * i))
             yw, lk = aim(p[:3], p[3], (.0, .3, 1.6))
-            c.put(t, p[:3], p[3], 1.05, (lk[0] * k, lk[1] * k), lerp(.2, -1., k), .9 * (.0 < u - .15 - .08 * i < .05), 0, .15 * k, .18 * (-1) ** i * k, lerp(1.2 * (-1) ** i, yw, k), .8)
+            c.put(t, p[:3], p[3], .92, (lk[0] * k, lk[1] * k), lerp(.2, -1., k), .9 * (.0 < u - .15 - .08 * i < .05), 0, .15 * k, .18 * (-1) ** i * k, lerp(1.2 * (-1) ** i, yw, k), .8)
         x, y, z_, r = pl[3]
         w = .015 * math.sin(18 * t)
         NB.location, NB.rotation_euler = (x + .24, y - .30, z_ + .20), (-.5, .15, .2)
         PC.location, PC.rotation_euler = (x + .20 + w, y - .42, z_ + .27 + .5 * w), (.6, -.5, 0)
-        dolly(ease(u), (-.75, .25, .55), (.45, .75, 1.95), (.0, 5.0, 2.0), (.0, 5.2, 2.75), lerp(24, 28, u), (-.09, .06))
+        dolly(ease(u), (-.75, .25, .55), (.45, .75, 1.95), (.0, 5.0, 2.0), (.0, 5.2, 2.75), lerp(27, 31, u), (-.09, .06))
         return {}
     return anim
 
@@ -226,7 +232,7 @@ def s_lamp(S, T):
 
     def anim(t, lt, u):
         LP.rotation_euler = (0, .20 * math.sin(2.4 * t), 0)
-        g = lerp(-1.0, .55, ease(u))
+        g = lerp(-1.25, -.95, ease(u))
         z.location = (.35 + 1.45 * math.sin(g) - .15, 4.7 - 1.05 * math.cos(g) * .55, 0)
         z.rotation_euler = (0, 0, .55 - .75 * u)
         s = ease(seg(u, .40, .52))
@@ -234,7 +240,7 @@ def s_lamp(S, T):
         bu(T, t, lt, b, .35, 4.6, -.15, z=.42, look=(-.8, .2 * math.sin(3 * t)), wide=1.2, brow=1.3, tilt=.05 * math.sin(30 * t), nod=.10, arms=(.9, .9), blink=lt - 2.4)
         HD.location.x = .04 * math.sin(9 * t) * (u > .35)
         AR.rotation_euler = (0, -.12 * math.sin(8 * t), 0)
-        dolly(u, (-.65, -.35, 1.95), (.45, -.15, 1.45), (.25, 4.8, 1.18), (.45, 4.9, 1.15), 23, (.05, -.05))
+        dolly(u, (-.65, -.35, 1.95), (.45, -.15, 1.45), (.35, 4.8, 1.12), (.55, 4.9, 1.10), 31, (.05, -.05))
         return {}
     return anim
 
@@ -441,7 +447,7 @@ def s_seasons(S, T):
         CK.rotation_euler = (0, g, 0)
         h = Vector((.02 + .22 * math.sin(g), 4.44, 1.15 + .22 * math.cos(g)))
         zi(T, t, z, (h.x + .75, h.y - 4.1, h.z, .1, .1), (-.40, -.25, 1.12 + .05 * math.sin(4 * t), -.1, .5), 1, yaw=lerp(.6, .1, seg(u, .5, .6)), brows=.9, blink=lt - 1.9)
-        dolly(u, (-.35, .15, 1.65), (.65, .55, 1.55), (.25, 4.8, 1.42), (.55, 4.9, 1.40), lerp(23, 25, u), (.04, -.04))
+        dolly(u, (-.35, .15, 1.65), (.65, .55, 1.55), (.20, 4.8, 1.32), (.45, 4.9, 1.38), lerp(28, 31, u), (.04, -.04))
         return {}
     return anim
 
@@ -455,7 +461,7 @@ def s_ring(S, T):
     hb(K.pbr("n_hsw", (.62, .44, .20), .9, bump=.5), None, (0, 4.3, -1.55), (1.6, .75, 1.0), bevel=0)
     for q in (-1, 1):
         cyl(O.WOOD(0), None, (q * 2.9, 5.6, .6), .06, 5.)
-        hb(O.WOOD(0), None, (q * 2.9, 5.6, 2.6), (.5, .05, .05), bevel=.01)
+        hb(O.WOOD(0), None, (q * 2.9, 5.6, 3.12), (.42, .05, .05), bevel=.01)
     WR = [[(x, 5.6 - .02, 2.66 - .30 * (1 - (x / 2.9) ** 2) - .32 * j) for x in np.linspace(-2.9, 2.9, 30)] for j in (0,)]
     for w_ in WR:
         K.tube("wir", w_, .014, INK(), None)
