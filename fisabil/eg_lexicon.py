@@ -1314,3 +1314,6 @@ LEX.update({"عرق": ("عَرَق", "sweat (moaz)", "moaz"), "العرق": ("ا
 
 # Dec 25: align with moaz's own readings (his recordings): luHdaha, biyuuSal
 LEX.update({"لوحدها": ("لُوحْدَهَا", "by itself (f.), moaz luHdaha", "moaz"), "بيوصل": ("بِيُوصَل", "arrives, moaz biyuuSal", "moaz")})
+
+LEX.update({"وجلدك": ("وِجِلْدَك", "and your skin", "author")})
+LEX.update({"ومبلول": ("وِمَبْلُول", "and wet", "author")})
