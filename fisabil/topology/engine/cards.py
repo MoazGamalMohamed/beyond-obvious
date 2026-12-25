@@ -1,5 +1,6 @@
 """cards.py: cuttings from papers for card.js. LNN/cards.py names the passages and calls these tools.
 quote   the sentence itself, word for word, set in type with its full reference (papers without a free PDF); the phrases are marked
+only    a short sentence alone, nothing of the text round it
 cut     a piece of a PDF page; marks in shares of the piece.  passage: the same, but finds the piece and the marks from the words
 PDFs lie in $PDFS, the pictures also go to $CARDJPG to be looked at"""
 import sys, os, re, json, base64, io, subprocess, tempfile
@@ -72,6 +73,14 @@ def passage(k, pdf, parts, phrases, pad=(.012, .001), dpi=300, gap=.012, rim=.00
         y += y1 - y0 + gap
     if len(marks) < len(phrases): sys.exit(f'{k}: a phrase was not found')
     save(k, im, marks)
+
+
+def only(k, pdf, page, ends, phrases, dpi=400, px=.006, py=.003):          # a short sentence alone: only the words from ends[0] to ends[1], line under line, nothing of the text round it
+    ws = words(pdf, page); L = lines_of(ws, ends); f = tempfile.mkdtemp() + '/p'; subprocess.run(['pdftoppm', '-r', str(dpi), '-f', str(page), '-l', str(page), '-png', '-singlefile', D + pdf, f], check=True, stderr=subprocess.DEVNULL); pg = Image.open(f + '.png').convert('RGB'); W, H = pg.size
+    P = [pg.crop([int(v) for v in ((a - px) * W, (b - py) * H, (c + px) * W, (d + py) * H)]) for a, b, c, d in L]; w, h = max(p.width for p in P), sum(p.height for p in P); im = Image.new('RGB', (w, h), P[0].getpixel((2, 2))); y, m = 0, []
+    for p, (a, b, c, d) in zip(P, L):
+        im.paste(p, (0, y)); m += [((q[0] - a + px) * W / w - .003, (y + (q[1] - b + py) * H) / h - .01, (q[2] - a + px) * W / w + .003, (y + (q[3] - b + py) * H) / h + .01) for t in phrases for q in lines_of(ws, t) if b - .001 < (q[1] + q[3]) / 2 < d + .001]; y += p.height
+    save(k, im, m)
 
 
 def finish():
