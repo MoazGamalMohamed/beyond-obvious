@@ -63,7 +63,11 @@ jobs:
         # the take runs niced, and if memory runs out the kernel kills the take, not the runner.
         run: |
           echo 500 > /proc/self/oom_score_adj || true
+          # Dec 25: memory log once a minute, to see whether the hung takes (silent in "Generating audio") are swapping
+          ( while sleep 60; do echo "mem $(date -u +%H:%M) $(free -m | awk '/Mem/{printf "used=%s avail=%s ", $3, $7} /Swap/{printf "swap=%s", $3}') load=$(cut -d" " -f1 /proc/loadavg)"; done ) &
+          MEMLOG=$!
           nice -n 10 python gen_cpu_iz.py "$EP"
+          kill $MEMLOG || true
       - uses: actions/upload-artifact@v4
         with:
           name: take-${{ matrix.ep }}-s${{ matrix.seed }}
