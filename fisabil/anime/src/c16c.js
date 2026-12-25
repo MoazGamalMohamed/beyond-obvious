@@ -1,5 +1,5 @@
 // Case 16, scenes 7-11: the guard with four legs, the impossible neck, the court of bones, the real crime, the empty place.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { TEAL, AMB, NIGHT, BRICK, SAND, DEEP, SKY, DUSK, OLIVE } from './c16a.js';
+import { squareFrame } from './hold.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { TEAL, AMB, NIGHT, BRICK, SAND, DEEP, SKY, DUSK, OLIVE } from './c16a.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
   const { st, lab, Y, Mr, Cv, T, L, A, B, wA, wB, V3, env, shot3, shake, addv, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, dog, drg, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13, armb, tayf, fsh, ich, meal, skel, ples, amm16, gem16, ham16, brush16, under, layers, croc, drag16, plate16, gents, folk, photo, sea15, ball15, hous, sh, cuts, two, st3, tst, sp3, pop, RP, LP, sunb, rain, mary, hills, face16, bone16: bone, web16: web } = k;
@@ -95,7 +95,7 @@ export function build(k) {
   const drwnS = g => { drwn(g, 0, 0, 1.6, 0); g.save(); g.rotate(-.2); rr(g, -340, -120, 680, 240, 22, null, 22, '#c8301c'); text(g, 'تزوير', 0, 6, 230, { fill: '#c8301c', st: [] }); g.restore(); };
   // even the expert / needs evidence
   two(120, 2, (t, f, u, d) => { st.ov(g => { fillBg(g, ...SAND); }); tayf(f, t, { pos: [0, .5, .45], ry: .05, sc: 1.8, m: ['cool'], arms: [[-.3, 0, .3], [-1.9, 0, -.1]], fore: [[0, 0, 0], [-1.0, 0, .3]], pupil: .45, lids: .6, eyes: [[.1, 0], [.1, 0]], head: [-.12, .1, 0] }); tst(); st.ov(g => { const y = 566 + 4 * Math.sin(t * 2); el(g, 962, y, 190, 30, '#24343a', 15); path13(g, g => { g.moveTo(-118 + 962, y - 6); g.lineTo(836, y - 210); g.quadraticCurveTo(962, y - 244, 1088, y - 210); g.lineTo(1080, y - 6); g.closePath(); }, '#24343a', 16); rr(g, 846, y - 58, 234, 44, 6, '#e0683a', 11); }); },
-    (t, f, u, d) => { st.ov(g => { fillBg(g, ...DEEP); bone(g, 1250, 500, 1.9, -.4 + .04 * Math.sin(t * 2)); lens2(g, 1210, 480, 190, .7); }); tayf(f, t, { pos: [-.48, .58, .4], ry: .6, sc: 1.4, m: ['cool'], arms: [[-.4, 0, .3], [-1.8, 0, .4]], pupil: .5, lids: .7, eyes: [[.6, .1], [.6, .1]], head: [0, .25, .08 * Math.sin(t * 6)] }); tst(); });
+    (t, f, u, d) => { st.ov(g => { fillBg(g, ...DEEP); bone(g, 1250, 500, 1.9, -.4 + .04 * Math.sin(t * 2)); squareFrame(g, 1210, 480, 190, .7); }); tayf(f, t, { pos: [-.48, .58, .4], ry: .6, sc: 1.4, m: ['cool'], arms: [[-.4, 0, .3], [-1.8, 0, .4]], pupil: .5, lids: .7, eyes: [[.6, .1], [.6, .1]], head: [0, .25, .08 * Math.sin(t * 6)] }); tst(); });
 
   // ===== scene 10: the real crime
   // so Mary won! / did they applaud her?
