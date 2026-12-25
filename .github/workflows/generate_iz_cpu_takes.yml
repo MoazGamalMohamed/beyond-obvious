@@ -39,7 +39,7 @@ jobs:
   take:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # a healthy CPU take finishes in 15-45 min (a bit more on 3 threads); some hang and block the 20-job limit
+    timeout-minutes: 50   # Dec 25: 10 healthy takes took 14-40 min (setup 10-17, generation 4-23); hung ones sit in "Generating audio" past 60 min
     strategy:
       fail-fast: false
       max-parallel: 2   # runners are shared: the films come first, Idiom Zoo takes at most 2
