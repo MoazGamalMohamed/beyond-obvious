@@ -1,7 +1,7 @@
 """source.py OUT : where the curvature comes from, when the whole number changes, and what the curvature does (Lecture 7; Dirac 1931, Berry 1984, Roushan et al. and Schroer et al. 2014).
   lamp     one touching point, H = x sigma_x + y sigma_y + z sigma_z. 300 closed bodies, dented by dice, some with the point inside, some without: sum of the phases of their 1280 triangles; whether the point is inside is decided by a ray that counts walls
   tables   four levels, H = A0 + x A1 + y A2 + z A3 with random tables. All points where the two lowest levels touch are searched for; whole number of the lowest level on balls of growing radius against the points inside
-  knob     the crystal of tiles.py: whole number and smallest gap against the knob delta, also with the bridges of Hefei 2023 (t0 = 0.09, tso = 0.05)
+  knob     the crystal of tiles.py: whole number and smallest gap against the knob delta, also with the bridges of the article of 2023 (Yi et al.) (t0 = 0.09, tso = 0.05)
   push     Schroedinger's equation: in a random crystal with three levels kx moves at the constant speed v. The sideways push on ky, <dH/dky> less the slope of the energy, against hbar v times the curvature; its sum over the whole surface"""
 import sys, json, time, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -48,7 +48,7 @@ if __name__ == '__main__':
     for k in range(3 if quick else 12):
         g = rng.normal(size=(4, 4, 4)) + 1j * rng.normal(size=(4, 4, 4)); A = (g + np.conj(np.swapaxes(g, 1, 2))) / 2; H = lambda P: A[0] + np.einsum('pi,ijk->pjk', P, A[1:]); Q = touching(A, rng, 150 if quick else 400, 4.); c = [round(number(H, q + .02 * B3, T3)) for q in Q]; r = np.linalg.norm(Q, axis=1); rad = np.linspace(.1, 3.5, 35 if quick else 69); C = [number(H, B4 * x, T4) for x in rad]; want = [sum(s for s, z in zip(c, r) if z < x) for x in rad]; far = np.array([abs(r - x).min() > .03 if len(r) else True for x in rad]); good += int((np.round(C) == want)[far].sum()); tot += int(far.sum()); R['tables'].append(dict(radius=rad.tolist(), C=C, want=want, points=[[*map(float, q), s] for q, s in zip(Q, c)]))
     print('random tables with four levels: %d touching points, whole number on the ball = sum of the points inside for %d of %d balls' % (sum(len(q['points']) for q in R['tables']), good, tot)); R['knob'] = {}
-    for name, b, a, D in (('ours', 1., 1., np.linspace(-6, 6, 60 if quick else 240)), ('hefei', .18, .1, np.linspace(-1, 1, 40 if quick else 160))):
+    for name, b, a, D in (('ours', 1., 1., np.linspace(-6, 6, 60 if quick else 240)), ('article', .18, .1, np.linspace(-1, 1, 40 if quick else 160))):
         C = [float(tiles(states(sheet(d, b, a), *net(40, .013, .017))[1])[..., 0].sum() / 2 / PI) for d in D]; g = [float(min(np.diff(states(sheet(d, b, a), *net(40))[0], axis=-1).min(), 1e9)) for d in D]; R['knob'][name] = dict(delta=D.tolist(), C=C, gap=g); j = [i for i in range(len(D) - 1) if round(C[i]) != round(C[i + 1])]; print('knob, bridges %s: whole number jumps between' % name, ', '.join('%.3f and %.3f (%d to %d)' % (D[i], D[i + 1], round(C[i]), round(C[i + 1])) for i in j), '; the gap closes near', ', '.join('%.2f' % D[i] for i in range(1, len(D) - 1) if g[i] < g[i - 1] and g[i] <= g[i + 1] and g[i] < .1 * max(g)))
     H = dice(3, np.random.default_rng(8)); R['push'] = {}
     for level in (0, 1):

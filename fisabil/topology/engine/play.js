@@ -1,4 +1,4 @@
-// play.js: plays a list of scenes. scene = {n: name, from: id of its first line, f: draws it, lead: seconds before that line, cut: no cross-fade}
+// play.js: plays a list of scenes. scene = {n: name, from: id of its first line, cue: place in that line ('w5' = fifth word; default its beginning), f: draws it, lead: seconds before it, cut: no cross-fade}
 // frame(t) returns the finished picture at second t, a pure function of the time
 import * as B from 'board'; import GL from 'glyphs'; import TLJ from 'timeline'; import { loadCards } from 'card';
 const X = .45;                                                                    // seconds of cross-fade between two pages
@@ -7,7 +7,7 @@ export function play(S, o = {}) {                                               
   const init = async (s = 1) => {
     await loadCards(); if (o.load) await o.load();
     cv = document.getElementById('c'); for (const c of [cv, layer = document.createElement('canvas')]) { c.width = B.W * s; c.height = B.H * s; c.getContext('2d').setTransform(s, 0, 0, s, 0, 0); }
-    B.setData(GL, TLJ); S.forEach((x, i) => { x.a = i && x.from ? B.at(x.from) - (x.lead ?? .5) : 0; }); S.forEach((x, i) => { x.b = i < S.length - 1 ? S[i + 1].a : TLJ.dur; });
+    B.setData(GL, TLJ); S.forEach((x, i) => { x.a = i && x.from ? B.at(x.from, x.cue ?? 0) - (x.lead ?? .5) : 0; }); S.forEach((x, i) => { x.b = i < S.length - 1 ? S[i + 1].a : TLJ.dur; });
   };
   const draw = t => {
     B.setT(t); const c = cv.getContext('2d'); let i = S.findIndex((x, k) => t >= x.a && (t < x.b || k === S.length - 1)); if (i < 0) i = 0; const s = S[i];

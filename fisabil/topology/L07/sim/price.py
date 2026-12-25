@@ -1,7 +1,7 @@
 """price.py OUT : what a whole number costs (Lecture 7; Provost and Vallee 1980, Roy 2014, Peotta and Toermae 2015, Onishi and Fu 2024).
   distance  neighbouring states: 1 - |<n(k)|n(k + dk)>|^2 = g_xx dkx^2 + 2 g_xy dkx dky + g_yy dky^2. The three numbers g from overlaps, no derivative formula
   bound     (1/2 pi) x sum of (g_xx + g_yy) over the surface against the whole number, for random crystals with 2, 3 and 4 levels, every level
-  hefei     the crystal of Hefei 2023 (t0 = 0.09, tso = 0.05): whole number and volume (1/pi) x sum of sqrt(det g) against the knob delta
+  article     the crystal of the article of 2023 (Yi et al.) (t0 = 0.09, tso = 0.05): whole number and volume (1/pi) x sum of sqrt(det g) against the knob delta
   room      electrons on L x L atoms, lower level full. How far does one electron keep the others away? |P(0, r)|^2, the missing density round an electron, from the filled states in real space; area of the empty disc pi <r^2> in units of the cell, against the whole number
   ceiling   electrons of mass m in a magnetic field with one flux unit h/e in every cell and a periodic potential by dice, solved with the first 24 Landau levels: smallest vertical gap above the filled band, which carries the number 1, against 2 pi hbar^2 rho / (m |C|)"""
 import sys, json, time, os
@@ -44,7 +44,7 @@ if __name__ == '__main__':
     R['bound'] = r; q = np.array(r); print('%d random crystals: sum of the metric / 2 pi less |C| at least %.3f; volume less |C| at least %.4f; |C| up to %d' % (len(r), (q[:, 3] - abs(q[:, 2])).min(), (q[:, 4] - abs(q[:, 2])).min(), abs(q[:, 2]).max()))
     D = np.linspace(-1, 1, 40 if quick else 100); h = []
     for d in D: H = sheet(d, .18, .1); x, y = net(N, .013, .017); gx, gy, gxy = metric(H, x, y); w = (2 * PI / N) ** 2; h.append([float(d), float(tiles(states(H, x, y)[1])[..., 0].sum() / 2 / PI), float(np.sqrt(np.maximum(gx * gy - gxy ** 2, 0)).sum() * w / PI), float((gx + gy).sum() * w / 2 / PI)])
-    R['hefei'] = h; j = int(np.argmin(abs(D + .2))); print('Hefei, delta = %.2f: number %.3f, volume %.3f, metric / 2 pi %.3f; volume at least |C|: %s' % (*h[j], all(q[2] > abs(q[1]) - .02 for q in h))); R['room'] = {}; L = 48
+    R['article'] = h; j = int(np.argmin(abs(D + .2))); print('crystal of the article, delta = %.2f: number %.3f, volume %.3f, metric / 2 pi %.3f; volume at least |C|: %s' % (*h[j], all(q[2] > abs(q[1]) - .02 for q in h))); R['room'] = {}; L = 48
     for d in (.5, 1., 2., 3., 4.6, 5., 6., 8.):
         H = sheet(d); p, r2, s = room(H, L); C = tiles(states(H, *net(48, .1))[1])[..., 0].sum() / 2 / PI; x, y = net(L); gx, gy, _ = metric(H, x, y); R['room'][str(d)] = dict(C=float(C), disc=PI * r2, total=s, metric=float((gx + gy).sum() * (2 * PI / L) ** 2 / 2 / PI), near=np.round(p[np.ix_(np.arange(-5, 6), np.arange(-5, 6))], 6).tolist()); q = R['room'][str(d)]; print('room, delta = %.1f: number %.0f, empty disc %.3f cells (from the metric %.3f), one electron missing: %.6f' % (d, abs(q['C']), q['disc'], q['metric'], s))
     M = 24; n = 6 if quick else 12; a = (np.arange(n) + .5) * 2 * PI / n; kx, ky = (z.ravel() for z in np.meshgrid(a, a)); c = []; base = [(1, 0), (0, 1), (1, 1), (1, -1), (2, 0), (0, 2)]

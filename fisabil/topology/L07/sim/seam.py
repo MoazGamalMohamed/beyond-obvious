@@ -2,10 +2,10 @@
 Lower level of the crystal of tiles.py (knob delta), state n(k) = two hands a, b.
   whirls   the zero of the clock is fixed by a test state v: the number <v|n(k)> is made real and positive at every momentum. Where it vanishes the choice fails: the hands whirl round this point. Position and direction of turning of every whirl, for 200 test states by dice and three crystals
   dice     the same for 40 random crystals with three levels, every level: sum of the whirls against the number from the tiles
-  film     the test state walks once over the ball: the whirls run, are born in pairs and vanish in pairs; the sum stays
+  film     the test state goes from (1, 0) to (0, 1), that is from the rule "hand a points up" to the rule "hand b points up": the whirls run, are born in pairs and vanish in pairs; the sum stays
   clean    a crystal with number zero: a test state without any whirl
-  seam     two choices, "hand a points to the right" and "hand b points to the right": along the line where both hands have the same length the angle between the two choices is followed
-  picture  Hefei 2023: phase between the two hands on the momentum surface, the four points where one of the hands vanishes"""
+  seam     two choices, "hand a points up" and "hand b points up": along the line where both hands have the same length the angle between the two choices is followed
+  picture  the article of 2023: phase between the two hands on the momentum surface, the four points where one of the hands vanishes"""
 import sys, json, time, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tiles import np, PI, S, sheet, dice, tiles, net, states
@@ -29,6 +29,12 @@ def places(H, v, N, sx=.013, sy=.017):
     x, y = net(N, sx, sy); w = whirls(low(H, x, y), v); i, j = np.nonzero(w); return [[float(x[a, b] + PI / N), float(y[a, b] + PI / N), int(w[a, b])] for a, b in zip(i, j)]
 
 
+def exact(H, v, x, y, s, w=2 * PI / 90):
+    """the place of a whirl: smallest |<v|n>| on finer and finer nets round it: [kx, ky, direction, what is left]"""
+    for _ in range(14): u = np.linspace(-1, 1, 7) * w; a, b = np.meshgrid(x + u, y + u, indexing='ij'); f = abs((v.conj() * low(H, a, b)).sum(-1)); i, j = np.unravel_index(f.argmin(), f.shape); x, y, w = a[i, j], b[i, j], w * .45
+    return [round(float(x) % (2 * PI), 5), round(float(y) % (2 * PI), 5), s, float(f.min())]
+
+
 if __name__ == '__main__':
     t0 = time.time(); R = {}; rng = np.random.default_rng(1931); N = 60; R['whirls'] = {}
     for delta in (1., -1., 5.):
@@ -40,9 +46,9 @@ if __name__ == '__main__':
         H = dice(3, rng); V = states(H, *net(72, .1))[1]
         for l in range(3): v = rng.normal(size=3) + 1j * rng.normal(size=3); w = whirls(V[..., l], v / np.linalg.norm(v)); good += int(w.sum()) == int(np.round(tiles(V[..., l:l + 1]).sum() / 2 / PI)); tot += 1
     R['dice'] = [good, tot]; print('random crystals with three levels: sum of the whirls = number from the tiles in %d of %d cases' % (good, tot))
-    H = sheet(1.); F = []; M = 60 if quick else 240
-    for i in range(M): u = i / M; v = state(PI * (.5 - .42 * np.cos(2 * PI * u)), 2 * PI * (2 * u + .1)); F.append([[round(q[0], 4), round(q[1], 4), q[2]] for q in places(H, v, 90)])
-    R['film'] = F; s = {sum(q[2] for q in f) for f in F}; print('film: %d steps, sums %s, whirls at one moment %d to %d' % (M, sorted(s), min(map(len, F)), max(map(len, F))))
+    H = sheet(-1.); F = []; M = 60 if quick else 240                                                                     # the crystal of the article: from the rule "hand a points up" (th = 0) to the rule "hand b points up" (th = pi)
+    for i in range(M + 1): u = i / M; v = state(PI * u, .6 + 2.4 * PI * u); F.append([exact(H, v, *q) for q in places(H, v, 90)])
+    R['film'] = F; s = {sum(q[2] for q in f) for f in F}; print('film: %d steps from the first rule to the second, sums %s, whirls at one moment %d to %d, largest hand length left at a whirl %.0e' % (M, sorted(s), min(map(len, F)), max(map(len, F)), max(q[3] for f in F for q in f)))
     x = np.linspace(0, 2 * PI, 721); H = sheet(-1.); th = x                                                              # the line d_z = 0: cos kx + cos ky = 1/2 round the point (0, 0)
     ky = np.array([(lambda c: c)(q) for q in x]); r = []
     for q in x:                                                                                                           # radius of the line in the direction q
@@ -51,6 +57,6 @@ if __name__ == '__main__':
         r.append(lo)
     r = np.array(r); n = low(H, r * np.cos(x), r * np.sin(x)); chi = np.unwrap(np.angle(n[:, 1] / n[:, 0])); R['seam'] = dict(angle=x[::6].tolist(), chi=(chi - chi[0])[::6].tolist(), radius=r[::6].tolist(), same=float(abs(abs(n[:, 0]) - abs(n[:, 1])).max()), turns=float((chi[-1] - chi[0]) / 2 / PI)); C = tiles(low(H, *net(24, .1))[..., None]).sum() / 2 / PI
     print('seam (both hands equally long within %.0e): the angle between the two choices turns by %+.6f turns; number from the tiles %+.6f' % (R['seam']['same'], R['seam']['turns'], C))
-    a = places(H, state(0., 0.), 90); b = places(H, state(PI, 0.), 90); R['picture'] = dict(a=a, b=b); f = lambda q: ', '.join('(%.2f, %.2f) %+d' % (x / PI, y / PI, s) for x, y, s in q); print('whirls when hand a points to the right (in units of pi):', f(a), '; when hand b does:', f(b))
+    a = places(H, state(0., 0.), 90); b = places(H, state(PI, 0.), 90); R['picture'] = dict(a=a, b=b); f = lambda q: ', '.join('(%.2f, %.2f) %+d' % (x / PI, y / PI, s) for x, y, s in q); print('whirls when hand a points up (in units of pi):', f(a), '; when hand b does:', f(b))
     n = low(H, *net(96)); R['phase'] = np.round(np.angle(n[..., 1] / np.where(abs(n[..., 0]) < 1e-9, 1e-9, n[..., 0])), 3).tolist(); R['up'] = np.round(abs(n[..., 0]) ** 2, 3).tolist()
     json.dump(R, open(OUT + '.json', 'w')); print('%.0f s' % (time.time() - t0))

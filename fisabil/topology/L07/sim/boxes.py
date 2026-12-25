@@ -2,7 +2,7 @@
 At a corner of a box the angles of the faces are added; what is missing to 360 degrees is the missing angle. Every angle is found with a ruler only: from the lengths of three sides.
   solids   pyramid with four faces, cube, football (12 pentagons, 20 hexagons)
   dents    300 crooked balls, pushed in and pulled out by dice, and 100 crooked rings: single corners and their sum
-  blocks   figures built from cubes: a goat, a cup without a handle, a cup with a handle; how many faces meet at each corner
+  blocks   figures built from cubes: a goat, a cup without a handle, a cup with a handle; how many squares meet at each corner (three: 90 degrees are missing, four: none, five: 90 too many)
   arrow    on every face an arrow is drawn in a direction chosen by dice; it is carried from face to face round every corner by unfolding the two faces that share an edge: its turn against the missing angle"""
 import sys, json, time, numpy as np
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/boxes'; quick = 'quick' in sys.argv; PI = np.pi
@@ -69,7 +69,7 @@ def blocks(cubes):
 
 
 box = lambda x0, x1, y0, y1, z0, z1: [(x, y, z) for x in range(x0, x1) for y in range(y0, y1) for z in range(z0, z1)]
-GOAT = box(0, 6, 0, 3, 3, 6) + [c for x in (0, 5) for y in (0, 2) for c in box(x, x + 1, y, y + 1, 0, 3)] + box(6, 7, 1, 2, 5, 9) + box(7, 9, 1, 2, 7, 9) + box(6, 7, 0, 1, 8, 9) + box(6, 7, 2, 3, 8, 9) + box(6, 7, 0, 1, 9, 11) + box(6, 7, 2, 3, 9, 11) + box(-1, 0, 1, 2, 5, 6)     # body, legs, neck, head, horns, tail
+GOAT = box(0, 6, 0, 3, 3, 6) + [c for x in (0, 5) for y in (0, 2) for c in box(x, x + 1, y, y + 1, 0, 3)] + box(5, 6, 1, 2, 6, 9) + box(5, 8, 0, 3, 9, 11) + box(5, 6, 0, 1, 11, 13) + box(5, 6, 2, 3, 11, 13) + box(7, 8, 1, 2, 7, 9) + box(-1, 0, 1, 2, 5, 6)     # body, legs, neck, head, horns, beard, tail
 CUP = [c for c in box(0, 5, 0, 5, 0, 6) if c[2] == 0 or c[0] in (0, 4) or c[1] in (0, 4)]
 HANDLE = box(5, 7, 2, 3, 4, 5) + box(5, 7, 2, 3, 1, 2) + box(7, 8, 2, 3, 1, 5)
 
@@ -98,6 +98,6 @@ if __name__ == '__main__':
         for g in f:
             for p, q in zip(g, np.roll(g, -1)): pairs[int(p), int(q)] = pairs.get((int(p), int(q)), 0) + 1
         assert max(pairs.values()) == 1 and all((q, p) in pairs for p, q in pairs), name + ': an edge without exactly two faces'
-        R[name] = dict(cubes=len(set(c)), faces=len(f), three=int((k == 3).sum()), five=int((k == 5).sum()), six=int((k == 6).sum()), sum=float(m.sum())); print('%-16s %s' % (name, R[name]))
+        R[name] = dict(cubes=len(set(c)), faces=len(f), corners=len(V), edges=sum(map(len, f)) // 2, three=int((k == 3).sum()), five=int((k == 5).sum()), six=int((k == 6).sum()), sum=float(m.sum())); print('%-16s %s' % (name, R[name]))
     for name, V, f in (('football', FB, FF), ('crooked ball', B * np.exp(.2 * rng.normal(size=len(B)))[:, None], BT.tolist())): t, s = carried(V, f, rng); m = missing(V, f); w = (t - m + 180) % 360 - 180; R['arrow ' + name] = [float(abs(w).max()), s]; print('%s: turn of the carried arrow against the missing angle, largest difference %.1e degrees; sum of all links %.9f turns (each edge twice: a whole number)' % (name, abs(w).max(), s))
     json.dump(R, open(OUT + '.json', 'w')); print('%.0f s' % (time.time() - t0))
