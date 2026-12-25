@@ -267,7 +267,7 @@ def n15(T):
     return ([("muffle", 0, e(0)), ("lift", w(1), e(1)), ("cut", w(2) - .1, w(2, 1)), ("muffle", w(2, 1), e(2)), ("lift", w(3), e(3)), ("muffle", w(4), e(4)), ("lift", w(5), e(5)), ("cut", w(6) - .1, w(8)), ("muffle", w(8), e(8)), ("cut", g + .1, w(12)), ("lift", w(12), T.dur)],
             [("groan", .3, -7), ("quill", w(0, -2), -5), ("birdsong", w(1), -5), ("ding", w(1, -1), -5), ("quill", w(2), -2), ("harp", w(2, -1), -5), ("wind", w(3), -6), ("tick", w(3, -1), -5), ("wind", w(4), -7), ("pop", w(4, -1) - .2, -4), ("tick", w(4, -1) + .2, -6), ("whoosh", w(5), 1), ("riser", w(5, 1), -5), ("whoosh", w(6) - .1, 5), ("thud", w(6), 1),
              ("chew", w(7), 0), ("harp", w(8), -7), ("ding", w(8, -3), -5), ("ding", w(8, -1), -6)] + [("drip", g + .20 + i * (d - .5) / 7, 2) for i in range(7)] + [("squish", g + d * .35, 1), ("squish", g + d * .55, 1), ("squish", g + d * .75, 0),
-             ("drip", w(9), -1), ("drip", w(9, -1), -1), ("bubble", w(10), -4), ("tick", w(11), -4), ("squish", w(11) + .5, 1), ("pop", w(11) + .95, 2), ("squish", w(11) + 1.2, -1), ("splash", w(12, -1), -5), ("boing", w(12, 1), -6), ("squish", e(12), 0)])
+             ("drip", w(9), -1), ("drip", w(9, -1), -1), ("bubble", w(10), -4), ("tick", w(11), -4), ("squish", w(11) + .5, 1), ("pop", w(11) + .95, 2), ("squish", w(11) + 1.2, -1), ("boing", w(12) + 1.0, -6), ("squish", w(12) + 1.5, 0), ("splash", w(12) + 2.1, -5)])
 
 
 SCENES = {k.upper(): v for k, v in list(globals().items()) if k[0] == "n" and k[1:].isdigit()}
