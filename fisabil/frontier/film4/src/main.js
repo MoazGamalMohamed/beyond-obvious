@@ -29,7 +29,7 @@ function caps(t) {
 const OV = {
   morning(t, T) { tag('15 فبراير 2013', RX(), 150, fade(t, T.a + .4, T.b - .05), { size: 44, col: AMB }); tag('محاكاة', LX(), 150, fade(t, T.b + .2, T.e + 1), { al: 'left', size: 36 }); },
   pane(t, T) { tag('أكثر من 1600 مصاب، أغلبهم بالزجاج المتطاير', RX(), 150, fade(t, T.b + .5, T.e + 1), { size: 40, col: AMB }); },
-  title4(t, T) { txt('كان مستحيلًا', W / 2, 222, { size: 74, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.a + .75, T.e - .1, .45, .3) }); },   // the name of the series
+  title4(t, T) { txt('كان مستحيلًا', W / 2, 205, { size: 70, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.a + .75, T.e - .1, .45, .3) }); },   // the name of the series
   push(t, T) { tag('المسار القديم', RX(), 150, fade(t, T.y, T.e + 1), { size: 38, col: '#ff9a4a' }); tag('المسار بعد الدفعة', RX(), 238, fade(t, T.y + .3, T.e + 1), { size: 38, col: TEAL }); },
   quiet(t, T) { tag('ديديموس: 730 مترًا', RX(), 150, fade(t, T.a + .4, T.w - .2), { size: 42, col: AMB }); tag('ديمورفوس: 151 مترًا', RX(), 150, fade(t, T.w + .2, T.e + 1), { size: 42, col: AMB }); },
   fridge(t, T) { tag('مسبار دارت، وكالة ناسا', RX(), 150, fade(t, T.a + .4, T.e + 1), { size: 42, col: AMB }); },
