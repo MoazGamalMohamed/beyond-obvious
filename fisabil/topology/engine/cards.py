@@ -58,11 +58,11 @@ def lines_of(ws, phrase, must=1):        # boxes, one per printed line, that hol
     return R
 
 
-def passage(k, pdf, parts, phrases, pad=(.012, .001), dpi=300, gap=.012, rim=.008):   # parts = [(page, first words, last words), ...]: the lines between them, set under one another when the sentence runs over a page; the phrases are marked
+def passage(k, pdf, parts, phrases, pad=(.012, .001), dpi=300, gap=.012, rim=.008, xr=(0, 1)):   # parts = [(page, first words, last words), ...]: the lines between them, set under one another when the sentence runs over a page; the phrases are marked; xr = the column (shares of the page)
     if isinstance(parts, tuple): parts = [parts]
     P = []
     for page, first, last in parts:
-        ws = words(pdf, page); y0, y1 = lines_of(ws, first)[0][1] - pad[1], lines_of(ws, last)[-1][3] + pad[1]; col = [x for x in ws if x[2] > y0 and x[4] < y1]; P.append([page, ws, min(x[1] for x in col) - pad[0], y0, max(x[3] for x in col) + pad[0], y1])
+        ws = [x for x in words(pdf, page) if x[1] >= xr[0] and x[3] <= xr[1]]; y0, y1 = lines_of(ws, first)[0][1] - pad[1], lines_of(ws, last)[-1][3] + pad[1]; col = [x for x in ws if x[2] > y0 and x[4] < y1]; P.append([page, ws, min(x[1] for x in col) - pad[0], y0, max(x[3] for x in col) + pad[0], y1])
     w = max(p[4] - p[2] for p in P); H = sum(p[5] - p[3] for p in P) + gap * (len(P) - 1) + 2 * rim; im, marks, y = None, [], rim
     for page, ws, x0, y0, x1, y1 in P:
         f = tempfile.mkdtemp() + '/p'; subprocess.run(['pdftoppm', '-r', str(dpi), '-f', str(page), '-l', str(page), '-png', '-singlefile', D + pdf, f], check=True, stderr=subprocess.DEVNULL); pg = Image.open(f + '.png').convert('RGB'); W, Z = pg.size; im = im or Image.new('RGB', (int(w * W), int(H * Z)), 'white'); im.paste(pg.crop((int(x0 * W), int(y0 * Z), int((x0 + w) * W), int(y1 * Z))), (0, int(y * Z)))

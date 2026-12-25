@@ -40,13 +40,15 @@ def tex(items):
         f = next(p for p in (f'{d}/a-{i + 1:0{k}d}.svg' for k in range(1, 6)) if os.path.exists(p)); root = ET.parse(f).getroot(); ns = '{http://www.w3.org/2000/svg}'; xl = '{http://www.w3.org/1999/xlink}href'
         K = 72.27 / 72 / 10; y0 = 60 / 72.27 * 72; g, ru = [], []
         for p in root.iter(ns + 'path'):
-            if p.get('id'): defs[p.get('id')] = p.get('d')
+            if p.get('id'): defs[p.get('id')] = (p.get('d'), 1.)
+        for u in root.iter(ns + 'use'):                                        # the same letter in a second size: dvisvgm writes it as a scaled copy of the first
+            if u.get('id'): q, z = defs[u.get(xl)[1:]]; defs[u.get('id')] = (q, z * float(re.fullmatch(r'scale\(([-\d.e]+)\)', u.get('transform').strip())[1]))
         def walk(e, col, dx, dy):
             if e.tag == ns + 'defs': return
             col = e.get('fill') or col; tr = e.get('transform')
             if tr:
                 m = re.fullmatch(r'translate\(([-\d.e]+)[ ,]+([-\d.e]+)\)', tr.strip()); assert m, tr; dx += float(m[1]); dy += float(m[2])
-            if e.tag == ns + 'use': g.append([pid(defs[e.get(xl)[1:]]), (float(e.get('x', 0)) + dx) * K, (float(e.get('y', 0)) + dy - y0) * K, col, K])
+            if e.tag == ns + 'use': q, z = defs[e.get(xl)[1:]]; g.append([pid(q), (float(e.get('x', 0)) + dx) * K, (float(e.get('y', 0)) + dy - y0) * K, col, K * z])
             elif e.tag == ns + 'rect': ru.append([(float(e.get('x')) + dx) * K, (float(e.get('y')) + dy - y0) * K, float(e.get('width')) * K, float(e.get('height')) * K, col])
             elif e.tag == ns + 'path' and not e.get('id'): g.append([pid(e.get('d')), dx * K, (dy - y0) * K, col, K])
             for c in e: walk(c, col, dx, dy)
