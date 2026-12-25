@@ -45,7 +45,7 @@ if __name__ == '__main__':
         q0, dq = kf[abs(h(np.array([lo]), kf)).argmin()], kf[1]
         for _ in range(16): q = q0 + dq * np.linspace(-1, 1, 21); e = abs(h(np.array([lo]), q)); q0, dq = q[e.argmin()], dq * .25
         least.append(2 * float(e.min())); m = lambda s: np.sin(PI * s)[:, None]; least_m.append(2 * float(np.sqrt(g ** 2 + m(S) ** 2).min()))
-        if r < 12: show.append(dict(paper=(2 * g.min(1))[::4].tolist(), lifted=(2 * np.sqrt(g ** 2 + m(S) ** 2).min(1))[::4].tolist(), at=float(lo)))                 # the gap along the first twelve ways, for the picture
+        if r < 12: show.append(dict(paper=(2 * g.min(1)).tolist(), lifted=(2 * np.sqrt(g ** 2 + m(S) ** 2).min(1)).tolist(), at=float(lo)))                 # the gap along the first twelve ways, for the picture
     R['guard'] = dict(paper=least, lifted=least_m, show=show); print('ways from the first chain to the second: on the paper the gap closes where the number changes, on %d of %d (largest gap there %.0e); with different atoms on the way the gap stays open on %d of %d, smallest %.2f' % (sum(x < 1e-5 for x in least), way, max(least), sum(x > .02 for x in least_m), way, min(least_m)))
     q = 2 * PI * np.arange(400) / 400; two = lambda a, b, m=0.: loop_phase(ring([a], [b], q, m)); x = np.linspace(0, 1, 21); P = [[float(v), two(1 - v / 2, .5 + v / 2)] for v in x if abs(v - .5) > .01]; M = [[float(v), two(1, .5, v), two(.5, 1, v)] for v in np.linspace(0, 1, 11)]
     R['phase'] = dict(way=P, atoms=M); print('phase of the ring of k in units of pi: first chain %.6f, second %.6f; with different atoms (m = 0.5) %.3f and %.3f' % (two(1, .5) / PI, abs(two(.5, 1)) / PI, two(1, .5, .5) / PI, two(.5, 1, .5) / PI))
