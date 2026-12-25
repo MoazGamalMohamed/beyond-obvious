@@ -49,7 +49,7 @@ const FR = (() => { let b = 0, m = -9; for (let i = 0; i < 180; i++) { const f =
 const phase = () => {
   const t = B.T; page(P3, null); const V = view(425, 590, 330, 0, .30), u = io(linT(w('406', 4) - .2, w('406', 8) + .3)), al = lerp(.12, 1.047, u), Om = TAU * (1 - Math.cos(al)), P = Array.from({ length: 73 }, (_, i) => cap(al, i / 72 * TAU)), f = FR + 1.7 * Math.min(0, t - w('406', 8));
   ball3(V, O0, 1, { a: fade('406', -.05), grid: .6, front: () => { patch3(V, O0, P, AX, { c: K.y, a: .55, only: 1 }); curve3(V, P, { col: K.c, w: 9 }); arrow3(V, O0, cap(al, f), 1, { foot: 1, w: .34 }); const c = V.p(add(O0, AX, 1.0)); put(M`\Omega`, c[0] + 4, c[1] + 26, 96, { al: 'c', c: '#fff6d0', p: q('406', 'w8', .5) }); } });
-  dial(1020, 560, 185, -Om / 2, fade('406', 'w3')); wr(M`\Cy{\gamma}=-\frac{\Y{\Omega}}{2}`, 1570, 440, 128, '406', 'w6', { al: 'c', d: 1 }); wr(A`طور الموجة {m|\Cy{\gamma}}`, 1020, 850, 66, '406', 'w5', { al: 'c' }); wr(A`The Berry phase`, 1850, 700, 86, '9406', -.05, { c: K.c, d: .8 }); if (on('407', -.05)) debt(1450, 975, fade('407', 'w2'), A`طور بيري: المحاضرة 5`, 54);
+  dial(1020, 560, 185, -Om / 2, fade('406', 'w3')); wr(M`\Cy{\gamma}=-\frac{\Y{\Omega}}{2}`, 1570, 440, 128, '406', 'w6', { al: 'c', d: 1 }); wr(A`طور الموجة {m|\Cy{\gamma}}`, 1020, 850, 66, '406', 'w5', { al: 'c' }); wr(A`The Berry phase`, 1850, 700, 86, '9406', -.05, { c: K.c, d: .8 }); if (on('407', -.05)) debt(1450, 975, fade('407', 'w2'), A`طور بيري: المحاضرة 6`, 54);
 };
 
 // ---- 408-410: a flux turns the phase as well; one covering does the work of the flux h/e ----
