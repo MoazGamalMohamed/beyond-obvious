@@ -64,7 +64,7 @@ def s_thumb(S, T):
     P.air("eve50", 1.6)
     Se = Sea(.55, (.9, 25), (-14, 14), (150, 100))
     b = owner()
-    D_ = deed(None, (0, 0, 0), 1.55)
+    D_ = deed(None, (0, 0, 0), .95)
     CH = Chair()
     gm = glow("a_dth", (1, .80, .36), 1.7)
     p = []
@@ -77,13 +77,13 @@ def s_thumb(S, T):
         for i in range(1, 5):
             p.append((1.65 + .27 * i * math.cos(w), 2.85 + .24 * i * math.sin(w) - .05 * i * i))
     for x, z_ in p:
-        ball(gm, None, (.9 + x, 10.5, z_), .085)
+        ball(gm, None, (2.9 + 1.02 * x, 10.5, .15 + 1.12 * z_), .125)
     keylight(1.6, (0, 2.6, 1.4))
 
     def anim(t, lt, u):
         Se.put(2.)
-        CH.put((-.95, 3.55, -.02), .35, 1.25, 0, (.05, -.10))
-        bu(T, 1., 1., b, -.20, 3.25, .12, z=.14, look=(-.55, .15), wide=1.75, brow=1.5, tilt=.14, arms=(2.35, 2.0), blink=9)
-        D_.location, D_.rotation_euler = (.62, 2.95, 1.12), (-.10, .14, .20)
+        CH.put((-1.75, 3.75, -.02), .35, 1.25, 0, (.05, -.10))
+        bu(T, 1., 1., b, -.88, 3.15, .25, z=.14, look=(.75, .25), wide=1.75, brow=1.5, tilt=.14, arms=(2.6, 1.9), blink=9)
+        D_.location, D_.rotation_euler = (-.27, 2.95, 1.02), (-.10, .16, .15)
         cam((.10, -.35, .80), (.12, 3.4, 1.10), 29, roll=.05)
     return anim
