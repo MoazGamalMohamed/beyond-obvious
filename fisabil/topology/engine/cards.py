@@ -44,19 +44,34 @@ def words(pdf, page):                                                    # every
     return [(x[5], float(x[1]) / W, float(x[2]) / H, float(x[3]) / W, float(x[4]) / H) for x in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word', t)]
 
 
-def lines_of(ws, phrase):                                                # boxes, one per printed line, that hold the phrase
-    cln = lambda x: re.sub(r'[^\w]', '', x).lower(); p = [cln(x) for x in phrase.split()]; c = [cln(x[0]) for x in ws]; i = next((i for i in range(len(c)) if c[i:i + len(p)] == p), None)
-    if i is None: sys.exit('not on this page: ' + phrase)
+def lines_of(ws, phrase, must=1):        # boxes, one per printed line, that hold the phrase; (a, b) = everything from the words a to the words b
+    phrase, to = phrase if isinstance(phrase, tuple) else (phrase, ''); cln = lambda x: re.sub(r'[^\w]', '', x).lower(); p = [cln(x) for x in phrase.split()]; c = [cln(x[0]) for x in ws]; i = next((i for i in range(len(c)) if c[i:i + len(p)] == p), None)
+    n = len(p)
+    if i is not None and to: q = [cln(x) for x in to.split()]; j = next(j for j in range(i, len(c)) if c[j:j + len(q)] == q); n = j + len(q) - i
+    if i is None:
+        if must: sys.exit('not on this page: ' + phrase)
+        return None
     R = []
-    for _, a, b, x, y in ws[i:i + len(p)]:
-        if R and abs(R[-1][1] - b) < .006: R[-1][2] = max(R[-1][2], x); R[-1][3] = max(R[-1][3], y)
+    for _, a, b, x, y in ws[i:i + n]:
+        if R and R[-1][1] - .002 < (b + y) / 2 < R[-1][3] + .002 and a > R[-1][0]: R[-1] = [R[-1][0], min(R[-1][1], b), max(R[-1][2], x), max(R[-1][3], y)]     # signs set higher or lower belong to the line
         else: R.append([a, b, x, y])
     return R
 
 
-def passage(k, pdf, page, first, last, phrases, pad=(.012, .008), dpi=300):       # the lines from the words `first` to the words `last`, the phrases marked
-    ws = words(pdf, page); a, b = lines_of(ws, first), lines_of(ws, last); y0, y1 = a[0][1] - pad[1], b[-1][3] + pad[1]; col = [x for x in ws if y0 < x[2] < y1]; x0, x1 = min(x[1] for x in col) - pad[0], max(x[3] for x in col) + pad[0]; w, h = x1 - x0, y1 - y0
-    cut(k, pdf, page, (x0, y0, x1, y1), [[(m[0] - x0) / w - .004, (m[1] - y0) / h - .01, (m[2] - x0) / w + .004, (m[3] - y0) / h + .01] for ph in phrases for m in lines_of(ws, ph)], dpi)
+def passage(k, pdf, parts, phrases, pad=(.012, .001), dpi=300, gap=.012, rim=.008):   # parts = [(page, first words, last words), ...]: the lines between them, set under one another when the sentence runs over a page; the phrases are marked
+    if isinstance(parts, tuple): parts = [parts]
+    P = []
+    for page, first, last in parts:
+        ws = words(pdf, page); y0, y1 = lines_of(ws, first)[0][1] - pad[1], lines_of(ws, last)[-1][3] + pad[1]; col = [x for x in ws if x[2] > y0 and x[4] < y1]; P.append([page, ws, min(x[1] for x in col) - pad[0], y0, max(x[3] for x in col) + pad[0], y1])
+    w = max(p[4] - p[2] for p in P); H = sum(p[5] - p[3] for p in P) + gap * (len(P) - 1) + 2 * rim; im, marks, y = None, [], rim
+    for page, ws, x0, y0, x1, y1 in P:
+        f = tempfile.mkdtemp() + '/p'; subprocess.run(['pdftoppm', '-r', str(dpi), '-f', str(page), '-l', str(page), '-png', '-singlefile', D + pdf, f], check=True, stderr=subprocess.DEVNULL); pg = Image.open(f + '.png').convert('RGB'); W, Z = pg.size; im = im or Image.new('RGB', (int(w * W), int(H * Z)), 'white'); im.paste(pg.crop((int(x0 * W), int(y0 * Z), int((x0 + w) * W), int(y1 * Z))), (0, int(y * Z)))
+        for ph in phrases:
+            for m in (lines_of(ws, ph, 0) or []):
+                if y0 < m[1] < y1: marks.append([(m[0] - x0) / w - .004, (y + m[1] - y0) / H - .008, (m[2] - x0) / w + .004, (y + m[3] - y0) / H + .008])
+        y += y1 - y0 + gap
+    if len(marks) < len(phrases): sys.exit(f'{k}: a phrase was not found')
+    save(k, im, marks)
 
 
 def finish():
