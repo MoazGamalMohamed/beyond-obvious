@@ -378,7 +378,7 @@ def shelves(y=8., x0=-6., x1=6., rows=(.55, 1.25, 1.95, 2.65, 3.35), seed=1, bac
     for z in rows:
         hb(O.WOOD(1), E, ((x0 + x1) / 2, y, z), ((x1 - x0) / 2, .24, .025), bevel=.006)
     for i in range(int((x1 - x0) / 2.4) + 1):
-        hb(O.WOOD(0), E, (x0 + 2.4 * i, y + .02, 2.0), (.035, .24, 2.05), bevel=.006)
+        hb(O.WOOD(0), E, (x0 + 2.4 * i, y + .02, (rows[-1] + .55) / 2), (.035, .24, (rows[-1] + .55) / 2), bevel=.006)
     cs = (S0.TOM(), PETR(), MUST(), OLIV(), LEATHER(), IVOR(), K.pbr("b_cop", (.42, .16, .050), .4, metal=.6))
     for z in rows:
         x = x0 + .25
@@ -531,6 +531,57 @@ def rain(n=70, seed=1, box=((-5, 5), (7, 12), (0, 4.4)), m=None):
 
 
 # ---------------------------------------------------------------- the people
+def _kinds():
+    import cola
+    cola.KINDS.update(
+        nizar=dict(skin=(.60, .37, .22), cloth=(.56, .34, .075), pants=(.13, .10, .055), hair=(.045, .030, .018), w=.92, h=1.12),
+        tashm=dict(skin=(.50, .29, .16), cloth=(.44, .28, .085), pants=(.44, .28, .085), hair=(.055, .035, .020), w=1.06, h=1.10),
+        guide=dict(skin=(.30, .165, .085), cloth=(.045, .15, .125), pants=(.045, .15, .125), hair=(.030, .020, .012), w=.98, h=1.12))
+
+
+def nizar(s=1., bag=True):
+    """Nizar Ibrahim: mustard shirt, a short dark beard, a rucksack."""
+    _kinds()
+    f = folk("nizar", (0, 0, 0), 0, s)
+    m = K.pbr("b_nbd", (.045, .030, .018), .8, bump=1., bscale=40)
+    K.tube("nbd", [(-.205, -.02, .16), (-.165, -.13, .07), (0, -.215, .035), (.165, -.13, .07), (.205, -.02, .16)], .040, m, f.H, [.5, .9, 1.1, .9, .5])
+    if bag:
+        ball(OLIV(), f.B, (0, .30, .74), (.22, .15, .26))
+        hb(LEATHER(), f.B, (0, .44, .66), (.12, .03, .09), bevel=.02)
+        for q in (-1, 1):
+            K.tube("nbg", [(q * .15, .20, .95), (q * .16, -.12, .92), (q * .17, -.20, .72), (q * .19, .10, .56)], .020, LEATHER(), f.B)
+    return f
+
+
+def tashman(s=1.):
+    """The man with THE moustache: a long honey-coloured robe, a round mustard cap, a moustache that arrives before him."""
+    _kinds()
+    f = folk("tashm", (0, 0, 0), 0, s)
+    rb = K.pbr("b_rob", (.44, .28, .085), .9, bump=.5, bscale=50)
+    o = V.lathe("rob", [(.33, .05), (.335, .08), (.30, .34), (.285, .58), (.25, .74), (.20, .86), (.12, .93)], rb, f.B, n=70)
+    o.scale.y = .92
+    for i in range(3):
+        K.tube("rob", [(-.03 + .03 * i, -.232 - .010 * i * 0, .88), (-.03 + .03 * i, -.285, .60), (-.03 + .03 * i, -.318, .10)], .006, LEATHER(), f.B)
+    V.lathe("kap", [(.236, .36), (.232, .46), (.19, .52), (0, .53)], K.pbr("b_kap", (.60, .30, .055), .8, bump=.8, bscale=40), f.H, n=60)
+    m = K.pbr("b_tas", (.040, .025, .014), .7, bump=1., bscale=40)
+    f.mst = K.empty("tas", (0, -.262, .118), f.H)
+    for q in (-1, 1):
+        K.tube("tas", [(0, 0, .010), (q * .10, -.030, .020), (q * .22, -.010, -.020), (q * .33, .020, .010), (q * .36, .025, .075), (q * .31, .015, .10)], .046, m, f.mst, [1., 1.2, 1.05, .7, .45, .2])
+    return f
+
+
+def guide(s=1.):
+    """The man on the motorbike: a petrol-green robe, a headcloth wound against the sand."""
+    _kinds()
+    f = folk("guide", (0, 0, 0), 0, s)
+    m = K.pbr("b_tur", (.62, .33, .070), .9, bump=.9, bscale=30)
+    for i in range(4):
+        ring(m, f.H, (0, .02, .34 + .055 * i), .225 - .030 * i, .050, (.12 * (-1) ** i, .10 * (-1) ** (i // 2), 0))
+    K.tube("tur", [(-.19, .02, .02), (-.12, -.15, -.02), (.08, -.17, -.03), (.20, .0, .02)], .060, m, f.H)
+    K.tube("tur", [(.18, .10, .36), (.30, .22, .20), (.33, .28, -.05)], .055, m, f.H, [1, .9, .5])
+    return f
+
+
 def person(kind="student", tash=False, bag=False, s=1., cap=None):
     """Somebody of the story. tash: THE moustache; bag: a satchel; cap: material of a round cap."""
     f = folk(kind, (0, 0, 0), 0, s)
@@ -544,6 +595,15 @@ def person(kind="student", tash=False, bag=False, s=1., cap=None):
         hb(BRAS(), f.B, (.345, .02, .50), (.004, .03, .02), bevel=0)
     if cap:
         V.lathe("kap", [(.262, .10), (.268, .19), (.20, .27), (0, .285)], cap, f.H, n=50)
+    return f
+
+
+def stromer(s=1.):
+    """The scholar: round brass spectacles."""
+    f = folk("expert1", (0, 0, 0), 0, s)
+    for q in (-1, 1):
+        ring(BRAS(), f.H, (q * .105, -.325, .185), .095, .012, (PI / 2, 0, 0))
+    K.tube("spx", [(-.02, -.33, .20), (0, -.335, .21), (.02, -.33, .20)], .010, BRAS(), f.H)
     return f
 
 
@@ -598,3 +658,80 @@ def table(x=0, y=5.2, w=1.2, d=.5, h=.62, m=None):
     for q in (-1, 1):
         for v in (-1, 1):
             hb(O.WOOD(0), None, (x + q * (w - .10), y + v * (d - .08), h / 2 - .03), (.035, .035, h / 2 - .03), bevel=.006)
+
+
+class Sawfish:
+    """The big sawfish of the old rivers, nose to -x, 2.6 long with the saw. put(t, loc, rot, s)."""
+
+    def __init__(self, m=None):
+        self.E = E = K.empty("saw", (0, 0, 0))
+        m = m or K.pbr("b_saf", (.34, .27, .110), .45, coat=.4, bump=.4, bscale=14, col2=(.24, .20, .085), cscale=3)
+        self.b = [K.tube("saw", [(-.35 + .2 * i, 0, 0) for i in range(9)], .20, m, E, [.9, 1.25, 1.2, 1., .8, .6, .42, .28, .12])]
+        S = self.S = K.empty("sws", (-.42, 0, -.02), E)
+        hb(MUST(), S, (-.46, 0, 0), (.50, .012, .055), bevel=.008)
+        for i in range(12):
+            for q in (-1, 1):
+                K.prim("cone", "swt", IVOR(), S, loc=(-.10 - .073 * i, 0, q * (.055 + .045)), rot=(0 if q > 0 else PI, 0, 0), radius1=.020, radius2=.003, depth=.10, vertices=10)
+        self.f = [ball(m, E, p, s, r) for p, s, r in (((.05, -.16, -.10), (.26, .16, .025), (.3, .2, .5)), ((.42, 0, .27), (.10, .02, .17), (0, .5, 0)), ((.85, 0, .19), (.08, .02, .13), (0, .5, 0)))]
+        self.T = K.empty("swl", (1.22, 0, 0), E)
+        for q in (-1, 1):
+            ball(m, self.T, (.10, 0, .13 * q), (.20 if q > 0 else .13, .02, .065), (0, -.95 * q, 0))
+        self.ey = Eyes(E, (-.40, -.235, .07), .75, .085, lid=m)
+
+    def put(self, t, loc=(0, 0, 0), rot=(0, 0, 0), s=1., look=(-.3, .1), blink=9., wide=1.):
+        self.E.location, self.E.rotation_euler, self.E.scale = loc, rot, (s,) * 3
+        w = [.030 * i * math.sin(4.2 * t - .55 * i) for i in range(9)]
+        A.pts(self.b[0], [(-.35 + .2 * i, .5 * w[i], .35 * w[i]) for i in range(9)])
+        self.T.location = (1.22, .5 * w[8], .35 * w[8])
+        self.T.rotation_euler = (0, 0, .5 * math.sin(4.2 * t - 4.8))
+        self.S.rotation_euler = (0, .08 * math.sin(2.1 * t), 0)
+        self.ey.put(look, wide, blink, .3)
+
+
+def crate(par=None, s=1.):
+    """A slatted travel crate, open to +z, 1.0 x .6 x .5, with a label."""
+    E = K.empty("crt", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    hb(O.WOOD(0), E, (0, 0, .02), (.50, .30, .02), bevel=.004)
+    for i in range(4):
+        for q in (-1, 1):
+            hb(O.WOOD(1 + i % 2), E, (0, q * .30, .09 + .13 * i), (.50, .014, .055), bevel=.006)
+            hb(O.WOOD(1 + i % 2), E, (q * .50, 0, .09 + .13 * i), (.014, .30, .055), bevel=.006)
+    for q in (-1, 1):
+        for v in (-1, 1):
+            hb(O.WOOD(0), E, (q * .48, v * .315, .27), (.035, .018, .27), bevel=.005)
+    hb(IVOR(), E, (0, -.318, .28), (.17, .003, .09), bevel=0)
+    for i in range(3):
+        hb(INK(), E, (-.03, -.323, .32 - .04 * i), (.11 - .02 * i, .001, .008), bevel=0)
+    return E
+
+
+def straw(par=None, loc=(0, 0, 0), size=(.46, .27, .08), n=70, seed=1):
+    r = random.Random(seed)
+    for i in range(n):
+        x, y, a = r.uniform(-1, 1) * size[0], r.uniform(-1, 1) * size[1], r.uniform(0, 6)
+        z = r.uniform(0, 1) * size[2]
+        K.tube("stw", [(loc[0] + x, loc[1] + y, loc[2] + z), (loc[0] + x + .07 * math.cos(a), loc[1] + y + .07 * math.sin(a), loc[2] + z + .04), (loc[0] + x + .13 * math.cos(a + .5), loc[1] + y + .13 * math.sin(a + .5), loc[2] + z)], .006, MUST(), par)
+
+
+def spine(par=None, loc=(0, 0, 0), h=1.7, rot=(0, 0, 0), m=None):
+    """One of his spines: a vertebra with a long flat blade upwards."""
+    E = K.empty("spn", loc, par)
+    E.rotation_euler = rot
+    m = m or BONE()
+    ball(m, E, (0, 0, .06), (.12, .13, .10))
+    for q in (-1, 1):
+        ball(m, E, (q * .11, 0, .13), (.07, .05, .04), (0, -.4 * q, 0))
+    o = K.tube("spn", [(0, 0, .08), (.01, 0, .3 * h), (-.01, 0, .7 * h), (.02, 0, h)], .055, m, E, [1.5, .95, .85, 1.0])
+    o.scale.y = .55
+    return E
+
+
+def hammer(par=None, s=1.):
+    """A geologist's hammer, root at the grip, head at +z."""
+    E = K.empty("ham", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    K.tube("ham", [(0, 0, -.10), (0, 0, .12), (0, 0, .34)], .020, O.WOOD(2), E, [1.2, .9, 1])
+    hb(STEEL(), E, (-.045, 0, .35), (.055, .026, .026), bevel=.006)
+    K.prim("cone", "ham", STEEL(), E, loc=(.085, 0, .345), rot=(0, PI / 2 + .12, 0), radius1=.026, radius2=.003, depth=.17, vertices=20)
+    return E
