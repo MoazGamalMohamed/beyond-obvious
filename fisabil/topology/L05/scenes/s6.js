@@ -1,0 +1,58 @@
+// s6.js: lines 601-621, the whole board: three ideas with their pictures, the ledger, three questions from memory, four papers with the exact part of each, the files, the hand that did not return
+import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, clip, TAU, PI, num, group, back, rrect } from 'board';
+import { wr, pop, fade, page, tick, electron, shepherd, clock, caes, push, valleys, level, view, TM, dossier, ball, EC, TC, AC, FC, NC, HC } from './kit.js'; import { card } from 'card';
+import { stairs, ringOf } from './s2.js'; import { wheel, ringK, onK } from './s3.js'; import { carousel, gem } from './s4.js'; import { sea, mesh } from './s5.js'; import { mapDraw } from './s5b.js';
+const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), P6 = 9, ION = { c0: '#ffe9d2', c1: '#b9683a' };
+const src = (m, x, y, p, z = 38) => put(m, x, y, z, { al: 'c', c: K.s, p });
+
+// ---- 601-607: the whole board ----
+const PAIR = [[620, 640, 330, 230, 5], [1320, 640, 330, 230, 14]];
+const whole = () => {
+  page(P6, null); const t = B.T, Y = [290, 560, 830], id = ['602', '604', '606'];
+  const icon = [() => stairs(view(1700, 330, 72, .5 + t * .25, .42), 13, 1), () => { wheel(1700, 560, 74, -t * 1.6); const e = onK(t * 1.1, [1700, 560, 104]); ring(1700, 560, 104, { c: AC, w: 5 }); electron(e[0], e[1], 19, { look: [0, 0] }); }, () => { clip(1560, 722, 280, 212, () => group(1700 - 960 * .15, 828 - 615 * .15, .15, () => { sea(1, { isl: PAIR }); shepherd(690 + 60 * Math.sin(t), 720, 3.0, { ph: t * 4 }); })); }];
+  const sw = fade('601', .02) * (1 - fade('602', -.05)); if (sw > 0) { const u = linT(at('601', .1), at('601', 'e')) * 2, y = lerp(Y[0], Y[1], ss(.1, .9, u)) + (Y[2] - Y[1]) * ss(1.1, 1.9, u); rrect(70, y - 128, 1828, 252, 22, B.rgba(K.y, .09 * sw), { s: B.rgba(K.y, .5 * sw), w: 3 }); }
+  Y.forEach((y, i) => { const a = fade('601', .01 + .07 * i); alpha(a * (on(id[i]) ? 1 : .5), () => { icon[i](); num(i + 1, 1880, y + 18, 60, { al: 'c', c: K.s }); }); if (i < 2) line([[80, y + 135], [1850, y + 135]], { c: K.d, w: 2, p: q('601', .1, 1) }); });
+  wr(A`في الصفّ المتكرّر: الحالة زاوية خطوة`, 1530, 262, 70, '602', 'w2', { c: K.y }); wr(A`الزخم في البلّورة حلقة`, 1530, 532, 74, '604', 'w2', { c: K.y }); wr(A`متكافئان: طريق لا يغلق الفجوة`, 1530, 802, 70, '606', 'w2', { c: K.y });
+  wr(M`\Or{E}=E_0-2\,\Gr{t}\,\cos\Cy{ka}`, 95, 302, 66, '602', 'w5', { al: 'l', d: 1.2 }); wr(M`\hbar\,\frac{\dd k}{\dd\tau}=\Pu{F}\,,\;\; T_B=\frac{h}{\Pu{F}\,a}`, 95, 575, 62, '604', 'w4', { al: 'l', d: 1.4 }); wr(M`\Y{Q_1}\neq\Y{Q_2}`, 95, 838, 84, '606', 'w5', { al: 'l' });
+  wr(A`لا يعترض الإلكترون إلّا ما يفسد الانتظام`, 1530, 378, 56, '603', 'w3', { c: K.g }); wr(A`من ندفعه يعود، والحلقة الممتلئة صامتة`, 1530, 648, 56, '605', 'w3', { c: K.g }); wr(A`الطوبولوجيّ لا يتفكّك إلى ذرّات قبل أن يصير معدنًا`, 1530, 918, 54, '607', 'w3', { c: K.g }); wr(A`لا بدّ من البحر`, 95, 930, 56, '606', 'w8', { al: 'l', c: K.r });
+};
+
+// ---- 608-609: the ledger ----
+const ledger = () => {
+  page(P6, null); const g = B.g, k = q('608', 0, .6), y0 = -222, dy = 67, row = i => y0 + dy * (i + .72); g.save(); g.globalAlpha *= k; g.translate(960, 580); g.rotate(-.012); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; rrect(-790, -430, 1580, 900, 20, '#efe5c8'); g.shadowColor = 'transparent'; for (let i = 0; i < 11; i++) line([[-740, y0 + i * dy], [740, y0 + i * dy]], { c: '#c9b98c', w: 2 }); line([[-330, -430], [-330, 470]], { c: '#d98a7a', w: 3 }); for (let i = 0; i < 17; i++) dot(-740 + i * 92.5, -430, 11, '#101c23');
+  put(A`*سجلّ الديون`, 740, -300, 88, { c: '#b2402f' }); put(A`السداد`, -430, -300, 64, { c: '#6b5b34' }); const paid = q('608', 'w9', .8), L = [[A`المقاومة تحمل عددًا صحيحًا`, A`المحاضرة 13`], [A`الهضبة مسطّحة`, A`المحاضرة 12`], [A`الحدّ الحادّ يوصل التيّار`, A`المحاضرة 9`], [A`الأزواج تتقاسم موجة واحدة`, A`المحاضرة 25`], [A`ما يحدّد حجم قلب الدوّامة`, A`المحاضرة 25`], [A`الطور يدور نصف المساحة`, A`المحاضرة 6`], [A`السهم يتبع المقابض البطيئة`, A`المحاضرة 6`], [A`انحراف السهم يجمع عددًا صحيحًا`, A`المحاضرة 7`], [A`الإلكترون يدير المقابض بزخمه`, A`المحاضرة 5`]];
+  L.forEach(([a, b], i) => { const p5 = i === 8 && paid > 0; put(a, 740, row(i), 49, { c: p5 ? '#8a7d5c' : '#22303a' }); put(b, -400, row(i), 45, { c: p5 ? '#8a7d5c' : '#b2402f' }); }); if (paid > 0) line([[752, row(8) - 12], [752 - 700 * paid, row(8) - 17]], { c: '#2f8f4e', w: 6 });
+  put(A`ما يجري عند طرف الصفّ`, 740, row(9), 49, { c: '#22303a', p: q('609', 'w4', 1.3, u => u) }); put(A`المحاضرة 9`, -400, row(9), 45, { c: '#b2402f', p: q('609', 'w4', 1.6, u => cl(u * 2 - 1)) });
+  const z = pop('608', 'w11', .45); if (z > 0) { g.save(); g.translate(-170, row(8) - 16); g.rotate(-.13); g.scale(2 - Math.min(z, 1), 2 - Math.min(z, 1)); g.globalAlpha *= Math.min(1, z); rrect(-104, -44, 208, 80, 12, null, { s: '#2f8f4e', w: 7 }); put(A`سُدّد`, 0, 16, 60, { al: 'c', c: '#2f8f4e' }); g.restore(); } g.restore();
+};
+
+// ---- 610-615: three questions, answered from memory ----
+const recall = () => {
+  page(P6, null); const t = B.T, k = on('614', -.03) ? 2 : on('612', -.03) ? 1 : 0; wr(A`من الذاكرة`, 1850, 190, 84, '610', .05, { c: K.y }); [0, 1, 2].forEach(i => dot(1540 - i * 50, 172, 13, i === k ? K.y : i < k ? K.g : K.d));
+  if (k === 0) {                                                            // rows of 3, 8, 20 and 60 atoms: more levels, the same strip
+    const N = [3, 8, 20, 60], X = [230, 480, 730, 980], Y = e => 610 - 150 * e, a = fade('610', -.03), p = linT(at('610', .3), at('610', 'e')) * 4; alpha(a, () => N.forEach((n, i) => { const u = cl(p - i); for (let m = 1; m <= n; m++) if (m <= n * u) level(X[i], Y(-2 * Math.cos(PI * m / (n + 1))), 88, { w: n > 30 ? 3 : 6 }); if (u > 0) num(n, X[i], 1010, 72, { al: 'c', c: K.s }); })); const e = q('611', 'w2', .8); for (const s of [-1, 1]) line([[110, Y(2 * s)], [1110, Y(2 * s)]], { c: TC, w: 6, dash: [16, 12], p: e }); if (e > 0) { arrow(1150, Y(0), 1150, Y(0) - 300 * e, { c: TC, w: 8, h: 28 }); arrow(1150, Y(0), 1150, Y(0) + 300 * e, { c: TC, w: 8, h: 28 }); put(M`4\,t`, 1180, Y(0) + 26, 92, { al: 'l', c: TC, a: e }); }
+    wr(A`لماذا لا يتّسع النطاق؟`, 1850, 380, 76, '610', 'w4'); TM(1560, 520, at('610', 'e'), at('611')); wr(A`عرضه من عدد الجيران`, 1850, 760, 72, '611', 'w2', { c: K.g }); wr(A`لا من عدد الذرّات`, 1850, 880, 72, '611', 'w6', { c: K.y }); }
+  else if (k === 1) {                                                       // the angle goes round, the atom goes forth and back
+    const f = (t - at('612')) * 1.25, X = [420, 560, 190], e = onK(f, X); alpha(fade('612', -.03), () => { ringK({ at: X, z: 56, lz: 60 }); electron(e[0], e[1], 32, { look: [Math.cos(f), Math.sin(f)] }); push(X[0] - 70, X[1], 140, { w: 14, h: 46 }); valleys(120, 1180, 250, 960, 24, 118, { c: '#ffb3a6', w: 6 }); caes(250 + 7 * 118 * (1 - Math.cos(f)) / 2, 960, 34, {}); });
+    wr(A`لماذا عادت ذرّات باريس؟`, 1850, 380, 76, '612', 'w2'); TM(1560, 520, at('612', 'e'), at('613')); wr(A`الدفع يزيد زاوية`, 1850, 700, 80, '613', 'w2', { c: FC }); wr(A`والزاوية تعود`, 1850, 840, 90, '613', 'w5', { c: K.y }); }
+  else {                                                                    // everybody takes the next seat
+    const s = Math.floor((t - at('615', 'w4')) / 1.25), u = on('615', 'w4') ? s + io(cl((t - at('615', 'w4') - 1.25 * s) / .9)) : 0; alpha(fade('614', -.03), () => group(560, 690, .72, () => carousel(0, 0, u * TAU / 8 + .2, 1))); wr(A`لماذا تصمت الحلقة الممتلئة؟`, 1850, 380, 70, '614', 'w1'); TM(1560, 520, at('614', 'e'), at('615')); wr(A`كلّ واحد يأخذ مقعد جاره`, 1850, 700, 68, '615', 'w2', { c: K.g }); wr(A`والصورة لا تتغيّر`, 1850, 840, 80, '615', 'w7', { c: K.y }); }
+};
+
+// ---- 616-617: four papers, the exact part of each ----
+const papers = () => {
+  page(P6, null); const t = B.T, two = on('617', -.03);
+  if (!two) { wr(A`أوراق اليوم`, 1850, 190, 84, '616', .02, { c: K.y }); card('pendula', 1390, 500, 880, fade('616', 'w4', .6), { sweep: q('616', 'w8', 1.4, u => u) }); wr(A`قصّة البندولات`, 1390, 830, 84, '616', 'w8', { al: 'c', c: K.y }); src(M`\mathrm{Bloch,\ Proc.\ R.\ Soc.\ Lond.\ A\ 371,\ 24\ (1980)}`, 1390, 905, fade('616', 'w5')); card('paris', 480, 500, 800, fade('616', 'w12', .6), { rot: .008, sweep: q('616', 'w14', 1.4, u => u) }); wr(A`الذرّات التي عادت`, 480, 830, 84, '616', 'w14', { al: 'c', c: K.y }); src(M`\mathrm{Ben\ Dahan\ et\ al.,\ Phys.\ Rev.\ Lett.\ 76,\ 4508\ (1996)}`, 480, 905, fade('616', 'w12')); }
+  else { wr(A`أوراق اليوم`, 1850, 190, 84, '616', .02, { c: K.y }); card('atomic', 960, 330, 1560, fade('617', 'w1', .6), { rot: -.003, sweep: q('617', 'w2', 1.6, u => u) }); src(M`\mathrm{Bradlyn\ et\ al.,\ Nature\ 547,\ 298\ (2017)}`, 1420, 462, fade('617', 'w1')); card('half', 960, 690, 1560, fade('617', 'w6', .6), { rot: .003, sweep: q('617', 'w8', 1.4, u => u) }); src(M`\mathrm{Vergniory\ et\ al.,\ Science\ 376,\ eabg9094\ (2022)}`, 1420, 838, fade('617', 'w6')); wr(A`تعريف العازل الطوبولوجيّ`, 700, 480, 70, '617', 'w2', { al: 'c', c: K.y }); wr(A`نصف السجلّ لم نكن نعرفه`, 960, 1000, 98, '617', 'w8', { al: 'c', c: K.y }); }
+};
+
+// ---- 618: the files ----
+const files = () => { page(P6, null); dossier('618', { cues: ['w4', 'w6', 'w7'], names: [A`البراهين كلّها`, A`المحاكاة`, A`المسائل وحلولها`], n: 6, proof: () => { put(M`v=\frac{1}{\hbar}\,\frac{\dd E}{\dd k}`, 0, -80, 46, { al: 'c', c: '#22303a' }); put(M`\oint\frac{\dd E}{\dd k}\,\dd k=0`, 0, 50, 42, { al: 'c', c: '#22303a' }); }, screen: () => mapDraw(-118, -62, 236, 1) }); };
+
+// ---- 619-621: once round the ring, and the hand has not come back ----
+const memory2 = () => {
+  const t = B.T, two = on('620', -.03), out = 1 - ss(w('621', 10) - .3, w('621', 10) + .6, t), a = fade('619', .02) * out, X = [470, 560, 235], u = io(linT(w('619', 9) - .2, w('619', 14) + .3)) + .16 * Math.max(0, t - w('621', 10)), f = TAU * u, turn = -TAU * (2 + .36) * u, e = onK(f, X); page(P6, null); if (on('621', -.03)) wr(A`المحاضرة {m|6}`, 1850, 190, 84, '621', .02, { c: K.y });
+  alpha(Math.max(a, .55 * (1 - out)), () => { ringK({ at: X, z: 60, lz: 92 }); if (u > 0) arc(X[0], X[1], X[2] - 42, -PI / 2, -PI / 2 + Math.min(f, TAU), { c: K.y, w: 9 }); electron(e[0], e[1], 38, { look: [Math.cos(f), Math.sin(f)] }); clock(1170, 560, 210, .92, turn, HC, {}); line([[1170, 560], [1170, 560 - 182]], { c: K.s, w: 6, dash: [16, 12], a: ss(.9, 1, u) * out }); line([[e[0] + 46, e[1]], [950, 560]], { c: K.s, w: 3, dash: [10, 12], a: .5 }); });
+  alpha(out, () => { if (!two) { wr(A`عاد إلى زخمه الأوّل`, 470, 1040, 80, '619', 'w15', { al: 'c', c: K.g }); if (on('619', 'w17')) tick(470, 560, 120, q('619', 'w17', .5)); } else { const p = q('620', 'w7', .9); arc(1170, 560, 118, PI / 2, PI / 2 - TAU * .36 * p, { c: K.r, w: 12 }); alpha(1 - fade('621', .02), () => wr(A`كما كان تمامًا؟`, 1170, 910, 84, '620', 'w1', { al: 'c', c: K.s })); wr(A`لا!`, 1850, 400, 150, '620', 'w6', { c: K.r }); wr(A`عقربه لم يعد`, 1850, 570, 92, '620', 'w7', { c: K.w }); if (!on('621', -.03)) wr(A`يتذكّر الطريق!`, 1850, 800, 104, '620', 'w13', { c: K.y }); } if (on('621', -.03)) { wr(A`طور بيري`, 1850, 780, 120, '621', 'w2', { c: K.y }); wr(M`\mathrm{Berry\ phase}`, 1850, 920, 100, '621', 'w3', { al: 'r', c: K.c }); } }); wr(A`إلى اللقاء`, 1850, 620, 150, '621', 'w10', { c: K.y });
+};
+export const s6 = [{ n: 'whole', from: '601', f: whole }, { n: 'ledger', from: '608', f: ledger }, { n: 'recall', from: '610', f: recall }, { n: 'papers', from: '616', f: papers }, { n: 'files', from: '618', f: files }, { n: 'memory2', from: '619', f: memory2 }];
