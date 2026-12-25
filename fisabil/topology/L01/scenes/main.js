@@ -1,9 +1,10 @@
 // main.js: Lecture 1, list of the board pages; LEC.frame(t) returns the finished picture at second t
 import * as B from 'board'; import GL from 'glyphs'; import TLJ from 'timeline';
-import { scenes as s1 } from './s1.js'; import { scenes as s2 } from './s2.js'; import { scenes as s3 } from './s3.js'; import { scenes as s4 } from './s4.js';
-const S = [...s1, ...s2, ...s3, ...s4]; let cv, layer, sc = 1;
+import { scenes as s0 } from './s0.js'; import { scenes as s1 } from './s1.js'; import { scenes as s2 } from './s2.js'; import { scenes as s3 } from './s3.js'; import { scenes as s4 } from './s4.js'; import { scenes as s5 } from './s5.js'; import { scenes as s6 } from './s6.js'; import { loadCards } from './card.js';
+const S = [...s0, ...s1, ...s2, ...s3, ...s4, ...s5, ...s6]; let cv, layer, sc = 1;
 export const at = (id, f) => B.at(id, f);
-export function init(s = 1) {
+export async function init(s = 1) {
+  await loadCards();
   sc = s; cv = document.getElementById('c'); for (const c of [cv, layer = document.createElement('canvas')]) { c.width = B.W * s; c.height = B.H * s; c.getContext('2d').setTransform(s, 0, 0, s, 0, 0); }
   B.setData(GL, TLJ); S.forEach((x, i) => { x.a = i && x.from ? B.at(x.from) - (x.lead ?? .5) : 0; }); S.forEach((x, i) => { x.b = i < S.length - 1 ? S[i + 1].a : TLJ.dur; });
 }

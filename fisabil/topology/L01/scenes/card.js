@@ -1,0 +1,7 @@
+// card.js: a cutting from a paper on the board, with the exact words marked; pictures come from cards.json (made by L01/cards.py from the PDFs, not kept in the repository)
+import * as B from 'board'; import CARDS from 'cards'; import { K, A, M, put, alpha, cl, ss, rgba, line } from 'board';
+const IM = {}; export const loadCards = () => Promise.all(Object.entries(CARDS).map(([k, c]) => new Promise(r => { const i = new Image(); i.onload = () => r(IM[k] = i); i.src = c.src; })));
+export function card(k, x, y, w, a = 1, o = {}) {                       // centre x,y and width; o.sweep = progress of the marker over the boxes c.mark [[x0,y0,x1,y1] in shares of the picture]
+  if (a <= 0) return; const c = CARDS[k], g = B.g, i = IM[k], h = i ? w * i.height / i.width : w * .5; alpha(a, () => { g.save(); g.translate(x, y); g.rotate(o.rot ?? -.012); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 26; g.shadowOffsetY = 10; g.fillStyle = '#f7f4ea'; g.fillRect(-w / 2 - 16, -h / 2 - 16, w + 32, h + 32); g.shadowColor = 'transparent'; if (i) g.drawImage(i, -w / 2, -h / 2, w, h); else { g.fillStyle = '#99a'; g.font = '28px sans-serif'; g.fillText(k, -w / 2 + 20, 0); }
+    if (c && c.mark && o.sweep > 0) { const n = c.mark.length; g.globalCompositeOperation = 'multiply'; c.mark.forEach((m, j) => { const p = cl(o.sweep * n - j); if (p > 0) { g.fillStyle = 'rgba(255,214,74,.75)'; g.fillRect(-w / 2 + m[0] * w, -h / 2 + m[1] * h, (m[2] - m[0]) * w * p, (m[3] - m[1]) * h); } }); g.globalCompositeOperation = 'source-over'; } g.restore(); }); return h;
+}

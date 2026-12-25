@@ -18,7 +18,7 @@ def pid(d):
 
 # ---------- formulas ----------
 PRE = r'''\documentclass[10pt]{article}\usepackage{amsmath,amssymb,xcolor}\usepackage[euler-digits]{eulervm}\usepackage[T1]{fontenc}\usepackage{euler}
-\renewcommand{\rmdefault}{eur}\DeclareSymbolFont{operators}{U}{eur}{m}{n}
+\renewcommand{\rmdefault}{eur}\DeclareSymbolFont{operators}{U}{eur}{m}{n}\AtBeginDocument{\renewcommand{\hbar}{\mathord{\rlap{\kern.02em\raise.53em\hbox{\vrule width.34em height.045em depth0pt}}h}}}
 \definecolor{y}{HTML}{FFD24A}\definecolor{c}{HTML}{5CC8EA}\definecolor{r}{HTML}{FF6A5C}\definecolor{g}{HTML}{86D98F}\definecolor{s}{HTML}{8EA3AE}\definecolor{o}{HTML}{FFAB5E}\definecolor{p}{HTML}{C7A2FF}\definecolor{w}{HTML}{F4F1E6}
 \newcommand{\Y}[1]{{\color{y}#1}}\newcommand{\Cy}[1]{{\color{c}#1}}\newcommand{\Rd}[1]{{\color{r}#1}}\newcommand{\Gr}[1]{{\color{g}#1}}\newcommand{\Sl}[1]{{\color{s}#1}}\newcommand{\Or}[1]{{\color{o}#1}}\newcommand{\Pu}[1]{{\color{p}#1}}
 \newcommand{\dd}{\mathrm{d}}\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\un}[1]{\,\mathrm{#1}}
@@ -35,10 +35,10 @@ def tex(items):
     r = subprocess.run(['latex', '-interaction=nonstopmode', '-halt-on-error', 'a.tex'], cwd=d, capture_output=True, text=True, errors='replace')
     if r.returncode: print(r.stdout[-1500:]); sys.exit('LaTeX failed')
     subprocess.run(['dvisvgm', '--no-fonts', '--bbox=none', '--exact-bbox', '-p1-', '-o', '%f-%p.svg', '-v0', 'a.dvi'], cwd=d, check=True, capture_output=True)
-    ws = [[float(x.strip()[:-2]) for x in l.split(',')] for l in open(d + '/w.txt')]; out = {}; n = len(str(len(items)))
+    ws = [[float(x.strip()[:-2]) for x in l.split(',')] for l in open(d + '/w.txt')]; out = {}; defs = {}
     for i, s in enumerate(items):
         f = next(p for p in (f'{d}/a-{i + 1:0{k}d}.svg' for k in range(1, 6)) if os.path.exists(p)); root = ET.parse(f).getroot(); ns = '{http://www.w3.org/2000/svg}'; xl = '{http://www.w3.org/1999/xlink}href'
-        K = 72.27 / 72 / 10; y0 = 60 / 72.27 * 72; defs = {}; g, ru = [], []
+        K = 72.27 / 72 / 10; y0 = 60 / 72.27 * 72; g, ru = [], []
         for p in root.iter(ns + 'path'):
             if p.get('id'): defs[p.get('id')] = p.get('d')
         def walk(e, col, dx, dy):

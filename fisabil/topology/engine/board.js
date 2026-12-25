@@ -14,7 +14,7 @@ export const rgba = (c, a) => { const n = parseInt(c.slice(1), 16); return `rgba
 export let g = null, T = 0, D = null, TL = null;                    // 2D context, time, written outlines, timeline
 export const use = c => { const o = g; g = c; return o; }, setT = t => { T = t; }, setData = (d, tl) => { D = d; TL = tl; };
 export const alpha = (a, f) => { if (a <= 0) return; const o = g.globalAlpha; g.globalAlpha = o * cl(a); f(); g.globalAlpha = o; };
-export const at = (id, f = 0) => { const l = TL.lines[id]; if (!l) throw new Error('no line ' + id); if (typeof f === 'string') return f === 'e' ? l.e : l.w[Math.min(+f.slice(1), l.w.length) - 1][0]; return l.s + (l.e - l.s) * f; };
+export const at = (id, f = 0) => { const l = TL.lines[+id]; if (!l) throw new Error('no line ' + id); if (typeof f === 'string') return f === 'e' ? l.e : l.w[Math.min(+f.slice(1), l.w.length) - 1][0]; return l.s + (l.e - l.s) * f; };
 export const q = (id, f = 0, d = .8, ez = io) => ez(lin(0, d, T - at(id, f)));                 // progress 0..1 that starts when line id is at share f (or at word 'w3')
 export const on = (id, f = 0) => T >= at(id, f);
 export const during = (a, b) => T >= at(a) && T < at(b, 'e');
