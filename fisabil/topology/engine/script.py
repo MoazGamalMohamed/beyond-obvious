@@ -30,6 +30,7 @@ if __name__ == '__main__':
         if r[0] == '@': k, n = r[1:].split(' ', 1); secs.append([k, n, None]); continue
         i, g, t = r.split('|'); i = int(i); gaps[i] = float(g)
         if secs[-1][2] is None: secs[-1][2] = i
+        if t.startswith('en:'): lines.append([i, 'N', t[3:], t[3:].rstrip('.'), STYLE]); continue
         v, s = voice(t), show(t); assert len(v.split()) == len(s.split()), i
         lines.append([i, 'N', v, s, STYLE])
     json.dump({'lines': lines, 'gaps': gaps, 'sections': secs}, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

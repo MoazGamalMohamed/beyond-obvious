@@ -1,0 +1,117 @@
+"""prep.py OUT.json FILE.js ... : every formula M`...` and every piece of Arabic writing A`...` used in the scenes -> outlines of its glyphs.
+Formulas: LaTeX with the Euler fonts (eulervm), then dvisvgm; Arabic: HarfBuzz with Aref Ruqaa, whose Latin letters are Euler too, so both look like one hand.
+Units: 1 = one em, baseline at y = 0, y grows downwards. Item: {w, u, d, g: [[path, x, y, colour, scale]...] in writing order, r: rules [[x, y, w, h, colour]...]}
+Arabic markup {y|...} colours a part (y yellow, c cyan, r red, g green, s grey, o orange, p purple)."""
+import sys, re, json, os, subprocess, tempfile, hashlib
+import xml.etree.ElementTree as ET
+import uharfbuzz as hb
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+FONT = os.environ.get('FONTS', '/home/user/work/fonts/')
+PATHS, PIX = [], {}
+
+
+def pid(d):
+    if d not in PIX: PIX[d] = len(PATHS); PATHS.append(d)
+    return PIX[d]
+
+
+# ---------- formulas ----------
+PRE = r'''\documentclass[10pt]{article}\usepackage{amsmath,amssymb,xcolor}\usepackage[euler-digits]{eulervm}\usepackage[T1]{fontenc}\usepackage{euler}
+\renewcommand{\rmdefault}{eur}\DeclareSymbolFont{operators}{U}{eur}{m}{n}
+\definecolor{y}{HTML}{FFD24A}\definecolor{c}{HTML}{5CC8EA}\definecolor{r}{HTML}{FF6A5C}\definecolor{g}{HTML}{86D98F}\definecolor{s}{HTML}{8EA3AE}\definecolor{o}{HTML}{FFAB5E}\definecolor{p}{HTML}{C7A2FF}\definecolor{w}{HTML}{F4F1E6}
+\newcommand{\Y}[1]{{\color{y}#1}}\newcommand{\Cy}[1]{{\color{c}#1}}\newcommand{\Rd}[1]{{\color{r}#1}}\newcommand{\Gr}[1]{{\color{g}#1}}\newcommand{\Sl}[1]{{\color{s}#1}}\newcommand{\Or}[1]{{\color{o}#1}}\newcommand{\Pu}[1]{{\color{p}#1}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\un}[1]{\,\mathrm{#1}}
+\DeclareMathOperator{\sgn}{sgn}\DeclareMathOperator{\Ree}{Re}
+\pagestyle{empty}\hoffset=-1in\voffset=-1in\newbox\q\newwrite\W\immediate\openout\W=w.txt
+\newcommand{\Z}[1]{\setbox\q\hbox{$\displaystyle #1$}\immediate\write\W{\the\wd\q,\the\ht\q,\the\dp\q}\shipout\hbox{\vrule width0pt height60pt depth30pt\unhbox\q}}
+\begin{document}
+'''
+
+
+def tex(items):
+    if not items: return {}
+    d = tempfile.mkdtemp(); open(d + '/a.tex', 'w').write(PRE + '\n'.join('\\Z{' + s + '}' for s in items) + '\n\\end{document}\n')
+    r = subprocess.run(['latex', '-interaction=nonstopmode', '-halt-on-error', 'a.tex'], cwd=d, capture_output=True, text=True, errors='replace')
+    if r.returncode: print(r.stdout[-1500:]); sys.exit('LaTeX failed')
+    subprocess.run(['dvisvgm', '--no-fonts', '--bbox=none', '--exact-bbox', '-p1-', '-o', '%f-%p.svg', '-v0', 'a.dvi'], cwd=d, check=True, capture_output=True)
+    ws = [[float(x.strip()[:-2]) for x in l.split(',')] for l in open(d + '/w.txt')]; out = {}; n = len(str(len(items)))
+    for i, s in enumerate(items):
+        f = next(p for p in (f'{d}/a-{i + 1:0{k}d}.svg' for k in range(1, 6)) if os.path.exists(p)); root = ET.parse(f).getroot(); ns = '{http://www.w3.org/2000/svg}'; xl = '{http://www.w3.org/1999/xlink}href'
+        K = 72.27 / 72 / 10; y0 = 60 / 72.27 * 72; defs = {}; g, ru = [], []
+        for p in root.iter(ns + 'path'):
+            if p.get('id'): defs[p.get('id')] = p.get('d')
+        def walk(e, col, dx, dy):
+            if e.tag == ns + 'defs': return
+            col = e.get('fill') or col; tr = e.get('transform')
+            if tr:
+                m = re.fullmatch(r'translate\(([-\d.e]+)[ ,]+([-\d.e]+)\)', tr.strip()); assert m, tr; dx += float(m[1]); dy += float(m[2])
+            if e.tag == ns + 'use': g.append([pid(defs[e.get(xl)[1:]]), (float(e.get('x', 0)) + dx) * K, (float(e.get('y', 0)) + dy - y0) * K, col, K])
+            elif e.tag == ns + 'rect': ru.append([(float(e.get('x')) + dx) * K, (float(e.get('y')) + dy - y0) * K, float(e.get('width')) * K, float(e.get('height')) * K, col])
+            elif e.tag == ns + 'path' and not e.get('id'): g.append([pid(e.get('d')), dx * K, (dy - y0) * K, col, K])
+            for c in e: walk(c, col, dx, dy)
+        walk(root, '', 72, 72); R = lambda v: [round(x, 4) if isinstance(x, float) else (x.lower() if isinstance(x, str) else x) for x in v]
+        out[s] = {'w': round(ws[i][0] / 10, 4), 'u': round(ws[i][1] / 10, 4), 'd': round(ws[i][2] / 10, 4), 'g': [R(x) for x in g], 'r': [R(x) for x in ru]}
+    return out
+
+
+# ---------- Arabic writing ----------
+class Font:
+    def __init__(s, f): s.tt = TTFont(FONT + f); s.gs = s.tt.getGlyphSet(); s.o = s.tt.getGlyphOrder(); s.f = hb.Font(hb.Face(hb.Blob.from_file_path(FONT + f))); s.e = s.tt['head'].unitsPerEm; s.c = {}
+    def path(s, i):
+        if i not in s.c: p = SVGPathPen(s.gs, lambda v: format(round(v, 1), 'g')); s.gs[s.o[i]].draw(p); s.c[i] = p.getCommands()
+        return s.c[i]
+    def shape(s, t, rtl):
+        b = hb.Buffer(); b.add_str(t); b.direction = 'rtl' if rtl else 'ltr'; b.script = 'arab' if rtl else 'latn'; b.language = 'ar' if rtl else 'en'; hb.shape(s.f, b); return b.glyph_infos, b.glyph_positions
+
+
+def split(body):
+    """parts {k|...} of a sentence: k = colour letter, or m for a formula (braces inside may nest)"""
+    out, i, a = [], 0, 0
+    while i < len(body):
+        if re.match(r'\{\w\|', body[i:]):
+            d, j = 1, i + 3
+            while d: d += {'{': 1, '}': -1}.get(body[j], 0); j += 1
+            out += [(body[a:i], ''), (body[i + 3:j - 1], body[i + 1])]; i = a = j
+        else: i += 1
+    return [p for p in out + [(body[a:], '')] if p[0]]
+
+
+def bbox(d):
+    """box of an outline from its points (absolute commands only)"""
+    d = d.lstrip('A'); X, Y = [], []; c = ''; n = []
+    for t in re.findall(r'[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?', d):
+        if t.isalpha(): c = t; n = []; continue
+        n.append(float(t))
+        if c == 'H': X.append(n[-1])
+        elif c == 'V': Y.append(n[-1])
+        else: (X if len(n) % 2 else Y).append(n[-1])
+    return [round(v, 2) for v in (min(X), min(Y), max(X), max(Y))] if X and Y else [0, 0, 0, 0]
+
+
+F, MATH = None, {}
+def arabic(s):
+    global F
+    F = F or [Font('ArefRuqaa-1.ttf'), Font('ArefRuqaa-2.ttf')]; f = F[1] if s.startswith('*') else F[0]; body = s.lstrip('*'); COL = dict(y='#ffd24a', c='#5cc8ea', r='#ff6a5c', g='#86d98f', s='#8ea3ae', o='#ffab5e', p='#c7a2ff', w='#f4f1e6')
+    runs = []
+    for t, c in split(body):
+        if c == 'm': runs.append((t, c, False)); continue
+        c = COL.get(c, '')
+        for m in re.finditer(r'[A-Za-z0-9][A-Za-z0-9 .,:/+%\'’()–-]*[A-Za-z0-9%)]|[A-Za-z0-9]|[^A-Za-z0-9]+', t): runs.append((m[0], c, not re.match('[A-Za-z0-9]', m[0])))
+    x, g, up, dn = 0.0, [], 0, 0                                            # pen moves to the left: x goes from 0 to -width
+    for t, c, rtl in runs:
+        if c == 'm':                                                        # a formula inside the sentence
+            it = MATH[t]; x -= it['w'] + .06; g += [[a, round(x + b, 4), y, col, k] for a, b, y, col, k in it['g']]; x -= .06; continue
+        inf, pos = f.shape(t, rtl); w = sum(p.x_advance for p in pos) / f.e; px = x - w; gl = []
+        for a, p in zip(inf, pos):
+            d = f.path(a.codepoint)
+            if d: gl.append([pid('A' + d), round(px + p.x_offset / f.e, 4), round(-p.y_offset / f.e, 4), c, round(1 / f.e, 6)])
+            px += p.x_advance / f.e
+        g += gl[::-1] if rtl else gl; x -= w
+    return {'w': round(-x, 4), 'u': .8, 'd': .35, 'g': [[a, round(b - x, 4), y, c, k] for a, b, y, c, k in g], 'r': [], 'rtl': 1}
+
+
+if __name__ == '__main__':
+    src = '\n'.join(open(f, encoding='utf-8').read() for f in sys.argv[2:]); ms = sorted(set(re.findall(r'\bM`([^`]*)`', src))); As = sorted(set(re.findall(r'\bA`([^`]*)`', src)))
+    inl = sorted({t for a in As for t, c in split(a) if c == 'm'} - set(ms)); MATH.update(tex(ms + inl))
+    out = {'M': MATH, 'A': {s: arabic(s) for s in As}, 'P': PATHS, 'B': [bbox(p) for p in PATHS]}; json.dump(out, open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':')); print(len(ms), 'formulas', len(As), 'writings', len(PATHS), 'outlines', os.path.getsize(sys.argv[1]) // 1024, 'kB')
