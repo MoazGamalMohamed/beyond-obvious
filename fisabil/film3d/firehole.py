@@ -638,7 +638,7 @@ class Mountain:
         n, k = 130, 60
         X, Y = np.meshgrid(np.linspace(-w * 1.5, w * 1.5, n), np.linspace(-4.2, 5, k))
         q = np.exp(-(X / (w * .62)) ** 2 - (Y / 2.6) ** 2)
-        Z_ = h * q ** .8 + .10 * np.sin(3.1 * X + 1.7 * Y) * q + .05 * np.sin(7 * X - 4 * Y) * q - .10
+        Z_ = h * (np.clip(q - .075, 0, 1) / .925) ** .8 - .12 * np.clip(.09 - q, 0, 1) / .09 + .10 * np.sin(3.1 * X + 1.7 * Y) * q + .05 * np.sin(7 * X - 4 * Y) * q - .10
         self.o = K.mesh("mnt", np.stack([X + c[0], Y + c[1], Z_], -1).reshape(-1, 3), OK.grid(n, k), m or K.pbr("f_mnt", (.21, .16, .060), .95, bump=1.1, bscale=3.4, col2=(.30, .19, .070), cscale=.9), None)
         self.h, self.c = h, c
         self.F = F = K.empty("mnf", (c[0], c[1] - 2.35, .56 * h), None)
@@ -660,6 +660,32 @@ class Mountain:
         self.mo.scale = (.40 - .10 * talk, .10, o)
         self.gl.scale = (.27, .06, .45 * o)
         self.gl.location.z = -.80 - .3 * o
+
+
+class Gas:
+    """The invisible one, drawn so that we see him: a cloud of soft green balls with eyes, about 1 wide. put(t, loc, s, look, wide, blink, brow, talk, sq = squash, hands)."""
+
+    def __init__(self, seed=1, dark=False, par=None):
+        self.E = E = K.empty("gsb", (0, 0, 0), par)
+        m = K.pbr("f_smd", (.20, .155, .095), 1., bump=.6, bscale=3, sss=.1) if dark else K.pbr("f_gas", (.24, .40, .070), .5, sss=.4, coat=.4, emit=(.30, .5, .06), es=.10)
+        r = random.Random(seed)
+        self.b = [(ball(m, E, (0, 0, 0), .3), x, y, z_, s, r.uniform(0, 6)) for x, y, z_, s in ((0, 0, .34, .33), (-.30, .04, .28, .23), (.30, .05, .27, .24), (-.15, .06, .56, .22), (.17, .05, .54, .21), (0, .10, .70, .16), (-.42, .08, .16, .14), (.43, .08, .15, .14))]
+        self.F = K.empty("gsf", (0, -.31, .42), E)
+        self.ey = Eyes(self.F, (0, 0, 0), .95, .095, brow=K.pbr("f_gbw", (.07, .10, .02), .8))
+        self.mo = ball(INK(), self.F, (0, -.02, -.16), (.06, .02, .015))
+        self.h = [(q, K.tube("gsa", [(0, 0, .1 * i) for i in range(4)], .045, m, E, [1.2, 1, .9, 1.5])) for q in (-1, 1)]
+
+    def put(self, t, loc, s=1., look=(0, 0), wide=1., blink=9., brow=.3, talk=0., sq=1., hands=None, lean=0.):
+        self.E.location, self.E.rotation_euler, self.E.scale = loc, (0, lean, 0), (max(1e-4, s) * sq ** -.5, max(1e-4, s) * sq ** -.5, max(1e-4, s) * sq)
+        for o, x, y, z_, r, f in self.b:
+            o.location = (x + .025 * math.sin(2.1 * t + f), y, z_ + .025 * math.sin(1.7 * t + 2 * f))
+            o.scale = (r * (1 + .05 * math.sin(2.6 * t + f)),) * 3
+        self.ey.put(look, wide, blink, brow)
+        self.mo.scale = (.065 - .015 * talk, .02, .014 + .05 * talk)
+        for q, o in self.h:
+            p = hands[0 if q > 0 else 1] if hands else (q * .56, -.12, .20 + .02 * math.sin(2 * t + q))
+            a, b = Vector((q * .36, -.05, .34)), Vector(p)
+            A.pts(o, [a, a.lerp(b, .35) + Vector((q * .04, 0, .03)), a.lerp(b, .7) + Vector((q * .04, 0, .02)), b])
 
 
 def well(loc=(0, 0, 0), s=1., par=None):
