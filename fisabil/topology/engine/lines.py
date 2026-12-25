@@ -66,5 +66,6 @@ if __name__ == '__main__':
         if k is None: print('no take', i); continue
         if str(i) in R and R[str(i)]['src'] == k and R[str(i)]['show'] == show: continue
         o = f'{OUT}/{i}.wav'; clean(k[0], k[1], o); y, _ = sf.read(o, dtype='float32'); W = english(y, show, i) if re.match('[A-Za-z]', tts) else arabic(y, tts, show); R[str(i)] = {'d': round(len(y) / 48000, 3), 'w': W, 'src': k, 'show': show}
-        json.dump(R, open(LJ, 'w'), ensure_ascii=False)
+        json.dump(R, open(LJ, 'w'), ensure_ascii=False); q, n = W[-1][1] - W[-1][0], len(re.sub('[^\u0621-\u064aA-Za-z]', '', show.split()[-1]))
+        if q > 1.3 and q > .24 * n: print(f'CHECK THE END of line {i}: its last word lasts {q:.1f} s (a stray breath after the words? then give [take, second to cut] in HAND.json)')
     print(len(R), 'lines', round(sum(v['d'] for v in R.values()) / 60, 2), 'min')
