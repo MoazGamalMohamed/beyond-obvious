@@ -40,7 +40,7 @@ export function me16(f, J) {
 export function title16(f, J) {
   const w = dark(f, { k: 2.8, sk: .7, st: 1.1, ei: .8, p: [-5, 8, 8], sh: 14 }), { s, c } = w, lt = P.letters(J.title, 1.0, .65, AMB, { roughness: .30, metalness: .5, emissive: 0xff9a14, emissiveIntensity: .16, envMap: f.env(1.5, HOTENV, 0x5a3208), envMapIntensity: 1.3 }), F = fold(J), H = thread(s, 141, { seq: J.seq }); s.add(lt); lt.position.set(0, .55, -6); const k0 = lt.scale.x;
   return (t, T) => {                       // T: a, e
-    const z = lin(T.a, T.e, t), y = t - T.a; lt.scale.setScalar(k0 * (1 + .25 * Math.pow(1 - out(y / .5, 3), 1))); lt.rotation.y = lerp(-.10, .08, z); const u = lerp(.45, 1, io(z)), P0 = F(u, .16), a = t * .7; H.set(P0.map(p => V(p.x * Math.cos(a) + p.z * Math.sin(a), p.y - 1.75, -p.x * Math.sin(a) + p.z * Math.cos(a) + .6)), .085); L.aim(c, [lerp(-1.6, 1.4, z), lerp(-.2, .5, z), lerp(10.6, 9.4, z)], [0, -.35, 0], lerp(.05, -.02, z), .04, t); return { s, c, o: { ex: 1.02, bloom: .30, vg: .56, sat: 1.12, con: .15, streak: .09, stc: 0xffc870, flash: .5 * Math.exp(-y * 6) } };
+    const z = lin(T.a, T.e, t), y = t - T.a; lt.scale.setScalar(k0 * (1 + .25 * Math.pow(1 - out(y / .5, 3), 1))); lt.rotation.y = lerp(-.10, .08, z); const u = lerp(.45, 1, io(z)), P0 = F(u, .16), a = t * .7; H.set(P0.map(p => V(p.x * Math.cos(a) + p.z * Math.sin(a), p.y - 1.75, -p.x * Math.sin(a) + p.z * Math.cos(a) + .6)), .085); L.aim(c, [lerp(-1.0, .6, z), lerp(-.2, .4, z), lerp(10.9, 10.3, z)], [0, -.35, 0], lerp(.05, -.02, z), .04, t); return { s, c, o: { ex: 1.02, bloom: .30, vg: .56, sat: 1.12, con: .15, streak: .09, stc: 0xffc870, flash: .5 * Math.exp(-y * 6) } };
   };
 }
 // ---------- every machine begins as a thread of hundreds of beads ----------
