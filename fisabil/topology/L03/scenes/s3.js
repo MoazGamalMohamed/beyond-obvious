@@ -1,0 +1,64 @@
+// s3.js: lines 301-312, the price of the covering: energy, the lower bound of Belavin and Polyakov, the computer as a witness, the price does not know the size, the fall between four atoms
+import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, poly, alpha, axes, TAU, PI, num, group, back } from 'board';
+import { wr, pop, fade, page, under, note, view, sph, tint, arrow3, plate3, ball3, paint, add, crs, uni, reel3, showMap, knot, tag, field, vtx } from './kit.js'; import { card } from 'card'; import { small } from './s2.js';
+const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), P2 = 2, O0 = [0, 0, 0];
+// the knot as a formula on a net of N x N places, R = its radius in steps
+export const drawn = (N, R, o = {}) => ({ N, M: N, at: (u, i, j) => knot(i - (N - 1) / 2, j - (N - 1) / 2, { R, ...o }) });
+export const frameAt = (L, x) => { let i = 0; while (i < L.length - 2 && L[i + 1][0] < x) i++; return i + cl((x - L[i][0]) / (L[i + 1][0] - L[i][0])); };                  // place in a film (counted in pictures) at which its clock shows x
+
+// ---- 301: the goal of the step ----
+const goal3 = () => {
+  const t = B.T; page(P2, A`نريد: ثمن التغطية، ثمّ حجم العقدة`, { goalAt: ['301', 'w4'] }); const V = view(480, 590, 250, .3 * (t - at('301')), .30); alpha(fade('301', -.05), () => ball3(V, O0, 1, { solid: 1, skin: 1, grid: .8 })); tag(690, 330, M`?`, { s: 1.35 * pop('301', 'w5', .5), w: 130, z: 84 });
+  [[980, 5], [1240, 8.5], [1610, 13.5]].forEach(([x, R], i) => { const k = pop('301', 'w9', .45 + .1 * i); if (k > 0) group(x, 620, k, () => disc(0, 0, R * 14, 1)); }); const k = pop('301', 'w11', .5); if (k > 0) put(A`أيّها تختار؟`, 1340, 960, 100 * k, { al: 'c', c: K.y });
+};
+// one knot seen from above as a round picture with the radius r of its rim on the board
+const DK = drawn(31, 6.2); export function disc(x, y, r, a = 1, o = {}) { const g = B.g; alpha(a, () => { g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip(); showMap(o.R || DK, 0, x, y, 2 * r, { step: o.step ?? 2, dim: .8, frame: 0, win: o.win }); g.restore(); ring(x, y, r, { c: K.s, w: 3 }); }); }
+
+// ---- 302: the price, first for the angle (Lecture 2), then for the whole arrow; under it a row of arrows and what every pair pays ----
+const energy = () => {
+  const t = B.T; page(P2, null); const V = view(960, 700, 150, 0, .16), n = 11, k = fade('302', -.05), b = i => { const x = (i - (n - 1) / 2) / 2.6, s = .5 + .5 * Math.sin(t * .9); return PI * (1 / (1 + Math.exp(-x * lerp(1.2, 2.7, s)))); }; alpha(k, () => {
+    const S = []; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 1.05, m = sph(b(i), -.5); S.push([0, () => arrow3(V, [x, 0, 0], m, 1.15, { w: 1.05 })]); } paint(S); if (on('302', 'w6')) for (let i = 0; i + 1 < n; i++) { const d = b(i + 1) - b(i), x = V.p([(i + .5 - (n - 1) / 2) * 1.05, 0, 0])[0], h = 330 * d * d * q('302', 'w8', .7); B.rrect(x - 26, 1010 - h, 52, h + 2, 4, K.o); } if (on('302', 'w6')) line([[180, 1012], [1740, 1012]], { c: K.d, w: 3 }); });
+  const out = on('302', 'w10') ? 1 - ss(w('302', 10) - .1, w('302', 10) + .4, t) : 1; alpha(out, () => wr(M`E=\frac{J}{2}\int\Or{|\nabla\theta|^2}\,\dd x\,\dd y`, 960, 320, 104, '302', 'w1', { al: 'c', d: 1.3 })); if (out < 1) wr(M`E=\frac{J}{2}\int\Or{\Big(|\partial_x\mathbold{m}|^2+|\partial_y\mathbold{m}|^2\Big)}\,\dd x\,\dd y`, 960, 320, 104, '302', 'w10', { al: 'c', d: 1.6 }); wr(A`مربّع التدرّج`, 960, 480, 76, '302', 'w8', { al: 'c', c: K.o });
+};
+
+// ---- 303-307: the square of Belavin and Polyakov ----
+const bp = () => {
+  const t = B.T; page(P2, null); const V = view(440, 590, 325, 0, .32), m = sph(1.02, -1.38), e1 = uni(crs([0, 0, 1], m)), e2 = crs(m, e1), vx = [.52, -.04], vy = [.34, .34], T2 = (a, b) => add(add(m, e1, a), e2, b), Z = (a, b) => { const p = V.p(T2(a, b)); return [p[0], p[1]]; }, rot = io(linT(w('303', 3), w('303', 7) + .2)) * PI / 2, vr = [vy[0] * Math.cos(rot) - vy[1] * Math.sin(rot), vy[0] * Math.sin(rot) + vy[1] * Math.cos(rot)], sum = q('304', 'w2', .9), g7 = on('307', -.05), ab = fade('303', -.05) * (g7 ? 1 - ss(0, .4, t - at('307') + .05) : 1);
+  alpha(ab, () => ball3(V, O0, 1, { grid: .55, front: () => { const Q = [[-.72, -.42], [.78, -.42], [.78, .82], [-.72, .82]].map(p => Z(...p)); poly(Q, '#dff4fb', .13); line([...Q, Q[0]], { c: '#dff4fb', w: 2.5, a: .5 }); const O = Z(0, 0), ar = (v, c, p, m1, dx, dy, o = {}) => { const e = Z(...v); arrow(O[0], O[1], e[0], e[1], { c, w: 11, h: 30, p, a: o.a }); if (m1) B.lab(m1, e[0] + dx, e[1] + dy, 48, { c, al: 'c', p: cl(p * 2 - 1) }); };
+      ar(vx, K.c, q('303', -.02, .5), M`\partial_x\mathbold{m}`, 6, 62); if (rot > 0) { const P = Array.from({ length: 25 }, (_, i) => { const a = rot * i / 24, r = .62; return Z((vy[0] * Math.cos(a) - vy[1] * Math.sin(a)) * r, (vy[0] * Math.sin(a) + vy[1] * Math.cos(a)) * r); }); line(P, { c: K.w, w: 4, dash: [9, 9], a: .8 }); } ar(vy, K.g, q('303', -.02, .5), rot > 1.5 ? null : M`\partial_y\mathbold{m}`, 74, -20, { a: rot > 0 ? .35 : 1 }); if (rot > 0) ar(vr, K.g, 1, rot > 1.5 ? M`\mathbold{m}\times\partial_y\mathbold{m}` : null, 20, -44);
+      if (sum > 0) { const s = [vx[0] + vr[0], vx[1] + vr[1]], a = Z(...vr), b = Z(...vx), c = Z(...s); line([a, c], { c: K.c, w: 3, dash: [9, 9], a: .8 }); line([b, c], { c: K.g, w: 3, dash: [9, 9], a: .8 }); arrow(O[0], O[1], c[0], c[1], { c: K.w, w: 11, h: 30, p: sum }); } dot(O[0], O[1], 11, K.w); } }));
+  if (!on('304', -.05)) wr(A`ربع دورة، والطول هو نفسه`, 440, 1020, 66, '303', 'w11', { al: 'c' });
+  const X = 800; wr(M`|\mathbold{m}\times\Gr{\partial_y\mathbold{m}}|=|\Gr{\partial_y\mathbold{m}}|`, X, 235, 72, '303', 'w11', { d: 1.0 }); wr(M`0\ \le\ \big|\,\Cy{\partial_x\mathbold{m}}\pm\mathbold{m}\times\Gr{\partial_y\mathbold{m}}\,\big|^2`, X, 400, 80, '304', 'w2', { d: 1.5 });
+  const m2 = M`=\Or{|\partial_x\mathbold{m}|^2}\,\mp\,2\,\Y{\mathbold{m}\cdot(\partial_x\mathbold{m}\times\partial_y\mathbold{m})}+\Or{|\partial_y\mathbold{m}|^2}`; wr(m2, X, 550, 55, '305', 'w1', { d: 2.0 }); if (on('305')) { const s1 = B.wd(m2, 55); wr(A`المساحة على الكرة`, X + s1 * .52, 640, 58, '305', 'w10', { al: 'c', c: K.y }); wr(A`الثمن`, X + 125, 640, 58, '305', 'w5', { al: 'c', c: K.o }); wr(A`الثمن`, X + s1 - 90, 640, 58, '305', 'w5', { al: 'c', c: K.o }); }
+  if (on('306')) { const k = q('306', 'w2', 1.2); wr(M`\Or{E}\ \ge\ 4\pi J\,\Y{|Q|}`, 1330, 850, 150, '306', 'w1', { al: 'c', d: 1.4 }); under(1000, 1660, 900, q('306', 'w8', .7), K.o); }
+  if (g7) { card('bp', 420, 540, 660, fade('307', -.05), { sweep: q('307', 'w5', 1.0, u => u) }); wr(A`بيلافين وبولياكوف`, 420, 880, 88, '307', 'w3', { al: 'c' }); }
+};
+
+// ---- 308: the lonely vortex against the knot ----
+const compare = () => {
+  const t = B.T; page(P2, null); const X0 = 760, Y0 = 190, W = 1060, H = 670, ax = axes(X0, Y0, W, H, [0, 6, 0, 46], { p: q('308', -.05, .6), xt: [[0, M`1`], [2, M`10^2`], [4, M`10^4`], [6, M`10^6`]], yt: [[0, M`0`], [4 * PI, M`4\pi J`], [10 * PI, M`10\pi J`]], z: 44 }), p1 = q('308', 'w2', 1.6), p2 = q('308', 'w9', 1.4); wr(A`حجم اللوح {m|L/a}`, X0 + W / 2, Y0 + H + 125, 60, '308', .02, { al: 'c' }); wr(A`الثمن`, X0 + 40, Y0 + 80, 66, '308', .02, { al: 'l', c: K.o });
+  line(Array.from({ length: 61 }, (_, i) => [ax.X(i / 10), ax.Y(PI * Math.log(10) * i / 10)]), { c: K.r, w: 8, p: p1, glow: 1 }); line([[ax.X(0), ax.Y(4 * PI)], [ax.X(6), ax.Y(4 * PI)]], { c: K.y, w: 8, p: p2, glow: 1 }); B.lab(M`\pi J\,\ln\frac{L}{a}`, ax.X(3.05), ax.Y(33), 78, { al: 'c', c: K.r, p: q('308', 'w4', .7) }); B.lab(M`4\pi J`, ax.X(4.9), ax.Y(4 * PI) + 92, 84, { al: 'c', c: K.y, p: q('308', 'w10', .6) });
+  const a = fade('308', 'w2'), b = pop('308', 'w8', .5); alpha(a, () => { field(370, 380, 9, 9, 48, (x, y) => Math.hypot(x, y) < .6 || Math.hypot(x, y) > 4.6 ? null : vtx(x, y, 1, 0, 0) + PI / 2, { c: K.c, w: 5 }); dot(370, 380, 15, K.r, { glow: 2.6 }); }); if (b > 0) disc(370, 800, 185 * b, 1);
+};
+
+// ---- 3081-3082: chaos looks for the cheapest state (sim/magnet.py, only the stiffness J): the price rests at 4 pi J times the number of coverings ----
+const stairs = () => {
+  const t = B.T; page(P2, null); const m = SIM.stairs, R = reel3(m), L = m.line, a = w('3081', 3), b = at('3082') - .1, c = w('3082', 12) + .3, lg = lerp(Math.log10(1.2), Math.log10(560), lin(a, b, t)), tt = t < b ? 10 ** lg : lerp(560, 690, lin(b, c, t)), f = frameAt(L, tt), i = Math.floor(f), E = lerp(L[i][1], L[Math.min(L.length - 1, i + 1)][1], f - i), Q = Math.abs(L[Math.round(f)][2]); alpha(fade('3081', -.05), () => showMap(R, f / (m.F - 1), 500, 575, 860, { step: 2, dim: .74 }));
+  const X0 = 1120, Y0 = 430, W = 700, H = 500, ax = axes(X0, Y0, W, H, [Math.log10(6), Math.log10(1000), 0, 6.4], { p: fade('3081', .05), xt: [[1, M`10`], [2, M`10^2`], [3, M`10^3`]], yt: [1, 2, 3, 4, 5].map(v => [v, [0, M`1`, M`2`, M`3`, M`4`, M`5`][v]]), z: 40 }); for (let v = 1; v <= 5; v++) line([[X0, ax.Y(v)], [X0 + W, ax.Y(v)]], { c: K.y, w: 2.5, dash: [12, 12], a: .55 * fade('3081', .1) });
+  B.clip(X0, Y0, W, H, () => { const P = []; for (let k = 0; k <= i; k++) if (L[k][0] > 3) P.push([ax.X(Math.log10(L[k][0])), ax.Y(L[k][1])]); if (tt > 4) P.push([ax.X(Math.log10(tt)), ax.Y(E)]); if (P.length > 1) line(P, { c: K.o, w: 8 }); }); if (tt > 6) dot(ax.X(Math.log10(tt)), Math.max(Y0 + 8, ax.Y(E)), 13, K.o);
+  wr(A`الزمن`, X0 + W / 2, Y0 + H + 100, 56, '3081', .05, { al: 'c' }); wr(M`\frac{\Or{E}}{4\pi J}`, X0 - 40, 300, 88, '3081', 'w8', { d: .7 }); if (on('3081', 'w9')) { put(M`=`, X0 + 145, 300, 88, { al: 'c' }); num(E < 10 ? E.toFixed(1) : Math.round(E), X0 + 190, 300, 104, { c: K.o }); } if (on('3081', 'w13')) { const k = fade('3081', 'w13'); put(M`\Y{|Q|}=`, 1745, 300, 88, { al: 'r', a: k }); num(Q, 1775, 300, 104, { c: K.y, a: k }); }
+};
+
+// ---- 309-311: twice as large, the same price ----
+const scale = () => {
+  const t = B.T; page(P2, null); const g1 = on('311', -.05), u = io(linT(w('309', 2), w('309', 4) + .3)), s = g1 ? 1.45 + .55 * Math.sin((t - at('311')) * 1.5 + 1.3) : 1 + u, N = 33; alpha(fade('309', -.05), () => { showMap(drawn(N, 3.6 * s), 0, 470, 580, 800, { step: 2, dim: .78 }); });
+  if (!g1) { const row = (y, a, m, c, id, f1, f2) => { wr(a, 1850, y, 96, id, f1, { c }); wr(m, 1080, y, 104, id, f2, { c, d: .5 }); }; row(290, A`التدرّج`, M`\times\,\tfrac12`, K.w, '309', 'w6', 'w7'); row(450, A`مربّع التدرّج`, M`\times\,\tfrac14`, K.w, '309', 'w9', 'w10'); row(610, A`المساحة`, M`\times\,4`, K.w, '310', 'w2', 'w4'); line([[1060, 680], [1850, 680]], { c: K.s, w: 4, p: q('310', 'w5', .6) }); row(830, A`الثمن`, M`\times\,1`, K.o, '310', 'w6', 'w8'); }
+  else { wr(A`الثمن لا يعرف الحجم`, 1850, 420, 104, '311', 'w1', { c: K.o }); wr(A`فمن يختاره؟`, 1822, 660, 128, '311', 'w5', { c: K.y }); }
+};
+// ---- 312: on the net of atoms the knot shrinks and falls between four atoms (sim/magnet.py) ----
+const fall = () => {
+  const t = B.T; page(P2, null); const m = SIM.fall, R = reel3(m), L = m.line, a = w('312', 3), b = w('312', 13), e = at('313') - .3, tt = t < b ? 523 * (1 - (1 - lin(a, b, t)) ** 1.5) : t < b + .1 ? 523 : lerp(523, 527, lin(b, b + .5, t)), f = frameAt(L, tt), i = Math.min(L.length - 2, Math.floor(f)), sz = lerp(L[i][1], L[i + 1][1], f - i), gone = tt > 522.9, z = io(lin(a + .4, b - .6, t)), n = Math.round(lerp(22, 12, z) / 2) * 2, S = 820; alpha(fade('312', -.05), () => { const P = showMap(R, f / (m.F - 1), 480, 580, S, { win: [23.5 - n / 2 + .5 | 0, 23.5 - n / 2 + .5 | 0, n, n], step: 1, dim: .74, frame: 0 }); const c = P(23.5, 23.5), k = gone ? back(lin(b, b + .4, t)) : 0; B.rrect(480 - S / 2, 580 - S / 2, S, S, 3, null, { s: K.s, w: 3 }); if (k > 0) ring(c[0], c[1], S / n * .95 * k, { c: K.r, w: 10 }); });
+  const X0 = 1130, Y0 = 440, W = 690, H = 490, ax = axes(X0, Y0, W, H, [0, 600, 0, 4.6], { p: fade('312', .05), xt: [[0, M`0`], [200, M`200`], [400, M`400`]], yt: [[0, M`0`], [2, M`2`], [4, M`4`]], z: 40 }), P = []; for (let k = 0; k <= i; k++) P.push([ax.X(L[k][0]), ax.Y(gone && L[k][0] > 522 ? 0 : L[k][1])]); if (!gone) P.push([ax.X(tt), ax.Y(sz)]); else P.push([ax.X(tt), ax.Y(0)], [ax.X(lerp(527, 600, lin(b + .5, e, t))), ax.Y(0)]); if (P.length > 1) line(P, { c: K.c, w: 8 });
+  wr(A`الزمن`, X0 + W / 2, Y0 + H + 100, 56, '312', .05, { al: 'c' }); wr(A`حجم العقدة {m|\lambda/a}`, 1850, 385, 66, '312', .1, { c: K.c }); put(M`Q=`, 1500, 270, 130, { al: 'r', a: fade('312', .05) }); if (gone) num(0, 1530, 270, 130 * back(lin(b, b + .4, t)), { c: K.r }); else num(-1, 1530, 270, 130, { c: K.y, a: fade('312', .05) });
+};
+export const s3a = [{ n: 'goal3', from: '301', f: goal3 }, { n: 'energy', from: '302', f: energy }, { n: 'bp', from: '303', f: bp }, { n: 'compare', from: '308', f: compare }, { n: 'stairs', from: '3081', f: stairs }, { n: 'scale', from: '309', f: scale }, { n: 'fall', from: '312', f: fall }];

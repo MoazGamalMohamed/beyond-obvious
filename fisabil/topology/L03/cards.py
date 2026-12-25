@@ -7,4 +7,10 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 quote('ktnot', 13, 'J. Phys. C: Solid State Physics 6, 1181', '1973', 'Ordering, metastability and phase transitions in two-dimensional systems', 'J. M. Kosterlitz and D. J. Thouless',
       'This type of phase transition cannot occur in a superconductor nor in a Heisenberg ferromagnet.', ['nor in a Heisenberg ferromagnet'])
 quote('skyrme', 13, 'Nuclear Physics 31, 556', '1962', '', 'T. H. R. Skyrme', 'A Unified Field Theory of Mesons and Baryons', ['Mesons and Baryons'])
+quote('bp', 11, 'JETP Letters 22, 245', '1975', '', 'A. A. Belavin and A. M. Polyakov', 'Metastable States of Two-Dimensional Isotropic Ferromagnets', ['Two-Dimensional Isotropic Ferromagnets'])
+cut('six', 'l3/0902.1968.pdf', 16, (.272, .433, .502, .563), [], 400)
+passage('cone', 'l3/0902.1968.pdf', (8, 'One also has to take into account', 'always has the lowest energy'), ['this conical phase always has the lowest energy'])
+YU = ('Nature 465, 901', '17 June 2010', 'Real-space observation of a two-dimensional skyrmion crystal', 'X. Z. Yu, Y. Onose, N. Kanazawa, J. H. Park, J. H. Han, Y. Matsui, N. Nagaosa and Y. Tokura')
+quote('yu', 13, *YU, 'With a magnetic field of 50--70 mT applied normal to the film, we observe skyrmions in the form of a hexagonal arrangement of swirling spin textures, with a lattice spacing of 90 nm.', ['we observe skyrmions', 'a lattice spacing of 90 nm'])
+quote('yu2', 13, *YU, 'In this two-dimensional case, the skyrmion crystal seems very stable and appears over a wide range of the phase diagram, including near zero temperature.', ['appears over a wide range of the phase diagram'])
 finish()
