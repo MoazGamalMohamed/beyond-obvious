@@ -26,7 +26,7 @@ const london = () => {
   const h = fade('504', 'w5', .5); alpha(h, () => { const X = 1590, Y = 790; [[215, 130], [160, 96], [106, 63], [52, 31]].forEach(([a, b], i) => line(Array.from({ length: 61 }, (_, k) => [X + a * Math.cos(k / 60 * TAU), Y + b * Math.sin(k / 60 * TAU)]), { c: blend('#33515e', '#8fb6c4', i / 3), w: 3 })); const cx = X + 60, cy = Y + 26, u = ((t * .16) % 1) * TAU, px = cx + 92 * Math.cos(u), py = cy + 60 * Math.sin(u), H = 1 - Math.hypot((px - X) / 215, (py - Y) / 130); line(Array.from({ length: 61 }, (_, k) => [cx + 92 * Math.cos(k / 60 * TAU), cy + 60 * Math.sin(k / 60 * TAU)]), { c: K.y, w: 5, dash: [12, 10] }); dot(px, py, 14, K.y, { glow: 2 }); B.rrect(1310, Y - 110, 30, 220, 15, '#14232b', { s: K.s, w: 3 }); const hh = 200 * cl(H * 1.15); B.rrect(1315, Y + 100 - hh, 20, hh, 9, K.y); }); note(A`من يدور على التلّ يعود إلى ارتفاعه`, 1850, 975, '504', 'w6', { z: 48, c: K.w });
 };
 const name5 = () => {                                                     // 505 and its English name
-  const t = B.T; page(P5, null); put(J3, 960, 480, 150, { al: 'c', p: q('505', -.3, 1.3, u => u) }); term(A`معادلة لندن`, A`London equation`, 1500, 740, 110, '505', 'w2', { id2: '9505', f2: -.05 }); note(A`الأخوان Fritz وHeinz London، سنة 1935`, 960, 900, '9505', .3, { al: 'c', z: 56 });
+  const t = B.T; page(P5, null); put(J3, 960, 480, 150, { al: 'c', p: q('505', -.3, 1.3, u => u) }); term(A`معادلة لندن`, A`London equation`, 1500, 740, 110, '505', 'w3', { id2: '9505', f2: -.05 }); note(A`الأخوان Fritz وHeinz London، سنة 1935`, 960, 900, '9505', .3, { al: 'c', z: 56 });
 };
 
 // ---- 506-507: the field puts itself out ----

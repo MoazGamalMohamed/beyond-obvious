@@ -34,4 +34,4 @@ if __name__ == '__main__':
         v, s = voice(t), show(t); assert len(v.split()) == len(s.split()), i
         lines.append([i, 'N', v, s, STYLE])
     json.dump({'lines': lines, 'gaps': gaps, 'sections': secs}, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    print(len(lines), 'lines', sum(len(l[2].split()) for l in lines), 'words'); print(lines[6][2]); print(lines[6][3])
+    print(len(lines), 'lines', sum(len(l[2].split()) for l in lines), 'words'); print(lines[-1][2]); print(lines[-1][3])
