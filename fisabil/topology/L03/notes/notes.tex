@@ -16,7 +16,8 @@
 \newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
 \theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
 \renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
-\newcommand{\want}[1]{\par\smallskip{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}إلى الخطوة التالية: #1\par\endgroup}
 \newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
 \newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
