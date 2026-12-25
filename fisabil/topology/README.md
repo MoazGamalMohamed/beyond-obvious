@@ -16,7 +16,9 @@ The full map (order, timing, proofs, simulations, papers) is the course document
                         engine/film = the 3D kit: lib.js (camera, mist, light), meadow.js (ground, hills, sky), wheat.js (a field whose ears lean the way we ask), rope, goat.
                         A lecture's own scenes/kit.js only names the six links of its logic chain; scenes/main.js lists its pages
 
-## The simulations of Lecture 1 (numpy, scipy, numba; about 25 minutes on 4 cores)
+## The simulations of Lecture 1 (numpy, scipy; about 2 minutes on 4 cores)
+
+    python3 L01/run_all.py OUT                           everything of this and the next part in one run (see L01/CODE_README.md); step by step:
 
     python3 L01/sim/winding.py SIM/winding.json          noise on the circle, the shifted circle, the cubic polynomial
     python3 L01/sim/ring.py SIM/ring.json                time-dependent Ginzburg-Landau equation on a ring: critical flux, growth rate, heated spot, slow ramp

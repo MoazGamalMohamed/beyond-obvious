@@ -5,7 +5,8 @@
 \usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{polyglossia}
 \setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
-\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=/usr/share/fonts/opentype/fonts-hosny-amiri/]{Amiri-Regular.ttf}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
 \newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
 \renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
 \newcommand{\en}[1]{\textenglish{#1}}
@@ -371,6 +372,8 @@ $s_k$ هو معدّل النموّ الأكبر. تنمو الموجة إذا ك
 \section{البرامج}
 كلّ الأرقام والرسوم في هذه الملاحظات تخرج من ثلاثة برامج بلغة \en{Python}، لا تحتاج إلّا إلى \en{numpy} و\en{scipy} و\en{matplotlib}:
 \begin{english}\begin{lstlisting}
+python run_all.py out                    # one run for everything below: simulations, figures, this text
+python run_all.py out stored             # only the figures and this text, from the stored results
 python sim/hallbar.py gate gate.npz      # three dirty chips, R_H against E_F
 python sim/hallbar.py check              # conservation of current, value of the plateaus
 python sim/winding.py winding.json       # noise, shifted circle, polynomial

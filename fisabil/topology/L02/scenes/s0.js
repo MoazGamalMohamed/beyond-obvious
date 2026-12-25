@@ -81,3 +81,4 @@ const road = () => {
   const T = [at('017') - .3, ...CUE.map(c => at('017', c) + .25), at('017', 'e') + .6], U = [-.02, ...SG.map(u => u + .035), 1.06]; let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; const ug = lerp(U[i], U[i + 1], io(cl((t - T[i]) / (T[i + 1] - T[i])))), [gx, gy] = RD(ug); goat(gx, gy - 62, 1.9, -1, ug * 150);
 };
 export const s0a = [{ n: 'ring0', from: '001', f: ring0 }], s0b = [{ n: 'jump', from: '008', f: jump }, { n: 'nobel', from: '012', f: nobel }, { n: 'proof', from: '013', f: proof }, { n: 'riddle', from: '015', f: riddle }, { n: 'road', from: '017', f: road }];
+export { UL, FILM, rho, HE, layerIcon };                                        // step 4 comes back to the same films
