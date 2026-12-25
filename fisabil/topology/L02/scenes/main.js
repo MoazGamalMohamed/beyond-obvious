@@ -1,4 +1,4 @@
 // main.js: Lecture 2, list of the board pages in their order
 import { play } from 'play';
-import './kit.js'; import { scenes as sw } from './wheat3d.js';
-export const { at, dur, init, draw, frame, layout, mute, list } = play([...sw]);
+import './kit.js'; import { wheatA, wheatB, wheatC } from './wheat3d.js'; import { cryo } from './cryo3d.js'; import { s1a, s1b, s1c } from './s1.js'; import { s2a, s2b } from './s2.js';
+export const { at, dur, init, draw, frame, layout, mute, list } = play([...cryo, ...s1a, ...wheatA, ...s1b, ...wheatB, ...s1c, ...s2a, ...wheatC, ...s2b]);

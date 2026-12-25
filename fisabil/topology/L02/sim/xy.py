@@ -5,7 +5,7 @@ mc    Monte Carlo at many temperatures and sizes (Wolff clusters, over-relaxatio
         m     length of the mean arrow. It falls with L at every T > 0: no order
         nv    vortices per site: the winding number of the four arrows of every small square, counted as in Lecture 1
       checked against  energy per site -2 + T/2 + T^2/16  and  rho = 1 - T/4 - T^2/32  at low T, and the published transition T_c = 0.8929
-corr  G(r) = <cos(theta_0 - theta_r)>: a power r^-eta with eta = T/(2 pi rho) below T_c, an exponential above
+corr  G(r) = <cos(theta_0 - theta_r)>: a power r^-eta below T_c; the slope is compared with T/(2 pi rho), rho = stiffness measured in the same run; exp(-r/xi)/sqrt(r) above T_c
 warm  one sample warmed slowly by local moves only: pairs of vortices appear, then come apart (every picture is kept)
    python xy.py mc|corr|warm OUT.json [quick]
 """
@@ -79,7 +79,7 @@ def run(L, T, heat, take, s):
     for k in range(take):
         metropolis(a, T, w); reflect(a); reflect(a)
         for _ in range(nc): wolff(a, T, st, inside)
-        out[k] = look(a)
+        out[k, 0], out[k, 1], out[k, 2], out[k, 3], out[k, 4] = look(a)
     return out
 
 
@@ -93,17 +93,18 @@ def point(q):
 
 @njit(cache=True)
 def corr(L, T, heat, take, s, rmax):
-    np.random.seed(s); a = np.zeros((L, L)); st = np.zeros(L * L + 4, np.int64); inside = np.zeros((L, L), np.bool_); G = np.zeros((10, rmax + 1)); w = min(np.pi, 1.6 * np.sqrt(T) + .2)
+    np.random.seed(s); a = np.zeros((L, L)); st = np.zeros(L * L + 4, np.int64); inside = np.zeros((L, L), np.bool_); G = np.zeros((10, rmax + 1)); S = np.zeros((take, 5)); w = min(np.pi, 1.6 * np.sqrt(T) + .2)
     for k in range(heat): metropolis(a, T, w); reflect(a); wolff(a, T, st, inside)
     for k in range(take):
         metropolis(a, T, w); reflect(a); reflect(a)
         for _ in range(3): wolff(a, T, st, inside)
+        S[k, 0], S[k, 1], S[k, 2], S[k, 3], S[k, 4] = look(a)
         for r in range(rmax + 1):
             c = 0.
             for i in range(0, L, 2):
                 for j in range(0, L, 2): c += np.cos(a[i, j] - a[(i + r) % L, j]) + np.cos(a[i, j] - a[i, (j + r) % L])
             G[k * 10 // take, r] += c / (L * L / 2)
-    return G / (take / 10)
+    return G / (take / 10), S
 
 
 @njit(cache=True)
@@ -131,12 +132,13 @@ if __name__ == '__main__':
             r = min(q, key=lambda r: abs(r['T'] - TC)); print('        at T = %.4f: rho pi/2T = %.4f   (1 + 1/(2 ln L + 3.8) = %.4f)' % (r['T'], r['rho'] * np.pi / 2 / r['T'], 1 + 1 / (2 * np.log(L) + 3.8)))
         json.dump(R, open(out, 'w'))
     if what == 'corr':
-        L, rm, tk = (64, 24, 1000) if quick else (256, 64, 3000); J = [(L, T, tk // 3, tk, 5 + k, rm) for k, T in enumerate((.4, .7, 1.1, 1.3))]
+        L, rm, tk = (64, 24, 1000) if quick else (256, 64, 3000); J = [(L, T, tk // 3, tk, 5 + k, rm) for k, T in enumerate((.4, .7, .89, 1.1))]
         with Pool(4) as p: G = p.starmap(corr, J)
         R = []
-        for (_, T, *_), g in zip(J, G):
-            m, d = g.mean(0), g.std(0) / 10 ** .5; r = np.arange(rm + 1); k = (r >= 4) & (r <= L // 8); eta = -np.polyfit(np.log(r[k]), np.log(m[k]), 1)[0]; xi = -1 / np.polyfit(r[k][:12], np.log(np.maximum(m[k][:12], 1e-9)), 1)[0]
-            R.append(dict(L=L, T=T, G=m.tolist(), dG=d.tolist(), eta=float(eta), xi=float(xi))); print('T %.2f: eta from the slope %.4f, or decay length %.2f' % (T, eta, xi))
+        for (_, T, *_), (g, S) in zip(J, G):
+            m, d = g.mean(0), g.std(0) / 10 ** .5; r = np.arange(rm + 1); k = (r >= 4) & (r <= L // 8); eta = -np.polyfit(np.log(r[k]), np.log(m[k]), 1)[0]; z = np.polyfit(r[4:16], np.log(np.maximum(m[4:16], 1e-9) * r[4:16] ** .5), 1); xi = -1 / z[0]
+            rho = float(-S[:, 0].mean() / 2 - (np.mean(S[:, 1] ** 2) + np.mean(S[:, 2] ** 2)) / (2 * T)) / L ** 2; R.append(dict(L=L, T=T, G=m.tolist(), dG=d.tolist(), eta=float(eta), xi=float(xi), A=float(np.exp(z[1])), rho=rho))
+            print('T %.2f: ' % T + ('eta from the slope %.4f, from the stiffness T/(2 pi rho) = %.4f' % (eta, T / (2 * np.pi * rho)) if T < TC else 'decay length %.2f' % xi))
         json.dump(R, open(out, 'w'))
     if what == 'warm':
         F, Q = warm(48, .55, 1.25, 24000 if quick else 48000, 40, 11); V = [vortices(f) for f in F]; print('vortices in the first, middle and last picture', [int(abs(v).sum()) for v in (V[0], V[len(V) // 2], V[-1])], ' sum of all charges', {int(v.sum()) for v in V})

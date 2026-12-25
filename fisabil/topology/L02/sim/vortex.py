@@ -58,9 +58,11 @@ def rest(n, N, noise, T, frames, seed):                                 # film o
 
 
 def flow(K0, y0, lmax=60., step=.2):
+    if y0 < 1e-12: return np.array([0., lmax]), np.array([K0, K0]), np.array([y0, 0.])                                                            # too cold: no vortices at all
     f = lambda l, u: [4 * np.pi ** 3 * u[1] ** 2, (2 - np.pi / u[0]) * u[1]]
-    stop = lambda l, u: u[1] - .6; stop.terminal = True
-    s = solve_ivp(f, (0, lmax), [1 / K0, y0], events=stop, rtol=1e-10, atol=1e-14, max_step=step); return s.t, 1 / s.y[0], s.y[1]
+    free = lambda l, u: u[1] - .6; free.terminal = True                  # vortices everywhere: the equations end here
+    none = lambda l, u: u[1] - 1e-12; none.terminal = True               # no vortices left: K stays as it is
+    s = solve_ivp(f, (0, lmax), [1 / K0, y0], events=(free, none), rtol=1e-10, atol=1e-14, max_step=step); return s.t, 1 / s.y[0], s.y[1]
 
 
 def gl(kappa, n=1, Rm=None):                                            # lengths in xi. psi = f(r) e^{i n phi}, q(r) = n/r - 2 pi A/Phi0 (velocity of the pairs)

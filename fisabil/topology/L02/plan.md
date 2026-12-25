@@ -15,7 +15,7 @@ One name per object: السهم arrow, التدرّج gradient, الصلابة s
 | 108-112 | ring with the wave → sheet of arrows; magnet layer; formula E = (J/2)∫|∇θ|² with every sign explained; the line stays on the board to the end | board |
 | 113-118 | wind over the wheat (long waves); whisper game: a row of children, a sentence that changes; then a crowd; then a sheet | cartoon |
 | 119-125 | equipartition, height² ~ 1/k², sum over waves = ln; simulated agreement against r on log axes, straight lines | corr.json |
-| 126-127 | a wave is stroked flat by a hand; a whorl is not | board |
+| 126-127 | a wave is ironed flat like a shirt; a whorl is not | board |
 | 201-208 | crop circle from above, the goat of Lecture 1 on her rope has trampled it; head from behind with a whorl, a comb pushes it around; walk round the centre, the arrow turns once; the centre is red | film + cartoon |
 | 209-215 | ring of radius r, slope 1/r, price πJ dr/r, sum = πJ ln(L/a); rings that double: each pays the same | board |
 | 216-219 | two opposite whorls; far arrows calm; the rope between them | sim |
