@@ -1,0 +1,2 @@
+# seg4.sh FRAMES NAME FIRST COUNT : encode one stretch (cut only where a scene changes)
+cd /tmp/w; mkdir -p out/$1; ffmpeg -v error -y -framerate 30 -start_number $3 -i $1/%05d.jpg -frames:v $4 -vf "scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset fast -crf 19 -maxrate 14M -bufsize 28M -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -g 60 out/$1/seg_$2.mp4 2> out/$1/seg_$2.log; echo "ok $2" >> out/$1/seg_$2.log
