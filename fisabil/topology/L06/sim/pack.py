@@ -9,5 +9,5 @@ J = json.load(open(D + 'slow.json')); S['slow'] = {k: rd(J[k], 7 if k == 'leave'
 J = json.load(open(D + 'ab.json')); C = np.array(J['counts']); S['ab'] = dict(y=[J['y'][0], J['y'][-1]], counts=rd((C / C.max()).tolist()), shift=rd(J['shift'], 4), NX=J['NX'], NY=J['NY'], wall=J['wall'], magnet=J['magnet'], screen=J['screen'], fringe=rd(J['fringe'], 2))
 for k in ('0', '0.5'):
     n = J['film' + k]; a = np.fromfile(f'{D}ab_film{k}.bin', np.uint8).reshape(n); S['ab']['film' + ('half' if '.' in k else '')] = dict(n=n, d=b64(a))
-J = json.load(open(D + 'ringphase.json')); S['ring'] = {k: {q: rd(v, 4) for q, v in J[k].items()} for k in ('b1', 'b03')}; S['ring']['chains'] = rd(J['chains'], 5); S['ring']['loops'] = {k: rd(v, 4) for k, v in J['loops'].items()}
+J = json.load(open(D + 'ringphase.json')); S['ring'] = {k: {q: rd(v, 4) for q, v in J[k].items()} for k in ('b1', 'b045')}; S['ring']['chains'] = rd(J['chains'], 5); S['ring']['loops'] = {k: rd(v, 4) for k, v in J['loops'].items()}
 json.dump(S, open(out, 'w')); print({k: len(json.dumps(v)) for k, v in S.items()})

@@ -22,12 +22,13 @@ scan('marey', 'np_08.jp2', [(168, 1226, 1232, 1436)], [(0, 832, 1269, 1226, 1309
 scan('foucault', 'np_06.jp2', [(1200, 1738, 2290, 1948)], [(0, 1375, 1745, 2124, 1786)], w=1100)
 # ---------- Abu al-Fida: the question (page 3) and the answer (page 4) ----------
 scan('abuask', 'ab_4.jp2', [(146, 2390, 1984, 2632)], [(0, 718, 2405, 1144, 2500), (0, 1500, 2530, 1960, 2622), (0, 1020, 2530, 1480, 2622), (0, 696, 2530, 1008, 2622)])
+scan('abupage', 'ab_4.jp2', [(90, 130, 2050, 2960)], w=760); scan('abuseven', 'ab_5.jp2', [(146, 222, 1984, 582)], [(0, 422, 232, 800, 350), (0, 640, 352, 1530, 470)])
 scan('abuday', 'ab_5.jp2', [(146, 845, 1984, 1196)], [(0, 1100, 975, 1530, 1072), (0, 1520, 1096, 1784, 1192), (0, 160, 1096, 446, 1192)])
 # ---------- Berry 1984: page 49 (the pleasant result) and page 55 (clocks and history) ----------
 def berry(k, page, box, marks): W, H = 888, 1247; cut(k, 'L6/berry84.pdf', page, (box[0] / W, box[1] / H, box[2] / W, box[3] / H), [((a - box[0]) / (box[2] - box[0]), (b - box[1]) / (box[3] - box[1]), (c - box[0]) / (box[2] - box[0]), (d - box[1]) / (box[3] - box[1])) for a, b, c, d in marks])   # places on the page drawn at 130 dots an inch
 
 
-berry('pleasant', 6, (80, 943, 782, 1108), [(150, 991, 303, 1017), (300, 1045, 558, 1080)])
+berry('box', 11, (286, 190, 790, 258), [(488, 207, 568, 242)]); berry('pleasant', 6, (80, 943, 782, 1108), [(150, 991, 303, 1017), (300, 1045, 558, 1080)])
 berry('history', 12, (90, 171, 784, 335), [(501, 196, 776, 220), (98, 220, 242, 243), (166, 267, 546, 291)])
 # ---------- the other papers ----------
 passage('fock', 'L6/xiao.pdf', (5, 'This observation has led Fock', 'the theoretical treatment'), ['led Fock 1928', 'long been deemed unimportant'], xr=(0, .52))
