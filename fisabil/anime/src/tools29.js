@@ -16,7 +16,7 @@ export function tools29(k) { const { st, INK, line, poly, circ, rr, lin, rad, el
       if (legs) for (const q of [-1, 1]) { const u = walk ? 20 * Math.sin(t * 10 + (q > 0 ? PI : 0)) : 0; limb(g, [[q * 40 * BW, -62], [q * 52 * BW + u * .4, -30], [q * 50 * BW + u, -6 - Math.max(0, u * .4)]], c2, 22); el(g, q * 58 * BW + u, -4 - Math.max(0, u * .4), 28, 15, c2, 10); }
       if (body) at(g, 0, -160, 1, w * .3, g => belly(g, 92 * BW, D ? 116 : 124, c1, c2, D ? 3 : 4));
       fuzz(g, 0, -298, 74 * (D ? 1.16 : 1), fz, 17, 5); if (num != null) { circ(g, 0, -286, 46, '#fffaf0', 10); k.num29(g, num, 0, -282, 70, { fill: RUST, st: [] }); }
-      if (kind == 'G') { line(g, [[-52, -346], [0, -258], [52, -346]], TEALC, 12); circ(g, 0, -248, 17, '#c8d0cc', 9); rr(g, 6, -262, 26, 16, 5, '#c8d0cc', 8); }
+      if (kind == 'G') { line(g, [[-52, -346], [0, -258], [52, -346]], TEALC, 12); rr(g, -28, -262, 56, 24, 7, '#c8d0cc', 9); line(g, [[-10, -250], [4, -250]], INK, 6); }
       if (bag) for (const q of [-1, 1]) circ(g, q * 78 * BW, -96, 30, '#f4c040', 10);
       // antennae, head, face
       for (const q of [-1, 1]) { const a = 6 * Math.sin(t * 4 + q); line(g, [[q * 30, -488], [q * 44, -540 + a * .5], [q * 82, -566 + a]], INK, 14); line(g, [[q * 30, -488], [q * 44, -540 + a * .5], [q * 82, -566 + a]], c2, 5); }
