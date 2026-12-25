@@ -41,7 +41,7 @@ const OV = {
   ten(t, T) { const n = t < T.k ? 0 : Math.min(8, 1 + Math.floor((t - T.k) / .13)), a = fade(t, T.k - .1, T.e + 1); txt('10 / ' + n, W / 2, 190, { size: 150, fam: 'Lalezar', w: 400, fill: AMB, a }); tag('تجربة نشرتها هيئة الدواء الأمريكية', RX(), 60, a, { size: 34 }); },
   vial(t, T) { tag('هيئة الدواء الأمريكية، أبريل 2026', RX(), 60, fade(t, T.a + .3, T.e + 1), { size: 42, col: AMB }); tag('لفقدان السمع من جين أوتوف', LX(), 60, fade(t, T.a + 1.1, T.e + 1), { al: 'left', size: 38 }); },
   doors(t, T) { tag('أكثر من 150 جينًا قد يسبب فقدان السمع', RX(), 60, fade(t, T.a + .3, T.e + 1), { size: 40, col: AMB }); },
-  next5(t, T) { const a = ss(T.a + .5, T.a + .9, t) * (1 - ss(T.e - .8, T.e - .3, t)); txt('في الفيلم القادم', W / 2, 105, { size: 46, w: 700, a }); txt('صورة المستحيل', W / 2, 205, { size: 110, fam: 'Lalezar', w: 400, fill: AMB, a }); }
+  next5(t, T) { const a = ss(T.a + .5, T.a + .9, t) * (1 - ss(T.e - .8, T.e - .3, t)); txt('في الفيلم القادم', W / 2, 105, { size: 46, w: 700, a }); txt('عين بحجم الأرض', W / 2, 205, { size: 110, fam: 'Lalezar', w: 400, fill: AMB, a }); }
 };
 let MKs = {}, GL = null;
 window.init = async sc => { await Promise.all([S3.loadWall(), C2.loadTex(), ...['800 60px Cairo', '700 60px Cairo', '400 60px Lalezar', '700 60px ArefRuqaa', '400 60px ArefRuqaa'].map(q => document.fonts.load(q, 'ابجد 123'))]); J = { ...await (await fetch('/letters.json')).json(), ...await (await fetch('/letters2.json')).json() }; TL = await (await fetch('/timeline.json')).json(); TF = TL.shots.find(q => q.shot === 'fall5'); f = new L.Film(sc); f.size(840); chunks(); return [TL.E, CH.map(x => x.w.map(q => q[0]).join(' '))]; };
