@@ -1,5 +1,5 @@
 // kit.js: what the pages of all lectures share: page head (logic chain + goal), writing on a cue, the goat's walk, small characters
-import * as B from 'board'; import { K, M, A, put, q, at, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, rng, n1, back } from 'board';
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, rng, n1, back, num } from 'board';
 export const N = m => B.D[m.k][m.s].g.length;
 // write m at (x,y) when line id reaches share f
 export const wr = (m, x, y, z, id, f = 0, o = {}) => put(m, x, y, z, { ...o, p: q(id, f, o.d ?? cl(N(m) * .06, .45, 2.4), u => u) * (o.p ?? 1) });
@@ -67,3 +67,11 @@ export function grain(x, y, r, o = {}) {                                      //
 }
 // box round the glyphs of a formula that are written in colour c
 export const spanC = (m, x, y, z, c) => { let b = [1e9, 1e9, -1e9, -1e9]; B.D[m.k][m.s].g.forEach((q, i) => { if (q[3] !== c) return; const k = B.span(m, x, y, z, i); b = [Math.min(b[0], k[0]), Math.min(b[1], k[1]), Math.max(b[2], k[2]), Math.max(b[3], k[3])]; }); return b; };
+
+// ---------- the road of a lecture: five signs, the goat walks from one to the next ----------
+const RD = u => [lerp(1950, -30, u), 850 + 46 * Math.sin(u * 8.5 + .6)], SG = [.125, .3125, .5, .6875, .875];
+export const road = (id, title, cue, icon, cap) => {                    // cue = five cues of line `id`; icon = five drawings round 0,0 in about 210 x 170; cap = five captions
+  const t = B.T, p = q(id, -.05, 1.2), P = Array.from({ length: 90 }, (_, i) => RD(i / 89 * p)); line(P, { c: '#4a3a2c', w: 92 }); line(P, { c: '#8a6f52', w: 80 }); line(P, { c: '#d9c9a0', w: 5, dash: [34, 30] }); wr(title, 1850, 190, 104, id, 0, { c: K.y });
+  SG.forEach((u, i) => { const [x, y] = RD(u), y0 = y - 380, k = pop(id, cue[i], .5), hot = i === 4 || !on(id, cue[i + 1]); if (k <= 0) return; line([[x, y - 36], [x, y0 + 110]], { c: '#6f5138', w: 16 }); B.group(x, y0, k, () => { B.rrect(-165, -128, 330, 262, 18, '#efe5c8', { s: hot ? K.y : '#8a6a4c', w: hot ? 9 : 6 }); B.group(0, -22, 1, icon[i]); put(cap[i], 0, 108, 50, { al: 'c', c: '#22303a' }); }); B.group(x + 150, y0 - 122, k, () => { dot(0, 0, 36, hot ? K.y : '#c9b98c'); num(i + 1, 0, 19, 56, { al: 'c', c: '#22303a' }); }); });
+  const T = [at(id) - .3, ...cue.map(c => at(id, c) + .25), at(id, 'e') + .6], U = [-.02, ...SG.map(u => u + .035), 1.06]; let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; const ug = lerp(U[i], U[i + 1], B.io(cl((t - T[i]) / (T[i + 1] - T[i])))), [gx, gy] = RD(ug); goat(gx, gy - 62, 1.9, -1, ug * 150);
+};

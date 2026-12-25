@@ -28,5 +28,7 @@ column('noextra', 'l3/0902.1933.pdf', (3, 'We note, that the magnetization', 'th
 passage('pham', 'l3/2404.13017.pdf', (1, 'Here we show that skyrmions', 'vanishing skyrmion Hall effect'), ['a velocity up to 900 m/s', 'cancellation of the net topological charge'])
 quote('milde', 13, 'Science 340, 1076', '31 May 2013', 'Unwinding of a skyrmion lattice by magnetic monopoles', 'P. Milde et al.', 'Our study revealed that skyrmions vanish by a coalescence, forming elongated structures. Numerical simulations showed that changes of topology are controlled by singular magnetic point defects.', ['vanish by a coalescence', 'singular magnetic point defects'])
 column('jin', 'l3/2407.03959.pdf', (1, 'In this work, we predict', 'zero skyrmion charge'), ['we predict the skyrmion Hall effect in emerging altermagnets', 'zero skyrmion charge'], 0, 1)
+X, Y, X1, Y1 = .083, .2295, .494, .3315                                   # the lines of the comment around its equation (1)
+cut('edge', 'l3/2610.22486.pdf', 1, (X, Y, X1, Y1), [[(a - X) / (X1 - X), (b - Y) / (Y1 - Y), (c - X) / (X1 - X), (d - Y) / (Y1 - Y)] for a, b, c, d in [(.390, .2315, .491, .2440), (.086, .2455, .117, .2580), (.086, .3170, .491, .3300)]], 400)
 column('comment', 'l3/2610.22486.pdf', (1, 'the numerically observed SkHE', 'a discretization artefact'), ['merely a discretization artefact'], *HALF('2610.22486', 1, 'In this Comment, we substantiate'))
 finish()

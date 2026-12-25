@@ -82,4 +82,5 @@ const merons = () => {
 const bridge2 = () => {
   const t = B.T; page(P1, null); const V = view(690, 600, 270, .25 * (t - at('234')), .30); alpha(fade('234', -.05), () => { ball3(V, O0, 1, { solid: 1, skin: 1, grid: .8 }); }); wr(M`Q`, 1330, 420, 200, '234', 'w2', { c: K.y }); tag(960, 330, A`الثمن؟`, { s: 1.25 * pop('234', 'w6', .5), w: 260, z: 74 }); wr(A`كم يدفع؟`, 1815, 680, 128, '234', 'w3', { c: K.o });
 };
+export { AM, GOLD, skin, stripe, pin, count1 };
 export const s2b = [{ n: 'layers', from: '219', f: layers }, { n: 'count', from: '223', f: count }, { n: 'proof', from: '226', f: proof }, { n: 'triangles', from: '230', f: triangles }, { n: 'cool', from: '231', f: cool }, { n: 'merons', from: '232', f: merons }, { n: 'bridge2', from: '234', f: bridge2 }];
