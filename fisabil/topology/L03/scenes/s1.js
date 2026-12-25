@@ -22,13 +22,13 @@ const free = () => {
   const t = B.T; page(P0, null); const a = fade('104', -.05), VL = view(480, 590, 290, .3, .45), VR = view(1370, 590, 330, .3, .38), an = t * 1.4, f = s => sph(PI / 2 + 1.25 * Math.sin(s * .83), s * 1.9), k = pop('104', 'w3', .6);
   alpha(a * .8, () => { curve3(VL, Array.from({ length: 73 }, (_, i) => [Math.cos(i / 72 * TAU), Math.sin(i / 72 * TAU), 0]), { col: K.d, w: 4, back: 1 }); arrow3(VL, [0, 0, 0], [Math.cos(an), Math.sin(an), 0], 1, { foot: 1, w: .85 }); put(A`في لقائنا الماضي: في المستوى`, 480, 1000, 62, { al: 'c', c: K.s }); });
   if (k > 0) { const n = 90, s0 = w('104', 3); for (let i = 0; i < n; i++) { const s = t - (n - i) * .03; if (s < s0) continue; const p = VR.p(f(s)), r = VR.p(f(s + .03)), z = f(s)[2]; line([p, r], { c: tint(z), w: 7 * i / n + 1, a: .85 * i / n }); } arrow3(VR, [0, 0, 0], f(t), k, { foot: 1, w: .85 }); wr(A`اليوم: في كلّ الجهات`, 1370, 1000, 74, '104', 'w5', { al: 'c', c: K.w }); }
-  term(A`مغناطيس هايزنبرغ`, A`the Heisenberg magnet`, 1850, 190, 84, '9104', -.1, { f2: 0 });
+  term(A`مغناطيس هايزنبرغ`, A`the Heisenberg magnet`, 1850, 190, 84, '104', 'w9', { id2: '9104', f2: 0 });
 };
 const name = () => {                                                      // 105: the unit vector m
   const t = B.T; page(P0, null); const V = view(500, 720, 400, -.62, .36), b = .74 + .12 * Math.sin(t * .8), f = -.10 + .14 * Math.sin(t * .55), m = sph(b, f), O = [0, 0, 0]; alpha(fade('105', -.05), () => {
     for (const [v, l, d] of [[[1.2, 0, 0], M`x`, [22, 26]], [[0, 1.2, 0], M`y`, [20, 6]], [[0, 0, 1.25], M`z`, [24, 14]]]) { const p = V.p(O), e = V.p(v); arrow(p[0], p[1], e[0], e[1], { c: K.d, w: 5, h: 24 }); put(l, e[0] + d[0], e[1] + d[1], 62, { c: K.s }); }
     const g = V.p(O), G = B.g.createRadialGradient(g[0] - 16, g[1] - 18, 4, g[0], g[1], 46); G.addColorStop(0, '#dfe8ec'); G.addColorStop(1, '#5b6d77'); arrow3(V, O, m, 1, { foot: 1, w: .8 }); B.g.fillStyle = G; B.g.beginPath(); B.g.arc(g[0], g[1], 44, 0, TAU); B.g.fill(); const e = V.p(m); put(M`\mathbold{m}`, e[0] + 30, e[1] - 6, 120, { p: q('105', 'w3', .5) }); });
-  wr(M`\mathbold{m}=(m_x,\,m_y,\,m_z)`, 1040, 390, 92, '105', 'w3', { d: .9 }); wr(M`|\mathbold{m}|=1`, 1040, 600, 124, '105', 'w4', { c: K.y }); wr(A`طوله واحد دائمًا`, 1850, 595, 76, '105', 'w5', { c: K.y }); wr(A`وجهته جهة مغناطيس الذرّة`, 1850, 810, 84, '105', 'w7');
+  wr(M`\mathbold{m}=(m_x,\,m_y,\,m_z)`, 1040, 390, 92, '105', 'w3', { d: .9 }); wr(M`|\mathbold{m}|=1`, 1040, 600, 124, '105', 'w4', { c: K.y }); wr(A`طوله واحد دائمًا`, 1850, 595, 76, '105', 'w5', { c: K.y }); wr(A`وجهته جهة العزم المغناطيسيّ للذرّة`, 1850, 810, 76, '105', 'w7');
 };
 // 106-107: all arrows move to one place; their heads draw the ball, and the ball gets its colours
 const RN = (() => { const r = rng(4); return Array.from({ length: 200 }, () => [r(), r()]); })(), O0 = [0, 0, 0];

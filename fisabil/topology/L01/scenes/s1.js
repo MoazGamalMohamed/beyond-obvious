@@ -1,7 +1,7 @@
 // s1.js: step 1, where does a whole number come from? (lines 101-158; the goat in the meadow, 102-111, is in goat3d.js)
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, axes, TAU, PI, num, clip, group, rng, n1, spot, span, mix2 } from 'board';
 import { wr, pop, fade, page, term, tick, cross, walk, path, plane, pole, goat, electron, target, strike, strikeG, under, note, drawC } from './kit.js';
-const X0 = 500, Y0 = 620, S = 172, G1 = A`نريد: عددًا صحيحًا من أشياء متّصلة`, G2 = A`نريد: {m|\Y{\dd\varphi}} من الموقع والخطوة وحدهما`, G3 = A`نبرهن: عدد اللفّ {m|\Y{W}} عدد صحيح دائمًا`;
+const X0 = 500, Y0 = 620, S = 172, G1 = A`نريد: عددًا صحيحًا من أشياء متّصلة`, G2 = A`نريد: {m|\Y{\dd\varphi}} من الموقع والخطوة وحدهما`, G3 = A`نبرهن: عدد اللفّات {m|\Y{W}} عدد صحيح دائمًا`;
 const curve = (a, b, o) => line(path(walk, a, b, Math.ceil(420 * Math.abs(b - a)) + 2, X0, Y0, S), { c: K.c, w: 5, ...o });
 const arrowTo = (u, o = {}) => { const p = walk(u); arrow(X0, Y0, X0 + p[0] * S, Y0 - p[1] * S, { c: K.w, w: 6, h: 24, ...o }); return p; };
 const head = (u, r = 11) => { const p = walk(u); dot(X0 + p[0] * S, Y0 - p[1] * S, r, K.c, { glow: 3 }); };
@@ -17,9 +17,10 @@ const define = () => {                                                    // 112
   curve(0, 1, { a: .28, w: 3, dash: [2, 12] }); if (all > 0) curve(0, all); const v = all > 0 ? all : u; if (!all) curve(0, u); const p = walk(v), was = 1 - ss(at('112', .06), at('112', .34), B.T), gx = X0 + p[0] * S, gy = Y0 - p[1] * S; if (was > 0) alpha(was, () => { line([[X0, Y0], [gx, gy]], { c: '#e8d9b0', w: 7 }); goat(gx, gy - 24, 1.5, -1, B.T * 5); }); alpha(1 - was, () => { arrowTo(v); head(v); }); pole(X0, Y0);          // the rope becomes an arrow
   const f = p[3] % TAU, k = 1 - ss(0, .06, all); alpha(fade('112', .6) * k, () => { arc(X0, Y0, 78, 0, f, { c: K.y, w: 4 }); const rl = lerp(180, 112, cl((f - .25) / .45)); put(M`\varphi`, X0 + rl * Math.cos(f / 2), Y0 - rl * Math.sin(f / 2) + 14, lerp(48, 58, cl((f - .25) / .45)), { c: K.y, al: 'c' }); }); alpha(fade('112', .3) * k, () => put(M`r`, X0 + p[0] * S * .55 - 30 * Math.sin(f), Y0 - p[1] * S * .55 - 30 * Math.cos(f) + 6, 58, { al: 'c' }));
   if (on('114') && all < .06) { const w0 = walk(.03)[3]; poly([[X0, Y0], ...Array.from({ length: 20 }, (_, i) => { const a = lerp(w0, p[3], i / 19); return [X0 + 150 * Math.cos(a), Y0 - 150 * Math.sin(a)]; })], K.y, .22 * k); }
+  if (!on('116', .5)) alpha(1 - ss(at('116', .1), at('116', .5), B.T), () => term(A`المتّجه`, A`vector`, 1840, 232, 60, '112', .72, { id2: '9112', f2: 0 }));
   wr(M`x=r\cos\Y{\varphi}`, 1130, 300, 78, '113', .35); wr(M`y=r\sin\Y{\varphi}`, 1130, 400, 78, '113', .7);
   wr(M`\dd\varphi`, 1130, 540, 84, '114', .4, { c: K.y }); note(A`ما دار السهم في خطوة واحدة`, 1840, 538, '114', .5);
-  const m = M`\Y{W}=\frac{1}{2\pi}\oint\dd\varphi`; wr(m, 1130, 760, 118, '115', .3, { d: 2.4 }); term(A`عدد اللفّ`, A`winding number`, 1840, 950, 78, '116', .1, { id2: '9116', f2: 0 });
+  const m = M`\Y{W}=\frac{1}{2\pi}\oint\dd\varphi`; wr(m, 1130, 760, 118, '115', .3, { d: 2.4 }); term(A`عدد اللفّات`, A`winding number`, 1840, 950, 78, '116', .1, { id2: '9116', f2: 0 });
   if (on('116', .4)) { const b = B.span(m, 1130, 760, 118, 5); ring((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 62, { c: K.r, w: 5, p: q('116', .4, .7) }); wr(A`الطريق مغلق`, 1876, 612, 52, '116', .6, { c: K.r }); }
 };
 
@@ -115,7 +116,7 @@ const count = () => {                                                     // 151
 
 const Q1 = u => { const a = TAU * u, r = 1.25 + .3 * Math.cos(5 * a) + .16 * Math.sin(3 * a); return [r * Math.cos(a), r * Math.sin(a)]; }, Q2 = u => { const a = TAU * u; return [.62 * Math.cos(2 * a) + .95 * Math.cos(a) + .95, .62 * Math.sin(2 * a) + .95 * Math.sin(a) + .5]; }, Q3 = u => { const a = -TAU * u; return [1.05 * Math.cos(2 * a) + .6 * Math.cos(a), 1.05 * Math.sin(2 * a) + .6 * Math.sin(a)]; };
 const quiz = () => {                                                      // 155-156
-  page(1, null); wr(A`كم عدد اللفّ حول النقطة؟`, 960, 240, 80, '155', .02, { al: 'c', c: K.y }); const run = B.T * .12 % 1, s = 170, y = 580;
+  page(1, null); wr(A`كم عدد اللفّات حول النقطة؟`, 960, 240, 80, '155', .02, { al: 'c', c: K.y }); const run = B.T * .12 % 1, s = 170, y = 580;
   [[Q1, 1580, M`1`, '156', .06, -.0], [Q2, 960, M`0`, '156', .24, -.0], [Q3, 340, M`-2`, '156', .62, 0]].forEach(([f, x, m, id, fr], i) => { const ox = i === 1 ? -170 : 0, oy = i === 1 ? 110 : 0; line(path(f, 0, 1, 300, x + ox, y + oy, s), { c: K.c, w: 6, p: q('155', .02 + .07 * i, 1.2) }); alpha(fade('155', .42), () => { for (let k = 0; k < 3; k++) { const u = (run + k / 3) % 1, a = f(u), b = f(u + .004), an = Math.atan2(-(b[1] - a[1]), b[0] - a[0]), X = x + ox + a[0] * s, Y = y + oy - a[1] * s; poly([[X + 20 * Math.cos(an), Y + 20 * Math.sin(an)], [X + 17 * Math.cos(an + 2.4), Y + 17 * Math.sin(an + 2.4)], [X + 17 * Math.cos(an - 2.4), Y + 17 * Math.sin(an - 2.4)]], K.w); } }); pole(x + ox, y + oy); wr(m, x, 1000, 130, id, fr, { al: 'c', c: K.y, d: .7 }); });
   const a = at('155', 'e'), b = at('156') - .3; if (B.T > a && B.T < b) { const p = lin(a, b, B.T); ring(960, 950, 46, { c: K.d, w: 7 }); line(Array.from({ length: 60 }, (_, i) => { const u = i / 59 * (1 - p); return [960 + 46 * Math.sin(TAU * u), 950 - 46 * Math.cos(TAU * u)]; }), { c: K.y, w: 7 }); }
   note(A`يدور مع عقارب الساعة`, 520, 888, '156', .8, { c: K.s }); note(A`النقطة خارجه`, 1080, 888, '156', .35, { c: K.s });

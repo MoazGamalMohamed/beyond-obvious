@@ -76,7 +76,7 @@ const merons = () => {
   const t = B.T; page(P1, null); const V = view(500, 620, 126, -.3 + .1 * Math.sin(t * .3), .66), W2 = view(1350, 545, 280, -.3, .30), half = on('233', -.02), up = io(linT(w('233', 3), w('233', 7))), hb = s => s / 2;       // from the pole to the equator
   alpha(fade('232', -.05), () => small(V, { m: (s, f) => sph(hb(s), f + PI / 2) })); if (!half) { wr(A`في القلب: إلى الأعلى`, 1850, 330, 84, '232', 'w3'); wr(A`عند الحافّة: في المستوى`, 1850, 470, 84, '232', 'w6', { c: K.c }); wr(A`كم مرّة تغطّي الكرة؟`, 1822, 700, 104, '232', 'w9', { c: K.y }); TM(1480, 880, at('232', 'e') + .1, at('233') - .1); return; }
   alpha(fade('233', -.05), () => ball3(W2, O0, 1, { grid: .6, front: () => { if (up > 0) cloth3(W2, (a, b) => sph(PI / 2 * b * up, a * TAU, 1.0), 72, 14, (a, b) => tint(Math.cos(PI / 2 * b * up)), { amb: .5 }); if (up > .97) curve3(W2, Array.from({ length: 97 }, (_, i) => sph(PI / 2, i / 96 * TAU, 1.01)), { col: K.r, w: 11, glow: 1, p: q('233', 'w8', .9) }); } }));
-  const k = pop('233', 'w1', .5); if (k > 0) group(1350, 205, k, () => put(M`Q=\Y{+\tfrac12}`, 0, 0, 104, { al: 'c' })); wr(A`حافّة القماش على خطّ الاستواء`, 1350, 925, 66, '233', 'w8', { al: 'c', c: K.r }); wr(A`the meron`, 1350, 1015, 78, '9233', -.05, { al: 'c', c: K.c });
+  const k = pop('233', 'w1', .5); if (k > 0) group(1350, 205, k, () => put(M`Q=\Y{+\tfrac12}`, 0, 0, 104, { al: 'c' })); wr(A`حافّة القماش على خطّ الاستواء`, 1350, 925, 66, '233', 'w8', { al: 'c', c: K.r }); term(A`الميرون`, A`the meron`, 1600, 1015, 78, '233', 'w14', { id2: '9233', f2: 0 });
 };
 // ---- 234: the bridge: what does the magnet pay for one covering ----
 const bridge2 = () => {

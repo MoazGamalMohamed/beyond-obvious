@@ -7,7 +7,7 @@ const CA = noiseSet(1494), CB2 = noiseSet(754), CT = noiseSet(23), mixN = w => C
 
 const dirty = () => {                                                     // 201-203
   page(2, A`نريد: أن نلوّث الدائرة، ثمّ ننظر إلى عددها`); const sg = .42 * ss(at('201', .45), at('202', .3), B.T), f = noisy(mixN(.35 * B.T), sg), m = measure(f); plane(X0, Y0, 420, 400, { lab: false }); drawC(noisy(CS, 0), X0, Y0, S, { a: .35, w: 3, dash: [3, 12] }); drawC(f, X0, Y0, S); if (sg > 0) for (let i = 0; i < 18; i++) { const u = i / 18, a = noisy(CS, 0)(u), b = f(u); line([[X0 + a[0] * S, Y0 - a[1] * S], [X0 + b[0] * S, Y0 - b[1] * S]], { c: K.p, w: 3, a: .7 }); } pole(X0, Y0);
-  const row = (y, ar, v, c, id, fr) => { wr(ar, 1800, y, 64, id, fr); alpha(fade(id, fr), () => num(v, 1180, y, 92, { c })); }; row(380, A`الطول`, m.L.toFixed(2), K.c, '202', .05); row(560, A`المساحة`, m.A.toFixed(2), K.c, '202', .3); row(760, A`عدد اللفّ`, Math.round(m.W), K.y, '202', .75); if (on('203')) ring(1205, 728, 74, { c: K.y, w: 5, p: q('203', 0, .7) }); wr(A`برهانان`, 1800, 940, 70, '203', .65, { c: K.g });
+  const row = (y, ar, v, c, id, fr) => { wr(ar, 1800, y, 64, id, fr); alpha(fade(id, fr), () => num(v, 1180, y, 92, { c })); }; row(380, A`الطول`, m.L.toFixed(2), K.c, '202', .05); row(560, A`المساحة`, m.A.toFixed(2), K.c, '202', .3); row(760, A`عدد اللفّات`, Math.round(m.W), K.y, '202', .75); if (on('203')) ring(1205, 728, 74, { c: K.y, w: 5, p: q('203', 0, .7) }); wr(A`برهانان`, 1800, 940, 70, '203', .65, { c: K.g });
 };
 
 const words = () => {                                                     // 204-206
