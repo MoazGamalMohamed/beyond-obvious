@@ -10,7 +10,8 @@ The full map (order, timing, proofs, simulations, papers) is the course document
     L01/notes/          the written lecture in LaTeX, its figures (figs.py, sketch.tex), six problems with solutions
     L01/cards.py        the cut-out passages of the papers
     L01/sound.json      where music and bells are heard
-    engine/             the tools below; engine/film is the 3D kit
+    engine/             the tools below; board.js = writing and drawing on the board, kit.js = the parts every page shares (logic chain, complex plane, goat, electrons),
+                        engine/film = the 3D kit. A lecture's own scenes/kit.js only names the six links of its logic chain
 
 ## The simulations of Lecture 1 (numpy, scipy, numba; about 25 minutes on 4 cores)
 
