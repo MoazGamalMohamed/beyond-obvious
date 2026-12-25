@@ -1,6 +1,6 @@
 // s6.js: the whole board, the debts, recall, the road ahead (lines 601-629)
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, clip, group, rng, n1, back } from 'board';
-import { wr, pop, fade, page, term, tick, cross, path, plane, pole, goat, electron, shepherd, grain, under, note, drawC, noiseSet, noisy } from './kit.js'; import { card } from './card.js'; import { metal, snake, hand, RP, COLD } from './s5.js'; import { hair } from './s4.js'; import { chip } from './s0.js';
+import { wr, pop, fade, page, term, tick, cross, path, plane, pole, goat, electron, shepherd, grain, under, note, drawC, noiseSet, noisy } from './kit.js'; import { card } from 'card'; import { metal, snake, hand, RP, COLD, hair, chip, TM } from 'parts';
 const linT = (a, b) => lin(a, b, B.T);
 
 const whole = () => {                                                     // 601-606: three ideas, each with its picture, its formula and its physical meaning
@@ -26,7 +26,6 @@ const debts = () => {                                                     // 610
   const Q = (m, x, y, z, id, f, c) => put(m, x, y, z, { p: q(id, f, .9, u => u), c }); Q(A`*سجلّ الديون`, 740, -290, 92, '610', .1, '#b2402f'); Q(A`السداد`, -430, -290, 66, '610', .75, '#6b5b34'); const L = [[A`المقاومة تحمل عددًا صحيحًا`, A`المحاضرة 13`, '611', .02], [A`الهضبة مسطّحة`, A`المحاضرة 12`, '611', .38], [A`الحدّ الحادّ يوصل التيّار`, A`المحاضرة 9`, '611', .68], [A`الأزواج تتقاسم موجة واحدة`, A`المحاضرة 25`, '612', .02], [A`لا يسير التيّار في عمق المعدن`, A`المحاضرة 2`, '612', .5]];
   L.forEach(([a, b, id, f], i) => { Q(a, 740, -190 + 104 * (i + .76), 62, id, f, '#22303a'); Q(b, -400, -190 + 104 * (i + .76), 58, id, f + .14, '#b2402f'); }); g.restore(); const s = pop('613', .35, .45); if (s > 0) { g.save(); g.translate(890, 982); g.rotate(-.05); g.scale((2 - s) * .8, (2 - s) * .8); g.globalAlpha *= Math.min(1, s); B.rrect(-300, -70, 600, 120, 16, null, { s: '#b2402f', w: 8 }); put(A`لن يبقى دَين واحد`, 0, 24, 70, { al: 'c', c: '#b2402f' }); g.restore(); }
 };
-const TM = (x, y, a, b) => { if (B.T > a && B.T < b) { const p = lin(a, b, B.T); ring(x, y, 60, { c: K.d, w: 8 }); line(Array.from({ length: 60 }, (_, i) => { const u = i / 59 * (1 - p); return [x + 60 * Math.sin(TAU * u), y - 60 * Math.cos(TAU * u)]; }), { c: K.y, w: 8 }); } };
 const C3 = noiseSet(21), recall = () => {                                 // 614-619: three questions, answered from memory
   page(9, null); const t = B.T, k = on('618', -.03) ? 2 : on('616', -.03) ? 1 : 0; wr(A`من الذاكرة`, 1850, 190, 84, '614', .05, { c: K.y }); [0, 1, 2].forEach(i => dot(1540 - i * 50, 172, 13, i === k ? K.y : i < k ? K.g : K.d)); const X = 520, Y = 610;
   if (k === 0) { const s = .16 + .13 * Math.sin(t * 1.1), f = noisy(C3, s); plane(X, Y, 400, 380, { lab: false }); drawC(f, X, Y, 215, {}); pole(X, Y); wr(A`هل يحتمل العدد كلّ تشويه؟`, 1840, 420, 80, '614', .55); TM(1400, 570, at('614', 'e'), at('615')); wr(A`لا. فقط ما لا يلمس الصفر`, 1840, 660, 76, '615', .05, { c: K.g }); if (on('615', .5)) ring(X, Y, 70, { c: K.r, w: 6, p: q('615', .5, .7) }); }

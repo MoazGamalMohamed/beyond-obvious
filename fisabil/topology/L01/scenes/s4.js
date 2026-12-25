@@ -1,6 +1,6 @@
 // s4.js: step 4, the number forces a zero to exist (lines 401-428)
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, axes, TAU, PI, num, clip, group, rng, n1, back } from 'board';
-import { wr, pop, fade, page, term, tick, cross, path, plane, pole, goat, electron, target, under, note, drawC, idea, shepherd } from './kit.js';
+import { wr, pop, fade, page, term, tick, cross, path, plane, pole, goat, electron, target, under, note, drawC, idea, shepherd } from './kit.js'; import { hair, debt } from 'parts';
 const linT = (a, b) => lin(a, b, B.T), G = A`نريد: أن نستنتج الصفر من العدد`;
 const vec = (x, y, a, l, c, w = 4, o = {}) => arrow(x - Math.cos(a) * l / 2, y + Math.sin(a) * l / 2, x + Math.cos(a) * l / 2, y - Math.sin(a) * l / 2, { c, w, h: l * .36, ...o });
 
@@ -18,11 +18,6 @@ const disc = () => {                                                      // 403
   if (on('404', .1)) { const k = linT(at('404', .15), at('404', .75)), ed = lerp(R, 90, k); for (let r = 64; r < R - 30; r += 64) { if (r < ed) continue; const m = Math.round(TAU * r / 64), f = cl((r - ed) / 40); for (let i = 0; i < m; i++) { const a = i / m * TAU; vec(X + r * Math.cos(a), Y - r * Math.sin(a), a + CH, 46 * f, K.c, 4, { a: .85 }); } } const h = pop('404', .7, .5); if (h > 0) group(X, Y, h, () => put(A`؟`, 0, 40, 150, { al: 'c', c: K.r })); }
   if (on('405')) hair(1400, 560, fade('405', .02), linT(at('405', .1), at('405', 'e') + .6)); else if (on('404', .15)) { wr(A`نملأ الداخل بأسهم`, 1840, 420, 66, '404', .1); wr(A`تتغيّر بنعومة`, 1840, 530, 66, '404', .45, { c: K.g }); wr(A`ولا يختفي سهم`, 1840, 640, 66, '404', .6, { c: K.g }); wr(A`فهل نستطيع؟`, 1840, 800, 80, '404', .85, { c: K.y }); }
 };
-export function hair(x, y, a, u, bare) {                                               // back of a head with its whorl, and a comb that cannot remove it
-  const g = B.g; alpha(a, () => { g.save(); g.fillStyle = '#d9a679'; g.beginPath(); g.roundRect(x - 70, y + 190, 140, 170, 30); g.fill(); g.fillStyle = '#4a86a8'; g.beginPath(); g.ellipse(x, y + 410, 270, 110, 0, PI, TAU); g.fill(); for (const k of [-1, 1]) { g.fillStyle = '#d9a679'; g.beginPath(); g.ellipse(x + k * 222, y + 30, 30, 52, k * .15, 0, TAU); g.fill(); } g.beginPath(); g.ellipse(x, y, 215, 245, 0, 0, TAU); g.fillStyle = '#33231a'; g.fill(); g.clip(); const r = rng(5), cx = x + 18, cy = y - 50; g.lineCap = 'round';
-    for (let i = 0; i < 520; i++) { let d = Math.sqrt(r()) * 300 + 6, th = r() * TAU; g.strokeStyle = ['#5b4130', '#6f5240', '#46301f', '#80614b'][i % 4]; g.lineWidth = 3 + r() * 2.5; g.beginPath(); for (let k = 0; k < 7; k++) { const px = cx + d * Math.cos(th), py = cy + d * Math.sin(th); k ? g.lineTo(px, py) : g.moveTo(px, py); d += 7; th += 13 / (d + 14); } g.stroke(); } g.restore();
-    const c = x + lerp(260, -230, u), sy = y - 60 + Math.sin(u * 14) * 26; g.save(); g.translate(c, sy); g.rotate(-.25); g.fillStyle = '#e9b44c'; g.beginPath(); g.roundRect(-20, -120, 34, 240, 12); g.fill(); for (let i = 0; i < 15; i++) g.fillRect(12, -112 + i * 16, 44, 7); g.restore(); ring(cx, cy, 46, { c: K.r, w: 6, p: cl(u * 2 - 1) }); }); if (!bare) wr(A`دوّامة لا يزيلها المشط`, x, 1035, 66, '405', .4, { al: 'c', c: K.y });
-}
 
 const Zx = .3, Zy = -.22, Fd = (x, y) => { const a = x - Zx, b = y - Zy, c = Math.cos(CH), s = Math.sin(CH), k = 1 + .25 * x; return [(a * c - b * s) * k, (a * s + b * c) * k]; };          // smooth field, one zero at (Zx, Zy)
 const shrink = () => {                                                    // 406-409
@@ -61,7 +56,6 @@ const iface = () => {                                                     // 418
     wr(A`عازلة من الداخل`, 1850, 330, 70, '424', .05, { c: K.s }); wr(A`موصلة على الحافّة`, 1850, 440, 70, '424', .3, { c: K.g }); term(A`الحافّة`, A`edge`, 1850, 560, 70, '424', .35, { id2: '9424', f2: 0, c: K.g }); if (on('424', .6)) arrow(x + 210, y - 10, x + w / 2 - 30, y - 10, { c: K.y, w: 7, h: 26, p: q('424', .7) }); if (on('425')) debt(1480, 790, fade('425', .4), A`الحدّ الحادّ: المحاضرة 9`); idea(3, A`*حيث يجب أن يتغيّر العدد، تنغلق الفجوة`, '426', .3, 1010);
   }
 };
-export function debt(x, y, a, m, z = 52) { alpha(a, () => { const g = B.g; g.save(); g.translate(x, y); g.rotate(-.02); B.rrect(-330, -72, 700, 130, 14, '#efe5c8'); for (let i = 0; i < 9; i++) { dot(-300 + i * 80, -72, 9, '#101c23'); } line([[-300, 30], [340, 30]], { c: '#b9a878', w: 2 }); put(A`دَين`, 350, 12, 58, { c: '#b2402f' }); put(m, 235, 12, z, { c: '#2a2a22' }); g.restore(); }); }
 
 const bridge = () => {                                                    // 427-428
   page(4, null); const t = B.T, u = (t - at('427')) * .12, a = 1.15 + .3 * Math.sin(t * 1.3), px = 640, py = 400, gx = px - 260 * Math.cos(a - 1.15) , gy = py + 260 * Math.sin(a - 1.15) * .5; alpha(fade('427', .02), () => { line([[gx + 60, gy - 22], [(gx + px) / 2 + 30, (gy + py) / 2 + 26 + 8 * Math.sin(t * 3)], [px, py]], { c: '#e8d9b0', w: 5 }); goat(gx, gy, 2, 1, t * 6); pole(px, py, 1.6); }); wr(A`حبال`, 500, 620, 66, '427', 'w7', { al: 'c', c: K.s });

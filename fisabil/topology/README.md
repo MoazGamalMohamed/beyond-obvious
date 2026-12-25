@@ -11,7 +11,10 @@ The full map (order, timing, proofs, simulations, papers) is the course document
     L01/cards.py        the cut-out passages of the papers
     L01/sound.json      where music and bells are heard
     engine/             the tools below; board.js = writing and drawing on the board, kit.js = the parts every page shares (logic chain, complex plane, goat, electrons),
-                        engine/film = the 3D kit. A lecture's own scenes/kit.js only names the six links of its logic chain
+                        parts.js = drawings used by several lectures (hand, magnet scanner, coil, battery, lattice, thinking clock), card.js = a cutting from a paper with
+                        the words we speak about marked, play.js = turns the list of pages into the film (what is on screen at time t).
+                        engine/film = the 3D kit: lib.js (camera, mist, light), meadow.js (ground, hills, sky), wheat.js (a field whose ears lean the way we ask), rope, goat.
+                        A lecture's own scenes/kit.js only names the six links of its logic chain; scenes/main.js lists its pages
 
 ## The simulations of Lecture 1 (numpy, scipy, numba; about 25 minutes on 4 cores)
 

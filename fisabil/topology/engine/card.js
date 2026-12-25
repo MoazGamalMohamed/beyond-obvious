@@ -1,4 +1,4 @@
-// card.js: a cutting from a paper on the board, with the exact words marked; pictures come from cards.json (made by L01/cards.py from the PDFs, not kept in the repository)
+// card.js: a cutting from a paper on the board, with the exact words marked; pictures come from cards.json (made by LNN/cards.py, not kept in the repository)
 import * as B from 'board'; import CARDS from 'cards'; import { K, A, M, put, alpha, cl, ss, rgba, line } from 'board';
 const IM = {}; export const loadCards = () => Promise.all(Object.entries(CARDS).map(([k, c]) => new Promise(r => { const i = new Image(); i.onload = () => r(IM[k] = i); i.src = c.src; })));
 export function card(k, x, y, w, a = 1, o = {}) {                       // centre x,y and width; o.sweep = progress of the marker over the boxes c.mark [[x0,y0,x1,y1] in shares of the picture]

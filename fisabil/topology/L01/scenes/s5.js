@@ -1,23 +1,10 @@
 // s5.js: step 5, a whole number inside a piece of metal (lines 501-535)
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, axes, TAU, PI, num, clip, group, rng, n1, back, spot, span, rgba } from 'board';
-import { wr, pop, fade, page, term, tick, cross, path, plane, pole, goat, electron, target, under, note, drawC, idea, strikeG, walk } from './kit.js'; import { debt } from './s4.js'; import { card } from './card.js'; import { circ } from './s3.js';
+import { wr, pop, fade, page, term, tick, cross, path, plane, pole, goat, electron, target, under, note, drawC, idea, strikeG, walk } from './kit.js'; import { hand, RP, metal, COLD, HOT, DEAD, shade, blend, battery, coil, mri, guard, snake, debt } from 'parts'; import { card } from 'card'; import { circ } from './s3.js';
 const linT = (a, b) => lin(a, b, B.T), G = A`نريد: أن نجد العدد في معدن حقيقيّ`;
 
 // ---------- a metal ring seen at a slant; col(a) = colour, th = thickness of the wire ----------
-export const hand = (x, y, th, l, w = 4.5, c = K.y) => { if (l < 6) return; const a = l * .5 * Math.cos(th), b = l * .5 * Math.sin(th); for (const [d, e, h] of [[w + 5, '#0a1216', 25], [w, c, 18]]) arrow(x - a, y + b, x + a * (1 + (d > w ? 3 / l : 0)), y - b * (1 + (d > w ? 3 / l : 0)), { c: e, w: d, h }); };
-export const RP = (x, y, R, k, a) => [x + R * Math.cos(a), y - R * k * Math.sin(a)];
-export function metal(x, y, R, k, th, col, o = {}) {                               // back half first, then the front half
-  const n = 96, seg = (a0, a1) => { for (const [w, f] of [[1, c => '#0a1216'], [.86, c => shade(c, .55)], [.6, c => c], [.2, c => shade(c, 1.45)]]) for (let i = 0; i < n / 2; i++) { const a = lerp(a0, a1, i / (n / 2)), b = lerp(a0, a1, (i + 1.35) / (n / 2)), p = RP(x, y, R, k, a), q2 = RP(x, y, R, k, b), d = w === .2 ? -th * .2 : w === .6 ? -th * .06 : 0; line([[p[0], p[1] + d], [q2[0], q2[1] + d]], { c: f(col((a + b) / 2)), w: th * w, cap: w === 1 || o.butt ? 'butt' : 'round' }); } };
-  if (o.half !== 1) seg(0, PI); if (o.mid) o.mid(); if (o.half !== 0) seg(PI, TAU);
-}
-const hex = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }, toHex = v => '#' + v.map(x => Math.round(cl(x, 0, 255)).toString(16).padStart(2, '0')).join(''); const shade = (c, k) => toHex(hex(c).map(v => v * k)), blend = (a, b, u) => toHex(hex(a).map((v, i) => lerp(v, hex(b)[i], cl(u))));
-export const COLD = '#4aa7cf', HOT = '#ff7a3c', DEAD = '#59656c';
 
-export function battery(x, y, a = 1) { alpha(a, () => { B.rrect(x - 90, y - 40, 180, 80, 12, '#33434b', { s: '#0a1216', w: 4 }); B.rrect(x - 90, y - 40, 60, 80, 12, '#d8893b'); B.rrect(x + 90, y - 16, 14, 32, 4, '#c9d3d6'); put(M`+`, x + 60, y + 14, 50, { al: 'c' }); put(M`-`, x - 60, y + 14, 50, { al: 'c', c: '#2a1c10' }); }); }
-function coil(x, y, w, r, n, o = {}) {                                            // coil lying on its side; dots of current run along it
-  const g = B.g, k = .26, P = s => [x - w / 2 + s * w, 0].map((v, i) => i ? 0 : v), X = s => x - w / 2 + s * w + r * k * Math.sin(TAU * n * s), Y = s => y - r * Math.cos(TAU * n * s), half = f => { for (let i = 0; i < n * 24; i++) { const s = i / (n * 24), front = Math.sin(TAU * n * (s + .5 / (n * 24))) > 0; if (front !== f) continue; const s2 = (i + 1.3) / (n * 24), c = f ? '#c98b52' : '#6f4c2d'; line([[X(s), Y(s)], [X(s2), Y(s2)]], { c: '#0a1216', w: 17 }); line([[X(s), Y(s)], [X(s2), Y(s2)]], { c, w: 12 }); if (f) line([[X(s) - 2, Y(s)], [X(s2) - 2, Y(s2)]], { c: '#efbd86', w: 3 }); } if (o.run) for (let i = 0; i < n * 3; i++) { const s = ((i + B.T * 1.1) / (n * 3)) % 1; if ((Math.sin(TAU * n * s) > 0) === f) dot(X(s), Y(s), 7, K.c, { glow: 2.4, a: f ? o.run : o.run * .5 }); } };
-  half(false); if (o.B) for (const d of [-.45, 0, .45]) arrow(x - w / 2 - 110, y + d * r, x + w / 2 + 130, y + d * r, { c: K.p, w: 7, h: 26, p: o.B }); half(true); return [[X(0), Y(0)], [X(1), Y(1)]];
-}
 
 const princeton = () => {                                                 // 501-504
   const t = B.T; page(5, G);
@@ -30,11 +17,6 @@ const princeton = () => {                                                 // 501
   if (!on('504', -.03)) { mri(700, 590, fade('503', 0)); wr(A`جهاز الرنين المغناطيسيّ`, 1840, 420, 72, '503', .35); wr(A`MRI`, 1840, 530, 72, '503', .5, { c: K.c }); note(A`سلك فائق مغلق على نفسه`, 1840, 650, '503', .7, { z: 58 }); return; }
   wr(A`لماذا لا يموت التيّار؟`, 960, 260, 104, '504', 0, { al: 'c' }); metal(960, 640, 360, .36, 54, () => COLD, { mid: () => guard(960, 620, pop('504', .5, .6)) }); for (let i = 0; i < 14; i++) { const a = -PI * (1 - ((i + t * .9) / 14 % 1)), p = RP(960, 640, 360, .36, a); dot(p[0], p[1] - 4, 9, '#eaf8ff', { glow: 2.4 }); } wr(A`في حراسة عدد صحيح`, 960, 990, 84, '504', .6, { al: 'c', c: K.y });
 };
-function guard(x, y, k) { if (k <= 0) return; group(x, y, k, () => { num('1', 0, 130, 420, { al: 'c', c: K.y }); const g = B.g; g.save(); g.translate(76, 20); g.beginPath(); g.moveTo(-52, -70); g.quadraticCurveTo(0, -52, 52, -70); g.quadraticCurveTo(60, 30, 0, 82); g.quadraticCurveTo(-60, 30, -52, -70); g.fillStyle = '#2f6d8c'; g.fill(); g.strokeStyle = '#d9e6ea'; g.lineWidth = 7; g.stroke(); g.restore(); g.fillStyle = '#28333a'; g.beginPath(); g.ellipse(4, -176, 62, 15, 0, 0, TAU); g.fill(); g.beginPath(); g.moveTo(-40, -180); g.quadraticCurveTo(-34, -238, 4, -238); g.quadraticCurveTo(42, -238, 46, -180); g.fill(); g.fillStyle = K.r; g.fillRect(-40, -194, 87, 10); }); }
-function mri(x, y, a) {                                                            // scanner from the front; the superconducting coil glows inside
-  const g = B.g, t = B.T; alpha(a, () => { B.rrect(x - 330, y - 300, 660, 620, 150, '#dfe7ea'); B.rrect(x - 330, y - 300, 660, 620, 150, null, { s: '#a9b8be', w: 6 }); g.fillStyle = '#c3d0d5'; g.beginPath(); g.arc(x, y - 10, 222, 0, TAU); g.fill(); ring(x, y - 10, 252, { c: K.p, w: 10, a: .35 + .2 * Math.sin(t * 2.4), glow: 1 }); for (let i = 0; i < 16; i++) { const b = i / 16 * TAU + t * .7; dot(x + 252 * Math.cos(b), y - 10 - 252 * Math.sin(b), 8, '#3aa3d6', { glow: 2 }); } g.fillStyle = '#18242b'; g.beginPath(); g.arc(x, y - 10, 186, 0, TAU); g.fill();
-    g.fillStyle = '#4b6a78'; g.beginPath(); g.ellipse(x, y + 52, 118, 62, 0, PI, TAU); g.fill(); for (const k of [-1, 1]) { g.fillStyle = '#e6b98c'; g.beginPath(); g.ellipse(x + k * 34, y + 14, 25, 42, k * .16, 0, TAU); g.fill(); for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(x + k * (18 + i * 9), y - 28 + i * i * 1.3, i ? 6 : 9, 0, TAU); g.fill(); } } B.rrect(x - 170, y + 50, 340, 30, 12, '#f3f6f7'); B.rrect(x - 95, y + 80, 190, 320, 10, '#b5c3c9'); B.rrect(x - 135, y + 385, 270, 26, 10, '#8fa0a7'); });
-}
 
 // ---------- 505-509: what a superconductor is; its wave has a size and an angle: the arrow again ----------
 const superc = () => {
@@ -63,13 +45,6 @@ const match = () => {
   const k = q('512', 0, 1); [0, 1, 2].forEach((n, i) => { const x = 330 + i * 400, y = 470, r = 135, p = cl(k * 3 - i); if (p <= 0) return; ring(x, y, r, { c: COLD, w: 20, a: .55 * p }); for (let j = 0; j < 14; j++) { const s = j / 14, a = PI / 2 + s * TAU, th = PI / 2 + s * n * TAU, px = x + r * Math.cos(a), py = y - r * Math.sin(a), l = 54 * p; arrow(px - l * .5 * Math.cos(th), py + l * .5 * Math.sin(th), px + l * .5 * Math.cos(th), py - l * .5 * Math.sin(th), { c: K.c, w: 5, h: 18 }); } alpha(p, () => { put(M`\Y{n}=`, x - 12, y + 24, 62, { al: 'r' }); num(n, x + 8, y + 24, 66, { c: K.y }); }); });
   wr(M`\oint\dd\theta=2\pi\,\Y{n}`, 960, 810, 140, '512', .35, { al: 'c', d: 1.4 }); wr(M`\Y{n}=\ldots,-1,0,1,2,\ldots`, 960, 1010, 76, '512', .7, { al: 'c', c: K.s }); wr(A`الطريق مغلق!`, 1850, 440, 84, '512', .02, { c: K.y });
 };
-export function snake(x, y, R, u) {                                                       // the pattern on the skin has to meet itself at the mouth
-  const g = B.g, off = lerp(.55, 0, io(u)), n = 14, tilt = Math.sin(B.T * .7) * .03, a0 = PI / 2 + tilt, w0 = 74, wd = s => w0 * (s < .82 ? 1 : lerp(1, .42, (s - .82) / .18)); g.save(); const pt = (s, d = 0) => { const a = a0 - .16 - s * (TAU - .30); return [x + (R + d) * Math.cos(a), y - (R + d) * Math.sin(a)]; };
-  const L = [], I = []; for (let i = 0; i <= 160; i++) { const s = i / 160, h = wd(s) / 2; L.push(pt(s, h)); I.push(pt(s, -h)); } poly([...L, ...I.reverse()], '#3d8f5a'); const L2 = [], I2 = []; for (let i = 0; i <= 160; i++) { const s = i / 160, h = wd(s) / 2; L2.push(pt(s, -h * .25)); I2.push(pt(s, -h)); } poly([...L2, ...I2.reverse()], '#2f7549', .8);
-  for (let i = -1; i <= n; i++) { const s = (i + .5 + off) / n; if (s < .015 || s > .985) continue; const h = wd(s) * .34, ds = .36 / n; poly([pt(s - ds), pt(s, h), pt(s + ds), pt(s, -h)], '#ffd24a'); poly([pt(s - ds * .5), pt(s, h * .5), pt(s + ds * .5), pt(s, -h * .5)], '#b2402f'); }
-  const [hx, hy] = [x + R * Math.cos(a0 - .05), y - R * Math.sin(a0 - .05)]; g.translate(hx, hy); g.rotate(-(a0 - .05) + PI / 2); g.fillStyle = '#48a368'; g.beginPath(); g.moveTo(62, -40); g.quadraticCurveTo(10, -66, -58, -34); g.quadraticCurveTo(-88, -14, -78, -4); g.lineTo(-10, 2); g.lineTo(-72, 14); g.quadraticCurveTo(-70, 34, -30, 40); g.quadraticCurveTo(20, 48, 62, 38); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-18, -30, 14, 13, 0, 0, TAU); g.fill(); g.fillStyle = '#12201a'; g.beginPath(); g.ellipse(-22, -29, 6, 10, 0, 0, TAU); g.fill(); g.restore();
-  if (u < .9) ring(x + R * Math.cos(a0 + .02), y - R * Math.sin(a0 + .02), 128, { c: K.r, w: 6, a: 1 - u, p: 1 }); else tick(x, y + 10, 130, lin(.9, 1, u));
-}
 
 // ---------- 513-520: flux comes in steps, derived ----------
 const derive = () => {
