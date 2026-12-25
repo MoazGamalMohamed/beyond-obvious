@@ -17,7 +17,7 @@ const visit = () => {
 const counter = () => {
   page(4, A`نريد: عدّادًا يقرأ مكان الإلكترون`); const t = B.T, a = 330, x0 = 135, y = 640, n = 5, e = 74, X = j => x0 + (j + .5) * a, PA = [.03, .16, .30, .10, .01], PB = [.06, .17, .12, .04, .01], h = fade('503', .02); alpha(h, () => { for (let j = 0; j < n; j++) rrect(x0 + j * a, y - 250, a, 330, 0, j % 2 ? '#1d3641' : '#1a303a', { a: .85 }); for (let j = 0; j < n; j++) { bridge(X(j) - e, y, X(j) + e, y, .5, IN, { w: 40 }); if (j < n - 1) bridge(X(j) + e, y, X(j + 1) - e, y, .9, OUT, { w: 40 }); } for (let j = 0; j <= n; j++) { wall(x0 + j * a, y - 250, y - 26); wall(x0 + j * a, y + 26, y + 80); } for (let j = 0; j < n; j++) { roof(x0 + j * a, x0 + (j + 1) * a, y - 250, 88, { n: null }); atom(X(j) - e, y, 30, 0); atom(X(j) + e, y, 30, 1); } });
   const pn = fade('503', 'w4'); for (let j = 0; j < n; j++) num(String(j - 2), X(j), y - 268, 80 * Math.max(.01, pn), { al: 'c', c: NC, a: pn }); const g1 = io(linT(w('503', 8), w('503', 11))), g2 = io(linT(w('503', 14), w('503', 18))); for (let j = 0; j < n; j++) { rrect(X(j) - e - 24, y - 36 - 600 * PA[j] * g1, 48, 600 * PA[j] * g1, 4, AA); rrect(X(j) + e - 24, y - 36 - 600 * PB[j] * g2, 48, 600 * PB[j] * g2, 4, BB); }
-  seq(300, 890, 112, [[M`C=`, q('503', 'w2', .5)], [M`2\Bigl(`, q('503', 'w20', .4)], [M`\textstyle\sum_j \Y{j}\,|a_j|^2`, q('503', 'w4', 1.6)], [M`-`, q('503', 'w14', .3)], [M`\textstyle\sum_j \Y{j}\,|\Pk{b_j}|^2`, q('503', 'w15', 1.2)], [M`\Bigr)`, q('503', 'w20', .4)]]); put(M`\text{The mean chiral displacement}`, 960, 1045, 84, { al: 'c', c: K.c, p: q('9503', 0, 1.2) });
+  seq(300, 890, 112, [[M`C=`, q('503', 'w2', .5)], [M`2\Bigl(`, q('503', 'w20', .4)], [M`\textstyle\sum_n \Y{n}\,|a_n|^2`, q('503', 'w4', 1.6)], [M`-`, q('503', 'w14', .3)], [M`\textstyle\sum_n \Y{n}\,|\Pk{b_n}|^2`, q('503', 'w15', 1.2)], [M`\Bigr)`, q('503', 'w20', .4)]]); put(M`\text{The mean chiral displacement}`, 960, 1045, 84, { al: 'c', c: K.c, p: q('9503', 0, 1.2) });
 };
 // ---- 504: zero, and twice one half ----
 const halves = () => {
@@ -42,7 +42,7 @@ const where = () => {
 };
 // ---- 508: the sum round the ring ----
 const sumRing = () => {
-  page(4, GQ); const t = B.T, s = .9 * (t - at('508')); clock(300, 480, 135, .84 * .8, 0, AA, { a: fade('508', .02) }); clock(300, 850, 135, .84 * .8, .6 + s, BB, { a: fade('508', 'w7') }); put(M`\langle x\rangle_a=0`, 520, 515, 118, { p: q('508', 'w5', .7) }); put(M`\langle x\rangle_{\Pk{b}}=-\!\int\!\frac{\dd k}{2\pi}\;\varphi'(k)\,\sin^2\omega\tau`, 520, 885, 98, { p: q('508', 'w12', 2) }); wr(A`لا يدور`, 1850, 500, 96, '508', 'w3', { c: K.s }); wr(A`يدور مع السهم`, 1850, 690, 96, '508', 'w9', { c: HC });
+  page(4, GQ); const t = B.T, s = .9 * (t - at('508')); clock(300, 480, 135, .84 * .8, 0, AA, { a: fade('508', .02) }); clock(300, 850, 135, .84 * .8, .6 + s, BB, { a: fade('508', 'w7') }); put(M`\langle n\rangle_a=0`, 520, 515, 118, { p: q('508', 'w5', .7) }); put(M`\langle n\rangle_{\Pk{b}}=-\!\int\!\frac{\dd k}{2\pi}\;\varphi'(k)\,\sin^2\omega\tau`, 520, 885, 98, { p: q('508', 'w12', 2) }); wr(A`لا يدور`, 1850, 500, 96, '508', 'w3', { c: K.s }); wr(A`يدور مع السهم`, 1850, 690, 96, '508', 'w9', { c: HC });
 };
 // ---- 509: sin squared leaves one half, twice one half is one ----
 const KS = Array.from({ length: 36 }, (_, i) => (i + .5) / 36 * TAU), ave = tau => KS.reduce((q, k) => q + Math.sin(hl(1, .6, k) * tau) ** 2, 0) / KS.length;
