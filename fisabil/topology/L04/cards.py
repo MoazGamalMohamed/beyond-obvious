@@ -14,7 +14,8 @@ quote('rauch', 13, 'Physics Letters A 54, 425', '1975', '', 'H. Rauch, A. Zeilin
 quote('werner', 14, 'Physical Review Letters 35, 1053', '20 October 1975', 'Observation of the phase shift of a neutron due to precession in a magnetic field', 'S. A. Werner, R. Colella, A. W. Overhauser and C. F. Eagen',
       r'We have directly observed the sign reversal of the wave function of a fermion produced by its precession of $2\pi$ radians in a magnetic field using a neutron interferometer.', ['the sign reversal of the wave function'])
 passage('roushan', 'L4/roushan.pdf', (1, 'Observation of topological transitions', 'interacting quantum circuits'), ['topological transitions'])
-column('inside', 'L4/roushan.pdf', (3, 'when H 0 lt H r the degeneracy', 'giving Ch = 0.'), [('lies within the', 'Ch = 1,'), ('it lies outside', 'Ch = 0.')], *HALF('roushan', 3, 'when H 0 lt H r the degeneracy'), pad=(.012, -.001), rim=.004)
+column('inside', 'L4/roushan.pdf', (3, 'when H 0 lt H r the degeneracy', 'lies outside the sphere'), [('lies within the', 'Ch = 1,'), ('it lies outside', 'Ch = 0.')], *HALF('roushan', 3, 'when H 0 lt H r the degeneracy'))
+im = Image.open(f'{C.JPG}/inside.jpg'); im.paste('white', (0, 0, im.width, 34)); save('inside', im, [[a, b + .014, c, min(d, b + .263) - .014] for a, b, c, d in out['inside']['mark']])       # without the specks of the line above; the tall script letters do not widen the marks
 column('robust', 'L4/scherubl_arxiv.pdf', (2, 'although they can move', 'they cannot suddenly disappear'), [('they cannot suddenly', 'disappear,')], *HALF('scherubl_arxiv', 2, 'although they can move'))
 column('partner', 'L4/scherubl_arxiv.pdf', (2, 'a degeneracy point at', 'the same topological charge.'), [('carrying the same', 'charge.')], *HALF('scherubl_arxiv', 2, 'a degeneracy point at'))
 passage('twice', 'L4/tlusty.pdf', (1, 'we show that almost every walk', 'uniformly scaling all rotation angles'), ['traversing the walk twice in a row'])
