@@ -1,5 +1,5 @@
 """run_all.py: the whole computer part of Lecture 7 in one run: simulations, figures, written notes.
-   python run_all.py [OUT]            full resolution, about 2 minutes
+   python run_all.py [OUT]            full resolution, about 3 minutes
    python run_all.py [OUT] quick      the same steps on small samples, about half a minute (for a first look)
    python run_all.py [OUT] stored     no simulation: figures and notes from the full results kept in the folder results, about 20 seconds
 Everything lands in OUT (default: out): boxes, tiles, seam, source, price, problems (.json), the figures as PDF and PNG, notes.pdf.
